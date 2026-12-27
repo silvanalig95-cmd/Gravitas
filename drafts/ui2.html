@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas — Bronze and slate, refined</title>
+<style>
+  @font-face { font-family:'EB Garamond'; src:url(fonts/eb-garamond-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'Cinzel'; src:url(fonts/cinzel-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'Cinzel'; src:url(fonts/cinzel-latin-600-normal.woff2); font-weight:600; }
+  @font-face { font-family:'Spectral'; src:url(fonts/spectral-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'Spectral'; src:url(fonts/spectral-latin-400-italic.woff2); font-weight:400; font-style:italic; }
+  @font-face { font-family:'Spectral'; src:url(fonts/spectral-latin-500-normal.woff2); font-weight:500; }
+  @font-face { font-family:'Spectral'; src:url(fonts/spectral-latin-600-normal.woff2); font-weight:600; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#100d13; color:#e6dcc6; font-family:Georgia,serif; width:1200px; padding:30px 40px 40px; }
+  h1 { font:400 30px 'Cinzel',serif; margin:0 0 4px; letter-spacing:.16em; color:#d9ad4a; }
+  .sub { color:#9c917b; margin:0 0 24px; font:16.5px 'EB Garamond',serif; }
+  .prop { margin:0 0 8px; display:flex; align-items:baseline; gap:14px; }
+  .prop b { font:400 21px 'EB Garamond',serif; color:#e6dcc6; } .prop span { font:15px 'EB Garamond',serif; color:#9c917b; }
+  .spec { font:14px 'EB Garamond',serif; color:#7d7462; margin:8px 0 30px; }
+  svg { display:block; }
+
+  .ui { --bg1:#1c2027; --bg2:#14171c; --panel:#20252d; --panel2:#262c36; --line:#343b47; --text:#d6d2c9; --soft:#bdb9b0; --muted:#a2a7ae; --dim:#7f8690; --title:#efe2c6; --acc:#c9a467; --acc2:#e6c887; --accd:#7a6238; --pip:#343b47;
+    --cost-b:#4a2228; --cost-t:#f0a6a6; --gain-b:#22402c; --gain-t:#a6dca8; --chk-b:#463a1c; --chk-t:#ecd08a; --tip:#1b1f26; --epic:#b384e0; --epicl:#9a62d0; --btn-t:#1b1f26; --fate1:#3a3020; --pa:#d9b877; --pb:#a98549; }
+  .ui.light { --bg1:#e7e1d3; --bg2:#ddd6c5; --panel:#f6f2e7; --panel2:#fffdf6; --line:#cbc2ab; --text:#2a2c30; --soft:#3c3f45; --muted:#5f636b; --dim:#84878e; --title:#1f1a14; --acc:#8a6a30; --acc2:#6a4f1c; --accd:#b59a62; --pip:#d8d0bd;
+    --cost-b:#f0d6d2; --cost-t:#8c2a2a; --gain-b:#d6e6d3; --gain-t:#2c5727; --chk-b:#eee0b8; --chk-t:#6b4e08; --tip:#fffdf6; --epic:#6a3a90; --epicl:#8a56b8; --btn-t:#fffdf6; --fate1:#f0e4c4; --pa:#a98549; --pb:#8a6a30; }
+  .ui { display:grid; grid-template-columns:292px 482px 270px; gap:18px; padding:19px; width:1120px; background:linear-gradient(var(--bg1),var(--bg2)); color:var(--text); font:15.5px/1.45 'Spectral',serif; border:1px solid var(--line); }
+  .sheet, .event, .tip { background:var(--panel); border:1px solid var(--line); border-top:2px solid var(--acc); }
+  .sheet { padding:13px 15px 15px; } .event { padding:0 0 12px; }
+  .phead { font:400 11.5px 'Cinzel',serif; letter-spacing:.34em; color:var(--acc); text-transform:uppercase; margin-bottom:12px; }
+  .idrow { display:flex; gap:14px; align-items:flex-start; }
+  .portrait { border:1px solid var(--accd); outline:1px solid var(--line); outline-offset:2px; margin:3px; }
+  h3 { font:600 19px/1.15 'Cinzel',serif; letter-spacing:.05em; color:var(--title); margin:2px 0 5px; }
+  .meta { font-size:13.5px; color:var(--muted); line-height:1.35; }
+  .grav { margin-top:8px; display:flex; align-items:baseline; gap:9px; } .grav span { font:400 11px 'Cinzel',serif; letter-spacing:.28em; text-transform:uppercase; color:var(--acc); } .grav b { font:400 36px/1 'Cinzel',serif; color:var(--acc2); }
+  .attrs { margin:14px 0; } .attr { display:flex; align-items:center; gap:10px; padding:3px 0; }
+  .an { width:82px; font:400 12px 'Cinzel',serif; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+  .pips { display:flex; gap:3px; flex:1; } .pip { flex:1; height:5px; background:var(--pip); } .pip.on { background:linear-gradient(var(--pa),var(--pb)); }
+  .av { width:18px; text-align:right; font:600 16px 'Spectral',serif; color:var(--title); }
+  .clocks { display:flex; justify-content:space-between; text-align:center; margin-bottom:14px; padding:12px 0 0; border-top:1px solid var(--line); }
+  .clock { font:400 11px 'Cinzel',serif; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); } .clock em { display:block; font:italic 13.5px 'Spectral',serif; letter-spacing:0; text-transform:none; color:var(--dim); }
+  .clock svg { margin:0 auto 4px; } .ring-bg { stroke:var(--pip); } .ring-fg { stroke:var(--acc); } .ring-t { fill:var(--title); font:600 12px 'Cinzel',serif; }
+  .traits { display:flex; flex-wrap:wrap; gap:6px; }
+  .trait { font:400 10.5px 'Cinzel',serif; letter-spacing:.13em; text-transform:uppercase; background:var(--panel2); border:1px solid var(--line); border-left:2px solid var(--acc); padding:4px 8px 3px; color:var(--soft); }
+  .banner { border-bottom:1px solid var(--line); }
+  .kicker { font:italic 14px 'Spectral',serif; color:var(--acc); margin:12px 16px 1px; }
+  .event h3 { font-size:23px; margin:0 16px 7px; }
+  .txt { margin:0 16px 13px; color:var(--soft); }
+  .opt { display:flex; align-items:center; gap:10px; margin:0 12px 6px; padding:8px 11px; background:var(--panel2); border:1px solid var(--line); }
+  .opt i { font:600 12px 'Cinzel',serif; color:var(--acc); width:20px; font-style:normal; } .opt .ol { flex:1; } .opt u { text-decoration:none; color:var(--acc2); }
+  .opt.fate { border-color:var(--accd); background:linear-gradient(90deg,var(--fate1),var(--panel2)); }
+  .chips { display:flex; gap:6px; }
+  .c { white-space:nowrap; font:600 13px 'Spectral',serif; padding:1px 9px 2px; border-radius:10px; }
+  .cost { background:var(--cost-b); color:var(--cost-t); } .gain { background:var(--gain-b); color:var(--gain-t); } .check { background:var(--chk-b); color:var(--chk-t); }
+  .tip { padding:12px 14px 14px; margin-bottom:14px; border-top-color:var(--epicl); background:var(--tip); }
+  .tart { display:flex; justify-content:center; }
+  .rar { font:400 10.5px 'Cinzel',serif; letter-spacing:.24em; text-transform:uppercase; color:var(--epic); margin-top:10px; }
+  h4 { font:600 17px 'Cinzel',serif; letter-spacing:.04em; color:var(--title); margin:3px 0 8px; }
+  .mech { font:15px/1.45 'Spectral',serif; margin:0 0 8px; color:var(--text); } .mech u { text-decoration:none; border-bottom:1px dotted var(--muted); } .mech b { font:600 15px 'Spectral',serif; background:none; padding:0; color:var(--cost-t); }
+  .flav { font-style:italic; margin:0; color:var(--dim); font-size:14.5px; }
+  .btns { display:flex; flex-direction:column; gap:8px; }
+  button { font:600 12.5px 'Cinzel',serif; letter-spacing:.24em; text-transform:uppercase; padding:10px; border:1px solid var(--accd); background:transparent; color:var(--acc); }
+  button.pri { background:linear-gradient(var(--pa),var(--pb)); color:var(--btn-t); border-color:var(--acc2); } button.off { opacity:.35; }
+</style>
+</head>
+<body>
+<h1>GRAVITAS</h1>
+<p class="sub">Bronze and slate, refined — every label is now set in Cinzel or Spectral, and the pictures use the new figure style.</p>
+
+<div class="prop"><b>Dark</b><span>The default. Art shown in the Dusk treatment.</span></div>
+<div id="D"></div>
+<div class="spec">Titles and labels: Cinzel · Text, numbers, and effects: Spectral</div>
+
+<div class="prop"><b>Light</b><span>The same layout on stone and vellum tones. Art shown in the daylight treatment.</span></div>
+<div id="L"></div>
+
+<script src="rig.js"></script>
+<script>
+const FIG = {}; for (const k in CH) FIG[k] = figure(CH[k]);
+const ATTR = [['Might', 6], ['Guile', 4], ['Lore', 7], ['Resolve', 5], ['Presence', 3]];
+const ring = (frac, txt) => `<svg width="52" height="52" viewBox="0 0 52 52"><circle class="ring-bg" cx="26" cy="26" r="21" fill="none" stroke-width="4"/><circle class="ring-fg" cx="26" cy="26" r="21" fill="none" stroke-width="4" stroke-dasharray="${(frac * 131.9).toFixed(1)} 200" transform="rotate(-90 26 26)"/><text class="ring-t" x="26" y="30.5" text-anchor="middle">${txt}</text></svg>`;
+
+function bust(fig, st, o) { const f = drawFig(fig, st, o), c = fig.J.head.c, cx = o.mirror ? 100 - c.x : c.x, vw = 31, vh = vw * o.h / o.w, id = 'b' + (UID++);
+  return `<svg width="${o.w}" height="${o.h}" viewBox="${nn(cx - vw / 2 + (o.dx || 0))} ${nn(c.y - vh * .4)} ${vw} ${nn(vh)}"><defs>${f.defs}<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${o.bg[0]}"/><stop offset="1" stop-color="${o.bg[1]}"/></linearGradient></defs><rect x="-50" y="-50" width="300" height="300" fill="url(#${id})"/><g${o.mirror ? ' transform="translate(100 0) scale(-1 1)"' : ''}>${f.body}</g></svg>`; }
+
+const PAL = {
+  dusk: { sky: ['#2b2350', '#8c4a6a', '#e8935a', '#f6cf8a'], sun: [132, 70, 12, '#ffe9b0'], hills: ['#4a3458', '#33264a', '#241b36'], ground: '#1b1526', stone: '#3b2d4e', stone2: '#2c2140', tree: '#241b36', shade: '#0c0812' },
+  day: { sky: ['#8fb6d6', '#c2d8dc', '#e6e4cc', '#f0e6c4'], sun: [60, 20, 7, '#fff6d8'], hills: ['#b4c8b4', '#93b08c', '#789a6c'], ground: '#5f8552', stone: '#a9b4a8', stone2: '#8e9a90', tree: '#4a6e4a', shade: '#22301c' },
+};
+function banner(st, P, w) { const Wd = 300, Hd = 97, gy = 85, id = 's' + (UID++);
+  const place = (k, x, s, m) => { const f = drawFig(FIG[k], st, { mirror: m }), ty = gy - G * s;
+    return { defs: f.defs, svg: `<ellipse cx="${x + 50 * s}" cy="${gy + .6}" rx="${20 * s}" ry="${2 * s}" fill="${P.shade}" opacity=".45"/><g transform="${m ? `translate(${x + 100 * s} ${ty}) scale(${-s} ${s})` : `translate(${x} ${ty}) scale(${s})`}">${f.body}</g>` }; };
+  const cast = [place('huntress', 62, .56), place('knight', 150, .56, true)];
+  const gate = `<g fill="${P.stone}"><path d="M214 40h14v46h-14zM258 36h16v50h-16zM228 52h30v34h-30zM274 56h30v30h-30z"/><path d="M214 40v-4h3v2.4h2.6v-2.4h2.8v2.4h2.6v-2.4h3v4zM258 36v-4h3.4v2.4h2.8v-2.4h3.6v2.4h2.8v-2.4h3.4v4zM228 52v-3h3v2h3v-2h3v2h3v-2h3v2h3v-2h3v2h3v-2h3v3z"/></g><path d="M236 86v-16a7 7 0 0 1 14 0v16z" fill="${P.stone2}"/><path d="M266 31v-12M266 19l8 2.4-8 2.4" stroke="#8c2a1c" stroke-width=".9" fill="#c23a2a"/><path d="M196 79h36" stroke="${P.stone2}" stroke-width="1.4" stroke-linecap="round"/><path d="M197.5 86v-8" stroke="${P.stone2}" stroke-width="1.8"/>`;
+  let trees = ''; [[18, 73, 1.1], [30, 76, .8], [112, 71, .55]].forEach(([x, y, s]) => { trees += `<path d="M${x} ${y}c${-4 * s} ${-5 * s} ${-2 * s} ${-15 * s} 0 ${-20 * s}c${2 * s} ${5 * s} ${4 * s} ${15 * s} 0 ${20 * s}z" fill="${P.tree}"/>`; });
+  return `<svg width="${w}" height="${nn(w * Hd / Wd)}" viewBox="0 0 ${Wd} ${Hd}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P.sky[0]}"/><stop offset=".42" stop-color="${P.sky[1]}"/><stop offset=".7" stop-color="${P.sky[2]}"/><stop offset=".86" stop-color="${P.sky[3]}"/></linearGradient>${cast.map(c => c.defs).join('')}</defs>
+    <rect width="${Wd}" height="${Hd}" fill="url(#${id})"/><circle cx="${P.sun[0]}" cy="${P.sun[1]}" r="${P.sun[2]}" fill="${P.sun[3]}"/>${hill(64, 7, 1.2, P.hills[0], Wd, Hd)}${hill(72, 5, 3.4, P.hills[1], Wd, Hd)}${trees}${gate}${hill(80, 2.5, 5.2, P.hills[2], Wd, Hd)}${hill(84, 1, .4, P.ground, Wd, Hd)}${cast.map(c => c.svg).join('')}</svg>`; }
+// an item drawn with the same painter, set at an angle
+function amulet(st, glow, w) { const id = 'a' + (UID++), c = V(20, 25);
+  const it = { parts: [
+    { kind: 'bar', d: 'M5.5 1C6.5 11 8.5 19 11 23.6', w: 1.1, col: PIG.gold, mat: 'gold' }, { kind: 'bar', d: 'M34.5 1C33.5 11 31.5 19 29 23.6', w: 1.1, col: PIG.gold, mat: 'gold' },
+    { kind: 'fill', d: [spline([V(8.5, 25), V(14, 20.2), V(20, 18.6), V(26, 20.2), V(31.5, 25), V(26, 29.8), V(20, 31.4), V(14, 29.8)], true, .9)], col: PIG.gold, mat: 'gold' },
+    { kind: 'fill', d: [spline([V(11.4, 25), V(15.2, 21.9), V(20, 20.8), V(24.8, 21.9), V(28.6, 25), V(24.8, 28.1), V(20, 29.2), V(15.2, 28.1)], true, .9)], col: PIG.linen, mat: 'cloth' },
+    { kind: 'fill', d: [circle(c, 3.9)], col: '#7a3a9a', mat: 'cloth' }, { kind: 'fill', d: [circle(c, 1.6)], col: '#17121c', mat: 'void', flat: 1 }, { kind: 'fill', d: [circle(V(18.6, 23.6), .7)], col: '#f4ecff', mat: 'glow', flat: 1 },
+    { kind: 'fill', d: [circle(V(20, 33.6), 1.5)], col: PIG.gold, mat: 'gold', flat: 1 } ] }, f = drawFig(it, st, {});
+  return `<svg width="${w}" height="${w}" viewBox="0 0 40 40"><defs>${f.defs}<radialGradient id="${id}"><stop offset="0" stop-color="${glow}" stop-opacity=".7"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient></defs><circle cx="20" cy="22" r="19" fill="url(#${id})"/><g transform="rotate(-13 20 20) translate(1 1.5)">${f.body}</g></svg>`; }
+
+function build(id, cls, st, pal, bg, glow) {
+  document.getElementById(id).innerHTML = `<div class="ui ${cls}">
+  <div class="sheet"><div class="phead">The Character</div>
+    <div class="idrow"><div class="portrait">${bust(FIG.huntress, st, { w: 112, h: 126, bg, mirror: true, dx: -1 })}</div>
+      <div><h3>Edda of Hexby</h3><div class="meta">Age 41, prime of life</div><div class="meta">Kingdom of Brynworth</div><div class="grav"><span>Gravitas</span><b>37</b></div></div></div>
+    <div class="attrs">${ATTR.map(([n, v]) => `<div class="attr"><span class="an">${n}</span><span class="pips">${Array.from({ length: 10 }, (_, i) => `<span class="pip${i < v ? ' on' : ''}"></span>`).join('')}</span><span class="av">${v}</span></div>`).join('')}</div>
+    <div class="clocks"><div class="clock">${ring(.56, '41')}Body<em>aging well</em></div><div class="clock">${ring(.3, 'III')}World<em>uneasy</em></div><div class="clock">${ring(.72, '37')}Name<em>watched</em></div></div>
+    <div class="traits"><span class="trait">Oathbound</span><span class="trait">Scarred</span><span class="trait">Owes the Lender</span><span class="trait">Wild-marked</span></div>
+  </div>
+  <div class="event"><div class="banner">${banner(st, pal, 480)}</div>
+    <div class="kicker">Autumn, year 23 · the Kelwick road</div><h3>The Toll at Kelwick</h3>
+    <p class="txt">The toll depends on how you look. You look expensive. The knight at the gate has already counted your rings, your horse, and the quality of your boots.</p>
+    <div class="opts">
+      <div class="opt"><i>I</i><span class="ol">Pay what he asks</span><span class="chips"><b class="c cost">−15 Coin</b></span></div>
+      <div class="opt"><i>II</i><span class="ol">Talk him down</span><span class="chips"><b class="c check">Guile 60%</b><b class="c gain">+1 Renown</b></span></div>
+      <div class="opt"><i>III</i><span class="ol">Take the long road</span><span class="chips"><b class="c cost">+2 weeks</b></span></div>
+      <div class="opt fate"><i>✦</i><span class="ol">Play <u>The Oath</u></span><span class="chips"><b class="c gain">Pass freely</b><b class="c cost">Bound 1 year</b></span></div>
+    </div></div>
+  <div class="side"><div class="tip"><div class="tart">${amulet(st.item || st, glow, 124)}</div>
+      <div class="rar">Epic · Trinket</div><h4>The Lender’s Eye</h4>
+      <p class="mech">Enemy <u>intents</u> are always shown.<br><b>+1 Debt</b> at the turn of each year.</p><p class="flav">It appraises you back.</p></div>
+    <div class="btns"><button class="pri">Travel</button><button>Rest a season</button><button class="off">Trade</button></div></div>
+</div>`; }
+build('D', '', Object.assign({}, STY.dusk, { item: STY.model }), PAL.dusk, ['#3b2a55', '#a4566a'], '#9a62d0');
+build('L', 'light', Object.assign({}, STY.day, { item: STY.model }), PAL.day, ['#9dbfd8', '#e6e2c8'], '#8a56b8');
+</script>
+</body>
+</html>

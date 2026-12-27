@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas — posed figures and style hybrids</title>
+<style>
+  @font-face { font-family:'EB Garamond'; src:url(fonts/eb-garamond-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'EB Garamond'; src:url(fonts/eb-garamond-latin-400-italic.woff2); font-weight:400; font-style:italic; }
+  @font-face { font-family:'Cinzel'; src:url(fonts/cinzel-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'Alegreya Sans'; src:url(fonts/alegreya-sans-latin-500-normal.woff2); font-weight:500; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#100d13; color:#e6dcc6; font-family:'EB Garamond',Georgia,serif; width:1200px; padding:30px 40px 40px; }
+  h1 { font:400 30px 'Cinzel',serif; margin:0 0 4px; letter-spacing:.16em; color:#d9ad4a; }
+  .sub { color:#9c917b; margin:0 0 6px; font-size:16.5px; }
+  h2 { font:400 12.5px 'Alegreya Sans',sans-serif; letter-spacing:.3em; text-transform:uppercase; color:#d9ad4a; margin:30px 0 6px; border-bottom:1px solid #2e2634; padding-bottom:7px; }
+  .note { color:#9c917b; font-size:15.5px; margin:0 0 14px; max-width:900px; line-height:1.35; }
+  .row { display:flex; gap:12px; }
+  .cell { text-align:center; }
+  .cell svg { display:block; }
+  .cell b { display:block; font:400 16.5px 'EB Garamond',serif; margin-top:7px; }
+  .cell i { display:block; font-size:14px; color:#9c917b; line-height:1.25; }
+  .sheet { background:#efe6cc; padding:6px 4px 0; display:flex; gap:0; border:1px solid #4a3826; }
+  .sheet .cell b { color:#2a2018; margin-top:0; } .sheet .cell i { color:#6a5638; padding-bottom:10px; }
+  .grid { display:grid; grid-template-columns:repeat(3,364px); gap:14px; }
+  .card { background:#17131b; border:1px solid #2e2634; padding:9px 9px 11px; }
+  .pair { display:flex; gap:10px; }
+  .card h3 { font:400 19px 'EB Garamond',serif; margin:9px 2px 2px; }
+  .card h3 b { color:#d9ad4a; font-weight:normal; margin-right:8px; font-family:'Cinzel',serif; font-size:14px; }
+  .card p { margin:0 2px; font-size:14.5px; color:#9c917b; line-height:1.3; }
+  .scale { height:5px; margin:0 2px 8px; background:linear-gradient(90deg,#e0b030,#c23a2a 30%,#4a2a4a 65%,#120e15); }
+  .two { display:grid; grid-template-columns:auto 1fr; gap:34px; }
+</style>
+</head>
+<body>
+<h1>GRAVITAS</h1>
+<p class="sub">Figures, round 4 — posed from a skeleton, and painted between miniature and silhouette.</p>
+
+<h2>1 · Posed, not assembled</h2>
+<p class="note">Each figure is a skeleton with a pose: weight on one leg, shoulders tilted against the hips, the body turned away from the viewer, and hands placed where they hold something. Clothes and gear hang from the joints, so a new pose needs no new drawing.</p>
+<div class="sheet" id="poses"></div>
+
+<h2>2 · Between miniature and silhouette</h2>
+<p class="note">Nine steps from the illuminated miniature to the edge-lit silhouette, on the same knight and pilgrim.</p>
+<div class="grid" id="hyb"></div>
+
+<div class="two">
+  <div><h2>3 · One life</h2><p class="note">The same person at four ages. Only proportions, posture, and hair change.</p><div class="row" id="life"></div></div>
+  <div><h2>4 · Portraits</h2><p class="note">The same figures cropped for menus and lists.</p><div class="row" id="port" style="flex-wrap:wrap"></div></div>
+</div>
+
+<h2>5 · In a scene</h2>
+<p class="note">Figures composed into an event header: “The Oath”.</p>
+<div id="scene"></div>
+
+<script src="rig.js"></script>
+<script>
+const FIG = {}; for (const k in CH) FIG[k] = figure(CH[k]);
+const cell = (svg, title, note) => `<div class="cell">${svg}${title ? `<b>${title}</b>` : ''}${note ? `<i>${note}</i>` : ''}</div>`;
+
+// 1 poses
+document.getElementById('poses').innerHTML = [
+  ['knight', 'Knight', 'at rest, hands on the pommel'], ['pilgrim', 'Pilgrim', 'walking, leaning on the staff'], ['huntress', 'Huntress', 'weight on one hip, looking off', true],
+  ['lore', 'Lorekeeper', 'reading'], ['penitent', 'Penitent', 'kneeling', true], ['queen', 'Queen', 'addressing someone'],
+].map(([k, t, n, m]) => cell(panel(FIG[k], STY.study, { w: 185, mirror: m }), t, n)).join('');
+
+// 2 hybrids
+const HY = [
+  ['mini', 'Miniature', 'The starting point: flat pigment, ink line, gold ground.'],
+  ['model', 'Modelled miniature', 'The same paint with a light side and a shadow side. Forms turn; the line gets thinner.'],
+  ['day', 'Miniature in daylight', 'Modelled paint under an open sky instead of a patterned ground.'],
+  ['shadow', 'Shadowed on gold', 'Pigment half sunk into shadow, with only the lit edges at full strength.'],
+  ['dusk', 'Dusk', 'Colors cooled and darkened, a warm rim on the side of the low sun.'],
+  ['half', 'Half-light', 'One side lit by fire, the other lost in the dark.'],
+  ['backlit', 'Backlit color', 'A silhouette that keeps its colors, deep inside and bright along the edges.'],
+  ['gilt', 'Gilded silhouette', 'Dark figure, gold line, and a miniature’s frame and star ground.'],
+  ['edge', 'Edge-lit silhouette', 'The other end: almost black, thin colored edges, a glowing sky.'],
+];
+document.getElementById('hyb').innerHTML = HY.map(([s, t, n], i) => `<div class="card"><div class="pair">${panel(FIG.knight, STY[s], { w: 168 })}${panel(FIG.pilgrim, STY[s], { w: 168 })}</div><h3><b>${i + 1}</b>${t}</h3><p>${n}</p></div>`).join('');
+
+// 3 one life
+document.getElementById('life').innerHTML = [['child', 'Child'], ['youth', 'Youth'], ['knight', 'Prime'], ['elder', 'Elder']].map(([k, t]) => cell(panel(FIG[k], STY.day, { w: 138 }), t)).join('');
+
+// 4 portraits
+document.getElementById('port').innerHTML = [
+  ['knight', STY.model, '#23417f'], ['huntress', STY.model, '#7a2a22', true], ['queen', STY.model, '#d4a838'], ['lore', STY.model, '#2f5a48'],
+  ['pilgrim', STY.dusk, '#8c4a6a'], ['elder', STY.dusk, '#5a3a5a'], ['knight', STY.gilt, '#0f1730'], ['huntress', STY.backlit, '#c8502e', true],
+].map(([k, st, bg, m]) => cell(portrait(FIG[k], st, { w: 112, bg, mirror: m }))).join('');
+
+// 5 scene
+(function () {
+  const st = STY.day, Wd = 300, Hd = 104, gy = 90, place = (k, x, s, m) => { const f = drawFig(FIG[k], st, { mirror: m }), ty = gy - G * s;
+    return { defs: f.defs, svg: `<ellipse cx="${x + 50 * s}" cy="${gy + .6}" rx="${20 * s}" ry="${2 * s}" fill="#22301c" opacity=".4"/><g transform="${m ? `translate(${x + 100 * s} ${ty}) scale(${-s} ${s})` : `translate(${x} ${ty}) scale(${s})`}">${f.body}</g>` }; };
+  const cast = [place('pilgrim', 14, .5), place('queen', 92, .6), place('penitent', 140, .6, true), place('knight', 196, .6, true)];
+  const keep = `<g fill="#9fb0a8"><path d="M226 52h30v22h-30zM222 46h8v28h-8zM252 44h9v30h-9zM236 40h10v14h-10z"/><path d="M222 46v-3h2v2h2v-2h2v3zM252 44v-3h2.2v2h2.4v-2h2.2v3zM236 40v-3h2.4v2h2.6v-2h2.4v3z"/></g><path d="M240.6 31v6M240.6 31l5 1.6-5 1.6" stroke="#8c2a1c" stroke-width=".8" fill="#c23a2a"/>`;
+  let trees = ''; [[20, 76, 1], [31, 78, .8], [272, 77, 1.1], [284, 79, .85], [176, 73, .6]].forEach(([x, y, s]) => { trees += `<path d="M${x} ${y}c${-4 * s} ${-5 * s} ${-2 * s} ${-15 * s} 0 ${-20 * s}c${2 * s} ${5 * s} ${4 * s} ${15 * s} 0 ${20 * s}z" fill="#4a6e4a"/><path d="M${x} ${y}v${3 * s}" stroke="#4a3826" stroke-width="${.8 * s}"/>`; });
+  document.getElementById('scene').innerHTML = `<svg width="1120" height="${1120 * Hd / Wd}" viewBox="0 0 ${Wd} ${Hd}"><defs><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb6d6"/><stop offset=".6" stop-color="#d3e2da"/><stop offset=".86" stop-color="#f0e6c4"/></linearGradient>${cast.map(c => c.defs).join('')}</defs>
+    <rect width="${Wd}" height="${Hd}" fill="url(#bs)"/><circle cx="64" cy="22" r="7" fill="#fff6d8" opacity=".9"/>${hill(66, 7, 1.2, '#b4c8b4', Wd, Hd)}${hill(74, 5, 3.4, '#93b08c', Wd, Hd)}${keep}${hill(82, 3, 5.2, '#789a6c', Wd, Hd)}${trees}${hill(88.5, 1.2, .4, '#5f8552', Wd, Hd)}
+    ${cast.map(c => c.svg).join('')}<rect x="1.2" y="1.2" width="${Wd - 2.4}" height="${Hd - 2.4}" fill="none" stroke="#b08a2e" stroke-width=".9"/><rect x="3" y="3" width="${Wd - 6}" height="${Hd - 6}" fill="none" stroke="#b08a2e" stroke-width=".3"/></svg>`;
+})();
+</script>
+</body>
+</html>
