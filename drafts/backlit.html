@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas — art drafts, round 3: backlit</title>
+<style>
+  :root { --bg:#100d13; --panel:#17131b; --line:#2e2634; --ink:#e6dcc6; --dim:#9c917b; --gold:#d9ad4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,'Palatino Linotype',serif; width:1200px; padding:30px 40px 40px; }
+  h1 { font-size:30px; margin:0 0 4px; letter-spacing:.14em; font-weight:normal; color:var(--gold); }
+  .sub { color:var(--dim); margin:0 0 24px; font-size:15px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:18px 24px 22px; margin-bottom:18px; }
+  h2 { font-size:19px; margin:0 0 4px; font-weight:normal; }
+  h2 b { color:var(--gold); font-weight:normal; margin-right:10px; }
+  .note { color:var(--dim); font-size:14px; margin:0 0 16px; }
+  canvas { image-rendering:pixelated; display:block; }
+  .row { display:flex; gap:16px; align-items:flex-end; }
+  .well { background:#0a080c; border:1px solid #241d2a; }
+  .cap { text-align:center; font-size:12.5px; color:var(--dim); margin-top:7px; }
+  .cap b { display:block; color:var(--ink); font-weight:normal; font-size:14px; }
+  .tiles { display:flex; gap:12px; }
+  .tile { width:204px; background:#0d0a10; border:1px solid #2a2230; border-top:2px solid var(--rc); padding:0 0 12px; position:relative; }
+  .tile .art { width:202px; height:120px; display:flex; justify-content:center; align-items:center; background:#08060a; border-bottom:1px solid #241d2a; }
+  .tile .rar { font:9.5px/1 Verdana,sans-serif; letter-spacing:.2em; text-transform:uppercase; color:var(--rc); margin:10px 12px 5px; }
+  .tile h4 { margin:0 12px 8px; font-size:16px; font-weight:normal; color:var(--ink); }
+  .tile .mech { font:12px/1.45 Verdana,sans-serif; margin:0 12px 7px; color:#cfc6b1; }
+  .tile .flav { margin:0 12px; font-size:12.5px; font-style:italic; color:#857b68; }
+  .fates { display:flex; gap:16px; }
+  .fate { width:170px; background:#0d0a10; border:1px solid #6d5a2c; outline:1px solid #3a3018; outline-offset:3px; margin:4px; padding:8px 8px 12px; text-align:center; }
+  .fate .num { font-size:12px; letter-spacing:.3em; color:var(--gold); margin-bottom:7px; }
+  .fate .art { border:1px solid #2a2230; }
+  .fate h4 { margin:10px 0 6px; font-size:14px; letter-spacing:.2em; font-weight:normal; color:var(--gold); }
+  .fate p { margin:0; font:11.5px/1.45 Verdana,sans-serif; color:#cfc6b1; }
+  .fate p i { font-family:Georgia,serif; font-size:12.5px; color:#857b68; display:block; margin-top:6px; }
+  .events { display:flex; gap:14px; }
+  .event { width:356px; background:#0d0a10; border:1px solid #2a2230; }
+  .event h4 { margin:12px 14px 6px; font-size:17px; font-weight:normal; }
+  .event .txt { margin:0 14px 12px; font-size:13.5px; line-height:1.45; color:#bdb39d; }
+  .opt { margin:0 10px 6px; padding:7px 10px; border:1px solid #2a2230; background:#141018; font-size:13px; display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+  .opt span { font:11px/1.2 Verdana,sans-serif; white-space:nowrap; }
+  .bad { color:#d0646a; } .good { color:#8fbf7a; } .odd { color:#d9ad4a; }
+  .event .pad { height:6px; }
+</style>
+</head>
+<body>
+<h1>GRAVITAS</h1>
+<p class="sub">Art drafts, round 3 — the shadow-play direction, opened up: every material keeps its own color, backdrops vary, and darkness is a dial.</p>
+
+<section><h2><b>1</b>Backlit figures</h2>
+<p class="note">Finer pixels than round 2, no cartoon outline. Steel reads as steel and cloth as cloth; the backdrop sets the mood and changes shape and palette per figure.</p>
+<div class="row" id="figs"></div></section>
+
+<section><h2><b>2</b>The darkness dial</h2>
+<p class="note">One setting controls how much the shadows swallow. The same figure at three levels; the middle one is what section 1 uses.</p>
+<div class="row" id="dial"></div></section>
+
+<section><h2><b>3</b>Items and rarity</h2>
+<p class="note">Items redrawn at higher resolution with the same lighting. Rarity sits in a thin top rule and the label, not in a glowing frame.</p>
+<div class="tiles" id="tiles"></div></section>
+
+<section><h2><b>4</b>Events</h2>
+<p class="note">A generated scene plus a figure makes an event header. Three options, each with its price stated up front.</p>
+<div class="events" id="events"></div></section>
+
+<section><h2><b>5</b>Angle and framing</h2>
+<p class="note">The same shape definitions, seen differently: from below, in close portrait, tilted, and from behind. No figure has to be a flat front view.</p>
+<div class="row" id="angles"></div></section>
+
+<section><h2><b>6</b>Daylight</h2>
+<p class="note">The same generator with the lamp turned up. A serious world, not a permanently dark one: morning, noon, and autumn sit beside dusk and night.</p>
+<div class="row" id="dayscenes" style="margin-bottom:16px"></div>
+<div class="row" id="dayfigs"></div></section>
+
+<section><h2><b>7</b>Fate cards</h2>
+<p class="note">The side deck, in the same finish.</p>
+<div class="fates" id="fates"></div></section>
+
+<script src="gen.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function cell(parent, canvas, title, sub) { const d = document.createElement('div'), wl = document.createElement('div'); wl.className = 'well'; wl.appendChild(canvas); d.appendChild(wl);
+  d.insertAdjacentHTML('beforeend', `<div class="cap"><b>${title}</b>${sub || ''}</div>`); parent.appendChild(d); }
+
+// ---------- 1: figures ----------
+const SET = [
+  ['wanderer', 'rune', 'moon', 'disc', 'Wanderer', 'moon disc'],
+  ['knight', 'blood', 'ember', 'arch', 'Sworn knight', 'ember arch'],
+  ['wraith', 'pact', 'witch', 'ring', 'Creditor wraith', 'eclipse ring'],
+  ['horned', 'wild', 'moss', 'mist', 'The Horned One', 'marsh light'],
+];
+for (const [f, src, sky, bd, name, sub] of SET) cell($('figs'), toCanvas(shade(FIG[f], { k:1.5, source:src, sky, backdrop:bd, ground:true }), 3), name, sub);
+// same figure, other allegiances: palette is data, not redrawing
+cell($('figs'), toCanvas(shade(FIG.knight, { k:1.5, source:'divine', sky:'gold', backdrop:'disc', ground:true }), 2), 'Same knight', 'divine, gold disc');
+
+// ---------- 2: dial ----------
+for (const [lvl, name] of [[1.0, 'Deep'], [0.5, 'Balanced'], [0.08, 'Open']]) {
+  cell($('dial'), toCanvas(shade(FIG.knight, { k:1.5, source:'blood', sky:'ember', backdrop:'arch', ground:true, shadow:lvl }), 2), name, 'knight');
+  cell($('dial'), toCanvas(shade(FIG.wraith, { k:1.5, source:'pact', sky:'witch', backdrop:'ring', ground:true, shadow:lvl }), 2), name, 'wraith');
+}
+
+// ---------- 3: items ----------
+const RAR = { Common:'#8f8a7f', Uncommon:'#5f9c59', Rare:'#4a86c8', Epic:'#9a62d0', Legendary:'#dba037' };
+const TILES = [
+  ['Common', 'sword', 'rune', 'ash', 'Notched Sword', '+3 Might.', 'Somebody else’s problem, once.'],
+  ['Uncommon', 'flask', 'wild', 'moss', 'Ditchwater Draught', 'Restore 12 Health.', 'Cures the fever. Occasionally the feverish.'],
+  ['Rare', 'runestone', 'rune', 'moon', 'Warding Stone', 'Negate the first wound of each fight.', 'Cold to the touch. Colder at night.'],
+  ['Epic', 'amulet', 'pact', 'witch', 'The Lender’s Eye', 'Enemy intents are always shown. +1 Debt each year.', 'It appraises you back.'],
+  ['Legendary', 'skull', 'divine', 'gold', 'Saint Orrin’s Skull', 'Once per life, refuse death. +5 Gravitas.', 'He was not finished. Neither are you.'],
+];
+for (const [rar, item, src, sky, name, mech, flav] of TILES) {
+  const d = document.createElement('div'); d.className = 'tile'; d.style.setProperty('--rc', RAR[rar]);
+  const a = document.createElement('div'); a.className = 'art'; a.appendChild(toCanvas(shade(ITEM[item], { k:1.5, source:src, sky, backdrop:'disc', shadow:0.3 }), 2)); d.appendChild(a);
+  d.insertAdjacentHTML('beforeend', `<div class="rar">${rar}</div><h4>${name}</h4><p class="mech">${mech}</p><p class="flav">${flav}</p>`);
+  $('tiles').appendChild(d);
+}
+
+// ---------- 4: events (scene + figure) ----------
+const EV = [
+  { seed:583, pal:PALS.red, feat:[null, null, 'stones', null], fig:'wraith', src:'pact', rim:'#8a3a44', title:'A Debt Comes Calling',
+    txt:'It has your name, your seal, and a fair idea of where you sleep.',
+    opts:[['Pay in full', '−40 Coin', 'bad'], ['Pay in blood', '−8 Health, −1 Debt', 'bad'], ['Refuse', 'Fight. +2 Gravitas if you live', 'odd']] },
+  { seed:311, pal:PALS.dusk, feat:[null, 'keep', null, 'pines'], fig:'knight', src:'blood', rim:'#c0704a', title:'The Toll at Kelwick',
+    txt:'The toll depends on how you look. You look expensive.',
+    opts:[['Pay', '−15 Coin', 'bad'], ['Talk him down', 'Guile, 60%', 'odd'], ['Take the long road', '+2 weeks', 'bad']] },
+  { seed:947, pal:PALS.night, feat:[null, null, 'pines', 'pines'], fig:'horned', src:'wild', rim:'#3f6a8c', title:'Something in the Pines',
+    txt:'It watched for three nights. Tonight it stepped into the firelight.',
+    opts:[['Offer it meat', '−2 Provisions, gain Mark of the Wild', 'good'], ['Stand your ground', 'Resolve, 45%', 'odd'], ['Run', 'Lose a random item', 'bad']] },
+];
+for (const e of EV) {
+  const sc = scene(e.seed, e.pal, e.feat, 178, 74), fg = shade(FIG[e.fig], { k:1, source:e.src, shadow:0.62, rimColor:e.rim });
+  const ox = 14, oy = sc.h - fg.h - 1;
+  composite(sc, fg, ox, oy);
+  const d = document.createElement('div'); d.className = 'event'; d.appendChild(toCanvas(sc, 2));
+  d.insertAdjacentHTML('beforeend', `<h4>${e.title}</h4><p class="txt">${e.txt}</p>` + e.opts.map(o => `<div class="opt">${o[0]}<span class="${o[2]}">${o[1]}</span></div>`).join('') + '<div class="pad"></div>');
+  $('events').appendChild(d);
+}
+
+// ---------- angle and framing ----------
+cell($('angles'), toCanvas(shade(FIG.knight, { k:1.5, source:'blood', sky:'ember', backdrop:'arch', taper:0.75, zoom:1.08, cy:30, ground:92 }), 3), 'From below', 'the knight looms');
+cell($('angles'), toCanvas(shade(FIG.horned, { k:1.5, source:'wild', sky:'moss', backdrop:'disc', zoom:2.5, cx:25, cy:11, rot:-8 }), 3), 'Close portrait', 'tilted, off-center');
+cell($('angles'), toCanvas(shade(FIG.wraith, { k:1.5, source:'pact', sky:'witch', backdrop:'ring', zoom:1.5, rot:11, cx:22, cy:24, taper:-0.5 }), 3), 'Leaning in', 'seen from above');
+{ const sc = scene(311, PALS.morning, [null, 'keep', 'pines', null], 84, 96), fg = shade(FIG.back, { k:1, source:'rune', shadow:0.05, day:true, rim:false });
+  cell($('angles'), toCanvas(composite(sc, fg, 4, sc.h - fg.h), 3), 'From behind', 'the road ahead'); }
+{ const wrap = document.createElement('div'); wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+  for (const [it, o] of [['sword', { rot:147, zoom:1.15, cy:14, ground:40, sky:'ash', backdrop:'disc', shadow:0.3 }], ['skull', { rot:-16, zoom:1.25, sky:'gold', backdrop:'disc', shadow:0.3 }], ['flask', { rot:24, zoom:1.2, sky:'moss', backdrop:'disc', shadow:0.3 }]]) {
+    const w = document.createElement('div'); w.className = 'well'; w.appendChild(toCanvas(shade(ITEM[it], Object.assign({ k:1.5 }, o)), 2)); wrap.appendChild(w); }
+  const d = document.createElement('div'); d.appendChild(wrap); d.insertAdjacentHTML('beforeend', '<div class="cap"><b>Items</b>planted, cocked, tipped</div>'); $('angles').appendChild(d); }
+
+// ---------- daylight ----------
+for (const [seed, pal, feat, name] of [[311, PALS.morning, [null, 'keep', null, 'pines'], 'Morning'], [947, PALS.noon, [null, null, 'pines', 'pines'], 'Noon'], [583, PALS.autumn, [null, 'keep', null, 'stones'], 'Autumn afternoon']])
+  cell($('dayscenes'), toCanvas(scene(seed, pal, feat, 174, 66), 2), name);
+for (const [f, src, sky, name] of [['knight', 'blood', 'noon', 'Sworn knight'], ['wanderer', 'rune', 'dawn', 'Wanderer'], ['horned', 'wild', 'autumn', 'The Horned One'], ['knight', 'divine', 'dawn', 'Knight, divine'], ['back', 'wild', 'noon', 'Traveler']])
+  cell($('dayfigs'), toCanvas(shade(FIG[f], { k:1.5, source:src, sky, backdrop:'sky', shadow:0, day:true, rim:false, ground:true, groundColor:'#3a4a34' }), 2), name, 'daylight');
+
+// ---------- fate cards ----------
+const FATES = [
+  ['VII', 'wraith', 'pact', 'witch', 'ring', 'THE CREDITOR', 'Succeed at one decision outright. Gain 2 Debt.', 'Everything is affordable. That is the trouble.'],
+  ['III', 'knight', 'divine', 'gold', 'arch', 'THE OATH', 'Ignore a wound. You may not flee for a year.', 'Easy to swear. Heavy to carry.'],
+  ['XII', 'horned', 'wild', 'moss', 'disc', 'THE HUNT', 'Skip a journey’s dangers. Something follows.', 'It does not hurry. It never has to.'],
+  ['I', 'wanderer', 'rune', 'ash', 'mist', 'THE ROAD', 'Leave at once. Whatever was owed here stays owed.', 'Not an answer. A postponement.'],
+];
+for (const [num, fig, src, sky, bd, name, mech, flav] of FATES) {
+  const d = document.createElement('div'); d.className = 'fate'; d.insertAdjacentHTML('beforeend', `<div class="num">${num}</div>`);
+  const a = document.createElement('div'); a.className = 'art'; a.appendChild(toCanvas(shade(FIG[fig], { k:1.5, source:src, sky, backdrop:bd, ground:true }), 2)); d.appendChild(a);
+  d.insertAdjacentHTML('beforeend', `<h4>${name}</h4><p>${mech}<i>${flav}</i></p>`); $('fates').appendChild(d);
+}
+</script>
+</body>
+</html>

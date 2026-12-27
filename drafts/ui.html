@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas — interface proposals</title>
+<style>
+  @font-face { font-family:'EB Garamond'; src:url(fonts/eb-garamond-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'EB Garamond'; src:url(fonts/eb-garamond-latin-400-italic.woff2); font-weight:400; font-style:italic; }
+  @font-face { font-family:'EB Garamond'; src:url(fonts/eb-garamond-latin-600-normal.woff2); font-weight:600; }
+  @font-face { font-family:'Cormorant Garamond'; src:url(fonts/cormorant-garamond-latin-500-normal.woff2); font-weight:500; }
+  @font-face { font-family:'Cormorant Garamond'; src:url(fonts/cormorant-garamond-latin-500-italic.woff2); font-weight:500; font-style:italic; }
+  @font-face { font-family:'Cormorant Garamond'; src:url(fonts/cormorant-garamond-latin-700-normal.woff2); font-weight:700; }
+  @font-face { font-family:'Cinzel'; src:url(fonts/cinzel-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'Cinzel'; src:url(fonts/cinzel-latin-600-normal.woff2); font-weight:600; }
+  @font-face { font-family:'IM Fell English'; src:url(fonts/im-fell-english-latin-400-normal.woff2); }
+  @font-face { font-family:'IM Fell English'; src:url(fonts/im-fell-english-latin-400-italic.woff2); font-style:italic; }
+  @font-face { font-family:'IM Fell English SC'; src:url(fonts/im-fell-english-sc-latin-400-normal.woff2); }
+  @font-face { font-family:'Spectral'; src:url(fonts/spectral-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'Spectral'; src:url(fonts/spectral-latin-400-italic.woff2); font-weight:400; font-style:italic; }
+  @font-face { font-family:'Spectral'; src:url(fonts/spectral-latin-600-normal.woff2); font-weight:600; }
+  @font-face { font-family:'Alegreya Sans'; src:url(fonts/alegreya-sans-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'Alegreya Sans'; src:url(fonts/alegreya-sans-latin-500-normal.woff2); font-weight:500; }
+  @font-face { font-family:'Alegreya Sans'; src:url(fonts/alegreya-sans-latin-700-normal.woff2); font-weight:700; }
+  @font-face { font-family:'Uncial Antiqua'; src:url(fonts/uncial-antiqua-latin-400-normal.woff2); }
+
+  * { box-sizing:border-box; }
+  body { margin:0; background:#100d13; color:#e6dcc6; font-family:Georgia,serif; width:1200px; padding:30px 40px 44px; }
+  h1 { font:400 30px 'Cinzel',serif; margin:0 0 4px; letter-spacing:.16em; color:#d9ad4a; }
+  .sub { color:#9c917b; margin:0 0 26px; font:16px 'EB Garamond',serif; }
+  .prop { margin:0 0 8px; display:flex; align-items:baseline; gap:14px; }
+  .prop b { font:400 21px 'EB Garamond',serif; color:#e6dcc6; }
+  .prop b i { color:#d9ad4a; font-style:normal; margin-right:10px; }
+  .prop span { font:15px 'EB Garamond',serif; color:#9c917b; }
+  .spec { font:13px 'Alegreya Sans',sans-serif; color:#7d7462; margin:8px 0 30px; letter-spacing:.03em; }
+  canvas { image-rendering:pixelated; display:block; }
+
+  /* ---------- shared skeleton ---------- */
+  .ui { display:grid; grid-template-columns:292px 482px 270px; gap:18px; padding:19px; width:1120px; }
+  .idrow { display:flex; gap:14px; align-items:flex-start; }
+  .attr { display:flex; align-items:center; gap:10px; }
+  .attr .an { width:74px; } .attr .pips { display:flex; gap:3px; flex:1; } .attr .av { width:18px; text-align:right; }
+  .clocks { display:flex; justify-content:space-between; text-align:center; }
+  .clock svg { display:block; margin:0 auto 3px; }
+  .traits { display:flex; flex-wrap:wrap; gap:6px; }
+  .opt { display:flex; align-items:center; gap:10px; }
+  .opt .ol { flex:1; } .opt .chips { display:flex; gap:6px; }
+  .c { white-space:nowrap; font-weight:normal; }
+  .tip .tart { display:flex; justify-content:center; }
+  .btns { display:flex; flex-direction:column; gap:8px; }
+  button { cursor:pointer; }
+
+  /* ================= A · CHRONICLE ================= */
+  .vellum { background:radial-gradient(ellipse at 50% 40%, #f1e8d0 0%, #e9dcbd 70%, #dccba6 100%); color:#2a2018; font:17px/1.35 'EB Garamond',serif; border:1px solid #4a3826; box-shadow:0 0 0 4px #e3d5b3, 0 0 0 5px #4a3826; margin:5px; }
+  .vellum .phead { display:flex; align-items:center; gap:10px; font:14px 'IM Fell English SC',serif; letter-spacing:.14em; margin-bottom:12px; color:#4a3826; }
+  .vellum .phead::before, .vellum .phead::after { content:''; flex:1; height:3px; border-top:1px solid #4a3826; border-bottom:1px solid #4a3826; }
+  .vellum .portrait { border:1px solid #2a2018; outline:1px solid #b08a2e; outline-offset:2px; margin:3px; }
+  .vellum h3 { font:400 27px/1.05 'IM Fell English',serif; margin:2px 0 4px; }
+  .vellum .meta { font-style:italic; font-size:15.5px; color:#5a4630; line-height:1.25; }
+  .vellum .grav { margin-top:6px; display:flex; align-items:baseline; gap:8px; } .vellum .grav span { font:13px 'IM Fell English SC',serif; letter-spacing:.14em; } .vellum .grav b { font:400 38px/1 'IM Fell English',serif; color:#8c2a1c; }
+  .vellum .attrs { margin:14px 0 14px; border-top:1px solid #4a382655; padding-top:10px; }
+  .vellum .attr { padding:2.5px 0; } .vellum .an { font:14px 'IM Fell English SC',serif; letter-spacing:.08em; }
+  .vellum .pip { width:8px; height:8px; transform:rotate(45deg); border:1px solid #2a2018; margin:0 1.5px; } .vellum .pip.on { background:#2a2018; }
+  .vellum .av { font:700 16px 'Alegreya Sans',sans-serif; }
+  .vellum .clocks { border-top:1px solid #4a382655; padding-top:12px; margin-bottom:12px; }
+  .vellum .clock { font:12.5px 'IM Fell English SC',serif; letter-spacing:.1em; } .vellum .clock em { display:block; font:italic 14px 'EB Garamond',serif; letter-spacing:0; color:#5a4630; }
+  .vellum .ring-bg { stroke:#2a201833; } .vellum .ring-fg { stroke:#8c2a1c; } .vellum .ring-t { fill:#2a2018; font:400 15px 'IM Fell English',serif; }
+  .vellum .trait { font:13.5px 'IM Fell English SC',serif; letter-spacing:.05em; border:1px solid #2a2018; padding:1px 8px 2px; background:#f4ecd8; }
+  .vellum .banner { border:1px solid #2a2018; }
+  .vellum .kicker { font:italic 15px 'EB Garamond',serif; color:#8c2a1c; margin:11px 0 0; }
+  .vellum .event h3 { font-size:31px; margin:0 0 6px; }
+  .vellum .txt { margin:0 0 12px; font-size:17.5px; }
+  .vellum .txt::first-letter { font:38px/0.8 'Uncial Antiqua',serif; color:#8c2a1c; float:left; padding:5px 6px 0 0; }
+  .vellum .opt { border-top:1px dotted #4a3826; padding:7px 4px; } .vellum .opt:last-child { border-bottom:1px dotted #4a3826; }
+  .vellum .opt i { font:400 16px 'IM Fell English',serif; color:#8c2a1c; width:22px; font-style:normal; }
+  .vellum .opt u { text-decoration:none; border-bottom:1px solid #b08a2e; }
+  .vellum .opt.fate { background:linear-gradient(90deg,#e9d49a66,transparent); }
+  .vellum .c { font:700 13.5px 'Alegreya Sans',sans-serif; padding:1px 7px; border-radius:2px; }
+  .vellum .cost { color:#8c2a1c; background:#8c2a1c14; } .vellum .gain { color:#2f5a2a; background:#2f5a2a14; } .vellum .check { color:#6b4e08; background:#b08a2e22; }
+  .vellum .tip { border:1px solid #2a2018; outline:1px solid #2a2018; outline-offset:2px; margin:3px 3px 16px; padding:12px 14px 13px; background:#f4ecd8; }
+  .vellum .rar { font:12.5px 'IM Fell English SC',serif; letter-spacing:.14em; color:#6a3a90; margin-top:8px; }
+  .vellum h4 { font:400 23px/1.1 'IM Fell English',serif; margin:1px 0 7px; }
+  .vellum .mech { font:15px/1.4 'Alegreya Sans',sans-serif; margin:0 0 7px; } .vellum .mech u { text-decoration:none; border-bottom:1px dotted #2a2018; } .vellum .mech b { padding:0; background:none; }
+  .vellum .flav { font-style:italic; margin:0; color:#5a4630; }
+  .vellum button { font:15px 'IM Fell English SC',serif; letter-spacing:.14em; padding:8px; border:1px solid #2a2018; background:#f4ecd8; color:#2a2018; }
+  .vellum button.pri { background:#8c2a1c; color:#f6eed8; border-color:#5e1a10; } .vellum button.off { opacity:.4; }
+
+  /* ================= B · BRONZE AND SLATE ================= */
+  .bronze { background:linear-gradient(#1c2027,#14171c); color:#d6d2c9; font:15.5px/1.45 'Spectral',serif; border:1px solid #2c323c; }
+  .bronze .col > .panel, .bronze .sheet, .bronze .event, .bronze .tip { background:#20252d; border:1px solid #343b47; border-top:2px solid #b08d57; }
+  .bronze .sheet { padding:13px 15px 15px; } .bronze .event { padding:0 0 12px; }
+  .bronze .phead { font:400 11.5px 'Cinzel',serif; letter-spacing:.34em; color:#c9a467; text-transform:uppercase; margin-bottom:12px; }
+  .bronze .portrait { border:1px solid #4a5260; }
+  .bronze h3 { font:600 19px/1.15 'Cinzel',serif; letter-spacing:.05em; color:#efe2c6; margin:2px 0 5px; }
+  .bronze .meta { font-size:13.5px; color:#9aa0a8; line-height:1.35; }
+  .bronze .grav { margin-top:8px; display:flex; align-items:baseline; gap:9px; } .bronze .grav span { font:11px 'Cinzel',serif; letter-spacing:.28em; text-transform:uppercase; color:#c9a467; } .bronze .grav b { font:400 36px/1 'Cinzel',serif; color:#e6c887; }
+  .bronze .attrs { margin:14px 0; } .bronze .attr { padding:3px 0; } .bronze .an { font:500 13px 'Alegreya Sans',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#aab0b8; }
+  .bronze .pip { flex:1; height:5px; background:#343b47; } .bronze .pip.on { background:linear-gradient(#d9b877,#a98549); }
+  .bronze .av { font:700 15px 'Alegreya Sans',sans-serif; color:#efe2c6; }
+  .bronze .clocks { margin-bottom:14px; padding:12px 0 0; border-top:1px solid #343b47; }
+  .bronze .clock { font:500 11.5px 'Alegreya Sans',sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#aab0b8; } .bronze .clock em { display:block; font:italic 13px 'Spectral',serif; letter-spacing:0; text-transform:none; color:#7f8690; }
+  .bronze .ring-bg { stroke:#343b47; } .bronze .ring-fg { stroke:#c9a467; } .bronze .ring-t { fill:#efe2c6; font:600 12px 'Cinzel',serif; }
+  .bronze .trait { font:500 12px 'Alegreya Sans',sans-serif; letter-spacing:.1em; text-transform:uppercase; background:#2a303a; border:1px solid #3d4553; padding:3px 8px; color:#c5c9cf; }
+  .bronze .kicker { font:500 11.5px 'Alegreya Sans',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#c9a467; margin:13px 16px 2px; }
+  .bronze .event h3 { font-size:23px; margin:0 16px 7px; }
+  .bronze .txt { margin:0 16px 13px; color:#bdb9b0; }
+  .bronze .opt { margin:0 12px 6px; padding:8px 11px; background:#262c36; border:1px solid #343b47; }
+  .bronze .opt i { font:600 12px 'Cinzel',serif; color:#c9a467; width:20px; font-style:normal; }
+  .bronze .opt u { text-decoration:none; color:#e6c887; }
+  .bronze .opt.fate { border-color:#7a6238; background:linear-gradient(90deg,#3a3020,#262c36); }
+  .bronze .c { font:700 12px 'Alegreya Sans',sans-serif; letter-spacing:.04em; padding:2px 8px; border-radius:10px; }
+  .bronze .cost { background:#4a2228; color:#f0a6a6; } .bronze .gain { background:#22402c; color:#a6dca8; } .bronze .check { background:#463a1c; color:#ecd08a; }
+  .bronze .tip { padding:12px 14px 14px; margin-bottom:14px; border-top-color:#9a62d0; background:#1b1f26; }
+  .bronze .rar { font:500 11px 'Alegreya Sans',sans-serif; letter-spacing:.22em; text-transform:uppercase; color:#b384e0; margin-top:9px; }
+  .bronze h4 { font:600 17px 'Cinzel',serif; letter-spacing:.04em; color:#efe2c6; margin:3px 0 8px; }
+  .bronze .mech { font:14.5px/1.45 'Alegreya Sans',sans-serif; margin:0 0 8px; color:#d6d2c9; } .bronze .mech u { text-decoration:none; border-bottom:1px dotted #9aa0a8; } .bronze .mech b { background:none; padding:0; color:#f0a6a6; }
+  .bronze .flav { font-style:italic; margin:0; color:#8a9098; font-size:14.5px; }
+  .bronze button { font:600 12.5px 'Cinzel',serif; letter-spacing:.24em; text-transform:uppercase; padding:10px; border:1px solid #7a6238; background:transparent; color:#d9b877; }
+  .bronze button.pri { background:linear-gradient(#d9b877,#a98549); color:#1b1f26; border-color:#e6c887; } .bronze button.off { opacity:.35; }
+
+  /* ================= C · HERALDIC ================= */
+  .herald { background:#e4e0d2; color:#1e2530; font:16px/1.4 'Alegreya Sans',sans-serif; border:1px solid #b9b29c; }
+  .herald .sheet, .herald .event, .herald .tip { background:#f8f5ec; border:1px solid #b9b29c; box-shadow:0 3px 0 #cfc8b2; }
+  .herald .phead { font:700 14.5px 'Cormorant Garamond',serif; letter-spacing:.26em; text-transform:uppercase; color:#f6e9c0; padding:7px 14px 6px; position:relative; margin-bottom:14px; }
+  .herald .phead::after { content:''; position:absolute; left:0; right:0; bottom:-6px; height:6px; background:repeating-linear-gradient(135deg,#c9a23a 0 6px,#f8f5ec 6px 12px); }
+  .herald .sheet .phead { background:#1f4e79; } .herald .event .phead { background:#8c2a2a; } .herald .tip .phead { background:#2f6a45; }
+  .herald .sheet .body { padding:6px 15px 15px; }
+  .herald .portrait { border:2px solid #1f4e79; }
+  .herald h3 { font:700 27px/1 'Cormorant Garamond',serif; margin:0 0 5px; }
+  .herald .meta { font-size:14.5px; color:#566070; line-height:1.3; }
+  .herald .grav { margin-top:8px; display:flex; align-items:center; gap:10px; } .herald .grav span { font:700 12px 'Alegreya Sans',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#566070; }
+  .herald .grav b { font:700 24px/1 'Cormorant Garamond',serif; color:#f6e9c0; background:#1f4e79; width:46px; height:52px; display:flex; align-items:center; justify-content:center; padding-bottom:8px; clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%); }
+  .herald .attrs { margin:14px 0; } .herald .attr { padding:3px 0; } .herald .an { font:700 13px 'Alegreya Sans',sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+  .herald .pip { width:10px; height:10px; border-radius:50%; border:1.5px solid #1f4e79; margin:0 1px; } .herald .pip.on { background:#1f4e79; }
+  .herald .av { font:700 19px 'Cormorant Garamond',serif; }
+  .herald .clocks { margin-bottom:14px; padding-top:12px; border-top:2px solid #e4e0d2; }
+  .herald .clock { font:700 12px 'Alegreya Sans',sans-serif; letter-spacing:.14em; text-transform:uppercase; } .herald .clock em { display:block; font:500 italic 15px 'Cormorant Garamond',serif; letter-spacing:0; text-transform:none; color:#566070; }
+  .herald .ring-bg { stroke:#dcd7c6; } .herald .clock:nth-child(1) .ring-fg { stroke:#8c2a2a; } .herald .clock:nth-child(2) .ring-fg { stroke:#1f4e79; } .herald .clock:nth-child(3) .ring-fg { stroke:#c9a23a; } .herald .ring-t { fill:#1e2530; font:700 15px 'Cormorant Garamond',serif; }
+  .herald .trait { font:700 11.5px 'Alegreya Sans',sans-serif; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; color:#f8f5ec; }
+  .herald .trait:nth-child(1) { background:#1f4e79; } .herald .trait:nth-child(2) { background:#8c2a2a; } .herald .trait:nth-child(3) { background:#5a3a7a; } .herald .trait:nth-child(4) { background:#2f6a45; }
+  .herald .event .phead { margin-bottom:6px; }
+  .herald .kicker { font:500 italic 16px 'Cormorant Garamond',serif; color:#8c2a2a; margin:12px 16px 0; }
+  .herald .event h3 { font-size:33px; margin:0 16px 6px; }
+  .herald .txt { margin:0 16px 13px; color:#39424f; }
+  .herald .opt { margin:0 14px 7px; padding:8px 11px; background:#fff; border:1px solid #cfc8b2; border-left:5px solid #1f4e79; }
+  .herald .opt:nth-child(2) { border-left-color:#c9a23a; } .herald .opt:nth-child(3) { border-left-color:#2f6a45; }
+  .herald .opt i { font:700 15px 'Cormorant Garamond',serif; width:22px; font-style:normal; color:#566070; }
+  .herald .opt .ol { font-weight:500; } .herald .opt u { text-decoration:none; border-bottom:2px solid #c9a23a; }
+  .herald .opt.fate { border-left-color:#5a3a7a; background:#f6f0fa; }
+  .herald .c { font:700 12.5px 'Alegreya Sans',sans-serif; padding:2px 8px; color:#fff; }
+  .herald .cost { background:#8c2a2a; } .herald .gain { background:#2f6a45; } .herald .check { background:#a37d12; }
+  .herald .event { padding-bottom:10px; }
+  .herald .tip { margin-bottom:16px; } .herald .tip .body { padding:6px 14px 14px; }
+  .herald .rar { font:700 11.5px 'Alegreya Sans',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#5a3a7a; margin-top:9px; }
+  .herald h4 { font:700 24px/1.05 'Cormorant Garamond',serif; margin:2px 0 7px; }
+  .herald .mech { margin:0 0 7px; font-size:15.5px; } .herald .mech u { text-decoration:none; border-bottom:1px dotted #1e2530; } .herald .mech b { background:none; color:#8c2a2a; padding:0; }
+  .herald .flav { font:500 italic 16.5px 'Cormorant Garamond',serif; margin:0; color:#566070; }
+  .herald button { font:700 13px 'Alegreya Sans',sans-serif; letter-spacing:.2em; text-transform:uppercase; padding:10px; border:none; border-bottom:3px solid #c9a23a; background:#1f4e79; color:#f8f5ec; }
+  .herald button.pri { background:#8c2a2a; } .herald button.off { background:#a9a594; border-bottom-color:#8f8b7c; }
+</style>
+</head>
+<body>
+<h1>GRAVITAS</h1>
+<p class="sub">Interface proposals — the same three panels in three styles. Type and frames are crisp vector; only the illustrations are pixel art.</p>
+
+<div class="prop"><b><i>A</i>Chronicle</b><span>Your life as a written record. Vellum, ink, a red initial, and gold used sparingly. Matches the paper map.</span></div>
+<div id="A"></div>
+<div class="spec">Titles: IM Fell English · Text: EB Garamond · Numbers and effects: Alegreya Sans · Initial: Uncial Antiqua</div>
+
+<div class="prop"><b><i>B</i>Bronze and slate</b><span>Cool, engraved, and restrained. Reads like a well-made instrument. Dark, but not grim.</span></div>
+<div id="B"></div>
+<div class="spec">Titles: Cinzel · Text: Spectral · Numbers and effects: Alegreya Sans</div>
+
+<div class="prop"><b><i>C</i>Heraldic</b><span>Bright stone and strong tinctures. Color carries meaning everywhere; the lightest of the three.</span></div>
+<div id="C"></div>
+<div class="spec">Titles: Cormorant Garamond · Text, numbers, and effects: Alegreya Sans</div>
+
+<script src="gen.js"></script>
+<script>
+const ATTR = [['Might', 6], ['Guile', 4], ['Lore', 7], ['Resolve', 5], ['Presence', 3]];
+const ring = (frac, txt) => `<svg width="52" height="52" viewBox="0 0 52 52"><circle class="ring-bg" cx="26" cy="26" r="21" fill="none" stroke-width="4"/><circle class="ring-fg" cx="26" cy="26" r="21" fill="none" stroke-width="4" stroke-dasharray="${(frac * 131.9).toFixed(1)} 200" transform="rotate(-90 26 26)"/><text class="ring-t" x="26" y="31" text-anchor="middle">${txt}</text></svg>`;
+function build(id, cls, o) {
+  const head = t => `<div class="phead">${t}</div>`;
+  const wrapB = (h) => o.bodyWrap ? `<div class="body">${h}</div>` : h;
+  const html = `<div class="ui ${cls}">
+  <div class="col sheet">${head('The Character')}${wrapB(`
+    <div class="idrow"><div class="portrait" data-slot="portrait"></div>
+      <div><h3>Edda of Hexby</h3><div class="meta">Age 41, prime of life</div><div class="meta">Kingdom of Brynworth</div>
+      <div class="grav"><span>Gravitas</span><b>37</b></div></div></div>
+    <div class="attrs">${ATTR.map(([n, v]) => `<div class="attr"><span class="an">${n}</span><span class="pips">${Array.from({ length:10 }, (_, i) => `<span class="pip${i < v ? ' on' : ''}"></span>`).join('')}</span><span class="av">${v}</span></div>`).join('')}</div>
+    <div class="clocks">
+      <div class="clock">${ring(0.56, '41')}Body<em>aging well</em></div>
+      <div class="clock">${ring(0.3, 'III')}World<em>uneasy</em></div>
+      <div class="clock">${ring(0.72, '37')}Name<em>watched</em></div></div>
+    <div class="traits"><span class="trait">Oathbound</span><span class="trait">Scarred</span><span class="trait">Owes the Lender</span><span class="trait">Wild-marked</span></div>`)}
+  </div>
+  <div class="col event">${o.eventHead ? head('An Event') : ''}<div class="banner" data-slot="banner"></div>
+    <div class="kicker">Autumn, year 23 · the Kelwick road</div><h3>The Toll at Kelwick</h3>
+    <p class="txt">The toll depends on how you look. You look expensive. The knight at the gate has already counted your rings, your horse, and the quality of your boots.</p>
+    <div class="opts">
+      <div class="opt"><i>I</i><span class="ol">Pay what he asks</span><span class="chips"><b class="c cost">−15 Coin</b></span></div>
+      <div class="opt"><i>II</i><span class="ol">Talk him down</span><span class="chips"><b class="c check">Guile 60%</b><b class="c gain">+1 Renown</b></span></div>
+      <div class="opt"><i>III</i><span class="ol">Take the long road</span><span class="chips"><b class="c cost">+2 weeks</b></span></div>
+      <div class="opt fate"><i>✦</i><span class="ol">Play <u>The Oath</u></span><span class="chips"><b class="c gain">Pass freely</b><b class="c cost">Bound 1 year</b></span></div>
+    </div></div>
+  <div class="col side"><div class="tip">${o.tipHead ? head('Carried') : ''}${wrapB(`<div class="tart" data-slot="item"></div>
+      <div class="rar">Epic · Trinket</div><h4>The Lender’s Eye</h4>
+      <p class="mech">Enemy <u>intents</u> are always shown.<br><b class="c cost">+1 Debt</b> at the turn of each year.</p><p class="flav">It appraises you back.</p>`)}</div>
+    <div class="btns"><button class="pri">Travel</button><button>Rest a season</button><button class="off">Trade</button></div></div>
+</div>`;
+  const root = document.getElementById(id); root.innerHTML = html;
+  const slot = n => root.querySelector(`[data-slot="${n}"]`);
+  slot('portrait').appendChild(toCanvas(shade(FIG.wanderer, Object.assign({ k:1.5, ow:60, oh:66, zoom:1.85, cx:24, cy:16.5, rot:-4, source:'rune' }, o.portrait)), 2));
+  const sc = scene(o.seed, o.pal, o.feat, 240, 78), fg = shade(FIG.knight, Object.assign({ k:1, source:'blood' }, o.fig));
+  slot('banner').appendChild(toCanvas(composite(sc, fg, 26, sc.h - fg.h - 1), 2));
+  slot('item').appendChild(toCanvas(shade(ITEM.amulet, Object.assign({ k:1.5, source:'pact', backdrop:'disc', sky:'witch', shadow:0.25 }, o.item)), 2));
+}
+build('A', 'vellum', { seed:311, pal:PALS.morning, feat:[null, 'keep', null, 'pines'], portrait:{ sky:'dawn', backdrop:'sky', day:true, shadow:0, rim:false }, fig:{ day:true, shadow:0.05, rim:false }, item:{ sky:'dawn', backdrop:'sky', day:true, shadow:0.05, rim:false } });
+build('B', 'bronze', { seed:311, pal:PALS.dusk, feat:[null, 'keep', null, 'pines'], portrait:{ sky:'moon', backdrop:'disc', shadow:0.4 }, fig:{ shadow:0.55, rimColor:'#c0704a' }, item:{} });
+build('C', 'herald', { seed:311, pal:PALS.noon, feat:[null, 'keep', null, 'pines'], bodyWrap:true, eventHead:true, tipHead:true, portrait:{ sky:'noon', backdrop:'sky', day:true, shadow:0, rim:false }, fig:{ day:true, shadow:0.05, rim:false }, item:{ sky:'noon', backdrop:'sky', day:true, shadow:0.05, rim:false } });
+</script>
+</body>
+</html>

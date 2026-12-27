@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas — map draft</title>
+<style>
+  :root { --bg:#131016; --ink:#e6dcc6; --dim:#9c917b; --gold:#d9ad4a; --paper:#e2d3aa; --pink:#2a1d12; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Georgia,'Palatino Linotype',serif; width:1200px; padding:30px 32px 36px; }
+  h1 { font-size:30px; margin:0 0 4px; letter-spacing:.14em; font-weight:normal; color:var(--gold); }
+  .sub { color:var(--dim); margin:0 0 20px; font-size:15px; }
+  h2 { font-size:18px; font-weight:normal; margin:26px 0 12px; }
+  canvas { image-rendering:pixelated; display:block; }
+  .mapwrap { position:relative; width:1120px; height:680px; margin:8px; border:1px solid var(--pink); outline:2px solid #6b5636; outline-offset:5px; overflow:hidden; background:#d9c9a0; }
+  .mapwrap canvas { position:absolute; left:0; top:0; width:1120px; height:680px; }
+  .vig { position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 52%, rgba(84,56,24,.38) 100%); pointer-events:none; }
+  .lab { position:absolute; transform:translate(-50%,0); font:13px Georgia,serif; font-variant:small-caps; letter-spacing:.05em; color:var(--pink); white-space:nowrap; background:rgba(230,217,178,.82); padding:0 5px 1px; border-radius:2px; box-shadow:0 0 0 1px rgba(59,43,29,.25); }
+  .lab.big { font-size:17px; letter-spacing:.08em; }
+  .lab.here { color:#8a2317; }
+  .region { position:absolute; transform:translate(-50%,-50%); font:italic 28px Georgia,serif; letter-spacing:.55em; color:#3b2b1d; opacity:.26; white-space:nowrap; }
+  .sea { position:absolute; transform:translate(-50%,-50%); font:italic 16px Georgia,serif; letter-spacing:.28em; color:#48606a; opacity:.8; white-space:nowrap; }
+  .wk { position:absolute; transform:translate(-50%,-50%); font:10px/1 Verdana,sans-serif; background:#2a1d12; color:#ecdfbc; padding:3px 6px; border-radius:8px; white-space:nowrap; }
+  .cart { position:absolute; border:1px solid var(--pink); outline:1px solid var(--pink); outline-offset:2px; background:var(--paper); padding:8px 16px 9px; color:var(--pink); text-align:center; }
+  .cart b { display:block; font-weight:normal; font-size:17px; letter-spacing:.16em; }
+  .cart span { font-size:12px; font-style:italic; color:#5a4630; }
+  svg.ov { position:absolute; left:0; top:0; }
+  .thumbs { display:flex; gap:16px; }
+  .thumbs div { border:1px solid #6b5636; }
+  .legend { display:flex; gap:22px; flex-wrap:wrap; font-size:13px; color:var(--dim); margin:14px 8px 0; }
+  .legend span { display:flex; align-items:center; gap:7px; }
+</style>
+</head>
+<body>
+<h1>GRAVITAS</h1>
+<p class="sub">Map draft — a region generated from one number. Terrain, rivers, settlements, roads, and names all come from the seed.</p>
+<div class="mapwrap" id="main"></div>
+<div class="legend" id="legend"></div>
+<h2>Two other seeds, same generator</h2>
+<div class="thumbs" id="thumbs"></div>
+
+<script>
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function noise2(seed) {
+  const h = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+  const sm = t => t * t * (3 - 2 * t);
+  return (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = sm(x - xi), yf = sm(y - yi);
+    const a = h(xi, yi), b = h(xi + 1, yi), c = h(xi, yi + 1), d = h(xi + 1, yi + 1); return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf; };
+}
+const fbm = (n, x, y, o) => { let s = 0, a = 0.5, f = 1, t = 0; for (let i = 0; i < o; i++) { s += n(x * f, y * f) * a; t += a; a *= 0.5; f *= 2; } return s / t; };
+const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const C = {
+  seaDeep:hex('#a3aa98'), sea:hex('#b3b7a1'), ripple:hex('#8b967f'), plain:hex('#dccba0'), forest:hex('#d3c898'), hill:hex('#d7c396'), mtn:hex('#cdb88d'),
+  ink:hex('#3b2b1d'), inkL:hex('#806749'), shade:hex('#9a8460'), light:hex('#e9dcb6'), gL:hex('#7f8c56'), gD:hex('#56643d'), gInk:hex('#343e27'),
+  river:hex('#567684'), road:hex('#8c3a28'), halo:hex('#e6d9b2'), red:hex('#8a2f22'),
+};
+const ICON = {
+  city: ['.....r.....','.....#.....','....###....','..#.#o#.#..','.####o####.','##oo#o#oo##','#ooo###ooo#','###########'],
+  town: ['..#...#..','.###.###.','##o###o##','#oo#o#oo#','#########'],
+  village: ['..#..','.###.','##o##','#o#o#','#####'],
+  keep: ['..#.#.#..','..#####..','..#ooo#..','..#o#o#..','#.#ooo#.#','###ooo###','#oo###oo#','#oo#o#oo#','#########'],
+  port: ['..###..','..#.#..','..###..','...#...','.#####.','...#...','#..#..#','#..#..#','.#####.'],
+  shrine: ['...#...','...#...','.#####.','...#...','...#...','...#...','..###..','.#####.'],
+  ruin: ['#.....#..','#..#..#..','#..#..#.#','#..#....#','#..#..#.#','#########'],
+  barrow: ['...###...','..#ooo#..','.#oo#oo#.','#oo###oo#','#########'],
+};
+const KIND = { city:'City', town:'Town', village:'Village', keep:'Keep', port:'Port', shrine:'Shrine', ruin:'Ruin', barrow:'Barrow' };
+const S1 = ['Var','Ost','Kel','Mor','Ash','Thal','Bryn','Dor','Hal','Ys','Gar','Wen','Cael','Rud','Sel','Thorn','Eld','Fen'];
+const S2 = ['neth','mar','wick','enna','gard','ric','owen','ath','holt','une','vane','emar','stead','mere','ford','by'];
+
+function generate(seed) {
+  const W = 560, H = 340, N = W * H, r = rng(seed);
+  const pick = a => a[Math.floor(r() * a.length)];
+  const nameOf = () => pick(S1) + pick(S2);
+  const nE = noise2(seed * 7 + 1), nM = noise2(seed * 13 + 5), nD = noise2(seed * 29 + 11);
+  const elev = new Float32Array(N), moist = new Float32Array(N);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const wx = (nD(x / 70, y / 70) - 0.5) * 0.6, wy = (nD(x / 70 + 40, y / 70 + 40) - 0.5) * 0.6;
+    const dx = (x / W - 0.5) * 2 + wx, dy = (y / H - 0.5) * 2 + wy;
+    const edge = Math.max(Math.abs(x / W - 0.5), Math.abs(y / H - 0.5)) * 2;
+    elev[y * W + x] = fbm(nE, x / 78, y / 78, 6) - 0.5 * (dx * dx + dy * dy) - Math.max(0, edge - 0.84) * 3;
+    moist[y * W + x] = fbm(nM, x / 55, y / 55, 4);
+  }
+  const seaL = Float32Array.from(elev).sort()[Math.floor(N * 0.57)];
+  const land = new Uint8Array(N); for (let i = 0; i < N; i++) land[i] = elev[i] > seaL ? 1 : 0;
+  const nb4 = (c, f) => { const x = c % W, y = (c / W) | 0; if (x > 0) f(c - 1); if (x < W - 1) f(c + 1); if (y > 0) f(c - W); if (y < H - 1) f(c + W); };
+  // land masses
+  const comp = new Int32Array(N).fill(-1), sizes = [];
+  for (let i = 0; i < N; i++) { if (!land[i] || comp[i] >= 0) continue; const id = sizes.length, st = [i]; let sz = 0; comp[i] = id;
+    while (st.length) { const c = st.pop(); sz++; nb4(c, n => { if (land[n] && comp[n] < 0) { comp[n] = id; st.push(n); } }); } sizes.push(sz); }
+  let main = 0; sizes.forEach((s, i) => { if (s > sizes[main]) main = i; });
+  for (let i = 0; i < N; i++) if (land[i] && sizes[comp[i]] < 45) land[i] = 0;
+  const bfs = src => { const d = new Int16Array(N).fill(-1), q = []; for (let i = 0; i < N; i++) if (src(i)) { d[i] = 0; q.push(i); }
+    for (let h = 0; h < q.length; h++) { const c = q[h]; nb4(c, n => { if (d[n] < 0) { d[n] = d[c] + 1; q.push(n); } }); } return d; };
+  const seaDist = bfs(i => land[i] === 1), landDist = bfs(i => land[i] === 0);
+  const le = [], lm = []; for (let i = 0; i < N; i++) if (land[i]) { le.push(elev[i]); lm.push(moist[i]); }
+  le.sort((a, b) => a - b); lm.sort((a, b) => a - b);
+  const hillT = le[Math.floor(le.length * 0.68)], mtnT = le[Math.floor(le.length * 0.85)], maxE = le[le.length - 1], forT = lm[Math.floor(lm.length * 0.56)];
+  const ter = new Uint8Array(N); // 0 sea 1 plain 2 forest 3 hill 4 mountain
+  for (let i = 0; i < N; i++) { if (!land[i]) continue;
+    ter[i] = (elev[i] > mtnT && landDist[i] > 4) ? 4 : elev[i] > hillT ? 3 : (moist[i] > forT && landDist[i] > 2) ? 2 : 1; }
+
+  // ---- paint base ----
+  const px = new Uint8ClampedArray(N * 4);
+  const set = (x, y, c) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H) return; const i = (y * W + x) * 4; px[i] = c[0]; px[i + 1] = c[1]; px[i + 2] = c[2]; px[i + 3] = 255; };
+  const LANDC = [null, C.plain, C.forest, C.hill, C.mtn];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x;
+    if (!land[i]) {
+      let c = seaDist[i] > 20 ? C.seaDeep : C.sea; const sd = seaDist[i];
+      if ((sd === 3 && nD(x / 9, y / 9) > 0.36) || (sd === 8 && nD(x / 11 + 9, y / 11) > 0.5) || (sd === 14 && nD(x / 13, y / 13 + 5) > 0.6)) c = C.ripple;
+      set(x, y, c);
+    } else if (landDist[i] === 1) set(x, y, C.ink);
+    else { const c = LANDC[ter[i]], k = fbm(nD, x / 13 + 200, y / 13, 2) > 0.6 ? 0.965 : 1; set(x, y, [c[0] * k, c[1] * k, c[2] * k]); }
+  }
+
+  // ---- rivers ----
+  const river = new Uint8Array(N), srcs = [];
+  for (let t = 0; t < 4000 && srcs.length < 5; t++) { const x = Math.floor(r() * W), y = Math.floor(r() * H), i = y * W + x;
+    if (comp[i] !== main || ter[i] < 4) continue; if (srcs.some(s => Math.hypot(s[0] - x, s[1] - y) < 80)) continue; srcs.push([x, y]); }
+  const pot = (x, y) => landDist[y * W + x] + 7 * nD(x / 11 + 70, y / 11 + 70);
+  for (const [sx, sy] of srcs) {
+    let x = sx, y = sy; const path = [], seen = new Set();
+    for (let step = 0; step < 900; step++) { const i = y * W + x; if (!land[i]) break; path.push([x, y]); seen.add(i); if (river[i]) break;
+      let best = null, bp = Infinity, bd = null, bdd = Infinity;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        const ni = ny * W + nx; if (seen.has(ni)) continue; const p = pot(nx, ny); if (p < bp) { bp = p; best = [nx, ny]; }
+        if (landDist[ni] < bdd) { bdd = landDist[ni]; bd = [nx, ny]; } }
+      if (!best) break; const nxt = bp < pot(x, y) ? best : bd; x = nxt[0]; y = nxt[1]; }
+    if (path.length < 30) continue;
+    path.forEach(([px_, py_], k) => { if (k < 4) return; river[py_ * W + px_] = 1; set(px_, py_, C.river); if (k > path.length * 0.55 && land[py_ * W + px_ + 1]) { set(px_ + 1, py_, C.river); river[py_ * W + px_ + 1] = 1; } });
+  }
+
+  // ---- sites ----
+  const sites = [];
+  for (let t = 0; t < 9000 && sites.length < 13; t++) { const x = 20 + Math.floor(r() * (W - 40)), y = 20 + Math.floor(r() * (H - 40)), i = y * W + x;
+    if (comp[i] !== main || landDist[i] < 5 || ter[i] === 4 || river[i]) continue; if (sites.some(s => Math.hypot(s.x - x, s.y - y) < 50)) continue; sites.push({ x, y, i }); }
+  let ports = 0, cnt = { 1:0, 2:0, 3:0 };
+  const inland = sites.filter(s => ter[s.i] === 1).sort((a, b) => landDist[b.i] - landDist[a.i])[0] || sites[0];
+  for (const s of sites) { const t = ter[s.i];
+    if (s === inland) s.kind = 'city';
+    else if (landDist[s.i] <= 10 && ports < 3) { s.kind = 'port'; ports++; }
+    else if (t === 3) s.kind = ['keep', 'barrow', 'keep', 'ruin'][cnt[3]++ % 4];
+    else if (t === 2) s.kind = ['shrine', 'ruin', 'village', 'barrow'][cnt[2]++ % 4];
+    else s.kind = ['town', 'village', 'keep', 'village'][cnt[1]++ % 4];
+    const n = nameOf();
+    s.name = s.kind === 'keep' ? pick([n + ' Keep', 'Castle ' + n]) : s.kind === 'port' ? pick([n + ' Haven', 'Port ' + n, n + 'mouth']) : s.kind === 'ruin' ? pick(['Old ' + n, n + ' Ruin']) :
+      s.kind === 'barrow' ? n + ' Barrow' : s.kind === 'shrine' ? pick([n + ' Stones', 'Saint ' + n + '’s']) : n; }
+
+  // ---- glyphs ----
+  const near = (x, y, d) => sites.some(s => Math.abs(s.x - x) < d && Math.abs(s.y - y) < d);
+  const T = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? 0 : ter[(y | 0) * W + (x | 0)];
+  const gl = [];
+  for (let gy = 4, row = 0; gy < H; gy += 6, row++) for (let gx = (row & 1) ? 4 : 0; gx < W; gx += 8) { const x = gx + Math.floor(r() * 5) - 2, y = gy + Math.floor(r() * 3) - 1;
+    if (T(x, y) === 4 && !near(x, y, 9)) gl.push({ t:'m', x, y, s: Math.min(8, 3 + Math.floor((elev[y * W + x] - mtnT) / (maxE - mtnT) * 6)) }); }
+  for (let gy = 4, row = 0; gy < H; gy += 6, row++) for (let gx = (row & 1) ? 5 : 0; gx < W; gx += 10) { const x = gx + Math.floor(r() * 5) - 2, y = gy + Math.floor(r() * 3) - 1;
+    if (T(x, y) === 3 && r() < 0.8 && !near(x, y, 9)) gl.push({ t:'h', x, y }); }
+  for (let gy = 3, row = 0; gy < H; gy += 4, row++) for (let gx = (row & 1) ? 2 : 0; gx < W; gx += 5) { const x = gx + Math.floor(r() * 3) - 1, y = gy + Math.floor(r() * 3) - 1;
+    if (T(x, y) === 2 && !river[y * W + x] && !near(x, y, 9)) gl.push({ t:'t', x, y });
+    else if (T(x, y) === 1 && r() < 0.035 && landDist[y * W + x] > 3 && !near(x, y, 9)) gl.push({ t:'g', x, y }); }
+  gl.sort((a, b) => a.y - b.y);
+  for (const g of gl) { const { x, y } = g;
+    if (g.t === 'm') { const s = g.s;
+      for (let k = 0; k <= s; k++) { const hw = Math.round(k * 0.85), yy = y - s + k;
+        for (let j = -hw; j <= hw; j++) set(x + j, yy, (j === -hw || j === hw) ? C.ink : j > 0 ? (((j + k) & 1) ? C.shade : C.mtn) : C.light); }
+      for (let k = 1; k <= Math.floor(s * 0.65); k++) set(x + (k > 2 ? 1 : 0), y - s + k, C.inkL);
+    } else if (g.t === 'h') { [[-3, 0], [-2, -1], [-1, -2], [0, -2], [1, -2], [2, -1], [3, 0]].forEach(([a, b]) => set(x + a, y + b, C.inkL)); set(x + 1, y - 1, C.shade); set(x + 2, y, C.shade); }
+    else if (g.t === 't') { set(x - 1, y - 3, C.gL); set(x, y - 3, C.gD); set(x - 2, y - 2, C.gL); set(x - 1, y - 2, C.gL); set(x, y - 2, C.gD); set(x + 1, y - 2, C.gD);
+      set(x - 2, y - 1, C.gL); set(x - 1, y - 1, C.gD); set(x, y - 1, C.gD); set(x + 1, y - 1, C.gInk); set(x - 1, y, C.gInk); set(x, y, C.gInk); }
+    else { set(x - 1, y - 1, C.inkL); set(x, y, C.inkL); set(x + 1, y - 1, C.inkL); }
+  }
+
+  // ---- roads (A* over a coarse grid; later roads prefer existing ones) ----
+  const G = 4, GW = W / G, GH = Math.floor(H / G), roadCell = new Uint8Array(GW * GH);
+  const cellCost = c => { const cx = c % GW, cy = (c / GW) | 0, i = Math.min(H - 1, cy * G + 2) * W + cx * G + 2;
+    const base = [28, 1, 1.8, 3, 9][ter[i]] + (river[i] ? 1.5 : 0); return roadCell[c] ? base * 0.35 : base; };
+  function astar(s, t) {
+    const g = new Float32Array(GW * GH).fill(Infinity), from = new Int32Array(GW * GH).fill(-1), done = new Uint8Array(GW * GH), heap = [];
+    const push = (f, i) => { heap.push([f, i]); let c = heap.length - 1; while (c > 0) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } };
+    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let p = 0; for (;;) { const l = 2 * p + 1, rr = l + 1; let m = p;
+      if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (rr < heap.length && heap[rr][0] < heap[m][0]) m = rr; if (m === p) break; [heap[p], heap[m]] = [heap[m], heap[p]]; p = m; } } return top; };
+    const tx = t % GW, ty = (t / GW) | 0; g[s] = 0; push(0, s);
+    while (heap.length) { const [, c] = pop(); if (done[c]) continue; done[c] = 1; if (c === t) break; const cx = c % GW, cy = (c / GW) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const nx = cx + dx, ny = cy + dy; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) continue;
+        const n = ny * GW + nx; if (done[n]) continue; const ng = g[c] + cellCost(n) * (dx && dy ? 1.414 : 1);
+        if (ng < g[n]) { g[n] = ng; from[n] = c; push(ng + Math.hypot(nx - tx, ny - ty) * 0.35, n); } } }
+    if (!isFinite(g[t])) return null; const path = []; for (let c = t; c >= 0; c = from[c]) path.push(c); return { path: path.reverse(), cost: g[t] };
+  }
+  const D = (a, b) => Math.hypot(sites[a].x - sites[b].x, sites[a].y - sites[b].y), ek = (a, b) => a < b ? a + '-' + b : b + '-' + a, E = new Map();
+  const inT = new Set([0]);
+  while (inT.size < sites.length) { let ba = -1, bb = -1, bd = Infinity; for (const a of inT) for (let b = 0; b < sites.length; b++) if (!inT.has(b) && D(a, b) < bd) { bd = D(a, b); ba = a; bb = b; } inT.add(bb); E.set(ek(ba, bb), [ba, bb]); }
+  const extra = []; for (let a = 0; a < sites.length; a++) for (let b = a + 1; b < sites.length; b++) if (!E.has(ek(a, b)) && D(a, b) < 105) extra.push([D(a, b), a, b]);
+  extra.sort((p, q) => p[0] - q[0]).slice(0, 5).forEach(([, a, b]) => E.set(ek(a, b), [a, b]));
+  const cellOf = s => Math.min(GH - 1, (s.y / G) | 0) * GW + ((s.x / G) | 0), edges = [];
+  for (const [a, b] of [...E.values()].sort((p, q) => D(p[0], p[1]) - D(q[0], q[1]))) { const res = astar(cellOf(sites[a]), cellOf(sites[b])); if (!res) continue;
+    res.path.forEach(c => roadCell[c] = 1);
+    let pts = res.path.map(c => [(c % GW) * G + 2, ((c / GW) | 0) * G + 2]); pts[0] = [sites[a].x, sites[a].y]; pts[pts.length - 1] = [sites[b].x, sites[b].y];
+    for (let it = 0; it < 2; it++) { const q = [pts[0]]; for (let k = 0; k < pts.length - 1; k++) { const [x0, y0] = pts[k], [x1, y1] = pts[k + 1]; q.push([x0 * 0.75 + x1 * 0.25, y0 * 0.75 + y1 * 0.25], [x0 * 0.25 + x1 * 0.75, y0 * 0.25 + y1 * 0.75]); } q.push(pts[pts.length - 1]); pts = q; }
+    edges.push({ a, b, pts, weeks: Math.max(1, Math.round(res.cost / 9)) }); }
+  const walk = (pts, f) => { let dist = 0; for (let k = 0; k < pts.length - 1; k++) { const [x0, y0] = pts[k], [x1, y1] = pts[k + 1], len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(len * 2));
+    for (let s = 0; s < n; s++) { const t = s / n; f(Math.round(x0 + (x1 - x0) * t), Math.round(y0 + (y1 - y0) * t), dist + len * t); } dist += len; } };
+  for (const e of edges) walk(e.pts, (x, y) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const i = (y + dy) * W + x + dx; if (land[i] && landDist[i] > 1 && !river[i]) set(x + dx, y + dy, C.plain); } });
+  for (const e of edges) walk(e.pts, (x, y, d) => { if (Math.floor(d) % 5 < 3) set(x, y, C.road); });
+
+  // ---- site icons ----
+  for (const s of sites) { const ic = ICON[s.kind], iw = ic[0].length, ih = ic.length, rad = Math.max(iw, ih) / 2 + 3;
+    for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) if (dx * dx + dy * dy <= rad * rad && land[(s.y + dy | 0) * W + (s.x + dx | 0)] && landDist[(s.y + dy | 0) * W + (s.x + dx | 0)] > 1) set(s.x + dx, s.y + dy, C.halo);
+    const ox = s.x - Math.floor(iw / 2), oy = s.y - Math.floor(ih / 2);
+    ic.forEach((row, yy) => [...row].forEach((ch, xx) => { if (ch === '#') set(ox + xx, oy + yy, C.ink); else if (ch === 'o') set(ox + xx, oy + yy, C.light); else if (ch === 'r') set(ox + xx, oy + yy, C.red); }));
+    s.labelY = oy + ih + 1; }
+
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.getContext('2d').putImageData(new ImageData(px, W, H), 0, 0);
+  // label anchors
+  let mx = 0, my = 0, mc = 0; for (let i = 0; i < N; i++) if (comp[i] === main) { mx += i % W; my += (i / W) | 0; mc++; }
+  const corner = (x0, y0) => { let c = 0; for (let y = y0; y < y0 + 70; y++) for (let x = x0; x < x0 + 130; x++) c += land[y * W + x]; return c; };
+  const corners = [['tl', corner(0, 0)], ['tr', corner(W - 130, 0)], ['bl', corner(0, H - 70)], ['br', corner(W - 130, H - 70)]].sort((a, b) => a[1] - b[1]).map(c => c[0]);
+  const taken = (x, y) => corners.slice(0, 2).some(c => (c[1] === 'l' ? x < 190 : x > W - 190) && (c[0] === 't' ? y < 80 : y > H - 80));
+  let sb = 0, sp = [W / 2, 20]; for (let y = 26; y < H - 26; y += 3) for (let x = 90; x < W - 90; x += 3) { const d = seaDist[y * W + x]; if (!land[y * W + x] && d > sb && !taken(x, y)) { sb = d; sp = [x, y]; } }
+  return { cv, W, H, sites, edges, centroid: [mx / mc, my / mc], seaPos: sp, corners, regionName: 'The ' + nameOf() + ' ' + pick(['Marches', 'Reach', 'Vale', 'Coast']), seaName: pick(['The Grey Sound', 'The Cold Reach', 'Widow’s Water', 'The Salt Road']), seed };
+}
+
+// ---------- main map with overlays ----------
+const M = generate(4127), root = document.getElementById('main');
+root.appendChild(M.cv);
+const add = (cls, x, y, html) => { const d = document.createElement('div'); d.className = cls; d.style.left = x * 2 + 'px'; d.style.top = y * 2 + 'px'; d.innerHTML = html; root.appendChild(d); return d; };
+add('sea', M.seaPos[0], M.seaPos[1], M.seaName);
+const here = M.sites.find(s => s.kind === 'city') || M.sites[0], hi = M.sites.indexOf(here);
+let svg = `<svg class="ov" width="1120" height="680"><circle cx="${here.x * 2}" cy="${here.y * 2}" r="21" fill="none" stroke="#8a2317" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+for (const e of M.edges) { if (e.a !== hi && e.b !== hi) continue; const o = M.sites[e.a === hi ? e.b : e.a]; svg += `<circle cx="${o.x * 2}" cy="${o.y * 2}" r="17" fill="none" stroke="#2a1d12" stroke-width="1.5" opacity=".55"/>`; }
+svg += '</svg>'; root.insertAdjacentHTML('beforeend', svg);
+for (const e of M.edges) { if (e.a !== hi && e.b !== hi) continue; const p = e.pts[Math.floor(e.pts.length / 2)]; add('wk', p[0], p[1], e.weeks + (e.weeks === 1 ? ' week' : ' weeks')); }
+for (const s of M.sites) add('lab' + (s.kind === 'city' ? ' big' : '') + (s === here ? ' here' : ''), s.x, s.labelY, s.name);
+const pos = { tl:'left:16px;top:16px', tr:'right:16px;top:16px', bl:'left:16px;bottom:16px', br:'right:16px;bottom:16px' };
+root.insertAdjacentHTML('beforeend', `<div class="cart" style="${pos[M.corners[0]]}"><b>${M.regionName.toUpperCase()}</b><span>as surveyed, seed ${M.seed}</span></div>`);
+root.insertAdjacentHTML('beforeend', `<svg class="ov" style="${pos[M.corners[1]]};left:auto;top:auto;${pos[M.corners[1]]}" width="84" height="84" viewBox="-42 -42 84 84"><g fill="none" stroke="#3b2b1d" stroke-width="1.2"><circle r="26" opacity=".7"/><circle r="30" opacity=".35"/></g><path d="M0-38L6 0L0 38L-6 0Z" fill="#3b2b1d"/><path d="M-38 0L0-6L38 0L0 6Z" fill="#806749"/><path d="M0-38L6 0L0 0Z" fill="#8a2f22"/><text y="-28" text-anchor="middle" font-family="Georgia" font-size="0"></text></svg>`);
+root.insertAdjacentHTML('beforeend', '<div class="vig"></div>');
+
+// legend
+const lg = document.getElementById('legend');
+for (const k of Object.keys(ICON)) { const ic = ICON[k], c = document.createElement('canvas'); c.width = ic[0].length; c.height = ic.length; c.style.width = c.width * 2 + 'px'; c.style.background = '#e6d9b2'; c.style.padding = '3px'; c.style.boxSizing = 'content-box';
+  const g = c.getContext('2d'); ic.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === '.') return; g.fillStyle = ch === '#' ? '#3b2b1d' : ch === 'r' ? '#8a2f22' : '#e9dcb6'; g.fillRect(x, y, 1, 1); }));
+  const s = document.createElement('span'); s.appendChild(c); s.appendChild(document.createTextNode(KIND[k])); lg.appendChild(s); }
+lg.insertAdjacentHTML('beforeend', '<span style="margin-left:auto">Red ring: where you are. Dark rings: where you can go next, with the time it costs.</span>');
+
+// thumbs
+for (const seed of [88, 1301]) { const m = generate(seed), d = document.createElement('div'); d.appendChild(m.cv); document.getElementById('thumbs').appendChild(d); }
+</script>
+</body>
+</html>
