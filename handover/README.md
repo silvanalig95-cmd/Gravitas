@@ -17,8 +17,8 @@ Written on 2026-12-28. All work except the fight screen was paused on that day s
 | Task | State | Note |
 |---|---|---|
 | Fight screen (toning, Plate frames, Tablet card border, rarity tiles, figure scaling, forecast order; then the enemy's turn played out card by card) | **Running**, not paused | section below |
-| Errands and Favour on the map | Paused, partly built | `handover/errands-and-favour.md` |
-| Symbols for schools and mechanics; effect lines | Paused, drafts exist | `handover/symbols-and-effect-lines.md` |
+| Errands and Favour on the map | Paused; rules written, screens not started, one test run fails; code kept as `handover/errands-wip.patch` | `handover/errands-and-favour.md` |
+| Symbols for schools and mechanics; effect lines | Paused; drafts and seven sheets in `drafts/symbols/` (sheets in `drafts/symbols/sheets/`), not yet shown to the designer | `handover/symbols-and-effect-lines.md` |
 | World bible; lore referenced in cards | Paused, partly written | `handover/world-bible.md` |
 | Enemy rounds (a hand and a rule per enemy) | **Done and committed** (a732dac); follow-ups open | section below |
 | Art Studio 0.2.0 | **Done and committed** (59151dc); 0.3 not started | section below |
