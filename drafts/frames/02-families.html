@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gravitas — frames 02: the families side by side</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="frames.css">
+<style>
+.dr .fams { display: grid; grid-template-columns: repeat(5, 340px); gap: 25px; }
+.dr .fam > h3 { margin: 0; font: 600 17px/1.2 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--title); display: flex; align-items: baseline; gap: 10px; } .dr .fam > h3 i { font: 400 9.5px 'Cinzel', serif; letter-spacing: .2em; color: var(--dim); font-style: normal; }
+.dr .fam > .nt { min-height: 78px; margin: 6px 0 12px; font-size: 13.5px; line-height: 1.34; }
+.dr .fam .stage { width: 340px; height: 486px; } .dr .fam .stage .at { left: 0; right: 0; display: grid; justify-items: center; }
+.dr .fam .stage .nm2 { position: absolute; left: 0; right: 0; text-align: center; font: 600 14px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--title); text-shadow: 0 0 2px #0b0c0f, 0 0 6px #0b0c0f, 0 0 12px #0b0c0f; }
+.dr .fam .cap { margin: 20px 0 10px; } .dr .fam .tiles { gap: 12px; justify-content: center; } .dr .fam .tiles.sm { gap: 9px; margin-top: 16px; }
+.dr .fam .pl2 { position: relative; margin-top: 0; } .dr .fam .pl2 .title { position: absolute; left: 18px; bottom: 14px; } .dr .fam .pl2 .title h2 { font: 400 19px/1.1 'Cinzel', serif; letter-spacing: .14em; color: var(--title); text-shadow: 0 1px 0 #000, 0 0 10px #0b0c0f, 0 0 18px #0b0c0f; }
+/* today: the arched hairline niche of the game as it stands, the picture as painted; a tile with a rule in the colour of its rarity; a place with no frame */
+.dr .F-today { --m: 0px; --tc: #a3a9b3; } .dr .F-today.r1 { --tc: #6fa8f2; } .dr .F-today.r2 { --tc: #f2c44e; } .dr .F-today.r3 { --tc: #f06a2a; } .dr .F-today.r4 { --tc: #9a62ea; }
+.dr .F-today > .win > .ov, .dr .F-today > .set, .dr .F-today > .pl { display: none; }
+.dr .F-today.u-fig { border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 0 0; overflow: hidden; box-shadow: 0 0 0 1px #000, 0 14px 22px rgba(0, 0, 0, .62); }
+.dr .F-today.u-fig::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #6b5632, inset 0 0 0 4px #0c0e12, inset 0 0 0 5px #a08350, inset 0 0 0 6px rgba(12, 14, 18, .7), inset 0 0 26px 10px rgba(10, 12, 16, .5), inset 0 -34px 30px -14px rgba(10, 12, 16, .72); }
+.dr .F-today.u-tile::after, .dr .F-today.u-fol::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--tc), inset 0 0 0 2px rgba(12, 14, 18, .75); }
+.dr .F-today.u-place { border-bottom: 1px solid var(--accd); }
+.dr .foot2 { display: grid; grid-template-columns: auto 1fr; gap: 40px; margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); align-items: start; }
+.dr .two { display: flex; gap: 26px; } .dr .two .lab { margin-top: 12px; font-weight: 400; color: var(--muted); }
+</style></head>
+<body class="dr"><div class="sheet" id="sheet"></div>
+<script src="frames.js"></script>
+<script>
+const F = Frames;
+const FAMS = [
+  ['today', 'Today', 'as the game stands', 'A hairline arch, the picture as painted, a tile ruled in the colour of its rarity, a place with no frame. Shown for comparison (on the same darkened ground): the pale sky is brighter than anything else on the screen and the hairline does not hold it.'],
+  ['plate', 'Plate', '03', 'The card’s rule struck heavier: a bronze bar, a channel of ink, a hairline. Everything a rectangle. On the stage: a standing panel on a base with the name.'],
+  ['niche', 'Niche', '04', 'A person under a round arch, a thing in a square, a place wide. On the stage the arch is cut into a slab of stone; the base carries the name.'],
+  ['print', 'Print', '05', 'The picture as a print: a margin of its own paper, bronze clasps at the corners. On the stage it hangs as a standard on a pole.'],
+  ['inlay', 'Inlay', '06', 'A worked bronze band, square bosses, a name plate set into the lower band. The heaviest: an icon’s frame.'],
+];
+const pad = { today: [0, 0], plate: [18, 18], niche: [32, 66], print: [14, 14], inlay: [26, 26] };
+const GEAR = [['gear/lantern', 1, 'tile'], ['fig/hound', 0, 'fol'], ['gear/reliquary', 3, 'tile']], SM = [['gear/arming-sword', 0, 'tile'], ['gear/boots', 1, 'tile'], ['gear/tooth-charm', 2, 'tile'], ['fig/lay-sister', 1, 'fol'], ['gear/reliquary-dark', 4, 'tile']];
+const col = ([f, name, no, text]) => { const tone = f === 'today' ? 0 : 2, p = pad[f], GY = f === 'print' ? 392 : 426, named = f !== 'today';
+  const t = (g, s) => F.frame(f, g[2], g[0], { w: s, h: s, tier: g[1], tone, cut: g[2] === 'fol' ? 'head' : null, cls: tone ? '' : 'raw' });
+  return `<div class="fam"><h3>${name}<i>${no}</i></h3><p class="nt">${text}</p>
+  <div class="stage">${F.ph('final/place/garrison', { tone: 'g', at: [.4, .5] })}<div class="veil"></div><div class="shadow" style="left:60px;width:220px;top:${f === 'print' ? 414 : 414}px"></div>
+    <div class="at" style="bottom:${486 - GY}px">${F.frame(f, 'fig', 'hero/sworn', { w: 208 + p[0], h: 312 + p[1], tone, name: named ? 'The Sworn' : null, cls: tone ? '' : 'raw' })}</div>
+    <div class="nm2" style="top:${f === 'today' ? 440 : 600}px">The Sworn</div></div>
+  <p class="cap">Gear and a follower <i>96 and 58 points</i></p><div class="tiles">${GEAR.map(g => t(g, 96)).join('')}</div><div class="tiles sm">${SM.map(g => t(g, 58)).join('')}</div>
+  <p class="cap">A place</p><div class="pl2">${F.frame(f, 'place', 'place/market-town', { w: 340, h: 142, tone, size: 'l', cls: tone ? 'foot' : 'raw' })}<div class="title"><h2>Kettlemere</h2></div></div></div>`; };
+const C = { name: 'Catch Your Breath', type: 'guard', tier: 0, cost: 1, text: 'Gain [6] Guard. **Unplayed**: next round you have [1] more Effort.', pic: 'final/card/breath', tone: 2 };
+document.getElementById('sheet').innerHTML = `<header><h1>02 · The families</h1><p>Four ways to frame a picture, beside the game as it stands, on three uses: a fighter on the stage, tiles with their rarity, a place. All but “Today” are toned at level 2.</p></header>
+<div class="fams">${FAMS.map(col).join('')}</div>
+<div class="foot2"><div class="two"><div>${F.card(C)}<p class="lab">The card’s rule today:<br>two hairlines</p></div><div>${F.card(Object.assign({ cls: 'heavy' }, C))}<p class="lab">The same card with the bar<br>of the frames as its outer rule</p></div></div>
+  <div><p class="cap">The weight of the rule</p><p class="nt" style="max-width:760px">The four families are drawn heavier than the card’s present rule, after the wish for stronger borders: a struck bar three points wide where the card has a hairline, and a dark line two points wide between every picture and its frame. If that weight is chosen, the card can take the same bar as its outer rule (right) without any other change: the gem, the corner marks and the panel stay where they are.</p>
+  <p class="nt" style="max-width:760px;margin-top:10px">What all four share, and what does not change with the family: one bronze, one ink, square corners; a dark line and an inner shadow at every picture’s edge; the rarity as the card shows it, a stone at the foot and the colour of the name, never the colour of the frame; three sizes of each frame, which drop their detail as they get smaller.</p></div></div>`;
+F.paint();
+</script></body></html>

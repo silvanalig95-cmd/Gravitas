@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gravitas — frames: one family in every use</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="frames.css">
+<style>
+.dr .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 26px; width: 726px; } .dr .rules .nt { font-size: 13.5px; line-height: 1.34; } .dr .rules .cap { margin-bottom: 5px; }
+.dr .cards { display: flex; gap: 22px; align-items: flex-end; } .dr .cards .big { width: 270px; height: 380px; position: relative; } .dr .cards .big > .cw { position: absolute; left: 27px; top: 38px; transform: scale(1.25); }
+.dr .states { display: flex; gap: 26px; align-items: flex-start; } .dr .f-print .states { gap: 40px; } .dr .states > div { display: grid; justify-items: center; } .dr .states .lab { margin-top: 12px; max-width: 170px; font-weight: 400; color: var(--muted); font-size: 13px; } .dr .states .lab b { display: block; color: var(--title); font: 600 10.5px 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 3px; }
+.dr .heroes3 { display: grid; grid-template-columns: repeat(3, 258px); gap: 12px; }
+.dr .cmp { display: flex; gap: 22px; align-items: flex-end; } .dr .cmp > div { display: grid; justify-items: center; }
+</style></head>
+<body class="dr"><div class="sheet" id="sheet"></div>
+<script src="frames.js"></script>
+<script>
+const F = Frames, fam = F.Q.get('f') || 'plate', T = +(F.Q.get('tone') || 2);
+const FAM = {
+  plate: { no: '03', name: 'Plate', idea: 'The card’s own rule, struck heavier. A bronze bar, a channel of ink, a hairline, a dark line, then the picture. Every picture is a rectangle.',
+    small: 'From 170 points wide: bar 3, channel 3, hairline, dark line 2. From 84: bar 2, channel 2, hairline. Under 84: bar 2 and a dark line, nothing more.',
+    rare: 'The bar stays bronze on every tile. The card’s gem sits on the lower bar: small for common and uncommon, larger for rare, two studs beside it for legendary, three stones for mythic. The name takes the colour.',
+    bright: 'Only the dark line, the inner shadow and the toning hold a bright picture. It gets the least help of the four families.',
+    stage: 'A standing panel on a stone base that carries the name.', hit: 'The panel jolts sideways; a red layer fades over the picture.', block: 'A steel line lights inside the bar and fades.', dead: 'A dark, colourless copy of the picture fades in; the panel sinks ten points and dims.' },
+  niche: { no: '04', name: 'Niche', idea: 'The shape says what a picture is of: a person stands under a round arch, a thing lies in a square, a place is wide. On the stage the arch is cut into a slab of stone, and its base carries the name.',
+    small: 'Large: the slab with its base (stage, choice of character), or the arch alone with bar, channel and hairline (the sheet). Middle and small: the arch with bar 2. A follower keeps a square tile in the grid; the arch is cut into it.',
+    rare: 'As on the card: the gem on the lower bar of a tile, growing with the rarity; in a follower’s tile it sits in the stone under the arch. The bar itself never takes a colour.',
+    bright: 'The slab puts a hand’s breadth of dark stone and a bar between a bright picture and what lies behind it, and the arch cuts away the two upper corners, where a sky is brightest.',
+    stage: 'An arched niche in a standing slab: one object with the name on its base.', hit: 'The slab jolts; red fades over the niche.', block: 'A steel line lights inside the arch and fades.', dead: 'The niche goes dark: the colourless copy fades in, the slab sinks and dims. The name stays on the base.' },
+  print: { no: '05', name: 'Print', idea: 'The picture is treated as what it looks like: a coloured print. It keeps a margin of its own toned paper, and bronze clasps hold it at the corners. On the stage it hangs as a standard, from a rod on a pole.',
+    small: 'Large: paper 6, clasps 17. Middle: paper 4, clasps 11. Small: paper 2 and no clasps.',
+    rare: 'A fifth clasp at the foot holds the stone; it grows with the rarity as on the card.',
+    bright: 'A white ground in a picture becomes the same paper as its margin, so its brightness reads as paper and not as a hole in the screen. The price: every picture, the darkest too, gets a light edge, and the whole screen gets lighter.',
+    stage: 'A standard: the print hangs between two rods, on a pole planted in the ground.', hit: 'The standard swings about its rod (a rotation, by transform); red fades over the cloth.', block: 'A steel line lights at the paper’s edge and fades.', dead: 'The standard is struck: it slides down the pole, and the colourless copy fades in.' },
+  inlay: { no: '06', name: 'Inlay', idea: 'A worked bronze band with square bosses at the corners and a name plate at the foot: the frame of an icon or of an altarpiece wing. The heaviest of the four.',
+    small: 'Large: band 10 with an incised line, bosses 16, the plate. Middle: band 5, bosses 9, a plate only where there is a name to carry. Small: a plain bar 2 with a dark line, the same as Plate.',
+    rare: 'The stone is set into the lower band in a square bezel, like a fifth boss; it grows with the rarity as on the card.',
+    bright: 'The band is itself light metal, so a bright picture has a light neighbour and stands out less. The price is a great deal of bronze: in a grid of six tiles the frames outweigh the pictures.',
+    stage: 'An altarpiece wing: the band, the bosses, and the name on a plate set into the lower band.', hit: 'The wing jolts; red fades over the picture.', block: 'A steel line lights inside the band and fades.', dead: 'The colourless copy fades in and the wing sinks and dims; the plate keeps the name.' },
+};
+const D = FAM[fam];
+// the size of a frame whose picture is w × h, by family and size
+const pad = { plate: { l: [18, 18], m: [12, 12], s: [6, 6] }, niche: { l: [18, 18], m: [12, 12], s: [6, 6] }, print: { l: [14, 14], m: [10, 10], s: [6, 6] }, inlay: { l: [26, 26], m: [14, 14], s: [6, 6] } };
+const slab = { l: [32, 66], m: [20, 42] };
+function fr(use, id, w, h, o) { o = Object.assign({ tone: T }, o); const z = o.size || (w >= 170 ? 'l' : w >= 84 ? 'm' : 's');
+  if (use !== 'fig') return F.frame(fam, use, id, Object.assign(o, { w, h, size: z }));   // a tile, a portrait, a place: the size is the size of the whole frame
+  const zz = z === 's' ? 'm' : z, p = fam === 'niche' ? slab[zz] : pad[fam][zz];              // a fighter: the size is the size of the picture, the frame is added
+  return F.frame(fam, use, id, Object.assign(o, { w: w + p[0], h: h + p[1], size: zz })); }
+const who = (name, cur, max, foe, w, lose) => `<div class="who${foe ? ' foe' : ''}" style="width:${w}px">${F.bar(cur, max, { me: !foe, lose })}<div class="barnum">${F.icon('body')}<span class="bnum">${cur} / ${max}</span>${lose ? `<small>${lose} to lose</small>` : ''}</div></div>`;
+
+// ---- the stage
+const SW = 1040, SH = 660, GY = 562;
+function fighter(id, name, x, w, h, foe, hp) { const f = fr('fig', id, w, h, { name });
+  const drop = fam === 'print' ? 34 : 0;
+  return `<div class="at" style="${foe ? 'right' : 'left'}:${x}px;bottom:${SH - GY + drop}px">${f}</div><div class="shadow" style="${foe ? 'right' : 'left'}:${x - 10}px;width:${w + 60}px;top:${GY - 12}px"></div>
+    <div class="at" style="${foe ? 'right' : 'left'}:${x}px;top:${GY + 18}px">${who(name, hp[0], hp[1], foe, w + 40, hp[2])}</div>`; }
+const stage = `<div class="stage" style="width:${SW}px;height:${SH}px">${F.ph('final/place/garrison', { tone: 'g' })}<div class="veil"></div><div class="tagline">The Garrison Field</div>
+  ${fighter('hero/penitent', 'The Penitent', 76, 240, 360, false, [19, 24, 6])}${fighter('fig/revenant-knight', 'The Revenant Knight', 70, 284, 426, true, [41, 58])}</div>`;
+
+// ---- cards (the card is the same in every family: the frames are judged beside it)
+const C1 = { name: 'Catch Your Breath', type: 'guard', tier: 0, cost: 1, text: 'Gain [6] Guard. **Unplayed**: next round you have [1] more Effort.', pic: 'final/card/breath', tone: T, cls: 'playable' };
+const C2 = { name: 'Lunge', type: 'attack', tier: 0, cost: 1, text: 'Deal [9].', pic: 'final/card/lunge', tone: T, cls: 'playable' };
+const C3 = { name: 'In and Out', type: 'attack', tier: 0, cost: 5, text: 'Deals [5]. The enemy gains [5] Guard.', pic: 'final/card/inandout', tone: T, foe: 'hit' };
+const cards = `<div class="cards"><div><p class="cap">In the hand</p>${F.card(C1)}</div><div><p class="cap">Under the pointer <i>× 1.25</i></p><div class="big">${F.card(C2)}</div></div><div><p class="cap">The enemy’s card</p>${F.card(C3)}</div></div>`;
+
+// ---- the choice of a character
+const HERO = [['hero/sworn', 'The Sworn', 'The oath outlived the lord.', 26, 8, ['sword', 'wall']], ['hero/sellsword', 'The Sellsword', 'Loyal while the purse is heavy.', 22, 14, ['knives', 'sword']], ['hero/penitent', 'The Penitent', 'Whatever it was, he has not finished paying.', 24, 4, ['cross', 'blood']]];
+const choose = `<div class="heroes3">${HERO.map((h, i) => `<div class="hero${i === 0 ? ' on' : ''}">${fr('fig', h[0], 186, 279, { name: h[1] })}<span class="fl" style="margin-top:${fam === 'niche' ? 12 : fam === 'inlay' ? 16 : fam === 'print' ? 40 : 8}px">${h[2]}</span>
+  <div class="vals">${F.val('body', h[3], 'Health')}${F.val('coin', h[4], 'coin')}</div></div>`).join('')}</div>`;
+
+// ---- a blow, a block, a death
+const st = (state, title, text) => `<div>${fr('fig', 'fig/revenant-knight', 150, 225, { name: 'The Revenant Knight', state, size: 'm' })}<p class="lab" style="margin-top:${fam === 'print' ? 40 : fam === 'plate' ? 16 : 12}px"><b>${title}</b>${text}</p></div>`;
+const states = `<div class="states" style="${fam === 'print' ? 'gap:42px' : ''}">${st('hit', 'A blow', D.hit)}${st('block', 'A block', D.block)}${st('dead', 'A death', D.dead)}</div>`;
+
+// ---- the character: large on the sheet, small in the side strip, with gear and followers
+const GEAR = [['gear/arming-sword', 'Arming Sword', 'Hand', 0], ['gear/boots', 'Rider’s Boots', 'Feet', 1], ['gear/lantern', 'Watchman’s Lantern', 'Pack', 1], ['gear/tooth-charm', 'Tooth Charm', 'Charm', 2], ['gear/reliquary', 'The Little Reliquary', 'Pack', 3], ['gear/reliquary-dark', 'Saint’s Finger', 'Charm', 4]];
+const FOLK = [['fig/hound', 'The Stray Hound', 0], ['fig/lay-sister', 'The Lay Sister', 1], ['fig/ferryman', 'The Ferryman', 2], ['fig/knight-errant', 'The Hedge Knight', 3]];
+const tile = (g, s, lab) => `<div>${fr('tile', g[0], s, s, { tier: g[3] })}${lab ? `<p class="lab r${g[3]}" style="max-width:${s + 14}px">${g[1]}<small>${g[2]}</small></p>` : ''}</div>`;
+const folk = (g, s, lab) => `<div>${fr('fol', g[0], s, s, { tier: g[2], cut: 'head' })}${lab ? `<p class="lab r${g[2]}" style="max-width:${s + 14}px">${g[1]}</p>` : ''}</div>`;
+const grid = `<div class="tiles" style="gap:12px">${GEAR.map(g => tile(g, 96, 1)).join('')}<span style="width:6px"></span>${FOLK.map(g => folk(g, 96, 1)).join('')}</div>`;
+const side = `<div class="side"><div class="whoami">${fr('port', 'hero/sworn', 84, 126, {})}<div><div class="t-name who">The Sworn</div><div class="t-label">Schools</div><span class="sbadge">${F.icon('sword')}</span><span class="sbadge">${F.icon('wall')}</span></div></div>
+  <h5>Gear</h5><div class="tiles tight" style="gap:10px 8px">${GEAR.map(g => tile(g, 72, 0)).join('')}</div><h5>Followers <span>3 of 3</span></h5><div class="tiles tight" style="gap:8px">${FOLK.slice(0, 3).map(g => folk(g, 52, 0)).join('')}</div></div>`;
+
+// ---- places
+const places = `<div class="col" style="gap:22px"><div><p class="cap">A place at the head of a sheet</p><div class="placehead">${fr('place', 'place/market-town', 640, 240, { cls: 'foot' })}<div class="title"><div class="sub">Market town</div><h2>Kettlemere</h2></div></div></div>
+  <div class="row" style="gap:22px"><div><p class="cap">In the map’s side panel</p>${fr('place', 'final/place/ice-road', 300, 126, { size: 'm' })}</div><div><p class="cap">An event</p>${fr('place', 'event/harvest-table', 300, 126, { size: 'm' })}</div></div></div>`;
+
+// ---- a door that shows what it gives
+const tiny = c => `<div><div class="tiny">${F.card(Object.assign({ tone: T }, c))}</div><p class="lab">${c.name}</p></div>`;
+const door = `<div class="door"><div class="head">${fr('door', 'fig/bog-witch', 72, 102, { size: 's', at: [.5, .36], zoom: 1.25 })}<div><div class="t-label">Behind this door</div><h3>What the fen keeps</h3><p>She sells what the drowned no longer need.</p></div></div>
+  <div class="gives"><div class="t-label">Choose 1 of 3 cards</div><div class="tiles">${[C2, { name: 'Brace', type: 'guard', tier: 0, cost: 0, text: 'Gain [4] Guard.', pic: 'final/card/brace' }, { name: 'Vigil', type: 'trick', tier: 2, cost: 1, text: '**Held**. Gain [3] Guard each round.', pic: 'card/vigil' }].map(tiny).join('')}</div></div>
+  <div class="gives"><div class="t-label">And</div><div class="tiles">${[GEAR[2], GEAR[3]].map(g => `<div>${fr('tile', g[0], 54, 54, { tier: g[3] })}<p class="lab r${g[3]}">${g[1]}</p></div>`).join('')}${`<div>${fr('fol', FOLK[0][0], 54, 54, { tier: 0, cut: 'head' })}<p class="lab r0">${FOLK[0][1]}</p></div>`}</div></div></div>`;
+
+// Plate: the light cut of the same idea beside the heavy one
+const light = fam !== 'plate' ? '' : `<div><p class="cap">The light cut: the card’s two hairlines, as today</p><div class="cmp"><div>${F.frame('plate', 'port', 'hero/sworn', { w: 174, h: 254, tone: T, cls: 'light' })}</div><div>${F.frame('plate', 'tile', 'gear/boots', { w: 96, h: 96, tone: T, cls: 'light', tier: 1 })}</div><div>${F.frame('plate', 'tile', 'fig/hound', { w: 72, h: 72, tone: T, cls: 'light', tier: 0, cut: 'head' })}</div></div>
+  <p class="nt" style="max-width:380px;margin-top:12px">Against a pale sky a hairline is not seen: the picture ends, and the interface begins, with nothing between them.</p></div>`;
+
+document.getElementById('sheet').innerHTML = `<header><h1>${D.no} · ${D.name}</h1><p>${D.idea}</p></header>
+<div class="row"><div><p class="cap">The fight stage <i>hero left, enemy right, the ground behind</i></p>${stage}</div><div class="col" style="gap:24px"><div><p class="cap">The card, as it is in every family</p>${cards}</div>
+  <div class="rules"><div><p class="cap">Small sizes</p><p class="nt">${D.small}</p></div><div><p class="cap">Rarity on gear and followers</p><p class="nt">${D.rare}</p></div><div><p class="cap">A picture much brighter than its neighbours</p><p class="nt">${D.bright}</p></div><div><p class="cap">On the stage</p><p class="nt">${D.stage} The ground behind is turned down once, hard where it is bright, and greyed a little, so that it recedes.</p></div></div></div></div>
+<div class="row"><div><p class="cap">Choosing a character</p>${choose}</div><div><p class="cap">A blow, a block, a death <i>stills of what would move</i></p>${states}</div><div><p class="cap">On the character sheet</p>${fr('port', 'hero/sellsword', 200, 300, {})}</div></div>
+<div class="row"><div>${places}</div><div class="col" style="gap:26px"><div><p class="cap">Gear and followers in the sheet’s grid <i>96 points, common to mythic</i></p>${grid}</div>
+  <div class="row"><div><p class="cap">A door that shows what it gives</p>${door}</div><div><p class="cap">The side strip</p>${side}</div>${light}</div></div></div>`;
+F.paint();
+</script></body></html>

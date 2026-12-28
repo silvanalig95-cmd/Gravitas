@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gravitas — frames 10: a fight</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="../../play/game/ui/fight-view.css"><link rel="stylesheet" href="frames.css">
+<style>
+/* A still of the fight screen at 1920 × 1080, laid out by hand after the game's own (fight-view.css gives the parts their look).
+   The pictures: the Penitent (snow, the brightest figure) and the Revenant Knight (the darkest), on the market town (cyan sky, the brightest place). */
+#sheet { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.dr .gv { width: 1920px; height: 1080px; }
+.dr .gv .ground { left: 0; top: 0; width: 1920px; height: 737px; }
+.dr .gv .gv-veil { height: 737px; background: linear-gradient(rgba(15, 17, 21, .34), rgba(15, 17, 21, .1) 46%, rgba(15, 17, 21, .5) 78%, #0f1115 99%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
+.dr .gv .gv-under { top: 737px; }
+.dr .gv .lawname { margin: 0; display: flex; align-items: center; gap: 8px; }
+.dr .gv .hp { z-index: 5; } .dr .gv .hp .bar { margin: 0 0 6px; } .dr .gv .hp.foe .barnum { justify-content: flex-end; }
+.dr .gv .hp .barnum, .dr .gv .cap2 { text-shadow: 0 0 2px #0b0c0f, 0 0 4px #0b0c0f, 0 0 8px #0b0c0f, 0 0 14px #0b0c0fd9; }
+.dr .gv .cap2 { font: 400 10px/1.2 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); white-space: nowrap; text-align: center; }
+.dr .gv .floor { height: 30px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, .75), transparent 68%); z-index: 3; }
+.dr .gv .slot > .cw.up { transform: translate(0, -10px) scale(1.25); z-index: 5; }
+</style></head>
+<body class="dr"><div id="sheet"></div>
+<script src="frames.js"></script>
+<script>
+const F = Frames, T = +(F.Q.get('tone') || 2), G = F.Q.get('g') || 'place/market-town', old = n => F.REPO + 'art/cards/' + n + '.png';
+// The hand: four finished card pictures (the palest, a slate one, the darkest with a red sky, a yellow one) and one card that has no painting yet.
+const hand = [
+  { name: 'Guard', type: 'guard', tier: 0, cost: 1, text: 'Gain [7] Guard.', pic: 'final/card/guard', x: 361 },
+  { name: 'Catch Your Breath', type: 'guard', tier: 0, cost: 1, text: 'Gain [6] Guard. **Unplayed**: next round you have [1] more Effort.', pic: 'final/card/breath', x: 581 },
+  { name: 'Riposte', type: 'attack', tier: 1, cost: 1, text: 'Deal [6]. If you gained Guard this round, deal [10] instead.', old: old('riposte'), x: 801 },
+  { name: 'Lunge', type: 'attack', tier: 0, cost: 1, text: 'Deal [10+].', pic: 'final/card/lunge', x: 1047, up: true },
+  { name: 'In and Out', type: 'attack', tier: 0, cost: 1, text: 'Deal [6+] and gain [5] Guard.', pic: 'final/card/inandout', x: 1319 },
+];
+const foe = [
+  { name: 'Strike', type: 'attack', tier: 0, cost: 12, text: 'Deals [12].', pic: 'final/card/strike', foe: 'hit', x: 1040 },
+  { name: 'Parry', type: 'guard', tier: 0, cost: 5, text: 'The enemy gains [5] Guard.', pic: 'final/card/parry', foe: 'grd', x: 1268 },
+];
+document.getElementById('sheet').innerHTML = `<div class="gv">
+  ${F.ph(G, { tone: 'g', cls: 'ground', at: [.5, .5] })}<div class="gv-veil"></div><div class="gv-under" style="height:343px"></div>
+  <div class="gv-top"><span class="t-label">Round <span class="nm c">2</span></span><span class="t-name">Kettlemere</span><span class="t-label">${F.icon('pile')} Deck <span class="nm c">10</span></span></div>
+  <div class="law short gv-terms" style="left:28px;top:44px"><div class="lawname">${F.icon('law')}The Peace of the Market</div></div>
+
+  <div class="floor" style="left:96px;top:574px;width:330px"></div><div class="gv-fig" style="left:118px;top:149px">${F.frame('niche', 'fig', 'hero/penitent', { w: 282, h: 441, tone: T, name: 'The Penitent' })}</div>
+  <div class="hp" style="left:118px;top:606px;width:338px">${F.bar(19, 24, { me: true, lose: 7 })}<div class="barnum">${F.icon('body')}<span class="bnum">19 / 24</span><small>7 to lose</small><span style="flex:1"></span><span class="gv-char">Character <kbd>C</kbd></span></div>
+    <div class="marks" style="margin-top:8px"><span class="mk good">${F.icon('fight', 'k-fight')}Your attacks: <b class="pos">+1</b> (Might 3)</span></div></div>
+
+  <div class="floor" style="left:1524px;top:574px;width:390px"></div><div class="gv-fig" style="left:1548px;top:74px">${F.frame('niche', 'fig', 'fig/revenant-knight', { w: 332, h: 516, tone: T, name: 'The Revenant Knight' })}</div>
+  <div class="hp foe" style="left:1494px;top:606px;width:386px">${F.bar(41, 58, {})}<div class="barnum">${F.icon('body')}<span class="bnum">41 / 58</span></div></div>
+  <div class="gv-sh" style="left:1424px;top:586px">${F.shield(5)}</div>
+
+  <div class="cap2" style="left:1040px;top:86px;width:444px">The enemy plays this round</div>
+  ${foe.map(c => `<div class="fc" style="left:${c.x}px;top:113px">${F.card(Object.assign({ tone: T }, c))}</div>`).join('')}
+  <div style="left:915px;top:153px">${F.cback(.5)}</div><div class="cap2" style="left:889px;top:314px;width:160px">The enemy’s deck<br><b style="font:800 22px/1.4 var(--numc);font-feature-settings:'lnum' 1;color:var(--title);letter-spacing:.02em">8</b></div>
+
+  <div class="gv-sum" style="left:716px;top:552px"><div class="terms"><span class="tm atk"><b>${F.icon('fight')}12</b><small>the enemy deals</small></span><i>&minus;</i><span class="tm gv-sh">${F.shield(5)}<small>your Guard</small></span><i>=</i><span class="tm res bad"><b>${F.icon('body')}7</b><small>you lose</small></span></div></div>
+  <div class="gv-effort" style="left:960px;top:636px"><span class="t-label">Effort</span>${F.gems(2, 3, 'mid')}</div>
+
+  <div class="gv-pile" style="left:27px;top:776px"><span class="kit-back" style="width:86px;height:122px"><span class="cback" style="transform:scale(.4)"><span><b>G</b></span></span></span><span class="t-label">Draw pile<b>5</b></span></div>
+  <div class="gv-pile" style="left:127px;top:776px"><span class="kit-back empty" style="width:86px;height:122px"><span class="cback" style="transform:scale(.4)"></span></span><span class="t-label">Discard pile<b>1</b></span></div>
+  <div class="gv-hand">${hand.map(c => `<div class="slot" style="left:${c.x}px;top:762px;--hs:1">${F.card(Object.assign({ tone: T, cls: 'playable' + (c.up ? ' up' : '') }, c))}</div>`).join('')}</div>
+  <div class="gv-acts" style="left:1712px;top:774px;width:160px"><button class="btn">End the round<span class="key">Space</span></button><button class="btn quiet">Steel yourself</button>
+    <div class="gv-nerve"><span class="pips big">${[1, 1, 1, 0].map(n => F.icon('nerve', n ? '' : 'o')).join('')}</span></div><div class="t-label">1 Nerve · a new hand</div><button class="btn quiet">Yield</button></div>
+</div>`;
+F.paint();
+</script></body></html>

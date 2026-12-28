@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gravitas — frames 11: choosing a character</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="frames.css">
+<style>
+/* A still of the first screen at 1920 × 1080: the three characters large, side by side, each in the slab it will stand in on the stage. */
+#sheet { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 50% 30%, #1c2027, #14171c 70%, #101216); }
+.dr .wrap { position: absolute; left: 330px; top: 60px; width: 1260px; }
+.dr .wrap > header { display: flex; align-items: baseline; gap: 34px; border-bottom: 1px solid var(--accd); padding-bottom: 14px; }
+.dr .wrap > header h1 { font: 400 42px/1 'Cinzel', serif; letter-spacing: .34em; color: var(--acc2); } .dr .wrap > header .sub { font-size: 11px; }
+.dr .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 26px; }
+.dr .three .hero { padding: 24px 20px 18px; gap: 4px; } .dr .three .hero .fl { margin-top: 16px; font-size: 16.5px; } .dr .three .hero .vals { margin-top: 10px; }
+.dr .more { display: grid; grid-template-columns: 404px 404px 1fr; gap: 24px; margin-top: 24px; }
+.dr .more h5 { font: 400 10px 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); margin: 0 0 9px; }
+.dr .attrs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; } .dr .attrs > div { display: grid; justify-items: center; gap: 2px; padding: 8px 0 6px; background: #181b21; box-shadow: inset 0 0 0 1px var(--line); }
+.dr .attrs .ic { font-size: 17px; color: var(--acc); } .dr .attrs small { font: 400 8px 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); } .dr .attrs b { font: 800 22px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--title); }
+.dr .school { display: flex; gap: 12px; align-items: flex-start; } .dr .school + .school { margin-top: 10px; } .dr .school b { display: block; font: 600 12.5px 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); } .dr .school p { margin: 1px 0 0; font-size: 14.5px; line-height: 1.34; color: var(--muted); }
+.dr .more .hard { font-size: 14.5px; line-height: 1.38; color: var(--muted); margin: 0; }
+.dr .go { margin-top: 16px; width: 404px; }
+</style></head>
+<body class="dr"><div id="sheet"></div>
+<script src="frames.js"></script>
+<script>
+const F = Frames, T = +(F.Q.get('tone') || 2);
+const HERO = [['hero/sworn', 'The Sworn', 'The oath outlived the lord.', 26, 8, ['sword', 'wall']], ['hero/sellsword', 'The Sellsword', 'Loyal while the purse is heavy.', 22, 14, ['knives', 'sword']], ['hero/penitent', 'The Penitent', 'Whatever it was, he has not finished paying.', 24, 4, ['cross', 'blood']]];
+const A = [['might', 'Mig', 3], ['finesse', 'Fin', 1], ['wits', 'Wit', 1], ['will', 'Wil', 3], ['presence', 'Pre', 2]];
+document.getElementById('sheet').innerHTML = `<div class="wrap"><header><h1>Gravitas</h1><span class="sub">A road with no end, and three ways to walk it</span></header>
+  <div class="three">${HERO.map((h, i) => `<div class="hero${i === 0 ? ' on' : ''}">${F.frame('niche', 'fig', h[0], { w: 332, h: 516, tone: T, name: h[1] })}<span class="fl">${h[2]}</span>
+    <div class="vals">${F.val('body', h[3], 'Health')}${F.val('coin', h[4], 'coin')}<span><span class="sbadge">${F.icon(h[5][0])}</span><span class="sbadge">${F.icon(h[5][1])}</span></span></div></div>`).join('')}</div>
+  <div class="more"><div><h5>Attributes</h5><div class="attrs">${A.map(a => `<div>${F.icon(a[0])}<small>${a[1]}</small><b>${a[2]}</b></div>`).join('')}</div><button class="btn go">Take the road as the Sworn</button></div>
+    <div><h5>2 schools open to this character</h5><div class="school"><span class="sbadge">${F.icon('sword')}</span><div><b>The Sworn Sword</b><p>Oath cards are stronger than their cost, as long as you never play a Foul card.</p></div></div>
+      <div class="school"><span class="sbadge" style="margin:0;box-shadow:inset 0 0 0 1px #5d7fb0,inset 0 0 0 3px #14171c,inset 0 0 0 4px #24344d;color:#9db4d6">${F.icon('wall')}</span><div><b>The Wall</b><p>Guard cards, and cards that are stronger after a round in which you lost no Health.</p></div></div></div>
+    <div><h5>What is hard</h5><p class="hard">Weak against Armour, and against enemies that do not attack. High numbers and few special effects. Oathbound: no Foul choice in an event or at a service.</p></div></div></div>`;
+F.paint();
+</script></body></html>

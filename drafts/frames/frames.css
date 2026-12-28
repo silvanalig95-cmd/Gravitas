@@ -1,0 +1,143 @@
+/* Gravitas — drafts of a frame system for painted pictures. Still pictures for choosing a look; nothing here is part of the game.
+   Needs the game's kit.css before it (the colours, the faces, the card). Everything here stands under .dr, the root of a draft sheet.
+
+   A frame is: span.fr.F-<family>.u-<use>.z-<l|m|s> > span.win > canvas.ph (the picture, toned once) + i.ov (what sinks its edge: still, never worked out again),
+   then the parts a family adds: corner pieces (i.c), stones (span.set), a name plate (b.pl), a rod and pole (print, on the stage).
+   Sizes: l = 170 points wide and more, m = 84 to 170, s = less. What a family drops as it gets smaller is written with each family. */
+.dr { --ink: #0c0e12; --bz: #a08350; --bzl: #c2a468; --bzd: #6b5632; --bzs: #4d3d1f; --stone: #1b1f26; --stonel: #2c323d; --paper: #b9ad90; --paperd: #5f553f; }
+body.dr { margin: 0; background: #14171c; color: var(--text); overflow-x: hidden; }
+.dr .sheet { width: 1920px; padding: 40px 60px 54px; background: linear-gradient(#171a20, #121419); }
+.dr .sheet > header { display: flex; align-items: baseline; gap: 22px; border-bottom: 1px solid var(--accd); padding-bottom: 12px; margin-bottom: 26px; }
+.dr .sheet > header h1 { font-size: 24px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; } .dr .sheet > header p { margin: 0; font-size: 16px; color: var(--muted); font-style: italic; }
+.dr .cap { font: 600 10.5px/1.3 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); margin: 0 0 10px; } .dr .cap i { font-style: normal; color: var(--dim); letter-spacing: .16em; margin-left: 10px; }
+.dr .nt { font-size: 14.5px; line-height: 1.38; color: var(--muted); margin: 0; } .dr .nt b { color: var(--text); font-weight: 600; } .dr .nt + .nt { margin-top: 6px; }
+.dr .row { display: flex; gap: 34px; align-items: flex-start; } .dr .row + .row { margin-top: 34px; } .dr .col { display: flex; flex-direction: column; } .dr .grow { flex: 1; min-width: 0; }
+.dr .pan { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); padding: 18px 20px; }
+.dr .lab { font: 600 12px/1.25 'Spectral', serif; text-align: center; color: var(--text); margin-top: 9px; } .dr .lab small { display: block; font: 400 8.5px/1.2 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-top: 2px; }
+.dr .lab.r0 { color: #c6cad1; } .dr .lab.r1 { color: #8fbcf5; } .dr .lab.r2 { color: #f2cf6e; } .dr .lab.r3 { color: #ff9a5c; } .dr .lab.r4 { color: #b592fa; }
+
+/* ---------- the card as the designer now wants it: the words stand on the dark, light on dark; the kind is one line and a narrow hatched band where the picture ends, and the corner mark ---------- */
+.dr .fF .c-panel { background: linear-gradient(transparent, rgba(12, 14, 18, .92) 43px, #101216 43px, #0b0d10 100%); }
+.dr .fF .c-panel::before { height: 2px; background: color-mix(in srgb, var(--k) 82%, #0c0e12); box-shadow: 0 1px 0 rgba(0, 0, 0, .6), 0 -1px 0 rgba(0, 0, 0, .5); }
+.dr .fF .c-panel::after { content: ''; position: absolute; left: 0; right: 0; top: 46px; height: 4px; opacity: .42; background: repeating-linear-gradient(135deg, var(--k) 0 1px, transparent 1px 4px); }
+.dr .fF .c-win { position: relative; }
+/* the edge of a painted picture is sunk into the card: still, part of the card's own layer */
+.dr .fF .c-win.sunk::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(12, 14, 18, .8), inset 0 0 18px 5px rgba(10, 12, 16, .5); }
+/* the card's rule in the heavy cut: the outer rule is a bar */
+.dr .cw.heavy .fF { box-shadow: inset 0 0 0 3px var(--bz), inset 0 0 0 4px #c2a468, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bzd); border-radius: 2px; }
+.dr .cw.heavy { border-radius: 2px; }
+
+/* ---------- a frame ---------- */
+.dr .fr { position: relative; display: inline-block; vertical-align: top; flex: none; width: var(--w); height: var(--h); --m: 9px; --mt: var(--m); --mb: var(--m); --ms: var(--m); --sh: 22px; --key: 2px; }
+.dr .fr.z-m { --sh: 12px; --key: 1px; } .dr .fr.z-s { --sh: 7px; --key: 1px; }
+.dr .fr > .win { position: absolute; left: var(--ms); right: var(--ms); top: var(--mt); bottom: var(--mb); overflow: hidden; background: var(--ink); }
+.dr .fr > .win > .ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+/* what sinks the edge of a picture into its frame: a dark line against the frame, a shadow inside it, a little dark in the corners, and more at the foot where words begin */
+.dr .fr > .win > .ov { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 var(--key) rgba(12, 14, 18, .9), inset 0 0 var(--sh) calc(var(--sh) * .22) rgba(10, 12, 16, .55);
+  background: radial-gradient(ellipse 75% 75% at 50% 46%, transparent 58%, rgba(10, 12, 16, .34)); }
+.dr .fr.u-fig > .win > .ov, .dr .fr.u-port.z-l > .win > .ov { background: linear-gradient(to top, rgba(12, 14, 18, .72), transparent 24%), radial-gradient(ellipse 75% 75% at 50% 46%, transparent 58%, rgba(10, 12, 16, .34)); }
+.dr .fr.foot > .win > .ov { background: linear-gradient(to top, rgba(12, 14, 18, .86), rgba(12, 14, 18, .3) 34%, transparent 52%), radial-gradient(ellipse 75% 75% at 50% 46%, transparent 58%, rgba(10, 12, 16, .34)); }
+.dr .fr.raw > .win > .ov { display: none; }
+/* stones at the foot of a tile: the card's gem, on the frame's lower rule */
+.dr .fr > .set { position: absolute; left: 50%; bottom: var(--gy, 2px); transform: translate(-50%, 50%); display: flex; align-items: center; gap: 2px; z-index: 3; } .dr .fr .gem { display: block; }
+.dr .fr .stud { width: 5px; height: 5px; transform: rotate(45deg); background: #f06a2a; box-shadow: 0 0 0 1.5px var(--ink); margin: 0 3px; }
+/* a name on the frame */
+.dr .fr > .pl { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 12px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--title); }
+/* what a blow, a block and a death lay over a fighter's picture: each is a still layer that only fades in and out */
+.dr .fr .fx { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.dr .fr .fx.hit { background: radial-gradient(ellipse at 50% 45%, rgba(197, 84, 76, .16), rgba(197, 84, 76, .6)); box-shadow: inset 0 0 0 3px #d2685d; }
+.dr .fr .fx.block { background: radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(157, 180, 214, .34)); box-shadow: inset 0 0 0 3px #b9cdea, inset 0 0 26px 6px rgba(157, 180, 214, .5); }
+.dr .fr .fx.dead { background: linear-gradient(rgba(12, 14, 18, 0), rgba(12, 14, 18, .4)); }
+.dr .fr.st-hit { transform: translateX(-7px); } .dr .fr.st-dead { transform: translateY(10px); }
+.dr .fr.st-dead::after { content: ''; position: absolute; inset: -2px; z-index: 4; background: rgba(15, 17, 21, .16); pointer-events: none; }
+
+/* ================= PLATE: a struck bronze bar, a channel of ink, a hairline, the picture. Square. =================
+   l: bar 3, channel 3, hairline 1, dark line 2.   m: bar 2, channel 2, hairline 1, dark line 1.   s: bar 2, dark line 1.
+   .light is the card's rule as it stands today: two hairlines. */
+.dr .F-plate { --m: 9px; --gy: 1.5px; background: var(--ink); box-shadow: 0 0 0 1px #07080a, inset 0 0 0 3px var(--bz), inset 0 1px 0 0 var(--bzl), inset 0 -1px 0 0 var(--bzd), inset 0 0 0 6px var(--ink), inset 0 0 0 7px var(--bzd), 0 12px 22px rgba(0, 0, 0, .55); }
+.dr .F-plate.z-m { --m: 6px; --gy: 1px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px var(--bz), inset 0 1px 0 0 var(--bzl), inset 0 0 0 4px var(--ink), inset 0 0 0 5px var(--bzd), 0 6px 12px rgba(0, 0, 0, .5); }
+.dr .F-plate.z-s { --m: 3px; --gy: 1px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px var(--bz), inset 0 1px 0 0 var(--bzl), 0 3px 7px rgba(0, 0, 0, .5); }
+.dr .F-plate.light { --m: 7px; --key: 1px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--bzd), inset 0 0 0 5px var(--ink), inset 0 0 0 6px var(--bz), 0 12px 22px rgba(0, 0, 0, .55); }
+.dr .F-plate.light.z-m { --m: 5px; box-shadow: inset 0 0 0 1px var(--bzd), inset 0 0 0 3px var(--ink), inset 0 0 0 4px var(--bz), 0 6px 12px rgba(0, 0, 0, .5); }
+.dr .F-plate.light.z-s { --m: 2px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--bz), 0 3px 7px rgba(0, 0, 0, .5); }
+/* on the stage and at the choice of a character the plate stands on a base that carries the name */
+.dr .F-plate.named, .dr .F-niche.named.u-port.z-l { margin-bottom: 38px; }
+.dr .F-plate > .pl, .dr .F-niche.u-port > .pl { top: 100%; left: -8px; right: -8px; transform: none; height: 36px; display: grid; place-items: center; font-size: 14px; letter-spacing: .14em; background: var(--stone); box-shadow: 0 0 0 1px #07080a, inset 0 3px 0 0 var(--bz), inset 0 4px 0 0 var(--bzd), inset 0 -1px 0 0 #0b0c0f, 0 12px 20px rgba(0, 0, 0, .55); text-shadow: 0 1px 0 #000; }
+.dr .F-plate.z-m > .pl { height: 26px; font-size: 11px; left: -5px; right: -5px; box-shadow: 0 0 0 1px #07080a, inset 0 2px 0 0 var(--bz), 0 8px 14px rgba(0, 0, 0, .5); }
+
+/* ================= NICHE: people stand under a round arch, things lie in a square, places are wide. Carved stone, lined with the bronze bar. =================
+   On the stage and at the choice of a character the arch is cut into a slab whose base carries the name. Elsewhere the arch stands alone.
+   l: bar 3, channel 3, hairline 1, dark line 2.   m: bar 2, dark line 1 (a follower's tile keeps its square: the arch is cut into it).   s: bar 2, dark line 1. */
+.dr .F-niche { --m: 9px; --gy: 1.5px; background: var(--ink); box-shadow: 0 0 0 1px #07080a, inset 0 0 0 3px var(--bz), inset 0 1px 0 0 var(--bzl), inset 0 0 0 6px var(--ink), inset 0 0 0 7px var(--bzd), 0 12px 22px rgba(0, 0, 0, .55); }
+.dr .F-niche.z-m { --m: 6px; --gy: 1px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px var(--bz), inset 0 1px 0 0 var(--bzl), inset 0 0 0 4px var(--ink), inset 0 0 0 5px var(--bzd), 0 6px 12px rgba(0, 0, 0, .5); }
+.dr .F-niche.z-s { --m: 3px; --gy: 1px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px var(--bz), inset 0 1px 0 0 var(--bzl), 0 3px 7px rgba(0, 0, 0, .5); }
+.dr .F-niche.u-port, .dr .F-niche.u-door { border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 0 0; }
+.dr .F-niche.u-port > .win, .dr .F-niche.u-door > .win, .dr .F-niche.u-fol > .win { border-radius: calc((var(--w) - 2 * var(--ms)) / 2) calc((var(--w) - 2 * var(--ms)) / 2) 0 0; }
+/* the slab */
+.dr .F-niche.u-fig { --ms: 16px; --mt: 16px; --mb: 50px; background: var(--stone); box-shadow: 0 0 0 1px #07080a, inset 0 0 0 1px var(--stonel), inset -1px -1px 0 0 #0b0c0f, 0 14px 24px rgba(0, 0, 0, .6); }
+.dr .F-niche.u-fig > .win { border-radius: calc((var(--w) - 2 * var(--ms)) / 2) calc((var(--w) - 2 * var(--ms)) / 2) 0 0; box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--bz), 0 0 0 6px var(--bzd), 0 0 0 7px #0b0c0f; }
+.dr .F-niche.u-fig > .pl { bottom: 0; left: 0; right: 0; transform: none; height: 42px; display: grid; place-items: center; font-size: 14px; letter-spacing: .14em; text-shadow: 0 1px 0 #000; box-shadow: inset 0 1px 0 0 #0b0c0f, inset 0 2px 0 0 var(--stonel); background: linear-gradient(#20242c, #181b21); }
+.dr .F-niche.u-fig.z-m { --ms: 10px; --mt: 10px; --mb: 32px; } .dr .F-niche.u-fig.z-m > .win { box-shadow: 0 0 0 1px var(--ink), 0 0 0 3px var(--bz), 0 0 0 4px #0b0c0f; } .dr .F-niche.u-fig.z-m > .pl { height: 26px; font-size: 10.5px; }
+/* a follower: the square tile is stone, the arch is cut into it */
+.dr .F-niche.u-fol { background: var(--stone); --m: 7px; --mb: 5px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 1px var(--stonel), inset -1px -1px 0 0 #0b0c0f, 0 6px 12px rgba(0, 0, 0, .5); }
+.dr .F-niche.u-fol > .win { box-shadow: 0 0 0 1px var(--ink), 0 0 0 3px var(--bz), 0 0 0 4px #0b0c0f; } .dr .F-niche.u-fol.z-s { --m: 5px; --mb: 3px; } .dr .F-niche.u-fol.z-s > .win { box-shadow: 0 0 0 1px var(--ink), 0 0 0 2px var(--bz); }
+.dr .F-niche.u-fol { --gy: 3px; } .dr .F-niche.u-fol.z-s { --gy: 2px; }
+
+/* ================= PRINT: the picture is a print. A margin of its own toned paper, held at the corners by bronze clasps. =================
+   l: paper 6, clasps 17.   m: paper 4, clasps 11.   s: paper 2, no clasps.   On the stage it hangs from a rod on a pole, as a standard does. */
+.dr .F-print { --m: 7px; --key: 1px; --gy: 1px; background: var(--paper); box-shadow: 0 0 0 1px #07080a, inset 0 0 0 1px #d2c6a7, inset -1px -1px 0 0 var(--paperd), 0 2px 0 1px #07080a, 0 12px 20px rgba(0, 0, 0, .6); }
+.dr .F-print.z-m { --m: 5px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 1px #d2c6a7, inset -1px -1px 0 0 var(--paperd), 0 6px 12px rgba(0, 0, 0, .55); } .dr .F-print.z-s { --m: 3px; box-shadow: 0 0 0 1px #07080a, 0 3px 7px rgba(0, 0, 0, .5); }
+.dr .F-print > .win > .ov { box-shadow: inset 0 0 0 1px rgba(44, 34, 20, .8), inset 0 0 var(--sh) calc(var(--sh) * .1) rgba(10, 12, 16, .3); background: none; }
+.dr .F-print > .c { position: absolute; width: 17px; height: 17px; z-index: 2; background: var(--bz); box-shadow: inset 1px 1px 0 0 var(--bzl); }
+.dr .F-print.z-m > .c { width: 11px; height: 11px; }
+.dr .F-print > .c.tl { left: -3px; top: -3px; clip-path: polygon(0 0, 100% 0, 0 100%); } .dr .F-print > .c.tr { right: -3px; top: -3px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.dr .F-print > .c.bl { left: -3px; bottom: -3px; clip-path: polygon(0 0, 0 100%, 100% 100%); background: #8a6f40; } .dr .F-print > .c.br { right: -3px; bottom: -3px; clip-path: polygon(100% 0, 0 100%, 100% 100%); background: #8a6f40; }
+.dr .F-print > .set { padding: 2px 5px; background: var(--bz); box-shadow: 0 0 0 1px #07080a, inset 0 1px 0 0 var(--bzl); } .dr .F-print.z-s > .set { padding: 1px 3px; }
+/* the standard: a rod across the head, a second across the foot, the pole behind */
+.dr .F-print.u-fig { margin-top: 30px; margin-bottom: 34px; }
+.dr .F-print > .rod { position: absolute; left: -16px; right: -16px; top: -9px; height: 9px; z-index: 2; background: var(--bz); box-shadow: 0 0 0 1px #07080a, inset 0 1px 0 0 var(--bzl), inset 0 -2px 0 0 var(--bzd), 0 4px 6px rgba(0, 0, 0, .5); }
+.dr .F-print > .rod::before, .dr .F-print > .rod::after { content: ''; position: absolute; top: -3px; width: 13px; height: 15px; background: var(--bz); box-shadow: 0 0 0 1px #07080a, inset 1px 1px 0 0 var(--bzl), inset -1px -2px 0 0 var(--bzd); } .dr .F-print > .rod::before { left: -6px; } .dr .F-print > .rod::after { right: -6px; }
+.dr .F-print > .pole { position: absolute; left: calc(50% - 3px); width: 7px; top: -30px; bottom: -34px; z-index: 0; background: linear-gradient(90deg, #5d4a28, #8a6f40 40%, #4d3d1f); box-shadow: 0 0 0 1px #07080a; }
+.dr .F-print > .pole::before { content: ''; position: absolute; left: -4px; top: -11px; width: 15px; height: 15px; transform: rotate(45deg) scale(.72, .72); background: var(--bz); box-shadow: 0 0 0 1.5px #07080a, inset 2px 2px 0 0 var(--bzl); }
+.dr .F-print.u-fig > .c.bl, .dr .F-print.u-fig > .c.br { display: none; } .dr .F-print.u-fig > .c.tl, .dr .F-print.u-fig > .c.tr { display: none; }
+.dr .F-print.u-fig::after { content: ''; position: absolute; left: -8px; right: -8px; bottom: -7px; height: 7px; z-index: 2; background: #8a6f40; box-shadow: 0 0 0 1px #07080a, inset 0 1px 0 0 var(--bz), 0 6px 8px rgba(0, 0, 0, .5); }
+.dr .F-print.named.u-fig { margin-bottom: 34px; } .dr .F-print > .pl { top: calc(100% + 13px); padding: 6px 12px 5px; background: var(--stone); box-shadow: 0 0 0 1px #07080a, inset 0 0 0 1px var(--bzd); font-size: 12px; } .dr .F-print.z-m > .pl { font-size: 9px; letter-spacing: .1em; padding: 5px 7px 4px; }
+
+/* ================= INLAY: a worked bronze band with square bosses at the corners and a name plate at the foot. The heaviest. =================
+   l: band 10 with an incised line, bosses 16, plate.   m: band 5, bosses 9, plate only where there is a name.   s: a plain bar 2 and a dark line: no bosses, no plate. */
+.dr .F-inlay { --m: 13px; --gy: 5px; background: var(--bz); box-shadow: 0 0 0 1px #07080a, inset 0 0 0 1px var(--bzl), inset -1px -1px 0 0 var(--bzd), inset 0 0 0 4px var(--bz), inset 0 0 0 5px var(--bzs), inset 0 0 0 6px #b8985a, inset 0 0 0 10px var(--bz), inset 0 0 0 11px var(--bzs), 0 14px 24px rgba(0, 0, 0, .6); }
+.dr .F-inlay.z-m { --m: 7px; --gy: 2.5px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 1px var(--bzl), inset -1px -1px 0 0 var(--bzd), inset 0 0 0 5px var(--bz), inset 0 0 0 6px var(--bzs), 0 6px 12px rgba(0, 0, 0, .5); }
+.dr .F-inlay.z-s { --m: 3px; --gy: 1px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px var(--bz), inset 0 1px 0 0 var(--bzl), 0 3px 7px rgba(0, 0, 0, .5); }
+.dr .F-inlay > .c { position: absolute; width: 16px; height: 16px; z-index: 2; background: #b8985a; box-shadow: 0 0 0 1px #07080a, inset 1px 1px 0 0 #dcc387, inset -1px -1px 0 0 var(--bzd); }
+.dr .F-inlay > .c::after { content: ''; position: absolute; inset: 5px; transform: rotate(45deg); background: var(--bzs); }
+.dr .F-inlay.z-m > .c { width: 9px; height: 9px; } .dr .F-inlay.z-m > .c::after { inset: 3px; }
+.dr .F-inlay > .c.tl { left: -3px; top: -3px; } .dr .F-inlay > .c.tr { right: -3px; top: -3px; } .dr .F-inlay > .c.bl { left: -3px; bottom: -3px; } .dr .F-inlay > .c.br { right: -3px; bottom: -3px; }
+.dr .F-inlay.z-m > .c { left: auto; } .dr .F-inlay.z-m > .c.tl, .dr .F-inlay.z-m > .c.bl { left: -2px; } .dr .F-inlay.z-m > .c.tr, .dr .F-inlay.z-m > .c.br { right: -2px; } .dr .F-inlay.z-m > .c.tl, .dr .F-inlay.z-m > .c.tr { top: -2px; } .dr .F-inlay.z-m > .c.bl, .dr .F-inlay.z-m > .c.br { bottom: -2px; }
+.dr .F-inlay > .pl { bottom: -11px; padding: 8px 16px 7px; background: #14171c; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px var(--bz), inset 0 0 0 3px var(--bzs), 0 6px 10px rgba(0, 0, 0, .5); font-size: 13px; } .dr .F-inlay.named { margin-bottom: 12px; }
+.dr .F-inlay.z-m > .pl { bottom: -8px; padding: 5px 9px 4px; font-size: 9px; letter-spacing: .12em; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 1px var(--bz); }
+.dr .F-inlay > .set { padding: 2px; background: #b8985a; box-shadow: 0 0 0 1px #07080a, inset 1px 1px 0 0 #dcc387; } .dr .F-inlay.z-s > .set { padding: 0; background: none; box-shadow: none; }
+
+/* ---------- a piece of the fight stage: the ground, the two fighters, their names and Health ---------- */
+.dr .stage { position: relative; overflow: hidden; background: #0f1115; box-shadow: 0 0 0 1px #000; }
+.dr .stage > .ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.dr .stage > .veil { position: absolute; inset: 0; background: linear-gradient(rgba(15, 17, 21, .3), rgba(15, 17, 21, .12) 50%, #0f1115 97%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
+.dr .stage > .at { position: absolute; } .dr .stage .who .t-name { white-space: nowrap; text-shadow: 0 0 2px #0b0c0f, 0 0 6px #0b0c0f, 0 0 12px #0b0c0f; } .dr .stage .who .bar { margin: 6px 0 5px; }
+.dr .stage .who .barnum { text-shadow: 0 0 2px #0b0c0f, 0 0 6px #0b0c0f; } .dr .stage .who.foe { text-align: right; } .dr .stage .who.foe .barnum { justify-content: flex-end; }
+.dr .stage .shadow { position: absolute; height: 26px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, .7), transparent 68%); }
+.dr .stage .tagline { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font: 600 15px 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--title); text-shadow: 0 0 4px #0b0c0f, 0 0 10px #0b0c0f; }
+
+/* ---------- pieces of the other screens, enough to judge a frame in its place ---------- */
+.dr .tiles { display: flex; gap: 14px; flex-wrap: wrap; } .dr .tiles > div { display: grid; justify-items: center; align-content: start; } .dr .tiles.tight { gap: 8px; }
+.dr .side { width: 288px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 14px 30px rgba(0, 0, 0, .5); padding: 16px 18px 18px; }
+.dr .side .whoami { display: flex; gap: 14px; align-items: flex-end; margin-bottom: 12px; } .dr .side .who { font-size: 17px; line-height: 1.15; margin-bottom: 10px; } .dr .side .t-label { margin-bottom: 6px; }
+.dr .sbadge { width: 42px; height: 42px; display: inline-grid; place-items: center; background: #14171c; color: var(--acc2); box-shadow: inset 0 0 0 1px var(--accd), inset 0 0 0 3px #14171c, inset 0 0 0 4px #3d3320; } .dr .sbadge .ic { font-size: 22px; stroke-width: 1.4; } .dr .sbadge + .sbadge { margin-left: 6px; box-shadow: inset 0 0 0 1px #5d7fb0, inset 0 0 0 3px #14171c, inset 0 0 0 4px #24344d; color: #9db4d6; }
+.dr .side h5 { font: 400 10px 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--acc); margin: 14px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 5px; display: flex; justify-content: space-between; }
+.dr .placehead { position: relative; } .dr .placehead .title { position: absolute; left: 30px; bottom: 22px; right: 30px; } .dr .placehead .title .sub { color: var(--acc2); text-shadow: 0 0 4px #0b0c0f, 0 0 8px #0b0c0f; } .dr .placehead .title h2 { font: 400 30px/1.1 'Cinzel', serif; letter-spacing: .14em; color: var(--title); text-shadow: 0 1px 0 #000, 0 0 10px #0b0c0f, 0 0 22px #0b0c0f; margin-top: 4px; }
+.dr .door { width: 384px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 10px 26px rgba(0, 0, 0, .5); padding: 20px; } .dr .door .head { display: flex; gap: 18px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.dr .door .head h3 { font: 600 18px/1.15 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); margin: 4px 0 8px; } .dr .door .head p { margin: 0; font-style: italic; color: var(--muted); font-size: 15px; line-height: 1.35; }
+.dr .door .gives { border: 1px solid var(--line); padding: 8px 10px 10px; margin-top: 10px; } .dr .door .gives .t-label { margin-bottom: 9px; color: var(--muted); } .dr .door .gives .tiles { gap: 16px; }
+.dr .door .lab { font-size: 12.5px; max-width: 76px; }
+.dr .tiny { position: relative; width: 54px; height: 76px; flex: none; } .dr .tiny > .cw { position: absolute; left: 0; top: 0; transform: scale(.25); transform-origin: 0 0; }
+.dr .hero { width: 100%; display: grid; justify-items: center; gap: 6px; padding: 26px 22px 22px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 14px 30px rgba(0, 0, 0, .5); text-align: center; }
+.dr .hero.on { box-shadow: inset 0 0 0 1px var(--acc), 0 0 0 1px var(--acc), 0 18px 40px rgba(0, 0, 0, .6); }
+.dr .hero .t-name { font-size: 21px; margin-top: 14px; } .dr .hero .fl { font-size: 16px; font-style: italic; color: var(--muted); } .dr .hero .vals { display: flex; align-items: center; gap: 20px; margin-top: 8px; font-size: 16px; color: var(--muted); } .dr .hero .sbadge { width: 32px; height: 32px; } .dr .hero .sbadge .ic { font-size: 17px; }
