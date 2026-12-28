@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gravitas</title>
+<meta name="claude:search" content="Gravitas, an early playable build of a dark medieval roguelike deck-building game. You pick one of three characters, choose between three roads, cross places with their own laws, and fight card battles against enemies with hidden decks until the run ends. Dark slate and bronze screens with pixel placeholder art.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="ui/kit.css">
 <link rel="stylesheet" href="ui/fight-view.css">
@@ -29,7 +30,12 @@ const KEY = 'gravitas.run.v1';
 const store = { load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.v === 1 && Run.D.heroes[s.me.hero] ? s : null; } catch (e) { return null; } },
   save(S) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* no storage here: the run lives while the page does */ } }, clear() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to clear */ } } };
 const data = GameData.install(Fight, Run);
-window.GAME = RunView.start(document.getElementById('app'), { data, art, store, fast: new URLSearchParams(location.search).get('fast') === '1' });
+// Where the page is hosted and reloaded under the player (a new version), the run is handed over and picked up again.
+const hot = window.claude && window.claude.hot;
+function start(kept) { window.GAME = RunView.start(document.getElementById('app'), { data, art, store, fast: new URLSearchParams(location.search).get('fast') === '1' });
+  const run = kept && kept.run; if (run && run.v === 1 && !run.over && Run.D.heroes[run.me && run.me.hero]) { try { GAME.state = run; } catch (e) { GAME.state = null; } } }
+if (hot && hot.snapshot) hot.snapshot(() => ({ run: window.GAME ? GAME.state : null }));
+if (hot && hot.ready) hot.ready(start); else start(null);
 </script>
 </body>
 </html>
