@@ -4,12 +4,15 @@
 (function (root) {
 'use strict';
 const doc = root.document, K = root.Kit, esc = K.esc, ic = (k, c) => K.icon(k, c);
-const DESIGN = { w: 1600, h: 900, minW: 1360, minH: 800 };
+const DESIGN = { w: 1600, h: 900, minW: 1600, minH: 880 };   // the layout is 1600 wide; smaller windows scale it down whole
 const ATTR = { might: ['Might', 'Every 2 points add 1 to each of your attacks.'], finesse: ['Finesse', 'Every 2 points add 1 to the Guard your cards give.'], wits: ['Wits', 'Every 2 points add 1 to the Hex your cards give, and to how much a Weakened enemy loses.'],
   will: ['Will', 'Every 2 points add 1 to your Nerve.'], presence: ['Presence', 'Every 2 points add 1 to what companions do and to the Fear you cause, and make room for one more follower.'] };
 const NODE = { gate: ['fight', 'The gate'], fight: ['fight', 'A fight'], boss: ['skull', 'The way out'], door: ['doors', 'Three doors'], service: ['shop', 'A service'], unknown: [null, 'Unknown'], gone: ['tick', ''] };
 const skulls = n => `<span class="skulls"${K.tip({ h: 'Danger', t: ['One skull: a fight a fresh character should win.', 'Three: one that kills.'][n > 2 ? 1 : 0] })}>${[0, 1, 2].map(i => ic('skull', i < n ? '' : 'off')).join('')}</span>`;
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+// a price or a gain written in words gets its symbol: "4 coin", "3 Body", "1 Nerve"
+const SYM = { coin: ['coin', 'k-coin'], body: ['body', 'k-body'], nerve: ['nerve', 'k-nerve'] };
+const marked = html => html.replace(/(^|[\s(>])(\d+) (coin|Body|Nerve)\b/g, (m, a, n, w) => `${a}${ic(SYM[w.toLowerCase()][0], SYM[w.toLowerCase()][1])} <b class="num">${n}</b> ${w}`);
 
 function start(el, opts) {
   const R = root.Run, X = root.Fight, D = opts.data, store = opts.store || { load: () => null, save() {}, clear() {} };
@@ -129,7 +132,7 @@ function start(el, opts) {
       return sheet('doors', `<div class="t-label">${esc(M.title)} · three doors, and you take one</div><div class="doors">${ev.map((e, j) => `<div class="door"><div class="top">${e.who ? fig(e.who, .75) : '<span class="unk">?</span>'}<div><h4>${esc(e.name)}</h4><p class="fl">${esc(e.line || '')}</p></div></div>
         <div class="hold"><div class="t-label">${M.reveal ? 'Behind it' : 'It may hold'}</div><p>${esc(M.reveal ? e.behind || e.hint || '' : e.hint || 'Nobody can say.')}</p></div>${K.btn('Go in', { quiet: true, attrs: `data-do="door:${j}"` })}</div>`).join('')}</div>`); }
     if (M.kind === 'event') return sheet('event', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${esc(M.from || (M.parting ? 'Before you leave' : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
-      <div class="opts">${M.options.map((o, j) => { const no = o.off || need(o); return `<button type="button" class="opt${o.foul ? ' foul' : ''}" data-do="choose:${j}"${no ? ' disabled' : ''}><b>${esc(o.label)}</b>${o.hint ? `<span>${K.rich(o.hint, { tips: false })}</span>` : ''}${no ? `<em>${esc(no === true ? 'Not for you.' : no)}</em>` : ''}</button>`; }).join('')}</div>`);
+      <div class="opts">${M.options.map((o, j) => { const no = o.off || need(o); return `<button type="button" class="opt${o.foul ? ' foul' : ''}" data-do="choose:${j}"${no ? ' disabled' : ''}><b>${esc(o.label)}</b>${o.hint ? `<span>${marked(K.rich(o.hint, { tips: false }))}</span>` : ''}${no ? `<em>${esc(no === true ? 'Not for you.' : no)}</em>` : ''}</button>`; }).join('')}</div>`);
     if (M.kind === 'result') return sheet('result', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${M.how ? ({ slain: 'Slain', broke: 'Broken', yield: 'You yielded', left: 'It withdrew' }[M.how] || '') : 'What came of it'}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outList(M.out)}</div></div>
       <div class="foot">${K.btn('Go on', { attrs: 'data-do="next"' })}</div>`);
     if (M.kind === 'cards') return sheet('cards', `<div class="t-label">${M.price ? `For ${M.price} coin` : 'Take one into your deck, or none'}</div><h3>${esc(M.title)}</h3>
@@ -152,7 +155,7 @@ function start(el, opts) {
       ${c ? `<div class="brings">${K.mini({ id: c })}</div>` : ''}${old && old !== id ? `<p class="swap">In place of ${thing('gear', old)}</p>` : ''}</div>${foot || ''}</div>`; }
   function offer(o, j) { const price = o.fare ? esc(o.fare) : o.price ? `${ic('coin', 'k-coin')} <b>${o.price}</b>` : 'No coin';
     let body; if (o.ware === 'card') return `<div class="wcard${o.off ? ' off' : ''}">${K.card({ id: o.id, up: o.up }, S)}<div class="buy"><span class="price">${price}</span>${K.btn('Buy', { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em>${esc(o.off)}</em>` : ''}</div></div>`; else if (o.ware === 'gear') return `<div class="offer ware${o.off ? ' off' : ''}">${gearCard(o.id, '')}<div class="buy"><span class="price">${price}</span>${K.btn('Buy', { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em>${esc(o.off)}</em>` : ''}</div></div>`;
-    else body = `<div class="svc"><h4>${esc(o.label || 'An offer')}</h4><p>${K.rich(o.text || '')}</p></div>`;
+    else body = `<div class="svc"><h4>${esc(o.label || 'An offer')}</h4><p>${marked(K.rich(o.text || ''))}</p></div>`;
     return `<div class="offer${o.ware ? ' ware' : ''}${o.off ? ' off' : ''}">${body}<div class="buy"><span class="price">${price}</span>${K.btn(o.ware ? 'Buy' : 'Take it', { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em>${esc(o.off)}</em>` : ''}</div></div>`; }
 
   // ------------------------------------------------------------------------------------------------ the end of a run

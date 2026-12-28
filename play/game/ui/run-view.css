@@ -1,6 +1,6 @@
 /* Gravitas — the screens of a run. Built on kit.css: bronze and slate, Cinzel for names and labels, Spectral for text. */
-.rv { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; justify-content: center; align-items: flex-start; gap: 36px; padding: 40px 40px 0; background: radial-gradient(ellipse 70% 50% at 40% 0, #1c222c, transparent), linear-gradient(#191c22, #0f1115); overflow: hidden; }
-.rv-main { position: relative; width: 1196px; height: calc(100% - 40px); flex: none; }
+.rv { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; justify-content: center; align-items: center; gap: 36px; padding: 0 40px; background: radial-gradient(ellipse 70% 50% at 40% 0, #1c222c, transparent), linear-gradient(#191c22, #0f1115); overflow: hidden; }
+.rv-main { position: relative; width: 1196px; height: 820px; flex: none; }
 .rv .fl { font-style: italic; color: var(--muted); margin: 0; }
 .rv h2.big { font: 400 38px/1.1 'Cinzel', serif; letter-spacing: .12em; color: var(--acc2); margin: 8px 0; text-transform: uppercase; }
 .rv .ic.k-good { color: var(--good); }
@@ -10,7 +10,7 @@ ul.out { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 7px
 ul.out .mini { padding: 4px 9px 3px; }
 
 /* ---------- the side panel ---------- */
-.rv-side { width: 288px; height: calc(100% - 40px); flex: none; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); padding: 18px 18px 14px; display: flex; flex-direction: column; overflow: hidden; }
+.rv-side { position: relative; z-index: 30; width: 288px; height: 820px; flex: none; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); padding: 18px 18px 14px; display: flex; flex-direction: column; overflow: hidden; }
 .rv-side > .kit-fig { margin: 2px auto 10px; } .rv-side .who { text-align: center; }
 .rv-side .barnum { justify-content: flex-start; } .rv-side .barnum .val .ic { color: #d77b72; }
 .rv-side h3 { font: 400 10px 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; color: var(--acc); margin: 15px 0 7px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
@@ -75,7 +75,7 @@ ul.out .mini { padding: 4px 9px 3px; }
 .detail .dbtn { width: 190px; flex: none; display: grid; gap: 8px; } .detail .dbtn .btn.quiet { font-size: 11px; }
 
 /* ---------- what happens: sheets over the place ---------- */
-.rv-veil { position: absolute; inset: -40px -18px -40px -40px; z-index: 20; background: rgba(8, 9, 12, .86); display: grid; place-items: center; padding: 30px; animation: rv-in .16s ease-out; }
+.rv-veil { position: fixed; inset: 0; z-index: 20; background: rgba(8, 9, 12, .86); display: grid; place-items: center; padding: 30px 354px 30px 30px; animation: rv-in .16s ease-out; }
 @keyframes rv-in { from { opacity: 0; } }
 .rv-sheet { width: 880px; max-height: 100%; display: flex; flex-direction: column; overflow: auto; background: linear-gradient(var(--bg1), var(--bg2)); box-shadow: inset 0 0 0 1px var(--accd), 0 24px 60px #000d; padding: 26px 30px 26px; scrollbar-color: var(--accd) transparent; animation: rv-up .2s ease-out; }
 @keyframes rv-up { from { transform: translateY(10px); } }
@@ -85,8 +85,9 @@ ul.out .mini { padding: 4px 9px 3px; }
 .rv-sheet .foot { display: flex; justify-content: center; gap: 12px; margin-top: 24px; } .rv-sheet .foot .btn { width: auto; min-width: 220px; }
 .opts { display: grid; gap: 9px; margin-top: 22px; }
 .opt { font: inherit; color: inherit; display: grid; gap: 2px; text-align: left; padding: 12px 16px 11px; background: #181b21; border: 1px solid var(--line); border-left: 2px solid var(--accd); cursor: pointer; border-radius: 0; }
-.opt b { font: 600 13px/1.25 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); } .opt span { color: var(--muted); font-size: 15px; line-height: 1.3; } .opt em { color: var(--bad); font-size: 14px; }
-.opt:hover:not(:disabled) { border-color: var(--acc); background: #1d2129; } .opt:hover:not(:disabled) b { color: var(--acc2); } .opt:disabled { opacity: .5; cursor: default; } .opt.foul { border-left-color: var(--badd); }
+.rv .num { font: 600 1em 'Spectral', serif; letter-spacing: 0; text-transform: none; color: var(--title); } .opt .ic, .svc .ic { font-size: 15px; vertical-align: -.14em; }
+.opt > b { font: 600 13px/1.25 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); } .opt > span { color: var(--muted); font-size: 15px; line-height: 1.3; } .opt em { color: var(--bad); font-size: 14px; }
+.opt:hover:not(:disabled) { border-color: var(--acc); background: #1d2129; } .opt:hover:not(:disabled) > b { color: var(--acc2); } .opt:disabled { opacity: .5; cursor: default; } .opt.foul { border-left-color: var(--badd); }
 .rv-sheet.doors { width: 1196px; background: none; box-shadow: none; padding: 0; } .rv-sheet.doors > .t-label { color: var(--acc); text-align: center; font-size: 12px; }
 .doors .doors { display: flex; gap: 22px; margin-top: 18px; }
 .door { width: 384px; min-height: 350px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 12px 26px rgba(0, 0, 0, .45); padding: 20px; display: flex; flex-direction: column; transition: transform .16s, box-shadow .16s; }
