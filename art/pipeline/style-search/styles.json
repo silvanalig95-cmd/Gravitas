@@ -1,0 +1,73 @@
+{
+ "note": "The style directions of the search. A prompt is: style, then the frame of the subject's class with the subject set into it, then (for figures, places and scenes) the line about the world, then style_end. {ground} and {accent} are filled from the subject. negative is used only by models that take a negative prompt (see models.json). frames may replace the frame of a class for one style. loras is empty in every style as delivered: see STYLE-SEARCH.md for how to name one.",
+ "styles": [
+  {
+   "id": "shadow-play",
+   "label": "Backlit shadow play",
+   "style": "A shadow-play picture in the manner of shadow-puppet theatre and of cut-paper silhouette films: everything in it is a flat, solid black silhouette with crisp cut edges, set against a glowing ground of one colour, {ground}, which is brightest behind the subject and darkens towards the corners, like a lamp behind a coloured screen.",
+   "style_end": "There is no detail inside the black shapes except one or two small accents in {accent}: an eye, the edge of a blade, a flame. The lower part of the picture sinks into solid black, so that feet and ground merge. Flat and graphic: no shading, no modelling, no white outlines.",
+   "negative": "detail inside the figure, shading, grey tones, realistic lighting, 3d render, photograph, white outline, clip art, cartoon, cute, comic, text, letters, border, frame, watermark, signature",
+   "frames": {
+    "figure": "A full-length standing figure as a solid black silhouette, head to foot, alone in the middle of an upright picture, turned so that its outline tells who it is: {subject}. The whole figure is in view, with a little empty ground above the head; no close-up, no cropping. Behind it is only the glowing ground.",
+    "background": "A very wide view of a place with nobody in it, seen at eye level like a stage and built from flat black silhouettes in two or three layers: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. The lower third of the picture is solid black."
+   },
+   "loras": {}
+  },
+  {
+   "id": "edge-lit",
+   "label": "Edge-lit figures in the dark",
+   "style": "A night picture painted in oils in the tenebrist manner of the seventeenth-century candlelight painters: the subject is a near-black mass almost lost in deep darkness, and is drawn only by a thin edge of {accent} light that runs along its outline from a light behind it and to one side.",
+   "style_end": "Deep black all around, with a faint haze of {ground} behind the subject and nothing else lit. Matte and painterly, the brushwork visible, solemn and still; the lower part of the subject is lost in darkness. A painting, not a photograph and not a film still.",
+   "negative": "photograph, film still, cinematic, 3d render, glossy, lens flare, neon, glowing eyes, bright daylight, cartoon, anime, comic, text, letters, watermark, signature, border, frame",
+   "loras": {}
+  },
+  {
+   "id": "illuminated",
+   "label": "Illuminated miniature on a dark ground",
+   "style": "A miniature from an illuminated manuscript of about the year 1400, in the grave courtly manner of the International Gothic illuminators: egg tempera and burnished gold leaf on vellum, flat clear colours, fine dark outlines, little modelling.",
+   "style_end": "The ground behind the subject is a flat field of {ground} covered with a fine diaper pattern in gold; the gold leaf catches the light, and the chief colour beside it is {accent}. Grave and dignified, with nothing comic or grotesque in it. A picture only: no script, no initials, no page, no margin, no border.",
+   "negative": "text, letters, script, calligraphy, page of a book, margin decoration, border, frame, cartoon, caricature, funny, grotesque, photograph, 3d render, modern, watermark, signature",
+   "loras": {}
+  },
+  {
+   "id": "woodcut",
+   "label": "Woodcut with one colour",
+   "style": "A woodcut print of the early sixteenth century in the manner of the German masters of the Dance of Death: bold black lines cut with a knife, strong simple hatching, heavy areas of solid black, printed on warm aged paper.",
+   "style_end": "Black ink and bare paper only, with one single flat colour added by hand, {accent}, used in one or two places. Few lines, and thick ones: plain enough to read when printed very small. Stern and sober. No lettering, no monogram, no caption, no border line.",
+   "negative": "fine engraving, thin lines, grey tones, pencil, photograph, 3d render, full colour, many colours, cartoon, comic, manga, text, letters, monogram, caption, border, frame, watermark",
+   "loras": {}
+  },
+  {
+   "id": "white-line",
+   "label": "White line on black",
+   "style": "A white-line wood engraving, like scratchboard: the whole picture is solid black, and the subject is drawn in it only by white lines, fine and bold, and by small white areas cut out of the black, as if light picked it out of the dark.",
+   "style_end": "Black and white only, with one single flat colour laid in a few places: {accent}. The black dominates; the corners and the lower part of the picture stay solid black. Sharp, exact and severe. No lettering, no border, no signature.",
+   "negative": "grey tones, soft shading, photograph, 3d render, full colour, white background, paper, cartoon, comic, manga, text, letters, border, frame, watermark, signature",
+   "loras": {}
+  },
+  {
+   "id": "northern-oil",
+   "label": "Muted oil painting, northern manner",
+   "style": "An oil painting on an oak panel in the Northern Renaissance manner of the sixteenth-century Flemish and German masters: muted earth colours, cold thin light, exact and unflattering observation, fine cracks in the old varnish.",
+   "style_end": "The palette is browns, greys, bone white and dull green, with {accent} as the one stronger colour, before a dark plain ground of {ground}. Weathered, poor and unsentimental: plain faces, worn things. An old panel painting, not a photograph and not modern fantasy art. No lettering, no frame.",
+   "negative": "photograph, 3d render, glossy, digital painting, concept art, fantasy game art, beautiful, glamorous, saturated colours, cartoon, anime, text, letters, frame, border, watermark, signature",
+   "loras": {}
+  },
+  {
+   "id": "ink-wash",
+   "label": "Pen, ink and wash",
+   "style": "A drawing in pen and brown ink with brush and wash, in the manner of the sketches of the seventeenth-century Dutch masters: quick, sure pen lines, broad transparent washes of dark brown and grey, the lights left as bare toned paper.",
+   "style_end": "The darks gather into a few large masses of wash, and one thin wash of {accent} is the only colour. Spare and grave, unfinished at the edges, the lower part dissolving into loose wash. A European old-master drawing, not East Asian ink painting and not a comic. No lettering, no signature, no collector's stamp, no border.",
+   "negative": "sumi-e, chinese painting, japanese painting, manga, comic, cartoon, photograph, 3d render, full colour, bright colours, text, letters, signature, stamp, seal, border, frame, watermark",
+   "loras": {}
+  },
+  {
+   "id": "dark-gouache",
+   "label": "Gouache on black paper",
+   "style": "A gouache painting on black paper in the manner of the early twentieth-century masters of the illustrated book: flat opaque shapes of matte colour with clean edges and a little dry brushwork, a strong simple design, the black of the paper left showing as the shadows.",
+   "style_end": "A limited palette: black, {ground}, bone white and {accent}, and no other colour. Austere and grim, never pretty and never childlike; the lower part of the picture is left as black paper. No lettering, no border, no signature.",
+   "negative": "children's book, cute, pretty, cartoon, anime, comic, photograph, 3d render, glossy, gradient, airbrush, many colours, text, letters, border, frame, watermark, signature",
+   "loras": {}
+  }
+ ]
+}

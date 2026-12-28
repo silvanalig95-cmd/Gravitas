@@ -1,0 +1,5 @@
+{
+ "note": "Subject lines written by hand, by the id of the picture (see list/assets.json). A line here wins over the line the script makes up. Write what is to be seen, plainly: one thing, upright, in the middle. Example: \"card-shove\": \"an open gauntleted hand thrust forward, palm out\"",
+ "subjects": {
+ }
+}

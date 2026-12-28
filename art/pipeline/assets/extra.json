@@ -1,0 +1,13 @@
+{
+ "note": "Pictures the game needs that no data file lists yet. One entry each: class (card, figure, follower, item, place, background, event), key (letters, digits, hyphens; it becomes part of the file name and never changes), name, subject (a line to draw from), and optionally need (\"sure\" or \"open\") with open (the question).",
+ "assets": [
+  {
+   "class": "figure",
+   "key": "the-sworn",
+   "name": "The Sworn",
+   "subject": "The Sworn: a knight in worn plate, sword held point down in one hand, a heater shield with a plain cross on the other arm",
+   "need": "open",
+   "open": "the player's own figure appears in the drafts, and no data file lists the characters one can play: how many are there, and who?"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "note": "The models the search can run. A model is run when its workflow file is in workflows/ and this ComfyUI has every file the workflow names. workflow: a file exported from ComfyUI with Workflow > Export (API), with %PROMPT% in its prompt box (and %NEGATIVE% in the other one, if the model takes a negative prompt). files: for each input of that name in the workflow, the first of the listed files that this ComfyUI has is set; leave a list empty to keep what the workflow names. settings: set on every box that has an input of that name; leave out a setting to keep what the workflow has. negative: whether the model listens to a negative prompt. The three workflows marked built-in were written by hand for this kit and have never run: see STYLE-SEARCH.md.",
+ "server": "",
+ "models": [
+  {
+   "id": "flux1-dev",
+   "label": "FLUX.1 dev",
+   "workflow": "workflows/flux1-dev.json",
+   "built_in": true,
+   "negative": false,
+   "files": {
+    "unet_name": ["flux1-dev.safetensors", "flux1-dev-fp8.safetensors", "flux1-dev-fp8-e4m3fn.safetensors", "flux1-dev-Q8_0.gguf"],
+    "clip_name1": ["t5xxl_fp16.safetensors", "t5xxl_fp8_e4m3fn.safetensors", "t5xxl_fp8_e4m3fn_scaled.safetensors"],
+    "clip_name2": ["clip_l.safetensors"],
+    "vae_name": ["ae.safetensors", "flux_ae.safetensors"]
+   },
+   "settings": { "steps": 28, "cfg": 1, "guidance": 3.5, "sampler_name": "euler", "scheduler": "simple" }
+  },
+  {
+   "id": "z-image-turbo",
+   "label": "Z-Image Turbo",
+   "workflow": "workflows/z-image-turbo.json",
+   "built_in": true,
+   "negative": false,
+   "files": {
+    "unet_name": ["z_image_turbo_bf16.safetensors", "z_image_turbo_int8_convrot.safetensors"],
+    "clip_name": ["qwen_3_4b.safetensors", "qwen_3_4b_fp8_mixed.safetensors"],
+    "vae_name": ["ae.safetensors"]
+   },
+   "settings": { "steps": 8, "cfg": 1, "sampler_name": "res_multistep", "scheduler": "simple" }
+  },
+  {
+   "id": "z-image",
+   "label": "Z-Image (base)",
+   "workflow": "workflows/z-image.json",
+   "built_in": true,
+   "negative": true,
+   "files": {
+    "unet_name": ["z_image_bf16.safetensors", "z_image_int8_convrot.safetensors"],
+    "clip_name": ["qwen_3_4b.safetensors", "qwen_3_4b_fp8_mixed.safetensors"],
+    "vae_name": ["ae.safetensors"]
+   },
+   "settings": { "steps": 30, "cfg": 4, "sampler_name": "res_multistep", "scheduler": "simple" }
+  },
+  {
+   "id": "krea2-turbo",
+   "label": "Krea 2 Turbo",
+   "workflow": "workflows/krea2-turbo.json",
+   "built_in": false,
+   "negative": false,
+   "template": "Krea-2: Text to Image (image_krea2_turbo_t2i), or Krea-2 Int8: Text to Image",
+   "files": {},
+   "settings": {}
+  },
+  {
+   "id": "flux3-klein",
+   "label": "FLUX 3 Image Klein (distilled)",
+   "workflow": "workflows/flux3-klein.json",
+   "built_in": false,
+   "negative": false,
+   "template": "FLUX 3 Image Klein Distilled: Text to Image",
+   "files": {},
+   "settings": {}
+  },
+  {
+   "id": "flux2-klein",
+   "label": "FLUX.2 klein 4B",
+   "workflow": "workflows/flux2-klein.json",
+   "built_in": false,
+   "negative": false,
+   "template": "image_flux2_klein_text_to_image",
+   "files": {},
+   "settings": {}
+  },
+  {
+   "id": "qwen-image",
+   "label": "Qwen-Image 2512",
+   "workflow": "workflows/qwen-image.json",
+   "built_in": false,
+   "negative": true,
+   "template": "image_qwen_Image_2512",
+   "files": {},
+   "settings": {}
+  }
+ ]
+}
