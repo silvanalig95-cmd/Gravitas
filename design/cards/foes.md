@@ -1950,11 +1950,11 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Hierophant
 
-`cult-hierophant` · stage 3 · boss · pace 1 · Health 76 and 12 a level · does not break · first met at level 0
+`cult-hierophant` · stage 3 · boss · pace 1 · Health 72 and 11 a level · does not break · first met at level 0
 
 > A bone mask, and behind it someone who read the wrong book properly.
 
-**Habit.** The Ring Turns deals 3 damage for each card you play that round (up to 24). Unname removes all your Guard and puts 2 Hex on you. Blacken deals more for each Hex on you.
+**Habit.** The Ring Turns deals 3 damage for each card you play that round (up to 18). Unname removes all your Guard and puts 2 Hex on you. Blacken deals more for each Hex on you.
 
 **Twist.** In a round with The Ring Turns, play few cards. If you play 5 or more, The Ring Turns comes again in the next round. In a round with Unname, your Guard is removed before any later card of the enemy takes effect.
 
@@ -1965,11 +1965,11 @@ By role, then by stage. Numbers on cards are at level 0.
 **Deck (7).** The Ring Turns (its own), Unname (its own), 2 × Wish You Ill (enemy card), Murmur (shared), Blacken (enemy card), Prayer (enemy card).
 
 - **Unname** (curse): You lose all your Guard. You gain 2 **Hex**.
-- **The Ring Turns** (attack): **Reads you**. Deals 0, and 3 more for each card you play this round (up to 24 more).
+- **The Ring Turns** (attack): **Reads you**. Deals 0, and 3 more for each card you play this round (up to 18 more).
 
 **The change.** At 50% of its Health: it plays one card more a round. *The stones begin to hum.*
 
-**With depth.** Health 76, and 12 more a level. Every blow 1 heavier a level.
+**With depth.** Health 72, and 11 more a level. Every blow 1 heavier a level.
 
 **Signature 1: The Ring Turns.** Trophy: **The Ring Turns** (attack, 1 Effort, rare). Deal 3, and 3 more for each card you have already played this round (up to 12 more). *Upgraded:* Deal 4, and 4 more for each card you have already played this round (up to 16 more). *Fits:* Quick hands and every deck with cards that cost nothing: played last, it is a Hew for 1 Effort. A heavy deck that plays two cards a round gets a Strike.
 
@@ -2293,7 +2293,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The One Who Wears Your Face †
 
-`mirror` · stage 3 · boss · pace 2, 3 from level 6 · Health 35 and 5 a level · every attack 3 less from level 6 · does not break · fearless · first met at level 0
+`mirror` · stage 3 · boss · pace 2, 3 from level 6 · Health 35 and 5 a level · every attack 5 less from level 6, every attack 6 less from level 7, every attack 7 less from level 8 · does not break · fearless · first met at level 0
 
 > It came out of the fen wearing your coat.
 
@@ -2312,7 +2312,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The change.** At 50% of its Health: its attacks deal 3 more damage. *It stops copying and starts improving.*
 
-**With depth.** Health 35, and 5 more a level. Every blow 1 heavier a level. From level 6: 3 cards each round, and every blow 3 lighter.
+**With depth.** Health 35, and 5 more a level. Every blow 1 heavier a level, up to level 5. From level 6: 3 cards each round, and every blow only 1 heavier than at level 0. After level 8 its blows grow again, by 1 a level.
 
 **Signature 1: The Face You Wore.** Trophy: **The Face You Wore** (trick, 1 Effort, mythic). **Once in a fight**. Take 1 attack card, 1 Guard card, and 1 Trick card from your draw pile into your hand. Gain 2 Effort. *Upgraded:* **Once in a fight**. Take 1 attack card, 1 Guard card, and 1 Trick card from your draw pile into your hand. Gain 3 Effort. *Fits:* Every deck, and each differently: for one round you hold the hand you would have chosen. It is as good as the deck it is in, which is the point of where it came from.
 
@@ -3341,7 +3341,7 @@ Every signature beside the card the player can take from it. 134 trophies: 22 un
 | The Deacon and His Choir | **Hymn**: Deals 10. This is a counted card, which makes **Brimstone** and **Chant** stronger. | **Hymn** `t_hymn` | 1 | rare | **Litany**. Deal 7. Gain 0 Guard, and 2 more for each **Litany** card you have already played in this fight (up to 8 more). | **Litany**. Deal 9. Gain 0 Guard, and 2 more for each **Litany** card you have already played in this fight (up to 10 more). |
 | The Flayed Prior | **Shared Penance**: The enemy loses 6 Health. At the end of this round, you lose 6 Health, and Guard does not block this loss. This is a counted card, which makes **Litany of Knives**, **Brimstone**, and **Chant** stronger. | **Shared Penance** `t_penance` | 0 | rare | **Litany**. Lose 5 Health. Deal 5. This attack ignores Guard and **Armour**. | **Litany**. Lose 4 Health. Deal 7. This attack ignores Guard and **Armour**. |
 | The Flayed Prior | **Litany of Knives**: Deals 8, and 2 more for each counted card the enemy has already played in this fight (up to 4 more). This is a counted card. | **Litany of Knives** `t_knives` | 2 | legendary | **Litany**. Deal 4 3 times. Deal 4 again for each **Litany** card you have already played in this fight (up to 3 times). | **Litany**. Deal 5 3 times. Deal 5 again for each **Litany** card you have already played in this fight (up to 3 times). |
-| The Hierophant | **The Ring Turns**: **Reads you**. Deals 0, and 3 more for each card you play this round (up to 24 more). | **The Ring Turns** `t_ring` | 1 | rare | Deal 3, and 3 more for each card you have already played this round (up to 12 more). | Deal 4, and 4 more for each card you have already played this round (up to 16 more). |
+| The Hierophant | **The Ring Turns**: **Reads you**. Deals 0, and 3 more for each card you play this round (up to 18 more). | **The Ring Turns** `t_ring` | 1 | rare | Deal 3, and 3 more for each card you have already played this round (up to 12 more). | Deal 4, and 4 more for each card you have already played this round (up to 16 more). |
 | The Hierophant | **Unname**: You lose all your Guard. You gain 2 **Hex**. | **Unname** `t_unname` | 1 | rare | The enemy loses all Guard. The enemy gains 2 **Hex**. | The enemy loses all Guard. The enemy gains 3 **Hex**. |
 | The Ferryman | **The Pole**: The enemy gains 4 Guard. Deals 7. | **The Pole** `t_pole` | 1 | rare | Gain 6 Guard. The enemy deals 4 less damage next round. | Gain 8 Guard. The enemy deals 5 less damage next round. |
 | The Ferryman | **Count the Fare**: The enemy gains 6 Guard. You are **Crowded** (next round you draw 1 card fewer). | **Count the Fare** `t_fare` | 0 | rare | Draw 2 cards. Then discard 1 card. | Draw 3 cards. Then discard 1 card. |
@@ -3450,7 +3450,7 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 - **Bot:** a careful player with the plain reference deck of the level: fights won, rounds, share of Body lost, burdens kept for good a fight.
 - **Flags:** outside the band for its role. A flag in small letters is one the enemy’s entry accepts, with the reason there.
 
-252 rows, 100 bot fights each. Outside its band and not accepted: 78 rows (The Starved Deserter, The Toll-Men, The Resurrection Men, The Hedge-Witch, The Lost Soldier, The Road Preacher, The Levy, The Wildman, The Pit’s Favourite, The Sergeant-at-Arms, The Men-at-Arms, The Crossbowmen, The Drunk Knight, The Hedge Knight, The Reavers, The Reeve’s Champion, The Deacon and His Choir, The Flayed Prior, The Ferryman, The Free Company’s Captain, The Knocker, The Jarl and His Hearth-Men, The Winter Pack, The Bone-Saint, The Barrow-King, The Duellist, The Tax Farmer and His Guard, The Hanged Men, The Fen Lights, The Knife-Man, The Grey Sister, The Oath-Breaker, The Thief-Taker, The Pale Saint, The Night Mother, The Ashen Host, The Choir Below, The Pale Rider, The Weeping Saint, The Toll-Breaker, The Grave-Bride, The Wrecked Crew). Accepted: 38 rows across 19 enemies.
+252 rows, 100 bot fights each. Outside its band and not accepted: 79 rows (The Starved Deserter, The Toll-Men, The Resurrection Men, The Hedge-Witch, The Lost Soldier, The Road Preacher, The Levy, The Wildman, The Pit’s Favourite, The Sergeant-at-Arms, The Men-at-Arms, The Crossbowmen, The Drunk Knight, The Hedge Knight, The Reavers, The Reeve’s Champion, The Deacon and His Choir, The Flayed Prior, The Ferryman, The Free Company’s Captain, The Knocker, The Jarl and His Hearth-Men, The Winter Pack, The Bone-Saint, The Barrow-King, The Duellist, The Tax Farmer and His Guard, The Hanged Men, The Fen Lights, The Knife-Man, The Grey Sister, The Oath-Breaker, The Thief-Taker, The One Who Wears Your Face, The Pale Saint, The Night Mother, The Ashen Host, The Choir Below, The Pale Rider, The Weeping Saint, The Toll-Breaker, The Grave-Bride, The Wrecked Crew). Accepted: 38 rows across 19 enemies.
 
 | Enemy | Role | Level | Body | Shown a round | Worst round | Rounds at 14 / 20 / 28 | Lost, blocking half | Bot: won | Rounds | Body lost | Burdens kept | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -3541,9 +3541,9 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Flayed Prior | boss | 0 | 40 | 8.9 | 24 | 3.3 / 2.3 / 2.0 | 17.0 (65%) | 82% | 3.4 | 54% | 0.4 | HIGH, SHORT, DEADLY |
 | The Flayed Prior | boss | 4 | 76 | 11.6 | 33 | 5.6 / 4.1 / 3.0 | 25.6 (78%) | 74% | 3.5 | 61% | 0.5 | HIGH, SHORT, DEADLY |
 | The Flayed Prior | boss | 8 | 112 | 12.8 | 41 | 9.2 / 6.2 / 4.4 | 33.1 (83%) | 89% | 3.5 | 46% | 0.5 | SHORT |
-| The Hierophant | boss | 0 | 76 | 2.8 | 11 | 6.3 / 4.3 / 3.0 | 18.5 (71%) | 98% | 5.5 | 36% | 0.1 |  |
-| The Hierophant | boss | 4 | 124 | 5.8 | 20 | 9.6 / 7.0 / 5.0 | 30.0 (91%) | 100% | 5.4 | 37% | 0.3 |  |
-| The Hierophant | boss | 8 | 172 | 9.0 | 30 | 13.9 / 9.5 / 7.0 | 39.7 (99%) | 98% | 4.7 | 47% | 0.8 |  |
+| The Hierophant | boss | 0 | 72 | 2.8 | 11 | 6.3 / 4.2 / 3.0 | 18.5 (71%) | 99% | 5.3 | 33% | 0.0 |  |
+| The Hierophant | boss | 4 | 116 | 5.7 | 22 | 9.4 / 6.5 / 5.0 | 28.1 (85%) | 100% | 5.2 | 32% | 0.2 |  |
+| The Hierophant | boss | 8 | 160 | 8.9 | 28 | 12.9 / 8.7 / 6.3 | 36.2 (91%) | 99% | 4.5 | 44% | 0.8 |  |
 | The Ferryman | boss | 0 | 36 | 9.1 | 20 | 6.7 / 3.6 / 2.1 | 26.9 (103%) | 91% | 7.1 | 35% | 0.6 |  |
 | The Ferryman | boss | 4 | 60 | 14.1 | 28 | 11.6 / 5.7 / 3.5 | 33.9 (103%) | 90% | 4.6 | 51% | 0.9 |  |
 | The Ferryman | boss | 8 | 84 | 17.9 | 36 | 18.4 / 7.7 / 4.9 | 36.2 (91%) | 88% | 3.6 | 51% | 0.8 | SHORT |
@@ -3606,7 +3606,7 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Inquisitor’s Mute | boss | 8 | 158 | 11.6 | 22 | 12.2 / 9.0 / 6.0 | 29.0 (73%) | 96% | 4.7 | 30% | 0.6 |  |
 | The One Who Wears Your Face | boss | 0 | 35 | 9.2 | 22 | 7.1 / 3.4 / 2.0 | 29.5 (114%) | 94% | 8.5 | 28% | 0.3 |  |
 | The One Who Wears Your Face | boss | 4 | 55 | 13.7 | 24 | 10.8 / 5.4 / 3.4 | 31.2 (94%) | 96% | 4.5 | 33% | 0.5 |  |
-| The One Who Wears Your Face | boss | 8 | 75 | 19.9 | 40 | 26.0 / 14.1 / 5.9 | 49.9 (125%) | 84% | 4.1 | 51% | 0.9 |  |
+| The One Who Wears Your Face | boss | 8 | 75 | 14.4 | 31 | 26.0 / 13.8 / 5.9 | 36.6 (91%) | 99% | 3.8 | 28% | 0.7 | SHORT |
 | The Pale Saint | boss | 0 | 42 | 5.1 | 18 | 5.4 / 3.1 / 2.2 | 11.7 (45%) | 99% | 4.5 | 35% | 0.4 |  |
 | The Pale Saint | boss | 4 | 74 | 8.9 | 26 | 7.9 / 5.5 / 4.0 | 20.6 (62%) | 94% | 4.1 | 53% | 1.1 | HIGH |
 | The Pale Saint | boss | 8 | 106 | 10.9 | 30 | 12.4 / 7.3 / 5.1 | 33.7 (84%) | 61% | 3.2 | 58% | 0.7 | SHORT, DEADLY |
