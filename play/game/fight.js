@@ -82,6 +82,8 @@ function test(S, q, a) { if (Array.isArray(q)) return q.every(x => test(S, x, a)
 // ---- the two sides ----
 const other = a => a === 'me' ? 'foe' : 'me';
 const side = (S, a) => S.fight[a];
+// where this round's Guard came from, for the screen: [{ from, n }] on each side, begun anew with every round
+const guardCame = (S, a, from, n) => { if (n) { const x = side(S, a); (x.guardFrom = x.guardFrom || []).push({ from, n }); } };
 const body = (S, a) => a === 'me' ? S.me.body : S.fight.foe.body;
 function say(S, t, o) { S.fight.ev.push(Object.assign({ t }, o)); }
 function lose(S, a, n, why) { if (n <= 0) return 0; const F = S.fight; if (a === 'me') { if (F.turn.cap != null) n = Math.min(n, Math.max(0, F.turn.cap - F.turn.lost)); S.me.body -= n; F.turn.lost += n; if (S.me.body <= 0 && F.turn.spared) { S.me.body = 1; F.turn.spared = false; say(S, 'spared', {}); } }
@@ -96,10 +98,10 @@ const OPS = {
     for (let i = 0; i < times && !F.done; i++) { let x = num(S, n, a, c) + atkBonus(S, a, c);
       if (a === 'me') { x += F.turn.once; F.turn.once = 0; if (T.armour && !o.pierce && !F.turn.pierce) x -= T.armour; if (T.natures.includes('bodiless') && !o.holy && !F.turn.blessed) x = Math.floor(x / 2); if (o.dead2 && (T.natures.includes('dead') || T.natures.includes('bodiless'))) x *= 2; }
       else { const cut = Math.min(Math.max(0, x), F.foe.natures.includes('mindless') ? 0 : F.turn.cut); F.turn.cut -= cut; x -= cut; if (F.turn.untouched) x = 0; }
-      x = Math.max(0, x); const g = o.through ? 0 : Math.min(T.guard, x); T.guard -= g; say(S, 'hit', { who: a, n: x, guard: g, body: x - g }); const got = lose(S, t, x - g, 'blow');
+      x = Math.max(0, x); const g = o.through ? 0 : Math.min(T.guard, x); T.guard -= g; say(S, 'hit', { who: a, n: x, guard: g, body: x - g, card: c ? def(c).name : null, uid: c ? c.uid : null }); const got = lose(S, t, x - g, 'blow');
       if (a === 'me') { F.turn.attacks++; F.turn.reached += got; if (got && F.pw.bleedOnHit) OPS.bleed(S, a, c, F.pw.bleedOnHit); if (got && F.turn.hexOnHit) T.hex += F.turn.hexOnHit; if (F.foe.counter && !F.turn.noCounter && F.turn.countered !== c.uid) { F.turn.countered = c.uid; lose(S, 'me', F.foe.counter, 'counter'); } }
       else F.foe.landed += got; check(S); } },
-  guard(S, a, c, n) { const F = S.fight, M = mods(S.me); let x = num(S, n, a, c); if (a === 'me') { if (F.pw.noGuard) return; x += (def(c).type === 'companion' ? M.c : M.g) + F.turn.guardOnce; F.turn.guardOnce = 0; F.guardPlayed += x; } side(S, a).guard += x; say(S, 'guard', { who: a, n: x }); },
+  guard(S, a, c, n) { const F = S.fight, M = mods(S.me); let x = num(S, n, a, c); if (a === 'me') { if (F.pw.noGuard) return; x += (def(c).type === 'companion' ? M.c : M.g) + F.turn.guardOnce; F.turn.guardOnce = 0; F.guardPlayed += x; } side(S, a).guard += x; guardCame(S, a, def(c).name, x); say(S, 'guard', { who: a, n: x }); },
   keep(S) { S.fight.me.keep = true; },
   hex(S, a, c, n) { let x = num(S, n, a, c); if (a === 'me') x += mods(S.me).h; side(S, other(a)).hex += x; say(S, 'hex', { who: other(a), n: x }); },
   hexTimes(S, a, c, k) { const T = side(S, other(a)); T.hex *= k; say(S, 'hex', { who: other(a), n: T.hex }); },
@@ -184,7 +186,7 @@ function reveal(S) { const F = S.fight, f = F.foe; f.shown = []; if (f.next) { f
   while (f.shown.length < f.pace && (f.draw.length || f.discard.length)) { const c = foeDraw(S); f.shown.push(c); }
   // No enemy does nothing for a whole round: where every card it would show is a blank (a Stumble, a Wound), it also plays its plainest attack. Each enemy names that card.
   if (f.shown.length && f.shown.every(c => def(c).type === 'burden')) { const p = (FOES[f.id] || {}).plain; if (p && CARDS[p] && CARDS[p].type !== 'burden') f.shown.push({ uid: F.uid++, id: p, forced: true }); }
-  const seen = (S.seen = S.seen || {}), list = seen[f.id] = seen[f.id] || []; f.guard = f.keep ? f.guard : 0; f.counter = 0;
+  const seen = (S.seen = S.seen || {}), list = seen[f.id] = seen[f.id] || []; if (f.keep) f.guardFrom = f.guard ? [{ from: 'Kept from the round before', n: f.guard }] : []; else { f.guard = 0; f.guardFrom = []; } f.counter = 0;
   for (const c of f.shown) { const K = def(c); if (!list.includes(c.id)) list.push(c.id); if (!f.showed.includes(c.id)) f.showed.push(c.id); if (K.wind) f.next = K.wind; if (K.counter) f.counter += K.counter; run(S, 'foe', c, (K.fx || []).filter(e => e[0] === 'guard')); } say(S, 'reveal', { ids: f.shown.map(c => c.id) }); }
 // what you know of its deck: every card once you have fought it before, and otherwise only the ones it has shown
 function known(S) { const f = S.fight.foe, seen = (S.seen || {})[f.id] || [], all = !!(S.met && S.met[f.id] && !f.fresh), n = {}; for (const id of f.list) n[id] = (n[id] || 0) + 1;
@@ -201,7 +203,8 @@ function begin(S, id, lvl, terms) { const D = FOES[id]; if (!D) throw new Error(
   if (T.ring) F.attr0 = Object.assign({}, S.me.attr); F.me.keep = !!T.guard; nextRound(S); return F; }
 function nextRound(S) { const F = S.fight, N = F.nx, k = S.me.kit || {}; F.round++; F.guardPlayed = 0; F.foe.lostNow = 0; F.foe.landed = 0; F.foe.stalled = false;
   F.turn = { effort: Math.max(0, RULES.effort + N.effort + (F.round === 1 ? k.first || 0 : 0)), attacks: 0, played: 0, companions: 0, heavy: 0, litany: 0, nerve: 0, reached: 0, lost: 0, edge: 0, once: N.once, guardOnce: 0, cut: N.cut, cap: null };
-  if (!F.me.keep && !F.pw.keep) F.me.guard = 0; F.me.keep = false; F.me.guard += N.guard + (k.ward || 0) + (F.pw.guard || 0) + term(S, 'roundGuard', 0); if (F.attr0 && F.round > 1) { const a = Object.assign({}, S.me.attr); ATTR.forEach((x, i) => { S.me.attr[ATTR[(i + 1) % 5]] = a[x] || 0; }); } F.nx = { effort: 0, draw: 0, guard: 0, once: 0, cut: 0 }; if (F.round >= RULES.wearyAt && CARDS.weariness) give(S, 'weariness'); reveal(S); if (F.round === 1) F.foe.guard += term(S, 'foeGuard', 0); if (F.round <= term(S, 'idle', 0)) { F.foe.shown.forEach(c => { c.gone = true; }); F.foe.next = null; F.foe.guard += term(S, 'idleGuard', 0); }
+  if (!F.me.keep && !F.pw.keep) F.me.guard = 0; F.me.guardFrom = F.me.guard ? [{ from: 'Kept from the round before', n: F.me.guard }] : []; F.me.keep = false;
+  for (const [from, n] of [['A card you played the round before', N.guard], ['Your gear', k.ward || 0], ['A card of yours that stays in play', F.pw.guard || 0], ['A rule of this fight', term(S, 'roundGuard', 0)]]) if (n) { F.me.guard += n; guardCame(S, 'me', from, n); } if (F.attr0 && F.round > 1) { const a = Object.assign({}, S.me.attr); ATTR.forEach((x, i) => { S.me.attr[ATTR[(i + 1) % 5]] = a[x] || 0; }); } F.nx = { effort: 0, draw: 0, guard: 0, once: 0, cut: 0 }; if (F.round >= RULES.wearyAt && CARDS.weariness) give(S, 'weariness'); reveal(S); if (F.round === 1) F.foe.guard += term(S, 'foeGuard', 0); if (F.round <= term(S, 'idle', 0)) { F.foe.shown.forEach(c => { c.gone = true; }); F.foe.next = null; F.foe.guard += term(S, 'idleGuard', 0); }
   if (F.round === 1 && term(S, 'foresee')) F.ahead = foresee(S, term(S, 'foresee') - 1); else if (F.ahead) F.ahead.shift();
   const h = term(S, 'hand', RULES.hand) + N.draw; draw(S, term(S, 'keepHand') ? Math.min(h, Math.max(0, 8 - F.hand.length)) : Math.max(0, h - F.hand.length)); }
 
@@ -219,7 +222,7 @@ function endRound(S) { const F = S.fight; if (!F || F.done || F.ask) return fals
   const keep = [], gone = [], all = term(S, 'keepHand'); for (const c of F.hand) if (all || c.hold || has(def(c), 'held')) { c.held = (c.held || 0) + 1; keep.push(c); } else gone.push(c); F.discard.push(...gone); F.hand = keep; nextRound(S); return true; }
 const clone = S => JSON.parse(JSON.stringify(S));
 // the round as it would end now, played out on a copy: the same rules, so it cannot disagree with what happens
-function preview(S) { const C = clone(S), F = C.fight; if (F.done) return null; F.ev = []; const b = C.me.body, fb = F.foe.body; settle(C); let shown = 0; for (const e of F.ev) if (e.t === 'hit' && e.who === 'foe') shown += e.n; return { incoming: shown, taken: b - C.me.body, foeLoses: fb - F.foe.body, wound: F.ev.some(e => e.t === 'burden' && e.id === 'wound'), end: F.done }; }
+function preview(S) { const C = clone(S), F = C.fight; if (F.done) return null; F.ev = []; const b = C.me.body, fb = F.foe.body; settle(C); let shown = 0; for (const e of F.ev) if (e.t === 'hit' && e.who === 'foe') shown += e.n; return { incoming: shown, hits: F.ev.filter(e => e.t === 'hit' && e.who === 'foe').map(e => ({ card: e.card, uid: e.uid, n: e.n, guard: e.guard, health: e.body })), taken: b - C.me.body, foeLoses: fb - F.foe.body, wound: F.ev.some(e => e.t === 'burden' && e.id === 'wound'), end: F.done }; }
 function yieldNow(S) { const F = S.fight; if (!F || F.done || !FOES[F.foe.id].yields || F.pw.noYield || term(S, 'noYield')) return false; F.ev = []; finish(S, 'yield'); return true; }
 
 const api = { RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, begin, play, choose, nerve, refusal, preview, endRound, yieldNow, foresee, clone, has };
