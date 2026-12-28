@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas · the map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui/kit.css">
+<link rel="stylesheet" href="ui/map-view.css">
+<style>html, body { height: 100%; margin: 0; overflow: hidden; background: #0f1115; } #app { position: fixed; inset: 0; }</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data/game.js"></script>
+<script src="world.js"></script>
+<script src="ui/map-view.js"></script>
+<script>
+// A table to try the map on: no run behind it. ?seed=7919 chooses the land; travelling only moves you.
+const D = GameData.DATA, q = new URLSearchParams(location.search), W = World.use(D.places).make(+q.get('seed') || 7919);
+const HEALS = ['leech', 'rest', 'hospice', 'surgeons-wagon', 'waystation', 'dew-pond'], pickN = (list, seed, n) => { const a = list.slice(), out = []; let s = seed; while (a.length && out.length < n) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; out.push(a.splice(s % a.length, 1)[0]); } return out; };
+let been = [W.start.x + ',' + W.start.y], at = been[0];
+const view = MapView.mount(document.getElementById('app'), { W, at, been,
+  describe(n, k) { if (n.start) return { kind: 'The place you set out from' }; const P = D.places[n.kind]; if (!P) return {};
+    const holds = pickN(P.locations.filter(l => l.step === 'service'), n.seed, 2).map(l => ({ name: l.name, text: l.holds, good: HEALS.includes(l.service) }));
+    return { kind: P.name, picture: 'img/places/' + n.kind + '.png', law: { name: P.lawName, text: P.lawShort || P.law }, holds, gate: null }; },
+  onTravel(n) { at = n.id; if (!been.includes(n.id)) been.push(n.id); view.set({ at, been }); } });
+window.DEV = { view, W, go(id) { at = id; if (!been.includes(id)) been.push(id); view.set({ at, been }); } };
+</script>
+</body>
+</html>

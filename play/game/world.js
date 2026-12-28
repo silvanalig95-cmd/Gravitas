@@ -51,9 +51,9 @@ function at(W, x, y) { const key = W.seed + '|' + W.start.x + '|' + W.start.y + 
       const K = KINDS[kind] || {}, g = ground(W, x, y), r = ring(W, x, y), u = h(W.seed + 101, x, y), names = K.names || [K.name || kind];
       let danger = (K.danger || 2) + (u < Math.min(.4, .16 + r * .02) ? 1 : u > .86 ? -1 : 0); danger = Math.max(1, Math.min(3, danger)); if (r <= 1) danger = Math.min(2, danger);
       const prize = Math.max(0, Math.min(4, danger - 1 + (h(W.seed + 103, x, y) < .18 ? 1 : 0) + (r >= 7 ? 1 : 0)));
-      node = { id: x + ',' + y, x, y, kind, name: names[h32(W.seed + 107, x, y) % names.length], ground: g.t, cold: g.cold, danger, prize, ring: r, cross: f.cross, seed: h32(W.seed + 97, x, y) }; } }
+      node = { id: x + ',' + y, x, y, kind, name: names[((((x + 3 * y + (h32(W.seed + 107, 0, 0) % 997)) % names.length) + names.length) * 7) % names.length], ground: g.t, cold: g.cold, danger, prize, ring: r, cross: f.cross, seed: h32(W.seed + 97, x, y) }; } }
   // where it is drawn: a little off the grid, so that the map does not look ruled
-  if (node) { node.px = x + (h(W.seed + 109, x, y) - .5) * .46; node.py = y + (h(W.seed + 113, x, y) - .5) * .46; }
+  if (node) { node.px = x + (h(W.seed + 109, x, y) - .5) * .36; node.py = y + (h(W.seed + 113, x, y) - .5) * .36; }
   cache.set(key, node); return node; }
 const byId = (W, id) => { const p = String(id).split(',').map(Number); return at(W, p[0], p[1]); };
 
@@ -76,6 +76,6 @@ function make(seed) { seed = (seed | 0) || 1; for (let r = 0; r < 60; r++) for (
       const out = roads(W, x, y); if (out.length < 3 || out.length > 5) continue; if (reach(W, x, y, 300, 14) < 300) continue; return W; }
   return { seed, start: { x: 0, y: 0 } }; }
 
-const api = { use, make, at, byId, roads, joined, ground, ring, reach, NEAR, DIAG };
+const api = { use, make, at, byId, roads, joined, ground, ring, reach, NEAR, DIAG, LEVELS: { sea: SEA, peaks: PEAKS } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.World = api;
 })(typeof self !== 'undefined' ? self : this);
