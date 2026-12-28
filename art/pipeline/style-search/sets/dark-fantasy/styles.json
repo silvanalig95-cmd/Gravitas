@@ -1,0 +1,148 @@
+{
+ "title": "Dark fantasy: the Retro Dark Fantasy Illustration LoRA",
+ "featured": true,
+ "note": "The dark fantasy trial: one ready-made LoRA (https://civitai.com/models/1041229, file dark_fantasy_illustration_Flux-000031.safetensors), left alone and led, and the led style at three strengths. Written by make-set.js: change the sentences there and run it again. A prompt is: the trigger word of the LoRA, the frame of the subject's class with the subject set into it, for the led styles the ground and the colours, the mood of the subject, the line about the setting (figures, places, backgrounds and events), and for the led styles a line about plain shapes. {accent} and {mood} come from the subject, in subjects.json.",
+ "presets": [
+  {
+   "label": "First look: the style left alone and the style led, every subject",
+   "styles": [
+    "free",
+    "led"
+   ]
+  },
+  {
+   "label": "How strong: the led style at LoRA 0.8, 1.0 and 1.2, six subjects",
+   "styles": [
+    "led-soft",
+    "led",
+    "led-strong"
+   ],
+   "subjects": [
+    "strike",
+    "mend",
+    "revenant-knight",
+    "lay-sister",
+    "abbey-garden",
+    "plague-cart"
+   ]
+  },
+  {
+   "label": "Only the light subjects, left alone and led",
+   "styles": [
+    "free",
+    "led"
+   ],
+   "subjects": [
+    "mend",
+    "vigil",
+    "lay-sister",
+    "knight-errant",
+    "tonic",
+    "abbey-garden",
+    "harvest-table"
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "id": "free",
+   "label": "Left alone, LoRA 1.0",
+   "about": "The trigger word, the framing, the subject and its mood: nothing about colour or ground. What the LoRA does by itself.",
+   "style": "",
+   "style_end": "",
+   "negative": "",
+   "frames": {
+    "card": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}. {mood}",
+    "item": "A single object alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. {mood}",
+    "figure": "One whole standing figure from head to foot, alone in an upright picture, turned a little towards the left: {subject}. The figure fills most of the height of the picture. {mood}",
+    "place": "A wide, low view of a quiet, empty place: {subject}. The shapes are large and few. {mood}",
+    "background": "A very wide view of a quiet, empty place, seen at eye level like a stage: {subject}. The middle of the picture is open ground; the things of the place stand at the far left, at the far right and in the distance. {mood}",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. {mood}"
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "strength": 1,
+      "trigger": "dark_fantasy_illustration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "led",
+   "label": "Led, LoRA 1.0",
+   "about": "The same, with a plain black ground behind single things and the colours of the subject named. Can the colour of a card be chosen, and do the grounds stay alike from card to card?",
+   "style": "",
+   "style_end": "Strong, simple shapes that read at a glance even when the picture is shown small.",
+   "negative": "",
+   "frames": {
+    "card": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}. Behind it is a plain, flat black ground. The colours are few and flat: {accent}, and black. {mood}",
+    "item": "A single object alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. Behind it is a plain, flat black ground. The colours are few and flat: {accent}, and black. {mood}",
+    "figure": "One whole standing figure from head to foot, alone in an upright picture, turned a little towards the left: {subject}. The figure fills most of the height of the picture. Behind the figure is a plain, flat black ground, with a little earth under the feet. The colours are few and flat: {accent}, and black. {mood}",
+    "place": "A wide, low view of a quiet, empty place: {subject}. The shapes are large and few. The colours are few and flat: {accent}, and black. {mood}",
+    "background": "A very wide view of a quiet, empty place, seen at eye level like a stage: {subject}. The middle of the picture is open ground; the things of the place stand at the far left, at the far right and in the distance. The colours are few and flat: {accent}, and black. {mood}",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. The colours are few and flat: {accent}, and black. {mood}"
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "strength": 1,
+      "trigger": "dark_fantasy_illustration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "led-soft",
+   "label": "Led, LoRA 0.8",
+   "about": "The led style with the LoRA weaker: the low end of what its maker gives for FLUX.",
+   "style": "",
+   "style_end": "Strong, simple shapes that read at a glance even when the picture is shown small.",
+   "negative": "",
+   "frames": {
+    "card": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}. Behind it is a plain, flat black ground. The colours are few and flat: {accent}, and black. {mood}",
+    "item": "A single object alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. Behind it is a plain, flat black ground. The colours are few and flat: {accent}, and black. {mood}",
+    "figure": "One whole standing figure from head to foot, alone in an upright picture, turned a little towards the left: {subject}. The figure fills most of the height of the picture. Behind the figure is a plain, flat black ground, with a little earth under the feet. The colours are few and flat: {accent}, and black. {mood}",
+    "place": "A wide, low view of a quiet, empty place: {subject}. The shapes are large and few. The colours are few and flat: {accent}, and black. {mood}",
+    "background": "A very wide view of a quiet, empty place, seen at eye level like a stage: {subject}. The middle of the picture is open ground; the things of the place stand at the far left, at the far right and in the distance. The colours are few and flat: {accent}, and black. {mood}",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. The colours are few and flat: {accent}, and black. {mood}"
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "strength": 0.8,
+      "trigger": "dark_fantasy_illustration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "led-strong",
+   "label": "Led, LoRA 1.2",
+   "about": "The led style with the LoRA stronger: the high end of what its maker gives for FLUX.",
+   "style": "",
+   "style_end": "Strong, simple shapes that read at a glance even when the picture is shown small.",
+   "negative": "",
+   "frames": {
+    "card": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}. Behind it is a plain, flat black ground. The colours are few and flat: {accent}, and black. {mood}",
+    "item": "A single object alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. Behind it is a plain, flat black ground. The colours are few and flat: {accent}, and black. {mood}",
+    "figure": "One whole standing figure from head to foot, alone in an upright picture, turned a little towards the left: {subject}. The figure fills most of the height of the picture. Behind the figure is a plain, flat black ground, with a little earth under the feet. The colours are few and flat: {accent}, and black. {mood}",
+    "place": "A wide, low view of a quiet, empty place: {subject}. The shapes are large and few. The colours are few and flat: {accent}, and black. {mood}",
+    "background": "A very wide view of a quiet, empty place, seen at eye level like a stage: {subject}. The middle of the picture is open ground; the things of the place stand at the far left, at the far right and in the distance. The colours are few and flat: {accent}, and black. {mood}",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. The colours are few and flat: {accent}, and black. {mood}"
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "strength": 1.2,
+      "trigger": "dark_fantasy_illustration"
+     }
+    ]
+   }
+  }
+ ]
+}

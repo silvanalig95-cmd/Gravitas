@@ -232,7 +232,8 @@ function Get-Prompt($StyleRow, $SubjectRow) {
     if ($class.world -and $subjectsFile.world) { $parts += "$($subjectsFile.world)" }
     if ($StyleRow.style_end) { $parts += "$($StyleRow.style_end)" }
     $text = (($parts | Where-Object { $_ }) -join ' ')
-    $text = $text.Replace('{ground}', "$($SubjectRow.ground)").Replace('{accent}', "$($SubjectRow.accent)")
+    # What belongs to the subject and not to the style: its ground, its colour, its mood (how light or dark, how it feels).
+    $text = $text.Replace('{ground}', "$($SubjectRow.ground)").Replace('{accent}', "$($SubjectRow.accent)").Replace('{mood}', "$($SubjectRow.mood)")
     return ($text -replace '\s+', ' ').Trim()
 }
 

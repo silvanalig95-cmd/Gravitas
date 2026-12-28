@@ -1,4 +1,5 @@
 {
+ "title": "The first search: eight style directions, no LoRA",
  "note": "The style directions of the search. A prompt is: style, then the frame of the subject's class with the subject set into it, then (for figures, places and scenes) the line about the world, then style_end. {ground} and {accent} are filled from the subject. negative is used only by models that take a negative prompt (see models.json). frames may replace the frame of a class for one style. variants names ready-made style LoRAs from the list loras at the end of this file: each makes a variant <style>+<name> (woodcut+durer) that paints the same words with that LoRA, its trigger words set before the prompt (with a comma, or with what join says). files says, per model of models.json, which file in ComfyUI's models\\loras folder it is and at which strength. Variants are painted only when asked for (-Loras, or -Style woodcut+durer), and one whose file ComfyUI does not have is skipped. The loras of a style itself (empty as delivered) are for a LoRA of your own, once there is one: same shape as files. See STYLE-SEARCH.md, section 3.",
  "styles": [
   {

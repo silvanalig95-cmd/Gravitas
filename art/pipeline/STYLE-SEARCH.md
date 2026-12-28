@@ -6,7 +6,11 @@ Everything here was written without access to ComfyUI. Since then the script has
 
 ## 1. How to run it
 
-On the machine that has ComfyUI:
+**The short way: double-click `style-search\Start.cmd`.** It opens a menu and asks, with numbers to choose from: which set, what to paint (ready choices such as "First look", everything, or styles and subjects picked by number), and how many pictures of each. Enter alone takes what stands in [brackets]. It then starts the search with those choices, shows the line it started it with, and offers to open the sheets when it is through. It remembers the last run of each set, and offers to go on with it (paint what is missing), to make its sheets again, or to open them. Nothing has to be typed but numbers. The menu is `Start-Menu.ps1`; it changes nothing itself and only starts `Run-StyleSearch.ps1`, which can still be started by hand as described below.
+
+A set's `styles.json` may carry three things for the menu only: `"title"` (one line that says what the set is), `"featured": true` (offered first until another set was used) and `"presets"` (the ready choices: a label, and the styles, subjects and count it stands for).
+
+The long way, on the machine that has ComfyUI:
 
 1. Start ComfyUI.
 2. Double-click `style-search\Run-StyleSearch.cmd`.
@@ -120,6 +124,38 @@ Run it as the first: `.\Run-StyleSearch.cmd -Set woodcut-colour`. Then "All styl
 
 If a margin survives in some pictures whatever the words, the cure is not in the prompt: the import step can trim a pale, even margin off the four sides by itself, and the game crops every picture to its frame in any case. If colour will not come through with this LoRA at any strength that keeps the cut, the next steps are a LoRA trained on coloured prints, or the pictures in black and white with colour laid in by the game per shape, which is more work than a tint.
 
+**What came of the woodcut trials.** The designer set the Kollwitz LoRA aside: "The images look super cool, but it's probably too much revolved around paper and lack of color to be appropriate for this game." Both sets stay in the kit; neither is the way forward.
+
+#### The dark fantasy trial
+
+`sets\dark-fantasy\` tries the LoRA the designer chose next: [Retro Dark Fantasy Illustration](https://civitai.com/models/1041229), the version for FLUX.1 dev.
+
+| | |
+|---|---|
+| File | `dark_fantasy_illustration_Flux-000031.safetensors` (18 MB), in ComfyUI's `models\loras` |
+| Set before the prompt | `dark_fantasy_illustration` |
+| Strength | 0.8 to 1.2 for FLUX, best at 1, by its page |
+| Its own examples | 832 x 1216, 20 steps, long plain descriptions after the trigger word |
+
+Its look, from six of its page's example pictures: a black ground, two or three flat strong colours, dense scratched line like a cut or a screen print, the picture filling its frame. That is close to where the placeholders were heading, and it brings what the woodcut lacked. Faces can lean towards a comic or anime manner (the page carries that tag); the figures of the set will show how far.
+
+**How the prompts are built.** The LoRA brings the style, so the prompts carry almost no style words. They say what the LoRA cannot know:
+
+- **The frame** of the class (one thing alone in a square; one whole figure; a wide empty place; a scene), the same for every subject of the class.
+- **The subject**: who or what, what it wears or is made of, what it does.
+- **The mood** of the subject (`mood` in `subjects.json`): one sentence on how it feels and how light it is. The game is dark, but not every picture is: a healing card, a kind figure and a safe place stand in the set beside a curse, a revenant and a plague cart. The fixed sentences say nothing about darkness; the line about the setting only keeps the pictures in the right century.
+- **The colours** of the subject (`accent`), in the led styles only.
+
+Four styles, eighteen subjects, 72 pictures:
+
+- `free`: trigger word, frame, subject, mood. Nothing about colour or ground: what the LoRA does left alone.
+- `led`: the same, with "a plain, flat black ground" behind cards, items and figures, and the colours named. This is the test of consistency: whether the colour of a card can be chosen, and whether the grounds stay alike from picture to picture.
+- `led-soft`, `led-strong`: the led style at LoRA strength 0.8 and 1.2.
+
+The menu offers three ready choices: a first look (`free` and `led`, every subject, 36 pictures), the strength test (three strengths, six subjects, 18 pictures), and the light subjects alone (14 pictures).
+
+**What to look for.** Whether the light subjects (`mend`, `vigil`, `lay-sister`, `knight-errant`, `tonic`, `abbey-garden`, `harvest-table`) come out light and kind in this style, or are pulled dark. Whether `led` holds the black ground and the named colours across all cards, items and figures. Whether the lay sister is a plain woman of middle years and the bog-witch an old one. Whether hands, the hound and the reliquary hold up. Whether the wide pictures keep an open middle. Whether anything turns comic.
+
 ## 2. What is untested
 
 - **Of the main search no picture has been seen**, and of the woodcut trial fifteen. ComfyUI cannot be reached from where this is written. The style words of the main search are a first attempt by description alone; expect to change them after the first sheets.
@@ -129,6 +165,8 @@ If a margin survives in some pictures whatever the words, the cure is not in the
 - **Sets and tints, against the same stand-in:** a run of a set and where its files go, going on with it, `-Count 2`, `-SheetsOnly`, `-PromptsOnly`, a set that is not there, a main run named like a set, a set whose LoRA file is missing, and the woodcut set as it is written (72 jobs, strengths 1 and 0.75, the trigger words before each prompt). The tint page was opened in Chrome, and the colours it makes were measured on a test picture.
 - **One LoRA has run for real: the woodcut one.** The designer ran `-Set woodcut` on their machine; fifteen of the pictures were sent back and looked at, and they are plainly the LoRA's work. So on a real ComfyUI the set, the LoRA box the script sets into the workflow, the waiting and the fetching all work. Which PowerShell ran it was not reported, and the sheets and the tint page of that run were not seen here. **No other LoRA was downloaded or tried**; that each loads into FLUX.1 dev is expected (all are FLUX.1 dev LoRAs by their pages), and what they do to the pictures is known only from the words of their pages.
 - **The coloured woodcut set has not been painted.** Its 84 prompts were written out by the script here (`-PromptsOnly`); whether the LoRA lets colour through at 0.7 and 0.5 is the question it asks.
+- **The dark fantasy set has not been painted, and its LoRA was not tried here.** Its 72 prompts were written out by the script (`-PromptsOnly`). Six example pictures of the LoRA's own page were looked at; that is all that is known of its look.
+- **The start menu (`Start.cmd`, `Start-Menu.ps1`) ran under PowerShell 7 on Linux only**, against the stand-in server: a ready choice, styles and subjects picked by number, two seeds, going on with the last run, making its sheets again, prompts only, the first search, and ComfyUI not running. Under Windows PowerShell 5.1 it has not run; it is written with what 5.1 has (read, not run). Opening the sheets in the browser from the menu could not be tried here.
 - **Not run at all:** the newer parts of the script under Windows PowerShell 5.1 (they avoid what 5.1 lacks, by reading, not by running); Ctrl+C in a Windows console (an interrupt signal on Linux did reach the clean-up); the PNG sheets (they need Windows; on Linux the script said so and went on, as intended); the tint page in any browser but Chrome.
 - **The two Z-Image workflows in `workflows\` were written by hand and have never run.** They are from memory of ComfyUI's templates (the text encoder's type `lumina2`, the `ModelSamplingAuraFlow` box with shift 3); if a box or a value is wrong, the script says which, and the cure is to export the template yourself (section 5).
 - **How ComfyUI exports its newer templates** (which pack their boxes into a subgraph) is assumed, not seen: that Export (API) writes them out flat.
@@ -259,7 +297,7 @@ The style is then always painted with it, and only with the models named; if Com
 
 ## 4. The style directions
 
-Eight directions. Each is one entry in `styles.json`: the words before the subject, the words after it, and the negative words for models that take them. `{ground}` and `{accent}` are the two colours of the subject (`subjects.json`): the ground follows the kind of card (attack red, guard blue, curse violet) or the mood of a place, so the test also shows how a style takes a tint.
+Eight directions. Each is one entry in `styles.json`: the words before the subject, the words after it, and the negative words for models that take them. `{ground}` and `{accent}` are the two colours of the subject (`subjects.json`): the ground follows the kind of card (attack red, guard blue, curse violet) or the mood of a place, so the test also shows how a style takes a tint. A third word of the subject may be used in a style or a frame: `{mood}`, one sentence on how the picture feels and how light or dark it is (the dark fantasy set uses it; a subject without a mood leaves it empty).
 
 All eight are described by their manner or by schools and masters long dead. No living artist is named anywhere.
 

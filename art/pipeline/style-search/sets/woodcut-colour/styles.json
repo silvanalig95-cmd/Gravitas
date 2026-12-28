@@ -1,4 +1,5 @@
 {
+ "title": "Woodcut with colour: the Kollwitz LoRA, weaker",
  "note": "The coloured woodcut trial: one ready-made LoRA (https://civitai.com/models/1131503) at two reduced strengths, three ways to bring colour in, and one style without the LoRA as a yardstick. Written by make-set.js: change the sentences there and run it again. A prompt is: the trigger words of the LoRA, style, the frame of the subject's class with the subject set into it and the words about colour after it, the line about the world (figures, places, backgrounds and events), style_end. {accent} is the colour of the subject, from subjects.json.",
  "styles": [
   {
