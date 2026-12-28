@@ -1129,6 +1129,55 @@
         1024
       ]
     },
+    "card/scar": {
+      "seed": 3463088093,
+      "prompt": "dark_fantasy_illustration A close view of the bare back of a seated figure seen from behind, crossed from one shoulder to the opposite hip by a single long pale ridged scar, old and fully healed, on a stool before a low hearth fire, with a shirt laid over one knee and the room dark around. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Old and settled, almost a comfort: it will not mend, and it no longer hurts. Warm firelight. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "the bare back of a seated figure seen from behind, crossed from one shoulder to the opposite hip by a single long pale ridged scar, old and fully healed",
+      "setting": "on a stool before a low hearth fire, with a shirt laid over one knee and the room dark around",
+      "mood": "Old and settled, almost a comfort: it will not mend, and it no longer hurts. Warm firelight.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 1,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1024,
+        1024
+      ],
+      "painted": "2026-12-28T19:51:50Z",
+      "keep": [
+        512,
+        512
+      ],
+      "original": [
+        1024,
+        1024
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1024,
+        1024
+      ]
+    },
     "card/shieldarm": {
       "seed": 942045993,
       "prompt": "dark_fantasy_illustration A close view of a left arm in a chain-mail sleeve, seen from the side, driving a long shield down and across so that its pointed foot stops an enemy's low sword cut aimed at the knees, the arm locked straight and the shoulder set behind it, in the front rank of a battle line, with the legs and shield rims of neighbours at either hand, on trampled stubble under a hard bright sky of high pale cloud. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Dogged and uncomplaining: the dull work, done again. Hard, even daylight on dented wood. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
