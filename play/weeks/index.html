@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravitas — Twelve Weeks</title>
+<meta name="claude:search" content="A playable draft of the main screen of the game Gravitas: twelve weeks in a small medieval region. Each week you have six days to spend at the place where you stand: work, train, heal, scheme, or travel a road to another place. A map shows six places, the roads between them, and a band of reavers whose next move is visible. A calendar shows dated things: a fair, a debt day, the first snow. Events offer choices, risky acts show their odds first, and a card fight opens only when a fight arises. Dark slate and bronze interface with pixel silhouettes.">
+<style>
+  @font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-400.woff2); font-weight: 400; }
+  @font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-600.woff2); font-weight: 600; }
+  @font-face { font-family: 'Spectral'; src: url(fonts/spectral-400.woff2); font-weight: 400; }
+  @font-face { font-family: 'Spectral'; src: url(fonts/spectral-400i.woff2); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'Spectral'; src: url(fonts/spectral-600.woff2); font-weight: 600; }
+  :root { --bg1: #1c2027; --bg2: #14171c; --panel: #20252d; --panel2: #262c36; --well: #1a1d23; --line: #343b47; --text: #d6d2c9; --muted: #a2a7ae; --dim: #7f8690; --title: #efe2c6;
+    --acc: #c9a467; --acc2: #e6c887; --accd: #7a6238; --bad: #f0a6a6; --badd: #c5544c; --good: #a6dca8; --hex: #b384e0; --steel: #9db4d6; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg2); }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(var(--bg1), var(--bg2)) fixed; color: var(--text); font: 16px/1.45 'Spectral', Georgia, serif; }
+  #app { max-width: 1120px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font: 400 24px 'Cinzel', serif; letter-spacing: .2em; color: var(--acc2); margin: 0; }
+  .sub { font: 400 11px 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+  .head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--accd); padding-bottom: 9px; margin-bottom: 12px; }
+  .head .right { margin-left: auto; }
+  .lab { font: 400 10.5px 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+  .name { font: 600 17px 'Cinzel', serif; letter-spacing: .08em; color: var(--title); }
+  .line { font-style: italic; color: var(--muted); }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 13px; }
+  button { font: 600 12px 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--text); background: var(--panel2); border: 1px solid var(--line); padding: 10px 13px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--acc); }
+  button.go { background: var(--acc); color: #1b1f26; border-color: var(--acc2); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.link { background: none; border: none; padding: 0; color: var(--acc); font-size: 10.5px; }
+  img.px { image-rendering: pixelated; display: block; background: #0e0b11; border: 1px solid var(--line); }
+  img.banner { width: 100%; height: auto; aspect-ratio: 364 / 150; }
+  .cn.t1 { color: #8fc79a; } .cn.t2 { color: #8db4e6; } .cn.t3 { color: #d98078; }
+  .num { font: 600 15px 'Spectral', serif; color: var(--title); }
+  .chip { font: 400 10.5px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; padding: 3px 7px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .chip.hex { color: var(--hex); border-color: #5a4378; } .chip.weak { color: var(--good); border-color: #35563d; } .chip.hot { color: var(--bad); border-color: #6a343a; } .chip.gold { color: var(--acc2); border-color: var(--accd); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .gems { display: inline-flex; gap: 8px; vertical-align: middle; padding: 0 4px; } .gems i { width: 12px; height: 12px; background: var(--acc2); transform: rotate(45deg); box-shadow: 0 0 6px #c9a46788; } .gems i.off { background: none; box-shadow: inset 0 0 0 1px var(--accd); }
+  .bar { height: 10px; background: #12151a; border: 1px solid var(--line); position: relative; margin: 4px 0 2px; }
+  .bar i { display: block; height: 100%; background: #9c3b3b; } .bar.own i { background: #7f9c6a; } .bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--acc2); }
+  .pips { letter-spacing: 3px; color: var(--acc2); }
+
+  /* the week: the default screen */
+  .top { display: grid; grid-template-columns: 1.2fr 1.3fr 1.4fr .7fr .8fr .7fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 10px; }
+  .top > div { background: var(--well); padding: 8px 12px; min-width: 0; } .top .v { font: 600 19px 'Spectral', serif; color: var(--title); } .top .v small { font-size: 13.5px; font-weight: 400; color: var(--muted); }
+  .cal { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin-bottom: 12px; }
+  .cal div { background: var(--well); border: 1px solid var(--line); padding: 4px 5px 5px; min-height: 50px; min-width: 0; } .cal .n { font: 400 10px 'Cinzel', serif; letter-spacing: .14em; color: var(--dim); display: block; }
+  .cal .past { opacity: .4; } .cal .now { border-color: var(--acc2); background: #262218; } .cal .now .n { color: var(--acc2); } .cal .cold { background: #1b2028; }
+  .cal em { display: block; font: normal 11.5px/1.25 'Spectral', serif; color: var(--acc2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cal em.bad { color: var(--bad); } .cal em.job { color: var(--steel); }
+  .main { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .col { display: grid; gap: 12px; min-width: 0; }
+  .map { padding: 6px; } .mapsvg { display: block; width: 100%; height: auto; background: radial-gradient(ellipse at 50% 40%, #232a33, #171a20 75%); }
+  .mapsvg .land { fill: none; stroke: #3a434f; stroke-width: 1.2; stroke-linecap: round; } .mapsvg .water { fill: none; stroke: #33485c; stroke-width: 5; stroke-linecap: round; opacity: .8; }
+  .mapsvg .road { stroke: #5c5140; stroke-width: 2; stroke-dasharray: 5 5; } .mapsvg .road.hot { stroke: var(--acc); }
+  .mapsvg .rd circle { fill: #171a20; stroke: #5c5140; } .mapsvg .rd.hot circle { stroke: var(--acc); } .mapsvg .rd text { fill: var(--muted); font: 600 13px 'Spectral', serif; text-anchor: middle; } .mapsvg .rd.hot text { fill: var(--acc2); }
+  .mapsvg .node { cursor: pointer; } .mapsvg .node circle { fill: #1d2129; stroke: #56606e; stroke-width: 1.5; } .mapsvg .node path.ic { fill: none; stroke: #c4c7cc; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .mapsvg .node.near circle { stroke: var(--acc); } .mapsvg .node.here circle { stroke: var(--acc2); stroke-width: 2.6; fill: #2a2619; } .mapsvg .node.dim circle { stroke-dasharray: 3 3; } .mapsvg .node.sel circle { fill: #33302a; }
+  .mapsvg .nm { font: 600 13.5px 'Cinzel', serif; letter-spacing: .06em; fill: var(--title); text-anchor: middle; } .mapsvg .dim .nm { fill: var(--dim); font-weight: 400; } .mapsvg .q { font: 600 17px 'Cinzel', serif; fill: var(--dim); text-anchor: middle; }
+  .mapsvg .mk { font: 12.5px 'Spectral', serif; fill: var(--acc2); text-anchor: middle; } .mapsvg .you { fill: var(--acc2); stroke: #14171c; } .mapsvg .threat { stroke: var(--badd); stroke-width: 2.2; stroke-dasharray: 2 6; stroke-linecap: round; fill: none; }
+  .mapsvg .rv { fill: var(--badd); stroke: #14171c; } .mapsvg .mine { fill: var(--acc); stroke: #14171c; }
+  .info { padding: 8px 8px 4px; font-size: 14.5px; color: var(--muted); min-height: 64px; } .info .name { font-size: 14.5px; } .info button { margin-top: 6px; }
+  .legend { display: flex; gap: 6px 16px; flex-wrap: wrap; padding: 2px 8px 6px; font-size: 12.5px; color: var(--dim); } .legend i { display: inline-block; width: 16px; border-top: 2px dotted var(--badd); vertical-align: middle; margin-right: 5px; } .legend i.rdl { border-top: 2px dashed var(--acc); }
+  .list { display: grid; gap: 7px; font-size: 14.5px; } .list > div { padding-left: 9px; border-left: 3px solid var(--accd); color: var(--muted); } .list b { color: var(--text); font-weight: 600; } .list .bad { border-color: var(--badd); } .list .job { border-color: #5f7aa3; } .list small { color: var(--dim); font-size: 13.5px; display: block; }
+  .attrs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 6px 0 10px; } .attrs div { background: var(--well); padding: 5px 2px; text-align: center; } .attrs b { display: block; font: 600 17px 'Spectral', serif; color: var(--title); } .attrs span { font: 400 8.5px 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+  .place .hd { display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin: 10px 0 2px; }
+  .note { background: var(--well); border-left: 3px solid var(--acc); padding: 8px 11px; margin: 10px 0 0; font-size: 15px; } .note b { color: var(--title); font-weight: 600; }
+  .closed { padding: 16px; text-align: center; color: var(--bad); font-style: italic; border: 1px dashed #6a343a; margin-top: 10px; }
+  .acts { display: grid; gap: 8px; margin-top: 10px; }
+  .act { background: var(--panel2); border: 1px solid var(--line); border-left: 3px solid #56606e; padding: 9px 11px; display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; align-items: center; }
+  .act.offer { border-left-color: var(--acc); } .act.fair { border-left-color: #6c9bd8; } .act.off { opacity: .6; }
+  .act .nm { font: 600 13.5px 'Cinzel', serif; letter-spacing: .06em; color: var(--title); } .act .tx { font-size: 14.5px; color: var(--muted); grid-column: 1; } .act .hint { font-size: 14px; color: var(--acc2); grid-column: 1; } .act .hint.no { color: var(--bad); }
+  .act .do { grid-column: 2; grid-row: 1 / span 3; display: grid; gap: 6px; justify-items: stretch; } .act .do button { padding: 8px 11px; font-size: 11px; } .act .do small { font: 12.5px 'Spectral', serif; color: var(--dim); text-align: center; text-transform: none; letter-spacing: 0; display: block; font-weight: 400; margin-top: 1px; }
+  .clk { display: inline-flex; gap: 3px; align-items: center; margin-right: 12px; color: var(--muted); font-size: 13px; } .clk i { width: 9px; height: 9px; border: 1px solid var(--accd); } .clk i.on { background: var(--acc2); } .clk.bad i { border-color: #6a343a; } .clk.bad i.on { background: var(--badd); }
+  .end { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .end span { color: var(--dim); font-size: 14px; }
+  .chron { font-size: 14px; color: var(--muted); display: grid; gap: 4px; } .chron b { font: 400 10px 'Cinzel', serif; letter-spacing: .12em; color: var(--dim); margin-right: 6px; }
+
+  /* what opens over the week */
+  .veil { position: fixed; inset: 0; background: #0b0d10d9; display: grid; place-items: start center; padding: 5vh 14px 14px; overflow: auto; z-index: 5; }
+  .sheet { width: 100%; max-width: 580px; background: var(--panel); border: 1px solid var(--accd); padding: 16px; box-shadow: 0 20px 60px #000a; } .sheet.wide { max-width: 760px; }
+  .big { font: 400 21px 'Cinzel', serif; letter-spacing: .08em; color: var(--title); margin: 8px 0 4px; }
+  .who { display: grid; grid-template-columns: 72px 1fr; gap: 12px; margin: 12px 0 0; align-items: start; background: var(--well); border: 1px solid var(--line); padding: 10px; } .who .habit { font-size: 14px; color: var(--dim); }
+  .met { display: grid; grid-template-columns: 54px 1fr; gap: 12px; align-items: center; margin-top: 10px; } .met .big { margin-top: 0; }
+  .opts { display: grid; gap: 8px; margin-top: 14px; }
+  .opt { text-align: left; text-transform: none; letter-spacing: 0; font: 16px/1.35 'Spectral', Georgia, serif; padding: 10px 12px; display: grid; gap: 1px; } .opt b { font: 600 13px 'Cinzel', serif; letter-spacing: .07em; color: var(--title); } .opt span { font-size: 14px; color: var(--acc2); } .opt span.ck { color: var(--steel); } .opt:disabled span { color: var(--bad); }
+  .odds { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin: 14px 0 10px; background: var(--well); border: 1px solid var(--line); padding: 12px; } .odds .pc { font: 600 40px/1 'Spectral', serif; color: var(--acc2); }
+  .wl { display: grid; gap: 4px; font-size: 15px; } .wl b { font: 400 10.5px 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; display: inline-block; min-width: 74px; } .wl .w b { color: var(--good); } .wl .l b { color: var(--bad); }
+  .dice { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 12px 0 4px; } .verd { font: 600 14px 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; } .verd.ok { color: var(--good); } .verd.no { color: var(--bad); }
+  .die { width: 40px; height: 40px; border-radius: 7px; border: 2px solid #0e1013; padding: 5px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); background: #d8d0bd; flex: none; } .die span { border-radius: 50%; margin: 1.5px; } .die span.p { background: #20252d; }
+  .lines { margin: 10px 0 0; display: grid; gap: 4px; } .lines div { padding-left: 9px; border-left: 2px solid var(--accd); } .lines .small { font-size: 14px; color: var(--dim); border-color: var(--line); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+
+  /* a card */
+  .card { --tier: #8b9099; --tc: var(--muted); position: relative; text-align: left; text-transform: none; letter-spacing: 0; font: 16px/1.4 'Spectral', Georgia, serif; color: var(--text);
+    background: linear-gradient(#2b313c, #21262f); border: 1px solid var(--line); border-top: 3px solid var(--tier); padding: 9px 10px 12px; display: grid; gap: 4px; align-content: start; min-height: 180px; }
+  .card.t1 { --tier: #6fae7a; } .card.t2 { --tier: #6c9bd8; } .card.t3 { --tier: #a8433f; background: linear-gradient(#2a2023, #1e181b); }
+  .card.attack { --tc: #d98078; } .card.guard { --tc: var(--steel); } .card.trick { --tc: #c9c2b0; } .card.curse { --tc: var(--hex); } .card.companion { --tc: var(--acc2); } .card.burden { --tc: #c56a62; }
+  .card .ct { display: flex; align-items: center; justify-content: space-between; min-height: 30px; margin-bottom: 2px; }
+  .cost { width: 23px; height: 23px; margin: 3px 0 3px 4px; display: grid; place-items: center; background: var(--acc); transform: rotate(45deg); box-shadow: 0 0 0 1px #14171c, 0 0 0 2px var(--accd); }
+  .cost b { transform: rotate(-45deg); font: 600 14.5px 'Cinzel', serif; color: #1b1f26; } .cost.none { background: #3a2a2c; box-shadow: 0 0 0 1px #14171c, 0 0 0 2px #5a3236; } .cost.none b { color: #c56a62; }
+  .card svg { width: 24px; height: 24px; fill: none; stroke: var(--tc); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .card .nm { font: 600 13.5px 'Cinzel', serif; letter-spacing: .06em; color: var(--title); }
+  .card .ty { display: flex; flex-wrap: wrap; gap: 0 7px; font: 400 9.5px 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--tc); } .card .ty i { font-style: normal; color: var(--tier); }
+  .card .tx { font-size: 14px; line-height: 1.35; color: #b9bcc2; margin-top: 3px; }
+  button.card { cursor: pointer; transition: transform .12s, border-color .12s; } button.card:hover:not(.no) { transform: translateY(-4px); border-color: var(--acc2); border-top-color: var(--tier); }
+  button.card.no { opacity: .5; } .card.new { animation: deal .28s ease-out both; } @keyframes deal { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { .card.new { animation: none; } button.card { transition: none; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin: 12px 0 4px; }
+
+  /* the fight */
+  .fight { display: grid; grid-template-columns: 304px 1fr; grid-template-areas: 'foe me' 'notes me'; grid-template-rows: auto 1fr; gap: 12px 16px; align-items: start; }
+  .foe { grid-area: foe; display: grid; gap: 10px; } .notes { grid-area: notes; } .mine { grid-area: me; min-width: 0; } .foe .ft { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+  .intent { border: 1px solid var(--accd); background: var(--well); padding: 10px 12px; } .intent .what { display: flex; gap: 14px; flex-wrap: wrap; margin: 4px 0; font: 600 20px 'Spectral', serif; }
+  .intent .atk { color: var(--bad); } .intent .grd { color: var(--steel); } .intent s { color: var(--dim); font-weight: 400; font-size: 16px; }
+  .habit { font-size: 14px; color: var(--dim); }
+  .me { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .status { display: flex; gap: 10px 22px; flex-wrap: wrap; align-items: center; padding: 9px 12px; background: var(--well); border: 1px solid var(--line); margin-bottom: 10px; min-height: 50px; } .status .lab { margin-right: 8px; } .status .bigv { font: 600 21px 'Spectral', serif; color: var(--steel); vertical-align: middle; }
+  .hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .piles { font-size: 13.5px; color: var(--dim); margin-bottom: 12px; } .piles div { margin-top: 3px; color: var(--muted); }
+  .preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; } .preview div { background: var(--well); border: 1px solid var(--line); padding: 8px 10px; } .preview .n { font: 600 22px 'Spectral', serif; color: var(--title); display: block; } .preview small { color: var(--dim); font-size: 13px; }
+  .verdict { min-height: 24px; margin-bottom: 10px; color: var(--acc2); } .verdict.bad { color: var(--bad); } .verdict.good { color: var(--good); }
+  .hint2 { color: var(--bad); font-size: 14.5px; min-height: 22px; margin-top: 8px; }
+  .log { margin-top: 6px; color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--line); padding-top: 8px; } .log div { margin: 1px 0; }
+
+  /* setup and the end */
+  .rules { margin: 0 0 18px; padding: 0 0 0 20px; color: var(--muted); max-width: 820px; } .rules li { margin: 3px 0; } .rules b { color: var(--text); font-weight: 600; }
+  .heroes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .hero { display: grid; grid-template-columns: 96px 1fr; gap: 12px; text-align: left; text-transform: none; letter-spacing: 0; font: 16px/1.4 'Spectral', Georgia, serif; padding: 12px; align-items: start; }
+  .hero .way { display: block; color: var(--text); margin: 6px 0; } .hero small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 6px; } .hero small .lab { display: block; margin-bottom: 1px; }
+  .mid { max-width: 800px; margin: 0 auto; } .tally { color: var(--muted); margin: 10px 0 14px; } .tally b { color: var(--text); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .heroes { grid-template-columns: 1fr; } .main { grid-template-columns: 1fr; gap: 12px; } .col { display: contents; } .p-place { order: 1; } .p-end { order: 2; } .p-map { order: 3; } .p-coming { order: 4; } .p-carry { order: 5; } .p-chron { order: 6; }
+    .top { grid-template-columns: repeat(6, 1fr); } .top > div { grid-column: span 2; } .top > div:nth-child(1), .top > div:nth-child(2) { grid-column: span 3; } .top > div:nth-child(3) { grid-column: span 6; } .cal { grid-template-columns: repeat(6, 1fr); } h1 { font-size: 20px; }
+    .fight { grid-template-columns: 1fr; grid-template-areas: 'foe' 'me' 'notes'; } .foe .ft { grid-template-columns: 72px 1fr; } .foe .ft img { width: 72px; height: 96px; }
+    .hand, .grid { grid-template-columns: 1fr 1fr; } .card { min-height: 0; } .act { grid-template-columns: 1fr; } .act .do { grid-column: 1; grid-row: auto; grid-auto-flow: column; justify-content: start; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="fight.js"></script>
+<script src="world.js"></script>
+<script>
+// The page only shows the state and passes clicks to the rules in world.js and fight.js. It holds no rules of its own.
+const W = World, F = Fight, app = document.getElementById('app'), KEY = 'gravitas-weeks-1';
+let S = null, sel = null, hint = '', piles = false, seen = new Set(), shown = '';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const head = right => `<div class="head"><h1>GRAVITAS</h1><span class="sub">Twelve weeks · a draft of the main screen</span><span class="right">${right || ''}</span></div>`;
+const GLYPH = {
+  attack: '<path d="M19.5 4.5 8.5 15.5M19.5 4.5v4.2M19.5 4.5h-4.2M6 13l5 5M7.5 16.5l-3 3"/>',
+  guard: '<path d="M12 3 5 6v5.5c0 4.2 3 7.4 7 9.5 4-2.1 7-5.3 7-9.5V6z"/>',
+  trick: '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/><circle cx="12" cy="12" r="1.7"/>',
+  curse: '<path d="M2.5 12c2.6-4.2 5.8-6.3 9.5-6.3s6.9 2.1 9.5 6.3c-2.6 4.2-5.8 6.3-9.5 6.3S5.1 16.2 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
+  companion: '<ellipse cx="12" cy="15.6" rx="4.2" ry="3.3"/><circle cx="6.3" cy="10.8" r="1.6"/><circle cx="10" cy="7.3" r="1.6"/><circle cx="14" cy="7.3" r="1.6"/><circle cx="17.7" cy="10.8" r="1.6"/>',
+  burden: '<path d="M8 10h8l2.5 10h-13z"/><circle cx="12" cy="6.5" r="2.6"/>' };
+const TYPE = { attack: 'Attack', guard: 'Guard', trick: 'Trick', curse: 'Curse', companion: 'Companion', burden: 'Burden' };
+function cardHtml(id, o = {}) { const K = F.CARDS[id], tag = o.tag || 'div';
+  return `<${tag} class="card t${K.tier} ${K.type} ${o.cls || ''}" ${o.attr || ''}><span class="ct"><span class="cost ${K.cost == null ? 'none' : ''}"><b>${K.cost == null ? '×' : K.cost}</b></span><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[K.type]}</svg></span>
+    <span class="nm">${K.name}</span><span class="ty">${K.type === 'burden' ? 'Burden' : `<span>${TYPE[K.type]}</span><i>${F.TIERS[K.tier]}</i>`}</span><span class="tx">${K.text}</span></${tag}>`; }
+function names(list, sorted) { const n = {}; for (const id of list) n[id] = (n[id] || 0) + 1; const ids = Object.keys(n); if (sorted) ids.sort((a, b) => F.CARDS[a].name.localeCompare(F.CARDS[b].name));
+  return ids.map(id => `<span class="cn t${F.CARDS[id].tier}" title="${esc(F.CARDS[id].text)}">${F.CARDS[id].name}${n[id] > 1 ? ' ×' + n[id] : ''}</span>`).join(', ') || 'none'; }
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+const dieHtml = v => `<div class="die" role="img" aria-label="${v}">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<span class="${PIPS[v].includes(i) ? 'p' : ''}"></span>`).join('')}</div>`;
+const wk = c => c.from === c.to ? `Week ${c.from}` : c.to === W.WEEKS && c.id !== 'fair' ? `From week ${c.from}` : `Weeks ${c.from}–${c.to}`;
+const season = () => W.snow(S) ? 'Snow' : 'Autumn';
+function where(id, pre, post) { const p = W.places(S).find(q => q.id === id); return p.known ? `${pre}${W.PLACES[id].name}${post}` : p.shown ? `At a place you have not seen${post}` : `Somewhere beyond your map${post}`; }
+
+function save() { try { S ? localStorage.setItem(KEY, JSON.stringify(S)) : localStorage.removeItem(KEY); } catch (e) {} }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 1 && s.me && W.HEROES[s.me.id] ? s : null; } catch (e) { return null; } }
+
+function setup() { return head() + `
+  <ol class="rules">
+    <li><b>You are in a place, in a week, with ${W.DAYS} days to spend.</b> Work, learn, heal, scheme, or take a road. Idle days rest you.</li>
+    <li><b>Things have a place and a date.</b> The fair, the day your debt falls due, the first snow. You cannot be everywhere, so choose where to be, and when.</li>
+    <li><b>The reavers move one place each week</b>, and the map shows where they go next. A place they hold is shut.</li>
+    <li>A risky act shows <b>its odds before you commit</b>: two dice plus one of your five qualities. Nerve improves a roll, and is also your second hand in a fight.</li>
+    <li><b>A fight opens only when one arises</b>, and you usually see it coming. Your fight deck is built by what you learn, find, and suffer.</li>
+  </ol>
+  <div class="lab" style="margin-bottom:8px">Who are you</div>
+  <div class="heroes">${Object.entries(W.HEROES).map(([id, H]) => `<button class="hero" data-hero="${id}">
+    <img class="px" src="img/${id}.png" width="96" height="128" alt="">
+    <span><span class="name">${esc(H.name)}</span><br><span class="line">${esc(H.line)}</span><span class="way">${esc(H.way)}</span>
+      <small>Body ${H.body} · Nerve ${H.nerve} · ${H.coin} coin</small><small>${Object.keys(W.ATTRS).map(k => `${W.ATTRS[k]} ${H.attr[k]}`).join(' · ')}</small>
+      <small>${esc(H.trait)}</small><small><span class="lab">Fight deck</span>${names(H.deck)}</small></span></button>`).join('')}</div>`; }
+
+// ---- the map
+const ICON = { 'Hamlet': 'M4 18v-5l4-3 4 3v5z M13 18v-4l3.5-2.5L20 14v4z', 'Market town': 'M3 19v-6l4-3 4 3v6z M11 19V8l4.5-3.5L20 8v11z M14.5 19v-4h2v4', 'Crossing': 'M2 15h20 M5 15c0-6 14-6 14 0 M7.5 15v4 M16.5 15v4',
+  'Keep': 'M6 20V8h2.4V5.5h2.4V8h2.4V5.5h2.4V8H18v12z M11 20v-4.5h2V20', 'Abbey': 'M5 20v-8l7-5 7 5v8z M12 7V2.5 M10 4.3h4 M10.6 20v-4.5h2.8V20', 'Barrow': 'M2 19c3-10 17-10 20 0z M10.5 14v-3h3v3' };
+const TERRAIN = `<path class="water" d="M566 30C540 120 520 210 500 290S430 372 396 398"/>
+  <path class="land" d="M240 96q10-14 20 0M262 104q10-14 20 0M318 100q10-14 20 0M224 44q9-12 18 0M344 46q9-12 18 0M150 80q10-14 20 0M40 150q10-14 20 0M60 86q9-12 18 0"/>
+  <path class="land" d="M250 286h26M258 294h30M330 282h24M322 292h30M240 302h22M344 268h18"/>
+  <path class="land" d="M410 362l5-12 5 12M426 370l5-12 5 12M500 368l5-12 5 12M516 356l5-12 5 12M394 346l5-12 5 12M534 344l5-12 5 12M420 300l5-12 5 12"/>
+  <path class="land" d="M56 352h36M50 362h44M64 372h34M150 356h30M144 366h36M40 300h26"/>
+  <path class="land" d="M540 150q10-14 20 0M556 96q9-12 18 0M440 70q10-14 20 0"/>`;
+function mapSvg() { const P = W.places(S), by = Object.fromEntries(P.map(p => [p.id, p])), r = S.reavers; let s = '';
+  for (const e of W.roads(S)) { if (!e.shown) continue; const a = by[e.a], b = by[e.b], hot = a.here || b.here ? 'hot' : '', mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    s += `<line class="road ${hot}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/><g class="rd ${hot}" transform="translate(${mx},${my})"><circle r="11"/><text y="4">${e.days}</text></g>`; }
+  if (r.alive && by[r.at].shown && by[r.next].shown) { const a = by[r.at], b = by[r.next], d = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / d, uy = (b.y - a.y) / d, ox = -uy * 9, oy = ux * 9;
+    s += `<line class="threat" marker-end="url(#ah)" x1="${a.x + ux * 26 + ox}" y1="${a.y + uy * 26 + oy}" x2="${b.x - ux * 30 + ox}" y2="${b.y - uy * 30 + oy}"/>`; }
+  for (const p of P) { if (!p.shown) continue; const mk = p.marks.slice(0, 2).join(' · ') + (p.marks.length > 2 ? ' …' : '');
+    s += `<g class="node ${p.here ? 'here' : ''} ${p.known ? '' : 'dim'} ${p.cost != null ? 'near' : ''} ${sel === p.id ? 'sel' : ''}" data-place="${p.id}" transform="translate(${p.x},${p.y})" tabindex="0" role="button" aria-label="${esc(p.known ? p.name : 'An unknown place')}">
+      <circle r="19"/>${p.known ? `<path class="ic" d="${ICON[p.kind]}" transform="translate(-12,-12.5)"/>` : '<text class="q" y="6">?</text>'}
+      <text class="nm" y="38">${p.known ? esc(p.name) : 'Unknown'}</text>${mk ? `<text class="mk" y="53">${esc(mk)}</text>` : ''}
+      ${p.here ? '<path class="you" d="M0-40l6.5 8.5-6.5 8.5-6.5-8.5z"/>' : ''}${p.reavers ? '<path class="rv" d="M17-34v20M17-34h15l-4.5 5.5 4.5 5.5H17z"/>' : ''}${p.mine ? '<path class="mine" d="M-25-20l5-5 5 5-5 5z"/>' : ''}</g>`; }
+  return `<svg viewBox="0 0 600 400" class="mapsvg" role="img" aria-label="The country around you"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5-10 5z" fill="#c5544c"/></marker></defs>${TERRAIN}${s}</svg>`; }
+function placeInfo() { const p = W.places(S).find(q => q.id === sel); if (!p || p.here) return `<div class="info">${S.reavers.alive && W.raided(S) ? '<span style="color:var(--bad)">The reavers are here.</span> ' : ''}Tap a place to see what you know of it. The number on a road is its length in days.</div>`;
+  const P = W.PLACES[p.id], go = p.cost != null ? `<button class="${p.can ? 'go' : ''}" data-go="${p.id}" ${p.can ? '' : 'disabled'}>Travel · ${plural(p.cost, 'day')}</button>${p.can ? '' : ` <span style="color:var(--bad)">You have ${plural(S.days, 'day')} left.</span>`}` : '<span class="habit">No road from here.</span>';
+  if (!p.known) return `<div class="info"><span class="name">A road leads on</span><br>Nobody has told you what lies at the end of it.<br>${go}</div>`;
+  const has = p.seen ? W.ACTS[p.id].filter(D => !D.when || D.when(S)).map(D => D.name).join(' · ') : 'You know it by name only.';
+  return `<div class="info"><span class="name">${esc(P.name)}</span> <span class="lab">${P.kind}</span>${p.reavers ? ' <span style="color:var(--bad)">· the reavers hold it</span>' : p.reaversNext ? ' <span style="color:var(--bad)">· the reavers come next week</span>' : ''}<br><span class="line">${esc(P.line)}</span><br><small>${esc(has)}</small><br>${go}</div>`; }
+
+// ---- the week
+function week() { const m = S.me, H = W.HEROES[m.id], P = W.PLACES[S.at], cal = W.calendar(S), acts = W.actions(S), r = S.reavers, wounds = F.wounds(S), keep = W.upkeep(S), debts = m.deck.filter(c => c === 'debt').length;
+  const top = `<div class="top">
+    <div><div class="lab">Week</div><span class="v">${S.week} <small>of ${W.WEEKS} · ${season()}</small></span></div>
+    <div><div class="lab">Days left</div><span class="gems" role="img" aria-label="${S.days} days left">${'<i></i>'.repeat(S.days)}${'<i class="off"></i>'.repeat(W.DAYS - S.days)}</span></div>
+    <div><div class="lab">Body</div><div class="bar own"><i style="width:${Math.max(0, 100 * m.body / m.max)}%"></i></div><span class="num">${m.body} / ${m.max}</span>${wounds ? ` · <span style="color:var(--bad)">${plural(wounds, 'Wound')}</span>` : ''}</div>
+    <div><div class="lab">Coin</div><span class="v">${m.coin}</span></div>
+    <div><div class="lab">Nerve</div><span class="pips">${'●'.repeat(m.nerve)}<span style="color:var(--accd)">${'○'.repeat(W.NERVE_MAX - m.nerve)}</span></span></div>
+    <div><div class="lab">Name</div><span class="v">${m.name}</span></div></div>`;
+  const cells = Array.from({ length: W.WEEKS }, (_, i) => { const w = i + 1, on = cal.filter(c => (c.from === w || (c.id === 'fair' && c.to === w)) && c.id !== 'snow');
+    return `<div class="${w < S.week ? 'past' : w === S.week ? 'now' : ''} ${w >= S.cal.snow ? 'cold' : ''}"><span class="n">${w === S.cal.snow ? w + ' · snow' : w}</span>${on.slice(0, 2).map(c => `<em class="${c.bad ? 'bad' : c.job ? 'job' : ''}" title="${esc(c.label)}">${c.short}</em>`).join('')}</div>`; }).join('');
+  const coming = cal.filter(c => c.to >= S.week).map(c => `<div class="${c.bad ? 'bad' : c.job ? 'job' : ''}"><b>${wk(c)} · ${esc(c.label)}</b>${c.place ? ` · ${esc(W.PLACES[c.place].name)}` : ''}<small>${esc(c.text)}</small></div>`).join('');
+  const rv = r.alive ? `<div class="bad"><b>The reavers</b> · strength ${r.lvl}<small>${where(r.at, 'At ', ' this week')}, ${where(r.next, '', ' next week').replace(/^[A-Z](?=t |omewhere)/, c => c.toLowerCase())}. They grow stronger every third week.</small></div>` : '';
+  const carry = [
+    !S.debt.paid ? `<div class="bad"><b>A debt</b> · ${S.debt.owed} coin to the Creditor<small>Due at Saltmere by the end of week ${S.debt.due}.${debts ? ` ${plural(debts, 'Debt card')} in your deck.` : ''}</small></div>` : '',
+    ...S.jobs.map(j => `<div class="job"><b>${esc(j.name)}</b><small>Be at ${W.PLACES[j.to].name} by the end of week ${j.by}: ${W.describe(S, j.fx)}.</small></div>`),
+    ...m.comps.map(c => `<div><b>${W.COMPS[c].name}</b><small>A card in your deck. ${W.COMPS[c].keep} coin each week.</small></div>`),
+    m.holding ? '<div><b>The Thornford tollhouse</b><small>Yours. It pays 3 coin each week.</small></div>' : '',
+    wounds ? `<div class="bad"><b>${plural(wounds, 'Wound')}</b><small>Dead cards in your deck until mended.</small></div>` : '',
+    m.boots ? '<div><b>Good boots</b><small>Every road is a day shorter.</small></div>' : '',
+    m.salve ? `<div><b>${plural(m.salve, 'pot')} of salve</b> <button class="link" data-do="salve" ${m.body >= m.max ? 'disabled' : ''}>Use one · +6 Body</button></div>` : '',
+    ...Object.keys(S.clocks).filter(k => S.clocks[k] > 0).map(k => `<div><b>${W.CLOCKS[k].name}</b><small>${S.clocks[k]} of ${W.CLOCKS[k].of}.</small></div>`)].join('');
+  const tile = a => { const chips = (a.days ? `<span class="chip gold">${plural(a.days, 'day')}</span>` : '') + (a.cost ? `<span class="chip gold">${a.cost} coin</span>` : '') + (a.until ? `<span class="chip hot">${a.until === S.week ? 'this week only' : 'until week ' + a.until}</span>` : '') + (a.offer ? '<span class="chip">passing</span>' : '') + (a.fair ? '<span class="chip">the fair</span>' : '');
+    const clocks = a.clocks.map(c => `<span class="clk ${c.bad ? 'bad' : ''}">${c.name} ${Array.from({ length: c.of }, (_, i) => `<i class="${i < c.n ? 'on' : ''}"></i>`).join('')}</span>`).join('');
+    const btn = a.ways ? a.ways.map(w => `<button data-act="${a.key}" data-way="${w.i}" ${a.off ? 'disabled' : ''}>${esc(w.label)}<small>${w.attr ? `${W.ATTRS[w.attr]} ${w.target} · ${w.odds}%` : 'sure'}</small></button>`).join('')
+      : `<button class="${a.off ? '' : 'go'}" data-act="${a.key}" ${a.off ? 'disabled' : ''}>${a.check ? 'Try' : a.foe ? 'Face it' : a.offer && !a.days && !a.cost ? 'Take it' : a.cost && !a.days ? 'Pay' : 'Do it'}${a.check ? `<small style="color:#3a3222">${W.ATTRS[a.check.attr]} ${a.check.target} · ${a.check.odds}%</small>` : ''}</button>`;
+    const hint = a.off ? `<div class="hint no">${esc(a.off)}</div>` : a.check ? `<div class="hint">→ ${esc(a.check.win || 'it works')}<span style="color:var(--bad)"> · fail: ${esc(a.check.lose || 'nothing')}</span></div>` : a.ways ? `<div class="hint">→ ${a.ways.map(w => esc(w.hint)).filter((h, i, l) => l.indexOf(h) === i).join(' / ')}</div>` : a.hint ? `<div class="hint">→ ${esc(a.hint)}</div>` : '';
+    return `<div class="act ${a.offer ? 'offer' : ''} ${a.fair ? 'fair' : ''} ${a.off ? 'off' : ''}"><div><span class="nm">${esc(a.name)}</span> <span class="chips" style="display:inline-flex;margin-left:6px;vertical-align:middle">${chips}</span></div><div class="tx">${esc(a.text)}</div>${hint}${clocks ? `<div class="tx">${clocks}</div>` : ''}<div class="do">${btn}</div></div>`; };
+  const here = W.raided(S) ? '<div class="closed">The reavers hold the street. Nothing is open. Take a road, or let the week pass and hope they move on.</div>' : W.shut(S) ? '<div class="closed">The gate is shut until spring. Nobody answers.</div>' : `<div class="acts">${acts.map(tile).join('')}</div>`;
+  const idle = S.days ? (S.at === 'cairn' ? `${plural(S.days, 'idle day')}, and no roof here: no rest.` : m.body >= m.max ? `${plural(S.days, 'idle day')}. You are whole, so they mend nothing.` : `${plural(S.days, 'idle day')}: +${Math.min(S.days, m.max - m.body)} Body.`) : 'No days left.';
+  return head(`<span class="sub">${esc(H.name)}</span>`) + top + `<div class="cal">${cells}</div>
+  <div class="main"><div class="col colA">
+      <div class="panel map p-map">${mapSvg()}<div class="legend"><span><i class="rdl"></i>road, in days</span>${r.alive ? '<span><i></i>the reavers’ next move</span>' : ''}</div>${placeInfo()}</div>
+      <div class="panel p-coming"><div class="lab" style="margin-bottom:8px">What is coming</div><div class="list">${rv}${coming}</div></div>
+      <div class="panel p-carry"><div class="lab">What you carry</div><div class="attrs">${Object.keys(W.ATTRS).map(k => `<div><b>${m.attr[k]}</b><span>${W.ATTRS[k]}</span></div>`).join('')}</div>
+        <div class="list">${carry}<div><b>Your fight deck</b> · ${m.deck.length} cards<small>${names(m.deck)}</small></div></div></div>
+    </div><div class="col colB">
+      <div class="panel place p-place"><img class="px banner" src="img/${S.at}.png" width="364" height="150" alt="">
+        <div class="hd"><span class="name">${esc(P.name)}</span><span class="lab">${P.kind}</span><span class="line">${esc(P.line)}</span></div>
+        ${S.note ? `<div class="note"><b>${esc(S.note.title)}.</b> ${S.note.lines.map(esc).join(' ')}</div>` : ''}${here}</div>
+      <div class="panel end p-end"><button class="${S.days ? '' : 'go'}" data-do="week">Let the week pass</button><span>${idle} Bread and a roof: ${keep} coin${m.coin < keep ? ', <b style="color:var(--bad)">which you do not have</b>' : ''}.</span></div>
+      <div class="panel p-chron"><div class="lab" style="margin-bottom:6px">The chronicle</div><div class="chron">${S.log.slice(-9).reverse().map(l => `<div><b>WK ${l.w}</b>${esc(l.t)}</div>`).join('')}</div></div>
+    </div></div>`; }
+
+// ---- what opens over the week: an event, a check, a result, cards
+function foeBox(id, lvl) { const K = F.FOES[id]; return `<div class="who"><img class="px" src="img/${id}.png" width="72" height="96" alt=""><div><div class="name">${esc(K.name)}</div><div class="line">${esc(K.line)}</div><div class="habit" style="margin-top:4px">Body ${K.body(lvl || 0)}. ${esc(K.habit)}</div></div></div>`; }
+function veil() { const T = W.table(S); if (!T) return ''; let h = '', wide = '';
+  if (T.kind === 'event') h = `${T.art ? `<img class="px banner" src="img/${T.art}.png" width="364" height="150" alt="">` : ''}${T.who ? `<div class="met"><img class="px" src="img/${T.who}.png" width="54" height="72" alt=""><div><div class="big">${esc(T.title)}</div><div class="line">${esc(T.text)}</div></div></div>` : `<div class="big">${esc(T.title)}</div><div class="line">${esc(T.text)}</div>`}
+    ${T.foe ? foeBox(T.foe, T.lvl) : ''}<div class="opts">${T.options.map((o, i) => `<button class="opt" data-choose="${i}" ${o.off ? 'disabled' : ''}><b>${esc(o.label)}</b>${o.off ? `<span>${esc(o.off)}</span>` : o.check ? `<span class="ck">${W.ATTRS[o.check.attr]} ${o.check.target} · ${o.check.odds}% · ${esc(o.hint)}</span>` : o.hint ? `<span>${esc(o.hint)}</span>` : ''}</button>`).join('')}</div>`;
+  else if (T.kind === 'dare') h = `<div class="lab">You see it before you commit</div><div class="big">${esc(T.title)}</div><div class="line">${esc(T.text)}</div>${foeBox(T.foe, T.lvl)}
+    <div class="wl" style="margin-top:12px"><div class="w"><b>If you win</b>${esc(T.win || 'you live')}</div>${T.days || T.cost ? `<div><b style="color:var(--dim)">It costs</b>${[T.days ? plural(T.days, 'day') : '', T.cost ? T.cost + ' coin' : ''].filter(Boolean).join(', ')}</div>` : ''}</div>
+    <div class="row"><button class="go" data-choose="0">Fight</button><button data-choose="1">Not today</button></div>`;
+  else if (T.kind === 'check') h = `<div class="lab">${T.from ? esc(T.from) : 'A risk'}</div><div class="big">${esc(T.title)}</div>
+    <div class="odds"><span class="pc">${T.odds}%</span><span>Two dice plus your ${W.ATTRS[T.attr]} (${T.have})${T.push ? `, plus ${W.PUSH} for your Nerve` : ''}. You need <b>${T.target}</b> or more.</span></div>
+    <div class="wl"><div class="w"><b>It works</b>${esc(T.win)}</div><div class="l"><b>It fails</b>${esc(T.lose)}</div>${T.days || T.cost ? `<div><b style="color:var(--dim)">Either way</b>${[T.days ? plural(T.days, 'day') : '', T.cost ? T.cost + ' coin' : ''].filter(Boolean).join(', ')}</div>` : ''}</div>
+    <div class="row"><button class="go" data-do="roll">Roll</button><button data-do="push" ${T.canPush ? '' : 'disabled'}>${T.push ? 'Keep your Nerve' : `Steel yourself · +${W.PUSH}`}<span style="font-weight:400;letter-spacing:.06em"> · Nerve ${S.me.nerve}</span></button><button data-do="back">Back</button></div>`;
+  else if (T.kind === 'result') h = `${T.art ? `<img class="px banner" src="img/${T.art}.png" width="364" height="150" alt="">` : ''}${T.turn ? `<div class="lab">The week turns · ${season()}</div>` : T.dice ? `<div class="lab">${W.ATTRS[T.attr]} ${T.target}</div>` : ''}
+    ${T.who ? `<div class="who" style="margin:0 0 4px"><img class="px" src="img/${T.who}.png" width="72" height="96" alt=""><div><div class="big" style="margin-top:0">${esc(T.title)}</div>${(T.last || []).map(l => `<div class="habit">${esc(l)}</div>`).join('')}</div></div>` : `<div class="big">${esc(T.title)}</div>`}
+    ${T.dice ? `<div class="dice">${T.dice.map(dieHtml).join('')}<span>+ ${T.add}${T.pushed ? ' with Nerve' : ''} = <b class="num">${T.dice[0] + T.dice[1] + T.add}</b></span><span class="verd ${T.ok ? 'ok' : 'no'}">${T.ok ? 'It works' : 'It fails'}</span></div>` : ''}
+    <div class="lines">${T.lines.map(l => `<div>${esc(l)}</div>`).join('') || (T.dice || T.who ? '' : '<div>Nothing comes of it.</div>')}</div><div class="row"><button class="go" data-choose="0">${T.go || 'Go on'}</button></div>`;
+  else if (T.kind === 'cards') { wide = 'wide'; h = `<div class="lab">Your fight deck · ${S.me.deck.length} cards</div><div class="big">Choose one to keep</div><div class="habit">${names(S.me.deck)}</div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">${T.ids.map((id, i) => cardHtml(id, { tag: 'button', attr: `data-choose="${i}"` })).join('')}</div><div class="row"><button data-choose="-1">Take nothing</button><span class="habit">A smaller deck brings your best cards round more often.</span></div>`; }
+  else if (T.kind === 'shed') { wide = 'wide'; h = `<div class="big">Lay one card down for good</div><div class="habit">A Wound or a Debt counts. A companion laid down is a companion sent away.</div>
+    <div class="grid">${S.me.deck.map((id, i) => cardHtml(id, { tag: 'button', attr: `data-choose="${i}"`, cls: S.me.deck.length > 5 ? '' : 'no' })).join('')}</div><div class="row"><button data-choose="-1">Keep them all</button></div>`; }
+  return `<div class="veil"><div class="sheet ${wide}">${h}</div></div>`; }
+
+// ---- the fight
+function fight() { const G = S.fight, h = S.me, f = G.foe, H = W.HEROES[h.id], K = F.FOES[f.id], it = G.intent, P = F.preview(S), T = G.turn, w = F.wounds(S);
+  const cut = it.atk != null && P.incoming !== it.atk;
+  const what = (it.atk != null ? `<span class="atk">Attack ${cut ? `<s>${it.atk}</s> ${P.incoming}` : it.atk}</span>` : '') + (it.guard ? `<span class="grd">Guard ${f.guard !== it.guard ? `<s>${it.guard}</s> ${f.guard}` : it.guard}</span>` : '') + (it.atk == null && !it.guard ? '<span>No attack</span>' : '');
+  const chips = (f.hex ? `<span class="chip hex">Hex ${f.hex}</span>` : '') + (f.weak ? `<span class="chip weak">Weakened ${f.weak}</span>` : '') + (f.aim ? '<span class="chip">Aiming</span>' : '') + (f.rage && f.id === 'reavers' ? '<span class="chip hot">Roused</span>' : '');
+  const gems = '<i></i>'.repeat(T.effort) + '<i class="off"></i>'.repeat(Math.max(0, F.EFFORT - T.effort));
+  const mine = (T.edge ? `<span class="chip hot">Attacks +${T.edge}</span>` : '') + (G.keep ? '<span class="chip gold">Guard is kept</span>' : '') + (G.bonus ? `<span class="chip gold">Next round +${G.bonus} Effort</span>` : '');
+  const hand = G.hand.map(c => cardHtml(c.id, { tag: 'button', attr: `data-card="${c.uid}"`, cls: (F.refusal(S, c) ? 'no ' : '') + (seen.has(c.uid) ? '' : 'new') })).join('');
+  const boxes = [['You take', P.taken, it.atk == null ? 'nothing comes' : `attack ${P.incoming} − Guard ${P.guard}`], ['Hex takes', P.tick, P.tick ? 'when the round ends' : '&nbsp;'], ['It keeps', Math.max(0, f.body - P.tick), K.breakAt ? `gives up at ${K.breakAt} or less` : `of ${f.max}`]];
+  let verdict = '', vc = '';
+  if (P.dies) { verdict = 'This kills you.'; vc = 'bad'; } else if (P.wound) { verdict = `A wound: ${F.WOUND_AT} or more in one round puts a Wound in your deck.`; vc = 'bad'; } else if (P.fellsLate) { verdict = 'The Hex finishes it when the round ends, after it has acted.'; vc = 'good'; }
+  return head('<span class="sub">A fight</span>') + `<div class="fight">
+  <div class="foe panel"><div class="ft"><img class="px" src="img/${f.id}.png" width="120" height="160" alt="">
+      <div><div class="name">${esc(K.name)}</div><div class="line">${esc(K.line)}</div><div class="lab" style="margin-top:10px">Body</div><div class="bar"><i style="width:${Math.max(0, 100 * f.body / f.max)}%"></i>${K.breakAt ? `<b style="left:${100 * K.breakAt / f.max}%"></b>` : ''}</div><span class="num">${Math.max(0, f.body)} / ${f.max}</span><div class="chips" style="margin-top:6px">${chips}</div></div></div>
+    <div class="intent"><div class="lab">Round ${G.round} · it intends</div><div class="name">${esc(it.name)}</div><div class="what">${what}</div><div class="line">${esc(it.text)}</div></div></div>
+  <div class="notes"><div class="habit">${esc(K.habit)}${K.breakAt ? ` Bring it to ${K.breakAt} or less and it is over, and you gain 1 Nerve for letting it end there.` : ''}</div></div>
+  <div class="mine">
+    <div class="me"><img class="px" src="img/${h.id}.png" width="54" height="72" alt="">
+      <div><div class="name">${esc(H.name)}</div><div class="bar own"><i style="width:${Math.max(0, 100 * h.body / h.max)}%"></i></div><span class="num">Body ${h.body} / ${h.max}</span>${w ? ` · <span style="color:var(--bad)">${plural(w, 'Wound')}</span>` : ''}</div>
+      <div style="text-align:right"><div class="lab">Nerve</div><span class="pips">${'●'.repeat(h.nerve) || '<span style="color:var(--dim)">none</span>'}</span></div></div>
+    <div class="status"><span><span class="lab">Effort</span><span class="gems" role="img" aria-label="${T.effort} Effort">${gems}</span></span><span><span class="lab">Guard</span><span class="bigv">${G.guard}</span></span><span class="chips">${mine}</span></div>
+    <div class="hand">${hand || '<span class="line">Your hand is empty.</span>'}</div>
+    <div class="piles">To draw ${G.draw.length} · Discarded ${G.discard.length}${G.spent.length ? ` · Spent ${G.spent.length}` : ''} · <button class="link" data-do="piles">${piles ? 'Hide the piles' : 'Look through the piles'}</button>
+      ${piles ? `<div>Still to draw: ${names(G.draw.map(c => c.id), true)}</div><div>Discarded: ${names(G.discard.map(c => c.id), true)}</div>` : ''}</div>
+    <div class="preview">${boxes.map(b => `<div><span class="lab">${b[0]}</span><span class="n">${b[1]}</span><small>${b[2]}</small></div>`).join('')}</div>
+    <div class="verdict ${vc}">${verdict}</div>
+    <div class="row" style="margin-top:0"><button class="go" data-do="end">End the round</button><button data-do="nerve" ${h.nerve && G.hand.length ? '' : 'disabled'}>New hand · Nerve ${h.nerve}</button><button data-do="yield" ${K.yieldOk ? '' : 'disabled'}>Yield</button><span class="habit">${esc(K.yieldText)}</span></div>
+    <div class="hint2">${esc(hint)}</div>
+    ${G.log.length ? `<div class="log"><div class="lab">This round</div>${G.log.map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}${G.last.length ? `<div class="log"><div class="lab">Last round</div>${G.last.map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
+  </div></div>`; }
+
+function over() { const o = S.over, m = S.me, H = W.HEROES[m.id], won = o.result === 'wintered';
+  return head() + `<div class="mid">${won ? '<img class="px banner" src="img/snow.png" width="364" height="150" alt="">' : ''}<div class="lab" style="margin-top:12px">${esc(H.name)} · ${won ? 'the year turns' : 'week ' + o.week + ' of ' + W.WEEKS}</div>
+    <div class="big">${won ? esc(W.title(m.name)) + '.' : esc(o.why)}</div>
+    <div class="line">${won ? 'You saw the year out. In the full game the next one is harder, and the one after that.' : 'In the full game the life ends here, and what you carried passes on or is lost.'}</div>
+    <div class="tally"><b>Name ${m.name}</b> · <b>${m.coin} coin</b> · <b>Body ${Math.max(0, m.body)} / ${m.max}</b>${m.holding ? ' · <b>a holding</b>' : ''}${m.comps.length ? ` · with ${m.comps.map(c => W.COMPS[c].name).join(' and ')}` : ''}</div>
+    <div class="panel" style="margin-bottom:12px"><div class="lab" style="margin-bottom:6px">What will be said of you</div><div class="lines" style="margin:0">${S.deeds.map(d => `<div>${esc(d)}.</div>`).join('') || '<div>Nothing much.</div>'}</div></div>
+    <div class="panel" style="margin-bottom:12px"><div class="lab" style="margin-bottom:6px">Your fight deck · ${m.deck.length} cards</div>${names(m.deck)}</div>
+    <div class="panel" style="margin-bottom:14px"><div class="lab" style="margin-bottom:6px">The chronicle</div><div class="chron">${S.log.slice(-8).reverse().map(l => `<div><b>WK ${l.w}</b>${esc(l.t)}</div>`).join('')}</div></div>
+    <div class="row"><button class="go" data-hero="${m.id}">Again as ${esc(H.name)}</button><button data-do="home">Choose another</button></div></div>`; }
+
+function render() { const now = !S ? 'setup' : S.over ? 'over' : S.fight ? 'fight' : 'week' + S.at;
+  app.innerHTML = !S ? setup() : S.over ? over() : S.fight ? fight() : week() + veil();
+  seen = new Set(S && S.fight ? S.fight.hand.map(c => c.uid) : []); if (now !== shown) { shown = now; window.scrollTo(0, 0); } save(); }
+
+app.addEventListener('click', e => { const t = e.target.closest('[data-hero],[data-place],[data-go],[data-act],[data-choose],[data-card],[data-do]'); if (!t || t.disabled) return; const d = t.dataset; hint = '';
+  if (d.hero) { S = W.start(d.hero, (Math.random() * 2 ** 32) | 0); sel = null; piles = false; }
+  else if (d.go) { if (W.travel(S, d.go)) sel = null; }
+  else if (d.place) sel = sel === d.place ? null : d.place;
+  else if (d.act) W.act(S, d.act, d.way != null ? +d.way : undefined);
+  else if (d.choose != null) W.choose(S, +d.choose);
+  else if (d.card) { const c = S.fight.hand.find(x => x.uid === +d.card), why = c && F.refusal(S, c); if (why) hint = why; else if (c) W.card(S, c.uid); }
+  else if (d.do === 'week') W.endWeek(S);
+  else if (d.do === 'roll') W.roll(S);
+  else if (d.do === 'push') W.push(S);
+  else if (d.do === 'back') W.back(S);
+  else if (d.do === 'salve') W.salve(S);
+  else if (d.do === 'end') W.endRound(S);
+  else if (d.do === 'nerve') W.nerve(S);
+  else if (d.do === 'yield') W.yieldFight(S);
+  else if (d.do === 'piles') piles = !piles;
+  else if (d.do === 'home') S = null;
+  render(); });
+app.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-place]')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+
+// a saved game is picked up where it was left, also when the page itself is replaced by a newer one
+const hot = window.claude && window.claude.hot;
+function boot(data) { S = (data && data.S) || load(); render(); }
+if (hot && hot.snapshot) hot.snapshot(() => ({ S }));
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+</script>
+</body>
+</html>
