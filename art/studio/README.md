@@ -9,7 +9,7 @@ the .NET runtime inside, committed to `art/studio/app`, and started by `Start Gr
 repository's root.
 
 It is small on purpose: one web server (Kestrel, one handler, no framework above it), one page of plain HTML, CSS and
-JavaScript, no database. About 4,500 lines of C# and 1,100 lines of page.
+JavaScript, no database. About 6,000 lines of C# and 1,500 lines of page.
 
 ## Where things are
 
@@ -19,7 +19,7 @@ JavaScript, no database. About 4,500 lines of C# and 1,100 lines of page.
 | `art/studio/app/` | The published program: `GravitasArtStudio.exe` (one file, self-contained, trimmed, win-x64), `build.txt`, `version.txt`. Written only by `tools/publish.py`. |
 | `art/studio/src/` | The program. `Core/` is everything that does not know about HTTP, `Hosting/` the web server and the start, `page/` the page, `workflow/` the ComfyUI workflow and the model's files. |
 | `art/studio/tests/Tests/` | Unit tests (xunit). |
-| `art/studio/tests/e2e/` | Tests that run the real program: against the trial script, in a browser, against a slow ComfyUI, on a folder of version 0.1.0, and of the delivery. |
+| `art/studio/tests/e2e/` | Tests that run the real program: against the trial script, in a browser, against a slow ComfyUI, with spare pictures, on folders of the versions 0.1.0 and 0.2.0, and of the delivery. |
 | `art/studio/tests/fake-comfy.js` | A stand-in for ComfyUI (Node, no packages). |
 | `art/studio/tools/publish.py` | Builds `app`. |
 | `art/studio/data/` | The list of pictures, the style and the prompts. Not written by the program, except `prompts-edited.json` and `settings.json`. |
@@ -35,9 +35,14 @@ art/final/<id>.2.png, .3.png           further pictures of the same thing       
 art/final/<id>.jpg                     a picture version 0.1.0 saved, until it is made again committed
 art/final/manifest.js                  which pictures there are, for the game               committed
 art/final/records.json                 what each was painted with                           committed
+art/spare/<class>/<for-id>__<seed>.png a spare picture, as the game would show it           committed
+art/spare/spares.json                  the list of spares: records, notes, suggestions      committed
 art/originals/<id>.png, <id>.2.png     the painted original of each picture of the game     ignored by git
 art/originals/<id>__<seed>.png         a further picture to choose from                     ignored
 art/originals/removed/<id>__<seed>.*   whatever was deleted or replaced                     ignored
+art/originals/spare/<class>/...png     the painted original of a spare                      ignored
+art/originals/moves.json               the last moves, for "Undo"                           ignored
+art/originals/moving/                  a move that is being done                            ignored
 art/originals/records.json             what every original was painted with                 ignored
 art/studio/data/prompts-edited.json    prompts changed on the page                          committed
 art/studio/data/settings.json          the style strength chosen on the page                committed
@@ -132,6 +137,104 @@ is the asset the picture was painted for; with the seed it names a painting for 
 0.1.0 wrote is read as it is and is not touched until its picture changes. `art/originals/records.json` has the same
 records for every original, by id and then by seed.
 
+### Spare pictures
+
+A spare is a finished picture that belongs to no thing at the moment (`Core/Library.Moves.cs`, `Core/Studio.Spares.cs`).
+Its file is `art/spare/<class>/<for-id>__<seed>.png`, so for Strike `art/spare/card/card/strike__4142638860.png`: the
+class and the id of what it was *painted for*, and the seed. That is the name of the painting and does not depend on
+where it lay since. A second file of the same painting gets `-2`; a picture without a known seed gets
+`unknown-<date>-<time>`; a JPEG of version 0.1.0 stays a `.jpg` as long as its original is not there to cut it anew.
+
+**spares.json** is the list, for people and other programs as much as for this one. The key is the path of the picture
+under `art/spare` without its ending. An example:
+
+```json
+{
+  "v": 1,
+  "note": "Spare pictures: pictures of the game that were set aside and may suit another thing. ...",
+  "spares": {
+    "card/card/strike__4142638860": {
+      "file": "card/card/strike__4142638860.jpg",
+      "for": "card/strike",
+      "name": "Strike",
+      "class": "card",
+      "size": [512, 512],
+      "setAside": "2026-12-28T21:50:12Z",
+      "from": "card/strike",
+      "note": "One knight swings at a whole army. Too much for a plain Strike.",
+      "makeCard": true,
+      "makeCardNote": "A card for standing alone against many",
+      "suggestions": [
+        { "id": "card/herestand", "why": "He stands alone before them all and does not yield, which is what the card says." },
+        { "newCard": "Against the Whole Line", "does": "Deal 9, and 3 more if no follower is with you.", "why": "Nobody stands beside him in the picture." }
+      ],
+      "record": { "seed": 4142638860, "subject": "...", "for": "card/strike", "...": "as in records.json" }
+    }
+  }
+}
+```
+
+| Field | What it says | Written by |
+| --- | --- | --- |
+| `file` | the picture, relative to `art/spare` | the Studio |
+| `for`, `name`, `class` | what it was painted for: the id, its name at that time, its class | the Studio |
+| `size` | width and height of the file | the Studio |
+| `setAside`, `from` | when it was set aside, and the thing it was with last | the Studio |
+| `note` | the designer's note | the page |
+| `makeCard`, `makeCardNote` | "Make a card for this picture", and the line on it | the page |
+| `suggestions` | what others propose, each with its reason | **others**, such as the designer's coding assistant |
+| `record` | what it was painted with, as in `records.json` | the Studio |
+
+For someone who works on the shelf from outside:
+
+- To find the wishes, look for `makeCard: true`, open the picture under `file`, and read `makeCardNote`, `note` and
+  the texts in `record`.
+- Write only into `suggestions`. `{ "id", "why" }` names a thing of `assets.json` the picture would suit; it must be of
+  a class with the same shape, otherwise the page says that it cannot take it. `{ "newCard", "does", "why" }` proposes
+  a card that does not exist yet: its name, its rules, the reason. The page shows these apart from its own, under
+  "Suggested by your assistant", and does nothing by itself.
+- When a proposed card has been built and is in `assets.json`, replace its entry by one with the card's `id`: the
+  page then has a button for it. The files are moved by the page, not by hand, because a move touches several files.
+- The file is written as `JSON.stringify(list, null, 2)` writes it, with a line end at the end, sorted by key. Fields
+  the Studio does not know are kept.
+
+The Studio reads the file again when it changes. While it does not read as JSON (a conflict of a sync, a comma), the page
+says so, shows the pictures all the same, moves nothing and writes nothing over it. A picture in `art/spare` without
+an entry is shown with what its name says; an entry without a picture is dropped at the next change.
+
+**A move** (`Library.Transfer`) takes one or several pictures from their places to others: a picture of the game, one
+to choose from, the shelf, or the removed folder. A picture goes with its original and its record. The record is copied
+under the new key and `for` stays as it was. In the game and on the shelf the picture is cut from its original for the
+shape it needs there; when that would give the picture there is already, or the original is not on this computer, the
+file is moved to the byte. A move survives being stopped at any moment:
+
+1. What the new places will hold is written into `art/originals/moving/`. Stopped here, nothing has happened.
+2. `moving/move.json` is written: the copies and their places, the changes to the lists, the old files that go.
+3. The new places are filled, then the lists are written, then the old files are removed, then `move.json`. Each of these
+   can be done twice. Stopped among them, the next look at the folders finishes the move (`Library.Settle`), also
+   after a new start. The same happens when another program holds a file: the page says so and the program goes on by
+   itself.
+
+`Tests/SpareMoveTests.cs` stops nine kinds of move at every step and sees that each is then done whole or not at all.
+
+**Undo.** `art/originals/moves.json` keeps the last 1000 moves with what each took from where. A move can be undone
+while its pictures lie where it put them and their old places are free; otherwise the page says why not. The notes and
+suggestions of a spare come back with it. The file is not synced: a move is undone on the computer that made it, and on
+another one the picture is simply given back.
+
+**Which things may take a picture:** those of its own class, of the class it was painted for, and of any class that
+paints in the same shape (`Pictures.SameShape`, from `style.json`). Today that joins gear and followers; the square
+cards of version 0.1.0 can go to these as well.
+
+**The suggestions** (`Core/Matching.cs`) compare words and nothing else; the program cannot see a picture. The subject, the
+setting and the mood the picture was painted from, and the designer's note, are held against each thing's name,
+prompt, school and the texts the game shows on it. Words are reduced to their stem; a word few things have weighs more
+than one that many have; words that say nothing here are left out; some that belong together (guard and shield) count
+for half; the same kind of picture counts a little. A thing without a picture counts half as much again, one of
+another class a little over half. The reason on the page is the words that weighed most. The weights were set on the 34
+finished cards whose prompts were rewritten after they were painted: the old prompt leads to its own card first for 17
+and among the first six for 26. That says how well texts find each other, not how well a picture suits a card.
+
 **Nothing is destroyed.** Every delete and every replacement is a move into `art/originals/removed/`, with the seed in
 the name (`Core/Library.cs`). A name that is taken there gets `-2`, `-3` and so on.
 
@@ -203,7 +306,8 @@ the rest. The first Windows run showed the program calling that "does not answer
 - **Prompt changed**: the prompt as it would be sent now is not the record's `prompt`. Since the whole string is
   compared, a change to a frame sentence, the world or the edge sentence in `style.json` marks pictures too. A record
   whose `for` names another asset is exempt (a picture adopted from another asset has, by design, a prompt that is
-  not its asset's; nothing writes such a record yet).
+  not its asset's): a picture that was given from one thing to another is never marked, nor painted over by "Paint these
+  again". It is not marked as an old shape either.
 - **Old shape**: the record's `original` does not have the shape the class paints now (a square card, now that cards
   are 4:3).
 - **Stale**: the picture is a JPEG, or its size is not the one `Pictures.KeepSize` gives for its original. A picture
@@ -250,8 +354,10 @@ dotnet test  art/studio/tests/Tests --artifacts-path <folder outside the reposit
 
 node --test art/studio/tests/e2e/workflow.test.js     the same job as the trial script
 node --test art/studio/tests/e2e/studio.test.js       the page in a browser, against the stand-in
+node --test art/studio/tests/e2e/spare.test.js        spare pictures, in a browser
 node --test art/studio/tests/e2e/busy.test.js         a ComfyUI that answers late, and one that falls silent
 node --test art/studio/tests/e2e/upgrade.test.js      a folder made by version 0.1.0 (needs STUDIO_OLD)
+node --test art/studio/tests/e2e/upgrade-0.2.0.test.js  a folder made by version 0.2.0 (needs STUDIO_OLD_020)
 node --test art/studio/tests/e2e/delivery.test.js     the start file and the app folder
 ```
 
@@ -259,7 +365,9 @@ node --test art/studio/tests/e2e/delivery.test.js     the start file and the app
 sees that nothing changes until the designer does something, what the first change touches, and that "Make them
 again" turns its JPEGs into pictures without loss. It needs `STUDIO_OLD=<the program of 0.1.0>` (publish commit
 f993a62 with `publish.py --try linux-x64`) and is skipped without it. The unit tests cover the same ground with a
-frozen copy of the 0.1.0 writer (`Tests/Old010.cs`).
+frozen copy of the 0.1.0 writer (`Tests/Old010.cs`). `upgrade-0.2.0.test.js` does the same with the program of version 0.2.0
+(`STUDIO_OLD_020`, published in the same way from commit 59151dc), and then lets
+0.2.0 open the folder again with a spare and a given picture in it.
 
 The e2e tests build the program themselves into the system's temporary folder, or run the program that `STUDIO_EXE`
 names. They work on a temporary copy of `art/studio/data` and `play/game` and never write into the repository.

@@ -67,9 +67,14 @@ test('the app folder was built from the source as it is now', () => {
   assert.match(said, /built from the source as it is now/);
 });
 
-test('git keeps the originals on this computer and takes the finished pictures', () => {
+test('git keeps the originals on this computer and takes the finished and the spare pictures', () => {
   const ignore = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8').split(/\r?\n/);
   assert.ok(ignore.includes('art/originals/'));
-  assert.equal(ignore.some(l => /^art\/final/.test(l) || /^art\/studio\/app/.test(l) || /^art\/studio\/data/.test(l) || ['*.exe', '*.jpg', '*.png', '*.json'].includes(l)), false,
-    'the finished pictures (PNG, and the JPEGs of the first version), their list, and what the designer chose on the page are synced');
+  assert.equal(ignore.some(l => /^\/?art\/(final|spare)/.test(l) || /^art\/studio\/app/.test(l) || /^art\/studio\/data/.test(l) || ['*.exe', '*.jpg', '*.png', '*.json'].includes(l)), false,
+    'the finished pictures (PNG, and the JPEGs of the first version), the spare ones, their lists, and what the designer chose on the page are synced');
+  // Git itself is asked too, where the repository is one. "check-ignore" ends with 1 when nothing of what it is asked about is ignored.
+  const ignored = file => { try { execFileSync('git', ['check-ignore', '--no-index', file], { cwd: repo, stdio: ['ignore', 'pipe', 'ignore'] }); return true; } catch (e) { return e.status === 1 ? false : null; } };
+  if (ignored('art/originals/card/strike.png') === null) return;           // no git here
+  for (const file of ['art/spare/card/card/strike__1.png', 'art/spare/card/card/strike__1.jpg', 'art/spare/spares.json', 'art/final/card/strike.png']) assert.equal(ignored(file), false, file);
+  for (const file of ['art/originals/card/strike.png', 'art/originals/spare/card/card/strike__1.png', 'art/originals/moves.json', 'art/originals/moving/move.json']) assert.equal(ignored(file), true, file);
 });

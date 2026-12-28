@@ -16,7 +16,7 @@ namespace Gravitas.ArtStudio;
 /// After every change art/final/manifest.js (for the game) and art/final/records.json are written again, and only
 /// when their text has changed: a folder that is merely opened is not touched.
 /// </summary>
-public sealed class Library(Layout layout, Func<string, bool> known)
+public sealed partial class Library(Layout layout, Func<string, bool> known)
 {
     /// <summary>
     /// A finished picture: its size, and a number that changes when the picture is replaced. <paramref name="Jpeg"/>
@@ -109,6 +109,11 @@ public sealed class Library(Layout layout, Func<string, bool> known)
                 foreach ((string seed, _) in mine) if (long.TryParse(seed, NumberStyles.None, CultureInfo.InvariantCulture, out long n)) used.Add(n);
             used.UnionWith(f.Candidates);
             used.UnionWith(f.Removed);
+            // Pictures painted for this asset that lie elsewhere now: on the shelf of spares, or in the game as another thing's picture.
+            foreach (SpareInfo spare in spares.Values)
+                if (spare.For == id && long.TryParse(spare.Seed, NumberStyles.None, CultureInfo.InvariantCulture, out long n)) used.Add(n);
+            foreach ((_, JsonNode? record) in Records())
+                if (record.Str("for") == id && J.AsWhole(record.At("seed")) is { } given) used.Add(given);
             return used;
         }
     }
@@ -124,6 +129,8 @@ public sealed class Library(Layout layout, Func<string, bool> known)
     {
         lock (gate)
         {
+            // A painted picture is never turned away: while a move is not finished yet, it is kept to choose from.
+            if (!Settle()) number = 0;
             LocalRecords()[asset.Id] ??= new JsonObject();
             LocalRecords()[asset.Id]![Name(seed)] = record.DeepClone();
             // The first picture a thing gets is always its main picture, whatever place was asked for.
@@ -158,6 +165,7 @@ public sealed class Library(Layout layout, Func<string, bool> known)
     {
         lock (gate)
         {
+            MustSettle();
             string id = asset.Id, seed = SeedName(id, number);
             KeepRecord(id, number);
             PutAway(layout.OriginalFile(id, number), id, seed);
@@ -184,9 +192,10 @@ public sealed class Library(Layout layout, Func<string, bool> known)
     {
         lock (gate)
         {
+            MustSettle();
             string id = asset.Id, candidate = layout.CandidateFile(id, seed);
             if (!File.Exists(candidate)) throw new FileNotFoundException("That picture is no longer there to choose.", candidate);
-            Pictures.Made made = Pictures.MakeFinal(File.ReadAllBytes(candidate), cls, trim);
+            Pictures.Made made = Pictures.MakeFinal(File.ReadAllBytes(candidate), cls, trim, fit: PaintedForAnother(LocalRecordOf(id, seed), id));
             string original = layout.OriginalFile(id, number);
             long? before = J.AsWhole(Records()[Layout.Key(id, number)].At("seed"));
             if (File.Exists(original) && before is { } old && old != seed && !File.Exists(layout.CandidateFile(id, old)))
@@ -218,6 +227,7 @@ public sealed class Library(Layout layout, Func<string, bool> known)
     {
         lock (gate)
         {
+            MustSettle();
             PutAway(layout.CandidateFile(asset.Id, seed), asset.Id, Name(seed));
             Scan();
         }
@@ -232,6 +242,7 @@ public sealed class Library(Layout layout, Func<string, bool> known)
     {
         lock (gate)
         {
+            MustSettle();
             string id = asset.Id;
             if (number < 2 || !Has(id, number)) throw new FileNotFoundException("That picture is no longer there.", layout.FinalFile(id, number));
             if (!Has(id, 1)) Move(id, number, 1);
@@ -266,10 +277,11 @@ public sealed class Library(Layout layout, Func<string, bool> known)
     {
         lock (gate)
         {
+            MustSettle();
             string original = layout.OriginalFile(asset.Id, number);
             if (!File.Exists(original) || !Has(asset.Id, number)) return false;
             JsonObject record = RecordOf(asset.Id, number)?.DeepClone() as JsonObject ?? new JsonObject();
-            Finish(asset, cls, Pictures.MakeFinal(File.ReadAllBytes(original), cls, whole ? null : trim), record, whole, number);
+            Finish(asset, cls, Pictures.MakeFinal(File.ReadAllBytes(original), cls, whole ? null : trim, fit: PaintedForAnother(record, asset.Id)), record, whole, number);
             Scan();
             return true;
         }
@@ -286,13 +298,14 @@ public sealed class Library(Layout layout, Func<string, bool> known)
     {
         lock (gate)
         {
+            MustSettle();
             string original = layout.OriginalFile(asset.Id, number);
             if (!File.Exists(original) || !Has(asset.Id, number)) return false;
             JsonObject record = RecordOf(asset.Id, number)?.DeepClone() as JsonObject ?? new JsonObject();
             bool whole = record.Flag("whole");
             // The cut that was found then is used again. A record that knows none (a picture laid there by hand) is looked at anew.
             Cut? same = whole ? default(Cut) : record.At("cut") != null ? Cut.FromJson(record.At("cut")) : null;
-            Finish(asset, cls, Pictures.MakeFinal(File.ReadAllBytes(original), cls, whole ? null : trim, same), record, whole, number);
+            Finish(asset, cls, Pictures.MakeFinal(File.ReadAllBytes(original), cls, whole ? null : trim, same, PaintedForAnother(record, asset.Id)), record, whole, number);
             Scan();
             return true;
         }
@@ -310,6 +323,13 @@ public sealed class Library(Layout layout, Func<string, bool> known)
         if (File.Exists(before)) File.Delete(before);
         seen.Remove(file);
         seen.Remove(before);
+        Note(record, made, whole);
+        Records()[Layout.Key(asset.Id, number)] = record;
+    }
+
+    /// <summary>Notes in a record what was cut from the original to make its picture, and how the picture was saved.</summary>
+    private static void Note(JsonObject record, Pictures.Made made, bool whole)
+    {
         record["keep"] = J.PairOf(made.W, made.H);
         record["original"] = J.PairOf(made.OriginalW, made.OriginalH);
         record["whole"] = whole;
@@ -317,8 +337,13 @@ public sealed class Library(Layout layout, Func<string, bool> known)
         record["kept"] = new JsonArray(made.Kept.X, made.Kept.Y, made.Kept.W, made.Kept.H);
         // How the picture was saved. A record without this note is of a JPEG of the first version.
         record["saved"] = Pictures.SavedPng;
-        Records()[Layout.Key(asset.Id, number)] = record;
     }
+
+    /// <summary>
+    /// A picture whose record names another thing it was painted for: it was given to this one. Its prompt is not the
+    /// prompt of this thing, by design, and it is cut to the shape of this thing's class.
+    /// </summary>
+    public static bool PaintedForAnother(JsonNode? record, string id) => record.Str("for") is { Length: > 0 } paintedFor && paintedFor != id;
 
     /// <summary>
     /// Moves a picture of the game to the removed folder. A PNG gets the ending ".final.png" there, so that it is not
@@ -407,16 +432,26 @@ public sealed class Library(Layout layout, Func<string, bool> known)
 
     private void Scan()
     {
+        Settle();
+        ReadFolders([]);
+    }
+
+    /// <summary>
+    /// Reads the folders and writes the lists for the game again where they changed. "leaving" names files that are
+    /// about to go, at the end of a move: they are passed over, so that the lists are right before the files go.
+    /// </summary>
+    private void ReadFolders(HashSet<string> leaving)
+    {
         looked = DateTime.UtcNow;
         var found = new Dictionary<string, Files>(StringComparer.Ordinal);
         Files At(string id) => found.TryGetValue(id, out Files? f) ? f : found[id] = new Files();
 
-        foreach ((string kind, string file) in Under(layout.Final, "*.png"))
+        foreach ((string kind, string file) in Under(layout.Final, "*.png").Where(f => !leaving.Contains(f.File)))
         {
             // "footpad" is the main picture of foe/footpad, "footpad.2" its second. Any other name is not the program's.
             if (Layout.ReadKey(kind + "/" + Path.GetFileNameWithoutExtension(file)) is { } key && InfoOf(file, jpeg: false) is { } info) At(key.Id).Pictures[key.Number] = info;
         }
-        foreach ((string kind, string file) in Under(layout.Final, "*.jpg"))
+        foreach ((string kind, string file) in Under(layout.Final, "*.jpg").Where(f => !leaving.Contains(f.File)))
         {
             // A picture the first version saved. It counts as any other, until it is made again.
             if (Layout.ReadKey(kind + "/" + Path.GetFileNameWithoutExtension(file)) is not { } key) continue;
@@ -429,7 +464,7 @@ public sealed class Library(Layout layout, Func<string, bool> known)
             }
             else if (InfoOf(file, jpeg: true) is { } info) At(key.Id).Pictures[key.Number] = info;
         }
-        foreach ((string kind, string file) in Under(layout.Originals, "*.png"))
+        foreach ((string kind, string file) in Under(layout.Originals, "*.png").Where(f => !leaving.Contains(f.File)))
         {
             if (kind == "removed" || Layout.ReadName(kind, Path.GetFileNameWithoutExtension(file), known) is not { } name) continue;
             if (name.Seed == null)
@@ -448,7 +483,8 @@ public sealed class Library(Layout layout, Func<string, bool> known)
             if (long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out long seed)) At(name.Id).Removed.Add(seed);
         }
 
-        string picture = string.Join('\n', found.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p =>
+        ReadShelf(leaving);
+        string picture = ShelfPicture() + string.Join('\n', found.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p =>
             $"{p.Key}|{string.Join(',', p.Value.Pictures.Select(q => q.Key + ":" + q.Value.T))}|{string.Join(',', p.Value.Originals)}|{string.Join(',', p.Value.Candidates)}|{p.Value.Removed.Count}"));
         if (picture != lastPicture)
         {

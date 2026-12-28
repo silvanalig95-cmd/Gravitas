@@ -40,6 +40,7 @@ If you start the file a second time while the program runs, it only opens the pa
 - **The list on the left** holds the groups: Characters, Enemies, Followers, Gear, Places, Fight grounds, and the cards
   by school. Each line shows how many of its pictures are finished.
 - **All pictures** shows every group with four counts: finished, missing, waiting, no prompt yet.
+- **Spare pictures** is the shelf for pictures that do not suit their card but may suit another (see "Spare pictures").
 
 ## Paint the first pictures
 
@@ -110,6 +111,43 @@ applies, and the page shows none of it.
 - **Paint one more picture of each** on a group paints one further picture for every thing of the group that has a
   picture already. Before it starts, the page says how many pictures that is and about how long it takes.
 - The filter **With one picture only** shows the things that have exactly one picture so far.
+
+## Spare pictures
+
+A picture can be good and still be wrong for its card. Set it aside, and give it to another card later. This works for
+every kind of picture: cards, figures, followers, gear, places and fight grounds.
+
+1. **Set it aside.** Open the picture and press **Set aside as spare** under it. If there are pictures to choose from,
+   the page asks whether one of them is to take its place. If none does, the tile says "missing" again. A picture to
+   choose from can be set aside in the same way.
+2. **Find it again.** **Spare pictures** in the list on the left holds them all, each with what it was painted for.
+   Show one kind only, or only those with a note, with a suggestion, or with the wish for a card.
+3. **Write a note.** Open a spare and write what is on it. The note counts when the program looks for a card that fits.
+4. **Give it away.** Press **Give it to another card**, type a part of the name, and choose. Things without a picture
+   stand first. If the card has a picture already, the page shows both and asks whether the old one becomes a spare or
+   goes to the removed folder. A thing that may have several pictures can also take it as a further one.
+
+The same button stands under every picture that is in use, so a picture can go straight from one card to another.
+
+**What it could fit.** An open spare names up to six things it could fit, each with the reason. The program cannot see
+the picture. It compares words: what the picture was painted from, and your note, against names, prompts and rules. Take
+it as a hint. The other way round, a card without a picture shows the spares that could fit it.
+
+**A card for the picture.** Turn on **Make a card for this picture** and write a line about it. Your notes and wishes
+are in the file `art\spare\spares.json`, which goes to GitHub with the next sync. Your coding assistant can read them
+there, name a card that fits or design a new one, and write that into the same file. After you have synced again, the
+page shows it under **Suggested by your assistant**.
+
+**Taking it back.** The message after each move has an **Undo** button, and the last moves are listed at the bottom of
+**Spare pictures**. A move can be undone as long as no other picture has taken the place. The list of moves is kept on
+this computer only.
+
+- A picture goes only to things whose pictures have the same shape: a card's picture not to a place, for example. The
+  page says which kinds it does not offer.
+- When the painted original is on this computer, the picture is cut from it anew for its new place. When it is not, the
+  picture goes as it is.
+- A picture that was given to a card is not counted under **Prompt changed since painted**, although the card's prompt
+  is another one.
 
 ## Change a prompt
 
@@ -194,7 +232,8 @@ a finished picture where there is one and its placeholder everywhere else.
 
 ## Send the pictures to GitHub
 
-1. Open **GitHub Desktop**. It lists the new and the changed files in `art\final`.
+1. Open **GitHub Desktop**. It lists the new and the changed files in `art\final` and, when you have set pictures aside
+   or given them away, in `art\spare`. Leave them all ticked: a picture that moved is in both.
 2. Write a short summary, press the blue **Commit to ...** button (it names the branch you are on; stay on the
    branch you started the program from), then **Push origin**.
 
@@ -208,7 +247,9 @@ game**.
 | `art\final` | The finished pictures the game uses, for example `art\final\card\strike.png`. A further picture of a thing has a number: `art\final\enemy\footpad.2.png` | yes |
 | `art\final\manifest.js` | The list of finished pictures, which the game reads | yes |
 | `art\final\records.json` | For each finished picture: seed, prompt, kind of picture, style strength, model, LoRA and the day it was painted | yes |
-| `art\originals` | The painted originals at full size, and the pictures to choose from | no |
+| `art\spare` | The spare pictures, for example `art\spare\card\card\strike__4142638860.png`: painted for Strike, with its seed | yes |
+| `art\spare\spares.json` | The list of the spare pictures: what each was painted with, your notes and wishes, and your assistant's suggestions | yes |
+| `art\originals` | The painted originals at full size, the pictures to choose from, and the list of the last moves | no |
 | `art\originals\removed` | Every picture that was deleted or replaced: its original, and the picture the game had (`...final.png`) | no |
 | `art\studio\data\prompts-edited.json` | The prompts you changed on the page | yes |
 | `art\studio\data\settings.json` | The style strength you chose | yes |
@@ -242,6 +283,10 @@ goes on by itself.
 
 **The start file says that the program was not found.** Sync the repository with GitHub Desktop, then start the file
 again.
+
+**"The list of spare pictures ... does not read as JSON."** The file `art\spare\spares.json` was changed by hand or by
+a sync in a way the program cannot read. Nothing is lost: the pictures are there, and the program writes nothing over the
+file. Ask your assistant to repair it. Until then no spare picture can be moved.
 
 **A tile says "no prompt yet".** No prompt has been written for that picture. Write one on the page, or wait for it to
 arrive with the next sync.

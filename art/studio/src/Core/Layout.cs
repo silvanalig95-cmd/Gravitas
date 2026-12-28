@@ -18,6 +18,11 @@ namespace Gravitas.ArtStudio;
 /// art/originals/removed/&lt;id&gt;__&lt;seed&gt;.*    what was deleted: moved here, never erased. "__seed.png" is a painted
 ///                                          original, "__seed.final.png" (or ".jpg") the picture the game had
 /// art/originals/records.json               what every original was painted with
+/// art/spare/&lt;class&gt;/&lt;id&gt;__&lt;seed&gt;.png     a spare picture: set aside, free for another thing (committed)
+/// art/spare/spares.json                    what each spare was painted with, its notes and suggestions (committed)
+/// art/originals/spare/&lt;class&gt;/...          the painted original of a spare, under the same name (stays on this computer)
+/// art/originals/moves.json                 the moves made on the page, so that each can be undone
+/// art/originals/moving/                    a move that is under way: it is there only while a picture changes its place
 /// art/studio/data/                         the list of pictures, the style, the prompts
 /// </code>
 /// The number of a further picture is a name, not a place in a row: when number 2 is removed, 1 and 3 stay as they
@@ -39,6 +44,12 @@ public sealed partial class Layout(string repo)
     public string AssetsFile => Path.Combine(Data, "assets.json");
     public string StyleFile => Path.Combine(Data, "style.json");
     public string PromptsFolder => Path.Combine(Data, "prompts");
+    public string Spare => Path.Combine(Repo, "art", "spare");
+    public string SpareList => Path.Combine(Spare, "spares.json");
+    public string SpareOriginals => Path.Combine(Originals, "spare");
+    public string Moves => Path.Combine(Originals, "moves.json");
+    public string Moving => Path.Combine(Originals, "moving");
+    public string MoveNow => Path.Combine(Moving, "move.json");
     public string EditedPrompts => Path.Combine(Data, "prompts-edited.json");
 
     /// <summary>What the designer chose on the page for all pictures (the style strength). Written by the program, and committed.</summary>
@@ -83,6 +94,44 @@ public sealed partial class Layout(string repo)
 
     [GeneratedRegex(@"^([a-z]+/[A-Za-z0-9_-]+)\.([1-9][0-9]?)\z")]
     private static partial Regex KeyShape();
+
+    /// <summary>
+    /// The name of a spare picture, by which spares.json knows it: "&lt;class&gt;/&lt;the id it was painted for&gt;__&lt;seed&gt;", as
+    /// in "card/card/strike__4142638858". It is the path of its file under art/spare without the ending. The class
+    /// stands first because a shelf is looked through by class, and the full id follows because two kinds of thing
+    /// can share a class and a name (hero/x and enemy/x are both figures).
+    /// </summary>
+    public static string SpareKey(string cls, string paintedFor, string seed)
+    {
+        string key = cls + "/" + paintedFor + "__" + seed;
+        return ReadSpareKey(key) != null ? key : throw new ArgumentException("Not the name of a spare picture: " + key);
+    }
+
+    /// <summary>Takes the name of a spare apart. Null when it is none. The seed is a word when it is not known.</summary>
+    public static (string Class, string For, string Seed)? ReadSpareKey(string key)
+    {
+        Match m = SpareShape().Match(key);
+        return m.Success ? (m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value) : null;
+    }
+
+    // The id is taken as long as it can be, so an id that itself holds "__" stays whole: a seed holds no "_".
+    [GeneratedRegex(@"^([a-z]+)/([a-z]+/[A-Za-z0-9_-]+)__([a-z0-9-]+)\z")]
+    private static partial Regex SpareShape();
+
+    /// <summary>The file of a spare: a PNG, or the JPEG of the first version where no original was there to make a PNG from.</summary>
+    public string SpareFile(string key, bool jpeg = false) => UnderSpare(Spare, key, jpeg ? ".jpg" : ".png");
+
+    /// <summary>The painted original of a spare. It stays on the computer that painted it.</summary>
+    public string SpareOriginalFile(string key) => UnderSpare(SpareOriginals, key, ".png");
+
+    private static string UnderSpare(string folder, string key, string extension)
+    {
+        if (ReadSpareKey(key) is null) throw new ArgumentException("Not the name of a spare picture: " + key);
+        return Path.Combine([folder, .. (key + extension).Split('/')]);
+    }
+
+    /// <summary>A file of the repository as the program's own notes name it: from the repository's root, with forward slashes.</summary>
+    public string Inside(string file) => Path.GetRelativePath(Repo, file).Replace('\\', '/');
 
     /// <summary>The place of a removed picture: its asset and its seed are in the name. The seed is a word when it is not known.</summary>
     public string RemovedFile(string id, string seed, string extension) => Under(Removed, id, "__" + seed, extension);

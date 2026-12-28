@@ -28,7 +28,8 @@ const mb = b => (b >= 1e7 ? Math.round(b / 1e6) + ' MB' : b >= 1e5 ? (b / 1e6).t
 let A = null;            // the list of pictures and groups (/api/assets)
 let S = null;            // where everything stands (/api/state)
 let stateText = '';
-let view = { group: '', filter: 'all', open: '', list: [] };
+// "spare", "kind" and "flag" belong to the shelf of spare pictures (spares.js).
+let view = { group: '', filter: 'all', open: '', list: [], spare: '', spares: [], kind: '', flag: 'all' };
 let detail = null;       // the open picture in full (/api/asset)
 let detailRow = '';      // its row of the state when the detail was read
 let pick = 0;            // which of its pictures is shown large: the number in its file name, 0 for the main one
@@ -50,18 +51,20 @@ async function post(name, body) {
 
 async function press(name, body, quiet) {
   const said = await post(name, body);
-  if (said.message && !(quiet && said.ok)) toast(said.message, !said.ok);
+  if (said.message && !(quiet && said.ok)) toast(said.message, !said.ok, said.move);
   await tick(true);
   return said;
 }
 
-function toast(text, bad) {
+// "move": the number of a move of a picture. The answer then has a button beside it that takes the move back.
+function toast(text, bad, move) {
   const t = $('#toast');
   t.textContent = text;
+  if (move) t.insertAdjacentHTML('beforeend', ` <button class="btn small" type="button" data-act="undoMove" data-n="${move}">Undo</button>`);
   t.className = 'toast' + (bad ? ' bad' : '');
   t.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.hidden = true; }, bad ? 12000 : 6000);
+  toastTimer = setTimeout(() => { t.hidden = true; }, bad || move ? 12000 : 6000);
 }
 
 let ticking = false;
@@ -77,6 +80,7 @@ async function tick(now) {
       S = next;
       stateText = text;
       draw();
+      await sparesMoved();
     }
     if (view.open && S && rowText(view.open) !== detailRow) await readDetail();
   } catch {
@@ -105,7 +109,7 @@ async function readDetail() {
 
 const rowOf = id => (S && S.assets[id]) || { s: 'missing' };
 // What the open picture is read anew for: its own row, or a change to the prompts and the list.
-const rowText = id => JSON.stringify([S.assets[id] || null, S.data]);
+const rowText = id => JSON.stringify([S.assets[id] || null, S.data, S.spare.v]);
 
 function tally(ids) {
   // Things are counted, not pictures: a thing with three pictures is one finished thing. "room": things that can
@@ -251,13 +255,14 @@ function drawPaint() {
     <div class="strength" id="strength"><span class="sl">Style strength: <b>${strength(st.now)}</b></span>
       <span class="seg">${st.choices.map(v => `<button type="button" data-act="strength" data-v="${v}" class="${Math.abs(v - st.now) < 0.0001 ? 'on' : ''}" title="Paint the next pictures at style strength ${strength(v)}">${strength(v)}</button>`).join('')}</span>
       <span class="quiet small">How strongly the style is laid over a picture. Lower can give cleaner hands and weapons, and less of the look. It holds for the pictures painted from now on.</span></div>
-    <div class="total">${bar(all)}<span>${all.finished} of ${all.all} pictures are finished</span>${S.disk.bytes ? `<span class="quiet small" id="disk">Their files take ${mb(S.disk.bytes)} in art/final.</span>` : ''}</div>`;
+    <div class="total">${bar(all)}<span>${all.finished} of ${all.all} pictures are finished</span>${S.disk.bytes ? `<span class="quiet small" id="disk">Their files take ${mb(S.disk.bytes)} in art/final.</span>` : ''}
+      ${S.spare.count ? `<span class="quiet small" id="spareline">${count(S.spare.count, 'spare picture takes', 'spare pictures take')} ${mb(S.spare.bytes)} in art/spare.</span>` : ''}</div>`;
   put($('#paint'), html);
 }
 
 function drawBands() {
   let html = '';
-  for (const p of S.problems) html += `<div class="band bad">${esc(p)}</div>`;
+  for (const p of [...S.problems, S.spare.problem, S.spare.unfinished]) if (p) html += `<div class="band bad">${esc(p)}</div>`;
   // Finished pictures the first version saved as JPEGs, or at another size than their class keeps now.
   const all = tally(Object.keys(A.assets)), k = S.disk;
   const elsewhere = all.remakeNo ? ` ${count(all.remakeNo, 'more picture would need it, and its painted original is', 'more pictures would need it, and their painted originals are')} not on this computer: ${all.remakeNo === 1 ? 'it stays as it is' : 'they stay as they are'}.` : '';
@@ -291,7 +296,7 @@ function drawBands() {
 
 function drawGroups() {
   const all = tally(Object.keys(A.assets));
-  let html = `<button class="grp all ${view.group ? '' : 'on'}" type="button" data-act="overview"><span class="gl">All pictures</span><span class="gc">${all.finished} of ${all.all}</span>${bar(all)}</button>`;
+  let html = `<button class="grp all ${view.group ? '' : 'on'}" type="button" data-act="overview"><span class="gl">All pictures</span><span class="gc">${all.finished} of ${all.all}</span>${bar(all)}</button>${shelfButton()}`;
   let cards = false;
   for (const g of A.groups) {
     if (!cards && g.id.startsWith('cards-')) { cards = true; html += '<div class="gsep">Cards, by school</div>'; }
@@ -330,6 +335,7 @@ function filtersOf(group, t) {
 
 function drawWork() {
   const work = $('#work');
+  if (view.group === SHELF) { drawShelf(work); return; }
   const group = A.groups.find(g => g.id === view.group);
   if (!group) { drawOverview(work); return; }
   if (work.dataset.kind !== 'group') { work.innerHTML = '<div id="ghead"></div><div class="grid" id="grid"></div><div id="gnone"></div>'; work.dataset.kind = 'group'; work.__html = null; }
@@ -372,6 +378,7 @@ function tileHtml(id, r, kw, kh) {
     if (r.slow) lines.push(['err', 'the new one takes far longer than usual']);
     else if (r.e) lines.push(['err', 'the new one could not be painted']);
     else if (r.b) lines.push(['note', 'another is on its way']);
+    if (r.g) lines.push(['note', `painted for ${r.g}`]);
     if (r.pc) lines.push(['look', r.k && r.pc < r.k ? `the prompt has changed since ${r.pc} of these were painted` : r.k ? 'the prompt has changed since these were painted' : 'the prompt has changed since this was painted']);
     if (r.sh) lines.push(['look', 'painted in the old shape']);
     // The strength a picture was painted at, where it is another than the one set now: first, where the group is looked at for it.
@@ -412,6 +419,7 @@ function drawOverview(work) {
 
 function openAsset(id, list) {
   if (!A || !A.assets[id]) return;
+  if (view.spare) { keepNote(); view.spare = ''; }
   const group = A.groups.find(g => g.id === A.assets[id].group);
   if (list) view.list = list;
   else if (!view.list.includes(id)) view.list = group ? (view.group === group.id ? listed(group) : group.ids) : [id];
@@ -432,6 +440,7 @@ function openAsset(id, list) {
 }
 
 function closeViewer() {
+  if (view.spare) { closeSpare(); return; }
   view.open = '';
   detail = null;
   $('#viewer').hidden = true;
@@ -441,6 +450,7 @@ function closeViewer() {
 }
 
 function step(by) {
+  if (view.spare) { stepSpare(by); return; }
   const at = view.list.indexOf(view.open);
   const next = view.list[at + by];
   if (next) openAsset(next, view.list);
@@ -460,7 +470,7 @@ function drawViewer(first) {
   const v = $('#viewer'), d = detail;
   if (!d) return;
   if (first || !v.firstChild) {
-    v.innerHTML = `<div class="vtop" id="vtop"></div><div class="vbody"><div><div id="vstrip"></div><div id="vbig"></div><div class="acts" id="vacts"></div><div class="meta" id="vmeta"></div><div id="vswitch"></div></div>
+    v.innerHTML = `<div class="vtop" id="vtop"></div><div class="vbody"><div><div id="vstrip"></div><div id="vbig"></div><div class="acts" id="vacts"></div><div class="row moverow" id="vmove"></div><div class="sparesfor" id="vspares"></div><div class="meta" id="vmeta"></div><div id="vswitch"></div></div>
       <div class="side"><section><h3>As the game shows it</h3><div class="shows"><div id="vshows"></div><div class="about" id="vfacts"></div></div><div class="how" id="vhow"></div></section>
         <section id="vprompt"></section>
         <section><h3>The whole prompt, as it is sent to ComfyUI</h3><div class="full" id="vfull"></div><div class="problem" id="vproblem"></div></section></div></div>`;
@@ -529,7 +539,8 @@ function drawViewer(first) {
       big += `<div class="cell"><div class="cp"><div class="frame" style="--w:${pw};--h:${ph}" data-act="zoom" data-src="${csrc}" title="Click to see it as large as it was painted"><img alt="" src="${csrc}"></div></div>
         <div class="cb"><button class="btn main small" type="button" data-act="use" data-seed="${c.seed}">Use this one</button>
         ${many ? `<button class="btn small" type="button" data-act="add" data-seed="${c.seed}">Add to the game as another picture</button>` : ''}
-        <button class="btn small" type="button" data-act="removeCand" data-seed="${c.seed}">Remove</button>${made(c)}<span class="seed">seed ${c.seed}</span></div></div>`;
+        <button class="btn small" type="button" data-act="removeCand" data-seed="${c.seed}">Remove</button>${made(c)}<span class="seed">seed ${c.seed}</span>
+        <span class="cellmove"><button class="linkbtn small" type="button" data-act="asideCand" data-seed="${c.seed}">Set aside as spare</button><button class="linkbtn small" type="button" data-act="giveCand" data-seed="${c.seed}">Give it to ${another(d.class)}</button>${c.paintedFor ? `<span class="quiet small">painted for ${esc(c.paintedFor)}</span>` : ''}</span></div></div>`;
     }
     for (const j of cjobs) big += `<div class="cell"><div class="cp"><div class="frame wait ${j.state === 'painting' ? 'painting' : ''}" style="--w:${pw};--h:${ph}">${j.state === 'painting' ? 'being painted' : 'waiting'}</div></div>
       <div class="cb"><span class="seed">seed ${j.seed}</span></div></div>`;
@@ -557,12 +568,14 @@ function drawViewer(first) {
       <button class="btn" type="button" data-act="more" ${cannot}>Paint two more to choose from</button>`;
   }
   put($('#vacts'), acts);
+  put($('#vmove'), moveRow(d, f));
+  put($('#vspares'), f || pictures.length ? '' : sparesFor(d));
 
   // what is known about it
   let meta = '';
   if (d.error) meta += `<span class="err">${esc(d.error)}</span>`;
   if (f) {
-    let told = 'Painted';
+    let told = f.paintedFor ? 'Painted for ' + f.paintedFor : 'Painted';
     if (f.painted) told += ' on ' + when(f.painted);
     if (f.seed != null) told += ' with seed ' + f.seed;
     if (f.original) told += `, at ${f.original[0]} by ${f.original[1]}`;
@@ -702,7 +715,10 @@ function saveHash() {
   const p = new URLSearchParams();
   if (view.group) p.set('g', view.group);
   if (view.filter !== 'all') p.set('f', view.filter);
+  if (view.group === SHELF && view.kind) p.set('k', view.kind);
+  if (view.group === SHELF && view.flag !== 'all') p.set('w', view.flag);
   if (view.open) p.set('a', view.open);
+  if (view.spare) p.set('s', view.spare);
   const hash = p.toString().replace(/%2F/g, '/');
   if (location.hash.slice(1) !== hash) history.replaceState(null, '', hash ? '#' + hash : location.pathname);
 }
@@ -711,13 +727,15 @@ function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   view.group = p.get('g') || '';
   view.filter = FILTERS.some(([id]) => id === p.get('f')) ? p.get('f') : 'all';
-  return p.get('a') || '';
+  view.kind = /^[a-z]+$/.test(p.get('k')) ? p.get('k') : '';
+  view.flag = FLAGS.some(([id]) => id === p.get('w')) ? p.get('w') : 'all';
+  return { asset: p.get('a') || '', spare: p.get('s') || '' };
 }
 
 // ------------------------------------------------------------------ the buttons
 
 const ACTS = {
-  overview() { view.group = ''; view.filter = 'all'; if (view.open) closeViewer(); saveHash(); draw(); scrollTo(0, 0); },
+  overview() { view.group = ''; view.filter = 'all'; if (view.open || view.spare) closeViewer(); saveHash(); draw(); scrollTo(0, 0); },
   group(el) { view.group = el.dataset.id; view.filter = 'all'; view.list = []; saveHash(); draw(); scrollTo(0, 0); },
   filter(el) { view.filter = el.dataset.id; saveHash(); draw(); },
   open(el) { const g = A.groups.find(x => x.id === view.group); openAsset(el.dataset.id, g && g.ids.includes(el.dataset.id) ? listed(g) : null); },
@@ -790,12 +808,14 @@ const ACTS = {
     document.body.appendChild(z);
   },
 };
+Object.assign(ACTS, SPARE_ACTS);
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (el && !el.disabled && ACTS[el.dataset.act] && el.type !== 'checkbox') { ACTS[el.dataset.act](el); return; }
   if (e.target.id === 'how') $('#how').hidden = true;
   if (e.target.id === 'ask') ACTS.askNo();
+  if (e.target.id === 'give') closeGive();
 });
 document.addEventListener('change', e => {
   if (e.target.matches('input[type=checkbox][data-act]')) ACTS[e.target.dataset.act](e.target);
@@ -813,23 +833,25 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (zoom) zoom.remove();
     else if (!$('#ask').hidden) ACTS.askNo();
+    else if (!$('#give').hidden) closeGive();
     else if (!$('#how').hidden) $('#how').hidden = true;
-    else if (view.open) closeViewer();
+    else if (view.open || view.spare) closeViewer();
     return;
   }
   if (e.key === 'Enter' && e.target.id === 'addrIn') { ACTS.addrSave(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.gcard')) { e.preventDefault(); ACTS.group(e.target); return; }
-  if (!view.open || zoom || !$('#ask').hidden || e.target.matches('textarea, input, select') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (!(view.open || view.spare) || zoom || !$('#ask').hidden || !$('#give').hidden || e.target.matches('textarea, input, select') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
   if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
 });
-addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+addEventListener('beforeunload', e => { if (dirty || noteDirty) e.preventDefault(); });
 
 // ------------------------------------------------------------------ the start
 
 (async function start() {
   const open = readHash();
   await tick(true);
-  if (open && A && A.assets[open]) openAsset(open);
+  if (open.asset && A && A.assets[open.asset]) openAsset(open.asset);
+  else if (view.group === SHELF) { await readShelf(); if (open.spare && shelf && shelf.spares.some(s => s.key === open.spare)) openSpare(open.spare, true); }
   setInterval(tick, 1000);
 })();

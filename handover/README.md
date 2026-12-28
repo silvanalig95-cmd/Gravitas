@@ -21,7 +21,7 @@ Written on 2026-12-28. All work except the fight screen was paused on that day s
 | Symbols for schools and mechanics; effect lines | **Running** again: into the kit first, then the texts | `handover/symbols-and-effect-lines.md` |
 | World bible; lore referenced in cards | First draft written: `design/world/LORE.md` and `NAMES.md`. Waits for the designer's choices (section 10 of `LORE.md`), then names and flavour go into the data and the picture prompts | `handover/world-bible.md` (background; the two files replace its working decisions) |
 | Enemy rounds (a hand and a rule per enemy) | **Done and committed** (a732dac); follow-ups open | section below |
-| Art Studio 0.2.0 | **Done and committed** (59151dc); 0.3 not started | section below |
+| Art Studio 0.3.0 | **Done and committed**; not yet run on Windows | section below |
 | Card picture prompts for the schools beyond the common cards | Not started, waits for a trial | section below |
 | Map follow-ups | Open | section below |
 | Gathered small notes | Open | section below |
@@ -53,15 +53,15 @@ Open:
 - `design/cards/foes.md` is not regenerated (`make-foes.js`).
 - `check-wording.js` reports one fault: the glossary text of Spoil holds a semicolon (`play/game/data/glossary.js`).
 
-## Art Studio (0.2.0 done; 0.3 not started)
+## Art Studio (0.3.0 done)
 
 `art/studio/`: a Windows program (`app/GravitasArtStudio.exe`) with a page at `http://127.0.0.1:8830` that sends prompts to the designer's ComfyUI, keeps, replaces and names pictures, and writes `art/final/`. Version 0.2.0 adds several pictures per thing (one per card), PNG pictures made again from their originals, the kind of picture of a card, a style strength setting, a filter for prompts changed since painting, and tolerant handling of a slow ComfyUI. Its tests pass on Linux against a stand-in ComfyUI; the Windows program itself and a real ComfyUI could not be run here. `art/studio/GUIDE.md` is the designer's manual.
 
-First things for the designer to check on Windows: the footer says 0.2.0; "Cards: Common" offers "Paint these again (34)"; the ComfyUI box never turns red while a picture paints; the band for making older pictures again appears.
+First things for the designer to check on Windows: the footer says 0.3.0; "Cards: Common" offers "Paint these again (34)"; the ComfyUI box never turns red while a picture paints; the band for making older pictures again appears.
 
 The trial before more prompts are written: six cards (Strike, Guard, Hold Fast, Shove, Catch Your Breath, Second Wind) painted at style strength 1 and 0.8, to judge the new card prompts (twelve kinds of view, four to three; see `art/studio/data/WRITING.md`, section "Card pictures").
 
-**0.3, spare pictures** (not started). The designer's words: "In the studio, I would also like to be able to select an image for a different card or open it up for different cards to be used. Let's say an image is generated for a card, but it doesn't make sense for that card specifically. It would look good on another one. I would like to flag it as such in the tool. Then other cards, maybe you can even give me suggestions where it would fit or could fit. Or even could go the other way around and have like a card generated for this specific art." Wanted: set a picture aside as spare; give a spare to another card; suggestions where a spare could fit; a list of spares for which a new card could be designed. Suggested build from the 0.2 work: `art/spare/<class>/<for-id>__<seed>.png` with a small list keyed by that name holding the picture's record; adopting copies the record under the new asset's key with `for` unchanged. Spares must sync through git, unlike originals.
+**0.3, spare pictures** (done). A picture can be set aside as a spare, given to another card, or flagged "Make a card for this picture". Spares and their notes sync through git: `art/spare/<class>/<for-id>__<seed>` and the list `art/spare/spares.json` (every field is described in `art/studio/README.md`). After a sync, read that list: answer each `makeCard` wish by writing into `suggestions` (an existing card with a reason, or a new card with its rules), and touch no other field.
 
 ## Card picture prompts beyond the common cards (not started)
 

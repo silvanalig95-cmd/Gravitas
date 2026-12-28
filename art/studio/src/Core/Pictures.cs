@@ -64,7 +64,11 @@ public static class Pictures
     /// When a picture is made again from its original: the frame cut that was found the first time. It is used as it
     /// is, and no frame is looked for again.
     /// </param>
-    public static Made MakeFinal(byte[] png, PictureClass cls, TrimSettings? trim, Cut? sameCut = null)
+    /// <param name="fit">
+    /// The picture was painted for another thing: it is cut to the shape the class has now, whatever shape it was
+    /// painted in. Without it, a picture painted in another shape keeps its own (<see cref="KeepSize"/>).
+    /// </param>
+    public static Made MakeFinal(byte[] png, PictureClass cls, TrimSettings? trim, Cut? sameCut = null, bool fit = false)
     {
         using Image<Rgb24> image = Image.Load<Rgb24>(new DecoderOptions { Configuration = Formats }, png);
         int width = image.Width, height = image.Height;
@@ -76,7 +80,7 @@ public static class Pictures
             image.CopyPixelDataTo(rgb);
             cut = Frames.Find(Frames.Luminance(rgb, width, height), width, height, trim);
         }
-        (int keepW, int keepH) = KeepSize(cls, width, height);
+        (int keepW, int keepH) = fit ? (cls.KeepW, cls.KeepH) : KeepSize(cls, width, height);
         Box kept = Frames.Kept(width, height, cut, cls.Inset, keepW, keepH);
         // A part that has the kept size already is taken as it is, pixel for pixel. Any other is brought to that size.
         image.Mutate(x =>

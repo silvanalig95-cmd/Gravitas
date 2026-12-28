@@ -4,7 +4,8 @@ using System.Text.Json.Nodes;
 namespace Gravitas.ArtStudio;
 
 /// <summary>What the program answers to a button: whether it was done, and a sentence for the designer.</summary>
-public sealed record Said(bool Ok, string Message);
+/// <param name="Move">The number of the move of a picture that was made, by which the page can undo it. 0 when none was.</param>
+public sealed record Said(bool Ok, string Message, int Move = 0);
 
 /// <summary>How a run of the program is tuned. The tests shorten the times; the designer never sees these.</summary>
 /// <param name="Comfy">The one address of ComfyUI, instead of the usual ones.</param>
@@ -119,6 +120,7 @@ public sealed partial class Studio : IAsyncDisposable
     /// sh     one of its pictures was painted in the old shape of its class
     /// m      how many of its pictures can be made again from their originals: without loss, at the size the class keeps now
     /// mo     how many would need that and cannot get it here, because their originals are not on this computer
+    /// g      its main picture was painted for another thing and given to this one: the name of that thing
     /// o      a picture of it was painted at another style strength than the one that holds now
     /// cut, look, whole, e, slow   notes for its tile
     /// </code>
@@ -145,6 +147,7 @@ public sealed partial class Studio : IAsyncDisposable
                     row["s"] = "finished";
                     row["t"] = final.T;
                     if (f.Pictures.Count > 1) row["k"] = f.Pictures.Count;
+                    if (PaintedForName(library.RecordOf(a.Id, f.Main), a.Id) is { } paintedFor) row["g"] = paintedFor;
                     if (f.Pictures.Values.Any(p => !lookedAt.Contains((a.Id, p.T)))) row["n"] = 1;
                     if (jobs.Count > 0) row["b"] = jobs.Count;
                     if (painting) row["p"] = 1;
@@ -213,6 +216,7 @@ public sealed partial class Studio : IAsyncDisposable
                     ["pictures"] = diskPictures, ["bytes"] = diskNow, ["remakeNow"] = remakeNow, ["remakeThen"] = remakeThen, ["remakeRepaint"] = remakeRepaint,
                     ["making"] = makingLeft, ["said"] = madeSaid,
                 },
+                ["spare"] = SpareStateJson(),
                 ["assets"] = assets,
             });
         }
@@ -283,7 +287,8 @@ public sealed partial class Studio : IAsyncDisposable
                     ["painted"] = made.Str("painted"),
                     ["strength"] = made.At("loraStrength")?.DeepClone(),
                     ["otherStrength"] = OtherStrength(made),
-                    ["promptChanged"] = full != null && made.Str("prompt") is { } then && then != full,
+                    ["promptChanged"] = full != null && !Library.PaintedForAnother(made, id) && made.Str("prompt") is { } then && then != full,
+                    ["paintedFor"] = PaintedForName(made, id),
                 });
             }
             o["candidates"] = candidates;
@@ -292,6 +297,8 @@ public sealed partial class Studio : IAsyncDisposable
             foreach (Job j in line.Where(j => j.AssetId == id))
                 jobs.Put(new JsonObject { ["seed"] = j.Seed, ["candidate"] = j.Candidate, ["slot"] = j.Slot, ["state"] = live && j.Painting ? "painting" : "waiting" });
             o["jobs"] = jobs;
+            // A thing without a picture is shown the spare pictures that could suit it.
+            if (files.Final == null) AddSparesFor(asset, o);
             return J.Text(o);
         }
     }
@@ -319,6 +326,8 @@ public sealed partial class Studio : IAsyncDisposable
             ["cut"] = Frames.Words(cut, w, h),
             ["look"] = Frames.Much(cut, w, h),
             ["whole"] = record.Flag("whole"),
+            // It was painted for another thing and given to this one: the name of that thing.
+            ["paintedFor"] = PaintedForName(record, id),
             ["promptChanged"] = stands.PromptChanged,
             // Painted in a shape its class no longer has: it keeps its shape, and the game cuts it to fit.
             ["oldShape"] = stands.OldShape,
@@ -357,7 +366,8 @@ public sealed partial class Studio : IAsyncDisposable
     /// <see cref="Standing"/> for one picture. "full" is the prompt as it would be sent now (the three texts and the
     /// kind of picture, set into the frame sentence), or null when it cannot be sent. A picture without a record is not
     /// said to have a changed prompt; its shape and size are then judged by the picture itself. Nor is a picture whose
-    /// record says it was painted for another asset ("for"): its prompt is by design not the prompt of this one.
+    /// record says it was painted for another asset ("for"): its prompt is by design not the prompt of this one, and it
+    /// was cut to the shape of this class when it was given to it, so it never counts as painted in an old shape.
     /// The size of the file to come is estimated from the file of the original: measured on real paintings, a PNG of
     /// the kept picture takes as many bytes for each pixel as the PNG of its original does (between 0.93 and 1.08 times).
     /// </summary>
@@ -365,7 +375,7 @@ public sealed partial class Studio : IAsyncDisposable
     {
         if (!files.Pictures.TryGetValue(number, out Library.FinalInfo? info)) return default;
         JsonObject? record = library.RecordOf(asset.Id, number);
-        bool own = record.Str("for") is not { Length: > 0 } paintedFor || paintedFor == asset.Id;
+        bool own = !Library.PaintedForAnother(record, asset.Id);
         bool promptChanged = own && full != null && record.Str("prompt") is { } then && then != full;
         bool hasOriginal = files.Originals.Contains(number);
         bool oldShape, rightSize;
@@ -373,15 +383,17 @@ public sealed partial class Studio : IAsyncDisposable
         if (J.Pair(record.At("original")) is { A: > 0, B: > 0 } original)
         {
             painted = (original.A, original.B);
-            oldShape = !Pictures.SameShape(painted.W, painted.H, cls.PaintW, cls.PaintH);
-            kept = Pictures.KeepSize(cls, painted.W, painted.H);
-            rightSize = (info.W, info.H) == kept;
+            oldShape = own && !Pictures.SameShape(painted.W, painted.H, cls.PaintW, cls.PaintH);
+            kept = own ? Pictures.KeepSize(cls, painted.W, painted.H) : (cls.KeepW, cls.KeepH);
+            // A given picture whose original is elsewhere was moved as it was: at its own size, and that is right for it.
+            rightSize = (info.W, info.H) == kept || !own && !hasOriginal;
         }
         else
         {
-            oldShape = !Pictures.SameShape(info.W, info.H, cls.KeepW, cls.KeepH);
-            painted = oldShape ? (info.W, info.H) : (cls.PaintW, cls.PaintH);
-            kept = Pictures.KeepSize(cls, painted.W, painted.H);
+            bool other = !Pictures.SameShape(info.W, info.H, cls.KeepW, cls.KeepH);
+            oldShape = own && other;
+            painted = other ? (info.W, info.H) : (cls.PaintW, cls.PaintH);
+            kept = own ? Pictures.KeepSize(cls, painted.W, painted.H) : (cls.KeepW, cls.KeepH);
             // Whether the size is right can only be said with the original at hand; without it the picture stays as it is.
             rightSize = !hasOriginal || (info.W, info.H) == kept;
         }
@@ -1017,6 +1029,12 @@ public sealed partial class Studio : IAsyncDisposable
             change();
             changes++;
             return new Said(true, done);
+        }
+        catch (UnfinishedMoveException e)
+        {
+            own.Log("A move is not finished yet: " + e.InnerException?.Message);
+            changes++;
+            return new Said(false, e.Message);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or SixLabors.ImageSharp.ImageFormatException)
         {

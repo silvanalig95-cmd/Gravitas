@@ -102,6 +102,29 @@ public class HostingTests
         Assert.Equal(HttpStatusCode.BadRequest, (await Post("delete", "id=card/strike", "application/x-www-form-urlencoded")).Status);   // a form cannot press a button
         Assert.True(File.Exists(repo.Layout.FinalFile("card/strike")));
 
+        // The shelf of spare pictures: the buttons, what the page reads, and the pictures.
+        Assert.Equal((HttpStatusCode.OK, "text/javascript"), ((await Get("/spares.js")).Status, (await Get("/spares.js")).Type));
+        Assert.Empty(JsonNode.Parse((await Get("/api/spares")).Text)!["spares"]!.AsArray());
+        var aside = await Post("set-aside", """{"id":"card/strike"}""");
+        Assert.Equal((HttpStatusCode.OK, true, 1), (aside.Status, (bool)aside.Json!["ok"]!, (int)aside.Json!["move"]!));
+        string key = (string)JsonNode.Parse((await Get("/api/spares")).Text)!["spares"]![0]!["key"]!;
+        Assert.StartsWith("card/card/strike__", key);
+        Assert.Equal(key, (string)JsonNode.Parse((await Get("/api/spare?key=" + key)).Text)!["key"]!);
+        Assert.Equal("card", (string)JsonNode.Parse((await Get("/api/give?key=" + key)).Text)!["classes"]![0]!);
+        Assert.Equal((HttpStatusCode.OK, "image/png"), ((await Get("/picture?kind=spare&key=" + key)).Status, (await Get("/picture?kind=spare&key=" + key)).Type));
+        Assert.Equal(HttpStatusCode.OK, (await Get("/picture?kind=spare-original&key=" + key)).Status);
+        foreach (string bad in new[] { "/api/spare?key=card/card/strike__1", "/api/spare?key=../../x", "/api/spare", "/api/give?key=x", "/api/give?id=card/guard&n=1", "/picture?kind=spare&key=../spares", "/picture?kind=spare&key=card/card/../../../final/card/strike__1", "/picture?kind=final&key=" + key })
+            Assert.Equal(HttpStatusCode.NotFound, (await Get(bad)).Status);
+        Assert.Equal(HttpStatusCode.OK, (await Post("spare-note", $$"""{"key":"{{key}}","note":"rain"}""")).Status);
+        Assert.Equal("rain", (string)JsonNode.Parse((await Get("/api/spare?key=" + key)).Text)!["note"]!);
+        Assert.Equal(HttpStatusCode.BadRequest, (await Post("give", $$"""{"key":"{{key}}","to":"card/nobody"}""")).Status);
+        Assert.Equal(HttpStatusCode.BadRequest, (await Post("spare-remove", """{"key":"../../x"}""")).Status);
+        Assert.Equal(HttpStatusCode.BadRequest, (await Post("undo", """{"move":-5}""")).Status);
+        Assert.Equal(HttpStatusCode.OK, (await Post("give", $$"""{"key":"{{key}}","to":"card/guard"}""")).Status);
+        Assert.True(File.Exists(repo.Layout.FinalFile("card/guard")));
+        Assert.Equal(HttpStatusCode.OK, (await Post("undo", """{"move":2}""")).Status);
+        Assert.Equal(HttpStatusCode.OK, (await Post("undo", """{"move":1}""")).Status);
+
         // The repository, read only: the game beside its pictures, and the manifest the game loads.
         Assert.Contains("the game", (await Get("/repo/play/game/index.html")).Text);
         Assert.Contains("the game", (await Get("/repo/play/game/")).Text);

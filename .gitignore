@@ -3,7 +3,7 @@ drafts/*-draft.jpg
 play/game/dist/
 
 # Gravitas Art Studio (art/studio). The painted originals, the pictures to choose from and the pictures that were
-# deleted stay on the computer that painted them; only art/final is synced.
+# deleted stay on the computer that painted them; only art/final and art/spare are synced.
 art/originals/
 # A file the Studio is still writing, should it be stopped in that moment.
 *.writing

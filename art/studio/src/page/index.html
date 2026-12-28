@@ -47,11 +47,14 @@
     <ol>
       <li>A finished picture is a file in the folder <b>art/final</b> of the repository. The program names the file itself,
         after the thing it shows, so the game finds it. Nobody has to name or move a file. The file is a PNG: it
-        loses nothing of the painting, and it is large, about half a megabyte to two megabytes for each picture.</li>
-      <li>Open <b>GitHub Desktop</b>. It lists the new and the changed pictures. Write a short summary, press the blue
+        loses nothing of the painting, and it is large, about half a megabyte to two megabytes for each picture.
+        A picture that was set aside as spare lies in <b>art/spare</b>, with the list of all spare pictures and your notes.</li>
+      <li>Open <b>GitHub Desktop</b>. It lists the new and the changed pictures of both folders. Leave them all ticked, so that
+        a picture that changed its place is taken from the one and added to the other. Write a short summary, press the blue
         <b>Commit to ...</b> button (it names the branch you are on; stay on the branch you started the program from),
         then <b>Push origin</b>.</li>
-      <li>From then on the game uses these pictures. Where a picture is missing, the game shows its placeholder.</li>
+      <li>From then on the game uses these pictures. Where a picture is missing, the game shows its placeholder. Spare
+        pictures are not in the game. Your assistant can read them, your notes and "Make a card for this picture" there.</li>
     </ol>
     <p>To see the pictures in the game before the sync, use "Play the game with these pictures" at the top of this
       page. It opens the game from this computer, beside the pictures.</p>
@@ -72,8 +75,19 @@
   </div>
 </div>
 
+<div class="sheetwrap" id="give" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="giveTitle">
+    <h2 id="giveTitle">Give this picture away</h2>
+    <div id="giveBody"></div>
+    <div class="row end"><button class="btn" type="button" data-act="giveNo">Not now</button>
+      <button class="btn" type="button" id="giveBack" data-act="giveAgain" hidden>Choose another</button>
+      <button class="btn main" type="button" id="giveYes" data-act="giveYes" hidden>Give it</button></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden></div>
 
+<script src="spares.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
