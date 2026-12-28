@@ -32,7 +32,7 @@ function fan(ids, o) { const n = ids.length; return ids.map((id, i) => { const u
   if (i === o.raise) return card(id, o.f, { cls: st, style: `left:${x}px;top:${o.y - o.up}px;transform:scale(${o.scale || 1.25});z-index:${o.flat ? i + 1 : 20}` });
   return card(id, o.f, { cls: st, style: `left:${x}px;top:${o.y + u * u * (o.lift || 0)}px;transform:scale(${o.s || 1}) rotate(${u * (o.rot || 0)}deg);z-index:${i + 1}` }); }).join(''); }
 const HAND = ['strike', 'guard', 'breath', 'hold', 'heldblow', 'lowblow'], HSTATE = { 0: 'playable', 1: 'playable', 2: 'playable', 3: 'costly', 4: 'costly', 5: 'playable' };
-const axe = (f, st) => card('hew', f, { cls: 'foe', style: st, card: { name: 'The Axe Falls', tier: 3, cost: 20, text: 'Attack [20].<br><i>All of it, on you.</i>' } });
+const axe = (f, st) => card('hew', f, { cls: 'foe', style: st, card: { name: 'The Axe Falls', tier: null, cost: 20, text: 'Attack [20].<br><i>All of it, on you.</i>' } });
 
 // ---- sheet 2: reading a card ----
 const ANCH = { A: { cost: [27, 28], type: [198, 170], art: [50, 120], name: [150, 27], traits: [80, 238], text: [150, 264], rar: [196, 42] }, B: { cost: [29, 29], type: [190, 27], art: [50, 110], name: [150, 190], traits: [86, 226], text: [150, 254], rar: [210, 150] },
@@ -137,29 +137,35 @@ SH.road = () => `<section class="sheet bare"><div class="table roadt">
 const head = t => `<header><h1>GRAVITAS</h1><span class="sub">${t}</span></header>`;
 const cap = (t, d) => `<div class="cap"><b>${t}</b><span>${d}</span></div>`;
 
-// ---- the Fate frame with square marks ----
-SH.fate = () => `<section class="sheet" style="width:1676px">${head('The Fate frame · square marks')}
-  <div class="sec"><h2>The frame</h2><p>Cost is a bronze square set into the top left corner of the ruled border, type a square in its own colour top right. The rule inside the border carries the rarity; the lines beside the name take the type’s colour.</p>
-    <div class="cards">${SAMPLE.map(id => card(id, 'F')).join('')}</div></div>
-  <div class="sec"><h2>The corner marks, three ways</h2><p>The same two cards with the squares placed differently.</p><div class="groups">
-    ${[['', 'a', 'Set into the corner', 'Part of the border.', 1], ['sq-b', 'b', 'Floating', 'Clear of the border, on the picture.'], ['sq-c', 'c', 'On its point', 'The shape of the Effort gems.']].map(([cls, l, t, d, used]) =>
-      `<div class="group"><div class="gh"><i>${l}</i><b>${t}</b><span>${d}</span>${used ? '<em>used in these drafts</em>' : ''}</div><div class="cards">${card('hew', 'F', { cls })}${card('hold', 'F', { cls })}</div></div>`).join('')}
+// ---- the Fate frame: a neutral border, rarity as a gem ----
+const SAMPLE2 = ['strike', 'hold', 'eye', 'hound', 'heldblow', 'kingsfall', 'wound'];
+const RARE3 = ['hold', 'heldblow', 'kingsfall'];
+SH.fate = () => `<section class="sheet" style="width:1676px">${head('The Fate frame · one border, rarity as a gem')}
+  <div class="sec"><h2>The frame</h2><p>Every card has the same bronze double rule. Rarity is a gem set into the foot of the border: grey for common, blue for uncommon, gold for rare, bordeaux for mythic. A burden has none.</p>
+    <div class="cards">${SAMPLE2.map(id => card(id, 'F')).join('')}</div></div>
+  <div class="sec"><h2>Mythic</h2><p>The same frame made richer, not recoloured: a third rule in wine, worked corners at the foot, a larger gem with wings, and wine in the dark behind the words. When one is offered or drawn, it glows.</p>
+    <div class="wrow"><div class="state">${card('kingsfall', 'F')}${cap('In the deck', 'At rest.')}</div><div class="state">${card('lastoath', 'F')}${cap('A second one', 'With a rule of its own.')}</div>
+      <div class="state" style="margin-left:26px">${card('kingsfall', 'F', { cls: 'mythic-glow' })}${cap('Offered or drawn', 'A glow no other card has.')}</div>
+      <div class="zoomed state" style="width:auto"><div style="height:441px">${card('lastoath', 'F', { cls: 'mythic-glow' })}</div>${cap('Pointed at', 'The detail at the size you read it.')}</div></div></div>
+  <div class="sec"><h2>Rarity, two other ways</h2><p>The same three cards (uncommon, rare, mythic) with the gem replaced.</p><div class="groups">
+    ${[['rar-b', 'b', 'Pips', 'One to four small diamonds beside the type. Count as well as colour.'], ['rar-c', 'c', 'The name', 'The card’s name takes the rarity’s colour.']].map(([cls, l, t, d]) =>
+      `<div class="group"><div class="gh"><i>${l}</i><b>${t}</b><span>${d}</span></div><div class="cards">${RARE3.map(id => card(id, 'F', { cls })).join('')}</div></div>`).join('')}
   </div></div></section>`;
 
 // ---- when the words run long ----
 SH.words = () => `<section class="sheet" style="width:1676px">${head('When the words run long')}
-  <div class="sec"><h2>Three steps, then a rewrite</h2><p>The picture fades into the words, so the words can take room from it. The panel has three heights, chosen by how many lines the card needs. Nothing is ever cut off or scrolled.</p>
+  <div class="sec"><h2>The name sits on the words</h2><p>Up to four lines the name stays at one height, so a hand looks even. Each further line moves the name up by exactly one line and the picture gives way. The text never changes size, and nothing is cut off or scrolled. The ceiling is eight lines.</p>
     <div class="wrow">
       <div class="state">${card('reckoning', 'F')}${cap('Standard', 'Up to four lines. Most cards.')}</div>
-      <div class="state">${card('stand', 'F')}${cap('The panel rises', 'Five lines. The picture gives way.')}</div>
-      <div class="state">${card('yield', 'F')}${cap('Rises again', 'Up to seven lines, one size smaller. The ceiling.')}</div>
-      <div class="zoomed state" style="width:auto"><div style="height:441px">${card('yield', 'F', { cls: 'playable' })}</div>${cap('Pointed at', 'The longest card at the size it has when you look at it.')}</div>
+      <div class="state">${card('stand', 'F')}${cap('Five lines', 'The name has moved up one line.')}</div>
+      <div class="state">${card('yield', 'F')}${cap('Seven lines', 'The longest card drafted so far.')}</div>
+      <div class="zoomed state" style="width:auto"><div style="height:441px">${card('yield', 'F', { cls: 'playable' })}</div>${cap('Pointed at', 'The same card at the size you read it.')}</div>
       <div class="notes" style="display:grid;gap:8px;padding-top:40px">${note('Foul')}<div class="note"><b>Once in a fight</b>After it is played, it is out of the deck until the fight ends.</div>${note('Guard')}</div>
     </div></div>
   <div class="sec"><h2>Longer than the ceiling: the effect becomes a keyword</h2><p>A rule that several cards share gets a name, in bold, and its explanation moves beside the card.</p>
-    <div class="wrow"><div class="before"><div class="t-label" style="margin-bottom:8px">Written out · 31 words</div>Deal 18. <s>If this card is still in your hand when the round ends, it stays there, and you draw one card fewer next round.</s> Each round it is held, it deals 5 more.</div>
+    <div class="wrow"><div class="before"><div class="t-label" style="margin-bottom:8px">Written out</div>Deal 18. <s>If this card is still in your hand when the round ends, it stays there, and you draw one card fewer next round.</s> Each round it is held, it deals 5 more.</div>
       <span class="arrow">→</span>${card('heldblow', 'F')}<div class="notes" style="padding-top:60px">${note('Held')}</div></div>
-    <div class="fact">Of the 218 cards drafted so far, about 210 fit the standard panel, 7 need the first rise, and 1 the second.</div></div></section>`;
+    <div class="fact">Of the 218 cards drafted so far, about 210 fit the standard panel. Eight are longer, and the longest needs seven lines.</div></div></section>`;
 
 // ---- the fight, second version: the Stage, a flat hand, the enemy's move as a card ----
 SH.fight = () => `<section class="sheet bare"><div class="table stage">
@@ -215,4 +221,39 @@ SH.pmap = () => `<section class="sheet bare"><div class="table placet">${phead('
   <div class="detail" style="left:40px;top:760px;width:1196px;height:100px"><img class="pix" src="${IMG}pedlar.png" style="width:48px;height:64px" alt=""><div style="flex:1"><div class="t-label">Trade · you can go here next</div><h4>The Stalls</h4><p class="fl">Bring coin. Leave with less of it and more of something.</p></div>
     <div><div class="t-label">It may hold</div><div class="chips">${DOORS[0].may.map(([k, t]) => `<span class="chip">${ic(k, 'k-' + k)} ${t}</span>`).join('')}</div></div><div class="btn" style="width:150px">Go there</div></div>
   ${sidebar()}</div></section>`;
+
+// ================= round three: the place as one flow =================
+// The road picks the place. The map of the place picks the way through it: columns alternate between places to go and fights,
+// so the player chooses which fight, never whether. A place to go is three doors, one service, or unknown.
+const COLX = [92, 346, 600, 854, 1104], ROWY = [112, 196, 280], COLS = ['Arrive', 'A place to go', 'A fight', 'A place to go', 'The way out'];
+const PL = { g: [0, 1, 'tick', 'The Gate', 'fight', 0], m: [1, 0, 'doors', 'The Market', 'doors', 0], s: [1, 2, '?', 'The Shrine', 'unk', 0], b: [2, 0, 'fight', 'The Back Lanes', 'fight', 2], p: [2, 2, 'skull', 'The Fighting Pit', 'fight', 3],
+  h: [3, 0, 'doors', 'The Guildhall', 'doors', 0], y: [3, 2, 'armor', 'The Smithy', 'one', 0], o: [4, 1, 'fight', 'The Way Out', 'fight', 3] };
+const PE = ['gm', 'gs', 'mb', 'mp', 'sb', 'sp', 'bh', 'by', 'ph', 'py', 'ho', 'yo'];
+const pmapHtml = st => `<svg>${PE.map(e => { const a = PL[e[0]], b = PL[e[1]], on = st.from === e[0] || (st.path || '').includes(e); return `<path d="M${COLX[a[0]]} ${ROWY[a[1]]}L${COLX[b[0]]} ${ROWY[b[1]]}" stroke="${on ? '#c9a467' : '#4b5462'}" stroke-width="${on ? 1.6 : 1.2}" ${on ? '' : 'stroke-dasharray="5 6"'} fill="none"/>`; }).join('')}</svg>
+  ${COLS.map((c, i) => `<div class="ndl" style="left:${COLX[i]}px;top:18px;color:var(--acc)">${i + 1} · ${c}</div>`).join('')}
+  ${Object.entries(PL).map(([k, [cx, ry, icn, nm, kind, dng]]) => { const x = COLX[cx], y = ROWY[ry], cls = [kind === 'fight' ? 'fightn' : '', (st.done || '').includes(k) ? 'done' : '', (st.can || '').includes(k) ? 'can' : '', st.sel === k ? 'sel' : '', k === 'o' ? 'out' : ''].join(' ');
+    return `<div class="nd ${cls}" style="left:${x}px;top:${y}px">${(st.done || '').includes(k) ? ic('tick') : icn === '?' ? '?' : ic(icn)}</div><div class="ndl ${/can|done|sel/.test(cls) ? 'on' : ''}" style="left:${x}px;top:${y + (k === 'o' ? 46 : 38)}px">${nm}${dng ? `<br>${skulls(dng)}` : ''}</div>`; }).join('')}`;
+SH.pmap2 = () => `<section class="sheet bare"><div class="table placet">${phead('five')}
+  <div class="pmap" style="left:40px;top:372px;width:1196px;height:372px">${pmapHtml({ done: 'g', from: 'g', can: 'ms', sel: 'm' })}</div>
+  <div class="detail" style="left:40px;top:760px;width:1196px;height:100px"><div class="nd sel" style="position:static;margin:0;flex:none">${ic('doors')}</div><div style="flex:1"><div class="t-label">A place with three doors · you take one inside</div><h4>The Market</h4><p class="fl">Stalls, a leech, and strangers with offers.</p></div>
+    <div><div class="t-label">It may hold</div><div class="chips">${[['shop', 'Wares'], ['wound', 'Mending'], ['companion', 'A follower']].map(([k, t]) => `<span class="chip">${ic(k, 'k-' + k)} ${t}</span>`).join('')}</div></div><div class="btn" style="width:150px">Go there</div></div>
+  ${sidebar()}</div></section>`;
+const mini = st => { const X = i => 16 + i * 62, Y = r => 12 + r * 20; return `<svg width="290" height="64" style="flex:none">${PE.map(e => { const a = PL[e[0]], b = PL[e[1]], on = (st.path || '').includes(e); return `<path d="M${X(a[0])} ${Y(a[1])}L${X(b[0])} ${Y(b[1])}" stroke="${on ? '#c9a467' : '#4b5462'}" stroke-width="1.2" fill="none"/>`; }).join('')}
+  ${Object.entries(PL).map(([k, [cx, ry, , , kind]]) => `<rect x="${X(cx) - 7}" y="${Y(ry) - 7}" width="14" height="14" fill="${st.here === k ? '#e6c887' : (st.done || '').includes(k) ? '#4f8a58' : '#262c36'}" stroke="${st.here === k ? '#e6c887' : kind === 'fight' ? '#e58378' : '#7f8690'}" stroke-width="1.2"/>`).join('')}</svg>`; };
+SH.doors = () => `<section class="sheet bare"><div class="table placet">${phead('five')}
+  <div class="detail" style="left:40px;top:372px;width:1196px;height:96px;box-shadow:inset 0 0 0 1px var(--line)"><div class="nd sel" style="position:static;margin:0;flex:none">${ic('doors')}</div>
+    <div style="flex:1"><div class="t-label">Step 2 of 5 · a place to go</div><h4>The Market</h4><p class="fl">Three doors. You take one, and the others close.</p></div>
+    <div style="text-align:right"><div class="t-label">Then a fight</div><div style="color:var(--muted);font-size:14.5px;margin-top:5px">The Back Lanes${skulls(2)}<br>or the Fighting Pit${skulls(3)}</div></div>${mini({ done: 'g', here: 'm', path: 'gm' })}</div>
+  ${DOORS.map((d, i) => `<div class="door ${d.pick ? 'pick' : ''}" style="left:${40 + i * 406}px;top:506px;height:354px"><div class="top">${d.img ? `<img class="pix" src="${d.img}" style="width:96px;height:128px" alt="">` : '<div class="unk">?</div>'}<div><div class="t-label">${d.kind}</div><h4>${d.name}</h4><p class="fl">${d.fl}</p></div></div>
+    <div class="hold"><div class="t-label">It may hold</div><div class="chips" style="margin-top:9px">${d.may.map(([k, t]) => `<span class="chip">${ic(k, 'k-' + k)} ${t}</span>`).join('')}</div></div>
+    <div class="btn ${d.pick ? '' : 'quiet'}" ${d.pick ? '' : 'style="font-size:13px;padding:15px 18px"'}>Go in</div></div>`).join('')}
+  ${sidebar()}</div></section>`;
+
+// ---- how the screens follow each other ----
+const fstep = (n, img, t, d) => `<div class="fstep"><img src="out/${img}" alt=""><div class="fcap"><i>${n}</i><div><b>${t}</b><span>${d}</span></div></div></div>`;
+SH.flow = () => `<section class="sheet" style="width:1676px">${head('How the screens follow each other')}
+  <div class="flow">${fstep(1, '6-road.png', 'The roads', 'Three places. Each shows its kind, what bars the road, and what it may hold.')}<span class="farrow">→</span>
+    ${fstep(2, '15-place-map.png', 'The place', 'Its law, and a short map. You choose a way through: a place to go, then a fight, in turn.')}<span class="farrow">→</span>
+    <div class="fcol">${fstep('3', '16-place-doors.png', 'A place to go', 'Three doors, one service, or something unknown.')}<div class="t-label" style="text-align:center">or</div>${fstep('3', '10-fight.png', 'A fight', 'Which fight is your choice. Whether is not.')}</div></div>
+  <div class="fact" style="max-width:none">After each step you are back on the map of the place. The fight at the way out ends the stay, and three roads lead on.</div></section>`;
 document.getElementById('app').innerHTML = (SH[SHEET] || SH.frames)();

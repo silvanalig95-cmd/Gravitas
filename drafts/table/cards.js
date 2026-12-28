@@ -2,7 +2,7 @@
 const ART = '../../art/cards/', FIG = '../../art/figures/', IMG = '../../play/road/img/';
 const ic = (n, cls) => `<svg class="ic k-${n} ${cls || ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const TYPE = { attack: ['Attack', 'fight'], guard: ['Guard', 'guard'], trick: ['Trick', 'trick'], curse: ['Curse', 'hex'], companion: ['Companion', 'companion'], burden: ['Burden', 'wound'] };
-const RAR = ['Common', 'Uncommon', 'Rare', 'Burden'];
+const RAR = ['Common', 'Uncommon', 'Rare', 'Mythic'];   // burdens have no rarity: tier null
 // **keyword**, [number], {number raised by something you carry}, <number lowered>
 const rich = s => s.replace(/\*\*(.+?)\*\*/g, '<b class="kw">$1</b>').replace(/\[(\d+)\]/g, '<span class="n">$1</span>').replace(/\{(\d+)\}/g, '<span class="n up">$1</span>');
 const CARDS = {
@@ -20,10 +20,12 @@ const CARDS = {
   eye: { name: 'Evil Eye', type: 'curse', tier: 1, cost: 1, text: 'The enemy is **Weakened** this round and the next.' },
   hex: { name: 'Hex', type: 'curse', tier: 1, cost: 1, text: 'The enemy gains [3] **Hex**.' },
   hound: { name: 'The Hound', type: 'companion', tier: 1, cost: 1, text: 'Deal [6] and gain [6] **Guard**.' },
-  wound: { name: 'Wound', type: 'burden', tier: 3, cost: null, text: 'Cannot be played. It takes a place in your hand until it is mended.' },
+  wound: { name: 'Wound', type: 'burden', tier: null, cost: null, text: 'Cannot be played. It takes a place in your hand until it is mended.' },
   stand: { name: 'Here I Stand', type: 'guard', tier: 2, cost: 2, art: 'last-stand', traits: ['Oath', 'Once in a fight'], text: 'Gain [12] **Guard**. For the rest of the fight your **Guard** is kept from round to round, and you cannot yield.' },
   yield: { name: 'False Yield', type: 'trick', tier: 2, cost: 0, art: 'smoke', traits: ['Foul', 'Once in a fight'], text: 'Only against an enemy that would take your yield. It has no **Guard** this round, your attacks deal [6] more this round, and you cannot yield in this fight.' },
-  broken: { name: 'Broken Oath', type: 'burden', tier: 3, cost: null, art: 'vow', text: 'Cannot be played. You fought **Foul**, and it stays broken.' },
+  kingsfall: { name: 'Kingsfall', type: 'attack', tier: 3, cost: 2, art: 'judgement', traits: ['Once in a fight'], text: 'Deal [12] for each round this fight has lasted.' },
+  lastoath: { name: 'The Last Oath', type: 'guard', tier: 3, cost: 1, art: 'vow', traits: ['Oath'], text: 'Gain [14] **Guard**. While it is unbroken, a blow that would kill you leaves you at [1] Body.' },
+  broken: { name: 'Broken Oath', type: 'burden', tier: null, cost: null, art: 'vow', text: 'Cannot be played. You fought **Foul**, and it stays broken.' },
 };
 // The top edge of an arched card, by type: how far down the edge sits (px) at t = 0 (middle) … 1 (side).
 const ARCH = {
@@ -41,13 +43,20 @@ function arch(type, w, h, k) { const f = ARCH[type], pts = []; k = k == null ? 1
   pts.push([w, h], [0, h]); return 'polygon(' + pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')'; }
 
 // How many lines the words need decides how far the panel rises over the picture (frame F only).
-function lenOf(c, text) { const plain = text.replace(/[*\[\]{}]|<[^>]+>/g, ''), lines = Math.ceil(plain.length / 28) + (c.traits ? 1 : 0); return lines <= 4 ? '' : lines <= 5 ? 'len2' : 'len3'; }
-function card(id, frame, o) { o = o || {}; const c = Object.assign({}, CARDS[id], o.card || {}), T = TYPE[c.type], f = frame || 'A';
+function lenOf(c, text) { const plain = text.replace(/[*\[\]{}]|<[^>]+>/g, ''), lines = Math.ceil(plain.length / 28) + (c.traits ? 1 : 0); return lines <= 4 ? '' : lines <= 5 ? 'len2' : lines <= 7 ? 'len3' : 'len4'; }
+function card(id, frame, o) { o = o || {}; const c = Object.assign({}, CARDS[id], o.card || {}), T = TYPE[c.type], f = frame || 'A', rc = c.tier == null ? 'rn' : 'r' + c.tier, rare = c.tier != null;
+  // Frame F: the name and the words are one panel anchored to the foot of the card. It is as tall as the words need.
+  if (f === 'F') return `<div class="cw ${o.cls || ''}"${o.style ? ` style="${o.style}"` : ''}>${o.tag ? `<span class="tag">${o.tag}</span>` : ''}<div class="card fF t-${c.type} ${rc} ${lenOf(c, o.text || c.text)}">
+    <div class="c-art"><div class="c-win"><img src="${ART}${c.art || id}.png" alt=""></div></div>
+    <div class="c-panel"><div class="c-name ${c.name.length > 13 ? 'long' : ''}">${c.name}</div><div class="c-box">${c.traits ? `<div class="c-traits">${c.traits.join(' · ')}</div>` : ''}<div class="c-text">${rich(o.text || c.text)}</div></div></div>
+    <div class="c-cost ${c.cost == null ? 'none' : ''}"><b>${c.cost == null ? '–' : c.cost}</b></div><div class="c-tico">${ic(T[1])}</div>
+    <div class="c-type"><span class="ty">${T[0]}</span>${rare ? `<span class="c-pips">${'<i></i>'.repeat(c.tier + 1)}</span>` : ''}</div>${rare ? '<i class="c-gem"></i><i class="c-corn"></i>' : ''}
+  </div></div>`;
   const sh = f === 'E' ? [` style="clip-path:${arch(c.type, 216, 304)}"`, ` style="clip-path:${arch(c.type, 213, 301, .985)}"`, ` style="clip-path:${arch(c.type, 202, 180, .96)}"`] : ['', '', ''];
-  return `<div class="cw ${o.cls || ''}"${o.style ? ` style="${o.style}"` : ''}>${o.tag ? `<span class="tag">${o.tag}</span>` : ''}<div class="card f${f} t-${c.type} r${c.tier} ${lenOf(c, o.text || c.text)}"${sh[0]}>
+  return `<div class="cw ${o.cls || ''}"${o.style ? ` style="${o.style}"` : ''}>${o.tag ? `<span class="tag">${o.tag}</span>` : ''}<div class="card f${f} t-${c.type} ${rc}"${sh[0]}>
     <div class="c-edge"${sh[1]}></div><div class="c-art"${sh[2]}><div class="c-win"><img src="${ART}${c.art || id}.png" alt=""></div></div><div class="c-fade"></div>
     <div class="c-cost ${c.cost == null ? 'none' : ''}"><b>${c.cost == null ? '–' : c.cost}</b></div><div class="c-tico">${ic(T[1])}</div>
     <div class="c-name ${c.name.length > 13 ? 'long' : ''}">${c.name}</div>
-    <div class="c-type"><span class="ty">${T[0]}</span>${c.tier < 3 ? `<i class="gem"></i><span class="ra">${RAR[c.tier]}</span>` : ''}</div>
+    <div class="c-type"><span class="ty">${T[0]}</span>${rare ? `<i class="gem"></i><span class="ra">${RAR[c.tier]}</span>` : ''}</div>
     <div class="c-box">${c.traits ? `<div class="c-traits">${c.traits.join(' · ')}</div>` : ''}<div class="c-text">${rich(o.text || c.text)}</div></div>
   </div></div>`; }
