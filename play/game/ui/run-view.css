@@ -159,7 +159,7 @@
 .rv-sheet { width: 880px; max-height: 100%; display: flex; flex-direction: column; overflow: auto; background: linear-gradient(var(--bg1), var(--bg2)); box-shadow: inset 0 0 0 1px var(--accd), 0 24px 60px #000d; padding: 26px 30px 26px; scrollbar-color: var(--accd) transparent; animation: rv-up .2s ease-out; }
 @keyframes rv-up { from { transform: translateY(10px); } }
 .rv-sheet h3 { font: 600 24px/1.15 'Cinzel', serif; letter-spacing: .08em; color: var(--title); margin: 5px 0 8px; text-transform: uppercase; }
-.rv-sheet .text { margin: 0; font-size: 17px; line-height: 1.45; color: var(--text); max-width: 62ch; }
+.rv-sheet .text { margin: 0; font-size: 17px; line-height: 1.45; color: var(--text); max-width: 104ch; }
 .rv-sheet .ehead { display: flex; gap: 24px; align-items: flex-start; } .rv-sheet .ehead > div:first-of-type { flex: 1; min-width: 0; }
 .rv-sheet .foot { display: flex; justify-content: center; gap: 12px; margin-top: 24px; } .rv-sheet .foot .btn { width: auto; min-width: 220px; }
 /* an event: every option says what it asks, and shows what it costs and gives */
