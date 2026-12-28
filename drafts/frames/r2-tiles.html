@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gravitas — frames, round 2: tiles ruled in the colour of their rarity</title>
+<link rel="stylesheet" href="frames2.css">
+<style>
+/* Gear and follower tiles: the rule is the rarity's colour (chosen in round 1), drawn firmly. Three weights of the rule, each for all
+   five rarities at 96 (the sheet's grid) and at 58 (the side strip), on the character sheet's ground. */
+.r2 .wcols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.r2 .wcol { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 10px 24px rgba(0, 0, 0, .4); padding: 20px 18px 22px; position: relative; min-width: 0; }
+.r2 .wcol.pick { box-shadow: inset 0 0 0 1px var(--acc), 0 10px 24px rgba(0, 0, 0, .4); }
+.r2 .wcol h3 { margin: 0 0 4px; font: 600 15px/1.2 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--title); } .r2 .wcol h3 b { font: 800 26px/1 var(--num); color: var(--acc2); margin-right: 10px; }
+.r2 .wcol h3 i { float: right; font: 600 10px/1 'Cinzel', serif; letter-spacing: .2em; color: #15120c; background: var(--acc); padding: 5px 9px 4px; font-style: normal; }
+.r2 .wcol > p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.4; color: var(--muted); min-height: 57px; }
+.r2 .well { background: var(--well); box-shadow: inset 0 0 0 1px #2a3039; padding: 16px 14px 12px; margin-bottom: 12px; }
+.r2 .well small { display: block; font: 400 9px/1 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+.r2 .trow { display: flex; gap: 11px; margin-bottom: 4px; } .r2 .trow > div { width: 96px; } .r2 .trow.s58 { gap: 12px; } .r2 .trow.s58 > div { width: 58px; }
+.r2 .trow .tlab { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; margin: 12px 0 8px; }
+.r2 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .r2 .two .well { margin: 0; }
+.r2 .use { display: grid; grid-template-columns: 560px 300px 1fr; gap: 26px; margin-top: 26px; align-items: start; }
+.r2 .usep { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); padding: 18px 22px 22px; } .r2 .usep h4 { margin: 0 0 14px; font: 600 12px/1 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); }
+.r2 .slots { display: grid; grid-template-columns: repeat(4, 96px); gap: 26px 28px; } .r2 .slots .slab { margin-top: 10px; font: 600 10.5px/1.25 'Cinzel', serif; letter-spacing: .05em; text-align: center; color: var(--rc); } .r2 .slots .slab small { display: block; font: 400 8px 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-top: 3px; }
+.r2 .empty { width: 96px; height: 96px; background: #14171c; box-shadow: inset 0 0 0 1px #343b47; display: grid; place-items: center; color: #4d5460; font-size: 26px; } .r2 .empty.s { width: 58px; height: 58px; font-size: 17px; }
+.r2 .strip { display: grid; grid-template-columns: repeat(4, 58px); gap: 14px 12px; }
+.r2 .notes2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+</style></head>
+<body class="r2"><div class="sheet" id="sheet"></div>
+<script src="frames.js"></script><script src="frames2.js"></script>
+<script>
+const F = Frames, G = Frames2, RN = ['Common', 'Uncommon', 'Rare', 'Legendary', 'Mythic'];
+const GEAR = ['gear/arming-sword', 'gear/boots', 'gear/lantern', 'gear/tooth-charm', 'gear/reliquary'], FOLK = ['fig/hound', 'fig/lay-sister', 'fig/ferryman', 'fig/knight-errant', 'fig/bog-witch'];
+// One tile. t: the rarity, 0 to 4. w: the weight of the rule, 'a' | 'b' | 'c'. s: its side in points. head: a follower is cut to head and shoulders.
+function tile(id, t, w, s, head) { const sm = s < 70; let x = '';
+  if (t === 3) x = ['tl_', 'tr_', 'bl_', 'br_'].map(c => `<i class="cb ${c}"></i>`).join('') + `<svg class="st" width="44" height="16" viewBox="-22 -8 44 16"><path class="bed" d="M-20 0L-13.5-6.5H13.5L20 0L13.5 6.5H-13.5Z"/>${G.stones(3, 0, 0)}</svg>`;
+  if (t === 4) x = '<i class="opal"></i>' + ['tl_', 'tr_', 'bl_', 'br_'].map(c => `<svg class="cs ${c}" width="10" height="10" viewBox="0 0 10 10">${G.facet(4, 5, 5, 3.3, true)}</svg>`).join('') + `<svg class="st" width="56" height="22" viewBox="-28 -11 56 22">${G.stones(4, 0, 0)}</svg>`;
+  return `<span class="tl w-${w} r${t}${sm ? ' z-s' : ''}" style="--s:${s}px;${t === 4 ? '' : `--rc:${G.RARE[t]}`}"><span class="win">${G.pic(id, head ? { cut: 'head' } : {})}<i class="ov"></i></span>${x}</span>`; }
+const row = (list, w, s, head) => `<div class="trow${s < 70 ? ' s58' : ''}">${list.map((id, t) => `<div>${tile(id, t, w, s, head)}${s < 70 ? '' : `<p class="tlab" style="color:${G.RARE[t]}">${RN[t]}</p>`}</div>`).join('')}</div>`;
+const W = [
+  ['a', 'Hairline', 'A rule of a point and a half, no relief. The picture has the most room; at 58 the colour is thin, and blue and grey come close on a dark picture.'],
+  ['b', 'Struck rule', 'A rule of three points with a light upper edge and a dark lower edge, as if struck in metal; a dark line of two points against the picture. Two points at 58.', 1],
+  ['c', 'Rule and channel', 'The struck rule, a channel of ink, and a hairline of the same colour, darker: the Plate\u2019s own build in the rarity\u2019s colour. Seven points of border; four at 58.'],
+];
+document.getElementById('sheet').innerHTML = `<header><h1>Tiles ruled in their rarity</h1><p>Gear and followers. The rule round the tile is the colour of its rarity; legendary and mythic are more than a colour. Three weights of the rule, at 96 (the sheet) and 58 (the side strip), on the character sheet\u2019s ground. Pictures at tone 2.</p></header>
+<div class="wcols">${W.map(([w, title, say, pick], i) => `<div class="wcol${pick ? ' pick' : ''}"><h3><b>${'ABC'[i]}</b>${title}${pick ? '<i>My pick</i>' : ''}</h3><p>${say}</p>
+  <div class="well"><small>Gear · 96</small>${row(GEAR, w, 96)}</div><div class="well"><small>Followers · 96 · head and shoulders</small>${row(FOLK, w, 96, true)}</div>
+  <div class="well"><small>Gear, then followers · 58</small>${row(GEAR, w, 58)}<div style="height:14px"></div>${row(FOLK, w, 58, true)}</div></div>`).join('')}</div>
+<div class="use">
+  <div class="usep"><h4>B in use · the sheet\u2019s gear</h4><div class="slots">
+    ${[['gear/arming-sword', 2, 'Arming Sword', 'Weapon'], ['gear/boots', 0, 'Road Boots', 'Feet'], ['gear/lantern', 1, 'Storm Lantern', 'Hand'], ['gear/reliquary', 4, 'The Quiet Saint', 'Relic'], ['gear/tooth-charm', 3, 'Wolf-Tooth Charm', 'Charm'], ['gear/reliquary-dark', 1, 'Bone Casket', 'Relic']].map(([id, t, nm, slot]) => `<div>${tile(id, t, 'b', 96)}<p class="slab" style="--rc:${G.RARE[t]}">${nm}<small>${slot}</small></p></div>`).join('')}
+    <div><span class="empty">+</span><p class="slab" style="--rc:#7f8690">Empty<small>Ring</small></p></div><div><span class="empty">+</span><p class="slab" style="--rc:#7f8690">Empty<small>Ring</small></p></div></div></div>
+  <div class="usep"><h4>B in use · the side strip</h4><div class="strip">
+    ${[['gear/arming-sword', 2], ['gear/boots', 0], ['gear/lantern', 1], ['gear/reliquary', 4], ['gear/tooth-charm', 3], ['gear/reliquary-dark', 1]].map(([id, t]) => tile(id, t, 'b', 58)).join('')}<span class="empty s">+</span><span class="empty s">+</span>
+    ${[['fig/hound', 1], ['fig/lay-sister', 3], ['fig/ferryman', 0]].map(([id, t]) => tile(id, t, 'b', 58, true)).join('')}<span class="empty s">+</span></div></div>
+  <div class="notes2">
+    <p class="nt"><em>The rule</em>One rule in the rarity\u2019s colour, square corners, a black line outside it and a dark line of two points between it and the picture, so that neither the ground nor a pale picture touches the colour.</p>
+    <p class="nt"><em>Why B</em>A is today\u2019s thin line and reads as a link, not a mount. C is handsome at 96 and takes a seventh of a 58 tile. B is firm at both sizes and leaves the picture its room.</p>
+    <p class="nt"><em>Legendary</em>A boss at each corner in the rule\u2019s own metal, and the card\u2019s legendary stones (a stone between two studs) set into the lower rule. It is known by its outline before its colour.</p>
+    <p class="nt"><em>Mythic</em>The rule is royal purple; a second line of opal (green to violet to ember) runs inside it; a small purple stone sits on each corner; the black opal between two stones is set into the lower rule.</p>
+    <p class="nt"><em>At 58</em>The rule goes to two points and the dark line to one and a half; bosses, corner stones and the set stones stay, a little smaller. The second line of opal goes to one point.</p>
+    <p class="nt"><em>How it is built</em>Box shadows and one small drawing for the stones: nothing is filtered, nothing is recomputed. The picture is toned once into its canvas when first shown.</p>
+  </div>
+</div>`;
+G.paint();
+</script></body></html>

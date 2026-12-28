@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gravitas — frames, round 2: a card frame</title>
+<link rel="stylesheet" href="frames2.css">
+<style>
+/* One card frame on one sheet: r2-cards.html?f=iron | wood | stone | book | enamel | shrine */
+.r2 .big { display: flex; gap: 22px; } .r2 .side { width: 300px; flex: none; }
+.r2 .smalls { display: flex; gap: 22px; align-items: flex-end; margin: 16px 0 6px; } .r2 .smalls p { margin: 7px 0 0; font: 400 9px/1.3 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-align: center; }
+.r2 .band { position: relative; margin-top: 4px; padding: 58px 26px 22px; background: linear-gradient(#171a20, #121418); border-top: 2px solid #5d4d2f; box-shadow: 0 -1px 0 #050608, inset 0 1px 0 rgba(255, 255, 255, .04); display: flex; gap: 22px; }
+.r2 .band .st p { margin: 12px 0 0; text-align: center; font: 600 9.5px/1.3 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); }
+.r2 .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 26px; margin-top: 16px; }
+</style></head>
+<body class="r2"><div class="sheet" id="sheet"></div>
+<script src="frames.js"></script><script src="frames2.js"></script>
+<script>
+const F = Frames, G = Frames2, f = F.Q.get('f') || 'iron', D = G.FR[f], C = G.CARDS, S = 480 / 216;
+G.textures();
+const big = (c, label) => `<div>${G.card(f, c, { s: S, sym: true })}<p class="under">${label}</p></div>`;
+const note = (h, t) => `<p class="nt"><em>${h}</em>${t}</p>`;
+document.getElementById('sheet').innerHTML = `<header><h1>Card ${D.no} · ${D.title}</h1><p>${D.idea}</p></header>
+<div class="big">${big(C.lunge, 'An attack · common')}${big(C.breath, 'A guard · common · the palest picture')}${big(C.stock, 'A trick · uncommon')}
+  <div class="side">${note('From picture to words', D.trans)}${note('The kind', D.kind)}${note('Cost, type, gem', D.marks)}
+    <div class="smalls"><div>${G.card(f, C.lunge, { s: .6 })}<p>An enemy’s card<br>0.6</p></div><div>${G.card(f, C.lunge, { s: 96 / 216 })}<p>In the deck<br>96 wide</p></div></div>
+    ${note('What drops out', D.small)}</div></div>
+<div class="big" style="margin-top:30px">${big(C.wall, 'Legendary · a stone between two studs · the yellowest sky')}${big(C.candle, 'Mythic · a black opal on royal purple, the longest text')}
+  <div class="grow"><p class="cap">Three states <i>at the game’s size, on the hand’s band</i></p>
+    <div class="band"><div class="st">${G.card(f, C.inandout)}<p>At rest</p></div><div class="st">${G.card(f, C.inandout, { lit: true })}<p>Its condition holds</p></div><div class="st">${G.card(f, C.inandout, { lift: true })}<p>Lifted from the hand</p></div></div>
+    <div class="legend">
+      ${note('How the orange reads', 'At rest the only bright thing in the frame is its gold line. When the condition holds, <b>that line itself turns orange</b> and an orange rule is laid round the outside of the card; the dark band lies between the two. Gold beside orange was a small step; dark beside orange is not.')}
+      ${note('Lifted', 'The card rises and grows; its line goes pale gold and a pale rule runs round it. A card can be both: lifted and orange.')}
+      ${note('A school’s symbol', 'The dashed ring at the lower left of the words marks where the symbol of the card’s school could sit: on the line of the kind’s word, clear of the gem. A stand-in, not a design.')}
+      ${note('A mechanic’s symbol', 'The small open lozenge before a bold keyword in the text is a stand-in for a mechanic’s symbol: it is cut to the height of the small letters, so the lines keep their distance.')}
+    </div></div></div>`;
+G.paint();
+</script></body></html>
