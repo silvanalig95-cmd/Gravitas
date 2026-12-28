@@ -1,0 +1,107 @@
+{
+ "card/jab": {
+  "subject": "a slim sword in a relaxed bare fist, flicked straight out from the wrist with the elbow still tucked close, so that just the point snaps at the visor of a shadowed soldier, who jerks his head back",
+  "setting": "in the yard of an inn among barrels and washing lines, under a high pale blue midday sky with thin cloud",
+  "mood": "Light, fast and testing: a touch, not a wound. Bright even daylight."
+ },
+ "card/leftright": {
+  "subject": "a long knife in each fist of a hooded fighter seen from behind, the left knife just pulled back from its stab and the right knife already stabbing in after it at the body of a shadowed brigand",
+  "setting": "in a narrow alley at night, lit from above by one lantern hanging over a doorway, with wet walls close on both sides",
+  "mood": "Brisk and two-handed: one, two. Lantern light flashes on both blades in turn."
+ },
+ "card/twin": {
+  "subject": "two matched short swords swung side by side in one sweeping cut, their blades level and parallel, both edges slicing across the padded coat of a shadowed soldier at the same instant",
+  "setting": "on a river wharf among mooring posts and coiled rope, in morning mist with a low yellow sun behind the masts",
+  "mood": "Neat and doubled: two bright bars of steel in soft yellow morning light."
+ },
+ "card/backhand": {
+  "subject": "a sword arm whipping back outwards across the body in a backhand cut, knuckles leading and the slim blade trailing in a flat arc that catches a shadowed foe under his raised arm",
+  "setting": "inside a timber barn, with bars of dusty daylight slanting through gaps in the plank wall onto straw",
+  "mood": "Offhand and stinging, the return of a stroke already made. Striped, dusty light."
+ },
+ "card/stepin": {
+  "subject": "a pair of light leather boots seen low and close, one foot planted and the other springing back out of reach, as the point of an enemy's sword stabs down into the planks exactly where that foot stood",
+  "setting": "on the plank floor of a mill, dusted pale with flour that shows the scuffed tracks of quick steps, with sacks behind and daylight from an open door",
+  "mood": "Nimble and exact: in, and out again before the answer. Pale floury daylight."
+ },
+ "card/closein": {
+  "subject": "a hooded fighter ducking low under the long shaft of an enemy's spear and running in along it, seen from behind, knife held low and ready, towards the shadowed spearman at its far end",
+  "setting": "on a dyke road above grey mudflats, in a hard wind under a tall sky of torn pale and slate-blue cloud",
+  "mood": "Bold and sudden: the distance is gone before he can use it. Cold windy daylight."
+ },
+ "card/flurry": {
+  "subject": "a slim sword in one fist cutting so fast that it shows three times over as a fan of three bright strokes, driving a shadowed shield-bearer backwards with his shield arm flailing",
+  "setting": "in a market square at night in heavy rain, with torches guttering under the eaves and their light broken on the wet cobbles",
+  "mood": "A storm of small blows, breathless and bright. Torchlight scattered in the rain."
+ },
+ "card/keepmoving": {
+  "subject": "a light-footed fighter in a short cloak darting sideways at a run, body leaning hard into the turn and one hand brushing the ground for balance, as the sword of a slow armoured foe cuts the air well behind",
+  "setting": "on the raked sand of a walled yard, with the curved track of running feet in the sand and long warm evening shadows",
+  "mood": "Restless and teasing: never where he looks. Long warm evening shadows."
+ },
+ "card/grudge": {
+  "subject": "a hand slowly stroking a whetstone along the edge of a long knife held across a knee, the grip tight and patient",
+  "setting": "in the shadowed corner of a tavern, with the unaware back of one seated man lit by the hearth fire on the far side of the room",
+  "mood": "Cold, nursed, unforgiving: it has waited a long time for this. Firelight far off, one glint on the edge."
+ },
+ "card/thirdcut": {
+  "subject": "a slim sword sweeping right through in a deep finishing cut across the body of a shadowed swordsman, whose leather shield, lifted too late, already shows two fresh shallow slashes side by side",
+  "setting": "on the frost-white grass of a churchyard among leaning gravestones, at first light under a pale green dawn sky",
+  "mood": "Certain and conclusive: the first two only asked. Cold clear dawn light on the blade."
+ },
+ "card/needlework": {
+  "subject": "a needle-thin dagger held delicately between fingers and thumb, pricking in short quick stabs, with a neat row of four small dark punctures already down the quilted sleeve of a shadowed foe's arm",
+  "setting": "in a cloth market under an awning, with hanging lengths of dyed cloth dim behind in soft shaded daylight",
+  "mood": "Precise and almost dainty, and cruel. Soft daylight with a fine glint on the point."
+ },
+ "card/springback": {
+  "subject": "a lithe hooded fighter caught in mid-air in a backward leap, knees tucked up and two knives crossed in front of the chest, as the long blade of a shadowed guard's halberd sweeps through the empty space beneath",
+  "setting": "on the wet slates of a town roof beside a chimney, under a night sky with a thin moon and racing cloud",
+  "mood": "Springy and gone: out of reach before the answer comes. Thin moonlight on wet slate."
+ },
+ "card/findbeat": {
+  "subject": "the tip of a light sword tapping against the middle of an enemy's heavy broad blade, steel just touching steel, the light sword held loose and easy in a gloved hand, the heavy blade slow and stiff",
+  "setting": "in a sunlit cloister walk, with a row of stone arches and a patch of bright grass behind at noon",
+  "mood": "Listening and playful: every fight has a tune, and his is slow. Clear warm noon light."
+ },
+ "card/doubleback": {
+  "subject": "a hooded runner swinging sharply round a timber post by one outstretched hand to come straight back along the same line, cloak flying wide, a long knife ready in the other hand",
+  "setting": "in a covered market hall between rows of posts, with a shadowed foe still looking the wrong way and dusty light from the open side",
+  "mood": "Sly and economical: the same cut, because it worked. Dusty sidelong daylight."
+ },
+ "card/emptyhand": {
+  "subject": "an open, empty hand flung back with the fingers spread wide, large and near, while beyond it the same fighter's other hand drives one last long knife forward with the whole body behind it, the knife sheaths at the belt all hanging empty",
+  "setting": "in a dry ditch below a town wall, with a shadowed foe taking the thrust under a hazy yellow afternoon sky",
+  "mood": "All in: nothing held back, because nothing is left. Hot hazy light."
+ },
+ "card/quicken": {
+  "subject": "a hooded figure striding swiftly and easily through rain whose drops hang still in the air as round beads of water, passing close beside an enemy's thrown spear that hangs stopped in mid-flight",
+  "setting": "in a stable yard where a shadowed soldier stands frozen in the middle of his throw, in pale flat storm light under a violet-grey sky",
+  "mood": "Uncanny and calm: the world has slowed, and one figure has not. Pale, held storm light."
+ },
+ "card/rhythm": {
+  "subject": "a slim sword spun by a loose, easy wrist in a flowing figure of eight, its path hanging in the air as one bright looping ribbon in front of a fighter seen from behind who walks forward without hurry",
+  "setting": "in the sanded fencing yard of a garrison at blue dusk, lit by a brazier, with wooden practice posts behind",
+  "mood": "Fluent and sure, a tune found at last. Firelight runs round the turning blade."
+ },
+ "card/whirl": {
+  "subject": "a fighter spinning at full speed, seen a little from above, arms flung wide with a blade in each hand so that the two blades trace one bright ring, cloak flying out flat, a circle of shadowed foes jerking back from it",
+  "setting": "at a crossroads at night, on trampled earth ringed by dropped torches still burning on the ground",
+  "mood": "Wild and dizzy: even the one who spins cannot say where it lands. Scattered torchlight from below."
+ },
+ "card/insidereach": {
+  "subject": "a long dagger held point-up, close and low, at the gap under the arm of a shadowed knight's breastplate, while the fighter's other hand pins the knight's sword wrist so that his long blade sticks out uselessly past the fighter's shoulder",
+  "setting": "where the two are jammed chest to chest in the narrow archway of a gatehouse, with hard pale daylight behind the two dark bodies",
+  "mood": "Too close for his sword, close enough for yours. Tight and breathless, edged with pale light."
+ },
+ "card/nevertwice": {
+  "subject": "a hooded figure running flat out, seen from the side, past a high plank fence in which a row of five arrows stands stuck, each a stride behind the last, the nearest one still quivering just behind the runner's heel",
+  "setting": "beside a stockyard at the edge of a town, in long red-gold evening light with the runner's shadow thrown ahead",
+  "mood": "Elusive and exhilarated: every shot lands where the runner just was. Long warm evening light."
+ },
+ "card/thousand": {
+  "subject": "a big helmeted warrior sinking to his knees, his shield, his mail and his surcoat scored all over with countless thin fresh cuts, as a slim sword flicks in from the side to lay one more across him",
+  "setting": "in a ring of trampled straw in an inn yard at dusk, lit red by a brazier, with a shadowed crowd beyond",
+  "mood": "Patient and pitiless: no one of them would have killed him. Red brazier light on a hundred small cuts."
+ }
+}
