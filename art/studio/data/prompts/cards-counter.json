@@ -1,0 +1,102 @@
+{
+ "card/deflect": {
+  "subject": "a long knight's shield of scarred limewood held at a slant on a mail-clad arm, a falling sword stroke glancing off its face in a spray of splinters and sliding harmlessly down past the shoulder",
+  "setting": "on a bare hill pasture in drizzle, with the dim swordsman carried forward by his own missed blow, under a low slate-grey sky",
+  "mood": "Cool and practised: the blow is turned aside and spends itself on the air. Cold grey daylight on wet wood and steel."
+ },
+ "card/countercut": {
+  "subject": "a short straight sword whipping up in a rising cut from behind the edge of a lifted shield, its bright edge about to land on a dim axeman still bent double over his own spent stroke",
+  "setting": "on a ploughed field, with the axe head buried in a furrow and clods of earth flying, under a heavy noon sky of grey cloud banks",
+  "mood": "Swift and exact: his blow has failed, and this one comes back before he can rise. Hard flat daylight on the blade."
+ },
+ "card/riposte": {
+  "subject": "a longsword that has just knocked an enemy's blade aside at the crossguard, now driving its point straight on along that blade toward the chest behind it, two gauntleted hands on the grip",
+  "setting": "in a walled garden among bare bean poles in thin rain, with the dim opponent leaning back too late, under a grey sky heavy with rain",
+  "mood": "Parry and thrust in a single beat: clean, quick and cold. The two blades shine wet."
+ },
+ "card/standsquare": {
+  "subject": "a man-at-arms in chain mail seen from the side in a deep braced stance, front knee bent and back leg driven straight into the mud like a prop, his tall shield held dead upright before him with his shoulder set against it",
+  "setting": "in the middle of a rutted road, with a dim knot of spearmen charging in from the far side, three strides off, under a low storm-grey sky",
+  "mood": "Immovable and unhurried: feet set, weight down, everything behind the shield. Cold light on mail and wet boards."
+ },
+ "card/shieldrim": {
+  "subject": "the iron-bound rim of a round wooden shield driven edge-first up under the chin of an enemy's open-faced helmet, snapping the helmeted head back, the fist and forearm behind the shield punching through",
+  "setting": "in a sunken lane between high hedge banks, with yellow leaves underfoot and the enemy's dim body lifted onto his heels, in thin low autumn sunlight",
+  "mood": "Short, ugly and quick: the shield's edge used as a blade. A hard glint of low sun on the iron rim."
+ },
+ "card/matchhim": {
+  "subject": "a broad wooden shield heaved overhead on both mail-clad arms to meet a great two-handed war hammer at the bottom of its fall, the hammer head stopped dead on the boards and the bearer's knees bent under the shock",
+  "setting": "on the floor of a slate quarry, among split grey slabs, with the dim giant shape of the hammer man above, in low yellow evening light",
+  "mood": "Strength met with equal strength: as much shield as the blow asks, and it holds. Low yellow light on grey stone."
+ },
+ "card/givenothing": {
+  "subject": "a closed steel helm seen close from the front, sunk low behind the top edge of a shield so that only its dark eye-slit shows above the rim, a levelled sword point resting on the rim beside it",
+  "setting": "on a narrow mountain path with bare rock rising close on both sides, in snow falling thick out of a low iron-grey winter sky",
+  "mood": "Closed, patient and watchful: nothing offered, nowhere to strike. Thin cold light on steel."
+ },
+ "card/staybehind": {
+  "subject": "a thrown clay pot of burning pitch bursting against the face of a broad wooden shield, flames splashing wide round its iron rim, and the soldier behind it hunched small on one knee, wholly inside the shield's black shadow",
+  "setting": "in the gateway of a burning fort at night, seen from the side, with smoke rolling under the arch and embers on the ground",
+  "mood": "Small, stubborn and safe: everything that matters is behind the boards. Fierce orange firelight, and one black shadow."
+ },
+ "card/catch": {
+  "subject": "a mail-clad hand clamped hard round the wooden shaft of a thrust spear just behind its head, the bright point stopped a hand's breadth from a chest in chain mail",
+  "setting": "at the edge of a marsh, with tall dark reeds behind and grey morning mist on the water, and the dim spearman stretched off balance at the far end of his own spear",
+  "mood": "Stopped cold: the thrust is caught, and he has left himself wide open. Cold misty light on the spear point."
+ },
+ "card/wearhim": {
+  "subject": "a wooden shield hacked with a dozen fresh cuts but whole, held steady on a mail-clad arm, and beyond its rim a big swordsman bent double and gasping, leaning his weight on his notched sword",
+  "setting": "on trampled snow littered with wood chips, the breath of both men steaming, under a low lid of dark grey winter cloud",
+  "mood": "Dogged and patient: every blow he threw cost him, and he has spent nearly all. Flat cold winter light."
+ },
+ "card/stopthrust": {
+  "subject": "a straight sword driven point-first at full reach into the open side of a huge axeman, whose two-handed axe is still swung high above his head at the top of its arc",
+  "setting": "on a grassy hillside, the axeman a dim towering shape against a tall storm-dark sky with one pale band along the horizon",
+  "mood": "Cold nerve and timing: the bigger the swing, the longer he stands open. Pale light along the blade."
+ },
+ "card/rollwith": {
+  "subject": "a round-topped steel helmet turning with a mace blow that glances off its crown in a streak of sparks, the helmeted head and mail-clad shoulders beneath already ducking and rolling away with the swing",
+  "setting": "in the thick of a melee in a forest clearing at dusk, with the dim mace arm sweeping on past and struggling shapes behind under a dim violet evening sky",
+  "mood": "Loose, practised and unhurt: go where the blow sends you and arrive in one piece. Bright sparks on dented steel in failing light."
+ },
+ "card/dropshield": {
+  "subject": "a long knight's shield rammed face-first at a dead run into the chest of a dim spearman, lifting him off his feet, the charging bearer's mail-clad shoulder and lowered helmet packed in behind the boards",
+  "setting": "on the wet planks of a drawbridge, seen from the side, under the dark timbers of a gatehouse, with river fog below and the dropped spear spinning away",
+  "mood": "Blunt and heavy: twelve pounds of wood and iron with a running man behind it. Grey foggy daylight."
+ },
+ "card/answer": {
+  "subject": "a sword coming down in a full overhand stroke from behind a raised shield onto the crest of an attacker's helmet, at the very instant his own blade rebounds useless from the shield's face",
+  "setting": "on top of a castle wall between stone battlements, in a high wind under a hard clear cold blue sky",
+  "mood": "Prompt and final: he asked, and this is what comes back. Bright cold sunlight on the falling blade."
+ },
+ "card/digin": {
+  "subject": "a soldier in chain mail standing waist-deep in a freshly dug ditch, driving a sharpened stake into the heaped earth before him with a heavy wooden mallet, his shield propped beside a row of stakes already set",
+  "setting": "at the edge of a bare field, with the small fires of an enemy camp far off under a dull red dusk sky",
+  "mood": "Patient and workmanlike: a ditch, a stake and time. The last red light on fresh earth and raw wood."
+ },
+ "card/giveback": {
+  "subject": "a battered shield with a snapped-off axe head still stuck fast in its boards, brought down in both hands on the helmet and shoulders of a dim axeman and driving him to his knees, the splintered axe haft dropping from his fists",
+  "setting": "in a trampled farmyard beside a stone well, under a sullen yellow-grey sky thick with smoke",
+  "mood": "Heavy and deserved: everything the shield has taken comes back at once. Smoky yellow light on scarred wood and iron."
+ },
+ "card/exactlyenough": {
+  "subject": "a small round steel buckler, a fist shield hardly wider than two hands, held out at arm's length in a leather-gloved fist, stopping the point of a lunging sword dead on the iron dome at its centre",
+  "setting": "on a dusty threshing floor before an open barn door, with the dim swordsman stretched full length in his lunge behind his blade, in clear hard morning sunlight",
+  "mood": "Spare and precise: not a finger more than the blow needs. Clear hard sunlight on the little shield."
+ },
+ "card/lowernothing": {
+  "subject": "a man-at-arms climbing a siege ladder, seen from the side and below, one fist on the rung above him and his shield held flat over his head on a shaking arm, stones and arrows bursting on its boards",
+  "setting": "against the wet grey face of a town wall, in driving rain under a low leaden sky",
+  "mood": "Burning, aching and unyielding: the arm shakes, and the shield stays where it is. Cold grey rain light."
+ },
+ "card/wallremembers": {
+  "subject": "a tall helmeted sentinel standing square with his back to an ancient stone rampart, his great shield planted before him, so grey with dust that man and shield seem part of the stonework, broken blades and spent arrows heaped at his feet",
+  "setting": "at the foot of a siege-scarred castle wall pitted by catapult stones, which rises out of view above him, in cold blue-grey dawn light",
+  "mood": "Ancient, silent and indifferent: stone has a long memory and no opinions. Cold even dawn light."
+ },
+ "card/breakonit": {
+  "subject": "a rider's long wooden lance bursting into splinters against the face of a great shield planted in the ground, the shield and the braced mail-clad shoulder behind it standing firm",
+  "setting": "on a stone sea causeway, with the dim shape of horse and rider reeling behind and surf breaking white on black rocks under a storm-dark sky",
+  "mood": "Still as a rock in the tide: he does the work, and breaks himself on it. Stormy light on flying splinters."
+ }
+}

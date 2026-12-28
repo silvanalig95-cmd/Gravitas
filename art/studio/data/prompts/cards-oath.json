@@ -1,0 +1,102 @@
+{
+ "card/firstblow": {
+  "subject": "a longsword flashing out of its scabbard and straight into a rising cut in one motion, the bright blade already half-way through the stroke, the empty scabbard still gripped in the left hand",
+  "setting": "on a dew-wet duelling ground at daybreak, with the dim opponent only now lifting his own sword, under a dawn sky still deep blue overhead with a rim of red sun on the horizon",
+  "mood": "Bold and sudden: the fight is one heartbeat old, and this stroke opens it. Clean early light along the steel."
+ },
+ "card/cleanhands": {
+  "subject": "a pair of strong bare hands lifted dripping from a pewter basin of clear water, palms open and clean, bright drops falling from the fingers, the chain-mail sleeves pushed back from both wrists",
+  "setting": "over a camp table with a folded white linen towel and a sheathed sword lying on it, inside a tent filled with bright morning sun through the canvas",
+  "mood": "Clear and unashamed: nothing on these hands that needs hiding. Bright, clean morning light."
+ },
+ "card/vowshield": {
+  "subject": "a helmeted knight in a white surcoat holding his shield close before his chest, his bare right hand laid flat on its white-painted face in a vow, his visored head bowed over its top edge",
+  "setting": "on the trampled grass of a war camp in the early morning, with a blue banner stirring on its staff behind him under a high cold blue sky streaked with cloud",
+  "mood": "Solemn and sure: a promise made on the shield, and the shield already in its place. Clear light on white."
+ },
+ "card/fairstroke": {
+  "subject": "a longsword swung in a clean level cut from the shoulder, two gauntleted hands on the grip, the bright blade landing square on the shield of an opponent who stands ready and facing",
+  "setting": "on a roped duelling ground of open grass, with a row of dim watchers beyond the ropes, under a high clear blue noon sky",
+  "mood": "Open and honest: face to face, in full view, nothing hidden. Bright noon light on the blade."
+ },
+ "card/straight": {
+  "subject": "a knight in a white surcoat seen from behind at a dead run, his longsword levelled point-first in both hands like a lance, his cloak streaming straight back",
+  "setting": "down the middle of a long straight avenue of bare poplars, toward one dim armed figure waiting at its far end, under a wide wind-swept grey-blue sky",
+  "mood": "Headlong and without guile: the shortest road, taken at full speed. Clear cold light on the levelled blade."
+ },
+ "card/nostepback": {
+  "subject": "a knight's two armoured feet planted wide in churned earth, the heels set hard against a line scored in the ground by a sword point, the lower tip of his shield grounded beside them",
+  "setting": "seen low and close on a narrow ridge path, with the ground falling away into mist behind the heels and a dim rank of spears coming on in front under a low lid of grey morning cloud",
+  "mood": "Stubborn and spoken aloud: this far, and not one step further back. Cold clear morning light on scuffed steel."
+ },
+ "card/givenword": {
+  "subject": "a bare right hand laid flat on the lid of a small house-shaped reliquary casket of gilded bronze, the left hand closed round the hilt of the sheathed sword beside it, a strip of blue cloth knotted round the right wrist",
+  "setting": "on the white cloth of a field altar set up under an old oak, with a blue banner hanging behind in bright morning sun",
+  "mood": "Firm and binding: a word given aloud, and from now on carried into every stroke. Bright warm morning light on gold and steel."
+ },
+ "card/weightword": {
+  "subject": "the flat of a bright sword blade laid on the chain-mail shoulder of a kneeling knight, seen close from the side, his mail-hooded head bowed low under it and his back braced as if the steel weighed like stone, a lord's ringed hand on the hilt",
+  "setting": "in a castle hall hung with blue banners, with tall windows of clear morning light behind the two of them",
+  "mood": "Grave and steadying: a few words, and he will carry them like armour. Clear morning light on the blade."
+ },
+ "card/challenge": {
+  "subject": "a steel gauntlet flung down, caught in the air a hand's breadth above the dust, and above it the bare hand that threw it, still stretched out toward a dim armoured man",
+  "setting": "in a castle yard at noon, inside a wide ring of dim watching townsfolk, with the challenged man stopped in mid-step across the yard, under a bright blue sky with high white cloud",
+  "mood": "Loud, public and impossible to ignore: by name, with people watching. Hard noon light on the falling steel."
+ },
+ "card/swornstroke": {
+  "subject": "a longsword in two gauntleted hands at the bottom of a great downward stroke, smashing an opponent's raised blade down and aside and carrying on into the shoulder of his mail, a strip of blue cloth streaming from the sword's crossguard",
+  "setting": "in the front line of a battle, beneath a blue banner, with the dim enemy buckling at the knees under a blue sky swept with torn white cloud",
+  "mood": "Heavy with every promise kept: the weight of them is behind the edge. Bright daylight on the falling blade."
+ },
+ "card/witnesses": {
+  "subject": "a sword held high by the blade in a mail-clad fist, hilt upward like a cross, raised above a crowd of dim upturned heads as an oath is sworn aloud",
+  "setting": "on the steps of a stone cross in a town square, with roofs and a church tower behind under a clear windy blue sky",
+  "mood": "Proud and irrevocable: said where everyone can hear, so it cannot be unsaid. Bright open daylight on the lifted hilt."
+ },
+ "card/vigil": {
+  "subject": "an armoured knight kneeling with his mail-hooded head bowed, seen from the front between two altar candles burnt down to stubs in pools of wax, his unsheathed longsword lying across his two raised open palms",
+  "setting": "in a small chapel in the last hour of the night, with the dark of the chapel deep behind him, lit only by the two low flames",
+  "mood": "Wakeful and still: a whole night on his knees with the sword. Two low warm flames in a great dark."
+ },
+ "card/shieldweak": {
+  "subject": "a white-painted knight's shield swung wide on a mail-clad arm to cover a ragged child crouching behind the knight's legs, an arrow striking the shield's face and a second already standing in it",
+  "setting": "in the lane of a burning village, with dim raiders at its far end, under a smoke-dark orange evening sky",
+  "mood": "Fierce and protective: somebody behind him cannot run, so he does not. Firelight on the white shield."
+ },
+ "card/vengeance": {
+  "subject": "a rain-wet longsword swung in a wide level cut by a knight seen from behind, his torn surcoat dark with his own blood at the shoulder, a black mourning band knotted round his sword arm",
+  "setting": "beside a fresh grave mound with a rough wooden cross, at a dim figure reeling back from the blade, in driving rain under a low dull red dusk sky",
+  "mood": "Long-awaited and grim: sworn over a grave, and paid at last. Red dusk light on wet steel."
+ },
+ "card/oath": {
+  "subject": "a white-painted war shield held high and steady on a locked mail-clad arm while a sword, an axe and a spear point all land on its face at once, a strip of blue cloth knotted round the wrist",
+  "setting": "in the thick of a battle, with dim helmets and weapon hafts crowding in from every side, under a bright cold blue sky",
+  "mood": "Unshakeable: it was sworn on the shield, so the shield stays up. Bright cold light on scarred white boards."
+ },
+ "card/herestand": {
+  "subject": "a helmeted knight standing with feet apart on the crown of a small bare knoll, his longsword driven upright into the turf before him and both gauntleted hands folded on its pommel, his cloak snapping sideways in the wind",
+  "setting": "with a dim enemy army spread across the plain below and coming on, under a wide wind-torn sky of blue and white cloud",
+  "mood": "Defiant and settled: this ground and no other, come and move him. High clear windy light."
+ },
+ "card/quarter": {
+  "subject": "a knight's open left hand reaching down to a beaten swordsman on his knees, the knight's sword held low in his other hand with its point turned away to the ground",
+  "setting": "on trampled battlefield grass, with the beaten man's dropped sword lying between them, in soft late afternoon sun under a clearing blue-grey sky",
+  "mood": "Merciful and weary: the fight is won, and the killing is left undone. Soft warm late light on the open hand."
+ },
+ "card/unbroken": {
+  "subject": "an unbroken line of overlapping white shields locked rim over rim, seen from the front at a slant, each one held up by the next, arrows glancing off and snapping against the boards",
+  "setting": "on an open field, with helmets dim above the shields' rims and a blue banner over them, under a blue sky ribbed with high white cloud",
+  "mood": "Whole and holding: each word kept holds up the next. Clear daylight on a wall of white shields."
+ },
+ "card/unbrokenword": {
+  "subject": "a flawless bright longsword held straight up overhead in both gauntleted hands at the very top of a great stroke, a cluster of knotted cords in many colours streaming from its crossguard, the rising sun flashing along its whole length",
+  "setting": "above a field of battle, with the dim enemy line shrinking back below, as the sun breaks over far hills under a tall clear golden morning sky",
+  "mood": "Radiant and overwhelming: eight promises, all of them kept, all at once. Golden sunlight blazing on the blade."
+ },
+ "card/keptatlast": {
+  "subject": "a gaunt hand in a worn chain-mail sleeve, scarred and road-stained, laying a small tarnished silver ring into the open wrinkled palm of an old woman's waiting hand",
+  "setting": "on the threshold of a cottage door at evening, with warm hearth light spilling out over the two hands and a long empty road dim behind under a soft gold sunset sky",
+  "mood": "Late, humble and whole again: late is not the same as never. Warm hearth light on the two hands."
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "card/psalm": {
+  "subject": "a small worn leather psalter, a book of psalms, held open in two rough hands before the chest of a hooded penitent, whose lips below the shadow of the hood are parted in song",
+  "setting": "in a stone cloister walk at first light, with a candle burning on the ledge beside him and the first gold of dawn showing between the dim arches behind",
+  "mood": "Steady and sheltering: the sung words hold the dark off. Warm candlelight on the pages and the hands."
+ },
+ "card/miserere": {
+  "subject": "a barefoot penitent in a coarse grey robe lying full length face down on the flagstones, forehead to the stone and both arms stretched out before him, the rope belt trailing at his side",
+  "setting": "at the foot of the steps of a bare chapel altar, in a single shaft of warm morning sunlight from a high window, with the rest of the chapel dim",
+  "mood": "A plea for mercy, and mercy given: the warm light lies full on him."
+ },
+ "card/rebuke": {
+  "subject": "an open hand thrust out flat, palm forward, at the end of a lean straight arm in a ragged wool sleeve, seen from behind the arm, and before it a dim swordsman checked in mid-stride with his head snapped back as if struck",
+  "setting": "in the gateway of a walled churchyard, in slanting rain under a low slate-grey sky",
+  "mood": "Sharp and commanding: the word hits like a blow. Cold daylight on the outstretched hand."
+ },
+ "card/holdlight": {
+  "subject": "a tall thick wax candle held up high in both hands by a hooded penitent seen from behind, its flame standing straight and wide in a wind that tears at his sleeves and robe",
+  "setting": "on a bare moor road at night, where three dim armed shapes at the edge of the glow turn their heads away and throw up their arms against it",
+  "mood": "Brave and steady: one warm flame that the wind cannot move, and the dark gives ground before it."
+ },
+ "card/response": {
+  "subject": "a hooded monk risen to his feet in a carved oak choir stall, head lifted and mouth open in a sung answer, one hand gripping the edge of the stall, his eyes lost in the shadow of the hood",
+  "setting": "between two rows of seated, bowed monks in the dark of an abbey church, under a single hanging oil lamp",
+  "mood": "Quick and sure: the call was given, and one clear voice gives it back. A small warm lamp in a great dark."
+ },
+ "card/dirge": {
+  "subject": "three hooded mourners standing shoulder to shoulder with bowed heads, only their open singing mouths and chins showing under the black hoods, each holding a thin burning taper in both hands",
+  "setting": "in a low bone vault under a church, with stacked skulls and long bones dim in the wall niches behind them, the three small flames the only light",
+  "mood": "Slow, low and ill-omened: a song for the dead, sung at a living man. Very little light."
+ },
+ "card/lesson": {
+  "subject": "a great leather-bound book lying open on a sloping oak reading desk, a monk's hand turning one heavy page over while a finger of his other hand keeps the place",
+  "setting": "in a small stone library room, with daylight from a narrow window falling across the desk and a shelf of chained books dim behind",
+  "mood": "Quiet and intent: something learned, and more to come on the next page. Clear cool daylight from the window."
+ },
+ "card/sermon": {
+  "subject": "a preacher's clenched fist hammering down on the rail of a wooden pulpit, the wide wool sleeve flying back from a sinewy forearm, a brass candlestick leaping from the blow",
+  "setting": "high above a dark crowd of bowed heads in a stone church, with tall candles shaking at the pulpit's corners",
+  "mood": "Thunderous and hard: every word lands on the crowd below with full weight. Fierce candlelight from beneath."
+ },
+ "card/penance": {
+  "subject": "a penitent climbing a flight of worn stone steps on his bare knees, seen close from behind, the coarse grey robe hitched up over scraped raw knees and the soles of his bare feet turned up behind him",
+  "setting": "on the snow-dusted steps of a hilltop shrine, with a stone cross dim at the top under a low iron-grey winter sky",
+  "mood": "Grim, willing and exact: each step paid for, and counted aloud. Cold flat winter light."
+ },
+ "card/amen": {
+  "subject": "two weathered hands pressed flat together palm to palm, fingertips upward, in the frayed wool sleeves of a penitent, a string of dark wooden prayer beads hanging from the thumbs",
+  "setting": "close before a bowed hooded head in deep shadow, with one candle burning low on a stone window sill behind",
+  "mood": "Calm and complete: the last word said, and a breath taken before the next. Soft warm candlelight."
+ },
+ "card/martyr": {
+  "subject": "a hooded penitent standing barefoot with both arms spread wide and palms open, seen from the front, head bowed so that the hood hides all but the chin, his torn robe showing a chest and forearms bound in old bloodstained linen",
+  "setting": "in the middle of a village street, with the levelled spear points of dim soldiers reaching in from both sides and stopping short of him, under a break of pale gold light in heavy storm cloud",
+  "mood": "Unbowed and strangely at peace: every wound he carries is one more thing that cannot move him. Pale gold light from above."
+ },
+ "card/bell": {
+  "subject": "a great bronze church bell swung hard over to one side on its timber beam, the iron clapper striking the rim, the thick bell rope below it hauled taut by two straining hands",
+  "setting": "in an open stone belfry at night, with a thin moon in torn cloud behind the arches and, far below, a graveyard of leaning crosses",
+  "mood": "Loud, cold and final: the sound the dead were buried to. Moonlight on the bronze."
+ },
+ "card/blessblade": {
+  "subject": "a bright sword blade laid across the mossy stone rim of a holy well, a hand in a frayed wool sleeve shaking a wet sprig of green herb over it so that bright drops of water run along the steel",
+  "setting": "at a roadside spring in the early morning, with a small wooden cross hung with rags above the well and wet ferns behind, under a soft gold dawn sky barred with cloud",
+  "mood": "Quiet and solemn, with a hard promise in it: water, a word, and the edge means it. Soft gold morning light on wet steel."
+ },
+ "card/compline": {
+  "subject": "a hooded penitent kneeling beside a narrow straw bed in the dark, forehead resting on clasped hands, a thin thread of smoke rising from a candle just put out on the stool beside him",
+  "setting": "in a bare stone monk's cell at night, with cold blue moonlight falling through one small barred window across the floor and his bowed back",
+  "mood": "Hushed and safe: the last prayer of the day, said under the breath. Only blue moonlight."
+ },
+ "card/judgement": {
+  "subject": "a pair of iron balance scales held high in a bony fist from a wide wool sleeve, tipped hard over, one pan plunging down and the other flung up empty, the chains snapped taut",
+  "setting": "on the steps before a dark church door, above a dim armed man who has fallen to his knees, under black thunderheads split by one gap of hard pale light",
+  "mood": "Final and terrible: everything said so far was the charge, and now it is weighed. A hard pale light from above."
+ },
+ "card/layhands": {
+  "subject": "two bare open hands laid flat, side by side, on the bandaged ribs of a wounded man lying on straw, pressing gently, the rough wool sleeves pushed back to the elbows",
+  "setting": "in the long hall of a pilgrims' hospital, the wounded man's head turned away into shadow, with warm afternoon sunlight from a high window falling on the hands",
+  "mood": "Gentle and strange: it should not work, and it does. Warm sunlight rests on the hands."
+ },
+ "card/castout": {
+  "subject": "a small wooden cross held out in a steady fist, and before it a thin black smoke-like shape with two pale eyes twisting away upward and fleeing through the smoke hole of a thatched roof",
+  "setting": "inside a dark peasant hut, lit red by the embers of the hearth, with a sick man's straw bed dim in the corner",
+  "mood": "Stern and uncanny: the thing was named and told to go, and it goes. Red ember light and deep shadow."
+ },
+ "card/sanctuary": {
+  "subject": "the heavy oak doors of a church swinging shut, a hooded monk's two hands dropping a thick wooden bar into the iron brackets across them",
+  "setting": "seen from inside the church, where rows of candles burn warm and bright, while a last slit of red torchlight and the shadows of armed men show between the closing doors",
+  "mood": "Safe at last: no blood on this floor, and that is the whole law. Warm bright candlelight within, and the threat shut out."
+ },
+ "card/requiem": {
+  "subject": "a tall hooded monk seen from behind, reading aloud from a great black book held open on both forearms, standing at the very brink of a freshly dug open grave",
+  "setting": "on a bare windy hill outside a town wall, beside a heap of fresh earth, with a dim armed man standing stock-still on the far side of the grave, under a low dull red dusk sky",
+  "mood": "Solemn and merciless: the mass for the dead, read over a man who is still standing. The last red light of the day."
+ },
+ "card/wholeoffice": {
+  "subject": "a great iron hoop set with a full circle of thick wax candles, hanging level on three chains, all but one of them burning, and a hooded monk below reaching up with a long lit pole to light the last",
+  "setting": "high in the dark of an abbey church, with the first blue-grey of dawn showing in a tall window behind",
+  "mood": "Vast, patient and unbroken: the whole round of the hours, kept without a gap. A full crown of warm flames in a great dark."
+ }
+}
