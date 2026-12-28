@@ -15,7 +15,7 @@ Write it so that a player who has never seen the word can act on it.
 2. **No images, no asides, no cleverness.** "The enemy gains 4 Guard." Not: "Gain 4 Guard: he steps back." If the image is good, it goes in the flavour line.
 3. **The reader is always the player.** "You" and "your" mean the player, on every card and in every explanation, also on an enemy's card.
 4. **The enemy is "the enemy".** Never "he", "she", "it", "they", "him", "his", "its" for the enemy in rules text: repeat "the enemy" or "the enemy's". This holds for one enemy, a pair, and a band alike.
-5. **One term for one thing**, always with a capital: Health (never Body), Guard, Effort, Nerve, Coin, Hex, Bleed, Fear, Weakened, Wound, Burden. "Damage" is what an attack deals; "lose Health" is what happens to whoever is hit. An "attack" is a card that deals damage; do not call it a blow, a strike, a hit, or a shot in rules text.
+5. **One term for one thing**, with a capital: Health (never Body), Guard, Effort, Nerve, Hex, Bleed, Fear, Weakened, Wound, Burden. Only coin is written small, because it is a thing and not a rule. "Damage" is what an attack deals; "lose Health" is what happens to whoever is hit. An "attack" is a card that deals damage; do not call it a blow, a strike, a hit, or a shot in rules text.
 6. **Numbers are digits.** "Up to 12 more", "for 2 rounds". Write a limit as "(up to 12 more)", not "to 12 more".
 7. **Short sentences in the order things happen.** One effect, one sentence. A condition comes first: "If you played no Guard card this round, ..."
 8. **No semicolons, no dashes joining clauses, no "and/or".** If a sentence needs one, it is two sentences.

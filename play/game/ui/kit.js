@@ -40,7 +40,7 @@ const ICONS = {
   // the kinds of card
   fight: F('M12.89 2.48L12.73 4.3L7.33 10.74L8.74 11.93L7.78 13.08L6.13 11.69L4.85 13.23L5.15 13.48L4.25 14.55L2.49 13.08L3.39 12L3.7 12.26L4.98 10.73L3.34 9.35L4.3 8.2L5.72 9.39L11.12 2.95Z', 'M3.11 2.48L4.88 2.95L10.28 9.39L11.7 8.2L12.66 9.35L11.02 10.73L12.3 12.26L12.61 12L13.51 13.08L11.75 14.55L10.85 13.48L11.15 13.23L9.87 11.69L8.22 13.08L7.26 11.93L8.67 10.74L3.27 4.3Z'),
   trick: F('M4.43 1.03a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8ZM4.43 2.83a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z', 'M7.08 6.02L12.6 11.54L11.54 12.6L6.02 7.08Z', 'M8.71 9.77L9.7 10.76L7.82 12.63L6.83 11.64Z', 'M10.41 11.47L11.54 12.6L9.1 15.04L7.97 13.91Z'),
-  companion: F('M9.8 3C11.8 4.4 13 6 13 7.8 13 8.8 12.7 9.6 12.2 10.2 14 10.9 15 12.4 15 15H4.6C4.6 12.4 5.6 10.9 7.4 10.2 6.9 9.6 6.6 8.8 6.6 7.8 6.6 6 7.8 4.4 9.8 3ZM9.8 5.8C8.8 5.8 8.3 6.9 8.3 7.9 8.3 8.9 9 9.6 9.8 9.6S11.3 8.9 11.3 7.9C11.3 6.9 10.8 5.8 9.8 5.8Z', 'M4.8 1.6C5.9 2.4 6.9 3.2 7.5 4.2 6.2 5.2 5.5 6.4 5.5 7.8 5.5 8.5 5.6 9.1 5.9 9.7 4.5 10.5 3.6 11.9 3.5 13.8H1C1 11.4 1.8 10 3.2 9.2 2.7 8.6 2.4 7.8 2.4 6.9 2.4 5.2 3.2 3 4.8 1.6Z'),
+  companion: F('M1.9 6.4V5.7L3.4 5C3.6 3.2 4.6 2.2 6 2.2S8.4 3.2 8.6 5L10.1 5.7V6.4Z', 'M3.6 7.3H8.4C8.3 9 7.4 10 6 10S3.7 9 3.6 7.3Z', 'M.9 15C1 12.4 2.3 10.9 4.4 10.6 5.4 11.2 6.6 11.2 7.6 10.6 9.7 10.9 11 12.4 11.1 15Z', 'M8.6 1.9C9 1.3 9.7 1 10.5 1 11.8 1 12.6 1.9 12.8 3.4L14.2 4V4.7H11.6C11.1 4.3 10.4 4.1 9.7 4 9.5 3.2 9.1 2.5 8.6 1.9Z', 'M11.6 5.6H12.7C12.6 7 12 7.9 10.9 8.1 11.4 7.5 11.6 6.6 11.6 5.6Z', 'M10 9.7C10.6 9.5 11.2 9.2 11.7 8.7 13.9 8.9 15.1 10.4 15.2 13H12.3C11.9 11.5 11.1 10.4 10 9.7Z'),
   burden: F('M4.6 7.2H11.4L14 14.6H2Z', 'M8 1.6a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8ZM8 3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z'),
   card: F('M4 1.5H12V14.5H4ZM8 5L10.2 8 8 11 5.8 8Z'),
   // the schools
@@ -70,6 +70,7 @@ const ICONS = {
   none: F('M8 1.4a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2ZM8 3.1a4.9 4.9 0 0 1 2.9 .95L4.05 10.9A4.9 4.9 0 0 1 8 3.1ZM8 12.9a4.9 4.9 0 0 1-2.9-.95L11.95 5.1A4.9 4.9 0 0 1 8 12.9Z'),
   law: F('M3 1.4H13V11.4H3ZM5 3.8V5H11V3.8ZM5 6.6V7.8H11V6.6Z', 'M5.8 12.8a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z'),
   man: F('M5 4.2C5 2.2 6.2 1 8 1S11 2.2 11 4.2L13.4 5.4V6.3H2.6V5.4Z', 'M5.2 7.2H10.8V8.2A2.8 2.8 0 0 1 5.2 8.2Z', 'M2.2 15C2.2 12.6 3.6 11.2 5.4 11L8 13 10.6 11C12.4 11.2 13.8 12.6 13.8 15Z'),
+  hound: F('M.7 4.6L1.9 4.3 4.2 7H9.6L10.9 4.6 11.2 1.7 12.7 3.2 13.9 3.5 15.6 4.8V6L13.4 6.7 12.8 9.4V14.9H11.3L11 11 6.9 10.4 6 12 6.5 14.9H4.9L4 12.3 3.2 10.4 2.7 8Z'),
   up: F('M8 1.4L14 8H10V14.6H6V8H2Z'),
   down: F('M8 14.6L14 8H10V1.4H6V8H2Z'),
   name: F('M8 1L10 5.8 15.2 6.2 11.2 9.6 12.4 14.8 8 12 3.6 14.8 4.8 9.6 .8 6.2 6 5.8Z'),
@@ -506,16 +507,17 @@ function stones(t) { const h = t === 4 ? 7 : 6.5; let x = '';
   if (t === 4) x += `<path d="M${n2(-h - 16)} 0L0 ${n2(-h - 3.4)}L${n2(h + 16)} 0L0 ${n2(h + 3.4)}Z" fill="#2b1658" stroke="#9a62ea" stroke-width=".7"/>` + facet(4, n2(-h - 8.6), 0, 3.2, true) + facet(4, n2(h + 8.6), 0, 3.2, true);
   return x + facet(t, 0, 0, h); }
 // A thing as a square tile, and always an element: its finished picture where there is one (a person cut to head and shoulders), else
-// its placeholder, else a plain tile with the first letter of its name. The tile is ruled in the colour of its rarity: one struck rule,
+// its placeholder, else a plain tile: gear with the sign of its slot, a follower with the sign of one, anything else with its first letter. The tile is ruled in the colour of its rarity: one struck rule,
 // a black line outside, a dark line against the picture; a legendary has a boss at each corner and its stone between two studs in the
 // lower rule, a mythic a royal-purple rule, a second line of opal, corner stones and the black opal.
 // kind: 'gear' | 'follower' | 'hero' | 'enemy' | 'place'. o.size: the side in points (96; under 70 the small cut). o.tier: the rarity (read from
 // the data for gear and followers). o.name: the name, where the data does not hold the thing. o.look: see Kit.final. o.cls, o.attrs: for the element.
+const SLOT_SIGN = { hand: 'hand', off: 'guard', body: 'mail', feet: 'feet', charm: 'charm', pack: 'pack' };   // gear without a picture shows the sign of its slot
 function tile(kind, id, o) { o = o || {}; const D = (root.Run && root.Run.D) || {}, F = X(), k = kind === 'foe' ? 'enemy' : kind, rec = (k === 'gear' ? D.gear : k === 'follower' ? D.followers : k === 'hero' ? D.heroes : k === 'enemy' ? F && F.FOES : k === 'place' ? D.places : null) || {}, R = rec[id] || {};
   const s = o.size || 96, sm = s < 70, t = Math.max(0, Math.min(4, o.tier != null ? o.tier : R.tier || 0)), name = o.name || R.name || '', of = k + '/' + id, fin = id != null && final(of, o.look), src = fin || id == null ? null : placeholder(k, id, t), inn = sm ? 2 : 3, w = s - 2 * inn, person = k === 'follower' || k === 'hero' || k === 'enemy';
   const pic = fin ? pix('', w, w, 1, '', '', of, o.look).replace('<canvas ', person ? '<canvas data-cut="head" ' : '<canvas ')
     : src && person ? `<span class="tp" style="left:${n2(-21 * w / 54)}px;top:${n2(-8 * w / 54)}px">${pix(src, 96, 128, n2(w / 54), '', '', false)}</span>`
-    : src ? pix(src, k === 'place' ? 364 : 96, k === 'place' ? 150 : 96, n2(k === 'place' ? w / 150 : w / 96), k === 'place' ? 'tpl' : '', '', false) : `<b class="tl-letter">${esc((String(name).replace(/^(the|a|an)\s+/i, '')[0] || '?').toUpperCase())}</b>`;
+    : src ? pix(src, k === 'place' ? 364 : 96, k === 'place' ? 150 : 96, n2(k === 'place' ? w / 150 : w / 96), k === 'place' ? 'tpl' : '', '', false) : k === 'gear' && SLOT_SIGN[R.slot] || k === 'follower' ? `<b class="tl-sign">${icon(k === 'gear' ? SLOT_SIGN[R.slot] : id === 'hound' ? 'hound' : 'companion')}</b>` : `<b class="tl-letter">${esc((String(name).replace(/^(the|a|an)\s+/i, '')[0] || '?').toUpperCase())}</b>`;
   const C = ['a', 'b', 'c', 'd'], more = t === 3 ? C.map(c => `<i class="cb ${c}"></i>`).join('') + `<svg class="st" width="44" height="16" viewBox="-22 -8 44 16"><path class="bed" d="M-20 0L-13.5-6.5H13.5L20 0L13.5 6.5H-13.5Z"/>${stones(3)}</svg>`
     : t === 4 ? '<i class="opal"></i>' + C.map(c => `<svg class="cs ${c}" width="10" height="10" viewBox="0 0 10 10">${facet(4, 5, 5, 3.3, true)}</svg>`).join('') + `<svg class="st" width="56" height="22" viewBox="-28 -11 56 22">${stones(4)}</svg>` : '';
   return `<span class="kit-tile r${t} k-${k}${sm ? ' z-s' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="--s:${s}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${pic}<i class="ov"></i></span>${more}</span>`; }
