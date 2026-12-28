@@ -6,7 +6,7 @@
 // QUESTS is the list. CONDITIONS is every kind of step condition used, so the game needs to know only those.
 // PROCESS is how to make more. quests.md is written from this file by make-rewards.js: change the data, not the page.
 // Reward ids are those of rewards.js. Enemy names are those of design/combat/catalogue.js and play/road/fight.js.
-// Numbers are set against the prototypes: a fight pays 10 to 30 coin, Body is 24 to 40, a place is 3 to 7 steps.
+// Numbers are set against the prototypes: a fight pays 10 to 30 coin, Health is 24 to 40, a place is 3 to 7 steps.
 // Tiers: 0 common, 1 uncommon, 2 rare, 3 legendary, 4 mythic. A quest’s tier is how seldom it is offered.
 (function (root) {
 'use strict';
@@ -30,7 +30,7 @@ const CONDITIONS = {
   deliver: { name: 'Deliver', says: 'Bring a thing or a person to a family of place.', fields: 'thing, to, late, on' },
   hold:    { name: 'Hold a burden', says: 'Keep a burden in the deck, or keep a number of them.', fields: 'burden, n, places' },
   refuse:  { name: 'Refuse', says: 'Turn down a thing the game offers: a door, a card, a service, a yield, a follower.', fields: 'what, n' },
-  pay:     { name: 'Pay', says: 'Hand over coin, Body, a card, or a thing.', fields: 'what, n, to' },
+  pay:     { name: 'Pay', says: 'Hand over coin, Health, a card, or a thing.', fields: 'what, n, to' },
   have:    { name: 'Have', says: 'Own a number of something at one moment.', fields: 'what (coin, followers, relics, cards, Wounds, Debts), n, at (the moment it is counted)' },
   use:     { name: 'Use', says: 'Take a kind of step or use a key.', fields: 'what (a service, a door kind, a key), n, at' },
   never:   { name: 'Never', says: 'A deed that must not be done while the quest runs.', fields: 'what, places' },
@@ -65,10 +65,10 @@ const mark = (at, r, text) => ({ at, ref: r || null, text: text || null });
 quest('ambition', 'every-kind-of-ground', 'Every Kind of Ground', 0, { line: 'See all of it before it goes. It is going.',
   hint: 'A wanderer’s aim. Pays for new ground and never for staying.', who: 'Yourself', step: 'start',
   steps: [s('Set foot in all ten families of place.', 'reach', { family: 'any', n: 10, distinct: true })],
-  measure: { of: 'Families of place entered', target: 10, marks: [mark(4, 'blessed-of-the-road'), mark(7, 'palmers-sandals'), mark(10, 'vagabonds-boots', 'And your greatest Body rises by 4.')] },
+  measure: { of: 'Families of place entered', target: 10, marks: [mark(4, 'blessed-of-the-road'), mark(7, 'palmers-sandals'), mark(10, 'vagabonds-boots', 'And your maximum Health rises by 4.')] },
   carry: { text: 'No burden. From the fourth mark on, entering a family you have already seen twice running costs 1 Nerve at the gate: you are restless.', rule: 'Lose 1 Nerve at the gate of a family entered twice running.' },
   fail: 'Cannot be failed. It can be outlived: the uncanny and the places under the ground are seldom offered early.', abandon: 'Ambitions are not abandoned.',
-  reward: [ref('vagabonds-boots'), txt('Greatest Body rises by 4.')], roads: 'Always the family not yet seen, whatever bars the road to it.' });
+  reward: [ref('vagabonds-boots'), txt('Maximum Health rises by 4.')], roads: 'Always the family not yet seen, whatever bars the road to it.' });
 quest('ambition', 'die-owing-nothing', 'Die Owing Nothing', 1, { line: 'Borrow like a lord. Pay like a peasant: in full.',
   hint: 'Take on debt and clear it, again and again. Pays in credit.', who: 'Yourself', step: 'start', needs: 'town',
   steps: [s('Clear 6 Debts by paying them. A Debt lifted by any other means does not count.', 'count', { of: 'Debts paid in coin', n: 6 })],
@@ -79,10 +79,10 @@ quest('ambition', 'die-owing-nothing', 'Die Owing Nothing', 1, { line: 'Borrow l
 quest('ambition', 'clean-hands', 'Clean Hands', 1, { line: 'Nobody dies. It is harder than it sounds, and it sounds hard.',
   hint: 'Win by breaking, never by killing, and never foully. Pays in mercy.', who: 'Yourself', step: 'start',
   steps: [s('End 12 fights with the enemy broken or yielded, and alive.', 'win', { what: 'any', n: 12, how: 'break' }), s('Never play a Foul card.', 'never', { what: 'A Foul card' })],
-  measure: { of: 'Enemies broken and let live', target: 12, marks: [mark(4, 'merciful'), mark(8, 'saints-reliquary'), mark(12, 'anointed', 'And every living enemy breaks 4 Body sooner.')] },
+  measure: { of: 'Enemies broken and let live', target: 12, marks: [mark(4, 'merciful'), mark(8, 'saints-reliquary'), mark(12, 'anointed', 'And every living enemy breaks 4 Health sooner.')] },
   carry: { text: 'A rule: kill an enemy who had broken, or play a Foul card, and the ambition is lost.', rule: 'No Foul card. No killing of the broken.' },
   fail: 'On the first Foul card or the first broken man killed, the ambition is gone and a Shame joins your deck.', abandon: 'Ambitions are not abandoned.',
-  reward: [ref('anointed'), txt('Every living enemy breaks 4 Body sooner.')], roads: 'Away from ruins, barrows and the uncanny: the Dead and the Fearless do not break, and a fight there adds nothing to the count.' });
+  reward: [ref('anointed'), txt('Every living enemy breaks 4 Health sooner.')], roads: 'Away from ruins, barrows and the uncanny: the Dead and the Fearless do not break, and a fight there adds nothing to the count.' });
 quest('ambition', 'a-company-of-my-own', 'A Company of My Own', 1, { line: 'One sword is a beggar. Five is a lordship.',
   hint: 'Gather followers and keep them through the worst. Pays in command.', who: 'Yourself', step: 'start', needs: 'town war outcast',
   steps: [s('Beat a boss with 4 followers beside you.', 'have', { what: 'followers', n: 4, at: 'a boss fight won' })],
@@ -107,7 +107,7 @@ quest('ambition', 'the-collector', 'The Collector', 2, { line: 'Old things, holy
 quest('ambition', 'a-name-in-stone', 'A Name in Stone', 1, { line: 'A chantry, and a priest paid to say your name until Judgement.',
   hint: 'Give a fortune to holy places. Pays after you would have liked.', who: 'Yourself', step: 'start', needs: 'holy',
   steps: [s('Give 150 coin, in all, at holy places.', 'pay', { what: 'coin', n: 150, to: 'holy places' })],
-  measure: { of: 'Coin given at holy places', target: 150, marks: [mark(50, 'shriven'), mark(100, 'saints-finger'), mark(150, 'unction', 'Without its cost: your greatest Body may still rise.')] },
+  measure: { of: 'Coin given at holy places', target: 150, marks: [mark(50, 'shriven'), mark(100, 'saints-finger'), mark(150, 'unction', 'Without its cost: your maximum Health may still rise.')] },
   carry: { text: 'Coin given is coin not spent on gear, wages or mending.', rule: 'Gifts only count at holy places.' },
   fail: 'Cannot be failed.', abandon: 'Ambitions are not abandoned.',
   reward: [ref('unction')], roads: 'A holy road whenever the purse is full, before a market can get at it.' });
@@ -134,7 +134,7 @@ quest('ambition', 'the-wolfs-head', 'The Wolf’s Head', 2, { line: 'If they are
   reward: [ref('wolfs-head')], roads: 'Places with laws that forbid and levy: towns, holds, cathedral closes. A wild place with a law that only helps is a wasted stay.' });
 quest('ambition', 'thirteen-curses', 'Thirteen Curses', 1, { line: 'Never lift a hand. Let them come apart by themselves.',
   hint: 'Fell enemies by curse alone. Pays in the old trade.', who: 'Yourself', step: 'start', needs: 'uncanny outcast',
-  steps: [s('Fell 13 enemies whose last loss of Body was to Hex.', 'win', { what: 'any', n: 13, with: 'The felling loss is Hex' })],
+  steps: [s('Fell 13 enemies whose last loss of Health was to Hex.', 'win', { what: 'any', n: 13, with: 'The felling loss is Hex' })],
   measure: { of: 'Enemies felled by Hex', target: 13, marks: [mark(4, 'hag-fork'), mark(8, 'small-words'), mark(13, 'night-mothers-tooth')] },
   carry: { text: 'From the first mark you are Witch-Named, with all that brings.', rule: 'Witch-Named from mark one.' },
   fail: 'Cannot be failed.', abandon: 'Ambitions are not abandoned.',
@@ -163,10 +163,10 @@ quest('ambition', 'seven-shrines', 'Seven Shrines', 0, { line: 'Seven, on foot. 
 quest('ambition', 'the-narrow-way', 'The Narrow Way', 1, { line: 'Own nothing. Then try to take it from me.',
   hint: 'Stay poor, on purpose, for a long road. Pays in what cannot be taxed.', who: 'Yourself', step: 'start',
   steps: [s('Pass 12 gates with 15 coin or less in your purse.', 'count', { of: 'Gates passed with 15 coin or less', n: 12 })],
-  measure: { of: 'Gates passed poor', target: 12, marks: [mark(4, 'pilgrims-scrip'), mark(8, 'vow-of-poverty', 'Offered free; taking it is your choice.'), mark(12, null, 'Your greatest Body rises by 6, and no law ever levies you again.')] },
+  measure: { of: 'Gates passed poor', target: 12, marks: [mark(4, 'pilgrims-scrip'), mark(8, 'vow-of-poverty', 'Offered free; taking it is your choice.'), mark(12, null, 'Your maximum Health rises by 6, and no law ever levies you again.')] },
   carry: { text: 'A rule: coin must be spent or given before the gate. Wages, mending and upgrades all have to be bought at once, never saved for.', rule: 'Arrive at gates with 15 coin or less.' },
   fail: 'A gate passed rich does not undo the count. It only does not add to it.', abandon: 'Ambitions are not abandoned.',
-  reward: [txt('Greatest Body rises by 6. No levy is ever taken from you again.')], roads: 'Places with something to spend on just before the gate, and laws that count the purse, which now find nothing in it.' });
+  reward: [txt('Maximum Health rises by 6. No levy is ever taken from you again.')], roads: 'Places with something to spend on just before the gate, and laws that count the purse, which now find nothing in it.' });
 
 // ======================================================================================================================
 // OATHS (10)
@@ -227,7 +227,7 @@ quest('oath', 'the-penitents-oath', 'The Penitent’s Oath', 1, { line: '“Thre
     s('Use no leech and no salve on the way.', 'never', { what: 'A leech’s service, or salve' })],
   carry: { text: 'The Hair Shirt takes your body slot until it is done: your armour goes in the pack or stays behind.', slot: 'body', thing: 'hair-shirt' },
   fail: 'Take it off and a Shame joins your deck.', abandon: 'The same as failing.',
-  reward: [ref('shriven'), txt('Greatest Body rises by 3, and the Hair Shirt is yours to keep or burn.')], roads: 'Three holy roads, unarmoured and unmended. The oath is offered only to those with a Guilt to lose.' });
+  reward: [ref('shriven'), txt('Maximum Health rises by 3, and the Hair Shirt is yours to keep or burn.')], roads: 'Three holy roads, unarmoured and unmended. The oath is offered only to those with a Guilt to lose.' });
 quest('oath', 'the-foundlings-promise', 'The Foundling’s Promise', 1, { line: '“Somewhere with a door that shuts. That is all she asked.”',
   hint: 'Take a child somewhere safe. She will change what you are allowed to walk into.', who: 'A dying woman, or the child herself', at: 'outcast war town', step: 'unknown', needs: 'holy town',
   steps: [s('Keep the Foundling with you, alive, for 5 places.', 'keep', { what: 'foundling', places: 5 }),
@@ -265,7 +265,7 @@ quest('debt', 'a-life-owed', 'A Life Owed', 2, { line: '“I will ask one thing.
     s('He names three things. Give one.', 'choose', { between: ['Your costliest piece of gear', 'Fight the boss of this place in his stead, one level higher', 'Take his burden: a Deep Wound, for good'] })],
   carry: { text: 'A Promise in your deck, and not knowing which gate.', burden: 'A Promise' },
   fail: 'Refuse all three: a Broken Oath, and you are Forsworn.', abandon: 'The same as failing.',
-  reward: [txt('You are alive: he saved you at 0 Body, once, before any of this.'), ref('known-oathkeeper')], roads: 'It does not steer you. It makes you keep one good thing in reserve, and wonder at every gate.' });
+  reward: [txt('You are alive: he saved you at 0 Health, once, before any of this.'), ref('known-oathkeeper')], roads: 'It does not steer you. It makes you keep one good thing in reserve, and wonder at every gate.' });
 quest('debt', 'the-tithe-in-arrears', 'The Tithe in Arrears', 0, { line: 'A tenth, to God. He has sent a man with a ledger.',
   hint: 'The church’s tenth of everything you earn, and what happens when it mounts.', who: 'A deacon at a holy gate', at: 'holy', step: 'gate', needs: 'holy',
   steps: [s('A tenth of all coin you gain is owed, and the sum is shown. Pay it down at any holy place.', 'pay', { what: 'coin', n: 'a tenth of gains', to: 'holy' }),
@@ -276,7 +276,7 @@ quest('debt', 'the-tithe-in-arrears', 'The Tithe in Arrears', 0, { line: 'A tent
 quest('debt', 'the-ferrymans-fare', 'The Ferryman’s Fare', 3, { line: 'One passenger short. He has counted the boat twice.',
   hint: 'You were meant to cross and did not. He waits at every water.', who: 'The Ferryman', at: 'water', step: 'gate', needs: 'water',
   steps: [s('He is the enemy at the gate of every water place. He can be broken and never killed.', 'reach', { family: 'water', n: 1 }),
-    s('Pay the fare.', 'choose', { between: ['A follower, left with him', '5 from your greatest Body', 'Another in your place: kill the boss of a water place within 4 places'] })],
+    s('Pay the fare.', 'choose', { between: ['A follower, left with him', '5 from your maximum Health', 'Another in your place: kill the boss of a water place within 4 places'] })],
   carry: { text: 'Every water road now has the same thing barring it, a level higher each time.', rule: 'The Ferryman bars every water gate.' },
   fail: 'There is no date. Avoid water for the rest of your life if you can.', abandon: 'Not possible.',
   reward: [txt('He nods. The Dead do nothing in the first round against you, for the rest of the run: you have paid your way among them.')], roads: 'Away from every coast, crossing and marsh, until you are ready to pay. Begun by the Ferryman’s Coin, when it is used.', best: true });
@@ -309,7 +309,7 @@ quest('hunt', 'hunt-the-black-fletcher', 'The Black Fletcher', 1, { line: 'You n
   trail: { way: 'sightings', text: 'Every wild place you leave by the way out gives one sighting. At three he is the boss of your next wild place.' },
   steps: [s('Leave 3 wild places by the way out.', 'leave', { family: 'wild', n: 3 }),
     s('Beat the Black Fletcher at the way out of the next.', 'win', { what: 'The Black Fletcher', n: 1 })],
-  carry: { text: 'He is hunting you too. In every wild place before the last, the enemy at the gate starts with a shot already loosed: you begin 4 Body down.', rule: 'Start wild gate fights 4 Body down.' },
+  carry: { text: 'He is hunting you too. In every wild place before the last, the enemy at the gate starts with a shot already loosed: you begin 4 Health down.', rule: 'Start wild gate fights 4 Health down.' },
   fail: 'No date. Lose to him and the sightings begin again from nothing.', abandon: 'Leave the woods alone for 5 places and the trail is cold.',
   reward: [ref('marchers-longbow'), ref('quiver-of-broadheads'), coin(25)], roads: 'Wild, four times. A shield or a pavise turns the hunt from a slow bleed into a walk.' });
 quest('hunt', 'hunt-the-oath-breaker', 'The Oath-Breaker', 2, { line: 'He has served four lords. Each of them is certain he was the last.',
@@ -339,7 +339,7 @@ quest('hunt', 'hunt-the-jarl', 'The Jarl and His Hearth-Men', 3, { line: 'He com
   reward: [ref('torc-of-the-ring-giver'), ref('shield-of-the-hearth-men')], roads: 'The coast, early and often, so that the last fight is against a smaller band. You may also go late and unprepared, and meet all of them.' });
 quest('hunt', 'hunt-the-flayed-prior', 'The Flayed Prior', 3, { line: 'They took his skin and he kept walking. He has been collecting ever since.',
   hint: 'He cannot be beaten as he is. Two things must be found first, in two kinds of place.', who: 'A novice who got out', at: 'holy town', step: 'unknown', needs: 'town under holy ruin', d: 'mid',
-  trail: { way: 'a weakness to be learned', text: 'He is Fearless and does not break. With his true name (a scribe, in a town) he can be broken. With his skin (a find in a venture under the ground) he starts at half his Body.' },
+  trail: { way: 'a weakness to be learned', text: 'He is Fearless and does not break. With his true name (a scribe, in a town) he can be broken. With his skin (a find in a venture under the ground) he starts at half his Health.' },
   steps: [s('Learn his name from a scribe.', 'find', { clue: 'The Prior’s name in religion', at: 'town' }),
     s('Find his skin in a crypt or a catacomb.', 'find', { clue: 'The Prior’s skin', at: 'under ruin' }),
     s('Meet him as boss of a holy place or a ruin.', 'win', { what: 'The Flayed Prior', n: 1 })],
@@ -351,7 +351,7 @@ quest('hunt', 'hunt-the-knife-man', 'The Knife-Man', 2, { line: 'You are looking
   trail: { way: 'a race', text: 'Two counts to three. Yours rises in a town or an outcast place when you pay an informer 6 coin or keep a thief. His rises at every other gate.' },
   steps: [s('Gain 3 steps on him before he gains 3 on you.', 'clock', { start: 0, rises: 'An informer paid in a town or outcast place, or a thief among your followers', against: 'Every gate where yours did not rise', at0: 'Whoever reaches 3 chooses the ground' }),
     s('Beat the Knife-Man.', 'win', { what: 'The Knife-Man', n: 1 })],
-  carry: { text: 'Six coin a place, and your road bent toward people. If he wins the race he is the enemy at your gate, and you begin that fight 8 Body down with a Bleeding in your deck.', rule: 'A race clock, three against three.' },
+  carry: { text: 'Six coin a place, and your road bent toward people. If he wins the race he is the enemy at your gate, and you begin that fight 8 Health down with a Bleeding in your deck.', rule: 'A race clock, three against three.' },
   fail: 'Lose to him and he takes his fee from your purse: half.', abandon: 'He does not abandon it. Once begun, it ends in a fight.',
   reward: [ref('regicides-dirk'), coin(30)], roads: 'Towns and thieves’ fairs, three times, quickly. Two places in the wild and he is ahead of you.' });
 quest('hunt', 'hunt-the-thing-in-the-fen', 'The Thing in the Fen', 3, { line: 'The fen-folk leave it a goat at midsummer. They have run out of goats.',
@@ -384,7 +384,7 @@ quest('pilgrimage', 'three-waters', 'Three Waters', 0, { line: 'River, sea, and 
 quest('pilgrimage', 'carry-the-light', 'Carry the Light', 1, { line: 'Lit at the mother house a hundred years ago. Do not be the one.',
   hint: 'A flame, carried in your off hand, across four places.', who: 'A sacristan', at: 'holy', step: 'door', needs: 'holy',
   steps: [s('Carry the lamp in your off hand for 4 places.', 'carry', { thing: 'The lamp', places: 4, slot: 'off' }),
-    s('It gutters whenever a round costs you 7 Body or more. Three gutters and it is out.', 'never', { what: 'Three rounds of 7 or more Body lost' }),
+    s('It gutters whenever a round costs you 7 Health or more. Three gutters and it is out.', 'never', { what: 'Three rounds of 7 or more Health lost' }),
     s('Set it on the altar of a holy place at least 4 places on.', 'deliver', { thing: 'The lamp', to: 'holy', on: 4 })],
   carry: { text: 'Your off-hand slot is the lamp: no shield, for four places, on an errand that punishes being hit. It is a light that lasts.', slot: 'off', thing: 'The lamp' },
   fail: 'It goes out: a Guilt, and the mother house is told.', abandon: 'Put it down: the same as letting it go out.',

@@ -1,6 +1,6 @@
 // Gravitas — everything that can happen at a step that is not a plain fight, as data.
 // Doors, events behind a "?", obstacles, challenges, fight terms, partings, and chains. A design document: nothing here is wired into the game.
-// Numbers are set against play/road/world.js and play/road/fight.js: Body 20 to 40, Nerve 2 to 5, a fight pays 10 to 30 coin,
+// Numbers are set against play/road/world.js and play/road/fight.js: Health 20 to 40, Nerve 2 to 5, a fight pays 10 to 30 coin,
 // gear costs 7 to 44, a hand of 5, 3 Effort a round. Words such as Foul, Oath, Fear, Hex, Scar and A Promise are the combat catalogue's.
 // events.md is written from this file by make-events.js, so the two never disagree. Change the data, not the markdown.
 (function (root) {
@@ -29,7 +29,7 @@ const HOW = {
   clock:   { name: 'Clock', rule: 'Two tracks. Yours fills by what you do; theirs fills by itself, and what it will add next is shown before you act, as an enemy’s move is. Each turn you pick one action of two to four; each shows what it adds and what it costs. Whichever track fills first decides it.' },
   deal:    { name: 'Deal', rule: 'The other side has an asking weight, shown as a range. Everything you can put on the scale shows its weight to them: coin (1 for every 3 coin unless the entry says otherwise), goods, a service, your Name, a promise. What they like weighs double; what they scorn weighs nothing; one like is shown and the rest are found by offering. You have three offers. A refused offer raises the low end of the range to what you offered. Anything over the asking is lost.' },
   venture: { name: 'Venture', rule: 'A known deck of finds and hazards, turned one card at a time; leave when you like and keep what you turned. The first hazard of a kind only warns. The second of that kind ends it: you lose what you gathered and the hazard bites. An attribute at 3 shrugs off one hazard of its kind and at 5 two; gear and followers shrug off what they say. You may look at the next card once for every 2 Wits. Once in a venture, 1 Nerve lets an ending pass.' },
-  wager:   { name: 'Wager', rule: 'You stake something you carry: coin, Body, a card, gear, a follower’s service. The game and its odds are shown first. Unless the entry sets its own game, it is the bones: each throw is won on the shown odds; after a win you take the pot or let it ride, and the pot doubles; one lost throw loses stake and pot. Three throws at most.' },
+  wager:   { name: 'Wager', rule: 'You stake something you carry: coin, Health, a card, gear, a follower’s service. The game and its odds are shown first. Unless the entry sets its own game, it is the bones: each throw is won on the shown odds; after a win you take the pot or let it ride, and the pot doubles; one lost throw loses stake and pot. Three throws at most.' },
   posts:   { name: 'Posts', isNew: true, rule: 'You have hands: yourself, each follower, and sometimes coin as a hired hand. There are more posts than hands. Every post shows what happens if it is manned and what if it stands empty, and each hand is better at some posts than others. You place every hand once; then everything happens at once, with no roll. One post in each such challenge is not what it shows, and Wits, The Sight, or the right follower uncovers it before you place.',
     why: 'Followers and Presence need a job outside the fight that is not a bonus to a roll. Placing is pure planning: the whole problem is on the table, and a larger company is a different problem, not an easier one.' },
   inquiry: { name: 'Inquiry', isNew: true, rule: 'Several things lie face down: cups, graves, suspects, ledger lines. One or more is what you want. You have a small stock of looks: 1, and 1 more for every 2 Wits; The Sight, a Horn Lantern, or a fitting follower gives 1 more each. A look turns one thing up, or answers one question truly. Further looks cost what the entry says. Then you commit: choose, accuse, open, drink.',
@@ -39,17 +39,17 @@ const HOW = {
 
 // ---- words the rules text leans on. Each is an assumption this catalogue makes; where it is not in the game yet, it says so.
 const WORDS = {
-  delay:    { name: 'Delay', rule: 'Delay 1: you are late, and the next fight you come to is one level harder. In the last playable a level is 5 to 13 Body and 1 to 3 on every attack. Time is never counted any other way.', status: 'new' },
+  delay:    { name: 'Delay', rule: 'Delay 1: you are late, and the next fight you come to is one level harder. In the last playable a level is 5 to 13 Health and 1 to 3 on every attack. Time is never counted any other way.', status: 'new' },
   patience: { name: 'Patience', rule: 'Every follower has 3. Some options cost 1. At 0 the follower leaves, and their card with them. A rest step, or a fight won in which their card was played, gives 1 back.', status: 'new' },
   tire:     { name: 'Tire a card', rule: 'The card sits out your next fight, then returns.', status: 'new' },
   mark:     { name: 'Mark', rule: 'A line on the sheet under the traits: something you did that somebody noted. Not a card and not a trait. A mark does nothing until a later entry reads it. No more than four at once: a fifth pushes out the oldest, which then comes due at the next place.', status: 'new' },
   upgrade:  { name: 'Upgrade', rule: 'Every card has a better version of itself. To upgrade a card is to change it for that version, for good. An entry says how the card is picked: by you, at random, among cards of one type, or by how you have been playing. A card can be upgraded once, unless an entry says twice.', status: 'planned' },
   parting:  { name: 'Parting', rule: 'The event that closes a stay, after the fight at the way out and before the three roads. It comes only if that fight was won, by killing or by breaking; yield it or buy it off and you leave with nothing more, unless the entry says otherwise. A parting may read the whole stay: what was kept, broken, bought, borrowed, and left.', status: 'new' },
   promise:  { name: 'A Promise', rule: 'A dead card in your deck that becomes a Rare card of your choosing when the thing promised is done. From the combat catalogue.', status: 'catalogue' },
-  shown:    { name: 'Shown', rule: 'An enemy that is shown has its picture, its Body, and its moves on the map before you commit to the step.', status: 'new' },
+  shown:    { name: 'Shown', rule: 'An enemy that is shown has its picture, its Health, and its moves on the map before you commit to the step.', status: 'new' },
   level:    { name: 'Level', rule: 'How hard an enemy is. “One level up” is one more than the place would give.', status: 'game' },
   name:     { name: 'Name', rule: 'Renown, as in the last playable (0 nobody, 9 a name on the road, 24 a name that travels ahead of you). It is not in the shared list of resources, so every use of it here could be struck or swapped.', status: 'game' },
-  salve:    { name: 'Salve', rule: 'A pot heals 6 Body between fights. Carried in numbers, as in the last playable.', status: 'game' },
+  salve:    { name: 'Salve', rule: 'A pot heals 6 Health between fights. Carried in numbers, as in the last playable.', status: 'game' },
   good:     { name: 'Pack good', rule: 'A thing carried in numbers that is a card in your deck and is Used up when played. From the combat catalogue.', status: 'catalogue' },
   pool:     { name: 'Card pools', rule: 'As in the last playable. Spoils: mostly Common. Train: mostly Uncommon. Fine: Uncommon or Rare. Rare: Rare only. Curses: curse cards.', status: 'game' },
   law:      { name: 'The law of the place', rule: 'Owned by the catalogue of places. Entries here refer to a law by a tag, not by its text: peace (steel stays sheathed), sanctuary, curfew, quarantine, fast or famine, siege, darkness, silence, toll, lawless.', status: 'other' },
@@ -58,7 +58,7 @@ const WORDS = {
 
 // ---- the kinds of cost a way past an obstacle can carry. Every way past one obstacle must carry a different kind.
 const COSTS = {
-  body: 'Body', coin: 'Coin', nerve: 'Nerve', card: 'A card, tired or lost', patience: 'A follower’s patience', time: 'Time: a harder next fight',
+  body: 'Health', coin: 'Coin', nerve: 'Nerve', card: 'A card, tired or lost', patience: 'A follower’s patience', time: 'Time: a harder next fight',
   gear: 'Gear or goods', salve: 'Salve', name: 'Name', burden: 'A burden taken', mark: 'A mark or a brand', fight: 'A fight', luck: 'A risk at shown odds', sheet: 'Nothing, because of what you carry',
 };
 
@@ -83,8 +83,8 @@ const NEEDS = {
   coin:      'At least this much coin.',
   coinMax:   'At most this much coin.',
   nerve:     'At least this much Nerve in hand.',
-  hurt:      'Body at half or less.',
-  whole:     'Body full.',
+  hurt:      'Health at half or less.',
+  whole:     'Health full.',
   salve:     'At least this many pots of salve.',
   name:      'Name at this level or more.',
   nameMax:   'Name at this level or less.',
@@ -132,7 +132,7 @@ const TRAITS = {
   bespoke:   { name: 'Bespoke', text: 'One attribute stands at 6. You hold no ambition. He collects at every fifth way out.' },
   campmark:  { name: 'Marked of the Camp', text: 'Branded by choice. Outcast places are a quarter cheaper, give one free door a stay, and never ambush you.' },
   unshriven: { name: 'Unshriven', text: 'No Dread can join your deck. No holy door opens to you.' },
-  borrowed:  { name: 'On Borrowed Time', text: 'The first time in each place that you would die, you stand at 1 Body. Each time, your greatest Body is 2 less.' },
+  borrowed:  { name: 'On Borrowed Time', text: 'The first time in each place that you would die, you stand at 1 Health. Each time, your maximum Health is 2 less.' },
   hartslayer:{ name: 'Hart-Slayer', text: 'The gate fight of every wild place is two levels up. Every keep knows your name.' },
   lordsman:  { name: 'The Last Lord’s Man', text: 'Every hold gives you a free service and the loan of its armoury. A third of all coin you win is his.' },
   trucebreaker: { name: 'Truce-Breaker', text: 'No holy place opens a door to you. No enemy takes your yield.' },
@@ -151,7 +151,7 @@ const MARKS = {
   'sold':           'Sold: read by the chain The Sold Corpse.',
   'informer':       'Informer: at outcast places every price is half as much again, one door of three is shut, and no fight there can be bought off.',
   'turncoat':       'Turncoat: the gate fight at every war place is one level up, and no captain hires you or is hired by you.',
-  'owed-a-turn':    'Owed a Turn: spend it at any fight step, before the fight: that fight takes the Term Beside Someone (12 Body, dealing 5). One use for each time the mark was earned.',
+  'owed-a-turn':    'Owed a Turn: spend it at any fight step, before the fight: that fight takes the Term Beside Someone (12 Health, dealing 5). One use for each time the mark was earned.',
   'ill-gift':       'The Loaf: read by the chain The Curse Carried.',
   'buried-it':      'Buried at the Crossroads: read by the chain What You Buried at the Crossroads.',
   'carries-the-book': 'Carries the Book: read by the chain The Heretic and the Inquisitor. Any search finds it.',
@@ -183,7 +183,7 @@ const RECIPE = [
   ['Add the line that reads the sheet.', 'One option that only opens, closes, or changes because of what the character carries. Use the hook list. An option open to everybody and an option closed to somebody, in the same entry, is the aim. A closed option is shown with its reason: the player should learn what the sheet could have done.'],
   ['Decide what is hidden.', 'Prices are shown in full. Gains and risks are shown as kinds. One fact stays behind the door, and the hint must point at its kind (“holy ground remembers”). A hidden cost with no hint is a trick played on the player, not a mystery.'],
   ['Say what it does to the next fight or the next place.', 'If the answer is nothing, give it a mark that a later entry reads, or cut it.'],
-  ['Write the name, then the line, then the rules.', 'The name is what a carter would call it. The line is 14 words at most and does not explain. The rules use the game’s own sentences: “Lose 4 Body.” “A Wound joins your deck.” “Once in a fight.”'],
+  ['Write the name, then the line, then the rules.', 'The name is what a carter would call it. The line is 14 words at most and does not explain. The rules use the game’s own sentences: “Lose 4 Health.” “A Wound joins your deck.” “Once in a fight.”'],
   ['Price it, then spoil the best option a little.', 'Put every option through the price list. If one option is better for every character, raise its price or give it a string. If one is worse for every character, cut it or make it the only one open to somebody.'],
   ['Tag it honestly.', 'Families, steps, depth, rarity. If it fits “any”, ask whether that is because it is about the sheet (good) or about nothing (rewrite). A Legendary is one of a kind and makes a stay memorable: a long life should meet one. A Mythic changes how the rest of the life is played, has a name people in the world would know, and carries a price that never stops being paid.'],
 ];
@@ -192,7 +192,7 @@ const RECIPE = [
 const TESTS = [
   'Would two different characters choose differently here? Name the two.',
   'Is there an option I would take rich and another I would take desperate?',
-  'Does at least one option cost something that is not coin and not Body?',
+  'Does at least one option cost something that is not coin and not Health?',
   'Can the hint be understood with no number in it, and does it still tell me what kind of thing I am risking?',
   'If it is a challenge: what do I do on the second turn that depends on what happened on the first?',
   'If there is a roll: is it shown first, can I pay to move it, and can I walk away?',
@@ -281,8 +281,8 @@ const HOOKS = [
   { id: 'coinMax',    part: 'Resources',  key: 'coinMax',   how: 'An empty purse opens what money shuts.', eg: 'With 3 coin or less the beggars share with you.' },
   { id: 'purse',      part: 'Resources',  reads: 'purse',   how: 'A price that is a share of what you carry.', eg: 'A tenth of your coin at the chain.' },
   { id: 'nerve',      part: 'Resources',  key: 'nerve',     how: 'Nerve in hand, to be spent here and missed in the fight.', eg: 'Steel yourself past the dead on the road.' },
-  { id: 'hurt',       part: 'Resources',  key: 'hurt',      how: 'Body at half or less: pity, contempt, and the leech’s interest.', eg: 'The leech offers a price for you in advance.' },
-  { id: 'whole',      part: 'Resources',  key: 'whole',     how: 'Body full: you have blood to spare.', eg: 'Only the whole may give at the altar.' },
+  { id: 'hurt',       part: 'Resources',  key: 'hurt',      how: 'Health at half or less: pity, contempt, and the leech’s interest.', eg: 'The leech offers a price for you in advance.' },
+  { id: 'whole',      part: 'Resources',  key: 'whole',     how: 'Health full: you have blood to spare.', eg: 'Only the whole may give at the altar.' },
   { id: 'salve',      part: 'Resources',  key: 'salve',     how: 'Goods in the pack, spent on somebody else.', eg: 'A pot of salve buys what coin cannot.' },
   { id: 'name',       part: 'Resources',  key: 'name',      how: 'A name that has travelled ahead of you.', eg: 'The drawbridge comes down for Name 5.' },
   { id: 'nameMax',    part: 'Resources',  key: 'nameMax',   how: 'Being nobody in particular.', eg: 'You go in with the labourers.' },
@@ -320,11 +320,11 @@ const TWISTS = [
 
 // ---- currencies: what an option can cost and what it can give, with a working rate against coin. Guesses, for comparing options only.
 const PRICES = [
-  ['1 Body, away from a bed', '1 coin', 'An inn sells 13 Body for 3 coin, so Body is cheap in town and dear on the road. Price road Body at 1.'],
-  ['1 point of greatest Body', '5 coin', 'For good. The usual price of anything quick and thorough.'],
+  ['1 Health, away from a bed', '1 coin', 'An inn sells 13 Health for 3 coin, so Health is cheap in town and dear on the road. Price road Health at 1.'],
+  ['1 point of maximum Health', '5 coin', 'For good. The usual price of anything quick and thorough.'],
   ['1 Nerve in hand', '4 coin', 'The pool is 2 to 5 and it is also a redraw in a fight.'],
   ['1 more Nerve held', '10 coin', 'The abbot sells it for that in the last playable.'],
-  ['1 point of an attribute', '14 coin', 'The last playable sells it for 7 or for 3 Body. That is too cheap once attributes open doors, so it is priced double here.'],
+  ['1 point of an attribute', '14 coin', 'The last playable sells it for 7 or for 3 Health. That is too cheap once attributes open doors, so it is priced double here.'],
   ['1 Name', '3 coin', 'Until something reads Name, it is worth nothing; price it by what it opens.'],
   ['A Wound', '8 coin', '6 to mend, and the fights it sits dead in your hand.'],
   ['A Debt', '9 coin', '8 to pay, and it draws a collector.'],
@@ -333,8 +333,8 @@ const PRICES = [
   ['A card removed', '9 coin', 'The leech’s price. Worth more in a thin deck.'],
   ['A card upgraded', '7 coin', 'A guess until upgrades exist. Your choice of card is worth 7; a random card 4; the card you play most, 8.'],
   ['Common gear', '8 coin', ''], ['Uncommon gear', '18 coin', ''], ['Rare gear', '40 coin', ''],
-  ['A pot of salve', '3 coin', '6 Body, when you choose.'],
-  ['Delay 1', '7 coin', 'One level on the next enemy: about 8 Body more to cut through and 2 more on each blow.'],
+  ['A pot of salve', '3 coin', '6 Health, when you choose.'],
+  ['Delay 1', '7 coin', 'One level on the next enemy: about 8 Health more to cut through and 2 more on each blow.'],
   ['1 Patience', '4 coin', 'A third of a follower.'],
   ['A card tired for one fight', '2 coin', 'More if the deck is thin or the card is the plan.'],
   ['A slot emptied', 'the gear, and 5 coin', 'The fights fought without it.'],
@@ -343,7 +343,7 @@ const PRICES = [
   ['A door shut for good', '10 coin and up', 'Sanctuary, shrines, smiths, ferrymen. The dearest currency, to be used seldom.'],
 ];
 const GAINS = [
-  'Body now; Body after every fight here; greatest Body', 'Nerve now; Nerve held', 'An attribute', 'Name', 'A card of a pool; a card of your choosing; a card copied; a card fixed in the opening hand',
+  'Health now; Health after every fight here; maximum Health', 'Nerve now; Nerve held', 'An attribute', 'Name', 'A card of a pool; a card of your choosing; a card copied; a card fixed in the opening hand',
   'A card upgraded: chosen, random, of a type, or the one you play most; a follower’s card upgraded', 'A card removed; a burden lifted; a burden changed into a better one', 'Gear; gear improved for good; gear blessed for a place; a pack good', 'A follower; a follower improved; a follower for one place who needs no room',
   'A trait', 'An enemy shown; a “?” turned up; the roads shown; a mark named', 'A step added; a step struck out; more roads dealt', 'A Term on a coming fight that helps; a Term taken off',
   'A rule for the stay (no Ambush, free doors, prices down)', 'A mark that is a favour', 'Time: something following you put off', 'Something for the next life',
@@ -365,7 +365,7 @@ const SEEDS = {
 
 // ---- mistakes
 const MISTAKES = [
-  ['The fight in other words', 'Two tracks that are Body, options that are attacks and blocks. If the best play is “do the most each turn”, it is a fight. A challenge needs an action that builds, an action that pays, and a reason to switch.'],
+  ['The fight in other words', 'Two tracks that are Health, options that are attacks and blocks. If the best play is “do the most each turn”, it is a fight. A challenge needs an action that builds, an action that pays, and a reason to switch.'],
   ['One click, one roll', 'A check with nothing to decide but whether to try. Give it stages, a stock of help to spend across them, and a prize at each stage that tempts the player to stop.'],
   ['The free lunch and the dominated option', 'An option that every character takes, or one that none does. Both are text nobody reads twice.'],
   ['The gotcha', 'A hidden cost that the hint did not point at. Hide a fact; never hide a kind.'],
@@ -380,7 +380,7 @@ const MISTAKES = [
   ['The paragraph', 'If the situation needs more than two short sentences, the mechanism is doing no work. Cut the prose until the rule shows.'],
   ['The joke', 'Dry is welcome; a wink is not. Nothing modern, nothing that knows it is in a game.'],
   ['The even chance nobody was told about', 'Chance appears as shown odds or as a known deck. “Sometimes” is not a rule.'],
-  ['The number that is the reward', 'Coin and Body again. Ask what rule, slot, card, follower, or door could be the reward instead.'],
+  ['The number that is the reward', 'Coin and Health again. Ask what rule, slot, card, follower, or door could be the reward instead.'],
   ['The closed option that is not shown', 'An option the character cannot take should be seen, greyed, with its reason. That is how a player learns what Presence is for.'],
   ['The place-shaped hole', 'An entry tagged “any” that mentions a mill. If it names a thing, it belongs to the families that have that thing.'],
 ];
@@ -392,12 +392,12 @@ const EXAMPLE = {
     'Want or fear: the player has two Wounds and 9 coin, and is two steps from the way out. A leech would take 12.',
     'The other side: a herb-wife who sets bones for cottars and cattle. She is not short of patients; she is short of time. She wants to be done with you.',
     'Skeleton: convert (one part of the sheet into another), since a leech step is already a plain price.',
-    'Price: not coin, or not only. Fast work sets crooked: greatest Body, for good. Coin buys care.',
+    'Price: not coin, or not only. Fast work sets crooked: maximum Health, for good. Coin buys care.',
     'The sheet: the price is per Wound, so the entry is a different offer at one Wound and at three. A Deep Wound she will not touch.',
     'Hidden: what she says when she refuses a Deep Wound, which is where to go. The hint says “crooked, unless you pay for straight”.',
     'Next fight: every Wound out of the deck now. That is the whole point, and it is why the player takes it two steps from the way out.',
-    'Name, line, rules: “Have It Set”. “She sets bones for cottars and cattle. The method is the same.” Rules: every Wound leaves; each one, 6 coin or 1 greatest Body.',
-    'Price check: a Wound is 8 coin; 1 greatest Body is 5. So crooked is the bargain for the poor and straight is the bargain for anybody planning a long life. Neither dominates.',
+    'Name, line, rules: “Have It Set”. “She sets bones for cottars and cattle. The method is the same.” Rules: every Wound leaves; each one, 6 coin or 1 maximum Health.',
+    'Price check: a Wound is 8 coin; 1 maximum Health is 5. So crooked is the bargain for the poor and straight is the bargain for anybody planning a long life. Neither dominates.',
     'Tags: wild, hamlet, war; a door; any depth; Common.',
   ],
 };
@@ -469,15 +469,15 @@ door({ id: 'three-phials', name: 'Three Phials', fits: ['town', 'outcast', 'war'
   line: 'One mends, one kills, one is strong drink. He has lost the labels.',
   hint: 'A draught for the pack. You may not know which.',
   ask: '6 coin a phial. Three on the table.',
-  out: 'Each is a pack good, Used up when played. The cordial: heal 10. The bane: your next attack this fight also gives 6 Hex. The spirits: gain 1 Nerve, and discard a card from your hand at random. You have the looks of an inquiry; a herb-wife in your company names all three. Tasting one costs 2 Body and names it.',
+  out: 'Each is a pack good, Used up when played. The cordial: heal 10. The bane: your next attack this fight also gives 6 Hex. The spirits: gain 1 Nerve, and discard a card from your hand at random. You have the looks of an inquiry; a herb-wife in your company names all three. Tasting one costs 2 Health and names it.',
   hidden: 'He buys back any phial you can name, for 4 coin. He would like to know as well.' });
 
 door({ id: 'what-you-can-spare', name: 'What You Can Spare', fits: ['town', 'outcast', 'war'], sk: 'convert', how: 'price',
   line: 'Teeth for the rich, hair for the wigmaker, blood for the leech.',
   hint: 'Coin for parts of you. They do not grow back.',
   options: [
-    o('Teeth', null, '+8 coin. Your greatest Body is 1 less.'),
-    o('A pint of blood', null, '+5 coin. Lose 4 Body.', { whole: true }),
+    o('Teeth', null, '+8 coin. Your maximum Health is 1 less.'),
+    o('A pint of blood', null, '+5 coin. Lose 4 Health.', { whole: true }),
     o('Your hair, and what went with it', null, '+10 coin. 1 less Presence until the way out of the next place.', { attr: ['presence', 3] }),
   ],
   hidden: 'Sell teeth a second time in one life and it shows when you speak: 1 less Presence, for good.' });
@@ -532,13 +532,13 @@ door({ id: 'drill-until-you-drop', name: 'Drill Until You Drop', fits: ['hold', 
     o('The sword ring', null, 'Upgrade one guard card of your choice. The same Weariness, the same short round.'),
     o('Either, and pay him to call it early', '8 coin', 'Upgrade one attack or one guard card. No Weariness; the first round is whole.'),
   ],
-  hidden: 'With a Wound in your deck the drill opens it: lose 3 Body as well, whichever you chose.' });
+  hidden: 'With a Wound in your deck the drill opens it: lose 3 Health as well, whichever you chose.' });
 
 door({ id: 'old-wound-teaches', name: 'The Old Wound Teaches', fits: ['war', 'hold', 'outcast'], sk: 'convert', tier: 1, who: 'deserter', needs: { burden: 'wound' }, best: true,
   line: 'He has carried his since the ford. He shows you how to stand.',
   hint: 'A Wound made into something useful. It never quite closes.',
   ask: 'One Wound in your deck.',
-  out: 'It becomes a Scar: still a dead card, but in a round when it is in your hand you cannot take a Wound. Your greatest Body is 1 less.',
+  out: 'It becomes a Scar: still a dead card, but in a round when it is in your hand you cannot take a Wound. Your maximum Health is 1 less.',
   hidden: 'He asks nothing. If you have salve he asks for a pot, and tells you which way the men who gave him his are marching: the enemy at the way out is shown, moves and all.' });
 
 door({ id: 'scriptorium-silence', name: 'The Rule of Silence', fits: ['holy'], sk: 'train-cost', who: 'abbess', where: 'An abbey with a scriptorium.',
@@ -566,7 +566,7 @@ door({ id: 'hound-keepers-yard', name: 'The Hound-Keeper’s Yard', fits: ['hold
 door({ id: 'learn-by-losing', name: 'Learn by Losing', fits: ['town', 'outcast', 'hold'], sk: 'ladder', who: 'bruiser',
   line: 'The pit keeper lets you spar. Sparring is his word for it.',
   hint: 'Lessons paid in bruises. You choose how many.',
-  out: 'Stand one, two, or three rounds, chosen before you start; each costs 4 Body. One: the enemy at the way out is shown, moves and all. Two: also one guard card in your deck, picked at random, is upgraded: the one he hit you through. Three: also your greatest Body is 1 more.', up: 'random',
+  out: 'Stand one, two, or three rounds, chosen before you start; each costs 4 Health. One: the enemy at the way out is shown, moves and all. Two: also one guard card in your deck, picked at random, is upgraded: the one he hit you through. Three: also your maximum Health is 1 more.', up: 'random',
   hidden: 'Might 4 or more and you put him down in the second round. There is no third lesson, but the pit pays you 8 coin and remembers the name: 1 Name.' });
 
 door({ id: 'widows-boy', name: 'The Widow’s Boy', fits: ['hold', 'town'], sk: 'invest', tier: 1, who: 'squire', needs: { room: true }, where: 'Also a hamlet under a keep.',
@@ -585,7 +585,7 @@ door({ id: 'the-butts', name: 'The Butts', fits: ['hold', 'town'], sk: 'train-co
 door({ id: 'unlearning', name: 'Unlearning', fits: ['holy', 'wild'], sk: 'deck-edit', who: 'hedge-priest', where: 'A hermitage.', reads: ['deckPay'],
   line: 'He asks what you would rather not know how to do.',
   hint: 'Cards put down for good. He takes his fee in hunger.',
-  out: 'Remove one, two, or three cards from your deck. You fast with him: lose 3 Body for the first, 4 more for the second, 5 more for the third. A burden cannot be put down here.',
+  out: 'Remove one, two, or three cards from your deck. You fast with him: lose 3 Health for the first, 4 more for the second, 5 more for the third. A burden cannot be put down here.',
   hidden: 'Put down three attack cards at one sitting and he gives you his Prayer Beads (charm: your Nerve holds 1 more), since you plainly mean it.' });
 
 door({ id: 'book-in-chains', name: 'The Book in Chains', fits: ['holy', 'ruin', 'under'], sk: 'dig', how: 'venture', tier: 2, art: 'chained-book', depth: 'mid',
@@ -624,14 +624,14 @@ door({ id: 'gaolers-ring', name: 'The Gaoler’s Ring', fits: ['hold', 'town'], 
 door({ id: 'three-fresh-graves', name: 'Three Fresh Graves', fits: ['war', 'holy', 'outcast'], sk: 'theft', needs: { foul: true }, art: 'shovel', reads: ['traitPrice'],
   line: 'A soldier, a merchant, a child. The headboards are still wet.',
   hint: 'Grave goods. Each of the dead keeps something back for you.',
-  ask: 'Dig one. A Shovel makes it free; without one, lose 4 Body.',
+  ask: 'Dig one. A Shovel makes it free; without one, lose 4 Health.',
   out: 'The soldier: an Uncommon hand weapon, and the mark Wearing a Dead Man’s Steel. The merchant: 16 coin and a Debt, since his creditors bought his book. The child: a Tooth Charm (charm: your Nerve holds 1 more) and two lasting Dread.',
   hidden: 'The Barrow-touched are told by the ground which grave is shallow. They may dig two.' });
 
 door({ id: 'mosaic-floor', name: 'The Mosaic Floor', fits: ['ruin'], sk: 'push', art: 'crowbar', where: 'A fallen hall, a dead city, a bath-house.',
   line: 'Gold tesserae, each the size of a tooth. Somebody has started already.',
   hint: 'Gold, piece by piece. The floor counts what you take.',
-  out: 'Each tile is 4 coin. The first costs 1 Body in torn fingers, the next 2, then 3, and so on. Take as many as you like, one at a time. A Crowbar halves the Body lost, rounding up.',
+  out: 'Each tile is 4 coin. The first costs 1 Health in torn fingers, the next 2, then 3, and so on. Take as many as you like, one at a time. A Crowbar halves the Health lost, rounding up.',
   hidden: 'With the fifth tile the picture is past mending, and whatever it was a picture of minds: you are Barrow-touched.' });
 
 door({ id: 'passing-bell', name: 'The Passing Bell', fits: ['holy'], sk: 'theft', tier: 2, art: 'bell', needs: { foul: true }, where: 'A parish church, a hamlet chapel.',
@@ -675,7 +675,7 @@ door({ id: 'drowning-stone', name: 'The Drowning Stone', fits: ['uncanny', 'wate
 door({ id: 'swear-on-the-stones', name: 'Swear on the Stones', fits: ['uncanny', 'holy', 'hold'], sk: 'invest', tier: 2,
   line: 'Oaths made here are heard. By what, opinions differ.',
   hint: 'A vow to keep. A fine thing if kept, a foul one if not.',
-  out: 'Choose one vow; A Promise joins your deck. Mercy: the next three enemies that would break, you let break. Poverty: take no coin from your next three fights. First Blood: play no guard card in the first round of your next three fights. Kept, the Promise becomes a Rare card of your choosing. Broken, it becomes Ill-Wished (when drawn, lose 2 Body), for good.',
+  out: 'Choose one vow; A Promise joins your deck. Mercy: the next three enemies that would break, you let break. Poverty: take no coin from your next three fights. First Blood: play no guard card in the first round of your next three fights. Kept, the Promise becomes a Rare card of your choosing. Broken, it becomes Ill-Wished (when drawn, lose 2 Health), for good.',
   hidden: 'The Oathbound may swear two at once.' });
 
 door({ id: 'scapegoat', name: 'The Scapegoat', fits: ['town', 'outcast'], sk: 'pick-up', tier: 1, reads: ['patience', 'traitPrice'], where: 'A parish in a bad year. Also a hamlet.',
@@ -716,7 +716,7 @@ door({ id: 'sin-eater', name: 'The Sin-Eater', fits: ['outcast'], sk: 'pick-up',
     o('Eat for the dead man yourself', null, '+9 coin for each lasting Dread you take, up to three.'),
     o('Ask to be taught the trade', null, 'You are a Sin-Eater: a trait. At any wake, burial, or deathbed you may take a lasting Dread for 9 coin. When you draw a Dread, draw another card.', { attr: ['will', 4] }),
   ],
-  hidden: 'He is dying of it. Learn the trade and you learn that as well: your greatest Body is 2 less.' });
+  hidden: 'He is dying of it. Learn the trade and you learn that as well: your maximum Health is 2 less.' });
 
 // ---- bargains with the dead
 door({ id: 'king-under-the-hill-lends', name: 'The King Under the Hill Lends', fits: ['ruin', 'under'], sk: 'loan', how: 'price', tier: 3, who: 'barrow-wight', reads: ['lastLife'],
@@ -728,26 +728,26 @@ door({ id: 'king-under-the-hill-lends', name: 'The King Under the Hill Lends', f
 door({ id: 'ask-the-hanged', name: 'Ask the Hanged Man', fits: ['war', 'town', 'uncanny'], sk: 'oracle', how: 'price', tier: 1, who: 'lantern-ghost', where: 'Gallows hill, a crossroads gibbet.',
   line: 'Three days up. Still a great deal to say.',
   hint: 'True answers. Paid for at the foot of the tree, in blood.',
-  out: 'Ask up to three questions: the first costs 3 Body, the second 5, the third 8. What waits at the way out: the enemy, its moves, and its Term are shown. Where it is buried: a cache is added to the next three doors of this place (14 coin and a card from the spoils pool). What follows me: every mark on you is named, with the place where it comes due.',
+  out: 'Ask up to three questions: the first costs 3 Health, the second 5, the third 8. What waits at the way out: the enemy, its moves, and its Term are shown. Where it is buried: a cache is added to the next three doors of this place (14 coin and a card from the spoils pool). What follows me: every mark on you is named, with the place where it comes due.',
   hidden: 'Ask all three and he asks one back: will you cut me down? With a blade in your hand slot, do it and gain 1 Name. Leave him, and a Dread comes with you into the next fight.' });
 
 door({ id: 'bride-who-waits', name: 'The Bride Who Waits', fits: ['ruin', 'holy', 'uncanny'], sk: 'dead-bargain', tier: 3, who: 'grave-bride', depth: 'mid', needs: { room: true }, reads: ['patience'],
   line: 'Dressed for a wedding sixty years gone. She asks if you brought it.',
   hint: 'A follower no living thing wants to face. She must be given a ring.',
   ask: 'A ring: whatever is in your charm slot, or a Signet Ring.',
-  out: 'The Grave-Bride follows you. Her card: 1 Effort, the enemy gains 8 Fear; the Dead, who do not fear, lose 8 Body instead. While she follows you no living follower will join, and each one you have loses 1 Patience at every place.',
+  out: 'The Grave-Bride follows you. Her card: 1 Effort, the enemy gains 8 Fear; the Dead, who do not fear, lose 8 Health instead. While she follows you no living follower will join, and each one you have loses 1 Patience at every place.',
   hidden: 'She is waiting for one man. If the Revenant Knight is ever the enemy at a gate, she goes to him, and he does not fight.' });
 
 door({ id: 'saints-loan', name: 'The Saint’s Loan', fits: ['holy', 'under'], sk: 'pawn', tier: 2, who: 'bone-saint', art: 'finger-bone',
   line: 'The bones are owed to the parish. The parish is twelve people now.',
   hint: 'A relic to carry for this place only. Or to keep, and answer for.',
-  out: 'Carry the Saint’s Finger until the way out: your Nerve holds 2 more, and it needs no slot. Give it back there: 1 Name. Keep it: your Nerve holds 2 more for good, and Ill-Wished joins your deck (when drawn, lose 2 Body), which nothing removes while you hold the Finger.',
+  out: 'Carry the Saint’s Finger until the way out: your Nerve holds 2 more, and it needs no slot. Give it back there: 1 Name. Keep it: your Nerve holds 2 more for good, and Ill-Wished joins your deck (when drawn, lose 2 Health), which nothing removes while you hold the Finger.',
   hidden: 'Return it with an Oath in your deck and the sexton lets you kiss it first: gain 1 Nerve now, and at every holy gate after.' });
 
 door({ id: 'follow-the-lantern', name: 'Follow the Lantern', fits: ['wild', 'uncanny', 'water'], sk: 'map-edit', tier: 2, who: 'lantern-ghost', where: 'Marsh, mere, salt flats at dusk.', reads: ['waive'],
   line: 'A light over the mere, patient as a hired guide.',
   hint: 'A place not on the map. The way there is not free.',
-  out: 'A hidden step is added before the way out: the Drowned Hoard. Take one of 20 coin, an Uncommon charm, or a Rare card of three. The way there costs 3 Body of cold and a lasting Dread. Will 4: no Dread.',
+  out: 'A hidden step is added before the way out: the Drowned Hoard. Take one of 20 coin, an Uncommon charm, or a Rare card of three. The way there costs 3 Health of cold and a lasting Dread. Will 4: no Dread.',
   hidden: 'It leads the next traveller the same way, to you. If you carry the mark of any theft, the hoard is empty and the light is the Lantern Ghost: a fight, one level up.' });
 
 door({ id: 'the-unburied', name: 'The Unburied', fits: ['war', 'ruin'], sk: 'dead-bargain', art: 'shovel',
@@ -764,16 +764,16 @@ door({ id: 'hollow-kings-seat', name: 'The Hollow King’s Seat', fits: ['ruin',
   line: 'Every barrow in the land faces this chair.',
   hint: 'A crown nobody living wants. The dead will know you. So will the living.',
   out: 'Sit, and you are Heir to Ash, for good. The Dead do not act in the first round of any fight with you, and no Dead card wakes in your ventures. Every Dread in your deck, and every one that joins it, becomes Tribute: 0 Effort, the enemy gains 4 Hex. The living see it on you: every price is half as much again, no shrine or leech will serve you, and no follower has more than 2 Patience.',
-  hidden: 'He was the heir before you. He is the fight at the way out of the third place from here, whatever road you take, and he wants it back. Beat him and the chair is truly yours: the prices stay, and from then the Dead yield to you at half Body.' });
+  hidden: 'He was the heir before you. He is the fight at the way out of the third place from here, whatever road you take, and he wants it back. Beat him and the chair is truly yours: the prices stay, and from then the Dead yield to you at half Health.' });
 
 // ---- work that pays in something other than coin
 door({ id: 'dig-for-the-parish', name: 'Dig for the Parish', fits: ['holy', 'outcast', 'war'], sk: 'work', art: 'shovel', reads: ['burdenRisk'],
   line: 'The sexton is dead too. The pits will not dig themselves.',
   hint: 'Hard work among the dead. It pays in tools, and in getting used to them.',
   options: [
-    o('Dig one pit', '3 Body', 'You keep the Shovel (pack). One Dread leaves your deck: you have seen where it all ends, and it is only a hole.'),
-    o('Dig all week', '6 Body, and Delay 1', 'The Shovel, a dead man’s Riding Boots (feet, Common), and every Dread leaves your deck. Any Dread you would take in this place afterwards, you do not: you are used to it now.'),
-    o('Dig, and keep what turns up', '3 Body', 'The Shovel, and 9 coin in rings and buckles. No Dread leaves, and a lasting one joins it.', { foul: true }),
+    o('Dig one pit', '3 Health', 'You keep the Shovel (pack). One Dread leaves your deck: you have seen where it all ends, and it is only a hole.'),
+    o('Dig all week', '6 Health, and Delay 1', 'The Shovel, a dead man’s Riding Boots (feet, Common), and every Dread leaves your deck. Any Dread you would take in this place afterwards, you do not: you are used to it now.'),
+    o('Dig, and keep what turns up', '3 Health', 'The Shovel, and 9 coin in rings and buckles. No Dread leaves, and a lasting one joins it.', { foul: true }),
   ],
   hidden: 'With a Wound in your deck the pit gives you Grave-Rot, unless you bind it first with a pot of salve.' });
 
@@ -796,7 +796,7 @@ door({ id: 'copy-letters', name: 'Copy Letters', tier: 1, fits: ['town', 'holy']
 door({ id: 'wind-the-great-sling', name: 'Wind the Great Sling', fits: ['war'], sk: 'invest', where: 'A siege camp.',
   line: 'Forty men on the ropes of a trebuchet, and a gap where one fell.',
   hint: 'A share in the sack, if the wall comes down and you are there.',
-  out: 'Lose 5 Body. You hold a Share in the Sack: win the fight at this place’s way out and take 15 coin more. Might 4: the master of engines notices, and shows you how weight is thrown: one attack card of your choice is upgraded.', up: 'type',
+  out: 'Lose 5 Health. You hold a Share in the Sack: win the fight at this place’s way out and take 15 coin more. Might 4: the master of engines notices, and shows you how weight is thrown: one attack card of your choice is upgraded.', up: 'type',
   hidden: 'The share is a tally stick, and before the wall falls it can be sold or staked as 8 coin. After, it is worth 15 or nothing.' });
 
 door({ id: 'hangmans-assistant', name: 'The Hangman’s Assistant', fits: ['town', 'war', 'hold'], sk: 'witness', tier: 1, who: 'executioner',
@@ -808,7 +808,7 @@ door({ id: 'hangmans-assistant', name: 'The Hangman’s Assistant', fits: ['town
 door({ id: 'ride-with-the-tax-cart', name: 'Ride With the Tax Cart', fits: ['town', 'hold'], sk: 'next-fight', who: 'man-at-arms',
   line: 'A strongbox, two mules, and a clerk who jumps at crows.',
   hint: 'Good pay if the box arrives. The next fight has something to guard.',
-  out: 'The next fight in this place takes the Term The Ward (the cart, 14 Body). Win with the cart standing: 16 coin above the spoils. Lose the cart: nothing above, and 2 Name gone.',
+  out: 'The next fight in this place takes the Term The Ward (the cart, 14 Health). Win with the cart standing: 16 coin above the spoils. Lose the cart: nothing above, and 2 Name gone.',
   hidden: 'Let the cart fall on purpose and the box is yours in the confusion: 30 coin, you are Branded, and the lord’s men are the gate fight at your next hold.' });
 
 // ---- places to leave a burden, or pick one up
@@ -884,7 +884,7 @@ door({ id: 'the-poisoner', name: 'The Poisoner', fits: ['town', 'outcast'], sk: 
   line: 'She asks only who, and whether it should look like the fever.',
   hint: 'The enemy at the way out, weakened before you meet. A foul act.',
   ask: '14 coin.',
-  out: 'The enemy at the way out of this place begins with 10 Hex; one of the Dead begins with 10 less Body instead. It is Foul: every Oath in your deck breaks.',
+  out: 'The enemy at the way out of this place begins with 10 Hex; one of the Dead begins with 10 less Health instead. It is Foul: every Oath in your deck breaks.',
   hidden: 'She keeps a list of customers. You carry the mark On Her List: one day somebody pays her 14 coin with your name.' });
 
 door({ id: 'whisper-broker', name: 'The Whisper-Broker', fits: ['town', 'outcast', 'hold'], sk: 'convert', how: 'price', tier: 1, depth: 'mid', needs: { mark: 'any' },
@@ -902,7 +902,7 @@ door({ id: 'sleep-inside-the-ring', name: 'Sleep Inside the Ring', fits: ['uncan
 door({ id: 'have-it-set', name: 'Have It Set', tier: 1, fits: ['wild', 'war'], sk: 'convert', how: 'price', who: 'herbwife', needs: { burden: 'wound' }, where: 'Also a hamlet.',
   line: 'She sets bones for cottars and cattle. The method is the same.',
   hint: 'Wounds mended at once. Crooked, unless you pay for straight.',
-  out: 'Every Wound leaves your deck. For each one, pay 6 coin, or it sets crooked and your greatest Body is 1 less.',
+  out: 'Every Wound leaves your deck. For each one, pay 6 coin, or it sets crooked and your maximum Health is 1 less.',
   hidden: 'A Deep Wound she will not touch. She says who can: an infirmary is added to the hints of one of your next three roads.' });
 
 door({ id: 'witch-bottle', name: 'The Witch-Bottle', fits: ['uncanny', 'wild'], sk: 'convert', tier: 2, needs: { cardType: ['curse', 1] }, best: true, reads: ['deckPay'], where: 'Also a hamlet with a cunning-woman.',
@@ -921,7 +921,7 @@ door({ id: 'still-pool', name: 'The Still Pool', fits: ['uncanny', 'wild'], sk: 
 door({ id: 'night-with-the-outlaws', name: 'A Night With the Outlaws', fits: ['outcast', 'wild'], sk: 'next-fight', who: 'outlaw-chief',
   line: 'They share the fire, the pot, and tomorrow’s risk. In that order.',
   hint: 'Help in the next fight. The spoils are counted out many ways.',
-  out: 'Heal 6. The next fight in this place takes the Term Beside Someone (four outlaws: 12 Body, dealing 5 a round). You keep half the coin from it; cards and gear are yours whole.',
+  out: 'Heal 6. The next fight in this place takes the Term Beside Someone (four outlaws: 12 Health, dealing 5 a round). You keep half the coin from it; cards and gear are yours whole.',
   hidden: 'Name 8 or more and the chief asks whether you want the band. Light-Fingers follows you, if you have room, and the split is two thirds to you.' });
 
 door({ id: 'take-the-mark', name: 'Take the Mark', fits: ['outcast'], sk: 'sacrifice', tier: 2, reads: ['traitPrice'],
@@ -942,7 +942,7 @@ door({ id: 'terms-from-the-one-who-ran', name: 'Terms From the One Who Ran', tie
   options: [
     o('Take his coin and let him be', null, '+10 coin.'),
     o('Send the boy back with your answer', null, 'He comes over. For this place a Deserter fights beside you, needing no room (1 Effort: deal 7). He leaves at the way out with whatever is nearest: 4 coin.', { attr: ['presence', 3] }),
-    o('Follow the boy', null, 'The next fight in this place is him again, at half Body, with whoever he ran to: one level up, and the spoils of two fights.'),
+    o('Follow the boy', null, 'The next fight in this place is him again, at half Health, with whoever he ran to: one level up, and the spoils of two fights.'),
   ],
   hidden: 'Open this door and take nothing (it is allowed) and he takes it as contempt, and warns the way out: that enemy begins with 6 Guard.' });
 
@@ -1010,7 +1010,7 @@ door({ id: 'false-beacon', name: 'The False Beacon', fits: ['water'], sk: 'dig',
 door({ id: 'rake-the-pans', name: 'Rake the Pans', fits: ['water'], sk: 'work', where: 'A salt marsh.', reads: ['burdenRisk', 'law'],
   line: 'Salt is worth more than the men who rake it.',
   hint: 'Paid in salt, which keeps meat, and keeps things out.',
-  out: 'Lose 2 Body; with a Wound in your deck, 4, since salt finds it. Take three measures of Salt. A measure is a pack good, Used up: 0 Effort, the Dead and the uncanny deal 6 less this round. Or pour one across a threshold between fights: the next fight cannot be an Ambush.',
+  out: 'Lose 2 Health; with a Wound in your deck, 4, since salt finds it. Take three measures of Salt. A measure is a pack good, Used up: 0 Effort, the Dead and the uncanny deal 6 less this round. Or pour one across a threshold between fights: the next fight cannot be an Ambush.',
   hidden: 'Where the law is a fast, a famine, or a siege, salt is coin: 6 a measure. Anywhere else nobody will give you a farthing for it.' });
 
 door({ id: 'heralds-baton', name: 'The Herald’s Baton', fits: ['war', 'hold'], sk: 'pick-up', tier: 2, needs: { slotEmpty: 'pack' },
@@ -1042,7 +1042,7 @@ door({ id: 'buy-an-indulgence', name: 'Buy an Indulgence', fits: ['holy', 'town'
 door({ id: 'inn-that-was-not-here', name: 'An Inn That Was Not Here Yesterday', fits: ['uncanny', 'wild'], sk: 'temptation', tier: 3, step: ['door', 'road'], reads: ['patience'],
   line: 'Warm, full, and nobody inside has heard of the war.',
   hint: 'Perfect rest. In the morning something will be missing.',
-  out: 'Heal to full, and your Nerve is full. Every Wound, Deep Wound, and Pox leaves your deck. In the morning the inn is gone, and so is some time: your greatest Body is 2 less.',
+  out: 'Heal to full, and your Nerve is full. Every Wound, Deep Wound, and Pox leaves your deck. In the morning the inn is gone, and so is some time: your maximum Health is 2 less.',
   hidden: 'Followers love it. Each must be told to leave: Presence 4, or 1 Patience each. One whose Patience is already 1 stays for good, and is happy there, which is the worst of it.' });
 
 door({ id: 'beggar-kings-court', name: 'The Beggar King’s Court', fits: ['outcast', 'town'], sk: 'law-bend', tier: 1, who: 'outlaw-chief',
@@ -1064,7 +1064,7 @@ door({ id: 'hang-it-on-the-oak', name: 'Hang It on the Oak', fits: ['wild', 'unc
 door({ id: 'black-glass', name: 'A Vein of Black Glass', fits: ['under', 'uncanny'], sk: 'trade-catch', tier: 2, needs: { slot: 'hand' },
   line: 'It cuts the light. It cuts everything else as well.',
   hint: 'An edge that curses what it cuts. It is not particular about whom.',
-  out: 'Chip a shard and bind it to your blade: every attack card you play also gives 1 Hex. The Black Edge joins your deck: a burden; when drawn, lose 1 Body.',
+  out: 'Chip a shard and bind it to your blade: every attack card you play also gives 1 Hex. The Black Edge joins your deck: a burden; when drawn, lose 1 Health.',
   hidden: 'A second shard from another seam: 2 Hex an attack, and the burden bites for 2. There is no third. The blade breaks, and the slot is empty.' });
 
 door({ id: 'hostage-for-good-conduct', name: 'A Hostage for Your Good Conduct', tier: 1, fits: ['hold', 'town'], sk: 'pawn', who: 'castellan', needs: { follower: 'any' }, reads: ['patience', 'law'],
@@ -1084,8 +1084,8 @@ door({ id: 'make-a-will', name: 'Make a Will', fits: ['town', 'holy'], sk: 'inve
 door({ id: 'fair-of-lost-things', name: 'The Fair of Lost Things', fits: ['outcast', 'uncanny', 'town'], sk: 'temptation', tier: 3, depth: 'late', best: true, reads: ['deckPay', 'lastLife'],
   line: 'It sets up once a generation. Every stall sells something of yours.',
   hint: 'Everything this life has cost you, for sale. Not for coin.',
-  out: 'Every card you have removed, every follower who left, every piece of gear you sold or lost, and every point of greatest Body you have spent in this life is on a stall. Buy back as many as you can pay for. A card costs a card. A follower costs a follower, or 1 Presence. Gear costs gear of the same slot. A point of Body costs 3 Name.',
-  hidden: 'One stall sells what you have not lost yet, and its goods are covered. The covered thing costs one point of any attribute. The next time you would die, you do not: you leave that fight at 1 Body, and the stall has something new on it.' });
+  out: 'Every card you have removed, every follower who left, every piece of gear you sold or lost, and every point of maximum Health you have spent in this life is on a stall. Buy back as many as you can pay for. A card costs a card. A follower costs a follower, or 1 Presence. Gear costs gear of the same slot. A point of Health costs 3 Name.',
+  hidden: 'One stall sells what you have not lost yet, and its goods are covered. The covered thing costs one point of any attribute. The next time you would die, you do not: you leave that fight at 1 Health, and the stall has something new on it.' });
 
 door({ id: 'gentleman-at-the-crossroads', name: 'The Gentleman at the Crossroads', fits: ['uncanny'], sk: 'temptation', tier: 4, step: ['door', 'road'], depth: 'mid', needs: { ambition: 'any' },
   line: 'Good boots, clean hands, and no dust on him at all.',
@@ -1104,7 +1104,7 @@ door({ id: 'under-his-eye', name: 'Fight Under His Eye', fits: ['town', 'hold'],
 door({ id: 'quenching-trough', name: 'The Quenching Trough', fits: ['hold', 'war', 'under'], sk: 'convert', who: 'smith', up: 'chosen', reads: ['did'],
   line: 'Old smiths say water will not do. They do not say it loudly.',
   hint: 'One card made better. The trough wants blood, and is not particular whose.',
-  out: 'Upgrade one card of your choice. The quench is blood: lose 5 Body. If the last fight you won in this place ended in a kill, there is blood to hand, and it costs you nothing.',
+  out: 'Upgrade one card of your choice. The quench is blood: lose 5 Health. If the last fight you won in this place ended in a kill, there is blood to hand, and it costs you nothing.',
   hidden: 'Quench with your own blood while carrying a Wound and the card takes it in: it is upgraded, and a Scar joins your deck in place of that Wound.' });
 
 door({ id: 'sing-the-office', name: 'Keep the Hours', tier: 2, fits: ['holy'], sk: 'rite', who: 'abbess', up: 'slow', best: true,
@@ -1117,7 +1117,7 @@ door({ id: 'the-bone-fire', name: 'The Bone-Fire', fits: ['wild', 'uncanny', 'ou
   line: 'They burn what the year has finished with. It is not all bones.',
   hint: 'One card burned to better another of its kind.',
   out: 'Give one card to the fire: it is gone. One other card of the same type is upgraded, your choice. Do it up to three times.',
-  hidden: 'Burn a burden and nothing is upgraded, but it is gone, and the fire spits: lose 3 Body. Burn a Rare card and two cards of its type are upgraded.' });
+  hidden: 'Burn a burden and nothing is upgraded, but it is gone, and the fire spits: lose 3 Health. Burn a Rare card and two cards of its type are upgraded.' });
 
 door({ id: 'grinders-wheel', name: 'The Grinder’s Wheel', fits: ['town', 'hold', 'war'], sk: 'deck-edit', how: 'price', who: 'smith', up: 'played',
   line: 'He looks at the edge and tells you how you fight. Usually rightly.',
@@ -1166,7 +1166,7 @@ unknown({ id: 'corner-of-your-eye', name: 'The Corner of Your Eye', tier: 1, fit
     o('Turn and look at it', null, 'Will 3 or more: every Dread leaves your deck and you gain 1 Nerve. Less: another lasting Dread joins it.'),
     o('Follow where it goes', null, 'It leads to what it was guarding: 15 coin in grave silver. A lasting Dread.'),
     o('Have the Pilgrim pray it off', null, 'One Dread leaves. He loses 1 Patience: he saw it too.', { any: [{ follower: 'pilgrim' }, { follower: 'hedgepriest' }] }),
-    o('Feed it', '4 Body', 'It is quiet until the way out: every Dread you draw in this place is discarded and replaced.'),
+    o('Feed it', '4 Health', 'It is quiet until the way out: every Dread you draw in this place is discarded and replaced.'),
   ] });
 
 unknown({ id: 'clean-hands', name: 'A Thing That Wants Clean Hands', fits: ['holy'], sk: 'invest', who: 'hedge-priest', step: ['unknown', 'road'],
@@ -1186,7 +1186,7 @@ unknown({ id: 'price-on-what-is-left', name: 'A Price on What Is Left', tier: 1,
   options: [
     o('Sell', null, '+12 coin now. You carry the mark Sold: the first link of the chain The Sold Corpse.'),
     o('Sell him somebody else', null, '+8 coin. That follower hears of it within a place, and leaves with 8 coin of yours.', { follower: 'any', foul: true }),
-    o('Let him practise', null, 'He has a saw and a theory. Every Wound leaves your deck. Your greatest Body is 2 less, and a Scar joins it.', { burdens: ['wound', 2] }),
+    o('Let him practise', null, 'He has a saw and a theory. Every Wound leaves your deck. Your maximum Health is 2 less, and a Scar joins it.', { burdens: ['wound', 2] }),
     o('Show him the Wound for nothing', null, 'He is interested. One Wound mended, free. He keeps a drawing.', { burden: 'wound' }),
   ] });
 
@@ -1219,7 +1219,7 @@ unknown({ id: 'shrine-wants-it-back', name: 'The Shrine Wants It Back', tier: 1,
   hint: 'Your charm came off an altar. This one, or one like it.',
   text: 'She knows which altar it came from, and roughly when.',
   options: [
-    o('Give it', null, 'The slot is empty. Every Dread leaves your deck, and your greatest Body is 2 more.'),
+    o('Give it', null, 'The slot is empty. Every Dread leaves your deck, and your maximum Health is 2 more.'),
     o('Sell it to her', null, 'She pays its price and half again.'),
     o('Keep it', null, 'No holy place gives you any service while you wear it.'),
     o('Offer to carry it home', null, 'A Promise joins your deck: wear it to the next holy place but one. Kept, it becomes a Rare card, and the charm is given back to you freely.', { any: [{ trait: 'oathbound' }, { clean: true }] }),
@@ -1272,7 +1272,7 @@ unknown({ id: 'voice-from-the-shaft', name: 'A Voice From the Shaft', fits: ['un
   hint: 'A man in a hole, and his sack. Mercy and theft are both on offer.',
   text: 'He says he has a sack down there, and then plainly wishes he had not said it.',
   options: [
-    o('Haul him up', '4 Body; nothing with Rope and Irons', 'A relic-thief and his sack. He offers half of it (10 coin), or himself: Light-Fingers follows you, if you have room.'),
+    o('Haul him up', '4 Health; nothing with Rope and Irons', 'A relic-thief and his sack. He offers half of it (10 coin), or himself: Light-Fingers follows you, if you have room.'),
     o('Haul up the sack first', null, '+20 coin. Then there is nobody calling. A lasting Dread.', { foul: true }),
     o('Lower him your salve and tell the next village', '1 pot of salve', '1 Name.', { salve: 1 }),
   ] });
@@ -1316,7 +1316,7 @@ unknown({ id: 'your-hired-man-is-wanted', name: 'Your Hired Man Is Wanted', tier
   options: [
     o('Hand him over', null, '+10 coin bounty. He is gone. Every other follower loses 1 Patience.'),
     o('Pay his fine', '8 coin', 'He is yours: he takes no wage from now on.'),
-    o('Say he has been with you all month', null, 'They go away. If you are Branded they take you both: lose 6 Body, and he is gone anyway.', { attr: ['presence', 3] }),
+    o('Say he has been with you all month', null, 'They go away. If you are Branded they take you both: lose 6 Health, and he is gone anyway.', { attr: ['presence', 3] }),
     o('Let him settle it his way', null, 'The next fight in this place is the Watch, with the Term Beside Someone: him.'),
   ] });
 
@@ -1349,7 +1349,7 @@ unknown({ id: 'dog-that-growls', name: 'The Dog That Growls', tier: 1, fits: ['h
   options: [
     o('Bribe the man, not the dog', '12 coin', 'He was never here.'),
     o('Stare him down', null, 'He calls the dog off, and remembers. 1 Name.', { attr: ['presence', 4] }),
-    o('Submit to the needle', '6 Body', 'He finds nothing he can use and pays for his error: 10 coin and a Letter of Passage. If you are Pact-bound he finds it: you are Branded, and he is the next fight.'),
+    o('Submit to the needle', '6 Health', 'He finds nothing he can use and pays for his error: 10 coin and a Letter of Passage. If you are Pact-bound he finds it: you are Branded, and he is the next fight.'),
     o('Run', null, 'He is the fight at this place’s way out, one level up.'),
   ] });
 
@@ -1419,9 +1419,9 @@ unknown({ id: 'the-stones-hum', name: 'The Stones Hum', tier: 1, fits: ['ruin'],
   hint: 'What came out of the barrow with you has kin here.',
   text: 'It is not unfriendly. It is not anything you have a word for.',
   options: [
-    o('Dig where it hums', '3 Body; nothing with a Shovel', 'A hoard jar: 16 coin. No Dread: it wanted to be found by you.'),
+    o('Dig where it hums', '3 Health; nothing with a Shovel', 'A hoard jar: 16 coin. No Dread: it wanted to be found by you.'),
     o('Put your ear to it and wait', '1 Nerve', 'It tells you what walks here: every fight step in this place is shown.', { nerve: 1 }),
-    o('Walk away from it', null, 'It lets go. You are Barrow-touched no longer: your greatest Body is 2 more, and the dark is only dark again.', { attr: ['will', 3] }),
+    o('Walk away from it', null, 'It lets go. You are Barrow-touched no longer: your maximum Health is 2 more, and the dark is only dark again.', { attr: ['will', 3] }),
   ] });
 
 unknown({ id: 'a-better-offer', name: 'A Better Offer', tier: 1, fits: ['war', 'hold'], sk: 'judge', needs: { trait: 'forhire' },
@@ -1450,7 +1450,7 @@ unknown({ id: 'you-carry-too-much', name: 'You Carry Too Much', tier: 1, fits: [
   text: 'He has been counting your pack, your followers, and something else you cannot see.',
   options: [
     o('Let him take what he likes', null, 'He removes three cards from your deck: the three you have played least in this life. They are shown before you agree.'),
-    o('Choose one to put down', '3 Body', 'Remove one card of your choice.'),
+    o('Choose one to put down', '3 Health', 'Remove one card of your choice.'),
     o('Tell him to carry it, then', null, 'He laughs, and does: one burden leaves your deck and is his.', { attr: ['presence', 3], burden: 'any' }),
   ] });
 
@@ -1461,7 +1461,7 @@ unknown({ id: 'hue-and-cry', name: 'Hue and Cry', fits: ['town', 'hold'], sk: 's
   text: 'She looks at you once as she passes, and that is the whole of her plea.',
   options: [
     o('Trip her', null, '+8 coin from the Watch. She knew your face: the mark Informer.', { attr: ['finesse', 2] }),
-    o('Point the wrong way', null, 'She leaves a purse where you will find it: 11 coin. If you are Branded the Watch does not believe you: lose 4 Body, and there is no purse.'),
+    o('Point the wrong way', null, 'She leaves a purse where you will find it: 11 coin. If you are Branded the Watch does not believe you: lose 4 Health, and there is no purse.'),
     o('Step into a doorway with her', null, 'She is hidden. Light-Fingers follows you, if you have room; if not, the mark Owed a Turn.', { any: [{ attr: ['presence', 3] }, { item: 'cloak' }] }),
   ] });
 
@@ -1501,7 +1501,7 @@ unknown({ id: 'you-saw-it-done', name: 'You Saw It Done', fits: ['any'], sk: 'wi
   hint: 'You hold something over a stranger. Silence, a price, or the reeve.',
   text: 'He is standing very still, the way a man does who is deciding something.',
   options: [
-    o('Say nothing', null, 'He stands beside you at this place’s way out: Beside Someone (10 Body, dealing 4 a round).'),
+    o('Say nothing', null, 'He stands beside you at this place’s way out: Beside Someone (10 Health, dealing 4 a round).'),
     o('Name your price', null, '+12 coin. He pays, and tells his friends your face: the next fight here is one level harder.', { foul: true }),
     o('Tell the reeve', null, '+8 coin, and the law of the place is not pressed on you once. The mark Informer.'),
   ] });
@@ -1543,7 +1543,7 @@ unknown({ id: 'shelter-already-taken', name: 'Shelter Already Taken', fits: ['wi
   options: [
     o('Buy a place', '4 coin or a pot of salve', 'Heal 6. One of them talks: the obstacle on your next road is named.'),
     o('Take it', null, 'They go. Heal 8. One of them will remember this at a worse time: the next fight in this place is an Ambush.', { any: [{ attr: ['presence', 4] }, { attr: ['might', 4] }] }),
-    o('Sleep in the rain', '4 Body', 'Gain 1 Nerve.'),
+    o('Sleep in the rain', '4 Health', 'Gain 1 Nerve.'),
     o('Look as harmless as you are', null, 'They make room without being asked, and one of them gives you his second blanket. Heal 6.', { attrMax: ['might', 1] }),
   ] });
 
@@ -1562,7 +1562,7 @@ unknown({ id: 'stranger-at-your-fire', name: 'A Stranger at Your Fire', fits: ['
   hint: 'A guest who is not what he seems. He keeps the old rules about guests.',
   text: 'He is courteous. He stands just outside the light until he is asked.',
   options: [
-    o('Share food', 'a pot of salve, or 4 Body of your own rations', 'He is gone by morning. So is the first obstacle on your next road: he walked it for you.'),
+    o('Share food', 'a pot of salve, or 4 Health of your own rations', 'He is gone by morning. So is the first obstacle on your next road: he walked it for you.'),
     o('Ask him his name', null, 'He tells you, and you wish he had not: a lasting Dread. But he owes you for the asking: one burden of another kind leaves your deck.', { attr: ['will', 3] }),
     o('Refuse him', null, 'He stands at the edge of the light all night. Your next rest heals nothing.'),
   ] });
@@ -1626,7 +1626,7 @@ unknown({ id: 'toll-you-could-collect', name: 'A Toll You Could Collect', fits: 
   options: [
     o('Stand at the chain and hold out your hand', null, '+15 coin. The real keepers hear of it: the Toll-Men are the gate fight at your next crossing.', { foul: true }),
     o('Lower the chain for them', null, 'The factor is pleased: 4 coin, and a seat on a wagon. No obstacle on your next road.'),
-    o('Ask where the keeper is', null, 'In the ditch, with his throat cut: whoever did it is waiting up the road for the train. The factor hires you on the spot: the next fight is Beside Someone (his guards: 14 Body, dealing 5), and pays 10 coin more.', { attr: ['wits', 3] }),
+    o('Ask where the keeper is', null, 'In the ditch, with his throat cut: whoever did it is waiting up the road for the train. The factor hires you on the spot: the next fight is Beside Someone (his guards: 14 Health, dealing 5), and pays 10 coin more.', { attr: ['wits', 3] }),
   ] });
 
 unknown({ id: 'somebody-who-knows-births', name: 'Somebody Who Knows About Births', fits: ['town', 'outcast'], sk: 'work', where: 'Also any hamlet.',
@@ -1644,7 +1644,7 @@ unknown({ id: 'man-in-the-cage', name: 'The Man in the Cage', fits: ['hold', 'wa
   hint: 'A condemned man, not yet dead. Water, a lock, or a stone.',
   text: 'There is a placard. There is a small heap of stones, for the convenience of travellers.',
   options: [
-    o('Give him water', 'a pot of salve, or 2 Body of your own ration', 'He tells you where it is: a cache is added to the next three doors of this place (14 coin).'),
+    o('Give him water', 'a pot of salve, or 2 Health of your own ration', 'He tells you where it is: a cache is added to the next three doors of this place (14 coin).'),
     o('Break the lock', null, 'He follows you: Light-Fingers, if you have room; if not, a Deserter beside you for this place. Where the law is a peace, or at any hold, you are Branded for it.', { any: [{ item: 'picks' }, { item: 'crowbar' }, { attr: ['might', 4] }] }),
     o('Throw a stone, like everybody else', null, 'Gain 1 Nerve. That is the arrangement.'),
   ] });
@@ -1686,8 +1686,8 @@ unknown({ id: 'tapping-from-the-other-side', name: 'Tapping From the Other Side'
   hint: 'Men behind a rockfall. Digging costs; so does listening.',
   text: 'It is slower than it was when you first heard it.',
   options: [
-    o('Dig', '5 Body; 2 with a Shovel', 'Three miners. They share what they have: 9 coin, a Horn Lantern, and the way: the next step in this place is shown, and may be swapped with the one after.'),
-    o('Shore it first, then dig', 'Delay 1', 'The same, and no Body lost.', { any: [{ attr: ['wits', 3] }, { item: 'rope' }] }),
+    o('Dig', '5 Health; 2 with a Shovel', 'Three miners. They share what they have: 9 coin, a Horn Lantern, and the way: the next step in this place is shown, and may be swapped with the one after.'),
+    o('Shore it first, then dig', 'Delay 1', 'The same, and no Health lost.', { any: [{ attr: ['wits', 3] }, { item: 'rope' }] }),
     o('Listen to it stop', null, 'A lasting Dread. Their tools are by the fall: a Shovel or a Crowbar, for the pack.'),
   ] });
 
@@ -1760,7 +1760,7 @@ unknown({ id: 'grave-with-your-name', name: 'A Grave With Your Name on It', fits
   hint: 'Your last life, under a stone. What it carried, and what killed it.',
   text: 'Somebody buried you decently. You find you would like to know who.',
   options: [
-    o('Dig', '4 Body; nothing with a Shovel', 'What your last life died holding: take one piece of its gear, or one card from its deck.'),
+    o('Dig', '4 Health; nothing with a Shovel', 'What your last life died holding: take one piece of its gear, or one card from its deck.'),
     o('Leave something on it', 'one card from your deck', 'Your next life begins with that card.'),
     o('Read the rest of the stone', null, 'It says what killed you. That enemy is the fight at this place’s way out, at the level it had then, and shown. Beating it pays double.', { attr: ['wits', 2] }),
   ] });
@@ -1771,7 +1771,7 @@ unknown({ id: 'last-lords-muster', name: 'The Last Lord’s Muster', fits: ['hol
   text: 'Men are kneeling to it who do not kneel to anything.',
   options: [
     o('Kneel', null, 'You are the Last Lord’s Man. Every hold gives you one free service and the loan of its armoury. A third of all coin you win is his. At the gate of every fourth place his horn sounds: the fight there is his fight, one level up, Beside Someone.'),
-    o('Offer your sword for this fight only', null, 'The fight at the way out is Beside Someone (his household: 20 Body, dealing 8). The spoils are his, and you are paid 20 coin.'),
+    o('Offer your sword for this fight only', null, 'The fight at the way out is Beside Someone (his household: 20 Health, dealing 8). The spoils are his, and you are paid 20 coin.'),
     o('Ask who he is, to ask it', null, 'He likes that. A duel at once, Before Witnesses, To First Blood, against the Last Lord two levels down. Win: his sword (a Rare hand weapon) and 8 Name. Lose: 6 Name gone, and a Wound.', { name: 12 }),
   ] });
 
@@ -1783,7 +1783,7 @@ unknown({ id: 'the-lamp-goes-out', name: 'The Lamp Goes Out', fits: ['under'], s
   options: [
     o('Strike a light', null, 'It is gone before the flame is steady. You saw enough: the enemy at the next fight step is shown.', { any: [{ item: 'torch' }, { item: 'lantern' }, { item: 'candle' }, { follower: 'torchbearer' }] }),
     o('Stand still until it has finished looking', '1 Nerve', 'It moves off, knocking as it goes: it is showing you where the seam runs. A cache is added to the next door of this place (10 coin).', { nerve: 1 }),
-    o('Go on by the wall', null, 'Finesse 3 or more: nothing. Less: 3 Body, on something you did not see.'),
+    o('Go on by the wall', null, 'Finesse 3 or more: nothing. Less: 3 Health, on something you did not see.'),
     o('Speak to it', null, 'It answers, after a fashion. It does not like what is at the way out either: that enemy is shown, and is one level easier.', { any: [{ trait: 'touched' }, { trait: 'sight' }] }),
   ] });
 
@@ -1857,7 +1857,7 @@ unknown({ id: 'names-in-the-plaster', name: 'Names Cut in the Plaster', fits: ['
   hint: 'A wall of names. One of them was yours, once.',
   text: 'Two hundred years of knives. Near the bottom, in a hand like your own, a name you had in another life, and an arrow scratched under it.',
   options: [
-    o('Follow the arrow', '2 Body, lifting the stone', 'What that life hid here: 10 coin, or one Common card from its deck. If there was no such life, the name is a stranger’s, and the cache is 5 coin.'),
+    o('Follow the arrow', '2 Health, lifting the stone', 'What that life hid here: 10 coin, or one Common card from its deck. If there was no such life, the name is a stranger’s, and the cache is 5 coin.'),
     o('Cut your name under it', null, 'Gain 1 Nerve. Your next life, reading it, begins with 2 Name.'),
     o('Read every one', null, 'One of them is the name your ambition turns on, with a date. The next step of your ambition may be done at the next door of this place.', { attr: ['wits', 3], ambition: 'any' }),
   ] });
@@ -1872,7 +1872,7 @@ obstacle({ id: 'washed-out-ford', name: 'The Ford Is Out', fits: ['water', 'wild
   line: 'Brown water where the ford was, with a fence post going by in it.',
   hint: 'A river in spate. Strength, coin, patience, a rope, or somebody’s broad back.',
   ways: [
-    w('Wade it', 'body', '5 Body; 2 with Might 4; 2 more in body armour above Common', 'You are across, and wet to the neck.'),
+    w('Wade it', 'body', '5 Health; 2 with Might 4; 2 more in body armour above Common', 'You are across, and wet to the neck.'),
     w('Walk up to the ferry', 'coin', '4 coin', 'Across dry.'),
     w('Wait for it to drop', 'time', 'Delay 1', 'It drops by morning.'),
     w('Rig a line and go over on it', 'sheet', null, 'Across, and the line stays for the next traveller: 1 Name.', { item: 'rope' }),
@@ -1905,7 +1905,7 @@ obstacle({ id: 'locked-gate', name: 'The Gate Is Shut for the Night', fits: ['ho
   ways: [
     w('Open it yourself', 'sheet', null, 'Quietly.', { any: [{ item: 'picks' }, { item: 'key' }, { item: 'grapnel' }] }),
     w('Give your name', 'name', null, 'He has heard it, and the gate opens. He also tells the steward who came in after dark: the law of the place is pressed on you first.', { name: 6 }),
-    w('Climb', 'body', '4 Body; nothing with Finesse 4', 'Over.'),
+    w('Climb', 'body', '4 Health; nothing with Finesse 4', 'Over.'),
     w('Sleep against the wall', 'time', 'Delay 1', 'It opens at dawn, as it always did.'),
     w('Tip the porter', 'coin', '5 coin', 'He finds the wicket was never barred.'),
   ] });
@@ -1914,7 +1914,7 @@ obstacle({ id: 'snow-in-the-pass', name: 'Snow in the Pass', fits: ['wild'], rea
   line: 'Waist deep and still coming down. The cairns are gone.',
   hint: 'Cold, and a long push. Warm gear helps; so do other backs.',
   ways: [
-    w('Push through', 'body', '6 Body; 3 with a Traveller’s Cloak or Good Boots', 'Over the top by dark.'),
+    w('Push through', 'body', '6 Health; 3 with a Traveller’s Cloak or Good Boots', 'Over the top by dark.'),
     w('Have the company break trail in turns', 'patience', '1 Patience from each follower', 'Nobody is hurt and nobody is pleased.', { follower: 'any' }),
     w('Burn something and sit it out', 'gear', 'one thing from your pack', 'It burns, whatever it was. Clear by morning.', { slot: 'pack' }),
     w('Go back down and round', 'time', 'Delay 1', 'The low road is longer.'),
@@ -1926,7 +1926,7 @@ obstacle({ id: 'three-days-without-bread', name: 'Three Days Without Bread', fit
   ways: [
     w('Eat what is in the jars', 'salve', '2 pots of salve', 'It is mostly lard. It will do.', { salve: 2 }),
     w('Buy at famine prices', 'coin', '9 coin', 'A loaf, some of it flour.'),
-    w('Go hungry', 'body', null, 'Your greatest Body is 3 less until you next rest at an inn, a table, or a fire.'),
+    w('Go hungry', 'body', null, 'Your maximum Health is 3 less until you next rest at an inn, a table, or a fire.'),
     w('Stop and hunt', 'time', 'Delay 1', 'Enough for you and yours. Free of Delay with a Longbow or the Poacher’s Daughter.', { any: [{ attr: ['finesse', 3] }, { item: 'bow' }, { follower: 'bowgirl' }] }),
     w('Eat the followers’ share', 'patience', '1 Patience from each follower', 'You are fed.', { follower: 'any' }),
   ] });
@@ -1936,7 +1936,7 @@ obstacle({ id: 'riders-behind', name: 'Riders Behind', fits: ['any'], sk: 'pursu
   hint: 'Somebody is after you. Hide, run, pay for a lie, or pick the ground.',
   ways: [
     w('Lie in a ditch until they pass', 'nerve', '1 Nerve', 'They pass. They will be ahead of you now: the gate fight at the next place is shown, and is them.', { nerve: 1 }),
-    w('Outrun them', 'body', '4 Body; nothing with Good Boots', 'You lose them by dark.'),
+    w('Outrun them', 'body', '4 Health; nothing with Good Boots', 'You lose them by dark.'),
     w('Pay a shepherd to point the wrong way', 'coin', '5 coin', 'He does. He would have done it for 2.'),
     w('Choose your ground and wait', 'fight', null, 'A fight now, at the level of the last place, with the Term The Chosen Ground. Its spoils are theirs: horses, which sell for 12 coin.'),
     w('Leave what they came for in the road', 'gear', 'your dearest piece of gear, or all goods marked Hot', 'They stop for it.'),
@@ -1956,17 +1956,17 @@ obstacle({ id: 'bridge-down', name: 'The Bridge Is Down', fits: ['water', 'wild'
   line: 'Two piers and a gap. Somebody did it on purpose, and lately.',
   hint: 'A broken span. A light traveller jumps; a laden one decides what to leave.',
   ways: [
-    w('Jump the gap', 'luck', null, 'A Finesse check, shown, and 15% worse for body armour above Common. Fail: 6 Body, and you are across anyway.'),
+    w('Jump the gap', 'luck', null, 'A Finesse check, shown, and 15% worse for body armour above Common. Fail: 6 Health, and you are across anyway.'),
     w('Leave the weight behind', 'gear', 'what is in your body slot', 'Without it the jump is certain.', { slot: 'body' }),
     w('Help the village mend it', 'time', 'Delay 1', 'They pay 4 coin for the day, and you gain 1 Name.'),
-    w('Ford below the weir', 'body', '4 Body', 'Across.'),
+    w('Ford below the weir', 'body', '4 Health', 'Across.'),
   ] });
 
 obstacle({ id: 'burning-heath', name: 'The Heath Is Burning', fits: ['wild', 'war'],
   line: 'A line of fire a mile wide, walking toward you at a man’s pace.',
   hint: 'Fire across the road. Run it, round it, or burn it back.',
   ways: [
-    w('Run through where it is thin', 'body', '6 Body', 'Through, with less hair.'),
+    w('Run through where it is thin', 'body', '6 Health', 'Through, with less hair.'),
     w('Beat it out beside the village', 'time', 'Delay 1', 'They needed every hand. 4 coin, 1 Name, and a meal afterwards: heal 4.'),
     w('Light a fire of your own and stand in the black', 'sheet', null, 'It burns out to meet the other. You walk through on ash.', { attr: ['wits', 3] }),
     w('Soak a cloak and go under it', 'gear', 'a Traveller’s Cloak, or a Round Flask', 'It is ruined. You are not.', { any: [{ item: 'cloak' }, { item: 'flask' }] }),
@@ -1997,7 +1997,7 @@ obstacle({ id: 'line-of-salt', name: 'A Line of Salt', fits: ['uncanny', 'holy',
   line: 'Salt across the road, and the whole village watching to see you cross.',
   hint: 'It burns what you carry in your deck. The clean cross free.',
   ways: [
-    w('Step over', 'body', '2 Body for every curse card in your deck', 'With none, it is only salt. If you are Pact-bound you cannot step over at all.'),
+    w('Step over', 'body', '2 Health for every curse card in your deck', 'With none, it is only salt. If you are Pact-bound you cannot step over at all.'),
     w('Leave the words on this side', 'card', 'every curse card sits out your next fight', 'You cross clean.', { cardType: ['curse', 1] }),
     w('Have them break it for you', 'coin', '6 coin', 'They sweep a gap, and sweep it back.'),
     w('Go round by the midden', 'name', '1 Name', 'They watch you do that as well.'),
@@ -2008,7 +2008,7 @@ obstacle({ id: 'rotten-stair', name: 'The Rotten Stair', fits: ['ruin', 'under',
   hint: 'A bad stair. Care takes time; haste takes skin; a light body goes first.',
   ways: [
     w('Test every tread', 'time', 'Delay 1', 'Up, slowly.'),
-    w('Go fast and light', 'luck', null, 'A Finesse check, shown. Fail: 6 Body, and a Wound.'),
+    w('Go fast and light', 'luck', null, 'A Finesse check, shown. Fail: 6 Health, and a Wound.'),
     w('Send the lightest one up with a line', 'patience', '1 Patience', 'She goes up like a cat and ties it off.', { any: [{ follower: 'foundling' }, { follower: 'lightfingers' }, { follower: 'bowgirl' }] }),
     w('Throw a grapnel', 'sheet', null, 'It bites stone on the second throw.', { any: [{ item: 'grapnel' }, { item: 'rope' }] }),
   ] });
@@ -2017,7 +2017,7 @@ obstacle({ id: 'bad-air', name: 'Bad Air', fits: ['under'], step: ['road', 'unkn
   line: 'The flame goes blue, then small. Then you notice your own breathing.',
   hint: 'A gallery you cannot breathe in. Speed, patience, or a flame to read.',
   ways: [
-    w('Hold your breath and run', 'body', '4 Body', 'Through, seeing spots.'),
+    w('Hold your breath and run', 'body', '4 Health', 'Through, seeing spots.'),
     w('Go back and wait for it to move', 'time', 'Delay 1', 'It moves.'),
     w('Read the flame and keep low', 'sheet', null, 'It lies along the roof. You go under it on your belly.', { any: [{ item: 'lantern' }, { item: 'candle' }, { item: 'torch' }] }),
     w('Pay a knocker to show you the adit', 'coin', '4 coin', 'There is always another way, to those who dug the first.'),
@@ -2029,7 +2029,7 @@ obstacle({ id: 'the-squeeze', name: 'The Squeeze', fits: ['under', 'ruin'], step
   ways: [
     w('Strip, and push it ahead of you', 'time', 'Delay 1', 'Through, an inch at a time.'),
     w('Leave the armour', 'gear', 'what is in your body slot', 'Through at once.', { slot: 'body' }),
-    w('Force it', 'body', '5 Body', 'Through, missing some skin.'),
+    w('Force it', 'body', '5 Health', 'Through, missing some skin.'),
     w('Walk through', 'sheet', null, 'With nothing on your back but a shirt it is only a tight door.', { slotEmpty: 'body' }),
   ] });
 
@@ -2050,7 +2050,7 @@ obstacle({ id: 'checkpoint', name: 'Papers', fits: ['hold', 'town', 'war'], who:
     w('Show a Letter of Passage', 'sheet', null, 'He reads all of it.', { item: 'letter' }),
     w('Write your own', 'mark', null, 'It passes. It is on file now, with your face: the mark Saw Too Much, turned round.', { item: 'seal', foul: true }),
     w('Pay the clerk', 'coin', '6 coin', 'He finds he has read enough.'),
-    w('Be searched', 'gear', 'every good marked Hot', 'Honest goods are left alone. If you are Branded you are held as well: 4 Body, and Delay 1.'),
+    w('Be searched', 'gear', 'every good marked Hot', 'Honest goods are left alone. If you are Branded you are held as well: 4 Health, and Delay 1.'),
     w('Go over the wall at night', 'nerve', '1 Nerve', 'Over.', { attr: ['finesse', 3], nerve: 1 }),
   ] });
 
@@ -2060,7 +2060,7 @@ obstacle({ id: 'ferry-on-the-far-bank', name: 'The Ferry Is on the Far Bank', fi
   ways: [
     w('Shout until he wakes', 'time', 'Delay 1', 'He wakes at his own speed.'),
     w('Ring the bell twice: double fare', 'coin', '6 coin', 'He is awake.'),
-    w('Swim', 'body', '5 Body; 3 with Might 3', 'Across. Body armour above Common must be carried over on your head: 2 Body more.'),
+    w('Swim', 'body', '5 Health; 3 with Might 3', 'Across. Body armour above Common must be carried over on your head: 2 Health more.'),
     w('Sound a horn', 'sheet', null, 'He takes you for a lord’s man and comes at once, with his cap off.', { item: 'horn' }),
     w('Take the other boat', 'burden', null, 'There is another, upstream, and a boatman who does not ask a fare. Across. A lasting Dread, and the first link of the chain The Ferryman’s Coin.'),
   ] });
@@ -2092,7 +2092,7 @@ obstacle({ id: 'drawbridge-up', name: 'The Bridge Is Up', fits: ['hold'], who: '
   ways: [
     w('Give your name and your business, or let them look at your harness', 'sheet', null, 'It comes down with some ceremony, and the castellan wants to see you: one door here is free.', { any: [{ name: 5 }, { itemTier: 2 }] }),
     w('Send something up in the basket', 'coin', '5 coin', 'It comes down without ceremony.'),
-    w('Swim the moat to the water-gate', 'body', '4 Body', 'In. It was not only water.', { attr: ['finesse', 3] }),
+    w('Swim the moat to the water-gate', 'body', '4 Health', 'In. It was not only water.', { attr: ['finesse', 3] }),
     w('Wait for the supply cart and walk in behind it', 'time', 'Delay 1', 'Nobody counts who comes in with the flour.'),
   ] });
 
@@ -2111,7 +2111,7 @@ obstacle({ id: 'toll-of-the-dead', name: 'The Stone at the Barrow Mouth', fits: 
   hint: 'Something is owed at the door. Silver, blood, or kinship.',
   ways: [
     w('Leave silver', 'coin', '3 coin', 'You pass.'),
-    w('Leave blood', 'body', '3 Body', 'You pass.'),
+    w('Leave blood', 'body', '3 Health', 'You pass.'),
     w('Walk in as one who has been before', 'sheet', null, 'Nothing is asked of you.', { trait: 'touched' }),
     w('Leave nothing', 'burden', null, 'You pass. A lasting Dread goes in with you.'),
     w('Take the silver that is there', 'mark', null, '+7 coin. Every one of the Dead in this place is one level up.', { foul: true }),
@@ -2132,7 +2132,7 @@ obstacle({ id: 'dry-wells', name: 'Dry Wells', fits: ['wild', 'war', 'ruin'], re
   hint: 'Thirst, and it is counted per head. A larger company pays more.',
   ways: [
     w('Buy from the water-seller', 'coin', '2 coin a head: you and each follower', 'He is the only one for a day each way, and prices to match.'),
-    w('Go dry', 'body', '3 Body, and 1 Patience from each follower', 'You get there.'),
+    w('Go dry', 'body', '3 Health, and 1 Patience from each follower', 'You get there.'),
     w('Dig in the river bed', 'time', 'Delay 1; nothing with a Shovel', 'Water at an arm’s depth.'),
     w('Follow the cattle', 'sheet', null, 'There is a seep under the alders. There always is.', { attr: ['wits', 3] }),
   ] });
@@ -2152,7 +2152,7 @@ obstacle({ id: 'thorn-hedge', name: 'The Hedge', fits: ['uncanny', 'wild'], who:
   line: 'Blackthorn, twice your height, and no gap. It was not here yesterday.',
   hint: 'A hedge that was grown to keep people out. It can be cut, asked, or paid.',
   ways: [
-    w('Cut through', 'body', '3 Body, and Delay 1 unless you carry an axe or a falchion', 'It closes behind you.'),
+    w('Cut through', 'body', '3 Health, and Delay 1 unless you carry an axe or a falchion', 'It closes behind you.'),
     w('Ask leave', 'nerve', '1 Nerve', 'A gap, where there was none. Whoever grew it knows you are polite.', { nerve: 1 }),
     w('Hang something on it', 'card', 'one curse card, for good', 'A gate, with a latch. The card hangs there turning.', { cardType: ['curse', 1] }),
     w('See the way', 'sheet', null, 'It was always there, a little to the left of where you looked.', { trait: 'sight' }),
@@ -2162,7 +2162,7 @@ obstacle({ id: 'ice-on-the-mere', name: 'Ice on the Mere', fits: ['water', 'wild
   line: 'Grey ice, and a line of holes where the last man’s luck ran out.',
   hint: 'A frozen crossing. Weight is the danger. The shore is the long way.',
   ways: [
-    w('Cross', 'luck', null, 'A Finesse check, shown, and 15% worse for each rarity of your body armour above none. Fail: 6 Body, and Fen-Water joins your deck until you rest.'),
+    w('Cross', 'luck', null, 'A Finesse check, shown, and 15% worse for each rarity of your body armour above none. Fail: 6 Health, and Fen-Water joins your deck until you rest.'),
     w('Lay a rope and crawl', 'sheet', null, 'Flat on your belly, it holds.', { item: 'rope' }),
     w('Follow the eel-fisher', 'coin', '3 coin', 'He knows where it is thick, and walks in front.'),
     w('Go round by the shore', 'time', 'Delay 1', 'Reeds, and more reeds.'),
@@ -2192,7 +2192,7 @@ obstacle({ id: 'someone-cannot-walk', name: 'One of Yours Cannot Walk', tier: 1,
   line: 'They say it is nothing. The boot is full of blood.',
   hint: 'A follower is hurt. Carry, pay, tend, or slow to their pace.',
   ways: [
-    w('Carry them', 'body', '4 Body; 2 with Might 3', 'They gain 1 Patience.'),
+    w('Carry them', 'body', '4 Health; 2 with Might 3', 'They gain 1 Patience.'),
     w('Leave them at a farm, with coin for their keep', 'coin', '6 coin', 'Their card sits out the next place. They meet you at the one after.'),
     w('Use the jar', 'salve', '1 pot of salve', 'They can walk.', { salve: 1 }),
     w('Go at their pace', 'time', 'Delay 1', 'You get there.'),
@@ -2205,7 +2205,7 @@ obstacle({ id: 'dogs-in-the-yard', name: 'Dogs Loose in the Yard', fits: ['hold'
   ways: [
     w('Feed them', 'salve', '1 pot of salve', 'It is mostly lard. They are grateful.', { salve: 1 }),
     w('Let your own speak to them', 'sheet', null, 'There is a short discussion.', { follower: 'hound' }),
-    w('Run for the door', 'body', '4 Body', 'You reach it. Most of you.'),
+    w('Run for the door', 'body', '4 Health', 'You reach it. Most of you.'),
     w('Wait for the keeper and tip him', 'coin', '2 coin', 'He whistles once.'),
     w('Walk through as if you fed them every day', 'nerve', '1 Nerve', 'They believe it.', { nerve: 1 }),
   ] });
@@ -2235,9 +2235,9 @@ obstacle({ id: 'the-long-night', name: 'The Long Night', fits: ['any'], tier: 3,
   hint: 'A night with no end in sight. Walk in it, wait in it, hold a fire, or go looking.',
   ways: [
     w('Walk on in it', 'fight', null, 'The next place lies under the Long Night as well as its own law: every fight there is In the Dark and every one of the Dead is one level up. Every door there is drawn one rarity higher. The sun rises as you leave.'),
-    w('Wait for morning', 'body', 'your greatest Body is 4 less, for good', 'It comes, after what the priests later agree was nine days.'),
+    w('Wait for morning', 'body', 'your maximum Health is 4 less, for good', 'It comes, after what the priests later agree was nine days.'),
     w('Keep a fire, and let people come to it', 'gear', 'all your salve and 10 coin', 'They come. When the sun rises you have 5 Name, and two followers offer themselves at no wage, with their Patience full.', { attr: ['presence', 4] }),
-    w('Go and find where it went', 'sheet', null, 'A fourth road stands with your next three: Where the Sun Went. One fight, shown, three levels up. Its spoils are A Coal of the Sun (charm, Mythic: no fight of yours is ever In the Dark, and the Dead lose 2 Body at the start of each round).', { any: [{ trait: 'sight' }, { trait: 'touched' }, { trait: 'pactbound' }] }),
+    w('Go and find where it went', 'sheet', null, 'A fourth road stands with your next three: Where the Sun Went. One fight, shown, three levels up. Its spoils are A Coal of the Sun (charm, Mythic: no fight of yours is ever In the Dark, and the Dead lose 2 Health at the start of each round).', { any: [{ trait: 'sight' }, { trait: 'touched' }, { trait: 'pactbound' }] }),
   ] });
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -2254,23 +2254,23 @@ challenge({ id: 'three-locks', name: 'The Strongroom Has Three Locks', fits: ['t
   turns: 'Before each lock you see your odds and decide whether to pay to move them, to try it bare, or to leave with what you hold. After each failure you decide again, with one more Noise on the count. Nothing is yours until you walk out with it.',
   twist: 'Failure is a counter, not an ending, so the question is never “will this roll pass” but “how many failures can I still afford for what is behind the next door”. Coin already taken can be left on the floor to buy silence: 6 coin removes 1 Noise.',
   win: 'What you carried out, all of it marked Hot until you leave this place.',
-  lose: 'At 3 Noise: everything taken is lost, you lose 5 Body, and you are Branded. The next fight in this place is the Watch, with the Term Seized.',
+  lose: 'At 3 Noise: everything taken is lost, you lose 5 Health, and you are Branded. The next fight in this place is the Watch, with the Term Seized.',
   sheet: ['Thief’s Picks: 15% better, and the first failure makes no Noise.', 'Light-Fingers: her help is 15%, and a failure she helped with costs her Patience and no Noise.', 'An Iron Key opens the first lock with no roll.'] });
 
 challenge({ id: 'scale-the-wall', name: 'Over the Wall', fits: ['hold', 'ruin', 'war'], how: 'check', sk: 'ladder', art: 'grapnel',
   line: 'Sixty feet of somebody’s grandfather’s masonry, and a lit window at the top.',
   hint: 'A way in above the gate. What you wear is weighed against you.',
-  setup: 'Three pitches. Each is climbed by strength (a Might check; costs 2 Body, pass or fail) or by care (a Finesse check; costs nothing). Every piece of gear above Common in your hand, off hand, and body slots makes every roll 10% worse. A fall costs 3 Body for each pitch already climbed, and you start again from the foot.',
+  setup: 'Three pitches. Each is climbed by strength (a Might check; costs 2 Health, pass or fail) or by care (a Finesse check; costs nothing). Every piece of gear above Common in your hand, off hand, and body slots makes every roll 10% worse. A fall costs 3 Health for each pitch already climbed, and you start again from the foot.',
   turns: 'At the foot you decide what to leave behind: anything left waits there and is collected only if you come back out by the gate. At each pitch you pick strength or care, and what to pay to better the odds. After a fall you choose whether the wall is still worth it.',
   twist: 'The load is the puzzle. The gear that wins your fights is what pulls you off the wall, and whatever you leave at the foot is not in your next fight.',
   win: 'You are inside, above them. The armoury window yields one piece of Uncommon gear, and in the next fight here you have 2 more Effort in the first round.',
-  lose: 'Nothing but the Body the falls cost. Three falls and the garrison has heard: the next fight here is one level harder.',
-  sheet: ['A Grapnel passes the first pitch with no roll.', 'Rope and Irons: a fall costs 3 Body flat, and you keep your height.', 'An empty body slot is worth more here than mail.'] });
+  lose: 'Nothing but the Health the falls cost. Three falls and the garrison has heard: the next fight here is one level harder.',
+  sheet: ['A Grapnel passes the first pitch with no roll.', 'Rope and Irons: a fall costs 3 Health flat, and you keep your height.', 'An empty body slot is worth more here than mail.'] });
 
 challenge({ id: 'ordeal-of-iron', name: 'The Ordeal of Iron', tier: 1, fits: ['holy', 'hold', 'town'], how: 'check', sk: 'test', who: 'inquisitor', reads: ['traitPrice'],
   line: 'Nine paces with the iron in your hand. God will see to the rest.',
   hint: 'A judgement by burning. You may stand for yourself, or for a stranger.',
-  setup: 'Nine paces, taken three at a time: three Will checks. Each costs 2 Body whether it passes or not. Drop the iron at any time and you are judged guilty. You stand for a stranger accused (she is shown), or, if you are Branded, for yourself.',
+  setup: 'Nine paces, taken three at a time: three Will checks. Each costs 2 Health whether it passes or not. Drop the iron at any time and you are judged guilty. You stand for a stranger accused (she is shown), or, if you are Branded, for yourself.',
   turns: 'Before each three paces you choose your grip. Bare: the odds as shown. Wrapped in a lie, a cloth soaked in vinegar and alum under the bandage: 30% better, and Foul. After each three you may drop it and take the lesser shame.',
   twist: 'The cheat is safe unless you fail while cheating: then the priest unwraps the hand before everybody. So the lie is best used on the pace you were surest of, which is the pace you needed it least.',
   win: 'Standing for her: 15 coin from her accuser, 3 Name, and the mark Owed a Turn. Standing for yourself: you are Branded no longer, in this lord’s lands or any other.',
@@ -2280,7 +2280,7 @@ challenge({ id: 'ordeal-of-iron', name: 'The Ordeal of Iron', tier: 1, fits: ['h
 challenge({ id: 'talk-down-a-mob', name: 'Forty People at One Door', fits: ['town', 'outcast', 'war'], how: 'check', sk: 'test', who: 'heretic-preacher',
   line: 'They have a rope, a reason, and a door that will not last.',
   hint: 'A crowd to turn. Shame, a name, or a promise you will have to keep.',
-  setup: 'The crowd has Heat 3. At Heat 0 it goes home; at Heat 5 the door comes in. Each round you say one thing. Shame them: a Presence check, and Heat falls by 1. Name the man who started it: a Wits check; right, Heat falls by 2; wrong, it rises by 1. A failed check also raises Heat by 1, and a stone finds you: 2 Body. Four rounds at most.',
+  setup: 'The crowd has Heat 3. At Heat 0 it goes home; at Heat 5 the door comes in. Each round you say one thing. Shame them: a Presence check, and Heat falls by 1. Name the man who started it: a Wits check; right, Heat falls by 2; wrong, it rises by 1. A failed check also raises Heat by 1, and a stone finds you: 2 Health. Four rounds at most.',
   turns: 'Each round you see the Heat and your odds, and pick which thing to say. Twice in the whole exchange you may make a promise instead, with no roll.',
   twist: 'A promise always works: Heat falls by 1, every time. It also puts A Promise in your deck that must be kept in this place (bread worth 8 coin handed out, or the accused brought before a court) or it turns to a Broken Oath as you leave. Certainty is for sale, and the price comes due after the crowd has gone.',
   win: 'Whoever was behind the door is yours to thank: a leech (heal to full, and a pot of salve), a moneylender (a Debt struck out, or 15 coin), or a stranger (a follower, if you have room). Which is shown as a kind before you begin.',
@@ -2301,17 +2301,17 @@ challenge({ id: 'castellans-hand', name: 'The Castellan’s Hand', tier: 1, fits
 challenge({ id: 'the-river-is-coming-over', name: 'The River Is Coming Over', fits: ['water', 'town', 'wild'], how: 'clock', sk: 'race', reads: ['patience'],
   line: 'The bank is weeping at the foot. That is how they start.',
   hint: 'A flood to hold. Backs, voices, and one hard choice about a field.',
-  setup: 'Your track is the Wall: fill 8. Theirs is the Water, which fills 8 as well, by an amount shown before each turn (1, 2, 1, 3, 2, and so on). Carry sacks: Wall 1, or 2 with Might 3; costs 1 Body. Drive the village: Wall 2, with Presence 3; every second use, they flag and it gives 1. Each follower adds 1 to the Wall every turn without being asked.',
+  setup: 'Your track is the Wall: fill 8. Theirs is the Water, which fills 8 as well, by an amount shown before each turn (1, 2, 1, 3, 2, and so on). Carry sacks: Wall 1, or 2 with Might 3; costs 1 Health. Drive the village: Wall 2, with Presence 3; every second use, they flag and it gives 1. Each follower adds 1 to the Wall every turn without being asked.',
   turns: 'Each turn you see what the Water will add, then choose to carry, to drive, or to open the sluice. Followers work every turn; you decide only whether to keep them at it once the Water is past 6.',
   twist: 'The sluice. Once, you may open it into the lower field: the Water falls by 3 at a stroke. The field is somebody’s, and is shown: the reeve’s barley (the reward is halved), the widow’s (2 Name gone), or the churchyard (a lasting Dread). And followers left on the bank when the Water passes 6 each lose 1 Patience.',
   win: '12 coin from the reeve, 2 Name, and a dry bed: heal 6.',
   lose: 'The town is under. You lose one thing from your pack to the water, and every service in this place is shut.',
-  sheet: ['A large company holds a flood almost alone, and pays for it in Patience.', 'The Ox counts as two followers on the bank.', 'A Shovel: carrying costs no Body.'] });
+  sheet: ['A large company holds a flood almost alone, and pays for it in Patience.', 'The Ox counts as two followers on the bank.', 'A Shovel: carrying costs no Health.'] });
 
 challenge({ id: 'over-the-roofs', name: 'Over the Roofs', fits: ['town'], how: 'clock', sk: 'race', who: 'cutpurse',
   line: 'He has your purse and a better knowledge of the tiles.',
   hint: 'A chase. What you carry slows you, and can be thrown, dropped, or left.',
-  setup: 'He took something: a third of your coin, or one thing from your pack. The Gap is 3; close it to 0 and you have him. His track is the town wall: he reaches it in 5 turns. Run: Gap 1 less, or 2 with Finesse 3. Jump the alley: Gap 2 less; costs 2 Body, or 4 in body armour above Common. Shout for the Watch: Gap 2 less, once.',
+  setup: 'He took something: a third of your coin, or one thing from your pack. The Gap is 3; close it to 0 and you have him. His track is the town wall: he reaches it in 5 turns. Run: Gap 1 less, or 2 with Finesse 3. Jump the alley: Gap 2 less; costs 2 Health, or 4 in body armour above Common. Shout for the Watch: Gap 2 less, once.',
   turns: 'Each turn you see how far he is from the wall and choose to run, jump, throw, drop weight, or shout. The turn after a jump you may only run.',
   twist: 'Your load is a resource. Drop a thing from your pack and every later action closes 1 more; throw a pot of salve or a Thrown card’s worth of iron and he drops part of what he took. Dropped things lie where they fell and are yours again only if you catch him; lose him and the street has them. And the Watch, if you shouted, keeps half of what is recovered.',
   win: 'Your own back, and his sack: 12 coin. Then he is yours to dispose of: the Watch (2 Name), the gutter (the mark Owed a Turn), or your company (Light-Fingers, if you have room).',
@@ -2343,7 +2343,7 @@ challenge({ id: 'the-long-table', name: 'The Long Table', fits: ['hold', 'war', 
   hint: 'Drink a captain into talking. What you drink comes with you to the next fight.',
   setup: 'His Tongue fills to 5. Your Head fills to 6, and at 6 you are under the table. Cup for cup: Tongue 1, Head 1. A toast: Tongue 2, Head 1; needs Presence 3. Spill it in the rushes: a Finesse check; pass, Tongue 1 and no Head; fail, he sees, and his Tongue falls by 1. Eat: Head 1 less, and his Tongue falls by 1 as well.',
   turns: 'Each round you choose how to drink. After any round you may stand up and take what his Tongue has reached. There are six rounds before he falls asleep.',
-  twist: 'You stop when you like, and you carry your Head out with you: for every 2 Head, a Weariness sits in your deck for the next fight. The prizes are a ladder. Tongue 3: he tells you the map of this place. Tongue 4: he lends a man for the way out (Beside Someone: 12 Body, dealing 5). Tongue 5: he shows you the cut he is proud of, and one attack card of your choice is upgraded.',
+  twist: 'You stop when you like, and you carry your Head out with you: for every 2 Head, a Weariness sits in your deck for the next fight. The prizes are a ladder. Tongue 3: he tells you the map of this place. Tongue 4: he lends a man for the way out (Beside Someone: 12 Health, dealing 5). Tongue 5: he shows you the cut he is proud of, and one attack card of your choice is upgraded.',
   win: 'One prize, the highest his Tongue reached.',
   lose: 'Head 6: you wake in the yard with a third of your coin gone and two Weariness for the next fight.',
   sheet: ['Might 4: your Head fills to 8.', 'A Fool or Camp Follower at the table spills for you once, with no roll.', 'The Sworn do not spill: it is Foul.'] });
@@ -2351,31 +2351,31 @@ challenge({ id: 'the-long-table', name: 'The Long Table', fits: ['hold', 'war', 
 challenge({ id: 'the-library-is-burning', name: 'The Library Is Burning', tier: 2, fits: ['holy', 'town', 'hold'], how: 'clock', sk: 'race', art: 'chained-book', up: 'type', best: true,
   line: 'The roof has caught. The brothers are saving the wine.',
   hint: 'Five rooms, and not time for five. What you carry out, and for whom, is asked afterwards.',
-  setup: 'Five rooms: the scriptorium (books), the treasury (plate: 16 coin), the reliquary (a Rare charm), the infirmary (four old men), and the cellar (unknown). The fire takes one room each turn, and the next two it will take are shown. Each turn you go into one standing room and bring out one armful; Might 3 carries two. From the third turn, every turn costs 2 Body in smoke.',
+  setup: 'Five rooms: the scriptorium (books), the treasury (plate: 16 coin), the reliquary (a Rare charm), the infirmary (four old men), and the cellar (unknown). The fire takes one room each turn, and the next two it will take are shown. Each turn you go into one standing room and bring out one armful; Might 3 carries two. From the third turn, every turn costs 2 Health in smoke.',
   turns: 'Each turn you see which two rooms go next and choose one room to enter. You will reach three rooms, perhaps four, never five; the order is the whole decision.',
   twist: 'Afterwards the abbess asks what you carried out. Give it back and you are thanked in kind: for the books, one trick or curse card of your choice is upgraded; for the plate, a blessing (your Nerve holds 1 more); for the relic, it is lent to you for two places; for the old men, 3 Name and nothing else. Keep anything and it is yours, Foul, with the mark Alms-Thief. The cellar holds whatever the abbey was hiding: a chained heretic, a hoard, or a second fire-setter.',
   win: 'Whatever you carried, settled as above.',
-  lose: 'There is no losing, only less. Stay a turn after the last room is shown burning and the roof comes in: 8 Body and a Wound.',
+  lose: 'There is no losing, only less. Stay a turn after the last room is shown burning and the roof comes in: 8 Health and a Wound.',
   sheet: ['Each follower carries one armful from a room you have already entered, at 1 Patience.', 'A Traveller’s Cloak, wetted: smoke costs nothing.', 'The Sight shows what is in the cellar before you choose.'] });
 
 challenge({ id: 'the-question', name: 'The Question', tier: 1, fits: ['hold', 'holy', 'town'], how: 'clock', sk: 'test', who: 'inquisitor', reads: ['oaths'],
   line: 'He is courteous, he has all day, and the door is behind him.',
   hint: 'An interrogation. Truth ends it and costs somebody. Lies must be remembered.',
-  setup: 'He wants a name: a stranger you met, a follower, or your own business here. His Patience is 5; at 0 he lets you go. Your story may take 2 Holes; the third breaks it. Each round he asks a thing, shown. A half-truth: a Wits check; pass, his Patience 1 less; fail, a Hole. Silence: his Patience 1 less, and he has ways: 1 Nerve or 3 Body. A prepared lie: a Presence check; pass, his Patience 2 less; fail, 2 Holes.',
+  setup: 'He wants a name: a stranger you met, a follower, or your own business here. His Patience is 5; at 0 he lets you go. Your story may take 2 Holes; the third breaks it. Each round he asks a thing, shown. A half-truth: a Wits check; pass, his Patience 1 less; fail, a Hole. Silence: his Patience 1 less, and he has ways: 1 Nerve or 3 Health. A prepared lie: a Presence check; pass, his Patience 2 less; fail, 2 Holes.',
   turns: 'Each round you see the question and your odds for each kind of answer, and choose one. At any time you may tell the truth, which ends it.',
   twist: 'He repeats himself. Every half-truth and lie you have told is still in play, and each one makes every later check 10% worse: a story gets harder to hold the longer it is. Silence adds nothing to remember, and is paid for in the body.',
   win: 'You walk out. 2 Name, and whoever you did not name learns of it: the mark Owed a Turn.',
   lose: 'Three Holes: you are Branded, and Irons join your deck for the next fight. The truth, told: you walk out untouched; the one you named does not. 2 Name gone; if it was a follower, they are gone too.',
-  sheet: ['Will 4: silence costs 1 Body.', 'An Oath in your deck: you cannot lie, only half-tell or be silent.', 'A Letter of Passage: his Patience begins at 4.'] });
+  sheet: ['Will 4: silence costs 1 Health.', 'An Oath in your deck: you cannot lie, only half-tell or be silent.', 'A Letter of Passage: his Patience begins at 4.'] });
 
 challenge({ id: 'the-bell-under-the-water', name: 'The Bell Under the Water', fits: ['water'], how: 'clock', sk: 'dig', art: 'bell', who: 'drowned-man', tier: 2, reads: ['gearState'],
   line: 'On a still day you can see the weathercock, six feet down.',
   hint: 'A drowned church. Breath is everything, and the way up is paid for too.',
-  setup: 'You have Breath: 3, and 1 more for every 2 Might, and 1 more with nothing in your body slot. Going down a level costs 1 Breath, and so does coming up one. Searching where you are costs 1 and turns up that level’s find: the nave (9 coin in the alms chest), the chancel (a chalice worth 15 coin, or a Censer), the tower (the bell: two searches, and it is a Rare charm). Surfacing refills your Breath; every surfacing after the first costs 2 Body in cold.',
+  setup: 'You have Breath: 3, and 1 more for every 2 Might, and 1 more with nothing in your body slot. Going down a level costs 1 Breath, and so does coming up one. Searching where you are costs 1 and turns up that level’s find: the nave (9 coin in the alms chest), the chancel (a chalice worth 15 coin, or a Censer), the tower (the bell: two searches, and it is a Rare charm). Surfacing refills your Breath; every surfacing after the first costs 2 Health in cold.',
   turns: 'Each dive you plan a budget: how deep, how many searches, and enough left to come up. On each action you may turn back. The tower needs four Breath to reach and return before a single search.',
   twist: 'At the bottom the sexton is still at his rope. He will lend you Breath: 3, at once, for a lasting Dread; and a second 3 for a card of your choosing, which he keeps. With his breath in you the bell is one dive, not three.',
   win: 'What you brought up. The Drowned Bell (charm, Rare): at the start of each fight, the enemy has 1 Fear; the Drowned are one level up against you.',
-  lose: 'Run out of Breath below: 4 Body for each level you still had to climb, and whatever you were carrying goes back down.',
+  lose: 'Run out of Breath below: 4 Health for each level you still had to climb, and whatever you were carrying goes back down.',
   sheet: ['Mail or a harness must come off before you dive, and stays off for your next fight unless you spend a turn here.', 'Rope and Irons: coming up costs no Breath.', 'Barrow-touched: the sexton lends the first 3 for nothing.'] });
 
 // ---- deals: a scale, a range, three offers
@@ -2402,7 +2402,7 @@ challenge({ id: 'stand-for-the-groom', name: 'Stand for the Groom', tier: 1, fit
 challenge({ id: 'buy-the-company', name: 'Buy the Company', fits: ['war'], how: 'deal', sk: 'haggle', who: 'hired-blade', depth: 'mid',
   line: 'Forty men between contracts, sharpening things and watching the road.',
   hint: 'Hire a free company for one fight. Somebody else is bidding.',
-  setup: 'They will stand with you at the way out (Beside Someone: 20 Body, dealing 6). Their asking is 8 to 13. Coin weighs 1 for every 3. They like a share: a half share of the spoils of that fight weighs 5, and you get half. Name weighs 1 for every 4 you have. They scorn promises and salve.',
+  setup: 'They will stand with you at the way out (Beside Someone: 20 Health, dealing 6). Their asking is 8 to 13. Coin weighs 1 for every 3. They like a share: a half share of the spoils of that fight weighs 5, and you get half. Name weighs 1 for every 4 you have. They scorn promises and salve.',
   turns: 'Each of three offers you choose the mix of coin in hand, share to come, and reputation. After each refusal their captain tells you, as a courtesy, what the other side has offered so far.',
   twist: 'A failed deal is not a null result. If your third offer is refused they take the other contract, and the fight at the way out has them in it: one level up. Walking away after the second refusal leaves them neutral. The last offer is a bet on having read the range.',
   win: 'The company at your side for the way out.',
@@ -2422,7 +2422,7 @@ challenge({ id: 'two-abbots-one-finger', name: 'Two Abbots and One Finger', tier
 challenge({ id: 'the-witchs-scales', name: 'The Witch’s Scales', fits: ['uncanny', 'wild'], how: 'deal', sk: 'convert', who: 'bog-witch', tier: 3, up: 'twice', best: true,
   line: 'She has no use for coin. She says so while looking at your shadow.',
   hint: 'Great things, paid for in parts of yourself. She gives no change, and likes it exact.',
-  setup: 'She offers three works, each with its weight shown exactly. Unbinding: every burden leaves your deck (9). The Whetting: two cards of your choice are upgraded, and one of them a second time (12). The Road: your ambition’s next two steps are done (15). Coin weighs nothing. A year: your greatest Body is 2 less (4). Your shadow: your Nerve holds 1 less (5). A memory: a card of yours is hers; Common 2, Uncommon 3, Rare 5. Your name: all your Name; weighs 1 for every 3. A season of service: a follower goes to her for two places (4). A tooth: 2 Body (1).',
+  setup: 'She offers three works, each with its weight shown exactly. Unbinding: every burden leaves your deck (9). The Whetting: two cards of your choice are upgraded, and one of them a second time (12). The Road: your ambition’s next two steps are done (15). Coin weighs nothing. A year: your maximum Health is 2 less (4). Your shadow: your Nerve holds 1 less (5). A memory: a card of yours is hers; Common 2, Uncommon 3, Rare 5. Your name: all your Name; weighs 1 for every 3. A season of service: a follower goes to her for two places (4). A tooth: 2 Health (1).',
   turns: 'There is no range to find: the price is known. Each of three offers is a pile of things from your sheet, and you are building a sum. She refuses anything under the weight, and takes anything over.',
   twist: 'No change is given, and exactness is rewarded. Pay the weight to the ounce and she is pleased: she adds a small work of her own, one more card upgraded. So the decision is which parts of yourself add up to exactly 9, 12, or 15, and whether a tooth is worth pulling to round it.',
   win: 'The work, and if you paid exactly, her gift.',
@@ -2443,11 +2443,11 @@ challenge({ id: 'the-share-out', name: 'The Share-Out', tier: 1, fits: ['outcast
 challenge({ id: 'the-wreck-at-low-tide', name: 'The Wreck at Low Tide', fits: ['water'], how: 'venture', sk: 'dig', who: 'drowned-man',
   line: 'She comes out of the sand twice a month, and never for long.',
   hint: 'A wreck to pick over. The sea takes the deck from the bottom while you work the top.',
-  setup: 'Twelve cards. Finds: cargo worth 6, 8, and 10 coin; the captain’s chest (14 coin; needs Thief’s Picks, a Crowbar, or Might 3 to open); two Round Flasks; the ship’s bell (sells for 12, or hangs as a charm). Hazards: Rotten Deck twice (the second: 5 Body and you drop one find), the Drowned once (a Dread for the next fight; it does not end the venture), and the Tide three times.',
+  setup: 'Twelve cards. Finds: cargo worth 6, 8, and 10 coin; the captain’s chest (14 coin; needs Thief’s Picks, a Crowbar, or Might 3 to open); two Round Flasks; the ship’s bell (sells for 12, or hangs as a charm). Hazards: Rotten Deck twice (the second: 5 Health and you drop one find), the Drowned once (a Dread for the next fight; it does not end the venture), and the Tide three times.',
   turns: 'Each turn you turn a card, spend a look, or leave. You know what is in the deck and, as it thins, how much of the good is still down there.',
   twist: 'The Tide is not a hazard that ends things. Each Tide card takes the bottom two cards of the deck away unseen. The third Tide floats you off: you leave at once with what you hold, less the heaviest find. The deck is shrinking from both ends, and what the sea takes may be the chest or may be the other Rotten Deck.',
   win: 'What you carried up the beach.',
-  lose: 'The second Rotten Deck: you go through into the hold. 5 Body, and one find stays there.',
+  lose: 'The second Rotten Deck: you go through into the hold. 5 Health, and one find stays there.',
   sheet: ['Rope and Irons: Rotten Deck never bites.', 'A follower carries the heaviest find, so the third Tide costs nothing.', 'The mark Wrecker: the Drowned turn up three times, not once.'] });
 
 challenge({ id: 'strip-the-field', name: 'Strip the Field Before the Crows', tier: 1, fits: ['war'], how: 'venture', sk: 'dig', who: 'camp-follower',
@@ -2465,7 +2465,7 @@ challenge({ id: 'the-shut-house', name: 'The Shut House', fits: ['town', 'outcas
   hint: 'A plague house, room by room. Nothing in it ends the search; it adds up.',
   setup: 'Eleven cards. Finds: the strongbox (12 coin), physic (3 pots of salve), plate (9 coin), a deed, the dead owner’s ring (a Signet Ring), and a living child in the attic. Hazards: Miasma, five times.',
   turns: 'Each turn you turn a card, look, or leave by the window you came in at. You count the Miasma you have turned and the Miasma still in the deck.',
-  twist: 'No hazard ends it and none can be shrugged off. Each Miasma is a token you carry out. One token: nothing. Two: The Pox joins your deck until a leech sees to it. Three: The Pox stays for good, and 4 Body. Four: you do not walk out; you are found at 1 Body with nothing. The child, if you bring her down, costs a token herself: 3 Name, and the Foundling, if you have room.',
+  twist: 'No hazard ends it and none can be shrugged off. Each Miasma is a token you carry out. One token: nothing. Two: The Pox joins your deck until a leech sees to it. Three: The Pox stays for good, and 4 Health. Four: you do not walk out; you are found at 1 Health with nothing. The child, if you bring her down, costs a token herself: 3 Name, and the Foundling, if you have room.',
   win: 'What you carried out, and what you carried out in you.',
   lose: 'Four tokens.',
   sheet: ['Two pots of salve, rubbed in at the door, scrub one token.', 'A Censer in the charm slot ignores the first Miasma.', 'The Pox already in your deck: tokens two and three do nothing more to you.'] });
@@ -2483,7 +2483,7 @@ challenge({ id: 'paths-in-the-witch-wood', name: 'The Paths in the Witch-Wood', 
 challenge({ id: 'the-old-workings', name: 'The Old Workings', fits: ['under'], how: 'venture', sk: 'dig', art: 'pit', depth: 'mid',
   line: 'Three levels. The good ore was always one below where they stopped.',
   hint: 'A mine in three levels. Going deeper is easy. Coming back is counted.',
-  setup: 'Three levels, each its own deck of five. The first: 4 and 6 coin, a Shovel, Bad Air, Rockfall. The second: 9 and 12 coin, a Horn Lantern, Bad Air, Rockfall. The third: 16 coin, a vein worth 22, a Rare thing, Rockfall, the Knockers. Hazards count across all three levels: the second Bad Air costs 6 Body and your finds from that level; the second Rockfall ends it with a Wound.',
+  setup: 'Three levels, each its own deck of five. The first: 4 and 6 coin, a Shovel, Bad Air, Rockfall. The second: 9 and 12 coin, a Horn Lantern, Bad Air, Rockfall. The third: 16 coin, a vein worth 22, a Rare thing, Rockfall, the Knockers. Hazards count across all three levels: the second Bad Air costs 6 Health and your finds from that level; the second Rockfall ends it with a Wound.',
   turns: 'On each level you turn cards or stop. When you stop you choose: go down, or start back. You carry two props, and one more for a Shovel or Rope and Irons; each level you go down uses one.',
   twist: 'The way out is played. Walking back up, you turn one more card from every level above you, and a hazard turned on the way out counts like any other. Depth is not only richer and worse; it buys you more unknown cards between you and the daylight. Out of props, you cannot go down at all.',
   win: 'What you carried to the adit.',
@@ -2494,12 +2494,12 @@ challenge({ id: 'the-old-workings', name: 'The Old Workings', fits: ['under'], h
 challenge({ id: 'bones-with-the-drowned', name: 'Knucklebones With the Drowned', fits: ['water', 'uncanny'], how: 'wager', sk: 'stake', who: 'drowned-man', tier: 3, up: 'chosen',
   line: 'Three of them round a hatch-cover, playing for things they no longer need.',
   hint: 'They do not take coin. They play fair. What they pay in is not coin either.',
-  setup: 'The stake is Body: 3 for each throw, paid when you throw. The odds are even, and shown. You win marks, not coin. One mark buys a drowned man’s purse: 12 coin. Two buy a lesson (one card of your choice is upgraded; they have had time to think). Three buy a Breath: once in this life, when you would die, you stand at 1 Body.',
-  turns: 'Before each throw you decide whether to pay 3 Body and throw. After each win you decide whether to cash your marks or let them ride towards the dearer prize. Three throws at most.',
-  twist: 'The pot does not double; it climbs a ladder of different things, and the top rung cannot be bought anywhere else. A lost throw wipes your marks and not your chance: you may start again from nothing if you have throws and Body left.',
+  setup: 'The stake is Health: 3 for each throw, paid when you throw. The odds are even, and shown. You win marks, not coin. One mark buys a drowned man’s purse: 12 coin. Two buy a lesson (one card of your choice is upgraded; they have had time to think). Three buy a Breath: once in this life, when you would die, you stand at 1 Health.',
+  turns: 'Before each throw you decide whether to pay 3 Health and throw. After each win you decide whether to cash your marks or let them ride towards the dearer prize. Three throws at most.',
+  twist: 'The pot does not double; it climbs a ladder of different things, and the top rung cannot be bought anywhere else. A lost throw wipes your marks and not your chance: you may start again from nothing if you have throws and Health left.',
   win: 'What your marks bought.',
-  lose: 'The Body you staked. They thank you for the game, which is worse.',
-  sheet: ['Knucklebones in your deck: you may use your own, and the odds are 60%.', 'Barrow-touched or carrying a lasting Dread: they deal you in for 2 Body a throw.', 'A weighted set is noticed. They do not mind; they play you for the bones.'] });
+  lose: 'The Health you staked. They thank you for the game, which is worse.',
+  sheet: ['Knucklebones in your deck: you may use your own, and the odds are 60%.', 'Barrow-touched or carrying a lasting Dread: they deal you in for 2 Health a throw.', 'A weighted set is noticed. They do not mind; they play you for the bones.'] });
 
 challenge({ id: 'the-captains-table', name: 'The Captain’s Table', tier: 2, fits: ['war', 'hold', 'water'], how: 'wager', sk: 'stake', who: 'hedge-knight', reads: ['deckPay'], best: true,
   line: 'He plays for what a man knows. He says coin is for sutlers.',
@@ -2524,10 +2524,10 @@ challenge({ id: 'the-silver-arrow', name: 'Shoot for the Silver Arrow', fits: ['
 challenge({ id: 'the-pale-riders-game', name: 'The Pale Rider’s Game', fits: ['uncanny', 'war', 'ruin'], how: 'wager', sk: 'stake', tier: 4, art: 'death-mask', depth: 'late', step: ['unknown', 'road'], best: true,
   line: 'He has a board set up on a dead horse, and time.',
   hint: 'A wager with the one who collects. The stake is years. It is not settled here.',
-  setup: 'He turns your next three fights face up, as a courtesy: enemy, level, and Term. On each you may lay one wager, or none. Untouched: you will lose no more than 5 Body in it. Clean: you will play no Foul card and take no burden. Quick: it will end in four rounds. Each wager kept wins a year. Each one lost costs one: your greatest Body is 3 less, for good.',
+  setup: 'He turns your next three fights face up, as a courtesy: enemy, level, and Term. On each you may lay one wager, or none. Untouched: you will lose no more than 5 Health in it. Clean: you will play no Foul card and take no burden. Quick: it will end in four rounds. Each wager kept wins a year. Each one lost costs one: your maximum Health is 3 less, for good.',
   turns: 'At his board you choose, fight by fight, which wager to lay, knowing the enemy. Then you go and fight them, and the wager is settled by how you play, not by any throw.',
   twist: 'The game is not played at the table. The bets are on your own conduct in real fights, so they change how the next three fights must be played: a Quick wager turns a careful fight into a race. He takes no stake up front and forgets nothing.',
-  win: 'Two years won: you are On Borrowed Time. The first time in each place that you would die, you stand at 1 Body; each time, your greatest Body is 2 less. Three: the same, and he gives back one thing he took from you in an earlier life.',
+  win: 'Two years won: you are On Borrowed Time. The first time in each place that you would die, you stand at 1 Health; each time, your maximum Health is 2 less. Three: the same, and he gives back one thing he took from you in an earlier life.',
   lose: 'The years you lost. He tips his hat. You will see him once more, and that time there is no board.',
   sheet: ['A lasting Dread in your deck: he greets you by name and offers a fourth fight.', 'Refuse to play at all and he rides on: 1 Nerve, for the look he gave you.', 'He does not come to anyone twice in one life.'] });
 
@@ -2569,7 +2569,7 @@ challenge({ id: 'a-man-out-of-the-cells', name: 'A Man Out of the Cells', tier: 
   turns: 'You place yourself, each follower, and such coin and gear as will stand in for a hand. A thing spent to hold a post is used up. Then it happens, at once.',
   twist: 'The prisoner is the false post. You were told who he is; he is somebody else: a lord’s spy, a different thief of the same name, or the hangman’s own brother. Wits 3 or a word with the gaoler beforehand (4 coin) tells you which, and you may still go through with it.',
   win: 'Alarm 0: clean. He is yours: Light-Fingers or a Hired Blade at no wage, or 25 coin from whoever wanted him. Alarm 1: the same, and the next fight in this place takes the Term Seized.',
-  lose: 'Alarm 2 or more: it fails in the yard. You are Branded, Irons join your deck for the next fight, and you are 6 Body the worse.',
+  lose: 'Alarm 2 or more: it fails in the yard. You are Branded, Irons join your deck for the next fight, and you are 6 Health the worse.',
   sheet: ['Thief’s Picks fill the cell without the key.', 'Each follower is a post held; alone, you need coin, rope, picks, and salve, and you need all of them.', 'A Signet Ring or Forged Seal fills the gaoler’s post: you bring an order.'] });
 
 // ---- inquiries: looks are few; then you commit
@@ -2580,7 +2580,7 @@ challenge({ id: 'a-cup-at-the-high-table', name: 'A Cup at the High Table', fits
   turns: 'You spend your looks one at a time, each on a cup or a face. Then you commit, once: swap any two cups, denounce one person, or do nothing and drink.',
   twist: 'Finding the poison is half of it. The swap means you choose where it goes, and nobody will know you chose. Save the lord and he rewards you openly. Send it to the brother and the lord rewards you privately, and better. Send it to whoever poured it and nobody rewards you at all.',
   win: 'The lord saved by a word: 3 Name, and the loan of his armoury. The brother dead: 25 coin, a Deed, and a lasting Guilt. The poisoner dead by their own cup: gain 1 Nerve, and the house is a quieter place.',
-  lose: 'Drink the wrong cup: 10 Body, and The Pox’s cousin: you have 1 less Effort in the first round of your next two fights. Denounce wrongly: 3 Name gone, and you are shown the gate.',
+  lose: 'Drink the wrong cup: 10 Health, and The Pox’s cousin: you have 1 less Effort in the first round of your next two fights. Denounce wrongly: 3 Name gone, and you are shown the gate.',
   sheet: ['Wits gives looks: at Wits 4 you can clear three cups and know the fourth.', 'The Crone may smell all four cups for one look.', 'Poison in your own pack: you may add a second cup, and then there is no innocent choice.'] });
 
 challenge({ id: 'who-fouled-the-well', name: 'Who Fouled the Well', fits: ['town', 'wild'], how: 'inquiry', sk: 'judge', where: 'Any hamlet.', who: 'herbwife',
@@ -2638,7 +2638,7 @@ term({ id: 'before-witnesses', name: 'Before Witnesses', fits: ['town', 'hold', 
 term({ id: 'a-price-to-walk-away', name: 'A Price to Walk Away', fits: ['any'], reads: ['purse'],
   line: 'He names a figure before anyone has drawn. He expects to be argued down.',
   hint: 'A fight you may buy off, at any point. The price moves with the fight.',
-  rule: 'On your turn, at any time, you may pay and end it. The price opens at 20 coin and falls by 4 for every 10 Body the enemy has lost. It rises by 4 for every Wound you have taken in this fight: he can see how it is going.',
+  rule: 'On your turn, at any time, you may pay and end it. The price opens at 20 coin and falls by 4 for every 10 Health the enemy has lost. It rises by 4 for every Wound you have taken in this fight: he can see how it is going.',
   shows: 'A purse on the step, with the opening price.',
   pays: 'Bought off: no spoils, and the step counts as passed. Fought to the end: spoils as usual.',
   sheet: ['Presence 4: the price opens at 14.', 'For Hire: he offers you half of it back to change sides at the next fight, which takes the Term Beside Someone with him.', 'An empty purse cannot use this Term at all.'] });
@@ -2654,15 +2654,15 @@ term({ id: 'for-a-stake', name: 'For a Stake', fits: ['town', 'hold', 'war', 'ou
 term({ id: 'beside-someone', name: 'Beside Someone', fits: ['any'],
   line: 'Somebody else’s quarrel, or yours, with somebody else’s arm in it.',
   hint: 'An ally in the fight who is not a card. They can die in it.',
-  rule: 'An ally stands with you: Body and damage as the entry says (most often 12 Body, dealing 5). At the end of each of your turns the ally deals their damage. The enemy’s first attack each round falls on the ally if you have no Guard, and on you if you have. Your Guard cards may be played on the ally.',
-  shows: 'A second, smaller picture beside the enemy’s, with the ally’s Body and damage.',
+  rule: 'An ally stands with you: Health and damage as the entry says (most often 12 Health, dealing 5). At the end of each of your turns the ally deals their damage. The enemy’s first attack each round falls on the ally if you have no Guard, and on you if you have. Your Guard cards may be played on the ally.',
+  shows: 'A second, smaller picture beside the enemy’s, with the ally’s Health and damage.',
   pays: 'If the ally lives, the coin is split as the entry says. If the ally dies, the coin is yours, and so is the telling of it: 1 Name gone, or a Dread for the next fight, by who they were.',
   sheet: ['Presence 3 or more: the ally deals 1 more for each point over 2.', 'Companion cards that give Guard to “you” may be given to the ally.'] });
 
 term({ id: 'alive', name: 'Alive', tier: 1, fits: ['town', 'hold', 'holy', 'war', 'wild'], best: true,
   line: 'Somebody wants this one breathing, and is paying for the difference.',
   hint: 'An enemy you must not kill. Harder than killing.',
-  rule: 'The enemy is taken when their Body stands between 1 and 5 at the start of their turn: they go down and stay down. Take them to 0 and they are dead, and the Term is failed. Each Fear on them widens the window by 2. Poison, Bleed, and anything that deals damage outside your turn still counts.',
+  rule: 'The enemy is taken when their Health stands between 1 and 5 at the start of their turn: they go down and stay down. Take them to 0 and they are dead, and the Term is failed. Each Fear on them widens the window by 2. Poison, Bleed, and anything that deals damage outside your turn still counts.',
   shows: 'A rope on the step, and who wants them.',
   pays: 'Taken alive: the usual coin and half again, and what the entry promised. Killed: the usual coin, and what the entry threatened.',
   sheet: ['Rope and Irons: the window is 1 to 10.', 'A Hound holds what he catches: the window is 3 wider.', 'Cards that deal exactly what they say are worth more here than cards that deal a great deal.'] });
@@ -2670,7 +2670,7 @@ term({ id: 'alive', name: 'Alive', tier: 1, fits: ['town', 'hold', 'holy', 'war'
 term({ id: 'to-first-blood', name: 'To First Blood', fits: ['town', 'hold', 'holy', 'outcast'],
   line: 'Honour is satisfied by a remarkably small amount of it.',
   hint: 'A short fight that nobody dies in, unless somebody refuses to stop.',
-  rule: 'The fight ends when either side has lost 8 Body in all, past Guard. That side has lost. Nobody takes a Wound, and Body cannot fall below 1. When blood is called, the winner may refuse to stop: the Term is gone, the fight goes on as an ordinary one with full spoils, and it costs 2 Name. An enemy three levels or more above you refuses for certain if you bleed first.',
+  rule: 'The fight ends when either side has lost 8 Health in all, past Guard. That side has lost. Nobody takes a Wound, and Health cannot fall below 1. When blood is called, the winner may refuse to stop: the Term is gone, the fight goes on as an ordinary one with full spoils, and it costs 2 Name. An enemy three levels or more above you refuses for certain if you bleed first.',
   shows: 'A single drop on the step.',
   pays: 'Stopped at first blood: half the usual coin, no gear, cards as usual. Fought on: everything.',
   sheet: ['A deck built to block and wait loses these: the enemy needs only 8.', 'Foul cards played here cost 1 Name each, as before witnesses.', 'Oathbound cannot refuse to stop.'] });
@@ -2678,7 +2678,7 @@ term({ id: 'to-first-blood', name: 'To First Blood', fits: ['town', 'hold', 'hol
 term({ id: 'hold-the-line', name: 'Hold the Line', fits: ['war', 'hold', 'water', 'under'], step: ['fight', 'wayout'],
   line: 'They come one at a time, the place being narrow. That is the luck.',
   hint: 'You are not asked to win. You are asked to still be standing.',
-  rule: 'Five rounds. The enemy’s Body does not matter: each round a fresh one steps up, and its move is shown. You hold if you are standing, and have not yielded, at the end of the fifth. Every enemy you do drop (10 damage in one round, past Guard) is worth 4 coin.',
+  rule: 'Five rounds. The enemy’s Health does not matter: each round a fresh one steps up, and its move is shown. You hold if you are standing, and have not yielded, at the end of the fifth. Every enemy you do drop (10 damage in one round, past Guard) is worth 4 coin.',
   shows: 'A bridge, a gate, or a stair on the step, with the number 5.',
   pays: 'Held: what was behind you is safe, and pays as the entry says; most often 14 coin and 2 Name. Not held: nothing, and what was behind you is lost.',
   sheet: ['A deck of guards holds it. A deck of attacks is paid for it.', 'A follower with full Patience may stand one round for you: you take no damage that round, and they lose 1 Patience.'] });
@@ -2718,7 +2718,7 @@ term({ id: 'chained-together', name: 'Chained Together', fits: ['outcast', 'hold
 term({ id: 'the-crowd', name: 'The Crowd', tier: 1, fits: ['town', 'outcast', 'war'],
   line: 'They paid to see something. They will decide what they saw.',
   hint: 'A crowd with a mood. It pays those who please it and pelts those who do not.',
-  rule: 'The crowd has a Mood from 3 against you to 3 for you, starting at 0. Any single attack of yours that lands 8 or more past Guard: 1 for you. Any round in which you play no attack: 1 against. A Foul card they can see: 2 against. At 3 for you, coin is thrown (8 coin at the end) and the enemy has 1 Fear each round. At 3 against, things are thrown: 2 Body a round.',
+  rule: 'The crowd has a Mood from 3 against you to 3 for you, starting at 0. Any single attack of yours that lands 8 or more past Guard: 1 for you. Any round in which you play no attack: 1 against. A Foul card they can see: 2 against. At 3 for you, coin is thrown (8 coin at the end) and the enemy has 1 Fear each round. At 3 against, things are thrown: 2 Health a round.',
   shows: 'A row of heads along the top of the step.',
   pays: 'As usual, and what was thrown.',
   sheet: ['Presence 3: the Mood starts at 1 for you. Branded: at 1 against.', 'A Fool or Banner-Bearer played is worth 1 Mood, once.'] });
@@ -2726,7 +2726,7 @@ term({ id: 'the-crowd', name: 'The Crowd', tier: 1, fits: ['town', 'outcast', 'w
 term({ id: 'steel-stays-sheathed', name: 'Steel Stays Sheathed', fits: ['town', 'holy', 'hold'], reads: ['law', 'gearState'],
   line: 'The peace is on. Fists are not steel, the reeve has ruled.',
   hint: 'A fight under the peace. Weapons do nothing; nobody dies.',
-  rule: 'Gear in the hand and off-hand slots gives nothing. Every attack deals half, rounded up. Nobody takes a Wound, and nobody dies: at 0 Body a side is down, and the other goes through their pockets.',
+  rule: 'Gear in the hand and off-hand slots gives nothing. Every attack deals half, rounded up. Nobody takes a Wound, and nobody dies: at 0 Health a side is down, and the other goes through their pockets.',
   shows: 'A peace-knot on the step. It appears only where the law of the place is a peace.',
   pays: 'A third of the loser’s coin, whoever the loser is. No gear, no cards.',
   sheet: ['Might is the whole of it; Finesse adds to guards as ever.', 'Draw steel anyway (any card marked Steel): it deals its full number, and you are Branded as the fight ends.'] });
@@ -2742,7 +2742,7 @@ term({ id: 'the-chosen-ground', name: 'The Chosen Ground', fits: ['any'],
 term({ id: 'the-hostage', name: 'The Hostage', fits: ['war', 'outcast', 'wild', 'hold'], tier: 2,
   line: 'He has somebody by the hair, and a short knife, and a plan.',
   hint: 'Somebody is held between you. Heavy blows land on the wrong person.',
-  rule: 'The hostage has 9 Body. Every single attack of yours that lands 10 or more past Guard also deals 3 to the hostage. At 3 Fear the enemy lets go, and the Term ends. If the enemy’s Body falls below a third, they cut: the hostage takes 5 at the start of each round.',
+  rule: 'The hostage has 9 Health. Every single attack of yours that lands 10 or more past Guard also deals 3 to the hostage. At 3 Fear the enemy lets go, and the Term ends. If the enemy’s Health falls below a third, they cut: the hostage takes 5 at the start of each round.',
   shows: 'A second, bound figure in the enemy’s picture, and who it is.',
   pays: 'Hostage alive: the usual coin, and the hostage’s thanks as the entry says (most often 3 Name, or a follower). Hostage dead: the usual coin, and a lasting Guilt.',
   sheet: ['Fear is the clean way through; so are many small attacks.', 'A Poacher’s Daughter or a Crossbow: one attack each fight ignores the Term.'] });
@@ -2750,7 +2750,7 @@ term({ id: 'the-hostage', name: 'The Hostage', fits: ['war', 'outcast', 'wild', 
 term({ id: 'the-ward', name: 'The Ward', fits: ['any'],
   line: 'A cart, a child, or a chest. It cannot fight and must arrive.',
   hint: 'Something of yours to keep alive. The enemy chooses each round whom to hit.',
-  rule: 'The ward has 14 Body. Each round the enemy’s move shows whether it is aimed at you or at the ward. Your Guard cards may be played on either. If the ward falls the fight goes on, and what the ward was worth is lost.',
+  rule: 'The ward has 14 Health. Each round the enemy’s move shows whether it is aimed at you or at the ward. Your Guard cards may be played on either. If the ward falls the fight goes on, and what the ward was worth is lost.',
   shows: 'A small cart or figure behind your side of the step.',
   pays: 'Ward standing: as the entry says. Ward lost: the usual coin, less the pay.',
   sheet: ['A follower may stand with the ward: once in the fight, an attack on it is taken by them for 1 Patience.', 'A shield in the off hand gives its Guard to both of you at once, the first time each round.'] });
@@ -2766,7 +2766,7 @@ term({ id: 'no-breath-between', name: 'No Breath Between', tier: 1, fits: ['war'
 term({ id: 'paid-to-lose', name: 'Paid to Lose', fits: ['town', 'outcast', 'war'], tier: 2, best: true,
   line: 'A man you have never seen says round four would suit him.',
   hint: 'A purse for going down. It has to look right. Winning has a price too.',
-  rule: 'Yield in round four or later, having dealt at least 10 past Guard and lost at least 8 Body, and the purse is yours: 18 coin. Yield too early or too clean and nobody is fooled: no purse, and 2 Name gone. Win and the man who paid has lost a great deal of money.',
+  rule: 'Yield in round four or later, having dealt at least 10 past Guard and lost at least 8 Health, and the purse is yours: 18 coin. Yield too early or too clean and nobody is fooled: no purse, and 2 Name gone. Win and the man who paid has lost a great deal of money.',
   shows: 'A purse with a line through it. It appears only on fights that are watched.',
   pays: 'Lose well: 18 coin and no spoils. Win: spoils as usual, and he sends the Bruiser to your next fight step as an Ambush.',
   sheet: ['The Sworn cannot take the purse; it is Foul.', 'Presence 3: you may sell the same fall twice, to two men: 30 coin, and both learn of it by the next town.'] });
@@ -2774,7 +2774,7 @@ term({ id: 'paid-to-lose', name: 'Paid to Lose', fits: ['town', 'outcast', 'war'
 term({ id: 'blood-price', name: 'Blood Price', fits: ['town', 'wild', 'hold', 'outcast'],
   line: 'Somebody has paid for this one dead, and he knows who.',
   hint: 'A killing paid for in advance. He will try to outbid them.',
-  rule: 'You were paid, or will be, for this enemy’s death: 8 coin more if he dies. At half Body he offers for his life: 15 coin, on your turn, once. Take it and the fight ends; it is Foul, your word to the one who paid being what it was.',
+  rule: 'You were paid, or will be, for this enemy’s death: 8 coin more if he dies. At half Health he offers for his life: 15 coin, on your turn, once. Take it and the fight ends; it is Foul, your word to the one who paid being what it was.',
   shows: 'A coin with a skull side on the step.',
   pays: 'Dead: the usual coin and 8 more. Spared for 15: no spoils, and whoever paid hears of it at the next place.',
   sheet: ['Oathbound: you cannot take the 15, and the kill breaks nothing.', 'A Wits of 3 hears what he is really offering: with the 15 comes the name of who paid, which he will buy from you again.'] });
@@ -2790,7 +2790,7 @@ term({ id: 'quietly', name: 'Quietly', tier: 1, fits: ['hold', 'town', 'holy', '
 term({ id: 'the-hall-is-burning', name: 'The Hall Is Burning', fits: ['hold', 'town', 'holy', 'war'], step: ['fight', 'wayout'],
   line: 'Neither of you lit it. Neither of you is leaving first.',
   hint: 'A fight inside a fire. It hurts both sides more each round, and something in it is worth saving.',
-  rule: 'At the end of round one both sides lose 1 Body; round two, 2; and so on, past any Guard. Somewhere in the hall is a thing worth having, shown as a kind: on any turn, 2 Effort drags it clear. Either side may walk out through the fire at any time: for you it is a yield with no shame and no pursuit, and 4 Body.',
+  rule: 'At the end of round one both sides lose 1 Health; round two, 2; and so on, past any Guard. Somewhere in the hall is a thing worth having, shown as a kind: on any turn, 2 Effort drags it clear. Either side may walk out through the fire at any time: for you it is a yield with no shame and no pursuit, and 4 Health.',
   shows: 'Flame along the top of the step, and a chest, a child, or a book under it.',
   pays: 'As usual, less what burned: gear from this fight is drawn one rarity lower. The thing dragged clear is yours, or somebody’s who will thank you.',
   sheet: ['A Traveller’s Cloak, wetted, takes the first three rounds of it.', 'The Dead do not burn until round four, and then burn double.', 'A follower can drag the thing clear for you, for 1 Patience and no Effort.'] });
@@ -2806,7 +2806,7 @@ term({ id: 'seized', name: 'Seized', fits: ['town', 'hold', 'holy'], reads: ['ge
 term({ id: 'the-breach', name: 'The Breach', fits: ['war', 'hold', 'ruin'], step: ['fight', 'wayout'], depth: 'mid',
   line: 'A gap in the wall one man wide, and a queue.',
   hint: 'A narrow place. They cannot all come at once. They can keep coming.',
-  rule: 'Only one can reach you: enemy moves that strike more than once strike once. Rubble is cover: every Guard card, yours and theirs, gives 3 more. At the start of every third round a fresh man steps up: the enemy regains 8 Body.',
+  rule: 'Only one can reach you: enemy moves that strike more than once strike once. Rubble is cover: every Guard card, yours and theirs, gives 3 more. At the start of every third round a fresh man steps up: the enemy regains 8 Health.',
   shows: 'A broken wall across the step.',
   pays: 'As usual, and 4 coin for every fresh man you outlasted.',
   sheet: ['Kill quickly or not at all: the third round is the clock.', 'A shield wall of two (a Squire, a Hired Blade): the fresh man comes every fourth round.'] });
@@ -2947,7 +2947,7 @@ parting({ id: 'the-chapter-sits', name: 'The Chapter Sits', fits: ['holy'], sk: 
   text: 'They have a remarkably full account of it.',
   options: [
     o('Be blessed', null, 'Offered after a stay with no foul act. Choose one: every burden of one kind leaves your deck; or your Nerve holds 1 more; or one card, picked at random, is upgraded for every step you took here, three at most.'),
-    o('Do penance', '6 Body', 'Then be blessed, as above.'),
+    o('Do penance', '6 Health', 'Then be blessed, as above.'),
     o('Pay for a mass', '10 coin', 'One burden leaves your deck.'),
     o('Walk out unshriven', null, 'A lasting Dread. If you killed On Hallowed Ground here, also the mark Alms-Thief.'),
   ] });
@@ -3144,7 +3144,7 @@ chain({ id: 'chain-the-squire-grows', name: 'The Squire Grows', fits: ['hold', '
       o('Send him home', null, 'He goes, with 6 coin of yours. His mother’s blessing: gain 2 Name. The chain ends.'),
     ]),
     link('squire-grows-3', 'A Place Is Offered', ['door', 'wayout'], 'At a hold, two places or more after His First, if he is still with you.', 'A knight of the house has watched him in the yard and wants him. The boy wants it more than he has wanted anything.', [
-      o('Give him up, with your blessing', null, 'His card leaves your deck. From now on, at one fight in each place, your choice, he rides in: Beside Someone (14 Body, dealing 6).'),
+      o('Give him up, with your blessing', null, 'His card leaves your deck. From now on, at one fight in each place, your choice, he rides in: Beside Someone (14 Health, dealing 6).'),
       o('Keep him', null, 'He stays, and his card is upgraded a second time. He does not forget that you kept him: he will not stand a yield, and leaves at the first one.'),
       o('Ask the knight what he will pay', null, '+20 coin. The boy hears the figure. His card leaves your deck, and nobody rides in.', { foul: true }),
     ], { fits: ['hold'], ends: true }),
@@ -3198,7 +3198,7 @@ chain({ id: 'chain-the-token', name: 'The Token', fits: ['outcast', 'uncanny', '
     link('token-3', 'The Hierophant', ['door', 'wayout'], 'At the place named, or wherever the witchfinder’s men catch up with them.', 'He is old, courteous, and has kept everything you ever sold. He lays it all out on a cloth.', [
       o('Buy it all back', '10 coin for each thing sold', 'It is yours again, and you are quit of them.'),
       o('Be received', null, 'You are Pact-bound. Choose a Rare curse card. Every lasting Dread in your deck becomes a card that does something: 1 Effort, the enemy takes 1 Fear.'),
-      o('Stand aside for the witchfinder', null, 'If you informed: the fight at the way out is the Hierophant, with the Witchfinder Beside you (16 Body, dealing 6). His book has your name in it as a friend: no witchfinder troubles you again in this life.'),
+      o('Stand aside for the witchfinder', null, 'If you informed: the fight at the way out is the Hierophant, with the Witchfinder Beside you (16 Health, dealing 6). His book has your name in it as a friend: no witchfinder troubles you again in this life.'),
     ], { ends: true }),
   ] });
 
@@ -3232,7 +3232,7 @@ chain({ id: 'chain-the-curse-carried', name: 'The Curse Carried', fits: ['town',
       o('Walk past', null, 'You keep the curse.'),
     ]),
     link('curse-carried-3', 'The One Who Made It', ['door'], 'At the next uncanny or wild place, while Ill-Wished or that Guilt is in your deck: a fourth door.', 'A woman in a hut made of doors. She made the curse for a faithless husband forty years ago and has been waiting to see how far it would walk.', [
-      o('Ask her to take it back', '6 Body', 'She unpicks it. Ill-Wished leaves your deck; if you gave it to the girl, it leaves hers, and the Guilt goes with it.'),
+      o('Ask her to take it back', '6 Health', 'She unpicks it. Ill-Wished leaves your deck; if you gave it to the girl, it leaves hers, and the Guilt goes with it.'),
       o('Ask her to teach it', '12 coin', 'Ill-Wished becomes a curse card of your own, Rare: 1 Effort, the enemy’s next move deals 4 less and gives 4 less Guard.', { attr: ['wits', 3] }),
       o('Kill her', null, 'A fight: the Bog-Witch, one level up. Win, and every curse of hers ends at once, wherever it has walked.'),
     ], { fits: ['uncanny', 'wild'], ends: true }),
@@ -3249,7 +3249,7 @@ chain({ id: 'chain-the-foundlings-blood', name: 'The Foundling’s Blood', fits:
     link('foundling-2', 'Riders Asking', ['road', 'gate'], 'On the road to the next place.', 'Four men in good boots, asking after a child of her age with a mark behind the ear. They have a purse, and other things.', [
       o('Sell her', null, '+30 coin. Her card leaves your deck. A lasting Guilt. The chain ends.', { foul: true }),
       o('Hide her and lie', null, 'A Presence check, shown. Pass: they ride on. Fail: the fight below, as an Ambush.'),
-      o('Fight for her', null, 'A fight at once, with the Term The Ward: she is the ward, with 8 Body. Win, and her card is upgraded.'),
+      o('Fight for her', null, 'A fight at once, with the Term The Ward: she is the ward, with 8 Health. Win, and her card is upgraded.'),
     ]),
     link('foundling-3', 'Her Own Gate', ['door', 'wayout'], 'At the next hold, if she is still with you.', 'The hold is her mother’s family’s. They have a room that has been kept for eleven years.', [
       o('Give her back', null, 'Her card leaves your deck. A Deed (5 coin at every way out, for good), 4 Name, and you are Landed.'),
@@ -3264,7 +3264,7 @@ chain({ id: 'chain-what-you-buried', name: 'What You Buried at the Crossroads', 
   links: [
     link('buried-1', 'A Hole at the Crossroads', ['road', 'unknown'], 'It begins by itself: on any road, if you carry a lasting burden.', 'Four ways, a gallows post with nothing on it, and soft ground. People have been digging here for a long time.', [
       o('Bury a burden', 'Delay 1; nothing with a Shovel', 'One lasting burden of your choice leaves your deck. You carry the mark Buried at the Crossroads. The chain goes on.'),
-      o('Dig up somebody else’s', '3 Body', 'A pot with 9 coin in it, and whatever they were burying with it: a lasting Dread.'),
+      o('Dig up somebody else’s', '3 Health', 'A pot with 9 coin in it, and whatever they were burying with it: a lasting Dread.'),
       o('Walk on', null, 'The chain ends.'),
     ], { sets: 'buried-it' }),
     link('buried-2', 'Somebody Dug', ['unknown', 'road'], 'Three places later, anywhere.', 'A man is waiting for you who has your Debt, your Dread, or your Wound; he dug where the ground was soft. He would like you to have it back.', [
@@ -3318,9 +3318,9 @@ chain({ id: 'chain-the-sold-corpse', name: 'The Sold Corpse', fits: ['town', 'ou
   hint: 'A body sold in advance. The buyers like to look in on their property.',
   links: [
     link('sold-corpse-1', 'The Sale', ['unknown'], 'Taken at the unknown A Price on What Is Left, by its first option.', 'You carry the mark Sold.', null, { see: 'price-on-what-is-left', sets: 'sold' }),
-    link('sold-corpse-2', 'You Are Looking Well', ['unknown', 'road'], 'Two places later, whenever your Body is at half or less.', 'Two men with a handcart and a shovel fall in beside you. They say you are looking well, and seem sorry about it.', [
+    link('sold-corpse-2', 'You Are Looking Well', ['unknown', 'road'], 'Two places later, whenever your Health is at half or less.', 'Two men with a handcart and a shovel fall in beside you. They say you are looking well, and seem sorry about it.', [
       o('Buy the paper back', '20 coin', 'The mark is struck out. The chain ends.'),
-      o('Ask for an advance on the rest', null, '+8 coin. They will be at every fight you look like losing from now on: whenever you fall below a quarter Body in a fight, the enemy deals 1 more. They are betting.'),
+      o('Ask for an advance on the rest', null, '+8 coin. They will be at every fight you look like losing from now on: whenever you fall below a quarter Health in a fight, the enemy deals 1 more. They are betting.'),
       o('Break the cart', null, 'A fight at once: the Resurrection Men. Win, and the paper is on one of them: the mark is struck out.'),
     ]),
     link('sold-corpse-3', 'Delivery', ['wayout'], 'When this life ends, with the mark still carried.', 'They are there within the hour.', [
@@ -3358,7 +3358,7 @@ chain({ id: 'chain-three-things-foretold', name: 'Three Things Foretold', fits: 
       o('Pull your hand away', null, 'She has said it already. The mark Foretold; but you do not know the three, and the links come unannounced.'),
     ], { sets: 'foretold' }),
     link('foretold-2', 'A Bridge', ['road', 'fight', 'gate'], 'At the next water place, or any road with a crossing on it.', 'A bridge. An ordinary one.', [
-      o('Cut your palm on the rail and walk over', '1 Body', 'It has come true. Gain 1 Nerve, and your Nerve holds 1 more.'),
+      o('Cut your palm on the rail and walk over', '1 Health', 'It has come true. Gain 1 Nerve, and your Nerve holds 1 more.'),
       o('Go round by the ford', 'Delay 1', 'It will be another bridge, then. This link waits.'),
       o('Walk over and see', null, 'The next fight is on it, and in it you take a Wound in the first round, whatever your Guard.'),
     ], { fits: ['water', 'wild', 'war'] }),
@@ -3369,7 +3369,7 @@ chain({ id: 'chain-three-things-foretold', name: 'Three Things Foretold', fits: 
     link('foretold-4', 'A Friend', ['unknown', 'wayout'], 'Two places after the crown.', 'Nobody is dying. That is what worries you.', [
       o('Bury a card', 'one card from your deck that you have played more than any other', 'You dig a hole and put it in. It has come true. Every other card of its type in your deck is upgraded.'),
       o('Bury a follower’s name', null, 'Send your longest-serving follower home for good. It has come true. Each follower who stays has full Patience, for good.', { follower: 'any' }),
-      o('Wait and see', null, 'In your next fight, the first time a follower’s card is played, that follower dies. With no follower: you are 1 Body from it, and somebody you helped in this life is not.'),
+      o('Wait and see', null, 'In your next fight, the first time a follower’s card is played, that follower dies. With no follower: you are 1 Health from it, and somebody you helped in this life is not.'),
     ], { ends: true, up: 'type' }),
   ] });
 
@@ -3384,7 +3384,7 @@ chain({ id: 'chain-the-ferrymans-coin', name: 'The Ferryman’s Coin', fits: ['w
       o('Throw it in the river', null, 'It is in your purse again by evening. Lose 1 Nerve.'),
     ]),
     link('ferrymans-coin-3', 'The Fare', ['wayout'], 'When you would die, with the coin still carried.', 'The boat is there. He holds out his hand, and you find you have the fare.', [
-      o('Pay him', null, 'He rows you back. You stand at 1 Body, the fight goes on, and the coin is gone. The mark is struck out.'),
+      o('Pay him', null, 'He rows you back. You stand at 1 Health, the fight goes on, and the coin is gone. The mark is struck out.'),
       o('Keep it and go with him', null, 'This life ends. Your next begins with the coin, and with the Drowned one level down against you for good.'),
     ], { ends: true }),
   ] });
@@ -3416,9 +3416,9 @@ chain({ id: 'chain-the-poisoners-list', name: 'The Poisoner’s List', fits: ['t
   links: [
     link('poisoners-list-1', 'A Customer', ['door'], 'Taken at the door The Poisoner.', 'You carry the mark On Her List.', null, { see: 'the-poisoner', sets: 'on-her-list' }),
     link('poisoners-list-2', 'The Cup Tastes Wrong', ['service', 'unknown'], 'Three places later, at any inn, table, or camp where you eat.', 'Something under the wine. You have a mouthful of it already.', [
-      o('Spit', null, 'You are quick: 2 Body, and nothing more.', { any: [{ attr: ['wits', 3] }, { hero: 'crone' }] }),
-      o('Swallow, and reach for the salve', '2 pots of salve', '4 Body.', { salve: 2 }),
-      o('Swallow', null, '8 Body, and you have 1 less Effort in the first round of your next two fights.'),
+      o('Spit', null, 'You are quick: 2 Health, and nothing more.', { any: [{ attr: ['wits', 3] }, { hero: 'crone' }] }),
+      o('Swallow, and reach for the salve', '2 pots of salve', '4 Health.', { salve: 2 }),
+      o('Swallow', null, '8 Health, and you have 1 less Effort in the first round of your next two fights.'),
     ]),
     link('poisoners-list-3', 'The Shop Again', ['door'], 'At the next town or outcast place: a fourth door.', 'She is not embarrassed. She says it was only business and that she gave you the mild one, as a regular.', [
       o('Buy the name of who paid', '10 coin', 'It is somebody you wronged in this life, and is shown. They are the gate fight of your next place, one level down: they are a poor hand at it, which is why they hired.'),
@@ -3445,7 +3445,7 @@ const NOTES = {
     'The first draft marked 86 entries as best. That was not a judgement, so it was done again from nothing: 30 are marked, about a tenth, chosen for the decision they make and not for their reward.',
   ],
   doubts: [
-    'Nothing here has been played. Every number is set by comparison with the last playable (Body 20 to 40, a fight pays 10 to 30 coin, gear 7 to 44), not by test. The price list in the process section is the reasoning; it will be wrong in places.',
+    'Nothing here has been played. Every number is set by comparison with the last playable (Health 20 to 40, a fight pays 10 to 30 coin, gear 7 to 44), not by test. The price list in the process section is the reasoning; it will be wrong in places.',
     'This catalogue leans on words the game does not have yet: Delay (time as a harder next fight), Patience (3 for each follower), Marks (four at most), a tired card, and tags for the law of a place. Each is defined once at the top and marked as new. If another document defines any of them differently, the entries follow that document, and about a third of them need their costs read again.',
     'Name is used throughout as a resource and as a requirement. It is in the last playable but not in the shared list of resources. If Name goes, well over a hundred lines need another currency.',
     'An upgraded card is assumed, not defined: “upgraded” here means whatever the cards document says it means, and “upgraded twice” assumes a card can be bettered a second time, which it may not.',

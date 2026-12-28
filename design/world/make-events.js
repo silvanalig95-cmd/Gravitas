@@ -53,8 +53,8 @@ function need(n) {
     else if (k === 'coin') out.push(`${v} coin or more`);
     else if (k === 'coinMax') out.push(`${v} coin or less`);
     else if (k === 'nerve') out.push(`${v} Nerve`);
-    else if (k === 'hurt') out.push('Body at half or less');
-    else if (k === 'whole') out.push('Body full');
+    else if (k === 'hurt') out.push('Health at half or less');
+    else if (k === 'whole') out.push('Health full');
     else if (k === 'salve') out.push(`${v} salve`);
     else if (k === 'name') out.push(`Name ${v} or more`);
     else if (k === 'nameMax') out.push(`Name ${v} or less`);
@@ -249,7 +249,7 @@ P('- **The line in italics** is flavour. **Shown before choosing** is all the pl
 P('- **★** marks the ' + all.filter(e => e.best).length + ' entries to build first. They are picked for the decision they make.');
 P('- **Needs** on an option means it is only there for a character who has it. **Comes only with** on an entry means the whole event only turns up for such a character.');
 P('- **Foul** is the combat catalogue’s word: closed to the Oathbound, and it breaks Oaths for anybody who holds them.');
-P('- Numbers are set against the last playable: Body 20 to 40, Nerve 2 to 5, a fight pays 10 to 30 coin, gear costs 7 to 44, a hand of 5 and 3 Effort a round.', '');
+P('- Numbers are set against the last playable: Health 20 to 40, Nerve 2 to 5, a fight pays 10 to 30 coin, gear costs 7 to 44, a hand of 5 and 3 Effort a round.', '');
 P('## How a thing that is not a fight is settled', '');
 P('| Kind | Rule | Entries |', '|---|---|---|');
 for (const k of Object.keys(E.HOW)) { const h = E.HOW[k]; P(`| **${h.name}**${h.isNew ? ' (new here)' : ''} | ${cell(h.rule)}${h.why ? ` *Why a new kind:* ${cell(h.why)}` : ''} | ${entries.filter(e => e.how === k).length} |`); }
