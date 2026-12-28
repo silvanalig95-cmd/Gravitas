@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas · the fight</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui/kit.css">
+<link rel="stylesheet" href="ui/fight-view.css">
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  #app { position: fixed; inset: 0; overflow: hidden; background: var(--stage); }
+  /* the table before a fight: who to fight, and with what */
+  .dev { position: absolute; inset: 0; overflow: auto; display: grid; place-items: start center; padding: 44px 24px 60px; background: radial-gradient(ellipse 60% 50% at 50% 0, #1c222c, transparent), var(--stage); }
+  .dev > div { width: min(1120px, 100%); }
+  .dev header { display: flex; align-items: baseline; gap: 22px; border-bottom: 1px solid var(--accd); padding-bottom: 12px; }
+  .dev header .sub { flex: 1; }
+  .dev .last { margin: 14px 0 0; color: var(--muted); font-style: italic; min-height: 1.45em; }
+  .dev h3 { font: 400 10px 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; color: var(--acc); margin: 24px 0 10px; }
+  .foes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .foe { display: flex; gap: 16px; text-align: left; padding: 14px 16px 14px 14px; background: #181b21; border: 1px solid var(--line); color: var(--text); font: inherit; cursor: pointer; }
+  .foe:hover { border-color: var(--accd); } .foe.on { border-color: var(--acc2); background: #1d2129; box-shadow: inset 0 0 0 1px var(--accd); }
+  .foe .t-name { font-size: 14px; } .foe p { margin: 6px 0 0; font-size: 14px; line-height: 1.34; color: var(--muted); } .foe .chips { margin-top: 9px; } .foe .chip { font-size: 12.5px; padding: 1px 8px 1px 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt { font: 600 10.5px/1.2 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; padding: 9px 13px 8px; background: #181b21; border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+  .opt:hover { border-color: var(--accd); color: var(--title); } .opt.on { border-color: var(--acc2); color: var(--acc2); background: #1d2129; }
+  .opt small { display: block; font: 400 12.5px/1.3 'Spectral', serif; letter-spacing: 0; text-transform: none; color: var(--dim); margin-top: 3px; }
+  .dev .you { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 15px; }
+  .dev .go { display: flex; gap: 12px; margin-top: 30px; align-items: center; } .dev .go .btn { width: auto; min-width: 220px; } .dev .go .t-label { margin-left: 8px; }
+  .gal { position: absolute; inset: 0; overflow: auto; padding: 30px 40px 60px; background: var(--stage); }
+  .gal h3 { font: 400 10px 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; color: var(--acc); margin: 30px 0 18px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .gal .row { display: flex; flex-wrap: wrap; gap: 26px 16px; align-items: flex-start; } .gal header { display: flex; gap: 20px; align-items: baseline; } .gal header .btn { width: auto; margin-left: auto; }
+  .gal .bits { display: flex; flex-wrap: wrap; gap: 26px; align-items: center; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="fight.js"></script>
+<script src="ui/kit.js"></script>
+<script src="ui/fight-view.js"></script>
+<script>
+'use strict';
+// A table to try the fight screen on: stand-in cards and three enemies, fights in a loop.
+// The real cards and enemies come as plain objects through Fight.use({ cards, foes }); nothing below is meant to last.
+
+// ---- where the pictures are. The page says; the kit asks. A picture that is missing is shown as an empty frame. ----
+const ART = '../../art/';
+const art = (kind, id) => kind === 'card' ? `${ART}cards/${id}.png` : kind === 'figure' ? `${ART}figures/${id}.png` : kind === 'item' ? `${ART}items/${id}.png` : kind === 'place' ? `../road/img/${id}.png` : null;
+Kit.config({ art });
+
+// ---- stand-in cards ----
+const C = (name, type, cost, tier, text, fx, o) => Object.assign({ name, type, cost, tier, text, fx }, o);
+const cards = {
+  // attacks
+  strike: C('Strike', 'attack', 1, 0, 'Deal {a7}.', [['hit', 7]], { art: 'strike', up: { text: 'Deal {a10}.', fx: [['hit', 10]] } }),
+  hew: C('Hew', 'attack', 2, 0, 'Deal {a14}.', [['hit', 14]], { art: 'hew', up: { text: 'Deal {a18}.', fx: [['hit', 18]] } }),
+  gash: C('Gash', 'attack', 1, 1, 'Deal {a5}. **Bleed** [4].', [['hit', 5], ['bleed', 4]], { art: 'bleed', up: { text: 'Deal {a5}. **Bleed** [6].', fx: [['hit', 5], ['bleed', 6]] } }),
+  twin: C('Twin Cut', 'attack', 2, 1, 'Deal {a5} twice. Costs [0] once you have attacked twice this round.', [['hit', 5, { times: 2 }]], { art: 'twin', cheaper: [{ attacks: 2 }, 0] }),
+  lowblow: C('Low Blow', 'attack', 1, 1, 'Deal {a8}. It is **Weakened** for [2] rounds.', [['hit', 8], ['weak', 2]], { art: 'lowblow', traits: ['foul'] }),
+  swing: C('The Long Swing', 'attack', 2, 2, 'Deal {a10}, and [6] more for each round it was held.', [['hit', [10, 'held', 6]]], { art: 'maul', traits: ['held'] }),
+  reckoning: C('Reckoning', 'attack', 3, 3, 'Deal {a12}, and [1] more for each Body you have lost, up to [18] more.', [['hit', [12, 'missing', 1, 18]]], { art: 'reckoning', up: { cost: 2 } }),
+  kingsfall: C('Kingsfall', 'attack', 3, 4, 'Deal {a28}. **Armour** does not stop it. If it leaves the enemy at half Body or less, the enemy breaks.', [['hit', 28, { pierce: true }], ['if', 'foeHalf', [['breakNow']]]], { art: 'judgement', traits: ['once'] }),
+  // guards
+  guard: C('Guard', 'guard', 1, 0, 'Gain {g6} **Guard**.', [['guard', 6]], { art: 'guard', up: { text: 'Gain {g9} **Guard**.', fx: [['guard', 9]] } }),
+  hold: C('Hold the Line', 'guard', 2, 1, 'Gain {g13} **Guard**.', [['guard', 13]], { art: 'hold', up: { cost: 1 } }),
+  breath: C('Catch Your Breath', 'guard', 1, 0, 'Gain {g4} **Guard**. **Unplayed**: [1] more Effort next round.', [['guard', 4]], { art: 'bide', unplayed: [['effortNext', 1]] }),
+  riposte: C('Riposte', 'guard', 1, 1, 'Gain {g5} **Guard**. If it attacks this round, deal {a6}.', [['guard', 5], ['if', 'foeAttacks', [['hit', 6]]]], { art: 'riposte' }),
+  shieldoath: C('Shield Oath', 'guard', 1, 2, 'Gain {g10} **Guard**. Your Guard stays for the next round.', [['guard', 10], ['keep']], { art: 'oath', traits: ['oath'] }),
+  stand: C('Here I Stand', 'guard', 2, 3, 'Gain {g14} **Guard**. You lose no more than [5] Body this round, and no **Wound** joins your deck.', [['guard', 14], ['turn', 'cap', 5], ['turn', 'noWound']], { art: 'last-stand', traits: ['once'] }),
+  // tricks
+  feint: C('Feint', 'trick', 1, 0, 'Its attacks lose [5] this round. Draw [1] card.', [['cut', 5], ['draw', 1]], { art: 'feint' }),
+  grudge: C('Grudge', 'trick', 0, 1, 'Your attacks deal [3] more this round.', [['edge', 3]], { art: 'grudge' }),
+  sleight: C('Sleight', 'trick', 0, 1, 'Draw [2] cards, then discard [1].', [['draw', 2], ['discard', 1]], { art: 'quick' }),
+  stance: C('Break the Stance', 'trick', 1, 1, '**Spoil** its **Wind-up**. Draw [1] card.', [['spoil'], ['draw', 1]], { art: 'spoil', needs: 'foeWinding', needsText: 'It is not winding up.' }),
+  surrender: C('False Surrender', 'trick', 1, 2, 'It is **Stalled**: it does nothing this round, and next round it does what it showed now. Your next attack deals [8] more. You lose [3] Body.', [['stall'], ['once', 8], ['pay', 3]], { art: 'smoke', traits: ['foul', 'once'] }),
+  unbroken: C('Unbroken', 'trick', 2, 4, 'For the rest of the fight your **Guard** does not fade, and you begin every round with [4] more.', [['power', 'keep'], ['power', 'guard', 4]], { art: 'vow', traits: ['oath', 'once'] }),
+  // curses
+  eye: C('Evil Eye', 'curse', 1, 0, 'Give {h3} **Hex**.', [['hex', 3]], { art: 'eye', up: { text: 'Give {h4} **Hex**. Draw [1] card.', fx: [['hex', 4], ['draw', 1]] } }),
+  blight: C('Blight', 'curse', 2, 2, 'Give {h2} **Hex**, then double its **Hex**.', [['hex', 2], ['hexTimes', 2]], { art: 'blight' }),
+  whisper: C('Grave Whisper', 'curse', 1, 1, 'Give {f4} **Fear**.', [['fear', 4]], { art: 'fear' }),
+  // a companion
+  hired: C('The Hired Blade', 'companion', 1, 1, 'He deals {c6}. Gain {c3} **Guard**.', [['hit', 6], ['guard', 3]], { art: 'hired' }),
+  // burdens
+  wound: C('Wound', 'burden', null, null, 'Cannot be played. It takes a place in your hand.', [], { art: 'wound' }),
+  debt: C('Debt', 'burden', null, null, 'Cannot be played. **Unplayed**: lose [1] coin.', [], { art: 'debt', unplayed: [['coin', -1]] }),
+  dread: C('Dread', 'burden', null, null, 'Cannot be played. **Unplayed**: lose [2] Body.', [], { art: 'dread', unplayed: [['pay', 2]] }),
+  weariness: C('Weariness', 'burden', null, null, 'Cannot be played. Gone when the fight is over.', [], { art: 'weariness' }),
+  broken: C('Broken Oath', 'burden', null, null, 'Cannot be played. An **Oath** you did not keep.', [], { art: null }),
+  // what the three enemies hold
+  d_hack: C('Hack', 'attack', 1, 0, 'Deal {a8}.', [['hit', 8]], { art: 'cleave' }),
+  d_lunge: C('Desperate Lunge', 'attack', 1, 0, 'Deal {a12}. If it leaves you with no **Guard**, **Bleed** [3].', [['hit', 12], ['if', 'youNoGuard', [['bleed', 3]]]], { art: 'lunge' }),
+  d_cower: C('Behind the Shield', 'guard', 1, 0, 'Gain {g8} **Guard**.', [['guard', 8]], { art: 'brace' }),
+  k_couch: C('Couch the Lance', 'trick', 1, 0, 'He lowers the lance. Next round it lands.', [], { art: 'wind', wind: 'k_lance', spoil: 10 }),
+  k_lance: C('The Lance', 'attack', 1, 0, 'Deal {a22}.', [['hit', 22]], { art: 'lunge' }),
+  k_cut: C('Backhand Cut', 'attack', 1, 0, 'Deal {a7}.', [['hit', 7]], { art: 'strike' }),
+  k_visor: C('Closed Visor', 'guard', 1, 0, 'Gain {g6} **Guard**. **Counter** [2].', [['guard', 6]], { art: 'parry', counter: 2 }),
+  k_shield: C('Shield High', 'guard', 1, 0, 'Gain {g10} **Guard**.', [['guard', 10]], { art: 'shield-wall' }),
+  w_touch: C('Cold Touch', 'attack', 1, 0, 'Deal {a6}. Give {h2} **Hex**.', [['hit', 6], ['hex', 2]], { art: 'drain' }),
+  w_wail: C('Barrow Wail', 'curse', 1, 0, 'You are **Weakened** for [2] rounds. A **Dread** joins your deck for this fight.', [['weak', 2], ['burden', 'dread']], { art: 'curse' }),
+  w_drink: C('Drink the Warmth', 'attack', 1, 0, 'Deal {a9}. It heals [5] Body.', [['hit', 9], ['heal', 5]], { art: 'vein' }),
+  w_shroud: C('Grave Shroud', 'guard', 1, 0, 'Gain {g12} **Guard**.', [['guard', 12]], { art: 'shroud' }),   // no such picture: the frame stays empty
+};
+const foes = {
+  deserter: { name: 'The Deserter', fig: 'deserter', line: 'He ran from one war and found the road.', habit: 'He hits hard when he hits, and hides behind his shield when he does not.', body: [34, 6], breakAt: 8, pace: 1, grow: 1,
+    deck: [['d_hack', 3], ['d_lunge', 2], ['d_cower', 2]], opens: 'd_hack', yields: 'He takes half your coin and lets you pass.', signature: 'd_lunge' },
+  knight: { name: 'The Hedge-Knight', fig: 'hedge-knight', line: 'No lord, no land, one good horse.', habit: 'Two cards a round. When he couches the lance, hurt him before it lands.', body: [48, 8], breakAt: 10, armour: 3, pace: 2, paceAt: 3, grow: 1,
+    deck: [['k_couch', 2], ['k_cut', 3], ['k_visor', 2], ['k_shield', 2]], opens: 'k_couch', yields: 'He takes your coin as ransom, all of it.', signature: 'k_lance', turnAt: .5, turnLine: 'He throws the splintered lance aside and comes on with steel.', turnFx: [['pace', 1], ['bonus', 2]] },
+  wight: { name: 'The Barrow-Wight', fig: 'barrow-wight', line: 'It has kept this hill longer than the road has run past it.', habit: 'Steel does half its work here. What it gives you stays with you.', body: [40, 7], breakAt: 0, natures: ['dead', 'bodiless'], pace: 1, grow: 1,
+    deck: [['w_touch', 3], ['w_wail', 2], ['w_drink', 2], ['w_shroud', 1]], opens: 'w_wail', signature: 'w_drink' },
+};
+Fight.use({ cards, foes });
+Object.assign(Kit.glossary, { dread: { name: 'Dread', kind: 'Burden', text: 'A dead card that costs you Body each round it stays in your hand.' } });
+
+// ---- decks to try, and laws of a place to fight under ----
+const D = (...l) => l.flatMap(x => { const [id, n] = x.split('*'), up = id.endsWith('+'); return Array.from({ length: +n || 1 }, () => ({ id: up ? id.slice(0, -1) : id, up })); });
+const DECKS = {
+  plain: { name: 'A plain deck', note: 'Twelve cards, mostly common', list: D('strike*2', 'strike+', 'guard*2', 'guard+', 'hew', 'gash', 'feint', 'eye', 'riposte', 'breath') },
+  rich: { name: 'One of everything', note: 'Every type and rarity', list: D('strike+', 'hew', 'gash', 'twin', 'lowblow', 'swing', 'reckoning', 'kingsfall', 'guard+', 'hold+', 'breath', 'riposte', 'shieldoath', 'stand', 'feint', 'grudge', 'sleight', 'stance', 'surrender', 'unbroken', 'eye+', 'blight', 'whisper', 'hired') },
+  worn: { name: 'A worn deck', note: 'Burdens, an Oath and a Foul card', list: D('strike*3', 'guard*2', 'hew', 'lowblow', 'shieldoath', 'sleight', 'whisper', 'eye', 'wound*2', 'debt', 'dread') },
+};
+const TERMS = {
+  none: { name: 'No law', note: 'An open fight' },
+  market: { name: 'A named law', note: 'Three cards a round; 2 Guard each round', terms: { maxPlays: 3, roundGuard: 2 }, say: { name: 'The peace of the market', rule: 'No more than three cards a round. You begin each round with 2 Guard.' } },
+  long: { name: 'A long law', note: 'A rule of four lines: 6 Guard at the start, hand kept, its attacks +1', terms: { guard: 6, keepHand: true, extraHit: 1 }, say: { name: 'The law of the old road', rule: 'You come to this fight with your shield up: you begin with 6 Guard. The cards you do not play stay in your hand when the round ends. Its blows deal 1 more, for it has waited here a long while.' } },
+  dark: { name: 'In the dark', note: 'Its cards lie face down', terms: { hidden: true } },
+  seen: { name: 'Foreseen', note: 'Three rounds of its cards are known', terms: { foresee: 3 } },
+  short: { name: 'A short fight', note: 'It withdraws after round 3; nobody yields', terms: { leaveAfter: 3, noYield: true } },
+  siege: { name: 'A hard one', note: 'Its attacks +2, 6 Guard at the start, hand kept', terms: { extraHit: 2, foeGuard: 6, keepHand: true } },
+  wide: { name: 'A hand of eight', note: 'You draw up to eight cards', terms: { hand: 8 } },
+};
+
+// ---- where the fight is: a dark picture, and two bright ones, which the screen brings down to dusk ----
+const PLACES = {
+  cairn: { name: 'Cairn Hollow', note: 'Night: a dark picture', src: '../road/img/cairn.png' },
+  market: { name: 'The Market Town', note: 'Day: a bright picture', src: 'img/places/market-town.png' },
+  heath: { name: 'The Heath', note: 'Evening', src: 'img/places/heath.png' },
+};
+
+// ---- the game: one character, kept from fight to fight ----
+const Q = new URLSearchParams(location.search), app = document.getElementById('app');
+const fresh = () => ({ seed: +(Q.get('seed') || 0) || Math.floor(Math.random() * 1e9), me: { body: 30, max: 30, nerve: 2, nerveMax: 3, coin: 24, attr: { might: 2, finesse: 2, wits: 0, will: 0, presence: 2 }, kit: {}, deck: [] }, seen: {}, met: {} });
+let S = fresh(), view = null, last = '';
+const pick = { foe: Q.get('foe') in foes ? Q.get('foe') : 'deserter', lvl: clampInt(Q.get('lvl'), 0, 9, 1), deck: Q.get('deck') in DECKS ? Q.get('deck') : 'plain', terms: Q.get('terms') in TERMS ? Q.get('terms') : 'none', place: Q.get('place') in PLACES ? Q.get('place') : 'cairn', fast: Q.get('fast') === '1' };
+function clampInt(v, a, b, d) { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(a, Math.min(b, n)) : d; }
+if (Q.get('body')) S.me.body = clampInt(Q.get('body'), 1, S.me.max, S.me.max);
+
+function start() {
+  const T = TERMS[pick.terms]; S.me.deck = DECKS[pick.deck].list.map(c => ({ id: c.id, up: c.up })).concat(S.me.deck.filter(c => c.id === 'wound' && !DECKS[pick.deck].list.some(d => d.id === 'wound')));
+  Fight.begin(S, pick.foe, pick.lvl, T.terms ? Object.assign({}, T.terms) : null);
+  app.innerHTML = '';
+  view = FightView.mount(app, S, { art, fast: pick.fast, you: { name: 'The Sworn', fig: 'man-at-arms' }, place: { name: PLACES[pick.place].name, src: PLACES[pick.place].src }, terms: T.say || null, onEnd: ended });
+  DEV.view = view;
+}
+function ended(how) {
+  const f = S.fight.foe, rounds = S.fight.round; view = null; S.fight = null;
+  last = { slain: `${f.name} is slain, in ${rounds} rounds.`, broke: `${f.name} broke, in ${rounds} rounds.`, yield: `You yielded to ${f.name}.`, dead: `${f.name} killed you in round ${rounds}. A new character takes the road.`, left: `${f.name} withdrew after ${rounds} rounds.` }[how] || '';
+  if (how === 'dead') { const seed = S.seed; S = fresh(); S.seed = seed; }
+  table();
+}
+const chips = d => [d.armour ? Kit.chip('armour', `<b>${d.armour}</b> Armour`) : '', d.pace > 1 ? Kit.chip('card', `<b>${d.pace}</b> cards a round`, { tip: null }) : '', ...(d.natures || []).map(n => `<span class="chip tagc"${Kit.tip(n)}>${Kit.gloss(n).name}</span>`), d.yields ? '' : Kit.chip('none', 'Takes no yield', { tip: null })].join('');
+function table() {
+  const m = S.me, wounds = m.deck.filter(c => c.id === 'wound').length, opt = (k, key, o) => `<button type="button" class="opt${pick[k] === key ? ' on' : ''}" data-k="${k}" data-v="${key}">${o.name}${o.note ? `<small>${o.note}</small>` : ''}</button>`;
+  app.innerHTML = `<div class="dev"><div>
+    <header><h1>Gravitas</h1><span class="sub">The fight · stand-in cards and enemies</span><button type="button" class="btn quiet" style="width:auto" data-do="gallery">The cards</button></header>
+    <p class="last">${Kit.esc(last)}</p>
+    <h3>Who bars the way</h3><div class="foes">${Object.keys(foes).map(id => { const d = foes[id]; return `<button type="button" class="foe${pick.foe === id ? ' on' : ''}" data-k="foe" data-v="${id}">${Kit.figure(d.fig, 1)}<span><span class="t-name">${d.name}</span><p>${d.habit}</p><span class="chips">${chips(d)}</span></span></button>`; }).join('')}</div>
+    <h3>How deep in the run</h3><div class="opts">${[0, 1, 2, 3, 5].map(n => `<button type="button" class="opt${pick.lvl === n ? ' on' : ''}" data-k="lvl" data-v="${n}">Depth ${n}</button>`).join('')}</div>
+    <h3>Your deck</h3><div class="opts">${Object.keys(DECKS).map(k => opt('deck', k, DECKS[k])).join('')}</div>
+    <h3>The law of the place</h3><div class="opts">${Object.keys(TERMS).map(k => opt('terms', k, TERMS[k])).join('')}</div>
+    <h3>Where</h3><div class="opts">${Object.keys(PLACES).map(k => opt('place', k, PLACES[k])).join('')}</div>
+    <h3>You</h3><div class="you">${Kit.val('body', `${m.body} / ${m.max}`, { label: 'Body' })}${Kit.val('nerve', `${m.nerve} / ${m.nerveMax}`, { label: 'Nerve' })}${Kit.val('coin', m.coin, { label: 'coin' })}${wounds ? Kit.val('wound', wounds, { label: wounds === 1 ? 'Wound' : 'Wounds' }) : ''}
+      <button type="button" class="opt" data-do="rest">Rest<small>Body and Nerve restored</small></button><button type="button" class="opt" data-do="new">A new character<small>Nothing seen, nobody met</small></button>
+      <button type="button" class="opt${pick.fast ? ' on' : ''}" data-do="fast">No animation</button></div>
+    <div class="go"><button type="button" class="btn" data-do="start">Fight</button><span class="t-label">In a fight: 1 to 9 play a card · E ends the round · N steels you · a click skips what is moving</span></div>
+  </div></div>`;
+}
+function gallery() {
+  const G = { seed: 1, me: S.me }, row = (title, list, o) => `<h3>${title}</h3><div class="row">${list.map(c => Kit.card(c, G, o)).join('')}</div>`, all = Object.keys(cards), own = all.filter(id => !/^[dkw]_/.test(id)), ofTier = t => own.filter(id => cards[id].tier === t);
+  app.innerHTML = `<div class="gal"><header><h1>The cards</h1><span class="sub">As they stand for a character with 2 Might, 2 Finesse and 2 Presence</span><button type="button" class="btn quiet" data-do="table">Back</button></header>
+    ${[0, 1, 2, 3, 4].map(t => row(Kit.RARITY[t], ofTier(t))).join('')}
+    ${row('Upgraded', own.filter(id => cards[id].up).map(id => ({ id, up: true })))}
+    ${row('Burdens', own.filter(id => cards[id].type === 'burden'))}
+    ${row('Dimmed, too dear, offered, struck out', [{ id: 'hew' }, { id: 'kingsfall' }, { id: 'reckoning' }, { id: 'stand' }]).replace(/class="cw"/, 'class="cw dim"').replace(/class="cw"/, 'class="cw dim costly"').replace(/class="cw"/, 'class="cw offered"').replace(/class="cw"/, 'class="cw struck"')}
+    ${row('What the enemies hold', all.filter(id => /^[dkw]_/.test(id)), { side: 'foe' })}
+    <h3>Small things</h3><div class="bits">${Kit.back()}${Kit.back({ scale: .5, n: 9 })}${Kit.back({ scale: .25, n: 3 })}${Kit.back({ scale: .25, n: 0 })}${Kit.mini('strike', G)}${Kit.mini({ id: 'guard', up: true }, G)}${Kit.mini(null)}
+      ${Kit.shield(8)}${Kit.shield(0)}${Kit.lozenge(3)}${Kit.lozenge(0)}${Kit.gems(2, 3)}${Kit.pips(2, 3, { icon: 'nerve' })}${Kit.pips(1, 3)}<div style="width:240px">${Kit.bar(19, 30, { me: 1, lose: 6 })}${Kit.bar(31, 54, { lose: 9, mark: 12 })}</div>
+      ${Kit.val('coin', 35)}${Kit.val('body', '19 / 30')}${Kit.chip('hex', '<b>3</b> Hex')}${Kit.chip('bleed', '<b>4</b> Bleed')}${Kit.chip('fear', '<b>2</b> Fear')}${Kit.chip('weak', 'Weakened <b>2</b>', { tip: 'weakened' })}${Kit.chip('armour', '<b>3</b> Armour')}
+      ${Kit.figure('man-at-arms', 2)}${Kit.figure(null, 2)}${Kit.figure('nobody-of-that-name', 1)}</div>
+    <h3>Symbols</h3><div class="bits" style="gap:14px 22px">${Object.keys(Kit.icons).map(n => `<span class="val" style="font-size:20px">${Kit.icon(n)}<span class="t-label">${n}</span></span>`).join('')}</div></div>`;
+}
+app.addEventListener('click', e => {
+  if (view) return; const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.k) { pick[b.dataset.k] = b.dataset.k === 'lvl' ? +b.dataset.v : b.dataset.v; return table(); }
+  switch (b.dataset.do) { case 'start': return start(); case 'gallery': return gallery(); case 'table': return table(); case 'fast': pick.fast = !pick.fast; return table();
+    case 'rest': S.me.body = S.me.max; S.me.nerve = S.me.nerveMax; return table(); case 'new': S = fresh(); last = ''; return table(); }
+});
+// for trying things from the console
+const DEV = window.DEV = { get S() { return S; }, view: null, pick, start, table, gallery, cards, foes };
+if (Q.get('gallery') === '1') gallery(); else if (Q.get('go') === '1') start(); else table();
+</script>
+</body>
+</html>
