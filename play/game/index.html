@@ -26,15 +26,17 @@
 // The game: the rules, the data, and the screens, put together. Pictures are placeholders; ART says where they are.
 const ART = window.GRAVITAS_ART || '../../art/', RANK = ['common', 'uncommon', 'rare', 'rare', 'rare'];
 const art = (kind, id, tier) => id == null ? null : kind === 'card' ? `${ART}cards/${id}.png` : kind === 'figure' ? `${ART}figures/${id}.png` : kind === 'item' ? `${ART}items/${RANK[tier || 0]}/${id}.png` : kind === 'place' ? `img/places/${id}.png` : null;
-const KEY = 'gravitas.run.v1';
+const data = GameData.install(Fight, Run);
+// A saved run names cards and enemies by id. A build with other ids cannot read it, so each set of ids keeps its saves apart.
+const STAMP = (() => { let h = 5381; for (const ch of Object.keys(Fight.CARDS).sort().join() + '|' + Object.keys(Fight.FOES).sort().join()) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); })();
+const KEY = 'gravitas.run.v1.' + STAMP;
 const store = { load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.v === 1 && Run.D.heroes[s.me.hero] ? s : null; } catch (e) { return null; } },
   save(S) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* no storage here: the run lives while the page does */ } }, clear() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to clear */ } } };
-const data = GameData.install(Fight, Run);
 // Where the page is hosted and reloaded under the player (a new version), the run is handed over and picked up again.
 const hot = window.claude && window.claude.hot;
 function start(kept) { window.GAME = RunView.start(document.getElementById('app'), { data, art, store, fast: new URLSearchParams(location.search).get('fast') === '1' });
-  const run = kept && kept.run; if (run && run.v === 1 && !run.over && Run.D.heroes[run.me && run.me.hero]) { try { GAME.state = run; } catch (e) { GAME.state = null; } } }
-if (hot && hot.snapshot) hot.snapshot(() => ({ run: window.GAME ? GAME.state : null }));
+  const run = kept && kept.stamp === STAMP && kept.run; if (run && run.v === 1 && !run.over && Run.D.heroes[run.me && run.me.hero]) { try { GAME.state = run; } catch (e) { GAME.state = null; } } }
+if (hot && hot.snapshot) hot.snapshot(() => ({ stamp: STAMP, run: window.GAME ? GAME.state : null }));
 if (hot && hot.ready) hot.ready(start); else start(null);
 </script>
 </body>
