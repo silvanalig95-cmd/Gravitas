@@ -12,7 +12,7 @@ const SLOTS = { hand: 'Hand', off: 'Off hand', body: 'Worn', feet: 'Feet', charm
 const RARITY = ['Common', 'Uncommon', 'Rare', 'Legendary', 'Mythic'];
 const ODDS = { early: [70, 26, 4, 0, 0], mid: [56, 32, 9, 3, 0], late: [46, 34, 13, 6, 1] };
 const D = { heroes: {}, places: {}, events: [], terms: [], gear: {}, followers: {}, traits: {}, services: {}, schools: {}, prices: { card: [12, 20, 34, 60, 99] } };
-function use(d) { for (const k in d) D[k] = d[k]; }
+function use(d) { for (const k in d) D[k] = d[k]; WORLDS.clear(); LANDDATA = null; }   // { world, land } too: with a world handed in, a new run is on the map (see “the run on the map”)
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // ---- the character ----
@@ -29,17 +29,18 @@ const oathbound = S => S.me.traits.some(t => D.traits[t] && D.traits[t].oathboun
 const burdens = (S, id) => S.me.deck.filter(c => !c.bound && Fight.def(c).type === 'burden' && (!id || id === 'any' || c.id === id));
 const GEAR_PRICE = [12, 22, 40, 70, 99];
 const gearPrice = id => D.gear[id].price || GEAR_PRICE[D.gear[id].tier] || 20;
-const band = S => S.depth < 3 ? 'early' : S.depth < 7 ? 'mid' : 'late';
-const law = S => (S.place && LAWS[S.place.kind]) || {};
+const band = S => { const d = S.map ? levelNow(S) : S.depth; return d < 3 ? 'early' : d < 7 ? 'mid' : 'late'; };   // on the map the level of where you stand takes the place of the depth
+const law = S => S.map ? landLaw(S) : (S.place && LAWS[S.place.kind]) || {};   // on the map: the law of the land you stand in
 const eventById = id => D.events.find(e => e.id === id) || null;
-const levelNow = S => S.place ? S.place.lvl : S.lvl != null ? S.lvl : S.depth;   // how hard a fight is where no place says so
+const levelNow = S => S.place ? S.place.lvl : S.map ? siteLevel(S) : S.lvl != null ? S.lvl : S.depth;   // how hard a fight is where no place says so
 
 function newRun(seed, hero) { const H = D.heroes[hero]; if (!H) throw new Error('No such character: ' + hero);
   const S = { v: 1, seed: seed | 0, phase: 'roads', depth: 0, place: null, roads: [], modal: null, queue: [], pending: null, fight: null, ctx: null, seen: {}, met: {}, carry: {}, been: [], usedEvents: [], note: null, over: null,
     stats: { fights: 0, slain: 0, broke: 0, bosses: 0, places: 0, coin: 0, cards: 0 },
     me: { hero, name: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: (H.followers || []).slice(), traits: (H.traits || []).slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
-  for (const g of H.gear || []) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; refresh(S); S.me.nerve = S.me.nerveMax; dealRoads(S); return S; }
-function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { cause, depth: S.depth, place: S.place ? S.place.name : null, stats: Object.assign({}, st), score: st.places * 10 + st.bosses * 15 + st.fights * 2 + Math.floor(st.coin / 10) }; S.phase = 'over'; S.modal = null; S.queue = []; S.pending = null; S.fight = null; }
+  for (const g of H.gear || []) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; refresh(S); S.me.nerve = S.me.nerveMax; if (D.world) return setOut(S);   // a world was handed in: the run is on the map
+  dealRoads(S); return S; }
+function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { cause, depth: S.depth, place: S.place ? S.place.name : null, stats: Object.assign({}, st), score: st.places * 10 + st.bosses * 15 + st.fights * 2 + Math.floor(st.coin / 10) }; if (S.map) Object.assign(S.over, tally(S)); S.phase = 'over'; S.modal = null; S.queue = []; S.pending = null; S.fight = null; }
 
 // ---- what things cost and what is offered ----
 function weighted(S, list, w) { let t = 0; for (const x of list) t += w(x); let r = rand(S) * t; for (const x of list) { r -= w(x); if (r < 0) return x; } return list[list.length - 1]; }
@@ -55,7 +56,7 @@ const cardPrice = c => D.prices.card[Fight.def(c).tier] + (c.up ? 8 : 0);
 // ---- what happens: the world's effects. `out` gathers what the page should tell. ----
 // An event is settled as it is laid before the player: which cards and gear its options offer and which enemy they mean is decided now, so that it can be shown.
 function push(S, modal) { if (!modal) return; if (modal.kind === 'event' && modal.options) modal.options = modal.options.map(o => Object.assign({}, o, { fx: settle(S, o.fx) })); if (S.modal) S.queue.push(modal); else S.modal = modal; }
-function heal(S, n, out) { const m = S.me; if (S.carry.noHeal) { out.push({ say: 'You cannot be healed until you have passed the next gate.' }); return; } const was = m.body; m.body = Math.min(m.max, m.body + n); out.push({ k: 'body', n: m.body - was }); }
+function heal(S, n, out) { const m = S.me; if (S.carry.noHeal) { out.push({ say: carryWords(S, 'noHeal') }); return; } const was = m.body; m.body = Math.min(m.max, m.body + n); out.push({ k: 'body', n: m.body - was }); }
 function equip(S, id, out) { const m = S.me, G = D.gear[id]; if (!G) return; const old = m.gear[G.slot]; m.gear[G.slot] = id; refresh(S); out.push({ k: 'gear', id }); if (old && old !== id) out.push({ k: 'dropped', id: old }); return old; }
 function mend(S, id, n, out) { const m = S.me; let left = n === 'all' ? 99 : n || 1, done = 0; for (let i = m.deck.length - 1; i >= 0 && left > 0; i--) { const c = m.deck[i]; if (Fight.def(c).type === 'burden' && !c.bound && (id === 'any' || c.id === id)) { out.push({ k: 'mended', id: c.id }); m.deck.splice(i, 1); left--; done++; } } return done; }
 function apply(S, fx, out) { const m = S.me; out = out || [];
@@ -89,9 +90,10 @@ function apply(S, fx, out) { const m = S.me; out = out || [];
       case 'test': apply(S, (m.attr[a] || 0) >= b ? c : d, out); break;
       case 'pick': push(S, { kind: 'event', title: (b && b.title) || 'A choice', text: (b && b.text) || '', options: a }); break;
       case 'say': out.push({ say: a }); break;
-      case 'var': { const v = S.place ? S.place.vars : (S.vars = S.vars || {}); v[a] = (v[a] || 0) + (b == null ? 1 : b); break; }
+      case 'var': { const v = S.place ? S.place.vars : S.map ? landVars(S) : (S.vars = S.vars || {}); v[a] = (v[a] || 0) + (b == null ? 1 : b); break; }
       case 'carry': S.carry[a] = b == null ? true : b; break;
-      case 'law': { const f = law(S).do && law(S).do[a]; if (f) f(S, out, b, c); break; }
+      case 'law': { const f = (law(S).do && law(S).do[a]) || (S.map && DEEDS[a]); if (f) f(S, out, b, c); break; }
+      case 'reveal': { const ids = reveal(S, a); if (ids) out.push({ say: ids.length ? `${plural(ids.length, 'site')} ${ids.length === 1 ? 'is' : 'are'} now shown on the map.` : 'No unknown site lies near enough to be shown.' }); break; }
       default: throw new Error('Unknown effect: ' + k);
     } }
   return out; }
@@ -164,7 +166,7 @@ function tidy(S) { if (!S || S.over) return S; doorsOf(S); if (S.place) for (con
 // and gives as a list for the page to draw: [{ k, text, ... }]. `k` is the kind of thing, `text` says it in one plain sentence, and `bad: true` marks
 // what goes against you. Nothing is changed and no chance is taken. The kinds:
 //   need      { what, id, n, met }               what the option asks: what is 'foul', 'attr', 'trait', 'notTrait', 'card', 'burden', 'follower', 'room', 'gear', 'coin', 'body' or 'nerve'
-//   coin, body, max, nerve, nerveMax   { n }     gained, or lost where n is negative. body is Health, max is your greatest Health. nerve may carry full: true
+//   coin, body, max, nerve, nerveMax   { n }     gained, or lost where n is negative. body is Health, max is your maximum Health. nerve may carry full: true
 //   attr      { id, n }
 //   card      { id, up }     burden { id, n }    a card that joins your deck
 //   cards     { n, ids }     gears { n, ids, take }   a choice of one of n (take: of that many). Before they are dealt: { n, tier, type } and { n, tier, slot }
@@ -174,7 +176,8 @@ function tidy(S) { if (!S || S.over) return S; doorsOf(S); if (S.place) for (con
 //   chance    { p, yes: [items], no: [items] }
 //   test      { attr, n, pass, yes: [items], no: [items] }           pass: how it would go for the character now
 //   pick      { options: [{ label, hint, lack, items }] }            a further choice
-//   carry     { id }                                                  something that holds at the next place
+//   carry     { id }                                                  something that holds later: at the next place, or on the map in your next fight
+//   reveal    { n, within, level, kind }                              sites that are shown on the map
 //   law       { id }                                                  a deed of the place's own law. It has no words here: the option's hint says it
 //   unknown   { id }                                                  an effect this function does not know. There must be none: run.test.js checks
 // With veil (what is behind a closed door) the kinds and the sizes are told and the names are not: a card keeps its rarity (tier) and loses its id,
@@ -192,9 +195,9 @@ function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id 
       switch (k) {
         case 'coin': if (a) l.push(a > 0 ? it(k, `You gain ${a} coin.`, { n: a }) : it(k, `You pay ${-a} coin.`, { n: a, bad: true })); break;
         case 'body': case 'heal': if (a) l.push(a > 0 ? it('body', `You heal ${a} Health.`, { n: a }) : it('body', `You lose ${-a} Health.`, { n: a, bad: true })); break;
-        case 'max': if (a) l.push(a > 0 ? it(k, `Your greatest Health rises by ${a}, and you heal ${a} Health.`, { n: a }) : it(k, `Your greatest Health falls by ${-a}.`, { n: a, bad: true })); break;
+        case 'max': if (a) l.push(a > 0 ? it(k, `Your maximum Health rises by ${a}, and you heal ${a} Health.`, { n: a }) : it(k, `Your maximum Health falls by ${-a}.`, { n: a, bad: true })); break;
         case 'nerve': if (a) l.push(a >= 9 ? it(k, 'All your Nerve is restored.', { n: a, full: true }) : a > 0 ? it(k, `You regain ${a} Nerve.`, { n: a }) : it(k, `You lose ${-a} Nerve.`, { n: a, bad: true })); break;
-        case 'nerveMax': if (a) l.push(a > 0 ? it(k, `Your greatest Nerve rises by ${a}.`, { n: a }) : it(k, `Your greatest Nerve falls by ${-a}.`, { n: a, bad: true })); break;
+        case 'nerveMax': if (a) l.push(a > 0 ? it(k, `Your maximum Nerve rises by ${a}.`, { n: a }) : it(k, `Your maximum Nerve falls by ${-a}.`, { n: a, bad: true })); break;
         case 'attr': if (b) l.push(it(k, `Your ${ATTRS[a] || a} ${b > 0 ? 'rises' : 'falls'} by ${Math.abs(b)}.`, Object.assign({ id: a, n: b }, b < 0 ? { bad: true } : null))); break;
         case 'card': { const K = Fight.CARDS[a]; if (K) l.push(veil ? it(k, `${An(rar(K.tier))} card joins your deck.`, { tier: K.tier || 0 }) : it(k, `${K.name} joins your deck.`, { id: a, up: !!(b && b.up) })); break; }
         case 'cards': { const ids = a && a.ids ? a.ids.filter(id => Fight.CARDS[id]) : null, n = ids ? ids.length : (a && a.n) || 3, type = a && a.type ? a.type + ' ' : ''; if (!n) break;
@@ -220,14 +223,16 @@ function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id 
         case 'untrait': l.push(it(k, `You lose the trait ${(D.traits[a] || { name: a }).name}.`, { id: a })); break;
         case 'school': l.push(it('schools', 'Choose 1 of 3 schools. From now on its cards are among the cards you are offered.')); break;
         case 'open': l.push(veil ? it('school', 'A new school opens to you. From now on its cards are among the cards you are offered.') : it('school', `The school ${(D.schools[a] || { name: a }).name} opens to you. From now on its cards are among the cards you are offered.`, { id: a })); break;
-        case 'fight': { const L = law(S), o2 = b || {}, lvl = o2.lvl || 0; let foe = a === 'local' ? null : a; if (L.foe && S.place) foe = L.foe(S, { type: 'fight' }, foe); if (foe && !Fight.FOES[foe]) foe = null;
+        case 'fight': { const L = law(S), o2 = b || {}, lvl = o2.lvl || 0; let foe = a === 'local' ? null : a; if (L.foe && (S.place || S.map)) foe = L.foe(S, { type: 'fight' }, foe); if (foe && !Fight.FOES[foe]) foe = null;
           const up = lvl > 0 ? ` The enemy is ${plural(lvl, 'level')} stronger than the others here.` : '', rules = Object.keys(o2.terms || {}).map(t => TERM_WORDS[t] && o2.terms[t] != null && o2.terms[t] !== false ? TERM_WORDS[t](o2.terms[t]) : null).filter(Boolean);
-          if (!foe && L.empty && S.place) l.push(it(k, 'Nobody is left here to fight.', { foe: null, none: true, lvl: 0, rules: [], win: [] }));
-          else l.push(it(k, (veil || !foe ? 'A fight against an enemy of this place.' : `A fight against ${Fight.FOES[foe].name}.`) + up, { foe: veil ? null : foe, lvl, rules: veil ? [] : rules, win: read(o2.win) })); break; }
+          if (!foe && L.empty && (S.place || S.map)) l.push(it(k, 'Nobody is left here to fight.', { foe: null, none: true, lvl: 0, rules: [], win: [] }));
+          else l.push(it(k, (veil || !foe ? `A fight against an enemy of this ${S.map ? 'land' : 'place'}.` : `A fight against ${Fight.FOES[foe].name}.`) + up, { foe: veil ? null : foe, lvl, rules: veil ? [] : rules, win: read(o2.win) })); break; }
         case 'chance': { const p = Math.round(a * 100); l.push(it(k, `A chance of ${p} in 100 for the first outcome. Otherwise the second.`, { p: a, yes: read(b), no: read(c) })); break; }
         case 'test': { const have = m.attr[a] || 0, pass = have >= b; l.push(it(k, `Tests ${ATTRS[a] || a} ${b}. You have ${have}, so you ${pass ? 'pass' : 'fail'}.`, { attr: a, n: b, pass, yes: read(c), no: read(d) })); break; }
         case 'pick': l.push(it(k, 'After that you choose 1 of these.', { options: a.map(x => ({ label: x.label, hint: x.hint || null, lack: x.off || lack(S, x), items: needs(S, x).concat(read(x.fx)) })) })); break;
-        case 'carry': l.push(it(k, CARRY_WORDS[a] || 'Something changes at the next place.', Object.assign({ id: a }, a === 'noHeal' ? { bad: true } : null))); break;
+        case 'carry': l.push(it(k, carryWords(S, a) || 'Something changes later in the run.', Object.assign({ id: a }, a === 'noHeal' ? { bad: true } : null))); break;
+        case 'reveal': { const n = (a && a.n) || 1, far = (a && a.within) || 4, w = a && a.kind ? SITE_WORDS[a.kind] : null, some = n === 1 ? '1 unknown site' : `${n} unknown sites`, reach = `within ${plural(far, 'move')} of you`;
+          l.push(it(k, a && a.level >= 3 ? `What ${some} ${reach} ${n === 1 ? 'holds' : 'hold'} is shown on the map.` : w ? `The nearest ${n === 1 ? w[0] : n + ' ' + w[1]} ${reach} ${n === 1 ? 'is' : 'are'} shown on the map.` : `The kind of ${some} ${reach} is shown on the map.`, { n, within: far, level: (a && a.level) || 2, kind: (a && a.kind) || null })); break; }
         case 'law': l.push(it(k, '', { id: a })); break;
         case 'say': case 'var': break;
         default: l.push(it('unknown', '', { id: k }));
@@ -235,6 +240,10 @@ function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id 
     return l; }
   return needs(S, o).concat(read(o.fx), o.gives || []); }
 
+// ======== THE OLD FLOW: three roads, and the steps inside a place. TO BE REMOVED once nothing plays it. ========
+// A run is on this flow when no world was handed in. sim.js and data/check-events.js still play whole runs through dealRoads, takeRoad, makePlace,
+// enter, door, and buyOff, so it is kept working as it was. With it go: S.phase 'roads' and 'place', S.place, S.roads, S.depth, S.been, nodeAt,
+// drawEvents, nodeDoors, the place half of advance(), the gate pay in stakes(), CARRY_WORDS, and LAWS (the laws as a place had them).
 // ---- roads ----
 function dealRoads(S) { const b = band(S), order = ['early', 'mid', 'late'], kinds = Object.keys(D.places).filter(id => !D.places[id].closed);
   const w = id => { const P = D.places[id], i = order.indexOf(P.depth), j = order.indexOf(b); return (S.been.slice(-2).includes(id) ? .15 : 1) * (P.depth === 'any' ? 2 : i === j ? 3 : i < j ? 1 : i === j + 1 && S.depth >= 2 ? .6 : 0); };
@@ -274,14 +283,16 @@ function enter(S, i) { const pl = S.place; if (S.phase !== 'place' || S.modal ||
   return true; }
 // Opening a door does the one thing behind it at once, and the result is shown. A door whose price you cannot pay stays shut.
 // If every door is shut to you, any choice (or none: j null) walks on past them.
-function door(S, j) { const X = S.modal; if (!X || X.kind !== 'doors') return false; const ds = doorsOf(S); if (!ds.some(d => !doorLack(S, d))) { S.last = { sheet: 'door', id: null, option: null, door: null, label: null }; advance(S); return true; }
-  if (j == null && X.leave) { S.last = { sheet: 'door', id: null, option: null, door: null, label: null }; advance(S); return true; }
+function door(S, j) { const X = S.modal; if (!X || X.kind !== 'doors') return false; const ds = doorsOf(S); if (!ds.some(d => !doorLack(S, d))) { S.last = { sheet: 'door', id: null, option: null, door: null, label: null }; walkOn(S, X); advance(S); return true; }
+  if (j == null && X.leave) { S.last = { sheet: 'door', id: null, option: null, door: null, label: null }; walkOn(S, X); advance(S); return true; }
   const d = j == null ? null : ds[j], o = d && doorOption(S, d); if (!o || lack(S, o)) return false; const e = o.event, out = apply(S, o.fx, []); if (S.over) return true;
   S.last = { sheet: 'door', id: d.id, option: d.opt, door: j, label: o.label || null };
   S.modal = { kind: 'result', title: e.name, text: o.text || '', who: e.who || null, from: X.title, did: o.label || null, door: true, out }; return true; }
 function choose(S, j) { const X = S.modal; if (!X || X.kind !== 'event') return false; const o = X.options[j]; if (!o || o.off || lack(S, o)) return false; const out = apply(S, o.fx, []); S.last = { sheet: 'event', id: X.id || null, title: X.title, option: j, label: o.label || null }; if (S.over) return true;
   if (o.text || out.length) S.modal = { kind: 'result', title: X.title, text: o.text || '', who: X.who || null, from: X.from || null, did: o.label || null, out }; else advance(S); return true; }
-function next(S) { const X = S.modal; if (!X || (X.kind !== 'result' && X.kind !== 'shop')) return false; if (X.kind === 'shop') S.last = { sheet: 'service', service: X.service || null, left: true, offers: X.offers || null }; advance(S); return true; }
+function next(S) { const X = S.modal; if (!X || (X.kind !== 'result' && X.kind !== 'shop' && X.kind !== 'town')) return false;
+  if (X.kind === 'shop') { S.last = { sheet: 'service', service: X.service || null, left: true, offers: X.offers || null }; if (S.map && X.key) S.map.shops[X.key] = X.offers; if (X.town) S.queue.unshift(X.town); }   // on the map the site keeps its offers, and a service of a town leads back to the town
+  if (X.kind === 'town') S.last = { sheet: 'town', site: X.site, left: true }; advance(S); return true; }
 
 // a shop stays open while you buy. What a purchase sets off is shown first, and the shop comes back after it.
 // The offers of the service that is open are kept by the sheet itself (a service opened by name) or by the step of the place it belongs to.
@@ -298,7 +309,7 @@ function idle(S, fx) { const any = X => S.me.deck.some(c => fits(S, c, X)); for 
     if (e[0] === 'hold' && !any({ why: 'hold' })) return 'No card of yours can be Held.'; if (e[0] === 'mend' && !burdens(S, a).length) return a === 'any' ? 'You have no Burden in your deck.' : `You have no ${Fight.CARDS[a] ? Fight.CARDS[a].name : a} in your deck.`; } return null; }
 function buy(S, j) { const X = S.modal, o = offersOf(S)[j]; if (!o || o.off) return false; const n = shopOf(S, X), raw = n.offers[j], L = law(S), out = [];
   const fx = o.ware === 'card' ? [['card', o.id]] : o.ware === 'gear' ? [['gear', o.id]] : o.fx || [];
-  if (L.fare) { S.modal = { kind: 'deck', why: 'fare', n: 1, tier: L.fare(S, o.price).tier, title: 'The fare', then: fx.concat(X.at ? [['law', 'paid', X.at, j]] : []), must: false }; S.queue.unshift(X); return true; }
+  if (L.fare) { S.modal = { kind: 'deck', why: 'fare', n: 1, tier: L.fare(S, o.price).tier, title: 'The fare', then: fx.concat(X.at || S.map ? [['law', 'paid', X.at || null, j]] : []), must: false }; S.queue.unshift(X); return true; }
   S.me.coin -= o.price; if (o.once || o.ware) raw.used = true; else { if (o.perVisit) raw.taken = true; raw.fx = settle(S, raw.fx, false, true); }   // what can be bought again is dealt afresh
   n.bought = (n.bought || 0) + 1; apply(S, fx, out); S.note = out; S.last = { sheet: 'service', service: X.service || null, offer: j, label: o.label || null, ware: o.ware || null, id: o.id || null, price: o.price }; if (S.over) return true;
   if (S.queue.length) { S.queue.push(X); S.modal = S.queue.shift(); } return true; }
@@ -320,29 +331,32 @@ function takeGear(S, j) { const X = S.modal; if (!X || X.kind !== 'gear') return
 
 // ---- fights ----
 function termsFor(S, n, extra) { const T = n.term ? D.terms.find(t => t.id === n.term) : null, t = Object.assign({}, T && T.terms, extra), L = law(S); if (n.type === 'boss') t.noYield = true;
-  if (n.type === 'gate' && S.carry.gateIdle) { t.idle = Math.max(t.idle || 0, 1); delete S.carry.gateIdle; } if (L.terms) L.terms(S, n, t); return t; }
-function openFight(S, n) { const L = law(S), pl = S.place; let foe = n.foe === 'local' ? (pl ? pick(S, place(S).foes) : null) : n.foe; if (L.foe) foe = L.foe(S, n, foe);
+  if ((n.type === 'gate' || S.map) && S.carry.gateIdle) { t.idle = Math.max(t.idle || 0, 1); delete S.carry.gateIdle; } if (L.terms) L.terms(S, n, t); return t; }
+function openFight(S, n) { const L = law(S), pl = S.place; let foe = n.foe === 'local' ? (pl ? pick(S, place(S).foes) : S.map ? localFoe(S) : null) : n.foe; if (L.foe) foe = L.foe(S, n, foe);
   if (n.type === 'gate' && S.carry.noGate) { delete S.carry.noGate; foe = null; }
   if (!foe || !Fight.FOES[foe]) { push(S, { kind: 'result', title: n.type === 'gate' ? 'The gate' : 'Nobody bars the way', text: (L.empty && L.empty(S, n)) || 'Nobody bars the way. There is no fight here.', out: [] }); return true; }
-  const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { node: true }; push(S, ask); return true; }
-  S.ctx = { kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }; Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms)); return true; }
+  const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = S.map ? { node: true, n } : { node: true }; push(S, ask); return true; }
+  S.ctx = Object.assign({ kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }, n.site != null ? { site: n.site, role: n.role || null, pays: n.pays || null } : null);   // on the map: the site, and what land.js says the fight pays
+  Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms)); return true; }
 // What the fight under way pays, by how it ends: coin for a win, the ransom a broken enemy adds, and whether a trophy can be taken from it slain.
-function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : boss ? 22 + 4 * f.lvl : c.kind === 'gate' ? 8 + 2 * f.lvl : 11 + 2 * f.lvl;
+function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : c.kind === 'gate' ? 8 + 2 * f.lvl : 11 + 2 * f.lvl;
   const T = K.trophy && Fight.CARDS[K.trophy]; return { breaksAt: Fight.breaksAt(f), coin, ransom: K.ransom || Math.ceil(coin / 2), yields: !!K.yields, trophy: !!(T && !S.me.deck.some(x => x.id === K.trophy) && !(T.tier === 4 && (S.trophies || {})[K.trophy])) }; }
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], pl = S.place, L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
-  S.stats.fights++; if (how === 'dead') { die(S, `Killed by ${f.name}${pl ? ' at ' + pl.name : ''}.`); return true; }
-  if (c.kind === 'gate') delete S.carry.noHeal; let title = f.name, text = '';
-  if (how === 'yield') { const n = Math.ceil(m.coin / 2); m.coin -= n; text = K.yields || 'You yield.'; out.push({ say: 'You yielded. The enemy takes half your coin.' }, { k: 'coin', n: -n }); }
+  S.stats.fights++; if (how === 'dead') { die(S, `Killed by ${f.name}${pl ? ' at ' + pl.name : S.map && landAt(S) ? ' in ' + landAt(S).name : ''}.`); return true; }
+  if (S.map ? won(how) : c.kind === 'gate') delete S.carry.noHeal; let title = f.name, text = '';
+  if (how === 'yield') { const n = Math.ceil(m.coin / 2); m.coin -= n; text = K.yields || 'You yield.'; out.push({ say: 'You yielded. The enemy takes half your coin.' }, { k: 'coin', n: -n });
+    if (S.map && c.site != null && S.map.busy) { S.map.busy.back = true; out.push({ say: 'You go back to the site you came from. The enemy stays at this site.' }); } }
   else if (how === 'left') text = `${f.name} ${K.plural ? 'withdraw' : 'withdraws'}. Nobody has won this fight, and it pays nothing.`;
   else { how === 'slain' ? S.stats.slain++ : S.stats.broke++; text = (K.end && K.end[how]) || (how === 'slain' ? `${f.name} is dead.` : `${f.name} breaks and runs.`);
     // Slain or broken: a broken enemy buys its way out (the ransom), and only a slain one leaves its trophy.
     const boss = c.kind === 'boss', st = stakes(S, F, c), ransom = how === 'broke' ? st.ransom : 0, pay = st.coin ? st.coin + Math.floor(rand(S) * 5) + ransom : ransom;
     if (how === 'broke') out.push({ say: `The enemy broke and was not slain.${ransom ? ` The enemy pays a ransom of ${ransom} coin.` : ''}${K.trophy ? ' A broken enemy leaves no trophy.' : ''}` });
     if (pay) apply(S, [['coin', pay + (f.took || 0)]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
-    if (L.pays !== false || boss) { const cards = drawCards(S, boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && f.showed.includes(K.signature) && (boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
+    if (L.pays !== false || boss) { const P = c.pays || null, cards = drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && f.showed.includes(K.signature) && (P ? P.trophy >= 1 || rand(S) < P.trophy : boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
       if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run
-      if (cards.length + tr.length) push(S, { kind: 'cards', title: boss ? 'What the way out pays' : 'Spoils', cards: cards.concat(tr) }); }
-    if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${f.name}`, ids: drawGear(S, { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0)) apply(S, [['school']], out); } }
+      if (cards.length + tr.length) push(S, { kind: 'cards', title: boss ? (S.map ? 'What the lord leaves' : 'What the way out pays') : 'Spoils', cards: cards.concat(tr) }); }
+    if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${f.name}`, ids: drawGear(S, c.pays && c.pays.gear ? c.pays.gear : { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0)) apply(S, [['school']], out); if (S.map) lordFalls(S); }
+    else if (c.pays && c.pays.gear) push(S, { kind: 'gear', title: `Taken from ${f.name}`, ids: drawGear(S, c.pays.gear) }); }
   if (L.after) L.after(S, F, how, c, out); if (S.over) return true;
   const first = { kind: 'result', title, text, how, who: K.fig || null, out }; if (S.modal) { S.queue.unshift(S.modal); S.modal = first; } else S.modal = first; return true; }
 
@@ -372,8 +386,9 @@ function fight(S, foe, o) { o = o || {}; if (!S || S.over || S.fight || !Fight.F
 // ---- moving on ----
 function advance(S) { for (let guard = 0; guard < 40; guard++) { if (S.over) return;
     S.modal = S.queue.shift() || null; if (S.modal) { if ((S.modal.kind === 'gear' && !S.modal.ids.length) || (S.modal.kind === 'deck' && !S.me.deck.some(c => eligible(S, c)))) continue; return; }
-    const pl = S.place;
-    if (!pl) { const p = S.pending; if (!p) return; S.pending = null; if (p.node) continue;   // sheets laid by name, with no place under them: the fight an option set off is fought, and nothing more is owed
+    const pl = S.place;   // no place: sheets laid by name, and the run on the map. With a place: the old flow
+    if (!pl) { const p = S.pending; if (!p) { if (S.map && S.map.busy) { siteStep(S); if (S.fight || S.modal) return; if (S.pending || S.map.busy) continue; } return; }   // on the map: the site you stand on goes on to its next step
+      S.pending = null; if (p.node) { if (p.n) { openFight(S, p.n); if (S.fight || S.modal) return; } continue; }   // sheets laid by name, with no place under them: the fight an option set off is fought, and nothing more is owed
       openFight(S, { type: (p.o && p.o.kind) || 'fight', foe: p.foe, lvl: levelNow(S), up: p.o.lvl || 0, terms: p.o.terms, win: p.o.win, deep: p.o.deep || 0, asked: true }); if (S.fight || S.modal) return; continue; }
     if (S.pending) { const p = S.pending, n = nodeAt(S); S.pending = null; if (p.node) { openFight(S, n); } else { openFight(S, { type: 'fight', foe: p.foe, lvl: pl.lvl, up: p.o.lvl || 0, terms: p.o.terms, win: p.o.win, deep: p.o.deep || 0, asked: true }); } if (S.fight || S.modal) return; continue; }
     if (pl.busy) { const n = nodeAt(S), L = law(S); pl.busy = false; n.done = true; if (n.type === 'go' && L.went && !n.went) { n.went = true; L.went(S, n); if (S.modal) { pl.busy = true; return; } } }
@@ -383,7 +398,7 @@ function advance(S) { for (let guard = 0; guard < 40; guard++) { if (S.over) ret
     if (law(S).leave) law(S).leave(S); if (S.carry.noDread === 1) delete S.carry.noDread; else if (S.carry.noDread) S.carry.noDread = 1;   // no Dread: it holds through the next place, then ends
     S.stats.places++; S.been.push(pl.kind); S.depth++; dealRoads(S); return; } }
 
-// ---- the laws of the places: what each one changes ----
+// ---- OLD FLOW (to be removed): the laws of the places, as the steps of a place had them. The laws of the lands on the map are LAND, below. ----
 const opt = (label, hint, fx, text, more) => Object.assign({ label, hint, fx, text }, more);
 const LAWS = {
   'market-town': { init(S, pl) { pl.vars.bought = 0; }, buyOff: S => S.place.vars.bought ? null : [30, 40, 60][['early', 'mid', 'late'].indexOf(band(S))],
@@ -394,7 +409,7 @@ const LAWS = {
   'pilgrim-road': { init(S, pl) { Object.assign(pl.vars, { coin: 0, blood: 0, cards: 0, stations: 0, left: 0 }); },
     went(S, n) { S.place.vars.stations++; push(S, { kind: 'event', title: 'The station', text: 'You pass a station of the road. What you leave here is answered at the shrine, if you win the fight at the way out. If you leave something at every station, the enemy at the way out plays no card in round 1.', options: [
       opt('Leave coin', 'At the shrine, 1 Wound is removed from your deck for every 8 coin left.', [['coin', -8], ['var', 'coin', 1], ['var', 'left', 1]], 'The coin drops a long way before it lands.', { need: { coin: 8 } }),
-      opt('Leave blood', 'At the shrine, your greatest Health rises by 1 for every 4 Health given.', [['body', -4], ['var', 'blood', 1], ['var', 'left', 1]], 'The stone is dark where others have done the same.'),
+      opt('Leave blood', 'At the shrine, your maximum Health rises by 1 for every 4 Health given.', [['body', -4], ['var', 'blood', 1], ['var', 'left', 1]], 'The stone is dark where others have done the same.'),
       opt('Lay down a card', 'At the shrine, you are offered 3 better cards for each card laid down, and may take 1 of them.', [['remove', { n: 1 }], ['var', 'cards', 1], ['var', 'left', 1]], 'You leave it face down in the niche.', { need: { card: {} } }),
       opt('Leave nothing', 'The enemy at the way out has 6 more Health for each station where you leave nothing.', [], 'The saint is used to it.')] }); },
     terms(S, n, t) { const v = S.place.vars; if (n.type === 'boss') { t.extraBody = 6 * (v.stations - v.left); if (v.stations && v.left >= v.stations) t.idle = 1; } },
@@ -464,7 +479,254 @@ const LAWS = {
       opt('The hooded one', null, [['cards', { n: 2, tier: [2, 2], type: 'curse', school: 'any', title: 'What the hooded one gives' }]], 'She does not say what she wants it for.'), opt('Keep it', null, [['max', 3]], 'All three will remember.')] }; } },
 };
 
+// ======== the run on the map ========
+// One continent, roamed site by site (MAP.md). A run is on the map when a world was handed in: Run.use({ world, land }). `world` is the run's
+// world W, or a function that deals it from the run's seed (seed => World.deal(G, seed)); `land` is land.js. The world is not in the saved
+// game: S.map keeps the run's seed, and the world is dealt from it again. A run on the map is save version 2 (S.v).
+//   S.map = { run, at, from, day, moves, seen: { [site]: 0..4 }, done: { [site]: true }, lands: { [land]: { vars, entered, lordDown } },
+//             shops: { [site:service]: offers }, told: { [site]: true }, busy, dealt, lords, camps }
+//   busy is the site being resolved, { site, ... }, and null while the player is free to travel, to make camp, or to enter a town again.
+// The calls: ways(S) · travel(S, site) · camp(S) · visit(S) · shop(S, i) in a town · know(S, site) · sight(S, site) · days(S) · world(S) · standing(S)
+const DECLINE = 12;                               // every 12 days every enemy grows 1 level stronger
+const CAMP = { days: 2, part: 4, nerve: 1 };      // a camp takes 2 days and heals a quarter of your maximum Health and 1 Nerve
+const BUY_OFF = { first: 20, more: 10 };          // the peace of the market: the price to skip a fight, and how much it rises each time
+const FIGHTS = ['fight', 'elite', 'lord'];
+// What the player knows of a site: 0 unseen, 1 a site is there, 2 its kind is known, 3 what it holds is known, 4 dealt with. It never goes down.
+// Every rule that raises it is in this table, with its numbers and with the sentence the page shows for it.
+const KNOW = {
+  levels: ['You have not seen this site.', 'A site is here. You do not know what kind.', 'You know what kind of site this is.', 'You know what this site holds.', 'You have dealt with this site.'],
+  near:     { level: 1, text: 'You see that a site lies at the end of each way that leads from where you stand.' },
+  landmark: { within: 3, level: 2, kinds: ['town', 'crossing', 'lord'], text: 'Towns, crossings, and the seats of lords are seen from afar. You know the kind of each one that lies within 3 moves of you.' },
+  arrive:   { level: 3, text: 'When you arrive at a site, you see what it holds. A door stays shut until you open it.' },
+  village:  { n: 2, within: 4, level: 2, holds: 0, text: 'The first time you enter a village, it tells you the kind of 2 unknown sites within 4 moves of it.' },
+  town:     { n: 4, within: 4, level: 2, holds: 0, text: 'The first time you enter a town, it tells you the kind of 4 unknown sites within 4 moves of it.' },
+  city:     { n: 6, within: 4, level: 2, holds: 1, text: 'The first time you enter a city, it tells you the kind of 6 unknown sites within 4 moves of it, and what 1 of them holds.' },
+  wits:     { per: 2, level: 2, first: FIGHTS, text: 'For every 2 points of Wits, you learn the kind of 1 unknown neighbouring site each time you arrive at a site. Fights are told first.' },
+  heath:    { land: 'heath', within: 2, level: 2, text: 'In open ground nothing hides. You know the kind of every site of a heath that lies within 2 moves of you.' },
+  carried:  [{ gear: 'outriders-boots', within: 2, level: 2, text: 'With Outrider’s Boots you know the kind of every site within 2 moves of you.' }] };
+const SITE_WORDS = { fight: ['enemy', 'enemies'], fights: ['enemy', 'enemies'], elite: ['stronger enemy', 'stronger enemies'], lord: ['seat of a lord', 'seats of lords'], event: ['event', 'events'], service: ['service', 'services'], town: ['town', 'towns'], cache: ['cache', 'caches'], crossing: ['crossing', 'crossings'],
+  healer: ['healer', 'healers'], rest: ['place to rest', 'places to rest'], smith: ['smith', 'smiths'], trader: ['trader', 'traders'], trainer: ['trainer', 'trainers'], shrine: ['shrine', 'shrines'] };
+const MAP_CARRY = { noGate: 'The next enemy that bars your way lets you pass.', gateIdle: 'The enemy in your next fight plays no card in round 1.', noHeal: 'You cannot be healed until you have won your next fight.', noDread: 'No Dread is added to your deck until you have left the next land you enter.' };
+const carryWords = (S, id) => (S.map && MAP_CARRY[id]) || CARRY_WORDS[id];
+
+// ---- the world of the run ----
+const WORLDS = new Map(); let LANDDATA = null;
+function worldOf(S) { const M = S && S.map, w = D.world; if (!M || !w) return null; if (typeof w !== 'function') return w; let W = WORLDS.get(M.run); if (!W) { W = w(M.run); WORLDS.clear(); WORLDS.set(M.run, W); } return W; }
+const landData = () => LANDDATA || (LANDDATA = D.data || { places: D.places, foes: Fight.FOES, cards: Fight.CARDS, events: D.events, terms: D.terms, gear: D.gear, services: D.services, followers: D.followers, traits: D.traits, schools: D.schools, heroes: D.heroes });
+const landOf = (W, id) => { const L = W.lands || [], l = L[id]; return l && l.id === id ? l : L.find(x => x && x.id === id) || null; };
+const siteAt = S => worldOf(S).sites[S.map.at];
+const landAt = S => { const W = worldOf(S); return W ? landOf(W, W.sites[S.map.at].land) : null; };
+const landLaw = S => { const l = landAt(S); return (l && LAND[l.kind]) || {}; };
+const landVars = S => { const l = landAt(S), v = l && S.map.lands[l.id]; return v ? v.vars : {}; };
+const lawWords = kind => { const P = D.places[kind]; return P ? { kind, name: P.lawName || '', text: P.law || '', short: P.lawShort || P.law || '' } : null; };
+const near = (W, id) => (W.sites[id].edges || []).map(k => { const e = W.edges[k]; return { site: e.a === id ? e.b : e.a, edge: k }; });
+// every site within so many moves, with its distance, nearest first
+function within(W, id, steps) { const d = new Map([[id, 0]]), q = [id]; for (let i = 0; i < q.length; i++) { const n = d.get(q[i]); if (n >= steps) continue; for (const nb of near(W, q[i])) if (!d.has(nb.site)) { d.set(nb.site, n + 1); q.push(nb.site); } } return d; }
+const decline = S => S.map ? Math.floor(S.map.day / DECLINE) : 0;                 // how many levels every enemy has grown
+const siteLevel = S => (siteAt(S).level || 0) + decline(S);                        // the level of where you stand: a fight an event sets off, the cards on offer, the pay
+const dealt = (S, site) => D.land.deal(worldOf(S), site, landData());              // what a site holds (land.js)
+const localFoe = S => { const l = landAt(S), P = l && D.places[l.kind]; return P && P.foes.length ? pick(S, P.foes) : null; };
+const idleNow = S => !!S && !S.over && !S.modal && !S.fight && !S.pending && !(S.map && S.map.busy);
+
+// ---- knowledge ----
+const know = (S, id) => S.map.done[id] ? 4 : S.map.seen[id] || 0;
+function learn(S, id, lvl) { const M = S.map; if ((M.seen[id] || 0) >= lvl) return false; M.seen[id] = lvl; return true; }
+// what you see from where you stand: the rules `near`, `landmark`, `heath`, `carried`, and `wits`
+function look(S) { const W = worldOf(S), M = S.map, K = KNOW, worn = Object.values(S.me.gear), far = Math.max(1, K.landmark.within, K.heath.within, ...K.carried.map(c => c.within));
+  for (const [id, d] of within(W, M.at, far)) { const s = W.sites[id], land = landOf(W, s.land);
+    if (d <= 1) learn(S, id, K.near.level);
+    if (d <= K.landmark.within && (s.landmark || K.landmark.kinds.includes(s.kind))) learn(S, id, K.landmark.level);
+    if (d <= K.heath.within && land && land.kind === K.heath.land) learn(S, id, K.heath.level);
+    for (const c of K.carried) if (d <= c.within && ((c.gear && worn.includes(c.gear)) || (c.follower && S.me.followers.includes(c.follower)))) learn(S, id, c.level); }
+  const n = Math.floor((S.me.attr.wits || 0) / K.wits.per); if (n <= 0) return;
+  const dark = shuffle(S, near(W, M.at).map(x => x.site).filter(id => know(S, id) < K.wits.level)); dark.sort((a, b) => K.wits.first.includes(W.sites[b].kind) - K.wits.first.includes(W.sites[a].kind));
+  for (const id of dark.slice(0, n)) learn(S, id, K.wits.level); }
+// The effect ['reveal', { n, within, level, kind }]: n sites within so many moves of you that you know less of are raised to `level` (2 their kind, 3 what they hold).
+// With `kind` (a kind of site, a sort of service, or 'fights') the nearest of that kind are shown. Without it, any of them. Returns the sites, or null where there is no map.
+function reveal(S, o) { o = o || {}; const M = S.map, W = worldOf(S); if (!M || !W) return null; const lvl = o.level || 2, k = o.kind || null, fit = s => !k || s.kind === k || s.sub === k || (k === 'fights' && FIGHTS.includes(s.kind));
+  let ids = [...within(W, o.from != null ? o.from : M.at, o.within || 4).keys()].filter(id => know(S, id) < lvl && fit(W.sites[id])); if (!k) ids = shuffle(S, ids);
+  ids = ids.slice(0, o.n || 1); for (const id of ids) learn(S, id, lvl); return ids; }
+// What the player knows of a site, for the map's panel. `holds` is what land.js deals there, once it is known.
+function sight(S, id) { const W = worldOf(S), M = S && S.map, s = W && W.sites[id]; if (!s) return null; const lvl = know(S, id), land = landOf(W, s.land), l = land && M.lands[land.id];
+  const o = { site: id, level: lvl, here: id === M.at, done: !!M.done[id], way: ways(S).find(x => x.site === id) || null, kind: null, sub: null, name: null, holds: null, foeLevel: null,
+    land: land ? { id: land.id, name: land.name, kind: land.kind, law: lawWords(land.kind), entered: l ? l.entered : 0, lordDown: !!(l && l.lordDown) } : null };
+  if (lvl >= 2) { o.kind = s.kind; o.sub = s.sub || null; o.name = s.name || null; }
+  if (lvl >= 3 && D.land) { o.holds = dealt(S, s); if (o.holds.foe) o.foeLevel = (o.holds.level || 0) + decline(S); }
+  return o; }
+
+// ---- days ----
+function pass(S, n, out) { const M = S.map, was = decline(S); M.day += n; const up = decline(S) - was; if (up > 0) out.push({ say: `Day ${M.day}. All enemies have grown ${plural(up, 'level')} stronger.` }); }
+function days(S) { const M = S && S.map; if (!M) return null; const next = DECLINE - M.day % DECLINE; return { day: M.day, every: DECLINE, grown: decline(S), next, text: `Day ${M.day}. Every ${DECLINE} days all enemies grow 1 level stronger. Next: in ${plural(next, 'day')}.` }; }
+const tally = S => { const M = S.map, l = landAt(S); return { days: M.day, sites: M.dealt, lords: M.lords, moves: M.moves, camps: M.camps, land: l ? l.name : null, score: M.dealt * 3 + M.lords * 25 + Math.floor(S.stats.coin / 10) }; };
+
+// ---- setting out, moving, making camp ----
+function setOut(S) { S.v = 2; S.phase = 'map'; S.roads = []; const M = S.map = { run: S.seed, at: null, from: null, day: 0, moves: 0, seen: {}, done: {}, lands: {}, shops: {}, told: {}, busy: null, dealt: 0, lords: 0, camps: 0 }, W = worldOf(S);
+  if (!W || !W.sites || !D.land) throw new Error('A run on the map needs a world and land.js: Run.use({ world, land }).');
+  M.at = W.start != null && typeof W.start === 'object' ? W.start.id : W.start; M.done[M.at] = true; M.seen[M.at] = 4; enterLand(S, W.sites[M.at].land); look(S); return S; }
+function enterLand(S, id) { const M = S.map, land = landOf(worldOf(S), id); if (!land) return; const L = LAND[land.kind] || {}; let l = M.lands[id]; if (!l) { l = M.lands[id] = { vars: {}, entered: 0, lordDown: false }; if (L.init) L.init(S, l.vars, land); } l.entered++; if (L.enter) L.enter(S, l.vars, land); }
+function leaveLand(S, id) { const M = S.map, land = landOf(worldOf(S), id), l = M.lands[id]; if (!land || !l) return; const L = LAND[land.kind] || {}; if (L.leave) L.leave(S, l.vars, land);
+  if (S.carry.noDread === 1) delete S.carry.noDread; else if (S.carry.noDread) S.carry.noDread = 1; }   // no Dread: it holds through the next land you enter, then ends
+function move(S, to) { const M = S.map, W = worldOf(S), a = W.sites[M.at].land, b = W.sites[to].land; if (a !== b) leaveLand(S, a); M.at = to; if (a !== b) enterLand(S, b); }
+// The ways that lead from where you stand: the neighbouring site, the way and its days, and what you know of the site.
+function ways(S) { const W = worldOf(S), M = S && S.map; if (!W || !M) return []; return near(W, M.at).map(({ site, edge }) => { const e = W.edges[edge], s = W.sites[site], k = know(S, site);
+    return { site, edge, way: e.kind || 'road', days: e.days || 1, known: k, kind: k >= 2 ? s.kind : null, sub: k >= 2 ? s.sub || null : null, name: k >= 2 ? s.name || null : null, done: !!M.done[site], land: s.land }; }); }
+// You go to a neighbouring site. The days of the way pass, you see what can be seen from there, and what the site holds is laid before you.
+function travel(S, id) { const M = S && S.map; if (!M || !idleNow(S)) return false; const w = ways(S).find(x => x.site === id); if (!w) return false; const out = [], knew = know(S, id) >= 3;
+  pass(S, w.days, out); M.from = M.at; M.moves++; S.note = out; move(S, id); learn(S, id, 2); look(S);
+  for (const key in M.shops) if (key.split(':')[0] === String(id)) newVisit(M.shops[key]);            // a new visit: what is sold once per visit can be had again
+  if (M.done[id]) return true;                                                                         // dealt with: you pass freely. A town or a service is entered again with visit()
+  M.busy = { site: id, knew }; if (!S.modal) siteStep(S); return true; }
+// On a site you have dealt with you may make camp, as often as you like: the days pass, and you heal.
+const campOff = S => !S || !S.map ? 'There is no map.' : !idleNow(S) ? 'You cannot make camp now.' : !S.map.done[S.map.at] ? 'You can make camp only on a site you have dealt with.' : null;
+function camp(S) { if (campOff(S)) return false; const M = S.map, m = S.me, out = [], was = m.nerve; pass(S, CAMP.days, out); heal(S, Math.ceil(m.max / CAMP.part), out); m.nerve = Math.min(m.nerveMax, m.nerve + CAMP.nerve); if (m.nerve > was) out.push({ k: 'nerve', n: m.nerve - was }); M.camps++; S.note = out; return true; }
+// A town or a service you have dealt with can be entered again while you stand on it, and so can a door you left shut. What is sold once per visit comes back only when you arrive anew.
+// A site you stand on that is not dealt with holds a door you left shut: you may go to the door again.
+const visitOff = S => { if (!S || !S.map || !idleNow(S)) return 'You cannot enter now.'; const s = siteAt(S); return S.map.done[s.id] && s.kind !== 'town' && s.kind !== 'service' ? 'There is nothing to enter here.' : null; };
+function visit(S) { if (visitOff(S)) return false; S.map.busy = { site: S.map.at, again: true }; siteStep(S); return true; }
+// In a town: open one of its services. Leaving the service leads back to the town.
+function shop(S, i) { const X = S.modal; if (!S.map || !X || X.kind !== 'town') return false; const s = X.shops[i]; if (!s || !D.services[s.id]) return false; S.modal = Object.assign(shopSheet(S, X.site, s), { town: X }); return true; }
+// For tests and the development page: you stand on a site at once, and no days pass. With `meetIt`, what the site holds is laid before you as on arrival.
+function jump(S, id, meetIt) { const M = S && S.map, W = worldOf(S); if (!M || !W || !W.sites[id] || !idleNow(S)) return false; M.from = M.at; move(S, id); learn(S, id, 2); look(S); if (meetIt && !M.done[id]) { M.busy = { site: id, knew: false }; if (!S.modal) siteStep(S); } return true; }
+// Where you stand, for the page: the site, its land and law, and what you may do there.
+function standing(S) { const M = S && S.map, W = worldOf(S); if (!M || !W) return null; const s = W.sites[M.at], land = landOf(W, s.land), l = land && M.lands[land.id];
+  return { site: s.id, kind: s.kind, sub: s.sub || null, name: s.name || null, done: !!M.done[s.id], busy: !!M.busy, land: land ? { id: land.id, name: land.name, kind: land.kind, law: lawWords(land.kind), vars: l ? l.vars : {}, entered: l ? l.entered : 0, lordDown: !!(l && l.lordDown) } : null, level: siteLevel(S), campOff: campOff(S), visitOff: visitOff(S), again: visitOff(S) ? null : !M.done[s.id] ? 'door' : s.kind }; }
+
+// ---- a site, resolved step by step. Each step may lay a sheet or begin a fight; advance() comes back here when that is over. ----
+const fightItem = (S, d) => { const E = Fight.FOES[d.foe]; return { k: 'fight', foe: d.foe, lvl: 0, rules: [], win: [], text: `A fight against ${E ? E.name : 'the enemy'}.` }; };
+function shopSheet(S, site, s) { const M = S.map, key = site + ':' + s.id; if (!M.shops[key]) M.shops[key] = serviceOffers(S, s.id); return { kind: 'shop', title: s.name || D.services[s.id].name, line: s.line || D.services[s.id].line || '', who: s.who || D.services[s.id].who || null, service: s.id, key, offers: M.shops[key] }; }
+// an event of a site or a town: a choice with all its options, or one door with its one option, to open or to leave
+function layEvent(S, d, from, site) { const e = d.event ? eventById(d.event) : null; if (!e) return false;
+  if (d.option != null && d.door) { const note = {}, door = Object.assign({}, d.door, { fx: settle(S, d.door.fx, true, false, note) }); if (note.foul) door.foul = true;
+    push(S, { kind: 'doors', title: from || e.name, ids: [door.id], doors: [door], reveal: !!(site && S.map.busy && S.map.busy.knew), leave: true, site: !!site }); }
+  else push(S, Object.assign(eventModal(e, from), { options: d.options || e.options }));
+  return true; }
+// what a town has told, in words: 'You are told the kind of 4 sites: 2 enemies, 1 cache, and 1 healer.'
+function toldWords(S, told) { if (!told.length) return 'Nobody here knows of a site that you do not know already.'; const W = worldOf(S), n = {}, key = s => s.kind === 'service' && SITE_WORDS[s.sub] ? s.sub : s.kind; for (const t of told) { const k = key(W.sites[t.site]); n[k] = (n[k] || 0) + 1; }
+  const parts = Object.keys(n).map(k => `${n[k]} ${SITE_WORDS[k] ? SITE_WORDS[k][n[k] === 1 ? 0 : 1] : n[k] === 1 ? 'site' : 'sites'}`), deep = told.filter(t => t.level >= 3).length, all = parts.length > 2 ? parts.slice(0, -1).join(', ') + ', and ' + parts[parts.length - 1] : parts.join(' and ');
+  return `You are told the kind of ${plural(told.length, 'site')}: ${all}. ${told.length === 1 ? 'It is' : 'They are'} shown on the map.${deep ? ` You are also told what ${deep} of them ${deep === 1 ? 'holds' : 'hold'}.` : ''}`; }
+const nobody = (S, title) => push(S, { kind: 'result', title: title || 'Nobody is here', text: 'Nobody is here, and nothing happens.', out: [] });
+function meet(S, site, b) { const M = S.map, id = site.id, k = site.kind, L = law(S), l = M.lands[site.land], d = dealt(S, site), land = landAt(S);
+  if (FIGHTS.includes(k)) { learn(S, id, 3); if (k === 'lord' && l && l.lordDown) return push(S, { kind: 'result', title: site.name || 'An empty seat', text: 'The lord of this land is beaten. Nobody holds this seat.', out: [] });
+    b.fight = true; const price = k === 'fight' && L.buyOff ? L.buyOff(S) : null, foe = L.foe ? L.foe(S, { type: 'fight' }, d.foe) : d.foe, E = Fight.FOES[foe];
+    if (price != null && E && S.me.coin >= price) push(S, { kind: 'event', from: land.name, title: lawWords(land.kind).name, who: E.fig || null, text: `${E.name} ${E.plural ? 'bar' : 'bars'} your way. Under the law of this land you may pay ${price} coin, and the enemy lets you pass. The price rises by ${BUY_OFF.more} coin each time you pay it in this land.`, options: [
+      opt(`Pay ${price} coin`, 'You do not fight. This site pays no coin and no cards.', [['coin', -price], ['law', 'bought']], 'The coin is counted, and you are waved through.', { need: { coin: price } }), opt('Fight', null, [], '', { gives: [fightItem(S, { foe })] })] });
+    return; }
+  if (k === 'crossing') { learn(S, id, 3); b.fight = true; const foe = L.foe ? L.foe(S, { type: 'gate' }, d.foe) : d.foe, E = Fight.FOES[foe];
+    if (d.toll && E) push(S, { kind: 'event', from: 'A crossing', title: d.title || 'A crossing', who: d.who || E.fig || null, text: `A toll of ${d.toll.coin} coin is asked here. You pay it once, and the crossing is free for the rest of the run. You may fight ${E.name} instead, or turn back.`, options: [
+      opt('Pay the toll', null, [['coin', -d.toll.coin], ['law', 'pass']], 'You pay, and you cross.', { need: { coin: d.toll.coin } }), opt(`Fight ${E.name}`, null, [], '', { gives: [fightItem(S, { foe })] }),
+      opt('Turn back', 'You go back to the site you came from. No more days pass.', [['law', 'back']], '')] });
+    return; }
+  if (k === 'event') { if (d.option == null) learn(S, id, 3); if (!layEvent(S, d, land ? land.name : null, true)) nobody(S, d.title); return; }
+  if (k === 'service') { learn(S, id, 3); const s = (d.shops || [])[0]; if (s && D.services[s.id]) push(S, shopSheet(S, id, s)); else nobody(S, d.title); return; }
+  if (k === 'town') { learn(S, id, 3); const size = KNOW[d.sub] ? d.sub : 'village', r = KNOW[size]; let told = [];
+    const first = !b.again && !M.told[id]; if (first) { M.told[id] = true; const ids = reveal(S, { n: r.n, within: r.within, level: r.level, from: id }); ids.slice(0, r.holds).forEach(x => learn(S, x, 3)); told = ids.map((x, i) => ({ site: x, level: i < r.holds ? 3 : r.level })); if (d.event) layEvent(S, d, site.name || d.title, false); }
+    push(S, { kind: 'town', title: site.name || d.title || 'A town', size, site: id, line: d.holds || '', shops: (d.shops || []).filter(s => D.services[s.id]), told, first, said: first ? toldWords(S, told) : 'This town has told you what it knows.', rule: r.text }); return; }
+  if (k === 'cache') { learn(S, id, 3); if (d.cache && d.cache.fx) open(S, { reward: d.cache.fx, title: d.title || 'A cache', text: d.holds || '' }); return; } }
+function siteFight(S, site, d) { return openFight(S, { type: d.role === 'boss' ? 'boss' : d.role === 'guard' ? 'gate' : 'fight', role: site.kind, foe: d.foe, lvl: (d.level || 0) + decline(S), term: d.term || null, pays: d.pays || null, site: site.id }); }
+function siteStep(S) { const M = S.map, b = M.busy; if (!b) return; const site = worldOf(S).sites[b.site], id = site.id, L = law(S);
+  if (b.back) { M.busy = null; if (M.from != null && M.from !== M.at) { const to = M.from; M.from = null; move(S, to); } return; }      // you yielded or turned back: you stand where you came from, and the site is as it was
+  if (!b.met) { b.met = true; meet(S, site, b); if (S.modal || S.fight || S.pending) return; }
+  if (b.fight && !b.free && !b.begun) { b.begun = true; siteFight(S, site, dealt(S, site)); if (S.modal || S.fight || S.pending) return; }
+  if (b.left) { M.busy = null; return; }                                                                                              // a door left shut: you may come back to it
+  if (!M.done[id]) { M.done[id] = true; M.seen[id] = 4; M.dealt++; if (L.went && !b.fight) { L.went(S, site); if (S.modal) return; } }
+  if (b.lord && !b.parted) { b.parted = true; const land = landAt(S), P = land && D.places[land.kind], X = L.parting ? L.parting(S) : null; if (X) { push(S, Object.assign({ kind: 'event', title: (P && P.parting && P.parting.name) || 'The lord is beaten', parting: true }, X)); return; } }
+  M.busy = null; }
+// the lord of the land you stand in is beaten: the land's parting choice is owed, and no seat of this land is held any more
+function lordFalls(S) { const M = S.map, land = landAt(S), l = land && M.lands[land.id]; if (!l || l.lordDown) return; l.lordDown = true; M.lords++; if (M.busy) M.busy.lord = true; }
+const walkOn = (S, X) => { if (S.map && S.map.busy && X.site) S.map.busy.left = true; };
+// deeds every land knows, for the effect ['law', deed]
+const DEEDS = { pass(S) { if (S.map.busy) S.map.busy.free = true; }, back(S) { if (S.map.busy) S.map.busy.back = true; } };
+
+// ---- the laws of the lands: what each of the twelve changes on the map ----
+// A land is what a place was. Its counters (vars) are kept for the whole run in S.map.lands and are not reset when you leave and come back.
+// The fight at the seat of the land's lord is n.type 'boss' (what the way out was), the guard of a crossing is 'gate', every other fight is 'fight'.
+// Hooks: init(S, v, land) once in a run · enter(S, v) and leave(S, v) each time the border is crossed · terms(S, n, t) · foe · before · after(S, F, how, c, out)
+//        went(S, site) when a site that is not a fight is dealt with · parting(S) once, when the lord is beaten · buyOff(S) · fare · pays · empty · bossUp · do { deeds }
+const won = how => how === 'slain' || how === 'broke';
+const LAND = {
+  'market-town': { init(S, v) { v.bought = 0; }, buyOff: S => BUY_OFF.first + BUY_OFF.more * (landVars(S).bought || 0),
+    terms(S, n, t) { if (n.type === 'boss') { if (landVars(S).bought) t.foeGuard = 14; else t.breakMore = 7; } },
+    parting(S) { return { text: 'The lord of the market is beaten, and the market is closing. 3 things from the stalls are offered once more, each at half its price.', options: [opt('See what is left', 'A shop opens with 3 things at half price.', [['law', 'closing']], ''), opt('Walk on', null, [], 'The shutters come down behind you.')] }; },
+    do: { bought(S) { const v = landVars(S); v.bought = (v.bought || 0) + 1; if (S.map.busy) S.map.busy.free = true; },
+      closing(S) { const g = drawGear(S, { n: 1, tier: [0, 2] })[0], c = drawCards(S, { n: 2 }), offers = c.map(x => ({ ware: 'card', id: x.id, price: Math.ceil(cardPrice(x) / 2), once: true })).concat(g ? [{ ware: 'gear', id: g, price: Math.ceil(gearPrice(g) / 2), once: true }] : []);
+        push(S, { kind: 'shop', title: 'The closing bell', line: 'Each thing here costs half its usual price.', offers }); } } },
+  'pilgrim-road': { init(S, v) { Object.assign(v, { coin: 0, blood: 0, cards: 0, stations: 0, left: 0 }); },
+    went(S) { const v = landVars(S), l = S.map.lands[landAt(S).id]; if (l.lordDown) return; v.stations++; push(S, { kind: 'event', title: 'The station', text: 'You pass a station of the road. What you leave here is repaid when you win the fight at the seat of this land’s lord. If you have left something at every station, the lord plays no card in round 1.', options: [
+      opt('Leave coin', 'When you are repaid, 1 Wound is removed from your deck for every 8 coin left.', [['coin', -8], ['var', 'coin', 1], ['var', 'left', 1]], 'The coin drops a long way before it lands.', { need: { coin: 8 } }),
+      opt('Leave blood', 'When you are repaid, your maximum Health rises by 1 for every 4 Health given.', [['body', -4], ['var', 'blood', 1], ['var', 'left', 1]], 'The stone is dark where others have done the same.'),
+      opt('Lay down a card', 'When you are repaid, you are offered 3 better cards for each card laid down, and may add 1 of them to your deck.', [['remove', { n: 1 }], ['var', 'cards', 1], ['var', 'left', 1]], 'You leave it face down in the niche.', { need: { card: {} } }),
+      opt('Leave nothing', 'The lord of this land has 6 more Health for each station where you leave nothing (36 at most).', [], 'The saint is used to it.')] }); },
+    terms(S, n, t) { const v = landVars(S); if (n.type === 'boss') { t.extraBody = Math.min(36, 6 * Math.max(0, v.stations - v.left)); if (v.stations && v.left >= v.stations) t.idle = 1; } },
+    after(S, F, how, c, out) { const v = landVars(S); if (c.kind !== 'boss' || !won(how)) return; if (v.coin) mend(S, 'wound', v.coin, out); if (v.blood) apply(S, [['max', v.blood]], out); for (let i = 0; i < v.cards; i++) apply(S, [['cards', { tier: [1, 3], lift: 1, title: 'The shrine answers' }]], out); },
+    parting(S) { return { text: 'The shrine has answered. You may keep the vigil: a night awake on the stones before it.', options: [opt('Keep the vigil', 'You cannot be healed until you have won your next fight.', [['upgrade', { n: 1 }], ['carry', 'noHeal', true]], 'Cold, and long, and you are better for it.'), opt('Sleep', null, [], 'You sleep like the dead, which is a kind of prayer.')] }; } },
+  'old-road': { init(S, v) { v.piles = null; v.guard = 0; }, leave(S, v) { v.piles = null; v.guard = 0; },
+    terms(S, n, t) { const v = landVars(S); if (v.piles) t.piles = v.piles; if (v.guard) t.guard = v.guard; },
+    before(S, n) { const v = landVars(S), k = v.piles ? v.piles.spent.length : 0; return n.type === 'boss' && k ? { kind: 'event', title: 'The last milestone', text: `${plural(k, 'card')} of yours ${k === 1 ? 'is' : 'are'} set aside and ${k === 1 ? 'is' : 'are'} not in your deck for the fight against the lord of this land. You can stop to gather your deck. The enemy attacks you while you do.`,
+      options: [opt('Gather the deck', 'Every card of yours is back in your deck for this fight.', [['body', -10], ['law', 'gather']], 'You take it on the shoulder, and have every card again.'), opt('March on', null, [], 'With what the road has left you.')] } : null; },
+    after(S, F) { const v = landVars(S), ids = l => l.map(c => ({ id: c.id, up: c.up })); v.piles = { draw: ids(F.draw), discard: ids(F.discard.concat(F.hand)), spent: ids(F.spent) }; v.guard = Math.min(15, F.me.guard); },
+    parting(S) { const a = drawCards(S, { n: 1, tier: [0, 0] }), b = drawCards(S, { n: 1, tier: [1, 1] }), c = drawCards(S, { n: 3, tier: [0, 1] }).filter(x => ![a[0], b[0]].some(y => y && y.id === x.id)).slice(0, 1), cards = a.concat(b, c);
+      return { text: `Under the last milestone travellers leave the cards they are tired of carrying. ${plural(cards.length, 'card')} lie there. You may leave 1 card of your own for good and take 1 of them.`, options: [opt('Leave a card and take one', 'A Burden cannot be left here.', [['law', 'swap', cards]], '', { need: { card: {} },
+        gives: [{ k: 'remove', n: 1, burden: false, type: null, text: 'Choose 1 card in your deck. It stays here for the rest of the run.' }, { k: 'cards', n: cards.length, ids: cards.map(x => x.id), text: `Then you may add 1 of these ${cards.length} cards to your deck.` }] }), opt('Leave it be', null, [], 'Somebody else’s luck.')] }; },
+    do: { gather(S) { landVars(S).piles = null; }, swap(S, out, cards) { cards = cards || drawCards(S, { n: 3, tier: [0, 1] }); push(S, { kind: 'deck', why: 'leave', n: 1, title: 'Leave one under the stone', must: false, then: [['law', 'took', cards]] }); }, took(S, out, cards) { push(S, { kind: 'cards', title: 'Under the milestone', cards }); } } },
+  'standing-stones': { enter(S, v) { if (v.swap) return; const a = S.me.attr, K = Object.keys(ATTRS), options = [], val = k => a[k] || 0;
+      for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) if (val(K[i]) !== val(K[j])) { const x = K[i], y = K[j], item = (k, n) => Object.assign({ k: 'attr', id: k, n, text: `Your ${ATTRS[k]} is ${val(k) + n} while you are in this land.` }, n < 0 ? { bad: true } : null);
+        options.push(opt(`${ATTRS[x]} and ${ATTRS[y]}`, null, [['law', 'swap', x, y]], 'Something in you is not where it was.', { gives: [item(x, val(y) - val(x)), item(y, val(x) - val(y))] })); }
+      options.push(opt('Enter as you are', null, [], 'The stones let you. They have time.')); push(S, { kind: 'event', title: 'Nothing where it was', text: 'You enter a land of standing stones. Choose 2 of your attributes. Their values change places for as long as you are in this land.', options }); },
+    leave(S, v) { if (!v.swap) return; const [x, y] = v.swap, a = S.me.attr, t = a[x] || 0; a[x] = a[y] || 0; a[y] = t; v.swap = null; refresh(S); },
+    terms(S, n, t) { if (n.type === 'boss') t.ring = true; },
+    parting(S) { const v = landVars(S), a = S.me.attr; if (!v.swap) return null; const [x, y] = v.swap;
+      return { text: 'The lord of the stones is beaten. The 2 attributes you exchanged change back when you leave this land, unless you keep them as they are now.', options: [opt('Keep them exchanged', `Your ${ATTRS[x]} stays ${a[x] || 0} and your ${ATTRS[y]} stays ${a[y] || 0} for the rest of the run.`, [['law', 'keep']], 'You walk on a little differently than you came.'),
+        opt('Let them change back', `When you leave this land, your ${ATTRS[x]} is ${a[y] || 0} again and your ${ATTRS[y]} is ${a[x] || 0} again.`, [], 'It will settle, like a joint going back in.')] }; },
+    do: { swap(S, out, x, y) { const a = S.me.attr, t = a[x] || 0; a[x] = a[y] || 0; a[y] = t; landVars(S).swap = [x, y]; refresh(S); }, keep(S) { landVars(S).swap = null; } } },
+  heath: { terms(S, n, t) { t.foeGuard = (t.foeGuard || 0) + 6; if (n.type === 'boss') t.foresee = 3; },
+    parting(S) { return { text: 'The lord of the heath is beaten, and night comes on. Nothing hides on the heath, and that includes you.', options: [opt('Sleep', null, [['heal', 8], ['nerve', 9]], 'Gorse roots burn slow. You wake before the fire is out.'), opt('Walk through the night', null, [['carry', 'gateIdle', true]], 'You come upon your next enemy before the watch is set.')] }; } },
+  ferry: { init(S, v) { v.fares = []; }, pays: true,
+    fare(S, price) { const tier = price <= 12 ? 0 : price <= 25 ? 1 : 2, ok = S.me.deck.some(c => !c.bound && Fight.def(c).type !== 'burden' && Fight.def(c).tier >= tier); return { tier, label: ['A card of yours', 'An Uncommon card or better', 'A Rare card or better'][tier], off: ok ? null : `Costs ${['a card', 'an Uncommon card or better', 'a Rare card or better'][tier]}.` }; },
+    terms(S, n, t) { const v = landVars(S); if (n.type === 'boss' && v.fares && v.fares.length) t.deck = v.fares.map(c => c.id).filter(id => Fight.CARDS[id] && Fight.CARDS[id].fx); },
+    parting(S) { const v = landVars(S); if (!v.fares.length) return { text: 'You paid no card as a fare in this land, so the ferryman’s chest stays shut.', options: [opt('Walk on', null, [], 'The chest is already back under the thwart.')] };
+      const mine = v.fares.slice(-2).map(c => ({ id: c.id, up: c.up })), rare = drawCards(S, { n: 1, tier: [2, 2], school: 'open' }), more = drawCards(S, { n: 2, tier: [0, 1] }), cards = mine.concat(rare, more).filter((c, i, all) => all.findIndex(x => x.id === c.id) === i);
+      return { text: 'The ferryman’s chest holds every card taken as a fare. The last cards you paid are on top.', options: [opt('Take one card from the chest', null, [['law', 'chest', cards]], '', { gives: [{ k: 'cards', n: cards.length, ids: cards.map(c => c.id), ups: cards.map(c => !!c.up), text: `You may add 1 of these ${cards.length} cards to your deck.` }] }), opt('Leave it shut', null, [], 'Few do.')] }; },
+    do: { paid(S, out, at, j) { const v = landVars(S), X = S.queue.find(m => m && m.kind === 'shop'), o = X && X.offers && X.offers[j]; if (v.fares && S.picked) v.fares.push(S.picked); if (!o) return; if (o.once || o.ware) o.used = true; else { if (heals(o.fx)) o.taken = true; o.fx = settle(S, o.fx, false, true); } },
+      chest(S, out, cards) { if (cards && cards.length) push(S, { kind: 'cards', title: 'The ferryman’s chest', cards }); } } },
+  garrison: { terms(S, n, t) { t.maxPlays = 3; t.roundGuard = 5; if (n.type === 'boss') t.allyHits = 4; },
+    parting(S) { const n = (S.me.attr.presence || 0) >= 4 ? 4 : 3; return { text: `The lord of the garrison is beaten, and what was his is shared by lot. 6 lots go into a helmet. 2 give a choice of gear, 2 give 10 coin each, and 2 are blank. You draw ${n} of them. With Presence 4 or more you draw 4.`, options: [opt('Draw', null, [['law', 'lots', n]], 'The helmet goes round.')] }; },
+    do: { lots(S, out, n) { for (const x of shuffle(S, ['gear', 'gear', 'coin', 'coin', 'blank', 'blank']).slice(0, n)) { if (x === 'coin') apply(S, [['coin', 10]], out); else if (x === 'gear') apply(S, [['gears', { n: 2, tier: [0, 2], title: 'Your lot' }]], out); else out.push({ say: 'A blank lot. It gives nothing.' }); } } } },
+  'fallen-hall': { init(S, v, land) { const K = Fight.FOES['revenant-knight'], body = 90 + (K ? K.body[1] : 8) * ((land.level || 0) + decline(S)); Object.assign(v, { body, max: body, hex: 0, fear: 0, met: 0, down: false }); }, pays: false,
+    foe(S, n, foe) { return landVars(S).down ? null : Fight.FOES['revenant-knight'] ? 'revenant-knight' : foe; }, empty: () => 'The Revenant Knight is slain. There is no fight here.',
+    terms(S, n, t) { const v = landVars(S); Object.assign(t, { body: v.body, max: v.max, hex: v.hex, fear: v.fear, noBreak: true, noYield: true }); if (n.type !== 'boss') t.leaveAfter = 3; },
+    after(S, F, how, c, out) { const v = landVars(S), f = F.foe; if (f.id !== 'revenant-knight' || v.down) return; v.met++; v.body = Math.max(1, f.body); v.hex = f.hex; v.fear = f.fear; if (how !== 'slain') return;
+      v.down = true; apply(S, [['coin', (12 + 2 * f.lvl) * (c.kind === 'boss' ? Math.max(0, v.met - 1) : v.met)]], out); if (c.kind === 'boss') return;
+      out.push({ say: `The Revenant Knight is slain. You are paid for all ${plural(v.met, 'fight')} against this enemy at once.` }); push(S, { kind: 'cards', title: 'Spoils', cards: drawCards(S, { tier: [1, 3], lift: 1 }) });
+      S.stats.bosses++; if (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0)) apply(S, [['school']], out); lordFalls(S); },
+    parting(S) { const can = (S.me.attr.will || 0) >= 3 || S.me.followers.some(f => /pilgrim|priest/.test(f)); return { text: 'The Revenant Knight is down. You can give him rest, or take his armour.', options: [
+      opt('Say the words that relieve a sentry', 'Needs Will 3, or The Pilgrim or The Hedge-Priest as a follower.', [['mend', 'dread', 'all'], ['carry', 'noDread', true]], 'He lets go of the watch. So does something in you.', { off: can ? null : 'Needs Will 3, or The Pilgrim or The Hedge-Priest as a follower.' }),
+      opt('Strip him', null, [['gears', { n: 2, tier: [2, 2], slot: 'body', title: 'His harness' }], ['burden', 'guilt', 1]], 'It comes off in pieces, and so does something of yours.', { foul: true }), opt('Leave him as he lies', null, [], 'You close the door. It does not stay closed.')] }; } },
+  battlefield: { terms(S, n, t) { t.noBreak = true; t.noYield = true; if (n.type === 'boss') t.foeHeal = 5; },
+    after(S, F, how, c, out) { if (how === 'slain' && c.kind !== 'boss') apply(S, [['gears', { n: 2, tier: [0, 1], title: 'From the fallen' }]], out); },
+    parting(S) { const ids = drawGear(S, { n: 2, tier: [1, 1] }).concat(drawGear(S, { n: 1, tier: [2, 2] })); return { text: 'The captain who held the field is dead, and his harness lies with him. Each piece you take replaces what you carry in its slot.', options: [
+      opt('Arm yourself', null, [['law', 'harness', ids]], '', { gives: ids.length ? [{ k: 'gears', n: ids.length, take: Math.min(3, ids.length), ids, text: `You may take up to ${Math.min(3, ids.length)} of these ${plural(ids.length, 'piece')} of gear.` }] : [] }), opt('Leave the dead their own', null, [], 'The crows do not thank you.')] }; },
+    do: { harness(S, out, ids) { ids = ids || drawGear(S, { n: 2, tier: [1, 1] }).concat(drawGear(S, { n: 1, tier: [2, 2] })); push(S, { kind: 'gear', title: 'The victor’s harness', ids: ids.slice(), left: 3 }); } } },
+  mine: { init(S, v) { v.deepest = 0; }, pay: [8, 16, 32],
+    terms(S, n, t) { if (n.type === 'boss' && !S.me.kit.light) t.hidden = true; }, bossUp: S => landVars(S).deepest || 0,
+    after(S, F, how, c, out) { const v = landVars(S), pay = LAND.mine.pay, at = c.deep || 0; if (!won(how)) return; if (at) { v.deepest = Math.max(v.deepest || 0, at); out.push({ say: `You have won on level ${at} of the mine. The seam pays you ${pay[at - 1]} coin.` }); apply(S, [['coin', pay[at - 1]]], out); }
+      if (c.kind === 'boss' || (!at && c.site == null) || at >= 3) return;
+      push(S, { kind: 'event', title: 'Deeper', text: `You may go down 1 level. That is 1 more fight at once, with no rest before it, against an enemy ${plural(at + 1, 'level')} stronger than the others of this land.`, options: [
+        opt('Go down', `Level ${at + 1} of 3.`, [['law', 'down', at + 1]], 'The air gets warmer. That is not a comfort.', { gives: [{ k: 'fight', foe: null, lvl: at + 1, rules: [], text: `A fight against an enemy of this land. The enemy is ${plural(at + 1, 'level')} stronger than the others of this land.`, win: [{ k: 'coin', n: pay[at], text: `The seam pays you ${pay[at]} coin.` }] }] }), opt('Turn back', null, [], 'You have seen enough dark for one day.')] }); },
+    parting(S) { const v = landVars(S), last = v.deepest ? LAND.mine.pay[v.deepest - 1] : 0; if (!last) return { text: 'You went down no level of the mine, so the assayer has no ore of yours to work.', options: [opt('Walk on', null, [], 'Daylight is free.')] };
+      return { text: `The assayer will work the ore of your deepest level into gear. It costs you the ${last} coin that level paid.`, options: [opt('Have it worked', null, [['coin', -last], ['gears', { n: 2, tier: [2, 2], title: 'Worked from the seam' }]], 'It is still warm when it is handed over.', { need: { coin: last } }), opt('Keep the coin', null, [], 'Counted twice, by both of you.')] }; },
+    do: { down(S, out, lvl) { S.pending = { foe: 'local', o: { lvl, deep: lvl } }; } } },
+  'ice-road': { init(S, v) { v.hand = []; }, terms(S, n, t) { t.keepHand = true; t.hand = n.type === 'boss' ? 2 : 3; if (n.type === 'boss') t.startHand = landVars(S).hand || []; },
+    after(S, F) { landVars(S).hand = F.hand.map(c => c.id); },
+    parting(S) { return { text: 'The lord of the ice is beaten. A fire burns on the shore, and your hands come back to you slowly.', options: [opt('Thaw by the fire', 'The card you choose is Held in every fight from now on.', [['heal', 6], ['hold']], 'Your fingers close properly again.'), opt('Keep walking', null, [], 'The cold walks with you a while yet.')] }; } },
+  catacomb: { init(S, v) { v.wake = 0; }, terms(S, n, t) { const w = Math.floor((landVars(S).wake || 0) / 3); if (w) { t.extraBody = 12 * w; t.extraHit = 2 * w; } if (n.type === 'boss') t.curseHeals = 4; },
+    after(S, F, how, c, out) { const v = landVars(S), was = Math.floor((v.wake || 0) / 3); v.wake = (v.wake || 0) + (F.heavies || 0); if (Math.floor(v.wake / 3) > was) out.push({ say: 'Another of the dead has risen. Every enemy you meet in this land from now on has 12 more Health and deals 2 more damage with each attack.' }); },
+    parting(S) { return { text: 'You come up holding a bone of the saint, and three buyers are waiting.', options: [opt('The Bishop’s man', null, [['mend', 'any', 2]], 'He takes it in a silk cloth and does not look at you again.', { need: { burden: 'any' } }), opt('The relic-thief', null, [['coin', 40]], 'He counts it out quickly. He has another buyer already.', { foul: true }),
+      opt('The hooded one', null, [['cards', { n: 2, tier: [2, 2], type: 'curse', school: 'any', title: 'What the hooded one gives' }]], 'She does not say what she wants it for.'), opt('Keep it', null, [['max', 3]], 'All three will remember.')] }; } },
+};
+
 const api = { ATTRS, SLOTS, RARITY, D, LAWS, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, place, nodeAt, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, nodeDoors, tidy, open, fight, serviceOffers, heals, upgradable, dealRoads, takeRoad, makePlace, enter, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
+  // the run on the map
+  DECLINE, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campOff, visit, visitOff, shop, know, sight, days, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), dealt: (S, id) => dealt(S, worldOf(S).sites[id]), decline, lawWords, carryWords, jump,
   buyOff(S, i) { const pl = S.place, L = law(S), p = L.buyOff && L.buyOff(S), n = pl && !pl.busy && pl.cols[pl.at] && pl.cols[pl.at].nodes[i]; if (!p || !n || n.type === 'go' || S.modal || S.fight || S.me.coin < p) return false; S.me.coin -= p; pl.vars.bought = 1; pl.pos = i; pl.busy = true; push(S, { kind: 'result', title: 'The peace of the market', text: 'You pay, and the fight does not take place. A fight bought off pays no coin and no cards.', out: [{ k: 'coin', n: -p }] }); return true; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Run = api;
 })(typeof self !== 'undefined' ? self : this);

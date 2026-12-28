@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="ui/kit.css">
 <link rel="stylesheet" href="ui/fight-view.css">
 <link rel="stylesheet" href="ui/run-view.css">
+<link rel="stylesheet" href="ui/map-view.css">
 <style>
   html, body { height: 100%; overflow: hidden; }
   #app { position: fixed; inset: 0; overflow: hidden; background: var(--stage); }
@@ -20,18 +21,32 @@
 <script src="data/game.js"></script>
 <script src="ui/kit.js"></script>
 <script src="ui/fight-view.js"></script>
+<script src="world.js"></script>
+<script src="land.js"></script>
+<script src="data/world-map.js"></script>
+<script src="ui/map-view.js"></script>
 <script src="ui/run-view.js"></script>
+<!-- The finished pictures the Art Studio has delivered so far: this file lists them (window.GRAVITAS_FINAL). The game runs without it. -->
+<script src="../../art/final/manifest.js" onerror="void 0"></script>
 <script>
 'use strict';
-// The game: the rules, the data, and the screens, put together. Pictures are placeholders; ART says where they are.
+// The game: the rules, the data, and the screens, put together. ART says where the pictures are: placeholders, and under final/ the
+// finished pictures. The kit shows a finished picture where the list above holds one, and the placeholder everywhere else.
 const ART = window.GRAVITAS_ART || '../../art/', RANK = ['common', 'uncommon', 'rare', 'rare', 'rare'];
 const art = (kind, id, tier) => id == null ? null : kind === 'card' ? `${ART}cards/${id}.png` : kind === 'figure' ? `${ART}figures/${id}.png` : kind === 'item' ? `${ART}items/${RANK[tier || 0]}/${id}.png` : kind === 'place' ? `img/places/${id}.png` : null;
 const data = GameData.install(Fight, Run);
+Kit.learn(data.glossary);   // every rule word is explained in one place, data/glossary.js: the kit shows those words and holds none of its own
+// The map. The continent is baked beforehand (data/world-map.js, made by make-world.js). What its sites hold is dealt from the seed of each run, so the world is not in a save.
+if (window.World && World.deal && World.load && window.Land && window.MapView && window.GravitasMap) { let G = null; Run.use({ land: Land, world: seed => World.deal(G || (G = World.use(data.places).load(GravitasMap)), seed) }); }
+Kit.config({ art }).finals(window.GRAVITAS_FINAL, ART + 'final/');
 // A saved run names cards and enemies by id. A build with other ids cannot read it, so each set of ids keeps its saves apart.
 const STAMP = (() => { let h = 5381; for (const ch of Object.keys(Fight.CARDS).sort().join() + '|' + Object.keys(Fight.FOES).sort().join()) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); })();
 const KEY = 'gravitas.run.v1.' + STAMP;
-const store = { load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.v === 1 && Run.D.heroes[s.me.hero] ? s : null; } catch (e) { return null; } },
-  save(S) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* no storage here: the run lives while the page does */ } }, clear() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to clear */ } } };
+// One look per thing for a whole run: where a thing has several finished pictures, the run's seed chooses among them (Kit.look). A run is
+// saved the moment it starts or is taken up again, so that is where the kit learns the seed; the title screen, which asks whether a
+// run is kept, shows the main pictures.
+const store = { load() { if (!(window.GAME && GAME.state)) Kit.look(null); try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.v === 1 && Run.D.heroes[s.me.hero] ? s : null; } catch (e) { return null; } },
+  save(S) { Kit.look(S.seed); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* no storage here: the run lives while the page does */ } }, clear() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to clear */ } } };
 // Where the page is hosted and reloaded under the player (a new version), the run is handed over and picked up again.
 const hot = window.claude && window.claude.hot;
 function start(kept) { window.GAME = RunView.start(document.getElementById('app'), { data, art, store, fast: new URLSearchParams(location.search).get('fast') === '1' });

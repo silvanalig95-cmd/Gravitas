@@ -1,16 +1,27 @@
 /* Gravitas — the interface kit. Bronze and slate; Cinzel for names and labels, Spectral for text.
-   A card speaks its type through hue and its corner mark, its rarity through the gem at its foot and the colour of its name.
-   Its cost is always top left. Nothing here knows about any one screen. */
+   A card says its kind without its picture: the field that holds its words is washed in the kind's colour, a band of that colour lies where
+   the picture meets the field, the mark in the top right corner is filled with it, and the kind is named in it at the foot. Its rarity is
+   the gem at its foot and the colour of its name. Its cost is always top left. Nothing here knows about any one screen. */
 @font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-400.woff2) format('woff2'); font-weight: 400; font-display: block; }
 @font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-600.woff2) format('woff2'); font-weight: 600; font-display: block; }
 @font-face { font-family: 'Spectral'; src: url(fonts/spectral-400.woff2) format('woff2'); font-weight: 400; font-display: block; }
 @font-face { font-family: 'Spectral'; src: url(fonts/spectral-400i.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: block; }
 @font-face { font-family: 'Spectral'; src: url(fonts/spectral-600.woff2) format('woff2'); font-weight: 600; font-display: block; }
-/* the numbers that are read at a glance: what a card costs, and the Effort that is left */
-@font-face { font-family: 'Bitter'; src: url(fonts/bitter-800.woff2) format('woff2'); font-weight: 800; font-display: block; }
+/* The numerals: Grenze Gotisch, heavy, for numbers and for nothing else. The face is given the digits and the signs that stand with a number
+   only (unicode-range), so that a word beside a number keeps its own face whatever a rule says. Its figures are old-style unless lining
+   figures are asked for: every rule that names it also sets font-feature-settings: 'lnum' 1 (after any font shorthand, which resets it).
+   It is narrower than the text faces and smaller on the body: set it some 2 to 3 points larger than the words around it. */
+@font-face { font-family: 'Grenze Gotisch'; src: url(fonts/grenze-gotisch-700.woff2) format('woff2'); font-weight: 700; font-display: block; unicode-range: U+30-39, U+2B, U+2D, U+2F, U+25, U+D7, U+2212; }
+@font-face { font-family: 'Grenze Gotisch'; src: url(fonts/grenze-gotisch-800.woff2) format('woff2'); font-weight: 800; font-display: block; unicode-range: U+30-39, U+2B, U+2D, U+2F, U+25, U+D7, U+2212; }
 :root { color-scheme: dark; --bg1: #1c2027; --bg2: #14171c; --stage: #0f1115; --panel: #20252d; --panel2: #262c36; --well: #171a1f; --line: #343b47;
   --text: #d6d2c9; --muted: #a2a7ae; --dim: #7f8690; --title: #efe2c6; --acc: #c9a467; --acc2: #e6c887; --accd: #7a6238;
-  --bad: #f0a6a6; --badd: #c5544c; --good: #a6dca8; --goodd: #4f8a58; --hex: #b384e0; --steel: #9db4d6; --kz: 1; }
+  --bad: #f0a6a6; --badd: #c5544c; --good: #a6dca8; --goodd: #4f8a58; --hex: #b384e0; --steel: #9db4d6; --kz: 1;
+  /* a number among words of the text face (--numf), and among words of the label face (--numc) */
+  --numf: 'Grenze Gotisch', 'Spectral', Georgia, serif; --numc: 'Grenze Gotisch', 'Cinzel', serif;
+  /* The six kinds of card: one colour each (--k-…), and a dark wash of it (--kw-…) for the field a card's words stand in.
+     Wherever a kind is shown (a card, a name plate, a symbol, the sum of a round) it is these and no other. */
+  --k-attack: #e2776b; --k-guard: #7ea8e2; --k-trick: #c6ae7c; --k-curse: #b38bea; --k-companion: #6fc088; --k-burden: #a3a6ad;
+  --kw-attack: #451b1a; --kw-guard: #1a3257; --kw-trick: #3b3224; --kw-curse: #32215a; --kw-companion: #183d29; --kw-burden: #2a2c31; }
 * { box-sizing: border-box; }
 html { background: var(--bg2); }
 body { margin: 0; background: var(--bg2); color: var(--text); font: 16px/1.45 'Spectral', Georgia, serif; }
@@ -22,8 +33,8 @@ h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .12em; color: var(--title);
 
 /* ---------- symbols ---------- */
 .ic { width: 1.05em; height: 1.05em; vertical-align: -.16em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.k-hex { color: var(--hex); } .k-guard { color: var(--steel); } .k-fight { color: #e58378; } .k-body { color: #d77b72; } .k-wound, .k-bleed { color: var(--badd); } .k-nerve { color: #e59a55; }
-.k-coin { color: #e3bd62; } .k-effort { color: var(--acc2); } .k-fear, .k-skull { color: #c9c3b4; } .k-weak { color: #b9aa7e; } .k-armour { color: var(--steel); } .k-counter { color: #e58378; }
+.k-hex { color: var(--k-curse); } .k-guard { color: var(--k-guard); } .k-fight { color: var(--k-attack); } .k-trick { color: var(--k-trick); } .k-companion { color: var(--k-companion); } .k-burden { color: var(--k-burden); } .k-body { color: #d77b72; } .k-wound, .k-bleed { color: var(--badd); } .k-nerve { color: #e59a55; }
+.k-coin { color: #e3bd62; } .k-effort { color: var(--acc2); } .k-fear, .k-skull { color: #c9c3b4; } .k-weak { color: #b9aa7e; } .k-armour { color: var(--k-guard); } .k-counter { color: var(--k-attack); } .k-man, .k-litany { color: var(--acc2); }
 
 /* ---------- pictures: small pixel pictures, shown at whole multiples ---------- */
 .kit-pix { display: block; image-rendering: auto; } .kit-pix.whole { image-rendering: pixelated; }
@@ -31,6 +42,18 @@ img.pix { image-rendering: pixelated; display: block; }
 .kit-fig { position: relative; display: block; flex: none; }
 /* the outline of a figure and its shadow are drawn once, on a canvas behind it (kit.js, halo): no filter runs here */
 .kit-fig .kit-pix { position: relative; } .kit-halo { position: absolute; pointer-events: none; }
+/* A finished picture is painted, not pixel art. It is the ground of its field: scaled smoothly, cut to cover the field from the centre.
+   A person keeps the head: the cut is anchored above the centre. */
+.kit-pix.final { background: #0c0e12 50% 50% / cover no-repeat; image-rendering: auto; }
+.kit-pix.final-hero, .kit-pix.final-enemy { background-position: 50% 30%; } .kit-pix.final-follower { background-position: 50% 24%; }
+/* a full-length figure in a small frame that showed the head of the pixel figure: the head and shoulders */
+.kit-pix.final.cut.final-hero, .kit-pix.final.cut.final-enemy { background-size: 175% auto; background-position: 50% 6%; }
+/* A painted figure has its own ground, so it does not stand free: it stands as a panel in the bronze rule of the game's frames,
+   with a soft shadow under it. The panel is the field the pixel figure had, and it has the round head of the game's empty niche. */
+.kit-fig.final { border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0; overflow: hidden; background: #0c0e12; box-shadow: 0 0 0 1px #000, 0 14px 22px rgba(0, 0, 0, .62); }
+.kit-fig.final .kit-pix { position: absolute; left: 0; top: 0; width: 100% !important; height: 100% !important; }
+.kit-fig.final::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px #6b5632, inset 0 0 0 4px #0c0e12, inset 0 0 0 5px #a08350, inset 0 0 0 6px rgba(12, 14, 18, .7), inset 0 0 26px 10px rgba(10, 12, 16, .5), inset 0 -34px 30px -14px rgba(10, 12, 16, .72); }
+.kit-fig.final.slight::after { box-shadow: inset 0 0 0 1px #6b5632, inset 0 0 0 2px #0c0e12, inset 0 0 0 3px #a08350, inset 0 0 12px 3px rgba(10, 12, 16, .45); }
 /* no picture: an empty niche with a still shape in it */
 .kit-fig.noart { border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0; background: linear-gradient(#1d222a, #121419 78%); box-shadow: inset 0 0 0 1px #000, 0 0 0 2px var(--accd), 0 10px 18px rgba(0, 0, 0, .7); overflow: hidden; }
 .kit-fig.noart::after { content: ''; position: absolute; left: 22%; right: 22%; top: 20%; bottom: 0; background: linear-gradient(#0b0c0f, #0b0c0f00 96%);
@@ -38,38 +61,57 @@ img.pix { image-rendering: pixelated; display: block; }
 
 /* ---------- the card ---------- */
 .cw { position: relative; width: 216px; height: 304px; flex: none; }
-.card { position: absolute; inset: 0; font: 13.5px/1.28 'Spectral', Georgia, serif; color: var(--text); --k: #c0584f; --kd: #4f211d; --r: #9aa0aa; }
-.card.t-attack { --k: #cf6257; --kd: #4f211d; } .card.t-guard { --k: #7a9fd2; --kd: #22344d; } .card.t-trick { --k: #b9aa7e; --kd: #3a372e; }
-.card.t-curse { --k: #a67ae0; --kd: #301e52; } .card.t-companion { --k: #dcb04a; --kd: #54400f; } .card.t-burden { --k: #a3968c; --kd: #33211f; }
+.card { position: absolute; inset: 0; font: 13.5px/1.28 'Spectral', Georgia, serif; color: var(--text); --k: var(--k-trick); --kw: var(--kw-trick); --r: #9aa0aa; }
+.card.t-attack { --k: var(--k-attack); --kw: var(--kw-attack); } .card.t-guard { --k: var(--k-guard); --kw: var(--kw-guard); } .card.t-trick { --k: var(--k-trick); --kw: var(--kw-trick); }
+.card.t-curse { --k: var(--k-curse); --kw: var(--kw-curse); } .card.t-companion { --k: var(--k-companion); --kw: var(--kw-companion); } .card.t-burden { --k: var(--k-burden); --kw: var(--kw-burden); }
 .card.r0 { --r: #a3a9b3; } .card.r1 { --r: #6fa8f2; } .card.r2 { --r: #f2c44e; } .card.r3 { --r: #f06a2a; } .card.r4 { --r: #9a62ea; } .card.rn { --r: #8d7d78; }
 .card > * { position: absolute; }
-.c-cost { display: grid; place-items: center; z-index: 2; } .c-cost b { position: relative; font: 800 22px/1 'Bitter', 'Spectral', serif; font-variant-numeric: lining-nums; }
+.c-cost { display: grid; place-items: center; z-index: 2; } .c-cost b { position: relative; font: 800 25px/1 var(--numf); font-feature-settings: 'lnum' 1; }
 .c-name { font: 600 13.5px/1.1 'Cinzel', serif; letter-spacing: .04em; color: var(--title); white-space: nowrap; }
-.c-type { font: 400 8.5px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--dim); white-space: nowrap; }
+.c-type { font: 600 9px/1 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--dim); white-space: nowrap; }
 .c-type .ty { color: var(--k); }
 .c-box { display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .c-traits { font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--acc2); margin-bottom: 5px; }
 .c-text { text-wrap: balance; } .c-text i { color: var(--muted); }
-.kw { font-weight: 600; color: var(--title); white-space: nowrap; } .n { font-weight: 600; color: #fff; } .n.up { color: var(--good); } .n.dn { color: var(--bad); }
+/* A number that stands higher than usual is green, one that stands lower is red. A number that opens what changes it is underlined with dots. */
+.kw { font-weight: 600; color: var(--title); white-space: nowrap; } .n { color: #fff; } .n.up { color: var(--good); } .n.dn { color: var(--bad); } .n.txt { font: inherit; font-weight: 600; }
+/* a number among words: the numeral face, a little larger than the words, and without making its line any taller */
+.n, .nm { font-family: var(--numf); font-weight: 800; font-size: 1.22em; line-height: 0; font-feature-settings: 'lnum' 1; } .t-label .nm, .nm.c { font-family: var(--numc); }
+.n[data-tip] { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 2.5px; }
+/* what a growing number comes to: a line of its own at the foot of the words */
+.c-now { flex: none; align-self: center; margin-top: 5px; padding: 3px 14px 0; border-top: 1px solid color-mix(in srgb, var(--k) 60%, transparent); display: flex; align-items: baseline; justify-content: center; gap: 8px; white-space: nowrap; }
+.c-now .lab { font: 600 9px/1 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--acc2); }
+.c-now b { font: 800 23px/1 var(--numf); font-feature-settings: 'lnum' 1; color: #fff; display: inline-flex; align-items: baseline; gap: 4px; } .c-now b.up { color: var(--good); } .c-now b.dn { color: var(--bad); }
+.c-now b[data-tip] { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; } .c-now b .ic { font-size: 13px; align-self: center; } .c-now i { font-style: normal; font-size: 12px; color: var(--muted); }
 
 /* Fate: the picture is the card and fades into the dark where the words begin. Cost and type are squares set into the corners of a
    bronze double rule. The border is the same on every card; rarity is a gem set into a notch at its foot, and the colour of the name. */
 .fF { --cbg: #0c0e12; --bz: #a08350; border-radius: 5px; background: var(--cbg); box-shadow: inset 0 0 0 1px #6b5632, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz); }
 .fF .c-art { left: 12px; top: 12px; width: 192px; height: 192px; } .fF .c-win { width: 192px; height: 192px; overflow: hidden; } .fF .c-win .kit-pix { margin-top: -6px; }
+/* A painted picture is square and its subject stands in the middle; the words cover the lower part of the field. The picture is moved up, so that
+   the middle of the picture is the middle of what is seen, and it still reaches under the fade into the words. */
+.fF .c-win .kit-pix.final { margin-top: -30px; }
 .fF .c-win.noart { background: radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--k) 44%, #0c0e12) 0 31%, transparent 31.6%),
   repeating-conic-gradient(from 7.5deg at 50% 44%, color-mix(in srgb, var(--k) 24%, #0c0e12) 0 15deg, transparent 15deg 30deg), var(--cbg); }
 .fF .c-cost { left: 6px; top: 6px; width: 38px; height: 38px; background: linear-gradient(135deg, #f6e2b0, var(--acc) 58%, #a48247); box-shadow: inset 0 0 0 1px rgba(255, 240, 200, .45), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #a08350; }
-.fF .c-cost b { color: #14171c; font-size: 24px; }
-.fF .c-tico { display: grid; place-items: center; right: 6px; top: 6px; width: 28px; height: 28px; background: var(--kd); color: var(--k); font-size: 16px; box-shadow: -2px 2px 0 0 #0c0e12, -3px 3px 0 0 var(--k); }
-.fF .c-tico .ic { color: inherit; }
-/* the panel: anchored to the foot, never shorter than the standard, taller when the words need it. Its own background is the fade. */
-.fF .c-panel { left: 7px; right: 7px; bottom: 37px; min-height: 152px; max-height: 241px; display: flex; flex-direction: column; padding: 54px 10px 3px; background: linear-gradient(transparent, var(--cbg) 60px); }
+.fF .c-cost b { color: #14171c; font-size: 28px; top: -1px; }
+/* the kind's mark: a square filled with the kind's colour */
+.fF .c-tico { display: grid; place-items: center; right: 6px; top: 6px; width: 28px; height: 28px; background: linear-gradient(135deg, color-mix(in srgb, var(--k) 78%, #fff), var(--k) 55%, color-mix(in srgb, var(--k) 72%, #000)); color: #14171c; font-size: 17px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), -2px 2px 0 0 #0c0e12, -3px 3px 0 0 color-mix(in srgb, var(--k) 60%, #000); }
+.fF .c-tico .ic { color: inherit; stroke-width: 2; }
+/* The panel holds the words: anchored to the foot, never shorter than the standard, taller when the words need it. It is washed in the
+   kind's colour down to the frame; the picture darkens into it, and a band of the kind's full colour lies where the two meet. */
+.fF .c-panel { left: 7px; right: 7px; bottom: 7px; min-height: 182px; max-height: 271px; display: flex; flex-direction: column; padding: 54px 10px 33px;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--kw) 66%, transparent) 43px, var(--kw) 43px, color-mix(in srgb, var(--kw) 86%, #000) 100%); }
+.fF .c-panel::before { content: ''; position: absolute; left: 0; right: 0; top: 43px; height: 2px; background: var(--k); box-shadow: 0 1px 0 rgba(0, 0, 0, .55), 0 -1px 0 rgba(0, 0, 0, .45); }
 .fF .c-name { flex: none; height: 20px; margin-bottom: 9px; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0 7px; text-shadow: 0 1px 0 #000, 0 0 10px #000; color: color-mix(in srgb, var(--r) 84%, #fff); }
 .fF.r0 .c-name { color: #c6cad1; } .fF.rn .c-name { color: #b9aca3; } .fF .c-name em { font-style: normal; color: var(--good); margin-left: 1px; }
 .fF .c-name.long { font-size: 12.5px; } .fF .c-name.xlong { font-size: 11px; letter-spacing: .02em; gap: 5px; padding: 0 2px; }
-.fF .c-name::before, .fF .c-name::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--k)); } .fF .c-name::after { transform: scaleX(-1); }
+.fF.r3 .c-name::before, .fF.r3 .c-name::after, .fF.r4 .c-name::before, .fF.r4 .c-name::after { content: ''; flex: 1; height: 1px; } .fF .c-name::after { transform: scaleX(-1); }
 .fF .c-box { flex: 1; }
 .fF.len2 .c-win .kit-pix { margin-top: -16px; } .fF.len3 .c-win .kit-pix { margin-top: -32px; } .fF.len4 .c-win .kit-pix { margin-top: -46px; }
+.fF.len2 .c-win .kit-pix.final { margin-top: -38px; } .fF.len3 .c-win .kit-pix.final { margin-top: -50px; } .fF.len4 .c-win .kit-pix.final { margin-top: -62px; }
+/* a text too long for the usual type (more than ten lines of it) is set smaller, so that it stays inside the field: the card's words never run over its edge */
+.fF.len5 .c-text { font-size: 12px; line-height: 1.22; } .fF.len6 .c-text { font-size: 11px; line-height: 1.19; } .fF.len6 .c-panel { padding-top: 51px; } .fF.len6 .c-name { margin-bottom: 6px; }
 .fF .c-type { left: 0; right: 0; bottom: 22px; }
 .fF .c-set { left: 76px; bottom: 0; width: 64px; height: 28px; overflow: visible; }
 .fF .s-mask { fill: var(--cbg); } .fF .s-bez { fill: none; stroke: var(--bz); stroke-width: 1; stroke-linecap: square; }
@@ -77,38 +119,44 @@ img.pix { image-rendering: pixelated; display: block; }
 .fF .c-corn { display: none; }
 /* no cost: it cannot be played */
 .fF .c-cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #56514e; }
-.fF .c-cost.none b { font-size: 18px; opacity: .8; }
+.fF .c-cost.none b { font-size: 18px; opacity: .8; top: 0; }
 .fF .c-cost.less b { color: #1d6b2c; } .fF .c-cost.more b { color: #a3160d; }
 /* an enemy's card: the corner shows what it deals, in red, or the Guard it raises, in steel */
 .cw.foe .fF .c-cost { background: linear-gradient(135deg, #f3aaa0, #b9463c 58%, #7a2620); box-shadow: inset 0 0 0 1px rgba(255, 220, 215, .4), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #7a2620; }
 .cw.foe .fF .c-cost.grd { background: linear-gradient(135deg, #c5d6ee, #5d7fb0 58%, #2c4468); box-shadow: inset 0 0 0 1px rgba(225, 235, 255, .4), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #2c4468; }
 .cw.foe .fF .c-cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #56514e; }
-.cw.foe .fF .c-cost b { color: #fff; font-size: 21px; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); } .cw.foe .fF .c-cost.wide b { font-size: 16px; letter-spacing: -.03em; }
+.cw.foe .fF .c-cost b { color: #fff; font-size: 25px; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); } .cw.foe .fF .c-cost.wide b { font-size: 18px; letter-spacing: -.02em; top: 0; }
 .cw.foe .fF .c-cost.less b { color: #d9f2c9; } .cw.foe .fF .c-cost.more b { color: #ffe1a6; }
 /* The ladder. Common and uncommon: a small stone. Rare: a larger stone that glows, in a brighter setting. */
 .fF.r2 { --bz: #c9a45c; } .fF.r2 .s-gem { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--r) 70%, transparent)); }
-.fF.r2 .c-type { bottom: 24px; } .fF.r2 .c-panel { bottom: 39px; }
+.fF.r2 .c-type { bottom: 24px; } .fF.r2 .c-panel { padding-bottom: 35px; min-height: 184px; max-height: 273px; }
 /* Legendary: ember. A larger stone again, two studs on the rule, and a third rule inside the border. */
 .fF.r3 { --cbg: #120c09; --bz: #d2b06c; box-shadow: inset 0 0 0 1px #8a6f40, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz), inset 0 0 0 8px var(--cbg), inset 0 0 0 9px #74300f; }
 .fF.r3 .c-name { color: #ff9a5c; } .fF.r3 .s-gem { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--r) 80%, transparent)); }
 .fF.r3 .s-stud, .fF.r4 .s-stud { fill: var(--r); stroke: var(--cbg); stroke-width: 1.6; paint-order: stroke; }
-.fF.r3 .c-type { bottom: 26px; } .fF.r3 .c-panel { bottom: 41px; }
+/* legendary and mythic: the panel stands inside the third rule */
+.fF.r3 .c-panel, .fF.r4 .c-panel { left: 10px; right: 10px; bottom: 10px; padding-left: 7px; padding-right: 7px; }
+.fF.r3 .c-type { bottom: 26px; } .fF.r3 .c-panel { padding-bottom: 34px; min-height: 183px; max-height: 272px; }
 /* Mythic: black opal on royal purple. Three stones, the middle one of several colours; a third rule, worked corners, and a name that shifts. */
 .fF.r4 { --cbg: #0d0a17; --bz: #d8b872; box-shadow: inset 0 0 0 1px #8a6f40, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz), inset 0 0 0 8px var(--cbg), inset 0 0 0 9px #5a34a0; }
-.fF.r4 .c-panel { background: linear-gradient(transparent, var(--cbg) 60px), radial-gradient(120px 60px at 50% 100%, rgba(154, 98, 234, .22), transparent); }
 .fF.r4 .g1 { fill: #86ead6; } .fF.r4 .g2 { fill: #a678f6; } .fF.r4 .g3 { fill: #3a2a96; } .fF.r4 .g4 { fill: #f0884a; }
 .fF.r4 .side .g1 { fill: #c9a6fb; } .fF.r4 .side .g2 { fill: #9a62ea; } .fF.r4 .side .g3 { fill: #6a3fc0; } .fF.r4 .side .g4 { fill: #41247e; }
 .fF.r4 .s-gem { filter: drop-shadow(0 0 4px rgba(170, 120, 250, .9)); }
 .fF.r4 .c-name span { background: linear-gradient(90deg, #a67cf7, #c9b0ff 30%, #86ead6 52%, #b592fa 74%, #f2a56e); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
 .fF.r3 .c-name::before, .fF.r3 .c-name::after, .fF.r4 .c-name::before, .fF.r4 .c-name::after { background: linear-gradient(90deg, transparent, var(--r)); box-shadow: 0 3px 0 0 color-mix(in srgb, var(--r) 35%, transparent); }
-.fF.r4 .c-type { bottom: 27px; } .fF.r4 .c-panel { bottom: 42px; }
+.fF.r4 .c-type { bottom: 27px; } .fF.r4 .c-panel { padding-bottom: 35px; min-height: 184px; max-height: 273px; }
 .fF.r4 .c-corn { display: block; inset: 0; pointer-events: none; background:
   linear-gradient(#d8b872, #d8b872) right 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d8b872, #d8b872) right 12px bottom 12px / 1px 9px no-repeat,
   linear-gradient(#d8b872, #d8b872) left 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d8b872, #d8b872) left 12px bottom 12px / 1px 9px no-repeat; }
 
 /* ---------- what a card can look like ---------- */
 .cw { border-radius: 5px; } .cw.playable { box-shadow: 0 0 1.5px .5px #f3d595, 0 0 8px 1px rgba(243, 213, 149, .65); }
-.cw.dim .card > *:not(.c-cost) { filter: saturate(.25) brightness(.55); } .cw.costly .fF .c-cost b { color: #a3160d; }
+/* A card whose condition holds right now is lit: a bright warm ring round its frame, brighter than "can be played", and apart from it (a lit card
+   that cannot be paid for is lit and dimmed). The ring is a layer of its own that only changes its opacity, so nothing is painted again while it breathes. */
+.cw.lit::before { content: ''; position: absolute; inset: -3px; z-index: 6; border-radius: 7px; border: 2px solid #ffb347; box-shadow: 0 0 3px 1px #ff9d2e, 0 0 20px 6px rgba(255, 128, 24, .78), inset 0 0 9px 1px rgba(255, 150, 40, .55); pointer-events: none; animation: kit-lit 2.6s ease-in-out infinite alternate; }
+@keyframes kit-lit { from { opacity: .68; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cw.lit::before { animation: none; } }
+.cw.dim .card > *:not(.c-cost) { filter: saturate(.6) brightness(.56); } .cw.costly .fF .c-cost b { color: #a3160d; }
 .cw.offered:has(.r3) { box-shadow: 0 0 2px .5px #ff9a5c, 0 0 14px 1px rgba(240, 106, 42, .55); }
 .cw.offered:has(.r4) { box-shadow: 0 0 2px .5px #c9a6fb, 0 0 8px 1px rgba(134, 234, 214, .35), 0 0 17px 1px rgba(154, 98, 234, .7); }
 .cw.struck .card > * { filter: saturate(.12) brightness(.5); }
@@ -126,11 +174,11 @@ img.pix { image-rendering: pixelated; display: block; }
 .kit-back.empty > .cback { background: none; box-shadow: inset 0 0 0 4px #2a303a; } .kit-back.empty > .cback span { display: none; }
 /* a card as a name plate */
 .mini { display: inline-flex; align-items: center; gap: 7px; font: 600 10.5px/1.2 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; padding: 7px 11px 6px; background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--k, #9db4d6); color: var(--title); white-space: nowrap; }
-.mini.t-attack { --k: #cf6257; } .mini.t-guard { --k: #7a9fd2; } .mini.t-trick { --k: #b9aa7e; } .mini.t-curse { --k: #a67ae0; } .mini.t-companion { --k: #dcb04a; } .mini.t-burden { --k: #a3968c; }
+.mini.t-attack { --k: var(--k-attack); } .mini.t-guard { --k: var(--k-guard); } .mini.t-trick { --k: var(--k-trick); } .mini.t-curse { --k: var(--k-curse); } .mini.t-companion { --k: var(--k-companion); } .mini.t-burden { --k: var(--k-burden); }
 .mini .ic { color: var(--k); font-size: 13px; } .mini em { font-style: normal; color: var(--good); } .mini.unknown { color: var(--dim); --k: #454d5a; }
 
 /* ---------- values, bars, pips ---------- */
-.val { display: inline-flex; align-items: center; gap: .38em; white-space: nowrap; } .val b { font-weight: 600; color: var(--title); }
+.val { display: inline-flex; align-items: center; gap: .38em; white-space: nowrap; } .val b { font-family: var(--numf); font-weight: 800; font-size: 1.16em; line-height: 1; font-feature-settings: 'lnum' 1; color: var(--title); }
 .bar { position: relative; height: 16px; background: #0b0c0f; box-shadow: 0 0 0 1px #000, 0 0 0 2px #454d5a; margin: 8px 0 7px; }
 .bar i, .bar s, .bar u { position: absolute; left: 0; top: 0; bottom: 0; }
 .bar s { background: #f2e3c2; opacity: .85; transition: width .5s .28s ease-out; }
@@ -138,20 +186,27 @@ img.pix { image-rendering: pixelated; display: block; }
 .bar u { background: repeating-linear-gradient(135deg, #f3b4ae 0 4px, #9c3a33 4px 8px); transition: left .28s ease-out, width .28s ease-out; text-decoration: none; }
 .bar em { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--acc2); box-shadow: 0 0 0 1px #0b0c0f; transition: left .28s ease-out; }
 .bar em::before { content: ''; position: absolute; left: -3px; top: -4px; border: 4px solid transparent; border-top-color: var(--acc2); }
+/* what the mark is, written under the bar: to the right of the mark, or to its left where the mark stands far along */
+.bar em .lab .bat, .bar em .lab .nm { font: 800 15px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .03em; }
+.bar em .lab { position: absolute; top: calc(100% - 1px); left: 0; padding: 4px 0 0 7px; border-left: 2px solid var(--acc2); font: 600 10px/1.2 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--acc2); white-space: nowrap; }
+.bar em .lab.left { left: auto; right: 0; padding: 4px 7px 0 0; border-left: 0; border-right: 2px solid var(--acc2); }
+.bar .tk { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #0b0c0f; opacity: .85; }
 .barnum { font: 600 14px 'Cinzel', serif; color: var(--title); display: flex; align-items: center; gap: 7px; white-space: nowrap; } .barnum .ic { font-size: 16px; }
+.barnum .val b, .barnum .bnum { font: 800 19px/1 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; }
 .barnum small { font: 400 13.5px 'Spectral', serif; color: var(--bad); margin-left: 4px; } .barnum small.quiet { color: var(--muted); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 7px; background: #14171cd9; border: 1px solid var(--line); font-size: 14px; line-height: 1.35; white-space: nowrap; color: var(--muted); } .chip b { color: var(--title); font-weight: 600; } .chip .ic { font-size: 15px; }
 .chip.tagc { font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; padding: 5px 8px 4px; color: var(--acc2); border-color: var(--accd); }
 .egem { width: 26px; height: 26px; transform: rotate(45deg); background: linear-gradient(135deg, var(--acc2), var(--acc)); border: 1px solid #4d3d1f; box-shadow: 0 0 0 2px #0f1115, 0 0 10px rgba(230, 200, 135, .5); flex: none; }
 .egem.spent { background: #1d2129; border-color: #454d5a; box-shadow: 0 0 0 2px #0f1115; }
+.egems.mid { gap: 15px; padding: 6px 7px; } .egems.mid .egem { width: 20px; height: 20px; }
 .egems { display: inline-flex; gap: 18px; padding: 8px 9px; } .egems.small { gap: 9px; padding: 4px 5px; } .egems.small .egem { width: 12px; height: 12px; box-shadow: 0 0 0 1px #0f1115, 0 0 6px rgba(230, 200, 135, .4); } .egems.small .egem.spent { box-shadow: 0 0 0 1px #0f1115; }
 .pips { display: inline-flex; gap: 5px; align-items: center; } .pips i { width: 9px; height: 9px; border-radius: 50%; background: #e59a55; } .pips i.o { background: transparent; box-shadow: inset 0 0 0 1px #6b5a48; }
 .pips.big { gap: 4px; } .pips.big .ic { font-size: 22px; color: #e59a55; fill: #e59a5540; stroke-width: 1.5; } .pips.big .ic.o { color: #5d5146; fill: none; }
 .shield { position: relative; width: 64px; height: 72px; display: grid; place-items: center; } .shield svg { position: absolute; left: 0; top: 0; width: 64px; height: 72px; fill: #22344d; stroke: var(--steel); stroke-width: 1.1; }
-.shield b { position: relative; font: 600 25px 'Cinzel', serif; color: #fff; margin-top: -7px; } .shield.none svg { fill: #171b22; stroke: #4b5868; } .shield.none b { color: #6f7b8b; }
+.shield b { position: relative; font: 800 30px/1 var(--numc); font-feature-settings: 'lnum' 1; color: #fff; margin-top: -7px; } .shield.none svg { fill: #171b22; stroke: #4b5868; } .shield.none b { color: #6f7b8b; }
 .lozenge { position: relative; width: 104px; height: 104px; display: grid; place-items: center; } .lozenge::before { content: ''; position: absolute; width: 74px; height: 74px; transform: rotate(45deg); background: linear-gradient(135deg, #f3dba4, var(--acc)); border: 1px solid #4d3d1f; box-shadow: 0 0 0 3px #0f1115, 0 0 0 4px var(--accd), 0 0 22px rgba(230, 200, 135, .4); }
-.lozenge b { position: relative; font: 800 46px/1 'Bitter', 'Spectral', serif; font-variant-numeric: lining-nums; color: #14171c; } .lozenge.none::before { background: linear-gradient(135deg, #5b5750, #3b3833); box-shadow: 0 0 0 3px #0f1115, 0 0 0 4px #4b453a; } .lozenge.none b { color: #15171b; }
+.lozenge b { position: relative; font: 800 52px/1 var(--numf); font-feature-settings: 'lnum' 1; color: #14171c; } .lozenge.none::before { background: linear-gradient(135deg, #5b5750, #3b3833); box-shadow: 0 0 0 3px #0f1115, 0 0 0 4px #4b453a; } .lozenge.none b { color: #15171b; }
 .big-n { font: 600 46px/1 'Cinzel', serif; } .bad { color: #f0958b; } .steel { color: var(--steel); } .gold { color: var(--acc2); } .violet { color: var(--hex); } .fine { color: var(--good); }
 .btn { display: block; width: 100%; font: 600 13px/1.2 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; padding: 15px 18px; border: 1px solid var(--acc2); background: linear-gradient(var(--acc2), var(--acc)); color: #1b1f26; text-align: center; cursor: pointer; border-radius: 0; }
 .btn:hover { background: linear-gradient(#f3dba4, #d6b274); } .btn:active { transform: translateY(1px); }
@@ -170,7 +225,24 @@ img.pix { image-rendering: pixelated; display: block; }
 .kit-tip .k { font: 400 .69em 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: .45em; }
 .kit-tip p { margin: .35em 0 0; color: var(--muted); } .kit-tip p b, .kit-tip .kw { color: var(--text); font-weight: 600; } .kit-tip p.no { color: var(--bad); } .kit-tip p.foot { color: var(--dim); font-size: .9em; font-style: italic; margin-top: .5em; }
 .kit-tip .w { margin-top: .5em; padding-top: .45em; border-top: 1px solid var(--line); color: var(--muted); } .kit-tip .w b { display: block; font: 600 .72em 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); margin-bottom: .15em; }
+.kit-tip .w b .ic { font-size: 1.35em; margin-right: .4em; vertical-align: -.22em; } .kit-tip .w b i { font-style: normal; color: var(--dim); margin-left: .7em; letter-spacing: .14em; }
 .kit-tip.withcard { max-width: none; display: flex; gap: .9em; align-items: flex-start; padding: .85em; } .kit-tip.withcard .side { width: 17em; } .kit-tip.withcard .cw { zoom: var(--kz); }
+/* the reckoning of a number: one line for each thing that changes it, and what it comes to */
+.kit-tip:has(.rows) { max-width: 27em; }
+.kit-tip .rows { margin: .45em 0 .1em; min-width: 15em; } .kit-tip .rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1.6em; padding: .12em 0; color: var(--muted); }
+.kit-tip .rows > div b { font-family: var(--numf); font-weight: 800; font-size: 1.2em; line-height: 1; font-feature-settings: 'lnum' 1; color: var(--text); white-space: nowrap; }
+.kit-tip .rows > .r-head { color: var(--title); margin-top: .3em; } .kit-tip .rows > .r-head:first-child { margin-top: 0; } .kit-tip .rows > .r-head b { color: var(--title); } .kit-tip .rows > .r-sub { padding-left: 1em; font-size: .95em; } .kit-tip .rows > .r-sub b { font-weight: 700; color: var(--text); }
+.kit-tip .rows .sum { margin-top: .3em; padding-top: .35em; border-top: 1px solid var(--accd); color: var(--title); } .kit-tip .rows .sum b { color: #fff; font-size: 1.4em; }
+/* Beside a card the pointer rests on: every bold word on it explained, and every card it makes or prepares shown. */
+.kit-help { position: fixed; z-index: 999; left: 0; top: 0; display: flex; gap: .8em; align-items: flex-start; pointer-events: none; font: calc(14px * var(--kz)) / 1.4 'Spectral', Georgia, serif; color: var(--text); }
+.kit-help .words { width: 18.5em; display: flex; flex-direction: column; gap: .4em; }
+.kit-help .w { background: #171a20f7; border: 1px solid var(--accd); border-left: 2px solid var(--acc); box-shadow: 0 .5em 1.6em #000b; padding: .5em .75em .55em; color: var(--muted); }
+.kit-help .w b { display: flex; align-items: center; gap: .5em; font: 600 .78em 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--acc2); margin-bottom: .2em; } .kit-help .w b .ic { font-size: 1.4em; }
+.kit-help .w b i { font-style: normal; font-weight: 400; color: var(--dim); margin-left: auto; letter-spacing: .16em; } .kit-help .w .kw { color: var(--text); font-weight: 600; white-space: normal; }
+.kit-help .cards { display: flex; flex-direction: column; gap: .7em; } .kit-help figure { margin: 0; padding: .55em .6em .6em; background: #171a20f7; border: 1px solid var(--accd); box-shadow: 0 .5em 1.6em #000b; }
+.kit-help figcaption { font: 600 .72em/1.3 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); margin-bottom: .6em; max-width: 19em; }
+.kit-help .cw { zoom: calc(var(--kz) * .8); } .kit-help .cards.many .cw { zoom: calc(var(--kz) * .62); } .kit-help .cards.many { flex-direction: row; flex-wrap: wrap; max-width: 30em; } .kit-help .cards.many figcaption { max-width: 13em; }
+.kit-help.in { position: static; font-size: 1em; } .kit-help.in .w, .kit-help.in figure { box-shadow: none; background: #1d2129; }
 
 /* ---------- a sheet laid over the screen ---------- */
 .kit-veil { position: absolute; inset: 0; z-index: 200; background: rgba(8, 9, 12, .78); display: grid; place-items: center; }

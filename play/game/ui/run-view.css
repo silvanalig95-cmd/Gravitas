@@ -118,16 +118,16 @@
 /* ---------- three roads ---------- */
 .rv-roads > .fl { font-size: 17px; }
 .ways { display: flex; gap: 22px; margin-top: 22px; }
-.way { width: 384px; height: 636px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 14px 30px rgba(0, 0, 0, .5); padding: 10px; display: flex; flex-direction: column; transition: transform .16s; }
-.way:hover { box-shadow: inset 0 0 0 1px var(--acc), 0 0 0 1px var(--acc), 0 18px 40px rgba(0, 0, 0, .6), 0 0 26px rgba(230, 200, 135, .22); transform: translateY(-8px); }
-.way:hover .btn.quiet { background: linear-gradient(var(--acc2), var(--acc)); color: #1b1f26; border-color: var(--acc2); }
+.rv .way { width: 384px; height: 636px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 14px 30px rgba(0, 0, 0, .5); padding: 10px; display: flex; flex-direction: column; transition: transform .16s; }
+.rv .way:hover { box-shadow: inset 0 0 0 1px var(--acc), 0 0 0 1px var(--acc), 0 18px 40px rgba(0, 0, 0, .6), 0 0 26px rgba(230, 200, 135, .22); transform: translateY(-8px); }
+.rv .way:hover .btn.quiet { background: linear-gradient(var(--acc2), var(--acc)); color: #1b1f26; border-color: var(--acc2); }
 .ban { outline: 1px solid #000; } .ban.none { width: 364px; height: 150px; background: #14171c; }
-.way .kind { margin: 14px 8px 3px; display: flex; align-items: center; } .way h3 { font: 600 23px/1.15 'Cinzel', serif; letter-spacing: .06em; color: var(--title); margin: 0 8px; text-transform: uppercase; }
-.way > .fl { margin: 6px 8px 0; font-size: 15.5px; line-height: 1.33; min-height: 42px; }
-.way .sec { margin: 12px 8px 0; border-top: 1px solid var(--line); padding-top: 10px; } .way .sec p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.34; color: var(--muted); }
-.way .gate { display: flex; gap: 14px; align-items: center; margin-top: 8px; min-height: 96px; } .way .gate .t-name { font-size: 14px; } .way .gate .skulls { margin: 6px 0 0; }
-.way .lawname { font: 600 13px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); margin-top: 6px; } .way .law { background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; }
-.way .sec.law p { color: var(--text); } .way .btn { margin-top: auto; font-size: 13px; padding: 15px 18px; }
+.rv .way .kind { margin: 14px 8px 3px; display: flex; align-items: center; } .rv .way h3 { font: 600 23px/1.15 'Cinzel', serif; letter-spacing: .06em; color: var(--title); margin: 0 8px; text-transform: uppercase; }
+.rv .way > .fl { margin: 6px 8px 0; font-size: 15.5px; line-height: 1.33; min-height: 42px; }
+.rv .way .sec { margin: 12px 8px 0; border-top: 1px solid var(--line); padding-top: 10px; } .rv .way .sec p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.34; color: var(--muted); }
+.rv .way .gate { display: flex; gap: 14px; align-items: center; margin-top: 8px; min-height: 96px; } .rv .way .gate .t-name { font-size: 14px; } .rv .way .gate .skulls { margin: 6px 0 0; }
+.rv .way .lawname { font: 600 13px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); margin-top: 6px; } .rv .way .law { background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; }
+.rv .way .sec.law p { color: var(--text); } .rv .way .btn { margin-top: auto; font-size: 13px; padding: 15px 18px; }
 .trail { display: flex; align-items: center; gap: 14px; margin-top: 22px; color: var(--muted); font-size: 15px; } .trail span + span::before { content: '◇'; color: var(--accd); margin-right: 14px; }
 .rv-roads .notes { position: absolute; right: 0; top: 0; text-align: right; } .rv-roads .notes .gives.outs { margin: 0; justify-content: flex-end; } .rv-roads .notes .say { margin: 4px 0 0; }
 
@@ -209,3 +209,48 @@
 .rv-over .tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; } .rv-over .tally > div { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); padding: 14px 18px; display: grid; gap: 4px; }
 .rv-over .tally span { font: 400 10px 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); } .rv-over .tally b { font: 600 28px 'Cinzel', serif; color: var(--title); } .rv-over .tally .score { box-shadow: inset 0 0 0 1px var(--acc); } .rv-over .tally .score b { color: var(--acc2); }
 .menu { display: grid; gap: 12px; width: 340px; } .menu.wide { width: 520px; } .menu p { margin: 0 0 6px; line-height: 1.45; } .menu p b { color: var(--title); font-weight: 600; }
+
+/* ---------- the map: the main screen of a run ---------- */
+/* The painter (map-view.css) fills .rv-map, which lies under every other screen. On the map .rv is clear and lets the pointer through:
+   only the strip of the character, a sheet, or the panel beside a sheet take it. */
+.rv-map { position: absolute; inset: 0; z-index: 0; }
+.rv-map .mv-law { cursor: help; }
+/* the painter's own rule for an <i> in a row (.mv-row b i) also catches its danger marks and lays them out as a block: put right here until map-view.css does it */
+.rv-map .mv-row b i.mv-pips { display: inline-flex; font: inherit; }
+.rv.onmap { display: block; padding: 0; background: none; pointer-events: none; }
+.rv.onmap.sheeted { display: flex; padding: 0 40px; }
+.rv.onmap .rv-veil, .rv.onmap .kit-veil, .rv.onmap .rv-side, .rv.onmap .rv-strip, .rv.onmap .rv-said { pointer-events: auto; }
+.rv.onmap .rv-veil { background: rgba(8, 9, 12, .9); }
+/* tiles of these screens inside the painter's panel */
+.rv.rv-in { position: static; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: 6px 4px; padding: 0; background: none; overflow: visible; vertical-align: top; font-weight: 400; text-align: center; }
+.rv.rv-in span { white-space: normal; } .rv.rv-in .grp { margin: 0; } .rv.rv-in .asks { width: 100%; justify-content: flex-end; }
+.mv-row .term, .mv-row .thing { cursor: help; } .mv-row .term { border-bottom: 1px dotted var(--accd); } .mv-row .ic { font-size: 15px; vertical-align: -.16em; } .mv-row .ic.k-coin { color: #e3bd68; }
+.mv-status p { margin: 0; } .mv-status p + p { margin-top: 6px; } .mv-status .rvm-day b { font: 600 14px 'Cinzel', serif; letter-spacing: .04em; color: var(--acc2); } .mv-status .rvm-land b, .mv-status .rvm-state b { color: var(--title); font-weight: 600; }
+.mv-status .rvm-state { color: var(--muted); } .mv-status .rvm-state .ic { font-size: 15px; vertical-align: -.16em; color: #e3bd68; } .mv-status .rvm-again { margin-top: 10px; width: 100%; }
+/* the character on the map: a strip in the corner */
+.rv-strip { position: absolute; left: 16px; top: 14px; display: flex; align-items: stretch; gap: 16px; padding: 10px 12px 10px 10px; background: linear-gradient(var(--panel), var(--bg2)); box-shadow: inset 0 0 0 1px var(--accd), 0 12px 34px rgba(0, 0, 0, .6); }
+.rv-strip .sface { flex: none; width: 66px; height: 82px; padding: 0; display: grid; place-items: end center; overflow: hidden; background: var(--well); border: 1px solid var(--line); cursor: pointer; } .rv-strip .sface:hover { border-color: var(--acc); } .rv-strip .sface .kit-fig { margin-bottom: -2px; }
+.rv-strip .swho { width: 268px; display: grid; align-content: space-between; gap: 5px; min-width: 0; }
+.rv-strip .sname { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .rv-strip .sname .t-name { font-size: 15.5px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rv-strip .schools { gap: 5px; flex: none; } .rv-strip .sbadge { width: 26px; height: 26px; box-shadow: inset 0 0 0 1px var(--sc, var(--accd)); } .rv-strip .sbadge .ic { font-size: 16px; }
+.rv-strip .hl { display: flex; justify-content: space-between; align-items: baseline; } .rv-strip .hl .t-label { color: var(--acc); cursor: help; } .rv-strip .barnum .val .ic { color: #d77b72; } .rv-strip .health .bar { margin: 4px 0 0; }
+.rv-strip .row { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--muted); font-size: 14px; } .rv-strip .row .ic { font-size: 15px; } .rv-strip .row .pips { margin-left: auto; }
+.rv-strip .sstats { display: grid; grid-template-columns: repeat(3, 74px); gap: 6px; align-content: stretch; } .rv-strip .stat { align-content: center; padding: 6px 0 5px; }
+.rv-strip .slaw { width: 196px; display: grid; align-content: center; gap: 4px; padding: 0 2px 0 14px; border-left: 1px solid var(--line); min-width: 0; }
+.rv-strip .slaw .t-label { color: var(--acc); } .rv-strip .slaw b { font: 600 14.5px/1.2 'Cinzel', serif; letter-spacing: .03em; color: var(--title); justify-self: start; border-bottom: 1px dotted var(--accd); cursor: help; } .rv-strip .slaw i { font-style: italic; color: var(--muted); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rv-strip .sbtn { display: grid; gap: 6px; align-content: center; width: 150px; } .rv-strip .sbtn .btn { width: 100%; padding: 9px 8px; white-space: nowrap; }
+.rv-said { position: absolute; left: 16px; top: 126px; max-width: 620px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 9px 14px; background: rgba(20, 23, 28, .96); box-shadow: inset 0 0 0 1px var(--line), inset 2px 0 0 var(--acc), 0 10px 26px rgba(0, 0, 0, .5); animation: rv-in .2s ease-out; }
+.rv-said b { font: 600 12px 'Cinzel', serif; letter-spacing: .08em; color: var(--title); } .rv-said .gives { gap: 6px; } .rv-said .say { margin: 0; color: var(--text); font-size: 14.5px; }
+/* a town: what it knows, and its services */
+.rv-sheet.town { width: 900px; }
+.rv-sheet.town .tknows { margin: 16px 0 4px; padding: 10px 14px 11px; background: var(--well); border: 1px solid var(--line); border-left: 2px solid var(--acc); } .rv-sheet.town .tknows .t-label { color: var(--acc); cursor: help; border-bottom: 1px dotted var(--accd); } .rv-sheet.town .tknows p { margin: 6px 0 0; }
+.rv-sheet.town .tshops { display: grid; gap: 8px; margin-top: 14px; }
+.tshop { display: flex; align-items: center; gap: 16px; width: 100%; padding: 10px 16px 10px 10px; text-align: left; color: var(--text); font: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 0; cursor: pointer; }
+.tshop:hover, .tshop:focus-visible { border-color: var(--acc); background: var(--panel2); outline: none; } .tshop:hover .tgo { color: #1b1f26; background: linear-gradient(var(--acc2), var(--acc)); }
+.tshop .tface { flex: none; width: 58px; height: 66px; display: grid; place-items: end center; overflow: hidden; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); color: var(--accd); } .rv .tshop .tface > .ic { font-size: 28px; align-self: center; }
+.tshop .tbody { flex: 1; min-width: 0; display: grid; gap: 2px; } .tshop .tbody .t-label { color: var(--acc); } .tshop .tbody b { font: 600 17px 'Cinzel', serif; letter-spacing: .03em; color: var(--title); } .tshop .tbody i { color: var(--muted); font-size: 14.5px; } .tshop .tholds { font-size: 14.5px; }
+.tshop .tgo { flex: none; font: 600 11px 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); border: 1px solid var(--accd); padding: 10px 16px; }
+/* the end of a run on the map */
+.rv-over .tally.three { grid-template-columns: repeat(3, 1fr); } .rv-over .tally.three > div { padding: 18px 22px; box-shadow: inset 0 0 0 1px var(--accd); } .rv-over .tally.three b { font-size: 44px; color: var(--acc2); } .rv-over .tally.three + .tally { margin-top: 12px; }
+.rv-title .small.old { color: #d9a69f; margin-top: 18px; } .rv-title .small.old + .small { margin-top: 6px; }
+.rv-wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; } .rv-wait h1 { font: 400 54px 'Cinzel', serif; letter-spacing: .3em; color: var(--acc2); margin: 0; } .rv-wait p { margin: 0; font-style: italic; color: var(--muted); font-size: 18px; }

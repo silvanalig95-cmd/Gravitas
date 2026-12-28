@@ -1,6 +1,14 @@
 // Gravitas — the simulator. Bots play fights and whole runs so that numbers can be compared before a person plays them.
 //   node play/game/sim.js duels [n] [--world test]   every starting character against every enemy, at three levels
 //   node play/game/sim.js runs [n] [--world test]    whole runs: how deep they get, and what kills them
+//   node play/game/sim.js foes [n] [--grown] [--only a,b] [--levels 0,3,6] [--json file] [--jobs 4]
+//                                                     every enemy round by round: fights won, Health lost, rounds, what the enemy shows a round,
+//                                                     and the share of its rounds that attack, do something else, only gain Guard, or do nothing;
+//                                                     and what each round asks of you: a threat, a set-up that pays, or nothing (a dead round), with the longest run of dead rounds
+//   node play/game/sim.js turns [n] [--only a,b] [--levels 0,3,6]
+//                                                     a deck that plays long turns against every enemy, once played long and once held to 3 cards a round:
+//                                                     which enemies answer a long turn
+// duels and runs print the share of dead rounds as well.
 // The bots are plain. They show which numbers are far out, not how a good player fares.
 'use strict';
 const X = require('./fight.js'), R = require('./run.js');
@@ -19,14 +27,86 @@ const BOTS = {
   plain(S) { const F = S.fight; if (F.ask) return answer(S); const p = plan(S, 60); if (p.first == null) { if (p.v < -1e5 && S.me.nerve > 0 && !F.turn.nerve && F.hand.length && X.nerve(S)) return; return X.endRound(S); } X.play(S, p.first); },
   // plays whatever it can, left to right: the floor
   careless(S) { const F = S.fight; if (F.ask) return X.choose(S, F.hand.slice(0, F.ask.n).map(c => c.uid)); const c = F.hand.find(c => !X.refusal(S, c)); if (c) X.play(S, c.uid); else X.endRound(S); } };
-function playFight(S, bot) { const F = S.fight; let n = 0; while (!F.done && n++ < 600) BOTS[bot || 'plain'](S); if (!F.done) F.done = 'left'; return F.done; }
+// plays long turns: after the play it thinks best, it goes on playing whatever it still can, cheapest first, and ends the round only with nothing left to play
+BOTS.long = S => { const F = S.fight; if (F.ask) return answer(S); const p = plan(S, 60); if (p.first != null) return X.play(S, p.first); const c = F.hand.filter(c => !X.refusal(S, c)).sort((a, b) => X.cost(S, a) - X.cost(S, b))[0]; if (c) return X.play(S, c.uid); X.endRound(S); };
+// plays 3 cards a round at most
+BOTS.three = S => { const F = S.fight; if (F.ask) return answer(S); if (F.turn.played >= 3) return X.endRound(S); const p = plan(S, 60); if (p.first == null) return X.endRound(S); X.play(S, p.first); };
+// A fight played out. tally, if given, counts the enemy's rounds by what they ask of the player (see roundFeel).
+function playFight(S, bot, tally) { const F = S.fight; let n = 0, seen = 0; while (!F.done && n++ < 600) { if (tally && F.round !== seen) { seen = F.round; note(tally, S); } BOTS[bot || 'plain'](S); } if (!F.done) F.done = 'left'; return F.done; }
 
 // ---- duels: one character, fresh, against one enemy ----
-function duel(hero, foe, lvl, n, bot) { const r = { n, won: 0, lost: 0, body: 0, rounds: 0, wounds: 0 };
-  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero), b = S.me.body, w = S.me.deck.length; S.phase = 'place'; X.begin(S, foe, lvl, {}); const how = playFight(S, bot);
+function duel(hero, foe, lvl, n, bot) { const r = { n, won: 0, lost: 0, body: 0, rounds: 0, wounds: 0 }, T = tallyNew();
+  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero), b = S.me.body, w = S.me.deck.length; S.phase = 'place'; X.begin(S, foe, lvl, {}); T.row = 0; const how = playFight(S, bot, T);
     if (how === 'dead') r.lost++; else { if (how !== 'left' && how !== 'yield') r.won++; r.body += b - S.me.body; } r.rounds += S.fight.round; r.wounds += Math.max(0, S.me.deck.length - w); }
-  const alive = n - r.lost; return { win: r.won / n, dead: r.lost / n, body: alive ? r.body / alive : 0, rounds: r.rounds / n, burdens: r.wounds / n }; }
+  const alive = n - r.lost; return { win: r.won / n, dead: r.lost / n, body: alive ? r.body / alive : 0, rounds: r.rounds / n, burdens: r.wounds / n, feel: T }; }
 function duels(heroes, n, levels, bot) { const rows = []; for (const foe of Object.keys(X.FOES)) for (const lvl of levels) { const row = { foe, lvl, boss: !X.FOES[foe].yields && !X.FOES[foe].breakAt }; for (const h of heroes) row[h] = duel(h, foe, lvl, n, bot); rows.push(row); } return rows; }
+
+// ---- the enemy round by round ----
+// What a round of the enemy asks of the player, read from the cards it shows before anything is played:
+//   'threat'  the cards would take Health from a player who plays no Guard, or take coin, cards, Effort or Nerve, or put a Burden in the deck.
+//             Hex, Bleed and Weakened count, and so does Counter: Guard that hits back.
+//   'setup'   no threat, but a set-up that pays: a Wind-up, or a gain that lasts and is not wasted (strength for the rest of the fight, a counted card
+//             where the enemy holds a card that counts, healing below full Health, Fear shaken off, a real card for a deck that is drawn from, a card more a round)
+//   'dead'    everything else: Guard that is gone before anyone attacks into it, healing at full Health, a penalty on something you had no reason to do
+//             (Sneer with no attack beside it), taking coin from an empty purse, a blank.
+// A condition about your Guard is read as "you play no Guard"; a condition about the rest of your turn (whether you attack, how many cards) may fall either way.
+const GUARDED = { youGuard: false, youNoGuard: true, guarded: false }, EITHER = new Set(['attacked', 'noAttack', 'heavyPlayed', 'reached', 'lastCard', 'nerveSpent', 'companionPlayed']), EITHER_N = new Set(['attacks', 'played']);
+function branches(S, e) { const q = e[1], neg = typeof q === 'string' && q[0] === '!', k = typeof q === 'string' ? q.replace(/^!/, '') : null; if (k && k in GUARDED) return [GUARDED[k] !== neg ? e[2] : e[3]]; if (k && EITHER.has(k)) return [e[2], e[3]];
+  if (q && typeof q === 'object' && !Array.isArray(q)) { const key = Object.keys(q)[0]; if (key === 'theirGuard') return [e[3]]; if (EITHER_N.has(key)) return [e[2], e[3]]; } let on; try { on = X.test(S, q, 'foe'); } catch (x) { return [e[2], e[3]]; } return [on ? e[2] : e[3]]; }
+const amount = (S, c, n) => { if (!Array.isArray(n)) return n; if (n[1] === 'played' || n[1] === 'attacks') return (n[0] || 0) + n[2]; try { return X.num(S, n, 'foe', c); } catch (x) { return 1; } };
+function threatens(S, c, fx) { const F = S.fight; return (fx || []).some(e => { const k = e[0];
+  if (k === 'hit') return amount(S, c, e[1]) > 0 || F.foe.bonus > 0; if (k === 'coin') return S.me.coin > 0; if (k === 'drawNext' || k === 'effortNext') return e[1] < 0; if (k === 'nerve') return e[1] < 0 && S.me.nerve > 0;
+  if (k === 'burden' || k === 'hex' || k === 'bleed' || k === 'doom' || k === 'weak') return true; if (k === 'again') return F.discard.some(d => X.def(d).type === e[1]);
+  if (k === 'chance') return threatens(S, c, e[2]) || threatens(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => threatens(S, c, b)); return false; }); }
+const COUNTS = {};   // enemy → does any card it can play count the counted cards (so that a counted card is a set-up)?
+function countsRage(id) { if (id in COUNTS) return COUNTS[id]; const D = X.FOES[id] || {}, ids = new Set([].concat(D.hand || [], (D.deck || []).map(d => d[0]), (D.adds || []).map(a => a[1]), (D.turnFx || []).filter(e => e[0] === 'addCard').map(e => e[1])));
+  for (const c of [...ids]) { let w = (X.CARDS[c] || {}).wind, n = 0; while (w && !ids.has(w) && n++ < 6) { ids.add(w); w = (X.CARDS[w] || {}).wind; } }
+  return COUNTS[id] = [...ids].some(c => { const s = JSON.stringify((X.CARDS[c] || {}).fx || []); return /\["hit",\[-?\d+,"rage"/.test(s) || /\{"rage":/.test(s.replace(/\["if",\{"rage":1\},\[\]/g, '')); }); }
+function setsUp(S, c, fx) { const F = S.fight, f = F.foe, D = X.FOES[f.id] || {}; return (fx || []).some(e => { const k = e[0];
+  if (k === 'bonus') return e[1] > 0; if (k === 'pace') return e[1] > 0; if (k === 'rage') return countsRage(f.id); if (k === 'heal') return f.body < f.max; if (k === 'fear') return e[1] < 0 && f.fear > 0; if (k === 'breakNow') return true;
+  if (k === 'addCard') return (X.CARDS[e[1]] || {}).type !== 'burden' && (f.pace > ((D.hand || []).length ? 1 : 0)); if (k === 'chance') return setsUp(S, c, e[2]) || setsUp(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => setsUp(S, c, b)); return false; }); }
+function roundFeel(S) { const L = S.fight.foe.shown.filter(c => !c.gone); let setup = false; for (const c of L) { const K = X.def(c); if (K.type === 'burden') continue; if (K.counter || threatens(S, c, K.fx)) return 'threat'; if (K.wind || setsUp(S, c, K.fx)) setup = true; } return setup ? 'setup' : 'dead'; }
+// a count of rounds by what they ask, with the longest run of dead rounds in a row inside one fight. Rounds a law of the place made idle are left out.
+const tallyNew = () => ({ rounds: 0, threat: 0, setup: 0, dead: 0, run: 0, twice: 0, row: 0 });
+function note(T, S) { const F = S.fight; if (F.round === 1) T.row = 0; if (F.foe.shown.length && F.foe.shown.every(c => c.gone)) return; const k = roundFeel(S); T.rounds++; T[k]++; if (k === 'dead') { T.row++; if (T.row === 2) T.twice++; T.run = Math.max(T.run, T.row); } else T.row = 0; return k; }
+const tallyAdd = (a, b) => { for (const k of ['rounds', 'threat', 'setup', 'dead', 'twice']) a[k] += b[k]; a.run = Math.max(a.run, b.run); return a; };
+// What a round of the enemy is to the player, read from the cards it shows before anything is played:
+//   'attack'   a card that deals damage is shown (what your cards mean by "the enemy attacks", a Ranged attack included)
+//   'other'    no attack, but something that matters: a Wind-up, a Counter, a Burden, Hex, coin, healing, a lasting bonus
+//   'guard'    nothing but Guard
+//   'nothing'  nothing at all
+// An effect counts only if it would do something as the fight stands: healing at full Health, taking coin from an empty purse and the like do not.
+const YOURS = new Set(['youGuard', 'youNoGuard', 'attacked', 'noAttack', 'heavyPlayed', 'reached', 'lastCard', 'guarded']), OWN = new Set(['attacks', 'played', 'theirGuard', 'guard', 'coin']);
+function matters(S, c, fx) { const F = S.fight, f = F.foe; return (fx || []).some(e => { const k = e[0];
+  if (k === 'guard') return false; if (k === 'heal') return f.body < f.max; if (k === 'coin') return S.me.coin > 0; if (k === 'nerve') return S.me.nerve > 0; if (k === 'fear') return f.fear > 0;
+  if (k === 'again') return F.discard.some(d => X.def(d).type === e[1]); if (k === 'chance') return matters(S, c, e[2]) || matters(S, c, e[3]);
+  if (k === 'if') { const q = e[1], yours = typeof q === 'string' ? YOURS.has(q.replace(/^!/, '')) : !Array.isArray(q) && OWN.has(Object.keys(q)[0]); if (yours) return matters(S, c, e[2]) || matters(S, c, e[3]); let on = false; try { on = X.test(S, q, 'foe'); } catch (x) { return true; } return matters(S, c, on ? e[2] : e[3]); }
+  return true; }); }
+function roundKind(S) { const F = S.fight, L = F.foe.shown.filter(c => !c.gone); if (X.foeAttacks(S)) return 'attack'; let guard = false;
+  for (const c of L) { const K = X.def(c); if (K.type === 'burden') continue; if (K.wind || K.counter || matters(S, c, K.fx)) return 'other'; if ((K.fx || []).some(e => e[0] === 'guard')) guard = true; } return guard ? 'guard' : 'nothing'; }
+// A character as it might stand at a level, for fights above level 0: more Health, higher Might and Finesse, and upgraded cards. A rough stand-in for a run's growth, not a measure of it.
+function grow(S, lvl) { const m = S.me, up = lvl >= 7 ? 1 : lvl >= 5 ? .5 : 0, a = lvl >= 7 ? 6 : lvl >= 5 ? 5 : lvl >= 3 ? 4 : 0; m.max += Math.round(1.75 * Math.min(8, lvl)); m.body = m.max; m.attr.might += a; m.attr.finesse += a; if (lvl >= 5) m.attr.wits += 2;
+  let n = 0; for (const c of m.deck) if (X.CARDS[c.id].up && (n++ % 2 === 0 ? up > 0 : up >= 1)) c.up = true; return S; }
+// One character against one enemy, n fights, every round logged. opts: { grown, bot, log(S, kind) }
+function profile(hero, foe, lvl, n, opts) { opts = opts || {}; const r = { n, won: 0, dead: 0, lost: 0, rounds: 0, shown: 0, worst: 0, kinds: { attack: 0, other: 0, guard: 0, nothing: 0 }, strikes: 0, unchosen: 0, played: 0 }, hand = ((X.FOES[foe] || {}).hand || []).length > 0, T = tallyNew();
+  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero); if (opts.grown) grow(S, lvl); if (opts.build) opts.build(S, lvl); const b = S.me.body; S.phase = 'place'; X.begin(S, foe, lvl, {}); const F = S.fight; let seen = 0, steps = 0, prepared = null, stalled = false;
+    while (!F.done && steps++ < 600) { if (F.round !== seen) { seen = F.round; const k = roundKind(S), feel = note(T, S); r.kinds[k]++; r.rounds++; if (X.foeStrikes(S)) r.strikes++; const inc = X.preview(S).incoming; r.shown += inc; r.worst = Math.max(r.worst, inc);
+        if (hand && !F.foe.shown.some(c => c.chosen) && !(F.foe.shown[0] && F.foe.shown[0].forced && (stalled || F.foe.shown[0].id === prepared))) r.unchosen++;
+        prepared = null; for (const c of F.foe.shown) if (X.def(c).wind) prepared = X.def(c).wind; if (opts.log) opts.log(S, k, feel); }
+      const was = F.turn.played, at = F.round; BOTS[opts.bot || 'plain'](S); stalled = F.foe.stalled; if (F.round === at && F.turn.played > was) r.played += F.turn.played - was; }
+    if (!F.done) F.done = 'left'; if (F.done === 'dead') r.dead++; else if (F.done !== 'left' && F.done !== 'yield') r.won++; r.lost += Math.min(b, b - S.me.body); }
+  const R_ = Math.max(1, r.rounds), share = k => r.kinds[k] / R_; return { n, win: r.won / n, dead: r.dead / n, lost: r.lost / n, rounds: r.rounds / n, shown: r.shown / R_, worst: r.worst, attack: share('attack'), other: share('other'), guard: share('guard'), nothing: share('nothing'), strikes: r.strikes / R_, unchosen: r.unchosen, total: r.rounds,
+    threat: T.threat / Math.max(1, T.rounds), setup: T.setup / Math.max(1, T.rounds), deadRounds: T.dead / Math.max(1, T.rounds), deadRun: T.run, deadTwice: T.twice, played: r.played / R_ }; }
+function profiles(heroes, foes, n, levels, opts) { const rows = []; for (const foe of foes) for (const lvl of levels) { const row = { foe, lvl, by: {} }; for (const h of heroes) row.by[h] = profile(h, foe, lvl, n, opts); rows.push(row); } return rows; }
+// one enemy at one level over all characters: the means, with rounds weighted by how many were played
+function sum(row) { const L = Object.values(row.by), m = k => L.reduce((t, x) => t + x[k], 0) / L.length, T = L.reduce((t, x) => t + x.total, 0) || 1, w = k => L.reduce((t, x) => t + x[k] * x.total, 0) / T;
+  return { win: m('win'), dead: m('dead'), lost: m('lost'), rounds: m('rounds'), shown: w('shown'), worst: Math.max(...L.map(x => x.worst)), attack: w('attack'), other: w('other'), guard: w('guard'), nothing: w('nothing'), strikes: w('strikes'), unchosen: L.reduce((t, x) => t + x.unchosen, 0), total: T,
+    threat: w('threat'), setup: w('setup'), deadRounds: w('deadRounds'), deadRun: Math.max(...L.map(x => x.deadRun || 0)), deadTwice: L.reduce((t, x) => t + (x.deadTwice || 0), 0), played: w('played') }; }
+// A deck that plays long turns: the Penitent with cheap cards and cards that draw, as a run might leave it. For the question which enemies answer a long turn.
+const CYCLER = ['quick', 'sleight', 'bitedown', 'headbutt', 'response', 'response', 'amen', 'lesson', 'brace', 'grit', 'pommel', 'turnblade'];
+function cycler(S, lvl) { for (const id of CYCLER) if (X.CARDS[id]) S.me.deck.push({ id }); S.me.max += 6 + Math.round(1.75 * Math.min(8, lvl || 0)); S.me.body = S.me.max; return S; }
+// every enemy against that deck, once played long and once held to 3 cards a round
+function turns(foes, n, levels) { const rows = []; for (const foe of foes) for (const lvl of levels) { const o = { foe, lvl }; for (const bot of ['long', 'three']) o[bot] = profile('penitent', foe, lvl, n, { bot, build: cycler }); rows.push(o); } return rows; }
 
 // ---- whole runs ----
 const rate = c => { const K = X.def(c); return K.tier * 2 + (K.type === 'power' ? 1 : 0) + (c.trophy ? 2 : 0) + (K.school === 'common' ? 0 : .5); };
@@ -46,16 +126,29 @@ function runStep(S, r, bot) { const one = l => l[Math.floor(r() * l.length)], m 
   if (S.phase === 'roads') return R.takeRoad(S, Math.floor(r() * S.roads.length));
   if (S.phase === 'place') return R.enter(S, Math.floor(r() * S.place.cols[S.place.at].nodes.length));
   throw new Error('Nothing to do in phase ' + S.phase); }
-function playRun(seed, hero, bot, max) { let a = seed * 7919 + 1; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }, S = R.newRun(seed, hero); let last = null;
-  for (let n = 0; n < (max || 20000) && !S.over; n++) { if (S.fight && !S.fight.done) last = { foe: S.fight.foe.id, place: S.place.kind, kind: S.ctx && S.ctx.kind }; runStep(S, r, bot || 'plain'); }
-  return { depth: S.depth, over: S.over, last, deck: S.me.deck.length, coin: S.me.coin, stats: S.stats, alive: !S.over }; }
+function playRun(seed, hero, bot, max) { let a = seed * 7919 + 1; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }, S = R.newRun(seed, hero), T = tallyNew(), by = {}; let last = null, seen = null;
+  for (let n = 0; n < (max || 20000) && !S.over; n++) { if (S.fight && !S.fight.done) { last = { foe: S.fight.foe.id, place: S.place.kind, kind: S.ctx && S.ctx.kind }; const F = S.fight; if (seen !== F || F.round !== F.simRound) { seen = F; F.simRound = F.round; const t = by[F.foe.id] = by[F.foe.id] || tallyNew(); note(t, S); } } runStep(S, r, bot || 'plain'); }
+  for (const t of Object.values(by)) tallyAdd(T, t); return { depth: S.depth, over: S.over, last, deck: S.me.deck.length, coin: S.me.coin, stats: S.stats, alive: !S.over, feel: T, feelBy: by }; }
 
-module.exports = { BOTS, plan, playFight, duel, duels, runStep, playRun };
+module.exports = { BOTS, plan, playFight, duel, duels, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();
-  if (mode === 'duels') { console.log(pad('enemy', 20) + pad('lvl', 4) + heroes.map(h => pad(h + ': wins  Body lost  rounds', 34)).join('')); for (const row of duels(heroes, n || 40, [0, 3, 6], 'plain')) console.log(pad(row.foe, 20) + pad(row.lvl, 4) + heroes.map(h => pad(`${pct(row[h].win)}   ${row[h].body.toFixed(1).padStart(5)}   ${row[h].rounds.toFixed(1).padStart(5)}` + (row[h].dead > .2 ? `   dies ${pct(row[h].dead).trim()}` : ''), 34)).join('')); }
-  else { for (const bot of ['plain', 'careless']) for (const h of heroes) { const runs = n || 60, depth = [], dead = {}, where = {}; let fights = 0; for (let i = 0; i < runs; i++) { const o = playRun(i + 1, h, bot, 30000); depth.push(o.depth); fights += o.stats.fights; if (o.over && o.last) { dead[o.last.foe] = (dead[o.last.foe] || 0) + 1; where[o.last.kind] = (where[o.last.kind] || 0) + 1; } }
+  if (mode === 'duels') { console.log(pad('enemy', 20) + pad('lvl', 4) + heroes.map(h => pad(h + ': wins  Body lost  rounds', 34)).join('')); for (const row of duels(heroes, n || 40, [0, 3, 6], 'plain')) console.log(pad(row.foe, 20) + pad(row.lvl, 4) + heroes.map(h => pad(`${pct(row[h].win)}   ${row[h].body.toFixed(1).padStart(5)}   ${row[h].rounds.toFixed(1).padStart(5)}` + (row[h].dead > .2 ? `   dies ${pct(row[h].dead).trim()}` : ''), 34)).join('') + (() => { const T = heroes.reduce((t, h) => tallyAdd(t, row[h].feel), tallyNew()); return `dead rounds ${pct(T.dead / Math.max(1, T.rounds))}, longest run ${T.run}`; })()); }
+  else if (mode === 'turns') { const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : null; }, levels = (opt('levels') || '0,3,6').split(',').map(Number), ids = opt('only') ? opt('only').split(',') : Object.keys(X.FOES), rows = turns(ids, n || 40, levels);
+    if (opt('json')) require('fs').writeFileSync(opt('json'), JSON.stringify({ n: n || 40, levels, rows }));
+    console.log(pad('enemy', 18) + pad('lvl', 4) + 'long turns: wins  lost rounds cards/round | 3 cards: wins  lost rounds cards/round | lost more by the long turn');
+    for (const o of rows) { const a = o.long, b = o.three; console.log(pad(o.foe, 18) + pad(o.lvl, 4) + `            ${pct(a.win)} ${a.lost.toFixed(1).padStart(5)} ${a.rounds.toFixed(1).padStart(5)}       ${a.played.toFixed(1).padStart(5)} |          ${pct(b.win)} ${b.lost.toFixed(1).padStart(5)} ${b.rounds.toFixed(1).padStart(5)}       ${b.played.toFixed(1).padStart(5)} | ${(a.lost - b.lost >= 0 ? '+' : '') + (a.lost - b.lost).toFixed(1)}`); } }
+  else if (mode === 'foes') { const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : null; }, grown = args.includes('--grown'), levels = (opt('levels') || '0,3,6').split(',').map(Number), only = opt('only'), ids = only ? only.split(',') : Object.keys(X.FOES), jobs = +(opt('jobs') || 1), N = n || 40;
+    const show = rows => { console.log(pad('enemy', 18) + pad('lvl', 4) + heroes.map(h => pad(h + ': wins lost rounds', 30)).join('') + 'all: wins  lost rounds  shown worst | attack other guard nothing | threat set-up dead, longest run of dead rounds');
+      for (const row of rows) { const a = sum(row); console.log(pad(row.foe, 18) + pad(row.lvl, 4) + heroes.map(h => pad(`${pct(row.by[h].win)}  ${row.by[h].lost.toFixed(1).padStart(5)}  ${row.by[h].rounds.toFixed(1).padStart(5)}`, 30)).join('') + `     ${pct(a.win)} ${a.lost.toFixed(1).padStart(5)} ${a.rounds.toFixed(1).padStart(5)}  ${a.shown.toFixed(1).padStart(5)} ${String(a.worst).padStart(5)} |  ${pct(a.attack)}  ${pct(a.other)}  ${pct(a.guard)}  ${pct(a.nothing)} |  ${pct(a.threat)}  ${pct(a.setup)}  ${pct(a.deadRounds)}  ${a.deadRun}`); } };
+    const done = rows => { if (opt('json')) require('fs').writeFileSync(opt('json'), JSON.stringify({ n: N, grown, levels, rows })); else show(rows); console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`); };
+    if (jobs > 1) { const { spawn } = require('child_process'), os = require('os'), path = require('path'), parts = Array.from({ length: jobs }, () => []); ids.forEach((id, i) => parts[i % jobs].push(id)); let left = 0; const got = [];
+      parts.forEach((p, i) => { if (!p.length) return; left++; const f = path.join(os.tmpdir(), `gravitas-foes-${process.pid}-${i}.json`), a = [__filename, 'foes', String(N), '--only', p.join(','), '--levels', levels.join(','), '--json', f].concat(grown ? ['--grown'] : [], wi >= 0 ? ['--world', args[wi + 1]] : []);
+        spawn(process.execPath, a, { stdio: ['ignore', 'ignore', 'inherit'] }).on('exit', () => { got.push(...JSON.parse(require('fs').readFileSync(f, 'utf8')).rows); require('fs').unlinkSync(f); if (!--left) done(got.sort((x, y) => ids.indexOf(x.foe) - ids.indexOf(y.foe) || x.lvl - y.lvl)); }); }); return; }
+    done(profiles(heroes, ids, N, levels, { grown, bot: opt('bot') || 'plain' })); return; }
+  else { for (const bot of ['plain', 'careless']) for (const h of heroes) { const runs = n || 60, depth = [], dead = {}, where = {}, T = tallyNew(), by = {}; let fights = 0; for (let i = 0; i < runs; i++) { const o = playRun(i + 1, h, bot, 30000); depth.push(o.depth); fights += o.stats.fights; tallyAdd(T, o.feel); for (const [k, t] of Object.entries(o.feelBy)) tallyAdd(by[k] = by[k] || tallyNew(), t); if (o.over && o.last) { dead[o.last.foe] = (dead[o.last.foe] || 0) + 1; where[o.last.kind] = (where[o.last.kind] || 0) + 1; } }
       depth.sort((a, b) => a - b); const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k} ${v}`).join(', ');
-      console.log(`${pad(bot, 9)} ${pad(h, 10)} places passed: median ${depth[runs >> 1]}, best ${depth[runs - 1]}, worst ${depth[0]}; fights a run ${(fights / runs).toFixed(1)}; killed by: ${top(dead)}; at: ${top(where)}`); } }
+      console.log(`${pad(bot, 9)} ${pad(h, 10)} places passed: median ${depth[runs >> 1]}, best ${depth[runs - 1]}, worst ${depth[0]}; fights a run ${(fights / runs).toFixed(1)}; killed by: ${top(dead)}; at: ${top(where)}`);
+      console.log(`${pad('', 20)} enemy rounds: threat ${pct(T.threat / Math.max(1, T.rounds)).trim()}, set-up ${pct(T.setup / Math.max(1, T.rounds)).trim()}, dead ${pct(T.dead / Math.max(1, T.rounds)).trim()}; longest run of dead rounds ${T.run}; most dead rounds: ${Object.entries(by).filter(e => e[1].dead).sort((a, b) => b[1].dead / b[1].rounds - a[1].dead / a[1].rounds).slice(0, 5).map(([k, t]) => `${k} ${pct(t.dead / t.rounds).trim()}`).join(', ') || 'none'}`); } }
   console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`); }

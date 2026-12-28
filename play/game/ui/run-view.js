@@ -20,6 +20,7 @@ const FRAME = '<path d="M7 3.5h10v17H7z"/>', DAGGER = '<path d="M12 21.5 9.8 12h
 const SYMBOLS = {
   upgrade: FRAME + '<path d="M12 16.5v-8M9 11.5l3-3 3 3"/>', remove: FRAME + '<path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/>', held: FRAME + '<path d="M9.8 13V11a2.2 2.2 0 014.4 0v2M9 13h6v3.8H9z"/>',
   mend: '<path d="M5.5 10h13l2 10h-17zM9 10V7.5a3 3 0 016 0V10"/><path d="M8.5 15l2.5 2.5 4.5-5"/>',
+  sight: '<path d="M2.5 12c2.6-4.2 5.8-6.3 9.5-6.3s6.9 2.1 9.5 6.3c-2.6 4.2-5.8 6.3-9.5 6.3S5.1 16.2 2.5 12z"/><circle cx="12" cy="12" r="2.7"/>',
   leave: '<circle cx="9" cy="7.5" r="3"/><path d="M3.5 19.5c0-3.6 2.4-6 5.5-6 1.2 0 2.3.4 3.2 1M14.5 17.5h6M18 15l2.5 2.5L18 20"/>', foul: DAGGER,
   // the schools
   's-oath': '<path d="M12 2.5l1.6 2.2v10.2h-3.2V4.7zM7.5 15h9M12 15v4.2"/><circle cx="12" cy="20.4" r="1.2"/>',
@@ -51,8 +52,19 @@ K.tip.use(spec => { const D = LIVE.D, S = LIVE.S(); if (!D || !spec || typeof sp
   return null; });
 
 function start(el, opts) {
-  const R = root.Run, X = root.Fight, D = opts.data, A = opts.art || (() => null), store = opts.store || { load: () => null, save() {}, clear() {} };
-  let S = null, fight = null, ui = { sel: null, sheet: null, hero: Object.keys(D.heroes)[0], seen: null };
+  const R = root.Run, X = root.Fight, D = opts.data, A = opts.art || (() => null), page = opts.store || { load: () => null, save() {}, clear() {} };
+  // Saves. A run on the map is version 2 of a saved game. The page's store reads version 1 only (a run through places), so a run on the
+  // map is kept here under a key of its own, and the page's store is asked only whether a run of version 1 lies there (the title says
+  // that such a run cannot be continued). When the page's store keeps version 2 itself, `own` can go.
+  const mapRuns = () => !!(R.D.world && R.D.land && root.MapView);
+  const KEY2 = 'gravitas.run.v2.' + (() => { let h = 5381; for (const ch of Object.keys(X.CARDS).sort().join() + '|' + Object.keys(X.FOES).sort().join()) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); })();
+  const own = !opts.store ? { load: () => null, save() {}, clear() {} } : { load() { try { const s = JSON.parse(root.localStorage.getItem(KEY2) || 'null'); return s && s.v === 2 && s.map && D.heroes[s.me.hero] ? s : null; } catch (e) { return null; } },
+    save(s) { try { root.localStorage.setItem(KEY2, JSON.stringify(s)); } catch (e) { /* no storage here: the run lives while the page does */ } }, clear() { try { root.localStorage.removeItem(KEY2); } catch (e) { /* nothing to clear */ } } };
+  // (the page's store also tells the kit the seed of the run, for the choice among finished pictures: the same is done here)
+  const look = seed => { if (K.look) K.look(seed); };
+  const store = { load: () => { if (!mapRuns()) return page.load(); if (!S) look(null); return own.load(); }, save: s => { if (!s || !s.map) return page.save(s); look(s.seed); own.save(s); }, clear: () => (S && S.map) || mapRuns() ? own.clear() : page.clear() };
+  let S = null, fight = null, ui = { sel: null, sheet: null, hero: Object.keys(D.heroes)[0], seen: null, moving: false, target: null, said: null };
+  const mapEl = doc.createElement('div'); mapEl.className = 'rv-map'; mapEl.style.display = 'none'; el.appendChild(mapEl);   // the map lies under every other screen
   const rv = doc.createElement('div'); rv.className = 'rv'; el.appendChild(rv);
   K.config({ art: opts.art, state: () => S }); if (D.glossary && K.learn) K.learn(D.glossary);   // the words of the game, so that every term explains itself
   LIVE.D = D; LIVE.S = () => S; LIVE.slots = R.SLOTS;
@@ -81,16 +93,16 @@ function start(el, opts) {
     return `<span class="tl t${o.dim ? ' dim' : ''}"${K.tip(Object.assign({ rvTrait: id, t: o.t }, c ? { card: c } : null))}><span class="sq">${ic('trait')}${o.tag ? `<i class="tg">${o.tag}</i>` : ''}</span><span class="cap">${esc(G.name)}</span></span>`; };
   const schoolTile = (id, t) => { const G = D.schools[id]; return G ? `<span class="tl s sc-${esc(id)}"${K.tip({ rvSchool: id, t })}><span class="sq">${ic(schoolIc(id))}</span><span class="cap">${esc(G.name)}</span></span>` : ''; };
   const group = (head, body, cls, tip) => `<span class="grp${cls ? ' ' + cls : ''}"><span class="gh"${K.tip(tip)}>${head}</span><span class="gbody">${body || '<span class="nil">Nothing</span>'}</span></span>`;
-  const CARRY = { noGate: 'No fight at the next gate', gateIdle: 'A slow start at the next gate', noHeal: 'No healing', noDread: 'No Dread' };
+  const CARRY = { noGate: 'No fight at the next gate', gateIdle: 'A slow start at the next gate', noHeal: 'No healing', noDread: 'No Dread' }, CARRY_MAP = { noGate: 'The next enemy lets you pass', gateIdle: 'A slow start for your next enemy', noHeal: 'No healing', noDread: 'No Dread' };
   // one thing of the list Run.gives returns
   function tile(it) { const n = it.n, sg = K.signed, val = (sym, kc, num, cap, word) => box(`v ${kc}${it.bad ? ' bad' : ''}`, `${ic(sym)}<b>${num}</b>`, cap, { h: cap, t: it.text, words: word && gl(word) ? [word] : undefined });
     const sign = (sym, cap, cls, tag) => box(`i${cls ? ' ' + cls : ''}${it.bad ? ' bad' : ''}`, ic(sym), esc(cap), { h: cap, t: it.text }, tag);
     switch (it.k) {
       case 'coin': return val('coin', 'k-coin', sg(n), 'Coin', 'coin');
       case 'body': return val('body', 'k-body', sg(n), 'Health', 'health');
-      case 'max': return val('max', 'k-body', sg(n), 'Greatest Health', 'health');
+      case 'max': return val('max', 'k-body', sg(n), 'Maximum Health', 'health');
       case 'nerve': return val('nerve', 'k-nerve', it.full ? 'All' : sg(n), 'Nerve', 'nerve');
-      case 'nerveMax': return val('nerve', 'k-nerve', sg(n), 'Greatest Nerve', 'nerve');
+      case 'nerveMax': return val('nerve', 'k-nerve', sg(n), 'Maximum Nerve', 'nerve');
       case 'attr': return val(it.id, 'k-attr', sg(n), esc(attrName(it.id)), it.id);
       case 'card': return it.id ? cardTile(it.id, it.up) : backTile(it.tier, `${K.RARITY[it.tier || 0]} card`, it.text);
       case 'burden': return it.id ? cardTile(it.id, false, { n, bad: true }) : box('i bad', ic('burden'), esc(plural(n, 'Burden')), { h: plural(n, 'Burden'), t: it.text, words: gl('burden') ? ['burden'] : undefined });
@@ -110,7 +122,8 @@ function start(el, opts) {
       case 'mend': { const name = it.id === 'any' ? 'Burden' : (X.CARDS[it.id] || { name: it.id }).name; return sign('mend', n === 'all' ? `Every ${name}` : `${n} ${name}${n === 1 ? '' : 's'}`, 'good', 'Removed'); }
       case 'schools': return sign('s-any', 'A new school');
       case 'school': return it.id ? schoolTile(it.id, it.text) : sign('s-any', 'A new school');
-      case 'carry': return sign('flag', CARRY[it.id] || 'At the next place');
+      case 'carry': return sign('flag', (S && S.map ? CARRY_MAP : CARRY)[it.id] || 'At the next place');
+      case 'reveal': return sign('sight', it.level >= 3 ? `What ${plural(n, 'site')} ${n === 1 ? 'holds' : 'hold'}` : `${plural(n, 'site')} shown on the map`, 'good');
       case 'fight': { const f = it.foe && D.foes[it.foe], src = f && f.fig ? A('figure', f.fig) : null, cap = it.none ? 'No fight' : f ? f.name : 'A fight', t = [it.text].concat(it.rules || []);
         const me = f ? `<span class="tl fo bad"${K.tip({ rvFoe: it.foe, t })}><span class="sq pic por">${px(src, 96, 128, 1, 'fight', [-21, -8])}</span><span class="cap">${esc(cap)}</span></span>` : box(`i fo${it.none ? '' : ' bad'}`, ic(it.none ? 'none' : 'fight'), esc(cap), { h: cap, t });
         return me + (it.win && it.win.length ? group('If you win', tiles(it.win), 'win') : ''); }
@@ -191,8 +204,108 @@ function start(el, opts) {
         <h3>Gear</h3><div class="cinv">${Object.keys(R.SLOTS).map(s => gearSlot(s, 104, true)).join('')}</div>
         <h3>Followers<span>${m.followers.length} of ${cap}</span></h3><div class="cfols">${Array.from({ length: Math.max(cap, 1) }, (_, i) => followerSlot(m.followers[i], 104, true)).join('')}</div></div></div>` }); }
 
+  // ------------------------------------------------------------------------------------------------ the map: the main screen of a run
+  // The painter (ui/map-view.js) draws the continent in an element of its own, under these screens: render() builds .rv anew each time
+  // and must not build the map anew with it. Sheets and the fight lie over the map. With no sheet open, only the strip of the character
+  // does. The painter asks these screens what the player knows of a site (know), what to say of it (describe), and what to say of where
+  // the player stands (status); it tells them when the player travels or makes camp.
+  let mapView = null, mapW = null, mapSig = '';
+  const onMap = () => !!(S && !S.over && S.map && root.MapView && R.world(S));
+  const mapFree = () => onMap() && !fight && !ui.moving && !ui.sheet && !ui.fault && !S.modal && !S.pending && !S.fight && !S.map.busy;
+  const sigOf = () => { const M = S.map, m = S.me; let k = 0; for (const id in M.seen) k += M.seen[id]; return [M.at, M.day, k, M.dealt, Object.keys(M.done).length, M.lords, m.body, m.max, m.nerve, m.coin, S.carry.noHeal ? 1 : 0, S.modal ? 1 : 0].join(); };
+  function showMap() { const W = R.world(S), fast = !!opts.fast;
+    if (!mapView || mapW !== W) { dropMap(); mapW = W; mapEl.style.display = ''; const A2 = W.fake && root.MapFake ? root.MapFake : root.World || {};
+      mapView = root.MapView.mount(mapEl, { W, at: S.map.at, biomes: A2.BIOMES, sea: A2.SEA, know: s => S && S.map ? R.know(S, s.id) : 0, describe, status, onTravel, onCamp }); mapSig = sigOf(); }
+    mapEl.style.visibility = ''; const sig = sigOf(), at = S.map.at;
+    // the marker follows the rules: after a yielded fight it walks back along the way it came
+    if (mapView.at !== at) { if (ui.target !== at) { ui.target = at; mapSig = sig; mapView.set({ at, instant: fast }).then(() => { if (ui.target === at) ui.target = null; }); } }
+    else if (sig !== mapSig) { mapSig = sig; mapView.refresh(); } }
+  function dropMap() { if (mapView) mapView.destroy(); mapView = null; mapW = null; mapSig = ''; ui.target = null; ui.moving = false; ui.said = null; mapEl.style.display = 'none'; }
+  // what just happened on the map, to say under the strip: what a camp gave, or that the enemies have grown
+  const sayNote = lead => { const out = (S.note || []).filter(Boolean), html = outTiles(out); ui.said = lead || html ? { lead: lead || '', html } : null; };
+  // The player goes to a neighbouring site. The rules settle it at once; the marker walks the way first, and then the sheet or the fight opens.
+  function onTravel(site) { if (!mapFree() || !site) return; const id = site.id; if (!R.travel(S, id)) return; K.tip.hide(); ui.said = null; if ((S.note || []).some(o => o && o.say)) sayNote(''); store.save(S); heard();
+    ui.moving = true; ui.target = S.map.at; mapSig = sigOf(); const there = () => { ui.moving = false; ui.target = null; settle(); };
+    mapView.set({ at: S.map.at, instant: !!opts.fast }).then(there, there); }
+  function onCamp() { if (!mapFree() || R.campOff(S)) return; if (!R.camp(S)) return; sayNote(`You made camp for ${plural(R.CAMP.days, 'day')}.`); heard(); settle(); }
+
+  const SORT = { healer: 'A healer', rest: 'A place to rest', smith: 'A smith', trader: 'A trader', trainer: 'A trainer', shrine: 'A shrine' };
+  const inl = html => html ? `<span class="rv rv-in">${html}</span>` : '';      // tiles of these screens inside the painter's panel
+  const foeName = id => { const f = D.foes[id]; return f ? `<span class="thing"${K.tip({ rvFoe: id, t: [f.habit, f.plays].filter(Boolean) })}>${esc(f.name)}</span>` : 'An enemy'; };
+  const range = (t, word) => !t ? '' : t[0] === t[1] ? `${K.RARITY[t[0]]} ${word}` : `${K.RARITY[t[0]]} to ${K.RARITY[t[1]]} ${word}`;
+  // what a fight pays, in words: coin by the enemy's level, cards to choose from, gear, a trophy
+  function paysWords(p, lvl) { if (!p) return ''; const bits = [`${ic('coin', 'k-coin')} <b>${p.coin[0] + p.coin[1] * lvl}</b> coin`];
+    if (p.cards && p.cards.n) bits.push(`<span class="term"${K.tip({ h: 'Cards on offer', t: `If you win, you are offered ${plural(p.cards.n, 'card')} (${range(p.cards.tier, p.cards.n === 1 ? 'card' : 'cards')}) and may add 1 of them to your deck.` })}>1 of ${plural(p.cards.n, 'card')}</span>`);
+    if (p.gear && p.gear.n) bits.push(`<span class="term"${K.tip({ h: 'Gear on offer', t: `If you win, you are offered ${plural(p.gear.n, 'piece')} of gear (${range(p.gear.tier, 'gear')}) and may take 1 of them.` })}>1 of ${plural(p.gear.n, 'piece')} of gear</span>`);
+    if (p.trophy >= 1) bits.push(`<span class="term"${K.tip({ h: 'A trophy', t: 'If you slay the enemy, 1 of the enemy’s own cards is among the cards you are offered.' })}>a trophy</span>`);
+    return bits.join(', '); }
+  const levelRow = (base, grown) => [`Enemy level`, `<span class="term"${K.tip({ h: 'Enemy level', t: [`This site is level ${base}.`, grown ? `All enemies have grown ${plural(grown, 'level')} in the days gone.` : 'No enemy has grown yet.', R.days(S).text.replace(/^Day \d+\. /, '')] })}>${base + grown}</span>`];
+  // What the panel of the map says of a site. An unknown site: only that something is there. A known kind: what kind. Known contents:
+  // what land.js deals there. Always the land and its law, and (by the painter) the way there and its days.
+  function describe(s) { if (!S || !S.map) return {}; const v = R.sight(S, s.id); if (!v) return {}; const L = v.land, P = L && D.places[L.kind], d = v.holds, grown = R.decline(S), out = { rows: [], notes: [] };
+    if (L) { out.land = { name: L.name, kind: P ? P.name : '' }; if (L.law && L.law.name) out.law = { name: L.law.name, text: L.law.short }; }
+    const lordDown = !!(L && L.lordDown), foe = v.kind === 'fight' || v.kind === 'elite' || v.kind === 'lord', town = v.kind === 'town', service = v.kind === 'service';
+    if (v.here) { const m = S.me, heal = S.carry.noHeal ? 0 : Math.min(m.max - m.body, Math.ceil(m.max / R.CAMP.part)), nerve = Math.min(m.nerveMax - m.nerve, R.CAMP.nerve), off = R.campOff(S);
+      out.text = S.map.busy ? '' : !v.done ? 'The door here is still shut. You may go to it again, or travel on and come back later.' : d && (town || service || s.kind === 'start') ? d.holds : 'You have dealt with this site.';
+      if (d && d.title && !s.name && (town || service)) out.title = d.title;
+      out.camp = { off: !!off || !mapFree(), label: `Make camp · ${plural(R.CAMP.days, 'day')}`, hint: `${heal ? `You heal ${heal} Health` : S.carry.noHeal ? R.carryWords(S, 'noHeal').replace(/\.$/, '') : 'Your Health is full'}${nerve ? `${heal ? ' and' : '. You'} regain ${nerve} Nerve` : ''}. ${plural(R.CAMP.days, 'day')} pass.` };
+      if (!v.done && !S.map.busy) out.notes.push({ text: 'You can make camp only on a site you have dealt with.' });
+      if (lordDown) out.notes.push({ text: 'The lord of this land is beaten.', good: true });
+      return out; }
+    if (v.level < 2) { if (lordDown) out.notes.push({ text: 'The lord of this land is beaten.', good: true }); return out; }
+    if (v.done) { if (d && (town || service)) { out.text = `${d.holds} You have been here, and you can enter again.`; if (d.title && !s.name) out.title = d.title; } return out; }
+    // ---- the kind is known ----
+    if (foe) { if (v.kind === 'lord' && lordDown) out.notes.push({ text: 'The lord of this land is beaten. Nobody holds this seat.', good: true });
+      else out.notes.push({ text: v.kind === 'lord' ? 'The fight begins when you arrive. You cannot yield to the lord of a land.' : 'The fight begins when you arrive. If you yield, you go back to the site you came from, and the enemy stays here.', bad: true });
+      if (v.kind === 'lord' && !lordDown && P && P.twist) out.notes.push({ text: P.twist }); }
+    if (town && !S.map.told[s.id]) { const r = R.KNOW[s.sub] || R.KNOW.village; out.notes.push({ text: r.text, good: true }); }
+    if (v.kind === 'event' && v.sub === 'door' && v.level < 3) out.notes.push({ text: 'You may leave the door shut and come back later.' });
+    if (v.kind === 'crossing' && v.level < 3) out.notes.push({ text: 'A crossing asks a toll, or a guard bars the way. Once you have paid or won, you cross freely for the rest of the run.' });
+    if (v.level < 3 || !d) return out;
+    // ---- what the site holds is known ----
+    out.text = d.holds || undefined; if (d.title && !s.name) out.title = d.title;
+    if (foe && !(v.kind === 'lord' && lordDown) && d.foe) { const T = d.term && D.terms.find(t => t.id === d.term), lvl = (d.level || 0) + grown;
+      out.rows.push(['Enemy', foeName(d.foe)], levelRow(d.level || 0, grown)); if (T) out.rows.push(['Condition', `<span class="thing"${K.tip({ h: T.name, k: 'A condition on this fight', t: T.rule || T.line })}>${esc(T.name)}</span>`]);
+      out.rows.push(['A win pays', paysWords(d.pays, lvl)]); }
+    else if (town || service) out.holds = (d.shops || []).map(x => ({ name: x.name, text: x.holds, good: x.sort === 'healer' || x.sort === 'rest' }));
+    else if (v.kind === 'cache' && d.cache) out.rows.push(['It holds', inl(tiles(R.gives(S, { fx: d.cache.fx })))]);
+    else if (v.kind === 'event' && d.door) { const o = { label: d.label, fx: d.door.fx, need: d.need, foul: d.door.foul }, G = givesOf(o), no = R.lack(S, o);
+      out.rows.push(['Behind the door', inl((G.asks || '') + G.tiles) || 'Nothing']); if (no) out.notes.push({ text: `You cannot open this door now. ${no}`, bad: true }); out.notes.push({ text: 'You may leave the door shut and come back later.' }); }
+    else if (v.kind === 'crossing') { if (d.toll) out.rows.push(['Toll', `${ic('coin', 'k-coin')} <b>${d.toll.coin}</b> coin`]); if (d.foe) out.rows.push(['Guard', foeName(d.foe)], levelRow(d.level || 0, grown)); }
+    return out; }
+  // what the law of the land you stand in has counted so far
+  function landState(st) { const L = st.land, v = (L && L.vars) || {}, bits = []; if (!L) return '';
+    if (L.kind === 'market-town' && !L.lordDown) bits.push(`A fight here can be skipped for ${ic('coin', 'k-coin')} <b>${R.LAND['market-town'].buyOff(S)}</b> coin.`);
+    if (L.kind === 'pilgrim-road' && v.stations) bits.push(`Stations passed: <b>${v.stations}</b>. You left something at <b>${v.left || 0}</b>.`);
+    if (L.kind === 'catacomb') bits.push(`Wake: <b>${v.wake || 0}</b>.`);
+    if (L.kind === 'mine' && v.deepest) bits.push(`Deepest level won: <b>${v.deepest}</b>.`);
+    if (L.kind === 'fallen-hall' && v.met && !v.down) bits.push(`Fights against the Revenant Knight: <b>${v.met}</b>. The enemy has <b>${v.body}</b> Health left.`);
+    if (L.kind === 'ferry' && v.fares && v.fares.length) bits.push(`Cards paid as a fare: <b>${v.fares.length}</b>.`);
+    if (L.kind === 'old-road' && (v.guard || v.piles)) bits.push(`Carried to your next fight here: <b>${v.guard || 0}</b> Guard${v.piles ? `, and your deck as the last fight left it` : ''}.`);
+    if (L.kind === 'standing-stones' && v.swap) bits.push(`Exchanged while you are here: <b>${esc(attrName(v.swap[0]))}</b> and <b>${esc(attrName(v.swap[1]))}</b>.`);
+    if (L.lordDown) bits.push('The lord of this land is beaten.');
+    return bits.length ? `<p class="rvm-state">${bits.join(' ')}</p>` : ''; }
+  // where the player stands: the day, the land, and a way back into a town, a service, or a door left shut
+  function status() { if (!S || !S.map) return ''; const dz = R.days(S), st = R.standing(S), L = st && st.land;
+    const again = st && st.again && mapFree() ? `<button type="button" class="btn quiet rvm-again" data-rv="visit">${st.again === 'door' ? 'Go to the door' : st.again === 'town' ? `Enter ${esc(st.name || 'the town')}` : 'Enter again'}</button>` : '';
+    return `<p class="rvm-day"><b>Day ${dz.day}.</b> Every ${dz.every} days all enemies grow 1 level stronger. Next: in ${plural(dz.next, 'day')}.${dz.grown ? ` So far: ${plural(dz.grown, 'level')}.` : ''}</p>${L ? `<p class="rvm-land">You stand in <b>${esc(L.name)}</b>.</p>${landState(st)}` : ''}${again}`; }
+  // The character while the map is open: a strip in the corner of the map. The whole sheet opens with C, or from the portrait.
+  function strip() { const m = S.me, b = R.burdens(S).length, st = R.standing(S), L = st && st.land, law = L && L.law, P = L && D.places[L.kind];
+    return `<div class="rv-strip"><button type="button" class="sface" data-do="character"${K.tip({ h: m.name, k: 'Your character', t: 'Select this, or press C, to see your attributes, your gear, and your followers.' })}>${fig(m.fig, .5)}</button>
+      <div class="swho"><div class="sname"><span class="t-name">${esc(m.name)}</span><span class="schools">${m.schools.map(schoolBadge).join('')}</span></div>${healthRow(m)}${nerveRow(m)}</div>
+      <div class="sstats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}. Select this to see every card.` }, 'deck')}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>
+      ${law && law.name ? `<div class="slaw"><span class="t-label">The law of this land</span><b class="term"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${esc(law.name)}</b><i>${esc(L.name)}</i></div>` : ''}
+      <div class="sbtn">${K.btn('Character <span class="key">C</span>', { quiet: true, attrs: 'data-do="character"' })}${K.btn('Menu', { quiet: true, attrs: 'data-do="menu"' })}</div></div>
+      ${ui.said ? `<div class="rv-said">${ui.said.lead ? `<b>${esc(ui.said.lead)}</b>` : ''}${ui.said.html}</div>` : ''}`; }
+  // a town: its services, each of which opens its own sheet, and what the town has told
+  function townSheet(M) { const size = { village: 'A village', town: 'A town', city: 'A city' }[M.size] || 'A town', m = S.me;
+    return sheet('town', `<div class="ehead"><div><div class="t-label">${size}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', m.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${m.body} / ${m.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
+      <div class="tknows"><span class="t-label term"${K.tip({ h: `What ${size.toLowerCase()} knows`, t: M.rule })}>What the town knows</span><p>${esc(M.said || '')}</p></div>
+      <div class="tshops">${M.shops.map((s, j) => `<button type="button" class="tshop" data-do="shop:${j}"><span class="tface">${s.who && A('figure', s.who) ? fig(s.who, .5) : ic('shop')}</span><span class="tbody">${(SORT[s.sort] || '').toLowerCase() === String(s.name).toLowerCase() ? '' : `<span class="t-label">${esc(SORT[s.sort] || 'A service')}</span>`}<b>${esc(s.name)}</b><i>${esc(s.line || '')}</i><span class="tholds">${esc(s.holds || '')}</span></span><span class="tgo">Enter</span></button>`).join('') || '<p class="nil">Nobody here offers anything.</p>'}</div>
+      <div class="foot">${K.btn(`Leave ${esc(M.title)}`, { attrs: 'data-do="next"' })}</div>`); }
+
   // ------------------------------------------------------------------------------------------------ the title: who takes the road
-  function title() { const saved = store.load(), H = D.heroes[ui.hero];
+  function title() { const saved = store.load(), old = mapRuns() ? page.load() : null, H = D.heroes[ui.hero];
     const school = s => { const C = D.schools[s] || { name: s }; return `<div class="sch">${schoolBadge(s)}<div><b>${esc(C.name)}</b><span>${esc(C.line || '')}</span></div></div>`; };
     return `<div class="rv-title"><header><h1>GRAVITAS</h1><span class="sub">A road with no end, and three ways to walk it</span></header>
       <div class="heroes">${Object.entries(D.heroes).map(([id, h]) => `<button type="button" class="hero${id === ui.hero ? ' on' : ''}" data-do="hero:${id}">${fig(h.fig, 1.5)}<span class="t-name">${esc(h.name)}</span><span class="fl">${esc(h.line || '')}</span>
@@ -201,8 +314,8 @@ function start(el, opts) {
           <div class="t-label" style="margin-top:18px">Begins with</div><div class="minis">${Object.entries(H.deck.concat(startCards(H)).reduce((a, id) => (a[id] = (a[id] || 0) + 1, a), {})).map(([id, n]) => K.mini({ id }, null, { n })).join('')}</div></div>
         <div><div class="t-label">${plural(H.schools.length, 'school')} open to this character</div>${H.schools.map(school).join('')}</div>
         <div><div class="t-label">What is hard</div><p class="hard">${esc(H.hard || '')}</p></div></div>
-      <div class="go">${saved && !saved.over ? K.btn(`Go on: ${esc(saved.me.name)}, ${plural(saved.depth, 'place')} in`, { attrs: 'data-do="resume"' }) : ''}${K.btn(`Take the road as ${esc(H.name)}`, { quiet: !!(saved && !saved.over), attrs: 'data-do="begin"' })}</div>
-      <p class="small">An early build. Pictures are placeholders. The game saves itself after every step.</p></div>`; }
+      <div class="go">${saved && !saved.over ? K.btn(`Go on: ${esc(saved.me.name)}, ${saved.map ? `day ${saved.map.day}` : `${plural(saved.depth, 'place')} in`}`, { attrs: 'data-do="resume"' }) : ''}${K.btn(`Take the road as ${esc(H.name)}`, { quiet: !!(saved && !saved.over), attrs: 'data-do="begin"' })}</div>
+      ${old && !old.over ? '<p class="small old">The run you saved with an earlier version of the game cannot be continued.</p>' : ''}<p class="small">An early build. Pictures are placeholders. The game saves itself after every step.</p></div>`; }
   const startCards = H => [].concat((H.gear || []).flatMap(g => cardsOf(D.gear[g] || {})), (H.traits || []).flatMap(t => cardsOf(D.traits[t] || {})), (H.followers || []).flatMap(f => cardsOf(D.followers[f] || {})));
 
   // ------------------------------------------------------------------------------------------------ three roads
@@ -264,7 +377,7 @@ function start(el, opts) {
     if (M.kind === 'doors') { const ds = R.doorsOf(S), shut = !ds.some(d => !R.doorLack(S, d)), n = ds.length;
       return sheet('doors', `<div class="dhead"><div class="t-label">${esc(M.title)}</div><h3>${n === 3 ? 'Three doors' : n === 1 ? 'A door' : plural(n, 'door')}</h3><p class="text">${shut ? (n > 1 ? 'You cannot open any of these doors. You walk on.' : 'You cannot open this door. You walk on.') : n > 1 ? `You open 1 door, and what is behind it happens at once. The other ${n === 2 ? 'door stays' : `${n - 1} doors stay`} shut.` : 'If you open the door, what is behind it happens at once.'}${M.reveal ? (R.law(S).reveal ? ' The law of this place shows you what is behind each door.' : n > 1 ? ' You know what is behind each door.' : ' You know what is behind this door.') : ''}</p></div>
         <div class="doors">${ds.map((d, j) => doorCard(d, j, M.reveal)).join('')}</div>${shut || M.leave ? `<div class="foot">${K.btn('Walk on', { quiet: !shut, attrs: 'data-do="door:none"' })}</div>` : ''}`); }
-    if (M.kind === 'event') return sheet('event', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${esc(M.from || (M.parting ? 'Before you leave' : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
+    if (M.kind === 'event') return sheet('event', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${esc(M.from || (M.parting ? (S.map ? 'The lord of this land is beaten' : 'Before you leave') : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
       <div class="opts">${M.options.map((o, j) => { const no = o.off || R.lack(S, o), G = givesOf(o), hint = o.hint && (!M.id || !G.tiles);   // an event of the data says in its hint what the tiles now show
         return `<button type="button" class="opt${o.foul ? ' foul' : ''}${no ? ' off' : ''}"${no ? ' aria-disabled="true"' : ` data-do="choose:${j}"`}><span class="otext"><b>${esc(o.label)}</b>${G.asks}${hint ? `<span class="hint">${marked(K.rich(o.hint, { tips: false }))}</span>` : ''}${no ? `<em>${esc(no === true ? 'You cannot choose this.' : no)}</em>` : ''}</span>${G.tiles ? `<span class="gives">${G.tiles}</span>` : ''}</button>`; }).join('')}</div>`);
     if (M.kind === 'result') { const how = M.how ? ({ slain: 'The enemy is slain', broke: 'The enemy broke', yield: 'You yielded', left: 'The enemy withdrew' }[M.how] || '') : M.did ? `${M.from ? esc(M.from) + ' · ' : ''}${M.door ? 'Behind the door you opened' : 'You chose'}: ${esc(M.did)}` : 'What happened';
@@ -279,10 +392,11 @@ function start(el, opts) {
       const list = S.me.deck.map((c, i) => [c, i]).filter(([c]) => R.eligible(S, c));
       return sheet('deckpick', `<div class="t-label">${esc(why[1])}</div><h3>${esc(M.title || why[0])}</h3><div class="grid">${list.map(([c, i]) => `<button type="button" class="cardpick" data-do="pick:${i}">${K.card(M.why === 'upgrade' ? { id: c.id, up: true } : c, S)}</button>`).join('')}</div>
         <div class="foot">${M.must ? '' : K.btn('None of them', { quiet: true, attrs: 'data-do="pick:none"' })}</div>`); }
+    if (M.kind === 'town') return townSheet(M);
     if (M.kind === 'shop') { const off = R.offersOf(S);
-      return sheet('shop', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">A service</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', S.me.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${S.me.body} / ${S.me.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
+      return sheet('shop', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${M.town ? `A service in ${esc(M.town.title)}` : 'A service'}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', S.me.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${S.me.body} / ${S.me.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
         <div class="shopbody"><div class="offers">${off.map((o, j) => o.ware === 'card' ? '' : offer(o, j)).join('')}</div>${off.some(o => o.ware === 'card') ? `<div class="wcards">${off.map((o, j) => o.ware === 'card' ? offer(o, j) : '').join('')}</div>` : ''}</div>
-        ${S.note && S.note.length ? `<div class="bought"><span class="t-label">You got</span>${outTiles(S.note)}</div>` : ''}<div class="foot">${K.btn('Leave', { attrs: 'data-do="next"' })}</div>`); }
+        ${S.note && S.note.length ? `<div class="bought"><span class="t-label">You got</span>${outTiles(S.note)}</div>` : ''}<div class="foot">${K.btn(M.town ? `Back to ${esc(M.town.title)}` : 'Leave', { attrs: 'data-do="next"' })}</div>`); }
     return ''; }
   const sheet = (cls, body) => `<div class="rv-veil"><div class="rv-sheet ${cls}">${body}</div></div>`;
   // a piece of gear laid out in full: where it is taken or bought
@@ -297,7 +411,12 @@ function start(el, opts) {
     return `<div class="offer${o.off ? ' off' : ''}${o.taken ? ' taken' : ''}"><div class="svc"><h4>${esc(o.label || 'An offer')}</h4><p>${marked(K.rich(o.text || ''))}</p>${G.asks}${once}</div>${G.tiles ? `<span class="gives">${G.tiles}</span>` : ''}${buy('Take it')}</div>`; }
 
   // ------------------------------------------------------------------------------------------------ the end of a run
-  function over() { const O = S.over, st = O.stats || {};
+  function over() { const O = S.over, st = O.stats || {}, cell = ([a, b]) => `<div><span>${a}</span><b>${b || 0}</b></div>`;
+    // a run on the map is told by its days, the sites dealt with, and the lords beaten
+    if (O.days != null) return `<div class="rv-over"><div class="t-label">The road ends here${O.land ? `, in ${esc(O.land)}` : ''}</div><h2 class="big">${esc(S.me.name)} is dead</h2><p class="fl">${esc(O.cause || '')}</p>
+      <div class="tally three">${[['Days survived', O.days], ['Sites dealt with', O.sites], ['Lords beaten', O.lords]].map(cell).join('')}</div>
+      <div class="tally">${[['Moves made', O.moves], ['Camps made', O.camps], ['Fights', st.fights], ['Enemies slain', st.slain], ['Enemies broken', st.broke], ['Coin earned', st.coin], ['Cards taken', st.cards]].map(cell).join('')}<div class="score"><span>Reckoning</span><b>${O.score || 0}</b></div></div>
+      <div class="go">${K.btn('Another takes the road', { attrs: 'data-do="title"' })}${K.btn('See the deck', { quiet: true, attrs: 'data-do="deck"' })}</div></div>`;
     return `<div class="rv-over"><div class="t-label">The road ends here</div><h2 class="big">${esc(S.me.name)} is dead</h2><p class="fl">${esc(O.cause || '')}</p>
       <div class="tally">${[['Places passed', st.places], ['Fights', st.fights], ['Enemies slain', st.slain], ['Enemies broken', st.broke], ['Ways out won', st.bosses], ['Coin earned', st.coin], ['Cards taken', st.cards]].map(([a, b]) => `<div><span>${a}</span><b>${b || 0}</b></div>`).join('')}<div class="score"><span>Reckoning</span><b>${O.score || 0}</b></div></div>
       <div class="go">${K.btn('Another takes the road', { attrs: 'data-do="title"' })}${K.btn('See the deck', { quiet: true, attrs: 'data-do="deck"' })}</div></div>`; }
@@ -311,8 +430,11 @@ function start(el, opts) {
   // ------------------------------------------------------------------------------------------------ drawing and doing
   function render() { if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
     // a sheet lies over whatever screen there is: the roads, a place, or a screen these files do not draw (its room is .rv-board)
-    const main = !S ? title() : S.over ? over() : S.phase === 'roads' ? roads() : S.phase === 'place' && S.place ? placeScreen() : '<div class="rv-board"></div>';
-    rv.className = 'rv' + (!S ? ' bare' : ''); rv.innerHTML = `<div class="rv-main">${main}${S && !S.over ? modal() : ''}</div>${S ? side() : ''}${ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'menu' ? menuSheet() : ''}`; K.paint(rv); }
+    const map = onMap(), top = () => ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'menu' ? menuSheet() : '';
+    // On the map these screens are clear: the map shows through, with the strip of the character over it, or a sheet and the whole panel.
+    if (map) { showMap(); const M = !ui.moving && S.modal ? modal() : ''; rv.className = 'rv onmap' + (M ? ' sheeted' : ''); rv.innerHTML = (M ? `<div class="rv-main">${M}</div>${side()}` : strip()) + top(); K.paint(rv); return; }
+    dropMap(); const main = ui.wait ? '<div class="rv-wait"><h1>GRAVITAS</h1><p>The map is being unrolled.</p></div>' : !S ? title() : S.over ? over() : S.phase === 'roads' ? roads() : S.phase === 'place' && S.place ? placeScreen() : '<div class="rv-board"></div>';
+    rv.className = 'rv' + (!S || ui.wait ? ' bare' : ''); rv.innerHTML = `<div class="rv-main">${main}${S && !S.over && !ui.wait ? modal() : ''}</div>${S && !ui.wait ? side() : ''}${top()}`; K.paint(rv); }
   function settle() { if (S) { if (S.over) store.clear(); else store.save(S); } if (S && S.fight && !S.fight.done) return openFight(); if (S && S.fight && S.fight.done) { R.fightOver(S); return settle(); } closed(); render(); }
   // ---- sheets by name, and what was chosen on them ----
   function heard() { if (!S || !S.last || S.last === ui.last) return; ui.last = S.last; if (ui.ask) ui.ask.said.push(S.last); if (opts.onChoice) opts.onChoice(S.last, S); }
@@ -329,20 +451,22 @@ function start(el, opts) {
     else { ui.sheet = on ? 'character' : null; render(); }
     if (!on) { const d = ui.charDone; ui.charDone = null; if (d) d([], S); } return on; }
   const dropFloat = () => { if (over0) { over0.remove(); over0 = null; pauseFight(false); } };
-  function openFight() { const pl = S.place, P = pl && D.places[pl.kind], T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none'; if (ui.sheet === 'character') ui.sheet = null;
+  function openFight() { const st = S.map ? R.standing(S) : null, L = st && st.land, pl = S.place || (L ? { name: L.name, kind: L.kind, land: true } : null), P = pl && D.places[pl.kind], T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none'; mapEl.style.visibility = 'hidden'; if (ui.sheet === 'character') ui.sheet = null;
     // a fault in the fight screen must never leave the player before a blank page: say so, keep the run, offer another try
-    try { mountFight(pl, P, T); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
+    try { mountFight(pl, P, T); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
   function mountFight(pl, P, T) {
     fight = root.FightView.mount(el, S, { art: opts.art, fast: !!opts.fast, you: { name: S.me.name, fig: S.me.fig }, place: pl ? { name: pl.name, src: A('place', pl.kind) } : null,
-      terms: T ? { name: T.name, rule: T.rule || T.line } : P && P.lawName ? { name: P.lawName, rule: P.law } : null, onEnd: closeFight, onCharacter: () => character(true) }); }
+      terms: T ? { name: T.name, rule: T.rule || T.line, what: 'condition on this fight' } : P && P.lawName ? { name: P.lawName, rule: P.law, what: pl.land ? 'law of this land' : 'law of this place' } : null, onEnd: closeFight, onCharacter: () => character(true) }); }
   function closeFight() { const v = fight; fight = null; dropFloat(); if (v) v.destroy(); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); if (S && S.fight && S.fight.done) R.fightOver(S); settle(); }
   // a game saved by an older build is brought to the shape this one plays (a door once named an event with all its options)
   const tidy = s => s && R.tidy ? R.tidy(s) : s;
+  // The map takes a moment to draw for the first time: the player is told so before the work begins.
+  function unroll(go) { if (!mapRuns() || opts.fast) return go(); ui.wait = true; render(); root.setTimeout(() => { ui.wait = false; go(); }, 60); }
   function act(d) { const [k, a] = d.split(':'), i = a === 'none' ? null : +a; K.tip.hide();
     switch (k) {
       case 'hero': ui.hero = a; return render();
-      case 'begin': S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero); ui.sel = null; return settle();
-      case 'resume': S = tidy(store.load()); return settle();
+      case 'begin': return unroll(() => { if (mapRuns()) page.clear(); S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero); ui.sel = null; settle(); });   // a run of the earlier version cannot be continued, and makes way
+      case 'resume': return unroll(() => { S = tidy(store.load()); settle(); });
       case 'title': S = null; ui.sheet = null; return render();
       case 'retry': ui.fault = null; return settle();
       case 'abandon': store.clear(); S = null; ui.sheet = null; ui.fault = null; return render();
@@ -352,6 +476,8 @@ function start(el, opts) {
       case 'sel': if (ui.sel === i) { R.enter(S, i); ui.sel = null; break; } ui.sel = i; return render();
       case 'enter': R.enter(S, i); ui.sel = null; break;
       case 'buyoff': R.buyOff(S, i); break;
+      case 'visit': if (!mapFree() || !R.visit(S)) return; ui.said = null; break;
+      case 'shop': R.shop(S, i); break;
       case 'door': R.door(S, i); break;
       case 'choose': R.choose(S, i); break;
       case 'next': R.next(S); break;
@@ -370,9 +496,17 @@ function start(el, opts) {
     if (fight) { if (!over0) return; if (e.key === 'Escape' || isC) character(false); return stop(); }
     if (e.key === 'Escape') { if (shown) { character(false); return stop(); } if (ui.sheet && !ui.fault) { ui.sheet = null; render(); } return; }
     if (isC && S && !S.over && !ui.fault) { character(); return stop(); } }, true);
+  // The painter of the map hears keys on the window, and stays under a sheet or a fight: there it must hear none (1 to 9 would choose a
+  // way under a fight). This listener is set before the painter's own, so it is asked first. C is the character on every screen of a
+  // run, so the painter's C (centre the map) is not heard: Home and the space bar centre it.
+  root.addEventListener('keydown', e => { if (mapView && !mapFree()) e.stopImmediatePropagation(); });
+  mapEl.addEventListener('click', e => { const b = e.target.closest('[data-rv]'); if (b && !b.disabled) act(b.dataset.rv); });
+  // the panel of the map shows a law in its short form: its full text opens from it (the painter takes plain text only, so it is hung on here)
+  mapEl.addEventListener('mouseover', e => { const b = e.target.closest && e.target.closest('.mv-law'); if (!b || b.hasAttribute('data-tip')) return; const name = (b.querySelector('b') || {}).textContent, P = Object.values(D.places).find(p => p.lawName === name);
+    if (P) b.setAttribute('data-tip', JSON.stringify({ h: P.lawName, k: 'The law of the land', t: [P.law, P.twist].filter(Boolean) })); });
   let sizing = 0; root.addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => { if (over0) fitTo(over0); if (!fight) render(); }, 90); });
   render();
-  return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, render, act, closeFight, open, character };
+  return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character };
 }
 
 root.RunView = { start };
