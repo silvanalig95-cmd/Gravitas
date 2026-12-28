@@ -124,7 +124,7 @@ const famList = a => (a.length === 1 && a[0] === 'any' ? 'any' : a.join(', '));
 const rewardName = id => (byId[id] ? byId[id].name : id);
 function cardLine(c) {
   const cost = c.cost === null ? 'cannot be played' : c.cost + ' Effort';
-  return '  - Card: **' + c.name + '** (' + c.type + ', ' + cost + (c.existing ? ', already in the card catalogue' : '') + '). ' + c.text + (c.up ? ' *Upgraded:* ' + c.up : '');
+  return 'Card: **' + c.name + '** (' + c.type + ', ' + cost + (c.existing ? ', already in the card catalogue' : '') + '). ' + c.text + (c.up ? ' *Upgraded:* ' + c.up : '');
 }
 
 function rewardsMd() {
@@ -172,13 +172,14 @@ function rewardsMd() {
   // ---- the catalogue
   const tags = e => 'Fits ' + famList(e.fits) + ' · ' + e.depth + ' · from ' + e.source.join(', ') + (e.from ? ' (' + e.from + ')' : '') + ' · reads ' + e.reads.join(', ') + ' · does ' + e.mech.join(', ') + (e.keys.length ? ' · keys ' + e.keys.join(', ') : '');
   const entry = (e, head) => {
-    o.push('- **' + e.name + '**' + (e.best ? ' (best)' : '') + ' · ' + TIER[e.tier] + head + ' · `' + e.id + '`', '  *' + e.line + '*', '  ' + e.text);
-    if (e.kind === 'relic') o.push('  ' + cap(e.twist) + ': ' + e.cost);
-    if (e.kind === 'follower') o.push('  Asks: ' + e.demand, '  Leaves: ' + e.breaks);
-    if (e.kind === 'service') { o.push('  Price: ' + e.price); if (e.snag) o.push('  The catch: ' + e.snag); }
-    e.cards.forEach(c => o.push(cardLine(c)));
-    o.push('  Shown as: ' + e.hint, '  ' + tags(e) + (e.quest ? ' · quest `' + e.quest + '`' : ''));
-    if (e.note) o.push('  Note: ' + e.note);
+    const b = ['- **' + e.name + '**' + (e.best ? ' (best)' : '') + ' · ' + TIER[e.tier] + head + ' · `' + e.id + '`', '*' + e.line + '*', e.text];
+    if (e.kind === 'relic') b.push(cap(e.twist) + ': ' + e.cost);
+    if (e.kind === 'follower') b.push('Asks: ' + e.demand, 'Leaves: ' + e.breaks);
+    if (e.kind === 'service') { b.push('Price: ' + e.price); if (e.snag) b.push('The catch: ' + e.snag); }
+    e.cards.forEach(c => b.push(cardLine(c)));
+    b.push('Shown as: ' + e.hint, tags(e) + (e.quest ? ' · quest `' + e.quest + '`' : ''));
+    if (e.note) b.push('Note: ' + e.note);
+    o.push(b.join('  \n  '));   // two spaces before each newline: a hard line break inside the list item
   };
   const section = (title, list, head) => { if (!list.length) return; o.push('### ' + title + ' (' + list.length + ')', ''); list.slice().sort((a, b) => a.tier - b.tier).forEach(e => entry(e, head(e))); o.push(''); };
 
@@ -205,7 +206,7 @@ function questsMd() {
     table(['Kind', 'Quests', 'What it is'], Object.keys(Q.KINDS).map(k => [Q.KINDS[k].title, qkinds[k], Q.KINDS[k].intro])).join('\n'), '');
   o.push('## How to make more', '', '### The recipe', ''); P.recipe.forEach((r, i) => o.push((i + 1) + '. ' + r)); o.push('');
   o.push('### Tests', ''); P.tests.forEach(t => o.push('- ' + t)); o.push('');
-  o.push('### Step conditions', '', 'Every step of every quest is one of these. The game needs to track only what is in the last column.', '',
+  o.push('### Step conditions', '', 'Every step of every quest is one of these. The game needs to track only what is in the Fields column.', '',
     table(['Condition', 'Name', 'What it asks', 'Fields', 'Used'], Object.keys(Q.CONDITIONS).map(k => [k, Q.CONDITIONS[k].name, Q.CONDITIONS[k].says, Q.CONDITIONS[k].fields, used[k] || 0]).sort((a, b) => b[4] - a[4])).join('\n'), '');
   o.push('### What a quest can cost to carry', ''); P.carrying.forEach(t => o.push('- ' + t)); o.push('');
   o.push('### Ways a hunt can find its quarry', '', table(['Way', 'Use'], P.trails).join('\n'), '');

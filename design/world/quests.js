@@ -178,7 +178,7 @@ quest('oath', 'the-dying-knights-sword', 'The Dying Knight’s Sword', 2, { line
     s('Lay it before his lord at a hold. Or do not.', 'choose', { between: ['Give it up', 'Keep it'] })],
   carry: { text: 'The sword takes your hand slot: it is a better blade than most, and it is not yours. A Promise is in your deck until it is done.', burden: 'A Promise', slot: 'hand', thing: 'sword-of-the-order' },
   fail: 'Play a Foul card and the blade breaks: the oath is a Broken Oath in your deck.', abandon: 'Keep the sword at the end: it is yours, and you are Forsworn.',
-  reward: [ref('known-oathkeeper'), coin(30), ref('squire')], roads: 'Toward a hold four places on, by a road with no need of dirty work on it.', best: true });
+  reward: [ref('known-oathkeeper'), coin(30), ref('squire')], roads: 'Toward a hold four places on, by a road with no need of dirty work on it.' });
 quest('oath', 'oath-of-the-bridge', 'The Oath of the Bridge', 1, { line: '“Let no armed company cross. That is all. That is everything.”',
   hint: 'Swear to stand against bands wherever you meet them. Pays in land.', who: 'A bridge-reeve with nobody left to ask', at: 'hold water', step: 'door',
   steps: [s('For 5 places, wherever a column offers a choice of fights and one of them is a band, take the band.', 'keep', { what: 'Take the band when a band is offered', places: 5 }),
@@ -328,7 +328,7 @@ quest('hunt', 'hunt-the-tax-farmer', 'The Tax Farmer', 1, { line: 'He bought the
     s('Beat the Tax Farmer.', 'win', { what: 'The Tax Farmer', n: 1 })],
   carry: { text: 'Sixty coin you may not spend, through two towns full of things to spend it on, and whatever the law of each town levies on a full purse.', rule: 'Hold 60 coin through two town gates.' },
   fail: 'Drop below 60 and he loses interest: begin again.', abandon: 'Spend the money.',
-  reward: [ref('tax-roll'), coin(40), ref('friend-of-the-commons')], roads: 'Two towns, rich, and past every stall in them. Take the Roll and keep the coin, or give the coin back to the village and be their friend: not both.', best: true });
+  reward: [ref('tax-roll'), coin(40), ref('friend-of-the-commons')], roads: 'Two towns, rich, and past every stall in them. Take the Roll and keep the coin, or give the coin back to the village and be their friend: not both.' });
 quest('hunt', 'hunt-the-jarl', 'The Jarl and His Hearth-Men', 3, { line: 'He comes with the tide and leaves with the church plate.',
   hint: 'A sea-king, met only on the coast and only late. Every raider you beat first is one fewer beside him.', who: 'What is left of a burned village', at: 'water town', step: 'door', needs: 'water', d: 'mid',
   trail: { way: 'depth and attrition', text: 'He is the boss of any water place at late depth. Before that, each reaver boss you beat in a water place takes one hearth-man from his band, up to 3.' },
