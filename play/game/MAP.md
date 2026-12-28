@@ -6,7 +6,12 @@ dealer, and the run rules. Change it first, then the code.
 
 ## What the player does
 
-- A run begins on a generated continent. The player stands on a **site** and moves along a road to a neighbouring site. Arriving there
+- **One continent, made beforehand.** For now there is one continent. The generator makes it once, from a seed we choose, and it is kept as a
+  file: the same land, rivers, roads, towns, lands, and realms for every run and every player. What the sites hold is dealt anew for each
+  run, with the exceptions that belong to the geography (towns, crossings, the seats of lords). A continent generated per run stays possible
+  later: it is the same generator with another seed.
+- The continent is large: some 2,000 to 2,600 sites, 60 to 80 moves from one coast to the other by the shortest way.
+- A run begins on a quiet site of the continent. The player stands on a **site** and moves along a road to a neighbouring site. Arriving there
   resolves what the site is: a fight, an event, a service, a town, a cache, a crossing, a lord's stronghold. Then they choose again.
 - Most sites are **unknown** (a question mark) until the player stands on them. Landmarks (towns, strongholds, crossings) are seen from
   afar. Everything else becomes known through play: rumours in towns, events, gear, followers, attributes.
@@ -19,7 +24,7 @@ dealer, and the run rules. Change it first, then the code.
 - **Time.** Every move takes days (1 on a road, 2 on a track through forest, marsh or hills, 3 over a pass or by ferry). The world declines:
   every 12 days every enemy gains a level and prizes rise with them. Lands further from the start are also harder. So the run has no end
   and no safe corner: it is lost when Health reaches 0.
-- **Healing is predictable.** On any site the player has dealt with they may make camp: heal a quarter of their greatest Health for 2 days.
+- **Healing is predictable.** On any site the player has dealt with they may make camp: heal a quarter of their maximum Health for 2 days.
   Towns have an inn and often a healer, for coin. The generator guarantees that a place to rest or be treated and a trader are never far.
 - Sites the player has dealt with can be passed through freely (the days still pass).
 
@@ -40,11 +45,22 @@ Site kinds: `start`, `fight`, `elite`, `lord`, `event`, `service`, `town`, `cach
 
 ## The world's data (world.js, version 2)
 
-`World.make(seed, { onProgress })` returns the whole continent `W`. It is deterministic: the same seed gives the same `W`, so a saved run
-keeps only the seed. It may take a few seconds. Nothing in `W` changes during a run; what the player knows and has done lives in the run.
+Two steps, kept apart:
+
+- `World.make(seed, { onProgress })` → the **geography** `G`: cells, sites with their place, land, realm, and ways, rivers, lakes, lands,
+  realms, and the sites that are fixed by the geography (`town`, `crossing`, `lord`, with their names). Every other site has `kind: null`.
+  It may take as long as it needs; it runs when we make the map, not when a run starts. `node play/game/make-world.js <seed>` writes `G` in
+  a compact form to `play/game/data/world-map.js` (browser global `GravitasMap`), and `World.load(baked)` gives `G` back. The game loads
+  that file, so the map does not depend on how a browser rounds its arithmetic, and a later change to the generator cannot alter a map
+  that runs are saved on.
+- `World.deal(G, runSeed)` → the run's world `W`: the same geography, with a `kind`, `sub`, `danger`, `prize`, and `seed` dealt for every
+  site that the geography left open, and the `start`. Deterministic and quick (well under a second), so a saved run keeps only its run seed.
+  The balance rules below are kept by the deal, for every run seed.
+
+Nothing in `W` changes during a run; what the player knows and has done lives in the run.
 
 ```
-W = { v: 2, seed, w, h,                                 // grid of cells, w wide and h high; cell (cx, cy) has index cy * w + cx; y grows southward
+W = { v: 2, seed, run, w, h,                                 // grid of cells, w wide and h high; cell (cx, cy) has index cy * w + cx; y grows southward
   cells: { elev, wet, temp: Float32Array(w*h) 0..1,    // height (sea below World.SEA), moisture, warmth
            biome: Uint8Array (index into World.BIOMES), land, realm: Int16Array (id or -1), river: Uint8Array (0 none, 1 stream, 2 river, 3 great river) },
   sites:  [{ id, x, y,                                  // id is the index; x, y in cell units (not whole numbers)
@@ -70,7 +86,8 @@ Rules the generator keeps (world.test.js checks them over many seeds):
   outback, a lord's seat in every land that has a lord;
 - balance: from any site, a `rest` or `healer` or a town lies within 5 moves and a trader within 8; fights (with elites) are 40 to 50% of
   the sites of a land, and no way from the start to a third land avoids every fight;
-- the start is a quiet site in a mild land near the middle of the continent, with 3 to 5 ways out, no elite or lord within 3 moves;
+- the start is a quiet site in a mild land, with 3 to 5 ways out, no elite or lord within 3 moves. The geography names 4 to 8 such sites
+  in different parts of the continent (`G.starts`), and the deal chooses one, so that runs do not all begin in the same corner;
 - difficulty rises outward: `level` grows with distance from the start, and the late kinds (ice-road, catacomb) lie far out.
 
 ## What a site holds (land.js)
@@ -96,7 +113,7 @@ what is known of them, and darkness over what has not been seen. It keeps nothin
 
 | part | files |
 |---|---|
-| generator | `play/game/world.js`, `play/game/world.test.js` |
+| generator | `play/game/world.js`, `play/game/world.test.js`, `play/game/make-world.js`, `play/game/data/world-map.js` (made by it) |
 | painter | `play/game/ui/map-view.js`, `play/game/ui/map-view.css`, `play/game/dev-map.html` |
 | content dealer | `play/game/land.js`, `play/game/land.test.js` |
 | run rules and screens | `play/game/run.js`, `play/game/ui/run-view.*`, `play/game/run.test.js` (after the generator and the dealer exist) |
