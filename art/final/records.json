@@ -2,6 +2,55 @@
   "v": 1,
   "note": "What each finished picture was painted with, so that it can be painted again. Written by Gravitas Art Studio; not to be edited by hand.",
   "pictures": {
+    "hero/penitent": {
+      "seed": 1727007973,
+      "prompt": "dark_fantasy_illustration A full-length view of a penitent, a gaunt barefoot man in a coarse sackcloth robe girded with rope, the deep hood shadowing his face, an iron chain wound round his chest, a knotted scourge hanging from his right fist and his left hand clenched in bloodstained linen wrappings, standing on the worn steps of a wayside shrine in winter, with a stone cross and bare trees dim behind him under a low iron-grey sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Worn down and unbending, a man still paying. Thin cold daylight from above, and one small candle burning at the shrine behind him. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a penitent, a gaunt barefoot man in a coarse sackcloth robe girded with rope, the deep hood shadowing his face, an iron chain wound round his chest, a knotted scourge hanging from his right fist and his left hand clenched in bloodstained linen wrappings",
+      "setting": "standing on the worn steps of a wayside shrine in winter, with a stone cross and bare trees dim behind him under a low iron-grey sky",
+      "mood": "Worn down and unbending, a man still paying. Thin cold daylight from above, and one small candle burning at the shrine behind him.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 1,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "painted": "2026-12-28T19:01:31Z",
+      "keep": [
+        512,
+        768
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ]
+    },
     "hero/sellsword": {
       "seed": 3169848223,
       "prompt": "dark_fantasy_illustration A full-length view of a sellsword, a lean wiry man in a studded leather jack and a short hooded cape, the hood up over a scarred unshaven jaw, a short sword in his right hand and a long dagger low in his left, a fat purse at his belt, standing easy in the yard of a roadside inn at dusk, with a lit doorway and a hanging lantern dim behind him under a dull red evening sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Loose, watchful, and for hire. Warm lantern light from behind, and the last red of the day along both blades. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -98,6 +147,55 @@
         0,
         768,
         1152
+      ]
+    },
+    "place/market-town": {
+      "seed": 2754939660,
+      "prompt": "dark_fantasy_illustration A wide, low view of a quiet place with nobody in it: the market square of a walled town at noon, with rows of canvas-roofed stalls heaped with goods, a stone well with a windlass in the middle, tall gabled half-timbered houses and an arcaded guildhall round it, and a church tower beyond, under a pale blue noon sky with tall white clouds. The shapes are large and few. Prosperous and a little false: everything here is for sale. Bright noon sun from above, with short dark shadows under the awnings. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "the market square of a walled town at noon, with rows of canvas-roofed stalls heaped with goods, a stone well with a windlass in the middle, tall gabled half-timbered houses and an arcaded guildhall round it, and a church tower beyond, under a pale blue noon sky with tall white clouds",
+      "setting": null,
+      "mood": "Prosperous and a little false: everything here is for sale. Bright noon sun from above, with short dark shadows under the awnings.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 1,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1536,
+        640
+      ],
+      "painted": "2026-12-28T19:02:19Z",
+      "keep": [
+        1152,
+        480
+      ],
+      "original": [
+        1536,
+        640
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1536,
+        640
       ]
     }
   }

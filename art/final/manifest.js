@@ -1,1 +1,1 @@
-window.GRAVITAS_FINAL = {"v":1,"pictures":{"hero/sellsword":{"file":"hero/sellsword.jpg","w":512,"h":768,"t":80976267126571},"hero/sworn":{"file":"hero/sworn.jpg","w":512,"h":768,"t":785631085078}}};
+window.GRAVITAS_FINAL = {"v":1,"pictures":{"hero/penitent":{"file":"hero/penitent.jpg","w":512,"h":768,"t":109142789356952},"hero/sellsword":{"file":"hero/sellsword.jpg","w":512,"h":768,"t":80976267126571},"hero/sworn":{"file":"hero/sworn.jpg","w":512,"h":768,"t":785631085078},"place/market-town":{"file":"place/market-town.jpg","w":1152,"h":480,"t":45855179891031}}};
