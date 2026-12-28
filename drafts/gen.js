@@ -177,14 +177,14 @@ function partMap(def, v) {
 }
 function raster(def, v) {
   const w = v.ow, h = v.oh, parts = def.parts, part = partMap(def, v);
-  const R = 4, Hm = new Float32Array(w * h), val = new Float32Array(w * h);
+  const R = v.R || 4, Hm = new Float32Array(w * h), val = new Float32Array(w * h);   // the bevel grows with the picture, so a larger picture keeps the same light
   const at = (x, y) => (x < 0 || y < 0 || x >= w || y >= h) ? -1 : part[y * w + x];
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const p = at(x, y); if (p < 0) continue; let best = R + 1;
     for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) if (at(x + dx, y + dy) !== p) { const dd = Math.hypot(dx, dy); if (dd < best) best = dd; }
     const t = Math.min(1, (best - 0.5) / R); Hm[y * w + x] = Math.sqrt(1 - (1 - t) * (1 - t));
   }
-  const L = [-0.45, -0.65, 0.61], K = 2.4;
+  const L = [-0.45, -0.65, 0.61], K = 2.4 * R / 4;
   const hh = (x, y, p) => at(x, y) === p ? Hm[y * w + x] : 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const p = at(x, y); if (p < 0) continue;
