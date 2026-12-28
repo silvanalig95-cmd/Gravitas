@@ -1,0 +1,98 @@
+{
+ "place/market-town": {
+  "subject": "the market square of a walled town at noon, with rows of canvas-roofed stalls heaped with goods, a stone well with a windlass in the middle, tall gabled half-timbered houses and an arcaded guildhall round it, and a church tower beyond, under a pale blue noon sky with tall white clouds",
+  "mood": "Prosperous and a little false: everything here is for sale. Bright noon sun from above, with short dark shadows under the awnings."
+ },
+ "ground/market-town": {
+  "subject": "the cobbled market square of a walled town at noon, with canvas-roofed stalls heaped with goods at the far left, a stone well with a windlass and the arcade of the guildhall at the far right, bare cobbles in the middle, and tall gabled half-timbered houses and a church tower in the distance, under a pale blue noon sky with tall white clouds",
+  "mood": "Open, and watched from every window. Bright noon sun from above, with short dark shadows under the awnings."
+ },
+ "place/pilgrim-road": {
+  "subject": "a pale dusty road climbing over open downs at dawn, lined with tall stone wayside crosses hung with ribbons, a low hospice with a bell-cote beside it, and a small shrine church on the hilltop at its end, under a clear rose and gold dawn sky with a few long thin clouds",
+  "mood": "Hopeful and hard-walked: forgiveness is at the top of the hill. Low gold dawn light from behind the shrine."
+ },
+ "ground/pilgrim-road": {
+  "subject": "a stretch of a pale dusty pilgrim road at dawn, with a tall stone wayside cross hung with ribbons at the far left, a shuttered relic-seller's booth and a low stone wall at the far right, the bare rutted road in the middle, and a low hospice with a bell-cote and a small shrine church on its hilltop in the distance, under a clear rose and gold dawn sky with a few long thin clouds",
+  "mood": "Holy ground with thieves beside it. Low gold dawn light from the hill ahead, and long soft shadows."
+ },
+ "place/old-road": {
+  "subject": "a dead-straight ancient paved road running across empty rolling grassland to the horizon, its great stone slabs cracked and grass-grown, with a worn milestone, a broken cart in the ditch, and the roofless walls of a waystation, under a wide late afternoon sky of torn grey and yellow cloud",
+  "mood": "Long, lonely, and older than anyone remembers. Slanting yellow light from the right under heavy cloud."
+ },
+ "ground/old-road": {
+  "subject": "an ancient paved road seen from its own cracked stone slabs, with a worn milestone and a broken cart in the ditch at the far left, the roofless walls of a waystation at the far right, the bare grass-grown paving in the middle, and the road running dead straight over empty rolling grassland to the horizon in the distance, under a wide late afternoon sky of torn grey and yellow cloud",
+  "mood": "A long march with no rest in it. Slanting yellow light from the right under heavy cloud."
+ },
+ "place/standing-stones": {
+  "subject": "a ring of tall rough standing stones on a bare hilltop at nightfall, one stone fallen flat, a low altar stone in the middle with a small fire burning beside it, and ground mist creeping between the stones, under a deep violet evening sky with the first stars and a thin moon",
+  "mood": "Watchful and very old: do not count them. Cold violet twilight, and one small red fire."
+ },
+ "ground/standing-stones": {
+  "subject": "the inside of a ring of standing stones on a bare hilltop at nightfall, with two tall rough stones at the far left, a fallen stone and one leaning stone at the far right, bare turf with ground mist in the middle, and the low altar stone, a small fire and the far side of the ring in the distance, under a deep violet evening sky with the first stars and a thin moon",
+  "mood": "Uneasy and enclosed: nothing is where it was. Cold violet twilight, and one small red fire far off."
+ },
+ "place/heath": {
+  "subject": "an open heath of heather and gorse rolling to a flat horizon, with one wind-bent thorn tree, a round dew pond, a leaning gibbet post, and a low grassy beacon mound far off, under a huge late afternoon sky of fast grey and white clouds with shafts of pale sun",
+  "mood": "Wide, bare, and exposed: everything here can see you. Windy light that comes and goes with the cloud."
+ },
+ "ground/heath": {
+  "subject": "an open heath seen from a sheep track, with one wind-bent thorn tree at the far left, a round dew pond and a leaning gibbet post at the far right, bare cropped turf and low heather in the middle, and a low grassy beacon mound on the flat horizon in the distance, under a huge late afternoon sky of fast grey and white clouds with shafts of pale sun",
+  "mood": "Nowhere to hide and nothing to hide behind. Windy light that comes and goes with the cloud."
+ },
+ "place/ferry": {
+  "subject": "a wide slow river in evening mist, with a plank landing stage on the near bank, a flat ferry boat moored to it with a lit lantern on a pole at its prow, a heavy rope stretched away over the water into the mist, and tall reeds along the bank, under a dull green-grey dusk sky",
+  "mood": "Hushed and uneasy: the far bank cannot be seen. One small yellow lantern in a wide green-grey dusk."
+ },
+ "ground/ferry": {
+  "subject": "the plank landing stage of a river ferry in evening mist, with mooring posts, tall reeds and an iron-bound chest at the far left, the prow of the flat ferry boat with a lit lantern on a pole at the far right, bare wet planks in the middle, and the heavy rope running out over the wide slow river into the mist in the distance, under a dull green-grey dusk sky",
+  "mood": "Damp, quiet, and waiting for a fare. One small yellow lantern in a wide green-grey dusk."
+ },
+ "place/garrison": {
+  "subject": "a frontier garrison inside a timber palisade on a cold clear morning, with a wide muddy muster field, rows of worn canvas tents round one striped captain's tent, a square wooden watchtower, and a tall wooden trebuchet, cook smoke rising straight into a pale cold yellow morning sky",
+  "mood": "Orderly, hard, and waiting for trouble. Clear cold morning light from the left, with long shadows across the mud."
+ },
+ "ground/garrison": {
+  "subject": "the muddy muster field of a frontier garrison on a cold clear morning, with a timber palisade and a square wooden watchtower at the far left, the striped captain's tent and a rack of spears at the far right, bare trampled mud in the middle, and rows of worn canvas tents and a tall wooden trebuchet in the distance, cook smoke rising straight into a pale cold yellow morning sky",
+  "mood": "Drilled flat by many boots: here you fight in the line. Clear cold morning light from the left, with long shadows across the mud."
+ },
+ "place/fallen-hall": {
+  "subject": "the roofless great hall of a ruined castle at night, with fallen roof beams lying across the flagstones, a long high table on its dais still set with tarnished plate, a tall empty window arch behind it, and a cold stone hearth, lit by a thin moon in a black night sky seen through the open roof",
+  "mood": "Silent and still on duty: the watch was never stood down. Cold moonlight falling through the roof onto the table."
+ },
+ "ground/fallen-hall": {
+  "subject": "the floor of the roofless great hall of a ruined castle at night, with a cold stone hearth and a fallen roof beam at the far left, a broken stair at the far right, bare cracked flagstones in the middle, and a dais with a long high table set with tarnished plate under a tall empty window arch in the distance, lit by a thin moon in a black night sky through the open roof",
+  "mood": "Empty, formal, and guarded still. Cold moonlight falling through the roof onto the flagstones."
+ },
+ "place/battlefield": {
+  "subject": "a trampled barley field the evening after a battle, with broken spears and arrows standing in the churned mud, an overturned wagon, scattered shields and helmets, a torn standard leaning on a low hill, and crows wheeling above, under a dull red dusk sky streaked with smoke",
+  "mood": "Spent and pitiless: nobody here was spared. Low red light from the horizon through drifting smoke."
+ },
+ "ground/battlefield": {
+  "subject": "the churned ground of a barley field the evening after a battle, with an overturned wagon and a few standing stalks of barley at the far left, a hedge of broken spears and a fallen shield at the far right, bare trampled mud in the middle, and a low hill with a torn standard leaning on its pole and crows wheeling in the distance, under a dull red dusk sky streaked with smoke",
+  "mood": "No quarter asked or given on this ground. Low red light from the horizon through drifting smoke."
+ },
+ "place/mine": {
+  "subject": "a great worked-out chamber of a silver mine deep underground, with rows of timber pit props, a tall wooden treadwheel hoist over a black shaft, a stack of timber, a small shrine niche cut in the rock with a candle in it, and dark gallery mouths leading off, lit by a few tallow lamps hung on the props",
+  "mood": "Close, deep, and greedy: the digging did not stop. Small yellow lamp flames in a great dark, and wet rock shining."
+ },
+ "ground/mine": {
+  "subject": "the floor of a worked-out chamber in a silver mine deep underground, with a tall wooden treadwheel hoist and a stack of timber at the far left, a small shrine niche with a candle cut in the rock wall at the far right, bare trodden rock in the middle between rows of timber pit props, and dark gallery mouths in the distance, lit by a few tallow lamps hung on the props",
+  "mood": "Cramped and listening: something taps further in. Small yellow lamp flames in a great dark, and wet rock shining."
+ },
+ "place/ice-road": {
+  "subject": "a vast frozen lake under snow in late winter, with a sledge track marked by tall beacon poles running straight across it, a ship held fast in the ice with bare masts, a few dark round fishing holes, and a black line of pine forest on the far shore, under a heavy white-grey snow sky with a low pale sun",
+  "mood": "Huge, cold, and not to be trusted: spring has a say. Pale flat light from a low sun, blue in the hollows of the snow."
+ },
+ "ground/ice-road": {
+  "subject": "the wind-swept ice of a vast frozen lake in late winter, with a tall beacon pole and a loaded sledge at the far left, the dark hull of a ship held fast in the ice at the far right, bare grey ice with drifted snow in the middle, and the line of beacon poles running to a black pine shore in the distance, under a heavy white-grey snow sky with a low pale sun",
+  "mood": "Bitter and bare, with the ice creaking underfoot. Pale flat light from a low sun, blue in the hollows of the snow."
+ },
+ "place/catacomb": {
+  "subject": "a long vaulted gallery of a catacomb cut in pale rock, its walls lined with rows of burial shelves stacked with bones and skulls, with squat stone pillars, a sealed niche, and an archway with faded saints on its plaster at the far end, lit by a few small oil lamps burning in wall niches",
+  "mood": "Still, dry, and crowded with the patient dead. Small warm lamp flames, and long dark between them."
+ },
+ "ground/catacomb": {
+  "subject": "a vaulted catacomb gallery cut in pale rock, with a wall of burial shelves stacked with bones and skulls at the far left, a squat stone pillar and a sealed niche with an oil lamp at the far right, the bare worn stone floor in the middle, and the gallery running on to an archway with faded saints on its plaster in the distance, lit by a few small oil lamps burning in wall niches",
+  "mood": "Hushed: the dead stay quiet if you do. Small warm lamp flames, and long dark between them."
+ }
+}
