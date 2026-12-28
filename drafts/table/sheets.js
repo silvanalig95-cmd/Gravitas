@@ -137,20 +137,23 @@ SH.road = () => `<section class="sheet bare"><div class="table roadt">
 const head = t => `<header><h1>GRAVITAS</h1><span class="sub">${t}</span></header>`;
 const cap = (t, d) => `<div class="cap"><b>${t}</b><span>${d}</span></div>`;
 
-// ---- the Fate frame: a neutral border, rarity as a gem ----
+// ---- the Fate frame: a neutral border, rarity as a gem and in the name ----
 const SAMPLE2 = ['strike', 'hold', 'eye', 'hound', 'heldblow', 'kingsfall', 'wound'];
-const RARE3 = ['hold', 'heldblow', 'kingsfall'];
-SH.fate = () => `<section class="sheet" style="width:1676px">${head('The Fate frame · one border, rarity as a gem')}
-  <div class="sec"><h2>The frame</h2><p>Every card has the same bronze double rule. Rarity is a gem set into the foot of the border: grey for common, blue for uncommon, gold for rare, bordeaux for mythic. A burden has none.</p>
+const MYTH = [['', 'Amethyst', 'Royal purple.'], ['my-wine', 'Bordeaux', 'Deep wine red.'], ['my-ember', 'Ember', 'Burnt orange.'], ['my-verd', 'Verdigris', 'Witch-fire green.'], ['my-pale', 'Bone', 'Pale, almost white.'], ['my-opal', 'Black opal', 'The only stone of several colours.']];
+SH.fate = () => `<section class="sheet" style="width:1676px">${head('The Fate frame · the gem set into the border')}
+  <div class="sec"><h2>The frame</h2><p>One bronze double rule on every card. The inner rule lifts into a point at the foot, and the gem sits in that notch. The name takes the rarity’s colour: grey for common, blue for uncommon, gold for rare. A burden has no gem.</p>
     <div class="cards">${SAMPLE2.map(id => card(id, 'F')).join('')}</div></div>
-  <div class="sec"><h2>Mythic</h2><p>The same frame made richer, not recoloured: a third rule in wine, worked corners at the foot, a larger gem with wings, and wine in the dark behind the words. When one is offered or drawn, it glows.</p>
-    <div class="wrow"><div class="state">${card('kingsfall', 'F')}${cap('In the deck', 'At rest.')}</div><div class="state">${card('lastoath', 'F')}${cap('A second one', 'With a rule of its own.')}</div>
-      <div class="state" style="margin-left:26px">${card('kingsfall', 'F', { cls: 'mythic-glow' })}${cap('Offered or drawn', 'A glow no other card has.')}</div>
-      <div class="zoomed state" style="width:auto"><div style="height:441px">${card('lastoath', 'F', { cls: 'mythic-glow' })}</div>${cap('Pointed at', 'The detail at the size you read it.')}</div></div></div>
-  <div class="sec"><h2>Rarity, two other ways</h2><p>The same three cards (uncommon, rare, mythic) with the gem replaced.</p><div class="groups">
-    ${[['rar-b', 'b', 'Pips', 'One to four small diamonds beside the type. Count as well as colour.'], ['rar-c', 'c', 'The name', 'The card’s name takes the rarity’s colour.']].map(([cls, l, t, d]) =>
-      `<div class="group"><div class="gh"><i>${l}</i><b>${t}</b><span>${d}</span></div><div class="cards">${RARE3.map(id => card(id, 'F', { cls })).join('')}</div></div>`).join('')}
-  </div></div></section>`;
+  <div class="sec"><h2>The setting, close</h2><p>The stone is cut in four facets and hangs into the channel between the two rules. A mythic has a larger stone, two studs, a third rule, and worked corners.</p>
+    <div class="wrow"><div class="zoomed state" style="width:auto;margin-left:0;padding-left:0;border:0"><div style="height:441px">${card('hold', 'F')}</div>${cap('Uncommon', '')}</div>
+      <div class="zoomed state" style="width:auto;border:0;padding-left:0"><div style="height:441px">${card('heldblow', 'F')}</div>${cap('Rare', '')}</div>
+      <div class="zoomed state" style="width:auto;border:0;padding-left:0"><div style="height:441px">${card('lastoath', 'F')}</div>${cap('Mythic', 'At rest.')}</div>
+      <div class="zoomed state" style="width:auto;border:0;padding-left:0"><div style="height:441px">${card('kingsfall', 'F', { cls: 'mythic-glow' })}</div>${cap('Mythic', 'Offered or drawn: it glows.')}</div></div></div>
+  <div class="sec"><h2>Mythic, six colours</h2><p>The same two cards in each colour: an attack at rest (red picture) above, a guard with the glow (blue picture) below. The colour is one setting, so any of these can be swapped in later.</p>
+    <div class="vgrid">${MYTH.map(([c, t, d]) => `<div class="vcap">${t}<span>${d}</span></div>`).join('')}${MYTH.map(([c]) => card('kingsfall', 'F', { cls: c })).join('')}${MYTH.map(([c]) => card('lastoath', 'F', { cls: c + ' mythic-glow' })).join('')}</div></div>
+  <div class="sec"><h2>Upgraded cards (a proposal)</h2><p>An upgraded card keeps its frame and rarity. Its name gains a plus, and what changed is shown in green.</p>
+    <div class="wrow" style="align-items:center;gap:16px">${card('strike', 'F')}<span class="arrow">→</span>${card('strike', 'F', { card: { name: 'Strike+', text: 'Deal {11}.' } })}
+      <span style="width:26px"></span>${card('hold', 'F')}<span class="arrow">→</span>${card('hold', 'F', { card: { name: 'Hold Fast+', cost: 1, text: 'Gain [16] **Guard**.' }, cls: 'upcost' })}
+      <span style="width:26px"></span>${card('eye', 'F')}<span class="arrow">→</span>${card('eye', 'F', { card: { name: 'Evil Eye+', text: 'The enemy is **Weakened** this round and the next. <span class="n up">Draw 1 card.</span>' } })}</div></div></section>`;
 
 // ---- when the words run long ----
 SH.words = () => `<section class="sheet" style="width:1676px">${head('When the words run long')}
