@@ -22,7 +22,7 @@ h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .12em; color: var(--title);
 .card { position: absolute; inset: 0; font: 13.5px/1.28 'Spectral', Georgia, serif; color: var(--text); --k: #c0584f; --kd: #4f211d; --r: #9aa0aa; }
 .card.t-attack { --k: #cf6257; --kd: #4f211d; } .card.t-guard { --k: #7a9fd2; --kd: #22344d; } .card.t-trick { --k: #b9aa7e; --kd: #3a372e; }
 .card.t-curse { --k: #a67ae0; --kd: #301e52; } .card.t-companion { --k: #dcb04a; --kd: #54400f; } .card.t-burden { --k: #a3968c; --kd: #33211f; }
-.card.r0 { --r: #a3a9b3; } .card.r1 { --r: #6fa8f2; } .card.r2 { --r: #f2c44e; } .card.r3 { --r: #c8457e; } .card.rn { --r: #8d7d78; }
+.card.r0 { --r: #a3a9b3; } .card.r1 { --r: #6fa8f2; } .card.r2 { --r: #f2c44e; } .card.r3 { --r: #f06a2a; } .card.r4 { --r: #9a62ea; } .card.rn { --r: #8d7d78; }
 .card > * { position: absolute; }
 .card img { display: block; width: 192px; height: 192px; image-rendering: pixelated; }
 .c-edge, .c-fade, .c-tico { display: none; }
@@ -211,34 +211,35 @@ h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .12em; color: var(--title);
 .fF .c-name::before, .fF .c-name::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--k)); } .fF .c-name::after { transform: scaleX(-1); }
 .fF .c-box { flex: 1; }
 .fF.len2 .c-win img { margin-top: -16px; } .fF.len3 .c-win img { margin-top: -32px; } .fF.len4 .c-win img { margin-top: -46px; }
-.fF .c-type { left: 0; right: 0; bottom: 21px; }
-.fF .c-set { left: 76px; bottom: 0; width: 64px; height: 24px; overflow: visible; }
+.fF .c-type { left: 0; right: 0; bottom: 22px; }
+.fF .c-set { left: 76px; bottom: 0; width: 64px; height: 28px; overflow: visible; }
 .fF .s-mask { fill: var(--cbg); } .fF .s-bez { fill: none; stroke: var(--bz); stroke-width: 1; stroke-linecap: square; }
 .fF .g1 { fill: color-mix(in srgb, var(--r) 55%, #fff); } .fF .g2 { fill: var(--r); } .fF .g3 { fill: color-mix(in srgb, var(--r) 76%, #000); } .fF .g4 { fill: color-mix(in srgb, var(--r) 50%, #000); }
-.fF.r2 .s-gem { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--r) 60%, transparent)); }
 .fF .c-corn { display: none; }
 .fF .c-cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #56514e; }
 .cw.foe .fF .c-cost { background: linear-gradient(135deg, #f3aaa0, #b9463c 58%, #7a2620); box-shadow: inset 0 0 0 1px rgba(255, 220, 215, .4), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #7a2620; }
-/* mythic: the same frame made richer, not recoloured. A third rule, worked corners, a larger stone with two studs, and its colour in the dark.
-   The colour is one set of variables (--my and three tones of it), so it can be changed in one place. */
-.card.r3 { --r: var(--my, #9a5ce0); }
-.fF.r3 { --cbg: var(--mybg, #0e0b15); --bz: #d2b06c; box-shadow: inset 0 0 0 1px #8a6f40, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz), inset 0 0 0 8px var(--cbg), inset 0 0 0 9px var(--my2, #4b2c7d); }
-.fF.r3 .c-name { color: var(--myn, #c5a6f6); } .fF.r3 .c-name::before, .fF.r3 .c-name::after { background: linear-gradient(90deg, transparent, var(--r)); box-shadow: 0 3px 0 0 color-mix(in srgb, var(--r) 35%, transparent); }
-.fF.r3 .s-gem { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--r) 75%, transparent)); } .fF.r3 .s-stud { fill: var(--r); stroke: var(--cbg); stroke-width: 1.6; paint-order: stroke; }
-.fF.r3 .c-type { bottom: 25px; } .fF.r3 .c-panel { bottom: 40px; }
-.fF.r3 .c-corn { display: block; inset: 0; pointer-events: none; background:
-  linear-gradient(#d2b06c, #d2b06c) right 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d2b06c, #d2b06c) right 12px bottom 12px / 1px 9px no-repeat,
-  linear-gradient(#d2b06c, #d2b06c) left 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d2b06c, #d2b06c) left 12px bottom 12px / 1px 9px no-repeat; }
-.cw.mythic-glow { filter: drop-shadow(0 0 2px var(--myn, #c5a6f6)) drop-shadow(0 0 14px color-mix(in srgb, var(--my, #9a5ce0) 60%, transparent)); }
-/* mythic, other colours */
-.cw.my-wine { --my: #a61f2e; --my2: #5a1420; --mybg: #130a0b; --myn: #cf3e48; }
-.cw.my-ember { --my: #ee6a2c; --my2: #6e2c10; --mybg: #130c08; --myn: #ff9455; }
-.cw.my-verd { --my: #2fae86; --my2: #14503e; --mybg: #09110f; --myn: #63d6ae; }
-.cw.my-pale { --my: #e9e4d6; --my2: #6f6c66; --mybg: #101113; --myn: #fbf7ea; }
-.cw.my-opal { --my: #7f8cf0; --my2: #2c4a5e; --mybg: #0a0d14; --myn: #d6e2f5; }
-.cw.my-opal .fF .g1 { fill: #7fe6d2; } .cw.my-opal .fF .g2 { fill: #8f7cf2; } .cw.my-opal .fF .g3 { fill: #2b3f8c; } .cw.my-opal .fF .g4 { fill: #e58a4a; }
-.cw.my-opal .fF .c-name span { background: linear-gradient(90deg, #7fe6d2, #b7a4f8 50%, #f2b47c); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
-.cw.my-opal .fF .s-stud { fill: #7fe6d2; }
+/* The ladder. Common and uncommon: a small stone. Rare: a larger stone that glows, in a brighter setting. */
+.fF.r2 { --bz: #c9a45c; } .fF.r2 .s-gem { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--r) 70%, transparent)); }
+.fF.r2 .c-type { bottom: 24px; } .fF.r2 .c-panel { bottom: 39px; }
+/* Legendary: ember. A larger stone again, two studs on the rule, and a third rule inside the border. */
+.fF.r3 { --cbg: #120c09; --bz: #d2b06c; box-shadow: inset 0 0 0 1px #8a6f40, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz), inset 0 0 0 8px var(--cbg), inset 0 0 0 9px #74300f; }
+.fF.r3 .c-name { color: #ff9a5c; } .fF.r3 .s-gem { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--r) 80%, transparent)); }
+.fF.r3 .s-stud, .fF.r4 .s-stud { fill: var(--r); stroke: var(--cbg); stroke-width: 1.6; paint-order: stroke; }
+.fF.r3 .c-type { bottom: 26px; } .fF.r3 .c-panel { bottom: 41px; }
+.cw.offered:has(.r3) { filter: drop-shadow(0 0 2px #ff9a5c) drop-shadow(0 0 13px rgba(240, 106, 42, .55)); }
+/* Mythic: black opal on royal purple. Three stones, the middle one of several colours; a third rule, worked corners, and a name that shifts. */
+.fF.r4 { --cbg: #0d0a17; --bz: #d8b872; box-shadow: inset 0 0 0 1px #8a6f40, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz), inset 0 0 0 8px var(--cbg), inset 0 0 0 9px #5a34a0; }
+.fF.r4 .c-panel { background: linear-gradient(transparent, var(--cbg) 60px), radial-gradient(120px 60px at 50% 100%, rgba(154, 98, 234, .22), transparent); }
+.fF.r4 .g1 { fill: #86ead6; } .fF.r4 .g2 { fill: #a678f6; } .fF.r4 .g3 { fill: #3a2a96; } .fF.r4 .g4 { fill: #f0884a; }
+.fF.r4 .side .g1 { fill: #c9a6fb; } .fF.r4 .side .g2 { fill: #9a62ea; } .fF.r4 .side .g3 { fill: #6a3fc0; } .fF.r4 .side .g4 { fill: #41247e; }
+.fF.r4 .s-gem { filter: drop-shadow(0 0 4px rgba(170, 120, 250, .9)); }
+.fF.r4 .c-name span { background: linear-gradient(90deg, #a67cf7, #c9b0ff 30%, #86ead6 52%, #b592fa 74%, #f2a56e); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.fF.r3 .c-name::before, .fF.r3 .c-name::after, .fF.r4 .c-name::before, .fF.r4 .c-name::after { background: linear-gradient(90deg, transparent, var(--r)); box-shadow: 0 3px 0 0 color-mix(in srgb, var(--r) 35%, transparent); }
+.fF.r4 .c-type { bottom: 27px; } .fF.r4 .c-panel { bottom: 42px; }
+.fF.r4 .c-corn { display: block; inset: 0; pointer-events: none; background:
+  linear-gradient(#d8b872, #d8b872) right 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d8b872, #d8b872) right 12px bottom 12px / 1px 9px no-repeat,
+  linear-gradient(#d8b872, #d8b872) left 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d8b872, #d8b872) left 12px bottom 12px / 1px 9px no-repeat; }
+.cw.offered:has(.r4) { filter: drop-shadow(0 0 2px #c9a6fb) drop-shadow(0 0 7px rgba(134, 234, 214, .35)) drop-shadow(0 0 16px rgba(154, 98, 234, .7)); }
 .vcap { text-align: center; font: 600 11px 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--title); margin-bottom: 8px; } .vcap span { display: block; font: 400 13px 'Spectral', serif; letter-spacing: 0; text-transform: none; color: var(--muted); margin-top: 2px; }
 .vgrid { display: grid; grid-template-columns: repeat(6, 216px); gap: 16px 26px; } .vgrid .cw { position: relative; }
 /* the corner marks, two other ways */

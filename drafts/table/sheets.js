@@ -137,19 +137,17 @@ SH.road = () => `<section class="sheet bare"><div class="table roadt">
 const head = t => `<header><h1>GRAVITAS</h1><span class="sub">${t}</span></header>`;
 const cap = (t, d) => `<div class="cap"><b>${t}</b><span>${d}</span></div>`;
 
-// ---- the Fate frame: a neutral border, rarity as a gem and in the name ----
-const SAMPLE2 = ['strike', 'hold', 'eye', 'hound', 'heldblow', 'kingsfall', 'wound'];
-const MYTH = [['', 'Amethyst', 'Royal purple.'], ['my-wine', 'Bordeaux', 'Deep wine red.'], ['my-ember', 'Ember', 'Burnt orange.'], ['my-verd', 'Verdigris', 'Witch-fire green.'], ['my-pale', 'Bone', 'Pale, almost white.'], ['my-opal', 'Black opal', 'The only stone of several colours.']];
-SH.fate = () => `<section class="sheet" style="width:1676px">${head('The Fate frame · the gem set into the border')}
-  <div class="sec"><h2>The frame</h2><p>One bronze double rule on every card. The inner rule lifts into a point at the foot, and the gem sits in that notch. The name takes the rarity’s colour: grey for common, blue for uncommon, gold for rare. A burden has no gem.</p>
-    <div class="cards">${SAMPLE2.map(id => card(id, 'F')).join('')}</div></div>
-  <div class="sec"><h2>The setting, close</h2><p>The stone is cut in four facets and hangs into the channel between the two rules. A mythic has a larger stone, two studs, a third rule, and worked corners.</p>
-    <div class="wrow"><div class="zoomed state" style="width:auto;margin-left:0;padding-left:0;border:0"><div style="height:441px">${card('hold', 'F')}</div>${cap('Uncommon', '')}</div>
-      <div class="zoomed state" style="width:auto;border:0;padding-left:0"><div style="height:441px">${card('heldblow', 'F')}</div>${cap('Rare', '')}</div>
-      <div class="zoomed state" style="width:auto;border:0;padding-left:0"><div style="height:441px">${card('lastoath', 'F')}</div>${cap('Mythic', 'At rest.')}</div>
-      <div class="zoomed state" style="width:auto;border:0;padding-left:0"><div style="height:441px">${card('kingsfall', 'F', { cls: 'mythic-glow' })}</div>${cap('Mythic', 'Offered or drawn: it glows.')}</div></div></div>
-  <div class="sec"><h2>Mythic, six colours</h2><p>The same two cards in each colour: an attack at rest (red picture) above, a guard with the glow (blue picture) below. The colour is one setting, so any of these can be swapped in later.</p>
-    <div class="vgrid">${MYTH.map(([c, t, d]) => `<div class="vcap">${t}<span>${d}</span></div>`).join('')}${MYTH.map(([c]) => card('kingsfall', 'F', { cls: c })).join('')}${MYTH.map(([c]) => card('lastoath', 'F', { cls: c + ' mythic-glow' })).join('')}</div></div>
+// ---- the Fate frame: five rarities ----
+const LEG = { card: { tier: 3 } };
+const LADDER = [['strike', null, 'Common', 'The plain workhorse.'], ['hold', null, 'Uncommon', 'A twist or a condition.'], ['heldblow', null, 'Rare', 'Bends a rule.'], ['reckoning', LEG, 'Legendary', 'A school’s crown card.'], ['kingsfall', null, 'Mythic', 'One of a kind.'], ['wound', null, 'Burden', 'No rarity.']];
+SH.fate = () => `<section class="sheet" style="width:1676px">${head('The Fate frame · five rarities')}
+  <div class="sec"><h2>The ladder</h2><p>One bronze double rule on every card, the gem in a notch at its foot, and the name in the rarity’s colour. The stone and its setting grow with the rarity.</p>
+    <div class="vgrid" style="row-gap:10px">${LADDER.map(([id, o]) => card(id, 'F', o || {})).join('')}${LADDER.map(([, , t, d]) => `<div class="vcap" style="margin:0">${t}<span>${d}</span></div>`).join('')}</div></div>
+  <div class="sec"><h2>The setting, close</h2><p>Rare: a larger stone that glows. Legendary: larger again, two studs, and a third rule in ember. Mythic: black opal between two amethysts, on royal purple, with worked corners.</p>
+    <div class="wrow">${[['hold', {}, 'Uncommon'], ['heldblow', {}, 'Rare'], ['reckoning', LEG, 'Legendary'], ['lastoath', {}, 'Mythic']].map(([id, o, t], i) =>
+      `<div class="zoomed state" style="width:auto;border:0;padding-left:0;${i ? '' : 'margin-left:0'}"><div style="height:441px">${card(id, 'F', o)}</div>${cap(t, '')}</div>`).join('')}</div></div>
+  <div class="sec"><h2>Offered or drawn</h2><p>Only the two highest rarities glow when they are offered as a reward or come into the hand.</p>
+    <div class="wrow" style="gap:30px">${card('reckoning', 'F', LEG)}${card('reckoning', 'F', Object.assign({ cls: 'offered' }, LEG))}<span style="width:30px"></span>${card('kingsfall', 'F')}${card('kingsfall', 'F', { cls: 'offered' })}${card('lastoath', 'F', { cls: 'offered' })}</div></div>
   <div class="sec"><h2>Upgraded cards (a proposal)</h2><p>An upgraded card keeps its frame and rarity. Its name gains a plus, and what changed is shown in green.</p>
     <div class="wrow" style="align-items:center;gap:16px">${card('strike', 'F')}<span class="arrow">→</span>${card('strike', 'F', { card: { name: 'Strike+', text: 'Deal {11}.' } })}
       <span style="width:26px"></span>${card('hold', 'F')}<span class="arrow">→</span>${card('hold', 'F', { card: { name: 'Hold Fast+', cost: 1, text: 'Gain [16] **Guard**.' }, cls: 'upcost' })}
