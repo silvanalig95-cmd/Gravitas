@@ -104,7 +104,6 @@ const PLACES = {
   ],
   "wayout": [
    "reeves-champion",
-   "pitfighter",
    "thieftaker"
   ],
   "wayoutAt": "The Way Out",
@@ -334,7 +333,6 @@ const PLACES = {
   ],
   "wayout": [
    "hedgeknight",
-   "reavers",
    "oathbreaker",
    "ashenhost"
   ],
@@ -439,7 +437,6 @@ const PLACES = {
   ],
   "wayout": [
    "cult-hierophant",
-   "changeling",
    "mirror",
    "nightmother"
   ],
@@ -543,9 +540,7 @@ const PLACES = {
   ],
   "wayout": [
    "hedgeknight",
-   "champion",
-   "drunkknight",
-   "reavers"
+   "drunkknight"
   ],
   "wayoutAt": "The Far Stone",
   "wayoutLine": "A horseman, standing where the road must pass, since morning.",
@@ -644,8 +639,7 @@ const PLACES = {
   ],
   "wayout": [
    "ferryman",
-   "drowned",
-   "poacher"
+   "drowned"
   ],
   "wayoutAt": "The Far Landing",
   "wayoutLine": "He remembers every fare. He has had the time.",
@@ -748,7 +742,6 @@ const PLACES = {
    "lostsoldier"
   ],
   "wayout": [
-   "reavers",
    "captain",
    "jarl"
   ],
@@ -950,7 +943,6 @@ const PLACES = {
    "plaguecart"
   ],
   "wayout": [
-   "sergeant",
    "hedgeknight",
    "oathbreaker",
    "captain",
@@ -1058,8 +1050,6 @@ const PLACES = {
    "madhermit"
   ],
   "wayout": [
-   "knocker",
-   "wight",
    "mute",
    "choirbelow"
   ],
@@ -1167,7 +1157,6 @@ const PLACES = {
   ],
   "wayout": [
    "jarl",
-   "the-pack",
    "palerider",
    "famine"
   ],

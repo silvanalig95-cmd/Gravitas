@@ -120,7 +120,7 @@ function makePlace(S, road) { const P = D.places[road.kind], L = LAWS[road.kind]
   if (L.init) L.init(S, pl); const locs = shuffle(S, P.locations.slice());
   for (const type of P.columns) {
     if (type === 'gate') pl.cols.push({ type, nodes: [fightNode('gate', road.gate, pl.lvl)] });
-    else if (type === 'wayout') pl.cols.push({ type, nodes: [fightNode('boss', pick(S, P.wayout), pl.lvl)] });
+    else if (type === 'wayout') { const now = P.wayout.filter(f => !D.foes[f].lateOnly || band(S) === 'late'); pl.cols.push({ type, nodes: [fightNode('boss', pick(S, now.length ? now : P.wayout), pl.lvl)] }); }
     else if (type === 'fight') { const nodes = shuffle(S, P.foes.slice()).slice(0, L.oneFight ? 1 : 2).map(f => fightNode('fight', f, pl.lvl)); const T = D.terms.filter(t => !t.wants && (t.fits.includes('any') || t.fits.includes(P.family)));
       if (nodes.length > 1 && T.length && rand(S) < .65) nodes[1].term = pick(S, T).id; pl.cols.push({ type, nodes }); }
     else pl.cols.push({ type: 'go', nodes: locs.splice(0, locs.length >= 5 && rand(S) < .5 ? 3 : 2).map(l => { const sv = l.step === 'service' && l.service && D.services[l.service] ? l.service : null;
@@ -183,15 +183,21 @@ function openFight(S, n) { const L = law(S), pl = S.place; let foe = n.foe === '
   if (!foe || !Fight.FOES[foe]) { push(S, { kind: 'result', title: n.type === 'gate' ? 'The gate' : 'Nobody bars the way', text: (L.empty && L.empty(S, n)) || 'Nobody bars the way.', out: [] }); return true; }
   const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { node: true }; push(S, ask); return true; }
   S.ctx = { kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }; Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms)); return true; }
+// What the fight under way pays, by how it ends: coin for a win, the ransom a broken enemy adds, and whether a trophy can be taken from it slain.
+function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : boss ? 22 + 4 * f.lvl : c.kind === 'gate' ? 8 + 2 * f.lvl : 11 + 2 * f.lvl;
+  const T = K.trophy && Fight.CARDS[K.trophy]; return { breaksAt: Fight.breaksAt(f), coin, ransom: K.ransom || Math.ceil(coin / 2), yields: !!K.yields, trophy: !!(T && !S.me.deck.some(x => x.id === K.trophy) && !(T.tier === 4 && (S.trophies || {})[K.trophy])) }; }
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], pl = S.place, L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
   S.stats.fights++; if (how === 'dead') { die(S, `Killed by ${f.name}${pl ? ' at ' + pl.name : ''}.`); return true; }
   if (c.kind === 'gate') delete S.carry.noHeal; let title = f.name, text = '';
   if (how === 'yield') { const n = Math.ceil(m.coin / 2); m.coin -= n; text = K.yields || 'You yield.'; out.push({ k: 'coin', n: -n }); }
   else if (how === 'left') text = 'It withdraws. This is not finished.';
   else { how === 'slain' ? S.stats.slain++ : S.stats.broke++; text = (K.end && K.end[how]) || (how === 'slain' ? `${f.name} is dead.` : `${f.name} breaks and runs.`);
-    const boss = c.kind === 'boss', pay = L.pays === false && !boss ? 0 : (boss ? 22 + 4 * f.lvl : c.kind === 'gate' ? 8 + 2 * f.lvl : 11 + 2 * f.lvl) + Math.floor(rand(S) * 5) + (how === 'broke' && K.ransom ? K.ransom : 0);
+    // Slain or broken: a broken enemy buys its way out (the ransom), and only a slain one leaves its trophy.
+    const boss = c.kind === 'boss', st = stakes(S, F, c), ransom = how === 'broke' ? st.ransom : 0, pay = st.coin ? st.coin + Math.floor(rand(S) * 5) + ransom : ransom;
+    if (how === 'broke') out.push({ say: ransom ? `Broken, not slain: ${ransom} coin more for letting ${K.plural ? 'them' : 'it'} go${K.trophy ? ', and no trophy' : ''}.` : 'Broken, not slain.' });
     if (pay) apply(S, [['coin', pay + (f.took || 0)]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
-    if (L.pays !== false || boss) { const cards = drawCards(S, boss ? { tier: [1, 3], lift: 1 } : {}), tr = K.trophy && Fight.CARDS[K.trophy] && f.showed.includes(K.signature) && !m.deck.some(x => x.id === K.trophy) && (boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
+    if (L.pays !== false || boss) { const cards = drawCards(S, boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && f.showed.includes(K.signature) && (boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
+      if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run
       if (cards.length + tr.length) push(S, { kind: 'cards', title: boss ? 'What the way out pays' : 'Spoils', cards: cards.concat(tr) }); }
     if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${f.name}`, ids: drawGear(S, { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0)) apply(S, [['school']], out); } }
   if (L.after) L.after(S, F, how, c, out); if (S.over) return true;
@@ -275,7 +281,7 @@ const LAWS = {
     parting(S) { return { text: 'You come up holding a bone of the saint, and three buyers are waiting.', options: [opt('The Bishop’s man', 'A pardon: two burdens lifted', [['mend', 'any', 2]], 'He takes it in a silk cloth and does not look at you again.', { need: { burden: 'any' } }), opt('The relic-thief', '40 coin', [['coin', 40]], 'He counts it out quickly. He has another buyer already.', { foul: true }), opt('The hooded one', 'A Rare curse', [['cards', { n: 2, tier: [2, 2], type: 'curse', school: 'any', title: 'What the hooded one gives' }]], 'She does not say what she wants it for.'), opt('Keep it', 'Your greatest Body rises by 3', [['max', 3]], 'All three will remember.')] }; } },
 };
 
-const api = { ATTRS, SLOTS, D, LAWS, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, place, nodeAt, newRun, die, drawCards, drawGear, cardPrice, apply, lack, upgradable, dealRoads, takeRoad, makePlace, enter, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, fightOver, advance,
+const api = { ATTRS, SLOTS, D, LAWS, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, place, nodeAt, newRun, die, drawCards, drawGear, cardPrice, apply, lack, upgradable, dealRoads, takeRoad, makePlace, enter, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
   buyOff(S, i) { const pl = S.place, L = law(S), p = L.buyOff && L.buyOff(S), n = pl && !pl.busy && pl.cols[pl.at] && pl.cols[pl.at].nodes[i]; if (!p || !n || n.type === 'go' || S.modal || S.fight || S.me.coin < p) return false; S.me.coin -= p; pl.vars.bought = 1; pl.pos = i; pl.busy = true; push(S, { kind: 'result', title: 'The peace of the market', text: 'Coin changes hands, and nobody saw anything. It pays no spoils and teaches nothing.', out: [{ k: 'coin', n: -p }] }); return true; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Run = api;
 })(typeof self !== 'undefined' ? self : this);

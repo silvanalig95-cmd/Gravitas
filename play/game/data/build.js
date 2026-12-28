@@ -45,6 +45,15 @@ const HAVE = new Set(Object.values(ART).flat()), hash = s => { let h = 7; for (c
 const standInArt = k => { if (k.art && HAVE.has(k.art)) return k.art; if (HAVE.has(k.id) && ART[k.type] && ART[k.type].includes(k.id)) return k.id; const pool = ART[k.type] || ART.trick; return pool[hash(k.id) % pool.length]; };
 for (const id of wantFoes) { const f = FO.foes[id]; if (!f) { broken.push(`No enemy "${id}".`); continue; } foes[id] = f.fig ? f : Object.assign({}, f, { fig: STAND_IN[id] || null }); if (f.wants) notes.push(`Enemy ${id} fights without part of its rule: ${String(f.wants).slice(0, 110)}`); }
 
+// One enemy or several: a band is several by its rule, and these are several by their name. The screens word them as "they".
+const SEVERAL = ['cutpurses', 'resurrection', 'deacon', 'fenlights'];
+// Met only late in a run: the Pale Rider's Appointed Hour takes 30 Health that nothing stops, a whole character at the start.
+const LATE_ONLY = ['palerider'];
+// A boss is an enemy that holds some place's way out. One the catalogue calls a boss that holds none here is a gatekeeper.
+const holdsWayOut = new Set(Object.values(places).flatMap(p => p.wayout));
+for (const [id, f] of Object.entries(foes)) { const more = {}; if (f.band || SEVERAL.includes(id)) more.plural = true; if (LATE_ONLY.includes(id)) more.lateOnly = true; if (f.role === 'boss' && !holdsWayOut.has(id)) more.role = 'gatekeeper'; if (Object.keys(more).length) foes[id] = Object.assign({}, f, more); }
+notes.push(`${Object.values(foes).filter(f => f.role === 'boss').length} bosses hold a way out; ${Object.values(foes).filter(f => f.plural).length} enemies are several.`);
+
 // ---- cards ----
 const cards = {};
 const put = (k, why) => { if (!k || cards[k.id]) return; const x = Object.assign({}, k); for (const drop of ['note', 'best', 'conditional', 'how', 'origin', 'later']) delete x[drop]; if (x.up && x.up.wants) delete x.up; if (x.type === 'burden') { x.tier = 0; x.up = null; } x.art = standInArt(x); cards[x.id] = x; };
