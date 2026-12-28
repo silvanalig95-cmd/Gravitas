@@ -1,0 +1,51 @@
+// Gravitas — the wording checker. Reads the built game data and lists every rules text that breaks ../WORDING.md.
+//   node play/game/data/build.js && node play/game/data/check-wording.js [group ...] [--warn] [--all]
+// Groups: cards (your cards), foecards (enemy cards), foes, schools, heroes, places, services, gear, followers, traits, terms, events, keywords.
+// A fault is a rule broken for certain. A warning (--warn) is a place to look at: a pronoun that may mean the enemy, a word the rules avoid.
+// It prints at most 40 lines a group unless --all is given, and exits with 1 if there is any fault.
+'use strict';
+const { DATA } = require('./game.js'), G = DATA.glossary, args = process.argv.slice(2), only = args.filter(a => !a.startsWith('--')), WARN = args.includes('--warn'), ALL = args.includes('--all');
+const C = DATA.cards, names = new Set([].concat(Object.values(C).map(k => k.name), Object.values(DATA.foes).map(f => f.name), Object.values(DATA.gear).map(g => g.name), Object.values(DATA.followers).map(f => f.name), Object.values(DATA.traits).map(t => t.name)).map(n => n.toLowerCase()));
+const words = new Set(Object.keys(G).concat(Object.values(G).map(e => e.name.toLowerCase())));
+const ALIAS = { oaths: 'oath', wounds: 'wound', burdens: 'burden', 'the dead': 'dead', broken: 'breaks', breaks: 'breaks', once: 'once in a fight', known: 'known', hexed: 'hex', bleeding: 'bleed', stall: 'stalled', goaded: 'goad', 'broken oath': 'oath' };
+const known = w => { w = w.toLowerCase().replace(/[:.,]+$/, '').trim(); return words.has(w) || words.has(ALIAS[w]) || names.has(w) || names.has(w.replace(/^the /, '')); };
+const out = {}, add = (group, where, kind, msg) => { (out[group] = out[group] || []).push({ where, kind, msg }); };
+// ---- rules every rules text keeps ----
+function rules(group, where, t) { if (!t) return; const fault = m => add(group, where, 'fault', m + ' — “' + t + '”'), warn = m => add(group, where, 'warn', m + ' — “' + t + '”');
+  if (/\bBody\b/.test(t)) fault('says Body (the word is Health)');
+  for (const b of t.match(/\*\*[^*]+\*\*/g) || []) if (!known(b.slice(2, -2))) fault(`bold word ${b} is not in the glossary and is no name`);
+  if (/;/.test(t)) fault('a semicolon (make it two sentences)');
+  if (/ — | – |—/.test(t)) fault('a dash joining clauses (make it two sentences)');
+  if (/\bto \[?\d+\]? more\b/.test(t) && !/up to \[?\d+\]? more/.test(t)) fault('a limit written “to N more” (write “(up to N more)”)');
+  if (/\b(blows?|strikes at|smites?)\b/i.test(t)) warn('“blow”/“strikes” for an attack (the word is attack, or “deals damage”)');
+  if (/\b(?:one|two|three|four|five|six|seven|eight|nine|ten) (?:Health|Guard|Effort|Nerve|coin|Hex|Fear|cards?|rounds?)\b/i.test(t)) warn('a number written as a word'); }
+// ---- an enemy's card, read by the player ----
+function foeVoice(where, t, k) { if (!t) return; const fault = m => add('foecards', where, 'fault', m + ' — “' + t + '”'), warn = m => add('foecards', where, 'warn', m + ' — “' + t + '”');
+  if (/\*\*Held\*\*/.test(t)) fault('**Held** on an enemy card (a wind-up is written “**Wind-up**: next round the enemy plays **Name**.”)');
+  if (/\*\*Litany\*\*/.test(t)) fault('**Litany** on an enemy card (write the growth out: “… more each time the enemy has played …”)');
+  if (/\b(he|she|him|his|hers?|they|them|their)\b/i.test(t.replace(/\*\*[^*]+\*\*/g, ''))) fault('a pronoun for a person (the enemy is “the enemy”, the player is “you”)');
+  if (/\b(it|its)\b/i.test(t.replace(/\*\*[^*]+\*\*/g, ''))) warn('“it”: make sure it does not mean the enemy');
+  if (/(?:^|[.:] )(?:\*\*[^*]+\*\*[.:]? )*(Gain|Deal|Draw|Lose|Take|Play|Add|Put|Apply|Heal|Discard|Spend) /.test(t)) fault('an instruction (“Gain”, “Deal”) on an enemy card (write “The enemy gains”, “Deals”)');
+  if (/\bDeals? \[\d+\]/.test(t)) fault('a damage number written [n] (write {aN}, so the game shows what it is worth now)');
+  if (k && k.wind && !/\*\*Wind-up\*\*: next round the enemy plays \*\*/.test(t)) fault('a wind-up card not in the fixed form “**Wind-up**: next round the enemy plays **Name**. **Spoil** [N].”');
+  if (k && k.ranged && !/^\*\*Ranged\*\*\. /.test(t)) fault('a ranged card that does not begin “**Ranged**. ”'); }
+// ---- the groups ----
+const inDecks = new Set(Object.values(DATA.foes).flatMap(f => f.deck.map(d => d[0]).concat((f.adds || []).map(a => a[1]), f.plain ? [f.plain] : [])));
+for (const k of Object.values(C)) { const enemy = k.enemy || /^(e_|s_|o_)/.test(k.id), texts = [['', k.text], k.up && [' (upgraded)', k.up.text]].filter(Boolean);
+  if (enemy) for (const [w, t] of texts) { rules('foecards', k.id + w, t); foeVoice(k.id + w, t, k); }
+  else { for (const [w, t] of texts) rules('cards', k.id + w, t);
+    if (inDecks.has(k.id) && k.type !== 'burden') { if (!k.foeText) add('foecards', k.id, 'fault', 'a card enemies also play has no foeText'); else { rules('foecards', k.id + ' (foeText)', k.foeText); foeVoice(k.id + ' (foeText)', k.foeText, k); } } } }
+const each = (group, list, fields) => { for (const [id, o] of list) for (const f of fields) { const v = typeof f === 'function' ? f(o) : [[f, o[f]]]; for (const [name, t] of v) if (typeof t === 'string') rules(group, id + '.' + name, t); } };
+each('foes', Object.entries(DATA.foes), ['habit', 'twist', 'plays', 'rule', 'yields']);
+each('schools', Object.entries(DATA.schools), ['plays', 'beats', 'rule']);
+each('heroes', Object.entries(DATA.heroes), ['hard', 'plays']);
+each('places', Object.entries(DATA.places), ['law', 'twist', 'hint', o => (o.locations || []).map((l, i) => ['locations[' + i + '].holds', l.holds])]);
+each('services', Object.entries(DATA.services), [o => (o.offers || []).map((x, i) => ['offers[' + i + '].text', x.text])]);
+each('gear', Object.entries(DATA.gear), ['text']); each('followers', Object.entries(DATA.followers), ['text', 'later']); each('traits', Object.entries(DATA.traits), ['text']);
+each('terms', DATA.terms.map(t => [t.id, t]), ['rule']);
+each('events', DATA.events.map(e => [e.id, e]), ['hint', 'behind', o => (o.options || []).map((x, i) => ['options[' + i + '].hint', x.hint])]);
+each('keywords', Object.entries(G), ['text', 'foe']);
+// ---- the report ----
+let faults = 0; for (const group of Object.keys(out).sort()) { if (only.length && !only.includes(group)) continue; const L = out[group].filter(x => WARN || x.kind === 'fault'), f = out[group].filter(x => x.kind === 'fault').length, w = out[group].length - f; faults += f;
+  console.log(`\n${group}: ${f} faults, ${w} warnings`); for (const x of ALL ? L : L.slice(0, 40)) console.log(`  ${x.kind === 'fault' ? 'FAULT' : 'look '} ${x.where}: ${x.msg}`); if (!ALL && L.length > 40) console.log(`  … and ${L.length - 40} more (--all shows them)`); }
+if (!Object.keys(out).length) console.log('No faults.'); console.log(`\n${faults} faults in the groups shown.`); process.exit(faults ? 1 : 0);

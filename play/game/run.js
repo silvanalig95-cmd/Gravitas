@@ -120,7 +120,7 @@ function makePlace(S, road) { const P = D.places[road.kind], L = LAWS[road.kind]
   if (L.init) L.init(S, pl); const locs = shuffle(S, P.locations.slice());
   for (const type of P.columns) {
     if (type === 'gate') pl.cols.push({ type, nodes: [fightNode('gate', road.gate, pl.lvl)] });
-    else if (type === 'wayout') { const now = P.wayout.filter(f => !D.foes[f].lateOnly || band(S) === 'late'); pl.cols.push({ type, nodes: [fightNode('boss', pick(S, now.length ? now : P.wayout), pl.lvl)] }); }
+    else if (type === 'wayout') { const now = P.wayout.filter(f => !(Fight.FOES[f] || {}).lateOnly || band(S) === 'late'); pl.cols.push({ type, nodes: [fightNode('boss', pick(S, now.length ? now : P.wayout), pl.lvl)] }); }
     else if (type === 'fight') { const nodes = shuffle(S, P.foes.slice()).slice(0, L.oneFight ? 1 : 2).map(f => fightNode('fight', f, pl.lvl)); const T = D.terms.filter(t => !t.wants && (t.fits.includes('any') || t.fits.includes(P.family)));
       if (nodes.length > 1 && T.length && rand(S) < .65) nodes[1].term = pick(S, T).id; pl.cols.push({ type, nodes }); }
     else pl.cols.push({ type: 'go', nodes: locs.splice(0, locs.length >= 5 && rand(S) < .5 ? 3 : 2).map(l => { const sv = l.step === 'service' && l.service && D.services[l.service] ? l.service : null;
