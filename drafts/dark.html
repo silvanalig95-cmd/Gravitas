@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas — a darker world, round 6</title>
+<style>
+  @font-face { font-family:'EB Garamond'; src:url(fonts/eb-garamond-latin-400-normal.woff2); font-weight:400; }
+  @font-face { font-family:'EB Garamond'; src:url(fonts/eb-garamond-latin-400-italic.woff2); font-weight:400; font-style:italic; }
+  @font-face { font-family:'Cinzel'; src:url(fonts/cinzel-latin-400-normal.woff2); font-weight:400; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#0c0a0f; color:#e6dcc6; font-family:'EB Garamond',Georgia,serif; width:1200px; padding:30px 40px 44px; }
+  h1 { font:400 30px 'Cinzel',serif; margin:0 0 4px; letter-spacing:.16em; color:#d9ad4a; }
+  .sub { color:#9c917b; margin:0 0 6px; font-size:16.5px; max-width:960px; line-height:1.35; }
+  h2 { font:400 19px 'EB Garamond',serif; margin:26px 0 10px; color:#e6dcc6; display:flex; align-items:baseline; gap:12px; border-top:1px solid #2a2230; padding-top:13px; }
+  h2 b { font:400 14px 'Cinzel',serif; color:#d9ad4a; } h2 span { font-size:15px; color:#9c917b; }
+  canvas.px { image-rendering:pixelated; display:block; }
+  .row { display:grid; grid-template-columns:repeat(6,176px); gap:12.8px; margin-bottom:14px; }
+  .cell { margin:0; } .cell canvas { background:#060407; }
+  .cap { text-align:center; font:400 11px 'Cinzel',serif; letter-spacing:.18em; text-transform:uppercase; color:#d9ad4a; margin-top:7px; line-height:1.25; }
+  .row4 { display:grid; grid-template-columns:repeat(4,264px); gap:21.3px; margin-bottom:14px; }
+  .row3 { display:grid; grid-template-columns:repeat(3,364px); gap:14px; margin-bottom:14px; }
+  .t0 { color:#9a9aa2; } .t1 { color:#74a660; } .t2 { color:#74a2dc; } .t3 { color:#aa7edc; } .t4 { color:#e2b84c; } .t5 { color:#cf4a3e; }
+  .cap small { display:block; font:400 9.5px 'Cinzel',serif; letter-spacing:.22em; opacity:.75; margin-top:1px; }
+  .cap i { display:block; font:italic 13.5px 'EB Garamond',serif; letter-spacing:0; text-transform:none; color:#9c917b; }
+</style>
+</head>
+<body>
+<h1>GRAVITAS</h1>
+<p class="sub">Round 6 — shadow play, second pass. Dark shapes, light only on the edges, a disc of colour behind. Finer than the first version, and with more than one colour in each picture.</p>
+<div id="page"></div>
+
+<script src="gen.js"></script>
+<script src="pix.js"></script>
+<script src="dark-cast.js"></script>
+<script>
+const page = document.getElementById('page'), only = new URLSearchParams(location.search).get('s');
+function section(id, n, title, note) { if (only && !only.split(',').includes(id)) return null; const h = document.createElement('h2'); h.innerHTML = `<b>${n}</b>${title}<span>${note}</span>`; page.appendChild(h); return true; }
+function row(cls) { const r = document.createElement('div'); r.className = cls || 'row'; page.appendChild(r); return r; }
+function cell(r, canvas, name, note, cls) { const f = document.createElement('figure'); f.className = 'cell'; f.appendChild(canvas); f.insertAdjacentHTML('beforeend', `<div class="cap ${cls || ''}">${name}${note ? `<i>${note}</i>` : ''}</div>`); r.appendChild(f); }
+// a figure in shadow on one of the dark backgrounds
+const shadow = (def, kind, sky, k, o) => { const W = Math.round(100 * (k || PD)), H = Math.round(140 * (k || PD)); return show(stage(BG[kind || 'disc'](W, H, sky || def.sky, 5), layer(def, Object.assign({ k: k || PD, dark: true }, o)), { fade: 1 })); };
+
+// 1 the first four, again
+if (section('four', '1', 'The first four, drawn again', 'The same four as the first shadow play, at five times the pixel count. Each has a second and third colour.')) {
+  const r = row('row4');
+  [['wanderer', 'moon', 'The Wanderer', 'a light on a staff, a hand on the strap'], ['sworn', 'ember', 'The Sworn', 'both hands on the sword'], ['creditor', 'witch', 'The Creditor', 'the scales, and the list'], ['horned', 'moss', 'The Horned One', 'hands around a flame']].forEach(([c, s, n, t]) => cell(r, shadow(CAST[c], 'disc', s, 2.64), n, t));
+}
+
+// 2 twelve more
+if (section('cast', '2', 'Twelve people of a harder world', 'One figure, one disc. The colour of the disc can carry meaning: a source of power, a faction, a mood.')) {
+  const L = [['gravedigger', 'plague', 'The Gravedigger', 'lantern and spade'], ['leech', 'frost', 'The Leech', 'cane and censer'], ['headsman', 'blood', 'The Headsman', 'one hand on the axe'], ['penitent', 'ash', 'The Penitent', 'arms crossed'], ['sellsword', 'autumn', 'The Sellsword', 'hand on the hilt'], ['crone', 'witch', 'The Crone', 'both hands on a stick'],
+    ['leper', 'frost', 'The Leper', 'bell and bowl'], ['prelate', 'gold', 'The Prelate', 'crozier, a raised hand'], ['huntsman', 'moss', 'The Huntsman', 'bow and hare'], ['foundling', 'moon', 'The Foundling', 'a candle in both hands'], ['veteran', 'ember', 'The Veteran', 'crutch, his old helm'], ['banneret', 'dawn', 'The Banneret', 'banner, fist on hip']];
+  let r; L.forEach(([c, s, n, t], i) => { if (i % 6 === 0) r = row(); cell(r, shadow(CAST[c], 'disc', s), n, t); });
+}
+
+// 3 behind the figure
+if (section('bg', '3', 'Behind the figure', 'Six backgrounds that keep the picture dark. A figure is shown this way wherever it stands; places get their own pictures.')) {
+  const r = row();
+  [['disc', 'moon', 'Disc', 'the standard'], ['ring', 'moon', 'Eclipse', 'for the uncanny'], ['rays', 'gold', 'Rays', 'for the great and the holy'], ['arch', 'ember', 'Window', 'indoors'], ['graves', 'witch', 'Moon and graves', 'a hint of place'], ['fire', 'blood', 'Fire below', 'for the worst days']].forEach(([k, s, n, t]) => cell(r, shadow(CAST.wanderer, k, s), n, t));
+}
+
+// 4 things
+if (section('things', '4', 'Things', 'Straight and centred. The disc and the name carry the rank, from common to cursed.')) {
+  const T = [['Common', 'ash'], ['Uncommon', 'moss'], ['Rare', 'moon'], ['Epic', 'witch'], ['Legendary', 'gold'], ['Cursed', 'blood']];
+  const L = [['sword', 0, 'Notched Sword', "Somebody else's, originally."], ['helm', 1, 'Kettle Helm', 'Dented once. It was enough.'], ['key', 2, "Gaoler's Key", 'Opens one door. Nobody says which.'], ['horn', 3, 'Horn of the Drowned March', 'They still answer it.'], ['relic', 4, "Saint's Finger", 'The ninth one of his on record.'], ['vial', 5, "Widow's Draught", 'Cures most things, permanently.'],
+    ['axe', 0, "Woodsman's Axe", 'Has opinions about doors.'], ['shield', 1, 'Limewood Shield', 'Good for one more winter.'], ['lantern', 2, 'Storm Lantern', 'Burns through rain and bad news.'], ['book', 3, 'Ledger of Debts', 'Your name is in it. Twice.'], ['crown', 4, 'The Broken Crown', 'Four kings wore it. Briefly.'], ['mask', 5, 'Death Mask', 'It was not made for you. It fits.']];
+  let r; L.forEach(([id, t, n, fl], i) => { if (i % 6 === 0) r = row(); const d = THING[id], lay = layer(d, { w: 176, h: 176, cx: d.cx, cy: 50, k: 1.6, dark: 2.5 });
+    const f = document.createElement('figure'); f.className = 'cell'; f.appendChild(show(stage(BG.tile(176, 176, T[t][1]), lay, { x: 0, y: 0, rimTo: 999 })));
+    f.insertAdjacentHTML('beforeend', `<div class="cap t${t}">${n}<small>${T[t][0]}</small><i>${fl}</i></div>`); r.appendChild(f); });
+}
+
+// 5 Fate cards
+if (section('cards', '5', 'Fate cards', 'The same figures as line work only, inside a ruled border.')) {
+  const r = row();
+  [['headsman', 'blood', 'XIII · The Debt', 'paid in full, by someone'], ['prelate', 'gold', 'V · The Blessing', 'terms apply'], ['foundling', 'moon', 'I · The Orphan', 'nothing to lose yet'], ['creditor', 'witch', 'XV · The Creditor', 'he has all the time there is'], ['sworn', 'ember', 'VIII · The Oath', 'easier to take than to keep'], ['horned', 'moss', '0 · The Wild', 'older than the roads']].forEach(([id, s, n, t]) => {
+    const K = SKY[s]; cell(r, show(stage(BG.card(176, 246, s), layer(CAST[id], { k: 1.5, gild: [K[1], K[3], K[4]] }), { rim: K[3] })), n, t); });
+}
+
+// 6 places
+if (section('places', '6', 'Places', 'No figure, wide format. This is how a region or a site is shown.')) {
+  const L = [['keep', 'ember', 'The Keep', 'someone still pays the garrison'], ['gallows', 'ash', 'Gallows Hill', 'justice, or near enough'], ['fire', 'blood', 'The Burning', 'seen from a safe distance'], ['graves', 'moon', 'The Boneyard', 'full, and taking more'], ['field', 'dawn', 'The Field After', 'nobody came back for the banners'], ['wood', 'moss', 'The Dead Wood', 'the path was here yesterday'],
+    ['mist', 'frost', 'The Fen', 'firm ground is a rumour'], ['night', 'moon', 'The High Pass', 'closed nine months in twelve'], ['ruin', 'autumn', 'The Old Abbey', 'the roof went first, then the faith']];
+  let r; L.forEach(([k, s, n, t], i) => { if (i % 3 === 0) r = row('row3'); const b = BG[k](364, 150, s, 70 + i); if (b.fore) b.fore(b.px); cell(r, show(b), n, t); });
+}
+</script>
+</body>
+</html>
