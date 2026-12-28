@@ -36,7 +36,9 @@ In progress, in this order:
 3. Card border: frame 3, Tablet, from `drafts/frames/frames2.css`, as a swappable layer (`Kit.config({ frame: 'tablet' })`). The designer was shown six frames and did not object to the recommendation.
 4. Afterwards: the enemy's turn played out card by card, so that enemies are seen to act (the designer: enemies "don't really feel like they're playing out something").
 
-The swapped forecast row is already in the playable but not in the repository; it arrives with the fight screen's next commit. `play/game/ui/run-view.js` still keeps its own save store and should use the `saves` object `index.html` passes in.
+Steps 1 to 3 are committed (a01033f) and in the playable. Step 4 is in progress, together with blow, block and death on the Plate figure.
+
+Left for the run screens (`play/game/ui/run-view.js`, not the fight job's file): use the new kit calls `Kit.tile(kind, id, { size, tier, name })` for gear and follower tiles and `Kit.plate(kind, id, w, h, { name })` for place banners, and use the `saves` object `index.html` passes in instead of the screen's own save store. The card's picture window is now 192×144 card units, still four to three. The data holds no mythic gear, so mythic tiles were only checked with a forced tier.
 
 ## Enemy rounds (done; follow-ups)
 
@@ -75,6 +77,7 @@ The trial before more prompts are written: six cards (Strike, Guard, Hold Fast, 
 ## Gathered small notes
 
 - The keyword "Reads you" stays (44 enemy cards, about ten different conditions) with a plainer explanation; the four cards that only test "you have no Guard when this attack is made" (Shiv, Snatch, Ride Him Down, The Judgement Falls) get a keyword of their own. Working names: Opening, Unguarded. Decide the word together with the symbols.
+- The enemy cards Weep, Weep On and Weep Still have so much text that it is set very small and covers most of the picture; they need shorter wording (`design/cards/foes.js`).
 - Trophy cards `t_*`: wording check. Two different cards are both called "Broken Oath" (`brokenoath`, `broken`).
 - `check-sheet.js`; kit symbols; missing placeholder pictures for the hound and four pieces of gear; the Pale Rider's `terms` text; stale design `.md` files; pronouns in `end.slain` and `end.broke`; thin enemy pools in some lands; towns too alike; repeated service names.
 - Figure prompts: heroes are painted facing left (mirrored on the stage for now); crops differ (the Revenant Knight is cut at the thighs).
