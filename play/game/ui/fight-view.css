@@ -32,14 +32,30 @@
 .gv .gv-drop.cant { border-color: #6e2f29; background: none; } .gv .gv-drop.cant.over { border-color: var(--badd); background: rgba(197, 84, 76, .06); } .gv .gv-drop.cant.over .no { opacity: 1; }
 
 /* the two sides: a figure; under it the name, the Health, and one plate for each thing that changes that fighter's numbers */
-.gv .gv-fig { z-index: 4; transition: opacity .45s, filter .45s, transform .45s; } .gv .gv-fig.down { opacity: .5; filter: grayscale(1) brightness(.45); transform: translateY(10px); } .gv .gv-fig.fled { opacity: 0; transform: translateX(60px); }
-.gv .gv-fig.hurt { animation: gv-shake .26s; } .gv .gv-fig.hurt .kit-pix { animation: gv-red .32s; }
-@keyframes gv-shake { 20% { translate: -7px 0; } 45% { translate: 6px 0; } 70% { translate: -3px 0; } }
-@keyframes gv-red { 0%, 55% { filter: brightness(1.35) saturate(1.3) drop-shadow(0 0 10px #c5544c); } }
+/* What happens to a figure is shown without any filter: only translate, transform and opacity move, over still layers.
+   A figure that falls: a pixel placeholder sinks and fades. A painted one stays in its frame: a colourless copy of the picture (drawn once by
+   the kit) fades in under a dark veil, and the frame sinks behind its base, so the name stays where it was. */
+.gv .gv-fig { z-index: 4; transition: opacity .45s, transform .45s; } .gv .gv-fig.down { opacity: .34; transform: translateY(10px); } .gv .gv-fig.fled { opacity: 0; transform: translateX(60px); }
+.gv .gv-fig.pt.down { opacity: 1; transform: none; } .gv .gv-fig.pt .kit-fig.final, .gv .gv-fig.pt .kf-base { transition: transform .5s; } .gv .gv-fig.pt.down .kit-fig.final { transform: translateY(8px); } .gv .gv-fig.pt.down .kf-base { transform: translateY(-8px); }
+.gv .gv-fig .fx-fallen { opacity: 0; transition: opacity .5s; pointer-events: none; } .gv .gv-fig.down .fx-fallen { opacity: 1; } .gv .gv-fig .fx-veil { position: absolute; inset: var(--m, 9px); background: rgba(8, 9, 12, .4); }
+/* A blow: the figure jolts, by more the more Health it costs (--amp), and red lies over it and fades (--red: how strong). */
+.gv .gv-fig.hurt { animation: gv-shake .28s; }
+@keyframes gv-shake { 20% { translate: calc(var(--amp, 7px) * -1) 0; } 45% { translate: calc(var(--amp, 7px) * .85) 0; } 70% { translate: calc(var(--amp, 7px) * -.45) 0; } }
+.gv .gv-fig .kit-fig:not(.final)::before { content: ''; position: absolute; inset: -4% -12%; z-index: 2; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 52%, rgba(214, 84, 72, .6), rgba(214, 84, 72, 0) 66%); }
+/* Guard takes the blow: a steel line lights inside the frame and fades (around a pixel placeholder, a steel light) */
+.gv .gv-fig::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 50%, rgba(126, 168, 226, .42), rgba(126, 168, 226, 0) 66%); }
+.gv .gv-fig.pt::after { inset: var(--fm, 9px); background: none; box-shadow: inset 0 0 0 3px #9dbdea, inset 0 0 26px 4px rgba(126, 168, 226, .5); }
+.gv .gv-fig.blk::after { animation: gv-blk .46s ease-out; } @keyframes gv-blk { 0%, 25% { opacity: 1; } }
+/* what goes from a card to where it lands: a blow as a streak, anything else as a small token with its sign; the colour of its kind passes over a card that acts */
+.gv .shot { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; z-index: 95; display: grid; place-items: center; pointer-events: none; background: #14171c; color: var(--acc2); box-shadow: 0 0 0 1px #050608, inset 0 0 0 1.5px currentColor, 0 3px 6px rgba(0, 0, 0, .6); font-size: 15px; will-change: transform, opacity; }
+.gv .shot.grd { color: #9dbdea; } .gv .shot.hexc { color: #b38bea; } .gv .shot.bleedc { color: #e2776b; } .gv .shot.heal { color: #8fd08a; } .gv .shot.weakc { color: #c6ae7c; }
+.gv .shot.blow { left: -48px; top: -4px; width: 96px; height: 8px; background: linear-gradient(90deg, rgba(226, 119, 107, 0), #e2776b 50%, #fff3ea); box-shadow: none; clip-path: polygon(0 50%, 78% 0, 100% 50%, 78% 100%); }
+.gv .fc-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; } .gv .fc.gone { pointer-events: none; } .gv .gv-fdeck.bump .kit-back { animation: gv-bump .28s; }
+.gv .pop.word.blk { color: #9dbdea; }
 /* a painted figure is a panel: the red of a blow is laid over the panel, since a glow around the figure has no outline to follow */
 .gv .gv-fig .kit-fig.final::before { content: ''; position: absolute; inset: var(--m, 9px); z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, rgba(197, 84, 76, .1), rgba(197, 84, 76, .5)); }
-.gv .gv-fig.hurt .kit-fig.final::before { animation: gv-redp .32s; }
-@keyframes gv-redp { 0%, 55% { opacity: 1; } }
+.gv .gv-fig.hurt .kit-fig::before { animation: gv-redp .36s; }
+@keyframes gv-redp { 0%, 45% { opacity: var(--red, 1); } }
 .gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; position: relative; top: -4px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-side .t-name span[data-do] { cursor: pointer; } .gv .gv-side .t-name span[data-do]:hover { color: var(--acc2); } .gv .gv-foe .t-name { text-align: right; }
 .gv .gv-side .bar u, .gv .gv-side .lose { transition: opacity .2s; } .gv.busy .gv-side .bar u, .gv.busy .gv-side .lose { opacity: 0; }
 .gv .gv-side .bar { height: 14px; margin: 8px 4px 5px; } .gv .gv-side .barnum { line-height: 19px; } .gv .gv-side .barnum .bnum { font-size: 20px; line-height: 19px; } .gv .gv-foe .barnum { justify-content: flex-end; } .gv .gv-foe .barnum small { margin: 0 4px 0 0; }
@@ -104,7 +120,7 @@
 .gv .fc > .cw, .gv .fc > .kit-back { position: absolute; left: calc((var(--fs) - 1) * 108px); top: 0; transform: scale(var(--fs)); transform-origin: 50% 0; transition: transform .13s ease-out; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc > .kit-back, .gv .fly > .kit-back { border-radius: 4px; }
 .gv:not(.busy):not(.dragging) .fc:hover { z-index: 60 !important; } .gv:not(.busy):not(.dragging) .fc > .cw:hover { transform: scale(max(1.12, calc(var(--fs) * 1.25))); }
 .gv .fc.on > .cw, .gv .prep.on .pc > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px #e9cf94, 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .6); }
-.gv .fc.acting > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px #d2685d, 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc.done > .cw, .gv .fc.done > .prep { opacity: .5; }
+.gv .fc.acting > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px var(--kc, #d2685d), 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc.done > .cw, .gv .fc.done > .prep { opacity: .5; }
 /* a Wind-up card has the card it prepares at its right: smaller, marked with when it comes, and under it how far the Spoil has come */
 .gv .prep { position: absolute; top: 0; --ps: .68; } .gv .prep .plab { position: absolute; left: 0; top: -31px; text-align: left; font-size: 11.5px; white-space: nowrap; color: var(--acc2); letter-spacing: .2em; cursor: help; }
 .gv .prep::before { content: ''; position: absolute; left: -21px; top: -22px; height: calc(304px * var(--ps) + 22px); border-left: 1px solid #5d4d2f; box-shadow: 1px 0 0 var(--edge); }
@@ -133,8 +149,6 @@
 .gv .slot { position: absolute; width: calc(216px * var(--hs)); height: 316px; cursor: pointer; touch-action: none; pointer-events: none; transition: left .22s cubic-bezier(.2, .8, .2, 1), transform .14s ease-out; }
 .gv .slot > .cw { pointer-events: auto; position: absolute; left: calc((var(--hs) - 1) * 108px); top: 0; transform: scale(var(--hs)); transform-origin: 50% 100%; transition: transform .13s ease-out, box-shadow .5s; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); }
 .gv .slot > .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
-.gv .slot > .cw.offered:has(.r3) { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e0803c, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
-.gv .slot > .cw.offered:has(.r4) { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #a37ee6, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
 .gv:not(.busy) .slot:hover { z-index: 60 !important; } .gv:not(.busy) .slot:hover > .cw { transform: translate(calc(-1 * var(--nudge, 0px)), -10px) scale(1.25); }
 .gv:not(.busy) .slot:hover ~ .slot { transform: translateX(var(--part)); } .gv:not(.busy) .slot:has(~ .slot:hover) { transform: translateX(calc(-1 * var(--partl))); }
 .gv:not(.busy) .slot:hover > .cw.dim .card > *:not(.c-cost) { filter: saturate(.55) brightness(.86); }
