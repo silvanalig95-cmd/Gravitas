@@ -317,14 +317,14 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Quicken | trick | 1 | Draw 3 cards. *The world slows. You do not.* | Costs 0 in place of 1. |
 | Find the Rhythm | trick | 1 | For the rest of the fight, the first attack you play each round costs 1 less. **Once in a fight**. *Once you have it, the first one is free.* | Costs 0 in place of 1. |
 | Whirl | attack | 1 | Deal 3 once for each card you have already played this round. *By now even you do not know where it lands.* | Costs 0 in place of 1. |
-| Inside His Reach † | trick | 1 | This round, **Armour** and Counter do nothing against your attacks. *Too close for his sword. Close enough for yours.* | Costs 0 in place of 1. |
+| Inside His Reach | trick | 1 | This round, **Armour** and Counter do nothing against your attacks. *Too close for his sword. Close enough for yours.* | Costs 0 in place of 1. |
 
 **Legendary** (2)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | **Never Twice in One Place** ◆ | trick | 0 | Gain 1 Effort. Draw 1 card for each attack you have made this round, to 5 at most. *The second hand of the round, dealt by the first.* | Gain 1 Effort. Draw 1 card for each attack you have made this round, to 5 at most. Your attacks deal 2 more this round. |
-| A Thousand Cuts † | trick | 1 | For the rest of the fight, each attack you make in a round deals 2 more than the one before it. **Once in a fight**. *No one of them would have killed him.* | Costs 0 in place of 1. |
+| A Thousand Cuts | trick | 1 | For the rest of the fight, each attack you make in a round deals 2 more than the one before it. **Once in a fight**. *No one of them would have killed him.* | Costs 0 in place of 1. |
 
 - *Needlework.* Bad alone, the best carrier in the game for a rider, and nothing at all against Armour 3.
 - *Empty Hand.* A Wound in the hand ruins it, which is exactly what a Wound should do.
@@ -445,7 +445,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | Past Caring | trick | 1 | For the rest of the fight no Wound can join your deck, and your attacks deal 3 more. **Once in a fight**. *There is a point past which it is only meat.* | Costs 0 in place of 1. |
-| **The Red Ledger** ◆ † | trick | 0 | If you win this fight, heal all the Body your own cards have cost you in it. **Once in a fight**. *Every entry is paid. The question is by whom.* | Begins every fight in your hand. If you win this fight, heal all the Body your own cards have cost you in it. **Once in a fight**. |
+| **The Red Ledger** ◆ | trick | 0 | If you win this fight, heal all the Body your own cards have cost you in it. **Once in a fight**. *Every entry is paid. The question is by whom.* | Begins every fight in your hand. If you win this fight, heal all the Body your own cards have cost you in it. **Once in a fight**. |
 
 - *Scar Tissue.* The engine adds the number each time it is played: a second Scar Tissue makes the line 20.
 
@@ -501,7 +501,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | Requiem | attack | 1 | Deal 0 and gain 0 Guard, each 3 more for each **Litany** card you have played this fight. **Litany**. *For him. You are only reading it.* | Costs 0 in place of 1. |
-| The Whole Office † | trick | 1 | For the rest of the fight, each **Litany** card you play counts twice. **Once in a fight**. *Seven times a day, and once in the night.* | Costs 0 in place of 1. |
+| The Whole Office | trick | 1 | For the rest of the fight, each **Litany** card you play counts twice. **Once in a fight**. *Seven times a day, and once in the night.* | Costs 0 in place of 1. |
 
 - *Response.* A verse for nothing: its work is to raise the count.
 - *Judgement.* The whole fight is the wind-up. Six Litany cards make it 30, ten make it 50, and it comes once.
@@ -618,7 +618,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | The Wall Remembers | guard | 2 | Gain 16 Guard. For the rest of the fight your Guard stays from round to round. **Once in a fight**. *Stone has a long memory and no opinions.* | Costs 1 in place of 2. |
-| **Let Him Break on It** ◆ † | trick | 1 | For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Body, it loses 6 Body. **Once in a fight**. *He does the work. You hold still.* | For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Body, it loses 6 Body and is **Weakened** next round. **Once in a fight**. |
+| **Let Him Break on It** ◆ | trick | 1 | For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Body, it loses 6 Body. **Once in a fight**. *He does the work. You hold still.* | For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Body, it loses 6 Body and is **Weakened** next round. **Once in a fight**. |
 
 - *Roll With It.* The cheap answer to a wind-up, and no use against three small cuts. It marks you all the same.
 - *The Wall Remembers.* Kept Guard was the first pass’s worry. It is a legendary here, one copy, and the ninth round still comes.
@@ -827,7 +827,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Challenge † | trick | 1 | **Oath**. **Goad** the enemy. Gain 6 Guard. *Loudly, by name, with people watching.* | **Oath**. **Goad** the enemy. Gain 10 Guard. |
+| Challenge | trick | 1 | **Oath**. **Goad** the enemy. Gain 6 Guard. *Loudly, by name, with people watching.* | **Oath**. **Goad** the enemy. Gain 10 Guard. |
 | Sworn Stroke | attack | 1 | **Oath**. Deal 7, and 1 more for each **Oath** in your deck, to 10 more at most. *Every promise kept is weight behind the edge.* | **Oath**. Deal 7, and 1 more for each **Oath** in your deck, to 10 more at most. **Armour** does not reduce it. |
 | Before Witnesses | trick | 1 | **Oath**. The enemy gains 8 **Fear**. Draw 1 card. You cannot yield in this fight. *Said where people can hear, so it cannot be unsaid.* | Costs 0 in place of 1. |
 | Vigil | guard | 1 | **Oath**. Gain 8 Guard. **Held**. Each round it is held, it gives 4 more. *A night on your knees, awake, with the sword.* | **Oath**. Gain 8 Guard. **Held**. Each round it is held, it gives 4 more. **Unplayed**: gain 3 Guard. |
@@ -848,7 +848,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | **The Unbroken Word** ◆ | attack | 2 | **Oath**. Deal 0, and 6 more for each **Oath** in your deck, to 48 more at most. **Once in a fight**. *Eight promises, all of them kept, all at once.* | **Oath**. Deal 0, and 6 more for each **Oath** in your deck, to 48 more at most. |
-| Kept at Last † | trick | 1 | One Broken Oath in your deck is whole again, for good. Gain 1 Nerve. **Once in a fight**. *Late is not the same as never. Ask anyone who waited.* | Every Broken Oath in your deck is whole again, for good. Gain 1 Nerve. **Once in a fight**. |
+| Kept at Last | trick | 1 | One Broken Oath in your deck is whole again, for good. Gain 1 Nerve. **Once in a fight**. *Late is not the same as never. Ask anyone who waited.* | Every Broken Oath in your deck is whole again, for good. Gain 1 Nerve. **Once in a fight**. |
 
 - *Kept at Last.* Not an Oath itself, on purpose: it is the one way back.
 
@@ -888,7 +888,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Cut His Purse | attack | 1 | **Foul**. Deal 10. If this reaches its Body, gain 4 coin. **Once in a fight**. *He will not be needing it.* | **Foul**. Deal 10. If this reaches its Body, gain 6 coin. **Once in a fight**. |
 | Caltrops | trick | 1 | **Foul**. For the rest of the fight the enemy loses 3 Body each time it plays an attack card. **Once in a fight**. *Four points. One is always up.* | Costs 0 in place of 1. |
 | His Back | attack | 0 | **Foul**. Can only be played when the enemy is **Open**. Deal 14. *He turned it. That was a decision.* | **Foul**. Can only be played when the enemy is **Open**. Deal 14. **Held**. |
-| Put the Boot In † | attack | 1 | **Foul**. Deal 9. If the enemy is **Weakened**, deal 17 instead. *He is down. That is when it is safest.* | **Foul**. Deal 11. If the enemy is **Weakened**, deal 20 instead. |
+| Put the Boot In | attack | 1 | **Foul**. Deal 9. If the enemy is **Weakened**, deal 17 instead. *He is down. That is when it is safest.* | **Foul**. Deal 11. If the enemy is **Weakened**, deal 20 instead. |
 
 **Rare** (4)
 
@@ -903,8 +903,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| The Knife in the Dark ‡ | attack | 1 | **Foul**. Deal 12. Guard and **Armour** do not stop it. **Held**. **Open**: deal 30 instead. *It was there the whole time. That is the point of it.* | **Foul**. Begins every fight in your hand. Deal 12. Guard and **Armour** do not stop it. **Held**. **Open**: deal 30 instead. |
-| Nothing Is Beneath You † | trick | 1 | **Foul**. For the rest of the fight the enemy is always **Open** to you. **Once in a fight**. *A man with no shame has a great deal of room.* | Costs 0 in place of 1. |
+| The Knife in the Dark | attack | 1 | **Foul**. Deal 12. Guard and **Armour** do not stop it. **Held**. **Open**: deal 30 instead. *It was there the whole time. That is the point of it.* | **Foul**. Begins every fight in your hand. Deal 12. Guard and **Armour** do not stop it. **Held**. **Open**: deal 30 instead. |
+| Nothing Is Beneath You | trick | 1 | **Foul**. For the rest of the fight the enemy is always **Open** to you. **Once in a fight**. *A man with no shame has a great deal of room.* | Costs 0 in place of 1. |
 
 - *Coat the Blade.* Two Hex a hit, and Needlework is four hits. The best two-card trick in the game is meant to be found; if it is found every run, the number goes to 1.
 - *Play Dead.* The Mindless are not fooled.
@@ -1202,9 +1202,9 @@ No rarity and no upgrade. Each takes a place in the hand.
 | Scar | — | Cannot be played. In a round when you draw it, you cannot take a Wound. | It does not mend. Some would not want it to. |
 | Bleeding | 1 | If it is in your hand when the round ends, lose 2 Body. Play it for 1 Effort: it is out of this fight. | Gone when the fight ends. |
 | Irons | 2 | In a round when you draw it, your attacks deal 3 less. Play it for 2 Effort: it is out of this fight, and they deal 3 more again. | A smith strikes them off. |
-| The Pox † | — | Cannot be played. When you draw it, the first card you play this round costs 1 more. | An infirmary cures it. |
-| Doubt † | — | Cannot be played. When you draw it, discard a card at random. | A shrine, or a fight won without spending Nerve. |
-| Guilt † | — | Cannot be played. While it is in your hand you cannot play **Oath** or **Litany** cards. | Confession lifts it. |
+| The Pox | — | Cannot be played. When you draw it, the first card you play this round costs 1 more. | An infirmary cures it. |
+| Doubt | — | Cannot be played. When you draw it, discard a card at random. | A shrine, or a fight won without spending Nerve. |
+| Guilt | — | Cannot be played. While it is in your hand you cannot play **Oath** or **Litany** cards. | Confession lifts it. |
 | Broken Oath | — | Cannot be played. In a round when you draw it, your attacks deal 2 less. | It does not mend. Kept at Last is the one way back. |
 | Debt | 0 | When you draw it, you have 1 less Effort this round. Play it for 6 coin: it leaves your deck for good. | Pay it, in a fight or to the lender. |
 | Dread | — | Cannot be played. Gone when the fight ends. | Gone when the fight ends. Unshaken, Cast Out and a saint’s knuckle put it out sooner. |
@@ -1358,23 +1358,18 @@ Counts by school and tier (common / uncommon / rare / legendary): heavy 8/6/4/2,
 
 Upgrades that change numbers only: 126 of 362 (35%). Free cards among those offered: 67 of 295. Marked best: 37.
 
-Engine: 326 cards carry `fx`, 55 carry `wants`. Every effect, question and counter named exists in play/game/fight.js, and 2520 trial plays (each card, plain and upgraded, against four kinds of enemy) ran with 0 errors.
+Engine: 338 cards carry `fx`, 43 carry `wants`. Every effect, question and counter named exists in play/game/fight.js, and 2604 trial plays (each card, plain and upgraded, against four kinds of enemy) ran with 0 errors.
 
 Nothing fails.
 
 ### What the engine would need
 
-56 entries. Several share one need: the question `read` unlocks 6 cards.
+43 entries. Several share one need: the question `read` unlocks 6 cards.
 
 - everything (heavy): A cost of “all Effort left, at least 2”, and a counter for the Effort a card was paid.
-- insidereach (quick): Two keys for this round: one that makes every hit ignore Armour, one that switches Counter off.
-- thousand (quick): A power that adds n to your attacks for each attack already made this round.
 - saidthrice (curse): A power that makes the enemy’s Hex be taken twice each round.
-- redledger (blood): A count of the Body paid to your own cards this fight, healed when the fight is won; and for the upgrade, a card that starts in the first hand.
-- wholeoffice (faith): A power that adds to the Litany count each time a Litany card is played.
 - steeled (nerve): An optional price of 1 Nerve, asked as the card is played, and a question for whether it was paid.
 - stillwater (nerve): A power that runs each Unplayed effect a second time.
-- breakonit (counter): A power that takes n Body from the enemy at the end of each round in which it attacked and you lost none.
 - butchersbill (bleed): A power that makes Bleed fall by n when it pays, in place of halving.
 - olddead (fear): A power that lets Fear land on the Dead and the Fearless.
 - lettell (fear): Fear carried from a broken enemy into the next fight. The fight’s setup already takes a starting Fear; the run has to store it.
@@ -1383,11 +1378,6 @@ Nothing fails.
 - spendthem (company): An effect that puts a card of a given type, chosen from the hand, out of the fight (`toss` takes an id only).
 - colours (company): A power that runs a small effect each time a companion’s card is played.
 - diefor (company): The same toss-by-type as Spend Them; the upgrade wants a card that comes back after two rounds.
-- challenge (oath): Goad: one shown card that is not an attack goes back on the enemy’s deck and its next attack card is played in its place.
-- keptatlast (oath): An effect that turns a Broken Oath back into the card it was; the deck has to remember what each one was.
-- bootin (foul): A question: the enemy is Weakened.
-- knifedark+ (foul, the upgrade only): A card that is in the first hand of every fight.
-- nothingbeneath (foul): A power that makes the question `foeIdle` true for your cards.
 - sizeup (tempo): An effect that shows the top n cards of the enemy’s deck and marks them seen.
 - anticipate (tempo): A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).
 - seenbefore (tempo): A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).
@@ -1419,6 +1409,3 @@ Nothing fails.
 - sig_seal (bound): A question on the enemy’s kind (it serves a lord); the effect is `stall`.
 - use_smoke (bound): An effect that ends the fight as a flight.
 - tr_sight (bound): A power for `foresee` (it exists as a fight term only).
-- pox (burden): A turn key that makes the first card played this round cost 1 more.
-- doubt (burden): A discard at random (`discard` asks the player to choose).
-- guilt (burden): A rule that forbids cards with a given trait while a card is in the hand.

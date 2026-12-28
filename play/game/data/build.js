@@ -1,0 +1,71 @@
+// Assembles the first build's data from the catalogues into one file the game loads: game.js.
+// Run: node play/game/data/build.js   (prints what went in, what was left out and why; exits 1 if a reference is broken)
+'use strict';
+const fs = require('fs'), path = require('path');
+const C = require('../../../design/cards/cards.js'), FO = require('../../../design/cards/foes.js'), SH = require('./sheet.js'), PL = require('./places.js').PLACES, EV = require('./events.js');
+
+// ---- what the first build holds ----
+const HEROES = ['sworn', 'sellsword', 'penitent'];
+const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', make: { name: 'For Hire', kind: 'calling', line: 'Loyal while the purse is heavy.', text: 'Adds Earn It to your deck.' } },
+  penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds The Scourge to your deck.' } } };
+const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
+const notes = [], broken = [];
+
+// ---- the world's side first, so that every card it names can be brought in ----
+const gear = JSON.parse(JSON.stringify(SH.GEAR)), followers = JSON.parse(JSON.stringify(SH.FOLLOWERS)), traits = JSON.parse(JSON.stringify(SH.TRAITS)), services = JSON.parse(JSON.stringify(SH.SERVICES));
+const heroes = {};
+for (const h of HEROES) { const o = C.ORIGINS[h], own = OWN[h]; const H = heroes[h] = { name: o.name, fig: o.fig, line: o.line, hard: o.bad, body: o.body, coin: o.coin, attr: o.attr, schools: o.schools, deck: o.deck.filter(id => id !== o.own), gear: [], traits: [], followers: [] };
+  if (own.trait) { traits[own.trait] = Object.assign({ id: own.trait }, own.make, traits[own.trait], { card: o.own }); H.traits.push(own.trait); }
+  if (own.gear) { gear[own.gear] = Object.assign({ id: own.gear }, own.make, { card: o.own }); H.gear.push(own.gear); } }
+const places = {};
+for (const [id, p] of Object.entries(PL)) { const sv = SH.PLACE_SERVICES[id] || {}; places[id] = Object.assign({}, p, { locations: p.locations.map(l => Object.assign({}, l, l.step === 'service' ? { service: sv[l.name] || null } : null)) });
+  for (const l of places[id].locations) if (l.step === 'service' && !services[l.service]) notes.push(`${id}: "${l.name}" has no service yet; it opens as an unknown.`); }
+const events = EV.EVENTS.filter(e => !e.wants), terms = (EV.TERMS || []).filter(t => !t.wants);
+if (events.length < EV.EVENTS.length) notes.push(`${EV.EVENTS.length - events.length} events wait on rules and are left out.`);
+
+// every id the world's effects name
+const named = { card: new Set(), gear: new Set(), follower: new Set(), trait: new Set(), fight: new Set() };
+(function walk(fx) { for (const e of fx || []) { if (!Array.isArray(e)) continue; const [k, a, b, c, d] = e;
+    if (k === 'card' || k === 'burden') named.card.add(a); else if (k === 'mend' && a !== 'any') named.card.add(a); else if (k === 'gear') named.gear.add(a); else if (k === 'follower') named.follower.add(a); else if (k === 'trait' || k === 'untrait') named.trait.add(a);
+    else if (k === 'fight') { if (a !== 'local') named.fight.add(a); if (b && b.win) walk(b.win); } else if (k === 'chance') { walk(b); walk(c); } else if (k === 'test') { walk(c); walk(d); } else if (k === 'pick') for (const o of a) walk(o.fx); } return walk; })([]);
+const walk = fx => { for (const e of fx || []) { if (!Array.isArray(e)) continue; const [k, a, b, c, d] = e;
+    if (k === 'card' || k === 'burden') named.card.add(a); else if (k === 'mend' && a !== 'any') named.card.add(a); else if (k === 'gear') named.gear.add(a); else if (k === 'follower') named.follower.add(a); else if (k === 'trait' || k === 'untrait') named.trait.add(a);
+    else if (k === 'fight') { if (a !== 'local') named.fight.add(a); if (b && b.win) walk(b.win); } else if (k === 'chance') { walk(b); walk(c); } else if (k === 'test') { walk(c); walk(d); } else if (k === 'pick') for (const o of a) walk(o.fx); } };
+for (const e of events) for (const o of e.options || []) walk(o.fx); for (const t of terms) walk(t.win); for (const s of Object.values(services)) for (const o of s.offers || []) walk(o.fx);
+for (const id of ['wound', 'dread', 'debt', 'guilt', 'weariness', 'broken']) named.card.add(id);   // the ones the rules themselves hand out
+
+// ---- enemies ----
+const wantFoes = new Set(['revenant-knight', 'ferryman']); for (const p of Object.values(places)) for (const f of p.gate.concat(p.foes, p.wayout)) wantFoes.add(f); for (const f of named.fight) wantFoes.add(f);
+const foes = {};
+for (const id of wantFoes) { const f = FO.foes[id]; if (!f) { broken.push(`No enemy "${id}".`); continue; } foes[id] = f; if (f.wants) notes.push(`Enemy ${id} fights without part of its rule: ${String(f.wants).slice(0, 110)}`); }
+
+// ---- cards ----
+const cards = {};
+const put = (k, why) => { if (!k || cards[k.id]) return; const x = Object.assign({}, k); for (const drop of ['note', 'best', 'conditional', 'how', 'origin', 'later']) delete x[drop]; if (x.up && x.up.wants) delete x.up; if (x.type === 'burden') { x.tier = 0; x.up = null; } cards[x.id] = x; };
+const alias = Object.assign({}, C.ALIASES), all = id => C.CARDS[alias[id] || id] || SH.CARDS[id] || (FO.cards || {})[id] || (FO.STANDINS || {})[id];
+let waiting = 0;
+for (const k of Object.values(C.CARDS)) { const mine = k.school === 'common' || SCHOOLS.includes(k.school) || k.type === 'burden'; if (!mine) continue; if (k.wants) { waiting++; continue; } put(k); }
+if (waiting) notes.push(`${waiting} cards of these schools wait on rules and are left out.`);
+for (const k of Object.values(SH.CARDS)) put(k);                                             // what gear, followers and traits bring
+for (const h of HEROES) { const k = C.CARDS[C.ORIGINS[h].own]; if (!k || k.wants) broken.push(`${h}: own card ${C.ORIGINS[h].own} does not run.`); else put(Object.assign({}, k, { school: 'bound', bound: true })); for (const id of C.ORIGINS[h].deck) { const d = all(id); if (!d) broken.push(`${h}: no card "${id}".`); else put(d); } }
+for (const k of Object.values(FO.cards || {})) if (!k.wants) put(k);                           // enemy cards, signatures and trophies
+const needCards = new Set(named.card); for (const f of Object.values(foes)) { for (const [id] of f.deck.concat(f.adds ? f.adds.map(a => [a[1]]) : [], f.laterDeck || [])) needCards.add(id); for (const x of [f.plain, f.opens, f.signature, f.trophy]) if (x) needCards.add(x); for (const [s, t] of f.signatures || []) { needCards.add(s); if (t) needCards.add(t); } }
+for (const g of Object.values(gear)) for (const id of [].concat(g.card || [], g.cards || [])) needCards.add(id); for (const g of Object.values(followers)) for (const id of [].concat(g.card || [], g.cards || [])) needCards.add(id); for (const g of Object.values(traits)) for (const id of [].concat(g.card || [], g.cards || [])) needCards.add(id);
+for (const id of needCards) { if (cards[id]) continue; const k = all(id); if (!k) { broken.push(`No card "${id}" (named by an enemy, an event or a piece of gear).`); continue; } if (k.wants) { notes.push(`Card ${id} is named but waits on a rule: ${String(k.wants).slice(0, 90)}`); continue; } put(alias[id] ? Object.assign({}, k, { id }) : k); }
+// a card that hands out another card must find it
+for (const k of Object.values(cards)) (function see(fx) { for (const e of fx || []) { if (!Array.isArray(e)) continue; if ((e[0] === 'burden' || e[0] === 'addCard') && typeof e[1] === 'string' && !cards[e[1]]) { const d = all(e[1]); if (d && !d.wants) put(alias[e[1]] ? Object.assign({}, d, { id: e[1] }) : d); else broken.push(`Card ${k.id} names "${e[1]}", which is not there.`); } for (const x of e) if (Array.isArray(x)) see(Array.isArray(x[0]) ? x : [x]); } })([].concat(k.fx || [], k.unplayed || [], k.thrown || [], k.onDraw || [], (k.up && k.up.fx) || []));
+
+for (const id of named.gear) if (!gear[id]) broken.push(`No gear "${id}".`); for (const id of named.follower) if (!followers[id]) broken.push(`No follower "${id}".`); for (const id of named.trait) if (!traits[id]) broken.push(`No trait "${id}".`);
+const schools = {}; for (const id of SCHOOLS) { const s = C.SCHOOLS[id]; schools[id] = { name: s.name, line: s.line, plays: s.plays, beats: s.beats, attr: s.attr, keyword: s.keyword }; }
+const keywords = C.KEYWORDS || {};
+
+// ---- write ----
+const data = { made: null, heroes, schools, cards, foes, places, events, terms, gear, followers, traits, services, prices: SH.PRICES, keywords };
+const js = `// Generated by build.js from the catalogues. Do not edit: change the catalogue or build.js and run it again.\n(function (root) { 'use strict';\nconst DATA = ${JSON.stringify(data)};\nfunction install(Fight, Run) { Fight.use({ cards: DATA.cards, foes: DATA.foes }); Run.use({ heroes: DATA.heroes, schools: DATA.schools, places: DATA.places, events: DATA.events, terms: DATA.terms, gear: DATA.gear, followers: DATA.followers, traits: DATA.traits, services: DATA.services, prices: DATA.prices }); return DATA; }\nconst api = { DATA, install };\nif (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameData = api;\n})(typeof self !== 'undefined' ? self : this);\n`;
+fs.writeFileSync(path.join(__dirname, 'game.js'), js);
+fs.writeFileSync(path.join(__dirname, 'index.js'), `// The game's data, installed into the rules. For node: the checks and the simulator.\n'use strict';\nconst data = require('./game.js').install(require('../fight.js'), require('../run.js'));\nmodule.exports = { data, heroes: Object.keys(data.heroes) };\n`);
+const count = (f) => Object.values(cards).filter(f).length;
+console.log(`game.js (${Math.round(js.length / 1024)} KB): ${HEROES.length} starting characters, ${SCHOOLS.length} schools (${SCHOOLS.join(', ')})`);
+console.log(`  cards ${Object.keys(cards).length}: for the player ${count(k => !k.enemy && !k.bound && k.type !== 'burden' && k.school !== 'trophy')} (common ${count(k => k.school === 'common')}, ${SCHOOLS.map(s => s + ' ' + count(k => k.school === s)).join(', ')}), bound ${count(k => k.bound)}, burdens ${count(k => k.type === 'burden')}, trophies ${count(k => k.school === 'trophy' || k.kind === 'trophy')}, enemy ${count(k => k.enemy)}`);
+console.log(`  enemies ${Object.keys(foes).length}, places ${Object.keys(places).length}, events ${events.length} (doors ${events.filter(e => e.group === 'door').length}, unknown ${events.filter(e => e.group === 'unknown').length}), fight terms ${terms.length}, gear ${Object.keys(gear).length}, followers ${Object.keys(followers).length}, traits ${Object.keys(traits).length}, services ${Object.keys(services).length}`);
+if (notes.length) console.log('\nLeft out or incomplete:\n  - ' + notes.join('\n  - ')); if (broken.length) { console.log('\nBROKEN:\n  - ' + broken.join('\n  - ')); process.exit(1); }

@@ -125,7 +125,7 @@ const wants = [];
 for (const k of all) { if (k.wants) wants.push(`${k.id} (${k.school}): ${k.wants}`); if (k.up && k.up.wants && k.up.wants !== k.wants && k.fx) wants.push(`${k.id}+ (${k.school}, the upgrade only): ${k.up.wants}`); }
 const engine = { ran: 0, errors: [] };
 if (X) {
-  const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield'];
+  const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed', 'pierce', 'noCounter', 'tax'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield', 'chain', 'ledger', 'litany2', 'punish', 'punishWeak', 'open'];
   const bad = [];
   const num = (id, n) => { if (Array.isArray(n) && !X.COUNT[n[1]]) bad.push(`${id}: counter ${n[1]}`); };
   const ask = (id, q) => { if (Array.isArray(q)) return q.forEach(x => ask(id, x)); if (typeof q === 'string') { if (!X.ASK[q.replace(/^!/, '')]) bad.push(`${id}: question ${q}`); return; }
@@ -136,7 +136,7 @@ if (X) {
       if (['burden', 'toss', 'mend'].includes(e[0]) && !C.CARDS[e[1]]) bad.push(`${id}: card ${e[1]}`); } } };
   const forms = k => [[k.id, k]].concat(k.up ? [[k.id + '+', upOf(k)]] : []);
   for (const k of all) for (const [id, f] of forms(k)) { walk(id, f.fx); walk(id, f.unplayed); walk(id, f.thrown); walk(id, f.onDraw); if (f.needs) ask(id, f.needs); if (f.cheaper) ask(id, f.cheaper[0]);
-    (f.traits || []).forEach(t => { if (!['held', 'once', 'used', 'oath', 'foul', 'litany'].includes(t)) bad.push(`${id}: trait ${t}`); }); }
+    (f.traits || []).forEach(t => { if (!['held', 'once', 'used', 'oath', 'foul', 'litany', 'opening'].includes(t)) bad.push(`${id}: trait ${t}`); }); }
   fail('Effects, questions, counters or keys the engine does not have', bad);
 
   // the numbers in the text must be the numbers in the effects
