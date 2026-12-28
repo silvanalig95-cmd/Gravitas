@@ -5,8 +5,10 @@
 'use strict';
 const doc = root.document, X = () => root.Fight;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CFG = { art: () => null, state: () => null };
-function config(o) { Object.assign(CFG, o); return api; }   // art(kind, id, tier): where a placeholder picture is; state(): the game as it stands
+const CFG = { art: () => null, state: () => null, frame: 'plain' };
+// art(kind, id, tier): where a placeholder picture is; state(): the game as it stands; frame: the name of the card's frame (a card has the
+// class fr-<frame>, and an empty layer .c-frame above everything in it, so that another frame is a set of rules and one name)
+function config(o) { Object.assign(CFG, o); return api; }
 
 // ---------------------------------------------------------------------------------------------------------------- symbols
 const HEART = '<path d="M12 20.5s-7.5-4.6-7.5-10.4a4.2 4.2 0 017.5-2.6 4.2 4.2 0 017.5 2.6c0 5.8-7.5 10.4-7.5 10.4z"/>';
@@ -101,6 +103,16 @@ function tip(spec) { return spec == null ? '' : ` data-tip="${esc(typeof spec ==
 // lines of a reckoning: [what, how much, class?], and the sum under a rule. class 'head': the line of one card; 'sub': a line that belongs to the head above it
 const rowsHtml = spec => `<div class="rows">${(spec.rows || []).map(r => `<div${r[2] ? ` class="r-${esc(r[2])}"` : ''}><span>${rich(r[0], { tips: false })}</span><b>${esc(r[1])}</b></div>`).join('')}${spec.sum ? `<div class="sum"><span>${esc(spec.sum[0])}</span><b>${esc(spec.sum[1])}</b></div>` : ''}</div>`;
 const wordHtml = (w, foe) => { const g = gloss(w, foe); return g ? `<div class="w"><b>${g.icon ? icon(g.icon) : ''}${esc(g.name)}${g.kind ? `<i>${esc(g.kind)}</i>` : ''}</b>${rich(g.text, { tips: false })}</div>` : ''; };
+// A long explanation (more than about 35 words: a law, mostly) is not set as one block. Each sentence is a line of a list, with its
+// numbers and the game's own words marked as they are elsewhere. A run of amounts said in the same words ("on level 1 pays 8 coin, on
+// level 2 pays 16 coin, and on level 3 pays 32 coin") is set as a small table, in the text's own words; anything else stays a line.
+const LONG = 35, wordsIn = t => String(t).trim().split(/\s+/).length;
+function marked(t) { return String(t).replace(/\b[A-Z][a-z]+\b/g, (w, i, all) => { const g = glossary[w.toLowerCase()]; return g && typeof g === 'object' && g.name === w && all.slice(Math.max(0, i - 2), i) !== '**' ? `**${w}**` : w; }).replace(/(^|[^\w\[*])(\d+)(?![\w\]])/g, '$1[$2]'); }
+function amounts(sent) { const segs = sent.replace(/[.!?]+\s*$/, '').split(/,\s+(?:and\s+)?/); if (segs.length < 3) return null; const shape = x => x.replace(/\d+/g, '#'), sh = shape(segs[1]); if ((sh.match(/#/g) || []).length !== 2) return null;
+  for (let i = 2; i < segs.length; i++) if (shape(segs[i]) !== sh) return null; const s0 = shape(segs[0]); if (!s0.endsWith(sh)) return null; const head = segs[0].slice(0, segs[0].length - (s0.length - s0.lastIndexOf(sh) === sh.length ? segs[0].length - s0.lastIndexOf(sh) : 0)).trim();
+  const cut = x => { const m = /^(\D*\d+)(\D*\d+\D*)$/.exec(x); return m ? [m[1].trim(), m[2].trim()] : null; }, rows = [segs[0].slice(s0.lastIndexOf(sh))].concat(segs.slice(1)).map(cut); return rows.every(Boolean) ? { head, rows } : null; }
+function longHtml(t) { const ss = String(t).match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)\s*/g) || [String(t)], line = x => rich(marked(x.trim()), { tips: false });
+  return `<ul class="long">${ss.filter(x => x.trim()).map(x => { const a = amounts(x.trim()); return a ? `<li>${a.head ? line(a.head + ':') : ''}<span class="amts">${a.rows.map(r => `<span>${line(r[0])}</span><span>${line(r[1])}</span>`).join('')}</span></li>` : `<li>${line(x)}</li>`; }).join('')}</ul>`; }
 function tipHtml(spec, a) {
   for (const f of TIP.resolvers) { const h = f(spec, a); if (h) return h; }
   if (typeof spec === 'string') { if (spec.startsWith('card:')) return cardTip({ card: spec.slice(5) }); const foe = spec.startsWith('foe:'), g = gloss(foe ? spec.slice(4) : spec, foe); return g ? tipHtml({ h: g.name, i: g.icon, k: g.kind, t: g.text }) : null; }
@@ -108,7 +120,8 @@ function tipHtml(spec, a) {
   let h = spec.h ? `<h4>${spec.i ? icon(spec.i) : ''}${esc(spec.h)}</h4>` : '';
   if (spec.k) h += `<span class="k">${esc(spec.k)}</span>`;
   if (spec.rows) h += rowsHtml(spec);
-  if (spec.t) h += [].concat(spec.t).filter(Boolean).map(t => `<p>${rich(t, { tips: false })}</p>`).join('');
+  if (spec.lead) h += `<p class="lead">${rich(spec.lead, { tips: false })}</p>`;   // the short of it, before the long of it
+  if (spec.t) h += [].concat(spec.t).filter(Boolean).map(t => wordsIn(t) > LONG ? longHtml(t) : `<p>${rich(t, { tips: false })}</p>`).join('');
   if (spec.no) h += `<p class="no">${esc(spec.no)}</p>`;
   if (spec.words) h += spec.words.map(w => wordHtml(w, spec.foe)).join('');
   if (spec.foot) h += `<p class="foot">${esc(spec.foot)}</p>`;
@@ -151,7 +164,7 @@ function showTip(a) { if (TIP.off || !a.isConnected) return; let spec = a.getAtt
   el.style.left = Math.round(Math.max(6, Math.min(x, vw - w - 6))) + 'px'; el.style.top = Math.round(y) + 'px'; }
 function showHelp(cw) { if (TIP.off || !cw.isConnected) return; let spec; try { spec = JSON.parse(cw.getAttribute('data-help')); } catch (e) { return; }
   const html = helpHtml(spec); if (!html) return; const el = TIP.help = doc.createElement('div'); el.className = 'kit-help'; el.innerHTML = html; doc.body.appendChild(el);
-  const c = cw.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = root.innerWidth, vh = root.innerHeight, gap = 12, right = c.right + gap + w <= vw - 6 || c.left - gap - w < 6;
+  const c = cw.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = root.innerWidth, vh = root.innerHeight, gap = 12, side = cw.closest('[data-help-side]'), left = !!side && side.getAttribute('data-help-side') === 'left' && c.left - gap - w >= 6, right = !left && (c.right + gap + w <= vw - 6 || c.left - gap - w < 6);   // data-help-side="left" on the card or around it: the explanation opens to the left where it has room
   el.style.left = Math.round(right ? Math.min(c.right + gap, Math.max(6, vw - w - 6)) : c.left - gap - w) + 'px'; el.style.top = Math.round(Math.max(6, Math.min(c.top, vh - h - 6))) + 'px'; }
 function hideHelp() { clearTimeout(TIP.helpTimer); TIP.helpFor = null; if (TIP.help) { TIP.help.remove(); TIP.help = null; } }
 function hideOne() { clearTimeout(TIP.timer); TIP.anchor = null; if (TIP.el) { TIP.el.remove(); TIP.el = null; } }
@@ -350,7 +363,9 @@ const pic = (kind, id, w, h, mul, cls, fx, key) => pix(placeholder(kind, id), w,
 // A standing figure, 96 × 128 points. id: the placeholder figure. o.of: whose figure it is ('hero/sworn', 'enemy/tollmen'): a painted
 // figure then stands in the same field as a panel. o.of: false: a placeholder and nothing else. o.look: a key of the caller's own to choose among several pictures. Without a picture: an empty niche.
 function figure(id, mul, o) { o = o || {}; mul = mul || 2; const w = o.w || 96, h = o.h || 128, src = o.src !== undefined ? o.src : id == null ? null : CFG.art('figure', id), fin = o.of ? final(o.of, o.look) : null;
-  return `<span class="kit-fig${src || fin ? '' : ' noart'}${fin ? ' final' : ''}${o.cls ? ' ' + o.cls : ''}" style="width:${w * mul}px;height:${h * mul}px">${src || fin ? (fin ? '' : '<canvas class="kit-halo" width="1" height="1" aria-hidden="true"></canvas>') + pix(src, w, h, mul, '', '', o.of, o.look) : ''}</span>`; }
+  // box: [width, height] of the field a painted figure fills, at any size (a pixel figure keeps to its whole multiple)
+  const bw = fin && o.box ? o.box[0] : w * mul, bh = fin && o.box ? o.box[1] : h * mul;
+  return `<span class="kit-fig${src || fin ? '' : ' noart'}${fin ? ' final' : ''}${o.cls ? ' ' + o.cls : ''}" style="width:${bw}px;height:${bh}px">${src || fin ? (fin ? '' : '<canvas class="kit-halo" width="1" height="1" aria-hidden="true"></canvas>') + pix(src, w, h, mul, '', '', o.of, o.look) : ''}</span>`; }
 
 // ---------------------------------------------------------------------------------------------------------------- the card
 const TYPE = { attack: ['Attack', 'fight'], guard: ['Guard', 'guard'], trick: ['Trick', 'trick'], curse: ['Curse', 'hex'], companion: ['Companion', 'companion'], burden: ['Burden', 'burden'] };
@@ -428,11 +443,11 @@ function card(ref, S, o) { o = o || {}; const I = info(ref, S, o), K = I.K, tips
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
   const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${n.mark === '+' ? ' up' : n.mark === '-' ? ' dn' : ''}"${n.tip ? t(n.tip) : ''}>${I.now.length > 1 && n.k ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
-  return `<div class="cw${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${lenOf(I)}">
-    <div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2, '', '', of) : ''}</div></div>
+  return `<div class="cw${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF fr-${CFG.frame || 'plain'} t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${lenOf(I)}">
+    <div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}</div></div>
     <div class="c-panel"><div class="c-name${nl > 19 ? ' xlong' : nl > 13 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div><div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${rich(I.text, { tips, foe, nums: I.nums })}</div>${nowLine}</div></div>
     <div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
-    <div class="c-type"><span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div>${I.tier != null ? `<i class="c-corn"></i>${setting(I.tier)}` : ''}
+    <div class="c-type"><span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div>${I.tier != null ? `<i class="c-corn"></i>${setting(I.tier)}` : ''}<i class="c-frame"></i>
   </div></div>`; }
 // a card face down, at any size; with n it is a pile: empty at 0, stacked from 2
 function back(o) { o = o || {}; const s = o.scale || 1, one = `<span class="cback" style="transform:scale(${s})"><span><b>G</b></span></span>`, n = o.n;

@@ -41,16 +41,27 @@ if (window.World && World.deal && World.load && window.Land && window.MapView &&
 Kit.config({ art }).finals(window.GRAVITAS_FINAL, ART + 'final/');
 // A saved run names cards and enemies by id. A build with other ids cannot read it, so each set of ids keeps its saves apart.
 const STAMP = (() => { let h = 5381; for (const ch of Object.keys(Fight.CARDS).sort().join() + '|' + Object.keys(Fight.FOES).sort().join()) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); })();
-const KEY = 'gravitas.run.v1.' + STAMP;
+const KEY = 'gravitas.run.v1.' + STAMP, KEY2 = 'gravitas.run.v2.' + STAMP;
 // One look per thing for a whole run: where a thing has several finished pictures, the run's seed chooses among them (Kit.look). A run is
 // saved the moment it starts or is taken up again, so that is where the kit learns the seed; the title screen, which asks whether a
 // run is kept, shows the main pictures.
 const store = { load() { if (!(window.GAME && GAME.state)) Kit.look(null); try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.v === 1 && Run.D.heroes[s.me.hero] ? s : null; } catch (e) { return null; } },
   save(S) { Kit.look(S.seed); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* no storage here: the run lives while the page does */ } }, clear() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to clear */ } } };
+// Version 2 of a saved game is a run on the map. It is kept under a key of its own (`saves`, handed to the run's screens beside `store`, which
+// stays the store of version 1 for as long as they ask it whether an old run lies there). A run of version 1 cannot be continued on the
+// map: saves.old() says whether one is kept, for the title's sentence about it.
+const mapRuns = () => !!(Run.D.world && Run.D.land && window.MapView), kept2 = () => { try { const s = JSON.parse(localStorage.getItem(KEY2) || 'null'); return s && s.v === 2 && s.map && Run.D.heroes[s.me && s.me.hero] ? s : null; } catch (e) { return null; } };
+const saves = { v: 2, load() { if (!(window.GAME && GAME.state)) Kit.look(null); return kept2(); }, save(S) { Kit.look(S.seed); try { localStorage.setItem(KEY2, JSON.stringify(S)); } catch (e) { /* no storage here */ } }, clear() { try { localStorage.removeItem(KEY2); } catch (e) { /* nothing to clear */ } },
+  old() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(s && s.v === 1 && !s.over); } catch (e) { return false; } } };
+// The run as it stands is written down when the page is left, so that a reload in the middle of a run, or of a fight, comes back to where it was.
+const keep = () => { const S = window.GAME && GAME.state; if (!S || S.over) return; if (S.v === 2 && S.map) saves.save(S); else if (S.v === 1 && !mapRuns()) store.save(S); };
+window.addEventListener('pagehide', keep);
 // Where the page is hosted and reloaded under the player (a new version), the run is handed over and picked up again.
 const hot = window.claude && window.claude.hot;
-function start(kept) { window.GAME = RunView.start(document.getElementById('app'), { data, art, store, fast: new URLSearchParams(location.search).get('fast') === '1' });
-  const run = kept && kept.stamp === STAMP && kept.run; if (run && run.v === 1 && !run.over && Run.D.heroes[run.me && run.me.hero]) { try { GAME.state = run; } catch (e) { GAME.state = null; } } }
+function start(kept) { window.GAME = RunView.start(document.getElementById('app'), { data, art, store, saves, fast: new URLSearchParams(location.search).get('fast') === '1' });
+  // a run handed over: one on the map (version 2), or, in a build without the map, one of version 1. It is taken up where it stood, in the middle of a fight too.
+  const run = kept && kept.stamp === STAMP && kept.run, fits = run && !run.over && Run.D.heroes[run.me && run.me.hero] && (run.v === 2 ? !!run.map && mapRuns() : run.v === 1 && !mapRuns());
+  if (fits) { try { GAME.state = run; } catch (e) { GAME.state = null; } } }
 if (hot && hot.snapshot) hot.snapshot(() => ({ stamp: STAMP, run: window.GAME ? GAME.state : null }));
 if (hot && hot.ready) hot.ready(start); else start(null);
 </script>

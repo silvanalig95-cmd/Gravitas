@@ -51,6 +51,8 @@
 //   add     card ids added to the character's deck, written the same way
 //   terms   a rule a fight can come with (a key of the table: quietly, in-the-dark, the-line ...)      t   more terms, as JSON: t={"foeGuard":8}
 //   place   a picture from img/places (market-town, heath, garrison ...)
+//   ground  a finished picture to lie behind the fight, where one exists: ground=place/market-town (a land's own picture), or ground=1 for the picture of the place chosen
+//   law     the law of a land by the land's kind, with its own words: law=mine          lay   the arrangement of the middle: a (the game's), b, c
 //   attr    might:4,finesse:3                 body, nerve   numbers            seed   a number: the same fight again
 //   first   ids of the enemy's cards, in the order the enemy draws them: first=s_whistle,e_cudgel      (so that a Wind-up can be staged)
 //   hand    ids of cards of your deck that you draw first: hand=psalm,miserere
@@ -103,11 +105,14 @@ function stage() { const F = S.fight, f = F.foe, first = (Q.get('first') || '').
   while (!ok() && tries++ < 4000) { S.fight = null; S.seed = seedNow + tries * 7919; Fight.begin(S, pick.foe, pick.lvl, terms()); } }
 const terms = () => { const T = TERMS[pick.terms]; let more = null; try { more = Q.get('t') ? JSON.parse(Q.get('t')) : null; } catch (e) { more = null; } return T.terms || more ? Object.assign({}, T.terms, more) : null; };
 
+// the law of a land in the land's own words, as the game passes it to a fight
+const lawOf = k => { const P = k && data.places[k]; return P && P.lawName ? { name: P.lawName, rule: P.law, short: P.lawShort, what: 'law of this land' } : null; };
 function start() {
   const T = TERMS[pick.terms]; if (S.me.hero !== pick.hero) S = fresh(); giveHand(); if (Q.get('met') === '1') S.met[pick.foe] = S.met[pick.foe] || 1;
   S.ctx = { kind: 'fight' }; Fight.begin(S, pick.foe, pick.lvl, terms()); stage();
   app.innerHTML = '';
-  view = FightView.mount(app, S, { art, fast: pick.fast, you: { name: S.me.name, fig: S.me.fig }, place: { name: data.places[pick.place].name, src: art('place', pick.place) }, terms: T.say || null, onEnd: ended, onCharacter: Q.get('sheet') === '0' ? null : character });
+  view = FightView.mount(app, S, { art, fast: pick.fast, you: { name: S.me.name, fig: S.me.fig }, place: Object.assign({ name: data.places[pick.place].name, src: art('place', pick.place) }, Q.get('ground') ? { of: Q.get('ground') === '1' ? 'place/' + pick.place : Q.get('ground') } : null), layout: Q.get('lay') || undefined,
+    terms: lawOf(Q.get('law')) || T.say || null, onEnd: ended, onCharacter: Q.get('sheet') === '0' ? null : character });
   DEV.view = view;
 }
 function ended(how) {

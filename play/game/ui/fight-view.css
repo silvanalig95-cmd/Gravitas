@@ -7,28 +7,29 @@
 .gv { position: absolute; left: 0; top: 0; overflow: hidden; overflow: clip; background: var(--stage); font-size: 15px; transform-origin: 0 0; user-select: none; -webkit-user-select: none; }
 .gv > *, .gv .gv-main > *, .gv .gv-back > * { position: absolute; }
 .gv .gv-main, .gv .gv-back { inset: 0; } .gv .gv-back { pointer-events: none; } .gv .gv-fx { left: 0; top: 0; width: 0; height: 0; z-index: 150; pointer-events: none; } .gv .gv-over { left: 0; top: 0; width: 0; height: 0; z-index: 200; } .gv .gv-over > * { position: absolute; }
-.gv button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; } .gv button.btn { font: 600 13px/1.2 'Cinzel', serif; color: #1b1f26; border: 1px solid var(--acc2); background: linear-gradient(var(--acc2), var(--acc)); padding: 15px 18px; }
-.gv button.btn.quiet { background: #1a1d23; color: var(--acc2); border-color: var(--accd); font-size: 11px; padding: 10px 12px; } .gv button.btn:hover { background: linear-gradient(#f3dba4, #d6b274); } .gv button.btn.quiet:hover { background: #22262e; border-color: var(--acc); }
+.gv button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; } .gv button.btn { font: 600 13px/1.2 'Cinzel', serif; color: #14171c; border: 1px solid var(--edge); background: #cfab69; padding: 15px 18px; }
+.gv button.btn.quiet { background: #15181d; color: var(--acc2); font-size: 11px; padding: 10px 12px; } .gv button.btn:hover { background: #e2c283; } .gv button.btn.quiet:hover { background: #1f232a; }
 /* something of the page lies over the fight: it takes nothing */
 .gv.paused { pointer-events: none; }
 
 /* the place */
 .gv .gv-bg { z-index: 0; } .gv .gv-bg.dusk canvas.fx-live { filter: url(#gv-dusk); } .gv .gv-defs { position: absolute; width: 0; height: 0; } .gv .gv-bg.none { left: 0; right: 0; top: 0; background: radial-gradient(ellipse 30% 46% at 50% 26%, #2a3442, transparent 72%), linear-gradient(#141a24, #0f1115 92%); }
-.gv .gv-veil { left: 0; right: 0; top: 0; z-index: 1; background: linear-gradient(rgba(15, 17, 21, .2), rgba(15, 17, 21, .1) 50%, #0f1115 98%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
+.gv .gv-veil { left: 0; right: 0; top: 0; z-index: 1; background: linear-gradient(rgba(15, 17, 21, .34), rgba(15, 17, 21, .26) 50%, #0f1115 98%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
+.gv .gv-shade { left: 0; right: 0; top: 0; z-index: 1; pointer-events: none; }
 /* A painted ground is not brought down to dusk as a pixel ground is: nothing recolours a finished picture. The veil of the stage lies heavier on it, so that the words of the stage stay readable. */
-.gv .gv-bg.painted ~ .gv-veil { background: linear-gradient(rgba(15, 17, 21, .5), rgba(15, 17, 21, .4) 50%, #0f1115 98%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
-.gv .gv-under { left: 0; right: 0; bottom: 0; z-index: 2; background: linear-gradient(#191c22, #0f1115 70%); border-top: 1px solid var(--accd); }
-.gv .gv-top { left: 0; right: 0; top: 0; height: 46px; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; background: linear-gradient(#0f1115ee, #0f111500); }
+.gv .gv-bg.painted ~ .gv-veil { background: linear-gradient(rgba(15, 17, 21, .66), rgba(15, 17, 21, .6) 50%, #0f1115 98%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
+.gv .gv-under { left: 0; right: 0; bottom: 0; z-index: 2; background: linear-gradient(#171a20, #0f1115 70%); border-top: 2px solid #8d7242; box-shadow: 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 0 3px 0 #0f1115, inset 0 4px 0 #4a4233; }
+.gv .gv-top { left: 0; right: 0; top: 0; height: 46px; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: linear-gradient(#0f1115ee, #0f111500); }
 .gv .gv-top .nm, .gv .gv-deckn .nm, .gv .gv-fhand .t-label .nm, .gv .gv-over h4.part .nm { font-size: 1.6em; letter-spacing: .02em; } .gv .gv-top > span { flex: 1; } .gv .gv-top > .t-name { text-align: center; } .gv .gv-top > span:last-child { text-align: right; } .gv .gv-deckn { z-index: 5; white-space: nowrap; }
 .gv .gv-terms { z-index: 3; max-width: 318px; } .gv .gv-terms.short { padding: 7px 13px 6px; } .gv .gv-terms.short .lawname { margin: 0; display: flex; align-items: center; gap: 8px; } .gv .gv-terms.short .ic { color: var(--acc); } .gv .gv-terms .t-label { color: var(--acc); } .gv .gv-terms .lawname { font: 600 12.5px/1.2 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); margin-top: 5px; } .gv .gv-terms p { font-size: 14px; }
 
 /* the field takes a card that is carried onto it */
-.gv .gv-drop { z-index: 7; pointer-events: none; opacity: 0; transition: opacity .12s; border: 1px dashed var(--accd); background: radial-gradient(ellipse 60% 70% at 50% 62%, rgba(230, 200, 135, .07), transparent 75%); }
+.gv .gv-drop { z-index: 7; pointer-events: none; opacity: 0; transition: opacity .12s; border: 2px solid #5d4d2f; box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 1px var(--edge); background: rgba(230, 200, 135, .03); }
 .gv.dragging .gv-drop { opacity: 1; }
 .gv .gv-drop span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 600 12px/1 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; padding: 9px 16px 8px; white-space: nowrap; opacity: 0; transition: opacity .12s; }
-.gv .gv-drop .go { color: #1b1f26; background: linear-gradient(var(--acc2), var(--acc)); border: 1px solid #4d3d1f; } .gv .gv-drop .no { color: #ffe9e6; background: #3a1614f2; border: 1px solid var(--badd); }
-.gv .gv-drop.over { border: 1px solid var(--acc2); background: radial-gradient(ellipse 60% 70% at 50% 62%, rgba(230, 200, 135, .17), transparent 75%); } .gv .gv-drop.over:not(.cant) .go { opacity: 1; }
-.gv .gv-drop.cant { border-color: #6e2f29; background: none; } .gv .gv-drop.cant.over { border: 1px solid var(--badd); background: radial-gradient(ellipse 60% 70% at 50% 62%, rgba(197, 84, 76, .13), transparent 75%); } .gv .gv-drop.cant.over .no { opacity: 1; }
+.gv .gv-drop .go { color: #14171c; background: var(--acc); border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px #e9cf94; } .gv .gv-drop .no { color: #ffe9e6; background: #3a1614f2; border: 1px solid var(--badd); }
+.gv .gv-drop.over { border-color: var(--acc2); background: rgba(230, 200, 135, .075); } .gv .gv-drop.over:not(.cant) .go { opacity: 1; }
+.gv .gv-drop.cant { border-color: #6e2f29; background: none; } .gv .gv-drop.cant.over { border-color: var(--badd); background: rgba(197, 84, 76, .06); } .gv .gv-drop.cant.over .no { opacity: 1; }
 
 /* the two sides: a figure; under it the name, the Health, and one plate for each thing that changes that fighter's numbers */
 .gv .gv-fig { z-index: 4; transition: opacity .45s, filter .45s, transform .45s; } .gv .gv-fig.down { opacity: .5; filter: grayscale(1) brightness(.45); transform: translateY(10px); } .gv .gv-fig.fled { opacity: 0; transform: translateX(60px); }
@@ -36,24 +37,21 @@
 @keyframes gv-shake { 20% { translate: -7px 0; } 45% { translate: 6px 0; } 70% { translate: -3px 0; } }
 @keyframes gv-red { 0%, 55% { filter: brightness(1.35) saturate(1.3) drop-shadow(0 0 10px #c5544c); } }
 /* a painted figure is a panel: the red of a blow is laid over the panel, since a glow around the figure has no outline to follow */
-.gv .gv-fig .kit-fig.final::before { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, rgba(197, 84, 76, .1), rgba(197, 84, 76, .5)); }
+.gv .gv-fig .kit-fig.final::before { content: ''; position: absolute; inset: var(--m, 9px); z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, rgba(197, 84, 76, .1), rgba(197, 84, 76, .5)); }
 .gv .gv-fig.hurt .kit-fig.final::before { animation: gv-redp .32s; }
 @keyframes gv-redp { 0%, 55% { opacity: 1; } }
-.gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-foe .t-name { text-align: right; }
+.gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-side .t-name span[data-do] { cursor: pointer; } .gv .gv-side .t-name span[data-do]:hover { color: var(--acc2); } .gv .gv-foe .t-name { text-align: right; }
 .gv .gv-side .bar u, .gv .gv-side .lose { transition: opacity .2s; } .gv.busy .gv-side .bar u, .gv.busy .gv-side .lose { opacity: 0; }
-.gv .gv-side .bar { margin: 6px 0 5px; } .gv .gv-side .barnum { line-height: 19px; } .gv .gv-foe .barnum { justify-content: flex-end; } .gv .gv-foe .barnum small { margin: 0 4px 0 0; }
-.gv .gv-char { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); background: #1a1d23e6; border: 1px solid var(--accd); padding: 4px 5px 3px 9px; }
-.gv .gv-char:hover { border-color: var(--acc); background: #22262e; } .gv .gv-char kbd { font: 600 9px/1 'Cinzel', serif; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); padding: 2px 4px 1px; }
-.gv .gv-side .marks { position: absolute; top: 72px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px 5px; overflow: hidden; } .gv .gv-me .marks { left: 0; } .gv .gv-foe .marks { right: 0; justify-content: flex-end; }
-.gv .mk { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px 0 6px; background: #14171ce8; border: 1px solid var(--line); border-left: 2px solid #5b6470; font-size: 13.5px; line-height: 1; white-space: nowrap; color: var(--text); }
-.gv .mk .ic { font-size: 14px; } .gv .mk b { font-family: var(--numf); font-weight: 800; font-size: 17px; line-height: 0; font-feature-settings: 'lnum' 1; color: var(--title); } .gv .mk b.pos { color: var(--good); } .gv .mk b.neg { color: var(--bad); } .gv .mk.good { border-left-color: var(--goodd); } .gv .mk.bad { border-left-color: var(--badd); }
-.gv .mk.tagc { font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); border-color: var(--accd); border-left-width: 1px; padding: 1px 8px 0; } .gv .mk.more { color: var(--muted); font-style: italic; border-left-color: var(--line); }
-.gv .marks .shrt { display: none; } .gv .marks.tight .full { display: none; } .gv .marks.tight .shrt { display: inline; } .gv .marks.tiny .mk { font-size: 12.5px; padding: 0 6px 0 5px; gap: 4px; } .gv .marks.tiny .mk b { font-size: 15.5px; } .gv .marks.tiny .mk.tagc { font-size: 9px; }
+.gv .gv-side .bar { height: 14px; margin: 8px 4px 5px; } .gv .gv-side .barnum { line-height: 19px; } .gv .gv-side .barnum .bnum { font-size: 20px; line-height: 19px; } .gv .gv-foe .barnum { justify-content: flex-end; } .gv .gv-foe .barnum small { margin: 0 4px 0 0; }
+.gv .gv-char { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); background: #15181d; border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px var(--accd); padding: 5px 6px 4px 10px; }
+.gv .gv-char:hover { box-shadow: inset 0 0 0 1px var(--acc); background: #1f232a; } .gv .gv-char kbd { font: 600 9px/1 'Cinzel', serif; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); padding: 2px 4px 1px; }
+.gv .gv-side .marks { position: absolute; top: 76px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px 5px; overflow: hidden; } .gv .gv-me .marks { left: 0; } .gv .gv-foe .marks { right: 0; justify-content: flex-end; }
+.gv .mk { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px 0 6px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid #5d4d2f; box-shadow: 0 0 0 1px var(--edge); font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; color: var(--title); }
+.gv .mk .ic { font-size: 14px; color: var(--acc); } .gv .mk b { font-family: var(--numc); font-weight: 800; font-size: 17px; line-height: 0; letter-spacing: .02em; font-feature-settings: 'lnum' 1; color: var(--title); } .gv .mk b.pos { color: var(--acc2); } .gv .mk b.neg { color: #f0958b; } .gv .mk.good { border-left-color: #d9bb7c; } .gv .mk.bad { border-left-color: #b5463d; } .gv .mk.bad .ic { color: #d2685d; }
+.gv .mk.tagc { letter-spacing: .16em; color: var(--acc2); border-left-width: 1px; padding: 1px 8px 0; } .gv .mk.more { color: var(--muted); border-left-width: 1px; }
+.gv .marks .shrt { display: none; } .gv .marks.tight .full { display: none; } .gv .marks.tight .shrt { display: inline; } .gv .marks.tiny .mk { font-size: 8.5px; letter-spacing: .06em; padding: 0 6px 0 4px; gap: 4px; } .gv .marks.tiny .mk b { font-size: 15.5px; } .gv .marks.tiny .mk.tagc { font-size: 8.5px; letter-spacing: .12em; }
 /* Litany cards played, beside your figure */
-.gv .gv-lit { z-index: 5; width: 76px; text-align: center; } .gv .gv-lit .disc { position: relative; width: 60px; height: 60px; margin: 0 auto 7px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2c2618, #15130f 75%); box-shadow: inset 0 0 0 1px var(--acc), 0 0 0 3px #0f1115, 0 0 0 4px var(--accd); }
-.gv .gv-lit .disc .ic { position: absolute; left: 22px; top: 7px; font-size: 15px; color: var(--acc); } .gv .gv-lit .disc b { font: 800 31px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--title); margin-top: 13px; }
-.gv .gv-lit .t-label { color: var(--acc2); } .gv .gv-lit small { display: block; font: italic 12.5px/1.2 'Spectral', serif; color: var(--muted); margin-top: 2px; white-space: nowrap; } .gv .gv-lit.bump .disc { animation: gv-bump .28s; }
-/* Guard: yours in the round's sum, the enemy's at the enemy's Health. Both of one size. */
+.gv .mk.gv-lit.bump { animation: gv-bump .28s; }
 .gv .gv-sh { z-index: 5; } .gv .gv-sh .shield { width: 56px; height: 63px; } .gv .gv-sh .shield svg { width: 56px; height: 63px; } .gv .gv-sh .shield b { font-size: 27px; margin-top: -6px; }
 .gv .gv-sh.bump .shield { animation: gv-bump .28s; } @keyframes gv-bump { 35% { scale: 1.22; } }
 /* a band: its members as figures, how many stand, and when the next one falls */
@@ -62,63 +60,78 @@
 .gv .gv-band .nxt { font: 13.5px/1.25 'Spectral', serif; color: var(--muted); margin-top: 1px; white-space: nowrap; } .gv .gv-band .nxt b { color: var(--text); font-family: var(--numf); font-weight: 800; font-size: 17px; line-height: 0; font-feature-settings: 'lnum' 1; }
 
 /* the round's sum: what the enemy deals, less your Guard, is what you lose */
-.gv .gv-sum { z-index: 5; display: flex; align-items: flex-start; gap: 14px; }
-.gv .gv-sum .terms { flex: none; display: flex; align-items: flex-start; } .gv .gv-sum .terms > span.fade { display: flex; }
-.gv .gv-sum .terms > i { flex: none; width: 20px; text-align: center; font: 400 22px/63px 'Cinzel', serif; font-style: normal; color: var(--muted); } .gv .gv-sum .tm { flex: none; display: flex; flex-direction: column; align-items: center; }
-.gv .gv-sum .tm.atk { width: 104px; } .gv .gv-sum .tm.gv-sh { width: 60px; } .gv .gv-sum .tm.oth { width: 64px; } .gv .gv-sum .tm.res { width: 104px; }
-.gv .gv-sum .tm > b { height: 63px; display: inline-flex; align-items: center; gap: 7px; font: 800 41px/1 var(--numc); font-feature-settings: 'lnum' 1; } .gv .gv-sum .tm > b .ic { font-size: 22px; stroke-width: 1.5; color: inherit; }
-.gv .gv-sum .tm small { font: italic 400 13.5px/1.1 'Spectral', serif; color: var(--muted); white-space: nowrap; margin-top: 2px; }
-.gv .gv-sum .atk > b { color: var(--k-attack); } .gv .gv-sum .oth > b { color: var(--k-curse); font-size: 33px; } .gv .gv-sum .oth > b .ic { font-size: 18px; }
-.gv .gv-sum .res > b { height: 47px; margin: 8px 0; padding: 0 10px 2px; border: 1px solid currentColor; background: #14171cb8; } .gv .gv-sum .res.bad > b { color: #f0958b; } .gv .gv-sum .res.fine > b { color: var(--good); } .gv .gv-sum .quiet > b { color: var(--dim); }
-.gv .gv-sum .tm > b[data-tip] { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: help; } .gv .gv-sum .res > b[data-tip] { text-decoration: none; }
-.gv .gv-sum .notes { flex: 1; min-width: 0; align-self: center; margin-bottom: 14px; } .gv .gv-sum .fade { transition: opacity .2s; } .gv.turning .gv-sum .fade { opacity: 0; }
+.gv .gv-sum { z-index: 5; left: 0; right: 0; height: 0; }
+.gv .gv-sum .terms { position: absolute; top: 0; display: flex; align-items: center; justify-content: space-between; }
+/* three tokens of one build: a plate with a rule, in it a symbol and the number, and under them the token's name. The symbol and its
+   colour tell them apart; only the answer (what you lose) has the stronger rule. Between them, marks that point from the enemy to you. */
+.gv .gv-sum .tk { flex: none; width: 112px; height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0d0f13f0; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px #5d4d2f; cursor: help; } .gv .gv-sum.tight .tk { height: 62px; }
+.gv .gv-sum .tk > b { height: 40px; display: inline-flex; align-items: center; gap: 8px; font: 800 42px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--title); } .gv .gv-sum .tk > b .ic { font-size: 20px; stroke-width: 1.9; }
+.gv .gv-sum .tk small { font: 600 8.5px/1 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; margin-top: 5px; }
+.gv .gv-sum .tk.atk .ic { color: #dd8479; } .gv .gv-sum .tk.grd .ic { color: #8fa6c8; } .gv .gv-sum .tk.oth .ic { color: #b39de0; } .gv .gv-sum .tk.res .ic { color: #d9bb7c; }
+.gv .gv-sum .tk.quiet > b { color: #6d7684; } .gv .gv-sum .tk.quiet .ic { color: #6d7684; }
+.gv .gv-sum .tk.res { box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #a08350, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad { background: #2a1210f5; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #b5463d, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad > b, .gv .gv-sum .tk.res.bad .ic { color: #f5a197; } .gv .gv-sum .tk.res.bad small { color: #e3b1aa; }
+.gv .gv-sum .to { flex: none; width: 9px; height: 9px; margin: 0 3px 0 7px; border-left: 2px solid #a08350; border-bottom: 2px solid #a08350; transform: rotate(45deg); }
+.gv .gv-sum .fade { transition: opacity .2s; } .gv.turning .gv-sum .fade { opacity: 0; }
+/* beside the sum: one plate for each thing the enemy's cards do this round beside their damage. A plate is hollow while the condition it
+   hangs on does not hold. The pointer on a plate names the card it comes from and lights that card. */
+.gv .gv-sum .fxs { position: absolute; top: 0; min-height: 70px; display: flex; flex-wrap: wrap; align-content: center; align-items: center; gap: 5px 6px; } .gv .gv-sum .fxs.mine { justify-content: flex-end; } .gv .gv-sum .fxs.theirs { justify-content: flex-start; } .gv .gv-sum .fxs.under { justify-content: center; min-height: 0; } .gv .gv-sum .fxs.under.mine { justify-content: flex-end; } .gv .gv-sum .fxs.under.theirs { justify-content: flex-start; }
+.gv .fxc { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px 0 7px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid #5d4d2f; box-shadow: 0 0 0 1px var(--edge); font: 600 10.5px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); white-space: nowrap; cursor: help; }
+.gv .fxc .ic { font-size: 15px; flex: none; } .gv .fxc b { font: 800 19px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .01em; }
+.gv .fxc.bad { border-left-color: #b5463d; } .gv .fxc.bad .ic, .gv .fxc.bad b { color: #f0958b; } .gv .fxc.foe { border-left-color: #8fa6c8; } .gv .fxc.foe .ic, .gv .fxc.foe b { color: #a9bfdf; } .gv .fxc.good { border-left-color: #d9bb7c; } .gv .fxc.good b { color: var(--acc2); }
+.gv .fxc.hollow { background: #0d0f13b0; border-style: dashed; border-left-style: dashed; color: var(--muted); } .gv .fxc.hollow .ic, .gv .fxc.hollow b { color: var(--muted); opacity: .8; }
+.gv .gv-sum .fxs .warn { height: 28px; align-items: center; padding: 0 4px; }
 .gv .warn { font-size: 13.5px; line-height: 1.3; color: var(--bad); display: flex; gap: 7px; align-items: flex-start; } .gv .warn .ic { flex: none; font-size: 16px; margin-top: 1px; } .gv .warn.quiet { color: var(--muted); } .gv .warn.fine { color: var(--good); } .gv .warn + .warn { margin-top: 4px; }
 .gv .warn .shrt { display: none; white-space: nowrap; } .gv .gv-sum.narrow .warn .long { display: none; } .gv .gv-sum.narrow .warn .shrt { display: inline; }
-/* the Effort you have left: a row of stones just above the hand, clear of a card that rises, and the count beside it. With it, where a rule
-   limits them, the cards you have played this round. */
-.gv .gv-effort { z-index: 5; transform: translateX(-50%); display: flex; align-items: center; gap: 11px; height: 32px; white-space: nowrap; } .gv .gv-effort .t-label { color: var(--acc); font-size: 11px; cursor: help; }
-.gv .gv-effort .num { display: inline-flex; align-items: baseline; gap: 5px; font: 800 32px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--acc2); } .gv .gv-effort .num i { font: 400 15px/1 'Cinzel', serif; font-style: normal; color: var(--dim); } .gv .gv-effort.none .num { color: #8a8478; }
-.gv .gv-effort.bump .egems, .gv .gv-effort.bump .num { animation: gv-bump .28s; }
-.gv .gv-effort .plays { display: inline-flex; align-items: baseline; gap: 9px; margin-left: 4px; padding-left: 15px; border-left: 1px solid var(--accd); } .gv .gv-effort .plays b { font: 600 14px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); } .gv .gv-effort .plays b .nm { font: 800 24px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: 0; }
-.gv .gv-effort .plays.full .t-label, .gv .gv-effort .plays.full b { color: var(--bad); }
+/* The Effort you have left: a row of diamonds on the upper rule of the hand, in the middle: gold for a point you have, hollow for a point
+   spent. Its name stands small before it, and no count (the count is in what it says when the pointer is on it). With it, where a rule
+   limits them, the cards you have played this round. A card of the hand that rises under it lifts it above itself (--lift, set by the view). */
+.gv .gv-effort { z-index: 12; transform: translate(-50%, 0); height: 32px; white-space: nowrap; transition: transform .14s ease-out .09s; } .gv .gv-effort .gems { position: relative; display: inline-flex; align-items: center; height: 32px; cursor: help; }
+.gv .gv-effort.up .plays .t-label { display: none; } .gv .gv-effort .gems::before { content: ''; position: absolute; inset: -8px -12px; z-index: -1; background: #0f1115f0; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px #5d4d2f; opacity: 0; transition: opacity .12s; } .gv .gv-effort.up .gems::before { opacity: 1; } .gv.busy .gv-effort.up .gems::before, .gv.dragging .gv-effort.up .gems::before { opacity: 0; } .gv .gv-effort.up { z-index: 70; transform: translate(-50%, calc(-1 * var(--lift, 84px))); transition-delay: 0s; } .gv.busy .gv-effort.up, .gv.dragging .gv-effort.up { transform: translate(-50%, 0); } .gv.asking .gv-effort { transform: translate(-50%, -104px); }
+.gv .gv-effort .gems > .t-label { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); color: var(--acc); font-size: 10px; letter-spacing: .2em; padding: 5px 9px 4px; background: #0f1115; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px #5d4d2f; }
+.gv .gv-effort > .num, .gv .gv-effort > .plays { position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); } .gv .gv-effort > .num + .plays { left: calc(100% + 62px); }
+.gv .gv-effort .num { font: 800 32px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--acc2); }
+.gv .gv-effort.bump .egems { animation: gv-bump .28s; }
+.gv .gv-effort .plays { display: inline-flex; align-items: baseline; gap: 9px; margin-left: 2px; padding-left: 16px; border-left: 2px solid #5d4d2f; } .gv .gv-effort .plays b { font: 600 14px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); } .gv .gv-effort .plays b .nm { font: 800 24px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: 0; }
+.gv .gv-effort .plays.full .t-label, .gv .gv-effort .plays.full b { color: #f0958b; }
 
 /* the enemy's cards */
-.gv .gv-foecards { left: 0; right: 0; z-index: 6; height: 0; }
-.gv .gv-foecards > .t-label { position: absolute; top: -30px; text-align: center; white-space: nowrap; }
-.gv .fc { position: absolute; top: 0; width: 216px; height: 304px; }
-.gv .fc > .cw, .gv .fc > .kit-back { position: absolute; left: 0; top: 0; transform-origin: 50% 0; transition: transform .13s ease-out; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc > .kit-back, .gv .fly > .kit-back { border-radius: 4px; }
-.gv:not(.busy):not(.dragging) .fc:hover { z-index: 60 !important; } .gv:not(.busy):not(.dragging) .fc > .cw:hover { transform: scale(1.25); }
-.gv .fc.acting > .cw { box-shadow: 0 0 2px .5px #f0958b, 0 0 13px 1px rgba(197, 84, 76, .7), -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc.done > .cw, .gv .fc.done > .prep { opacity: .5; }
+.gv .gv-foecards { left: 0; right: 0; z-index: 6; height: 0; --fs: 1; }
+.gv .gv-foecards > .rowlab { position: absolute; top: -31px; text-align: center; white-space: nowrap; color: var(--title); font-size: 11.5px; letter-spacing: .22em; } .gv .gv-foecards > .rowlab.mine { color: var(--muted); } .gv .gv-foecards > .rowlab .term { text-transform: none; letter-spacing: .04em; font: italic 13px 'Spectral', serif; color: var(--muted); }
+.gv .fc { position: absolute; top: 0; width: calc(216px * var(--fs)); height: calc(304px * var(--fs)); }
+.gv .fc > .cw, .gv .fc > .kit-back { position: absolute; left: calc((var(--fs) - 1) * 108px); top: 0; transform: scale(var(--fs)); transform-origin: 50% 0; transition: transform .13s ease-out; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc > .kit-back, .gv .fly > .kit-back { border-radius: 4px; }
+.gv:not(.busy):not(.dragging) .fc:hover { z-index: 60 !important; } .gv:not(.busy):not(.dragging) .fc > .cw:hover { transform: scale(max(1.12, calc(var(--fs) * 1.25))); }
+.gv .fc.on > .cw, .gv .prep.on .pc > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px #e9cf94, 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .6); }
+.gv .fc.acting > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px #d2685d, 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc.done > .cw, .gv .fc.done > .prep { opacity: .5; }
 /* a Wind-up card has the card it prepares at its right: smaller, marked with when it comes, and under it how far the Spoil has come */
-.gv .prep { position: absolute; top: 0; width: 147px; } .gv .prep .plab { height: 20px; display: flex; align-items: center; justify-content: center; font: 600 9px/1 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: #1b1f26; background: linear-gradient(var(--acc2), var(--acc)); border: 1px solid #4d3d1f; white-space: nowrap; }
-.gv .prep.off .plab { background: linear-gradient(#b7b2ab, #8b8680); border-color: #3d3937; }
-.gv .prep .pc { position: relative; width: 147px; height: 207px; margin-top: 5px; } .gv .prep .pc > .cw { position: absolute; left: 0; top: 0; transform: scale(.68); transform-origin: 0 0; transition: transform .13s ease-out; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); }
-.gv:not(.busy):not(.dragging) .prep .pc:hover { z-index: 3; } .gv:not(.busy):not(.dragging) .prep .pc:hover > .cw { transform: scale(1); }
-.gv .spoil { display: block; margin-top: 7px; padding: 5px 8px 7px; background: #14171cee; border: 1px solid var(--line); border-left: 2px solid var(--acc); cursor: help; text-align: left; }
-.gv .spoil b { display: block; font: 600 9.5px/1.25 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); } .gv .spoil b .nm { font: 800 15px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; } .gv .spoil .sl { display: block; font: 400 13.5px/1.25 'Spectral', serif; letter-spacing: 0; text-transform: none; color: var(--text); white-space: nowrap; }
-.gv .spoil .meter { display: block; height: 4px; margin-top: 5px; background: #0b0c0f; box-shadow: 0 0 0 1px #343b47; } .gv .spoil .meter i { display: block; height: 100%; background: var(--acc2); transition: width .25s ease-out; }
+.gv .prep { position: absolute; top: 0; --ps: .68; } .gv .prep .plab { position: absolute; left: 0; top: -31px; text-align: left; font-size: 11.5px; white-space: nowrap; color: var(--acc2); letter-spacing: .2em; cursor: help; }
+.gv .prep::before { content: ''; position: absolute; left: -21px; top: -22px; height: calc(304px * var(--ps) + 22px); border-left: 1px solid #5d4d2f; box-shadow: 1px 0 0 var(--edge); }
+.gv .prep.off .plab { color: var(--muted); }
+.gv .prep .pc { position: relative; } .gv .prep .pc > .cw { position: absolute; left: 0; top: 0; transform: scale(var(--ps)); transform-origin: 0 0; opacity: .7; transition: transform .13s ease-out, opacity .13s; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .prep.on .pc > .cw { opacity: 1; }
+.gv:not(.busy):not(.dragging) .prep .pc:hover { z-index: 61; } .gv:not(.busy):not(.dragging) .prep .pc:hover > .cw { transform: scale(1); opacity: 1; }
+.gv .spoil { display: block; position: absolute; left: 0; right: 0; top: calc(304px * var(--ps) + 8px); padding: 7px 9px 7px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid var(--acc); box-shadow: 0 0 0 1px var(--edge); cursor: help; text-align: left; }
+.gv .spoil > b { display: block; font: 600 9.5px/1.25 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); } .gv .spoil b .nm { font: 800 15px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; } .gv .spoil .sl { display: block; font: 400 13px/1.3 'Spectral', serif; color: var(--text); } .gv .spoil .sl b { display: inline; font-weight: 600; color: var(--acc2); white-space: nowrap; } .gv .spoil .sl .nm { font-size: 1.2em; }
+.gv .spoil .meter { display: block; height: 6px; margin: 0 1px 7px; background: #07080a; box-shadow: 0 0 0 1px #5d4d2f; } .gv .spoil .meter i { display: block; height: 100%; background: var(--acc2); transition: width .25s ease-out; }
 .gv .spoil.done { border-left-color: var(--goodd); } .gv .spoil.done b, .gv .spoil.done .sl { color: var(--good); } .gv .spoil.done .meter i { background: var(--goodd); }
-.gv .cw .tag.stay { background: none; border: 0; padding: 0; bottom: -17px; } .gv .spoil.stays { display: flex; align-items: baseline; gap: 9px; margin: 0; padding: 4px 10px 5px; } .gv .spoil.stays .meter { display: none; }
-.gv .gv-fdeck { position: absolute; width: 108px; text-align: center; } .gv .gv-fdeck .t-label { display: block; width: 150px; margin: 8px 0 0 -21px; line-height: 1.35; white-space: nowrap; } .gv .gv-fdeck .t-label b { display: block; font: 800 22px/1 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; color: var(--title); margin-top: 2px; } .gv .gv-fdeck .kit-back { opacity: .9; transition: opacity .12s; }
+.gv .cw .tag.stay { background: none; border: 0; padding: 0; bottom: -17px; } .gv .spoil.stays { position: static; width: auto; display: flex; align-items: baseline; gap: 9px; margin: 0; padding: 4px 10px 5px; } .gv .spoil.stays .sl { color: var(--muted); }
+.gv .gv-fdeck { position: absolute; z-index: 5; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 9px; } .gv .gv-fdeck .t-label { display: block; text-align: right; line-height: 1.2; white-space: nowrap; margin-bottom: 2px; } .gv .gv-fdeck .t-label b { display: block; font: 800 22px/1 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; color: var(--title); }
 .gv .gv-fdeck:hover .kit-back { opacity: 1; } .gv .gv-fdeck:hover .t-label { color: var(--acc2); }
 /* the cards the enemy has at hand, above the enemy's deck; and where each card on the table comes from */
-.gv .gv-fhand { position: absolute; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; } .gv .gv-fhand .t-label { color: var(--acc); cursor: help; margin-bottom: 1px; } .gv .gv-fhand .mini { max-width: 150px; padding: 5px 9px 4px; font-size: 9.5px; background: #1c2027f0; } .gv .gv-fhand .mini span { overflow: hidden; text-overflow: ellipsis; }
-.gv .gv-fhand .mini.on { box-shadow: 0 0 0 1px var(--acc2); } .gv .cw .tag.pick { box-shadow: 0 0 0 1px #0f1115, 0 0 0 2px var(--acc2); } .gv .cw .tag.src { color: var(--acc2); background: #1a1d23; border-color: var(--accd); }
+.gv .cw .tag.pick { box-shadow: 0 0 0 1px #0f1115, 0 0 0 2px var(--acc2); } .gv .cw .tag.src { color: var(--acc2); background: #1a1d23; border-color: var(--accd); }
 .gv .gv-over .athand { display: flex; gap: 26px; align-items: flex-start; } .gv .gv-over .athand .kit-grid { flex: none; } .gv .gv-over .athand .mind { flex: 1; min-width: 240px; max-width: 46ch; padding-top: 4px; } .gv .gv-over .athand .mind p { margin: 0 0 10px; font-size: 16px; line-height: 1.4; color: var(--text); } .gv .gv-over .athand .mind p:first-child { color: var(--title); }
 .gv .gv-over h4.part.first { margin-top: 0; }
-.gv .gv-ahead { position: absolute; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; } .gv .gv-ahead > div { display: flex; align-items: center; gap: 6px; white-space: nowrap; } .gv .gv-ahead .mini { padding: 5px 9px 4px; font-size: 9.5px; background: #1c2027f0; }
-.gv .gv-ahead.under { align-items: center; text-align: center; } .gv .gv-ahead.under .term { font: 600 10px/1.3 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--title); }
+
+
 
 /* the foot: your piles, the hand, what you can do */
 .gv .gv-pile { z-index: 5; width: 88px; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; } .gv .gv-pile .t-label { white-space: nowrap; line-height: 1.3; } .gv .gv-pile .t-label b { display: block; font: 800 25px/1 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; color: var(--title); margin-top: 3px; }
 .gv .gv-pile:hover .t-label { color: var(--acc2); } .gv .gv-pile.bump .kit-back { animation: gv-bump .28s; }
 .gv .gv-played { z-index: 5; width: 204px; } .gv .gv-played .t-label { margin-bottom: 7px; } .gv .gv-played .played { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; } .gv .gv-played .mini { max-width: 204px; padding: 6px 10px 5px; font-size: 10px; } .gv .gv-played .mini span { overflow: hidden; text-overflow: ellipsis; }
 .gv .gv-hand { left: 0; top: 0; width: 0; height: 0; z-index: 10; --part: 26px; --partl: 26px; --hs: 1; }
-.gv .slot { position: absolute; width: calc(216px * var(--hs)); height: 316px; cursor: pointer; touch-action: none; transition: left .22s cubic-bezier(.2, .8, .2, 1), transform .14s ease-out; }
-.gv .slot > .cw { position: absolute; left: calc((var(--hs) - 1) * 108px); top: 0; transform: scale(var(--hs)); transform-origin: 50% 100%; transition: transform .13s ease-out, box-shadow .5s; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); }
-.gv .slot > .cw.playable { box-shadow: 0 0 1.5px .5px #f3d595, 0 0 8px 1px rgba(243, 213, 149, .6), -7px 5px 9px rgba(0, 0, 0, .55); }
-.gv .slot > .cw.offered:has(.r3) { box-shadow: 0 0 2px .5px #ff9a5c, 0 0 14px 1px rgba(240, 106, 42, .6), -7px 5px 9px rgba(0, 0, 0, .55); }
-.gv .slot > .cw.offered:has(.r4) { box-shadow: 0 0 2px .5px #c9a6fb, 0 0 17px 1px rgba(154, 98, 234, .75), -7px 5px 9px rgba(0, 0, 0, .55); }
+.gv .slot { position: absolute; width: calc(216px * var(--hs)); height: 316px; cursor: pointer; touch-action: none; pointer-events: none; transition: left .22s cubic-bezier(.2, .8, .2, 1), transform .14s ease-out; }
+.gv .slot > .cw { pointer-events: auto; position: absolute; left: calc((var(--hs) - 1) * 108px); top: 0; transform: scale(var(--hs)); transform-origin: 50% 100%; transition: transform .13s ease-out, box-shadow .5s; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); }
+.gv .slot > .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
+.gv .slot > .cw.offered:has(.r3) { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e0803c, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
+.gv .slot > .cw.offered:has(.r4) { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #a37ee6, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
 .gv:not(.busy) .slot:hover { z-index: 60 !important; } .gv:not(.busy) .slot:hover > .cw { transform: translate(calc(-1 * var(--nudge, 0px)), -10px) scale(1.25); }
 .gv:not(.busy) .slot:hover ~ .slot { transform: translateX(var(--part)); } .gv:not(.busy) .slot:has(~ .slot:hover) { transform: translateX(calc(-1 * var(--partl))); }
 .gv:not(.busy) .slot:hover > .cw.dim .card > *:not(.c-cost) { filter: saturate(.55) brightness(.86); }
@@ -127,12 +140,14 @@
 .gv:not(.busy):not(.dragging) .slot:hover .tag.why, .gv .slot.no .tag.why { display: block; } .gv .slot.no { z-index: 59 !important; }
 .gv .slot.no > .cw { animation: gv-no .3s; } @keyframes gv-no { 20% { translate: -6px 0; } 50% { translate: 5px 0; } 80% { translate: -2px 0; } }
 .gv.asking .slot > .cw { box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv.asking .slot .tag.why { display: none !important; }
-.gv .slot.sel > .cw { transform: translateY(-34px) scale(var(--hs)); box-shadow: 0 0 2px .5px #f0958b, 0 0 11px 1px rgba(197, 84, 76, .8), -7px 5px 9px rgba(0, 0, 0, .55) !important; } .gv:not(.busy) .slot.sel:hover > .cw { transform: translateY(-34px) scale(1.12); }
+.gv .slot.sel > .cw { transform: translateY(-34px) scale(var(--hs)); box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px #d2685d, 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55) !important; } .gv:not(.busy) .slot.sel:hover > .cw { transform: translateY(-34px) scale(1.12); }
 /* a card that is carried: it follows the pointer, and nothing under it answers */
-.gv.dragging { cursor: grabbing; } .gv.dragging .slot, .gv.dragging .fc, .gv.dragging .gv-main button { pointer-events: none; }
-.gv .slot.drag { z-index: 90 !important; } .gv .slot.back { z-index: 80 !important; } .gv .slot.drag > .cw { box-shadow: 0 0 1.5px .5px #f3d595, 0 20px 30px rgba(0, 0, 0, .7); }
+.gv.dragging { cursor: grabbing; } .gv.dragging .slot > .cw, .gv.dragging .fc, .gv.dragging .gv-main button { pointer-events: none; }
+.gv .slot.drag { z-index: 90 !important; } .gv .slot.back { z-index: 80 !important; } .gv .slot.drag > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge), 0 20px 30px rgba(0, 0, 0, .7); }
 .gv .gv-acts { z-index: 5; display: flex; flex-direction: column; gap: 9px; } .gv .gv-acts .btn .key { display: block; margin-top: 5px; font: 600 8.5px/1 'Cinzel', serif; letter-spacing: .2em; opacity: .6; } .gv .gv-acts .t-label { text-align: center; } .gv .gv-acts .gv-nerve { display: flex; justify-content: center; margin-top: -2px; } .gv .gv-acts .gv-nerve.bump { animation: gv-bump .28s; }
-.gv .gv-ask { z-index: 40; display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 16px; background: #1a1d23f7; border: 1px solid var(--acc); box-shadow: 0 8px 24px #000a; white-space: nowrap; } .gv .gv-ask b { font: 600 13px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--title); } .gv .gv-ask .btn { width: auto; padding: 9px 16px !important; font-size: 11px !important; }
+.gv .gv-ask { z-index: 40; display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 16px; background: #13161bf7; border: 2px solid #8d7242; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge), 0 8px 24px #000a; white-space: nowrap; } .gv .gv-ask b { font: 600 13px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--title); } .gv .gv-ask .btn { width: auto; padding: 9px 16px !important; font-size: 11px !important; }
+
+.gv .tc { position: absolute; --ts: .6; } .gv .tc > .cw { position: absolute; left: 0; top: 0; transform: scale(var(--ts)); transform-origin: 0 0; transition: transform .13s ease-out; box-shadow: -5px 4px 7px rgba(0, 0, 0, .6); } .gv:not(.busy):not(.dragging) .tc:hover { z-index: 60 !important; } .gv:not(.busy):not(.dragging) .tc:hover > .cw { transform: translateY(calc((var(--ts) - 1) * 304px)) scale(1); }
 
 /* what flies: numbers off a figure, marks off a shield, cards between the piles and the table */
 .gv .pop { position: absolute; white-space: nowrap; display: flex; align-items: center; gap: 6px; font: 600 30px/1 'Cinzel', serif; color: var(--title); -webkit-text-stroke: 5px #0b0c0f; paint-order: stroke fill; text-shadow: 0 0 12px #000, 0 0 4px #000; translate: -50% -50%; font-family: var(--numc); font-weight: 800; font-feature-settings: 'lnum' 1; }
@@ -140,20 +155,22 @@
 .gv .pop.body { color: #ff9c8f; font-size: 46px; } .gv .pop.grd { color: #bcd0ee; font-size: 31px; } .gv .pop.heal { color: var(--good); font-size: 37px; } .gv .pop.hexc { color: #c9a0f2; font-size: 30px; } .gv .pop.bleedc { color: #e0685d; font-size: 30px; } .gv .pop.gold { color: var(--acc2); font-size: 28px; }
 .gv .pop small { font: 600 .45em 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke-width: 4px; } .gv .pop.word { font: 600 14px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke-width: 4px; } .gv .pop.word.bad { color: var(--bad); } .gv .pop.word.fine { color: var(--good); }
 .gv .pop.round { font: 400 34px 'Cinzel', serif; letter-spacing: .3em; color: var(--acc2); text-transform: uppercase; }
-.gv .ring { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 2px solid var(--steel); box-shadow: 0 0 12px var(--steel), inset 0 0 8px var(--steel); }
+.gv .ring { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid #8fa6c8; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge); }
 .gv .fly { position: absolute; left: 0; top: 0; } .gv .fly > .cw, .gv .fly > .kit-back { position: absolute; left: 0; top: 0; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fly .tag.why { display: none; }
-.gv .gv-say { position: absolute; max-width: 300px; padding: 9px 14px 10px; background: #17131af5; border: 1px solid #6e2f29; border-left: 2px solid #d2685d; font-style: italic; font-size: 16px; line-height: 1.35; color: var(--title); box-shadow: 0 8px 24px #000a; }
+.gv .gv-say { position: absolute; max-width: 300px; padding: 9px 14px 10px; background: #17131af5; border: 1px solid #6e2f29; border-left: 3px solid #d2685d; font-style: italic; font-size: 16px; line-height: 1.35; color: var(--title); box-shadow: 0 8px 24px #000a; }
 
 /* sheets over the fight */
 .gv .gv-over .kit-veil { position: absolute; } .gv .gv-over .kit-sheet { min-width: 420px; }
 .gv .endp { text-align: center; padding: 6px 30px 0; } .gv .endp .t-label { color: var(--acc); } .gv .endp h3 { font: 400 34px/1.15 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--acc2); margin: 12px 0 10px; } .gv .endp.lost h3 { color: #e58378; }
 .gv .endp p { margin: 0 auto; max-width: 46ch; color: var(--muted); font-size: 17px; font-style: italic; } .gv .endp .tally { display: flex; gap: 26px; justify-content: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--muted); }
 .gv .yieldp { max-width: 520px; text-align: center; } .gv .yieldp p { margin: 0 0 6px; color: var(--muted); font-size: 16.5px; } .gv .yieldp p.price { color: var(--title); font-style: italic; }
-.gv .gv-over .kit-grid .cw { margin-top: 2px; } .gv .gv-over .kit-grid .gb { position: relative; width: 216px; height: 304px; } .gv .gv-over .kit-grid .gb .tag { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); z-index: 5; font: 600 9px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: #1b1f26; background: linear-gradient(var(--acc2), var(--acc)); padding: 5px 10px 4px; border: 1px solid #4d3d1f; white-space: nowrap; }
+.gv .gv-over .kit-grid .cw { margin-top: 2px; } .gv .gv-over .kit-grid .gb { position: relative; width: 216px; height: 304px; } .gv .gv-over .kit-grid .gb .tag { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); z-index: 5; font: 600 9px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: #14171c; background: var(--acc); padding: 5px 10px 4px; border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px #e9cf94; white-space: nowrap; }
+.gv .gv-over p.say { margin: -8px 0 16px; max-width: 120ch; color: var(--muted); font-size: 15px; } .gv .gv-over .smalls { display: flex; flex-wrap: wrap; gap: 22px 16px; padding-top: 6px; } .gv .gv-over .mind { margin-top: 14px; color: var(--muted); font-size: 15px; } .gv .gv-over .mind p { margin: 0 0 4px; }
+.gv .gv-over .smc { position: relative; width: 147px; height: 207px; } .gv .gv-over .smc > .cw { position: absolute; left: 0; top: 0; transform: scale(.68); transform-origin: 0 0; transition: transform .12s ease-out; } .gv .gv-over .smc:hover { z-index: 5; } .gv .gv-over .smc:hover > .cw { transform: translate(-34px, -30px) scale(1); }
+.gv .gv-over .smc .smt { position: absolute; left: 50%; top: -11px; transform: translateX(-50%); z-index: 6; font: 600 9px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: #14171c; background: var(--acc); border: 1px solid var(--edge); padding: 4px 8px 3px; white-space: nowrap; } .gv .gv-over .smc:hover .smt { opacity: 0; }
 .gv .gv-over h4.part { font: 400 10px 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; color: var(--acc); margin: 26px 0 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
 .gv.fast *, .gv.fast *::before, .gv.fast *::after { transition: none !important; animation: none !important; }
 
 /* Words that stand on the picture itself keep a dark ground of their own: a place may be bright. Over a dark picture this is not seen. */
-.gv .gv-top > span, .gv .gv-foecards > .t-label, .gv .gv-fdeck .t-label, .gv .gv-ahead .t-label, .gv .gv-ahead .term, .gv .gv-side .t-name, .gv .gv-side .barnum, .gv .gv-side .bar em .lab, .gv .gv-sum .tm > b, .gv .gv-sum .tm small, .gv .gv-sum .terms > i, .gv .gv-sum .warn, .gv .gv-lit .t-label, .gv .gv-lit small, .gv .gv-band .cnt, .gv .gv-band .nxt, .gv .gv-effort .t-label, .gv .gv-effort .num, .gv .gv-effort .plays b { text-shadow: 0 0 2px #0b0c0f, 0 0 4px #0b0c0f, 0 0 8px #0b0c0f, 0 0 14px #0b0c0fd9; }
-.gv .gv-sum .res > b { text-shadow: none; }
-.gv .gv-top .ic, .gv .gv-side .barnum .ic, .gv .gv-sum .tm > b .ic, .gv .gv-sum .warn .ic { filter: drop-shadow(0 0 2px #0b0c0f) drop-shadow(0 0 5px #0b0c0f); }
+.gv .gv-top > span, .gv .gv-foecards > .t-label, .gv .gv-fdeck .t-label, .gv .gv-side .t-name, .gv .gv-side .barnum, .gv .gv-side .bar em .lab, .gv .gv-sum .warn, .gv .prep .plab, .gv .gv-band .cnt, .gv .gv-band .nxt, .gv .gv-effort .t-label, .gv .gv-effort .num, .gv .gv-effort .plays b { text-shadow: 0 0 2px #0b0c0f, 0 0 4px #0b0c0f, 0 0 8px #0b0c0f, 0 0 14px #0b0c0fd9; }
+.gv .gv-top .ic, .gv .gv-side .barnum .ic, .gv .gv-sum .warn .ic { filter: drop-shadow(0 0 2px #0b0c0f) drop-shadow(0 0 5px #0b0c0f); }

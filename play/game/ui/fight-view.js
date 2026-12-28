@@ -4,7 +4,7 @@
 // Begin the fight with Fight.begin before mounting. onEnd(how) is called once, when the player leaves the finished fight; the view has removed itself by then.
 // onCharacter(), if given, is called from the Character button (key C): the page opens its character sheet. While something of the page lies over
 // the fight, tell the view: view.pause(true), and view.pause(false) when it is gone. A paused fight takes no keys and no clicks.
-// terms.what says what the named rule is, for the notes that name it: 'law of this place' (the default) or, say, 'rule of this fight'.
+// terms.what says what the named rule is, for the notes that name it: 'law of this land' (the default) or, say, 'rule of this fight'.
 //
 // What the screen must always answer without guessing: what a card does now, to whom, and why a number is what it is.
 //   Words and numbers of cards are the rules' own (Fight.text, Fight.parts, Fight.preview); the page reckons nothing.
@@ -18,7 +18,7 @@
 'use strict';
 const K = root.Kit, doc = root.document;
 const other = a => a === 'me' ? 'foe' : 'me', plural = (n, w, many) => `${n} ${n === 1 ? w : many || w + 's'}`, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
-const DESIGN = { w: 1600, h: 900, minW: 1440, minH: 880 }, BAND = 344, CW = 216, CH = 304, PS = .68, PW = Math.round(CW * PS), PH = Math.round(CH * PS), EASE = 'cubic-bezier(.2,.8,.2,1)';
+const DESIGN = { w: 1600, h: 900, minW: 1440, minH: 880 }, CW = 216, CH = 304, PS = .68, PW = Math.round(CW * PS), PH = Math.round(CH * PS), EASE = 'cubic-bezier(.2,.8,.2,1)';
 const ORDER = ['attack', 'guard', 'trick', 'curse', 'companion', 'burden'];
 const SIGN = { label: 'Signature', word: 'signature', tip: 'foe:signature' };
 // what the law of a place can change about one fight, in words, for when the place gives no words of its own
@@ -56,52 +56,66 @@ function mount(el, S, opts) {
   // else the run is asked, where there is one: a rule this fight came with, or the law of the place. name is null where nobody knows.
   function setBy(key) { if (o.sources && o.sources[key]) return o.sources[key]; const t = S.fight.terms || {};
     try { const D = root.Run && root.Run.D; if (D) { const T = S.ctx && S.ctx.term && (D.terms || []).find(x => x.id === S.ctx.term); if (T && T.terms && T.terms[key] != null && T.terms[key] === t[key]) return { name: T.name, what: 'rule of this fight' };
-        const P = S.place && D.places && D.places[S.place.kind]; if (P && P.lawName) return { name: P.lawName, what: 'law of this place' }; } } catch (e) { /* no run here */ }
-    const n = named(); return n && n.name ? { name: n.name, what: n.what || 'law of this place' } : { name: null, what: 'rule of this fight' }; }
+        const P = S.place && D.places && D.places[S.place.kind]; if (P && P.lawName) return { name: P.lawName, what: 'law of this land' }; } } catch (e) { /* no run here */ }
+    const n = named(); return n && n.name ? { name: n.name, what: n.what || 'law of this land' } : { name: null, what: 'rule of this fight' }; }
   const lawOf = key => { const b = setBy(key); return b.name ? `${b.name} (${b.what})` : 'A rule of this fight'; };
 
   // ------------------------------------------------------------------------------------------------ where things stand
-  // The two figures stand left and right; under each its name, its Health and everything that changes its numbers. The enemy's cards stand
-  // before the enemy, and the enemy's Guard at the enemy's Health. Between the stage and the hand, in the middle, is the round's sum with
-  // your Guard in it, and under that the Effort you have left. Beside the hand: your piles on the left, what you can do on the right.
-  function layout() { const fit = K.fit(el, DESIGN), W = fit.w, H = fit.h, z = fit.z, dpr = root.devicePixelRatio || 1, top = H - BAND, zd = z * dpr, whole = m => Math.abs(m * zd - Math.round(m * zd)) < .01, px = v => Math.round(v * zd) / zd;
-    // A figure stands at a whole multiple of its points on the screen, so in a large window the multiple in the layout's own measure may be a
+  // The screen has three columns. Yours on the left: your figure, under it your name, your Health and what changes your numbers, with your
+  // Guard at the bar; above it the round and the law of the land, below it your piles. The enemy's on the right, the same in mirror, with
+  // the enemy's deck at the foot of the figure. The middle holds only the exchange: the cards the enemy plays this round, and right under
+  // them what that does to you. The Effort stands on the upper rule of the hand, centred over it.
+  const LAYS = ['a', 'b', 'c'];
+  function layout() { const fit = K.fit(el, DESIGN), W = fit.w, H = fit.h, z = fit.z, dpr = root.devicePixelRatio || 1, zd = z * dpr, whole = m => Math.abs(m * zd - Math.round(m * zd)) < .01, px = v => Math.round(v * zd) / zd;
+    // A pixel figure stands at a whole multiple of its points on the screen, so in a large window the multiple in the layout's own measure may be a
     // fraction. A window below the design is the design made smaller: there the multiples stay whole in the layout's measure.
     const mul = (want, least) => zd < 1 ? Math.floor(clamp(want, least, 6) + .001) : Math.max(Math.ceil(least * zd - .01), Math.floor(clamp(want, least, 6) * zd + .01)) / zd;
-    const mf = mul((top - 152) / 128, 2), mm = mul(Math.min(mf - 1, (top - 210) / 128), 2), pad = Math.round(W * .075), me = { mul: mm, w: 96 * mm, h: 128 * mm }, foe = { mul: mf, w: 96 * mf, h: 128 * mf };
-    me.x = px(pad); me.y = px(top - 156 - me.h); foe.x = px(W - 22 - foe.w); foe.y = px(Math.max(8, top - 146 - foe.h));
+    // The hand has the foot of the screen. In a high window its cards lie at full size; in a low one they lie smaller (down to .82), so that
+    // the stage above keeps its height. A card of the hand that the pointer is on rises to 1.25 whatever its size at rest: lift is how far the
+    // Effort must go up to stand clear of it.
+    const hs0 = clamp(.82 + .18 * (H - 880) / 120, .82, 1), foot = Math.round(40 + CH * hs0), top = H - foot, lift = Math.round(388 - CH * hs0);
+    // The lines everything stands on. XL: the left edge of your column (figure, name, Health, markers; above it the round and the law, below it
+    // your piles). XR: the right edge of the enemy's column. XC: the middle of the screen, on which the middle column is centred.
+    // nameY: the line of both names; the two Health bars and the two Guard shields share their lines below it. feet: where both figures stand.
+    const XL = 40, XR = W - 40, XC = Math.round(W / 2), colW = W < 1500 ? 320 : 360, barW = colW - 66, nameY = top - 140, feet = nameY - 14, lay = LAYS.includes(o.layout) ? o.layout : 'a';
+    // A figure has a field: from under the top line down to its feet, two wide to three high. A painted figure fills its field whole, at any
+    // size of window. A pixel figure stands in the same field at a whole multiple, so the two sides weigh the same when only one is painted.
+    const fld = (y0, right) => { const h = Math.round(clamp(feet - y0, 200, 660)), w = Math.round(h * 2 / 3); return { x: right ? XR - w : XL, y: feet - h, w, h }; };
+    const stand = (F, painted) => { if (painted) return Object.assign({ painted: true, mul: F.h / 128, field: F }, F); const m = mul(Math.min(F.h / 128, (F.w + 64) / 96), 2), w = 96 * m, h = 128 * m; return { mul: m, w, h, x: px(clamp(F.x + (F.w - w) / 2, 6, W - 6 - w)), y: px(feet - h), field: F }; };
+    const me = stand(fld(92, false), !!(K.final && K.final(heroOf()))), foe = stand(fld(58, true), !!(K.final && K.final('enemy/' + S.fight.foe.id)));
     const pw = place && place.w || 364, ph = place && place.h || 150; let bm = Math.max(1, Math.ceil(W * .9 / pw)); while (!whole(bm) && bm < 12) bm++;
-    // the enemy's plate is at least 348 wide, whatever its figure: wide enough for the longest names
-    const fw = Math.max(Math.round(foe.w), 348), meInfo = { x: Math.round(me.x) - 24, y: Math.round(me.y + me.h) + 14, w: Math.round(me.w) + 48 }, foeInfo = { x: Math.round(foe.x + foe.w) - fw, y: Math.round(foe.y + foe.h) + 11, w: fw };
-    const foeSh = { x: foeInfo.x - 14 - 56, y: foeInfo.y + 3 }, band = S.fight.foe.band ? { x: foeSh.x - 16 - 184, y: foeInfo.y, w: 184 } : null;
-    // the middle: the sum of the round between the two plates, the Effort centred over the hand
-    const zl = meInfo.x + meInfo.w + 18, zr = (band ? band.x : foeSh.x) - 18, sw = Math.max(280, Math.min(520, zr - zl)), sum = { x: Math.round(clamp(W / 2 - sw / 2, zl, Math.max(zl, zr - sw))), y: top - 184, w: sw };
-    // A card of the hand that the pointer is on rises 62 points over the hand. The Effort stands just above that, so that no card ever covers it,
-    // and the sum of the round just above the Effort. Both keep to the room between the two plates.
-    const cardsTop = Math.round(clamp(top - CH - 192, 44, foe.y + 34)), effort = { l: zl, r: zr, cx: Math.round(clamp(W / 2, zl + 130, Math.max(zl + 130, zr - 130))), y: top - 100 };
-    meInfo.mw = Math.round(Math.min(640, W / 2 - 10 - meInfo.x)); foeInfo.mw = Math.round(Math.min(640, foeInfo.x + fw - W / 2 - 10)); meInfo.mh = top - 4 - (meInfo.y + 72); foeInfo.mh = top - 4 - (foeInfo.y + 72);
-    return { W, H, z, top, me, foe, meInfo, foeInfo, foeSh, band, sum, lit: { x: Math.round(me.x) - 92, y: Math.round(me.y + me.h / 3) },
-      cards: { right: Math.round(foe.x) - 24, top: cardsTop, limit: Math.round(me.x + me.w) + 150 }, hand: { l: 240, r: W - 240, y: top + 24 }, effort, piles: { x: 26, y: top + 40 }, acts: { x: W - 208, y: top + 38, w: 160 },
+    const meInfo = { x: XL, y: nameY, w: barW }, foeInfo = { x: XR - barW, y: nameY, w: barW }, meSh = { x: XL + colW - 56, y: nameY + 5 }, foeSh = { x: XR - colW, y: nameY + 5 };
+    const band = S.fight.foe.band ? { x: foeSh.x - 16 - 184, y: nameY, w: 184 } : null, fdeck = { x: Math.round(Math.min(foe.x, foe.field.x)) - 18 - 54, y: feet - 76 };
+    // the middle, between the two columns: the enemy's row at the top, the sum of the round right under it, then open ground down to the hand.
+    // In a low window the enemy's cards are drawn smaller (fs), so that the sum stays clear of the Effort when a raised card lifts it.
+    const zl = Math.round(Math.max(XL + colW, me.x + me.w, me.field.x + me.field.w)) + 22, zr = Math.round(Math.min(XR - colW, foe.x, foe.field.x)) - 22, fs = lay === 'c' ? clamp((top - lift - 316) / (CH * 1.62), .5, .84) : clamp((top - lift - 210) / CH, .72, 1), rowTop = Math.round(clamp(76 + (top - 598) * .25, 76, 112)), sumY = Math.round(rowTop + CH * fs + 16);
+    // your markers may run out towards the middle, under the sum, but keep clear of the Effort on the hand's rule
+    meInfo.mw = foeInfo.mw = Math.round(Math.min(640, XC - 150 - XL)); meInfo.mh = foeInfo.mh = top - 6 - (nameY + 76);
+    return { W, H, z, top, lay, XL, XR, XC, colW, nameY, feet, fs, tight: fs < 1 && lay !== 'c', me, foe, meInfo, foeInfo, meSh, foeSh, band, fdeck, zone: { l: zl, r: zr }, sum: { y: sumY, r: band ? Math.min(zr, band.x - 16) : zr, ur: Math.min(zr, fdeck.x - 58, band ? band.x - 16 : zr) },
+      cards: { top: rowTop, right: zr, limit: zl }, hand: { l: XL + 224, r: XR - 184, y: top + 30 - Math.round(CH * (1 - hs0)), s: hs0 }, foot, lift, effort: { cx: XC, y: top - 16 }, piles: { x: XL, y: top + 40 }, acts: { x: XR - 160, y: top + 38, w: 160 },
       bg: { m: bm, w: pw, h: ph, x: Math.round((W - pw * bm) / 2), y: -20 } }; }
-  // The enemy's cards stand in a row that ends before the enemy's figure. A Wind-up card has the card it prepares at its right, smaller.
-  // Where the row has no room, the cards overlap, the later over the earlier.
-  function foeRow(none) { const f = S.fight.foe, hid = hidden(), items = none ? [] : f.shown.map(c => { const Kd = X.def(c), prep = !hid && Kd.wind && Kd.wind !== c.id && X.CARDS[Kd.wind] ? Kd.wind : null; return { c, Kd, prep, w: CW + (prep ? 10 + PW : 0) }; });
-    const n = items.length, gap = 12, need = items.reduce((s, it) => s + it.w, 0) + gap * Math.max(0, n - 1), room = L.cards.right - L.cards.limit; let x = L.cards.right;
-    if (need <= room || n < 2) for (let i = n - 1; i >= 0; i--) { x -= items[i].w; items[i].x = Math.round(x); x -= gap; } else { const last = L.cards.right - items[n - 1].w; items.forEach((it, i) => { it.x = Math.round(L.cards.limit + i * (last - L.cards.limit) / (n - 1)); }); }
-    return { items, left: n ? items[0].x : L.cards.right - CW }; }
-  const foeLeft = () => foeRow(false).left;
-  // The hand lies flat. Up to five cards lie apart; more are drawn a little smaller and overlap, and the cards beside a raised one make room.
-  function handX(n) { const A = L.hand.r - L.hand.l, wide = n > 5, pl = wide ? 27 : 0, pr = wide ? 40 : 0, s = wide ? clamp((A - pl - pr) / (n * CW * .8), .8, 1) : 1, w = CW * s;
-    const step = n < 2 ? 0 : Math.min(220, Math.floor((A - pl - pr - w) / (n - 1))), x0 = Math.round(wide ? L.hand.l + pl : L.hand.l + (A - w - step * (n - 1)) / 2), span = step * (n - 1) + w, need = clamp(246 - step, 0, 64), free = Math.max(0, A - span) / 2;
+  // The enemy's cards stand in one row: every card in it is played this round. In layout a the row is centred on the middle of the screen; in
+  // layout b it runs leftwards from the enemy's figure. The card a Wind-up prepares is not in the row: it stands apart at the row's far end,
+  // smaller, under a heading of its own. Where the row has no room, its cards overlap, the later over the earlier.
+  function foeRow(none) { const f = S.fight.foe, hid = hidden(), fs = L.fs, cw = CW * fs, items = none ? [] : f.shown.map(c => { const Kd = X.def(c), prep = !hid && Kd.wind && Kd.wind !== c.id && X.CARDS[Kd.wind] ? Kd.wind : null; return { c, Kd, prep, w: cw }; });
+    const preps = items.filter(it => it.prep), n = items.length, gap = 12, pw = Math.round(PW * fs), bw = Math.max(pw, 196), tail = preps.length ? 40 + preps.length * (bw + 14) - 14 : 0, need = n * cw + gap * Math.max(0, n - 1); let l, r;
+    if (L.lay === 'b') { r = L.cards.right - tail; l = Math.max(L.cards.limit, r - need); }
+    else { l = L.XC - need / 2; r = l + need; if (r + tail > L.cards.right) { r = L.cards.right - tail; l = r - need; } if (l < L.cards.limit) { l = L.cards.limit; r = Math.min(l + need, L.cards.right - tail); } }
+    items.forEach((it, i) => { it.x = Math.round(n < 2 ? l : l + i * (r - cw - l) / (n - 1)); }); preps.forEach((it, i) => { it.px = Math.round(r + 40 + i * (bw + 14)); it.pw = pw; it.bw = bw; });
+    return { items, preps, fs, left: n ? items[0].x : Math.round(L.XC - cw / 2), right: Math.round(n ? Math.max(r, items[n - 1].x + cw) : L.XC + cw / 2) }; }
+  // The hand lies flat in one row, side by side. When the cards do not fit at full size they are drawn smaller (down to four fifths); only
+  // beyond that do they overlap. The cards beside a raised one make room.
+  function handX(n) { const A = L.hand.r - L.hand.l, g = 6, s = clamp(Math.min(L.hand.s, (A - g * Math.max(0, n - 1)) / (Math.max(1, n) * CW)), .72, 1), w = CW * s;
+    const step = n < 2 ? 0 : Math.min(Math.round(w + (s < 1 ? g : 4)), Math.floor((A - w) / (n - 1))), span = step * (n - 1) + w, x0 = Math.round(L.hand.l + (A - span) / 2), need = clamp(Math.round(138 + w / 2 - step), 0, 64), free = Math.max(0, A - span) / 2;
     // The cards beside a raised one make room, as far as the things beside the hand let them. Where that is not enough, the raised card leans
     // to the left, so that the cost of the card to its right stays in sight.
-    const part = wide ? pr : Math.min(need, Math.floor(free + 22)), partl = wide ? pl : Math.min(need, Math.floor(free + 40)), nudge = wide ? 0 : Math.min(need - part, 34);
+    const part = Math.min(need, Math.floor(free + 22)), partl = Math.min(need, Math.floor(free + 40)), nudge = Math.min(need - part, 34);
     return { xs: Array.from({ length: n }, (_, i) => x0 + i * step), part, partl, nudge, s, w }; }
-  const mid = () => Math.round((L.me.x + L.me.w + 70 + foeLeft() - 122) / 2);
+  const mid = () => L.XC;
   const centre = (sel, fb) => { const n = q(sel); if (!n) return fb; const r = rect(n); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; };
   const at = { fig: a => a === 'me' ? { k: 'me', x: L.me.x + L.me.w / 2, y: L.me.y + L.me.h * .36 } : { k: 'foe', x: L.foe.x + L.foe.w / 2, y: L.foe.y + L.foe.h * .36 },
-    sh: a => { const p = centre(`.gv-sh-${a} .shield`, a === 'me' ? { x: L.sum.x + 142, y: L.sum.y + 32 } : { x: L.foeSh.x + 28, y: L.foeSh.y + 32 }); return { k: 'sh' + a, x: p.x, y: p.y - 30 }; },
-    effort: () => ({ k: 'eff', x: L.effort.cx, y: L.effort.y - 10 }), nerve: () => ({ k: 'nrv', x: L.acts.x + L.acts.w / 2, y: L.acts.y + 96 }), cards: () => ({ k: 'fc', x: L.cards.right - CW / 2, y: L.cards.top + 60 }), mid: () => ({ k: 'mid', x: mid(), y: Math.round(L.top * .3) }), hand: () => ({ k: 'hand', x: L.W / 2, y: L.top - 64 }) };
+    sh: a => { const p = centre(`.gv-sh-${a} .shield`, a === 'me' ? { x: L.meSh.x + 28, y: L.meSh.y + 32 } : { x: L.foeSh.x + 28, y: L.foeSh.y + 32 }); return { k: 'sh' + a, x: p.x, y: p.y - 30 }; },
+    effort: () => ({ k: 'eff', x: L.effort.cx, y: L.effort.y - 22 }), nerve: () => ({ k: 'nrv', x: L.acts.x + L.acts.w / 2, y: L.acts.y + 96 }), cards: () => ({ k: 'fc', x: L.XC, y: L.cards.top + 60 }), mid: () => ({ k: 'mid', x: L.XC, y: Math.round(Math.min(L.top - 96, L.sum.y + 150)) }), hand: () => ({ k: 'hand', x: L.XC, y: L.top - 64 }) };
 
   // ------------------------------------------------------------------------------------------------ the state as it is shown
   // What the screen shows is a copy of a few numbers. While an action plays out, the events change the copy; afterwards it is taken from the state again.
@@ -154,6 +168,8 @@ function mount(el, S, opts) {
     const good = x => `<b class="pos">${x}</b>`, bad = x => `<b class="neg">${x}</b>`, tone = n => n > 0 ? 'good' : 'bad', val = n => (n > 0 ? good : bad)(sg(n)), rounds = n => plural(n, 'round'), why = l => { l = l.filter(Boolean); return l.length ? ` (${l.join(', ')})` : ''; };
     const add = (ic, tn, full, short, tip) => out.push({ ic, tone: tn, full, short: short || full, tip });
     if (a === 'me') {
+      // the count your Litany cards go by: first in the row, whenever your deck holds a Litany card
+      if (usesLitany()) { add('litany', 'good', `Litany cards played: ${good(v.litany == null ? V.litany : v.litany)}`, `Litany: ${good(v.litany == null ? V.litany : v.litany)}`, { h: 'Litany', i: 'litany', k: `${plural(V.litany, 'Litany card')} played in this fight`, t: [G('litany'), P.litany2 ? 'Each Litany card you play counts twice in this fight.' : null] }); out[out.length - 1].cls = 'gv-lit'; }
       // what lies on you
       if (v.hex) add('hex', 'bad', `Hex on you: ${bad(v.hex)}`, null, { h: 'Hex on you', i: 'hex', t: [`You lose ${v.hex} Health when this round ends. Then the Hex on you goes down by 1.`, G('hex')] });
       if (v.bleed) add('bleed', 'bad', `Bleed on you: ${bad(v.bleed)}`, null, { h: 'Bleed on you', i: 'bleed', t: [`The next time you play a card that attacks, you first lose ${v.bleed} Health.`, G('bleed')] });
@@ -215,7 +231,7 @@ function mount(el, S, opts) {
         if (T.untouched) add('fight', 'good', 'The enemy’s attacks deal no damage to you this round', 'The enemy’s attacks: no damage', { h: 'The enemy’s attacks, this round', i: 'fight', t: 'Until this round ends, the enemy’s attacks deal no damage to you.' });
         if (T.cut && !mindless) { const pool = cutPool(); add('fight', 'good', `The enemy’s attacks: ${good(sg(-T.cut))} this round`, null, { h: 'The enemy’s attacks, this round', i: 'fight', rows: pool.some(p => p.name) ? pool.map(p => [p.name || 'Something else', sg(-p.n)]) : null, t: [`${T.cut} damage is taken off the enemy’s attacks this round.`, 'It is taken off once, starting with the first attack. It is not taken off each attack.'] }); }
         if (drift) add('fight', drift < 0 ? 'good' : 'bad', `The enemy’s attacks: ${(drift < 0 ? good : bad)(sg(drift))} for this fight`, null, { h: 'The enemy’s attacks, this fight', i: 'fight', t: drift < 0 ? `Each of the enemy’s attacks deals ${-drift} less damage for the rest of this fight.` : `The enemy has grown stronger. Each of the enemy’s attacks deals ${drift} more damage for the rest of this fight.` });
-        if (lvl) add('fight', '', `The enemy’s attacks: <b>${sg(lvl)}</b> (strength in this place)`, `The enemy’s attacks: <b>${sg(lvl)}</b> (strength)`, { h: 'The enemy’s strength in this place', i: 'fight', t: [`Each of the enemy’s attacks deals ${lvl} more damage than the number printed on the card.`, 'The numbers shown on the enemy’s cards already count it.'] });
+        if (lvl) add('fight', '', `The enemy’s attacks: <b>${sg(lvl)}</b> (strength in this land)`, `The enemy’s attacks: <b>${sg(lvl)}</b> (strength)`, { h: 'The enemy’s strength in this land', i: 'fight', t: [`Each of the enemy’s attacks deals ${lvl} more damage than the number printed on the card.`, 'The numbers shown on the enemy’s cards already count it.'] });
         if (N.cut && !mindless) add('fight', 'good', `Next round the enemy’s attacks: ${good(sg(-N.cut))}`, null, { h: 'The enemy’s attacks, next round', i: 'fight', t: `${N.cut} damage is taken off the enemy’s attacks next round, once.` }); }
       if (f.rage) add('nerve', 'bad', `The enemy’s Rage: ${bad(f.rage)}`, null, { h: 'The enemy’s Rage', i: 'nerve', t: 'A count the enemy keeps. Some of the enemy’s cards grow with it.' });
       if (T.noHeal) add('none', 'good', 'The enemy cannot heal this round', null, { h: 'No healing', t: 'Until this round ends, nothing gives the enemy Health back.' });
@@ -225,7 +241,7 @@ function mount(el, S, opts) {
       for (const d of F.doom) if (d.on === 'foe') add('skull', 'good', `Doom: the enemy loses ${good(d.n)} Health when round ${d.at} ends`, `Doom: ${good(d.n)} Health, round ${d.at}`, { h: 'Doom on the enemy', i: 'skull', t: `The enemy loses ${d.n} Health when round ${d.at} ends. Guard does not block it.` });
     }
     return out; }
-  const marksHtml = (a, v) => marks(a, v).map(m => m.tag ? `<span class="mk tagc"${K.tip(m.tip)}>${K.esc(m.tag)}</span>` : `<span class="mk${m.tone ? ' ' + m.tone : ''}"${K.tip(m.tip)}>${m.ic ? K.icon(m.ic) : ''}<span class="full">${m.full}</span><span class="shrt">${m.short}</span></span>`).join('');
+  const marksHtml = (a, v) => marks(a, v).map(m => m.tag ? `<span class="mk tagc"${K.tip(m.tip)}>${K.esc(m.tag)}</span>` : `<span class="mk${m.tone ? ' ' + m.tone : ''}${m.cls ? ' ' + m.cls : ''}"${K.tip(m.tip)}>${m.ic ? K.icon(m.ic) : ''}<span class="full">${m.full}</span><span class="shrt">${m.short}</span></span>`).join('');
   // A row that is full says less: first the short forms, then smaller letters, and what still has no place is folded into one last plate.
   function fitMarks(box) { if (!box) return; box.classList.remove('tight', 'tiny'); const over = () => box.scrollHeight > box.clientHeight + 1; if (!over()) return; box.classList.add('tight'); if (!over()) return; box.classList.add('tiny'); if (!over()) return;
     const more = doc.createElement('span'), gone = []; more.className = 'mk more'; box.appendChild(more);
@@ -240,58 +256,108 @@ function mount(el, S, opts) {
     // The stage is a dark one, and its words are made for dark ground. A picture that is bright is brought down to dusk: each part by how bright the
     // picture is around it, so that a dark picture stays as it is, a bright thing in it keeps its light, and colours keep their hue. place.dusk: false leaves it be.
     const gain = '1 1 .8 .65 .54 .45 .39 .34 .3 .27 .24', dusk = place && place.dusk === false ? '' : `<svg class="gv-defs" width="0" height="0" aria-hidden="true"><filter id="gv-dusk" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation=".3 .5" result="b"/><feColorMatrix in="b" type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 0 1" result="l"/><feComponentTransfer in="l" result="g"><feFuncR type="table" tableValues="${gain}"/><feFuncG type="table" tableValues="${gain}"/><feFuncB type="table" tableValues="${gain}"/></feComponentTransfer><feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/></filter></svg>`;
-    return (src || painted ? `${painted ? '' : dusk}<div class="gv-bg${painted ? ' painted' : dusk ? ' dusk' : ''}" style="left:${b.x}px;top:${b.y}px">${K.pix(src, b.w, b.h, b.m, '', dusk ? 'dusk' : '', gof || false)}</div>` : `<div class="gv-bg none" style="height:${L.top}px"></div>`) + `<div class="gv-veil" style="height:${L.top + 4}px"></div><div class="gv-under" style="height:${BAND}px"></div>`; }
+    return (src || painted ? `${painted ? '' : dusk}<div class="gv-bg${painted ? ' painted' : dusk ? ' dusk' : ''}" style="left:${b.x}px;top:${b.y}px">${K.pix(src, b.w, b.h, b.m, '', dusk ? 'dusk' : '', gof || false)}</div>` : `<div class="gv-bg none" style="height:${L.top}px"></div>`) + `<div class="gv-veil" style="height:${L.top + 4}px"></div>${shadeHtml()}<div class="gv-under" style="height:${L.foot}px"></div>`; }
+  // The ground is the stage, not the picture: it lies darker behind the two figures and behind the middle (the enemy's row and the sum),
+  // so that what stands on it reads at once. Still gradients on one layer; nothing is computed while the fight runs.
+  function shadeHtml() { const f = (a, s) => { const F = L[a].field, cx = Math.round(F.x + F.w / 2), cy = Math.round(F.y + F.h * .52); return `radial-gradient(ellipse ${Math.round(F.w * .86)}px ${Math.round(F.h * .7)}px at ${cx}px ${cy}px, rgba(9, 10, 13, ${s}), rgba(9, 10, 13, ${s * .7}) 55%, transparent)`; }, y0 = L.cards.top - 46, y1 = L.sum.y + 118, w = Math.round((L.zone.r - L.zone.l) * .56);
+    return `<div class="gv-shade" style="height:${L.top + 4}px;background:${f('me', .62)}, ${f('foe', .62)}, radial-gradient(ellipse ${w}px ${Math.round((y1 - y0) * .62)}px at ${L.XC}px ${Math.round((y0 + y1) / 2)}px, rgba(9, 10, 13, .66), rgba(9, 10, 13, .46) 60%, transparent)"></div>`; }
   function topHtml() { const F = S.fight, t = F.terms || {}, R = X.RULES, tipr = { h: `Round ${V.round}`, t: [t.leaveAfter ? `The enemy leaves the fight after round ${t.leaveAfter}.` : null, X.CARDS.weariness ? `From round ${R.wearyAt} of a fight, a ${X.CARDS.weariness.name} card is added to your discard pile every round.` : null] };
     return `<div class="gv-top"><span class="t-label"><span${tipr.t.some(Boolean) ? K.tip(tipr) : ''}>Round ${num(V.round)}${t.leaveAfter ? ' of ' + num(t.leaveAfter) : ''}</span></span><span class="t-name">${K.esc(place && place.name || '')}</span><span></span></div>`; }
   function termLines() { const t = S.fight.terms; if (!t) return []; const out = []; let came = false;
     for (const k of Object.keys(t)) { if (t[k] == null || t[k] === false) continue; if (['body', 'max', 'hex', 'fear'].includes(k)) { if (!came) out.push('The enemy has the Health, Hex, and Fear the enemy had when you last fought.'); came = true; continue; } const s = TERMS[k] && TERMS[k](t[k]); if (s) out.push(s); } return out; }
-  // The law of the place stands in full where there is room above your figure; where it would reach the figure, only its name stands there
-  // and the rest opens from the name.
+  // The law of the land: its name stands above your figure, and where there is room the short of it under the name. The whole of it
+  // opens from the name: the short text first, then the long text, one line for each sentence (the kit sets a long text so).
+  function lawShort(said) { if (!said) return null; if (said.short) return said.short; try { const D = root.Run && root.Run.D, P = D && D.places; if (P && said.name) for (const k of Object.keys(P)) if (P[k] && P[k].lawName === said.name && P[k].lawShort) return P[k].lawShort; } catch (e) { /* no run here */ } return null; }
   function termsHtml(short) { const said = named(), lines = termLines(); if (!said && !lines.length) return '';
-    const name = said && said.name, rule = said && said.rule, label = name ? (said.what ? said.what[0].toUpperCase() + said.what.slice(1) : 'The law of the place') : 'Terms of this fight', all = rule ? [rule] : lines, show = rule ? [rule] : lines.slice(0, 3), more = all.length - show.length;
-    if (short) return `<div class="gv-terms law short" style="left:28px;top:44px"><div class="lawname">${K.icon('law')}<span class="term"${K.tip({ h: name || label, i: 'law', k: name ? label : null, t: all })}>${K.esc(name || label)}</span></div></div>`;
-    return `<div class="gv-terms law" style="left:28px;top:44px"><div class="t-label">${K.icon('law')} ${label}</div>${name ? `<div class="lawname">${K.esc(name)}</div>` : ''}<p>${show.map(x => K.rich(x, { tips: false })).join(' ')}${more > 0 ? ` <span class="term"${K.tip({ h: name || label, i: 'law', t: all })}>and ${more} more</span>` : ''}</p></div>`; }
+    const name = said && said.name, rule = said && said.rule, label = name ? (said.what ? said.what[0].toUpperCase() + said.what.slice(1) : 'Law of this land') : 'Terms of this fight', all = rule ? [rule] : lines, sh = lawShort(said), long = !!rule && rule.trim().split(/\s+/).length > 35;
+    const tip = { h: name || label, i: 'law', k: name ? label : null, lead: sh && rule && sh !== rule ? sh : null, t: all }, show = rule ? [sh || (long ? (rule.match(/[^.!?]+[.!?]+/) || [rule])[0] : rule)] : lines.slice(0, 3), more = rule ? (show[0] !== rule ? 1 : 0) : all.length - show.length;
+    if (short) return `<div class="gv-terms law short" style="left:${L.XL}px;top:44px"><div class="lawname">${K.icon('law')}<span class="term"${K.tip(tip)}>${K.esc(name || label)}</span></div></div>`;
+    return `<div class="gv-terms law" style="left:${L.XL}px;top:44px"><div class="t-label">${K.icon('law')} ${label}</div>${name ? `<div class="lawname"><span class="term"${K.tip(tip)}>${K.esc(name)}</span></div>` : ''}<p>${show.map(x => K.rich(x, { tips: false })).join(' ')}${more > 0 ? ` <span class="term"${K.tip(tip)}>${rule ? 'The whole law' : `and ${more} more`}</span>` : ''}</p></div>`; }
 
   // ---- your side ----
   const usesLitany = () => S.fight.litany > 0 || deckHas(Kd => X.has(Kd, 'litany'));
-  function litHtml() { if (!usesLitany()) return ''; const n = V.litany, P = S.fight.pw || {};
-    return `<div class="gv-lit" style="left:${L.lit.x}px;top:${L.lit.y}px"><div class="disc"${K.tip({ h: 'Litany', i: 'litany', k: `${plural(n, 'Litany card')} played in this fight`, t: [G('litany'), P.litany2 ? 'Each Litany card you play counts twice in this fight.' : null] })}>${K.icon('litany')}<b>${n}</b></div><div class="t-label">Litany</div><small>${n === 1 ? 'card played' : 'cards played'}</small></div>`; }
   function meHtml() { const F = S.fight, v = V.me, P = st.P, lose = P && !hidden() ? P.taken : 0, scar = F.pw.scar || X.RULES.woundAt;
-    return `<div class="gv-fig gv-fig-me${F.done === 'dead' ? ' down' : ''}" style="left:${L.me.x}px;top:${L.me.y}px">${K.figure(you.fig, L.me.mul, { of: heroOf() })}</div>
+    return `<div class="gv-fig gv-fig-me${F.done === 'dead' ? ' down' : ''}" style="left:${L.me.x}px;top:${L.me.y}px">${K.figure(you.fig, L.me.mul, { of: heroOf(), box: L.me.painted ? [L.me.w, L.me.h] : null, cls: L.me.painted ? 'faces-right' : '' })}</div>
       <div class="gv-side gv-me" style="left:${L.meInfo.x}px;top:${L.meInfo.y}px;width:${L.meInfo.w}px"><div class="namerow"><div class="t-name">${K.esc(you.name)}</div>${o.onCharacter ? '<button type="button" class="gv-char" data-do="character">Character<kbd>C</kbd></button>' : ''}</div>${K.bar(v.body, v.max, { me: 1, lose })}
         <div class="barnum"><span class="val"${K.tip({ h: 'Your Health', i: 'body', t: [G('health'), `If you lose ${scar} or more Health in one round, a Wound is added to your deck.`] })}>${K.icon('body')}<span class="bnum">${Math.max(0, v.body)} / ${v.max}</span></span><small class="lose"${K.tip({ h: 'If the round ended now', t: `You would lose ${lose} Health.` })}>${lose ? `${num(lose)} to lose` : ''}</small></div>
-        <div class="marks" style="width:${L.meInfo.mw}px;max-height:${L.meInfo.mh}px">${marksHtml('me', v)}</div></div>${litHtml()}`; }
-  // The round's sum, read from left to right: what the enemy deals, less your Guard, is what you lose. Your Guard is the shield in the middle
-  // of it. Beside the sum: what else the round would bring. Every number opens what it is made of.
-  function sumHtml() { const F = S.fight, P = F.done ? null : st.P, hid = hidden(), g = Math.max(0, V.me.guard), notes = [], kw = (w, k) => `<b class="kw"${K.tip(k)}>${w}</b>`;
-    const note = (ic, cls, html, short) => `<div class="warn${cls ? ' ' + cls : ''}">${K.icon(ic)}<span class="long">${html}</span><span class="shrt">${short}</span></div>`;
-    const num = (cls, ic, n, cap, tip) => `<span class="tm ${cls}"><b${K.tip(tip)}>${ic ? K.icon(ic) : ''}${n}</b><small>${cap}</small></span>`; let a = num('atk quiet', 'fight', '–', 'the enemy deals', null), r = num('res quiet', 'body', '–', 'you lose', null), eq = '=', more = '';
-    if (P && hid) { a = num('atk', 'fight', '?', 'the enemy deals', { h: 'The enemy deals', i: 'fight', t: 'You do not see the enemy’s cards until the enemy plays them.' }); r = num('res quiet', 'body', '?', 'you lose', null); notes.push(note('hidden', 'quiet', 'You do not see what the enemy plays.', 'Unseen')); }
-    else if (P) { const past = (P.hits || []).reduce((s, h) => s + h.health, 0), rest = P.taken - past, hex = F.me.hex, doom = F.doom.filter(d => d.on === 'me' && d.at <= F.round).reduce((s, d) => s + d.n, 0); eq = rest < 0 ? '→' : '=';
-      a = num('atk' + (P.incoming ? '' : ' quiet'), 'fight', P.incoming, 'the enemy deals', attackTip()); r = num('res ' + (P.taken ? 'bad' : 'fine'), 'body', P.taken, 'you lose', lossTip());
-      // what Guard does not block is a term of the sum of its own
-      if (rest > 0) more = `<i class="fade">+</i><span class="fade">${num('oth', rest === hex ? 'hex' : rest === doom ? 'skull' : null, rest, rest === hex ? 'Hex on you' : rest === doom ? 'Doom' : 'not blocked', lossTip())}</span>`;
-      if (P.end === 'dead') notes.push(note('skull', '', 'This round would kill you.', 'This kills you'));
-      else if (P.taken) { if (P.wound) notes.push(note('wound', '', `A ${kw('Wound', 'wound')} is added to your deck.`, `A ${kw('Wound', 'wound')}`)); if (rest < 0) notes.push(note('body', 'fine', 'A limit holds what you lose this round.', 'Limited')); }
-      else if (P.incoming) notes.push(note('guard', 'fine', 'Your Guard blocks all of it.', 'All blocked'));
-      else notes.push(note('none', 'quiet', 'The enemy does not attack you this round.', 'No attack'));
-      if (P.end === 'slain' || P.end === 'broke') notes.push(note('tick', 'fine', `${P.end === 'slain' ? 'The enemy is slain' : 'The enemy breaks'} when the round ends.`, P.end === 'slain' ? 'Enemy slain' : 'Enemy breaks')); }
-    const tw = more ? 392 : 308, room = L.sum.w - tw - 14;
-    return `<div class="gv-sum${more ? ' four' : ''}${room < 118 ? ' narrow' : ''}" style="left:${L.sum.x}px;top:${L.sum.y}px;width:${L.sum.w}px"><div class="terms"><span class="fade">${a}</span><i class="fade">−</i><span class="tm gv-sh gv-sh-me">${K.shield(g, { tip: guardTip('me') })}<small>your Guard</small></span>${more}<i class="fade">${eq}</i><span class="fade">${r}</span></div><div class="notes fade">${notes.join('')}</div></div>`; }
-  // The Effort you have left: a row of stones right above the hand, filled while they are left, and the count beside them.
-  // In one row with it, where a rule limits the cards of a round: how many you have played of how many you may, so that it is seen before the
-  // card too many is tried. The row is as wide as the room between the plates allows: with less room the label is shorter and the stones smaller.
+        <div class="marks" style="width:${L.meInfo.mw}px;max-height:${L.meInfo.mh}px">${marksHtml('me', v)}</div></div>
+      <div class="gv-sh gv-sh-me" style="left:${L.meSh.x}px;top:${L.meSh.y}px">${K.shield(Math.max(0, v.guard), { tip: guardTip('me') })}</div>`; }
+
+  // ---- the middle: what the enemy does this round, and under it what that does to you ----
+  // What the enemy's cards do this round beside their damage, card by card, as the round stands. Each card is played out on a copy of the
+  // fight with the rules' own effects (Fight.OPS), in the order of the row, so that a condition is asked at the moment the rules ask it.
+  // An effect that hangs on a condition that does not hold is kept, marked as not happening.
+  function effects() { const F = S.fight, f = F.foe, out = []; if (F.done || hidden() || f.stalled || !X.OPS || !X.clone) return out; let C; try { C = X.clone(S); } catch (e) { return out; } const CF = C.fight; CF.ev = [];
+    const numOf = (n, c) => { try { return X.num(C, n, 'foe', c); } catch (e) { return typeof n === 'number' ? n : 0; } }, run = (a, c, e) => { try { X.OPS[e[0]](C, a, c, ...e.slice(1)); } catch (x) { /* an effect the copy cannot play: it is shown as written */ } };
+    const leaf = (e, c, cond, evs) => { const op = e[0], n = numOf(e[1], c), ev = t => evs.find(x => x.t === t), got = t => (ev(t) || {}).n, add = (ic, label, cls, more) => out.push(Object.assign({ ic, label, cls, c, uid: c.uid, id: c.id, cond, hollow: !!cond && !cond.holds }, more));
+      switch (op) {
+        case 'bleed': if (!ev('immune')) add('bleed', `${got('bleed') || n} Bleed`, 'bad', { word: 'bleed' }); break;
+        case 'hex': add('hex', `${got('hex') || n} Hex`, 'bad', { word: 'hex' }); break;
+        case 'weak': if (!ev('immune')) add('weak', 'You are Weakened', 'bad', { word: 'weakened' }); break;
+        case 'burden': { const B = X.CARDS[e[1]]; add(e[1] === 'wound' || e[1] === 'deepwound' ? 'wound' : 'burden', `1 ${B ? B.name : 'Burden'} into your deck`, 'bad', { note: B ? `**${B.name}** is added to your ${e[2] ? 'deck for the rest of the run' : 'discard pile for this fight'}.` : null }); break; }
+        case 'coin': if (n < 0) add('coin', `−${-n} coin`, 'bad'); else if (n > 0) add('coin', `+${n} coin`, 'good'); break;
+        case 'effortNext': if (e[1] < 0) add('effort', `−${-e[1]} Effort next round`, 'bad', { word: 'winded' }); break;
+        case 'drawNext': if (e[1] < 0) add('pile', `${plural(-e[1], 'card')} fewer next round`, 'bad', { note: `Next round you draw ${plural(-e[1], 'card')} fewer.` }); break;
+        case 'nerve': if (e[1] < 0) add('nerve', `−${-e[1]} Nerve`, 'bad', { word: 'nerve' }); break;
+        case 'doom': add('skull', `${e[2]} Doom in ${plural(e[1], 'round')}`, 'bad', { word: 'doom' }); break;
+        case 'breakGuard': add('guard', e[1] == null ? 'Your Guard is broken' : `−${e[1]} Guard`, 'bad', { note: e[1] == null ? 'You lose all the Guard you have.' : `You lose ${e[1]} of the Guard you have.` }); break;
+        case 'guard': if (n > 0) add('guard', `The enemy +${n} Guard`, 'foe', { note: 'The enemy gained this Guard when the card was shown. It is counted in the enemy’s Guard.' }); break;
+        case 'guardNext': if (n > 0) add('guard', `The enemy +${n} Guard next round`, 'foe'); break;
+        case 'heal': if ((got('heal') || n) > 0) add('body', `The enemy +${got('heal') || n} Health`, 'foe'); break;
+        case 'bonus': if (e[1] > 0) add('fight', `The enemy’s attacks +${e[1]}`, 'foe', { note: 'For the rest of the fight.' }); break;
+        case 'rage': if (e[1] > 0) add('up', `The enemy +${e[1]} Rage`, 'foe', { word: 'rage' }); break;
+        case 'pace': if (e[1] > 0) add('card', `The enemy plays ${plural(e[1], 'more card')} a round`, 'foe'); break; } };
+    const walk = (fx, c, cond, live) => { for (const e of fx || []) { if (!Array.isArray(e)) continue;
+        if (e[0] === 'if') { let ok = false; try { ok = !!X.test(C, e[1], 'foe'); } catch (x) { /* a condition the copy cannot ask: shown as not holding */ } walk(e[2], c, { q: e[1], holds: live && ok }, live && ok); walk(e[3], c, { q: e[1], holds: live && !ok, not: true }, live && !ok); }
+        else if (e[0] === 'chance') { walk(e[2], c, { chance: e[1], holds: false }, false); walk(e[3], c, { chance: 1 - e[1], holds: false }, false); }
+        else { const n0 = CF.ev.length; if (live && e[0] !== 'guard' && !CF.done && X.OPS[e[0]]) run('foe', c, e); leaf(e, c, cond, CF.ev.slice(n0)); } } };
+    for (const c of CF.hand.slice()) for (const e of X.def(c).unplayed || []) if (X.OPS[e[0]] && !CF.done) run('me', c, e);   // as the rules do first: what your unplayed cards do
+    for (const c of CF.foe.shown) if (!c.gone) walk(X.def(c).fx, c, null, true); return out; }
+  // the condition an effect hangs on, in the words of its card
+  function condOf(c) { let t = ''; try { t = X.text(c, S, 'foe') || ''; } catch (e) { t = X.def(c).text || ''; } t = t.replace(/\*\*/g, '').replace(/\[(\d+)[+-]?\]/g, '$1').replace(/\{[a-z]*(\d+)\}/g, '$1');
+    const ss = (t.match(/[^.]+\./g) || []).map(s => s.trim()).filter(s => /^(If|Unless|When|While)\b/.test(s) || / (if|unless) /.test(s)); if (ss.length === 1) { const m = /^If (.+?), /.exec(ss[0]); return m ? `Only if ${m[1]}.` : `The card says: “${ss[0]}”`; }
+    return ss.length ? `The card says: “${ss.join(' ')}”` : 'Only when the condition on the card holds.'; }
+  const fxTip = x => { const t = []; if (x.cond) { if (x.cond.chance != null) t.push(`By chance: about ${Math.round(x.cond.chance * 100)} in 100.`); else { t.push(condOf(x.c)); t.push(x.hollow ? 'As the round stands, this does not happen.' : 'As the round stands, this happens.'); } } if (x.note) t.push(x.note);
+    return { h: x.label, i: x.ic, k: `From ${X.def(x.c).name}`, t, words: x.word ? [x.word] : null, foe: true }; };
+  const chipHtml = x => `<span class="fxc ${x.cls}${x.hollow ? ' hollow' : ''}"${x.uid != null ? ` data-fxuid="${x.uid}"` : ''}${K.tip(x.tip || fxTip(x))}>${K.icon(x.ic)}<span>${K.esc(x.label).replace(/[−+]?\d+/g, m => `<b>${m}</b>`)}</span></span>`;
+  // The exchange of the round, as the blow travels: from the enemy on the right to you on the left. Three tokens of one build (a symbol,
+  // the number, its name under it): what the enemy deals, nearest the enemy; your Guard; and what you lose, nearest you. That last one is
+  // the answer and has the stronger rule. The marks between them point the way the blow goes. What else the enemy's cards do this round
+  // stands as plates at the end it lands on: at your end what falls on you, at the enemy's end what the enemy gains (hollow while its
+  // condition does not hold). Every number opens what it is made of.
+  function sumHtml() { const F = S.fight, P = F.done ? null : st.P, hid = hidden(), g = Math.max(0, V.me.guard), mine = [], theirs = [], chips = [];
+    const note = (ic, cls, html) => `<div class="warn${cls ? ' ' + cls : ''}">${K.icon(ic)}<span>${html}</span></div>`, to = '<i class="to"></i>';
+    const tok = (cls, ic, n, cap, tip) => `<span class="tk ${cls}"${K.tip(tip)}><b>${K.icon(ic)}${n}</b><small>${cap}</small></span>`; let a = tok('atk quiet', 'fight', '–', 'the enemy deals', null), r = tok('res quiet', 'body', '–', 'you lose', null), more = '';
+    if (P && hid) { a = tok('atk', 'fight', '?', 'the enemy deals', { h: 'The enemy deals', i: 'fight', t: 'You do not see the enemy’s cards until the enemy plays them.' }); r = tok('res quiet', 'body', '?', 'you lose', null); mine.push(note('hidden', 'quiet', 'You do not see what the enemy plays.')); }
+    else if (P) { const past = (P.hits || []).reduce((s, h) => s + h.health, 0), rest = P.taken - past, hex = F.me.hex, doom = F.doom.filter(d => d.on === 'me' && d.at <= F.round).reduce((s, d) => s + d.n, 0), scar = F.pw.scar || X.RULES.woundAt;
+      a = tok('atk' + (P.incoming ? '' : ' quiet'), 'fight', P.incoming, 'the enemy deals', attackTip()); r = tok('res ' + (P.taken ? 'bad' : 'fine'), 'body', P.taken, 'you lose', lossTip());
+      // what Guard does not block is a token of its own, between your Guard and what you lose
+      if (rest > 0) more = tok('oth', rest === hex ? 'hex' : rest === doom ? 'skull' : 'body', rest, rest === hex ? 'and Hex on you' : rest === doom ? 'and Doom' : 'and not blocked', lossTip()) + to;
+      chips.push(...effects());
+      if (P.end === 'dead') mine.push(note('skull', '', 'This round would kill you.'));
+      else if (P.taken) { if (P.wound) chips.push({ ic: 'wound', label: '1 Wound into your deck', cls: 'bad', tip: { h: '1 Wound into your deck', i: 'wound', k: 'From the Health you lose this round', t: [`You lose ${scar} or more Health in this round.`], words: ['wound'] } }); if (rest < 0) mine.push(note('body', 'fine', 'A limit holds what you lose this round.')); }
+      else if (P.incoming) mine.push(note('guard', 'fine', 'Your Guard blocks all of it.'));
+      else mine.push(note('none', 'quiet', 'The enemy does not attack you this round.'));
+      if (P.end === 'slain' || P.end === 'broke') theirs.push(note('tick', 'fine', `${P.end === 'slain' ? 'The enemy is slain' : 'The enemy breaks'} when the round ends.`)); }
+    const grd = tok('grd' + (g ? '' : ' quiet'), 'guard', g, 'your Guard', guardTip('me')), cm = chips.filter(x => x.cls !== 'foe').map(chipHtml).join('') + mine.join(''), cf = chips.filter(x => x.cls === 'foe').map(chipHtml).join('') + theirs.join('');
+    const tw = more ? 512 : 380, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - tw / 2, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = zr - (x + tw + 14), under = (cm && lw < 190) || (cf && rw < 190), uy = L.tight ? 72 : 80;
+    // where the ends have no room, the plates stand in one row under the tokens: yours first, then the enemy's
+    const ur = L.sum.ur, half = Math.min(L.XC - zl, ur - L.XC), wide = 2 * half >= 560, ends = under ? `<div class="fxs fade under" style="left:${wide ? L.XC - half : zl}px;width:${wide ? 2 * half : ur - zl}px;top:${uy}px">${cm}${cf}</div>` : (cm ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade theirs" style="left:${x + tw + 14}px;width:${rw}px">${cf}</div>` : '');
+    return `<div class="gv-sum${L.tight ? ' tight' : ''}" style="top:${L.sum.y}px"><div class="terms fade" style="left:${x}px;width:${tw}px">${r}${to}${more}${grd}${to}${a}</div>${ends}</div>`; }
+  // The Effort you have left: a row of diamonds on the upper rule of the hand, in the middle, gold while they are left, hollow when spent. The
+  // word stands small beside them and no count (the count is said when the pointer is on the row); only beyond twelve points, which the
+  // row does not hold, the number stands too. Beside it, where a rule limits the cards of a round: how many you have played of how many
+  // you may. A card of the hand that rises under the row lifts the row above itself.
   function effortHtml() { const F = S.fight, R = X.RULES, t = F.terms || {}, n = V.me.effort; if (st.peak.round !== V.round) st.peak = { round: V.round, n: F.turn && (F.turn.played || F.turn.nerve) ? Math.max(n, R.effort) : n }; st.peak.n = Math.max(st.peak.n, n); const of = st.peak.n, show = clamp(of, 1, 12);
     const tip = { h: 'Effort', i: 'effort', k: `${n} left of ${of} this round`, t: [G('effort'), of > R.effort ? `The usual is ${R.effort}. This round you have ${of - R.effort} more.` : of < R.effort ? `The usual is ${R.effort}. This round you began with ${R.effort - of} less.` : null] };
-    const limit = t.maxPlays != null && !F.done, room = L.effort.r - L.effort.l, need = (gem, lab) => 64 + 11 + show * gem + 11 + (of > 9 ? 84 : 62) + (limit ? 26 + lab + 62 : 0), big = need(35, 0) <= room, wide = limit && need(big ? 35 : 22, 152) <= room, w = need(big ? 35 : 22, wide ? 152 : 54);
-    let plays = ''; if (limit) { const k = Math.min(F.turn.played, t.maxPlays), full = k >= t.maxPlays, by = setBy('maxPlays');
-      plays = `<span class="plays${full ? ' full' : ''}"><span class="t-label"${K.tip({ h: by.name || 'A rule of this fight', i: 'law', k: by.name ? by.what[0].toUpperCase() + by.what.slice(1) : null, t: [`You play no more than ${plural(t.maxPlays, 'card')} each round.`, full ? 'You have played that many this round.' : `You have played ${k} this round.`] })}>${wide ? 'Cards this round' : 'Cards'}</span><b>${num(k)} of ${num(t.maxPlays)}</b></span>`; }
-    return `<div class="gv-effort${n ? '' : ' none'}" style="left:${Math.round(clamp(L.effort.cx, L.effort.l + w / 2, Math.max(L.effort.l + w / 2, L.effort.r - w / 2)))}px;top:${L.effort.y}px"><span class="t-label"${K.tip(tip)}>Effort</span>${K.gems(Math.min(n, show), show, { cls: big ? 'mid' : '' })}<b class="num"${K.tip(tip)}>${n}<i>/</i>${of}</b>${plays}</div>`; }
+    const limit = t.maxPlays != null && !F.done, big = show <= 8; let plays = ''; if (limit) { const k = Math.min(F.turn.played, t.maxPlays), full = k >= t.maxPlays, by = setBy('maxPlays');
+      plays = `<span class="plays${full ? ' full' : ''}"><span class="t-label"${K.tip({ h: by.name || 'A rule of this fight', i: 'law', k: by.name ? by.what[0].toUpperCase() + by.what.slice(1) : null, t: [`You play no more than ${plural(t.maxPlays, 'card')} each round.`, full ? 'You have played that many this round.' : `You have played ${k} this round.`] })}>Cards this round</span><b>${num(k)} of ${num(t.maxPlays)}</b></span>`; }
+    return `<div class="gv-effort${n ? '' : ' none'}${st.lift ? ' up' : ''}" style="left:${L.effort.cx}px;top:${L.effort.y}px;--lift:${st.lift || 0}px"><span class="gems"${K.tip(tip)}><span class="t-label">Effort</span>${K.gems(Math.min(n, show), show, { cls: big ? '' : 'mid' })}</span>${of > show ? `<b class="num"${K.tip(tip)}>${n}</b>` : ''}${plays}</div>`; }
   // your piles, beside the hand on the left; under them, what you have played this round
   function pilesHtml() { const pile = (cls, what, name, n, x) => `<button type="button" class="gv-pile ${cls}" data-do="${what}" style="left:${x}px;top:${L.piles.y}px">${K.back({ scale: .4, n })}<span class="t-label">${name}<b>${n}</b></span></button>`;
     return `<div class="gv-deckn t-label" style="left:${L.piles.x}px;top:${L.piles.y - 27}px">${K.icon('pile')} Your deck · ${num(S.me.deck.length)}</div>` + pile('gv-draw', 'draw', 'Draw pile', V.draw, L.piles.x) + pile('gv-disc', 'discard', 'Discard pile', V.discard, L.piles.x + 102); }
-  function playedHtml() { if (!st.played.length) return ''; const list = st.played.length > 3 ? st.played.slice(-2) : st.played, more = st.played.length - list.length;
-    return `<div class="gv-played" style="left:${L.piles.x - 6}px;top:${L.piles.y + 183}px"><div class="t-label">You played this round</div><div class="played">${more ? `<span class="mini unknown"${K.tip({ h: 'You played this round', t: st.played.map(c => X.def(c).name).join(', ') + '.' })}>${more} more before</span>` : ''}${list.map(c => K.mini(c, S)).join('')}</div></div>`; }
+  function playedHtml() { if (!st.played.length || L.lay === 'c') return ''; const rows = clamp(Math.floor((L.foot - 245) / 31), 1, 3), list = st.played.length > rows ? st.played.slice(st.played.length - (rows - 1)) : st.played, more = st.played.length - list.length;
+    return `<div class="gv-played" style="left:${L.piles.x - 6}px;top:${L.piles.y + 183}px"><div class="t-label">You played this round</div><div class="played">${more ? `<span class="mini unknown"${K.tip({ h: 'You played this round', t: st.played.map(c => X.def(c).name).join(', ') + '.' })}>${list.length ? `${more} more before` : plural(more, 'card')}</span>` : ''}${list.map(c => K.mini(c, S)).join('')}</div></div>`; }
 
   // ---- the enemy's side ----
   function breakTip(mark, v) { const f = S.fight.foe, D = X.FOES[f.id] || {}, s = stakes(), t = [`The enemy gives up when the enemy’s Health is at ${mark} or below, and you win the fight.`];
@@ -307,51 +373,54 @@ function mount(el, S, opts) {
     return `<div class="gv-band" style="left:${L.band.x}px;top:${L.band.y}px;width:${L.band.w}px"><div class="men${B.total > 6 ? ' many' : ''}"${K.tip({ h: 'A band', i: 'man', k: `${B.up} of ${B.total} standing`, t: [G('band'), `Each member is ${B.share} Health of the bar.`, B.up > 1 ? `The next member falls when the enemy’s Health is at ${B.next} or below.` : 'One member is left standing.'] })}>${Array.from({ length: B.total }, (_, i) => K.icon('man', i < B.up ? '' : 'o')).join('')}</div><div class="cnt"><b class="nm">${B.up}</b> of ${num(B.total)} standing</div><div class="nxt">${B.up > 1 ? `The next falls at <b>${B.next}</b> Health` : B.up === 1 ? 'The last one standing' : 'None standing'}</div></div>`; }
   function foeHtml() { const F = S.fight, f = F.foe, v = V.foe, D = X.FOES[f.id] || {}, P = st.P, lose = P && !hidden() ? P.foeLoses : 0, mark = breakAt(v), canYield = !!D.yields && !F.pw.noYield && !(F.terms && F.terms.noYield), B = bandOf(v);
     const how = F.done === 'slain' ? ' down' : F.done === 'broke' || F.done === 'left' ? ' fled' : '';
-    const tipn = { h: f.name, k: f.lvl ? `Strength ${f.lvl} in this place` : null, t: [D.line, D.habit], foot: canYield ? `If you yield: ${D.yields}` : 'You cannot yield to this enemy.' };
+    const tipn = { h: f.name, k: f.lvl ? `Strength ${f.lvl} in this land` : null, t: [D.line, D.habit], foot: canYield ? `If you yield: ${D.yields}` : 'You cannot yield to this enemy.' };
     const tipb = { h: 'The enemy’s Health', i: 'body', t: [`${f.name} ${is()} slain at 0 Health.`, mark ? `The enemy breaks, and gives up, at ${mark} Health or less.` : 'This enemy does not break.'] };
-    return `<div class="gv-fig gv-fig-foe${how}" style="left:${L.foe.x}px;top:${L.foe.y}px">${K.figure(D.fig, L.foe.mul, { of: 'enemy/' + f.id })}</div>
-      <div class="gv-side gv-foe" style="left:${L.foeInfo.x}px;top:${L.foeInfo.y}px;width:${L.foeInfo.w}px"><div class="namerow"><div class="t-name"><span${K.tip(tipn)}>${K.esc(f.name)}</span></div></div>${K.bar(v.body, v.max, { lose, mark, label: mark ? `Breaks at <span class="bat">${mark}</span>` : null, labelTip: mark ? breakTip(mark, v) : null, ticks: B ? Array.from({ length: B.total - 1 }, (_, i) => (i + 1) * B.share) : null })}
+    return `<div class="gv-fig gv-fig-foe${how}" style="left:${L.foe.x}px;top:${L.foe.y}px">${K.figure(D.fig, L.foe.mul, { of: 'enemy/' + f.id, box: L.foe.painted ? [L.foe.w, L.foe.h] : null })}</div>
+      <div class="gv-side gv-foe" style="left:${L.foeInfo.x}px;top:${L.foeInfo.y}px;width:${L.foeInfo.w}px"><div class="namerow"><div class="t-name"><span data-do="foedeck"${K.tip(tipn)}>${K.esc(f.name)}</span></div></div>${K.bar(v.body, v.max, { lose, mark, label: mark ? `Breaks at <span class="bat">${mark}</span>` : null, labelTip: mark ? breakTip(mark, v) : null, ticks: B ? Array.from({ length: B.total - 1 }, (_, i) => (i + 1) * B.share) : null })}
         <div class="barnum"><small class="lose"${K.tip({ h: 'If the round ended now', t: `The enemy would lose ${lose} Health.` })}>${lose ? `${num(lose)} to lose` : ''}</small><span class="val"${K.tip(tipb)}>${K.icon('body')}<span class="bnum">${Math.max(0, v.body)} / ${v.max}</span></span></div>
         <div class="marks" style="width:${L.foeInfo.mw}px;max-height:${L.foeInfo.mh}px">${marksHtml('foe', v)}</div></div>${bandHtml(v)}
       <div class="gv-sh gv-sh-foe" style="left:${L.foeSh.x}px;top:${L.foeSh.y}px">${K.shield(Math.max(0, v.guard), { tip: guardTip('foe') })}</div>`; }
   // An enemy may have cards at hand: each round the enemy plays one of them by choice and draws the others from its deck (Fight.mind).
   // What you know of them: the cards you have seen chosen, and the rule the enemy chooses by once you know every card the rule names.
+  // None of this stands on the fight screen itself: it is on the sheet of the enemy's cards.
   function mindOf() { const f = S.fight.foe, M = X.mind ? X.mind(f.id) : null; if (!M) return null; const known = X.atHand(S), unseen = M.hand.filter((id, i) => !known[i]).map(id => X.CARDS[id].name), lines = []; let more = 0;
     M.lines.forEach((l, i) => { if (!i || !unseen.some(n => l.includes(n))) lines.push(l); else more++; });
     if (more) lines.splice(1, 0, 'You do not yet know how the enemy chooses. You learn this once you have seen every card the choice depends on.'); return { M, known, lines, more, now: (f.shown.find(c => c.chosen) || {}).id || null }; }
-  // the plate on an enemy's card: where the card comes from (for an enemy with cards at hand), and what kind of card it is this round
-  function foeTags(c, Kd) { const f = S.fight.foe, t = (word, spec) => `<span${K.tip(spec)}>${word}</span>`, H = mindOf(), p = []; let cls = '';
-    if (H) { if (c.chosen) { p.push(t('By choice', { h: 'By choice', i: 'card', t: ['The enemy chose this card from the cards the enemy has at hand. It does not come from the enemy’s deck.'].concat(H.lines.slice(1)) })); cls = 'pick'; }
-      else if (c.forced) { p.push(t('Prepared', { h: 'Prepared', i: 'hourglass', t: 'The enemy prepared this card in the round before. This round it takes the place of the card the enemy would choose.' })); cls = 'src'; }
-      else { p.push(t('Drawn', { h: 'Drawn', i: 'pile', t: 'The enemy drew this card from the enemy’s deck.' })); cls = 'src'; } }
-    if (f.stalled) { p.push(t('Stalled', 'stalled')); return [{ html: p.join(' · '), cls: 'grey' }]; }
-    if (c.gone) { p.push(st.spoiled[c.uid] ? t(Kd.wind === c.id ? 'Stopped' : 'Spoiled', Kd.wind === c.id ? 'foe:stays' : 'foe:spoil') : 'Not played this round'); return [{ html: p.join(' · '), cls: 'grey' }]; }
-    if (Kd.wind === c.id) { p.push(t('Stays', 'foe:stays')); if (cls === 'src') cls = ''; } else if (Kd.wind) { p.push(t('Wind-up', 'foe:wind-up')); if (cls === 'src') cls = ''; }
-    if (Kd.counter) { p.push(t(`Counter ${Kd.counter}`, 'foe:counter')); if (!Kd.wind && cls !== 'pick') cls = 'red'; }
+  // the plate on an enemy's card says what becomes of the card this round, never where the card came from: every card in the row is played
+  function foeTags(c, Kd) { const f = S.fight.foe, t = (word, spec) => `<span${K.tip(spec)}>${word}</span>`, p = []; let cls = '';
+    if (f.stalled) return [{ html: t('Stalled', 'stalled'), cls: 'grey' }];
+    if (c.gone) return [{ html: st.spoiled[c.uid] ? t(Kd.wind === c.id ? 'Stopped' : 'Spoiled', Kd.wind === c.id ? 'foe:stays' : 'foe:spoil') : 'Not played this round', cls: 'grey' }];
+    if (Kd.wind === c.id) p.push(t('Stays', 'foe:stays')); else if (Kd.wind) p.push(t('Wind-up', 'foe:wind-up'));
+    if (Kd.counter) { p.push(t(`Counter ${Kd.counter}`, 'foe:counter')); if (!Kd.wind) cls = 'red'; }
     return p.length ? [{ html: p.join(' · '), cls }] : []; }
-  // the cards the enemy has at hand, above the enemy's deck: a name plate for each card you know (the card opens from it), "Unseen" for the others
-  function fhandHtml(left) { const H = mindOf(); if (!H) return { html: '', h: 0 }; const n = H.known.length;
-    return { h: 23 + 27 * n, html: `<div class="gv-fhand" style="left:${left - 16 - 150}px;top:-2px;width:150px"><span class="t-label"><span${K.tip({ h: 'Cards at hand', i: 'card', t: H.lines })}>At hand · ${num(n)}</span></span>${H.known.map(id => id ? K.mini(id, S, { side: 'foe', cls: id === H.now ? 'on' : '' }) : K.mini(null)).join('')}</div>` }; }
-  // Spoil, in numbers: how much Health the enemy has lost this round, against what the card needs
+  // Spoil, in numbers: how much Health the enemy has lost this round, against what the card needs. Under the card a Wind-up prepares it is a
+  // meter and one plain line; on a card that stays it is a short plate.
   function spoilHtml(c, Kd) { if (!Kd.wind || !Kd.spoil) return ''; const stays = Kd.wind === c.id, B = X.CARDS[Kd.wind] || { name: 'the prepared card' }, done = !!(c.gone && st.spoiled[c.uid]), lost = done ? Kd.spoil : Math.min(V.foe.lostNow, Kd.spoil), left = Kd.spoil - lost, word = stays ? 'Stays' : 'Spoil';
-    const tip = { h: `${word} ${Kd.spoil}`, i: stays ? 'hourglass' : 'none', k: done ? (stays ? 'Stopped' : 'Spoiled') : `${lost} of ${Kd.spoil} this round`, t: [G(stays ? 'stays' : 'spoil'), done ? (stays ? 'The enemy lost enough Health this round. This card stops.' : `The enemy lost enough Health this round. ${B.name} is cancelled.`) : `The enemy has lost ${V.foe.lostNow} Health this round. ${left} more ${stays ? 'stops this card' : `cancels ${B.name}`}.`] };
-    return `<span class="spoil${done ? ' done' : ''}${stays ? ' stays' : ''}" data-suid="${c.uid}"${K.tip(tip)}><b>${word} ${num(Kd.spoil)}</b><span class="sl">${done ? (stays ? 'Stopped' : 'Spoiled') : `${num(lost)} of ${num(Kd.spoil)} this round`}</span><span class="meter"><i style="width:${Math.round(100 * lost / Kd.spoil)}%"></i></span></span>`; }
-  // the card a Wind-up prepares: beside it, smaller, marked with when it comes; under it, how far the Spoil has come
+    const tip = { h: `${word} ${Kd.spoil}`, i: stays ? 'hourglass' : 'none', k: done ? (stays ? 'Stopped' : 'Spoiled') : `${lost} of ${Kd.spoil} this round`, t: [G(stays ? 'stays' : 'spoil'), done ? (stays ? 'The enemy lost enough Health this round. This card stops.' : `The enemy lost enough Health this round. ${B.name} is not played.`) : `The enemy has lost ${V.foe.lostNow} Health this round. ${left} more ${stays ? 'stops this card' : `and ${B.name} is not played`}.`] }, meter = `<span class="meter"><i style="width:${Math.round(100 * lost / Kd.spoil)}%"></i></span>`;
+    if (stays) return `<span class="spoil stays${done ? ' done' : ''}" data-suid="${c.uid}"${K.tip(tip)}><b>${word} ${num(Kd.spoil)}</b><span class="sl">${done ? 'Stopped' : `${num(lost)} of ${num(Kd.spoil)} this round`}</span></span>`;
+    return `<span class="spoil${done ? ' done' : ''}" data-suid="${c.uid}"${K.tip(tip)}>${meter}<span class="sl">${done ? `The enemy lost ${num(Math.max(Kd.spoil, V.foe.lostNow || 0))} Health this round. This card is not played.` : `Deal ${num(Kd.spoil)} damage this round and this card is not played. <b>${num(lost)} of ${num(Kd.spoil)}.</b>`}</span></span>`; }
+  // The card a Wind-up prepares stands apart from the row, at its far end: smaller, dimmed, under the heading of the round it comes in, with
+  // the Spoil fixed to it. The pointer on it lights the Wind-up card, and the pointer on the Wind-up card lights it.
   function prepHtml(it) { const f = S.fight.foe, c = it.c, live = !c.gone && !f.stalled && f.next === it.prep, spoiled = !!(c.gone && st.spoiled[c.uid]), late = f.stalled && !c.gone;
-    const lab = live ? 'Played next round' : spoiled ? 'Spoiled' : late ? 'Delayed' : 'Not played';
-    const tip = live ? { h: 'Next round', i: 'hourglass', t: ['The enemy plays this card next round, as one of the enemy’s cards.', it.Kd.spoil ? `Spoil ${it.Kd.spoil}: if the enemy loses ${it.Kd.spoil} or more Health this round, this card is cancelled.` : 'Nothing cancels it.'] }
-      : spoiled ? { h: 'Spoiled', i: 'none', t: 'The enemy lost enough Health this round. This card is cancelled. The enemy does not play it.' } : { h: lab, t: late ? 'The enemy is Stalled. Next round the enemy plays the Wind-up card again, and this card comes a round later.' : 'The enemy does not play this card next round.' };
-    return `<div class="prep${live ? '' : ' off'}" style="left:${CW + 10}px"><div class="plab"${K.tip(tip)}>${lab}</div><div class="pc">${K.card({ id: it.prep }, S, { side: 'foe', cls: live ? '' : 'struck' })}</div>${spoilHtml(c, it.Kd)}</div>`; }
+    const lab = live ? 'Next round' : spoiled ? 'Spoiled' : late ? 'Delayed' : 'Not played';
+    const tip = live ? { h: 'Next round', i: 'hourglass', t: ['The enemy plays this card next round. It is not played this round.', it.Kd.spoil ? `Spoil ${it.Kd.spoil}: if the enemy loses ${it.Kd.spoil} or more Health this round, this card is not played.` : 'Nothing stops it.'] }
+      : spoiled ? { h: 'Spoiled', i: 'none', t: 'The enemy lost enough Health this round. The enemy does not play this card.' } : { h: lab, t: late ? 'The enemy is Stalled. Next round the enemy plays the Wind-up card again, and this card comes a round later.' : 'The enemy does not play this card next round.' };
+    return `<div class="prep${live ? '' : ' off'}" data-puid="${c.uid}" style="left:${it.px}px;width:${it.bw}px;--ps:${it.pw / CW}"><span class="t-label plab"${K.tip(tip)}>${lab}</span><div class="pc" style="height:${Math.round(CH * it.pw / CW)}px">${K.card({ id: it.prep }, S, { side: 'foe', cls: live ? '' : 'struck' })}</div>${spoilHtml(c, it.Kd)}</div>`; }
   function foeCard(it, B) { const f = S.fight.foe, D = X.FOES[f.id] || {}, c = it.c, Kd = it.Kd, live = !c.gone && !f.stalled, stay = Kd.wind === c.id && Kd.spoil ? spoilHtml(c, Kd) : '';
     return K.card(c, S, { side: 'foe', cls: live ? '' : 'struck', tag: foeTags(c, Kd), foot: stay ? { html: stay, cls: 'stay' } : null, traits: D.signature === c.id ? [SIGN] : [], blows: live && B[c.uid] ? { n: B[c.uid].n, why: B[c.uid].why } : null }); }
-  function foeCardsHtml(none) { const F = S.fight, f = F.foe, R = foeRow(none), n = R.items.length, hid = hidden(), left = R.left, B = hid || none ? {} : blowsOf(), FH = fhandHtml(left), dy = FH.h ? FH.h + 2 : 40, lab = none ? '' : !n ? 'The enemy plays nothing this round' : f.stalled ? 'The enemy is Stalled this round' : hid ? 'The enemy plays this round, unseen' : 'The enemy plays this round';
-    return `<div class="gv-foecards" style="top:${L.cards.top}px"><span class="t-label" style="left:${left}px;width:${L.cards.right - left}px">${lab}</span>
-      ${R.items.map((it, i) => `<div class="fc${it.prep ? ' wind' : ''}" data-fuid="${it.c.uid}" style="left:${it.x}px;z-index:${i + 1}">${hid ? K.back() : foeCard(it, B) + (it.prep ? prepHtml(it) : '')}</div>`).join('')}
-      ${FH.html}<button type="button" class="gv-fdeck" data-do="foedeck" style="left:${left - 16 - 108}px;top:${dy}px">${K.back({ scale: .5, n: f.list.length })}<span class="t-label">The enemy’s deck<b>${f.list.length}</b></span></button>${aheadHtml(left, dy)}</div>`; }
-  // the rounds to come, where the law of the place lets you see them: under the enemy's cards where there is room, else under the enemy's deck
-  function aheadHtml(left, dy) { const F = S.fight; if (F.done || hidden() || !(F.ahead && F.ahead.length)) return ''; const rows = F.ahead.map((ids, i) => [i ? `In ${i + 1} rounds` : 'Next round', ids]), room = Math.floor((L.sum.y - 10 - (L.cards.top + CH + 16)) / 31);
-    if (room >= rows.length) return `<div class="gv-ahead" style="right:${L.W - L.cards.right}px;top:${CH + 16}px">${rows.map(([lab, ids]) => `<div><span class="t-label">${lab}</span>${ids.map(id => K.mini(id, S, { side: 'foe' })).join('')}</div>`).join('')}</div>`;
-    return `<div class="gv-ahead under" style="left:${left - 16 - 108}px;top:${dy + 200}px;width:108px"><span class="term"${K.tip({ h: 'The enemy’s rounds to come', i: 'hourglass', t: rows.map(([lab, ids]) => `**${lab}**: ${ids.map(id => X.def(id).name).join(', ')}.`) })}>${plural(rows.length, 'round')} foreseen</span></div>`; }
+  function foeCardsHtml(none) { const F = S.fight, f = F.foe, R = foeRow(none), n = R.items.length, hid = hidden(), B = hid || none ? {} : blowsOf(), lab = none ? '' : !n ? 'The enemy plays nothing this round' : f.stalled ? 'The enemy is Stalled this round' : hid ? 'The enemy plays this round, unseen' : 'The enemy plays this round';
+    return `<div class="gv-foecards" style="top:${L.cards.top}px;--fs:${R.fs}"><span class="t-label rowlab" style="left:${R.left - 80}px;width:${R.right - R.left + 160}px">${lab}${aheadHtml()}</span>
+      ${R.items.map((it, i) => `<div class="fc${it.prep ? ' wind' : ''}" data-fuid="${it.c.uid}"${it.prep ? ' data-help-side="left"' : ''} style="left:${it.x}px;z-index:${i + 1}">${hid ? K.back() : foeCard(it, B)}</div>`).join('')}${R.preps.map(prepHtml).join('')}${L.lay === 'c' ? tableHtml() : ''}</div>`; }
+  // the rounds to come, where the law of the land lets you see them: a few words beside the heading of the row, and the cards when the pointer is on them
+  function aheadHtml() { const F = S.fight; if (F.done || hidden() || !(F.ahead && F.ahead.length)) return ''; const rows = F.ahead.map((ids, i) => [i ? `In ${i + 1} rounds` : 'Next round', ids]);
+    return ` · <span class="term"${K.tip({ h: 'The enemy’s rounds to come', i: 'hourglass', t: rows.map(([lab, ids]) => `**${lab}**: ${ids.map(id => X.def(id).name).join(', ')}.`) })}>${plural(rows.length, 'round')} foreseen</span>`; }
+  // layout c, the table: under the sum of the round, the cards you have played this round, facing the enemy's
+  function tableGeo(n) { const s = Math.min(.62, L.fs * .76), w = CW * s, gap = 10, room = L.cards.right - L.cards.limit, step = n < 2 ? 0 : Math.min(w + gap, (room - w) / (n - 1)), x0 = L.XC - (step * (n - 1) + w) / 2, y = Math.round(CH * L.fs + 16 + 104); return { s, w, y, xs: Array.from({ length: n }, (_, i) => Math.round(x0 + i * step)) }; }
+  function tableHtml() { const list = st.played, n = list.length, T = tableGeo(n);
+    return `<span class="t-label rowlab mine" style="left:${L.XC - 200}px;width:400px;top:${T.y - 4}px">${n ? 'You have played this round' : 'The cards you play this round lie here'}</span>${list.map((c, i) => `<div class="tc" style="left:${T.xs[i]}px;top:${T.y + 20}px;width:${Math.round(T.w)}px;height:${Math.round(CH * T.s)}px;--ts:${T.s};z-index:${i + 1}">${K.card(c, S, {})}</div>`).join('')}`; }
+  // the enemy's deck: a small pile at the foot of the enemy's figure. It opens the sheet of the enemy's cards, as the enemy's name does and the key E.
+  function fdeckHtml() { const f = S.fight.foe, n = f.list.length;
+    return `<button type="button" class="gv-fdeck" data-do="foedeck" style="right:${L.W - L.fdeck.x - 54}px;top:${L.fdeck.y}px"${K.tip({ h: 'The enemy’s cards', i: 'pile', k: `${plural(n, 'card')} in the enemy’s deck`, t: ['Opens what you know of the enemy’s cards: the cards the enemy always has at hand, and the cards of the enemy’s deck you have seen.'], foot: 'Key: E' })}>${K.back({ scale: .25, n })}<span class="t-label"><b>${n}</b>Deck</span></button>`; }
 
   // ---- the foot: the hand, what you can do ----
   // Why a card cannot be played now, with what stops it by name; null when it can be played. Short: it stands above the card.
@@ -383,9 +452,9 @@ function mount(el, S, opts) {
     switch (st.over) {
       case 'draw': return K.sheet({ title: `Your draw pile · ${plural(F.draw.length, 'card')}`, sub: 'Shown in no order', body: grid(F.draw), style: w });
       case 'discard': return K.sheet({ title: `Your discard pile · ${plural(F.discard.length, 'card')}`, sub: 'Shuffled into the draw pile when the draw pile is empty', body: grid(F.discard) + (F.spent.length ? `<h4 class="part">Set aside until the fight ends · ${F.spent.length}</h4>${grid(F.spent)}` : ''), style: w });
-      case 'foedeck': { const known = X.known(S), n = known.reduce((s, k) => s + k.n, 0), blind = known.filter(k => !k.id).reduce((s, k) => s + k.n, 0), H = mindOf();
-        const atHand = H ? `<h4 class="part first">Cards at hand · ${num(H.known.length)}</h4><div class="athand"><div class="kit-grid">${H.known.map(id => id ? K.card(id, S, { side: 'foe', tag: id === H.now ? { html: 'By choice this round', cls: 'pick' } : null }) : `<div class="gb">${K.back()}<span class="tag">Not seen yet</span></div>`).join('')}</div><div class="mind">${H.lines.map(l => `<p>${K.rich(l, { tips: false })}</p>`).join('')}</div></div><h4 class="part">The deck · ${num(n)} ${n === 1 ? 'card' : 'cards'}</h4>` : '';
-        return K.sheet({ title: H ? 'The enemy’s cards' : `The enemy’s deck · ${plural(n, 'card')}`, sub: blind ? 'A card is shown here once the enemy has played it' : 'You know every card in this deck', style: w, body: `${atHand}<div class="kit-grid">${known.filter(k => k.id).map(k => K.card(k.id, S, { side: 'foe', tag: k.n > 1 ? { html: '×' + k.n, cls: 'count' } : null })).join('')}${blind ? `<div class="gb">${K.back()}<span class="tag">${plural(blind, 'card')} not seen yet</span></div>` : ''}</div>` }); }
+      case 'foedeck': { const known = X.known(S), n = known.reduce((s, k) => s + k.n, 0), blind = known.filter(k => !k.id).reduce((s, k) => s + k.n, 0), H = mindOf(), seen = known.filter(k => k.id), small = (html, tag) => `<div class="smc">${html}${tag ? `<span class="smt">${tag}</span>` : ''}</div>`, unseen = tag => `<div class="smc">${K.back({ scale: PS })}<span class="smt">${tag}</span></div>`;
+        const atHand = H ? `<h4 class="part first">Always at hand · ${num(H.known.length)}</h4><p class="say">The enemy always has these cards at hand. Each round the enemy plays one of them by choice. The enemy’s other cards of the round are drawn from the deck.</p><div class="smalls">${H.known.map(id => id ? small(K.card(id, S, { side: 'foe' }), id === H.now ? 'Played this round' : '') : unseen('Not seen yet')).join('')}</div><div class="mind">${H.lines.slice(1).map(l => `<p>${K.rich(l, { tips: false })}</p>`).join('')}</div>` : '';
+        return K.sheet({ title: `${f.name} · the enemy’s cards`, sub: 'What you know of the enemy’s cards', style: w, body: `${atHand}<h4 class="part${H ? '' : ' first'}">The enemy’s deck · ${num(n)} ${n === 1 ? 'card' : 'cards'}</h4><p class="say">${H ? 'Each round the enemy draws from this deck at random.' : 'Each round the enemy draws the cards of the round from this deck at random.'} ${blind ? `You have seen ${plural(seen.reduce((s0, k) => s0 + k.n, 0), 'card')} of it. A card is shown here once the enemy has played it.` : 'You know every card in this deck.'}</p><div class="smalls">${seen.map(k => small(K.card(k.id, S, { side: 'foe' }), k.n > 1 ? '×' + k.n : '')).join('')}${blind ? unseen(`${plural(blind, 'card')} not seen yet`) : ''}</div>` }); }
       case 'yield': return K.sheet({ title: 'Yield?', close: false, body: `<div class="yieldp"><p>You give up the fight to ${K.esc(f.name)}. What yielding costs you:</p><p class="price">${K.esc(D.yields || '')}</p></div>`, foot: K.btn('Yield', { attrs: 'data-do="yes"' }) + K.btn('Fight on', { quiet: true, attrs: 'data-close="1"' }) });
       case 'end': { const how = F.done, name = K.esc(f.name), lost = how === 'dead' || how === 'yield', T = { slain: ['You win', name, `${f.name} ${is()} slain.`], broke: ['You win', name, `${f.name} ${has()} broken and given up the fight.`], yield: ['Given up', 'You yield', D.yields || 'The fight is over.'], dead: ['The end', 'You are dead', `${f.name} killed you.`], left: ['Unfinished', name, `${f.name} ${has()} left the fight. Nobody won.`] }[how] || ['Over', 'The fight is over', ''];
         const tally = [K.val('hourglass', F.round, { label: F.round === 1 ? 'round' : 'rounds', tip: null }), K.val('body', `${Math.max(0, S.me.body)} / ${S.me.max}`, { label: 'Health', tip: 'health' })]; if (st.wounds) tally.push(K.val('wound', st.wounds, { label: st.wounds === 1 ? 'Wound added to your deck' : 'Wounds added to your deck', tip: 'wound' })); if (f.took) tally.push(K.val('coin', f.took, { label: 'coin taken from you', tip: 'coin' }));
@@ -395,11 +464,11 @@ function mount(el, S, opts) {
 
   // ------------------------------------------------------------------------------------------------ drawing the screen
   // With no argument the screen is the state. During an action it is given the numbers to show instead.
-  function render(pre) { const F = S.fight; if (st.drag) endDrag(false, true); V = pre || snap(); st.peak.n = st.peak.round === V.round ? st.peak.n : 0; L = layout(); st.P = F.done ? null : X.preview(S); if (!F.ask) st.sel = [];
+  function render(pre) { const F = S.fight; if (st.drag) endDrag(false, true); st.hov = null; st.lift = 0; V = pre || snap(); st.peak.n = st.peak.round === V.round ? st.peak.n : 0; L = layout(); st.P = F.done ? null : X.preview(S); if (!F.ask) st.sel = [];
     gv.style.width = L.W + 'px'; gv.style.height = L.H + 'px'; gv.style.transform = L.z === 1 ? '' : `scale(${L.z})`; gv.classList.toggle('fast', st.fast); gv.classList.toggle('asking', !!F.ask);
     drop.style.cssText = `left:12px;top:50px;width:${L.W - 24}px;height:${L.top - 58}px`;
     const bh = bgHtml(); if (st.bg !== bh) back.innerHTML = st.bg = bh;   // the ground is kept from one render to the next
-    main.innerHTML = topHtml() + termsHtml() + meHtml() + foeHtml() + foeCardsHtml(V.noFoe) + sumHtml() + effortHtml() + pilesHtml() + playedHtml() + handHtml(V.hand) + actsHtml() + askHtml();
+    main.innerHTML = topHtml() + termsHtml() + meHtml() + foeHtml() + fdeckHtml() + foeCardsHtml(V.noFoe) + sumHtml() + effortHtml() + pilesHtml() + playedHtml() + handHtml(V.hand) + actsHtml() + askHtml();
     fitMarks(q('.gv-me .marks')); fitMarks(q('.gv-foe .marks')); const law = q('.gv-terms'); if (law && law.offsetTop + law.offsetHeight > L.me.y - 6) swap('.gv-terms', termsHtml(true));
     for (const nm of qa('.gv-side .t-name')) if (nm.scrollWidth > nm.clientWidth + 1) { nm.style.letterSpacing = '.06em'; nm.style.fontSize = Math.max(11.5, Math.floor(155 * nm.clientWidth / nm.scrollWidth) / 10) + 'px'; }   // a name longer than its place is set smaller
     renderOver(); }
@@ -499,6 +568,8 @@ function mount(el, S, opts) {
   const slotOf = uid => q(`.slot[data-uid="${uid}"]`);
   // A card that cannot be played says why, at the card: the note above it shows and the card shakes.
   function refuse(uid) { const slot = slotOf(uid); if (!slot || !slot.querySelector('.tag.why')) return; slot.classList.remove('no'); void slot.offsetWidth; slot.classList.add('no'); st.timers.push(setTimeout(() => { if (slot.isConnected) slot.classList.remove('no'); }, 2300)); }
+  function landSpot() { const R = foeRow(V.noFoe), s = L.fs; if (L.lay === 'c') { const n = Math.max(1, st.played.length), T = tableGeo(n); return { x: T.xs[n - 1], y: L.cards.top + T.y + 20, s: T.s, table: true }; }
+    return { x: Math.round(clamp(R.left - CW * s - 36, L.zone.l, L.XC - CW * s / 2)), y: L.cards.top + 14, s }; }
   function playCard(uid) { const F = S.fight; if (st.busy || F.done || st.over || st.paused) return; const c = F.hand.find(k => k.uid === uid); if (!c) return;
     if (F.ask) { const i = st.sel.indexOf(uid); if (i >= 0) st.sel.splice(i, 1); else { if (st.sel.length >= F.ask.n) st.sel.shift(); st.sel.push(uid); } qa('.slot').forEach(n => n.classList.toggle('sel', st.sel.includes(+n.dataset.uid))); swap('.gv-ask', askHtml()); return; }
     const slot = slotOf(uid); if (X.refusal(S, c)) return refuse(uid);
@@ -508,17 +579,18 @@ function mount(el, S, opts) {
     if (st.fast || !cw) return render();
     flow(async R => { V = V0; V.me.effort = Math.max(0, V.me.effort - cost); V.hand = V.hand.filter(u => u !== uid); swap('.gv-effort', effortHtml());
       // the card leaves the hand, flies to the middle and lands
-      const from = { x: r0.x, y: r0.y, s: r0.w / CW }, land = { x: Math.round(clamp(mid() - CW / 2, L.me.x + L.me.w + 30, L.W / 2 - CW / 2)), y: L.cards.top + 14, s: 1 }, g = carrier(cw, from); cw.classList.remove('playable', 'lit'); slot.remove(); layHand();
-      await R.run(g, [{ transform: tf(from) }, { transform: tf({ x: land.x - CW * .06, y: land.y - CH * .06 - 10, s: 1.12 }), offset: .72, easing: 'ease-in' }, { transform: tf(land) }], { duration: 220 });
-      if (lit !== V.litany) { V.litany = lit; swap('.gv-lit', litHtml()); bump('.gv-lit'); }
+      const from = { x: r0.x, y: r0.y, s: r0.w / CW }, land = landSpot(), g = carrier(cw, from); cw.classList.remove('playable', 'lit'); slot.remove(); layHand();
+      await R.run(g, [{ transform: tf(from) }, { transform: tf({ x: land.x - CW * land.s * .06, y: land.y - CH * land.s * .06 - 10, s: land.s * 1.12 }), offset: .72, easing: 'ease-in' }, { transform: tf(land) }], { duration: 220 });
+      if (lit !== V.litany) { V.litany = lit; const mk = q('.gv-me .marks'); if (mk) { mk.innerHTML = marksHtml('me', V.me); fitMarks(mk); } bump('.gv-lit'); }
       // what it does
       const c2 = { R, actor: 'me', card: g, times: /"hexTimes"/.test(fxOf(Kd)) }; let ended = null;
       for (const e of ev) { if (e.t === 'play') continue; if (e.t === 'end') { ended = e.how; break; } await step(e, c2); }
       updSide('me'); updSide('foe'); await R.wait(c2.drew ? 100 : 50);
       // and it goes: to the discard pile, or out of the fight
       const out = X.has(Kd, 'once') || X.has(Kd, 'used');
-      if (out) { pop(X.has(Kd, 'used') ? 'Used up' : 'Set aside for this fight', 'word', { k: 'out', x: land.x + CW / 2, y: land.y + 40 }, { rise: 30 }); await R.run(g, [{ transform: tf(land), opacity: 1 }, { transform: tf({ x: land.x, y: land.y - 34, s: 1 }), opacity: 0 }], { duration: 210, easing: 'ease-in' }); }
+      if (out) { pop(X.has(Kd, 'used') ? 'Used up' : 'Set aside for this fight', 'word', { k: 'out', x: land.x + CW * land.s / 2, y: land.y + 40 }, { rise: 30 }); await R.run(g, [{ transform: tf(land), opacity: 1 }, { transform: tf({ x: land.x, y: land.y - 34, s: land.s }), opacity: 0 }], { duration: 210, easing: 'ease-in' }); }
       else if (ended || R.skip) g.remove();
+      else if (land.table) { g.remove(); swap('.gv-foecards', foeCardsHtml(V.noFoe)); }   // on the table the card stays where it landed, until the round ends
       else { g.classList.add('late'); const a = g.animate([{ transform: tf(land), opacity: 1 }, { transform: tf(pileSpot('.gv-disc', .25)), opacity: .25 }], { duration: 230, easing: 'ease-in', fill: 'forwards' }), gone = () => { g.remove(); bump('.gv-disc'); }; a.finished.then(gone, gone); return; }
       if (g.isConnected && out) g.remove(); if (ended) await fall(R, ended); }); }
   function endRound() { const F = S.fight; if (st.busy || F.done || F.ask || st.over || st.paused) return; const V0 = snap(), shown0 = F.foe.shown.map(c => ({ uid: c.uid, id: c.id, gone: !!c.gone })), hand0 = F.hand.map(c => c.uid), hid = hidden();
@@ -592,15 +664,27 @@ function mount(el, S, opts) {
   const onKey = e => { if (!gv.isConnected || covered() || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || '')) return;
     if (st.drag && st.drag.on) { if (e.key === 'Escape') endDrag(false); e.preventDefault(); return; }
     if (st.busy) { if (st.run && (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')) { st.run.stop(); e.preventDefault(); } return; }
-    if (st.over) { if (e.key === 'Escape' && st.over !== 'end') { st.over = null; renderOver(); } return; }
-    if (/^[1-9]$/.test(e.key)) { const c = S.fight.hand[+e.key - 1]; if (c) playCard(c.uid); } else if (e.key === 'e' || e.key === 'E' || (e.key === ' ' && !e.repeat)) { e.preventDefault(); endRound(); } else if (e.key === 'n' || e.key === 'N') nerve(); else if ((e.key === 'c' || e.key === 'C') && o.onCharacter) { e.preventDefault(); character(); } };
+    if (st.over) { if ((e.key === 'Escape' || (st.over === 'foedeck' && (e.key === 'e' || e.key === 'E'))) && st.over !== 'end') { st.over = null; renderOver(); } return; }
+    if (/^[1-9]$/.test(e.key)) { const c = S.fight.hand[+e.key - 1]; if (c) playCard(c.uid); } else if (e.key === ' ' && !e.repeat) { e.preventDefault(); endRound(); } else if (e.key === 'e' || e.key === 'E') { e.preventDefault(); act('foedeck'); } else if (e.key === 'n' || e.key === 'N') nerve(); else if ((e.key === 'c' || e.key === 'C') && o.onCharacter) { e.preventDefault(); character(); } };
   let sizing = 0; const onSize = () => { clearTimeout(sizing); sizing = setTimeout(() => { if (!gv.isConnected) return; if (st.busy && st.run) st.run.stop(); else render(); }, 90); };
+  // What the pointer is on lights what belongs to it: a Wind-up card and the card it prepares light each other, and a plate beside the sum
+  // lights the card it comes from. A card of the hand that rises under the Effort lifts the Effort above itself (and above its note).
+  const lightOff = () => { for (const n of qa('.fc.on, .prep.on')) n.classList.remove('on'); };
+  function liftEffort(slot) { const ef = q('.gv-effort'); let lift = 0;
+    if (ef && slot && !st.busy && !st.drag && !S.fight.ask && !S.fight.done) { const x = parseFloat(slot.style.left) + slot.offsetWidth / 2; if (Math.abs(x - L.effort.cx) < 142 + ef.offsetWidth / 2) { const why = slot.querySelector('.tag.why'); lift = L.lift + (why && why.offsetHeight ? Math.round(why.offsetHeight * 1.25) + 16 : 0); } }
+    st.lift = lift; if (ef) { ef.style.setProperty('--lift', lift + 'px'); ef.classList.toggle('up', lift > 0); } }
+  const onOver = e => { const t = e.target; if (!t || !t.closest) return; const fc = t.closest('.fc.wind'), pr = t.closest('.prep'), ch = t.closest('.fxc[data-fxuid]'), sl = t.closest('.slot'), on = (sel) => { const n = q(sel); if (n) n.classList.add('on'); };
+    lightOff(); if (fc) on(`.prep[data-puid="${fc.dataset.fuid}"]`); if (pr) on(`.fc[data-fuid="${pr.dataset.puid}"]`); if (ch) on(`.fc[data-fuid="${ch.dataset.fxuid}"]`);
+    if (sl !== st.hov) { st.hov = sl; liftEffort(sl); } };
+  const onOut = e => { if (!e.relatedTarget || !main.contains(e.relatedTarget)) { lightOff(); if (st.hov) { st.hov = null; liftEffort(null); } } };
   const onDragStart = e => e.preventDefault();   // the browser's own dragging of pictures and text has no place here
-  gv.addEventListener('pointerdown', onDown, true); gv.addEventListener('click', onClick, true); gv.addEventListener('dragstart', onDragStart); doc.addEventListener('keydown', onKey); root.addEventListener('resize', onSize);
+  gv.addEventListener('pointerdown', onDown, true); gv.addEventListener('click', onClick, true); gv.addEventListener('dragstart', onDragStart); main.addEventListener('mouseover', onOver); main.addEventListener('mouseout', onOut); doc.addEventListener('keydown', onKey); root.addEventListener('resize', onSize);
   // The page has laid something of its own over the fight (pause(true)), or taken it away again (pause(false)): a paused fight takes no keys and no clicks.
   function pause(b) { st.paused = b !== false; if (st.paused) { if (st.drag) endDrag(false, true); K.tip.hide(); } gv.classList.toggle('paused', st.paused); return api; }
   function destroy() { if (st.drag) endDrag(false, true); doc.removeEventListener('keydown', onKey); root.removeEventListener('resize', onSize); clearTimeout(sizing); st.timers.forEach(clearTimeout); if (st.run) st.run.stop(); K.tip.hide(); K.tip.off = false; gv.remove(); }
-  const api = { el: gv, render: () => { if (!st.busy) render(); }, destroy, pause, get paused() { return st.paused; }, get busy() { return st.busy; }, get fast() { return st.fast; }, set fast(b) { st.fast = !!b || still; gv.classList.toggle('fast', st.fast); }, skip: () => { if (st.run) st.run.stop(); } };
+  const api = { el: gv, render: () => { if (!st.busy) render(); }, destroy, pause, get paused() { return st.paused; }, get busy() { return st.busy; }, get fast() { return st.fast; }, set fast(b) { st.fast = !!b || still; gv.classList.toggle('fast', st.fast); }, skip: () => { if (st.run) st.run.stop(); },
+    // the lines the screen is laid on, for a page that wants to show them: the left edge of your column, the right edge of the enemy's, the middle, the feet, the names, the rule of the hand
+    get lines() { return L ? { XL: L.XL, XR: L.XR, XC: L.XC, feet: L.feet, nameY: L.nameY, top: L.top, colW: L.colW, z: L.z } : null; } };
 
   // ------------------------------------------------------------------------------------------------ the first look
   // A fight that has only just begun is dealt out: the enemy's cards are shown, then your hand comes from the draw pile.
