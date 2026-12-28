@@ -1,6 +1,5 @@
 {
- "title": "Dark fantasy: the Retro Dark Fantasy Illustration LoRA",
- "featured": true,
+ "title": "Dark fantasy, first round: the LoRA left alone, and led onto a black ground",
  "note": "The dark fantasy trial: one ready-made LoRA (https://civitai.com/models/1041229, file dark_fantasy_illustration_Flux-000031.safetensors), left alone and led, and the led style at three strengths. Written by make-set.js: change the sentences there and run it again. A prompt is: the trigger word of the LoRA, the frame of the subject's class with the subject set into it, for the led styles the ground and the colours, the mood of the subject, the line about the setting (figures, places, backgrounds and events), and for the led styles a line about plain shapes. {accent} and {mood} come from the subject, in subjects.json.",
  "presets": [
   {

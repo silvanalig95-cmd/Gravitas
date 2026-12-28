@@ -1,0 +1,322 @@
+{
+ "note": "The twenty-six subjects of the second dark fantasy round. A subject names who or what; its setting says where it is and what is behind it; its mood says how it feels and how light it is; its accent names its colours. Gear and followers are square and are shown small.",
+ "world": "The time is the late Middle Ages, in northern Europe.",
+ "classes": {
+  "card": {
+   "label": "Card images",
+   "width": 1024,
+   "height": 1024,
+   "world": true,
+   "frame": "A close view of {subject}, {setting}. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler."
+  },
+  "item": {
+   "label": "Gear (shown small, in a square field)",
+   "width": 1024,
+   "height": 1024,
+   "world": true,
+   "frame": "A close view of a single object: {subject}, {setting}. The object is seen whole, stands in the middle and fills most of the image, clearly lit and boldly drawn; what lies around it is near, dark and simple, so that it reads at a glance even when the image is shown very small.",
+   "view": "tile"
+  },
+  "follower": {
+   "label": "Followers, half-length (shown small, in a square field)",
+   "width": 1024,
+   "height": 1024,
+   "world": true,
+   "frame": "A half-length view, from the waist up, of {subject}, {setting}. The head is in the upper middle of the image and the figure fills most of it, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small.",
+   "view": "tile"
+  },
+  "follower-whole": {
+   "label": "Followers, whole figure, to compare",
+   "width": 1024,
+   "height": 1024,
+   "world": true,
+   "frame": "A full-length view of {subject}, {setting}. The whole figure, from head to foot, stands in the middle and fills the height of the image, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small.",
+   "view": "tile"
+  },
+  "figure": {
+   "label": "Figures",
+   "width": 864,
+   "height": 1152,
+   "world": true,
+   "frame": "A full-length view of {subject}, {setting}. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image."
+  },
+  "place": {
+   "label": "Places (wide banner)",
+   "width": 1536,
+   "height": 640,
+   "world": true,
+   "frame": "A wide, low view of a quiet place with nobody in it: {subject}. The shapes are large and few."
+  },
+  "background": {
+   "label": "Fight backgrounds",
+   "width": 1536,
+   "height": 640,
+   "world": true,
+   "frame": "A very wide view of a quiet place with nobody in it, seen at eye level like a stage: {subject}. The middle of the image is open ground; the things of the place stand at the far left, at the far right and in the distance."
+  },
+  "event": {
+   "label": "Event scenes",
+   "width": 1216,
+   "height": 832,
+   "world": true,
+   "frame": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening."
+  }
+ },
+ "subjects": [
+  {
+   "id": "strike",
+   "class": "card",
+   "seed": 1101,
+   "accent": "deep red and cold steel grey",
+   "mood": "Cold and clear: the steel catches the light.",
+   "subject": "a plain longsword with a straight crossguard and a leather-wrapped grip",
+   "setting": "driven point-first into the trampled earth of a battlefield, with broken spears and a torn banner far behind it under a heavy sky",
+   "tests": "a long thin thing in a square, now with a place around it"
+  },
+  {
+   "id": "raised-shield",
+   "class": "card",
+   "seed": 1102,
+   "accent": "steel blue",
+   "mood": "Steady and stubborn: it has held, and it will hold.",
+   "subject": "a battered knight's shield, flat along the top and pointed at the foot, with a broken-off arrow shaft sticking out of its face",
+   "setting": "propped upright against the stone wall of a gatehouse, with spent arrows lying on the ground around it",
+   "tests": "the first round gave a tree stump and a spear for \"the stump of a broken arrow\""
+  },
+  {
+   "id": "curse",
+   "class": "card",
+   "seed": 1103,
+   "accent": "sickly violet",
+   "mood": "Uncanny and quiet, with very little light.",
+   "subject": "a crude straw doll pierced through by three long iron nails",
+   "setting": "hanging on a cord from a roof beam inside a dark hut, with bundles of dried herbs dim behind it",
+   "tests": "a dark card: the black may stay, but it is the dark of a room"
+  },
+  {
+   "id": "mend",
+   "class": "card",
+   "seed": 1106,
+   "accent": "warm gold and leaf green",
+   "mood": "Gentle and warm, in soft daylight: an image of care.",
+   "subject": "a healer's two hands winding a clean linen bandage round a wounded forearm",
+   "setting": "over a rough wooden table with a bowl of water and a bundle of herbs on it, in a room lit by a window",
+   "tests": "a light card; hands"
+  },
+  {
+   "id": "vigil",
+   "class": "card",
+   "seed": 1107,
+   "accent": "warm candle gold",
+   "mood": "Calm and hopeful: one small warm light holding a large dark at bay.",
+   "subject": "a single thick candle burning, wax run down its side, with a small wooden cross leaning beside it",
+   "setting": "on the stone ledge of a chapel wall, with the dark of the nave behind it",
+   "tests": "light inside the dark"
+  },
+  {
+   "id": "hound",
+   "class": "card",
+   "seed": 1104,
+   "accent": "ochre brown",
+   "mood": "Loyal and alert, in plain daylight.",
+   "subject": "a lean war hound with a studded leather collar, standing in profile with its head up and its ears pricked",
+   "setting": "on a windswept heath, with low hills and a grey sky behind it",
+   "tests": "a beast; the first round set it on a flat red ground"
+  },
+  {
+   "id": "reliquary",
+   "class": "item",
+   "seed": 3102,
+   "accent": "tarnished bronze and bone white",
+   "mood": "Solemn and precious, glinting softly.",
+   "subject": "a small reliquary, a house-shaped casket of gilded bronze on four short feet, with a round crystal window in its front and a single finger bone to be seen behind the crystal",
+   "setting": "standing on an embroidered altar cloth, with the dark of a chapel behind it",
+   "tests": "the first round gave a pot on legs: now the shape is named"
+  },
+  {
+   "id": "tonic",
+   "class": "item",
+   "seed": 3103,
+   "accent": "clear green and warm gold",
+   "mood": "Clean and bright: the glass catches the light.",
+   "subject": "a small round flask of thick green glass, stoppered with a cork and sealed with wax, half full of a clear tonic, with a sprig of dried herbs tied to its neck",
+   "setting": "standing on a wooden shelf among dim jars and bundles of herbs",
+   "tests": "glass and liquid; worked in the first round"
+  },
+  {
+   "id": "arming-sword",
+   "class": "item",
+   "seed": 3104,
+   "accent": "cold steel grey and brown leather",
+   "mood": "Plain and well kept: a working blade.",
+   "subject": "a short arming sword in a worn leather scabbard, with its belt wound around it",
+   "setting": "lying across a rough wooden table, lit by a candle that stands out of view",
+   "tests": "a long thing in a small square: does it still read"
+  },
+  {
+   "id": "lantern",
+   "class": "item",
+   "seed": 3105,
+   "accent": "warm lantern yellow and black iron",
+   "mood": "A small steady light in a dark place.",
+   "subject": "a hooded iron lantern with a window of horn and a small flame burning inside it",
+   "setting": "hanging from an iron hook on a timber post, with the dark of a stable behind it",
+   "tests": "a thing that gives light"
+  },
+  {
+   "id": "boots",
+   "class": "item",
+   "seed": 3106,
+   "accent": "brown leather and ember orange",
+   "mood": "Homely and worn: they have walked a long way.",
+   "subject": "a pair of worn leather riding boots, mended at the toe",
+   "setting": "standing side by side on the flagstones before a hearth, with a low fire glowing behind them",
+   "tests": "a plain, dull thing: does it stay worth looking at"
+  },
+  {
+   "id": "tooth-charm",
+   "class": "item",
+   "seed": 3107,
+   "accent": "bone white and dull silver",
+   "mood": "Small, old and a little sinister.",
+   "subject": "a charm made of a wolf's tooth bound in silver wire, on a leather cord",
+   "setting": "lying on a fold of dark wool cloth",
+   "tests": "a very small thing made large"
+  },
+  {
+   "id": "torchbearer",
+   "class": "follower",
+   "seed": 6101,
+   "accent": "torch orange and deep blue",
+   "mood": "Watchful, and brave for his age, lit warm by his own torch.",
+   "subject": "a torchbearer, a thin boy of twelve with cropped hair, in a patched wool tunic too big for him, holding a burning torch up beside his head",
+   "setting": "on a road at night, with the dark of a wood behind him",
+   "tests": "a child who is not sweet; a light held near the face"
+  },
+  {
+   "id": "hired-blade",
+   "class": "follower",
+   "seed": 6102,
+   "accent": "rust red and steel grey",
+   "mood": "Hard and unimpressed: he is waiting to be paid.",
+   "subject": "a hired blade, a scarred man of forty with a broken nose and a short grey beard, in a padded jack with a mail collar, one hand resting on the hilt of the sword at his hip",
+   "setting": "in the doorway of a tavern, with the lit room dim behind him",
+   "tests": "a hard face that is not a villain's"
+  },
+  {
+   "id": "pilgrim",
+   "class": "follower",
+   "seed": 6103,
+   "accent": "dusty grey and pale gold",
+   "mood": "Tired and steady, in mild daylight: someone good to walk beside.",
+   "subject": "a pilgrim, a weathered woman of fifty in a broad-brimmed hat with a scallop shell pinned to it and a grey travelling cloak, both hands on the head of her staff",
+   "setting": "on an open road by day, with low hills behind her",
+   "tests": "a plain woman of fifty; a light follower"
+  },
+  {
+   "id": "torchbearer-whole",
+   "class": "follower-whole",
+   "seed": 6101,
+   "accent": "torch orange and deep blue",
+   "mood": "Watchful, and brave for his age, lit warm by his own torch.",
+   "subject": "a torchbearer, a thin boy of twelve with cropped hair, in a patched wool tunic too big for him, holding a burning torch up beside his head",
+   "setting": "standing on a road at night, with the dark of a wood behind him",
+   "tests": "the same follower from head to foot, to set beside the half-length one: which reads better small"
+  },
+  {
+   "id": "revenant-knight",
+   "class": "figure",
+   "seed": 2101,
+   "accent": "cold steel blue",
+   "mood": "Cold and still: he has stood here a long time, and a faint light lies on the steel.",
+   "subject": "a revenant knight, a dead man in rusted plate armour with the visor shut and a torn surcoat hanging from his shoulders, both hands resting on the pommel of a notched longsword set point down before him",
+   "setting": "standing among the leaning stones of an old graveyard at night, with a ruined chapel dim behind him",
+   "tests": "a dark figure; armour; hands on a hilt"
+  },
+  {
+   "id": "bog-witch",
+   "class": "figure",
+   "seed": 2103,
+   "accent": "marsh green and violet",
+   "mood": "Sly and unsettling, in a dim marsh light.",
+   "subject": "a bog-witch, an old woman with a lined, hard face and lank grey hair, in layers of wet rags hung with roots and small bones, barefoot, bent over a crooked staff",
+   "setting": "standing at the edge of a marsh at dusk, with reeds and dead trees in the mist behind her",
+   "tests": "an old, plain woman"
+  },
+  {
+   "id": "ferryman",
+   "class": "figure",
+   "seed": 2102,
+   "accent": "river green, with the warm yellow of a lantern",
+   "mood": "Patient and weary, lit from below by his lantern.",
+   "subject": "an old ferryman, gaunt and stooped, in a hood and a long patched coat, with a tall ferry pole in one hand and an iron lantern hanging from the other",
+   "setting": "standing on the planks of his flat ferry at night, with a wide misty river behind him",
+   "tests": "two hands holding two things; the first round set him before a blank pale ground"
+  },
+  {
+   "id": "lay-sister",
+   "class": "figure",
+   "seed": 2104,
+   "accent": "white and soft blue, with a little warm gold",
+   "mood": "Bright and kind: clear daylight on white linen, someone people are glad to see.",
+   "subject": "a lay sister of a hospital order, a woman of middle years with a calm, kind, weathered face, in a plain grey habit with a white linen veil and apron, her sleeves rolled to the elbow, holding a wide pewter basin of water in both hands",
+   "setting": "standing in the cloister of a hospital by day, with stone arches and a sunlit garden behind her",
+   "tests": "a figure of hope; the first round gave a pale margin and a basket for the basin"
+  },
+  {
+   "id": "knight-errant",
+   "class": "figure",
+   "seed": 2105,
+   "accent": "warm gold and deep red",
+   "mood": "Upright and resolute, in clear morning light: a man others would follow.",
+   "subject": "a knight errant, a lean man of thirty with a short beard, bareheaded, in worn mail under a plain surcoat, his helm under one arm and the other hand resting on the hilt of the sword at his hip",
+   "setting": "standing on a road at sunrise, with open fields and a far church tower behind him",
+   "tests": "a hero; the first round gave a white frame all round"
+  },
+  {
+   "id": "barrow-field",
+   "class": "place",
+   "seed": 4101,
+   "accent": "night blue and bone white",
+   "mood": "Silent and cold, under moonlight.",
+   "subject": "a field of low grave mounds and leaning stone crosses under a full moon, with one bare dead tree at the right and empty moorland as far as the horizon",
+   "tests": "the first round put the skyline of a modern city on the horizon"
+  },
+  {
+   "id": "abbey-garden",
+   "class": "place",
+   "seed": 4103,
+   "accent": "leaf green and warm gold",
+   "mood": "Peaceful and sunlit: a safe place, a rest on a hard road.",
+   "subject": "the walled herb garden of an abbey on a summer morning, with beds of herbs in neat rows, a stone well, one old apple tree in fruit, and the arches of the cloister behind",
+   "tests": "a light place; worked in the first round"
+  },
+  {
+   "id": "town-lanes",
+   "class": "background",
+   "seed": 4102,
+   "accent": "rust orange and slate blue",
+   "mood": "Tired and quiet, in the last light of the day.",
+   "subject": "the back lanes of a poor market town at dusk, with leaning timber houses at both sides, an empty mud street between them, and a covered well in the distance",
+   "tests": "a stage with an empty middle; worked in the first round"
+  },
+  {
+   "id": "plague-cart",
+   "class": "event",
+   "seed": 5101,
+   "accent": "dull red and ash grey",
+   "mood": "Grim and hushed, under a heavy sky.",
+   "subject": "a plague cart stopped before a village door marked with a painted cross, two hooded bearers lifting a shrouded body onto it, and a child watching from the next doorway",
+   "tests": "a dark scene; several people doing one thing"
+  },
+  {
+   "id": "harvest-table",
+   "class": "event",
+   "seed": 5102,
+   "accent": "warm gold and autumn orange",
+   "mood": "Glad and warm, in late afternoon sun: a good day in a hard year.",
+   "subject": "a harvest supper in a village yard, with a long trestle table under an old oak, six villagers sitting at it passing bread and a jug, and an old man standing at its end playing a fiddle",
+   "tests": "a light scene"
+  }
+ ]
+}

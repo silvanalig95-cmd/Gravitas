@@ -232,8 +232,9 @@ function Get-Prompt($StyleRow, $SubjectRow) {
     if ($class.world -and $subjectsFile.world) { $parts += "$($subjectsFile.world)" }
     if ($StyleRow.style_end) { $parts += "$($StyleRow.style_end)" }
     $text = (($parts | Where-Object { $_ }) -join ' ')
-    # What belongs to the subject and not to the style: its ground, its colour, its mood (how light or dark, how it feels).
-    $text = $text.Replace('{ground}', "$($SubjectRow.ground)").Replace('{accent}', "$($SubjectRow.accent)").Replace('{mood}', "$($SubjectRow.mood)")
+    # What belongs to the subject and not to the style: its ground, its colour, its mood (how light or dark, how it feels),
+    # and its setting (where it is and what is behind it).
+    $text = $text.Replace('{ground}', "$($SubjectRow.ground)").Replace('{accent}', "$($SubjectRow.accent)").Replace('{mood}', "$($SubjectRow.mood)").Replace('{setting}', "$($SubjectRow.setting)")
     return ($text -replace '\s+', ' ').Trim()
 }
 
@@ -467,11 +468,17 @@ function Game-View($Job, [string]$Source, [string]$Title, $Tint = $null) {
     # The picture as the game would show it, by the class of the subject; with a tint, as a two-tone print in its colours.
     $img = '<img src="' + (Html $Source) + '" alt="">'
     if ($Tint) { $img = '<span class="tint" style="background:' + $Tint.box + '">' + $img + '<i style="background:' + $Tint.dark + '"></i></span>' }
-    switch ($Job.Class) {
+    # A class may name the view it is shown in ("view" in subjects.json); without one, its own name decides.
+    $view = "$($Job.Class)"
+    $classRow = $subjectsFile.classes.PSObject.Properties[$view]
+    if ($classRow -and $classRow.Value.view) { $view = "$($classRow.Value.view)" }
+    switch ($view) {
         'card'       { return '<div class="card">' + $img + '<div class="fade"></div><div class="name">' + (Html $Title) + '</div><div class="text">The rules of the card stand here.</div><div class="gem"></div></div>' }
         'figure'     { return '<div class="niche">' + $img + '</div>' }
         'follower'   { return '<div class="niche">' + $img + '</div>' }
         'item'       { return '<div class="tile">' + $img + '</div>' }
+        'tile'       { return '<div class="tile">' + $img + '</div>' }
+        'niche'      { return '<div class="niche">' + $img + '</div>' }
         'place'      { return '<div class="banner">' + $img + '</div>' }
         'background' { return '<div class="stage">' + $img + '<div class="veil"></div></div>' }
         default      { return '<div class="scene">' + $img + '</div>' }

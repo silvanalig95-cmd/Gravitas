@@ -1,0 +1,94 @@
+{
+ "title": "Dark fantasy, second round: a setting behind everything, no blank grounds, no margins",
+ "featured": true,
+ "note": "The second dark fantasy round: the chosen LoRA (https://civitai.com/models/1041229, file dark_fantasy_illustration_Flux-000031.safetensors) at strength 1, with prompts that give every subject a setting. Written by make-set.js: change the sentences there and run it again. A prompt is: the trigger word of the LoRA, the frame of the subject's class with the subject and its setting set into it, in the second style the colours of the subject, its mood, the line about the time and the country, and the line that the scene goes on past the edges. {setting}, {accent} and {mood} come from the subject, in subjects.json.",
+ "presets": [
+  {
+   "label": "Second look: a setting behind everything, every subject",
+   "styles": [
+    "scene"
+   ]
+  },
+  {
+   "label": "The same with the colours named, every subject",
+   "styles": [
+    "scene-colour"
+   ]
+  },
+  {
+   "label": "Gear and followers only (the small squares), both ways",
+   "styles": [
+    "scene",
+    "scene-colour"
+   ],
+   "subjects": [
+    "reliquary",
+    "tonic",
+    "arming-sword",
+    "lantern",
+    "boots",
+    "tooth-charm",
+    "torchbearer",
+    "hired-blade",
+    "pilgrim",
+    "torchbearer-whole"
+   ]
+  }
+ ],
+ "styles": [
+  {
+   "id": "scene",
+   "label": "A setting behind everything",
+   "about": "Every subject in its place: a setting behind single things, the frame of its kind, its mood. Nothing about colour: the LoRA chooses.",
+   "style": "",
+   "style_end": "The scene continues beyond every edge of the image.",
+   "negative": "",
+   "frames": {
+    "card": "A close view of {subject}, {setting}. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. {mood}",
+    "item": "A close view of a single object: {subject}, {setting}. The object is seen whole, stands in the middle and fills most of the image, clearly lit and boldly drawn; what lies around it is near, dark and simple, so that it reads at a glance even when the image is shown very small. {mood}",
+    "follower": "A half-length view, from the waist up, of {subject}, {setting}. The head is in the upper middle of the image and the figure fills most of it, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small. {mood}",
+    "follower-whole": "A full-length view of {subject}, {setting}. The whole figure, from head to foot, stands in the middle and fills the height of the image, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small. {mood}",
+    "figure": "A full-length view of {subject}, {setting}. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. {mood}",
+    "place": "A wide, low view of a quiet place with nobody in it: {subject}. The shapes are large and few. {mood}",
+    "background": "A very wide view of a quiet place with nobody in it, seen at eye level like a stage: {subject}. The middle of the image is open ground; the things of the place stand at the far left, at the far right and in the distance. {mood}",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. {mood}"
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "strength": 1,
+      "trigger": "dark_fantasy_illustration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "scene-colour",
+   "label": "The same, colours named",
+   "about": "The same, with the colours of the subject named. Does naming them steer the image, and is that better or worse than leaving the LoRA to it?",
+   "style": "",
+   "style_end": "The scene continues beyond every edge of the image.",
+   "negative": "",
+   "frames": {
+    "card": "A close view of {subject}, {setting}. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. The colours are few and strong: {accent}, with deep black shadows. {mood}",
+    "item": "A close view of a single object: {subject}, {setting}. The object is seen whole, stands in the middle and fills most of the image, clearly lit and boldly drawn; what lies around it is near, dark and simple, so that it reads at a glance even when the image is shown very small. The colours are few and strong: {accent}, with deep black shadows. {mood}",
+    "follower": "A half-length view, from the waist up, of {subject}, {setting}. The head is in the upper middle of the image and the figure fills most of it, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small. The colours are few and strong: {accent}, with deep black shadows. {mood}",
+    "follower-whole": "A full-length view of {subject}, {setting}. The whole figure, from head to foot, stands in the middle and fills the height of the image, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small. The colours are few and strong: {accent}, with deep black shadows. {mood}",
+    "figure": "A full-length view of {subject}, {setting}. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. The colours are few and strong: {accent}, with deep black shadows. {mood}",
+    "place": "A wide, low view of a quiet place with nobody in it: {subject}. The shapes are large and few. The colours are few and strong: {accent}, with deep black shadows. {mood}",
+    "background": "A very wide view of a quiet place with nobody in it, seen at eye level like a stage: {subject}. The middle of the image is open ground; the things of the place stand at the far left, at the far right and in the distance. The colours are few and strong: {accent}, with deep black shadows. {mood}",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. The colours are few and strong: {accent}, with deep black shadows. {mood}"
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "strength": 1,
+      "trigger": "dark_fantasy_illustration"
+     }
+    ]
+   }
+  }
+ ]
+}

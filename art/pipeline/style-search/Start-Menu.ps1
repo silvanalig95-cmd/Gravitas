@@ -5,7 +5,7 @@ Started by Start.cmd (a double-click). Nothing is typed but numbers; Enter alone
 It reads the same files as Run-StyleSearch.ps1: styles.json and subjects.json beside it (the first search) and in
 every folder of sets\ (a set). A styles.json may carry, for this menu only:
   "title"     one line that says what the set is
-  "featured"  true: this set is offered first until another was used
+  "featured"  true: this set is offered first until it has been run once; after that, the set used last is
   "presets"   ready choices: [ { "label": "...", "styles": [ids], "subjects": [ids], "count": 1 } ]  (each part may be left out)
 What was chosen last is kept in out\menu-last.json, so that a run can be gone on with.
 It changes nothing itself: everything is done by Run-StyleSearch.ps1, which it starts with the parameters it shows.
@@ -173,6 +173,8 @@ while ($true) {
     $default = 1
     $found = $false
     for ($i = 0; $i -lt $sets.Count; $i++) { if ($last.set -and $sets[$i].key -eq $last.set) { $default = $i + 1; $found = $true } }
+    # a featured set that has never been run comes before the set used last: it is the new thing to try
+    for ($i = $sets.Count - 1; $i -ge 0; $i--) { if ($sets[$i].styles.featured -and -not $last.runs.PSObject.Properties[$sets[$i].key]) { $default = $i + 1; $found = $true } }
     if (-not $found) { for ($i = $sets.Count - 1; $i -ge 0; $i--) { if ($sets[$i].styles.featured) { $default = $i + 1 } } }
     for ($i = 0; $i -lt $sets.Count; $i++) {
         $title = "$($sets[$i].styles.title)"

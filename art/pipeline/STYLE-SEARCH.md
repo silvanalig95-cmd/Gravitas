@@ -88,6 +88,11 @@ Two things a set's `styles.json` may hold (the main one may too):
 - **A LoRA of the style's own.** A style with `"loras": { "flux1-dev": [ { "name": "file.safetensors", "strength": 1, "trigger": "its trigger words" } ] }` is always painted with that LoRA, the trigger words set before the prompt; `-Loras` is not needed. It is painted only with the models it names a LoRA for. If ComfyUI does not have the file, the style is skipped, with a line that says which file belongs in `models\loras`. A style may also carry `"settings"` (for example `{ "guidance": 3.0 }`), which are laid over those of the model, and `"about"`, a sentence shown on its sheet.
 - **Tints.** A list at the top of the file, `"tints": [ { "id": "blood", "label": "Attack: blood red", "dark": "#4a1012", "light": "#ecdcc0" } ]`. The run then gets one page more, `tints_<model>.html`, linked from `index.html`: every picture as it was painted and, beside it, as a two-tone print in each tint, at the size of the game. The black of the picture becomes `dark`, the white becomes `light`, greys lie between. The browser does this while it draws the page; no picture file is changed.
 
+Two things a set's `subjects.json` may hold:
+
+- **A setting for a subject.** `"setting": "lying across a rough wooden table, lit by a candle that stands out of view"` on a subject is set in wherever a frame says `{setting}`, as `{mood}` and `{accent}` are. It says where the subject is and what is behind it, so that nothing is painted on a blank ground.
+- **A view for a class.** `"view": "tile"` on a class makes the sheets show its pictures as the small square field of an inventory (96 points), whatever the class is called; `"niche"` shows them as an upright figure. Without it the name of the class decides, as before.
+
 The purpose of the tint page is the question of backgrounds. A model asked for "a blood-red ground" gives a different red, a different texture and a different edge every time. If the pictures are painted in plain black and white instead, the game can give them any ground and any ink in the same way the page does, and then the ground is the same on every card by construction. The page shows whether a style survives that.
 
 How the tint is made, for whoever builds it into the game (the rules are in the `<style>` of every sheet, under `.tint`): a box with `isolation: isolate` whose background is (light - dark) / (1 - dark), worked out for red, green and blue separately; in it the picture with `filter: grayscale(1) contrast(1.15)` and `mix-blend-mode: multiply`; over it a layer whose background is `dark`, with `mix-blend-mode: screen`. With that box colour black comes out as exactly `dark` and white as exactly `light` (measured in Chrome on a black, white and grey test picture). `light` has to be lighter than `dark` in each of red, green and blue.
@@ -156,6 +161,35 @@ The menu offers three ready choices: a first look (`free` and `led`, every subje
 
 **What to look for.** Whether the light subjects (`mend`, `vigil`, `lay-sister`, `knight-errant`, `tonic`, `abbey-garden`, `harvest-table`) come out light and kind in this style, or are pulled dark. Whether `led` holds the black ground and the named colours across all cards, items and figures. Whether the lay sister is a plain woman of middle years and the bog-witch an old one. Whether hands, the hound and the reliquary hold up. Whether the wide pictures keep an open middle. Whether anything turns comic.
 
+**What came of it.** The designer painted the first look and chose this style: "This is absolutely the style I want to go for." The LoRA at strength 1 holds its manner over cards, figures, places and scenes, light subjects and dark ones alike; faces did not turn towards a comic manner. What the eighteen `free` pictures showed about the prompts, not the style:
+
+- **A single thing asked for "alone" gets a blank ground**, and a different one each time: the sword on slate grey, the shield on white, the hound on flat red, the curse and the reliquary on black. On the dark ones it passes; on the others it looks unfinished.
+- **Two of the five figures had a pale margin** (the lay sister at the sides, the knight errant all round), and two had a black line down each side. The places and the scenes filled the whole image every time.
+- **Every figure stood before a timber or stone wall.** The line about the setting named "wool, linen, leather, iron, timber and stone", and the last two became the background.
+- **Words with two meanings went wrong**: "the stump of a broken arrow" gave a tree stump and a whole spear; "a reliquary" with only its material named gave a pot on legs; the sister's basin came as a basket. The barrow field got the skyline of a modern city on its horizon.
+
+#### The dark fantasy trial, second round
+
+`sets\dark-fantasy-2\` keeps the LoRA at strength 1 and changes how the pictures are asked for. The style is no longer in question; the question is whether the same few sentences give a usable picture for every kind of asset.
+
+**The rules of the prompts**, each of which answers one of the faults above:
+
+- **Every subject has a setting.** A card or a piece of gear is no longer "alone": it is somewhere that fits it (a sword driven into the earth of a battlefield, a flask on a shelf of jars, boots before a hearth), named in `setting` beside the subject. A figure stands in a place of its own (the revenant among gravestones, the ferryman on his ferry, the sister in a cloister), so that figures do not all get the same wall.
+- **How much the setting may show depends on where the picture is used.** A card picture is the freest: its subject is large and the brightest thing, and the scene around it may be seen. Gear and followers will mostly be seen as a small square in the inventory: the thing fills most of the image, is seen whole and boldly drawn, and what is around it is "near, dark and simple, so that it reads at a glance even when the image is shown very small". The sheets show these two classes at 96 points.
+- **Nothing names a picture.** No "picture", "print", "border" or "frame" stands in any prompt, because a model asked for a print paints the sheet it is printed on. Every prompt ends with "The scene continues beyond every edge of the image."
+- **No borders are asked for.** A line down the sides came in two of five figures and cannot be had on demand; a border that is the same on every picture has to be drawn by the game, around the picture. A margin that still comes is cut off when the pictures are brought into the game (section 7).
+- **The world line names the time and the country only**: "The time is the late Middle Ages, in northern Europe." Materials belong to the subject that is made of them.
+- **A thing with an unusual shape is described, not only named** (the reliquary is "a house-shaped casket of gilded bronze on four short feet, with a round crystal window in its front").
+
+Two styles, twenty-six subjects, 52 pictures:
+
+- `scene`: trigger word, the frame of the class with the subject and its setting, the mood. Nothing about colour.
+- `scene-colour`: the same, with "The colours are few and strong: {accent}, with deep black shadows." Whether naming the colours of a subject steers the picture, and whether that is worth having.
+
+The subjects are the eighteen of the first round with their settings, four more pieces of gear (`arming-sword`, `lantern`, `boots`, `tooth-charm`) and three followers (`torchbearer`, `hired-blade`, `pilgrim`), half-length in a square. `torchbearer-whole` is the same boy from head to foot in the same square, to see which of the two reads better small.
+
+**What to look for.** No blank ground and no margin anywhere. Gear and followers at 96 points: is it clear at once what each is, and is the setting quiet enough behind it? The five figures: does each have its own place, and is the figure still the first thing seen? The three faults of wording (the shield, the reliquary, the basin). Of the two styles: which gives the more even set.
+
 ## 2. What is untested
 
 - **Of the main search no picture has been seen**, and of the woodcut trial fifteen. ComfyUI cannot be reached from where this is written. The style words of the main search are a first attempt by description alone; expect to change them after the first sheets.
@@ -171,6 +205,7 @@ The menu offers three ready choices: a first look (`free` and `led`, every subje
 - **The two Z-Image workflows in `workflows\` were written by hand and have never run.** They are from memory of ComfyUI's templates (the text encoder's type `lumina2`, the `ModelSamplingAuraFlow` box with shift 3); if a box or a value is wrong, the script says which, and the cure is to export the template yourself (section 5).
 - **How ComfyUI exports its newer templates** (which pack their boxes into a subgraph) is assumed, not seen: that Export (API) writes them out flat.
 - **The model facts in section 3** come from web pages read on 28 December 2026. What was read on the makers' own pages is marked; the rest is third-party and marked as such.
+- **The second dark fantasy round has not been painted.** Its prompts were written from what the first round showed; whether a named setting ends the blank grounds and the margins is what the round is for. Under the stand-in ComfyUI all 26 jobs of the `scene` style ran and the sheets were written.
 
 ## 3. The models
 
@@ -531,6 +566,8 @@ Words alone will drift. Three things hold a style, in rising order of effort:
 3. **A style LoRA of your own**, as for Rimfolk (trained there from 47 pictures): paint about forty pictures in the chosen style, keep only the best and most alike, and train on them. Z-Image base, FLUX 3 Klein base and Krea 2 Raw are each described by their makers as the model to train on, with the LoRA then used on the fast version; Ostris' AI Toolkit is named for all three. This is the reliable road, and it is the one already walked once. The ready-made LoRAs of section 3 are the cheap first try before it; for the shadow play nothing ready-made was found, so there this road is the likely one.
 
 The readable-at-card-size test stays in place throughout: every sheet shows the picture in the card.
+
+**Margins and borders.** When the pictures are brought into the game, each is checked for a margin: a band of one plain colour along an edge (the pale paper of the first dark fantasy round) is cut off, and the picture is then cropped to the shape of its field. A border around a picture is drawn by the game, not painted, so that it is the same on every one. This step is not built yet.
 
 ## 8. Sources
 
