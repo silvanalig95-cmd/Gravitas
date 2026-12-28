@@ -107,7 +107,8 @@ a finished picture where there is one and its placeholder everywhere else.
 ## Send the pictures to GitHub
 
 1. Open **GitHub Desktop**. It lists the new and the changed files in `art\final`.
-2. Write a short summary, press **Commit to main**, then **Push origin**.
+2. Write a short summary, press the blue **Commit to ...** button (it names the branch you are on; stay on the
+   branch you started the program from), then **Push origin**.
 
 From then on the pictures are part of the game. The same steps are on the page under **How the pictures reach the
 game**.
