@@ -257,4 +257,6 @@ SH.flow = () => `<section class="sheet" style="width:1676px">${head('How the scr
     ${fstep(2, '15-place-map.png', 'The place', 'Its law, and a short map. You choose a way through: a place to go, then a fight, in turn.')}<span class="farrow">→</span>
     <div class="fcol">${fstep('3', '16-place-doors.png', 'A place to go', 'Three doors, one service, or something unknown.')}<div class="t-label" style="text-align:center">or</div>${fstep('3', '10-fight.png', 'A fight', 'Which fight is your choice. Whether is not.')}</div></div>
   <div class="fact" style="max-width:none">After each step you are back on the map of the place. The fight at the way out ends the stay, and three roads lead on.</div></section>`;
+// ---- previews of work in progress (previews.js, ?s=p-…): added here so that the line below stays last
+if (typeof PREVIEWS !== 'undefined') Object.assign(SH, PREVIEWS);
 document.getElementById('app').innerHTML = (SH[SHEET] || SH.frames)();
