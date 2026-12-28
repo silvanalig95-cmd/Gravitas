@@ -1,0 +1,173 @@
+{
+ "note": "The woodcut trial: one ready-made LoRA (https://civitai.com/models/1131503), three ways to treat the ground behind the subject, each at two strengths. Written by make-set.js: change the sentences there and run it again. A prompt is: the trigger words of the LoRA, style, the frame of the subject's class with the subject set into it and the words about the ground after it, the line about the world (figures, places, scenes), style_end. tints: how the game would colour a black-and-white picture.",
+ "tints": [
+  {
+   "id": "bone",
+   "label": "Bone on warm black",
+   "dark": "#14110f",
+   "light": "#dccfb6"
+  },
+  {
+   "id": "blood",
+   "label": "Attack: blood red",
+   "dark": "#4a1012",
+   "light": "#ecdcc0"
+  },
+  {
+   "id": "steel",
+   "label": "Guard: steel blue",
+   "dark": "#14283a",
+   "light": "#d8e0e2"
+  },
+  {
+   "id": "violet",
+   "label": "Curse: violet",
+   "dark": "#2b1638",
+   "light": "#d9d2c4"
+  },
+  {
+   "id": "bronze",
+   "label": "Gear: bronze",
+   "dark": "#2a1d10",
+   "light": "#d2b27a"
+  }
+ ],
+ "styles": [
+  {
+   "id": "free",
+   "label": "Ground left to the LoRA, full strength",
+   "about": "No word about the ground: what the LoRA does when left alone. The yardstick for the other two.",
+   "style": "A black-and-white woodcut print, cut with a knife into a plank of wood and printed in black ink: bold angular lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. Pure black and pure white only, and the print fills the whole picture to its edges.",
+   "negative": "",
+   "frames": {},
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 1,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper",
+   "label": "Black on bare paper, full strength",
+   "about": "The subject in black on empty white paper. The game lays it on any paper or colour.",
+   "style": "A black-and-white woodcut print, cut with a knife into a plank of wood and printed in black ink: bold angular lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. Pure black and pure white only, and the print fills the whole picture to its edges.",
+   "negative": "",
+   "frames": {
+    "card": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}. It is printed in black on bare white paper, and around it is only empty paper.",
+    "item": "A single object, alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. It is printed in black on bare white paper, and around it is only empty paper.",
+    "figure": "One whole standing figure, from head to foot, alone in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture. The figure is printed in black on bare white paper: behind it and around it is only empty paper, with a few short cut lines under the feet for the ground.",
+    "place": "A wide, low view of an empty, deserted place: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. Printed in black on white paper: the sky is bare paper with a few long cut lines, and the land and the things on it are black.",
+    "background": "A very wide view of an empty, deserted place, seen at eye level like a stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. Printed in black on white paper: the sky is bare paper, and the lower third of the picture is plain ground in a few cut lines.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. Printed in black on white paper: the sky and the open ground are left as bare paper."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 1,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "black",
+   "label": "White cut out of black, full strength",
+   "about": "The whole ground solid black, the subject cut out of it in white. The game gives the black any colour.",
+   "style": "A black-and-white woodcut print, cut with a knife into a plank of wood and printed in black ink: bold angular lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. Pure black and pure white only, and the print fills the whole picture to its edges.",
+   "negative": "",
+   "frames": {
+    "card": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}. The ground of the whole picture is solid black: the thing is cut out of the black in white lines and white shapes, and around it is only black.",
+    "item": "A single object, alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The ground of the whole picture is solid black: the object is cut out of the black in white lines and white shapes, and around it is only black.",
+    "figure": "One whole standing figure, from head to foot, alone in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture. The ground of the whole picture is solid black: the figure is cut out of the black in white lines and white shapes, lit from the upper left, and around it is only black.",
+    "place": "A wide, low view of an empty, deserted place: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. A night print: sky and land are solid black, and the shapes are picked out of the black in white lines and white edges, as by moonlight.",
+    "background": "A very wide view of an empty, deserted place, seen at eye level like a stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. A night print: mostly solid black, the shapes picked out of it in white lines, and the lower third of the picture is plain black ground.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. A night print: mostly solid black, with the figures and things cut out of it in white lines and white shapes."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 1,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "free-soft",
+   "label": "Ground left to the LoRA, strength 0.75",
+   "about": "No word about the ground: what the LoRA does when left alone. The yardstick for the other two.",
+   "style": "A black-and-white woodcut print, cut with a knife into a plank of wood and printed in black ink: bold angular lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. Pure black and pure white only, and the print fills the whole picture to its edges.",
+   "negative": "",
+   "frames": {},
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.75,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper-soft",
+   "label": "Black on bare paper, strength 0.75",
+   "about": "The subject in black on empty white paper. The game lays it on any paper or colour.",
+   "style": "A black-and-white woodcut print, cut with a knife into a plank of wood and printed in black ink: bold angular lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. Pure black and pure white only, and the print fills the whole picture to its edges.",
+   "negative": "",
+   "frames": {
+    "card": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}. It is printed in black on bare white paper, and around it is only empty paper.",
+    "item": "A single object, alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. It is printed in black on bare white paper, and around it is only empty paper.",
+    "figure": "One whole standing figure, from head to foot, alone in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture. The figure is printed in black on bare white paper: behind it and around it is only empty paper, with a few short cut lines under the feet for the ground.",
+    "place": "A wide, low view of an empty, deserted place: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. Printed in black on white paper: the sky is bare paper with a few long cut lines, and the land and the things on it are black.",
+    "background": "A very wide view of an empty, deserted place, seen at eye level like a stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. Printed in black on white paper: the sky is bare paper, and the lower third of the picture is plain ground in a few cut lines.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. Printed in black on white paper: the sky and the open ground are left as bare paper."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.75,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "black-soft",
+   "label": "White cut out of black, strength 0.75",
+   "about": "The whole ground solid black, the subject cut out of it in white. The game gives the black any colour.",
+   "style": "A black-and-white woodcut print, cut with a knife into a plank of wood and printed in black ink: bold angular lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. Pure black and pure white only, and the print fills the whole picture to its edges.",
+   "negative": "",
+   "frames": {
+    "card": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}. The ground of the whole picture is solid black: the thing is cut out of the black in white lines and white shapes, and around it is only black.",
+    "item": "A single object, alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The ground of the whole picture is solid black: the object is cut out of the black in white lines and white shapes, and around it is only black.",
+    "figure": "One whole standing figure, from head to foot, alone in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture. The ground of the whole picture is solid black: the figure is cut out of the black in white lines and white shapes, lit from the upper left, and around it is only black.",
+    "place": "A wide, low view of an empty, deserted place: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. A night print: sky and land are solid black, and the shapes are picked out of the black in white lines and white edges, as by moonlight.",
+    "background": "A very wide view of an empty, deserted place, seen at eye level like a stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. A night print: mostly solid black, the shapes picked out of it in white lines, and the lower third of the picture is plain black ground.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. A night print: mostly solid black, with the figures and things cut out of it in white lines and white shapes."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.75,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  }
+ ]
+}

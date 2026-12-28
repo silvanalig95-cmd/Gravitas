@@ -2,7 +2,7 @@
 
 This is the plan and the kit for the first step of Gravitas' picture pipeline: choosing a style and a model, before any final list of pictures exists. One run paints twelve test subjects in eight styles on every model that is ready, and lays the results out as contact sheets, each picture shown large and at the size and in the frame the game gives it.
 
-Everything here was written without access to ComfyUI. Section 2 says plainly what that means.
+Everything here was written without access to ComfyUI. Since then the script has run once on the designer's machine, as far as sending its jobs. Section 2 says plainly what is tested and what is not.
 
 ## 1. How to run it
 
@@ -22,6 +22,9 @@ Useful forms:
 ```
 Run-StyleSearch.cmd -Model flux1-dev                    one model only
 Run-StyleSearch.cmd -Style woodcut,shadow-play          some styles only
+Run-StyleSearch.cmd -Loras                              also every LoRA variant whose LoRA file ComfyUI has (see "LoRA variants")
+Run-StyleSearch.cmd -Style woodcut+durer                one LoRA variant alone
+Run-StyleSearch.cmd -Set woodcut                        a set: a trial of its own (see "Sets")
 Run-StyleSearch.cmd -Subject hound,bog-witch -Count 3   three seeds of the hard ones
 Run-StyleSearch.cmd -Run <name of a run>                go on with a run that was stopped, or fetch one started with -NoWait
 Run-StyleSearch.cmd -Run <name> -SheetsOnly             write the sheets again
@@ -37,13 +40,15 @@ Stopping with Ctrl+C takes the jobs that still wait out of ComfyUI's queue. The 
 style-search\out\<run>\
   index.html                       the way in
   sheet_<style>_<model>.html       one contact sheet per style and model: each subject large, and beside it as the game shows it
-  compare_<model>.html             every subject (rows) in every style (columns), at the game's size
+  compare_<model>.html             every subject (rows) in every style (columns), at the game's size, one table for each class of picture
+  compare_<style>_<model>.html     one style beside its LoRA variants (only if variants were painted)
+  tints_<model>.html               every picture as a two-tone print in each tint (only if styles.json has tints, see "Sets")
   sheet_<style>_<model>.png        the sheet as one picture, for sending (Windows only; skipped with a note if it fails)
   <model>\<subject>_<style>_<model>_<NN>.png
-  log.csv                          name, seed, size, prompt, negative, ComfyUI's number for the job
+  log.csv                          name, seed, size, prompt, negative, ComfyUI's number for the job, the LoRA
 ```
 
-The pictures also stay in ComfyUI's output folder under `Gravitas\style-search\<run>\`.
+In file names the LoRA variant `woodcut+durer` is written `woodcut-durer`. The pictures also stay in ComfyUI's output folder under `Gravitas\style-search\<run>\`. The runs of a set lie one folder deeper, in `style-search\out\<set>\<run>\` and `Gravitas\style-search\<set>\<run>\`.
 
 ### How to judge the sheets
 
@@ -60,18 +65,54 @@ Look at `compare_<model>.html` first: it shows the pictures as small as the game
 
 Then: keep the two best styles and the one or two models that did them best, and run a second round with `-Count 3` and a dozen more subjects (add them to `subjects.json`). Section 7 says how the chosen style is then made to hold over three hundred pictures.
 
+### LoRA variants
+
+A LoRA variant paints the words of one of the eight styles with a ready-made style LoRA, so that its pictures can be laid beside those of the plain style: `woodcut+durer` is the woodcut style with the Dürer engraving LoRA. Twenty are defined in `styles.json` (section 3 lists the LoRAs and where to get them). None is painted unless asked for.
+
+- `Run-StyleSearch.cmd -Loras`, or a double-click on `Run-StyleSearch-Loras.cmd`, paints the plain styles and every variant whose LoRA file is in ComfyUI's `models\loras` folder. `-Style woodcut -Loras` does the same for one style. `-Style woodcut+durer` paints one variant alone. `-Style woodcut` paints the plain style only.
+- A variant whose LoRA file ComfyUI does not have is **skipped**, with one line that names the file and the page to get it from. It is never painted without its LoRA: that would only repeat the plain style.
+- To add variants to a run that already holds the plain styles, name the run: `Run-StyleSearch.cmd -Run <name> -Loras`. What is there is not painted again, and the variants come to stand beside their styles: `compare_<style>_<model>.html` shows one style with its variants, `compare_<model>.html` shows everything.
+- The trigger words of the LoRA are set before the prompt; the rest of the prompt is that of the style. `prompts.md` says for each variant which file, which strength and which words; `prompts.csv` holds every prompt in full.
+- A variant is 12 pictures. All twenty with FLUX.1 dev are 240, about two and a half hours by the same guess as above.
+
+### Sets: a trial of its own
+
+A set is a folder `style-search\sets\<name>\` with a `styles.json` and a `subjects.json` of its own, of the same shape as the two beside the script. `-Set <name>` reads those two in place of the main ones; `models.json` and `workflows\` are shared. The runs of a set go to `style-search\out\<name>\<run>\`, so they never mix with the runs of the main search, and `-PromptsOnly` writes `prompts.md` and `prompts.csv` into the set's folder. Everything else works as above: `-Style`, `-Subject`, `-Count`, `-Run` to go on with a run, `-SheetsOnly`. A run of the main search cannot be given the name of a set.
+
+Two things a set's `styles.json` may hold (the main one may too):
+
+- **A LoRA of the style's own.** A style with `"loras": { "flux1-dev": [ { "name": "file.safetensors", "strength": 1, "trigger": "its trigger words" } ] }` is always painted with that LoRA, the trigger words set before the prompt; `-Loras` is not needed. It is painted only with the models it names a LoRA for. If ComfyUI does not have the file, the style is skipped, with a line that says which file belongs in `models\loras`. A style may also carry `"settings"` (for example `{ "guidance": 3.0 }`), which are laid over those of the model, and `"about"`, a sentence shown on its sheet.
+- **Tints.** A list at the top of the file, `"tints": [ { "id": "blood", "label": "Attack: blood red", "dark": "#4a1012", "light": "#ecdcc0" } ]`. The run then gets one page more, `tints_<model>.html`, linked from `index.html`: every picture as it was painted and, beside it, as a two-tone print in each tint, at the size of the game. The black of the picture becomes `dark`, the white becomes `light`, greys lie between. The browser does this while it draws the page; no picture file is changed.
+
+The purpose of the tint page is the question of backgrounds. A model asked for "a blood-red ground" gives a different red, a different texture and a different edge every time. If the pictures are painted in plain black and white instead, the game can give them any ground and any ink in the same way the page does, and then the ground is the same on every card by construction. The page shows whether a style survives that.
+
+How the tint is made, for whoever builds it into the game (the rules are in the `<style>` of every sheet, under `.tint`): a box with `isolation: isolate` whose background is (light - dark) / (1 - dark), worked out for red, green and blue separately; in it the picture with `filter: grayscale(1) contrast(1.15)` and `mix-blend-mode: multiply`; over it a layer whose background is `dark`, with `mix-blend-mode: screen`. With that box colour black comes out as exactly `dark` and white as exactly `light` (measured in Chrome on a black, white and grey test picture). `light` has to be lighter than `dark` in each of red, green and blue.
+
+#### The woodcut trial
+
+`sets\woodcut\` tries one ready-made LoRA, the woodcut LoRA after Käthe Kollwitz (`woodcut+kollwitz` in section 3), with prompts written for it: six styles (three ways to treat the ground behind the subject, each at LoRA strength 1 and 0.75), twelve subjects and five tints. That is 72 pictures. Its two data files are written by `sets\woodcut\make-set.js`; the sentences are changed there.
+
+1. Put `kako3_woodcut_cap_d6a3e11.safetensors` into the `models\loras` folder of ComfyUI. With the desktop program that is the `models\loras` folder of the place it keeps its models in, which need not be where the program itself lies. Then press R in ComfyUI, or start it anew, so that it sees the file.
+2. In the `style-search` folder, in PowerShell: `.\Run-StyleSearch.cmd -Set woodcut`
+3. The script says at once if ComfyUI does not see the LoRA file, and paints nothing in that case. Otherwise, when it is through, open `style-search\out\woodcut\<run>\index.html`: first "All styles side by side", then "Every picture as a two-tone print in each tint".
+4. For a second look, two seeds of everything: `.\Run-StyleSearch.cmd -Set woodcut -Count 2`. Narrower, for the styles that look promising: `.\Run-StyleSearch.cmd -Set woodcut -Style paper,black -Count 2`. Add `-Run <the name of the first run>` and the pictures that are there are kept; only the second seeds are painted, and the sheets show both.
+
 ## 2. What is untested
 
-- **No picture was made.** ComfyUI could not be reached from where this was written. The style words are a first attempt by description alone; expect to change them after the first sheets.
-- **The script has never met a real ComfyUI.** It was run under PowerShell 7 on Linux against a stand-in server that answers like ComfyUI. Covered there: finding the server, a server that is not there, checking a model's files and boxes, a saved (not exported) workflow, a workflow without `%PROMPT%`, a box ComfyUI does not have, queueing, waiting, fetching, a job ComfyUI refuses, a job that fails while painting, a job that vanishes from the queue, a wait that ends by itself (the waiting jobs were taken out of the queue), going on with a run, `-NoWait` and fetching later, LoRAs (set into a workflow that has no LoRA box, filled into one that has, switched off for a style that names none, left out when the file is missing), an exported workflow with ids of the form `57:8` and a size fed by another box, and the sheets, which were opened in a browser with stand-in pictures.
-- **Not run at all:** Windows PowerShell 5.1 (the script avoids what 5.1 lacks, by reading, not by running); the `.cmd` file; Ctrl+C in a Windows console (an interrupt signal on Linux did reach the clean-up); the PNG sheets (they need Windows; on Linux the script said so and went on, as intended).
-- **The three workflows in `workflows\` were written by hand and have never run.** `flux1-dev.json` uses boxes that have been stable for two years. `z-image-turbo.json` and `z-image.json` are from memory of ComfyUI's templates (the text encoder's type `lumina2`, the `ModelSamplingAuraFlow` box with shift 3); if a box or a value is wrong, the script says which, and the cure is to export the template yourself (section 5).
+- **I have seen no picture.** ComfyUI could not be reached from where this was written. The style words are a first attempt by description alone; expect to change them after the first sheets.
+- **One real run, reported to me, not seen by me.** On the designer's machine `Run-StyleSearch.cmd` found ComfyUI 0.50.0 at port 8188 (a card with 16 GB of video memory), found FLUX.1 dev ready with its four files, sent 96 jobs, and painting began. On Windows PowerShell 5.1 and a real ComfyUI this covers the `.cmd` file, reading the data, finding the server, checking the model against ComfyUI's lists, the hand-written `workflows\flux1-dev.json` being accepted, and queueing. It was the script as it stood before LoRA variants, sets and tints were added. Not yet reported from a real run: the waiting, fetching the pictures, the sheets, the PNG sheets, Ctrl+C.
+- **Everything else was run under PowerShell 7 on Linux against a stand-in server** that answers like ComfyUI. Covered there: finding the server, a server that is not there, checking a model's files and boxes, a saved (not exported) workflow, a workflow without `%PROMPT%`, a box ComfyUI does not have, queueing, waiting, fetching, a job ComfyUI refuses, a job that fails while painting, a job that vanishes from the queue, a wait that ends by itself (the waiting jobs were taken out of the queue), going on with a run, `-NoWait` and fetching later, an exported workflow with ids of the form `57:8` and a size fed by another box, and the sheets, which were opened in a browser with stand-in pictures.
+- **LoRAs, against the same stand-in:** a LoRA set into a workflow that has no LoRA box, filled into one that has, switched off for a style that names none; a variant whose file is there, one whose file is missing (skipped with its line, not painted), both in one run, variants added to a run that held the plain styles, a file in a subfolder of the loras folder, a file name with spaces, a variant that has no LoRA for one of two ready models, `-Style woodcut` painting the plain style only, and `-PromptsOnly`.
+- **Sets and tints, against the same stand-in:** a run of a set and where its files go, going on with it, `-Count 2`, `-SheetsOnly`, `-PromptsOnly`, a set that is not there, a main run named like a set, a set whose LoRA file is missing, and the woodcut set as it is written (72 jobs, strengths 1 and 0.75, the trigger words before each prompt). The tint page was opened in Chrome, and the colours it makes were measured on a test picture.
+- **No LoRA was downloaded or tried**, by me or by the coordinator who chose them. That each loads into FLUX.1 dev through ComfyUI's `LoraLoaderModelOnly` box is expected (all are FLUX.1 dev LoRAs by their pages), not seen. What they do to the pictures is known only from the words of their pages.
+- **Not run at all:** the newer parts of the script under Windows PowerShell 5.1 (they avoid what 5.1 lacks, by reading, not by running); Ctrl+C in a Windows console (an interrupt signal on Linux did reach the clean-up); the PNG sheets (they need Windows; on Linux the script said so and went on, as intended); the tint page in any browser but Chrome.
+- **The two Z-Image workflows in `workflows\` were written by hand and have never run.** They are from memory of ComfyUI's templates (the text encoder's type `lumina2`, the `ModelSamplingAuraFlow` box with shift 3); if a box or a value is wrong, the script says which, and the cure is to export the template yourself (section 5).
 - **How ComfyUI exports its newer templates** (which pack their boxes into a subgraph) is assumed, not seen: that Export (API) writes them out flat.
 - **The model facts in section 3** come from web pages read on 28 December 2026. What was read on the makers' own pages is marked; the rest is third-party and marked as such.
 
 ## 3. The models
 
-The designer's machine runs FLUX.1 dev today (Rimfolk's styles are FLUX.1 dev settings with a self-trained style LoRA). Its graphics card is named nowhere; that it trains FLUX LoRAs suggests 16 GB or more. **That is an assumption**, and the first line the script prints settles it.
+The designer's machine runs FLUX.1 dev today (Rimfolk's styles are FLUX.1 dev settings with a self-trained style LoRA). Its graphics card has 16 GB of video memory (an RTX 4070 Ti SUPER), by what the script printed on its first run there, as reported to me. By the table below that is enough for every model in it except Qwen-Image, with Krea 2 Turbo at the edge.
 
 ComfyUI's newest release at the time of writing is 0.50.0 of 22 December 2026 ([changelog](https://docs.comfy.org/changelog)). All models below have a tutorial and a ready template in ComfyUI itself.
 
@@ -92,7 +133,7 @@ ComfyUI's newest release at the time of writing is 0.50.0 of 22 December 2026 ([
 What the reading suggests, in the order I would try them:
 
 1. **FLUX.1 dev**, because it is installed: the baseline, and the search found style LoRAs for exactly these looks for it (wood engraving, old-master engraving, manuscript). Its known weakness is a smooth, plastic finish and no negative prompt, which is how Rimfolk's "women's faces stay pretty" came about.
-2. **Z-Image, base and Turbo.** Small, Apache 2.0 (no licence question for a game that may be sold), and the base model listens to a negative prompt, which is the direct tool against "photograph, 3d render, cartoon". Its maker calls the base model "a good base for LoRA training" and describes more variety than Turbo. For the flat, graphic styles I expect the most from it.
+2. **Z-Image, base and Turbo.** Small, Apache 2.0 (no licence question at all), and the base model listens to a negative prompt, which is the direct tool against "photograph, 3d render, cartoon". Its maker calls the base model "a good base for LoRA training" and describes more variety than Turbo. For the flat, graphic styles I expect the most from it.
 3. **Krea 2 Turbo**, if the card has 16 GB or more. ComfyUI's tutorial describes it as made for "stylistic diversity"; it ships official style LoRAs (among them a dark brush style, an old tarot style and a soft watercolour) and a **style-reference** workflow that paints in the manner of one given picture, which is a second road to consistency (section 7).
 4. **FLUX 3 Image Klein.** New (15 October 2026), small, takes up to ten reference pictures, and LoRAs trained on its base model load into the fast one. A third-party review calls it "an editor first and a generator second" and reports faulty faces, hands and bodies in plain text-to-image; its maker is said to advise a prompt upsampler (a second, large model, which ComfyUI's tutorial lists among the files). Try it, do not start with it.
 5. **FLUX.2 klein 4B and Qwen-Image 2512** only if the above disappoint: one is small and free of licence limits, the other heavy and strong at following long prompts.
@@ -101,30 +142,96 @@ Left out: FLUX.2 dev and MiniMax H3-Image (too large for a home card), SD 3.5 (f
 
 ### Licences
 
-Gravitas may be sold one day, so this matters before three hundred pictures are made. Apache 2.0 models (Z-Image, FLUX.2 klein 4B, Qwen-Image) carry no limit. Krea 2 and FLUX 3 Klein allow commercial use below a revenue line, by third-party summaries I did not check against the licence texts. FLUX.1 dev's licence is "non-commercial"; its older text said outputs may be used commercially, a newer version (2.0, November 2025) made that less clear, and a paid self-hosting licence exists. **I did not read the licence texts in full; read the one of the chosen model before the main run.** Style LoRAs from Civitai have their own terms, often those of the model they were trained on.
+The designer does not intend to sell Gravitas, so licences decide nothing here: this paragraph is for information only, in case that ever changes. Apache 2.0 models (Z-Image, FLUX.2 klein 4B, Qwen-Image) carry no limit. Krea 2 and FLUX 3 Klein allow commercial use below a revenue line, by third-party summaries I did not check against the licence texts. FLUX.1 dev's licence is "non-commercial"; its older text said outputs may be used commercially, a newer version (2.0, November 2025) made that less clear, and a paid self-hosting licence exists. I did not read the licence texts in full. Style LoRAs have terms of their own, stated on their pages, often those of the model they were trained on. Should the game ever be sold, read the licence of the chosen model and of the chosen LoRA first.
 
-### Style LoRAs worth a look
+### Ready-made style LoRAs
 
-Found by search; Civitai refused to show me the pages, so names, strengths and trigger words are from search summaries and **unverified**. None is named in `styles.json` as delivered.
+A style LoRA is a small file that pulls a model towards one manner; Rimfolk's style is one, trained by the designer. Before one is trained for Gravitas, the kit can try ready-made ones from the public libraries. Each is a LoRA variant of the style it suits; section 1 says how variants are run.
 
-| For | LoRA | Model |
-|---|---|---|
-| woodcut, white-line | [Wood Engraving style](https://civitai.com/models/1357707/wood-engraving-style-lora-for-flux) (strength about 0.7) | FLUX.1 dev |
-| woodcut, white-line | [an engraving style after Duerer](https://civitai.com/models/1329814/yfg-albrecht-durer-engraving-style-flux) | FLUX.1 dev |
-| woodcut, ink-wash | [Perfect Ink Drawing (engraving style)](https://civitai.com/models/1717646/perfect-ink-drawing-engraving-style) (strength above 1) | Z-Image Turbo |
-| illuminated | [Medieval Manuscript Style](https://civitai.com/models/1260139/medieval-manuscript-style-flux), [Book of Kells](https://civitai.com/models/781806/the-book-of-kells-flux) | FLUX.1 dev / Kontext |
-| illuminated | [Medieval Illumination Style](https://civitai.com/models/1856273/qwen-image-medieval-illumination-style) | Qwen-Image |
-| edge-lit, northern-oil | [a dark fantasy style](https://civitai.com/models/2234987/dc-dark-fantasy-style-2), [another](https://civitai.com/models/2242801/razs-fantasy-style-fluxzit) | Krea 2, FLUX.1, Z-Image Turbo |
-| woodcut | [Woodcut / Linocut](https://civitai.com/models/144860/woodcut-linocut-sdxl-10-art-style-lora) | SDXL |
-| edge-lit, dark-gouache, ink-wash | Krea's own style LoRAs `krea2_darkbrush`, `krea2_vintagetarot`, `krea2_softwatercolor` (named in [ComfyUI's Krea 2 tutorial](https://docs.comfy.org/tutorials/image/krea/krea-2), strength 1.0) | Krea 2 |
+**No LoRA in this list was downloaded or tried**, by me or by the coordinator who chose them. Title, file name, size, trigger words and download counts were read on 28 December 2026 from the public records of Civitai and Hugging Face (section 8). What each does is taken from the words of its page. Whether it suits Gravitas only its sheet will tell.
 
-To try one: put the file into ComfyUI's `models\loras` folder and name it in the style, per model:
+- All are for FLUX.1 dev, the model that is installed. Civitai calls that base model "Flux.1 D".
+- **Strength** is the page's where it gives one, and 1.0 where it gives none ("none given").
+- **Downloads** are a rough sign of use. They are counted over all versions on a page; where the page holds versions for several models, the count of this file is added.
+- **Set before the prompt** is the LoRA's trigger words. The kit sets them before the words of the style.
+- The sixteen files are about 3.3 GB together.
+
+**Woodcut and white line** (`woodcut`, `white-line`)
+
+| Variant | LoRA | File | Size | Set before the prompt | Strength | Downloads | What it does, by its page |
+|---|---|---|---|---|---|---|---|
+| `woodcut+durer`, `white-line+durer` | [YFG Albrecht Dürer Engraving Style [Flux]](https://civitai.com/models/1329814) | `YFG-Albrecht-Durer-v1e3.safetensors` | 38 MB | `YFG-Durer` | 1.0 (the page: 1.0 "suits fully realized engravings") | 719 | Copper engraving in the manner of Dürer. |
+| `woodcut+ink-hatching`, `white-line+ink-hatching` | [Perfect Ink Drawing (Engraving Style)](https://civitai.com/models/1717646) | `1024_1NK_H4TCH1NG_flux.safetensors` | 128 MB | `1NK_H4TCH1NG` | none given for FLUX, 1.0 used (for its Z-Image Turbo version the page says above 1.0, best 1.3) | 2,448 (794 this file) | "Woodcut-inspired line art or etching-style illustration": cross-hatching and parallel lines, black and white only, high contrast. |
+| `woodcut+art-cards` | [Medieval Art Cards Flux](https://civitai.com/models/2332364) | `medieval-art-cards-flux.safetensors` | 151 MB | `artc4rd` | 1.0 (page) | 145 | "15th century western European folio illustrations". Trained on about 15 pictures; the page says to expect some faulty anatomy. |
+| `woodcut+kollwitz` | [Käthe Kollwitz Woodcut Print Style: Danse Macabre](https://civitai.com/models/1131503) | `kako3_woodcut_cap_d6a3e11.safetensors` | 55 MB | `kako1 woodcut print` | none given, 1.0 used | 354 | Woodcut in the manner of Käthe Kollwitz (died 1945): heavy black, few lines. Trained on 13 woodcuts. The nearest to "plain enough to read small", and the LoRA of the woodcut trial (section 1). |
+| `white-line+wood-engraving` | [WOOD ENGRAVING Style LoRa for FLUX](https://civitai.com/models/1357707) | `engraving.safetensors` | 897 MB | nothing (it has no trigger; the page: open the prompt with "pencil sketch" if the style does not take) | 0.7 (the page: "around 0.7") | 461 | Wood engraving. By far the largest file of the list. |
+| `white-line+etching`, `ink-wash+etching` | [Monochrome Graphic Etching](https://civitai.com/models/1076085) | `Monochrome_Graphic_Etching.safetensors` | 18 MB | `ArsMJStyle, Monochrome Graphic Etching` | none given, 1.0 used | 3,685 (823 this file) | "Bold pen-and-ink illustrations, reminiscent of graphic novel art", high contrast. Watch for a comic look, which Gravitas must not have. |
+
+**Pen, ink and wash** (`ink-wash`; and `ink-wash+etching` above)
+
+| Variant | LoRA | File | Size | Set before the prompt | Strength | Downloads | What it does, by its page |
+|---|---|---|---|---|---|---|---|
+| `ink-wash+rembrandt` | [Dutch Masters: Rembrandt Etching Style](https://civitai.com/models/1066444) | `rembr_etch4_cap_d6a3e11.safetensors` | 55 MB | `rembr1 etching` | none given, 1.0 used | 537 | Etching in the manner of Rembrandt. Its maker trained it mostly on portraits, so things and places are the open question. |
+
+**Illuminated miniature** (`illuminated`)
+
+| Variant | LoRA | File | Size | Set before the prompt | Strength | Downloads | What it does, by its page |
+|---|---|---|---|---|---|---|---|
+| `illuminated+manuscript` | [Medieval Manuscript Style [FLUX/KONTEXT]](https://civitai.com/models/1260139) | `ral-medieval-manuscripts-flux.safetensors` | 82 MB | `Illuminated manuscript illustration of` (joined to the prompt by a space, as the opening of its first sentence) | none given, 1.0 used | 2,814 (1,772 this file); 519 likes | Illuminated manuscript illustration; the page says no more. |
+| `illuminated+medieval-ce` | [Medieval - CE](https://civitai.com/models/754926) | `Medieval02-00_CE_FLUX_AIT.safetensors` (its version 2) | 328 MB | `mdvlCE` | none given, 1.0 used | 3,764 (811 this file) | Medieval painting. Its maker calls version 2 "more atmospheric and more characterful" than version 1, and "somewhat more rustic". |
+
+**Edge-lit figures** (`edge-lit`) **and shadow play** (`shadow-play`)
+
+| Variant | LoRA | File | Size | Set before the prompt | Strength | Downloads | What it does, by its page |
+|---|---|---|---|---|---|---|---|
+| `edge-lit+chiaroscuro` | [V67 Chiaroscuro](https://civitai.com/models/2509646) | `Chiaroscuro_Flux.safetensors` | 164 MB | `v67chiaroscuro` | 0.75 (the page: 0.7 to 0.9 for FLUX dev, best about 0.75, at a guidance of about 4.0; the kit keeps its 3.5) | 1,052 (211 this file) | Tenebrist light: one source, deep shadow. |
+| `edge-lit+silhouette`, `shadow-play+silhouette` | [Silhouette (cinematic lighting) style XL + F1D + zit](https://civitai.com/models/391031) | `silhouette style v1.safetensors` (the name has spaces) | 292 MB | `silhouette, covered in shadow` | none given, 1.0 used | 3,359 (675 this file) | Figures as dark shapes against the light, as in a film still. A lighting LoRA, not a cut-paper style. |
+| `shadow-play+paper-cutout` | [Norod78/Flux_1_Dev_LoRA_Paper-Cutout-Style](https://huggingface.co/Norod78/Flux_1_Dev_LoRA_Paper-Cutout-Style), on Hugging Face | `Flux_1_Dev_LoRA_Paper-Cutout-Style.safetensors` | 172 MB | `Paper Cutout Style` | none given, 1.0 used | 301 by Hugging Face's count, which as far as I know covers the last month; 40 likes | Paper cutout pictures. Expect coloured, layered paper rather than black shapes before a lit ground. |
+
+**Muted oil painting** (`northern-oil`)
+
+| Variant | LoRA | File | Size | Set before the prompt | Strength | Downloads | What it does, by its page |
+|---|---|---|---|---|---|---|---|
+| `northern-oil+grotesque` | [Grotesque Fantasy [ZIB/ZIT/FLUX/ILL]](https://civitai.com/models/2335358) | `Secret_Grotesque_Fantasy_FLUX_v1.safetensors` | 307 MB | `secret_grotesque_fantasy, heavy gritty texture, painterly style, muted tones` | 0.9 (the page, for FLUX: "High weights: 0.8 - 1.0"; if bodies go wrong, lower it or raise the guidance) | 1,697 (288 this file) | "A classic fantasy look, with weathered, gritty textures, and distinctive earthy tones", trained on "old-school / dark / grotesque fantasy illustrations". |
+| `northern-oil+dark-fantasy` | [Dark Fantasy (Flux.1D)](https://civitai.com/models/660112) | `dark_fantasy_flux.safetensors` | 164 MB | nothing (it has no trigger; its page suggests an opening sentence of its own, which the kit does not use, so that the words stay those of the style) | none given, 1.0 used | 9,988; 1,151 likes | Dark fantasy painting. By far the most used of the list. |
+| `northern-oil+dark-illustration` | [nerijs/dark-fantasy-illustration-flux](https://huggingface.co/nerijs/dark-fantasy-illustration-flux), on Hugging Face | `darkfantasy_illustration_v2.safetensors` (its card calls version 2 the best file) | 344 MB | nothing ("no trigger required") | 1.2 (card) | 968 by Hugging Face's count; 77 likes | Dark fantasy illustration. |
+
+**Gouache on black paper** (`dark-gouache`)
+
+| Variant | LoRA | File | Size | Set before the prompt | Strength | Downloads | What it does, by its page |
+|---|---|---|---|---|---|---|---|
+| `dark-gouache+gouache-ce` | [Gouache - CE](https://civitai.com/models/1865703) | `Gouache01a_CE_FLUX_AIT3k.safetensors` | 82 MB | `gcheCE_style, Gouache painting style` | none given, 1.0 used | 367 (211 this file) | Gouache: opaque, matt colour. |
+
+#### How to get them
+
+1. **Civitai:** open the link. A page often holds versions for several models: choose the one for **Flux.1 D** and download its `.safetensors` file. To look for others, choose Models on civitai.com and set the filters to model type LoRA and base model Flux.1 D. As far as I know the site asks you to sign in before some downloads, and some new LoRAs are held back for a few days as "early access".
+2. **Hugging Face:** open the link, go to "Files and versions", and download the file the table names.
+3. Put the file into ComfyUI's `models\loras` folder. A subfolder of it will do: the script finds a file by its name. Keep the name the table has, or write the name you gave it into `styles.json` (under `loras`, `files`, `name`).
+4. Press R in ComfyUI, or start it anew, so that it sees the file.
+5. Run with `-Loras`. Whatever is still missing is named, with its page.
+
+#### What the search found
+
+- **Nothing ready-made matches the shadow play.** The paper-cut and shadow-puppet LoRAs the coordinator's search turned up give coloured, layered paper or ornate Chinese puppets, not plain black figures before one lit colour. The two variants given are the nearest: a lighting LoRA that turns figures into dark shapes against the light, and a paper cutout LoRA. Shadow play is therefore the direction most likely to need a LoRA of the designer's own, trained from the best pictures made by words alone (section 7).
+- **Left out on purpose:** LoRAs built on the look of one game or one studio, or on the work of a living artist; for example the engravings LoRA after "Kingdom Come", the Ghibli ones, and those trained on Magic or D&D art. Gravitas should not borrow a known look. Masters long dead are another matter: three LoRAs here are named after Dürer, Rembrandt and Kollwitz.
+- **Two LoRAs of the oil direction are trained on fantasy illustration by artists nobody names.** The maker of "Dark Fantasy (Flux.1D)" writes that it was trained on dark fantasy pictures "found on internet, I didn't pay attention to the names of the artists". "Grotesque Fantasy" speaks of a hand-picked selection of old-school dark fantasy illustrations. They are in the list because each is a mix and not one artist's hand. To leave one out, take its name out of the `variants` of `northern-oil` in `styles.json`.
+- **Looked at and not taken:** a Book of Kells LoRA (insular ornament, not the grave miniature of about 1400).
+
+#### Other models
+
+Six of these pages also hold a version for Z-Image, and `styles.json` names those files too, so the same variants are painted with Z-Image once that model is ready: `1NK_H4TCH1NG_zimage_1024.safetensors` (ink hatching; Turbo, at 1.3), `MonochromeGraphicEtchingZBase_000003000.safetensors` (graphic etching; base), `Medieval02_CE_ZIMGT_AIT5k.safetensors` and `Medieval02_CE_ZIMG_AIT4k.safetensors` (Medieval - CE; Turbo and base, no trigger), `V67_Chiaroscuro_zimageturbo_3400758_epoch_1.safetensors` (Turbo, at 0.75), `silhouette style v1.1.safetensors` (Turbo), `Secret_Grotesque_Fantasy_ZIT_v1.safetensors` (Turbo, at 0.5; its maker says light weights, 0.4 to 0.6) and `Secret_Grotesque_Fantasy_ZIB_v1.safetensors` (base, at 0.8).
+
+Krea 2 ships style LoRAs of its own (`krea2_darkbrush`, `krea2_vintagetarot`, `krea2_softwatercolor`, named in [ComfyUI's Krea 2 tutorial](https://docs.comfy.org/tutorials/image/krea/krea-2) at strength 1.0). They are not in the kit, because I could not read their file names.
+
+#### A LoRA of your own
+
+Once there is one (section 7), it is named on the style itself, per model:
 
 ```json
 "loras": { "flux1-dev": [ { "name": "the-file.safetensors", "strength": 0.7, "trigger": "its trigger word, if it has one" } ] }
 ```
 
-A LoRA that ComfyUI does not have is said once and left out; the style is then painted without it. A style that names no LoRA switches off any LoRA box the workflow has, so that nothing left in an exported workflow (Rimfolk's own style, for example) colours the test.
+The style is then always painted with it, and only with the models named; if ComfyUI does not have the file, the style is skipped and the script says which file is missing. A style that names no LoRA switches off any LoRA box the workflow has, so that nothing left in an exported workflow (Rimfolk's own style, for example) colours the test.
 
 ## 4. The style directions
 
@@ -136,7 +243,7 @@ All eight are described by their manner or by schools and masters long dead. No 
 
 Flat black figures against one glowing colour, as in shadow-puppet theatre and the cut-paper silhouette films of the 1920s. This is the look the designer liked best among the code-drawn placeholders: dark figures on a lit, coloured ground, detail lost towards the feet, one or two accents. It suits the game because it is grave by nature, hides faces and hands (where models fail), reads at any size, and takes the colour of a card's kind as its ground without effort.
 
-**Try first:** Z-Image base first (the negative prompt pushes away shading and realism); then Krea 2; FLUX.1 dev as the baseline. Standard settings of each model.
+**Try first:** Z-Image base first (the negative prompt pushes away shading and realism); then Krea 2; FLUX.1 dev as the baseline. Standard settings of each model. The LoRA variants `shadow-play+silhouette` and `shadow-play+paper-cutout` are a long shot (section 3).
 
 **Before the subject:**
 
@@ -156,7 +263,7 @@ Flat black figures against one glowing colour, as in shadow-puppet theatre and t
 
 Night pictures in oils: the subject is a dark mass, drawn only by a thin edge of coloured light from behind, in the manner of the seventeenth-century candlelight painters. This is the designer's "edge-lit silhouette" direction with paint in it: more body and menace than the shadow play, and still mostly darkness, which agrees with the dark frame of the cards.
 
-**Try first:** FLUX.1 dev and Krea 2 first (both paint light well); Z-Image base with its negative against "photograph, film still".
+**Try first:** FLUX.1 dev and Krea 2 first (both paint light well); Z-Image base with its negative against "photograph, film still". LoRA variants: `edge-lit+chiaroscuro`, `edge-lit+silhouette`.
 
 **Before the subject:**
 
@@ -176,7 +283,7 @@ Night pictures in oils: the subject is a dark mass, drawn only by a thin edge of
 
 A miniature from a manuscript of about 1400: tempera and gold leaf, flat colour, fine outline, a patterned ground. The designer named "illuminated miniature" as a direction; set on a dark patterned ground instead of bare vellum it agrees with bronze and slate, and gold on dark is the richest look of the eight for a card. The period is the game's own.
 
-**Try first:** FLUX.1 dev with a manuscript LoRA; Qwen-Image and Krea 2 by words alone; Z-Image base with the negative against lettering.
+**Try first:** FLUX.1 dev with a manuscript LoRA (`illuminated+manuscript`, `illuminated+medieval-ce`); Qwen-Image and Krea 2 by words alone; Z-Image base with the negative against lettering.
 
 **Before the subject:**
 
@@ -196,7 +303,7 @@ A miniature from a manuscript of about 1400: tempera and gold leaf, flat colour,
 
 A bold woodcut of the early sixteenth century, black on old paper with one colour added by hand, in the manner of the German Dance of Death prints. Stern, of the right age, cheap to keep consistent (black, paper, one colour), and a thick line reads at card size. A pale picture in a dark frame looks like a print pasted into a book, which may be exactly right or may glare; the sheets will tell.
 
-**Try first:** FLUX.1 dev with a wood-engraving LoRA; Z-Image base (negative against thin lines and grey); Krea 2.
+**Try first:** FLUX.1 dev with a woodcut or engraving LoRA (`woodcut+kollwitz` for heavy black and few lines; `woodcut+durer`, `woodcut+ink-hatching`, `woodcut+art-cards`); Z-Image base (negative against thin lines and grey); Krea 2.
 
 **Before the subject:**
 
@@ -216,7 +323,7 @@ A bold woodcut of the early sixteenth century, black on old paper with one colou
 
 The woodcut turned inside out: the picture is black, and the subject is cut out of it in white lines, as in white-line wood engraving and scratchboard, with one flat colour. It keeps the severity and the low cost of the woodcut and sits naturally in a dark frame, with the lower part simply staying black.
 
-**Try first:** Z-Image base first (the negative keeps the ground black); FLUX.1 dev with an engraving LoRA; Krea 2.
+**Try first:** Z-Image base first (the negative keeps the ground black); FLUX.1 dev with an engraving LoRA (`white-line+wood-engraving`, `white-line+durer`, `white-line+ink-hatching`, `white-line+etching`); Krea 2.
 
 **Before the subject:**
 
@@ -236,7 +343,7 @@ The woodcut turned inside out: the picture is black, and the subject is cut out 
 
 An old panel painting in the northern manner of the sixteenth century: earth colours, cold light, unflattering exactness, cracked varnish. It fits "this harsh, tough, declining dark-fantasy world" most literally, is strongest for places and scenes, and is the direction in which today's models are most at home.
 
-**Try first:** FLUX.1 dev and Krea 2 first; Qwen-Image for the scene; Z-Image base with the negative against "digital painting, concept art, beautiful".
+**Try first:** FLUX.1 dev and Krea 2 first; Qwen-Image for the scene; Z-Image base with the negative against "digital painting, concept art, beautiful". LoRA variants: `northern-oil+grotesque`, `northern-oil+dark-fantasy`, `northern-oil+dark-illustration`.
 
 **Before the subject:**
 
@@ -256,7 +363,7 @@ An old panel painting in the northern manner of the sixteenth century: earth col
 
 A pen drawing with brown ink and wash, in the manner of the Dutch masters' sketches: few lines, broad washes, the paper left for the lights, one thin wash of colour. Grave and economical; it loses detail in wash where the shadow play loses it in black, and it forgives a model's faults because nothing in it is finished.
 
-**Try first:** Krea 2 (with or without its watercolour LoRA); FLUX.1 dev; Z-Image base with the negative against East Asian ink painting and comics.
+**Try first:** Krea 2 (with or without its watercolour LoRA); FLUX.1 dev; Z-Image base with the negative against East Asian ink painting and comics. LoRA variants: `ink-wash+rembrandt`, `ink-wash+etching`.
 
 **Before the subject:**
 
@@ -276,7 +383,7 @@ A pen drawing with brown ink and wash, in the manner of the Dutch masters' sketc
 
 Flat, matte shapes of opaque paint on black paper, with a strict palette, in the manner of the book illustrators of the early twentieth century. A middle road between the silhouette and the painting: graphic and readable like the first, with faces, cloth and weather like the second. The black paper is the shadow, so the picture joins the dark frame by itself.
 
-**Try first:** Krea 2 first; Z-Image base (negative against "children's book, cute"); FLUX.1 dev.
+**Try first:** Krea 2 first; Z-Image base (negative against "children's book, cute"); FLUX.1 dev. LoRA variant: `dark-gouache+gouache-ce`.
 
 **Before the subject:**
 
@@ -339,7 +446,7 @@ Twelve subjects, each with a fixed seed, so that every style and every model sta
 
 The frame of each class (in `subjects.json`) carries the standing wishes: one thing, upright, straight on and in the middle for cards and items ("please just have everything straight and centered"); whole figures, head to foot, facing the viewer, never a close-up; places without people; the fight background with an open middle and a dark lower third; scenes with small whole figures.
 
-The full prompts, all 96 of them, are in [`style-search/prompts.md`](style-search/prompts.md) and `prompts.csv`, written by the script itself (`-PromptsOnly`), so they are exactly what ComfyUI is sent.
+The full prompts, all 96 of them, are in [`style-search/prompts.md`](style-search/prompts.md) and `prompts.csv`, written by the script itself (`-PromptsOnly`), so they are exactly what ComfyUI is sent. After each style the list names its LoRA variants and what they set before those prompts; `prompts.csv` has a row for every one. The prompts of the woodcut trial are in [`style-search/sets/woodcut/prompts.md`](style-search/sets/woodcut/prompts.md).
 
 ### Can Rimfolk Studio run this test set as it is?
 
@@ -359,7 +466,7 @@ Words alone will drift. Three things hold a style, in rising order of effort:
 
 1. **Fixed words and fixed frames.** The style block, the frame per class and a small fixed table of colours (ground by kind of card, accent by school) are never written per picture; only the subject line changes. This is what `styles.json` and `subjects.json` already do, and `ASSETS.md` describes it for the full list.
 2. **A style reference.** Krea 2 has a style-reference workflow, and FLUX 3 Klein and FLUX.2 take reference pictures: the three or four best pictures of the search become the reference for all others. Third-party guides agree that references serve small sets well and that a trained LoRA holds better over hundreds; I found no measurement.
-3. **A style LoRA of your own**, as for Rimfolk (trained there from 47 pictures): paint about forty pictures in the chosen style, keep only the best and most alike, and train on them. Z-Image base, FLUX 3 Klein base and Krea 2 Raw are each described by their makers as the model to train on, with the LoRA then used on the fast version; Ostris' AI Toolkit is named for all three. This is the reliable road, and it is the one already walked once.
+3. **A style LoRA of your own**, as for Rimfolk (trained there from 47 pictures): paint about forty pictures in the chosen style, keep only the best and most alike, and train on them. Z-Image base, FLUX 3 Klein base and Krea 2 Raw are each described by their makers as the model to train on, with the LoRA then used on the fast version; Ostris' AI Toolkit is named for all three. This is the reliable road, and it is the one already walked once. The ready-made LoRAs of section 3 are the cheap first try before it; for the shadow play nothing ready-made was found, so there this road is the likely one.
 
 The readable-at-card-size test stays in place throughout: every sheet shows the picture in the card.
 
@@ -373,7 +480,9 @@ Makers' pages (read): [Black Forest Labs' release notes](https://docs.bfl.ml/rel
 
 Third-party pages (read; their numbers are estimates and they do not always agree): [a comparison of local image models, November 2026](https://botmonster.com/ai/best-local-image-generation-models-2026/), [a guide to Krea 2 on one's own machine](https://localaimaster.com/blog/krea-2-local-guide), [a review of FLUX 3 Klein](https://www.eesel.ai/blog/flux-3-klein).
 
-Known only from search summaries, not opened: the Civitai pages in section 3 (the site refused the request), the [FLUX non-commercial licence](https://bfl.ai/legal/non-commercial-license-terms) and the [self-hosting licence](https://help.bfl.ai/articles/9272590838-self-serve-dev-license-overview-pricing), [a Krea 2 LoRA training guide](https://techtactician.com/krea-2-lora-training-guide/), and [a vendor's piece on style LoRAs against reference pictures](https://runware.ai/blog/introducing-style-lora-training).
+The LoRA facts of section 3 were read from Civitai's public record of each page (`https://civitai.com/api/v1/models/<number>`, the number being the one in the link; the site refuses the pages themselves to a program) and from Hugging Face's record and model card of the two repositories named there. I did not see the pages' example pictures.
+
+Known only from search summaries, not opened: the [FLUX non-commercial licence](https://bfl.ai/legal/non-commercial-license-terms) and the [self-hosting licence](https://help.bfl.ai/articles/9272590838-self-serve-dev-license-overview-pricing), [a Krea 2 LoRA training guide](https://techtactician.com/krea-2-lora-training-guide/), and [a vendor's piece on style LoRAs against reference pictures](https://runware.ai/blog/introducing-style-lora-training).
 
 All of these pages are newer than my own knowledge of image models, which could not be used to cross-check them. FLUX 3 Image Klein and Krea 2 in particular I know only from these pages.
 

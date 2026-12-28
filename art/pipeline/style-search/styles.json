@@ -1,5 +1,5 @@
 {
- "note": "The style directions of the search. A prompt is: style, then the frame of the subject's class with the subject set into it, then (for figures, places and scenes) the line about the world, then style_end. {ground} and {accent} are filled from the subject. negative is used only by models that take a negative prompt (see models.json). frames may replace the frame of a class for one style. loras is empty in every style as delivered: see STYLE-SEARCH.md for how to name one.",
+ "note": "The style directions of the search. A prompt is: style, then the frame of the subject's class with the subject set into it, then (for figures, places and scenes) the line about the world, then style_end. {ground} and {accent} are filled from the subject. negative is used only by models that take a negative prompt (see models.json). frames may replace the frame of a class for one style. variants names ready-made style LoRAs from the list loras at the end of this file: each makes a variant <style>+<name> (woodcut+durer) that paints the same words with that LoRA, its trigger words set before the prompt (with a comma, or with what join says). files says, per model of models.json, which file in ComfyUI's models\\loras folder it is and at which strength. Variants are painted only when asked for (-Loras, or -Style woodcut+durer), and one whose file ComfyUI does not have is skipped. The loras of a style itself (empty as delivered) are for a LoRA of your own, once there is one: same shape as files. See STYLE-SEARCH.md, section 3.",
  "styles": [
   {
    "id": "shadow-play",
@@ -11,7 +11,11 @@
     "figure": "A full-length standing figure as a solid black silhouette, head to foot, alone in the middle of an upright picture, turned so that its outline tells who it is: {subject}. The whole figure is in view, with a little empty ground above the head; no close-up, no cropping. Behind it is only the glowing ground.",
     "background": "A very wide view of a place with nobody in it, seen at eye level like a stage and built from flat black silhouettes in two or three layers: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. The lower third of the picture is solid black."
    },
-   "loras": {}
+   "loras": {},
+   "variants": [
+    "silhouette",
+    "paper-cutout"
+   ]
   },
   {
    "id": "edge-lit",
@@ -19,7 +23,11 @@
    "style": "A night picture painted in oils in the tenebrist manner of the seventeenth-century candlelight painters: the subject is a near-black mass almost lost in deep darkness, and is drawn only by a thin edge of {accent} light that runs along its outline from a light behind it and to one side.",
    "style_end": "Deep black all around, with a faint haze of {ground} behind the subject and nothing else lit. Matte and painterly, the brushwork visible, solemn and still; the lower part of the subject is lost in darkness. A painting, not a photograph and not a film still.",
    "negative": "photograph, film still, cinematic, 3d render, glossy, lens flare, neon, glowing eyes, bright daylight, cartoon, anime, comic, text, letters, watermark, signature, border, frame",
-   "loras": {}
+   "loras": {},
+   "variants": [
+    "chiaroscuro",
+    "silhouette"
+   ]
   },
   {
    "id": "illuminated",
@@ -27,7 +35,11 @@
    "style": "A miniature from an illuminated manuscript of about the year 1400, in the grave courtly manner of the International Gothic illuminators: egg tempera and burnished gold leaf on vellum, flat clear colours, fine dark outlines, little modelling.",
    "style_end": "The ground behind the subject is a flat field of {ground} covered with a fine diaper pattern in gold; the gold leaf catches the light, and the chief colour beside it is {accent}. Grave and dignified, with nothing comic or grotesque in it. A picture only: no script, no initials, no page, no margin, no border.",
    "negative": "text, letters, script, calligraphy, page of a book, margin decoration, border, frame, cartoon, caricature, funny, grotesque, photograph, 3d render, modern, watermark, signature",
-   "loras": {}
+   "loras": {},
+   "variants": [
+    "manuscript",
+    "medieval-ce"
+   ]
   },
   {
    "id": "woodcut",
@@ -35,7 +47,13 @@
    "style": "A woodcut print of the early sixteenth century in the manner of the German masters of the Dance of Death: bold black lines cut with a knife, strong simple hatching, heavy areas of solid black, printed on warm aged paper.",
    "style_end": "Black ink and bare paper only, with one single flat colour added by hand, {accent}, used in one or two places. Few lines, and thick ones: plain enough to read when printed very small. Stern and sober. No lettering, no monogram, no caption, no border line.",
    "negative": "fine engraving, thin lines, grey tones, pencil, photograph, 3d render, full colour, many colours, cartoon, comic, manga, text, letters, monogram, caption, border, frame, watermark",
-   "loras": {}
+   "loras": {},
+   "variants": [
+    "durer",
+    "ink-hatching",
+    "art-cards",
+    "kollwitz"
+   ]
   },
   {
    "id": "white-line",
@@ -43,7 +61,13 @@
    "style": "A white-line wood engraving, like scratchboard: the whole picture is solid black, and the subject is drawn in it only by white lines, fine and bold, and by small white areas cut out of the black, as if light picked it out of the dark.",
    "style_end": "Black and white only, with one single flat colour laid in a few places: {accent}. The black dominates; the corners and the lower part of the picture stay solid black. Sharp, exact and severe. No lettering, no border, no signature.",
    "negative": "grey tones, soft shading, photograph, 3d render, full colour, white background, paper, cartoon, comic, manga, text, letters, border, frame, watermark, signature",
-   "loras": {}
+   "loras": {},
+   "variants": [
+    "wood-engraving",
+    "durer",
+    "ink-hatching",
+    "etching"
+   ]
   },
   {
    "id": "northern-oil",
@@ -51,7 +75,12 @@
    "style": "An oil painting on an oak panel in the Northern Renaissance manner of the sixteenth-century Flemish and German masters: muted earth colours, cold thin light, exact and unflattering observation, fine cracks in the old varnish.",
    "style_end": "The palette is browns, greys, bone white and dull green, with {accent} as the one stronger colour, before a dark plain ground of {ground}. Weathered, poor and unsentimental: plain faces, worn things. An old panel painting, not a photograph and not modern fantasy art. No lettering, no frame.",
    "negative": "photograph, 3d render, glossy, digital painting, concept art, fantasy game art, beautiful, glamorous, saturated colours, cartoon, anime, text, letters, frame, border, watermark, signature",
-   "loras": {}
+   "loras": {},
+   "variants": [
+    "grotesque",
+    "dark-fantasy",
+    "dark-illustration"
+   ]
   },
   {
    "id": "ink-wash",
@@ -59,7 +88,11 @@
    "style": "A drawing in pen and brown ink with brush and wash, in the manner of the sketches of the seventeenth-century Dutch masters: quick, sure pen lines, broad transparent washes of dark brown and grey, the lights left as bare toned paper.",
    "style_end": "The darks gather into a few large masses of wash, and one thin wash of {accent} is the only colour. Spare and grave, unfinished at the edges, the lower part dissolving into loose wash. A European old-master drawing, not East Asian ink painting and not a comic. No lettering, no signature, no collector's stamp, no border.",
    "negative": "sumi-e, chinese painting, japanese painting, manga, comic, cartoon, photograph, 3d render, full colour, bright colours, text, letters, signature, stamp, seal, border, frame, watermark",
-   "loras": {}
+   "loras": {},
+   "variants": [
+    "etching",
+    "rembrandt"
+   ]
   },
   {
    "id": "dark-gouache",
@@ -67,7 +100,288 @@
    "style": "A gouache painting on black paper in the manner of the early twentieth-century masters of the illustrated book: flat opaque shapes of matte colour with clean edges and a little dry brushwork, a strong simple design, the black of the paper left showing as the shadows.",
    "style_end": "A limited palette: black, {ground}, bone white and {accent}, and no other colour. Austere and grim, never pretty and never childlike; the lower part of the picture is left as black paper. No lettering, no border, no signature.",
    "negative": "children's book, cute, pretty, cartoon, anime, comic, photograph, 3d render, glossy, gradient, airbrush, many colours, text, letters, border, frame, watermark, signature",
-   "loras": {}
+   "loras": {},
+   "variants": [
+    "gouache-ce"
+   ]
   }
- ]
+ ],
+ "loras": {
+  "durer": {
+   "label": "Durer engraving LoRA",
+   "page": "https://civitai.com/models/1329814",
+   "about": "Copper engraving in the manner of Albrecht Durer: fine hatching, full tone. Its page gives strength 1.0 for full engravings.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "YFG-Albrecht-Durer-v1e3.safetensors",
+      "strength": 1.0,
+      "trigger": "YFG-Durer"
+     }
+    ]
+   }
+  },
+  "ink-hatching": {
+   "label": "ink hatching LoRA",
+   "page": "https://civitai.com/models/1717646",
+   "about": "Monochrome line art shaded by cross-hatching and parallel lines, high contrast. The page gives a strength only for the Z-Image Turbo version (above 1.0, best 1.3).",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "1024_1NK_H4TCH1NG_flux.safetensors",
+      "strength": 1.0,
+      "trigger": "1NK_H4TCH1NG"
+     }
+    ],
+    "z-image-turbo": [
+     {
+      "name": "1NK_H4TCH1NG_zimage_1024.safetensors",
+      "strength": 1.3,
+      "trigger": "1NK_H4TCH1NG"
+     }
+    ]
+   }
+  },
+  "art-cards": {
+   "label": "medieval art cards LoRA",
+   "page": "https://civitai.com/models/2332364",
+   "about": "Fifteenth-century western European folio illustrations, by its page; trained on about 15 pictures; the page says to expect some faulty anatomy. Strength 1.0 by the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "medieval-art-cards-flux.safetensors",
+      "strength": 1.0,
+      "trigger": "artc4rd"
+     }
+    ]
+   }
+  },
+  "kollwitz": {
+   "label": "Kollwitz woodcut LoRA",
+   "page": "https://civitai.com/models/1131503",
+   "about": "Woodcut in the manner of Kaethe Kollwitz (died 1945): heavy black, few lines. Trained on 13 woodcuts. No strength on the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 1.0,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  "etching": {
+   "label": "graphic etching LoRA",
+   "page": "https://civitai.com/models/1076085",
+   "about": "Bold, high-contrast pen and ink, monochrome; its page speaks of graphic-novel art, so watch for a comic look. No strength on the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "Monochrome_Graphic_Etching.safetensors",
+      "strength": 1.0,
+      "trigger": "ArsMJStyle, Monochrome Graphic Etching"
+     }
+    ],
+    "z-image": [
+     {
+      "name": "MonochromeGraphicEtchingZBase_000003000.safetensors",
+      "strength": 1.0,
+      "trigger": "Monochrome Graphic Etching"
+     }
+    ]
+   }
+  },
+  "wood-engraving": {
+   "label": "wood engraving LoRA",
+   "page": "https://civitai.com/models/1357707",
+   "about": "Wood engraving. No trigger word; its page gives a weight of about 0.7 and says to open the prompt with 'pencil sketch' if the style does not take. A large file (897 MB).",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "engraving.safetensors",
+      "strength": 0.7
+     }
+    ]
+   }
+  },
+  "rembrandt": {
+   "label": "Rembrandt etching LoRA",
+   "page": "https://civitai.com/models/1066444",
+   "about": "Etching in the manner of Rembrandt; trained mostly on portraits, by its page. No strength on the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "rembr_etch4_cap_d6a3e11.safetensors",
+      "strength": 1.0,
+      "trigger": "rembr1 etching"
+     }
+    ]
+   }
+  },
+  "manuscript": {
+   "label": "medieval manuscript LoRA",
+   "page": "https://civitai.com/models/1260139",
+   "about": "Illuminated manuscript illustration. The trigger is the opening of a sentence, so it is set before the prompt with a space. No strength on the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "ral-medieval-manuscripts-flux.safetensors",
+      "strength": 1.0,
+      "trigger": "Illuminated manuscript illustration of",
+      "join": " "
+     }
+    ]
+   }
+  },
+  "medieval-ce": {
+   "label": "Medieval CE LoRA",
+   "page": "https://civitai.com/models/754926",
+   "about": "Medieval painting; its maker calls version 2 more atmospheric, more characterful and somewhat more rustic than version 1. No strength on the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "Medieval02-00_CE_FLUX_AIT.safetensors",
+      "strength": 1.0,
+      "trigger": "mdvlCE"
+     }
+    ],
+    "z-image-turbo": [
+     {
+      "name": "Medieval02_CE_ZIMGT_AIT5k.safetensors",
+      "strength": 1.0
+     }
+    ],
+    "z-image": [
+     {
+      "name": "Medieval02_CE_ZIMG_AIT4k.safetensors",
+      "strength": 1.0
+     }
+    ]
+   }
+  },
+  "chiaroscuro": {
+   "label": "chiaroscuro LoRA",
+   "page": "https://civitai.com/models/2509646",
+   "about": "Tenebrist light: one source, deep shadow. Its page gives 0.7 to 0.9 for FLUX.1 dev (best about 0.75) and 0.65 to 0.85 for Z-Image Turbo.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "Chiaroscuro_Flux.safetensors",
+      "strength": 0.75,
+      "trigger": "v67chiaroscuro"
+     }
+    ],
+    "z-image-turbo": [
+     {
+      "name": "V67_Chiaroscuro_zimageturbo_3400758_epoch_1.safetensors",
+      "strength": 0.75,
+      "trigger": "v67chiaroscuro"
+     }
+    ]
+   }
+  },
+  "silhouette": {
+   "label": "silhouette lighting LoRA",
+   "page": "https://civitai.com/models/391031",
+   "about": "Figures as dark shapes against the light, as in a film still. A lighting LoRA, not a cut-paper style. No strength on the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "silhouette style v1.safetensors",
+      "strength": 1.0,
+      "trigger": "silhouette, covered in shadow"
+     }
+    ],
+    "z-image-turbo": [
+     {
+      "name": "silhouette style v1.1.safetensors",
+      "strength": 1.0,
+      "trigger": "silhouette, cinematic style"
+     }
+    ]
+   }
+  },
+  "paper-cutout": {
+   "label": "paper cutout LoRA",
+   "page": "https://huggingface.co/Norod78/Flux_1_Dev_LoRA_Paper-Cutout-Style",
+   "about": "Paper cutout pictures. The search found such LoRAs to give coloured, layered paper rather than black shapes before a lit ground; this is the nearest there is. No strength on its card.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "Flux_1_Dev_LoRA_Paper-Cutout-Style.safetensors",
+      "strength": 1.0,
+      "trigger": "Paper Cutout Style"
+     }
+    ]
+   }
+  },
+  "grotesque": {
+   "label": "grotesque fantasy LoRA",
+   "page": "https://civitai.com/models/2335358",
+   "about": "Old-school dark, grotesque fantasy illustration: weathered, gritty, earthy; trained on fantasy illustrations whose artists its page does not name. Its maker gives 0.8 to 1.0 for FLUX, 0.4 to 0.6 for Z-Image Turbo and 0.4 to 1.0 (best 0.8) for Z-Image base.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "Secret_Grotesque_Fantasy_FLUX_v1.safetensors",
+      "strength": 0.9,
+      "trigger": "secret_grotesque_fantasy, heavy gritty texture, painterly style, muted tones"
+     }
+    ],
+    "z-image-turbo": [
+     {
+      "name": "Secret_Grotesque_Fantasy_ZIT_v1.safetensors",
+      "strength": 0.5,
+      "trigger": "secret_grotesque_fantasy, heavy gritty texture, painterly style, muted tones"
+     }
+    ],
+    "z-image": [
+     {
+      "name": "Secret_Grotesque_Fantasy_ZIB_v1.safetensors",
+      "strength": 0.8,
+      "trigger": "heavy gritty texture, painterly style, muted tones"
+     }
+    ]
+   }
+  },
+  "dark-fantasy": {
+   "label": "dark fantasy LoRA",
+   "page": "https://civitai.com/models/660112",
+   "about": "Dark fantasy painting; the most used of the list. No trigger word. Its maker trained it on dark fantasy pictures found on the internet without noting the artists. No strength on the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "dark_fantasy_flux.safetensors",
+      "strength": 1.0
+     }
+    ]
+   }
+  },
+  "dark-illustration": {
+   "label": "dark fantasy illustration LoRA",
+   "page": "https://huggingface.co/nerijs/dark-fantasy-illustration-flux",
+   "about": "Dark fantasy illustration. No trigger word; its card says strength 1.2 and names version 2 as the best file.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "darkfantasy_illustration_v2.safetensors",
+      "strength": 1.2
+     }
+    ]
+   }
+  },
+  "gouache-ce": {
+   "label": "Gouache CE LoRA",
+   "page": "https://civitai.com/models/1865703",
+   "about": "Gouache: opaque, matt colour. No strength on the page.",
+   "files": {
+    "flux1-dev": [
+     {
+      "name": "Gouache01a_CE_FLUX_AIT3k.safetensors",
+      "strength": 1.0,
+      "trigger": "gcheCE_style, Gouache painting style"
+     }
+    ]
+   }
+  }
+ }
 }

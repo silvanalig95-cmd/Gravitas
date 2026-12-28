@@ -1,0 +1,158 @@
+{
+ "note": "The twelve subjects of the woodcut trial. The same as in the first search where possible, reworded for a print: a subject line names who or what, what it wears or is made of, and what it does. No colours, no light and no style words: those belong to the style, and stand in make-set.js once.",
+ "world": "The setting is a harsh, poor, late-medieval northern land in decline.",
+ "classes": {
+  "card": {
+   "label": "Card pictures",
+   "width": 1024,
+   "height": 1024,
+   "world": false,
+   "frame": "One thing alone, large in the middle of a square picture, upright and seen straight on: {subject}."
+  },
+  "item": {
+   "label": "Items",
+   "width": 1024,
+   "height": 1024,
+   "world": false,
+   "frame": "A single object, alone in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}."
+  },
+  "figure": {
+   "label": "Figures",
+   "width": 864,
+   "height": 1152,
+   "world": true,
+   "frame": "One whole standing figure, from head to foot, alone in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture."
+  },
+  "place": {
+   "label": "Places (wide banner)",
+   "width": 1536,
+   "height": 640,
+   "world": true,
+   "frame": "A wide, low view of an empty, deserted place: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few."
+  },
+  "background": {
+   "label": "Fight backgrounds",
+   "width": 1536,
+   "height": 640,
+   "world": true,
+   "frame": "A very wide view of an empty, deserted place, seen at eye level like a stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance."
+  },
+  "event": {
+   "label": "Event scenes",
+   "width": 1216,
+   "height": 832,
+   "world": true,
+   "frame": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening."
+  }
+ },
+ "subjects": [
+  {
+   "id": "strike",
+   "class": "card",
+   "seed": 1101,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a plain longsword standing point up, with a straight crossguard and a leather-wrapped grip",
+   "tests": "one thing alone and straight; a long thin shape in a square"
+  },
+  {
+   "id": "raised-shield",
+   "class": "card",
+   "seed": 1102,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a battered heater shield, dented and scarred, with the stump of a broken arrow standing in it",
+   "tests": "a broad flat shape; does the style keep it plain"
+  },
+  {
+   "id": "curse",
+   "class": "card",
+   "seed": 1103,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a crude straw doll hanging from a cord, pierced through by three long iron nails",
+   "tests": "the uncanny without a face; small parts that must stay readable"
+  },
+  {
+   "id": "hound",
+   "class": "card",
+   "seed": 1104,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a lean war hound standing in profile, head low, ribs showing, a spiked collar round its neck",
+   "tests": "a beast: four legs, a believable body, no cuteness"
+  },
+  {
+   "id": "low-blow",
+   "class": "card",
+   "seed": 1105,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a bare, scarred forearm thrusting a short dagger upward, the fist tight around the grip",
+   "tests": "a deed and not a thing: a hand, and whether a card can show an action"
+  },
+  {
+   "id": "revenant-knight",
+   "class": "figure",
+   "seed": 2101,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a revenant knight, a dead man in rusted plate armour with the visor shut, standing with both hands resting on the pommel of a notched longsword set point down before him, a torn surcoat hanging from his shoulders",
+   "tests": "armour, a still pose, hands on a hilt"
+  },
+  {
+   "id": "ferryman",
+   "class": "figure",
+   "seed": 2102,
+   "ground": "black",
+   "accent": "white",
+   "subject": "an old ferryman, gaunt and stooped, in a hood and a long patched coat, leaning on a tall ferry pole held in one hand, an iron lantern hanging from the other",
+   "tests": "a face in shadow, two hands holding two things, a long straight pole"
+  },
+  {
+   "id": "bog-witch",
+   "class": "figure",
+   "seed": 2103,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a bog-witch, an old woman with a lined, hard face, in layers of wet rags hung with roots and small bones, barefoot, bent over a crooked staff, lank hair across half her face",
+   "tests": "an old, plain woman (models make women young and pretty); rags; bare feet"
+  },
+  {
+   "id": "reliquary",
+   "class": "item",
+   "seed": 3102,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a small reliquary, a silver casket on four feet with a round crystal window in its front, and a single finger bone to be seen behind the crystal",
+   "tests": "fine metalwork in a coarse medium; an inside seen through glass"
+  },
+  {
+   "id": "barrow-field",
+   "class": "place",
+   "seed": 4101,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a field of low grave mounds and leaning stone crosses under a full moon, with one bare dead tree at the right",
+   "tests": "a wide strip; few large shapes; night"
+  },
+  {
+   "id": "town-lanes",
+   "class": "background",
+   "seed": 4102,
+   "ground": "black",
+   "accent": "white",
+   "subject": "the back lanes of a poor market town at dusk, leaning timber houses at both sides, a mud street, a covered well in the distance",
+   "tests": "a stage with an empty middle, where two figures will be set left and right"
+  },
+  {
+   "id": "plague-cart",
+   "class": "event",
+   "seed": 5101,
+   "ground": "black",
+   "accent": "white",
+   "subject": "a plague cart stopped before a village door marked with a painted cross, two hooded bearers lifting a shrouded body onto it, and a child watching from the next doorway",
+   "tests": "several people doing one thing; hands; a mark on a door that must not turn into writing"
+  }
+ ]
+}
