@@ -17,13 +17,13 @@ Written on 2026-12-28. All work except the fight screen was paused on that day s
 | Task | State | Note |
 |---|---|---|
 | Fight screen (toning, Plate frames, Tablet card border, rarity tiles, figure scaling, forecast order, the enemy's turn played out card by card) | **Done and committed** (a01033f, 6d17bc8) | section below |
-| Errands and Favour on the map | **Running** again since the evening of 2026-12-28 | `handover/errands-and-favour.md` |
+| Errands and Favour on the map | **Done and committed** (4586cfc) | `handover/errands-and-favour.md` (background) |
 | Symbols for schools and mechanics; effect lines | **Running** again: into the kit first, then the texts | `handover/symbols-and-effect-lines.md` |
 | World bible; lore referenced in cards | First draft written: `design/world/LORE.md` and `NAMES.md`. Waits for the designer's choices (section 10 of `LORE.md`), then names and flavour go into the data and the picture prompts | `handover/world-bible.md` (background; the two files replace its working decisions) |
-| Enemy rounds (a hand and a rule per enemy) | **Done and committed** (a732dac); follow-ups open | section below |
+| Enemy rounds, answers to long turns, Backstab | **Done and committed** (a732dac, 4586cfc); the Mirror and the Hierophant are being softened for long turns | section below |
 | Art Studio 0.3.0 | **Done and committed**; not yet run on Windows | section below |
 | Card picture prompts for the schools beyond the common cards | Not started, waits for a trial | section below |
-| Map follow-ups | Open | section below |
+| Map follow-ups: fixed seats for named bosses, map names, removal of the old flow, thin pools | **Running** | section below |
 | Gathered small notes | Open | section below |
 
 ## Fight screen (done)
@@ -44,14 +44,7 @@ Left for the run screens (`play/game/ui/run-view.js`, not the fight job's file):
 
 56 of 59 enemies play one card chosen from a small hand by a stated rule and draw the rest. Dead rounds fell from 4% to about 0.1%. Checks at the commit: `fight.test.js` 57 passed, `run.test.js` passed, `check-foes.js` 0 faults and 3 to look at.
 
-Open:
-- Rounds without an attack are 21%; the target was a quarter to a third.
-- No enemy reacts to a long turn yet. The engine keeps no count of cards played in a round. In `fight.js`, `settle`: record `played: F.turn.played` in `F.was`; that switches on the condition `youLong`; then set `RECORDS_PLAYED` in `check-foes.js`. Rules tried and ready: levy `[['youLong','e_bristle'],'e_cudgel']`, sergeant `[['youLong','e_shieldwait'],'strike']`, men-at-arms `[['youLong','e_setspears'],'s_closegap']`, mirror `[['youLong','e_measure'],['drawnAttack','s_coat'],'strike']`, cult-hierophant `[['youLong','s_ring'],['even','e_blacken'],'s_unname']`. They make these enemies easier for short turns, so their Health needs retuning afterwards (`node play/game/sim.js turns`).
-- The Inquisitor's Mute still has a dead round about one time in ten.
-- Harder than before and worth a look: the Pale Saint (fresh level 3: won 48%, was 69%), the Toll-Men (about 2 more Health lost at every level), the Hedge Knight (long fights).
-- Engine wishes from that work: a damage modifier per enemy (so more cards a round can be paid in numbers, not only Health); the attack test is static (a card with a hit in any branch counts as an attack); two wind-ups in one round keep one follow-up; a card that stays in play (Grip, Knot) takes the chosen slot for good; Goad cannot replace a chosen card; `drawnGuard` tests the card type; `Fight.mind` always says the enemy draws its other cards from its deck, which is untrue for one-card enemies.
-- `design/cards/foes.md` is not regenerated (`make-foes.js`).
-- `check-wording.js` reports one fault: the glossary text of Spoil holds a semicolon (`play/game/data/glossary.js`).
+The follow-ups are done as well (4586cfc): seven enemies answer a round of five or more cards, six late enemies draw one more card, no dead rounds, both of two Wind-ups follow through, Goad works on enemies without a deck. Rounds without an attack are 25% by a stricter count. Six enemies have none on purpose (Duellist, Oath-Breaker, Fen Lights, Mad Hermit, Mirror, Winter Pack). `foes.md` lists 78 of 252 rows outside their balance band.
 
 ## Art Studio (0.3.0 done)
 
@@ -76,8 +69,6 @@ The trial before more prompts are written: six cards (Strike, Guard, Hold Fast, 
 
 ## Gathered small notes
 
-- The keyword "Reads you" stays (44 enemy cards, about ten different conditions) with a plainer explanation; the four cards that only test "you have no Guard when this attack is made" (Shiv, Snatch, Ride Him Down, The Judgement Falls) get a keyword of their own. Working names: Opening, Unguarded. Decide the word together with the symbols.
-- The enemy cards Weep, Weep On and Weep Still have so much text that it is set very small and covers most of the picture; they need shorter wording (`design/cards/foes.js`).
-- Trophy cards `t_*`: wording check. Two different cards are both called "Broken Oath" (`brokenoath`, `broken`).
-- `check-sheet.js`; kit symbols; missing placeholder pictures for the hound and four pieces of gear; the Pale Rider's `terms` text; stale design `.md` files; pronouns in `end.slain` and `end.broke`; thin enemy pools in some lands; towns too alike; repeated service names.
+- `check-sheet.js` prints many complaints and is not looked after; missing placeholder pictures for the hound and several pieces of gear; stale design `.md` files; five `terms` texts in `foes.js` that the game does not show keep old wording.
 - Figure prompts: heroes are painted facing left (mirrored on the stage for now); crops differ (the Revenant Knight is cut at the thighs).
+- Lore draft: many lines end on a short dry second sentence; thin that out when the lines go into the game.
