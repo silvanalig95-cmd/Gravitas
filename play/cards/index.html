@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravitas — the Contest, with cards</title>
+<meta name="claude:search" content="A small playable test of a card and deck-building mechanic for the game Gravitas. You pick one of three characters, each with a fight deck and a separate talk deck. Every round you draw five cards and spend three Effort to play them against an opponent that shows its next move in advance. A fight, a negotiation with a creditor, then a last fight, with cards to add or remove between them. Dark slate and bronze interface with pixel silhouettes; a turn-based roguelike deck-builder prototype.">
+<style>
+  @font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-400.woff2); font-weight: 400; }
+  @font-face { font-family: 'Cinzel'; src: url(fonts/cinzel-600.woff2); font-weight: 600; }
+  @font-face { font-family: 'Spectral'; src: url(fonts/spectral-400.woff2); font-weight: 400; }
+  @font-face { font-family: 'Spectral'; src: url(fonts/spectral-400i.woff2); font-weight: 400; font-style: italic; }
+  @font-face { font-family: 'Spectral'; src: url(fonts/spectral-600.woff2); font-weight: 600; }
+  :root { --bg1: #1c2027; --bg2: #14171c; --panel: #20252d; --panel2: #262c36; --line: #343b47; --text: #d6d2c9; --muted: #a2a7ae; --dim: #7f8690; --title: #efe2c6;
+    --acc: #c9a467; --acc2: #e6c887; --accd: #7a6238; --bad: #f0a6a6; --good: #a6dca8; --hex: #b384e0; --steel: #9db4d6; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg2); }
+  body { margin: 0; min-height: 100vh; background: linear-gradient(var(--bg1), var(--bg2)) fixed; color: var(--text); font: 16px/1.45 'Spectral', Georgia, serif; }
+  #app { max-width: 1080px; margin: 0 auto; padding: 18px 16px 40px; }
+  h1 { font: 400 26px 'Cinzel', serif; letter-spacing: .2em; color: var(--acc2); margin: 0; }
+  .sub { font: 400 11px 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+  .head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--accd); padding-bottom: 10px; margin-bottom: 16px; }
+  .head .right { margin-left: auto; }
+  .lab { font: 400 10.5px 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+  .name { font: 600 17px 'Cinzel', serif; letter-spacing: .08em; color: var(--title); }
+  .line { font-style: italic; color: var(--muted); }
+  .panel { background: var(--panel); border: 1px solid var(--line); padding: 14px; }
+  button { font: 600 12.5px 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--text); background: var(--panel2); border: 1px solid var(--line); padding: 11px 14px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--acc); }
+  button.go { background: var(--acc); color: #1b1f26; border-color: var(--acc2); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.link { background: none; border: none; padding: 0; color: var(--acc); font-size: 10.5px; }
+  img.px { image-rendering: pixelated; display: block; background: #0e0b11; border: 1px solid var(--line); }
+  .cn.t1 { color: #8fc79a; } .cn.t2 { color: #8db4e6; } .cn.t3 { color: #d98078; }
+
+  /* a card */
+  .card { --tier: #8b9099; --tc: var(--muted); position: relative; text-align: left; text-transform: none; letter-spacing: 0; font: 16px/1.4 'Spectral', Georgia, serif; color: var(--text);
+    background: linear-gradient(#2b313c, #21262f); border: 1px solid var(--line); border-top: 3px solid var(--tier); padding: 9px 10px 12px; display: grid; gap: 4px; align-content: start; min-height: 186px; }
+  .card.t1 { --tier: #6fae7a; } .card.t2 { --tier: #6c9bd8; } .card.t3 { --tier: #a8433f; background: linear-gradient(#2a2023, #1e181b); }
+  .card.attack { --tc: #d98078; } .card.guard { --tc: var(--steel); } .card.trick { --tc: #c9c2b0; } .card.curse { --tc: var(--hex); } .card.companion { --tc: var(--acc2); } .card.burden { --tc: #c56a62; }
+  .card .top { display: flex; align-items: center; justify-content: space-between; min-height: 30px; margin-bottom: 2px; }
+  .cost { width: 23px; height: 23px; margin: 3px 0 3px 4px; display: grid; place-items: center; background: var(--acc); transform: rotate(45deg); box-shadow: 0 0 0 1px #14171c, 0 0 0 2px var(--accd); }
+  .cost b { transform: rotate(-45deg); font: 600 14.5px 'Cinzel', serif; color: #1b1f26; } .cost.none { background: #3a2a2c; box-shadow: 0 0 0 1px #14171c, 0 0 0 2px #5a3236; } .cost.none b { color: #c56a62; }
+  .card svg { width: 24px; height: 24px; fill: none; stroke: var(--tc); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .card .nm { font: 600 13.5px 'Cinzel', serif; letter-spacing: .06em; color: var(--title); }
+  .card .ty { display: flex; flex-wrap: wrap; gap: 0 7px; font: 400 9.5px 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--tc); } .card .ty i { font-style: normal; color: var(--tier); }
+  .card .tx { font-size: 14px; line-height: 1.35; color: #b9bcc2; margin-top: 3px; }
+  button.card { cursor: pointer; transition: transform .12s, border-color .12s; }
+  button.card:hover:not(.no) { transform: translateY(-4px); border-color: var(--acc2); border-top-color: var(--tier); }
+  button.card.no { opacity: .5; } .card.new { animation: deal .28s ease-out both; }
+  @keyframes deal { from { opacity: 0; transform: translateY(12px); } }
+  @media (prefers-reduced-motion: reduce) { .card.new { animation: none; } button.card { transition: none; } }
+
+  /* setup */
+  .rules { margin: 0 0 18px; padding: 0 0 0 20px; color: var(--muted); max-width: 800px; } .rules li { margin: 3px 0; } .rules b { color: var(--text); font-weight: 600; }
+  .heroes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .hero { display: grid; grid-template-columns: 96px 1fr; gap: 12px; text-align: left; text-transform: none; letter-spacing: 0; font: 16px/1.4 'Spectral', Georgia, serif; padding: 12px; align-items: start; }
+  .hero .way { display: block; color: var(--text); margin: 6px 0; }
+  .hero small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 6px; } .hero small .lab { display: block; margin-bottom: 1px; }
+
+  /* a contest */
+  .stages { display: flex; gap: 6px 18px; flex-wrap: wrap; }
+  .stages span { font: 400 10.5px 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); } .stages .on { color: var(--acc2); } .stages .done { text-decoration: line-through; }
+  .fight { display: grid; grid-template-columns: 304px 1fr; grid-template-areas: 'foe me' 'notes me'; grid-template-rows: auto 1fr; gap: 12px 16px; align-items: start; }
+  .foe { grid-area: foe; display: grid; gap: 10px; } .notes { grid-area: notes; } .mine { grid-area: me; min-width: 0; }
+  .foe .top { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+  .bar { height: 10px; background: #12151a; border: 1px solid var(--line); position: relative; margin: 4px 0 2px; }
+  .bar i { display: block; height: 100%; background: #9c3b3b; } .bar.own i { background: #7f9c6a; }
+  .bar b { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--acc2); }
+  .num { font: 600 15px 'Spectral', serif; color: var(--title); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .chip { font: 400 10.5px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; padding: 3px 7px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.hex { color: var(--hex); border-color: #5a4378; } .chip.weak { color: var(--good); border-color: #35563d; } .chip.hot { color: var(--bad); border-color: #6a343a; } .chip.gold { color: var(--acc2); border-color: var(--accd); }
+  .intent { border: 1px solid var(--accd); background: #1a1d23; padding: 10px 12px; }
+  .intent .what { display: flex; gap: 14px; flex-wrap: wrap; margin: 4px 0; font: 600 20px 'Spectral', serif; }
+  .intent .atk { color: var(--bad); } .intent .grd { color: var(--steel); } .intent s { color: var(--dim); font-weight: 400; font-size: 16px; }
+  .habit { font-size: 14px; color: var(--dim); } .notes ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--dim); } .notes li { margin: 2px 0; }
+  .track { display: flex; height: 14px; border: 1px solid var(--line); position: relative; margin: 6px 0 3px; }
+  .track i { display: block; height: 100%; } .track .ruin { background: #4a2228; } .track .its { background: #4a3d24; } .track .fair { background: #2a4434; } .track .written { background: #7a6238; }
+  .track b { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--title); } .track b.then { background: none; border-left: 2px dotted var(--title); width: 0; margin-left: -1px; }
+  .bands { display: grid; gap: 3px; margin-top: 8px; font-size: 13.5px; color: var(--dim); } .bands div { padding-left: 8px; border-left: 3px solid var(--c); } .bands b { color: var(--muted); font-weight: 600; } .bands .on { color: var(--text); } .bands .on b { color: var(--title); }
+  .me { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .pips { letter-spacing: 3px; color: var(--acc2); }
+  .status { display: flex; gap: 10px 22px; flex-wrap: wrap; align-items: center; padding: 9px 12px; background: #1a1d23; border: 1px solid var(--line); margin-bottom: 10px; min-height: 50px; }
+  .status .lab { margin-right: 8px; } .status .big { font: 600 21px 'Spectral', serif; color: var(--steel); vertical-align: middle; }
+  .gems { display: inline-flex; gap: 9px; vertical-align: middle; padding: 0 4px; } .gems i { width: 13px; height: 13px; background: var(--acc2); transform: rotate(45deg); box-shadow: 0 0 6px #c9a46788; } .gems i.off { background: none; box-shadow: inset 0 0 0 1px var(--accd); }
+  .hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin-bottom: 8px; }
+  .piles { font-size: 13.5px; color: var(--dim); margin-bottom: 12px; } .piles div { margin-top: 3px; color: var(--muted); } .piles b { color: var(--dim); font-weight: 400; }
+  .preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
+  .preview div { background: #1a1d23; border: 1px solid var(--line); padding: 8px 10px; } .preview .n { font: 600 22px 'Spectral', serif; color: var(--title); display: block; } .preview small { color: var(--dim); font-size: 13px; }
+  .verdict { min-height: 24px; margin-bottom: 10px; color: var(--acc2); } .verdict.bad { color: var(--bad); } .verdict.good { color: var(--good); }
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hint { color: var(--bad); font-size: 14.5px; min-height: 22px; margin-top: 8px; }
+  .log { margin-top: 6px; color: var(--muted); font-size: 14.5px; border-top: 1px solid var(--line); padding-top: 8px; } .log div { margin: 1px 0; }
+
+  /* between contests, and the end */
+  .mid { max-width: 820px; margin: 0 auto; }
+  .big { font: 400 22px 'Cinzel', serif; letter-spacing: .1em; color: var(--title); margin: 8px 0 6px; }
+  .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+  .offer { text-align: left; text-transform: none; letter-spacing: 0; font: 16px/1.4 'Spectral', Georgia, serif; padding: 12px; display: grid; gap: 8px; align-content: start; min-height: 170px; } .offer .card { min-height: 150px; }
+  .tally { color: var(--muted); margin: 10px 0 16px; } .tally b { color: var(--text); font-weight: 600; }
+  .decks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; font-size: 14.5px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin: 8px 0 20px; }
+
+  @media (max-width: 820px) {
+    .heroes, .offers, .decks { grid-template-columns: 1fr; } .fight { grid-template-columns: 1fr; grid-template-areas: 'foe' 'me' 'notes'; }
+    .foe .top { grid-template-columns: 72px 1fr; } .foe .top img { width: 72px; height: 96px; } h1 { font-size: 21px; }
+    .hand, .grid { grid-template-columns: 1fr 1fr; } .card { min-height: 0; } .offer { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="engine.js"></script>
+<script>
+// The page only shows the state and passes clicks to the rules in engine.js. It holds no rules of its own.
+const C = Contest, app = document.getElementById('app'), KEY = 'gravitas-cards-1';
+let S = null, hint = '', piles = false, seen = new Set(), shown = '';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const head = right => `<div class="head"><h1>GRAVITAS</h1><span class="sub">The Contest · with cards</span><span class="right">${right || ''}</span></div>`;
+const GLYPH = {
+  attack: '<path d="M19.5 4.5 8.5 15.5M19.5 4.5v4.2M19.5 4.5h-4.2M6 13l5 5M7.5 16.5l-3 3"/>',
+  guard: '<path d="M12 3 5 6v5.5c0 4.2 3 7.4 7 9.5 4-2.1 7-5.3 7-9.5V6z"/>',
+  trick: '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/><circle cx="12" cy="12" r="1.7"/>',
+  curse: '<path d="M2.5 12c2.6-4.2 5.8-6.3 9.5-6.3s6.9 2.1 9.5 6.3c-2.6 4.2-5.8 6.3-9.5 6.3S5.1 16.2 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
+  companion: '<ellipse cx="12" cy="15.6" rx="4.2" ry="3.3"/><circle cx="6.3" cy="10.8" r="1.6"/><circle cx="10" cy="7.3" r="1.6"/><circle cx="14" cy="7.3" r="1.6"/><circle cx="17.7" cy="10.8" r="1.6"/>',
+  burden: '<path d="M8 10h8l2.5 10h-13z"/><circle cx="12" cy="6.5" r="2.6"/>' };
+const TYPE = { attack: 'Attack', guard: 'Guard', trick: 'Trick', curse: 'Curse', companion: 'Companion', burden: 'Burden' };
+const kind = K => K.type === 'burden' ? 'Burden' : `<span>${K.deck === 'parley' && K.type === 'attack' ? 'Press' : K.deck === 'parley' && K.type === 'guard' ? 'Composure' : TYPE[K.type]}</span><i>${C.TIERS[K.tier]}</i>`;
+function cardHtml(id, o = {}) { const K = C.CARDS[id], tag = o.tag || 'div';
+  return `<${tag} class="card t${K.tier} ${K.type} ${o.cls || ''}" ${o.attr || ''}><span class="top"><span class="cost ${K.cost == null ? 'none' : ''}"><b>${K.cost == null ? '×' : K.cost}</b></span><svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[K.type]}</svg></span>
+    <span class="nm">${K.name}</span><span class="ty">${kind(K)}</span><span class="tx">${K.text}</span></${tag}>`; }
+// a list of card names with counts; sorted when the order must stay hidden
+function names(list, sorted) { const n = {}; for (const id of list) n[id] = (n[id] || 0) + 1; const ids = Object.keys(n); if (sorted) ids.sort((a, b) => C.CARDS[a].name.localeCompare(C.CARDS[b].name));
+  return ids.map(id => `<span class="cn t${C.CARDS[id].tier}" title="${esc(C.CARDS[id].text)}">${C.CARDS[id].name}${n[id] > 1 ? ' ×' + n[id] : ''}</span>`).join(', ') || 'none'; }
+const bandName = id => C.BANDS.find(b => b.id === id).name;
+const BAND = { written: ['30 or more', 'Take two things.', '#c9a467'], fair: ['10 or more', 'Take one thing.', '#4f8a63'], its: ['−10 or more', 'Take one thing. A Debt joins your fight deck.', '#8a7340'], ruin: ['below −10', 'Two Debts join your fight deck. You may only rest.', '#8a3a42'] };
+
+function save() { try { S ? localStorage.setItem(KEY, JSON.stringify(S)) : localStorage.removeItem(KEY); } catch (e) {} }
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); return s && s.v === 2 && s.decks && s.hero && C.HEROES[s.hero.id] ? s : null; } catch (e) { return null; } }
+
+function setup() { return head() + `
+  <ol class="rules">
+    <li>Three opponents stand in a row: <b>a fight, a talk, a fight</b>. Each shows what it will do before you act.</li>
+    <li>You hold <b>two decks</b>, one for fights and one for talks. Each round you draw ${C.HAND} cards and have <b>${C.EFFORT} Effort</b> to play them. Tap a card to play it.</li>
+    <li>A card takes effect at once, so <b>the order matters</b>. When you end the round the enemy acts, and only Guard stops it. Guard lasts one round.</li>
+    <li>Lose <b>${C.WOUND_AT} or more Body in one round</b> and a Wound joins your fight deck: a dead card that takes a place in your hand. Body, Wounds, and Nerve carry over.</li>
+    <li>Nerve throws your hand away and draws it again. After each contest you take one thing from three.</li>
+  </ol>
+  <div class="lab" style="margin-bottom:8px">Who are you</div>
+  <div class="heroes">${Object.entries(C.HEROES).map(([id, H]) => `<button class="hero" data-hero="${id}">
+    <img class="px" src="img/${id}.png" width="96" height="128" alt="">
+    <span><span class="name">${esc(H.name)}</span><br><span class="line">${esc(H.line)}</span>
+      <span class="way">${esc(H.way)}</span><small>Body ${H.body} · Nerve ${H.nerve}</small>
+      <small><span class="lab">Fight deck</span>${names(H.fight)}</small><small><span class="lab">Talk deck</span>${names(H.parley)}</small></span></button>`).join('')}</div>`; }
+
+function play() { const h = S.hero, f = S.foe, H = C.HEROES[h.id], F = C.FOES[f.id], it = S.intent, P = C.preview(S), T = S.turn, talk = S.arena === 'parley', w = C.wounds(S);
+  const stages = C.ORDER.map((id, i) => `<span class="${i < S.stage ? 'done' : i === S.stage ? 'on' : ''}">${['I', 'II', 'III'][i]} ${C.FOES[id].arena === 'parley' ? 'Talk' : 'Fight'} · ${esc(C.FOES[id].name)}</span>`).join('');
+  const cut = it.atk != null && P.incoming !== it.atk;
+  const what = (it.atk != null ? `<span class="atk">${talk ? 'Press' : 'Attack'} ${cut ? `<s>${it.atk}</s> ${P.incoming}` : it.atk}</span>` : '')
+    + (it.guard ? `<span class="grd">${talk ? 'Resolve' : 'Guard'} ${f.guard !== it.guard ? `<s>${it.guard}</s> ${f.guard}` : it.guard}</span>` : '') + (it.atk == null && !it.guard ? '<span>No attack</span>' : '');
+  const pos = t => Math.max(0, Math.min(100, (t + 40) / .9));
+  const meter = talk ? `<div class="lab" style="margin-top:10px">The terms</div>
+      <div class="track"><i class="ruin" style="width:33.33%"></i><i class="its" style="width:22.22%"></i><i class="fair" style="width:22.22%"></i><i class="written" style="width:22.23%"></i>${P.terms !== f.terms ? `<b class="then" style="left:${pos(P.terms)}%"></b>` : ''}<b style="left:${pos(f.terms)}%"></b></div>
+      <span class="num">${sg(f.terms)} · ${bandName(C.grade(f.terms))}</span>`
+    : `<div class="lab" style="margin-top:10px">Body</div><div class="bar"><i style="width:${Math.max(0, 100 * f.body / f.max)}%"></i>${F.breakAt ? `<b style="left:${100 * F.breakAt / f.max}%"></b>` : ''}</div><span class="num">${Math.max(0, f.body)} / ${f.max}</span>`;
+  const chips = (f.hex ? `<span class="chip hex">${talk ? 'Doubt' : 'Hex'} ${f.hex}</span>` : '') + (f.weak ? `<span class="chip weak">Weakened ${f.weak}</span>` : '') + (f.aim ? '<span class="chip">Aiming</span>' : '')
+    + (talk ? `<span class="chip ${f.anger ? 'hot' : ''}">Anger ${'●'.repeat(f.anger)}${'○'.repeat(Math.max(0, C.ANGER - f.anger))}</span>` : '');
+  const notes = talk ? `<div class="habit">${esc(F.habit)}</div><ul>
+      <li>A press moves the terms your way. Its Resolve stops presses for the round.</li>
+      <li>Composure stops its press. Give ${C.RATTLE_AT} or more in one round and you are Rattled: a dead card joins your deck.</li>
+      <li>At ${C.ANGER} Anger it stops talking, and the terms move ${C.STORM} against you.</li></ul>
+      <div class="bands">${C.BANDS.map(b => `<div class="${C.grade(f.terms) === b.id ? 'on' : ''}" style="--c:${BAND[b.id][2]}"><b>${b.name}</b> · ${BAND[b.id][0]}. ${BAND[b.id][1]}</div>`).join('')}</div>`
+    : `<div class="habit">${esc(F.habit)}${F.breakAt ? ` Bring him to ${F.breakAt} or less and he yields, and you gain 1 Nerve. A heavier blow kills him.` : ''}</div>`;
+  const gems = '<i></i>'.repeat(T.effort) + '<i class="off"></i>'.repeat(Math.max(0, C.EFFORT - T.effort));
+  const mine = (T.edge ? `<span class="chip hot">${talk ? 'Presses' : 'Attacks'} +${T.edge}</span>` : '') + (h.lever ? `<span class="chip gold">Leverage +${h.lever}</span>` : '') + (h.keep ? '<span class="chip gold">Guard is kept</span>' : '') + (h.bonus ? `<span class="chip gold">Next round +${h.bonus} Effort</span>` : '');
+  const hand = S.hand.map(c => cardHtml(c.id, { tag: 'button', attr: `data-card="${c.uid}"`, cls: (C.refusal(S, c) ? 'no ' : '') + (seen.has(c.uid) ? '' : 'new') })).join('');
+  const boxes = talk ? [['You give', P.taken, it.atk == null ? 'nothing comes' : `press ${P.incoming} − Composure ${P.guard}`], ['Doubt moves', P.tick, P.tick ? 'your way, when the round ends' : '&nbsp;'], ['Terms after', sg(P.terms), bandName(P.band)]]
+    : [['You take', P.taken, it.atk == null ? 'nothing comes' : `attack ${P.incoming} − Guard ${P.guard}`], ['Hex takes', P.tick, P.tick ? 'when the round ends' : '&nbsp;'], ['It keeps', Math.max(0, f.body - P.tick), F.breakAt ? `yields at ${F.breakAt} or less` : `of ${f.max}`]];
+  let verdict = '', vc = '';
+  if (talk) { if (P.final) { verdict = `The last round. The deal closes at ${sg(P.terms)}: ${bandName(P.band)}.`; vc = P.band === 'written' || P.band === 'fair' ? 'good' : 'bad'; }
+    else if (P.rattled) { verdict = `Rattled: give ${C.RATTLE_AT} or more in one round and a dead card joins your deck.`; vc = 'bad'; }
+    if (f.anger === C.ANGER - 1) { verdict = `One more Anger and it stops talking. ${verdict}`; vc = 'bad'; } }
+  else if (P.dies) { verdict = 'This kills you.'; vc = 'bad'; }
+  else if (P.wound) { verdict = `A wound: ${C.WOUND_AT} or more in one round puts a Wound in your fight deck.`; vc = 'bad'; }
+  else if (P.fellsLate) { verdict = 'The Hex finishes it when the round ends, after it has acted.'; vc = 'good'; }
+  const settle = talk ? `You would close at ${sg(f.terms - C.SETTLE)}: ${bandName(C.grade(f.terms - C.SETTLE))}. It has the last word.` : F.yieldText;
+  return head(`<span class="stages">${stages}</span>`) + `<div class="fight">
+  <div class="foe panel">
+    <div class="top"><img class="px" src="img/${f.id}.png" width="120" height="160" alt="">
+      <div><div class="name">${esc(F.name)}</div><div class="line">${esc(F.line)}</div>${meter}<div class="chips" style="margin-top:6px">${chips}</div></div></div>
+    <div class="intent"><div class="lab">Round ${S.round}${talk ? ` of ${f.patience}` : ''} · it intends</div><div class="name">${esc(it.name)}</div><div class="what">${what}</div><div class="line">${esc(it.text)}</div></div>
+  </div>
+  <div class="notes">${notes}</div>
+  <div class="mine">
+    <div class="me"><img class="px" src="img/${h.id}.png" width="54" height="72" alt="">
+      <div><div class="name">${esc(H.name)}</div><div class="bar own"><i style="width:${Math.max(0, 100 * h.body / h.max)}%"></i></div><span class="num">Body ${h.body} / ${h.max}</span>${w ? ` · <span style="color:var(--bad)">${plural(w, 'Wound')}</span>` : ''}</div>
+      <div style="text-align:right"><div class="lab">Nerve</div><span class="pips">${'●'.repeat(h.nerve) || '<span style="color:var(--dim)">none</span>'}</span></div></div>
+    <div class="status"><span><span class="lab">Effort</span><span class="gems" role="img" aria-label="${T.effort} Effort">${gems}</span></span>
+      <span><span class="lab">${talk ? 'Composure' : 'Guard'}</span><span class="big">${h.guard}</span></span><span class="chips">${mine}</span></div>
+    <div class="hand">${hand || '<span class="line">Your hand is empty.</span>'}</div>
+    <div class="piles">To draw ${S.draw.length} · Discarded ${S.discard.length}${S.spent.length ? ` · Spent ${S.spent.length}` : ''} · <button class="link" data-do="piles">${piles ? 'Hide the piles' : 'Look through the piles'}</button>
+      ${piles ? `<div><b>Still to draw:</b> ${names(S.draw.map(c => c.id), true)}</div><div><b>Discarded:</b> ${names(S.discard.map(c => c.id), true)}</div>` : ''}</div>
+    <div class="preview">${boxes.map(b => `<div><span class="lab">${b[0]}</span><span class="n">${b[1]}</span><small>${b[2]}</small></div>`).join('')}</div>
+    <div class="verdict ${vc}">${verdict}</div>
+    <div class="acts"><button class="go" data-do="end">End the round</button>
+      <button data-do="nerve" ${h.nerve && S.hand.length ? '' : 'disabled'}>New hand · Nerve ${h.nerve}</button>
+      <button data-do="yield" ${talk || F.yieldOk ? '' : 'disabled'}>${talk ? 'Settle now' : 'Yield'}</button><span class="habit">${esc(settle)}</span></div>
+    <div class="hint">${esc(hint)}</div>
+    ${S.log.length ? `<div class="log"><div class="lab">This round</div>${S.log.map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
+    ${S.last.length ? `<div class="log"><div class="lab">Last round</div>${S.last.map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
+  </div></div>`; }
+
+const decksHtml = () => `<div class="decks"><div class="panel"><div class="lab">Your fight deck · ${S.decks.fight.length}</div>${names(S.decks.fight)}</div><div class="panel"><div class="lab">Your talk deck · ${S.decks.parley.length}</div>${names(S.decks.parley)}</div></div>`;
+function offerHtml(o, i) { const off = o.taken ? 'disabled' : '';
+  if (o.type === 'card') return `<button class="offer" data-pick="${i}" ${off}><span class="lab">${o.taken ? 'Taken' : C.CARDS[o.id].deck === 'parley' ? 'For your talk deck' : 'For your fight deck'}</span>${cardHtml(o.id)}</button>`;
+  if (o.type === 'shed') return `<button class="offer" data-pick="${i}" ${off}><span class="lab">${o.taken ? 'Done' : 'Travel lighter'}</span><span class="name">Lay a card down</span><span>Remove one card from either deck for good. A Wound or a Debt counts.</span></button>`;
+  return `<button class="offer" data-pick="${i}" ${off}><span class="lab">${o.taken ? 'Taken' : 'Rest'}</span><span class="name">A roof and a night</span><span>Heal ${C.REST.body} Body, mend one Wound, and regain ${C.REST.nerve} Nerve.</span></button>`; }
+
+function reward() { const F = C.FOES[S.foe.id], next = C.FOES[C.ORDER[S.stage + 1]], h = S.hero, w = C.wounds(S), d = F.arena === 'parley' ? S.deal : null, n = S.offer.filter(o => o.taken).length;
+  const lab = d ? `${d.why === 'anger' ? 'It stops talking' : d.why === 'settle' ? 'You settle' : 'The deal closes'} · ${sg(d.terms)} · ${bandName(d.band)}` : `${S.fell === 'broke' ? 'He yields' : 'It is over'} · round ${S.round}`;
+  const ask = S.offer.length === 1 ? 'There is nothing to take. You may rest.' : n ? 'Take one more thing.' : S.picks > 1 ? 'Take two things.' : 'Take one thing.';
+  return head() + `<div class="mid"><div class="lab">${lab}</div><div class="big">${esc(F.end[S.fell] || F.end.slain)}</div>
+    <div class="tally"><b>Body ${h.body} / ${h.max}</b> · <b>Nerve ${h.nerve}</b>${w ? ` · <b>${plural(w, 'Wound')}</b>` : ''}${S.fell === 'broke' ? ' · he owes you his life: 1 Nerve gained' : ''}. ${ask}</div>
+    <div class="offers">${S.offer.map(offerHtml).join('')}</div>${decksHtml()}
+    <div class="panel"><div class="lab">Next · a ${next.arena === 'parley' ? 'talk' : 'fight'}</div><div class="name">${esc(next.name)}</div><div class="line">${esc(next.line)}</div><div class="habit" style="margin-top:4px">${esc(next.habit)}</div></div></div>`; }
+
+function shedding() { const part = (deck, title) => `<div class="lab">${title}</div><div class="grid">${S.decks[deck].map((id, i) => cardHtml(id, { tag: 'button', attr: `data-shed="${deck}:${i}"`, cls: S.decks[deck].length < 4 ? 'no' : '' })).join('')}</div>`;
+  return head() + `<div class="big">Lay one card down for good.</div><div class="tally">A smaller deck brings your best cards round more often.</div>${part('fight', 'Your fight deck')}${part('parley', 'Your talk deck')}
+    <div class="acts"><button data-do="keep">Keep them all and go back</button></div>`; }
+
+function over() { const o = S.over, h = S.hero, H = C.HEROES[h.id], F = C.FOES[S.foe.id], w = C.wounds(S);
+  const title = o.result === 'won' ? 'All three are behind you.' : o.result === 'dead' ? `You die in round ${o.round}, facing ${F.name}.` : 'You yield, and you live.';
+  const text = o.result === 'won' ? F.end[S.fell] || F.end.slain : o.result === 'dead' ? 'In the full game the life ends here, and what you carried passes on or is lost.' : F.end.yield;
+  const extra = (now, was) => { const left = was.slice(); return now.filter(id => { const i = left.indexOf(id); if (i < 0) return true; left.splice(i, 1); return false; }); };
+  const got = extra(S.decks.fight, H.fight).concat(extra(S.decks.parley, H.parley));
+  return head() + `<div class="mid"><div class="lab">${esc(H.name)} · opponent ${S.stage + 1} of ${C.ORDER.length}</div><div class="big">${esc(title)}</div><div class="line">${esc(text)}</div>
+    <div class="tally"><b>Body ${Math.max(0, h.body)} / ${h.max}</b> · <b>${plural(w, 'Wound')}</b>${S.deal ? ` · the Creditor: <b>${bandName(S.deal.band)}</b>` : ''}${got.length ? ` · picked up: ${names(got)}` : ''}</div>
+    ${S.last.length ? `<div class="log" style="margin-bottom:16px">${S.last.map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
+    <div class="acts"><button class="go" data-hero="${h.id}">Again as ${esc(H.name)}</button><button data-do="home">Choose another</button></div></div>`; }
+
+function render() { const now = !S ? 'setup' : S.phase + S.stage;
+  app.innerHTML = !S ? setup() : S.phase === 'play' ? play() : S.phase === 'reward' ? reward() : S.phase === 'shed' ? shedding() : over();
+  seen = new Set(S && S.phase === 'play' ? S.hand.map(c => c.uid) : []); if (now !== shown) { shown = now; window.scrollTo(0, 0); } save(); }
+
+app.addEventListener('click', e => { const t = e.target.closest('[data-hero],[data-card],[data-do],[data-pick],[data-shed]'); if (!t || t.disabled) return; const d = t.dataset; hint = '';
+  if (d.hero) { S = C.start(d.hero, (Math.random() * 2 ** 32) | 0); piles = false; seen = new Set(); }
+  else if (d.card) { const c = S.hand.find(x => x.uid === +d.card), why = c && C.refusal(S, c); if (why) hint = why; else if (c) C.play(S, c.uid); }
+  else if (d.pick) C.choose(S, +d.pick);
+  else if (d.shed) { const [deck, i] = d.shed.split(':'); if (!C.shed(S, deck, +i)) hint = 'A deck cannot go below three cards.'; }
+  else if (d.do === 'end') C.endRound(S);
+  else if (d.do === 'nerve') C.nerve(S);
+  else if (d.do === 'yield') C.yieldNow(S);
+  else if (d.do === 'keep') C.keep(S);
+  else if (d.do === 'piles') piles = !piles;
+  else if (d.do === 'home') S = null;
+  render(); });
+
+// a saved contest is picked up where it was left, also when the page itself is replaced by a newer one
+const hot = window.claude && window.claude.hot;
+function boot(data) { S = (data && data.S) || load(); render(); }
+if (hot && hot.snapshot) hot.snapshot(() => ({ S }));
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+</script>
+</body>
+</html>
