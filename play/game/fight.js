@@ -182,6 +182,8 @@ function spoilCheck(S) { const F = S.fight; for (const k of F.foe.shown) { const
 function foeDraw(S) { const f = S.fight.foe; if (!f.draw.length) { f.draw = shuffle(f, f.discard); f.discard = []; } return f.draw.pop(); }
 function reveal(S) { const F = S.fight, f = F.foe; f.shown = []; if (f.next) { f.shown.push({ uid: F.uid++, id: f.next, forced: true }); f.next = null; }
   while (f.shown.length < f.pace && (f.draw.length || f.discard.length)) { const c = foeDraw(S); f.shown.push(c); }
+  // No enemy does nothing for a whole round: where every card it would show is a blank (a Stumble, a Wound), it also plays its plainest attack. Each enemy names that card.
+  if (f.shown.length && f.shown.every(c => def(c).type === 'burden')) { const p = (FOES[f.id] || {}).plain; if (p && CARDS[p] && CARDS[p].type !== 'burden') f.shown.push({ uid: F.uid++, id: p, forced: true }); }
   const seen = (S.seen = S.seen || {}), list = seen[f.id] = seen[f.id] || []; f.guard = f.keep ? f.guard : 0; f.counter = 0;
   for (const c of f.shown) { const K = def(c); if (!list.includes(c.id)) list.push(c.id); if (!f.showed.includes(c.id)) f.showed.push(c.id); if (K.wind) f.next = K.wind; if (K.counter) f.counter += K.counter; run(S, 'foe', c, (K.fx || []).filter(e => e[0] === 'guard')); } say(S, 'reveal', { ids: f.shown.map(c => c.id) }); }
 // what you know of its deck: every card once you have fought it before, and otherwise only the ones it has shown
