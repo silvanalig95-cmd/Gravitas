@@ -57,3 +57,13 @@ poacher: { name: 'The Poacher', stage: 0, line: '…', habit: '…', body: [40, 
 `body: [base, per level]`. Every attack gains `grow` a level. `pace` cards are drawn and shown each round; `paceAt: 3` adds one from level 3. `natures`: `dead`, `bodiless`, `fearless`, `mindless`, `serves`. `band: 3` makes three men with one Body. A boss may change once: `turnAt: .5, turnLine: '…', turnFx: [['pace', 1]]`.
 
 If a card needs something that is not here, leave its `fx` out and add `wants: 'what the engine would need'`.
+
+## Rulings added after the first data was written
+
+- **Shown numbers on companion cards.** `{a}` and `{g}` take the companion bonus (Presence) on a companion card, as `hit`, `guard` and `guardNext` do. `{h}` and `{f}` always take their own (Wits for Hex, Presence for Fear).
+- **`power` adds.** Playing `['power', 'scar', 10]` twice gives 20, so a power card must be `once` (Once in a fight) unless stacking is meant.
+- **`once` and `edge`** add to any hit, a companion's included. **`cut`** is one pool for the round. **`weak 1`** lasts this round only.
+- **`startHand`** cards are put in the hand without running `onDraw`.
+- **A card without a cost that is not a burden** is allowed: it works by staying in the hand (`unplayed`, Held).
+- **Questions about the enemy** exist for `dead` only. Other natures and "enemy Body at or under n" would be new questions.
+

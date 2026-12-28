@@ -24,7 +24,9 @@ function refresh(S) { const m = S.me, k = {}, want = []; const add = o => { for 
 const room = S => 1 + Math.floor((S.me.attr.presence || 0) / 2) - S.me.followers.length;
 const hasTrait = (S, t) => S.me.traits.includes(t);
 const oathbound = S => S.me.traits.some(t => D.traits[t] && D.traits[t].oathbound);
-const burdens = (S, id) => S.me.deck.filter(c => Fight.def(c).type === 'burden' && (!id || id === 'any' || c.id === id));
+const burdens = (S, id) => S.me.deck.filter(c => !c.bound && Fight.def(c).type === 'burden' && (!id || id === 'any' || c.id === id));
+const GEAR_PRICE = [12, 22, 40, 70, 99];
+const gearPrice = id => D.gear[id].price || GEAR_PRICE[D.gear[id].tier] || 20;
 const band = S => S.depth < 3 ? 'early' : S.depth < 7 ? 'mid' : 'late';
 const law = S => (S.place && LAWS[S.place.kind]) || {};
 
@@ -99,7 +101,7 @@ function lack(S, o) { const m = S.me, n = o.need || {};
   if (n.burden && !burdens(S, n.burden).length) return n.burden === 'any' ? 'You carry no burden.' : `You carry no ${Fight.CARDS[n.burden] ? Fight.CARDS[n.burden].name : n.burden}.`;
   if (n.follower && !(n.follower === true ? m.followers.length : m.followers.includes(n.follower))) return 'Needs a follower.'; if (n.room && room(S) < 1) return 'You lead as many as you can.';
   if (n.gear && !(m.gear[n.gear] || Object.values(m.gear).includes(n.gear))) return 'You do not carry what it needs.';
-  const cost = (function sum(fx) { let t = 0; for (const e of fx || []) { if (e[0] === 'body' && e[1] < 0) t -= e[1]; } return t; })(o.fx); if (cost && cost >= m.body) return 'You would not live through it.';
+  const cost = (function sum(fx) { let t = 0; for (const e of fx || []) { if (e[0] === 'body' && e[1] < 0) t -= e[1]; else if (e[0] === 'test') t += sum((m.attr[e[1]] || 0) >= e[2] ? e[3] : e[4]); else if (e[0] === 'chance') t += Math.max(sum(e[2]), sum(e[3])); else if (e[0] === 'pick') t += Math.min(...e[1].map(x => sum(x.fx))); } return t; })(o.fx); if (cost && cost >= m.body) return 'You would not live through it.';
   return null; }
 
 // ---- roads ----
@@ -112,7 +114,7 @@ function takeRoad(S, i) { const r = S.roads[i]; if (S.phase !== 'roads' || !r ||
 // ---- a place ----
 const fightNode = (type, foe, lvl) => ({ type, foe, lvl });
 function serviceOffers(S, id) { const V = D.services[id]; return V.offers.map(o => { if (!o.ware) return Object.assign({}, o);
-    if (o.ware === 'gear') { const g = drawGear(S, { n: 1, tier: o.tier, slot: o.slot })[0]; return g ? { ware: 'gear', id: g, price: D.gear[g].price || 20, once: true } : null; }
+    if (o.ware === 'gear') { const g = drawGear(S, { n: 1, tier: o.tier, slot: o.slot })[0]; return g ? { ware: 'gear', id: g, price: gearPrice(g), once: true } : null; }
     const c = drawCards(S, { n: 1, tier: o.tier, type: o.type, school: o.school })[0]; return c ? { ware: 'card', id: c.id, price: cardPrice(c), once: true } : null; }).filter(Boolean).filter((o, i, all) => !o.ware || all.findIndex(x => x.ware === o.ware && x.id === o.id) === i); }
 function makePlace(S, road) { const P = D.places[road.kind], L = LAWS[road.kind] || {}, pl = S.place = { kind: road.kind, name: road.name, family: P.family, lvl: road.lvl, at: 0, pos: null, busy: false, cols: [], vars: {}, parted: false };
   if (L.init) L.init(S, pl); const locs = shuffle(S, P.locations.slice());
@@ -147,7 +149,11 @@ function next(S) { const X = S.modal; if (!X || (X.kind !== 'result' && X.kind !
 // a shop stays open while you buy. What a purchase sets off is shown first, and the shop comes back after it.
 function offersOf(S) { const X = S.modal; if (!X || X.kind !== 'shop') return []; const n = S.place.cols[X.at[0]].nodes[X.at[1]], L = law(S);
   return n.offers.map(o => { const price = L.price ? L.price(S, o.price || 0) : o.price || 0, fare = L.fare ? L.fare(S, price) : null;
-    const off = o.used ? 'Gone.' : fare ? fare.off : S.me.coin < price ? `Costs ${price} coin.` : lack(S, o) || (o.ware === 'card' || o.ware === 'gear' ? null : null); return Object.assign({}, o, { price, fare: fare ? fare.label : null, off }); }); }
+    const off = o.used ? 'Gone.' : (fare ? fare.off : S.me.coin < price ? `Costs ${price} coin.` : null) || lack(S, o) || idle(S, o.fx); return Object.assign({}, o, { price, fare: fare ? fare.label : null, off }); }); }
+// an offer that would do nothing: no card to upgrade, to remove or to hold, no burden to lift
+function idle(S, fx) { const any = X => S.me.deck.some(c => fits(S, c, X)); for (const e of fx || []) { const a = e[1] || {};
+    if (e[0] === 'upgrade' && !a.random && !any({ why: 'upgrade', type: a.type })) return 'No card of yours can be upgraded.'; if (e[0] === 'remove' && !any({ why: 'remove', burden: a.burden || false, type: a.type })) return 'You have no card for it.';
+    if (e[0] === 'hold' && !any({ why: 'hold' })) return 'No card of yours can be Held.'; if (e[0] === 'mend' && !burdens(S, a).length) return a === 'any' ? 'You carry no burden.' : `You carry no ${Fight.CARDS[a] ? Fight.CARDS[a].name : a}.`; } return null; }
 function buy(S, j) { const X = S.modal, o = offersOf(S)[j]; if (!o || o.off) return false; const n = S.place.cols[X.at[0]].nodes[X.at[1]], raw = n.offers[j], L = law(S), out = [];
   const fx = o.ware === 'card' ? [['card', o.id]] : o.ware === 'gear' ? [['gear', o.id]] : o.fx || [];
   if (L.fare) { S.modal = { kind: 'deck', why: 'fare', n: 1, tier: L.fare(S, o.price).tier, title: 'The fare', then: fx.concat([['law', 'paid', X.at, j]]), must: false }; S.queue.unshift(X); return true; }
@@ -155,9 +161,12 @@ function buy(S, j) { const X = S.modal, o = offersOf(S)[j]; if (!o || o.off) ret
   if (S.queue.length) { S.queue.push(X); S.modal = S.queue.shift(); } return true; }
 
 // choosing from the deck: to remove, to upgrade, to hold, to pay with
-function eligible(S, c) { const X = S.modal; if (!X || X.kind !== 'deck' || c.bound) return false; const K = Fight.def(c), burden = K.type === 'burden';
+// A card that comes with gear, a follower or a trait can be upgraded or made Held (it stays so while its source is carried). It cannot be removed or paid with.
+function fits(S, c, X) { const K = Fight.def(c), burden = K.type === 'burden';
   if (X.why === 'upgrade') return upgradable(c) && (!X.type || K.type === X.type); if (X.why === 'hold') return !burden && !c.hold && !(K.traits || []).includes('held') && K.cost != null;
+  if (c.bound) return false;
   if (X.why === 'remove') return (X.burden === 'only' ? burden : X.burden ? true : !burden) && (!X.type || K.type === X.type); return !burden && (X.tier == null || K.tier >= X.tier) && (!X.type || K.type === X.type); }
+function eligible(S, c) { const X = S.modal; return !!X && X.kind === 'deck' && fits(S, c, X); }
 function pickCard(S, i) { const X = S.modal, m = S.me; if (!X || X.kind !== 'deck') return false; const out = [];
   if (i == null) { if (X.must && m.deck.some(c => eligible(S, c))) return false; advance(S); return true; }
   const c = m.deck[i]; if (!c || !eligible(S, c)) return false;
@@ -205,7 +214,7 @@ const LAWS = {
   'market-town': { init(S, pl) { pl.vars.bought = 0; }, buyOff: S => S.place.vars.bought ? null : [30, 40, 60][['early', 'mid', 'late'].indexOf(band(S))],
     terms(S, n, t) { if (n.type === 'boss') { if (S.place.vars.bought) t.foeGuard = 14; else t.breakMore = 7; } },
     parting(S) { return { text: 'The market is closing. The stalls you walked past make their last offers, at half the price.', options: [opt('See what is left', 'Three things, at half price', [['law', 'closing']], ''), opt('Walk on', null, [], 'The shutters come down behind you.')] }; },
-    do: { closing(S) { const g = drawGear(S, { n: 1, tier: [0, 2] })[0], c = drawCards(S, { n: 2 }), offers = c.map(x => ({ ware: 'card', id: x.id, price: Math.ceil(cardPrice(x) / 2), once: true })).concat(g ? [{ ware: 'gear', id: g, price: Math.ceil((D.gear[g].price || 20) / 2), once: true }] : []);
+    do: { closing(S) { const g = drawGear(S, { n: 1, tier: [0, 2] })[0], c = drawCards(S, { n: 2 }), offers = c.map(x => ({ ware: 'card', id: x.id, price: Math.ceil(cardPrice(x) / 2), once: true })).concat(g ? [{ ware: 'gear', id: g, price: Math.ceil(gearPrice(g) / 2), once: true }] : []);
         const pl = S.place; pl.cols.push({ type: 'gone', nodes: [{ type: 'gone', name: 'The closing bell', offers, done: true }] }); push(S, { kind: 'shop', title: 'The closing bell', line: 'Half price, and no time to think.', at: [pl.cols.length - 1, 0] }); pl.at = pl.cols.length; } } },
   'pilgrim-road': { init(S, pl) { Object.assign(pl.vars, { coin: 0, blood: 0, cards: 0, stations: 0, left: 0 }); },
     went(S, n) { S.place.vars.stations++; push(S, { kind: 'event', title: 'The station', text: 'A stone, a niche, a box with a slot. What is left here is answered in kind at the shrine, if you reach it.', options: [
@@ -266,7 +275,7 @@ const LAWS = {
     parting(S) { return { text: 'You come up holding a bone of the saint, and three buyers are waiting.', options: [opt('The Bishop’s man', 'A pardon: two burdens lifted', [['mend', 'any', 2]], 'He takes it in a silk cloth and does not look at you again.', { need: { burden: 'any' } }), opt('The relic-thief', '40 coin', [['coin', 40]], 'He counts it out quickly. He has another buyer already.', { foul: true }), opt('The hooded one', 'A Rare curse', [['cards', { n: 2, tier: [2, 2], type: 'curse', school: 'any', title: 'What the hooded one gives' }]], 'She does not say what she wants it for.'), opt('Keep it', 'Your greatest Body rises by 3', [['max', 3]], 'All three will remember.')] }; } },
 };
 
-const api = { ATTRS, SLOTS, D, LAWS, use, refresh, room, oathbound, burdens, band, law, place, nodeAt, newRun, die, drawCards, drawGear, cardPrice, apply, lack, upgradable, dealRoads, takeRoad, makePlace, enter, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, fightOver, advance,
+const api = { ATTRS, SLOTS, D, LAWS, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, place, nodeAt, newRun, die, drawCards, drawGear, cardPrice, apply, lack, upgradable, dealRoads, takeRoad, makePlace, enter, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, fightOver, advance,
   buyOff(S, i) { const pl = S.place, L = law(S), p = L.buyOff && L.buyOff(S), n = pl && !pl.busy && pl.cols[pl.at] && pl.cols[pl.at].nodes[i]; if (!p || !n || n.type === 'go' || S.modal || S.fight || S.me.coin < p) return false; S.me.coin -= p; pl.vars.bought = 1; pl.pos = i; pl.busy = true; push(S, { kind: 'result', title: 'The peace of the market', text: 'Coin changes hands, and nobody saw anything. It pays no spoils and teaches nothing.', out: [{ k: 'coin', n: -p }] }); return true; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Run = api;
 })(typeof self !== 'undefined' ? self : this);

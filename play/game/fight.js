@@ -26,7 +26,7 @@ function mods(me) { const a = me.attr || {}, k = me.kit || {}; return { a: half(
 const has = (K, t) => (K.traits || []).includes(t);
 // Card text carries its own numbers: {a7} is an attack's 7 and shows what it is worth to this character now. a attack, g guard, h hex, c companion, f fear.
 function text(card, S) { const K = def(card), M = S && S.me ? mods(S.me) : { a: 0, g: 0, h: 0, c: 0, f: 0 }, F = S && S.fight, comp = K.type === 'companion';
-  return K.text.replace(/\{([aghcf])(\d+)\}/g, (_, k, n) => { const b = comp && k !== 'h' ? M.c : M[k], e = F && F.turn && k === 'a' ? F.turn.edge + F.pw.edge : 0, v = +n + b + e; return `[${v}${v > +n ? '+' : ''}]`; }); }
+  return K.text.replace(/\{([aghcf])(\d+)\}/g, (_, k, n) => { const b = comp && (k === 'a' || k === 'g') ? M.c : M[k], e = F && F.turn && k === 'a' ? F.turn.edge + F.pw.edge : 0, v = +n + b + e; return `[${v}${v > +n ? '+' : ''}]`; }); }
 
 // ---- counting and asking ----
 const inHand = (S, f) => S.fight.hand.filter(c => f(def(c), c)).length;
@@ -86,7 +86,7 @@ const OPS = {
   heal(S, a, c, n) { const x = num(S, n, a, c) + (a === 'me' && def(c).type === 'companion' ? mods(S.me).c : 0); if (a === 'me') { const was = S.me.body; S.me.body = Math.min(S.me.max, S.me.body + x); say(S, 'heal', { who: a, n: S.me.body - was }); } else { const f = S.fight.foe, was = f.body; if (S.fight.turn.noHeal) return; f.body = Math.min(f.max, f.body + x); say(S, 'heal', { who: a, n: f.body - was }); } },
   pay(S, a, c, n) { lose(S, a, num(S, n, a, c), 'price'); check(S); },
   draw(S, a, c, n) { draw(S, num(S, n, a, c)); }, effort(S, a, c, n) { S.fight.turn.effort = Math.max(0, S.fight.turn.effort + num(S, n, a, c)); say(S, 'effort', { n: num(S, n, a, c) }); },
-  effortNext(S, a, c, n) { S.fight.nx.effort += n; }, drawNext(S, a, c, n) { S.fight.nx.draw += n; }, guardNext(S, a, c, n) { S.fight.nx.guard += num(S, n, a, c) + mods(S.me).g; },
+  effortNext(S, a, c, n) { S.fight.nx.effort += n; }, drawNext(S, a, c, n) { S.fight.nx.draw += n; }, guardNext(S, a, c, n) { const M = mods(S.me); S.fight.nx.guard += num(S, n, a, c) + (def(c).type === 'companion' ? M.c : M.g); },
   breakGuard(S, a, c, n) { const T = side(S, other(a)), x = Math.min(T.guard, n == null ? T.guard : n); T.guard -= x; say(S, 'broken', { who: other(a), n: x }); },
   spoil(S) { S.fight.foe.shown.forEach(k => { if (def(k).wind) spoil(S, k); }); }, stall(S) { const f = S.fight.foe; if (f.natures.includes('mindless')) return say(S, 'immune', { what: 'stall' }); f.stalled = true; say(S, 'stall', {}); },
   burden(S, a, c, id, lasting) { give(S, id, lasting); }, toss(S, a, c, id) { const F = S.fight, i = F.hand.findIndex(k => k.id === id); if (i < 0) return; F.spent.push(F.hand.splice(i, 1)[0]); say(S, 'gone', { id }); },

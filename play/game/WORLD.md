@@ -84,3 +84,14 @@ trait:     { id, name, text, kit: { nerve: 1 }, oathbound: true }
 `kit` is what the thing adds while carried: `atk`, `grd`, `hex`, `comp` (to every attack, guard, curse, companion card), `ward` (Guard at the start of each round), `first` (Effort in round 1), `nerve` (Nerve holds more), `max` (greatest Body), `light` (a lamp). A bound card is in the deck while the thing is carried and leaves with it. Followers are limited to 1, and 1 more for every 2 Presence.
 
 If something needs a rule that is not here, leave its `fx` or `kit` out and add `wants: 'what the engine would need'`.
+
+## Rulings added after the first data was written
+
+- **Bound cards.** A trait may carry `card` (or `cards`), like gear and followers. A bound card can be upgraded or made Held, and stays so while its source is carried; it cannot be removed, mended, or paid as a fare. `need.burden` and `mend` see only burdens that can be lifted, so a burden that comes with a scar does not count.
+- **Card and gear wares.** `{ ware: 'card', tier, type, school }` and `{ ware: 'gear', tier, slot }`. A piece of gear without a `price` costs 12, 22, 40, 70 by rarity. Gear with `wants` is dormant: it is never drawn, sold or offered.
+- **Offers that would do nothing are closed**, with the reason shown: an upgrade with no card to upgrade, a removal with no card for it, a mending with no such burden. An offer's own `need` is checked at the ferry too, where the price is a card.
+- **"You would not live through it"** counts the Body an option can cost at worst: inside a `test` the branch that will be taken, inside a `chance` the worse branch, inside a `pick` the mildest choice.
+- **`need.burden: 'any'`** means any burden that can be lifted.
+- **`who`.** The location's `who` is shown; if it has none, the service's.
+- **Not expressible yet** (leave in `later` or `wants`): a price that rises with use, an offer that calls a law's deed, a term for the next fight only, shop price modifiers, a keyword filter on card wares.
+
