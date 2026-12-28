@@ -35,7 +35,9 @@ of `assets.json`, three short texts that are set into the frame:
    how the thing is made (common: plain and worn. rare and above: fine work, gilding, a relic. mythic: one uncanny trait), never in a glow.
 6. **Cards fit any character.** The player's character may be anyone, so a card never shows a recognisable hero: show hands, arms, weapons, a
    figure from behind, hooded, helmeted, or in shadow, or the thing itself. An enemy or a victim may be there as a dimmer shape.
-7. **Followers** are half-length: who they are, their age, what they wear, what they hold, their look. A follower and the card that comes with
+7. **Followers** are half-length: who they are, their age, what they wear, what they hold, their look. Describe nothing below the waist and
+   nothing that reaches the ground (no staff planted on the road, no boots, no path at their feet): a pilgrim described with her staff on an
+   open road came out as a small whole figure. What they hold is held at chest height; the setting is what is behind their head and shoulders. A follower and the card that comes with
    them (`facts.belongsTo`) are described with the same words for their look. The same holds for a piece of gear and its card.
 8. **Characters and enemies** are whole standing figures: build, clothing, headgear, what is in each hand, the stance. The setting is where they
    stand and what is dimly behind them. An enemy that is several (`facts.several`) is at most three figures standing close together, one in
@@ -66,3 +68,11 @@ of `assets.json`, three short texts that are set into the frame:
 `node art/studio/data/check-prompts.js` lists every asset without a prompt and every prompt that breaks a rule that can be tested by machine.
 `node art/studio/data/check-prompts.js <group>` shows one group (the groups are those of `assets.json`). Add `--show` to print the whole
 prompts as they will be sent.
+
+## Frames
+
+The painter sometimes puts a frame round a picture that nobody asked for: a pale paper margin, or a dark bar down each side. No wording has
+stopped it, so the prompts do not try: they say nothing about edges, margins, or borders beyond the one fixed sentence in `style.json`. The
+Studio cuts a frame off when it takes a picture in (a band of one flat colour along a whole side, ending at a straight line), and figures are
+painted two wide to three high, the shape at which the trial pictures came without side bars. What a writer can do: give the top of every
+picture something to be (rule 4). A blank pale sky runs into a paper margin, and then no tool can tell the two apart.

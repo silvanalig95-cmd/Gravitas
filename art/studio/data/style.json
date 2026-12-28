@@ -1,21 +1,103 @@
 {
- "note": "How every prompt of the game's pictures is put together, and the size of each kind of picture. A prompt is: the trigger word of the LoRA, then the frame of the picture's class with the subject and its setting set into it, then its mood, then the line about the time and the country, then the line that the scene goes on past the edges. Subject, setting and mood come from the files in prompts/. The style itself (the LoRA at strength 1 on FLUX.1 dev) was chosen in two trial rounds: see art/pipeline/STYLE-SEARCH.md. The frames are the ones tried in the second round, with one change: gear is asked for larger. `paint` is the size ComfyUI paints, `keep` the size of the copy the game uses.",
- "model": "flux1-dev",
- "lora": { "name": "dark_fantasy_illustration_Flux-000031.safetensors", "strength": 1, "trigger": "dark_fantasy_illustration", "page": "https://civitai.com/models/1041229" },
- "world": "The time is the late Middle Ages, in northern Europe.",
- "edge": "The scene continues beyond every edge of the image.",
- "classes": {
-  "card": { "label": "Card pictures", "paint": [1024, 1024], "keep": [512, 512],
-   "frame": "A close view of {subject}, {setting}. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler." },
-  "item": { "label": "Gear (shown small, in a square field)", "paint": [1024, 1024], "keep": [384, 384],
-   "frame": "A very close view of a single object: {subject}, {setting}. The object is seen whole and large: it stands in the middle and reaches almost from side to side of the image, clearly lit and boldly drawn; what lies under and behind it is near, dark and simple, so that it reads at a glance even when the image is shown very small." },
-  "follower": { "label": "Followers (shown small, in a square field)", "paint": [1024, 1024], "keep": [384, 384],
-   "frame": "A half-length view, from the waist up, of {subject}, {setting}. The head is in the upper middle of the image and the figure fills most of it, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small." },
-  "figure": { "label": "Characters and enemies (whole figures)", "paint": [864, 1152], "keep": [576, 768],
-   "frame": "A full-length view of {subject}, {setting}. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image." },
-  "place": { "label": "Places (wide banner)", "paint": [1536, 640], "keep": [1152, 480],
-   "frame": "A wide, low view of a quiet place with nobody in it: {subject}. The shapes are large and few." },
-  "background": { "label": "Fight grounds (the stage of a fight)", "paint": [1536, 640], "keep": [1536, 640],
-   "frame": "A very wide view of a quiet place with nobody in it, seen at eye level like a stage: {subject}. The middle of the image is open ground; the things of the place stand at the far left, at the far right and in the distance." }
- }
+  "note": "How every prompt of the game's pictures is put together, and the size of each kind of picture. A prompt is: the trigger word of the LoRA, then the frame of the picture's class with the subject and its setting set into it, then its mood, then the line about the time and the country, then the line that the scene goes on past the edges. Subject, setting and mood come from the files in prompts/. The style itself (the LoRA at strength 1 on FLUX.1 dev) was chosen in two trial rounds: see art/pipeline/STYLE-SEARCH.md. The frames are the ones tried in the second round, with two changes: gear is asked for larger, and figures are painted two wide to three high (in the trial, figures painted three to four came with a dark bar down each side, the width of the difference). `paint` is the size ComfyUI paints, `keep` the size of the copy the game uses.",
+  "model": "flux1-dev",
+  "lora": {
+    "name": "dark_fantasy_illustration_Flux-000031.safetensors",
+    "strength": 1,
+    "trigger": "dark_fantasy_illustration",
+    "page": "https://civitai.com/models/1041229"
+  },
+  "world": "The time is the late Middle Ages, in northern Europe.",
+  "edge": "The scene continues beyond every edge of the image.",
+  "classes": {
+    "card": {
+      "label": "Card pictures",
+      "paint": [
+        1024,
+        1024
+      ],
+      "keep": [
+        512,
+        512
+      ],
+      "frame": "A close view of {subject}, {setting}. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler.",
+      "inset": 0
+    },
+    "item": {
+      "label": "Gear (shown small, in a square field)",
+      "paint": [
+        1024,
+        1024
+      ],
+      "keep": [
+        384,
+        384
+      ],
+      "frame": "A very close view of a single object: {subject}, {setting}. The object is seen whole and large: it stands in the middle and reaches almost from side to side of the image, clearly lit and boldly drawn; what lies under and behind it is near, dark and simple, so that it reads at a glance even when the image is shown very small.",
+      "inset": 0
+    },
+    "follower": {
+      "label": "Followers (shown small, in a square field)",
+      "paint": [
+        1024,
+        1024
+      ],
+      "keep": [
+        384,
+        384
+      ],
+      "frame": "A half-length view, from the waist up, of {subject}, {setting}. The head is in the upper middle of the image and the figure fills most of it, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small.",
+      "inset": 0
+    },
+    "figure": {
+      "label": "Characters and enemies (whole figures)",
+      "paint": [
+        768,
+        1152
+      ],
+      "keep": [
+        512,
+        768
+      ],
+      "frame": "A full-length view of {subject}, {setting}. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image.",
+      "inset": 0
+    },
+    "place": {
+      "label": "Places (wide banner)",
+      "paint": [
+        1536,
+        640
+      ],
+      "keep": [
+        1152,
+        480
+      ],
+      "frame": "A wide, low view of a quiet place with nobody in it: {subject}. The shapes are large and few.",
+      "inset": 0
+    },
+    "background": {
+      "label": "Fight grounds (the stage of a fight)",
+      "paint": [
+        1536,
+        640
+      ],
+      "keep": [
+        1536,
+        640
+      ],
+      "frame": "A very wide view of a quiet place with nobody in it, seen at eye level like a stage: {subject}. The middle of the image is open ground; the things of the place stand at the far left, at the far right and in the distance.",
+      "inset": 0
+    }
+  },
+  "trim": {
+    "note": "A frame the painter added is cut off when a picture is taken in: a band of one flat colour along a whole side that ends at a straight line. search: how far in from a side a frame may reach, as a share of that side. extra: pixels cut beyond the line, for its soft edge. Each class may also set inset: a share cut from every side of every picture of that class (0 = none).",
+    "search": 0.14,
+    "flat": 5,
+    "same": 5,
+    "min": 6,
+    "step": 2.5,
+    "share": 0.6,
+    "pairShare": 0.35,
+    "extra": 4
+  }
 }
