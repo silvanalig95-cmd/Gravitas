@@ -6,24 +6,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="ui/kit.css">
 <link rel="stylesheet" href="ui/map-view.css">
-<style>html, body { height: 100%; margin: 0; overflow: hidden; background: #0f1115; } #app { position: fixed; inset: 0; }</style>
+<style>html, body { height: 100%; margin: 0; overflow: hidden; background: #0f1115; } #app { position: fixed; inset: 0; }
+#wait { position: fixed; inset: 0; display: grid; place-items: center; font: 400 13px 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; color: #7f8690; }</style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div id="wait">Unrolling the map</div></div>
 <script src="data/game.js"></script>
-<script src="world.js"></script>
+<script src="ui/map-fake.js"></script>
 <script src="ui/map-view.js"></script>
 <script>
-// A table to try the map on: no run behind it. ?seed=7919 chooses the land; travelling only moves you.
-const D = GameData.DATA, q = new URLSearchParams(location.search), W = World.use(D.places).make(+q.get('seed') || 7919);
-const HEALS = ['leech', 'rest', 'hospice', 'surgeons-wagon', 'waystation', 'dew-pond'], pickN = (list, seed, n) => { const a = list.slice(), out = []; let s = seed; while (a.length && out.length < n) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; out.push(a.splice(s % a.length, 1)[0]); } return out; };
-let been = [W.start.x + ',' + W.start.y], at = been[0];
-const view = MapView.mount(document.getElementById('app'), { W, at, been,
-  describe(n, k) { if (n.start) return { kind: 'The place you set out from' }; const P = D.places[n.kind]; if (!P) return {};
-    const holds = pickN(P.locations.filter(l => l.step === 'service'), n.seed, 2).map(l => ({ name: l.name, text: l.holds, good: HEALS.includes(l.service) }));
-    return { kind: P.name, picture: 'img/places/' + n.kind + '.png', law: { name: P.lawName, text: P.lawShort || P.law }, holds, gate: null }; },
-  onTravel(n) { at = n.id; if (!been.includes(n.id)) been.push(n.id); view.set({ at, been }); } });
-window.DEV = { view, W, go(id) { at = id; if (!been.includes(id)) been.push(id); view.set({ at, been }); } };
+// A table to try the map on: no run behind it. Travelling only moves you and lets the days pass.
+//   ?run=7        the run seed: what the sites of the continent hold in this run
+//   ?fake=1       the stand-in land instead of the real continent (small); ?fake=2 a stand-in of the full size; &seed=3 chooses which
+//   ?seed=5       while no continent is baked (data/world-map.js): which continent world.js makes here, which takes a few seconds
+//   ?walk=120     begin after so many moves, to see a long-travelled map; ?all=1 everything known; ?shores=0 no coasts in the dark
+const q = new URLSearchParams(location.search), D = GameData.DATA, app = document.getElementById('app');
+const load = src => new Promise(done => { const s = document.createElement('script'); s.src = src; s.onload = () => done(true); s.onerror = () => done(false); document.head.appendChild(s); });
+const real = async () => { if (q.get('fake')) return null; if (!q.get('seed')) await load('data/world-map.js'); await load('world.js'); await load('land.js'); const Wd = window.World;
+  if (!Wd || !Wd.deal || !Wd.make) return null; if (Wd.use) Wd.use(D.places); await new Promise(r => setTimeout(r, 30)); const G = typeof GravitasMap !== 'undefined' && Wd.load && !q.get('seed') ? Wd.load(GravitasMap) : Wd.make(+q.get('seed') || 1); return Wd.deal(G, +q.get('run') || 1); };
+
+real().catch(e => { console.warn('The real continent could not be made, so the stand-in is shown: ' + (e && e.message)); return null; }).then(Wr => { const fake = !Wr, A = fake ? MapFake : World, big = q.get('fake') === '2', W = Wr || MapFake.make(+q.get('seed') || 7919, big ? { w: 384, h: 352, step: 5 } : {});
+  const N = id => W.sites[id].edges.map(k => { const e = W.edges[k]; return { site: W.sites[e.a === id ? e.b : e.a], edge: e }; }), K = new Uint8Array(W.sites.length), up = (id, l) => { if (K[id] < l) K[id] = l; };
+  let at = q.get('at') != null ? +q.get('at') : W.start, day = 1, moves = 0;
+  // What this page pretends the player knows: a site stood on is dealt with; its neighbours are question marks; landmarks within 3 moves
+  // show their sign; and of the sites within 2 moves, one in five has been heard of in full.
+  function stand(id) { up(id, 4); let ring = [id]; const seen = new Set(ring); for (let d = 1; d <= 3; d++) { const next = []; for (const v of ring) for (const nb of N(v)) { const s = nb.site; if (seen.has(s.id)) continue; seen.add(s.id); next.push(s.id);
+        if (d === 1) up(s.id, 1); if (s.landmark) up(s.id, 2); if (d <= 2 && s.seed % 5 === 0) up(s.id, 3); } ring = next; } }
+  if (q.get('all')) K.fill(3); stand(at);
+  const step = () => { const nb = N(at), fresh = nb.filter(x => K[x.site.id] < 4), pick = (fresh.length ? fresh : nb)[(Math.imul(moves + 7, 2654435761) >>> 0) % (fresh.length || nb.length)]; day += pick.edge.days; moves++; at = pick.site.id; stand(at); };
+  for (let i = +q.get('walk') || 0; i > 0; i--) step();
+
+  const law = L => { const P = D.places[L.kind]; return P ? { name: P.lawName, text: P.lawShort || P.law } : null; };
+  function describe(s) { const L = W.lands[s.land], P = (L && D.places[L.kind]) || {}, k = K[s.id], out = { land: { name: L && L.name, kind: P.name }, law: L && law(L) };
+    if (k < 3 || k === 4) return out; const pick = list => list && list.length ? list[s.seed % list.length] : null;
+    if (window.Land && !fake) { try { const d = Land.deal(W, s, D); if (d && d.holds) out.text = d.holds; if (d && d.title && !s.name) out.title = d.title; } catch (e) { /* the dealer is not ready for this site */ } return out; }
+    if (s.kind === 'fight' || s.kind === 'elite' || s.kind === 'lord') { const f = D.foes[pick(s.kind === 'lord' ? P.wayout : P.foes)]; if (f) out.holds = [{ name: f.name, text: f.line }]; }
+    else if (s.kind === 'town') out.holds = (P.locations || []).filter(l => l.step === 'service').slice(0, s.sub === 'city' ? 4 : s.sub === 'town' ? 3 : 1).map(l => ({ name: l.name, text: l.holds, good: /leech|rest|hospice/.test(l.service) }));
+    else if (s.kind === 'service') { const l = (P.locations || []).filter(l => l.step === 'service')[s.seed % 2]; if (l) out.holds = [{ name: l.name, text: l.holds }]; }
+    else if (s.kind === 'event') { const l = pick((P.locations || []).filter(l => l.step !== 'service')); if (l) out.holds = [{ name: l.name, text: l.holds }]; }
+    return out; }
+  const status = () => `<b>Day ${day}</b> of your road, ${moves} ${moves === 1 ? 'move' : 'moves'} made. Every 12 days every enemy gains a level: next on day ${Math.ceil((day + .5) / 12) * 12 + 1}.`;
+  const view = MapView.mount(app, { W, at, biomes: A.BIOMES, sea: A.SEA, shores: q.get('shores') !== '0', level: +q.get('z') || 0, know: s => K[s.id], describe, status,
+    onTravel(s) { const w = N(at).find(x => x.site.id === s.id); if (!w) return; day += w.edge.days; moves++; at = s.id; stand(at); view.set({ at }); },
+    onCamp() { day += 2; view.refresh(); } });
+  window.DEV = { view, W, K, fake, get at() { return at; }, walk(n) { for (let i = 0; i < n; i++) step(); view.set({ at, instant: true }); }, go(id) { at = id; stand(id); view.set({ at, instant: true }); }, all() { K.fill(3); stand(at); view.refresh(); } };
+});
 </script>
 </body>
 </html>
