@@ -2,9 +2,9 @@
 // with the law and the last fight's twist restated plainly and exactly as run.js plays them. Run: node play/game/data/make-places.js
 'use strict';
 const fs = require('fs'), path = require('path'), K = require('../../../design/world/places.js').KINDS;
-// What the place screen shows, as plain rules (play/game/WORDING.md). Each text says what run.js does, no more.
-// lawShort: the law in one sentence of at most 90 characters, for a label on the map. law: the law in full. twist: what the law changes in the fight at the way out. hint: what the place holds, for the choice of roads.
-// A place is becoming a land on the roamed map (play/game/MAP.md), so the texts say “this land”. Where a rule still hangs on the old walk (the gate, the way out), it is worded as run.js has it.
+// What the map and the fight screen show of a land, as plain rules (play/game/WORDING.md). Each text says what run.js does, no more.
+// lawShort: the law in one sentence of at most 90 characters, for a label on the map. law: the law in full. twist: what the law changes in the fight against the lord of the land. hint: what the land holds.
+// The words are those of a land on the roamed map (play/game/MAP.md). The old walk through a place, which run.js still keeps, had its own (CARRY_WORDS and LAWS there).
 const SAY = {
   'market-town': {
     lawShort: 'You can pay coin to skip a fight in this land. The price rises each time you pay.',

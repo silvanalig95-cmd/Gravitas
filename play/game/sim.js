@@ -56,7 +56,7 @@ function branches(S, e) { const q = e[1], neg = typeof q === 'string' && q[0] ==
   if (q && typeof q === 'object' && !Array.isArray(q)) { const key = Object.keys(q)[0]; if (key === 'theirGuard') return [e[3]]; if (EITHER_N.has(key)) return [e[2], e[3]]; } let on; try { on = X.test(S, q, 'foe'); } catch (x) { return [e[2], e[3]]; } return [on ? e[2] : e[3]]; }
 const amount = (S, c, n) => { if (!Array.isArray(n)) return n; if (n[1] === 'played' || n[1] === 'attacks') return (n[0] || 0) + n[2]; try { return X.num(S, n, 'foe', c); } catch (x) { return 1; } };
 function threatens(S, c, fx) { const F = S.fight; return (fx || []).some(e => { const k = e[0];
-  if (k === 'hit') return amount(S, c, e[1]) > 0 || F.foe.bonus > 0; if (k === 'coin') return S.me.coin > 0; if (k === 'drawNext' || k === 'effortNext') return e[1] < 0; if (k === 'nerve') return e[1] < 0 && S.me.nerve > 0;
+  if (k === 'hit') return amount(S, c, e[1]) + F.foe.bonus + (F.foe.hitMod || 0) > 0; if (k === 'coin') return S.me.coin > 0; if (k === 'drawNext' || k === 'effortNext') return e[1] < 0; if (k === 'nerve') return e[1] < 0 && S.me.nerve > 0;
   if (k === 'burden' || k === 'hex' || k === 'bleed' || k === 'doom' || k === 'weak') return true; if (k === 'again') return F.discard.some(d => X.def(d).type === e[1]);
   if (k === 'chance') return threatens(S, c, e[2]) || threatens(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => threatens(S, c, b)); return false; }); }
 const COUNTS = {};   // enemy → does any card it can play count the counted cards (so that a counted card is a set-up)?
@@ -90,10 +90,10 @@ function grow(S, lvl) { const m = S.me, up = lvl >= 7 ? 1 : lvl >= 5 ? .5 : 0, a
   let n = 0; for (const c of m.deck) if (X.CARDS[c.id].up && (n++ % 2 === 0 ? up > 0 : up >= 1)) c.up = true; return S; }
 // One character against one enemy, n fights, every round logged. opts: { grown, bot, log(S, kind) }
 function profile(hero, foe, lvl, n, opts) { opts = opts || {}; const r = { n, won: 0, dead: 0, lost: 0, rounds: 0, shown: 0, worst: 0, kinds: { attack: 0, other: 0, guard: 0, nothing: 0 }, strikes: 0, unchosen: 0, played: 0 }, hand = ((X.FOES[foe] || {}).hand || []).length > 0, T = tallyNew();
-  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero); if (opts.grown) grow(S, lvl); if (opts.build) opts.build(S, lvl); const b = S.me.body; S.phase = 'place'; X.begin(S, foe, lvl, {}); const F = S.fight; let seen = 0, steps = 0, prepared = null, stalled = false;
+  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero); if (opts.grown) grow(S, lvl); if (opts.build) opts.build(S, lvl); const b = S.me.body; S.phase = 'place'; X.begin(S, foe, lvl, {}); const F = S.fight; let seen = 0, steps = 0, prepared = [], stalled = false;
     while (!F.done && steps++ < 600) { if (F.round !== seen) { seen = F.round; const k = roundKind(S), feel = note(T, S); r.kinds[k]++; r.rounds++; if (X.foeStrikes(S)) r.strikes++; const inc = X.preview(S).incoming; r.shown += inc; r.worst = Math.max(r.worst, inc);
-        if (hand && !F.foe.shown.some(c => c.chosen) && !(F.foe.shown[0] && F.foe.shown[0].forced && (stalled || F.foe.shown[0].id === prepared))) r.unchosen++;
-        prepared = null; for (const c of F.foe.shown) if (X.def(c).wind) prepared = X.def(c).wind; if (opts.log) opts.log(S, k, feel); }
+        if (hand && !F.foe.shown.some(c => c.chosen) && !(F.foe.shown[0] && F.foe.shown[0].forced && (stalled || prepared.includes(F.foe.shown[0].id)))) r.unchosen++;
+        prepared = X.prepared(F.foe); if (opts.log) opts.log(S, k, feel); }
       const was = F.turn.played, at = F.round; BOTS[opts.bot || 'plain'](S); stalled = F.foe.stalled; if (F.round === at && F.turn.played > was) r.played += F.turn.played - was; }
     if (!F.done) F.done = 'left'; if (F.done === 'dead') r.dead++; else if (F.done !== 'left' && F.done !== 'yield') r.won++; r.lost += Math.min(b, b - S.me.body); }
   const R_ = Math.max(1, r.rounds), share = k => r.kinds[k] / R_; return { n, win: r.won / n, dead: r.dead / n, lost: r.lost / n, rounds: r.rounds / n, shown: r.shown / R_, worst: r.worst, attack: share('attack'), other: share('other'), guard: share('guard'), nothing: share('nothing'), strikes: r.strikes / R_, unchosen: r.unchosen, total: r.rounds,

@@ -11,6 +11,7 @@
 const GLOSSARY = {
   // ---- what a fighter has ----
   health: { name: 'Health', icon: 'body', text: 'How much damage you can still take. At 0 Health you die and the run ends. An enemy at 0 Health is slain.' },
+  'maximum health': { name: 'Maximum Health', text: 'The most Health you can have. You cannot heal above it. Some gear, traits, services, and events raise or lower it.' },
   guard: { name: 'Guard', icon: 'guard', text: 'Guard blocks damage from attacks. Each point of Guard blocks 1 damage and is used up by it. Guard you have left is removed when the next round begins. The enemy’s Guard is in place as soon as its cards are shown. Guard does not block Hex, Bleed, or any other loss of Health that is not an attack.' },
   effort: { name: 'Effort', icon: 'effort', text: 'Effort pays for your cards. You have 3 Effort each round. Effort you do not spend is lost when the round ends.' },
   nerve: { name: 'Nerve', icon: 'nerve', text: 'Spend 1 Nerve to steel yourself: you discard your whole hand and draw the same number of new cards. Nerve does not come back during a fight.' },
@@ -31,7 +32,7 @@ const GLOSSARY = {
   crowded: { name: 'Crowded', text: 'Next round you draw 1 card fewer.' },
   winded: { name: 'Winded', text: 'Next round you have 1 less Effort.' },
   stalled: { name: 'Stalled', icon: 'hourglass', text: 'The enemy’s cards do nothing this round. Next round the enemy plays the card it was showing.' },
-  open: { name: 'Open', text: 'The enemy is Open in a round in which it shows no attack card. Some of your cards do more against an Open enemy.' },
+  open: { name: 'Open', text: 'The enemy is Open in a round in which no card the enemy shows will attack you. A card that attacks only under a condition counts as an attack while the condition holds. Some of your cards do more against an Open enemy.' },
 
   // ---- burdens ----
   burden: { name: 'Burden', icon: 'burden', text: 'A card that cannot be played. When you draw it, it takes up one place in your hand for that round.' },
@@ -41,7 +42,8 @@ const GLOSSARY = {
   doubt: { name: 'Doubt', kind: 'Burden', text: 'It cannot be played. When you draw it, 1 other card in your hand is discarded at random. A Burden is never discarded this way.' },
   guilt: { name: 'Guilt', kind: 'Burden', text: 'It cannot be played. While it is in your hand, you cannot play Oath or Litany cards. It stays in your deck until a service or an event removes it.' },
   debt: { name: 'Debt', kind: 'Burden', text: 'When you draw it, you have 1 less Effort that round. You can play it for 6 coin. Then it is removed from your deck for the rest of the run.' },
-  'broken oath': { name: 'Broken Oath', kind: 'Burden', text: 'What an Oath card becomes when you play a Foul card. It cannot be played. In a round in which you draw it, your attacks deal 2 less damage. It stays a Broken Oath for the rest of the run unless a card or a service mends it.' },
+  'broken oath': { name: 'Broken Oath', kind: 'Burden', text: 'What an Oath card becomes when you play a Foul card, and what A Promise becomes when you break the promise. It cannot be played. In a round in which you draw it, your attacks deal 2 less damage. It stays a Broken Oath for the rest of the run unless a card or a service mends it.' },
+  'a promise': { name: 'A Promise', kind: 'Burden', text: 'You carry it while you hold an errand. It cannot be played, and nothing removes it but the errand. When you keep the promise, it becomes the card that the errand pays. When you break the promise, it becomes a Broken Oath.' },
 
   // ---- your deck and your run ----
   'draw pile': { name: 'Draw pile', text: 'The cards of your deck that you have not drawn yet in this fight. You draw from it at the start of each round. When it is empty, your discard pile is shuffled and becomes the new draw pile.' },
@@ -73,7 +75,8 @@ const GLOSSARY = {
   unmarked: { name: 'Unmarked', text: 'This effect happens only if the enemy attacked you last round and you lost no Health in that round. A Ranged attack does not count as an attack for this.' },
   'follow-up': { name: 'Follow-up', text: 'This effect happens only if you have already attacked this round.' },
   order: { name: 'Order', text: 'This effect happens only if you have already played a Companion card this round.' },
-  goad: { name: 'Goad', text: 'One card the enemy is showing that is not an attack is put back on top of its deck, and the enemy plays the next attack card from its deck in its place. A Mindless enemy cannot be goaded.' },
+  goad: { name: 'Goad', text: 'One card the enemy shows that does not attack is replaced by an attack card for this round. The enemy plays the next attack card from the deck, or an attack card at hand if the deck holds none. A card drawn from the deck is replaced first, then the chosen card. A card that a Wind-up prepared is never replaced. A Mindless enemy cannot be goaded.' },
+  backstab: { name: 'Backstab', text: 'This effect happens only if the enemy has no Guard just before this card attacks.', foe: 'This effect happens only if you have no Guard just before this card takes effect. 1 Guard is enough to prevent it. The enemy’s cards take effect from left to right, so an earlier attack can use up your Guard first.' },
   known: { name: 'Known', text: 'An enemy’s card is Known if you have seen this enemy play it before this round, in this fight or in an earlier fight of this run.' },
   read: { name: 'Read', text: 'You have Read the round if every card the enemy shows this round is Known.' },
   now: { name: 'Now', text: 'What a growing number on this card comes to at this moment. It is worked out by the same rule that plays the card.' },
@@ -81,14 +84,18 @@ const GLOSSARY = {
 
   // ---- words on an enemy's cards ----
   ranged: { name: 'Ranged', text: 'An attack from a distance. Guard blocks it like any other attack. Your cards and powers that react to an enemy attack (for example “If the enemy attacks this round”) do not count a Ranged attack. The enemy still counts as attacking, so it is not Open.' },
-  'wind-up': { name: 'Wind-up', icon: 'hourglass', text: 'This card prepares another card, which is shown beside it. Next round the enemy plays the prepared card as one of its cards. Spoil can cancel it.' },
-  spoil: { name: 'Spoil', icon: 'none', text: 'Spoil with a number: if the enemy loses that much Health or more during the round in which it plays this Wind-up card, the prepared card is cancelled and is not played. The Wind-up card itself also does nothing more that round; Guard it has already given stays. Health blocked by the enemy’s Guard does not count.' },
-  'chosen card': { name: 'Chosen card', text: 'Some enemies always have a few cards at hand. Each round such an enemy plays 1 of them by a rule of its own, and draws its other cards from its deck. Once you have seen its cards at hand and know its rule, you can tell which one it will choose. A card that a Wind-up prepared is played in place of the chosen card.' },
+  'wind-up': { name: 'Wind-up', icon: 'hourglass', text: 'This card prepares another card, which is shown beside it. Next round the enemy plays the prepared card as one of the cards of that round. If this card shows a Spoil number, you can cancel the prepared card by making the enemy lose that much Health this round. If it shows none, losing Health does not cancel the prepared card.' },
+  spoil: { name: 'Spoil', icon: 'none', text: 'Spoil with a number: if the enemy loses that much Health or more during the round in which it plays this Wind-up card, the prepared card is cancelled and is not played. The Wind-up card itself also does nothing more that round. Guard it has already given stays. Health blocked by the enemy’s Guard does not count.' },
+  'chosen card': { name: 'Chosen card', text: 'Some enemies always have a few cards at hand. Each round such an enemy plays 1 of them by a rule of its own, and draws its other cards from its deck. Once you have seen its cards at hand and know its rule, you can tell which one it will choose. A card that a Wind-up prepared is played in place of the chosen card. A card that prepares itself again each round is played as well as the chosen card, not in place of it.' },
   'counted card': { name: 'Counted card', text: 'Some enemy cards say that they are counted cards. Other cards of that enemy are stronger for each counted card the enemy has already played in this fight. Such a card shows what it comes to after “Now”.' },
-  'reads you': { name: 'Reads you', text: 'What this card does depends on what you do this round (for example, whether you gain Guard), or on whether you lost Health last round. The card says which. The enemy does not see your hand.' },
-  stays: { name: 'Stays', icon: 'hourglass', text: 'Stays with a number: the enemy plays this card again every round. It stops when the enemy loses that much Health in a single round.' },
+  'reads you': { name: 'Reads you', text: 'What this card does depends on you: on what you do this round (whether you attack, how much Guard you gain or have, how many cards you play), or on whether you lost Health last round. The card says which of these counts. What the screen shows for this card is what it would do if you ended the round now. The enemy does not see your hand.' },
+  stays: { name: 'Stays', icon: 'hourglass', text: 'Stays with a number: the enemy plays this card again every round, as well as the chosen card. It stops when the enemy loses that much Health in a single round.' },
   signature: { name: 'Signature', text: 'A card that only this enemy has. If you slay the enemy after it has shown this card, you may be offered it as a trophy for your own deck.' },
   trophy: { name: 'Trophy', text: 'A card taken from an enemy you have slain. Only a slain enemy leaves a trophy, and only if it showed its Signature card during the fight. A broken enemy leaves none.' },
+
+  // ---- the map: errands and favour ----
+  errand: { name: 'Errand', text: 'Something a town asks you to do at a place on the map, by a day. When you take an errand, you make a promise. You keep the promise when you do what was asked by the last day. You break it when the last day passes, or when you give the errand up.' },
+  favour: { name: 'Favour', text: 'How a realm regards you, from −3 to +3. It begins at 0. It rises by 1 when you keep a promise made in a town of that realm, and falls by 1 when you break one. It changes the prices in the towns of that realm and what their boards hold.' },
 
   // ---- how a fight ends ----
   breaks: { name: 'Breaking point', icon: 'flag', text: 'An enemy that can break gives up when its Health is at or below its breaking point, and you win the fight. The point is marked on its Health bar, and Fear raises it. A broken enemy pays a ransom in coin and leaves no trophy. To slay such an enemy instead, one loss of Health must take it from above the breaking point to 0.' },

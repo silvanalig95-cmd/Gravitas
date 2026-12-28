@@ -20,7 +20,8 @@ dealer, and the run rules. Change it first, then the code.
   ice-road, catacomb), and with the kind its **law of the land**, its enemies, its events, its services, its lord, its picture and its
   fight ground. The law holds for every fight in that land.
 - Lands belong to **realms** (a king, the Church, a league of towns, nobody). In this rework a realm is a name, a ruler, a border on the map,
-  and a faction. Standing with realms and diplomacy come later and must not be blocked by anything built now.
+  a faction, and your **Favour** with it (see Errands and favour). Diplomacy between realms comes later and must not be blocked by anything
+  built now.
 - **Time.** Every move takes days (1 on a road, 2 on a track through forest, marsh or hills, 3 over a pass or by ferry). The world declines:
   every 12 days every enemy gains a level and prizes rise with them. Lands further from the start are also harder. So the run has no end
   and no safe corner: it is lost when Health reaches 0.
@@ -97,15 +98,43 @@ Rules the generator keeps (world.test.js checks them over many seeds):
 services in the game's data. `Land.law(W, site, DATA)` gives the law that holds there. `Land.summary(W, land, DATA)` says in plain words what
 is typical of a land (its law, who fights there, what can be had), for the panel.
 
-## What the run keeps (run.js, later)
+## Errands and favour (run.js: ERRANDS, FAVOUR)
+
+A town has a **board** with 2, 3, or 4 errands (village, town, city), dealt anew every 12 days by dice of its own, so the same run, town, and
+period give the same board. An errand taken is a **promise**: the card A Promise (a Burden) lies in the deck until it is kept or broken. You
+hold at most 3.
+
+| kind | what is asked | the usual shortest way | time given | kept when |
+|---|---|---|---|---|
+| Carry | a thing to a named town, seat, or crossing | 4 to 12 days | × 1.7 | you arrive |
+| Bring word | word to a named seat or a garrison | 3 to 10 days | × 1.4 | you arrive |
+| Hunt | a named enemy at a marked site near by, 1 level above the others of that site | 2 to 9 days | × 1.75 | you win the fight |
+| Find | a lost thing at 1 of 3 marked sites that lie close together | 4 to 12 days over all 3 | × 1.4 | you choose to give it back |
+
+- Every errand gets 2 days on top, for 1 camp (`rest`). 1 offer in 5 is of a long way, 13 to 24 days (`far`). A way of 13 days or more pays
+  a Rare card (`long`), a shorter one an Uncommon card: 1 of 3, or none.
+- **The shortest way** never leads through the seat of a lord who still holds it. A Find is reckoned over all 3 sites. A site you have been
+  to, or whose holding you know, is out of the search, so knowledge shortens it.
+- **Kept**: coin, the card in the place of A Promise, Favour +1, and 10 points of score. **Broken** (the last day passes, a hunt is lost or
+  yielded, you give the errand up, or you keep what you found): A Promise becomes a Broken Oath, and Favour −1.
+- **Favour** with a realm runs from −3 to +3. From +2, services in its towns cost 15% less and its boards hold 1 more errand. From −2,
+  services cost 25% more, and a board holds 1 errand without coin and without a card (`amends`), which is the way back.
+- The numbers were set with bots: `node play/game/run.test.js --map --bots 400`. A careful bot that takes only what lies on its way should
+  come out 10 to 25% ahead in coin and cards of the same bot without errands, and one that takes everything should do worse than the careful one. `TUNE='{…}'`
+  tries other numbers.
+- The page: the board from the town's sheet, the journal (key J), flags with the days left, the 3 sites of a Find and its land outlined, and
+  the way of the chosen promise drawn on the map. `Run.boardOf`, `Run.errands`, `Run.favourOf`, `Run.wayTo` give the page every number and sentence.
+
+## What the run keeps (run.js)
 
 `S.map = { seed, at, day, seen: { [siteId]: level }, done: { [siteId]: true } }` with knowledge levels 0 unseen, 1 a site is there,
-2 kind known, 3 contents known, 4 dealt with. The rules own knowledge; the painter only draws what it is told.
+2 kind known, 3 contents known, 4 dealt with. Besides these: `errands` (the promises held), `favour` (`{ [realmId]: n }`), and `boards`
+(`{ [townId]: { p: period, offers, amends } }`). A save without the three loads with none. The rules own knowledge; the painter only draws what it is told.
 
 ## The painter (ui/map-view.js)
 
 `MapView.mount(el, { W, at, know(site) → 0..4, describe(site) → panel content, status() → html, onTravel(site), onCamp() })` and
-`view.set({ at })`, `view.refresh()`. It draws the land as an engraved map in the game's bronze and slate: ground by biome with drawn
+`view.set({ at })`, `view.refresh()`. Optional: `errands()` → the promises to mark, `cover()` → what lies over the map's top left corner. It draws the land as an engraved map in the game's bronze and slate: ground by biome with drawn
 signs (trees, reeds, hills, peaks, fields, drifts), rivers, coasts, roads by kind, borders of realms, names of lands and realms, sites by
 what is known of them, and darkness over what has not been seen. It keeps nothing and decides nothing.
 

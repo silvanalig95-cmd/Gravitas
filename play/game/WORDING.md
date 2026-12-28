@@ -39,7 +39,10 @@ Write it so that a player who has never seen the word can act on it.
 - A keyword that is a property of the whole card stands first, as its own sentence: "**Ranged**. Deals {a8}."
 - Fixed forms:
   - A wind-up card: "**Wind-up**: next round the enemy plays **Name of the prepared card**. **Spoil** [10]." followed by what the card itself does this round. Never "Held" on an enemy's card.
+  - A wind-up card without a Spoil number says nothing about it. The glossary explains what the missing number means.
   - A ranged attack: "**Ranged**. Deals {a8}."
+  - An effect that needs a target without Guard at the moment of the attack: "**Backstab**: deal {a11} instead." On an enemy's card: "**Backstab**: the enemy deals {a8} instead." If the Guard is looked at after the attack, write it out: "If you have no Guard left after this attack, ..."
+  - An enemy's card that depends on what you do this round, or on whether you lost Health last round, begins with "**Reads you**." A card that only asks whether you have no Guard does not: it uses **Backstab**, or writes the condition out.
   - A condition on you: "You are **Winded**." "You are **Crowded**." (The glossary says what the word means. A card may add the meaning once in brackets if it has room.)
 
 ## Explanations (keywords, schools, laws, habits)
@@ -47,6 +50,7 @@ Write it so that a player who has never seen the word can act on it.
 - An explanation answers, in this order: what it is, what it does, what follows from it for the player.
 - A school is described by what its cards do and what it needs to work, not by a mood. "Litany cards get stronger with every Litany card you have already played in the fight. The school is weak in a short fight and strong in a long one."
 - A law of a place states its rule as a rule: what changes, for how long, and what it costs or gives.
+- An errand is asked by a town and **taken**. Taking it makes a **promise**, which is **kept** or **broken**. Say "errand" for what is asked and "promise" for what the player owes. Never "quest", "mission", or "contract". An offer states what to do, where, by which day, how many days the shortest way takes, what it pays, and what breaking the promise costs, before the player takes it. **Favour** is written with its sign: +1, 0, −2.
 - An enemy's habit says what the enemy does that differs from other enemies, and what the player can do about it.
 
 ## What never changes when a text is reworded

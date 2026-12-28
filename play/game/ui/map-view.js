@@ -3,7 +3,7 @@
 // the page says where the player stands and how much they know of each site, and the map says which site they chose.
 //
 //   const view = MapView.mount(el, { W, at, know(site) → 0..4, describe(site) → words for the panel, status() → html,
-//                                    onTravel(site), onCamp(), biomes, sea, shores, realms, level });
+//                                    onTravel(site), onCamp(), errands() → the promises held, biomes, sea, shores, realms, level });
 //   view.set({ at })      → a promise, kept when the marker has arrived along the way. { at, instant: true } moves it without the journey.
 //   view.refresh()        what is known has changed: ask know() again for every site, and draw
 //   view.home()           back to where the player stands        view.zoom(-1 | 1)   one level closer or further
@@ -14,6 +14,13 @@
 // describe(site) may give any of { title, kind, text, picture, land: { name, kind }, realm, law: { name, text }, holds: [{ name, text, good }],
 //   notes: [{ text, good, bad }], rows: [[label, html]], go: { label, hint }, camp: { label, hint, off } }; what it leaves out the map says
 //   in plain words of its own. status() is the line for where the player stands (the day, and whatever else the run wants said there).
+//   A law may also give { html (its text with the page's own marks, in place of text), tip (the attributes of the page's hover for its name) }.
+//   realmRows: [[label, html]] are laid under the realm: what the page has to say of it (your favour).
+// cover() → [width, height] of what the page lays over the top left corner of the map, so that no flag stands under it.
+// errands() gives the promises held as the map shows them, asked for whenever what is known is: [{ title, label (the name of the goal), left (days), late,
+//   chosen, to (the site the way ends at, or null), land (the land that is searched, or null), maybe: [sites that can hold what is searched for], way: { sites, edges } or null }].
+//   A goal carries a flag with the days left. A goal out of sight has its flag at the edge of the map, on the side where it lies. The way of the chosen
+//   one is drawn, a land that is searched is outlined, and the panel marks the way out that begins the shortest way to a goal.
 // biomes and sea default to World.BIOMES and World.SEA. shores: false hides the coast, the relief and the signs of unseen ground (it is then
 //   plain dark). realms: false letters no realm. level: the level of zoom to begin at.
 //
@@ -50,7 +57,7 @@ const INK = { foe: '#e6907f', aid: '#a8d4a4', gain: '#e6c887', calm: '#cfcbdc', 
 const PIP = ['#8fa77c', '#d2a24c', '#c9584c'];
 
 // ---- the signs of the sites: drawn in a box of 24. A string is filled; { d, line } is drawn as a line. ----
-const GLYPH = { start: 'M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z',
+const GLYPH = { flag: 'M5 2h2v20H5zM8.5 3H21l-4 4.5 4 4.5H8.5z', start: 'M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z',
   fight: 'M3 3.5h2.2l9.3 9.3 1.3-1.3 1.5 1.5-2 2 3.2 3.2-1.5 1.5-3.2-3.2-2 2-1.5-1.5 1.3-1.3L3 6zM21 3.5h-2.2l-5 5 1.7 1.7L21 6zM8.2 14.3l1.5 1.5-3.9 3.9-1.5-1.5z',
   elite: 'M12 3a7.5 7.5 0 0 0-7.5 7.5c0 2.8 1.3 4.4 3.2 5.3V20h8.6v-4.2c1.9-.9 3.2-2.5 3.2-5.3A7.5 7.5 0 0 0 12 3zM9 9.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zm6 0a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8z',
   lord: 'M3 7.5l4.6 4.2L12 4.5l4.4 7.2L21 7.5 19.3 17H4.7zM4.7 18.6h14.6v2H4.7z',
@@ -189,15 +196,17 @@ function prepare(W, cfg) { let P = READY.get(W); if (P) return P; const t0 = per
 
   lap('water');
   // borders: the edges between cells of different realms (and of different lands), joined into runs and rounded
-  const borders = (arr, same) => { const segs = new Map(), add = (a, b) => { (segs.get(a) || segs.set(a, []).get(a)).push(b); (segs.get(b) || segs.set(b, []).get(b)).push(a); }, V = w + 1;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (wat(i)) continue; if (x + 1 < w && !wat(i + 1) && arr[i] !== arr[i + 1] && (!same || same(i, i + 1))) add(y * V + x + 1, (y + 1) * V + x + 1); if (y + 1 < h && !wat(i + w) && arr[i] !== arr[i + w] && (!same || same(i, i + w))) add((y + 1) * V + x, (y + 1) * V + x + 1); }
+  const borders = (arr, same, coast) => { const segs = new Map(), add = (a, b) => { (segs.get(a) || segs.set(a, []).get(a)).push(b); (segs.get(b) || segs.set(b, []).get(b)).push(a); }, V = w + 1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (wat(i) && !coast) continue; if (x + 1 < w && (coast || !wat(i + 1)) && arr[i] !== arr[i + 1] && (!same || same(i, i + 1))) add(y * V + x + 1, (y + 1) * V + x + 1); if (y + 1 < h && (coast || !wat(i + w)) && arr[i] !== arr[i + w] && (!same || same(i, i + w))) add((y + 1) * V + x, (y + 1) * V + x + 1); }
     const used = new Set(), path = new Path2D(), ek = (a, b) => a < b ? a * 4e6 + b : b * 4e6 + a, run = (a, b) => { const p = [a % V, (a / V) | 0]; let prev = a, cur = b; used.add(ek(a, b)); for (;;) { p.push(cur % V, (cur / V) | 0); const l = segs.get(cur); if (l.length !== 2) break; const nx = l[0] === prev ? l[1] : l[0]; if (used.has(ek(cur, nx))) break; used.add(ek(cur, nx)); prev = cur; cur = nx; }
         // a staircase becomes a line through the middles of its steps
         const m = [p[0], p[1]]; for (let i = 0; i + 3 < p.length; i += 2) m.push((p[i] + p[i + 2]) / 2, (p[i + 1] + p[i + 3]) / 2); m.push(p[p.length - 2], p[p.length - 1]); const closed = p[0] === p[p.length - 2] && p[1] === p[p.length - 1], s = chaikin(closed ? m.slice(2, -2) : m, closed, 2);
         for (let i = 0; i < s.length; i += 2) { const q = seenAt(s[i], s[i + 1]); s[i] = q[0]; s[i + 1] = q[1]; }
         path.moveTo(s[0], s[1]); for (let i = 2; i < s.length; i += 2) path.lineTo(s[i], s[i + 1]); if (closed) path.closePath(); };
     for (const [a, l] of segs) if (l.length !== 2) for (const b of l) if (!used.has(ek(a, b))) run(a, b); for (const [a, l] of segs) for (const b of l) if (!used.has(ek(a, b))) run(a, b); return path; };
-  const realmPath = borders(C.realm), landBorder = borders(C.land, (i, j) => C.realm[i] === C.realm[j]);
+  const realmPath = borders(C.realm), landBorder = borders(C.land, (i, j) => C.realm[i] === C.realm[j]), lines = new Map();
+  // the whole outline of one land, its coast included: worked out when it is first asked for
+  const outline = id => { let p = lines.get(id); if (!p) { const m = new Uint8Array(w * h); for (let i = 0; i < m.length; i++) if (C.land[i] === id && !wat(i)) m[i] = 1; lines.set(id, p = borders(m, null, true)); } return p; };
 
   lap('borders');
   // the ways, smoothed, and where the mark of a bridge, a ford or a pass stands on each
@@ -211,7 +220,7 @@ function prepare(W, cfg) { let P = READY.get(W); if (P) return P; const t0 = per
     // which sites lie where: a grid of buckets for finding the site under the pointer
   const BK = Math.ceil(stride * 1.7), bw = Math.ceil(w / BK), bh = Math.ceil(h / BK), buckets = Array.from({ length: bw * bh }, () => []); for (const s of W.sites) buckets[clamp(Math.floor(s.y / BK), 0, bh - 1) * bw + clamp(Math.floor(s.x / BK), 0, bw - 1)].push(s.id);
   const FR = clamp(Math.round(4 / U), 1, 4), vnoise = new Float32Array(w * FR * h * FR); for (let j = 0; j < h * FR; j++) for (let i = 0; i < w * FR; i++) vnoise[j * w * FR + i] = vn(seed + 51, i / FR * 1.1 / U, j / FR * 1.1 / U) * .65 + vn(seed + 52, i / FR * 3.1 / U, j / FR * 3.1 / U) * .35;
-  P = { W, B, name, seed, stat, landPath, shelfPath, depth, distAt, landAt, shelfAt, biomeAt, wetAt, elevAt, landWash, seaWash, darkWash, rivers, lakes, lakePath, lakeWet, anySunk, named, realmPath, landBorder, ways, landNames, realmNames, stride, U, FR, buckets, BK, bw, bh, vnoise, ms: 0 };
+  P = { W, B, name, seed, stat, landPath, shelfPath, depth, distAt, landAt, shelfAt, biomeAt, wetAt, elevAt, landWash, seaWash, darkWash, rivers, lakes, lakePath, lakeWet, anySunk, named, realmPath, landBorder, outline, ways, landNames, realmNames, stride, U, FR, buckets, BK, bw, bh, vnoise, ms: 0 };
   lap('ways and names'); P.parts = parts; P.ms = performance.now() - t0; READY.set(W, P); return P; }
 
 // ============ the drawn signs of the ground ============
@@ -348,12 +357,13 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   const ctx = cv.getContext('2d'), oc = ov.getContext('2d'), scratch = sheet(TILE, TILE), sx = scratch.getContext('2d'), GP = {}; for (const k in GLYPH) GP[k] = typeof GLYPH[k] === 'string' ? { path: new Path2D(GLYPH[k]) } : { path: new Path2D(GLYPH[k].d), line: GLYPH[k].line };
   let dpr = 1, vw = 1, vh = 1, at = o.at != null ? o.at : W.start, K = new Uint8Array(W.sites.length), sel = null, hover = null, point = null, ways = [], reach = new Map(), Z = [], li = 0, cam = { x: 0, y: 0, z: 1 }, anim = null, trip = null, dirty = true, raf = 0, dead = false, frame = 0, busy = false;
   const FR = P.FR, LB = Math.max(2, Math.round(P.stride)), lw = Math.ceil(W.w / LB), lh = Math.ceil(W.h / LB);   // the dark is kept at FR dots to a cell; which ground is lit, in blocks of LB cells
-  let groups = [], stubs = [], shown = [], lit = new Uint8Array(lw * lh), vis = sheet(W.w * FR, W.h * FR), fogVer = 0, fogBox = null, fading = false, meAt = null, labelSide = new Map(), CAPN = CAP;
+  let promises = [], begins = new Map(), groups = [], stubs = [], shown = [], lit = new Uint8Array(lw * lh), vis = sheet(W.w * FR, W.h * FR), fogVer = 0, fogBox = null, fading = false, meAt = null, labelSide = new Map(), CAPN = CAP;
   const tiles = new Map(), site = id => W.sites[id], other = (e, id) => e.a === id ? e.b : e.a;
 
   // ---- what is known: asked once for every site, whenever the page says that it changed ----
   function learn() { const tL = performance.now(); for (const s of W.sites) K[s.id] = clamp(know(s) | 0, 0, 4); if (K[at] < 1) K[at] = 1; const here = site(at);
     ways = here.edges.map(k => { const e = W.edges[k], s = site(other(e, at)), w = P.ways[k], t = along(w.p, w.L, e.a === at ? w.len * .3 : w.len * .7, [0, 0, 0]); return { site: s, edge: e, bear: Math.atan2(t[0] - here.x, -(t[1] - here.y)) }; }).sort((a, b) => ((a.bear + TAU) % TAU) - ((b.bear + TAU) % TAU));   // clockwise from the north
+    promises = (o.errands && o.errands()) || []; begins = new Map(); for (const p of promises) if (p.way && p.way.sites.length > 1) { const n = p.way.sites[1]; (begins.get(n) || begins.set(n, []).get(n)).push(p); }   // by the neighbouring site its shortest way begins with
     reach = new Map(); ways.forEach((w, i) => { w.n = i + 1; if (K[w.site.id] < 1) K[w.site.id] = 1; reach.set(w.site.id, w); });
     shown = []; for (const s of W.sites) if (K[s.id]) shown.push(s); shown.sort((a, b) => (reach.has(a.id) ? 1 : 0) - (reach.has(b.id) ? 1 : 0) || K[a.id] - K[b.id] || a.y - b.y);
     // the ways: bright from where the player stands, plain between sites they know, and a stub into the dark where only one end is known
@@ -513,13 +523,29 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
       const bx = clamp(Math.floor(s.x / P.BK), 0, P.bw - 1), by = clamp(Math.floor(s.y / P.BK), 0, P.bh - 1); for (let j = Math.max(0, by - 1); j <= Math.min(P.bh - 1, by + 1); j++) for (let i = Math.max(0, bx - 1); i <= Math.min(P.bw - 1, bx + 1); i++) for (const id of P.buckets[j * P.bw + i]) { if (id === s.id || !K[id]) continue; const t = site(id), dx = (t.x - s.x) * z - cx, dy = (t.y - s.y) * z - cy; if (Math.abs(dx) < hw + 14 && Math.abs(dy) < hh + 14) sc += 3; }
       if (sc < bs) { bs = sc; b = c; } } labelSide.set(key, b); return b; }
 
+  // ---- the promises held: the land that is searched, the sites that can hold what is lost, the way of the chosen promise, and a flag at every goal ----
+  const WAYBLUE = '#a9c8e8';
+  function goals(z, near, f) { if (!promises.length) return; const u = 1 / z;
+    for (const p of promises) if (p.land != null) { oc.save(); oc.setTransform(dpr * z, 0, 0, dpr * z, dpr * (vw / 2 - cam.x * z), dpr * (vh / 2 - cam.y * z)); const l = P.outline(p.land); oc.fillStyle = `rgba(169,200,232,${p.chosen ? .08 : .045})`; oc.fill(l, 'evenodd'); oc.strokeStyle = 'rgba(7,9,12,.6)'; oc.lineWidth = 4.4 * u; oc.stroke(l); oc.strokeStyle = WAYBLUE; oc.globalAlpha = p.chosen ? .95 : .6; oc.lineWidth = (p.chosen ? 2 : 1.4) * u; oc.setLineDash([9 * u, 5 * u]); oc.stroke(l); oc.restore();
+        if (near >= .4) for (const id of p.maybe || []) { if (!K[id] || id === at) continue; const s = site(id); oc.beginPath(); oc.arc(SX(s.x), SY(s.y), Math.max(radius(s, f), 6) + 5, 0, TAU); oc.strokeStyle = 'rgba(7,9,12,.6)'; oc.lineWidth = 3.6; oc.stroke(); oc.strokeStyle = WAYBLUE; oc.lineWidth = 1.5; oc.setLineDash([4, 4]); oc.stroke(); oc.setLineDash([]); } }
+    for (const p of promises) if (p.chosen && p.way && p.way.edges.length) { const q = [0, 0, 0]; oc.beginPath(); p.way.edges.forEach((k, i) => { const w = P.ways[k], rev = W.edges[k].b === p.way.sites[i], n = Math.max(6, Math.ceil(w.len * z / 14)); for (let j = 0; j <= n; j++) { along(w.p, w.L, rev ? w.len * (1 - j / n) : w.len * j / n, q); i || j ? oc.lineTo(SX(q[0]), SY(q[1])) : oc.moveTo(SX(q[0]), SY(q[1])); } });
+        const wd = clamp(near, .55, 1); oc.strokeStyle = 'rgba(7,9,12,.62)'; oc.lineWidth = 7 * wd; oc.stroke(); oc.strokeStyle = WAYBLUE; oc.lineWidth = 2.8 * wd; oc.setLineDash([9 * wd, 6 * wd]); oc.stroke(); oc.setLineDash([]); } }
+  // a flag with the days left. Out of sight it stands at the edge of the map, with a point towards its goal
+  function flags(near, f) { if (!promises.length) return; const row = new Map(), [cw, chh] = (o.cover && o.cover()) || [0, 0]; for (const p of promises) { const s = p.to != null ? site(p.to) : null, m = !s && p.maybe && p.maybe.length ? p.maybe.map(site) : null, N = m ? { id: p.land, x: m.reduce((a, q) => a + q.x, 0) / m.length, y: Math.min(...m.map(q => q.y)) } : !s && p.land != null ? P.landNames.find(n => n.id === p.land) : null; if (!s && !N) continue; const x0 = SX((s || N).x), y0 = SY((s || N).y) - (m ? 26 : 0), r = s ? Math.max(radius(s, f), 6) : 0, txt = p.left === 1 ? '1 day' : p.left + ' days';
+      oc.font = '600 11px Cinzel, serif'; const tw = Math.ceil(oc.measureText(txt).width), w = tw + 16, h = 19, key = (s ? 's' + s.id : 'l' + N.id), n = row.get(key) || 0; row.set(key, n + 1); const under = x0 < cw + w / 2 && y0 < chh + 30, out = under || x0 < 26 || y0 < 40 || x0 > vw - 26 || y0 > vh - 26, bg = p.late ? '#5d211b' : p.chosen ? '#1c2c3b' : '#141a21', line = p.late ? '#e0776a' : WAYBLUE;
+      let bx, by; if (!out) { const px = Math.round(x0 + r * .6), py = Math.round(y0 - r * .7); bx = px + 1.5; by = py - 26 - n * (h + 2); if (bx + w > vw - 6) bx = px - 1.5 - w; oc.strokeStyle = 'rgba(7,9,12,.8)'; oc.lineWidth = 4; oc.beginPath(); oc.moveTo(px, py); oc.lineTo(px, by); oc.stroke(); oc.strokeStyle = line; oc.lineWidth = 1.8; oc.stroke(); }
+      else { const ang = Math.atan2(y0 - vh / 2, x0 - vw / 2), cx = clamp(x0, w / 2 + 26, vw - w / 2 - 26), cy = clamp(y0, cx - w / 2 < cw + 20 ? chh + 34 : cx + w / 2 > vw - 90 ? 116 : 34, vh - 74) + n * (h + 4), ex = cx + Math.cos(ang) * (w / 2 + 12), ey = cy + clamp(Math.sin(ang) * (h / 2 + 12), -h / 2 - 11, h / 2 + 11); bx = cx - w / 2; by = cy - h / 2; oc.save(); oc.translate(ex, ey); oc.rotate(ang); oc.beginPath(); oc.moveTo(6, 0); oc.lineTo(-4, -5); oc.lineTo(-4, 5); oc.closePath(); oc.fillStyle = line; oc.strokeStyle = 'rgba(7,9,12,.85)'; oc.lineWidth = 3; oc.stroke(); oc.fill(); oc.restore(); }
+      bx = Math.round(bx) + .5; by = Math.round(by) + .5; oc.beginPath(); oc.rect(bx, by, w, h); oc.strokeStyle = 'rgba(7,9,12,.8)'; oc.lineWidth = 4; oc.stroke(); oc.fillStyle = bg; oc.fill(); oc.strokeStyle = line; oc.lineWidth = p.chosen ? 1.6 : 1; oc.stroke(); oc.fillStyle = p.late ? '#ffd9d0' : p.chosen ? '#eaf3fc' : '#cfe0f0'; oc.textAlign = 'center'; oc.textBaseline = 'middle'; oc.fillText(txt, bx + w / 2, by + h / 2 + 1); } }
+
   // ---- what changes with the pointer is drawn on a sheet of its own: the chosen site, its way, the numbers of the ways out ----
   function over() { const z = cam.z, near = z / Z[0], f = clamp(Math.pow(near, .55), .42, 1.15); oc.setTransform(dpr, 0, 0, dpr, 0, 0); oc.clearRect(0, 0, vw, vh); oc.lineJoin = oc.lineCap = 'round'; const lightS = hover || point || sel;
+    goals(z, near, f);
     for (const s of [sel, hover || point]) { if (!s || s.id === at) continue; const w = reach.get(s.id); if (w) { const W2 = P.ways[w.edge.id], rev = w.edge.b === at, d0 = Math.min(W2.len * .3, (radius(site(at), f) + 3) / z), d1 = W2.len - Math.min(W2.len * .3, (radius(s, f) + 6) / z), q = [0, 0, 0]; oc.beginPath(); for (let k = 0; k <= 24; k++) { const d = d0 + (d1 - d0) * k / 24; along(W2.p, W2.L, rev ? W2.len - d : d, q); k ? oc.lineTo(SX(q[0]), SY(q[1])) : oc.moveTo(SX(q[0]), SY(q[1])); } oc.strokeStyle = 'rgba(7,9,12,.7)'; oc.lineWidth = 7; oc.stroke(); oc.strokeStyle = '#fff1cc'; oc.lineWidth = 3.2; oc.shadowColor = 'rgba(255,236,190,.8)'; oc.shadowBlur = 10; oc.stroke(); oc.shadowBlur = 0; } }
     for (const s of [sel, hover || point]) { if (!s) continue; const x = SX(s.x), y = SY(s.y), r = Math.max(radius(s, f), 6), sharp = K[s.id] >= 2 && TONE[signOf(s)] === 'foe' && near >= .4; shape(oc, x, y, r + 5.5, sharp); oc.strokeStyle = s === sel ? '#fff1cc' : 'rgba(255,241,204,.75)'; oc.lineWidth = s === sel ? 2.2 : 1.6; oc.stroke(); }
     if (lightS && lightS.id !== at) { const w = reach.get(lightS.id); if (w) { const W2 = P.ways[w.edge.id], m = along(W2.p, W2.L, W2.len / 2, [0, 0, 0]), txt = days(w.edge.days); oc.font = '600 11px Cinzel, serif'; const tw = oc.measureText(txt).width + 30, x = SX(m[0]), y = SY(m[1]); oc.fillStyle = '#12151a'; oc.strokeStyle = '#e6c887'; oc.lineWidth = 1; oc.beginPath(); oc.rect(Math.round(x - tw / 2) + .5, Math.round(y - 11) + .5, Math.round(tw), 21); oc.fill(); oc.stroke();
         glyph(oc, 'days', x - tw / 2 + 12, y, 12 / 24, '#e6c887'); oc.fillStyle = '#f6e9cb'; oc.textAlign = 'left'; oc.textBaseline = 'middle'; oc.fillText(txt, x - tw / 2 + 21, y + .5); } }
     if (near >= .4 && !trip) for (const w of ways) { if (w.n > 9) continue; const s = w.site, r = radius(s, f), x = Math.round(SX(s.x) - r * .86 - 7), y = Math.round(SY(s.y) - r * .86 - 7); oc.fillStyle = '#0f1115'; oc.strokeStyle = 'rgba(230,200,135,.75)'; oc.lineWidth = 1; oc.beginPath(); oc.rect(x - 6.5, y - 6.5, 13, 13); oc.fill(); oc.stroke(); oc.fillStyle = '#e6c887'; oc.font = '600 9.5px Cinzel, serif'; oc.textAlign = 'center'; oc.textBaseline = 'middle'; oc.fillText(String(w.n), x, y + .5); }
+    flags(near, f);
     const s = meAt || site(at), x = SX(s.x), y = SY(s.y); me.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; me.style.visibility = x < -40 || y < -40 || x > vw + 40 || y > vh + 60 ? 'hidden' : 'visible'; }
 
   // ---- time: glides of the view, the marker on its way, the clearing of the dark ----
@@ -549,11 +575,12 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
       if (tone === 'foe' && key !== 'unknown' && !done) h += row('Danger', `${pips(clamp(s.danger | 0, 1, 3))} ${DANGER[clamp(s.danger | 0, 1, 3)]}`, 'd' + s.danger); if (k === 3 && s.prize != null && tone === 'foe') h += row('Prize', PRIZE[clamp(s.prize | 0, 0, 4)], 'p' + s.prize); }
     if (D.rows) for (const r of D.rows) h += row(esc(r[0]), r[1]);
     h += row('Land', esc(cap(landName)) + (landKind ? ` <i>${esc(landKind)}</i>` : '')) + row('Realm', R ? esc(cap(D.realm || R.name)) + (R.ruler ? ` <i>${esc(R.ruler)}</i>` : '') : 'No lord’s land');
-    if (D.law) h += `<div class="mv-law"><div class="t-label">The law of the land</div><b>${esc(D.law.name)}</b><p>${esc(D.law.text)}</p></div>`;
+    if (D.realmRows) for (const r of D.realmRows) h += row(r[0], r[1]);
+    if (D.law) h += `<div class="mv-law"><div class="t-label">The law of the land</div><b><span${D.law.tip ? ` class="term"${D.law.tip}` : ''}>${esc(D.law.name)}</span></b><p>${D.law.html || esc(D.law.text)}</p></div>`;
     if (D.holds && D.holds.length && !here) h += `<div class="mv-holds"><div class="t-label">What it holds</div>${D.holds.map(x => `<div class="${x.good ? 'good' : ''}"><b>${esc(x.name)}</b><span>${esc(x.text || '')}</span></div>`).join('')}</div>`;
     if (D.notes) h += D.notes.map(x => `<p class="mv-note ${x.good ? 'good' : x.bad ? 'bad' : ''}">${esc(x.text)}</p>`).join('');
     if (here) h += `<div class="mv-list"><div class="t-label">${ways.length === 1 ? 'One way leads on' : ways.length + ' ways lead on'}</div>${ways.map(x => { const kk = K[x.site.id], ky = kk >= 2 ? signOf(x.site) : 'unknown', dn = kk >= 4, Dx = (o.describe && kk >= 2 && o.describe(x.site)) || null;
-        return `<button type="button" class="mv-way t-${TONE[ky]}${dn ? ' done' : ''}" data-id="${x.site.id}"><kbd>${x.n < 10 ? x.n : ''}</kbd>${svgGlyph(ky === 'unknown' ? '' : ky)}<span><b>${esc(titleOf(x.site, Dx))}</b><i>${esc(WAY[x.edge.kind] || 'Way')} · ${days(x.edge.days)}${dn ? ' · dealt with' : ''}${TONE[ky] === 'foe' && ky !== 'unknown' && !dn ? ' · ' + DANGER[clamp(x.site.danger | 0, 1, 3)].toLowerCase() : ''}</i></span></button>`; }).join('')}</div>`;
+        return `<button type="button" class="mv-way t-${TONE[ky]}${dn ? ' done' : ''}" data-id="${x.site.id}"><kbd>${x.n < 10 ? x.n : ''}</kbd>${svgGlyph(ky === 'unknown' ? '' : ky)}<span><b>${esc(titleOf(x.site, Dx))}</b><i>${esc(WAY[x.edge.kind] || 'Way')} · ${days(x.edge.days)}${dn ? ' · dealt with' : ''}${TONE[ky] === 'foe' && ky !== 'unknown' && !dn ? ' · ' + DANGER[clamp(x.site.danger | 0, 1, 3)].toLowerCase() : ''}</i>${(begins.get(x.site.id) || []).map(p => `<em class="mv-goal">${svgGlyph('flag')}${esc(p.label || p.title)}</em>`).join('')}</span></button>`; }).join('')}</div>`;
     h += `</div><div class="mv-foot">`;
     if (here) { const c = D.camp || {}; if (!c.off && o.onCamp) h += `<button type="button" class="btn quiet" data-do="camp">${esc(c.label || 'Make camp · 2 days')}</button><div class="mv-hint">${esc(c.hint || 'You rest where you stand and heal a quarter of your maximum Health.')}</div>`; }
     else if (w) { const g = D.go || {}; h += `<button type="button" class="btn" data-do="go">${esc(g.label || (done ? 'Pass through' : 'Travel here') + ' · ' + days(w.edge.days))}</button><div class="mv-hint">${esc(g.hint || (s === sel ? 'Enter, or click the site twice.' : 'Click to choose this site.'))}</div>`; }
@@ -561,7 +588,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     side.innerHTML = h + `</div>`; { const dt = performance.now() - tP, m = meter.panel; m.n++; m.ms += dt; if (dt > m.max) m.max = dt; } }
   function showSigns(on) { if (on == null) on = legend.hidden; legend.hidden = !on; if (!on) return; const S = ['fight', 'elite', 'lord', 'event', 'door', 'cache', 'healer', 'rest', 'smith', 'trader', 'trainer', 'shrine', 'village', 'town', 'city', 'bridge', 'ford', 'ferry', 'pass'], dash = { road: '', track: '6 4.6', path: '.01 4.4', ferry: '.01 6.6' };
     legend.innerHTML = `<header><h2>The signs of the map</h2><button type="button" class="btn quiet" data-do="signs">Close</button></header><div class="mv-lg"><section><div class="t-label">Sites</div><div class="mv-lg-grid"><div><span class="mv-badge t-calm">${svgGlyph('')}</span><b>Unknown</b><i>Something is here.</i></div>${S.map(k => `<div><span class="mv-badge t-${TONE[k]}">${svgGlyph(k)}</span><b>${esc(SIGN[k][0].replace(/^An? /, '').replace(/^./, c => c.toUpperCase()))}</b><i>${esc(SIGN[k][1])}</i></div>`).join('')}
-      <div><span class="mv-badge t-calm done">${svgGlyph('tick')}</span><b>Dealt with</b><i>You pass through freely.</i></div><div><span class="mv-lg-pips">${pips(2)}</span><b>Danger</b><i>One to three marks over a fight you know of.</i></div></div></section>
+      <div><span class="mv-badge t-calm done">${svgGlyph('tick')}</span><b>Dealt with</b><i>You pass through freely.</i></div><div><span class="mv-lg-pips">${pips(2)}</span><b>Danger</b><i>One to three marks over a fight you know of.</i></div><div><span class="mv-badge mv-lg-flag">${svgGlyph('flag')}</span><b>An errand</b><i>A flag with the days left. The land that is searched is outlined.</i></div></div></section>
       <section><div class="t-label">Ways</div><div class="mv-lg-ways">${Object.keys(dash).map(k => `<div><svg viewBox="0 0 64 10"><path d="M3 5h58" stroke-dasharray="${dash[k]}" class="${k}"/></svg><b>${WAY[k]}</b><i>${k === 'road' ? 'The quickest way. It crosses rivers by bridges.' : k === 'track' ? 'Rougher going. It crosses rivers at fords and ranges by passes.' : k === 'path' ? 'A footpath: the slowest way over land.' : 'A boat over the water. It takes days.'}</i></div>`).join('')}</div>
       <p>Ways from where you stand are drawn brightest, and the panel says how many days each takes. A way that fades into the dark leads to a site you have not seen.</p></section></div>`; }
 

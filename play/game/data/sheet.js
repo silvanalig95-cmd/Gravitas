@@ -239,7 +239,7 @@ const GEAR = byId('Gear', [
   { id: 'the-standing-wall', name: 'The Standing Wall', slot: 'off', tier: 3, price: null, art: 'pavise', from: 'the-standing-wall',
     line: 'The Free Company’s great pavise. Forty years in the line, never once carried backward.',
     text: 'You start every round with 3 Guard. Each of your attacks deals 2 less damage. Adds Plant the Wall to your deck.', kit: { ward: 3, atk: -2 }, card: 'g-plant-the-wall',
-    later: 'The Company wants it back: its men bar every third gate.' },
+    later: 'The Company wants it back: its men bar your way in every third land.' },
   // ---- body
   { id: 'gambeson', name: 'Gambeson', slot: 'body', tier: 0, price: 12, art: 'gambeson', from: 'gambeson',
     line: 'Thirty layers of linen and other people’s sweat.', text: 'Your maximum Health is 4 higher.', kit: { max: 4 } },
@@ -311,11 +311,11 @@ const GEAR = byId('Gear', [
     line: 'It does not let go. You may, when it lets you.', text: 'At the end of each round, 1 card of your choice stays in your hand as if it were Held.',
     wants: 'At the end of a round the player keeps one card of their choice in hand, as if Held for that round.' },
   { id: 'heralds-tabard', name: 'Herald’s Tabard', slot: 'body', tier: 2, price: 46, art: null, from: 'heralds-tabard',
-    line: 'A herald’s person is sacred. The tabard is all that says so.', text: 'Once in each place, you may skip the fight at the gate. You then fight that enemy straight after the fight at the way out, without healing in between.',
-    wants: 'Once a stay, the gate fight is put off: its enemy is fought straight after the way-out fight, piles and Health as they lie. Void for good on a Foul card.' },
+    line: 'A herald’s person is sacred. The tabard is all that says so.', text: 'Once in each land, you may put off 1 fight. You then fight that enemy straight after the fight against the lord of that land, without healing in between.',
+    wants: 'Once a land, a fight at a site is put off: its enemy is fought straight after the fight against the land’s lord, piles and Health as they lie. Void for good on a Foul card.' },
   { id: 'outriders-boots', name: 'Outrider’s Boots', slot: 'feet', tier: 1, price: 24, art: 'boots', from: 'outriders-boots',
-    line: 'Worn by a man paid to know what was over the hill.', text: 'When you choose your next place, you see the law of each place on offer.',
-    wants: 'A kit key the roads read: the law of each place on offer is shown before the choice.' },
+    line: 'Worn by a man paid to know what was over the hill.', text: 'You know the kind of every site within 2 moves of you.',
+    wants: 'Nothing any more: run.js has the rule (KNOW.carried). The boots stay out of every draw until the checks accept a piece whose rule lies outside kit and card.' },
   { id: 'marked-ring', name: 'Marked Ring', slot: 'charm', tier: 1, price: 24, art: 'rune-ring', from: 'marked-ring',
     line: 'Three marks. Nobody living reads them the same way.', text: 'If you play cards of 3 different types in a round, you have 1 more Effort next round.',
     wants: 'A count of the different card types played this round, and a trigger on gear at the end of a round.' },
@@ -372,7 +372,7 @@ const TRAITS = byId('Trait', [
   { id: 'leechcraft', name: 'Leechcraft', kind: 'training', from: 'leechcraft', card: 't-leechcraft',
     line: 'A season with the barber. You know now what is inside people.', text: 'Adds Leechcraft to your deck.' },
   { id: 'captains-voice', name: 'Captain’s Voice', kind: 'training', from: 'captains-voice', kit: { comp: 2 },
-    line: 'They do not obey the words. They obey the certainty.', text: 'The numbers on your Companion cards are 2 higher.', later: 'With no follower, lose 1 Nerve at every gate.' },
+    line: 'They do not obey the words. They obey the certainty.', text: 'The numbers on your Companion cards are 2 higher.', later: 'With no follower, you lose 1 Nerve each time you enter a new land.' },
   { id: 'unction', name: 'Unction', kind: 'blessing', from: 'unction', card: 't-last-rites',
     line: 'The last rites, taken early. The priest said it could do no harm.', text: 'Adds Last Rites to your deck.', later: 'Your maximum Health can never rise again.' },
   { id: 'witch-named', name: 'Witch-Named', kind: 'reputation', from: 'witch-named', kit: { hex: 1 },
@@ -398,7 +398,7 @@ const remove = (label, price) => ({ label, text: 'Choose 1 card in your deck tha
 const upgrade = (label, price, type) => ({ label, text: type ? `Upgrade 1 ${type === 'guard' ? 'Guard' : type} card of your choice.` : 'Upgrade 1 card of your choice.', price, fx: [['upgrade', type ? { n: 1, type } : { n: 1 }]], once: true });
 const hire = (label, id, name, price) => ({ label, text: `${name} joins you as a follower.`, price, need: { room: true }, fx: [['follower', id]], once: true });
 const lamp = label => ({ label, text: 'You get the Hooded Lantern. It goes into your Pack slot. It is a light.', price: 12, fx: [['gear', 'lantern']], once: true });
-const gate = label => ({ label, text: 'The enemy at the next gate plays no card in the first round of the fight.', price: 12, fx: [['carry', 'gateIdle', true]], once: true });
+const slow = label => ({ label, text: 'The enemy in your next fight plays no card in round 1.', price: 12, fx: [['carry', 'gateIdle', true]], once: true });
 
 const SERVICES = byId('Service', [
   // ---- ten that many places share
@@ -448,9 +448,9 @@ const SERVICES = byId('Service', [
     offers: [nerve('A prayer at the tomb', 5), lift('Leave the fear with the dead', 'dread', 'Dread', 8), remove('Lay something in the tomb', 15)],
     wants: 'A prayer said here: the Revenant Knight omits the Salute at the next meeting.' },
   { id: 'sighting-stone', name: 'The Sighting Stone', who: null, line: 'A hole worn through the stone at the height of an eye. Not your eye.',
-    offers: [gate('Look through the hole'),
+    offers: [slow('Look through the hole'),
       { label: 'Learn to wait', text: 'Choose 1 of your cards. It is Held from now on.', price: 18, fx: [['hold']], once: true }, nerve('Stand in the quiet', 5)],
-    wants: 'The roads ahead, and what lies over them: the law and the gate enemy of each road at the next choice, shown plainly.' },
+    wants: 'What lies ahead: an offer with the effect reveal, which shows sites on the map.' },
   { id: 'keeper-of-the-ring', name: 'The Keeper of the Ring', who: 'bog-witch', line: 'She keeps the ring the way a shepherd keeps a hillside: by knowing it.',
     offers: [{ label: 'A lesson', text: 'Choose 1 attribute. It rises by 1.', price: 30, once: true,
         fx: [['pick', [{ label: 'Might', fx: [['attr', 'might', 1]] }, { label: 'Finesse', fx: [['attr', 'finesse', 1]] }, { label: 'Wits', fx: [['attr', 'wits', 1]] }, { label: 'Will', fx: [['attr', 'will', 1]] }, { label: 'Presence', fx: [['attr', 'presence', 1]] }]]] },
@@ -465,8 +465,8 @@ const SERVICES = byId('Service', [
   { id: 'ferrymans-chest', name: 'The Ferryman’s Chest', who: 'ferryman', line: 'Every fare he ever took. He does not remember faces. He remembers these.',
     offers: [{ ware: 'card', tier: [0, 0] }, { ware: 'card', tier: [1, 1] }, { ware: 'card', tier: [1, 1] }, { ware: 'card', tier: [2, 2] }, upgrade('He turns one over', 20)] },
   { id: 'prow-lantern', name: 'The Lantern at the Prow', who: 'ferryman', line: 'He hangs it out where the water is worst. He knows both banks.',
-    offers: [wound('A mending', 12), gate('The far bank, told plainly'), heal('Something for the cold', 8, 8)],
-    wants: 'The roads ahead told plainly: the law and the gate enemy of each road at the next choice.' },
+    offers: [wound('A mending', 12), slow('The far bank, told plainly'), heal('Something for the cold', 8, 8)],
+    wants: 'The far bank told plainly: an offer with the effect reveal, which shows sites on the map.' },
   { id: 'sledge-camp', name: 'The Sledge Camp', who: null, line: 'Furs, a winter cloak, and things from across the water that nobody here can name.',
     offers: [{ ware: 'gear', tier: [0, 1], slot: 'body' }, { ware: 'gear', tier: [0, 1], slot: 'feet' }, { ware: 'gear', tier: [1, 2] },
       { label: 'Furs', text: 'Your maximum Health rises by 2, and you heal 2 Health.', price: 16, fx: [['max', 2]], once: true }] },

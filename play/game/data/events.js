@@ -92,11 +92,11 @@ const DOORS_ANY = [
   { id: 'a-dead-mans-pack', group: 'door', name: 'A Dead Man’s Pack', fits: ['any'], depth: 'any', tier: 0, who: null, art: 'purse',
     line: 'He sat down against it to rest. That was some days ago.',
     hint: 'Bury a dead man to regain Nerve and remove a Guilt, or rob him for coin and gear, which is Foul.',
-    behind: 'Bury him: lose 3 Health, regain 1 Nerve, remove 1 Guilt. Oathbound: lose 3 Health, regain 1 Nerve, and the enemy at the next gate plays no card in round 1. Rob him (Foul): 12 coin, 1 of 2 pieces of gear, and 1 Guilt.',
+    behind: 'Bury him: lose 3 Health, regain 1 Nerve, remove 1 Guilt. Oathbound: lose 3 Health, regain 1 Nerve, and the enemy in your next fight plays no card in round 1. Rob him (Foul): 12 coin, 1 of 2 pieces of gear, and 1 Guilt.',
     text: 'No wound on him that you can see. The straps are still over his shoulders.',
     options: [
       { label: 'Bury him', hint: 'Lose 3 Health. Regain 1 Nerve. Remove 1 Guilt.', fx: [['body', -3], ['nerve', 1], ['mend', 'guilt', 1]], text: 'A shallow grave and a short prayer. It is more than most get.' },
-      { label: 'Bury him, and carry his name on', hint: 'Lose 3 Health. Regain 1 Nerve. Next gate: the enemy plays no card in round 1.', need: { trait: 'oathbound' }, fx: [['body', -3], ['nerve', 1], ['carry', 'gateIdle', true]], text: 'The name is known at the next gate. They let you say it before anything else happens.' },
+      { label: 'Bury him, and carry his name on', hint: 'Lose 3 Health. Regain 1 Nerve. The next enemy plays no card in round 1.', need: { trait: 'oathbound' }, fx: [['body', -3], ['nerve', 1], ['carry', 'gateIdle', true]], text: 'The name is known along this road. They let you say it before anything else happens.' },
       { label: 'Go through the pack', hint: 'Foul. Gain 12 coin. Choose 1 of 2 pieces of gear. Add 1 Guilt to your deck.', foul: true, fx: [['coin', 12], ['gears', { n: 2, tier: [0, 1] }], ['burden', 'guilt', 1]], text: 'His boots are better than yours. You look at them for a while.' },
       { label: 'Walk on', fx: [], text: 'The crows wait for you to pass.' },
     ], from: null },
@@ -283,11 +283,11 @@ const DOORS_TOWN_HOLD = [
 const DOORS_HOLY_WAR = [
   { id: 'sing-the-office', group: 'door', name: 'Keep the Hours', fits: ['holy'], depth: 'any', tier: 2, who: 'abbess', art: null,
     line: 'Seven offices a day, the first before light. They expect you at all.',
-    hint: 'Card upgrades for Nerve or Health. The larger offer stops all healing until you pass the next gate.',
-    behind: 'Spend 1 Nerve: 2 random cards are upgraded, and you cannot be healed until you pass the next gate. Oathbound choose the 2 cards. Or lose 3 Health to upgrade 1 random card.',
+    hint: 'Card upgrades for Nerve or Health. With the larger offer you cannot be healed until you have won your next fight.',
+    behind: 'Spend 1 Nerve: 2 random cards are upgraded, and you cannot be healed until you have won your next fight. Oathbound choose the 2 cards. Or lose 3 Health to upgrade 1 random card.',
     text: 'A bell, a cold choir, and a place in the stalls with nobody’s name on it.',
     options: [
-      { label: 'Keep all seven', hint: 'Spend 1 Nerve. Upgrade 2 random cards. No healing until you pass the next gate.', need: { nerve: 1 }, fx: [['nerve', -1], ['upgrade', { n: 2, random: true }], ['carry', 'noHeal', true]], text: 'By compline you have stopped counting. Two things you carry are better for it.' },
+      { label: 'Keep all seven', hint: 'Spend 1 Nerve. Upgrade 2 random cards. No healing until you win a fight.', need: { nerve: 1 }, fx: [['nerve', -1], ['upgrade', { n: 2, random: true }], ['carry', 'noHeal', true]], text: 'By compline you have stopped counting. Two things you carry are better for it.' },
       { label: 'Sing it as one sworn', hint: 'Oathbound only. As “Keep all seven”, but you choose the 2 cards to upgrade.', need: { trait: 'oathbound', nerve: 1 }, fx: [['nerve', -1], ['upgrade', { n: 2 }], ['carry', 'noHeal', true]], text: 'You know the responses. The abbess lets you choose what is laid on the altar.' },
       { label: 'Stay for matins', hint: 'Lose 3 Health. Upgrade 1 random card.', fx: [['body', -3], ['upgrade', { n: 1, random: true }]], text: 'One office, on your knees, in the dark. It is enough to begin with.' },
       { label: 'Sleep through the bell', fx: [], text: 'Nobody wakes you. Nobody speaks to you at breakfast either.' },
@@ -343,11 +343,11 @@ const DOORS_HOLY_WAR = [
 
   { id: 'vigil-of-arms', group: 'door', name: 'The Vigil of Arms', fits: ['holy', 'hold'], depth: 'any', tier: 1, who: null, art: 'arming-sword',
     line: 'A night on your knees with the blade on the altar.',
-    hint: 'An attack card upgrade if you carry a weapon. You cannot be healed until you pass the next gate.',
-    behind: 'Needs a piece of gear in your Hand slot. Upgrade 1 attack card of your choice. You cannot be healed until you pass the next gate. Oathbound also regain 1 Nerve.',
+    hint: 'An attack card upgrade if you carry a weapon. You cannot be healed until you have won your next fight.',
+    behind: 'Needs a piece of gear in your Hand slot. Upgrade 1 attack card of your choice. You cannot be healed until you have won your next fight. Oathbound also regain 1 Nerve.',
     text: 'One candle. The sacristan shows you where to kneel and takes the cushion away.',
     options: [
-      { label: 'Keep the vigil', hint: 'Upgrade 1 attack card of your choice. No healing until you pass the next gate.', need: { gear: 'hand' }, fx: [['upgrade', { n: 1, type: 'attack' }], ['carry', 'noHeal', true]], text: 'At dawn the candle is still lit. So, more or less, are you.' },
+      { label: 'Keep the vigil', hint: 'Upgrade 1 attack card of your choice. No healing until you win a fight.', need: { gear: 'hand' }, fx: [['upgrade', { n: 1, type: 'attack' }], ['carry', 'noHeal', true]], text: 'At dawn the candle is still lit. So, more or less, are you.' },
       { label: 'Keep it as one sworn', hint: 'Oathbound only. As “Keep the vigil”, and you regain 1 Nerve.', need: { trait: 'oathbound', gear: 'hand' }, fx: [['upgrade', { n: 1, type: 'attack' }], ['nerve', 1], ['carry', 'noHeal', true]], text: 'You have done this before. The night is shorter the second time.' },
       { label: 'Sleep in the porch', fx: [], text: 'The blade is the same blade in the morning.' },
     ], from: 'vigil-of-arms' },
@@ -780,13 +780,13 @@ const UNKNOWNS_WILD_WATER = [
 
   { id: 'stranger-at-your-fire', group: 'unknown', name: 'A Stranger at Your Fire', fits: ['wild', 'uncanny'], depth: 'any', tier: 0, who: 'lantern-ghost', art: null,
     line: 'He asks to share your fire. The fire throws no shadow off him.',
-    hint: 'Coin makes the next gate easier. Will removes every Wound for a Dread. Refusing stops your healing for a time.',
-    behind: 'Pay 3 coin: the enemy at the next gate plays no card in round 1. With Will 3: add 1 Dread, remove every Wound, regain 1 Nerve. Or refuse: you cannot be healed until you pass the next gate.',
+    hint: 'Coin eases your next fight. Will removes Wounds for a Dread. If you refuse, no healing until you win a fight.',
+    behind: 'Pay 3 coin: the enemy in your next fight plays no card in round 1. With Will 3: add 1 Dread, remove every Wound, regain 1 Nerve. Or refuse: you cannot be healed until you have won your next fight.',
     text: 'He asks to share your fire. The fire throws no shadow off him. He is courteous. He stands just outside the light until he is asked.',
     options: [
-      { label: 'Share food', hint: 'Pay 3 coin. The enemy at the next gate plays no card in round 1.', need: { coin: 3 }, fx: [['coin', -3], ['carry', 'gateIdle', true]], text: 'He is gone by morning. He has walked your road ahead of you and had a word with somebody.' },
+      { label: 'Share food', hint: 'Pay 3 coin. The enemy in your next fight plays no card in round 1.', need: { coin: 3 }, fx: [['coin', -3], ['carry', 'gateIdle', true]], text: 'He is gone by morning. He has walked your road ahead of you and had a word with somebody.' },
       { label: 'Ask him his name', hint: 'Needs Will 3. Add 1 Dread to your deck. Remove every Wound. Regain 1 Nerve.', need: { attr: ['will', 3] }, fx: [['burden', 'dread', 1], ['mend', 'wound', 'all'], ['nerve', 1]], text: 'He tells you, and you wish he had not. He pays for the asking.' },
-      { label: 'Refuse him', hint: 'No healing until you pass the next gate.', fx: [['carry', 'noHeal', true]], text: 'He stands at the edge of the light all night. You do not sleep.' },
+      { label: 'Refuse him', hint: 'You cannot be healed until you have won your next fight.', fx: [['carry', 'noHeal', true]], text: 'He stands at the edge of the light all night. You do not sleep.' },
     ], from: 'stranger-at-your-fire' },
 
   { id: 'man-holding-his-belly', group: 'unknown', name: 'A Man Holding His Belly In', fits: ['war', 'wild'], depth: 'any', tier: 0, who: 'deserter', art: null,
@@ -840,25 +840,25 @@ const UNKNOWNS_WILD_WATER = [
   { id: 'ice-on-the-mere', group: 'unknown', name: 'Ice on the Mere', fits: ['water', 'wild'], depth: 'late', tier: 0, who: null, art: null,
     line: 'Grey ice, and a line of holes where the last man’s luck ran out.',
     hint: 'A crossing. Finesse finds coin, and without it you lose Health. Coin or Nerve gets you across safely.',
-    behind: 'Cross: tests Finesse 3. Pass to gain 8 coin, fail and lose 6 Health. Or pay 3 coin, or spend 1 Nerve: nothing else happens. Or wait: you cannot be healed until you pass the next gate.',
+    behind: 'Cross: tests Finesse 3. Pass to gain 8 coin, fail and lose 6 Health. Or pay 3 coin, or spend 1 Nerve: nothing else happens. Or wait: you cannot be healed until you have won your next fight.',
     text: 'Grey ice, and a line of holes where the last man’s luck ran out. It creaks when you put a foot on it, and goes on creaking after you take the foot off.',
     options: [
       { label: 'Cross', hint: 'Tests Finesse 3. Pass: gain 8 coin. Fail: lose 6 Health.', fx: [['test', 'finesse', 3, [['coin', 8], ['say', 'Light feet. You pass a pack frozen to the ice, and its owner under it.']], [['body', -6], ['say', 'You go through to the waist and come out grey.']]]], text: 'You go out on it flat-footed, not breathing much.' },
       { label: 'Follow the eel-fisher', hint: 'Pay 3 coin. Nothing else happens.', need: { coin: 3 }, fx: [['coin', -3]], text: 'He knows where it is thick, and walks in front.' },
       { label: 'Go round by the shore', hint: 'Spend 1 Nerve. Nothing else happens.', need: { nerve: 1 }, fx: [['nerve', -1]], text: 'Reeds, and more reeds, and the dark coming on.' },
-      { label: 'Wait for a harder frost', hint: 'No healing until you pass the next gate.', fx: [['carry', 'noHeal', true]], text: 'Two nights on the bank with no fire that will stay lit.' },
+      { label: 'Wait for a harder frost', hint: 'You cannot be healed until you have won your next fight.', fx: [['carry', 'noHeal', true]], text: 'Two nights on the bank with no fire that will stay lit.' },
     ], from: 'ice-on-the-mere' },
 
   { id: 'washed-out-ford', group: 'unknown', name: 'The Ford Is Out', fits: ['water', 'wild'], depth: 'early', tier: 0, who: null, art: 'bad-water',
     line: 'Brown water where the ford was, with a fence post going by in it.',
     hint: 'A river to cross. You lose Health, less with Might. Coin gets you across safely. Waiting stops your healing.',
-    behind: 'Wade: lose 5 Health, or 2 Health with Might 3. With Might 3 you can instead lose 2 Health and gain 6 coin. Or pay 4 coin: nothing else happens. Or wait: you cannot be healed until you pass the next gate.',
+    behind: 'Wade: lose 5 Health, or 2 Health with Might 3. With Might 3 you can instead lose 2 Health and gain 6 coin. Or pay 4 coin: nothing else happens. Or wait: you cannot be healed until you have won your next fight.',
     text: 'Brown water where the ford was, with a fence post going by in it. A carter on the far bank shouts something. The river takes it.',
     options: [
       { label: 'Wade it', hint: 'Tests Might 3. Pass: lose 2 Health. Fail: lose 5 Health.', fx: [['test', 'might', 3, [['body', -2]], [['body', -5]]]], text: 'You are across, and wet to the neck.' },
       { label: 'Carry a merchant’s bales over on your back', hint: 'Needs Might 3. Lose 2 Health. Gain 6 coin.', need: { attr: ['might', 3] }, fx: [['body', -2], ['coin', 6]], text: 'Three trips. He pays by the bale and watches every one.' },
       { label: 'Walk up to the ferry', hint: 'Pay 4 coin. Nothing else happens.', need: { coin: 4 }, fx: [['coin', -4]], text: 'Across dry.' },
-      { label: 'Wait for it to drop', hint: 'No healing until you pass the next gate.', fx: [['carry', 'noHeal', true]], text: 'It drops by morning. You spend the night watching it.' },
+      { label: 'Wait for it to drop', hint: 'You cannot be healed until you have won your next fight.', fx: [['carry', 'noHeal', true]], text: 'It drops by morning. You spend the night watching it.' },
     ], from: 'washed-out-ford' },
 ];
 
@@ -881,13 +881,13 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
 
   { id: 'nobody-in-particular', group: 'unknown', name: 'Nobody in Particular', fits: ['town', 'hold'], depth: 'early', tier: 1, who: null, art: null,
     line: 'The porter waves you in with the day-labourers. Nobody looks at your face.',
-    hint: 'Likely healing with a small risk, coin by a Foul choice with Finesse, or an easier next gate with Might.',
-    behind: 'The kitchens: 75 in 100 to heal 8 Health, otherwise lose 3 Health. With Finesse 3 (Foul): gain 12 coin. With Might 3: the enemy at the next gate plays no card in round 1.',
+    hint: 'Likely healing with a small risk, coin by a Foul choice with Finesse, or an easier next fight with Might.',
+    behind: 'The kitchens: 75 in 100 to heal 8 Health, otherwise lose 3 Health. With Finesse 3 (Foul): gain 12 coin. With Might 3: the enemy in your next fight plays no card in round 1.',
     text: 'The porter waves you in with the day-labourers. Nobody looks at your face. Somebody hands you a basket. Nobody asks whose man you are.',
     options: [
       { label: 'Go where the labourers go', hint: '75 in 100: heal 8 Health. Otherwise: lose 3 Health.', fx: [['chance', 0.75, [['heal', 8], ['say', 'The kitchens. Bread, dripping, and a bench by the fire.']], [['body', -3], ['say', 'The cook knows every labourer by name. You are shown the yard, hard.']]]], text: 'Down the back stair, with the basket.' },
       { label: 'Go where the labourers may not', hint: 'Foul. Needs Finesse 3. Gain 12 coin.', need: { attr: ['finesse', 3] }, foul: true, fx: [['coin', 12]], text: 'The counting room, briefly.' },
-      { label: 'Carry something heavy somewhere important', hint: 'Needs Might 3. The enemy at the next gate plays no card in round 1.', need: { attr: ['might', 3] }, fx: [['carry', 'gateIdle', true]], text: 'A steward who thinks he hired you writes you a pass.' },
+      { label: 'Carry something heavy somewhere important', hint: 'Needs Might 3. The enemy in your next fight plays no card in round 1.', need: { attr: ['might', 3] }, fx: [['carry', 'gateIdle', true]], text: 'A steward who thinks he hired you writes you a pass.' },
       { label: 'Put the basket down and leave', fx: [], text: 'Nobody notices that either.' },
     ], from: 'nobody-in-particular' },
 
@@ -931,11 +931,11 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
 
   { id: 'an-army-passes', group: 'unknown', name: 'An Army Passes', fits: ['war', 'town'], depth: 'any', tier: 0, who: 'levy-spearman', art: null,
     line: 'A column four hours long. You stand in the ditch and watch it.',
-    hint: 'An easier next gate with no healing until then, coin for Wits, or gear with a risk of a fight.',
-    behind: 'Fall in: the enemy at the next gate plays no card in round 1, and you cannot be healed until you pass that gate. With Wits 2: gain 9 coin. Or choose 1 of 2 Common pieces of gear, with 34 in 100 for a fight.',
+    hint: 'An easier next fight with no healing until you have won it, coin for Wits, or gear with a risk of a fight.',
+    behind: 'Fall in: the enemy in your next fight plays no card in round 1, and you cannot be healed until you have won that fight. With Wits 2: gain 9 coin. Or choose 1 of 2 Common pieces of gear, with 34 in 100 for a fight.',
     text: 'A column four hours long. You stand in the ditch and watch it. Foot, then wagons, then the engines in pieces, then the people who follow armies.',
     options: [
-      { label: 'Fall in at the rear', hint: 'Next gate: the enemy plays no card in round 1. No healing until you pass it.', fx: [['carry', 'gateIdle', true], ['carry', 'noHeal', true]], text: 'They went through first. They took everything first, too.' },
+      { label: 'Fall in at the rear', hint: 'The next enemy plays no card in round 1. No healing until you win a fight.', fx: [['carry', 'gateIdle', true], ['carry', 'noHeal', true]], text: 'They went through first. They took everything first, too.' },
       { label: 'Count it', hint: 'Needs Wits 2. Gain 9 coin.', need: { attr: ['wits', 2] }, fx: [['coin', 9]], text: 'Somebody always pays to know.' },
       { label: 'Pick up what it drops', hint: 'Choose 1 of 2 pieces of gear. A chance of 34 in 100: a fight.', fx: [['gears', { n: 2, tier: [0, 0] }], ['chance', 0.66, [['say', 'Nobody looks back.']], [['say', 'A straggler does look back.'], ['fight', 'local', { lvl: 0 }]]]], text: 'A strap, a helm with a dent, a boot with no fellow.' },
       { label: 'Stay in the ditch', fx: [], text: 'The dust takes an hour to settle.' },
@@ -1061,14 +1061,14 @@ const UNKNOWNS_RUIN_UNDER_UNCANNY = [
 
   { id: 'the-lamp-goes-out', group: 'unknown', name: 'The Lamp Goes Out', fits: ['under'], depth: 'any', tier: 0, who: null, art: 'lantern',
     line: 'Not a draught. Something pinched the wick.',
-    hint: 'Darkness. The Torchbearer makes the next gate easier, Nerve earns coin, and low Finesse costs Health.',
-    behind: 'With The Torchbearer: the enemy at the next gate plays no card in round 1. Or spend 1 Nerve to gain 12 coin. Or test Finesse 3: if you fail, lose 3 Health. Or wait: you cannot be healed until you pass the next gate.',
+    hint: 'Darkness. The Torchbearer makes your next fight easier, Nerve earns coin, and low Finesse costs Health.',
+    behind: 'With The Torchbearer: the enemy in your next fight plays no card in round 1. Or spend 1 Nerve to gain 12 coin. Or test Finesse 3: if you fail, lose 3 Health. Or wait: you cannot be healed until you have won your next fight.',
     text: 'Not a draught. Something pinched the wick. You can hear it breathing, or the mine breathing, which down here may be the same.',
     options: [
-      { label: 'Have a light struck', hint: 'Needs The Torchbearer. The enemy at the next gate plays no card in round 1.', need: { follower: 'torchbearer' }, fx: [['carry', 'gateIdle', true]], text: 'It is gone before the flame is steady. You saw enough to know where it stands.' },
+      { label: 'Have a light struck', hint: 'Needs The Torchbearer. The enemy in your next fight plays no card in round 1.', need: { follower: 'torchbearer' }, fx: [['carry', 'gateIdle', true]], text: 'It is gone before the flame is steady. You saw enough to know where it stands.' },
       { label: 'Stand still until it has finished looking', hint: 'Spend 1 Nerve. Gain 12 coin.', need: { nerve: 1 }, fx: [['nerve', -1], ['coin', 12]], text: 'It moves off, knocking as it goes. It is showing you where the seam runs.' },
       { label: 'Go on by the wall', hint: 'Tests Finesse 3. Fail: lose 3 Health.', fx: [['test', 'finesse', 3, [['say', 'One hand on the rock, and every step tried before it is trusted.']], [['body', -3], ['say', 'You find the winze by stepping into it.']]]], text: 'Forward, in the black.' },
-      { label: 'Sit down and wait to be let go', hint: 'No healing until you pass the next gate.', fx: [['carry', 'noHeal', true]], text: 'In time the wick takes a spark again. You could not say how much time.' },
+      { label: 'Sit down and wait to be let go', hint: 'You cannot be healed until you have won your next fight.', fx: [['carry', 'noHeal', true]], text: 'In time the wick takes a spark again. You could not say how much time.' },
     ], from: 'the-lamp-goes-out' },
 
   { id: 'your-reflection-is-late', group: 'unknown', name: 'Your Reflection Is Late', fits: ['uncanny', 'water'], depth: 'late', tier: 3, who: null, art: null,
@@ -1109,14 +1109,14 @@ const UNKNOWNS_RUIN_UNDER_UNCANNY = [
   { id: 'fog-on-the-moor', group: 'unknown', name: 'Fog on the Moor', fits: ['wild', 'uncanny', 'water'], depth: 'any', tier: 0, who: null, art: 'false-trail',
     line: 'You can see your hand. You are less sure about your feet.',
     hint: 'Fog. Walking on risks Health. Nerve and Will find coin. The Stray Hound or The Torchbearer leads you through.',
-    behind: 'Walk on: 40 in 100 that you lose 4 Health. Or spend 1 Nerve and test Will 3: pass to gain 8 coin, fail and add 1 Dread. With The Stray Hound or The Torchbearer: nothing happens. Or wait: no healing until you pass the next gate.',
+    behind: 'Walk on: 40 in 100 that you lose 4 Health. Or spend 1 Nerve and test Will 3: pass to gain 8 coin, fail and add 1 Dread. With The Stray Hound or The Torchbearer: nothing happens. Or wait: no healing until you win a fight.',
     text: 'You can see your hand. You are less sure about your feet. The road was here a moment ago. There are lights, off to the left, where no house is.',
     options: [
       { label: 'Walk on', hint: 'A chance of 40 in 100: lose 4 Health.', fx: [['chance', 0.6, [['say', 'Your feet find the road again before you do.']], [['body', -4], ['say', 'You find the bog by going into it to the hip.']]]], text: 'One foot, then the other, each on trust.' },
       { label: 'Follow the lights', hint: 'Spend 1 Nerve. Tests Will 3. Pass: gain 8 coin. Fail: add 1 Dread to your deck.', need: { nerve: 1 }, fx: [['nerve', -1], ['test', 'will', 3, [['coin', 8], ['say', 'They lead you true, and past a drowned cart nobody had found.']], [['burden', 'dread', 1], ['say', 'They lead you true. You saw what carried them.']]]], text: 'They keep ahead of you, always the same distance.' },
       { label: 'Let the hound find the road', hint: 'Needs The Stray Hound as a follower. Nothing happens.', need: { follower: 'hound' }, fx: [], text: 'Nose down, tail up. He never left it.' },
       { label: 'Send the torch ahead', hint: 'Needs The Torchbearer as a follower. Nothing happens.', need: { follower: 'torchbearer' }, fx: [], text: 'A yellow smear in the grey, and a voice calling the turns.' },
-      { label: 'Sit down until it lifts', hint: 'No healing until you pass the next gate.', fx: [['carry', 'noHeal', true]], text: 'It lifts. You are wet through and a day behind.' },
+      { label: 'Sit down until it lifts', hint: 'You cannot be healed until you have won your next fight.', fx: [['carry', 'noHeal', true]], text: 'It lifts. You are wet through and a day behind.' },
     ], from: 'fog-on-the-moor' },
 ];
 
