@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body { background:#14171c; color:#b9bcc2; font:12px/1.3 sans-serif; margin:10px; } h2 { font:14px sans-serif; color:#e6c887; margin:14px 0 6px; }
+.c { display:inline-block; margin:4px 6px; text-align:center; vertical-align:top; } canvas { image-rendering:pixelated; display:block; margin:0 auto 2px; outline:1px solid #2a2f38; }
+</style></head><body>
+<script src="gen.js"></script><script src="pix.js"></script><script src="dark-cast.js"></script><script src="shadow.js"></script><script src="kit.js"></script>
+<script src="figures.js"></script><script src="items.js"></script><script src="emblems.js"></script>
+<script>
+// Renders every picture once at its own size (for export) and once enlarged (to look at). ?g=figures,items picks groups, ?s=3 the scale, ?only=a,b the names.
+const Q = new URLSearchParams(location.search), SC = +(Q.get('s') || 3), groups = (Q.get('g') || 'figures,items,cards,misc').split(','), only = Q.get('only') ? Q.get('only').split(',') : null;
+window.OUT = {}; window.META = [];
+let host = document.body;
+const head = t => { const h = document.createElement('h2'); h.textContent = t; document.body.appendChild(h); host = document.createElement('div'); document.body.appendChild(host); };
+function put(path, img, meta, quiet) { if (path) { const c = toCanvas(img, 1); window.OUT[path] = c.toDataURL('image/png'); window.META.push(Object.assign({ file: path + '.png', w: img.w, h: img.h }, meta)); } if (quiet) return;
+  const d = document.createElement('div'); d.className = 'c'; const big = toCanvas(img, 1); big.style.width = img.w * SC + 'px'; big.style.height = img.h * SC + 'px'; d.appendChild(big); d.append(meta.id); host.appendChild(d); }
+const figure = (def, o = {}) => shadowPlay(def, Object.assign({ w: 96, h: 128 }, Object.assign({ fade: 1.1, lift: .3 }, fit(def, 96, 128, o.max)), o));
+if (groups.includes('figures') && typeof PEOPLE !== 'undefined') { let g = ''; const order = ['road', 'soldiery', 'faiths', 'dead', 'wild', 'town', 'followers']; PEOPLE.sort((x, y) => order.indexOf(x.group) - order.indexOf(y.group)); for (const p of PEOPLE) { if (only && !only.includes(p.id)) continue; if (p.group !== g) { g = p.group; head('figures · ' + g); } put('figures/' + p.id, figure(p.def, p.opt), { id: p.id, group: 'figures', set: p.group, name: p.name, shows: p.note }); } }
+if (typeof renderItems === 'function') renderItems(groups, only, put, head);
+if (typeof renderEmblems === 'function') renderEmblems(groups, only, put, head);
+document.title = 'done';
+</script></body></html>
