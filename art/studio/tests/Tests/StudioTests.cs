@@ -8,23 +8,24 @@ namespace Gravitas.ArtStudio.Tests;
 public class StudioTests
 {
     /// <summary>One run of the program without its web server: a repository of its own, the stand-in, and the Studio.</summary>
-    private sealed class Run : IAsyncDisposable
+    internal sealed class Run : IAsyncDisposable
     {
         public TestRepo Repo { get; } = new();
         public FakeComfy Comfy { get; } = new();
         public OwnFolder Own { get; private set; }
         public Studio Studio { get; private set; }
-        private readonly double? stallSeconds;
+        private readonly Tuning tuning;
 
-        public Run(double? stallSeconds = null, bool start = true)
+        /// <param name="tuning">How patient the program is with ComfyUI; the address and the short rounds of the tests are set in any case.</param>
+        public Run(double? stallSeconds = null, bool start = true, Tuning? tuning = null)
         {
-            this.stallSeconds = stallSeconds;
+            this.tuning = (tuning ?? new Tuning()) with { Comfy = FakeComfy.Address, PaceMs = 20, StallSeconds = stallSeconds ?? tuning?.StallSeconds };
             Own = Repo.NewOwnFolder();
             Studio = Make();
             if (start) Studio.Start();
         }
 
-        private Studio Make() => new(Repo.Root, Own, new Tuning(FakeComfy.Address, PaceMs: 20, StallSeconds: stallSeconds), "test", Comfy.Client());
+        private Studio Make() => new(Repo.Root, Own, tuning, "test", Comfy.Client());
 
         /// <summary>Closes the program and starts it again; with <paramref name="emptyOwnFolder"/>, as on a computer that never ran it.</summary>
         public async Task Restart(bool emptyOwnFolder)
@@ -253,7 +254,7 @@ public class StudioTests
         Assert.True(said.Ok);
         Assert.NotEqual("finished", run.StateOf("card/strike"));         // at once: the game falls back to its placeholder
         Assert.Equal(original, File.ReadAllBytes(Path.Combine(run.Repo.Layout.Removed, "card", $"strike__{first}.png")));
-        Assert.Equal(jpg, File.ReadAllBytes(Path.Combine(run.Repo.Layout.Removed, "card", $"strike__{first}.jpg")));
+        Assert.Equal(jpg, File.ReadAllBytes(Path.Combine(run.Repo.Layout.Removed, "card", $"strike__{first}.final.png")));
         run.Comfy.Hold = false;
         await run.Until(() => run.StateOf("card/strike") == "finished", "the new picture");
 

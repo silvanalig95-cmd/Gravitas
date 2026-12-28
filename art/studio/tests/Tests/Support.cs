@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Formats.Png;
 using SixLabors.ImageSharp.PixelFormats;
+using SixLabors.ImageSharp.Processing;
 
 namespace Gravitas.ArtStudio.Tests;
 
@@ -38,9 +39,13 @@ public sealed class TestRepo : IDisposable
               "world": "{{World}}", "edge": "{{Edge}}",
               "trim": { "search": 0.14, "flat": 5, "same": 5, "min": 6, "step": 2.5, "share": 0.6, "pairShare": 0.35, "extra": 4 },
               "classes": {
-                "card": { "label": "Card pictures", "paint": [256, 256], "keep": [128, 128], "inset": 0, "frame": "A close view of {subject}, {setting}. It is large." },
-                "figure": { "label": "Whole figures", "paint": [192, 288], "keep": [128, 192], "inset": 0, "frame": "A full-length view of {subject}, {setting}." },
-                "place": { "label": "Places", "paint": [384, 160], "keep": [288, 120], "inset": 0, "frame": "A wide view of a quiet place: {subject}." }
+                "card": { "label": "Card pictures", "paint": [256, 256], "keep": [128, 128], "inset": 0, "frame": "A close view of {subject}, {setting}. It is large.",
+                  "shots": {
+                    "close": { "label": "Close detail", "frame": "A close detail: {subject}, {setting}. Nothing else is in view." },
+                    "alone": { "label": "A thing by itself", "frame": "One thing by itself: {subject}." },
+                    "wide": { "label": "A wide scene", "frame": "A wide scene of {subject}, {setting}, seen from far off." } } },
+                "figure": { "label": "Whole figures", "paint": [192, 288], "keep": [128, 192], "inset": 0, "variants": 3, "frame": "A full-length view of {subject}, {setting}." },
+                "place": { "label": "Places", "paint": [384, 160], "keep": [288, 120], "inset": 0, "variants": 6, "frame": "A wide view of a quiet place: {subject}." }
               } }
             """);
         File.WriteAllText(Path.Combine(Layout.PromptsFolder, "a.json"), """
@@ -100,6 +105,14 @@ public sealed class TestRepo : IDisposable
         typeof(TestRepo).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().First(a => a.Key == "RepoRoot").Value!;
 }
 
+/// <summary>The words the tests of the first version used for the library, kept so that those tests read as they did.</summary>
+public static class OldWords
+{
+    /// <summary>A picture arrives as the one picture of its asset, or as one to choose from. Says whether it became the picture of the game.</summary>
+    public static bool Arrive(this Library library, Asset asset, PictureClass cls, TrimSettings? trim, long seed, bool candidate, byte[] png, JsonObject record) =>
+        library.Arrive(asset, cls, trim, seed, candidate ? 0 : 1, png, record) > 0;
+}
+
 /// <summary>Pictures drawn for the tests: grain everywhere, so that nothing in them is flat unless a test draws it so.</summary>
 public static class Draw
 {
@@ -131,6 +144,41 @@ public static class Draw
         using var stream = new MemoryStream();
         image.Save(stream, new PngEncoder());
         image.Dispose();
+        return stream.ToArray();
+    }
+
+    /// <summary>The names of the pieces a PNG file is made of, in their order.</summary>
+    public static List<string> PngChunks(byte[] png)
+    {
+        var names = new List<string>();
+        for (int at = 8; at + 8 <= png.Length;)
+        {
+            int length = (png[at] << 24) | (png[at + 1] << 16) | (png[at + 2] << 8) | png[at + 3];
+            names.Add(Encoding.ASCII.GetString(png, at + 4, 4));
+            at += 12 + length;
+        }
+        return names;
+    }
+
+    /// <summary>The pixels of a picture file, three bytes each, with its size.</summary>
+    public static (int W, int H, byte[] Rgb) Pixels(byte[] file)
+    {
+        using Image<Rgb24> image = Image.Load<Rgb24>(file);
+        var rgb = new byte[image.Width * image.Height * 3];
+        image.CopyPixelDataTo(rgb);
+        return (image.Width, image.Height, rgb);
+    }
+
+    /// <summary>
+    /// A finished picture as the first version of the program saved it: the original brought to a size, as a JPEG of
+    /// quality 88 with the colour at half resolution.
+    /// </summary>
+    public static byte[] OldJpeg(byte[] png, int width, int height)
+    {
+        using Image<Rgb24> image = Image.Load<Rgb24>(png);
+        image.Mutate(x => x.Resize(width, height, KnownResamplers.Lanczos3));
+        using var stream = new MemoryStream();
+        image.Save(stream, new SixLabors.ImageSharp.Formats.Jpeg.JpegEncoder { Quality = 88 });
         return stream.ToArray();
     }
 

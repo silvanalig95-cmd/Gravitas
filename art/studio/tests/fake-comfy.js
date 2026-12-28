@@ -11,13 +11,17 @@
 //   GET  /test/received     every body posted to /prompt
 //   GET  /test/calls        every call that changes something: [{ method, path, body }]
 //   POST /test/set          { mode, ms, frame: 'pale'|'bars'|'', frameFor: 'part of a prefix', frameShare: 0.04,
-//                             failFor: 'part of a prefix', loras: [...] }
+//                             failFor: 'part of a prefix', loras: [...],
+//                             lateMs: every answer comes this much later while a job runs (ComfyUI is busy painting),
+//                             firstMs: the first job takes this long (ComfyUI loads the model for it),
+//                             silent: true: no question is answered and none is refused, until it is set to false }
+//   env LATE_MS, FIRST_MS   the same two from the start
 //   POST /test/foreign      puts a job into the queue that the program did not send: { ms }
 'use strict';
 const http = require('http'), zlib = require('zlib');
 
 const port = +process.argv[2] || 8188;
-const set = { mode: process.argv[3] || 'ok', ms: +process.env.MS || 150, frame: '', frameFor: '', frameShare: 0.04, failFor: '' };
+const set = { mode: process.argv[3] || 'ok', ms: +process.env.MS || 150, frame: '', frameFor: '', frameShare: 0.04, failFor: '', lateMs: +process.env.LATE_MS || 0, firstMs: +process.env.FIRST_MS || 0, silent: false };
 const have = (process.env.HAVE || 'flux').split(',');
 
 // ---------------------------------------------------------------- a PNG
@@ -80,7 +84,11 @@ function tick() {
   const now = Date.now(), running = jobs.find(j => j.state === 'running');
   if (running) { if (!running.stalls && now - running.started >= running.ms) running.state = 'done'; return; }
   const next = jobs.find(j => j.state === 'pending');
-  if (next) { next.state = 'running'; next.started = now; next.stalls = set.mode === 'stall'; next.ms = next.ms || (set.mode === 'slow' ? Math.max(1500, set.ms) : set.ms); }
+  if (next) {
+    // The first picture after the start takes longer where firstMs says so: the model is loaded for it.
+    const usual = set.mode === 'slow' ? Math.max(1500, set.ms) : set.ms, first = set.firstMs && !jobs.some(j => j.state === 'done' && !j.foreign);
+    next.state = 'running'; next.started = now; next.stalls = set.mode === 'stall'; next.ms = next.ms || (first ? set.firstMs : usual);
+  }
 }
 setInterval(tick, 20);
 
@@ -88,6 +96,20 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x'); let body = '';
   req.on('data', d => body += d);
   req.on('end', () => {
+    const p = url.pathname;
+    // A ComfyUI that is busy painting answers late, and one that hangs does not answer at all. The questions of the
+    // tests themselves (/test/...) are always answered at once.
+    if (!p.startsWith('/test/')) {
+      if (set.silent) return;
+      const late = jobs.some(j => j.state === 'running') ? set.lateMs : 0;
+      if (late > 0) { setTimeout(() => answer(req, res, url, body), late); return; }
+    }
+    answer(req, res, url, body);
+  });
+}).listen(port, '127.0.0.1', () => console.log('fake comfy on ' + port + ' mode ' + set.mode + ' have ' + have));
+
+function answer(req, res, url, body) {
+  {
     const p = url.pathname;
     if (req.method !== 'GET' && !p.startsWith('/test/')) calls.push({ method: req.method, path: p, body: body ? JSON.parse(body) : null });
 
@@ -118,11 +140,12 @@ http.createServer((req, res) => {
         if (/Latent/.test(j.prompt[k].class_type)) { w = j.prompt[k].inputs.width; h = j.prompt[k].inputs.height; }
       }
       const fails = (set.mode === 'execerror' && (!set.failFor || prefix.includes(set.failFor))) || (set.mode !== 'execerror' && set.failFor && prefix.includes(set.failFor));
-      jobs.push({ id, state: set.mode === 'drop' ? 'dropped' : 'pending', prefix, w, h, bad: fails, frame: set.frame && (!set.frameFor || prefix.includes(set.frameFor)) ? set.frame : '', share: set.frameShare });
+      jobs.push({ id, state: set.mode === 'drop' ? 'dropped' : 'pending', prefix, w, h, graph: j.prompt, bad: fails, frame: set.frame && (!set.frameFor || prefix.includes(set.frameFor)) ? set.frame : '', share: set.frameShare });
       return send(res, 200, { prompt_id: id, number: n, node_errors: {} });
     }
     if (p === '/queue' && req.method === 'POST') { const d = JSON.parse(body).delete || []; for (const j of jobs) if (d.includes(j.id) && j.state === 'pending') j.state = 'deleted'; return send(res, 200, {}); }
-    if (p === '/queue') return send(res, 200, { queue_running: jobs.filter(j => j.state === 'running').map(j => [0, j.id, {}]), queue_pending: jobs.filter(j => j.state === 'pending').map(j => [0, j.id, {}]) });
+    // As ComfyUI lists a job: its number, its id, and the workflow it was sent with.
+    if (p === '/queue') return send(res, 200, { queue_running: jobs.filter(j => j.state === 'running').map(j => [0, j.id, j.graph || {}]), queue_pending: jobs.filter(j => j.state === 'pending').map(j => [0, j.id, j.graph || {}]) });
     if (p.startsWith('/history/')) {
       const id = p.slice(9), j = jobs.find(x => x.id === id);
       if (!j || j.state !== 'done') return send(res, 200, {});
@@ -136,5 +159,5 @@ http.createServer((req, res) => {
       return j ? send(res, 200, paint(j.w, j.h, j.prefix, j.frame, j.share)) : send(res, 404, {});
     }
     send(res, 404, {});
-  });
-}).listen(port, '127.0.0.1', () => console.log('fake comfy on ' + port + ' mode ' + set.mode + ' have ' + have));
+  }
+}

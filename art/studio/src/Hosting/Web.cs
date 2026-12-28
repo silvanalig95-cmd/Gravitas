@@ -15,7 +15,7 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/state             ComfyUI, the waiting line, where each picture stands
 /// GET  /api/asset?id=         one picture in full
 /// POST /api/&lt;button&gt;          a button of the page, with its details as JSON
-/// GET  /picture?kind=&amp;id=     a picture file: final, original or candidate
+/// GET  /picture?kind=&amp;id=     a picture file: final, original (with n= for a further picture) or candidate (with seed=)
 /// GET  /repo/...              the repository, read only: /repo/play/game/index.html is the game beside its pictures
 /// GET  /api/ping, POST /api/quit   for a second start of the program
 /// </code>
@@ -102,24 +102,33 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
         JsonNode? body = text.Length == 0 ? new JsonObject() : J.Parse(text);
         string id = body.Str("id") ?? "";
         long seed = J.AsWhole(body.At("seed")) ?? 0;
+        // Which picture of the asset a button means, where an asset has several: 0 stands for its main picture.
+        int number = (int)Math.Clamp(J.AsWhole(body.At("n")) ?? 0, 0, Layout.MostPictures);
 
         if (name == "preview")
         {
-            await Json(context, studio.PreviewJson(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? ""));
+            await Json(context, studio.PreviewJson(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Str("shot")));
             return;
         }
         Said? said = name switch
         {
             "paint-missing" => studio.PaintMissing(body.Str("group")),
+            "paint-more" => studio.PaintMore(body.Str("group")),
+            "paint-changed" => studio.PaintChanged(body.Str("group")),
+            "remake" => body.Str("id") is { Length: > 0 } one ? studio.Remake(one, number) : studio.Remake(),
+            "strength" => studio.SetStrength(J.AsNumber(body.At("value")) ?? -1),
             "stop" => studio.Stop(),
             "paint" => studio.Paint(id),
-            "repaint" => studio.Repaint(id),
+            "repaint" => studio.Repaint(id, number),
             "more" => studio.More(id, (int)(J.AsWhole(body.At("count")) ?? 2)),
-            "use" => studio.Use(id, seed),
+            "another" => studio.Another(id),
+            "use" => studio.Use(id, seed, number),
+            "add" => studio.Add(id, seed),
             "remove-candidate" => studio.RemoveCandidate(id, seed),
-            "delete" => studio.Delete(id),
-            "whole" => studio.KeepWhole(id, body.Flag("whole")),
-            "prompt" => studio.SavePrompt(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Flag("paint")),
+            "delete" => studio.Delete(id, number),
+            "main" => studio.MakeMain(id, number),
+            "whole" => studio.KeepWhole(id, body.Flag("whole"), number),
+            "prompt" => studio.SavePrompt(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Flag("paint"), number, body.Str("shot")),
             "looked" => studio.Looked(body.At("ids") is JsonArray ids ? ids.Select(J.AsText).OfType<string>().ToList() : null, body.Str("group")),
             "comfy" => studio.NameComfy(body.Str("address") ?? ""),
             "check" => studio.CheckAgain(),
@@ -151,7 +160,8 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
     {
         IQueryCollection query = context.Request.Query;
         long.TryParse(query["seed"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out long seed);
-        string? file = studio.PictureFile(query["kind"].ToString(), query["id"].ToString(), seed);
+        int.TryParse(query["n"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out int number);
+        string? file = studio.PictureFile(query["kind"].ToString(), query["id"].ToString(), seed, number);
         if (file == null || !File.Exists(file)) { await Text(context, "Not found.", 404); return; }
         await Send(context, file, query.ContainsKey("t") ? "private, max-age=31536000, immutable" : "no-store");
     }

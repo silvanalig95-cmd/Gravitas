@@ -93,7 +93,7 @@ public class HostingTests
         var painted = await Post("paint", """{"id":"card/strike"}""");
         Assert.Equal((HttpStatusCode.OK, true), (painted.Status, (bool)painted.Json!["ok"]!));
         for (int i = 0; i < 400 && !File.Exists(repo.Layout.FinalFile("card/strike")); i++) await Task.Delay(25);
-        Assert.Equal((HttpStatusCode.OK, "image/jpeg"), ((await Get("/picture?kind=final&id=card/strike")).Status, (await Get("/picture?kind=final&id=card/strike")).Type));
+        Assert.Equal((HttpStatusCode.OK, "image/png"), ((await Get("/picture?kind=final&id=card/strike")).Status, (await Get("/picture?kind=final&id=card/strike")).Type));
         Assert.Equal((HttpStatusCode.OK, "image/png"), ((await Get("/picture?kind=original&id=card/strike")).Status, (await Get("/picture?kind=original&id=card/strike")).Type));
         Assert.Equal(HttpStatusCode.NotFound, (await Get("/picture?kind=final&id=card/guard")).Status);
         Assert.Equal(HttpStatusCode.NotFound, (await Get("/picture?kind=final&id=../../x")).Status);
@@ -106,7 +106,7 @@ public class HostingTests
         Assert.Contains("the game", (await Get("/repo/play/game/index.html")).Text);
         Assert.Contains("the game", (await Get("/repo/play/game/")).Text);
         Assert.StartsWith("window.GRAVITAS_FINAL = ", (await Get("/repo/art/final/manifest.js")).Text);
-        Assert.Equal("image/jpeg", (await Get("/repo/art/final/card/strike.jpg")).Type);
+        Assert.Equal("image/png", (await Get("/repo/art/final/card/strike.png")).Type);
         Assert.Equal(HttpStatusCode.NotFound, (await Get("/repo/.git/config")).Status);
         Directory.CreateDirectory(Path.Combine(repo.Root, "GIT~1"));                           // the short name Windows gives .git
         File.WriteAllText(Path.Combine(repo.Root, "GIT~1", "config"), "secret");

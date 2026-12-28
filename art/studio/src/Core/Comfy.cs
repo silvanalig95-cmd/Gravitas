@@ -22,36 +22,128 @@ public sealed class Comfy(HttpClient http)
     /// <summary>An answer of ComfyUI. Status 0 means it did not answer at all.</summary>
     public sealed record Answer(bool Ok, int Status, string Text);
 
-    /// <summary>What became of a job.</summary>
-    public sealed record Outcome(byte[]? Picture, string? Failure, bool NoAnswer)
+    /// <summary>
+    /// What became of a job. NoAnswer: ComfyUI did not answer the question (it may only be slow). Again: ComfyUI
+    /// answered, and the picture could not be fetched this time; the text says why, and the question is asked again.
+    /// </summary>
+    public sealed record Outcome(byte[]? Picture, string? Failure, bool NoAnswer, string? Again = null)
     {
         public static readonly Outcome NotYet = new(null, null, false);
         public bool Finished => Picture != null || Failure != null;
     }
 
-    public sealed record QueueNow(HashSet<string> Running, HashSet<string> Waiting);
+    /// <summary>ComfyUI's queue: the jobs it paints, the jobs that wait, and for each job the file name it saves its picture under.</summary>
+    public sealed record QueueNow(HashSet<string> Running, HashSet<string> Waiting, Dictionary<string, string> ByPrefix);
 
-    public async Task<Answer> Get(string url, int seconds = 30)
+    /// <summary>
+    /// How ComfyUI answers at the address the program follows: when it last answered anything, when it last answered
+    /// late or not at all, and since when a question has been waiting for its answer.
+    /// </summary>
+    public sealed record Pulse(DateTime LastAnswer, DateTime LastLate, DateTime? AskingSince);
+
+    private readonly Lock beat = new();
+    private string followed = "";
+    private DateTime lastAnswer, lastLate;
+    private DateTime? askingSince;
+
+    /// <summary>An answer that takes longer than this counts as late.</summary>
+    public TimeSpan LateAfter { get; set; } = TimeSpan.FromSeconds(3);
+
+    /// <summary>ComfyUI was found at this address just now: from here on its answers are timed.</summary>
+    public void Follow(string address)
     {
+        lock (beat)
+        {
+            followed = address.TrimEnd('/');
+            lastAnswer = DateTime.UtcNow;
+            lastLate = default;
+            askingSince = null;
+        }
+    }
+
+    public Pulse Beat()
+    {
+        lock (beat) return new Pulse(lastAnswer, lastLate, askingSince);
+    }
+
+    private DateTime? Asked(string url)
+    {
+        lock (beat)
+        {
+            if (followed.Length == 0 || !url.StartsWith(followed + "/", StringComparison.Ordinal)) return null;
+            DateTime now = DateTime.UtcNow;
+            askingSince ??= now;
+            return now;
+        }
+    }
+
+    /// <summary>Any answer counts as one, also an error: ComfyUI is there. No answer, or a late one, is noted as late.</summary>
+    private void Heard(DateTime? asked, bool answered)
+    {
+        if (asked is not { } began) return;
+        lock (beat)
+        {
+            DateTime now = DateTime.UtcNow;
+            askingSince = null;
+            if (answered) lastAnswer = now;
+            if (!answered || now - began > LateAfter) lastLate = now;
+        }
+    }
+
+    public async Task<Answer> Get(string url, double seconds = 30)
+    {
+        DateTime? asked = Asked(url);
         try
         {
             using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
             using HttpResponseMessage response = await http.GetAsync(url, limit.Token);
-            return new Answer(response.IsSuccessStatusCode, (int)response.StatusCode, await response.Content.ReadAsStringAsync(limit.Token));
+            var answer = new Answer(response.IsSuccessStatusCode, (int)response.StatusCode, await response.Content.ReadAsStringAsync(limit.Token));
+            Heard(asked, true);
+            return answer;
         }
-        catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException) { return new Answer(false, 0, Inner(e)); }
+        catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException)
+        {
+            Heard(asked, false);
+            return new Answer(false, 0, Inner(e));
+        }
     }
 
-    public async Task<Answer> Post(string url, string json, int seconds = 60)
+    public async Task<Answer> Post(string url, string json, double seconds = 60)
     {
+        DateTime? asked = Asked(url);
         try
         {
             using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
             using var content = new StringContent(json, Encoding.UTF8, "application/json");
             using HttpResponseMessage response = await http.PostAsync(url, content, limit.Token);
-            return new Answer(response.IsSuccessStatusCode, (int)response.StatusCode, await response.Content.ReadAsStringAsync(limit.Token));
+            var answer = new Answer(response.IsSuccessStatusCode, (int)response.StatusCode, await response.Content.ReadAsStringAsync(limit.Token));
+            Heard(asked, true);
+            return answer;
         }
-        catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException) { return new Answer(false, 0, Inner(e)); }
+        catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException)
+        {
+            Heard(asked, false);
+            return new Answer(false, 0, Inner(e));
+        }
+    }
+
+    /// <summary>Fetches a file. Status 0 means ComfyUI did not answer, or the file did not come whole in time.</summary>
+    private async Task<(int Status, byte[] Bytes)> GetBytes(string url, double seconds)
+    {
+        DateTime? asked = Asked(url);
+        try
+        {
+            using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
+            using HttpResponseMessage response = await http.GetAsync(url, limit.Token);
+            byte[] bytes = response.IsSuccessStatusCode ? await response.Content.ReadAsByteArrayAsync(limit.Token) : [];
+            Heard(asked, true);
+            return ((int)response.StatusCode, bytes);
+        }
+        catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException)
+        {
+            Heard(asked, false);
+            return (0, []);
+        }
     }
 
     private static string Inner(Exception e)
@@ -61,9 +153,9 @@ public sealed class Comfy(HttpClient http)
     }
 
     /// <summary>What ComfyUI says about itself, or null when nothing at the address is ComfyUI.</summary>
-    public async Task<JsonNode?> Stats(string address)
+    public async Task<JsonNode?> Stats(string address, double seconds = 4)
     {
-        Answer answer = await Get(address.TrimEnd('/') + "/system_stats", seconds: 4);
+        Answer answer = await Get(address.TrimEnd('/') + "/system_stats", seconds);
         return answer.Ok && J.Parse(answer.Text) is { } stats && stats.At("system") != null ? stats : null;
     }
 
@@ -135,43 +227,60 @@ public sealed class Comfy(HttpClient http)
     }
 
     /// <summary>Sends a job. Gives the number ComfyUI gave it, or why it was refused.</summary>
-    public async Task<(string? Id, string? Refusal, bool NoAnswer)> Queue(string address, JsonObject workflow, string clientId)
+    public async Task<(string? Id, string? Refusal, bool NoAnswer)> Queue(string address, JsonObject workflow, string clientId, double seconds = 60)
     {
-        Answer answer = await Post(address + "/prompt", J.Text(new JsonObject { ["prompt"] = workflow, ["client_id"] = clientId }));
+        Answer answer = await Post(address + "/prompt", J.Text(new JsonObject { ["prompt"] = workflow, ["client_id"] = clientId }), seconds);
         if (answer.Status == 0) return (null, answer.Text, true);
         if (answer.Ok && J.Parse(answer.Text).Str("prompt_id") is { Length: > 0 } id) return (id, null, false);
         return (null, ErrorOf(answer.Text), false);
     }
 
-    /// <summary>The jobs ComfyUI paints and those that wait in its queue, or null when it did not say.</summary>
-    public async Task<QueueNow?> QueueIds(string address)
+    /// <summary>
+    /// The jobs ComfyUI paints and those that wait in its queue. Null when it did not say; NoAnswer tells whether it
+    /// did not answer at all.
+    /// </summary>
+    public async Task<(QueueNow? Queue, bool NoAnswer)> QueueIds(string address, double seconds = 10)
     {
-        Answer answer = await Get(address + "/queue", seconds: 10);
-        if (!answer.Ok || J.Parse(answer.Text) is not { } queue) return null;
-        return new QueueNow(Ids(queue.At("queue_running")), Ids(queue.At("queue_pending")));
+        Answer answer = await Get(address + "/queue", seconds);
+        if (answer.Status == 0) return (null, true);
+        if (!answer.Ok || J.Parse(answer.Text) is not { } queue) return (null, false);
+        var byPrefix = new Dictionary<string, string>(StringComparer.Ordinal);
+        return (new QueueNow(Ids(queue.At("queue_running")), Ids(queue.At("queue_pending")), byPrefix), false);
 
-        static HashSet<string> Ids(JsonNode? list)
+        // A job in the queue is [number, id, the workflow, ...]. The workflow names the file its picture is saved under.
+        HashSet<string> Ids(JsonNode? list)
         {
             var ids = new HashSet<string>(StringComparer.Ordinal);
-            if (list is JsonArray items)
-                foreach (JsonNode? item in items)
-                    if (item is JsonArray { Count: > 1 } row) ids.Add(Scalar(row[1]));
+            if (list is not JsonArray items) return ids;
+            foreach (JsonNode? item in items)
+            {
+                if (item is not JsonArray { Count: > 1 } row) continue;
+                string id = Scalar(row[1]);
+                ids.Add(id);
+                if (row.Count > 2 && row[2] is JsonObject boxes)
+                    foreach ((_, JsonNode? box) in boxes)
+                        if (box.At("inputs").Str("filename_prefix") is { Length: > 0 } prefix) byPrefix[prefix] = id;
+            }
             return ids;
         }
     }
 
-    /// <summary>Takes jobs out of ComfyUI's queue. A job it is painting already is not touched by this.</summary>
-    public async Task<bool> Withdraw(string address, IEnumerable<string> ids)
+    /// <summary>
+    /// Takes jobs out of ComfyUI's queue. A job it is painting already is not touched by this. NoAnswer: ComfyUI did
+    /// not answer, so the jobs may still be in its queue.
+    /// </summary>
+    public async Task<(bool Ok, bool NoAnswer)> Withdraw(string address, IEnumerable<string> ids, double seconds = 10)
     {
         var list = new JsonArray();
         foreach (string id in ids) list.Put(id);
-        return (await Post(address + "/queue", J.Text(new JsonObject { ["delete"] = list }), seconds: 10)).Ok;
+        Answer answer = await Post(address + "/queue", J.Text(new JsonObject { ["delete"] = list }), seconds);
+        return (answer.Ok, answer.Status == 0);
     }
 
     /// <summary>Looks whether a job has finished and fetches its picture.</summary>
-    public async Task<Outcome> Collect(string address, string id)
+    public async Task<Outcome> Collect(string address, string id, double seconds = 15)
     {
-        Answer answer = await Get(address + "/history/" + Uri.EscapeDataString(id), seconds: 15);
+        Answer answer = await Get(address + "/history/" + Uri.EscapeDataString(id), seconds);
         if (answer.Status == 0) return new Outcome(null, null, NoAnswer: true);
         if (J.Parse(answer.Text).At(id) is not { } entry) return Outcome.NotYet;
 
@@ -200,21 +309,15 @@ public sealed class Comfy(HttpClient http)
                 ? new Outcome(null, "ComfyUI finished the job and saved no picture.", false)
                 : Outcome.NotYet;
 
+        // The picture is there. If it cannot be fetched this time, that is no failure of the picture: ComfyUI may be
+        // busy with the next one. The question is asked again at the next round.
         string url = address + "/view?filename=" + Uri.EscapeDataString(image.Str("filename")!) + "&subfolder=" + Uri.EscapeDataString(image.Str("subfolder") ?? "")
                      + "&type=" + Uri.EscapeDataString(image.Str("type") ?? "output");
-        try
-        {
-            using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(120));
-            using HttpResponseMessage response = await http.GetAsync(url, limit.Token);
-            if (!response.IsSuccessStatusCode) return new Outcome(null, $"The picture could not be fetched from ComfyUI (answer {(int)response.StatusCode}).", false);
-            byte[] bytes = await response.Content.ReadAsByteArrayAsync(limit.Token);
-            return Pictures.IsWholePng(bytes)
-                ? new Outcome(bytes, null, false)
-                : new Outcome(null, "What ComfyUI sent is not a whole PNG picture.", false);
-        }
-        catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException)
-        {
-            return new Outcome(null, $"The picture could not be fetched from ComfyUI ({Inner(e)}).", false);
-        }
+        (int code, byte[] bytes) = await GetBytes(url, 120);
+        if (code == 0) return new Outcome(null, null, NoAnswer: true);
+        if (code is < 200 or >= 300) return new Outcome(null, null, false, Again: $"ComfyUI painted the picture, and it could not be fetched from ComfyUI (answer {code}).");
+        return Pictures.IsWholePng(bytes)
+            ? new Outcome(bytes, null, false)
+            : new Outcome(null, null, false, Again: "ComfyUI painted the picture, and what it sent is not a whole PNG picture.");
     }
 }

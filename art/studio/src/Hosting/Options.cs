@@ -19,7 +19,10 @@ public sealed record Options
 
     public bool OpenBrowser { get; init; } = true;
 
-    /// <summary>For the tests: the one address of ComfyUI, the length of a round, and when a picture counts as taking too long.</summary>
+    /// <summary>
+    /// For the tests: the one address of ComfyUI, the length of a round, when a picture counts as taking too long, and
+    /// how patient the program is with a ComfyUI that answers late (--answer-seconds, --away-seconds, --status-seconds, --late-ms).
+    /// </summary>
     public Tuning Tuning { get; init; } = new();
 
     public const string Usage = "Gravitas Art Studio takes: --repo <folder>, --port <number>, --data <folder>, --no-browser, --comfy <address>.";
@@ -40,6 +43,10 @@ public sealed record Options
             else if (a == "--comfy" && !string.IsNullOrEmpty(value)) { o = o with { Tuning = o.Tuning with { Comfy = value } }; i++; }
             else if (a == "--pace-ms" && int.TryParse(value, out int pace) && pace > 0) { o = o with { Tuning = o.Tuning with { PaceMs = pace } }; i++; }
             else if (a == "--stall-seconds" && double.TryParse(value, System.Globalization.CultureInfo.InvariantCulture, out double stall) && stall > 0) { o = o with { Tuning = o.Tuning with { StallSeconds = stall } }; i++; }
+            else if (a == "--answer-seconds" && double.TryParse(value, System.Globalization.CultureInfo.InvariantCulture, out double answer) && answer > 0) { o = o with { Tuning = o.Tuning with { AnswerSeconds = answer } }; i++; }
+            else if (a == "--away-seconds" && double.TryParse(value, System.Globalization.CultureInfo.InvariantCulture, out double away) && away > 0) { o = o with { Tuning = o.Tuning with { AwaySeconds = away } }; i++; }
+            else if (a == "--status-seconds" && double.TryParse(value, System.Globalization.CultureInfo.InvariantCulture, out double status) && status > 0) { o = o with { Tuning = o.Tuning with { StatusSeconds = status } }; i++; }
+            else if (a == "--late-ms" && int.TryParse(value, out int late) && late > 0) { o = o with { Tuning = o.Tuning with { LateMs = late } }; i++; }
             else unknown.Add(a);
         }
         return o;

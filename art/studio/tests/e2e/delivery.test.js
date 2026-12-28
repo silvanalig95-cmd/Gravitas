@@ -70,5 +70,6 @@ test('the app folder was built from the source as it is now', () => {
 test('git keeps the originals on this computer and takes the finished pictures', () => {
   const ignore = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8').split(/\r?\n/);
   assert.ok(ignore.includes('art/originals/'));
-  assert.equal(ignore.some(l => /^art\/final/.test(l) || /^art\/studio\/app/.test(l) || l === '*.exe' || l === '*.jpg'), false);
+  assert.equal(ignore.some(l => /^art\/final/.test(l) || /^art\/studio\/app/.test(l) || /^art\/studio\/data/.test(l) || ['*.exe', '*.jpg', '*.png', '*.json'].includes(l)), false,
+    'the finished pictures (PNG, and the JPEGs of the first version), their list, and what the designer chose on the page are synced');
 });
