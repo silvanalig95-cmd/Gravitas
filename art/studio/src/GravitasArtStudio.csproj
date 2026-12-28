@@ -1,0 +1,86 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Gravitas Art Studio: one program that serves one page on this computer (127.0.0.1) and has ComfyUI paint the
+    pictures of the game. README.md beside the src folder says how it is built; tools/publish.py builds what the
+    designer runs.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>GravitasArtStudio</AssemblyName>
+    <RootNamespace>Gravitas.ArtStudio</RootNamespace>
+    <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)version.txt').Trim())</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- A program on a desk, not a server: the smaller memory use matters more than throughput. -->
+    <ServerGarbageCollector>false</ServerGarbageCollector>
+    <Deterministic>true</Deterministic>
+    <DebugType>embedded</DebugType>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!--
+      The program carries nothing of the computer or the repository it was built on: no address of the repository, no
+      commit, no folder names. So the same source gives the same program wherever and whenever it is built.
+    -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
+    <!-- The published program is trimmed. The analyzer says so already in an ordinary build when code would not survive it. -->
+    <IsTrimmable>true</IsTrimmable>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <!-- The build the page and build.txt name. tools/publish.py passes it; a build by hand is "dev". -->
+    <StudioBuild Condition="'$(StudioBuild)' == ''">dev</StudioBuild>
+  </PropertyGroup>
+
+  <!--
+    The .NET runtime published into the program. It is fixed here, not taken from whichever SDK builds, so that two
+    publishes of the same source give the same program. Raise it on purpose, now and then.
+  -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != ''">
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <FrameworkReference Update="Microsoft.AspNetCore.App" RuntimeFrameworkVersion="10.0.16" Condition="'$(RuntimeIdentifier)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The repository's root, which the build writes as "/_/" in place of the folder's real name (see above), and the
+      folder the build's own files go to (dotnet ... -artifacts-path), where the files the build writes for itself lie.
+    -->
+    <SourceRoot Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../'))" />
+    <SourceRoot Include="$([MSBuild]::EnsureTrailingSlash('$(ArtifactsPath)'))" Condition="'$(ArtifactsPath)' != ''" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="StudioBuild" Value="$(StudioBuild)" />
+    <InternalsVisibleTo Include="GravitasArtStudio.Tests" />
+  </ItemGroup>
+
+  <!--
+    Reads the PNG that ComfyUI painted and writes the JPEG the game uses. 3.1.12 is the last version that builds
+    without a licence key (3.2 and 4 check for one at build time). KnownAdvisories.props says why its known
+    advisories do not concern this program.
+  -->
+  <ItemGroup>
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+  </ItemGroup>
+  <Import Project="KnownAdvisories.props" />
+
+  <!--
+    The page and the painting workflow are inside the program, so the published program is one file. The fonts are
+    the game's own (play/game/ui/fonts): taken from there at build time, not copied.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Include="page/**" LogicalName="page/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="workflow/**" LogicalName="workflow/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../../play/game/ui/fonts/cinzel-400.woff2;../../../play/game/ui/fonts/cinzel-600.woff2;../../../play/game/ui/fonts/spectral-400.woff2;../../../play/game/ui/fonts/spectral-400i.woff2;../../../play/game/ui/fonts/spectral-600.woff2"
+                      Link="page/fonts/%(Filename)%(Extension)" LogicalName="page/fonts/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

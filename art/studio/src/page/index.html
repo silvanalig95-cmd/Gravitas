@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravitas Art Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314171c'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)' fill='%23c9a467'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="top">
+  <button class="brand" type="button" data-act="overview" title="Back to the overview">
+    <span class="gem"></span>
+    <span class="brandname">Gravitas Art Studio</span>
+    <span class="brandsub">the pictures of the game</span>
+  </button>
+  <nav>
+    <a class="toplink" id="playLink" href="/repo/play/game/index.html" target="_blank" rel="noopener">Play the game with these pictures</a>
+    <button class="toplink" type="button" data-act="how">How the pictures reach the game</button>
+  </nav>
+</header>
+
+<div class="band bad" id="offline" hidden>
+  The program does not answer. It was closed, or it is still starting. Start it with the file
+  "Start Gravitas Art Studio.cmd" in the repository's folder. This page then goes on by itself.
+</div>
+
+<section class="status">
+  <div class="panel" id="comfy"></div>
+  <div class="panel" id="paint"></div>
+</section>
+<div id="bands"></div>
+
+<main>
+  <aside class="groups" id="groups"></aside>
+  <section class="work" id="work"></section>
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<div class="viewer" id="viewer" hidden></div>
+
+<div class="sheetwrap" id="how" hidden>
+  <div class="sheet" role="dialog" aria-labelledby="howTitle">
+    <h2 id="howTitle">How the pictures reach the game</h2>
+    <ol>
+      <li>A finished picture is a file in the folder <b>art/final</b> of the repository. The program names the file itself,
+        after the thing it shows, so the game finds it. Nobody has to name or move a file.</li>
+      <li>Open <b>GitHub Desktop</b>. It lists the new and the changed pictures. Write a short summary, press
+        <b>Commit to main</b>, then <b>Push origin</b>.</li>
+      <li>From then on the game uses these pictures. Where a picture is missing, the game shows its placeholder.</li>
+    </ol>
+    <p>To see the pictures in the game before the sync, use "Play the game with these pictures" at the top of this
+      page. It opens the game from this computer, beside the pictures.</p>
+    <p class="quiet">The painted originals (art/originals) and the pictures that were deleted (art/originals/removed) stay on this
+      computer. They are large, and they are not sent to GitHub. A change to a prompt made on this page is kept in
+      art/studio/data/prompts-edited.json, and that file is sent with the sync.</p>
+    <div class="row end"><button class="btn" type="button" data-act="closeHow">Close</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

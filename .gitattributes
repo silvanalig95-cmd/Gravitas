@@ -1,0 +1,7 @@
+# The start file for Windows must keep its Windows line ends, and the built program must not be touched at all.
+*.cmd -text
+art/studio/app/** -text
+# Pictures and fonts are binary.
+*.png binary
+*.jpg binary
+*.woff2 binary

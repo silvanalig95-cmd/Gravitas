@@ -1,0 +1,209 @@
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json.Nodes;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Hosting;
+
+namespace Gravitas.ArtStudio.Hosting;
+
+/// <summary>
+/// Everything the server answers, in one place:
+/// <code>
+/// GET  /                      the page (its files lie inside the program)
+/// GET  /api/assets            the list of pictures and groups
+/// GET  /api/state             ComfyUI, the waiting line, where each picture stands
+/// GET  /api/asset?id=         one picture in full
+/// POST /api/&lt;button&gt;          a button of the page, with its details as JSON
+/// GET  /picture?kind=&amp;id=     a picture file: final, original or candidate
+/// GET  /repo/...              the repository, read only: /repo/play/game/index.html is the game beside its pictures
+/// GET  /api/ping, POST /api/quit   for a second start of the program
+/// </code>
+/// </summary>
+public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running, IHostApplicationLifetime lifetime)
+{
+    private static readonly Dictionary<string, string> Kinds = new(StringComparer.OrdinalIgnoreCase)
+    {
+        [".html"] = "text/html; charset=utf-8", [".htm"] = "text/html; charset=utf-8", [".css"] = "text/css; charset=utf-8",
+        [".js"] = "text/javascript; charset=utf-8", [".mjs"] = "text/javascript; charset=utf-8", [".json"] = "application/json; charset=utf-8",
+        [".map"] = "application/json; charset=utf-8", [".txt"] = "text/plain; charset=utf-8", [".md"] = "text/plain; charset=utf-8",
+        [".csv"] = "text/plain; charset=utf-8", [".svg"] = "image/svg+xml", [".png"] = "image/png", [".jpg"] = "image/jpeg", [".jpeg"] = "image/jpeg",
+        [".webp"] = "image/webp", [".gif"] = "image/gif", [".ico"] = "image/x-icon", [".woff2"] = "font/woff2", [".woff"] = "font/woff",
+        [".ttf"] = "font/ttf", [".otf"] = "font/otf", [".mp3"] = "audio/mpeg", [".ogg"] = "audio/ogg", [".wav"] = "audio/wav", [".wasm"] = "application/wasm",
+    };
+
+    public async Task Handle(HttpContext context)
+    {
+        HttpRequest request = context.Request;
+        if (!LocalOnly.Allowed(request, context.Connection.LocalPort))
+        {
+            await Text(context, LocalOnly.Refusal, 403);
+            return;
+        }
+        try
+        {
+            string path = request.Path.Value ?? "/";
+            if (path.StartsWith("/api/", StringComparison.Ordinal)) await Api(context, path["/api/".Length..]);
+            else if (path == "/picture" && HttpMethods.IsGet(request.Method)) await Picture(context);
+            else if (path.StartsWith("/repo/", StringComparison.Ordinal) && HttpMethods.IsGet(request.Method)) await Repo(context, path["/repo/".Length..]);
+            else if (HttpMethods.IsGet(request.Method)) await Page(context, path == "/" ? "index.html" : path[1..]);
+            else await Text(context, "Not found.", 404);
+        }
+        catch (Exception e) when (e is not OperationCanceledException)
+        {
+            own.Log("A request failed: " + request.Path + ": " + e);
+            if (!context.Response.HasStarted) await Json(context, Answer(new Said(false, "The program met a fault with this request. It is noted in its log: " + e.Message)), 500);
+        }
+    }
+
+    // ------------------------------------------------------------------ the buttons and what the page reads
+
+    private async Task Api(HttpContext context, string name)
+    {
+        HttpRequest request = context.Request;
+        if (HttpMethods.IsGet(request.Method))
+        {
+            switch (name)
+            {
+                case "ping": await Json(context, J.Text(new JsonObject { ["app"] = AppInfo.FileName, ["version"] = AppInfo.Version, ["build"] = AppInfo.Build })); return;
+                case "state": await Json(context, studio.StateJson()); return;
+                case "assets": await Json(context, studio.AssetsJson()); return;
+                case "asset":
+                    if (studio.AssetJson(request.Query["id"].ToString()) is { } asset) await Json(context, asset);
+                    else await Json(context, Answer(new Said(false, "This picture is not in the list of pictures.")), 404);
+                    return;
+            }
+            await Text(context, "Not found.", 404);
+            return;
+        }
+        if (!HttpMethods.IsPost(request.Method)) { await Text(context, "Not found.", 404); return; }
+
+        if (name == "quit")
+        {
+            string given = request.Headers["X-Studio-Key"].ToString();
+            if (running.Copy == null || given.Length == 0 || !CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(given), Encoding.UTF8.GetBytes(running.Copy.Key)))
+            {
+                await Text(context, "Not allowed.", 403);
+                return;
+            }
+            await Text(context, "Ending.", 200);
+            lifetime.StopApplication();
+            return;
+        }
+
+        // A button sends its details as JSON. A form of another page cannot send that kind of content.
+        if (request.ContentType?.StartsWith("application/json", StringComparison.OrdinalIgnoreCase) != true || request.ContentLength is > 1_000_000)
+        {
+            await Json(context, Answer(new Said(false, "The page did not send this as it should.")), 400);
+            return;
+        }
+        string text;
+        using (var reader = new StreamReader(request.Body, Encoding.UTF8)) text = await reader.ReadToEndAsync(context.RequestAborted);
+        JsonNode? body = text.Length == 0 ? new JsonObject() : J.Parse(text);
+        string id = body.Str("id") ?? "";
+        long seed = J.AsWhole(body.At("seed")) ?? 0;
+
+        if (name == "preview")
+        {
+            await Json(context, studio.PreviewJson(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? ""));
+            return;
+        }
+        Said? said = name switch
+        {
+            "paint-missing" => studio.PaintMissing(body.Str("group")),
+            "stop" => studio.Stop(),
+            "paint" => studio.Paint(id),
+            "repaint" => studio.Repaint(id),
+            "more" => studio.More(id, (int)(J.AsWhole(body.At("count")) ?? 2)),
+            "use" => studio.Use(id, seed),
+            "remove-candidate" => studio.RemoveCandidate(id, seed),
+            "delete" => studio.Delete(id),
+            "whole" => studio.KeepWhole(id, body.Flag("whole")),
+            "prompt" => studio.SavePrompt(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Flag("paint")),
+            "looked" => studio.Looked(body.At("ids") is JsonArray ids ? ids.Select(J.AsText).OfType<string>().ToList() : null, body.Str("group")),
+            "comfy" => studio.NameComfy(body.Str("address") ?? ""),
+            "check" => studio.CheckAgain(),
+            "clear" => studio.ClearFailures(),
+            _ => null,
+        };
+        if (said == null) await Text(context, "Not found.", 404);
+        else await Json(context, Answer(said), said.Ok ? 200 : 400);
+    }
+
+    private static string Answer(Said said) => J.Text(new JsonObject { ["ok"] = said.Ok, ["message"] = said.Message });
+
+    // ------------------------------------------------------------------ files
+
+    /// <summary>A file of the page, from inside the program.</summary>
+    private static async Task Page(HttpContext context, string name)
+    {
+        await using Stream? file = name.Contains("..", StringComparison.Ordinal) ? null : typeof(Web).Assembly.GetManifestResourceStream("page/" + name);
+        if (file == null) { await Text(context, "Not found.", 404); return; }
+        context.Response.ContentType = Kinds.GetValueOrDefault(Path.GetExtension(name), "application/octet-stream");
+        // The fonts never change; the page itself is asked for anew, so a new build shows at once.
+        context.Response.Headers.CacheControl = name.StartsWith("fonts/", StringComparison.Ordinal) ? "private, max-age=86400" : "no-cache";
+        context.Response.ContentLength = file.Length;
+        await file.CopyToAsync(context.Response.Body, context.RequestAborted);
+    }
+
+    /// <summary>A picture file. With a "t" in the address the browser may keep it: the address changes when the picture does.</summary>
+    private async Task Picture(HttpContext context)
+    {
+        IQueryCollection query = context.Request.Query;
+        long.TryParse(query["seed"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out long seed);
+        string? file = studio.PictureFile(query["kind"].ToString(), query["id"].ToString(), seed);
+        if (file == null || !File.Exists(file)) { await Text(context, "Not found.", 404); return; }
+        await Send(context, file, query.ContainsKey("t") ? "private, max-age=31536000, immutable" : "no-store");
+    }
+
+    /// <summary>A file of the repository, read only. Nothing whose name begins with a full stop (.git) and nothing outside the repository.</summary>
+    private async Task Repo(HttpContext context, string inside)
+    {
+        string root = studio.Layout.Repo;
+        string[] parts = inside.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        // No hidden names (.git), nothing that could leave the folder, and no short names of Windows (GIT~1) that stand for one.
+        if (parts.Any(p => p.StartsWith('.') || p.IndexOfAny(['\\', ':', '~']) >= 0 || p.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0))
+        {
+            await Text(context, "Not found.", 404);
+            return;
+        }
+        string file = Path.GetFullPath(Path.Combine([root, .. parts]));
+        if (!file.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal) && file != root) { await Text(context, "Not found.", 404); return; }
+        if (Directory.Exists(file)) file = Path.Combine(file, "index.html");
+        if (!File.Exists(file)) { await Text(context, "Not found.", 404); return; }
+        await Send(context, file, "no-store");
+    }
+
+    private static async Task Send(HttpContext context, string file, string cache)
+    {
+        context.Response.ContentType = Kinds.GetValueOrDefault(Path.GetExtension(file), "application/octet-stream");
+        context.Response.Headers.CacheControl = cache;
+        context.Response.Headers.XContentTypeOptions = "nosniff";
+        // Read whole and sent whole: a picture that is being replaced at this moment is then either the old or the new one.
+        byte[] bytes = await File.ReadAllBytesAsync(file, context.RequestAborted);
+        context.Response.ContentLength = bytes.Length;
+        await context.Response.Body.WriteAsync(bytes, context.RequestAborted);
+    }
+
+    private static async Task Json(HttpContext context, string json, int status = 200)
+    {
+        context.Response.StatusCode = status;
+        context.Response.ContentType = "application/json; charset=utf-8";
+        context.Response.Headers.CacheControl = "no-store";
+        await context.Response.WriteAsync(json, context.RequestAborted);
+    }
+
+    private static async Task Text(HttpContext context, string text, int status)
+    {
+        context.Response.StatusCode = status;
+        context.Response.ContentType = "text/plain; charset=utf-8";
+        context.Response.Headers.CacheControl = "no-store";
+        await context.Response.WriteAsync(text, context.RequestAborted);
+    }
+}
+
+/// <summary>Holds the running copy's note once the server has started, for /api/quit to check its key.</summary>
+public sealed class RunningCopyHolder
+{
+    public RunningCopy? Copy { get; set; }
+}

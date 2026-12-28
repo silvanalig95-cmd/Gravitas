@@ -1,0 +1,18 @@
+{
+ "note": "The models the Studio can paint with, in the shape of art/pipeline/style-search/models.json, from which the row was taken unchanged. style.json names the model by its id. workflow: a file beside this one, exported from ComfyUI with Workflow > Export (API), with %PROMPT% in its prompt box. files: for each input of that name in the workflow, the first of the listed files that ComfyUI has is set. settings: set on every box that has an input of that name. A test (tests/e2e/workflow.test.js) checks that the Studio sends ComfyUI the same workflow as the trial script Run-StyleSearch.ps1.",
+ "models": [
+  {
+   "id": "flux1-dev",
+   "label": "FLUX.1 dev",
+   "workflow": "flux1-dev.json",
+   "negative": false,
+   "files": {
+    "unet_name": ["flux1-dev.safetensors", "flux1-dev-fp8.safetensors", "flux1-dev-fp8-e4m3fn.safetensors", "flux1-dev-Q8_0.gguf"],
+    "clip_name1": ["t5xxl_fp16.safetensors", "t5xxl_fp8_e4m3fn.safetensors", "t5xxl_fp8_e4m3fn_scaled.safetensors"],
+    "clip_name2": ["clip_l.safetensors"],
+    "vae_name": ["ae.safetensors", "flux_ae.safetensors"]
+   },
+   "settings": { "steps": 28, "cfg": 1, "guidance": 3.5, "sampler_name": "euler", "scheduler": "simple" }
+  }
+ ]
+}
