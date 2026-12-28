@@ -292,7 +292,7 @@ const HOOKS = [
   { id: 'oaths',      part: 'The deck',   reads: 'oaths',   how: 'Oath cards are at stake whenever an option is foul.', eg: 'Hire the poisoner, and every Oath breaks.' },
   { id: 'deckPay',    part: 'The deck',   reads: 'deckPay', how: 'A card is the price: tired, lost, hung on a tree, bottled.', eg: 'The fencing-master’s fee is two of your three.' },
   { id: 'ambition',   part: 'The life',   key: 'ambition',  how: 'What you have set your heart on is known, wanted, or for sale.', eg: 'A clerk sells a lead; the Gentleman takes the whole of it.' },
-  { id: 'law',        part: 'The life',   key: 'law',       how: 'The law of the place changes what an entry does.', eg: 'Under a peace the fight is fists: Steel Stays Sheathed.' },
+  { id: 'law',        part: 'The life',   reads: 'law',     how: 'The law of the place changes what an entry does.', eg: 'Under a peace the fight is fists: Steel Stays Sheathed.' },
   { id: 'did',        part: 'The life',   key: 'did',       how: 'What you did at the last fight here: broke, slew, yielded, took a Wound.', eg: 'The one who ran sends a boy with terms.' },
   { id: 'mark',       part: 'The life',   key: 'mark',      how: 'A mark from an earlier place.', eg: 'Every chain.' },
   { id: 'lastLife',   part: 'The life',   reads: 'lastLife', how: 'What the life before this one left behind.', eg: 'The cards on the oak are the ones you once removed.' },
@@ -698,7 +698,7 @@ door({ id: 'sit-the-wake', name: 'Sit the Wake', fits: ['town', 'holy'], sk: 'ri
   ],
   hidden: 'The third choice is seen only by those who carry Dread. The others see two.' });
 
-door({ id: 'confession', name: 'Confession', fits: ['holy'], sk: 'lay-down', who: 'abbess', reads: ['traitPrice', 'oaths'],
+door({ id: 'confession', name: 'Confession', fits: ['holy'], sk: 'lay-down', who: 'abbess', reads: ['traitPrice', 'oaths', 'law'],
   line: 'She has heard worse. She will not say from whom.',
   hint: 'What you did, said aloud. It lifts what coin and leeches cannot.',
   options: [
@@ -1332,7 +1332,7 @@ unknown({ id: 'woman-claims-the-child', name: 'A Woman Claims the Child', tier: 
   ] });
 
 // ---- traits, cards, and the name you carry
-unknown({ id: 'old-comrade', name: 'An Old Comrade', fits: ['hold', 'war'], sk: 'recognised', who: 'sergeant',
+unknown({ id: 'old-comrade', name: 'An Old Comrade', fits: ['hold', 'war'], sk: 'recognised', who: 'sergeant', reads: ['law'],
   line: 'The sergeant of the gate stares, then says a name you stopped using.',
   hint: 'Somebody here knew you, or thinks so.',
   text: 'He is sure of it. He has the day and the field.',
@@ -1899,7 +1899,7 @@ obstacle({ id: 'quarantine-line', name: 'The Line of Stakes', fits: ['town', 'ou
     w('Carry for the dead-cart', 'card', null, 'Through, behind the cart. A Dread joins your deck for the next fight.'),
   ] });
 
-obstacle({ id: 'locked-gate', name: 'The Gate Is Shut for the Night', fits: ['hold', 'town', 'ruin'], art: 'locked-gate',
+obstacle({ id: 'locked-gate', name: 'The Gate Is Shut for the Night', fits: ['hold', 'town', 'ruin'], art: 'locked-gate', reads: ['law'],
   line: 'Barred at dusk. The porter has heard every story there is.',
   hint: 'A shut gate. Tools, a known name, a climb, or a cold night.',
   ways: [
@@ -3457,7 +3457,7 @@ const NOTES = {
     'A parting comes only after a way-out fight is won. What a player gets after yielding at the way out is ruled here as “nothing more”; that is a ruling made in this file and nowhere else.',
     'Every door has a hidden clause. They are meant to be hinted, never to be traps, but a hint that reads fairly on the page may not read at all on a card at speed. This wants watching in the first playtest more than anything else here.',
     'Things, followers, and traits were invented where an entry needed one (the Torchbearer, the Hedge-Priest, the Grave-Bride, the Old Master, the Heretic, a Letter of Passage, Salt, the Herald’s Baton, and nine traits). They are listed at the top. They may collide with what the other catalogues name.',
-    'The law of the place is referred to by tag only, since the list of places is another document. Entries that read a law (some 20) have not been checked against the real list of laws.',
+    'The law of the place is referred to by tag only, since the list of places is another document. The 17 entries that read a law have not been checked against the real list of laws.',
     'The Oathbound lose every option marked foul, which is about one option in fifteen and a handful of whole entries. They are given a handful of openings of their own (an old comrade, an Oath worth 10 at the captain’s table). That may not be enough to feel like a different game rather than a smaller one.',
     'Some entries are grim on purpose: a foundling sold, a plague camp burned for a purse, a follower offered as a scapegoat. Each is an option and never the only one, and each costs. They are flagged here so that they are kept or cut by choice.',
     'Seven chains begin by themselves. Left alone, a long life would start all seven; a rule for how many chains may be open at once (two, perhaps) belongs in the place-drawing rules and is not written.',

@@ -170,7 +170,7 @@ An entry is a skeleton with a place’s skin on it. There are 44 here. Pick the 
 | 38 | The deck | Oath cards are at stake whenever an option is foul. | Hire the poisoner, and every Oath breaks. | `reads: oaths` | 8 |
 | 39 | The deck | A card is the price: tired, lost, hung on a tree, bottled. | The fencing-master’s fee is two of your three. | `reads: deckPay` | 11 |
 | 40 | The life | What you have set your heart on is known, wanted, or for sale. | A clerk sells a lead; the Gentleman takes the whole of it. | `needs.ambition` | 3 |
-| 41 | The life | The law of the place changes what an entry does. | Under a peace the fight is fists: Steel Stays Sheathed. | `needs.law` | 0 |
+| 41 | The life | The law of the place changes what an entry does. | Under a peace the fight is fists: Steel Stays Sheathed. | `reads: law` | 17 |
 | 42 | The life | What you did at the last fight here: broke, slew, yielded, took a Wound. | The one who ran sends a boy with terms. | `needs.did` | 5 |
 | 43 | The life | A mark from an earlier place. | Every chain. | `needs.mark` | 9 |
 | 44 | The life | What the life before this one left behind. | The cards on the oak are the ones you once removed. | `reads: lastLife` | 8 |
@@ -5702,7 +5702,7 @@ She is not embarrassed. She says it was only business and that she gave you the 
 10. A parting comes only after a way-out fight is won. What a player gets after yielding at the way out is ruled here as “nothing more”; that is a ruling made in this file and nowhere else.
 11. Every door has a hidden clause. They are meant to be hinted, never to be traps, but a hint that reads fairly on the page may not read at all on a card at speed. This wants watching in the first playtest more than anything else here.
 12. Things, followers, and traits were invented where an entry needed one (the Torchbearer, the Hedge-Priest, the Grave-Bride, the Old Master, the Heretic, a Letter of Passage, Salt, the Herald’s Baton, and nine traits). They are listed at the top. They may collide with what the other catalogues name.
-13. The law of the place is referred to by tag only, since the list of places is another document. Entries that read a law (some 20) have not been checked against the real list of laws.
+13. The law of the place is referred to by tag only, since the list of places is another document. The 17 entries that read a law have not been checked against the real list of laws.
 14. The Oathbound lose every option marked foul, which is about one option in fifteen and a handful of whole entries. They are given a handful of openings of their own (an old comrade, an Oath worth 10 at the captain’s table). That may not be enough to feel like a different game rather than a smaller one.
 15. Some entries are grim on purpose: a foundling sold, a plague camp burned for a purse, a follower offered as a scapegoat. Each is an option and never the only one, and each costs. They are flagged here so that they are kept or cut by choice.
 16. Seven chains begin by themselves. Left alone, a long life would start all seven; a rule for how many chains may be open at once (two, perhaps) belongs in the place-drawing rules and is not written.
