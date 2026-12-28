@@ -12,72 +12,111 @@ const CFG = { art: () => null, state: () => null, frame: 'tablet', tone: 2 };
 function config(o) { Object.assign(CFG, o); return api; }
 
 // ---------------------------------------------------------------------------------------------------------------- symbols
-const HEART = '<path d="M12 20.5s-7.5-4.6-7.5-10.4a4.2 4.2 0 017.5-2.6 4.2 4.2 0 017.5 2.6c0 5.8-7.5 10.4-7.5 10.4z"/>';
-const SKULL = '<path d="M6 11a6 6 0 1112 0c0 2.5-1 3.8-2.5 4.7V19.5h-7v-3.8C7 14.8 6 13.5 6 11zM10.5 19.5v-2M13.5 19.5v-2"/><circle cx="9.7" cy="11" r="1.2"/><circle cx="14.3" cy="11" r="1.2"/>';
+// One family. Each is a solid shape on a field of 16 by 16, with what is inside it cut out as a gap, in one colour that comes from outside
+// (currentColor). F sets such a drawing into the kit's view box of 24, so that a page may still add a drawing of its own to Kit.icons.
+const F = (...p) => `<g transform="scale(1.5)" fill="currentColor" fill-rule="evenodd" stroke="none">${p.map(d => typeof d === 'string' ? `<path d="${d}"/>` : `<path d="${d[0]}" fill="none" stroke="currentColor" stroke-width="${d[1]}" stroke-linecap="butt" stroke-linejoin="miter"/>`).join('')}</g>`;
+// >>> drawn in drafts/symbols/symbols.js, written here by drafts/symbols/to-kit.js
 const ICONS = {
   // what you have
-  body: HEART, max: HEART + '<path d="M12 9.5v5M9.5 12h5"/>',
-  guard: '<path d="M12 3 5 6v5.5c0 4.2 3 7.4 7 9.5 4-2.1 7-5.3 7-9.5V6z"/>',
-  effort: '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/>',
-  nerve: '<path d="M12 3c1 3.6 5.2 5.6 5.2 10.2a5.2 5.2 0 01-10.4 0c0-2 1-3.3 2-4.3.3 1.6 1 2.5 1.9 2.7C10.3 8.6 11 5.5 12 3z"/>',
-  coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/>',
+  body: F('M8 14.9L2.4 8.7C.7 6.7 1.3 2.7 4.5 2.4 6 2.3 7.4 3.2 8 4.6 8.6 3.2 10 2.3 11.5 2.4 14.7 2.7 15.3 6.7 13.6 8.7Z'),
+  max: F('M8 14.9L2.4 8.7C.7 6.7 1.3 2.7 4.5 2.4 6 2.3 7.4 3.2 8 4.6 8.6 3.2 10 2.3 11.5 2.4 14.7 2.7 15.3 6.7 13.6 8.7ZM8 13.09L3.74 8.38C2.45 6.86 2.91 3.82 5.34 3.59 6.48 3.52 7.54 4.2 8 5.26 8.46 4.2 9.52 3.52 10.66 3.59 13.09 3.82 13.55 6.86 12.26 8.38Z', 'M8 11.38L5.09 8.16C4.2 7.12 4.52 5.04 6.18 4.88 6.96 4.83 7.69 5.3 8 6.03 8.31 5.3 9.04 4.83 9.82 4.88 11.48 5.04 11.8 7.12 10.91 8.16Z'),
+  guard: F('M2.5 2H13.5V8C13.5 11.4 11.2 13.7 8 15.2 4.8 13.7 2.5 11.4 2.5 8Z'),
+  effort: F('M8 1.2L14.8 8 8 14.8 1.2 8Z'),
+  spent: F('M8 1.2L14.8 8 8 14.8 1.2 8ZM8 3.7L3.7 8 8 12.3 12.3 8Z'),
+  nerve: F('M8.4 1C9 4 12.9 6.2 12.9 10.2A4.9 4.9 0 0 1 3.1 10.2C3.1 8.2 4.1 6.8 5.2 5.8 5.4 7.2 5.9 8 6.7 8.4 6.4 5.6 7 3 8.4 1ZM8 14C6.7 14 6 13 6.2 12 6.4 11 7.4 10.4 8.1 9 8.9 10.4 9.8 11.1 9.8 12.2 9.8 13.2 9.1 14 8 14Z'),
+  coin: F('M8 1.4a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2ZM7.45 3h1.1v4.45H13v1.1H8.55V13h-1.1V8.55H3v-1.1h4.45ZM4.45 5.3a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0ZM9.85 5.3a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0ZM4.45 10.7a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0ZM9.85 10.7a0.85 0.85 0 1 0 1.7 0a0.85 0.85 0 1 0 -1.7 0Z'),
   // what is done to a fighter
-  hex: '<path d="M2.5 12c2.6-4.2 5.8-6.3 9.5-6.3s6.9 2.1 9.5 6.3c-2.6 4.2-5.8 6.3-9.5 6.3S5.1 16.2 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
-  bleed: '<path d="M12 3c3 5 6.2 8 6.2 11.3a6.2 6.2 0 01-12.4 0C5.8 11 9 8 12 3z"/><path d="M9.3 14.7a2.9 2.9 0 002.3 2.5"/>',
-  fear: SKULL, skull: SKULL,
-  weak: '<path d="M6 5.5l6 6 6-6M6 12.5l6 6 6-6"/>',
-  armour: '<path d="M8.5 4l3.5 2 3.5-2 5 3.5-2 4-2.5-1.2V20H8v-9.7l-2.5 1.2-2-4z"/>',
-  counter: '<path d="M4 9h15M15.5 5.5 19 9l-3.5 3.5M20 15H5M8.5 11.5 5 15l3.5 3.5"/>',
-  wound: '<path d="M6 18 18 6M7.6 13.6l2.8 2.8M10.6 10.6l2.8 2.8M13.6 7.6l2.8 2.8"/>',
-  // the six kinds of card
-  fight: '<path d="M4.5 4.5l11 11M4.5 4.5H8M4.5 4.5V8M19.5 4.5l-11 11M19.5 4.5H16M19.5 4.5V8M6 13.5l4.5 4.5M18 13.5 13.5 18M7.5 16.5l-3 3M16.5 16.5l3 3"/>',
-  trick: '<path d="M12 3.5 19 12 12 20.5 5 12z"/><path d="M12 8.5 14.8 12 12 15.5 9.2 12z"/>',
-  companion: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3.6 2.4-6 5.5-6s5.5 2.4 5.5 6"/><circle cx="16.8" cy="9.2" r="2.3"/><path d="M16.5 13.7c2.4.3 4 2.3 4 5.3"/>',
-  burden: '<path d="M5.5 10h13l2 10h-17zM9 10V7.5a3 3 0 016 0V10"/>',
-  // the table
-  pile: '<rect x="7" y="6.5" width="11" height="14" rx="1.5"/><path d="M5 17.5V5a1.5 1.5 0 011.5-1.5H15"/>',
-  card: '<rect x="6" y="3.5" width="12" height="17" rx="1.5"/><path d="M12 8.5l2.5 3.5-2.5 3.5L9.5 12z"/>',
-  hourglass: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 4 5.3 4 8.5s-4 4-4 8.5M16 3.5c0 4.5-4 5.3-4 8.5s4 4 4 8.5"/>',
-  none: '<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>',
-  tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  hidden: '<path d="M2.5 12c2.6-4.2 5.8-6.3 9.5-6.3s6.9 2.1 9.5 6.3c-2.6 4.2-5.8 6.3-9.5 6.3S5.1 16.2 2.5 12z"/><path d="M5 19 19 5"/>',
-  law: '<path d="M6 3.5h10.5a2 2 0 012 2v15H8a2 2 0 01-2-2zM9.5 8.5H15M9.5 12.5H15M9.5 16.5h3"/>',
-  flag: '<path d="M6 21V3.5M6 4h12.5L15 8l3.5 4H6"/>',
-  man: '<circle cx="12" cy="7.6" r="3.5"/><path d="M5 20.5c0-4.3 3-7 7-7s7 2.7 7 7z"/>',
-  litany: '<path d="M12 6.5c-2-1.4-4.6-2-7.5-2v13c2.9 0 5.5.6 7.5 2 2-1.4 4.6-2 7.5-2v-13c-2.9 0-5.5.6-7.5 2zM12 6.5v13"/>',
-  up: '<path d="M12 19.5v-15M6 10.5l6-6 6 6"/>', down: '<path d="M12 4.5v15M6 13.5l6 6 6-6"/>',
-  // the character and the road, for the screens outside a fight
-  might: '<path d="M5.5 10h13l2 10h-17zM9 10V7.5a3 3 0 016 0V10"/>',
-  finesse: '<path d="M20 4C12 4 7 9 6.5 17M6.5 17c5.5 0 10-3.5 12-9.5M6.5 17 4 20.5M6.5 17l5.5-6"/>',
-  wits: '<circle cx="8" cy="8" r="4.2"/><path d="M11 11l9.5 9.5M16 16l2.2-2.2M18.8 18.8 21 16.6"/>',
-  will: '<path d="M2.5 19.5 9 8.5l3.2 5 3.3-8.5 6 14.5z"/>',
-  presence: '<path d="M4.5 16.5 3 7.5l5.5 4L12 5l3.5 6.5 5.5-4-1.5 9zM4.5 20h15"/>',
-  name: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
-  road: '<path d="M8.5 21 10.5 3M15.5 21 13.5 3M12 5v2.5M12 10.5v3M12 16.5v3"/>',
-  rest: '<path d="M19.5 14.2A8 8 0 019.8 4.5a7.6 7.6 0 109.7 9.7z"/>',
-  shop: '<path d="M12 4v16M7.5 20h9M5 8h14M5 8l-2.5 6a2.7 2.7 0 005 0zM19 8l-2.5 6a2.7 2.7 0 005 0z"/>',
-  find: '<path d="M4 10.5a4 4 0 014-4h8a4 4 0 014 4V19H4zM4 12.5h16M12 11v3.5"/>',
-  doors: '<path d="M3.5 20V8a2.5 2.5 0 015 0v12zM9.75 20V8a2.25 2.25 0 014.5 0v12zM15.5 20V8a2.5 2.5 0 015 0v12z"/>',
-  venture: '<path d="M6 20.5V10a6 6 0 0112 0v10.5M3.5 20.5h17M12 12.5v4"/>',
-  pack: '<path d="M5 9h14l-1 11.5H6zM9 9V6.5a3 3 0 016 0V9M9.5 13.5h5"/>',
-  hand: '<path d="M19.5 4.5 8.5 15.5M19.5 4.5v4.2M19.5 4.5h-4.2M6 13l5 5M7.5 16.5l-3 3"/>',
-  feet: '<path d="M8.5 4H14v9l5.5 3v4h-11zM8.5 16.5h4"/>',
-  charm: '<path d="M7 3c0 5 2.5 8 5 8s5-3 5-8M12 11l3.5 4.5L12 20l-3.5-4.5z"/>',
-  holding: '<path d="M6 20.5V8h2.4V5.5h2.4V8h2.4V5.5h2.4V8H18v12.5zM11 20.5V16h2v4.5"/>',
-  trait: '<path d="M12 3.5l7 4v9l-7 4-7-4v-9zM12 8.5v7M9 12h6"/>',
-  rumor: '<path d="M4 5h16v11H10.5L5.5 20v-4H4z"/><path d="M8 9h8M8 12.5h5"/>',
-  salve: '<path d="M9 3.5h6M10 3.5v5L5.5 18a2 2 0 001.8 2.5h9.4a2 2 0 001.8-2.5L14 8.5v-5M7.5 14.5h9"/>',
+  hex: F('M1 8C3.4 4.2 5.9 2.9 8 2.9S12.6 4.2 15 8C12.6 11.8 10.1 13.1 8 13.1S3.4 11.8 1 8ZM8 5.1a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8Z', 'M8 5.7C8.9 7 8.9 9 8 10.3 7.1 9 7.1 7 8 5.7Z'),
+  bleed: F('M8 1.2C10 5 13.1 7.6 13.1 10.3A5.1 5.1 0 0 1 2.9 10.3C2.9 7.6 6 5 8 1.2Z'),
+  fear: F('M.8 6.9L3.4 4.7C4 3.2 5.9 2.6 7.4 3.2 9 3.9 10 5.2 11 6.6L15.2 13.4 11.6 11.9C10 12.7 8 12.7 6.6 11.9 5.2 11.1 4.3 9.6 4.3 8.2L3.9 7.5Z', 'M6.9 11.6h1.1v3.6H5.6v-1h1.3Z', 'M9.1 12h1.1v3.2H9.1Z'),
+  skull: F('M8 1.5C4.4 1.5 2 4 2 7.3 2 9.3 2.9 10.8 4.3 11.6V14.5H6V12.9H7.2V14.5H8.8V12.9H10V14.5H11.7V11.6C13.1 10.8 14 9.3 14 7.3 14 4 11.6 1.5 8 1.5ZM5.6 5.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM10.4 5.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM8 9.6L7.2 11.2H8.8Z'),
+  weak: F('M3.3 1H6.7V2.6H5.75V5H9.3V6.8H6.6V8.5L3.4 11.1V6.8H.7V5H4.25V2.6H3.3Z', 'M9.96 6.89L13.9 11.94 14.16 14.78 11.46 13.85 8.75 10.38Z'),
+  armour: F('M3 14.6V7.4C3 3.6 5 1.4 8 1.4S13 3.6 13 7.4V14.6H8.7V8H11.2V6.6H4.8V8H7.3V14.6Z'),
+  counter: F('M8.2 .5H8.6L9.34 6.9 15.45 10 15.35 10.4 9.42 9.92 9.6 15.45 9.2 15.55 6.7 10.24 .7 12.57 .5 12.23 5.94 7.14Z'),
+  wound: F('M3 6.4V2.6H5V1H8.2V2H10.2V5.6L12.8 3.6 14.4 5.2 10.4 9.2 3 7.2Z', 'M3 8.6L10.4 10.6V12.6L3 10.6Z', 'M3 12L10.4 14V15.2H3Z'),
+  hourglass: F('M3 1.5H13V3H3ZM3 13H13V14.5H3Z', 'M4.2 4H11.8L8.9 8 11.8 12H4.2L7.1 8Z'),
+  spoil: F('M1.04 3.59L10.6 0.67L11.04 2.1L1.48 5.03Z', 'M2.92 5.63L10.19 3.41L8.56 7.67L7.37 7.2L6.68 8.35Z', 'M4.2 12H11.8L9.3 8.7 8.3 9.5 7.3 8.5Z', 'M3 13H13V14.5H3Z'),
+  flag: F('M3 1.4H4.5V15H3Z', 'M4.5 2.4H14.6L11.8 5.6 14.6 8.8H4.5Z'),
+  // the kinds of card
+  fight: F('M12.89 2.48L12.73 4.3L7.33 10.74L8.74 11.93L7.78 13.08L6.13 11.69L4.85 13.23L5.15 13.48L4.25 14.55L2.49 13.08L3.39 12L3.7 12.26L4.98 10.73L3.34 9.35L4.3 8.2L5.72 9.39L11.12 2.95Z', 'M3.11 2.48L4.88 2.95L10.28 9.39L11.7 8.2L12.66 9.35L11.02 10.73L12.3 12.26L12.61 12L13.51 13.08L11.75 14.55L10.85 13.48L11.15 13.23L9.87 11.69L8.22 13.08L7.26 11.93L8.67 10.74L3.27 4.3Z'),
+  trick: F('M4.43 1.03a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8ZM4.43 2.83a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2Z', 'M7.08 6.02L12.6 11.54L11.54 12.6L6.02 7.08Z', 'M8.71 9.77L9.7 10.76L7.82 12.63L6.83 11.64Z', 'M10.41 11.47L11.54 12.6L9.1 15.04L7.97 13.91Z'),
+  companion: F('M9.8 3C11.8 4.4 13 6 13 7.8 13 8.8 12.7 9.6 12.2 10.2 14 10.9 15 12.4 15 15H4.6C4.6 12.4 5.6 10.9 7.4 10.2 6.9 9.6 6.6 8.8 6.6 7.8 6.6 6 7.8 4.4 9.8 3ZM9.8 5.8C8.8 5.8 8.3 6.9 8.3 7.9 8.3 8.9 9 9.6 9.8 9.6S11.3 8.9 11.3 7.9C11.3 6.9 10.8 5.8 9.8 5.8Z', 'M4.8 1.6C5.9 2.4 6.9 3.2 7.5 4.2 6.2 5.2 5.5 6.4 5.5 7.8 5.5 8.5 5.6 9.1 5.9 9.7 4.5 10.5 3.6 11.9 3.5 13.8H1C1 11.4 1.8 10 3.2 9.2 2.7 8.6 2.4 7.8 2.4 6.9 2.4 5.2 3.2 3 4.8 1.6Z'),
+  burden: F('M4.6 7.2H11.4L14 14.6H2Z', 'M8 1.6a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8ZM8 3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z'),
+  card: F('M4 1.5H12V14.5H4ZM8 5L10.2 8 8 11 5.8 8Z'),
+  // the schools
+  's-oath': F('M6.5 2.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z', 'M7.2 3.6h1.6v1.8H12.8V7H9.5L9.2 11.6 8 15.2 6.8 11.6 6.5 7H3.2V5.4H7.2Z'),
+  's-counter': F('M2 2.5h3V6h1.5V2.5h3V6H11V2.5h3v12H2ZM7.4 8.5h1.2v3.8H7.4Z'),
+  's-quick': F('M1.4 10.6L6 2.38 7.78 2.09 8 3.88Z', 'M4.2 14L10.16 3.97 11.94 3.68 12.16 5.47Z', 'M8.2 15L12.78 6.81 14.56 6.52 14.78 8.31Z'),
+  's-foul': F('M1.76 2.85a1.45 1.45 0 1 0 2.9 0a1.45 1.45 0 1 0 -2.9 0Z', 'M3.3 4.35L4.68 3.19L6.03 4.8L7.86 3.26L8.83 4.41L8.06 5.05L10.38 7.81L12.28 13.65L6.85 10.76L4.54 8.01L3.77 8.65L2.81 7.5L4.65 5.96Z'),
+  's-faith': F('M6.95 1.7a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM9.89 2.65a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM4.01 2.65a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM11.71 5.15a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM2.19 5.15a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM11.71 8.25a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM2.19 8.25a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM9.89 10.75a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM4.01 10.75a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0Z', 'M7.4 11.2h1.2v1.4h1.2v1.2H8.6v1.6H7.4v-1.6H6.2v-1.2h1.2Z'),
+  's-blood': F('M2 8.6H14A6 6 0 0 1 2 8.6Z', 'M5.5 14.2h5v1.2h-5Z', 'M8 .8C9 2.6 10.1 3.7 10.1 4.9A2.1 2.1 0 0 1 5.9 4.9C5.9 3.7 7 2.6 8 .8Z'),
+  's-common': F('M2 14.5V7.5A6 6 0 0 1 14 7.5V14.5H10.8V7.5A2.8 2.8 0 0 0 5.2 7.5V14.5ZM3 8.2h1.2v1.2H3ZM3 11h1.2v1.2H3ZM11.8 8.2H13v1.2h-1.2ZM11.8 11H13v1.2h-1.2Z'),
+  // the attributes
+  might: F('M.8 1.4C1.4 3.6 3 4.6 5.4 4.6H10.6C13 4.6 14.6 3.6 15.2 1.4 16 5 14.2 7.4 11.6 7.6L10.4 12.2 9.8 14.8H6.2L5.6 12.2 4.4 7.6C1.8 7.4 0 5 .8 1.4ZM5.6 7.6L7 8.8 6.6 9.8 5.8 9.2ZM10.4 7.6L9 8.8 9.4 9.8 10.2 9.2Z'),
+  finesse: F('M14.8 1.2C8.6 1 3.6 5 3.8 11.6L10.8 5.2 5.6 12C10.2 11.6 11.4 9.4 11.6 8.6L10.4 8.4C12.4 7.4 13.4 5.8 13.6 4.6H12.6C13.8 3.6 14.6 2.6 14.8 1.2Z', 'M3.9 11.2L1.2 13.9 2.2 14.9 5.2 11.9Z'),
+  wits: F('M1.4 1.2L5.6 4H10.4L14.6 1.2 14.8 7 11.6 11.2 8 15 4.4 11.2 1.2 7ZM3.6 7.2L6.6 9.6 6.9 8.2ZM12.4 7.2L9.4 9.6 9.1 8.2Z'),
+  will: F('M5.8 2L8.6 6.8 10.2 4.8 15.4 14.2H.6ZM5.8 4.6L4.4 7.4 5.4 8.4 6.4 7.2 7.6 7.8Z'),
+  presence: F('M1.2 4L4.8 7.4 8 2 11.2 7.4 14.8 4 13.4 11H2.6Z', 'M2.6 12.2H13.4V14.2H2.6Z'),
+  // the gear slots (the off hand is guard)
+  hand: F('M9 1.5h1.6V15H9Z', 'M9 3.2L6 3.9 2.6 1.6C1.8 4.6 2.2 8 3.6 10.6L6.2 7.4 9 6.8Z'),
+  mail: F('M5.5 1.6L8 3 10.5 1.6 14.9 4.6 13.4 7.4 11.6 6.6V12.6L10.4 14.8 9.2 12.6 8 14.8 6.8 12.6 5.6 14.8 4.4 12.6V6.6L2.6 7.4 1.1 4.6Z'),
+  feet: F('M4.2 1.4H9.6V8.4L13.6 10.2C14.6 10.8 14.8 11.6 14.8 12.6H4.2Z', 'M4.2 13.6H14.8V15H4.2Z'),
+  charm: F(['M2.4 1C2.8 5 5 7.6 8 7.6S13.2 5 13.6 1', 1.4], 'M8 7.4L11.4 11.2 8 15.2 4.6 11.2Z'),
+  pack: F('M4.4 1.2H11.6C12.8 1.2 13.4 2 13.4 3S12.8 4.8 11.6 4.8H4.4C3.2 4.8 2.6 4 2.6 3S3.2 1.2 4.4 1.2Z', 'M3.4 5.8H12.6V9.2L8 11 3.4 9.2Z', 'M3.4 10.6L7.2 12.1V13H8.8V12.1L12.6 10.6V15H3.4Z'),
+  // the table and the road
+  pile: F('M5.5 4.2H14V15H5.5Z', 'M2 1H11.2V2.8H3.8V12H2Z'),
+  tick: F('M1.4 8.6L3.2 6.6 6.4 9.8 12.8 2.6 14.8 4.4 6.4 13.6Z'),
+  hidden: F('M.8 6.2L2.2 5.2C5.4 9 10.6 9 13.8 5.2L15.2 6.2 13.6 7.9 15 9.9 13.7 10.8 12.2 8.9C11.2 9.6 10 10.1 8.8 10.2V12.6H7.2V10.2C6 10.1 4.8 9.6 3.8 8.9L2.3 10.8 1 9.9 2.4 7.9Z'),
+  none: F('M8 1.4a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2ZM8 3.1a4.9 4.9 0 0 1 2.9 .95L4.05 10.9A4.9 4.9 0 0 1 8 3.1ZM8 12.9a4.9 4.9 0 0 1-2.9-.95L11.95 5.1A4.9 4.9 0 0 1 8 12.9Z'),
+  law: F('M3 1.4H13V11.4H3ZM5 3.8V5H11V3.8ZM5 6.6V7.8H11V6.6Z', 'M5.8 12.8a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z'),
+  man: F('M5 4.2C5 2.2 6.2 1 8 1S11 2.2 11 4.2L13.4 5.4V6.3H2.6V5.4Z', 'M5.2 7.2H10.8V8.2A2.8 2.8 0 0 1 5.2 8.2Z', 'M2.2 15C2.2 12.6 3.6 11.2 5.4 11L8 13 10.6 11C12.4 11.2 13.8 12.6 13.8 15Z'),
+  up: F('M8 1.4L14 8H10V14.6H6V8H2Z'),
+  down: F('M8 14.6L14 8H10V1.4H6V8H2Z'),
+  name: F('M8 1L10 5.8 15.2 6.2 11.2 9.6 12.4 14.8 8 12 3.6 14.8 4.8 9.6 .8 6.2 6 5.8Z'),
+  road: F('M7.2 1H8.8V2.2H12.4L14.8 4.2 12.4 6.2H8.8V15.2H7.2V11.4H3.6L1.2 9.4 3.6 7.4H7.2Z'),
+  rest: F('M9.6 1.2A7 7 0 1 0 14.9 10.6 5.8 5.8 0 0 1 9.6 1.2Z'),
+  shop: F('M7.2 1.2H8.8V3H14V4.4H8.8V13.2H12V14.8H4V13.2H7.2V4.4H2V3H7.2Z', 'M3 5.2L5.6 9.4A2.8 2.4 0 0 1 .4 9.4Z', 'M13 5.2L15.6 9.4A2.8 2.4 0 0 1 10.4 9.4Z'),
+  find: F('M1.6 6.4C1.6 3.6 3.4 2.4 5.4 2.4H10.6C12.6 2.4 14.4 3.6 14.4 6.4Z', 'M1.6 7.6H6.4V9.8H9.6V7.6H14.4V14H1.6Z'),
+  doors: F('M1 14.6V6.6A2 2 0 0 1 5 6.6V14.6Z', 'M6 14.6V4.4A2 2 0 0 1 10 4.4V14.6Z', 'M11 14.6V6.6A2 2 0 0 1 15 6.6V14.6Z'),
+  venture: F('M1.6 14.8V7.4A6.4 6.4 0 0 1 14.4 7.4V14.8H12V7.6A4 4 0 0 0 4 7.6V14.8Z', 'M5.4 14.8V8A2.6 2.6 0 0 1 10.6 8V14.8ZM8.4 10.4V11.8H9.6V10.4Z'),
+  holding: F('M4 1.4H5.8V3H7.1V1.4H8.9V3H10.2V1.4H12V5.4H4Z', 'M4.8 6.4H11.2L12.4 14.8H9.4V11.6A1.4 1.4 0 0 0 6.6 11.6V14.8H3.6Z'),
+  trait: F('M8 1L14.2 4.5V11.5L8 15 1.8 11.5V4.5ZM7.2 4.8V7.2H4.8V8.8H7.2V11.2H8.8V8.8H11.2V7.2H8.8V4.8Z'),
+  rumor: F('M9.2 1.2L15.2 4C14.8 10.4 10.2 14.8 3 14.8L1 12.8 1.8 11.4C2.8 11.5 3.6 11.4 4.4 11.2L5.6 13C6.3 12.9 6.9 12.7 7.5 12.4L6.1 10.4C8.2 9 9.4 6.4 9.2 1.2Z'),
+  salve: F('M3.4 1.4H12.6L11.5 4.2H4.5Z', 'M4.9 5.1H11.1V6.4H4.9Z', 'M4.6 7.3H11.4C13.3 8.5 14.2 9.8 14.2 11.3 14.2 13.6 12.6 15 10.5 15H5.5C3.4 15 1.8 13.6 1.8 11.3 1.8 9.8 2.7 8.5 4.6 7.3Z'),
+  upgrade: F('M3.5 1.5H12.5V14.5H3.5ZM8 3.8L11 7.4H9V12H7V7.4H5Z'),
+  remove: F('M3.5 1.5H12.5V14.5H3.5ZM6.02 4.89L4.89 6.02 6.87 8 4.89 9.98 6.02 11.11 8 9.13 9.98 11.11 11.11 9.98 9.13 8 11.11 6.02 9.98 4.89 8 6.87Z'),
+  held: F('M3.5 1.5H12.5V14.5H3.5ZM6 7V5.8A2 2 0 0 1 10 5.8V7H11V11.8H5V7ZM7.2 7H8.8V5.9A.8 .8 0 0 0 7.2 5.9Z'),
+  mend: F('M4.6 7.2H11.4L14 14.6H2ZM5.6 11L7.5 13.4 11 9.4 10 8.5 7.5 11.4 6.5 10.1Z', 'M8 1.6a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8ZM8 3.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z'),
+  sight: F('M1 8C3.4 4.2 5.9 2.9 8 2.9S12.6 4.2 15 8C12.6 11.8 10.1 13.1 8 13.1S3.4 11.8 1 8ZM8 5.1a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8Z', 'M6.4 8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z'),
+  leave: F('M4.4 1.6C6.4 1.4 7.2 3.4 6.8 5.4L6.4 7.4H3.2C2.4 4.6 2.6 1.8 4.4 1.6Z', 'M3.4 8.6H6.4C6.6 10.2 6.2 11 5 11S3.4 10 3.4 8.6Z', 'M11.6 5C13.4 5.2 13.6 8 12.8 10.8H9.6L9.2 8.8C8.8 6.8 9.6 4.8 11.6 5Z', 'M9.6 12H12.6C12.6 13.4 12.2 14.4 11 14.4S9.4 13.6 9.6 12Z'),
+  'e-carry': F('M5 1.2L8 2.2 11 1.2 10 4H6Z', 'M5.6 5H10.4C13 7 14.4 9.4 14 12 13.6 14.2 11.8 14.8 8 14.8S2.4 14.2 2 12C1.6 9.4 3 7 5.6 5Z'),
+  'e-word': F('M4 1.2H14.4V4H12.6V12H5.4V4H4C2.6 4 1.6 3.6 1.6 2.6S2.6 1.2 4 1.2ZM7 5V6.2H11V5ZM7 7.6V8.8H11V7.6Z', 'M1.8 13H12.6C12.6 11.8 14.4 11.8 14.4 13.2S13.4 15 12.2 15H3.4C2.4 15 1.8 14.2 1.8 13Z'),
+  'e-hunt': F(['M4.8 1C11.6 3.8 11.6 12.2 4.8 15', 2.2], ['M4.4 1.4V14.6', 0.9], 'M.4 7.1H10.6V4.9L15.8 8 10.6 11.1V8.9H.4Z'),
+  'e-find': F('M6.4 .8H9.6V2.4H6.4Z', 'M4 3.2H12L13 5.4H3Z', 'M3.8 6.4H12.2V12H3.8ZM8 7.2C7.2 8.4 6.4 9 6.4 9.9A1.6 1.6 0 0 0 9.6 9.9C9.6 9 8.8 8.4 8 7.2Z', 'M3 13H13V15H3Z'),
+  promise: F('M2.2 .8H4V15.2H2.2Z', 'M5 1.6H14V12.6L9.5 9 5 12.6Z'),
+  favour: F('M8 .6C9.9 2.7 10.7 4.6 10.4 6.4 10.1 7.8 9.4 8.8 9 9.8H7C6.6 8.8 5.9 7.8 5.6 6.4 5.3 4.6 6.1 2.7 8 .6Z', 'M5.9 9.8C5.8 7.2 4.8 5.2 3 5.2 1.6 5.2 .8 6.3 .8 7.5 .8 8.8 1.8 9.6 2.9 9.4 2.9 8.7 3.2 8.3 3.6 8.3 4.2 8.3 4.5 9 4.6 9.8Z', 'M10.1 9.8C10.2 7.2 11.2 5.2 13 5.2 14.4 5.2 15.2 6.3 15.2 7.5 15.2 8.8 14.2 9.6 13.1 9.4 13.1 8.7 12.8 8.3 12.4 8.3 11.8 8.3 11.5 9 11.4 9.8Z', 'M3.8 10.6H12.2V12.2H3.8Z', 'M7 13H9L10.2 15 8 16 5.8 15Z'),
 };
-const icon = (n, cls) => `<svg class="ic k-${n}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
+// <<<
+// other names for the same thing
+Object.assign(ICONS, { litany: ICONS['s-faith'], 's-any': ICONS['s-common'], foul: ICONS['s-foul'], flag2: ICONS.flag });
+// The colour each symbol stands in: a name of the palette (kit.css, --sym-…). A symbol that is not listed takes the colour of the text around it.
+const HUE = { body: 'blood', max: 'blood', bleed: 'blood', wound: 'blood', counter: 'blood', fight: 'blood', guard: 'steel', armour: 'steel', hex: 'violet', weak: 'violet', effort: 'gold', coin: 'gold', nerve: 'ember',
+  fear: 'bone', skull: 'bone', flag: 'bone', litany: 'faith', hourglass: 'ash', spoil: 'ash', burden: 'ash', card: 'ash', trick: 'bronze', companion: 'sage', spent: 'spent', favour: 'gold', promise: 'steel',
+  's-oath': 'oath', 's-counter': 'counter', 's-quick': 'quick', 's-foul': 'foul', 's-faith': 'faith', 's-blood': 'blood', 's-common': 'common', 's-any': 'common' };
+// Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
+const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
 // ---------------------------------------------------------------------------------------------------------------- the glossary
 // Every rule word is explained in one place: data/glossary.js. A page teaches the kit those words once, Kit.learn(DATA.glossary), and the
 // kit shows them. The kit holds no explanation of its own: only the symbol for a word whose entry names none, and other spellings of a word.
-//   glossary[key] = { name, text, foe?, kind?, icon? }      foe: what the word means when it stands on an enemy's card
+//   glossary[key] = { name, text, foe?, kind?, icon?, colour? }      foe: what the word means when it stands on an enemy's card
+//   icon and colour: the symbol the word carries wherever it is printed, and the colour of the palette (kit.css, --sym-…) it stands in. An entry
+//   with an icon and no colour shows the symbol over its explanation only.
 const glossary = {};
-const SYMBOL = { might: 'might', finesse: 'finesse', wits: 'wits', will: 'will', presence: 'presence', band: 'man', litany: 'litany', trophy: 'name', signature: 'name', ransom: 'coin', slain: 'skull' };
+const SYMBOL = { might: 'might', finesse: 'finesse', wits: 'wits', will: 'will', presence: 'presence', band: 'man', trophy: 'name', signature: 'name', ransom: 'coin', slain: 'skull' };
 const ALIAS = { body: 'health', weak: 'weakened', armor: 'armour', once: 'once in a fight', used: 'used up', opening: 'begins in hand', 'the dead': 'dead', stall: 'stalled', followup: 'follow-up', windup: 'wind-up', 'wind up': 'wind-up',
-  broken: 'breaks', 'break': 'breaks', breaking: 'breaks', wounds: 'wound', oaths: 'oath', burdens: 'burden', loosed: 'ranged', 'guard-card': 'guard card', trophies: 'trophy', companions: 'companion' };
+  broken: 'breaks', 'break': 'breaks', breaking: 'breaks', wounds: 'wound', oaths: 'oath', burdens: 'burden', loosed: 'ranged', 'guard-card': 'guard card', trophies: 'trophy', companions: 'companion',
+  attacks: 'attack', 'guard cards': 'guard card', 'breaking point': 'breaks', followers: 'follower' };
 const norm = s => String(s).toLowerCase().replace(/[:.,;]+$/, '').trim();
 // a word on an enemy's card may be another word of the glossary than on yours
 const FOEWORD = { held: 'wind-up' }, side = (w, foe) => foe && FOEWORD[w] ? FOEWORD[w] : w;
@@ -103,7 +142,7 @@ const TIP = { wait: 280, helpWait: 240, off: false, el: null, anchor: null, time
 function tip(spec) { return spec == null ? '' : ` data-tip="${esc(typeof spec === 'string' ? spec : JSON.stringify(spec))}"`; }
 // lines of a reckoning: [what, how much, class?], and the sum under a rule. class 'head': the line of one card; 'sub': a line that belongs to the head above it
 const rowsHtml = spec => `<div class="rows">${(spec.rows || []).map(r => `<div${r[2] ? ` class="r-${esc(r[2])}"` : ''}><span>${rich(r[0], { tips: false })}</span><b>${esc(r[1])}</b></div>`).join('')}${spec.sum ? `<div class="sum"><span>${esc(spec.sum[0])}</span><b>${esc(spec.sum[1])}</b></div>` : ''}</div>`;
-const wordHtml = (w, foe) => { const g = gloss(w, foe); return g ? `<div class="w"><b>${g.icon ? icon(g.icon) : ''}${esc(g.name)}${g.kind ? `<i>${esc(g.kind)}</i>` : ''}</b>${rich(g.text, { tips: false })}</div>` : ''; };
+const wordHtml = (w, foe) => { const g = gloss(w, foe); return g ? `<div class="w"><b>${g.icon ? icon(g.icon, g.colour && 'sym-' + g.colour) : ''}${esc(g.name)}${g.kind ? `<i>${esc(g.kind)}</i>` : ''}</b>${rich(g.text, { tips: false })}</div>` : ''; };
 // A long explanation (more than about 35 words: a law, mostly) is not set as one block. Each sentence is a line of a list, with its
 // numbers and the game's own words marked as they are elsewhere. A run of amounts said in the same words ("on level 1 pays 8 coin, on
 // level 2 pays 16 coin, and on level 3 pays 32 coin") is set as a small table, in the text's own words; anything else stays a line.
@@ -112,17 +151,17 @@ function marked(t) { return String(t).replace(/\b[A-Z][a-z]+\b/g, (w, i, all) =>
 function amounts(sent) { const segs = sent.replace(/[.!?]+\s*$/, '').split(/,\s+(?:and\s+)?/); if (segs.length < 3) return null; const shape = x => x.replace(/\d+/g, '#'), sh = shape(segs[1]); if ((sh.match(/#/g) || []).length !== 2) return null;
   for (let i = 2; i < segs.length; i++) if (shape(segs[i]) !== sh) return null; const s0 = shape(segs[0]); if (!s0.endsWith(sh)) return null; const head = segs[0].slice(0, segs[0].length - (s0.length - s0.lastIndexOf(sh) === sh.length ? segs[0].length - s0.lastIndexOf(sh) : 0)).trim();
   const cut = x => { const m = /^(\D*\d+)(\D*\d+\D*)$/.exec(x); return m ? [m[1].trim(), m[2].trim()] : null; }, rows = [segs[0].slice(s0.lastIndexOf(sh))].concat(segs.slice(1)).map(cut); return rows.every(Boolean) ? { head, rows } : null; }
-function longHtml(t) { const ss = String(t).match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)\s*/g) || [String(t)], line = x => rich(marked(x.trim()), { tips: false });
+function longHtml(t) { const ss = String(t).match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)\s*/g) || [String(t)], line = x => rich(marked(x.trim()), { tips: false, sym: false });
   return `<ul class="long">${ss.filter(x => x.trim()).map(x => { const a = amounts(x.trim()); return a ? `<li>${a.head ? line(a.head + ':') : ''}<span class="amts">${a.rows.map(r => `<span>${line(r[0])}</span><span>${line(r[1])}</span>`).join('')}</span></li>` : `<li>${line(x)}</li>`; }).join('')}</ul>`; }
 function tipHtml(spec, a) {
   for (const f of TIP.resolvers) { const h = f(spec, a); if (h) return h; }
-  if (typeof spec === 'string') { if (spec.startsWith('card:')) return cardTip({ card: spec.slice(5) }); const foe = spec.startsWith('foe:'), g = gloss(foe ? spec.slice(4) : spec, foe); return g ? tipHtml({ h: g.name, i: g.icon, k: g.kind, t: g.text }) : null; }
+  if (typeof spec === 'string') { if (spec.startsWith('card:')) return cardTip({ card: spec.slice(5) }); const foe = spec.startsWith('foe:'), g = gloss(foe ? spec.slice(4) : spec, foe); return g ? tipHtml({ h: g.name, i: g.icon, ic: g.colour, k: g.kind, t: g.text }) : null; }
   if (spec.card) return cardTip(spec);
-  let h = spec.h ? `<h4>${spec.i ? icon(spec.i) : ''}${esc(spec.h)}</h4>` : '';
+  let h = spec.h ? `<h4>${spec.i ? icon(spec.i, spec.ic && 'sym-' + spec.ic) : ''}${esc(spec.h)}</h4>` : '';
   if (spec.k) h += `<span class="k">${esc(spec.k)}</span>`;
   if (spec.rows) h += rowsHtml(spec);
   if (spec.lead) h += `<p class="lead">${rich(spec.lead, { tips: false })}</p>`;   // the short of it, before the long of it
-  if (spec.t) h += [].concat(spec.t).filter(Boolean).map(t => wordsIn(t) > LONG ? longHtml(t) : `<p>${rich(t, { tips: false })}</p>`).join('');
+  if (spec.t) h += [].concat(spec.t).filter(Boolean).map(t => lined(t) || wordsIn(t) <= LONG ? lines(t, { tips: false }) : longHtml(t)).join('');
   if (spec.no) h += `<p class="no">${esc(spec.no)}</p>`;
   if (spec.words) h += spec.words.map(w => wordHtml(w, spec.foe)).join('');
   if (spec.foot) h += `<p class="foot">${esc(spec.foot)}</p>`;
@@ -182,14 +221,49 @@ Object.defineProperty(tip, 'wait', { get: () => TIP.wait, set: n => { TIP.wait =
 Object.defineProperty(tip, 'off', { get: () => TIP.off, set: b => { TIP.off = !!b; if (b) hideTip(); } });
 const term = (key, label) => `<span class="term"${tip(key)}>${label == null ? esc((gloss(key) || { name: key }).name) : label}</span>`;
 
-// ---------------------------------------------------------------------------------------------------------------- words on a card
-// **keyword** is bold and explains itself; a bold word that is the name of a card shows that card. [7] is a number, [9+] one that stands
-// higher than usual and [5-] one that stands lower, as the rules mark them (Fight.text); [9^] is a number an upgrade changed.
-// o.nums: one entry for each number in the words, in order: what opens from that number (a tip), or null.
-function rich(s, o) { o = o || {}; const tips = o.tips !== false; let i = 0;
-  return esc(s).replace(/\*\*(.+?)\*\*/g, (_, w) => { const k = side(norm(unesc(w)), o.foe), g = gloss(k), cid = !g && tips ? byName(w, o.foe) : null; return `<b class="kw"${!tips ? '' : g ? tip(o.foe ? 'foe:' + k : k) : cid ? tip('card:' + cid) : ''}>${w}</b>`; })
-    .replace(/\[(-?\d+)([+\-!]?)(\^?)\]/g, (_, n, m, u) => { const spec = o.nums ? o.nums[i] : null; i++; return `<span class="n${m === '-' || m === '!' ? ' dn' : m || u ? ' up' : ''}"${tips && spec ? tip(spec) : ''}>${n}</span>`; })
-    .replace(/\u0001/g, '<span class="n up txt">').replace(/\u0002/g, '</span>').replace(/\n/g, '<br>'); }
+// ---------------------------------------------------------------------------------------------------------------- words, their symbols and their numbers
+// The marking of every rules text (../WORDING.md, "Lines, signs, and symbols"):
+//   **Guard**       a keyword: bold, it explains itself, and it stands behind its own symbol (its glossary entry names icon and colour).
+//                   A bold word that is the name of a card shows that card; a named Burden has the Burden's weight.
+//   [9]             a plain amount. [9+] and [5-]: it stands higher or lower than printed, as the rules mark it (Fight.text): green
+//                   where that is better for you, red where it is worse, so an enemy's number that is higher is red. [9^]: an upgrade changed it.
+//   [+2] [-4]       a change to something of yours, printed with its sign: green for more, red for less. [+4!] [-1!]: the other way round.
+//   _If ...:_       the condition of a line, at its head. It ends with a colon.
+//   \n              a new line; "> " at its beginning: it stands under the line before it.
+// rich(text, o) returns the words as they run; lines(text, o) returns a text written in lines as a list, one effect a line, each behind its symbol.
+//   o.tips: false   nothing opens from the words            o.foe    as the words read on an enemy's card
+//   o.nums, o.kinds one entry for each number, in order: what opens from it (a tip) or null, and what it counts ('a': damage)
+//   o.values        also the plain words Guard, Health, Effort, Nerve, coin, and Wound are set as keywords (a card's text)
+//   o.sym: false    no symbols
+const MARKS = /\*\*(.+?)\*\*|\[([+-]?\d+)([+\-!]?)(\^?)\]|_([^_\n]{1,200}?:)_|([\u0001\u0002])|(\n(?:> )?)|\b(Guard|Health|Effort|Nerve|coin|Wounds?)\b/g;
+// the symbol a word carries in a text, or ''
+function signOf(w, o) { const g = gloss(side(norm(w), o.foe)); if (g) return g.icon && g.colour ? icon(g.icon, 'sym-' + g.colour) : ''; const id = byName(w, o.foe); return !id ? '' : X().CARDS[id].type === 'burden' ? icon('burden') : o.line ? icon('card') : ''; }
+function compose(text, o) { const tips = o.tips !== false, sym = o.sym !== false; let i = 0, lead = '', inIf = 0;
+  const num = m => { const [, , n, k, u] = m, sg = /^[+-]/.test(n) ? n[0] : '', spec = o.nums ? o.nums[i] : null; i++; const cls = sg && (!k || k === '!') ? (sg === '+') === !k ? ' up' : ' dn' : k === (o.foe ? '+' : '-') || k === '!' ? ' dn' : k || u ? ' up' : '';
+    return `<span class="n${cls}"${tips && spec ? tip(spec) : ''}>${sg === '-' ? '\u2212' + n.slice(1) : n}</span>`; };
+  // a word: [its symbol, the bold word]. In a line the first word that has a symbol gives it to the line's head
+  const word = w => { const k = side(norm(w), o.foe), g = gloss(k), cid = !g && tips ? byName(w, o.foe) : null; let s = sym ? signOf(w, o) : ''; if (s && o.line && !lead && !inIf) { lead = s; s = ''; }
+    return [s, `<b class="kw"${!tips ? '' : g ? tip(o.foe ? 'foe:' + k : k) : cid ? tip('card:' + cid) : ''}>${/\[/.test(w) ? run(w) : esc(w)}</b>`]; };
+  const piece = h => `<span class="pr">${h}</span>`, hit = (k, before) => sym && o.kinds && (o.kinds[k] === 'a' || (o.kinds[k] === 'c' && /\bdeals? $/i.test(before)));
+  function run(str) { const T = []; let last = 0, h = '';
+    for (const m of str.matchAll(MARKS)) { if (m[8] && !o.values) continue; if (m.index > last) T.push({ x: str.slice(last, m.index) }); last = m.index + m[0].length; T.push(m[1] != null ? { w: m[1] } : m[2] != null ? { n: m } : m[5] != null ? { c: m[5] } : m[8] ? { w: m[8] } : { r: m[6] || m[7] }); }
+    if (last < str.length) T.push({ x: str.slice(last) });
+    // a number, its symbol and its word are one piece, and a line never ends inside it
+    for (let j = 0; j < T.length; j++) { const t = T[j], b = T[j + 1] && T[j + 1].x === ' ' ? T[j + 2] : null;
+      if (t.x != null) h += esc(t.x);
+      else if (t.c) { inIf++; h += `<i class="if">${run(t.c)}</i>`; inIf--; }
+      else if (t.r) h += t.r === '\u0001' ? '<span class="n up txt">' : t.r === '\u0002' ? '</span>' : o.br && t.r === '\n' ? o.br : t.r === '\n' ? '<br>' : '<br><i class="fx-in"></i>';
+      else if (t.n) { const k = i, N = num(t.n); if (b && b.w) { const [s, w] = word(b.w); h += piece(N + (s || ' ') + w); j += 2; } else h += hit(k, j ? T[j - 1].x || '' : '') ? piece(N + icon('fight')) : N; }
+      else { const [s, w] = word(t.w); if (b && b.n) { h += piece(s + w + ' ' + num(b.n)); j += 2; } else h += s ? piece(s + w) : w; } }
+    return h; }
+  const h = run(String(text == null ? '' : text)); return { h, lead }; }
+const rich = (s, o) => compose(s, o || {}).h;
+// A text is written in lines if it has a line break, a signed number or a condition in it, or a keyword and no full stop at its end.
+const lined = t => { t = String(t == null ? '' : t); return /\n|\[[+-]\d|_[^_\n]{1,200}?:_/.test(t) || (/\*\*/.test(t) && !/[.!?\u2026][\u201d\u2019")]*\s*$/.test(t)); };
+// Kit.lines(G.text): one effect a line, its symbol in a column of its own. A text that is written in sentences comes back as the paragraph it is
+// today, so a screen may hand every rules text to it. o: as for rich, and cls: a class for the list or the paragraph.
+function lines(t, o) { o = o || {}; if (t == null || t === '') return ''; const cls = o.cls ? ' ' + o.cls : ''; if (!lined(t)) return `<p${cls ? ` class="${cls.trim()}"` : ''}>${rich(t, o)}</p>`;
+  return `<ul class="fx${cls}">${String(t).split('\n').filter(l => l.trim()).map(l => { const sub = l.startsWith('> '), c = compose(sub ? l.slice(2) : l, Object.assign({}, o, { line: true })); return `<li${sub ? ' class="under"' : ''}><span class="fx-i">${c.lead || '<i></i>'}</span><span>${c.h}</span></li>`; }).join('')}</ul>`; }
 // what an upgrade changed, marked for rich(): changed numbers, and sentences that are new
 const SENT = /[^.!?]+[.!?]*\s*/g, NUM = /\[(-?\d+)([+\-!]?)\]/g;
 function changed(base, up) { const B = base.match(SENT) || [], shape = s => s.replace(NUM, '#').trim();
@@ -214,7 +288,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
   for (const p of x.parts || []) switch (p.from) {
     case 'might': case 'finesse': case 'wits': case 'presence': add(`${p.from[0].toUpperCase() + p.from.slice(1)} ${p.of}`, p.n); break;
     case 'gear': add('Your gear', p.n); break;
-    case 'level': add('The enemy’s strength in this place', p.n); break;
+    case 'level': { const m = who === 'foe' && fight && fight.foe.hitMod || 0; if (p.n - m) add('The enemy’s strength in this land', p.n - m); if (m) add('This enemy’s own', m); break; }
     case 'weak': add(who === 'foe' ? 'The enemy is Weakened' : 'You are Weakened', p.n); break;
     case 'chain': add(`${some(fight ? fight.turn.attacks : 0, 'attack')} you made this round`, p.n); break;
     case 'edge': if (who === 'foe') add(p.n > 0 ? 'The enemy grew stronger in this fight' : 'Lowered for the rest of this fight', p.n);
@@ -492,6 +566,7 @@ function info(ref, S, o) { o = o || {}; const F = X(), c = typeof ref === 'strin
   // each number in the words, in order, with its reckoning where the rules give one and something changes it
   if (own) { const P = F.parts(c, S, who); let i = 0; ((foe && K.foeText) || K.text || '').replace(TOKEN, t => { const x = t[0] === '{' ? P[i++] : null, s = x ? numberTip(x, S, who, c, false) : null; nums.push(s && (s.rows.length > 1 || s.t.length) ? s : null); return t; });
     if ((text.match(BRACKET) || []).length !== nums.length) nums = []; }
+  let kinds = (((foe && K.foeText) || K.text || '').match(TOKEN) || []).map(t => t[0] === '{' ? t[1] : ''); if ((text.match(BRACKET) || []).length !== kinds.length) kinds = [];   // what each number counts
   if (K.upgraded && own && !foe) { const b = F.text({ id: c.id }, S), m = NOW.exec(b); text = changed(once(m ? b.slice(0, m.index) : b), text); }
   // An enemy's card on the table (o.blows: { n: [what each of its blows will deal, by the rules' forecast], why: [[what took something off, how much]] }).
   // Its corner, its words and the forecast of the round then show one and the same number, and that number opens the whole sum.
@@ -523,9 +598,29 @@ function info(ref, S, o) { o = o || {}; const F = X(), c = typeof ref === 'strin
   (text.match(/\*\*(.+?)\*\*/g) || []).forEach(w => words.push(w.slice(2, -2)));
   const seen = {}, list = words.map(w => side(norm(w), foe)).filter(w => gloss(w) && !seen[(gloss(w) || {}).name] && (seen[gloss(w).name] = 1));
   const kind = foe ? `${T[0]} · the enemy’s card` : burden ? 'Burden · cannot be played' : `${T[0]}${tier != null ? ' · ' + RARITY[tier] : ''}${K.upgraded ? ' · upgraded' : ''}`;
-  return { c, K, T, tier, burden, text, now, nums, cost, traits, words: list, kind, bare, foe }; }
-// How many lines the words need decides how far the panel rises over the picture.
-function lenOf(I) { const plain = I.text.replace(/[*\[\]{}+^!\u0001\u0002]/g, ''), lines = Math.ceil(plain.length / 28) + (I.traits.length ? 1 : 0) + (I.now.length ? 1 : 0); return lines <= 4 ? '' : lines <= 5 ? 'len2' : lines <= 7 ? 'len3' : lines <= 10 ? 'len4' : lines <= 12 ? 'len4 len5' : 'len4 len6'; }
+  return { c, K, T, tier, burden, text, now, nums, kinds, cost, traits, words: list, kind, bare, foe }; }
+// The words of a card. Up to three sentences stand each on a line of its own; a longer text runs on. Every value and keyword stands with its symbol.
+// The panel grows over the picture with every line past the fifth, so before a card is drawn its lines are counted (LETTERS: how wide Spectral
+// sets each character from the space to "~", in hundredths of its size). Where the symbols would cost a line of picture that the words alone do
+// not, the card goes without them; where the words cost it anyway, it has both. No card gives up more than one line for them.
+const LETTERS = [25,25,45,50,50,75,69,25,25,25,35,50,25,37,25,25,50,50,50,50,50,50,50,50,50,50,25,25,50,50,50,48,81,75,66,73,77,65,61,77,81,39,39,72,63,96,80,81,64,81,66,53,67,81,74,98,74,72,65,25,25,25,50,50,27,49,56,48,56,48,34,55,58,31,31,56,29,86,58,54,57,56,40,43,35,56,48,75,50,48,48,25,25,25,50];
+function linesOf(html) { const W = 1348; let lines = 0;   // the column is 182 points wide, the words 13.5 high
+  for (const part of html.split('<span class="c-s">')) { if (!part) continue; let x = 0, w = 0, n = 1; const st = [], end = () => { if (x && x + w > W) { n++; x = 0; } x += w; w = 0; };
+    for (const [t] of part.matchAll(/<svg[\s\S]*?<\/svg>|<[^>]*>|&#?\w+;|[^<&]/g)) { if (t.startsWith('<svg')) w += 118; else if (t[0] === '<') { if (t[1] === '/') st.pop(); else st.push((/class="(pr|kw|n)\b/.exec(t) || [])[1]); }
+      else if (t === ' ' && !st.includes('pr') && !st.includes('kw')) { end(); x += 25; } else w += t[0] === '&' || t === '\u2019' ? 25 : st.includes('n') && /\d/.test(t) ? 54 : (LETTERS[t.charCodeAt(0) - 32] || 48) * (st.includes('kw') ? 1.03 : 1); }
+    end(); lines += n; } return lines; }
+const sentences = t => t.replace(/([.!?]["\u201d\u2019]?\u0002?)\s+(?=\u0001?(?:\*\*|\[|[A-Z\u201c"]))/g, '$1\n').split('\n');
+function cardWords(I, o) { const S = sentences(I.text), short = S.length > 1 && S.length <= 3, base = { tips: o.tips, foe: I.foe, nums: I.nums, kinds: I.kinds }, more = (I.traits.length ? .85 : 0) + (I.now.length ? 1.8 : 0);
+  const set = (each, sym) => { const h = rich(each ? S.join('\n') : I.text, Object.assign({ values: true, sym, br: each ? '</span><span class="c-s">' : '' }, base)); return each ? `<span class="c-s">${h}</span>` : h; };
+  const today = Math.max(5, linesOf(rich(I.text, Object.assign({ sym: false }, base))) + more) + .2; let h = '', n = 0;
+  // [each sentence on its own line, with symbols, lines of picture it may cost], the first that fits
+  for (const [each, sym, over] of short ? [[true, true, 0], [true, false, 0], [true, true, 1], [true, false, 1], [false, true, 1], [false, false, 99]] : [[false, true, 0], [false, false, 99]]) { h = set(each, sym); n = linesOf(h) + more; if (n <= today + over) break; }
+  return { html: h, len: n <= 4.7 ? '' : n <= 5.2 ? 'len2' : n <= 7 ? 'len3' : n <= 11.4 ? 'len4' : n <= 13 ? 'len4 len5' : 'len4 len6' }; }
+
+// The mark of a card's school stands at its foot, before the word for its kind; its name and what the school does open from it. A card of no school has none.
+const ATTR_NAME = k => (gloss(k) || { name: '' }).name;
+function schoolTip(id) { const G = ((root.Run && root.Run.D) || {}).schools, H = G && G[id]; return H ? { h: H.name, i: 's-' + id, k: 'School' + (H.attr && ATTR_NAME(H.attr) ? ' · ' + ATTR_NAME(H.attr) : ''), t: H.line } : null; }
+const schoolMark = (K, t) => { const T = K.school && ICONS['s-' + K.school] ? schoolTip(K.school) : null; return T ? `<span class="c-school"${t(T)}>${icon('s-' + K.school)}</span>` : ''; };
 
 // The card. ref: a card id, { id, up } as it lies in a deck, or a bare definition. S: the game, so that numbers show what they are worth now.
 // opts: cls ('playable', 'lit' (its condition holds now), 'dim', 'costly', 'offered', 'struck'), side: 'foe', tag and foot (plates on the top and bottom edge), traits (more words for the
@@ -534,16 +629,16 @@ function lenOf(I) { const plain = I.text.replace(/[*\[\]{}+^!\u0001\u0002]/g, ''
 // A number that something changes opens its reckoning. A number that grows has a line of its own at the foot of the words: "Now 12".
 // With tips, the card as a whole explains itself too: its bold words and the cards it makes stand beside it while the pointer is on it.
 const KIND_WORD = { attack: 'attack', guard: 'guard card', trick: 'trick', curse: 'curse', companion: 'companion', burden: 'burden' };
-function card(ref, S, o) { o = o || {}; if (CFG.frame === 'tablet') stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe';
+function card(ref, S, o) { o = o || {}; if (CFG.frame === 'tablet') stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
   const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + I.c.id : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
-  const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${n.mark === '+' ? ' up' : n.mark === '-' ? ' dn' : ''}"${n.tip ? t(n.tip) : ''}>${I.now.length > 1 && n.k ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
-  return `<div class="cw fw-${CFG.frame || 'plain'}${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF fr-${CFG.frame || 'plain'} t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${lenOf(I)}">
+  const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${!n.mark ? '' : (n.mark === '+') === !foe ? ' up' : ' dn'}"${n.tip ? t(n.tip) : ''}>${I.now.length > 1 && n.k ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
+  return `<div class="cw fw-${CFG.frame || 'plain'}${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF fr-${CFG.frame || 'plain'} t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${W.len}">
     <div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}</div></div>
-    <div class="c-panel"><div class="c-name${nl > 19 ? ' xlong' : nl > 13 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div><div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${rich(I.text, { tips, foe, nums: I.nums })}</div>${nowLine}</div></div>
+    <div class="c-panel"><div class="c-name${nl > 19 ? ' xlong' : nl > 13 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div><div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${W.html}</div>${nowLine}</div></div>
     <div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
-    <div class="c-type"><span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div>${I.tier != null ? `<i class="c-corn"></i>${setting(I.tier)}` : ''}<i class="c-frame">${FRAMES[CFG.frame] || ''}</i>
+    <div class="c-type">${schoolMark(K, t)}<span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div>${I.tier != null ? `<i class="c-corn"></i>${setting(I.tier)}` : ''}<i class="c-frame">${FRAMES[CFG.frame] || ''}</i>
   </div></div>`; }
 // a card face down, at any size; with n it is a pile: empty at 0, stacked from 2
 function back(o) { o = o || {}; const s = o.scale || 1, one = `<span class="cback" style="transform:scale(${s})"><span><b>G</b></span></span>`, n = o.n;
@@ -561,7 +656,7 @@ function val(ic, text, o) { o = o || {}; return `<span class="val${o.cls ? ' ' +
 function bar(cur, max, o) { o = o || {}; const p = n => Math.max(0, Math.min(100, 100 * n / Math.max(1, max))), c = Math.max(0, cur), lose = Math.min(c, o.lose || 0);
   const ticks = (o.ticks || []).filter(t => t > 0 && t < max).map(t => `<span class="tk" style="left:${p(t)}%"></span>`).join('');
   return `<div class="bar${o.me ? ' me' : ''}${o.cls ? ' ' + o.cls : ''}"><s style="width:${p(c)}%"></s><i style="width:${p(c)}%"></i><u style="left:${p(c - lose)}%;width:${p(lose)}%"></u>${ticks}${o.mark != null && o.mark > 0 ? `<em style="left:${p(o.mark)}%">${o.label ? `<span class="lab${p(o.mark) > 34 ? ' left' : ''}"${tip(o.labelTip)}>${o.label}</span>` : ''}</em>` : ''}</div>`; }
-const pips = (n, max, o) => o && o.icon ? `<span class="pips big">${Array.from({ length: Math.max(n, max) }, (_, i) => icon(o.icon, i < n ? '' : 'o')).join('')}</span>` : `<span class="pips">${Array.from({ length: Math.max(n, max) }, (_, i) => `<i class="${i < n ? '' : 'o'}"></i>`).join('')}</span>`;
+const pips = (n, max, o) => o && o.icon ? `<span class="pips big">${Array.from({ length: Math.max(n, max) }, (_, i) => icon(o.icon, i < n ? '' : 'sym-spent o')).join('')}</span>` : `<span class="pips">${Array.from({ length: Math.max(n, max) }, (_, i) => `<i class="${i < n ? '' : 'o'}"></i>`).join('')}</span>`;
 const gems = (n, max, o) => `<span class="egems${o && o.small ? ' small' : ''}${o && o.cls ? ' ' + o.cls : ''}">${Array.from({ length: Math.max(n, max) }, (_, i) => `<i class="egem ${i < n ? '' : 'spent'}"></i>`).join('')}</span>`;
 const shield = (n, o) => `<div class="shield${n > 0 ? '' : ' none'}${o && o.cls ? ' ' + o.cls : ''}"${o && o.style ? ` style="${o.style}"` : ''}><svg viewBox="0 0 24 27"><path d="M12 1.5 2.5 5.5v7.2c0 5.6 4 9.9 9.5 12.8 5.5-2.9 9.5-7.2 9.5-12.8V5.5z"/></svg><b${tip(o && o.tip !== undefined ? o.tip : 'guard')}>${n}</b></div>`;
 const lozenge = (n, o) => `<div class="lozenge${n > 0 ? '' : ' none'}"${o && o.style ? ` style="${o.style}"` : ''}><b${tip(o && o.tip !== undefined ? o.tip : 'effort')}>${n}</b></div>`;
@@ -578,7 +673,7 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
   const z = cw >= o.w && ch >= o.h ? Math.max(1, Math.floor(Math.min(cw / o.w, ch / o.h) * 2) / 2) : Math.min(1, cw / mw, ch / mh);
   ZOOM = z; doc.documentElement.style.setProperty('--kz', z); return { w: Math.floor(cw / z), h: Math.floor(ch / z), z }; }
 
-const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, pix, figure, tile, plate, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
+const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
   TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
 root.Kit = api;
 })(typeof self !== 'undefined' ? self : this);

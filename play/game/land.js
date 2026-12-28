@@ -288,7 +288,7 @@ function summary(W, land, DATA) { const T = read(DATA); if (typeof land !== 'obj
   for (const s of mine) { if (s.kind === 'service' || s.kind === 'town') { const d = deal(W, s, DATA); for (const x of d.sorts) services[x]++; if (s.kind === 'town') towns[d.sub]++; } else if (s.kind === 'lord' && !lord) lord = deal(W, s, DATA).foe; }
   const lines = [], say = (k, text) => lines.push({ k, text }), found = SORTS.filter(s => services[s]), missing = ['healer', 'rest', 'trader'].filter(s => !services[s]), sized = ['city', 'town', 'village'].filter(z => towns[z]);
   say('kind', `${land.name || 'This'} is a land of the kind ${P.name}.`);
-  say('law', `The law of this land is ${L.name}. ${L.short}`);
+  say('law', `The law of this land is ${L.name}.\n${L.short}`);   // the short form is written in lines (WORDING.md)
   if (K.one) say('foes', `Every fight in this land is against ${F[K.one].name}.`);
   else { if (K.fight.length) say('foes', `The enemies of this land are ${list(names(K.fight))}.`);
     if (K.elite.length) say('elites', `${K.elite.length === 1 ? 'The stronger enemy of this land is' : 'The stronger enemies of this land are'} ${list(names(K.elite))}. A stronger enemy is 1 level above the others. A win against a stronger enemy pays more coin and offers better cards.`); }

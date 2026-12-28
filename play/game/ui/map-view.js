@@ -12,7 +12,7 @@
 //
 // know: 0 unseen (not drawn), 1 a site is there (a question mark), 2 its kind is known (its sign), 3 what it holds is known, 4 dealt with.
 // describe(site) may give any of { title, kind, text, picture, land: { name, kind }, realm, law: { name, text }, holds: [{ name, text, good }],
-//   notes: [{ text, good, bad }], rows: [[label, html]], go: { label, hint }, camp: { label, hint, off } }; what it leaves out the map says
+//   notes: [{ text or html, good, bad }], rows: [[label, html]], go: { label, hint }, camp: { label, hint, off } }; what it leaves out the map says
 //   in plain words of its own. status() is the line for where the player stands (the day, and whatever else the run wants said there).
 //   A law may also give { html (its text with the page's own marks, in place of text), tip (the attributes of the page's hover for its name) }.
 //   realmRows: [[label, html]] are laid under the realm: what the page has to say of it (your favour).
@@ -57,26 +57,33 @@ const INK = { foe: '#e6907f', aid: '#a8d4a4', gain: '#e6c887', calm: '#cfcbdc', 
 const PIP = ['#8fa77c', '#d2a24c', '#c9584c'];
 
 // ---- the signs of the sites: drawn in a box of 24. A string is filled; { d, line } is drawn as a line. ----
-const GLYPH = { flag: 'M5 2h2v20H5zM8.5 3H21l-4 4.5 4 4.5H8.5z', start: 'M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z',
-  fight: 'M3 3.5h2.2l9.3 9.3 1.3-1.3 1.5 1.5-2 2 3.2 3.2-1.5 1.5-3.2-3.2-2 2-1.5-1.5 1.3-1.3L3 6zM21 3.5h-2.2l-5 5 1.7 1.7L21 6zM8.2 14.3l1.5 1.5-3.9 3.9-1.5-1.5z',
-  elite: 'M12 3a7.5 7.5 0 0 0-7.5 7.5c0 2.8 1.3 4.4 3.2 5.3V20h8.6v-4.2c1.9-.9 3.2-2.5 3.2-5.3A7.5 7.5 0 0 0 12 3zM9 9.3a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zm6 0a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8z',
+// The signs of the map that the game has a symbol for are that symbol: an array of filled paths, 16 by 16.
+// >>> drawn in drafts/symbols/symbols.js, written here by drafts/symbols/to-kit.js
+const SAME = {
+  flag: ['M2.2 .8H4V15.2H2.2Z', 'M5 1.6H14V12.6L9.5 9 5 12.6Z'],
+  fight: ['M12.89 2.48L12.73 4.3L7.33 10.74L8.74 11.93L7.78 13.08L6.13 11.69L4.85 13.23L5.15 13.48L4.25 14.55L2.49 13.08L3.39 12L3.7 12.26L4.98 10.73L3.34 9.35L4.3 8.2L5.72 9.39L11.12 2.95Z', 'M3.11 2.48L4.88 2.95L10.28 9.39L11.7 8.2L12.66 9.35L11.02 10.73L12.3 12.26L12.61 12L13.51 13.08L11.75 14.55L10.85 13.48L11.15 13.23L9.87 11.69L8.22 13.08L7.26 11.93L8.67 10.74L3.27 4.3Z'],
+  elite: ['M8 1.5C4.4 1.5 2 4 2 7.3 2 9.3 2.9 10.8 4.3 11.6V14.5H6V12.9H7.2V14.5H8.8V12.9H10V14.5H11.7V11.6C13.1 10.8 14 9.3 14 7.3 14 4 11.6 1.5 8 1.5ZM5.6 5.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM10.4 5.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM8 9.6L7.2 11.2H8.8Z'],
+  healer: ['M8 14.9L2.4 8.7C.7 6.7 1.3 2.7 4.5 2.4 6 2.3 7.4 3.2 8 4.6 8.6 3.2 10 2.3 11.5 2.4 14.7 2.7 15.3 6.7 13.6 8.7Z'],
+  trader: ['M7.2 1.2H8.8V3H14V4.4H8.8V13.2H12V14.8H4V13.2H7.2V4.4H2V3H7.2Z', 'M3 5.2L5.6 9.4A2.8 2.4 0 0 1 .4 9.4Z', 'M13 5.2L15.6 9.4A2.8 2.4 0 0 1 10.4 9.4Z'],
+  cache: ['M1.6 6.4C1.6 3.6 3.4 2.4 5.4 2.4H10.6C12.6 2.4 14.4 3.6 14.4 6.4Z', 'M1.6 7.6H6.4V9.8H9.6V7.6H14.4V14H1.6Z'],
+  tick: ['M1.4 8.6L3.2 6.6 6.4 9.8 12.8 2.6 14.8 4.4 6.4 13.6Z'],
+  days: ['M3 1.5H13V3H3ZM3 13H13V14.5H3Z', 'M4.2 4H11.8L8.9 8 11.8 12H4.2L7.1 8Z'] };
+// <<<
+// The others are the map's own, 24 by 24.
+const GLYPH = { ...SAME, start: 'M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z',
   lord: 'M3 7.5l4.6 4.2L12 4.5l4.4 7.2L21 7.5 19.3 17H4.7zM4.7 18.6h14.6v2H4.7z',
   event: { d: 'M12 21v-8M12 13L6.5 6.5M12 13l5.5-6.5M6.3 10.7l.2-4.2 4.2.4M17.7 10.7l-.2-4.2-4.2.4', line: 2 },
   door: 'M5 21V10a7 7 0 0 1 14 0v11zM8.2 21h7.6V10.2a3.8 3.8 0 0 0-7.6 0z',
-  healer: 'M12 20.5C6.2 15.9 3.5 12.8 3.5 9.4a4.4 4.4 0 0 1 8.5-1.6 4.4 4.4 0 0 1 8.5 1.6c0 3.4-2.7 6.5-8.5 11.1z',
   rest: 'M12 3.5L21.5 20H14l-2-5.5-2 5.5H2.5z',
   smith: 'M2.5 7.5h18v2.6c-2.6.2-4.4 1.2-5.3 3h-.2v2.4h2.5v3H6.5v-3H9v-2.4C8 11.4 5.6 10 2.5 9.6z',
-  trader: { d: 'M12 4.5V20M7.5 20h9M5 8l7-2 7 2M5 8l-2.5 5.5h5zM19 8l-2.5 5.5h5z', line: 1.8 },
   trainer: { d: 'M12 3.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM12 7.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM8.5 15.8L6 21M15.5 15.8L18 21', line: 1.8 },
   shrine: 'M10.8 2.5h2.4V7h4v2.4h-4V17h3.3v2H19v2.5H5V19h2.5v-2h3.3V9.4h-4V7h4z',
   village: 'M3.5 12L12 5l8.5 7h-2.3v7.5h-4.4V15h-3.6v4.5H5.8V12z', town: 'M4 20v-9l5-4 5 4v9zM15 20v-6l2.5-2.5L20 14v6z',
   city: 'M5 21V9H4V4h3.2v2H10V4h4v2h2.8V4H20v5h-1v12h-4.5v-5a2.5 2.5 0 0 0-5 0v5z',
-  cache: 'M4 10.2A4.2 4.2 0 0 1 8.2 6h7.6a4.2 4.2 0 0 1 4.2 4.2v.9H4zM4 12.7h6.5v1.9h3v-1.9H20V19H4z',
   bridge: 'M2 8.5h20v2.4h-1.6V17h-2.3a3.05 3.05 0 0 0-6.1 0 3.05 3.05 0 0 0-6.1 0H3.6v-6.1H2z',
   ford: { d: 'M3 9.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M3 15c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0', line: 2 },
-  ferry: 'M2.5 14.5h19l-3.5 5H6zM11 3.5h1.4V13H11zM13.4 4.5l5.6 8h-5.6z', pass: 'M2 19.5L8.5 7l3.5 6.2L15 8.5l7 11h-7.5L12 15.3 9.5 19.5z',
-  tick: { d: 'M5 12.5l4.5 4.5L19 7.5', line: 2.6 }, days: { d: 'M7 3.5h10M7 20.5h10M8 3.5c0 4.5 4 5.3 4 8.5s-4 4-4 8.5M16 3.5c0 4.5-4 5.3-4 8.5s4 4 4 8.5', line: 1.8 } };
-const svgGlyph = (key, cls) => { const g = GLYPH[key]; if (!g) return `<span class="mv-g q ${cls || ''}">?</span>`; return typeof g === 'string' ? `<svg class="mv-g ${cls || ''}" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${g}"/></svg>` : `<svg class="mv-g line ${cls || ''}" viewBox="0 0 24 24" style="stroke-width:${g.line}"><path d="${g.d}"/></svg>`; };
+  ferry: 'M2.5 14.5h19l-3.5 5H6zM11 3.5h1.4V13H11zM13.4 4.5l5.6 8h-5.6z', pass: 'M2 19.5L8.5 7l3.5 6.2L15 8.5l7 11h-7.5L12 15.3 9.5 19.5z' };
+const svgGlyph = (key, cls) => { const g = GLYPH[key]; if (!g) return `<span class="mv-g q ${cls || ''}">?</span>`; if (Array.isArray(g)) return `<svg class="mv-g ${cls || ''}" viewBox="0 0 16 16">${g.map(d => `<path fill-rule="evenodd" d="${d}"/>`).join('')}</svg>`; return typeof g === 'string' ? `<svg class="mv-g ${cls || ''}" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${g}"/></svg>` : `<svg class="mv-g line ${cls || ''}" viewBox="0 0 24 24" style="stroke-width:${g.line}"><path d="${g.d}"/></svg>`; };
 
 // ---- the colours of the ground: dark washes, so that what the player can act on is the brightest thing on the map ----
 const WASH = { sea: [17, 23, 31], ice: [58, 70, 83], peaks: [54, 53, 53], plain: [50, 56, 41], farmland: [64, 59, 39], forest: [29, 42, 32], marsh: [34, 47, 45], heath: [59, 51, 50], hills: [61, 54, 40], highland: [62, 58, 52], waste: [70, 57, 41], snow: [80, 87, 97] };
@@ -354,7 +361,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     <div class="mv-keys"><button type="button" data-do="home" title="Back to where you stand (C)">Centre</button><span class="mv-zoom"><button type="button" data-do="out" title="Further away (−)">−</button><b></b><button type="button" data-do="in" title="Closer (+)">+</button></span><button type="button" data-do="signs" title="What the signs mean (S)">Signs</button><span class="mv-hint">Drag to move · wheel to zoom · 1 to 9 choose a way</span></div>
     <div class="mv-legend" hidden></div></div><aside class="mv-side"></aside></div>`;
   const map = el.querySelector('.mv-map'), cv = el.querySelector('.mv-ground'), ov = el.querySelector('.mv-over'), me = el.querySelector('.mv-me'), side = el.querySelector('.mv-side'), legend = el.querySelector('.mv-legend'), zlab = el.querySelector('.mv-zoom b');
-  const ctx = cv.getContext('2d'), oc = ov.getContext('2d'), scratch = sheet(TILE, TILE), sx = scratch.getContext('2d'), GP = {}; for (const k in GLYPH) GP[k] = typeof GLYPH[k] === 'string' ? { path: new Path2D(GLYPH[k]) } : { path: new Path2D(GLYPH[k].d), line: GLYPH[k].line };
+  const ctx = cv.getContext('2d'), oc = ov.getContext('2d'), scratch = sheet(TILE, TILE), sx = scratch.getContext('2d'), GP = {}; for (const k in GLYPH) GP[k] = Array.isArray(GLYPH[k]) ? { paths: GLYPH[k].map(d => new Path2D(d)) } : typeof GLYPH[k] === 'string' ? { path: new Path2D(GLYPH[k]) } : { path: new Path2D(GLYPH[k].d), line: GLYPH[k].line };
   let dpr = 1, vw = 1, vh = 1, at = o.at != null ? o.at : W.start, K = new Uint8Array(W.sites.length), sel = null, hover = null, point = null, ways = [], reach = new Map(), Z = [], li = 0, cam = { x: 0, y: 0, z: 1 }, anim = null, trip = null, dirty = true, raf = 0, dead = false, frame = 0, busy = false;
   const FR = P.FR, LB = Math.max(2, Math.round(P.stride)), lw = Math.ceil(W.w / LB), lh = Math.ceil(W.h / LB);   // the dark is kept at FR dots to a cell; which ground is lit, in blocks of LB cells
   let promises = [], begins = new Map(), groups = [], stubs = [], shown = [], lit = new Uint8Array(lw * lh), vis = sheet(W.w * FR, W.h * FR), fogVer = 0, fogBox = null, fading = false, meAt = null, labelSide = new Map(), CAPN = CAP;
@@ -489,7 +496,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
             else { ctx.rotate(pass ? 0 : w.mark[2]); if (g.kind === 'bridge') for (const k of [-1, 1]) { ctx.moveTo(-7.5 * s, k * 5.6 * s); ctx.lineTo(-5 * s, k * 3.4 * s); ctx.lineTo(5 * s, k * 3.4 * s); ctx.lineTo(7.5 * s, k * 5.6 * s); } else for (const k of [-1, 1]) { ctx.moveTo(k * 2.4 * s, -4.6 * s); ctx.lineTo(k * 2.4 * s, 4.6 * s); } } ctx.stroke(); } ctx.restore(); } } }
 
   // the sites, by what is known of them
-  function glyph(g, key, x, y, s, colour) { const G = GP[key]; if (!G) return; g.save(); g.translate(x - 12 * s, y - 12 * s); g.scale(s, s); if (G.line) { g.strokeStyle = colour; g.lineWidth = G.line; g.lineCap = g.lineJoin = 'round'; g.stroke(G.path); } else { g.fillStyle = colour; g.fill(G.path, 'evenodd'); } g.restore(); }
+  function glyph(g, key, x, y, s, colour) { const G = GP[key]; if (!G) return; g.save(); g.translate(x - 12 * s, y - 12 * s); g.scale(s, s); if (G.line) { g.strokeStyle = colour; g.lineWidth = G.line; g.lineCap = g.lineJoin = 'round'; g.stroke(G.path); } else if (G.paths) { g.scale(1.5, 1.5); g.fillStyle = colour; for (const p of G.paths) g.fill(p, 'evenodd'); } else { g.fillStyle = colour; g.fill(G.path, 'evenodd'); } g.restore(); }
   const radius = (s, f) => { const k = K[s.id], key = k >= 2 ? signOf(s) : 'unknown'; return (key === 'unknown' ? 9.6 : s.kind === 'town' || s.kind === 'lord' ? 15.5 : 13.2) * f * (reach.has(s.id) ? 1.1 : 1); };
   function shape(g, x, y, r, sharp) { g.beginPath(); if (sharp) { const d = r * 1.18; g.moveTo(x, y - d); g.lineTo(x + d, y); g.lineTo(x, y + d); g.lineTo(x - d, y); g.closePath(); } else g.arc(x, y, r, 0, TAU); }
   function sites(z, near, f, x0, y0, x1, y1) { const m = 40 / z, pps = z * P.stride, mid = pps < 60 && pps >= 30, far = pps < 30, labels = []; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -569,16 +576,16 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   function panel() { const tP = performance.now(), s = hover || point || sel || site(at), k = K[s.id], here = s.id === at, w = reach.get(s.id), done = k >= 4, key = k >= 2 ? signOf(s) : 'unknown', tone = TONE[key], D = (o.describe && o.describe(s)) || {}, L = W.lands[s.land], R = s.realm >= 0 ? W.realms[s.realm] : null;
     const landName = (D.land && D.land.name) || (L && L.name) || '', landKind = D.land && D.land.kind, label = here ? 'Where you stand' : w ? (done ? 'You have been here' : 'A way leads here') : done ? 'You have been here' : k >= 2 ? 'Known to you' : 'Seen from afar';
     let h = `<div class="mv-head">${D.picture ? `<div class="mv-pic" style="background-image:url('${esc(D.picture)}')"></div>` : ''}<div class="mv-title"><span class="mv-badge t-${tone}${done ? ' done' : ''}">${svgGlyph(key === 'unknown' ? '' : key)}</span><div><div class="t-label">${label}</div><h2>${esc(titleOf(s, D))}</h2><div class="mv-kind">${esc(D.kind || (k >= 2 && s.name ? SIGN[key][0] : cap(landName)))}</div></div></div></div><div class="mv-body">`;
-    const say = D.text || (here ? '' : done ? 'You have dealt with this site. You pass through it freely, and the days still pass.' : SIGN[key][1]); if (say) h += `<p class="mv-say">${esc(say)}</p>`;
+    const say = D.text || (here ? '' : done ? 'You have dealt with this site. You pass through it freely, and the days still pass.' : SIGN[key][1]); if (say) h += D.said || `<p class="mv-say">${esc(say)}</p>`;
     if (here && o.status) h += `<div class="mv-status">${o.status()}</div>`;
     if (!here) { if (w) h += row('The way there', `${svgGlyph('days')} ${esc(WAYSAY[w.edge.kind] || WAY[w.edge.kind] || 'A way')} · ${days(w.edge.days)}`, 'way');
       if (tone === 'foe' && key !== 'unknown' && !done) h += row('Danger', `${pips(clamp(s.danger | 0, 1, 3))} ${DANGER[clamp(s.danger | 0, 1, 3)]}`, 'd' + s.danger); if (k === 3 && s.prize != null && tone === 'foe') h += row('Prize', PRIZE[clamp(s.prize | 0, 0, 4)], 'p' + s.prize); }
     if (D.rows) for (const r of D.rows) h += row(esc(r[0]), r[1]);
     h += row('Land', esc(cap(landName)) + (landKind ? ` <i>${esc(landKind)}</i>` : '')) + row('Realm', R ? esc(cap(D.realm || R.name)) + (R.ruler ? ` <i>${esc(R.ruler)}</i>` : '') : 'No lord’s land');
     if (D.realmRows) for (const r of D.realmRows) h += row(r[0], r[1]);
-    if (D.law) h += `<div class="mv-law"><div class="t-label">The law of the land</div><b><span${D.law.tip ? ` class="term"${D.law.tip}` : ''}>${esc(D.law.name)}</span></b><p>${D.law.html || esc(D.law.text)}</p></div>`;
+    if (D.law) h += `<div class="mv-law"><div class="t-label">The law of the land</div><b><span${D.law.tip ? ` class="term"${D.law.tip}` : ''}>${esc(D.law.name)}</span></b>${D.law.html || `<p>${esc(D.law.text)}</p>`}</div>`;
     if (D.holds && D.holds.length && !here) h += `<div class="mv-holds"><div class="t-label">What it holds</div>${D.holds.map(x => `<div class="${x.good ? 'good' : ''}"><b>${esc(x.name)}</b><span>${esc(x.text || '')}</span></div>`).join('')}</div>`;
-    if (D.notes) h += D.notes.map(x => `<p class="mv-note ${x.good ? 'good' : x.bad ? 'bad' : ''}">${esc(x.text)}</p>`).join('');
+    if (D.notes) h += D.notes.map(x => `<div class="mv-note ${x.good ? 'good' : x.bad ? 'bad' : ''}">${x.html || esc(x.text)}</div>`).join('');
     if (here) h += `<div class="mv-list"><div class="t-label">${ways.length === 1 ? 'One way leads on' : ways.length + ' ways lead on'}</div>${ways.map(x => { const kk = K[x.site.id], ky = kk >= 2 ? signOf(x.site) : 'unknown', dn = kk >= 4, Dx = (o.describe && kk >= 2 && o.describe(x.site)) || null;
         return `<button type="button" class="mv-way t-${TONE[ky]}${dn ? ' done' : ''}" data-id="${x.site.id}"><kbd>${x.n < 10 ? x.n : ''}</kbd>${svgGlyph(ky === 'unknown' ? '' : ky)}<span><b>${esc(titleOf(x.site, Dx))}</b><i>${esc(WAY[x.edge.kind] || 'Way')} · ${days(x.edge.days)}${dn ? ' · dealt with' : ''}${TONE[ky] === 'foe' && ky !== 'unknown' && !dn ? ' · ' + DANGER[clamp(x.site.danger | 0, 1, 3)].toLowerCase() : ''}</i>${(begins.get(x.site.id) || []).map(p => `<em class="mv-goal">${svgGlyph('flag')}${esc(p.label || p.title)}</em>`).join('')}</span></button>`; }).join('')}</div>`;
     h += `</div><div class="mv-foot">`;

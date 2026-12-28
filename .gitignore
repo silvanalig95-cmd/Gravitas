@@ -10,3 +10,8 @@ art/originals/
 # Build output, should someone build the Studio inside the repository (tools/publish.py and the tests do not).
 art/studio/**/bin/
 art/studio/**/obj/
+
+# The symbol sheets are drawn by drafts/symbols/sheets.js; only the two final ones are kept.
+drafts/symbols/sheets/*
+!drafts/symbols/sheets/06-recommended-small.png
+!drafts/symbols/sheets/07-effect-lines-small.png

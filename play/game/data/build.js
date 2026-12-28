@@ -6,8 +6,8 @@ const C = require('../../../design/cards/cards.js'), FO = require('../../../desi
 
 // ---- what the first build holds ----
 const HEROES = ['sworn', 'sellsword', 'penitent'];
-const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', make: { name: 'For Hire', kind: 'calling', line: 'Loyal while the purse is heavy.', text: 'Adds Earn It to your deck.' } },
-  penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds The Scourge to your deck.' } } };
+const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', make: { name: 'For Hire', kind: 'calling', line: 'Loyal while the purse is heavy.', text: 'Adds **Earn It** to your deck' } },
+  penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds **The Scourge** to your deck' } } };
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 

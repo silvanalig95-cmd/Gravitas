@@ -44,7 +44,9 @@ const ART = manifest ? new Set(manifest.pictures.map(p => p.id)) : null;
 function checkText(where, key, s, o) { o = o || {};
   if (typeof s !== 'string' || !s.trim()) return err(where, `${key} is missing`);
   if (/[\u2014\u2013]/.test(s)) err(where, `${key} has a dash flourish`);
-  if (/\n/.test(s)) err(where, `${key} is more than one line`);
+  // an effect in lines (WORDING.md): its marks are not counted, and no line ends in a full stop
+  if (o.lines) { if (/\n/.test(s) && /\.(\n|$)/.test(s)) err(where, `${key} is in lines and a line ends in a full stop`); s = s.replace(/\*\*|\[([+-]?\d+)!?\]|_(?=[^_\n]*:_)|(:)_|^> /gm, (m, n, c) => n || c || ''); }
+  else if (/\n/.test(s)) err(where, `${key} is more than one line`);
   if (/'/.test(s)) err(where, `${key} has a straight apostrophe`);
   if (o.noDigits && /\d/.test(s)) err(where, `${key} lists a number: "${s}"`);
   if (o.max && s.length > o.max) err(where, `${key} is ${s.length} characters, over ${o.max}`); }
@@ -117,7 +119,7 @@ function checkTerms(where, T, mayBeEmpty) {
 function checkOption(where, o) { const out = { always: false, sheet: false, found: {} };
   if (!o || typeof o !== 'object') { err(where, 'not an option'); return out; }
   if (!onlyKeys(o, ['label', 'hint', 'need', 'foul', 'fx', 'text'])) err(where, `unknown option key in ${JSON.stringify(Object.keys(o))}`);
-  checkText(where, 'label', o.label, { max: 60 }); checkText(where, 'text', o.text, { max: 200 }); if (o.hint != null) checkText(where, 'option hint', o.hint, { max: 80 });
+  checkText(where, 'label', o.label, { max: 60 }); checkText(where, 'text', o.text, { max: 200 }); if (o.hint != null) checkText(where, 'option hint', o.hint, { max: 110, lines: true });
   if (o.foul != null && typeof o.foul !== 'boolean') err(where, 'foul must be true or false');
   const flags = checkNeed(where, o.need), f = out.found; checkFx(where, o.fx, f);
   const need = o.need || {}, worst = worstBody(o.fx);
@@ -174,7 +176,7 @@ let termsFromCat = 0; const termWants = [];
 for (const t of TERMS) { const where = 'term ' + (t.id || '(no id)');
   if (!t.id || !/^[a-z0-9-]+$/.test(t.id)) err(where, 'bad id'); if (ids.has(t.id)) err(where, 'duplicate id'); ids.add(t.id);
   if (!onlyKeys(t, ['id', 'name', 'fits', 'line', 'rule', 'terms', 'win', 'from', 'later', 'wants'])) err(where, `unknown key in ${JSON.stringify(Object.keys(t))}`);
-  checkText(where, 'name', t.name, { max: 48 }); checkText(where, 'rule', t.rule, { max: 240 }); if (t.line != null) checkText(where, 'line', t.line, { max: 120 });
+  checkText(where, 'name', t.name, { max: 48 }); checkText(where, 'rule', t.rule, { max: 240, lines: true }); if (t.line != null) checkText(where, 'line', t.line, { max: 120 });
   if (!Array.isArray(t.fits) || !t.fits.length || (t.fits.includes('any') ? t.fits.length !== 1 : t.fits.some(f => !FAMILIES.includes(f)))) err(where, 'bad fits');
   for (const k of ['wants', 'later']) if (t[k] != null) checkText(where, k, t[k], { max: 260 });
   if (t.wants) wants.push(`${where}: ${t.wants}`); if (t.later) later.push(`${where}: ${t.later}`);

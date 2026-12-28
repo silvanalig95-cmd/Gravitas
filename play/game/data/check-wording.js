@@ -7,7 +7,7 @@
 const { DATA } = require('./game.js'), G = DATA.glossary, args = process.argv.slice(2), only = args.filter(a => !a.startsWith('--')), WARN = args.includes('--warn'), ALL = args.includes('--all');
 const C = DATA.cards, names = new Set([].concat(Object.values(C).map(k => k.name), Object.values(DATA.foes).map(f => f.name), Object.values(DATA.gear).map(g => g.name), Object.values(DATA.followers).map(f => f.name), Object.values(DATA.traits).map(t => t.name)).map(n => n.toLowerCase()));
 const words = new Set(Object.keys(G).concat(Object.values(G).map(e => e.name.toLowerCase())));
-const ALIAS = { oaths: 'oath', wounds: 'wound', burdens: 'burden', 'the dead': 'dead', broken: 'breaks', breaks: 'breaks', once: 'once in a fight', known: 'known', hexed: 'hex', bleeding: 'bleed', stall: 'stalled', goaded: 'goad', 'broken oath': 'oath' };
+const ALIAS = { oaths: 'oath', wounds: 'wound', burdens: 'burden', 'the dead': 'dead', broken: 'breaks', breaks: 'breaks', once: 'once in a fight', known: 'known', hexed: 'hex', bleeding: 'bleed', stall: 'stalled', goaded: 'goad', 'broken oath': 'oath', attacks: 'attack', 'guard cards': 'guard card', break: 'breaks', 'breaking point': 'breaks' };
 const known = w => { w = w.toLowerCase().replace(/[:.,]+$/, '').trim(); return words.has(w) || words.has(ALIAS[w]) || names.has(w) || names.has(w.replace(/^the /, '')); };
 const out = {}, add = (group, where, kind, msg) => { (out[group] = out[group] || []).push({ where, kind, msg }); };
 // ---- rules every rules text keeps ----

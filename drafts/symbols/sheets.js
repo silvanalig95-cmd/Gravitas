@@ -74,13 +74,13 @@ function schools() {
 // ==================================================================================================== 02 the mechanics
 function mechanics() {
   const P = S.PALETTE, members = k => S.MECHANICS.filter(m => m.colour === k).map(m => `<span title="${esc(m.name)}">${S.svg(m.pick, 18)}</span>`).join('');
-  let h = header('02 · The mechanics', 'Which keywords earn a symbol, the candidates for each, and the colour each takes. Beside every row stands what the kit draws today, and whether it is kept.');
+  let h = header('02 · The mechanics', 'Which keywords earn a symbol, the candidates for each, and the colour each takes. Beside every row stands what the game draws now, and what the choice was.');
   h += `<h2>The colours <i>a meaning for each, learned once · the symbol always differs, so no colour carries a meaning alone</i></h2><div class="pal">${Object.keys(P).map(k => `<div class="sw" style="--c:${P[k].hex}"><b>${P[k].name}</b><code>${P[k].hex}</code><p>${esc(P[k].means)}</p><div class="mem">${members(k)}</div><small>${esc(P[k].from)}</small></div>`).join('')}</div>
     <div class="nums"><span>A number that changes something of yours stands with its sign: <b class="n up">+2</b> when it is better for you, <b class="n dn">−4</b> when it is worse, whatever the sign (the enemy’s attacks <b class="n dn">+4</b>, a card’s cost <b class="n up">−1</b>).</span><span>A plain amount keeps the colour of the text, bold: Deal <b class="n">9</b>.</span><span style="color:var(--dim)">${esc(S.NUMBERS.from)}</span></div>`;
   h += `<h2>The symbols <i>16 pixels in bone · then 16, 24, 48 in its colour · the gold rule marks the recommended one</i></h2><div class="mgrid">`;
   for (const m of S.MECHANICS) { const g = GL[m.word] || {}, c = hexOf(m.colour);
     h += `<div class="mrow"><div class="ywho"><b>${sy(m.pick, 20, c)}${esc(m.name)}</b><span class="ycnt">${count(m)}</span><span class="gl">${esc(m.id === 'maxhealth' ? 'The most Health you can have. Gear, traits and services raise or lower it.' : m.id === 'doom' ? 'What kills: an enemy slain, a round that would kill you, Doom on a marker.' : m.id === 'card' ? 'A count of cards: drawn, discarded, fewer next round.' : g.text || '')}</span><span class="vd">${esc(m.verdict)}. ${esc(m.why)}</span></div>
-      <div class="cand today"><div class="sz">${m.kit ? `<span style="font-size:16px;line-height:0">${K.icon(m.kit)}</span><span style="font-size:24px;line-height:0">${K.icon(m.kit)}</span>` : ''}</div><span class="tag2">Today</span></div>
+      <div class="cand today"><div class="sz">${m.kit ? `<span style="font-size:16px;line-height:0">${K.icon(m.kit)}</span><span style="font-size:24px;line-height:0">${K.icon(m.kit)}</span>` : ''}</div><span class="tag2">In the game</span></div>
       ${m.candidates.map(id => cand(id, c, id === m.pick, id === m.pick ? (m.candidates.length === 1 ? 'The one' : 'Recommended') : m.id === 'effort' ? 'Its spent state' : 'Candidate')).join('')}</div>`; }
   h += `</div><p class="ynote"><b>A school’s own keyword takes the school’s mark</b> in the school’s colour: Oath the sword, Foul the dagger, Litany the beads, Blood the bowl, Unmarked the battlement, Follow-up the three cuts. Six keywords are marked without one more drawing to learn.</p>`;
   h += `<h2>What stays words only</h2><div class="wonly">${S.WORDS_ONLY.map(w => `<p><b>${esc(w.words)}.</b> ${esc(w.why)}</p>`).join('')}</div>`;
@@ -95,7 +95,16 @@ function theSet() { const out = [], seen = {};
 
 // ==================================================================================================== 05 the proof of distinctness
 const PAIRS = [   // pairs looked at: [a, b, verdict, what was done]
-  ['wound-gash', 'counter-briar', 'Too close', 'Both a slanted line with marks across it. Fixed: Counter takes the urchin; the briar was bent into an arc and stays a candidate only.'],
+  ['wound-gash', 'counter-briar', 'Too close', 'Both a slanted line with marks across it. Fixed: Counter takes the caltrop and Wound the bandaged hand; both stay candidates only.'],
+  ['u-pennon', 'banner', 'Holds', 'The promise hangs down and has its fork below; the breaking point flies to the side. The two never stand on one screen.'],
+  ['u-lis', 'presence-crown', 'Holds', 'The lily is tall and pinched at its band, the crown is wide with a flat foot.'],
+  ['counter-caltrop', 'attack-swords', 'Holds', 'Both red, both of points. The caltrop is one solid star with a long point up and no hilts; the swords are two thin strokes that cross.'],
+  ['counter-caltrop', 'wound-gash', 'Holds', 'A star with four points against one slanted line with stitches.'],
+  ['weak-sword', 's-foul-dagger', 'Holds', 'Both violet blades. The dagger is one slanted piece; the broken sword is a hilt with a stump and a shard apart from it.'],
+  ['weak-sword', 's-oath-sword', 'Holds', 'The oath sword stands upright and whole; violet against gold.'],
+  ['wound-hand', 'companion-cowls', 'Holds', 'Two rounded masses. The hand has a thumb and slanted cuts; the cowls are two pointed hoods.'],
+  ['might-ox', 'wits-fox', 'Holds', 'Two beasts’ heads from the front. Wide horns over a narrow face against pointed ears on a triangle.'],
+  ['slot-pack', 'u-shop', 'Holds', 'A pack with its roll on top against the sign of a service.'],
   ['s-quick-cuts', 's-blood-tally', 'Too close', 'Both a bundle of strokes, and both schools are red. Fixed: the Red Ledger takes the bowl; the tally stays a candidate.'],
   ['s-oath-sword', 's-faith-beads', 'Fixed', 'Today’s marks are a sword and a bare cross, one shape at 16 pixels. The Penitent takes the beads; the sword got a pommel and a full guard.'],
   ['coin-penny', 'hex-foil', 'Too close', 'Two discs with a figure cut in. Fixed: Hex keeps the eye; the witch-mark stays a candidate. A round shield for Guard was dropped for the same reason.'],
@@ -107,13 +116,16 @@ const PAIRS = [   // pairs looked at: [a, b, verdict, what was done]
   ['effort-lozenge', 'card', 'Holds', 'The card carries a lozenge, but as a hole in an upright block.'],
   ['fear-crow', 'companion-hound', 'Holds', 'Two beasts in profile. Fixed by recommending the two cowled figures for Companion; the hound stays a candidate.'],
   ['trick-key', 'burden-shackle', 'Too close', 'A ring with a bar. Fixed: Burden keeps the weight.'],
-  ['wound-gash', 'attack-swords', 'Watch', 'Both red, both made of strokes that cross. One diagonal with three short stitches against two full diagonals. It holds at 16 pixels, but it is the closest pair left in the set; the word Wound always stands beside its mark.'],
+  ['wound-hand', 'attack-swords', 'Holds', 'The stitched gash stood too close to the swords. Fixed: Wound is a bandaged hand, one mass with a thumb.'],
   ['s-foul-dagger', 'trick-key', 'Holds', 'Both slant the same way. The key has its ring and its bit; the dagger is one solid blade. Violet against bronze.'],
 ];
+// the rest of the family: attributes, gear slots, and what the kit draws for the table and the road
+const REST = [['The attributes', S.ATTRIBUTES, '#e6c887'], ['The gear slots', S.SLOTS, '#a3a8b0'], ['For the table and the road', S.UTILITY, '#d9d3c2']];
 function px16(id, c) { return `<canvas class="px" width="16" height="16" data-id="${id}" data-c="${c || BONE}" style="width:64px;height:64px;image-rendering:pixelated;background:#0f1115"></canvas>`; }
 function proof() { const set = theSet();
   let h = header('05 · The proof', 'The whole recommended set at 16 pixels in one colour. If two could be taken for each other here, one of them was redrawn or replaced.');
   h += `<h2>16 pixels, bone, with names <i>${set.length} symbols</i></h2><div class="proof">${set.map(x => `<div class="p">${S.svg(x.id, 16)}<span>${esc(x.name)}</span></div>`).join('')}</div>`;
+  h += REST.map(([t, l]) => `<h2>${t} <i>16 pixels, then point for point</i></h2><div class="proof" style="grid-template-columns:repeat(12,1fr)">${l.map(x => `<div class="p">${S.svg(x[1], 16)}${px16(x[1])}<span>${esc(x[2])}</span></div>`).join('')}</div>`).join('');
   h += `<h2>Shoulder to shoulder <i>16 pixels · 14 pixels · 16 pixels in their colours</i></h2><div class="proof ytight">${set.map(x => `<div class="p">${S.svg(x.id, 16)}</div>`).join('')}</div><div class="proof ytight">${set.map(x => `<div class="p">${S.svg(x.id, 14)}</div>`).join('')}</div><div class="proof ytight">${set.map(x => `<div class="p" style="color:${x.c}">${S.svg(x.id, 16)}</div>`).join('')}</div>`;
   h += `<h2>Each one, point for point <i>the 16 pixels as the screen draws them, shown four times as large</i></h2><div class="proof" style="grid-template-columns:repeat(15,1fr)">${set.map(x => `<div class="p">${px16(x.id)}<span>${esc(x.name)}</span></div>`).join('')}</div>`;
   h += `<h2>The pairs that were looked at</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 40px">${PAIRS.map(p => `<div style="display:grid;grid-template-columns:44px 136px 1fr;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid #262b34"><span style="display:flex;gap:10px;color:${BONE}">${S.svg(p[0], 16)}${S.svg(p[1], 16)}</span><span style="display:flex;gap:6px">${px16(p[0])}${px16(p[1])}</span><p class="ynote" style="margin:0"><b style="color:${p[2] === 'Too close' ? 'var(--bad)' : p[2] === 'Holds' ? 'var(--good)' : 'var(--acc2)'}">${p[2]}.</b> ${esc(S.SYMBOLS[p[0]].name)} and ${esc(S.SYMBOLS[p[1]].name).replace(/^The/, 'the')}. ${esc(p[3])}</p></div>`).join('')}</div>`;
@@ -123,11 +135,12 @@ function paintPx() { return Promise.all([...document.querySelectorAll('canvas.px
 
 // ==================================================================================================== 06 the recommended set
 function recommended() { const set = theSet(), it = x => `<div class="it">${sy(x.id, 24, x.c)}${sy(x.id, 48, x.c)}<span><b>${esc(x.name)}</b><span class="yo">${esc(S.SYMBOLS[x.id].name)}</span><span class="v">${esc(x.verdict)}</span></span></div>`;
-  let h = header('06 · The recommended set', 'One symbol for each school and each mechanic that earns one, at 24 and 48 pixels in its colour. This is the sheet to say yes or no to.');
+  let h = header('06 · The recommended set', 'One symbol for each school and each mechanic that earns one, at 24 and 48 pixels in its colour. This is what the game draws.');
   h += `<h2>The schools</h2><div class="yset" style="grid-template-columns:repeat(7,1fr)">${set.filter(x => x.what === 'School').map(it).join('')}</div>`;
   h += `<h2>The mechanics</h2><div class="yset">${set.filter(x => x.what !== 'School').map(it).join('')}</div>`;
+  h += REST.map(([t, l, c]) => `<h2>${t}</h2><div class="yset"${l.length < 7 ? ` style="grid-template-columns:repeat(${l.length},1fr)"` : ''}>${l.map(x => `<div class="it">${sy(x[1], 24, c)}${sy(x[1], 48, c)}<span><b>${esc(x[2])}</b><span class="yo">${esc(S.SYMBOLS[x[1]].name)}</span></span></div>`).join('')}</div>`).join('');
   h += `<h2>The colours</h2><div class="pal">${Object.keys(S.PALETTE).map(k => `<div class="sw" style="--c:${S.PALETTE[k].hex}"><b>${S.PALETTE[k].name}</b><code>${S.PALETTE[k].hex}</code><p>${esc(S.PALETTE[k].means)}</p><div class="mem">${S.MECHANICS.filter(m => m.colour === k).map(m => S.svg(m.pick, 18)).join('')}</div></div>`).join('')}</div>`;
-  h += `<p class="ynote">The schools keep the colours they have in the game today. <b>Two of them are red</b> (A Thousand Cuts and the Red Ledger), and the Red Ledger’s red (#d0554b) stands at only 3.7 to 1 on the panel: at text size it should be the palette’s Blood (4.6 to 1), and the shapes carry the difference. <b>Litany</b> has no drawing of its own: it takes the Penitent’s beads, and each of the other five school keywords takes its school’s mark in the same way. The numbers’ green and red are kept for numbers alone.</p>`;
+  h += `<p class="ynote">The schools keep the colours they have in the game today. <b>Two of them are red</b> (A Thousand Cuts and the Red Ledger), and the Red Ledger’s is the palette’s Blood; the shapes carry the difference. <b>Litany</b> has no drawing of its own: it takes the Penitent’s beads, and each of the other five school keywords takes its school’s mark in the same way. The numbers’ green and red are kept for numbers alone.</p>`;
   return h; }
 
 const SHEETS = { 1: schools, 2: mechanics, 5: proof, 6: recommended };

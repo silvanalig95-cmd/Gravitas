@@ -45,6 +45,25 @@ Write it so that a player who has never seen the word can act on it.
   - An enemy's card that depends on what you do this round, or on whether you lost Health last round, begins with "**Reads you**." A card that only asks whether you have no Guard does not: it uses **Backstab**, or writes the condition out.
   - A condition on you: "You are **Winded**." "You are **Crowded**." (The glossary says what the word means. A card may add the meaning once in brackets if it has room.)
 
+### Effects in lines
+
+A thing that always holds or that is settled at once (gear, a trait, a follower, a service, the outcome of an option, a law, a condition on a fight) is written in lines, one effect a line. A card is an act with an order: it stays in sentences.
+
+- A line names the keyword first, then in the fewest words whose and when, and its number last: `**Hex** your cards apply [+2]`. No full stop. Lines are parted by `\n`.
+- Leave out words only as long as the line cannot be read in a second way. Always say which cards, whose attacks, how long, what a price is, and that something is a choice ("you may").
+- A condition stands at the head of its line and ends with a colon: `_With Might 3 or more:_ **Health** [-4] instead`. A line that depends on the one above begins with `> `.
+- What no keyword covers is a short plain sentence on a line of its own, without a full stop.
+
+**Signs.** A change to something that lasts, or a gain or a loss, has its sign inside the brackets. `[+2]` is green and `[-4]` is red. Where more is worse for the player or less is better, add `!`: "The enemy's attacks `[+4!]`", "Costs `[-1!]` **Effort**". A plain amount has no sign: `[9]`. No sign on a card: "Deal", "Gain", and "Lose" say it.
+
+**What the screen does by itself.** Never write a symbol, a colour, or a line break for any of this.
+
+- A keyword stands behind its symbol, in the symbol's colour (`icon` and `colour` of its entry in `data/glossary.js`; an entry without `colour` has none in a text). In a line, the first keyword's symbol stands before the line.
+- On a card, the plain words Guard, Health, Effort, Nerve, coin, and Wound are set as keywords, and crossed swords follow a damage number. A number, its symbol, and its word are never parted.
+- A card of two or three sentences has each on its own line. Where there is no room, the symbols go first and then the line breaks.
+- A number the fight has changed is green where it is better for the player and red where it is worse, on an enemy's card too.
+- The mark of a card's school stands at the card's foot.
+
 ## Explanations (keywords, schools, laws, habits)
 
 - An explanation answers, in this order: what it is, what it does, what follows from it for the player.

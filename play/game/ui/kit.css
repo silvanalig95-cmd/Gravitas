@@ -23,9 +23,15 @@
   /* The six kinds of card: oxblood, steel blue, old bronze, faded violet, verdigris, lead. Each has a tone for words and symbols on dark
      ground (--k-…: readable, and never brighter than a card's name) and a deep tone for what is filled or ruled (--kd-…).
      Wherever a kind is shown (a card, a name plate, a symbol, the sum of a round) it is these and no other. */
-  --k-attack: #c8746a; --k-guard: #8aa3c6; --k-trick: #b39d6e; --k-curse: #a08ac6; --k-companion: #7daa8a; --k-burden: #9a9da4;
+  --k-attack: var(--sym-blood); --k-guard: var(--sym-steel); --k-trick: var(--sym-bronze); --k-curse: var(--sym-violet); --k-companion: var(--sym-sage); --k-burden: var(--sym-ash);
   --kd-attack: #74261f; --kd-guard: #2b4568; --kd-trick: #5e4b2a; --kd-curse: #45316c; --kd-companion: #2a513a; --kd-burden: #3d4047;
-  --edge: #050608; --rule: #a98a52; --ruled: #6b5632; }
+  --edge: #050608; --rule: #a98a52; --ruled: #6b5632;
+  /* The colours of the symbols. Each has one meaning, learned once: the body and what harms it, what stands between you and an attack, what is
+     laid on a fighter and stays, what you spend, what burns in a fighter, death and the fear of it, dead weight and waiting, those who stand
+     with you, a Trick. A symbol always differs from another in shape too, so no colour carries a meaning alone. No number takes one of these. */
+  --sym-blood: #dc6a5e; --sym-steel: #8aa3c6; --sym-violet: #b384e0; --sym-gold: #e3bd62; --sym-ember: #e59a55; --sym-bone: #d9d3c2; --sym-ash: #a3a8b0; --sym-sage: #7daa8a; --sym-bronze: #b39d6e;
+  /* and of the schools; the Red Ledger's is --sym-blood */
+  --sym-oath: #e6c887; --sym-counter: #9db4d6; --sym-quick: #e58378; --sym-foul: #b89ad8; --sym-faith: #e9e3d2; --sym-common: #c9a467; }
 * { box-sizing: border-box; }
 html { background: var(--bg2); }
 body { margin: 0; background: var(--bg2); color: var(--text); font: 16px/1.45 'Spectral', Georgia, serif; }
@@ -35,10 +41,12 @@ h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .12em; color: var(--title);
 .t-label { font: 400 10px/1.2 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); } .t-label .ic { font-size: 13px; }
 .t-name { font: 600 16px/1.2 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); }
 
-/* ---------- symbols ---------- */
-.ic { width: 1.05em; height: 1.05em; vertical-align: -.16em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.k-hex { color: var(--k-curse); } .k-guard { color: var(--k-guard); } .k-fight { color: var(--k-attack); } .k-trick { color: var(--k-trick); } .k-companion { color: var(--k-companion); } .k-burden { color: var(--k-burden); } .k-body { color: #d77b72; } .k-wound, .k-bleed { color: var(--badd); } .k-nerve { color: #e59a55; }
-.k-coin { color: #e3bd62; } .k-effort { color: var(--acc2); } .k-fear, .k-skull { color: #c9c3b4; } .k-weak { color: #b9aa7e; } .k-armour { color: var(--k-guard); } .k-counter { color: var(--k-attack); } .k-man, .k-litany { color: var(--acc2); }
+/* ---------- symbols ----------
+   One family of solid shapes (kit.js, ICONS), each in one colour of the palette below. Beside a line of words a symbol is as high as the
+   words' letters and stands on their line; on a plate or a chip its size is the font-size it is given. */
+.ic { width: 1em; height: 1em; vertical-align: -.14em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; overflow: visible; }
+.sym-blood { color: var(--sym-blood); } .sym-steel { color: var(--sym-steel); } .sym-violet { color: var(--sym-violet); } .sym-gold { color: var(--sym-gold); } .sym-ember { color: var(--sym-ember); } .sym-bone { color: var(--sym-bone); } .sym-ash { color: var(--sym-ash); } .sym-sage { color: var(--sym-sage); } .sym-bronze { color: var(--sym-bronze); }
+.sym-oath { color: var(--sym-oath); } .sym-counter { color: var(--sym-counter); } .sym-quick { color: var(--sym-quick); } .sym-foul { color: var(--sym-foul); } .sym-faith { color: var(--sym-faith); } .sym-common { color: var(--sym-common); } .sym-spent { color: var(--accd); } .k-man { color: var(--acc2); }
 
 /* ---------- pictures: small pixel pictures, shown at whole multiples ---------- */
 .kit-pix { display: block; image-rendering: auto; } .kit-pix.whole { image-rendering: pixelated; }
@@ -120,7 +128,14 @@ img.pix { image-rendering: pixelated; display: block; }
 .c-type .ty { color: var(--k); }
 .c-box { display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .c-traits { font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--acc2); margin-bottom: 5px; }
-.c-text { text-wrap: balance; } .c-text i { color: var(--muted); }
+.c-text { text-wrap: balance; } .c-text .c-s { display: block; text-wrap: balance; } .fF:not(.len2, .len3, .len4) .c-s + .c-s { margin-top: 3px; }
+/* a number, its symbol and its word are one piece: a line never ends inside it */
+.pr { white-space: nowrap; } .pr .ic { width: .95em; height: .95em; vertical-align: -.13em; margin: 0 .17em; } .pr .ic:first-child { margin-left: 0; } .pr .ic:last-child { margin-right: 0; }
+/* a condition at the head of a line, and a line that stands under another */
+i.if { font-style: italic; color: var(--muted); } .fx-in { display: inline-block; width: 1.1em; }
+/* A text in lines (Kit.lines): one effect a line, its symbol in a column of its own; a line with no keyword has a small lozenge there. */
+ul.fx { list-style: none; margin: 0; padding: 0; text-align: left; } ul.fx li { display: grid; grid-template-columns: 1.35em minmax(0, 1fr); align-items: baseline; } ul.fx li + li { margin-top: .2em; } ul.fx li.under { padding-left: 1.35em; }
+ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .fx-i > i { display: inline-block; width: .3em; height: .3em; margin: 0 0 .2em .3em; background: var(--dim); transform: rotate(45deg); }
 /* A number that stands higher than usual is green, one that stands lower is red. A number that opens what changes it is underlined with dots. */
 .kw { font-weight: 600; color: var(--title); white-space: nowrap; } .n { color: #fff; } .n.up { color: var(--good); } .n.dn { color: var(--bad); } .n.txt { font: inherit; font-weight: 600; }
 /* a number among words: the numeral face, a little larger than the words, and without making its line any taller */
@@ -150,7 +165,7 @@ img.pix { image-rendering: pixelated; display: block; }
 .fF .c-cost b { color: #14171c; font-size: 28px; top: -1px; }
 /* the kind's mark: a square of the kind's deep colour, ruled in the kind's tone, with the kind's symbol in light metal */
 .fF .c-tico { display: grid; place-items: center; right: 6px; top: 6px; width: 28px; height: 28px; background: var(--kd); color: #ece6d8; font-size: 17px; box-shadow: inset 0 0 0 1px var(--k), inset 0 0 0 2px rgba(5, 6, 8, .5), -2px 2px 0 0 var(--cbg), -3px 3px 0 0 var(--kd); }
-.fF .c-tico .ic { color: inherit; stroke-width: 2; }
+.fF .c-tico .ic { color: inherit; }
 /* The panel holds the words: anchored to the foot, never shorter than the standard, taller when the words need it. It is dark, and the
    words on it are light. It begins where the picture ends (--seam, measured from the panel's top), and there lies one thin line in the
    kind's colour. A taller panel covers the foot of the picture. */
@@ -162,13 +177,15 @@ img.pix { image-rendering: pixelated; display: block; }
 .fF .c-name.long { font-size: 12.5px; } .fF .c-name.xlong { font-size: 11px; letter-spacing: .02em; gap: 5px; padding: 0 2px; }
 .fF.r3 .c-name::before, .fF.r3 .c-name::after, .fF.r4 .c-name::before, .fF.r4 .c-name::after { content: ''; flex: 1; height: 1px; } .fF .c-name::after { transform: scaleX(-1); }
 .fF .c-box { flex: 1; }
-.fF.len2 .c-win .kit-pix { margin-top: -16px; } .fF.len3 .c-win .kit-pix { margin-top: -32px; } .fF.len4 .c-win .kit-pix { margin-top: -46px; }
+.fF.len3 .c-win .kit-pix { margin-top: -20px; } .fF.len4 .c-win .kit-pix { margin-top: -40px; }
 /* a text too long for the usual type (more than ten lines of it) is set smaller, so that it stays inside the field: the card's words never run over its edge */
 .fF.len5 .c-text { font-size: 12px; line-height: 1.22; } .fF.len6 .c-text { font-size: 11px; line-height: 1.19; } .fF.len6 .c-panel { padding-top: 51px; } .fF.len6 .c-name { margin-bottom: 6px; }
 .fF .c-type { left: 0; right: 0; bottom: 22px; }
 .fF .c-set { left: 76px; bottom: 0; width: 64px; height: 28px; overflow: visible; }
 .fF .s-mask { fill: var(--cbg); } .fF .s-bez { fill: none; stroke: var(--bz); stroke-width: 1; stroke-linecap: square; }
 .fF .g1 { fill: color-mix(in srgb, var(--r) 55%, #fff); } .fF .g2 { fill: var(--r); } .fF .g3 { fill: color-mix(in srgb, var(--r) 76%, #000); } .fF .g4 { fill: color-mix(in srgb, var(--r) 50%, #000); }
+/* the mark of the school, before the word for the card's kind */
+.fF .c-school { flex: none; margin: -4px 0; font-size: 14px; line-height: 0; } .fF .c-school .ic { width: 1em; height: 1em; vertical-align: top; }
 .fF .c-corn { display: none; }
 /* no cost: it cannot be played */
 .fF .c-cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #56514e; }
@@ -230,6 +247,8 @@ img.pix { image-rendering: pixelated; display: block; }
     linear-gradient(color-mix(in srgb, var(--k) 82%, #0c0e12), color-mix(in srgb, var(--k) 82%, #0c0e12)) 50% 25px / 140px 1.3px no-repeat, linear-gradient(#040506, #040506) 50% 24.3px / 141px 2.6px no-repeat,
     var(--tx-stone, none) 40px 20px / 128px 128px, linear-gradient(#2c323b, #20242b); }
 .fF.fr-tablet .c-name { height: 18px; margin: 1px 18px 13px; padding: 0; text-shadow: 0 1px 0 rgba(0, 0, 0, .95), 0 -1px 0 rgba(255, 255, 255, .07); } .fF.fr-tablet.len6 .c-name { margin-bottom: 7px; } .fF.fr-tablet.len6 .c-panel { padding: 5px 5px 24px; } .fF.fr-tablet.len6 .c-type { bottom: 25px; } .fF.fr-tablet.len6 .c-text { line-height: 1.17; }
+/* five lines and more stand a little closer to the sill and to the foot, so that the fifth costs no picture */
+.fF.fr-tablet:is(.len2, .len3, .len4):not(.len6) .c-name { margin-bottom: 9px; } .fF.fr-tablet:is(.len2, .len3, .len4):not(.len6) .c-panel { padding-bottom: 29px; }
 .fF.fr-tablet .c-type { bottom: 27px; } .fF.fr-tablet .s-mask { fill: #171a20; stroke: #171a20; stroke-width: 1.8; } .fF.fr-tablet .s-bez { stroke-width: 1.4; }
 /* (the plain frame's rarity rules do not hold here: on the Tablet a card's rarity is the colour of its name and its stone) */
 .fF.fr-tablet .c-art::after { content: none; } .fF.fr-tablet .c-corn { display: none; }
@@ -246,7 +265,7 @@ img.pix { image-rendering: pixelated; display: block; }
 .cw .tag { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); z-index: 5; font: 600 9px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: #14171c; background: var(--acc); padding: 5px 10px 4px; border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px #e9cf94; white-space: nowrap; }
 .cw .tag.count { top: -14px; font: 600 14px/1 'Spectral', serif; letter-spacing: .02em; padding: 4px 9px 5px; }
 .cw .tag.foot { top: auto; bottom: -11px; } .cw .tag.red { background: #c5645a; box-shadow: inset 0 0 0 1px #eba59c; } .cw .tag.grey { background: #99948d; box-shadow: inset 0 0 0 1px #c4bfb8; }
-.cw .tag .ic { font-size: 11px; stroke-width: 2; vertical-align: -.2em; }
+.cw .tag .ic { font-size: 11px; vertical-align: -.2em; }
 /* face down */
 .cback { display: grid; place-items: center; width: 216px; height: 304px; border-radius: 3px; background-color: #111318; background-image: repeating-linear-gradient(45deg, transparent 0 15px, #20252d 15px 16px), repeating-linear-gradient(-45deg, transparent 0 15px, #20252d 15px 16px);
   box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge), inset 0 0 0 4px #8d7242, inset 0 0 0 8px #111318, inset 0 0 0 10px #5d4d2f; }
@@ -282,7 +301,7 @@ img.pix { image-rendering: pixelated; display: block; }
 .egems.mid { gap: 18px; padding: 7px 8px; } .egems.mid .egem { width: 24px; height: 24px; box-shadow: inset 0 0 0 1px #fbf0cf, inset 0 0 0 3px rgba(70, 52, 18, .62), 0 0 0 2px var(--edge); } .egems.mid .egem.spent { box-shadow: inset 0 0 0 2px #7a6238, inset 0 0 0 3px var(--edge), 0 0 0 2px var(--edge); }
 .egems { display: inline-flex; gap: 22px; padding: 9px 10px; } .egems.small { gap: 9px; padding: 4px 5px; } .egems.small .egem { width: 12px; height: 12px; box-shadow: inset 0 0 0 1px #fbf0cf, inset 0 0 0 2px rgba(70, 52, 18, .5), 0 0 0 1px var(--edge); } .egems.small .egem.spent { box-shadow: inset 0 0 0 1px #7a6238, 0 0 0 1px var(--edge); }
 .pips { display: inline-flex; gap: 5px; align-items: center; } .pips i { width: 9px; height: 9px; background: #d28a4a; box-shadow: 0 0 0 1px var(--edge); } .pips i.o { background: #0b0c10; box-shadow: inset 0 0 0 1px #6b5a48, 0 0 0 1px var(--edge); }
-.pips.big { gap: 4px; } .pips.big .ic { font-size: 22px; color: #e59a55; fill: #e59a5540; stroke-width: 1.5; } .pips.big .ic.o { color: #5d5146; fill: none; }
+.pips.big { gap: 4px; } .pips.big .ic { font-size: 22px; }
 .shield { position: relative; width: 64px; height: 72px; display: grid; place-items: center; } .shield svg { position: absolute; left: 0; top: 0; width: 64px; height: 72px; fill: #1f2f47; stroke: #8fa6c8; stroke-width: 1.9; stroke-linejoin: miter; paint-order: stroke fill; }
 .shield b { position: relative; font: 800 30px/1 var(--numc); font-feature-settings: 'lnum' 1; color: #fff; margin-top: -7px; } .shield.none svg { fill: #101318; stroke: #4b5868; } .shield.none b { color: #6f7b8b; }
 .lozenge { position: relative; width: 104px; height: 104px; display: grid; place-items: center; } .lozenge::before { content: ''; position: absolute; width: 74px; height: 74px; transform: rotate(45deg); background: linear-gradient(135deg, #efd9a0 50%, #c19a54 50%); border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px #fbf0cf, 0 0 0 3px #0f1115, 0 0 0 5px var(--ruled); }
@@ -330,7 +349,7 @@ img.pix { image-rendering: pixelated; display: block; }
 .kit-help.in { position: static; font-size: 1em; } .kit-help.in .w, .kit-help.in figure { box-shadow: none; background: #1d2129; }
 
 /* ---------- a sheet laid over the screen ---------- */
-.kit-veil { position: absolute; inset: 0; z-index: 200; background: rgba(8, 9, 12, .78); display: grid; place-items: center; }
+.kit-veil { position: absolute; inset: 0; z-index: 200; background: rgba(8, 9, 12, .78); display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; }
 .kit-sheet { max-width: 92%; max-height: 90%; display: flex; flex-direction: column; background: linear-gradient(var(--bg1), var(--bg2)); box-shadow: inset 0 0 0 1px var(--accd), 0 24px 60px #000d; padding: 22px 28px 26px; }
 .kit-sheet > header { display: flex; align-items: baseline; gap: 20px; border-bottom: 1px solid var(--accd); padding-bottom: 11px; margin-bottom: 18px; flex: none; } .kit-sheet > header .sub { flex: 1; } .kit-sheet > header .btn { width: auto; align-self: center; }
 .kit-sheet > .body { overflow: auto; min-height: 0; padding: 14px 6px 12px; scrollbar-color: var(--accd) transparent; }

@@ -18,9 +18,9 @@ Written on 2026-12-28. All work except the fight screen was paused on that day s
 |---|---|---|
 | Fight screen (toning, Plate frames, Tablet card border, rarity tiles, figure scaling, forecast order, the enemy's turn played out card by card) | **Done and committed** (a01033f, 6d17bc8) | section below |
 | Errands and Favour on the map | **Done and committed** (4586cfc) | `handover/errands-and-favour.md` (background) |
-| Symbols for schools and mechanics; effect lines | **Running** again: into the kit first, then the texts | `handover/symbols-and-effect-lines.md` |
+| Symbols for schools and mechanics; effect lines | **Done and committed**. Drawings in `drafts/symbols/symbols.js`, written into the kit by `to-kit.js`; how texts are marked stands in `play/game/WORDING.md` | `handover/symbols-and-effect-lines.md` (background) |
 | World bible; lore referenced in cards | First draft written: `design/world/LORE.md` and `NAMES.md`. Waits for the designer's choices (section 10 of `LORE.md`), then names and flavour go into the data and the picture prompts | `handover/world-bible.md` (background; the two files replace its working decisions) |
-| Enemy rounds, answers to long turns, Backstab | **Done and committed** (a732dac, 4586cfc); the Mirror and the Hierophant are being softened for long turns | section below |
+| Enemy rounds, answers to long turns, Backstab | **Done and committed** (a732dac, 4586cfc, b3c45ff) | section below |
 | Art Studio 0.3.0 | **Done and committed**; not yet run on Windows | section below |
 | Card picture prompts for the schools beyond the common cards | Not started, waits for a trial | section below |
 | Map follow-ups: fixed seats for named bosses, map names, removal of the old flow, thin pools | **Running** | section below |
