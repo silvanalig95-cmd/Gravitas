@@ -21,6 +21,8 @@ const CARDS = {
   hex: { name: 'Hex', type: 'curse', tier: 1, cost: 1, text: 'The enemy gains [3] **Hex**.' },
   hound: { name: 'The Hound', type: 'companion', tier: 1, cost: 1, text: 'Deal [6] and gain [6] **Guard**.' },
   wound: { name: 'Wound', type: 'burden', tier: 3, cost: null, text: 'Cannot be played. It takes a place in your hand until it is mended.' },
+  stand: { name: 'Here I Stand', type: 'guard', tier: 2, cost: 2, art: 'last-stand', traits: ['Oath', 'Once in a fight'], text: 'Gain [12] **Guard**. For the rest of the fight your **Guard** is kept from round to round, and you cannot yield.' },
+  yield: { name: 'False Yield', type: 'trick', tier: 2, cost: 0, art: 'smoke', traits: ['Foul', 'Once in a fight'], text: 'Only against an enemy that would take your yield. It has no **Guard** this round, your attacks deal [6] more this round, and you cannot yield in this fight.' },
   broken: { name: 'Broken Oath', type: 'burden', tier: 3, cost: null, art: 'vow', text: 'Cannot be played. You fought **Foul**, and it stays broken.' },
 };
 // The top edge of an arched card, by type: how far down the edge sits (px) at t = 0 (middle) … 1 (side).
@@ -38,9 +40,11 @@ function arch(type, w, h, k) { const f = ARCH[type], pts = []; k = k == null ? 1
   else for (let i = 0; i <= 44; i++) { const x = i / 44, t = Math.abs(2 * x - 1); pts.push([x * w, f(t) * k]); if (type === 'companion' && Math.abs(t - .8) < .012) pts.push([x * w, (x < .5 ? 44 : 58) * k]); }
   pts.push([w, h], [0, h]); return 'polygon(' + pts.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')'; }
 
+// How many lines the words need decides how far the panel rises over the picture (frame F only).
+function lenOf(c, text) { const plain = text.replace(/[*\[\]{}]|<[^>]+>/g, ''), lines = Math.ceil(plain.length / 28) + (c.traits ? 1 : 0); return lines <= 4 ? '' : lines <= 5 ? 'len2' : 'len3'; }
 function card(id, frame, o) { o = o || {}; const c = Object.assign({}, CARDS[id], o.card || {}), T = TYPE[c.type], f = frame || 'A';
   const sh = f === 'E' ? [` style="clip-path:${arch(c.type, 216, 304)}"`, ` style="clip-path:${arch(c.type, 213, 301, .985)}"`, ` style="clip-path:${arch(c.type, 202, 180, .96)}"`] : ['', '', ''];
-  return `<div class="cw ${o.cls || ''}"${o.style ? ` style="${o.style}"` : ''}>${o.tag ? `<span class="tag">${o.tag}</span>` : ''}<div class="card f${f} t-${c.type} r${c.tier}"${sh[0]}>
+  return `<div class="cw ${o.cls || ''}"${o.style ? ` style="${o.style}"` : ''}>${o.tag ? `<span class="tag">${o.tag}</span>` : ''}<div class="card f${f} t-${c.type} r${c.tier} ${lenOf(c, o.text || c.text)}"${sh[0]}>
     <div class="c-edge"${sh[1]}></div><div class="c-art"${sh[2]}><div class="c-win"><img src="${ART}${c.art || id}.png" alt=""></div></div><div class="c-fade"></div>
     <div class="c-cost ${c.cost == null ? 'none' : ''}"><b>${c.cost == null ? '–' : c.cost}</b></div><div class="c-tico">${ic(T[1])}</div>
     <div class="c-name ${c.name.length > 13 ? 'long' : ''}">${c.name}</div>
