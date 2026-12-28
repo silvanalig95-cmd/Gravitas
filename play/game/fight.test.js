@@ -15,7 +15,7 @@ X.use({ cards: {
   corpse: { name: 'Corpse', body: [40, 0], natures: ['dead'], deck: [['bite', 3]] }, drunk: { name: 'Drunk', body: [40, 0], deck: [['wound', 2]], plain: 'bite' }, archers: { name: 'Archers', body: [40, 0], deck: [['shot', 3]] }, boss: { name: 'Boss', body: [40, 0], deck: [['bite', 3]], turnAt: .5, turnLine: 'Enough.', turnFx: [['pace', 1]] },
   // enemies with cards at hand: one chosen card a round, the others drawn
   gapper: { name: 'Gapper', body: [80, 0], pace: 2, hand: ['bite', 'rest'], deck: [['rest', 2], ['snatch', 2]] }, lone: { name: 'Lone', body: [80, 0], pace: 1, hand: ['bite', 'rest'], mind: [['lostLast', 'rest'], 'bite'], deck: [['snatch', 3]] },
-  wheel: { name: 'Wheel', body: [80, 0], pace: 3, hand: ['bite', 'rest', 'shot'], mind: 'cycle', deck: [['rest', 4]] }, lancer: { name: 'Lancer', body: [80, 0], pace: 2, hand: ['bite'], mind: 'cycle', deck: [['couch', 1], ['rest', 3]] } } });
+  wheel: { name: 'Wheel', body: [80, 0], pace: 3, hand: ['bite', 'rest', 'shot'], mind: 'cycle', deck: [['rest', 4]] }, grower: { name: 'Grower', body: [40, 0], deck: [['bite', 2]], adds: [[2, 'shot', 2], [5, 'rest', 1]] }, lancer: { name: 'Lancer', body: [80, 0], pace: 2, hand: ['bite'], mind: 'cycle', deck: [['couch', 1], ['rest', 3]] } } });
 const me = (deck, o) => Object.assign({ seed: 7, me: { body: 30, max: 30, nerve: 2, nerveMax: 3, coin: 20, attr: {}, kit: {}, deck: deck.map(id => ({ id })) } }, o);
 const uid = (S, id) => { const c = S.fight.hand.find(c => c.id === id); assert(c, 'no ' + id + ' in hand'); return c.uid; };
 const five = id => Array(5).fill(id); let n = 0; const it = (name, f) => { try { f(); n++; } catch (e) { console.error('FAILED: ' + name + '\n  ' + e.message); process.exitCode = 1; } };
@@ -90,4 +90,6 @@ it('a card whose condition holds now is lit, and one whose condition does not ho
   assert.equal(X.lit(h('riposte'), S), true, 'the enemy attacks'); assert.equal(X.lit(h('third'), S), false); assert.equal(X.lit(h('boot'), S), false); assert.equal(X.lit(h('strike'), S), false, 'a card without a condition is never lit');
   X.play(S, uid(S, 'strike')); X.play(S, uid(S, 'strike')); assert.equal(X.lit(h('third'), S), true, 'two attacks played: it costs less now'); S.fight.foe.weak = 1; assert.equal(X.lit(h('boot'), S), true);
   const T = me(five('riposte')); X.begin(T, 'sleeper'); assert.equal(X.lit(T.fight.hand[0], T), false, 'the enemy does not attack'); });
+it('cards join an enemy’s deck from the level its data names', () => { const at = l => { const S = me(five('guard')); X.begin(S, 'grower', l); return S.fight.foe.list.slice().sort().join(' '); };
+  assert.equal(at(0), 'bite bite'); assert.equal(at(1), 'bite bite'); assert.equal(at(2), 'bite bite shot shot'); assert.equal(at(6), 'bite bite rest shot shot'); });
 console.log(`${n} checks passed`);

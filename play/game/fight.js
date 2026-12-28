@@ -227,7 +227,7 @@ function reveal(S) { const F = S.fight, f = F.foe; f.shown = []; let slot = hand
 function known(S) { const f = S.fight.foe, seen = (S.seen || {})[f.id] || [], all = !!(S.met && S.met[f.id] && !f.fresh), n = {}; for (const id of f.list) n[id] = (n[id] || 0) + 1;
   return Object.keys(n).map(id => { const hide = def(id).hidden && !seen.includes(id); return (all && !hide) || seen.includes(id) ? { id, n: n[id] } : { id: null, n: n[id] }; }).sort((a, b) => !a.id - !b.id); }
 
-function begin(S, id, lvl, terms) { const D = FOES[id]; if (!D) throw new Error('No such enemy: ' + id); lvl = lvl || 0; const b = D.body[0] + D.body[1] * lvl, list = D.deck.flatMap(([c, n]) => Array(n || 1).fill(c));
+function begin(S, id, lvl, terms) { const D = FOES[id]; if (!D) throw new Error('No such enemy: ' + id); lvl = lvl || 0; const b = D.body[0] + D.body[1] * lvl, list = D.deck.flatMap(([c, n]) => Array(n || 1).fill(c)); for (const [at, c, n] of D.adds || []) if (lvl >= at && CARDS[c]) list.push(...Array(n || 1).fill(c));   // cards that join its deck from a level on
   const T = terms || {}; if (T.extraBody && T.body == null) T.max = T.body = b + T.extraBody; if (T.deck) list.push(...T.deck);
   const F = S.fight = { heavies: 0, me: { guard: T.guard || 0, keep: false, hex: 0, bleed: 0, weak: 0, weakBy: RULES.weak }, round: 0, turn: null, nx: { effort: 0, draw: 0, guard: 0, once: 0, cut: 0 }, pw: { edge: 0 }, was: { lost: 0, attacked: false }, doom: [], litany: 0, guardPlayed: 0,
     draw: [], hand: [], discard: [], spent: [], ev: [], done: null, ask: null, uid: 1, terms: terms || null,
