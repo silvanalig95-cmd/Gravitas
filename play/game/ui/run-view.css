@@ -117,4 +117,4 @@ ul.out .mini { padding: 4px 9px 3px; }
 .rv-over { padding-top: 60px; } .rv-over .fl { font-size: 19px; }
 .tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; } .tally > div { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); padding: 14px 18px; display: grid; gap: 4px; }
 .tally span { font: 400 10px 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); } .tally b { font: 600 28px 'Cinzel', serif; color: var(--title); } .tally .score { box-shadow: inset 0 0 0 1px var(--acc); } .tally .score b { color: var(--acc2); }
-.menu { display: grid; gap: 12px; width: 340px; }
+.menu { display: grid; gap: 12px; width: 340px; } .menu.wide { width: 520px; } .menu p { margin: 0 0 6px; line-height: 1.45; } .menu p b { color: var(--title); font-weight: 600; }

@@ -167,14 +167,18 @@ function start(el, opts) {
   // ------------------------------------------------------------------------------------------------ the deck, laid out
   function deckSheet() { const order = { attack: 0, guard: 1, trick: 2, curse: 3, companion: 4, burden: 5 }, l = S.me.deck.slice().sort((a, b) => (order[X.def(a).type] - order[X.def(b).type]) || X.def(a).name.localeCompare(X.def(b).name));
     return K.sheet({ title: 'Your fight deck', sub: plural(l.length, 'card'), body: `<div class="kit-grid">${l.map(c => K.card(c, S)).join('')}</div>` }); }
+  function faultSheet() { return K.sheet({ title: 'The fight would not open', sub: 'A fault in the game, not in your play', close: false, body: `<div class="menu wide"><p>Your run is saved, with this fight still to be fought. The fault, for the report: <b>${esc(ui.fault)}</b></p>${K.btn('Try again', { attrs: 'data-do="retry"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
   function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the road', { attrs: 'data-close="1"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
 
   // ------------------------------------------------------------------------------------------------ drawing and doing
   function render() { if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
     const main = !S ? title() : S.over ? over() : S.phase === 'roads' ? roads() : S.phase === 'place' ? placeScreen() + modal() : '';
-    rv.className = 'rv' + (!S ? ' bare' : ''); rv.innerHTML = `<div class="rv-main">${main}</div>${S ? side() : ''}${ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'menu' ? menuSheet() : ''}`; K.paint(rv); }
+    rv.className = 'rv' + (!S ? ' bare' : ''); rv.innerHTML = `<div class="rv-main">${main}</div>${S ? side() : ''}${ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'menu' ? menuSheet() : ''}`; K.paint(rv); }
   function settle() { if (S) { if (S.over) store.clear(); else store.save(S); } if (S && S.fight && !S.fight.done) return openFight(); if (S && S.fight && S.fight.done) { R.fightOver(S); return settle(); } render(); }
   function openFight() { const pl = S.place, P = pl && D.places[pl.kind], T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none';
+    // a fault in the fight screen must never leave the player before a blank page: say so, keep the run, offer another try
+    try { mountFight(pl, P, T); } catch (e) { fight = null; [...el.children].forEach(c => { if (c !== rv) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
+  function mountFight(pl, P, T) {
     fight = root.FightView.mount(el, S, { art: opts.art, fast: !!opts.fast, you: { name: S.me.name, fig: S.me.fig }, place: pl ? { name: pl.name, src: opts.art('place', pl.kind) } : null,
       terms: T ? { name: T.name, rule: T.rule || T.line } : P && P.lawName ? { name: P.lawName, rule: P.law } : null, onEnd: closeFight }); }
   function closeFight() { const v = fight; fight = null; if (v) v.destroy(); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); if (S && S.fight && S.fight.done) R.fightOver(S); settle(); }
@@ -184,7 +188,8 @@ function start(el, opts) {
       case 'begin': S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero); ui.sel = null; return settle();
       case 'resume': S = store.load(); return settle();
       case 'title': S = null; ui.sheet = null; return render();
-      case 'abandon': store.clear(); S = null; ui.sheet = null; return render();
+      case 'retry': ui.fault = null; return settle();
+      case 'abandon': store.clear(); S = null; ui.sheet = null; ui.fault = null; return render();
       case 'deck': case 'menu': ui.sheet = k; return render();
       case 'road': R.takeRoad(S, i); ui.sel = null; break;
       case 'sel': if (ui.sel === i) { R.enter(S, i); ui.sel = null; break; } ui.sel = i; return render();
@@ -199,8 +204,8 @@ function start(el, opts) {
       case 'buy': R.buy(S, i); break;
       default: return; }
     settle(); }
-  rv.addEventListener('click', e => { const c = e.target.closest('[data-close]'); if (c && (c.dataset.close !== 'veil' || e.target === c)) { ui.sheet = null; return render(); } const d = e.target.closest('[data-do]'); if (d && !d.disabled) act(d.dataset.do); });
-  doc.addEventListener('keydown', e => { if (fight || !rv.isConnected) return; if (e.key === 'Escape' && ui.sheet) { ui.sheet = null; render(); } });
+  rv.addEventListener('click', e => { const c = e.target.closest('[data-close]'); if (c && (c.dataset.close !== 'veil' || e.target === c)) { if (ui.fault) return; ui.sheet = null; return render(); } const d = e.target.closest('[data-do]'); if (d && !d.disabled) act(d.dataset.do); });
+  doc.addEventListener('keydown', e => { if (fight || !rv.isConnected) return; if (e.key === 'Escape' && ui.sheet && !ui.fault) { ui.sheet = null; render(); } });
   let sizing = 0; root.addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => { if (!fight) render(); }, 90); });
   render();
   return { get state() { return S; }, set state(s) { S = s; settle(); }, get fight() { return fight; }, render, act, closeFight };
