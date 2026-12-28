@@ -1,0 +1,104 @@
+{
+  "v": 1,
+  "note": "What each finished picture was painted with, so that it can be painted again. Written by Gravitas Art Studio; not to be edited by hand.",
+  "pictures": {
+    "hero/sellsword": {
+      "seed": 3169848223,
+      "prompt": "dark_fantasy_illustration A full-length view of a sellsword, a lean wiry man in a studded leather jack and a short hooded cape, the hood up over a scarred unshaven jaw, a short sword in his right hand and a long dagger low in his left, a fat purse at his belt, standing easy in the yard of a roadside inn at dusk, with a lit doorway and a hanging lantern dim behind him under a dull red evening sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Loose, watchful, and for hire. Warm lantern light from behind, and the last red of the day along both blades. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a sellsword, a lean wiry man in a studded leather jack and a short hooded cape, the hood up over a scarred unshaven jaw, a short sword in his right hand and a long dagger low in his left, a fat purse at his belt",
+      "setting": "standing easy in the yard of a roadside inn at dusk, with a lit doorway and a hanging lantern dim behind him under a dull red evening sky",
+      "mood": "Loose, watchful, and for hire. Warm lantern light from behind, and the last red of the day along both blades.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 1,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "painted": "2026-12-28T19:00:37Z",
+      "keep": [
+        512,
+        768
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ]
+    },
+    "hero/sworn": {
+      "seed": 1186135805,
+      "prompt": "dark_fantasy_illustration A full-length view of a sworn knight, a tall broad-shouldered man in worn mail and a faded blue surcoat, a black mourning band on one arm, an open helm shadowing his eyes, a tall shield braced on his left arm and a longsword held low in his right hand, standing on the steps of a burned-out keep at dawn, with a broken gate tower dim behind him under a pale gold morning sky with thin cloud. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Steadfast and grave, a man still keeping his word. Low clear dawn light from the left catches the mail and the shield rim. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a sworn knight, a tall broad-shouldered man in worn mail and a faded blue surcoat, a black mourning band on one arm, an open helm shadowing his eyes, a tall shield braced on his left arm and a longsword held low in his right hand",
+      "setting": "standing on the steps of a burned-out keep at dawn, with a broken gate tower dim behind him under a pale gold morning sky with thin cloud",
+      "mood": "Steadfast and grave, a man still keeping his word. Low clear dawn light from the left catches the mail and the shield rim.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 1,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "painted": "2026-12-28T19:00:05Z",
+      "keep": [
+        512,
+        768
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ]
+    }
+  }
+}
