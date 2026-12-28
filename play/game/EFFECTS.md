@@ -1,0 +1,59 @@
+# The card language
+
+Cards and enemies are data that `fight.js` runs. The player and the enemy use the same language, so an enemy can hold a card the player could own. `fight.test.js` shows small working examples.
+
+## A card
+
+```js
+strike: { name: 'Strike', type: 'attack', cost: 1, tier: 0, school: 'common', text: 'Deal {a7}.', fx: [['hit', 7]],
+          up: { text: 'Deal {a10}.', fx: [['hit', 10]] } }
+```
+
+- `type`: attack, guard, curse, trick, companion, burden. `tier`: 0 common to 4 mythic. `cost`: 0 to 3, or `null` (cannot be played).
+- `text`: numbers that grow with the character are written `{a7}` attack, `{g7}` Guard, `{h4}` Hex, `{c5}` companion, `{f6}` Fear. Fixed numbers are written `[4]`, keywords `**Bleed**`.
+- `traits`: any of `held`, `once` (gone for the fight), `used` (gone for good), `oath`, `foul`, `litany`.
+- `up`: only the fields that change.
+- Optional: `unplayed` (effects if still in hand at the end of the round), `onDraw`, `thrown` (when Nerve throws it), `cheaper: [question, cost]`, `needs: question` with `needsText`.
+- Enemy cards only: `wind: 'cardId'` (this card winds up, and that one is shown next round), `spoil: 10` (losing that much Body this round stops it), `counter: 2` (each card that strikes it costs you 2), `hidden: true` (never listed until seen).
+
+## Effects: `fx` is a list
+
+| Effect | Does |
+|---|---|
+| `['hit', n, {times, pierce, through, holy, dead2}]` | Deal n. `pierce` ignores Armour, `through` ignores Guard, `dead2` doubles against the Dead |
+| `['guard', n]` `['keep']` `['guardNext', n]` | Guard now; Guard stays for the next round; Guard next round |
+| `['hex', n]` `['hexTimes', k]` `['hexNow']` | Hex ticks every round through Guard |
+| `['bleed', n]` `['bleedTimes', k]` `['bleedNow']` | Bleed is lost when the bleeder attacks, then halves |
+| `['fear', n]` `['weak', rounds]` `['stall']` `['spoil']` | Fear raises the point where it breaks; Weakened attacks lose 6; Stall skips its round; Spoil stops a wind-up |
+| `['cut', n]` `['cutNext', n]` `['cutFight', n]` | The enemy's attacks lose n: this round, next round, for the fight |
+| `['edge', n]` `['once', n]` `['onceNext', n]` `['guardOnce', n]` | All your attacks this round +n; your next attack +n; first attack next round +n; next guard card +n |
+| `['heal', n]` `['pay', n]` `['coin', n]` `['nerve', n]` | Heal; lose Body; coin; Nerve |
+| `['draw', n]` `['effort', n]` `['effortNext', n]` `['drawNext', n]` | Cards and Effort, now or next round |
+| `['fetch', type, n]` `['again', type]` `['discard', n]` | Take a type from the draw pile; put the last of a type back on top; choose cards to discard |
+| `['burden', id, lasting]` `['toss', id]` `['mend', id]` | Put a burden in the player's deck (for good if lasting); remove one from the hand for the fight; for good |
+| `['breakGuard', n?]` `['breakNow']` `['doom', rounds, n]` | Remove its Guard; it breaks if it can; n damage after some rounds |
+| `['litany', n]` `['turn', key, value]` `['power', key, n]` | See below |
+| `['if', question, [then], [else]]` `['chance', p, [won], [lost]]` | |
+| `['rage', n]` `['bonus', n]` `['pace', n]` `['addCard', id, n]` | Enemy only: rage counter; all its attacks +n for good; more cards a round; shuffle cards into its deck |
+
+`turn` keys (this round): `cap` (lose at most n Body), `spared` (a killing blow leaves 1), `untouched`, `hexOnHit`, `noHeal` (the enemy cannot heal), `noWound`, `salt` (Bleed does not halve), `blessed`.
+`power` keys (rest of the fight): `edge`, `guard` (each round), `keep` (Guard never fades), `noGuard`, `bleedOnHit`, `caltrops`, `firstAttack` (first attack costs n less), `calm` (Effort when Nerve is spent), `scar` (Body lost before a Wound), `noYield`.
+
+## Growing numbers
+
+`[6, 'wounds', 4, 16]` is 6, plus 4 for each Wound, at most 16 more. Counters: `wounds`, `woundsHand`, `burdens`, `burdensHand`, `dreadHand`, `oaths`, `companionsHand`, `attacks`, `played`, `litany`, `nerve`, `missing` (Body lost), `round`, `gone` (rounds passed), `guard`, `theirGuard`, `theirHex`, `theirBleed`, `theirFear`, `reached` (Body taken this round), `held` (rounds held), `coin`, and for enemies `rage`, `men` (men left in a band).
+
+## Questions
+
+`'foeAttacks'`, `'foeIdle'`, `'foeWinding'`, `'foeNoGuard'`, `'foeHalf'`, `'foeBleeding'`, `'attacked'`, `'guarded'`, `'reached'`, `'lostLast'`, `'tookNoneLast'`, `'nerveSpent'`, `'firstRound'`, `'lastCard'`, `'woundHand'`, `'dreadHand'`, `'companionPlayed'`, `'companionHand'`, `'heavyPlayed'`, `'noAttack'`, `'onlyLitany'`, `'dead'`; for enemies `'youGuard'`, `'youNoGuard'`, `'youHurt'`, `'foeHurt'`. `'!x'` is not x, a list means all of them, `{ guard: 10 }` means a counter is at least 10, `{ body: 12 }` means your Body is 12 or less, `{ shows: 15 }` means it shows a blow of 15 or more.
+
+## An enemy
+
+```js
+poacher: { name: 'The Poacher', stage: 0, line: '…', habit: '…', body: [40, 6], breakAt: 8, armour: 0, natures: [], pace: 1, grow: 1,
+           deck: [['snapshot', 3], ['nock', 2], ['guard', 1]], opens: 'snapshot', yields: 'He takes half your purse.', signature: 'snapshot', trophy: 'poachersshot' }
+```
+
+`body: [base, per level]`. Every attack gains `grow` a level. `pace` cards are drawn and shown each round; `paceAt: 3` adds one from level 3. `natures`: `dead`, `bodiless`, `fearless`, `mindless`, `serves`. `band: 3` makes three men with one Body. A boss may change once: `turnAt: .5, turnLine: '…', turnFx: [['pace', 1]]`.
+
+If a card needs something that is not here, leave its `fx` out and add `wants: 'what the engine would need'`.
