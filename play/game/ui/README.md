@@ -6,7 +6,7 @@ Plain JS, CSS and HTML. No build step, no network: everything works from the fil
 | --- | --- |
 | `kit.css`, `kit.js` | The kit, global `Kit`: the card, symbols, hover explanations, values, bars, buttons, sheets. Knows no screen. |
 | `fight-view.css`, `fight-view.js` | The fight screen, global `FightView`. |
-| `fonts/` | Cinzel (titles) and Spectral (text), loaded by `kit.css`. |
+| `fonts/` | Cinzel (titles), Spectral (text) and Bitter ExtraBold (the numbers read at a glance: what a card costs, the Effort left), loaded by `kit.css`. All three are under the SIL Open Font License. |
 | `../dev-fight.html` | A page with stand-in cards and enemies to try the fight screen. |
 
 Load order: `fight.js`, then `kit.js`, then the screens. `kit.css` before the screens' own styles.
@@ -124,7 +124,7 @@ away and then calls `onEnd(how)`; calling `view.destroy()` again does no harm.
 `fast` (may be set).
 
 Input is locked while something plays; a click, Space, Enter or Esc skips it. `prefers-reduced-motion` turns animation off. Keys: `1` to `9` play a
-card, `E` ends the round, `N` steels yourself, `Esc` closes a sheet.
+card, `E` or the space bar ends the round, `N` steels yourself, `Esc` closes a sheet.
 
 Things that give way when there is no room, so that nothing lies across anything else:
 

@@ -170,7 +170,7 @@ function table() {
     <h3>You</h3><div class="you">${Kit.val('body', `${m.body} / ${m.max}`, { label: 'Body' })}${Kit.val('nerve', `${m.nerve} / ${m.nerveMax}`, { label: 'Nerve' })}${Kit.val('coin', m.coin, { label: 'coin' })}${wounds ? Kit.val('wound', wounds, { label: wounds === 1 ? 'Wound' : 'Wounds' }) : ''}
       <button type="button" class="opt" data-do="rest">Rest<small>Body and Nerve restored</small></button><button type="button" class="opt" data-do="new">A new character<small>Nothing seen, nobody met</small></button>
       <button type="button" class="opt${pick.fast ? ' on' : ''}" data-do="fast">No animation</button></div>
-    <div class="go"><button type="button" class="btn" data-do="start">Fight</button><span class="t-label">In a fight: 1 to 9 play a card · E ends the round · N steels you · a click skips what is moving</span></div>
+    <div class="go"><button type="button" class="btn" data-do="start">Fight</button><span class="t-label">In a fight: 1 to 9 play a card · E or Space ends the round · N steels you · a click skips what is moving</span></div>
   </div></div>`;
 }
 function gallery() {

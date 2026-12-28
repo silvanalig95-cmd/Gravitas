@@ -185,21 +185,51 @@ function changed(base, up) { const B = base.match(SENT) || [], shape = s => s.re
 const IMGS = new Map(); let ZOOM = 1;
 function load(src) { let r = IMGS.get(src); if (!r) { r = { img: new Image(), ok: null, wait: new Set() }; IMGS.set(src, r);
   r.img.onload = () => { r.ok = true; r.wait.forEach(draw); r.wait.clear(); }; r.img.onerror = () => { r.ok = false; r.wait.forEach(draw); r.wait.clear(); }; r.img.src = src; } return r; }
+// What never changes is drawn into the picture once. A CSS filter on the element would do the same work again for every frame of
+// every animation near it, which is what made the fight screen slow.
+//   data-fx="dusk": a bright picture is darkened where it is bright, so that figures and cards stand out before it. The local
+//   brightness is taken on a coarse grid and spread widely (a third of the width, half of the height); the brighter it is, the
+//   more the picture is turned down there. Where the browser will not let a picture's points be read (a page opened from a
+//   file), the picture gets the class fx-live and the style sheet may run a filter on it instead.
+const GAIN = [1, 1, .8, .65, .54, .45, .39, .34, .3, .27, .24];
+function dusked(r) { if (r.dusk !== undefined) return r.dusk; const w = r.img.naturalWidth, h = r.img.naturalHeight; r.dusk = null;
+  try { const c = doc.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(r.img, 0, 0); const d = g.getImageData(0, 0, w, h), p = d.data;
+    const gw = Math.min(w, 48), gh = Math.min(h, 24), num = new Float64Array(gw * gh), den = new Float64Array(gw * gh);
+    for (let y = 0; y < h; y++) { const gy = Math.min(gh - 1, Math.floor(y * gh / h)); for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, a = p[i + 3] / 255, k = gy * gw + Math.min(gw - 1, Math.floor(x * gw / w)); num[k] += (.2126 * p[i] + .7152 * p[i + 1] + .0722 * p[i + 2]) / 255 * a; den[k] += a; } }
+    const blur = (src, n, m, sig, across) => { const out = new Float64Array(src.length), wt = []; for (let k = 0; k < n; k++) wt.push(Math.exp(-k * k / (2 * sig * sig)));
+      for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { let v = 0; for (let q = 0; q < n; q++) v += src[across ? j * n + q : q * m + j] * wt[Math.abs(q - i)]; out[across ? j * n + i : i * m + j] = v; } return out; };
+    const N = blur(blur(num, gw, gh, .3 * gw, true), gh, gw, .5 * gh, false), D = blur(blur(den, gw, gh, .3 * gw, true), gh, gw, .5 * gh, false), lum = new Float64Array(gw * gh); for (let k = 0; k < lum.length; k++) lum[k] = D[k] > 0 ? N[k] / D[k] : 0;
+    for (let y = 0; y < h; y++) { const fy = Math.max(0, Math.min(gh - 1, (y + .5) * gh / h - .5)), y0 = Math.floor(fy), y1 = Math.min(gh - 1, y0 + 1), ty = fy - y0;
+      for (let x = 0; x < w; x++) { const fx = Math.max(0, Math.min(gw - 1, (x + .5) * gw / w - .5)), x0 = Math.floor(fx), x1 = Math.min(gw - 1, x0 + 1), tx = fx - x0;
+        const v = (lum[y0 * gw + x0] * (1 - tx) + lum[y0 * gw + x1] * tx) * (1 - ty) + (lum[y1 * gw + x0] * (1 - tx) + lum[y1 * gw + x1] * tx) * ty, t = Math.max(0, Math.min(1, v)) * 10, k = Math.min(9, Math.floor(t)), gain = GAIN[k] + (t - k) * (GAIN[k + 1] - GAIN[k]), i = (y * w + x) * 4;
+        p[i] *= gain; p[i + 1] *= gain; p[i + 2] *= gain; } }
+    g.putImageData(d, 0, 0); r.dusk = c; } catch (e) { r.dusk = null; }
+  return r.dusk; }
+// A figure's outline (2 points wide, in the bronze of the frames) and the shadow it throws, on a canvas of their own behind it.
+const HALO = 34, HALO_BELOW = 46;   // room for them around the figure, in points: at the sides and above, and below
+function halo(hc, img, cv, on) { const mul = +cv.dataset.mul || 1, W = img.naturalWidth * mul, H = img.naturalHeight * mul, s = Math.max(1, Math.min(4, on / mul)), key = `${img.src}|${W}|${H}|${s.toFixed(2)}`; if (hc._key === key) return; hc._key = key;
+  const cw = Math.ceil((W + 2 * HALO) * s), ch = Math.ceil((H + HALO + HALO_BELOW) * s); hc.width = cw; hc.height = ch; hc.style.cssText = `left:${-HALO}px;top:${-HALO}px;width:${cw / s}px;height:${ch / s}px`;
+  const t = doc.createElement('canvas'); t.width = cw; t.height = ch; const tg = t.getContext('2d'); tg.imageSmoothingEnabled = false; tg.drawImage(img, HALO * s, HALO * s, W * s, H * s);
+  tg.globalCompositeOperation = 'source-in'; tg.fillStyle = (root.getComputedStyle(hc).getPropertyValue('--accd') || '').trim() || '#7a6238'; tg.fillRect(0, 0, cw, ch);
+  const o = doc.createElement('canvas'); o.width = cw; o.height = ch; const og = o.getContext('2d'), d = 2 * s; for (const dx of [-d, 0, d]) for (const dy of [-d, 0, d]) og.drawImage(t, dx, dy);
+  const g = hc.getContext('2d'); g.clearRect(0, 0, cw, ch); g.shadowColor = 'rgba(0, 0, 0, .7)'; g.shadowBlur = 18 * s; g.shadowOffsetY = 10 * s; g.drawImage(o, 0, 0); }
 function draw(cv) { if (!cv.isConnected) return; const r = load(cv.dataset.src); if (r.ok === null) { r.wait.add(cv); return; }
-  if (!r.ok) { if (cv.parentNode) { cv.parentNode.classList.add('noart'); cv.remove(); } return; }
+  const hc = cv.previousElementSibling && cv.previousElementSibling.classList.contains('kit-halo') ? cv.previousElementSibling : null;
+  if (!r.ok) { if (cv.parentNode) { cv.parentNode.classList.add('noart'); if (hc) hc.remove(); cv.remove(); } return; }
   const sw = r.img.naturalWidth, sh = r.img.naturalHeight, dpr = root.devicePixelRatio || 1, on = cv.getBoundingClientRect().width * dpr / sw, m = Math.max(on, (+cv.dataset.mul || 1) * ZOOM * dpr), b = Math.max(1, Math.min(10, Math.ceil(m - .02)));
-  if (cv.width !== sw * b || cv.height !== sh * b || !cv._drawn) { cv.width = sw * b; cv.height = sh * b; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(r.img, 0, 0, sw * b, sh * b); cv._drawn = true; }
-  cv.classList.toggle('whole', Math.abs(on - b) < .02); }
+  if (cv.width !== sw * b || cv.height !== sh * b || !cv._drawn) { let from = r.img; if (cv.dataset.fx === 'dusk') { const k = dusked(r); if (k) from = k; cv.classList.toggle('fx-live', !k); }
+    cv.width = sw * b; cv.height = sh * b; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(from, 0, 0, sw * b, sh * b); cv._drawn = true; }
+  cv.classList.toggle('whole', Math.abs(on - b) < .02); if (hc && on > 0) halo(hc, r.img, cv, on); }
 function paint(el) { if (!el || el.nodeType !== 1) return; if (el.matches('canvas.kit-pix')) draw(el); else el.querySelectorAll('canvas.kit-pix').forEach(draw); }
 if (doc && root.MutationObserver) {
   new MutationObserver(list => { for (const m of list) for (const n of m.addedNodes) paint(n); }).observe(doc.documentElement, { childList: true, subtree: true });
   doc.addEventListener('transitionend', e => { if (e.propertyName === 'transform' || e.propertyName === 'scale') paint(e.target); }, true);
 }
 // a picture w × h points large, shown at a multiple
-const pix = (src, w, h, mul, cls) => `<canvas class="kit-pix${cls ? ' ' + cls : ''}" data-src="${esc(src)}" data-mul="${mul}" width="${w}" height="${h}" style="width:${w * mul}px;height:${h * mul}px"></canvas>`;
+const pix = (src, w, h, mul, cls, fx) => `<canvas class="kit-pix${cls ? ' ' + cls : ''}" data-src="${esc(src)}" data-mul="${mul}"${fx ? ` data-fx="${fx}"` : ''} width="${w}" height="${h}" style="width:${w * mul}px;height:${h * mul}px"></canvas>`;
 // a standing figure, 96 × 128 points. Without a picture: an empty niche.
 function figure(id, mul, o) { o = o || {}; mul = mul || 2; const w = o.w || 96, h = o.h || 128, src = o.src !== undefined ? o.src : id == null ? null : CFG.art('figure', id);
-  return `<span class="kit-fig${src ? '' : ' noart'}${o.cls ? ' ' + o.cls : ''}" style="width:${w * mul}px;height:${h * mul}px">${src ? pix(src, w, h, mul) : ''}</span>`; }
+  return `<span class="kit-fig${src ? '' : ' noart'}${o.cls ? ' ' + o.cls : ''}" style="width:${w * mul}px;height:${h * mul}px">${src ? '<canvas class="kit-halo" width="1" height="1" aria-hidden="true"></canvas>' + pix(src, w, h, mul) : ''}</span>`; }
 
 // ---------------------------------------------------------------------------------------------------------------- the card
 const TYPE = { attack: ['Attack', 'fight'], guard: ['Guard', 'guard'], trick: ['Trick', 'trick'], curse: ['Curse', 'hex'], companion: ['Companion', 'companion'], burden: ['Burden', 'burden'] };
