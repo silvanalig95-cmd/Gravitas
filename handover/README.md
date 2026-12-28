@@ -16,17 +16,17 @@ Written on 2026-12-28. All work except the fight screen was paused on that day s
 
 | Task | State | Note |
 |---|---|---|
-| Fight screen (toning, Plate frames, Tablet card border, rarity tiles, figure scaling, forecast order; then the enemy's turn played out card by card) | **Running**, not paused | section below |
-| Errands and Favour on the map | Paused; rules written, screens not started, one test run fails; code kept as `handover/errands-wip.patch` | `handover/errands-and-favour.md` |
-| Symbols for schools and mechanics; effect lines | Paused; drafts and seven sheets in `drafts/symbols/` (sheets in `drafts/symbols/sheets/`), not yet shown to the designer | `handover/symbols-and-effect-lines.md` |
-| World bible; lore referenced in cards | Paused; the concordance of existing names is done, `LORE.md` and `NAMES.md` are not started, premises and ties exist only in the note | `handover/world-bible.md` |
+| Fight screen (toning, Plate frames, Tablet card border, rarity tiles, figure scaling, forecast order, the enemy's turn played out card by card) | **Done and committed** (a01033f, 6d17bc8) | section below |
+| Errands and Favour on the map | **Running** again since the evening of 2026-12-28 | `handover/errands-and-favour.md` |
+| Symbols for schools and mechanics; effect lines | **Running** again: into the kit first, then the texts | `handover/symbols-and-effect-lines.md` |
+| World bible; lore referenced in cards | First draft written: `design/world/LORE.md` and `NAMES.md`. Waits for the designer's choices (section 10 of `LORE.md`), then names and flavour go into the data and the picture prompts | `handover/world-bible.md` (background; the two files replace its working decisions) |
 | Enemy rounds (a hand and a rule per enemy) | **Done and committed** (a732dac); follow-ups open | section below |
 | Art Studio 0.2.0 | **Done and committed** (59151dc); 0.3 not started | section below |
 | Card picture prompts for the schools beyond the common cards | Not started, waits for a trial | section below |
 | Map follow-ups | Open | section below |
 | Gathered small notes | Open | section below |
 
-## Fight screen (running)
+## Fight screen (done)
 
 Owner files: `play/game/ui/fight-view.js`, `fight-view.css`, `kit.js`, `kit.css`, `play/game/index.html`, `dev-fight.html`, `pack.js`. Committed so far: dark cards with a four-to-three picture, cleared stage, forecast row, enemy sheet on key E, Space ends the round (dd7a586).
 

@@ -132,7 +132,7 @@ const SUBJECTS = [
     re: Wi('lammas|michaelmas|martinmas|candlemas|yule|easter|lent|advent|whitsun|midsummer|midwinter|all souls|all hallows|feast|fast day|sunday|sabbath|harvests?|winter|first frost|froze|frozen|thaw|sun does not come up|long night|one night a year|third winter|what the year has finished with|by spring|until spring|before the snow goes|harder frost') },
   { group: 'Beyond the map', title: 'What lies outside the continent', map: false, cat: true,
     reads: 'Almost nothing, and that is itself a fact: the world of the game is this one land. Three hints of an elsewhere: a sledge camp sells “things from across the water that nobody here can name”; a pilgrim “has been to the far shrine twice”; raiders “use the ice as you do”. The reavers came from somewhere. No other country is named.',
-    re: Wi('across the water|far shrine|from over the sea|over the sea|foreign|outland\\w*|the ice as you do|from across|nobody here can name|strangers? from') },
+    re: Wi('across the water|far shrine|from over the sea|over the sea|foreign|outland\\w*|the ice as you do|nobody here can name|strangers? from') },
 ];
 
 // ---------------------------------------------------------------------------------------------------------------------

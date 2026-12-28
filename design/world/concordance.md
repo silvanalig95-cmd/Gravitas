@@ -38,7 +38,7 @@ Three sources, never mixed:
 - **The year**
   - Named days, seasons and weather (31)
 - **Beyond the map**
-  - What lies outside the continent (6)
+  - What lies outside the continent (5)
 - **Registers**
   - Every enemy in the game
   - Named gear, followers and traits
@@ -977,7 +977,6 @@ Three sources, never mixed:
 **In the catalogue only (not in the build; a store to pick from)**
 
 - state of a place Occupied, line: “Foreign banners, and a curfew nobody will explain.”
-- event Beggars at the Gate, line: “Forty beggars, and every one can hear a purse from across the street.”
 
 
 ## Registers
