@@ -196,7 +196,10 @@ const fights = fx => (fx || []).some(e => e[0] === 'fight' || (e[0] === 'chance'
 // role: 'fight' an ordinary enemy of the land, 'elite' one of its gatekeepers, 'lord' the land's lord. In a land held by one enemy all three are that enemy.
 // the lord whose own seat a site is, or null: { [seat]: enemy } of the world, as far as the enemy is in the data
 const seated = c => { const id = ((c.W || {}).lords || {})[c.site.id]; return id && c.DATA.foes[id] && own(c) ? id : null; };
-function lordOf(c) { const first = own(c) && world(c.W).lands.get(c.site.land).find(s => s.kind === 'lord'), at = first && first.id !== c.site.id ? context(c.W, first, c.DATA) : c;   // every stronghold of a land is its one lord's
+const lordsGround = c => { const first = own(c) && world(c.W).lands.get(c.site.land).find(s => s.kind === 'lord'); return first && first.id !== c.site.id ? context(c.W, first, c.DATA) : c; };   // every stronghold of a land is its one lord's
+// The proper name of the lord who holds this seat: a boss has one (`called`), or several where more than one man of the kind may be met in a run.
+const calledOf = (c, E) => (E.called || []).length ? pick(draw(lordsGround(c).seed, 'called'), E.called) : null;
+function lordOf(c) { const at = lordsGround(c);
   const his = seated(at); if (his) return his; const bound = Object.values((c.W || {}).lords || {}), free = at.K.lord.filter(id => !bound.includes(id));   // a lord with a seat of its own is dealt to no other
   return pick(draw(at.seed, 'lord'), here(at, free.length ? free : at.K.lord)); }
 function fight(c, role) { const K = c.K, F = c.DATA.foes, r = draw(c.seed, role), P = c.P; let pool = role === 'lord' ? K.lord : role === 'elite' ? K.elite : K.fight, up = role === 'elite' && !K.one ? 1 : 0;
@@ -204,7 +207,8 @@ function fight(c, role) { const K = c.K, F = c.DATA.foes, r = draw(c.seed, role)
   const foe = role === 'lord' ? lordOf(c) : pick(r, here(c, pool)), E = F[foe], odds = (TERM_ODDS[role] || [])[c.danger] || 0, terms = K.one ? [] : c.T.terms[K.family] || [];
   const term = terms.length && r() < odds ? pick(r, terms) : null, grounds = role === 'lord' ? [P.wayoutAt] : role === 'elite' ? [P.gateAt] : (P.fightsAt || []).length ? P.fightsAt : [P.gateAt];
   const holds = role === 'lord' ? `A fight against ${E.name}, the lord of this land.` : role === 'elite' && up ? `A fight against ${E.name}, a stronger enemy of this land. The enemy is ${plural(up, 'level')} above the others. A win pays more coin and offers better cards.` : `A fight against ${E.name}.`;
-  return { title: E.name, holds: holds + (term ? ` A condition lies on this fight: ${term.name}.` : ''), where: pick(r, grounds.filter(Boolean)) || null, line: role === 'lord' ? E.line || null : null, who: E.fig || null,
+  const called = role === 'lord' ? calledOf(c, E) : null;
+  return { title: called || E.name, called, holds: holds + (term ? ` A condition lies on this fight: ${term.name}.` : ''), where: pick(r, grounds.filter(Boolean)) || null, line: role === 'lord' ? E.line || null : null, who: E.fig || null,
     foe, level: c.level + up, up, role: role === 'lord' ? 'boss' : role, term: term ? term.id : null, pays: pays(role, c.prize, c.band), trophy: E.trophy && (c.DATA.cards || {})[E.trophy] ? E.trophy : null }; }
 
 // ---- events ----

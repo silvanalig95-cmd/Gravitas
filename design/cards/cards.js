@@ -297,9 +297,9 @@ c('quick', 'insidereach', 'Inside His Reach', 'trick', 2, 1, 'This round, your a
 // legendary
 c('quick', 'nevertwice', 'Never Twice in One Place', 'trick', 3, 0, 'Gain [1] Effort. Draw [1] card for each attack you have made this round (up to [5]).', [['effort', 1], ['draw', [0, 'attacks', 1, 5]]],
   ['Gain [1] Effort. Draw [1] card for each attack you have made this round (up to [5]). Your attacks deal [2] more damage this round.', [['effort', 1], ['draw', [0, 'attacks', 1, 5]], ['edge', 2]]],
-  { cond: true, best: true, f: 'The second hand of the round, dealt by the first.' });
+  { cond: true, best: true, f: 'Taught by Aelfwyn of Ormbrook, in a loft above the fish market.' });
 c('quick', 'thousand', 'A Thousand Cuts', 'trick', 3, 1, 'Once in a fight. For the rest of the fight, each attack you make in a round deals [2] more damage than your attack before it.', [['power', 'chain', 2]], { cost: 0 },
-  { f: 'No one of them would have killed him.' });
+  { f: 'Earl Leofric had thirty wounds at Sable Lea, and none was mortal.' });
 
 // ---- CURSE ----------------------------------------------------------------------------------------------------------
 school('curse', { name: 'The Evil Eye', attr: 'wits', keyword: 'hex', first: 'curse',
@@ -399,10 +399,10 @@ c('blood', 'sharewound', 'Share the Wound', 'attack', 2, 1, 'Deal {a7}. If you h
   { cond: true, best: true, f: 'Here. You carry it for a while.' });
 // legendary
 c('blood', 'pastcaring', 'Past Caring', 'trick', 3, 1, 'Once in a fight. For the rest of the fight, you cannot get a Wound, and your attacks deal [3] more damage.', [['power', 'scar', 99], ['power', 'edge', 3]],
-  { cost: 0 }, { f: 'There is a point past which it is only meat.' });
+  { cost: 0 }, { f: 'Eleven wounds at Slate Camp, and he complained of his feet.' });
 c('blood', 'redledger', 'The Red Ledger', 'trick', 3, 0, 'Once in a fight. If you win this fight, heal all the Health your own cards have cost you in this fight.', [['power', 'ledger', 1]],
   ['Once in a fight. Begins every fight in your hand. If you win this fight, heal all the Health your own cards have cost you in this fight.', null],
-  { best: true, f: 'Every entry is paid. The question is by whom.' });
+  { best: true, f: 'The book is kept at Lychbridge. Three kings are in it.' });
 
 // ---- FAITH ----------------------------------------------------------------------------------------------------------
 school('faith', { name: 'The Penitent', attr: 'will', keyword: 'litany', first: 'faith',
@@ -450,7 +450,7 @@ c('faith', 'sanctuary', 'Sanctuary', 'guard', 2, 2, 'Litany. Gain {g14} Guard. I
 // legendary
 c('faith', 'requiem', 'Requiem', 'attack', 3, 1, 'Litany. Deal {a0} and gain {g0} Guard, each [3] more for each Litany card you have played in this fight.', [['hit', [0, 'litany', 3]], ['guard', [0, 'litany', 3]]],
   { cost: 0 },
-  { cond: true, f: 'For him. You are only reading it.' });
+  { cond: true, f: 'Read each morning at Candle Abbey, for the dead of Sable Lea.' });
 c('faith', 'wholeoffice', 'The Whole Office', 'trick', 3, 1, 'Once in a fight. For the rest of the fight, each Litany card you play counts as [2] Litany cards.', [['power', 'litany2', 1]], { cost: 0 },
   { f: 'Seven times a day, and once in the night.' });
 
@@ -550,10 +550,10 @@ c('counter', 'exactlyenough', 'Exactly Enough', 'guard', 2, 1, 'Gain {g10} Guard
 c('counter', 'lowernothing', 'Lower Nothing', 'trick', 2, 1, 'Held. Your Guard is not removed when the next round begins.', [['keep']], { cost: 0 }, { f: 'The arm burns. The shield stays where it is.' });
 // legendary
 c('counter', 'wallremembers', 'The Wall Remembers', 'guard', 3, 2, 'Once in a fight. Gain {g16} Guard. For the rest of the fight, your Guard is not removed when a new round begins.', [['guard', 16], ['power', 'keep', 1]], { cost: 1 },
-  { f: 'Stone has a long memory and no opinions.', note: 'Kept Guard was the first pass’s worry. It is a legendary here, one copy, and the ninth round still comes.' });
+  { f: 'Marrowall sets a new stone for every man it loses.', note: 'Kept Guard was the first pass’s worry. It is a legendary here, one copy, and the ninth round still comes.' });
 c('counter', 'breakonit', 'Let Him Break on It', 'trick', 3, 1, 'Once in a fight. For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Health, the enemy loses [6] Health.', [['power', 'punish', 6]],
   ['Once in a fight. For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Health, the enemy loses [6] Health and is Weakened next round.', [['power', 'punish', 6], ['power', 'punishWeak', 1]]],
-  { best: true, f: 'He does the work. You hold still.' });
+  { best: true, f: 'How the Free Company holds Ironwall: the others do the running.' });
 
 // ---- BLEED ----------------------------------------------------------------------------------------------------------
 school('bleed', { name: 'The Bleeder', attr: 'might', keyword: 'bleed', first: 'bleed',
@@ -750,7 +750,7 @@ c('oath', 'unbrokenword', 'The Unbroken Word', 'attack', 3, 2, 'Oath. Once in a 
   ['Oath. Deal {a0}, and [6] more for each Oath in your deck (up to [48] more).', null], { best: true, f: 'Eight promises, all of them kept, all at once.' });
 c('oath', 'keptatlast', 'Kept at Last', 'trick', 3, 1, 'Once in a fight. [1] Broken Oath in your deck becomes the Oath card it was, for the rest of the run. Gain [1] Nerve.', [['mendOath', 1], ['nerve', 1]],
   ['Once in a fight. Every Broken Oath in your deck becomes the Oath card it was, for the rest of the run. Gain [1] Nerve.', [['mendOath', 'all'], ['nerve', 1]]],
-  { f: 'Late is not the same as never. Ask anyone who waited.', note: 'Not an Oath itself, on purpose: it is the one way back.' });
+  { f: 'Sworn to a dying man at Ashstow, and kept to his daughter.', note: 'Not an Oath itself, on purpose: it is the one way back.' });
 
 // ---- FOUL -----------------------------------------------------------------------------------------------------------
 school('foul', { name: 'The Knife in the Dark', attr: 'finesse', keyword: 'foul', also: ['open'], first: 'foul',
@@ -798,9 +798,9 @@ c('foul', 'bribe', 'Bribe', 'trick', 2, 0, 'Foul. Pay [6] coin. The enemy is Sta
 c('foul', 'knifedark', 'The Knife in the Dark', 'attack', 3, 1, 'Foul. Held. Deal {a12}. This attack ignores Guard and Armour. Open: deal {a30} instead.',
   [['if', 'foeIdle', [['hit', 30, { through: true, pierce: true }]], [['hit', 12, { through: true, pierce: true }]]]],
   ['Foul. Held. Begins every fight in your hand. Deal {a12}. This attack ignores Guard and Armour. Open: deal {a30} instead.', null],
-  { cond: true, f: 'It was there the whole time. That is the point of it.' });
+  { cond: true, f: 'How a seat comes free on the Council of Lychbridge.' });
 c('foul', 'nothingbeneath', 'Nothing Is Beneath You', 'trick', 3, 1, 'Foul. Once in a fight. For the rest of the fight, the enemy always counts as Open.', [['power', 'open', 1]], { cost: 0 },
-  { f: 'A man with no shame has a great deal of room.' });
+  { f: 'He robbed the wounded at the Bram Burn, and bought a mill.' });
 
 // ---- TEMPO ----------------------------------------------------------------------------------------------------------
 const READ = 'A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).';

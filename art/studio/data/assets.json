@@ -70,8 +70,8 @@
     "natures": [
      "dead"
     ],
-    "habit": "Salute, Cut, Overhand. He has not changed the order since he died.",
-    "plays": "One card in his deck, and it brings the other three after it, in order.",
+    "habit": "The enemy plays the same 4 cards in the same order, again and again: Salute, Cut, The Sword Raised, and Overhand of the Dead. Armour 3.",
+    "plays": "1 card each round, in a fixed order of 4 rounds. At half Health or less, every attack of the enemy deals 3 more damage. The enemy is one of The Dead and does not break.",
     "where": [
      "at the gate of Fallen hall",
      "inside Fallen hall",
@@ -88,12 +88,12 @@
    "group": "enemies",
    "name": "The Ferryman",
    "facts": {
-    "line": "He remembers every fare. He has had the time.",
+    "line": "He has rowed Yew Sound since before there was a bishop, and he remembers every fare.",
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "He fights with what you paid him. His own cards are a pole and a count.",
-    "plays": "Four cards of his own. The rest is whatever the crossing cost you.",
+    "habit": "The enemy’s own deck has only 3 cards. At the ferry, every card you paid as a fare is added to the enemy’s deck and played against you.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Pole and Count the Fare in turn, and begins with The Pole. The Pole is a small attack with Guard. Count the Fare gives Guard and makes you Crowded. At half Health or less, every attack of the enemy deals 2 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Ferry"
     ],
@@ -114,8 +114,8 @@
     "several": true,
     "band": 3,
     "natures": [],
-    "habit": "Three men. They share one Body: every third of it you take puts one down.",
-    "plays": "They would rather be paid than fight: two of their eight cards are offers.",
+    "habit": "A band of 3 with a shared Health bar. By choice the enemy plays Bristle in every third round, after a round in which you played 5 or more cards, and beside a Wind-up. In every other round the enemy plays Cudgel.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 4 coin or attacks. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.",
     "where": [
      "at the gate of Market town",
      "at the gate of Old road",
@@ -125,11 +125,10 @@
     "cards": [
      "All at Once",
      "Cudgel",
-     "Lunge",
-     "Lock Shields",
      "Stand and Deliver",
      "Last Offer",
-     "Whistle for Another"
+     "Whistle for Another",
+     "Jostle"
     ]
    }
   },
@@ -143,8 +142,8 @@
     "role": "ordinary",
     "several": true,
     "natures": [],
-    "habit": "One jostles, one cuts. A Lift takes a card out of your hand for the rest of the fight.",
-    "plays": "Two cards a round, one from each of them. Nothing they do is heavy. All of it costs something that is not Body.",
+    "habit": "The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you win.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.",
     "where": [
      "at the gate of Market town",
      "inside Market town",
@@ -154,9 +153,8 @@
     ],
     "cards": [
      "Jostle",
-     "Snatch",
-     "Beg Your Pardon",
      "Strike",
+     "Beg Your Pardon",
      "Break Away"
     ]
    }
@@ -174,8 +172,8 @@
     "natures": [
      "serves"
     ],
-    "habit": "They want you in irons, not dead.",
-    "plays": "Cudgels, a fine, and the warrant read aloud behind three shields.",
+    "habit": "A band of 3 with a shared Health bar. The enemy adds Irons to your deck for this fight and takes coin from you as a fine.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle after every round in which you played 5 or more cards. If you played fewer, the enemy plays Read the Warrant, a Wind-up for the heaviest attack, in rounds with an even number, unless the card drawn is a Wind-up too. In the other rounds the enemy plays Bristle if the card drawn attacks, and Cudgel if not. The deck holds attacks that count the members still standing, a fine of 5 coin, Irons, and Guard. The enemy breaks at 12 Health or less.",
     "where": [
      "at the gate of Market town",
      "inside Market town",
@@ -184,12 +182,9 @@
     ],
     "cards": [
      "All at Once",
-     "Cudgel",
-     "Bristle",
      "Clap in Irons",
      "Levy a Fine",
-     "Parry",
-     "Read the Warrant"
+     "Parry"
     ]
    }
   },
@@ -199,27 +194,24 @@
    "group": "enemies",
    "name": "The Tax Farmer and His Guard",
    "facts": {
-    "line": "He bought the right to collect. He intends to see a return.",
+    "line": "He bought the tolls for four years. This is the fourth, and he is short.",
     "role": "gatekeeper",
     "several": true,
     "band": 4,
     "natures": [
      "serves"
     ],
-    "habit": "Three halberds and a man with a strongbox. When the guards are down, he pays you to stop.",
-    "plays": "Three halberds round a strongbox. Every round you leave the count alone, your winnings get smaller.",
+    "habit": "A band of 4 with a shared Health bar. Levy a Fine and Counted and Gone take coin from you, and Lien adds a Debt to your deck for this fight.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.",
     "where": [
      "at the gate of Market town"
     ],
     "cards": [
      "All at Once",
-     "Cudgel",
-     "Lock Shields",
-     "Last Offer",
-     "Count the Coin",
      "Lien",
-     "Set Spears",
-     "Levy a Fine"
+     "Bark an Order",
+     "Count the Coin",
+     "Set Spears"
     ]
    }
   },
@@ -234,8 +226,8 @@
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "They run when two are left.",
-    "plays": "Stones and fingers. Nothing in the deck is worth guarding against except by counting coin.",
+    "habit": "A band of 5 with a shared Health bar. The enemy’s attacks are small and count the members still standing. Most cards take coin from you, and you get that coin back only if you win.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While you have coin, the enemy plays Snatch by choice in rounds with an even number, and also if the card drawn does not attack. In every other round the enemy plays Small Hands. Of the 5 cards in the deck, 3 are attacks that count the members still standing, 1 takes coin, and 1 makes you Crowded. The enemy breaks at 12 Health or less.",
     "where": [
      "inside Market town",
      "inside Heath"
@@ -243,7 +235,6 @@
     "cards": [
      "Swarm",
      "Small Hands",
-     "Snatch",
      "Rifle the Pack",
      "Jostle"
     ]
@@ -259,8 +250,8 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "A Slash that reaches your Body leaves you Bleeding.",
-    "plays": "His cuts make you Bleed, and Bleed is paid every time you play an attack card. He turns your own blows into his.",
+    "habit": "Open You Up and Gash put Bleed on you. While you have Bleed, you lose Health each time you play an attack card.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Dirt in Your Face, which makes you Winded, in every third round and if the card drawn is a Wind-up. In every other round the enemy plays Open You Up. The deck holds small attacks that do more if you have no Guard. Break Away is a Wind-up for Out of Reach, which takes 6 coin from you. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Market town",
      "inside Pilgrim road",
@@ -271,8 +262,7 @@
      "Shiv",
      "Fade",
      "Gash",
-     "Break Away",
-     "Dirt in Your Face"
+     "Break Away"
     ]
    }
   },
@@ -282,12 +272,12 @@
    "group": "enemies",
    "name": "The Pit’s Favourite",
    "facts": {
-    "line": "He has a name. The crowd gave him a better one.",
+    "line": "When the ox was sold, he pulled his father’s plough himself.",
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "He plays to the crowd, and so must you.",
-    "plays": "The crowd is a card in his deck. Guard in the round it is shown and they are his; do not, and they are yours.",
+    "habit": "Play to the Crowd rewards one of you. If you gain Guard from your cards that round, the enemy’s attacks deal 1 more damage for the rest of the fight. If you gain none, you have 1 more Effort next round.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Play to the Crowd in every third round, and also in rounds with an even number if the card drawn gives Guard. In the other rounds the enemy plays Press the Hurt if you lost Health in the round before, and Knee if not. The deck holds attacks, Guard, and cards that make you Crowded or Weakened. The enemy breaks at 12 Health or less.",
     "where": [
      "inside Market town",
      "at the gate of Mine",
@@ -297,8 +287,6 @@
      "Lunge",
      "Jostle",
      "Clinch",
-     "Play to the Crowd",
-     "Press the Hurt",
      "Knee",
      "Tighten the Ring"
     ]
@@ -310,23 +298,16 @@
    "group": "enemies",
    "name": "The Duellist",
    "facts": {
-    "line": "She has killed four men over a matter of precedence at a door.",
+    "line": "She has killed four men at Ormbrook over who goes first through a door.",
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "She watches what you do and answers it. Play two attack cards in a round, and next round she parries.",
-    "plays": "One card a round, and each of them asks what you are about to do. Two blows in a round is the wrong answer to most of them.",
+    "habit": "Every card of the enemy depends on what you do in the same round. Parry and Answer has Counter 4 and attacks only if your attacks take no Health from the enemy.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Parry and Answer, Stop-Hit, and Get Inside in that order, again and again. The enemy has no deck. The enemy does not break.",
     "where": [
      "inside Market town"
     ],
-    "cards": [
-     "Parry and Answer",
-     "Lunge",
-     "In and Out",
-     "Stop-Hit",
-     "Take Your Measure",
-     "Get Inside"
-    ]
+    "cards": []
    }
   },
   {
@@ -339,20 +320,12 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "He winds up, then swings. He takes a yield, and so does the crowd.",
-    "plays": "He winds up where the crowd can see it, then swings. Hurt him while his arm is back and the swing never comes.",
+    "habit": "The Big One is a Wind-up for The Swing They Paid For, which deals 20 damage and takes 3 coin from you if you have no Guard left after it.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Wild Swing, The Big One, and Clinch in that order, again and again. The Swing They Paid For is played in the round after The Big One, unless you cancelled it. Clinch gives the enemy 8 Guard and makes you Weakened. The enemy has no deck. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Market town"
     ],
-    "cards": [
-     "The Big One",
-     "Wild Swing",
-     "Rush",
-     "Clinch",
-     "Parry",
-     "Drink Deep",
-     "Cudgel"
-    ]
+    "cards": []
    }
   },
   {
@@ -365,20 +338,17 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "He fights as he is fought, and the town watches.",
-    "plays": "A fencer’s deck: almost every card reads what you do this round.",
+    "habit": "Armour 2. Most of the enemy’s cards depend on what you do in the same round: whether you attack, how often you attack, and whether you gain Guard.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Town’s Salute, To First Blood, and Stop-Hit in that order, again and again. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy breaks at 8 Health or less.",
     "where": [
      "holds the way out of Market town"
     ],
     "cards": [
-     "The Town’s Salute",
-     "To First Blood",
      "Lunge",
      "Great Blow",
-     "Stop-Hit",
      "Get Inside",
-     "Parry",
-     "Take Your Measure"
+     "Take Your Measure",
+     "Parry"
     ]
    }
   },
@@ -388,25 +358,23 @@
    "group": "enemies",
    "name": "The Thief-Taker",
    "facts": {
-    "line": "Paid on delivery. Condition not specified.",
+    "line": "He takes thieves for three courts, paid on delivery. The warrants do not say alive.",
     "role": "boss",
     "several": false,
     "natures": [
      "serves"
     ],
-    "habit": "He has been where you were going. The fight begins with 2 Caltrops Underfoot in your deck.",
-    "plays": "He started the fight before you arrived: your deck is seeded with his snares, and one card of his ends the fight with you in a sack.",
+    "habit": "The enemy adds Caltrops Underfoot and Irons to your deck for this fight, and makes you Crowded and Weakened.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Strew Caltrops, Soften the Goods, and Close the Trap in that order, again and again. Close the Trap is a Wind-up for Take Alive, which is played in place of the chosen card in the round after. At half Health or less, every attack of the enemy deals 3 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Market town"
     ],
     "cards": [
      "Strew Caltrops",
-     "Close the Trap",
      "Cast the Net",
      "Clap in Irons",
      "Soften the Goods",
-     "Bristle",
-     "Stumble"
+     "Bristle"
     ]
    }
   },
@@ -420,8 +388,8 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Quick, light, and not paid enough to die. He runs when nearly spent.",
-    "plays": "Half his deck is only dangerous to someone holding no Guard at all. One point of it blunts him.",
+    "habit": "Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you win.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Cut and Run if the card drawn attacks. If the card drawn does not attack, the enemy plays Snatch while you have coin, and Cut and Run if you have none. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.",
     "where": [
      "at the gate of Pilgrim road",
      "inside Pilgrim road",
@@ -435,10 +403,10 @@
     "cards": [
      "Cut and Run",
      "Shiv",
-     "Snatch",
      "Stand and Deliver",
      "Fade",
-     "Brace"
+     "Brace",
+     "Jostle"
     ]
    }
   },
@@ -454,19 +422,14 @@
     "natures": [
      "fearless"
     ],
-    "habit": "He scourges himself, and every scourging makes his blows 3 heavier.",
-    "plays": "Every card but one is a verse: the Faith school, seen from in front.",
+    "habit": "The Scourging costs the enemy 4 Health and makes every attack of the enemy deal 3 more damage for the rest of the fight. Brimstone grows with each counted card the enemy has already played.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays The Scourging, Brimstone, and Lunge in that order, again and again. The Scourging and Brimstone are counted cards. The enemy has no deck. The enemy does not break.",
     "where": [
      "at the gate of Pilgrim road",
      "inside Pilgrim road",
      "at the gate of Standing stones"
     ],
-    "cards": [
-     "The Scourging",
-     "Brimstone",
-     "Lunge",
-     "Chant"
-    ]
+    "cards": []
    }
   },
   {
@@ -479,8 +442,8 @@
     "role": "ordinary",
     "several": true,
     "natures": [],
-    "habit": "Dirt in your face means you do not see their next move.",
-    "plays": "Sack, rope, dirt, net: four ways to take Effort out of your next round, and a cudgel for the round after.",
+    "habit": "The enemy shortens your next round. 6 of the enemy’s 8 cards can make you Winded or Crowded.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Sack and Rope and Cast the Net in turn, and begins with Sack and Rope. The deck holds small attacks and small Guard, most of them with Winded or Crowded attached. Worry the Wound deals more for each Wound in your deck. The enemy breaks at 10 Health or less.",
     "where": [
      "at the gate of Pilgrim road",
      "at the gate of Battlefield",
@@ -507,7 +470,8 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "plays": "They hurt themselves to hit you harder. Behind enough Guard you can simply wait, and they fall down by themselves.",
+    "habit": "A band of 4 with a shared Health bar. The Lash takes 6 Health from the enemy and makes every attack of the enemy deal 2 more damage for the rest of the fight.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Lash in every third round, and Swarm in every other round. Brimstone and Chant are counted cards, and both grow with each counted card already played. The enemy does not break.",
     "where": [
      "at the gate of Pilgrim road",
      "inside Pilgrim road"
@@ -531,8 +495,8 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "He runs. Three steps and he is gone, with the relic.",
-    "plays": "Three of his eight cards are him leaving.",
+    "habit": "A Step Further Off is a Wind-up for Further Off. The third time the enemy plays Further Off, the enemy is broken and the fight ends.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays A Step Further Off in every third round, unless the card drawn is that Wind-up already, and Shiv in every other round. Further Off is played in place of the chosen card in the round after the Wind-up. The deck holds 1 more copy of the Wind-up, small attacks, and Guard. The enemy breaks at 8 Health or less.",
     "where": [
      "inside Pilgrim road",
      "at the gate of Catacomb",
@@ -541,7 +505,6 @@
     "cards": [
      "A Step Further Off",
      "Shiv",
-     "Knee",
      "Fade",
      "Brace"
     ]
@@ -557,8 +520,8 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "Every third round she Absolves herself: all her Hex, Bleed and Fear are gone.",
-    "plays": "She wipes her slate clean on a beat you can see, and finishes whoever is already half down.",
+    "habit": "The enemy heals. Absolve and Knit each give Guard and heal 6 Health. Go for the Throat deals nearly double if you are at half your Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Go for the Throat. In a round with an even number the enemy plays Absolve instead, if the enemy lost Health in the round before and you are above half Health. 2 of the 6 cards in the deck heal the enemy. The enemy breaks at 8 Health or less.",
     "where": [
      "inside Pilgrim road",
      "at the gate of Catacomb",
@@ -586,13 +549,12 @@
     "natures": [
      "fearless"
     ],
-    "habit": "Every Verse left unspoiled makes every later blow 3 heavier.",
-    "plays": "Six of nine cards are sung. Every one makes the next worse, and the Verse makes all of them worse at once.",
+    "habit": "Verse is a Wind-up for So Be It, which makes every attack of the enemy deal 3 more damage for the rest of the fight. Brimstone and Chant grow with each counted card the enemy has already played.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Hymn, Verse, and Brimstone in that order, again and again. So Be It is played in the round after Verse, unless you cancelled it. Hymn, So Be It, and Brimstone are counted cards. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
     "cards": [
-     "Verse",
      "Hymn",
      "The Plate Goes Round",
      "Chant",
@@ -607,23 +569,22 @@
    "group": "enemies",
    "name": "The Flayed Prior",
    "facts": {
-    "line": "He took the skin off as an example. Then he kept going.",
+    "line": "Prior Aldhelm flogged his thirty monks until there were none left, and then he went on.",
     "role": "boss",
     "several": false,
     "natures": [
      "fearless"
     ],
-    "habit": "Penance takes 6 Body from both of you, and Guard stops none of it.",
-    "plays": "He spends his Body as freely as yours, and has more of it.",
+    "habit": "Shared Penance takes 6 Health from the enemy and 6 Health from you. Guard does not block your loss.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Shared Penance, Litany of Knives, and Brimstone in that order, again and again. All 3 are counted cards, and Litany of Knives and Brimstone grow with each counted card already played. At half Health or less, the enemy also draws 1 card from the deck each round, and every attack of the enemy deals 1 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
     "cards": [
-     "Shared Penance",
-     "Litany of Knives",
      "Lunge",
      "Chant",
-     "Brimstone"
+     "Brimstone",
+     "Litany of Knives"
     ]
    }
   },
@@ -633,26 +594,24 @@
    "group": "enemies",
    "name": "The Pale Saint",
    "facts": {
-    "line": "It has not moved from the niche in two hundred years. It has moved now.",
+    "line": "Two abbeys claim the body of Saint Wystan. He has got up in one of them.",
     "role": "boss",
     "several": false,
     "natures": [
      "fearless"
     ],
-    "habit": "When it is Blessed, the Hex on it becomes Guard for the round, and half its Hex is gone.",
-    "plays": "The answer to a curse deck. What you lay on it, it turns into Guard on a beat you can see.",
+    "habit": "Lay Low removes all your Guard if you have 8 Guard or more, and then deals 10 damage. The enemy plays Lay Low in every third round, and heals with Blessing and Prayer.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Lay Low in every third round. In the other rounds with an even number the enemy plays Blessing, if the enemy lost Health in the round before. In every other round the enemy plays Chill Touch. At half Health or less, the enemy also draws 1 card from the deck each round. 2 of the 7 cards in the deck are Great Blow. The enemy does not break.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
     "cards": [
-     "Blessing",
-     "Lay Low",
-     "Prayer",
      "Great Blow",
+     "Prayer",
      "Chant",
      "Brimstone",
      "Through You",
-     "Chill Touch"
+     "Lay Low"
     ]
    }
   },
@@ -662,27 +621,25 @@
    "group": "enemies",
    "name": "The Weeping Saint",
    "facts": {
-    "line": "The stone has wept since the famine year. Now it has stood up.",
+    "line": "The abbey sold its grain in the famine year. The statue in the porch has wept since that winter.",
     "role": "boss",
     "several": false,
     "natures": [
      "fearless",
      "mindless"
     ],
-    "habit": "Whatever Body it loses beyond 15 in one round, you lose as well.",
-    "plays": "A ceiling on every round. Hit it hard and you are hit in turn; only steady, small harm is safe.",
+    "habit": "Tears adds an Ill-Wished to your deck for this fight. If your attacks take Health from the enemy in that round, Tears also deals 4 damage that Guard does not block.",
+    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays Tears in rounds with an odd number and Stone Hand in rounds with an even number. At half Health or less, the enemy plays Stone Hand every round and also draws 1 card from the deck each round. The enemy is Mindless and does not break.",
     "where": [
      "holds the way out of Pilgrim road",
      "holds the way out of Catacomb"
     ],
     "cards": [
-     "Tears",
-     "Stone Hand",
-     "Stumble",
      "Call the Court",
      "Wish You Ill",
      "Grave Song",
-     "Through You"
+     "Through You",
+     "Stone Hand"
     ]
    }
   },
@@ -692,12 +649,12 @@
    "group": "enemies",
    "name": "The Lost Soldier",
    "facts": {
-    "line": "Nobody told him it was over. Nobody would know who to tell.",
+    "line": "Old King Sigeric set him here to hold the road, and was killed at the ford that day.",
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "He does what you did. Spend more Effort attacking than guarding, and next round he attacks. Otherwise he waits behind his shield.",
-    "plays": "A shield, a short sword, and one card that weighs what you made it weigh.",
+    "habit": "The enemy answers what you do in the same round. Answer in Kind deals 2 more damage for each attack you make that round. Fade attacks only if your attacks take no Health from the enemy.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Answer in Kind, Bristle, and Fade in that order, again and again. The enemy has no deck. The enemy does not break.",
     "where": [
      "at the gate of Old road",
      "inside Old road",
@@ -707,13 +664,7 @@
      "inside Battlefield",
      "at the gate of Ice road"
     ],
-    "cards": [
-     "In and Out",
-     "Answer in Kind",
-     "Parry",
-     "Fade",
-     "Bristle"
-    ]
+    "cards": []
    }
   },
   {
@@ -726,8 +677,8 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Hungrier every round: his attacks lose 1 for each round gone. What he snatches he keeps unless you beat him.",
-    "plays": "One card a round, and one card in seven is the wound he ran with. His only good blow rots as the fight goes on.",
+    "habit": "The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you win.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Snatch in rounds with an even number while you have coin, and Starved Flail in every other round. The enemy has no deck. The enemy breaks at 8 Health or less.",
     "where": [
      "at the gate of Old road",
      "inside Old road",
@@ -737,12 +688,7 @@
      "at the gate of Battlefield",
      "inside Battlefield"
     ],
-    "cards": [
-     "Starved Flail",
-     "Snatch",
-     "Guard",
-     "Wound"
-    ]
+    "cards": []
    }
   },
   {
@@ -755,18 +701,17 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "A Cough that reaches your Body leaves the Pox, and the Pox stays.",
-    "plays": "Nothing they do hurts much. One card in their deck is a round ahead of you, and it leaves something an infirmary has to take off.",
+    "habit": "The enemy can add The Pox to your deck for the rest of the run: Foul Breath does it if you have no Guard left after its attack, and The Cart Tips always does.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bring Out Your Dead, a Wind-up for The Cart Tips, in every third round and if the card drawn gives Guard. In every other round the enemy plays Cudgel. The Cart Tips is played in place of the chosen card in the round after. The attacks are small. Pick at the Scab, the 1 card in the deck that gives Guard, puts a Burden from your discard pile on top of your draw pile. The enemy breaks at 14 Health or less.",
     "where": [
      "inside Old road",
      "inside Battlefield"
     ],
     "cards": [
-     "Bring Out Your Dead",
      "Foul Breath",
      "Quicklime",
      "Cudgel",
-     "Stumble"
+     "Pick at the Scab"
     ]
    }
   },
@@ -781,8 +726,8 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "A war cry makes the next charge worse. The band is stronger every season. They scatter when nearly broken.",
-    "plays": "Their weight is in two cards that count heads. Everything else is there to keep heads on.",
+    "habit": "A band of 4 with a shared Health bar. All Hands deals 3 damage for each member still standing. Gash puts Bleed on you, and War Cry adds 2 damage to every later attack of the enemy.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Strike. If the card drawn is a Wind-up, the enemy plays Brace instead. At half Health or less, the enemy adds 2 copies of The Chief’s Axe to the deck, and every attack of the enemy deals 1 more damage. The enemy breaks at 12 Health or less.",
     "where": [
      "inside Old road",
      "at the gate of Ice road",
@@ -809,8 +754,8 @@
     "several": true,
     "band": 6,
     "natures": [],
-    "habit": "Six men with spears and no wish to be here. They break when three are down.",
-    "plays": "Two blanks for fear. One card that is the whole band deciding whether to stay.",
+    "habit": "A band of 6 with a shared Health bar. The enemy breaks early, at 26 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle if you played 5 or more cards in the round before, or if the card drawn is a Wind-up. If not, the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2, so each card you attack with then costs you 2 Health. The deck holds small attacks, Jostle, and the Wind-up Hue and Cry. Called Up, Not Asked attacks while 5 or more members stand. With fewer standing, that card breaks the enemy at once.",
     "where": [
      "inside Old road",
      "at the gate of Garrison",
@@ -821,10 +766,9 @@
     "cards": [
      "Swarm",
      "Cudgel",
-     "Bristle",
      "Called Up, Not Asked",
      "Hue and Cry",
-     "Stumble"
+     "Jostle"
     ]
    }
   },
@@ -838,17 +782,15 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Couches the lance, then rides it home. Armour 4. He yields early: he has done this before.",
-    "plays": "A lance that must be answered, a sword that need not be, and a visor he drops when he wants you to come to him.",
+    "habit": "Armour 3: each of your attacks deals 3 less damage. Couch the Lance is a Wind-up for The Lance, which deals 25 damage. The enemy breaks early, at about 20 Health.",
+    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays Couch the Lance in every third round, and Visor Down in the other rounds with an even number if the enemy lost Health in the round before. In every other round the enemy plays Lunge. At half Health or less, the enemy plays only Lunge by choice, also draws 1 card from the deck each round, and adds 2 copies of Stop-Hit to the deck.",
     "where": [
      "holds the way out of Old road",
      "holds the way out of Heath",
      "holds the way out of Battlefield"
     ],
     "cards": [
-     "Couch the Lance",
      "Lunge",
-     "Visor Down",
      "Ride Him Down",
      "Parry",
      "Fade"
@@ -865,21 +807,13 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Every guard card you play gives his attacks 1 more for the rest of the fight.",
-    "plays": "He feeds on caution. Every guard card you play on the wrong round makes the rest of the fight heavier.",
+    "habit": "Armour 2. The enemy punishes Guard. Sneer opens the fight: it deals 3 damage, and makes the enemy’s attacks stronger for the rest of the fight if you gain Guard that round. Break Guard removes all your Guard before it attacks.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Sneer in round 1 and Break Guard in every third round. In every other round the enemy plays Lunge. The enemy has no deck. At half Health or less, every attack of the enemy deals 2 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Old road",
      "holds the way out of Battlefield"
     ],
-    "cards": [
-     "Break Guard",
-     "Sneer",
-     "Great Blow",
-     "Lunge",
-     "Hammer the Guard",
-     "Parry",
-     "Harder Each Time"
-    ]
+    "cards": []
    }
   },
   {
@@ -888,27 +822,25 @@
    "group": "enemies",
    "name": "The Ashen Host",
    "facts": {
-    "line": "The town burned with the gates barred. They would like to discuss it.",
+    "line": "Sorrowstow burned with its gates barred. They have seen that somebody lives there now.",
     "role": "boss",
     "several": true,
     "band": 5,
     "natures": [
      "dead"
     ],
-    "habit": "Five of the burned dead. The first time they fall, they rise again, unless a Litany card struck the last blow.",
-    "plays": "A band that does not break and does not stay down. You kill it once, it gets up, and you find out what you kept back.",
+    "habit": "A band of 5 with a shared Health bar. The first time the enemy is at 30% Health or less at the end of a round, the enemy heals 20 Health.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bury in every third round, and also if a card drawn gives Guard. In every other round the enemy plays March. March deals 2 damage, and 2 more for each member still standing. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Old road",
      "holds the way out of Battlefield"
     ],
     "cards": [
      "March",
-     "Bury",
      "Lock Shields",
      "Chill Touch",
      "Grave Song",
-     "Through You",
-     "Stumble"
+     "Through You"
     ]
    }
   },
@@ -922,20 +854,13 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Each Ill Wish puts an Ill-Wished in your deck for this fight. She has almost no Body.",
-    "plays": "Six of her seven cards work on your deck, not your Body. The seventh is a blackthorn stick, and she knows where to put it.",
+    "habit": "The enemy adds Ill-Wished cards to your deck for this fight and puts Hex on you. Blacken deals more damage for each Hex on you.",
+    "plays": "1 card each round, always by choice from the cards at hand. In round 1 the enemy plays Knot in the Hair, and plays it again every round until the enemy loses 8 Health in a single round. After that the enemy plays Blacken while you have Hex, and Murmur while you have none. The enemy has no deck. The enemy does not break.",
     "where": [
      "at the gate of Standing stones",
      "inside Standing stones"
     ],
-    "cards": [
-     "Wish You Ill",
-     "Knot in the Hair",
-     "Murmur",
-     "Pick at the Scab",
-     "Blacken",
-     "Lunge"
-    ]
+    "cards": []
    }
   },
   {
@@ -949,15 +874,14 @@
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "Five, each holding a candle. While three or more burn, they curse.",
-    "plays": "Nothing they do is heavy. Half of it does not stop when the round does.",
+    "habit": "A band of 5 with a shared Health bar. While 3 or more members stand, Five Candles puts 1 Hex on you each time the enemy plays it.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Five Candles in rounds with an odd number and Swarm in rounds with an even number. The deck holds small attacks, Hex, and an Ill-Wished for your deck. Brimstone and Chant are counted cards, and both grow with each counted card already played. The enemy does not break.",
     "where": [
      "at the gate of Standing stones",
      "inside Standing stones"
     ],
     "cards": [
      "Swarm",
-     "Five Candles",
      "Wish You Ill",
      "Brimstone",
      "Chant",
@@ -977,8 +901,8 @@
     "natures": [
      "fearless"
     ],
-    "habit": "He shows two moves and makes one of them, on an even chance.",
-    "plays": "Every card is two things, and he does one of them. Plan for both or gamble.",
+    "habit": "Each of the enemy’s cards names 2 outcomes. An even chance decides which one happens when the card takes effect.",
+    "plays": "1 card each round, drawn from the deck. Each of the 7 cards has 2 outcomes: an attack, or something milder. The enemy does not break.",
     "where": [
      "at the gate of Standing stones",
      "inside Standing stones",
@@ -989,8 +913,7 @@
     "cards": [
      "A Stone, or a Blessing",
      "An Embrace, or Sleep",
-     "The Staff, or a Howl",
-     "Stumble"
+     "The Staff, or a Howl"
     ]
    }
   },
@@ -1006,20 +929,14 @@
     "natures": [
      "fearless"
     ],
-    "habit": "It weeps for three rounds. Take Body from it while it weeps, and a Guilt joins your deck. Every round it weeps, what comes after is 4 worse.",
-    "plays": "It opens weeping, and weeps three rounds running. Then you find out what you were standing next to.",
+    "habit": "The enemy opens with Weep, Weep On, and Weep Still in rounds 1 to 3. Weep On and Weep Still also deal 4 damage. In each of those rounds, if your attacks take Health from the enemy, a Guilt is added to your deck for the rest of the run. If not, the enemy’s attacks deal 4 more damage for the rest of the fight.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Weep in round 1, and Weep On and Weep Still follow in rounds 2 and 3. After that the enemy plays The Turn in rounds with an even number and Bite in rounds with an odd number. Bite heals the enemy if you have no Guard left. The enemy has no deck. The enemy does not break.",
     "where": [
      "inside Standing stones",
      "inside Mine",
      "inside Ice road"
     ],
-    "cards": [
-     "Weep",
-     "The Turn",
-     "Bite",
-     "Chill Touch",
-     "Shriek"
-    ]
+    "cards": []
    }
   },
   {
@@ -1035,17 +952,12 @@
      "bodiless",
      "fearless"
     ],
-    "habit": "When it Beckons, you lose 2 Body at the end of the round for every card still in your hand. Guard does not stop it.",
-    "plays": "It wants your hand empty. A round in which you hold cards back, or are stuck with burdens, is a round you bleed for.",
+    "habit": "Bodiless: your attacks deal half damage to the enemy. Beckon deals 6 damage that Guard does not block. It deals 3 if you play 2 cards that round, and nothing if you play 3 or more.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Beckon, then Flare, then Through You, and begins again. Flare deals 9 damage. Through You deals 5 damage that Guard does not block. The enemy has no deck. The enemy does not break.",
     "where": [
      "inside Standing stones"
     ],
-    "cards": [
-     "Beckon",
-     "Flare",
-     "Knit",
-     "Through You"
-    ]
+    "cards": []
    }
   },
   {
@@ -1054,12 +966,12 @@
    "group": "enemies",
    "name": "The Hierophant",
    "facts": {
-    "line": "A bone mask, and behind it someone who read the wrong book properly.",
+    "line": "He was a canon at Greymouth, and had the key to the wrong cupboard.",
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "He turns the ring, and what you were good at a moment ago you are not.",
-    "plays": "Curses that grow with each other. One card that is worse the busier your round.",
+    "habit": "The Ring Turns deals 3 damage for each card you play that round (up to 18). Unname removes all your Guard and puts 2 Hex on you. Blacken deals more for each Hex on you.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Ring Turns in every third round, and also after every round in which you played 5 or more cards. In the other rounds the enemy plays Blacken if the number of the round is even, and Unname if the number is odd. At half Health or less, the enemy also draws 1 card from the deck each round. Most cards in the deck put Hex on you or add an Ill-Wished to your deck. The enemy does not break.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1079,25 +991,23 @@
    "group": "enemies",
    "name": "The One Who Wears Your Face",
    "facts": {
-    "line": "It came out of the fen wearing your coat.",
+    "line": "It came out of the Sedge Levels in your coat, and at Thorness they gave it your room.",
     "role": "boss",
     "several": false,
     "natures": [
      "fearless"
     ],
-    "habit": "Each round it shows two cards from a copy of your own deck, and plays them at you.",
-    "plays": "It fights with your deck. The leaner and sharper you are, the worse this is; your burdens are the only cards it plays badly.",
+    "habit": "The enemy plays plain attacks and plain Guard. In every third round, and after every round in which you played 5 or more cards, the enemy plays Take Your Measure, which deals 2 damage for each card you play that round.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Take Your Measure in every third round, and also after every round in which you played 5 or more cards. In the other rounds the enemy plays Strike if the card drawn does not attack, and Wearing Your Coat if it does. At half Health or less, every attack of the enemy deals 3 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Standing stones"
     ],
     "cards": [
      "Strike",
-     "Guard",
      "Lunge",
-     "Parry",
      "The Face You Wore",
-     "Wearing Your Coat",
-     "Wound"
+     "Guard",
+     "Parry"
     ]
    }
   },
@@ -1111,15 +1021,13 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Every round she forbids something: attacks, or guards, or tricks and curses cost 1 more that round. It is shown with her move.",
-    "plays": "She taxes one kind of card every round and fills your deck with ill wishes. A deck that is all one thing has rounds where it can barely play.",
+    "habit": "The enemy works on your deck and your Effort. She Forbids makes you Winded. Brew, Wish You Ill, Shriek, and Sap the Will add Ill-Wished and Dread to your deck for this fight.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Brew in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Shriek if the number of the round is even, and She Forbids if it is odd. The attacks are small, and most cards leave a Burden or Hex behind. At half Health or less, 2 copies of Grave Song are added to the deck. The enemy does not break.",
     "where": [
      "holds the way out of Standing stones"
     ],
     "cards": [
      "She Forbids",
-     "Brew",
-     "Shriek",
      "Blacken",
      "Coated Edge",
      "Sap the Will",
@@ -1137,19 +1045,13 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Aims, then looses, and every aimed shot is worse than the last. He yields when nearly spent.",
-    "plays": "Everything he sends is Loosed. He is the first enemy whose danger is all in one card.",
+    "habit": "The enemy’s attacks are Ranged. Nock and Aim is a Wind-up for Loose, which deals 17 damage, and 4 more for each Loose the enemy has already played.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Nock and Aim and Quick Shot in turn, and begins with Nock and Aim. Loose is played in the round after Nock and Aim, unless you cancelled it. The enemy has no deck. The enemy breaks at 8 Health or less.",
     "where": [
      "at the gate of Heath",
      "inside Heath"
     ],
-    "cards": [
-     "Nock and Aim",
-     "Quick Shot",
-     "Snap Shot",
-     "Parry",
-     "Lunge"
-    ]
+    "cards": []
    }
   },
   {
@@ -1158,21 +1060,19 @@
    "group": "enemies",
    "name": "The Drunk Knight",
    "facts": {
-    "line": "He has a horse somewhere. He had a lord somewhere.",
+    "line": "He lost his lord at the ford and his horse at dice.",
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "He sways, then swings. Armour 3.",
-    "plays": "Two blanks for the drink, a bottle that adds a third, and a wind-up that is his whole danger.",
+    "habit": "Armour 3: each of your attacks deals 3 less damage. Great Swing is a Wind-up for The Swing, which deals 20 damage.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Great Swing in every third round. Above half Health the enemy plays Drink Deep in the other rounds with an even number. In every other round the enemy plays In and Out. At half Health or less, the enemy drinks no more, also draws 1 card from the deck each round, and adds a Remembered Drill to the deck. 2 of the 5 cards in the deck are Stumble, which does nothing. The enemy breaks at 12 Health or less.",
     "where": [
      "holds the way out of Heath"
     ],
     "cards": [
-     "Great Swing",
      "In and Out",
      "Remembered Drill",
      "Lunge",
-     "Drink Deep",
      "Stumble"
     ]
    }
@@ -1189,22 +1089,15 @@
     "natures": [
      "dead"
     ],
-    "habit": "Slow: it moves two rounds in three. What it drags down stays wet.",
-    "plays": "A blank for its slowness, a card that heals for the fen in it.",
+    "habit": "Two of the enemy’s attacks do more if you have no Guard left after them. Hold You Under makes you Winded, and Drag Down adds a Fen-Water to your deck for this fight.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Hold You Under in rounds with an odd number and Drag Down in rounds with an even number. In every third round the enemy plays Knit instead and heals 6 Health, if the enemy lost Health in the round before. The enemy has no deck. The enemy is one of The Dead and does not break.",
     "where": [
      "at the gate of Ferry",
      "inside Ferry",
      "holds the way out of Ferry",
      "inside Ice road"
     ],
-    "cards": [
-     "Hold You Under",
-     "Drag Down",
-     "Lunge",
-     "Tighten the Ring",
-     "Knit",
-     "Stumble"
-    ]
+    "cards": []
    }
   },
   {
@@ -1213,23 +1106,21 @@
    "group": "enemies",
    "name": "The Sergeant-at-Arms",
    "facts": {
-    "line": "Twenty years of other men’s mistakes.",
+    "line": "Twenty years of other men’s mistakes, the first of them at Hoar Field.",
     "role": "gatekeeper",
     "several": false,
     "natures": [
      "serves"
     ],
-    "habit": "On his shield rounds, every attack you make costs you 3 Body.",
-    "plays": "Half his cards are the shield. The other half are what the shield does when you leave it alone.",
+    "habit": "Shield and Wait gives the enemy 12 Guard and Counter 3: in that round you lose 3 Health each time you play a card that attacks. Shield Rush deals more damage for each Guard the enemy still has.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield and Wait in rounds with an even number, and also after every round in which you played 5 or more cards. In every other round the enemy plays Strike. 2 of the 5 cards in the deck are Shield Rush, which turns Guard that is left into damage. The enemy breaks at 10 Health or less.",
     "where": [
      "at the gate of Garrison",
      "inside Garrison",
      "at the gate of Mine"
     ],
     "cards": [
-     "Strike",
      "Cudgel",
-     "Shield and Wait",
      "Shield Rush",
      "Bark an Order",
      "Parry"
@@ -1247,8 +1138,8 @@
     "several": true,
     "band": 3,
     "natures": [],
-    "habit": "Three men in harness who have done this before. Armour 2.",
-    "plays": "Their signature is the answer to being hurt. The round you break through is the round they hit hardest.",
+    "habit": "A band of 3 with Armour 2: each of your attacks deals 2 less damage. Close the Gap deals 3 times as much in a round in which your attacks take Health from the enemy.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Set Spears in rounds with an odd number, and also after every round in which you played 5 or more cards. In every other round the enemy plays Close the Gap. Set Spears gives Guard that counts the members still standing and Counter 2. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Garrison",
      "inside Battlefield"
@@ -1256,7 +1147,6 @@
     "cards": [
      "All at Once",
      "Lock Shields",
-     "Set Spears",
      "Close the Gap",
      "Bark an Order"
     ]
@@ -1273,17 +1163,17 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "Four behind pavises. One spans while another looses.",
-    "plays": "Guard does not win this: every bolt you stop is replaced. Damage does.",
+    "habit": "The enemy spans the bow whenever the other card shown is only Guard. Span the Bow is a Wind-up for Loose the Bolt, a Ranged attack that deals 12 damage.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shiv if the card drawn attacks or is a Wind-up, and Span the Bow if not. Loose the Bolt is played in place of the chosen card in the round after Span the Bow. The enemy is a band of 4 and breaks at 10 Health or less.",
     "where": [
      "inside Garrison",
      "inside Battlefield"
     ],
     "cards": [
-     "Span the Bow",
      "Snap Shot",
      "Parry",
-     "Shiv"
+     "Shiv",
+     "Span the Bow"
     ]
    }
   },
@@ -1293,24 +1183,21 @@
    "group": "enemies",
    "name": "The Free Company’s Captain",
    "facts": {
-    "line": "War is a trade. He is a tradesman.",
+    "line": "Three kings hired him to hold Ironwall. He has written to all of them about the money.",
     "role": "boss",
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "Disciplined: Fear on them counts half. If you have a Hired Blade, the Captain outbids you, and that card is out of this fight.",
-    "plays": "Pikes in step, a hedge you should not walk into, and a pay chest he opens when it is going badly.",
+    "habit": "A band of 5 with a shared Health bar. Push of Pike deals 3 damage, and 2 more for each member still standing. Stiffen takes 6 Fear off the enemy.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Push of Pike, Set Spears, and Bark an Order in that order, again and again. Set Spears gives Guard that counts the members still standing and Counter 2. Of the 5 cards in the deck, 3 give Guard, 1 is an attack, and 1 is the Wind-up The Pay Chest. At half Health or less, the enemy heals 8 Health and adds 2 copies of Push of Pike to the deck. The enemy breaks at 10 Health or less.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Battlefield"
     ],
     "cards": [
-     "Push of Pike",
-     "Set Spears",
      "The Pay Chest",
      "Lock Shields",
-     "Bark an Order",
-     "Regroup",
+     "Lunge",
      "Stiffen"
     ]
    }
@@ -1321,25 +1208,23 @@
    "group": "enemies",
    "name": "The Jarl and His Hearth-Men",
    "facts": {
-    "line": "The ones who stayed when the river froze.",
+    "line": "He took eleven ships up the Arn for one summer. That was two winters ago.",
     "role": "boss",
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "Four hearth-men, then the Jarl, who comes forward when half their Body is gone. Fear works on the men only: with enough of it they leave him to it.",
-    "plays": "Four hearth-men and a horn that brings two of them back. The Jarl himself is in the deck only after half of it is gone.",
+    "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield-Storm, Set Spears, and Gash in that order, again and again. Set Spears gives Guard that counts the members still standing and Counter 2. When the enemy is at 40% Health or less, 2 copies of The Jarl’s Axe are added to the deck. Each deals 13 damage and does not count the members.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Ice road"
     ],
     "cards": [
-     "Shield-Storm",
+     "Strike",
      "Horn",
-     "Lock Shields",
      "War Cry",
-     "Gash",
-     "Set Spears",
-     "Stiffen"
+     "Lock Shields",
+     "Bristle"
     ]
    }
   },
@@ -1349,24 +1234,22 @@
    "group": "enemies",
    "name": "The Knocker",
    "facts": {
-    "line": "A light where no miner is, and a tapping that counts.",
+    "line": "It taps before a fall, once for every man who will be under it.",
     "role": "gatekeeper",
     "several": false,
     "natures": [
      "bodiless"
     ],
-    "habit": "It knocks before it comes. One knock is a blow next round. Three is the roof.",
-    "plays": "Five of ten cards are warnings. The danger is in not being able to spoil them: it has little Body, and you deal half.",
+    "habit": "Bodiless: your attacks deal half damage to the enemy. Above half Health the enemy plays only Wind-ups, so every attack is shown a round early.",
+    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays One Knock in round 1 and Three Knocks after that, and each is a Wind-up for the attack of the round after. At half Health or less, the enemy plays Through You every round and also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "inside Mine"
     ],
     "cards": [
-     "One Knock",
-     "Three Knocks",
      "Through You",
      "Chill Touch",
      "Shriek",
-     "Stumble"
+     "Tighten the Ring"
     ]
    }
   },
@@ -1382,19 +1265,13 @@
     "natures": [
      "dead"
     ],
-    "habit": "Its touch puts Dread in your deck: dead cards, for this fight only. It grows stronger every round.",
-    "plays": "Two cards that grow with the rounds, two that leave Dread behind, one that will not let go.",
+    "habit": "Grave-Cold deals 8 damage and puts 2 Hex on you. While you have Hex, the enemy plays Tighten the Ring, which grows by 1 each round.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Grave-Cold while you have no Hex, and Tighten the Ring while you have Hex. In every third round the enemy plays Knit instead and heals 6 Health, if the enemy lost Health in the round before. The enemy has no deck. The enemy is one of The Dead and does not break.",
     "where": [
      "inside Mine",
      "inside Catacomb"
     ],
-    "cards": [
-     "Grave-Cold",
-     "Chill Touch",
-     "Tighten the Ring",
-     "Grip",
-     "Knit"
-    ]
+    "cards": []
    }
   },
   {
@@ -1403,15 +1280,15 @@
    "group": "enemies",
    "name": "The Inquisitor’s Mute",
    "facts": {
-    "line": "He does not ask the questions. He is what happens after them.",
+    "line": "The Inquisition’s prisoners go down the Iron Adit in the morning. He works the winch.",
     "role": "boss",
     "several": false,
     "natures": [
      "fearless",
      "mindless"
     ],
-    "habit": "Raises the maul for two rounds, and on the third it falls. He does nothing else.",
-    "plays": "One blow, on a count you can see from the first round. Hurt him enough while the maul is going up and it does not come down.",
+    "habit": "The enemy plays the same 4 cards in the same order, again and again: Raise, Higher, The Fall, and Drag It Free. The Fall deals 26 damage.",
+    "plays": "1 card each round, in a fixed order of 4 rounds. At half Health or less, every attack of the enemy deals 4 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Mine",
      "inside Catacomb"
@@ -1434,14 +1311,13 @@
     "natures": [
      "fearless"
     ],
-    "habit": "Three Verses, then the Hymn. Each Verse round in which you take 14 from them delays the Hymn by a round. Each singer down takes 6 from it.",
-    "plays": "Three verses, then the Hymn. You cannot stop it, only thin the choir before it is sung, or break the third verse and make them begin again.",
+    "habit": "A band of 6 with a shared Health bar. Drowned Verse, Second Verse, and Third Verse follow one another. Then The Hymn Below deals 6 damage for each member still standing.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Drowned Verse, and Second Verse, Third Verse, and The Hymn Below follow in the 3 rounds after. Then the enemy plays Brimstone and Through You, and begins again. The 3 Verses, Brimstone, and Chant are counted cards, and Brimstone and Chant grow with each counted card already played. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Mine",
      "holds the way out of Catacomb"
     ],
     "cards": [
-     "Drowned Verse",
      "Chant",
      "Brimstone",
      "Grave Song",
@@ -1459,20 +1335,13 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "He learns as an animal learns: what hurt you he does again.",
-    "plays": "Three of his eight cards ask one question: did the last round hurt you?",
+    "habit": "What Worked deals 12 damage, and the enemy plays it in every round after a round in which you lost Health.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays What Worked if you lost Health in the round before. If not, the enemy plays Overhead in rounds with an even number and Rush in rounds with an odd number. Overhead is a Wind-up for The Blow Falls, and does not attack in its own round. The enemy has no deck. The enemy does not break.",
     "where": [
      "at the gate of Ice road",
      "inside Ice road"
     ],
-    "cards": [
-     "Bite",
-     "Rush",
-     "Wild Swing",
-     "Cudgel",
-     "Press the Hurt",
-     "What Worked"
-    ]
+    "cards": []
    }
   },
   {
@@ -1486,8 +1355,8 @@
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "They worry you while your Guard is up and rush when it is down, and they have your scent if you are wounded.",
-    "plays": "Three cards ask whether you guarded. Two ask whether you bled last round. Two count your Wounds.",
+    "habit": "A band of 5 with a shared Health bar. Worry deals 2 damage for each member standing if you gain Guard from your cards that round, and 4 for each if you gain none. Blood Scent deals more for each Wound in your deck.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Press the Hurt if you lost Health in the round before, and Worry if not. When the enemy is at 70% Health or less, the enemy draws 2 cards each round and every attack deals 1 more damage. The enemy breaks at 20 Health or less.",
     "where": [
      "inside Ice road"
     ],
@@ -1513,19 +1382,16 @@
      "fearless",
      "mindless"
     ],
-    "habit": "He guards more than he strikes. He does not need to win, only to last.",
-    "plays": "A hard clock, shown in the first round. He guards more than he strikes: he does not need to win, only to last.",
+    "habit": "The enemy opens with The Appointed Hour: at the end of round 8, you lose 30 Health, and Guard does not block it.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Appointed Hour in round 1, The Glass in every third round, and Great Blow in every other round. The Sand Runs is played in the round after The Glass, unless you cancelled it. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy is Mindless and does not break.",
     "where": [
      "holds the way out of Ice road"
     ],
     "cards": [
-     "The Appointed Hour",
-     "The Glass",
      "Call the Court",
      "Fade",
      "Great Blow",
-     "Through You",
-     "Stumble"
+     "Through You"
     ]
    }
   },
@@ -1542,17 +1408,15 @@
      "bodiless",
      "fearless"
     ],
-    "habit": "Every second round your hand is one card smaller, for the rest of the fight.",
-    "plays": "A clock on your hand, not on your Body. Its bowl leaves you a card poorer each time it is held out, and it only gets hungrier.",
+    "habit": "Bodiless: your attacks deal half damage to the enemy. Empty Bowl makes you Crowded and heals the enemy. Gnaw and Tighten the Ring grow by 1 each round.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Empty Bowl in every third round, and Gnaw in every other round. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Ice road"
     ],
     "cards": [
-     "Gnaw",
-     "Empty Bowl",
      "Through You",
      "Tighten the Ring",
-     "Stumble"
+     "Gnaw"
     ]
    }
   },
@@ -1569,8 +1433,8 @@
     "natures": [
      "dead"
     ],
-    "habit": "When one is put down, the others kick 2 harder.",
-    "plays": "A band turned inside out. Each one you put down makes the others kick harder, so thinning them slowly is the worst way to do it.",
+    "habit": "A band of 3 with a shared Health bar. Gallows Kick deals 10 damage, and 2 less for each member still standing, so it gets stronger as members go down.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Knit if the card drawn does not attack. If it does, the enemy plays The Rope in rounds with an even number and Gallows Kick in rounds with an odd number. Of the 5 cards in the deck, 4 are attacks and 1 is Wish You Ill. The enemy is one of The Dead and does not break.",
     "where": [
      "at the gate of Catacomb",
      "inside Catacomb"
@@ -1578,8 +1442,8 @@
     "cards": [
      "Gallows Kick",
      "The Rope",
-     "Stumble",
-     "Chill Touch"
+     "Chill Touch",
+     "Wish You Ill"
     ]
    }
   },
@@ -1595,15 +1459,14 @@
     "natures": [
      "dead"
     ],
-    "plays": "She takes a card from your hand each round and holds it. Give her one she wants and she takes nothing else for a while.",
+    "habit": "Lifts the Veil deals 5 damage, adds a Dread to your deck for this fight, and makes you Crowded. The Vow is a Wind-up for Till Death, which deals 16 damage and adds a Guilt to your deck for this fight.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Vow in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Chill Touch if the number of the round is even, and Lifts the Veil if it is odd. Till Death is played in place of the chosen card in the round after The Vow. At half Health or less, 1 more copy of Chill Touch is added to the deck. The enemy is one of The Dead and does not break.",
     "where": [
      "inside Catacomb"
     ],
     "cards": [
      "Lifts the Veil",
-     "The Vow",
      "Chill Touch",
-     "Grip",
      "Knit",
      "Grave-Dust",
      "Call the Court"
@@ -1622,14 +1485,12 @@
     "natures": [
      "dead"
     ],
-    "habit": "It answers prayer. It was a saint once, and still hears them, from either side.",
-    "plays": "A reliquary that must not open, a blessing that curses, and dust that does not wash off.",
+    "habit": "Two of the enemy’s cards add a Grave-Rot to your deck for the rest of the run: What Was Kept always, and Grave-Dust if you have no Guard left after its attack.",
+    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays The Reliquary Opens in every third round, and What Was Kept follows in the round after unless you cancelled it. In the other rounds the enemy plays Benediction of Bone if the round has an even number, and Through You if the round has an odd number. At half Health or less, the enemy plays The Reliquary Opens no more and also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Catacomb"
     ],
     "cards": [
-     "The Reliquary Opens",
-     "Benediction of Bone",
      "Grave-Dust",
      "Through You",
      "Call the Court",
@@ -1649,15 +1510,12 @@
     "natures": [
      "dead"
     ],
-    "habit": "He still expects tribute, and takes it in coin or in Body.",
-    "plays": "Tribute first. Then the grasp that will not let go, and a court that gets up slowly and keeps getting up.",
+    "habit": "Tribute takes 6 coin from you. If you have less than 6 coin, it deals 12 damage instead, and Guard does not block that attack.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Crown’s Weight in round 1. After that the enemy plays Tribute in rounds with an even number and Great Blow in rounds with an odd number. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Catacomb"
     ],
     "cards": [
-     "Tribute",
-     "The Crown’s Weight",
-     "Grip",
      "Call the Court",
      "Great Blow",
      "Chill Touch",
@@ -1673,7 +1531,7 @@
    "name": "The Hired Blade",
    "facts": {
     "line": "His sword is for hire. So, he points out, is yours.",
-    "does": "Adds The Hired Blade to your deck.",
+    "does": "Adds The Hired Blade to your deck",
     "card": "The Hired Blade: Deal 10."
    }
   },
@@ -1684,7 +1542,7 @@
    "name": "The Stray Hound",
    "facts": {
     "line": "Nobody’s dog. He has decided the matter is closed.",
-    "does": "Adds The Hound to your deck.",
+    "does": "Adds The Hound to your deck",
     "card": "The Hound: Deal 5 and gain 5 Guard."
    }
   },
@@ -1695,8 +1553,8 @@
    "name": "The Pilgrim",
    "facts": {
     "line": "He has been to the far shrine twice. Nothing has happened yet.",
-    "does": "Adds The Pilgrim to your deck.",
-    "card": "The Pilgrim: Heal 1 and gain 4 Guard."
+    "does": "Adds The Pilgrim to your deck",
+    "card": "The Pilgrim: Heal 1 Health and gain 4 Guard."
    }
   },
   {
@@ -1706,8 +1564,8 @@
    "name": "The Squire",
    "facts": {
     "line": "Fifteen, and certain you are a better man than you are.",
-    "does": "Adds The Squire to your deck.",
-    "card": "The Squire: Gain 6 Guard. Your next attack this round deals 4 more."
+    "does": "Adds The Squire to your deck",
+    "card": "The Squire: Gain 6 Guard. Your next attack this round deals 4 more damage."
    }
   },
   {
@@ -1717,7 +1575,7 @@
    "name": "The Torchbearer",
    "facts": {
     "line": "He holds the light and looks at the floor. Wise, on both counts.",
-    "does": "A light that lasts, with no hand of yours spent on it. Adds Hold the Light to your deck.",
+    "does": "You have a light, and it uses no gear slot\n_In a mine:_ the cards of the lord of the land are not hidden from you\nAdds Hold the Light to your deck",
     "card": "Hold the Light: Draw 1 card and gain 2 Guard."
    }
   },
@@ -1728,8 +1586,8 @@
    "name": "The Camp Follower",
    "facts": {
     "line": "She has buried two armies and sold the boots of both.",
-    "does": "Adds Bind It Up to your deck.",
-    "card": "Bind It Up: Heal 2. A Wound in your hand is out of this fight."
+    "does": "Adds Bind It Up to your deck",
+    "card": "Bind It Up: Heal 2 Health. A Wound in your hand is set aside until the fight ends."
    }
   },
   {
@@ -1739,7 +1597,7 @@
    "name": "The Levy Spearman",
    "facts": {
     "line": "Forty days’ service owed. This is day two hundred.",
-    "does": "Adds Set Spears to your deck.",
+    "does": "Adds Set Spears to your deck",
     "card": "Set Spears: Gain 6 Guard. If the enemy attacks this round, deal 5."
    }
   },
@@ -1750,8 +1608,8 @@
    "name": "The Herb-Wife",
    "facts": {
     "line": "She knows what cures. It is the same list as what kills, differently measured.",
-    "does": "Adds The Herb-Wife to your deck.",
-    "card": "The Herb-Wife: The enemy gains 5 Hex. She takes her due: lose 1 Body."
+    "does": "Adds The Herb-Wife to your deck",
+    "card": "The Herb-Wife: The enemy gains 5 Hex. Lose 1 Health."
    }
   },
   {
@@ -1761,8 +1619,8 @@
    "name": "The Hedge-Priest",
    "facts": {
     "line": "No bishop ordained him. He says God did not wait for the paperwork.",
-    "does": "Adds Shrive to your deck.",
-    "card": "Shrive: Gain 8 Guard. A Guilt and a Dread in your hand are out of this fight."
+    "does": "Adds Shrive to your deck",
+    "card": "Shrive: Gain 8 Guard. 1 Guilt and 1 Dread in your hand are set aside until the fight ends."
    }
   },
   {
@@ -1772,8 +1630,8 @@
    "name": "The Hound-Keeper",
    "facts": {
     "line": "He talks to the dogs. The dogs are the better conversation.",
-    "does": "Adds Loose the Dogs to your deck.",
-    "card": "Loose the Dogs: Deal 4 twice. If the enemy has Bleed, deal 4 three times instead."
+    "does": "Adds Loose the Dogs to your deck",
+    "card": "Loose the Dogs: Deal 4 2 times. If the enemy has Bleed, deal 4 3 times instead."
    }
   },
   {
@@ -1785,7 +1643,7 @@
     "slot": "hand",
     "rarity": 0,
     "line": "Nobody ever wrote a song about one. Nobody needed to.",
-    "does": "Your attacks deal 1 more."
+    "does": "Damage of each of your attacks [+1]"
    }
   },
   {
@@ -1797,7 +1655,7 @@
     "slot": "hand",
     "rarity": 0,
     "line": "It has walked farther than you have. It complains less.",
-    "does": "Your guard cards block 1 more."
+    "does": "Guard from each of your cards that gives Guard [+1]"
    }
   },
   {
@@ -1809,7 +1667,7 @@
     "slot": "hand",
     "rarity": 0,
     "line": "It was a deer’s problem before it was anybody else’s.",
-    "does": "Adds Loose to your deck."
+    "does": "Adds Loose to your deck"
    }
   },
   {
@@ -1821,7 +1679,7 @@
     "slot": "hand",
     "rarity": 1,
     "line": "A trade tool. The trade changed.",
-    "does": "Adds Butcher’s Work to your deck."
+    "does": "Adds Butcher’s Work to your deck"
    }
   },
   {
@@ -1833,7 +1691,7 @@
     "slot": "hand",
     "rarity": 1,
     "line": "Too long for a doorway. Fight outside.",
-    "does": "Your attacks deal 1 more. Adds Great Stroke to your deck."
+    "does": "Damage of each of your attacks [+1]\nAdds Great Stroke to your deck"
    }
   },
   {
@@ -1845,7 +1703,7 @@
     "slot": "hand",
     "rarity": 1,
     "line": "Cut from a tree nobody would hang washing on.",
-    "does": "Your curse cards give 1 more Hex. Adds Fork the Curse to your deck."
+    "does": "Hex your cards apply [+1]\nWeakened you apply [+1] stronger\nAdds Fork the Curse to your deck"
    }
   },
   {
@@ -1857,7 +1715,7 @@
     "slot": "hand",
     "rarity": 1,
     "line": "Mercy, in the old sense: quick.",
-    "does": "Adds Mercy Stroke to your deck."
+    "does": "Adds Mercy Stroke to your deck"
    }
   },
   {
@@ -1869,7 +1727,7 @@
     "slot": "hand",
     "rarity": 1,
     "line": "Green with a rust that is not rust.",
-    "does": "Your attacks deal 2 more. Your Nerve holds 1 less."
+    "does": "Damage of each of your attacks [+2]\nMaximum Nerve [-1]"
    }
   },
   {
@@ -1881,7 +1739,7 @@
     "slot": "hand",
     "rarity": 1,
     "line": "Three tools on one pole, and a use for each.",
-    "does": "Your attacks deal 1 more. Adds Hook the Leg to your deck."
+    "does": "Damage of each of your attacks [+1]\nAdds Hook the Leg to your deck"
    }
   },
   {
@@ -1893,7 +1751,7 @@
     "slot": "hand",
     "rarity": 2,
     "line": "A winch, a hook, and a long minute of your life.",
-    "does": "It is spanned before the fight: you have 1 more Effort in the first round. Adds Quarrel to your deck."
+    "does": "_First round of every fight:_ Effort [+1]\nAdds Quarrel to your deck"
    }
   },
   {
@@ -1905,7 +1763,7 @@
     "slot": "hand",
     "rarity": 2,
     "line": "It has only ever been used on one man at a time.",
-    "does": "Your attacks deal 3 more. Your greatest Body is 6 lower."
+    "does": "Damage of each of your attacks [+3]\nMaximum Health [-6]"
    }
   },
   {
@@ -1917,7 +1775,7 @@
     "slot": "hand",
     "rarity": 3,
     "line": "She spins. Nobody asks what from.",
-    "does": "Your attacks deal 2 less. Adds The Distaff to your deck."
+    "does": "Damage of each of your attacks [-2]\nAdds The Distaff to your deck"
    }
   },
   {
@@ -1929,7 +1787,7 @@
     "slot": "off",
     "rarity": 0,
     "line": "Lime-wood and a boss. It asks only to be between you and it.",
-    "does": "Start every round with 2 Guard."
+    "does": "Guard at the start of every round [+2]"
    }
   },
   {
@@ -1941,7 +1799,7 @@
     "slot": "off",
     "rarity": 0,
     "line": "Everybody has one. That is rather the point.",
-    "does": "Adds Dagger Hand to your deck."
+    "does": "Adds Dagger Hand to your deck"
    }
   },
   {
@@ -1953,7 +1811,7 @@
     "slot": "off",
     "rarity": 0,
     "line": "A door with a handle. It has stopped better men than its owner.",
-    "does": "Adds Behind the Boards to your deck."
+    "does": "Adds Behind the Boards to your deck"
    }
   },
   {
@@ -1965,7 +1823,7 @@
     "slot": "off",
     "rarity": 1,
     "line": "A small shield with an opinion.",
-    "does": "Your guard cards block 1 more. Adds Boss and Spike to your deck."
+    "does": "Guard from each of your cards that gives Guard [+1]\nAdds Boss and Spike to your deck"
    }
   },
   {
@@ -1977,7 +1835,7 @@
     "slot": "off",
     "rarity": 1,
     "line": "Three. You will want four.",
-    "does": "Adds Javelin to your deck."
+    "does": "Adds Javelin to your deck"
    }
   },
   {
@@ -1989,7 +1847,7 @@
     "slot": "off",
     "rarity": 1,
     "line": "Made to be broken, like a promise at a siege.",
-    "does": "Adds Let It Split to your deck."
+    "does": "Adds Let It Split to your deck"
    }
   },
   {
@@ -2001,7 +1859,7 @@
     "slot": "off",
     "rarity": 2,
     "line": "Painted with a hall that burned. They stood in front of it.",
-    "does": "Your companion cards deal, block and heal 2 more. Adds Stand Together to your deck."
+    "does": "Numbers on your Companion cards [+2]\nAdds Stand Together to your deck"
    }
   },
   {
@@ -2013,7 +1871,7 @@
     "slot": "off",
     "rarity": 3,
     "line": "The Free Company’s great pavise. Forty years in the line, never once carried backward.",
-    "does": "Start every round with 3 Guard. Your attacks deal 2 less. Adds Plant the Wall to your deck."
+    "does": "Guard at the start of every round [+3]\nDamage of each of your attacks [-2]\nAdds Plant the Wall to your deck"
    }
   },
   {
@@ -2025,7 +1883,7 @@
     "slot": "body",
     "rarity": 0,
     "line": "Thirty layers of linen and other people’s sweat.",
-    "does": "Your greatest Body is 4 higher."
+    "does": "Maximum Health [+4]"
    }
   },
   {
@@ -2037,7 +1895,7 @@
     "slot": "body",
     "rarity": 0,
     "line": "Nobody looks clever in one. Everybody looks alive.",
-    "does": "Start every round with 2 Guard."
+    "does": "Guard at the start of every round [+2]"
    }
   },
   {
@@ -2049,7 +1907,7 @@
     "slot": "body",
     "rarity": 1,
     "line": "Plates riveted inside velvet. The velvet was a mistake.",
-    "does": "Start every round with 3 Guard. Your greatest Body is 3 higher."
+    "does": "Guard at the start of every round [+3]\nMaximum Health [+3]"
    }
   },
   {
@@ -2061,7 +1919,7 @@
     "slot": "body",
     "rarity": 1,
     "line": "Laced so tight you stand up straight whether you mean to or not.",
-    "does": "Adds Laced Tight to your deck."
+    "does": "Adds Laced Tight to your deck"
    }
   },
   {
@@ -2073,7 +1931,7 @@
     "slot": "body",
     "rarity": 1,
     "line": "A bucket with a slit. The world goes away, with most of the blows.",
-    "does": "Your greatest Body is 3 higher. Adds Visor Down to your deck."
+    "does": "Maximum Health [+3]\nAdds Visor Down to your deck"
    }
   },
   {
@@ -2085,7 +1943,7 @@
     "slot": "body",
     "rarity": 1,
     "line": "There is a man in there. He would rather you were not sure.",
-    "does": "Adds Faceless to your deck."
+    "does": "Adds Faceless to your deck"
    }
   },
   {
@@ -2097,7 +1955,7 @@
     "slot": "body",
     "rarity": 1,
     "line": "Goat hair, worn inward. The itching is the point.",
-    "does": "Your Nerve holds 1 more. Your greatest Body is 3 lower."
+    "does": "Maximum Nerve [+1]\nMaximum Health [-3]"
    }
   },
   {
@@ -2109,7 +1967,7 @@
     "slot": "body",
     "rarity": 2,
     "line": "The dent is the armourer’s promise: he shot it himself.",
-    "does": "Start every round with 6 Guard. You have 1 less Effort in the first round of every fight."
+    "does": "Guard at the start of every round [+6]\n_First round of every fight:_ Effort [-1]"
    }
   },
   {
@@ -2121,7 +1979,7 @@
     "slot": "body",
     "rarity": 2,
     "line": "Quilted with blackthorn. It is not kind in either direction.",
-    "does": "Your greatest Body is 3 lower. Adds Blackthorn to your deck."
+    "does": "Maximum Health [-3]\nAdds Blackthorn to your deck"
    }
   },
   {
@@ -2133,7 +1991,7 @@
     "slot": "body",
     "rarity": 3,
     "line": "The Hollow King wore it. When they opened it, that was all there was.",
-    "does": "Your greatest Body is 6 lower. Adds Nothing Inside to your deck."
+    "does": "Maximum Health [-6]\nAdds Nothing Inside to your deck"
    }
   },
   {
@@ -2145,7 +2003,7 @@
     "slot": "feet",
     "rarity": 0,
     "line": "You can hear them coming. So can the caltrops.",
-    "does": "Your guard cards block 1 more."
+    "does": "Guard from each of your cards that gives Guard [+1]"
    }
   },
   {
@@ -2157,7 +2015,7 @@
     "slot": "feet",
     "rarity": 0,
     "line": "The horse is gone. The boots still expect one.",
-    "does": "You have 1 more Effort in the first round of every fight."
+    "does": "_First round of every fight:_ Effort [+1]"
    }
   },
   {
@@ -2169,7 +2027,7 @@
     "slot": "feet",
     "rarity": 1,
     "line": "Thin soles. You feel the ground, and everything on it.",
-    "does": "Adds On Your Toes to your deck."
+    "does": "Adds On Your Toes to your deck"
    }
   },
   {
@@ -2181,7 +2039,7 @@
     "slot": "feet",
     "rarity": 1,
     "line": "Seven shrines in them already. The straps are newer than the soles.",
-    "does": "Your Nerve holds 1 more."
+    "does": "Maximum Nerve [+1]"
    }
   },
   {
@@ -2193,7 +2051,7 @@
     "slot": "feet",
     "rarity": 2,
     "line": "A hare runs fastest the first hundred paces. Then it is a meal.",
-    "does": "You have 2 more Effort in the first round of every fight. Your guard cards block 1 less."
+    "does": "_First round of every fight:_ Effort [+2]\nGuard from each of your cards that gives Guard [-1]"
    }
   },
   {
@@ -2205,7 +2063,7 @@
     "slot": "feet",
     "rarity": 2,
     "line": "Very little wear on the toes. A great deal on the heels.",
-    "does": "Adds Show Your Heels to your deck."
+    "does": "Adds Show Your Heels to your deck"
    }
   },
   {
@@ -2217,7 +2075,7 @@
     "slot": "charm",
     "rarity": 0,
     "line": "A wolf’s, the seller said. It is a dog’s.",
-    "does": "Adds Thumb the Tooth to your deck."
+    "does": "Adds Thumb the Tooth to your deck"
    }
   },
   {
@@ -2229,7 +2087,7 @@
     "slot": "charm",
     "rarity": 0,
     "line": "Green on the neck by evening. They follow you anyway.",
-    "does": "Your companion cards deal, block and heal 1 more."
+    "does": "Numbers on your Companion cards [+1]"
    }
   },
   {
@@ -2241,7 +2099,7 @@
     "slot": "charm",
     "rarity": 1,
     "line": "A stone with a hole worn through. Look, and regret it.",
-    "does": "Your curse cards give 1 more Hex. Adds Through the Hole to your deck."
+    "does": "Hex your cards apply [+1]\nWeakened you apply [+1] stronger\nAdds Through the Hole to your deck"
    }
   },
   {
@@ -2253,7 +2111,7 @@
     "slot": "charm",
     "rarity": 1,
     "line": "They come when it rings. They always have.",
-    "does": "Your companion cards deal, block and heal 1 more. Adds Call Them In to your deck."
+    "does": "Numbers on your Companion cards [+1]\nAdds Call Them In to your deck"
    }
   },
   {
@@ -2265,7 +2123,7 @@
     "slot": "charm",
     "rarity": 1,
     "line": "One knot for each time you did not run.",
-    "does": "Adds A Knot Tied to your deck."
+    "does": "Adds A Knot Tied to your deck"
    }
   },
   {
@@ -2277,7 +2135,7 @@
     "slot": "charm",
     "rarity": 2,
     "line": "Too small for your finger. It goes on anyway.",
-    "does": "Adds What Is Left to your deck."
+    "does": "Adds What Is Left to your deck"
    }
   },
   {
@@ -2289,7 +2147,7 @@
     "slot": "charm",
     "rarity": 2,
     "line": "A hanged man’s hand, pickled, with a candle of his own fat.",
-    "does": "Adds Light the Hand to your deck."
+    "does": "Adds Light the Hand to your deck"
    }
   },
   {
@@ -2301,7 +2159,7 @@
     "slot": "charm",
     "rarity": 2,
     "line": "She has others.",
-    "does": "Your curse cards give 2 more Hex. Your greatest Body is 4 lower."
+    "does": "Hex your cards apply [+2]\nWeakened you apply [+2] stronger\nMaximum Health [-4]"
    }
   },
   {
@@ -2313,7 +2171,7 @@
     "slot": "pack",
     "rarity": 0,
     "line": "Shut, it shows nothing. That is what it is for.",
-    "does": "A light that lasts."
+    "does": "You carry a light\n_In a mine:_ the cards of the lord of the land are not hidden from you"
    }
   },
   {
@@ -2325,7 +2183,7 @@
     "slot": "pack",
     "rarity": 0,
     "line": "It has put more men in the ground than any sword here.",
-    "does": "Adds Flat of the Spade to your deck."
+    "does": "Adds Flat of the Spade to your deck"
    }
   },
   {
@@ -2337,7 +2195,7 @@
     "slot": "pack",
     "rarity": 0,
     "line": "The rich man’s lock and the poor man’s key.",
-    "does": "Adds Pry to your deck."
+    "does": "Adds Pry to your deck"
    }
   },
   {
@@ -2349,7 +2207,7 @@
     "slot": "pack",
     "rarity": 0,
     "line": "It does not mend anything. You stop minding.",
-    "does": "Adds Poppy Milk to your deck."
+    "does": "Adds Poppy Milk to your deck"
    }
   },
   {
@@ -2361,7 +2219,7 @@
     "slot": "pack",
     "rarity": 1,
     "line": "Saw, probe, needle, gag. In that order of use.",
-    "does": "Adds Probe and Needle to your deck."
+    "does": "Adds Probe and Needle to your deck"
    }
   },
   {
@@ -2373,7 +2231,7 @@
     "slot": "pack",
     "rarity": 2,
     "line": "It says one thing, and says it to everybody.",
-    "does": "Adds The Long Note to your deck."
+    "does": "Adds The Long Note to your deck"
    }
   },
   {
@@ -2385,7 +2243,7 @@
     "slot": "off",
     "rarity": 1,
     "line": "It does not let go. You may, when it lets you.",
-    "does": "At the end of each round, one card of your choice stays in your hand as if it were Held."
+    "does": "_At the end of each round:_ 1 card of your choice stays in your hand as if it were Held"
    }
   },
   {
@@ -2397,7 +2255,7 @@
     "slot": "body",
     "rarity": 2,
     "line": "A herald’s person is sacred. The tabard is all that says so.",
-    "does": "Once in each place you may put off the fight at the gate: that enemy stands beside the one at the way out, with no rest between."
+    "does": "_Once in each land:_ you may put off 1 fight\n> You then fight that enemy straight after the fight against the lord of that land, without healing in between"
    }
   },
   {
@@ -2409,7 +2267,7 @@
     "slot": "feet",
     "rarity": 1,
     "line": "Worn by a man paid to know what was over the hill.",
-    "does": "At the roads you see the law of each place before you choose."
+    "does": "You know the kind of every site within 2 moves of you"
    }
   },
   {
@@ -2421,7 +2279,7 @@
     "slot": "charm",
     "rarity": 1,
     "line": "Three marks. Nobody living reads them the same way.",
-    "does": "If you play cards of three different types in a round, you have 1 more Effort next round."
+    "does": "_If you play cards of 3 different types in a round:_ Effort next round [+1]"
    }
   },
   {
@@ -2433,7 +2291,7 @@
     "slot": "charm",
     "rarity": 2,
     "line": "It points at what you want. It also points at what wants you.",
-    "does": "Name one card in your deck: it is in your first hand of every fight. If you carry any burden, one is in your first hand with it."
+    "does": "1 card of your choice in your deck is in your first hand of every fight\n_If you have any Burden in your deck:_ 1 Burden is in your first hand as well"
    }
   },
   {
@@ -2445,7 +2303,7 @@
     "slot": "pack",
     "rarity": 1,
     "line": "Three hooks and forty feet of somebody’s bell-rope.",
-    "does": "Once in each place, at three doors, spend 1 Nerve to take a second door before the others close."
+    "does": "_Once in each land, at a stop with 3 doors:_ you may spend 1 Nerve to open a second door"
    }
   },
   {
@@ -2457,7 +2315,7 @@
     "slot": "pack",
     "rarity": 3,
     "line": "Twelve doors in the house. The steward counted twice.",
-    "does": "Once in each place, at three doors, a fourth stands open: it is drawn from a later depth and carries no hint. Take it, and the enemy at the way out is one level higher."
+    "does": "_Once in each land:_ a stop with 3 doors has a fourth door\n> The fourth door comes from a later part of the run and shows no hint\n> _If you take it:_ the enemy at the way out is 1 level stronger"
    }
   },
   {
@@ -2469,7 +2327,7 @@
     "slot": "pack",
     "rarity": 3,
     "line": "Forty links. It measured every field in the hundred, and moved a few.",
-    "does": "At the roads, exchange the laws of two of the places on offer before you choose. Three uses."
+    "does": "_When you choose your next place:_ you may swap the laws of 2 of the places on offer\n> This works 3 times in a run"
    }
   },
   {
@@ -2481,7 +2339,7 @@
     "slot": "hand",
     "rarity": 1,
     "line": "Knotted by its owner, for its owner.",
-    "does": "Adds The Scourge to your deck."
+    "does": "Adds The Scourge to your deck"
    }
   },
   {
@@ -2492,7 +2350,7 @@
    "facts": {
     "family": "town",
     "line": "Everything is for sale, and some of it is real.",
-    "hint": "Trade, a lesson, a bed. Trouble here can be paid to go away.",
+    "hint": "Shops, a trainer, and a place to rest. In this land you can pay coin to skip a fight.",
     "calledForExample": [
      "Coldbury",
      "Ravengate",
@@ -2519,7 +2377,7 @@
    "facts": {
     "family": "town",
     "line": "Everything is for sale, and some of it is real.",
-    "hint": "Trade, a lesson, a bed. Trouble here can be paid to go away.",
+    "hint": "Shops, a trainer, and a place to rest. In this land you can pay coin to skip a fight.",
     "calledForExample": [
      "Coldbury",
      "Ravengate",
@@ -2546,7 +2404,7 @@
    "facts": {
     "family": "holy",
     "line": "Everyone on it will be forgiven. Most are robbed first.",
-    "hint": "Stations, relic-sellers, and a shrine at the end that answers what you gave.",
+    "hint": "Stations where you can leave coin, Health, or a card. The lord of this land repays what you left.",
     "calledForExample": [
      "The Way of Saint Orran",
      "The Barefoot Road",
@@ -2573,7 +2431,7 @@
    "facts": {
     "family": "holy",
     "line": "Everyone on it will be forgiven. Most are robbed first.",
-    "hint": "Stations, relic-sellers, and a shrine at the end that answers what you gave.",
+    "hint": "Stations where you can leave coin, Health, or a card. The lord of this land repays what you left.",
     "calledForExample": [
      "The Way of Saint Orran",
      "The Barefoot Road",
@@ -2600,7 +2458,7 @@
    "facts": {
     "family": "ruin",
     "line": "Built by an empire nobody remembers, and still the straightest thing for miles.",
-    "hint": "A long march between other places. No camp: one fight runs into the next.",
+    "hint": "A long road with few places to rest. Your deck and your Guard carry over from one fight to the next.",
     "calledForExample": [
      "The Legion Road",
      "The King’s Old Road",
@@ -2627,7 +2485,7 @@
    "facts": {
     "family": "ruin",
     "line": "Built by an empire nobody remembers, and still the straightest thing for miles.",
-    "hint": "A long march between other places. No camp: one fight runs into the next.",
+    "hint": "A long road with few places to rest. Your deck and your Guard carry over from one fight to the next.",
     "calledForExample": [
      "The Legion Road",
      "The King’s Old Road",
@@ -2654,7 +2512,7 @@
    "facts": {
     "family": "uncanny",
     "line": "Nobody knows who raised them. Everybody knows not to count them.",
-    "hint": "A ring of stones and the people who meet in it. Inside, you are not arranged as you were.",
+    "hint": "A ring of stones. While you are in this land, 2 of your attributes can change places.",
     "calledForExample": [
      "The Nine Sisters",
      "The Crone’s Teeth",
@@ -2680,7 +2538,7 @@
    "facts": {
     "family": "uncanny",
     "line": "Nobody knows who raised them. Everybody knows not to count them.",
-    "hint": "A ring of stones and the people who meet in it. Inside, you are not arranged as you were.",
+    "hint": "A ring of stones. While you are in this land, 2 of your attributes can change places.",
     "calledForExample": [
      "The Nine Sisters",
      "The Crone’s Teeth",
@@ -2706,7 +2564,7 @@
    "facts": {
     "family": "wild",
     "line": "Nothing taller than a sheep for a day’s walk in any direction.",
-    "hint": "Open ground. You see everything that is here, and everything here sees you.",
+    "hint": "Open ground. You see what kind of site lies ahead, and every enemy starts each fight with Guard.",
     "calledForExample": [
      "Harrow Heath",
      "Crowdown",
@@ -2732,7 +2590,7 @@
    "facts": {
     "family": "wild",
     "line": "Nothing taller than a sheep for a day’s walk in any direction.",
-    "hint": "Open ground. You see everything that is here, and everything here sees you.",
+    "hint": "Open ground. You see what kind of site lies ahead, and every enemy starts each fight with Guard.",
     "calledForExample": [
      "Harrow Heath",
      "Crowdown",
@@ -2758,7 +2616,7 @@
    "facts": {
     "family": "water",
     "line": "A rope, a flat boat, and a man who does not take coin.",
-    "hint": "A slow crossing with a strange boatman. He is paid in what you fight with.",
+    "hint": "A river crossing. The services in this land are paid with cards from your deck, not with coin.",
     "calledForExample": [
      "The Grey Ferry",
      "Widow’s Crossing",
@@ -2784,7 +2642,7 @@
    "facts": {
     "family": "water",
     "line": "A rope, a flat boat, and a man who does not take coin.",
-    "hint": "A slow crossing with a strange boatman. He is paid in what you fight with.",
+    "hint": "A river crossing. The services in this land are paid with cards from your deck, not with coin.",
     "calledForExample": [
      "The Grey Ferry",
      "Widow’s Crossing",
@@ -2810,7 +2668,7 @@
    "facts": {
     "family": "hold",
     "line": "A wall of shields is only as brave as its worst man.",
-    "hint": "Arms sold by weight, drill, a captain’s pay. Inside, you fight in the line.",
+    "hint": "Armourers, drill, and soldiers. In fights in this land you play at most 3 cards a round and begin each round with Guard.",
     "calledForExample": [
      "Marchgarth",
      "Coldmuster",
@@ -2836,7 +2694,7 @@
    "facts": {
     "family": "hold",
     "line": "A wall of shields is only as brave as its worst man.",
-    "hint": "Arms sold by weight, drill, a captain’s pay. Inside, you fight in the line.",
+    "hint": "Armourers, drill, and soldiers. In fights in this land you play at most 3 cards a round and begin each round with Guard.",
     "calledForExample": [
      "Marchgarth",
      "Coldmuster",
@@ -2862,7 +2720,7 @@
    "facts": {
     "family": "ruin",
     "line": "The roof fell in. The watch was never stood down.",
-    "hint": "A lord’s hall, plate still on the table. One guardian, met again and again.",
+    "hint": "A ruined hall held by 1 enemy, the Revenant Knight. You fight the same enemy several times, 3 rounds at a time.",
     "calledForExample": [
      "Harrowhall",
      "The Hall at Dun Wend",
@@ -2888,7 +2746,7 @@
    "facts": {
     "family": "ruin",
     "line": "The roof fell in. The watch was never stood down.",
-    "hint": "A lord’s hall, plate still on the table. One guardian, met again and again.",
+    "hint": "A ruined hall held by 1 enemy, the Revenant Knight. You fight the same enemy several times, 3 rounds at a time.",
     "calledForExample": [
      "Harrowhall",
      "The Hall at Dun Wend",
@@ -2914,7 +2772,7 @@
    "facts": {
     "family": "war",
     "line": "Yesterday it was a barley field. The barley lost as well.",
-    "hint": "Arms and harness for the taking. Nobody on this ground yields, and nobody is spared.",
+    "hint": "Gear taken from the fallen. No enemy in this land breaks, and you cannot yield.",
     "calledForExample": [
      "Harrowfield",
      "The Red Furlong",
@@ -2940,7 +2798,7 @@
    "facts": {
     "family": "war",
     "line": "Yesterday it was a barley field. The barley lost as well.",
-    "hint": "Arms and harness for the taking. Nobody on this ground yields, and nobody is spared.",
+    "hint": "Gear taken from the fallen. No enemy in this land breaks, and you cannot yield.",
     "calledForExample": [
      "Harrowfield",
      "The Red Furlong",
@@ -2966,7 +2824,7 @@
    "facts": {
     "family": "under",
     "line": "The silver ran out. The digging did not.",
-    "hint": "Silver, the deeper the better. You decide how deep, one level at a time.",
+    "hint": "Silver, paid by depth. After a fight you may go down a level for a harder fight and more coin.",
     "calledForExample": [
      "Greyseam",
      "The Widow Lode",
@@ -2992,7 +2850,7 @@
    "facts": {
     "family": "under",
     "line": "The silver ran out. The digging did not.",
-    "hint": "Silver, the deeper the better. You decide how deep, one level at a time.",
+    "hint": "Silver, paid by depth. After a fight you may go down a level for a harder fight and more coin.",
     "calledForExample": [
      "Greyseam",
      "The Widow Lode",
@@ -3018,7 +2876,7 @@
    "facts": {
     "family": "water",
     "line": "The lake is the road until spring, and spring has a say.",
-    "hint": "A frozen crossing: a sledge camp, a ship held in the ice. Cold hands are slow, and keep what they hold.",
+    "hint": "A frozen lake. In fights in this land you draw fewer cards, but the cards you do not play stay in your hand.",
     "calledForExample": [
      "The Winter Road",
      "The White Crossing",
@@ -3044,7 +2902,7 @@
    "facts": {
     "family": "water",
     "line": "The lake is the road until spring, and spring has a say.",
-    "hint": "A frozen crossing: a sledge camp, a ship held in the ice. Cold hands are slow, and keep what they hold.",
+    "hint": "A frozen lake. In fights in this land you draw fewer cards, but the cards you do not play stay in your hand.",
     "calledForExample": [
      "The Winter Road",
      "The White Crossing",
@@ -3070,7 +2928,7 @@
    "facts": {
     "family": "under",
     "line": "Six hundred years of the faithful, shelved, and not all of them resting.",
-    "hint": "Relics and grave goods among the quiet dead. They stay quiet if you do.",
+    "hint": "Relics and grave goods among the dead. Playing expensive attack cards in this land makes the later enemies stronger.",
     "calledForExample": [
      "The Long Sleep",
      "Saint Orran’s Undercroft",
@@ -3097,7 +2955,7 @@
    "facts": {
     "family": "under",
     "line": "Six hundred years of the faithful, shelved, and not all of them resting.",
-    "hint": "Relics and grave goods among the quiet dead. They stay quiet if you do.",
+    "hint": "Relics and grave goods among the dead. Playing expensive attack cards in this land makes the later enemies stronger.",
     "calledForExample": [
      "The Long Sleep",
      "Saint Orran’s Undercroft",
@@ -3224,7 +3082,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "common",
-    "does": "Deal 6. The enemy deals 4 less this round.",
+    "does": "Deal 6. The enemy deals 4 less damage this round.",
     "placeholderMotif": "hew"
    }
   },
@@ -3238,7 +3096,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "common",
-    "does": "Deal 7. If the enemy has no Guard, deal 11 instead.",
+    "does": "Deal 7. Backstab: deal 11 instead.",
     "placeholderMotif": "reckoning"
    }
   },
@@ -3252,7 +3110,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "common",
-    "does": "Deal 13. The enemy deals 3 more to you this round.",
+    "does": "Deal 13. The enemy deals 3 more damage to you this round.",
     "flavour": "Free, on a round when nothing is coming back.",
     "placeholderMotif": "sunder"
    }
@@ -3353,7 +3211,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "common",
-    "does": "Heal 5. Once in a fight.",
+    "does": "Once in a fight. Heal 5 Health.",
     "placeholderMotif": "wind"
    }
   },
@@ -3367,7 +3225,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "common",
-    "does": "Draw 2 cards. Then discard 1.",
+    "does": "Draw 2 cards. Then discard 1 card.",
     "placeholderMotif": "prayer"
    }
   },
@@ -3381,7 +3239,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "common",
-    "does": "The enemy loses all its Guard. Then deal 6.",
+    "does": "The enemy loses all Guard. Then deal 6.",
     "flavour": "A shield is only wood. Tell it so.",
     "placeholderMotif": "sunder"
    }
@@ -3396,7 +3254,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "common",
-    "does": "Deal 8. Armour does not reduce this.",
+    "does": "Deal 8. This attack ignores Armour.",
     "flavour": "One hand on the grip, one on the blade.",
     "placeholderMotif": "reckoning"
    }
@@ -3411,7 +3269,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "common",
-    "does": "Gain 11 Guard. Held.",
+    "does": "Held. Gain 11 Guard.",
     "flavour": "The arm that does the dull work.",
     "placeholderMotif": "hold"
    }
@@ -3426,7 +3284,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "common",
-    "does": "The enemy deals 5 less this round.",
+    "does": "The enemy deals 5 less damage this round.",
     "flavour": "He guards the cut that never comes.",
     "placeholderMotif": "feint"
    }
@@ -3441,7 +3299,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "common",
-    "does": "Gain 7 Guard. A Dread in your hand is out of this fight.",
+    "does": "Gain 7 Guard. 1 Dread in your hand is set aside until the fight ends.",
     "flavour": "Afraid, yes. Still here.",
     "placeholderMotif": "guard"
    }
@@ -3456,7 +3314,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "common",
-    "does": "Gain 6 Guard. The enemy deals 3 less this round and the next.",
+    "does": "Gain 6 Guard. The enemy deals 3 less damage this round and next round.",
     "flavour": "Blade on blade, and neither of you going anywhere.",
     "placeholderMotif": "guard"
    }
@@ -3486,7 +3344,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "common",
-    "does": "Deal 8. If the enemy is at half its Body or less, deal 15 instead.",
+    "does": "Deal 8. If the enemy is at half Health or less, deal 15 instead.",
     "flavour": "He is asking you to. Not in words.",
     "placeholderMotif": "cleave"
    }
@@ -3546,7 +3404,7 @@
     "cost": 0,
     "rarity": 2,
     "school": "common",
-    "does": "Gain 1 Effort and draw 2 cards. Once in a fight.",
+    "does": "Once in a fight. Gain 1 Effort and draw 2 cards.",
     "flavour": "One more time, as though it were the first.",
     "placeholderMotif": "rally"
    }
@@ -3561,7 +3419,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "common",
-    "does": "You take nothing from the enemy’s attacks this round. Held. Once in a fight.",
+    "does": "Held. Once in a fight. The enemy’s attacks deal no damage to you this round.",
     "flavour": "Where the blow lands, you are a memory.",
     "placeholderMotif": "caltrops"
    }
@@ -3576,7 +3434,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "common",
-    "does": "Deal 12. Guard and Armour do not stop it.",
+    "does": "Deal 12. This attack ignores Guard and Armour.",
     "flavour": "No waste in it. The gap, and then through.",
     "placeholderMotif": "reckoning"
    }
@@ -3605,7 +3463,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "A Thousand Cuts",
-    "does": "Deal 4 twice.",
+    "does": "Deal 4 2 times.",
     "placeholderMotif": "judgement"
    }
   },
@@ -3661,7 +3519,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "A Thousand Cuts",
-    "does": "Your attacks deal 2 more this round. Draw 1 card.",
+    "does": "Your attacks deal 2 more damage this round. Draw 1 card.",
     "placeholderMotif": "rally"
    }
   },
@@ -3675,7 +3533,7 @@
     "cost": 2,
     "rarity": 0,
     "school": "A Thousand Cuts",
-    "does": "Deal 5 three times.",
+    "does": "Deal 5 3 times.",
     "placeholderMotif": "lowblow"
    }
   },
@@ -3703,7 +3561,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "A Thousand Cuts",
-    "does": "Your attacks deal 3 more this round.",
+    "does": "Your attacks deal 3 more damage this round.",
     "flavour": "You remember what he did. Your hands remember better.",
     "placeholderMotif": "grudge"
    }
@@ -3733,7 +3591,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "A Thousand Cuts",
-    "does": "Deal 2 four times.",
+    "does": "Deal 2 4 times.",
     "flavour": "Nothing deep. A great many of them.",
     "placeholderMotif": "drain"
    }
@@ -3763,7 +3621,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "A Thousand Cuts",
-    "does": "Your attacks deal 1 more this round for each card you have already played this round.",
+    "does": "Your attacks deal 1 more damage this round for each card you have already played this round.",
     "flavour": "Every fight has a tune. His is slow.",
     "placeholderMotif": "rally"
    }
@@ -3778,7 +3636,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "A Thousand Cuts",
-    "does": "Take the attack that has lain longest in your discard pile back into your hand.",
+    "does": "Put the attack card that has been in your discard pile the longest on top of your draw pile. Draw 1 card.",
     "flavour": "The same cut. It worked the first time.",
     "placeholderMotif": "prayer"
    }
@@ -3823,7 +3681,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "A Thousand Cuts",
-    "does": "For the rest of the fight, the first attack you play each round costs 1 less. Once in a fight.",
+    "does": "Once in a fight. For the rest of the fight, the first attack card you play each round costs 1 Effort less.",
     "flavour": "Once you have it, the first one is free.",
     "placeholderMotif": "held"
    }
@@ -3853,7 +3711,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "A Thousand Cuts",
-    "does": "This round, Armour and Counter do nothing against your attacks.",
+    "does": "This round, your attacks ignore Armour, and Counter does nothing to you.",
     "flavour": "Too close for his sword. Close enough for yours.",
     "placeholderMotif": "wind"
    }
@@ -3868,8 +3726,8 @@
     "cost": 0,
     "rarity": 3,
     "school": "A Thousand Cuts",
-    "does": "Gain 1 Effort. Draw 1 card for each attack you have made this round, to 5 at most.",
-    "flavour": "The second hand of the round, dealt by the first.",
+    "does": "Gain 1 Effort. Draw 1 card for each attack you have made this round (up to 5).",
+    "flavour": "Taught by Aelfwyn of Ormbrook, in a loft above the fish market.",
     "placeholderMotif": "grudge"
    }
   },
@@ -3883,8 +3741,8 @@
     "cost": 1,
     "rarity": 3,
     "school": "A Thousand Cuts",
-    "does": "For the rest of the fight, each attack you make in a round deals 2 more than the one before it. Once in a fight.",
-    "flavour": "No one of them would have killed him.",
+    "does": "Once in a fight. For the rest of the fight, each attack you make in a round deals 2 more damage than your attack before it.",
+    "flavour": "Earl Leofric had thirty wounds at Sable Lea, and none was mortal.",
     "placeholderMotif": "pact"
    }
   },
@@ -3982,7 +3840,7 @@
     "cost": 2,
     "rarity": 0,
     "school": "The Red Ledger",
-    "does": "Deal 13. Heal 2.",
+    "does": "Deal 13. Heal 2 Health.",
     "placeholderMotif": "drain"
    }
   },
@@ -4011,7 +3869,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "The Red Ledger",
-    "does": "Can only be played with a Wound in your hand. The Wound is out of this fight. Gain 2 Effort.",
+    "does": "Can only be played with a Wound in your hand. The Wound is set aside until the fight ends. Gain 2 Effort.",
     "flavour": "It hurts. Good. Hold on to that.",
     "placeholderMotif": "rally"
    }
@@ -4041,7 +3899,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Red Ledger",
-    "does": "Deal 9. If you have a Wound in your hand, deal 17 instead and lose 2 Body.",
+    "does": "Deal 9. If you have a Wound in your hand, deal 17 instead and lose 2 Health.",
     "flavour": "It was nearly healed. Nearly is no use to you.",
     "placeholderMotif": "maul"
    }
@@ -4056,7 +3914,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Red Ledger",
-    "does": "Blood 2. A Wound in your hand is out of this fight. Draw 2 cards.",
+    "does": "Blood 2. A Wound in your hand is set aside until the fight ends. Draw 2 cards.",
     "flavour": "Hot iron, a strap to bite, and no more bleeding.",
     "placeholderMotif": "goad"
    }
@@ -4071,7 +3929,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Red Ledger",
-    "does": "Gain 8 Guard. For the rest of the fight, a Wound joins your deck only when you lose 10 or more in a round.",
+    "does": "Gain 8 Guard. For the rest of the fight, you get a Wound only if you lose 10 Health or more in a single round.",
     "flavour": "After enough of them, a cut is only a cut.",
     "placeholderMotif": "bide"
    }
@@ -4101,7 +3959,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Red Ledger",
-    "does": "Deal 10, and 6 more for each Wound in your deck, to 30 more at most.",
+    "does": "Deal 10, and 6 more for each Wound in your deck (up to 30 more).",
     "flavour": "Each one remembered. Each one returned.",
     "placeholderMotif": "reckoning"
    }
@@ -4116,7 +3974,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Red Ledger",
-    "does": "Deal 24. A Wound joins your deck.",
+    "does": "Deal 24. A Wound is added to your deck.",
     "flavour": "It can be done. Not for nothing.",
     "placeholderMotif": "bloodprice"
    }
@@ -4131,7 +3989,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Red Ledger",
-    "does": "For the rest of the fight your attacks deal 4 more, and your cards give you no Guard. Once in a fight.",
+    "does": "Once in a fight. For the rest of the fight your attacks deal 4 more damage, and your cards give you no Guard.",
     "flavour": "Armour still works. So does being dead.",
     "placeholderMotif": "caltrops"
    }
@@ -4146,7 +4004,7 @@
     "cost": 0,
     "rarity": 2,
     "school": "The Red Ledger",
-    "does": "Can only be played at 8 Body or less. Gain 3 Effort. Once in a fight.",
+    "does": "Once in a fight. Can only be played if you have 8 Health or less. Gain 3 Effort.",
     "flavour": "Nowhere left to go but through him.",
     "placeholderMotif": "smoke"
    }
@@ -4161,7 +4019,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Red Ledger",
-    "does": "Deal 10, and 1 more for each Body you are missing, to 24 more at most.",
+    "does": "Deal 10, and 1 more for each Health you are missing (up to 24 more).",
     "flavour": "A man with nothing to lose swings like it.",
     "placeholderMotif": "hew"
    }
@@ -4176,7 +4034,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Red Ledger",
-    "does": "Deal 7. A Wound in your hand goes to the enemy: it is out of this fight, and each of the enemy’s attacks loses 3 for the rest of it.",
+    "does": "Deal 7. If you have a Wound in your hand, the Wound is set aside until the fight ends, and each of the enemy’s attacks deals 3 less damage for the rest of the fight.",
     "flavour": "Here. You carry it for a while.",
     "placeholderMotif": "lowblow"
    }
@@ -4191,8 +4049,8 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Red Ledger",
-    "does": "For the rest of the fight no Wound can join your deck, and your attacks deal 3 more. Once in a fight.",
-    "flavour": "There is a point past which it is only meat.",
+    "does": "Once in a fight. For the rest of the fight, you cannot get a Wound, and your attacks deal 3 more damage.",
+    "flavour": "Eleven wounds at Slate Camp, and he complained of his feet.",
     "placeholderMotif": "caltrops"
    }
   },
@@ -4206,8 +4064,8 @@
     "cost": 0,
     "rarity": 3,
     "school": "The Red Ledger",
-    "does": "If you win this fight, heal all the Body your own cards have cost you in it. Once in a fight.",
-    "flavour": "Every entry is paid. The question is by whom.",
+    "does": "Once in a fight. If you win this fight, heal all the Health your own cards have cost you in this fight.",
+    "flavour": "The book is kept at Lychbridge. Three kings are in it.",
     "placeholderMotif": "grudge"
    }
   },
@@ -4235,7 +4093,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "The Penitent",
-    "does": "Heal 3. Litany 1. Once in a fight.",
+    "does": "Once in a fight. Heal 3 Health. Litany 1.",
     "placeholderMotif": "torch"
    }
   },
@@ -4263,7 +4121,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "The Penitent",
-    "does": "The enemy deals 5 less this round. Litany 3.",
+    "does": "The enemy deals 5 less damage this round. Litany 3.",
     "placeholderMotif": "wind"
    }
   },
@@ -4305,7 +4163,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "The Penitent",
-    "does": "Draw 2 cards. Litany.",
+    "does": "Litany. Draw 2 cards.",
     "placeholderMotif": "prayer"
    }
   },
@@ -4333,7 +4191,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "The Penitent",
-    "does": "Lose 2 Body. This counts as three Litany cards. Litany.",
+    "does": "Litany. Lose 2 Health. This card counts as 3 Litany cards played.",
     "flavour": "Three strokes, and count them aloud.",
     "placeholderMotif": "feint"
    }
@@ -4348,7 +4206,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "The Penitent",
-    "does": "Can only be played if you have played a card this round and every one was a Litany card. Gain 1 Effort and draw 1 card.",
+    "does": "Can only be played if you have played at least 1 card this round and every card you played this round was a Litany card. Gain 1 Effort and draw 1 card.",
     "flavour": "So be it. The oldest word they know.",
     "placeholderMotif": "spoil"
    }
@@ -4363,7 +4221,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Penitent",
-    "does": "Gain 7 Guard, and 3 more for each Wound in your deck, to 12 more at most.",
+    "does": "Gain 7 Guard, and 3 more for each Wound in your deck (up to 12 more).",
     "flavour": "Every wound is a credit, somewhere.",
     "placeholderMotif": "oath"
    }
@@ -4378,7 +4236,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Penitent",
-    "does": "The enemy loses all its Guard and cannot heal this round. The Dead lose 8 Body when the round ends. Once in a fight.",
+    "does": "Once in a fight. The enemy loses all Guard and cannot heal this round. If the enemy is one of the Dead, the enemy loses 8 Health at the end of the round.",
     "flavour": "The dead know that sound. They were buried to it.",
     "placeholderMotif": "goad"
    }
@@ -4393,7 +4251,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Penitent",
-    "does": "Your attacks deal 3 more this round, and the Bodiless take them in full. Litany.",
+    "does": "Litany. Your attacks deal 3 more damage this round. This round, Bodiless enemies take full damage from your attacks.",
     "flavour": "Water, a word, and the edge means it.",
     "placeholderMotif": "bones"
    }
@@ -4408,7 +4266,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Penitent",
-    "does": "Gain 5 Guard. Litany 2. Unplayed: it counts as a Litany card played.",
+    "does": "Gain 5 Guard. Litany 2. Unplayed: this card counts as 1 Litany card played.",
     "flavour": "Said under the breath, it still counts.",
     "placeholderMotif": "guard"
    }
@@ -4423,7 +4281,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Penitent",
-    "does": "Deal 0, and 5 more for each Litany card you have played this fight, to 50 more at most. Once in a fight.",
+    "does": "Once in a fight. Deal 0, and 5 more for each Litany card you have played in this fight (up to 50 more).",
     "flavour": "Everything said so far was the charge.",
     "placeholderMotif": "judgement"
    }
@@ -4438,7 +4296,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Penitent",
-    "does": "Heal 6. A Wound in your hand is mended for good. Once in a fight.",
+    "does": "Once in a fight. Heal 6 Health. A Wound in your hand is removed from your deck for the rest of the run.",
     "flavour": "It should not work. He did not ask why it did.",
     "placeholderMotif": "caltrops"
    }
@@ -4453,7 +4311,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Penitent",
-    "does": "The enemy gains 5 Hex, and 3 more for each Dread in your hand. One Dread in your hand is out of this fight.",
+    "does": "The enemy gains 5 Hex, and 3 more for each Dread in your hand. Then 1 Dread in your hand is set aside until the fight ends.",
     "flavour": "Named, and told to go.",
     "placeholderMotif": "curse"
    }
@@ -4468,7 +4326,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Penitent",
-    "does": "Gain 14 Guard. If you have played no attack this round, your Guard stays for the next round. Litany.",
+    "does": "Litany. Gain 14 Guard. If you have played no attack this round, your Guard is not removed when the next round begins.",
     "flavour": "No blood on this floor. That is the whole law.",
     "placeholderMotif": "bide"
    }
@@ -4483,8 +4341,8 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Penitent",
-    "does": "Deal 0 and gain 0 Guard, each 3 more for each Litany card you have played this fight. Litany.",
-    "flavour": "For him. You are only reading it.",
+    "does": "Litany. Deal 0 and gain 0 Guard, each 3 more for each Litany card you have played in this fight.",
+    "flavour": "Read each morning at Candle Abbey, for the dead of Sable Lea.",
     "placeholderMotif": "drain"
    }
   },
@@ -4498,7 +4356,7 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Penitent",
-    "does": "For the rest of the fight, each Litany card you play counts twice. Once in a fight.",
+    "does": "Once in a fight. For the rest of the fight, each Litany card you play counts as 2 Litany cards.",
     "flavour": "Seven times a day, and once in the night.",
     "placeholderMotif": "spoil"
    }
@@ -4555,7 +4413,7 @@
     "cost": 2,
     "rarity": 0,
     "school": "The Wall",
-    "does": "Gain 17 Guard. If you then hold 20 Guard or more, draw 1 card.",
+    "does": "Gain 17 Guard. If you then have 20 Guard or more, draw 1 card.",
     "placeholderMotif": "parry"
    }
   },
@@ -4569,7 +4427,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Wall",
-    "does": "Deal 3. If you hold 8 Guard or more, deal 7 instead.",
+    "does": "Deal 3. If you have 8 Guard or more, deal 7 instead.",
     "placeholderMotif": "vein"
    }
   },
@@ -4583,7 +4441,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "The Wall",
-    "does": "Gain 6 Guard. If the enemy shows a blow of 12 or more, gain 14 instead.",
+    "does": "Gain 6 Guard. If the enemy shows an attack that deals 12 or more, gain 14 instead.",
     "placeholderMotif": "oath"
    }
   },
@@ -4625,7 +4483,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Wall",
-    "does": "Gain 8 Guard. If the enemy attacks this round, your first attack next round deals 8 more.",
+    "does": "Gain 8 Guard. If the enemy attacks this round, your first attack next round deals 8 more damage.",
     "flavour": "Stop it cold, and remember where he left himself.",
     "placeholderMotif": "parry"
    }
@@ -4640,7 +4498,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Wall",
-    "does": "Gain 8 Guard. Each of the enemy’s attacks loses 1 for the rest of the fight.",
+    "does": "Gain 8 Guard. For the rest of the fight, each of the enemy’s attacks deals 1 less damage.",
     "flavour": "Every blow he throws costs him. Let him spend.",
     "placeholderMotif": "oath"
    }
@@ -4655,7 +4513,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Wall",
-    "does": "Deal 8. If the enemy shows a blow of 15 or more, deal 16 instead, and it deals 6 less this round.",
+    "does": "Deal 8. If the enemy shows an attack that deals 15 or more, deal 16 instead, and the enemy deals 6 less damage this round.",
     "flavour": "The bigger the swing, the longer the door stands open.",
     "placeholderMotif": "volley"
    }
@@ -4670,7 +4528,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Wall",
-    "does": "This round you cannot lose more than 6 Body.",
+    "does": "This round you cannot lose more than 6 Health.",
     "flavour": "Go where it sends you. Arrive in one piece.",
     "placeholderMotif": "hold"
    }
@@ -4685,7 +4543,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Wall",
-    "does": "Deal 4, and 1 more for each 2 Guard you hold, to 14 more at most.",
+    "does": "Deal 4, and 1 more for each 2 Guard you have (up to 14 more).",
     "flavour": "A shield weighs twelve pounds. So does a hammer.",
     "placeholderMotif": "volley"
    }
@@ -4715,7 +4573,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Wall",
-    "does": "Gain 12 Guard. For the rest of the fight you begin every round with 4 Guard. Once in a fight.",
+    "does": "Once in a fight. Gain 12 Guard. For the rest of the fight you begin every round with 4 Guard.",
     "flavour": "A ditch, a stake, and patience. Ask any siege.",
     "placeholderMotif": "guard"
    }
@@ -4730,7 +4588,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Wall",
-    "does": "Deal 8, and 1 more for each Guard you hold, to 22 more at most.",
+    "does": "Deal 8, and 1 more for each Guard you have (up to 22 more).",
     "flavour": "The shield is also a weapon. Ask anyone it has landed on.",
     "placeholderMotif": "drain"
    }
@@ -4760,7 +4618,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Wall",
-    "does": "Your Guard stays for the next round. Held.",
+    "does": "Held. Your Guard is not removed when the next round begins.",
     "flavour": "The arm burns. The shield stays where it is.",
     "placeholderMotif": "grudge"
    }
@@ -4775,8 +4633,8 @@
     "cost": 2,
     "rarity": 3,
     "school": "The Wall",
-    "does": "Gain 16 Guard. For the rest of the fight your Guard stays from round to round. Once in a fight.",
-    "flavour": "Stone has a long memory and no opinions.",
+    "does": "Once in a fight. Gain 16 Guard. For the rest of the fight, your Guard is not removed when a new round begins.",
+    "flavour": "Marrowall sets a new stone for every man it loses.",
     "placeholderMotif": "riposte"
    }
   },
@@ -4790,8 +4648,8 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Wall",
-    "does": "For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Body, it loses 6 Body. Once in a fight.",
-    "flavour": "He does the work. You hold still.",
+    "does": "Once in a fight. For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Health, the enemy loses 6 Health.",
+    "flavour": "How the Free Company holds Ironwall: the others do the running.",
     "placeholderMotif": "quick"
    }
   },
@@ -4861,7 +4719,7 @@
     "cost": 2,
     "rarity": 0,
     "school": "The Sworn Sword",
-    "does": "Oath. Deal 18, and 1 more for each Oath in your deck, to 10 more at most.",
+    "does": "Oath. Deal 18, and 1 more for each Oath in your deck (up to 10 more).",
     "placeholderMotif": "hew"
    }
   },
@@ -4890,7 +4748,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Sworn Sword",
-    "does": "Oath. Your next attack this round deals 1 more for each Oath in your deck, to 10 more at most.",
+    "does": "Oath. Your next attack this round deals 1 more damage for each Oath in your deck (up to 10 more).",
     "placeholderMotif": "wind"
    }
   },
@@ -4904,7 +4762,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "The Sworn Sword",
-    "does": "Oath. Gain 6 Guard, and 1 more for each Oath in your deck, to 8 more at most.",
+    "does": "Oath. Gain 6 Guard, and 1 more for each Oath in your deck (up to 8 more).",
     "placeholderMotif": "riposte"
    }
   },
@@ -4933,7 +4791,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Sworn Sword",
-    "does": "Oath. Deal 7, and 1 more for each Oath in your deck, to 10 more at most.",
+    "does": "Oath. Deal 7, and 1 more for each Oath in your deck (up to 10 more).",
     "flavour": "Every promise kept is weight behind the edge.",
     "placeholderMotif": "sunder"
    }
@@ -4963,7 +4821,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Sworn Sword",
-    "does": "Oath. Gain 8 Guard. Held. Each round it is held, it gives 4 more.",
+    "does": "Oath. Held. Gain 8 Guard, and 4 more for each round this card has been held.",
     "flavour": "A night on your knees, awake, with the sword.",
     "placeholderMotif": "oath"
    }
@@ -4993,7 +4851,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Sworn Sword",
-    "does": "Oath. Deal 9. If you lost Body last round, deal 17 instead.",
+    "does": "Oath. Deal 9. If you lost Health last round, deal 17 instead.",
     "flavour": "It was sworn over a grave. Graves are patient.",
     "placeholderMotif": "drain"
    }
@@ -5008,7 +4866,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Sworn Sword",
-    "does": "Oath. Gain 16 Guard. Your Guard stays for the next round.",
+    "does": "Oath. Gain 16 Guard. Your Guard is not removed when the next round begins.",
     "flavour": "Sworn on the shield, so the shield stays up.",
     "placeholderMotif": "oath"
    }
@@ -5023,7 +4881,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Sworn Sword",
-    "does": "Oath. For the rest of the fight you begin every round with 5 Guard, and you cannot yield. Once in a fight.",
+    "does": "Oath. Once in a fight. For the rest of the fight you begin every round with 5 Guard, and you cannot yield.",
     "flavour": "This ground. No other. Come and move me.",
     "placeholderMotif": "prayer"
    }
@@ -5038,7 +4896,7 @@
     "cost": 0,
     "rarity": 2,
     "school": "The Sworn Sword",
-    "does": "Oath. Can only be played if the enemy is at half its Body or less. Gain 1 Nerve. If the enemy can break, it yields to you now. Once in a fight.",
+    "does": "Oath. Once in a fight. Can only be played if the enemy is at half Health or less. Gain 1 Nerve. If the enemy can break, the enemy breaks now.",
     "flavour": "Mercy is cheaper than the last six rounds.",
     "placeholderMotif": "pact"
    }
@@ -5053,7 +4911,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Sworn Sword",
-    "does": "Oath. Gain 14 Guard, and 2 more for each Oath in your deck, to 16 more at most.",
+    "does": "Oath. Gain 14 Guard, and 2 more for each Oath in your deck (up to 16 more).",
     "flavour": "Each word kept holds up the next.",
     "placeholderMotif": "riposte"
    }
@@ -5068,7 +4926,7 @@
     "cost": 2,
     "rarity": 3,
     "school": "The Sworn Sword",
-    "does": "Oath. Deal 0, and 6 more for each Oath in your deck, to 48 more at most. Once in a fight.",
+    "does": "Oath. Once in a fight. Deal 0, and 6 more for each Oath in your deck (up to 48 more).",
     "flavour": "Eight promises, all of them kept, all at once.",
     "placeholderMotif": "volley"
    }
@@ -5083,8 +4941,8 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Sworn Sword",
-    "does": "One Broken Oath in your deck is whole again, for good. Gain 1 Nerve. Once in a fight.",
-    "flavour": "Late is not the same as never. Ask anyone who waited.",
+    "does": "Once in a fight. 1 Broken Oath in your deck becomes the Oath card it was, for the rest of the run. Gain 1 Nerve.",
+    "flavour": "Sworn to a dying man at Ashstow, and kept to his daughter.",
     "placeholderMotif": "poison"
    }
   },
@@ -5098,7 +4956,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Knife in the Dark",
-    "does": "Foul. Deal 4. The enemy deals 2 less this round.",
+    "does": "Foul. Deal 4. The enemy deals 2 less damage this round.",
     "placeholderMotif": "lowblow"
    }
   },
@@ -5154,7 +5012,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Knife in the Dark",
-    "does": "Foul. Deal 5. Held.",
+    "does": "Foul. Held. Deal 5.",
     "placeholderMotif": "lowblow"
    }
   },
@@ -5168,7 +5026,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "The Knife in the Dark",
-    "does": "Foul. Deal 7. Each of the enemy’s attacks loses 1 for the rest of the fight.",
+    "does": "Foul. Deal 7. For the rest of the fight, each of the enemy’s attacks deals 1 less damage.",
     "placeholderMotif": "lunge"
    }
   },
@@ -5182,7 +5040,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "The Knife in the Dark",
-    "does": "Foul. The enemy deals 4 less this round. In the first round, 8 less instead.",
+    "does": "Foul. The enemy deals 4 less damage this round. In the first round of a fight, 8 less instead.",
     "placeholderMotif": "prayer"
    }
   },
@@ -5211,7 +5069,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Knife in the Dark",
-    "does": "Foul. This round, each of your attacks that reaches its Body gives it 2 Hex.",
+    "does": "Foul. This round, each of your attacks that makes the enemy lose Health gives the enemy 2 Hex.",
     "flavour": "What is on the blade is nobody’s business.",
     "placeholderMotif": "rally"
    }
@@ -5226,7 +5084,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Knife in the Dark",
-    "does": "Foul. The enemy deals 8 less this round. Your first attack next round deals 8 more.",
+    "does": "Foul. The enemy deals 8 less damage this round. Your first attack next round deals 8 more damage.",
     "flavour": "He likes it. They always like it.",
     "placeholderMotif": "held"
    }
@@ -5241,7 +5099,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Knife in the Dark",
-    "does": "Foul. Deal 10. If this reaches its Body, gain 4 coin. Once in a fight.",
+    "does": "Foul. Once in a fight. Deal 10. If your attacks have made the enemy lose Health this round, gain 4 coin.",
     "flavour": "He will not be needing it.",
     "placeholderMotif": "judgement"
    }
@@ -5256,7 +5114,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Knife in the Dark",
-    "does": "Foul. For the rest of the fight the enemy loses 3 Body each time it plays an attack card. Once in a fight.",
+    "does": "Foul. Once in a fight. For the rest of the fight, the enemy loses 3 Health each time the enemy plays an attack card. A Ranged attack does not count.",
     "flavour": "Four points. One is always up.",
     "placeholderMotif": "caltrops"
    }
@@ -5301,7 +5159,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Knife in the Dark",
-    "does": "Foul. The enemy plays no cards this round. Your first attack next round deals 8 more. Once in a fight.",
+    "does": "Foul. Once in a fight. The enemy is Stalled this round. Your first attack next round deals 8 more damage.",
     "flavour": "The hard part is the breathing.",
     "placeholderMotif": "prayer"
    }
@@ -5316,7 +5174,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Knife in the Dark",
-    "does": "Foul. The enemy loses all its Guard. Your attacks deal 6 more this round. You cannot yield in this fight.",
+    "does": "Foul. The enemy loses all Guard. Your attacks deal 6 more damage this round. You cannot yield in this fight.",
     "flavour": "Nobody believes you twice. Once is enough.",
     "placeholderMotif": "feint"
    }
@@ -5331,7 +5189,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "The Knife in the Dark",
-    "does": "Foul. Deal 26. Guard does not stop it. Open: deal 38 instead.",
+    "does": "Foul. Deal 26. This attack ignores Guard. Open: deal 38 instead.",
     "flavour": "No trumpet, no challenge, no second cut.",
     "placeholderMotif": "vein"
    }
@@ -5346,7 +5204,7 @@
     "cost": 0,
     "rarity": 2,
     "school": "The Knife in the Dark",
-    "does": "Foul. Pay 6 coin. The enemy plays no cards this round.",
+    "does": "Foul. Pay 6 coin. The enemy is Stalled this round.",
     "flavour": "Everyone has a price. His is six.",
     "placeholderMotif": "pact"
    }
@@ -5361,8 +5219,8 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Knife in the Dark",
-    "does": "Foul. Deal 12. Guard and Armour do not stop it. Held. Open: deal 30 instead.",
-    "flavour": "It was there the whole time. That is the point of it.",
+    "does": "Foul. Held. Deal 12. This attack ignores Guard and Armour. Open: deal 30 instead.",
+    "flavour": "How a seat comes free on the Council of Lychbridge.",
     "placeholderMotif": "reckoning"
    }
   },
@@ -5376,8 +5234,8 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Knife in the Dark",
-    "does": "Foul. For the rest of the fight the enemy is always Open to you. Once in a fight.",
-    "flavour": "A man with no shame has a great deal of room.",
+    "does": "Foul. Once in a fight. For the rest of the fight, the enemy always counts as Open.",
+    "flavour": "He robbed the wounded at the Bram Burn, and bought a mill.",
     "placeholderMotif": "pact"
    }
   },
@@ -5390,7 +5248,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. It takes a place in your hand until it is mended.",
+    "does": "Cannot be played. When you draw this card, it takes up 1 place in your hand for that round.",
     "placeholderMotif": "wound"
    }
   },
@@ -5403,7 +5261,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. When you draw it, lose 1 Body.",
+    "does": "Cannot be played. When you draw this card, lose 1 Health.",
     "placeholderMotif": "wound"
    }
   },
@@ -5416,7 +5274,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. In a round when you draw it, you cannot take a Wound.",
+    "does": "Cannot be played. In a round in which you draw this card, you cannot get a Wound.",
     "placeholderMotif": "wound"
    }
   },
@@ -5430,7 +5288,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "burden",
-    "does": "If it is in your hand when the round ends, lose 2 Body. Play it for 1 Effort: it is out of this fight.",
+    "does": "If this card is in your hand when the round ends, lose 2 Health. You can play this card for 1 Effort. Then it is set aside until the fight ends.",
     "placeholderMotif": "vow"
    }
   },
@@ -5444,7 +5302,7 @@
     "cost": 2,
     "rarity": 0,
     "school": "burden",
-    "does": "In a round when you draw it, your attacks deal 3 less. Play it for 2 Effort: it is out of this fight, and they deal 3 more again.",
+    "does": "In a round in which you draw this card, your attacks deal 3 less damage. You can play this card for 2 Effort. Then this penalty ends, and this card is set aside until the fight ends.",
     "placeholderMotif": "brand"
    }
   },
@@ -5457,7 +5315,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. When you draw it, the first card you play this round costs 1 more.",
+    "does": "Cannot be played. When you draw this card, the first card you play this round costs 1 Effort more.",
     "placeholderMotif": "dread"
    }
   },
@@ -5470,7 +5328,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. When you draw it, discard a card at random.",
+    "does": "Cannot be played. When you draw this card, 1 other card in your hand is discarded at random. A Burden is never discarded this way.",
     "placeholderMotif": "weariness"
    }
   },
@@ -5483,7 +5341,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. While it is in your hand you cannot play Oath or Litany cards.",
+    "does": "Cannot be played. While this card is in your hand, you cannot play Oath or Litany cards.",
     "placeholderMotif": "brand"
    }
   },
@@ -5496,8 +5354,8 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. In a round when you draw it, your attacks deal 2 less.",
-    "placeholderMotif": "wound"
+    "does": "Cannot be played. In a round in which you draw this card, your attacks deal 2 less damage.",
+    "placeholderMotif": "brand"
    }
   },
   {
@@ -5510,7 +5368,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "burden",
-    "does": "When you draw it, you have 1 less Effort this round. Play it for 6 coin: it leaves your deck for good.",
+    "does": "When you draw this card, you have 1 less Effort this round. You can play this card for 6 coin. Then it is removed from your deck for the rest of the run.",
     "placeholderMotif": "debt"
    }
   },
@@ -5523,7 +5381,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. Gone when the fight ends.",
+    "does": "Cannot be played. This card is removed from your deck when the fight ends.",
     "placeholderMotif": "dread"
    }
   },
@@ -5536,7 +5394,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. If it is in your hand when the round ends, lose 1 Body.",
+    "does": "Cannot be played. If this card is in your hand when the round ends, lose 1 Health.",
     "placeholderMotif": "wound"
    }
   },
@@ -5549,7 +5407,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. When you draw it, your next Guard card this round gives 4 less.",
+    "does": "Cannot be played. When you draw this card, the next Guard card you play this round gives 4 less Guard.",
     "placeholderMotif": "vow"
    }
   },
@@ -5562,7 +5420,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. When you have done what you promised, it becomes a rare card of your choosing.",
+    "does": "Cannot be played. When you keep the promise, this card becomes the card that the errand pays. If you break the promise, this card becomes a Broken Oath.",
     "placeholderMotif": "brand"
    }
   },
@@ -5575,7 +5433,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. When you draw it, an even chance: you have 1 less Effort this round.",
+    "does": "Cannot be played. When you draw this card, there is an even chance that you have 1 less Effort this round.",
     "placeholderMotif": "dread"
    }
   },
@@ -5588,7 +5446,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. It leaves your deck when you next beat an enemy that would have taken your yield.",
+    "does": "Cannot be played. This card is removed from your deck when you next win a fight in which you could have yielded.",
     "placeholderMotif": "vow"
    }
   },
@@ -5602,7 +5460,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "burden",
-    "does": "When you draw it, lose 2 Body. Play it for 1 Effort: it is out of this fight.",
+    "does": "When you draw this card, lose 2 Health. You can play this card for 1 Effort. Then it is set aside until the fight ends.",
     "placeholderMotif": "wound"
    }
   },
@@ -5615,7 +5473,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. When you draw it, lose 2 Body.",
+    "does": "Cannot be played. When you draw this card, lose 2 Health.",
     "placeholderMotif": "dread"
    }
   },
@@ -5628,7 +5486,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. Gone when the fight ends.",
+    "does": "Cannot be played. This card is removed from your deck when the fight ends.",
     "placeholderMotif": "weariness"
    }
   },
@@ -5657,7 +5515,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Deal 4. The enemy gains 3 Bleed. Then gain 0 Guard, and 1 more for each Bleed on it, to 8 more at most.",
+    "does": "Deal 4. The enemy gains 3 Bleed. Then gain 0 Guard, and 1 more for each Bleed on the enemy (up to 8 more).",
     "belongsTo": "gear/butchers-falchion",
     "placeholderMotif": "bleed"
    }
@@ -5672,7 +5530,7 @@
     "cost": 2,
     "rarity": 1,
     "school": "bound",
-    "does": "Deal 16. If it is the first card you play this round, deal 23 instead.",
+    "does": "Deal 16. If this is the first card you play this round, deal 23 instead.",
     "belongsTo": "gear/great-sword-of-war",
     "placeholderMotif": "strike"
    }
@@ -5687,7 +5545,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Gain 4 Guard, and 1 more for each Hex on the enemy, to 10 more at most.",
+    "does": "Gain 4 Guard, and 1 more for each Hex on the enemy (up to 10 more).",
     "belongsTo": "gear/hag-fork",
     "placeholderMotif": "curse"
    }
@@ -5702,7 +5560,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "bound",
-    "does": "Deal 4. If the enemy is at half its Body or less, deal 9 instead. Held.",
+    "does": "Held. Deal 4. If the enemy is at half Health or less, deal 9 instead.",
     "belongsTo": "gear/misericord",
     "placeholderMotif": "vein"
    }
@@ -5717,7 +5575,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Deal 7. If the enemy is winding up, deal 14 instead.",
+    "does": "Deal 7. If the enemy shows a Wind-up card, deal 14 instead.",
     "belongsTo": "gear/sergeants-halberd",
     "placeholderMotif": "hew"
    }
@@ -5732,7 +5590,7 @@
     "cost": 2,
     "rarity": 2,
     "school": "bound",
-    "does": "Deal 20. Guard and Armour do not stop it. Held.",
+    "does": "Held. Deal 20. This attack ignores Guard and Armour.",
     "belongsTo": "gear/arbalest",
     "placeholderMotif": "lunge"
    }
@@ -5746,7 +5604,7 @@
     "type": "curse",
     "rarity": 3,
     "school": "bound",
-    "does": "Cannot be played. Held. Unplayed: the enemy gains 2 Hex, and 2 more for each burden in your hand.",
+    "does": "Held. Cannot be played. Unplayed: the enemy gains 2 Hex, and 2 more for each Burden in your hand.",
     "belongsTo": "gear/night-mothers-distaff",
     "placeholderMotif": "blight"
    }
@@ -5761,7 +5619,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "bound",
-    "does": "Deal 3. If you hold Guard, deal 6 instead.",
+    "does": "Deal 3. If you have Guard, deal 6 instead.",
     "belongsTo": "gear/belt-dagger",
     "placeholderMotif": "quick"
    }
@@ -5776,7 +5634,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "bound",
-    "does": "Gain 8 Guard. Held.",
+    "does": "Held. Gain 8 Guard.",
     "belongsTo": "gear/mantlet",
     "placeholderMotif": "brace"
    }
@@ -5821,7 +5679,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Gain 4 Guard. This round you cannot lose more than 6 Body. Once in a fight.",
+    "does": "Once in a fight. Gain 4 Guard. This round you cannot lose more than 6 Health.",
     "belongsTo": "gear/linden-shield",
     "placeholderMotif": "sunder"
    }
@@ -5836,7 +5694,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "bound",
-    "does": "Gain 5 Guard, and 5 more for each companion’s card in your hand, to 15 more at most.",
+    "does": "Gain 5 Guard, and 5 more for each Companion card in your hand (up to 15 more).",
     "belongsTo": "gear/shield-of-the-hearth-men",
     "placeholderMotif": "shield-wall"
    }
@@ -5851,7 +5709,7 @@
     "cost": 2,
     "rarity": 3,
     "school": "bound",
-    "does": "Gain 12 Guard. For the rest of the fight your Guard stays from round to round. Once in a fight.",
+    "does": "Once in a fight. Gain 12 Guard. For the rest of the fight, your Guard is not removed when a new round begins.",
     "belongsTo": "gear/the-standing-wall",
     "placeholderMotif": "bulwark"
    }
@@ -5866,7 +5724,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Gain 7 Guard. Your Guard stays for the next round.",
+    "does": "Gain 7 Guard. Your Guard is not removed when the next round begins.",
     "belongsTo": "gear/arming-doublet",
     "placeholderMotif": "hold"
    }
@@ -5881,7 +5739,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Gain 7 Guard. For the rest of the fight, a Wound joins your deck only when you lose 10 or more in a round. Once in a fight.",
+    "does": "Once in a fight. Gain 7 Guard. For the rest of the fight, you get a Wound only if you lose 10 Health or more in a single round.",
     "belongsTo": "gear/great-helm",
     "placeholderMotif": "guard"
    }
@@ -5896,7 +5754,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "bound",
-    "does": "The enemy gains 2 Fear and deals 3 less this round.",
+    "does": "The enemy gains 2 Fear and deals 3 less damage this round.",
     "belongsTo": "gear/faceless-barbute",
     "placeholderMotif": "fear"
    }
@@ -5911,7 +5769,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "bound",
-    "does": "Gain 6 Guard. For the rest of the fight the enemy loses 3 Body each time it plays an attack card. Once in a fight.",
+    "does": "Once in a fight. Gain 6 Guard. For the rest of the fight, the enemy loses 3 Health each time the enemy plays an attack card. A Ranged attack does not count.",
     "belongsTo": "gear/thorn-jack",
     "placeholderMotif": "caltrops"
    }
@@ -5925,7 +5783,7 @@
     "type": "guard",
     "rarity": 3,
     "school": "bound",
-    "does": "Cannot be played. Held. Unplayed: you cannot take a Wound this round.",
+    "does": "Held. Cannot be played. Unplayed: you cannot get a Wound this round.",
     "belongsTo": "gear/the-hollow-mail",
     "placeholderMotif": "last-stand"
    }
@@ -5940,7 +5798,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "bound",
-    "does": "Gain 2 Guard, and 2 more for each card you have already played this round, to 10 more at most.",
+    "does": "Gain 2 Guard, and 2 more for each card you have already played this round (up to 10 more).",
     "belongsTo": "gear/duellists-pumps",
     "placeholderMotif": "feint"
    }
@@ -5955,7 +5813,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "bound",
-    "does": "You take nothing from the enemy’s attacks this round. A Dread joins your deck for this fight. Once in a fight.",
+    "does": "Once in a fight. The enemy’s attacks deal no damage to you this round. A Dread is added to your discard pile for this fight.",
     "belongsTo": "gear/deserters-boots",
     "placeholderMotif": "lowblow"
    }
@@ -5970,7 +5828,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "bound",
-    "does": "A Dread in your hand is out of this fight. Draw 1 card.",
+    "does": "1 Dread in your hand is set aside until the fight ends. Draw 1 card.",
     "belongsTo": "gear/tooth-charm",
     "placeholderMotif": "smoke"
    }
@@ -6000,7 +5858,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "bound",
-    "does": "Take a companion’s card from your draw pile into your hand.",
+    "does": "Take a Companion card from your draw pile into your hand.",
     "belongsTo": "gear/shepherds-bell",
     "placeholderMotif": "bones"
    }
@@ -6030,7 +5888,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "bound",
-    "does": "Deal 6, and 4 more for each Wound in your deck, to 16 more at most.",
+    "does": "Deal 6, and 4 more for each Wound in your deck (up to 16 more).",
     "belongsTo": "gear/widows-ring",
     "placeholderMotif": "reckoning"
    }
@@ -6045,7 +5903,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "bound",
-    "does": "Foul. The enemy plays no cards this round. Once in a fight.",
+    "does": "Foul. Once in a fight. The enemy is Stalled this round.",
     "belongsTo": "gear/hand-of-glory",
     "placeholderMotif": "torch"
    }
@@ -6075,7 +5933,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "bound",
-    "does": "The enemy loses all its Guard. Then deal 6.",
+    "does": "The enemy loses all Guard. Then deal 6.",
     "belongsTo": "gear/crowbar",
     "placeholderMotif": "sunder"
    }
@@ -6090,7 +5948,7 @@
     "cost": 0,
     "rarity": 0,
     "school": "bound",
-    "does": "A Wound and a Dread in your hand are out of this fight. Draw 2 cards. Next round you draw 1 card fewer. Once in a fight.",
+    "does": "Once in a fight. 1 Wound and 1 Dread in your hand are set aside until the fight ends. Draw 2 cards. Next round you draw 1 card fewer.",
     "belongsTo": "gear/poppy-milk",
     "placeholderMotif": "torch"
    }
@@ -6105,7 +5963,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Can only be played with a Wound in your hand. Lose 3 Body: the Wound is mended for good. Once in a fight.",
+    "does": "Once in a fight. Can only be played with a Wound in your hand. Lose 3 Health. The Wound is removed from your deck for the rest of the run.",
     "belongsTo": "gear/field-surgeons-roll",
     "placeholderMotif": "bloodprice"
    }
@@ -6120,7 +5978,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "bound",
-    "does": "The enemy gains 6 Fear. Take up to 2 companion’s cards from your draw pile into your hand. Once in a fight.",
+    "does": "Once in a fight. The enemy gains 6 Fear. Take up to 2 Companion cards from your draw pile into your hand.",
     "belongsTo": "gear/war-horn",
     "placeholderMotif": "goad"
    }
@@ -6165,7 +6023,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Heal 1 and gain 4 Guard.",
+    "does": "Heal 1 Health and gain 4 Guard.",
     "belongsTo": "follower/pilgrim",
     "placeholderMotif": "pilgrim"
    }
@@ -6180,7 +6038,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Gain 6 Guard. Your next attack this round deals 4 more.",
+    "does": "Gain 6 Guard. Your next attack this round deals 4 more damage.",
     "belongsTo": "follower/squire",
     "placeholderMotif": "foundling"
    }
@@ -6210,7 +6068,7 @@
     "cost": 1,
     "rarity": 0,
     "school": "bound",
-    "does": "Heal 2. A Wound in your hand is out of this fight.",
+    "does": "Heal 2 Health. A Wound in your hand is set aside until the fight ends.",
     "belongsTo": "follower/camp-follower",
     "placeholderMotif": "foundling"
    }
@@ -6240,7 +6098,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "The enemy gains 5 Hex. She takes her due: lose 1 Body.",
+    "does": "The enemy gains 5 Hex. Lose 1 Health.",
     "belongsTo": "follower/herb-wife",
     "placeholderMotif": "hex"
    }
@@ -6255,7 +6113,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Gain 8 Guard. A Guilt and a Dread in your hand are out of this fight.",
+    "does": "Gain 8 Guard. 1 Guilt and 1 Dread in your hand are set aside until the fight ends.",
     "belongsTo": "follower/hedge-priest",
     "placeholderMotif": "prayer"
    }
@@ -6270,7 +6128,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Deal 4 twice. If the enemy has Bleed, deal 4 three times instead.",
+    "does": "Deal 4 2 times. If the enemy has Bleed, deal 4 3 times instead.",
     "belongsTo": "follower/hound-keeper",
     "placeholderMotif": "hound"
    }
@@ -6285,7 +6143,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "bound",
-    "does": "The enemy gains 8 Fear. Once in a fight.",
+    "does": "Once in a fight. The enemy gains 8 Fear.",
     "belongsTo": "the trait \"Branded\"",
     "placeholderMotif": "brand"
    }
@@ -6314,7 +6172,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "bound",
-    "does": "Cannot be played. When you draw it, your next attack this round deals 6 more. Unplayed: lose 1 Body.",
+    "does": "Cannot be played. When you draw this card, your next attack this round deals 6 more damage. Unplayed: lose 1 Health.",
     "belongsTo": "the trait \"Old Arrow\"",
     "placeholderMotif": "wound"
    }
@@ -6328,7 +6186,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "bound",
-    "does": "Cannot be played. When you draw it at 10 Body or less, gain 1 Effort and draw 1 card.",
+    "does": "Cannot be played. When you draw this card, if you have 10 Health or less, gain 1 Effort and draw 1 card.",
     "belongsTo": "the trait \"Rope-Scarred\"",
     "placeholderMotif": "snare"
    }
@@ -6343,7 +6201,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Heal 4. A Wound in your hand is out of this fight. Once in a fight.",
+    "does": "Once in a fight. Heal 4 Health. A Wound in your hand is set aside until the fight ends.",
     "belongsTo": "the trait \"Leechcraft\"",
     "placeholderMotif": "prayer"
    }
@@ -6358,7 +6216,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "bound",
-    "does": "This round, a blow that would kill you leaves you at 1 Body. Held. Once in a fight.",
+    "does": "Held. Once in a fight. This round, if you would die, you stay at 1 Health instead.",
     "belongsTo": "the trait \"Unction\"",
     "placeholderMotif": "prayer"
    }
@@ -6373,7 +6231,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Oath. Gain 8 Guard, and 2 more for each Oath in your deck, to 10 more at most.",
+    "does": "Oath. Gain 8 Guard, and 2 more for each Oath in your deck (up to 10 more).",
     "flavour": "The lord is dead. The oath did not notice.",
     "belongsTo": "the trait \"Oathbound\"",
     "placeholderMotif": "hold"
@@ -6389,7 +6247,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Deal 9, and 1 more for each 5 coin you carry, to 6 more at most.",
+    "does": "Deal 9, and 1 more for each 5 coin you have (up to 6 more).",
     "flavour": "A full purse steadies the hand. So does an empty one, differently.",
     "belongsTo": "the trait \"For Hire\"",
     "placeholderMotif": "volley"
@@ -6420,7 +6278,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. In a round when you draw it, your attacks deal 2 less.",
+    "does": "Cannot be played. In a round in which you draw this card, your attacks deal 2 less damage.",
     "placeholderMotif": "brand"
    }
   },

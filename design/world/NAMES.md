@@ -192,6 +192,8 @@ In the tables below, *pin* gives that seat. *Seat* means the enemy takes a name 
 
 ## 3. The proposals
 
+> **In the game already** (December 2026): every row of 3.1 to 3.4 without a premise mark. Cards carry their line as `flavour` (`design/cards/cards.js`, `foes.js`) and show it in their tooltip. A boss carries its proper names as `called`; where more than one man of the kind can be met in a run there are several, dealt by the seat. Many lines were cut to one sentence, so the wording in the game counts, not the table. **Still waiting for the choice of the premise:** the rows marked [B], [C], [BC].
+
 ### 3.1 Legendary cards in the build
 
 | Now | Tied to the world now | Proposal | New line | Picture shows | Premise |

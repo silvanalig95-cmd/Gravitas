@@ -305,13 +305,13 @@ function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.ma
   if (!foe || !Fight.FOES[foe]) { push(S, { kind: 'result', title: 'Nobody bars the way', text: (L.empty && L.empty(S, n)) || 'Nobody bars the way. There is no fight here.', out: [] }); return true; }
   const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { n }; push(S, ask); return true; }
   S.ctx = Object.assign({ kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }, n.site != null ? { site: n.site, role: n.role || null, pays: n.pays || null } : null, n.errand != null ? { errand: n.errand } : null);   // of a site: what land.js says the fight pays
-  Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms)); if (n.name && S.fight) S.fight.foe.name = n.name; return true; }
+  Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms)); if (S.fight) { if (n.name) S.fight.foe.name = n.name; if (n.called) S.fight.foe.called = n.called; } return true; }
 // What the fight under way pays, by how it ends: coin for a win, the ransom a broken enemy adds, and whether a trophy can be taken from it slain.
 function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : 11 + 2 * f.lvl;
   const T = K.trophy && Fight.CARDS[K.trophy]; return { breaksAt: Fight.breaksAt(f), coin, ransom: K.ransom || Math.ceil(coin / 2), yields: !!K.yields, trophy: !!(T && !S.me.deck.some(x => x.id === K.trophy) && !(T.tier === 4 && (S.trophies || {})[K.trophy])) }; }
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
-  S.stats.fights++; if (how === 'dead') { die(S, `Killed by ${f.name}${S.map && landAt(S) ? ' in ' + landAt(S).name : ''}.`); return true; }
-  if (won(how)) delete S.carry.noHeal; let title = f.name, text = '';
+  S.stats.fights++; if (how === 'dead') { const by = f.called || f.name; die(S, `Killed by ${by.replace(/^The /, 'the ')}${S.map && landAt(S) ? (by.includes(', ') ? ', in ' : ' in ') + landAt(S).name : ''}.`); return true; }
+  if (won(how)) delete S.carry.noHeal; let title = f.called || f.name, text = '';
   if (how === 'yield') { const n = Math.ceil(m.coin / 2); m.coin -= n; text = K.yields || 'You yield.'; out.push({ say: 'You yielded. The enemy takes half your coin.' }, { k: 'coin', n: -n });
     if (S.map && c.site != null && S.map.busy) { S.map.busy.back = true; out.push({ say: 'You go back to the site you came from. The enemy stays at this site.' }); } }
   else if (how === 'left') text = `${f.name} ${K.plural ? 'withdraw' : 'withdraws'}. Nobody has won this fight, and it pays nothing.`;
@@ -323,8 +323,8 @@ function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; cons
     if (L.pays !== false || boss) { const P = c.pays || null, cards = drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && f.showed.includes(K.signature) && (P ? P.trophy >= 1 || rand(S) < P.trophy : boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
       if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run
       if (cards.length + tr.length) push(S, { kind: 'cards', title: boss ? 'What the lord leaves' : 'Spoils', cards: cards.concat(tr) }); }
-    if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${f.name}`, ids: drawGear(S, c.pays && c.pays.gear ? c.pays.gear : { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0)) apply(S, [['school']], out); if (S.map) lordFalls(S); }
-    else if (c.pays && c.pays.gear) push(S, { kind: 'gear', title: `Taken from ${f.name}`, ids: drawGear(S, c.pays.gear) }); }
+    if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays && c.pays.gear ? c.pays.gear : { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0)) apply(S, [['school']], out); if (S.map) lordFalls(S); }
+    else if (c.pays && c.pays.gear) push(S, { kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays.gear) }); }
   if (c.errand != null && S.map) { if (won(how)) keepErrand(S, c.errand); else breakErrand(S, c.errand, how === 'yield' ? 'yield' : 'left', out); }   // a hunt: kept by a win, broken by any other end
   if (L.after) L.after(S, F, how, c, out); if (S.over) return true;
   const first = { kind: 'result', title, text, how, who: K.fig || null, out }; if (S.modal) { S.queue.unshift(S.modal); S.modal = first; } else S.modal = first; return true; }
@@ -443,7 +443,7 @@ function tellers(W) { let T = TELLERS.get(W); if (T) return T; T = Object.keys(W
 // the seats a town tells of, the nearest first, for the page: [{ site, name, land, foe, who, title, level, days, past, down }]. Days is the shortest way from the town, or null. Where every
 // way leads through the seat of another lord, `past` names those seats
 function lordsKnown(S, town) { const W = worldOf(S); if (!S.map || !W || !D.land) return []; return tellers(W).filter(t => t.towns.has(town)).map(({ seat }) => { const s = W.sites[seat], land = landOf(W, s.land), d = dealt(S, s), free = wayBetween(S, town, seat), way = free || wayBetween(S, town, seat, true), past = free || !way ? [] : way.sites.filter(i => i !== seat && heldSeat(S, W.sites[i])).map(i => W.sites[i].name || 'a seat'), E = Fight.FOES[d.foe], l = S.map.lands[s.land];
-    return { site: seat, name: s.name || 'the seat', land: land ? land.name : null, foe: d.foe, who: E.fig || null, title: E.name, level: foeLevel(S, s, d), days: way ? way.days : null, past, down: !!S.map.done[seat] || !!(l && l.lordDown) }; }).sort((a, b) => (a.days == null) - (b.days == null) || a.days - b.days || a.site - b.site); }
+    return { site: seat, name: s.name || 'the seat', land: land ? land.name : null, foe: d.foe, who: E.fig || null, title: d.called || E.name, level: foeLevel(S, s, d), days: way ? way.days : null, past, down: !!S.map.done[seat] || !!(l && l.lordDown) }; }).sort((a, b) => (a.days == null) - (b.days == null) || a.days - b.days || a.site - b.site); }
 
 // What the player knows of a site, for the map's panel. `holds` is what land.js deals there, once it is known. `named`: the seat of a lord who holds it in every run.
 function sight(S, id) { const W = worldOf(S), M = S && S.map, s = W && W.sites[id]; if (!s) return null; const lvl = know(S, id), land = landOf(W, s.land), l = land && M.lands[land.id];
@@ -508,7 +508,7 @@ function toldWords(S, told) { if (!told.length) return 'Nobody here knows of a s
   return `You are told the kind of ${plural(told.length, 'site')}: ${all}. ${told.length === 1 ? 'It is' : 'They are'} shown on the map.${deep ? ` You are also told what ${deep} of them ${deep === 1 ? 'holds' : 'hold'}.` : ''}`; }
 // Before the fight against the lord of a land you stand at the gate of the seat, and you see who holds it and at what level. You may still turn back.
 function gate(S, site, foe, d, b) { const E = Fight.FOES[foe];
-  push(S, { kind: 'event', gate: true, from: b.kept ? 'Your errand ends at the gate' : 'At the gate', title: site.name || 'The seat of a lord', who: E.fig || null, text: `This seat is held by ${E.name.replace(/^The /, 'the ')}, at level ${foeLevel(S, site, d)}. If you go in, the fight against the lord of this land begins, and you cannot yield to the lord of a land. You may turn back at the gate.`,
+  push(S, { kind: 'event', gate: true, from: b.kept ? 'Your errand ends at the gate' : 'At the gate', title: site.name || 'The seat of a lord', who: E.fig || null, foe, text: `This seat is held by ${(d.called || E.name).replace(/^The /, 'the ')}, at level ${foeLevel(S, site, d)}. If you go in, the fight against the lord of this land begins, and you cannot yield to the lord of a land. You may turn back at the gate.`,
     options: [opt('Turn back', 'You go back to the site you came from. No more days pass.', [['law', 'back']], ''), opt('Go in', null, [], '', { gives: [fightItem(S, { foe })] })] }); }
 const nobody = (S, title) => push(S, { kind: 'result', title: title || 'Nobody is here', text: 'Nobody is here, and nothing happens.', out: [] });
 function meet(S, site, b) { const M = S.map, id = site.id, k = site.kind, L = law(S), l = M.lands[site.land], d = dealt(S, site), land = landAt(S);
@@ -517,11 +517,11 @@ function meet(S, site, b) { const M = S.map, id = site.id, k = site.kind, L = la
   if (FIGHTS.includes(k)) { learn(S, id, 3); if (k === 'lord' && l && l.lordDown) return push(S, { kind: 'result', title: site.name || 'An empty seat', text: 'The lord of this land is beaten. Nobody holds this seat.', out: [] });
     b.fight = true; const price = k === 'fight' && L.buyOff ? L.buyOff(S) : null, foe = L.foe ? L.foe(S, { type: 'fight' }, d.foe) : d.foe, E = Fight.FOES[foe];
     if (k === 'lord' && E) return gate(S, site, foe, d, b);
-    if (price != null && E && S.me.coin >= price) push(S, { kind: 'event', from: land.name, title: lawWords(land.kind).name, who: E.fig || null, text: `${E.name} ${E.plural ? 'bar' : 'bars'} your way. Under the law of this land you may pay ${price} coin, and the enemy lets you pass. The price rises by ${BUY_OFF.more} coin each time you pay it in this land.`, options: [
+    if (price != null && E && S.me.coin >= price) push(S, { kind: 'event', from: land.name, title: lawWords(land.kind).name, who: E.fig || null, foe, text: `${E.name} ${E.plural ? 'bar' : 'bars'} your way. Under the law of this land you may pay ${price} coin, and the enemy lets you pass. The price rises by ${BUY_OFF.more} coin each time you pay it in this land.`, options: [
       opt(`Pay ${price} coin`, 'You do not fight. This site pays no coin and no cards.', [['coin', -price], ['law', 'bought']], 'The coin is counted, and you are waved through.', { need: { coin: price } }), opt('Fight', null, [], '', { gives: [fightItem(S, { foe })] })] });
     return; }
   if (k === 'crossing') { learn(S, id, 3); b.fight = true; const foe = L.foe ? L.foe(S, { type: 'gate' }, d.foe) : d.foe, E = Fight.FOES[foe];
-    if (d.toll && E) push(S, { kind: 'event', from: 'A crossing', title: d.title || 'A crossing', who: d.who || E.fig || null, text: `A toll of ${d.toll.coin} coin is asked here. You pay it once, and the crossing is free for the rest of the run. You may fight ${E.name} instead, or turn back.`, options: [
+    if (d.toll && E) push(S, { kind: 'event', from: 'A crossing', title: d.title || 'A crossing', who: d.who || E.fig || null, foe: d.foe, text: `A toll of ${d.toll.coin} coin is asked here. You pay it once, and the crossing is free for the rest of the run. You may fight ${E.name} instead, or turn back.`, options: [
       opt('Pay the toll', null, [['coin', -d.toll.coin], ['law', 'pass']], 'You pay, and you cross.', { need: { coin: d.toll.coin } }), opt(`Fight ${E.name}`, null, [], '', { gives: [fightItem(S, { foe })] }),
       opt('Turn back', 'You go back to the site you came from. No more days pass.', [['law', 'back']], '')] });
     return; }
@@ -532,7 +532,7 @@ function meet(S, site, b) { const M = S.map, id = site.id, k = site.kind, L = la
     boardOf(S, id); push(S, { kind: 'town', title: site.name || d.title || 'A town', size, site: id, line: d.holds || '', shops: (d.shops || []).filter(s => D.services[s.id]), told, first, said: first ? toldWords(S, told) : 'This town has told you what it knows.', rule: r.text }); return; }
   if (k === 'cache') { learn(S, id, 3); if (d.cache && d.cache.fx) open(S, { reward: d.cache.fx, title: d.title || 'A cache', text: d.holds || '' }); return; } }
 function siteFight(S, site, d, b) { const e = b && b.hunt != null ? errandById(S, b.hunt) : null, h = e && Fight.FOES[e.foe] ? e : null;   // a hunt: the enemy it names, so many levels stronger, under the name the errand gave
-  return openFight(S, Object.assign({ type: d.role === 'boss' ? 'boss' : d.role === 'guard' ? 'gate' : 'fight', role: site.kind, foe: h ? h.foe : d.foe, lvl: (d.level || 0) + decline(S) + (h ? ERRANDS.kinds[h.kind].up || 0 : 0), term: h ? null : d.term || null, pays: d.pays || null, site: site.id }, h ? { errand: h.id, name: h.band || null } : null)); }
+  return openFight(S, Object.assign({ type: d.role === 'boss' ? 'boss' : d.role === 'guard' ? 'gate' : 'fight', role: site.kind, foe: h ? h.foe : d.foe, lvl: (d.level || 0) + decline(S) + (h ? ERRANDS.kinds[h.kind].up || 0 : 0), term: h ? null : d.term || null, pays: d.pays || null, site: site.id, called: h ? null : d.called || null }, h ? { errand: h.id, name: h.band || null } : null)); }
 function siteStep(S) { const M = S.map, b = M.busy; if (!b) return; const site = worldOf(S).sites[b.site], id = site.id, L = law(S);
   if (b.back) { M.busy = null; if (M.from != null && M.from !== M.at) { const to = M.from; M.from = null; move(S, to); } return; }      // you yielded or turned back: you stand where you came from, and the site is as it was
   if (!b.met) { b.met = true; meet(S, site, b); if (S.modal || S.fight || S.pending) return; }

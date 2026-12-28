@@ -227,7 +227,7 @@ function start(el, opts) {
 
   const SORT = { healer: 'A healer', rest: 'A place to rest', smith: 'A smith', trader: 'A trader', trainer: 'A trainer', shrine: 'A shrine' };
   const inl = html => html ? `<span class="rv rv-in">${html}</span>` : '';      // tiles of these screens inside the painter's panel
-  const foeName = id => { const f = D.foes[id]; return f ? `<span class="thing"${K.tip({ rvFoe: id, t: [f.habit, f.plays].filter(Boolean) })}>${esc(f.name)}</span>` : 'An enemy'; };
+  const foeName = (id, called) => { const f = D.foes[id]; return f ? `<span class="thing"${K.tip({ rvFoe: id, t: [f.habit, f.plays].filter(Boolean) })}>${esc(called || f.name)}</span>` : 'An enemy'; };
   const range = (t, word) => !t ? '' : t[0] === t[1] ? `${K.RARITY[t[0]]} ${word}` : `${K.RARITY[t[0]]} to ${K.RARITY[t[1]]} ${word}`;
   // what a fight pays, in words: coin by the enemy's level, cards to choose from, gear, a trophy
   function paysWords(p, lvl) { if (!p) return ''; const bits = [`${ic('coin', 'k-coin')} <b>${p.coin[0] + p.coin[1] * lvl}</b> coin`];
@@ -265,7 +265,7 @@ function start(el, opts) {
     // ---- what the site holds is known ----
     out.text = d.holds || undefined; if (v.kind === 'event' && d.holds) out.said = K.lines(d.holds, { tips: false, cls: 'mv-say' }); if (d.title && !s.name) out.title = d.title;
     if (foe && !(v.kind === 'lord' && lordDown) && d.foe) { const T = d.term && D.terms.find(t => t.id === d.term), lvl = hunt ? hunt.level : v.foeLevel;
-      out.rows.push(['Enemy', hunt ? `${foeName(hunt.foe)} <i>${esc(hunt.band || '')}</i>` : foeName(d.foe)], levelRow(lvl - grown, grown)); if (T && !hunt) out.rows.push(['Condition', `<span class="thing"${K.tip({ h: T.name, k: 'A condition on this fight', t: T.rule || T.line })}>${esc(T.name)}</span>`]);
+      out.rows.push(['Enemy', hunt ? `${foeName(hunt.foe)} <i>${esc(hunt.band || '')}</i>` : foeName(d.foe, d.called)], levelRow(lvl - grown, grown)); if (T && !hunt) out.rows.push(['Condition', `<span class="thing"${K.tip({ h: T.name, k: 'A condition on this fight', t: T.rule || T.line })}>${esc(T.name)}</span>`]);
       out.rows.push(['A win pays', paysWords(d.pays, lvl)]); }
     else if (town || service) out.holds = (d.shops || []).map(x => ({ name: x.name, text: x.holds, good: x.sort === 'healer' || x.sort === 'rest' }));
     else if (v.kind === 'cache' && d.cache) out.rows.push(['It holds', inl(tiles(R.gives(S, { fx: d.cache.fx })))]);
@@ -300,7 +300,7 @@ function start(el, opts) {
   // a town: its services, each of which opens its own sheet, and what the town has told
   const favourLine = f => `<p class="favline">${ic('favour')}<span>Favour with <b>${esc(f.name)}</b>:</span> ${favourVal(f)}</p>`;
   // the lords every town of a realm knows: who, where, how strong now, and how far. The kind of site and its way are on the map from then on
-  function lordRows(M) { const l = S.map ? R.lordsKnown(S, M.site) : []; if (!l.length) return ''; const say = x => `<span class="tlord${x.down ? ' down' : ''}"><b>${x.down ? esc(x.title) : foeName(x.foe)}</b><span>${esc(x.name)}, in ${esc(x.land)}</span>${x.down ? '<i>Beaten</i>' : `<i>level ${x.level}</i>`}<i>${x.days == null ? 'No way' : x.past.length ? `<span class="term"${K.tip({ h: plural(x.days, 'day'), t: `Every way to ${x.name} leads through the seat of another lord. The shortest way leads through ${x.past.join(' and ')}.` })}>${plural(x.days, 'day')}</span>` : plural(x.days, 'day')}</i></span>`;
+  function lordRows(M) { const l = S.map ? R.lordsKnown(S, M.site) : []; if (!l.length) return ''; const say = x => `<span class="tlord${x.down ? ' down' : ''}"><b>${x.down ? esc(x.title) : foeName(x.foe, x.title)}</b><span>${esc(x.name)}, in ${esc(x.land)}</span>${x.down ? '<i>Beaten</i>' : `<i>level ${x.level}</i>`}<i>${x.days == null ? 'No way' : x.past.length ? `<span class="term"${K.tip({ h: plural(x.days, 'day'), t: `Every way to ${x.name} leads through the seat of another lord. The shortest way leads through ${x.past.join(' and ')}.` })}>${plural(x.days, 'day')}</span>` : plural(x.days, 'day')}</i></span>`;
     return `<div class="tlords"><span class="t-label term"${K.tip({ h: 'Lords known here', t: [R.KNOW.lords.text, 'The level is the level of the lord today. The days are the shortest way from this town.'] })}>Lords known here</span>${l.map(say).join('')}</div>`; }
   function townSheet(M) { const B = S.map ? R.boardOf(S, M.site) : null, size = { village: 'A village', town: 'A town', city: 'A city' }[M.size] || 'A town', m = S.me;
     return sheet('town', `<div class="ehead"><div><div class="t-label">${size}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', m.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${m.body} / ${m.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
@@ -351,7 +351,7 @@ function start(el, opts) {
   const startCards = H => [].concat((H.gear || []).flatMap(g => cardsOf(D.gear[g] || {})), (H.traits || []).flatMap(t => cardsOf(D.traits[t] || {})), (H.followers || []).flatMap(f => cardsOf(D.followers[f] || {})));
 
   // ------------------------------------------------------------------------------------------------ what happens: the sheets over the map
-  const whoFig = id => id && A('figure', id) ? person(id) : '';
+  const whoFig = (id, foe) => foe && D.foes[foe] ? K.plate('foe', foe, 110, 142) : id && A('figure', id) ? person(id) : '';   // an enemy by its own picture, anybody else by the figure
   // A door holds one thing. What it asks, costs and gives stands on it: its kind and size while the door is closed, and the thing itself
   // where you know it already.
   function doorCard(d, j, reveal) { const o = R.doorOption(S, d), e = o.event, no = R.lack(S, o), G = givesOf(o, !reveal);
@@ -362,7 +362,7 @@ function start(el, opts) {
     if (M.kind === 'doors') { const ds = R.doorsOf(S), shut = !ds.some(d => !R.doorLack(S, d)), n = ds.length;
       return sheet('doors', `<div class="dhead"><div class="t-label">${esc(M.title)}</div><h3>${n === 3 ? 'Three doors' : n === 1 ? 'A door' : plural(n, 'door')}</h3><p class="text">${shut ? (n > 1 ? 'You cannot open any of these doors. You walk on.' : 'You cannot open this door. You walk on.') : n > 1 ? `You open 1 door, and what is behind it happens at once. The other ${n === 2 ? 'door stays' : `${n - 1} doors stay`} shut.` : 'If you open the door, what is behind it happens at once.'}${M.reveal ? (n > 1 ? ' You know what is behind each door.' : ' You know what is behind this door.') : ''}</p></div>
         <div class="doors">${ds.map((d, j) => doorCard(d, j, M.reveal)).join('')}</div>${shut || M.leave ? `<div class="foot">${K.btn('Walk on', { quiet: !shut, attrs: 'data-do="door:none"' })}</div>` : ''}`); }
-    if (M.kind === 'event') return sheet('event', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${esc(M.from || (M.parting ? 'The lord of this land is beaten' : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
+    if (M.kind === 'event') return sheet('event', `<div class="ehead">${whoFig(M.who, M.foe)}<div><div class="t-label">${esc(M.from || (M.parting ? 'The lord of this land is beaten' : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
       <div class="opts">${M.options.map((o, j) => { const no = o.off || R.lack(S, o), G = givesOf(o), hint = o.hint && (!M.id || !G.tiles);   // an event of the data says in its hint what the tiles now show
         return `<button type="button" class="opt${o.foul ? ' foul' : ''}${no ? ' off' : ''}"${no ? ' aria-disabled="true"' : ` data-do="choose:${j}"`}><span class="otext"><b>${esc(o.label)}</b>${G.asks}${hint ? `<span class="hint">${told(o.hint, { tips: false })}</span>` : ''}${no ? `<em>${esc(no === true ? 'You cannot choose this.' : no)}</em>` : ''}</span>${G.tiles ? `<span class="gives">${G.tiles}</span>` : ''}</button>`; }).join('')}</div>`);
     if (M.kind === 'result') { const how = M.broke != null || M.kept != null ? 'Your errand' : M.how ? ({ slain: 'The enemy is slain', broke: 'The enemy broke', yield: 'You yielded', left: 'The enemy withdrew' }[M.how] || '') : M.did ? `${M.from ? esc(M.from) + ' · ' : ''}${M.door ? 'Behind the door you opened' : 'You chose'}: ${esc(M.did)}` : 'What happened';

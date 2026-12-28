@@ -110,7 +110,7 @@
 .gv .gv-effort > .num, .gv .gv-effort > .plays { position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); } .gv .gv-effort > .num + .plays { left: calc(100% + 62px); }
 .gv .gv-effort .num { font: 800 32px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--acc2); }
 .gv .gv-effort.bump .egems { animation: gv-bump .28s; }
-.gv .gv-effort .plays { display: inline-flex; align-items: baseline; gap: 9px; margin-left: 2px; padding-left: 16px; border-left: 2px solid #5d4d2f; } .gv .gv-effort .plays b { font: 600 14px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); } .gv .gv-effort .plays b .nm { font: 800 24px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: 0; }
+.gv .gv-effort .plays { display: inline-flex; align-items: baseline; gap: 9px; margin-left: 2px; padding: 4px 12px 4px 16px; border-left: 2px solid #5d4d2f; background: #0f1115; } .gv .gv-effort .plays b { font: 600 14px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); } .gv .gv-effort .plays b .nm { font: 800 24px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: 0; }
 .gv .gv-effort .plays.full .t-label, .gv .gv-effort .plays.full b { color: #f0958b; }
 
 /* the enemy's cards */

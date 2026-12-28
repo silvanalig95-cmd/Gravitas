@@ -324,8 +324,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **Never Twice in One Place** ◆ | trick | 0 | Gain 1 Effort. Draw 1 card for each attack you have made this round (up to 5). *The second hand of the round, dealt by the first.* | Gain 1 Effort. Draw 1 card for each attack you have made this round (up to 5). Your attacks deal 2 more damage this round. |
-| A Thousand Cuts | trick | 1 | **Once in a fight**. For the rest of the fight, each attack you make in a round deals 2 more damage than your attack before it. *No one of them would have killed him.* | Costs 0 in place of 1. |
+| **Never Twice in One Place** ◆ | trick | 0 | Gain 1 Effort. Draw 1 card for each attack you have made this round (up to 5). *Taught by Aelfwyn of Ormbrook, in a loft above the fish market.* | Gain 1 Effort. Draw 1 card for each attack you have made this round (up to 5). Your attacks deal 2 more damage this round. |
+| A Thousand Cuts | trick | 1 | **Once in a fight**. For the rest of the fight, each attack you make in a round deals 2 more damage than your attack before it. *Earl Leofric had thirty wounds at Sable Lea, and none was mortal.* | Costs 0 in place of 1. |
 
 - *Needlework.* Bad alone, the best carrier in the game for a rider, and nothing at all against Armour 3.
 - *Empty Hand.* A Wound in the hand ruins it, which is exactly what a Wound should do.
@@ -445,8 +445,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Past Caring | trick | 1 | **Once in a fight**. For the rest of the fight, you cannot get a Wound, and your attacks deal 3 more damage. *There is a point past which it is only meat.* | Costs 0 in place of 1. |
-| **The Red Ledger** ◆ | trick | 0 | **Once in a fight**. If you win this fight, heal all the Health your own cards have cost you in this fight. *Every entry is paid. The question is by whom.* | **Once in a fight**. Begins every fight in your hand. If you win this fight, heal all the Health your own cards have cost you in this fight. |
+| Past Caring | trick | 1 | **Once in a fight**. For the rest of the fight, you cannot get a Wound, and your attacks deal 3 more damage. *Eleven wounds at Slate Camp, and he complained of his feet.* | Costs 0 in place of 1. |
+| **The Red Ledger** ◆ | trick | 0 | **Once in a fight**. If you win this fight, heal all the Health your own cards have cost you in this fight. *The book is kept at Lychbridge. Three kings are in it.* | **Once in a fight**. Begins every fight in your hand. If you win this fight, heal all the Health your own cards have cost you in this fight. |
 
 - *Scar Tissue.* The engine adds the number each time it is played: a second Scar Tissue makes the line 20.
 
@@ -501,7 +501,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Requiem | attack | 1 | **Litany**. Deal 0 and gain 0 Guard, each 3 more for each **Litany** card you have played in this fight. *For him. You are only reading it.* | Costs 0 in place of 1. |
+| Requiem | attack | 1 | **Litany**. Deal 0 and gain 0 Guard, each 3 more for each **Litany** card you have played in this fight. *Read each morning at Candle Abbey, for the dead of Sable Lea.* | Costs 0 in place of 1. |
 | The Whole Office | trick | 1 | **Once in a fight**. For the rest of the fight, each **Litany** card you play counts as 2 **Litany** cards. *Seven times a day, and once in the night.* | Costs 0 in place of 1. |
 
 - *Response.* A verse for nothing: its work is to raise the count.
@@ -618,8 +618,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| The Wall Remembers | guard | 2 | **Once in a fight**. Gain 16 Guard. For the rest of the fight, your Guard is not removed when a new round begins. *Stone has a long memory and no opinions.* | Costs 1 in place of 2. |
-| **Let Him Break on It** ◆ | trick | 1 | **Once in a fight**. For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Health, the enemy loses 6 Health. *He does the work. You hold still.* | **Once in a fight**. For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Health, the enemy loses 6 Health and is **Weakened** next round. |
+| The Wall Remembers | guard | 2 | **Once in a fight**. Gain 16 Guard. For the rest of the fight, your Guard is not removed when a new round begins. *Marrowall sets a new stone for every man it loses.* | Costs 1 in place of 2. |
+| **Let Him Break on It** ◆ | trick | 1 | **Once in a fight**. For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Health, the enemy loses 6 Health. *How the Free Company holds Ironwall: the others do the running.* | **Once in a fight**. For the rest of the fight, at the end of each round in which the enemy attacked and you lost no Health, the enemy loses 6 Health and is **Weakened** next round. |
 
 - *Roll With It.* The cheap answer to a wind-up, and no use against three small cuts. It marks you all the same.
 - *The Wall Remembers.* Kept Guard was the first pass’s worry. It is a legendary here, one copy, and the ninth round still comes.
@@ -849,7 +849,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | **The Unbroken Word** ◆ | attack | 2 | **Oath**. **Once in a fight**. Deal 0, and 6 more for each **Oath** in your deck (up to 48 more). *Eight promises, all of them kept, all at once.* | **Oath**. Deal 0, and 6 more for each **Oath** in your deck (up to 48 more). |
-| Kept at Last | trick | 1 | **Once in a fight**. 1 Broken Oath in your deck becomes the **Oath** card it was, for the rest of the run. Gain 1 Nerve. *Late is not the same as never. Ask anyone who waited.* | **Once in a fight**. Every Broken Oath in your deck becomes the **Oath** card it was, for the rest of the run. Gain 1 Nerve. |
+| Kept at Last | trick | 1 | **Once in a fight**. 1 Broken Oath in your deck becomes the **Oath** card it was, for the rest of the run. Gain 1 Nerve. *Sworn to a dying man at Ashstow, and kept to his daughter.* | **Once in a fight**. Every Broken Oath in your deck becomes the **Oath** card it was, for the rest of the run. Gain 1 Nerve. |
 
 - *Kept at Last.* Not an Oath itself, on purpose: it is the one way back.
 
@@ -904,8 +904,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| The Knife in the Dark | attack | 1 | **Foul**. **Held**. Deal 12. This attack ignores Guard and **Armour**. **Open**: deal 30 instead. *It was there the whole time. That is the point of it.* | **Foul**. **Held**. Begins every fight in your hand. Deal 12. This attack ignores Guard and **Armour**. **Open**: deal 30 instead. |
-| Nothing Is Beneath You | trick | 1 | **Foul**. **Once in a fight**. For the rest of the fight, the enemy always counts as **Open**. *A man with no shame has a great deal of room.* | Costs 0 in place of 1. |
+| The Knife in the Dark | attack | 1 | **Foul**. **Held**. Deal 12. This attack ignores Guard and **Armour**. **Open**: deal 30 instead. *How a seat comes free on the Council of Lychbridge.* | **Foul**. **Held**. Begins every fight in your hand. Deal 12. This attack ignores Guard and **Armour**. **Open**: deal 30 instead. |
+| Nothing Is Beneath You | trick | 1 | **Foul**. **Once in a fight**. For the rest of the fight, the enemy always counts as **Open**. *He robbed the wounded at the Bram Burn, and bought a mill.* | Costs 0 in place of 1. |
 
 - *Coat the Blade.* Two Hex a hit, and Needlework is four hits. The best two-card trick in the game is meant to be found; if it is found every run, the number goes to 1.
 - *Play Dead.* The Mindless are not fooled.

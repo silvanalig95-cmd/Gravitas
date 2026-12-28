@@ -82,7 +82,7 @@ img.pix { image-rendering: pixelated; display: block; }
 .kit-fig.final.slight .kf-base, .kit-plate.slight .kf-base { display: none; }
 .kit-fig.final.named:not(.mid):not(.slight) { box-shadow: 0 0 0 1px #07080a, inset 0 0 0 3px #a08350, inset 0 1px 0 0 #c2a468, inset 0 -1px 0 0 #6b5632, inset 0 0 0 6px #0c0e12, inset 0 0 0 7px #6b5632; }
 .kit-fig.final.named.mid { box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px #a08350, inset 0 1px 0 0 #c2a468, inset 0 0 0 4px #0c0e12, inset 0 0 0 5px #6b5632; }
-.kit-fig .kf-base .bn { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .kit-fig .kf-base .sp { flex: 1; }
+.kit-fig .kf-base .bn { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .kit-fig .kf-base .bn.two { white-space: normal; text-wrap: balance; line-height: 1.22; letter-spacing: .1em; } .kit-fig.foe .kf-base .bn.two { text-align: right; } .kit-fig .kf-base .bn.two small { display: block; font-size: .88em; font-weight: 400; color: var(--muted); } .kit-fig .kf-base .sp { flex: 1; }
 .kit-fig.final.slight { --m: 3px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px #a08350, inset 0 1px 0 0 #c2a468, 0 3px 7px rgba(0, 0, 0, .5); }
 .kit-fig.final.slight::after { box-shadow: inset 0 0 0 1px rgba(12, 14, 18, .9), inset 0 0 7px 2px rgba(10, 12, 16, .5); background: none; }
 /* A place in the Plate frame (Kit.plate): the same bar, channel and hairline as a person's, three cuts by size. */
@@ -322,12 +322,12 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
 .kit-tip { position: fixed; z-index: 1000; left: 0; top: 0; max-width: 23em; min-width: 12em; background: #13161b; border: 1px solid var(--ruled); box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge), 0 .7em 2.3em #000c; padding: .7em .85em .75em; font: calc(14.5px * var(--kz)) / 1.42 'Spectral', Georgia, serif; color: var(--text); pointer-events: none; }
 .kit-tip h4 { margin: 0 0 .2em; font: 600 .9em 'Cinzel', serif; letter-spacing: .08em; color: var(--title); display: flex; gap: .5em; align-items: center; } .kit-tip h4 .ic { font-size: 1.2em; }
 .kit-tip .k { font: 400 .69em 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: .45em; }
-.kit-tip p { margin: .35em 0 0; color: var(--muted); } .kit-tip p b, .kit-tip .kw { color: var(--text); font-weight: 600; } .kit-tip p.no { color: var(--bad); } .kit-tip p.foot { color: var(--dim); font-size: .9em; font-style: italic; margin-top: .5em; }
+.kit-tip p { margin: .35em 0 0; color: var(--muted); } .kit-tip p b, .kit-tip .kw { color: var(--text); font-weight: 600; } .kit-tip p.no { color: var(--bad); } .kit-tip p.flav { font-style: italic; margin-top: 0; } .kit-tip p.foot { color: var(--dim); font-size: .9em; font-style: italic; margin-top: .5em; }
 .kit-tip .w { margin-top: .5em; padding-top: .45em; border-top: 1px solid var(--line); color: var(--muted); } .kit-tip .w b { display: block; font: 600 .72em 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); margin-bottom: .15em; }
 .kit-tip .w b .ic { font-size: 1.35em; margin-right: .4em; vertical-align: -.22em; } .kit-tip .w b i { font-style: normal; color: var(--dim); margin-left: .7em; letter-spacing: .14em; }
-.kit-tip.withcard { max-width: none; display: flex; gap: .9em; align-items: flex-start; padding: .85em; } .kit-tip.withcard .side { width: 17em; } .kit-tip.withcard .cw { zoom: var(--kz); }
+.kit-tip.withcard { max-width: none; width: max-content; display: flex; gap: .9em; align-items: flex-start; padding: .85em; } .kit-tip.withcard .side { width: 17em; flex: none; } .kit-tip.withcard .cw { zoom: var(--kz); }
 /* the reckoning of a number: one line for each thing that changes it, and what it comes to */
-.kit-tip:has(.rows) { max-width: 27em; } .kit-tip:has(.long) { max-width: 30em; }
+.kit-tip:not(.withcard):has(.rows) { max-width: 27em; } .kit-tip:not(.withcard):has(.long) { max-width: 30em; }
 /* a long explanation: the short of it in full size, then one line for each sentence, and amounts said in the same words as a small table */
 .kit-tip p.lead { color: var(--text); font-size: 1.04em; margin-top: .3em; } .kit-tip ul.long { list-style: none; margin: .6em 0 0; padding: .55em 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .95em; line-height: 1.36; }
 .kit-tip ul.long li { position: relative; padding-left: 1em; margin-top: .34em; } .kit-tip ul.long li:first-child { margin-top: 0; } .kit-tip ul.long li::before { content: ''; position: absolute; left: .1em; top: .52em; width: .34em; height: .34em; background: var(--accd); transform: rotate(45deg); }
