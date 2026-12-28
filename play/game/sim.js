@@ -6,8 +6,9 @@
 //                                                     and the share of its rounds that attack, do something else, only gain Guard, or do nothing;
 //                                                     and what each round asks of you: a threat, a set-up that pays, or nothing (a dead round), with the longest run of dead rounds
 //   node play/game/sim.js turns [n] [--only a,b] [--levels 0,3,6]
-//                                                     a deck that plays long turns against every enemy, once played long and once held to 3 cards a round:
-//                                                     which enemies answer a long turn
+//                                                     every enemy against a deck of cheap cards played in long turns, and against an ordinary grown deck
+//                                                     held to 3 cards a round. Each side's Health lost is set against that side's mean over the enemies shown,
+//                                                     so an enemy that costs the long turn more than the short one stands out: which enemies answer a long turn
 // duels and runs print the share of dead rounds as well.
 // The bots are plain. They show which numbers are far out, not how a good player fares.
 'use strict';
@@ -105,8 +106,11 @@ function sum(row) { const L = Object.values(row.by), m = k => L.reduce((t, x) =>
 // A deck that plays long turns: the Penitent with cheap cards and cards that draw, as a run might leave it. For the question which enemies answer a long turn.
 const CYCLER = ['quick', 'sleight', 'bitedown', 'headbutt', 'response', 'response', 'amen', 'lesson', 'brace', 'grit', 'pommel', 'turnblade'];
 function cycler(S, lvl) { for (const id of CYCLER) if (X.CARDS[id]) S.me.deck.push({ id }); S.me.max += 6 + Math.round(1.75 * Math.min(8, lvl || 0)); S.me.body = S.me.max; return S; }
-// every enemy against that deck, once played long and once held to 3 cards a round
-function turns(foes, n, levels) { const rows = []; for (const foe of foes) for (const lvl of levels) { const o = { foe, lvl }; for (const bot of ['long', 'three']) o[bot] = profile('penitent', foe, lvl, n, { bot, build: cycler }); rows.push(o); } return rows; }
+// Every enemy against two players: the deck above played in long turns, and an ordinary grown deck held to 3 cards a round. The two are not equally strong,
+// so each one's Health lost is set against its own mean over the enemies shown; `answer` is how much more an enemy costs the long turn than the short one, on that scale.
+const answersTurn = id => ((X.FOES[id] || {}).hand || []).filter(c => { const K = X.CARDS[c] || {}; return K.counter || /"played"|"attacks"/.test(JSON.stringify(K.fx || [])); });
+function turns(foes, n, levels) { const rows = []; for (const foe of foes) for (const lvl of levels) rows.push({ foe, lvl, long: profile('penitent', foe, lvl, n, { bot: 'long', build: cycler }), three: profile('penitent', foe, lvl, n, { bot: 'three', grown: true }), reads: answersTurn(foe) });
+  for (const lvl of levels) { const L = rows.filter(r => r.lvl === lvl), m = k => L.reduce((t, r) => t + r[k].lost, 0) / L.length, ml = m('long'), mt = m('three'); for (const r of L) { r.relLong = r.long.lost / ml; r.relThree = r.three.lost / mt; r.answer = r.relLong - r.relThree; } } return rows; }
 
 // ---- whole runs ----
 const rate = c => { const K = X.def(c); return K.tier * 2 + (K.type === 'power' ? 1 : 0) + (c.trophy ? 2 : 0) + (K.school === 'common' ? 0 : .5); };
@@ -137,8 +141,10 @@ if (require.main === module) { const args = process.argv.slice(2), mode = args[0
   if (mode === 'duels') { console.log(pad('enemy', 20) + pad('lvl', 4) + heroes.map(h => pad(h + ': wins  Body lost  rounds', 34)).join('')); for (const row of duels(heroes, n || 40, [0, 3, 6], 'plain')) console.log(pad(row.foe, 20) + pad(row.lvl, 4) + heroes.map(h => pad(`${pct(row[h].win)}   ${row[h].body.toFixed(1).padStart(5)}   ${row[h].rounds.toFixed(1).padStart(5)}` + (row[h].dead > .2 ? `   dies ${pct(row[h].dead).trim()}` : ''), 34)).join('') + (() => { const T = heroes.reduce((t, h) => tallyAdd(t, row[h].feel), tallyNew()); return `dead rounds ${pct(T.dead / Math.max(1, T.rounds))}, longest run ${T.run}`; })()); }
   else if (mode === 'turns') { const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : null; }, levels = (opt('levels') || '0,3,6').split(',').map(Number), ids = opt('only') ? opt('only').split(',') : Object.keys(X.FOES), rows = turns(ids, n || 40, levels);
     if (opt('json')) require('fs').writeFileSync(opt('json'), JSON.stringify({ n: n || 40, levels, rows }));
-    console.log(pad('enemy', 18) + pad('lvl', 4) + 'long turns: wins  lost rounds cards/round | 3 cards: wins  lost rounds cards/round | lost more by the long turn');
-    for (const o of rows) { const a = o.long, b = o.three; console.log(pad(o.foe, 18) + pad(o.lvl, 4) + `            ${pct(a.win)} ${a.lost.toFixed(1).padStart(5)} ${a.rounds.toFixed(1).padStart(5)}       ${a.played.toFixed(1).padStart(5)} |          ${pct(b.win)} ${b.lost.toFixed(1).padStart(5)} ${b.rounds.toFixed(1).padStart(5)}       ${b.played.toFixed(1).padStart(5)} | ${(a.lost - b.lost >= 0 ? '+' : '') + (a.lost - b.lost).toFixed(1)}`); } }
+    console.log(pad('enemy', 18) + pad('lvl', 4) + 'long turns: wins  lost cards/round | 3 cards: wins  lost cards/round | against own mean: long  3 cards  answer | cards at hand that read your turn');
+    for (const lvl of levels) { const L = rows.filter(r => r.lvl === lvl).sort((x, y) => y.answer - x.answer); for (const o of L) { const a = o.long, b = o.three; console.log(pad(o.foe, 18) + pad(o.lvl, 4) + `            ${pct(a.win)} ${a.lost.toFixed(1).padStart(5)}       ${a.played.toFixed(1).padStart(5)} |          ${pct(b.win)} ${b.lost.toFixed(1).padStart(5)}       ${b.played.toFixed(1).padStart(5)} |                  ${o.relLong.toFixed(2)}     ${o.relThree.toFixed(2)}   ${(o.answer >= 0 ? '+' : '') + o.answer.toFixed(2)} | ${o.reads.map(c => X.CARDS[c].name).join(', ')}`); }
+      const R = L.filter(o => o.reads.length), N = L.filter(o => !o.reads.length), mean = l => l.length ? l.reduce((t, o) => t + o.answer, 0) / l.length : 0;
+      console.log(`level ${lvl}: enemies with such a card at hand cost the long turn ${(mean(R) >= 0 ? '+' : '') + mean(R).toFixed(2)} against its mean compared with the short turn; the others ${(mean(N) >= 0 ? '+' : '') + mean(N).toFixed(2)}. Fewest fights won: long turns ${pct(Math.min(...L.map(o => o.long.win))).trim()}, 3 cards ${pct(Math.min(...L.map(o => o.three.win))).trim()}.\n`); } }
   else if (mode === 'foes') { const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : null; }, grown = args.includes('--grown'), levels = (opt('levels') || '0,3,6').split(',').map(Number), only = opt('only'), ids = only ? only.split(',') : Object.keys(X.FOES), jobs = +(opt('jobs') || 1), N = n || 40;
     const show = rows => { console.log(pad('enemy', 18) + pad('lvl', 4) + heroes.map(h => pad(h + ': wins lost rounds', 30)).join('') + 'all: wins  lost rounds  shown worst | attack other guard nothing | threat set-up dead, longest run of dead rounds');
       for (const row of rows) { const a = sum(row); console.log(pad(row.foe, 18) + pad(row.lvl, 4) + heroes.map(h => pad(`${pct(row.by[h].win)}  ${row.by[h].lost.toFixed(1).padStart(5)}  ${row.by[h].rounds.toFixed(1).padStart(5)}`, 30)).join('') + `     ${pct(a.win)} ${a.lost.toFixed(1).padStart(5)} ${a.rounds.toFixed(1).padStart(5)}  ${a.shown.toFixed(1).padStart(5)} ${String(a.worst).padStart(5)} |  ${pct(a.attack)}  ${pct(a.other)}  ${pct(a.guard)}  ${pct(a.nothing)} |  ${pct(a.threat)}  ${pct(a.setup)}  ${pct(a.deadRounds)}  ${a.deadRun}`); } };

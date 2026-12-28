@@ -197,13 +197,13 @@ function foeDraw(S) { const f = S.fight.foe; if (!f.draw.length) { f.draw = shuf
 // A card prepared by a wind-up takes the place of the chosen card for that round.
 const MIND = { drawnAttack: S => S.fight.foe.shown.some(c => !c.gone && hits(c)), drawnGuard: S => S.fight.foe.shown.some(c => !c.gone && def(c).type === 'guard'), lostLast: S => S.fight.foe.lostLast > 0,
   hurt: S => S.fight.foe.body <= S.fight.foe.max / 2, youHurt: S => S.me.body <= S.me.max / 2, weak: S => S.fight.foe.weak > 0, first: S => S.fight.round === 1, odd: S => S.fight.round % 2 === 1, even: S => S.fight.round % 2 === 0, third: S => S.fight.round % 3 === 0,
-  drawnWind: S => S.fight.foe.shown.some(c => !c.gone && !!def(c).wind), youLostLast: S => S.fight.was.lost > 0, youHexed: S => S.fight.me.hex > 0, youCoin: S => S.me.coin > 0 };
+  drawnWind: S => S.fight.foe.shown.some(c => !c.gone && !!def(c).wind), youLostLast: S => S.fight.was.lost > 0, youHexed: S => S.fight.me.hex > 0, youCoin: S => S.me.coin > 0, youLong: S => S.fight.was.played >= 5 };
 const WHEN = { drawnAttack: ['another card the enemy shows that round attacks', 'no other card the enemy shows that round attacks'], drawnGuard: ['another card the enemy shows that round gives Guard', 'no other card the enemy shows that round gives Guard'],
   lostLast: ['the enemy lost Health in the round before', 'the enemy lost no Health in the round before'], hurt: ['the enemy is at half Health or less', 'the enemy is above half Health'], youHurt: ['you are at half Health or less', 'you are above half Health'],
   weak: ['the enemy is Weakened', 'the enemy is not Weakened'], first: ['it is round 1', 'it is not round 1'], odd: ['the round has an odd number (1, 3, 5, and so on)', 'the round has an even number (2, 4, 6, and so on)'], even: ['the round has an even number (2, 4, 6, and so on)', 'the round has an odd number (1, 3, 5, and so on)'],
   third: ['the number of the round can be divided by 3 (3, 6, 9, and so on)', 'the number of the round cannot be divided by 3'],
   drawnWind: ['another card the enemy shows that round is a Wind-up', 'no other card the enemy shows that round is a Wind-up'], youLostLast: ['you lost Health in the round before', 'you lost no Health in the round before'],
-  youHexed: ['you have Hex', 'you have no Hex'], youCoin: ['you have coin', 'you have no coin'] };
+  youHexed: ['you have Hex', 'you have no Hex'], youCoin: ['you have coin', 'you have no coin'], youLong: ['you played 5 or more cards in the round before', 'you played 4 or fewer cards in the round before'] };
 const minds = (S, q) => Array.isArray(q) ? q.every(x => minds(S, x)) : q[0] === '!' ? !MIND[q.slice(1)](S) : MIND[q](S);
 const handOf = id => ((FOES[id] || {}).hand || []).filter(c => CARDS[c]);
 function chooseCard(S) { const f = S.fight.foe, H = handOf(f.id); if (!H.length) return null; const m = (FOES[f.id] || {}).mind || 'gap';
