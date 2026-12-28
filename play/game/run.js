@@ -50,7 +50,7 @@ const cardPrice = c => D.prices.card[Fight.def(c).tier] + (c.up ? 8 : 0);
 
 // ---- what happens: the world's effects. `out` gathers what the page should tell. ----
 function push(S, modal) { if (!modal) return; if (S.modal) S.queue.push(modal); else S.modal = modal; }
-function heal(S, n, out) { const m = S.me; if (S.carry.noHeal) { out.push({ say: 'Nothing heals you while the vigil lasts.' }); return; } const was = m.body; m.body = Math.min(m.max, m.body + n); out.push({ k: 'body', n: m.body - was }); }
+function heal(S, n, out) { const m = S.me; if (S.carry.noHeal) { out.push({ say: 'Nothing heals you here, not until the next gate is behind you.' }); return; } const was = m.body; m.body = Math.min(m.max, m.body + n); out.push({ k: 'body', n: m.body - was }); }
 function equip(S, id, out) { const m = S.me, G = D.gear[id]; if (!G) return; const old = m.gear[G.slot]; m.gear[G.slot] = id; refresh(S); out.push({ k: 'gear', id }); if (old && old !== id) out.push({ k: 'dropped', id: old }); return old; }
 function mend(S, id, n, out) { const m = S.me; let left = n === 'all' ? 99 : n || 1, done = 0; for (let i = m.deck.length - 1; i >= 0 && left > 0; i--) { const c = m.deck[i]; if (Fight.def(c).type === 'burden' && !c.bound && (id === 'any' || c.id === id)) { out.push({ k: 'mended', id: c.id }); m.deck.splice(i, 1); left--; done++; } } return done; }
 function apply(S, fx, out) { const m = S.me; out = out || [];
@@ -97,7 +97,7 @@ function lack(S, o) { const m = S.me, n = o.need || {};
   if (o.foul && oathbound(S)) return 'You are Oathbound. You will not.';
   if (n.coin != null && m.coin < n.coin) return `Needs ${n.coin} coin.`; if (n.body != null && m.body <= n.body) return `Needs more than ${n.body} Body.`; if (n.nerve != null && m.nerve < n.nerve) return `Needs ${n.nerve} Nerve.`;
   if (n.attr && (m.attr[n.attr[0]] || 0) < n.attr[1]) return `Needs ${ATTRS[n.attr[0]]} ${n.attr[1]}.`; if (n.trait && !m.traits.includes(n.trait)) return `Only for the ${(D.traits[n.trait] || { name: n.trait }).name}.`; if (n.notTrait && m.traits.includes(n.notTrait)) return `Not for the ${(D.traits[n.notTrait] || { name: n.notTrait }).name}.`;
-  if (n.card && !m.deck.some(c => { const K = Fight.def(c); return K.type !== 'burden' && !c.bound && (!n.card.type || K.type === n.card.type) && (!n.card.school || K.school === n.card.school) && (n.card.tier == null || K.tier >= n.card.tier); })) return `Needs ${n.card.type ? 'a ' + n.card.type + ' card' : 'a card'} to give.`;
+  if (n.card && !m.deck.some(c => { const K = Fight.def(c); return K.type !== 'burden' && !c.bound && (!n.card.type || K.type === n.card.type) && (!n.card.school || K.school === n.card.school) && (n.card.tier == null || K.tier >= n.card.tier); })) return `Needs ${n.card.type ? (/^[aeiou]/.test(n.card.type) ? 'an ' : 'a ') + n.card.type + ' card' : 'a card'}${n.card.tier ? ' of some worth' : ''} in your deck.`;
   if (n.burden && !burdens(S, n.burden).length) return n.burden === 'any' ? 'You carry no burden.' : `You carry no ${Fight.CARDS[n.burden] ? Fight.CARDS[n.burden].name : n.burden}.`;
   if (n.follower && !(n.follower === true ? m.followers.length : m.followers.includes(n.follower))) return 'Needs a follower.'; if (n.room && room(S) < 1) return 'You lead as many as you can.';
   if (n.gear && !(m.gear[n.gear] || Object.values(m.gear).includes(n.gear))) return 'You do not carry what it needs.';

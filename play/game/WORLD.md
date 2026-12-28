@@ -19,14 +19,14 @@ A run: pick a character, then three roads. A road leads to a place with a law. A
 | `['upgrade', {n: 1, random: false, type}]` | Cards are upgraded: chosen, or at random |
 | `['hold']` | The player chooses a card: it is Held from now on |
 | `['burden', id, n]` `['mend', id, n]` | Burdens join the deck for good; burdens leave it (`id` may be `'any'`, `n` may be `'all'`) |
-| `['gear', id]` `['gears', {n: 2, tier: [1, 2], slot}]` | A named piece; or a choice of one of n |
+| `['gear', id]` `['gears', {n: 2, tier: [1, 2], slot, title}]` | A named piece; or a choice of one of n (`title` heads the sheet) |
 | `['follower', id]` `['dismiss']` | A follower joins (if there is room); the player sends one away |
 | `['trait', id]` `['untrait', id]` | |
 | `['school']` | The player opens one of three schools |
 | `['fight', foe, {lvl: 1, terms: {}, win: [fx]}]` | A fight now. `foe`: an enemy id, or `'local'` for one that belongs to the place. `lvl` is added to the level of the place. `terms` as in the engine. `win` is paid on top of the spoils |
 | `['chance', p, [fx], [fx]]` | |
 | `['test', 'wits', 3, [fx], [fx]]` | Passes if the attribute is at least that. No dice |
-| `['pick', [option, option]]` | A further choice |
+| `['pick', [option, option], {title, text}]` | A further choice; the third part is optional and heads the new sheet (without it the heading is "A choice") |
 | `['say', text]` | A line in the result |
 | `['var', key, n]` | Adds to a counter of this stay, for the law of the place to read |
 | `['carry', key, value]` | Holds at the next place: `'noGate'` (no gate fight), `'gateIdle'` (its gate enemy does nothing in round 1), `'noHeal'` (no healing until the next gate is passed) |
