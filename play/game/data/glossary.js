@@ -37,6 +37,22 @@ const GLOSSARY = {
   burden: { name: 'Burden', icon: 'burden', text: 'A card that cannot be played. When you draw it, it takes up one place in your hand for that round.' },
   wound: { name: 'Wound', icon: 'wound', kind: 'Burden', text: 'If you lose 7 or more Health in one round, a Wound is added to your deck for the rest of the run. It cannot be played and takes up a place in your hand when you draw it. Some services and events remove Wounds.' },
   weariness: { name: 'Weariness', kind: 'Burden', text: 'From round 9 of a fight, one Weariness card is added to your discard pile every round. It cannot be played. All Weariness is removed when the fight ends.' },
+  dread: { name: 'Dread', kind: 'Burden', text: 'A Burden that enemies and events put in your deck during a fight. It cannot be played, and it takes up one place in your hand in a round in which you draw it. It is removed from your deck when the fight ends.' },
+  doubt: { name: 'Doubt', kind: 'Burden', text: 'It cannot be played. When you draw it, 1 other card in your hand is discarded at random. A Burden is never discarded this way.' },
+  guilt: { name: 'Guilt', kind: 'Burden', text: 'It cannot be played. While it is in your hand, you cannot play Oath or Litany cards. It stays in your deck until a service or an event removes it.' },
+  debt: { name: 'Debt', kind: 'Burden', text: 'When you draw it, you have 1 less Effort that round. You can play it for 6 coin. Then it is removed from your deck for the rest of the run.' },
+  'broken oath': { name: 'Broken Oath', kind: 'Burden', text: 'What an Oath card becomes when you play a Foul card. It cannot be played. In a round in which you draw it, your attacks deal 2 less damage. It stays a Broken Oath for the rest of the run unless a card or a service mends it.' },
+
+  // ---- your deck and your run ----
+  'draw pile': { name: 'Draw pile', text: 'The cards of your deck that you have not drawn yet in this fight. You draw from it at the start of each round. When it is empty, your discard pile is shuffled and becomes the new draw pile.' },
+  'discard pile': { name: 'Discard pile', text: 'Cards you have played, and cards left in your hand when the round ends, go to your discard pile. When your draw pile is empty, the discard pile is shuffled and becomes the new draw pile.' },
+  'set aside': { name: 'Set aside', text: 'A card that is set aside takes no further part in the fight: you do not draw it again until the fight ends. It is back in your deck for the next fight.' },
+  upgrade: { name: 'Upgrade', text: 'An upgraded card is a stronger form of the same card. Each card has exactly one upgraded form. An upgrade lasts for the rest of the run.' },
+  rarity: { name: 'Rarity', text: 'Cards and gear come in five rarities: Common (grey), Uncommon (blue), Rare (gold), Legendary (ember), and Mythic (black opal). A rarer card or piece of gear is stronger or does something unusual, and is offered less often.' },
+  follower: { name: 'Follower', text: 'Someone who travels with you. A follower adds a Companion card to your deck for as long as that follower stays with you.' },
+  test: { name: 'Test', text: 'A test compares one of your attributes with a number. “Tests Will 3” means that you pass if your Will is 3 or more, and fail if it is less. Nothing is rolled. The choice shows what happens when you pass and when you fail.' },
+  level: { name: 'Level', text: 'How strong an enemy is. Each level gives an enemy more Health and makes each of its attacks deal more damage (1 more for each level, for most enemies). From some levels on, more cards join its deck. Enemies gain levels as a run goes on.' },
+  wake: { name: 'Wake', text: 'A count kept in a land under the law “Tread softly”. Each attack card with a cost of 2 or more Effort that you play there adds 1 Wake. Wake is counted at the end of each fight. For every 3 Wake, every enemy you meet in that land afterwards has 12 more Health and deals 2 more damage with each attack.' },
 
   // ---- words on your cards ----
   held: { name: 'Held', text: 'If this card is still in your hand when the round ends, it is not discarded. It stays in your hand, and you draw 1 card fewer next round.' },
@@ -66,7 +82,9 @@ const GLOSSARY = {
   // ---- words on an enemy's cards ----
   ranged: { name: 'Ranged', text: 'An attack from a distance. Guard blocks it like any other attack. Your cards and powers that react to an enemy attack (for example “If the enemy attacks this round”) do not count a Ranged attack. The enemy still counts as attacking, so it is not Open.' },
   'wind-up': { name: 'Wind-up', icon: 'hourglass', text: 'This card prepares another card, which is shown beside it. Next round the enemy plays the prepared card as one of its cards. Spoil can cancel it.' },
-  spoil: { name: 'Spoil', icon: 'none', text: 'Spoil with a number: if the enemy loses that much Health or more during the round in which it plays this Wind-up card, the prepared card is cancelled and is not played. Health blocked by the enemy’s Guard does not count.' },
+  spoil: { name: 'Spoil', icon: 'none', text: 'Spoil with a number: if the enemy loses that much Health or more during the round in which it plays this Wind-up card, the prepared card is cancelled and is not played. The Wind-up card itself also does nothing more that round; Guard it has already given stays. Health blocked by the enemy’s Guard does not count.' },
+  'chosen card': { name: 'Chosen card', text: 'Some enemies always have a few cards at hand. Each round such an enemy plays 1 of them by a rule of its own, and draws its other cards from its deck. Once you have seen its cards at hand and know its rule, you can tell which one it will choose. A card that a Wind-up prepared is played in place of the chosen card.' },
+  'counted card': { name: 'Counted card', text: 'Some enemy cards say that they are counted cards. Other cards of that enemy are stronger for each counted card the enemy has already played in this fight. Such a card shows what it comes to after “Now”.' },
   'reads you': { name: 'Reads you', text: 'What this card does depends on what you do this round (for example, whether you gain Guard), or on whether you lost Health last round. The card says which. The enemy does not see your hand.' },
   stays: { name: 'Stays', icon: 'hourglass', text: 'Stays with a number: the enemy plays this card again every round. It stops when the enemy loses that much Health in a single round.' },
   signature: { name: 'Signature', text: 'A card that only this enemy has. If you slay the enemy after it has shown this card, you may be offered it as a trophy for your own deck.' },
