@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravitas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="ui/kit.css">
+<link rel="stylesheet" href="ui/fight-view.css">
+<link rel="stylesheet" href="ui/run-view.css">
+<style>
+  html, body { height: 100%; overflow: hidden; }
+  #app { position: fixed; inset: 0; overflow: hidden; background: var(--stage); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="fight.js"></script>
+<script src="run.js"></script>
+<script src="data/game.js"></script>
+<script src="ui/kit.js"></script>
+<script src="ui/fight-view.js"></script>
+<script src="ui/run-view.js"></script>
+<script>
+'use strict';
+// The game: the rules, the data, and the screens, put together. Pictures are placeholders; ART says where they are.
+const ART = window.GRAVITAS_ART || '../../art/', RANK = ['common', 'uncommon', 'rare', 'rare', 'rare'];
+const art = (kind, id, tier) => id == null ? null : kind === 'card' ? `${ART}cards/${id}.png` : kind === 'figure' ? `${ART}figures/${id}.png` : kind === 'item' ? `${ART}items/${RANK[tier || 0]}/${id}.png` : kind === 'place' ? `img/places/${id}.png` : null;
+const KEY = 'gravitas.run.v1';
+const store = { load() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.v === 1 && Run.D.heroes[s.me.hero] ? s : null; } catch (e) { return null; } },
+  save(S) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* no storage here: the run lives while the page does */ } }, clear() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to clear */ } } };
+const data = GameData.install(Fight, Run);
+window.GAME = RunView.start(document.getElementById('app'), { data, art, store, fast: new URLSearchParams(location.search).get('fast') === '1' });
+</script>
+</body>
+</html>

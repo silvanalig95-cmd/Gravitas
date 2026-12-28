@@ -37,11 +37,17 @@ for (const id of ['wound', 'dread', 'debt', 'guilt', 'weariness', 'broken']) nam
 // ---- enemies ----
 const wantFoes = new Set(['revenant-knight', 'ferryman']); for (const p of Object.values(places)) for (const f of p.gate.concat(p.foes, p.wayout)) wantFoes.add(f); for (const f of named.fight) wantFoes.add(f);
 const foes = {};
-for (const id of wantFoes) { const f = FO.foes[id]; if (!f) { broken.push(`No enemy "${id}".`); continue; } foes[id] = f; if (f.wants) notes.push(`Enemy ${id} fights without part of its rule: ${String(f.wants).slice(0, 110)}`); }
+// placeholder pictures: enemies that are a crowd or a thing have no figure of their own yet, and most cards no picture
+const STAND_IN = { beggars: 'camp-follower', resurrection: 'plague-doctor', weepingsaint: 'abbess', plaguecart: 'plague-doctor', ashenhost: 'fallen-paladin', mirror: 'lantern-ghost', choirbelow: 'cult-hierophant', 'the-pack': 'hound-keeper', palerider: 'hollow-king', famine: 'drowned-man', hangedmen: 'barrow-wight' };
+const ART = { attack: ['strike', 'hew', 'lunge', 'twin', 'cleave', 'sunder', 'lowblow', 'vein', 'drain', 'reckoning', 'bloodprice', 'maul', 'volley', 'bleed', 'judgement'], guard: ['guard', 'brace', 'parry', 'riposte', 'hold', 'bide', 'oath', 'bulwark', 'shield-wall', 'last-stand'],
+  trick: ['wind', 'feint', 'quick', 'grudge', 'bones', 'pact', 'rally', 'caltrops', 'smoke', 'snare', 'goad', 'torch', 'spoil', 'held', 'poison', 'prayer'], curse: ['hex', 'eye', 'blight', 'curse', 'fear'], companion: ['hound', 'hired', 'pilgrim', 'foundling'], burden: ['wound', 'debt', 'dread', 'weariness', 'brand', 'vow'] };
+const HAVE = new Set(Object.values(ART).flat()), hash = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+const standInArt = k => { if (k.art && HAVE.has(k.art)) return k.art; if (HAVE.has(k.id) && ART[k.type] && ART[k.type].includes(k.id)) return k.id; const pool = ART[k.type] || ART.trick; return pool[hash(k.id) % pool.length]; };
+for (const id of wantFoes) { const f = FO.foes[id]; if (!f) { broken.push(`No enemy "${id}".`); continue; } foes[id] = f.fig ? f : Object.assign({}, f, { fig: STAND_IN[id] || null }); if (f.wants) notes.push(`Enemy ${id} fights without part of its rule: ${String(f.wants).slice(0, 110)}`); }
 
 // ---- cards ----
 const cards = {};
-const put = (k, why) => { if (!k || cards[k.id]) return; const x = Object.assign({}, k); for (const drop of ['note', 'best', 'conditional', 'how', 'origin', 'later']) delete x[drop]; if (x.up && x.up.wants) delete x.up; if (x.type === 'burden') { x.tier = 0; x.up = null; } cards[x.id] = x; };
+const put = (k, why) => { if (!k || cards[k.id]) return; const x = Object.assign({}, k); for (const drop of ['note', 'best', 'conditional', 'how', 'origin', 'later']) delete x[drop]; if (x.up && x.up.wants) delete x.up; if (x.type === 'burden') { x.tier = 0; x.up = null; } x.art = standInArt(x); cards[x.id] = x; };
 const alias = Object.assign({}, C.ALIASES), all = id => C.CARDS[alias[id] || id] || SH.CARDS[id] || (FO.cards || {})[id] || (FO.STANDINS || {})[id];
 let waiting = 0;
 for (const k of Object.values(C.CARDS)) { const mine = k.school === 'common' || SCHOOLS.includes(k.school) || k.type === 'burden'; if (!mine) continue; if (k.wants) { waiting++; continue; } put(k); }

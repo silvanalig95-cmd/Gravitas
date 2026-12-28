@@ -184,8 +184,8 @@ function openFight(S, n) { const L = law(S), pl = S.place; let foe = n.foe === '
   const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { node: true }; push(S, ask); return true; }
   S.ctx = { kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }; Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms)); return true; }
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], pl = S.place, L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
-  if (how === 'dead') { die(S, `Killed by ${f.name}${pl ? ' at ' + pl.name : ''}.`); return true; }
-  S.stats.fights++; if (c.kind === 'gate') delete S.carry.noHeal; let title = f.name, text = '';
+  S.stats.fights++; if (how === 'dead') { die(S, `Killed by ${f.name}${pl ? ' at ' + pl.name : ''}.`); return true; }
+  if (c.kind === 'gate') delete S.carry.noHeal; let title = f.name, text = '';
   if (how === 'yield') { const n = Math.ceil(m.coin / 2); m.coin -= n; text = K.yields || 'You yield.'; out.push({ k: 'coin', n: -n }); }
   else if (how === 'left') text = 'It withdraws. This is not finished.';
   else { how === 'slain' ? S.stats.slain++ : S.stats.broke++; text = (K.end && K.end[how]) || (how === 'slain' ? `${f.name} is dead.` : `${f.name} breaks and runs.`);
