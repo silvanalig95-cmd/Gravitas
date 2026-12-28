@@ -1,0 +1,171 @@
+{
+ "note": "The coloured woodcut trial: one ready-made LoRA (https://civitai.com/models/1131503) at two reduced strengths, three ways to bring colour in, and one style without the LoRA as a yardstick. Written by make-set.js: change the sentences there and run it again. A prompt is: the trigger words of the LoRA, style, the frame of the subject's class with the subject set into it and the words about colour after it, the line about the world (figures, places, backgrounds and events), style_end. {accent} is the colour of the subject, from subjects.json.",
+ "styles": [
+  {
+   "id": "tone",
+   "label": "One middle tone, LoRA 0.7",
+   "about": "A chiaroscuro woodcut: black lines, one flat middle tone in the colour of the subject, pale lights. One colour family a picture, so the colour can carry meaning (red for an attack, blue for a guard).",
+   "style": "A coloured woodcut, cut with a knife into planks of wood and printed in black ink and a few flat colours: bold angular black lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. The colours are flat, muted and few. The picture is a close crop from the middle of a larger woodcut, so the inked image runs off all four edges of the frame.",
+   "negative": "",
+   "frames": {
+    "card": "One thing, the only thing in the picture, large in the middle of a square picture, upright and seen straight on: {subject}. The space around it is plain and empty. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "item": "A single object, the only thing in the picture, in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The space around it is plain and empty. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "figure": "One whole standing figure, from head to foot, the only figure in the picture, in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture, and the space beside and behind it is plain and empty. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "place": "A wide, low view of a deserted place where nothing lives or moves: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "background": "A very wide view of a deserted place where nothing lives or moves, seen at eye level like an empty stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.7,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wash",
+   "label": "Thin washes of a few colours, LoRA 0.7",
+   "about": "A hand-coloured woodcut, as in the early printed books: black lines with thin flat washes, the colour of the subject leading and two quieter colours beside it.",
+   "style": "A coloured woodcut, cut with a knife into planks of wood and printed in black ink and a few flat colours: bold angular black lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. The colours are flat, muted and few. The picture is a close crop from the middle of a larger woodcut, so the inked image runs off all four edges of the frame.",
+   "negative": "",
+   "frames": {
+    "card": "One thing, the only thing in the picture, large in the middle of a square picture, upright and seen straight on: {subject}. The space around it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "item": "A single object, the only thing in the picture, in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The space around it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "figure": "One whole standing figure, from head to foot, the only figure in the picture, in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture, and the space beside and behind it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "place": "A wide, low view of a deserted place where nothing lives or moves: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "background": "A very wide view of a deserted place where nothing lives or moves, seen at eye level like an empty stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.7,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ground",
+   "label": "A coloured ground, LoRA 0.7",
+   "about": "The subject in black line and pale lights against one flat, deep field of its colour: nearest to the placeholder figures on their coloured arches.",
+   "style": "A coloured woodcut, cut with a knife into planks of wood and printed in black ink and a few flat colours: bold angular black lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. The colours are flat, muted and few. The picture is a close crop from the middle of a larger woodcut, so the inked image runs off all four edges of the frame.",
+   "negative": "",
+   "frames": {
+    "card": "One thing, the only thing in the picture, large in the middle of a square picture, upright and seen straight on: {subject}. The space around it is plain and empty. Behind the subject the whole ground of the picture is one flat, deep field of {accent}, and the subject stands against it in black line and solid black with pale bone-white lights.",
+    "item": "A single object, the only thing in the picture, in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The space around it is plain and empty. Behind the subject the whole ground of the picture is one flat, deep field of {accent}, and the subject stands against it in black line and solid black with pale bone-white lights.",
+    "figure": "One whole standing figure, from head to foot, the only figure in the picture, in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture, and the space beside and behind it is plain and empty. Behind the subject the whole ground of the picture is one flat, deep field of {accent}, and the subject stands against it in black line and solid black with pale bone-white lights.",
+    "place": "A wide, low view of a deserted place where nothing lives or moves: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. The whole sky is one flat, deep field of {accent}, and the land and the things on it stand against it in black line and solid black with pale bone-white lights.",
+    "background": "A very wide view of a deserted place where nothing lives or moves, seen at eye level like an empty stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. The whole sky is one flat, deep field of {accent}, and the land and the things on it stand against it in black line and solid black with pale bone-white lights.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. The whole sky is one flat, deep field of {accent}, and the land and the things on it stand against it in black line and solid black with pale bone-white lights."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.7,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tone-light",
+   "label": "One middle tone, LoRA 0.5",
+   "about": "A chiaroscuro woodcut: black lines, one flat middle tone in the colour of the subject, pale lights. One colour family a picture, so the colour can carry meaning (red for an attack, blue for a guard).",
+   "style": "A coloured woodcut, cut with a knife into planks of wood and printed in black ink and a few flat colours: bold angular black lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. The colours are flat, muted and few. The picture is a close crop from the middle of a larger woodcut, so the inked image runs off all four edges of the frame.",
+   "negative": "",
+   "frames": {
+    "card": "One thing, the only thing in the picture, large in the middle of a square picture, upright and seen straight on: {subject}. The space around it is plain and empty. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "item": "A single object, the only thing in the picture, in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The space around it is plain and empty. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "figure": "One whole standing figure, from head to foot, the only figure in the picture, in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture, and the space beside and behind it is plain and empty. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "place": "A wide, low view of a deserted place where nothing lives or moves: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "background": "A very wide view of a deserted place where nothing lives or moves, seen at eye level like an empty stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. It is a chiaroscuro woodcut in three tones: black for the lines and the deep shadows, one flat middle tone of {accent} laid over most of the picture, and pale bone-white only where the light falls."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.5,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wash-light",
+   "label": "Thin washes of a few colours, LoRA 0.5",
+   "about": "A hand-coloured woodcut, as in the early printed books: black lines with thin flat washes, the colour of the subject leading and two quieter colours beside it.",
+   "style": "A coloured woodcut, cut with a knife into planks of wood and printed in black ink and a few flat colours: bold angular black lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. The colours are flat, muted and few. The picture is a close crop from the middle of a larger woodcut, so the inked image runs off all four edges of the frame.",
+   "negative": "",
+   "frames": {
+    "card": "One thing, the only thing in the picture, large in the middle of a square picture, upright and seen straight on: {subject}. The space around it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "item": "A single object, the only thing in the picture, in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The space around it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "figure": "One whole standing figure, from head to foot, the only figure in the picture, in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture, and the space beside and behind it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "place": "A wide, low view of a deserted place where nothing lives or moves: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "background": "A very wide view of a deserted place where nothing lives or moves, seen at eye level like an empty stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.5,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ground-light",
+   "label": "A coloured ground, LoRA 0.5",
+   "about": "The subject in black line and pale lights against one flat, deep field of its colour: nearest to the placeholder figures on their coloured arches.",
+   "style": "A coloured woodcut, cut with a knife into planks of wood and printed in black ink and a few flat colours: bold angular black lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. The colours are flat, muted and few. The picture is a close crop from the middle of a larger woodcut, so the inked image runs off all four edges of the frame.",
+   "negative": "",
+   "frames": {
+    "card": "One thing, the only thing in the picture, large in the middle of a square picture, upright and seen straight on: {subject}. The space around it is plain and empty. Behind the subject the whole ground of the picture is one flat, deep field of {accent}, and the subject stands against it in black line and solid black with pale bone-white lights.",
+    "item": "A single object, the only thing in the picture, in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The space around it is plain and empty. Behind the subject the whole ground of the picture is one flat, deep field of {accent}, and the subject stands against it in black line and solid black with pale bone-white lights.",
+    "figure": "One whole standing figure, from head to foot, the only figure in the picture, in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture, and the space beside and behind it is plain and empty. Behind the subject the whole ground of the picture is one flat, deep field of {accent}, and the subject stands against it in black line and solid black with pale bone-white lights.",
+    "place": "A wide, low view of a deserted place where nothing lives or moves: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. The whole sky is one flat, deep field of {accent}, and the land and the things on it stand against it in black line and solid black with pale bone-white lights.",
+    "background": "A very wide view of a deserted place where nothing lives or moves, seen at eye level like an empty stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. The whole sky is one flat, deep field of {accent}, and the land and the things on it stand against it in black line and solid black with pale bone-white lights.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. The whole sky is one flat, deep field of {accent}, and the land and the things on it stand against it in black line and solid black with pale bone-white lights."
+   },
+   "loras": {
+    "flux1-dev": [
+     {
+      "name": "kako3_woodcut_cap_d6a3e11.safetensors",
+      "strength": 0.5,
+      "trigger": "kako1 woodcut print"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wash-plain",
+   "label": "Thin washes of a few colours, no LoRA",
+   "about": "The same sentences with no LoRA: what the model does alone. If this is as good, the game needs no LoRA for its look, or its own.",
+   "style": "A coloured woodcut, cut with a knife into planks of wood and printed in black ink and a few flat colours: bold angular black lines, large areas of solid black, rough parallel hatching for the half-tones.",
+   "style_end": "Stark, grave and plain: few lines, strong simple shapes, easy to read at a glance even when printed small. The colours are flat, muted and few. The picture is a close crop from the middle of a larger woodcut, so the inked image runs off all four edges of the frame.",
+   "negative": "",
+   "frames": {
+    "card": "One thing, the only thing in the picture, large in the middle of a square picture, upright and seen straight on: {subject}. The space around it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "item": "A single object, the only thing in the picture, in the middle of a square picture, upright and seen straight on, the whole of it in view: {subject}. The space around it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "figure": "One whole standing figure, from head to foot, the only figure in the picture, in the middle of an upright picture, turned a little towards the left side of the picture: {subject}. The figure fills most of the height of the picture, and the space beside and behind it is plain and empty. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "place": "A wide, low view of a deserted place where nothing lives or moves: {subject}. The horizon lies low and the sky takes most of the picture; the shapes are large and few. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "background": "A very wide view of a deserted place where nothing lives or moves, seen at eye level like an empty stage: {subject}. The middle of the picture is open and empty; the things of the place stand at the far left, at the far right and in the distance. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape.",
+    "event": "A scene with a few small whole figures, seen from a little way off: {subject}. It reads at a glance who is there and what is happening. It is hand-coloured as the old printed books were: over the black lines lie thin, flat washes of muted colour, mostly {accent}, with a little dull ochre and a little grey-blue beside it, and each colour stays inside its cut shape."
+   }
+  }
+ ]
+}
