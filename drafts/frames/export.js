@@ -1,6 +1,6 @@
 // Gravitas — exports the frame drafts as pictures.   node drafts/frames/export.js [out-dir] [name ...]
 // Each sheet is opened from its file, 1920 points wide at twice the density, and written as <name>.png;
-// beside it a copy 1600 points wide, <name>-small.png. Give names (01-tone, 04-niche, ...) to export only those.
+// beside it a copy 1600 points wide, <name>-small.png. Give names (01-tone, 04-niche, r2-cards-1, ...) to export only those.
 // The sheets read the painted pictures from where they lie (see frames.js); nothing is copied.
 const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
@@ -9,8 +9,13 @@ const SHEETS = [
   ['01-tone', '01-tone.html'], ['02-families', '02-families.html'],
   ['03-plate', 'family.html?f=plate'], ['04-niche', 'family.html?f=niche'], ['05-print', 'family.html?f=print'], ['06-inlay', 'family.html?f=inlay'],
   ['10-fight', '10-fight.html'], ['11-choose', '11-choose.html'],
+  // round 2: the card's border (one frame a sheet), the six as hands, the tiles ruled in the colour of their rarity, the composed fight screen
+  ['r2-cards-1', 'r2-cards.html?f=iron'], ['r2-cards-2', 'r2-cards.html?f=wood'], ['r2-cards-3', 'r2-cards.html?f=stone'],
+  ['r2-cards-4', 'r2-cards.html?f=book'], ['r2-cards-5', 'r2-cards.html?f=enamel'], ['r2-cards-6', 'r2-cards.html?f=shrine'],
+  ['r2-cards-hand', 'r2-cards-hand.html'], ['r2-tiles', 'r2-tiles.html'],
+  ['r2-fight-tablet', 'r2-fight.html?f=stone'], ['r2-fight-ironbound', 'r2-fight.html?f=iron'], ['r2-fight-bound', 'r2-fight.html?f=book'],
 ];
-const args = process.argv.slice(2), out = path.resolve(args[0] && !/^\d\d-/.test(args[0]) ? args.shift() : '/tmp/claude-0/s/798157045424/scratchpad/shots-frames'), only = args;
+const args = process.argv.slice(2), out = path.resolve(args[0] && !/^(\d\d|r2)-/.test(args[0]) ? args.shift() : '/tmp/claude-0/s/798157045424/scratchpad/shots-frames'), only = args;
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });

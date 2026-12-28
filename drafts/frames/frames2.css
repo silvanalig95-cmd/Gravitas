@@ -1,0 +1,244 @@
+/* Gravitas — frame drafts, round 2. Still pictures for choosing a look; nothing here is part of the game.
+   Round 2 asks one open question, the card's border: "generally dark, but there could be kind of a golden line through it",
+   more worked than a plain rule, the picture meeting the frame with no black line between, a dark panel with light words,
+   the kind shown by one small device, a picture window of four by three.
+   This sheet does not use the game's style sheet (it is being changed while these drafts are made): the fonts are read from
+   the game's folder, everything else is stated here. All rules sit under body.r2. */
+@font-face { font-family: 'Cinzel'; src: url(../../play/game/ui/fonts/cinzel-400.woff2) format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'Cinzel'; src: url(../../play/game/ui/fonts/cinzel-600.woff2) format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Spectral'; src: url(../../play/game/ui/fonts/spectral-400.woff2) format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'Spectral'; src: url(../../play/game/ui/fonts/spectral-400i.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: block; }
+@font-face { font-family: 'Spectral'; src: url(../../play/game/ui/fonts/spectral-600.woff2) format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'Grenze Gotisch'; src: url(../../play/game/ui/fonts/grenze-gotisch-800.woff2) format('woff2'); font-weight: 800; font-display: block; }
+
+.r2 { --bg1: #1c2027; --bg2: #14171c; --stage: #0f1115; --panel: #20252d; --well: #171a1f; --line: #343b47; --text: #d6d2c9; --muted: #a2a7ae; --dim: #7f8690; --title: #efe2c6;
+  --acc: #c9a467; --acc2: #e6c887; --accd: #7a6238; --ink: #0c0e12; --num: 'Grenze Gotisch', 'Spectral', serif;
+  --bz: #a08350; --bzl: #c2a468; --bzd: #6b5632; --bzs: #4d3d1f;
+  margin: 0; background: #14171c; color: var(--text); font: 400 15px/1.4 'Spectral', serif; -webkit-font-smoothing: antialiased; }
+.r2 * { box-sizing: border-box; } .r2 i { font-style: normal; }
+.r2 .ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.14em; }
+
+/* ------------------------------------------------------------------------------------------------ the sheet */
+.r2 .sheet { width: 1920px; padding: 34px 60px 56px; background: linear-gradient(#171a20, #121418 420px, #101216); }
+.r2 .sheet > header { display: flex; align-items: baseline; gap: 26px; border-bottom: 1px solid var(--accd); padding-bottom: 14px; margin-bottom: 22px; }
+.r2 .sheet > header h1 { margin: 0; font: 400 25px/1 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--acc2); white-space: nowrap; }
+.r2 .sheet > header p { margin: 0; font-style: italic; color: var(--muted); font-size: 15.5px; }
+.r2 .cap { margin: 0 0 9px; font: 600 10.5px/1.3 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); } .r2 .cap i { color: var(--dim); font-weight: 400; margin-left: 10px; }
+.r2 .nt { margin: 0 0 9px; font-size: 14px; line-height: 1.36; color: var(--muted); } .r2 .nt b { color: var(--title); font-weight: 600; }
+.r2 .nt em { font-style: normal; font: 600 9px 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); display: block; margin-bottom: 2px; }
+.r2 .row { display: flex; gap: 24px; align-items: flex-start; } .r2 .grow { flex: 1; min-width: 0; }
+.r2 .under { margin: 9px 0 0; text-align: center; font: 400 10px/1.3 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+
+/* ------------------------------------------------------------------------------------------------ a picture */
+.r2 canvas.p2 { display: block; width: 100%; height: 100%; }
+
+/* ================================================================================================ THE CARD
+   216 by 304 points, as in the game. The band of the frame is 12 points wide; the window is 192 by 144 (four by three) and shows
+   the whole painting; the words stand on a dark panel below. Shown larger or smaller, the whole card is scaled (--s). */
+.r2 .k2w { position: relative; display: block; flex: none; width: calc(216px * var(--s, 1)); height: calc(304px * var(--s, 1)); }
+.r2 .k2 { position: absolute; left: 0; top: 0; width: 216px; height: 304px; transform: scale(var(--s, 1)); transform-origin: 0 0; border-radius: 2px;
+  --gold: #cfae6a; --gold-hi: #f1dfa8; --gold-lo: #77603a; --pan: #0b0d11; --k: #c6ae7c; --kd: #6b5632; --rc: #c9ccd2;
+  box-shadow: 0 0 0 1px #050608, -6px 6px 10px rgba(0, 0, 0, .6); color: var(--text); }
+.r2 .k2.r1 { --rc: #86b6f4; } .r2 .k2.r2 { --rc: #f2c44e; } .r2 .k2.r3 { --rc: #f5894a; } .r2 .k2.r4 { --rc: #b995f5; }
+.r2 .k2 > * { position: absolute; }
+.r2 .k2 .win { left: 12px; top: 12px; width: 192px; height: 144px; overflow: hidden; z-index: 1; background: #0c0e12; }
+.r2 .k2 .win .ov { position: absolute; inset: 0; box-shadow: inset 0 4px 7px -3px rgba(0, 0, 0, .6), inset 4px 0 7px -4px rgba(0, 0, 0, .45); }   /* the shadow the frame throws on the picture: no line */
+.r2 .k2 .win img.pix { display: block; width: 192px; height: 192px; margin-top: -24px; image-rendering: pixelated; }
+.r2 .k2 .pan { left: 12px; right: 12px; top: 156px; bottom: 12px; z-index: 1; background: var(--pan); }
+.r2 .k2 svg.ln { left: 0; top: 0; width: 216px; height: 304px; overflow: visible; z-index: 3; pointer-events: none; }
+.r2 .k2 .nm { left: 16px; right: 16px; z-index: 4; text-align: center; font: 600 15px/18px 'Cinzel', serif; letter-spacing: .05em; color: var(--rc); white-space: nowrap; text-shadow: 0 1px 0 #000; }
+.r2 .k2 .nm.long { font-size: 12.5px; letter-spacing: .03em; } .r2 .k2 .nm.xlong { font-size: 10.5px; letter-spacing: .02em; }
+.r2 .k2.r4 .nm span { background: linear-gradient(90deg, #8fe3d2, #b995f5 38%, #d9a2f0 62%, #f3a06a); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.r2 .k2 .tx { left: 16px; right: 16px; bottom: 41px; z-index: 4; display: flex; flex-direction: column; justify-content: center; text-align: center; font: 400 13.5px/17px 'Spectral', serif; color: #d9d5cc; }
+.r2 .k2 .tx.long { font-size: 12px; line-height: 15px; } .r2 .k2 .tx.xlong { font-size: 11px; line-height: 13.6px; }
+.r2 .k2 .tx .tr { font: 600 8.5px/13px 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); }
+.r2 .k2 .tx b.n { font: 800 1.2em/0 var(--num); font-feature-settings: 'lnum' 1; color: #fff6e2; letter-spacing: .01em; } .r2 .k2 .tx b.n.up { color: #a9e39a; }
+.r2 .k2 .tx b.kw { font-weight: 600; color: var(--title); }
+.r2 .k2 .tx i.sym { display: inline-block; width: .72em; height: .72em; margin-right: .22em; vertical-align: -.03em; border: 1.2px solid var(--acc); transform: rotate(45deg) scale(.82); }   /* a stand-in for a mechanic's symbol: it must not change the height of the line */
+.r2 .k2 .kd { left: 0; right: 0; bottom: 27px; z-index: 4; text-align: center; font: 600 7.5px/10px 'Cinzel', serif; letter-spacing: .26em; text-transform: uppercase; color: color-mix(in srgb, var(--k) 82%, #8a8f97); }
+.r2 .k2 .sch { left: 18px; bottom: 25px; width: 14px; height: 14px; z-index: 4; border: 1.2px dashed #8a9099; border-radius: 50%; }   /* where the symbol of a card's school could sit (a stand-in) */
+/* the cost and the type: two squares set into the upper corners, the same in every frame; each frame sets them in its own way (--set-*) */
+.r2 .k2 .cost { left: 3px; top: 3px; width: 36px; height: 36px; z-index: 5; display: grid; place-items: center; background: linear-gradient(135deg, #f0dca4, #cfae6a 42%, #9c7d45); box-shadow: var(--set-cost, 0 0 0 1px #050608); }
+.r2 .k2 .cost b { font: 800 29px/1 var(--num); font-feature-settings: 'lnum' 1; color: #15120c; position: relative; top: -1px; }
+.r2 .k2 .type { right: 3px; top: 3px; width: 28px; height: 28px; z-index: 5; display: grid; place-items: center; background: linear-gradient(135deg, color-mix(in srgb, var(--kd) 86%, #fff), var(--kd) 55%, color-mix(in srgb, var(--kd) 70%, #000)); box-shadow: var(--set-type, 0 0 0 1px #050608); color: #f3ece0; font-size: 17px; }
+.r2 .k2.foe .cost { background: linear-gradient(135deg, #b9574c, #8e2f28 55%, #651f1a); } .r2 .k2.foe .cost b { color: #fff; font-size: 25px; } .r2 .k2.foe .cost.grd { background: linear-gradient(135deg, #7f9bc0, #47658f 55%, #2b4568); }
+/* the lines of a frame are drawn as paths: one colour of gold, which the states change */
+.r2 .k2 .au { fill: none; stroke: var(--gold); stroke-width: 1.6; } .r2 .k2 .au2 { fill: none; stroke: var(--gold); stroke-width: .9; } .r2 .k2 .aud { fill: none; stroke: var(--gold-lo); stroke-width: .8; }
+.r2 .k2 .auf { fill: var(--gold); } .r2 .k2 .audf { fill: var(--gold-lo); }
+.r2 .k2 .gv { fill: none; stroke: #040506; stroke-width: 3.6; } .r2 .k2 .gvh { fill: none; stroke: rgba(255, 255, 255, .11); stroke-width: .8; }
+.r2 .k2 .kseg { fill: none; stroke: var(--k); stroke-width: 2.6; } .r2 .k2 .kfill { fill: var(--k); stroke: #050608; stroke-width: .8; } .r2 .k2 .kdfill { fill: var(--kd); }
+.r2 .k2 .stud { fill: var(--gold); stroke: #050608; stroke-width: .7; }
+
+/* ---- the states */
+.r2 .k2w.lit .k2 { --gold: #ff9a2a; --gold-hi: #ffd596; --gold-lo: #b4631a; box-shadow: 0 0 0 1px #050608, 0 0 0 3.5px #f59c2f, 0 0 0 4.5px #050608, 0 0 16px 5px rgba(255, 128, 20, .5), -6px 6px 10px rgba(0, 0, 0, .6); }
+.r2 .k2w.lift { transform: translateY(-26px) scale(1.12); transform-origin: 50% 100%; z-index: 6; }
+.r2 .k2w.lift .k2 { --gold: #f1dfa8; box-shadow: 0 0 0 1px #050608, 0 0 0 2.5px #e9cf94, 0 0 0 3.5px #050608, -10px 22px 26px rgba(0, 0, 0, .7); }
+.r2 .k2w.lit.lift .k2 { --gold: #ffb04a; box-shadow: 0 0 0 1px #050608, 0 0 0 3.5px #ffab3d, 0 0 0 4.5px #050608, 0 0 18px 6px rgba(255, 128, 20, .55), -10px 22px 26px rgba(0, 0, 0, .7); }
+
+/* ---- small sizes: what is finer than a point at that size is left out, and the gold line is drawn wider so that it stays a line */
+.r2 .k2.z6 .fine { display: none; } .r2 .k2.z6 .au { stroke-width: 2.3; } .r2 .k2.z6 .au2 { stroke-width: 1.3; } .r2 .k2.z6 .tx { font-size: 14.5px; } .r2 .k2.z6 .tx.long { font-size: 13px; } .r2 .k2.z6 .sch, .r2 .k2.z6 .tx i.sym { display: none; }
+.r2 .k2.z4 .fine, .r2 .k2.z4 .fine2, .r2 .k2.z4 .au2, .r2 .k2.z4 .tx, .r2 .k2.z4 .kd, .r2 .k2.z4 .sch { display: none; } .r2 .k2.z4 .au { stroke-width: 3; }
+.r2 .k2 .only4 { display: none; } .r2 .k2.z4 .only4 { display: inline; }
+.r2 .f-stone.z4 .tb { top: 152px; height: 120px; clip-path: none; } .r2 .f-book.z4 .rib { transform: translateY(-15px); }
+.r2 .k2.z4 .cost { width: 50px; height: 50px; } .r2 .k2.z4 .cost b { font-size: 40px; } .r2 .k2.z4 .type { width: 40px; height: 40px; font-size: 25px; }
+.r2 .k2.z4 .nm { top: auto !important; bottom: 34px; left: 14px; right: 14px; height: 84px; display: grid; place-items: center; white-space: normal; font-size: 27px; line-height: 30px; letter-spacing: .02em; } .r2 .k2.z4 .nm.long, .r2 .k2.z4 .nm.xlong { font-size: 23px; line-height: 26px; }
+
+/* ================================================================================================ 1 · IRONBOUND
+   Dark iron, one gold fillet let into the middle of the band, straps riveted over the corners. The fillet is carried across
+   under the picture as a crossbar; the middle of it is the colour of the kind. */
+.r2 .f-iron { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 3px), linear-gradient(180deg, #262b32, #181b20 26%, #131519); --set-cost: 0 0 0 2px #2b3038, 0 0 0 3px #050608; --set-type: 0 0 0 2px #2b3038, 0 0 0 3px #050608; }
+.r2 .f-iron .win { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); } .r2 .f-iron .pan { top: 168px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), inset 0 4px 7px -3px rgba(0, 0, 0, .8); }
+.r2 .f-iron .plt { fill: #2a2f37; stroke: #07080a; stroke-width: 1; } .r2 .f-iron .plth { fill: none; stroke: rgba(255, 255, 255, .13); stroke-width: .8; }
+.r2 .f-iron .rv { fill: #838b95; stroke: #08090b; stroke-width: .8; } .r2 .f-iron .rvh { fill: #dfe4ea; }
+.r2 .f-iron .nm { top: 174px; } .r2 .f-iron .tx { top: 194px; }
+
+/* ================================================================================================ 2 · BLACK OAK
+   Blackened wood, mitred, with a chased gold bead on its inner edge that runs round picture and words as one field.
+   The picture has no lower edge: it fades into the dark of the words, and the name stands on the fade. */
+.r2 .f-wood { background: #15110d; --pan: #0c0a09; --set-cost: 0 0 0 1px #050403, 0 0 0 2.5px #6d5630, 0 0 0 3.5px #050403; --set-type: 0 0 0 1px #050403, 0 0 0 2.5px #6d5630, 0 0 0 3.5px #050403; }
+.r2 .f-wood .sd { z-index: 0; } .r2 .f-wood .sd.t, .r2 .f-wood .sd.b { left: 0; width: 100%; height: 12px; } .r2 .f-wood .sd.l, .r2 .f-wood .sd.r { top: 0; width: 12px; height: 100%; }
+.r2 .f-wood .sd.t { top: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 12px 100%); background: repeating-linear-gradient(180deg, rgba(255, 225, 180, .06) 0 1px, transparent 1px 3px, rgba(0, 0, 0, .34) 3px 4px, transparent 4px 7px), #251d15; }
+.r2 .f-wood .sd.b { bottom: 0; clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 100%, 0 100%); background: repeating-linear-gradient(180deg, rgba(255, 225, 180, .04) 0 1px, transparent 1px 3px, rgba(0, 0, 0, .4) 3px 4px, transparent 4px 7px), #120e0a; }
+.r2 .f-wood .sd.l { left: 0; clip-path: polygon(0 0, 100% 12px, 100% calc(100% - 12px), 0 100%); background: repeating-linear-gradient(90deg, rgba(255, 225, 180, .05) 0 1px, transparent 1px 3px, rgba(0, 0, 0, .36) 3px 4px, transparent 4px 7px), #1c1611; }
+.r2 .f-wood .sd.r { right: 0; clip-path: polygon(0 12px, 100% 0, 100% 100%, 0 calc(100% - 12px)); background: repeating-linear-gradient(90deg, rgba(255, 225, 180, .04) 0 1px, transparent 1px 3px, rgba(0, 0, 0, .4) 3px 4px, transparent 4px 7px), #17120e; }
+.r2 .f-wood .win .ov { box-shadow: inset 0 4px 7px -3px rgba(0, 0, 0, .6), inset 4px 0 7px -4px rgba(0, 0, 0, .45); background: linear-gradient(transparent 52%, rgba(12, 10, 9, .5) 76%, rgba(12, 10, 9, .9) 93%, #0c0a09); }
+.r2 .f-wood .blind { fill: none; stroke: #050403; stroke-width: 1; } .r2 .f-wood .blindh { fill: none; stroke: rgba(255, 225, 180, .08); stroke-width: .8; }
+.r2 .f-wood .bed { fill: none; stroke: #050403; stroke-width: 4.6; } .r2 .f-wood .bead { stroke-width: 3; } .r2 .f-wood .beadh { fill: none; stroke: var(--gold-hi); stroke-width: .7; opacity: .75; } .r2 .f-wood .chase { fill: none; stroke: rgba(46, 30, 8, .62); stroke-width: 3; stroke-dasharray: 1.1 2.9; }
+.r2 .f-wood .brass { fill: #3d3018; stroke: var(--gold); stroke-width: 1; }
+.r2 .f-wood .nm { top: 147px; text-shadow: 0 1px 0 #000, 0 0 5px #000, 0 0 10px #000; } .r2 .f-wood .tx { top: 188px; }
+.r2 .f-wood.z6 .bead, .r2 .f-wood.z4 .bead { stroke-width: 3.4; }
+
+/* ================================================================================================ 3 · TABLET
+   A slab of dark stone with a chamfered edge. One line is cut into it and gilded; at the corners the line steps in.
+   The sill of the window is a raised block with stepped shoulders that overlaps the picture's foot and carries the name;
+   the groove under the name is filled with the colour of the kind. */
+.r2 .f-stone { background: var(--tx-stone, none) 0 0 / 128px 128px, linear-gradient(170deg, #252a32, #1b1f26 45%, #15181d); --pan: #0b0d10;
+  box-shadow: 0 0 0 1px #050608, inset 1.5px 1.5px 0 rgba(255, 255, 255, .1), inset -1.5px -1.5px 0 rgba(0, 0, 0, .6), -6px 6px 10px rgba(0, 0, 0, .6);
+  --set-cost: 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); --set-type: 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
+.r2 .f-stone .win { box-shadow: 1px 1px 0 0 rgba(255, 255, 255, .09); } .r2 .f-stone .win .ov { box-shadow: inset 0 5px 8px -3px rgba(0, 0, 0, .7), inset 5px 0 8px -4px rgba(0, 0, 0, .5); }
+.r2 .f-stone .pan { box-shadow: 1px 1px 0 0 rgba(255, 255, 255, .08), inset 0 5px 8px -3px rgba(0, 0, 0, .8), inset 5px 0 8px -4px rgba(0, 0, 0, .5); }
+.r2 .f-stone .tb { left: 12px; top: 143px; width: 192px; height: 30px; z-index: 2; clip-path: polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 8px, 100% 8px, 100% 100%, 0 100%, 0 8px, 10px 8px); background: var(--tx-stone, none) 40px 20px / 128px 128px, linear-gradient(#2c323b, #20242b); }
+.r2 .f-stone .tbe { fill: none; stroke: #050608; stroke-width: 1.2; } .r2 .f-stone .tbh { fill: none; stroke: rgba(255, 255, 255, .2); stroke-width: .9; }
+.r2 .f-stone .socket { fill: #06070a; stroke: rgba(255, 255, 255, .12); stroke-width: .9; }
+.r2 .f-stone .nm { top: 149px; left: 30px; right: 30px; text-shadow: 0 1px 0 rgba(0, 0, 0, .95), 0 -1px 0 rgba(255, 255, 255, .07); } .r2 .f-stone .tx { top: 180px; }
+.r2 .k2w.lit .f-stone { box-shadow: 0 0 0 1px #050608, inset 1.5px 1.5px 0 rgba(255, 255, 255, .1), inset -1.5px -1.5px 0 rgba(0, 0, 0, .6), 0 0 0 3.5px #f59c2f, 0 0 0 4.5px #050608, 0 0 16px 5px rgba(255, 128, 20, .5), -6px 6px 10px rgba(0, 0, 0, .6); }
+
+/* ================================================================================================ 4 · BOUND
+   The cover of a book: dark leather, a blind line at the edge, a tooled gold line with a row of points inside it,
+   tooled corners at the foot, metal corner-pieces (the cost, the type), a clasp that holds the gem.
+   The name is a title label across the picture's foot; a short ribbon in the colour of the kind hangs from under it. */
+.r2 .f-book { background: var(--tx-leather, none) 0 0 / 128px 128px, radial-gradient(ellipse at 50% 40%, #241a17, #1a1311 70%, #120d0b); --pan: #0c0a0a;
+  box-shadow: 0 0 0 1px #050403, inset 0 0 9px 1px rgba(0, 0, 0, .75), -6px 6px 10px rgba(0, 0, 0, .6); --set-cost: 0 0 0 1px #050403, 2px 2px 0 0 rgba(0, 0, 0, .55); --set-type: 0 0 0 1px #050403, -2px 2px 0 0 rgba(0, 0, 0, .55); }
+.r2 .f-book .cost { outline: 1px solid rgba(70, 48, 14, .6); outline-offset: -4px; } .r2 .f-book .type { outline: 1px solid rgba(255, 255, 255, .22); outline-offset: -3.5px; }
+.r2 .f-book .blind { fill: none; stroke: #070504; stroke-width: 1.3; } .r2 .f-book .blindh { fill: none; stroke: rgba(255, 215, 185, .08); stroke-width: .8; }
+.r2 .f-book .pts { fill: none; stroke: var(--gold); stroke-width: 1.15; stroke-dasharray: .01 3.3; stroke-linecap: round; }
+.r2 .f-book .lbl { fill: #0e0a09; } .r2 .f-book .brass { fill: #4a3a1e; stroke: var(--gold); stroke-width: 1; } .r2 .f-book .rv { fill: var(--gold); stroke: #050403; stroke-width: .6; }
+.r2 .f-book .rib { fill: var(--kd); stroke: color-mix(in srgb, var(--k) 70%, #000); stroke-width: .8; }
+.r2 .f-book .nm { top: 149px; } .r2 .f-book .tx { top: 184px; bottom: 44px; } .r2 .f-book .kd { bottom: 30px; } .r2 .f-book .sch { left: 34px; bottom: 28px; }
+.r2 .k2w.lit .f-book { box-shadow: 0 0 0 1px #050403, inset 0 0 9px 1px rgba(0, 0, 0, .75), 0 0 0 3.5px #f59c2f, 0 0 0 4.5px #050608, 0 0 16px 5px rgba(255, 128, 20, .5), -6px 6px 10px rgba(0, 0, 0, .6); }
+
+/* ================================================================================================ 5 · NIELLO
+   Black enamel with two gold lines. The lines break round the cost and the type, part round the gem, and under the picture
+   the inner line runs across and opens into a plaque for the name; the two small cells beside the plaque are enamelled
+   in the colour of the kind. */
+.r2 .f-enamel { background: linear-gradient(118deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, .05) 100%), #0a0b0f; --pan: #0a0b0f;
+  box-shadow: 0 0 0 1px #050608, inset 0 0 0 1px #5d4a28, -6px 6px 10px rgba(0, 0, 0, .6); }
+.r2 .f-enamel .win { box-shadow: 0 0 0 .5px rgba(207, 174, 106, .35); } .r2 .f-enamel .pan { background: #090a0d; }
+.r2 .f-enamel .plq { fill: #0a0b0f; stroke: var(--gold); stroke-width: 1.2; }
+.r2 .f-enamel .nm { top: 147.5px; } .r2 .f-enamel .tx { top: 176px; }
+.r2 .k2w.lit .f-enamel { box-shadow: 0 0 0 1px #050608, inset 0 0 0 1px #b4631a, 0 0 0 3.5px #f59c2f, 0 0 0 4.5px #050608, 0 0 16px 5px rgba(255, 128, 20, .5), -6px 6px 10px rgba(0, 0, 0, .6); }
+
+/* ================================================================================================ 6 · SHRINE
+   The front of a small shrine in blackened bronze: a cornice with dentils over the picture, fluted posts at the sides,
+   a stepped base with a gable over the gem. The sill under the picture rises in the middle into a tab that holds the
+   sign of the kind. */
+.r2 .f-shrine { background: linear-gradient(180deg, #221d15, #17130e 22%, #110e0b); --pan: #0b0a09; --set-cost: 0 0 0 1px #050403, 0 0 0 2px #6d5630; --set-type: 0 0 0 1px #050403, 0 0 0 2px #6d5630; }
+.r2 .f-shrine .pan { top: 162px; bottom: 14px; }
+.r2 .f-shrine .blk { fill: #241e15; stroke: var(--gold); stroke-width: .8; } .r2 .f-shrine .tab { fill: #17130e; }
+.r2 .f-shrine .kic { color: var(--k); } .r2 .f-shrine .kic .ic { stroke-width: 2.1; }
+.r2 .f-shrine .nm { top: 168px; } .r2 .f-shrine .tx { top: 188px; }
+
+/* ================================================================================================ TILES RULED IN THE COLOUR OF THEIR RARITY
+   Chosen for gear and followers: "today's border, where the border is essentially the rarity color", drawn firmly.
+   One struck rule in the rarity's colour, a dark line against the picture, square corners, a toned picture. Three weights (w-a, w-b, w-c).
+   Legendary and mythic are more than a colour: corner bosses and a set stone; a second line of opal, corner stones, three stones. */
+.r2 .tl { position: relative; display: block; flex: none; width: var(--s); height: var(--s); --rc: #a3a9b3; --rl: color-mix(in srgb, var(--rc) 70%, #fff); --rd: color-mix(in srgb, var(--rc) 62%, #000); --in: 3px; background: #0c0e12; }
+.r2 .tl .win { position: absolute; inset: var(--in); overflow: hidden; background: #0c0e12; }
+.r2 .tl .ov { position: absolute; inset: 0; box-shadow: inset 0 0 0 var(--key, 2px) rgba(8, 9, 12, .92), inset 0 0 12px 2px rgba(8, 9, 12, .5); }
+.r2 .tl.w-a { --in: 2px; --key: 1px; box-shadow: 0 0 0 1px #050608, inset 0 0 0 1.5px var(--rc), 0 4px 8px rgba(0, 0, 0, .5); }
+.r2 .tl.w-b { --in: 3px; box-shadow: 0 0 0 1px #050608, inset 0 0 0 3px var(--rc), inset 0 1px 0 0 var(--rl), inset 0 -1px 0 0 var(--rd), 0 5px 10px rgba(0, 0, 0, .55); }
+.r2 .tl.w-b.z-s { --in: 2px; --key: 1.5px; box-shadow: 0 0 0 1px #050608, inset 0 0 0 2px var(--rc), inset 0 1px 0 0 var(--rl), 0 3px 7px rgba(0, 0, 0, .55); }
+.r2 .tl.w-c { --in: 7px; box-shadow: 0 0 0 1px #050608, inset 0 0 0 3px var(--rc), inset 0 1px 0 0 var(--rl), inset 0 -1px 0 0 var(--rd), inset 0 0 0 6px #0c0e12, inset 0 0 0 7px var(--rd), 0 5px 10px rgba(0, 0, 0, .55); }
+.r2 .tl.w-c.z-s { --in: 4px; --key: 1px; box-shadow: 0 0 0 1px #050608, inset 0 0 0 2px var(--rc), inset 0 1px 0 0 var(--rl), inset 0 0 0 3px #0c0e12, inset 0 0 0 4px var(--rd), 0 3px 7px rgba(0, 0, 0, .55); }
+/* legendary: a boss at each corner, a stone between two studs set into the lower rule */
+.r2 .tl .cb { position: absolute; width: var(--cb, 8px); height: var(--cb, 8px); z-index: 2; background: linear-gradient(135deg, var(--rl), var(--rc) 50%, var(--rd)); box-shadow: 0 0 0 1px #050608; }
+.r2 .tl.z-s .cb { --cb: 6px; } .r2 .tl.w-a .cb { --cb: 6px; } .r2 .tl.w-a.z-s .cb { --cb: 5px; }
+.r2 .tl .cb.tl_ { left: -1px; top: -1px; } .r2 .tl .cb.tr_ { right: -1px; top: -1px; } .r2 .tl .cb.bl_ { left: -1px; bottom: -1px; } .r2 .tl .cb.br_ { right: -1px; bottom: -1px; }
+.r2 .tl svg.st { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); z-index: 3; overflow: visible; } .r2 .tl.z-s svg.st { bottom: -6px; transform: translateX(-50%) scale(.78); transform-origin: 50% 100%; }
+.r2 .tl svg.st .stud { fill: var(--rl); stroke: #050608; stroke-width: .7; } .r2 .tl svg.st .bed { fill: #0c0e12; stroke: var(--rc); stroke-width: 1; }
+/* mythic: the rule is royal purple, a second line of opal runs inside it, a small opal sits on each corner */
+.r2 .tl.r4 { --rc: #6f43c8; --rl: #a987f2; --rd: #3a2180; }
+.r2 .tl .opal { position: absolute; inset: calc(var(--in) + 1px); z-index: 2; border: 1.5px solid; border-image: linear-gradient(120deg, #86ead6, #d2b6fd 38%, #9a72ec 62%, #f0884a) 1; pointer-events: none; } .r2 .tl.z-s .opal, .r2 .tl.w-a .opal { border-width: 1px; inset: var(--in); }
+.r2 .tl svg.cs { position: absolute; z-index: 3; overflow: visible; } .r2 .tl svg.cs.tl_ { left: -5px; top: -5px; } .r2 .tl svg.cs.tr_ { right: -5px; top: -5px; } .r2 .tl svg.cs.bl_ { left: -5px; bottom: -5px; } .r2 .tl svg.cs.br_ { right: -5px; bottom: -5px; }
+.r2 .tlab { margin: 9px 0 0; text-align: center; font: 600 11px/1.25 'Cinzel', serif; letter-spacing: .06em; color: var(--rc, var(--muted)); } .r2 .tlab small { display: block; font: 400 8px 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-top: 2px; }
+
+/* ================================================================================================ PLATE, AS CHOSEN IN ROUND 1, FOR PEOPLE AND PLACES
+   A struck bronze bar of three points, a channel of ink, a bronze hairline, a dark line against the picture; under a person
+   a base that carries the name. Round 2 changes one thing: the base ends flush with the frame, and the name stands at the
+   frame's outer edge (left for the player, right for the enemy), so that everything in a column shares that edge.
+   .dark is a variant, not what was chosen: the bar darkened to iron and its gold reduced to one line. */
+.r2 .plate { position: relative; display: block; flex: none; width: var(--w); height: var(--h); background: #0c0e12;
+  box-shadow: 0 0 0 1px #07080a, inset 0 0 0 3px var(--bz), inset 0 1px 0 0 var(--bzl), inset 0 -1px 0 0 var(--bzd), inset 0 0 0 6px #0c0e12, inset 0 0 0 7px var(--bzd), 0 12px 22px rgba(0, 0, 0, .55); }
+.r2 .plate .win { position: absolute; inset: 9px; overflow: hidden; background: #0c0e12; }
+.r2 .plate .ov { position: absolute; inset: 0; box-shadow: inset 0 0 0 2px rgba(12, 14, 18, .9), inset 0 0 22px 5px rgba(10, 12, 16, .55); background: radial-gradient(ellipse 120% 100% at 50% 45%, transparent 62%, rgba(10, 12, 16, .5)); }
+.r2 .plate .base { position: absolute; left: 0; right: 0; top: 100%; height: 36px; display: flex; align-items: center; gap: 10px; padding: 3px 12px 0; background: #1b1f26;
+  box-shadow: 0 0 0 1px #07080a, inset 0 3px 0 0 var(--bz), inset 0 4px 0 0 var(--bzd), inset 0 -1px 0 0 #0b0c0f, 0 12px 20px rgba(0, 0, 0, .55); font: 600 14px/1 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--title); text-shadow: 0 1px 0 #000; white-space: nowrap; }
+.r2 .plate.foe .base { flex-direction: row-reverse; }
+.r2 .plate .base .pile { display: inline-flex; align-items: center; gap: 6px; font: 800 17px/1 var(--num); letter-spacing: 0; color: var(--title); } .r2 .plate .base .pile i { width: 13px; height: 18px; margin-right: 3px; background: #14171c; box-shadow: inset 0 0 0 1.5px var(--bz), 3px 3px 0 -1px #14171c, 3px 3px 0 0 var(--bzd); } .r2 .plate .base .pile small { font: 400 8.5px/1 'Cinzel', serif; letter-spacing: .18em; color: var(--muted); margin-left: 2px; }
+.r2 .plate .base .sp { flex: 1; }
+.r2 .plate.dark { box-shadow: 0 0 0 1px #050608, inset 0 0 0 9px #181b20, inset 0 1px 0 0 rgba(255, 255, 255, .1), 0 12px 22px rgba(0, 0, 0, .55); }
+.r2 .plate.dark::after { content: ''; position: absolute; inset: 4px; border: 1.6px solid #cfae6a; box-shadow: 0 0 0 1px #040506, inset 0 0 0 1px #040506; pointer-events: none; }
+.r2 .plate.dark .base { background: #181b20; box-shadow: 0 0 0 1px #050608, inset 0 1px 0 0 rgba(255, 255, 255, .08), 0 12px 20px rgba(0, 0, 0, .55); } .r2 .plate.dark .base::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 4px; height: 1.6px; background: #cfae6a; box-shadow: 0 0 0 1px #040506; }
+.r2 .plate.dark .base { padding-bottom: 6px; }
+
+/* ================================================================================================ THE FIGHT SCREEN, COMPOSED (1920 by 1080)
+   The player's column at the left shares one left edge (figure, name, Health, numbers, marks); the enemy's column at the right
+   shares one right edge, its deck a small pile by its name; the middle holds only what the enemy plays this round and the
+   forecast under it; Effort stands as diamonds on the upper rule of the hand's band; the hand below; End the round at the right. */
+.r2 .fs { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0f1115; flex: none; }
+.r2 .fs > * { position: absolute; }
+.r2 .fs .ground { left: 0; top: 0; width: 1920px; height: 737px; }
+.r2 .fs .veil { left: 0; top: 0; width: 1920px; height: 737px; background: linear-gradient(rgba(15, 17, 21, .34), rgba(15, 17, 21, .08) 44%, rgba(15, 17, 21, .46) 80%, #0f1115 99.5%), linear-gradient(90deg, #0f1115, transparent 10%, transparent 90%, #0f1115); }
+.r2 .fs .gband { left: 0; top: 0; width: 1920px; height: 737px; background: linear-gradient(rgba(13, 15, 19, .26), rgba(13, 15, 19, .32) 14%, rgba(13, 15, 19, .32) 84%, rgba(13, 15, 19, 0) 100%), linear-gradient(90deg, rgba(13, 15, 19, .45), rgba(13, 15, 19, 0) 27%, rgba(13, 15, 19, 0) 73%, rgba(13, 15, 19, .45)); }
+.r2 .fs .lab { font: 400 10.5px/1.2 'Cinzel', serif; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); white-space: nowrap; text-shadow: 0 0 2px #0b0c0f, 0 0 5px #0b0c0f, 0 0 10px #0b0c0f; }
+.r2 .fs .lab b { font: 800 15px/1 var(--num); letter-spacing: .02em; color: var(--title); margin-left: 6px; }
+.r2 .fs .place { left: 0; right: 0; top: 13px; text-align: center; font: 600 17px/1 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--title); text-shadow: 0 1px 0 #000, 0 0 8px #0b0c0f, 0 0 16px #0b0c0f; }
+.r2 .fs .terms { left: 28px; top: 44px; padding: 9px 14px 10px; background: rgba(15, 17, 21, .86); box-shadow: inset 0 0 0 1px #5d4d2f; font-size: 14px; color: var(--text); } .r2 .fs .terms small { display: block; font: 400 9.5px 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); margin-bottom: 4px; }
+/* Health: a firm bar; what the forecast takes is the dark red part before the light mark */
+.r2 .fs .hp { height: 16px; background: #0a0b0e; box-shadow: 0 0 0 1px #050608, inset 0 0 0 1px #5d4d2f; } .r2 .fs .hp > * { position: absolute; top: 2px; bottom: 2px; }
+.r2 .fs .hp s { left: 2px; background: linear-gradient(#5aa869, #3f8650); } .r2 .fs .hp.foe s { left: auto; right: 2px; background: linear-gradient(#c4544a, #9a3a32); }
+.r2 .fs .hp u { background: #6d1f1a; } .r2 .fs .hp em { width: 3px; background: #f3ece0; top: -2px; bottom: -2px; box-shadow: 0 0 0 1px #050608; }
+.r2 .fs .nums { display: flex; align-items: baseline; gap: 12px; font-size: 14.5px; color: #e79a90; white-space: nowrap; text-shadow: 0 0 2px #0b0c0f, 0 0 5px #0b0c0f, 0 0 10px #0b0c0f; } .r2 .fs .nums.foe { flex-direction: row-reverse; }
+.r2 .fs .nums b { font: 800 22px/1 var(--num); color: var(--title); letter-spacing: .02em; } .r2 .fs .nums .ic { color: #e2776b; font-size: 17px; } .r2 .fs .nums .sp { flex: 1; }
+.r2 .fs .nums .key { font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); padding: 6px 9px 5px; box-shadow: inset 0 0 0 1px #5d4d2f; background: rgba(15, 17, 21, .8); text-shadow: none; }
+.r2 .fs .marks { display: flex; gap: 6px; } .r2 .fs .marks.foe { justify-content: flex-end; } .r2 .fs .mk { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; background: rgba(15, 17, 21, .88); box-shadow: inset 0 0 0 1px #3d4450, inset 3px 0 0 0 var(--acc); font: 600 9.5px/1.2 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--text); white-space: nowrap; } .r2 .fs .mk b { color: #a9e39a; font: 800 14px/1 var(--num); } .r2 .fs .mk .ic { color: #e2776b; font-size: 13px; }
+.r2 .fs .shield { width: 46px; height: 52px; } .r2 .fs .shield svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #22324b; stroke: #8fb1e3; stroke-width: 1.5; filter: none; } .r2 .fs .shield b { position: absolute; left: 0; right: 0; top: 11px; text-align: center; font: 800 26px/1 var(--num); color: #f3f6fb; }
+/* the forecast: one firm line under the enemy's cards */
+.r2 .fs .fore { display: flex; align-items: stretch; background: rgba(13, 15, 19, .9); box-shadow: 0 0 0 1px #050608, inset 0 0 0 1px #5d4d2f; transform: translateX(-50%); }
+.r2 .fs .fore > span { display: grid; justify-items: center; align-content: center; gap: 5px; padding: 10px 20px 9px; } .r2 .fs .fore > i { align-self: center; font: 400 20px/1 'Spectral', serif; color: var(--dim); }
+.r2 .fs .fore b { display: inline-flex; align-items: center; gap: 9px; font: 800 38px/1 var(--num); color: #f0958b; } .r2 .fs .fore b .ic { font-size: 22px; } .r2 .fs .fore .grd b { color: #c9dcf7; } .r2 .fs .fore .grd b .ic { color: #8fb1e3; }
+.r2 .fs .fore small { font: 400 9px/1 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); } .r2 .fs .fore .res { background: #3a1512; box-shadow: inset 0 0 0 1px #a8453c; } .r2 .fs .fore .res b { color: #fff; }
+/* the hand's band, Effort on its upper rule */
+.r2 .fs .hb { left: 0; top: 737px; width: 1920px; height: 343px; background: linear-gradient(#171a20, #121418 60%, #101216); border-top: 2px solid #5d4d2f; box-shadow: 0 -1px 0 #050608; }
+.r2 .fs .eff { display: flex; gap: 15px; transform: translate(-50%, -50%); padding: 0 16px; } .r2 .fs .eff i { width: 25px; height: 25px; transform: rotate(45deg); background: linear-gradient(135deg, #f1dfa8, #cfae6a 50%, #9c7d45); box-shadow: 0 0 0 1.5px #050608, 0 0 0 3px #5d4d2f, 0 0 0 4px #050608; }
+.r2 .fs .eff i.spent { background: #15181d; box-shadow: 0 0 0 1.5px #050608, 0 0 0 3px #4a3f2a, 0 0 0 4px #050608; }
+.r2 .fs .back { width: 86px; height: 121px; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 7px), repeating-linear-gradient(-45deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 7px), #14171c; box-shadow: 0 0 0 1px #050608, inset 0 0 0 1px #3d4450, inset 0 0 0 4px #14171c, inset 0 0 0 5px #5d4d2f; }
+.r2 .fs .back::after { content: ''; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%) rotate(45deg); box-shadow: inset 0 0 0 1px #7a6238; } .r2 .fs .back.none { background: #121418; box-shadow: 0 0 0 1px #050608, inset 0 0 0 1px #2c323b; } .r2 .fs .back.none::after { display: none; }
+.r2 .fs .plab { width: 110px; text-align: center; font: 400 9px/1.3 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); } .r2 .fs .plab b { display: block; font: 800 22px/1.2 var(--num); color: var(--title); }
+.r2 .fs .btn { display: grid; place-items: center; text-align: center; width: 160px; font: 600 12.5px/1.3 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: #15120c; background: linear-gradient(#e3c684, #c2a25c); box-shadow: 0 0 0 1px #050608, inset 0 1px 0 0 #f4e3b4, inset 0 -2px 0 0 #96783f; }
+.r2 .fs .btn small { display: block; font: 400 8px 'Cinzel', serif; letter-spacing: .2em; color: #4a3b1c; margin-top: 3px; } .r2 .fs .btn.quiet { background: #14171c; color: var(--acc2); box-shadow: 0 0 0 1px #050608, inset 0 0 0 1px #5d4d2f; }
+.r2 .fs .pips { width: 160px; display: flex; justify-content: center; gap: 12px; color: #e59a3c; font-size: 17px; } .r2 .fs .pips .o { color: #4d5460; }
+.r2 .fs .k2w { position: absolute; }
+/* the sheet of screens: one at full size, four at half size (at twice the density of the screen each still has every point) */
+.r2 .half { position: relative; width: 960px; height: 540px; overflow: hidden; } .r2 .half > .fs { position: absolute; left: 0; top: 0; transform: scale(.5); transform-origin: 0 0; }
+.r2 .grid2 { display: grid; grid-template-columns: 960px 960px; gap: 0; } .r2 .grid2 .cell { position: relative; } .r2 .cellcap { margin: 0; padding: 9px 60px 16px; font: 600 10.5px/1.3 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); } .r2 .cellcap i { color: var(--muted); font: 400 13.5px 'Spectral', serif; letter-spacing: 0; text-transform: none; margin-left: 10px; }

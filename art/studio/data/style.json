@@ -1,5 +1,5 @@
 {
-  "note": "How every prompt of the game's pictures is put together, and the size of each kind of picture. A prompt is: the trigger word of the LoRA, then the frame of the picture's class with the subject and its setting set into it, then its mood, then the line about the time and the country, then the line that the scene goes on past the edges. Subject, setting and mood come from the files in prompts/. The style itself (the LoRA at strength 1 on FLUX.1 dev) was chosen in two trial rounds: see art/pipeline/STYLE-SEARCH.md. The frames are the ones tried in the second round, with two changes: gear is asked for larger, and figures are painted two wide to three high (in the trial, figures painted three to four came with a dark bar down each side, the width of the difference). `paint` is the size ComfyUI paints, `keep` the size of the copy the game uses.",
+  "note": "How every prompt of the game's pictures is put together, and the size of each kind of picture. A prompt is: the trigger word of the LoRA, then the frame of the picture's class (for a card: the frame of the prompt's `shot`, its kind of view, from the class's `shots`) with the subject and its setting set into it, then its mood, then the line about the time and the country, then the line that the scene goes on past the edges. Subject, setting and mood come from the files in prompts/. The style itself (the LoRA at strength 1 on FLUX.1 dev) was chosen in two trial rounds: see art/pipeline/STYLE-SEARCH.md. The frames are the ones tried in the second round, with two changes: gear is asked for larger, and figures are painted two wide to three high (in the trial, figures painted three to four came with a dark bar down each side, the width of the difference). `paint` is the size ComfyUI paints, `keep` the size of the copy the game uses.",
   "model": "flux1-dev",
   "lora": {
     "name": "dark_fantasy_illustration_Flux-000031.safetensors",
@@ -13,15 +13,66 @@
     "card": {
       "label": "Card pictures",
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "keep": [
-        512,
-        512
+        768,
+        576
       ],
       "frame": "A close view of {subject}, {setting}. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler.",
-      "inset": 0
+      "shots": {
+        "detail": {
+          "label": "Very close: one thing, or one hand with one thing, fills the picture",
+          "frame": "An extreme close-up of {subject}, {setting}. It is seen from very near and is very large: it reaches across the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple."
+        },
+        "thing": {
+          "label": "One thing in its place, with nobody there",
+          "frame": "A still view of one object in the place where it was left: {subject}, {setting}. The object is seen whole from a few steps away and stands in the middle of the image, with the place open to the left and to the right of it. The place is deserted and quiet. The object is the sharpest and brightest thing in the image; the rest is dimmer and simpler, and plainest in the upper corners and along the lower edge."
+        },
+        "trace": {
+          "label": "What was left behind when it was over",
+          "frame": "A close, still view of what was left behind when it was over: {subject}, {setting}. Whoever was here has gone, and nothing moves. What was left is seen whole, spread across the middle of the image, and is the sharpest and brightest thing in it; the place around it is dimmer and simpler, and plainest in the upper corners and along the lower edge."
+        },
+        "person": {
+          "label": "One person from the waist up, at rest",
+          "frame": "A half-length view of one person at rest, seen from the waist up: {subject}, {setting}. The person is in the middle of the image and keeps still, the head a little below the upper edge, the arms down, the image ending at the waist. The place is seen to the left and to the right of the person. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler."
+        },
+        "back": {
+          "label": "One person seen from behind, looking into the scene",
+          "frame": "A view from behind of one person who keeps still and looks away into the scene: {subject}, {setting}. Only the back of the person is seen: a dark, quiet shape with a sharp outline, in the middle of the image. What the person looks at lies beyond, spreads wide to the left and to the right, and is lighter."
+        },
+        "pair": {
+          "label": "Two small figures, far off and apart",
+          "frame": "A distant view of two small figures with open space between them: {subject}, {setting}. The two stand on one level in the middle band of the image, one towards the left and one towards the right, with a wide clear gap between them. Each is a small dark shape with a sharp outline, about a third as tall as the image. The land and the sky take up the rest and are simple."
+        },
+        "crowd": {
+          "label": "Many small figures, far off, as one shape",
+          "frame": "A distant view of many small figures who together make one shape: {subject}, {setting}. The figures are small, dark and alike, and stand close; together they lie across the middle band of the image, and the outline of the whole mass is sharp and clear. The land and the sky around it are simple."
+        },
+        "place": {
+          "label": "A building or a piece of country, with nobody there",
+          "frame": "A wide view of a quiet place with nobody in it: {subject}, {setting}. The shapes are large and few. The one that matters stands in the middle of the image and is larger, sharper and brighter than the rest; the upper corners and the lower edge are plain."
+        },
+        "through": {
+          "label": "Seen from the dark, through an opening",
+          "frame": "A view from the dark, through an opening, onto {subject}, {setting}. The opening is near: its dark, uneven edge stands at both sides of the image and across the top, black and simple. What is seen through it lies in the middle of the image, in the light, and is the sharpest and brightest thing in it."
+        },
+        "above": {
+          "label": "Seen straight down from above",
+          "frame": "A top-down view from straight above, looking down onto {subject}, {setting}. Everything is seen from overhead: the tops of things, and the ground, which fills the image to every edge. What is named first lies across the middle of the image and is the sharpest and brightest thing in it; the ground around it is dimmer and simpler."
+        },
+        "below": {
+          "label": "Seen from the ground, looking up",
+          "frame": "A low view from the ground, looking steeply up at {subject}, {setting}. It stands high above the eye and rises through the middle of the image, with open sky to the left and to the right of it. It is the sharpest and most strongly lit thing in the image; the sky behind it is flat and simple."
+        },
+        "sign": {
+          "label": "A creature or the weather doing what the card does",
+          "frame": "A view from the side, out in open country, of {subject}, {setting}. It is seen whole in the middle of the image, at the one instant that matters, with the country open to the left and to the right of it. It is the sharpest and brightest thing in the image; the country around it is wild and empty, dimmer and simpler."
+        }
+      },
+      "inset": 0,
+      "variants": 1
     },
     "item": {
       "label": "Gear (shown small, in a square field)",
@@ -30,11 +81,12 @@
         1024
       ],
       "keep": [
-        384,
-        384
+        512,
+        512
       ],
       "frame": "A very close view of a single object: {subject}, {setting}. The object is seen whole and large: it stands in the middle and reaches almost from side to side of the image, clearly lit and boldly drawn; what lies under and behind it is near, dark and simple, so that it reads at a glance even when the image is shown very small.",
-      "inset": 0
+      "inset": 0,
+      "variants": 6
     },
     "follower": {
       "label": "Followers (shown small, in a square field)",
@@ -43,11 +95,12 @@
         1024
       ],
       "keep": [
-        384,
-        384
+        512,
+        512
       ],
       "frame": "A half-length view, from the waist up, of {subject}, {setting}. The head is in the upper middle of the image and the figure fills most of it, clearly lit and boldly drawn; what lies behind is dim and simple, so that it reads at a glance even when the image is shown very small.",
-      "inset": 0
+      "inset": 0,
+      "variants": 6
     },
     "figure": {
       "label": "Characters and enemies (whole figures)",
@@ -56,11 +109,12 @@
         1152
       ],
       "keep": [
-        512,
-        768
+        768,
+        1152
       ],
       "frame": "A full-length view of {subject}, {setting}. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image.",
-      "inset": 0
+      "inset": 0,
+      "variants": 6
     },
     "place": {
       "label": "Places (wide banner)",
@@ -69,11 +123,12 @@
         640
       ],
       "keep": [
-        1152,
-        480
+        1536,
+        640
       ],
       "frame": "A wide, low view of a quiet place with nobody in it: {subject}. The shapes are large and few.",
-      "inset": 0
+      "inset": 0,
+      "variants": 6
     },
     "background": {
       "label": "Fight grounds (the stage of a fight)",
@@ -86,7 +141,8 @@
         640
       ],
       "frame": "A very wide view of a quiet place with nobody in it, seen at eye level like a stage: {subject}. The middle of the image is open ground; the things of the place stand at the far left, at the far right and in the distance.",
-      "inset": 0
+      "inset": 0,
+      "variants": 6
     }
   },
   "trim": {

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gravitas — frames, round 2: the fight screen, composed</title>
+<link rel="stylesheet" href="frames2.css">
+<style>
+/* r2-fight.html?f=iron|wood|stone|book|enamel|shrine — one card frame on the whole fight screen, with Plate figures at tone 2.
+   One screen at full size (1920 by 1080) and four at half size: both grounds at both strengths, and the Plate variant. */
+.r2 .sheet.wide { padding: 34px 0 44px; } .r2 .sheet.wide > header { margin: 0 60px 22px; }
+.r2 .leadcap { margin: 0; padding: 12px 60px 26px; font: 600 11px/1.3 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); } .r2 .leadcap i { color: var(--muted); font: 400 14.5px 'Spectral', serif; letter-spacing: 0; text-transform: none; margin-left: 12px; }
+.r2 .verd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 40px; padding: 14px 60px 0; }
+.r2 .cellcap b { color: #15120c; background: var(--acc); padding: 3px 7px 2px; margin-right: 10px; letter-spacing: .16em; font-size: 9.5px; }
+</style></head>
+<body class="r2"><div class="sheet wide" id="sheet"></div>
+<script src="frames.js"></script><script src="frames2.js"></script>
+<script>
+const F = Frames, G = Frames2, C = G.CARDS, f = new URLSearchParams(location.search).get('f') || 'stone', D = G.FR[f]; G.textures();
+const ic = F.icon;
+const FOE = [
+  { name: 'Overreach', type: 'attack', tier: 0, cost: 9, text: 'Deal [9].', pic: 'final/card/overreach', foe: 'hit' },
+  { name: 'Brace', type: 'guard', tier: 0, cost: 6, text: 'Gain [6] Guard.', pic: 'final/card/brace', foe: 'grd' },
+  { name: 'Pommel', type: 'attack', tier: 0, cost: 8, text: 'Deal [8]. You gain [1] **Unsteady**.', pic: 'final/card/pommel', foe: 'hit' },
+];
+const HAND = [[C.breath, {}], [C.lunge, { lit: true }], [C.inandout, {}], [C.riposte, {}], [C.stroke, { lift: true }], [C.stock, {}]];
+const GROUND = { town: ['place/market-town', 'Market Town', ['final/enemy/revenant-knight', 'Revenant Knight']], dark: ['final/place/standing-stones', 'The Standing Stones', ['final/enemy/tollmen', 'The Tollmen']] };
+const SHIELD = '<svg viewBox="0 0 46 52"><path d="M23 2.5 43 9v17c0 12-8.5 19.5-20 23.5C11.500 45.500 3 38 3 26V9z"/></svg>';
+
+// One whole screen. o: { ground: 'town' | 'dark', strength: 'g' | 'h', plate: '' | 'dark' }
+function screen(o) { const gr = GROUND[o.ground], pl = o.plate ? ' ' + o.plate : '';
+  return `<div class="fs">
+  <canvas class="p2 ground" data-pic="${gr[0]}" data-tone="${o.strength}"></canvas><i class="veil"></i>${o.strength === 'h' ? '<i class="gband"></i>' : ''}
+  <div class="place">${gr[1]}</div><div class="lab" style="left:0;right:0;top:40px;text-align:center">Round <b>3</b></div>
+
+  <span class="plate${pl}" style="--w:300px;--h:450px;left:56px;top:92px"><span class="win">${G.pic('hero/penitent')}<i class="ov"></i></span><span class="base">The Penitent</span></span>
+  <span class="shield" style="left:310px;top:581px">${SHIELD}<b>6</b></span>
+  <div class="hp" style="left:56px;top:592px;width:248px"><s style="width:211px"></s><u style="left:168px;width:45px"></u><em style="left:166px"></em></div>
+  <div class="nums" style="left:56px;top:617px;width:248px"><b>52</b><span style="color:var(--muted)">of 60</span><span class="sp"></span><span>${ic('fight')} loses <b style="font-size:18px;color:#f0958b">11</b></span></div>
+  <div class="marks" style="left:56px;top:652px"><span class="mk" style="--acc:#c4544a">${ic('blood')}Bleed <b style="color:#f0958b">2</b></span><span class="mk" style="--acc:#7ea8e2">Armour <b style="color:#c9dcf7">1</b></span></div>
+
+  <span class="plate foe${pl}" style="--w:300px;--h:450px;left:1564px;top:92px"><span class="win">${G.pic(gr[2][0])}<i class="ov"></i></span><span class="base"><span>${gr[2][1]}</span><span class="sp"></span><span class="pile"><i></i>9<small>in its deck</small></span></span></span>
+  <span class="shield" style="left:1564px;top:581px">${SHIELD}<b>6</b></span>
+  <div class="hp foe" style="left:1616px;top:592px;width:248px"><s style="width:146px"></s><u style="right:106px;width:42px"></u><em style="right:104px"></em></div>
+  <div class="nums" style="left:1616px;top:617px;width:248px"><span>${ic('fight')} loses <b style="font-size:18px;color:#f0958b">9</b></span><span class="sp"></span><b>31</b><span style="color:var(--muted)">of 52</span></div>
+  <div class="marks foe" style="right:56px;top:652px"><span class="mk" style="--acc:#b38bea">${ic('hex')}Hex <b style="color:#d9c2fb">3</b></span></div>
+
+  <div class="lab" style="left:0;right:0;top:109px;text-align:center;color:var(--acc2);font-size:12.5px;font-weight:600">The enemy plays this round</div>
+  ${FOE.map((c, i) => G.card(f, c, { style: `left:${622 + i * 230}px;top:136px` })).join('')}
+  <div class="fore" style="left:960px;top:462px"><span><b>${ic('fight')}17</b><small>The enemy strikes</small></span><i>−</i><span class="grd"><b>${ic('guard')}6</b><small>Your Guard</small></span><i>=</i><span class="res"><b>11</b><small>You lose</small></span></div>
+
+  <div class="hb"></div><div class="eff" style="left:960px;top:738px"><i></i><i></i><i class="spent"></i></div>
+  <i class="back" style="left:56px;top:800px"></i><div class="plab" style="left:44px;top:932px"><b>14</b>Draw</div>
+  <i class="back" style="left:166px;top:800px"></i><div class="plab" style="left:154px;top:932px"><b>6</b>Discard</div>
+  ${HAND.map((h, i) => G.card(f, h[0], Object.assign({ style: `left:${292 + i * 224}px;top:760px` }, h[1]))).join('')}
+  <div class="btn" style="left:1704px;top:790px;height:74px">End the Round</div>
+  <div class="btn quiet" style="left:1704px;top:880px;height:44px">Steel Yourself</div><div class="btn quiet" style="left:1704px;top:936px;height:44px">Yield</div>
+</div>`; }
+const half = (o, tag, say) => `<div class="cell"><div class="half">${screen(o)}</div><p class="cellcap">${o.plate ? '<b>Variant</b>' : ''}${tag}<i>${say}</i></p></div>`;
+
+document.getElementById('sheet').innerHTML = `<header><h1>Fight · ${D.title}</h1><p>Card frame ${D.no} on the whole screen at 1920 by 1080, with the Plate round the figures as chosen, every picture at tone 2. The hand holds five painted cards and one placeholder; one card is lit, one is lifted.</p></header>
+${screen({ ground: 'town', strength: 'h' })}
+<p class="leadcap">Full size · Market Town · the stronger ground · Plate as chosen<i>The brightest ground there is, turned down until the cards and the two figures stand in front of it.</i></p>
+<div class="grid2">
+  ${half({ ground: 'town', strength: 'g' }, 'Market Town · round 1\u2019s ground', 'The sky still competes with the enemy\u2019s cards and the forecast.')}
+  ${half({ ground: 'dark', strength: 'g' }, 'The Standing Stones · round 1\u2019s ground', 'A dark ground needs no more than this. The enemy here is the palest figure there is, under a white sky.')}
+  ${half({ ground: 'dark', strength: 'h' }, 'The Standing Stones · the stronger ground', 'The stronger strength costs a dark ground almost nothing: one rule can serve all.')}
+  ${half({ ground: 'town', strength: 'h', plate: 'dark' }, 'Plate darkened, its gold one line', 'Not what was chosen: the figures\u2019 frame made of the card\u2019s own dark, for comparison with the screen at the top.')}
+</div>
+<div class="verd">
+  <p class="nt"><em>The columns</em>Figure, name, Health, numbers and marks share the picture\u2019s outer edge: the left edge on your side, the right edge on the enemy\u2019s. The enemy\u2019s deck is a small pile at the inner end of its name.</p>
+  <p class="nt"><em>Health and Guard</em>The Health bar hangs under the base and is as wide as the picture less the shield; Guard is a shield at the inner end of the bar, on the side that faces the enemy. What the forecast takes is the dark part of the bar.</p>
+  <p class="nt"><em>The middle</em>Only what the enemy plays this round, and one line of sum under it. Effort is three diamonds on the upper rule of the hand\u2019s band, over the middle of the hand, without a number.</p>
+  <p class="nt"><em>Card beside Plate</em>The card is dark with one gold line; the Plate is a bronze bar with a dark channel. They share the gold, the square corners and the way the picture meets the frame, and differ in how much metal shows: one set, in two weights, the people the heavier.</p>
+  <p class="nt"><em>The variant</em>The Plate made of the card’s own dark with one gold line. Figures and cards become the same piece at two sizes; what is lost is the weight that sets a person apart from a card, and the bar that holds a pale picture.</p>
+  <p class="nt"><em>The ground</em>The stronger strength is the round-1 ground with less colour and contrast, darker, and a dark band behind the figures and the middle row. Beside the enemy\u2019s cards the town stands at 59 of 255 at round 1\u2019s strength and at 28 at the stronger; the stage\u2019s own dark is 17. Painted once into one canvas.</p>
+</div>`;
+G.paint();
+</script></body></html>

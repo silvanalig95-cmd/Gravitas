@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Gravitas — frames, round 2: the six card frames as hands</title>
+<link rel="stylesheet" href="frames2.css">
+<style>
+/* Each of the six frames as a hand of five at the game's size, on the hand's band; beside it the same frame in the deck (96 wide). */
+.r2 .hrow { display: grid; grid-template-columns: 170px 1180px 1fr; gap: 26px; align-items: end; margin-bottom: 26px; }
+.r2 .hrow h3 { margin: 0 0 8px; font: 600 16px/1.2 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--title); } .r2 .hrow h3 b { display: block; font: 800 34px/1 var(--num); color: var(--acc2); margin-bottom: 4px; }
+.r2 .hrow .nt { font-size: 13px; }
+.r2 .hband { position: relative; padding: 56px 0 18px; background: linear-gradient(#171a20, #121418); border-top: 2px solid #5d4d2f; box-shadow: 0 -1px 0 #050608, inset 0 1px 0 rgba(255, 255, 255, .04); display: flex; justify-content: center; gap: 12px; }
+.r2 .deck { display: grid; grid-template-columns: repeat(4, 96px); gap: 10px; padding-bottom: 18px; }
+</style></head>
+<body class="r2"><div class="sheet" id="sheet"></div>
+<script src="frames.js"></script><script src="frames2.js"></script>
+<script>
+const F = Frames, G = Frames2, C = G.CARDS; G.textures();
+const HAND = [[C.breath, {}], [C.lunge, { lit: true }], [C.stroke, {}], [C.murmur, { lift: true }], [C.stock, {}]], DECK = [C.guard, C.wall, C.candle, C.riposte];
+document.getElementById('sheet').innerHTML = `<header><h1>The six card frames as hands</h1><p>The same five cards at the size of the hand: the palest picture, a card lit because its condition holds, a rare, a curse lifted from the hand, an uncommon. At the right the frame as it is in the deck, 96 wide.</p></header>
+${G.ORDER.map(f => { const D = G.FR[f]; return `<div class="hrow"><div><h3><b>${D.no}</b>${D.title}</h3><p class="nt">${D.trans.split('. ')[0]}.</p></div>
+  <div class="hband">${HAND.map(h => G.card(f, h[0], h[1])).join('')}</div><div class="deck">${DECK.map(c => G.card(f, c, { s: 96 / 216 })).join('')}</div></div>`; }).join('')}`;
+G.paint();
+</script></body></html>
