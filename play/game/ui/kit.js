@@ -5,9 +5,10 @@
 'use strict';
 const doc = root.document, X = () => root.Fight;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CFG = { art: () => null, state: () => null, frame: 'plain' };
+const CFG = { art: () => null, state: () => null, frame: 'tablet', tone: 2 };
 // art(kind, id, tier): where a placeholder picture is; state(): the game as it stands; frame: the name of the card's frame (a card has the
-// class fr-<frame>, and an empty layer .c-frame above everything in it, so that another frame is a set of rules and one name)
+// class fr-<frame>, and an empty layer .c-frame above everything in it, so that another frame is a set of rules and one name); tone: the
+// level at which painted pictures are toned (2; 0 shows them as painted)
 function config(o) { Object.assign(CFG, o); return api; }
 
 // ---------------------------------------------------------------------------------------------------------------- symbols
@@ -254,8 +255,8 @@ const IMGS = new Map(); let ZOOM = 1;
 // looks the same from the start of a run to its end, and may look different in the next run. With no seed (the title screen, the
 // development pages) the main picture is shown. A caller may give its own key in place of the run's seed, for two of the same thing
 // that should differ (a site of the map): Kit.figure(fig, mul, { of, look: key }), Kit.pic(..., key), Kit.final(name, key).
-// A finished picture is painted, not pixel art: it is never drawn on the canvas. It becomes the ground of the canvas element, which
-// the browser scales smoothly and cuts to cover the field (kit.css: .kit-pix.final). No dusk, no halo, no whole-multiple scaling.
+// A finished picture is painted, not pixel art. It is toned once (see "toning" below) and drawn into the canvas element whole, as large
+// as the screen needs it; the style sheet lets it cover its field (kit.css: .kit-pix.final, object-fit). No halo, no whole-multiple scaling.
 const FIN = { base: '', pics: {}, n: 0 }; let THINGS = null, LOOK = null;
 function finals(list, base) { FIN.pics = (list && list.pictures) || {}; if (base != null) FIN.base = base; FIN.n = Object.keys(FIN.pics).length; THINGS = null;
   if (doc) doc.querySelectorAll('canvas.kit-pix').forEach(draw); return api; }
@@ -278,6 +279,8 @@ function things() { if (THINGS && THINGS.art === CFG.art) return THINGS; const b
   return THINGS = { art: CFG.art, by, names }; }
 // the one thing a placeholder is the picture of ('place/heath'), or null where it is the picture of none or of several
 const thing = src => { const l = things().by.get(src); return l && l.length === 1 ? l[0] : null; };
+// what a thing is called: called('hero/sworn')
+function called(of) { const i = String(of || '').indexOf('/'), k = of.slice(0, i), id = of.slice(i + 1), D = (root.Run && root.Run.D) || {}, F = X(), l = k === 'gear' ? D.gear : k === 'follower' ? D.followers : k === 'hero' ? D.heroes : k === 'enemy' || k === 'foe' ? F && F.FOES : k === 'place' || k === 'ground' ? D.places : k === 'card' ? F && F.CARDS : null; return (l && l[id] && l[id].name) || ''; }
 // The address of the placeholder of a thing named by kind and id (for a caller that knows the thing and not its placeholder).
 function placeholder(kind, id, tier) { const F = X(), D = (root.Run && root.Run.D) || {}, of = (o, k) => o && o[id] ? o[id][k] : null;
   switch (kind) { case 'card': { const c = F && F.CARDS[id]; return c && c.art != null ? CFG.art('card', c.art) : null; } case 'hero': return CFG.art('figure', of(D.heroes, 'fig'));
@@ -297,21 +300,69 @@ function hinted(cv, list) { const has = k => k && list.includes(k) ? k : null, N
   const m = list.filter(x => N[x] && said.includes(N[x])); return m.length === 1 ? m[0] : null; }
 function whose(cv) { if (!FIN.n) return null; const of = cv.dataset.of, key = cv.dataset.look; if (of) return of === '-' ? null : final(of, key); const list = things().by.get(cv.dataset.src); if (!list) return null;
   if (list.length === 1) return final(list[0], key); if (!list.some(n => final(n))) return null; const k = hinted(cv, list); return k ? final(k, key) : null; }
-// a finished picture takes its field: the element's ground, smooth, covering. The figure it stands in becomes a panel (kit.css).
-function finish(cv, f) { if (cv._final === f.src) return; cv._final = f.src; cv._drawn = false; cv.width = 2; cv.height = 2; cv.classList.remove('whole', 'fx-live'); cv.classList.add('final', 'final-' + f.kind); cv.style.backgroundImage = `url("${f.src}")`;
-  const box = cv.parentNode; if (box && box.classList) { box.classList.remove('noart'); if (box.classList.contains('kit-fig')) { box.classList.add('final'); box.classList.toggle('slight', box.offsetWidth < 110); const hc = cv.previousElementSibling; if (hc && hc.classList.contains('kit-halo')) hc.remove(); } }
-  cut(cv); }
+// ---- toning
+// A painted picture is drawn towards the interface's own colours once, when it is first shown, into a canvas of its own, and every
+// place that shows it is drawn from that copy: wide bright areas are turned down, white becomes aged paper, black becomes the ink of
+// the cards, and a thin warm wash lies over all. Only drawing and blending: no point of a picture is read back, so it works for a page
+// opened from a file, and nothing is filtered while the game runs. (The recipes are the frame drafts': drafts/frames/frames.js, level 2,
+// and frames2.js, the stronger ground.)
+const INK = '#0c0e12', PAPER = '#e6d9ba', WASH = '#1b150d';
+const blank = (w, h) => { const c = doc.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const lay = (g, op, colour, a) => { g.globalCompositeOperation = op; g.globalAlpha = a == null ? 1 : a; g.fillStyle = colour; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; };
+const grey = v => { const n = Math.round(v * 255); return `rgb(${n},${n},${n})`; };
+// Where a picture is bright over a wide area (a sky, snow, bare paper) it is turned down; where it is dark it is left alone. The picture
+// is drawn very small (its brightness on a coarse grid), turned to grey, cut off below t, inverted and spread out again: a sheet of
+// gain between 1 (dark places) and 1 - k * (1 - t) (white places), by which the picture is multiplied.
+function gainSheet(src, k, t, grid) { let w = src.width, h = src.height, cur = src; const small = Math.max(4, grid || 10);
+  while (Math.max(w, h) > small) { w = Math.max(1, Math.ceil(w / 2)); h = Math.max(1, Math.ceil(h / 2)); const n = blank(w, h), g = n.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, w, h); cur = n; }
+  const g = cur.getContext('2d'); lay(g, 'saturation', '#808080'); lay(g, 'lighten', grey(t)); lay(g, 'difference', '#ffffff'); lay(g, 'lighter', grey(t)); lay(g, 'source-over', '#ffffff', 1 - k);
+  while (Math.max(w, h) < 160) { w *= 2; h *= 2; const n = blank(w, h), q = n.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(cur, 0, 0, w, h); cur = n; }
+  return cur; }
+function turnDown(g, k, t, grid) { const m = gainSheet(g.canvas, k, t, grid); g.globalCompositeOperation = 'multiply'; g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, g.canvas.width, g.canvas.height); g.globalCompositeOperation = 'source-over'; }
+const TONES = {
+  // every painted picture: wide bright areas down, whites to paper, a thin warm wash, blacks to the ink of the interface
+  2: g => { turnDown(g, .42, .36); lay(g, 'saturation', '#808080', .08); lay(g, 'multiply', PAPER); lay(g, 'source-over', WASH, .06); lay(g, 'lighten', INK); },
+  // the ground behind a fight: turned down hard where it is bright, greyed, flattened with the stage's own dark, and darkened, so that it recedes. One rule for every place.
+  g: g => { turnDown(g, .74, .18, 14); lay(g, 'saturation', '#808080', .3); lay(g, 'multiply', '#c2bcae'); lay(g, 'source-over', '#0f1115', .15); lay(g, 'lighten', INK); lay(g, 'saturation', '#808080', .42); lay(g, 'source-over', '#0f1115', .3); lay(g, 'multiply', '#c4c1ba'); },
+  // a fighter who is down: the same picture without its colour, dark
+  x: g => { lay(g, 'saturation', '#808080', .9); lay(g, 'multiply', '#a4a7af'); lay(g, 'lighten', INK); },
+  // a bright pixel ground where its points cannot be read (a page opened from a file): turned down where it is bright, as dusked() does
+  d: g => { turnDown(g, .76, .1, 12); },
+};
+// Toning takes a few thousandths of a second for a picture. So that a screen with many new pictures (a whole deck) does not stall, no
+// more than BUDGET of it is done between two frames: the pictures left over stay dark for a frame or two and are drawn then.
+const BAKE = { spent: 0, raf: 0, wait: new Set(), n: 0, ms: 0, most: 0, BUDGET: 6 };
+function pump() { BAKE.raf = 0; BAKE.spent = 0; const l = [...BAKE.wait]; BAKE.wait.clear(); for (const c of l) if (c.isConnected) draw(c); }
+function toned(r, level) { const key = String(level), f = TONES[key]; if (!f) return r.img; r.tones = r.tones || {}; if (r.tones[key]) return r.tones[key];
+  const t0 = root.performance.now(), w = r.img.naturalWidth, h = r.img.naturalHeight, s = Math.min(1, 1280 / Math.max(w, h)), c = blank(w * s, h * s), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(r.img, 0, 0, c.width, c.height); f(g); r.tones[key] = c;
+  const ms = root.performance.now() - t0; BAKE.spent += ms; BAKE.n++; BAKE.ms += ms; BAKE.most = Math.max(BAKE.most, ms); if (!BAKE.raf) BAKE.raf = root.requestAnimationFrame(pump); return c; }
+const toneOf = cv => cv.dataset.tone != null && cv.dataset.tone !== '' ? cv.dataset.tone : cv.dataset.fx === 'dusk' ? 'g' : CFG.tone;
+// A finished picture takes its field. The figure it stands in becomes a panel (kit.css). The canvas holds the picture whole (or, in a
+// frame that showed the head of a pixel figure, its head and shoulders), no larger than the screen needs; data-flip="1" mirrors it.
+function finish(cv, f) { const r = load(f.src), box = cv.parentNode;
+  if (cv._final !== f.src) { cv._final = f.src; cv._key = null; cv._drawn = false; cv.classList.remove('whole', 'fx-live'); cv.classList.add('final', 'final-' + f.kind);
+    if (box && box.classList) { box.classList.remove('noart'); if (box.classList.contains('kit-fig')) { box.classList.add('final'); const bw0 = box.offsetWidth; box.classList.toggle('slight', bw0 > 0 && bw0 < 110); box.classList.toggle('mid', bw0 >= 110 && bw0 < 190); const hc = cv.previousElementSibling; if (hc && hc.classList.contains('kit-halo')) hc.remove(); } }
+    cut(cv); }
+  const level = toneOf(cv), iw = r.img.naturalWidth, ih = r.img.naturalHeight, cw = cv.offsetWidth, ch = cv.offsetHeight, person = f.kind === 'hero' || f.kind === 'enemy', head = cw > 0 && ((cv.classList.contains('cut') && person) || (cv.dataset.cut === 'head' && (person || f.kind === 'follower')));
+  let sx = 0, sy = 0, sw = iw, sh = ih; if (head) { sw = iw / 1.45; sh = Math.min(ih, sw * ch / cw); sx = (iw - sw) / 2; sy = .2 * (ih - sh); }
+  // as large as it is seen: the field covered, at the density of the screen and the size of the window (a card may rise to 1.25)
+  const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.25 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
+  const key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy)].join('|'); if (cv._key === key) return;
+  if (TONES[String(level)] && !(r.tones && r.tones[String(level)]) && BAKE.spent > BAKE.BUDGET) { BAKE.wait.add(cv); cv.width = cv.height = 2; return; }
+  const src = toned(r, level), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  if (cv.dataset.flip === '1') { g.translate(bw, 0); g.scale(-1, 1); } g.drawImage(src, sx * q, sy * q, sw * q, sh * q, 0, 0, bw, bh); cv._key = key; }
 // A frame around a picture may show only a part of its field (a tile that showed the head of a pixel figure). A finished picture
 // covers what is seen: where less than three quarters of the field is inside the frame, the picture fills the frame instead.
 function cut(cv) { let p = cv.parentElement, frame = null; for (let n = 0; p && n < 3 && !frame; n++, p = p.parentElement) { if (p.classList.contains('kit-fig') || p.classList.contains('c-win')) return; const o = root.getComputedStyle(p); if (o.overflowX === 'hidden' || o.overflowY === 'hidden') frame = p; }
   if (!frame || !cv.offsetWidth) return; const r = cv.getBoundingClientRect(), c = frame.getBoundingClientRect(); if (!r.width || !c.width) return;
   const seen = Math.max(0, Math.min(r.right, c.right) - Math.max(r.left, c.left)) * Math.max(0, Math.min(r.bottom, c.bottom) - Math.max(r.top, c.top)); if (seen >= .75 * r.width * r.height) return;
   const k = r.width / cv.offsetWidth; cv._was = [cv.style.width, cv.style.height, cv.style.margin]; cv.style.width = c.width / k + 'px'; cv.style.height = c.height / k + 'px'; cv.style.margin = `${(c.top - r.top) / k}px 0 0 ${(c.left - r.left) / k}px`; cv.classList.add('cut'); }
-function unfinish(cv) { cv._final = null; cv.className = cv.className.replace(/\b(final(-\w+)?|cut)\b/g, '').replace(/\s+/g, ' ').trim(); cv.style.backgroundImage = ''; if (cv._was) { cv.style.width = cv._was[0]; cv.style.height = cv._was[1]; cv.style.margin = cv._was[2]; cv._was = null; }
-  const box = cv.parentNode; if (box && box.classList) { box.classList.remove('final', 'slight');   // a figure that stood as a panel stands free again, with its outline
+function unfinish(cv) { cv._final = null; cv._key = null; BAKE.wait.delete(cv); cv.className = cv.className.replace(/\b(final(-\w+)?|cut)\b/g, '').replace(/\s+/g, ' ').trim(); cv.style.backgroundImage = ''; if (cv._was) { cv.style.width = cv._was[0]; cv.style.height = cv._was[1]; cv.style.margin = cv._was[2]; cv._was = null; }
+  const box = cv.parentNode; if (box && box.classList) { box.classList.remove('final', 'slight', 'mid');   // a figure that stood as a panel stands free again, with its outline
     if (box.classList.contains('kit-fig') && doc && !(cv.previousElementSibling && cv.previousElementSibling.classList.contains('kit-halo'))) { const hc = doc.createElement('canvas'); hc.className = 'kit-halo'; hc.width = hc.height = 1; hc.setAttribute('aria-hidden', 'true'); box.insertBefore(hc, cv); } } }
 function load(src) { let r = IMGS.get(src); if (!r) { r = { img: new Image(), ok: null, wait: new Set() }; IMGS.set(src, r);
-  r.img.onload = () => { r.ok = true; r.wait.forEach(draw); r.wait.clear(); }; r.img.onerror = () => { r.ok = false; r.wait.forEach(draw); r.wait.clear(); }; r.img.src = src; } return r; }
+  // (decoded before it is drawn, so that the first drawing of a painted picture does not wait for it)
+  const ready = () => { r.ok = true; r.wait.forEach(draw); r.wait.clear(); }; r.img.onload = () => { if (r.img.decode) r.img.decode().then(ready, ready); else ready(); }; r.img.onerror = () => { r.ok = false; r.wait.forEach(draw); r.wait.clear(); }; r.img.src = src; } return r; }
 // What never changes is drawn into the picture once. A CSS filter on the element would do the same work again for every frame of
 // every animation near it, which is what made the fight screen slow.
 //   data-fx="dusk": a bright picture is darkened where it is bright, so that figures and cards stand out before it. The local
@@ -330,7 +381,7 @@ function dusked(r) { if (r.dusk !== undefined) return r.dusk; const w = r.img.na
       for (let x = 0; x < w; x++) { const fx = Math.max(0, Math.min(gw - 1, (x + .5) * gw / w - .5)), x0 = Math.floor(fx), x1 = Math.min(gw - 1, x0 + 1), tx = fx - x0;
         const v = (lum[y0 * gw + x0] * (1 - tx) + lum[y0 * gw + x1] * tx) * (1 - ty) + (lum[y1 * gw + x0] * (1 - tx) + lum[y1 * gw + x1] * tx) * ty, t = Math.max(0, Math.min(1, v)) * 10, k = Math.min(9, Math.floor(t)), gain = GAIN[k] + (t - k) * (GAIN[k + 1] - GAIN[k]), i = (y * w + x) * 4;
         p[i] *= gain; p[i + 1] *= gain; p[i + 2] *= gain; } }
-    g.putImageData(d, 0, 0); r.dusk = c; } catch (e) { r.dusk = null; }
+    g.putImageData(d, 0, 0); r.dusk = c; } catch (e) { try { r.dusk = toned(r, 'd'); } catch (e2) { r.dusk = null; } }
   return r.dusk; }
 // A figure's outline (2 points wide, in the bronze of the frames) and the shadow it throws, on a canvas of their own behind it.
 const HALO = 34, HALO_BELOW = 46;   // room for them around the figure, in points: at the sides and above, and below
@@ -362,15 +413,60 @@ const pix = (src, w, h, mul, cls, fx, of, key) => `<canvas class="kit-pix${cls ?
 const pic = (kind, id, w, h, mul, cls, fx, key) => pix(placeholder(kind, id), w, h, mul, cls, fx, (kind === 'foe' ? 'enemy' : kind) + '/' + id, key);
 // A standing figure, 96 × 128 points. id: the placeholder figure. o.of: whose figure it is ('hero/sworn', 'enemy/tollmen'): a painted
 // figure then stands in the same field as a panel. o.of: false: a placeholder and nothing else. o.look: a key of the caller's own to choose among several pictures. Without a picture: an empty niche.
+// o.flip: a painted figure is shown mirrored (every figure is painted turned a little to the left; the player's stands on the left of the stage and faces the enemy).
+// o.name: true (the thing's own name) or a name; o.base: markup of the caller's own instead. A painted figure then stands on a base that carries it, flush
+// with the frame, 36 points high under a large figure and 26 under a medium one (the caller leaves that room under the figure). A pixel figure has no base.
 function figure(id, mul, o) { o = o || {}; mul = mul || 2; const w = o.w || 96, h = o.h || 128, src = o.src !== undefined ? o.src : id == null ? null : CFG.art('figure', id), fin = o.of ? final(o.of, o.look) : null;
   // box: [width, height] of the field a painted figure fills, at any size (a pixel figure keeps to its whole multiple)
   const bw = fin && o.box ? o.box[0] : w * mul, bh = fin && o.box ? o.box[1] : h * mul;
-  return `<span class="kit-fig${src || fin ? '' : ' noart'}${fin ? ' final' : ''}${o.cls ? ' ' + o.cls : ''}" style="width:${bw}px;height:${bh}px">${src || fin ? (fin ? '' : '<canvas class="kit-halo" width="1" height="1" aria-hidden="true"></canvas>') + pix(src, w, h, mul, '', '', o.of, o.look) : ''}</span>`; }
+  const base = o.base != null ? o.base : o.name === true ? esc(called(o.of)) : o.name ? esc(o.name) : '';
+  return `<span class="kit-fig${src || fin ? '' : ' noart'}${fin ? ' final' : ''}${base ? ' named' : ''}${o.cls ? ' ' + o.cls : ''}" style="width:${bw}px;height:${bh}px">${base ? `<span class="kf-base">${base}</span>` : ''}${src || fin ? (fin ? '' : '<canvas class="kit-halo" width="1" height="1" aria-hidden="true"></canvas>') + pix(src, w, h, mul, '', '', o.of, o.look).replace('<canvas ', fin && o.flip ? '<canvas data-flip="1" ' : '<canvas ') : ''}</span>`; }
+
+// ---- tiles and plates
+// The stones of a rarity, as the card's foot has them: a stone between two studs (legendary), a black opal between two purple stones (mythic).
+const RARE = ['#a3a9b3', '#6fa8f2', '#f2c44e', '#f06a2a', '#9a62ea'], n2 = v => +(+v).toFixed(2);
+function facet(t, cx, cy, h, flank) { const mix = (a, b, p) => `color-mix(in srgb, ${a} ${Math.round(p * 100)}%, ${b})`, g = flank ? ['#c9a6fb', '#9a62ea', '#6a3fc0', '#41247e'] : t === 4 ? ['#86ead6', '#a678f6', '#3a2a96', '#f0884a'] : [mix(RARE[t], '#fff', .55), RARE[t], mix(RARE[t], '#000', .76), mix(RARE[t], '#000', .5)], o = h + 1.3;
+  return `<path d="M${cx} ${n2(cy - o)}L${n2(cx + o)} ${cy}L${cx} ${n2(cy + o)}L${n2(cx - o)} ${cy}Z" fill="#06070a"/><path d="M${cx} ${n2(cy - h)}L${n2(cx - h)} ${cy}H${cx}Z" fill="${g[0]}"/><path d="M${cx} ${n2(cy - h)}L${n2(cx + h)} ${cy}H${cx}Z" fill="${g[1]}"/><path d="M${n2(cx - h)} ${cy}L${cx} ${n2(cy + h)}V${cy}Z" fill="${g[2]}"/><path d="M${n2(cx + h)} ${cy}L${cx} ${n2(cy + h)}V${cy}Z" fill="${g[3]}"/>`; }
+function stones(t) { const h = t === 4 ? 7 : 6.5; let x = '';
+  if (t === 3) x += [-1, 1].map(d => `<path class="stud" d="M${n2(d * (h + 8))} -2.7l2.7 2.7l-2.7 2.7l-2.7-2.7Z"/>`).join('');
+  if (t === 4) x += `<path d="M${n2(-h - 16)} 0L0 ${n2(-h - 3.4)}L${n2(h + 16)} 0L0 ${n2(h + 3.4)}Z" fill="#2b1658" stroke="#9a62ea" stroke-width=".7"/>` + facet(4, n2(-h - 8.6), 0, 3.2, true) + facet(4, n2(h + 8.6), 0, 3.2, true);
+  return x + facet(t, 0, 0, h); }
+// A thing as a square tile, and always an element: its finished picture where there is one (a person cut to head and shoulders), else
+// its placeholder, else a plain tile with the first letter of its name. The tile is ruled in the colour of its rarity: one struck rule,
+// a black line outside, a dark line against the picture; a legendary has a boss at each corner and its stone between two studs in the
+// lower rule, a mythic a royal-purple rule, a second line of opal, corner stones and the black opal.
+// kind: 'gear' | 'follower' | 'hero' | 'enemy' | 'place'. o.size: the side in points (96; under 70 the small cut). o.tier: the rarity (read from
+// the data for gear and followers). o.name: the name, where the data does not hold the thing. o.look: see Kit.final. o.cls, o.attrs: for the element.
+function tile(kind, id, o) { o = o || {}; const D = (root.Run && root.Run.D) || {}, F = X(), k = kind === 'foe' ? 'enemy' : kind, rec = (k === 'gear' ? D.gear : k === 'follower' ? D.followers : k === 'hero' ? D.heroes : k === 'enemy' ? F && F.FOES : k === 'place' ? D.places : null) || {}, R = rec[id] || {};
+  const s = o.size || 96, sm = s < 70, t = Math.max(0, Math.min(4, o.tier != null ? o.tier : R.tier || 0)), name = o.name || R.name || '', of = k + '/' + id, fin = id != null && final(of, o.look), src = fin || id == null ? null : placeholder(k, id, t), inn = sm ? 2 : 3, w = s - 2 * inn, person = k === 'follower' || k === 'hero' || k === 'enemy';
+  const pic = fin ? pix('', w, w, 1, '', '', of, o.look).replace('<canvas ', person ? '<canvas data-cut="head" ' : '<canvas ')
+    : src && person ? `<span class="tp" style="left:${n2(-21 * w / 54)}px;top:${n2(-8 * w / 54)}px">${pix(src, 96, 128, n2(w / 54), '', '', false)}</span>`
+    : src ? pix(src, k === 'place' ? 364 : 96, k === 'place' ? 150 : 96, n2(k === 'place' ? w / 150 : w / 96), k === 'place' ? 'tpl' : '', '', false) : `<b class="tl-letter">${esc((String(name).replace(/^(the|a|an)\s+/i, '')[0] || '?').toUpperCase())}</b>`;
+  const C = ['a', 'b', 'c', 'd'], more = t === 3 ? C.map(c => `<i class="cb ${c}"></i>`).join('') + `<svg class="st" width="44" height="16" viewBox="-22 -8 44 16"><path class="bed" d="M-20 0L-13.5-6.5H13.5L20 0L13.5 6.5H-13.5Z"/>${stones(3)}</svg>`
+    : t === 4 ? '<i class="opal"></i>' + C.map(c => `<svg class="cs ${c}" width="10" height="10" viewBox="0 0 10 10">${facet(4, 5, 5, 3.3, true)}</svg>`).join('') + `<svg class="st" width="56" height="22" viewBox="-28 -11 56 22">${stones(4)}</svg>` : '';
+  return `<span class="kit-tile r${t} k-${k}${sm ? ' z-s' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="--s:${s}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${pic}<i class="ov"></i></span>${more}</span>`; }
+// A place in the Plate frame: its picture (finished, else the placeholder) w × h points large, in a bronze bar with a dark line against
+// the picture. o.name: true (the place's own name) or a name: the frame then stands on a base that carries it. o.cls, o.attrs.
+function plate(kind, id, w, h, o) { o = o || {}; const k = kind === 'foe' ? 'enemy' : kind, of = k + '/' + id, fin = final(of, o.look), src = fin ? null : placeholder(k, id), m = Math.min(w, h) < 110 ? 3 : Math.min(w, h) < 190 ? 6 : 9, iw = w - 2 * m, ih = h - 2 * m, name = o.name === true ? called(of) : o.name || '';
+  const pw = k === 'place' ? 364 : 96, ph = k === 'place' ? 150 : k === 'gear' ? 96 : 128, mul = n2(Math.max(iw / pw, ih / ph));
+  return `<span class="kit-plate${m === 3 ? ' slight' : m === 6 ? ' mid' : ''}${name ? ' named' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="width:${w}px;height:${h}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${fin ? pix('', iw, ih, 1, '', '', of, o.look) : src ? `<span class="tp" style="left:${n2((iw - pw * mul) / 2)}px;top:${n2((ih - ph * mul) / 2)}px">${pix(src, pw, ph, mul, '', '', false)}</span>` : ''}<i class="ov"></i></span>${name ? `<span class="kf-base">${esc(name)}</span>` : ''}</span>`; }
 
 // ---------------------------------------------------------------------------------------------------------------- the card
 const TYPE = { attack: ['Attack', 'fight'], guard: ['Guard', 'guard'], trick: ['Trick', 'trick'], curse: ['Curse', 'hex'], companion: ['Companion', 'companion'], burden: ['Burden', 'burden'] };
 const RARITY = ['Common', 'Uncommon', 'Rare', 'Legendary', 'Mythic'];
 const TRAIT = { held: 'Held', once: 'Once in a fight', used: 'Used up', oath: 'Oath', foul: 'Foul', litany: 'Litany', opening: 'Begins in hand' };
+// A card's frame is one layer: rules for .fF.fr-<name> in kit.css and, where the frame has lines of its own, one drawing here, in the card's
+// measure (216 by 304), which stands in .c-frame above the picture and the panel. 'tablet' is the game's frame: a slab of dark stone with one
+// gilded line cut into it, which steps in at each corner. 'plain' (the bronze double rule) draws nothing here.
+const FRAMES = { tablet: (d => `<svg viewBox="0 0 216 304" width="216" height="304"><path class="f-hi" transform="translate(.9 .9)" d="${d}"/><path class="f-cut" d="${d}"/><path class="f-au" d="${d}"/></svg>`)('M11.5 5.5H204.5V11.5H210.5V292.5H204.5V298.5H11.5V292.5H5.5V11.5H11.5Z') };
+// The stone of the slab: a small tile of specks, drawn once into a canvas and used as a background image (--tx-stone). Nothing is filtered.
+let stoned = false;
+function stone() { if (stoned) return; stoned = true; if (typeof document === 'undefined') return;
+  try { const S = 256, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'); let a = 11;
+    const r = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    for (let i = 0; i < 1500; i++) { const x = r() * S, y = r() * S, z = .6 + r() * 1.7; g.fillStyle = r() > .5 ? `rgba(255,255,255,${(.03 + r() * .07).toFixed(3)})` : `rgba(0,0,0,${(.1 + r() * .22).toFixed(3)})`;
+      for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) g.fillRect(x + dx, y + dy, z, z); }
+    document.documentElement.style.setProperty('--tx-stone', `url(${c.toDataURL('image/png')})`); } catch (e) {} }
 // The gem sits in a notch of the border: the inner rule lifts into a point over it, and the stone hangs into the channel between the rules.
 // The stone grows with the rarity. A legendary adds two studs on the rule; a mythic is set with three stones.
 function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
@@ -438,16 +534,16 @@ function lenOf(I) { const plain = I.text.replace(/[*\[\]{}+^!\u0001\u0002]/g, ''
 // A number that something changes opens its reckoning. A number that grows has a line of its own at the foot of the words: "Now 12".
 // With tips, the card as a whole explains itself too: its bold words and the cards it makes stand beside it while the pointer is on it.
 const KIND_WORD = { attack: 'attack', guard: 'guard card', trick: 'trick', curse: 'curse', companion: 'companion', burden: 'burden' };
-function card(ref, S, o) { o = o || {}; const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe';
+function card(ref, S, o) { o = o || {}; if (CFG.frame === 'tablet') stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe';
   const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + I.c.id : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
   const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${n.mark === '+' ? ' up' : n.mark === '-' ? ' dn' : ''}"${n.tip ? t(n.tip) : ''}>${I.now.length > 1 && n.k ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
-  return `<div class="cw${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF fr-${CFG.frame || 'plain'} t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${lenOf(I)}">
+  return `<div class="cw fw-${CFG.frame || 'plain'}${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF fr-${CFG.frame || 'plain'} t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${lenOf(I)}">
     <div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}</div></div>
     <div class="c-panel"><div class="c-name${nl > 19 ? ' xlong' : nl > 13 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div><div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${rich(I.text, { tips, foe, nums: I.nums })}</div>${nowLine}</div></div>
     <div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
-    <div class="c-type"><span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div>${I.tier != null ? `<i class="c-corn"></i>${setting(I.tier)}` : ''}<i class="c-frame"></i>
+    <div class="c-type"><span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div>${I.tier != null ? `<i class="c-corn"></i>${setting(I.tier)}` : ''}<i class="c-frame">${FRAMES[CFG.frame] || ''}</i>
   </div></div>`; }
 // a card face down, at any size; with n it is a pile: empty at 0, stacked from 2
 function back(o) { o = o || {}; const s = o.scale || 1, one = `<span class="cback" style="transform:scale(${s})"><span><b>G</b></span></span>`, n = o.n;
@@ -482,7 +578,7 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
   const z = cw >= o.w && ch >= o.h ? Math.max(1, Math.floor(Math.min(cw / o.w, ch / o.h) * 2) / 2) : Math.min(1, cw / mw, ch / mh);
   ZOOM = z; doc.documentElement.style.setProperty('--kz', z); return { w: Math.floor(cw / z), h: Math.floor(ch / z), z }; }
 
-const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, pix, figure, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
-  TYPE, RARITY, TRAIT, get zoom() { return ZOOM; } };
+const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, pix, figure, tile, plate, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
+  TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
 root.Kit = api;
 })(typeof self !== 'undefined' ? self : this);

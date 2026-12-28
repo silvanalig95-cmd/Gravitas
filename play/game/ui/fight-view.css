@@ -13,11 +13,11 @@
 .gv.paused { pointer-events: none; }
 
 /* the place */
-.gv .gv-bg { z-index: 0; } .gv .gv-bg.dusk canvas.fx-live { filter: url(#gv-dusk); } .gv .gv-defs { position: absolute; width: 0; height: 0; } .gv .gv-bg.none { left: 0; right: 0; top: 0; background: radial-gradient(ellipse 30% 46% at 50% 26%, #2a3442, transparent 72%), linear-gradient(#141a24, #0f1115 92%); }
+.gv .gv-bg { z-index: 0; } .gv .gv-bg.none { left: 0; right: 0; top: 0; background: radial-gradient(ellipse 30% 46% at 50% 26%, #2a3442, transparent 72%), linear-gradient(#141a24, #0f1115 92%); }
 .gv .gv-veil { left: 0; right: 0; top: 0; z-index: 1; background: linear-gradient(rgba(15, 17, 21, .34), rgba(15, 17, 21, .26) 50%, #0f1115 98%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
 .gv .gv-shade { left: 0; right: 0; top: 0; z-index: 1; pointer-events: none; }
 /* A painted ground is not brought down to dusk as a pixel ground is: nothing recolours a finished picture. The veil of the stage lies heavier on it, so that the words of the stage stay readable. */
-.gv .gv-bg.painted ~ .gv-veil { background: linear-gradient(rgba(15, 17, 21, .66), rgba(15, 17, 21, .6) 50%, #0f1115 98%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
+.gv .gv-bg.painted ~ .gv-veil { background: linear-gradient(rgba(15, 17, 21, .34), rgba(15, 17, 21, .08) 44%, rgba(15, 17, 21, .46) 80%, #0f1115 99.5%), linear-gradient(90deg, #0f1115, transparent 10%, transparent 90%, #0f1115), linear-gradient(rgba(13, 15, 19, .26), rgba(13, 15, 19, .32) 14%, rgba(13, 15, 19, .32) 84%, rgba(13, 15, 19, 0)); }
 .gv .gv-under { left: 0; right: 0; bottom: 0; z-index: 2; background: linear-gradient(#171a20, #0f1115 70%); border-top: 2px solid #8d7242; box-shadow: 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 0 3px 0 #0f1115, inset 0 4px 0 #4a4233; }
 .gv .gv-top { left: 0; right: 0; top: 0; height: 46px; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: linear-gradient(#0f1115ee, #0f111500); }
 .gv .gv-top .nm, .gv .gv-deckn .nm, .gv .gv-fhand .t-label .nm, .gv .gv-over h4.part .nm { font-size: 1.6em; letter-spacing: .02em; } .gv .gv-top > span { flex: 1; } .gv .gv-top > .t-name { text-align: center; } .gv .gv-top > span:last-child { text-align: right; } .gv .gv-deckn { z-index: 5; white-space: nowrap; }
@@ -40,10 +40,12 @@
 .gv .gv-fig .kit-fig.final::before { content: ''; position: absolute; inset: var(--m, 9px); z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, rgba(197, 84, 76, .1), rgba(197, 84, 76, .5)); }
 .gv .gv-fig.hurt .kit-fig.final::before { animation: gv-redp .32s; }
 @keyframes gv-redp { 0%, 55% { opacity: 1; } }
-.gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-side .t-name span[data-do] { cursor: pointer; } .gv .gv-side .t-name span[data-do]:hover { color: var(--acc2); } .gv .gv-foe .t-name { text-align: right; }
+.gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; position: relative; top: -4px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-side .t-name span[data-do] { cursor: pointer; } .gv .gv-side .t-name span[data-do]:hover { color: var(--acc2); } .gv .gv-foe .t-name { text-align: right; }
 .gv .gv-side .bar u, .gv .gv-side .lose { transition: opacity .2s; } .gv.busy .gv-side .bar u, .gv.busy .gv-side .lose { opacity: 0; }
 .gv .gv-side .bar { height: 14px; margin: 8px 4px 5px; } .gv .gv-side .barnum { line-height: 19px; } .gv .gv-side .barnum .bnum { font-size: 20px; line-height: 19px; } .gv .gv-foe .barnum { justify-content: flex-end; } .gv .gv-foe .barnum small { margin: 0 4px 0 0; }
+.gv .kf-base .bn span[data-do] { cursor: pointer; } .gv .kf-base .bn span[data-do]:hover { color: var(--acc2); } .gv .kf-base .gv-char { text-shadow: none; }
 .gv .gv-char { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); background: #15181d; border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px var(--accd); padding: 5px 6px 4px 10px; }
+.gv .gv-char.short { padding: 4px 5px 3px 7px; gap: 5px; } .gv .gv-char.short .ic { font-size: 13px; }
 .gv .gv-char:hover { box-shadow: inset 0 0 0 1px var(--acc); background: #1f232a; } .gv .gv-char kbd { font: 600 9px/1 'Cinzel', serif; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); padding: 2px 4px 1px; }
 .gv .gv-side .marks { position: absolute; top: 76px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px 5px; overflow: hidden; } .gv .gv-me .marks { left: 0; } .gv .gv-foe .marks { right: 0; justify-content: flex-end; }
 .gv .mk { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px 0 6px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid #5d4d2f; box-shadow: 0 0 0 1px var(--edge); font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; color: var(--title); }
@@ -52,7 +54,7 @@
 .gv .marks .shrt { display: none; } .gv .marks.tight .full { display: none; } .gv .marks.tight .shrt { display: inline; } .gv .marks.tiny .mk { font-size: 8.5px; letter-spacing: .06em; padding: 0 6px 0 4px; gap: 4px; } .gv .marks.tiny .mk b { font-size: 15.5px; } .gv .marks.tiny .mk.tagc { font-size: 8.5px; letter-spacing: .12em; }
 /* Litany cards played, beside your figure */
 .gv .mk.gv-lit.bump { animation: gv-bump .28s; }
-.gv .gv-sh { z-index: 5; } .gv .gv-sh .shield { width: 56px; height: 63px; } .gv .gv-sh .shield svg { width: 56px; height: 63px; } .gv .gv-sh .shield b { font-size: 27px; margin-top: -6px; }
+.gv .gv-sh { z-index: 5; } .gv .gv-sh .shield { width: 50px; height: 56px; } .gv .gv-sh .shield svg { width: 50px; height: 56px; } .gv .gv-sh .shield b { font-size: 25px; margin-top: -5px; }
 .gv .gv-sh.bump .shield { animation: gv-bump .28s; } @keyframes gv-bump { 35% { scale: 1.22; } }
 /* a band: its members as figures, how many stand, and when the next one falls */
 .gv .gv-band { z-index: 5; text-align: right; } .gv .gv-band .men { display: inline-flex; justify-content: flex-end; gap: 3px; height: 25px; cursor: help; } .gv .gv-band .men .ic { font-size: 25px; color: var(--acc2); fill: #e6c88740; stroke-width: 1.5; } .gv .gv-band .men .ic.o { color: #56606e; fill: none; stroke-dasharray: 2.2 2.2; } .gv .gv-band .men.many .ic { font-size: 19px; }
@@ -71,6 +73,7 @@
 .gv .gv-sum .tk.quiet > b { color: #6d7684; } .gv .gv-sum .tk.quiet .ic { color: #6d7684; }
 .gv .gv-sum .tk.res { box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #a08350, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad { background: #2a1210f5; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #b5463d, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad > b, .gv .gv-sum .tk.res.bad .ic { color: #f5a197; } .gv .gv-sum .tk.res.bad small { color: #e3b1aa; }
 .gv .gv-sum .to { flex: none; width: 9px; height: 9px; margin: 0 3px 0 7px; border-left: 2px solid #a08350; border-bottom: 2px solid #a08350; transform: rotate(45deg); }
+.gv .gv-sum .to.r { margin: 0 7px 0 3px; transform: rotate(225deg); }
 .gv .gv-sum .fade { transition: opacity .2s; } .gv.turning .gv-sum .fade { opacity: 0; }
 /* beside the sum: one plate for each thing the enemy's cards do this round beside their damage. A plate is hollow while the condition it
    hangs on does not hold. The pointer on a plate names the card it comes from and lights that card. */

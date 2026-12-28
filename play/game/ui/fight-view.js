@@ -77,14 +77,18 @@ function mount(el, S, opts) {
     // The lines everything stands on. XL: the left edge of your column (figure, name, Health, markers; above it the round and the law, below it
     // your piles). XR: the right edge of the enemy's column. XC: the middle of the screen, on which the middle column is centred.
     // nameY: the line of both names; the two Health bars and the two Guard shields share their lines below it. feet: where both figures stand.
-    const XL = 40, XR = W - 40, XC = Math.round(W / 2), colW = W < 1500 ? 320 : 360, barW = colW - 66, nameY = top - 140, feet = nameY - 14, lay = LAYS.includes(o.layout) ? o.layout : 'a';
+    const XL = 40, XR = W - 40, XC = Math.round(W / 2), colW = W < 1500 ? 320 : 360, nameY = top - 140, feet = nameY - 14, lay = LAYS.includes(o.layout) ? o.layout : 'a';
     // A figure has a field: from under the top line down to its feet, two wide to three high. A painted figure fills its field whole, at any
     // size of window. A pixel figure stands in the same field at a whole multiple, so the two sides weigh the same when only one is painted.
     const fld = (y0, right) => { const h = Math.round(clamp(feet - y0, 200, 660)), w = Math.round(h * 2 / 3); return { x: right ? XR - w : XL, y: feet - h, w, h }; };
     const stand = (F, painted) => { if (painted) return Object.assign({ painted: true, mul: F.h / 128, field: F }, F); const m = mul(Math.min(F.h / 128, (F.w + 64) / 96), 2), w = 96 * m, h = 128 * m; return { mul: m, w, h, x: px(clamp(F.x + (F.w - w) / 2, 6, W - 6 - w)), y: px(feet - h), field: F }; };
-    const me = stand(fld(92, false), !!(K.final && K.final(heroOf()))), foe = stand(fld(58, true), !!(K.final && K.final('enemy/' + S.fight.foe.id)));
+    // (both fields begin on one line: under the law of the land where the fight has one, else under the top line)
+    const y0 = named() || termLines().length ? 92 : 58, me = stand(fld(y0, false), !!(K.final && K.final(heroOf()))), foe = stand(fld(y0, true), !!(K.final && K.final('enemy/' + S.fight.foe.id)));
+    // A painted figure stands on a base (36 high, from its feet down) that carries the name; the Health bar hangs under the base, as wide as the
+    // narrower picture less the shield, and the Guard shield stands at the bar's inner end. Without a painted figure the bar keeps the column's width.
+    const pw0 = Math.min(me.painted ? me.w : 999, foe.painted ? foe.w : 999), barW = Math.round(clamp(pw0 - 58, 250, colW - 66));
     const pw = place && place.w || 364, ph = place && place.h || 150; let bm = Math.max(1, Math.ceil(W * .9 / pw)); while (!whole(bm) && bm < 12) bm++;
-    const meInfo = { x: XL, y: nameY, w: barW }, foeInfo = { x: XR - barW, y: nameY, w: barW }, meSh = { x: XL + colW - 56, y: nameY + 5 }, foeSh = { x: XR - colW, y: nameY + 5 };
+    const meInfo = { x: XL, y: nameY, w: barW }, foeInfo = { x: XR - barW, y: nameY, w: barW }, meSh = { x: XL + barW + 8, y: nameY + 21 }, foeSh = { x: XR - barW - 58, y: nameY + 21 };
     const band = S.fight.foe.band ? { x: foeSh.x - 16 - 184, y: nameY, w: 184 } : null, fdeck = { x: Math.round(Math.min(foe.x, foe.field.x)) - 18 - 54, y: feet - 76 };
     // the middle, between the two columns: the enemy's row at the top, the sum of the round right under it, then open ground down to the hand.
     // In a low window the enemy's cards are drawn smaller (fs), so that the sum stays clear of the Effort when a raised card lifts it.
@@ -253,14 +257,14 @@ function mount(el, S, opts) {
   const heroOf = () => you.of || (S.me && S.me.hero ? 'hero/' + S.me.hero : null);
   const groundOf = src => { if (!place) return null; if (place.of) return place.of; const k = place.kind || place.art; if (k) return 'ground/' + k; const t = src && K.thing ? K.thing(src) : null; return t && t.indexOf('place/') === 0 ? 'ground/' + t.slice(6) : null; };
   function bgHtml() { const b = L.bg, src = place ? place.src || K.art('place', place.art) : null, gof = groundOf(src), painted = !!(gof && K.final && K.final(gof));
-    // The stage is a dark one, and its words are made for dark ground. A picture that is bright is brought down to dusk: each part by how bright the
-    // picture is around it, so that a dark picture stays as it is, a bright thing in it keeps its light, and colours keep their hue. place.dusk: false leaves it be.
-    const gain = '1 1 .8 .65 .54 .45 .39 .34 .3 .27 .24', dusk = place && place.dusk === false ? '' : `<svg class="gv-defs" width="0" height="0" aria-hidden="true"><filter id="gv-dusk" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation=".3 .5" result="b"/><feColorMatrix in="b" type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 0 1" result="l"/><feComponentTransfer in="l" result="g"><feFuncR type="table" tableValues="${gain}"/><feFuncG type="table" tableValues="${gain}"/><feFuncB type="table" tableValues="${gain}"/></feComponentTransfer><feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="1" k2="0" k3="0" k4="0"/></filter></svg>`;
-    return (src || painted ? `${painted ? '' : dusk}<div class="gv-bg${painted ? ' painted' : dusk ? ' dusk' : ''}" style="left:${b.x}px;top:${b.y}px">${K.pix(src, b.w, b.h, b.m, '', dusk ? 'dusk' : '', gof || false)}</div>` : `<div class="gv-bg none" style="height:${L.top}px"></div>`) + `<div class="gv-veil" style="height:${L.top + 4}px"></div>${shadeHtml()}<div class="gv-under" style="height:${L.foot}px"></div>`; }
+    // The stage is a dark one, and its words are made for dark ground. A bright placeholder is brought down to dusk, and a painted ground is toned
+    // with the kit's recipe for grounds (one rule for every place): both are drawn once into the picture, never filtered. place.dusk: false leaves a placeholder be.
+    const dusk = !(place && place.dusk === false);
+    return (src || painted ? `<div class="gv-bg${painted ? ' painted' : dusk ? ' dusk' : ''}" style="left:${b.x}px;top:${b.y}px">${K.pix(src, b.w, b.h, b.m, '', dusk || painted ? 'dusk' : '', gof || false)}</div>` : `<div class="gv-bg none" style="height:${L.top}px"></div>`) + `<div class="gv-veil" style="height:${L.top + 4}px"></div>${shadeHtml()}<div class="gv-under" style="height:${L.foot}px"></div>`; }
   // The ground is the stage, not the picture: it lies darker behind the two figures and behind the middle (the enemy's row and the sum),
   // so that what stands on it reads at once. Still gradients on one layer; nothing is computed while the fight runs.
   function shadeHtml() { const f = (a, s) => { const F = L[a].field, cx = Math.round(F.x + F.w / 2), cy = Math.round(F.y + F.h * .52); return `radial-gradient(ellipse ${Math.round(F.w * .86)}px ${Math.round(F.h * .7)}px at ${cx}px ${cy}px, rgba(9, 10, 13, ${s}), rgba(9, 10, 13, ${s * .7}) 55%, transparent)`; }, y0 = L.cards.top - 46, y1 = L.sum.y + 118, w = Math.round((L.zone.r - L.zone.l) * .56);
-    return `<div class="gv-shade" style="height:${L.top + 4}px;background:${f('me', .62)}, ${f('foe', .62)}, radial-gradient(ellipse ${w}px ${Math.round((y1 - y0) * .62)}px at ${L.XC}px ${Math.round((y0 + y1) / 2)}px, rgba(9, 10, 13, .66), rgba(9, 10, 13, .46) 60%, transparent)"></div>`; }
+    return `<div class="gv-shade" style="height:${L.top + 4}px;background:${f('me', .3)}, ${f('foe', .3)}, radial-gradient(ellipse ${w}px ${Math.round((y1 - y0) * .62)}px at ${L.XC}px ${Math.round((y0 + y1) / 2)}px, rgba(9, 10, 13, .3), rgba(9, 10, 13, .2) 60%, transparent)"></div>`; }
   function topHtml() { const F = S.fight, t = F.terms || {}, R = X.RULES, tipr = { h: `Round ${V.round}`, t: [t.leaveAfter ? `The enemy leaves the fight after round ${t.leaveAfter}.` : null, X.CARDS.weariness ? `From round ${R.wearyAt} of a fight, a ${X.CARDS.weariness.name} card is added to your discard pile every round.` : null] };
     return `<div class="gv-top"><span class="t-label"><span${tipr.t.some(Boolean) ? K.tip(tipr) : ''}>Round ${num(V.round)}${t.leaveAfter ? ' of ' + num(t.leaveAfter) : ''}</span></span><span class="t-name">${K.esc(place && place.name || '')}</span><span></span></div>`; }
   function termLines() { const t = S.fight.terms; if (!t) return []; const out = []; let came = false;
@@ -276,9 +280,14 @@ function mount(el, S, opts) {
 
   // ---- your side ----
   const usesLitany = () => S.fight.litany > 0 || deckHas(Kd => X.has(Kd, 'litany'));
+  // the size of a name on a base w points wide: 14 points, smaller for a long name on a narrow base
+  const baseType = (name, w) => +clamp((w - 26) / String(name).length, 9.5, 14).toFixed(1);
   function meHtml() { const F = S.fight, v = V.me, P = st.P, lose = P && !hidden() ? P.taken : 0, scar = F.pw.scar || X.RULES.woundAt;
-    return `<div class="gv-fig gv-fig-me${F.done === 'dead' ? ' down' : ''}" style="left:${L.me.x}px;top:${L.me.y}px">${K.figure(you.fig, L.me.mul, { of: heroOf(), box: L.me.painted ? [L.me.w, L.me.h] : null, cls: L.me.painted ? 'faces-right' : '' })}</div>
-      <div class="gv-side gv-me" style="left:${L.meInfo.x}px;top:${L.meInfo.y}px;width:${L.meInfo.w}px"><div class="namerow"><div class="t-name">${K.esc(you.name)}</div>${o.onCharacter ? '<button type="button" class="gv-char" data-do="character">Character<kbd>C</kbd></button>' : ''}</div>${K.bar(v.body, v.max, { me: 1, lose })}
+    // A painted figure stands on a base that carries the name (and the key to your character); a pixel figure stands free, its name under it.
+    // (on a narrow base the key to your character is the figure's mark and its letter alone)
+    const based = L.me.painted, wide = !based || String(you.name).length * 12.5 + 26 <= L.me.w - 138, key = !o.onCharacter ? '' : wide ? '<button type="button" class="gv-char" data-do="character">Character<kbd>C</kbd></button>' : `<button type="button" class="gv-char short" data-do="character"${K.tip({ h: 'Your character', t: 'Key: C' })}>${K.icon('man')}<kbd>C</kbd></button>`;
+    return `<div class="gv-fig gv-fig-me${F.done === 'dead' ? ' down' : ''}" style="left:${L.me.x}px;top:${L.me.y}px">${K.figure(you.fig, L.me.mul, { of: heroOf(), box: based ? [L.me.w, L.me.h] : null, flip: true, base: based ? `<span class="bn" style="font-size:${baseType(you.name, L.me.w - (key ? (wide ? 138 : 62) : 0))}px">${K.esc(you.name)}</span><i class="sp"></i>${key}` : null })}</div>
+      <div class="gv-side gv-me" style="left:${L.meInfo.x}px;top:${L.meInfo.y}px;width:${L.meInfo.w}px"><div class="namerow">${based ? '' : `<div class="t-name">${K.esc(you.name)}</div>${key}`}</div>${K.bar(v.body, v.max, { me: 1, lose })}
         <div class="barnum"><span class="val"${K.tip({ h: 'Your Health', i: 'body', t: [G('health'), `If you lose ${scar} or more Health in one round, a Wound is added to your deck.`] })}>${K.icon('body')}<span class="bnum">${Math.max(0, v.body)} / ${v.max}</span></span><small class="lose"${K.tip({ h: 'If the round ended now', t: `You would lose ${lose} Health.` })}>${lose ? `${num(lose)} to lose` : ''}</small></div>
         <div class="marks" style="width:${L.meInfo.mw}px;max-height:${L.meInfo.mh}px">${marksHtml('me', v)}</div></div>
       <div class="gv-sh gv-sh-me" style="left:${L.meSh.x}px;top:${L.meSh.y}px">${K.shield(Math.max(0, v.guard), { tip: guardTip('me') })}</div>`; }
@@ -320,18 +329,18 @@ function mount(el, S, opts) {
   const fxTip = x => { const t = []; if (x.cond) { if (x.cond.chance != null) t.push(`By chance: about ${Math.round(x.cond.chance * 100)} in 100.`); else { t.push(condOf(x.c)); t.push(x.hollow ? 'As the round stands, this does not happen.' : 'As the round stands, this happens.'); } } if (x.note) t.push(x.note);
     return { h: x.label, i: x.ic, k: `From ${X.def(x.c).name}`, t, words: x.word ? [x.word] : null, foe: true }; };
   const chipHtml = x => `<span class="fxc ${x.cls}${x.hollow ? ' hollow' : ''}"${x.uid != null ? ` data-fxuid="${x.uid}"` : ''}${K.tip(x.tip || fxTip(x))}>${K.icon(x.ic)}<span>${K.esc(x.label).replace(/[−+]?\d+/g, m => `<b>${m}</b>`)}</span></span>`;
-  // The exchange of the round, as the blow travels: from the enemy on the right to you on the left. Three tokens of one build (a symbol,
-  // the number, its name under it): what the enemy deals, nearest the enemy; your Guard; and what you lose, nearest you. That last one is
-  // the answer and has the stronger rule. The marks between them point the way the blow goes. What else the enemy's cards do this round
-  // stands as plates at the end it lands on: at your end what falls on you, at the enemy's end what the enemy gains (hollow while its
-  // condition does not hold). Every number opens what it is made of.
+  // The exchange of the round. Three tokens of one build (a symbol, the number, its name under it): your Guard on your side, what the
+  // enemy deals on the enemy's side, and between them the answer, what you lose, with the stronger rule. The marks on either side point
+  // at the answer. What Guard does not block (Hex, Doom, a blow that goes past it) is a token of its own beside what the enemy deals.
+  // What else the enemy's cards do this round stands as plates at the end it lands on: at your end what falls on you, at the enemy's end
+  // what the enemy gains (hollow while its condition does not hold). Every number opens what it is made of.
   function sumHtml() { const F = S.fight, P = F.done ? null : st.P, hid = hidden(), g = Math.max(0, V.me.guard), mine = [], theirs = [], chips = [];
     const note = (ic, cls, html) => `<div class="warn${cls ? ' ' + cls : ''}">${K.icon(ic)}<span>${html}</span></div>`, to = '<i class="to"></i>';
     const tok = (cls, ic, n, cap, tip) => `<span class="tk ${cls}"${K.tip(tip)}><b>${K.icon(ic)}${n}</b><small>${cap}</small></span>`; let a = tok('atk quiet', 'fight', '–', 'the enemy deals', null), r = tok('res quiet', 'body', '–', 'you lose', null), more = '';
     if (P && hid) { a = tok('atk', 'fight', '?', 'the enemy deals', { h: 'The enemy deals', i: 'fight', t: 'You do not see the enemy’s cards until the enemy plays them.' }); r = tok('res quiet', 'body', '?', 'you lose', null); mine.push(note('hidden', 'quiet', 'You do not see what the enemy plays.')); }
     else if (P) { const past = (P.hits || []).reduce((s, h) => s + h.health, 0), rest = P.taken - past, hex = F.me.hex, doom = F.doom.filter(d => d.on === 'me' && d.at <= F.round).reduce((s, d) => s + d.n, 0), scar = F.pw.scar || X.RULES.woundAt;
       a = tok('atk' + (P.incoming ? '' : ' quiet'), 'fight', P.incoming, 'the enemy deals', attackTip()); r = tok('res ' + (P.taken ? 'bad' : 'fine'), 'body', P.taken, 'you lose', lossTip());
-      // what Guard does not block is a token of its own, between your Guard and what you lose
+      // what Guard does not block is a token of its own, between what you lose and what the enemy deals
       if (rest > 0) more = tok('oth', rest === hex ? 'hex' : rest === doom ? 'skull' : 'body', rest, rest === hex ? 'and Hex on you' : rest === doom ? 'and Doom' : 'and not blocked', lossTip()) + to;
       chips.push(...effects());
       if (P.end === 'dead') mine.push(note('skull', '', 'This round would kill you.'));
@@ -343,7 +352,7 @@ function mount(el, S, opts) {
     const tw = more ? 512 : 380, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - tw / 2, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = zr - (x + tw + 14), under = (cm && lw < 190) || (cf && rw < 190), uy = L.tight ? 72 : 80;
     // where the ends have no room, the plates stand in one row under the tokens: yours first, then the enemy's
     const ur = L.sum.ur, half = Math.min(L.XC - zl, ur - L.XC), wide = 2 * half >= 560, ends = under ? `<div class="fxs fade under" style="left:${wide ? L.XC - half : zl}px;width:${wide ? 2 * half : ur - zl}px;top:${uy}px">${cm}${cf}</div>` : (cm ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade theirs" style="left:${x + tw + 14}px;width:${rw}px">${cf}</div>` : '');
-    return `<div class="gv-sum${L.tight ? ' tight' : ''}" style="top:${L.sum.y}px"><div class="terms fade" style="left:${x}px;width:${tw}px">${r}${to}${more}${grd}${to}${a}</div>${ends}</div>`; }
+    return `<div class="gv-sum${L.tight ? ' tight' : ''}" style="top:${L.sum.y}px"><div class="terms fade" style="left:${x}px;width:${tw}px">${grd}<i class="to r"></i>${r}${to}${more}${a}</div>${ends}</div>`; }
   // The Effort you have left: a row of diamonds on the upper rule of the hand, in the middle, gold while they are left, hollow when spent. The
   // word stands small beside them and no count (the count is said when the pointer is on the row); only beyond twelve points, which the
   // row does not hold, the number stands too. Beside it, where a rule limits the cards of a round: how many you have played of how many
@@ -375,8 +384,9 @@ function mount(el, S, opts) {
     const how = F.done === 'slain' ? ' down' : F.done === 'broke' || F.done === 'left' ? ' fled' : '';
     const tipn = { h: f.name, k: f.lvl ? `Strength ${f.lvl} in this land` : null, t: [D.line, D.habit], foot: canYield ? `If you yield: ${D.yields}` : 'You cannot yield to this enemy.' };
     const tipb = { h: 'The enemy’s Health', i: 'body', t: [`${f.name} ${is()} slain at 0 Health.`, mark ? `The enemy breaks, and gives up, at ${mark} Health or less.` : 'This enemy does not break.'] };
-    return `<div class="gv-fig gv-fig-foe${how}" style="left:${L.foe.x}px;top:${L.foe.y}px">${K.figure(D.fig, L.foe.mul, { of: 'enemy/' + f.id, box: L.foe.painted ? [L.foe.w, L.foe.h] : null })}</div>
-      <div class="gv-side gv-foe" style="left:${L.foeInfo.x}px;top:${L.foeInfo.y}px;width:${L.foeInfo.w}px"><div class="namerow"><div class="t-name"><span data-do="foedeck"${K.tip(tipn)}>${K.esc(f.name)}</span></div></div>${K.bar(v.body, v.max, { lose, mark, label: mark ? `Breaks at <span class="bat">${mark}</span>` : null, labelTip: mark ? breakTip(mark, v) : null, ticks: B ? Array.from({ length: B.total - 1 }, (_, i) => (i + 1) * B.share) : null })}
+    const based = L.foe.painted, nm = `<span data-do="foedeck"${K.tip(tipn)}>${K.esc(f.name)}</span>`;
+    return `<div class="gv-fig gv-fig-foe${how}" style="left:${L.foe.x}px;top:${L.foe.y}px">${K.figure(D.fig, L.foe.mul, { of: 'enemy/' + f.id, box: based ? [L.foe.w, L.foe.h] : null, cls: 'foe', base: based ? `<span class="bn" style="font-size:${baseType(f.name, L.foe.w)}px">${nm}</span>` : null })}</div>
+      <div class="gv-side gv-foe" style="left:${L.foeInfo.x}px;top:${L.foeInfo.y}px;width:${L.foeInfo.w}px"><div class="namerow">${based ? '' : `<div class="t-name">${nm}</div>`}</div>${K.bar(v.body, v.max, { lose, mark, label: mark ? `Breaks at <span class="bat">${mark}</span>` : null, labelTip: mark ? breakTip(mark, v) : null, ticks: B ? Array.from({ length: B.total - 1 }, (_, i) => (i + 1) * B.share) : null })}
         <div class="barnum"><small class="lose"${K.tip({ h: 'If the round ended now', t: `The enemy would lose ${lose} Health.` })}>${lose ? `${num(lose)} to lose` : ''}</small><span class="val"${K.tip(tipb)}>${K.icon('body')}<span class="bnum">${Math.max(0, v.body)} / ${v.max}</span></span></div>
         <div class="marks" style="width:${L.foeInfo.mw}px;max-height:${L.foeInfo.mh}px">${marksHtml('foe', v)}</div></div>${bandHtml(v)}
       <div class="gv-sh gv-sh-foe" style="left:${L.foeSh.x}px;top:${L.foeSh.y}px">${K.shield(Math.max(0, v.guard), { tip: guardTip('foe') })}</div>`; }

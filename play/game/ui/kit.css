@@ -48,22 +48,60 @@ img.pix { image-rendering: pixelated; display: block; }
 .kit-fig .kit-pix { position: relative; } .kit-halo { position: absolute; pointer-events: none; }
 /* A finished picture is painted, not pixel art. It is the ground of its field: scaled smoothly, cut to cover the field from the centre.
    A person keeps the head: the cut is anchored above the centre. */
-.kit-pix.final { background: #0c0e12 50% 50% / cover no-repeat; image-rendering: auto; }
-.kit-pix.final-hero, .kit-pix.final-enemy { background-position: 50% 30%; } .kit-pix.final-follower { background-position: 50% 24%; }
+.kit-pix.final { background: #0c0e12; image-rendering: auto; object-fit: cover; object-position: 50% 50%; }
+.kit-pix.final-hero, .kit-pix.final-enemy { object-position: 50% 30%; } .kit-pix.final-follower { object-position: 50% 24%; }
 /* a full-length figure in a small frame that showed the head of the pixel figure: the head and shoulders */
-.kit-pix.final.cut.final-hero, .kit-pix.final.cut.final-enemy { background-size: 175% auto; background-position: 50% 6%; }
+/* (the kit draws that cut into the canvas: 1.75 times as wide as the frame, 6% from the top) */
 /* A painted figure has its own ground, so it does not stand free. It is the whole painting, two wide to three high, in the Plate frame:
    a struck bronze bar, an ink channel, a hairline, and a dark line against the picture. (.slight: the small cut, a bar and a dark line.)
    Its foot is darkened a little, where the name stands under it. */
 .kit-fig.final { --m: 9px; background: #0c0e12; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 3px #a08350, inset 0 1px 0 0 #c2a468, inset 0 -1px 0 0 #6b5632, inset 0 0 0 6px #0c0e12, inset 0 0 0 7px #6b5632, 0 12px 22px rgba(0, 0, 0, .55); }
 .kit-fig.final .kit-pix { position: absolute; left: var(--m); top: var(--m); width: calc(100% - 2 * var(--m)) !important; height: calc(100% - 2 * var(--m)) !important; }
 /* Figures are painted at different cuts (one whole, one cut at the thighs). Each fills the same rectangle, covering it, held at the top;
-   none is scaled to match another. .faces-right: the figure is shown mirrored (every figure is painted turned a little to the left, and
-   the player stands on the left of the stage and faces the enemy). */
-.kit-fig.final .kit-pix.final { background-position: 50% 0; } .kit-fig.final.faces-right .kit-pix { transform: scaleX(-1); }
+   none is scaled to match another. */
+.kit-fig.final .kit-pix.final { object-position: 50% 0; }
 .kit-fig.final::after { content: ''; position: absolute; inset: var(--m); pointer-events: none; box-shadow: inset 0 0 0 2px rgba(12, 14, 18, .9), inset 0 0 22px 5px rgba(10, 12, 16, .55); background: linear-gradient(to top, rgba(12, 14, 18, .72), transparent 24%), radial-gradient(ellipse 75% 75% at 50% 46%, transparent 58%, rgba(10, 12, 16, .34)); }
+/* the medium cut (a figure 110 to 190 points wide): a bar of two points, a channel, a hairline */
+.kit-fig.final.mid { --m: 6px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px #a08350, inset 0 1px 0 0 #c2a468, inset 0 0 0 4px #0c0e12, inset 0 0 0 5px #6b5632, 0 6px 12px rgba(0, 0, 0, .5); }
+.kit-fig.final.mid::after { box-shadow: inset 0 0 0 1px rgba(12, 14, 18, .9), inset 0 0 12px 3px rgba(10, 12, 16, .5); }
+/* The base under a painted person or a place: a block of the stage's stone, flush with the frame, that carries the name. The name stands at
+   the base's start; .foe turns the base round, so that the name stands at the frame's outer edge on the enemy's side. */
+.kit-fig .kf-base { display: none; }
+.kit-fig.final .kf-base, .kit-plate .kf-base { position: absolute; left: 0; right: 0; top: 100%; height: 36px; display: flex; align-items: center; gap: 10px; padding: 3px 12px 0; box-sizing: border-box; background: #1b1f26; white-space: nowrap;
+  box-shadow: 0 0 0 1px #07080a, inset 0 3px 0 0 #a08350, inset 0 4px 0 0 #6b5632, inset 0 -1px 0 0 #0b0c0f, 0 12px 20px rgba(0, 0, 0, .55); font: 600 14px/1 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--title); text-shadow: 0 1px 0 #000; }
+.kit-fig.final.foe .kf-base { flex-direction: row-reverse; }
+.kit-fig.final.mid .kf-base, .kit-plate.mid .kf-base { height: 26px; padding: 2px 9px 0; font-size: 11px; box-shadow: 0 0 0 1px #07080a, inset 0 2px 0 0 #a08350, 0 8px 14px rgba(0, 0, 0, .5); }
+.kit-fig.final.slight .kf-base, .kit-plate.slight .kf-base { display: none; }
+.kit-fig.final.named:not(.mid):not(.slight) { box-shadow: 0 0 0 1px #07080a, inset 0 0 0 3px #a08350, inset 0 1px 0 0 #c2a468, inset 0 -1px 0 0 #6b5632, inset 0 0 0 6px #0c0e12, inset 0 0 0 7px #6b5632; }
+.kit-fig.final.named.mid { box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px #a08350, inset 0 1px 0 0 #c2a468, inset 0 0 0 4px #0c0e12, inset 0 0 0 5px #6b5632; }
+.kit-fig .kf-base .bn { min-width: 0; overflow: hidden; text-overflow: ellipsis; } .kit-fig .kf-base .sp { flex: 1; }
 .kit-fig.final.slight { --m: 3px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px #a08350, inset 0 1px 0 0 #c2a468, 0 3px 7px rgba(0, 0, 0, .5); }
 .kit-fig.final.slight::after { box-shadow: inset 0 0 0 1px rgba(12, 14, 18, .9), inset 0 0 7px 2px rgba(10, 12, 16, .5); background: none; }
+/* A place in the Plate frame (Kit.plate): the same bar, channel and hairline as a person's, three cuts by size. */
+.kit-plate { --m: 9px; position: relative; display: inline-block; vertical-align: top; flex: none; background: #0c0e12; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 3px #a08350, inset 0 1px 0 0 #c2a468, inset 0 -1px 0 0 #6b5632, inset 0 0 0 6px #0c0e12, inset 0 0 0 7px #6b5632, 0 12px 22px rgba(0, 0, 0, .55); }
+.kit-plate.mid { --m: 6px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px #a08350, inset 0 1px 0 0 #c2a468, inset 0 0 0 4px #0c0e12, inset 0 0 0 5px #6b5632, 0 6px 12px rgba(0, 0, 0, .5); }
+.kit-plate.slight { --m: 3px; box-shadow: 0 0 0 1px #07080a, inset 0 0 0 2px #a08350, inset 0 1px 0 0 #c2a468, 0 3px 7px rgba(0, 0, 0, .5); }
+.kit-plate > .win { position: absolute; inset: var(--m); overflow: hidden; background: #0c0e12; } .kit-plate > .win > .kit-pix { display: block; } .kit-plate > .win > .tp { position: absolute; display: block; }
+.kit-plate > .win > .ov { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(12, 14, 18, .9), inset 0 0 22px 5px rgba(10, 12, 16, .55); background: radial-gradient(ellipse 120% 100% at 50% 45%, transparent 62%, rgba(10, 12, 16, .5)); }
+.kit-plate.mid > .win > .ov, .kit-plate.slight > .win > .ov { box-shadow: inset 0 0 0 1px rgba(12, 14, 18, .9), inset 0 0 10px 2px rgba(10, 12, 16, .5); }
+.kit-plate.none > .win { background: radial-gradient(circle at 50% 42%, #232934, #14171c 72%); }
+/* A thing as a tile ruled in the colour of its rarity (Kit.tile): a struck rule of three points (two under 70 points), a black line outside,
+   a dark line against the picture. Box shadows and one small drawing for the stones: nothing is filtered. */
+.kit-tile { position: relative; display: inline-block; vertical-align: top; flex: none; width: var(--s); height: var(--s); --rc: #a3a9b3; --rl: color-mix(in srgb, var(--rc) 70%, #fff); --rd: color-mix(in srgb, var(--rc) 62%, #000); --in: 3px; background: #0c0e12;
+  box-shadow: 0 0 0 1px #050608, inset 0 0 0 3px var(--rc), inset 0 1px 0 0 var(--rl), inset 0 -1px 0 0 var(--rd), 0 5px 10px rgba(0, 0, 0, .55); }
+.kit-tile.r1 { --rc: #6fa8f2; } .kit-tile.r2 { --rc: #f2c44e; } .kit-tile.r3 { --rc: #f06a2a; } .kit-tile.r4 { --rc: #6f43c8; --rl: #a987f2; --rd: #3a2180; }
+.kit-tile.z-s { --in: 2px; box-shadow: 0 0 0 1px #050608, inset 0 0 0 2px var(--rc), inset 0 1px 0 0 var(--rl), 0 3px 7px rgba(0, 0, 0, .55); }
+.kit-tile > .win { position: absolute; inset: var(--in); overflow: hidden; background: #0c0e12; } .kit-tile > .win > .kit-pix { display: block; } .kit-tile > .win > .tp { position: absolute; display: block; } .kit-tile > .win > .kit-pix.tpl { margin-left: calc((var(--s) - 2 * var(--in)) * -.71); }
+.kit-tile > .win > .ov { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(8, 9, 12, .92), inset 0 0 12px 2px rgba(8, 9, 12, .5); } .kit-tile.z-s > .win > .ov { box-shadow: inset 0 0 0 1.5px rgba(8, 9, 12, .92), inset 0 0 8px 1px rgba(8, 9, 12, .5); }
+.kit-tile.none > .win { display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, #232934, #14171c 72%); } .kit-tile .tl-letter { font: 600 calc(var(--s) * .42)/1 'Cinzel', serif; color: color-mix(in srgb, var(--rc) 70%, #6b7280); text-shadow: 0 1px 0 #000; }
+/* legendary: a boss at each corner in the rule's own metal, the stone between two studs set into the lower rule */
+.kit-tile .cb { position: absolute; width: 8px; height: 8px; z-index: 2; background: linear-gradient(135deg, var(--rl), var(--rc) 50%, var(--rd)); box-shadow: 0 0 0 1px #050608; } .kit-tile.z-s .cb { width: 6px; height: 6px; }
+.kit-tile .cb.a { left: -1px; top: -1px; } .kit-tile .cb.b { right: -1px; top: -1px; } .kit-tile .cb.c { left: -1px; bottom: -1px; } .kit-tile .cb.d { right: -1px; bottom: -1px; }
+.kit-tile svg.st { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); z-index: 3; overflow: visible; } .kit-tile.z-s svg.st { bottom: -6px; transform: translateX(-50%) scale(.78); transform-origin: 50% 100%; }
+.kit-tile svg.st .stud { fill: var(--rl); stroke: #050608; stroke-width: .7; } .kit-tile svg.st .bed { fill: #0c0e12; stroke: var(--rc); stroke-width: 1; }
+/* mythic: the rule is royal purple, a second line of opal runs inside it, a small stone sits on each corner */
+.kit-tile .opal { position: absolute; inset: calc(var(--in) + 1px); z-index: 2; border: 1.5px solid; border-image: linear-gradient(120deg, #86ead6, #d2b6fd 38%, #9a72ec 62%, #f0884a) 1; pointer-events: none; } .kit-tile.z-s .opal { border-width: 1px; inset: var(--in); }
+.kit-tile svg.cs { position: absolute; z-index: 3; overflow: visible; } .kit-tile svg.cs.a { left: -5px; top: -5px; } .kit-tile svg.cs.b { right: -5px; top: -5px; } .kit-tile svg.cs.c { left: -5px; bottom: -5px; } .kit-tile svg.cs.d { right: -5px; bottom: -5px; }
 /* no picture: an empty niche with a still shape in it */
 .kit-fig.noart { border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0; background: #14171c; box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 0 3px #8d7242, inset 0 0 0 5px #0c0e12, inset 0 0 0 6px #a08350, inset 0 0 0 7px var(--edge), 0 0 0 1px var(--edge), 0 10px 18px rgba(0, 0, 0, .7); overflow: hidden; }
 .kit-fig.noart::after { content: ''; position: absolute; left: 22%; right: 22%; top: 20%; bottom: 0; background: linear-gradient(#0b0c0f, #0b0c0f00 96%);
@@ -166,6 +204,35 @@ img.pix { image-rendering: pixelated; display: block; }
   linear-gradient(#d8b872, #d8b872) right 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d8b872, #d8b872) right 12px bottom 12px / 1px 9px no-repeat,
   linear-gradient(#d8b872, #d8b872) left 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d8b872, #d8b872) left 12px bottom 12px / 1px 9px no-repeat; }
 
+/* TABLET, the game's frame (.fr-tablet; the drafts' frame 3). A slab of dark stone with a chamfered edge; one line is cut into it and gilded,
+   and steps in at each corner. The window is 192 by 144 of the card's 216 by 304 (four to three), 12 from the left, the top and the right.
+   The foot of the window is a sill: a raised block of the same stone with stepped shoulders, which lies over the picture's foot and carries
+   the name; the groove under the name is filled with the colour of the kind. Cost and type sit in sockets cut into the slab. The sill is
+   the head of the panel, so it rises with a panel that long words make taller. */
+.cw.fw-tablet { border-radius: 2px; } .cw.fw-tablet.lit::before { border-radius: 4px; }
+.fF.fr-tablet { --cbg: #0b0d10; --gold: #cfae6a; --bz: var(--gold); border-radius: 2px; background: var(--tx-stone, none) 0 0 / 128px 128px, linear-gradient(170deg, #252a32, #1b1f26 45%, #15181d);
+  box-shadow: 0 0 0 1px #050608, inset 1.5px 1.5px 0 rgba(255, 255, 255, .1), inset -1.5px -1.5px 0 rgba(0, 0, 0, .6); }
+.cw.lit .fF.fr-tablet { --gold: #ff9a2a; }
+.fF.fr-tablet .c-art { left: 12px; top: 12px; width: 192px; height: 144px; } .fF.fr-tablet .c-win { width: 192px; height: 144px; box-shadow: 1px 1px 0 0 rgba(255, 255, 255, .09); background-color: #0c0e12; }
+.fF.fr-tablet .c-win .kit-pix:not(.final) { width: 192px !important; height: 192px !important; }
+/* the shadow the frame throws on the picture: no line */
+.fF.fr-tablet .c-win::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 5px 8px -3px rgba(0, 0, 0, .7), inset 5px 0 8px -4px rgba(0, 0, 0, .5); }
+.fF.fr-tablet .c-frame svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; } .fF.fr-tablet .c-frame path { fill: none; }
+.fF.fr-tablet .f-hi { stroke: rgba(255, 255, 255, .11); stroke-width: .8; } .fF.fr-tablet .f-cut { stroke: #040506; stroke-width: 3; } .fF.fr-tablet .f-au { stroke: var(--gold); stroke-width: 1.4; }
+.fF.fr-tablet .c-cost, .fF.fr-tablet .c-tico, .fF.fr-tablet .c-set { z-index: 5; }
+.cw .fF.fr-tablet .c-cost, .cw.foe .fF.fr-tablet .c-cost, .cw.foe .fF.fr-tablet .c-cost.grd, .cw .fF.fr-tablet .c-cost.none { left: 3px; top: 3px; width: 36px; height: 36px; box-shadow: 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
+.fF.fr-tablet .c-tico { right: 3px; top: 3px; background: linear-gradient(135deg, color-mix(in srgb, var(--kd) 86%, #fff), var(--kd) 55%, color-mix(in srgb, var(--kd) 70%, #000)); box-shadow: 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
+.fF.fr-tablet .c-panel { left: 12px; right: 12px; bottom: 12px; min-height: 149px; max-height: 266px; padding: 5px 5px 31px; --seam: 13px; background: linear-gradient(transparent 13px, var(--cbg) 13px); box-shadow: 1px 1px 0 0 rgba(255, 255, 255, .08); }
+.fF.fr-tablet .c-panel::before, .fF.fr-tablet .c-panel::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 30px; z-index: -1; box-shadow: none; }
+.fF.fr-tablet .c-panel::before { background: #050608; clip-path: polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 8px, 100% 8px, 100% 100%, 0 100%, 0 8px, 10px 8px); }
+.fF.fr-tablet .c-panel::after { clip-path: polygon(11.2px 1.2px, calc(100% - 11.2px) 1.2px, calc(100% - 11.2px) 9.2px, 100% 9.2px, 100% calc(100% - 1.2px), 0 calc(100% - 1.2px), 0 9.2px, 11.2px 9.2px);
+  background: linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .2)) 50% 1.2px / calc(100% - 22px) 1px no-repeat, linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .2)) 0 9.2px / 11px 1px no-repeat, linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .2)) 100% 9.2px / 11px 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--k) 82%, #0c0e12), color-mix(in srgb, var(--k) 82%, #0c0e12)) 50% 25px / 140px 1.3px no-repeat, linear-gradient(#040506, #040506) 50% 24.3px / 141px 2.6px no-repeat,
+    var(--tx-stone, none) 40px 20px / 128px 128px, linear-gradient(#2c323b, #20242b); }
+.fF.fr-tablet .c-name { height: 18px; margin: 1px 18px 13px; padding: 0; text-shadow: 0 1px 0 rgba(0, 0, 0, .95), 0 -1px 0 rgba(255, 255, 255, .07); } .fF.fr-tablet.len6 .c-name { margin-bottom: 7px; } .fF.fr-tablet.len6 .c-panel { padding: 5px 5px 24px; } .fF.fr-tablet.len6 .c-type { bottom: 25px; } .fF.fr-tablet.len6 .c-text { line-height: 1.17; }
+.fF.fr-tablet .c-type { bottom: 27px; } .fF.fr-tablet .s-mask { fill: #171a20; stroke: #171a20; stroke-width: 1.8; } .fF.fr-tablet .s-bez { stroke-width: 1.4; }
+/* (the plain frame's rarity rules do not hold here: on the Tablet a card's rarity is the colour of its name and its stone) */
+.fF.fr-tablet .c-art::after { content: none; } .fF.fr-tablet .c-corn { display: none; }
 /* ---------- what a card can look like ---------- */
 .cw { border-radius: 5px; } .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge); }
 /* A card whose condition holds right now is lit: a bright warm frame round its own, brighter than "can be played", and apart from it (a lit card
