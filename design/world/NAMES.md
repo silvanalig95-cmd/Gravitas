@@ -3,7 +3,7 @@
 > Belongs to `LORE.md`. The premise is not chosen: this assumes premise A. **[B]**, **[C]**, **[BC]** mark what would change under B, *the long winter*, or C, *the dead king’s claim*. A number in brackets is a site or land of the map.
 
 1. **The register** (95 names): what may be used, and what is already taken. Look here before inventing a name.
-2. **Bosses that need a fixed seat** (for the builders).
+2. **Bosses with a fixed seat**.
 3. **The proposals** (170 rows): every legendary and mythic thing, every boss, every gatekeeper. Of these, 12 are tied to a place or person of the map today, 65 partly, 93 not at all.
 4. **What stays generic.**
 
@@ -36,7 +36,7 @@ These are names, flavour lines, and picture subjects only. Rules texts are untou
 | Saint Cyneburh | saint | Saint Cyneburh’s (1015) | Took land instead of a husband. Her statue weeps. | map |
 | The King Under the Hill | a dead king | Chalk Barrow (1678) | Lends gold. Debtors go on paying after death. | game |
 
-### The Free Towns of Marrowric
+### The League of Lychbridge
 
 | Name | What | Where | Known for | From |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ These are names, flavour lines, and picture subjects only. Rules texts are untou
 | The eight wardens | an oath | High Hall (1278) | Swore to Aldric. It held a hundred and forty years. | new [C] |
 | Hereward | person, dead knight | High Hall (1278) | Never relieved. | new [C] |
 | Brihtnoth | person, dead knight | Slatehall (1238) | The same. | new [C] |
-| Sighelm | person, dead knight | the Hall at High (777) | The same. | new [C] |
+| Sighelm | person, dead knight | the Briar Hall (777) | The same. | new [C] |
 | The Free Company | company | Ironwall (1815) | Hired by three kings and paid by none. | game |
 | Harold | person, its captain | Ironwall (1815) | Writes about the money. | new |
 | Redham | town | Redham (2379) | Founded by deserters. | map |
@@ -160,16 +160,16 @@ These are names, flavour lines, and picture subjects only. Rules texts are untou
 
 **Free names, not yet given to anybody.** Take from here, then add the person above. *Men:* Eadwig, Wulfstan, Beornhelm, Oswald, Aethelwin, Hygelac, Cuthbert, Wiglaf. *Women:* Leofrun, Hereswith, Godgifu, Wulfrun, Tette, Aelfthryth, Edburga, Hildeth. *Reavers, from over the water:* Thorgar, Sweyn, Ulf, Sigrid, Gunnhild, Asa. *Badges in use:* stag (Sorrowric), raven (Yarrowmark), eagle (Aldricmark), badger (Brockmere), boar (the Barrow-King). *A nickname* is a trade, a place, or a fault, never praise: the Lame, the Ox, of Larkwell.
 
-## 2. Bosses that need a fixed seat
+## 2. Bosses with a fixed seat
 
-Today the lord of a land is dealt anew each run from a list for its kind of land. A named person has to be found where the rumours say. These need their seat fixed to them, which is a change for the builders (`LORE.md`, open choice 4). Elsewhere the same enemy keeps its plain name.
+A named person has to be found where the rumours say. These bosses hold the seat named here in every run and are met nowhere else, and every town of their realm knows them. The list the map is baked with is `HAND` in `play/game/make-world.js`. For a boss that is in the catalogue only, the seat is kept there already and takes effect when the boss is built. The lord of every other land is dealt anew each run from a list for its kind of land. In the game the bosses still have their plain names.
 
 | Boss | Seat | Kind of land | In the build |
 |---|---|---|---|
 | The Ferryman of Yew Sound | Boar Staithe (352) | ferry | yes |
 | The Deacon of Kiteminster and His Choir | Kiteminster (943) | pilgrim road | yes |
 | Aldhelm, the Flayed Prior | Grim Priory (1918) | pilgrim road | yes |
-| Saint Wystan, the Pale Saint | Hazel Priory (672) or Saint Sigeric’s (1393) | pilgrim road | yes |
+| Saint Wystan, the Pale Saint | Hazel Priory (672) or Saint Sigeric’s (1393), dealt anew each run | pilgrim road | yes |
 | Saint Cyneburh, the Weeping Saint | Saint Cyneburh’s (1015) | pilgrim road | yes |
 | The Ashen Host of Sorrowstow | Stone Camp (390) | battlefield | yes |
 | The Hierophant of the Scar Stones | The Scar Stones (1580) | standing stones | yes |
@@ -183,10 +183,10 @@ Today the lord of a land is dealt anew each run from a list for its kind of land
 | Wigmund, the King’s Champion | Oakgarth (1247) | market town | catalogue only |
 | Ormund, the Hollow King | High Hall (1278) | fallen hall | catalogue only |
 | Waltheof, the Last Lord | Iron Ring (2194) | standing stones | catalogue only |
-| The Black Pilgrimage of Stagcross Way | Eagle Priory (2252) | pilgrim road | catalogue only |
+| The Black Pilgrimage of the Way of Ashes | Eagle Priory (2252) | pilgrim road | catalogue only |
 | Tola of Heronhithe, the Bog-Witch | Heronhithe (475) | ferry | catalogue only |
 
-High Hall holds two: Ormund in the chair, once he is in the build, and Hereward at the door. Until then Hereward is the lord there.
+High Hall holds two: Ormund in the chair, once he is in the build, and Hereward at the door. Until then Hereward is the lord there, and the Hollow King has no seat in `HAND`.
 
 In the tables below, *pin* gives that seat. *Seat* means the enemy takes a name from wherever it stands (*the Champion of Ormbrook*). *Roams* means a person who may turn up anywhere. *A kind* stays a kind of enemy. *Person* and *band* stand at one gate or road, and matter only there.
 
@@ -230,7 +230,7 @@ Prize cards (↳) have no flavour line today.
 
 | Now | Tied to the world now | Proposal | New line | Picture shows | Where, premise |
 |---|---|---|---|---|---|
-| **The Revenant Knight**, boss<br>“His lord is two hundred years dead. Nobody has relieved the watch.” | partly | **Hereward, the Revenant Knight**. High Hall (1278). His fellows: Brihtnoth at Slatehall (1238), Sighelm at the Hall at High (777). One king posted all three. | Hereward was to guard the door until relieved. The king died that night, two hundred years ago. | A knight in a roofless doorway, frost on the mail | seat [C] |
+| **The Revenant Knight**, boss<br>“His lord is two hundred years dead. Nobody has relieved the watch.” | partly | **Hereward, the Revenant Knight**. High Hall (1278). His fellows: Brihtnoth at Slatehall (1238), Sighelm at the Briar Hall (777). One king posted all three. | Hereward was to guard the door until relieved. The king died that night, two hundred years ago. | A knight in a roofless doorway, frost on the mail | seat [C] |
 | ↳ **Overhand of the Dead**, Legendary prize card<br>*no line today* | partly | *Name stays.* Hereward, the Revenant Knight. | Two hundred years at one door, and one blow. It has not changed. | A knight in a roofless doorway, sword raised over his head | [C] |
 | **The Ferryman**, boss<br>“He remembers every fare. He has had the time.” | partly | **The Ferryman of Yew Sound**. The crossing from Mire Ferry (492) to Boar Staithe (352). | He has rowed Yew Sound since before there was a Bishop. He remembers every fare. | A man with a pole on a flat boat, yews behind him | pin 352 |
 | **The Reeve’s Champion**, boss<br>“Paid by the town to lose to nobody from out of it.” | no | **Offa, Champion of Stagbridge**. Stagbridge (1192). Other towns have their own: *the Champion of Ormbrook*. | Stagbridge pays Offa by the year. He has never lost to a stranger, and the judges are local. | A big man in a town’s colours on trodden sand | seat |
@@ -270,7 +270,7 @@ Prize cards (↳) have no flavour line today.
 | **The Bone-Saint**, boss<br>“Hands still joined. Whatever it prays to has begun to answer.” | partly | **Saint Werburh, the Bone-Saint**. Stag Undercroft (266), the Barrow Realm. | For thirty years they asked her to make the earl lie down. She has got up to see about it. | A skeleton in a saint’s robe, hands joined, reliquary open behind her | pin 266 [C] |
 | ↳ **The Reliquary Opens**, Legendary prize card<br>*no line today* | partly | **Saint Werburh’s Reliquary**. Saint Werburh, Stag Undercroft (266). | Saint Werburh’s, at Stag Undercroft. It had been sealed with lead. | A house-shaped reliquary, its doors standing open | [C] |
 | ↳ **Benediction of Bone**, Legendary prize card<br>*no line today* | partly | **Saint Werburh’s Blessing**. The same. | For thirty years they prayed to her at Stag Undercroft. She answered. | A robed skeleton with joined hands, candles all round it | [C] |
-| **The Barrow-King**, boss<br>“He was buried with his court. They were not asked.” | yes | **Cenric, the Barrow-King**. The Winter Minster (13). The Pale King of the map. | Cenric had his household walled in with him. It was a famine winter, and his son did not argue. | A crowned dead earl at a table, a boar on his shield | pin 13 [C] |
+| **The Barrow-King**, boss<br>“He was buried with his court. They were not asked.” | yes | **Cenric, the Barrow-King**. The Winter Minster (13). The Barrow King of the map. | Cenric had his household walled in with him. It was a famine winter, and his son did not argue. | A crowned dead earl at a table, a boar on his shield | pin 13 [C] |
 | ↳ **Tribute**, Legendary prize card<br>*no line today* | partly | **The Earl’s Rent**. Earl Cenric, the Barrow-King. | Due every tally day at Hollowness. Cenric gives a receipt. | Old silver counted into rows on a stone table | [C] |
 
 Four more hedge knights, so that no two seats have the same one: **Tilbert of Longwell**, whose lord sold the manor with him in it. **Wulfric of Thornton**, who fought on the holy day and has not been to a church since. **Brand of Larkham**, a younger son with an older brother in good health. **Hakon the Short**, who came with the reavers and did not like boats.
@@ -349,8 +349,8 @@ Their prize cards are already in the build.
 | **The Last Lord**, boss<br>“He holds a county of ash, and holds it well.” | partly | **Waltheof, the Last Lord**. The Cinder Barrows, Iron Ring (2194). | Earl Waltheof’s county is the Cinder Barrows. He was offered a better one and would not move. | An old lord in burned colours on a cinder hill | pin 2194 |
 | ↳ **Command**, Legendary prize card<br>*no line today* | no | **Waltheof’s Order**. Earl Waltheof of the Cinder Barrows. | Earl Waltheof has nine men and a county of ash. They still salute. | An old lord on a cinder hill, nine men in line behind him |  |
 | ↳ **The Standard**, Legendary prize card<br>*no line today* | no | **The Cinder Banner**. The same, at Iron Ring (2194). | Not carried for thirty years. It went up at Iron Ring in the spring. | A scorched banner over a ring of stones |  |
-| **The Black Pilgrimage**, boss<br>“Ten thousand penitents, walking to a shrine that burned a century ago.” | partly | **The Black Pilgrimage of Stagcross Way**. Eagle Priory (2252). They walk to Saint Hild’s shrine. | They are walking to Saint Hild’s shrine in the Cinder Barrows. It burned a hundred years ago. | A column in black that fills the road | pin 2252 |
-| ↳ **Trample**, Legendary prize card<br>*no line today* | partly | *Name stays.* The Black Pilgrimage on Stagcross Way. | On Stagcross Way they do not stop for anybody who falls. | A long column in black on a grey road, no faces |  |
+| **The Black Pilgrimage**, boss<br>“Ten thousand penitents, walking to a shrine that burned a century ago.” | partly | **The Black Pilgrimage of the Way of Ashes**. Eagle Priory (2252). They walk to Saint Hild’s shrine. | They are walking to Saint Hild’s shrine in the Cinder Barrows. It burned a hundred years ago. | A column in black that fills the road | pin 2252 |
+| ↳ **Trample**, Legendary prize card<br>*no line today* | partly | *Name stays.* The Black Pilgrimage on the Way of Ashes. | On the Way of Ashes they do not stop for anybody who falls. | A long column in black on a grey road, no faces |  |
 | **Your Own Dead**, boss<br>“You know the walk. You know the sword.” | partly | *Name stays.* Your last character, buried at Candle Abbey (683). | The nuns at Candle Abbey buried you. They will show you where, if you ask. | Your last character’s figure, earth on the clothes | roams |
 | ↳ **The Sword You Carried**, Mythic prize card<br>*no line today* | partly | *Name stays.* Your last character, buried at Candle Abbey (683). | Abbess Mildred found it with somebody. Your name was on the grip. | A sword with earth on it, laid on a white cloth |  |
 | ↳ **You Know the Walk**, Legendary prize card<br>*no line today* | partly | *Name stays.* The same. | The nuns at Candle Abbey said they had buried you. They were sure. | A nun at a gate, pointing, a filled grave behind her |  |
@@ -394,7 +394,7 @@ Planned in `design/world/rewards.js`.
 | **The Headsman’s Axe**, Legendary gear<br>“It was never meant for anyone who could move.” | no | **The Headsman’s Axe of Stagbridge**. Stagbridge. | From the yard at Stagbridge. It was never meant for anyone who could move. | A broad axe, centred, upright |  |
 | **Sword of Justice**, Legendary gear<br>“Blunt at the tip. It was never made to thrust.” | no | *Name stays.* King Sigeric the Younger and his mother. | Carried in front of King Sigeric when he signs. His mother chose the blunt one. | A square-tipped sword on a cushion |  |
 | **Even-Hand**, Mythic gear<br>“The Justiciar’s sword. It has never struck first, and never failed to answer.” | partly | *Name stays.* Swithun, justiciar of the old circuit. | Swithun rode the king’s circuit with it for forty years, and never struck first. | A plain sword, balanced flat on a stand |  |
-| **The Restless Boots**, Legendary gear<br>“Cut from the last man of the Black Pilgrimage. He was still walking.” | partly | *Name stays.* The Black Pilgrimage, Stagcross Way. | Off a man on Stagcross Way. He had been dead since spring, and was still walking. | A pair of boots worn through, standing apart as if in step |  |
+| **The Restless Boots**, Legendary gear<br>“Cut from the last man of the Black Pilgrimage. He was still walking.” | partly | *Name stays.* The Black Pilgrimage, the Way of Ashes. | Off a man on the Way of Ashes. He had been dead since spring, and was still walking. | A pair of boots worn through, standing apart as if in step |  |
 | **Torc of the Ring-Giver**, Legendary gear<br>“A lord gives rings. That is what a lord is.” | no | **Cenric’s Torc**. Earl Cenric. | Earl Cenric gave it to the man who walled him in. | A heavy twisted torc with boar’s-head ends | [C] |
 | **The Face-Glass**, Mythic gear<br>“The One Who Wears Your Face carried a mirror. Now you know why.” | partly | *Name stays.* The inn at Thorness. | It was in the room you had at Thorness, turned to the wall. | A dark hand-mirror, nothing in it |  |
 | **Dead Lord’s Banner**, Legendary relic<br>“His men will follow it. So will the men who killed him.” | no | **Earl Leofric’s Banner**. Sable Lea. | Earl Leofric’s raven. His men will follow it, and so will the men who killed him. | A torn raven banner on a spear |  |

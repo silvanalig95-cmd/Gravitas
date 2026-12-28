@@ -23,7 +23,7 @@ Written on 2026-12-28. All work except the fight screen was paused on that day s
 | Enemy rounds, answers to long turns, Backstab | **Done and committed** (a732dac, 4586cfc, b3c45ff) | section below |
 | Art Studio 0.3.0 | **Done and committed**; not yet run on Windows | section below |
 | Card picture prompts for the schools beyond the common cards | Not started, waits for a trial | section below |
-| Map follow-ups: fixed seats for named bosses, map names, removal of the old flow, thin pools | **Running** | section below |
+| Map follow-ups: fixed seats for named bosses, map names, removal of the old flow, thin pools | **Done and committed**; rules in `play/game/MAP.md` | section below: what is left |
 | Gathered small notes | Open | section below |
 
 ## Fight screen (done)
@@ -62,7 +62,10 @@ The trial before more prompts are written: six cards (Strike, Guard, Hold Fast, 
 
 ## Map follow-ups
 
-- Remove the old roads-and-places flow from `run.js` and move `sim.js`, `check-events.js` and `screens.test.js` to the map.
+- **Balance of the far seats** (a decision for the designer): enemies grow 1 level every 12 days, so the northern seats are met at level 11 to 17. The plain test bot wins 0 to 5 % there with the Sworn and the Penitent, 70 to 88 % with the Sellsword. Near the starts every seat is fair (77 to 100 %). The bots are only a rough stand-in for a grown deck.
+- Realms do not weight the enemies yet. Proposal: about 1 fight in 3 inside a realm comes from a list of its own, and the realm panel says so.
+- Only about 8 bosses without a seat share 65 free seats; more bosses help most.
+- After a name on the map changes: `node design/world/make-concordance.js`, then `node design/world/make-maps.js realms` and `lands`.
 - Followers without a pixel figure; generator extras; balance (the test bot dies in 8 of 8 runs).
 - Camping costs only 2 days. The designer asked whether it has a downside. Proposal: errand deadlines make days matter; if that is not enough, supplies.
 - Ideas shown to the designer and not yet judged: a world that visibly declines on the map, a chronicle kept between runs, opposed realms and lords as givers of errands, trade, followers sent on errands, a holding.

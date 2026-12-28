@@ -1,9 +1,10 @@
-// Gravitas — the screens of a run: the title, the roads, a place and what happens in it, and the end.
-// RunView.start(el, { data, art, saves, store }) runs the whole game in el. `saves` keeps runs on the map (version 2 of a saved game), `store` runs
-// through places (version 1): each is { load, save, clear }, and saves.old() says whether a run of version 1 lies there. Every rule is asked of Run and Fight; nothing is decided here.
+// Gravitas — the screens of a run: the title, the map with what happens on it, and the end.
+// RunView.start(el, { data, art, saves, store }) runs the whole game in el. `saves` keeps the run: { load, save, clear, old }. saves.old() says whether a run
+// of version 1 of the game lies there, which had no map and cannot be continued: `store` is where it lies, and it is cleared when a new run begins.
+// Every rule is asked of Run and Fight; nothing is decided here.
 // What a choice gives and costs is asked of Run.gives and drawn as tiles: the same tiles on an option of an event, on a door, on an
 // offer of a service and on a result. Load fight.js, run.js, the data, kit.js and fight-view.js first.
-// The sheets do not belong to the walk through a place. Any screen can have one laid over it, by name:
+// The sheets do not belong to the map. Any screen can have one laid over it, by name:
 //   GAME.open({ event }, done) · GAME.open({ doors }, done) · GAME.open({ service, offers }, done) · GAME.open({ reward }, done) · GAME.open({ cards }, done)
 //   GAME.open({ gear }, done) (all as Run.open takes them) and GAME.open({ character: true }, done). `done(choices, S)` is called when all of it is closed.
 //   GAME.journal(on) shows or hides the journal of the promises held, over the map. The key J does the same.
@@ -13,7 +14,6 @@
 'use strict';
 const doc = root.document, K = root.Kit, esc = K.esc;
 const DESIGN = { w: 1600, h: 900, minW: 1600, minH: 880 };   // the layout is 1600 wide; smaller windows scale it down whole
-const NODE = { gate: ['fight', 'The gate'], fight: ['fight', 'A fight'], boss: ['skull', 'The way out'], door: ['doors', 'Three doors'], service: ['shop', 'A service'], unknown: [null, 'Unknown'], gone: ['tick', ''] };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // ---------------------------------------------------------------------------------------------------- symbols of these screens
@@ -21,7 +21,6 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const ic = (n, cls) => K.icon(n, cls);
 const SLOT_IC = { hand: 'hand', off: 'guard', body: 'mail', feet: 'feet', charm: 'charm', pack: 'pack' };
 const schoolIc = id => K.icons['s-' + id] ? 's-' + id : 's-common';
-const skulls = n => `<span class="skulls"${K.tip({ h: 'Danger', t: ['1 skull: a fight a fresh character should win.', '3 skulls: a fight that can kill you.'][n > 2 ? 1 : 0] })}>${[0, 1, 2].map(i => ic('skull', i < n ? '' : 'off')).join('')}</span>`;
 // a price or a gain written in words gets its symbol: "4 coin", "3 Health", "1 Nerve"
 const WORD = { coin: ['coin', 'k-coin', 'coin'], body: ['body', 'k-body', 'Health'], health: ['body', 'k-body', 'Health'], nerve: ['nerve', 'k-nerve', 'Nerve'] };
 const marked = html => html.replace(/(^|[\s(>])(\d+) (coin|Body|Health|Nerve)\b/g, (m, a, n, w) => { const s = WORD[w.toLowerCase()]; return `${a}${ic(s[0], s[1])} <b class="num">${n}</b> ${s[2]}`; });
@@ -45,16 +44,13 @@ K.tip.use(spec => { const D = LIVE.D, S = LIVE.S(); if (!D || !spec || typeof sp
   return null; });
 
 function start(el, opts) {
-  const R = root.Run, X = root.Fight, D = opts.data, A = opts.art || (() => null), none = { load: () => null, save() {}, clear() {} }, v1 = opts.store || none, v2 = opts.saves || none;
-  // Saves. A run on the map is kept by the page's `saves`, a run through places by its `store`. Where there is a map, only runs on the map are played.
-  const mapRuns = () => !!(R.D.world && R.D.land && root.MapView), keeper = s => (s ? s.map : mapRuns()) ? v2 : v1;
-  const store = { load: () => keeper(null).load(), save: s => { if (s) keeper(s).save(s); }, clear: () => keeper(S).clear() };
-  let S = null, fight = null, ui = { sel: null, sheet: null, hero: Object.keys(D.heroes)[0], seen: null, moving: false, target: null, said: null, promise: null, giving: null };
+  const R = root.Run, X = root.Fight, D = opts.data, A = opts.art || (() => null), none = { load: () => null, save() {}, clear() {} }, store = opts.saves || none, old1 = opts.store || none;   // a run of version 1 is never loaded: old1 is only cleared
+  const mapRuns = () => !!(R.D.world && R.D.land && root.MapView);
+  let S = null, fight = null, ui = { sheet: null, hero: Object.keys(D.heroes)[0], seen: null, moving: false, target: null, said: null, promise: null, giving: null };
   const mapEl = doc.createElement('div'); mapEl.className = 'rv-map'; mapEl.style.display = 'none'; el.appendChild(mapEl);   // the map lies under every other screen
   const rv = doc.createElement('div'); rv.className = 'rv'; el.appendChild(rv);
   K.config({ art: opts.art, state: () => S }); if (D.glossary && K.learn) K.learn(D.glossary);   // the words of the game, so that every term explains itself
   LIVE.D = D; LIVE.S = () => S; LIVE.slots = R.SLOTS;
-  const danger = id => { const f = D.foes[id]; return f ? Math.max(1, Math.min(3, f.stage || 1)) : 0; };
   const fig = (id, mul, o) => K.figure(id, mul, o);
   const gl = key => K.gloss(key) ? key : null;   // a word explains itself where the glossary holds it
   const cardsOf = G => [].concat(G.card || [], G.cards || []).filter(id => X.CARDS[id]);
@@ -77,7 +73,7 @@ function start(el, opts) {
     return `<span class="tl t${o.dim ? ' dim' : ''}"${K.tip(Object.assign({ rvTrait: id, t: o.t }, c ? { card: c } : null))}><span class="sq">${ic('trait')}${o.tag ? `<i class="tg">${o.tag}</i>` : ''}</span><span class="cap">${esc(G.name)}</span></span>`; };
   const schoolTile = (id, t) => { const G = D.schools[id]; return G ? `<span class="tl s sc-${esc(id)}"${K.tip({ rvSchool: id, t })}><span class="sq">${ic(schoolIc(id))}</span><span class="cap">${esc(G.name)}</span></span>` : ''; };
   const group = (head, body, cls, tip) => `<span class="grp${cls ? ' ' + cls : ''}"><span class="gh"${K.tip(tip)}>${head}</span><span class="gbody">${body || '<span class="nil">Nothing</span>'}</span></span>`;
-  const CARRY = { noGate: 'No fight at the next gate', gateIdle: 'A slow start at the next gate', noHeal: 'No healing', noDread: 'No Dread' }, CARRY_MAP = { noGate: 'The next enemy lets you pass', gateIdle: 'A slow start for your next enemy', noHeal: 'No healing', noDread: 'No Dread' };
+  const CARRY = { noGate: 'The next enemy lets you pass', gateIdle: 'A slow start for your next enemy', noHeal: 'No healing', noDread: 'No Dread' };
   // one thing of the list Run.gives returns
   function tile(it) { const n = it.n, sg = K.signed, val = (sym, kc, num, cap, word) => box(`v ${kc}${it.bad ? ' bad' : ''}`, `${ic(sym)}<b>${num}</b>`, cap, { h: cap, t: it.text, words: word && gl(word) ? [word] : undefined });
     const sign = (sym, cap, cls, tag) => box(`i${cls ? ' ' + cls : ''}${it.bad ? ' bad' : ''}`, ic(sym), esc(cap), { h: cap, t: it.text }, tag);
@@ -106,7 +102,7 @@ function start(el, opts) {
       case 'mend': { const name = it.id === 'any' ? 'Burden' : (X.CARDS[it.id] || { name: it.id }).name; return sign('mend', n === 'all' ? `Every ${name}` : `${n} ${name}${n === 1 ? '' : 's'}`, 'good', 'Removed'); }
       case 'schools': return sign('s-any', 'A new school');
       case 'school': return it.id ? schoolTile(it.id, it.text) : sign('s-any', 'A new school');
-      case 'carry': return sign('flag', (S && S.map ? CARRY_MAP : CARRY)[it.id] || 'At the next place');
+      case 'carry': return sign('flag', CARRY[it.id] || 'Something you carry with you');
       case 'reveal': return sign('sight', it.level >= 3 ? `What ${plural(n, 'site')} ${n === 1 ? 'holds' : 'hold'}` : `${plural(n, 'site')} shown on the map`, 'good');
       case 'fight': { const f = it.foe && D.foes[it.foe], cap = it.none ? 'No fight' : f ? f.name : 'A fight', t = [it.text].concat(it.rules || []);
         const me = f ? pic('fo bad', 'enemy', it.foe, cap, { rvFoe: it.foe, t }) : box(`i fo${it.none ? '' : ' bad'}`, ic(it.none ? 'none' : 'fight'), esc(cap), { h: cap, t });
@@ -259,15 +255,16 @@ function start(el, opts) {
     if (v.done) { if (d && (town || service)) { out.text = `${d.holds} You have been here, and you can enter again.`; if (d.title && !s.name) out.title = d.title; } return out; }
     // ---- the kind is known ----
     if (foe) { if (v.kind === 'lord' && lordDown) out.notes.push({ text: 'The lord of this land is beaten. Nobody holds this seat.', good: true });
-      else out.notes.push({ text: v.kind === 'lord' ? 'The fight begins when you arrive. You cannot yield to the lord of a land.' : 'The fight begins when you arrive. If you yield, you go back to the site you came from, and the enemy stays here.', bad: true });
-      if (v.kind === 'lord' && !lordDown && P && P.twist) out.notes.push({ text: P.twist, html: K.lines(P.twist) }); }
+      else out.notes.push({ text: v.kind === 'lord' ? `You arrive at the gate${v.level < 3 ? ', and there you see who holds the seat and at what level. You' : '. There you'} may turn back. Once you are in, you cannot yield to the lord of a land.` : 'The fight begins when you arrive. If you yield, you go back to the site you came from, and the enemy stays here.', bad: true });
+      if (v.kind === 'lord' && !lordDown && P && P.twist) out.notes.push({ text: P.twist, html: K.lines(P.twist) });
+      if (v.named && !lordDown) out.notes.push({ text: 'This lord holds this seat in every run.' }); }
     if (town && !S.map.told[s.id]) { const r = R.KNOW[s.sub] || R.KNOW.village; out.notes.push({ text: r.text, good: true }); }
     if (v.kind === 'event' && v.sub === 'door' && v.level < 3) out.notes.push({ text: 'You may leave the door shut and come back later.' });
     if (v.kind === 'crossing' && v.level < 3) out.notes.push({ text: 'A crossing asks a toll, or a guard bars the way. Once you have paid or won, you cross freely for the rest of the run.' });
     if (v.level < 3 || !d) return out;
     // ---- what the site holds is known ----
     out.text = d.holds || undefined; if (v.kind === 'event' && d.holds) out.said = K.lines(d.holds, { tips: false, cls: 'mv-say' }); if (d.title && !s.name) out.title = d.title;
-    if (foe && !(v.kind === 'lord' && lordDown) && d.foe) { const T = d.term && D.terms.find(t => t.id === d.term), lvl = hunt ? hunt.level : (d.level || 0) + grown;
+    if (foe && !(v.kind === 'lord' && lordDown) && d.foe) { const T = d.term && D.terms.find(t => t.id === d.term), lvl = hunt ? hunt.level : v.foeLevel;
       out.rows.push(['Enemy', hunt ? `${foeName(hunt.foe)} <i>${esc(hunt.band || '')}</i>` : foeName(d.foe)], levelRow(lvl - grown, grown)); if (T && !hunt) out.rows.push(['Condition', `<span class="thing"${K.tip({ h: T.name, k: 'A condition on this fight', t: T.rule || T.line })}>${esc(T.name)}</span>`]);
       out.rows.push(['A win pays', paysWords(d.pays, lvl)]); }
     else if (town || service) out.holds = (d.shops || []).map(x => ({ name: x.name, text: x.holds, good: x.sort === 'healer' || x.sort === 'rest' }));
@@ -302,10 +299,13 @@ function start(el, opts) {
       ${ui.said ? `<div class="rv-said">${ui.said.lead ? `<b>${esc(ui.said.lead)}</b>` : ''}${ui.said.html}</div>` : ''}`; }
   // a town: its services, each of which opens its own sheet, and what the town has told
   const favourLine = f => `<p class="favline">${ic('favour')}<span>Favour with <b>${esc(f.name)}</b>:</span> ${favourVal(f)}</p>`;
+  // the lords every town of a realm knows: who, where, how strong now, and how far. The kind of site and its way are on the map from then on
+  function lordRows(M) { const l = S.map ? R.lordsKnown(S, M.site) : []; if (!l.length) return ''; const say = x => `<span class="tlord${x.down ? ' down' : ''}"><b>${x.down ? esc(x.title) : foeName(x.foe)}</b><span>${esc(x.name)}, in ${esc(x.land)}</span>${x.down ? '<i>Beaten</i>' : `<i>level ${x.level}</i>`}<i>${x.days == null ? 'No way' : x.past.length ? `<span class="term"${K.tip({ h: plural(x.days, 'day'), t: `Every way to ${x.name} leads through the seat of another lord. The shortest way leads through ${x.past.join(' and ')}.` })}>${plural(x.days, 'day')}</span>` : plural(x.days, 'day')}</i></span>`;
+    return `<div class="tlords"><span class="t-label term"${K.tip({ h: 'Lords known here', t: [R.KNOW.lords.text, 'The level is the level of the lord today. The days are the shortest way from this town.'] })}>Lords known here</span>${l.map(say).join('')}</div>`; }
   function townSheet(M) { const B = S.map ? R.boardOf(S, M.site) : null, size = { village: 'A village', town: 'A town', city: 'A city' }[M.size] || 'A town', m = S.me;
     return sheet('town', `<div class="ehead"><div><div class="t-label">${size}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', m.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${m.body} / ${m.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
       ${B && B.favour ? favourLine(B.favour) : ''}
-      <div class="tknows"><span class="t-label term"${K.tip({ h: `What ${size.toLowerCase()} knows`, t: M.rule })}>What the town knows</span><p>${esc(M.said || '')}</p></div>
+      <div class="tknows"><span class="t-label term"${K.tip({ h: `What ${size.toLowerCase()} knows`, t: M.rule })}>What the town knows</span><p>${esc(M.said || '')}</p>${lordRows(M)}</div>
       <div class="tshops">${B ? `<button type="button" class="tshop board" data-do="board"><span class="tface">${ic('promise')}</span><span class="tbody"><span class="t-label">The board of the town</span><b>${B.offers.length ? plural(B.offers.length, 'errand') : 'No errand now'}</b><i>What the town asks of a traveller, and what it pays.</i><span class="tholds">${[...new Set(B.offers.map(v => v.name))].join(' · ')}${B.low ? ' · without pay' : ''}</span></span><span class="tgo">Read</span></button>` : ''}${M.shops.map((s, j) => `<button type="button" class="tshop" data-do="shop:${j}">${s.who && A('figure', s.who) ? person(s.who, 60, 78) : `<span class="tface">${ic('shop')}</span>`}<span class="tbody">${(SORT[s.sort] || '').toLowerCase() === String(s.name).toLowerCase() ? '' : `<span class="t-label">${esc(SORT[s.sort] || 'A service')}</span>`}<b>${esc(s.name)}</b><i>${esc(s.line || '')}</i><span class="tholds">${esc(s.holds || '')}</span></span><span class="tgo">Enter</span></button>`).join('') || '<p class="nil">Nobody here offers anything.</p>'}</div>
       <div class="foot">${K.btn(`Leave ${esc(M.title)}`, { attrs: 'data-do="next"' })}</div>`); }
 
@@ -337,7 +337,7 @@ function start(el, opts) {
       <section class="jrule"><div class="t-label">Pay</div><p>${esc(E.rule)}</p></section></div></div>` }); }
 
   // ------------------------------------------------------------------------------------------------ the title: who takes the road
-  function title() { const saved = store.load(), old = mapRuns() && v2.old ? v2.old() : null, H = D.heroes[ui.hero];
+  function title() { const saved = store.load(), old = store.old ? store.old() : null, H = D.heroes[ui.hero];
     const school = s => { const C = D.schools[s] || { name: s }; return `<div class="sch">${schoolBadge(s)}<div><b>${esc(C.name)}</b><span>${esc(C.line || '')}</span></div></div>`; };
     return `<div class="rv-title"><header><h1>GRAVITAS</h1><span class="sub">A road with no end, and three ways to walk it</span></header>
       <div class="heroes">${Object.entries(D.heroes).map(([id, h]) => `<button type="button" class="hero${id === ui.hero ? ' on' : ''}" data-do="hero:${id}">${fig(h.fig, 1.5)}<span class="t-name">${esc(h.name)}</span><span class="fl">${esc(h.line || '')}</span>
@@ -346,70 +346,23 @@ function start(el, opts) {
           <div class="t-label" style="margin-top:18px">Begins with</div><div class="minis">${Object.entries(H.deck.concat(startCards(H)).reduce((a, id) => (a[id] = (a[id] || 0) + 1, a), {})).map(([id, n]) => K.mini({ id }, null, { n })).join('')}</div></div>
         <div><div class="t-label">${plural(H.schools.length, 'school')} open to this character</div>${H.schools.map(school).join('')}</div>
         <div><div class="t-label">What is hard</div><p class="hard">${esc(H.hard || '')}</p></div></div>
-      <div class="go">${saved && !saved.over ? K.btn(`Go on: ${esc(saved.me.name)}, ${saved.map ? `day ${saved.map.day}` : `${plural(saved.depth, 'place')} in`}`, { attrs: 'data-do="resume"' }) : ''}${K.btn(`Take the road as ${esc(H.name)}`, { quiet: !!(saved && !saved.over), attrs: 'data-do="begin"' })}</div>
+      <div class="go">${saved && !saved.over ? K.btn(`Go on: ${esc(saved.me.name)}, day ${saved.map.day}`, { attrs: 'data-do="resume"' }) : ''}${K.btn(`Take the road as ${esc(H.name)}`, { quiet: !!(saved && !saved.over), attrs: 'data-do="begin"' })}</div>
       ${old ? '<p class="small old">The run you saved with an earlier version of the game cannot be continued.</p>' : ''}<p class="small">An early build. Pictures are placeholders. The game saves itself after every step.</p></div>`; }
   const startCards = H => [].concat((H.gear || []).flatMap(g => cardsOf(D.gear[g] || {})), (H.traits || []).flatMap(t => cardsOf(D.traits[t] || {})), (H.followers || []).flatMap(f => cardsOf(D.followers[f] || {})));
 
-  // ------------------------------------------------------------------------------------------------ three roads
-  function roads() { const been = S.been.map(k => (D.places[k] || {}).name || k);
-    return `<div class="rv-roads"><div class="t-label">${S.depth ? plural(S.depth, 'place') + ' behind you' : 'The start of the road'}</div><h2 class="big">Three roads lead on</h2><p class="fl">Each takes you to its place, and each place has a law of its own.</p>
-      <div class="ways">${S.roads.map((r, i) => { const P = D.places[r.kind], f = D.foes[r.gate] || {};
-        return `<div class="way">${K.plate('place', r.kind, 364, 150)}<div class="t-label kind">${esc(P.name)} ${skulls(P.danger || 1)}</div><h3>${esc(r.name)}</h3><p class="fl">${esc(P.line || '')}</p>
-          <div class="sec"><div class="t-label">At the gate</div><div class="gate">${fig(f.fig, .75)}<div><div class="t-name">${esc(f.name || 'Nobody')}</div><p>${esc(f.line || '')}</p>${skulls(danger(r.gate))}</div></div></div>
-          <div class="sec law"><div class="t-label">The law of the place</div><div class="lawname">${esc(P.lawName || '')}</div><p>${K.rich(P.law || '')}</p></div>
-          ${K.btn('Take this road', { quiet: true, attrs: `data-do="road:${i}"` })}</div>`; }).join('')}</div>
-      <div class="trail"><span class="t-label">The road so far</span>${been.length ? been.slice(-6).map(n => `<span>${esc(n)}</span>`).join('') : '<span>Nothing yet. That changes.</span>'}</div>
-      ${S.note && S.note.length ? `<div class="notes">${outTiles(S.note)}</div>` : ''}</div>`; }
-
-  // ------------------------------------------------------------------------------------------------ a place: its map
-  const nodeKind = n => n.type === 'go' ? n.step : n.type;
-  const nodeName = (pl, P, ci, ni, n) => n.type === 'gate' ? P.gateAt || 'The Gate' : n.type === 'boss' ? P.wayoutAt || 'The Way Out' : n.type === 'fight' ? ((P.fightsAt || [])[(ci + ni) % Math.max(1, (P.fightsAt || []).length)] || 'A Fight') : n.name || '';
-  function placeScreen() { const pl = S.place, P = D.places[pl.kind], L = R.law(S), n = pl.cols.length, open = !S.modal && !pl.busy && pl.at < n;
-    const W = 1196, Hh = 350, cx = i => n === 1 ? W / 2 : 92 + i * (W - 184) / (n - 1), cy = (k, j) => k === 1 ? 180 : k === 2 ? [116, 250][j] : [82, 182, 282][j];
-    const pos = (i, j) => [cx(i), cy(pl.cols[i].nodes.length, j)];
-    let lines = '';
-    for (let i = 0; i + 1 < n; i++) pl.cols[i].nodes.forEach((a, j) => pl.cols[i + 1].nodes.forEach((b, k) => { const [x1, y1] = pos(i, j), [x2, y2] = pos(i + 1, k), walked = a.done && (b.done || (i + 1 === pl.at && pl.pos === k && pl.busy)), ahead = a.done && i + 1 === pl.at;
-      if (i < pl.at && !a.done) return; lines += `<path d="M${x1} ${y1}L${x2} ${y2}" class="${walked ? 'walked' : ahead ? 'ahead' : ''}"/>`; }));
-    if (ui.sel == null || !open || !pl.cols[pl.at].nodes[ui.sel]) ui.sel = open ? 0 : null;
-    const nodes = pl.cols.map((c, i) => c.nodes.map((x, j) => { const [px, py] = pos(i, j), kind = nodeKind(x), can = open && i === pl.at, sel = can && ui.sel === j, gone = i < pl.at && !x.done, f = x.foe && D.foes[x.foe];
-      return `<button type="button" class="nd k-${kind}${x.done ? ' done' : ''}${can ? ' can' : ''}${sel ? ' sel' : ''}${gone ? ' gone' : ''}${x.type === 'boss' ? ' out' : ''}" style="left:${px}px;top:${py}px"${can ? ` data-do="sel:${j}"` : ' disabled'}>${x.done ? ic('tick') : NODE[kind][0] ? ic(NODE[kind][0]) : '?'}</button>
-        <div class="ndl${can || x.done ? ' on' : ''}${gone ? ' gone' : ''}" style="left:${px}px;top:${py + (x.type === 'boss' ? 48 : 40)}px">${esc(nodeName(pl, P, i, j, x))}${f && !x.done ? `<br>${skulls(danger(x.foe))}` : ''}</div>`; }).join('')).join('');
-    const heads = pl.cols.map((c, i) => `<div class="colh${i === pl.at ? ' on' : ''}" style="left:${cx(i)}px">${i + 1} · ${c.type === 'gate' ? 'Arrive' : c.type === 'go' ? 'A place to go' : c.type === 'fight' ? 'A fight' : c.type === 'wayout' ? 'The way out' : 'Last call'}</div>`).join('');
-    return `<div class="rv-place"><div class="phead">${K.plate('place', pl.kind, 728, 300)}<div class="ptext"><div class="t-label">${esc(P.name)} · a stay of ${n} steps ${skulls(P.danger || 1)}</div><h2 class="big">${esc(pl.name)}</h2><p class="fl">${esc(P.line || '')}</p>
-        <div class="law"><div class="t-label">The law of the place · ${esc(P.lawName || '')}</div><p>${K.rich(P.law || '')}</p>${lawState(pl, L)}</div></div></div>
-      <div class="pmap"><svg viewBox="0 0 ${W} ${Hh}">${lines}</svg>${heads}${nodes}</div>
-      ${open ? detail(pl, P, L) : `<div class="detail idle"><p class="fl">${S.modal ? '' : 'The road goes on.'}</p></div>`}</div>`; }
-  // what the law has counted so far, where a law counts
-  function lawState(pl, L) { const v = pl.vars || {}, bits = [];
-    if (L.buyOff) bits.push(v.bought ? 'You have bought off 1 fight here. No other fight here can be bought off.' : `You can buy off 1 fight here for ${ic('coin', 'k-coin')} <b>${L.buyOff(S) || '?'}</b> coin.`);
-    if (v.wake != null) bits.push(`Wake: <b>${v.wake}</b>`); if (v.level) bits.push(`Level reached: <b>${v.level}</b>`); if (v.stations) bits.push(`Stations passed: <b>${v.stations}</b>`); if (v.met) bits.push(`Fights against the Revenant Knight: <b>${v.met}</b>`);
-    return bits.length ? `<p class="state">${bits.join(' · ')}</p>` : ''; }
-  function detail(pl, P, L) { const j = ui.sel, x = pl.cols[pl.at].nodes[j], kind = nodeKind(x), name = nodeName(pl, P, pl.at, j, x);
-    if (x.foe) { const f = D.foes[x.foe] || {}, T = x.term && D.terms.find(t => t.id === x.term), price = L.buyOff && x.type !== 'gate' && !(pl.vars || {}).bought ? L.buyOff(S) : 0, known = (S.met || {})[x.foe];
-      return `<div class="detail">${fig(f.fig, .75)}<div class="dmain"><div class="t-label">${x.type === 'gate' ? 'At the gate' : x.type === 'boss' ? 'At the way out' : 'A fight on the way'} · ${esc(name)}</div>
-          <h4>${esc(f.name || 'Nobody')} ${skulls(danger(x.foe))}</h4><p class="fl">${esc(f.line || '')}${known && f.habit ? ` <span class="habit">${esc(f.habit)}</span>` : ''}</p></div>
-        <div class="dside">${T ? `<div class="t-label">A harder fight, for more</div><p><b>${esc(T.name)}.</b> ${K.rich(T.rule || T.line || '')}</p>` : x.type === 'boss' && (P.wayoutLine || P.twist) ? `<div class="t-label">The way out</div><p>${K.rich(P.wayoutLine || P.twist)}</p>` : x.type === 'gate' && P.gateLine ? `<div class="t-label">The gate</div><p>${esc(P.gateLine)}</p>` : ''}</div>
-        <div class="dbtn">${K.btn('Fight', { attrs: `data-do="enter:${j}"` })}${price ? K.btn(`Buy off this fight · ${price} coin`, { quiet: true, off: S.me.coin < price, attrs: `data-do="buyoff:${j}"` }) : ''}</div></div>`; }
-    const what = kind === 'door' ? 'Three doors · you open one, and the other two stay shut' : kind === 'service' ? 'A service · you can buy what you can pay for' : 'Unknown · one event with several choices';
-    // where the law of the place shows what is ahead, the doors and the event are named before you go there
-    const ds = kind === 'door' && x.doors ? R.nodeDoors(S, x) : null, ev = kind === 'unknown' && x.event ? D.events.find(e => e.id === x.event) : null;
-    const seen = ds && ds.length ? ['The doors here', ds.map(d => esc(R.doorOption(S, d).event.name)).join(' · ')] : ev ? ['What is here', esc(ev.name)] : ['What may be here', esc(x.holds || 'Nobody can say.')];
-    return `<div class="detail">${x.who ? fig(x.who, .75) : `<span class="nd sel k-${kind} still">${NODE[kind][0] ? ic(NODE[kind][0]) : '?'}</span>`}<div class="dmain"><div class="t-label">${what}</div><h4>${esc(name)}</h4><p class="fl">${esc(kind === 'service' && D.services[x.service] ? D.services[x.service].line || '' : '')}</p></div>
-      <div class="dside"><div class="t-label">${seen[0]}</div><p>${seen[1]}</p></div><div class="dbtn">${K.btn('Go there', { attrs: `data-do="enter:${j}"` })}</div></div>`; }
-
-  // ------------------------------------------------------------------------------------------------ what happens: the sheets over the place
+  // ------------------------------------------------------------------------------------------------ what happens: the sheets over the map
   const whoFig = id => id && A('figure', id) ? person(id) : '';
   // A door holds one thing. What it asks, costs and gives stands on it: its kind and size while the door is closed, and the thing itself
-  // where the law of the place shows what is behind every door.
+  // where you know it already.
   function doorCard(d, j, reveal) { const o = R.doorOption(S, d), e = o.event, no = R.lack(S, o), G = givesOf(o, !reveal);
     return `<div class="door${no ? ' shut' : ''}${o.foul ? ' foul' : ''}"><div class="top">${e.who && A('figure', e.who) ? person(e.who, 84, 110) : '<span class="unk">?</span>'}<div><h4>${esc(e.name)}</h4><p class="fl">${esc(e.line || '')}</p></div></div>
       <div class="hold"><div class="t-label">Behind this door</div>${o.label ? `<div class="does">${esc(o.label)}</div>` : ''}${G.asks}${G.tiles ? `<div class="gives">${G.tiles}</div>` : told(o.hint || 'You gain nothing and lose nothing here.', { tips: false, cls: 'nil' })}</div>
       ${no ? `<p class="lack">${esc(no)}</p>` : ''}${K.btn('Open this door', { quiet: true, off: !!no, attrs: `data-do="door:${j}"` })}</div>`; }
   function modal() { const M = S.modal; if (!M) return '';
     if (M.kind === 'doors') { const ds = R.doorsOf(S), shut = !ds.some(d => !R.doorLack(S, d)), n = ds.length;
-      return sheet('doors', `<div class="dhead"><div class="t-label">${esc(M.title)}</div><h3>${n === 3 ? 'Three doors' : n === 1 ? 'A door' : plural(n, 'door')}</h3><p class="text">${shut ? (n > 1 ? 'You cannot open any of these doors. You walk on.' : 'You cannot open this door. You walk on.') : n > 1 ? `You open 1 door, and what is behind it happens at once. The other ${n === 2 ? 'door stays' : `${n - 1} doors stay`} shut.` : 'If you open the door, what is behind it happens at once.'}${M.reveal ? (R.law(S).reveal ? ' The law of this place shows you what is behind each door.' : n > 1 ? ' You know what is behind each door.' : ' You know what is behind this door.') : ''}</p></div>
+      return sheet('doors', `<div class="dhead"><div class="t-label">${esc(M.title)}</div><h3>${n === 3 ? 'Three doors' : n === 1 ? 'A door' : plural(n, 'door')}</h3><p class="text">${shut ? (n > 1 ? 'You cannot open any of these doors. You walk on.' : 'You cannot open this door. You walk on.') : n > 1 ? `You open 1 door, and what is behind it happens at once. The other ${n === 2 ? 'door stays' : `${n - 1} doors stay`} shut.` : 'If you open the door, what is behind it happens at once.'}${M.reveal ? (n > 1 ? ' You know what is behind each door.' : ' You know what is behind this door.') : ''}</p></div>
         <div class="doors">${ds.map((d, j) => doorCard(d, j, M.reveal)).join('')}</div>${shut || M.leave ? `<div class="foot">${K.btn('Walk on', { quiet: !shut, attrs: 'data-do="door:none"' })}</div>` : ''}`); }
-    if (M.kind === 'event') return sheet('event', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${esc(M.from || (M.parting ? (S.map ? 'The lord of this land is beaten' : 'Before you leave') : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
+    if (M.kind === 'event') return sheet('event', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${esc(M.from || (M.parting ? 'The lord of this land is beaten' : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
       <div class="opts">${M.options.map((o, j) => { const no = o.off || R.lack(S, o), G = givesOf(o), hint = o.hint && (!M.id || !G.tiles);   // an event of the data says in its hint what the tiles now show
         return `<button type="button" class="opt${o.foul ? ' foul' : ''}${no ? ' off' : ''}"${no ? ' aria-disabled="true"' : ` data-do="choose:${j}"`}><span class="otext"><b>${esc(o.label)}</b>${G.asks}${hint ? `<span class="hint">${told(o.hint, { tips: false })}</span>` : ''}${no ? `<em>${esc(no === true ? 'You cannot choose this.' : no)}</em>` : ''}</span>${G.tiles ? `<span class="gives">${G.tiles}</span>` : ''}</button>`; }).join('')}</div>`);
     if (M.kind === 'result') { const how = M.broke != null || M.kept != null ? 'Your errand' : M.how ? ({ slain: 'The enemy is slain', broke: 'The enemy broke', yield: 'You yielded', left: 'The enemy withdrew' }[M.how] || '') : M.did ? `${M.from ? esc(M.from) + ' · ' : ''}${M.door ? 'Behind the door you opened' : 'You chose'}: ${esc(M.did)}` : 'What happened';
@@ -447,28 +400,24 @@ function start(el, opts) {
 
   // ------------------------------------------------------------------------------------------------ the end of a run
   function over() { const O = S.over, st = O.stats || {}, cell = ([a, b]) => `<div><span>${a}</span><b>${b || 0}</b></div>`;
-    // a run on the map is told by its days, the sites dealt with, and the lords beaten
-    if (O.days != null) return `<div class="rv-over"><div class="t-label">The road ends here${O.land ? `, in ${esc(O.land)}` : ''}</div><h2 class="big">${esc(S.me.name)} is dead</h2><p class="fl">${esc(O.cause || '')}</p>
+    return `<div class="rv-over"><div class="t-label">The road ends here${O.land ? `, in ${esc(O.land)}` : ''}</div><h2 class="big">${esc(S.me.name)} is dead</h2><p class="fl">${esc(O.cause || '')}</p>
       <div class="tally three">${[['Days survived', O.days], ['Sites dealt with', O.sites], ['Lords beaten', O.lords]].map(cell).join('')}</div>
       <div class="tally">${[['Moves made', O.moves], ['Camps made', O.camps], ['Fights', st.fights], ['Enemies slain', st.slain], ['Enemies broken', st.broke], ['Coin earned', st.coin], ['Cards taken', st.cards], ['Promises kept', st.kept], ['Promises broken', st.unkept]].map(cell).join('')}<div class="score"><span>Reckoning</span><b>${O.score || 0}</b></div></div>
-      <div class="go">${K.btn('Another takes the road', { attrs: 'data-do="title"' })}${K.btn('See the deck', { quiet: true, attrs: 'data-do="deck"' })}</div></div>`;
-    return `<div class="rv-over"><div class="t-label">The road ends here</div><h2 class="big">${esc(S.me.name)} is dead</h2><p class="fl">${esc(O.cause || '')}</p>
-      <div class="tally">${[['Places passed', st.places], ['Fights', st.fights], ['Enemies slain', st.slain], ['Enemies broken', st.broke], ['Ways out won', st.bosses], ['Coin earned', st.coin], ['Cards taken', st.cards]].map(([a, b]) => `<div><span>${a}</span><b>${b || 0}</b></div>`).join('')}<div class="score"><span>Reckoning</span><b>${O.score || 0}</b></div></div>
       <div class="go">${K.btn('Another takes the road', { attrs: 'data-do="title"' })}${K.btn('See the deck', { quiet: true, attrs: 'data-do="deck"' })}</div></div>`; }
 
   // ------------------------------------------------------------------------------------------------ the deck, laid out
   function deckSheet() { const order = { attack: 0, guard: 1, trick: 2, curse: 3, companion: 4, burden: 5 }, l = S.me.deck.slice().sort((a, b) => (order[X.def(a).type] - order[X.def(b).type]) || X.def(a).name.localeCompare(X.def(b).name));
     return K.sheet({ title: 'Your fight deck', sub: plural(l.length, 'card'), body: `<div class="kit-grid">${l.map(c => K.card(c, S)).join('')}</div>` }); }
   function faultSheet() { return K.sheet({ title: 'The fight would not open', sub: 'A fault in the game, not in your play', close: false, body: `<div class="menu wide"><p>Your run is saved, with this fight still to be fought. The fault, for the report: <b>${esc(ui.fault)}</b></p>${K.btn('Try again', { attrs: 'data-do="retry"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
-  function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the road', { attrs: 'data-close="1"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
+  function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
 
   // ------------------------------------------------------------------------------------------------ drawing and doing
   function render() { if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
-    // a sheet lies over whatever screen there is: the roads, a place, or a screen these files do not draw (its room is .rv-board)
+    // a sheet lies over whatever screen there is: the map, or, for a character with no map under it, an empty room (.rv-board)
     const map = onMap(), top = () => ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'journal' && onMap() ? journalSheet() : ui.sheet === 'menu' ? menuSheet() : '';
     // On the map these screens are clear: the map shows through, with the strip of the character over it, or a sheet and the whole panel.
     if (map) { showMap(); const M = !ui.moving && S.modal ? modal() : ''; rv.className = 'rv onmap' + (M ? ' sheeted' : ''); rv.innerHTML = (M ? `<div class="rv-main">${M}</div>${side()}` : strip()) + top(); K.paint(rv); return; }
-    dropMap(); const main = ui.wait ? '<div class="rv-wait"><h1>GRAVITAS</h1><p>The map is being unrolled.</p></div>' : !S ? title() : S.over ? over() : S.phase === 'roads' ? roads() : S.phase === 'place' && S.place ? placeScreen() : '<div class="rv-board"></div>';
+    dropMap(); const main = ui.wait ? '<div class="rv-wait"><h1>GRAVITAS</h1><p>The map is being unrolled.</p></div>' : !S ? title() : S.over ? over() : '<div class="rv-board"></div>';
     rv.className = 'rv' + (!S || ui.wait ? ' bare' : ''); rv.innerHTML = `<div class="rv-main">${main}${S && !S.over && !ui.wait ? modal() : ''}</div>${S && !ui.wait ? side() : ''}${top()}`; K.paint(rv); }
   function settle() { if (S) { if (S.over) store.clear(); else store.save(S); } if (S && S.fight && !S.fight.done) return openFight(); if (S && S.fight && S.fight.done) { R.fightOver(S); return settle(); } closed(); render(); }
   // ---- sheets by name, and what was chosen on them ----
@@ -488,12 +437,12 @@ function start(el, opts) {
   // the journal over the map, or over the sheet that is open there. Not in a fight
   function journal(on) { if (!onMap() || fight || ui.moving || ui.fault) return false; const now = ui.sheet === 'journal'; if (on == null) on = !now; ui.sheet = on ? 'journal' : null; ui.giving = null; K.tip.hide(); render(); return on; }
   const dropFloat = () => { if (over0) { over0.remove(); over0 = null; pauseFight(false); } };
-  function openFight() { const st = S.map ? R.standing(S) : null, L = st && st.land, pl = S.place || (L ? { name: L.name, kind: L.kind, land: true } : null), P = pl && D.places[pl.kind], T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none'; mapEl.style.visibility = 'hidden'; if (ui.sheet === 'character') ui.sheet = null;
+  function openFight() { const st = S.map ? R.standing(S) : null, L = st && st.land, pl = L ? { name: L.name, kind: L.kind } : null, P = pl && D.places[pl.kind], T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none'; mapEl.style.visibility = 'hidden'; if (ui.sheet === 'character') ui.sheet = null;
     // a fault in the fight screen must never leave the player before a blank page: say so, keep the run, offer another try
     try { mountFight(pl, P, T); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
   function mountFight(pl, P, T) {
     fight = root.FightView.mount(el, S, { art: opts.art, fast: !!opts.fast, you: { name: S.me.name, fig: S.me.fig }, place: pl ? { name: pl.name, src: A('place', pl.kind) } : null,
-      terms: T ? { name: T.name, rule: T.rule || T.line, what: 'condition on this fight' } : P && P.lawName ? { name: P.lawName, rule: P.law, what: pl.land ? 'law of this land' : 'law of this place' } : null, onEnd: closeFight, onCharacter: () => character(true) }); }
+      terms: T ? { name: T.name, rule: T.rule || T.line, what: 'condition on this fight' } : P && P.lawName ? { name: P.lawName, rule: P.law, what: 'law of this land' } : null, onEnd: closeFight, onCharacter: () => character(true) }); }
   function closeFight() { const v = fight; fight = null; dropFloat(); if (v) v.destroy(); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); if (S && S.fight && S.fight.done) R.fightOver(S); settle(); }
   // a game saved by an older build is brought to the shape this one plays (a door once named an event with all its options)
   const tidy = s => s && R.tidy ? R.tidy(s) : s;
@@ -502,7 +451,7 @@ function start(el, opts) {
   function act(d) { const at = d.indexOf(':'), k = at < 0 ? d : d.slice(0, at), a = at < 0 ? undefined : d.slice(at + 1), i = a === 'none' ? null : +a; K.tip.hide();
     switch (k) {
       case 'hero': ui.hero = a; return render();
-      case 'begin': return unroll(() => { if (mapRuns()) v1.clear(); S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero); ui.sel = null; settle(); });   // a run of the earlier version cannot be continued, and makes way
+      case 'begin': return unroll(() => { old1.clear(); S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero); settle(); });   // a run of version 1 cannot be continued, and makes way
       case 'resume': return unroll(() => { S = tidy(store.load()); settle(); });
       case 'title': S = null; ui.sheet = null; return render();
       case 'retry': ui.fault = null; return settle();
@@ -515,10 +464,6 @@ function start(el, opts) {
       case 'giveup': if (!R.giveUp(S, a)) return; ui.sheet = null; ui.giving = null; break;
       case 'board': if (!R.board(S)) return; break;
       case 'take': if (!R.take(S, i)) return; ui.promise = S.last.id; break;
-      case 'road': R.takeRoad(S, i); ui.sel = null; break;
-      case 'sel': if (ui.sel === i) { R.enter(S, i); ui.sel = null; break; } ui.sel = i; return render();
-      case 'enter': R.enter(S, i); ui.sel = null; break;
-      case 'buyoff': R.buyOff(S, i); break;
       case 'visit': if (!mapFree() || !R.visit(S)) return; ui.said = null; break;
       case 'shop': R.shop(S, i); break;
       case 'door': R.door(S, i); break;

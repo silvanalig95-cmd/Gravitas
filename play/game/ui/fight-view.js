@@ -57,7 +57,7 @@ function mount(el, S, opts) {
   // else the run is asked, where there is one: a rule this fight came with, or the law of the place. name is null where nobody knows.
   function setBy(key) { if (o.sources && o.sources[key]) return o.sources[key]; const t = S.fight.terms || {};
     try { const D = root.Run && root.Run.D; if (D) { const T = S.ctx && S.ctx.term && (D.terms || []).find(x => x.id === S.ctx.term); if (T && T.terms && T.terms[key] != null && T.terms[key] === t[key]) return { name: T.name, what: 'rule of this fight' };
-        const P = S.place && D.places && D.places[S.place.kind]; if (P && P.lawName) return { name: P.lawName, what: 'law of this land' }; } } catch (e) { /* no run here */ }
+        const at = root.Run.standing ? root.Run.standing(S) : null, L = at && at.land && at.land.law; if (L && L.name) return { name: L.name, what: 'law of this land' }; } } catch (e) { /* no run here */ }
     const n = named(); return n && n.name ? { name: n.name, what: n.what || 'law of this land' } : { name: null, what: 'rule of this fight' }; }
   const lawOf = key => { const b = setBy(key); return b.name ? `${b.name} (${b.what})` : 'A rule of this fight'; };
 

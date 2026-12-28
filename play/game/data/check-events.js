@@ -20,10 +20,10 @@ const FOLLOWERS = ['hired-blade', 'hound', 'pilgrim', 'squire', 'torchbearer'];
 const TRAITS = ['oathbound'];
 const SLOTS = ['hand', 'off', 'body', 'feet', 'charm', 'pack'];
 const TYPES = ['attack', 'guard', 'curse', 'trick', 'companion'];
-const CARRY = ['gateIdle', 'noHeal'];           // 'noGate' would skip a fight of the place, so it is not allowed here
-// the first build: where each family is met, and at which depth
-const BUILD = { town: BANDS, holy: BANDS, uncanny: BANDS, ruin: BANDS, wild: ['early'], water: ['early', 'late'], hold: ['mid'], war: ['mid'], under: ['mid', 'late'] };
-// what the law of a place in that family sets on every fight, over anything a term says. A term that sets the same key there would be a rule that does not hold.
+const CARRY = ['gateIdle', 'noHeal'];           // 'noGate' would skip a fight, so it is not allowed here
+// the families of the lands on the map. A land of any kind can lie near the start of a run or far from it, so each family is met at every depth
+const BUILD = ['town', 'holy', 'uncanny', 'ruin', 'wild', 'water', 'hold', 'war', 'under'];
+// what the law of a land of that family sets on every fight, over anything a term says. A term that sets the same key there would be a rule that does not hold.
 const LAW_SETS = { hold: ['maxPlays', 'roundGuard'], water: ['hand', 'keepHand'] };
 const MIN = { door: 6, unknown: 4 };
 
@@ -140,7 +140,7 @@ function checkOption(where, o) { const out = { always: false, sheet: false, foun
 const ids = new Set(), count = { group: {}, family: {}, depth: {}, tier: {} }, matrix = {}, wants = [], later = [];
 let sheetEvents = 0, fromCat = 0, fights = 0, foulEvents = 0; const upgrades = [], removals = [];
 const PLAYED = EVENTS.filter(e => !e.wants);    // run.js keeps anything that carries `wants` out of every draw
-for (const f of Object.keys(BUILD)) matrix[f] = { door: { early: 0, mid: 0, late: 0 }, unknown: { early: 0, mid: 0, late: 0 } };
+for (const f of BUILD) matrix[f] = { door: { early: 0, mid: 0, late: 0 }, unknown: { early: 0, mid: 0, late: 0 } };
 for (const e of EVENTS) { const where = e.id || '(no id)';
   if (!e.id || !/^[a-z0-9-]+$/.test(e.id)) err(where, 'bad id'); if (ids.has(e.id)) err(where, 'duplicate id'); ids.add(e.id);
   if (!onlyKeys(e, ['id', 'group', 'name', 'fits', 'depth', 'tier', 'who', 'art', 'line', 'hint', 'behind', 'text', 'options', 'from', 'later', 'wants'])) err(where, `unknown key in ${JSON.stringify(Object.keys(e))}`);
@@ -164,9 +164,9 @@ for (const e of EVENTS) { const where = e.id || '(no id)';
   if (sheet) sheetEvents++; if (foul) foulEvents++; if (found.upgrade) upgrades.push(e.id); if (found.remove) removals.push(e.id); if (found.fight) fights++;
   count.group[e.group] = (count.group[e.group] || 0) + 1; count.depth[e.depth] = (count.depth[e.depth] || 0) + 1; count.tier[e.tier] = (count.tier[e.tier] || 0) + 1;
   for (const f of e.fits || []) { count.family[f] = count.family[f] || { door: 0, unknown: 0 }; count.family[f][e.group]++; }
-  for (const f of Object.keys(BUILD)) if ((e.fits || []).includes(f) || (e.fits || []).includes('any')) for (const d of BANDS) if (drawnAt(e, d)) if (matrix[f][e.group]) matrix[f][e.group][d]++; }
+  for (const f of BUILD) if ((e.fits || []).includes(f) || (e.fits || []).includes('any')) for (const d of BANDS) if (drawnAt(e, d)) if (matrix[f][e.group]) matrix[f][e.group][d]++; }
 
-for (const f of Object.keys(BUILD)) for (const g of ['door', 'unknown']) for (const d of BUILD[f]) if (matrix[f][g][d] < MIN[g]) err('coverage', `${f} has ${matrix[f][g][d]} ${g}s at ${d} depth, wants ${MIN[g]}`);
+for (const f of BUILD) for (const g of ['door', 'unknown']) for (const d of BANDS) if (matrix[f][g][d] < MIN[g]) err('coverage', `${f} has ${matrix[f][g][d]} ${g}s at ${d} depth, wants ${MIN[g]}`);
 if (sheetEvents * 2 < PLAYED.length) err('coverage', `only ${sheetEvents} of ${PLAYED.length} events use the character`);
 if (upgrades.length < 8) err('coverage', `only ${upgrades.length} events upgrade a card`);
 if (removals.length < 5) err('coverage', `only ${removals.length} events remove a card`);
@@ -183,9 +183,9 @@ for (const t of TERMS) { const where = 'term ' + (t.id || '(no id)');
   checkTerms(where, t.terms, !!t.wants); if (!Array.isArray(t.win) || !t.win.length) err(where, 'win is missing'); else { const w = {}; checkFx(where + ' (win)', t.win, w); if (w.pays || w.nerves || w.bleeds) err(where, 'a win takes something away'); }
   if (!('from' in t)) err(where, 'from is missing (use null)'); else if (t.from !== null && CAT && !CAT.has(t.from)) err(where, `from "${t.from}" is not in the catalogue`);
   if (t.wants) continue; if (t.from !== null) termsFromCat++;
-  for (const f of Object.keys(LAW_SETS)) if ((t.fits || []).includes(f) || (t.fits || []).includes('any')) for (const k of LAW_SETS[f]) if (t.terms && k in t.terms) err(where, `sets ${k}, which the law of a ${f} place sets on every fight: the rule would not hold there`); }
+  for (const f of Object.keys(LAW_SETS)) if ((t.fits || []).includes(f) || (t.fits || []).includes('any')) for (const k of LAW_SETS[f]) if (t.terms && k in t.terms) err(where, `sets ${k}, which the law of a ${f} land sets on every fight: the rule would not hold there`); }
 const LIVE_TERMS = TERMS.filter(t => !t.wants);
-const termFits = {}; for (const f of Object.keys(BUILD)) termFits[f] = LIVE_TERMS.filter(t => t.fits.includes(f) || t.fits.includes('any')).length;
+const termFits = {}; for (const f of BUILD) termFits[f] = LIVE_TERMS.filter(t => t.fits.includes(f) || t.fits.includes('any')).length;
 for (const f of Object.keys(termFits)) if (termFits[f] < 2) err('coverage', `${f} has ${termFits[f]} fight terms`);
 if (wants.length > 6) err('coverage', `${wants.length} entries carry wants; keep it to a handful`);
 
@@ -197,16 +197,16 @@ function enginePass() { let R, X, sim, heroes, world, where = 'the game\u2019s o
     heroes = (world && world.heroes) || Object.keys(R.D.heroes); if (!heroes.length) throw new Error('no character to play'); } catch (e) { return { skipped: e.message.split('\n')[0] }; }
   const followers = Object.assign({}, R.D.followers), traits = Object.assign({}, R.D.traits);
   for (const f of FOLLOWERS) if (!followers[f]) followers[f] = { id: f, name: f }; if (!traits.oathbound) traits.oathbound = { id: 'oathbound', name: 'Oathbound', oathbound: true };
-  R.use({ events: EVENTS, terms: TERMS, followers, traits });
+  R.use({ events: EVENTS, terms: TERMS, followers, traits }); sim.onMap(); const W = R.D.world(7); R.use({ world: W });   // one deal of the continent, for all but the whole runs below
   const cardOf = type => Object.keys(X.CARDS).find(id => { const K = X.CARDS[id]; return K.type === type && !K.bound && !K.enemy; });
   const gearOf = slot => Object.keys(R.D.gear).find(id => R.D.gear[id].slot === slot);
-  const kinds = Object.keys(R.D.places), stat = { taken: 0, fights: 0, died: 0, runs: 0, places: 0 };
+  const kinds = Object.keys(R.D.places), sitesOf = {}, stat = { taken: 0, fights: 0, died: 0, runs: 0, moves: 0 };
+  for (const s of W.sites) if (s.kind === 'event') (sitesOf[W.lands[s.land].kind] = sitesOf[W.lands[s.land].kind] || []).push(s.id);
   let seed = 1; const rnd = () => { let a = seed * 7919 + 1; return () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }; };
-  // a character standing at a place to go, with a screen of options open
+  // a character standing at the site of an event, in a land where the event fits, with a screen of options open
   const fitting = e => { const l = kinds.filter(k => e.fits.includes('any') || e.fits.includes(R.D.places[k].family)); return l.length ? l : kinds; };
   function stand(e, options, o, strong, at) { const S = R.newRun(seed, heroes[seed % heroes.length]), m = S.me, fit = fitting(e), kind = at || fit[seed % fit.length];
-    S.roads = [{ kind, name: 'Somewhere', gate: R.D.places[kind].gate[0], lvl: 0 }]; R.takeRoad(S, 0); S.modal = null; S.queue = []; S.pending = null;
-    const pl = S.place; pl.at = pl.cols.findIndex(c => c.type === 'go'); pl.pos = 0; pl.busy = true;
+    R.jump(S, sitesOf[kind][seed % sitesOf[kind].length]); S.modal = null; S.queue = []; S.pending = null; S.map.busy = { site: S.map.at, knew: false, met: true };
     const n = o.need || {}; m.coin = strong ? 200 : n.coin || 0; m.max0 = 90; for (const a of ATTR) m.attr[a] = strong ? 5 : n.attr && n.attr[0] === a ? n.attr[1] : 0;
     m.traits = m.traits.filter(t => !(R.D.traits[t] && R.D.traits[t].oathbound) && t !== n.notTrait); if (n.trait) m.traits.push(n.trait);
     m.followers = n.follower ? [n.follower === true ? 'hound' : n.follower] : []; if (n.gear && gearOf(n.gear)) m.gear[n.gear] = gearOf(n.gear);
@@ -216,11 +216,11 @@ function enginePass() { let R, X, sim, heroes, world, where = 'the game\u2019s o
     S.modal = { kind: 'event', id: e.id, title: e.name, text: e.text, options }; return S; }
   // plays on until the map is waiting again
   function settle(S, r, where) { for (let n = 0; n < 6000; n++) { if (S.over) { stat.died++; return; } if (S.fight && !S.fight.done && !S.counted) { S.counted = true; stat.fights++; } if (!S.fight && !S.modal) return; sim.runStep(S, r, 'plain'); } err(where, 'never comes back to the map'); }
-  // each option is taken by a strong character and by one who only just meets its need, three times each; one that starts a fight is also taken once at every place it fits
+  // each option is taken by a strong character and by one who only just meets its need, three times each; one that starts a fight is also taken once in every kind of land it fits
   function take(e, options, where) { options.forEach((o, j) => { const at = `${where} > ${j + 1} "${o.label}"`, tries = [];
     for (const strong of [true, false]) for (let k = 0; k < 3; k++) tries.push([strong, null]); if (JSON.stringify(o.fx).includes('"fight"')) for (const kind of fitting(e)) tries.push([true, kind]);
     for (const [strong, kind] of tries) { seed++; try { const S = stand(e, options, o, strong, kind), why = R.lack(S, o); if (why) { err(at, `the engine refuses a character who meets its need: ${why}`); return; }
-        if (!R.choose(S, j)) { err(at, 'the engine would not take it'); return; } stat.taken++; settle(S, rnd(), `${at} at ${S.place ? S.place.kind : '?'}`);
+        if (!R.choose(S, j)) { err(at, 'the engine would not take it'); return; } stat.taken++; settle(S, rnd(), `${at} in a land of the kind ${R.standing(S).land.kind}`);
         const m = S.me; if (!S.over && !(m.coin >= 0 && m.body > 0 && m.nerve >= 0 && m.deck.length > 0 && ATTR.every(a => m.attr[a] >= 0))) err(at, 'leaves the character in a state that cannot be');
       } catch (x) { err(at, `the engine throws: ${x.message.split('\n')[0]}`); return; } }
     (function picks(fx) { for (const x of fx || []) { if (x[0] === 'pick') take(e, x[1], at + ' > pick'); if (x[0] === 'chance') { picks(x[2]); picks(x[3]); } if (x[0] === 'test') { picks(x[3]); picks(x[4]); } } })(o.fx); }); }
@@ -231,8 +231,9 @@ function enginePass() { let R, X, sim, heroes, world, where = 'the game\u2019s o
       const calm = open.filter(j => !JSON.stringify(e.options[j].fx).includes('"fight"')); if (!calm.length) continue;      // the only way on is a fight: allowed, and not played at 1 Body
       if (!calm.some(j => { const T = JSON.parse(JSON.stringify(S)); T.modal.options = e.options; R.choose(T, j); const r = rnd(); for (let n = 0; n < 400 && !T.over && T.modal && !T.fight; n++) sim.runStep(T, r, 'plain'); return !T.over; })) err(e.id, 'every way open to a character with nothing kills it');
     } catch (x) { err(e.id, `the engine throws for a character with nothing: ${x.message.split('\n')[0]}`); } }
-  // whole runs, so that the events are met in the order and the places the game deals them
-  for (const h of heroes) for (let i = 1; i <= 6; i++) { try { const o = sim.playRun(i * 13 + 5, h, 'plain', 30000); stat.runs++; stat.places += o.depth; } catch (x) { err(`run ${i} as ${h}`, `the engine throws: ${x.message.split('\n')[0]}`); } }
+  // whole runs, so that the events are met as the map deals them
+  sim.onMap();
+  for (const h of heroes) for (let i = 1; i <= 6; i++) { try { const o = sim.playRun(i * 13 + 5, h, 'plain', 30000); stat.runs++; stat.moves += o.moves; } catch (x) { err(`run ${i} as ${h}`, `the engine throws: ${x.message.split('\n')[0]}`); } }
   return { stat, world: where }; }
 
 // ---- report
@@ -242,9 +243,9 @@ console.log(`From the catalogue: ${fromCat} of ${PLAYED.length} events, ${termsF
 console.log(`Depth: ${DEPTHS.map(d => `${d} ${count.depth[d] || 0}`).join(', ')}.   Tier: ${[0, 1, 2, 3, 4].map(t => `${t}: ${count.tier[t] || 0}`).join(', ')}.`);
 console.log('\nBy family as written (an event may fit several):');
 for (const f of FAMILIES.concat('any')) { const c = count.family[f] || { door: 0, unknown: 0 }; console.log(`  ${pad(f, 8)} doors ${pad(c.door, 3)} unknowns ${pad(c.unknown, 3)}`); }
-console.log('\nWhat a place of the first build can draw (its family or any; its depth, any depth, or mid when late). In brackets: depths no place of that family has.');
+console.log('\nWhat a land can draw (its family or any; its depth, any depth, or mid when late).');
 console.log(`  ${pad('', 8)} ${pad('doors e/m/l', 16)} ${pad('unknowns e/m/l', 16)} terms`);
-for (const f of Object.keys(BUILD)) { const m = matrix[f], show = g => BANDS.map(d => BUILD[f].includes(d) ? m[g][d] : `(${m[g][d]})`).join(' '); console.log(`  ${pad(f, 8)} ${pad(show('door'), 16)} ${pad(show('unknown'), 16)} ${termFits[f]}`); }
+for (const f of BUILD) { const m = matrix[f], show = g => BANDS.map(d => m[g][d]).join(' '); console.log(`  ${pad(f, 8)} ${pad(show('door'), 16)} ${pad(show('unknown'), 16)} ${termFits[f]}`); }
 console.log(`\nUse the character (attribute, trait, follower, burden, deck, gear): ${sheetEvents} of ${PLAYED.length}.`);
 console.log(`Hold a foul option: ${foulEvents}.   Can start a fight: ${fights}.`);
 console.log(`Upgrade a card (${upgrades.length}): ${upgrades.join(', ')}`);
@@ -255,6 +256,6 @@ if (!CAT) console.log('\nNote: the catalogue was not found, so `from` was not ch
 if (!ART) console.log('Note: art/manifest.json was not found, so `who` and `art` were not checked.');
 if (!engine) console.log('\nThe engine was not asked.');
 else if (engine.skipped) console.log(`\nThe engine could not be loaded, so nothing was driven through it: ${engine.skipped}`);
-else console.log(`\nThrough run.js, in ${engine.world}: ${engine.stat.taken} options taken, ${engine.stat.fights} fights fought, ${engine.stat.died} deaths; ${engine.stat.runs} whole runs, ${engine.stat.places} places passed.`);
+else console.log(`\nThrough run.js, in ${engine.world}: ${engine.stat.taken} options taken, ${engine.stat.fights} fights fought, ${engine.stat.died} deaths; ${engine.stat.runs} whole runs on the map, ${engine.stat.moves} moves.`);
 if (errors.length) { console.error(`\nFAILED: ${errors.length} problem${errors.length > 1 ? 's' : ''}`); for (const e of errors) console.error('  ' + e); process.exit(1); }
 console.log('\nAll checks passed.');

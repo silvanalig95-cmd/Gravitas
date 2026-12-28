@@ -4,7 +4,6 @@
 .rv .fl { font-style: italic; color: var(--muted); margin: 0; }
 .rv h2.big { font: 400 38px/1.1 'Cinzel', serif; letter-spacing: .12em; color: var(--acc2); margin: 8px 0; text-transform: uppercase; }
 .rv .ic.k-good { color: var(--good); }
-.skulls { display: inline-flex; gap: 3px; margin-left: 8px; vertical-align: -3px; } .skulls .ic { font-size: 17px; color: #e58378; } .skulls .ic.off { color: #3d444f; }
 .thing { color: var(--title); border-bottom: 1px dotted var(--accd); cursor: help; } .thing.r1 { color: #9ec1f3; } .thing.r2 { color: #ecd08a; } .thing.r3 { color: #ff9a5c; } .thing.r4 { color: #c9a6fb; }
 
 /* ---------- tiles: what a choice asks, costs and gives ---------- */
@@ -16,7 +15,7 @@
 .rv .tl .cap { font: 500 11.5px/1.15 'Spectral', serif; color: var(--cc, var(--muted)); max-width: 72px; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .rv .tl .sq > .ic { font-size: 26px; }
 /* a symbol takes the colour of the tile, the slot or the plate it stands on, whatever colour the kit gives that symbol elsewhere */
-.rv .tl .ic, .rv .gslot .ic, .rv .fslot .ic, .rv .sbadge .ic, .rv .ask .ic, .rv .grp .gh .ic, .rv .nd .ic, .rv .stat .ic, .rv .attr .ic, .rv-side .trait .ic { color: inherit; }
+.rv .tl .ic, .rv .gslot .ic, .rv .fslot .ic, .rv .sbadge .ic, .rv .ask .ic, .rv .grp .gh .ic, .rv .stat .ic, .rv .attr .ic, .rv-side .trait .ic { color: inherit; }
 /* a value: its symbol and how much */
 .rv .tl.v .sq { gap: 2px; } .rv .tl.v .sq > .ic { font-size: 20px; } .rv .tl.v b { font: 600 15px/1 'Spectral', serif; color: var(--good); } .rv .tl.v.bad b { color: var(--bad); }
 .rv .tl.v.k-coin { --tc: #8a6f3a; } .rv .tl.v.k-coin .ic { color: var(--sym-gold); } .rv .tl.v.k-body { --tc: #84403a; } .rv .tl.v.k-body .ic { color: var(--sym-blood); }
@@ -108,44 +107,7 @@
 .rv-title .go, .rv-over .go { display: flex; gap: 14px; margin-top: 30px; } .rv-title .go .btn, .rv-over .go .btn { width: auto; min-width: 300px; } .rv-title .go .btn.quiet, .rv-over .go .btn.quiet { font-size: 12px; padding: 15px 18px; }
 .rv-title .small { color: var(--dim); font-size: 14px; margin-top: 16px; }
 
-/* ---------- three roads ---------- */
-.rv-roads > .fl { font-size: 17px; }
-.ways { display: flex; gap: 22px; margin-top: 22px; }
-.rv .way { width: 384px; height: 636px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 14px 30px rgba(0, 0, 0, .5); padding: 10px; display: flex; flex-direction: column; transition: transform .16s; }
-.rv .way:hover { box-shadow: inset 0 0 0 1px var(--acc), 0 0 0 1px var(--acc), 0 18px 40px rgba(0, 0, 0, .6), 0 0 26px rgba(230, 200, 135, .22); transform: translateY(-8px); }
-.rv .way:hover .btn.quiet { background: linear-gradient(var(--acc2), var(--acc)); color: #1b1f26; border-color: var(--acc2); }
-.rv .way .kind { margin: 14px 8px 3px; display: flex; align-items: center; } .rv .way h3 { font: 600 23px/1.15 'Cinzel', serif; letter-spacing: .06em; color: var(--title); margin: 0 8px; text-transform: uppercase; }
-.rv .way > .fl { margin: 6px 8px 0; font-size: 15.5px; line-height: 1.33; min-height: 42px; }
-.rv .way .sec { margin: 12px 8px 0; border-top: 1px solid var(--line); padding-top: 10px; } .rv .way .sec p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.34; color: var(--muted); }
-.rv .way .gate { display: flex; gap: 14px; align-items: center; margin-top: 8px; min-height: 96px; } .rv .way .gate .t-name { font-size: 14px; } .rv .way .gate .skulls { margin: 6px 0 0; }
-.rv .way .lawname { font: 600 13px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); margin-top: 6px; } .rv .way .law { background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; }
-.rv .way .sec.law p { color: var(--text); } .rv .way .btn { margin-top: auto; font-size: 13px; padding: 15px 18px; }
-.trail { display: flex; align-items: center; gap: 14px; margin-top: 22px; color: var(--muted); font-size: 15px; } .trail span + span::before { content: '◇'; color: var(--accd); margin-right: 14px; }
-.rv-roads .notes { position: absolute; right: 0; top: 0; text-align: right; } .rv-roads .notes .gives.outs { margin: 0; justify-content: flex-end; } .rv-roads .notes .say { margin: 4px 0 0; }
-
-/* ---------- a place ---------- */
-.phead { display: flex; gap: 32px; height: 300px; } .phead .ptext { flex: 1; min-width: 0; padding-top: 4px; } .phead .fl { font-size: 17px; }
-.rv-place .law { margin-top: 16px; border: 1px solid var(--accd); background: #1a1d23; padding: 11px 15px 12px; } .rv-place .law .t-label { color: var(--acc); } .rv-place .law p { margin: 5px 0 0; font-size: 15px; line-height: 1.36; }
-.rv-place .law .state { color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; margin-top: 8px; } .rv-place .law .state b { color: var(--title); }
-.pmap { position: relative; height: 350px; margin-top: 22px; background: #14171c; box-shadow: inset 0 0 0 1px var(--line); } .pmap > * { position: absolute; } .pmap > svg { inset: 0; width: 100%; height: 100%; }
-.pmap > svg path { stroke: #4b5462; stroke-width: 1.2; stroke-dasharray: 5 6; fill: none; } .pmap > svg path.ahead { stroke: #c9a467; stroke-width: 1.6; stroke-dasharray: none; } .pmap > svg path.walked { stroke: #4f8a58; stroke-width: 1.6; stroke-dasharray: none; }
-.colh { top: 14px; width: 200px; margin-left: -100px; text-align: center; font: 400 10px/1.25 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); } .colh.on { color: var(--acc); }
-.nd { width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 0; background: var(--panel2); box-shadow: inset 0 0 0 1px #4b5462, 0 0 0 3px #14171c; display: grid; place-items: center; font: 400 26px 'Cinzel', serif; color: var(--muted); } .nd .ic { font-size: 26px; }
-.rv .nd { font: 400 26px 'Cinzel', serif; color: var(--muted); } .rv .nd.k-gate, .rv .nd.k-fight, .rv .nd.k-boss { color: #e58378; }
-.rv .nd.done { color: var(--good); opacity: .7; } .rv .nd.gone { opacity: .28; }
-.rv .nd.can { box-shadow: inset 0 0 0 1px var(--acc2), 0 0 0 3px #14171c, 0 0 16px rgba(230, 200, 135, .45); color: var(--acc2); cursor: pointer; } .rv .nd.can.k-gate, .rv .nd.can.k-fight, .rv .nd.can.k-boss { color: #f0a096; }
-.rv .nd.sel { background: linear-gradient(135deg, var(--acc2), var(--acc)); color: #1b1f26 !important; }
-.nd.out { width: 72px; height: 72px; margin: -36px 0 0 -36px; box-shadow: inset 0 0 0 1px #e58378, 0 0 0 3px #14171c; } .nd.out .ic { font-size: 32px; }
-.nd.still { position: static; margin: 0; flex: none; }
-.ndl { width: 190px; margin-left: -95px; text-align: center; font: 400 10px/1.25 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); pointer-events: none; } .ndl.on { color: var(--title); } .ndl.gone { opacity: .3; }
-.ndl .skulls { margin: 3px 0 0; } .ndl .skulls .ic { font-size: 14px; }
-.detail { margin-top: 14px; min-height: 124px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--acc); padding: 14px 20px; display: flex; align-items: center; gap: 22px; }
-.detail.idle { box-shadow: inset 0 0 0 1px var(--line); justify-content: center; }
-.detail h4 { font: 600 19px 'Cinzel', serif; letter-spacing: .06em; color: var(--title); margin: 3px 0; text-transform: uppercase; display: flex; align-items: center; } .detail .fl { font-size: 15.5px; line-height: 1.35; } .detail .habit { color: var(--text); font-style: normal; }
-.detail .dmain { flex: 1.1; min-width: 0; } .detail .dside { flex: 1; min-width: 0; } .detail .dside p { margin: 5px 0 0; font-size: 14.5px; line-height: 1.34; color: var(--muted); } .detail .dside p b { color: var(--title); }
-.detail .dbtn { width: 190px; flex: none; display: grid; gap: 8px; } .detail .dbtn .btn.quiet { font-size: 11px; }
-
-/* ---------- what happens: sheets over the place ---------- */
+/* ---------- what happens: sheets over the map ---------- */
 .rv-veil { position: fixed; inset: 0; z-index: 20; background: rgba(8, 9, 12, .88); display: grid; place-items: center; padding: 30px 354px 30px 30px; animation: rv-in .16s ease-out; } .rv-veil:has(.rv-sheet.doors) { background: rgba(8, 9, 12, .965); }
 @keyframes rv-in { from { opacity: 0; } }
 .rv-sheet { width: 880px; max-height: 100%; display: flex; flex-direction: column; overflow: auto; background: linear-gradient(var(--bg1), var(--bg2)); box-shadow: inset 0 0 0 1px var(--accd), 0 24px 60px #000d; padding: 26px 30px 26px; scrollbar-color: var(--accd) transparent; animation: rv-up .2s ease-out; }
@@ -231,7 +193,10 @@
 .rv-said b { font: 600 12px 'Cinzel', serif; letter-spacing: .08em; color: var(--title); } .rv-said .gives { gap: 6px; } .rv-said .say { margin: 0; color: var(--text); font-size: 14.5px; }
 /* a town: what it knows, and its services */
 .rv-sheet.town { width: 900px; }
+.rv-sheet.town > .foot { position: sticky; bottom: -25px; z-index: 2; flex: none; margin: 10px -29px -25px; padding: 14px 0 25px; background: linear-gradient(transparent, var(--bg2) 14px); }   /* the way out stays in sight where the sheet is longer than the window */
 .rv-sheet.town .tknows { margin: 16px 0 4px; padding: 10px 14px 11px; background: var(--well); border: 1px solid var(--line); border-left: 2px solid var(--acc); } .rv-sheet.town .tknows .t-label { color: var(--acc); cursor: help; border-bottom: 1px dotted var(--accd); } .rv-sheet.town .tknows p { margin: 6px 0 0; }
+.rv-sheet.town .tlords { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); } .rv-sheet.town .tlords .tlord { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) 74px 78px; gap: 14px; align-items: baseline; margin-top: 4px; font-size: 15.5px; line-height: 1.3; color: var(--muted); }
+.rv-sheet.town .tlord b { font-weight: 400; color: var(--text); } .rv-sheet.town .tlord i { font-style: normal; text-align: right; color: var(--text); } .rv-sheet.town .tlord.down { opacity: .6; }
 .rv-sheet.town .tshops { display: grid; gap: 8px; margin-top: 14px; }
 .tshop { display: flex; align-items: center; gap: 16px; width: 100%; padding: 10px 16px 10px 10px; text-align: left; color: var(--text); font: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 0; cursor: pointer; }
 .tshop:hover, .tshop:focus-visible { border-color: var(--acc); background: var(--panel2); outline: none; } .tshop:hover .tgo { color: #1b1f26; background: linear-gradient(var(--acc2), var(--acc)); }

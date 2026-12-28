@@ -5,7 +5,7 @@
 - Words in “quotation marks” stand in the game today. Words in *italics* are proposed terms. A number in brackets is a site or a land of the map. **Everything else is invented for this draft** and can be struck out.
 - This is a reference for whoever writes cards, events, and errands. The player meets it one line at a time and never reads it as text.
 - Short of time: read section 9, the sample lines. If those are wrong, the rest is wrong.
-- Section 9 takes about five minutes, the other ten about fifteen. Appendix A holds the survey tables, B the hooks (opposed realms, changes on the map, 48 errands), C the names on the map that should change. Names for cards, gear, and enemies are in `NAMES.md`, the evidence in `concordance.md`.
+- Section 9 takes about five minutes, the other ten about fifteen. Appendix A holds the survey tables, B the hooks (opposed realms, changes on the map, 48 errands), C the names on the map that were changed. Names for cards, gear, and enemies are in `NAMES.md`, the evidence in `concordance.md`.
 
 ## 1. Three premises, one to choose
 
@@ -56,7 +56,7 @@
 - *Pays for:* news from over the river, and money collected where his own men are not welcome.
 - *Going under:* he sells next year’s tolls to pay last year’s soldiers.
 
-**The Free Towns of Marrowric** · the Council of Lychbridge · Lychbridge (1361) · the west coast
+**The League of Lychbridge** · the Council of Lychbridge · Lychbridge (1361) · the west coast
 - *Rules:* twelve aldermen. They lent to three kings in the war so that no one of them would win.
 - *Wants:* the money, with interest, and no high king ever again. A high king can cancel debts.
 - *Hates:* the See, which claims a tithe on their trade and sends witchfinders down their roads.
@@ -83,20 +83,20 @@
 **The Kingdom of Brockmere** · King Thurstan the Silent · Orrangate (1660) · the middle and south-west
 - *Rules:* his silver ran out, so he marched on the Bishop’s mine, on Saint Orran’s day, when no blood may be shed. The Bishop put him and his whole realm out of the Church. He has vowed not to speak until he is forgiven.
 - *Wants:* forgiveness, and his crown, which is in pawn at Lychbridge.
-- *Hates:* the See. It owes the Free Towns too much to hate them aloud.
+- *Hates:* the See. It owes the League too much to hate it aloud.
 - *You meet:* two battlefields where nobody was buried, since no priest may do it here. Hedge-priests, who do. Miners digging for silver that is gone.
 - *Pays for:* priests brought in by night, coffins taken out by night, silver with no questions.
 - *Going under:* the dead of the Fallow Furlongs walk, a little further every month. [C]
 
 **The See of Greymouth** · Prince-Bishop Wulfhere · Greymouth (971) · west of the middle
 - *Rules:* the only bishop left with an army. Aldric gave the Church this land, and the Church made Aldric a saint.
-- *Wants:* the north-western peninsula back from the dead, and the tithe from the Free Towns.
-- *Hates:* the Barrow-King, then the Free Towns, then Brockmere.
+- *Wants:* the north-western peninsula back from the dead, and the tithe from the League.
+- *Hates:* the Barrow-King, then the League, then Brockmere.
 - *You meet:* pilgrims, relic-sellers, witchfinders, and a mine worked by people who would not answer the Inquisition.
 - *Pays for:* relics, heretics, names.
 - *Going under:* it sells burials and pardons to pay its soldiers, and its own saints are getting up. [BC]
 
-**The Barrow Realm** · the Barrow-King (on the map “the Pale King”) · the Winter Minster (13) · the north-western peninsula
+**The Barrow Realm** · the Barrow-King (on the map “the Barrow King”) · the Winter Minster (13) · the north-western peninsula
 - *Rules:* in life Earl Cenric, whose badge was the boar. He died in the famine winter, thirty-one years ago, and “was buried with his court”. In the spring he sent out for the rent. [C]
 - *Wants:* rent, tribute, and to be called king by the other seven.
 - *Hates:* the See, which sent an army to put him down.
@@ -114,7 +114,7 @@
 
 ## 4. Lands that belong to nobody
 
-- **The middle hills.** Whoever takes them is claiming the throne, so nobody has. Four armies crossed them and burned what they passed. King Ormund had three houses, High Hall, Slatehall (1238), and, off in the Briar Weald, the Hall at High (777). At each a knight still guards the door. [C]
+- **The middle hills.** Whoever takes them is claiming the throne, so nobody has. Four armies crossed them and burned what they passed. King Ormund had three houses, High Hall, Slatehall (1238), and, off in the Briar Weald, the Briar Hall (777). At each a knight still guards the door. [C]
 - **Ironwall (1815).** Three kings hired the Free Company to hold it and none of them paid. The Company holds it until one does.
 - **The frozen north**, inside the ring of Yarrowmark’s garrisons. It had farms once, and Frostgate Vaults (59) is where they buried their dead. Jarl Beorn’s ships are stuck in the river Arn, whose mouth has iced over. [B]
 - **The southern islands.** Redham (2379) was founded by deserters from five armies. It has no lord.
@@ -127,7 +127,7 @@
 
 | Saint | What is told | On the map |
 |---|---|---|
-| Orran | Brought the faith, on foot. No blood may be shed on his day. | Orrangate (1660) let him in. His road is the Lych Glebe (land 29). |
+| Orran | Brought the faith, on foot. No blood may be shed on his day. | Orrangate (1660) let him in. His road is the Way of Saint Orran (land 29). |
 | Hild | The miners’ saint. Went down with a lamp after a buried shift. | An altar at every adit. Her shrine in Cinder Barrows (land 74) burned a hundred years ago. |
 | Wend | A ferryman who never asked who was following. Sanctuary is his. | A niche at every landing. |
 | Aldric | The first high king. | No road. Oaths are sworn on his name. |
@@ -166,7 +166,7 @@
 | 11 | Sable Lea. Earl Leofric is killed, and Sorrowstow burns with its gates barred. |
 | 9 | Brockmere’s miners dig the silver out from under Saint Hild’s abbey. It falls in with the choir in it, and the mine floods. |
 | 8 | Thurstan marches on the Bishop’s mine. The Fallow Furlongs. |
-| 6 | The See and the Free Towns fight over the tithe, at Cross Mead and Sable Mead. |
+| 6 | The See and the League fight over the tithe, at Cross Mead and Sable Mead. |
 | 4 | The ford. King Sigeric the Elder is killed on his way to High Hall. |
 | 3 | Lychbridge stops lending. The war stops. The garrisons go unpaid, and the reavers come. |
 | 2 | The Arn freezes under Beorn’s ships and does not thaw. [B] |
@@ -255,7 +255,7 @@ Each is a line the game could show as it stands.
 | The Rust Street (land 35) | The king sold the tolls on this road to four men. All four collect. |
 | The Hild Seams (land 5) | They dug the silver out from under the abbey, and then the abbey came down after it. |
 | Saint Edmund’s Way (land 41) | It ends at the tree where raiders killed the saint. The raiders are back, and charge to see it. |
-| The Pale Marches (land 70) | Redward and eight watchtowers, all facing the ice. There is smoke from three. [B] |
+| The Redward March (land 70) | Redward and eight watchtowers, all facing the ice. There is smoke from three. [B] |
 | Hoar Field (land 63) | The Bishop sent an army here to put the dead down. Most of it is still here, on the other side. [C] |
 | The Ironwall March (land 71) | Three kings hired the Company to hold this wall. None has paid, so none of them gets through. |
 | The Briar Straight (land 52) | The old road goes into the sea at Rookmarket and comes up again at Aldricwell. The sea is newer. |
@@ -288,11 +288,11 @@ Each is a line the game could show as it stands.
 ## 10. Open choices
 
 1. **The premise.** Recommended: A. It decides what the twelve days are and why the dead walk, and with that every entry marked [B] or [C].
-2. **The Pale King and the Barrow-King.** Recommended: one person. The map says “the Pale King”. The game says “The Barrow-King” and gives him “The Pale Crown”. The map would change to the Barrow King, or to the Unburied Earl. Both are in the generator’s own list of names.
+2. **The Barrow King of the map and the Barrow-King of the game.** Done: one person. The map said “the Pale King” and now says “the Barrow King”. The game says “The Barrow-King” and gives him “The Pale Crown”. Open: whether the enemy loses the hyphen.
 3. **Who he was.** Recommended: an earl, thirty-one years dead, who still wants his rent. The other way is the old high king himself: grander, close to premise C, and Hollowness and the Grave-Bride would need new stories.
-4. **Named bosses stay in one place.** Recommended: yes. Today a boss can turn up as lord of any land of its kind, dealt anew each run. If Harold is always to be at Ironwall, fourteen bosses of the build need a fixed seat (list in `NAMES.md`). If not, bosses are named after their seat (*the Captain at Cragpale*) and are not persons.
+4. **Named bosses stay in one place.** Done: fourteen bosses of the build have a fixed seat (list in `NAMES.md`, section 2), hold it in every run, and are met nowhere else. Every town of their realm knows them. The other seats are dealt anew each run. The bosses keep the names they have in the game. Open: whether they take the names of `NAMES.md` (*Harold, the Free Company’s Captain*).
 5. **A name for the land, and a word for the twelfth day.** Recommended: *the Harrow*, a root the game already uses in its own names for six of the twelve kinds of land, and *tally day*, since the game has tally sticks and a tally-man. It changes the wording of rumours, errands, and the calendar on the map.
-6. **New names for some places on the map.** Recommended: yes, before errands and cards use the old ones. The worst are Marrowric beside Sorrowric, and the ice lands. Appendix C has two proposals for each.
+6. **New names for some places on the map.** Done: fifteen names, in Appendix C. This book uses the new ones.
 
 ## 11. Three rules for card writers
 
@@ -354,7 +354,7 @@ From the baked map (seed 14). 2,398 sites, 82 lands, 8 realms, 272 named sites. 
 | Gorsecross Way (55) | pilgrim road, heath | Kiteminster (943) | Candlestow (885, town), Sableham (1006) | · |
 | the Dry Stones (76) | standing stones, heath | the Slate Circle (762) | Nethercross (765, town), Hildcote (600), Grimham (824) | · |
 
-*Free Towns*: 8 lands, 231 sites
+*The League*: 8 lands, 231 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
@@ -373,22 +373,22 @@ From the baked map (seed 14). 2,398 sites, 82 lands, 8 realms, 272 named sites. 
 |---|---|---|---|---|
 | the Ravengate Liberty (21) | market town, forest | Slatehold (407) | Ravengate (496, city), Crosscroft (428), Oldby (463), Rime Gate (364, pass) | nobody |
 | Sable Lea (25) | battlefield, plain | Stone Camp (390) | Sorrowstow (393, town), Scarfell (413), Alderby (504) | Sorrowric |
-| the Lych Glebe (29) | pilgrim road, plain | Candle Abbey (683) | Orranton (537, town), Hartbrook (801, town), Marrowthorpe (579), Wendwick (684), Blackthorpe (799) | · |
+| the Way of Saint Orran (29) | pilgrim road, plain | Candle Abbey (683) | Orranton (537, town), Hartbrook (801, town), Marrowthorpe (579), Wendwick (684), Blackthorpe (799) | · |
 | the Stoneward Pale (42) | garrison, heath | Stoneward (1102) | Greyham (981, town), Brockwick (1107) | the See, nobody |
 | the Birch Street (58) | old road, forest | White Toll (271) | Longhithe (379, town) | · |
 | the Hawk Mile (59) | old road, forest | the Flint Mile-fort (678) | Blackstaithe (675, town), Harrowcote (625), Brockstead (859), Brockby (985) | · |
 | North Wardlands (60) | garrison, snow | Coldmuster (152) | Hildness (150, town) | nobody |
 | Whin Down (69) | heath, heath | Broom Steading (929) | Crossby (805), Aldricote (871), Sorrow Ferry (807, ferry) | Sorrowric |
-| the Pale Marches (70) | garrison, snow | Redward (287) | none | nobody |
+| the Redward March (70) | garrison, snow | Redward (287) | none | nobody |
 
 *Aldricmark*: 10 lands, 316 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
 | the Hollowbridge Liberty (17) | market town, plain | Gorse Castle (2080) | Hollowbridge (2042, city), Thistleden (2005), Blackwick (2151), Elderden (2154) | Sorrowric |
-| the Vale of Brackmouth (22) | market town, plain | Broomhold (2258) | Brackmouth (2228, city), Widowick (2202), Sorrowcombe (2286), Longhaven (2304) | · |
+| the Vale of Brackmouth (22) | market town, plain | Broomhold (2258) | Brackmouth (2228, city), Widowick (2202), Gorsecombe (2286), Longhaven (2304) | · |
 | Saint Cuthred’s Mile (30) | pilgrim road, plain | Sableminster (2235) | Rookbury (2233, town), Harrowness (2238, town), Halecote (2148), Dunstaithe (2212), Arness (2264) | · |
-| Stagcross Way (39) | pilgrim road, plain | Eagle Priory (2252) | Bramstead (2300, town), Elderwick (2340) | · |
+| the Way of Ashes (39) | pilgrim road, plain | Eagle Priory (2252) | Bramstead (2300, town), Elderwick (2340) | · |
 | Hazel Chase (45) | heath, forest | Gall Steading (2297) | Sableby (2352) | Brockmere |
 | the Cross Marches (48) | garrison, hills | Cragmarch (1948) | Ashstow (1947, town), Halethorpe (2031) | Brockmere, nobody |
 | Salt Causeway (56) | old road, waste | Bone Tower (1998) | Kettlepool (1865, town), Coldwater Bridge (1819, bridge) | Sorrowric, nobody |
@@ -402,24 +402,24 @@ From the baked map (seed 14). 2,398 sites, 82 lands, 8 realms, 272 named sites. 
 |---|---|---|---|---|
 | the Hild Seams (5) | mine, hills | Cragseam (1384) | Eaglefell (1426) | nobody |
 | the Orrangate Shire (15) | market town, plain | Longhold (1613) | Orrangate (1660, city), Aldercombe (1566), Grimcombe (1569), Witherstaithe (1797), Hildstaithe (1800) | · |
-| Lychbury Hundred (26) | market town, forest | High Keep (2064) | Lychbury (2022, town), Fallowick (1894), Sorrowden (2025), Carrowthorpe (2133), Raven Stair (2100, pass) | Aldricmark |
-| the Fallow Furlongs (28) | battlefield, plain | Stagmead (1603) | Bittermill (1649, town), Thornton (1463), Harton (1466), Marrowick (1559), Ormden (1744) | the See, Free Towns |
+| Lychbury Hundred (26) | market town, forest | High Keep (2064) | Lychbury (2022, town), Fallowick (1894), Eelden (2025), Carrowthorpe (2133), Raven Stair (2100, pass) | Aldricmark |
+| the Fallow Furlongs (28) | battlefield, plain | Stagmead (1603) | Bittermill (1649, town), Thornton (1463), Harton (1466), Marrowick (1559), Ormden (1744) | the See, League |
 | the Wych Hursts (34) | heath, forest | Elm Tower (1929) | Thornby (1882), Yarrowthorpe (1977), Brackstead (2015), Wendness (2058) | · |
 | Hale Causeway (37) | old road, plain | Withywatch (1841) | Hildbury (1701, town), Grimworth (1980, town), Crosscombe (1839), Crowham (1936) | the See |
-| the Lych Mile (54) | old road, hills | Tarnwatch (1712) | Brockton (1805, town), Flintcombe (1616), Carrowton (1709), Sorrow Gate (1853, pass) | Aldricmark |
+| the Lych Mile (54) | old road, hills | Tarnwatch (1712) | Brockton (1805, town), Flintcombe (1616), Carrowton (1709), Lych Gate (1853, pass) | Aldricmark |
 | the Field of Weir (66) | battlefield, hills | the Tarn Standard (1379) | Tallowton (1423), Tarndown (1564), Lych Stair (1161, pass) | the See |
 
 *The See*: 7 lands, 214 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| the Fallow Hills (4) | mine, hills | the Iron Adit (1319) | none | Free Towns, Brockmere |
+| the Fallow Hills (4) | mine, hills | the Iron Adit (1319) | none | League, Brockmere |
 | Yew Sound (9) | ferry, forest | Boar Staithe (352) | Mire Ferry (492, ferry) | Barrow Realm |
 | Greymouth Fields (18) | market town, plain | Eaglegarth (1028) | Greymouth (971, city), Grimby (906), Thistleham (1090), Stagham (1154), Kettle Bridge (1032, bridge) | · |
 | the Widow Glebe (47) | pilgrim road, plain | Stone Abbey (976) | Ravenhaven (791, town), Weircroft (850), Crowport (855), Fallowby (1034), Harrowcroft (1036) | Yarrowmark, Brockmere |
 | the Flintpale Watch (49) | garrison, hills | Flintpale (1375) | Netherstow (1323, town), Fallowton (1214) | Brockmere |
-| Saint Wystan’s Mile (57) | pilgrim road, forest | Hazel Priory (672) | Hollowgate (527, town), Tallowstow (783, town), Netherport (620), Wolfwick (722) | Free Towns |
-| Cross Mead (72) | battlefield, hills | Slate Camp (1085) | Carrowham (842), Gallowcombe (1026), Old Gap (1084, pass) | nobody, Free Towns |
+| Saint Wystan’s Mile (57) | pilgrim road, forest | Hazel Priory (672) | Hollowgate (527, town), Tallowstow (783, town), Netherport (620), Wolfwick (722) | League |
+| Cross Mead (72) | battlefield, hills | Slate Camp (1085) | Carrowham (842), Gallowcombe (1026), Old Gap (1084, pass) | nobody, League |
 
 *Barrow Realm*: 6 lands, 129 sites
 
@@ -427,10 +427,10 @@ From the baked map (seed 14). 2,398 sites, 82 lands, 8 realms, 272 named sites. 
 |---|---|---|---|---|
 | Frost Hollows (0) | catacomb, snow | the Winter Minster (13) | the White Ice (23, pass) | · |
 | the Bracken Lows (2) | catacomb, forest | Stag Undercroft (266) | none | · |
-| the Cold Ice (61) | ice road, snow | Hoar Holdfast (38) | none | · |
+| Hild’s Ice (61) | ice road, snow | Hoar Holdfast (38) | none | · |
 | Hoar Field (63) | battlefield, snow | the Ice Standard (235) | none | the See |
-| the Boar Street (64) | old road, forest | Palewatch (231) | Hollowness (169, town) | · |
-| the Winter Snows (68) | ice road, snow | North Watch (115) | none | · |
+| the Boar Street (64) | old road, forest | Boarwatch (231) | Hollowness (169, town) | · |
+| the Winter Road (68) | ice road, snow | North Watch (115) | none | · |
 
 *Reaver Coast*: 2 lands, 39 sites
 
@@ -447,17 +447,17 @@ From the baked map (seed 14). 2,398 sites, 82 lands, 8 realms, 272 named sites. 
 | Cross Fell (3) | mine, hills | Scarlode (1442) | Hild Stair (1491, pass) | Sorrowric |
 | the Ash Reaches (7) | ferry, plain | Eel Landing (2391) | Wolfham (2366), Marrowstaithe (2383), the Mourn Boat (2381, ferry), Holl Ferry (2392, ferry) | Aldricmark |
 | the Grim Wolds (11) | fallen hall, hills | High Hall (1278) | Stag Stair (1526, pass) | Yarrowmark, Brockmere |
-| the Briar Weald (12) | fallen hall, forest | the Hall at High (777) | none | Free Towns, the See |
+| the Briar Weald (12) | fallen hall, forest | the Briar Hall (777) | none | League, the See |
 | Thorn Edge (13) | fallen hall, hills | Slatehall (1238) | none | Sorrowric |
 | Hawk Forest (32) | heath, forest | Holl Steading (2362) | Redham (2379, town), Hollowcote (2312), Gallport (2344), Larkstead (2359), Alderton (2386) | · |
-| the Snow Whites (62) | ice road, snow | the Rime Hearth (107) | none | Yarrowmark |
+| the Glass Mile (62) | ice road, snow | the Rime Hearth (107) | none | Yarrowmark |
 | the Hoar Floes (65) | ice road, snow | Snow Watch (250) | Snow Gap (284, pass) | Yarrowmark |
 | Cinder Causeway (67) | old road, waste | the Chalk Mile-fort (1281) | none | Yarrowmark, Sorrowric, Aldricmark |
 | the Ironwall March (71) | garrison, hills | Ironwall (1815) | none | Sorrowric, Aldricmark |
 | the Widow Teeth (73) | standing stones, hills | the Scar Stones (1580) | none | Sorrowric, Aldricmark |
 | the North Sisters (78) | standing stones, snow | North Ring (246) | none | Yarrowmark |
-| White Frost (80) | ice road, snow | Winter Holdfast (49) | Ice Crossing (24, pass), Rime Crossing (33, pass) | · |
-| the Snow Ice (81) | ice road, snow | the Frost Hearth (159) | none | · |
+| the Stonebourne Ice (80) | ice road, snow | Winter Holdfast (49) | Ice Crossing (24, pass), Rime Crossing (33, pass) | · |
+| the Arn Ice (81) | ice road, snow | the Frost Hearth (159) | none | · |
 
 ## Appendix B. Hooks
 
@@ -473,18 +473,18 @@ Favour with one of a pair costs favour with the other.
 | Sorrowric and Aldricmark | Two claims to one throne, and a king killed at the ford. |
 | Sorrowric and the Reaver Coast | Two brothers and one inheritance. |
 | Brockmere and the See | The Bishop’s mine, the broken holy day, the dead nobody may bury. |
-| The See and the Free Towns | The tithe and the witchfinders. |
+| The See and the League | The tithe and the witchfinders. |
 | The See and the Barrow Realm | Hoar Field. |
 
-Weaker: Aldricmark and the Reaver Coast (raids), Brockmere and the Free Towns (debt), Yarrowmark and the See (free burial), Aldricmark and Brockmere (the passes).
+Weaker: Aldricmark and the Reaver Coast (raids), Brockmere and the League (debt), Yarrowmark and the See (free burial), Aldricmark and Brockmere (the passes).
 
 ### B2. One thing per realm that could change on the map as days pass
 
 | Realm | On the map |
 |---|---|
 | Sorrowric | Saint Edmund’s Way goes over to the reavers, site by site from Fen Crossing (2009). |
-| Free Towns | Kettlehaven (1879) closes. Then Netherwick (1876), then the towns up the Old Fern Road. [B] |
-| Yarrowmark | The Pale Marches (land 70) fall empty and turn into nobody’s land. |
+| The League | Kettlehaven (1879) closes. Then Netherwick (1876), then the towns up the Old Fern Road. [B] |
+| Yarrowmark | The Redward March (land 70) falls empty and turns into nobody’s land. |
 | Aldricmark | The Cragpale Watch (land 77) is given up. Bands from the waste appear in the Vale of Brackmouth. |
 | Brockmere | The Fallow Furlongs (land 28) take the colour of the dead, far away from the peninsula. |
 | The See | Yew Sound (land 9) is lost, and there are dead at Hollowgate (527). |
@@ -503,7 +503,7 @@ In the four kinds of the errand rules: *carry*, *word* (be quick), *hunt*, *find
 - *Hunt,* in the Rust Street (land 35). One of the four toll-farmers has stopped handing anything over. He has hired guards with the difference.
 - *Find,* in Saint Edmund’s Way (land 41). A widow’s son went to Grim Priory as a novice in the spring. She wants him back, vows or no vows.
 
-**Free Towns**
+**The League**
 - *Word,* Kettlehaven (1879) to Bracken Castle (1831), 4 days. The number of marked doors in the port, for the castellan and nobody else. [B]
 - *Carry,* Blackcross (1552) to Orrangate (1660), 20 days. A bill for King Thurstan. His steward offers money to anybody who loses it.
 - *Carry,* Yarrowstow (1781) to Kettlehaven (1879), 12 days. Physic for the plague houses. The guard has orders to let people in. He has none about letting them out. [B]
@@ -515,7 +515,7 @@ In the four kinds of the errand rules: *carry*, *word* (be quick), *hunt*, *find
 - *Carry,* Sorrowstow (393) to Redward (287), 8 days. Flour for the garrison. If it comes late there will be nobody to eat it.
 - *Word,* Longhithe (379) to Coldmuster (152), 12 days. The levy’s forty days ran out in the autumn. The Countess asks them to stay. She has not ordered it.
 - *Carry,* Hartbrook (801) to Widowborough (689), 18 days. A bag of rings dug up at Sable Lea. They are the enemy’s, and Abbess Mildred wants their widows to have them.
-- *Hunt,* in the Pale Marches (land 70). The wolves that came in through Snow Gap when the fires at Redward went out.
+- *Hunt,* in the Redward March (land 70). The wolves that came in through Snow Gap when the fires at Redward went out.
 - *Find,* in the Hawk Mile (land 59). A man walked away from the wall. His brother wants him home before the sergeant finds him. The sergeant pays better.
 - *Find,* in Sable Lea (land 25). Earl Leofric’s head. The Countess has been sold four so far.
 
@@ -559,26 +559,26 @@ In the four kinds of the errand rules: *carry*, *word* (be quick), *hunt*, *find
 - *Hunt,* in Elm Frith (land 46). A captain has told his crew that the island is theirs.
 - *Find,* in the Briar Shore (land 10). A pilot who took eleven ships into the Arn and came home by himself. Osric wants to ask him about it. [B]
 
-## Appendix C. Names on the map that should change
+## Appendix C. Names on the map that were changed
 
-The names were dealt by a generator. Two proposals each, in the same stock. “Game” marks a name that the game’s own lists of place names already hold.
+The names were dealt by a generator. These were changed by hand, in the same stock. They stand in `play/game/make-world.js` (`HAND`), so that a new bake of the map keeps them.
 
-| On the map | What is wrong | First | Second |
-|---|---|---|---|
-| the Pale King, ruler of the Barrow Realm | The game calls him the Barrow-King. “Pale” is also the Rider, a saint, a crown, and a march. | the Barrow King | the Unburied Earl |
-| the Free Towns of Marrowric | One letter away from Sorrowric. | the League of Lychbridge | the Free Towns of Kettlemere |
-| the Pale Marches (land 70) | “Pale” again, and a name the generator also gives to realms of the dead. | the Redward March | the Rime Marches |
-| Palewatch (231) | “Pale” again. It stands on the Boar Street. | Boarwatch | Yew Watch |
-| the Hall at High (777) | A gap in a name table. | the Briar Hall | Thornhall (game) |
-| the Snow Ice (land 81) | Two words for one thing. The river Arn runs through it. | the Arn Ice | the Grey Ice (game) |
-| the Cold Ice (land 61) | The same. | Hild’s Ice (game) | the Long White (game) |
-| the Winter Snows (land 68) | The same. It is the way to the Winter Minster. | the Winter Road (game) | the White Crossing (game) |
-| the Snow Whites (land 62) | The same. | the Rime Floes | the Glass Mile (game) |
-| White Frost (land 80) | The same. | the Silent Crossing (game) | the Stonebourne Ice |
-| Sorrowden (2025) | Named after the Sorrow, which is far away. In Brockmere. | Eelden | Flintden |
-| Sorrow Gate (1853) | The same. It is the pass on the Lych Mile. | Lych Gate | Tarn Gate |
-| Sorrowcombe (2286) | The same, in Aldricmark. | Gorsecombe | Eaglecombe |
-| the Lych Glebe (land 29) | Should be Saint Orran’s road (section 5). | the Way of Saint Orran (game) | Saint Orran’s Way |
-| Stagcross Way (land 39) | Leads to the shrine that burned. | the Way of Ashes (game) | the Long Penance (game) |
+| It was | What was wrong | It is |
+|---|---|---|
+| the Pale King, ruler of the Barrow Realm | The game calls him the Barrow-King. “Pale” is also the Rider, a saint, a crown, and a march. | the Barrow King |
+| the Free Towns of Marrowric (realm) | One letter away from Sorrowric. | the League of Lychbridge, *the League* for short |
+| the Pale Marches (land 70) | “Pale” again, and a name the generator also gives to realms of the dead. | the Redward March |
+| Palewatch (231) | “Pale” again. It stands on the Boar Street. | Boarwatch |
+| the Hall at High (777) | A gap in a name table. | the Briar Hall |
+| the Snow Ice (land 81) | Two words for one thing. The river Arn runs through it. | the Arn Ice |
+| the Cold Ice (land 61) | The same. | Hild’s Ice |
+| the Winter Snows (land 68) | The same. It is the way to the Winter Minster. | the Winter Road |
+| the Snow Whites (land 62) | The same. | the Glass Mile (not *the Rime Floes*: the Hoar Floes lie close by, and rime and hoar are one thing) |
+| White Frost (land 80) | The same. | the Stonebourne Ice, after its river (not *the Silent Crossing*: a crossing is a kind of site, and this land has two) |
+| Sorrowden (2025) | Named after the Sorrow, which is far away. In Brockmere. | Eelden |
+| Sorrow Gate (1853) | The same. It is the pass on the Lych Mile. | Lych Gate |
+| Sorrowcombe (2286) | The same, in Aldricmark. | Gorsecombe |
+| the Lych Glebe (land 29) | Should be Saint Orran’s road (section 5). | the Way of Saint Orran |
+| Stagcross Way (land 39) | Leads to the shrine that burned. | the Way of Ashes |
 
 Kept on purpose: Marrowall (524) in Sorrowric (the wall that takes a stone for each man), Sorrowstow (393) in Yarrowmark (it was Sorrowric’s until eleven years ago), the Yarrowmark March (called after the river at Stagbridge, which it left), and the two roads of Saint Wystan (that is the quarrel).

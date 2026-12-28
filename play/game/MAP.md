@@ -1,21 +1,21 @@
 # Gravitas — the map is the game board
 
-The rework decided on 2026-12-28. It replaces two things at once: the screen "Three roads lead on" and the little tree of steps inside a
-place. Both become one map that the player roams. This file is the contract between the parts: the generator, the painter, the content
-dealer, and the run rules. Change it first, then the code.
+A run is played on one map that the player roams. This file is the contract between the parts: the generator, the painter, the content
+dealer, and the run rules. Change it first, then the code. (The flow before the map, three roads from place to place, is gone from the code.
+A run saved in it, version 1, cannot be continued: the title says so, and it is cleared when a new run begins.)
 
 ## What the player does
 
 - **One continent, made beforehand.** For now there is one continent. The generator makes it once, from a seed we choose, and it is kept as a
   file: the same land, rivers, roads, towns, lands, and realms for every run and every player. What the sites hold is dealt anew for each
-  run, with the exceptions that belong to the geography (towns, crossings, the seats of lords). A continent generated per run stays possible
-  later: it is the same generator with another seed.
+  run, with the exceptions that belong to the geography (towns, crossings, the seats of lords) and the lords with a seat of their own. A
+  continent generated per run stays possible later: it is the same generator with another seed.
 - The continent is large: some 2,000 to 2,600 sites, 60 to 80 moves from one coast to the other by the shortest way.
 - A run begins on a quiet site of the continent. The player stands on a **site** and moves along a road to a neighbouring site. Arriving there
   resolves what the site is: a fight, an event, a service, a town, a cache, a crossing, a lord's stronghold. Then they choose again.
 - Most sites are **unknown** (a question mark) until the player stands on them. Landmarks (towns, strongholds, crossings) are seen from
   afar. Everything else becomes known through play: rumours in towns, events, gear, followers, attributes.
-- The continent is divided into **lands** of some 15 to 40 sites: Dun Heath, the Ironpale March. A land is what a "place" used to be: it has
+- The continent is divided into **lands** of some 15 to 40 sites: Dun Heath, the Ironpale March. A land has
   a kind (one of the twelve: market-town, pilgrim-road, old-road, standing-stones, heath, ferry, garrison, fallen-hall, battlefield, mine,
   ice-road, catacomb), and with the kind its **law of the land**, its enemies, its events, its services, its lord, its picture and its
   fight ground. The law holds for every fight in that land.
@@ -51,7 +51,9 @@ Two steps, kept apart:
 - `World.make(seed, { onProgress })` → the **geography** `G`: cells, sites with their place, land, realm, and ways, rivers, lakes, lands,
   realms, and the sites that are fixed by the geography (`town`, `crossing`, `lord`, with their names). Every other site has `kind: null`.
   It may take as long as it needs; it runs when we make the map, not when a run starts. `node play/game/make-world.js <seed>` writes `G` in
-  a compact form to `play/game/data/world-map.js` (browser global `GravitasMap`), and `World.load(baked)` gives `G` back. The game loads
+  a compact form to `play/game/data/world-map.js` (browser global `GravitasMap`), and `World.load(baked)` gives `G` back. What is written by
+  hand on top of the generator, names and the lords with a seat of their own, stands in `HAND` in make-world.js by the seed, so that a new
+  bake of the same seed gives the same map. It changes no id, no place, no way, and no distance (world.test.js checks that). The game loads
   that file, so the map does not depend on how a browser rounds its arithmetic, and a later change to the generator cannot alter a map
   that runs are saved on.
 - `World.deal(G, runSeed)` → the run's world `W`: the same geography, with a `kind`, `sub`, `danger`, `prize`, and `seed` dealt for every
@@ -71,6 +73,7 @@ W = { v: 2, seed, run, w, h,                                 // grid of cells, w
   rivers: [{ pts: [[x, y], ...], width (1..3), name }], lakes: [{ pts, name }],
   lands:  [{ id, kind, name, biome, realm, sites: [ids], seat (site id of its lord's stronghold or chief town), level, x, y (where its name goes), size }],
   realms: [{ id, name, ruler, faction, capital (site id), lands: [ids], tint (0..7) }],
+  lords: { [site id of a seat]: enemy id },             // the lords with a seat of their own, in this run
   start } // site id
 ```
 
@@ -91,11 +94,31 @@ Rules the generator keeps (world.test.js checks them over many seeds):
   in different parts of the continent (`G.starts`), and the deal chooses one, so that runs do not all begin in the same corner;
 - difficulty rises outward: `level` grows with distance from the start, and the late kinds (ice-road, catacomb) lie far out.
 
+## Lords
+
+- **Every land has one lord**, met at its seat (a `lord` site). `G.lords = [{ foe, seats }]` names the lords with a seat of their own
+  (`HAND` in make-world.js, after `design/world/NAMES.md`, section 2). Such a lord holds that seat in every run and is met nowhere else, also
+  where the kind of land would never deal it. With two seats, the deal of the run chooses one, and not one at level 0 while the other lies
+  further off. The seats of all other lands are dealt from the lords of the kind (`wayout` in places.js and `ALSO_LORDS` in land.js), without
+  the lords who have a seat of their own. A lord named in `HAND` that the build does not know yet leaves the seat to the dealer.
+- **The gate.** You never fall into the fight against a lord. At the seat you stand at the gate first (`gate` in run.js): a sheet says who
+  holds the seat and at what level the fight would be today, and you go in or turn back. Turning back costs no day more, and the seat stays.
+  A lord close to a start is fair for that reason, and because its level is that of its site: `level` 0 to 9 by the distance from the
+  start of the run, and 1 more for every 12 days.
+- **Who tells of them.** Everybody in a realm knows its fixed lords: every town of the seat's realm tells of them, and the 4 towns
+  nearest to the seat in moves (`KNOW.lords`), because some seats lie in nobody's land. Entering such a town raises the seat to level 3
+  (`Run.lordsKnown` gives the page name, seat, land, level today, days, and the seats of other lords on the way, where no way avoids them).
+- A seat is counted as before: 1 lord beaten, 25 points, and the enemy's trophy. The 2 mythic lords (the Mirror, the Pale Rider) have no
+  seat of their own and are dealt to 3 or 4 seats a run together, as often as before.
+- A hunt never names a lord.
+
 ## What a site holds (land.js)
 
 `Land.deal(W, site, DATA) → { kind, sub, title, foe?, event?, option?, services?, cache?, toll?, law }`. Pure and deterministic from
 `site.seed`, so the map can show a known site exactly as it will be. It draws from the land's kind: the kind's enemies, lords, events, and
-services in the game's data. `Land.law(W, site, DATA)` gives the law that holds there. `Land.summary(W, land, DATA)` says in plain words what
+services in the game's data. No kind of land may have fewer than 6 ordinary enemies and 3 stronger ones (the fallen hall is the exception: its
+law is one enemy). Where the catalogue gives fewer, `ALSO_FIGHTS` and `ALSO_ELITES` add enemies that fit. A common service (the healer, the
+inn, the smith of any town) has several names in `NAMES`, dealt by the seed of the site, and no name belongs to two services. `Land.law(W, site, DATA)` gives the law that holds there. `Land.summary(W, land, DATA)` says in plain words what
 is typical of a land (its law, who fights there, what can be had), for the panel.
 
 ## Errands and favour (run.js: ERRANDS, FAVOUR)
@@ -129,14 +152,20 @@ hold at most 3.
 
 `S.map = { seed, at, day, seen: { [siteId]: level }, done: { [siteId]: true } }` with knowledge levels 0 unseen, 1 a site is there,
 2 kind known, 3 contents known, 4 dealt with. Besides these: `errands` (the promises held), `favour` (`{ [realmId]: n }`), and `boards`
-(`{ [townId]: { p: period, offers, amends } }`). A save without the three loads with none. The rules own knowledge; the painter only draws what it is told.
+(`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 2` and refers to sites and lands by id, never by name, so a change of
+names does not touch it. A save without the three loads with none. The rules own knowledge; the painter only draws what it is told.
+`Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
+simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
+option of every event at a site of a land where the event fits.
 
 ## The painter (ui/map-view.js)
 
 `MapView.mount(el, { W, at, know(site) → 0..4, describe(site) → panel content, status() → html, onTravel(site), onCamp() })` and
 `view.set({ at })`, `view.refresh()`. Optional: `errands()` → the promises to mark, `cover()` → what lies over the map's top left corner. It draws the land as an engraved map in the game's bronze and slate: ground by biome with drawn
 signs (trees, reeds, hills, peaks, fields, drifts), rivers, coasts, roads by kind, borders of realms, names of lands and realms, sites by
-what is known of them, and darkness over what has not been seen. It keeps nothing and decides nothing.
+what is known of them, and darkness over what has not been seen. It keeps nothing and decides nothing. The flag of a promise stands beside
+its goal on the side where it covers least: never the sign and the name of the goal where another side is free, and as little as can be of
+the sites around it and of the player's marker (`drawnAround`, `flagBox`).
 
 ## Who owns what
 

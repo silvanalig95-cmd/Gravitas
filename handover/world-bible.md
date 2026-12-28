@@ -1,6 +1,7 @@
 # World bible of Gravitas: handover (paused, unfinished)
 
 > The two map sheets this note mentions from the scratch folder (`realms.png`, `lands.png`) are kept in `design/world/maps/`.
+> This note uses the old place names. The names that count stand in `design/world/NAMES.md` and on the map.
 
 
 Paused by the designer to save budget. The evidence file and the map picture are done. **`LORE.md` and `NAMES.md` are not written: no line of either exists.** What was decided for them is in sections 6 to 9 below, as working decisions that the designer has not seen. This note is written for an agent who has none of the earlier conversation.

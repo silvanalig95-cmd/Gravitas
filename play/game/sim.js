@@ -1,6 +1,6 @@
 // Gravitas — the simulator. Bots play fights and whole runs so that numbers can be compared before a person plays them.
 //   node play/game/sim.js duels [n] [--world test]   every starting character against every enemy, at three levels
-//   node play/game/sim.js runs [n] [--world test]    whole runs: how deep they get, and what kills them
+//   node play/game/sim.js runs [n] [--world test]    whole runs on the map: how many moves and days they last, and what kills them
 //   node play/game/sim.js foes [n] [--grown] [--only a,b] [--levels 0,3,6] [--json file] [--jobs 4]
 //                                                     every enemy round by round: fights won, Health lost, rounds, what the enemy shows a round,
 //                                                     and the share of its rounds that attack, do something else, only gain Guard, or do nothing;
@@ -37,7 +37,7 @@ function playFight(S, bot, tally) { const F = S.fight; let n = 0, seen = 0; whil
 
 // ---- duels: one character, fresh, against one enemy ----
 function duel(hero, foe, lvl, n, bot) { const r = { n, won: 0, lost: 0, body: 0, rounds: 0, wounds: 0 }, T = tallyNew();
-  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero), b = S.me.body, w = S.me.deck.length; S.phase = 'place'; X.begin(S, foe, lvl, {}); T.row = 0; const how = playFight(S, bot, T);
+  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero), b = S.me.body, w = S.me.deck.length; X.begin(S, foe, lvl, {}); T.row = 0; const how = playFight(S, bot, T);
     if (how === 'dead') r.lost++; else { if (how !== 'left' && how !== 'yield') r.won++; r.body += b - S.me.body; } r.rounds += S.fight.round; r.wounds += Math.max(0, S.me.deck.length - w); }
   const alive = n - r.lost; return { win: r.won / n, dead: r.lost / n, body: alive ? r.body / alive : 0, rounds: r.rounds / n, burdens: r.wounds / n, feel: T }; }
 function duels(heroes, n, levels, bot) { const rows = []; for (const foe of Object.keys(X.FOES)) for (const lvl of levels) { const row = { foe, lvl, boss: !X.FOES[foe].yields && !X.FOES[foe].breakAt }; for (const h of heroes) row[h] = duel(h, foe, lvl, n, bot); rows.push(row); } return rows; }
@@ -90,7 +90,7 @@ function grow(S, lvl) { const m = S.me, up = lvl >= 7 ? 1 : lvl >= 5 ? .5 : 0, a
   let n = 0; for (const c of m.deck) if (X.CARDS[c.id].up && (n++ % 2 === 0 ? up > 0 : up >= 1)) c.up = true; return S; }
 // One character against one enemy, n fights, every round logged. opts: { grown, bot, log(S, kind) }
 function profile(hero, foe, lvl, n, opts) { opts = opts || {}; const r = { n, won: 0, dead: 0, lost: 0, rounds: 0, shown: 0, worst: 0, kinds: { attack: 0, other: 0, guard: 0, nothing: 0 }, strikes: 0, unchosen: 0, played: 0 }, hand = ((X.FOES[foe] || {}).hand || []).length > 0, T = tallyNew();
-  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero); if (opts.grown) grow(S, lvl); if (opts.build) opts.build(S, lvl); const b = S.me.body; S.phase = 'place'; X.begin(S, foe, lvl, {}); const F = S.fight; let seen = 0, steps = 0, prepared = [], stalled = false;
+  for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero); if (opts.grown) grow(S, lvl); if (opts.build) opts.build(S, lvl); const b = S.me.body; X.begin(S, foe, lvl, {}); const F = S.fight; let seen = 0, steps = 0, prepared = [], stalled = false;
     while (!F.done && steps++ < 600) { if (F.round !== seen) { seen = F.round; const k = roundKind(S), feel = note(T, S); r.kinds[k]++; r.rounds++; if (X.foeStrikes(S)) r.strikes++; const inc = X.preview(S).incoming; r.shown += inc; r.worst = Math.max(r.worst, inc);
         if (hand && !F.foe.shown.some(c => c.chosen) && !(F.foe.shown[0] && F.foe.shown[0].forced && (stalled || prepared.includes(F.foe.shown[0].id)))) r.unchosen++;
         prepared = X.prepared(F.foe); if (opts.log) opts.log(S, k, feel); }
@@ -112,7 +112,15 @@ const answersTurn = id => ((X.FOES[id] || {}).hand || []).filter(c => { const K 
 function turns(foes, n, levels) { const rows = []; for (const foe of foes) for (const lvl of levels) rows.push({ foe, lvl, long: profile('penitent', foe, lvl, n, { bot: 'long', build: cycler }), three: profile('penitent', foe, lvl, n, { bot: 'three', grown: true }), reads: answersTurn(foe) });
   for (const lvl of levels) { const L = rows.filter(r => r.lvl === lvl), m = k => L.reduce((t, r) => t + r[k].lost, 0) / L.length, ml = m('long'), mt = m('three'); for (const r of L) { r.relLong = r.long.lost / ml; r.relThree = r.three.lost / mt; r.answer = r.relLong - r.relThree; } } return rows; }
 
-// ---- whole runs ----
+// ---- whole runs, on the map ----
+// The continent the game is played on, handed to the run. Without it R.newRun gives a character and no map.
+let BAKED = null; function onMap() { const World = require('./world.js'); if (!BAKED) { World.use(R.D.places); BAKED = World.load(require('./data/world-map.js')); } R.use({ world: seed => World.deal(BAKED, seed), land: require('./land.js') }); }
+// The first step of the way to the nearest site not dealt with, by moves, or null. `avoid`: sites it does not go to.
+function toward(S, avoid) { const W = R.world(S), at = S.map.at, from = new Map([[at, null]]), q = [at];
+  for (let i = 0; i < q.length; i++) { const id = q[i]; if (id !== at && !S.map.done[id]) { if (avoid && avoid(id)) continue; let x = id; while (from.get(x) !== at) x = from.get(x); return x; }
+    for (const k of W.sites[id].edges) { const e = W.edges[k], nb = e.a === id ? e.b : e.a; if (!from.has(nb)) { from.set(nb, id); q.push(nb); } } } return null; }
+// A character goes for the seat of a lord only while it is hale: known seats are passed by, and at the gate it turns back.
+const hale = S => S.me.body > S.me.max * .8;
 const rate = c => { const K = X.def(c); return K.tier * 2 + (K.type === 'power' ? 1 : 0) + (c.trophy ? 2 : 0) + (K.school === 'common' ? 0 : .5); };
 function runStep(S, r, bot) { const one = l => l[Math.floor(r() * l.length)], m = S.me, hurt = m.body < m.max * .55;
   if (S.fight) { if (S.fight.done) return R.fightOver(S); return BOTS[bot](S); }
@@ -120,21 +128,23 @@ function runStep(S, r, bot) { const one = l => l[Math.floor(r() * l.length)], m 
     if (M.kind === 'doors') return R.door(S, Math.floor(r() * M.ids.length));
     if (M.kind === 'event') { const ok = M.options.map((o, i) => i).filter(i => !M.options[i].off && !R.lack(S, M.options[i])); if (!ok.length) throw new Error('No option can be taken: ' + M.title);
       const safe = ok.filter(i => !(M.options[i].fx || []).some(e => (e[0] === 'body' && e[1] < 0 && hurt) || (e[0] === 'fight' && hurt))); return R.choose(S, one(safe.length ? safe : ok)); }
-    if (M.kind === 'result') return R.next(S);
+    if (M.kind === 'event' && M.gate) return R.choose(S, hale(S) ? 1 : 0);
+    if (M.kind === 'town') { const i = Math.floor(r() * M.shops.length); return M.shops.length && r() < .55 ? R.shop(S, i) : R.next(S); }
+    if (M.kind === 'result' || M.kind === 'board') return R.next(S);
     if (M.kind === 'shop') { const off = R.offersOf(S), ok = off.map((o, i) => i).filter(i => !off[i].off && !off[i].fare); const heal = ok.find(i => hurt && (off[i].fx || []).some(e => e[0] === 'heal')); if (heal != null) return R.buy(S, heal); return ok.length && r() < .5 ? R.buy(S, one(ok)) : R.next(S); }
     if (M.kind === 'cards') { if (!M.cards.length) return R.takeCard(S, null); let b = 0; M.cards.forEach((c, i) => { if (rate(c) > rate(M.cards[b])) b = i; }); return R.takeCard(S, m.deck.length > 24 && rate(M.cards[b]) < 4 ? null : b); }
     if (M.kind === 'gear') { const free = M.ids.findIndex(id => !m.gear[R.D.gear[id].slot]); let b = free >= 0 ? free : 0; if (free < 0) M.ids.forEach((id, i) => { if (R.D.gear[id].tier > R.D.gear[M.ids[b]].tier) b = i; }); const G = R.D.gear[M.ids[b]], have = m.gear[G.slot] && R.D.gear[m.gear[G.slot]]; return R.takeGear(S, have && have.tier >= G.tier ? null : b); }
     if (M.kind === 'deck') { const ok = m.deck.map((c, i) => i).filter(i => R.eligible(S, m.deck[i])); if (!ok.length) return R.pickCard(S, null); const by = f => ok.reduce((a, i) => f(m.deck[i]) > f(m.deck[a]) ? i : a, ok[0]);
       return R.pickCard(S, M.why === 'upgrade' || M.why === 'hold' ? by(rate) : by(c => (X.def(c).type === 'burden' ? 10 : 0) - rate(c))); }
     throw new Error('Unknown screen: ' + M.kind); }
-  if (S.phase === 'roads') return R.takeRoad(S, Math.floor(r() * S.roads.length));
-  if (S.phase === 'place') return R.enter(S, Math.floor(r() * S.place.cols[S.place.at].nodes.length));
-  throw new Error('Nothing to do in phase ' + S.phase); }
+  if (!S.map) throw new Error('Nothing to do: there is no map. Call onMap() before the run is made.');
+  if (hurt && !R.visitOff(S) && r() < .4) return R.visit(S); if (m.body < m.max * .6 && !R.campOff(S) && !S.carry.noHeal) return R.camp(S);
+  const to = r() < .92 ? toward(S, id => R.know(S, id) >= 2 && R.world(S).sites[id].kind === 'lord' && !hale(S)) : null; return R.travel(S, to != null ? to : one(R.ways(S)).site); }
 function playRun(seed, hero, bot, max) { let a = seed * 7919 + 1; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }, S = R.newRun(seed, hero), T = tallyNew(), by = {}; let last = null, seen = null;
-  for (let n = 0; n < (max || 20000) && !S.over; n++) { if (S.fight && !S.fight.done) { last = { foe: S.fight.foe.id, place: S.place.kind, kind: S.ctx && S.ctx.kind }; const F = S.fight; if (seen !== F || F.round !== F.simRound) { seen = F; F.simRound = F.round; const t = by[F.foe.id] = by[F.foe.id] || tallyNew(); note(t, S); } } runStep(S, r, bot || 'plain'); }
-  for (const t of Object.values(by)) tallyAdd(T, t); return { depth: S.depth, over: S.over, last, deck: S.me.deck.length, coin: S.me.coin, stats: S.stats, alive: !S.over, feel: T, feelBy: by }; }
+  for (let n = 0; n < (max || 20000) && !S.over; n++) { if (S.fight && !S.fight.done) { last = { foe: S.fight.foe.id, land: R.standing(S).land.kind, kind: S.ctx && S.ctx.kind }; const F = S.fight; if (seen !== F || F.round !== F.simRound) { seen = F; F.simRound = F.round; const t = by[F.foe.id] = by[F.foe.id] || tallyNew(); note(t, S); } } runStep(S, r, bot || 'plain'); }
+  for (const t of Object.values(by)) tallyAdd(T, t); return { moves: S.map.moves, days: S.map.day, lords: S.map.lords, over: S.over, last, deck: S.me.deck.length, coin: S.me.coin, stats: S.stats, alive: !S.over, feel: T, feelBy: by }; }
 
-module.exports = { BOTS, plan, playFight, duel, duels, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
+module.exports = { BOTS, plan, playFight, duel, duels, onMap, toward, hale, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();
@@ -153,8 +163,8 @@ if (require.main === module) { const args = process.argv.slice(2), mode = args[0
       parts.forEach((p, i) => { if (!p.length) return; left++; const f = path.join(os.tmpdir(), `gravitas-foes-${process.pid}-${i}.json`), a = [__filename, 'foes', String(N), '--only', p.join(','), '--levels', levels.join(','), '--json', f].concat(grown ? ['--grown'] : [], wi >= 0 ? ['--world', args[wi + 1]] : []);
         spawn(process.execPath, a, { stdio: ['ignore', 'ignore', 'inherit'] }).on('exit', () => { got.push(...JSON.parse(require('fs').readFileSync(f, 'utf8')).rows); require('fs').unlinkSync(f); if (!--left) done(got.sort((x, y) => ids.indexOf(x.foe) - ids.indexOf(y.foe) || x.lvl - y.lvl)); }); }); return; }
     done(profiles(heroes, ids, N, levels, { grown, bot: opt('bot') || 'plain' })); return; }
-  else { for (const bot of ['plain', 'careless']) for (const h of heroes) { const runs = n || 60, depth = [], dead = {}, where = {}, T = tallyNew(), by = {}; let fights = 0; for (let i = 0; i < runs; i++) { const o = playRun(i + 1, h, bot, 30000); depth.push(o.depth); fights += o.stats.fights; tallyAdd(T, o.feel); for (const [k, t] of Object.entries(o.feelBy)) tallyAdd(by[k] = by[k] || tallyNew(), t); if (o.over && o.last) { dead[o.last.foe] = (dead[o.last.foe] || 0) + 1; where[o.last.kind] = (where[o.last.kind] || 0) + 1; } }
-      depth.sort((a, b) => a - b); const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k} ${v}`).join(', ');
-      console.log(`${pad(bot, 9)} ${pad(h, 10)} places passed: median ${depth[runs >> 1]}, best ${depth[runs - 1]}, worst ${depth[0]}; fights a run ${(fights / runs).toFixed(1)}; killed by: ${top(dead)}; at: ${top(where)}`);
+  else { onMap(); for (const bot of ['plain', 'careless']) for (const h of heroes) { const runs = n || 60, moves = []; let days = 0, lords = 0; const dead = {}, where = {}, T = tallyNew(), by = {}; let fights = 0; for (let i = 0; i < runs; i++) { const o = playRun(i + 1, h, bot, 30000); moves.push(o.moves); days += o.days; lords += o.lords; fights += o.stats.fights; tallyAdd(T, o.feel); for (const [k, t] of Object.entries(o.feelBy)) tallyAdd(by[k] = by[k] || tallyNew(), t); if (o.over && o.last) { dead[o.last.foe] = (dead[o.last.foe] || 0) + 1; where[o.last.kind] = (where[o.last.kind] || 0) + 1; } }
+      moves.sort((a, b) => a - b); const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) => `${k} ${v}`).join(', ');
+      console.log(`${pad(bot, 9)} ${pad(h, 10)} moves: median ${moves[runs >> 1]}, most ${moves[runs - 1]}, fewest ${moves[0]}; days a run ${(days / runs).toFixed(1)}; fights a run ${(fights / runs).toFixed(1)}; lords beaten a run ${(lords / runs).toFixed(2)}; killed by: ${top(dead)}; at: ${top(where)}`);
       console.log(`${pad('', 20)} enemy rounds: threat ${pct(T.threat / Math.max(1, T.rounds)).trim()}, set-up ${pct(T.setup / Math.max(1, T.rounds)).trim()}, dead ${pct(T.dead / Math.max(1, T.rounds)).trim()}; longest run of dead rounds ${T.run}; most dead rounds: ${Object.entries(by).filter(e => e[1].dead).sort((a, b) => b[1].dead / b[1].rounds - a[1].dead / a[1].rounds).slice(0, 5).map(([k, t]) => `${k} ${pct(t.dead / t.rounds).trim()}`).join(', ') || 'none'}`); } }
   console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`); }
