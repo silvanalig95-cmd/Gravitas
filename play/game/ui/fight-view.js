@@ -72,15 +72,15 @@ function mount(el, S, opts) {
     // fraction. A window below the design is the design made smaller: there the multiples stay whole in the layout's measure.
     const mul = (want, least) => zd < 1 ? Math.floor(clamp(want, least, 6) + .001) : Math.max(Math.ceil(least * zd - .01), Math.floor(clamp(want, least, 6) * zd + .01)) / zd;
     const XL = 40, XR = W - 40;
-    // The foot of the screen (from "top" down) holds your piles, the hand and what you can do. The cards of the hand are larger than the foot is
-    // high: they stand up over its rule into the open ground in the middle, where nothing else is, while the figures at the sides keep their height.
+    // The foot of the screen (from "top" down) holds your piles, the hand and what you can do. Its upper rule lies just above the cards of the hand,
+    // whatever their size: the whole card stands in the foot, and nothing of it reaches up to the markers at the sides.
     // hs1 is the size a card of the hand may have (handX makes it smaller where the row has no room), htop the upper edge of such a card. A card that
     // the pointer is on rises to hz, whatever its size at rest: lift is how far the Effort, which stands over the hand, must go up to stand clear of it.
-    const foot = Math.round(40 + CH * clamp(.82 + .18 * (H - 880) / 120, .82, 1)), top = H - foot, hl = XL + 212, hr = XR - 176, hs1 = clamp(Math.min((foot + 26) / CH, (hr - hl - 16) / (5 * CW)), .85, 1.3), hz = Math.max(1.2, hs1 * 1.12), htop = Math.round(H - 10 - CH * hs1), lift = Math.round(Math.max(0, htop - (H - 20 - CH * hz)));
+    const hl = XL + 212, hr = XR - 176, hs1 = clamp(Math.min((CH * clamp(.82 + .18 * (H - 880) / 120, .82, 1) + 66) * .92 / CH, (hr - hl - 16) / (5 * CW)), .88, 1.12), hz = Math.max(1.2, hs1 * 1.12), htop = Math.round(H - 10 - CH * hs1), top = htop - 12, foot = H - top, lift = Math.round(Math.max(0, htop - (H - 20 - CH * hz)));
     // The lines everything stands on. XL: the left edge of your column (figure, name, Health, markers; above it the round and the law, below it
     // your piles). XR: the right edge of the enemy's column. XC: the middle of the screen, on which the middle column is centred.
     // nameY: the line of both names; the two Health bars and the two Guard shields share their lines below it. feet: where both figures stand.
-    const XC = Math.round(W / 2), colW = W < 1500 ? 320 : 360, nameY = top - 140, feet = nameY - 14, lay = LAYS.includes(o.layout) ? o.layout : 'a';
+    const XC = Math.round(W / 2), colW = W < 1500 ? 320 : 360, nameY = top - 132, feet = nameY - 14, lay = LAYS.includes(o.layout) ? o.layout : 'a';
     // A figure has a field: from under the top line down to its feet, two wide to three high. A painted figure fills its field whole, at any
     // size of window. A pixel figure stands in the same field at a whole multiple, so the two sides weigh the same when only one is painted.
     const fld = (y0, right) => { const h = Math.round(clamp(feet - y0, 200, 660)), w = Math.round(h * 2 / 3); return { x: right ? XR - w : XL, y: feet - h, w, h }; };
@@ -95,7 +95,7 @@ function mount(el, S, opts) {
     const band = S.fight.foe.band ? { x: foeSh.x - 16 - 184, y: nameY, w: 184 } : null, fdeck = { x: Math.round(Math.min(foe.x, foe.field.x)) - 18 - 54, y: feet - 76 };
     // the middle, between the two columns: the enemy's row at the top, the sum of the round right under it, then open ground down to the hand.
     // In a low window the enemy's cards are drawn smaller (fs), so that the sum stays clear of the Effort when a raised card lifts it.
-    const zl = Math.round(Math.max(XL + colW, me.x + me.w, me.field.x + me.field.w)) + 22, zr = Math.round(Math.min(XR - colW, foe.x, foe.field.x)) - 22, cl = Math.round(Math.max(me.x + me.w, me.field.x + me.field.w)) + 22, cr = fdeck.x - 14, effY = htop - 42, rowTop = Math.round(clamp(70 + (top - 598) * .25, 70, 112)), fs = lay === 'c' ? clamp((effY - lift - 300) / (CH * 1.62), .5, .84) : clamp(Math.min((effY - lift - rowTop - 84) / CH, (nameY - 82 - rowTop) / CH, (cr - cl - 36) / (4 * CW)), .72, 1.2), sumY = Math.round(rowTop + CH * fs + 16);
+    const zl = Math.round(Math.max(XL + colW, me.x + me.w, me.field.x + me.field.w)) + 22, zr = Math.round(Math.min(XR - colW, foe.x, foe.field.x)) - 22, cl = Math.round(Math.max(me.x + me.w, me.field.x + me.field.w)) + 22, cr = fdeck.x - 14, effY = top - 38, rowTop = Math.round(clamp(70 + (top - 598) * .25, 70, 112)), fs = lay === 'c' ? clamp((effY - lift - 300) / (CH * 1.62), .5, .84) : clamp(Math.min((effY - lift - rowTop - 84) / CH, (nameY - 82 - rowTop) / CH, (cr - cl - 36) / (4 * CW)), .72, 1.2), sumY = Math.round(rowTop + CH * fs + 16);
     // your markers may run out towards the middle, under the sum, but keep clear of the Effort on the hand's rule
     meInfo.mw = foeInfo.mw = Math.round(Math.min(640, XC - 150 - XL)); meInfo.mh = foeInfo.mh = Math.min(top - 6, Math.max(htop - 4, nameY + 100)) - (nameY + 76);
     return { W, H, z, top, lay, XL, XR, XC, colW, nameY, feet, fs, tight: fs < 1.1 && lay !== 'c', me, foe, meInfo, foeInfo, meSh, foeSh, band, fdeck, zone: { l: sumY + 74 < nameY + 21 ? cl : zl, r: zr }, sum: { y: sumY, r: band ? Math.min(zr, band.x - 16) : zr, ur: Math.min(zr, fdeck.x - 58, band ? band.x - 16 : zr), ur0: Math.min(zr, fdeck.x - 58) },
@@ -110,9 +110,9 @@ function mount(el, S, opts) {
     else { l = L.XC - need / 2; r = l + need; if (r + tail > L.cards.right) { r = L.cards.right - tail; l = r - need; } if (l < L.cards.limit) { l = L.cards.limit; r = Math.min(l + need, L.cards.right - tail); } }
     items.forEach((it, i) => { it.x = Math.round(n < 2 ? l : l + i * (r - cw - l) / (n - 1)); }); preps.forEach((it, i) => { it.px = Math.round(r + 40 + i * (bw + 14)); it.pw = pw; it.bw = bw; });
     return { items, preps, fs, left: n ? items[0].x : Math.round(L.XC - cw / 2), right: Math.round(n ? Math.max(r, items[n - 1].x + cw) : L.XC + cw / 2) }; }
-  // The hand lies flat in one row, side by side. When the cards do not fit at full size they are drawn smaller (down to .9, which still
+  // The hand lies flat in one row, side by side. When the cards do not fit at full size they are drawn smaller (down to .88, which still
   // reads); only beyond that do they overlap. The cards beside a raised one make room.
-  function handX(n) { const A = L.hand.r - L.hand.l, g = 4, s = clamp(Math.min(L.hand.s, (A - g * Math.max(0, n - 1)) / (Math.max(1, n) * CW)), .9, 1.3), w = CW * s;
+  function handX(n) { const A = L.hand.r - L.hand.l, k = Math.max(0, n - 1), s = clamp(Math.min(L.hand.s, (A - 4 * k) / (Math.max(1, n) * CW)), .88, 1.3), w = CW * s, g = clamp(Math.floor((A - w * n) / (k + 2)), 4, 12);
     const step = n < 2 ? 0 : Math.min(Math.round(w + g), Math.floor((A - w) / (n - 1))), span = step * (n - 1) + w, x0 = Math.round(L.hand.l + (A - span) / 2), need = clamp(Math.round(CW * L.hand.hz / 2 + 3 + w / 2 - step), 0, 64), free = Math.max(0, A - span) / 2;
     // The cards beside a raised one make room, as far as the things beside the hand let them. Where that is not enough, the raised card leans
     // to the left, so that the cost of the card to its right stays in sight.

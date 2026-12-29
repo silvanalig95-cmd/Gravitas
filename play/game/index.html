@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Gravitas</title>
-<meta name="claude:search" content="Gravitas, an early playable build of a dark medieval roguelike deck-building game. You pick one of three characters, choose between three roads, cross places with their own laws, and fight card battles against enemies with hidden decks until the run ends. Dark slate and bronze screens with pixel placeholder art.">
+<meta name="claude:search" content="Gravitas, an early playable build of a dark medieval roguelike deck-building game. You pick a character, travel a large map of kingdoms and lands with their own laws, take on errands, and fight card battles against enemies with hidden decks until the run ends. Dark slate and bronze screens with pixel placeholder art.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="ui/kit.css">
 <link rel="stylesheet" href="ui/fight-view.css">
@@ -12,10 +12,16 @@
 <style>
   html, body { height: 100%; overflow: hidden; }
   #app { position: fixed; inset: 0; overflow: hidden; background: var(--stage); }
+  /* full screen: a small button in the upper right corner of every screen */
+  #full { position: fixed; top: 9px; right: 9px; z-index: 450; width: 26px; height: 26px; padding: 5px; display: grid; background: #12151ab8; border: 1px solid var(--accd); color: var(--acc); opacity: .62; cursor: pointer; }
+  #full:hover, #full:focus-visible { opacity: 1; color: var(--acc2); border-color: var(--acc); outline: none; } #full[hidden] { display: none; }
+  #full svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; } #full .out, #full.on .in { display: none; } #full.on .out { display: inline; }
+  .mv-head { padding-right: 24px; }
 </style>
 </head>
 <body>
 <div id="app"></div>
+<button type="button" id="full" title="Full screen (F)" aria-label="Full screen" hidden><svg viewBox="0 0 16 16"><path class="in" d="M1.5 6V1.5H6M10 1.5H14.5V6M14.5 10V14.5H10M6 14.5H1.5V10"/><path class="out" d="M6 1.5V6H1.5M14.5 6H10V1.5M10 14.5V10H14.5M1.5 10H6V14.5"/></svg></button>
 <script src="fight.js"></script>
 <script src="run.js"></script>
 <script src="data/game.js"></script>
@@ -62,6 +68,12 @@ function start(kept) { window.GAME = RunView.start(document.getElementById('app'
   if (fits) { try { GAME.state = run; } catch (e) { GAME.state = null; } } }
 if (hot && hot.snapshot) hot.snapshot(() => ({ stamp: STAMP, run: window.GAME ? GAME.state : null }));
 if (hot && hot.ready) hot.ready(start); else start(null);
+// Full screen for the page itself, by the button or the F key. Unlike the browser's own (F11), nothing slides in when the pointer meets the edge of the screen.
+{ const b = document.getElementById('full'), root = document.documentElement, on = () => !!document.fullscreenElement;
+  const go = () => { try { const p = on() ? document.exitFullscreen() : root.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(() => { b.hidden = !on(); }); } catch (e) { b.hidden = true; } b.blur(); };
+  const show = () => { b.classList.toggle('on', on()); b.title = on() ? 'Leave full screen (F)' : 'Full screen (F)'; b.setAttribute('aria-label', b.title); };
+  if (document.fullscreenEnabled && root.requestFullscreen) { b.hidden = false; b.addEventListener('click', go); document.addEventListener('fullscreenchange', show);
+    window.addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) { e.preventDefault(); go(); } }, true); } }
 </script>
 </body>
 </html>
