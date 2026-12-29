@@ -164,7 +164,7 @@
       ],
       "frame": "A half-length view of one person, from the waist up: {subject}, {setting}. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple.",
       "inset": 0,
-      "variants": true
+      "variants": 6
     },
     "scene": {
       "label": "Scenes: events and the sites of the map",
@@ -224,7 +224,7 @@
         }
       },
       "inset": 0,
-      "variants": true
+      "variants": 6
     },
     "screen": {
       "label": "Full screens",
@@ -238,7 +238,7 @@
       ],
       "frame": "A wide view of {subject}, {setting}. The shapes are large and few; the upper middle of the image is open and quiet, and what matters lies in its lower half and at its sides.",
       "inset": 0,
-      "variants": true
+      "variants": 6
     }
   },
   "trim": {
