@@ -13,6 +13,7 @@
 <div id="app"><div id="wait">Unrolling the map</div></div>
 <script src="data/game.js"></script>
 <script src="ui/map-fake.js"></script>
+<script src="ui/map-roads.js"></script>
 <script src="ui/map-view.js"></script>
 <script>
 // A table to try the map on: no run behind it. Travelling only moves you and lets the days pass.
@@ -20,6 +21,7 @@
 //   ?fake=1       the stand-in land instead of the real continent (small); ?fake=2 a stand-in of the full size; &seed=3 chooses which
 //   ?seed=5       while no continent is baked (data/world-map.js): which continent world.js makes here, which takes a few seconds
 //   ?walk=120     begin after so many moves, to see a long-travelled map; ?all=1 everything known; ?shores=0 no coasts in the dark
+//   ?realms=1     begin in realm mode; ?life=0 nothing that moves (clouds, birds, smoke)
 const q = new URLSearchParams(location.search), D = GameData.DATA, app = document.getElementById('app');
 const load = src => new Promise(done => { const s = document.createElement('script'); s.src = src; s.onload = () => done(true); s.onerror = () => done(false); document.head.appendChild(s); });
 const real = async () => { if (q.get('fake')) return null; if (!q.get('seed')) await load('data/world-map.js'); await load('world.js'); await load('land.js'); const Wd = window.World;
@@ -46,7 +48,7 @@ real().catch(e => { console.warn('The real continent could not be made, so the s
     else if (s.kind === 'event') { const l = pick((P.locations || []).filter(l => l.step !== 'service')); if (l) out.holds = [{ name: l.name, text: l.holds }]; }
     return out; }
   const status = () => `<b>Day ${day}</b> of your road, ${moves} ${moves === 1 ? 'move' : 'moves'} made.`;
-  const view = MapView.mount(app, { W, at, biomes: A.BIOMES, sea: A.SEA, shores: q.get('shores') !== '0', level: +q.get('z') || 0, know: s => K[s.id], describe, status,
+  const view = MapView.mount(app, { W, at, biomes: A.BIOMES, sea: A.SEA, shores: q.get('shores') !== '0', level: +q.get('z') || 0, realmMode: q.get('realms') === '1', life: q.get('life') !== '0', know: s => K[s.id], describe, status,
     onTravel(s) { const w = N(at).find(x => x.site.id === s.id); if (!w) return; day += w.edge.days; moves++; at = s.id; stand(at); view.set({ at }); },
     onCamp() { day++; view.refresh(); } });
   window.DEV = { view, W, K, fake, get at() { return at; }, walk(n) { for (let i = 0; i < n; i++) step(); view.set({ at, instant: true }); }, go(id) { at = id; stand(id); view.set({ at, instant: true }); }, all() { K.fill(3); stand(at); view.refresh(); } };

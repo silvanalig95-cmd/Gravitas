@@ -703,5 +703,24 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
 
 const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
   TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
+// ---------------------------------------------------------------------------------------------------------------- the kinds of place
+// One sign for every kind of site and of service, the same on the map and in every list: Kit.kind('healer') beside "A healer" in a town, in the
+// map's panel, in a line that counts kinds. kind: [its drawing, its tone]. A drawing is the name of a symbol above, or the map's own shape on a field
+// of 24 (a filled path, or { d, line } drawn as a line): map-view.js draws these very shapes, and takes them from here where the kit is loaded.
+// The tones are the map's six: an enemy, help, gain, a quiet thing, a settlement, a crossing (kit.css, .ic.kind.t-…).
+const KINDS = { fight: ['fight', 'foe'], elite: ['skull', 'foe'], lord: ['M3 7.5l4.6 4.2L12 4.5l4.4 7.2L21 7.5 19.3 17H4.7zM4.7 18.6h14.6v2H4.7z', 'foe'],
+  healer: ['body', 'aid'], rest: ['M12 3.5L21.5 20H14l-2-5.5-2 5.5H2.5z', 'aid'], camp: ['rest', 'aid'],
+  trader: ['shop', 'gain'], smith: ['M2.5 7.5h18v2.6c-2.6.2-4.4 1.2-5.3 3h-.2v2.4h2.5v3H6.5v-3H9v-2.4C8 11.4 5.6 10 2.5 9.6z', 'gain'], cache: ['find', 'gain'],
+  trainer: [{ d: 'M12 3.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM12 7.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM8.5 15.8L6 21M15.5 15.8L18 21', line: 1.8 }, 'gain'],
+  shrine: ['M10.8 2.5h2.4V7h4v2.4h-4V17h3.3v2H19v2.5H5V19h2.5v-2h3.3V9.4h-4V7h4z', 'calm'], door: ['M5 21V10a7 7 0 0 1 14 0v11zM8.2 21h7.6V10.2a3.8 3.8 0 0 0-7.6 0z', 'calm'],
+  event: [{ d: 'M12 21v-8M12 13L6.5 6.5M12 13l5.5-6.5M6.3 10.7l.2-4.2 4.2.4M17.7 10.7l-.2-4.2-4.2.4', line: 2 }, 'calm'],
+  village: ['M3.5 12L12 5l8.5 7h-2.3v7.5h-4.4V15h-3.6v4.5H5.8V12z', 'home'], town: ['M4 20v-9l5-4 5 4v9zM15 20v-6l2.5-2.5L20 14v6z', 'home'],
+  city: ['M5 21V9H4V4h3.2v2H10V4h4v2h2.8V4H20v5h-1v12h-4.5v-5a2.5 2.5 0 0 0-5 0v5z', 'home'], board: ['promise', 'home'], start: ['M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z', 'home'],
+  bridge: ['M2 8.5h20v2.4h-1.6V17h-2.3a3.05 3.05 0 0 0-6.1 0 3.05 3.05 0 0 0-6.1 0H3.6v-6.1H2z', 'way'], ferry: ['M2.5 14.5h19l-3.5 5H6zM11 3.5h1.4V13H11zM13.4 4.5l5.6 8h-5.6z', 'way'],
+  ford: [{ d: 'M3 9.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M3 15c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0', line: 2 }, 'way'], pass: ['M2 19.5L8.5 7l3.5 6.2L15 8.5l7 11h-7.5L12 15.3 9.5 19.5z', 'way'] };
+// Kit.kind('healer') · Kit.kind('rest', 'big'): the sign of a kind in its tone, or '' for a kind that has none
+const kind = (n, cls) => { const k = KINDS[n]; if (!k) return ''; const g = k[0], body = typeof g === 'string' ? ICONS[g] || `<path fill="currentColor" fill-rule="evenodd" stroke="none" d="${g}"/>` : `<path fill="none" stroke="currentColor" stroke-width="${g.line}" d="${g.d}"/>`;
+  return `<svg class="ic kind t-${k[1]}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`; };
+Object.assign(api, { kinds: KINDS, kind });
 root.Kit = api;
 })(typeof self !== 'undefined' ? self : this);

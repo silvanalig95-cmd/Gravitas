@@ -31,6 +31,8 @@ const TERMS = {
   idle: n => `The enemy’s cards do nothing for the first ${plural(n, 'round')}.`, leaveAfter: n => `The enemy leaves the fight after round ${n}.`, hidden: () => 'You do not see the enemy’s cards until the enemy plays them.', foresee: n => `You see what the enemy will play for ${plural(n, 'round')}.`, ring: () => 'Each round your attributes move one place along.' };
 const LOSS = { hex: 'Hex', bleed: 'Bleed', counter: 'Counter', price: 'Cost', doom: 'Doom', caltrops: 'Caltrops', line: 'Allies', punish: 'Punished' };
 const IMMUNE = { bleed: 'The enemy cannot Bleed', fear: 'The enemy takes no Fear', weak: 'The enemy cannot be Weakened', stall: 'The enemy cannot be Stalled', goad: 'The enemy cannot be goaded' };
+// Voice lines can be turned off (the game's menu does it). The rules choose the lines all the same: the screen only leaves them out.
+const VOICE = (() => { const key = 'gravitas.voices'; let on = true; try { on = root.localStorage.getItem(key) !== 'off'; } catch (e) { /* no store here */ } return { get on() { return on; }, set(v) { on = !!v; try { root.localStorage.setItem(key, on ? 'on' : 'off'); } catch (e) { /* the choice lasts as long as the page */ } return on; } }; })();
 
 function mount(el, S, opts) {
   const X = root.Fight, o = Object.assign({}, opts), you = Object.assign({ name: 'You', fig: null }, o.you), place = o.place || null;
@@ -404,7 +406,7 @@ function mount(el, S, opts) {
       t.push(`**If you slay the enemy**, the enemy pays you ${s.coin ? `at least ${s.coin} coin` : 'no coin'}, and no ransom.${s.trophy ? ` A slain enemy leaves a trophy, the enemy’s Signature card for your own deck, if the enemy showed that card in this fight. ${D.signature && f.showed.includes(D.signature) ? 'The enemy has shown it.' : 'The enemy has not shown it yet.'}` : ' There is no trophy for you to take from this enemy.'}`);
       t.push('Only a slain enemy leaves a trophy.'); }
     else t.push('A broken enemy pays a ransom in coin and leaves no trophy. Only a slain enemy leaves a trophy.');
-    t.push(`To slay this enemy, one loss of Health must take the enemy from above ${mark} to 0.`); return { h: 'Breaking point', i: 'flag', k: `The enemy breaks at ${mark} Health`, t }; }
+    if (S.fight.terms && S.fight.terms.chase) t.push(`**When the enemy breaks, you choose.** You let the enemy go, or you go after the enemy. Going after the enemy gives up the ransom, and a chance decides whether the enemy is slain or gets away. The chance is 50% at ${mark} Health and higher the lower the enemy’s Health is.`, `One loss of Health that takes the enemy from above ${mark} to 0 slays the enemy outright.`); else t.push(`To slay this enemy, one loss of Health must take the enemy from above ${mark} to 0.`); return { h: 'Breaking point', i: 'flag', k: `The enemy breaks at ${mark} Health`, t }; }
   // a band: how many of its members stand, and at what Health the next one falls
   function bandOf(v) { const f = S.fight.foe; if (!f.band) return null; const D = X.FOES[f.id] || {}, total = Math.max(D.band || 0, Math.ceil(f.max / f.band)), up = Math.ceil(Math.max(0, v.body) / f.band); return { total, up, next: (up - 1) * f.band, share: f.band }; }
   function bandHtml(v) { const B = bandOf(v); if (!B || !L.band) return '';
@@ -505,11 +507,13 @@ function mount(el, S, opts) {
         return K.sheet({ title: `${f.name} · the enemy’s cards`, sub: 'What you know of the enemy’s cards', style: w, body: `${atHand}${!n && H ? '' : `<h4 class="part${H ? '' : ' first'}">The enemy’s deck · ${num(n)} ${n === 1 ? 'card' : 'cards'}</h4><p class="say">${H ? 'Each round the enemy draws from this deck at random.' : 'Each round the enemy draws the cards of the round from this deck at random.'} ${blind ? `You have seen ${plural(seen.reduce((s0, k) => s0 + k.n, 0), 'card')} of it. A card is shown here once the enemy has played it.` : 'You know every card in this deck.'}</p><div class="smalls">${seen.map(k => small(K.card(k.id, S, { side: 'foe' }), k.n > 1 ? '×' + k.n : '')).join('')}${blind ? unseen(`${plural(blind, 'card')} not seen yet`) : ''}</div>`}` }); }
       case 'pick': return K.sheet({ title: K.esc(F.ask.say), sub: X.def(F.ask.card).name, close: false, style: w, body: `<div class="kit-grid">${F.ask.opts.map(o => `<div class="gb" data-do="pick:${o.uid}" style="cursor:pointer">${K.card({ id: o.id, up: o.up }, S, { cls: 'playable' })}</div>`).join('')}</div>` });
       case 'yield': return K.sheet({ title: 'Yield?', close: false, body: `<div class="yieldp"><p>You give up the fight to ${K.esc(f.name)}. What yielding costs you:</p><p class="price">${K.esc(D.yields || '')}</p></div>`, foot: K.btn('Yield', { attrs: 'data-do="yes"' }) + K.btn('Fight on', { quiet: true, attrs: 'data-close="1"' }) });
+      case 'flee': return X.flees && X.flees(S) ? fleeHtml() : '';
       case 'end': { const how = F.done, name = K.esc(f.called || f.name), lost = how === 'dead' || how === 'yield', T = { slain: ['You win', name, `${f.name} ${is()} slain.`], broke: ['You win', name, `${f.name} ${has()} broken and given up the fight.`], yield: ['Given up', 'You yield', D.yields || 'The fight is over.'], dead: ['The end', 'You are dead', `${f.name} killed you.`], left: ['Unfinished', name, `${f.name} ${has()} left the fight. Nobody won.`] }[how] || ['Over', 'The fight is over', ''];
+        if (F.chased && T.length > 2) T[2] = F.chased.won ? `You went after the enemy. ${f.name} ${is()} slain.` : `You went after the enemy. ${f.name} ${has()} got away and ${f.plural ? 'pay' : 'pays'} no ransom.`;
         const tally = [K.val('hourglass', F.round, { label: F.round === 1 ? 'round' : 'rounds', tip: null }), K.val('body', `${Math.max(0, S.me.body)} / ${S.me.max}`, { label: 'Health', tip: 'health' })]; if (st.wounds) tally.push(K.val('wound', st.wounds, { label: st.wounds === 1 ? 'Wound added to your deck' : 'Wounds added to your deck', tip: 'wound' })); if (f.took) tally.push(K.val('coin', f.took, { label: 'coin taken from you', tip: 'coin' }));
         return K.sheet({ close: false, body: `<div class="endp${lost ? ' lost' : ''}"><div class="t-label">${T[0]}</div><h3>${T[1]}</h3><p>${K.esc(T[2])}</p><div class="tally">${tally.join('')}</div></div>`, foot: K.btn(how === 'dead' ? 'So it ends' : 'Go on', { attrs: 'data-do="leave"' }) }); }
     } return ''; }
-  function renderOver() { if (S.fight.done && !st.busy) st.over = 'end'; else if (sheetAsk() && !st.busy) st.over = 'pick'; over.style.cssText = `width:${L.W}px;height:${L.H}px;pointer-events:${st.over ? 'auto' : 'none'}`; over.innerHTML = st.over ? overHtml() : ''; }
+  function renderOver() { if (S.fight.done && !st.busy) st.over = 'end'; else if (sheetAsk() && !st.busy) st.over = 'pick'; else if (X.flees && X.flees(S) && !st.busy) st.over = 'flee'; over.style.cssText = `width:${L.W}px;height:${L.H}px;pointer-events:${st.over ? 'auto' : 'none'}`; over.innerHTML = st.over ? overHtml() : ''; voiceBox(); }
 
   // ------------------------------------------------------------------------------------------------ drawing the screen
   // With no argument the screen is the state. During an action it is given the numbers to show instead.
@@ -577,6 +581,31 @@ function mount(el, S, opts) {
   const pileSpot = (sel, s) => { const n = q(sel + ' .kit-back'), r = n ? rect(n) : { x: 0, y: 0, w: 54, h: 76 }; return { x: r.x + r.w / 2 - CW * s / 2, y: r.y + r.h / 2 - CH * s / 2, s }; };
   function say(line) { if (!line || st.fast) return; const d = doc.createElement('div'); d.className = 'gv-say'; d.textContent = line; d.style.right = L.W - L.foe.x + 14 + 'px'; d.style.top = L.foe.y + 30 + 'px'; fx.appendChild(d);
     const a = d.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none', offset: .08 }, { opacity: 1, transform: 'none', offset: .88 }, { opacity: 0, transform: 'none' }], { duration: 3600 }); a.onfinish = a.oncancel = () => d.remove(); }
+  // ---- voice lines: the line that stands now (S.fight.voice.now, chosen by the rules) in a box beside the one who says it ----
+  // The box takes no clicks and lies over nothing that is read or pressed. It stands between the speaker's picture and the enemy's row where
+  // there is room for it, and otherwise across the foot of the speaker's own picture. While an action plays out it is hidden (the style
+  // sheet does that, from .busy); what stands after the action shows when the screen is drawn again. A line in stars is a sound, not speech.
+  // Over the sheet that ends the fight, or asks whether the enemy may go, it stays readable: it lies above the veil, beside the sheet.
+  const vox = doc.createElement('div'); vox.className = 'gv-vox'; gv.appendChild(vox);
+  function voiceBox() { const F = S.fight, n = VOICE.on && F.voice && F.voice.now, top = st.over === 'end' || st.over === 'flee'; if (!n || !L) { if (st.vox) { vox.innerHTML = ''; st.vox = ''; } return; }
+    const me = n.who === 'me', fig = L[n.who], R = foeRow(!!(V && V.noFoe)), bw = Math.max(Math.round(PW * R.fs), 196), tail = R.preps.length ? 40 + R.preps.length * (bw + 14) - 14 : 0, sheet = top ? over.querySelector('.kit-sheet') : null, sr = sheet ? rect(sheet) : null;
+    // the room beside the picture, towards the middle: as far as the enemy's row, or the sheet that lies there
+    const inner = me ? Math.round(Math.max(fig.x + fig.w, fig.field.x + fig.field.w)) + 16 : Math.round(Math.min(fig.x, fig.field.x)) - 16, rowL = R.items.length ? R.left : L.XC, rowR = R.items.length ? R.right + tail : L.XC;
+    const edge = me ? Math.min(rowL, sr ? sr.x : 1e9) - 18 : Math.max(rowR, sr ? sr.x + sr.w : -1e9) + 18, room = me ? edge - inner : inner - edge, sound = /^\*.*\*$/.test(n.text), text = sound ? n.text.slice(1, -1) : '“' + n.text + '”';
+    const key = [n.who, n.text, Math.round(room), inner, top, L.W, L.H].join('|'); vox.classList.toggle('top', top); if (key === st.vox) return; st.vox = key;
+    const put = (w, cap) => { vox.innerHTML = `<div class="gv-voice ${n.who}${sound ? ' snd' : ''}${cap ? ' cap' : ''}" style="${cap ? `width:${w}px` : `max-width:${w}px`}">${K.esc(text)}</div>`; return vox.firstChild; };
+    let d = null; if (room >= 190) { d = put(Math.min(300, room)); const h = d.offsetHeight, y = Math.max(L.cards.top + 4, Math.min(fig.y + 28, L.sum.y - 14 - h)), low = !me && y + h > L.fdeck.y - 8;   // (low: it would reach down to the enemy's deck)
+      if (low && room - 68 < 190) d = null; else { if (low) d.style.maxWidth = Math.min(300, room - 68) + 'px'; d.style.top = y + 'px'; d.style.left = (me ? inner : inner - (low ? 68 : 0) - d.offsetWidth) + 'px'; } }
+    if (!d) { d = put(Math.round(fig.w - 16), true); d.style.left = Math.round(fig.x + 8) + 'px'; d.style.top = Math.round(L.feet - 10 - d.offsetHeight) + 'px'; } }
+  // The enemy would leave (Fight.flees): you let the enemy go, or you go after the enemy. Either way the fight ends with your answer.
+  function fleeAnswer(chase) { if (st.busy || !X.flees || !X.flees(S)) return; if (!(chase ? X.pursue(S) : X.letGo(S))) return; st.over = null; K.tip.hide(); render(); }
+  function fleeHtml() { const F = S.fight, f = F.foe, D = X.FOES[f.id] || {}, Q = X.flees(S), s = stakes(), shown = !!(D.signature && f.showed.includes(D.signature)), pct = `<b class="nm">${Q.chance}%</b>`;
+    const paid = s && s.coin ? ` You are paid at least ${s.coin} coin either way.` : '', ransom = s ? `a ransom of ${s.ransom} coin` : 'a ransom in coin';
+    const trophy = !s ? 'Only a slain enemy leaves a trophy.' : !s.trophy ? 'There is no trophy for you to take from this enemy.' : shown ? 'A slain enemy may leave a trophy: the enemy has shown the Signature card in this fight.' : 'A trophy cannot come of it: the enemy has not shown the Signature card in this fight.';
+    return K.sheet({ close: false, body: `<div class="fleep"><div class="t-label">The enemy breaks</div><h3>${K.esc(f.called || f.name)}</h3><p>The enemy’s Health is at ${num(Math.max(0, f.body))}, and the enemy breaks at ${num(Q.mark)}. You have won this fight. Choose how it ends.${paid}</p>
+      <div class="ways"><div class="way">${K.btn('Let the enemy go', { attrs: 'data-do="letgo"' })}<div class="stake">${s ? K.val('coin', s.ransom, { label: 'coin of ransom', tip: null }) : 'A ransom'}</div><p>The enemy pays you ${ransom} and leaves. A broken enemy leaves no trophy.</p></div>
+      <div class="way">${K.btn('Go after the enemy', { attrs: 'data-do="chase"' })}<div class="stake">${K.val('skull', Q.chance + '%', { label: 'chance to slay the enemy', tip: null })}</div><p>You give up the ransom. If the chance of ${pct} fails, the enemy gets away. ${trophy}</p></div></div>
+      <p class="why">The chance is 50% at the breaking point. It is higher the further the enemy’s Health is below that point.</p></div>` }); }
 
   // one event of the engine, shown. c: who is acting, the card that acts, the runner.
   async function step(e, c) { const R = c.R, sg = K.signed, ic = K.icon, wait = ms => R.wait(ms * (c.q || 1)), fcard = c.actor === 'foe' && c.card ? c.card : null;
@@ -718,6 +747,7 @@ function mount(el, S, opts) {
   function leave() { if (st.left) return; st.left = true; const how = S.fight.done; destroy(); if (o.onEnd) o.onEnd(how); }
   function character() { if (!o.onCharacter || st.busy || st.paused) return; if (st.drag) endDrag(false, true); K.tip.hide(); o.onCharacter(); }
   function act(what) { if (/^pick:/.test(what)) return pick(+what.slice(5)); switch (what) { case 'end': return endRound(); case 'nerve': return nerve(); case 'choose': return choose(); case 'yes': return giveUp(); case 'leave': return leave(); case 'character': return character();
+      case 'letgo': return fleeAnswer(false); case 'chase': return fleeAnswer(true);
       case 'yield': case 'draw': case 'discard': case 'foedeck': if (!st.busy) { st.over = what; K.tip.hide(); renderOver(); } } }
 
   // ------------------------------------------------------------------------------------------------ a card carried to the field
@@ -793,4 +823,5 @@ function mount(el, S, opts) {
 }
 
 root.FightView = { mount };
+root.FightView.voices = VOICE;   // .on, and .set(true | false): the game's menu turns voice lines on and off
 })(typeof self !== 'undefined' ? self : this);

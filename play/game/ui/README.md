@@ -56,6 +56,14 @@ name plate that opens the card on hover, `Kit.cardInfo(ref, S, opts)` what a car
 - `Kit.icon(name, cls)`: an inline SVG that takes the colour of its text. Names are the keys of `Kit.icons` (body, guard, effort, nerve,
   coin, hex, bleed, fear, weak, armour, counter, wound, fight, trick, companion, burden, pile, law, hourglass, and more). Add to
   `Kit.icons` to have more.
+- `Kit.kind(name, cls)`: the sign of a kind of place or service (healer, rest, trader, smith, trainer, shrine, fight, elite, lord, cache,
+  event, door, village, town, city, bridge, ford, ferry, pass, board, camp), in the tone the map gives that kind. `Kit.kinds` is the one
+  table of these signs: the map draws from it, and the run screens set the sign beside the label of a service (“A healer”), into the
+  tile of a row that shows nobody, beside each kind a line counts (“1 enemy and 1 cache”), and beside the name of a service in the map's
+  panel. A new kind gets its sign there, and nowhere else.
+- Rule words in the rules lines of the run screens (what a service holds, the text of an offer, the hint of an option, the rules of the
+  camp) stand bold behind their symbol as on a card, once in a line: Health, Wounds, Nerve, Guard, Effort, coin, follower, gear, card,
+  Favour, Burden (run-view.js, `KEYS` and `LINES`). A line of flavour is never marked.
 - `Kit.glossary`: keyword → `{ name, kind, icon, text }` or just the text. `Kit.gloss(word)` looks one up. A page teaches the kit the
   words of its game with `Kit.learn(words)`: an object of key → `{ name, rule or text, icon, kind }` or key → text. A word the kit knows
   keeps its symbol and takes the new rule. With the game's data: `Kit.learn(DATA.keywords)`. Every bold word in the card texts of the
@@ -96,6 +104,26 @@ multiple, the next whole multiple is drawn and fitted. `Kit.pix(src, w, h, mul, 
 standing figure of 96 × 128 points. Pictures added to the page are painted by themselves; call `Kit.paint(element)` after changing sizes
 by hand.
 
+#### Pictures of places, people and screens (run-view.js)
+
+A painted picture is shown where one exists (`Kit.final(name, key)`), and nothing is put in its place where none does: no empty box, and
+no room kept.
+
+- A place, in the map's side panel under the name of the site and at the head of the sheet of a town or service: the first that is painted
+  of `site/<name of the place>` (a place that is one of a kind: `site/ormbrook`, the name without a leading “the”, in small letters, every
+  other sign a hyphen), `site/<kind>-<family of land>` (`site/healer-holy`), `site/<kind>` (`site/healer`), and for a site whose kind is
+  not known, an event, or a site that was emptied, the country alone: `place/<kind of land>`. The key is the site's id, so a place keeps
+  its picture where there are several. The list of these pictures is written by `art/studio/data/make-assets.js`.
+- A person, on the sheet of an event (`who`), of a service, on a door and in the row of a service in a town: `figure/<id>` in the Plate
+  frame (`Kit.plate('figure', id)`), the placeholder figure otherwise.
+- A full screen lies before its picture, toned and darkened as the ground of a fight: `screen/title` (the title, and the wait for the
+  map), `screen/heroes` (the choice of a character), `screen/death` (the end of a run), `screen/victory` (behind the sheets that follow a
+  lord's fall). Where `screen/title` is painted the game opens with the title alone (the name, “Take the road”), and the choice of a
+  character follows; without it the game opens with the choice.
+- The choice of a character: the characters as small tiles on the left, the painting of the one chosen in the middle (upright, two to
+  three, two thirds of the height of the window), and on the right what one compares, with the same places for the same things for every
+  character. A click on a tile chooses, and so do the left and right arrows.
+
 ### Fitting a screen
 
 `Kit.fit(box, { w, h, minW, minH })` returns `{ w, h, z }`: the size to lay out in and the scale to draw at. A box larger than the design
@@ -133,6 +161,19 @@ Things that give way when there is no room, so that nothing lies across anything
 - The forecast (what the round would cost you) is shown in full where it stays clear of the hand. Otherwise the coming rounds become
   one underlined line that opens the list, and after that the words say only what the numbers do not.
 - A name longer than its place is set smaller.
+- A voice line stands in a box between the speaker's picture and the enemy's row. Where that room is under 190 points (a long row, a card
+  prepared for the next round, a small window) it stands across the foot of the speaker's own picture instead.
+
+**Voice lines.** The rules choose what is said (`S.fight.voice.now`, see `fight.js` and `design/cards/voices.js`); the screen only shows it:
+speech in quotation marks, a described sound or moment in italics (a boss's `turnLine` comes this way; the older box for it lay outside
+the window and is retired). The box takes no clicks, is hidden while an action plays out, and stands until the
+player's next action or the next line. Over the sheet that ends the fight, and over the decision below, it lies above the veil so that the
+last word can be read. `FightView.voices.on` says whether lines are shown and `FightView.voices.set(true | false)` changes it (kept in the
+browser under `gravitas.voices`); the game's menu has the switch.
+
+**The enemy would leave.** When `Fight.flees(S)` answers, a sheet opens by itself, as the choice of a card does, and cannot be closed: *Let the
+enemy go* (`Fight.letGo`) or *Go after the enemy* (`Fight.pursue`), each with what it pays and, for the second, the chance as a number. The
+fight ends with the answer, and the end sheet says which way it went.
 
 The stage is a dark one. A background picture that is bright is brought down to dusk, each part by how bright the picture is around it:
 a dark picture stays as it is and keeps its lights. `place.dusk: false` leaves a picture untouched.

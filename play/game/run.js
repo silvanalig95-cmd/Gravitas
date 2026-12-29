@@ -38,7 +38,7 @@ const levelNow = S => S.map ? siteLevel(S) : S.lvl || 0;   // how hard a fight i
 
 // o.start: the site where the run begins, one of World.offers. Without it the run's seed chooses.
 function newRun(seed, hero, o) { const H = D.heroes[hero]; if (!H) throw new Error('No such character: ' + hero);
-  const S = { v: 3, seed: seed | 0, phase: 'bare', modal: null, queue: [], pending: null, fight: null, ctx: null, seen: {}, met: {}, carry: {}, note: null, over: null,
+  const S = { v: 4, seed: seed | 0, phase: 'bare', modal: null, queue: [], pending: null, fight: null, ctx: null, seen: {}, met: {}, carry: {}, note: null, over: null,
     stats: { fights: 0, slain: 0, broke: 0, bosses: 0, coin: 0, cards: 0 },
     me: { hero, name: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: (H.followers || []).slice(), traits: (H.traits || []).slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
   for (const g of H.gear || []) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; refresh(S); S.me.nerve = S.me.nerveMax; return D.world ? setOut(S, o && o.start) : S; }   // with a world handed in, the run begins on the map
@@ -266,7 +266,7 @@ function next(S) { const X = S.modal; if (!X || (X.kind !== 'result' && X.kind !
 
 // a shop stays open while you buy. What a purchase sets off is shown first, and the shop comes back after it.
 // The sheet keeps the offers of its service.
-// Healing is sold once per visit: an offer that restores Health cannot be taken again until you come back.
+// Healing is sold once: an offer that restores Health cannot be taken again until the place has new offers (see “coming back”: after ERRANDS.anew won fights).
 const heals = fx => (fx || []).some(e => e[0] === 'heal' || (e[0] === 'body' && e[1] > 0) || (e[0] === 'chance' && (heals(e[2]) || heals(e[3]))) || (e[0] === 'test' && (heals(e[3]) || heals(e[4]))) || (e[0] === 'pick' && e[1].some(o => heals(o.fx))));
 const newVisit = offers => { for (const o of offers || []) delete o.taken; return offers; };
 function offersOf(S) { const X = S.modal; if (!X || X.kind !== 'shop') return []; const L = law(S);
@@ -300,6 +300,7 @@ function takeGear(S, j) { const X = S.modal; if (!X || X.kind !== 'gear') return
 
 // ---- fights ----
 function termsFor(S, n, extra) { const T = n.term ? D.terms.find(t => t.id === n.term) : null, t = Object.assign({}, T && T.terms, extra), L = law(S); if (n.type === 'boss') t.noYield = true;
+  t.chase = true;   // in a run, an enemy that would leave waits on the player: let it go, or go after it (fight.js, "the enemy would leave")
   if (S.carry.gateIdle) { t.idle = Math.max(t.idle || 0, 1); delete S.carry.gateIdle; } if (L.terms) L.terms(S, n, t); return t; }
 function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.map ? localFoe(S) : null) : n.foe; if (L.foe) foe = L.foe(S, n, foe);
   if (n.type === 'gate' && S.carry.noGate) { delete S.carry.noGate; foe = null; }
@@ -318,8 +319,11 @@ function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; cons
   else if (how === 'left') text = `${f.name} ${K.plural ? 'withdraw' : 'withdraws'}. Nobody has won this fight, and it pays nothing.`;
   else { how === 'slain' ? S.stats.slain++ : S.stats.broke++; text = (c.errand == null && K.end && K.end[how]) || (how === 'slain' ? `${f.name} ${K.plural ? 'are' : 'is'} dead.` : `${f.name} ${K.plural ? 'break and run' : 'breaks and runs'}.`);
     // Slain or broken: a broken enemy buys its way out (the ransom), and only a slain one leaves its trophy.
-    const boss = c.kind === 'boss', st = stakes(S, F, c), ransom = how === 'broke' ? st.ransom : 0, pay = st.coin ? st.coin + Math.floor(rand(S) * 5) + ransom : ransom;
+    const boss = c.kind === 'boss', st = stakes(S, F, c), ransom = how === 'broke' && !F.escaped ? st.ransom : 0, pay = st.coin ? st.coin + Math.floor(rand(S) * 5) + ransom : ransom;
     if (how === 'broke') out.push({ say: `The enemy broke and was not slain.${ransom ? ` The enemy pays a ransom of ${ransom} coin.` : ''}${K.trophy ? ' A broken enemy leaves no trophy.' : ''}` });
+    // The player went after an enemy that would leave (fight.js): it was slain, or it got away, and either way it paid no ransom.
+    if (F.escaped) { text = `${f.name} ${K.plural ? 'get' : 'gets'} away from you.`; out[out.length - 1] = { say: `You went after the enemy, and the enemy got away. The enemy pays no ransom${K.trophy ? ' and leaves no trophy' : ''}.` }; }
+    else if (F.chased && how === 'slain') out.push({ say: 'You went after the enemy, and the enemy is slain. A slain enemy pays no ransom.' });
     if (pay) apply(S, [['coin', pay + (f.took || 0)]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
     if ((L.pays !== false || boss) && c.kind !== 'camp') { const P = c.pays || null, cards = drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && f.showed.includes(K.signature) && (P ? P.trophy >= 1 || rand(S) < P.trophy : boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
       if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run
@@ -366,8 +370,8 @@ const opt = (label, hint, fx, text, more) => Object.assign({ label, hint, fx, te
 // ======== the run on the map ========
 // One continent, roamed site by site (MAP.md). It is handed in: Run.use({ world, land }). `world` is the run's
 // world W, or a function that deals it from the run's seed ((seed, start) => World.deal(G, seed, { start })); `land` is land.js. The world is not in the saved
-// game: S.map keeps the run's seed and the site where the run began, and the world is dealt from them again. A saved game is of version 3 (S.v). One of version 1, from before
-// there was a map, and one of version 2, from before the lands had grades, cannot be played any more.
+// game: S.map keeps the run's seed and the site where the run began, and the world is dealt from them again. A saved game is of version 4 (S.v). One of version 1, from before
+// there was a map, one of version 2, from before the lands had grades, and one of version 3, from before the roads (its sites have other numbers), cannot be played any more.
 //   S.map = { run, start, at, from, day, moves, seen: { [site]: 0..4 }, done: { [site]: true }, lands: { [land]: { vars, entered, lordDown } },
 //             shops: { [site:service]: offers }, told: { [site]: true }, busy, dealt, won, lords, grown, camps, slept: { [site]: nights }, errands, favour, boards }   (the last three: “errands and favour”, below)
 //   busy is the site being resolved, { site, ... }, and null while the player is free to travel, to make camp, or to enter a town again.
@@ -378,6 +382,10 @@ const GROWTH = { per: 12, fight: 3, lord: 8, other: 1, others: ['event', 'cache'
 // A night in camp takes 1 day and heals a fifth of your maximum Health and 1 Nerve. `risk` is the chance in 100 that you are attacked in a night, by the grade of the land. It rises by `more`
 // for every night you have camped at the same site before, in the whole run. What keeps watch (kit.watch: followers, gear) lowers it.
 const CAMP = { days: 1, part: 5, nerve: 1, risk: [0, 10, 20, 30], more: 5, most: 90 };
+// Coming back to a site (MAP.md, "Coming back"). Nothing changes because you leave, or because days pass: the world moves with the fights you win.
+// A town or a service has new offers in every period of the boards (ERRANDS.anew won fights). An enemy that broke and ran holds its site
+// again after `quiet` more won fights; `kinds` are the sites whose enemy can come back. Everything else that is dealt with is over for the run.
+const RETURN = { quiet: 6, kinds: ['fight', 'elite'] };
 const BUY_OFF = { first: 20, more: 10 };          // the peace of the market: the price to skip a fight, and how much it rises each time
 const FIGHTS = ['fight', 'elite', 'lord'];
 // What the player knows of a site: 0 unseen, 1 a site is there, 2 its kind is known, 3 what it holds is known, 4 dealt with. It never goes down.
@@ -421,6 +429,49 @@ const idleNow = S => !!S && !S.over && !S.modal && !S.fight && !S.pending && !(S
 // ---- knowledge ----
 const know = (S, id) => S.map.done[id] ? 4 : S.map.seen[id] || 0;
 function learn(S, id, lvl) { const M = S.map; if ((M.seen[id] || 0) >= lvl) return false; M.seen[id] = lvl; return true; }
+// ---- coming back ----
+//   S.map.stock = { [site]: period }   the period (so many won fights: ERRANDS.anew) in which you last entered a town or a service: its offers are of that period
+//   S.map.fled  = { [site]: won }      the won fights of the run when the enemy of a site broke and ran. Slain, it is not in here
+const stockOf = M => M.stock || (M.stock = {}), fledOf = M => M.fled || (M.fled = {});   // a game saved before places remembered: nothing is new, and nobody comes back
+const moreFights = n => `${n} more ${n === 1 ? 'fight' : 'fights'}`;
+const untilNew = S => ERRANDS.anew - (S.map.won || 0) % ERRANDS.anew;                    // the fights still to win before towns and services have new offers
+const changes = l => (l || []).some(o => o.ware || o.used || o.taken);                  // new offers would differ from these: there are wares, or something was taken
+const siteShops = (M, id) => Object.keys(M.shops).filter(k => k.split(':')[0] === String(id));
+const stockDue = (S, id) => siteShops(S.map, id).some(k => changes(S.map.shops[k]));
+const stockNew = (S, id) => { const st = stockOf(S.map); return st[id] != null && st[id] !== period(S) && stockDue(S, id); };
+// You enter a town or a service. In a new period its offers are dealt anew when they are next opened: shopSheet deals what is not there.
+function freshen(S, id) { const M = S.map, st = stockOf(M), p = period(S); if (st[id] != null && st[id] !== p) for (const k of siteShops(M, id)) delete M.shops[k]; st[id] = p; }
+// What is new at a town or a service at the moment you enter it, for its sheet: { board, shops: [the keys of its services with new offers] }, or null.
+const newsAt = (S, id) => { const M = S.map, s = worldOf(S).sites[id], B = s.kind === 'town' ? (M.boards || {})[id] : null, st = stockOf(M), o = { board: !!B && B.p !== period(S), shops: st[id] != null && st[id] !== period(S) ? siteShops(M, id).filter(k => changes(M.shops[k])) : [] }; return o.board || o.shops.length ? o : null; };
+const heldAgain = (S, id) => { const M = S.map, t = fledOf(M)[id]; return t != null && !!M.done[id] && (M.won || 0) - t >= RETURN.quiet; };
+const flees = (S, role, errand) => RETURN.kinds.includes(role) && errand == null && !law(S).foe;   // not the band of a hunt, and not where the law of the land says who is fought
+const fledWords = (S, c, how) => !won(how) || !RETURN.kinds.includes(c.role) ? null : how === 'broke' && flees(S, c.role, c.errand) ? `The enemy ran. It holds this site again after you win ${moreFights(RETURN.quiet)}.` : 'This site stays empty for the rest of the run.';
+const STOCK_RULE = () => `A town or a service has new offers after every ${ERRANDS.anew} fights you win: new wares, and what you took once can be taken again. The boards of towns change at the same time.\nLeaving and coming back changes nothing, and neither do the days.`;
+const FLED_RULE = `An enemy that broke and ran holds its site again after you win ${moreFights(RETURN.quiet)}. It has grown as all enemies have, and a win pays again.\nAn enemy you have slain does not come back.`;
+// What a return to a site you have dealt with finds: { state, text, rule (for a hover, or null), n (the fights still to win before it changes, or null) }. Null for a site not dealt with.
+//   state: 'over' nothing returns · 'open' a town or a service, as you left it · 'new' it has something new · 'quiet' its enemy ran and will be back · 'back' its enemy is back
+function returnOf(S, id) { const W = worldOf(S), M = S && S.map, s = W && W.sites[id]; if (!s || !M || !M.done[id] || !D.land) return null; const k = s.kind, over = text => ({ state: 'over', text, rule: null, n: null });
+  if (k === 'town' || k === 'service') { const fresh = stockNew(S, id), due = stockDue(S, id), B = k === 'town' ? (M.boards || {})[id] : null, board = !!B && B.p !== period(S), n = untilNew(S), what = s.sub === 'trader' ? 'wares' : 'offers';
+    if (fresh || board) return { state: 'new', text: k === 'town' ? `New since your last visit: ${board ? 'the board' : ''}${board && fresh ? ' and ' : ''}${fresh ? 'the offers' : ''}.` : `New ${what} since your last visit.`, rule: STOCK_RULE(), n: 0 };
+    return { state: 'open', text: k === 'town' ? `As you left it. A new board${due ? ' and new offers' : ''} after you win ${moreFights(n)}.` : due ? `As you left it. New ${what} after you win ${moreFights(n)}.` : 'As you left it.', rule: STOCK_RULE(), n: k === 'town' || due ? n : null }; }
+  if (RETURN.kinds.includes(k)) { const t = fledOf(M)[id]; if (t == null) return over('Cleared for good.'); const n = RETURN.quiet - ((M.won || 0) - t);
+    if (n <= 0 && id === M.at) return { state: 'quiet', text: 'Cleared. The enemy that ran is back when you come here again.', rule: FLED_RULE, n: 0 };   // nobody attacks you where you stand: the fight begins when you arrive
+    return n > 0 ? { state: 'quiet', text: `Cleared. The enemy ran, and is back after you win ${moreFights(n)}.`, rule: FLED_RULE, n } : { state: 'back', text: 'Held again. The enemy that ran is back.', rule: FLED_RULE, n: 0 }; }
+  return over(k === 'lord' ? 'The lord is beaten. This seat stays empty.' : k === 'cache' ? 'Emptied. Nothing is left here.' : k === 'crossing' ? 'Free to cross for the rest of the run.' : k === 'event' ? (s.sub === 'door' ? 'Opened. Nothing more waits here.' : 'Over. Nothing more happens here.') : ''); }
+// The one line the sheet of the town or the service you stand in says of coming back: { text, rule, fresh }. With `key` (the key of an open service) it speaks of that
+// service alone. What is new since your last visit, or else when there is something new. Null anywhere else.
+function returnHere(S, key) { const W = worldOf(S), M = S && S.map, s = W && M && W.sites[M.at]; if (!s || (s.kind !== 'town' && s.kind !== 'service') || !D.land) return null;
+  const b = M.busy && M.busy.site === s.id ? M.busy.news : null, n = untilNew(S), one = key || (s.kind === 'service' ? siteShops(M, s.id)[0] : null), wares = l => (l || []).some(o => o.ware), say = text => ({ text, rule: STOCK_RULE(), fresh: false });
+  if (one) return b && b.shops.includes(one) ? { text: `New ${wares(M.shops[one]) ? 'wares' : 'offers'} since your last visit.`, rule: STOCK_RULE(), fresh: true } : say(wares(M.shops[one]) ? `New wares after you win ${moreFights(n)}.` : `What you take here is back after you win ${moreFights(n)}.`);
+  return b ? { text: `New since your last visit: ${b.board ? 'the board' : ''}${b.board && b.shops.length ? ' and ' : ''}${b.shops.length ? 'the offers' : ''}.`, rule: STOCK_RULE(), fresh: true, board: b.board, shops: b.shops } : say(`A new board and new offers after you win ${moreFights(n)}.`); }
+// The calls of the page, with what coming back adds to them. They are laid over the plain ones where the calls are listed (the end of this file).
+// A fight at a site is over: the site keeps how it ended (siteStep reads it), and the sheet of a won fight says what a return finds (.ret).
+function fightDone(S) { const c = S.ctx || {}, how = S.fight && S.fight.done, b = S.map && S.map.busy; if (!fightOver(S)) return false; if (S.over || !S.map || c.site == null) return true;
+  if (b) b.how = how; const ret = fledWords(S, c, how), X = S.modal && S.modal.kind === 'result' && S.modal.how === how ? S.modal : null; if (ret && X) X.ret = ret; return true; }
+// On the map a service keeps its offers until they are new: what was taken says when it is back, and every offer that heals is marked (heal).
+function offersKept(S) { const X = S.modal, l = offersOf(S); if (!l.length) return l; const kept = !!(S.map && X.key), back = kept ? ` Back after you win ${moreFights(untilNew(S))}.` : '';
+  return l.map((o, j) => { const raw = X.offers[j]; return Object.assign(o, { heal: !o.ware && heals(o.fx) }, kept && (raw.used || raw.taken) ? { off: raw.used && o.ware ? 'Bought.' : 'Taken.' + back } : null); }); }
+const sightKept = (S, id) => { const o = sight(S, id); if (o) o.ret = returnOf(S, id); return o; }, standingKept = S => { const o = standing(S); if (o) o.ret = returnOf(S, o.site); return o; };
 // what you see from where you stand: the rules `near`, `landmark`, `heath`, `carried`, and `wits`
 function look(S) { const W = worldOf(S), M = S.map, K = KNOW, worn = Object.values(S.me.gear), far = Math.max(1, K.landmark.within, K.heath.within, ...K.carried.map(c => c.within));
   for (const [id, d] of within(W, M.at, far)) { const s = W.sites[id], land = landOf(W, s.land);
@@ -490,8 +541,9 @@ function ways(S) { const W = worldOf(S), M = S && S.map; if (!W || !M) return []
 // You go to a neighbouring site. The days of the way pass, you see what can be seen from there, and what the site holds is laid before you.
 function travel(S, id) { const M = S && S.map; if (!M || !idleNow(S)) return false; const w = ways(S).find(x => x.site === id); if (!w) return false; const out = [], knew = know(S, id) >= 3;
   pass(S, w.days); M.from = M.at; M.moves++; S.note = out; move(S, id); learn(S, id, 2); look(S);
-  for (const key in M.shops) if (key.split(':')[0] === String(id)) newVisit(M.shops[key]);            // a new visit: what is sold once per visit can be had again
+  // Arriving anew changes nothing at a site. What was taken there comes back with its new offers (freshen), not with a new visit.
   const kept = errandsArrive(S, id);                                                                   // a promise that ends here is kept, or what was lost is found, before the site's own business
+  if (M.done[id] && heldAgain(S, id)) { M.busy = { site: id, knew: true }; if (kept) M.busy.kept = true; if (!S.modal) siteStep(S); return true; }   // an enemy that ran is back: the fight begins as at any site held by enemies
   if (M.done[id]) return true;                                                                         // dealt with: you pass freely. A town or a service is entered again with visit()
   M.busy = { site: id, knew }; if (kept) M.busy.kept = true; if (!S.modal) siteStep(S); return true; }
 // ---- camp ----
@@ -516,7 +568,7 @@ function camp(S, nights) { if (campOff(S)) return false; const M = S.map, m = S.
   if (foe) S.pending = { n: { type: 'camp', foe, lvl: levelNow(S), pays: D.land.pays('camp', 0, D.land.gradeOf(landAt(S))), asked: true } };
   push(S, { kind: 'result', camp: true, how: foe ? 'attacked' : 'rested', title: foe ? 'Your camp is attacked' : 'You break camp', who: foe ? E.fig || null : null, foe, nights: k,
     text: foe ? `${E.name} ${E.plural ? 'attack' : 'attacks'} you in ${k === 1 ? 'the first night' : `night ${k} of ${n}`}. ${slept ? `You camped for ${plural(slept, 'night')} before that.` : 'You healed nothing.'} The fight begins when you go on.` : `You camped for ${plural(k, 'night')}. Nobody attacked you.`, out: told.concat(lost) }); return true; }
-// A town or a service you have dealt with can be entered again while you stand on it, and so can a door you left shut. What is sold once per visit comes back only when you arrive anew.
+// A town or a service you have dealt with can be entered again while you stand on it, and so can a door you left shut. What is sold once comes back with the new offers of the place (see “coming back”), not by leaving and arriving.
 // A site you stand on that is not dealt with holds a door you left shut: you may go to the door again.
 const visitOff = S => { if (!S || !S.map || !idleNow(S)) return 'You cannot enter now.'; const s = siteAt(S); return S.map.done[s.id] && s.kind !== 'town' && s.kind !== 'service' ? 'There is nothing to enter here.' : null; };
 function visit(S) { if (visitOff(S)) return false; S.map.busy = { site: S.map.at, again: true }; siteStep(S); return true; }
@@ -547,6 +599,7 @@ function gate(S, site, foe, d, b) { const E = Fight.FOES[foe];
     options: [opt('Turn back', 'You go back to the site you came from. No more days pass.', [['law', 'back']], ''), opt('Go in', null, [], '', { gives: [fightItem(S, { foe })] })] }); }
 const nobody = (S, title) => push(S, { kind: 'result', title: title || 'Nobody is here', text: 'Nobody is here, and nothing happens.', out: [] });
 function meet(S, site, b) { const M = S.map, id = site.id, k = site.kind, L = law(S), l = M.lands[site.land], d = dealt(S, site), land = landAt(S);
+  if (k === 'town' || k === 'service') { const news = newsAt(S, id); if (news) b.news = news; freshen(S, id); }   // coming back: in a new period of won fights, new offers. The sheet says what is new (returnHere)
   const hunt = k === 'fight' ? openErrands(S).find(e => ERRANDS.kinds[e.kind].keep === 'win' && e.to === id) : null;
   if (hunt) { learn(S, id, 3); b.fight = true; b.hunt = hunt.id; return; }   // the enemy of a hunt: no price buys this fight off
   if (FIGHTS.includes(k)) { learn(S, id, 3); if (k === 'lord' && l && l.lordDown) return push(S, { kind: 'result', title: site.name || 'An empty seat', text: 'The lord of this land is beaten. Nobody holds this seat.', out: [] });
@@ -573,6 +626,7 @@ function siteStep(S) { const M = S.map, b = M.busy; if (!b) return; const site =
   if (!b.met) { b.met = true; meet(S, site, b); if (S.modal || S.fight || S.pending) return; }
   if (b.fight && !b.free && !b.begun) { b.begun = true; siteFight(S, site, dealt(S, site), b); if (S.modal || S.fight || S.pending) return; }
   if (b.left) { M.busy = null; return; }                                                                                              // a door left shut: you may come back to it
+  if (RETURN.kinds.includes(site.kind) && (b.begun || b.free) && !b.noted) { b.noted = true; const F = fledOf(M); if (b.how === 'broke' && flees(S, site.kind, b.hunt)) F[id] = M.won; else delete F[id]; }   // an enemy that broke and ran will hold the site again; any other end is for good
   if (!M.done[id]) { M.done[id] = true; M.seen[id] = 4; M.dealt++; if (!b.won && GROWTH.others.includes(site.kind)) grow(S, GROWTH.other); if (L.went && !b.fight) { L.went(S, site); if (S.modal) return; } }
   if (b.lord && !b.parted) { b.parted = true; const land = landAt(S), P = land && D.places[land.kind], X = L.parting ? L.parting(S) : null; if (X) { push(S, Object.assign({ kind: 'event', title: (P && P.parting && P.parting.name) || 'The lord is beaten', parting: true }, X)); return; } }
   M.busy = null; }
@@ -894,5 +948,6 @@ const api = { ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room
   GROWTH, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campPlan, campOff, visit, visitOff, shop, know, sight, strength, levelOf, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), lordsKnown, dealt: (S, id) => dealt(S, worldOf(S).sites[id]), growth, lawWords, carryWords, jump,
   // errands and favour
   ERRANDS, FAVOUR, errands, board, boardOf, take, takeErrand, giveUp, giveUpOff, favourOf, wayTo: (S, to, from) => S && S.map && worldOf(S) ? wayBetween(S, from != null ? from : S.map.at, to) : null };
+Object.assign(api, { RETURN, returnOf, returnHere, fightOver: fightDone, offersOf: offersKept, sight: sightKept, standing: standingKept });   // places that remember you ("coming back", above)
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Run = api;
 })(typeof self !== 'undefined' ? self : this);

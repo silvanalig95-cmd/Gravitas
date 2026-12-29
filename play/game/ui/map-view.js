@@ -9,9 +9,18 @@
 //   view.home()           back to where the player stands        view.zoom(-1 | 1)   one level closer or further
 //   view.fit()  the map has another size now
 //   view.look(x, y, level)  show a place (cells; level 0 is nearest)     view.destroy()
+//   view.realms(on)       realm mode on or off (without an argument: the other way round); view.realmMode says which
 //   view.at, view.selected, view.level, view.levels (dots to a cell), view.ready (nothing left to paint or move), view.stats (what was measured)
 //
 // know: 0 unseen (not drawn), 1 a site is there (a question mark), 2 its kind is known (its sign), 3 what it holds is known, 4 dealt with.
+// state(site) → what has become of a site the player has dealt with (MAP.md, "Coming back"). Asked for those sites only, whenever the page says that
+//   something changed. Given at mount, or set later as view.state (then call refresh()). 'over' or nothing: it is over (grey, with a tick) · 'quiet': over
+//   for now (grey, three dots in place of the tick) · 'open': a town or a service, as the player left it (its sign as before) · 'new': it has something
+//   new, 'back': its enemy is back (its sign as before, with a bright stud).
+// describe(site) may also give banner: html of a picture of the place in the page's own frame. It lies behind the name of the site and fades into the panel. Without one the panel has
+//   no picture and keeps no room for one. dress(side, site), given at mount or set later as view.dress: the page may set its own signs into the panel
+//   after it is written (the sign of a kind beside a name, the symbol of a rule word). The picture takes only room that is free: where the panel would have to be scrolled because of it, it is set
+//   lower, and where that is not enough it lies behind the name of the site instead, dimmed, and takes no room at all. What a return to a site finds the page says in its own words (text, said).
 // describe(site) may give any of { title, kind, text, picture, land: { name, kind }, realm, law: { name, text }, holds: [{ name, text, good }],
 //   notes: [{ text or html, good, bad }], rows: [[label, html]], go: { label, hint }, camp: { label, hint, off } (with `off` there is no button, and the hint says why) }; what it leaves out the map says
 //   in plain words of its own. status() is the line for where the player stands (the day, and whatever else the run wants said there).
@@ -27,7 +36,7 @@
 //   A goal may also give text (what its flag says, in place of the days) and offer: true (not promised yet: its flag and its way are gold, not blue).
 // pick(site id) → true when the page takes a click on a site for itself (the board of a town chooses the errand that leads there).
 // biomes and sea default to World.BIOMES and World.SEA. shores: false hides the coast, the relief and the signs of unseen ground (it is then
-//   plain dark). realms: false letters no realm. level: the level of zoom to begin at. grades: ['', quiet, dangerous, deadly], what each grade of a land means, for the legend.
+//   plain dark). realms: false letters no realm. level: the level of zoom to begin at. grades: ['', quiet, dangerous, deadly], what each grade of a land means, for the legend. realmMode: true begins in realm mode. life: false shows nothing that moves.
 //
 // How it is drawn. The ground never changes, so it is made ready once for a world (prepare) and painted into squares of 512 dots, at each
 // level of zoom, when first seen, and kept: the seen ground in colour, the unseen ground as a plate not yet inked, and the two joined
@@ -45,8 +54,8 @@ const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = 
 
 // ---- words ----
 const DANGER = ['', 'Quiet', 'Dangerous', 'Deadly'], PRIZE = ['Meagre', 'Fair', 'Good', 'Rich', 'A hoard'];
-const WAY = { road: 'Road', track: 'Track', path: 'Path', bridge: 'Bridge', ford: 'Ford', ferry: 'Ferry', pass: 'Pass' };
-const WAYSAY = { road: 'A made road', track: 'A rough track', path: 'A footpath', bridge: 'A road over a bridge', ford: 'A ford through the river', ferry: 'A ferry over the water', pass: 'A pass over the mountains' };
+const WAY = { great: 'Great road', road: 'Road', track: 'Track', path: 'Path', bridge: 'Bridge', ford: 'Ford', ferry: 'Ferry', pass: 'Pass' };
+const WAYSAY = { great: 'A great road', road: 'A made road', track: 'A rough track', path: 'A footpath', bridge: 'A road over a bridge', ford: 'A ford through the river', ferry: 'A ferry over the water', pass: 'A pass over the mountains' };
 const days = n => n + (n === 1 ? ' day' : ' days');
 // the sign of every kind of site: its name, and what it means in a sentence
 const SIGN = { unknown: ['An unknown site', 'Something is here. What it is you learn when you stand on it, or when you hear of it.'],
@@ -88,6 +97,8 @@ const GLYPH = { ...SAME, start: 'M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 1
   bridge: 'M2 8.5h20v2.4h-1.6V17h-2.3a3.05 3.05 0 0 0-6.1 0 3.05 3.05 0 0 0-6.1 0H3.6v-6.1H2z',
   ford: { d: 'M3 9.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M3 15c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0', line: 2 },
   ferry: 'M2.5 14.5h19l-3.5 5H6zM11 3.5h1.4V13H11zM13.4 4.5l5.6 8h-5.6z', pass: 'M2 19.5L8.5 7l3.5 6.2L15 8.5l7 11h-7.5L12 15.3 9.5 19.5z' };
+// In the game the signs of the kinds are the kit's (Kit.kinds: one table for the map and for every list). The shapes above stay for a page without the kit.
+if (root.Kit && root.Kit.kinds) for (const k in root.Kit.kinds) { const g = root.Kit.kinds[k][0]; if (GLYPH[k] && (typeof g !== 'string' || !root.Kit.icons[g])) GLYPH[k] = g; }
 const svgGlyph = (key, cls) => { const g = GLYPH[key]; if (!g) return `<span class="mv-g q ${cls || ''}">?</span>`; if (Array.isArray(g)) return `<svg class="mv-g ${cls || ''}" viewBox="0 0 16 16">${g.map(d => `<path fill-rule="evenodd" d="${d}"/>`).join('')}</svg>`; return typeof g === 'string' ? `<svg class="mv-g ${cls || ''}" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${g}"/></svg>` : `<svg class="mv-g line ${cls || ''}" viewBox="0 0 24 24" style="stroke-width:${g.line}"><path d="${g.d}"/></svg>`; };
 
 // ---- the colours of the ground: dark washes, so that what the player can act on is the brightest thing on the map ----
@@ -123,7 +134,7 @@ function prepare(W, cfg) { let P = READY.get(W); if (P) return P; const t0 = per
   const w = W.w, h = W.h, n = w * h, C = W.cells, B = {}; cfg.biomes.forEach((b, i) => B[b] = i); const seed = (W.seed | 0) || 1, SEA = cfg.sea, name = i => cfg.biomes[i] || 'plain';
   const open = i => C.biome[i] === B.sea, wat = i => C.biome[i] === B.sea || C.biome[i] === B.ice;
   // how far apart sites stand, in cells: every fineness below is measured against it, so that a coarse grid and a fine one give the same map
-  const el = W.edges.map(e => Math.hypot(W.sites[e.a].x - W.sites[e.b].x, W.sites[e.a].y - W.sites[e.b].y)).sort((a, b) => a - b), stride = el.length ? el[el.length >> 1] : 2.4, U = stride / 2.4, Us = clamp(U, 1, 1.6);
+  const el = W.edges.map(e => Math.hypot(W.sites[e.a].x - W.sites[e.b].x, W.sites[e.a].y - W.sites[e.b].y)).sort((a, b) => a - b), stride = W.roads && W.step ? W.step : el.length ? el[el.length >> 1] : 2.4   /* with roads the sites stand unevenly, and the step of the land is the measure */, U = stride / 2.4, Us = clamp(U, 1, 1.6);
   // what counts as high for a peak, as wet for a forest, as cold for a tree: measured in this world, not assumed
   const stat = { pLo: 0, pHi: 1, oldWet: 2, cold: .38 }; { let lo = 2, hi = -1; const fw = [], st = []; for (let i = 0; i < n; i++) { const b = C.biome[i]; if (b === B.peaks) { if (C.elev[i] < lo) lo = C.elev[i]; if (C.elev[i] > hi) hi = C.elev[i]; } else if (b === B.forest) fw.push(C.wet[i]); else if (b === B.snow) st.push(C.temp[i]); }
     fw.sort(); st.sort(); if (hi > lo) { stat.pLo = lo; stat.pHi = hi; } if (fw.length) stat.oldWet = fw[Math.floor(fw.length * .68)]; if (st.length) stat.cold = st[Math.floor(st.length * .8)] + .16; }
@@ -219,10 +230,13 @@ function prepare(W, cfg) { let P = READY.get(W); if (P) return P; const t0 = per
   const realmPath = borders(C.realm), landBorder = borders(C.land, (i, j) => C.realm[i] === C.realm[j]), lines = new Map();
   // the whole outline of one land, its coast included: worked out when it is first asked for
   const outline = id => { let p = lines.get(id); if (!p) { const m = new Uint8Array(w * h); for (let i = 0; i < m.length; i++) if (C.land[i] === id && !wat(i)) m[i] = 1; lines.set(id, p = borders(m, null, true)); } return p; };
+  // the whole outline of one realm, for realm mode; and the realm a point lies in
+  const realmShape = id => { let p = lines.get('r' + id); if (!p) { const m = new Uint8Array(w * h); for (let i = 0; i < m.length; i++) if (C.realm[i] === id && !wat(i)) m[i] = 1; lines.set('r' + id, p = borders(m, null, true)); } return p; }, realmAt = (x, y) => C.realm[cellOf(x, y)];
 
   lap('borders');
   // the ways, smoothed, and where the mark of a bridge, a ford or a pass stands on each
-  const ways = W.edges.map(e => { const p = chaikin(flat(e.pts), false, 2), L = lengths(p), o = { p, L, len: L[L.length - 1], box: box(p), mark: null };
+  // the ways: with the roads (ui/map-roads.js) a way is the stretches of road it runs over; without them, a line of its own
+  const net = root.MapRoads ? root.MapRoads.prepare(W, { chaikin, lengths, box, along, elevAt, wetAt, dryAt: (x, y) => !wat(cellOf(x, y)), landOf: (x, y) => C.land[cellOf(x, y)], biomeName: (x, y) => name(C.biome[cellOf(x, y)]) }) : null, ways = net ? net.ways : W.edges.map(e => { const p = chaikin(flat(e.pts), false, 2), L = lengths(p), o = { p, L, len: L[L.length - 1], box: box(p), mark: null };
     if (e.kind === 'bridge' || e.kind === 'ford' || e.kind === 'pass') { let best = -1, bi = (p.length / 4) | 0; for (let i = 2; i < p.length / 2 - 2; i++) { const v = e.kind === 'pass' ? elevAt(p[i * 2], p[i * 2 + 1]) * 255 : wetAt(p[i * 2], p[i * 2 + 1]); if (v > best) { best = v; bi = i; } } o.mark = along(p, L, L[bi], [0, 0, 0]); } return o; });
   // the names of lands and realms: along the long axis of what they name
   const axis = ids => { let mx = 0, my = 0; for (const id of ids) { mx += W.sites[id].x; my += W.sites[id].y; } mx /= ids.length || 1; my /= ids.length || 1; let xx = 0, yy = 0, xy = 0; for (const id of ids) { const dx = W.sites[id].x - mx, dy = W.sites[id].y - my; xx += dx * dx; yy += dy * dy; xy += dx * dy; }
@@ -232,7 +246,7 @@ function prepare(W, cfg) { let P = READY.get(W); if (P) return P; const t0 = per
     // which sites lie where: a grid of buckets for finding the site under the pointer
   const BK = Math.ceil(stride * 1.7), bw = Math.ceil(w / BK), bh = Math.ceil(h / BK), buckets = Array.from({ length: bw * bh }, () => []); for (const s of W.sites) buckets[clamp(Math.floor(s.y / BK), 0, bh - 1) * bw + clamp(Math.floor(s.x / BK), 0, bw - 1)].push(s.id);
   const FR = clamp(Math.round(4 / U), 1, 4), vnoise = new Float32Array(w * FR * h * FR); for (let j = 0; j < h * FR; j++) for (let i = 0; i < w * FR; i++) vnoise[j * w * FR + i] = vn(seed + 51, i / FR * 1.1 / U, j / FR * 1.1 / U) * .65 + vn(seed + 52, i / FR * 3.1 / U, j / FR * 3.1 / U) * .35;
-  P = { W, B, name, seed, stat, landPath, shelfPath, depth, distAt, landAt, shelfAt, biomeAt, wetAt, elevAt, landWash, seaWash, darkWash, rivers, lakes, lakePath, lakeWet, anySunk, named, realmPath, landBorder, outline, ways, landNames, realmNames, stride, U, FR, buckets, BK, bw, bh, vnoise, ms: 0 };
+  P = { W, B, name, seed, stat, landPath, shelfPath, depth, distAt, landAt, shelfAt, biomeAt, wetAt, elevAt, landWash, seaWash, darkWash, rivers, lakes, lakePath, lakeWet, anySunk, named, realmPath, landBorder, outline, realmShape, realmAt, ways, net, landNames, realmNames, stride, U, FR, buckets, BK, bw, bh, vnoise, ms: 0 };
   lap('ways and names'); P.parts = parts; P.ms = performance.now() - t0; READY.set(W, P); return P; }
 
 // ============ the drawn signs of the ground ============
@@ -308,9 +322,9 @@ function paintGround(P, ppc, q, tx, ty) { const W = P.W, B = P.B, C = W.cells, c
   // the coast: a shadow just inside it, and one firm line
   g.save(); g.clip(P.landPath, 'evenodd'); g.strokeStyle = 'rgba(8,10,13,.2)'; g.lineWidth = px(css > 30 ? 12 : 7); g.stroke(P.landPath); g.strokeStyle = 'rgba(8,10,13,.22)'; g.lineWidth = px(css > 30 ? 5 : 3); g.stroke(P.landPath); g.restore();
   g.strokeStyle = 'rgba(220,192,134,.86)'; g.lineWidth = px(css > 30 ? 1.3 : 1.1); g.stroke(P.landPath);
-  // borders of lands (hardly seen) and of realms (a fine dotted line)
+  // borders of lands (hardly seen) and of realms (a fine line of dashes and dots: a dotted line is a path)
   g.save(); g.clip(P.landPath, 'evenodd'); if (css > 14) { g.strokeStyle = 'rgba(236,214,160,.13)'; g.lineWidth = px(1); g.setLineDash([px(3), px(4)]); g.lineCap = 'butt'; g.stroke(P.landBorder); g.lineCap = 'round'; }
-  g.strokeStyle = 'rgba(10,12,15,.5)'; g.lineWidth = px(css > 30 ? 3.6 : 2.6); g.setLineDash([0, px(css > 30 ? 5.2 : 4)]); g.stroke(P.realmPath); g.strokeStyle = 'rgba(240,222,176,.8)'; g.lineWidth = px(css > 30 ? 1.8 : 1.4); g.stroke(P.realmPath); g.setLineDash([]); g.restore();
+  g.strokeStyle = 'rgba(10,12,15,.5)'; g.lineWidth = px(css > 30 ? 3.4 : 2.6); g.setLineDash(W.roads ? (css > 30 ? [px(8), px(5), 0, px(5)] : [px(6), px(4), 0, px(4)]) : [0, px(css > 30 ? 5.2 : 4)]); g.stroke(P.realmPath); g.strokeStyle = W.roads ? 'rgba(240,222,176,.7)' : 'rgba(240,222,176,.8)'; g.lineWidth = px(css > 30 ? (W.roads ? 1.5 : 1.8) : (W.roads ? 1.3 : 1.4)); g.stroke(P.realmPath); g.setLineDash([]); g.restore();
   // rivers widen downstream; lakes
   const rf = clamp(Math.pow(css / 68, .5), .4, 1.1), RW = [1.4, 2.6, 4.6];
   for (const pass of [0, 1]) for (const r of P.rivers) { if (!hit(r.box, 1) || (css < 12 && r.width < 2)) continue; const wd = RW[r.width - 1] * rf, n = r.L.length, tot = r.L[n - 1] || 1; g.strokeStyle = pass ? '#5b7d98' : 'rgba(8,11,15,.5)';
@@ -363,7 +377,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   el.innerHTML = `<div class="mv"><div class="mv-map" tabindex="0"><canvas class="mv-ground"></canvas><canvas class="mv-over"></canvas>
     <div class="mv-me"><i></i><i></i><svg viewBox="0 0 34 54"><path class="pole" d="M8 52V3"/><path class="flag" d="M8.8 5h22l-6 7 6 7h-22z"/><circle class="knob" cx="8" cy="3.4" r="2.1"/></svg></div>
     <div class="mv-rose"><svg viewBox="0 0 60 60"><circle cx="30" cy="33" r="15.5"/><path class="a" d="M30 12l4.2 21L30 54l-4.2-21z"/><path class="b" d="M9 33l21-3.6L51 33l-21 3.6z"/><path class="n" d="M30 12l4.2 21h-4.2z"/><text x="30" y="9">N</text></svg></div>
-    <div class="mv-keys"><button type="button" data-do="home" title="Back to where you stand (C)">Centre</button><span class="mv-zoom"><button type="button" data-do="out" title="Further away (−)">−</button><b></b><button type="button" data-do="in" title="Closer (+)">+</button></span><button type="button" data-do="signs" title="What the signs mean (S)">Signs</button><span class="mv-hint">Drag to move · wheel to zoom · 1 to 9 choose a way</span></div>
+    <div class="mv-keys"><button type="button" data-do="home" title="Back to where you stand (C)">Centre</button><span class="mv-zoom"><button type="button" data-do="out" title="Further away (−)">−</button><b></b><button type="button" data-do="in" title="Closer (+)">+</button></span><button type="button" data-do="signs" title="What the signs mean (S)">Signs</button><button type="button" data-do="realms" title="The realms: their borders, their rulers, and who holds which town (R)" aria-pressed="false">Realms</button><span class="mv-hint">Drag to move · wheel to zoom · 1 to 9 choose a way</span></div>
     <div class="mv-legend" hidden></div></div><aside class="mv-side"></aside></div>`;
   const map = el.querySelector('.mv-map'), cv = el.querySelector('.mv-ground'), ov = el.querySelector('.mv-over'), me = el.querySelector('.mv-me'), side = el.querySelector('.mv-side'), legend = el.querySelector('.mv-legend'), zlab = el.querySelector('.mv-zoom b');
   const ctx = cv.getContext('2d'), oc = ov.getContext('2d'), scratch = sheet(TILE, TILE), sx = scratch.getContext('2d'), GP = {}; for (const k in GLYPH) GP[k] = Array.isArray(GLYPH[k]) ? { paths: GLYPH[k].map(d => new Path2D(d)) } : typeof GLYPH[k] === 'string' ? { path: new Path2D(GLYPH[k]) } : { path: new Path2D(GLYPH[k].d), line: GLYPH[k].line };
@@ -371,6 +385,13 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   const FR = P.FR, LB = Math.max(2, Math.round(P.stride)), lw = Math.ceil(W.w / LB), lh = Math.ceil(W.h / LB);   // the dark is kept at FR dots to a cell; which ground is lit, in blocks of LB cells
   let promises = [], begins = new Map(), groups = [], stubs = [], shown = [], lit = new Uint8Array(lw * lh), vis = sheet(W.w * FR, W.h * FR), fogVer = 0, fogBox = null, fading = false, meAt = null, labelSide = new Map(), CAPN = CAP;
   const tiles = new Map(), site = id => W.sites[id], other = (e, id) => e.a === id ? e.b : e.a;
+  // the roads, the realms and the life of the map, drawn by ui/map-roads.js
+  const RD = P.net ? root.MapRoads.mount({ W, P, N: P.net, ctx, map, cam, along, tint: TINT, life: o.life, SX: x => SX(x), SY: y => SY(y), K: () => K, at: () => at, dpr: () => dpr, view: () => [vw, vh], radius: (s, f) => radius(s, f), letter: (...a) => letter(...a), realmAt: P.realmAt, describe: s => o.describe && o.describe(s), cover: () => o.cover && o.cover(), seen: (x, y) => seenA[clamp(Math.floor(y * FR), 0, fh - 1) * fw + clamp(Math.floor(x * FR), 0, fw - 1)] > 40 }) : null;
+  let realmOn = false, lastNames = [];
+  function realms(on) { realmOn = !!(RD && (on == null ? !realmOn : on)); map.classList.toggle('realms', realmOn); const b = el.querySelector('[data-do="realms"]'); if (b) b.setAttribute('aria-pressed', realmOn ? 'true' : 'false'); if (RD) RD.mode(realmOn); redraw(); }
+  // What has become of the sites the player has dealt with (the page's state(site), above). A site that lives on ('open', 'new', 'back') is drawn as a
+  // site whose holdings are known, not as one that is over: after learn() it stands at 3 in K, and the stud at its lower right says the rest.
+  const ST = new Array(W.sites.length).fill(''), LIVE = { open: 1, new: 1, back: 1 };
 
   // ---- what is known: asked once for every site, whenever the page says that it changed ----
   function learn() { const tL = performance.now(); for (const s of W.sites) K[s.id] = clamp(know(s) | 0, 0, 4); if (K[at] < 1) K[at] = 1; const here = site(at);
@@ -380,7 +401,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     shown = []; for (const s of W.sites) if (K[s.id]) shown.push(s); shown.sort((a, b) => (reach.has(a.id) ? 1 : 0) - (reach.has(b.id) ? 1 : 0) || K[a.id] - K[b.id] || a.y - b.y);
     // the ways: bright from where the player stands, plain between sites they know, and a stub into the dark where only one end is known
     const G = new Map(); stubs = []; for (const e of W.edges) { const ka = K[e.a], kb = K[e.b]; if (!ka && !kb) continue; if (ka && kb) { const cls = e.a === at || e.b === at ? 'now' : ka === 4 && kb === 4 ? 'done' : 'known', key = cls + '|' + e.kind; (G.get(key) || G.set(key, { cls, kind: e.kind, list: [] }).get(key)).list.push(e.id); } else stubs.push({ id: e.id, from: ka ? e.a : e.b }); }
-    groups = [...G.values()].sort((a, b) => (a.cls === 'now' ? 1 : 0) - (b.cls === 'now' ? 1 : 0)); labelSide = new Map(); fog(); { const dt = performance.now() - tL, m = meter.learn; m.n++; m.ms += dt; if (dt > m.max) m.max = dt; } }
+    groups = [...G.values()].sort((a, b) => (a.cls === 'now' ? 1 : 0) - (b.cls === 'now' ? 1 : 0)); if (RD) RD.learn(); labelSide = new Map(); fog(); { const dt = performance.now() - tL, m = meter.learn; m.n++; m.ms += dt; if (dt > m.max) m.max = dt; } }
   // the ground the player has seen: clear round every site they know, widest round those they have stood on, and along the ways between.
   // Kept as a coarse picture (FR dots to a cell). When knowledge changes, only the part of it round the change is worked out again.
   const fw = W.w * FR, fh = W.h * FR, V = new Float32Array(fw * fh), far = new Float32Array(fw * fh), far2 = new Float32Array(fw * fh), seenA = new Uint8Array(fw * fh), fimg = new ImageData(fw, fh), prevK = new Uint8Array(W.sites.length); new Uint32Array(fimg.data.buffer).fill(0x00ffffff); let prevAt = -1, fogged = false;
@@ -459,7 +480,11 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     if (lastFull !== lv && lastFull < Z.length && missing(lv)) { ctx.fillStyle = '#0b0d11'; ctx.fillRect(0, 0, cw, ch); layer(lastFull, false, tD); } else if (missing(lv)) { ctx.fillStyle = '#0b0d11'; ctx.fillRect(0, 0, cw, ch); }
     if (!layer(lv, true, tD)) lastFull = lv;
     const x0 = cam.x - vw / 2 / z, x1 = cam.x + vw / 2 / z, y0 = cam.y - vh / 2 / z, y1 = cam.y + vh / 2 / z, inView = (b, m) => b[2] >= x0 - m && b[0] <= x1 + m && b[3] >= y0 - m && b[1] <= y1 + m, near = z / Z[0], f = clamp(Math.pow(near, .55), .42, 1.15);
-    names(z, near); ctx.setTransform(zd, 0, 0, zd, ox, oy); roads(z, near, inView); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); marks(z, near, inView); sites(z, near, f, x0, y0, x1, y1);
+    // the signs and the names of the sites in sight: the names of lands and realms keep clear of the names, and what the roads letter keeps clear of all of it
+    const boxes = RD && (realmOn || z * P.stride >= 40) ? drawnAround(cam.x, cam.y, 0, null, true).filter(b => b[2] - b[0] > 9).map(b => [b[0] + vw / 2, b[1] + vh / 2, b[2] + vw / 2, b[3] + vh / 2, b[5] | 0]) : [];
+    if (RD) RD.under(z, zd, ox, oy); names(z, near, boxes);
+    if (RD) { RD.begin(z, inView, { boxes, discs: lastNames }); if (realmOn) RD.realmNames(z); }
+    ctx.setTransform(zd, 0, 0, zd, ox, oy); (RD || { roads }).roads(z, near, inView); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); (RD || { marks }).marks(z, near, inView); if (RD) { RD.beside(z, near, inView); RD.holds(z, f); } sites(z, near, f, x0, y0, x1, y1); if (RD) RD.alive(z, f, Z[li]);
     over(); { const dt = performance.now() - tD, m = meter.draw; m.n++; m.ms += dt; if (dt > m.max) m.max = dt; } if (anim && frame > 3) { if (want.length) dirty = true; } else if (paintSome(frame < 3 ? 60 : 10) || want.length) dirty = true; }
   function missing(lv) { const ppc = Z[lv] * dpr, zd = cam.z * dpr, ts = TILE * zd / ppc, ox = cv.width / 2 - cam.x * zd, oy = cv.height / 2 - cam.y * zd;
     for (let ty = Math.floor(-oy / ts); ty <= Math.floor((cv.height - oy) / ts); ty++) for (let tx = Math.floor(-ox / ts); tx <= Math.floor((cv.width - ox) / ts); tx++) { if (!tiles.has(tkey('d', ppc, tx, ty)) || (litTile(ppc, tx, ty) && !tiles.has(tkey('g', ppc, tx, ty)))) return true; } return false; }
@@ -470,18 +495,20 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     if (grade) { const ps = clamp(fs * .23, 2.6, 5.6), py = fs * .86 + ps; for (let i = 0; i < 3; i++) pip(ctx, (i - 1) * ps * 2.9, py, ps, i < grade ? PIP[grade - 1] : null, .85); } ctx.restore(); return tw; }
   // one of the three marks of danger, over a site and under the name of a land
   function pip(g, x, y, ps, colour, a) { g.beginPath(); g.moveTo(x, y - ps); g.lineTo(x + ps, y); g.lineTo(x, y + ps); g.lineTo(x - ps, y); g.closePath(); g.globalAlpha = a; g.fillStyle = colour || '#14171c'; g.fill(); g.strokeStyle = colour ? 'rgba(7,9,12,.8)' : '#5d5648'; g.lineWidth = 1; g.stroke(); g.globalAlpha = 1; }
-  function names(z, near) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const pps = z * P.stride, knownLand = new Uint8Array(W.lands.length), knownRealm = new Uint8Array(W.realms.length); for (const s of shown) if (s.land >= 0 && s.land < knownLand.length) { knownLand[s.land] = 1; if (s.realm >= 0 && s.realm < knownRealm.length) knownRealm[s.realm] = 1; }
-    const mine = site(at).land, placed = [], mustClear = [site(at), ...ways.map(w => w.site)].map(s => [SX(s.x), SY(s.y)]);
+  function names(z, near, boxes) { const words = (boxes || []).filter(b => b[4]); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const pps = z * P.stride, knownLand = new Uint8Array(W.lands.length), knownRealm = new Uint8Array(W.realms.length); for (const s of shown) if (s.land >= 0 && s.land < knownLand.length) { knownLand[s.land] = 1; if (s.realm >= 0 && s.realm < knownRealm.length) knownRealm[s.realm] = 1; }
+    const mine = site(at).land, placed = lastNames = [], mustClear = [site(at), ...ways.map(w => w.site)].map(s => [SX(s.x), SY(s.y)]);
     if (pps < 30) for (const s of shown) if (s.sub === 'city' && K[s.id] >= 2) { const x = SX(s.x), y = SY(s.y); if (x > -200 && x < vw + 200 && y > -50 && y < vh + 50) mustClear.push([x, y], [x + 26, y], [x + 52, y], [x - 26, y], [x - 52, y]); }   // far out, the names of cities are kept clear too
     // a name is a row of discs along its line; it may not lie on a site the player can reach, nor on a name already lettered
     const discs = (x, y, ang, tw, fs) => { const n = Math.max(2, Math.ceil(tw / fs)), out = []; for (let i = 0; i <= n; i++) { const d = (i / n - .5) * tw; out.push([x + Math.cos(ang) * d, y + Math.sin(ang) * d, fs * .8]); } return out; };
-    const hits = (ds, pad) => { let n = 0; for (const d of ds) { for (const m of mustClear) if (Math.hypot(d[0] - m[0], d[1] - m[1]) < d[2] + pad) n++; for (const p of placed) if (Math.hypot(d[0] - p[0], d[1] - p[1]) < d[2] + p[2]) n += 100; } return n; };
+    // (a name is first held against what lies within its own reach R of its middle: most of what is on the screen is far from it)
+    const groups = [], hits = (ds, pad, cx, cy, R) => { let n = 0; const M = mustClear.filter(m => Math.hypot(m[0] - cx, m[1] - cy) < R + pad), G = groups.filter(g => Math.hypot(g[0] - cx, g[1] - cy) < R + g[2]), B = words.filter(b => b[0] < cx + R && b[2] > cx - R && b[1] < cy + R && b[3] > cy - R);
+      for (const d of ds) { for (const m of M) if (Math.hypot(d[0] - m[0], d[1] - m[1]) < d[2] + pad) n++; for (const g of G) for (const p of g[3]) if (Math.hypot(d[0] - p[0], d[1] - p[1]) < d[2] + p[2]) n += 100; const q = d[2] * .62; for (const b of B) if (d[0] > b[0] - q && d[0] < b[2] + q && d[1] > b[1] - q && d[1] < b[3] + q) n += 100; } return n; };   // nor on the name of a site
     const put = (N, fs, track, fill, halo, strict, keep, grade) => { const n = N.text.length, tw = fs * .74 * n + track * (n - 1); let x = SX(N.x), y = SY(N.y); if (keep && tw < vw - 60) { const x1 = clamp(x, tw / 2 + 30, vw - tw / 2 - 30), y1 = clamp(y, 70, vh - 90); if (Math.abs(x1 - x) < tw * .5 + 60 && Math.abs(y1 - y) < 160) { x = x1; y = y1; } } if (x < -tw / 2 || x > vw + tw / 2 || y < -60 || y > vh + 60) return;
-      let best = null, bh = 1e9; for (const k of [0, 1, -1, 2, -2]) { const off = k * (fs * 1.1 + 20), cx = x - Math.sin(N.ang) * off, cy = y + Math.cos(N.ang) * off, ds = discs(cx, cy, N.ang, tw, fs), h = hits(ds, 20); if (h < bh) { bh = h; best = { cx, cy, ds }; } if (!h) break; }
-      if (bh >= (strict ? 1 : 100)) return; for (const d of best.ds) placed.push(d); letter(N.text, best.cx, best.cy, N.ang, fs, track, fill, halo, grade); };
+      let best = null, bh = 1e9; for (const k of [0, 1, -1, 2, -2, 3, -3]) { const off = k * (fs * 1.1 + 20), cx = x - Math.sin(N.ang) * off, cy = y + Math.cos(N.ang) * off, ds = discs(cx, cy, N.ang, tw, fs), h = hits(ds, 20, cx, cy, tw / 2 + fs); if (h < bh) { bh = h; best = { cx, cy, ds }; } if (!h) break; }
+      if (bh >= (strict ? 1 : 100)) return; for (const d of best.ds) placed.push(d); groups.push([best.cx, best.cy, tw / 2 + fs, best.ds]); letter(N.text, best.cx, best.cy, N.ang, fs, track, fill, halo, grade); };
     // realms are lettered from the level of the realm outward, known or not: a traveller has heard of them. Lands only once something of them is known.
-    if (pps < 60 && o.realms !== false) for (const N of P.realmNames) { const fs = pps < 30 ? clamp(pps * Math.sqrt(N.size) * .075, 13, 22) : clamp(pps * Math.sqrt(N.size) * .04, 20, 30), k = knownRealm[N.id]; put(N, fs, fs * (pps < 30 ? .5 : .8), k ? (pps < 30 ? 'rgba(232,206,150,.7)' : 'rgba(226,198,138,.36)') : (pps < 30 ? 'rgba(201,174,124,.36)' : 'rgba(201,174,124,.24)'), null, false); }
-    if (pps >= 22) for (const N of [...P.landNames].sort((a, b) => (b.id === mine) - (a.id === mine) || b.size - a.size)) if (knownLand[N.id]) { const big = clamp(.72 + Math.sqrt(N.size) * .075, .8, 1.4), fs = pps >= 120 ? 25 * big : pps >= 60 ? 17 * big : 12.5 * big, a = (N.id === mine ? .48 : .36) * (pps < 60 ? 1.2 : 1);
+    if (pps < 60 && o.realms !== false && !realmOn) for (const N of P.realmNames) { const fs = pps < 30 ? clamp(pps * Math.sqrt(N.size) * .075, 13, 22) : clamp(pps * Math.sqrt(N.size) * .04, 20, 30), k = knownRealm[N.id]; put(N, fs, fs * (pps < 30 ? .5 : .8), k ? (pps < 30 ? 'rgba(232,206,150,.7)' : 'rgba(226,198,138,.36)') : (pps < 30 ? 'rgba(201,174,124,.36)' : 'rgba(201,174,124,.24)'), null, false); }
+    if (pps >= (realmOn ? 60 : 22)) for (const N of [...P.landNames].sort((a, b) => (b.id === mine) - (a.id === mine) || b.size - a.size)) if (knownLand[N.id]) { const big = clamp(.72 + Math.sqrt(N.size) * .075, .8, 1.4), fs = pps >= 120 ? 25 * big : pps >= 60 ? 17 * big : 12.5 * big, a = (N.id === mine ? .48 : .36) * (pps < 60 ? 1.2 : 1);
         put(N, fs, clamp((N.ext * 1.3 * z - fs * .74 * N.text.length) / Math.max(1, N.text.length - 1), fs * .3, fs * (pps >= 120 ? .8 : .6)), `rgba(239,226,198,${a.toFixed(2)})`, 'rgba(9,11,14,.42)', pps < 60, N.id === mine, W.lands[N.id].grade); } }
 
   // the ways, by kind: a road is a firm line, a track is dashed, a path is dotted, a ferry is dots set wide over the water
@@ -507,6 +534,9 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   function glyph(g, key, x, y, s, colour) { const G = GP[key]; if (!G) return; g.save(); g.translate(x - 12 * s, y - 12 * s); g.scale(s, s); if (G.line) { g.strokeStyle = colour; g.lineWidth = G.line; g.lineCap = g.lineJoin = 'round'; g.stroke(G.path); } else if (G.paths) { g.scale(1.5, 1.5); g.fillStyle = colour; for (const p of G.paths) g.fill(p, 'evenodd'); } else { g.fillStyle = colour; g.fill(G.path, 'evenodd'); } g.restore(); }
   const radius = (s, f) => { const k = K[s.id], key = k >= 2 ? signOf(s) : 'unknown'; return (key === 'unknown' ? 9.6 : s.kind === 'town' || s.kind === 'lord' ? 15.5 : 13.2) * f * (reach.has(s.id) ? 1.1 : 1); };
   function shape(g, x, y, r, sharp) { g.beginPath(); if (sharp) { const d = r * 1.18; g.moveTo(x, y - d); g.lineTo(x + d, y); g.lineTo(x, y + d); g.lineTo(x - d, y); g.closePath(); } else g.arc(x, y, r, 0, TAU); }
+  // what has become of a site the player has been to, as a stud at its lower right: three dots (quiet for now; they lie over the tick), a bright stud (something new, or its enemy back)
+  function stud(g, bx, by, br, what) { const lit = what !== 'quiet'; if (lit) br *= 1.08; g.beginPath(); g.arc(bx, by, br, 0, TAU); g.fillStyle = lit ? '#f3dba4' : '#1d2229'; g.fill(); g.strokeStyle = lit ? '#0b0d10' : '#6a717c'; g.lineWidth = lit ? 1.5 : 1; g.stroke();
+    if (lit) { g.beginPath(); g.arc(bx, by, br * .42, 0, TAU); g.fillStyle = what === 'back' ? '#a8362c' : '#7a6238'; g.fill(); } else { g.fillStyle = '#b4b9c0'; for (const d of [-1, 0, 1]) { g.beginPath(); g.arc(bx + d * br * .5, by, Math.max(.7, br * .17), 0, TAU); g.fill(); } } }
   function sites(z, near, f, x0, y0, x1, y1) { const m = 40 / z, pps = z * P.stride, mid = pps < 60 && pps >= 30, far = pps < 30, labels = []; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     for (const s of shown) { if (s.x < x0 - m || s.x > x1 + m || s.y < y0 - m || s.y > y1 + m) continue; const k = K[s.id], can = reach.has(s.id), here = s.id === at, key = k >= 2 ? signOf(s) : 'unknown', tone = TONE[key] || 'calm', done = k >= 4, x = SX(s.x), y = SY(s.y), mark = key !== 'unknown' && (s.kind === 'town' || s.kind === 'lord');
       // far away a site is a point: only what is seen from afar, and what the player can reach, keeps its sign
@@ -525,6 +555,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
       if (key === 'unknown') { ctx.font = `600 ${(r * 1.28).toFixed(1)}px Cinzel, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = can ? '#f6e9cb' : '#d9c69c'; ctx.fillText('?', x, y + r * .08); }
       else { ctx.globalAlpha = can || done || k >= 3 ? 1 : .86; glyph(ctx, key, x, y, r * (sharp ? .98 : 1.16) / 12 * .86, col); ctx.globalAlpha = 1; }
       if (done && r > 7 && !here) { const bx = x + r * .78, by = y + r * .74, br = Math.max(3.6, r * .36); ctx.beginPath(); ctx.arc(bx, by, br, 0, TAU); ctx.fillStyle = '#1d2229'; ctx.fill(); ctx.strokeStyle = '#6a717c'; ctx.lineWidth = 1; ctx.stroke(); glyph(ctx, 'tick', bx, by, br * 1.5 / 24, '#b4b9c0'); }
+      if ((ST[s.id] === 'quiet' || ST[s.id] === 'new' || ST[s.id] === 'back') && r > 7 && !here) stud(ctx, x + r * .78, y + r * .74, Math.max(3.6, r * .36), ST[s.id]);
       // danger, for a fight the player knows of
       if (tone === 'foe' && key !== 'unknown' && !done && r > 7.5) { const d = clamp(s.danger | 0, 1, 3), ps = Math.max(2, r * .2), py = y - r * (sharp ? 1.18 : 1) - ps - 3; for (let i = 0; i < 3; i++) pip(ctx, x + (i - 1) * ps * 2.7, py, ps, i < d ? PIP[d - 1] : null, 1); }
       if (s.name && k >= 2 && (!mid || (s.kind === 'town' && s.sub !== 'village') || can || here)) labels.push([s, x, y, r, can, done]); }
@@ -534,8 +565,8 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   function nameAt(s, r, f, done) { const fs = (s.sub === 'city' ? 13.5 : s.kind === 'town' || s.kind === 'lord' ? 12 : 11) * clamp(f + .12, .78, 1); ctx.font = `600 ${fs.toFixed(1)}px Cinzel, serif`; const tw = ctx.measureText(s.name).width + fs * .06 * s.name.length, side = sideFor(s, r, tw, fs);
     return { fs, tw, x: side[0] * (r + 7 + tw / 2), y: side[1] * (r + 5 + fs * .62) + (TONE[signOf(s)] !== 'foe' ? 0 : side[1] > 0 ? r * .25 : side[1] < 0 && !done ? -r * .5 : 0) }; }
   // where a site's name stands: under it, unless a way or a neighbour is there; then over it, or beside it
-  function sideFor(s, r, tw, fs) { const key = s.id + '|' + li; let b = labelSide.get(key); if (b) return b; const z = Z[li], C = [[0, 1], [0, -1], [1, 0], [-1, 0]]; let bs = 1e9;
-    for (const c of C) { const cx = c[0] * (r + 7 + tw / 2), cy = c[1] * (r + 5 + fs * .62), hw = tw / 2 + 4, hh = fs * .7 + 3; let sc = c[1] === 1 ? 0 : c[1] === -1 ? .6 : 1;
+  function sideFor(s, r, tw, fs) { const key = s.id + '|' + li; let b = labelSide.get(key); if (b) return b; const z = Z[li], near0 = z / Z[0], C = [[0, 1], [0, -1], [1, 0], [-1, 0]]; let bs = 1e9;
+    for (const c of C) { const cx = c[0] * (r + 7 + tw / 2), cy = c[1] * (r + 5 + fs * .62), hw = tw / 2 + 4, hh = fs * .7 + 3; let sc = (c[1] === 1 ? 0 : c[1] === -1 ? .6 : 1) + (reach.has(s.id) && near0 >= .4 && (c[1] === -1 || c[0] === -1) ? 2.5 : 0);   // the number of a way out stands up and to the left of its site
       for (const k of s.edges) { const e = W.edges[k]; if (!K[e.a] || !K[e.b]) continue; const w = P.ways[k], rev = e.b === s.id; for (let d = 0; d <= Math.min(w.len, 110 / z); d += 6 / z) { const p = along(w.p, w.L, rev ? w.len - d : d, [0, 0, 0]), dx = (p[0] - s.x) * z - cx, dy = (p[1] - s.y) * z - cy; if (Math.abs(dx) < hw && Math.abs(dy) < hh) { sc += 2; break; } } }
       const bx = clamp(Math.floor(s.x / P.BK), 0, P.bw - 1), by = clamp(Math.floor(s.y / P.BK), 0, P.bh - 1); for (let j = Math.max(0, by - 1); j <= Math.min(P.bh - 1, by + 1); j++) for (let i = Math.max(0, bx - 1); i <= Math.min(P.bw - 1, bx + 1); i++) for (const id of P.buckets[j * P.bw + i]) { if (id === s.id || !K[id]) continue; const t = site(id), dx = (t.x - s.x) * z - cx, dy = (t.y - s.y) * z - cy; if (Math.abs(dx) < hw + 14 && Math.abs(dy) < hh + 14) sc += 3; }
       if (sc < bs) { bs = sc; b = c; } } labelSide.set(key, b); return b; }
@@ -552,11 +583,11 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   // of the map, with a point towards its goal
   const FLAG = { h: 19, step: 21, sides: ['ur', 'ul', 'dr', 'dl', 'r', 'l'] };
   // the boxes that are drawn at this level around a point of the map, each in pixels from that point: [left, top, right, bottom, how much it matters]
-  function drawnAround(wx, wy, dy, own) { const z = Z[li], near = z / Z[0], f = clamp(Math.pow(near, .55), .42, 1.15), pps = z * P.stride, far = pps < 30, mid = pps < 60 && !far, out = [];
-    for (const s of shown) { const x = (s.x - wx) * z, y = (s.y - wy) * z - dy; if (Math.abs(x) > 260 || Math.abs(y) > 160) continue; const k = K[s.id], can = reach.has(s.id), here = s.id === at, known = k >= 2, big = known && (s.kind === 'town' || s.kind === 'lord'), done = k >= 4, foe = known && TONE[signOf(s)] === 'foe', m = s === own ? 6 : 1;
+  function drawnAround(wx, wy, dy, own, all) { const z = Z[li], near = z / Z[0], f = clamp(Math.pow(near, .55), .42, 1.15), pps = z * P.stride, far = pps < 30, mid = pps < 60 && !far, out = [];
+    for (const s of shown) { const x = (s.x - wx) * z, y = (s.y - wy) * z - dy; if (all ? Math.abs(x) > vw / 2 + 120 || Math.abs(y) > vh / 2 + 80 : Math.abs(x) > 260 || Math.abs(y) > 160) continue; const k = K[s.id], can = reach.has(s.id), here = s.id === at, known = k >= 2, big = known && (s.kind === 'town' || s.kind === 'lord'), done = k >= 4, foe = known && TONE[signOf(s)] === 'foe', m = s === own ? 6 : 1;
       const full = !far && (!mid || can || here || big), r = far ? (big ? 3.6 : 2) : full ? radius(s, f) * (done && !can && !here ? .84 : 1) : 4.4, e = full ? (r + 3) * (foe ? 1.18 : 1) : r + 1.6; out.push([x - e, y - e - (full && foe && !done ? r * .5 + 3 : 0), x + e, y + e, m]);
       if (here) out.push([x - 9, y - 54, x + 27, y, 1.5]); if (can && near >= .4) out.push([x - r * .86 - 14, y - r * .86 - 14, x - r * .86, y - r * .86, 2]);
-      if (s.name && known && (far ? s.sub === 'city' : !mid || (s.kind === 'town' && s.sub !== 'village') || can || here)) { const N = nameAt(s, far ? r + 1 : r, f, done); out.push([x + N.x - N.tw / 2 - 3, y + N.y - N.fs * .7, x + N.x + N.tw / 2 + 3, y + N.y + N.fs * .7, m]); } } return out; }
+      if (s.name && known && (far ? s.sub === 'city' : !mid || (s.kind === 'town' && s.sub !== 'village') || can || here)) { const N = nameAt(s, far ? r + 1 : r, f, done); out.push([x + N.x - N.tw / 2 - 3, y + N.y - N.fs * .7, x + N.x + N.tw / 2 + 3, y + N.y + N.fs * .7, m, 1]); } } return out; }   // the sixth: this box is lettering
   // the box of the flags on one side of a goal of the radius r, in pixels from its middle, and the two ends of the pole
   function flagBox(side, r, w, h) { const k = r * .72; if (side === 'r' || side === 'l') { const d = r + 11; return side === 'r' ? { x: d, y: -h / 2, pole: [r + 2, 0, d, 0] } : { x: -d - w, y: -h / 2, pole: [-r - 2, 0, -d, 0] }; }
     const q = side[1] === 'r' ? 1 : -1, x = q > 0 ? k + 1 : -k - 1 - w, up = side[0] === 'u', y = up ? -k - 9 - h : k + 9; return { x, y, pole: up ? [q * k, -k, q * k, y] : [q * k, k, q * k, y + h] }; }
@@ -609,7 +640,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     let h = `<div class="mv-head">${D.picture ? `<div class="mv-pic" style="background-image:url('${esc(D.picture)}')"></div>` : ''}<div class="mv-title"><span class="mv-badge t-${tone}${done ? ' done' : ''}">${svgGlyph(key === 'unknown' ? '' : key)}</span><div><div class="t-label">${label}</div><h2>${esc(titleOf(s, D))}</h2><div class="mv-kind">${esc(D.kind || (k >= 2 && s.name ? SIGN[key][0] : cap(landName)))}</div></div></div></div><div class="mv-body">`;
     const say = D.text || (here ? '' : done ? 'You have dealt with this site. You pass through it freely, and the days still pass.' : SIGN[key][1]); if (say) h += D.said || `<p class="mv-say">${esc(say)}</p>`;
     if (here && o.status) h += `<div class="mv-status">${o.status()}</div>`;
-    if (!here) { if (w) h += row('The way there', `${svgGlyph('days')} ${esc(WAYSAY[w.edge.kind] || WAY[w.edge.kind] || 'A way')} · ${days(w.edge.days)}`, 'way');
+    if (!here) { if (w) h += row('The way there', `${svgGlyph('days')} ${esc(RD ? RD.say(w.edge, WAYSAY[w.edge.kind] || WAY[w.edge.kind] || 'A way') : WAYSAY[w.edge.kind] || WAY[w.edge.kind] || 'A way')} · ${days(w.edge.days)}`, 'way');
       if (tone === 'foe' && key !== 'unknown' && !done) h += row('Danger', grade(clamp(s.danger | 0, 1, 3), D.dangerTip), 'd' + s.danger); if (k === 3 && s.prize != null && tone === 'foe') h += row('Prize', PRIZE[clamp(s.prize | 0, 0, 4)], 'p' + s.prize); }
     if (D.rows) for (const r of D.rows) h += row(esc(r[0]), r[1]);
     h += row('Land', esc(cap(landName)) + (landKind ? ` <i>${esc(landKind)}</i>` : '')) + (L && L.grade ? row('The land is', grade(L.grade, D.land && D.land.tip), 'd' + L.grade) : '') + row('Realm', R ? `<span class="mv-realm${D.realmTip ? ' term' : ''}"${D.realmTip || ''}>${esc(cap(D.realm || R.name))}</span>` + (R.ruler ? ` <i>${esc(R.ruler)}</i>` : '') : 'No lord’s land');
@@ -624,13 +655,22 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     if (here) { const c = D.camp || {}; if (!c.off && o.onCamp) h += `<button type="button" class="btn quiet" data-do="camp">${esc(c.label || 'Make camp')}</button>`; if (c.hint) h += `<div class="mv-hint">${esc(c.hint)}</div>`; }
     else if (w) { const g = D.go || {}; h += `<button type="button" class="btn" data-do="go">${esc(g.label || (done ? 'Pass through' : 'Travel here') + ' · ' + days(w.edge.days))}</button><div class="mv-hint">${esc(g.hint || (s === sel ? 'Enter, or click the site twice.' : 'Click to choose this site.'))}</div>`; }
     else h += `<div class="mv-hint">No way leads there from where you stand.</div>`;
+    if (D.banner) h = h.replace('<div class="mv-head">', () => `<div class="mv-head pic"><div class="mv-banner">${D.banner}</div>`);   // the page's picture of the place lies behind the name of the site, always, and fades into the panel
     side.innerHTML = h + `</div>`; { const dt = performance.now() - tP, m = meter.panel; m.n++; m.ms += dt; if (dt > m.max) m.max = dt; } }
-  function showSigns(on) { if (on == null) on = legend.hidden; legend.hidden = !on; if (!on) return; const S = ['fight', 'elite', 'lord', 'event', 'door', 'cache', 'healer', 'rest', 'smith', 'trader', 'trainer', 'shrine', 'village', 'town', 'city', 'bridge', 'ford', 'ferry', 'pass'], dash = { road: '', track: '6 4.6', path: '.01 4.4', ferry: '.01 6.6' };
+  function showSigns(on) { if (on == null) on = legend.hidden; legend.hidden = !on; if (!on) return; const S = ['fight', 'elite', 'lord', 'event', 'door', 'cache', 'healer', 'rest', 'smith', 'trader', 'trainer', 'shrine', 'village', 'town', 'city', 'bridge', 'ford', 'ferry', 'pass'], dash = Object.assign(W.roads ? { great: '' } : {}, { road: '', track: '6 4.6', path: '.01 4.4', ferry: '.01 6.6' });
     legend.innerHTML = `<header><h2>The signs of the map</h2><button type="button" class="btn quiet" data-do="signs">Close</button></header><div class="mv-lg"><section><div class="t-label">Sites</div><div class="mv-lg-grid"><div><span class="mv-badge t-calm">${svgGlyph('')}</span><b>Unknown</b><i>Something is here.</i></div>${S.map(k => `<div><span class="mv-badge t-${TONE[k]}">${svgGlyph(k)}</span><b>${esc(SIGN[k][0].replace(/^An? /, '').replace(/^./, c => c.toUpperCase()))}</b><i>${esc(SIGN[k][1])}</i></div>`).join('')}
       <div><span class="mv-badge t-calm done">${svgGlyph('tick')}</span><b>Dealt with</b><i>You pass through freely.</i></div><div><span class="mv-badge mv-lg-flag">${svgGlyph('flag')}</span><b>An errand</b><i>A flag with the days left. The land that is searched is outlined.</i></div></div></section>
       <section><div class="t-label">Danger</div><div class="mv-lg-ways mv-lg-danger">${[1, 2, 3].map(d => `<div><span class="mv-lg-pips">${pips(d)}</span><b>${DANGER[d]}</b><i>${esc((o.grades && o.grades[d]) || '')}</i></div>`).join('')}</div><p>The marks stand under the name of a land and over a fight you know of.</p>
-      <div class="t-label mv-lg-next">Ways</div><div class="mv-lg-ways">${Object.keys(dash).map(k => `<div><svg viewBox="0 0 64 10"><path d="M3 5h58" stroke-dasharray="${dash[k]}" class="${k}"/></svg><b>${WAY[k]}</b><i>${k === 'road' ? 'The quickest way. It crosses rivers by bridges.' : k === 'track' ? 'Rougher going. It crosses rivers at fords and ranges by passes.' : k === 'path' ? 'A footpath: the slowest way over land.' : 'A boat over the water. It takes days.'}</i></div>`).join('')}</div>
-      <p>Ways from where you stand are drawn brightest, and the panel says how many days each takes. A way that fades into the dark leads to a site you have not seen.</p></section></div>`; }
+      <div class="t-label mv-lg-next">Ways</div><div class="mv-lg-ways">${Object.keys(dash).map(k => `<div><svg viewBox="0 0 64 10"><path d="M3 5h58" stroke-dasharray="${dash[k]}" class="${k}"/>${k === 'great' ? '<path d="M3 5h58" class="bed"/>' : ''}</svg><b>${WAY[k]}</b><i>${k === 'great' ? 'A made road between the cities. A day on it carries furthest.' : k === 'road' ? (W.roads ? 'A made road. It crosses rivers by bridges.' : 'The quickest way. It crosses rivers by bridges.') : k === 'track' ? 'Rougher going. It crosses rivers at fords and ranges by passes.' : k === 'path' ? 'A footpath: the slowest way over land.' : 'A boat over the water. It takes days.'}</i></div>`).join('')}${W.roads ? '<div><svg viewBox="0 0 64 10"><path d="M3 5h58" stroke-dasharray="8 5 0.01 5" class="border"/></svg><b>Border</b><i>Where one realm ends and the next begins. Realms (R) shows who holds what.</i></div>' : ''}</div>
+      <p>Ways from where you stand are drawn brightest, and the panel says how many days each takes. A way that fades into the dark leads to a site you have not seen.${W.roads ? ' The days of a way follow its length, the class of the road, and the ground it crosses. Two faint broken lines are an old road that nobody keeps: no way runs along it. The small drawings by the roads (a gallows, a cairn, standing stones) are marks of the country and hold nothing.' : ''}</p></section></div>`; }
+
+  // ---- sites the player comes back to (state(site), at the head of this file). These lie over learn(), panel() and showSigns(), whose own lines stay as they are ----
+  { const learnt = learn, panelled = panel, signed = showSigns, WORD = { quiet: ' · quiet for now', new: ' · something new', back: ' · held again' };
+    learn = () => { learnt(); const fn = o.state || view.state; for (const s of W.sites) { ST[s.id] = fn && K[s.id] >= 4 ? fn(s) || '' : ''; if (LIVE[ST[s.id]]) K[s.id] = 3; } };   // after the ways and the cleared ground, which go by where the player has been
+    panel = () => { panelled(); { const fn = o.dress || view.dress; if (fn) fn(side, hover || point || sel || site(at)); } 
+      for (const b of side.querySelectorAll('.mv-way[data-id]')) { const w = WORD[ST[+b.dataset.id]], i = w && b.querySelector('span > i'); if (i) i.textContent = i.textContent.replace(' · dealt with', '') + w; } };
+    const row = (cls, name, text) => `<div><span class="mv-badge mv-lg-stud ${cls}"><i></i></span><b>${name}</b><i>${text}</i></div>`;
+    showSigns = on => { signed(on); const last = !legend.hidden && legend.querySelector('.mv-lg-grid > div:last-child'); if (last) last.insertAdjacentHTML('beforebegin', row('quiet', 'Quiet for now', 'Its enemy ran, and will be back.') + row('new', 'Something new', 'New offers, a new board, or an enemy back.')); }; }
 
   // ---- the player's hand: drag, wheel, pointer, keys ----
   function siteAt(px, py) { const z = cam.z, f = clamp(Math.pow(z / Z[0], .55), .42, 1.15), wx = cam.x + (px - vw / 2) / z, wy = cam.y + (py - vh / 2) / z, R = 30 / z; let best = null, bd = 1e9;
@@ -648,14 +688,14 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   on(map, 'pointerleave', () => { if (hover && !drag) { hover = null; map.classList.remove('aim'); panel(); relight(); } });
   on(map, 'wheel', e => { if (e.target.closest('.mv-legend')) return; e.preventDefault(); const now = performance.now(); if (now - wheelAt < 170 || Math.abs(e.deltaY) < 2) return; wheelAt = now; const [x, y] = pos(e); zoom(e.deltaY < 0 ? -1 : 1, x, y); }, { passive: false });
   on(el, 'click', e => { const b = e.target.closest('[data-do],.mv-way'); if (!b) return; if (b.classList.contains('mv-way')) { const s = site(+b.getAttribute('data-id')); point = null; if (sel && sel.id === s.id) travel(s); else choose(s); return; }
-    const what = b.getAttribute('data-do'); if (what === 'home') home(); else if (what === 'in') zoom(-1); else if (what === 'out') zoom(1); else if (what === 'signs') showSigns(); else if (what === 'go') travel(sel); else if (what === 'camp' && o.onCamp && !busy && !trip) o.onCamp(); });
+    const what = b.getAttribute('data-do'); if (what === 'home') home(); else if (what === 'in') zoom(-1); else if (what === 'out') zoom(1); else if (what === 'signs') showSigns(); else if (what === 'realms') realms(); else if (what === 'go') travel(sel); else if (what === 'camp' && o.onCamp && !busy && !trip) o.onCamp(); });
   on(side, 'pointerover', e => { const b = e.target.closest('.mv-way'); const s = b ? site(+b.getAttribute('data-id')) : null; if ((s && s.id) !== (point && point.id)) { point = s; relight(); } });
   on(side, 'pointerleave', () => { if (point) { point = null; relight(); } });
   const key = e => { if (dead || !el.isConnected || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return; const k = e.key;
     if (k >= '1' && k <= '9') { const w = ways[+k - 1]; if (w) { if (sel && sel.id === w.site.id) travel(w.site); else choose(w.site); e.preventDefault(); } }
     else if (k === 'Enter') { if (sel && reach.has(sel.id) && !(e.target && e.target.closest && e.target.closest('button'))) { travel(sel); e.preventDefault(); } }
     else if (k === 'Escape') { if (!legend.hidden) showSigns(false); else if (sel) choose(null); }
-    else if (k === 'c' || k === 'C' || k === 'Home' || k === ' ') { home(); e.preventDefault(); } else if (k === '+' || k === '=') zoom(-1); else if (k === '-' || k === '_') zoom(1); else if (k === 's' || k === 'S') showSigns();
+    else if (k === 'c' || k === 'C' || k === 'Home' || k === ' ') { home(); e.preventDefault(); } else if (k === '+' || k === '=') zoom(-1); else if (k === '-' || k === '_') zoom(1); else if (k === 's' || k === 'S') showSigns(); else if (k === 'r' || k === 'R') realms();
     else if (k.startsWith('Arrow')) { const d = 90 / cam.z; glide({ x: cam.x + (k === 'ArrowLeft' ? -d : k === 'ArrowRight' ? d : 0), y: cam.y + (k === 'ArrowUp' ? -d : k === 'ArrowDown' ? d : 0) }, 140); e.preventDefault(); } };
   root.addEventListener('keydown', key); const fit = () => { size(); redraw(); }; root.addEventListener('resize', fit);
 
@@ -666,13 +706,13 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     // the marker goes along the line of the way, and the view goes with it when it would leave the middle of the screen
     return new Promise(done => { const W2 = P.ways[w.edge.id], t = site(to), tx = SX(t.x), ty = SY(t.y), follow = tx < vw * .3 || tx > vw * .7 || ty < vh * .3 || ty > vh * .7 || li === 0; busy = true; over();
       trip = { t0: performance.now(), dur: clamp(300 + W2.len / P.U * 110, 380, 760), w: W2, rev: w.edge.b === at, follow, cx: cam.x, cy: cam.y, to: { x: t.x, y: t.y }, done() { at = to; busy = false; refresh(); done(); } }; anim = null; tick(); }); }
-  const view = { set, refresh, home, zoom, fit, destroy() { dead = true; cancelAnimationFrame(raf); clearTimeout(ahead); root.removeEventListener('keydown', key); root.removeEventListener('resize', fit); el.innerHTML = ''; },
+  const view = { set, refresh, home, zoom, fit, realms, get realmMode() { return realmOn; }, destroy() { dead = true; if (RD) RD.destroy(); cancelAnimationFrame(raf); clearTimeout(ahead); root.removeEventListener('keydown', key); root.removeEventListener('resize', fit); el.innerHTML = ''; },
     get selected() { return sel; }, get at() { return at; }, get centre() { return { x: cam.x, y: cam.y, z: cam.z }; }, get level() { return li; }, get levels() { return Z.slice(); }, get ready() { return !want.length && !anim && !trip && !fading && !dirty; }, get stats() { const r = m => ({ n: m.n, mean: m.n ? +(m.ms / m.n).toFixed(2) : 0, max: +m.max.toFixed(2) }); return { prepare: Math.round(P.ms), parts: P.parts, tiles: tiles.size, ground: r(meter.g), dark: r(meter.d), join: r(meter.join), draw: r(meter.draw), fog: r(meter.fog), learn: r(meter.learn), panel: r(meter.panel) }; }, resetStats() { for (const k in meter) meter[k] = { n: 0, ms: 0, max: 0 }; },
     look(x, y, level) { if (level != null) li = clamp(level, 0, Z.length - 1); cam.x = x; cam.y = y; cam.z = Z[li]; anim = null; hold(); zlab.textContent = LEVELS[Z.length - 1 === li && Z.length < 4 ? 3 : li]; redraw(); } };
-  learn(); size(); li = clamp(o.level | 0, 0, Z.length - 1); cam.z = Z[li]; { const s = site(at); cam.x = s.x; cam.y = s.y; hold(); } zlab.textContent = LEVELS[Z.length - 1 === li && Z.length < 4 ? 3 : li]; panel(); redraw();
+  learn(); size(); li = clamp(o.level | 0, 0, Z.length - 1); cam.z = Z[li]; { const s = site(at); cam.x = s.x; cam.y = s.y; hold(); } zlab.textContent = LEVELS[Z.length - 1 === li && Z.length < 4 ? 3 : li]; panel(); redraw(); if (o.realmMode) realms(true);
   if (document.fonts && document.fonts.load) Promise.all(['600 12px Cinzel', '400 12px Cinzel', 'italic 400 12px Spectral'].map(f => document.fonts.load(f))).then(() => { if (dead) return; for (const k of [...tiles.keys()]) if (k[0] !== 'd') tiles.delete(k); redraw(); }, () => {});   // the names of rivers and lakes are in the ground: paint it again in the right hand
   return view; }
 
-const api = { mount, GLYPH, SIGN, DANGER, PRIZE, WAY };
+const api = { mount, GLYPH, SIGN, DANGER, PRIZE, WAY, tools: { chaikin, lengths, along } };   // tools: for world.test.js, which holds the lines of ui/map-roads.js against the world
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MapView = api;
 })(typeof self !== 'undefined' ? self : this);

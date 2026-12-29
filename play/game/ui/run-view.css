@@ -259,3 +259,47 @@
 .rv-camp .crule { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15.5px; line-height: 1.45; } .rv-camp .crule > p, .rv-camp .crule > ul { margin: 0; }
 .rv-camp .cwatch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 10px; } .rv-camp .cwatch b { font-weight: 600; color: var(--title); }
 /* how strong enemies are, in the journal */
+/* ---------- places that remember you (MAP.md, "Coming back"): the one line on what a return finds, in the panel of the map and on a sheet ---------- */
+.rv-ret { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 12px; font: 400 15px/1.4 'Spectral', serif; color: var(--text); }
+.rv-ret > i { flex: none; box-sizing: border-box; width: 9px; height: 9px; border-radius: 50%; transform: translateY(-.5px); border: 1.5px solid #7f8690; }
+.rv-ret.s-over > i { background: #7f8690; } .rv-ret.s-over { color: var(--muted); } .rv-ret.s-open > i { border-color: var(--acc); }
+.rv-ret.s-new > i, .rv-ret.s-back > i { border-color: #f3dba4; background: #f3dba4; box-shadow: 0 0 0 2px rgba(243, 219, 164, .22); } .rv-ret.s-back > i { border-color: #e6907f; background: #e6907f; box-shadow: 0 0 0 2px rgba(230, 144, 127, .22); }
+.rv-ret.s-new > span, .rv-ret.s-back > span { color: var(--title); }
+.rv-sheet .rv-ret { margin: 14px 0 0; font-size: 16px; } .rv-sheet .ehead .rv-ret { margin: 9px 0 0; } .rv-sheet .rv-ret.after { margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); }
+.tshop .tnew { flex: none; font: 600 10px/1 'Cinzel', serif; font-style: normal; letter-spacing: .18em; text-transform: uppercase; color: #1b1f26; background: #f3dba4; padding: 5px 8px 4px; }
+/* the picture of the place on the sheet of a town or a service, where one is painted */
+.rv-sheet .ehead > .eplace { margin-top: 3px; }
+/* ---------- the full screens before their pictures: the title, the choice of a character, the end of a run, and the sheets after a lord is beaten ---------- */
+.rv > .rv-back, .rv-veil > .rv-back { position: absolute; left: 0; top: 0; z-index: 0; width: 100% !important; height: 100% !important; pointer-events: none; }
+.rv.backed > .rv-main { z-index: 1; } .rv.backed::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(rgba(13, 15, 19, .5), rgba(13, 15, 19, .74)); }
+.rv-veil.backed > .rv-sheet { position: relative; z-index: 1; } .rv-veil.backed > .rv-back { opacity: .8; }
+/* the title alone: the name in the upper middle of the picture, the way on below */
+.rv.backed.front::after, .rv.backed:has(> .rv-back.full)::after { background: linear-gradient(rgba(13, 15, 19, .5), rgba(13, 15, 19, .16) 36%, rgba(13, 15, 19, .1) 58%, rgba(13, 15, 19, .82) 92%); }
+.rv-front { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 84px 0 34px; }
+.rv-front h1 { margin: 0; font: 400 84px/1 'Cinzel', serif; letter-spacing: .34em; margin-right: -.34em; color: #f1dfb6; text-shadow: 0 2px 0 #0b0d10, 0 0 34px rgba(11, 13, 16, .85), 0 0 8px rgba(11, 13, 16, .9); }
+.rv-front .sub { margin: 20px 0 0; font: 400 13px 'Cinzel', serif; letter-spacing: .3em; text-transform: uppercase; color: #eadfc6; text-shadow: 0 1px 2px #0b0d10, 0 0 14px #0b0d10; }
+.rv-front .go { margin-top: auto; display: flex; gap: 14px; justify-content: center; } .rv-front .go .btn { width: auto; min-width: 320px; }
+.rv-front .small { margin: 16px 0 0; color: #b9b3a4; font-size: 14px; text-shadow: 0 1px 2px #0b0d10; } .rv-front .small.old { color: #e0b0a8; }
+/* the sign of a kind of service beside its label and as the tile of a row that shows nobody; a rule word in a line of rules, bold behind its symbol as on a card */
+.tshop .tbody .tholds b.kw { font: inherit; font-weight: 600; letter-spacing: 0; color: var(--title); } .tshop .tholds .pr .ic { margin-top: -3px; margin-bottom: -3px; } .tshop .tbody .t-label .ic.kind { font-size: 13px; margin: -4px 4px -3px 0; vertical-align: -.22em; }
+.rv-sheet .ehead .t-label .ic.kind { font-size: 13px; margin: -4px 4px -3px 0; vertical-align: -.22em; } .tknows .pr .ic.kind { font-size: 15px; margin: 0 .28em 0 .3em; vertical-align: -.16em; }
+/* ---------- the choice of a character: the characters as small tiles, the painting of the one chosen, and what one compares ---------- */
+.rv.choosing { padding: 0; } .rv.choosing > .rv-main { position: static; width: 100%; height: 100%; }
+.rv-choice { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 24px 48px 26px; }
+.rv-choice header { padding-bottom: 12px; } .rv-choice h1 { font-size: 30px; }
+.rv-choice .cbody { display: flex; justify-content: center; gap: 36px; min-height: 0; padding-top: 20px; }
+.rv-choice .heroes { flex: none; display: grid; grid-template-columns: auto auto; gap: 10px; margin: 0; align-content: space-between; }
+.rv-choice .hero { display: grid; grid-template-columns: none; justify-items: center; align-content: start; gap: 5px; padding: 7px 8px 7px; background: rgba(27, 31, 38, .9); }
+.rv-choice .hero .t-name { font-size: 11.5px; letter-spacing: .05em; } .rv-choice .hero .hsch { gap: 5px; } .rv-choice .hero .hsch .sbadge { width: 24px; height: 24px; box-shadow: inset 0 0 0 1px var(--sc, var(--accd)); } .rv-choice .hero .hsch .sbadge .ic { font-size: 15px; }
+.rv-choice .hero:not(.on) .kit-plate { filter: saturate(.8) brightness(.86); } .rv-choice .hero:hover .kit-plate { filter: none; }
+.rv-choice .cpic { flex: none; align-self: center; filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .6)); }
+.rv-choice .cabout { flex: 0 1 850px; min-width: 0; align-self: center; box-sizing: border-box; max-height: 100%; display: flex; flex-direction: column; gap: 17px; padding: 22px 28px 18px; background: rgba(17, 20, 25, .82); box-shadow: inset 0 0 0 1px var(--line), 0 18px 34px rgba(0, 0, 0, .45); }
+.rv-choice .chead { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 20px; } .rv-choice .chead h2 { margin: 0; font: 600 30px/1.1 'Cinzel', serif; letter-spacing: .07em; color: var(--title); text-transform: none; }
+.rv-choice .chead .vals { display: flex; gap: 18px; font-size: 18px; color: var(--muted); } .rv-choice .chead .hline { grid-column: 1 / -1; margin: 0; min-height: 1.35em; font: italic 400 17px/1.35 'Spectral', serif; color: var(--title); }
+.rv-choice .ctwo { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; min-height: 216px; } .rv-choice .ctwo .attrs { margin: 8px 0 14px; } .rv-choice .minis { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .rv-choice .minis .mini { padding: 5px 9px 4px; font-size: 9.5px; }
+.rv-choice .trait { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 2px 7px; background: var(--well); border: 1px solid var(--accd); color: var(--title); font-size: 14px; cursor: help; } .rv .rv-choice .trait .ic { font-size: 14px; color: var(--acc); }
+.rv-choice .chard { min-height: 106px; } .rv-choice .chard .hard { margin: 7px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.rv-choice .cfoot { margin-top: auto; } .rv-choice .begins { margin-top: 0; } .rv-choice .blist { gap: 10px; } .rv-choice .begin span { font-size: 14px; }
+.rv-choice .go { align-items: center; margin-top: 16px; } .rv-choice .go .small { margin: 0 0 0 auto; text-align: right; max-width: 300px; }
+.rv.backed.choosing::after { background: linear-gradient(rgba(13, 15, 19, .74), rgba(13, 15, 19, .84)); }
+.rv.backed.ended::after { background: linear-gradient(rgba(13, 15, 19, .34), rgba(13, 15, 19, .5)); }

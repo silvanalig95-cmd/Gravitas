@@ -199,7 +199,7 @@ function putBack(f) { f.discard.push(...f.shown.filter(c => !c.forced).map(c => 
 // At 0 it is slain. So an enemy that breaks is slain only by a loss that takes it from above the breaking point to 0 at once.
 function breaksAt(f) { return f.breakAt > 0 && !f.stands ? Math.floor(Math.min(f.max / 2, f.breakAt + f.fear)) : 0; }
 function fallen(f) { if (f.body <= 0) return 'slain'; return f.body <= breaksAt(f) ? 'broke' : null; }
-function check(S) { const F = S.fight; if (F.done) return; if (S.me.body <= 0) return finish(S, 'dead'); const how = fallen(F.foe); if (how) finish(S, how); }
+function check(S) { const F = S.fight; if (F.done) return; if (S.me.body <= 0) return finish(S, 'dead'); const how = fallen(F.foe); if (how === 'broke' && term(S, 'chase')) return waver(S); if (how) finish(S, how); }
 function finish(S, how) { const F = S.fight; F.done = how; say(S, 'end', { how }); if ((how === 'slain' || how === 'broke') && F.pw.ledger && F.paid) { const n = Math.min(F.paid, S.me.max - S.me.body); S.me.body += n; say(S, 'heal', { who: 'me', n }); } if (F.attr0) S.me.attr = F.attr0; if (how === 'slain') (S.slain = S.slain || {})[F.foe.id] = true; else if (how === 'broke') S.letgo = (S.letgo || 0) + 1; if (how === 'broke' && F.pw.tell) S.tale = Math.floor(F.foe.fear * F.pw.tell); if (how !== 'dead' && how !== 'left') { S.met = S.met || {}; S.met[F.foe.id] = true; } }
 
 // ---- your cards ----
@@ -331,6 +331,67 @@ const clone = S => JSON.parse(JSON.stringify(S));
 function preview(S) { const C = clone(S), F = C.fight; if (F.done) return null; F.ev = []; const b = C.me.body, fb = F.foe.body; settle(C); let shown = 0; for (const e of F.ev) if (e.t === 'hit' && e.who === 'foe') shown += e.n; return { incoming: shown, hits: F.ev.filter(e => e.t === 'hit' && e.who === 'foe').map(e => ({ card: e.card, uid: e.uid, n: e.n, guard: e.guard, health: e.body })), taken: b - C.me.body, foeLoses: fb - F.foe.body, wound: F.ev.some(e => e.t === 'burden' && e.id === 'wound'), end: F.done }; }
 function yieldNow(S) { const F = S.fight; if (!F || F.done || !FOES[F.foe.id].yields || F.pw.noYield || term(S, 'noYield')) return false; F.ev = []; finish(S, 'yield'); return true; }
 
+// ==== THE ENEMY WOULD LEAVE: you decide ====
+// In a fight whose terms say `chase` (every fight of a run), an enemy whose Health falls to its breaking point does not leave at once. The
+// fight stops and waits: S.fight.flee = { mark, body, chance }, and no other step is taken until letGo(S) or pursue(S).
+//   letGo    the fight ends 'broke', exactly as it always did: you win, and the enemy pays its ransom.
+//   pursue   you give up the ransom. At `chance` in 100 the enemy is slain ('slain'); otherwise it gets away ('broke', with F.escaped).
+// The chance is 50 at the breaking point and rises evenly to 100 at 0 Health, so every point an attack takes past the point counts for you.
+// A card that ends the fight by its own words (breakNow) asks nothing: that enemy leaves, as before. So does every fight without the term.
+// While the engine is still inside a step, the stop is F.done === 'flee', which every "is the fight over?" in this file already obeys;
+// the entrances at the foot of the file turn it into F.flee before anybody outside sees it. F.chased = { chance, won } says a chase was tried.
+const chaseOdds = f => { const mark = breaksAt(f); return mark > 0 ? Math.min(100, 50 + Math.round(50 * (mark - Math.max(0, f.body)) / mark)) : 100; };
+function waver(S) { const F = S.fight, f = F.foe; F.done = 'flee'; F.flee = { mark: breaksAt(f), body: f.body, chance: chaseOdds(f) }; say(S, 'flee', { chance: F.flee.chance }); }
+const flees = S => (S && S.fight && !S.fight.done && S.fight.flee) || null;
+function letGo(S) { const F = S.fight; if (!flees(S)) return false; F.ev = []; F.flee = null; finish(S, 'broke'); return true; }
+function pursue(S) { const F = S.fight; if (!flees(S)) return false; const chance = F.flee.chance, won = rand(S) * 100 < chance; F.ev = []; F.flee = null; F.chased = { chance, won }; if (won) F.foe.body = 0; else F.escaped = true; say(S, 'chase', { won, chance }); finish(S, won ? 'slain' : 'broke'); return true; }
+
+// ==== VOICE LINES: what is said in a fight ====
+// Nothing here changes a fight. It only chooses words, and it never draws from the fight's dice: the choice comes from a seed of its own, taken
+// when the fight begins, so the same fight played the same way says the same things, and a reload shows the line that stood there.
+// The lines come with the data (design/cards/voices.js): an enemy's own as FOES[id].voice, the pools by nature and the characters' lines through
+// use({ voices }). An enemy or a character without lines says nothing. What is kept, in S.fight.voice:
+//   seed, n (lines said), used (their texts: no line twice in a fight), last { me, foe } (the round each side last spoke in),
+//   now { who: 'me' | 'foe', text, why } or null (the line that stands now: until your next step, or until the next line).
+// Who speaks when: one line as the fight begins and one as it ends; in between a side speaks at most every second round, and of several
+// occasions in one step the weightiest is taken. The enemy has the first word; your character speaks when the enemy cannot or may not.
+const VOICES = { pools: {}, heroes: {} };
+const voiceMix = (a, b) => { let h = ((a >>> 0) ^ Math.imul((b | 0) + 0x9e3779b9, 0x85ebca6b)) >>> 0; h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0; h = Math.imul(h ^ (h >>> 12), 0x297a2d39) >>> 0; return (h ^ (h >>> 15)) >>> 0; };
+const voiceOwn = D => D.role === 'boss' || D.role === 'gatekeeper';   // these never borrow from a pool
+// the lines one side has left for an occasion: its own first, then (for an ordinary enemy) the pool of its nature
+function voiceLines(S, who, occ) { const F = S.fight, V = F.voice, free = l => (l || []).filter(t => !V.used.includes(t)); if (who === 'me') return free((VOICES.heroes[S.me.hero] || {})[occ]);
+  const D = FOES[F.foe.id] || {}, v = D.voice; if (!v || v.silent) return []; const own = free(v[occ]); if (own.length || v.pool === false || voiceOwn(D)) return own; return free((VOICES.pools[v.nature] || {})[occ]); }
+function speak(S, who, occ) { const F = S.fight, V = F.voice, L = voiceLines(S, who, occ); if (!L.length) return false; const text = L[voiceMix(V.seed, V.n * 16 + OCCASIONS.indexOf(occ) * 2 + (who === 'me' ? 1 : 0)) % L.length];
+  V.n++; V.used.push(text); V.last[who] = F.round; V.now = { who, text, why: occ }; say(S, 'voice', { who, text, why: occ }); return true; }
+const OCCASIONS = ['start', 'hurt', 'blow', 'low', 'breaks', 'dies', 'wins'];
+const voiceFirst = (S, tries) => tries.some(([who, occ]) => speak(S, who, occ));
+const voiceBefore = S => { const F = S && S.fight; return F && F.voice ? { me: S.me.body, lost: F.foe.lostNow || 0, round: F.round, flee: !!F.flee } : null; };
+function voiceStart(S) { const F = S.fight, f = F.foe, D = FOES[f.id] || {}; F.voice = { seed: voiceMix(f.seed || 0, f.lvl || 0), n: 0, used: [], last: { me: -9, foe: -9 }, now: null };
+  voiceFirst(S, voiceOwn(D) || voiceMix(F.voice.seed, 101) % 4 ? [['foe', 'start'], ['me', 'start']] : [['me', 'start'], ['foe', 'start']]); for (const who of ['me', 'foe']) if (F.voice.last[who] < 0) F.voice.last[who] = F.round - 1; }   // whoever did not open may speak from the second round on
+// after a step of yours. b: what stood before it (voiceBefore).
+function voiceAfter(S, b) { const F = S.fight, V = F && F.voice; if (!V || !b) return; const D = FOES[F.foe.id] || {}, f = F.foe, m = S.me, mine = !voiceOwn(D) && voiceMix(V.seed, 211 + V.n) % 4 === 0;
+  if (flees(S)) { V.now = null; voiceFirst(S, [['foe', 'breaks']]); return; }                       // it would leave: its word stands beside your decision
+  if (F.done) { if (F.done === 'broke' && b.flee) return;                                           // let go, or got away: what it said as it broke still stands
+    V.now = null; const T = { slain: [['foe', 'dies'], ['me', 'wins']], broke: [['foe', 'breaks'], ['me', 'wins']], dead: [['foe', 'wins'], ['me', 'dies']], yield: [['foe', 'wins']] }[F.done]; if (T) voiceFirst(S, mine ? T.slice().reverse() : T); return; }
+  // a lord that changes: what is seen of it stands in its box as a described moment (between two stars), and counts as its word
+  V.now = null; const turn = F.ev.find(e => e.t === 'turned' && e.line); if (turn) { V.last.foe = F.round; V.now = { who: 'foe', text: '*' + turn.line + '*', why: 'turn' }; say(S, 'voice', V.now); return; }
+  // the occasions of this step, the weightiest first: you fall low; the enemy's loss this round has grown large; the enemy has landed a heavy blow
+  // (the enemy's loss is counted over the round, so a round of many small attacks weighs as much as one great blow; a round that has just ended is in lostLast)
+  const lost = (F.round === b.round ? f.lostNow : f.lostLast) || 0, large = f.max * .2, took = Math.max(0, b.me - m.body), third = m.max / 3, C = [];
+  if (m.body <= third && b.me > third) C.push(['foe', 'low', 3]); if (lost >= large && b.lost < large) C.push(['foe', 'hurt', 1 + lost / f.max], ['me', 'blow', .9 + lost / f.max]);
+  if (took >= Math.max(3, m.max * .2)) C.push(['foe', 'blow', 1 + took / m.max], ['me', 'hurt', .9 + took / m.max]);
+  C.sort((x, y) => y[2] - x[2]); for (const [who, occ] of C) if (F.round - V.last[who] >= 2 && speak(S, who, occ)) break; }
+
 const api = { RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, endRound, yieldNow, foresee, clone, has };
+// ---- the entrances: what the screen, the bots and the tests call. Each is the function above with two things added: a fight that waits on
+// your decision (the enemy would leave) takes no other step, and after a step the words are chosen (voice lines). Inside this file the plain
+// functions are used, so a look ahead on a copy (preview) says nothing and decides nothing.
+{ const steps = { play, choose, nerve, endRound, yieldNow, letGo, pursue }, waits = S => !!flees(S), parked = S => { if (S && S.fight && S.fight.done === 'flee') S.fight.done = null; };
+  for (const k of Object.keys(steps)) api[k] = function (S) { if (waits(S) && k !== 'letGo' && k !== 'pursue') return false; const b = voiceBefore(S), r = steps[k].apply(null, arguments); parked(S); if (r) voiceAfter(S, b); return r; };
+  api.begin = function (S) { const F = begin.apply(null, arguments); parked(S); voiceStart(S); return F; };
+  api.refusal = function (S) { return waits(S) ? 'Decide first: let the enemy go, or go after it.' : refusal.apply(null, arguments); };
+  api.preview = function (S) { const P = preview.apply(null, arguments); if (P && P.end === 'flee') P.end = 'broke'; return P; };
+  api.use = function (c) { if (c && c.voices) Object.assign(VOICES, c.voices); return use.apply(null, arguments); };
+  Object.assign(api, { VOICES, flees, chaseOdds }); }
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Fight = api;
 })(typeof self !== 'undefined' ? self : this);

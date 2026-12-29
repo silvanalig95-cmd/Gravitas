@@ -71,6 +71,8 @@ A thing that always holds or that is settled at once (gear, a trait, a follower,
 - A law of a place states its rule as a rule: what changes, for how long, and what it costs or gives.
 - An errand is asked by a town and **taken**. Taking it makes a **promise**, which is **kept** or **broken**. Say "errand" for what is asked and "promise" for what the player owes. Never "quest", "mission", or "contract". An offer states what to do, where, by which day, how many days the shortest way takes, what it pays, and what breaking the promise costs, before the player takes it. **Favour** is written with its sign: +1, 0, −2.
 - An enemy's habit says what the enemy does that differs from other enemies, and what the player can do about it.
+- An enemy that falls to its breaking point **breaks**. The player then **lets the enemy go** or **goes after the enemy**; an enemy that is gone after is **slain** or **gets away**. A chance is always written as a number with a percent sign. Never "flee", "escape", "pursue" or "chase" in a text the player reads.
+- A voice line (`design/cards/voices.js`) is what a character says in a fight. It is the one kind of text that is not written from the player's seat: it is the speaker's own, at most about twelve words, and states no number and no rule. A sound or a gesture of something that cannot speak is set between two stars and shown in italics.
 
 ## What never changes when a text is reworded
 

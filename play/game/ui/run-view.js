@@ -206,6 +206,9 @@ function start(el, opts) {
   function showMap() { const W = R.world(S), fast = !!opts.fast;
     if (!mapView || mapW !== W) { dropMap(); mapW = W; mapEl.style.display = ''; const A2 = W.fake && root.MapFake ? root.MapFake : root.World || {};
       mapView = root.MapView.mount(mapEl, { W, at: S.map.at, biomes: A2.BIOMES, sea: A2.SEA, grades: R.D.land.GRADE_TEXT.map(t => t.replace(/^\w+ land\. /, '')), know: s => S && S.map ? R.know(S, s.id) : 0, describe, status, errands: marks, cover: () => { const b = rv.querySelector('.rv-strip'), m = mapEl.getBoundingClientRect(), c = b && b.getBoundingClientRect(); return c ? [c.right - m.left, c.bottom - m.top] : null; }, onTravel, pick: planPick, onCamp: () => { if (mapFree() && !R.campOff(S)) act('camp'); } }); mapSig = sigOf(); }
+    if (!mapView.dress) mapView.dress = dressPanel;
+    if (!mapView.state) { mapView.state = s => S && S.map && S.map.done[s.id] ? (R.returnOf(S, s.id) || {}).state || '' : ''; mapWon = -1; }   // what has become of the sites you have dealt with (MAP.md, "Coming back")
+    if (mapWon !== (S.map.won | 0)) { mapWon = S.map.won | 0; mapSig = ''; }                                                                // towns, services and enemies that ran change with the fights you win
     mapEl.style.visibility = ''; const sig = sigOf(), at = S.map.at;
     // the marker follows the rules: after a yielded fight it walks back along the way it came
     if (mapView.at !== at) { if (ui.target !== at) { ui.target = at; mapSig = sig; mapView.set({ at, instant: fast }).then(() => { if (ui.target === at) ui.target = null; }); } }
@@ -250,6 +253,7 @@ function start(el, opts) {
   // What the panel of the map says of a site. An unknown site: only that something is there. A known kind: what kind. Known contents:
   // what land.js deals there. Always the land and its law, and (by the painter) the way there and its days.
   function describe(s) { if (!S || !S.map) return {}; const v = R.sight(S, s.id); if (!v) return {}; const L = v.land, P = L && D.places[L.kind], d = v.holds, out = { rows: [], notes: [] };
+    out.ret = v.ret || null; if (v.ret && v.ret.state === 'back') v.done = false;   // what a return finds (MAP.md, "Coming back"). A site whose enemy is back is told as any site held by enemies
     if (L) { const up = v.kind === 'elite' ? 'a stronger enemy' : v.kind === 'lord' ? 'the lord of the land' : '', T = R.strength(S), about = R.D.land.GRADE_TEXT[L.grade]; out.land = { name: L.name, kind: P ? P.name : '', tip: K.tip({ h: `A ${GRADES()[L.grade]} land`, t: [about.replace(/^\S+ land\. /, ''), 'A land is as hard as this in every run.'] }) };
       out.dangerTip = K.tip({ h: 'Danger', t: [about].concat(up ? `This is ${up}, 1 level above the others.` : [], T.text) }); if (L.law && L.law.name) out.law = { name: L.law.name, html: K.lines(L.law.short), tip: K.tip({ h: L.law.name, k: `The law of ${L.name}`, t: [L.law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) }) }; }
     if (v.favour) out.realmRows = [['Favour', favourVal(v.favour)]];
@@ -265,6 +269,7 @@ function start(el, opts) {
       if (lordDown) out.notes.push({ text: 'The lord of this land is beaten.', good: true });
       return out; }
     if (v.level < 2) { if (lordDown) out.notes.push({ text: 'The lord of this land is beaten.', good: true }); return out; }
+    if (v.done && d && (town || service)) { out.text = d.holds; if (d.title && !s.name) out.title = d.title; out.holds = (d.shops || []).map(x => ({ name: x.name, text: x.holds, good: x.sort === 'healer' || x.sort === 'rest' })); return out; }   // a town or a service you have been to still offers what it holds
     if (v.done) { if (d && (town || service)) { out.text = `${d.holds} You have been here, and you can enter again.`; if (d.title && !s.name) out.title = d.title; } return out; }
     // ---- the kind is known ----
     if (foe) { if (v.kind === 'lord' && lordDown) out.notes.push({ text: 'The lord of this land is beaten. Nobody holds this seat.', good: true });
@@ -286,6 +291,24 @@ function start(el, opts) {
       out.rows.push(['Behind the door', inl((G.asks || '') + G.tiles) || 'Nothing']); if (no) out.notes.push({ text: `You cannot open this door now. ${no}`, bad: true }); out.notes.push({ text: 'You may leave the door shut and come back later.' }); }
     else if (v.kind === 'crossing') { if (d.toll) out.rows.push(['Toll', `${ic('coin', 'k-coin')} <b>${d.toll.coin}</b> coin`]); if (d.foe) out.rows.push(['Guard', foeName(d.foe)], levelRow(s.id, v.foeLevel)); }
     return out; }
+  // ---- places that remember you, and the pictures of places (MAP.md, "Coming back"; ui/README.md, "Pictures of places") ----
+  // The picture of a place, where one is painted: the place's own (site/<its name>), else its kind in this kind of country (site/<kind>-<family>), else its kind
+  // (site/<kind>), else the country itself (place/<kind of land>). A place keeps its picture: where several are painted, the site chooses among them (the key).
+  // A site whose kind you do not know, an event, and a site that is emptied show the country alone. Null where nothing is painted: then no picture is shown.
+  const slugOf = t => String(t || '').toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const PIC_KIND = { town: s => s.sub || 'town', service: s => s.sub, crossing: s => s.sub, fight: () => 'fight', elite: () => 'fight', lord: () => 'lord', cache: () => 'cache' }, EMPTIED = { fight: 1, elite: 1, cache: 1 };
+  function placePic(s, known, sort) { const W = R.world(S), L = W && W.lands[s.land], P = L && D.places[L.kind], gone = !sort && EMPTIED[s.kind] && S.map.done[s.id] && !['back'].includes((R.returnOf(S, s.id) || {}).state);
+    const k = sort || (known && !gone && PIC_KIND[s.kind] ? PIC_KIND[s.kind](s) : null), key = 'site ' + s.id + (sort ? ' ' + sort : '');
+    for (const n of [k && !sort && s.name ? 'site/' + slugOf(s.name) : null, k && P ? `site/${k}-${P.family}` : null, k ? 'site/' + k : null, L && !sort ? 'place/' + L.kind : null]) if (n && K.final(n, key)) return { name: n, key };
+    return null; }
+  const placePlate = (p, w, h, cls) => p ? K.plate(p.name.slice(0, p.name.indexOf('/')), p.name.slice(p.name.indexOf('/') + 1), w, h, { look: p.key, cls }) : '';
+  // the one line that says what a return finds, with its rule on hover: in the panel of the map, and on the sheet of a town or a service
+  const retLine = (r, cls) => r && r.text ? `<p class="rv-ret s-${r.fresh ? 'new' : r.state || 'open'}${cls ? ' ' + cls : ''}"><i></i><span${r.rule ? ` class="term"${K.tip({ h: r.state === 'quiet' || r.state === 'back' ? 'An enemy that ran' : 'New offers', t: r.rule })}` : ''}>${esc(r.text)}</span></p>` : '';
+  let mapWon = -1;
+  { const told = describe; describe = s => { const out = told(s), r = out.ret; if (!S || !S.map) return out;
+      const p = placePic(s, R.know(S, s.id) >= 2); if (p) out.banner = placePlate(p, 348, 132, 'mv-plate');
+      if (r && r.text) { const own = out.text && out.text !== 'You have dealt with this site.' ? out.said || `<p class="mv-say">${esc(out.text)}</p>` : ''; out.text = out.text || r.text; out.said = retLine(r) + own; }
+      return out; }; }
   // what the law of the land you stand in has counted so far
   function landState(st) { const L = st.land, v = (L && L.vars) || {}, bits = []; if (!L) return '';
     if (L.kind === 'market-town' && !L.lordDown) bits.push(`A fight here can be skipped for ${ic('coin', 'k-coin')} <b>${R.LAND['market-town'].buyOff(S)}</b> coin.`);
@@ -429,6 +452,28 @@ function start(el, opts) {
         ${S.note && S.note.length ? `<div class="bought"><span class="t-label">You got</span>${outTiles(S.note)}</div>` : ''}<div class="foot">${K.btn(M.town ? `Back to ${esc(M.town.title)}` : 'Leave', { attrs: 'data-do="next"' })}</div>`); }
     return ''; }
   const sheet = (cls, body) => `<div class="rv-veil"><div class="rv-sheet ${cls}">${body}</div></div>`;
+  // ---- the sheet of a town or a service you stand in: the picture of the place, and one line on what a return finds (laid over modal(), whose own lines stay as they are) ----
+  const NEW_TAG = '<em class="tnew">New</em>', siteNow = () => R.world(S).sites[S.map.at];
+  function townKept(h, M) { const here = R.returnHere(S), pic = placePlate(placePic(siteNow(), true), 146, 99, 'eplace'); if (pic) h = h.replace('<div class="ehead">', () => '<div class="ehead">' + pic);
+    if (here) h = h.replace(/(<div class="ehead">.*?)<p class="text">[^<]*<\/p>/, (all, a) => a + retLine(here));   // under the name stands what a return finds; the services it names stand in the rows below
+    if (here && here.fresh) h = h.split('<button type="button" class="tshop').map((p, i) => { const m = i ? /^[^>]*data-do="(board|shop:(\d+))"/.exec(p) : null, isNew = m && (m[1] === 'board' ? here.board : here.shops.includes(`${M.site}:${(M.shops[+m[2]] || {}).id}`)); return isNew ? p.replace('<span class="tgo">', () => NEW_TAG + '<span class="tgo">') : p; }).join('<button type="button" class="tshop');
+    // the sign of each kind of service beside its label, and as the tile of a row that shows nobody; in the line of what the town knows, beside each kind it counts
+    h = h.split('<button type="button" class="tshop').map((p, i) => { const m = i ? /^[^>]*data-do="(board|shop:(\d+))"/.exec(p) : null, sg = m ? K.kind(m[1] === 'board' ? 'board' : (M.shops[+m[2]] || {}).sort) : ''; if (!sg) return p;
+      return p.replace(/<span class="tface">.*?<\/span>/, () => `<span class="tface">${sg}</span>`).replace(/<span class="tbody">(?:<span class="t-label">|<b>)/, all => all + sg + ' '); }).join('<button type="button" class="tshop');
+    h = h.replace(/(<div class="tknows">.*?<p>)([^<]*)(<\/p>)/, (all, a, t, z) => a + kindsIn(t) + z);
+    return h; }
+  function shopKept(h, M) { const here = M.key ? R.returnHere(S, M.key) : null, s = siteNow(), d = (R.sight(S, s.id).holds || {}).shops || [], x = d.find(y => y.id === M.service), shown = h.includes('<div class="ehead"><span class="kit-plate');
+    const pic = shown ? '' : placePlate(s.kind === 'service' ? placePic(s, true) : x && x.sort ? placePic(s, true, x.sort) : null, 146, 99, 'eplace'); if (pic) h = h.replace('<div class="ehead">', () => '<div class="ehead">' + pic);
+    { const sg = x && K.kind(x.sort), own = x && SORT[x.sort] && SORT[x.sort].toLowerCase() !== String(M.title).toLowerCase() ? SORT[x.sort] : 'A service'; if (sg) h = h.replace(/<div class="t-label">A service( in [^<]*)?<\/div>/, (all, where) => `<div class="t-label">${sg} ${own}${where || ''}</div>`); }   // which kind of service this is, by its sign
+    if (here) h = h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + retLine(here)).replace(/<span class="once"[^>]*>Once per visit<\/span>/g, () => `<span class="once"${K.tip({ h: 'Once', t: ['You can take this offer once. It is back when this place has new offers.', here.rule] })}>Once</span>`);
+    return h; }
+  // a lord is beaten: the sheets that follow lie before the empty seat (screen/victory), where it is painted
+  // (turned down as the ground of a fight is, so that a sheet or a screen full of words reads well before it; `full`: the picture as it is painted, for the title, which has few words)
+  const backdrop = (name, cls) => K.final(name) ? K.pix('', 1536, 864, 1, 'rv-back' + (cls ? ' ' + cls : ''), 'dusk', name).replace('<canvas ', () => cls === 'full' ? '<canvas data-tone="2" ' : '<canvas ') : '';
+  { const laid = modal; modal = () => { let h = laid(); const M = S && S.modal; if (!h || !M || !S.map || !onMap()) return h;
+      if (M.kind === 'town') h = townKept(h, M); else if (M.kind === 'shop') h = shopKept(h, M); else if (M.kind === 'result' && M.ret) h = h.replace('<div class="foot">', () => `<p class="rv-ret s-${/again/.test(M.ret) ? 'quiet' : 'over'} after"><i></i><span>${esc(M.ret)}</span></p><div class="foot">`);
+      const won = S.map.busy && S.map.busy.lord ? backdrop('screen/victory') : ''; if (won) h = h.replace('<div class="rv-veil">', () => '<div class="rv-veil backed">' + won);
+      return h; }; }
   // a piece of gear laid out in full: where it is taken or bought
   function gearCard(id, foot) { const G = D.gear[id], old = S.me.gear[G.slot], c = cardsOf(G)[0], O = old && old !== id ? D.gear[old] : null;
     return `<div class="gear r${G.tier}">${K.tile('gear', id, { size: 96 })}<div class="gbody"><div class="t-label">${esc(K.RARITY[G.tier] || '')} · ${esc(R.SLOTS[G.slot] || G.slot)} slot</div><h4>${esc(G.name)}</h4>${K.lines(G.text || '')}${G.line ? `<p class="fl">${esc(G.line)}</p>` : ''}
@@ -453,7 +498,65 @@ function start(el, opts) {
   function deckSheet() { const order = { attack: 0, guard: 1, trick: 2, curse: 3, companion: 4, burden: 5 }, l = S.me.deck.slice().sort((a, b) => (order[X.def(a).type] - order[X.def(b).type]) || X.def(a).name.localeCompare(X.def(b).name));
     return K.sheet({ title: 'Your fight deck', sub: plural(l.length, 'card'), body: `<div class="kit-grid">${l.map(c => K.card(c, S)).join('')}</div>` }); }
   function faultSheet() { return K.sheet({ title: 'The fight would not open', sub: 'A fault in the game, not in your play', close: false, body: `<div class="menu wide"><p>Your run is saved, with this fight still to be fought. The fault, for the report: <b>${esc(ui.fault)}</b></p>${K.btn('Try again', { attrs: 'data-do="retry"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
-  function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
+  // voice lines: what the people of a fight say, in a box beside them. The fight screen keeps the choice (FightView.voices) and leaves them out when it is off.
+  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) : ''; };
+  function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${voicesBtn()}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
+
+  // ------------------------------------------------------------------------------------------------ the full screens before their pictures
+  // The title (screen/title), the choice of a character (screen/heroes) and the end of a run (screen/death) lie before their painted pictures, turned down as
+  // the ground of a fight is, so that every word stays easy to read. Without a picture a screen looks as it did. Where the title is painted, the game opens
+  // with it alone: the name, and the way on. Without it the game opens with the choice of a character, as before. (Laid over title(), render() and act().)
+  // ---- signs and rule words, set into the screens after they are written ----
+  // A line that counts kinds of site carries the sign of each kind (Kit.kind, the map's own signs): "1 enemy and 1 stronger enemy".
+  const KIND_WORDS = [['stronger enem(?:y|ies)', 'elite'], ['enem(?:y|ies)', 'fight'], ['seats? of lords?|seats? of a lord', 'lord'], ['events?', 'event'], ['caches?', 'cache'], ['towns?', 'town'], ['healers?', 'healer'], ['places? to rest', 'rest'], ['smiths?', 'smith'], ['traders?', 'trader'], ['trainers?', 'trainer'], ['shrines?', 'shrine']];
+  const KIND_RX = new RegExp(`(\\d+) (${KIND_WORDS.map(w => w[0]).join('|')})\\b`, 'g'), kindOfWord = w => (KIND_WORDS.find(k => new RegExp(`^(?:${k[0]})$`).test(w)) || [])[1];
+  const kindsIn = t => t.replace(KIND_RX, (all, n, w) => { const sg = K.kind(kindOfWord(w)); return sg ? `<span class="pr"><span>${n}</span>${sg}<span>${w}</span></span>` : all; });
+  // A rule word in a rules line of these screens stands bold behind its symbol, as on a card, and once in a line: the words a card marks (Health, Wounds, Nerve,
+  // Guard, Effort, coin), and the words of the road: follower, gear, card, Favour and Burden, each with the symbol the character's panel shows for it.
+  // Only lines of rules are marked (LINES), never a line of flavour: there "card" or "favour" is a plain word.
+  const KEYS = [[/\bHealth\b/, 'body'], [/\bWounds?\b/, 'wound'], [/\bNerve\b/, 'nerve'], [/\bGuard\b/, 'guard'], [/\bEffort\b/, 'effort'], [/\bcoin\b/, 'coin'], [/\bfollowers?\b/, 'companion'], [/\bgear\b/, 'hand'], [/\bcards?\b/, 'card'], [/\b[Ff]avour\b/, 'favour'], [/\bBurdens?\b/, 'burden']];
+  const keyWord = (w, icn) => { const h = K.rich(`**${w}**`); return /<svg/.test(h) ? h : `<span class="pr">${ic(icn, 'sym-ash')}${h}</span>`; };
+  const LINES = '.tshop:not(.board) .tholds, .offer .svc > p, .offer .svc li, .opt .hint p, .opt .hint li, .door .hold p.nil, .crule p, .crule li, .mv-holds span';
+  function keyLine(el) { const used = new Set(KEYS.filter(k => el.querySelector('.k-' + k[1])).map(k => k[1])), walk = doc.createTreeWalker(el, 4), nodes = []; while (walk.nextNode()) nodes.push(walk.currentNode);
+    for (const n of nodes) { if (n.parentElement.closest('.kw, .pr, svg, s, .num, .n')) continue; let t = n.nodeValue, h = '', hit = false;
+      for (;;) { let best = null; for (const k of KEYS) { if (used.has(k[1])) continue; const m = k[0].exec(t); if (m && (!best || m.index < best.m.index)) best = { k, m }; } if (!best) break;
+        hit = true; used.add(best.k[1]); h += esc(t.slice(0, best.m.index)) + keyWord(best.m[0], best.k[1]); t = t.slice(best.m.index + best.m[0].length); }
+      if (hit) { const s = doc.createElement('span'); s.innerHTML = h + esc(t); n.replaceWith(...s.childNodes); } } }
+  const dress = box => { for (const el of box.querySelectorAll(LINES)) keyLine(el); };
+  // the map's panel: the rule words of what a place holds, and the sign of each service beside its name
+  const dressPanel = (side, s) => { dress(side); const shops = S && S.map ? ((R.sight(S, s.id).holds || {}).shops || []) : []; side.querySelectorAll('.mv-holds > div > b').forEach((b, i) => { const sg = shops[i] && K.kind(shops[i].sort); if (sg) b.insertAdjacentHTML('afterbegin', sg + ' '); }); };
+  ui.front = true;
+  const frontOn = () => !S && !ui.wait && ui.front && !!K.final('screen/title');
+  function front() { const saved = store.load(), old = store.old ? store.old() : null, go = saved && !saved.over;
+    return `<div class="rv-front"><h1>GRAVITAS</h1><p class="sub">A road with no end, and eight ways to walk it</p>
+      <div class="go">${go ? K.btn(`Go on: ${esc(saved.me.name)}, day ${saved.map.day}`, { attrs: 'data-do="resume"' }) : ''}${K.btn('Take the road', { quiet: !!go, attrs: 'data-do="roads"' })}</div>
+      ${old ? '<p class="small old">The run you saved with an earlier version of the game cannot be continued.</p>' : ''}<p class="small">An early build. The game saves itself after every step.</p></div>`; }
+  // ---- the choice of a character (laid over title(), whose own lines above are no longer drawn) ----
+  // Three parts. On the left the characters as small tiles, two in a row; in the middle the painting of the one chosen, whole and as large as the height of
+  // the window allows; on the right what one compares: Health and coin, the schools, the attributes, what the character begins with and what is hard, and
+  // under that where the road begins and the way on. Every character has the same places for the same things, so nothing moves when another is chosen.
+  // A click on a tile chooses, and so do the left and right arrows. The sizes of the pictures are worked out here, from the height the screen has.
+  function choice() { const saved = store.load(), old = store.old ? store.old() : null, H = D.heroes[ui.hero], go = saved && !saved.over && !K.final('screen/title'), HH = parseFloat(rv.style.height) || DESIGN.h;
+    const ph = Math.round(Math.max(520, Math.min(780, HH * .66))), pw = Math.round(ph * 2 / 3), th = Math.floor(Math.max(100, Math.min(176, (HH - 153) / 4 - 67))), tw = Math.round(th * .75);
+    const school = s => { const C = D.schools[s] || { name: s }; return `<div class="sch">${schoolBadge(s)}<div><b>${esc(C.name)}</b><span>${esc(C.line || '')}</span></div></div>`; }, chip = (icn, name, tip) => `<span class="trait"${K.tip(tip)}>${ic(icn)}${esc(name)}</span>`;
+    const has = [].concat((H.traits || []).map(t => chip('trait', (D.traits[t] || { name: t }).name, { rvTrait: t })), (H.gear || []).map(g => chip(SLOT_IC[(D.gear[g] || {}).slot] || 'hand', (D.gear[g] || { name: g }).name, { rvGear: g })), (H.followers || []).map(f => chip('companion', (D.followers[f] || { name: f }).name, { rvFollower: f })));
+    const minis = Object.entries(H.deck.concat(startCards(H)).reduce((a, id) => (a[id] = (a[id] || 0) + 1, a), {})).map(([id, n]) => K.mini({ id }, null, { n })).join('');
+    return `<div class="rv-title rv-choice"><header><h1>GRAVITAS</h1><span class="sub">A road with no end, and eight ways to walk it</span></header>
+      <div class="cbody"><div class="heroes">${Object.entries(D.heroes).map(([id, h]) => `<button type="button" class="hero${id === ui.hero ? ' on' : ''}" aria-pressed="${id === ui.hero}" data-do="hero:${id}">${K.plate('hero', id, tw, th)}<span class="t-name">${esc(h.name)}</span><span class="hsch">${(h.schools || []).map(schoolBadge).join('')}</span></button>`).join('')}</div>
+        <div class="cpic">${K.plate('hero', ui.hero, pw, ph)}</div>
+        <div class="cabout" style="min-height:${ph}px"><div class="chead"><h2>${esc(H.name)}</h2><span class="vals">${K.val('body', H.body, { tip: gl('health'), label: 'Health' })}${K.val('coin', H.coin, { tip: gl('coin'), label: 'coin' })}</span><p class="hline">${esc(H.line || '')}</p></div>
+          <div class="ctwo"><div><div class="t-label">${plural(H.schools.length, 'school')} open to this character</div>${H.schools.map(school).join('')}</div>
+            <div><div class="t-label">Attributes</div><div class="attrs">${Object.keys(R.ATTRS).map(a => `<span class="attr"${K.tip(attrTip(a))}>${ic(a)}<i>${esc(attrName(a).slice(0, 3))}</i><b>${H.attr[a] || 0}</b></span>`).join('')}</div>
+              <div class="t-label">Begins with</div><div class="minis">${has.join('')}${minis}</div></div></div>
+          <div class="chard"><div class="t-label">What is hard</div><p class="hard">${esc(H.hard || '')}</p></div>
+          <div class="cfoot">${startRow()}<div class="go">${go ? K.btn(`Go on: ${esc(saved.me.name)}, day ${saved.map.day}`, { attrs: 'data-do="resume"' }) : ''}${K.btn(`Take the road as ${esc(H.name)}`, { quiet: !!go, attrs: 'data-do="begin"' })}<p class="small${old ? ' old' : ''}">${old ? 'The run you saved with an earlier version of the game cannot be continued.' : 'An early build. The game saves itself after every step.'}</p></div></div></div></div></div>`; }
+  const choosing = () => !S && !ui.wait && !fight && !frontOn();
+  doc.addEventListener('keydown', e => { if (!rv.isConnected || !choosing() || ui.sheet || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey) return; const ids = Object.keys(D.heroes), i = ids.indexOf(ui.hero); e.preventDefault(); act('hero:' + ids[(i + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length]); });
+  { const titled = title, drawn = render, acted = act;
+    title = () => frontOn() ? front() : choice();
+    act = d => { if (d === 'roads') { ui.front = false; K.tip.hide(); return render(); } if (d === 'resume' || d === 'begin') ui.front = false; return acted(d); };
+    render = () => { drawn(); if (!fight) dress(rv); if (fight || rv.classList.contains('onmap')) return; rv.classList.toggle('choosing', choosing()); rv.classList.toggle('ended', !!(S && S.over)); const name = ui.wait ? 'screen/title' : !S ? (frontOn() ? 'screen/title' : 'screen/heroes') : S.over ? 'screen/death' : '', b = name && backdrop(name, frontOn() || ui.wait ? 'full' : '');
+      if (b) { rv.insertAdjacentHTML('afterbegin', b); rv.classList.add('backed'); if (frontOn()) rv.classList.add('front'); K.paint(rv.firstElementChild); } }; }
 
   // ------------------------------------------------------------------------------------------------ drawing and doing
   function render() { if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
@@ -503,6 +606,7 @@ function start(el, opts) {
       case 'title': S = null; ui.sheet = null; return render();
       case 'retry': ui.fault = null; return settle();
       case 'abandon': store.clear(); S = null; ui.sheet = null; ui.fault = null; return render();
+      case 'voices': { const v = voices(); if (v) v.set(!v.on); return render(); }
       case 'deck': case 'menu': ui.sheet = k; return render();
       case 'character': character(); return;
       case 'journal': journal(); return;

@@ -16,7 +16,7 @@ const X = require('./fight.js'), R = require('./run.js');
 
 // ---- the fight bot: tries the orders of play open this round and keeps the one that leaves it best off ----
 const burdensIn = S => { const F = S.fight; let n = 0; for (const l of [F.hand, F.draw, F.discard]) for (const c of l) if (X.CARDS[c.id].type === 'burden') n++; return n; };
-function value(S, was) { const F = S.fight, f = F.foe; if (F.done === 'dead') return -1e6; if (F.done === 'slain' || F.done === 'broke') return 1e5 + S.me.body * 12 - (burdensIn(S) - was.burdens) * 30; if (F.done === 'left') return S.me.body * 3 - f.body;
+function value(S, was) { const F = S.fight, f = F.foe; if (F.done === 'dead') return -1e6; if (F.done === 'slain' || F.done === 'broke' || F.flee) return 1e5 + S.me.body * 12 - (burdensIn(S) - was.burdens) * 30; if (F.done === 'left') return S.me.body * 3 - f.body;
   return S.me.body * 2.2 - f.body * 1.1 - f.guard * .3 + (f.hex || 0) * 2.4 + (f.bleed || 0) * .7 + (f.fear || 0) * 1.6 + (f.weak || 0) * 1.5 + F.me.guard * .25 - (F.me.hex || 0) * 2 - (burdensIn(S) - was.burdens) * 9 + Object.keys(F.pw || {}).length * 4; }
 function answer(S) { const F = S.fight; if (!F.ask) return; if (F.ask.do === 'pick') { const was = { burdens: burdensIn(S) }, best = F.ask.opts.map(o => { const N = X.clone(S); X.choose(N, [o.uid]); if (!N.fight.done) X.endRound(N); return { uid: o.uid, v: value(N, was) }; }).sort((a, b) => b.v - a.v)[0]; X.choose(S, [best.uid]); return; }
   const worth = c => { const K = X.def(c); return K.type === 'burden' ? -9 : K.cost == null ? -5 : K.tier + (K.cost <= F.me.effort ? 1 : 0); }; X.choose(S, F.hand.slice().sort((a, b) => worth(a) - worth(b)).slice(0, F.ask.n).map(c => c.uid)); }
@@ -33,6 +33,10 @@ const BOTS = {
 BOTS.long = S => { const F = S.fight; if (F.ask) return answer(S); const p = plan(S, 60); if (p.first != null) return X.play(S, p.first); const c = F.hand.filter(c => !X.refusal(S, c)).sort((a, b) => X.cost(S, a) - X.cost(S, b))[0]; if (c) return X.play(S, c.uid); X.endRound(S); };
 // plays 3 cards a round at most
 BOTS.three = S => { const F = S.fight; if (F.ask) return answer(S); if (F.turn.played >= 3) return X.endRound(S); const p = plan(S, 60); if (p.first == null) return X.endRound(S); X.play(S, p.first); };
+// An enemy that would leave (fight.js, "the enemy would leave"): every bot answers alike. It goes after the enemy when a trophy can come of it
+// (the enemy has one for this deck and has shown its Signature card) and the chance is 60% or better, and lets the enemy go for the ransom otherwise.
+function decide(S) { const F = S.fight, Q = X.flees(S), K = X.FOES[F.foe.id] || {}; let st = null; try { st = R.stakes(S); } catch (e) { /* a duel outside a run */ } return st && st.trophy && K.signature && F.foe.showed.includes(K.signature) && Q.chance >= 60 ? X.pursue(S) : X.letGo(S); }
+for (const k of Object.keys(BOTS)) { const bot = BOTS[k]; BOTS[k] = S => X.flees(S) ? decide(S) : bot(S); }
 // A fight played out. tally, if given, counts the enemy's rounds by what they ask of the player (see roundFeel).
 function playFight(S, bot, tally) { const F = S.fight; let n = 0, seen = 0; while (!F.done && n++ < 600) { if (tally && F.round !== seen) { seen = F.round; note(tally, S); } BOTS[bot || 'plain'](S); } if (!F.done) F.done = 'left'; return F.done; }
 

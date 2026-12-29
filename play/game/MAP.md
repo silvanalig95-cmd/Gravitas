@@ -13,7 +13,8 @@ title says so, and it is cleared when a new run begins.)
   continent generated per run stays possible later: it is the same generator with another seed.
 - The continent is large: some 2,000 to 2,600 sites, 60 to 80 moves from one coast to the other by the shortest way.
 - A run begins at 1 of 10 places, all over the map. The title offers 3 of them, and leaves it to chance if the player does not choose
-  (see Where a run begins). The player stands on a **site** and moves along a road to a neighbouring site. Arriving there
+  (see Where a run begins). The player stands on a **site** and moves along a road to a neighbouring site. The ways
+  are a network of roads (see Roads): great roads between the cities, roads to the towns, tracks and paths to everything else. Arriving there
   resolves what the site is: a fight, an event, a service, a town, a cache, a crossing, a lord's stronghold. Then they choose again.
 - Most sites are **unknown** (a question mark) until the player stands on them. Landmarks (towns, strongholds, crossings) are seen from
   afar. Everything else becomes known through play: rumours in towns, events, gear, followers, attributes.
@@ -24,14 +25,16 @@ title says so, and it is cleared when a new run begins.)
 - Lands belong to **realms** (a king, the Church, a league of towns, nobody). In this rework a realm is a name, a ruler, a border on the map,
   a faction, its **people** (the enemies you meet more often inside its border, see What a site holds), its **rivals**, and your **Favour**
   with it (see Errands and favour). Any further diplomacy between realms comes later and must not be blocked by anything built now.
-- **Time.** Every move takes days (1 on a road, 2 on a track through forest, marsh or hills, 3 over a pass or by ferry). Days matter for the
+- **Time.** Every move takes 1 to 4 days. The days follow the road: how long the way is, what class of road it is, the ground it crosses,
+  and a ford, ferry or pass on it (see Roads, "Days"). Days matter for the
   promises held, and for nothing else: no enemy grows stronger because days pass.
 - **How hard a fight is** depends on the grade of the land and on what the player has done, never on how far they have walked or in which
   direction (see How hard a fight is). It never stops rising, so the run has no end: it is lost when Health reaches 0.
 - **Healing is predictable.** On any site the player has dealt with, except in a town, they may make camp for as many nights as they choose, at a
   risk that is stated (see Camp). Towns have an inn and often a healer, for coin and without risk. The generator guarantees that a place to
   rest or be treated and a trader are never far: outside the Deadly lands a town, an inn, or a healer lies within 5 moves of every site, half of
-  them within 2 days, 9 in 10 within 6, none beyond 12.
+  them within 2 days, 9 in 10 within 6, none beyond 14
+  (the island in the far north-east lies behind a sea ferry of 4 days).
 - Sites the player has dealt with can be passed through freely (the days still pass).
 
 ## Words
@@ -39,7 +42,8 @@ title says so, and it is cleared when a new run begins.)
 | word | meaning |
 |---|---|
 | site | one stop on the map. Has a kind and belongs to a land. |
-| edge | a way between two sites: road, track, path, bridge, ford, ferry, pass. Has a number of days. |
+| edge | a way between two sites, along the roads: great road, road, track, path, or named after the crossing on it (bridge, ford, ferry, pass). Has a number of days. |
+| stretch | one piece of road between two forks or sites, of one class. An edge is one stretch or several, end to end. |
 | land | a named, connected group of sites with one of the twelve kinds and its law. |
 | realm | a ruler's territory: several lands. |
 | biome | the ground of a cell: sea, ice, peaks, plain, farmland, forest, marsh, heath, hills, highland, waste, snow. |
@@ -51,7 +55,7 @@ Site kinds: `start`, `fight`, `elite`, `lord`, `event`, `service`, `town`, `cach
 `sub` narrows a kind: service → `healer` `rest` `smith` `trader` `trainer` `shrine`; town → `village` `town` `city`; crossing → `bridge`
 `ford` `ferry` `pass`; event → `door` (one fixed outcome, shown once the site is known) or `choice`.
 
-## The world's data (world.js, version 2)
+## The world's data (world.js, version 3)
 
 Two steps, kept apart:
 
@@ -72,13 +76,17 @@ Two steps, kept apart:
 Nothing in `W` changes during a run; what the player knows and has done lives in the run.
 
 ```
-W = { v: 2, seed, run, w, h,                                 // grid of cells, w wide and h high; cell (cx, cy) has index cy * w + cx; y grows southward
+W = { v: 3, seed, run, w, h,                                 // grid of cells, w wide and h high; cell (cx, cy) has index cy * w + cx; y grows southward
   cells: { elev, wet, temp: Float32Array(w*h) 0..1,    // height (sea below World.SEA), moisture, warmth
            biome: Uint8Array (index into World.BIOMES), land, realm: Int16Array (id or -1), river: Uint8Array (0 none, 1 stream, 2 river, 3 great river) },
   sites:  [{ id, x, y,                                  // id is the index; x, y in cell units (not whole numbers)
              biome, land, realm, kind, sub, name,       // name: its own for landmarks, else null
              landmark, danger (1..3), level (0, 2, or 4, by the grade of its land), prize (0..4), seed, edges: [edge ids] }],
-  edges:  [{ id, a, b, kind, days, pts: [[x, y], ...] }],   // pts: the line to draw, from a to b
+  edges:  [{ id, a, b, kind, days (1..4), cls (0..3), main (cls <= 1),   // kind: 'great' 'road' 'track' 'path', or the crossing on it: 'ferry' 'pass' 'ford' 'bridge'
+             segs: [±(stretch id + 1), ...],            // the stretches it runs along, from a to b; negative: that stretch backwards
+             pts: [[x, y], ...] }],                     // the line from a to b: the points of its stretches, end to end
+  roads:  [{ id, cls (0 great road, 1 road, 2 track, 3 path, 4 relic of an old road: no edge runs along it),
+             kind (null, or 'bridge' 'ford' 'ferry' 'pass'), old (part of a straight road of the dead empire), name (or null), pts }],
   rivers: [{ pts: [[x, y], ...], width (1..3), name }], lakes: [{ pts, name }],
   lands:  [{ id, kind, name, biome, realm, sites: [ids], seat (site id of its lord's stronghold or chief town), grade (1 Quiet, 2 Dangerous, 3 Deadly), level, x, y (where its name goes), size }],
   realms: [{ id, name, ruler, faction, capital (site id), lands: [ids], tint (0..7) }],
@@ -93,14 +101,16 @@ offered), `World.beginning(G, id)` (what lies near one of them).
 Rules the generator keeps (world.test.js checks them over many seeds):
 - geography makes sense: rivers run downhill from high ground to the sea or a lake; forests where it is wet, heath and waste where it is
   dry, snow and ice in the cold north, marsh on low wet ground, farmland round settlements, peaks and sea impassable;
-- roads join the settlements by the cheapest way, cross rivers at bridges and fords, cross straits by ferry and ranges by passes;
+- roads join the settlements by the cheapest way, cross rivers at bridges and fords, cross straits by ferry and ranges by passes
+  (the rules of the network itself stand under Roads);
 - a land is connected, has between 12 and 45 sites, and its kind fits its ground (a mine in hills, a ferry land on water, an ice road in the
   cold, a market town's land round a city on good ground);
 - what is in a land follows its kind and the place: town sites and services in and round settlements, fights and wild events in the
   outback, a lord's seat in every land that has a lord;
 - balance: from any site, a `rest` or `healer` or a town lies within 5 moves and a trader within 8; fights (with elites) are 40 to 50% of
   the sites of a land, and no way from the start to a third land avoids every fight;
-- the start is an empty site in a land that is easy by its kind, with 3 to 5 ways out, no elite or lord within 3 moves. The generator finds 4 to
+- the start is an empty site in a land that is easy by its kind, with 3 to 5 ways out (roads.js sets such a site by the town of every start that the hand
+  names), no elite or lord within 3 moves. The generator finds 4 to
   8 such sites in different parts of the continent (`G.starts`); on the baked continent they are chosen by hand;
 - a land has a grade. The generator gives it by the kind of land (`KIND_GRADE`); on the baked continent it is written by hand.
 
@@ -165,6 +175,44 @@ days, and the chance of an attack over all those nights. One choice, one result 
 - The numbers were set with bots (150 runs each) that never camp, or camp below 40, 60, 80, or 100% of their Health. Mean score, Sworn: 119, 160, 150, 125, 145. Sellsword: 98, 113, 123, 118, 125.
   Penitent: 62, 87, 86, 81, 75. So never to camp is clearly worst, and to camp for a scratch gains no score. It does bring about twice as many lords, and half of all
   deaths then come in camp. With a risk of 8, 16, and 24% camping always was the best, so the risk may not be lower than it is.
+
+## Roads (roads.js)
+
+`Roads.lay(G0, { starts })` is a step of the bake: `make-world.js` hands it the continent of `World.make` and writes what it returns.
+It keeps the ground and every site with a kind (towns, crossings, seats of lords) with its place, name, land and realm, and keeps the
+bridges, fords, ferries and passes: they are the only places where a way crosses a river, water, ice or peaks. It lays every other way
+anew and sets the open sites (kind null) anew. Site ids are therefore not those of `World.make`; `HAND` finds everything by name.
+The generator alone (`World.make`, any seed) still gives a playable lattice, each of its ways one stretch.
+
+- **Classes.** `great` (0): between the cities, by way of the towns nearly on the line. `road` (1): to the other towns, the villages
+  and the strongholds. `track` (2) and `path` (3): to the open sites, a path where the ground is rough (forest, marsh, hills, highland,
+  waste, snow). A cell that carries a road is cheaper for the next one, so roads gather into trunks and fork.
+- **Old roads.** Through every land of the kind old-road runs a straight road of the dead empire. Where living roads use it, it is a
+  stretch like any other (`old: true`). The rest is a relic (`cls: 4`): drawn, and travelled by no edge.
+- **Sites where they happen to be.** Open sites are drawn by a weight: thick by towns, on roads, at forks and at the edge of woods, thin
+  in waste, snow, marsh and high country. No two sites stand nearer than `Roads.APART` (2.3 cells), so that their signs do not overlap
+  at the two near zooms. A fork need not have a site: an edge then runs through it along two stretches.
+- **Edges.** Every edge joins two sites along the stretches between them (`segs`), and `pts` are the points of those stretches, so
+  two edges that share a stretch share its points. Of two ways between the same two sites the quicker is kept.
+- **Days.** A stretch takes its length in cells divided by the speed of its class, `Roads.SPEED = [8.5, 6.5, 5, 3.6]` cells a day on
+  open ground, and more on slow ground (forest, marsh, hills, highland, waste, snow; a made road feels the ground less than a path).
+  A bridge takes only its length; a ford half a day more; a ferry 1 to 2 days and more with its length; a pass its length at 2.3 to 3.2
+  cells a day. The days of an edge are the sum over its stretches, rounded, and at least 1 and at most 4. So a great road carries
+  about twice as far in a day as a path, and a longer good way can be quicker than a shorter bad one.
+- **Names.** `HAND[seed].roads` in make-world.js names 10 to 16 roads: `[town, town, ..., name]`; every stretch of great road or road
+  on the quickest made way from each town to the next takes the name, unless it has one already.
+
+Rules of the network (world.test.js, on the baked continent):
+- every edge runs from site to site along stretches; shared stretches have the same points; no stretch crosses another; every stretch
+  that is not a relic is travelled by some edge;
+- all four classes have ways; the great roads join the cities; every town has a made road;
+- legs between neighbours differ widely (the longest more than 5 times the shortest); the wild is more thinly set than the fields;
+- at least 80% of the ways take 1 or 2 days and none more than 4; the continent is 60 to 85 moves across by the shortest way;
+- a site has 2.4 to 3.2 ways on average (2.7 to 3.4 on the lattice), 8 to 22% of the sites are dead ends (3 to 12%), over 3% are hubs
+  (5%), under 1% have 7 to 9 ways and none more (none above 6). The old numbers were those of an even grid.
+- healing: outside the Deadly lands a town, an inn or a healer lies within 5 moves, within 6 days in 9 cases of 10, and never more
+  than 14 days off (12 on the lattice: the island in the far north-east now lies behind a sea ferry of 4 days).
+- the painter's lines (ui/map-roads.js) are held against the same data: `MapRoads.DAY` equals `Roads.SPEED`.
 
 ## Lords
 
@@ -258,12 +306,46 @@ hold at most 3.
 - The page: the board from the town's sheet, the journal (key J), flags with the days left, the 3 sites of a Find and its land outlined, and
   the way of the chosen promise drawn on the map. `Run.boardOf`, `Run.errands`, `Run.favourOf`, `Run.wayTo` give the page every number and sentence.
 
+## Coming back (run.js: RETURN, returnOf, returnHere)
+
+A place keeps what the player did there. Nothing is used up by leaving, and nothing comes back by leaving and arriving: the only clock is
+the count of fights won (`S.map.won`). Days never bring anything back, because days cost nothing by themselves, and so walking to an inn
+after every fight gains nothing.
+
+| Kind of site | What a return finds |
+| --- | --- |
+| Town, city, village | Open for good. What was taken or bought stays so. A new board and new offers in every service after 3 won fights (`ERRANDS.anew`, the board's own period). What the town knows is told once. |
+| Healer, place to rest | An offer that restores Health is taken once, and says "Taken. Back after you win N more fights." It is back with the new offers. |
+| Trader, smith, trainer, shrine | A ware is bought once ("Bought."). New wares or offers after 3 won fights. |
+| A service standing alone | The same as a service in a town. |
+| Site held by enemies (fight, stronger enemy) | Slain: cleared for good. Broke and ran: quiet for 6 won fights (`RETURN.quiet`), then the same enemy holds it again, at the level enemies have by then, and never while the player stands on it. Yielded or bought off: the enemy never left. |
+| Lord's seat | The lord is beaten once. The seat stays empty. |
+| Cache | Emptied once. Nothing is left. |
+| Crossing | Free to cross for the rest of the run. |
+| Event, door | Happens once. A door left shut can still be opened while one stands there. |
+| Camp | No site: the nights slept at a site are counted (`slept`), as before. |
+
+The run keeps `stock: { [siteId]: period }` (the period of 3 won fights in which a place last dealt its offers; entering it in a later
+period deals them anew) and `fled: { [siteId]: won }` (when the enemy of a site broke and ran). `busy.news` names what is new on this
+visit. A save without the two loads with none.
+
+`Run.returnOf(S, site)` gives `{ state, text, rule, n }` for a site dealt with, `null` otherwise. `state`: `over` (nothing more happens
+there), `open` (a town or service, as it was left), `new` (new offers or a new board wait), `quiet` (its enemy ran and will be back, in
+`n` won fights), `back` (held again). `text` is the one line a screen shows ("As you left it. A new board and new offers after you win 3
+more fights.", "Cleared. The enemy ran, and is back after you win 5 more fights.", "Held again. The enemy that ran is back."); `rule`
+explains it on hover. `Run.returnHere(S, key?)` is the same for the town, or the one service, the player stands in. The result of a fight
+won by breaking the enemy says so in one line (`ret`).
+
+On the map a site dealt with shows its state (`state(site)` of the painter): grey with a tick when it is over, grey with three dots when
+it is quiet for now, a bright stud when something new waits or an enemy is back, and its plain sign while a town or service is open.
+
 ## What the run keeps (run.js)
 
 `S.map = { run, start, at, day, seen: { [siteId]: level }, done: { [siteId]: true }, grown (points of growth), won (fights), slept: { [siteId]: nights } }` with knowledge levels 0 unseen, 1 a site is there,
 2 kind known, 3 contents known, 4 dealt with. Besides these: `errands` (the promises held), `favour` (`{ [realmId]: n }`), and `boards`
-(`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 3` and refers to sites and lands by id, never by name, so a change of
-names does not touch it. A save without the three loads with none. The rules own knowledge; the painter only draws what it is told.
+(`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 4` and refers to sites and lands by id, never by name, so a change of
+names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
+version 4, and an older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` and `fled` are said under “Coming back”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -278,11 +360,44 @@ what is known of them, and darkness over what has not been seen. It keeps nothin
 its goal on the side where it covers least: never the sign and the name of the goal where another side is free, and as little as can be of
 the sites around it and of the player's marker (`drawnAround`, `flagBox`).
 
+**Roads and realms (ui/map-roads.js, loaded before map-view.js).** `MapRoads.prepare(W, tools)` makes the lines once: every stretch
+smoothed as part of the road it belongs to, every way put together from its stretches (so the lit ways out and the marker's journey run
+exactly along the road), the runs of the named roads, the landmarks and milestones. `MapRoads.mount(env)` draws them for one map:
+- a great road is a double line with a pale bed, a road one firm line, a track dashed, a path dotted (warmer and stronger over snow and
+  ice), a ferry dots in the colour of water; bridge, ford, pass and ferry have their marks; a relic is two faint broken lines;
+- a stretch is drawn once the two sites of an edge along it are known, and brighter when both are dealt with; a way out of a known site
+  into the dark is a stub that fades (the rules of knowledge are those of the page, as before);
+- names of roads are lettered along the known runs of them, on an even bow beside the line, from the zoom "The realm" inward, clear of
+  signs, landmarks and other lettering;
+- small drawings beside the roads by the kind of land (gallows, standing stones, wayside cross, roofless chapel, burnt mill, cairn,
+  barrow, broken tower, adit, stakes, broken column) and milestones on great roads. They are drawn only, and hold nothing;
+- "You stand in": the realm, its ruler and your Favour there (the page's `realmRows`), always in sight; "You cross into" for a moment
+  when a move ends in another realm; a scale, "A day's journey" on a great road and on a path, at the present zoom;
+- **realm mode** (button "Realms", key R, `view.realms(on)`, option `realmMode`): every realm washed in its colour with a firm border,
+  its name and ruler lettered across it (never on other lettering, on the player or a site within reach; the place is kept while the map
+  is dragged), a pennon in its colour on every town the player knows of and a larger one on its capital, and
+  the list of the realms. In the ordinary view the border is a fine line of dashes and dots with a band of the realm's colour inside;
+- what moves: shadows of clouds, two flights of birds, smoke over known towns. They are elements moved by the stylesheet, nothing is
+  drawn again for them; `life: false` leaves them out, and with reduced motion clouds and birds are gone and the smoke stands still.
+No lettering on the map lies over other lettering: names of lands and realms keep clear of the names of sites, and the names of roads
+and the large names of realm mode keep clear of all of it. Without `MapRoads`, or for a world without `roads`, map-view.js draws the
+ways as it did before.
+
+
+Optional as well, given at mount or set later on the view: `state(site)` → what has become of a site dealt with (see “Coming back”);
+`dress(side, site)` → the page sets its own signs into the panel after it is written. `describe(site)` may give `banner`: the html of a
+picture of the place. It lies behind the name of the site, always: across the whole head of the panel, clear at the top and the right,
+fading to the left and downward into the panel; the head is taller for it (176px, 148px in a low window) and the name stands at its foot.
+Height and fades are four variables on `.mv-side` in map-view.css (`--mv-pic-h`, `--mv-pic-o`, `--mv-pic-side`, `--mv-pic-down`). Without a picture the head is as it was.
+Which picture a place shows is the page's matter (`ui/README.md`, “Pictures of places, people and screens”). In the game the signs of the
+kinds are the kit's (`Kit.kinds`), so the map and every list show one shape for one kind; the shapes in map-view.js stay for a page
+without the kit.
+
 ## Who owns what
 
 | part | files |
 |---|---|
-| generator | `play/game/world.js`, `play/game/world.test.js`, `play/game/make-world.js`, `play/game/data/world-map.js` (made by it) |
-| painter | `play/game/ui/map-view.js`, `play/game/ui/map-view.css`, `play/game/dev-map.html` |
+| generator | `play/game/world.js`, `play/game/roads.js`, `play/game/world.test.js`, `play/game/make-world.js`, `play/game/data/world-map.js` (made by it) |
+| painter | `play/game/ui/map-view.js`, `play/game/ui/map-roads.js`, `play/game/ui/map-view.css`, `play/game/dev-map.html` |
 | content dealer | `play/game/land.js`, `play/game/land.test.js` |
 | run rules and screens | `play/game/run.js`, `play/game/ui/run-view.*`, `play/game/run.test.js` (after the generator and the dealer exist) |

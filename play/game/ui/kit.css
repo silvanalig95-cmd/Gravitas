@@ -306,3 +306,5 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
 .kit-sheet > .body { overflow: auto; min-height: 0; padding: 14px 6px 12px; scrollbar-color: var(--accd) transparent; }
 .kit-grid { display: flex; flex-wrap: wrap; gap: 26px 14px; } .kit-sheet .empty { color: var(--muted); font-style: italic; padding: 10px 4px; }
 .kit-sheet .foot { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex: none; } .kit-sheet .foot .btn { width: auto; min-width: 190px; }
+/* the sign of a kind of place or service (Kit.kind), in the tone the map gives that kind: an enemy, help, gain, a quiet thing, a settlement, a crossing */
+.ic.kind.t-foe { color: #e6907f; } .ic.kind.t-aid { color: #a8d4a4; } .ic.kind.t-gain { color: #e6c887; } .ic.kind.t-calm { color: #cfcbdc; } .ic.kind.t-home { color: #efe2c6; } .ic.kind.t-way { color: #a9bfdc; }

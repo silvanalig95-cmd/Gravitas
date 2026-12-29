@@ -48,63 +48,63 @@ const TILT = { helps: 'Helps', hurts: 'Hurts', both: 'Cuts both ways' };
 // art: the placeholder picture in art/manifest.json that would stand for it, or null.
 const NEW_FOES = {};
 function foe(id, name, stage, art, line, fights) { NEW_FOES[id] = { id, name, stage, art, line, fights }; }
-foe('reeves-champion', 'The Reeve’s Champion', 2, 'bruiser', 'Paid by the town to lose to nobody from out of it.',
+foe('reeves-champion', 'The Reeve’s Champion', 2, 'bruiser', 'Trial by combat is still law in all eight realms, and every town keeps a man for it.',
   'Armour 2. He keeps the town’s peace: if you bought off a fight inside, he opens with 14 Guard and a sneer. If you bought none, he salutes, and breaks at 15 Health, not 8.');
-foe('slavers', 'The Slaver and His Crew', 3, 'slaver', 'He pays for the living, by the head, and never asks whose.',
+foe('slavers', 'The Slaver and His Crew', 3, 'slaver', 'Ketil buys the prisoners nobody will ransom, and pays for them on the quay at Ormness.',
   'Band of 4, 13 Health each. His Net takes a companion’s card out of your deck for this fight, and the next Net takes another. Yield, and he keeps one follower. Slain, the hold opens: a follower freed.');
-foe('toll-breaker', 'The Toll-Breaker', 2, 'toll-breaker', 'He collects on the far bank, where there is no toll.',
+foe('toll-breaker', 'The Toll-Breaker', 2, 'toll-breaker', 'Penda has the far end of Coldwater Bridge, where there is no toll, and collects it.',
   'One maul. Guard above 10 is wasted on it: the blow goes through whatever is left. If the bridge-reeve was paid in full he has no quarrel worth dying for, and breaks at half Health.');
 foe('crossbowmen', 'The Crossbowmen', 2, 'crossbowman', 'Two of them, spanning in turn. One is always loaded.',
   'A bolt every round (9), with no wind-up to spoil. They need room: after any round in which you deal 12 or more, they miss a round finding it.');
-foe('men-at-arms', 'The Men-at-Arms', 2, 'man-at-arms', 'Paid, fed, armoured, and bored.',
+foe('men-at-arms', 'The Men-at-Arms', 2, 'man-at-arms', 'Paid, fed, armoured, and bored: there are not many left of whom all four are true.',
   'Band of 3 with Armour 2, 16 Health each. The hurt man steps back: they cannot lose more than one man’s worth of Health in a round.');
-foe('levy', 'The Levy', 1, 'levy-spearman', 'Called up, not asked.',
+foe('levy', 'The Levy', 1, 'levy-spearman', 'Called up for forty days, some time last year.',
   'Band of 6, 7 Health each. They break when two are down, unless a sergeant is in the same place: then they do not break at all, and he is the one you should have hit.');
-foe('gaoler', 'The Gaoler', 3, 'gaoler', 'Every key on the ring fits something better left shut.',
+foe('gaoler', 'The Gaoler', 3, 'gaoler', 'He keeps the cells under Oakgarth, and every key on his ring fits something better left shut.',
   'Each round he turns a key: one card in your hand, your choice, is locked away until the fight ends. He has 5 keys. He hits hardest when your hand is smallest: 4 more for each card locked.');
-foe('relic-thief', 'The Relic-Thief', 1, 'relic-thief', 'He believes in the saint. He believes more in the price.',
+foe('relic-thief', 'The Relic-Thief', 1, 'relic-thief', 'He believes in Saint Wystan, and more in what Hazel Priory will pay for a finger of him.',
   'He runs. Each round he does not lose 8 Health he is a step further off; at three steps he is gone, with the spoils. Break him and the relic is yours, to keep or to carry back.');
 foe('wildman', 'The Wildman', 1, 'wildman', 'Somebody’s son once. The wood has him now.',
   'Health 30. He learns as an animal learns: any move that reached your Health he makes again next round; any that did not, he never makes twice.');
-foe('flagellants', 'The Flagellants', 2, 'flagellant', 'They have started on themselves and are looking for company.',
+foe('flagellants', 'The Flagellants', 2, 'flagellant', 'Somebody’s sins spoiled the harvest. They have begun with their own and want company.',
   'Band of 4, 12 Health each. Each round every man standing loses 2 Health and their blows grow by 2. They never break. Left alone behind Guard for five rounds, they fall down by themselves.');
-foe('inquisitor', 'The Inquisitor', 3, 'inquisitor', 'He only asks questions. The answers are your affair.',
+foe('inquisitor', 'The Inquisitor', 3, 'inquisitor', 'Canon Theodred of Greymouth only asks questions, and asks each of them twice.',
   'Each round he names a kind of card. Play one of that kind and his Brand that round deals 6 more. Three rounds running without the named kind, and he must release you: the fight ends, neither won nor lost.');
-foe('fallen-paladin', 'The Fallen Paladin', 3, 'fallen-paladin', 'The light still follows him. It has stopped approving.',
+foe('fallen-paladin', 'The Fallen Paladin', 3, 'fallen-paladin', 'Six hundred of the Vigil went to Hoar Field. He walked home, and the light came with him.',
   'Armour 4. Each round he heals as much as you guarded. Take the blow, and he bleeds like anyone.');
-foe('verderer', 'The Verderer', 2, 'hound-keeper', 'He knows every deer by sight, and now he knows you.',
+foe('verderer', 'The Verderer', 2, 'hound-keeper', 'Edmer knows every deer in Hazel Chase by sight, and now he knows you.',
   'Health 34, and 8 more for each Trespass. He opens with one aimed shot (18) for each Trespass, round after round, none of them to be spoiled, before he draws his knife (9).');
-foe('bog-witch', 'The Bog-Witch', 3, 'bog-witch', 'She does not curse. She puts things where they sink.',
+foe('bog-witch', 'The Bog-Witch', 3, 'bog-witch', 'Tola of Heronhithe does not curse. She puts things where they sink, for one family or another.',
   'Health 52. Each round, the first card you play goes into the bog until the fight ends. Play your worst card first, every round, and she takes nothing you will miss.');
-foe('the-pack', 'The Winter Pack', 3, null, 'Grey, thin, and in no hurry at all.',
+foe('the-pack', 'The Winter Pack', 3, null, 'They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry.',
   'Band of 5, 9 Health each. A worry (4 a wolf) while you hold Guard; a rush (7 a wolf) on any round after one you ended with none. The bite is 2 heavier for each Wound in your deck. They break when two are left, and come back.');
-foe('revenant-knight', 'The Revenant Knight', 3, 'revenant-knight', 'His lord is two hundred years dead. Nobody has relieved the watch.',
+foe('revenant-knight', 'The Revenant Knight', 3, 'revenant-knight', 'King Ormund set a knight at each of his three doors, and died without relieving them.',
   'The Dead, Armour 3. Three moves in an order that never changes: Salute (10 Guard, no attack), Cut (14), Overhand (a wind-up, Spoil 10, then 24). Learn it in the first fight and it is true in the last.');
-foe('grave-bride', 'The Grave-Bride', 3, 'grave-bride', 'Buried in the dress, a week before it was needed.',
+foe('grave-bride', 'The Grave-Bride', 3, 'grave-bride', 'Eadgyth came to the Winter Minster to marry the earl’s son, and was walled in wearing the dress.',
   'The Dead, Health 60. Each round she takes 1 card from your hand and holds it; they come back when she falls. Let her take a companion’s card and she takes nothing else for two rounds.');
-foe('knocker', 'The Knocker', 2, 'lantern-ghost', 'A light where no miner is, and a tapping that counts.',
+foe('knocker', 'The Knocker', 2, 'lantern-ghost', 'At Stormsump and at Scarlode it taps before a fall, once for every man who will be under it.',
   'Bodiless. One knock: a light blow next round (8). Three knocks: the roof (a wind-up, Spoil 12, then 22). Without light you cannot count the knocks: in the dark its moves are hidden.');
-foe('beggar-king', 'The Beggar King', 3, null, 'He taxes every bowl in the city and has never held one.',
+foe('beggar-king', 'The Beggar King', 3, null, 'Siward the Lame takes a tenth of every bowl in Widowborough and has never held one.',
   'He does not fight; his court does. Band of 7, 6 Health each, and while one of them stands he takes no harm. At any time you may pay 3 coin, and one of them sits down.');
-foe('bone-saint', 'The Bone-Saint', 4, 'bone-saint', 'Hands still joined. Whatever it prays to has begun to answer.',
+foe('bone-saint', 'The Bone-Saint', 4, 'bone-saint', 'Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself.',
   'The Dead. It answers prayer: each curse or Litany card you play heals it 4. Plain steel it must meet with Guard like anything else. It is beaten by ordinary means and by nothing else.');
-foe('ferryman', 'The Ferryman', 2, 'ferryman', 'He remembers every fare. He has had the time.',
+foe('ferryman', 'The Ferryman', 2, 'ferryman', 'He has rowed Yew Sound since before there was a bishop, and he remembers every fare.',
   'Health 44. He fights only with what you paid him: the cards you gave up on the boat, played back at you in the order you paid them, 2 a round. Paid nothing, he does not bar the way out, and whoever waited on the far bank does.');
-foe('wreck-crew', 'The Wrecked Crew', 2, null, 'Half-drowned, robbed of a ship, and looking at your lamp.',
+foe('wreck-crew', 'The Wrecked Crew', 2, null, 'The crew of the Good Hope, aground off Arness by a false light, and looking at your lamp.',
   'Band of 6, 8 Health each. They start with three men down, and one finds his feet each round. Finish it before they are all standing.');
 foe('cult-acolytes', 'The Acolytes', 2, 'cult-acolyte', 'Five hoods, five candles. One of them is somebody’s daughter.',
   'Band of 5, 7 Health each, a candle to each. While three or more candles burn, your curses do nothing to them. Put two out and they are frightened children.');
-foe('cult-hierophant', 'The Hierophant', 3, 'cult-hierophant', 'A bone mask, and behind it someone who read the wrong book properly.',
+foe('cult-hierophant', 'The Hierophant', 3, 'cult-hierophant', 'He was a canon at Greymouth, and had the key to the wrong cupboard.',
   'Health 58. Each round he turns you 1 place round the ring: Might to Finesse, Finesse to Wits, Wits to Will, Will to Presence, Presence to Might. Every round the same deck is paid by a different number.');
-foe('the-host', 'The Host', 3, null, 'He is delighted you could come. He is always delighted.',
+foe('the-host', 'The Host', 3, null, 'Every window of his house on Fallow Moor is lit, and nobody local has been in it twice.',
   'Health 70. He never strikes first. At each round’s end he returns, in one blow, exactly the Health your attacks took from him that round. Hex does not offend him.');
-foe('outlaw-chief', 'The Outlaw Chief', 2, 'outlaw-chief', 'He leads because nobody has yet beaten him before the others.',
+foe('outlaw-chief', 'The Outlaw Chief', 2, 'outlaw-chief', 'Morcar was a captain at Stoneward until he walked out with the gate money and sixty men.',
   'He fights in front of his men, and they count: for each man you spared in the camp his Rally (heal 8) fails once; for each you killed there his blows deal 2 more. He cannot be offered your hand.');
-foe('plague-doctor', 'The Plague Doctor', 3, 'plague-doctor', 'A beak full of herbs, and a rod to keep you at its length.',
+foe('plague-doctor', 'The Plague Doctor', 3, 'plague-doctor', 'The Council pays Master Botwulf by the day to say there is no plague in Kettlehaven.',
   'Health 62. The rod: you may not play an attack card in a round until you have played a guard card. Each of his blows that reaches your Health adds a black card to the village’s deck.');
-foe('townsmen', 'The Townsmen', 2, 'torchbearer', 'Decent people, with torches, doing what decent people do in a crowd.',
+foe('townsmen', 'The Townsmen', 2, 'torchbearer', 'Decent people, with torches, in a year when every town has somebody to blame.',
   'Band of 8, 5 Health each. Brave together: while 5 or more stand, their blows deal 2 more. Put 3 down in one round and the rest remember their suppers.');
-foe('assassin', 'The Assassin', 3, 'assassin', 'Somebody paid in advance. She is thorough about earning it.',
+foe('assassin', 'The Assassin', 3, 'assassin', 'Hunith of Rookmarket is paid in advance, by aldermen, and has never had a complaint.',
   'One blow (30), on a round she chose before the fight began: the second to the fifth, hidden. Each round you end holding 10 Guard or more, you learn one round it is not.');
 
 // ---- the kinds of place
@@ -242,7 +242,7 @@ k('port', 'Port', 'town', 'mid', 1, 'Salt, tar, and a customs man with clean han
   names: ['Saltmere', 'Sallowhaven', 'Corbiestaithe', 'Wrackmouth', 'Blackstaithe', 'Gullhaven', 'Tarhaven', 'Sorrowmouth', 'Eelhithe', 'Marrowhithe'],
   leadsTo: ['wreckers-coast', 'salt-marsh', 'ferry', 'market-town', 'walled-city', 'wreck', 'fair-of-thieves', 'toll-bridge'],
 });
-k('old-capital', 'Old capital', 'town', 'late', 3, 'Two banners on one wall, and the crown under neither.', {
+k('old-capital', 'Old capital', 'town', 'late', 3, 'Oswin’s banner and Sigeric’s on one wall, and the crown under neither.', {
   danger: 3, hint: 'Rare arms, office, the tombs of kings. Two masters: you wear one badge or pay for none.',
   lawName: 'Two badges', lawKind: 'choose-a-law', lawHolds: 'inside', lawTilt: 'both',
   law: 'At the gate, pin on 1 badge of 2, or none; it cannot be changed. The Regent’s: every price is halved, and you fight only the Bishop’s people. The Bishop’s: mending and the lifting of burdens are free, and you fight only the Regent’s men. Bare: every price is doubled, both sides are in the pool, and each side pays you 8 coin for a fight won against the other.',
@@ -269,7 +269,7 @@ k('old-capital', 'Old capital', 'town', 'late', 3, 'Two banners on one wall, and
 });
 
 // ---------------------------------------------------------------- hold
-k('toll-bridge', 'Toll bridge', 'hold', 'early', 0, 'One way across, and a man paid to count what crosses.', {
+k('toll-bridge', 'Toll bridge', 'hold', 'early', 0, 'One way across, and a man who bought the right to count what crosses.', {
   danger: 1, hint: 'A crossing and little else. The toll is reckoned on what you carry.',
   lawName: 'By the head and by the load', lawKind: 'tax-on-deck', lawHolds: 'out', lawTilt: 'hurts',
   law: 'The toll is counted on what you carry. Before the way out, pay 1 coin for every card in your fight deck and 3 for every follower. For each 5 coin you are short, the bridge-reeve keeps a card: the newest in your deck first.',
@@ -335,7 +335,7 @@ k('keep', 'Keep', 'hold', 'mid', 0, 'Forty men, one well, and pay three months b
   names: ['Greyhold', 'Ironguard', 'Harrow Keep', 'Stonehold', 'Wolfguard', 'Coldkeep', 'Blackhold', 'Ravenkeep', 'Dun Tower', 'Witherhold'],
   leadsTo: ['village', 'market-town', 'garrison', 'castle', 'tourney-field', 'battlefield', 'kings-forest', 'moor', 'toll-bridge', 'mine'],
 });
-k('garrison', 'Garrison', 'hold', 'mid', 0, 'A wall of shields is only as brave as its worst man.', {
+k('garrison', 'Garrison', 'hold', 'mid', 0, 'Some king built the wall, and no king has paid for it in three years.', {
   hint: 'Arms sold by weight, drill, a captain’s pay. Inside, you fight in the line.',
   lawName: 'In the line', lawKind: 'cards-per-round', lawHolds: 'out', lawTilt: 'both',
   law: 'Here you fight in rank. In every fight you may play no more than 3 cards a round, and you begin every round with 5 Guard from the men either side of you.',
@@ -407,7 +407,7 @@ k('castle', 'Castle', 'hold', 'late', 1, 'The lord is just. Ask anyone who is st
 });
 
 // ---------------------------------------------------------------- holy
-k('wayside-shrine', 'Wayside shrine', 'holy', 'early', 0, 'A saint in a niche, a candle stub, and somebody’s unanswered prayer.', {
+k('wayside-shrine', 'Wayside shrine', 'holy', 'early', 0, 'Saint Wend in a niche, a candle stub, and somebody’s unanswered prayer.', {
   danger: 1, hint: 'A prayer, a spring, a short stay. Those who kneel first fight better after.',
   lawName: 'Kneel first', lawKind: 'kneel', lawHolds: 'all', lawTilt: 'helps',
   law: 'In any fight at the shrine you may spend the first round on your knees: play no cards that round, and have 4 Effort in every round after it.',
@@ -523,7 +523,7 @@ k('cathedral-close', 'Cathedral close', 'holy', 'late', 1, 'Forgiveness has a pr
   names: ['Wendminster Close', 'The Close at Carrow', 'Saint Aldric’s Close', 'Highminster', 'The Bishop’s Ward', 'Hildminster', 'The Close of the Holy Thorn', 'Orranminster', 'The Canons’ Ward'],
   leadsTo: ['walled-city', 'old-capital', 'pilgrim-road', 'penitents-stair', 'catacomb', 'the-liberty', 'abbey', 'castle'],
 });
-k('penitents-stair', 'Penitents’ stair', 'holy', 'late', 3, 'A thousand steps, cut by people who took pain for a currency.', {
+k('penitents-stair', 'Penitents’ stair', 'holy', 'late', 3, 'A thousand steps up to Saint Orran’s cell, cut by people who took pain for a currency.', {
   danger: 3, hint: 'No rest and no way back. What the climb costs you is paid back at the top.',
   lawName: 'Suffering counted', lawKind: 'pain-counted', lawHolds: 'all', lawTilt: 'both',
   law: 'There is no way off the stair but the top, and no healing on it by any means. Every point of Health an enemy takes from you on the stair is counted. At the top, for every 10 counted you choose one: maximum Health 2 more, a burden lifted, or Nerve that holds 1 more.',
@@ -689,7 +689,7 @@ k('mountain-pass', 'Mountain pass', 'wild', 'late', 0, 'The only road over, and 
 });
 
 // ---------------------------------------------------------------- ruin
-k('barrow-field', 'Barrow field', 'ruin', 'early', 0, 'Kings under grass, buried with everything but company.', {
+k('barrow-field', 'Barrow field', 'ruin', 'early', 0, 'Eleven kings lost to Aldric, and lie under grass with everything but company.', {
   hint: 'Grave goods, old gold, a hedge-priest who will not stay the night. Fear does not leave here.',
   lawName: 'The dead do not let go', lawKind: 'dread-stays', lawHolds: 'all', lawTilt: 'hurts',
   law: 'Dread that joins your deck in the barrow field stays in it from fight to fight, and leaves only when you have passed the way out. At any step you may spend 1 Nerve to cast out 2.',
@@ -807,7 +807,7 @@ k('dead-city', 'Dead city', 'ruin', 'late', 2, 'Nobody sacked it. They locked th
   names: ['Old Carrow', 'The Silent City', 'Wendfall', 'Aldmere the Empty', 'The City of Shut Doors', 'Dun Sorrow', 'Kingsfall', 'Hollowgate'],
   leadsTo: ['old-capital', 'catacomb', 'cistern', 'old-road', 'battlefield', 'hollow-court', 'sacked-town', 'barrow-field'],
 });
-k('hollow-court', 'The Hollow Court', 'ruin', 'late', 4, 'The king is dead. Court is still held, and attendance is not optional.', {
+k('hollow-court', 'The Hollow Court', 'ruin', 'late', 4, 'King Ormund is two hundred years dead. Court is still held, and attendance is not optional.', {
   best: true, danger: 3, hint: 'The court of a dead king. Here, and only here, what weighs on you fights for you.',
   lawName: 'A retinue of burdens', lawKind: 'burdens-playable', lawHolds: 'all', lawTilt: 'both',
   law: 'At the Hollow Court your burdens are your retinue, and they may be played, each for no Effort. A Wound: deal 8. A Dread: gain 8 Guard. A Debt: gain 1 Effort. Any other burden: draw a card. A burden played is not gone: it goes to the discards as any card does.',
@@ -857,7 +857,7 @@ k('gallows-hill', 'Gallows hill', 'war', 'early', 0, 'The crows are fat here, an
   names: ['Gallows Hill', 'The Three Trees', 'Hangman’s Rise', 'Crow Gibbet', 'Widowmaker Hill', 'The Long Drop', 'Dule Hill', 'The Justice Tree', 'Gibbet Knoll', 'Sorrow Tree'],
   leadsTo: ['village', 'market-town', 'castle', 'heath', 'barrow-field', 'battlefield', 'crossroads', 'burnt-land'],
 });
-k('burnt-land', 'Burnt land', 'war', 'early', 0, 'Somebody’s army went through. It does not much matter whose.', {
+k('burnt-land', 'Burnt land', 'war', 'early', 0, 'Four armies went through in the war. It does not much matter which was last.', {
   hint: 'Ash, cellars, what the soldiers missed. One long search, and you can count what is left in it.',
   lawName: 'Under the ash', lawKind: 'one-venture-deck', lawHolds: 'inside', lawTilt: 'both',
   law: 'The whole stay is one search. At the gate a deck of 12 is counted out face down: 7 finds, 5 hazards. At each place to go you may turn as many as you dare, besides what the place itself holds. Finds are yours. The second hazard you turn at any one place lands, and ends your search there. Cards turned stay turned.',
@@ -880,7 +880,7 @@ k('burnt-land', 'Burnt land', 'war', 'early', 0, 'Somebody’s army went through
   names: ['The Burnt Hundred', 'Ashfields', 'The Black Furlongs', 'Cinder Reach', 'The Harrowed Land', 'Emberlow', 'The Scorch', 'Smokefallow', 'The Reaved Acres', 'Charstead'],
   leadsTo: ['battlefield', 'sacked-town', 'siege-camp', 'hamlet', 'garrison', 'plague-village', 'old-road', 'gallows-hill'],
 });
-k('battlefield', 'Battlefield', 'war', 'mid', 0, 'Yesterday it was a barley field. The barley lost as well.', {
+k('battlefield', 'Battlefield', 'war', 'mid', 0, 'It was a barley field before the war. The barley lost as well.', {
   danger: 3, hint: 'Arms and harness for the taking. Nobody on this ground yields, and nobody is spared.',
   lawName: 'No quarter', lawKind: 'no-quarter', lawHolds: 'all', lawTilt: 'both',
   law: 'No quarter is asked or given on this field. No enemy here breaks or yields, and neither can you: every fight is to the end. The dead are generous: each fight you win gives you the pick of 2 pieces of gear from the fallen, besides its spoils.',
@@ -1185,7 +1185,7 @@ k('wreck', 'Wreck', 'water', 'mid', 1, 'She broke her back on the bar, with her 
   names: ['The Saint Maren', 'The Good Hope of Wend', 'The Widow’s Dowry', 'The Grey Gull', 'The King’s Ransom', 'The Patient', 'The Brannoc', 'The Three Sisters', 'The Osyth of Carrow', 'The Long Voyage'],
   leadsTo: ['wreckers-coast', 'port', 'salt-marsh', 'cave', 'ice-road', 'ferry', 'hamlet'],
 });
-k('ice-road', 'Ice road', 'water', 'late', 1, 'The lake is the road until spring, and spring has a say.', {
+k('ice-road', 'Ice road', 'water', 'late', 1, 'The water is the road until the thaw, and the thaw is later every year.', {
   danger: 3, hint: 'A frozen crossing: a sledge camp, a ship held in the ice. Cold hands are slow, and keep what they hold.',
   lawName: 'Cold hands', lawKind: 'cold-hands', lawHolds: 'all', lawTilt: 'both',
   law: 'Your hands are slow in the cold. You draw 3 cards a round here, not 5. But nothing is thrown down: cards you do not play stay in your hand, which holds up to 8.',
@@ -1280,7 +1280,7 @@ k('witch-wood', 'Witch-wood', 'uncanny', 'mid', 1, 'The trees are hung with thin
   names: ['Hagshaw', 'The Witchwood', 'Crone’s Holt', 'Thornmother Wood', 'The Whispering Shaw', 'Nightshade Holt', 'The Wood of Rags', 'Elder Mother’s Wood', 'Yarrow Holt', 'The Black Holt'],
   leadsTo: ['kings-forest', 'fen', 'standing-stones', 'crossroads', 'wolf-wood', 'hermitage', 'house-not-there', 'hamlet', 'moor'],
 });
-k('house-not-there', 'The house that was not there', 'uncanny', 'mid', 3, 'It was not on this road yesterday. Dinner is laid for you.', {
+k('house-not-there', 'The house that was not there', 'uncanny', 'mid', 3, 'It was not on Fallow Moor yesterday. Every window is lit, and dinner is laid for you.', {
   best: true, gateHidden: true, danger: 3, hint: 'A lit house, a generous host, anything you could want. You cannot die here. That is counted.',
   lawName: 'The Host keeps count', lawKind: 'cannot-die', lawHolds: 'all', lawTilt: 'both',
   law: 'You cannot die in this house. Your Health cannot fall below 1 here, whatever is done to you. The Host keeps count: for each blow that would have killed you, a Deep Wound joins your deck at the door as you leave.',
@@ -1305,7 +1305,7 @@ k('house-not-there', 'The house that was not there', 'uncanny', 'mid', 3, 'It wa
   names: ['The House at the Turn of the Road', 'The Lit House', 'Nobody’s Hall', 'The House with One Lamp', 'The Kind House', 'Welcome Hall', 'The House in the Hollow', 'Latecomers’ Hall', 'The Guest House'],
   leadsTo: ['wild', 'ruin', 'uncanny', 'crossroads', 'witch-wood', 'old-road'],
 });
-k('dead-mens-fair', 'The Dead Men’s Fair', 'uncanny', 'late', 4, 'One night a year the dead sell what they died with.', {
+k('dead-mens-fair', 'The Dead Men’s Fair', 'uncanny', 'late', 4, 'One night a year, on the ice below the Winter Minster, the dead sell what they died with.', {
   danger: 3, hint: 'A fair held by the dead. On one table lies everything you carried in your last life. Coin is not taken.',
   lawName: 'Priced in what you are', lawKind: 'pay-in-self', lawHolds: 'inside', lawTilt: 'both',
   law: 'Coin does not pass at the Dead Men’s Fair. Everything is priced in what you are. A Common thing costs 2 of your maximum Health. An Uncommon thing costs 4, or 1 Nerve that you hold. A Rare thing costs 1 point of an attribute. The dead buy as well as sell: for each burden you sell them, your maximum Health rises by 2.',
@@ -1807,7 +1807,7 @@ st('harvest', 'Harvest home', 0, 'The one week of the year when there is enough.
   rule: 'Every rest here heals you to full. Followers cost nothing to keep while you are here, and food is half price. Once in the stay you may give a step to the harvest: walk past a place to go, and take 12 coin and 8 Health for the work.',
   families: ['town', 'hold', 'holy'], notIn: ['walled-city', 'port', 'old-capital', 'cathedral-close', 'penitents-stair', 'garrison'],
 });
-st('black-pilgrimage', 'The Black Pilgrimage', 4, 'Ten thousand penitents, and the place is in their way.', {
+st('black-pilgrimage', 'The Black Pilgrimage', 4, 'Ten thousand penitents bound for the Way of Ashes, and the place is in their way.', {
   hint: 'Everyone has fled and left everything. The pilgrimage comes through on your way out.',
   shows: 'The whole card edged in black; every chip lit; the way-out enemy is a crowd with no end.',
   rule: 'The place is abandoned: every service and door is free for the taking. The only enemies inside are those who walked ahead: the Flagellants, in every fight column. The Black Pilgrimage itself passes at the way out, and it cannot be killed: hold for 7 rounds, or put 40 Fear on it, and it turns aside. Each thing you took from the empty place is one more round to hold, to 10 at most.',
