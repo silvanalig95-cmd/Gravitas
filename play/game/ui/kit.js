@@ -420,8 +420,8 @@ function finish(cv, f) { const r = load(f.src), box = cv.parentNode;
     cut(cv); }
   const level = toneOf(cv), iw = r.img.naturalWidth, ih = r.img.naturalHeight, cw = cv.offsetWidth, ch = cv.offsetHeight, person = f.kind === 'hero' || f.kind === 'enemy', head = cw > 0 && ((cv.classList.contains('cut') && person) || (cv.dataset.cut === 'head' && (person || (f.kind === 'follower' && ih > iw))));
   let sx = 0, sy = 0, sw = iw, sh = ih; if (head) { sw = iw / 1.45; sh = Math.min(ih, sw * ch / cw); sx = (iw - sw) / 2; sy = .2 * (ih - sh); }
-  // as large as it is seen: the field covered, at the density of the screen and the size of the window (a card may rise to 1.25)
-  const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.25 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
+  // as large as it is seen: the field covered, at the density of the screen and the size of the window (a card may rise to about 1.36)
+  const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.36 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
   const key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy)].join('|'); if (cv._key === key) return;
   if (TONES[String(level)] && !(r.tones && r.tones[String(level)]) && BAKE.spent > BAKE.BUDGET) { BAKE.wait.add(cv); cv.width = cv.height = 2; return; }
   const src = toned(r, level), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';

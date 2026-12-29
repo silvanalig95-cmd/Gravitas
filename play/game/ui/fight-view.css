@@ -149,7 +149,7 @@
 .gv .slot { position: absolute; width: calc(216px * var(--hs)); height: 316px; cursor: pointer; touch-action: none; pointer-events: none; transition: left .22s cubic-bezier(.2, .8, .2, 1), transform .14s ease-out; }
 .gv .slot > .cw { pointer-events: auto; position: absolute; left: calc((var(--hs) - 1) * 108px); top: 0; transform: scale(var(--hs)); transform-origin: 50% 100%; transition: transform .13s ease-out, box-shadow .5s; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); }
 .gv .slot > .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
-.gv:not(.busy) .slot:hover { z-index: 60 !important; } .gv:not(.busy) .slot:hover > .cw { transform: translate(calc(-1 * var(--nudge, 0px)), -10px) scale(1.25); }
+.gv:not(.busy) .slot:hover { z-index: 60 !important; } .gv:not(.busy) .slot:hover > .cw { transform: translate(calc(-1 * var(--nudge, 0px)), -10px) scale(var(--hz, 1.25)); }
 .gv:not(.busy) .slot:hover ~ .slot { transform: translateX(var(--part)); } .gv:not(.busy) .slot:has(~ .slot:hover) { transform: translateX(calc(-1 * var(--partl))); }
 .gv:not(.busy) .slot:hover > .cw.dim .card > *:not(.c-cost) { filter: saturate(.55) brightness(.86); }
 /* Why a card cannot be played stands above that card, in a few words that name what stops it. It shows while the pointer is on the card, and for a moment when the card is tried. */
