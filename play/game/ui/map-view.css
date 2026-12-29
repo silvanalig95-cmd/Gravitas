@@ -130,3 +130,15 @@
 @media (max-width: 1500px), (max-height: 820px) { .mv-realmkey { width: 222px; padding: 10px 12px; } .mv-realmkey > div:not(.t-label):not(.here) > span, .mv-realmkey p { display: none; } .mv-realmkey > div:not(.t-label) { padding: 4px 0; align-items: center; } }
 .mv-lg-ways path.border { stroke: rgba(240, 222, 176, .78); stroke-width: 1.5; }
 .mv-where.low { right: 18px; max-width: min(430px, calc(100% - 36px)); }   /* under what the page lays over the top of the map */
+/* a picture of the place under the name of the site (describe().banner): in the page's own frame, as wide as the panel's text, and low. No picture: no room kept. `low`: set lower where the panel is full */
+.mv-banner { flex: none; padding: 10px 26px 4px; } .mv-banner .kit-plate { display: block; width: auto !important; height: 128px !important; } .mv-banner .kit-plate .kit-pix { width: 100% !important; height: 100% !important; }
+.mv-banner.low .kit-plate { height: 84px !important; }
+@media (max-height: 820px) { .mv-banner { padding-top: 8px; } .mv-banner .kit-plate { height: 104px !important; } .mv-banner.low .kit-plate { height: 72px !important; } }
+/* the studs of sites the player has been to, in the legend: three dots (quiet for now), a bright stud (something new) */
+.mv-badge.mv-lg-stud { background: none; box-shadow: none; } .mv-lg-stud > i { display: block; box-sizing: border-box; width: 17px; height: 17px; border-radius: 50%; }
+.mv-lg-stud.quiet > i { border: 1px solid #6a717c; background: radial-gradient(circle at 26% 50%, #b4b9c0 1.3px, transparent 1.7px), radial-gradient(circle at 50% 50%, #b4b9c0 1.3px, transparent 1.7px), radial-gradient(circle at 74% 50%, #b4b9c0 1.3px, transparent 1.7px), #1d2229; }
+.mv-lg-stud.new > i { border: 1.5px solid #0b0d10; background: radial-gradient(circle, #7a6238 0 2.6px, #f3dba4 3.2px); box-shadow: 0 0 0 1px rgba(243, 219, 164, .35); }
+/* no room for it under the name: the picture lies behind the name instead, dimmed and fading out to the left, where the name stands */
+.mv-banner.behind { position: absolute; inset: 0; z-index: 0; padding: 0; pointer-events: none; opacity: .6; -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 86%); mask-image: linear-gradient(90deg, transparent 22%, #000 86%); }
+.mv-banner.behind .kit-plate { position: absolute; inset: 0; height: 100% !important; width: 100% !important; padding: 0; border: 0; background: none; box-shadow: none; } .mv-banner.behind .kit-plate::before, .mv-banner.behind .kit-plate::after, .mv-banner.behind .kit-plate .ov { display: none; }
+.mv-banner.behind .kit-plate .win { position: absolute; inset: 0; width: auto; height: auto; } .mv-head > .mv-banner.behind ~ * { position: relative; z-index: 1; } .mv-head > .mv-banner.behind ~ .mv-title h2 { text-shadow: 0 1px 3px #0d0f13, 0 0 12px #0d0f13; }

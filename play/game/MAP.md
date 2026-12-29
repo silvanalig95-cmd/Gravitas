@@ -306,13 +306,46 @@ hold at most 3.
 - The page: the board from the town's sheet, the journal (key J), flags with the days left, the 3 sites of a Find and its land outlined, and
   the way of the chosen promise drawn on the map. `Run.boardOf`, `Run.errands`, `Run.favourOf`, `Run.wayTo` give the page every number and sentence.
 
+## Coming back (run.js: RETURN, returnOf, returnHere)
+
+A place keeps what the player did there. Nothing is used up by leaving, and nothing comes back by leaving and arriving: the only clock is
+the count of fights won (`S.map.won`). Days never bring anything back, because days cost nothing by themselves, and so walking to an inn
+after every fight gains nothing.
+
+| Kind of site | What a return finds |
+| --- | --- |
+| Town, city, village | Open for good. What was taken or bought stays so. A new board and new offers in every service after 3 won fights (`ERRANDS.anew`, the board's own period). What the town knows is told once. |
+| Healer, place to rest | An offer that restores Health is taken once, and says "Taken. Back after you win N more fights." It is back with the new offers. |
+| Trader, smith, trainer, shrine | A ware is bought once ("Bought."). New wares or offers after 3 won fights. |
+| A service standing alone | The same as a service in a town. |
+| Site held by enemies (fight, stronger enemy) | Slain: cleared for good. Broke and ran: quiet for 6 won fights (`RETURN.quiet`), then the same enemy holds it again, at the level enemies have by then, and never while the player stands on it. Yielded or bought off: the enemy never left. |
+| Lord's seat | The lord is beaten once. The seat stays empty. |
+| Cache | Emptied once. Nothing is left. |
+| Crossing | Free to cross for the rest of the run. |
+| Event, door | Happens once. A door left shut can still be opened while one stands there. |
+| Camp | No site: the nights slept at a site are counted (`slept`), as before. |
+
+The run keeps `stock: { [siteId]: period }` (the period of 3 won fights in which a place last dealt its offers; entering it in a later
+period deals them anew) and `fled: { [siteId]: won }` (when the enemy of a site broke and ran). `busy.news` names what is new on this
+visit. A save without the two loads with none.
+
+`Run.returnOf(S, site)` gives `{ state, text, rule, n }` for a site dealt with, `null` otherwise. `state`: `over` (nothing more happens
+there), `open` (a town or service, as it was left), `new` (new offers or a new board wait), `quiet` (its enemy ran and will be back, in
+`n` won fights), `back` (held again). `text` is the one line a screen shows ("As you left it. A new board and new offers after you win 3
+more fights.", "Cleared. The enemy ran, and is back after you win 5 more fights.", "Held again. The enemy that ran is back."); `rule`
+explains it on hover. `Run.returnHere(S, key?)` is the same for the town, or the one service, the player stands in. The result of a fight
+won by breaking the enemy says so in one line (`ret`).
+
+On the map a site dealt with shows its state (`state(site)` of the painter): grey with a tick when it is over, grey with three dots when
+it is quiet for now, a bright stud when something new waits or an enemy is back, and its plain sign while a town or service is open.
+
 ## What the run keeps (run.js)
 
 `S.map = { run, start, at, day, seen: { [siteId]: level }, done: { [siteId]: true }, grown (points of growth), won (fights), slept: { [siteId]: nights } }` with knowledge levels 0 unseen, 1 a site is there,
 2 kind known, 3 contents known, 4 dealt with. Besides these: `errands` (the promises held), `favour` (`{ [realmId]: n }`), and `boards`
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 4` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
-version 4, and an older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. The rules own knowledge; the painter only draws what it is told.
+version 4, and an older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` and `fled` are said under “Coming back”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -349,6 +382,16 @@ exactly along the road), the runs of the named roads, the landmarks and mileston
 No lettering on the map lies over other lettering: names of lands and realms keep clear of the names of sites, and the names of roads
 and the large names of realm mode keep clear of all of it. Without `MapRoads`, or for a world without `roads`, map-view.js draws the
 ways as it did before.
+
+
+Optional as well, given at mount or set later on the view: `state(site)` → what has become of a site dealt with (see “Coming back”);
+`dress(side, site)` → the page sets its own signs into the panel after it is written. `describe(site)` may give `banner`: the html of a
+picture of the place, laid under the name of the site in the page's own frame. It takes only room that is free: where the panel would
+have to be scrolled because of it, it is set lower, and where that is not enough it lies behind the name of the site instead, dimmed,
+and takes no room at all. Without a picture no room is kept.
+Which picture a place shows is the page's matter (`ui/README.md`, “Pictures of places, people and screens”). In the game the signs of the
+kinds are the kit's (`Kit.kinds`), so the map and every list show one shape for one kind; the shapes in map-view.js stay for a page
+without the kit.
 
 ## Who owns what
 

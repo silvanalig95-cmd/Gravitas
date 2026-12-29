@@ -13,6 +13,14 @@
 //   view.at, view.selected, view.level, view.levels (dots to a cell), view.ready (nothing left to paint or move), view.stats (what was measured)
 //
 // know: 0 unseen (not drawn), 1 a site is there (a question mark), 2 its kind is known (its sign), 3 what it holds is known, 4 dealt with.
+// state(site) → what has become of a site the player has dealt with (MAP.md, "Coming back"). Asked for those sites only, whenever the page says that
+//   something changed. Given at mount, or set later as view.state (then call refresh()). 'over' or nothing: it is over (grey, with a tick) · 'quiet': over
+//   for now (grey, three dots in place of the tick) · 'open': a town or a service, as the player left it (its sign as before) · 'new': it has something
+//   new, 'back': its enemy is back (its sign as before, with a bright stud).
+// describe(site) may also give banner: html of a picture of the place in the page's own frame, laid under the name of the site. Without one the panel has
+//   no picture and keeps no room for one. dress(side, site), given at mount or set later as view.dress: the page may set its own signs into the panel
+//   after it is written (the sign of a kind beside a name, the symbol of a rule word). The picture takes only room that is free: where the panel would have to be scrolled because of it, it is set
+//   lower, and where that is not enough it lies behind the name of the site instead, dimmed, and takes no room at all. What a return to a site finds the page says in its own words (text, said).
 // describe(site) may give any of { title, kind, text, picture, land: { name, kind }, realm, law: { name, text }, holds: [{ name, text, good }],
 //   notes: [{ text or html, good, bad }], rows: [[label, html]], go: { label, hint }, camp: { label, hint, off } (with `off` there is no button, and the hint says why) }; what it leaves out the map says
 //   in plain words of its own. status() is the line for where the player stands (the day, and whatever else the run wants said there).
@@ -89,6 +97,8 @@ const GLYPH = { ...SAME, start: 'M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 1
   bridge: 'M2 8.5h20v2.4h-1.6V17h-2.3a3.05 3.05 0 0 0-6.1 0 3.05 3.05 0 0 0-6.1 0H3.6v-6.1H2z',
   ford: { d: 'M3 9.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M3 15c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0', line: 2 },
   ferry: 'M2.5 14.5h19l-3.5 5H6zM11 3.5h1.4V13H11zM13.4 4.5l5.6 8h-5.6z', pass: 'M2 19.5L8.5 7l3.5 6.2L15 8.5l7 11h-7.5L12 15.3 9.5 19.5z' };
+// In the game the signs of the kinds are the kit's (Kit.kinds: one table for the map and for every list). The shapes above stay for a page without the kit.
+if (root.Kit && root.Kit.kinds) for (const k in root.Kit.kinds) { const g = root.Kit.kinds[k][0]; if (GLYPH[k] && (typeof g !== 'string' || !root.Kit.icons[g])) GLYPH[k] = g; }
 const svgGlyph = (key, cls) => { const g = GLYPH[key]; if (!g) return `<span class="mv-g q ${cls || ''}">?</span>`; if (Array.isArray(g)) return `<svg class="mv-g ${cls || ''}" viewBox="0 0 16 16">${g.map(d => `<path fill-rule="evenodd" d="${d}"/>`).join('')}</svg>`; return typeof g === 'string' ? `<svg class="mv-g ${cls || ''}" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${g}"/></svg>` : `<svg class="mv-g line ${cls || ''}" viewBox="0 0 24 24" style="stroke-width:${g.line}"><path d="${g.d}"/></svg>`; };
 
 // ---- the colours of the ground: dark washes, so that what the player can act on is the brightest thing on the map ----
@@ -379,6 +389,9 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   const RD = P.net ? root.MapRoads.mount({ W, P, N: P.net, ctx, map, cam, along, tint: TINT, life: o.life, SX: x => SX(x), SY: y => SY(y), K: () => K, at: () => at, dpr: () => dpr, view: () => [vw, vh], radius: (s, f) => radius(s, f), letter: (...a) => letter(...a), realmAt: P.realmAt, describe: s => o.describe && o.describe(s), cover: () => o.cover && o.cover(), seen: (x, y) => seenA[clamp(Math.floor(y * FR), 0, fh - 1) * fw + clamp(Math.floor(x * FR), 0, fw - 1)] > 40 }) : null;
   let realmOn = false, lastNames = [];
   function realms(on) { realmOn = !!(RD && (on == null ? !realmOn : on)); map.classList.toggle('realms', realmOn); const b = el.querySelector('[data-do="realms"]'); if (b) b.setAttribute('aria-pressed', realmOn ? 'true' : 'false'); if (RD) RD.mode(realmOn); redraw(); }
+  // What has become of the sites the player has dealt with (the page's state(site), above). A site that lives on ('open', 'new', 'back') is drawn as a
+  // site whose holdings are known, not as one that is over: after learn() it stands at 3 in K, and the stud at its lower right says the rest.
+  const ST = new Array(W.sites.length).fill(''), LIVE = { open: 1, new: 1, back: 1 };
 
   // ---- what is known: asked once for every site, whenever the page says that it changed ----
   function learn() { const tL = performance.now(); for (const s of W.sites) K[s.id] = clamp(know(s) | 0, 0, 4); if (K[at] < 1) K[at] = 1; const here = site(at);
@@ -521,6 +534,9 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   function glyph(g, key, x, y, s, colour) { const G = GP[key]; if (!G) return; g.save(); g.translate(x - 12 * s, y - 12 * s); g.scale(s, s); if (G.line) { g.strokeStyle = colour; g.lineWidth = G.line; g.lineCap = g.lineJoin = 'round'; g.stroke(G.path); } else if (G.paths) { g.scale(1.5, 1.5); g.fillStyle = colour; for (const p of G.paths) g.fill(p, 'evenodd'); } else { g.fillStyle = colour; g.fill(G.path, 'evenodd'); } g.restore(); }
   const radius = (s, f) => { const k = K[s.id], key = k >= 2 ? signOf(s) : 'unknown'; return (key === 'unknown' ? 9.6 : s.kind === 'town' || s.kind === 'lord' ? 15.5 : 13.2) * f * (reach.has(s.id) ? 1.1 : 1); };
   function shape(g, x, y, r, sharp) { g.beginPath(); if (sharp) { const d = r * 1.18; g.moveTo(x, y - d); g.lineTo(x + d, y); g.lineTo(x, y + d); g.lineTo(x - d, y); g.closePath(); } else g.arc(x, y, r, 0, TAU); }
+  // what has become of a site the player has been to, as a stud at its lower right: three dots (quiet for now; they lie over the tick), a bright stud (something new, or its enemy back)
+  function stud(g, bx, by, br, what) { const lit = what !== 'quiet'; if (lit) br *= 1.08; g.beginPath(); g.arc(bx, by, br, 0, TAU); g.fillStyle = lit ? '#f3dba4' : '#1d2229'; g.fill(); g.strokeStyle = lit ? '#0b0d10' : '#6a717c'; g.lineWidth = lit ? 1.5 : 1; g.stroke();
+    if (lit) { g.beginPath(); g.arc(bx, by, br * .42, 0, TAU); g.fillStyle = what === 'back' ? '#a8362c' : '#7a6238'; g.fill(); } else { g.fillStyle = '#b4b9c0'; for (const d of [-1, 0, 1]) { g.beginPath(); g.arc(bx + d * br * .5, by, Math.max(.7, br * .17), 0, TAU); g.fill(); } } }
   function sites(z, near, f, x0, y0, x1, y1) { const m = 40 / z, pps = z * P.stride, mid = pps < 60 && pps >= 30, far = pps < 30, labels = []; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
     for (const s of shown) { if (s.x < x0 - m || s.x > x1 + m || s.y < y0 - m || s.y > y1 + m) continue; const k = K[s.id], can = reach.has(s.id), here = s.id === at, key = k >= 2 ? signOf(s) : 'unknown', tone = TONE[key] || 'calm', done = k >= 4, x = SX(s.x), y = SY(s.y), mark = key !== 'unknown' && (s.kind === 'town' || s.kind === 'lord');
       // far away a site is a point: only what is seen from afar, and what the player can reach, keeps its sign
@@ -539,6 +555,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
       if (key === 'unknown') { ctx.font = `600 ${(r * 1.28).toFixed(1)}px Cinzel, serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = can ? '#f6e9cb' : '#d9c69c'; ctx.fillText('?', x, y + r * .08); }
       else { ctx.globalAlpha = can || done || k >= 3 ? 1 : .86; glyph(ctx, key, x, y, r * (sharp ? .98 : 1.16) / 12 * .86, col); ctx.globalAlpha = 1; }
       if (done && r > 7 && !here) { const bx = x + r * .78, by = y + r * .74, br = Math.max(3.6, r * .36); ctx.beginPath(); ctx.arc(bx, by, br, 0, TAU); ctx.fillStyle = '#1d2229'; ctx.fill(); ctx.strokeStyle = '#6a717c'; ctx.lineWidth = 1; ctx.stroke(); glyph(ctx, 'tick', bx, by, br * 1.5 / 24, '#b4b9c0'); }
+      if ((ST[s.id] === 'quiet' || ST[s.id] === 'new' || ST[s.id] === 'back') && r > 7 && !here) stud(ctx, x + r * .78, y + r * .74, Math.max(3.6, r * .36), ST[s.id]);
       // danger, for a fight the player knows of
       if (tone === 'foe' && key !== 'unknown' && !done && r > 7.5) { const d = clamp(s.danger | 0, 1, 3), ps = Math.max(2, r * .2), py = y - r * (sharp ? 1.18 : 1) - ps - 3; for (let i = 0; i < 3; i++) pip(ctx, x + (i - 1) * ps * 2.7, py, ps, i < d ? PIP[d - 1] : null, 1); }
       if (s.name && k >= 2 && (!mid || (s.kind === 'town' && s.sub !== 'village') || can || here)) labels.push([s, x, y, r, can, done]); }
@@ -638,6 +655,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     if (here) { const c = D.camp || {}; if (!c.off && o.onCamp) h += `<button type="button" class="btn quiet" data-do="camp">${esc(c.label || 'Make camp')}</button>`; if (c.hint) h += `<div class="mv-hint">${esc(c.hint)}</div>`; }
     else if (w) { const g = D.go || {}; h += `<button type="button" class="btn" data-do="go">${esc(g.label || (done ? 'Pass through' : 'Travel here') + ' · ' + days(w.edge.days))}</button><div class="mv-hint">${esc(g.hint || (s === sel ? 'Enter, or click the site twice.' : 'Click to choose this site.'))}</div>`; }
     else h += `<div class="mv-hint">No way leads there from where you stand.</div>`;
+    if (D.banner) h = h.replace('<div class="mv-body">', () => `<div class="mv-banner">${D.banner}</div><div class="mv-body">`);   // the page's picture of the place, in the page's own frame, under the name
     side.innerHTML = h + `</div>`; { const dt = performance.now() - tP, m = meter.panel; m.n++; m.ms += dt; if (dt > m.max) m.max = dt; } }
   function showSigns(on) { if (on == null) on = legend.hidden; legend.hidden = !on; if (!on) return; const S = ['fight', 'elite', 'lord', 'event', 'door', 'cache', 'healer', 'rest', 'smith', 'trader', 'trainer', 'shrine', 'village', 'town', 'city', 'bridge', 'ford', 'ferry', 'pass'], dash = Object.assign(W.roads ? { great: '' } : {}, { road: '', track: '6 4.6', path: '.01 4.4', ferry: '.01 6.6' });
     legend.innerHTML = `<header><h2>The signs of the map</h2><button type="button" class="btn quiet" data-do="signs">Close</button></header><div class="mv-lg"><section><div class="t-label">Sites</div><div class="mv-lg-grid"><div><span class="mv-badge t-calm">${svgGlyph('')}</span><b>Unknown</b><i>Something is here.</i></div>${S.map(k => `<div><span class="mv-badge t-${TONE[k]}">${svgGlyph(k)}</span><b>${esc(SIGN[k][0].replace(/^An? /, '').replace(/^./, c => c.toUpperCase()))}</b><i>${esc(SIGN[k][1])}</i></div>`).join('')}
@@ -645,6 +663,14 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
       <section><div class="t-label">Danger</div><div class="mv-lg-ways mv-lg-danger">${[1, 2, 3].map(d => `<div><span class="mv-lg-pips">${pips(d)}</span><b>${DANGER[d]}</b><i>${esc((o.grades && o.grades[d]) || '')}</i></div>`).join('')}</div><p>The marks stand under the name of a land and over a fight you know of.</p>
       <div class="t-label mv-lg-next">Ways</div><div class="mv-lg-ways">${Object.keys(dash).map(k => `<div><svg viewBox="0 0 64 10"><path d="M3 5h58" stroke-dasharray="${dash[k]}" class="${k}"/>${k === 'great' ? '<path d="M3 5h58" class="bed"/>' : ''}</svg><b>${WAY[k]}</b><i>${k === 'great' ? 'A made road between the cities. A day on it carries furthest.' : k === 'road' ? (W.roads ? 'A made road. It crosses rivers by bridges.' : 'The quickest way. It crosses rivers by bridges.') : k === 'track' ? 'Rougher going. It crosses rivers at fords and ranges by passes.' : k === 'path' ? 'A footpath: the slowest way over land.' : 'A boat over the water. It takes days.'}</i></div>`).join('')}${W.roads ? '<div><svg viewBox="0 0 64 10"><path d="M3 5h58" stroke-dasharray="8 5 0.01 5" class="border"/></svg><b>Border</b><i>Where one realm ends and the next begins. Realms (R) shows who holds what.</i></div>' : ''}</div>
       <p>Ways from where you stand are drawn brightest, and the panel says how many days each takes. A way that fades into the dark leads to a site you have not seen.${W.roads ? ' The days of a way follow its length, the class of the road, and the ground it crosses. Two faint broken lines are an old road that nobody keeps: no way runs along it. The small drawings by the roads (a gallows, a cairn, standing stones) are marks of the country and hold nothing.' : ''}</p></section></div>`; }
+
+  // ---- sites the player comes back to (state(site), at the head of this file). These lie over learn(), panel() and showSigns(), whose own lines stay as they are ----
+  { const learnt = learn, panelled = panel, signed = showSigns, WORD = { quiet: ' · quiet for now', new: ' · something new', back: ' · held again' };
+    learn = () => { learnt(); const fn = o.state || view.state; for (const s of W.sites) { ST[s.id] = fn && K[s.id] >= 4 ? fn(s) || '' : ''; if (LIVE[ST[s.id]]) K[s.id] = 3; } };   // after the ways and the cleared ground, which go by where the player has been
+    panel = () => { panelled(); { const fn = o.dress || view.dress; if (fn) fn(side, hover || point || sel || site(at)); } const bn = side.querySelector('.mv-banner'), body = side.querySelector('.mv-body'), tooLong = () => body.scrollHeight > body.clientHeight + 1; if (bn && tooLong()) { bn.classList.add('low'); if (tooLong()) { bn.className = 'mv-banner behind'; side.querySelector('.mv-head').prepend(bn); } }
+      for (const b of side.querySelectorAll('.mv-way[data-id]')) { const w = WORD[ST[+b.dataset.id]], i = w && b.querySelector('span > i'); if (i) i.textContent = i.textContent.replace(' · dealt with', '') + w; } };
+    const row = (cls, name, text) => `<div><span class="mv-badge mv-lg-stud ${cls}"><i></i></span><b>${name}</b><i>${text}</i></div>`;
+    showSigns = on => { signed(on); const last = !legend.hidden && legend.querySelector('.mv-lg-grid > div:last-child'); if (last) last.insertAdjacentHTML('beforebegin', row('quiet', 'Quiet for now', 'Its enemy ran, and will be back.') + row('new', 'Something new', 'New offers, a new board, or an enemy back.')); }; }
 
   // ---- the player's hand: drag, wheel, pointer, keys ----
   function siteAt(px, py) { const z = cam.z, f = clamp(Math.pow(z / Z[0], .55), .42, 1.15), wx = cam.x + (px - vw / 2) / z, wy = cam.y + (py - vh / 2) / z, R = 30 / z; let best = null, bd = 1e9;
