@@ -1403,11 +1403,11 @@
       "saved": "png"
     },
     "card/cleanstroke": {
-      "seed": 2241291617,
-      "prompt": "dark_fantasy_illustration A close view of a slender sword at the end of one level sweeping cut that has sheared clean through the shaft of a spear held up to block it, the cut-off spearhead spinning in the air before a shadowed, startled spearman, among tall standing stones on a bare hill, under a clear night sky with a thin moon. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Effortless and exact: one bright line of moonlit steel, and no waste in it. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a slender sword at the end of one level sweeping cut that has sheared clean through the shaft of a spear held up to block it, the cut-off spearhead spinning in the air before a shadowed, startled spearman",
-      "setting": "among tall standing stones on a bare hill, under a clear night sky with a thin moon",
-      "mood": "Effortless and exact: one bright line of moonlit steel, and no waste in it.",
+      "seed": 2241291618,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of two figures back to back and five paces apart, a knight in dark plate armour standing low and still at the end of one level cut, his longsword held straight out in both hands, and behind him a man in a red coat sinking to his knees, on a wide field of fresh untrodden snow, with one black tree at the edge of it, under a flat pale red winter sky. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Effortless and exact: one stroke, no waste in it, and already over. Flat red light on snow. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "two figures back to back and five paces apart, a knight in dark plate armour standing low and still at the end of one level cut, his longsword held straight out in both hands, and behind him a man in a red coat sinking to his knees",
+      "setting": "on a wide field of fresh untrodden snow, with one black tree at the edge of it, under a flat pale red winter sky",
+      "mood": "Effortless and exact: one stroke, no waste in it, and already over. Flat red light on snow.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -1425,17 +1425,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:49:07Z",
+      "shot": "deed",
+      "for": "card/cleanstroke",
+      "painted": "2026-12-29T07:03:56Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -1447,8 +1449,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -1703,8 +1705,8 @@
       "saved": "png"
     },
     "card/cutcover": {
-      "seed": 2162279979,
-      "prompt": "dark_fantasy_illustration A close view of a soldier in a closed iron helmet crouched behind a long kite-shaped shield that covers the body from chin to knee, the sword arm swinging a level cut out over the upper edge of the shield, on a windy heath road, with a dark rank of spearmen dim behind under a clear cold morning sky streaked with thin cloud. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Drilled and dependable, the old way that works. Steel and scuffed wood in clear morning light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "seed": 2162279980,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a soldier in a closed iron helmet crouched behind a long kite-shaped shield that covers the body from chin to knee, the sword arm swinging a level cut out over the upper edge of the shield, on a windy heath road, with a dark rank of spearmen dim behind under a clear cold morning sky streaked with thin cloud. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Drilled and dependable, the old way that works. Steel and scuffed wood in clear morning light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a soldier in a closed iron helmet crouched behind a long kite-shaped shield that covers the body from chin to knee, the sword arm swinging a level cut out over the upper edge of the shield",
       "setting": "on a windy heath road, with a dark rank of spearmen dim behind under a clear cold morning sky streaked with thin cloud",
       "mood": "Drilled and dependable, the old way that works. Steel and scuffed wood in clear morning light.",
@@ -1725,30 +1727,32 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:43:14Z",
+      "shot": "deed",
+      "for": "card/cutcover",
+      "painted": "2026-12-29T06:59:42Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
         "left": 0,
         "right": 0,
-        "top": 15,
+        "top": 0,
         "bottom": 0
       },
       "kept": [
-        7,
-        15,
-        1009,
-        1009
+        0,
+        0,
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -3103,8 +3107,8 @@
       "saved": "png"
     },
     "card/feint": {
-      "seed": 2444979006,
-      "prompt": "dark_fantasy_illustration A close view of a sword seen from over its wielder's shoulder, checked halfway through a high cut and already dipping low, while the shadowed foe in front throws his shield up above his head to meet the blow and leaves his whole body open, on a village green ringed by dim thatched roofs, in flat silver morning light under high thin cloud. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Cunning and cool: he guards the cut that never comes. Even silver daylight. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "seed": 2444979007,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a sword seen from over its wielder's shoulder, checked halfway through a high cut and already dipping low, while the shadowed foe in front throws his shield up above his head to meet the blow and leaves his whole body open, on a village green ringed by dim thatched roofs, in flat silver morning light under high thin cloud. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Cunning and cool: he guards the cut that never comes. Even silver daylight. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a sword seen from over its wielder's shoulder, checked halfway through a high cut and already dipping low, while the shadowed foe in front throws his shield up above his head to meet the blow and leaves his whole body open",
       "setting": "on a village green ringed by dim thatched roofs, in flat silver morning light under high thin cloud",
       "mood": "Cunning and cool: he guards the cut that never comes. Even silver daylight.",
@@ -3125,17 +3129,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:40:37Z",
+      "shot": "deed",
+      "for": "card/feint",
+      "painted": "2026-12-29T06:59:06Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -3147,8 +3153,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -3253,8 +3259,8 @@
       "saved": "png"
     },
     "card/finishit": {
-      "seed": 1674822115,
-      "prompt": "dark_fantasy_illustration A close view of two peasant levy men in quilted linen coats, one on his knees with his bare head bowed, the other standing three paces off with a sword hanging at his side, its point to the ground, among the charred beams and ash of a burnt village, in thin rain, with the last dull red of dusk low behind them. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Grim and quiet: the fight is already over. A thin red light edges two dark shapes. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "seed": 1674822116,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of two peasant levy men in quilted linen coats, one on his knees with his bare head bowed, the other standing three paces off with a sword hanging at his side, its point to the ground, among the charred beams and ash of a burnt village, in thin rain, with the last dull red of dusk low behind them. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Grim and quiet: the fight is already over. A thin red light edges two dark shapes. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "two peasant levy men in quilted linen coats, one on his knees with his bare head bowed, the other standing three paces off with a sword hanging at his side, its point to the ground",
       "setting": "among the charred beams and ash of a burnt village, in thin rain, with the last dull red of dusk low behind them",
       "mood": "Grim and quiet: the fight is already over. A thin red light edges two dark shapes.",
@@ -3278,7 +3284,9 @@
         1152,
         864
       ],
-      "painted": "2026-12-28T21:53:38Z",
+      "shot": "deed",
+      "for": "card/finishit",
+      "painted": "2026-12-29T07:00:41Z",
       "keep": [
         768,
         576
@@ -3289,16 +3297,16 @@
       ],
       "whole": false,
       "cut": {
-        "left": 28,
-        "right": 27,
+        "left": 24,
+        "right": 25,
         "top": 0,
         "bottom": 0
       },
       "kept": [
-        28,
-        20,
-        1097,
-        823
+        24,
+        18,
+        1103,
+        827
       ],
       "saved": "png"
     },
@@ -5253,11 +5261,11 @@
       "saved": "png"
     },
     "card/givenword": {
-      "seed": 3916943789,
-      "prompt": "dark_fantasy_illustration A close view of a bare right hand laid flat on the lid of a small house-shaped reliquary casket of gilded bronze, the left hand closed round the hilt of the sheathed sword beside it, a strip of blue cloth knotted round the right wrist, on the white cloth of a field altar set up under an old oak, with a blue banner hanging behind in bright morning sun. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Firm and binding: a word given aloud, and from now on carried into every stroke. Bright warm morning light on gold and steel. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a bare right hand laid flat on the lid of a small house-shaped reliquary casket of gilded bronze, the left hand closed round the hilt of the sheathed sword beside it, a strip of blue cloth knotted round the right wrist",
-      "setting": "on the white cloth of a field altar set up under an old oak, with a blue banner hanging behind in bright morning sun",
-      "mood": "Firm and binding: a word given aloud, and from now on carried into every stroke. Bright warm morning light on gold and steel.",
+      "seed": 3916943790,
+      "prompt": "dark_fantasy_illustration A close view of a young knight in a white surcoat kneeling on one knee with his head bowed and his bare right hand laid on his own breast, and two paces before him an old lord in a long blue gown standing very straight, one palm raised to hear the promise, on the steps of a stone chapel, with one tall narrow window behind them throwing a broad shaft of gold daylight across the floor between the two. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Firm and binding: a word given aloud, and from now on carried into every stroke. Gold window light on white and blue. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a young knight in a white surcoat kneeling on one knee with his head bowed and his bare right hand laid on his own breast, and two paces before him an old lord in a long blue gown standing very straight, one palm raised to hear the promise",
+      "setting": "on the steps of a stone chapel, with one tall narrow window behind them throwing a broad shaft of gold daylight across the floor between the two",
+      "mood": "Firm and binding: a word given aloud, and from now on carried into every stroke. Gold window light on white and blue.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -5278,7 +5286,9 @@
         1152,
         864
       ],
-      "painted": "2026-12-28T23:11:08Z",
+      "shot": "close",
+      "for": "card/givenword",
+      "painted": "2026-12-29T07:05:31Z",
       "keep": [
         768,
         576
@@ -5453,11 +5463,11 @@
       "saved": "png"
     },
     "card/guard": {
-      "seed": 1101146422,
-      "prompt": "dark_fantasy_illustration A close view of a battered knight's shield, flat along the top and pointed at the foot, held up high on a chain-mail forearm as the blade of an enemy's axe lands on its face and bites into the wood, in a trampled barley field, with the dark shapes of fighting men behind under a heavy ochre-grey sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Steady and stubborn: it has held, and it will hold. Dull daylight on scarred wood. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a battered knight's shield, flat along the top and pointed at the foot, held up high on a chain-mail forearm as the blade of an enemy's axe lands on its face and bites into the wood",
-      "setting": "in a trampled barley field, with the dark shapes of fighting men behind under a heavy ochre-grey sky",
-      "mood": "Steady and stubborn: it has held, and it will hold. Dull daylight on scarred wood.",
+      "seed": 1101146423,
+      "prompt": "dark_fantasy_illustration An extreme close-up of a man in a rust-red hood crouched behind one large wooden shield that stands upright on the earth before him and hides all of him but his hood and his watchful eyes, three broken arrows standing in its boards, in the open gateway of a small timber fort, seen from the front, with the log palisade at either side, in thin cold first light under a pale yellow dawn sky. It is seen from very near and is very large: it reaches across the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple. Steady and stubborn: it has held, and it will hold. Thin, cold morning light on scarred wood. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a man in a rust-red hood crouched behind one large wooden shield that stands upright on the earth before him and hides all of him but his hood and his watchful eyes, three broken arrows standing in its boards",
+      "setting": "in the open gateway of a small timber fort, seen from the front, with the log palisade at either side, in thin cold first light under a pale yellow dawn sky",
+      "mood": "Steady and stubborn: it has held, and it will hold. Thin, cold morning light on scarred wood.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -5475,17 +5485,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:28:20Z",
+      "shot": "detail",
+      "for": "card/guard",
+      "painted": "2026-12-29T06:47:52Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -5497,8 +5509,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -5553,11 +5565,11 @@
       "saved": "png"
     },
     "card/halfsword": {
-      "seed": 3691657531,
-      "prompt": "dark_fantasy_illustration A close view of a dented steel breastplate hung on a stake like a trophy, with one narrow dark slit punched clean through the plate just below the arm opening, in a trampled orchard, with bare apple trees at either side and fallen apples in the mud under a sky the colour of cold slate. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Slow, exact and merciless: the steel did not help. Dull grey light, and one small black hole. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a dented steel breastplate hung on a stake like a trophy, with one narrow dark slit punched clean through the plate just below the arm opening",
-      "setting": "in a trampled orchard, with bare apple trees at either side and fallen apples in the mud under a sky the colour of cold slate",
-      "mood": "Slow, exact and merciless: the steel did not help. Dull grey light, and one small black hole.",
+      "seed": 3691657532,
+      "prompt": "dark_fantasy_illustration A view from the side, out in open country, of a knight in dented plate armour, bareheaded and grey-haired, holding one longsword level before his chest, his right gauntlet on the grip and his left gauntlet closed round the middle of the blade, on trampled stubble, with the leaning tents of a broken camp dim behind him under a low amber evening sky. It is seen whole in the middle of the image, at the one instant that matters, with the country open to the left and to the right of it. It is the sharpest and brightest thing in the image; the country around it is wild and empty, dimmer and simpler. Close, careful and deadly: one hand on the grip, one on the blade. Low amber light on grey steel. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a knight in dented plate armour, bareheaded and grey-haired, holding one longsword level before his chest, his right gauntlet on the grip and his left gauntlet closed round the middle of the blade",
+      "setting": "on trampled stubble, with the leaning tents of a broken camp dim behind him under a low amber evening sky",
+      "mood": "Close, careful and deadly: one hand on the grip, one on the blade. Low amber light on grey steel.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -5578,7 +5590,9 @@
         1152,
         864
       ],
-      "painted": "2026-12-28T21:53:04Z",
+      "shot": "sign",
+      "for": "card/halfsword",
+      "painted": "2026-12-29T06:57:26Z",
       "keep": [
         768,
         576
@@ -5753,7 +5767,7 @@
       "saved": "png"
     },
     "card/hold": {
-      "seed": 3982243518,
+      "seed": 3982243519,
       "prompt": "dark_fantasy_illustration A close view of a broad armoured figure in mail and an iron helmet, seen from behind, standing with feet planted wide in the middle of a narrow stone bridge and holding a long poleaxe crosswise in both hands to bar the way against a press of shadowed attackers, over a swollen brown river, in steady rain under a low iron-grey sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Immovable and grim. Wet steel and stone in flat grey rain light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a broad armoured figure in mail and an iron helmet, seen from behind, standing with feet planted wide in the middle of a narrow stone bridge and holding a long poleaxe crosswise in both hands to bar the way against a press of shadowed attackers",
       "setting": "over a swollen brown river, in steady rain under a low iron-grey sky",
@@ -5775,17 +5789,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:31:42Z",
+      "shot": "close",
+      "for": "card/hold",
+      "painted": "2026-12-29T06:50:40Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -5797,8 +5813,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -5903,11 +5919,11 @@
       "saved": "png"
     },
     "card/inandout": {
-      "seed": 295083485,
-      "prompt": "dark_fantasy_illustration A close view of a short sword darting in over the top of the fighter's own left forearm, which is wrapped thick in a wound cloak and held up as cover, the point just pricking a shadowed brigand before it snaps back behind the arm, in a narrow lane between leaning timber houses, with slanting yellow evening light on the wet cobbles. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Quick and careful, a stab and a cover in one movement. Low yellow evening sun. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a short sword darting in over the top of the fighter's own left forearm, which is wrapped thick in a wound cloak and held up as cover, the point just pricking a shadowed brigand before it snaps back behind the arm",
-      "setting": "in a narrow lane between leaning timber houses, with slanting yellow evening light on the wet cobbles",
-      "mood": "Quick and careful, a stab and a cover in one movement. Low yellow evening sun.",
+      "seed": 295083486,
+      "prompt": "dark_fantasy_illustration A view from the dark, through an opening, onto a lean man in a short brown cloak springing lightly backwards on his toes, his short sword still stretched out before him, and three paces off a heavy man in a grey coat looking down in surprise at a small red cut in his sleeve, on the wet sand of a wide tidal shore, with one line of running footprints going in and one coming out between them, under a pale gold dawn sky with thin cloud. The opening is near: its dark, uneven edge stands at both sides of the image and across the top, black and simple. What is seen through it lies in the middle of the image, in the light, and is the sharpest and brightest thing in it. Quick and careful: in, a cut, and out again. Clear gold light from low over the sea. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a lean man in a short brown cloak springing lightly backwards on his toes, his short sword still stretched out before him, and three paces off a heavy man in a grey coat looking down in surprise at a small red cut in his sleeve",
+      "setting": "on the wet sand of a wide tidal shore, with one line of running footprints going in and one coming out between them, under a pale gold dawn sky with thin cloud",
+      "mood": "Quick and careful: in, a cut, and out again. Clear gold light from low over the sea.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -5925,17 +5941,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:34:58Z",
+      "shot": "through",
+      "for": "card/inandout",
+      "painted": "2026-12-29T06:53:57Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -5947,8 +5965,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -6653,8 +6671,8 @@
       "saved": "png"
     },
     "card/lunge": {
-      "seed": 3035899360,
-      "prompt": "dark_fantasy_illustration A close view of a hooded swordsman seen from the side at the full stretch of a lunge, front knee bent deep and back leg straight, the arm and the narrow sword one long level line, its point striking the chest of a shadowed foe, on a raised causeway between flooded fields, with bare willows behind and a dull red dusk mirrored in the water. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Swift and committed. The last red light runs down the whole length of the blade. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "seed": 3035899361,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a hooded swordsman seen from the side at the full stretch of a lunge, front knee bent deep and back leg straight, the arm and the narrow sword one long level line, its point striking the chest of a shadowed foe, on a raised causeway between flooded fields, with bare willows behind and a dull red dusk mirrored in the water. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Swift and committed. The last red light runs down the whole length of the blade. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a hooded swordsman seen from the side at the full stretch of a lunge, front knee bent deep and back leg straight, the arm and the narrow sword one long level line, its point striking the chest of a shadowed foe",
       "setting": "on a raised causeway between flooded fields, with bare willows behind and a dull red dusk mirrored in the water",
       "mood": "Swift and committed. The last red light runs down the whole length of the blade.",
@@ -6675,17 +6693,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:28:56Z",
+      "shot": "deed",
+      "for": "card/lunge",
+      "painted": "2026-12-29T06:49:02Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -6697,8 +6717,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -7253,11 +7273,11 @@
       "saved": "png"
     },
     "card/overhand": {
-      "seed": 3687833504,
-      "prompt": "dark_fantasy_illustration A close view of a flanged iron mace in a gauntleted fist, swung from high overhead and crashing straight down onto the armoured shoulder of a shadowed soldier, whose raised guard is smashed aside as he is driven down onto one knee, inside a roofless stone hall with fallen beams on the floor, where one shaft of cold daylight comes down through the broken roof. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Heavy and final. Cold light falls from above onto the iron. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a flanged iron mace in a gauntleted fist, swung from high overhead and crashing straight down onto the armoured shoulder of a shadowed soldier, whose raised guard is smashed aside as he is driven down onto one knee",
-      "setting": "inside a roofless stone hall with fallen beams on the floor, where one shaft of cold daylight comes down through the broken roof",
-      "mood": "Heavy and final. Cold light falls from above onto the iron.",
+      "seed": 3687833505,
+      "prompt": "dark_fantasy_illustration A view from close behind one person, looking past that person into the scene: a big bearded man in a brown leather jerkin at the top of a great overhand blow, his back arched and his feet wide apart, one long axe raised high over his head in both hands, on a low hilltop, with the broken spars of a burnt barn at one side and a bare slope at the other, against a flat red dusk sky. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person spreads wide to the left and to the right, and is lighter. Heavy and certain: it is about to come down. A dark shape against deep red light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a big bearded man in a brown leather jerkin at the top of a great overhand blow, his back arched and his feet wide apart, one long axe raised high over his head in both hands",
+      "setting": "on a low hilltop, with the broken spars of a burnt barn at one side and a bare slope at the other, against a flat red dusk sky",
+      "mood": "Heavy and certain: it is about to come down. A dark shape against deep red light.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -7275,17 +7295,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:32:16Z",
+      "shot": "back",
+      "for": "card/overhand",
+      "painted": "2026-12-29T06:51:39Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -7297,8 +7319,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -7403,11 +7425,11 @@
       "saved": "png"
     },
     "card/parry": {
-      "seed": 1835353119,
-      "prompt": "dark_fantasy_illustration A close view of a sword in a gloved fist swept up and across to knock an enemy's descending blade aside, the two edges meeting high in a burst of sparks and the enemy blade glancing off wide, on the tight spiral stair of a stone keep, lit by one torch in an iron bracket on the wall. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Sharp and ringing, in warm torchlight with deep shadow on the stair below. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a sword in a gloved fist swept up and across to knock an enemy's descending blade aside, the two edges meeting high in a burst of sparks and the enemy blade glancing off wide",
-      "setting": "on the tight spiral stair of a stone keep, lit by one torch in an iron bracket on the wall",
-      "mood": "Sharp and ringing, in warm torchlight with deep shadow on the stair below.",
+      "seed": 1835353120,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a hooded man in a grey-green cloak in a wide stance, his longsword just swept up high before him, and two paces from him a man in a rust-red coat reeling back, his arm knocked wide and his own sword spinning away through the air behind him, on a plank bridge over a weir, with white water below at both sides, under a flat grey overcast sky. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Quick and sure: the blow has been sent somewhere else. Even grey daylight and cold spray. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a hooded man in a grey-green cloak in a wide stance, his longsword just swept up high before him, and two paces from him a man in a rust-red coat reeling back, his arm knocked wide and his own sword spinning away through the air behind him",
+      "setting": "on a plank bridge over a weir, with white water below at both sides, under a flat grey overcast sky",
+      "mood": "Quick and sure: the blow has been sent somewhere else. Even grey daylight and cold spray.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -7425,17 +7447,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:29:58Z",
+      "shot": "deed",
+      "for": "card/parry",
+      "painted": "2026-12-29T06:50:03Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -7447,8 +7471,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -7653,11 +7677,11 @@
       "saved": "png"
     },
     "card/pommel": {
-      "seed": 603404447,
-      "prompt": "dark_fantasy_illustration A close view of a fist closed on a sword hilt and hammering downwards, so that the heavy round iron pommel below the fist cracks onto the gauntleted sword hand of a shadowed soldier and knocks his guard down, the fighter's own blade pointing up and back, in a low mine gallery shored with timber props, lit by a tallow lamp hanging from a beam. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Close, cramped and brutal, in smoky yellow lamplight. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a fist closed on a sword hilt and hammering downwards, so that the heavy round iron pommel below the fist cracks onto the gauntleted sword hand of a shadowed soldier and knocks his guard down, the fighter's own blade pointing up and back",
-      "setting": "in a low mine gallery shored with timber props, lit by a tallow lamp hanging from a beam",
-      "mood": "Close, cramped and brutal, in smoky yellow lamplight.",
+      "seed": 603404449,
+      "prompt": "dark_fantasy_illustration An extreme close-up of the heavy round iron pommel of a sword driven straight at the viewer, very large and near, a leather-gloved hand closed round the grip behind it, and behind the hand, smaller and dimmer, the scowling bearded man in a brown coat who wields it, in a tavern yard at closing time, with stacked benches and a half-open door behind him, by the light of one hanging lantern. It is seen from very near and is very large: it reaches across the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple. Short and ugly: not every blow needs the sharp end. Warm lantern light on worn iron. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "the heavy round iron pommel of a sword driven straight at the viewer, very large and near, a leather-gloved hand closed round the grip behind it, and behind the hand, smaller and dimmer, the scowling bearded man in a brown coat who wields it",
+      "setting": "in a tavern yard at closing time, with stacked benches and a half-open door behind him, by the light of one hanging lantern",
+      "mood": "Short and ugly: not every blow needs the sharp end. Warm lantern light on worn iron.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -7675,17 +7699,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:35:37Z",
+      "shot": "detail",
+      "for": "card/pommel",
+      "painted": "2026-12-29T07:04:35Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -7697,8 +7723,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -7753,11 +7779,11 @@
       "saved": "png"
     },
     "card/press": {
-      "seed": 3325597704,
-      "prompt": "dark_fantasy_illustration A close view of a spear levelled in two fists, seen over the shoulder of the one who holds it, its point driving a shadowed swordsman step by step backwards until his shoulders meet the timbers, his split shield lying dropped on the ground between them, at the foot of the log palisade of a frontier fort, with trampled straw underfoot and a smoke-brown evening sky above the sharpened stakes. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Relentless and hard: he has nothing left to hide behind. Low evening light glints on the spearhead. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a spear levelled in two fists, seen over the shoulder of the one who holds it, its point driving a shadowed swordsman step by step backwards until his shoulders meet the timbers, his split shield lying dropped on the ground between them",
-      "setting": "at the foot of the log palisade of a frontier fort, with trampled straw underfoot and a smoke-brown evening sky above the sharpened stakes",
-      "mood": "Relentless and hard: he has nothing left to hide behind. Low evening light glints on the spearhead.",
+      "seed": 3325597705,
+      "prompt": "dark_fantasy_illustration A top-down view from straight above, looking down onto a broad man in a rust-red hood and a quilted coat walking forward with one long spear levelled before him, and beyond its point a man in a dark blue coat backed against a wall of logs, both his empty hands held up, at the foot of a fort palisade on trampled straw, with the sharpened stakes running away at either side, in low yellow evening sun. Everything is seen from overhead: the tops of things, and the ground, which fills the image to every edge. What is named first lies across the middle of the image and is the sharpest and brightest thing in it; the ground around it is dimmer and simpler. Relentless and hard: he has nowhere left to go. Low evening light and long shadows. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a broad man in a rust-red hood and a quilted coat walking forward with one long spear levelled before him, and beyond its point a man in a dark blue coat backed against a wall of logs, both his empty hands held up",
+      "setting": "at the foot of a fort palisade on trampled straw, with the sharpened stakes running away at either side, in low yellow evening sun",
+      "mood": "Relentless and hard: he has nowhere left to go. Low evening light and long shadows.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -7775,17 +7801,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:33:57Z",
+      "shot": "above",
+      "for": "card/press",
+      "painted": "2026-12-29T06:53:21Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -7797,8 +7825,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -7953,11 +7981,11 @@
       "saved": "png"
     },
     "card/quick": {
-      "seed": 700273367,
-      "prompt": "dark_fantasy_illustration A close view of a bare hand snatching a thrown dagger out of the air by its hilt, a hand's breadth short of the chest it was meant for, the fingers just closing round the grip, on the deck of a river barge at dusk, with the shadowed thrower's arm still outstretched beside the mast under a pale green evening sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Nimble and nerveless: fast hands find things. The last light catches the stopped blade. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a bare hand snatching a thrown dagger out of the air by its hilt, a hand's breadth short of the chest it was meant for, the fingers just closing round the grip",
-      "setting": "on the deck of a river barge at dusk, with the shadowed thrower's arm still outstretched beside the mast under a pale green evening sky",
-      "mood": "Nimble and nerveless: fast hands find things. The last light catches the stopped blade.",
+      "seed": 700273368,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a thin youth in a patched brown hood reaching sideways to lift a silver cup from the end of a market stall, his eyes turned the other way, while the stout stallkeeper in a yellow apron stands with her back to him, stretching up to a high shelf, under a striped awning in a village market, with baskets of apples and the dim shapes of buyers behind, on a clear bright morning. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Light and shameless: fast hands find things. Bright sun beyond the shade of the awning. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a thin youth in a patched brown hood reaching sideways to lift a silver cup from the end of a market stall, his eyes turned the other way, while the stout stallkeeper in a yellow apron stands with her back to him, stretching up to a high shelf",
+      "setting": "under a striped awning in a village market, with baskets of apples and the dim shapes of buyers behind, on a clear bright morning",
+      "mood": "Light and shameless: fast hands find things. Bright sun beyond the shade of the awning.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -7975,17 +8003,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:44:51Z",
+      "shot": "deed",
+      "for": "card/quick",
+      "painted": "2026-12-29T07:01:29Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -7997,8 +8027,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -9053,8 +9083,8 @@
       "saved": "png"
     },
     "card/shieldarm": {
-      "seed": 942045993,
-      "prompt": "dark_fantasy_illustration A close view of a left arm in a chain-mail sleeve, seen from the side, driving a long shield down and across so that its pointed foot stops an enemy's low sword cut aimed at the knees, the arm locked straight and the shoulder set behind it, in the front rank of a battle line, with the legs and shield rims of neighbours at either hand, on trampled stubble under a hard bright sky of high pale cloud. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Dogged and uncomplaining: the dull work, done again. Hard, even daylight on dented wood. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "seed": 942045994,
+      "prompt": "dark_fantasy_illustration An extreme close-up of a left arm in a chain-mail sleeve, seen from the side, driving a long shield down and across so that its pointed foot stops an enemy's low sword cut aimed at the knees, the arm locked straight and the shoulder set behind it, in the front rank of a battle line, with the legs and shield rims of neighbours at either hand, on trampled stubble under a hard bright sky of high pale cloud. It is seen from very near and is very large: it reaches across the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple. Dogged and uncomplaining: the dull work, done again. Hard, even daylight on dented wood. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a left arm in a chain-mail sleeve, seen from the side, driving a long shield down and across so that its pointed foot stops an enemy's low sword cut aimed at the knees, the arm locked straight and the shoulder set behind it",
       "setting": "in the front rank of a battle line, with the legs and shield rims of neighbours at either hand, on trampled stubble under a hard bright sky of high pale cloud",
       "mood": "Dogged and uncomplaining: the dull work, done again. Hard, even daylight on dented wood.",
@@ -9075,17 +9105,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:39:59Z",
+      "shot": "detail",
+      "for": "card/shieldarm",
+      "painted": "2026-12-29T06:58:04Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -9097,8 +9129,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -9203,11 +9235,11 @@
       "saved": "png"
     },
     "card/shove": {
-      "seed": 3411854154,
-      "prompt": "dark_fantasy_illustration A close view of two gauntleted hands thrust flat and hard against the chest of a shadowed soldier, who staggers backwards off balance with his guard thrown wide open, his heels already at the edge of the deck, on the wet planks of a flat river ferry, with a lantern on a post and grey-green mist over the water behind. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Rough and abrupt, in dim misty light with one small yellow lantern glow. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "two gauntleted hands thrust flat and hard against the chest of a shadowed soldier, who staggers backwards off balance with his guard thrown wide open, his heels already at the edge of the deck",
-      "setting": "on the wet planks of a flat river ferry, with a lantern on a post and grey-green mist over the water behind",
-      "mood": "Rough and abrupt, in dim misty light with one small yellow lantern glow.",
+      "seed": 3411854155,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of two farm men at the end of a wooden jetty, the broad one in a rust-red hood leaning forward with both arms stretched out before him and his palms open, the thin one in a grey coat already falling backwards off the last plank, his arms flung up and one foot in the air, over a wide grey harbour, with a moored fishing boat at one side and open water at the other, under a pale overcast sky with long bars of cloud. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Blunt and sudden: one push, and there is nothing behind him. Flat silver daylight on the water. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "two farm men at the end of a wooden jetty, the broad one in a rust-red hood leaning forward with both arms stretched out before him and his palms open, the thin one in a grey coat already falling backwards off the last plank, his arms flung up and one foot in the air",
+      "setting": "over a wide grey harbour, with a moored fishing boat at one side and open water at the other, under a pale overcast sky with long bars of cloud",
+      "mood": "Blunt and sudden: one push, and there is nothing behind him. Flat silver daylight on the water.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -9225,30 +9257,32 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:33:18Z",
+      "shot": "deed",
+      "for": "card/shove",
+      "painted": "2026-12-29T06:52:30Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
         "left": 0,
         "right": 0,
-        "top": 95,
+        "top": 0,
         "bottom": 0
       },
       "kept": [
-        47,
-        95,
-        929,
-        929
+        0,
+        0,
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -9353,11 +9387,11 @@
       "saved": "png"
     },
     "card/slip": {
-      "seed": 2503057894,
-      "prompt": "dark_fantasy_illustration A close view of a hooded figure seen from behind, twisting lightly aside as an enemy's great two-handed sword chops down through the flying edge of the cloak and into the paving, missing the body by a hand's breadth, between the squat stone pillars of a crypt, lit by a single oil lamp hanging on a chain. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Weightless and untouchable: the blow lands where there is only cloth. Dim lamplight and long shadows. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a hooded figure seen from behind, twisting lightly aside as an enemy's great two-handed sword chops down through the flying edge of the cloak and into the paving, missing the body by a hand's breadth",
-      "setting": "between the squat stone pillars of a crypt, lit by a single oil lamp hanging on a chain",
-      "mood": "Weightless and untouchable: the blow lands where there is only cloth. Dim lamplight and long shadows.",
+      "seed": 2503057895,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a big man in a grey mail shirt standing with his sword held out before him and an empty black cloak hanging speared on the end of it, and far behind his back the lean man in a white shirt who wore that cloak, running away on light feet, in a long walled yard at night, with a white full moon over the wall in a deep blue sky. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Weightless and mocking: where the blow lands, you are a memory. Cold clear moonlight on white cloth. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a big man in a grey mail shirt standing with his sword held out before him and an empty black cloak hanging speared on the end of it, and far behind his back the lean man in a white shirt who wore that cloak, running away on light feet",
+      "setting": "in a long walled yard at night, with a white full moon over the wall in a deep blue sky",
+      "mood": "Weightless and mocking: where the blow lands, you are a memory. Cold clear moonlight on white cloth.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -9375,17 +9409,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:47:51Z",
+      "shot": "deed",
+      "for": "card/slip",
+      "painted": "2026-12-29T07:02:57Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -9397,8 +9433,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -9753,7 +9789,7 @@
       "saved": "png"
     },
     "card/strike": {
-      "seed": 4142638860,
+      "seed": 4142638861,
       "prompt": "dark_fantasy_illustration A close view of a straight arming sword in a chain-mail fist, caught at the instant of a hard slanting cut from the shoulder, its bright edge landing across the padded collar of a footsoldier in shadow who reels backwards, over churned battlefield mud, with broken spears and the dark shapes of struggling men behind under a low storm-grey sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Sudden and violent: cold light runs along the steel. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a straight arming sword in a chain-mail fist, caught at the instant of a hard slanting cut from the shoulder, its bright edge landing across the padded collar of a footsoldier in shadow who reels backwards",
       "setting": "over churned battlefield mud, with broken spears and the dark shapes of struggling men behind under a low storm-grey sky",
@@ -9775,17 +9811,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:37:17Z",
+      "shot": "close",
+      "for": "card/strike",
+      "painted": "2026-12-29T06:46:44Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -9797,17 +9835,17 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
     "card/sunder": {
-      "seed": 2598496377,
-      "prompt": "dark_fantasy_illustration A close view of a bearded war axe chopping down through a round wooden shield and splitting it in two from rim to centre, splinters flying, the shadowed raider behind the shield thrown back with his arm left bare, at a shallow ford beside two old standing stones, in driving rain under a heavy slate-dark sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Loud and wrecking: wet wood bursting apart in grey storm light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a bearded war axe chopping down through a round wooden shield and splitting it in two from rim to centre, splinters flying, the shadowed raider behind the shield thrown back with his arm left bare",
-      "setting": "at a shallow ford beside two old standing stones, in driving rain under a heavy slate-dark sky",
-      "mood": "Loud and wrecking: wet wood bursting apart in grey storm light.",
+      "seed": 2598496378,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a big bearded man in a leather jerkin with his long axe sunk in the mud at the end of a downward blow, and three paces before him a man in a grey coat staggering back, half of a split round shield hanging on his arm, the other half lying at his feet, at a shallow ford beside two old standing stones, in driving rain under a heavy slate-dark storm sky. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Loud and wrecking: a shield is only wood. Grey storm light on wet split boards. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a big bearded man in a leather jerkin with his long axe sunk in the mud at the end of a downward blow, and three paces before him a man in a grey coat staggering back, half of a split round shield hanging on his arm, the other half lying at his feet",
+      "setting": "at a shallow ford beside two old standing stones, in driving rain under a heavy slate-dark storm sky",
+      "mood": "Loud and wrecking: a shield is only wood. Grey storm light on wet split boards.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -9825,30 +9863,32 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:38:19Z",
+      "shot": "deed",
+      "for": "card/sunder",
+      "painted": "2026-12-29T06:56:25Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
         "left": 0,
         "right": 0,
-        "top": 59,
+        "top": 0,
         "bottom": 0
       },
       "kept": [
-        29,
-        59,
-        965,
-        965
+        0,
+        0,
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -10203,8 +10243,8 @@
       "saved": "png"
     },
     "card/takestock": {
-      "seed": 1625085311,
-      "prompt": "dark_fantasy_illustration A close view of a helmeted head and one shoulder seen close from behind, looking out over the rim of a raised shield across a field where a few dark figures still stand among many fallen, on a battlefield in drifting smoke, with broken banners far off under an orange evening sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. A pause to count and think, wary and clear-headed. Low orange light through the smoke. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "seed": 1625085312,
+      "prompt": "dark_fantasy_illustration A close, still view of what was left behind when it was over: a helmeted head and one shoulder seen close from behind, looking out over the rim of a raised shield across a field where a few dark figures still stand among many fallen, on a battlefield in drifting smoke, with broken banners far off under an orange evening sky. Whoever was here has gone, and nothing moves. What was left is seen whole, spread across the middle of the image, and is the sharpest and brightest thing in it; the place around it is dimmer and simpler, and plainest in the upper corners and along the lower edge. A pause to count and think, wary and clear-headed. Low orange light through the smoke. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a helmeted head and one shoulder seen close from behind, looking out over the rim of a raised shield across a field where a few dark figures still stand among many fallen",
       "setting": "on a battlefield in drifting smoke, with broken banners far off under an orange evening sky",
       "mood": "A pause to count and think, wary and clear-headed. Low orange light through the smoke.",
@@ -10225,17 +10265,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:45:28Z",
+      "shot": "trace",
+      "for": "card/takestock",
+      "painted": "2026-12-29T07:02:19Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -10247,8 +10289,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },
@@ -10553,11 +10595,11 @@
       "saved": "png"
     },
     "card/turnblade": {
-      "seed": 2085295868,
-      "prompt": "dark_fantasy_illustration A close view of a sword held slanting with its point down, the flat of its blade catching the leaf-shaped head of a thrusting spear and turning it aside, so that the spear slides harmlessly past a chain-mail hip, on a forest road among bare birches, with fallen leaves underfoot and pale gold afternoon light between the trunks. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Deft and unhurried: a small turn of the wrist. Soft gold light on the two blades. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
-      "subject": "a sword held slanting with its point down, the flat of its blade catching the leaf-shaped head of a thrusting spear and turning it aside, so that the spear slides harmlessly past a chain-mail hip",
-      "setting": "on a forest road among bare birches, with fallen leaves underfoot and pale gold afternoon light between the trunks",
-      "mood": "Deft and unhurried: a small turn of the wrist. Soft gold light on the two blades.",
+      "seed": 2085295869,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a slim hooded man in a green cloak standing sidelong and upright, his longsword held slanting before him with its point down, and two paces past him a heavy man in a brown coat stumbling forward over his own long spear, its point run into the turf, on a bare green sheep hill, with the pale line of the sea far off, under a clear bright blue sky with small white clouds. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Deft and unhurried: a small turn of the wrist, and the thrust goes by. Clear bright daylight. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a slim hooded man in a green cloak standing sidelong and upright, his longsword held slanting before him with its point down, and two paces past him a heavy man in a brown coat stumbling forward over his own long spear, its point run into the turf",
+      "setting": "on a bare green sheep hill, with the pale line of the sea far off, under a clear bright blue sky with small white clouds",
+      "mood": "Deft and unhurried: a small turn of the wrist, and the thrust goes by. Clear bright daylight.",
       "model": "flux1-dev",
       "files": {
         "unet_name": "flux1-dev.safetensors",
@@ -10575,17 +10617,19 @@
         "scheduler": "simple"
       },
       "paint": [
-        1024,
-        1024
+        1152,
+        864
       ],
-      "painted": "2026-12-28T19:36:40Z",
+      "shot": "deed",
+      "for": "card/turnblade",
+      "painted": "2026-12-29T06:55:52Z",
       "keep": [
         768,
-        768
+        576
       ],
       "original": [
-        1024,
-        1024
+        1152,
+        864
       ],
       "whole": false,
       "cut": {
@@ -10597,8 +10641,8 @@
       "kept": [
         0,
         0,
-        1024,
-        1024
+        1152,
+        864
       ],
       "saved": "png"
     },

@@ -1,0 +1,107 @@
+{
+  "_note": "Prompts changed on the page of Gravitas Art Studio. An entry here wins over the files in prompts/. Same shape as those files.",
+  "card/cutcover": {
+    "subject": "a soldier in a closed iron helmet crouched behind a long kite-shaped shield that covers the body from chin to knee, the sword arm swinging a level cut out over the upper edge of the shield",
+    "setting": "on a windy heath road, with a dark rank of spearmen dim behind under a clear cold morning sky streaked with thin cloud",
+    "mood": "Drilled and dependable, the old way that works. Steel and scuffed wood in clear morning light.",
+    "shot": "deed",
+    "who": "many",
+    "light": "clear"
+  },
+  "card/feint": {
+    "subject": "a sword seen from over its wielder's shoulder, checked halfway through a high cut and already dipping low, while the shadowed foe in front throws his shield up above his head to meet the blow and leaves his whole body open",
+    "setting": "on a village green ringed by dim thatched roofs, in flat silver morning light under high thin cloud",
+    "mood": "Cunning and cool: he guards the cut that never comes. Even silver daylight.",
+    "shot": "deed",
+    "who": "two",
+    "light": "overcast"
+  },
+  "card/finishit": {
+    "subject": "two peasant levy men in quilted linen coats, one on his knees with his bare head bowed, the other standing three paces off with a sword hanging at his side, its point to the ground",
+    "setting": "among the charred beams and ash of a burnt village, in thin rain, with the last dull red of dusk low behind them",
+    "mood": "Grim and quiet: the fight is already over. A thin red light edges two dark shapes.",
+    "shot": "deed",
+    "who": "two",
+    "light": "dusk"
+  },
+  "card/guard": {
+    "subject": "a man in a rust-red hood crouched behind one large wooden shield that stands upright on the earth before him and hides all of him but his hood and his watchful eyes, three broken arrows standing in its boards",
+    "setting": "in the open gateway of a small timber fort, seen from the front, with the log palisade at either side, in thin cold first light under a pale yellow dawn sky",
+    "mood": "Steady and stubborn: it has held, and it will hold. Thin, cold morning light on scarred wood.",
+    "shot": "detail",
+    "who": "one",
+    "light": "dawn"
+  },
+  "card/halfsword": {
+    "subject": "a knight in dented plate armour, bareheaded and grey-haired, holding one longsword level before his chest, his right gauntlet on the grip and his left gauntlet closed round the middle of the blade",
+    "setting": "on trampled stubble, with the leaning tents of a broken camp dim behind him under a low amber evening sky",
+    "mood": "Close, careful and deadly: one hand on the grip, one on the blade. Low amber light on grey steel.",
+    "shot": "sign",
+    "who": "one",
+    "light": "low sun"
+  },
+  "card/inandout": {
+    "subject": "a lean man in a short brown cloak springing lightly backwards on his toes, his short sword still stretched out before him, and three paces off a heavy man in a grey coat looking down in surprise at a small red cut in his sleeve",
+    "setting": "on the wet sand of a wide tidal shore, with one line of running footprints going in and one coming out between them, under a pale gold dawn sky with thin cloud",
+    "mood": "Quick and careful: in, a cut, and out again. Clear gold light from low over the sea.",
+    "shot": "through",
+    "who": "two",
+    "light": "dawn"
+  },
+  "card/lunge": {
+    "subject": "a hooded swordsman seen from the side at the full stretch of a lunge, front knee bent deep and back leg straight, the arm and the narrow sword one long level line, its point striking the chest of a shadowed foe",
+    "setting": "on a raised causeway between flooded fields, with bare willows behind and a dull red dusk mirrored in the water",
+    "mood": "Swift and committed. The last red light runs down the whole length of the blade.",
+    "shot": "deed",
+    "who": "two",
+    "light": "dusk"
+  },
+  "card/overhand": {
+    "subject": "a big bearded man in a brown leather jerkin at the top of a great overhand blow, his back arched and his feet wide apart, one long axe raised high over his head in both hands",
+    "setting": "on a low hilltop, with the broken spars of a burnt barn at one side and a bare slope at the other, against a flat red dusk sky",
+    "mood": "Heavy and certain: it is about to come down. A dark shape against deep red light.",
+    "shot": "back",
+    "who": "one",
+    "light": "dusk"
+  },
+  "card/pommel": {
+    "subject": "the heavy round iron pommel of a sword driven straight at the viewer, very large and near, a leather-gloved hand closed round the grip behind it, and behind the hand, smaller and dimmer, the scowling bearded man in a brown coat who wields it",
+    "setting": "in a tavern yard at closing time, with stacked benches and a half-open door behind him, by the light of one hanging lantern",
+    "mood": "Short and ugly: not every blow needs the sharp end. Warm lantern light on worn iron.",
+    "shot": "detail",
+    "who": "one",
+    "light": "fire"
+  },
+  "card/press": {
+    "subject": "a broad man in a rust-red hood and a quilted coat walking forward with one long spear levelled before him, and beyond its point a man in a dark blue coat backed against a wall of logs, both his empty hands held up",
+    "setting": "at the foot of a fort palisade on trampled straw, with the sharpened stakes running away at either side, in low yellow evening sun",
+    "mood": "Relentless and hard: he has nowhere left to go. Low evening light and long shadows.",
+    "shot": "above",
+    "who": "two",
+    "light": "low sun"
+  },
+  "card/quick": {
+    "subject": "a thin youth in a patched brown hood reaching sideways to lift a silver cup from the end of a market stall, his eyes turned the other way, while the stout stallkeeper in a yellow apron stands with her back to him, stretching up to a high shelf",
+    "setting": "under a striped awning in a village market, with baskets of apples and the dim shapes of buyers behind, on a clear bright morning",
+    "mood": "Light and shameless: fast hands find things. Bright sun beyond the shade of the awning.",
+    "shot": "deed",
+    "who": "two",
+    "light": "clear"
+  },
+  "card/shieldarm": {
+    "subject": "a left arm in a chain-mail sleeve, seen from the side, driving a long shield down and across so that its pointed foot stops an enemy's low sword cut aimed at the knees, the arm locked straight and the shoulder set behind it",
+    "setting": "in the front rank of a battle line, with the legs and shield rims of neighbours at either hand, on trampled stubble under a hard bright sky of high pale cloud",
+    "mood": "Dogged and uncomplaining: the dull work, done again. Hard, even daylight on dented wood.",
+    "shot": "detail",
+    "who": "many",
+    "light": "clear"
+  },
+  "card/takestock": {
+    "subject": "a helmeted head and one shoulder seen close from behind, looking out over the rim of a raised shield across a field where a few dark figures still stand among many fallen",
+    "setting": "on a battlefield in drifting smoke, with broken banners far off under an orange evening sky",
+    "mood": "A pause to count and think, wary and clear-headed. Low orange light through the smoke.",
+    "shot": "trace",
+    "who": "one",
+    "light": "low sun"
+  }
+}
