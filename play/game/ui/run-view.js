@@ -174,7 +174,7 @@ function start(el, opts) {
   const statsRow = (m, b, deck) => `<div class="stats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}.${deck ? ' Select this to see every card.' : ''}` }, deck ? 'deck' : null)}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>`;
   const journalBtn = () => { const n = heldNow().length; return K.btn(`Journal${n ? ` <b class="n">${n}</b>` : ''} <span class="key">J</span>`, { quiet: true, attrs: 'data-do="journal"' }); };
   function side() { const m = S.me, b = R.burdens(S).length, cap = m.followers.length + Math.max(0, R.room(S));
-    return `<aside class="rv-side"><div class="whoami">${fig(m.fig, 1)}<div class="meinfo"><div class="t-name who">${nameOf(m)}</div><div class="t-label">Schools</div><div class="schools">${m.schools.map(schoolBadge).join('')}</div></div></div>
+    return `<aside class="rv-side"><div class="whoami">${fig(m.fig, 1, { of: 'hero/' + m.hero })}<div class="meinfo"><div class="t-name who">${nameOf(m)}</div><div class="t-label">Schools</div><div class="schools">${m.schools.map(schoolBadge).join('')}</div></div></div>
       ${healthRow(m)}<div class="scroll">
       ${nerveRow(m)}
       ${statsRow(m, b, true)}
@@ -187,7 +187,7 @@ function start(el, opts) {
   function characterSheet(still) { const m = S.me, b = R.burdens(S).length, cap = m.followers.length + Math.max(0, R.room(S));
     const school = s => { const C = D.schools[s] || { name: s }; return `<div class="sch">${schoolBadge(s)}<div><b>${esc(C.name)}</b><span>${esc(C.line || '')}</span></div></div>`; };
     const trait = t => { const G = D.traits[t] || { name: t }, c = cardsOf(G)[0]; return `<div class="ctrait"><span class="trait"${K.tip(Object.assign({ rvTrait: t }, c ? { card: c } : null))}>${ic('trait')}${esc(G.name)}</span>${K.lines(G.text || '', { tips: false })}</div>`; };
-    return K.sheet({ title: esc(m.name), sub: 'Your character', style: 'width:1080px', body: `<div class="rv-char"><div class="cleft">${fig(m.fig, 2)}${healthRow(m)}${nerveRow(m)}${statsRow(m, b, !still)}</div>
+    return K.sheet({ title: esc(m.name), sub: 'Your character', style: 'width:1080px', body: `<div class="rv-char"><div class="cleft">${fig(m.fig, 2, { of: 'hero/' + m.hero })}${healthRow(m)}${nerveRow(m)}${statsRow(m, b, !still)}</div>
       <div class="cright"><h3>Schools</h3><div class="cschools">${m.schools.map(school).join('')}</div>
         <h3>Attributes</h3><div class="attrs">${Object.keys(R.ATTRS).map(a => `<span class="attr"${K.tip(attrTip(a))}>${ic(a)}<i>${esc(attrName(a))}</i><b>${m.attr[a] || 0}</b></span>`).join('')}</div>
         ${m.traits.length ? `<h3>Traits</h3><div class="ctraits">${m.traits.map(trait).join('')}</div>` : ''}
@@ -327,7 +327,7 @@ function start(el, opts) {
     return `<p class="rvm-day"><b>Day ${S.map.day}.</b> <span class="term"${K.tip(strongTip())}>${esc(T.text)}</span></p>${L ? `<p class="rvm-land">You stand in <b>${esc(L.name)}</b>.</p>${landState(st)}` : ''}${again}`; }
   // The character while the map is open: a strip in the corner of the map. The whole sheet opens with C, or from the portrait.
   function strip() { const m = S.me, b = R.burdens(S).length, st = R.standing(S), L = st && st.land, law = L && L.law, P = L && D.places[L.kind];
-    return `<div class="rv-strip"><button type="button" class="sface" data-do="character"${K.tip({ h: m.name, k: 'Your character', t: 'Select this, or press C, to see your attributes, your gear, and your followers.' })}>${fig(m.fig, .5)}</button>
+    return `<div class="rv-strip"><button type="button" class="sface" data-do="character"${K.tip({ h: m.name, k: 'Your character', t: 'Select this, or press C, to see your attributes, your gear, and your followers.' })}>${fig(m.fig, .5, { of: 'hero/' + m.hero })}</button>
       <div class="swho"><div class="sname"><span class="t-name">${nameOf(m)}</span><span class="schools">${m.schools.map(schoolBadge).join('')}</span></div>${healthRow(m)}${nerveRow(m)}</div>
       <div class="sstats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}. Select this to see every card.` }, 'deck')}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>
       ${law && law.name ? `<div class="slaw"><span class="t-label">The law of this land</span><b class="term"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${esc(law.name)}</b><i>${esc(L.name)}</i></div>` : ''}
