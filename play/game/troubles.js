@@ -95,9 +95,12 @@ function cutShort(C, T, day) { if (day >= T.over) return T; const t = TUNE, last
 const build = (C, T, tw) => { BUILD[T.kind](C, T, tw || null); return tw && tw.over != null ? cutShort(C, T, tw.over) : T; };
 
 const CHRON = new WeakMap();
-function chronicle(W, seed) { let m = CHRON.get(W); if (!m) CHRON.set(W, m = new Map()); let C = m.get(seed); if (C) return C; if (m.size > 3) m.clear();
+// the numbers a run began with (data/troubles.js, BEGUN)
+const TUNED = { [DATA.BEGUN.now]: Object.fromEntries(Object.keys(DATA.BEGUN[1]).map(k => [k, TUNE[k]])), 1: DATA.BEGUN[1] }; let tuned = DATA.BEGUN.now;
+const asBegun = n => { n = TUNED[n] ? n : 1; if (n !== tuned) { if (tuned === DATA.BEGUN.now) for (const k in TUNED[tuned]) TUNED[tuned][k] = TUNE[k]; Object.assign(TUNE, TUNED[n]); tuned = n; } };
+function chronicle(W, seed) { let m = CHRON.get(W); if (!m) CHRON.set(W, m = new Map()); const key = seed + '/' + tuned; let C = m.get(key); if (C) return C; if (m.size > 3) m.clear();
   C = { W, seed: seed >>> 0, g: geoOf(W), list: [], next: { day: TUNE.opening > 0 ? -TUNE.opening : TUNE.first, gap: TUNE.gap, bag: [], fills: 0, k: 0, open: TUNE.opening > 0 }, busy: { wars: new Map(), struck: new Map(), lands: new Map(), fairs: new Map() }, nat: [], turned: null, key: '', idx: null, byId: new Map() };
-  C.reach = day => reach(C, day); C.turn = turned => turn(C, turned); m.set(seed, C); return C; }
+  C.reach = day => reach(C, day); C.turn = turned => turn(C, turned); m.set(key, C); return C; }
 // Where and when troubles begin. Each begins by its own cause, from the dice of its own number; what stood before it is reckoned by the
 // natural course of the earlier ones (C.nat), so that turning one trouble moves no other.
 function reach(C, until) { const t = TUNE, N = C.next, W = C.W, g = C.g, B = C.busy, S = W.sites, busy = (m, key, d) => m.get(key) > d; let grew = false;
@@ -203,7 +206,7 @@ function nextOf(C, T, n, today, tw) { const t = TUNE, e = T.ev[n], W = C.W, f = 
 //   lay: { sites: { [site]: service }, lands: { [land]: realm } } (what the traveller knows has changed on the map: settled sites, lands under another realm).
 function living(E) {
   const FOES = () => E.Fight.FOES, LAND = () => E.D.land, slotsOf = M => M.slots || (M.slots = {}), ranOf = M => M.ran || (M.ran = []), heardOf = M => M.heard || (M.heard = {}), turnedOf = M => (M.troubles && M.troubles.turned) || {};
-  const chron = S => { const M = S.map, C = chronicle(E.base(S), M.run); C.turn(M.troubles ? M.troubles.turned : null); return C.reach(M.day); };
+  const chron = S => { const M = S.map; asBegun(M.tune); const C = chronicle(E.base(S), M.run); C.turn(M.troubles ? M.troubles.turned : null); return C.reach(M.day); };
   const isSlot = k => k === 'fight' || k === 'elite', bump = (S, k) => { S.stats[k] = (S.stats[k] || 0) + 1; };
   const SLOT_RULE = `The enemy you beat here never holds this site again.\nAfter ${SLOTS.wait[0]} to ${SLOTS.wait[1]} days someone else may take it: the people of a trouble that stands in this land, another enemy of this land, peaceful folk, or nobody. In a land with more emptied sites this takes longer, and peaceful folk come more often.\nAn enemy that broke and ran goes to ground at another site, in this land or the next. Met again it is ${plural(SLOTS.ran.up, 'level')} stronger. It comes back at most ${plural(SLOTS.ran.times, 'time')}.`;
 

@@ -367,7 +367,8 @@ town, a land, or a pair of realms is left alone for 40 days after its trouble en
   healer that stands alone is never touched.
 - **Rolled, not laid down whole.** The order of the stages is fixed and shown. How long a stage lasts is a span, and how the last stage
   ends is a chance; both are rolled from the seed of the run and the number of the trouble (`chronicle(W, seed)`; each trouble has 48
-  numbers of its own, and each roll its own place among them). A saved run keeps no roll and no course.
+  numbers of its own, and each roll its own place among them). A saved run keeps no roll and no course. It does keep which set of numbers
+  it began with (`S.map.tune`; `BEGUN` in `data/troubles.js`), so that a change of the pace or the lengths moves no war of a run that is under way.
 - **The hook for later steps:** `Run.Troubles.turn(S, id, { len: { stage: days }, odds: { chance: +/- }, end: { chance: true | false } })`
   sets the length of a stage, shifts a chance, or decides it, for one trouble. It is kept in `S.map.troubles.turned`. No other trouble
   moves when one is turned: who is left alone, and for how long, goes by the course each trouble had before anyone turned it. The deeds

@@ -39,6 +39,10 @@ const TUNE = {
   lines: 4            // a sheet shows at most this many tidings; the Journal holds them all
 };
 
+// A run keeps the troubles it began with. They are worked out anew from its seed each time, so a run begun before the numbers changed (no S.map.tune) goes on by the old ones.
+// Whoever changes a number that says when or how long a trouble is: raise `now`, and put the old numbers here.
+const BEGUN = { now: 2, 1: { gap: 3, bag: ['fever', 'harvest', 'war', 'fair'], wars: 2, siege: [9, 15], lasts: [8, 12] } };
+
 // ---- an emptied site (a slot), and an enemy that broke and ran ----
 const SLOTS = {
   wait: [8, 14],      // days until the land may fill an emptied site
@@ -124,6 +128,6 @@ const AGAIN = {
     'the-pack': ['*They have followed you for days. Fewer than before, and hungrier.*'] }
 };
 
-const api = { TUNE, SLOTS, KINDS, STAGES, RUMOUR, AGAIN };
+const api = { TUNE, BEGUN, SLOTS, KINDS, STAGES, RUMOUR, AGAIN };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TroublesData = api;
 })(typeof self !== 'undefined' ? self : this);

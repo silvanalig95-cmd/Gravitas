@@ -32,6 +32,11 @@ const BOLD = new Set(Object.entries(data.glossary).flatMap(([k, g]) => [k, g.nam
 const strongest = S => { S.me.attr = { might: 6, finesse: 6, wits: 6, will: 6, presence: 6 }; }, weakest = S => { S.me.attr = { might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }; };
 const NO = X0 => ({ prep: weakest, ...X0 }), YES = X0 => ({ prep: strongest, ...X0 });
 
+// ---- 0a. a run begun before the numbers of the troubles changed goes on by the old ones ----
+{ const B = require('./data/troubles.js').BEGUN, N = fresh(9), O = save(N); eq(N.map.tune, B.now, 'a new run is marked with the numbers it began with'); delete O.map.tune; N.map.day = O.map.day = 90; const list = S => L.chron(S).list.map(t => `${t.id}${t.kind}${t.born}`).join(), n0 = list(N), o0 = list(O);
+  const o = L.chron(O).list, gaps = o.slice(2).map((t, i) => t.born - o[i + 1].born); ok(n0 !== o0 && Math.min(...gaps) >= B[1].gap && o.filter(t => t.kind === 'fair').length < L.chron(N).list.filter(t => t.kind === 'fair').length, 'the old run keeps the old pace and the old bag');
+  ok(list(N) === n0 && list(O) === o0 && list(N) === n0, 'the two may be asked in turn'); L.chron(N); ok(T.TUNE.gap === 2 && T.TUNE.wars === 3, 'the numbers of today are back'); part('A run keeps the troubles it began with'); }
+
 // ---- 0. what a kept errand and a beaten lord are told for ----
 { const S = fresh(5); let o = null; for (const s of R.world(S).sites) { if (!s || s.kind !== 'town' || o) continue; quiet(S); R.jump(S, s.id, true); for (let i = 0; i < 9 && S.modal && S.modal.kind !== 'town'; i++) S.modal = S.queue.shift() || null; if (S.modal && S.modal.kind === 'town' && R.board(S)) o = R.boardOf(S, s.id).offers.map((v, j) => ({ v, j })).find(x => !x.v.off && x.v.tier != null && R.ERRANDS.kinds[x.v.kind].keep === 'arrive') || null; }
   ok(o && o.v.tells === H.RENOWN.promise && o.v.says.reward.endsWith(`Your Renown rises by ${o.v.tells}.`), 'the board says that a kept errand is told on'); ok(R.take(S, o.j), 'the errand is promised'); const e = S.map.errands[0], n0 = R.renown(S); S.map.day++; quiet(S); R.jump(S, e.to, true); const M = [S.modal].concat(S.queue).find(m => m && m.kept === e.id);
