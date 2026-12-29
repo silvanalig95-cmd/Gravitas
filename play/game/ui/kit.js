@@ -593,7 +593,9 @@ function stone() { if (stoned) return; stoned = true; if (typeof document === 'u
     document.documentElement.style.setProperty('--tx-stone', `url(${c.toDataURL('image/png')})`); } catch (e) {} }
 // The gem sits in a notch of the border: the inner rule lifts into a point over it, and the stone hangs into the channel between the rules.
 // Each rarity has a stone of its own cut, and it grows with the rarity: a common card has a plain iron stud, an uncommon one a stone of four
-// facets, a rare one a table cut into it, a legendary one a star of eight with two studs on the rule, and a mythic one three opals.
+// facets, a rare one a table cut into it. From there on a setting grows to the sides and not upwards, so that it stays clear of the words above it
+// (no setting rises higher than the one of an uncommon card): a legendary card has a long stone and a row of small ones at each side, and a mythic
+// one a long opal between two shorter ones, with a row of small stones beyond them.
 function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
   const stone = (x, h, off, cls) => { const cy = base - h, pk = r2(cy - h - off), f = r2(18.5 - pk);
     return { f, mask: `<path class="s-mask" d="M${r2(x - f + .5)} 19.4V18L${x} ${r2(pk - .3)}L${r2(x + f - .5)} 18V19.4Z"/>`, bez: `<path class="s-bez" d="M${r2(x - f)} 18.5L${x} ${pk}L${r2(x + f)} 18.5"/>`,
@@ -603,13 +605,22 @@ function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
   const cut = (x, cy, h, cls) => { if (t === 0) return dia(x, cy, h, 'g4') + dia(x, cy, h - 1.1, 'g0') + `<path class="gl" d="M${r2(x - h + 1.9)} ${cy}L${x} ${r2(cy - h + 1.9)}"/>`;
     if (t === 1 || cls) return four(x, cy, h) + (cls ? '' : `<path class="gl" d="M${r2(x - h + 1.4)} ${cy}L${x} ${r2(cy - h + 1.4)}"/>`);
     const k = r2(h * .5); if (t === 2) return four(x, cy, h) + dia(x, cy, k, 'gt') + `<path class="gl" d="M${r2(x - k + .6)} ${cy}L${x} ${r2(cy - k + .6)}"/>`;
-    // a star of eight: from the middle, light and dark by turns
-    const o = [[0, -h], [h / 2, -h / 2], [h, 0], [h / 2, h / 2], [0, h], [-h / 2, h / 2], [-h, 0], [-h / 2, -h / 2]].map(([a, b]) => [r2(x + a), r2(cy + b)]), tone = ['g1', 'g3', 'g2', 'g4', 'g3', 'g4', 'g2', 'g1'];
-    return o.map((p, i) => { const q = o[(i + 1) % 8]; return `<path class="${tone[i]}" d="M${x} ${cy}L${p[0]} ${p[1]}L${q[0]} ${q[1]}Z"/>`; }).join('') + dia(x, cy, r2(h * .34), 'gt'); };
-  const stud = x => `<path class="s-stud" d="M${r2(x)} 16l2.5 2.5l-2.5 2.5l-2.5 -2.5Z"/>`;
-  const m = stone(cx, [4.6, 5.6, 6.8, 8, 8.4][t], 4.24), parts = [m];
-  if (t === 4) { const d = m.f + 11.5; parts.push(stone(r2(cx - d), 4, 3.54, 'side'), stone(r2(cx + d), 4, 3.54, 'side')); }
-  return `<svg class="c-set" viewBox="0 -4 64 28" width="64" height="28">${parts.map(p => p.mask).join('')}${parts.map(p => p.bez).join('')}${t === 3 ? stud(cx - m.f - 7) + stud(cx + m.f + 7) : ''}${parts.map(p => p.gem).join('')}</svg>`; }
+    return ''; };
+  const svg = (...a) => `<svg class="c-set" viewBox="0 -4 64 28" width="64" height="28">${a.join('')}</svg>`;
+  if (t < 3) { const m = stone(cx, [4.6, 5.6, 6.6][t], 4.24); return svg(m.mask, m.bez, m.gem); }
+  // a long stone: six-sided, w to each side and h up and down, with a table cut into it; its bezel keeps the same distance from it all round
+  const hex = (x, cy, w, h) => [[x - w, cy], [x - w + h, cy - h], [x + w - h, cy - h], [x + w, cy], [x + w - h, cy + h], [x - w + h, cy + h]].map(([a, b]) => [r2(a), r2(b)]), P = l => 'M' + l.map(q => q.join(' ')).join('L') + 'Z';
+  const long = (x, w, h, tones, table) => { const cy = base - h, pk = r2(cy - h - 3), f = r2(w + 18.5 - cy + 4.24), g = r2(w - (cy - pk) + 4.24), o = hex(x, cy, w, h), i = hex(x, cy, w - h * .92, h * .46);
+    const face = o.map((q, k) => `<path class="${tones[k]}" d="${P([q, o[(k + 1) % 6], i[(k + 1) % 6], i[k]])}"/>`).join(''), third = r2((w - h * 1.4) / 3), tb = table.length > 1
+      ? table.map((c, k) => { const y0 = r2(cy - h * .46), y1 = r2(cy + h * .46), n = table.length, at = (e, d) => r2(clampX(x - third * 1.9 + e * (third * 3.8 / n) + d)), clampX = v => Math.max(i[1][0], Math.min(i[2][0], v)); return `<path class="${c}" d="${P([[k ? at(k, 1.6) : i[1][0], y0], [k < n - 1 ? at(k + 1, 1.6) : i[2][0], y0], ...(k < n - 1 ? [[at(k + 1, -1.6), y1]] : [i[3], i[4]]), ...(k ? [[at(k, -1.6), y1]] : [i[5], i[0]])])}"/>`; }).join('') : `<path class="${table[0]}" d="${P(i)}"/>`;
+    return { f, mask: `<path class="s-mask" d="M${r2(x - f + .5)} 19.4V18L${r2(x - g)} ${r2(pk - .3)}H${r2(x + g)}L${r2(x + f - .5)} 18V19.4Z"/>`, bez: `<path class="s-bez" d="M${r2(x - f)} 18.5L${r2(x - g)} ${pk}H${r2(x + g)}L${r2(x + f)} 18.5"/>`,
+      gem: `<g class="s-gem">${face}${tb}<path class="gl" d="M${r2(o[1][0] + 1)} ${r2(cy - h + 1.1)}H${r2(x + w * .1)}"/></g>` }; };
+  // a low step of the rule at both sides of the stones: from a to b (from the middle), with small stones in the channel under it
+  const step = (a, b, xs) => [-1, 1].map(d => { const X = v => r2(cx + d * v); return { mask: `<path class="s-mask" d="M${X(a)} 19.4V15.4H${X(b - 3.4)}L${X(b)} 18.8V19.4Z"/>`, bez: `<path class="s-bez" d="M${X(a)} 14.6H${X(b - 3.9)}L${X(b)} 18.5"/>`,
+    gem: xs.map(([v, h]) => `<g class="s-gem side">${four(X(v), 19.6, h)}</g>`).join('') }; });
+  const L = t === 3 ? [long(cx, 15, 4.7, ['g1', 'g1', 'g2', 'g4', 'g4', 'g3'], ['gt'])] : [long(cx, 17, 4.7, ['g1', 'g2', 'g1', 'g4', 'g3', 'g3'], ['o1', 'o2', 'o3', 'o4']), long(cx - 38, 7.4, 3.4, ['g2', 'g1', 'g2', 'g3', 'g3', 'g3'], ['gt']), long(cx + 38, 7.4, 3.4, ['g2', 'g1', 'g2', 'g3', 'g3', 'g3'], ['gt'])];
+  const S = t === 3 ? step(17, 60, [[30, 3], [40, 2.5], [49, 2]]) : step(44, 84, [[58, 2.8], [67, 2.3], [75, 1.8]]), all = [...S, ...L];
+  return svg(all.map(p => p.mask).join(''), S.map(p => p.bez).join(''), L.map(p => p.mask + p.bez).join(''), all.map(p => p.gem).join('')); }
 
 // The line under a card's name. Cards are shown at any size and place, so a line of one point falls between two rows of screen pixels on some cards and
 // looks thicker there. Once cards have been drawn and stand still, each line is made as high as whole screen pixels and moved by less than one onto them.
