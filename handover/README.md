@@ -38,6 +38,33 @@ Written down as they came, so that any model can continue. Visual work first, be
 7. **More cards.** First bring designed cards that are not in the build yet up to today's rules (compare what changed in the design rules, no deep review). Then a separate job: new cards, new schools, new mechanics, for the player and for enemies.
 8. The laws of the lands are "sometimes a bit weird"; left alone for now.
 
+### State of these requests (29 December, late)
+
+- **1, done.** The designer chose draft E, full art: the painting fills the whole card, a dark plate rises from the foot and is as tall as its words, cost and
+  kind sit in the two upper corners. Code: `card()` in `ui/kit.js`, "FULL ART" in `ui/kit.css`. A landscape painting is cut around its subject
+  (`data/card-focus.json`, one number per card; a card painted anew in 4:5 does not need it). New card pictures are painted 896 by 1120 (`style.json`,
+  class `card`). In the playable.
+- **2, done.** Sizes come from `layout()` in `ui/fight-view.js`.
+- **3 to 6, in work.** Built in a separate copy of the tree, then merged by a three-way merge. The ground, the towns, the names and the realms stay; roads and
+  the small sites are laid anew by a step at bake time.
+- **7, in work.** Two jobs: the port of about 200 designed cards and 5 characters (its own git worktree under `.claude/worktrees`, merge by hand: mind the two
+  blocks before "write" in `data/build.js`), and the design of new schools, card kinds and mechanics (`design/cards/next/`, a pitch for the designer first).
+- **All art in the Studio, in work.** `make-assets.js` lists 793 pictures. 399 had no prompt; they are being written into new files in
+  `art/studio/data/prompts/` (`cards-foe-*.json`, `cards-trophies.json`, `events.json`, `people.json`, `sites.json`, `screens.json`). After them: show event
+  scenes, sites and full screens in the game (`Kit.picture('event', id)` and so on), and mind that one version of the web playable holds at most 512
+  files (420 now), so pictures have to be bundled there.
+
+Further requests of that evening:
+
+9. **The fight as a duel.** The designer likes that a fight is attack against defence, and wants it as engaging, challenging and varied as possible. The enemy
+   plays one or two cards a round, the player often many: keep the enemy's few actions weighty. New kinds of cards wanted: spells, primal nature, curses,
+   follower cards that really bring someone into the fight, enchantments that stay on the field.
+10. **Places that remember you.** Coming back to a place, a shop must still sell and a town's services must still be there. Review every kind of site and event:
+    what can be repeated at once, what returns after some time (new goods, bandits back, something else going on), what is over for good, and how
+    the map and the panel show it. After the difficulty job (same files: `run.js`, `land.js`, `ui/run-view.js`).
+11. **Fleeing (low priority).** An enemy may escape, but the player needs a say: a chance, a roll, or something to do against it, and the option to let
+    it go. After the port (same file: `fight.js`).
+
 ## State of each task
 
 | Task | State | Note |
@@ -47,8 +74,8 @@ Written down as they came, so that any model can continue. Visual work first, be
 | Symbols for schools and mechanics; effect lines | **Done and committed**. Drawings in `drafts/symbols/symbols.js`, written into the kit by `to-kit.js`; how texts are marked stands in `play/game/WORDING.md` | `handover/symbols-and-effect-lines.md` (background) |
 | World bible; lore referenced in cards | First draft written: `design/world/LORE.md` and `NAMES.md`. Waits for the designer's choices (section 10 of `LORE.md`), then names and flavour go into the data and the picture prompts | `handover/world-bible.md` (background; the two files replace its working decisions) |
 | Enemy rounds, answers to long turns, Backstab | **Done and committed** (a732dac, 4586cfc, b3c45ff) | section below |
-| Art Studio 0.3.0 | **Done and committed**; not yet run on Windows | section below |
-| Card picture prompts for the schools beyond the common cards | Not started, waits for a trial | section below |
+| Art Studio 0.3.1 | **Done and committed**, in use by the designer | section below |
+| Card picture prompts | Player cards **done** (121 pictures judged good, 108 rewritten); enemy cards, events, people, sites, screens in work | "State of these requests" above |
 | Map follow-ups: fixed seats for named bosses, map names, removal of the old flow, thin pools | **Done and committed**; rules in `play/game/MAP.md` | section below: what is left |
 | Gathered small notes | Open | section below |
 
@@ -64,7 +91,7 @@ In progress, in this order:
 
 Steps 1 to 3 are committed (a01033f) and in the playable. Step 4 is in progress, together with blow, block and death on the Plate figure.
 
-Left for the run screens (`play/game/ui/run-view.js`, not the fight job's file): use the new kit calls `Kit.tile(kind, id, { size, tier, name })` for gear and follower tiles and `Kit.plate(kind, id, w, h, { name })` for place banners, and use the `saves` object `index.html` passes in instead of the screen's own save store. The card's picture window is now 192×144 card units, still four to three. The data holds no mythic gear, so mythic tiles were only checked with a forced tier.
+Left for the run screens (`play/game/ui/run-view.js`, not the fight job's file): use the new kit calls `Kit.tile(kind, id, { size, tier, name })` for gear and follower tiles and `Kit.plate(kind, id, w, h, { name })` for place banners, and use the `saves` object `index.html` passes in instead of the screen's own save store. The data holds no mythic gear, so mythic tiles were only checked with a forced tier.
 
 ## Enemy rounds (done; follow-ups)
 
@@ -72,19 +99,11 @@ All 69 enemies of the build but 3 play one card chosen from a small hand by a st
 
 The follow-ups are done as well (4586cfc): seven enemies answer a round of five or more cards, six late enemies draw one more card, no dead rounds, both of two Wind-ups follow through, Goad works on enemies without a deck. Rounds without an attack are 25% by a stricter count. Six enemies have none on purpose (Duellist, Oath-Breaker, Fen Lights, Mad Hermit, Mirror, Winter Pack). `foes.md` lists 78 of 252 rows outside their balance band.
 
-## Art Studio (0.3.0 done)
+## Art Studio (0.3.1 done)
 
 `art/studio/`: a Windows program (`app/GravitasArtStudio.exe`) with a page at `http://127.0.0.1:8830` that sends prompts to the designer's ComfyUI, keeps, replaces and names pictures, and writes `art/final/`. Version 0.2.0 adds several pictures per thing (one per card), PNG pictures made again from their originals, the kind of picture of a card, a style strength setting, a filter for prompts changed since painting, and tolerant handling of a slow ComfyUI. Its tests pass on Linux against a stand-in ComfyUI; the Windows program itself and a real ComfyUI could not be run here. `art/studio/GUIDE.md` is the designer's manual.
 
-First things for the designer to check on Windows: the footer says 0.3.0; "Cards: Common" offers "Paint these again (34)"; the ComfyUI box never turns red while a picture paints; the band for making older pictures again appears.
-
-The trial before more prompts are written: six cards (Strike, Guard, Hold Fast, Shove, Catch Your Breath, Second Wind) painted at style strength 1 and 0.8, to judge the new card prompts (twelve kinds of view, four to three; see `art/studio/data/WRITING.md`, section "Card pictures").
-
 **0.3, spare pictures** (done). A picture can be set aside as a spare, given to another card, or flagged "Make a card for this picture". Spares and their notes sync through git: `art/spare/<class>/<for-id>__<seed>` and the list `art/spare/spares.json` (every field is described in `art/studio/README.md`). After a sync, read that list: answer each `makeCard` wish by writing into `suggestions` (an existing card with a reason, or a new card with its rules), and touch no other field.
-
-## Card picture prompts beyond the common cards (not started)
-
-`art/studio/data/prompts/cards-common.json` (52 prompts) is rewritten to the new rules. The other card files still follow the old rules; `node art/studio/data/check-prompts.js --shots` lists them. Rewrite them after the designer has judged the trial. Open questions for the designer after the trial: 36 of the 52 common cards show no person and none shows a blow in progress, which is in tension with the wish that a picture show what the card's name says; whether the "sign" kind of picture is liked. Nine kinds of view lack the words "plain corners and lower edge" in their frame sentence in `style.json`.
 
 ## Map follow-ups
 
