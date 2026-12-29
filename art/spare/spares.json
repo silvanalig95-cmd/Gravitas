@@ -1,0 +1,73 @@
+{
+  "v": 1,
+  "note": "Spare pictures: pictures of the game that were set aside and may suit another thing. Written by Gravitas Art Studio. The key is the path of the picture under art/spare, without its ending. Others may write \"suggestions\" (a list of { \"id\": the thing it would suit, \"why\": the reason } or { \"newCard\": a name, \"does\": its rules, \"why\": the reason }); the page shows them. art/studio/README.md describes every field.",
+  "spares": {
+    "card/card/cleanstroke__2241291617": {
+      "file": "card/card/cleanstroke__2241291617.png",
+      "for": "card/cleanstroke",
+      "name": "Clean Stroke",
+      "class": "card",
+      "size": [
+        768,
+        768
+      ],
+      "setAside": "2026-12-29T06:54:08Z",
+      "from": "card/cleanstroke",
+      "note": "",
+      "makeCard": true,
+      "makeCardNote": "Moonlight Blade",
+      "suggestions": [],
+      "record": {
+        "seed": 2241291617,
+        "prompt": "dark_fantasy_illustration A close view of a slender sword at the end of one level sweeping cut that has sheared clean through the shaft of a spear held up to block it, the cut-off spearhead spinning in the air before a shadowed, startled spearman, among tall standing stones on a bare hill, under a clear night sky with a thin moon. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Effortless and exact: one bright line of moonlit steel, and no waste in it. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+        "subject": "a slender sword at the end of one level sweeping cut that has sheared clean through the shaft of a spear held up to block it, the cut-off spearhead spinning in the air before a shadowed, startled spearman",
+        "setting": "among tall standing stones on a bare hill, under a clear night sky with a thin moon",
+        "mood": "Effortless and exact: one bright line of moonlit steel, and no waste in it.",
+        "model": "flux1-dev",
+        "files": {
+          "unet_name": "flux1-dev.safetensors",
+          "clip_name1": "t5xxl_fp16.safetensors",
+          "clip_name2": "clip_l.safetensors",
+          "vae_name": "ae.safetensors"
+        },
+        "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+        "loraStrength": 1,
+        "settings": {
+          "steps": 28,
+          "cfg": 1,
+          "guidance": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple"
+        },
+        "paint": [
+          1024,
+          1024
+        ],
+        "painted": "2026-12-28T19:49:07Z",
+        "keep": [
+          768,
+          768
+        ],
+        "original": [
+          1024,
+          1024
+        ],
+        "whole": false,
+        "cut": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "kept": [
+          0,
+          0,
+          1024,
+          1024
+        ],
+        "saved": "png",
+        "for": "card/cleanstroke"
+      }
+    }
+  }
+}
