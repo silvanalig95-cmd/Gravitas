@@ -395,7 +395,8 @@ const nerve = (label, price) => ({ label, text: '**Nerve** [+1]', price, fx: [['
 const wound = (label, price, o) => Object.assign({ label, text: '**Wound** in your deck [-1!]', price, need: { burden: 'wound' }, fx: [['mend', 'wound', 1]] }, o);
 const lift = (label, id, name, price) => ({ label, text: `**${name}** in your deck [-1!]`, price, need: { burden: id }, fx: [['mend', id, 1]] });
 const remove = (label, price) => ({ label, text: 'Removes 1 card of your choice from your deck for the rest of the run\n> Not a **Burden**', price, fx: [['remove', { n: 1, burden: false }]], once: true });
-const upgrade = (label, price, type) => ({ label, text: `**Upgrade** 1 ${type === 'guard' ? '**Guard card**' : type ? `**${type}** card` : 'card'} of your choice`, price, fx: [['upgrade', type ? { n: 1, type } : { n: 1 }]], once: true });
+const upgrade = (label, price) => ({ label, text: '**Upgrade** 1 card of your choice', price, fx: [['upgrade', { n: 1 }]], once: true });
+const upgradeAny = (label, price) => ({ label, text: '**Upgrade** 1 random card', price, fx: [['upgrade', { n: 1, random: true }]], once: true });
 const hire = (label, id, name, price) => ({ label, text: `${name} joins you as a **follower**`, price, need: { room: true }, fx: [['follower', id]], once: true });
 const lamp = label => ({ label, text: 'You get the Hooded Lantern\n> It goes into your Pack slot\n> It is a light', price: 12, fx: [['gear', 'lantern']], once: true });
 const slow = label => ({ label, text: '_Your next fight:_ the enemy plays no card in round 1', price: 12, fx: [['carry', 'gateIdle', true]], once: true });
@@ -409,7 +410,7 @@ const SERVICES = byId('Service', [
       { label: 'The saw', text: 'Removes every **Wound** from your deck\n**Maximum Health** [-2]', price: 26, need: { burden: 'wound' }, fx: [['mend', 'wound', 'all'], ['max', -2]], once: true },
       { label: 'Sell blood', text: '**Health** [-6]\n**Coin** [+8]', price: 0, fx: [['body', -6], ['coin', 8]], once: true }] },
   { id: 'smith', name: 'The Smith', who: 'smith', line: 'Heat, hammer, water. He will not be hurried, and charges as if he were.',
-    offers: [upgrade('Temper', 20, 'attack'), upgrade('Planish', 20, 'guard'), { ware: 'gear', tier: [0, 2], slot: 'hand' }, { ware: 'gear', tier: [0, 2], slot: 'off' },
+    offers: [upgrade('Temper', 20), upgradeAny('Whatever is on top', 12), { ware: 'gear', tier: [0, 2], slot: 'hand' }, { ware: 'gear', tier: [0, 2], slot: 'off' },
       { label: 'The iron, since it is hot', text: '**Health** [-3]\n**Wound** in your deck [-1!]', price: 8, need: { burden: 'wound' }, fx: [['body', -3], ['mend', 'wound', 1]] }] },
   { id: 'trainer', name: 'The Master’s Yard', who: 'duelist', line: 'He teaches the way he was taught. He points to the scar.',
     offers: [upgrade('A lesson', 20),
@@ -427,10 +428,10 @@ const SERVICES = byId('Service', [
     offers: [heal('Broth', 8, 8), nerve('Something stronger', 6), { ware: 'gear', tier: [0, 1], slot: 'pack' }, { ware: 'card', tier: [0, 1] },
       hire('She comes along', 'camp-follower', 'The Camp Follower', 18)] },
   { id: 'armourer', name: 'The Armourer', who: 'smith', line: 'Sold by weight. He keeps a thumb on the scale.',
-    offers: [{ ware: 'gear', tier: [0, 2], slot: 'body' }, { ware: 'gear', tier: [0, 2], slot: 'off' }, { ware: 'gear', tier: [0, 1], slot: 'hand' }, upgrade('Straps and rivets', 20, 'guard'),
+    offers: [{ ware: 'gear', tier: [0, 2], slot: 'body' }, { ware: 'gear', tier: [0, 2], slot: 'off' }, { ware: 'gear', tier: [0, 1], slot: 'hand' }, upgrade('Straps and rivets', 20),
       hire('A squire without a knight', 'squire', 'The Squire', 20)] },
   { id: 'tinker', name: 'The Tinker', who: null, line: 'He mends what he can and sells what he cannot.',
-    offers: [{ ware: 'gear', tier: [0, 1] }, { ware: 'gear', tier: [0, 1], slot: 'pack' }, { ware: 'card', tier: [0, 1] }, upgrade('A blade ground', 20, 'attack'), remove('Scrap taken', 15)] },
+    offers: [{ ware: 'gear', tier: [0, 1] }, { ware: 'gear', tier: [0, 1], slot: 'pack' }, { ware: 'card', tier: [0, 1] }, upgrade('An hour at the grindstone', 20), remove('Scrap taken', 15)] },
   { id: 'hospice', name: 'The Hospice', who: 'abbess', line: 'A bed, bread, and your feet washed by somebody who does not ask your name.',
     offers: [heal('Bread and a bed', 15, 12, { once: true }), nerve('Feet washed', 5), wound('The infirmary', 14),
       { label: 'A week in the long ward', text: '**Health** up to your maximum\n**Nerve** up to your maximum', price: 28, fx: [['heal', 99], ['nerve', 9]], once: true },
@@ -455,7 +456,7 @@ const SERVICES = byId('Service', [
     offers: [{ label: 'A lesson', text: '1 attribute of your choice [+1]', price: 30, once: true,
         fx: [['pick', [{ label: 'Might', fx: [['attr', 'might', 1]] }, { label: 'Finesse', fx: [['attr', 'finesse', 1]] }, { label: 'Wits', fx: [['attr', 'wits', 1]] }, { label: 'Will', fx: [['attr', 'will', 1]] }, { label: 'Presence', fx: [['attr', 'presence', 1]] }]]] },
       { label: 'What she knows', text: 'You may add 1 of 3 **curse** cards to your deck', price: 14, fx: [['cards', { n: 3, tier: [0, 2], type: 'curse', school: 'any' }]] },
-      upgrade('Steep', 18, 'curse'),
+      upgrade('Steep', 18),
       { label: 'Give it here', text: 'Costs no **coin**\n**Health** [-3]\nRemoves 1 **Burden** of your choice from your deck', price: 0, need: { burden: 'any' }, fx: [['body', -3], ['remove', { n: 1, burden: 'only' }]], once: true },
       heal('A draught', 8, 8)] },
   { id: 'dew-pond', name: 'The Dew Pond', who: null, line: 'Clay-lined, older than the sheep. The water is cold enough to count your teeth.',
@@ -471,11 +472,11 @@ const SERVICES = byId('Service', [
     offers: [{ ware: 'gear', tier: [0, 1], slot: 'body' }, { ware: 'gear', tier: [0, 1], slot: 'feet' }, { ware: 'gear', tier: [1, 2] },
       { label: 'Furs', text: '**Maximum Health** [+2]\n**Health** [+2]', price: 16, fx: [['max', 2]], once: true }] },
   { id: 'charcoal-sled', name: 'The Charcoal Sled', who: 'charcoal-burner', line: 'He has not spoken since Lammas. The fire says what needs saying.',
-    offers: [heal('A warm hour', 6, 5), nerve('Hands to the fire', 5), upgrade('A point hardened in the coals', 20, 'attack'), remove('Fed to the fire', 15)],
+    offers: [heal('A warm hour', 6, 5), nerve('Hands to the fire', 5), upgrade('A point hardened in the coals', 20), remove('Fed to the fire', 15)],
     wants: 'A warm hour: in your next fight on the ice you draw 5 cards a round, as anywhere.' },
   { id: 'muster-field', name: 'The Muster Field', who: 'sergeant', line: 'A sergeant, a field, and the same six movements until your arms do them alone.',
     offers: [{ label: 'Shield drill', text: 'You may add 1 of 3 **Guard cards** to your deck', price: 14, fx: [['cards', { n: 3, tier: [0, 1], type: 'guard', school: 'any' }]] },
-      upgrade('Drilled until it holds', 20, 'guard'),
+      upgrade('Drilled until it holds', 20),
       { label: 'A season at the pell', text: '**Might** [+1]', price: 30, fx: [['attr', 'might', 1]], once: true },
       hire('A levy man is spared to you', 'levy-spearman', 'The Levy Spearman', 16)] },
   { id: 'farrier', name: 'The Farrier', who: null, line: 'Boots, straps, and an iron that is always hot.',

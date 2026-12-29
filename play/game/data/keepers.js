@@ -82,8 +82,8 @@ const TRADES = {
     broth: heal('Broth', 8, 8),
     dice: { label: 'Dice by the hearth', text: '_50 in 100:_ **Coin** [+8]\n_50 in 100:_ **Coin** [-6]', price: 0, need: { coin: 6 }, fx: [['chance', .5, [['coin', 8]], [['coin', -6]]]], once: true } } },
   smith: { name: 'A smith', offers: {
-    temper: upgrade('Temper', 20, 'attack'),
-    planish: upgrade('Planish', 20, 'guard'),
+    temper: upgrade('Temper', 20, null),
+    planish: { label: 'Whatever is on top', text: '**Upgrade** 1 random card', price: 12, fx: [['upgrade', { n: 1, random: true }]], once: true },
     hand: gear([0, 2], 'hand'),
     off: gear([0, 2], 'off'),
     body: gear([0, 2], 'body'),
@@ -102,7 +102,7 @@ const TRADES = {
     boy: hire('A boy who knows the town', 'gutter-boy', 'The Gutter Boy', 8, { some: 2 }),
     pedlar: hire('He walks your way', 'pedlar', 'The Pedlar', 20, { some: 3 }),
     mule: hire('A mule, sound enough', 'pack-mule', 'The Pack Mule', 14, { some: 3 }),
-    edge: upgrade('A blade ground', 20, 'attack'),
+    edge: upgrade('An hour at the grindstone', 20, null),
     scrap: remove('Scrap taken', 15) } },
   trainer: { name: 'A trainer', offers: {
     lesson: upgrade('A lesson', 20, null),
@@ -200,10 +200,12 @@ const KEEPERS = [
 
   // ---------------------------------------------------------------- smiths
   K('armourer', 'smith', 'Armourer', 'm', 'He raps your chest with a knuckle, listens, and names a price.', { stand: 'smith', tempers: ['grasping', 'fair'], more: ['garrison', 'city', 'high'],
-    twist: 'Guard cards and armour only. His best work upgrades a Guard card and raises your maximum Health.', always: ['planish', 'body'], from: ['off', 'squire'], n: 1,
+    twist: 'Guard cards and armour only. His best work upgrades a Guard card and raises your maximum Health.', always: ['body'], from: ['off', 'squire'], n: 1,
+    menu: [upgrade('Planish', 16, 'guard')],
     own: { label: 'Fitted to you', text: '**Upgrade** 1 **Guard card** of your choice\n**Maximum Health** [+2]\n**Health** [+2]', price: 30, fx: [['upgrade', { n: 1, type: 'guard' }], ['max', 2]], once: true } }),
   K('bladesmith', 'smith', 'Bladesmith', 'm', 'He has made one good sword. He is still looking at it.', { stand: 'duelist', want: 'trophy', wants: 'Takes a **trophy** for his best work.', tempers: ['fair', 'grasping'], more: ['east', 'city', 'town'],
-    twist: 'Attack cards and blades for coin. For a trophy he forges it into a weapon: 1 of 2 Rare pieces for the hand.', always: ['temper', 'hand'], from: ['iron', 'journeyman'], n: 1,
+    twist: 'Attack cards and blades for coin. For a trophy he forges it into a weapon: 1 of 2 Rare pieces for the hand.', always: ['hand'], from: ['iron', 'journeyman'], n: 1,
+    menu: [upgrade('Temper', 16, 'attack')],
     own: { label: 'Reforged', text: 'You may take 1 of 2 Rare or Legendary pieces of gear for the Hand slot', price: 0, pay: { k: 'trophy' }, fx: [['gears', { n: 2, tier: [2, 3], slot: 'hand' }]], once: true } }),
   K('old-master', 'smith', 'Old Master', 'm', 'His hands shake until he picks up the hammer.', { stand: 'hedge-knight', want: 'trophy', wants: 'Takes **trophies** for his own work.', tempers: ['fair'], more: ['hill', 'high', 'village', 'lone'],
     twist: 'His journeyman works for coin, dear. The master works on any card, 2 at once, and only for a trophy.', always: [], from: ['hand', 'off'], n: 1,
@@ -211,7 +213,7 @@ const KEEPERS = [
     own: { label: 'Two heats, one day', text: '**Upgrade** 2 cards of your choice', price: 0, pay: { k: 'trophy' }, fx: [['upgrade', { n: 2 }]], once: true } }),
   K('deserters-forge', 'smith', 'Army Smith', 'm', 'The king’s stamp is filed off everything, including him.', { stand: 'deserter', want: 'favour', wants: 'Cheap. His stores cost you **Favour**.', tempers: ['fair', 'open'], more: ['garrison', 'battlefield', 'north', 'lone'], never: ['city'],
     twist: 'Army work at half price. The stores he ran with are nearly free, and cost you Favour with this realm.', always: [], from: ['iron', 'off'], n: 1,
-    menu: [upgrade('An edge, no questions', 12, 'attack'), upgrade('Dents beaten out', 12, 'guard')],
+    menu: [upgrade('An edge, no questions', 12, null), { label: 'Dents beaten out', text: '**Upgrade** 1 random card', price: 7, fx: [['upgrade', { n: 1, random: true }]], once: true }],
     own: Object.assign({ label: 'Stores with the stamp filed off', text: 'You may take 1 of 3 pieces of gear\nYour **Favour** with this realm [-1]', price: 6, once: true }, both(fx([['gears', { n: 3, tier: [1, 2] }]]), favour(-1))) }),
   K('hedge-smith', 'smith', 'Hedge-Smith', 'm', 'No guild would have him. His prices say so.', { stand: 'toll-breaker', tempers: ['fair', 'open'], more: ['lone', 'village', 'old-road', 'heath'], never: ['city'],
     twist: 'Cheap, and it shows. His edge is an upgrade that holds for 6 fights and then is gone.', always: ['scrap'], from: ['hand', 'iron'], n: 1,
@@ -276,7 +278,7 @@ const KEEPERS = [
     own: { label: 'How to be looked at', text: '**Presence** [+1]', price: 0, pay: { k: 'trophy' }, fx: [['attr', 'presence', 1]], once: true } }),
   K('prize-fighter', 'trainer', 'Prize-Fighter', 'w', 'She has stood against every man in four parishes. Two of them got up.', { stand: 'bruiser', tempers: ['fair', 'open'], more: ['market-town', 'town', 'village', 'sea'],
     twist: 'She teaches for coin. Or stand a round with her: a test of Might, with coin and a lesson if you pass and Health if you fail.', always: ['lesson'], from: ['habit', 'drill', 'ward'], n: 2,
-    own: { label: 'A round in the ring', text: '_With Might 3 or more:_ **Coin** [+10], and **Upgrade** 1 **attack** card of your choice\n_With less:_ **Health** [-7]', price: 4, need: { body: 7 }, fx: [['test', 'might', 3, [['coin', 10], ['upgrade', { n: 1, type: 'attack' }]], [['body', -7]]]], once: true } }),
+    own: { label: 'A round in the ring', text: '_With Might 3 or more:_ **Coin** [+10], and **Upgrade** 1 card of your choice\n_With less:_ **Health** [-7]', price: 4, need: { body: 7 }, fx: [['test', 'might', 3, [['coin', 10], ['upgrade', { n: 1 }]], [['body', -7]]]], once: true } }),
 
   // ---------------------------------------------------------------- shrines
   K('parish-priest', 'shrine', 'Parish Priest', 'm', 'He knows what everyone here has done. He marries them anyway.', { stand: 'hedge-priest', tempers: ['fair', 'open', 'grasping'], more: ['village', 'town', 'lone'],

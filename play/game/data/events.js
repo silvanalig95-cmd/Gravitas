@@ -162,9 +162,9 @@ const DOORS_TOWN_HOLD = [
     behind: 'Fight now against an enemy whose attacks deal 2 more damage. If you win, upgrade 1 attack card of your choice. Oathbound: the upgrade comes first, and winning pays 6 coin more. Or pay 14 coin for the upgrade without a fight.',
     text: 'The boy was taken for a debt that was not his. The men who took him are still in the yard.',
     options: [
-      { label: 'Take the errand', hint: 'A fight\n> Damage of each of the enemy’s **attacks** [+2!]\n> _If you win:_ **upgrade** 1 **attack** card', fx: [['fight', 'local', { lvl: 0, terms: { extraHit: 2 }, win: [['upgrade', { n: 1, type: 'attack' }]] }]], text: 'He is banking the fire for when you come back.' },
-      { label: 'Give your word the boy comes home', hint: '**Upgrade** 1 **attack** card first\nThen the same fight\n> _If you win:_ **Coin** [+6] more', need: { trait: 'oathbound' }, fx: [['upgrade', { n: 1, type: 'attack' }], ['fight', 'local', { lvl: 0, terms: { extraHit: 2 }, win: [['coin', 6]] }]], text: 'He takes your word as payment and does the work first.' },
-      { label: 'Pay him and skip the errand', hint: '**Coin** [-14]\n**Upgrade** 1 **attack** card of your choice', need: { coin: 14 }, fx: [['coin', -14], ['upgrade', { n: 1, type: 'attack' }]], text: 'He works. He does not look at you while he does it.' },
+      { label: 'Take the errand', hint: 'A fight\n> Damage of each of the enemy’s **attacks** [+2!]\n> _If you win:_ **upgrade** 1 card', fx: [['fight', 'local', { lvl: 0, terms: { extraHit: 2 }, win: [['upgrade', { n: 1 }]] }]], text: 'He is banking the fire for when you come back.' },
+      { label: 'Give your word the boy comes home', hint: '**Upgrade** 1 card first\nThen the same fight\n> _If you win:_ **Coin** [+6] more', need: { trait: 'oathbound' }, fx: [['upgrade', { n: 1 }], ['fight', 'local', { lvl: 0, terms: { extraHit: 2 }, win: [['coin', 6]] }]], text: 'He takes your word as payment and does the work first.' },
+      { label: 'Pay him and skip the errand', hint: '**Coin** [-14]\n**Upgrade** 1 card of your choice', need: { coin: 14 }, fx: [['coin', -14], ['upgrade', { n: 1 }]], text: 'He works. He does not look at you while he does it.' },
       { label: 'Leave him to his forge', fx: [], text: 'The hammer starts again before you reach the street.' },
     ], from: 'smith-who-is-owed' },
 
@@ -186,7 +186,7 @@ const DOORS_TOWN_HOLD = [
     behind: 'Pay 6 coin to upgrade 1 random attack card. Or pay 13 coin to upgrade 1 card of your choice. Or spend 1 Nerve to upgrade 1 random card.',
     text: 'Sparks, a bucket, a queue of two. He holds your blade to the light and grunts.',
     options: [
-      { label: 'Let him see to what is worn', hint: '**Coin** [-6]\n**Upgrade** 1 random **attack** card', need: { coin: 6 }, fx: [['coin', -6], ['upgrade', { n: 1, random: true, type: 'attack' }]], text: 'He picks the one you lean on. He does not ask.' },
+      { label: 'Let him see to what is worn', hint: '**Coin** [-6]\n**Upgrade** 1 random card', need: { coin: 6 }, fx: [['coin', -6], ['upgrade', { n: 1, random: true }]], text: 'He picks the one you lean on. He does not ask.' },
       { label: 'Tell him which', hint: '**Coin** [-13]\n**Upgrade** 1 card of your choice', need: { coin: 13 }, fx: [['coin', -13], ['upgrade', { n: 1 }]], text: 'He charges for being told his trade.' },
       { label: 'Work the treadle for him all day', hint: '**Nerve** [-1]\n**Upgrade** 1 random card', need: { nerve: 1 }, fx: [['nerve', -1], ['upgrade', { n: 1, random: true }]], text: 'By dusk your legs are gone and something of yours has an edge on it.' },
       { label: 'Keep your edge as it is', fx: [], text: 'He spits in the bucket and takes the next man.' },
@@ -198,8 +198,8 @@ const DOORS_TOWN_HOLD = [
     behind: 'Lose 4 Health to upgrade 1 random Guard card. Or lose 9 Health for that and 2 more maximum Health. With Might 3: lose 4 Health, gain 8 coin, and regain 1 Nerve.',
     text: 'Sawdust, a rope ring, and a man with forearms like fence posts waiting in it.',
     options: [
-      { label: 'Stand one round', hint: '**Health** [-4]\n**Upgrade** 1 random **Guard card**', fx: [['body', -4], ['upgrade', { n: 1, random: true, type: 'guard' }]], text: 'He shows you the gap by going through it.' },
-      { label: 'Stand three', hint: '**Health** [-9]\n**Upgrade** 1 random **Guard card**\n**Maximum Health** [+2]', fx: [['body', -9], ['upgrade', { n: 1, random: true, type: 'guard' }], ['max', 2]], text: 'By the third you have stopped falling for it. You have not stopped falling.' },
+      { label: 'Stand one round', hint: '**Health** [-4]\n**Upgrade** 1 random card', fx: [['body', -4], ['upgrade', { n: 1, random: true }]], text: 'He shows you the gap by going through it.' },
+      { label: 'Stand three', hint: '**Health** [-9]\n**Upgrade** 1 random card\n**Maximum Health** [+2]', fx: [['body', -9], ['upgrade', { n: 1, random: true }], ['max', 2]], text: 'By the third you have stopped falling for it. You have not stopped falling.' },
       { label: 'Put him down in the second', hint: 'Needs **Might** [3]\n**Health** [-4]\n**Coin** [+8]\n**Nerve** [+1]', need: { attr: ['might', 3] }, fx: [['body', -4], ['coin', 8], ['nerve', 1]], text: 'There is no third lesson. The pit pays you and remembers the face.' },
       { label: 'Watch from the rail', fx: [], text: 'You learn that he drops his left. So does everybody at the rail.' },
     ], from: 'learn-by-losing' },
@@ -255,13 +255,13 @@ const DOORS_TOWN_HOLD = [
 
   { id: 'drill-until-you-drop', group: 'door', name: 'Drill Until You Drop', fits: ['hold', 'war'], depth: 'any', tier: 0, who: 'sergeant', art: null,
     line: 'The sergeant has buried better men than you. He says so often.',
-    hint: 'A card upgrade of your choice, paid for with Nerve and Health, or with coin.',
-    behind: 'Spend 1 Nerve and lose 3 Health to upgrade 1 attack card or 1 Guard card of your choice. Or pay 8 coin to upgrade 1 card of your choice of any type.',
+    hint: 'A card upgrade of your choice, paid for with Nerve, with Health, or with coin.',
+    behind: 'Upgrade 1 card of your choice. It costs you 1 Nerve, 6 Health, or 8 coin: you choose which.',
     text: 'A trampled field, a line of stakes, and a voice that carries to the next county.',
     options: [
-      { label: 'The spear line', hint: '**Nerve** [-1]\n**Health** [-3]\n**Upgrade** 1 **attack** card of your choice', need: { nerve: 1 }, fx: [['nerve', -1], ['body', -3], ['upgrade', { n: 1, type: 'attack' }]], text: 'Four hundred thrusts at a post. The post does not improve. You do.' },
-      { label: 'The sword ring', hint: '**Nerve** [-1]\n**Health** [-3]\n**Upgrade** 1 **Guard card** of your choice', need: { nerve: 1 }, fx: [['nerve', -1], ['body', -3], ['upgrade', { n: 1, type: 'guard' }]], text: 'Everybody in the ring hits you once. Then nobody can.' },
-      { label: 'Either, and pay him to call it early', hint: '**Coin** [-8]\n**Upgrade** 1 card of your choice', need: { coin: 8 }, fx: [['coin', -8], ['upgrade', { n: 1 }]], text: 'He pockets it and discovers you were the best of a bad lot.' },
+      { label: 'The spear line', hint: '**Nerve** [-1]\n**Upgrade** 1 card of your choice', need: { nerve: 1 }, fx: [['nerve', -1], ['upgrade', { n: 1 }]], text: 'Four hundred thrusts at a post. The post does not improve. You do.' },
+      { label: 'The sword ring', hint: '**Health** [-6]\n**Upgrade** 1 card of your choice', fx: [['body', -6], ['upgrade', { n: 1 }]], text: 'Everybody in the ring hits you once. Then nobody can.' },
+      { label: 'Pay him to call it early', hint: '**Coin** [-8]\n**Upgrade** 1 card of your choice', need: { coin: 8 }, fx: [['coin', -8], ['upgrade', { n: 1 }]], text: 'He pockets it and discovers you were the best of a bad lot.' },
       { label: 'Fall out', fx: [], text: 'He has a name for men who fall out. You are given it.' },
     ], from: 'drill-until-you-drop' },
 
@@ -347,8 +347,8 @@ const DOORS_HOLY_WAR = [
     behind: 'Needs a piece of gear in your Hand slot. Upgrade 1 attack card of your choice. You cannot be healed until you have won your next fight. Oathbound also regain 1 Nerve.',
     text: 'One candle. The sacristan shows you where to kneel and takes the cushion away.',
     options: [
-      { label: 'Keep the vigil', hint: '**Upgrade** 1 **attack** card of your choice\nNo healing until you win a fight', need: { gear: 'hand' }, fx: [['upgrade', { n: 1, type: 'attack' }], ['carry', 'noHeal', true]], text: 'At dawn the candle is still lit. So, more or less, are you.' },
-      { label: 'Keep it as one sworn', hint: 'Oathbound only\nAs “Keep the vigil”\n> **Nerve** [+1] as well', need: { trait: 'oathbound', gear: 'hand' }, fx: [['upgrade', { n: 1, type: 'attack' }], ['nerve', 1], ['carry', 'noHeal', true]], text: 'You have done this before. The night is shorter the second time.' },
+      { label: 'Keep the vigil', hint: '**Upgrade** 1 card of your choice\nNo healing until you win a fight', need: { gear: 'hand' }, fx: [['upgrade', { n: 1 }], ['carry', 'noHeal', true]], text: 'At dawn the candle is still lit. So, more or less, are you.' },
+      { label: 'Keep it as one sworn', hint: 'Oathbound only\nAs “Keep the vigil”\n> **Nerve** [+1] as well', need: { trait: 'oathbound', gear: 'hand' }, fx: [['upgrade', { n: 1 }], ['nerve', 1], ['carry', 'noHeal', true]], text: 'You have done this before. The night is shorter the second time.' },
       { label: 'Sleep in the porch', fx: [], text: 'The blade is the same blade in the morning.' },
     ], from: 'vigil-of-arms' },
 
@@ -383,7 +383,7 @@ const DOORS_HOLY_WAR = [
     text: 'He sits with one leg out straight and watches how you set your weight down.',
     options: [
       { label: 'Learn to stand on it', hint: 'Needs a **Wound**\n**Wound** in your deck [-1!]\n**Maximum Health** [-1]', need: { burden: 'wound' }, fx: [['mend', 'wound', 1], ['max', -1]], text: 'It becomes a scar. He says a scar is a wound that has stopped arguing.' },
-      { label: 'Bring him salve, and learn the rest', hint: '**Coin** [-5]\n**Wound** in your deck [-1!]\n**Maximum Health** [-1]\n**Upgrade** 1 **Guard card**', need: { burden: 'wound', coin: 5 }, fx: [['coin', -5], ['mend', 'wound', 1], ['max', -1], ['upgrade', { n: 1, type: 'guard' }]], text: 'He uses the salve on himself and spends the afternoon on your guard.' },
+      { label: 'Bring him salve, and learn the rest', hint: '**Coin** [-5]\n**Wound** in your deck [-1!]\n**Maximum Health** [-1]\n**Upgrade** 1 card', need: { burden: 'wound', coin: 5 }, fx: [['coin', -5], ['mend', 'wound', 1], ['max', -1], ['upgrade', { n: 1 }]], text: 'He uses the salve on himself and spends the afternoon on your guard.' },
       { label: 'Sit and listen', hint: '**Coin** [-2]\n**Nerve** [+1]', need: { coin: 2 }, fx: [['coin', -2], ['nerve', 1]], text: 'He tells you about the ford. It takes the whole jug.' },
       { label: 'Leave him his fire', fx: [], text: 'He nods. He has nothing to teach a whole man.' },
     ], from: 'old-wound-teaches' },
@@ -394,7 +394,7 @@ const DOORS_HOLY_WAR = [
     behind: 'Lose 5 Health and gain 8 coin. With Might 3 you also upgrade 1 attack card of your choice. Or stake 8 coin: 50 in 100 to gain 20 coin.',
     text: 'The arm creaks back a hand’s width at a time. Somebody is calling the stroke.',
     options: [
-      { label: 'Take the dead man’s place', hint: '**Health** [-5]\n**Coin** [+8]\nTests **Might** [3]\n> _Pass:_ **upgrade** 1 **attack** card', fx: [['body', -5], ['coin', 8], ['test', 'might', 3, [['say', 'The master of engines notices, and shows you how weight is thrown.'], ['upgrade', { n: 1, type: 'attack' }]], [['say', 'You are paid like the rest.']]]], text: 'The rope takes the skin off your hands by the third winding.' },
+      { label: 'Take the dead man’s place', hint: '**Health** [-5]\n**Coin** [+8]\nTests **Might** [3]\n> _Pass:_ **upgrade** 1 card', fx: [['body', -5], ['coin', 8], ['test', 'might', 3, [['say', 'The master of engines notices, and shows you how weight is thrown.'], ['upgrade', { n: 1 }]], [['say', 'You are paid like the rest.']]]], text: 'The rope takes the skin off your hands by the third winding.' },
       { label: 'Buy a share in the sack', hint: '**Coin** [-8]\n_50 in 100:_ **Coin** [+20]', need: { coin: 8 }, fx: [['coin', -8], ['chance', 0.5, [['coin', 20], ['say', 'The wall comes down by evening.']], [['say', 'The wall stands. The tally stick is firewood.']]]], text: 'A notched stick, your half of it.' },
       { label: 'Watch it throw', fx: [], text: 'The stone goes over the wall. Something on the far side stops shouting.' },
     ], from: 'wind-the-great-sling' },
@@ -795,7 +795,7 @@ const UNKNOWNS_WILD_WATER = [
     behind: 'Pay 5 coin to upgrade 1 Guard card of your choice. Or spend 1 Nerve to gain 9 coin. Or lose 3 Health to gain 14 coin. Or walk on: nothing happens.',
     text: 'Sitting against a milestone, holding himself together with both hands. He asks if you have anything. He means anything at all.',
     options: [
-      { label: 'Use your salve on him', hint: '**Coin** [-5]\n**Upgrade** 1 **Guard card** of your choice', need: { coin: 5 }, fx: [['coin', -5], ['upgrade', { n: 1, type: 'guard' }]], text: 'It will not save him, and he knows it. He shows you what he did wrong.' },
+      { label: 'Use your salve on him', hint: '**Coin** [-5]\n**Upgrade** 1 card of your choice', need: { coin: 5 }, fx: [['coin', -5], ['upgrade', { n: 1 }]], text: 'It will not save him, and he knows it. He shows you what he did wrong.' },
       { label: 'End it quickly', hint: '**Nerve** [-1]\n**Coin** [+9]', need: { nerve: 1 }, fx: [['nerve', -1], ['coin', 9]], text: 'His purse is yours by his own word.' },
       { label: 'Sit with him', hint: '**Health** [-3]\n**Coin** [+14]', fx: [['body', -3], ['coin', 14]], text: 'He tells you where he hid it before they caught him. He is gone by first light.' },
       { label: 'Walk on', fx: [], text: 'He does not call after you.' },
@@ -1277,7 +1277,7 @@ const COMPANY_2 = [
     options: [
       { label: 'Ask him to ride with you', hint: 'Needs **Presence** [2]\nThe Poor Knight joins you', need: { attr: ['presence', 2], room: true }, fx: [['follower', 'poor-knight']], text: 'He gives you his name, all of it. It takes a while, and you do not smile.' },
       { label: 'Pay what he owes at the inn', hint: '**Coin** [-20]\nThe Poor Knight joins you', need: { coin: 20, room: true }, fx: [['coin', -20], ['follower', 'poor-knight']], text: 'He says it is a loan between gentlemen. Neither of you will speak of it again.' },
-      { label: 'Take a pass at the post yourself', hint: '_With **Might** [2]:_ **Upgrade** 1 random **attack** card\n_Otherwise:_ **Health** [-3]', fx: [['test', 'might', 2, [['upgrade', { n: 1, random: true, type: 'attack' }]], [['body', -3]]]], text: 'He lends you the lance without a word, and watches your seat, and says one thing afterwards.' },
+      { label: 'Take a pass at the post yourself', hint: '_With **Might** [2]:_ **Upgrade** 1 random card\n_Otherwise:_ **Health** [-3]', fx: [['test', 'might', 2, [['upgrade', { n: 1, random: true }]], [['body', -3]]]], text: 'He lends you the lance without a word, and watches your seat, and says one thing afterwards.' },
       { label: 'Watch him ride', fx: [], text: 'He hits the post every time. Nobody else is watching.' },
     ], from: null },
 

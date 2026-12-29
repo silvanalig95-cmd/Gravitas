@@ -55,7 +55,7 @@ const STRANGERS = [
   X('leech-gatherer', 'Leech-Gatherer', 'w', 'herbwife', 'She wades for them bare-legged and sells them by the dozen.',
     O('Leeches, put on', '**Health** [-3]\n**Wound** in your deck [-1!]', 4, { need: { burden: 'wound', body: 3 }, fx: [['body', -3], ['mend', 'wound', 1]] })),
   X('grinder', 'Grinder', 'm', 'smith', 'A wheel on a barrow. He puts an edge on anything, the talk included.',
-    O('An edge off the wheel', '**Upgrade** 1 **attack** card of your choice\n> The upgrade holds for [6] fights', 6, { fx: [['law', 'kwear', { n: 1, wears: 6, type: 'attack' }]], gives: [{ k: 'law', id: 'kwear', n: 6, text: 'The upgrade holds for 6 fights. Then the card is as it was.' }] })),
+    O('An edge off the wheel', '**Upgrade** 1 card of your choice\n> The upgrade holds for [6] fights', 6, { fx: [['law', 'kwear', { n: 1, wears: 6 }]], gives: [{ k: 'law', id: 'kwear', n: 6, text: 'The upgrade holds for 6 fights. Then the card is as it was.' }] })),
   X('blind-beggar', 'Blind Beggar', 'm', 'flagellant', 'He hears a purse at twenty paces. He says so, to be fair.',
     Object.assign(O('A coin in the bowl', 'You carry fresh **News**\n[2] unknown sites within 5 moves are shown on the map', 2), both(news(), fx([['reveal', { n: 2, within: 5 }]])))),
   X('hedge-priest', 'Unfrocked Priest', 'm', 'hedge-priest', 'No church will have him. He does the same work in a ditch, cheaper.',

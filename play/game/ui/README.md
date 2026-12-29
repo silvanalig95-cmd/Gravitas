@@ -317,9 +317,11 @@ bolt out of the dark above the table, stones, smoke, threads of a curse. What is
 outside of the frame. `FightFx.field(...).styles` lists the kinds. `FightFx.styleOf(card)` chooses the kind of an attack from its name, its school,
 and its data; `BY_ID` in fight-fx.js holds the exceptions. `fight-view.js` calls `stroke(style, who, q)` from `step()`, one line for each event.
 
-- **Nothing is ever drawn within a picture.** `frame()` cuts both pictures out of the canvas before anything is drawn, so no kind can break the
-  rule. Numbers and words (`pop`) stand beside the picture on the side of the battlefield, a fallen fighter's picture only fades in its frame, and a
-  voice line that finds no room beside its speaker is left out.
+- **The picture stays the picture.** A blow lands a little way inside the picture it strikes, over the edge that faces the battlefield (`INTO`, a share of
+  the picture's width), and fades out before it reaches the figure (`REACH`). Light, threads, and flames around a frame (everything wrapped in `outside()`)
+  never show within it. `frame()` draws the blows, takes them off the pictures again but for that strip, and then draws the rest with both pictures cut out,
+  so no kind can break the rule. Numbers and words (`pop`) stand beside the picture on the side of the battlefield, a fallen fighter's picture only fades in
+  its frame, and a voice line that finds no room beside its speaker is left out.
 - An effect never holds up the game. The number shows when the blow lands (about a tenth of a second after it leaves the card); what comes after
   that goes on while the next card is played. Several blows of one card follow each other faster than the first.
 - One canvas over the cards, drawn only while something moves. No filter, no blur, no shadow; soft light is a small picture made once and copied.
