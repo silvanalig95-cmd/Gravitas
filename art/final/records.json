@@ -3316,6 +3316,58 @@
       ],
       "saved": "png"
     },
+    "card/crownunderhill": {
+      "seed": 3282307500,
+      "prompt": "dark_fantasy_illustration A close view of a dead king sitting upright at the head of a long laid table, in a rotted purple mantle, his head bowed under a heavy gold crown that is a little too large and has slipped down to his brow, dust thick on everything but the crown, in the low chalk chamber of a barrow, lit by one oil lamp that nobody trimmed. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Lent to nobody, and worn all the same. One lamp on old gold and white chalk. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a dead king sitting upright at the head of a long laid table, in a rotted purple mantle, his head bowed under a heavy gold crown that is a little too large and has slipped down to his brow, dust thick on everything but the crown",
+      "setting": "in the low chalk chamber of a barrow, lit by one oil lamp that nobody trimmed",
+      "mood": "Lent to nobody, and worn all the same. One lamp on old gold and white chalk.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "close",
+      "for": "card/crownunderhill",
+      "painted": "2026-12-29T14:30:41Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/cutcover": {
       "seed": 2162279980,
       "prompt": "dark_fantasy_illustration A full-length view, from the side, of a soldier in a closed iron helmet crouched behind a long kite-shaped shield that covers the body from chin to knee, the sword arm swinging a level cut out over the upper edge of the shield, on a windy heath road, with a dark rank of spearmen dim behind under a clear cold morning sky streaked with thin cloud. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Drilled and dependable, the old way that works. Steel and scuffed wood in clear morning light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -12631,7 +12683,7 @@
       "saved": "png"
     },
     "card/hunger": {
-      "seed": 3577811059,
+      "seed": 3577811061,
       "prompt": "dark_fantasy_illustration A close view of a gaunt grey figure in the rotted fur-trimmed gown of a lord, sitting upright at the head of a bare table before one empty wooden bowl, its long thin hands laid flat at either side of the bowl, its mouth hanging open a little too wide, in a low stone chamber inside a barrow, with empty benches along the table, lit by one tallow candle that stands beside the bowl. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. It was a man once. It remembers being fed. One small flame, and a place laid for nobody. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a gaunt grey figure in the rotted fur-trimmed gown of a lord, sitting upright at the head of a bare table before one empty wooden bowl, its long thin hands laid flat at either side of the bowl, its mouth hanging open a little too wide",
       "setting": "in a low stone chamber inside a barrow, with empty benches along the table, lit by one tallow candle that stands beside the bowl",
@@ -12658,7 +12710,7 @@
       ],
       "shot": "close",
       "for": "card/hunger",
-      "painted": "2026-12-29T09:36:14Z",
+      "painted": "2026-12-29T14:29:53Z",
       "keep": [
         768,
         960
@@ -12669,16 +12721,16 @@
       ],
       "whole": false,
       "cut": {
-        "left": 13,
+        "left": 0,
         "right": 0,
         "top": 0,
         "bottom": 0
       },
       "kept": [
-        13,
-        8,
-        883,
-        1104
+        0,
+        0,
+        896,
+        1120
       ],
       "saved": "png"
     },
@@ -23397,7 +23449,7 @@
       "saved": "png"
     },
     "card/thirteenth": {
-      "seed": 950240963,
+      "seed": 950240964,
       "prompt": "dark_fantasy_illustration A low view from the ground, looking steeply up at a great cracked bronze church bell swung far over to one side on its timber beam, its iron clapper hanging out of its tilted mouth, and under it the frayed end of a cut bell rope swaying, with nobody there to pull it, in the roofless belfry of a drowned church, its broken stone arches wet and hung with weed, under a night sky with a thin moon in torn cloud. It stands high above the eye and rises through the middle of the image. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple. The bell has twelve strokes. This is one more. Cold moonlight on cracked bronze, and nothing else stirring. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
       "subject": "a great cracked bronze church bell swung far over to one side on its timber beam, its iron clapper hanging out of its tilted mouth, and under it the frayed end of a cut bell rope swaying, with nobody there to pull it",
       "setting": "in the roofless belfry of a drowned church, its broken stone arches wet and hung with weed, under a night sky with a thin moon in torn cloud",
@@ -23424,7 +23476,7 @@
       ],
       "shot": "below",
       "for": "card/thirteenth",
-      "painted": "2026-12-29T09:38:28Z",
+      "painted": "2026-12-29T14:28:42Z",
       "keep": [
         768,
         960
