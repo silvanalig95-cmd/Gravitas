@@ -258,9 +258,10 @@ function drawPaint() {
   const st = S.strength;
   const html = `<h3>Painting</h3>
     <div class="say">${dot ? `<span class="dot ${dot}"></span>` : ''}<span>${say}</span></div>
-    <div class="quiet">${notes.join(' ') || 'Press the button to have every missing picture painted, one after the other.'}</div>
+    <div class="quiet">${notes.join(' ') || 'Press a button to have every missing picture painted, one after the other: group by group, or in random order, so that every group fills up bit by bit.'}</div>
     <div class="row">
       <button class="btn main" type="button" data-act="paintAll" ${all.missing ? '' : 'disabled'}>Paint everything that is missing${all.missing ? ' (' + all.missing + ')' : ''}</button>
+      <button class="btn" type="button" data-act="paintAllMixed" ${all.missing || l.waiting > 1 ? '' : 'disabled'} title="Every missing picture goes into the line, and everything that waits is put into random order. Cards, places, and people are then painted mixed, so every group fills up bit by bit. A picture you asked for with a button of its own keeps its place at the front.">Paint the missing ones in random order</button>
       <button class="btn" type="button" data-act="stop" ${inLine ? '' : 'disabled'}>Stop painting</button>
     </div>
     <div class="strength" id="strength"><span class="sl">Style strength: <b>${strength(st.now)}</b></span>
@@ -820,6 +821,7 @@ const ACTS = {
   addrClose() { addrOpen = false; $('#comfy').__html = null; draw(); },
   async addrSave() { const said = await press('comfy', { address: $('#addrIn').value }); if (said.ok) { addrOpen = false; $('#comfy').__html = null; draw(); } },
   paintAll() { press('paint-missing', {}); },
+  paintAllMixed() { press('paint-missing', { mixed: true }); },
   paintGroup() { press('paint-missing', { group: view.group }); },
   lookedGroup() { press('looked', { group: view.group }, true); },
   stop() { press('stop', {}); },
