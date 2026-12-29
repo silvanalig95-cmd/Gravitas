@@ -1,0 +1,98 @@
+{
+  "card/s_firstman": {
+    "shot": "close",
+    "who": "one",
+    "light": "night",
+    "subject": "a dead knight tall in rusted plate armour rimed with frost, the visor shut, a torn white surcoat stiff with ice, coming at us with a longsword held back in one gauntlet, his other gauntlet closed on the pole of a great ragged banner",
+    "setting": "on a frozen battlefield strewn with snow-covered shapes, under a black night sky with pale stars",
+    "mood": "The first one attacked him. He remembers how that ended. Starlight on frost and rust."
+  },
+  "card/e_secondman": {
+    "shot": "below",
+    "who": "one",
+    "light": "snow",
+    "subject": "a dead knight standing over us, in rusted plate armour rimed with frost, the visor shut, a longsword raised straight up in both gauntlets, a torn white surcoat hanging stiff with ice",
+    "setting": "against a pale grey winter sky with fine snow falling, a great ragged banner on its pole standing in the snow at one side",
+    "mood": "The second one had nothing in front of him. Pale snow light behind a dark shape."
+  },
+  "card/e_thirdman": {
+    "shot": "deed",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a dead knight seen from the side, in rusted plate armour rimed with frost and a torn white surcoat, walking steadily forward with a longsword held low at his side and a great ragged banner carried upright against his shoulder",
+    "setting": "across a frozen battlefield of snow-covered shapes, under a thin yellow dawn sky",
+    "mood": "The third one did too little, too late. Cold first light on the snow."
+  },
+  "card/s_arrears": {
+    "shot": "person",
+    "who": "one",
+    "light": "snow",
+    "subject": "a hanged sergeant, a dead man in a rusted mail shirt and a faded yellow tabard with a frayed noose still round his neck and his head a little to one side, holding out an open empty grey hand towards us",
+    "setting": "before the shut gate of a stone fort with frost on its timbers, two more dead men in yellow tabards dim behind him under a white winter sky",
+    "mood": "Three years of it. He will take what you have. Hard frost light."
+  },
+  "card/e_answerroll": {
+    "shot": "close",
+    "who": "many",
+    "light": "overcast",
+    "subject": "three hanged sergeants facing us in a row, dead men in rusted mail shirts and faded yellow tabards, each with a frayed noose still round his neck and his head a little to one side, grey faces, all with their mouths open",
+    "setting": "before the shut gate of a stone fort, under a heavy iron-grey sky",
+    "mood": "Each one says his name. None of them has the breath for it. Hard grey light, no shadows."
+  },
+  "card/s_laystone": {
+    "shot": "deed",
+    "who": "one",
+    "light": "storm",
+    "subject": "a grey-bearded captain seen from the side, in a dented breastplate over a patched brown leather coat, bareheaded, broad and tired, setting a block of pale cut stone onto the top of a parapet with both hands, a short pike leaning beside him",
+    "setting": "on the walkway of a high fortress wall whose top courses are new pale stone, under a low storm-grey sky",
+    "mood": "He lays them himself, and scratches no names. Cold wind and storm light."
+  },
+  "card/e_wallpikes": {
+    "shot": "below",
+    "who": "many",
+    "light": "overcast",
+    "subject": "five pikemen in wide-brimmed iron hats and brown leather coats leaning out over the parapet of a high wall above us, their long pikes pointing down at us",
+    "setting": "against a flat pale grey sky, the top courses of the wall new pale stone",
+    "mood": "Five pikes over the parapet, and room up there for fifty. Flat grey light."
+  },
+  "card/e_mattock": {
+    "shot": "close",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a big sea-raider coming towards us with a heavy mattock swung up over his head, a broad man with a braided red-grey beard in a mud-stained undyed linen shirt and a sealskin cap",
+    "setting": "in a half-ploughed barley field, under a pale gold evening sky",
+    "mood": "He bought it with silver that was somebody's chalice. Warm low light on turned earth."
+  },
+  "card/e_offthisfield": {
+    "shot": "person",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a broad man with a braided red-grey beard in a mud-stained undyed linen shirt and a sealskin cap, facing us with one arm thrust out and the hand pointing past us, his brows down",
+    "setting": "at the edge of a barley field beside a low stone wall, under a flat grey sky",
+    "mood": "He has learned the words for it. Flat grey daylight."
+  },
+  "card/s_breakbread": {
+    "shot": "close",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a broad man holding out a round barley loaf towards us in one hand, with a braided red-grey beard, in a mud-stained undyed linen shirt and a sealskin cap, his other hand hanging open at his side, a long bearded axe left standing in the furrow behind him",
+    "setting": "in a half-ploughed barley field beside a small grey stone church, under a dull red sunset sky",
+    "mood": "His own barley, the first of it. Red evening light on the loaf."
+  },
+  "card/s_oldtrade": {
+    "shot": "below",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a big sea-raider with a braided red-grey beard in a mud-stained undyed linen shirt and a sealskin cap, standing over us with a long bearded axe swung up high in both hands, a round barley loaf set down in the furrow beside him",
+    "setting": "in a half-ploughed barley field, against a dull red sunset sky",
+    "mood": "He puts the loaf down carefully before he does it. A black shape against red light."
+  },
+  "card/s_shiptoll": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "a tall hard-faced woman holding out an open hand towards us for payment, a reaver captain in a salt-stained grey sealskin coat over a mail shirt, her fair hair in one thick braid, a broad-bladed sword held low in her other hand",
+    "setting": "on a stone quay beside a great iron chain that runs down into the harbour, under a low storm-grey sky with rain over the sea",
+    "mood": "Whatever rides low in the water pays. Storm light on wet iron."
+  }
+}

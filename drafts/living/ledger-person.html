@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sketch: the ledger, a person</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="living.css">
+<script src="living-data.js"></script><script src="living.js"></script></head>
+<body><div class="stage" id="stage"></div>
+<script>
+// The ledger open at a person. Everybody the character has met or heard of has a line: alive, dead, or only last heard of. The page shown is a man who died of the fever
+// while this life was lived; the news reached Averan today. The picture is the game's own (art/final/enemy/finder.png). Nothing here is built.
+const { g, ledger } = LV;
+const dot = '<i class="dot"></i>', q = '<i class="dot q"></i>', dead = g('cross', 'cross');
+const row = (m, n, sub, when, cls) => `<div class="entry ${cls || ''}">${m}<span><b>${n}</b><i>${sub}</i></span><em>${when}</em></div>`;
+document.getElementById('stage').innerHTML = ledger('people', `
+  <div class="rail">
+    <div class="grp">Rulers</div>
+    ${row(dot, 'Prince-Bishop Domran', 'The See of Thessane', 'day 36')}
+    ${row(dot, 'King Carveth the Silent', 'Hendreth. With his host before Galatene', 'day 38')}
+    ${row(q, 'King Tavian II', 'Sevar. Childless at 58', 'last heard day 15')}
+    <div class="grp">People</div>
+    ${row(dead, 'Oslac the Witchfinder', 'The See. Dead of the fever', 'died day 38', 'dead on')}
+    ${row(dot, 'Canon Ulvan', 'Thessane. Asks everything twice', 'day 36')}
+    ${row(dot, 'Talek, the steward', 'Hendreth. Says what the king means', 'day 38')}
+    ${row(q, 'Ceolwulf of the Vigil', 'The one knight who walked home', 'before your time')}
+    <div class="grp">Lords</div>
+    ${row(dot, 'The Three of Flintpale', 'Flintpale · level 5 · 5 days of road', 'day 40')}
+    ${row(dot, 'The Mute of the Iron Adit', 'The Iron Adit · level 7 · 11 days', 'day 40')}
+    ${row(dot, 'Saint Velian, the Pale Saint', 'Hazel Priory · level 3 · 10 days', 'day 40')}
+    ${row(dot, 'The Ferryman of Yew Sound', 'Emene Staithe · level 5 · 18 days', 'day 40')}
+    <div class="treat" style="margin-top:auto"><b>The three marks</b><span class="m">${dot}alive when last heard</span><span class="m">${q}no word for 20 days</span><span class="m">${dead}dead</span></div>
+  </div>
+  <div class="sheetp">
+    <div class="who"><div class="plate dead" style="width:236px;height:330px"><img src="../../art/final/enemy/finder.png" alt=""></div>
+      <div><span class="stamp dead">Dead · day 38</span><h2 style="margin-top:14px">Oslac the Witchfinder</h2>
+        <p class="of">Of the See of Thessane. Paid by the head.</p>
+        <div class="last">${g('fever', 'c-fever')}<span><b>The fever took him at Thornton,</b> over the border. He had gone to find out who brought it.</span></div>
+        <p class="where" style="margin-top:6px">Heard at Averan, day 40. The news was 2 days old.</p>
+        <p class="said">“He hanged three at Kedrene and charged the parish for four.”</p></div></div>
+    <h3 style="margin-top:26px">What you know of him <span>where and when you learned it</span></h3>
+    <div class="line old"><span class="d">before</span>${g('book')}<span>Hanged three at <b>Kedrene</b>. The parish was charged for four.</span><em>known in the See</em></div>
+    <div class="line"><span class="d">day<b>16</b></span>${g('word')}<span>Sent south by <b>Canon Ulvan</b>, with a list and a cart.</span><em>heard at Thessane, day 16</em></div>
+    <div class="line"><span class="d">day<b>36</b></span>${g('fever', 'c-fever')}<span>Crossed into Hendreth behind <b>the fever</b>. He has no licence there.</span><em>heard at Averan, day 40</em></div>
+    <div class="line"><span class="d">day<b>38</b></span>${g('cross', 'c-war')}<span><b>Died at Thornton.</b></span><em>heard at Averan, day 40</em></div>
+    <h3 style="margin-top:26px">What his death changes</h3>
+    <ul class="fx"><li><span class="fx-i">${g('gate', 'c-good')}</span><span>No <b class="kw">witch-hunt</b> can begin in the See until a new witchfinder is named.</span></li>
+      <li><span class="fx-i">${g('promise', 'c-word')}</span><span>His <b class="kw">list</b> for next year lies at Thornton. The gate there shuts on day <b class="n">44</b>.</span></li></ul>
+  </div>`);
+</script></body></html>

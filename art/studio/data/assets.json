@@ -1976,6 +1976,486 @@
    }
   },
   {
+   "id": "enemy/boar",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Boar",
+   "facts": {
+    "line": "It was rooting for acorns. You are standing on them.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Above half Health the enemy is slow: Tusk deals 6 damage, and Hackles Up gives 5 Guard and deals 3. At half Health or less the enemy plays The Wounded Charge in every round, which deals 13 damage.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. At half Health or less the enemy plays The Wounded Charge in every round. Above half Health the enemy plays Hackles Up in rounds with an even number and Tusk in the others. The enemy does not break.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/crows",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Carrion Birds",
+   "facts": {
+    "line": "They have eaten well since Hoar Field, and are not particular about the order of things.",
+    "role": "ordinary",
+    "several": true,
+    "natures": [],
+    "habit": "Peck deals 2 damage, and 1 more for each 3 Health you are missing. While you are near full Health the enemy can hardly hurt you. After a round in which you lost Health, the enemy plays Eyes First by choice.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Eyes First if you lost Health in the round before, and Peck if you did not. The deck holds more Peck, Rise in a Cloud, which gives 6 Guard, and 1 Eyes First. The enemy does not break.",
+    "where": [],
+    "cards": [
+     "Peck",
+     "Rise in a Cloud",
+     "Eyes First"
+    ]
+   }
+  },
+  {
+   "id": "enemy/icebound",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Ice-Bound",
+   "facts": {
+    "line": "He sat down to rest on the Winter Road. He has had his rest.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "dead"
+    ],
+    "habit": "The Cold Gets In takes 2 Health from you for each card still in your hand when the round ends, up to 6, and Guard does not block that loss. Frozen Grip makes you Winded, so that you can play less in the round of The Cold Gets In.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays the cards at hand in order, again and again: Frozen Grip, The Cold Gets In, Chill Touch. The enemy does not break.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/fevered",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Fevered Man",
+   "facts": {
+    "line": "Marvane shut its gate on the land side. He was on the wrong side of it.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Each time the enemy plays Fever’s Strength the enemy loses Health without your doing: 2, and 2 more for each round gone by. The Fever Passes On gives you The Pox for this fight if your attacks take Health from the enemy in that round.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays Fever’s Strength in rounds with an odd number and The Fever Passes On in rounds with an even number. The enemy breaks at 6 Health or less.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/sineater",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Sin-Eater",
+   "facts": {
+    "line": "In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "I Take It on Me deals 3 more damage for each Burden in your hand when the round ends, and heals the enemy 2 Health for each. A Wound counts. He Names Your Dead and Corpse-Bread add Dread to your deck for this fight.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays He Names Your Dead in every third round and I Take It on Me in the others. The deck holds Corpse-Bread, Strike, Brace, and 1 more He Names Your Dead. The enemy breaks at 8 Health or less.",
+    "where": [],
+    "cards": [
+     "Corpse-Bread",
+     "Strike",
+     "Brace",
+     "He Names Your Dead"
+    ]
+   }
+  },
+  {
+   "id": "enemy/kinsman",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Kinsman",
+   "facts": {
+    "line": "You would not know the face. He knows yours.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy you let go after it broke counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays For My Brother in rounds with an odd number and Blind With It in rounds with an even number. The enemy breaks at 6 Health or less and takes no yield.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/canonsman",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Canon’s Man",
+   "facts": {
+    "line": "Canon Ulvan asks everything twice. So does the man he sends.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "serves"
+    ],
+    "habit": "The enemy asks in pairs of rounds. Asked Once is a Wind-up for Asked Again. Asked Again deals 7 damage. If you attack in 1 of those 2 rounds and not in the other, Asked Again deals 14 and adds a Doubt to your deck for this fight.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays The Verger’s Rod in every third round and Asked Once in the others. Asked Again is played in place of the chosen card in the round after Asked Once. The enemy breaks at 8 Health or less.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/summoner",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Summoner",
+   "facts": {
+    "line": "He writes down what you do to him. The court reads it back.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "serves"
+    ],
+    "habit": "Entered Against You deals 1 more damage for each Hex and Fear on the enemy, up to 10 more. Hex on an enemy stays for the whole fight, so that number only grows.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays Hard Question in every third round, Entered Against You in the other rounds with an even number, and Strike in the rest. The enemy breaks at 8 Health or less.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/leper",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Leper",
+   "facts": {
+    "line": "He rings the bell so that you can keep away. Most do.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy is broken and you win the fight. After a round in which the enemy lost Health, the enemy plays The Touch.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays The Touch if the enemy lost Health in the round before, and The Bell if not. The enemy also breaks at 5 Health or less.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/ratking",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Rat King",
+   "facts": {
+    "line": "Thirty rats grown together at the tails. It has learned to walk one way.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "The fight gets worse the longer it lasts. In every third round the enemy plays More Come Up: the first time, the enemy plays 1 more card each round for the rest of the fight, and each later time every attack of the enemy deals 1 more damage.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays More Come Up in every third round and A Hundred Teeth in the others. The deck holds A Hundred Teeth, Over Your Boots, which makes you Crowded, and The Squeal, which gives 5 Guard. The enemy does not break.",
+    "where": [],
+    "cards": [
+     "A Hundred Teeth",
+     "Over Your Boots",
+     "The Squeal"
+    ]
+   }
+  },
+  {
+   "id": "enemy/lampreys",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Lampreys",
+   "facts": {
+    "line": "Blind, and as long as your arm. The flooded levels are full of them.",
+    "role": "ordinary",
+    "several": true,
+    "natures": [],
+    "habit": "Latch On gives you 2 Bleed. Each attack card you play costs you Health equal to your Bleed, and then your Bleed is halved. Drink deals 2 more damage for each Bleed still on you.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays the cards at hand in order, again and again: Latch On, Drink, Thrash. The enemy does not break.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/falsepilgrim",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The False Pilgrim",
+   "facts": {
+    "line": "The cockle shell is real. He took it off a pilgrim.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy begs and takes a little coin, and most of the enemy’s cards are weak. 1 card in the deck is not on the list of the enemy’s cards until the enemy has played it: The Knife Under the Cloak deals 10 damage, and 16 if you have no Guard.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Alms for the Road in rounds with an odd number while you have coin, and Pilgrim’s Staff in the others. The deck holds 5 cards: weak attacks, a little Guard, and The Knife Under the Cloak once. The enemy breaks at 8 Health or less.",
+    "where": [],
+    "cards": [
+     "The Knife Under the Cloak",
+     "Brace",
+     "Pilgrim’s Staff",
+     "Jostle"
+    ]
+   }
+  },
+  {
+   "id": "enemy/hart",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Hart",
+   "facts": {
+    "line": "The verderers of three reigns have each killed it once.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "After every round in which the enemy lost Health, the enemy plays It Gets Up and heals: 12 Health the first time, 8 the second, 4 the third. The enemy never heals above its full Health, so a small wound wastes most of a healing.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays It Gets Up if the enemy lost Health in the round before, and Antlers if not. The deck holds Antlers, Hooves, and Brace. The enemy does not break.",
+    "where": [],
+    "cards": [
+     "Antlers",
+     "Hooves",
+     "Brace"
+    ]
+   }
+  },
+  {
+   "id": "enemy/halberdiers",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Halberdiers",
+   "facts": {
+    "line": "They know three movements. Nobody has needed the fourth.",
+    "role": "gatekeeper",
+    "several": true,
+    "band": 3,
+    "natures": [
+     "serves"
+    ],
+    "habit": "A band of 3 with a shared Health bar. The enemy fights by a count of 3 rounds. By the Count: One is a Wind-up for Two, and Two is a Wind-up for Three, which deals 6 damage and 5 more for each member still standing.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays By the Count: One. Two and Three follow in the next rounds in place of the chosen card, unless you cancel them. After a round in which you played 5 or more cards, the enemy plays Set Spears by choice instead. The deck holds Strike, The Hook, and Cudgel. The enemy breaks at 10 Health or less.",
+    "where": [],
+    "cards": [
+     "Strike",
+     "The Hook",
+     "Cudgel"
+    ]
+   }
+  },
+  {
+   "id": "enemy/confessor",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Confessor",
+   "facts": {
+    "line": "He will hear what you are afraid of. Then it is his.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [
+     "serves"
+    ],
+    "habit": "What You Fear deals 2 damage, and 2 more for each Nerve you have, up to 8 more. While you have any Nerve, the enemy plays it in every round.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays What You Fear while you have Nerve, and Go in Peace when you have none. The deck holds Strike, Parry, and Hard Question, which adds a Doubt to your deck for this fight. The enemy breaks at 8 Health or less.",
+    "where": [],
+    "cards": [
+     "Strike",
+     "Parry",
+     "Hard Question"
+    ]
+   }
+  },
+  {
+   "id": "enemy/weirthing",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Thing in the Weir",
+   "facts": {
+    "line": "The eel-men stopped clearing that weir the year the baskets came up full of hair.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "It Drinks deals 14 damage. If that attack takes any Health from you, the enemy heals 6 Health. If that attack takes none, the enemy loses 4 Health. In every third round the enemy plays Coils, which gives 8 Guard and adds a Fen-Water to your deck for this fight.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays Coils in every third round and It Drinks in the others. The enemy does not break.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/icebell",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Bell Under the Ice",
+   "facts": {
+    "line": "A minster went through the ice with its ringers. One of them is still at the rope.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [
+     "fearless",
+     "mindless"
+    ],
+    "habit": "Each time the enemy plays The Toll, you lose 5 Health at the end of the round 2 rounds later. Guard does not block that loss, and nothing takes a toll back once it is rung. The Toll also gives the enemy 7 Guard.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays The Ice Gives in every third round and The Toll in the others. The enemy does not break.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/vigilbearer",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Standard-Bearer",
+   "facts": {
+    "line": "One of the Vigil’s dead will not change sides. He has killed the same three men every night for nineteen years.",
+    "role": "boss",
+    "several": false,
+    "natures": [
+     "dead"
+    ],
+    "habit": "The enemy plays 3 cards in a fixed order, again and again, and each punishes one thing. The First Man deals 14 damage, not 7, if you attack that round. The Second Man deals 14 if you gain no Guard from your cards. The Third Man deals 14 if you play fewer than 3 cards.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays the cards at hand in order, again and again: The First Man, The Second Man, The Third Man. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Chill Touch, Great Blow, Parry, and Knit. The enemy does not break.",
+    "where": [],
+    "cards": [
+     "Chill Touch",
+     "Great Blow",
+     "Parry",
+     "Knit"
+    ]
+   }
+  },
+  {
+   "id": "enemy/flintthree",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Three of Flintpale",
+   "facts": {
+    "line": "Three sergeants asked about the pay. They are still asking.",
+    "role": "boss",
+    "several": true,
+    "band": 3,
+    "natures": [
+     "dead"
+    ],
+    "habit": "A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less than 6 coin, The Arrears deals 13 damage.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Knit in every third round if the enemy lost Health in the round before, The Arrears in the other rounds with an even number, and Answer the Roll in the rest. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Chill Touch, Strike, and Set Spears. The enemy does not break.",
+    "where": [],
+    "cards": [
+     "Chill Touch",
+     "Strike",
+     "Set Spears"
+    ]
+   }
+  },
+  {
+   "id": "enemy/wallcaptain",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Captain of the Wall",
+   "facts": {
+    "line": "Unpaid three years. The wall gets a stone for every man killed on it, and he lays them himself.",
+    "role": "boss",
+    "several": true,
+    "band": 5,
+    "natures": [],
+    "habit": "A band of 5 with a shared Health bar. After every round in which the enemy lost Health, the enemy plays Lay the Stone, which gives 4 Guard for each member who is down: none while all 5 stand, 16 when 1 is left. Pikes on the Wall-Walk deals 3 damage for each member still standing, and 2 more.",
+    "plays": "1 card each round, by choice from the cards at hand. After a round in which you played 5 or more cards, the enemy plays Set Spears. If not, the enemy plays Lay the Stone if the enemy lost Health in the round before, Set Spears in every third round, and Pikes on the Wall-Walk in the rest. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Strike, Cudgel, Bristle, and Brace. The enemy breaks at 12 Health or less.",
+    "where": [],
+    "cards": [
+     "Strike",
+     "Cudgel",
+     "Bristle",
+     "Brace"
+    ]
+   }
+  },
+  {
+   "id": "enemy/fingerkeeper",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Keeper of the Fingers",
+   "facts": {
+    "line": "Hazel Priory counts Saint Velian’s fingers every feast. This year the count was wrong, and it was Brother Tatwine’s year.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [
+     "serves"
+    ],
+    "habit": "In every third round the enemy plays The Count Is Short: the enemy gains 7 Guard, and in the next round the first Attack card you play also costs 1 Nerve. If you have no Nerve in that round, you cannot play an Attack card.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Count Is Short in every third round and Altar Candlestick in the others. The deck holds Strike, In and Out, Parry, Jostle, and Hard Question. The enemy breaks at 8 Health or less.",
+    "where": [],
+    "cards": [
+     "Strike",
+     "In and Out",
+     "Parry",
+     "Jostle",
+     "Hard Question"
+    ]
+   }
+  },
+  {
+   "id": "enemy/ploughcaptain",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Captain Who Ploughs",
+   "facts": {
+    "line": "He landed with forty men and a plough. The field belongs to somebody.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "At half Health or less the enemy offers Break Bread in rounds with an odd number. If you do not attack in that round, the enemy is broken and you win the fight. Break Bread is also a Wind-up for The Old Trade, which deals 19 damage in the round after.",
+    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays Off This Field in rounds with an even number and Mattock in the others. At half Health or less the enemy plays Break Bread in rounds with an odd number, and also draws 1 card from the deck each round. The Old Trade is played in place of the chosen card in the round after Break Bread. The deck holds Strike, Gash, Bristle, and Brace. The enemy breaks at 10 Health or less.",
+    "where": [],
+    "cards": [
+     "Strike",
+     "Gash",
+     "Bristle",
+     "Brace"
+    ]
+   }
+  },
+  {
+   "id": "enemy/ceolwulf",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Ceolwulf",
+   "facts": {
+    "line": "The one knight of the Vigil who walked home. He has not said how.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "Armour 2: each of your attacks deals 2 less damage. In every round in which your attacks take Health from the enemy, Hoar Field gives the enemy 4 Fear, and Fear raises the breaking point. In every round in which they take none, 4 of that Fear goes away.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Hoar Field. After a round in which you played 5 or more cards, the enemy plays Bristle by choice instead. The deck holds Lunge, Strike, In and Out, Parry, and Fade. The enemy breaks at 6 Health or less, and Fear raises that number.",
+    "where": [],
+    "cards": [
+     "Lunge",
+     "Strike",
+     "In and Out",
+     "Parry",
+     "Fade"
+    ]
+   }
+  },
+  {
+   "id": "enemy/chaincaptain",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Captain of the Chain",
+   "facts": {
+    "line": "Sigrid has told the crew that the island is theirs. The chain across the harbour is how she means to keep it.",
+    "role": "boss",
+    "several": true,
+    "band": 4,
+    "natures": [],
+    "habit": "A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and coin the enemy took comes back when you win.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. After a round in which you played 5 or more cards, and in every third round, the enemy plays Set Spears by choice. In the other rounds with an even number the enemy plays Snatch while you have coin. In the rest the enemy plays Ship-Toll. The deck holds Strike, Gash, Swarm, Brace, and Stand and Deliver. The enemy breaks at 12 Health or less.",
+    "where": [],
+    "cards": [
+     "Strike",
+     "Gash",
+     "Swarm",
+     "Brace",
+     "Stand and Deliver"
+    ]
+   }
+  },
+  {
    "id": "follower/hired-blade",
    "class": "follower",
    "group": "followers",
@@ -10770,7 +11250,8 @@
     "playedBy": [
      "enemy/beggars",
      "enemy/footpad",
-     "enemy/deserter"
+     "enemy/deserter",
+     "enemy/chaincaptain"
     ],
     "placeholderMotif": "bones"
    }
@@ -10851,7 +11332,8 @@
     "does": "If you have 4 coin or more, the enemy takes 4 coin from you. If you have less, the enemy deals 9.",
     "playedBy": [
      "enemy/tollmen",
-     "enemy/footpad"
+     "enemy/footpad",
+     "enemy/chaincaptain"
     ],
     "placeholderMotif": "wind"
    }
@@ -11077,14 +11559,17 @@
   {
    "id": "card/e_hardquestion",
    "class": "card",
-   "group": "cards-foe-boss",
+   "group": "cards-foe-common",
    "name": "Hard Question",
    "facts": {
     "type": "curse",
-    "school": "Enemies, signatures of the bosses",
+    "school": "Enemies, the common stock",
     "does": "The enemy gains 5 Guard. A Doubt is added to your discard pile for this fight.",
     "playedBy": [
-     "enemy/finder"
+     "enemy/finder",
+     "enemy/summoner",
+     "enemy/confessor",
+     "enemy/fingerkeeper"
     ],
     "placeholderMotif": "eye"
    }
@@ -14925,6 +15410,982 @@
    }
   },
   {
+   "id": "card/e_tusk",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Tusk",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 6.",
+    "flavour": "It comes in low, where nobody guards.",
+    "playedBy": [
+     "enemy/boar"
+    ],
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/e_hackles",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Hackles Up",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 5 Guard. Deals 3.",
+    "flavour": "It backs into the brambles and waits for you to be stupid.",
+    "playedBy": [
+     "enemy/boar"
+    ],
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/s_woundedcharge",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Wounded Charge",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 13.",
+    "flavour": "A boar with a spear in it runs up the spear.",
+    "playedBy": [
+     "enemy/boar"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/e_peck",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Peck",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 2, and 1 more for each 3 Health you are missing (up to 8 more).",
+    "flavour": "They can tell how long you have.",
+    "playedBy": [
+     "enemy/crows"
+    ],
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/e_rise",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Rise in a Cloud",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 6 Guard.",
+    "flavour": "You strike at forty birds and hit the air between them.",
+    "playedBy": [
+     "enemy/crows"
+    ],
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/s_eyes",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Eyes First",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 4. If you have no Guard left after this attack, you are Crowded (next round you draw 1 card fewer).",
+    "flavour": "The soft parts first. It is nothing personal.",
+    "playedBy": [
+     "enemy/crows"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/e_frozengrip",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Frozen Grip",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 4. You are Winded (next round you have 1 less Effort).",
+    "flavour": "The hand does not close. It does not need to.",
+    "playedBy": [
+     "enemy/icebound"
+    ],
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/s_coldgetsin",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Cold Gets In",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Deals 2. You lose 2 Health for each card still in your hand at the end of the round (up to 6). Guard does not block this loss.",
+    "flavour": "It finds the hand that is doing nothing.",
+    "playedBy": [
+     "enemy/icebound"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_feverstrength",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Fever’s Strength",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy loses 2 Health, and 2 more for each round gone by. Deals 10.",
+    "flavour": "He is stronger than he has ever been. It will not last the week.",
+    "playedBy": [
+     "enemy/fevered"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/e_feverpasses",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Fever Passes On",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Deals 6. If your attacks take Health from the enemy this round, The Pox is added to your discard pile for this fight.",
+    "flavour": "You were close enough to hit him. That is close enough.",
+    "playedBy": [
+     "enemy/fevered"
+    ],
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_takeiton",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "I Take It on Me",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Deals 5, and 3 more for each Burden in your hand at the end of the round (up to 9 more). The enemy heals 2 Health for each of those Burdens (up to 6).",
+    "flavour": "Bread, salt, and whatever you did. He eats all three.",
+    "playedBy": [
+     "enemy/sineater"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_nameyourdead",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "He Names Your Dead",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 5 Guard. A Dread is added to your discard pile for this fight.",
+    "flavour": "He has the names right. Nobody told him.",
+    "playedBy": [
+     "enemy/sineater"
+    ],
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/e_corpsebread",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Corpse-Bread",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 6. If you have no Guard left after this attack, a Dread is added to your discard pile for this fight.",
+    "flavour": "He offers you the crust. It has been on a dead man’s chest.",
+    "playedBy": [
+     "enemy/sineater"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/s_formybrother",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "For My Brother",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that broke in this run counts as 1 fewer.",
+    "flavour": "He has said the name every night since.",
+    "playedBy": [
+     "enemy/kinsman"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_blindwithit",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Blind With It",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 9. Your first attack next round deals 4 more damage.",
+    "flavour": "He does not see the opening he leaves. He sees one face.",
+    "playedBy": [
+     "enemy/kinsman"
+    ],
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_askedonce",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Asked Once",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Wind-up: next round the enemy plays Asked Again. Deals 6. Whether you attack this round decides what Asked Again does.",
+    "flavour": "He writes the answer down, and the hour.",
+    "playedBy": [
+     "enemy/canonsman"
+    ],
+    "prepares": "Asked Again",
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/s_askedagain",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Asked Again",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Deals 7. If you attack in this round or in the round before, but not in both, the enemy deals 14 instead and a Doubt is added to your discard pile for this fight.",
+    "flavour": "The same question, in the same voice. He wants the same answer.",
+    "playedBy": [
+     "enemy/canonsman"
+    ],
+    "comesAfter": "Asked Once (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/e_rod",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Verger’s Rod",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 10.",
+    "flavour": "Oak, with a silver cap. It keeps order in the nave.",
+    "playedBy": [
+     "enemy/canonsman"
+    ],
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_entered",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Entered Against You",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5, and 1 more for each Hex and Fear on the enemy (up to 10 more).",
+    "flavour": "Item: one curse, spoken. Item: one threat, uttered.",
+    "playedBy": [
+     "enemy/summoner"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/e_bell",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Bell",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 6 Guard. The third time the enemy plays this card in a fight, the enemy is broken and you win the fight.",
+    "flavour": "Unclean. He says it for your sake.",
+    "playedBy": [
+     "enemy/leper"
+    ],
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/s_touch",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Touch",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 11. If you have no Guard left after this attack, The Pox is added to your discard pile for this fight.",
+    "flavour": "He kept away from you. You did not keep away from him.",
+    "playedBy": [
+     "enemy/leper"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/e_hundredteeth",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "A Hundred Teeth",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 3 2 times.",
+    "flavour": "None of the bites is deep. That is not how it is done.",
+    "playedBy": [
+     "enemy/ratking"
+    ],
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_morecomeup",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "More Come Up",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The first time the enemy plays this card in a fight, the enemy plays 1 more card each round for the rest of the fight. Each later time, each of the enemy’s attacks deals 1 more damage for the rest of the fight.",
+    "flavour": "The floor moves. Then the walls.",
+    "playedBy": [
+     "enemy/ratking"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/e_overboots",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Over Your Boots",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 2. You are Crowded (next round you draw 1 card fewer).",
+    "flavour": "They are up to the knee before you have looked down.",
+    "playedBy": [
+     "enemy/ratking"
+    ],
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/e_squeal",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Squeal",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 5 Guard.",
+    "flavour": "Thirty throats and one voice.",
+    "playedBy": [
+     "enemy/ratking"
+    ],
+    "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/e_latch",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Latch On",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 3. You gain 2 Bleed.",
+    "flavour": "A ring of teeth, and no jaw to prise open.",
+    "playedBy": [
+     "enemy/lampreys"
+    ],
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_drink",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Drink",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 4, and 2 more for each Bleed on you (up to 10 more).",
+    "flavour": "They do not bite again. They have what they need.",
+    "playedBy": [
+     "enemy/lampreys"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/e_thrash",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Thrash",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 6 Guard. Deals 4.",
+    "flavour": "The water boils with them, and your blade finds only water.",
+    "playedBy": [
+     "enemy/lampreys"
+    ],
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/s_knifecloak",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Knife Under the Cloak",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 10. Backstab: the enemy deals 16 instead.",
+    "flavour": "He was holding it the whole time he blessed you.",
+    "playedBy": [
+     "enemy/falsepilgrim"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_alms",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Alms for the Road",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 4 Guard. The enemy takes 2 coin from you.",
+    "flavour": "His hand is in your purse before the blessing is done.",
+    "playedBy": [
+     "enemy/falsepilgrim"
+    ],
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/e_pilgrimstaff",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Pilgrim’s Staff",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5.",
+    "flavour": "Shod with iron, for the dogs. He says.",
+    "playedBy": [
+     "enemy/falsepilgrim"
+    ],
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/s_getsup",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "It Gets Up",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy heals 12 Health, and 4 less for each time the enemy has already played It Gets Up in this fight. From the fourth time on, the enemy does not heal and deals 9.",
+    "flavour": "The arrow is still in it. So are the others.",
+    "playedBy": [
+     "enemy/hart"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/e_antlers",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Antlers",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 7.",
+    "flavour": "Fourteen points, and none of them shed since the old king’s day.",
+    "playedBy": [
+     "enemy/hart"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/e_hooves",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Hooves",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 4 2 times.",
+    "flavour": "It rears, and it is taller than the stones.",
+    "playedBy": [
+     "enemy/hart"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/s_count1",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "By the Count: One",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays By the Count: Two. Spoil 10. The enemy gains 8 Guard. Deals 4.",
+    "flavour": "Halberds up. Nobody looks at you yet.",
+    "playedBy": [
+     "enemy/halberdiers"
+    ],
+    "prepares": "By the Count: Two",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/s_count2",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "By the Count: Two",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays By the Count: Three. Spoil 12. Deals 10.",
+    "flavour": "The hooks come down together, and pull.",
+    "playedBy": [
+     "enemy/halberdiers"
+    ],
+    "comesAfter": "By the Count: One (the round before)",
+    "prepares": "By the Count: Three",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_count3",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "By the Count: Three",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 6, and 5 more for each member of the band still standing.",
+    "flavour": "The third movement is the one the drill is for.",
+    "playedBy": [
+     "enemy/halberdiers"
+    ],
+    "comesAfter": "By the Count: Two (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/e_hook",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Hook",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 5. If you have no Guard left after this attack, you are Crowded (next round you draw 1 card fewer).",
+    "flavour": "The back of the blade, behind the knee.",
+    "playedBy": [
+     "enemy/halberdiers"
+    ],
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_whatyoufear",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "What You Fear",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Reads you. Deals 2, and 2 more for each Nerve you have (up to 8 more).",
+    "flavour": "You told him yourself. Everybody does.",
+    "playedBy": [
+     "enemy/confessor"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/e_goinpeace",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Go in Peace",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 4. The enemy gains 5 Guard.",
+    "flavour": "He raises his hand to bless, and it is a fist.",
+    "playedBy": [
+     "enemy/confessor"
+    ],
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/s_itdrinks",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "It Drinks",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Reads you. Deals 14. If the enemy’s attacks have taken Health from you this round, the enemy heals 6 Health. If those attacks have taken none, the enemy loses 4 Health.",
+    "flavour": "It is thinner each time you see it, unless it has fed.",
+    "playedBy": [
+     "enemy/weirthing"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_coils",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Coils",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 8 Guard. A Fen-Water is added to your discard pile for this fight.",
+    "flavour": "Something long turns over under the hurdles, and the water comes up to your shins.",
+    "playedBy": [
+     "enemy/weirthing"
+    ],
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/s_toll",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Toll",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 7 Guard. At the end of the round 2 rounds after this one, you lose 5 Health. Guard does not block this loss.",
+    "flavour": "You hear it in your teeth first.",
+    "playedBy": [
+     "enemy/icebell"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/e_icegives",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Ice Gives",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 12.",
+    "flavour": "A crack runs out from under your feet toward the sound.",
+    "playedBy": [
+     "enemy/icebell"
+    ],
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/s_firstman",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The First Man",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 7. If you attack this round, the enemy deals 14 instead.",
+    "flavour": "He came at the standard with an axe. He comes every night.",
+    "playedBy": [
+     "enemy/vigilbearer"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/e_secondman",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Second Man",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 7. If you gain no Guard from your cards this round, the enemy deals 14 instead.",
+    "flavour": "He had dropped his shield to run faster.",
+    "playedBy": [
+     "enemy/vigilbearer"
+    ],
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/e_thirdman",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Third Man",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 7. If you play fewer than 3 cards this round, the enemy deals 14 instead.",
+    "flavour": "He stood and watched the other two. It did not save him.",
+    "playedBy": [
+     "enemy/vigilbearer"
+    ],
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/s_arrears",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Arrears",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less coin, the enemy deals 13.",
+    "flavour": "Three hands, held out. They have been held out since the pay stopped.",
+    "playedBy": [
+     "enemy/flintthree"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/e_answerroll",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Answer the Roll",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 3, and 4 more for each member of the band still standing.",
+    "flavour": "Each one says his name. None of them has the breath for it.",
+    "playedBy": [
+     "enemy/flintthree"
+    ],
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_laystone",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Lay the Stone",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 20 Guard, and 4 less for each member of the band still standing. Deals 8.",
+    "flavour": "He lays them himself, and scratches no names. He knows the names.",
+    "playedBy": [
+     "enemy/wallcaptain"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/e_wallpikes",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Pikes on the Wall-Walk",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 2, and 3 more for each member of the band still standing.",
+    "flavour": "Five pikes over the parapet, and room up there for fifty.",
+    "playedBy": [
+     "enemy/wallcaptain"
+    ],
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/e_mattock",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Mattock",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 12.",
+    "flavour": "He bought it with silver that was somebody’s chalice.",
+    "playedBy": [
+     "enemy/ploughcaptain"
+    ],
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/e_offthisfield",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Off This Field",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 8 Guard. Deals 8.",
+    "flavour": "He has learned the words for it. He says them like a man reading.",
+    "playedBy": [
+     "enemy/ploughcaptain"
+    ],
+    "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/s_breakbread",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Break Bread",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Wind-up: next round the enemy plays The Old Trade. The enemy gains 6 Guard. If you do not attack this round, the enemy is broken and you win the fight.",
+    "flavour": "His own barley, the first of it. He holds it out with the wrong hand.",
+    "playedBy": [
+     "enemy/ploughcaptain"
+    ],
+    "prepares": "The Old Trade",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/s_oldtrade",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Old Trade",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 19.",
+    "flavour": "He puts the loaf down carefully before he does it.",
+    "playedBy": [
+     "enemy/ploughcaptain"
+    ],
+    "comesAfter": "Break Bread (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/s_shiptoll",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Ship-Toll",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 5, and 1 more for each 5 coin you carry (up to 8 more).",
+    "flavour": "Whatever rides low in the water pays more.",
+    "playedBy": [
+     "enemy/chaincaptain"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_countshort",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Count Is Short",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 7 Guard. Next round, the first Attack card you play also costs 1 Nerve.",
+    "flavour": "Nine. He counts again. Nine. He looks at your hands.",
+    "playedBy": [
+     "enemy/fingerkeeper"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/e_candlestick",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Altar Candlestick",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 8.",
+    "flavour": "Latten, a yard long, and the candle still in it.",
+    "playedBy": [
+     "enemy/fingerkeeper"
+    ],
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/s_hoarfield",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Hoar Field",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Reads you. Deals 6. If your attacks take Health from the enemy this round, the enemy gains 4 Fear. If not, the Fear on the enemy goes down by 4.",
+    "flavour": "Six hundred stayed. He has the whole count by heart, less one.",
+    "playedBy": [
+     "enemy/ceolwulf"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
    "id": "figure/plague-doctor",
    "class": "person",
    "group": "people",
@@ -17844,7 +19305,7 @@
     "danger": "dangerous",
     "realm": "the Barrow Realm",
     "ruler": "the Barrow King",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Free Company’s Captain, The Ashen Host, The Fallen Paladin, The Hollow King",
+    "lord": "The Standard-Bearer: One of the Vigil’s dead will not change sides. He has killed the same three men every night for nineteen years.",
     "general": "site/lord-war"
    }
   },
@@ -18428,7 +19889,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
+    "lord": "The Captain of the Wall: Unpaid three years. The wall gets a stone for every man killed on it, and he lays them himself.",
     "general": "site/lord-hold"
    }
   },
@@ -20285,7 +21746,7 @@
     "danger": "dangerous",
     "realm": "the See of Thessane",
     "ruler": "Prince-Bishop Domran",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
+    "lord": "The Three of Flintpale: Three sergeants asked about the pay. They are still asking.",
     "general": "site/lord-hold"
    }
   },
@@ -21816,7 +23277,7 @@
     "realm": "the Reaver Coast",
     "ruler": "Sea-king Tavrel",
     "capital": true,
-    "lord": "Another lord in every run, one of: The Ferryman, The Drowned Man",
+    "lord": "The Captain of the Chain: Sigrid has told the crew that the island is theirs. The chain across the harbour is how she means to keep it.",
     "general": "site/lord-water"
    }
   },
@@ -22121,7 +23582,7 @@
     "danger": "quiet",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lord": "Another lord in every run, one of: The Deacon and His Choir, The Flayed Prior, The Pale Saint, The Weeping Saint, The Witchfinder",
+    "lord": "The Captain Who Ploughs: He landed with forty men and a plough. The field belongs to somebody.",
     "general": "site/lord-holy"
    }
   },

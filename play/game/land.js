@@ -66,6 +66,13 @@ const ALSO_ELITES = { 'standing-stones': ['wight', 'hangedmen', 'grave-bride'], 
 // The lords who are bound to no seat and may hold one in more than one kind of land. Without them a kind whose own lords all have a seat of their own would have none left.
 const ALSO_LORDS = { 'market-town': ['creditor', 'finder'], 'pilgrim-road': ['thieftaker', 'famine', 'fallen-paladin'], 'old-road': ['drunkknight', 'tourney', 'the-host', 'fallen-paladin'], heath: ['tourney'], 'standing-stones': ['famine', 'creditor', 'the-host', 'hollowking'],
   ferry: ['drunkknight', 'oathbreaker', 'creditor'], garrison: ['hedgeknight', 'drunkknight', 'thieftaker', 'headsman', 'tourney'], mine: ['oathbreaker', 'thieftaker', 'headsman'], catacomb: ['oathbreaker', 'famine', 'hollowking'], 'ice-road': ['hollowking', 'fallen-paladin'] };
+// The third lot of enemies (design/cards/more-foes.md), added to the three lists above so that the thin pools are filled. Its five lords have seats of their own on the map (make-world.js) and are dealt to no other.
+// They are listed here for the kind of land their seat lies in, so that a world without those seats can still deal them.
+for (const [kind, ids] of Object.entries({ heath: ['boar', 'crows', 'kinsman'], 'old-road': ['boar', 'fevered', 'leper', 'kinsman', 'falsepilgrim'], 'standing-stones': ['boar', 'sineater', 'summoner'], battlefield: ['crows'], 'ice-road': ['icebound', 'crows'], ferry: ['fevered', 'leper', 'lampreys'],
+  'market-town': ['fevered', 'ratking', 'falsepilgrim'], 'pilgrim-road': ['sineater', 'canonsman', 'summoner', 'leper', 'falsepilgrim'], catacomb: ['sineater', 'canonsman', 'ratking'], mine: ['ratking', 'lampreys'] })) ALSO_FIGHTS[kind] = (ALSO_FIGHTS[kind] || []).concat(ids);
+for (const [kind, ids] of Object.entries({ 'standing-stones': ['hart'], heath: ['hart', 'ceolwulf'], 'ice-road': ['hart', 'icebell'], garrison: ['halberdiers'], battlefield: ['halberdiers'], 'old-road': ['halberdiers', 'ceolwulf'], 'pilgrim-road': ['confessor', 'fingerkeeper'],
+  'market-town': ['confessor'], catacomb: ['confessor', 'icebell'], ferry: ['weirthing', 'icebell'], mine: ['weirthing'] })) ALSO_ELITES[kind] = (ALSO_ELITES[kind] || []).concat(ids);
+for (const [kind, ids] of Object.entries({ battlefield: ['vigilbearer'], garrison: ['flintthree', 'wallcaptain'], 'pilgrim-road': ['ploughcaptain'], ferry: ['chaincaptain'] })) ALSO_LORDS[kind] = (ALSO_LORDS[kind] || []).concat(ids);
 // The names a service goes by in a town, and at a site of its own where the kind of the land has no name for it. Which one is drawn from the site's seed.
 // No name stands in two rows, so that no two services of one town share one.
 const NAMES = {

@@ -6,37 +6,37 @@ Every proper name and every hint about the world that the content holds, with wh
 
 Three sources, never mixed:
 
-- **In the game**: `play/game/data/game.js`, what the build plays. 3170 names and lines read (73 enemies, 833 cards of which 415 have a flavour line, 104 events, 12 kinds of land, 90 pieces of gear, 32 followers, 17 traits, 28 services). Rules text is not read: it says nothing about the world.
+- **In the game**: `play/game/data/game.js`, what the build plays. 3448 names and lines read (97 enemies, 916 cards of which 481 have a flavour line, 104 events, 12 kinds of land, 90 pieces of gear, 32 followers, 17 traits, 28 services). Rules text is not read: it says nothing about the world.
 - **On the map**: the baked continent of seed 14 (`play/game/data/world-map.js`): 8 realms, 82 lands, 272 named sites, 37 named rivers, 6 lakes. Its names are dealt from tables in `play/game/world.js`; they were not written to mean anything, and the lore gives them their meaning afterwards.
 - **In the catalogue only**: enemies, places, events, rewards and quests under `design/` that the build does not hold (1707 names and lines). They are ideas in store, not facts; names and one-line descriptions only.
 
 ## Contents
 
 - **Faith**
-  - Saints by name (148)
-  - The Church’s people and offices (78)
-  - What the Church does and keeps (115)
+  - Saints by name (151)
+  - The Church’s people and offices (94)
+  - What the Church does and keeps (133)
 - **The dead**
   - Dead kings and their courts (31)
-  - The dead that walk, and what is done about them (101)
+  - The dead that walk, and what is done about them (107)
 - **The uncanny**
   - The Night Mother (7)
-  - Witches, hexes, and the people who deal in them (25)
-  - Other uncanny things (37)
+  - Witches, hexes, and the people who deal in them (26)
+  - Other uncanny things (39)
 - **The riders and the great ills**
-  - The Pale Rider, the Famine, plague and pox (45)
+  - The Pale Rider, the Famine, plague and pox (48)
 - **Crown, law and lords**
-  - Kings, lords and their officers (146)
-  - Law, custom and oaths (77)
+  - Kings, lords and their officers (150)
+  - Law, custom and oaths (79)
 - **War**
-  - The war, the levy and the garrisons (101)
-  - Free companies, reavers and other armed bands (45)
+  - The war, the levy and the garrisons (107)
+  - Free companies, reavers and other armed bands (57)
 - **The old days**
-  - The old empire, and every count of years (71)
+  - The old empire, and every count of years (74)
 - **Money and work**
-  - Coin, debt and trade (77)
+  - Coin, debt and trade (81)
 - **The year**
-  - Named days, seasons and weather (39)
+  - Named days, seasons and weather (45)
 - **Beyond the map**
   - What lies outside the continent (4)
 - **Registers**
@@ -82,6 +82,9 @@ Three sources, never mixed:
 - enemy The Choir Below, line: “They dug the silver out from under Saint Hild’s. The abbey sank at matins, which is still sung.”
 - enemy The Bone-Saint, line: “Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself.”
 - enemy The Bone-Saint, when it turns: “The reliquary stands open. It does not close again.”
+- enemy The Keeper of the Fingers, line: “Hazel Priory counts Saint Velian’s fingers every feast. This year the count was wrong, and it was Brother Tatwine’s year.”
+- enemy The Keeper of the Fingers, spoils, yielded: “He takes half your purse for the saint.”
+- enemy The Keeper of the Fingers, ending, yield: “The Keeper of the Fingers takes half your purse for the saint, and counts it twice.”
 - kind of land Market town, a stop: “The Shrine: A saint, a beggar, a hand in your purse”
 - kind of land Pilgrim road, a stop: “The Relic-Sellers’ Booths: A saint’s finger, probably”
 - kind of land Mine, a stop: “The Adit Shrine: The miners’ saint: a blessing before the dark”
@@ -180,6 +183,8 @@ Three sources, never mixed:
 - enemy card Absolve (The Grey Sister), flavour: “The Grey Sisters’ last office, which she now says first.”
 - enemy card The Lash (The Flagellants), flavour: “The Barefoot of Bittermill forgive one another with it, having no priest.”
 - enemy card Name the Caution (The Inquisitor), flavour: “Canon Ulvan asks everything twice, and writes down the difference.”
+- enemy card The Verger’s Rod, flavour: “Oak, with a silver cap. It keeps order in the nave.”
+- enemy card Pilgrim’s Staff, flavour: “Shod with iron, for the dogs. He says.”
 - enemy The Ferryman, line: “He has rowed Yew Sound since before there was a bishop, and he remembers every fare.”
 - enemy The Road Preacher, line: “The end is coming. He would like it noted that he said so first.”
 - enemy The Flagellants, line: “Somebody’s sins spoiled the harvest. They have begun with their own and want company.”
@@ -197,6 +202,20 @@ Three sources, never mixed:
 - enemy The Hierophant, line: “He was a canon at Thessane, and had the key to the wrong cupboard.”
 - enemy The Inquisitor’s Mute, line: “The Inquisition’s prisoners go down the Iron Adit in the morning. He works the winch.”
 - enemy The Inquisitor’s Mute, when it turns: “He does not hurry. He simply stops stopping.”
+- enemy The Sin-Eater, line: “In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.”
+- enemy The Canon’s Man, line: “Canon Ulvan asks everything twice. So does the man he sends.”
+- enemy The Canon’s Man, ending, slain: “The Canon’s Man is dead. The Canon will ask about it, twice.”
+- enemy The Canon’s Man, ending, broke: “The Canon’s Man gathers his papers and goes to report.”
+- enemy The Canon’s Man, ending, yield: “The Canon’s Man takes half your purse and writes down that you gave it freely.”
+- enemy The False Pilgrim, line: “The cockle shell is real. He took it off a pilgrim.”
+- enemy The False Pilgrim, ending, slain: “The False Pilgrim is dead. The shell goes back on the road.”
+- enemy The False Pilgrim, ending, broke: “The False Pilgrim drops the staff and runs, faster than a penitent should.”
+- enemy The False Pilgrim, ending, yield: “The False Pilgrim takes half your purse and gives you his blessing.”
+- enemy The Confessor, line: “He will hear what you are afraid of. Then it is his.”
+- enemy The Confessor, ending, slain: “The Confessor is dead. What he knew of you died with him.”
+- enemy The Confessor, ending, broke: “The Confessor draws back. He keeps what he heard.”
+- enemy The Confessor, ending, yield: “The Confessor takes half your purse as penance, and absolves you.”
+- enemy The Keeper of the Fingers, ending, broke: “The Keeper of the Fingers opens the offering box. He will tell the prior the count was right.”
 - kind of land Pilgrim road, line: “Everyone on it will be forgiven. Most are robbed first.”
 - kind of land Pilgrim road, a stop: “The First Cross: An offering box and a monk with a tally”
 - kind of land Pilgrim road, a stop: “The Penitents’ Camp: Flagellants, a preacher, somebody who wants company”
@@ -285,6 +304,9 @@ Three sources, never mixed:
 - enemy card Stone Hand (The Weeping Saint), flavour: “It held out a stone hand in the porch for thirty years while the abbey sold grain.”
 - enemy card Oslac’s Iron (The Witchfinder), flavour: “Oslac carries his own iron, and the parish pays for the coals.”
 - enemy card The Light Still Follows (The Fallen Paladin), flavour: “It followed the last of the Vigil home from Hoar Field, and it is still warm.”
+- enemy card Alms for the Road, flavour: “His hand is in your purse before the blessing is done.”
+- enemy card Altar Candlestick, flavour: “Latten, a yard long, and the candle still in it.”
+- enemy card The Count Is Short (The Keeper of the Fingers), flavour: “Hazel Priory counts them every feast. A count can come out right if it must.”
 - enemy The Relic-Thief, line: “He believes in Saint Velian, and more in what Hazel Priory will pay for a finger of him.”
 - enemy The Relic-Thief, spoils, slain: “The relic, to keep or to carry back, and coin.”
 - enemy The Relic-Thief, spoils, broken: “The relic, and he swears it was for a sick child.”
@@ -301,6 +323,21 @@ Three sources, never mixed:
 - enemy The Grave-Bride, line: “Eadgyth came to the Winter Minster to marry the earl’s son, and was walled in wearing the dress.”
 - enemy The Bone-Saint, when it turns: “The reliquary stands open. It does not close again.”
 - enemy The Bone-Saint, spoils, slain: “A finger-bone that is still warm: a relic. And silence in the catacomb.”
+- enemy The False Pilgrim, spoils, slain: “A cockle shell, a staff, and other people’s alms.”
+- enemy The False Pilgrim, spoils, broken: “Coin. He swears he is going to Thessane to confess it.”
+- enemy The False Pilgrim, ending, yield: “The False Pilgrim takes half your purse and gives you his blessing.”
+- enemy The Confessor, line: “He will hear what you are afraid of. Then it is his.”
+- enemy The Confessor, ending, slain: “The Confessor is dead. What he knew of you died with him.”
+- enemy The Confessor, ending, broke: “The Confessor draws back. He keeps what he heard.”
+- enemy The Confessor, ending, yield: “The Confessor takes half your purse as penance, and absolves you.”
+- enemy The Bell Under the Ice, line: “A minster went through the ice with its ringers. One of them is still at the rope.”
+- enemy The Standard-Bearer, line: “One of the Vigil’s dead will not change sides. He has killed the same three men every night for nineteen years.”
+- enemy The Standard-Bearer, spoils, slain: “The standard of the Vigil, frozen to its pole, and whatever a dead knight carries.”
+- enemy The Keeper of the Fingers, line: “Hazel Priory counts Saint Velian’s fingers every feast. This year the count was wrong, and it was Brother Tatwine’s year.”
+- enemy The Keeper of the Fingers, spoils, slain: “The key of the reliquary. Count what is in it before you tell anybody.”
+- enemy Ceolwulf, line: “The one knight of the Vigil who walked home. He has not said how.”
+- enemy Ceolwulf, spoils, slain: “A harness with the Vigil’s badge filed off. No ransom.”
+- enemy Ceolwulf, ending, slain: “Ceolwulf is dead. Now none of the Vigil came home.”
 - kind of land Market town, a stop: “The Shrine: A saint, a beggar, a hand in your purse”
 - kind of land Pilgrim road, a stop: “The Hospice: A bed, bread, feet washed”
 - kind of land Pilgrim road, a stop: “The Relic-Sellers’ Booths: A saint’s finger, probably”
@@ -439,6 +476,7 @@ Three sources, never mixed:
 - enemy card You Know the Walk (Your Own Dead), flavour: “The dead go on with what they were doing. This one was going where you are.”
 - enemy card Foreclose (The Creditor), flavour: “Sent from Chalk Barrow by the King Under the Hill.”
 - enemy card The Vow (The Grave-Bride), flavour: “Eadgyth’s, to the earl’s son, who had the door walled up himself.”
+- enemy card Corpse-Bread, flavour: “He offers you the crust. It has been on a dead man’s chest.”
 - enemy The Revenant Knight, line: “King Ormund set a knight at each of his three doors, and died without relieving them.”
 - enemy The Revenant Knight, when it turns: “He remembers the war.”
 - enemy The Resurrection Men, line: “The physicians of Valosse pay by the body and are not particular about the date.”
@@ -466,6 +504,11 @@ Three sources, never mixed:
 - enemy The Barrow-King, line: “Earl Cenric had his household walled in with him in the famine winter. They were not asked.”
 - enemy The Barrow-King, when it turns: “The court stands up.”
 - enemy The Barrow-King, spoils, slain: “The Pale Crown, if the crown is why you came. Grave silver.”
+- enemy The Carrion Birds, line: “They have eaten well since Hoar Field, and are not particular about the order of things.”
+- enemy The Carrion Birds, spoils, slain: “Nothing. They had it from the dead.”
+- enemy The Carrion Birds, ending, slain: “The Carrion Birds are dead or gone. The field is quiet.”
+- enemy The Sin-Eater, line: “In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.”
+- enemy The Sin-Eater, spoils, slain: “A bag of pennies, each one taken off a corpse.”
 - kind of land Old road, a stop: “The Roadside Graves: A burial party, short of a bearer”
 - kind of land Ferry, a stop: “The Drowned Fare: A hand on the gunwale, from the wrong side”
 - kind of land Fallen hall, a stop: “The Chapel of the House: His lord’s tomb. A prayer said here: he omits the Salute at the next meeting”
@@ -548,6 +591,7 @@ Three sources, never mixed:
 - card Evil Eye, flavour: “She only looked at him. He dropped the cup.”
 - card Witch-Knot, flavour: “Tied and left on the table, it only gets tighter.”
 - card Overlook, flavour: “Tola of Heronhithe never looks straight at what she means to sink.”
+- enemy card Entered Against You (The Summoner), flavour: “Item: one curse, spoken. Item: one threat, uttered.”
 - enemy The Hedge-Witch, line: “She was here before the hedge.”
 - enemy The Acolytes, line: “Five hoods, five candles. One of them is somebody’s daughter.”
 - enemy The Acolytes, ending, slain: “The Acolytes are dead. One candle is still burning.”
@@ -579,6 +623,7 @@ Three sources, never mixed:
 
 - card The Thirteenth Hour, flavour: “The bell at Candlestow struck it in the Long Night. People got dressed.”
 - enemy card Throw Down the Gauntlet (The Lord’s Champion), flavour: “It lies on the stones until somebody answers it.”
+- enemy card Hooves, flavour: “It rears, and it is taller than the stones.”
 - enemy The Ferryman, line: “He has rowed Yew Sound since before there was a bishop, and he remembers every fare.”
 - enemy The Acolytes, spoils, broken: “Coin. Two of them will be back at the stones.”
 - enemy The Child on the Road, line: “Alone, crying, and a long way from any house.”
@@ -589,6 +634,7 @@ Three sources, never mixed:
 - enemy The One Who Wears Your Face, when it turns: “It stops copying and starts improving.”
 - enemy The Knocker, line: “At Stormsump and at Scarlode it taps before a fall, once for every man who will be under it.”
 - enemy The Knocker, when it turns: “It stops knocking and comes through the wall.”
+- enemy The Captain of the Wall, when it turns: “He stops counting the stones aloud.”
 - kind of land Standing stones, line: “Nobody knows who raised them. Everybody knows not to count them.”
 - kind of land Standing stones, a stop: “The Thirteenth Stone: There were twelve when you came in”
 - kind of land Ferry, line: “A rope, a flat boat, and a man who does not take coin.”
@@ -648,6 +694,9 @@ Three sources, never mixed:
 - enemy The Famine, when it turns: “It has finished with the fields. It has started on you.”
 - enemy The Famine, spoils, slain: “Nothing. The next place has grain again, and prices fall.”
 - enemy The Barrow-King, line: “Earl Cenric had his household walled in with him in the famine winter. They were not asked.”
+- enemy The Leper, line: “He rings the bell so that you can keep away. Most do.”
+- enemy The Leper, ending, slain: “The Leper is dead. The bell lies in the road, and nobody will pick it up.”
+- enemy The Leper, ending, broke: “The Leper goes on down the road, ringing.”
 - event The Saint’s Loan, choice “Kiss it and put it back”: “The glass is cold. Something in you is not.”
 - gear Leper’s Clapper, line: “Three boards on a cord. The road empties ahead of it.”
 - follower The Plague Doctor, line: “The beak is stuffed with herbs. So, he believes, is the problem.”
@@ -722,6 +771,8 @@ Three sources, never mixed:
 - enemy card No Toll on This Side (The Toll-Breaker), flavour: “The king’s toll ends in the middle of Coldwater Bridge. Penda’s begins there.”
 - enemy card What the Keys Are For (The Gaoler), flavour: “One of them is for the room at Bascor where the Countess’s boy sleeps.”
 - enemy card The Vow (The Grave-Bride), flavour: “Eadgyth’s, to the earl’s son, who had the door walled up himself.”
+- enemy card Antlers, flavour: “Fourteen points, and none of them shed since the old king’s day.”
+- enemy card Lay the Stone (The Captain of the Wall), flavour: “Marrowall is higher every year. Nobody has paid a mason since the old king.”
 - enemy The Revenant Knight, line: “King Ormund set a knight at each of his three doors, and died without relieving them.”
 - enemy The Toll-Men, line: “A chain, three staves, and a toll that has been sold on twice since it was last the king’s.”
 - enemy The Bailiff’s Men, line: “They have a warrant from a court that sells them. One of them can nearly read it.”
@@ -754,6 +805,8 @@ Three sources, never mixed:
 - enemy The Bone-Saint, line: “Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself.”
 - enemy The Barrow-King, line: “Earl Cenric had his household walled in with him in the famine winter. They were not asked.”
 - enemy The Barrow-King, spoils, slain: “The Pale Crown, if the crown is why you came. Grave silver.”
+- enemy The Rat King, line: “Thirty rats grown together at the tails. It has learned to walk one way.”
+- enemy The Rat King, ending, slain: “The Rat King is dead. It comes apart into thirty that are not.”
 - kind of land Fallen hall, a stop: “The Chapel of the House: His lord’s tomb. A prayer said here: he omits the Salute at the next meeting”
 - event The Debtor’s Stone, choice “Give your word in place of the coin”: “The magistrate takes it. He has seen your kind keep it.”
 - event Drown the Paper, line: “Black water at the bottom of the workings. It has taken wills and bailiffs.”
@@ -877,6 +930,8 @@ Three sources, never mixed:
 - enemy The Poacher, ending, yield: “The Poacher takes half your purse and your pride.”
 - enemy The Hollow King, when it turns: “The court rises with him.”
 - enemy The Barrow-King, when it turns: “The court stands up.”
+- enemy The Summoner, line: “He writes down what you do to him. The court reads it back.”
+- enemy The Summoner, spoils, slain: “The roll of the court, with a good many names on it.”
 - kind of land Fallen hall, a stop: “The Muniment Room: Deeds: who owns this, and who says so”
 - event A Buyer of Bad Things, choice “Sell him a Debt”: “He buys the paper. Your creditor has a new debtor, and you do not ask who.”
 - event Draw From the Armoury, choice “Take it on your oath”: “He writes “sworn” where the price should go, and points at the wall you are to stand on.”
@@ -950,6 +1005,7 @@ Three sources, never mixed:
 - enemy card Remembered Drill (The Drunk Knight), flavour: “The drill of old King Sigeric’s household, which he was in until the ford.”
 - enemy card Ride Him Down (The Hedge Knight), flavour: “It worked on levies all through the war, and it works on travellers.”
 - enemy card Behind the Pavise (The Black Fletcher), flavour: “Through the slot.”
+- enemy card He Names Your Dead, flavour: “He has the names right. Nobody told him.”
 - enemy The Revenant Knight, when it turns: “He remembers the war.”
 - enemy The Lost Soldier, line: “Old King Sigeric set him here to hold the road, and was killed at the ford that day.”
 - enemy The Lost Soldier, spoils, broken: “Only if frightened: he asks who won, and gives up the shield when you tell him.”
@@ -974,6 +1030,11 @@ Three sources, never mixed:
 - enemy The Black Fletcher, spoils, broken: “He leaves the pavise. It is worth carrying.”
 - enemy The Siege-Wright, line: “Paid by the wall. He has started on you while he waits.”
 - enemy The Hanged Men, line: “Three sergeants who asked about their pay. Nobody cut them down, so they came down.”
+- enemy The Three of Flintpale, line: “Three sergeants asked about the pay. They are still asking.”
+- enemy The Captain of the Wall, spoils, slain: “The muster roll of Marrowall, most of it crossed through. No ransom.”
+- enemy The Captain Who Ploughs, spoils, slain: “A plough, a sea-chest, and a field with nobody in it. No ransom.”
+- enemy Ceolwulf, spoils, slain: “A harness with the Vigil’s badge filed off. No ransom.”
+- enemy The Captain of the Chain, spoils, slain: “The key of the chain, and the harbour with it. No ransom.”
 - kind of land Garrison, line: “A wall of shields is only as brave as its worst man.”
 - kind of land Garrison, a stop: “The Muster Field: Drill: a guard card, or Might”
 - kind of land Garrison, a stop: “The Engine Park: A catapult to crew: a stone thrown at whatever bars the way out”
@@ -1066,6 +1127,18 @@ Three sources, never mixed:
 - enemy The Jarl and His Hearth-Men, when it turns: “The men are down or gone. The Jarl takes up the axe himself.”
 - enemy The Jarl and His Hearth-Men, spoils, slain: “Coin, a name, a Reaver’s Falchion.”
 - enemy The Jarl and His Hearth-Men, ending, slain: “The Jarl and His Hearth-Men are dead. Not one of them stepped back.”
+- enemy The Captain of the Wall, line: “Unpaid three years. The wall gets a stone for every man killed on it, and he lays them himself.”
+- enemy The Captain of the Wall, when it turns: “He stops counting the stones aloud.”
+- enemy The Captain of the Wall, ending, slain: “The Captain of the Wall is dead. Somebody else will have to lay his stone.”
+- enemy The Captain of the Wall, ending, broke: “The Captain of the Wall opens the chest he kept back, and counts out your share.”
+- enemy The Captain Who Ploughs, line: “He landed with forty men and a plough. The field belongs to somebody.”
+- enemy The Captain Who Ploughs, when it turns: “He looks at the furrow, and then at you. His crew come up out of the barley.”
+- enemy The Captain Who Ploughs, ending, slain: “The Captain Who Ploughs is dead in his own furrow.”
+- enemy The Captain Who Ploughs, ending, broke: “The Captain Who Ploughs breaks the loaf in two and gives you the larger half. By dark the ship is gone.”
+- enemy The Captain of the Chain, line: “Sigrid has told the crew that the island is theirs. The chain across the harbour is how she means to keep it.”
+- enemy The Captain of the Chain, when it turns: “The chain goes up behind you. Nobody is leaving by water.”
+- enemy The Captain of the Chain, ending, slain: “The Captain of the Chain is dead. The island is nobody’s again.”
+- enemy The Captain of the Chain, ending, broke: “The Captain of the Chain has the chain let down, and pays you to go out under it.”
 - kind of land Garrison, a stop: “The Captain’s Tent: Pay for a fight nobody else wants”
 - kind of land Battlefield, at parting: “The victor’s harness: A captain’s whole harness, and time to change into it.”
 - event The False Beacon, line: “A lantern on a pole, swung where the harbour light should be.”
@@ -1104,11 +1177,14 @@ Three sources, never mixed:
 - enemy card The Cinder Banner (The Last Lord), flavour: “Nobody had carried it for thirty years, until it went up at Iron Ring in the spring.”
 - enemy card Stone Hand (The Weeping Saint), flavour: “It held out a stone hand in the porch for thirty years while the abbey sold grain.”
 - enemy card Lifts the Veil (The Grave-Bride), flavour: “She has worn it since the famine winter, behind a wall.”
+- enemy card The Old Trade (The Captain Who Ploughs), flavour: “Forty years at one trade, one spring at the other.”
+- enemy card Hoar Field (Ceolwulf), flavour: “Six hundred stayed. He has the whole count by heart, less one.”
 - enemy The Weeping Saint, line: “The abbey sold its grain in the famine year. The statue in the porch has wept since that winter.”
 - enemy The Sergeant-at-Arms, line: “Twenty years of other men’s mistakes, the first of them at Hoar Field.”
 - enemy The Fallen Paladin, line: “Six hundred of the Vigil went to Hoar Field. He walked home, and the light came with him.”
 - enemy The Famine, line: “It has walked behind every bad harvest since the famine year, tidying up.”
 - enemy The Bone-Saint, line: “Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself.”
+- enemy The Captain of the Wall, line: “Unpaid three years. The wall gets a stone for every man killed on it, and he lays them himself.”
 - kind of land Pilgrim road, its gate: “The First Milestone”
 - kind of land Old road, line: “Built by an empire nobody remembers, and still the straightest thing for miles.”
 - kind of land Old road, a stop: “The Milestone: A name scratched over a name scratched over a name”
@@ -1180,6 +1256,8 @@ Three sources, never mixed:
 - enemy card Push of Pike (The Free Company’s Captain), flavour: “The Free Company learned it guarding silver carts out of Hendreth.”
 - enemy card By the Head (The Slaver and His Crew), flavour: “You are worth more whole.”
 - enemy card By the Head (The Slaver and His Crew), flavour: “Ketil’s price on the quay at Ormness, for anyone nobody has ransomed.”
+- enemy card The Verger’s Rod, flavour: “Oak, with a silver cap. It keeps order in the nave.”
+- enemy card Mattock, flavour: “He bought it with silver that was somebody’s chalice.”
 - enemy The Thief-Taker, line: “He takes thieves for three courts, paid on delivery. The warrants do not say alive.”
 - enemy The Thief-Taker, spoils, broken: “He does not break. He is paid on delivery.”
 - enemy The Resurrection Men, line: “The physicians of Valosse pay by the body and are not particular about the date.”
@@ -1191,6 +1269,8 @@ Three sources, never mixed:
 - enemy The Free Company’s Captain, spoils, broken: “The pay chest. One of them will follow you, for wages.”
 - enemy The Choir Below, line: “They dug the silver out from under Saint Hild’s. The abbey sank at matins, which is still sung.”
 - enemy The Barrow-King, spoils, slain: “The Pale Crown, if the crown is why you came. Grave silver.”
+- enemy The Sin-Eater, line: “In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.”
+- enemy The Sin-Eater, spoils, slain: “A bag of pennies, each one taken off a corpse.”
 - kind of land Market town, a stop: “The Guildhall Vault: What the guilds lock up, and who watches it”
 - kind of land Market town, a stop: “The Counting-House: A loan, a debt bought, a ledger altered”
 - kind of land Old road, a stop: “The Tinker: Gear mended, small wares, a blade ground”
@@ -1261,6 +1341,8 @@ Three sources, never mixed:
 - card I Know How This Ends, flavour: “Jorent said so in the first year of the war, and lent to all three kings.”
 - card The Thirteenth Hour, flavour: “The bell at Candlestow struck it in the Long Night. People got dressed.”
 - enemy card Lifts the Veil (The Grave-Bride), flavour: “She has worn it since the famine winter, behind a wall.”
+- enemy card Frozen Grip, flavour: “The hand does not close. It does not need to.”
+- enemy card The Count Is Short (The Keeper of the Fingers), flavour: “Hazel Priory counts them every feast. A count can come out right if it must.”
 - enemy The Flagellants, line: “Somebody’s sins spoiled the harvest. They have begun with their own and want company.”
 - enemy The Weeping Saint, line: “The abbey sold its grain in the famine year. The statue in the porch has wept since that winter.”
 - enemy The Winter Pack, line: “They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry.”
@@ -1271,6 +1353,10 @@ Three sources, never mixed:
 - enemy The Famine, line: “It has walked behind every bad harvest since the famine year, tidying up.”
 - enemy The Grave-Bride, line: “Eadgyth came to the Winter Minster to marry the earl’s son, and was walled in wearing the dress.”
 - enemy The Barrow-King, line: “Earl Cenric had his household walled in with him in the famine winter. They were not asked.”
+- enemy The Ice-Bound, line: “He sat down to rest on the Winter Road. He has had his rest.”
+- enemy The Ice-Bound, spoils, slain: “What a traveller carried on the Winter Road, frozen into his coat.”
+- enemy The Standard-Bearer, spoils, slain: “The standard of the Vigil, frozen to its pole, and whatever a dead knight carries.”
+- enemy The Keeper of the Fingers, line: “Hazel Priory counts Saint Velian’s fingers every feast. This year the count was wrong, and it was Brother Tatwine’s year.”
 - kind of land Ice road, line: “The lake is the road until spring, and spring has a say.”
 - kind of land Ice road, a stop: “The Sledge Camp: Furs, a winter cloak, gear from across the water”
 - kind of land Ice road, a stop: “The Ice-Bound Ship: Frozen in since the first frost, with her crew’s winter stores”
@@ -1326,13 +1412,18 @@ Three sources, never mixed:
 |---|---|---|
 | The Bailiff’s Men | 1 | They have a warrant from a court that sells them. One of them can nearly read it. |
 | The Beggar King’s Boys | 1 | Five of them. None over twelve. |
+| The Boar | 1 | It was rooting for acorns. You are standing on them. |
+| The Carrion Birds | 1 | They have eaten well since Hoar Field, and are not particular about the order of things. |
 | The Charcoal-Burner | 1 | He sits up nine nights with a fire. He can sit up with you. |
 | The Cutpurse and Her Brother | 1 | He apologises for bumping into you. She is already gone. |
 | The Drowned Man | 1 | The fen gives back what it is given, in the end. |
 | The Drunk Knight | 1 | He lost his lord at the ford and his horse at dice. |
 | The Fair’s Champion | 1 | Undefeated, the banner says. The banner is new. |
+| The False Pilgrim | 1 | The cockle shell is real. He took it off a pilgrim. |
+| The Fevered Man | 1 | Marvane shut its gate on the land side. He was on the wrong side of it. |
 | The Footpad | 1 | A knife and an apology. |
 | The Hedge-Witch | 1 | She was here before the hedge. |
+| The Leper | 1 | He rings the bell so that you can keep away. Most do. |
 | The Levy | 1 | Called up for forty days, some time last year. |
 | The Lost Soldier | 1 | Old King Sigeric set him here to hold the road, and was killed at the ford that day. |
 | The Poacher | 1 | The forest is the lord’s. The bow is his. |
@@ -1343,10 +1434,14 @@ Three sources, never mixed:
 | The Thresher | 1 | There is nothing left to thresh. He has kept his hand in. |
 | The Toll-Men | 1 | A chain, three staves, and a toll that has been sold on twice since it was last the king’s. |
 | The Wildman | 1 | Somebody’s son once. The wood has him now. |
+| Ceolwulf | 2 | The one knight of the Vigil who walked home. He has not said how. |
 | The Acolytes | 2 | Five hoods, five candles. One of them is somebody’s daughter. |
 | The Barrow-Wight | 2 | One of the eleven kings Aldric beat. It was buried standing, and still expects tribute. |
 | The Black Fletcher | 2 | He has never needed to be near anybody to earn his pay. |
+| The Canon’s Man | 2 | Canon Ulvan asks everything twice. So does the man he sends. |
+| The Captain Who Ploughs | 2 | He landed with forty men and a plough. The field belongs to somebody. |
 | The Child on the Road | 2 | Alone, crying, and a long way from any house. |
+| The Confessor | 2 | He will hear what you are afraid of. Then it is his. |
 | The Crossbowmen | 2 | Two of them, spanning in turn. One is always loaded. |
 | The Deacon and His Choir | 2 | He buried the dead of Cross Mead for the Bishop, until he decided they were meant to rise. |
 | The Duellist | 2 | She has killed four men at Ormbrook over who goes first through a door. |
@@ -1354,10 +1449,15 @@ Three sources, never mixed:
 | The Ferryman | 2 | He has rowed Yew Sound since before there was a bishop, and he remembers every fare. |
 | The Flagellants | 2 | Somebody’s sins spoiled the harvest. They have begun with their own and want company. |
 | The Grey Sister | 2 | She nursed for the Grey Sisters of Thessane until she saw how much quicker it could be. |
+| The Halberdiers | 2 | They know three movements. Nobody has needed the fourth. |
 | The Hanged Men | 2 | Three sergeants who asked about their pay. Nobody cut them down, so they came down. |
 | The Hedge Knight | 2 | The war took his land and left him a horse, a harness, and no reason to be civil. |
+| The Ice-Bound | 2 | He sat down to rest on the Winter Road. He has had his rest. |
+| The Keeper of the Fingers | 2 | Hazel Priory counts Saint Velian’s fingers every feast. This year the count was wrong, and it was Brother Tatwine’s year. |
+| The Kinsman | 2 | You would not know the face. He knows yours. |
 | The Knife-Man | 2 | Small, quiet, and standing closer than he was. |
 | The Knocker | 2 | At Stormsump and at Scarlode it taps before a fall, once for every man who will be under it. |
+| The Lampreys | 2 | Blind, and as long as your arm. The flooded levels are full of them. |
 | The Lord’s Champion | 2 | He fights for King Tavian’s claim, in any yard, against anybody who doubts it. |
 | The Mad Hermit | 2 | He has been arguing with something for eleven years. He is losing. |
 | The Men-at-Arms | 2 | Paid, fed, armoured, and bored: there are not many left of whom all four are true. |
@@ -1367,14 +1467,20 @@ Three sources, never mixed:
 | The Reeve’s Champion | 2 | Trial by combat is still law in all eight realms, and every town keeps a man for it. |
 | The Sergeant-at-Arms | 2 | Twenty years of other men’s mistakes, the first of them at Hoar Field. |
 | The Siege-Wright | 2 | Paid by the wall. He has started on you while he waits. |
+| The Sin-Eater | 2 | In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny. |
+| The Summoner | 2 | He writes down what you do to him. The court reads it back. |
 | The Tax Farmer and His Guard | 2 | He bought four years of the king’s tolls. This is the fourth, and he is short. |
 | The Barrow-King | 3 | Earl Cenric had his household walled in with him in the famine winter. They were not asked. |
+| The Bell Under the Ice | 3 | A minster went through the ice with its ringers. One of them is still at the rope. |
+| The Captain of the Chain | 3 | Sigrid has told the crew that the island is theirs. The chain across the harbour is how she means to keep it. |
+| The Captain of the Wall | 3 | Unpaid three years. The wall gets a stone for every man killed on it, and he lays them himself. |
 | The Champion of the Lists | 3 | Ordgar of Ormbrook has won forty tourneys and lost one, and he blames the horse. |
 | The Creditor | 3 | The King Under the Hill wants his gold, and it need not be you who borrowed it. |
 | The Fallen Paladin | 3 | Six hundred of the Vigil went to Hoar Field. He walked home, and the light came with him. |
 | The Flayed Prior | 3 | Prior Thelan flogged his thirty monks until there were none left, and then he went on. |
 | The Free Company’s Captain | 3 | Three kings hired him to hold Ironwall. He has written to all of them about the money. |
 | The Grave-Bride | 3 | Eadgyth came to the Winter Minster to marry the earl’s son, and was walled in wearing the dress. |
+| The Hart | 3 | The verderers of three reigns have each killed it once. |
 | The Headsman | 3 | He is paid by the stroke, and Dorvel has asked why it takes him three. |
 | The Hierophant | 3 | He was a canon at Thessane, and had the key to the wrong cupboard. |
 | The Host | 3 | Every window of his house on Fallow Moor is lit, and nobody local has been in it twice. |
@@ -1384,8 +1490,12 @@ Three sources, never mixed:
 | The Oath-Breaker | 3 | Valgar swore to the Earl to keep the gate of Meldar shut, and to the town to open it. |
 | The One Who Wears Your Face | 3 | It came out of the Sedge Levels in your coat, and at Thorness they gave it your room. |
 | The Pale Saint | 3 | Two abbeys claim the body of Saint Velian. He has got up in one of them. |
+| The Rat King | 3 | Thirty rats grown together at the tails. It has learned to walk one way. |
 | The Revenant Knight | 3 | King Ormund set a knight at each of his three doors, and died without relieving them. |
+| The Standard-Bearer | 3 | One of the Vigil’s dead will not change sides. He has killed the same three men every night for nineteen years. |
 | The Thief-Taker | 3 | He takes thieves for three courts, paid on delivery. The warrants do not say alive. |
+| The Thing in the Weir | 3 | The eel-men stopped clearing that weir the year the baskets came up full of hair. |
+| The Three of Flintpale | 3 | Three sergeants asked about the pay. They are still asking. |
 | The Winter Pack | 3 | They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry. |
 | The Witchfinder | 3 | He hanged three at Kedrene and charged the parish for four. |
 | Wulfrun of the Low Gate | 3 | Marrowall has never fallen. She has not been asked how. |
@@ -1693,4 +1803,4 @@ Found while filing. None is fatal; each is a choice the lore has to make.
 
 ---
 
-656 of the 1678 lines of prose in the game are filed under at least one subject above. The other 1022 name nothing and state nothing about the world beyond the moment they describe (run the script with `--unfiled` to print them).
+726 of the 1849 lines of prose in the game are filed under at least one subject above. The other 1123 name nothing and state nothing about the world beyond the moment they describe (run the script with `--unfiled` to print them).

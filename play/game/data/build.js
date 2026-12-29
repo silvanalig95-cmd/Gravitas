@@ -43,6 +43,8 @@ for (const id of ['wound', 'dread', 'debt', 'guilt', 'weariness', 'broken']) nam
 
 // ---- enemies ----
 const wantFoes = new Set(['revenant-knight', 'ferryman']); for (const p of Object.values(places)) for (const f of p.gate.concat(p.foes, p.wayout)) wantFoes.add(f); for (const f of named.fight) wantFoes.add(f);
+// the third lot of enemies (design/cards/more-foes.md): met through the pools of land.js and the seats of make-world.js, and named by no place
+for (const f of ['boar', 'crows', 'icebound', 'fevered', 'sineater', 'kinsman', 'canonsman', 'summoner', 'leper', 'ratking', 'lampreys', 'falsepilgrim', 'hart', 'halberdiers', 'confessor', 'weirthing', 'icebell', 'vigilbearer', 'flintthree', 'wallcaptain', 'fingerkeeper', 'ploughcaptain', 'ceolwulf', 'chaincaptain']) wantFoes.add(f);
 const foes = {};
 // placeholder pictures: enemies that are a crowd or a thing have no figure of their own yet, and most cards no picture
 const STAND_IN = { beggars: 'camp-follower', resurrection: 'plague-doctor', weepingsaint: 'abbess', plaguecart: 'plague-doctor', ashenhost: 'fallen-paladin', mirror: 'lantern-ghost', choirbelow: 'cult-hierophant', 'the-pack': 'hound-keeper', palerider: 'hollow-king', famine: 'drowned-man', hangedmen: 'barrow-wight', 'the-host': 'castellan' };
@@ -57,8 +59,10 @@ const SEVERAL = ['cutpurses', 'resurrection', 'deacon', 'fenlights'];
 // In which lands an enemy may be met (play/game/land.js, `stands`). Late only, in Deadly lands alone: the Pale Rider's Appointed Hour takes 30 Health that nothing stops, a whole character at the start,
 // and the Hollow King and the Fallen Paladin are measured against a grown one. Not early, in every land but the Quiet ones: bosses whose fight needs a deck with a few answers in it.
 const LATE_ONLY = ['palerider', 'hollowking', 'fallen-paladin'], NOT_EARLY = ['tourney', 'creditor', 'finder', 'the-host'];
+SEVERAL.push('crows', 'lampreys'); NOT_EARLY.push('ratking', 'hart', 'weirthing', 'icebell');   // of the third lot: birds and eels are several, and four things that should not be are kept out of the Quiet lands
 // A boss is an enemy that holds some place's way out. One the catalogue calls a boss that holds none here is a gatekeeper.
 const holdsWayOut = new Set(Object.values(places).flatMap(p => p.wayout));
+for (const f of ['vigilbearer', 'flintthree', 'wallcaptain', 'ploughcaptain', 'chaincaptain']) holdsWayOut.add(f);   // of the third lot: lords with a seat of their own on the map (make-world.js, HAND.lords), who hold that land's way out
 for (const [id, f] of Object.entries(foes)) { const more = {}; if (f.band || SEVERAL.includes(id)) more.plural = true; if (LATE_ONLY.includes(id)) more.lateOnly = true; if (NOT_EARLY.includes(id)) more.notEarly = true; if (f.role === 'boss' && !holdsWayOut.has(id)) more.role = 'gatekeeper'; if (Object.keys(more).length) foes[id] = Object.assign({}, f, more); }
 notes.push(`${Object.values(foes).filter(f => f.role === 'boss').length} bosses hold a way out; ${Object.values(foes).filter(f => f.plural).length} enemies are several.`);
 

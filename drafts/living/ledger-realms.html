@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sketch: the ledger, the realms</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="living.css">
+<script src="living-data.js"></script><script src="living.js"></script></head>
+<body><div class="stage" id="stage"></div>
+<script>
+// The ledger open at the realms: the eight realms set out as they lie on the chart, the six old quarrels as lines between them, and what is known of each quarrel today.
+// The example: day 40 of a life in the See. Hendreth is at war with the See since day 22. Word has come that Sevar and Aldricmark muster. Nothing here is built.
+const { g, ledger } = LV, R = LIVING.realms, rgb = i => `rgb(${LIVING.tints[i].join(',')})`;
+const short = ['Sevar', 'The League of Valosse', 'The Varsk March', 'Aldricmark', 'Hendreth', 'The See of Thessane', 'The Barrow Realm', 'The Reaver Coast'];
+// set out roughly as the seats lie on the chart, and spread so that every line can be read
+const POS = [[880, 380], [134, 600], [560, 214], [700, 752], [512, 652], [300, 372], [150, 62], [1004, 664]], at = r => POS[r.id];
+const fav = [0, 0, 0, 0, -1, 1, 0, 0], favs = v => v > 0 ? `<span class="fav up">+${v}</span>` : v < 0 ? `<span class="fav dn">−${-v}</span>` : `<span class="fav zero">0</span>`;
+// the six pairs: [a, b, state, label]
+const E = [[4, 5, 'war', `${g('war', 'c-war')}At war · since day <b>22</b>`], [0, 3, 'muster', `Mustering<i>heard at Thessane, day 36 · 21 days old</i>`], [0, 2, '', 'the Earl’s head, the hostage'], [0, 7, '', 'two brothers, one inheritance'], [5, 1, '', 'the tithe and the witchfinders'], [5, 6, '', 'Hoar Field']];
+const line = ([a, b, st]) => { const p = at(R[a]), q = at(R[b]); return st === 'war' ? `<path d="M${p}L${q}" stroke="#120706" stroke-width="9"/><path d="M${p}L${q}" stroke="#e0685a" stroke-width="4"/>` : st === 'muster' ? `<path d="M${p}L${q}" stroke="#e2a253" stroke-width="2.6" stroke-dasharray="9 7"/>` : `<path d="M${p}L${q}" stroke="#5d6673" stroke-width="1.6" stroke-dasharray="2 6"/>`; };
+const lab = ([a, b, st, t]) => { const p = at(R[a]), q = at(R[b]), k = st === 'muster' ? .52 : b === 7 ? .36 : .5; return `<span class="elab ${st}" style="left:${p[0] + (q[0] - p[0]) * k}px;top:${p[1] + (q[1] - p[1]) * k}px">${t}</span>`; };
+const node = r => { const [x, y] = at(r), war = r.id === 4 || r.id === 5; return `<div class="rnode ${war ? 'war' : ''} ${r.id === 5 ? 'on' : ''}" style="left:${x}px;top:${y}px">${r.id === 5 ? '<u>You stand here</u>' : ''}<span style="color:${rgb(r.id)}">${g('realm')}</span><span><b>${short[r.id]}</b><i>${r.ruler}</i></span>${favs(fav[r.id])}</div>`; };
+document.getElementById('stage').innerHTML = ledger('realms', `
+  <div class="dia"><svg fill="none" stroke-linecap="round">${E.map(line).join('')}</svg>${E.map(lab).join('')}${R.map(node).join('')}
+    <div class="legend"><div class="t-label">Six old quarrels</div>
+      <div class="k"><svg><path d="M2 5H60" stroke="#e0685a" stroke-width="4"/></svg><span><b>At war</b></span></div>
+      <div class="k"><svg><path d="M2 5H60" stroke="#e2a253" stroke-width="2.6" stroke-dasharray="9 7" fill="none"/></svg><span><b>Mustering.</b> War in 8 days</span></div>
+      <div class="k"><svg><path d="M2 5H60" stroke="#5d6673" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/></svg><span><b>Quiet,</b> as far as you have heard</span></div>
+      <div class="k" style="border-top:1px solid var(--line);margin-top:4px;padding-top:8px"><span class="fav up" style="text-align:center">+1</span><span>Your Favour with a realm</span></div></div></div>
+  <div class="sheetp" style="flex:none;width:468px">
+    <div class="rhead"><span style="color:${rgb(5)}">${g('realm')}</span><div><h2>The See of Thessane</h2><p>Prince-Bishop Domran · seat at Thessane</p></div></div>
+    <div class="rstate"><span class="stamp war">At war</span><span>with <b style="color:var(--title);font-weight:600">the Kingdom of Hendreth</b></span><span style="flex:1"></span><span>Favour</span>${favs(1)}</div>
+    <h3>The war <span>heard at Averan, day 40</span></h3>
+    <div class="track"><div>Muster<b>22</b></div><div>March<b>30</b></div><div class="now">Siege<b>36</b></div><div class="next">Falls<b>48</b></div></div>
+    <p class="cause">Over the Bishop’s mine, the broken holy day, and the dead nobody may bury.</p>
+    <ul class="fx"><li><span class="fx-i">${g('gate', 'c-war')}</span><span><b class="kw">Galatene</b> is under siege. Then <b class="kw">Averan</b>.</span></li>
+      <li><span class="fx-i">${g('coin', 'c-war')}</span><span>Services in the See cost <b class="n">15%</b> more.</span></li></ul>
+    <h3>Old quarrels</h3>
+    <div class="kv"><span><b>The League of Valosse</b><i>The tithe and the witchfinders. Fought 6 years ago, at Cross Mead.</i></span><em>quiet</em></div>
+    <div class="kv" style="margin-bottom:18px"><span><b>The Barrow Realm</b><i>Hoar Field, 19 years ago. The army is still there.</i></span><em>quiet</em></div>
+    <h3>The other side</h3>
+    <div class="kv" style="margin-bottom:18px"><span><b>The Kingdom of Hendreth</b><i>King Carveth the Silent. With his host before Galatene.</i></span><em>Favour ${favs(-1)}</em></div>
+    <h3>What you know of the See</h3>
+    <div class="counts"><div><b>2 <s>of 7</s></b>Lands</div><div><b>4 <s>of 17</s></b>Towns</div><div><b>6</b>People</div></div>
+  </div>`);
+</script></body></html>

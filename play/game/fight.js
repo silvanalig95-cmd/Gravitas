@@ -109,7 +109,7 @@ const OPS = {
       if (a === 'me') { x += F.turn.once; F.turn.once = 0; if (T.armour && !o.pierce && !F.turn.pierce) x -= T.armour; if (T.natures.includes('bodiless') && !o.holy && !F.turn.blessed) x = Math.floor(x / 2); if (o.dead2 && (T.natures.includes('dead') || T.natures.includes('bodiless'))) x *= 2; }
       else { x = falterOf(S, c, x); const cut = Math.min(Math.max(0, x), F.foe.natures.includes('mindless') ? 0 : F.turn.cut); F.turn.cut -= cut; x -= cut; if (F.turn.untouched) x = 0; x = stanceMeets(S, c, x); if (x == null) continue; }
       x = Math.max(0, x); const g = o.through ? 0 : Math.min(T.guard, x); T.guard -= g; say(S, 'hit', { who: a, n: x, guard: g, body: x - g, card: c ? def(c).name : null, uid: c ? c.uid : null }); const got = lose(S, t, x - g, 'blow');
-      if (a === 'me') { F.turn.attacks++; F.turn.reached += got; if (got && F.pw.bleedOnHit) OPS.bleed(S, a, c, F.pw.bleedOnHit); if (got && F.turn.hexOnHit) T.hex += F.turn.hexOnHit; if (F.foe.counter && !F.turn.noCounter && F.turn.countered !== c.uid) { F.turn.countered = c.uid; lose(S, 'me', F.foe.counter, 'counter'); } }
+      if (a === 'me') { F.turn.attacks++; F.turn.reached += got; if (got && F.pw.bleedOnHit) OPS.bleed(S, a, c, F.pw.bleedOnHit); if (got && F.turn.hexOnHit) T.hex += F.turn.hexOnHit; if (F.foe.counter && !F.turn.noCounter) lose(S, 'me', F.foe.counter, 'counter'); }   // Counter answers every hit: a card that hits three times is answered three times
       else F.foe.landed += got; check(S); } },
   guard(S, a, c, n) { const F = S.fight, M = mods(S.me); let x = num(S, n, a, c); if (a === 'me') { if (F.pw.noGuard) return; x += (def(c).type === 'companion' ? M.c : M.g) + F.turn.guardOnce; F.turn.guardOnce = 0; F.guardPlayed += x; } side(S, a).guard += x; guardCame(S, a, def(c).name, x); say(S, 'guard', { who: a, n: x }); },
   keep(S) { S.fight.me.keep = true; },
@@ -200,7 +200,12 @@ function putBack(f) { f.discard.push(...f.shown.filter(c => !c.forced).map(c => 
 // At 0 it is slain. So an enemy that breaks is slain only by a loss that takes it from above the breaking point to 0 at once.
 function breaksAt(f) { return f.breakAt > 0 && !f.stands ? Math.floor(Math.min(f.max / 2, f.breakAt + f.fear)) : 0; }
 function fallen(f) { if (f.body <= 0) return 'slain'; return f.body <= breaksAt(f) ? 'broke' : null; }
-function check(S) { const F = S.fight; if (F.done) return; if (S.me.body <= 0) return finish(S, 'dead'); const how = fallen(F.foe); if (how === 'broke' && term(S, 'chase')) return waver(S); if (how) finish(S, how); }
+// An enemy at or below its breaking point breaks when the round is ended, and not before: while it is your turn you may go on playing cards, and an
+// enemy brought to 0 Health is slain. F.closing is set from the moment you end the round until the next round begins, so a loss of Health in the
+// enemy's own turn (Bleed, Hex, a blow thrown back) breaks the enemy at once. `wavers` says that the enemy would break if the round ended now.
+function check(S) { const F = S.fight; if (F.done) return; if (S.me.body <= 0) return finish(S, 'dead'); const how = fallen(F.foe); if (how === 'broke' && !F.closing) return; if (how === 'broke' && term(S, 'chase')) return waver(S); if (how) finish(S, how); }
+const wavers = S => { const F = S && S.fight; return !!(F && !F.done && !F.flee && fallen(F.foe) === 'broke'); };
+function close(S) { const F = S.fight; F.closing = true; check(S); if (!F.done) settle(S); }
 function finish(S, how) { const F = S.fight; F.done = how; say(S, 'end', { how }); if ((how === 'slain' || how === 'broke') && F.pw.ledger && F.paid) { const n = Math.min(F.paid, S.me.max - S.me.body); S.me.body += n; say(S, 'heal', { who: 'me', n }); } if (F.attr0) S.me.attr = F.attr0; if (how === 'slain') (S.slain = S.slain || {})[F.foe.id] = true; else if (how === 'broke') S.letgo = (S.letgo || 0) + 1; if (how === 'broke' && F.pw.tell) S.tale = Math.floor(F.foe.fear * F.pw.tell); if (how !== 'dead' && how !== 'left') { S.met = S.met || {}; S.met[F.foe.id] = true; } }
 
 // ---- your cards ----
@@ -300,6 +305,14 @@ const WHEN = { drawnAttack: ['another card the enemy shows that round attacks', 
   third: ['the number of the round can be divided by 3 (3, 6, 9, and so on)', 'the number of the round cannot be divided by 3'],
   drawnWind: ['another card the enemy shows that round is a Wind-up', 'no other card the enemy shows that round is a Wind-up'], youLostLast: ['you lost Health in the round before', 'you lost no Health in the round before'],
   youHexed: ['you have Hex', 'you have no Hex'], youCoin: ['you have coin', 'you have no coin'], youLong: [`you played ${RULES.longTurn} or more cards in the round before`, `you played ${RULES.longTurn - 1} or fewer cards in the round before`] };
+// ---- added with the third lot of enemies (design/cards/more-foes.md). New lines only: three counters, one condition for a rule of choice, one condition for a card, two effects ----
+COUNT.landed = S => S.fight.foe.landed;   // the Health the enemy's attacks have taken from you so far this round. For a condition, not for a number: before the round ends it is 0, and a number would show that (It Drinks)
+COUNT.inHand = (S, a, c) => S.fight.hand.filter(k => !c || k.uid !== c.uid).length;   // the cards in your hand: at the end of a round those you did not play, for your own card those beside it, before and after you play it (The Cold Gets In)
+COUNT.laid = (S, a) => { const f = S.fight.foe; return Math.max(0, f.hex) + Math.max(0, f.fear) + (a === 'foe' ? 0 : Math.max(0, f.bleed)); };   // the Hex and Fear on the enemy, and on a card of yours its Bleed too. An enemy pays its Bleed and halves it as it attacks, so its own card does not count it (Entered Against You)
+MIND.youNerve = S => S.me.nerve > 0; WHEN.youNerve = ['you have Nerve', 'you have no Nerve'];   // a rule of choice may ask whether you have Nerve (the Confessor)
+ASK.answerChanged = S => (S.fight.foe.rage > 0) !== (S.fight.turn.attacks > 0);   // the enemy wrote down in its Rage whether you attacked last round, and this round you do the other thing (Asked Again)
+OPS.wage = (S, a, c, n) => { const f = S.fight.foe; f.took = Math.max(0, (f.took || 0) - num(S, n, a, c)); };   // n of the coin the enemy has taken is pay and not loot: a win does not bring it back. Written after ['coin', -n], which takes it and which the screen shows (The Arrears)
+OPS.quail = (S, a, c, n) => { const f = S.fight.foe, x = num(S, n, a, c); f.fear += x; say(S, 'fear', { who: 'foe', n: x }); check(S); };   // Fear an enemy lays on itself: the number as written, nothing of yours added (Hoar Field)
 const minds = (S, q) => Array.isArray(q) ? q.every(x => minds(S, x)) : q[0] === '!' ? !MIND[q.slice(1)](S) : MIND[q](S);
 const handOf = id => ((FOES[id] || {}).hand || []).filter(c => CARDS[c]);
 function chooseCard(S) { const f = S.fight.foe, H = handOf(f.id); if (!H.length) return null; const m = (FOES[f.id] || {}).mind || 'gap';
@@ -362,22 +375,23 @@ function settle(S) { const F = S.fight, f = F.foe; stand(S); if (F.done) return;
   for (const d of F.doom.filter(d => d.at <= F.round)) { lose(S, d.on, d.n, 'doom'); check(S); if (F.done) return; } F.doom = F.doom.filter(d => d.at > F.round);
   if (F.pw.punish && attacked && !F.turn.lost) { lose(S, 'foe', F.pw.punish, 'punish'); if (F.pw.punishWeak) { f.weak = Math.max(f.weak, 2); f.weakBy = RULES.weak + mods(S.me).h; } check(S); if (F.done) return; }
   if (term(S, 'allyHits') && S.me.body >= S.me.max / 2) { lose(S, 'foe', term(S, 'allyHits'), 'line'); check(S); if (F.done) return; } if (term(S, 'foeHeal') && f.body > f.max / 2) f.body = Math.min(f.max, f.body + term(S, 'foeHeal')); F.was = { lost: F.turn.lost, attacked, played: F.turn.played }; }
-function endRound(S) { const F = S.fight; if (!F || F.done || F.ask) return false; F.ev = []; settle(S); if (F.done) return true; if (F.round >= term(S, 'leaveAfter', 999)) { finish(S, 'left'); return true; } const f = F.foe; if (f.weak) f.weak--; if (F.me.weak) F.me.weak--;
+function endRound(S) { const F = S.fight; if (!F || F.done || F.ask) return false; F.ev = []; close(S); if (F.done) return true; if (F.round >= term(S, 'leaveAfter', 999)) { finish(S, 'left'); return true; } const f = F.foe; if (f.weak) f.weak--; if (F.me.weak) F.me.weak--;
   putBack(f);
   const D = FOES[f.id]; if (D.turnAt && !f.turned && f.body <= f.max * D.turnAt) { f.turned = true; say(S, 'turned', { line: D.turnLine }); run(S, 'foe', { id: f.list[0], uid: 0 }, D.turnFx); }
-  const keep = [], gone = [], all = term(S, 'keepHand'); for (const c of F.hand) if (all || c.hold || has(def(c), 'held')) { c.held = (c.held || 0) + 1; keep.push(c); } else gone.push(c); F.discard.push(...gone); F.hand = keep; nextRound(S); return true; }
+  const keep = [], gone = [], all = term(S, 'keepHand'); for (const c of F.hand) if (all || c.hold || has(def(c), 'held')) { c.held = (c.held || 0) + 1; keep.push(c); } else gone.push(c); F.discard.push(...gone); F.hand = keep; F.closing = false; nextRound(S); return true; }
 const clone = S => JSON.parse(JSON.stringify(S));
 // the round as it would end now, played out on a copy: the same rules, so it cannot disagree with what happens
 // What one card of the hand would do to the enemy at once, were it played now: the enemy's Guard and Health before and after. null where the card
 // cannot be played now. `ask` says that the card would first ask for a choice, so what is shown is only what happens before it.
 function previewPlay(S, uid) { const F0 = S.fight; if (!F0 || F0.done || F0.ask) return null; const C = clone(S); C.fight.ev = []; if (!play(C, uid)) return null; const f0 = F0.foe, f1 = C.fight.foe;
-  return { guard: [Math.max(0, f0.guard || 0), Math.max(0, f1.guard || 0)], body: [Math.max(0, f0.body), Math.max(0, f1.body)], ask: !!C.fight.ask, done: C.fight.done || null }; }
-function preview(S) { const C = clone(S), F = C.fight; if (F.done) return null; F.ev = []; const b = C.me.body, fb = F.foe.body; settle(C); let shown = 0; for (const e of F.ev) if (e.t === 'hit' && e.who === 'foe') shown += e.n; return { incoming: shown, hits: F.ev.filter(e => e.t === 'hit' && e.who === 'foe').map(e => ({ card: e.card, uid: e.uid, n: e.n, guard: e.guard, health: e.body })), taken: b - C.me.body, foeLoses: fb - F.foe.body, wound: F.ev.some(e => e.t === 'burden' && e.id === 'wound'), end: F.done }; }
+  // me: your own Health before and after the card (a card's price in Health, and what Counter takes from you for each hit)
+  return { guard: [Math.max(0, f0.guard || 0), Math.max(0, f1.guard || 0)], body: [Math.max(0, f0.body), Math.max(0, f1.body)], me: [Math.max(0, S.me.body), Math.max(0, C.me.body)], counter: C.fight.ev.filter(e => e.t === 'lose' && e.who === 'me' && e.why === 'counter').reduce((n, e) => n + e.n, 0), ask: !!C.fight.ask, done: C.fight.done || null, wavers: wavers(C) }; }
+function preview(S) { const C = clone(S), F = C.fight; if (F.done) return null; F.ev = []; const b = C.me.body, fb = F.foe.body; close(C); let shown = 0; for (const e of F.ev) if (e.t === 'hit' && e.who === 'foe') shown += e.n; return { incoming: shown, hits: F.ev.filter(e => e.t === 'hit' && e.who === 'foe').map(e => ({ card: e.card, uid: e.uid, n: e.n, guard: e.guard, health: e.body })), taken: b - C.me.body, foeLoses: fb - F.foe.body, wound: F.ev.some(e => e.t === 'burden' && e.id === 'wound'), end: F.done }; }
 function yieldNow(S) { const F = S.fight; if (!F || F.done || !FOES[F.foe.id].yields || F.pw.noYield || term(S, 'noYield')) return false; F.ev = []; finish(S, 'yield'); return true; }
 
 // ==== THE ENEMY WOULD LEAVE: you decide ====
-// In a fight whose terms say `chase` (every fight of a run), an enemy whose Health falls to its breaking point does not leave at once. The
-// fight stops and waits: S.fight.flee = { mark, body, chance }, and no other step is taken until letGo(S) or pursue(S).
+// In a fight whose terms say `chase` (every fight of a run), an enemy whose Health is at or below its breaking point when the round is ended
+// (see check) does not leave at once. The fight stops and waits: S.fight.flee = { mark, body, chance }, and no other step is taken until letGo(S) or pursue(S).
 //   letGo    the fight ends 'broke', exactly as it always did: you win, and the enemy pays its ransom.
 //   pursue   you give up the ransom. At `chance` in 100 the enemy is slain ('slain'); otherwise it gets away ('broke', with F.escaped).
 // The chance is 50 at the breaking point and rises evenly to 100 at 0 Health, so every point an attack takes past the point counts for you.
@@ -436,7 +450,7 @@ const api = { RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def
   api.refusal = function (S) { return waits(S) ? 'Decide first: let the enemy go, or go after it.' : refusal.apply(null, arguments); };
   api.preview = function (S) { const P = preview.apply(null, arguments); if (P && P.end === 'flee') P.end = 'broke'; return P; };
   api.use = function (c) { if (c && c.voices) Object.assign(VOICES, c.voices); return use.apply(null, arguments); };
-  Object.assign(api, { VOICES, flees, chaseOdds }); }
+  Object.assign(api, { VOICES, flees, chaseOdds, wavers }); }
 Object.assign(api, { standing, stand, stance, falters, until, faltered });   // Stance, Falters, Stays
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Fight = api;
 })(typeof self !== 'undefined' ? self : this);
