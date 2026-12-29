@@ -71,8 +71,8 @@
 .gv .marks .shrt { display: none; } .gv .marks.tight .full { display: none; } .gv .marks.tight .shrt { display: inline; } .gv .marks.tiny .mk { font-size: 8.5px; letter-spacing: .06em; padding: 0 6px 0 4px; gap: 4px; } .gv .marks.tiny .mk b { font-size: 15.5px; } .gv .marks.tiny .mk.tagc { font-size: 8.5px; letter-spacing: .12em; }
 /* Litany cards played, beside your figure */
 .gv .mk.gv-lit.bump { animation: gv-bump .28s; }
-.gv .gv-sh { z-index: 5; } .gv .gv-sh .shield { width: 50px; height: 56px; } .gv .gv-sh .shield svg { width: 50px; height: 56px; } .gv .gv-sh .shield b { font-size: 25px; margin-top: -5px; }
-.gv .gv-sh.bump .shield { animation: gv-bump .28s; } @keyframes gv-bump { 35% { scale: 1.22; } }
+/* Guard stands in the round's sum only (the tokens .grd and .fgrd); a change of it bumps its token */
+.gv .gv-sum .tk.bump { animation: gv-bump .28s; } @keyframes gv-bump { 35% { scale: 1.16; } }
 /* a band: its members as figures, how many stand, and when the next one falls */
 .gv .gv-band { z-index: 5; text-align: right; } .gv .gv-band .men { display: inline-flex; justify-content: flex-end; gap: 3px; height: 25px; cursor: help; } .gv .gv-band .men .ic { font-size: 25px; color: var(--acc2); } .gv .gv-band .men .ic.o { color: #3f4652; } .gv .gv-band .men.many .ic { font-size: 19px; }
 .gv .gv-band .cnt { font: 600 12.5px/1.2 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); margin-top: 5px; white-space: nowrap; } .gv .gv-band .cnt .nm { font-size: 21px; } .gv .gv-band .cnt b { color: var(--acc2); }
@@ -90,6 +90,8 @@
 .gv .gv-sum .tk.res { box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #a08350, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad { background: #2a1210f5; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #b5463d, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad > b { color: #f5a197; } .gv .gv-sum .tk.res.bad small { color: #e3b1aa; }
 .gv .gv-sum .to { flex: none; width: 9px; height: 9px; margin: 0 3px 0 7px; border-left: 2px solid #a08350; border-bottom: 2px solid #a08350; transform: rotate(45deg); }
 .gv .gv-sum .to.r { margin: 0 7px 0 3px; transform: rotate(225deg); }
+.gv .gv-sum .sep { flex: none; width: 1px; height: 46px; margin: 0 12px; background: linear-gradient(transparent, #8a7245 22%, #8a7245 78%, transparent); }
+.gv .gv-sum .tk.fgrd { width: 126px; }   /* its name is the longest of the four */
 .gv .gv-sum .fade { transition: opacity .2s; } .gv.turning .gv-sum .fade { opacity: 0; }
 /* beside the sum: one plate for each thing the enemy's cards do this round beside their damage. A plate is hollow while the condition it
    hangs on does not hold. The pointer on a plate names the card it comes from and lights that card. */

@@ -9,8 +9,8 @@
 // What the screen must always answer without guessing: what a card does now, to whom, and why a number is what it is.
 //   Words and numbers of cards are the rules' own (Fight.text, Fight.parts, Fight.preview); the page reckons nothing.
 //   Whatever changes a fighter's numbers or next round stands as a marker under that fighter, and says in words whose it is.
-//   The round's sum stands in the middle, between the stage and the hand: the enemy deals, less your Guard, is what you lose. Each of its
-//   numbers opens what it is made of. Under it, right above the hand, is the Effort you have left.
+//   The round's sum stands in the middle, between the stage and the hand: the enemy deals, less your Guard, is what you lose; the enemy's
+//   Guard stands at the enemy's end of it. Each of its numbers opens what it is made of. Under it, right above the hand, is the Effort you have left.
 //   A card in your hand whose condition holds right now is lit (Fight.lit). An enemy that has cards at hand shows which card it chose and
 //   which it drew, and what you know of those cards and of the rule it chooses by (Fight.mind, Fight.atHand).
 //   The page speaks to "you" about "the enemy": never "it" for the enemy.
@@ -81,7 +81,7 @@ function mount(el, S, opts) {
     const hl = XL + 212, hr = XR - 176, hs1 = clamp(Math.min((CH * clamp(.82 + .18 * (H - 880) / 120, .82, 1) + 66) * .92 / CH, (hr - hl - 16) / (5 * CW)), .88, 1.12), hz = Math.max(1.2, hs1 * 1.12), htop = Math.round(H - 10 - CH * hs1), top = htop - 12, foot = H - top, lift = Math.round(Math.max(0, htop - (H - 20 - CH * hz)));
     // The lines everything stands on. XL: the left edge of your column (figure, name, Health, markers; above it the round and the law, below it
     // your piles). XR: the right edge of the enemy's column. XC: the middle of the screen, on which the middle column is centred.
-    // nameY: the line of both names; the two Health bars and the two Guard shields share their lines below it. feet: where both figures stand.
+    // nameY: the line of both names; the two Health bars share their line below it. feet: where both figures stand.
     const XC = Math.round(W / 2), colW = W < 1500 ? 320 : 360, nameY = top - 132, feet = nameY - 14, lay = LAYS.includes(o.layout) ? o.layout : 'a';
     // A figure has a field: from under the top line down to its feet, two wide to three high. A painted figure fills its field whole, at any
     // size of window. A pixel figure stands in the same field at a whole multiple, so the two sides weigh the same when only one is painted.
@@ -90,17 +90,17 @@ function mount(el, S, opts) {
     // (both fields begin on one line: under the law of the land where the fight has one, else under the top line)
     const y0 = named() || termLines().length ? 92 : 58, me = stand(fld(y0, false), !!(K.final && K.final(heroOf()))), foe = stand(fld(y0, true), !!(K.final && K.final('enemy/' + S.fight.foe.id)));
     // A painted figure stands on a base (36 high, from its feet down) that carries the name; the Health bar hangs under the base, as wide as the
-    // narrower picture less the shield, and the Guard shield stands at the bar's inner end. Without a painted figure the bar keeps the column's width.
-    const pw0 = Math.min(me.painted ? me.w : 999, foe.painted ? foe.w : 999), barW = Math.round(clamp(pw0 - 58, 250, colW - 66));
+    // narrower picture. Guard is not shown here: both fighters' Guard stands in the middle, in the round's sum. Without a painted figure the bar keeps the column's width.
+    const pw0 = Math.min(me.painted ? me.w : 999, foe.painted ? foe.w : 999), barW = Math.round(clamp(pw0, 308, colW - 8));
     const pw = place && place.w || 364, ph = place && place.h || 150; let bm = Math.max(1, Math.ceil(W * .9 / pw)); while (!whole(bm) && bm < 12) bm++;
-    const meInfo = { x: XL, y: nameY, w: barW }, foeInfo = { x: XR - barW, y: nameY, w: barW }, meSh = { x: XL + barW + 8, y: nameY + 21 }, foeSh = { x: XR - barW - 58, y: nameY + 21 };
-    const band = S.fight.foe.band ? { x: foeSh.x - 16 - 184, y: nameY, w: 184 } : null, fdeck = { x: Math.round(Math.min(foe.x, foe.field.x)) - 18 - 54, y: feet - 76 };
+    const meInfo = { x: XL, y: nameY, w: barW }, foeInfo = { x: XR - barW, y: nameY, w: barW };
+    const band = S.fight.foe.band ? { x: XR - barW - 16 - 184, y: nameY, w: 184 } : null, fdeck = { x: Math.round(Math.min(foe.x, foe.field.x)) - 18 - 54, y: feet - 76 };
     // the middle, between the two columns: the enemy's row at the top, the sum of the round right under it, then open ground down to the hand.
     // In a low window the enemy's cards are drawn smaller (fs), so that the sum stays clear of the Effort when a raised card lifts it.
     const zl = Math.round(Math.max(XL + colW, me.x + me.w, me.field.x + me.field.w)) + 22, zr = Math.round(Math.min(XR - colW, foe.x, foe.field.x)) - 22, cl = Math.round(Math.max(me.x + me.w, me.field.x + me.field.w)) + 22, cr = fdeck.x - 14, effY = top - 38, rowTop = Math.round(clamp(70 + (top - 598) * .25, 70, 112)), fs = lay === 'c' ? clamp((effY - lift - 300) / (CH * 1.62), .5, .84) : clamp(Math.min((effY - lift - rowTop - 84) / CH, (nameY - 82 - rowTop) / CH, (cr - cl - 36) / (4 * CW)), .72, 1.2), sumY = Math.round(rowTop + CH * fs + 16);
     // your markers may run out towards the middle, under the sum, but keep clear of the Effort on the hand's rule
     meInfo.mw = foeInfo.mw = Math.round(Math.min(640, XC - 150 - XL)); meInfo.mh = foeInfo.mh = Math.min(top - 6, Math.max(htop - 4, nameY + 100)) - (nameY + 76);
-    return { W, H, z, top, lay, XL, XR, XC, colW, nameY, feet, fs, tight: fs < 1.1 && lay !== 'c', me, foe, meInfo, foeInfo, meSh, foeSh, band, fdeck, zone: { l: sumY + 74 < nameY + 21 ? cl : zl, r: zr }, sum: { y: sumY, r: band ? Math.min(zr, band.x - 16) : zr, ur: Math.min(zr, fdeck.x - 58, band ? band.x - 16 : zr), ur0: Math.min(zr, fdeck.x - 58) },
+    return { W, H, z, top, lay, XL, XR, XC, colW, nameY, feet, fs, tight: fs < 1.1 && lay !== 'c', me, foe, meInfo, foeInfo, band, fdeck, zone: { l: sumY + 74 < nameY + 21 ? cl : zl, r: zr }, sum: { y: sumY, r: band ? Math.min(zr, band.x - 16) : zr, ur: Math.min(zr, fdeck.x - 58, band ? band.x - 16 : zr), ur0: Math.min(zr, fdeck.x - 58) },
       cards: { top: rowTop, right: cr, limit: cl }, hand: { l: hl, r: hr, y: H - 10 - CH, s: hs1, hz }, foot, htop, lift, effort: { cx: XC, y: effY }, piles: { x: XL, y: top + 40 }, acts: { x: XR - 160, y: top + 38, w: 160 },
       bg: { m: bm, w: pw, h: ph, x: Math.round((W - pw * bm) / 2), y: -20 } }; }
   // The enemy's cards stand in one row: every card in it is played this round. In layout a the row is centred on the middle of the screen; in
@@ -121,9 +121,10 @@ function mount(el, S, opts) {
     const part = Math.min(need, Math.floor(free + 10)), partl = Math.min(need, Math.floor(free + 12)), nudge = Math.min(need - part, 34);
     return { xs: Array.from({ length: n }, (_, i) => x0 + i * step), part, partl, nudge, s, w }; }
   const mid = () => L.XC;
+  const GRD = a => `.gv-sum .tk.${a === 'me' ? 'grd' : 'fgrd'}`;   // where a fighter's Guard stands: your token at your end of the round's sum, the enemy's at the enemy's end
   const centre = (sel, fb) => { const n = q(sel); if (!n) return fb; const r = rect(n); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; };
   const at = { fig: a => a === 'me' ? { k: 'me', x: L.me.x + L.me.w / 2, y: L.me.y + L.me.h * .36 } : { k: 'foe', x: L.foe.x + L.foe.w / 2, y: L.foe.y + L.foe.h * .36 },
-    sh: a => { const p = centre(`.gv-sh-${a} .shield`, a === 'me' ? { x: L.meSh.x + 28, y: L.meSh.y + 32 } : { x: L.foeSh.x + 28, y: L.foeSh.y + 32 }); return { k: 'sh' + a, x: p.x, y: p.y - 30 }; },
+    sh: a => { const p = centre(GRD(a), { x: L.XC + (a === 'me' ? -200 : 200), y: L.sum.y + 35 }); return { k: 'sh' + a, x: p.x, y: p.y - 30 }; },   // a fighter's Guard: its token in the round's sum
     effort: () => ({ k: 'eff', x: L.effort.cx, y: L.effort.y - 22 }), nerve: () => ({ k: 'nrv', x: L.acts.x + L.acts.w / 2, y: L.acts.y + 96 }), cards: () => ({ k: 'fc', x: L.XC, y: L.cards.top + 60 }), mid: () => ({ k: 'mid', x: L.XC, y: Math.round(Math.min(L.htop - 96, L.sum.y + 150)) }), hand: () => ({ k: 'hand', x: L.XC, y: L.htop - 64 }) };
 
   // ------------------------------------------------------------------------------------------------ the state as it is shown
@@ -323,8 +324,7 @@ function mount(el, S, opts) {
     return `<div class="gv-fig gv-fig-me${based ? ' pt' : ''}${F.done === 'dead' ? ' down' : ''}" style="left:${L.me.x}px;top:${L.me.y}px${based ? `;--fm:${L.me.w < 110 ? 3 : L.me.w < 190 ? 6 : 9}px` : ''}">${K.figure(you.fig, L.me.mul, { of: heroOf(), box: based ? [L.me.w, L.me.h] : null, flip: true, base: based ? `<span class="bn" style="font-size:${baseType(you.name, L.me.w - (key ? (wide ? 138 : 62) : 0))}px">${K.esc(you.name)}</span><i class="sp"></i>${key}` : null })}</div>
       <div class="gv-side gv-me" style="left:${L.meInfo.x}px;top:${L.meInfo.y}px;width:${L.meInfo.w}px"><div class="namerow">${based ? '' : `<div class="t-name">${K.esc(you.name)}</div>${key}`}</div>${K.bar(v.body, v.max, { me: 1, lose })}
         <div class="barnum"><span class="val"${K.tip({ h: 'Your Health', i: 'body', t: [G('health'), `If you lose ${scar} or more Health in one round, a Wound is added to your deck.`] })}>${K.icon('body')}<span class="bnum">${Math.max(0, v.body)} / ${v.max}</span></span><small class="lose"${K.tip({ h: 'If the round ended now', t: `You would lose ${lose} Health.` })}>${lose ? `${num(lose)} to lose` : ''}</small></div>
-        <div class="marks" style="width:${L.meInfo.mw}px;max-height:${L.meInfo.mh}px">${marksHtml('me', v)}</div></div>
-      <div class="gv-sh gv-sh-me" style="left:${L.meSh.x}px;top:${L.meSh.y}px">${K.shield(Math.max(0, v.guard), { tip: guardTip('me') })}</div>`; }
+        <div class="marks" style="width:${L.meInfo.mw}px;max-height:${L.meInfo.mh}px">${marksHtml('me', v)}</div></div>`; }
 
   // ---- the middle: what the enemy does this round, and under it what that does to you ----
   // What the enemy's cards do this round beside their damage, card by card, as the round stands. Each card is played out on a copy of the
@@ -394,19 +394,20 @@ function mount(el, S, opts) {
   function falterTag(c, Kd) { const lost = Math.max(0, V.foe.lostNow || 0), on = lost >= Kd.falter; let full = 0, half = 0; try { const p = X.parts(c, S, 'foe').find(x => x.k === 'a'), fp = p && p.parts.find(x => x.from === 'falter'); full = p ? p.value - (fp ? fp.n : 0) : 0; half = Math.floor(full / 2); } catch (e) { full = half = 0; }
     const tip = { h: `Falters ${Kd.falter}`, i: 'fight', k: on ? 'Faltered: deals half' : `${lost} of ${Kd.falter} Health taken this round`, t: [on ? `The enemy has lost ${lost} Health this round. This attack deals half: ${half} instead of ${full}.` : `The enemy has lost ${lost} Health this round. ${Kd.falter - lost} more, and this attack deals half: ${half} instead of ${full}.`, G('falters')] };
     return `<span class="flt${on ? ' on' : ''}"${K.tip(tip)}>${on ? 'Faltered · deals half' : `Falters ${Kd.falter} · ${lost} taken`}</span>`; }
-  // The exchange of the round. Three tokens of one build (a symbol, the number, its name under it): your Guard on your side, what the
-  // enemy deals on the enemy's side, and between them the answer, what you lose, with the stronger rule. The marks on either side point
+  // The exchange of the round. Tokens of one build (a symbol, the number, its name under it): your Guard on your side, what the
+  // enemy deals on the enemy's side, and between them the answer, what you lose, with the stronger rule. Past a thin rule, at the enemy's
+  // end, stands the enemy's Guard: Guard is shown here and nowhere else. The two Guards stay in sight while the enemy's turn plays. The marks on either side point
   // at the answer. What Guard does not block (Hex, Doom, a blow that goes past it) is a token of its own beside what the enemy deals.
   // What else the enemy's cards do this round stands as plates at the end it lands on: at your end what falls on you, at the enemy's end
   // what the enemy gains (hollow while its condition does not hold). Every number opens what it is made of.
   function sumHtml() { const F = S.fight, P = F.done ? null : st.P, hid = hidden(), g = Math.max(0, V.me.guard), mine = [], theirs = [], chips = [];
-    const note = (ic, cls, html) => `<div class="warn${cls ? ' ' + cls : ''}">${K.icon(ic)}<span>${html}</span></div>`, to = '<i class="to"></i>';
-    const tok = (cls, ic, n, cap, tip) => `<span class="tk ${cls}"${K.tip(tip)}><b>${K.icon(ic)}${n}</b><small>${cap}</small></span>`; let a = tok('atk quiet', 'fight', '–', 'the enemy deals', null), r = tok('res quiet', 'body', '–', 'you lose', null), more = '';
-    if (P && hid) { a = tok('atk', 'fight', '?', 'the enemy deals', { h: 'The enemy deals', i: 'fight', t: 'You do not see the enemy’s cards until the enemy plays them.' }); r = tok('res quiet', 'body', '?', 'you lose', null); mine.push(note('hidden', 'quiet', 'You do not see what the enemy plays.')); }
+    const note = (ic, cls, html) => `<div class="warn${cls ? ' ' + cls : ''}">${K.icon(ic)}<span>${html}</span></div>`, to = '<i class="to fade"></i>';
+    const tok = (cls, ic, n, cap, tip) => `<span class="tk ${cls}"${K.tip(tip)}><b>${K.icon(ic)}<span class="n">${n}</span></b><small>${cap}</small></span>`; let a = tok('atk fade quiet', 'fight', '–', 'the enemy deals', null), r = tok('res fade quiet', 'body', '–', 'you lose', null), more = '';
+    if (P && hid) { a = tok('atk fade', 'fight', '?', 'the enemy deals', { h: 'The enemy deals', i: 'fight', t: 'You do not see the enemy’s cards until the enemy plays them.' }); r = tok('res fade quiet', 'body', '?', 'you lose', null); mine.push(note('hidden', 'quiet', 'You do not see what the enemy plays.')); }
     else if (P) { const past = (P.hits || []).reduce((s, h) => s + h.health, 0), rest = P.taken - past, hex = F.me.hex, doom = F.doom.filter(d => d.on === 'me' && d.at <= F.round).reduce((s, d) => s + d.n, 0), scar = F.pw.scar || X.RULES.woundAt;
-      a = tok('atk' + (P.incoming ? '' : ' quiet'), 'fight', P.incoming, 'the enemy deals', attackTip()); r = tok('res ' + (P.taken ? 'bad' : 'fine'), 'body', P.taken, 'you lose', lossTip());
+      a = tok('atk fade' + (P.incoming ? '' : ' quiet'), 'fight', P.incoming, 'the enemy deals', attackTip()); r = tok('res fade ' + (P.taken ? 'bad' : 'fine'), 'body', P.taken, 'you lose', lossTip());
       // what Guard does not block is a token of its own, between what you lose and what the enemy deals
-      if (rest > 0) more = tok('oth', rest === hex ? 'hex' : rest === doom ? 'skull' : 'body', rest, rest === hex ? 'and Hex on you' : rest === doom ? 'and Doom' : 'and not blocked', lossTip()) + to;
+      if (rest > 0) more = tok('oth fade', rest === hex ? 'hex' : rest === doom ? 'skull' : 'body', rest, rest === hex ? 'and Hex on you' : rest === doom ? 'and Doom' : 'and not blocked', lossTip()) + to;
       chips.push(...effects());
       if (P.end === 'dead') mine.push(note('skull', '', 'This round would kill you.'));
       else if (P.taken) { if (P.wound) chips.push({ ic: 'wound', label: '1 Wound into your deck', cls: 'bad', tip: { h: '1 Wound into your deck', i: 'wound', k: 'From the Health you lose this round', t: [`You lose ${scar} or more Health in this round.`], words: ['wound'] } }); if (rest < 0) mine.push(note('body', 'fine', 'A limit holds what you lose this round.')); }
@@ -415,10 +416,11 @@ function mount(el, S, opts) {
       if (P.end === 'slain' || P.end === 'broke') theirs.push(note('tick', 'fine', `${P.end === 'slain' ? 'The enemy is slain' : 'The enemy breaks'} when the round ends.`)); }
     { const sc = stanceChip(); if (sc) chips.unshift(sc); }   // the Stance stands first among the plates on your side
     const grd = tok('grd' + (g || stanceGuard() ? '' : ' quiet'), 'guard', g + stancePlus(), 'your Guard', stanceGuardTip(guardTip('me'))), cm = chips.filter(x => x.cls !== 'foe').map(chipHtml).join('') + mine.join(''), cf = chips.filter(x => x.cls === 'foe').map(chipHtml).join('') + theirs.join('');
-    const tw = more ? 512 : 380, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - tw / 2, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = (L.sum.y + 68 < L.nameY ? L.sum.ur0 : zr) - (x + tw + 14), left = !!cf && rw < 190 && lw >= 260, under = !left && ((cm && lw < 190) || (cf && rw < 190)), uy = L.tight ? 72 : 80;
+    const fg = Math.max(0, V.foe.guard), fgrd = tok('fgrd' + (fg ? '' : ' quiet'), 'guard', fg, 'the enemy’s Guard', guardTip('foe'));
+    const tw = more ? 664 : 532, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - tw / 2, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = (L.sum.y + 68 < L.nameY ? L.sum.ur0 : zr) - (x + tw + 14), left = !!cf && rw < 190 && lw >= 260, under = !left && ((cm && lw < 190) || (cf && rw < 190)), uy = L.tight ? 72 : 80;
     // where the ends have no room, the plates stand in one row under the tokens: yours first, then the enemy's
     const ur = L.sum.ur, half = Math.min(L.XC - zl, ur - L.XC), wide = 2 * half >= 560, ends = under ? `<div class="fxs fade under" style="left:${wide ? L.XC - half : zl}px;width:${wide ? 2 * half : ur - zl}px;top:${uy}px">${cm}${cf}</div>` : left ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}${cf}</div>` : (cm ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade theirs" style="left:${x + tw + 14}px;width:${rw}px">${cf}</div>` : '');
-    return `<div class="gv-sum${L.tight ? ' tight' : ''}" style="top:${L.sum.y}px"><div class="terms fade" style="left:${x}px;width:${tw}px">${grd}<i class="to r"></i>${r}${to}${more}${a}</div>${ends}</div>`; }
+    return `<div class="gv-sum${L.tight ? ' tight' : ''}" style="top:${L.sum.y}px"><div class="terms" style="left:${x}px;width:${tw}px">${grd}<i class="to r fade"></i>${r}${to}${more}${a}<i class="sep"></i>${fgrd}</div>${ends}</div>`; }
   // The Effort you have left: a row of diamonds on the upper rule of the hand, in the middle, gold while they are left, hollow when spent. The
   // word stands small beside them and no count (the count is said when the pointer is on the row); only beyond twelve points, which the
   // row does not hold, the number stands too. Beside it, where a rule limits the cards of a round: how many you have played of how many
@@ -455,8 +457,7 @@ function mount(el, S, opts) {
     return `<div class="gv-fig gv-fig-foe${based ? ' pt' : ''}${how}" style="left:${L.foe.x}px;top:${L.foe.y}px${based ? `;--fm:${L.foe.w < 110 ? 3 : L.foe.w < 190 ? 6 : 9}px` : ''}">${K.figure(D.fig, L.foe.mul, { of: 'enemy/' + f.id, box: based ? [L.foe.w, L.foe.h] : null, cls: 'foe', base: based ? `<span class="bn${two ? ' two' : ''}" style="font-size:${two ? 11 : baseType(full, L.foe.w)}px">${nm}</span>` : null })}</div>
       <div class="gv-side gv-foe" style="left:${L.foeInfo.x}px;top:${L.foeInfo.y}px;width:${L.foeInfo.w}px"><div class="namerow">${based ? '' : `<div class="t-name">${nm}</div>`}</div>${K.bar(v.body, v.max, { lose, mark, label: mark ? `${mini ? 'Breaks' : 'Breaks at'} <span class="bat">${mark}</span>` : null, labelTip: mark ? breakTip(mark, v) : null, ticks: B ? Array.from({ length: B.total - 1 }, (_, i) => (i + 1) * B.share) : null })}
         <div class="barnum"><small class="lose"${K.tip({ h: 'If the round ended now', t: `The enemy would lose ${lose} Health.` })}>${lose ? brief ? num('−' + lose) : `${num(lose)} to lose` : ''}</small><span class="val"${K.tip(tipb)}>${K.icon('body')}<span class="bnum">${Math.max(0, v.body)} / ${v.max}</span></span></div>
-        <div class="marks" style="width:${L.foeInfo.mw}px;max-height:${L.foeInfo.mh}px">${marksHtml('foe', v)}</div></div>${bandHtml(v)}
-      <div class="gv-sh gv-sh-foe" style="left:${L.foeSh.x}px;top:${L.foeSh.y}px">${K.shield(Math.max(0, v.guard), { tip: guardTip('foe') })}</div>`; }
+        <div class="marks" style="width:${L.foeInfo.mw}px;max-height:${L.foeInfo.mh}px">${marksHtml('foe', v)}</div></div>${bandHtml(v)}`; }
   // what the enemy's own data adds to each of its attacks, or takes off, and why
   const paidPace = () => { const f = S.fight.foe, D = X.FOES[f.id] || {}; return f.hitMod < 0 && !!D.paceAt && (f.lvl || 0) >= D.paceAt; };
   const hitModSays = () => { const m = S.fight.foe.hitMod || 0, n = Math.abs(m), w = `each of the enemy’s attacks deals ${n} ${m < 0 ? 'less' : 'more'} damage`; return paidPace() ? `At this strength the enemy plays 1 card more each round, and for that ${w}.` : `This enemy strikes ${m < 0 ? 'more lightly' : 'harder'} than others: ${w}.`; };
@@ -572,7 +573,7 @@ function mount(el, S, opts) {
     b.querySelector('i').style.width = p; b.querySelector('s').style.width = p; box.querySelector('.bnum').textContent = `${Math.max(0, v.body)} / ${v.max}`; mk.innerHTML = marksHtml(a, v); fitMarks(mk);
     if (a === 'foe') { const em = b.querySelector('em'), m = breakAt(v), bat = box.querySelector('.bat'); if (em) em.style.left = clamp(100 * m / v.max, 0, 100) + '%'; if (bat) bat.textContent = m; if (S.fight.foe.band) swap('.gv-band', bandHtml(v));
       qa('.spoil').forEach(n => { const c = S.fight.foe.shown.find(k => k.uid === +n.dataset.suid); if (c) n.outerHTML = spoilHtml(c, X.def(c)); }); }
-    const sh = q(`.gv-sh-${a} .shield`); if (sh) { sh.classList.toggle('none', v.guard <= 0); sh.querySelector('b').textContent = Math.max(0, v.guard); } }
+    const tk = q(GRD(a)), n = tk && tk.querySelector('b > .n'); if (n) { const g = Math.max(0, v.guard); tk.classList.toggle('quiet', !(g || (a === 'me' && stanceGuard()))); n.innerHTML = g + (a === 'me' ? stancePlus() : ''); } }
   const swap = (sel, html) => { const n = q(sel); if (n) n.outerHTML = html; else if (html) main.insertAdjacentHTML('beforeend', html); };
   const updPiles = () => { for (const n of qa('.gv-draw, .gv-disc, .gv-deckn')) n.remove(); main.insertAdjacentHTML('beforeend', pilesHtml()); };
   function bump(sel, n) { const el = q(sel); if (!el) return; const fig = sel.includes('gv-fig'); el.classList.remove('bump', 'hurt');
@@ -658,14 +659,14 @@ function mount(el, S, opts) {
         // the enemy strikes: the enemy's figure comes at you and the blow goes from the card to your Guard, or past it to you
         if (fcard && e.who === 'foe') { R.anim(q('.gv-fig-foe'), [{ translate: '0 0' }, { translate: '-26px 0', offset: .4 }, { translate: '0 0' }], { duration: 230, easing: 'ease-out', fill: 'none' }); await shot(R, midOf(fcard), e.guard && !e.body ? shAt(t) : figAt(t), '', 'blow', 120 * (c.q || 1)); }
         else if (c.card) R.anim(c.card, [{ translate: '0 0' }, { translate: e.who === 'me' ? '34px -8px' : '-44px 16px' }, { translate: '0 0' }], { duration: 200, easing: 'ease-out', fill: 'none' });
-        if (e.guard) { V[t].guard -= e.guard; ring(at.sh(t)); pop(`${ic('guard')}${sg(-e.guard)}`, 'grd', at.sh(t), { rise: 44 }); bump('.gv-sh-' + t); block(t); } if (!e.n) pop('No damage', 'word', at.fig(t), { rise: 36 }); else if (e.guard && !e.body) pop('Blocked', 'word blk', at.fig(t), { rise: 36 });
+        if (e.guard) { V[t].guard -= e.guard; ring(at.sh(t)); pop(`${ic('guard')}${sg(-e.guard)}`, 'grd', at.sh(t), { rise: 44 }); bump(GRD(t)); block(t); } if (!e.n) pop('No damage', 'word', at.fig(t), { rise: 36 }); else if (e.guard && !e.body) pop('Blocked', 'word blk', at.fig(t), { rise: 36 });
         updSide(t); await wait(e.body ? 50 : 150); break; }
       case 'lose': { const w = e.why, lab = LOSS[w]; V[e.who].body -= e.n; if (e.who === 'foe') V.foe.lostNow += e.n;
         // a card of the enemy that answers your attack shows that it does
         if (w === 'counter' && e.who === 'me' && !hidden()) { const k = S.fight.foe.shown.find(x => X.def(x).counter && !x.gone), n = k && q(`.fc[data-fuid="${k.uid}"]`); if (n) { flash(n, 'attack'); await shot(R, midOf(n), figAt('me'), '', 'blow', 110); } }
         pop(`${ic(w === 'hex' ? 'hex' : w === 'bleed' ? 'bleed' : 'body')}${sg(-e.n)}${lab ? `<small>${lab}</small>` : ''}`, w === 'hex' ? 'hexc' : w === 'bleed' ? 'bleedc' : 'body', at.fig(e.who)); bump('.gv-fig-' + e.who, e.n); updSide(e.who); await wait(150); break; }
       case 'spared': V.me.body = 1; updSide('me'); pop('Spared', 'word fine', at.fig('me')); await wait(160); break;
-      case 'guard': V[e.who].guard += e.n; updSide(e.who); bump('.gv-sh-' + e.who); pop(`${ic('guard')}${sg(e.n)}`, 'grd', at.sh(e.who), { rise: 40 }); await wait(130); break;
+      case 'guard': V[e.who].guard += e.n; updSide(e.who); bump(GRD(e.who)); pop(`${ic('guard')}${sg(e.n)}`, 'grd', at.sh(e.who), { rise: 40 }); await wait(130); break;
       case 'broken': V[e.who].guard = Math.max(0, V[e.who].guard - e.n); updSide(e.who); ring(at.sh(e.who)); pop('Guard removed', 'word bad', at.sh(e.who), { rise: 40 }); await wait(130); break;
       case 'heal': V[e.who].body = Math.min(V[e.who].max, V[e.who].body + e.n); updSide(e.who); if (e.n) pop(`${ic('body')}${sg(e.n)}`, 'heal', at.fig(e.who)); await wait(140); break;
       case 'hex': { const v = V[e.who], was = v.hex; v.hex = c.times ? e.n : was + e.n; pop(`${ic('hex')}${v.hex > was ? sg(v.hex - was) : ''}<small>Hex</small>`, 'hexc', at.fig(e.who), { rise: 48 }); updSide(e.who); await wait(110); break; }
