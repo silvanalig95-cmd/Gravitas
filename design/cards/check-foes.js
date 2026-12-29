@@ -38,7 +38,7 @@ function still(id) { const f = FO.foes[id], F = [], W = [], H = f.hand || [], pa
   if (m === 'cycle') H.forEach(c => named.add(c));
   else if (m === 'gap') { const at = H.find(hits), other = H.find(c => !hits(c)); if (!at || !other) F.push('the rule `gap` needs a card that attacks and one that does not'); [at, other].forEach(c => c && named.add(c)); }
   else if (!Array.isArray(m) || !m.length) F.push('the rule is neither `gap`, `cycle`, nor a list');
-  else { m.forEach((r, i) => { if (typeof r === 'string') { named.add(r); if (i !== m.length - 1) F.push(`the rule has a line after its last card (${r})`); return; }
+  else { m.forEach((r, i) => { if (typeof r === 'string') { if (r === 'cycle') H.forEach(c => named.add(c)); else named.add(r); if (i !== m.length - 1) F.push(`the rule has a line after its last card (${r})`); return; }
       if (!Array.isArray(r) || r.length !== 2) return F.push(`line ${i + 1} of the rule is not [when, card]`); named.add(r[1]);
       for (const k of conds(r[0])) { if (!X.MIND[k]) F.push(`the rule asks "${k}", which the engine does not know`); else if (k === 'youLong' && !RECORDS_PLAYED) F.push('the rule asks "youLong", but the engine records no number of cards played in the round before (fight.js, settle: F.was.played)'); } });
     if (typeof m[m.length - 1] !== 'string') F.push('the rule does not end on a bare card for "otherwise"'); }
@@ -80,7 +80,7 @@ function check(id) { const f = FO.foes[id], out = { id, hand: !!(f.hand || []).l
 
 // ---- the report ----
 const pct = x => String(Math.round(x * 100)).padStart(3) + '%';
-function rule(id) { const f = FO.foes[id], m = f.mind || 'gap'; if (!(f.hand || []).length) return 'no hand: draws every card'; return `${f.hand.map(name).join(', ')} | ${typeof m === 'string' ? m : m.map(r => typeof r === 'string' ? name(r) : `${[].concat(r[0]).join('+')}: ${name(r[1])}`).join('; ')}`; }
+function rule(id) { const f = FO.foes[id], m = f.mind || 'gap'; if (!(f.hand || []).length) return 'no hand: draws every card'; return `${f.hand.map(name).join(', ')} | ${typeof m === 'string' ? m : m.map(r => r === 'cycle' ? 'then in order' : typeof r === 'string' ? name(r) : `${[].concat(r[0]).join('+')}: ${name(r[1])}`).join('; ')}`; }
 function report(list) { let faults = 0, warns = 0; const T = { rounds: 0, quiet: 0, guard: 0, nothing: 0, dead: 0 };
   console.log('enemy              cards  no attack at level ' + LEVELS.join(' / ') + ' | dead rounds at level ' + LEVELS.join(' / ') + ', longest run | hand | rule');
   for (const o of list) { const f = FO.foes[o.id], q = LEVELS.map(l => o.by[l] ? pct(1 - o.by[l].attack / Math.max(1, o.by[l].rounds)) : '   ?').join(' ') + ' | ' + LEVELS.map(l => o.by[l] ? pct(o.by[l].dead / Math.max(1, o.by[l].rounds)) : '   ?').join(' ') + ', ' + Math.max(0, ...LEVELS.map(l => o.by[l] ? o.by[l].deadRun : 0)) + ' |';

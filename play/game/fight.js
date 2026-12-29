@@ -3,6 +3,7 @@
 //   ['hit', 7]  ['guard', 6]  ['hex', 3]  ['draw', 1]  ['if', 'foeAttacks', [..then], [..else]]
 // A number may grow: [6, 'wounds', 4, 16] is 6, and 4 more for each Wound, up to 16 more.
 // The enemy plays `pace` cards a round: one chosen from the cards it has at hand, where it has any, and the others drawn from its own shuffled deck. They are shown, and resolve when the round ends. Its Guard stands at once.
+// The drawn cards are dealt first, so the enemy chooses knowing them, and it does not spend a whole round on defence where its hand holds something else (notDefenceAlone).
 (function (root) {
 'use strict';
 
@@ -318,7 +319,13 @@ const handOf = id => ((FOES[id] || {}).hand || []).filter(c => CARDS[c]);
 function chooseCard(S) { const f = S.fight.foe, H = handOf(f.id); if (!H.length) return null; const m = (FOES[f.id] || {}).mind || 'gap';
   if (m === 'cycle') return H[f.turnOf++ % H.length];
   if (m === 'gap') { const at = H.find(id => hits(id)), other = H.find(id => !hits(id)); return MIND.drawnAttack(S) ? other || at : at || other; }
-  for (const r of m) { if (typeof r === 'string') return r; if (minds(S, r[0])) return r[1]; } return H[0]; }
+  for (const r of m) { if (r === 'cycle') return H[f.turnOf++ % H.length]; if (typeof r === 'string') return r; if (minds(S, r[0])) return r[1]; } return H[0]; }   // a list may end in 'cycle': exceptions first, and otherwise the hand in its order, which waits while an exception is played
+// No round of defence alone. An enemy that shows other cards beside its chosen card has seen them before it chooses: where every one of them only defends
+// (it gives Guard, with or without Counter, and nothing else), the enemy does not choose a card that only defends as well. It plays the first attack of its hand
+// in its place, or else the first card of its hand that does more. An enemy that plays 1 card a round keeps its rule: there the card is the round.
+const defends = c => { const K = def(c), flat = l => (l || []).flatMap(e => FORKS.has(e[0]) ? flat(e[2]).concat(flat(e[3])) : [e[0]]), o = flat(K.fx); return !K.wind && K.type !== 'burden' && o.length > 0 && o.every(x => x === 'guard'); };
+const guardSwap = id => { const H = handOf(id), M = H.filter(c => !defends(c)); return M.length < H.length ? M.find(c => hits(c)) || M[0] || null : null; };   // the card it plays instead, where its hand holds both kinds
+function notDefenceAlone(S, id) { const f = S.fight.foe, to = guardSwap(f.id), there = f.shown.filter(c => !c.gone); if (!id || !to || !defends(id) || !there.length || !there.every(defends)) return id; return stays(to) && f.shown.some(c => c.id === to) ? id : to; }
 // the same rule in plain words, for the screens: { hand: [ids], how, lines: [sentences] }. Made from the rule itself, so that the words cannot say something else than the code does.
 // The first line says how many cards of a round are chosen and where the others come from. The rule follows, and then what else there is to know: a deck that joins later, and what a Wind-up does to the choice.
 const WHERE = x => x === .5 ? 'half Health' : `${Math.round(x * 100)}% of the enemy’s full Health`;
@@ -328,7 +335,9 @@ function mind(id) { const H = handOf(id); if (!H.length) return null; const D = 
   if (m === 'cycle') lines.push(H.length > 1 ? `The enemy plays them in this order, again and again: ${H.map(nm).join(', ')}.` : `The enemy plays ${nm(H[0])} every round.`);
   else if (m === 'gap') { const at = H.find(c => hits(c)), other = H.find(c => !hits(c)); lines.push(at && other ? `The enemy plays ${nm(at)} when ${WHEN.drawnAttack[1]}, and ${nm(other)} otherwise.` : `The enemy plays ${nm(at || other)} every round.`); }
   else { const rows = []; for (const r of m) { const last = rows[rows.length - 1]; if (typeof r === 'string') rows.push({ id: r }); else if (last && last.id === r[1]) last.when.push(says(r[0])); else rows.push({ id: r[1], when: [says(r[0])] }); }   // the first line that fits counts, so every line after it says "Otherwise"
-    rows.forEach((r, i) => lines.push(!r.when ? `Otherwise the enemy plays ${nm(r.id)}.` : `${i ? 'Otherwise the' : 'The'} enemy plays ${nm(r.id)} when ${r.when.join(', and also when ')}.`)); }
+    rows.forEach((r, i) => lines.push(r.id === 'cycle' ? `Otherwise the enemy plays its cards in this order, again and again: ${H.map(nm).join(', ')}. The order waits in a round in which another line of this rule is followed.` : !r.when ? `Otherwise the enemy plays ${nm(r.id)}.` : `${i ? 'Otherwise the' : 'The'} enemy plays ${nm(r.id)} when ${r.when.join(', and also when ')}.`)); }
+  { const to = guardSwap(id), drawsNow = !one, drawsLater = one && deck && (D.paceAt || (D.turnAt && (D.turnFx || []).some(e => e[0] === 'pace' && e[1] > 0)));   // said only where the enemy can show a card beside the chosen one
+    if (to && (drawsNow || drawsLater)) lines.push(`The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays ${nm(to)} in place of ${H.filter(defends).map(nm).join(' or ')}.`); }
   const more = one ? 'also draws 1 card from the deck each round' : 'draws 1 card more from the deck each round'; if (deck && D.paceAt) lines.push(`If the enemy’s level is ${D.paceAt} or higher, the enemy ${more}.`);
   if (deck && D.turnAt && (D.turnFx || []).some(e => e[0] === 'pace' && e[1] > 0)) lines.push(`Once the enemy has fallen to ${WHERE(D.turnAt)} or less, the enemy ${more} for the rest of the fight.`);
   const all = H.concat(deck ? D.deck.map(d => d[0]) : [], deck ? (D.adds || []).map(a => a[1]) : []).filter(c => CARDS[c] && CARDS[c].wind); if (all.some(c => !stays(c))) lines.push('A card that a Wind-up prepared is played in place of the chosen card.');
@@ -337,7 +346,7 @@ function mind(id) { const H = handOf(id); if (!H.length) return null; const D = 
 function atHand(S) { const f = S.fight.foe, seen = (S.seenHand || {})[f.id] || [], all = !!(S.met && S.met[f.id] && !f.fresh); return handOf(f.id).map(id => all || seen.includes(id) ? id : null); }
 function reveal(S) { const F = S.fight, f = F.foe, came = prepared(f); f.shown = []; setNext(f, []); let slot = handOf(f.id).length > 0; for (const id of came) { f.shown.push({ uid: F.uid++, id, forced: true }); if (!stays(id)) slot = false; }
   const top = f.pace - (slot ? 1 : 0); while (f.shown.length < top && (f.draw.length || f.discard.length)) { const c = foeDraw(S); f.shown.push(c); }
-  if (slot) { let id = chooseCard(S); if (stays(id) && f.shown.some(c => c.id === id)) id = handOf(f.id).find(x => x !== id) || null; if (id) f.shown.unshift({ uid: F.uid++, id, forced: true, chosen: true }); }
+  if (slot) { let id = chooseCard(S); if (stays(id) && f.shown.some(c => c.id === id)) id = handOf(f.id).find(x => x !== id) || null; id = notDefenceAlone(S, id); if (id) f.shown.unshift({ uid: F.uid++, id, forced: true, chosen: true }); }
   // No enemy does nothing for a whole round: where every card it would show is a blank (a Stumble, a Wound), it also plays its plainest attack. Each enemy names that card.
   if (f.shown.length && f.shown.every(c => def(c).type === 'burden')) { const p = (FOES[f.id] || {}).plain; if (p && CARDS[p] && CARDS[p].type !== 'burden') f.shown.push({ uid: F.uid++, id: p, forced: true }); }
   if (f.keep) f.guardFrom = f.guard ? [{ from: 'Kept from the round before', n: f.guard }] : []; else { f.guard = 0; f.guardFrom = []; } f.counter = 0;
@@ -549,7 +558,7 @@ const xNames = (S, l) => { const seen = {}; return l.filter(k => !seen[k.id + !!
 // A choice among cards that are not in the hand (Try It Again, Antiphon, One More Trick), answered with no card at all, takes the first one: as a wrong card always did
 { const choose0 = choose; choose = function (S, uids) { const A = S.fight && S.fight.ask; return choose0(S, A && A.do === 'pick' && A.n === 1 && !uids.length && A.opts.length ? [A.opts[0].uid] : uids); }; }
 
-const api = { RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
+const api = { RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, defends, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
 // ---- the entrances: what the screen, the bots and the tests call. Each is the function above with two things added: a fight that waits on
 // your decision (the enemy would leave) takes no other step, and after a step the words are chosen (voice lines). Inside this file the plain
 // functions are used, so a look ahead on a copy (preview) says nothing and decides nothing.

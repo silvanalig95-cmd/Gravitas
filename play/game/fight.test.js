@@ -24,7 +24,7 @@ X.use({ cards: {
   many: { name: 'Many', body: [80, 0], pace: 2, paceAt: 3, hitMod: [[0, -1], [3, -4]], hand: ['bite', 'rest'], mind: 'cycle', deck: [['bite', 4]] }, joiner: { name: 'Joiner', body: [80, 0], hand: ['bite', 'rest'], mind: 'cycle', deck: [['snatch', 3]], turnAt: .5, turnLine: 'x', turnFx: [['pace', 1]] },
   // enemies with cards at hand: one chosen card a round, the others drawn
   gapper: { name: 'Gapper', body: [80, 0], pace: 2, hand: ['bite', 'rest'], deck: [['rest', 2], ['snatch', 2]] }, lone: { name: 'Lone', body: [80, 0], pace: 1, hand: ['bite', 'rest'], mind: [['lostLast', 'rest'], 'bite'], deck: [['snatch', 3]] },
-  wheel: { name: 'Wheel', body: [80, 0], pace: 3, hand: ['bite', 'rest', 'shot'], mind: 'cycle', deck: [['rest', 4]] }, grower: { name: 'Grower', body: [40, 0], deck: [['bite', 2]], adds: [[2, 'shot', 2], [5, 'rest', 1]] }, lancer: { name: 'Lancer', body: [80, 0], pace: 2, hand: ['bite'], mind: 'cycle', deck: [['couch', 1], ['rest', 3]] } } });
+  wheel: { name: 'Wheel', body: [80, 0], pace: 3, hand: ['bite', 'rest', 'shot'], mind: 'cycle', deck: [['snatch', 4]] }, grower: { name: 'Grower', body: [40, 0], deck: [['bite', 2]], adds: [[2, 'shot', 2], [5, 'rest', 1]] }, lancer: { name: 'Lancer', body: [80, 0], pace: 2, hand: ['bite'], mind: 'cycle', deck: [['couch', 1], ['rest', 3]] } } });
 const me = (deck, o) => Object.assign({ seed: 7, me: { body: 30, max: 30, nerve: 2, nerveMax: 3, coin: 20, attr: {}, kit: {}, deck: deck.map(id => ({ id })) } }, o);
 const uid = (S, id) => { const c = S.fight.hand.find(c => c.id === id); assert(c, 'no ' + id + ' in hand'); return c.uid; };
 const five = id => Array(5).fill(id); let n = 0; const it = (name, f) => { try { f(); n++; } catch (e) { console.error('FAILED: ' + name + '\n  ' + e.message); process.exitCode = 1; } };
@@ -255,4 +255,25 @@ it('Stays: the card comes back every round until you do what it names within one
   X.endRound(S); assert.equal(S.me.body, 190); assert.equal(X.foeHit(S, f.shown.find(c => c.id === 'ram')), 8); for (let i = 0; i < 3; i++) X.play(S, uid(S, 'strike')); const r = f.shown.find(c => c.id === 'ram'); assert(r.gone, 'the third attack card stops it'); assert(S.fight.ev.some(e => e.t === 'spoiled' && e.id === 'ram')); assert.equal(X.preview(S).taken, 0, 'and it does nothing more this round'); assert(!X.prepared(f).includes('ram'));
   X.endRound(S); assert.deepEqual(f.shown.map(c => c.id), ['rest']); assert.equal(S.me.body, 190);
   const T = me(five('guard')); X.begin(T, 'sander'); assert.equal(X.preview(T).taken, 4, 'Guard does not block it'); X.play(T, uid(T, 'guard')); assert.equal(X.preview(T).taken, 4); X.play(T, uid(T, 'guard')); assert.deepEqual(X.until(T, T.fight.foe.shown[0]), { what: 'guard', need: 2, have: 2, stayed: 0 }); assert(T.fight.foe.shown[0].gone); assert.equal(X.preview(T).taken, 0); });
+// ---- no whole round of defence ----
+X.FOES.holder = { name: 'Holder', body: [80, 0], pace: 2, hand: ['rest', 'bite'], mind: 'cycle', deck: [['rest', 4]] };
+X.FOES.holder2 = { name: 'Holder Two', body: [80, 0], pace: 2, hand: ['rest', 'bite'], mind: 'cycle', deck: [['snatch', 4]] };
+X.FOES.shut = { name: 'Shut', body: [80, 0], pace: 2, hand: ['rest'], mind: 'cycle', deck: [['rest', 4]] };
+it('an enemy that draws only defence does not choose defence as well, where its hand holds an attack', () => { const S = me(five('guard')); X.begin(S, 'holder'); const f = S.fight.foe;
+  // its order says Rest first; the card it drew is a Rest too, so it plays Bite in its place. The order goes on: the next round's turn is Bite's own.
+  assert.deepEqual(f.shown.map(c => c.id), ['bite', 'rest']); assert(f.shown[0].chosen); S.me.body = S.me.max; X.endRound(S); assert.deepEqual(f.shown.map(c => c.id), ['bite', 'rest']);
+  S.me.body = S.me.max; X.endRound(S); assert.deepEqual(f.shown.map(c => c.id), ['bite', 'rest'], 'and when Rest comes round again, it gives way again');
+  assert(X.defends('rest') && !X.defends('bite') && !X.defends('snatch'));
+  assert.equal(X.mind('holder').lines[2], 'The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Bite in place of Rest.'); });
+it('it keeps its rule when a drawn card does more than defend, when it plays 1 card a round, and when its hand holds nothing else', () => { const S = me(five('guard')); X.begin(S, 'holder2'); const f = S.fight.foe;
+  assert.deepEqual(f.shown.map(c => c.id), ['rest', 'snatch']);
+  const T = me(five('guard')); X.begin(T, 'waiter'); assert.deepEqual(T.fight.foe.shown.map(c => c.id), ['rest']); assert(!X.mind('waiter').lines.some(l => /whole round on defence/.test(l)), 'an enemy of 1 card a round is not told so');
+  const U = me(five('guard')); X.begin(U, 'shut'); assert.deepEqual(U.fight.foe.shown.map(c => c.id), ['rest', 'rest']); assert(!X.mind('shut').lines.some(l => /whole round on defence/.test(l))); });
+X.FOES.driller = { name: 'Driller', body: [200, 0], pace: 2, hand: ['bite', 'rest', 'shot'], mind: [['drawnWind', 'rest'], 'cycle'], deck: [['span', 1], ['snatch', 3]] };
+it('a rule may be exceptions in front of a fixed order, and the order waits while an exception is played', () => { const S = me(five('guard')); X.begin(S, 'driller'); const f = S.fight.foe, seen = [];
+  for (let r = 0; r < 8 && !S.fight.done; r++) { const ch = f.shown.find(c => c.chosen), wind = f.shown.some(c => !c.chosen && X.CARDS[c.id].wind); if (ch) seen.push([ch.id, wind]); S.me.body = S.me.max; X.endRound(S); }
+  const order = seen.filter(x => !x[1]).map(x => x[0]); assert(seen.some(x => x[1]), 'the deck dealt its Wind-up within eight rounds'); for (const x of seen) if (x[1]) assert.equal(x[0], 'rest', 'the Wind-up is covered');
+  order.forEach((id, i) => assert.equal(id, ['bite', 'rest', 'shot'][i % 3], 'and the order goes on where it stood'));
+  const L = X.mind('driller').lines; assert.equal(L[1], 'The enemy plays Rest when another card the enemy shows that round is a Wind-up.');
+  assert.equal(L[2], 'Otherwise the enemy plays its cards in this order, again and again: Bite, Rest, Shot. The order waits in a round in which another line of this rule is followed.'); });
 console.log(`${n} checks passed`);

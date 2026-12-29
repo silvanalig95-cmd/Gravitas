@@ -382,9 +382,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** Gain some Guard every round. Shiv deals less damage if you have any Guard, and Snatch takes less coin.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Cut and Run if the card drawn attacks. If the card drawn does not attack, the enemy plays Snatch while you have coin, and Cut and Run if you have none. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Snatch in rounds with an even number while you have coin, and Cut and Run in every other round. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.
 
-**At hand (2).** Cut and Run (its own), Snatch (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Cut and Run when another card the enemy shows that round attacks. Otherwise the enemy plays Snatch when you have coin. Otherwise the enemy plays Cut and Run.
+**At hand (2).** Cut and Run (its own), Snatch (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Snatch when the round has an even number (2, 4, 6, and so on) and you have coin. Otherwise the enemy plays Cut and Run.
 
 **Deck (6).** Cut and Run (its own), Shiv (enemy card), Stand and Deliver (enemy card), Fade (enemy card), Brace (shared), Jostle (enemy card).
 
@@ -448,9 +448,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** In a round with Beg Your Pardon, end the round with no card in your hand, or lose 5 coin and draw 1 card fewer. When the enemy shows Break Away, make the enemy lose 6 Health that round, or lose 6 coin.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. If the card drawn is a Wind-up, the enemy plays Jostle to cover it, and the turn waits. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.
 
-**At hand (2).** Beg Your Pardon (its own), Jostle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays them in this order, again and again: Beg Your Pardon, Jostle. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (2).** Beg Your Pardon (its own), Jostle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Jostle when another card the enemy shows that round is a Wind-up. Otherwise the enemy plays its cards in this order, again and again: Beg Your Pardon, Jostle. The order waits in a round in which another line of this rule is followed. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (5).** Jostle (enemy card), 2 × Strike (shared), Beg Your Pardon (its own), Break Away (enemy card).
 
@@ -678,9 +678,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** When the enemy shows Hue and Cry, make the enemy lose 8 Health that round. If you do not, the enemy plays 3 cards each round for the rest of the fight. After a round in which you play 5 or more cards, the enemy answers with Bristle.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle if you played 5 or more cards in the round before, or if the card drawn is a Wind-up. If not, the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2, so each card you attack with then costs you 2 Health. The deck holds small attacks, Jostle, and the Wind-up Hue and Cry. Called Up, Not Asked attacks while 5 or more members stand. With fewer standing, that card breaks the enemy at once.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle if you played 5 or more cards in the round before, if the card drawn is a Wind-up, and in every third round. If not, the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2, so each card you attack with then costs you 2 Health. The deck holds small attacks, Jostle, and the Wind-up Hue and Cry. Called Up, Not Asked attacks while 5 or more members stand. With fewer standing, that card breaks the enemy at once.
 
-**At hand (2).** Cudgel (enemy card), Bristle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before, and also when another card the enemy shows that round is a Wind-up. Otherwise the enemy plays Cudgel. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (2).** Cudgel (enemy card), Bristle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before, and also when another card the enemy shows that round is a Wind-up, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Cudgel. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Cudgel in place of Bristle. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (6).** Swarm (enemy card), 2 × Cudgel (enemy card), Called Up, Not Asked (its own), Hue and Cry (enemy card), Jostle (enemy card). The places catalogue has them break when two are down. At 14 a round that is one round. Three is used here.
 
@@ -1040,7 +1040,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Set Spears in rounds with an odd number, and also after every round in which you played 5 or more cards. In every other round the enemy plays Close the Gap. Set Spears gives Guard that counts the members still standing and Counter 2. The enemy breaks at 10 Health or less.
 
-**At hand (2).** Set Spears (enemy card), Close the Gap (its own). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Set Spears when you played 5 or more cards in the round before, and also when the round has an odd number (1, 3, 5, and so on). Otherwise the enemy plays Close the Gap.
+**At hand (2).** Set Spears (enemy card), Close the Gap (its own). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Set Spears when you played 5 or more cards in the round before, and also when the round has an odd number (1, 3, 5, and so on). Otherwise the enemy plays Close the Gap. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Close the Gap in place of Set Spears.
 
 **Deck (5).** 2 × All at Once (enemy card), Lock Shields (enemy card), Close the Gap (its own), Bark an Order (enemy card).
 
@@ -1566,7 +1566,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 4 coin or attacks. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.
 
-**At hand (2).** Cudgel (enemy card), Bristle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before, and also when another card the enemy shows that round is a Wind-up, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Cudgel. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (2).** Cudgel (enemy card), Bristle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before, and also when another card the enemy shows that round is a Wind-up, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Cudgel. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Cudgel in place of Bristle. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (6).** All at Once (enemy card), Cudgel (enemy card), Stand and Deliver (enemy card), Last Offer (enemy card), Whistle for Another (its own), Jostle (enemy card).
 
@@ -1599,7 +1599,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle after every round in which you played 5 or more cards. If you played fewer, the enemy plays Read the Warrant, a Wind-up for the heaviest attack, in rounds with an even number, unless the card drawn is a Wind-up too. In the other rounds the enemy plays Bristle if the card drawn attacks, and Cudgel if not. The deck holds attacks that count the members still standing, a fine of 5 coin, Irons, and Guard. The enemy breaks at 12 Health or less.
 
-**At hand (3).** Cudgel (enemy card), Bristle (enemy card), Read the Warrant (its own). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before. Otherwise the enemy plays Read the Warrant when the round has an even number (2, 4, 6, and so on) and no other card the enemy shows that round is a Wind-up. Otherwise the enemy plays Bristle when another card the enemy shows that round attacks. Otherwise the enemy plays Cudgel. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (3).** Cudgel (enemy card), Bristle (enemy card), Read the Warrant (its own). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before. Otherwise the enemy plays Read the Warrant when the round has an even number (2, 4, 6, and so on) and no other card the enemy shows that round is a Wind-up. Otherwise the enemy plays Bristle when another card the enemy shows that round attacks. Otherwise the enemy plays Cudgel. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Cudgel in place of Bristle. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (5).** 2 × All at Once (enemy card), Clap in Irons (enemy card), Levy a Fine (enemy card), Parry (shared).
 
@@ -1700,7 +1700,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield and Wait in rounds with an even number, and also after every round in which you played 5 or more cards. In every other round the enemy plays Strike. 2 of the 5 cards in the deck are Shield Rush, which turns Guard that is left into damage. The enemy breaks at 10 Health or less.
 
-**At hand (2).** Strike (shared), Shield and Wait (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Shield and Wait when you played 5 or more cards in the round before, and also when the round has an even number (2, 4, 6, and so on). Otherwise the enemy plays Strike. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (2).** Strike (shared), Shield and Wait (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Shield and Wait when you played 5 or more cards in the round before, and also when the round has an even number (2, 4, 6, and so on). Otherwise the enemy plays Strike. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Strike in place of Shield and Wait. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (5).** Cudgel (enemy card), 2 × Shield Rush (its own), Bark an Order (enemy card), Parry (shared).
 
@@ -1792,9 +1792,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** Cancel Count the Coin by making the enemy lose 10 Health in that round, or lose 6 coin. You get back the coin the enemy took only if you win.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Lock Shields if the card drawn is a Wind-up, to cover it. If not, the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.
 
-**At hand (3).** Cudgel (enemy card), Lock Shields (enemy card), Levy a Fine (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Levy a Fine when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Lock Shields when another card the enemy shows that round attacks. Otherwise the enemy plays Cudgel. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (3).** Cudgel (enemy card), Lock Shields (enemy card), Levy a Fine (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Lock Shields when another card the enemy shows that round is a Wind-up. Otherwise the enemy plays Levy a Fine when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Lock Shields when another card the enemy shows that round attacks. Otherwise the enemy plays Cudgel. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Cudgel in place of Lock Shields. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (5).** All at Once (enemy card), Lien (enemy card), Bark an Order (enemy card), Count the Coin (its own), Set Spears (enemy card).
 
@@ -1827,9 +1827,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** Putting members down slowly makes the fight worse. Deal your damage in as few rounds as you can.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Knit if the card drawn does not attack. If it does, the enemy plays The Rope in rounds with an even number and Gallows Kick in rounds with an odd number. Of the 5 cards in the deck, 4 are attacks and 1 is Wish You Ill. The enemy is one of The Dead and does not break.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Knit in every third round if the enemy lost Health in the round before. If not, the enemy plays The Rope in rounds with an even number and Gallows Kick in rounds with an odd number. Of the 5 cards in the deck, 4 are attacks and 1 is Wish You Ill. The enemy is one of The Dead and does not break.
 
-**At hand (3).** Gallows Kick (its own), The Rope (its own), Knit (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Knit when no other card the enemy shows that round attacks. Otherwise the enemy plays The Rope when the round has an even number (2, 4, 6, and so on). Otherwise the enemy plays Gallows Kick.
+**At hand (3).** Gallows Kick (its own), The Rope (its own), Knit (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Knit when the number of the round can be divided by 3 (3, 6, 9, and so on) and the enemy lost Health in the round before. Otherwise the enemy plays The Rope when the round has an even number (2, 4, 6, and so on). Otherwise the enemy plays Gallows Kick.
 
 **Deck (5).** 2 × Gallows Kick (its own), The Rope (its own), Chill Touch (enemy card), Wish You Ill (enemy card).
 
@@ -2020,7 +2020,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays By the Count: One. Two and Three follow in the next rounds in place of the chosen card, unless you cancel them. After a round in which you played 5 or more cards, the enemy plays Set Spears by choice instead. The deck holds Strike, The Hook, and Cudgel. The enemy breaks at 10 Health or less.
 
-**At hand (2).** By the Count: One (enemy card), Set Spears (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Set Spears when you played 5 or more cards in the round before. Otherwise the enemy plays By the Count: One. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (2).** By the Count: One (enemy card), Set Spears (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Set Spears when you played 5 or more cards in the round before. Otherwise the enemy plays By the Count: One. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays By the Count: One in place of Set Spears. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (4).** 2 × Strike (shared), The Hook (enemy card), Cudgel (enemy card).
 
@@ -2115,7 +2115,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Hoar Field. After a round in which you played 5 or more cards, the enemy plays Bristle by choice instead. The deck holds Lunge, Strike, In and Out, Parry, and Fade. The enemy breaks at 6 Health or less, and Fear raises that number.
 
-**At hand (2).** Hoar Field (its own), Bristle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before. Otherwise the enemy plays Hoar Field.
+**At hand (2).** Hoar Field (its own), Bristle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before. Otherwise the enemy plays Hoar Field. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Hoar Field in place of Bristle.
 
 **Deck (5).** Lunge (shared), Strike (shared), In and Out (shared), Parry (shared), Fade (enemy card).
 
@@ -2321,7 +2321,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Strike. If the card drawn is a Wind-up, the enemy plays Brace instead. At half Health or less, the enemy adds 2 copies of The Chief’s Axe to the deck, and every attack of the enemy deals 1 more damage. The enemy breaks at 12 Health or less.
 
-**At hand (2).** Strike (shared), Brace (shared). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Brace when another card the enemy shows that round is a Wind-up. Otherwise the enemy plays Strike. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (2).** Strike (shared), Brace (shared). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Brace when another card the enemy shows that round is a Wind-up. Otherwise the enemy plays Strike. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Strike in place of Brace. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (8).** 2 × All Hands (its own), Put It to the Torch (its own), 2 × Lock Shields (enemy card), Gash (shared), War Cry (enemy card), Regroup (enemy card).
 
@@ -2750,9 +2750,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** Each Bark an Order adds 1 damage to every later attack of the enemy, so a long fight is a worse fight. In a round with Set Spears, each card you attack with costs you 2 Health. Cancel The Pay Chest by making the enemy lose 12 Health in that round, or every attack of the enemy deals 3 more damage for the rest of the fight. Fear works slowly here, because Stiffen takes it off again.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Push of Pike, Set Spears, and Bark an Order in that order, again and again. Set Spears gives Guard that counts the members still standing and Counter 2. Of the 5 cards in the deck, 3 give Guard, 1 is an attack, and 1 is the Wind-up The Pay Chest. At half Health or less, the enemy heals 8 Health and adds 2 copies of Push of Pike to the deck. The enemy breaks at 10 Health or less.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Push of Pike, Set Spears, and Bark an Order in that order, again and again. If the card drawn is a Wind-up, the enemy plays Set Spears to cover it, and the order waits. Set Spears gives Guard that counts the members still standing and Counter 2. Of the 5 cards in the deck, 3 give Guard, 1 is an attack, and 1 is the Wind-up The Pay Chest. At half Health or less, the enemy heals 8 Health and adds 2 copies of Push of Pike to the deck. The enemy breaks at 10 Health or less.
 
-**At hand (3).** Push of Pike (its own), Set Spears (enemy card), Bark an Order (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays them in this order, again and again: Push of Pike, Set Spears, Bark an Order. If the enemy’s level is 6 or higher, the enemy draws 1 card more from the deck each round. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (3).** Push of Pike (its own), Set Spears (enemy card), Bark an Order (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Set Spears when another card the enemy shows that round is a Wind-up. Otherwise the enemy plays its cards in this order, again and again: Push of Pike, Set Spears, Bark an Order. The order waits in a round in which another line of this rule is followed. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Push of Pike in place of Set Spears. If the enemy’s level is 6 or higher, the enemy draws 1 card more from the deck each round. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (5).** The Pay Chest (its own), 2 × Lock Shields (enemy card), Lunge (shared), Stiffen (enemy card).
 
@@ -2829,9 +2829,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** Put members down to weaken Shield-Storm. In a round with Set Spears, each card you attack with costs you 2 Health. Cancel Horn by making the enemy lose 12 Health in that round. If you do not, the enemy heals 16 Health and every attack of the enemy deals 1 more damage for the rest of the fight. The enemy does not break, so Fear does nothing here.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield-Storm, Set Spears, and Gash in that order, again and again. Set Spears gives Guard that counts the members still standing and Counter 2. When the enemy is at 40% Health or less, 2 copies of The Jarl’s Axe are added to the deck. Each deals 13 damage and does not count the members.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield-Storm, Set Spears, and Gash in that order, again and again. If the card drawn is a Wind-up, the enemy plays Set Spears to cover it, and the order waits. Set Spears gives Guard that counts the members still standing and Counter 2. When the enemy is at 40% Health or less, 2 copies of The Jarl’s Axe are added to the deck. Each deals 13 damage and does not count the members.
 
-**At hand (3).** Shield-Storm (its own), Set Spears (enemy card), Gash (shared). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays them in this order, again and again: Shield-Storm, Set Spears, Gash. If the enemy’s level is 6 or higher, the enemy draws 1 card more from the deck each round. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (3).** Shield-Storm (its own), Set Spears (enemy card), Gash (shared). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Set Spears when another card the enemy shows that round is a Wind-up. Otherwise the enemy plays its cards in this order, again and again: Shield-Storm, Set Spears, Gash. The order waits in a round in which another line of this rule is followed. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Shield-Storm in place of Set Spears. If the enemy’s level is 6 or higher, the enemy draws 1 card more from the deck each round. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (5).** Strike (shared), Horn (its own), War Cry (enemy card), Lock Shields (enemy card), Bristle (enemy card).
 
@@ -3058,7 +3058,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Take Your Measure in every third round, and also after every round in which you played 5 or more cards. In the other rounds the enemy plays Strike if the card drawn does not attack, and Wearing Your Coat if it does. At half Health or less, every attack of the enemy deals 3 more damage. The enemy does not break.
 
-**At hand (3).** Strike (shared), Wearing Your Coat (its own), Take Your Measure (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Take Your Measure when you played 5 or more cards in the round before, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Wearing Your Coat when another card the enemy shows that round attacks. Otherwise the enemy plays Strike. If the enemy’s level is 6 or higher, the enemy draws 1 card more from the deck each round.
+**At hand (3).** Strike (shared), Wearing Your Coat (its own), Take Your Measure (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Take Your Measure when you played 5 or more cards in the round before, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Wearing Your Coat when another card the enemy shows that round attacks. Otherwise the enemy plays Strike. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Strike in place of Wearing Your Coat. If the enemy’s level is 6 or higher, the enemy draws 1 card more from the deck each round.
 
 **Deck (6).** Strike (shared), Lunge (shared), The Face You Wore (its own), 2 × Guard (shared), Parry (shared).
 
@@ -3776,7 +3776,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 1 card each round, by choice from the cards at hand. After a round in which you played 5 or more cards, the enemy plays Set Spears. If not, the enemy plays Lay the Stone if the enemy lost Health in the round before, Set Spears in every third round, and Pikes on the Wall-Walk in the rest. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Strike, Cudgel, Bristle, and Brace. The enemy breaks at 12 Health or less.
 
-**At hand (3).** Pikes on the Wall-Walk (enemy card), Lay the Stone (its own), Set Spears (enemy card). Each round the enemy plays 1 of these cards by choice, and no other card. The enemy plays Set Spears when you played 5 or more cards in the round before. Otherwise the enemy plays Lay the Stone when the enemy lost Health in the round before. Otherwise the enemy plays Set Spears when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Pikes on the Wall-Walk. Once the enemy has fallen to half Health or less, the enemy also draws 1 card from the deck each round for the rest of the fight.
+**At hand (3).** Pikes on the Wall-Walk (enemy card), Lay the Stone (its own), Set Spears (enemy card). Each round the enemy plays 1 of these cards by choice, and no other card. The enemy plays Set Spears when you played 5 or more cards in the round before. Otherwise the enemy plays Lay the Stone when the enemy lost Health in the round before. Otherwise the enemy plays Set Spears when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Pikes on the Wall-Walk. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Pikes on the Wall-Walk in place of Set Spears. Once the enemy has fallen to half Health or less, the enemy also draws 1 card from the deck each round for the rest of the fight.
 
 **Deck (5).** 2 × Strike (shared), Cudgel (enemy card), Bristle (enemy card), Brace (shared).
 
@@ -3810,7 +3810,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. After a round in which you played 5 or more cards, and in every third round, the enemy plays Set Spears by choice. In the other rounds with an even number the enemy plays Snatch while you have coin. In the rest the enemy plays Ship-Toll. The deck holds Strike, Gash, Swarm, Brace, and Stand and Deliver. The enemy breaks at 12 Health or less.
 
-**At hand (3).** Ship-Toll (its own), Snatch (enemy card), Set Spears (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Set Spears when you played 5 or more cards in the round before, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Snatch when the round has an even number (2, 4, 6, and so on) and you have coin. Otherwise the enemy plays Ship-Toll.
+**At hand (3).** Ship-Toll (its own), Snatch (enemy card), Set Spears (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Set Spears when you played 5 or more cards in the round before, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Snatch when the round has an even number (2, 4, 6, and so on) and you have coin. Otherwise the enemy plays Ship-Toll. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Ship-Toll in place of Set Spears.
 
 **Deck (6).** 2 × Strike (shared), Gash (shared), Swarm (enemy card), Brace (shared), Stand and Deliver (enemy card).
 
@@ -3923,7 +3923,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Crownfall in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Call the Court if the number of the round is even, and Dread Decree if it is odd. At half Health or less, every attack of the enemy deals 2 more damage. The enemy is one of The Dead and does not break.
 
-**At hand (3).** Dread Decree (its own), Call the Court (enemy card), Crownfall (its own). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Crownfall when the number of the round can be divided by 3 (3, 6, 9, and so on), and also when no other card the enemy shows that round attacks. Otherwise the enemy plays Call the Court when the round has an even number (2, 4, 6, and so on). Otherwise the enemy plays Dread Decree.
+**At hand (3).** Dread Decree (its own), Call the Court (enemy card), Crownfall (its own). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Crownfall when the number of the round can be divided by 3 (3, 6, 9, and so on), and also when no other card the enemy shows that round attacks. Otherwise the enemy plays Call the Court when the round has an even number (2, 4, 6, and so on). Otherwise the enemy plays Dread Decree. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Crownfall in place of Call the Court.
 
 **Deck (7).** Crownfall (its own), 2 × Chill Touch (enemy card), Grave Song (enemy card), Through You (enemy card), Prayer (enemy card), Sap the Will (enemy card).
 
@@ -4427,22 +4427,22 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 - **Bot:** a careful player with the plain reference deck of the level: fights won, rounds, share of Body lost, burdens kept for good a fight.
 - **Flags:** outside the band for its role. A flag in small letters is one the enemy’s entry accepts, with the reason there.
 
-336 rows, 100 bot fights each. Outside its band and not accepted: 128 rows (The Starved Deserter, The Toll-Men, The Resurrection Men, The Hedge-Witch, The Lost Soldier, The Road Preacher, The Levy, The Wildman, The Pit’s Favourite, The Sergeant-at-Arms, The Men-at-Arms, The Crossbowmen, The Drunk Knight, The Hedge Knight, The Reavers, The Reeve’s Champion, The Deacon and His Choir, The Flayed Prior, The Ferryman, The Free Company’s Captain, The Knocker, The Jarl and His Hearth-Men, The Winter Pack, The Bone-Saint, The Barrow-King, The Duellist, The Tax Farmer and His Guard, The Hanged Men, The Fen Lights, The Lord’s Champion, The Knife-Man, The Grey Sister, The Oath-Breaker, The Thief-Taker, The One Who Wears Your Face, The Pale Saint, The Champion of the Lists, The Night Mother, The Ashen Host, The Last Lord, The Choir Below, The Pale Rider, The Weeping Saint, The Creditor, The Headsman, The Witchfinder, The Toll-Breaker, The Fallen Paladin, The Grave-Bride, The Wrecked Crew, The Boar, The Carrion Birds, The Ice-Bound, The Fevered Man, The Sin-Eater, The Canon’s Man, The Summoner, The Leper, The False Pilgrim, The Hart, The Confessor, The Thing in the Weir, The Bell Under the Ice, The Standard-Bearer, The Three of Flintpale, The Captain of the Wall, The Captain Who Ploughs, The Captain of the Chain, The Keeper of the Fingers, Ceolwulf). Accepted: 39 rows across 21 enemies.
+336 rows, 100 bot fights each. Outside its band and not accepted: 124 rows (The Starved Deserter, The Toll-Men, The Resurrection Men, The Hedge-Witch, The Lost Soldier, The Road Preacher, The Levy, The Wildman, The Pit’s Favourite, The Sergeant-at-Arms, The Men-at-Arms, The Crossbowmen, The Drunk Knight, The Hedge Knight, The Reavers, The Reeve’s Champion, The Deacon and His Choir, The Flayed Prior, The Ferryman, The Free Company’s Captain, The Knocker, The Jarl and His Hearth-Men, The Winter Pack, The Bone-Saint, The Barrow-King, The Duellist, The Hanged Men, The Fen Lights, The Lord’s Champion, The Knife-Man, The Grey Sister, The Oath-Breaker, The Thief-Taker, The One Who Wears Your Face, The Pale Saint, The Champion of the Lists, The Night Mother, The Ashen Host, The Last Lord, The Choir Below, The Pale Rider, The Weeping Saint, The Creditor, The Headsman, The Witchfinder, The Toll-Breaker, The Fallen Paladin, The Grave-Bride, The Wrecked Crew, The Boar, The Carrion Birds, The Ice-Bound, The Fevered Man, The Sin-Eater, The Canon’s Man, The Summoner, The Leper, The False Pilgrim, The Hart, The Confessor, The Thing in the Weir, The Bell Under the Ice, The Standard-Bearer, The Three of Flintpale, The Captain of the Wall, The Captain Who Ploughs, The Captain of the Chain, The Keeper of the Fingers, Ceolwulf). Accepted: 40 rows across 21 enemies.
 
 | Enemy | Role | Level | Body | Shown a round | Worst round | Rounds at 14 / 20 / 28 | Lost, blocking half | Bot: won | Rounds | Body lost | Burdens kept | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| The Footpad | ordinary | 0 | 33 | 5.7 | 16 | 2.8 / 2.0 / 1.4 | 6.2 (24%) | 100% | 2.8 | 4% | 0.1 |  |
-| The Footpad | ordinary | 4 | 49 | 10.5 | 24 | 4.2 / 3.0 / 2.0 | 11.3 (34%) | 99% | 2.4 | 15% | 0.3 | short (accepted) |
-| The Footpad | ordinary | 8 | 65 | 11.7 | 32 | 5.9 / 4.0 / 3.0 | 11.7 (29%) | 96% | 2.2 | 15% | 0.3 | short (accepted) |
+| The Footpad | ordinary | 0 | 33 | 6.1 | 16 | 2.8 / 2.0 / 1.4 | 6.2 (24%) | 100% | 2.7 | 5% | 0.1 |  |
+| The Footpad | ordinary | 4 | 49 | 9.6 | 24 | 4.2 / 3.0 / 2.0 | 9.6 (29%) | 100% | 2.4 | 15% | 0.3 | short (accepted) |
+| The Footpad | ordinary | 8 | 65 | 12.5 | 32 | 5.9 / 4.0 / 3.0 | 11.7 (29%) | 100% | 2.3 | 18% | 0.4 | short (accepted) |
 | The Starved Deserter | ordinary | 0 | 42 | 6.0 | 12 | 3.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 3.0 | 3% | 0.0 | LOW |
 | The Starved Deserter | ordinary | 4 | 66 | 5.3 | 16 | 5.0 / 3.0 / 3.0 | 8.0 (24%) | 100% | 2.8 | 15% | 0.3 |  |
 | The Starved Deserter | ordinary | 8 | 90 | 6.7 | 20 | 6.0 / 5.0 / 3.0 | 10.0 (25%) | 100% | 2.7 | 12% | 0.2 |  |
 | The Toll-Men | gatekeeper | 0 | 40 | 4.8 | 16 | 3.3 / 2.0 / 2.0 | 13.0 (50%) | 100% | 3.7 | 17% | 0.0 |  |
-| The Toll-Men | gatekeeper | 4 | 60 | 7.4 | 24 | 5.8 / 3.9 / 2.3 | 21.5 (65%) | 100% | 3.3 | 33% | 0.3 | HIGH |
-| The Toll-Men | gatekeeper | 8 | 80 | 10.5 | 32 | 7.9 / 5.0 / 3.7 | 25.0 (63%) | 100% | 2.8 | 38% | 0.5 | HIGH, SHORT |
-| The Cutpurse and Her Brother | ordinary | 0 | 38 | 4.0 | 10 | 3.0 / 2.0 / 2.0 | 5.5 (21%) | 100% | 3.0 | 4% | 0.0 |  |
-| The Cutpurse and Her Brother | ordinary | 4 | 54 | 7.6 | 18 | 4.0 / 3.0 / 2.0 | 8.1 (24%) | 100% | 2.9 | 8% | 0.2 |  |
-| The Cutpurse and Her Brother | ordinary | 8 | 70 | 10.2 | 26 | 5.0 / 4.0 / 3.0 | 10.6 (27%) | 100% | 2.4 | 15% | 0.4 | short (accepted) |
+| The Toll-Men | gatekeeper | 4 | 60 | 8.2 | 24 | 5.6 / 3.8 / 2.3 | 21.4 (65%) | 100% | 3.2 | 34% | 0.3 | HIGH |
+| The Toll-Men | gatekeeper | 8 | 80 | 11.2 | 32 | 7.6 / 5.0 / 3.5 | 24.5 (61%) | 100% | 2.8 | 36% | 0.5 | HIGH, SHORT |
+| The Cutpurse and Her Brother | ordinary | 0 | 38 | 3.5 | 10 | 3.0 / 2.0 / 2.0 | 5.3 (20%) | 100% | 3.0 | 4% | 0.0 | low (accepted) |
+| The Cutpurse and Her Brother | ordinary | 4 | 54 | 7.2 | 18 | 4.0 / 3.0 / 2.0 | 8.0 (24%) | 100% | 2.9 | 8% | 0.2 |  |
+| The Cutpurse and Her Brother | ordinary | 8 | 70 | 10.2 | 26 | 5.3 / 4.0 / 3.0 | 10.6 (27%) | 100% | 2.4 | 15% | 0.4 | short (accepted) |
 | The Resurrection Men | ordinary | 0 | 43 | 4.3 | 11 | 4.9 / 3.0 / 2.0 | 11.4 (44%) | 100% | 5.3 | 6% | 0.0 | LONG |
 | The Resurrection Men | ordinary | 4 | 51 | 7.2 | 19 | 5.8 / 3.5 / 2.1 | 11.7 (35%) | 100% | 3.3 | 14% | 0.3 |  |
 | The Resurrection Men | ordinary | 8 | 59 | 12.3 | 27 | 6.7 / 4.0 / 3.0 | 12.9 (32%) | 100% | 2.3 | 13% | 0.4 | SHORT |
@@ -4467,9 +4467,9 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Poacher | ordinary | 0 | 44 | 4.0 | 12 | 4.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 3.2 | 6% | 0.1 |  |
 | The Poacher | ordinary | 4 | 72 | 5.3 | 16 | 6.0 / 4.0 / 3.0 | 8.0 (24%) | 100% | 3.2 | 16% | 0.3 |  |
 | The Poacher | ordinary | 8 | 100 | 6.7 | 20 | 8.0 / 6.0 / 4.0 | 10.0 (25%) | 99% | 3.0 | 10% | 0.1 |  |
-| The Levy | ordinary | 0 | 47 | 5.4 | 16 | 2.3 / 1.9 / 1.1 | 7.5 (29%) | 100% | 2.4 | 9% | 0.0 | short (accepted) |
-| The Levy | ordinary | 4 | 67 | 9.4 | 22 | 4.0 / 2.7 / 1.8 | 16.2 (49%) | 100% | 2.5 | 25% | 0.3 | HIGH |
-| The Levy | ordinary | 8 | 87 | 12.4 | 30 | 5.4 / 3.8 / 2.6 | 19.7 (49%) | 99% | 2.4 | 30% | 0.3 | HIGH, short (accepted) |
+| The Levy | ordinary | 0 | 47 | 5.4 | 16 | 2.3 / 1.9 / 1.1 | 8.8 (34%) | 100% | 2.5 | 12% | 0.0 | short (accepted) |
+| The Levy | ordinary | 4 | 67 | 9.3 | 22 | 4.1 / 2.8 / 1.8 | 18.7 (57%) | 100% | 2.6 | 30% | 0.3 | HIGH |
+| The Levy | ordinary | 8 | 87 | 12.6 | 30 | 5.9 / 3.9 / 2.7 | 21.8 (54%) | 99% | 2.4 | 33% | 0.3 | HIGH, short (accepted) |
 | The Relic-Thief | ordinary | 0 | 38 | 6.9 | 16 | 3.2 / 2.4 / 2.0 | 0.0 (0%) | 100% | 2.9 | 1% | 0.0 | low (accepted) |
 | The Relic-Thief | ordinary | 4 | 58 | 9.4 | 24 | 5.5 / 3.5 / 2.7 | 4.7 (14%) | 100% | 3.1 | 6% | 0.1 | low (accepted) |
 | The Relic-Thief | ordinary | 8 | 78 | 13.7 | 32 | 7.2 / 4.7 / 3.1 | 9.1 (23%) | 100% | 2.8 | 12% | 0.3 |  |
@@ -4479,12 +4479,12 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Pit’s Favourite | gatekeeper | 0 | 43 | 7.4 | 19 | 4.3 / 2.7 / 2.1 | 15.8 (61%) | 100% | 4.2 | 8% | 0.1 |  |
 | The Pit’s Favourite | gatekeeper | 4 | 59 | 11.6 | 27 | 6.2 / 4.1 / 2.4 | 20.8 (63%) | 97% | 3.3 | 27% | 0.6 |  |
 | The Pit’s Favourite | gatekeeper | 8 | 75 | 21.5 | 35 | 7.4 / 4.6 / 3.4 | 26.3 (66%) | 95% | 2.6 | 33% | 0.6 | SHORT |
-| The Sergeant-at-Arms | gatekeeper | 0 | 31 | 4.5 | 15 | 3.3 / 2.5 / 1.2 | 15.0 (58%) | 100% | 3.7 | 9% | 0.0 |  |
-| The Sergeant-at-Arms | gatekeeper | 4 | 55 | 9.7 | 23 | 7.3 / 4.5 / 3.0 | 30.9 (94%) | 100% | 3.8 | 28% | 0.4 | HIGH |
-| The Sergeant-at-Arms | gatekeeper | 8 | 79 | 12.3 | 31 | 10.7 / 5.7 / 3.7 | 30.3 (76%) | 99% | 2.9 | 33% | 0.5 | SHORT |
-| The Men-at-Arms | ordinary | 3 | 52 | 5.3 | 14 | 8.3 / 4.4 / 2.8 | 20.6 (66%) | 100% | 3.7 | 24% | 0.1 | HIGH |
-| The Men-at-Arms | ordinary | 5 | 62 | 6.5 | 18 | 9.2 / 5.1 / 3.1 | 26.9 (77%) | 100% | 3.0 | 22% | 0.1 | HIGH |
-| The Men-at-Arms | ordinary | 8 | 77 | 6.1 | 14 | 11.8 / 6.3 / 4.0 | 18.3 (46%) | 100% | 2.8 | 22% | 0.1 |  |
+| The Sergeant-at-Arms | gatekeeper | 0 | 31 | 5.2 | 15 | 3.3 / 2.3 / 1.2 | 14.7 (57%) | 100% | 3.6 | 8% | 0.0 |  |
+| The Sergeant-at-Arms | gatekeeper | 4 | 55 | 9.7 | 23 | 6.7 / 4.1 / 2.9 | 28.5 (86%) | 100% | 3.6 | 25% | 0.4 |  |
+| The Sergeant-at-Arms | gatekeeper | 8 | 79 | 12.4 | 31 | 10.5 / 5.4 / 3.5 | 27.9 (70%) | 99% | 2.8 | 32% | 0.5 | SHORT |
+| The Men-at-Arms | ordinary | 3 | 52 | 5.7 | 14 | 8.1 / 4.2 / 2.8 | 18.9 (61%) | 100% | 3.6 | 23% | 0.1 | HIGH |
+| The Men-at-Arms | ordinary | 5 | 62 | 6.8 | 14 | 8.7 / 4.9 / 3.1 | 25.4 (73%) | 100% | 3.0 | 20% | 0.1 | HIGH |
+| The Men-at-Arms | ordinary | 8 | 77 | 7.0 | 14 | 11.4 / 6.1 / 4.0 | 17.9 (45%) | 100% | 2.8 | 20% | 0.2 |  |
 | The Crossbowmen | ordinary | 0 | 38 | 7.7 | 20 | 3.2 / 2.1 / 1.4 | 6.3 (24%) | 100% | 3.3 | 6% | 0.1 |  |
 | The Crossbowmen | ordinary | 4 | 62 | 12.7 | 28 | 5.7 / 3.8 / 2.6 | 14.2 (43%) | 99% | 3.2 | 21% | 0.4 | HIGH, spike (accepted) |
 | The Crossbowmen | ordinary | 8 | 86 | 12.8 | 32 | 9.1 / 5.7 / 3.9 | 12.6 (31%) | 98% | 2.8 | 22% | 0.4 |  |
@@ -4524,18 +4524,18 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Ferryman | boss | 0 | 36 | 9.1 | 20 | 6.7 / 3.6 / 2.1 | 26.9 (103%) | 91% | 7.1 | 35% | 0.6 |  |
 | The Ferryman | boss | 4 | 60 | 14.1 | 28 | 11.6 / 5.7 / 3.5 | 33.9 (103%) | 90% | 4.6 | 51% | 0.9 |  |
 | The Ferryman | boss | 8 | 84 | 17.9 | 36 | 18.4 / 7.7 / 4.9 | 36.2 (91%) | 88% | 3.6 | 51% | 0.8 | SHORT |
-| The Free Company’s Captain | boss | 3 | 53 | 6.5 | 24 | 8.9 / 4.7 / 3.1 | 20.9 (67%) | 100% | 3.6 | 27% | 0.2 | SHORT |
-| The Free Company’s Captain | boss | 5 | 63 | 12.4 | 36 | 8.8 / 5.2 / 3.5 | 38.2 (109%) | 93% | 3.0 | 42% | 0.6 | SHORT |
-| The Free Company’s Captain | boss | 8 | 78 | 19.8 | 53 | 16.8 / 8.3 / 5.1 | 51.8 (130%) | 77% | 3.4 | 67% | 1.0 | HIGH, SHORT, DEADLY, SPIKE |
+| The Free Company’s Captain | boss | 3 | 53 | 7.1 | 28 | 9.4 / 5.0 / 3.0 | 23.8 (77%) | 100% | 3.7 | 31% | 0.2 | SHORT |
+| The Free Company’s Captain | boss | 5 | 63 | 12.8 | 40 | 9.1 / 5.3 / 3.4 | 38.8 (111%) | 95% | 3.1 | 43% | 0.6 | SHORT |
+| The Free Company’s Captain | boss | 8 | 78 | 17.7 | 60 | 19.8 / 9.0 / 5.2 | 51.4 (129%) | 74% | 3.4 | 70% | 0.9 | HIGH, SHORT, DEADLY, SPIKE |
 | The Revenant Knight | boss | 3 | 90 | 6.8 | 20 | 17.3 / 9.0 / 5.0 | 28.0 (90%) | 95% | 5.8 | 34% | 0.6 |  |
 | The Revenant Knight | boss | 5 | 102 | 6.0 | 22 | 18.7 / 11.0 / 6.0 | 31.0 (89%) | 96% | 5.1 | 23% | 0.4 | low (accepted) |
 | The Revenant Knight | boss | 8 | 120 | 7.8 | 25 | 22.4 / 12.0 / 7.0 | 24.0 (60%) | 99% | 4.4 | 14% | 0.4 | low (accepted) |
 | The Knocker | boss | 0 | 28 | 9.0 | 30 | 5.0 / 3.0 / 2.0 | 18.1 (70%) | 99% | 4.2 | 31% | 0.3 |  |
 | The Knocker | boss | 4 | 48 | 11.9 | 38 | 8.0 / 5.0 / 4.0 | 24.0 (73%) | 100% | 4.0 | 39% | 1.0 | SHORT |
 | The Knocker | boss | 8 | 68 | 10.7 | 29 | 12.3 / 7.0 / 5.0 | 23.7 (59%) | 91% | 3.6 | 41% | 0.8 | SHORT |
-| The Jarl and His Hearth-Men | boss | 3 | 47 | 9.3 | 22 | 8.7 / 4.2 / 3.0 | 26.1 (84%) | 100% | 3.5 | 33% | 0.3 | SHORT |
-| The Jarl and His Hearth-Men | boss | 5 | 57 | 11.2 | 27 | 9.9 / 5.1 / 3.3 | 38.7 (111%) | 100% | 3.2 | 31% | 0.3 | SHORT |
-| The Jarl and His Hearth-Men | boss | 8 | 72 | 11.2 | 39 | 25.7 / 8.7 / 4.9 | 39.2 (98%) | 100% | 3.4 | 35% | 0.5 | SHORT |
+| The Jarl and His Hearth-Men | boss | 3 | 47 | 9.6 | 22 | 9.9 / 4.4 / 3.1 | 27.4 (88%) | 100% | 3.4 | 38% | 0.3 | SHORT |
+| The Jarl and His Hearth-Men | boss | 5 | 57 | 11.0 | 27 | 11.6 / 5.2 / 3.4 | 37.9 (108%) | 100% | 3.3 | 33% | 0.2 | SHORT |
+| The Jarl and His Hearth-Men | boss | 8 | 72 | 9.0 | 25 | 26.0 / 10.1 / 5.1 | 37.2 (93%) | 100% | 3.4 | 42% | 0.6 | SHORT |
 | The Winter Pack | boss | 7 | 128 | 27.8 | 48 | 9.4 / 6.1 / 4.7 | 56.5 (149%) | 81% | 3.7 | 44% | 0.6 | SHORT, SPIKE |
 | The Winter Pack | boss | 8 | 136 | 25.5 | 46 | 10.2 / 6.8 / 5.0 | 62.8 (157%) | 81% | 4.0 | 49% | 0.8 | SHORT |
 | The Winter Pack | boss | 9 | 144 | 25.9 | 48 | 10.7 / 7.1 / 5.0 | 65.8 (165%) | 78% | 4.0 | 49% | 0.9 | DEADLY |
@@ -4551,12 +4551,12 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Duellist | gatekeeper | 0 | 29 | 6.0 | 12 | 3.0 / 2.0 / 2.0 | 14.0 (54%) | 100% | 5.0 | 3% | 0.0 | LOW |
 | The Duellist | gatekeeper | 4 | 57 | 10.7 | 16 | 6.0 / 4.0 / 3.0 | 32.0 (97%) | 100% | 4.0 | 28% | 0.1 |  |
 | The Duellist | gatekeeper | 8 | 85 | 13.3 | 20 | 9.1 / 6.0 / 4.0 | 36.0 (90%) | 100% | 3.1 | 33% | 0.6 |  |
-| The Tax Farmer and His Guard | gatekeeper | 0 | 42 | 4.1 | 12 | 3.5 / 2.3 / 1.7 | 9.9 (38%) | 100% | 3.4 | 5% | 0.0 | LOW |
-| The Tax Farmer and His Guard | gatekeeper | 4 | 86 | 7.7 | 16 | 8.3 / 5.3 / 3.5 | 24.5 (74%) | 100% | 4.4 | 18% | 0.1 |  |
-| The Tax Farmer and His Guard | gatekeeper | 8 | 130 | 10.6 | 20 | 12.4 / 7.8 / 5.2 | 29.5 (74%) | 100% | 3.9 | 20% | 0.4 |  |
-| The Hanged Men | gatekeeper | 0 | 39 | 8.6 | 16 | 3.6 / 2.3 / 2.0 | 13.2 (51%) | 100% | 3.8 | 15% | 0.1 |  |
-| The Hanged Men | gatekeeper | 4 | 51 | 16.9 | 24 | 4.6 / 3.2 / 2.2 | 19.8 (60%) | 100% | 3.0 | 22% | 0.4 | SHORT |
-| The Hanged Men | gatekeeper | 8 | 63 | 23.2 | 28 | 5.6 / 4.0 / 3.0 | 24.2 (61%) | 98% | 2.5 | 30% | 0.6 | SHORT |
+| The Tax Farmer and His Guard | gatekeeper | 0 | 42 | 3.0 | 12 | 4.2 / 2.6 / 2.0 | 9.9 (38%) | 100% | 4.0 | 8% | 0.0 |  |
+| The Tax Farmer and His Guard | gatekeeper | 4 | 86 | 6.4 | 16 | 9.8 / 5.8 / 3.8 | 23.2 (70%) | 100% | 4.6 | 17% | 0.1 |  |
+| The Tax Farmer and His Guard | gatekeeper | 8 | 130 | 7.0 | 20 | 16.3 / 9.3 / 6.2 | 24.0 (60%) | 97% | 4.0 | 19% | 0.3 |  |
+| The Hanged Men | gatekeeper | 0 | 39 | 7.5 | 12 | 4.0 / 2.0 / 2.0 | 13.7 (53%) | 100% | 3.8 | 11% | 0.0 |  |
+| The Hanged Men | gatekeeper | 4 | 51 | 17.0 | 20 | 5.0 / 3.0 / 2.0 | 17.8 (54%) | 100% | 3.1 | 20% | 0.3 |  |
+| The Hanged Men | gatekeeper | 8 | 63 | 24.6 | 28 | 6.1 / 4.0 / 3.0 | 25.7 (64%) | 99% | 2.5 | 29% | 0.7 | SHORT |
 | The Fen Lights | ordinary | 0 | 26 | 6.5 | 9 | 5.0 / 3.0 / 2.0 | 22.0 (85%) | 100% | 3.9 | 18% | 0.0 | HIGH |
 | The Fen Lights | ordinary | 4 | 42 | 6.5 | 9 | 7.0 / 5.0 / 3.0 | 22.0 (67%) | 100% | 3.5 | 15% | 0.1 |  |
 | The Fen Lights | ordinary | 8 | 58 | 6.5 | 9 | 10.0 / 6.0 / 5.0 | 22.0 (55%) | 100% | 3.1 | 8% | 0.1 | LOW |
@@ -4752,21 +4752,21 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Three of Flintpale | boss | 0 | 51 | 12.9 | 20 | 5.0 / 3.0 / 2.0 | 29.1 (112%) | 100% | 5.0 | 10% | 0.1 | LOW |
 | The Three of Flintpale | boss | 4 | 87 | 15.6 | 28 | 8.0 / 5.2 / 4.0 | 35.0 (106%) | 98% | 4.9 | 37% | 0.8 |  |
 | The Three of Flintpale | boss | 8 | 123 | 18.9 | 36 | 12.3 / 8.0 / 5.0 | 40.9 (102%) | 98% | 4.3 | 45% | 1.0 |  |
-| The Captain of the Wall | boss | 0 | 50 | 8.5 | 15 | 6.0 / 3.4 / 2.0 | 30.3 (117%) | 100% | 5.3 | 21% | 0.2 | LOW |
-| The Captain of the Wall | boss | 4 | 86 | 14.5 | 23 | 12.0 / 7.2 / 4.0 | 53.6 (162%) | 81% | 5.2 | 55% | 0.8 | HIGH, DEADLY |
-| The Captain of the Wall | boss | 8 | 122 | 17.0 | 31 | 17.7 / 11.0 / 6.2 | 55.0 (137%) | 93% | 4.3 | 49% | 1.0 |  |
+| The Captain of the Wall | boss | 0 | 50 | 8.6 | 15 | 5.9 / 3.4 / 2.0 | 30.1 (116%) | 100% | 5.2 | 20% | 0.2 | LOW |
+| The Captain of the Wall | boss | 4 | 86 | 14.5 | 23 | 11.9 / 7.2 / 4.0 | 53.6 (162%) | 83% | 5.2 | 53% | 0.8 | HIGH, DEADLY |
+| The Captain of the Wall | boss | 8 | 122 | 17.0 | 31 | 17.3 / 11.0 / 6.2 | 55.0 (137%) | 93% | 4.3 | 49% | 1.0 |  |
 | The Captain Who Ploughs | boss | 0 | 54 | 8.6 | 15 | 5.4 / 3.4 / 2.1 | 24.9 (96%) | 100% | 5.0 | 11% | 0.1 | LOW |
 | The Captain Who Ploughs | boss | 4 | 86 | 13.1 | 23 | 8.4 / 5.7 / 4.0 | 35.9 (109%) | 97% | 4.2 | 38% | 0.7 |  |
 | The Captain Who Ploughs | boss | 8 | 118 | 17.2 | 31 | 12.4 / 7.7 / 5.0 | 42.5 (106%) | 98% | 3.8 | 35% | 0.6 | SHORT |
-| The Captain of the Chain | boss | 0 | 52 | 6.0 | 18 | 4.0 / 2.3 / 2.0 | 17.9 (69%) | 100% | 3.9 | 30% | 0.1 | SHORT |
-| The Captain of the Chain | boss | 4 | 92 | 9.0 | 27 | 7.0 / 5.0 / 3.5 | 29.1 (88%) | 96% | 4.4 | 48% | 0.6 |  |
-| The Captain of the Chain | boss | 8 | 132 | 11.3 | 35 | 11.3 / 7.0 / 5.0 | 34.9 (87%) | 98% | 4.0 | 48% | 0.8 | SHORT |
+| The Captain of the Chain | boss | 0 | 52 | 6.8 | 18 | 4.0 / 2.3 / 2.0 | 18.2 (70%) | 100% | 3.9 | 30% | 0.1 | SHORT |
+| The Captain of the Chain | boss | 4 | 92 | 9.6 | 27 | 7.0 / 5.0 / 3.4 | 29.4 (89%) | 95% | 4.4 | 49% | 0.6 |  |
+| The Captain of the Chain | boss | 8 | 132 | 12.9 | 35 | 11.1 / 7.0 / 5.0 | 36.0 (90%) | 97% | 4.0 | 47% | 0.8 |  |
 | The Keeper of the Fingers | gatekeeper | 0 | 36 | 7.2 | 15 | 5.0 / 2.3 / 1.8 | 17.9 (69%) | 100% | 5.2 | 16% | 0.2 |  |
 | The Keeper of the Fingers | gatekeeper | 4 | 60 | 11.0 | 23 | 11.8 / 5.2 / 2.9 | 28.6 (87%) | 97% | 4.1 | 32% | 0.6 | HIGH |
 | The Keeper of the Fingers | gatekeeper | 8 | 84 | 16.9 | 31 | 23.3 / 9.2 / 5.0 | 35.8 (90%) | 96% | 3.3 | 42% | 0.8 | HIGH |
 | Ceolwulf | gatekeeper | 0 | 38 | 8.0 | 15 | 4.1 / 2.6 / 2.0 | 17.0 (65%) | 100% | 5.0 | 11% | 0.1 |  |
-| Ceolwulf | gatekeeper | 4 | 66 | 13.4 | 23 | 6.8 / 4.4 / 3.0 | 30.3 (92%) | 95% | 4.2 | 42% | 0.8 | HIGH |
-| Ceolwulf | gatekeeper | 8 | 94 | 18.6 | 31 | 10.0 / 6.0 / 4.0 | 38.2 (96%) | 83% | 3.5 | 53% | 0.9 | HIGH, DEADLY |
+| Ceolwulf | gatekeeper | 4 | 66 | 13.4 | 23 | 6.8 / 4.4 / 3.0 | 30.3 (92%) | 95% | 4.2 | 41% | 0.8 | HIGH |
+| Ceolwulf | gatekeeper | 8 | 94 | 18.6 | 31 | 10.0 / 6.0 / 4.0 | 38.2 (96%) | 83% | 3.5 | 52% | 0.9 | HIGH, DEADLY |
 
 ## Counts
 
