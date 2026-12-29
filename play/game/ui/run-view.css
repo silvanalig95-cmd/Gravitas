@@ -333,3 +333,19 @@
 .t-name .what { font: italic 400 .82em/1.1 'Spectral', serif; letter-spacing: .01em; text-transform: none; color: var(--muted); }
 .rv-side .who .what { display: block; margin-top: 3px; font-size: 14px; }
 
+/* ==== CHOICES SIDE BY SIDE ====
+   The choices of an event stand next to each other as rectangles that share the sheet's width, not as rows below each other. Up to four
+   stand in one row; five and six stand three to a row, the last row centred. Where a choice would stand taller than 420px in its column,
+   two stand in a row (class deep, set by sideFit() in run-view.js). The sheet is wider the more choices it holds, and never wider than
+   the play area (1196px). */
+.rv-sheet.event:has(.opts.side[data-n="3"]) { width: 1040px; } .rv-sheet.event:has(.opts.side[data-n="4"]), .rv-sheet.event:has(.opts.side[data-n="5"]), .rv-sheet.event:has(.opts.side[data-n="6"]), .rv-sheet.event:has(.opts.side.deep) { width: 1196px; }
+.opts.side { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 10px; }
+.opts.side > .opt { flex: 0 0 calc((100% - (var(--n) - 1) * 10px) / var(--n)); min-width: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; min-height: 178px; padding: 17px 16px 15px; text-align: center; border-left: 1px solid var(--line); border-top: 2px solid var(--accd); }
+.opts.side > .opt .otext { flex: none; justify-items: center; gap: 8px; } .opts.side > .opt .otext > b { font-size: 13.5px; line-height: 1.3; }
+/* Everything in a rectangle stands on its middle axis: the name, the markers, the lines of the hint, and the tiles. A hint's lines lose their plain dots, and a line with a symbol keeps it before its words. */
+.opts.side > .opt .hint { text-align: center; } .opts.side > .opt .hint ul.fx { display: grid; gap: 3px; justify-items: center; margin: 0; padding: 0; } .opts.side > .opt .hint ul.fx li { display: flex; justify-content: center; align-items: baseline; gap: 6px; text-align: center; }
+.opts.side > .opt .hint ul.fx .fx-i:has(> i) { display: none; } .opts.side > .opt .otext .asks { justify-content: center; } .opts.side > .opt .otext > em { text-align: center; }
+.opts.side > .opt .gives { flex: none; margin-top: auto; max-width: none; justify-content: center; }
+.opts.side > .opt .gives.none { color: var(--dim); font-size: 14.5px; font-style: italic; }
+.opts.side > .opt.foul { border-left-color: var(--line); border-top-color: var(--badd); } .opts.side > .opt:hover:not(.off) { border-color: var(--acc); border-top-color: var(--acc); }
+
