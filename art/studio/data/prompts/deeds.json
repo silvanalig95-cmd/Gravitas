@@ -1,0 +1,63 @@
+{
+ "_thread": {
+  "what": "The cards of the hand in a trouble (design/world/living/DEEDS.md): three loads, three ties, and the Burden of a tie that was broken",
+  "things": "a load is seen as what it is, plain goods on the road: sacks, a basket, straw. A tie is seen on a person or in a hand, never by itself in the air",
+  "light": "seven lights that differ, because a deck can hold several of these at once"
+ },
+ "card/load_grain": {
+  "shot": "back",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a broad old carter in an undyed wool tunic and a wide straw hat, seen from behind as he walks, one great bulging grey grain sack across his shoulders, a thin stream of pale grain running from its torn lower corner",
+  "setting": "on a rutted cart track between stubble fields, with a leaning timber mill far off in low amber evening light",
+  "mood": "Heavy and worth it: somebody at the end of this road is hungry. The last warm sun on dry straw and dust."
+ },
+ "card/load_physic": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a round willow basket packed with straw, and in the straw a squat brown clay jar tied shut with cloth and string, a small green glass flask with a wax stopper, a bundle of grey dried willow bark, and a folded strip of clean linen",
+  "setting": "on a worn stone window ledge, with cold daylight falling in from one side and a dim whitewashed wall behind",
+  "mood": "Clean, bitter, and hopeful: it smells of vinegar. One shaft of pale daylight on clay and glass."
+ },
+ "card/load_arms": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "an open wooden crate full of yellow straw, with six broad axe heads of dark iron lying in it in two rows, each without a haft, the hole for the haft plain to see, and one more leaning against the side of the crate",
+  "setting": "on the tail of a mud-splashed cart in a village street, under a flat grey overcast sky",
+  "mood": "Cheap iron for a dear season. Dull grey daylight on new edges."
+ },
+ "card/tie_banner": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a long-faced young man in a rust-red padded coat and a wide-brimmed iron hat, his feet planted wide, holding a tall pole upright before him, and from it one big plain banner of faded yellow cloth, torn and patched, streaming out in the wind",
+  "setting": "on a trampled rise between two dark hosts far off in the rain, under a low storm-grey sky",
+  "mood": "It is not his, and he will not let it fall. Hard wind, and one patch of yellow in the grey."
+ },
+ "card/tie_writ": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a gloved hand holding out a small square packet of folded pale vellum, closed with one great round disc of dark red wax, a long green ribbon hanging down from under the wax",
+  "setting": "before the dark oak of a clerk's desk, by the light of one candle",
+  "mood": "Small, stiff, and heavier than it looks: a whole realm stands behind it. Warm candle glow on wet wax."
+ },
+ "card/tie_colours": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a lean dark-haired man in a brown leather jerkin and a grey shirt, standing half turned to us, a long strip of blue silk tied round his upper arm with its ends loose in the wind, looking up and aside at somebody we cannot see",
+  "setting": "in a ring of raked sand with rough timber benches behind it, under a clear pale blue morning sky with small clouds",
+  "mood": "Proud, and watched. Clear morning sun, and the only silk in the place."
+ },
+ "card/turncoat": {
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a gaunt man with a short grey beard in a long coat of two halves, one half dull red and the other slate grey, standing with his back half to us and looking round over his shoulder, his hood pushed down",
+  "setting": "on a bare road between two lines of small camp fires far off to either side, under a dull red dusk sky",
+  "mood": "Both sides know him now, and neither has a place at its fire. Thin red light, long cold shadows."
+ }
+}

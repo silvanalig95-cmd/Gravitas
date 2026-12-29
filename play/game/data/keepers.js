@@ -306,6 +306,15 @@ const KEEPERS = [
 ];
 
 // Which of the game's services are kept by a person, and of which trade. A service written for one location (a dew pond, a landing stage) stays as it is.
+// ---- THE HAND (added block): a load as payment (play/game/deeds.js). `pay: { k: 'load', type: 'grain' | 'physic' | 'arms' }`: the load is handed over, and no coin ----
+{ const add = (id, type, o) => { const k = KEEPERS.find(k => k.id === id); k.menu = (k.menu || []).concat([Object.assign({ price: 0, pay: { k: 'load', type }, once: true }, o)]); };
+  add('grey-sister', 'physic', { label: 'For the infirmary shelf', text: '**Health** [+18]', fx: [['heal', 18]] });
+  add('mess-sergeant', 'grain', { label: 'A sack for the mess', text: '**Health** [+14]\n**Nerve** [+1]', fx: [['heal', 14], ['nerve', 1]] });
+  add('almoner', 'grain', Object.assign({ label: 'A sack for the long room', text: '**Health** [+10]\nYour **Favour** with this realm [+1]' }, both(fx([['heal', 10]]), favour(1))));
+  add('old-master', 'arms', { label: 'Good iron, badly used', text: '**Upgrade** 1 card of your choice\n**Coin** [+6]', fx: [['coin', 6], ['upgrade', { n: 1 }]] });
+  add('drill-sergeant', 'arms', { label: 'Arms for the yard', text: 'You may add 1 of 3 **attack** cards to your deck', fx: [['cards', { n: 3, tier: [1, 2], type: 'attack', school: 'any' }]] });
+  add('parish-priest', 'grain', Object.assign({ label: 'Bread for the alms door', text: 'Removes every **Guilt** from your deck\nYour **Favour** with this realm [+1]' }, both(fx([['mend', 'guilt', 'all']]), favour(1)))); }
+// ---- end of THE HAND ----
 const KEPT = { leech: 'healer', hospice: 'healer', rest: 'rest', smith: 'smith', armourer: 'smith', stalls: 'trader', tinker: 'trader', sutler: 'trader', trainer: 'trainer', shrine: 'shrine' };
 
 const api = { TEMPERS, KNOWN, TRADES, KEEPERS, KEPT };

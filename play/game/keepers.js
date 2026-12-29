@@ -31,9 +31,9 @@ function attach(E) {
   const kept = S => (S.map && S.map.keep) || EMPTY;
   const keep = S => { const k = S.map.keep || (S.map.keep = fresh()), f = fresh(); for (const x in f) if (k[x] === undefined) k[x] = f[x]; return k; };
 
-  // ---- the state of the land (war, hunger, a fair). Nothing today: another part of the game will say. Every price and every roll of a day reads it here. ----
-  const landState = (S, site) => null;
-  const landShift = (S, X, o) => null;   // { pct, name }: what the state of the land does to this price
+  // ---- the state of the land (war, fever, hunger, a fair), and what your name does to a price: deeds.js says. Every price and every roll of a day reads it here. ----
+  const landState = (S, site) => api.landHook ? api.landHook.state(S, site) : null;   // deeds.js: 't-war', 't-fever', 't-hunger', 't-fair' (data/days.js, `only` and `more`)
+  const landShift = (S, X, o) => api.landHook ? api.landHook.shift(S, X, o) : null;   // { pct, name }: what the state of the land does to this price
 
   // ---- where a place lies: the sound of its realm, the kind of its land, and what kind of place it is ----
   const SOUNDS = E.ERRANDS.kinds.hunt.sounds, STOCK = E.ERRANDS.kinds.hunt.stock;
@@ -164,6 +164,7 @@ function attach(E) {
     if (pay.k === 'trophy') return { k: 'trophy', text: P.tier ? `${an(rare(P.tier))} trophy or better` : 'A trophy', off: S.me.deck.some(c => fits(S, c, P)) ? null : P.tier ? `You have no ${rare(P.tier)} trophy in your deck.` : 'You have no trophy in your deck.' };
     if (pay.k === 'card') { const what = `${P.tier ? rare(P.tier) + ' ' : ''}${P.type ? P.type + ' ' : ''}card`; return { k: 'card', text: an(what) + (P.tier ? ' or better' : ' of yours'), off: S.me.deck.some(c => fits(S, c, P)) ? null : `You have no ${what} to give.` }; }
     if (pay.k === 'news') { const n = newsOf(S); return { k: 'news', text: 'Fresh news', off: n.fresh ? null : n.text }; }
+    if (pay.k === 'load') return { k: 'load', text: api.landHook ? api.landHook.pay.text(pay.type) : 'A load', off: api.landHook ? api.landHook.pay.off(S, pay.type) : 'You carry no load.' };
     if (pay.k === 'debt') return { k: 'debt', text: 'A Debt in your deck', off: null };
     if (pay.k === 'errand') return { k: 'promise', text: 'A promise', off: null };
     return null; }
@@ -189,7 +190,7 @@ function attach(E) {
   function buy(S, j) { const X = S.modal; if (!X || X.kind !== 'shop' || !on(S)) return buy0(S, j); const o = offersOf(S)[j], raw = X.offers[j]; if (!o || o.off) return false; const pay = raw.pay && !E.law(S).fare ? raw.pay : null, who = X.keeper ? X.keeper.id : X.service;
     if (pay && (pay.k === 'trophy' || pay.k === 'card')) { const fx = o.ware === 'card' ? [['card', o.id]] : o.ware === 'gear' ? [['gear', o.id]] : o.fx || []; payDeck(S, X, pay, o, payTitle(pay), fx.concat(raw.risk || [], [['law', 'kpaid', j]])); return true; }
     if (!buy0(S, j)) return false; if (S.over) return true;
-    if (pay && pay.k === 'news') spendNews(S); if (pay && pay.k === 'debt') E.apply(S, [['burden', 'debt', 1]], S.note); if (raw.risk) E.apply(S, raw.risk, S.note);
+    if (pay && pay.k === 'news') spendNews(S); if (pay && pay.k === 'debt') E.apply(S, [['burden', 'debt', 1]], S.note); if (pay && pay.k === 'load' && api.landHook) api.landHook.pay.take(S, pay.type); if (raw.risk) E.apply(S, raw.risk, S.note);
     if (X.keeper && o.price > 0 && kept(S).paid[X.key] == null) keep(S).paid[X.key] = S.map.day;
     note('take', who + ' | ' + (o.label || o.ware)); return true; }
   // the sheets a purchase laid come before the sheet it was made on
@@ -218,7 +219,7 @@ function attach(E) {
     return Object.assign(o, { price, off, taken: !!t.st.taken, cost: pay ? { k: pay.k, text: pay.text } : !price ? bloodCost(o) : null, items: E.gives(S, o) }); }
   function townDo(S, what) { const X = S && S.modal, o = townOffer(S, what); if (!o || o.off) return false; const t = townThing(S, X, what), out = [];
     if (o.pay && (o.pay.k === 'trophy' || o.pay.k === 'card')) { payDeck(S, X, o.pay, o, payTitle(o.pay), (o.fx || []).concat([['law', 'ktook', what]])); return true; }
-    S.me.coin -= o.price; keep(S); t.st.taken = true; if (o.pay && o.pay.k === 'news') spendNews(S);
+    S.me.coin -= o.price; keep(S); t.st.taken = true; if (o.pay && o.pay.k === 'news') spendNews(S); if (o.pay && o.pay.k === 'load' && api.landHook) api.landHook.pay.take(S, o.pay.type);
     E.apply(S, o.fx || [], out); S.note = out; S.last = { sheet: 'town', site: X.site, took: what, id: t.st.id, label: o.label }; note('take', what + ':' + t.st.id); if (S.over) return true;
     if (S.queue.length) { S.queue.push(X); S.modal = S.queue.shift(); } return true; }
   E.DEEDS.ktook = (S, out, what) => { const X = S.queue.find(m => m && m.kind === 'town'), t = X && townThing(S, X, what); if (!t) return; t.st.taken = true; S.last = { sheet: 'town', site: X.site, took: what, id: t.st.id }; behind(S, X); note('take', what + ':' + t.st.id); };

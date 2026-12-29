@@ -54,6 +54,9 @@ if (DATA.keepers) { const K = DATA.keepers, texts = l => o => l(o).filter(Boolea
   each('keepers', Object.entries(K.TRADES), [texts(t => Object.values(t.offers))]); each('keepers', K.KEEPERS.map(k => [k.id, k]), [texts(k => (k.menu || []).concat([k.own]))]); each('keepers', Object.entries(K.TEMPERS), ['text']);
   each('days', DATA.days.DAYS.map(d => [d.id, d]), ['does', texts(d => [d.offer])]); each('days', [['week', DATA.days.WEEK]], ['text']); each('strangers', DATA.strangers.STRANGERS.map(x => [x.id, x]), [texts(x => [x.offer])]); }
 // ---- end of KEEPERS ----
+// ---- THE HAND (added block): what a load does in a fight, and what a tie holds you to (data/deeds.js). The lines of the deeds are built by the rules: deeds.test.js reads them as they are shown ----
+if (DATA.deeds) { each('deeds', Object.entries(DATA.deeds.LOADS), ['fight']); each('deeds', Object.entries(DATA.deeds.TIES), ['holds']); }
+// ---- end of THE HAND ----
 // ---- the report ----
 let faults = 0; for (const group of Object.keys(out).sort()) { if (only.length && !only.includes(group)) continue; const L = out[group].filter(x => WARN || x.kind === 'fault'), f = out[group].filter(x => x.kind === 'fault').length, w = out[group].length - f; faults += f;
   console.log(`\n${group}: ${f} faults, ${w} warnings`); for (const x of ALL ? L : L.slice(0, 40)) console.log(`  ${x.kind === 'fault' ? 'FAULT' : 'look '} ${x.where}: ${x.msg}`); if (!ALL && L.length > 40) console.log(`  … and ${L.length - 40} more (--all shows them)`); }

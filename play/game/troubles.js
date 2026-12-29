@@ -54,7 +54,11 @@ function fronts(g) { if (g.fronts) return g.fronts; const out = []; for (const r
 //   shut: [[site, from, to]], dear: [[site, from, to, per cent]], realms: [[realm, from, to, per cent]], lost: [[site, from, how]] (for the rest of the run),
 //   held: [[land, from, realm]] (for the rest of the run), fair: { site, from, to }, over (the day its last stage ends), end (the day its marks are gone) }
 // turned: { [id]: { len: { stage: days }, odds: { chance: +/- }, end: { chance: true | false } } }. The stages and chances of each kind are named in the builders below.
-const span = (T, tw, key, s, i) => tw && tw.len && tw.len[key] != null ? Math.max(0, tw.len[key] | 0) : s[0] + Math.floor(T.u[i] * (s[1] - s[0] + 1));
+//   and, for the deeds of the traveller (deeds.js, step 2): add { stage: +/- days } on the length that was rolled, min { stage: days } below which no stage is cut
+//   (the days that have passed already), stop: a day after which a fever strikes no further town, over: the day on which the whole trouble ends.
+const span = (T, tw, key, s, i) => tw && tw.len && tw.len[key] != null ? Math.max(0, tw.len[key] | 0) : Math.max((tw && tw.min && tw.min[key]) || 0, s[0] + Math.floor(T.u[i] * (s[1] - s[0] + 1)) + ((tw && tw.add && tw.add[key]) || 0));
+// the same span as it is told: [least, most] days, with what a deed took off it
+const spanOf = (tw, key, s) => tw && key && ((tw.add && tw.add[key]) || (tw.min && tw.min[key])) ? s.map(n => Math.max((tw.min && tw.min[key]) || 0, n + ((tw.add && tw.add[key]) || 0))) : s;
 const oddsOf = (tw, key, p) => Math.max(0, Math.min(1, p + ((tw && tw.odds && tw.odds[key]) || 0)));
 const chance = (T, tw, key, p, i) => tw && tw.end && tw.end[key] != null ? !!tw.end[key] : T.u[i] < oddsOf(tw, key, p);
 // war. Stages: muster, march0, siege0, march1, siege1. Chances: falls0, sacked0, falls1, sacked1.
@@ -69,20 +73,26 @@ function buildWar(C, T, tw) { const t = TUNE, P = T.plan, W = C.W, cap = r => W.
   return Object.assign(T, { ev, hot, hard, shut, lost, held, dear: [], realms: [[P.a, T.born, end, t.dear.war], [P.b, T.born, end, t.dear.war]], fair: null, over: end, end: end + t.after }); }
 // fever. Per town it reaches (k = 0, 1, ...): stages fever<k>, cordon<k>; chance empties<k> (a village alone).
 function buildFever(C, T, tw) { const t = TUNE, W = C.W, ev = [], hot = [], shut = [], dear = [], lost = []; let end = T.born;
-  T.plan.struck.forEach(([s, d], k) => { const f = span(T, tw, 'fever' + k, t.fever, 3 * k), c = span(T, tw, 'cordon' + k, t.cordon, 3 * k + 1), gone = W.sites[s].sub === 'village' && chance(T, tw, 'empties' + k, t.empties, 3 * k + 2);
+  T.plan.struck.forEach(([s, d], k) => { if (tw && tw.stop != null && d > tw.stop) return; const f = span(T, tw, 'fever' + k, t.fever, 3 * k), c = span(T, tw, 'cordon' + k, t.cordon, 3 * k + 1), gone = W.sites[s].sub === 'village' && chance(T, tw, 'empties' + k, t.empties, 3 * k + 2);
     ev.push({ day: d, what: 'fever', sites: [s], p: s, k }, { day: d + f, what: 'cordon', sites: [s], p: s, k }, { day: d + f + c, what: gone ? 'empty' : 'passed', sites: [s], p: s, k });
     dear.push([s, d, d + f, t.dear.fever]); shut.push([s, d + f, d + f + c]); hot.push([W.sites[s].land, d, d + f + c]); if (gone) lost.push([s, d + f + c, 'empty']); end = Math.max(end, d + f + c); });
   ev.sort((a, b) => a.day - b.day); return Object.assign(T, { ev, hot, hard: [], shut, dear, lost, held: [], realms: [], fair: null, over: end, end }); }
 // failed harvest. Stages: dearth, hunger, flight. Chance: leaves<the number of the village in the plan>.
 function buildHarvest(C, T, tw) { const t = TUNE, W = C.W, P = T.plan, ev = [], hot = [], shut = [], dear = [], lost = [], c = [T.seat], d1 = T.born + span(T, tw, 'dearth', t.dearth, 0), d2 = d1 + span(T, tw, 'hunger', t.hunger, 1), d3 = d2 + span(T, tw, 'flight', t.flight, 2); let v = 0;
   ev.push({ day: T.born, what: 'failed', sites: c, p: T.seat }, { day: d1, what: 'hunger', sites: c, p: T.seat }, { day: d2, what: 'flight', sites: c, p: T.seat }, { day: d3, what: 'over', sites: c, p: T.seat });
-  for (const l of P.lands) { hot.push([l, d1, d3]); for (const s of settlements(W, l)) { dear.push([s, T.born, d1, t.dear.harvest]); if (W.sites[s].sub === 'village') { shut.push([s, d1, d2]); if (chance(T, tw, 'leaves' + v, t.leaves, 3 + Math.min(v, 36))) lost.push([s, d2, 'empty']); v++; } else dear.push([s, d1, d3, t.dear.harvest]); } }
+  for (const l of P.lands) { hot.push([l, d1, d3]); for (const s of settlements(W, l)) { dear.push([s, T.born, d1, t.dear.harvest]); if (W.sites[s].sub === 'village') { shut.push([s, d1, d2]); if (chance(T, tw, 'leaves' + v, oddsOf(tw, 'leaves', t.leaves), 3 + Math.min(v, 36))) lost.push([s, d2, 'empty']); v++; } else dear.push([s, d1, d3, t.dear.harvest]); } }
   return Object.assign(T, { ev, hot, hard: P.lands.map(l => [l, d2, d3]), shut, dear, lost, held: [], realms: [], fair: null, over: d3, end: d3 }); }
 // fair. Stage: lasts. The day it opens is cried, and is no roll.
 function buildFair(C, T, tw) { const t = TUNE, s = T.seat, a = T.born + t.ahead, b = a + span(T, tw, 'lasts', t.lasts, 0);
   return Object.assign(T, { ev: [{ day: T.born, what: 'cried', sites: [s], p: s }, { day: a, what: 'opens', sites: [s], p: s }, { day: b, what: 'closes', sites: [s], p: s }], hot: [[C.W.sites[s].land, a, b]], hard: [], shut: [], dear: [[s, a, b, t.dear.fair]], lost: [], held: [], realms: [], fair: { site: s, from: a, to: b }, over: b, end: b }); }
 const BUILD = { war: buildWar, fever: buildFever, harvest: buildHarvest, fair: buildFair };
-const build = (C, T, tw) => BUILD[T.kind](C, T, tw || null);
+// a trouble that a deed ended (over: the day): what was still to come does not come, and what stands ends on that day. What happened before stays as it was
+function cutShort(C, T, day) { if (day >= T.over) return T; const t = TUNE, last = { war: 'truce', fever: 'passed', harvest: 'over', fair: 'closes' }[T.kind], sites = T.kind === 'war' ? [C.W.realms[T.plan.a].capital, C.W.realms[T.plan.b].capital] : null, open = T.shut.filter(x => x[1] <= day && day < x[2]).map(x => x[0]), was = T.ev[T.ev.length - 1], more = T.kind === 'war' ? t.after : 0;
+  const ev = T.ev.filter(e => e.day <= day), clip = (l, i, n) => l.filter(x => x[i] < day + n && (x[i] <= day)).map(x => { const y = x.slice(); y[i + 1] = Math.min(y[i + 1], day + n); return y; });
+  if (T.kind === 'war' && open.length) { const e = ev.filter(e => e.p === open[0]).pop(); ev.push({ day, what: 'relief', sites: [open[0]], p: open[0], k: e ? e.k : 0 }); }
+  if (T.kind === 'fever') for (const s of open.length ? open : [T.seat]) ev.push({ day, what: 'passed', sites: [s], p: s, k: Math.max(0, T.plan.struck.findIndex(x => x[0] === s)) }); else ev.push({ day, what: last, sites: sites || was.sites, p: was.p });
+  return Object.assign(T, { ev, hot: clip(T.hot, 1, more), hard: clip(T.hard, 1, 0), shut: clip(T.shut, 1, 0), dear: clip(T.dear, 1, 0), realms: clip(T.realms, 1, 0), lost: T.lost.filter(x => x[1] <= day), held: T.held.filter(x => x[1] <= day), fair: T.fair ? Object.assign({}, T.fair, { to: Math.min(T.fair.to, day) }) : null, over: day, end: day + more }); }
+const build = (C, T, tw) => { BUILD[T.kind](C, T, tw || null); return tw && tw.over != null ? cutShort(C, T, tw.over) : T; };
 
 const CHRON = new WeakMap();
 function chronicle(W, seed) { let m = CHRON.get(W); if (!m) CHRON.set(W, m = new Map()); let C = m.get(seed); if (C) return C; if (m.size > 3) m.clear();
@@ -159,26 +169,26 @@ function lineOf(C, T, n) { const e = T.ev[n], st = STAGES[T.kind][e.what], f = f
 function rumourOf(C, T, from) { const W = C.W, e = T.ev[0], dir = dirOf(W, from, e.p), r = W.sites[e.p].realm; return `${RUMOUR[T.kind]}${dir ? ` to the ${dir}` : ' near here'}, in the lands of ${short(W, r)}.`; }
 // What comes next, with its numbers, for a trouble known up to its event n, read on day `today`. The spans are counted on from the day of that event.
 function nextOf(C, T, n, today, tw) { const t = TUNE, e = T.ev[n], W = C.W, f = fills(C, T, e), k = e.k || 0;
-  const more = s => { const a = Math.max(0, e.day + s[0] - today), b = Math.max(0, e.day + s[1] - today); return b <= 0 ? null : a === b ? `${plural(b, 'day')} more` : `${a} to ${b} days more`; }, late = 'By now this is likely over.';
-  const say = (s, text) => { const m = more(s); return m ? text.replace('{m}', m) : late; };
+  const more = (s, key) => { s = spanOf(tw, key, s); const a = Math.max(0, e.day + s[0] - today), b = Math.max(0, e.day + s[1] - today); return b <= 0 ? null : a === b ? `${plural(b, 'day')} more` : `${a} to ${b} days more`; }, late = 'By now this is likely over.';
+  const say = (s, text, key) => { const m = more(s, key); return m ? text.replace('{m}', m) : late; };
   if (T.kind === 'war') { const P = T.plan, city = W.sites[e.p].sub === 'city';
-    if (e.what === 'muster') return say(t.muster, `The hosts muster for {m}. Then ${f.a} marches on ${f.p}.`);
-    if (e.what === 'march') return say(t.march, `The march lasts {m}. Then ${f.p} is besieged.`);
-    if (e.what === 'siege') return say(t.siege, `The siege lasts {m}.`) + (city ? ` ${f.p} is a city, and a city never falls.` : ` ${f.p} falls: ${inN(oddsOf(tw, 'falls' + k, t.falls[k] || 0))}.`);
+    if (e.what === 'muster') return say(t.muster, `The hosts muster for {m}. Then ${f.a} marches on ${f.p}.`, 'muster');
+    if (e.what === 'march') return say(t.march, `The march lasts {m}. Then ${f.p} is besieged.`, 'march' + k);
+    if (e.what === 'siege') return say(t.siege, `The siege lasts {m}.`, 'siege' + k) + (city ? ` ${f.p} is a city, and a city never falls.` : ` ${f.p} falls: ${inN(tw && tw.end && tw.end['falls' + k] === false ? 0 : oddsOf(tw, 'falls' + k, t.falls[k] || 0))}.`);
     if (e.what === 'sack' || e.what === 'taken') return k + 1 < P.towns.length ? `The host of ${f.a} marches on to ${placeName(W, P.towns[k + 1])}.` : 'The war ends with a truce.';
     if (e.what === 'relief') return 'The war ends with a truce.';
     return say([t.after, t.after], 'Its lands stay marked for {m}.'); }
   if (T.kind === 'fever') { const village = W.sites[e.p].sub === 'village';
-    if (e.what === 'fever') return say(t.fever, `The fever runs for {m}. Then ${f.p} shuts its gate for ${t.cordon[0]} to ${t.cordon[1]} days.`);
-    if (e.what === 'cordon') return say(t.cordon, 'The gate stays shut for {m}.') + (village ? ` The village is left empty: ${inN(oddsOf(tw, 'empties' + k, t.empties))}.` : '');
+    if (e.what === 'fever') return say(t.fever, `The fever runs for {m}. Then ${f.p} shuts its gate for ${t.cordon[0]} to ${t.cordon[1]} days.`, 'fever' + k);
+    if (e.what === 'cordon') return say(t.cordon, 'The gate stays shut for {m}.', 'cordon' + k) + (village ? ` The village is left empty: ${inN(tw && tw.end && tw.end['empties' + k] === false ? 0 : oddsOf(tw, 'empties' + k, t.empties))}.` : '');
     return e.what === 'empty' ? 'It stays empty for the rest of the run.' : 'The fever may still run in other towns.'; }
   if (T.kind === 'harvest') {
-    if (e.what === 'failed') return say(t.dearth, 'Bread is dear for {m}. Then comes hunger: the villages shut their doors.');
-    if (e.what === 'hunger') return say(t.hunger, 'The hunger lasts {m}. Then the hungry take to the roads, and these lands are one grade harder.');
-    if (e.what === 'flight') return say(t.flight, `The flight lasts {m}. Each village is left empty: ${inN(oddsOf(tw, 'leaves', t.leaves))}.`);
+    if (e.what === 'failed') return say(t.dearth, 'Bread is dear for {m}. Then comes hunger: the villages shut their doors.', 'dearth');
+    if (e.what === 'hunger') return say(t.hunger, 'The hunger lasts {m}. Then the hungry take to the roads, and these lands are one grade harder.', 'hunger');
+    if (e.what === 'flight') return say(t.flight, `The flight lasts {m}. Each village is left empty: ${inN(oddsOf(tw, 'leaves', t.leaves))}.`, 'flight');
     return 'Villages that were left stay empty for the rest of the run.'; }
   if (e.what === 'cried') return T.fair.from > today ? `It opens on day ${T.fair.from}, in ${plural(T.fair.from - today, 'day')}, and lasts ${t.lasts[0]} to ${t.lasts[1]} days.` : say([t.ahead + t.lasts[0], t.ahead + t.lasts[1]], 'It is open by now, for {m}.');
-  if (e.what === 'opens') return say(t.lasts, 'The fair lasts {m}.');
+  if (e.what === 'opens') return say(t.lasts, 'The fair lasts {m}.', 'lasts');
   return 'The stalls are down.'; }
 
 // ======================================================================================================== 2. a run in the living land
@@ -226,6 +236,9 @@ function living(E) {
       else if (i >= 0 && FOES()[M.ran[i].f]) out = again(out, site, M.ran[i], i);
       else if (!E.oneFoe(land && land.kind)) { const T = hotAt(C, site.land, M.day).find(T => rng(mix(mix(M.run, site.id + 31), T.id + 7))() < TUNE.people), l = T ? KINDS[T.kind].people[k].filter(id => stands(id, grade)) : [];
         if (l.length) out = asFoe(out, site, one(rng(mix(mix(M.run, site.id + 57), T.id)), l), { trouble: T.id, holds: `A fight against ${FOES()[one(rng(mix(mix(M.run, site.id + 57), T.id)), l)].name}, of ${KINDS[T.kind].folk}.` }); } }
+    // the lord of this stronghold fell to you elsewhere, as the head of a trouble (deeds.js): another lord of such a land holds all its strongholds, and where none is left, any boss who has no seat of his own
+    if (k === 'lord' && !M.done[site.id] && out.foe && (M.fallen || {})[out.foe] === 'deed') { const F = FOES(), bound = Object.values(W.lords || {}), ok = id => F[id] && F[id].role === 'boss' && !(M.fallen || {})[id] && !bound.includes(id) && stands(id, grade), own = ((LAND().kind(E.landData(), land.kind) || {}).lord || []).filter(ok), l = own.length ? own : Object.keys(F).filter(ok).sort();
+      if (l.length) out = asFoe(out, site, one(rng(mix(M.run, site.land + 9100)), l), { term: null, holds: `A fight against ${F[one(rng(mix(M.run, site.land + 9100)), l)].name}, the new lord of this land.` }); }
     const H = land && grade < 3 ? hardAt(C, site.land, M.day) : null; if (H && d.foe) out = Object.assign({}, out, { level: (out.level || 0) + stepOf(W, grade), pays: LAND().pays(k, Math.min(4, (site.prize | 0) + 1), grade + 1), harder: H.id });
     return out; }
   // the levels a trouble adds where you stand, and the grade of a land as it is now
@@ -367,7 +380,7 @@ function living(E) {
     if (by && by.f && FOES()[by.f]) return { state: 'back', text: `Held again: ${by.r != null && M.ran[by.r] ? againName(M.ran[by.r]) : FOES()[by.f].name}.`, rule: SLOT_RULE, n: 0 };
     return { state: 'quiet', text: 'Empty. After some days someone else may hold this site.', rule: SLOT_RULE, n: null }; }
   // A later step turns a trouble: change = { len: { stage: days }, odds: { chance: +/- }, end: { chance: true | false } }. The stages and chances are named in part 1.
-  function turnOne(S, id, change) { const M = S.map, was = turnedOf(M), old = was[id] || {}, now = {}; for (const k of ['len', 'odds', 'end']) if (old[k] || (change && change[k])) now[k] = Object.assign({}, old[k], change && change[k]);
+  function turnOne(S, id, change) { const M = S.map, was = turnedOf(M), old = was[id] || {}, now = {}; for (const k of ['len', 'odds', 'end', 'add', 'min']) if (old[k] || (change && change[k])) now[k] = Object.assign({}, old[k], change && change[k]); for (const k of ['stop', 'over']) { const x = change && change[k] != null ? change[k] : old[k]; if (x != null) now[k] = x; }
     M.troubles = { turned: Object.assign({}, was, { [id]: now }) }; return chron(S).byId.get(id) || null; }
   const begin = S => { const M = S && S.map; if (!M) return; if (!M.troubles) M.troubles = { turned: {} }; heardOf(M); slotsOf(M); ranOf(M); if (M.at != null) see(S); };
   // for the measuring: what a run has met so far (the simulator's reports)
@@ -380,6 +393,6 @@ function living(E) {
   return { chron, world, deal, up, stepAt, gradeOf, hardHere, gone, closed, price, priceWhy, gate, tellerOf, see, tell, rowOf, journal, landNews, gateNews, marks, tick, ended, begun, held, arrive, retOf, turn: turnOne, begin, probe, SLOT_RULE, lines: TUNE.lines, KINDS };
 }
 
-const api = { living, index, TUNE, SLOTS, KINDS, STAGES, AGAIN, mix, rng, geoOf, daysFrom, wayOf, fronts, chronicle, lostAt, shutAt, hotAt, hardAt, heldAt, dearAt, landsOn, standing, lastEvent, newsAt, dirOf, titleOf, lineOf, rumourOf, nextOf, inN, short, placeName, plural, listOf, one };
+const api = { living, index, TUNE, SLOTS, KINDS, STAGES, AGAIN, mix, rng, geoOf, daysFrom, wayOf, fronts, chronicle, lostAt, shutAt, hotAt, hardAt, heldAt, dearAt, landsOn, standing, lastEvent, newsAt, dirOf, titleOf, lineOf, rumourOf, nextOf, spanOf, oddsOf, inAt, settlements, inN, short, placeName, plural, listOf, one };
 if (NODE) module.exports = api; else root.Troubles = api;
 })(typeof self !== 'undefined' ? self : this);

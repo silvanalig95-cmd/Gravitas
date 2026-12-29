@@ -717,6 +717,14 @@ function fieldFate(S, C) { const R0 = S.fight.rite, R1 = C.fight.rite, A0 = S.fi
 function previewRelease(S) { const F0 = S && S.fight; if (!F0 || !F0.rite) return null; const why = releasable(S), R = F0.rite, out = { can: !why, why, ripe: isRipe(R), id: R.id }; if (why) return out; const C = clone(S); C.fight.ev = []; release(C); const f0 = F0.foe, f1 = C.fight.foe;
   return Object.assign(out, { guard: [Math.max(0, f0.guard || 0), Math.max(0, f1.guard || 0)], body: [Math.max(0, f0.body), Math.max(0, f1.body)], ally: [f0.ally ? f0.ally.body : 0, f1.ally ? f1.ally.body : 0], mine: [F0.me.guard, C.fight.me.guard], drew: C.fight.hand.length - F0.hand.length, done: C.fight.done || null }); }
 
+// ---- THE HAND (added block): what the loads and the ties need (design/cards/hand.js; the rules of the run are in deeds.js) ----
+// terms.war: this fight is in the lands of the war whose Banner you carry. terms.writ: in the lands of the realm that sealed your Writ. deeds.js sets both when the fight begins.
+Object.assign(ASK, { warLand: S => !!term(S, 'war'), writLand: S => !!term(S, 'writ'), greatFoe: S => (FOES[S.fight.foe.id] || {}).role !== 'ordinary' });
+// physic: your Bleed, Hex and Weakened are gone, and n Wounds leave your deck for the rest of the run, wherever they lie
+OPS.physic = function (S, a, c, n) { const F = S.fight, M = F.me; M.bleed = 0; M.hex = 0; M.weak = 0; for (let i = 0; i < (n || 1); i++) { const j = S.me.deck.findIndex(k => k.id === 'wound'); if (j < 0) break; S.me.deck.splice(j, 1); for (const l of [F.hand, F.discard, F.draw]) { const w = l.findIndex(k => k.id === 'wound'); if (w >= 0) { l.splice(w, 1); break; } } say(S, 'mended', { id: 'wound' }); } };
+OPS.foeGuard = function (S, a, c, n) { const x = num(S, n, a, c); S.fight.foe.guard += x; guardCame(S, 'foe', def(c).name, x); say(S, 'guard', { who: 'foe', n: x }); };
+// ---- end of THE HAND ----
+
 // ==== TRIAL 2: A ROUND PLAYED CARD BY CARD ====
 // Off unless a fight's terms say so, or RULES.exchange, which the game's menu switches: it holds from the next fight on, and a fight under way keeps its rule.
 // terms.exchange: true: after every card you play the enemy plays its next card, from left to right, and that card happens at once. When you end the round, the enemy plays what it has left.

@@ -124,6 +124,16 @@ const GLOSSARY = {
   curse: { name: 'Curse', icon: 'hex', colour: 'violet', kind: 'Kind of card', text: 'Harms the enemy without an attack, mostly with Hex, Fear, or Weakened. Every 2 points of Wits add 1 to Hex.' },
   companion: { name: 'Companion', icon: 'companion', colour: 'sage', kind: 'Kind of card', text: 'A follower or an animal that acts for you. Every 2 points of Presence add 1 to the numbers on a Companion card.' },
 };
+// ---- THE HAND (added block): deeds, loads, ties, Renown (play/game/deeds.js) ----
+Object.assign(GLOSSARY, {
+  renown: { name: 'Renown', icon: 'renown', colour: 'gold', text: 'What is told of you, from −5 to +10. Deeds that others saw raise it, and foul ones lower it. Word of a deed travels 3 days of road in a day: a town that has not heard of it treats you as nobody.' },
+  load: { name: 'Load', icon: 'load', text: 'Goods you carry: grain, physic, or arms. You buy a load on the market of a town and sell it in another, where it is dear. It lies in your deck as a card. If you play the card in a fight, the load is used up.' },
+  grain: { name: 'Grain', icon: 'ld-grain', text: 'A load. It is dear where a harvest has failed. Played in a fight, it heals you.' },
+  physic: { name: 'Physic', icon: 'ld-physic', text: 'A load. It is dear in a town that has the fever. Played in a fight, it removes your Bleed, Hex, and Weakened, and a Wound from your deck.' },
+  arms: { name: 'Arms', icon: 'ld-arms', text: 'A load. It is dear in the realms of a war, and dearest where the war stands. Played in a fight, your attacks deal more damage for a round.' },
+  tie: { name: 'Tie', icon: 'tie', text: 'Something you have bound yourself to. It lies in your deck as a card that you can play in every fight, and it holds you to something on the map. No service removes it. You can have 3 ties at most, one of each kind.' },
+});
+// ---- end of THE HAND ----
 // ---- The Stone Rite (design/cards/stone-rite.js): what stands on the field. Two kinds of card, and the two words of a Rite ----
 Object.assign(GLOSSARY, {
   rite: { name: 'Rite', icon: 'rite', colour: 'rite', kind: 'Kind of card', text: 'A Rite card stays on the field beside you when you play it. Each time you end the round, before the enemy’s cards take effect, the Rite does what its card says after “Each round”, and it counts the round. You can have 1 Rite at a time: a Rite card cannot be played while a Rite of yours stands. If an attack of the enemy takes Health from you, your Rite is broken when the round ends: it goes to your discard pile and does nothing. Health your Ally loses, Hex, and Health you pay yourself do not break it. Your attributes add nothing to what a Rite deals, and Armour does not reduce it. What a Rite deals is no attack of yours: Counter does not answer it.',

@@ -29,6 +29,7 @@ place where the coin stands:
 | A card of yours | You choose 1 card from your deck (some ask an attack card, or one of the same rarity as the ware or better). It stays there. | a card |
 | Fresh news | You carry news from the last town you left, for 7 days. It is not news in the town it comes from. One keeper takes it, and then it is told. | the rumour sign |
 | A Debt | A Debt is added to your deck. | a Burden |
+| A load | You give up a load of the good that is named (`DEEDS.md`). Six keepers have such an offer. | a sack |
 | A promise | You take on an errand of that place, at no pay, and A Promise is added to your deck. The offer names where to and in how many days. | the promise flag |
 | Nothing, for the favoured | Free while your Favour with the realm is +2 or more; otherwise its coin price. | a tick |
 | Nothing, for the guiltless | Free while there is no Guilt in your deck; otherwise its coin price. | a tick |
@@ -234,7 +235,7 @@ upgrade or a removal in a village, town or city. A lone shrine or a lone trainer
 | File | What it holds |
 |---|---|
 | `play/game/data/keepers.js` | The tempers, the offers of each trade, and the 42 keepers. |
-| `play/game/data/days.js` | The week, and the 42 days of a town. |
+| `play/game/data/days.js` | The week, and the days of a town: the 42 below, and 9 that follow a trouble (`DEEDS.md`). |
 | `play/game/data/strangers.js` | The 30 strangers. |
 | `play/game/keepers.js` | The rules: who keeps what, the safeguard, the prices, the new kinds of payment, later and wears off, the week, the day, strangers. It is laid over `run.js` by one marked block at the end of that file. |
 | `play/game/keepers.test.js` | The check: the same seed gives the same keeper, the safeguard over 40 worlds, every offer read and paid, each kind of price, the week, every day and stranger, an older save. |

@@ -221,8 +221,37 @@ const KEEP_TALLY = () => KEEP_SEEN;
     if (!M.keeper) return runStep1(S, r, bot);
     const off = R.offersOf(S), ok = off.map((o, i) => i).filter(i => !off[i].off && !off[i].fare && !blind(M.offers[i]) && !bleeds(S, M.offers[i])), heal = ok.find(i => hurt && (off[i].fx || []).some(e => e[0] === 'heal')); if (heal != null) return R.buy(S, heal);
     return ok.length && r() < .5 ? R.buy(S, ok[Math.floor(r() * ok.length)]) : R.next(S); }; }
+// ---- THE HAND (added block): the bot and deeds, loads, ties and Renown (deeds.js) ----
+// The plainest way again. It looks at each deed once a visit and does it half the time where it can (a foul one one time in four). A fight it takes only while it is not hurt, the head of
+// a trouble and a last assault only while it is hale and has grown. It buys a load where it is no dearer than usual and it has coin to spare, always where it knows of a town that pays more
+// than it costs, and it sells where it gets more than it gave. In a fight it plays a load only when it needs it: a load has a price, and the bot counts it (LOAD_WORTH).
+// HAND_TALLY() gives what was met, done and earned. `seek(true)`: a bot that walks to the places within 7 moves where it knows something can be done, to a shut gate before
+// any other, for measuring the deeds that the plain bot, who keeps away from shut gates, hardly meets.
+// `hands(false)`: a bot that passes by all of it, and so turns no trouble (troubles.test.js walks with it).
+const HAND_SEEN = {}; if ('handHook' in R) R.handHook = (k, id, n) => { const t = HAND_SEEN[k] = HAND_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0 }; x.n++; if (typeof n === 'number') x.sum += n; };
+const HAND_TALLY = () => HAND_SEEN; let SEEK = false, HANDS = true; const seek = on => { SEEK = !!on; }, hands = on => { HANDS = !!on; };
+const isLoad = c => !!(X.CARDS[c.id] || {}).load, LOAD_WORTH = S => S.me.body < S.me.max * .4 || (X.FOES[S.fight.foe.id] || {}).role === 'boss' ? 12 : 40;
+{ const value2 = value; value = (S, was) => { const v = value2(S, was); if (!S.map || S.fight.done === 'dead') return v; let n = 0; for (const c of S.me.deck) if (isLoad(c)) n++; return n ? v + n * LOAD_WORTH(S) : v; }; }
+{ const runStep2 = runStep, toward1 = toward, LOOKED = new WeakMap(), WHEN = new WeakMap();   // WHEN: the day it last looked at a town, so that it does not walk to and fro between two
+  // what it has looked at on this visit: a deed is weighed once, not again each time the sheet comes back
+  const looked = S => { let l = LOOKED.get(S); if (!l || l.at !== S.map.at || l.day !== S.map.day) { LOOKED.set(S, l = { at: S.map.at, day: S.map.day, ids: new Set() }); if (!WHEN.has(S)) WHEN.set(S, {}); WHEN.get(S)[S.map.at] = S.map.day; } return l.ids; };
+  const market = (S, r, ids) => { const V = R.market(S), m = S.me; for (const x of V.rows) { if (!x.offSell) { const c = m.deck.filter(c => c.id === x.card).sort((a, b) => (a.paid || 0) - (b.paid || 0))[0], base = c.paid || Math.round(R.D.deeds.LOADS[x.good].price * .7); if (x.sell > base || (m.coin < 8 && x.sell > 6)) return R.trade(S, x.good, true); } }
+    for (const x of V.rows) { if (x.offBuy || ids.has('buy:' + x.good)) continue; ids.add('buy:' + x.good); const usual = R.D.deeds.LOADS[x.good].price, known = x.far.some(f => f.n > x.buy + 3 && f.dist < 14); if (known ? m.coin > x.buy + 5 : x.buy <= usual && m.coin > x.buy + 25 && r() < .35) return R.trade(S, x.good, false); }
+    return R.next(S); };
+  runStep = function (S, r, bot) { const M = S.modal; if (!HANDS || S.fight || !M || !R.deeds) return runStep2(S, r, bot); if (M.kind === 'market') return market(S, r, looked(S));
+    if (M.kind !== 'town' && !(M.kind === 'result' && M.living && M.living.shut)) return runStep2(S, r, bot);
+    const m = S.me, hurt = m.body < m.max * .55, ids = looked(S); if (M.kind === 'result' && !ids.has('gate')) { ids.add('gate'); R.handHook('gate', M.living.shut); for (const o of R.deeds(S)) R.handHook('meet', o.id, o.off ? 0 : 1); }
+    for (const o of R.deeds(S)) { if (o.off || ids.has(o.id)) continue; ids.add(o.id); if (o.price > m.coin - 5) continue; const big = o.head || o.id === 'hold'; if (o.foe && (hurt || (big && !(hale(S) && R.growth(S) >= WARY)))) continue; if (r() < (o.foul || o.id === 'back' ? .25 : .5)) return R.deed(S, o.id); }
+    if (M.kind === 'town') { if (!ids.has('market')) { ids.add('market'); if (R.market(S).rows.some(x => !x.offSell || !x.offBuy)) return R.openMarket(S); }
+      const T = R.tidings(S); if (T && !ids.has('tidings')) { ids.add('tidings'); if (!T.sell.off) return R.tellTidings(S, 'sell'); if (!T.buy.off && (!T.buy.price || (m.coin > 30 && r() < .25))) return R.tellTidings(S, 'buy'); } }
+    return runStep2(S, r, bot); };
+  toward = function (S, avoid) { if (SEEK && S.map && R.deedsAt) { const W = R.world(S), at = S.map.at, from = new Map([[at, null]]), q = [at], steps = { [at]: 0 }; let best = null, near = null;
+      for (let i = 0; i < q.length && best == null; i++) { const id = q[i]; if (steps[id] > 7) break; if (id !== at && W.sites[id].kind === 'town' && !(avoid && avoid(id)) && R.deedsAt(S, id).length && !((WHEN.get(S) || {})[id] > S.map.day - 12)) { if (R.Troubles.closed(S, id)) { best = id; break; } if (near == null) near = id; } for (const k of W.sites[id].edges) { const e = W.edges[k], nb = e.a === id ? e.b : e.a; if (!from.has(nb)) { from.set(nb, id); steps[nb] = steps[id] + 1; q.push(nb); } } }
+      if (best == null) best = near; if (best != null) { let x = best; while (from.get(x) !== at) x = from.get(x); return x; } } return toward1(S, avoid); }; }
+// ---- end of THE HAND ----
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
+Object.assign(module.exports, { HAND_TALLY, seek, hands });   // THE HAND (added line)
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();

@@ -23,9 +23,10 @@ const SEEDS = Array.from({ length: 40 }, (_, i) => i + 1), W0 = S => R.worldDeal
 { const world = World.deal(BAKED, 11, {}), pure = T.chronicle(world, 11).reach(60);                   // nobody walks this world
   // the walkers must live to see day 45: walk() heals a hardy one after every step
   const hardy = S => { S.hardy = true; return S; };
+  Sim.hands(false);   // these walkers keep their hands off: a deed turns a trouble (deeds.js), a walk alone never does
   const A = walk(hardy(fresh(11)), 45, 7), a = { at: A.map.at, day: A.map.day, done: Object.keys(A.map.done).length, s: sig(L.chron(A), 40) }; redeal();
   const B = walk(hardy(fresh(11)), 45, 90210), b = { at: B.map.at, day: B.map.day, done: Object.keys(B.map.done).length, s: sig(L.chron(B), 40) };
-  ok(!A.over && !B.over && a.day >= 45 && b.day >= 45, 'a walk ended before day 45'); ok(a.at !== b.at || a.done !== b.done, 'the two walks must differ'); ok(a.s === b.s, 'two walks on one seed saw different troubles'); ok(a.s === sig(pure, 40), 'a world nobody walks has other troubles than a walked one');
+  ok(!A.over && !B.over && a.day >= 45 && b.day >= 45, 'a walk ended before day 45'); ok(a.at !== b.at || a.done !== b.done, 'the two walks must differ'); ok(a.s === b.s, 'two walks on one seed saw different troubles'); ok(a.s === sig(pure, 40), 'a world nobody walks has other troubles than a walked one'); Sim.hands(true);
   ok(pure.list.filter(t => t.born <= 40).length >= 8, 'about one trouble every 3 days: ' + pure.list.length); ok(sig(T.chronicle(World.deal(BAKED, 12, {}), 12).reach(60), 40) !== a.s, 'another seed, other troubles');
   const kinds = new Set(pure.list.map(t => t.kind)); ok(['war', 'fever', 'harvest', 'fair'].every(k => kinds.has(k)), 'all four kinds come'); ok(pure.list[0].born < 0 && pure.list[0].kind !== 'fair', 'one trouble is under way as the run begins, and it is no fair');
   for (const seed of [3, 4, 5]) { const C = T.chronicle(World.deal(BAKED, seed, {}), seed).reach(300); for (let d = 0; d <= 300; d += 5) ok(C.list.filter(t => t.kind === 'war' && t.born <= d && d < t.over).length <= TUNE.wars, `more than ${TUNE.wars} wars at once on day ${d}`);

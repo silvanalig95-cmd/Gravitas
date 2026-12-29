@@ -1175,4 +1175,14 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
       push, shopSheet, serviceOffers, offersOf, buy, next, fits, pickCard, fightOver, sight: api.sight });
     push = k.push; shopSheet = k.shopSheet; offersOf = k.offersOf; buy = k.buy; next = k.next; fits = k.fits; pickCard = k.pickCard; fightOver = k.fightOver;
     Object.assign(api, { fits, buy, next, pickCard, sight: k.sight }, k.api); } }
+// =====================================================================================================================================================
+// THE HAND (added block). Your hand in a trouble: deeds in a town or at a shut gate, loads to buy and sell, ties that bind, and Renown.
+// The rules are in deeds.js, the words and the numbers in data/deeds.js, the cards in design/cards/hand.js. Here the run hands over what those rules read, and
+// takes back the functions they wrap. Without deeds.js, or without its data, the game plays as it did.
+// =====================================================================================================================================================
+{ const HD = typeof module !== 'undefined' && module.exports ? require('./deeds.js') : root.Hand;
+  if (HD && LIVING) { const h = HD.attach({ D, Fight, api, LIVING, DEEDS, worldOf, realmAt, oathbound, favourNow, favourKept, moveFavour, levelNow, room, won, apply: (S, fx, out) => apply(S, fx, out), advance: S => advance(S), meet: (S, site, b) => meet(S, site, b),
+      push, next, fits, fightOver, openFight, termsFor, pass });
+    push = h.push; next = h.next; fits = h.fits; fightOver = h.fightOver; openFight = h.openFight; termsFor = h.termsFor; pass = h.pass;
+    Object.assign(api, { fits, next }, h.api); } }
 })(typeof self !== 'undefined' ? self : this);

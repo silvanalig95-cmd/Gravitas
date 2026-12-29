@@ -300,6 +300,20 @@ The rules are in `../troubles.js`, the numbers and words in `../data/troubles.js
 - **The legend** gains the four symbols (`view.legendMore`).
 - **A world laid over another.** When the player learns that folk have settled a site or that a land has changed hands, `Run.world(S)` is another object and the map is mounted again. `prepare()` in `map-view.js` takes what was prepared for the same ground, so this is quick when only sites changed; when a land changed hands the borders are prepared anew.
 
+## Your hand in a trouble on the screens (deeds-view.js, deeds-view.css)
+
+The rules are in `../deeds.js`, the words and numbers in `../data/deeds.js`. `deeds-view.js` draws all of it; `run-view.js` calls into it from one marked block (THE HAND). Every rectangle is the `.tshop` of a town's sheet, so the deeds stand among the services in the same form.
+
+- **A deed** (`.tshop.dv`): the kind with the sign of its trouble, the name, one line of flavour, what it does one thing to a line, a box with the trouble **before and after** (`.dv-m`: the old value struck through, the new one green or red), the gate with a tick or a bar, the price, the button with its verb, and under a button that cannot be pressed the reason. Deeds stand before the services. With 7 rectangles or more a town has four to a row (`.kt.four`, 1240px wide).
+- **A shut gate** keeps its sheet (“What happened”) and gains its deeds as rectangles; the button beneath says “Turn back”.
+- **The outcome** is the usual result sheet with the sign of the deed over the title and the same box of before and after.
+- **The market** is one rectangle in the town (what is for sale, what is paid for the loads you carry) and one sheet behind it: a column for each good, with its card, the price to buy, the price paid, and the best known prices elsewhere with their distance and age. A price carries its reasons in the hover.
+- **Tidings** are bought and sold with two small buttons at the foot of the block of tidings.
+- **Renown** stands beside coin, deck and Burdens on the strip, in the side panel, and on the character sheet (`.dv-four`), with the wreath as its sign. The hover (`renown()`) says what is told of you, what this place has heard, what that does, and what the next step up would do (`next`).
+- **Ties and loads** have their own sections on the character sheet; the ties also stand in the Journal.
+- **The map's panel** adds “What you could do there” for a town where a known trouble stands, and what a town paid for the loads you carry.
+- New symbols (`DeedsView.SYM`): `renown`, `load`, `tie`, `ld-grain`, `ld-physic`, `ld-arms`.
+
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 
 One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.

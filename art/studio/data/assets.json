@@ -11739,6 +11739,110 @@
    }
   },
   {
+   "id": "card/load_grain",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "A Load of Grain",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Used up. Heal 9 Health. Unplayed: gain 2 Guard.",
+    "flavour": "Two sacks, one of them mostly sound.",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/load_physic",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "A Load of Physic",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Used up. Heal 3 Health. Your Bleed, Hex, and Weakened are removed. 1 Wound is removed from your deck for the rest of the run. Unplayed: gain 2 Guard.",
+    "flavour": "Willow, vinegar, and a jar nobody will name.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/load_arms",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "A Load of Arms",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Used up. Your attacks deal 5 more damage this round. Unplayed: gain 2 Guard.",
+    "flavour": "Axe heads in straw. The hafts are your concern.",
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/tie_banner",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Banner",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Gain 8 Guard. In the lands of its war: your attacks deal 2 more damage this round.",
+    "flavour": "It has been mended by four hands. Two of them are dead.",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/tie_writ",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Writ",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Once in a fight. Gain 5 Guard. The enemy gains 3 Fear. In the lands of the realm that sealed it: 9 Fear instead.",
+    "flavour": "A seal, a ribbon, and a threat in good handwriting.",
+    "placeholderMotif": "vow"
+   }
+  },
+  {
+   "id": "card/tie_colours",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Colours",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Your next attack this round deals 4 more damage. Against a gatekeeper or a boss: 9 more instead.",
+    "flavour": "A strip of silk on the arm. Whoever gave it is watching.",
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/turncoat",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Turncoat",
+   "facts": {
+    "type": "burden",
+    "rarity": 0,
+    "school": "burden",
+    "does": "Cannot be played. When you draw this card, the enemy loses all Fear and gains 4 Guard.",
+    "flavour": "Both sides know your face now.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
    "id": "card/g-loose",
    "class": "card",
    "group": "cards-bound",

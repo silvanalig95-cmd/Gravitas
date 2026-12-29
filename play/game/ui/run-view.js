@@ -732,7 +732,7 @@ function start(el, opts) {
       hold: ['held', 'Make a card **Held**'], gear: ['hand', 'Get **gear**'], card: ['card', 'Get **cards**'], attr: ['might', 'Raise an **attribute**'], max: ['max', 'Raise maximum **Health**'], follower: ['companion', 'Take on a **follower**'],
       coin: ['coin', 'Get **coin**'], sites: ['sight', 'Learn of **sites**'] };
     // what a keeper takes that is not coin, and what an offer costs that is not coin: one symbol each
-    const WANT = { trophy: 'name', card: 'card', health: 'body', nerve: 'nerve', debt: 'burden', promise: 'promise', news: 'rumor', favour: 'favour', free: 'tick', coin: 'coin' };
+    const WANT = { trophy: 'name', card: 'card', health: 'body', nerve: 'nerve', debt: 'burden', promise: 'promise', news: 'rumor', favour: 'favour', free: 'tick', coin: 'coin', load: 'load' };
     const bold = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'), line = (sym, t, cls) => `<span${cls ? ` class="${cls}"` : ''}>${ic(sym)}${bold(t)}</span>`;
     const hasList = s => (s.has || []).map(k => HAS[k] ? line(HAS[k][0], HAS[k][1]) : '').join('') + (s.keeper && s.want && s.want !== 'coin' && s.wants ? line(WANT[s.want] || 'coin', s.wants, 'twant') : '');
     const costHtml = c => `<span class="price kcost">${ic(WANT[c.k] || 'coin')}${esc(c.text)}</span>`;
@@ -782,6 +782,29 @@ function start(el, opts) {
   }
   // ==================================================================================================================================================
   // end of KEEPERS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE HAND (added block). Deeds, loads, ties and Renown (play/game/deeds.js; design/world/living/DEEDS.md). What they look like is in ui/deeds-view.js.
+  // Laid over modal(), outTiles(), strip(), characterSheet(), planList(), describe() and act(), whose own lines stay as they are.
+  // ==================================================================================================================================================
+  if (root.DeedsView && R.deeds) { const DV = root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? DV.town(M, town0(M)) : town0(M); }   // before the tidings are laid in
+    { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'market') return DV.market(M); const h = modal0(); if (!h) return h;
+        return M.kind === 'town' ? DV.dealings(M, h) : M.kind === 'result' && M.living && M.living.shut ? DV.shut(M, h) : M.kind === 'result' && M.deed ? DV.outcome(M, h) : h; }; }
+    // Renown gained or lost stands among what you got, as coin and Favour do
+    { const out0 = outTiles; outTiles = out => { const h = out0(out), t = (out || []).filter(o => o.k === 'law' && o.id === 'renown' && o.n).map(o => box(`v k-attr${o.bad ? ' bad' : ''}`, `${ic('renown')}<b>${K.signed(o.n)}</b>`, 'Renown', { h: 'Renown', t: o.text, words: gl('renown') ? ['renown'] : undefined })).join(''); if (!t) return h;
+        return h.startsWith('<div class="gives outs">') ? h.replace('<div class="gives outs">', all => all + t) : `<div class="gives outs">${t}</div>` + h; }; }
+    { const strip0 = strip; strip = () => here() ? DV.intoStats(strip0(), 'sstats') : strip0(); }
+    { const side0 = side; side = () => here() ? DV.intoStats(side0(), 'stats') : side0(); }
+    { const sheet0 = characterSheet; characterSheet = still => here() ? DV.character(sheet0(still)) : sheet0(still); }
+    { const list0 = planList; planList = (mode, P) => { const h = list0(mode, P); return mode === 'board' || !here() ? h : DV.journal(h); }; }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? DV.describe(s, out) : out; }; }
+    { const act0 = act, does = { deed: a => R.deed(S, a), market: () => R.openMarket(S), buy: a => S.modal.kind === 'market' && R.trade(S, a, false), sell: a => S.modal.kind === 'market' && R.trade(S, a, true), tell: a => R.tellTidings(S, a) };
+      act = d => { const [k, a] = String(d).split(':'), f = does[k]; if (!f || !S || !S.modal || (k === 'buy' && S.modal.kind !== 'market')) return act0(d); K.tip.hide(); if (!f(a)) return; heard(); settle(); }; }
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE HAND
   // ==================================================================================================================================================
   return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }
