@@ -14,9 +14,9 @@
 //
 // know: 0 unseen (not drawn), 1 a site is there (a question mark), 2 its kind is known (its sign), 3 what it holds is known, 4 dealt with.
 // state(site) → what has become of a site the player has dealt with (MAP.md, "Coming back"). Asked for those sites only, whenever the page says that
-//   something changed. Given at mount, or set later as view.state (then call refresh()). 'over' or nothing: it is over (grey, with a tick) · 'quiet': over
+//   something changed. Given at mount, or set later as view.state (then call refresh()). 'over' or nothing: it is over (grey, with a tick) · 'quiet': emptied, and over
 //   for now (grey, three dots in place of the tick) · 'open': a town or a service, as the player left it (its sign as before) · 'new': it has something
-//   new, 'back': its enemy is back (its sign as before, with a bright stud).
+//   new, 'back': someone else holds it (its sign as before, with a bright stud).
 // describe(site) may also give banner: html of a picture of the place in the page's own frame. It lies behind the name of the site and fades into the panel. Without one the panel has
 //   no picture and keeps no room for one. dress(side, site), given at mount or set later as view.dress: the page may set its own signs into the panel
 //   after it is written (the sign of a kind beside a name, the symbol of a rule word). The picture takes only room that is free: where the panel would have to be scrolled because of it, it is set
@@ -543,7 +543,7 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   function glyph(g, key, x, y, s, colour) { const G = GP[key]; if (!G) return; g.save(); g.translate(x - 12 * s, y - 12 * s); g.scale(s, s); if (G.line) { g.strokeStyle = colour; g.lineWidth = G.line; g.lineCap = g.lineJoin = 'round'; g.stroke(G.path); } else if (G.paths) { g.scale(1.5, 1.5); g.fillStyle = colour; for (const p of G.paths) g.fill(p, 'evenodd'); } else { g.fillStyle = colour; g.fill(G.path, 'evenodd'); } g.restore(); }
   const radius = (s, f) => { const k = K[s.id], key = k >= 2 ? signOf(s) : 'unknown'; return (key === 'unknown' ? 9.6 : s.kind === 'town' || s.kind === 'lord' ? 15.5 : 13.2) * f * (reach.has(s.id) ? 1.1 : 1); };
   function shape(g, x, y, r, sharp) { g.beginPath(); if (sharp) { const d = r * 1.18; g.moveTo(x, y - d); g.lineTo(x + d, y); g.lineTo(x, y + d); g.lineTo(x - d, y); g.closePath(); } else g.arc(x, y, r, 0, TAU); }
-  // what has become of a site the player has been to, as a stud at its lower right: three dots (quiet for now; they lie over the tick), a bright stud (something new, or its enemy back)
+  // what has become of a site the player has been to, as a stud at its lower right: three dots (emptied, and quiet for now; they lie over the tick), a bright stud (something new, or someone else holding it)
   function stud(g, bx, by, br, what) { const lit = what !== 'quiet'; if (lit) br *= 1.08; g.beginPath(); g.arc(bx, by, br, 0, TAU); g.fillStyle = lit ? '#f3dba4' : '#1d2229'; g.fill(); g.strokeStyle = lit ? '#0b0d10' : '#6a717c'; g.lineWidth = lit ? 1.5 : 1; g.stroke();
     if (lit) { g.beginPath(); g.arc(bx, by, br * .42, 0, TAU); g.fillStyle = what === 'back' ? '#a8362c' : '#7a6238'; g.fill(); } else { g.fillStyle = '#b4b9c0'; for (const d of [-1, 0, 1]) { g.beginPath(); g.arc(bx + d * br * .5, by, Math.max(.7, br * .17), 0, TAU); g.fill(); } } }
   function sites(z, near, f, x0, y0, x1, y1) { const m = 40 / z, pps = z * P.stride, mid = pps < 60 && pps >= 30, far = pps < 30, labels = []; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
@@ -674,12 +674,12 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
       <p>Ways from where you stand are drawn brightest, and the panel says how many days each takes. A way that fades into the dark leads to a site you have not seen.${W.roads ? ' The days of a way follow its length, the class of the road, and the ground it crosses. Two faint broken lines are an old road that nobody keeps: no way runs along it. The small drawings by the roads (a gallows, a cairn, standing stones) are marks of the country and hold nothing.' : ''}</p></section></div>`; }
 
   // ---- sites the player comes back to (state(site), at the head of this file). These lie over learn(), panel() and showSigns(), whose own lines stay as they are ----
-  { const learnt = learn, panelled = panel, signed = showSigns, WORD = { quiet: ' · quiet for now', new: ' · something new', back: ' · held again' };
+  { const learnt = learn, panelled = panel, signed = showSigns, WORD = { quiet: ' · emptied', new: ' · something new', back: ' · held again' };
     learn = () => { learnt(); const fn = o.state || view.state; for (const s of W.sites) { ST[s.id] = fn && K[s.id] >= 4 ? fn(s) || '' : ''; if (LIVE[ST[s.id]]) K[s.id] = 3; } };   // after the ways and the cleared ground, which go by where the player has been
     panel = () => { panelled(); { const fn = o.dress || view.dress; if (fn) fn(side, hover || point || sel || site(at)); } 
       for (const b of side.querySelectorAll('.mv-way[data-id]')) { const w = WORD[ST[+b.dataset.id]], i = w && b.querySelector('span > i'); if (i) i.textContent = i.textContent.replace(' · dealt with', '') + w; } };
     const row = (cls, name, text) => `<div><span class="mv-badge mv-lg-stud ${cls}"><i></i></span><b>${name}</b><i>${text}</i></div>`;
-    showSigns = on => { signed(on); const last = !legend.hidden && legend.querySelector('.mv-lg-grid > div:last-child'); if (last) last.insertAdjacentHTML('beforebegin', row('quiet', 'Quiet for now', 'Its enemy ran, and will be back.') + row('new', 'Something new', 'New offers, a new board, or an enemy back.')); }; }
+    showSigns = on => { signed(on); const last = !legend.hidden && legend.querySelector('.mv-lg-grid > div:last-child'); if (last) last.insertAdjacentHTML('beforebegin', row('quiet', 'Emptied', 'Its enemy is beaten. Someone else may take it.') + row('new', 'Something new', 'New offers, a new board, or a site held again.')); }; }
 
   // ---- the days a way takes this character (days(edge), given at mount or set later as view.days: a mount, a guide). It lies over learn(), whose own lines stay as they are ----
   { const learnt = learn; learn = () => { learnt(); const fn = o.days || view.days; if (fn) for (const w of ways) { const d = fn(w.edge); if (d !== w.edge.days) w.edge = Object.assign({}, w.edge, { days: d }); } }; }
@@ -755,9 +755,25 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     get selected() { return sel; }, get at() { return at; }, get centre() { return { x: cam.x, y: cam.y, z: cam.z }; }, get level() { return li; }, get levels() { return Z.slice(); }, get ready() { return !want.length && !anim && !trip && !fading && !dirty; }, get stats() { const r = m => ({ n: m.n, mean: m.n ? +(m.ms / m.n).toFixed(2) : 0, max: +m.max.toFixed(2) }); return { prepare: Math.round(P.ms), parts: P.parts, tiles: tiles.size, ground: r(meter.g), dark: r(meter.d), join: r(meter.join), draw: r(meter.draw), fog: r(meter.fog), learn: r(meter.learn), panel: r(meter.panel) }; }, resetStats() { for (const k in meter) meter[k] = { n: 0, ms: 0, max: 0 }; },
     look(x, y, level) { if (level != null) li = clamp(level, 0, Z.length - 1); cam.x = x; cam.y = y; cam.z = Z[li]; anim = null; hold(); zlab.textContent = LEVELS[Z.length - 1 === li && Z.length < 4 ? 3 : li]; redraw(); } };
   { const gone = view.destroy; Object.assign(view, { laws: on => laws(on), destroy() { root.removeEventListener('keydown', lawKeys); gone(); } }); Object.defineProperty(view, 'lawMode', { get: () => lawsOn }); }   // the view of the laws (above)
+  // ---- THE LIVING LAND, step 1 (ui/living-view.js): ink for the troubles the player knows of, drawn last on the overlay, and the rows the legend gains.
+  // ink(env) and legendMore() are given at mount or set later on the view, as dress and state are. These lie over over() and showSigns(), whose own lines stay as they are ----
+  { const plain = over, signs = showSigns; over = () => { plain(); const fn = o.ink || view.ink; if (fn) fn({ g: oc, SX, SY, z: cam.z, near: cam.z / Z[0], f: clamp(Math.pow(cam.z / Z[0], .55), .42, 1.15), vw, vh, W, P, K, along, site, radius, at }); };
+    // the grade of a land that the player knows to be one grade harder for now: landNow(site) → { grade, usual } or nothing
+    const laid = panel; panel = () => { laid(); const fn = o.landNow || view.landNow, now = fn && fn(hover || point || sel || site(at)); if (!now || !now.usual || now.grade === now.usual) return;
+      for (const r of side.querySelectorAll('.mv-row')) { const k = r.querySelector('span'), b = r.querySelector('b'); if (!k || !b || k.textContent !== 'The land is') continue; const g = b.querySelector('.mv-grade'), p = b.querySelector('.mv-pips'); r.className = 'mv-row d' + now.grade; if (g) g.textContent = DANGER[now.grade];
+        if (p) { p.className = 'mv-pips d' + now.grade; [...p.children].forEach((x, i) => { x.className = i < now.grade ? 'on' : ''; }); } b.insertAdjacentHTML('beforeend', `<i>usually ${DANGER[now.usual]}</i>`); } };
+    showSigns = on => { signs(on); const fn = o.legendMore || view.legendMore, last = fn && !legend.hidden && legend.querySelector('.mv-lg-grid > div:last-child'); if (last && !legend.querySelector('.lv-lg')) last.insertAdjacentHTML('beforebegin', fn()); }; }
   learn(); size(); li = clamp(o.level | 0, 0, Z.length - 1); cam.z = Z[li]; { const s = site(at); cam.x = s.x; cam.y = s.y; hold(); } zlab.textContent = LEVELS[Z.length - 1 === li && Z.length < 4 ? 3 : li]; panel(); redraw(); if (o.realmMode) realms(true);
   if (document.fonts && document.fonts.load) Promise.all(['600 12px Cinzel', '400 12px Cinzel', 'italic 400 12px Spectral'].map(f => document.fonts.load(f))).then(() => { if (dead) return; for (const k of [...tiles.keys()]) if (k[0] !== 'd') tiles.delete(k); redraw(); }, () => {});   // the names of rivers and lakes are in the ground: paint it again in the right hand
   return view; }
+
+// ---- THE LIVING LAND, step 1: a world laid over another (W.base: the same ground, with sites or the realm of a land changed; troubles.js) ----
+// What prepare() makes goes by the ground, the roads and where the sites stand, never by what a site holds. So a world laid over another takes what was
+// prepared for its base, or for an earlier world with the same cells, and is not prepared again. This lies over prepare(), whose own lines stay as they are.
+{ const prepared = prepare, CELLS = new WeakMap();
+  prepare = function (W, cfg) { let P = READY.get(W); if (P || !W || !W.base) { if (!P) { P = prepared(W, cfg); if (W && W.cells) CELLS.set(W.cells, P); } return P; }
+    const same = W.cells === W.base.cells ? prepared(W.base, cfg) : CELLS.get(W.cells); if (same && same.W.edges === W.edges && same.W.sites.length === W.sites.length) P = Object.assign({}, same, { W }); else { P = prepared(W, cfg); CELLS.set(W.cells, P); return P; }
+    READY.set(W, P); return P; }; }
 
 const api = { mount, ground, GLYPH, SIGN, DANGER, PRIZE, WAY, tools: { chaikin, lengths, along } };   // tools: for world.test.js, which holds the lines of ui/map-roads.js against the world
 api.TINT = TINT;   // the colours of the realms, for a page that names a realm beside the map

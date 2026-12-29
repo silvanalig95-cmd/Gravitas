@@ -286,3 +286,16 @@ On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswa
   (`.mv-where`, map-roads.js) is not shown in the game (`.rv-map .mv-where` in run-view.css); the crossing of a border is still said
   for a moment in the middle of the map.
 
+
+## The living land on the screens (living-view.js, living-view.css)
+
+The rules are in `../troubles.js`, the numbers and words in `../data/troubles.js`, and `../MAP.md` ("The living land") says what they do. `living-view.js` draws all of it. `run-view.js` and `map-view.js` call into it from one marked block each; nothing here opens a sheet of its own.
+
+- **One symbol for each kind of trouble**, wherever it is named: a banner (war), a bell (fever), a sickle (failed harvest), a pavilion (fair). They are icons of the Kit (`t-war`, `t-fever`, `t-harvest`, `t-fair`; also `t-word` for tidings, `t-gate` for a shut gate, `t-site` for news of a site), drawn filled, in the colour of their kind (`--t-war`, `--t-fever`, `--t-dearth`, `--t-good`).
+- **Tidings on a sheet** (`LivingView.sheet`). A town, a village and an inn that stands alone carry one block, “Tidings heard here”, above their services: at most 4 lines (`Run.Troubles.lines`), the new and the near first, each with how far and how old. A rumour stands in italics and names no place. What comes next is not on the sheet: it is in the hover text of the line and in the Journal.
+- **The Journal** (`LivingView.journal`) has a section “Tidings” above “Favour”: every tiding, marked Rumour, Report or Seen, with where and on what day it was learned, and for a report or a sighting what comes next with its numbers.
+- **A shut town** is a sheet of the usual kind (“What happened”) with the symbol of its trouble over the title. So is a town in ruins and a village left empty.
+- **The panel of the map** (`LivingView.describe`) adds one note for each trouble the player knows of in the land of the chosen site: its stage, what it does there, and what comes next. A land known to be one grade harder shows that grade, and “usually …” under it (`mapView.landNow`).
+- **Ink on the map** (`LivingView.ink`, called by the map after its own overlay as `view.ink(env)`): for every trouble known by report or by sight, a ring at each place it holds (spiked: a siege · dotted outer ring: a gate shut · dashed: fever, a fair · a cross: in ruins or empty · a banner: taken), a dashed road with an arrow for a host on the march, and one label with the symbol, the stage and how old the word is. Far out the label is the symbol alone. A rumour draws nothing.
+- **The legend** gains the four symbols (`view.legendMore`).
+- **A world laid over another.** When the player learns that folk have settled a site or that a land has changed hands, `Run.world(S)` is another object and the map is mounted again. `prepare()` in `map-view.js` takes what was prepared for the same ground, so this is quick when only sites changed; when a land changed hands the borders are prepared anew.

@@ -2,7 +2,9 @@
 // Input while a card is flying: one click plays the next card, one Space ends the round, a drag can begin, a double click plays one card only,
 // and a Space during the enemy's turn only skips it.
 const { chromium } = require('playwright'); const path = require('path');
-async function press(p, re) { for (const x of await p.$$('button')) if (re.test((await x.innerText()).trim())) { await x.click(); return true; } return false; }
+// A button is pressed where it stands on the screen, as a player does it: a screen that draws itself anew puts another button at the same place, and an element held on to would be gone.
+// On a loaded machine the button may still be on its way in, so it is looked for until it is shown (3 s at most)
+async function press(p, re) { for (let i = 0; i < 30; i++) { const at = await p.evaluate(([src, fl]) => { const re = new RegExp(src, fl), x = [...document.querySelectorAll('button')].find(b => b.offsetParent && re.test(b.innerText.trim())); if (!x) return null; const r = x.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [re.source, re.flags]); if (at) { await p.mouse.click(...at); return true; } await p.waitForTimeout(100); } return false; }
 let bad = 0; const say = (ok, what, more) => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', what, more == null ? '' : more); };
 async function main() {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1600, height: 900 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));

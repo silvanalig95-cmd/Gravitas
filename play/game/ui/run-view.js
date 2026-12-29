@@ -705,6 +705,13 @@ function start(el, opts) {
   root.addEventListener('keydown', e => { if (mapView && !mapFree()) e.stopImmediatePropagation(); });
   mapEl.addEventListener('click', e => { const b = e.target.closest('[data-rv]'); if (b && !b.disabled) act(b.dataset.rv); });
   let sizing = 0; root.addEventListener('resize', () => { clearTimeout(sizing); sizing = setTimeout(() => { if (over0) fitTo(over0); if (!fight) render(); }, 90); });
+  // ---- THE LIVING LAND, step 1 (ui/living-view.js): the tidings of a town, a village or an inn on its sheet, the Tidings of the Journal, what is known of a land's troubles in the panel of the map,
+  // and ink on the map. These lie over modal(), planList(), describe() and showMap(), whose own lines stay as they are ----
+  { const LV = root.LivingView; if (LV && R.Troubles) { const laid = modal, listed = planList, told = describe, shown = showMap;
+      modal = () => { const h = laid(), M = S && S.modal; return h && M && S.map && onMap() ? LV.sheet(R, S, M, h) : h; };
+      planList = (mode, P) => { const h = listed(mode, P); return mode === 'board' || !S || !S.map || !onMap() ? h : LV.journal(R, S, h); };
+      describe = s => { const out = told(s); return S && S.map && onMap() ? LV.describe(R, S, s, out) : out; };
+      showMap = () => { shown(); if (mapView && !mapView.ink) { mapView.ink = env => { if (S && S.map) LV.ink(R, S, env); }; mapView.legendMore = () => LV.legend(); mapView.landNow = s => { const v = S && S.map && R.know(S, s.id) >= 1 ? R.sight(S, s.id) : null; return v && v.land && v.land.usual ? { grade: v.land.grade, usual: v.land.usual } : null; }; mapView.refresh(); } }; } }
   render();
   return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }

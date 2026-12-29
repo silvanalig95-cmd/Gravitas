@@ -203,6 +203,8 @@ const NEEDS = { knowtools: d => d.bound >= 4, wellwornkit: d => d.gear >= 3, tig
 // Spit Blood: the bot cannot weigh Health now against Effort next round (nor can it for Bide), so it leaves the card. Narrow Ground answers enemies that play two cards a round, and the bot cannot know whom it will meet.
 { const runStep0 = runStep; runStep = function (S, r, bot) { const M = S.modal; if (S.fight || !M || M.kind !== 'cards' || !M.cards.some(c => NEEDS[c.id])) return runStep0(S, r, bot);
     const d = deckFacts(S), rate2 = c => rate(c) - (NEEDS[c.id] && !NEEDS[c.id](d) ? 5 : 0); let b = 0; M.cards.forEach((c, i) => { if (rate2(c) > rate2(M.cards[b])) b = i; }); return R.takeCard(S, S.me.deck.length > 24 && rate2(M.cards[b]) < 4 ? null : b); }; }
+// ---- the living land (troubles.js): a bot does not walk to a town whose gate is shut, or that is sacked or empty. It needs no other cleverness: troubles are met as they come ----
+{ const toward0 = toward; toward = function (S, avoid) { const T = R.Troubles; return toward0(S, T && S.map ? id => !!(avoid && avoid(id)) || (R.know(S, id) >= 2 && T.closed(S, id)) : avoid); }; }
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');

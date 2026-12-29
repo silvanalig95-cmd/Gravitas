@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="ui/fight-view.css">
 <link rel="stylesheet" href="ui/run-view.css">
 <link rel="stylesheet" href="ui/map-view.css">
+<link rel="stylesheet" href="ui/living-view.css">
 <style>
   html, body { height: 100%; overflow: hidden; }
   #app { position: fixed; inset: 0; overflow: hidden; background: var(--stage); }
@@ -23,6 +24,8 @@
 <div id="app"></div>
 <button type="button" id="full" title="Full screen (F)" aria-label="Full screen" hidden><svg viewBox="0 0 16 16"><path class="in" d="M1.5 6V1.5H6M10 1.5H14.5V6M14.5 10V14.5H10M6 14.5H1.5V10"/><path class="out" d="M6 1.5V6H1.5M14.5 6H10V1.5M10 14.5V10H14.5M1.5 10H6V14.5"/></svg></button>
 <script src="fight.js"></script>
+<script src="data/troubles.js"></script>
+<script src="troubles.js"></script>
 <script src="run.js"></script>
 <script src="data/game.js"></script>
 <script src="ui/kit.js"></script>
@@ -31,6 +34,7 @@
 <script src="land.js"></script>
 <script src="data/world-map.js"></script>
 <script src="ui/map-roads.js"></script>
+<script src="ui/living-view.js"></script>
 <script src="ui/map-view.js"></script>
 <script src="ui/run-view.js"></script>
 <!-- The finished pictures the Art Studio has delivered so far: this file lists them (window.GRAVITAS_FINAL). The game runs without it. -->
@@ -51,7 +55,7 @@ if (window.World && World.deal && World.load && window.Land && window.MapView &&
 Kit.config({ art }).finals(window.GRAVITAS_FINAL, ART + 'final/');
 // A saved run names cards and enemies by id. A build with other ids cannot read it, so each set of ids keeps its saves apart.
 const STAMP = (() => { let h = 5381; for (const ch of Object.keys(Fight.CARDS).sort().join() + '|' + Object.keys(Fight.FOES).sort().join()) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); })();
-const KEY = v => `gravitas.run.v${v}.${STAMP}`, NOW = 4, BEFORE = [1, 2, 3];
+const KEY = v => `gravitas.run.v${v}.${STAMP}`, NOW = 5, BEFORE = [1, 2, 3, 4];
 // One look per thing for a whole run: where a thing has several finished pictures, the run's seed chooses among them (Kit.look). A run is
 // saved the moment it starts or is taken up again, so that is where the kit learns the seed; the title screen, which asks whether a
 // run is kept, shows the main pictures.

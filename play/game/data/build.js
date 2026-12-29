@@ -111,6 +111,16 @@ const VO = require('../../../design/cards/voices.js');
   for (const id of Object.keys(VO.FOES)) if (!foes[id]) notes.push(`voices.js: “${id}” is no enemy of this build.`);
   for (const h of HEROES) { const v = VO.HEROES[h]; if (!v) { broken.push(`voices.js: no lines for the character “${h}”.`); continue; } set(h, v, VO.HERO_OCCASIONS); for (const k of VO.HERO_OCCASIONS) if (!(v[k] || []).length) broken.push(`voices.js, ${h}: no line for “${k}”.`); } }
 
+// ---- THE LIVING LAND, step 1 (data/troubles.js, written by hand and loaded as it is): its enemies and its lines are checked against this build ----
+// Checked here: the people of a trouble are enemies of the role their site asks for; an enemy with a line of its own for meeting again can break and run; such a line keeps the rules of every voice line.
+{ const TD = require('./troubles.js'), NUMBER = /\d|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand)\b/i, ROLE = { fight: 'ordinary', elite: 'gatekeeper' };
+  for (const [k, K] of Object.entries(TD.KINDS)) for (const [role, l] of Object.entries(K.people)) for (const id of l) { if (!foes[id]) broken.push(`data/troubles.js, ${k}: “${id}” is no enemy of this build.`); else if (foes[id].role !== ROLE[role]) broken.push(`data/troubles.js, ${k}: “${id}” is ${foes[id].role}, and stands among the enemies of a ${role} site.`); }
+  const line = (who, t) => { const at = `data/troubles.js, met again, ${who}: “${t}”`; if (typeof t !== 'string' || !t.trim()) return broken.push(`${at} is not a line.`); const n = t.replace(/[*.,!?…:]/g, ' ').trim().split(/\s+/).length;
+    if (n > 14) broken.push(`${at} has ${n} words (12 or so at most).`); if (NUMBER.test(t)) broken.push(`${at} states a number.`); if (t.includes('*') && !/^\*[^*]+\*$/.test(t)) broken.push(`${at}: a described sound is the whole line between two stars.`); if (/['"]/.test(t)) broken.push(`${at} has a straight quote mark.`); };
+  for (const t of TD.AGAIN.pool) line('any enemy', t); for (const t of TD.AGAIN.beast) line('a beast', t);
+  for (const [id, l] of Object.entries(TD.AGAIN.own)) { if (!foes[id]) broken.push(`data/troubles.js, met again: “${id}” is no enemy of this build.`); else if (!foes[id].breakAt) notes.push(`data/troubles.js, met again: “${id}” never breaks, so its line is never said.`); for (const t of l) line(id, t); }
+  for (const sub of TD.SLOTS.folk) if (!(require('../land.js').sorts || {})[sub]) broken.push(`data/troubles.js: peaceful folk open “${sub}”, which is no sort of service (land.js).`); }
+
 // ---- write ----
 const data = { made: null, heroes, schools, cards, foes, places, events, terms, gear, followers, traits, services, prices: SH.PRICES, keywords, glossary };
 data.voices = { pools: VO.POOLS, heroes: Object.fromEntries(HEROES.map(h => [h, VO.HEROES[h] || {}])) };   // given to the fight rules by install()
