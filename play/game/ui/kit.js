@@ -318,7 +318,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
   for (const p of x.parts || []) switch (p.from) {
     case 'might': case 'finesse': case 'wits': case 'presence': add(`${p.from[0].toUpperCase() + p.from.slice(1)} ${p.of}`, p.n); break;
     case 'gear': add('Your gear', p.n); break;
-    case 'level': { const m = who === 'foe' && fight && fight.foe.hitMod || 0; if (p.n - m) add('The enemy’s strength in this land', p.n - m); if (m) add('This enemy’s own', m); break; }
+    case 'level': { const m = who === 'foe' && fight && fight.foe.hitMod || 0; if (p.n - m) add('The enemy’s strength in this ' + (S && S.g && !S.map ? 'stretch' : 'land'), p.n - m); if (m) add('This enemy’s own', m); break; }
     case 'weak': add(who === 'foe' ? 'The enemy is Weakened' : 'You are Weakened', p.n); break;
     case 'chain': add(`${some(fight ? fight.turn.attacks : 0, 'attack')} you made this round`, p.n); break;
     case 'edge': if (who === 'foe') add(p.n > 0 ? 'The enemy grew stronger in this fight' : 'Lowered for the rest of this fight', p.n);

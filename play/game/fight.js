@@ -393,6 +393,12 @@ function nextRound(S) { const F = S.fight, N = F.nx, k = S.me.kit || {}; F.round
   if (term(S, 'foresee') || F.pw.foresee) F.ahead = look(S, Math.max(F.pw.foresee || 0, term(S, 'foresee', 0) - F.round)); else if (F.ahead) F.ahead = F.ahead.length > 1 ? look(S, F.ahead.length - 1) : null;
   const h = term(S, 'hand', RULES.hand) + N.draw; draw(S, term(S, 'keepHand') ? Math.min(h, Math.max(0, 8 - F.hand.length)) : Math.max(0, h - F.hand.length)); }
 
+// gauntlet: terms.pace n: the enemy draws n cards more each round, for the whole fight. Among so many cards none is shown three times in one round: a card the enemy already drew this round
+// gauntlet: (twice, or once where it is at hand too and may still be chosen) goes back under another one of its deck. The lines above stay as they are; without the term nothing here does anything.
+{ const shows = reveal, draws = foeDraw, enough = (f, c) => f.shown.filter(x => x.id === c.id).length >= (handOf(f.id).includes(c.id) ? 1 : 2);   // gauntlet:
+  reveal = function (S) { const f = S.fight.foe, n = term(S, 'pace', 0); if (n && !f.paced) { f.paced = true; f.pace += n; } return shows(S); };   // gauntlet:
+  foeDraw = function (S) { const f = S.fight.foe, c = draws(S); if (!term(S, 'pace', 0) || !c || !enough(f, c)) return c; for (const l of [f.draw, f.discard]) for (let i = l.length - 1; i >= 0; i--) if (!enough(f, l[i])) { const d = l[i]; l[i] = c; return d; } return c; }; }   // gauntlet:
+
 // everything that happens when the round ends, up to the next one
 function settle(S) { const F = S.fight, f = F.foe; stand(S); if (F.done) return; for (const c of F.hand.slice()) if (def(c).unplayed) for (let i = 0; i < (F.pw.still ? 2 : 1) && !F.done; i++) run(S, 'me', c, def(c).unplayed);
   let attacked = false; if (!f.stalled) for (const c of f.shown) { if (F.done) return; if (c.gone) continue; const K = def(c), hit = strikes(S, c, true); say(S, 'foeplay', { id: c.id }); if (hit && !ranged(c)) attacked = true; if (f.bleed && hit) { lose(S, 'foe', f.bleed, 'bleed'); f.bleed = F.turn.salt ? f.bleed : Math.max(half(f.bleed), F.pw.bleedBy ? f.bleed - F.pw.bleedBy : 0); check(S); if (F.done) return; } if (hit && !ranged(c) && F.pw.caltrops) { lose(S, 'foe', F.pw.caltrops, 'caltrops'); check(S); if (F.done) return; } run(S, 'foe', c, (K.fx || []).filter(e => e[0] !== 'guard')); }

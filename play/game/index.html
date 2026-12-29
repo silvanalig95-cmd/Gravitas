@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="ui/kit.css">
 <link rel="stylesheet" href="ui/fight-view.css">
 <link rel="stylesheet" href="ui/run-view.css">
+<link rel="stylesheet" href="ui/gauntlet-view.css"><!-- gauntlet: -->
 <link rel="stylesheet" href="ui/map-view.css">
 <link rel="stylesheet" href="ui/living-view.css">
 <style>
@@ -37,6 +38,8 @@
 <script src="ui/living-view.js"></script>
 <script src="ui/map-view.js"></script>
 <script src="ui/run-view.js"></script>
+<script src="gauntlet.js"></script><!-- gauntlet: the rules of the mode without a map -->
+<script src="ui/gauntlet-view.js"></script><!-- gauntlet: its screens -->
 <!-- The finished pictures the Art Studio has delivered so far: this file lists them (window.GRAVITAS_FINAL). The game runs without it. -->
 <script src="../../art/final/manifest.js" onerror="void 0"></script>
 <script>
@@ -65,6 +68,8 @@ const store = { clear() { for (const v of BEFORE) try { localStorage.removeItem(
 const keptNow = () => { try { const s = JSON.parse(localStorage.getItem(KEY(NOW)) || 'null'); return s && s.v === NOW && s.map && Run.D.heroes[s.me && s.me.hero] ? s : null; } catch (e) { return null; } };
 const saves = { v: NOW, load() { if (!(window.GAME && GAME.state)) Kit.look(null); return keptNow(); }, save(S) { Kit.look(S.seed); try { localStorage.setItem(KEY(NOW), JSON.stringify(S)); } catch (e) { /* no storage here */ } }, clear() { try { localStorage.removeItem(KEY(NOW)); } catch (e) { /* nothing to clear */ } },
   old() { return BEFORE.some(v => { try { const s = JSON.parse(localStorage.getItem(KEY(v)) || 'null'); return !!(s && s.v === v && !s.over); } catch (e) { return false; } }); } };
+// gauntlet: a run without a map lies in a slot of its own, so that both can be kept (ui/gauntlet-view.js sends each run to its slot)
+if (window.GauntletView) saves.gauntlet = GauntletView.slot(`gravitas.gauntlet.v1.${STAMP}`, NOW, s => !!Run.D.heroes[s.me && s.me.hero]);
 // The run as it stands is written down when the page is left, so that a reload in the middle of a run, or of a fight, comes back to where it was.
 const keep = () => { const S = window.GAME && GAME.state; if (!S || S.over) return; saves.save(S); };
 window.addEventListener('pagehide', keep);
@@ -73,6 +78,7 @@ const hot = window.claude && window.claude.hot;
 function start(kept) { window.GAME = RunView.start(document.getElementById('app'), { data, art, store, saves, starts, fast: new URLSearchParams(location.search).get('fast') === '1' });
   // a run handed over is taken up where it stood, in the middle of a fight too
   const run = kept && kept.stamp === STAMP && kept.run, fits = run && !run.over && run.v === NOW && run.map && Run.D.heroes[run.me && run.me.hero];
+  if (run && run.g && !run.over && run.v === NOW && window.Gauntlet && Run.D.heroes[run.me && run.me.hero]) { try { GAME.state = run; } catch (e) { GAME.state = null; } return; }   // gauntlet: a run without a map is handed over too
   if (fits) { try { GAME.state = run; } catch (e) { GAME.state = null; } } }
 // A fight to try, named in the address: ?try=<enemy id>&hero=<character id>&lvl=<0 to 9>&add=<card ids, with commas>. A new character is put straight
 // into a fight with that enemy. Nothing of it is saved, and the run kept on this device is left as it is: open the page without `try` to go back to it.

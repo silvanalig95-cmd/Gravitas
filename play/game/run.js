@@ -59,6 +59,7 @@ function drawCards(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], C = F
   const ids = Object.keys(C).filter(id => { const K = C[id]; return K.type !== 'burden' && !K.bound && !K.enemy && K.tier >= lo && K.tier <= hi && inSchool(S, K, o.school) && (!o.type || K.type === o.type) && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)) && !fullOf(S, id); });
   return drawN(S, ids, o.n || 3, id => Math.max(.5, odds[Math.min(4, C[id].tier + lift)] || 0) * (C[id].school === 'common' ? .6 : 1)).map(id => ({ id })); }
 function drawGear(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], odds = ODDS[band(S)], worn = Object.values(S.me.gear);
+  if (S.g) worn.push(...(D.mapOnly || []));   // gauntlet: gear that does something only on the map is not offered in a run without one
   const ids = Object.keys(D.gear).filter(id => { const G = D.gear[id]; return G.tier >= lo && G.tier <= hi && (!o.slot || G.slot === o.slot) && !worn.includes(id) && !G.wants && !G.unique; }); return drawN(S, ids, o.n || 2, id => Math.max(.5, odds[D.gear[id].tier] || 0)); }
 const cardPrice = c => D.prices.card[Fight.def(c).tier] + (c.up ? 8 : 0);
 
