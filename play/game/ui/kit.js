@@ -592,15 +592,34 @@ function stone() { if (stoned) return; stoned = true; if (typeof document === 'u
       for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) g.fillRect(x + dx, y + dy, z, z); }
     document.documentElement.style.setProperty('--tx-stone', `url(${c.toDataURL('image/png')})`); } catch (e) {} }
 // The gem sits in a notch of the border: the inner rule lifts into a point over it, and the stone hangs into the channel between the rules.
-// The stone grows with the rarity. A legendary adds two studs on the rule; a mythic is set with three stones.
+// Each rarity has a stone of its own cut, and it grows with the rarity: a common card has a plain iron stud, an uncommon one a stone of four
+// facets, a rare one a table cut into it, a legendary one a star of eight with two studs on the rule, and a mythic one three opals.
 function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
   const stone = (x, h, off, cls) => { const cy = base - h, pk = r2(cy - h - off), f = r2(18.5 - pk);
     return { f, mask: `<path class="s-mask" d="M${r2(x - f + .5)} 19.4V18L${x} ${r2(pk - .3)}L${r2(x + f - .5)} 18V19.4Z"/>`, bez: `<path class="s-bez" d="M${r2(x - f)} 18.5L${x} ${pk}L${r2(x + f)} 18.5"/>`,
-      gem: `<g class="s-gem ${cls || ''}"><path class="g1" d="M${x} ${cy - h}L${x - h} ${cy}H${x}Z"/><path class="g2" d="M${x} ${cy - h}L${x + h} ${cy}H${x}Z"/><path class="g3" d="M${x - h} ${cy}L${x} ${cy + h}V${cy}Z"/><path class="g4" d="M${x + h} ${cy}L${x} ${cy + h}V${cy}Z"/></g>` }; };
+      gem: `<g class="s-gem ${cls || ''}">${cut(x, cy, h, cls)}</g>` }; };
+  const four = (x, cy, h) => `<path class="g1" d="M${x} ${cy - h}L${x - h} ${cy}H${x}Z"/><path class="g2" d="M${x} ${cy - h}L${x + h} ${cy}H${x}Z"/><path class="g3" d="M${x - h} ${cy}L${x} ${cy + h}V${cy}Z"/><path class="g4" d="M${x + h} ${cy}L${x} ${cy + h}V${cy}Z"/>`;
+  const dia = (x, cy, h, c) => `<path class="${c}" d="M${x} ${r2(cy - h)}L${r2(x + h)} ${cy}L${x} ${r2(cy + h)}L${r2(x - h)} ${cy}Z"/>`;
+  const cut = (x, cy, h, cls) => { if (t === 0) return dia(x, cy, h, 'g4') + dia(x, cy, h - 1.1, 'g0') + `<path class="gl" d="M${r2(x - h + 1.9)} ${cy}L${x} ${r2(cy - h + 1.9)}"/>`;
+    if (t === 1 || cls) return four(x, cy, h) + (cls ? '' : `<path class="gl" d="M${r2(x - h + 1.4)} ${cy}L${x} ${r2(cy - h + 1.4)}"/>`);
+    const k = r2(h * .5); if (t === 2) return four(x, cy, h) + dia(x, cy, k, 'gt') + `<path class="gl" d="M${r2(x - k + .6)} ${cy}L${x} ${r2(cy - k + .6)}"/>`;
+    // a star of eight: from the middle, light and dark by turns
+    const o = [[0, -h], [h / 2, -h / 2], [h, 0], [h / 2, h / 2], [0, h], [-h / 2, h / 2], [-h, 0], [-h / 2, -h / 2]].map(([a, b]) => [r2(x + a), r2(cy + b)]), tone = ['g1', 'g3', 'g2', 'g4', 'g3', 'g4', 'g2', 'g1'];
+    return o.map((p, i) => { const q = o[(i + 1) % 8]; return `<path class="${tone[i]}" d="M${x} ${cy}L${p[0]} ${p[1]}L${q[0]} ${q[1]}Z"/>`; }).join('') + dia(x, cy, r2(h * .34), 'gt'); };
   const stud = x => `<path class="s-stud" d="M${r2(x)} 16l2.5 2.5l-2.5 2.5l-2.5 -2.5Z"/>`;
-  const m = stone(cx, [5.5, 5.5, 6.5, 7.5, 8][t], 4.24), parts = [m];
+  const m = stone(cx, [4.6, 5.6, 6.8, 8, 8.4][t], 4.24), parts = [m];
   if (t === 4) { const d = m.f + 11.5; parts.push(stone(r2(cx - d), 4, 3.54, 'side'), stone(r2(cx + d), 4, 3.54, 'side')); }
   return `<svg class="c-set" viewBox="0 -4 64 28" width="64" height="28">${parts.map(p => p.mask).join('')}${parts.map(p => p.bez).join('')}${t === 3 ? stud(cx - m.f - 7) + stud(cx + m.f + 7) : ''}${parts.map(p => p.gem).join('')}</svg>`; }
+
+// The line under a card's name. Cards are shown at any size and place, so a line of one point falls between two rows of screen pixels on some cards and
+// looks thicker there. Once cards have been drawn and stand still, each line is made as high as whole screen pixels and moved by less than one onto them.
+let crispT = 0;
+function crisp() { const px = root.devicePixelRatio || 1, l = [];
+  for (const el of document.querySelectorAll('.fF .c-bar')) { const w = el.offsetWidth, box = el.closest('.cw') || el.closest('.fF'), r = w ? el.getBoundingClientRect() : null, z = r ? r.width / w : 0; if (z > .2) l.push([el, z, box.getBoundingClientRect().top, r.bottom]); }
+  // inside the card a box is painted on whole points (at: where the line is painted); the card's own size and place come on top of that
+  for (const [el, z, from, bottom] of l) { const at = from + Math.round((bottom - from) / z - 3) * z, n = Math.max(1, Math.round(z * px - .25)); el.style.setProperty('--lh', (n / px / z).toFixed(4)); el.style.setProperty('--ly', ((Math.round(at * px) / px - at) / z).toFixed(4) + 'px'); } }
+const crispSoon = () => { if (typeof document === 'undefined' || !document.querySelectorAll) return; clearTimeout(crispT); crispT = setTimeout(() => root.requestAnimationFrame(crisp), 240); };
+if (typeof document !== 'undefined' && root.addEventListener) root.addEventListener('resize', crispSoon);
 
 // everything a card shows, worked out once: used by the card and by what stands beside it
 // The words are the rules' own (Fight.text): numbers as they stand now, marked where they stand higher or lower than usual. Nothing is reckoned here.
@@ -699,7 +718,7 @@ const KIND_WORD = { attack: 'attack', guard: 'guard card', trick: 'trick', curse
 // The Stone Rite (design/cards/stone-rite.js): two kinds of card that stand on the field, the words that go with them, and what its numbers count
 Object.assign(TYPE, { rite: ['Rite', 'rite'], ally: ['Ally', 'ally'] }); Object.assign(KIND_WORD, { rite: 'rite', ally: 'ally' }); Object.assign(ALIAS, { rites: 'rite', release: 'released', releasing: 'released', allies: 'ally' });
 Object.assign(COUNTED, { riteRounds: n => some(n, 'round') + ' your Rite has stood', field: n => `${n} of your Rite and your Ally on the field`, foeLost: n => `${n} Health the enemy has lost this round` });
-function card(ref, S, o) { o = o || {}; stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
+function card(ref, S, o) { o = o || {}; stone(); crispSoon(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
   const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + (K.pic || I.c.id) : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
