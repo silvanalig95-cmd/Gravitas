@@ -68,6 +68,140 @@
         "saved": "png",
         "for": "card/cleanstroke"
       }
+    },
+    "figure/hero/crone__1557812753": {
+      "file": "figure/hero/crone__1557812753.png",
+      "for": "hero/crone",
+      "name": "The Crone",
+      "class": "figure",
+      "size": [
+        768,
+        1152
+      ],
+      "setAside": "2026-12-29T08:55:29Z",
+      "from": "hero/crone",
+      "note": "",
+      "makeCard": false,
+      "makeCardNote": "",
+      "suggestions": [],
+      "record": {
+        "seed": 1557812753,
+        "prompt": "dark_fantasy_illustration A full-length view of an old woman, a small bent crone with a brown deeply lined face and one pale clouded eye, a white linen headcloth tied under her chin, in a dark olive wool gown and a patched shawl, a crooked blackthorn stick in her right hand, standing at the low door of a turf-roofed hut at the edge of a marsh, with reeds and still black water dim behind her under a sour pale yellow evening sky with low mist. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Knowing, sour, and patient: she has seen how this ends. Flat yellow light from the left, and one rushlight burning in the dark doorway. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+        "subject": "an old woman, a small bent crone with a brown deeply lined face and one pale clouded eye, a white linen headcloth tied under her chin, in a dark olive wool gown and a patched shawl, a crooked blackthorn stick in her right hand",
+        "setting": "standing at the low door of a turf-roofed hut at the edge of a marsh, with reeds and still black water dim behind her under a sour pale yellow evening sky with low mist",
+        "mood": "Knowing, sour, and patient: she has seen how this ends. Flat yellow light from the left, and one rushlight burning in the dark doorway.",
+        "model": "flux1-dev",
+        "files": {
+          "unet_name": "flux1-dev.safetensors",
+          "clip_name1": "t5xxl_fp16.safetensors",
+          "clip_name2": "clip_l.safetensors",
+          "vae_name": "ae.safetensors"
+        },
+        "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+        "loraStrength": 0.9,
+        "settings": {
+          "steps": 28,
+          "cfg": 1,
+          "guidance": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple"
+        },
+        "paint": [
+          768,
+          1152
+        ],
+        "for": "hero/crone",
+        "painted": "2026-12-29T08:05:01Z",
+        "keep": [
+          768,
+          1152
+        ],
+        "original": [
+          768,
+          1152
+        ],
+        "whole": false,
+        "cut": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "kept": [
+          0,
+          0,
+          768,
+          1152
+        ],
+        "saved": "png"
+      }
+    },
+    "figure/hero/sergeant__2362430825": {
+      "file": "figure/hero/sergeant__2362430825.png",
+      "for": "hero/sergeant",
+      "name": "The Sergeant",
+      "class": "figure",
+      "size": [
+        768,
+        1152
+      ],
+      "setAside": "2026-12-29T08:55:16Z",
+      "from": "hero/sergeant",
+      "note": "",
+      "makeCard": false,
+      "makeCardNote": "",
+      "suggestions": [],
+      "record": {
+        "seed": 2362430825,
+        "prompt": "dark_fantasy_illustration A full-length view of a grizzled sergeant of spearmen, a stocky grey-bearded man, bareheaded, in a dark red quilted coat under a dented steel breastplate, a round shield on his left arm, a short heavy sword held low in his right hand, his mouth open, calling an order, standing before a row of patched campaign tents, with stacked spears and a smoking cook-fire dim behind him under a cold pink dawn sky with thin streaks of cloud. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Loud, tired, and in charge: twenty years of other men's wars. Cold early light from the left, on the breastplate and the rim of the shield. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+        "subject": "a grizzled sergeant of spearmen, a stocky grey-bearded man, bareheaded, in a dark red quilted coat under a dented steel breastplate, a round shield on his left arm, a short heavy sword held low in his right hand, his mouth open, calling an order",
+        "setting": "standing before a row of patched campaign tents, with stacked spears and a smoking cook-fire dim behind him under a cold pink dawn sky with thin streaks of cloud",
+        "mood": "Loud, tired, and in charge: twenty years of other men's wars. Cold early light from the left, on the breastplate and the rim of the shield.",
+        "model": "flux1-dev",
+        "files": {
+          "unet_name": "flux1-dev.safetensors",
+          "clip_name1": "t5xxl_fp16.safetensors",
+          "clip_name2": "clip_l.safetensors",
+          "vae_name": "ae.safetensors"
+        },
+        "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+        "loraStrength": 0.9,
+        "settings": {
+          "steps": 28,
+          "cfg": 1,
+          "guidance": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple"
+        },
+        "paint": [
+          768,
+          1152
+        ],
+        "for": "hero/sergeant",
+        "painted": "2026-12-29T08:05:39Z",
+        "keep": [
+          768,
+          1152
+        ],
+        "original": [
+          768,
+          1152
+        ],
+        "whole": false,
+        "cut": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "kept": [
+          0,
+          0,
+          768,
+          1152
+        ],
+        "saved": "png"
+      }
     }
   }
 }
