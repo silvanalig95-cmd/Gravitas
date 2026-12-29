@@ -410,6 +410,11 @@ function pump() { BAKE.raf = 0; BAKE.spent = 0; const l = [...BAKE.wait]; BAKE.w
 function toned(r, level) { const key = String(level), f = TONES[key]; if (!f) return r.img; r.tones = r.tones || {}; if (r.tones[key]) return r.tones[key];
   const t0 = root.performance.now(), w = r.img.naturalWidth, h = r.img.naturalHeight, s = Math.min(1, 1280 / Math.max(w, h)), c = blank(w * s, h * s), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(r.img, 0, 0, c.width, c.height); f(g); r.tones[key] = c;
   const ms = root.performance.now() - t0; BAKE.spent += ms; BAKE.n++; BAKE.ms += ms; BAKE.most = Math.max(BAKE.most, ms); if (!BAKE.raf) BAKE.raf = root.requestAnimationFrame(pump); return c; }
+// A picture shown much smaller than it was painted is made smaller by halves, and each half is kept: a browser that shrinks it in one step may
+// skip most of its points, and a painting then looks like coarse pixels. k: how large it is wanted, as a part of its full size.
+function smaller(r, key, src, k) { r.half = r.half || {}; const l = r.half[key] = r.half[key] && r.half[key][0] === src ? r.half[key] : [src]; let i = 0;
+  while (k <= .5 && Math.min(l[i].width, l[i].height) > 48) { if (!l[i + 1]) { const c = blank(l[i].width / 2, l[i].height / 2), g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'medium'; g.drawImage(l[i], 0, 0, c.width, c.height); l[i + 1] = c; } i++; k *= 2; }
+  return l[i]; }
 const toneOf = cv => cv.dataset.tone != null && cv.dataset.tone !== '' ? cv.dataset.tone : cv.dataset.fx === 'dusk' ? 'g' : CFG.tone;
 // A finished picture takes its field. The figure it stands in becomes a panel (kit.css). The canvas holds the picture whole (or, in a
 // frame that showed the head of a pixel figure, its head and shoulders), no larger than the screen needs; data-flip="1" mirrors it.
@@ -423,7 +428,7 @@ function finish(cv, f) { const r = load(f.src), box = cv.parentNode;
   const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.36 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
   const key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy)].join('|'); if (cv._key === key) return;
   if (TONES[String(level)] && !(r.tones && r.tones[String(level)]) && BAKE.spent > BAKE.BUDGET) { BAKE.wait.add(cv); cv.width = cv.height = 2; return; }
-  const src = toned(r, level), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  const full = toned(r, level), src = smaller(r, String(level), full, bw * iw / (sw * (full.width || iw))), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   if (cv.dataset.flip === '1') { g.translate(bw, 0); g.scale(-1, 1); } g.drawImage(src, sx * q, sy * q, sw * q, sh * q, 0, 0, bw, bh); cv._key = key; }
 // A frame around a picture may show only a part of its field (a tile that showed the head of a pixel figure). A finished picture
 // covers what is seen: where less than three quarters of the field is inside the frame, the picture fills the frame instead.
@@ -522,7 +527,11 @@ function tile(kind, id, o) { o = o || {}; const D = (root.Run && root.Run.D) || 
   return `<span class="kit-tile r${t} k-${k}${sm ? ' z-s' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="--s:${s}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${pic}<i class="ov"></i></span>${more}</span>`; }
 // A place in the Plate frame: its picture (finished, else the placeholder) w × h points large, in a bronze bar with a dark line against
 // the picture. o.name: true (the place's own name) or a name: the frame then stands on a base that carries it. o.cls, o.attrs.
-function plate(kind, id, w, h, o) { o = o || {}; const k = kind === 'foe' ? 'enemy' : kind, of = k + '/' + id, fin = final(of, o.look), src = fin ? null : placeholder(k, id), m = Math.min(w, h) < 110 ? 3 : Math.min(w, h) < 190 ? 6 : 9, iw = w - 2 * m, ih = h - 2 * m, name = o.name === true ? called(of) : o.name || '';
+// A caller may know somebody only by the figure of the placeholders ('figure', 'poacher'). Where that figure has no painting of its own, the painting of
+// whoever it stands for is meant: the enemy, the character or the follower of the same id, else the only one who has that figure.
+function behind(id) { if (final('figure/' + id)) return null; for (const k of ['enemy/', 'hero/', 'follower/']) if (final(k + id)) return k + id; const l = (things().by.get(CFG.art('figure', id)) || []).filter(n => final(n)); return l.length === 1 ? l[0] : null; }
+function plate(kind, id, w, h, o) { o = o || {}; const who = kind === 'figure' && FIN.n ? behind(id) : null; if (who) { kind = who.slice(0, who.indexOf('/')); id = who.slice(who.indexOf('/') + 1); }
+  const k = kind === 'foe' ? 'enemy' : kind, of = k + '/' + id, fin = final(of, o.look), src = fin ? null : placeholder(k, id), m = Math.min(w, h) < 110 ? 3 : Math.min(w, h) < 190 ? 6 : 9, iw = w - 2 * m, ih = h - 2 * m, name = o.name === true ? called(of) : o.name || '';
   const pw = k === 'place' ? 364 : 96, ph = k === 'place' ? 150 : k === 'gear' ? 96 : 128, mul = n2(Math.max(iw / pw, ih / ph));
   return `<span class="kit-plate${m === 3 ? ' slight' : m === 6 ? ' mid' : ''}${name ? ' named' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="width:${w}px;height:${h}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${fin ? pix('', iw, ih, 1, '', '', of, o.look) : src ? `<span class="tp" style="left:${n2((iw - pw * mul) / 2)}px;top:${n2((ih - ph * mul) / 2)}px">${pix(src, pw, ph, mul, '', '', false)}</span>` : ''}<i class="ov"></i></span>${name ? `<span class="kf-base">${esc(name)}</span>` : ''}</span>`; }
 
