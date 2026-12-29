@@ -1,0 +1,112 @@
+{
+ "follower/pack-mule": {
+  "subject": "the head and chest of a pack mule, a grey-brown mule with long ears, a pale muzzle, a rubbed bare patch on its neck and one half-shut patient eye, a rope halter on its head and two tied sacks slung over a wooden pack saddle on its back",
+  "setting": "before the weathered plank wall of a watermill, under a pale grey morning sky with thin high cloud",
+  "mood": "Patient beyond insult: it has outlived three masters at the same pace. Flat mild morning light."
+ },
+ "follower/gutter-boy": {
+  "subject": "a gutter boy, a thin boy of twelve with a long narrow dirty face, narrow eyes looking aside and cropped mouse-brown hair, in a man's brown jerkin far too big for him with the sleeves rolled, holding a bitten apple at his chest in both hands",
+  "setting": "with the awnings of market stalls and a stone well dim behind his shoulders, under a smoky yellow afternoon sky",
+  "mood": "Quick and watchful: nobody's boy, and he has already weighed your purse. Dull yellow town light."
+ },
+ "follower/sexton": {
+  "subject": "a sexton, an old man of seventy with a long grey face, sunken cheeks and a white fringe of hair, in a black wool cap and an earth-stained brown coat, holding a short iron-shod spade across his chest in both hands",
+  "setting": "with leaning wooden grave markers and a low churchyard wall dim behind his shoulders, under a cold slate-blue evening sky with a thin moon",
+  "mood": "Calm and unafraid: he knows where everyone is. Cool evening light on an old face."
+ },
+ "follower/alewife": {
+  "subject": "an alewife, a stout red-faced woman of forty-five with thick forearms and a hard amused mouth, in a white linen coif and a brown wool gown with the sleeves pushed up, a wet apron tied high, holding a brimming wooden tankard at her breast",
+  "setting": "before the open door of an alehouse, with a barrel and a green bush hung on a pole dim behind her shoulders under a warm amber evening sky with long clouds",
+  "mood": "Warm and unbudging: she has thrown out bigger men than you. Amber evening light."
+ },
+ "follower/runaway-novice": {
+  "subject": "a runaway novice, a young woman of eighteen with a long thin pale face, narrow eyes looking aside and cropped fair hair showing under a slipping white linen veil, in an undyed grey wool habit torn at the shoulder, clutching a small thick shut book bound in brown leather to her chest",
+  "setting": "with a high stone abbey wall and the bare top of an apple tree dim behind her shoulders, under a cold pink dawn sky with thin grey cloud",
+  "mood": "Frightened and decided: she went over the wall, and kept the book. Cold dawn light."
+ },
+ "follower/raven": {
+  "subject": "a raven, a big black bird with a heavy curved beak, shaggy throat feathers and one bright black eye turned toward us, perched whole on the weathered end of a wooden beam, its wings folded",
+  "setting": "with a frayed rope end hanging beside it and bare winter fields dim far below, under a low storm-grey sky with a yellow break at the horizon",
+  "mood": "Sharp and patient: it followed an army for the food. Hard grey light on black feathers."
+ },
+ "follower/poachers-daughter": {
+  "subject": "a poacher's daughter, a wiry young woman of nineteen with a long thin sunburnt face, narrow eyes looking aside and a thick brown plait, in a moss-green hood pushed back and a patched brown leather jerkin, a short bow held upright against her shoulder, a dead hare slung at her chest",
+  "setting": "with the trunks of old oaks and bracken dim behind her shoulders, under a green-gold evening sky seen through leaves",
+  "mood": "Wary and sure of herself: she knows whose woods these are, and it is not the lord. Low green-gold light."
+ },
+ "follower/pedlar": {
+  "subject": "a pedlar, a small stooped man of fifty-five with a sharp brown face, a grey pointed beard and quick eyes, in a patched russet hood and a faded blue coat, a wooden tray of ribbons, needles and small tin charms hung from his neck at chest height, one hand raised over it",
+  "setting": "with a hedgerow and the canvas tilt of a small cart dim behind his shoulders, under a windy pale blue sky with fast white cloud",
+  "mood": "Cheerful and calculating: everything is for sale, and he can walk. Bright windy daylight."
+ },
+ "follower/journeyman-smith": {
+  "subject": "a journeyman smith, a broad-shouldered young man of twenty-four with a square soot-streaked face, a short brown beard and burn-scarred forearms, in a scorched leather apron over a rolled linen shirt, holding a smith's hammer with a square iron head at his chest in one fist",
+  "setting": "with the red glow of a forge and a rack of tongs dim behind his shoulders, in a dark smithy lit from one side by the fire",
+  "mood": "Proud and careful: his third year of wandering, and his last. Red forge light on one side of his face."
+ },
+ "follower/straggler": {
+  "subject": "a straggler, a gaunt unshaven man of thirty with hollow cheeks and eyes that slide aside, in a torn dark red quilted coat with one sleeve gone and a dented wide-brimmed iron hat pushed back, a rolled grey blanket slung across his chest, one hand gripping its strap",
+  "setting": "with a low timber palisade and a thread of smoke dim far behind his shoulders, under a dull red dusk sky with dark bars of cloud",
+  "mood": "Shifty and worn out: he fell behind on purpose. Sullen red evening light."
+ },
+ "follower/plague-doctor": {
+  "subject": "a plague doctor, a tall thin man whose face is hidden under a long pale leather beak mask with round dark glass eyes, in a black waxed gown buttoned to the throat and a black wide-brimmed hat, holding a small steel lancet upright at his chest in one gloved hand",
+  "setting": "with the shut doors of a narrow town street marked with chalk crosses dim behind his shoulders, under a sour yellow-grey evening sky",
+  "mood": "Grave and a little absurd: the beak is stuffed with herbs, and so, he believes, is the problem. Sour yellow light."
+ },
+ "follower/gleeman": {
+  "subject": "a gleeman, a lean man of thirty-five with a long merry face, a broken nose and curling black hair, in a parti-coloured hood of faded red and yellow and a threadbare green tunic, cradling a small wooden harp against his chest, one hand on its strings",
+  "setting": "with the smoky beams of an inn room and a hearth dim behind his shoulders, lit warm from one side by the fire",
+  "mood": "Bright and shameless: he is making a song about you, and you were not consulted. Warm firelight."
+ },
+ "follower/moneylenders-bruiser": {
+  "subject": "a moneylender's bruiser, a huge bald man of forty with a flattened nose, a thick neck and small steady eyes, in a tight brown leather jerkin over a grey shirt, his heavy arms folded high on his chest, a short wooden cudgel tucked under one arm",
+  "setting": "with a street table bearing a brass scale and a shut red book dim behind his shoulders, under a flat grey noon sky with low cloud",
+  "mood": "Patient and heavy: he is here to see that nothing happens to you, until it is paid. Flat grey daylight."
+ },
+ "follower/poor-knight": {
+  "subject": "a poor knight, a spare upright man of fifty with a long lined face, a grey moustache and proud tired eyes, bareheaded, in an old dented steel breastplate over a faded blue surcoat that has been turned and mended, holding a battered grey helmet against his chest in the crook of one arm",
+  "setting": "with the rail of an empty tiltyard and one bare flagpole dim behind his shoulders, under a cold clear pale-gold morning sky",
+  "mood": "Proud and threadbare: no land, one horse, and a name he insists on in full. Cold clear morning light."
+ },
+ "follower/destrier": {
+  "subject": "the head and chest of a destrier, a big heavy-necked black war horse with a white blaze, flared nostrils and one rolling eye, in a worn leather bridle with one rein cut short and a padded red breast strap",
+  "setting": "before a field of trampled corn, with one broken lance shaft standing up dim behind it, under a dull orange evening sky with smoke",
+  "mood": "Fierce and unasked: bred to run at spears. Low orange light on a black coat."
+ },
+ "follower/cunning-woman": {
+  "subject": "a cunning woman, an old woman of sixty-five with a brown deeply lined face, pale steady eyes and long grey hair hanging loose under a shawl of dark green wool, a necklace of small bird bones on her breast, holding a stoppered clay bottle at her chest in both hands",
+  "setting": "with tall reeds and still black water dim behind her shoulders, under a low fog-white evening sky",
+  "mood": "Still and knowing: she came out of the fen for you, and has not said why. Pale fog light."
+ },
+ "follower/catchpole": {
+  "subject": "a catchpole, a thickset man of forty-five with a heavy jaw, a cropped grey head and flat patient eyes, in a boiled leather coat with a brass badge on the breast and a coil of rope over one shoulder, holding a pair of iron wrist shackles at his chest in one fist",
+  "setting": "with the barred gate of a town gaol and a stone gatehouse dim behind his shoulders, under a grey-blue morning sky with low cloud",
+  "mood": "Businesslike and incurious: paid on delivery. Flat cold morning light."
+ },
+ "follower/quiet-woman": {
+  "subject": "a quiet woman of forty with a smooth forgettable oval face, lowered eyelids and brown hair bound under a grey linen kerchief, in a grey-brown wool gown and a dark cloak pinned at the throat, her hands folded at her breast over the small bone hilt of a narrow knife",
+  "setting": "with the crowded benches of a dim tavern blurred behind her shoulders, lit from one side by a single tallow candle",
+  "mood": "Mild and exact: you hired her in a crowd and could not afterwards describe her. Low candlelight."
+ },
+ "follower/hostage": {
+  "subject": "a hostage, a boy of fourteen with a long thin pale face, narrow calm eyes looking aside and smooth dark hair cut at the jaw, in a fine dark green velvet doublet with dulled silver buttons and a fur collar, his wrists bound before his chest with a soft cord",
+  "setting": "with the wheel of a cart and two dim hooded men behind his shoulders, under a cold violet dusk sky with a band of yellow at the horizon",
+  "mood": "Composed and expensive: somebody's second son, and he knows his price. Cold dusk light."
+ },
+ "follower/abbess-of-saint-hilds": {
+  "subject": "an abbess, an old woman of seventy with a long stern pale face and clear grey eyes, in a white linen wimple and a black veil over an undyed grey wool habit, a small wooden cross on her breast, holding a ring of heavy iron keys at her chest in one hand",
+  "setting": "with the open doors of a timber barn and six dim grey-robed women behind her shoulders, under a pale gold dawn sky with thin mist",
+  "mood": "Upright and unsparing: her house went down a mine at matins. Mild gold dawn light."
+ },
+ "follower/hungry-child": {
+  "subject": "a hungry child, a small thin child of seven with a long thin white face, a wide shut mouth and narrow dark eyes that look straight out, its cropped pale hair standing up, in a clean undyed linen smock much too big, holding an empty wooden bowl at its chest in both hands",
+  "setting": "with the shut iron-bound gate of an abbey dim behind its shoulders, under a white fog sky with a pale disc of sun",
+  "mood": "Quiet and wrong: it has not grown since, or stopped eating. Cold even fog light."
+ },
+ "follower/pale-horse": {
+  "subject": "the head and chest of a pale horse, a gaunt bone-white horse with a long narrow head, deep hollows above its eyes, a thin grey mane and eyes like dull milk, with no bridle and no saddle, standing quite still",
+  "setting": "before a burnt field, with the black stumps of a ruined bridge dim behind it, under a low dark red sky with drifting ash",
+  "mood": "Silent and certain: it asked nobody the way. Dull red light on a white coat."
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "card/f-quick-fingers": {
+  "shot": "pair",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a thin boy of twelve with a long narrow dirty face and cropped mouse-brown hair, in a man's brown jerkin far too big for him, slipping away toward us with a fat leather purse pressed to his chest, and ten paces behind him a stout merchant in a blue gown patting his empty belt",
+  "setting": "in a crowded market street between stalls with awnings, under a pale overcast sky with long bars of cloud",
+  "mood": "Light and gone: the purse has changed hands, and only one of them knows. Flat silver daylight."
+ },
+ "card/f-say-the-words": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dusk",
+  "subject": "an old man with a long grey face and a white fringe of hair, in an earth-stained brown coat, standing with his head bowed and his black wool cap held to his chest, a short iron-shod spade leaning in the crook of his arm",
+  "setting": "beside a fresh mound of earth in a small churchyard of leaning wooden markers, under a cold slate-blue dusk sky with long thin cloud",
+  "mood": "Quiet and settled: somebody has to say them. Cool evening light."
+ },
+ "card/f-last-orders": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "a stout red-faced woman in a white linen coif and a brown wool gown with the sleeves pushed up, standing square in an alehouse doorway with one arm stretched out and pointing, and four paces before her a big man in a green hood stumbling backwards into the street with his arms flung up",
+  "setting": "before the lit door of an alehouse, warm firelight spilling out past her onto the cobbles, the street beyond dark",
+  "mood": "Loud and final: she has thrown out bigger men. Warm firelight from the door."
+ },
+ "card/f-the-psalter": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a young woman with a long thin pale face and cropped fair hair under a slipping white linen veil, in an undyed grey wool habit torn at the shoulder, reading from a small thick book bound in brown leather that she holds open at her chest, her lips parted",
+  "setting": "in a bare stone room, beside a narrow window that lets in a shaft of pale gold daylight",
+  "mood": "Low and steady: she knows what comes next, because it is all in the book. Pale gold light from the window."
+ },
+ "card/f-go-for-the-eyes": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "storm",
+  "subject": "a big black raven with a heavy curved beak and shaggy throat feathers flying straight toward us, its wings spread wide and its claws stretched out before it, its beak open",
+  "setting": "over bare winter fields, under a low storm-grey sky with a yellow break at the horizon",
+  "mood": "Sudden and spiteful: black wings in the face. Hard storm light behind spread feathers."
+ },
+ "card/f-from-the-trees": {
+  "shot": "below",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a wiry young woman with a thick brown plait, in a moss-green hood and a patched brown leather jerkin, standing in the fork of an old oak high above us with a short bow at full draw, aiming down past us",
+  "setting": "among the heavy branches of the oak, with a green-gold evening sky bright through the leaves",
+  "mood": "Still and sure: the arrow is already chosen. Low green-gold light through leaves."
+ },
+ "card/f-something-in-the-pack": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a small stooped man with a sharp brown face and a grey pointed beard, in a patched russet hood and a faded blue coat, down on one knee beside a big open canvas pack, lifting a coil of red ribbon out of it and looking up with a grin",
+  "setting": "at the side of a hedged lane, under a windy pale blue sky with fast white cloud",
+  "mood": "Cheerful and well stocked: there is always something in the pack. Bright windy daylight."
+ },
+ "card/f-old-drill": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a gaunt unshaven man in a torn dark red quilted coat with one sleeve gone and a dented wide-brimmed iron hat, in a wide stance, driving one long ash spear level before him in both fists",
+  "setting": "on the trampled mud before a low timber palisade, under a cold pink dawn sky with thin grey cloud",
+  "mood": "Grudging and exact: his body remembers the drill, whatever he thinks of it. Cold dawn light."
+ },
+ "card/f-the-lancet": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "window",
+  "subject": "a black-gloved hand that comes in from the edge holding a small steel lancet upright by its bone handle, and below it a brass bleeding bowl with a dark red rim",
+  "setting": "over a scrubbed wooden table with a folded linen cloth on it, in thin grey daylight from a window out of view",
+  "mood": "Clean and cold: one small cut, and it is done properly. Thin grey daylight."
+ },
+ "card/f-a-verse-about-you": {
+  "shot": "back",
+  "who": "many",
+  "light": "fire",
+  "subject": "three listeners in dark brown hoods seen from behind as large dark shapes, and beyond them a lean man with curling black hair in a parti-coloured hood of faded red and yellow standing on a bench with a small wooden harp, his head thrown back in song",
+  "setting": "in a low inn room with smoky beams, lit warm by a hearth fire at one side",
+  "mood": "Shameless and catching: by tomorrow the whole road will know the tune. Warm firelight."
+ },
+ "card/f-what-is-owed": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a huge bald man with a flattened nose and a thick neck, in a tight brown leather jerkin over a grey shirt, coming toward us with one open hand held out, palm up, a short wooden cudgel resting on his other shoulder",
+  "setting": "in a narrow town street between timber houses, under a flat grey noon sky with low cloud",
+  "mood": "Unhurried and certain: he has come for what is owed. Flat grey daylight."
+ },
+ "card/f-lance-couched": {
+  "shot": "deed",
+  "who": "one",
+  "light": "clear",
+  "subject": "a spare upright knight in an old dented steel breastplate and a battered grey helmet over a faded blue surcoat, riding a thin grey horse at full gallop toward us at a slant, one long wooden lance lowered under his arm",
+  "setting": "across the pale sand of an empty tiltyard, with a long wooden rail behind, under a cold clear pale-gold morning sky",
+  "mood": "Old-fashioned and terrible: one charge, done as it was taught. Cold clear morning light."
+ },
+ "card/f-under-the-hooves": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a big heavy-necked black war horse with a white blaze rearing high above us, its forehooves raised and its nostrils flared, a cut rein flying from its worn leather bridle",
+  "setting": "on a field of trampled corn, under a dull orange dusk sky with dark smoke",
+  "mood": "Huge and furious: it was bred to run at spears. Low orange light behind a black shape."
+ },
+ "card/f-the-quiet-knife": {
+  "shot": "close",
+  "who": "two",
+  "light": "fire",
+  "subject": "a big man in a red cloak sitting at a tavern table with his back to us, a pewter cup raised to his mouth, and one pace behind his shoulder a woman of forty in a grey linen kerchief and a dark cloak, her eyes lowered, a narrow knife held low at her side",
+  "setting": "in a dim crowded tavern, lit from one side by a single tallow candle",
+  "mood": "Mild and exact: nobody will afterwards be able to describe her. Low candlelight."
+ },
+ "card/f-her-rule": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "an old woman with a long stern pale face and clear grey eyes, in a white linen wimple and a black veil over an undyed grey wool habit, one hand raised before her with the palm outward, a ring of heavy iron keys held at her breast in the other",
+  "setting": "before the open doors of a timber barn, under a pale gold dawn sky with thin mist",
+  "mood": "Upright and unsparing: under her rule a burden waits its turn. Mild gold dawn light."
+ },
+ "card/f-the-pale-horse": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "fog",
+  "subject": "a gaunt bone-white horse with a long narrow head, a thin grey mane and eyes like dull milk, with no bridle and no saddle, standing quite still across a road and looking straight at us",
+  "setting": "on a causeway through burnt fields, in thick white fog, with the black stumps of a ruined bridge dim behind it",
+  "mood": "Silent and certain: everything on the road stops. Cold white fog light."
+ },
+ "card/g-the-sword-remembers": {
+  "shot": "person",
+  "who": "one",
+  "light": "snow",
+  "subject": "an old man with a white beard in a threadbare white wool surcoat over grey mail, bareheaded, holding a long straight arming sword upright before him in both fists, its grey blade worn thin, a small black cross on its disc pommel",
+  "setting": "in the falling snow of a bare field, with a low white sky behind him and snow on his shoulders",
+  "mood": "Faithful and tired: the sword remembers every word that was sworn on it. Even white snow light."
+ },
+ "card/g-no-second-stroke": {
+  "shot": "below",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a broad man in a black hood drawn low and a dark red leather apron, seen from below, holding a short-hafted axe with one very wide crescent blade raised high above his head in both fists",
+  "setting": "on a wooden scaffold, under a heavy grey overcast sky with one pale break of cloud behind the blade",
+  "mood": "Heavy and final: there is no second stroke. Dull grey light on a wide blade."
+ },
+ "card/g-the-answer": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a tall figure in dark dented plate armour and a closed helmet, one pauldron freshly split, stepping forward out of a stagger and swinging a great two-handed sword of dark grey steel round from the shoulder in both fists",
+  "setting": "on the wet flagstones of a roofless hall, under a black storm sky lit by one pale break of cloud",
+  "mood": "Exact and without mercy: it has never struck first, and never failed to answer. Hard storm light."
+ },
+ "card/g-the-quiet-thrust": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a gloved hand that comes in from the edge holding a long thin dirk point down, its straight three-edged blade of dark steel tapering to a needle point, its grip of black horn, half hidden in the fold of a dark cloak",
+  "setting": "close before a heavy red curtain, in the light of one candle out of view",
+  "mood": "Slender and patient: once is a great deal. Warm low candlelight."
+ },
+ "card/g-throw-the-net": {
+  "shot": "pair",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a lean man in a brown hood and a grey wool tunic with both arms flung wide, a wide round net of fine brown cord spreading open in the air before him, and five paces beyond it a man in a grey mail shirt and a red hood throwing up one arm",
+  "setting": "on a marsh bank among reeds, in low amber evening sun over flat water",
+  "mood": "Homely and sly: made for geese, and geese are stronger than they look. Low amber light through the net."
+ },
+ "card/g-the-eleventh-finger": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a round-faced friar in an undyed grey habit, his eyes raised, holding up before his chest a small tube of clear rock crystal capped with gilt silver, one small brown finger bone upright inside it",
+  "setting": "before a stone altar with a row of lit candles behind him, in a dark chapel lit gold by the candle flames",
+  "mood": "Precious and doubtful: there are eleven of them, all genuine. Gold candlelight."
+ },
+ "card/g-borrowed-time": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a wounded man in a torn grey coat down on one knee, pressing a large dull silver coin with a hole through its middle to his chest in his fist, and ten paces behind him a tall thin figure in a long black hooded robe standing still with one open hand held out",
+  "setting": "on a bare chalk hillside with a low grass-grown mound behind, under a dull red dusk sky with dark bars of cloud",
+  "mood": "Owed and not yet called in: one more breath, at interest. Sullen red evening light."
+ },
+ "card/g-hemlock": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a small narrow vial of cloudy green glass no longer than a thumb, unstoppered and tipped on its side, its cork sealed in black wax beside it, a thin pale liquid running from its mouth toward a pewter cup, and a sprig of tiny white flower heads lying across it",
+  "setting": "on a scrubbed kitchen table, in thin cool daylight from a window out of view",
+  "mood": "Innocent and deadly: it looks like parsley. Thin cool daylight."
+ }
+}

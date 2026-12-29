@@ -1140,6 +1140,251 @@ const DOORS = [].concat(DOORS_ANY, DOORS_TOWN_HOLD, DOORS_HOLY_WAR, DOORS_RUIN_U
 const UNKNOWNS = [].concat(UNKNOWNS_ANY, UNKNOWNS_WILD_WATER, UNKNOWNS_TOWN_HOLD_WAR_HOLY, UNKNOWNS_RUIN_UNDER_UNCANNY);
 const EVENTS = [].concat(DOORS, UNKNOWNS, WAITING);
 
+// =====================================================================================================================
+// THE SECOND COMPANY. Where the followers of design/world/more-company.md are met on the road: each in the kind of place
+// they belong to (`fits`). A block of its own, added to the list above. The others are hired at services (data/sheet.js).
+// =====================================================================================================================
+const COMPANY_2 = [
+  { id: 'the-mule-at-the-mill', group: 'unknown', name: 'The Mule at the Mill', fits: ['town', 'hold'], depth: 'any', tier: 0, who: null, art: null,
+    line: 'The miller is dead. His mule stands in the yard, still in harness, and nobody has fed it.',
+    hint: 'A pack mule: for coin, or led off, which is Foul.',
+    behind: 'The Pack Mule joins you for 10 coin. Or lead it off: it joins you, and 1 Guilt is added to your deck. That is Foul. You need room for 1 more follower. Or carry sacks: lose 2 Health, gain 8 coin.',
+    text: 'The miller is dead. His mule stands in the yard, still in harness, and nobody has fed it. The widow and the miller’s brother are arguing over the stones.',
+    options: [
+      { label: 'Buy it from the widow', hint: '**Coin** [-10]\nThe Pack Mule joins you', need: { coin: 10, room: true }, fx: [['coin', -10], ['follower', 'pack-mule']], text: 'She counts it twice, and tells the mule to behave. It does not look round.' },
+      { label: 'Lead it off while they argue', hint: '**Foul**\nThe Pack Mule joins you\n**Guilt** in your deck [+1!]', need: { room: true }, foul: true, fx: [['follower', 'pack-mule'], ['burden', 'guilt', 1]], text: 'It comes at once. It has been led off before.' },
+      { label: 'Shift the sacks for the widow', hint: '**Health** [-2]\n**Coin** [+8]', fx: [['body', -2], ['coin', 8]], text: 'Forty sacks, and she pays by the sack. The brother watches you carry his inheritance out of the door.' },
+      { label: 'Fill its trough and go', fx: [], text: 'It drinks. Nobody in the yard has noticed you at all.' },
+    ], from: null },
+
+  { id: 'a-boy-on-the-well', group: 'unknown', name: 'A Boy on the Well', fits: ['town'], depth: 'any', tier: 0, who: null, art: null,
+    line: 'A boy sits on the lip of the town well. He tells you what everything in the market costs before you have asked.',
+    hint: 'A boy who knows the town. A follower, or what he has under his shirt, for coin.',
+    behind: 'The Gutter Boy joins you. You need room for 1 more follower. Or pay 5 coin: choose 1 of 2 Common pieces of gear.',
+    text: 'A boy sits on the lip of the town well. He tells you what everything in the market costs before you have asked. He also tells you what it costs him.',
+    options: [
+      { label: 'Let him show you the town', hint: 'The Gutter Boy joins you', need: { room: true }, fx: [['follower', 'gutter-boy']], text: 'He falls in a step behind you, on the side your purse is on.' },
+      { label: 'Buy what he has under his shirt', hint: '**Coin** [-5]\nChoose 1 of 2 Common pieces of gear', need: { coin: 5 }, fx: [['coin', -5], ['gears', { n: 2, tier: [0, 0] }]], text: 'None of it was his this morning. He does not pretend that it was.' },
+      { label: 'Draw your water and go', fx: [], text: 'He tells you what the water costs, too. It is free. He was only checking.' },
+    ], from: null },
+
+  { id: 'a-bird-on-the-gibbet', group: 'unknown', name: 'A Bird on the Gibbet', fits: ['war', 'ruin'], depth: 'any', tier: 0, who: null, art: null,
+    line: 'A raven sits on the gibbet arm and watches you come. It says one word. The word is bread.',
+    hint: 'A raven that would follow you for a share of your food.',
+    behind: 'Share your food: lose 2 Health, and The Raven joins you. You need room for 1 more follower. Or search under the gibbet: gain 6 coin, and 1 Dread is added to your deck.',
+    text: 'A raven sits on the gibbet arm and watches you come. It says one word. The word is bread. What hangs below it has been there since the autumn.',
+    options: [
+      { label: 'Share your bread with it', hint: '**Health** [-2]\nThe Raven joins you', need: { room: true }, fx: [['body', -2], ['follower', 'raven']], text: 'It eats from your hand, and rides your shoulder as far as the next rise. Then it goes ahead.' },
+      { label: 'Search under the gibbet', hint: '**Coin** [+6]\n**Dread** in your deck [+1!]', fx: [['coin', 6], ['burden', 'dread', 1]], text: 'Coins fall out of a hanged man in time. The bird watches you gather them.' },
+      { label: 'Walk on', fx: [], text: 'It says the word again, to your back.' },
+    ], from: null },
+
+  { id: 'a-man-with-no-company', group: 'unknown', name: 'A Man with No Company', fits: ['hold', 'war'], depth: 'any', tier: 0, who: null, art: null,
+    line: 'A man in half a livery sits by the road with his boots off. He says his company went on ahead.',
+    hint: 'A soldier who has left his company. A follower for coin, or coin for giving him up, which is Foul.',
+    behind: 'The Straggler joins you for 6 coin. You need room for 1 more follower. Or tell the garrison: gain 8 coin, and 1 Guilt is added to your deck. That is Foul. Or share your water: regain 1 Nerve.',
+    text: 'A man in half a livery sits by the road with his boots off. He says his company went on ahead. The border is a mile behind him, and he keeps not looking at it.',
+    options: [
+      { label: 'Take him on', hint: '**Coin** [-6]\nThe Straggler joins you', need: { coin: 6, room: true }, fx: [['coin', -6], ['follower', 'straggler']], text: 'He puts his boots on quickly. He has been ready to leave for some time.' },
+      { label: 'Tell the garrison where he sits', hint: '**Foul**\n**Coin** [+8]\n**Guilt** in your deck [+1!]', foul: true, fx: [['coin', 8], ['burden', 'guilt', 1]], text: 'The serjeant pays you from a bag kept for it. They are back with him before dark.' },
+      { label: 'Share your water and go on', hint: '**Nerve** [+1]', fx: [['nerve', 1]], text: 'He tells you which fords are watched. It is the truest thing anybody has said to you this week.' },
+    ], from: null },
+
+  { id: 'the-lenders-table', group: 'unknown', name: 'The Lender’s Table', fits: ['town', 'under'], depth: 'any', tier: 1, who: null, art: null,
+    line: 'A table in the street, a ledger, a scale. The man behind it lends. The man behind him collects.',
+    hint: 'A loan that comes with a man to mind it. Or a Debt paid off.',
+    behind: 'Borrow with his man: The Moneylender’s Bruiser joins you, 30 coin, 2 Debt. You need room for 1 more follower. Or borrow without: 20 coin, 1 Debt. Or pay 5 coin: 1 Debt is removed from your deck.',
+    text: 'A table in the street, a ledger, a scale. The man behind it lends. The man behind him collects. Both of them have already looked at your boots.',
+    options: [
+      { label: 'Borrow, and take his man along', hint: 'The Moneylender’s Bruiser joins you\n> **Coin** [+30]\n> **Debt** in your deck [+2!]', need: { room: true }, fx: [['follower', 'moneylenders-bruiser']], text: 'You make your mark. The big man picks up your pack as if it were already theirs.' },
+      { label: 'Pay off what you owe', hint: 'Needs a **Debt**\n**Coin** [-5]\n**Debt** in your deck [-1!]', need: { burden: 'debt', coin: 5 }, fx: [['coin', -5], ['mend', 'debt', 1]], text: 'He strikes a line through your name, slowly, so that you can watch it done.' },
+      { label: 'Borrow without the man', hint: '**Coin** [+20]\n**Debt** in your deck [+1!]', fx: [['coin', 20], ['burden', 'debt', 1]], text: 'He lends less to a debtor nobody is minding. He writes the smaller sum in the same careful hand.' },
+      { label: 'Walk past the table', fx: [], text: 'The lender does not look up. The other one does.' },
+    ], from: null },
+
+  { id: 'the-catchpole', group: 'unknown', name: 'The Catchpole', fits: ['town', 'hold'], depth: 'any', tier: 1, who: null, art: null,
+    line: 'A man with a pole and a loop of rope is reading the notices. He reads you as well, and nods.',
+    hint: 'A taker of wanted men, for hire. Or coin for a name, which is Foul.',
+    behind: 'The Catchpole joins you for 22 coin. You need room for 1 more follower. Or sell him a name: gain 8 coin, and 1 Guilt is added to your deck. That is Foul. Or pay 6 coin: choose 1 of 2 Guard cards.',
+    text: 'A man with a pole and a loop of rope is reading the notices. He reads you as well, and nods. You are not on the board. He has checked.',
+    options: [
+      { label: 'Hire him', hint: '**Coin** [-22]\nThe Catchpole joins you', need: { coin: 22, room: true }, fx: [['coin', -22], ['follower', 'catchpole']], text: 'He coils the rope. He asks what you pay, and nothing else.' },
+      { label: 'Sell him a name', hint: '**Foul**\n**Coin** [+8]\n**Guilt** in your deck [+1!]', foul: true, fx: [['coin', 8], ['burden', 'guilt', 1]], text: 'You give him somebody you met on the road. He writes it down without asking what they did.' },
+      { label: 'Pay him to show you a hold', hint: '**Coin** [-6]\nChoose 1 of 2 Guard cards', need: { coin: 6 }, fx: [['coin', -6], ['cards', { n: 2, type: 'guard', tier: [0, 1], title: 'What he shows you' }]], text: 'He shows it on you, which is how he shows anything. Your arm remembers it for a week.' },
+      { label: 'Keep walking', fx: [], text: 'He goes back to the notices. There are a great many of them.' },
+    ], from: null },
+
+  { id: 'a-woman-at-the-next-table', group: 'unknown', name: 'A Woman at the Next Table', fits: ['town', 'hold', 'outcast'], depth: 'any', tier: 2, who: 'assassin', art: null,
+    line: 'A woman at the next table has not touched her cup. When you look again she is at yours.',
+    hint: 'A quiet killer, for hire. Or a lesson for the price of a cup.',
+    behind: 'The Quiet Woman joins you for 32 coin. You need room for 1 more follower. Or pay 4 coin: choose 1 of 2 Trick cards.',
+    text: 'A woman at the next table has not touched her cup. When you look again she is at yours. She names a price before you have asked her anything.',
+    options: [
+      { label: 'Pay what she asks', hint: '**Coin** [-32]\nThe Quiet Woman joins you', need: { coin: 32, room: true }, fx: [['coin', -32], ['follower', 'quiet-woman']], text: 'She is gone from the table. On the road next morning she is simply there.' },
+      { label: 'Buy her a cup and listen', hint: '**Coin** [-4]\nChoose 1 of 2 Trick cards', need: { coin: 4 }, fx: [['coin', -4], ['cards', { n: 2, type: 'trick', tier: [0, 1], title: 'What she tells you' }]], text: 'She talks for as long as the cup lasts, about doors and about sleeves.' },
+      { label: 'Finish your own cup', fx: [], text: 'When you look up, the table is empty and her cup is still full.' },
+    ], from: null },
+
+  { id: 'the-nuns-in-the-barn', group: 'unknown', name: 'The Nuns in the Barn', fits: ['holy', 'ruin', 'wild'], depth: 'any', tier: 3, who: null, art: null,
+    line: 'Six women in grey are singing matins in a barn. The seventh stops, and looks at you until you take your hat off.',
+    hint: 'An abbess without a house. She follows only one who can ask her properly.',
+    behind: 'With Presence 2, The Abbess of Saint Hild’s joins you. You need room for 1 more follower. Or give 8 coin: regain 2 Nerve, and 1 Guilt is removed from your deck. Or stay for the office: regain 1 Nerve.',
+    text: 'Six women in grey are singing matins in a barn. The seventh stops, and looks at you until you take your hat off. Their house went down a mine, with the choir in it.',
+    options: [
+      { label: 'Offer her your road', hint: 'Needs **Presence** [2]\nThe Abbess of Saint Hild’s joins you', need: { attr: ['presence', 2], room: true }, fx: [['follower', 'abbess-of-saint-hilds']], text: 'She gives the keys to the eldest, and walks out past you. You are expected to follow.' },
+      { label: 'Give for the house they lost', hint: '**Coin** [-8]\n**Nerve** [+2]\n**Guilt** in your deck [-1!]', need: { coin: 8 }, fx: [['coin', -8], ['nerve', 2], ['mend', 'guilt', 1]], text: 'She does not count it. She asks your name, and tells you it will be said.' },
+      { label: 'Stand at the back until it is over', hint: '**Nerve** [+1]', fx: [['nerve', 1]], text: 'Nobody turns round. When it is over you find that you know the response.' },
+    ], from: null },
+
+  { id: 'the-child-at-the-gate', group: 'unknown', name: 'The Child at the Gate', fits: ['holy', 'ruin', 'uncanny'], depth: 'any', tier: 3, who: null, art: null,
+    line: 'A child sits at the abbey gate with a bowl. The bowl is clean. So is the ground around it, for a yard on every side.',
+    hint: 'A child that eats. It would follow you, and would not stop.',
+    behind: 'The Hungry Child joins you, and does not leave you. You need room for 1 more follower. Or pay 4 coin to fill the bowl: regain 1 Nerve.',
+    text: 'A child sits at the abbey gate with a bowl. The bowl is clean. So is the ground around it, for a yard on every side. The sisters feed it through the grille and do not come out.',
+    options: [
+      { label: 'Take it with you', hint: 'The Hungry Child joins you\n> It does not leave you', need: { room: true }, fx: [['follower', 'hungry-child']], text: 'It gets up and takes your hand. Behind you somebody shoots the bolt of the gate.' },
+      { label: 'Fill the bowl', hint: '**Coin** [-4]\n**Nerve** [+1]', need: { coin: 4 }, fx: [['coin', -4], ['nerve', 1]], text: 'It eats what you bought, and then looks at the bowl, and then at you.' },
+      { label: 'Do not stop', fx: [], text: 'You feel it watch you as far as the bend of the road.' },
+    ], from: null },
+
+  { id: 'the-woman-from-the-fen', group: 'unknown', name: 'The Woman from the Fen', fits: ['water', 'wild', 'uncanny'], depth: 'any', tier: 2, who: null, art: null,
+    line: 'A woman stands in the reeds to her knees, quite dry. She says she has been waiting, and names the day you were born.',
+    hint: 'A cunning woman who would walk with you. Or a curse, for coin.',
+    behind: 'The Cunning Woman joins you, and 1 Dread is added to your deck. You need room for 1 more follower. Or pay 5 coin: choose 1 of 2 Curse cards.',
+    text: 'A woman stands in the reeds to her knees, quite dry. She says she has been waiting, and names the day you were born. She has it right. You had it wrong.',
+    options: [
+      { label: 'Let her walk with you', hint: 'The Cunning Woman joins you\n**Dread** in your deck [+1!]', need: { room: true }, fx: [['follower', 'cunning-woman'], ['burden', 'dread', 1]], text: 'She comes out of the water without a ripple, and does not say what she was waiting for.' },
+      { label: 'Ask her what is coming', hint: '**Coin** [-5]\nChoose 1 of 2 Curse cards', need: { coin: 5 }, fx: [['coin', -5], ['cards', { n: 2, type: 'curse', tier: [0, 2], title: 'What she tells you' }]], text: 'She tells you. You wish she had been less exact.' },
+      { label: 'Go round by the road', fx: [], text: 'It is a mile longer. She is still standing there when you look back.' },
+    ], from: null },
+
+  { id: 'fever-in-the-street', group: 'unknown', name: 'Fever in the Street', fits: ['town', 'war'], depth: 'any', tier: 1, who: null, art: null,
+    line: 'Chalk crosses on nine doors. A man in a beaked mask is working down the street with a cart and a bell.',
+    hint: 'A plague doctor, for hire. Or his cart to help with, for coin and at a cost in Health.',
+    behind: 'The Plague Doctor joins you for 18 coin. You need room for 1 more follower. Or help with the cart: lose 4 Health and gain 10 coin.',
+    text: 'Chalk crosses on nine doors. A man in a beaked mask is working down the street with a cart and a bell. He stops the bell when he sees you are on your feet.',
+    options: [
+      { label: 'Hire him away from it', hint: '**Coin** [-18]\nThe Plague Doctor joins you', need: { coin: 18, room: true }, fx: [['coin', -18], ['follower', 'plague-doctor']], text: 'He leaves the cart where it stands. He says the street will manage, and it does not sound like a hope.' },
+      { label: 'Help him with the cart', hint: '**Health** [-4]\n**Coin** [+10]', fx: [['body', -4], ['coin', 10]], text: 'The parish pays by the load. You do not ask what the cough is that you take away with you.' },
+      { label: 'Hold your breath and pass', fx: [], text: 'You breathe again at the end of the street. He rings you through.' },
+    ], from: null },
+
+  { id: 'the-tiltyard', group: 'unknown', name: 'The Tiltyard', fits: ['hold', 'town'], depth: 'any', tier: 2, who: null, art: null,
+    line: 'One knight in the tiltyard, riding at a post. His surcoat has been turned twice. He will not look at your purse.',
+    hint: 'A knight without a lord. He follows a leader, or one who pays what he owes.',
+    behind: 'With Presence 2, The Poor Knight joins you. Or pay 20 coin: he joins you. You need room for 1 more follower. Or ride at the post: with Might 2, 1 random attack card is upgraded. Without it: lose 3 Health.',
+    text: 'One knight in the tiltyard, riding at a post. His surcoat has been turned twice. He will not look at your purse. The innkeeper is looking at it for him.',
+    options: [
+      { label: 'Ask him to ride with you', hint: 'Needs **Presence** [2]\nThe Poor Knight joins you', need: { attr: ['presence', 2], room: true }, fx: [['follower', 'poor-knight']], text: 'He gives you his name, all of it. It takes a while, and you do not smile.' },
+      { label: 'Pay what he owes at the inn', hint: '**Coin** [-20]\nThe Poor Knight joins you', need: { coin: 20, room: true }, fx: [['coin', -20], ['follower', 'poor-knight']], text: 'He says it is a loan between gentlemen. Neither of you will speak of it again.' },
+      { label: 'Take a pass at the post yourself', hint: '_With **Might** [2]:_ **Upgrade** 1 random **attack** card\n_Otherwise:_ **Health** [-3]', fx: [['test', 'might', 2, [['upgrade', { n: 1, random: true, type: 'attack' }]], [['body', -3]]]], text: 'He lends you the lance without a word, and watches your seat, and says one thing afterwards.' },
+      { label: 'Watch him ride', fx: [], text: 'He hits the post every time. Nobody else is watching.' },
+    ], from: null },
+
+  { id: 'a-singer-at-the-fire', group: 'door', name: 'A Singer at the Fire', fits: ['any'], depth: 'any', tier: 1, who: null, art: null,
+    line: 'Somebody is singing behind this door, and getting the names wrong.',
+    hint: 'A singer who would follow you for coin, or a song for less.',
+    behind: 'The Gleeman joins you for 12 coin. You need room for 1 more follower. Or pay 4 coin for a song: regain 2 Nerve. Or listen at the door: regain 1 Nerve.',
+    text: 'A man with a small harp, a fire that is not his, and a song about a battle you were at. He has given your side the hill.',
+    options: [
+      { label: 'Take him on the road', hint: '**Coin** [-12]\nThe Gleeman joins you', need: { coin: 12, room: true }, fx: [['coin', -12], ['follower', 'gleeman']], text: 'He asks your name, and how you would like it to scan.' },
+      { label: 'Pay for the song', hint: '**Coin** [-4]\n**Nerve** [+2]', need: { coin: 4 }, fx: [['coin', -4], ['nerve', 2]], text: 'He sings it through again with the hill on the right side.' },
+      { label: 'Listen from the door', hint: '**Nerve** [+1]', fx: [['nerve', 1]], text: 'It is a good tune. Most of it is not true.' },
+    ], from: null },
+
+  { id: 'the-pedlars-cart', group: 'door', name: 'The Pedlar’s Cart', fits: ['any'], depth: 'any', tier: 1, who: null, art: null,
+    line: 'A cart with a broken wheel, and a man sitting on the shaft as if he had chosen the spot.',
+    hint: 'A pedlar: a follower for coin, his wares for coin, or coin for a hand with the wheel.',
+    behind: 'The Pedlar joins you for 14 coin. You need room for 1 more follower. Or pay 10 coin: choose 1 of 2 pieces of gear. Or lift the cart: lose 2 Health and gain 6 coin.',
+    text: 'Ribbons, needles, three saints’ teeth, and a cart that will go nowhere today. He says that selling is walking, and he can walk.',
+    options: [
+      { label: 'Tell him to bring the pack', hint: '**Coin** [-14]\nThe Pedlar joins you', need: { coin: 14, room: true }, fx: [['coin', -14], ['follower', 'pedlar']], text: 'He leaves the cart without a look. Everything worth having was in the pack.' },
+      { label: 'Look through the cart', hint: '**Coin** [-10]\nChoose 1 of 2 pieces of gear', need: { coin: 10 }, fx: [['coin', -10], ['gears', { n: 2, tier: [0, 1] }]], text: 'He lays things out on the shaft, one at a time, and names a price for each as if it hurt.' },
+      { label: 'Put your back under the axle', hint: '**Health** [-2]\n**Coin** [+6]', fx: [['body', -2], ['coin', 6]], text: 'It goes back on. He pays you, and is surprised at himself.' },
+      { label: 'Wish him luck', fx: [], text: 'He says luck is the one thing he does not stock.' },
+    ], from: null },
+
+  { id: 'a-girl-in-the-wood', group: 'unknown', name: 'A Girl in the Wood', fits: ['wild'], depth: 'any', tier: 1, who: null, art: null,
+    line: 'An arrow stands in the path a yard ahead of you. A girl comes down out of an oak to fetch it, and does not apologise.',
+    hint: 'A poacher’s daughter who knows the paths. A guide for coin, or meat for less.',
+    behind: 'The Poacher’s Daughter joins you for 12 coin. You need room for 1 more follower. Or pay 3 coin for the hare: heal 6 Health.',
+    text: 'An arrow stands in the path a yard ahead of you. A girl comes down out of an oak to fetch it, and does not apologise. She says the path you are on goes nowhere you would like.',
+    options: [
+      { label: 'Ask her to guide you', hint: '**Coin** [-12]\nThe Poacher’s Daughter joins you', need: { coin: 12, room: true }, fx: [['coin', -12], ['follower', 'poachers-daughter']], text: 'She leaves the path at once. After a while you see that there was another one all along.' },
+      { label: 'Buy the hare at her belt', hint: '**Coin** [-3]\n**Health** [+6]', need: { coin: 3 }, fx: [['coin', -3], ['heal', 6]], text: 'She skins it while you make the fire, and is gone before it is cooked.' },
+      { label: 'Give her the arrow back', fx: [], text: 'She takes it, looks down the shaft, and goes back up the oak.' },
+    ], from: null },
+
+  { id: 'the-abbey-wall', group: 'unknown', name: 'The Abbey Wall', fits: ['holy'], depth: 'any', tier: 0, who: null, art: null,
+    line: 'A girl in a novice’s habit drops off the top of the abbey wall, lands badly, and asks which way the road goes.',
+    hint: 'A novice who is leaving. Take her along, or take her back for coin.',
+    behind: 'The Runaway Novice joins you. You need room for 1 more follower. Or take her back to the gate: gain 6 coin.',
+    text: 'A girl in a novice’s habit drops off the top of the abbey wall, lands badly, and asks which way the road goes. She has a book under her arm that is not hers to take.',
+    options: [
+      { label: 'Take her along', hint: 'The Runaway Novice joins you', need: { room: true }, fx: [['follower', 'runaway-novice']], text: 'She limps for a mile and will not be helped. She reads as she walks.' },
+      { label: 'Take her back to the gate', hint: '**Coin** [+6]', fx: [['coin', 6]], text: 'The porteress pays you and does not thank you. The girl looks at the wall again as she goes in.' },
+      { label: 'Point down the road', fx: [], text: 'She goes the other way, to be safe.' },
+    ], from: null },
+
+  { id: 'the-churchyard', group: 'door', name: 'The Churchyard', fits: ['holy', 'ruin', 'town'], depth: 'any', tier: 0, who: null, art: null,
+    line: 'A spade is going behind this wall, slowly, worked by somebody in no hurry.',
+    hint: 'A gravedigger who would follow you for coin. Or a grave to help dig.',
+    behind: 'The Sexton joins you for 8 coin. You need room for 1 more follower. Or dig with him: lose 2 Health, and 1 Dread is removed from your deck. Or sit a while: regain 1 Nerve.',
+    text: 'An old man to his waist in a grave, and four more marked out with string. He says the parish has gone, and the work has not.',
+    options: [
+      { label: 'Offer him the road', hint: '**Coin** [-8]\nThe Sexton joins you', need: { coin: 8, room: true }, fx: [['coin', -8], ['follower', 'sexton']], text: 'He finishes the grave first. Then he cleans the spade, and brings it.' },
+      { label: 'Take the other spade', hint: 'Needs a **Dread**\n**Health** [-2]\n**Dread** in your deck [-1!]', need: { burden: 'dread' }, fx: [['body', -2], ['mend', 'dread', 1]], text: 'It is plain work. By the bottom of it you have stopped listening for anything.' },
+      { label: 'Sit on the wall a while', hint: '**Nerve** [+1]', fx: [['nerve', 1]], text: 'He tells you who lies where, and what each of them was like. None of it frightens him.' },
+    ], from: null },
+
+  { id: 'the-last-barrel', group: 'unknown', name: 'The Last Barrel', fits: ['town', 'hold', 'war'], depth: 'any', tier: 0, who: null, art: null,
+    line: 'The alehouse is shut for good. The brewer’s widow is nailing the door, and the last barrel stands in the road.',
+    hint: 'An alewife with nowhere to pour. A follower for coin, or a drink for less.',
+    behind: 'The Alewife joins you for 8 coin. You need room for 1 more follower. Or pay 3 coin for what is left: heal 5 Health and regain 1 Nerve.',
+    text: 'The alehouse is shut for good. The brewer’s widow is nailing the door, and the last barrel stands in the road. She drives the nails as if each one had a name.',
+    options: [
+      { label: 'She can come, with the barrel', hint: '**Coin** [-8]\nThe Alewife joins you', need: { coin: 8, room: true }, fx: [['coin', -8], ['follower', 'alewife']], text: 'She takes the coin as an advance, and tells you what the rest will be.' },
+      { label: 'Buy what is left in it', hint: '**Coin** [-3]\n**Health** [+5]\n**Nerve** [+1]', need: { coin: 3 }, fx: [['coin', -3], ['heal', 5], ['nerve', 1]], text: 'It is good ale. She watches you drink it as if you were taking a child away.' },
+      { label: 'Leave her to her door', fx: [], text: 'The hammer goes on behind you, as far as the end of the street.' },
+    ], from: null },
+
+  { id: 'a-boy-in-good-boots', group: 'unknown', name: 'A Boy in Good Boots', fits: ['hold', 'ruin', 'war'], depth: 'any', tier: 2, who: null, art: null,
+    line: 'Four men are arguing over a boy in good boots, who is tied to a cart. The boy is the calmest of the five.',
+    hint: 'A hostage whose house would pay for him. Bought, or taken by a fight.',
+    behind: 'The Hostage joins you for 12 coin, or after a fight you win. Your favour with the realm you stand in falls by 1. You need room for 1 more follower. Or take a share: 10 coin and 1 Guilt. That is Foul.',
+    text: 'Four men are arguing over a boy in good boots, who is tied to a cart. The boy is the calmest of the five. He tells you whose son he is before anybody can stop him.',
+    options: [
+      { label: 'Buy him from them', hint: '**Coin** [-12]\nThe Hostage joins you\n> **Favour** with this realm falls by 1', need: { coin: 12, room: true }, fx: [['coin', -12], ['follower', 'hostage']], text: 'They take the coin and the cart, and are glad to be rid of the arguing.' },
+      { label: 'Take him from them', hint: 'A fight\n> _If you win:_ The Hostage joins you', need: { room: true }, fx: [['fight', 'local', { lvl: 0, win: [['follower', 'hostage']] }]], text: 'The boy sits down on the cart to watch.' },
+      { label: 'Take a share for seeing nothing', hint: '**Foul**\n**Coin** [+10]\n**Guilt** in your deck [+1!]', foul: true, fx: [['coin', 10], ['burden', 'guilt', 1]], text: 'They pay you out of what his boots will fetch. He watches the coin change hands, and learns your face.' },
+      { label: 'It is not your quarrel', fx: [], text: 'The boy watches you go, and does not seem to hold it against you.' },
+    ], from: null },
+
+  { id: 'a-horse-nobody-rides', group: 'unknown', name: 'A Horse Nobody Rides', fits: ['war', 'hold', 'wild'], depth: 'any', tier: 2, who: null, art: null,
+    line: 'A war horse stands in the trampled corn, saddled, with one rein cut. Three men have tried to catch it.',
+    hint: 'A destrier without a rider. It comes to one it respects, or is bought from men who do not own it.',
+    behind: 'With Presence 2, The Destrier joins you. Without it: lose 5 Health. Or pay 20 coin: it joins you. You need room for 1 more follower. Or the saddlebags: with Finesse 2 a piece of gear, without it lose 4 Health.',
+    text: 'A war horse stands in the trampled corn, saddled, with one rein cut. Three men have tried to catch it. One of them is still lying where it left him.',
+    options: [
+      { label: 'Walk up to it slowly', hint: '_With **Presence** [2]:_ The Destrier joins you\n_Otherwise:_ **Health** [-5]', need: { room: true }, fx: [['test', 'presence', 2, [['follower', 'destrier']], [['body', -5]]]], text: 'It watches you come the whole way.' },
+      { label: 'Pay the men to hold it', hint: '**Coin** [-20]\nThe Destrier joins you', need: { coin: 20, room: true }, fx: [['coin', -20], ['follower', 'destrier']], text: 'It takes all three of them and a sack over its head. They earn the coin.' },
+      { label: 'Cut the saddlebags loose', hint: '_With **Finesse** [2]:_ choose 1 of 2 pieces of gear\n_Otherwise:_ **Health** [-4]', fx: [['test', 'finesse', 2, [['gears', { n: 2, tier: [0, 1] }]], [['body', -4]]]], text: 'You come at it from the side the rein hangs on. It lets you get as far as the buckle.' },
+      { label: 'Leave it to the corn', fx: [], text: 'It goes back to grazing. The saddle will rot off it in a year.' },
+    ], from: null },
+
+  { id: 'the-journeymans-fire', group: 'door', name: 'The Journeyman’s Fire', fits: ['any'], depth: 'any', tier: 1, who: null, art: null,
+    line: 'Hammering behind this door, in a rhythm that stops whenever a footstep does.',
+    hint: 'A smith on his travelling years: a follower for coin, or a card upgraded for coin.',
+    behind: 'The Journeyman Smith joins you for 16 coin. You need room for 1 more follower. Or pay 8 coin: upgrade 1 card of your choice. Or watch him work: regain 1 Nerve.',
+    text: 'A young smith with a borrowed anvil and three years of road behind him. He shows you his hands before you have asked what he can do.',
+    options: [
+      { label: 'Offer him the rest of his road', hint: '**Coin** [-16]\nThe Journeyman Smith joins you', need: { coin: 16, room: true }, fx: [['coin', -16], ['follower', 'journeyman-smith']], text: 'He packs the hammers by size. The anvil goes back to whoever he had it from.' },
+      { label: 'Have him put an edge on it', hint: '**Coin** [-8]\n**Upgrade** 1 card of your choice', need: { coin: 8 }, fx: [['coin', -8], ['upgrade', { n: 1 }]], text: 'He works with his tongue between his teeth, and will not be spoken to.' },
+      { label: 'Watch him work', hint: '**Nerve** [+1]', fx: [['nerve', 1]], text: 'There is a quiet in watching something made properly.' },
+    ], from: null },
+];
+EVENTS.push(...COMPANY_2);
+
 const api = { EVENTS, TERMS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameEvents = api;
 })(typeof self !== 'undefined' ? self : this);

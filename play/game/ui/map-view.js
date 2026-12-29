@@ -681,6 +681,9 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     const row = (cls, name, text) => `<div><span class="mv-badge mv-lg-stud ${cls}"><i></i></span><b>${name}</b><i>${text}</i></div>`;
     showSigns = on => { signed(on); const last = !legend.hidden && legend.querySelector('.mv-lg-grid > div:last-child'); if (last) last.insertAdjacentHTML('beforebegin', row('quiet', 'Quiet for now', 'Its enemy ran, and will be back.') + row('new', 'Something new', 'New offers, a new board, or an enemy back.')); }; }
 
+  // ---- the days a way takes this character (days(edge), given at mount or set later as view.days: a mount, a guide). It lies over learn(), whose own lines stay as they are ----
+  { const learnt = learn; learn = () => { learnt(); const fn = o.days || view.days; if (fn) for (const w of ways) { const d = fn(w.edge); if (d !== w.edge.days) w.edge = Object.assign({}, w.edge, { days: d }); } }; }
+
   // ---- the player's hand: drag, wheel, pointer, keys ----
   function siteAt(px, py) { const z = cam.z, f = clamp(Math.pow(z / Z[0], .55), .42, 1.15), wx = cam.x + (px - vw / 2) / z, wy = cam.y + (py - vh / 2) / z, R = 30 / z; let best = null, bd = 1e9;
     const bx0 = clamp(Math.floor((wx - R) / P.BK), 0, P.bw - 1), bx1 = clamp(Math.floor((wx + R) / P.BK), 0, P.bw - 1), by0 = clamp(Math.floor((wy - R) / P.BK), 0, P.bh - 1), by1 = clamp(Math.floor((wy + R) / P.BK), 0, P.bh - 1);

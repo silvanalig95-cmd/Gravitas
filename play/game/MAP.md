@@ -402,3 +402,7 @@ without the kit.
 | painter | `play/game/ui/map-view.js`, `play/game/ui/map-roads.js`, `play/game/ui/map-view.css`, `play/game/dev-map.html` |
 | content dealer | `play/game/land.js`, `play/game/land.test.js` |
 | run rules and screens | `play/game/run.js`, `play/game/ui/run-view.*`, `play/game/run.test.js` (after the generator and the dealer exist) |
+
+## The company on the map (run.js: “the company”)
+
+Followers and gear of the second round change the map rules at fixed places, each through one small function: the days of a way (`daysOf`: The Destrier on a long way, The Poacher’s Daughter and the Fen Pattens on a path, a ford or a pass, The Pale Horse and The Restless Boots on every way), what is known of the sites ahead (`KNOW.carried`: The Raven, the Road-Book), tolls (`coToll`: the Leper’s Clapper, the Pilgrim’s Weeds), camp (`coNoCamp`: The Restless Boots; `coNight`: The Sexton; `kit.camp`: The Alewife, the Traveller’s Cloak; `kit.lure`: the Strongbox), the first visit to a village, a town or a city (`coTown`: The Gutter Boy, The Red Ledger), doors (`kit.doors`: The Runaway Novice), errands (`coKept`, `coSlack`: The Gleeman, the Courier’s Satchel), and the prices of services (`coPrice`, `coShut`). The fields they read are listed in WORLD.md under “The second company”.

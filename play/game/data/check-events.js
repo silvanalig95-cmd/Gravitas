@@ -17,6 +17,7 @@ const ENGINE_TERMS = ['hand', 'keepHand', 'startHand', 'maxPlays', 'roundGuard',
 const CARD_IDS = ['strike', 'guard', 'wound', 'debt', 'dread', 'guilt'];
 const BURDENS = ['wound', 'debt', 'dread', 'guilt'];
 const FOLLOWERS = ['hired-blade', 'hound', 'pilgrim', 'squire', 'torchbearer'];
+FOLLOWERS.push('pack-mule', 'gutter-boy', 'sexton', 'alewife', 'runaway-novice', 'raven', 'poachers-daughter', 'pedlar', 'journeyman-smith', 'straggler', 'plague-doctor', 'gleeman', 'moneylenders-bruiser', 'poor-knight', 'destrier', 'cunning-woman', 'catchpole', 'quiet-woman', 'hostage', 'abbess-of-saint-hilds', 'hungry-child');   // the second company (data/sheet.js)
 const TRAITS = ['oathbound'];
 const SLOTS = ['hand', 'off', 'body', 'feet', 'charm', 'pack'];
 const TYPES = ['attack', 'guard', 'curse', 'trick', 'companion'];

@@ -1266,7 +1266,7 @@ No rarity and no upgrade. Each takes a place in the hand.
 | Guilt | — | Cannot be played. While this card is in your hand, you cannot play **Oath** or **Litany** cards. | Confession lifts it. |
 | Broken Oath | — | Cannot be played. In a round in which you draw this card, your attacks deal 2 less damage. | Kept at Last turns it back into the Oath card it was. One that was a broken promise has no card to turn back into. What removes a Burden removes either. |
 | Debt | 0 | When you draw this card, you have 1 less Effort this round. You can play this card for 6 coin. Then it is removed from your deck for the rest of the run. | Pay it, in a fight or to the lender. |
-| Dread | — | Cannot be played. This card is removed from your deck when the fight ends. | Gone when the fight ends. Unshaken, Cast Out and a saint’s knuckle put it out sooner. |
+| Dread | — | Cannot be played. This card is removed from your deck when this fight ends. If you receive it outside a fight, it is removed when your next fight ends. | Gone when the fight ends, drawn or not. Unshaken, Cast Out and a saint’s knuckle put it out sooner. |
 | Grave-Rot | — | Cannot be played. If this card is in your hand when the round ends, lose 1 Health. | An infirmary cures it. |
 | Fen-Water | — | Cannot be played. When you draw this card, the next Guard card you play this round gives 4 less Guard. | A night by a fire. |
 | A Promise | — | Cannot be played. When you draw this card, gain 2 Guard. When you keep the promise, this card becomes the card that the errand pays. If you break the promise, this card becomes a Broken Oath. | Keep the promise. Nothing else lifts it, and breaking it makes it a Broken Oath. |
@@ -1274,7 +1274,7 @@ No rarity and no upgrade. Each takes a place in the hand.
 | Shame | — | Cannot be played. This card is removed from your deck when you next win a fight in which you could have yielded. | Win a fight you could have yielded. |
 | Caltrops Underfoot | 1 | When you draw this card, lose 2 Health. You can play this card for 1 Effort. Then it is set aside until the fight ends. | Gone when the fight ends. |
 | Ill-Wished | — | Cannot be played. When you draw this card, lose 2 Health. | A hedge-witch lifts it, or the death of whoever wished it. |
-| Weariness | — | Cannot be played. This card is removed from your deck when the fight ends. | Gone when the fight ends. One joins your deck each round from the ninth. |
+| Weariness | — | Cannot be played. This card is removed from your deck when this fight ends. | Gone when the fight ends. One joins your deck each round from the ninth. |
 
 ## Origins
 

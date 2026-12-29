@@ -2086,6 +2086,242 @@
    }
   },
   {
+   "id": "follower/pack-mule",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Pack Mule",
+   "facts": {
+    "line": "It has carried three masters to market and one to the churchyard, at the same pace.",
+    "does": "Carries 1 more piece of gear of the Pack slot\n> _When you take a new piece for the Pack slot:_ the piece in your Pack slot goes to the Mule, and the piece the Mule carried is left behind\n_If a fight ends with your Health at 5 or less:_ the Mule leaves you with the piece it carries"
+   }
+  },
+  {
+   "id": "follower/gutter-boy",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Gutter Boy",
+   "facts": {
+    "line": "Nine years old, or fourteen. He has never been asked.",
+    "does": "Adds Quick Fingers to your deck\n_The first time you enter a village, a town or a city:_ Coin [+3]\n> You are told the kind of 2 more unknown sites\n_After the 4th such place you enter with him:_ Quick Fingers is upgraded\n_If you yield:_ he leaves you and takes 5 coin",
+    "card": "Quick Fingers: Once in a fight. Gain 3 coin and draw 1 card."
+   }
+  },
+  {
+   "id": "follower/sexton",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Sexton",
+   "facts": {
+    "line": "He knows where everyone is. It is a small parish, underneath.",
+    "does": "Adds Say the Words to your deck\n_Each night in camp:_ Dread or Doubt in your deck [-1!]\n_If Guilt is added to your deck:_ he leaves you",
+    "card": "Say the Words: Once in a fight. Gain 8 Guard and 1 Nerve."
+   }
+  },
+  {
+   "id": "follower/alewife",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Alewife",
+   "facts": {
+    "line": "She has thrown out bigger men than you, and she watered their beer first.",
+    "does": "Adds Last Orders to your deck\n_Each night in camp:_ Health [+3] more\n_Every fight you win:_ Coin [-2]",
+    "card": "Last Orders: Deal 4. The enemy is Weakened this round."
+   }
+  },
+  {
+   "id": "follower/runaway-novice",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Runaway Novice",
+   "facts": {
+    "line": "She left the abbey over the wall. She kept the psalter.",
+    "does": "Adds The Psalter to your deck\nYou see what is behind every door before you open it\n_At a shrine:_ nothing is sold to you",
+    "card": "The Psalter: Gain 3 Guard. You see the cards the enemy will play next round. Those cards are Known."
+   }
+  },
+  {
+   "id": "follower/raven",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Raven",
+   "facts": {
+    "line": "It followed an army for the food and stayed for the conversation.",
+    "does": "Adds Go for the Eyes to your deck\nYou know the kind of every site within 2 moves of you",
+    "card": "Go for the Eyes: The enemy deals 4 less damage this round."
+   }
+  },
+  {
+   "id": "follower/poachers-daughter",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Poacher’s Daughter",
+   "facts": {
+    "line": "She can put an arrow through a wedding ring. She was asked not to.",
+    "does": "Adds From the Trees to your deck\nA path, a ford or a pass of 2 days or more takes 1 day fewer\n_After you win 6 fights with her:_ From the Trees is upgraded",
+    "card": "From the Trees: Deal 6. The enemy gains 3 Bleed."
+   }
+  },
+  {
+   "id": "follower/pedlar",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Pedlar",
+   "facts": {
+    "line": "Ribbons, needles, and a saint’s tooth, if you are the sort who asks.",
+    "does": "Adds Something in the Pack to your deck\n_When you take a piece of gear in place of another:_ he pays you half the price of the old piece\nThe price of every piece of gear [-20!]%",
+    "card": "Something in the Pack: Once in a fight. Draw 2 cards."
+   }
+  },
+  {
+   "id": "follower/journeyman-smith",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Journeyman Smith",
+   "facts": {
+    "line": "Three years on the road before the guild calls him master. This is the third.",
+    "does": "_After every 3rd fight you win:_ you may pay 4 coin to Upgrade 1 card of your choice\n_After 4 such upgrades:_ he leaves you, and you may take 1 of 2 pieces of gear for the Hand slot"
+   }
+  },
+  {
+   "id": "follower/straggler",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Straggler",
+   "facts": {
+    "line": "He fell behind his company on purpose. He says the company fell behind first.",
+    "does": "Adds Old Drill to your deck\n_If a fight ends with your Health at 8 or less:_ he leaves you and takes 10 coin",
+    "card": "Old Drill: Deal 6 and gain 6 Guard."
+   }
+  },
+  {
+   "id": "follower/plague-doctor",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Plague Doctor",
+   "facts": {
+    "line": "The beak is stuffed with herbs. So, he believes, is the problem.",
+    "does": "Adds The Lancet to your deck\n_Every fight you win:_ Wound in your deck [-1!]\n_After every 3rd fight you win:_ pay a wage of 4 coin, or he leaves you",
+    "card": "The Lancet: The enemy gains 4 Bleed. Heal 2 Health."
+   }
+  },
+  {
+   "id": "follower/gleeman",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Gleeman",
+   "facts": {
+    "line": "He is making a song about you. You were not consulted on the tune.",
+    "does": "Adds A Verse About You to your deck\n_When you keep a promise:_ Coin [+6] more\n> Nerve [+1]\n_If you yield:_ Shame in your deck [+1!]",
+    "card": "A Verse About You: Once in a fight. The enemy gains 6 Fear. Gain 1 Nerve."
+   }
+  },
+  {
+   "id": "follower/moneylenders-bruiser",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Moneylender’s Bruiser",
+   "facts": {
+    "line": "He is here to see that nothing happens to you. Until it is paid.",
+    "does": "Adds What Is Owed to your deck\n_When he joins you:_ Coin [+30]\n> Debt in your deck [+2!]\n_After a fight, with no Debt in your deck:_ he leaves you",
+    "card": "What Is Owed: Deal 8, and 1 more for each Burden in your deck (up to 6 more)."
+   }
+  },
+  {
+   "id": "follower/poor-knight",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Poor Knight",
+   "facts": {
+    "line": "No land, one horse, and a name he insists on in full.",
+    "does": "Adds Lance Couched to your deck\n_After you beat the lord of a land with him:_ Lance Couched is upgraded\n_If you yield, or if Guilt is added to your deck:_ he leaves you",
+    "card": "Lance Couched: Deal 16. In the first round of a fight, deal 24 instead."
+   }
+  },
+  {
+   "id": "follower/destrier",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Destrier",
+   "facts": {
+    "line": "Bred to run at spears. Nobody has asked what it thinks of that.",
+    "does": "Adds Under the Hooves to your deck\nEvery way over land of 2 days or more takes 1 day fewer\n_After every 3rd fight you win:_ pay 3 coin for fodder, or it is sold for 10 coin\nDoes not travel with The Pack Mule",
+    "card": "Under the Hooves: Deal 8. The enemy gains 4 Fear."
+   }
+  },
+  {
+   "id": "follower/cunning-woman",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Cunning Woman",
+   "facts": {
+    "line": "She came out of the fen for you. She has not said why.",
+    "does": "The enemy starts every fight with 4 Hex\nMaximum Nerve [-1]\n_At a shrine:_ nothing is sold to you\nDoes not travel with The Pilgrim, The Hedge-Priest or The Abbess of Saint Hild’s"
+   }
+  },
+  {
+   "id": "follower/catchpole",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Catchpole",
+   "facts": {
+    "line": "Paid on delivery. He has never asked what happens after delivery.",
+    "does": "_Every enemy that can break:_ its breaking point is 4 Health higher, so it breaks sooner\n_When an enemy breaks and pays a Ransom:_ Coin [+6] more\n_After every 3rd fight you win:_ pay a wage of 5 coin, or he leaves you\n_When he joins you:_ The Straggler leaves you, and you get 12 coin"
+   }
+  },
+  {
+   "id": "follower/quiet-woman",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Quiet Woman",
+   "facts": {
+    "line": "You hired her in a crowd and could not afterwards describe her.",
+    "does": "Adds The Quiet Knife to your deck\n_In a fight against the lord of a land:_ the enemy starts with 8 Hex and plays no card in round 1\n_After every 3rd fight you win:_ pay a wage of 8 coin, or she leaves you",
+    "card": "The Quiet Knife: Deal 9. This attack ignores Guard and Armour."
+   }
+  },
+  {
+   "id": "follower/hostage",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Hostage",
+   "facts": {
+    "line": "Somebody’s second son, in good boots. His house pays on delivery, and the realm knows who has him.",
+    "does": "_When he joins you:_ your Favour with the realm you stand in falls by 1\n_In a fight against the lord of a land:_ the enemy plays no card in round 1\n_After you beat the lord of a land with him:_ Coin [+45], and he leaves you\n_If you yield:_ he leaves you"
+   }
+  },
+  {
+   "id": "follower/abbess-of-saint-hilds",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Abbess of Saint Hild’s",
+   "facts": {
+    "line": "Her house went down a mine at matins, with the choir in it. She was away that morning.",
+    "does": "Adds Her Rule to your deck\nNo follower of yours asks a wage or fodder\n_At a shrine:_ every price [-50!]%\n_If Guilt is added to your deck:_ she leaves you\nDoes not travel with The Hedge-Priest or The Cunning Woman",
+    "card": "Her Rule: Gain 10 Guard. 1 Wound, 1 Guilt and 1 Dread in your hand are set aside until the fight ends. Draw 1 card."
+   }
+  },
+  {
+   "id": "follower/hungry-child",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Hungry Child",
+   "facts": {
+    "line": "It was sitting at the gate of Saint Ysmere’s. It has not grown since, or stopped eating.",
+    "does": "_After every 3rd fight you win:_ it eats 1 card of your choice from your deck, for the rest of the run\n> A Burden may be chosen\n> _With 10 cards or fewer in your deck:_ Maximum Health [-2] instead\nIt does not leave you"
+   }
+  },
+  {
+   "id": "follower/pale-horse",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Pale Horse",
+   "facts": {
+    "line": "It asked nobody the way to Arnbridge. It knew.",
+    "does": "Adds The Pale Horse to your deck\nEvery way takes 1 day\n_At a healer or a place of rest:_ nothing is sold to you\nNo other animal stays with you",
+    "card": "The Pale Horse: Once in a fight. The enemy is Stalled this round and gains 10 Fear."
+   }
+  },
+  {
    "id": "gear/arming-sword",
    "class": "item",
    "group": "gear",
@@ -2779,6 +3015,366 @@
     "rarity": 3,
     "line": "Forty links. It measured every field in the hundred, and moved a few.",
     "does": "_When you choose your next place:_ you may swap the laws of 2 of the places on offer\n> This works 3 times in a run"
+   }
+  },
+  {
+   "id": "gear/bailiffs-tipstaff",
+   "class": "item",
+   "group": "gear",
+   "name": "Bailiff’s Tipstaff",
+   "facts": {
+    "slot": "hand",
+    "rarity": 1,
+    "line": "The crown on the end is brass. It still counts.",
+    "does": "_Every enemy that can break:_ its breaking point is 4 Health higher, so it breaks sooner\nDamage of each of your attacks [-1]"
+   }
+  },
+  {
+   "id": "gear/sword-of-the-order",
+   "class": "item",
+   "group": "gear",
+   "name": "Sword of the Order",
+   "facts": {
+    "slot": "hand",
+    "rarity": 2,
+    "line": "The Vigil ended at Hoar Field. The sword has not been told.",
+    "does": "Adds The Sword Remembers to your deck\n_If Guilt is added to your deck:_ the sword breaks and is gone"
+   }
+  },
+  {
+   "id": "gear/the-headsmans-axe",
+   "class": "item",
+   "group": "gear",
+   "name": "The Headsman’s Axe",
+   "facts": {
+    "slot": "hand",
+    "rarity": 3,
+    "line": "The Headsman of Dorvel’s. It was never meant for anyone who could move.",
+    "does": "Adds No Second Stroke to your deck\nGuard from each of your cards that gives Guard [-2]"
+   }
+  },
+  {
+   "id": "gear/even-hand",
+   "class": "item",
+   "group": "gear",
+   "name": "Even-Hand",
+   "facts": {
+    "slot": "hand",
+    "rarity": 4,
+    "line": "Swithun the Justiciar’s sword. It has never struck first, and never failed to answer.",
+    "does": "Adds The Answer to your deck\nDamage of each of your attacks [+3]\nGuard at the start of every round [+4]\n_First round of every fight:_ Effort [-2]"
+   }
+  },
+  {
+   "id": "gear/lepers-clapper",
+   "class": "item",
+   "group": "gear",
+   "name": "Leper’s Clapper",
+   "facts": {
+    "slot": "off",
+    "rarity": 1,
+    "line": "Three boards on a cord. The road empties ahead of it.",
+    "does": "You pay no toll at a crossing\nCamp risk each night [-10!]%\nEvery price at a service [+25!]%"
+   }
+  },
+  {
+   "id": "gear/wisp-jar",
+   "class": "item",
+   "group": "gear",
+   "name": "Wisp-Jar",
+   "facts": {
+    "slot": "off",
+    "rarity": 2,
+    "line": "The light in it was going somewhere when it was caught.",
+    "does": "You carry a light\n_At the start of every fight:_ you see the cards the enemy will play in rounds 1 to 3\nMaximum Nerve [-1]"
+   }
+  },
+  {
+   "id": "gear/regicides-dirk",
+   "class": "item",
+   "group": "gear",
+   "name": "Regicide’s Dirk",
+   "facts": {
+    "slot": "off",
+    "rarity": 2,
+    "line": "It has only ever been used once. Once was a great deal.",
+    "does": "Adds The Quiet Thrust to your deck\n_In a fight against the lord of a land:_ the enemy starts with 8 Hex\nYou cannot yield"
+   }
+  },
+  {
+   "id": "gear/fowlers-net",
+   "class": "item",
+   "group": "gear",
+   "name": "Fowler’s Net",
+   "facts": {
+    "slot": "off",
+    "rarity": 2,
+    "line": "Made for geese. Geese are stronger than they look.",
+    "does": "Adds Throw the Net to your deck"
+   }
+  },
+  {
+   "id": "gear/the-raven-banner",
+   "class": "item",
+   "group": "gear",
+   "name": "The Raven Banner",
+   "facts": {
+    "slot": "off",
+    "rarity": 3,
+    "line": "Lost with Earl Hargund at Sable Lea. The march would give a great deal to have it back, and has nothing to give.",
+    "does": "_With 2 followers or more:_ numbers on your Companion cards [+3]\n> Guard at the start of every round [+2]\n_If you yield:_ the banner is taken from you"
+   }
+  },
+  {
+   "id": "gear/travellers-cloak",
+   "class": "item",
+   "group": "gear",
+   "name": "Traveller’s Cloak",
+   "facts": {
+    "slot": "body",
+    "rarity": 0,
+    "line": "Wool, grease, and the smell of every inn since.",
+    "does": "_Each night in camp:_ Health [+2] more"
+   }
+  },
+  {
+   "id": "gear/pilgrims-weeds",
+   "class": "item",
+   "group": "gear",
+   "name": "Pilgrim’s Weeds",
+   "facts": {
+    "slot": "body",
+    "rarity": 0,
+    "line": "Grey wool and a tin shell. Stops nothing but questions.",
+    "does": "You pay no toll at a crossing\n_At a shrine:_ every price [-25!]%"
+   }
+  },
+  {
+   "id": "gear/winding-sheet",
+   "class": "item",
+   "group": "gear",
+   "name": "Winding Sheet",
+   "facts": {
+    "slot": "body",
+    "rarity": 2,
+    "line": "It was cut for somebody. They may want it back.",
+    "does": "Guard at the start of every round [+3]\n_Outside a fight:_ no Dread is added to your deck\n_At a healer:_ nothing is sold to you"
+   }
+  },
+  {
+   "id": "gear/drowned-mans-mail",
+   "class": "item",
+   "group": "gear",
+   "name": "Drowned Man’s Mail",
+   "facts": {
+    "slot": "body",
+    "rarity": 2,
+    "line": "It has never dried. It will not start now.",
+    "does": "Guard at the start of every round [+5]\n_Each time you travel over a ford, a ferry or a bridge:_ Fen-Water in your deck [+1!]"
+   }
+  },
+  {
+   "id": "gear/aldhelms-shirt",
+   "class": "item",
+   "group": "gear",
+   "name": "Thelan’s Shirt",
+   "facts": {
+    "slot": "body",
+    "rarity": 3,
+    "line": "The Flayed Prior of Grim Priory wore it under the other one. He had thirty monks.",
+    "does": "_Each fight you begin with a Wound in your deck:_ damage of each of your attacks [+3]\nMaximum Nerve [+1]\nMaximum Health [-5]"
+   }
+  },
+  {
+   "id": "gear/fen-pattens",
+   "class": "item",
+   "group": "gear",
+   "name": "Fen Pattens",
+   "facts": {
+    "slot": "feet",
+    "rarity": 0,
+    "line": "Boards strapped under the foot. Graceless, and dry.",
+    "does": "A path, a ford or a pass of 2 days or more takes 1 day fewer"
+   }
+  },
+  {
+   "id": "gear/gilt-spurs",
+   "class": "item",
+   "group": "gear",
+   "name": "Gilt Spurs",
+   "facts": {
+    "slot": "feet",
+    "rarity": 1,
+    "line": "Knighthood, by the pair, from a man who asked no questions.",
+    "does": "_Every enemy that can break:_ its breaking point is 3 Health higher, so it breaks sooner\nEvery price at a service [+10!]%"
+   }
+  },
+  {
+   "id": "gear/the-restless-boots",
+   "class": "item",
+   "group": "gear",
+   "name": "The Restless Boots",
+   "facts": {
+    "slot": "feet",
+    "rarity": 3,
+    "line": "Cut from the last man of the Black Pilgrimage, on the Way of Ashes. He was still walking.",
+    "does": "Every way takes 1 day\n_First round of every fight:_ Effort [+1]\nYou cannot make camp"
+   }
+  },
+  {
+   "id": "gear/brass-signet",
+   "class": "item",
+   "group": "gear",
+   "name": "Brass Signet",
+   "facts": {
+    "slot": "charm",
+    "rarity": 0,
+    "line": "Some merchant’s. It still gets you served ahead of the queue.",
+    "does": "Every price at a service [-10!]%"
+   }
+  },
+  {
+   "id": "gear/saints-finger",
+   "class": "item",
+   "group": "gear",
+   "name": "Saint’s Finger",
+   "facts": {
+    "slot": "charm",
+    "rarity": 1,
+    "line": "There are eleven of Saint Velian’s fingers in the See alone. All genuine.",
+    "does": "Adds The Eleventh Finger to your deck\n_At a shrine:_ every price [-25!]%"
+   }
+  },
+  {
+   "id": "gear/straw-crown",
+   "class": "item",
+   "group": "gear",
+   "name": "Straw Crown",
+   "facts": {
+    "slot": "charm",
+    "rarity": 2,
+    "line": "The harvest king wears it for a day. Then the harvest is brought in.",
+    "does": "You can lead 1 more follower\n_In a fight against the lord of a land:_ damage of each of the enemy’s attacks [+1!]\n> Health of the enemy [+10!]"
+   }
+  },
+  {
+   "id": "gear/torc-of-the-ring-giver",
+   "class": "item",
+   "group": "gear",
+   "name": "Torc of the Ring-Giver",
+   "facts": {
+    "slot": "charm",
+    "rarity": 3,
+    "line": "Jarl Thrand gave rings while he had them. This is what he kept for himself.",
+    "does": "You can lead 1 more follower\nNumbers on your Companion cards [+1]\n_After every 3rd fight you win:_ Coin [-2] for each follower with you"
+   }
+  },
+  {
+   "id": "gear/the-lenders-coin",
+   "class": "item",
+   "group": "gear",
+   "name": "The Lender’s Coin",
+   "facts": {
+    "slot": "charm",
+    "rarity": 3,
+    "line": "From the mound at Chalk Barrow. The debt does not end when the borrower does.",
+    "does": "Adds Borrowed Time to your deck"
+   }
+  },
+  {
+   "id": "gear/the-high-crown",
+   "class": "item",
+   "group": "gear",
+   "name": "The High Crown",
+   "facts": {
+    "slot": "charm",
+    "rarity": 4,
+    "line": "Ormund’s. Two kings have gone to war for the chair it goes with. Neither has sent a carpenter.",
+    "does": "You can lead 1 more follower\nNumbers on your Companion cards [+2]\nMaximum Nerve [+1]\n_In a fight against the lord of a land:_ damage of each of the enemy’s attacks [+2!]\n> Health of the enemy [+15!]\n_If you yield:_ the crown is taken from you"
+   }
+  },
+  {
+   "id": "gear/travel-bread",
+   "class": "item",
+   "group": "gear",
+   "name": "Travel Bread",
+   "facts": {
+    "slot": "pack",
+    "rarity": 0,
+    "line": "Twice baked. You could shoe a horse with it.",
+    "does": "_When a fight ends with your Health at 8 or less:_ Health [+10]\n> Then the bread is gone"
+   }
+  },
+  {
+   "id": "gear/decoy-purse",
+   "class": "item",
+   "group": "gear",
+   "name": "Decoy Purse",
+   "facts": {
+    "slot": "pack",
+    "rarity": 0,
+    "line": "Eight coppers, a lead slug, and a prayer.",
+    "does": "_When you yield:_ the enemy takes 8 coin at most\n> If that saved you coin, the purse is gone"
+   }
+  },
+  {
+   "id": "gear/hemlock-vial",
+   "class": "item",
+   "group": "gear",
+   "name": "Hemlock Vial",
+   "facts": {
+    "slot": "pack",
+    "rarity": 1,
+    "line": "Looks like parsley. That is most of its history.",
+    "does": "Adds Hemlock to your deck\n> After a fight in which you played it, the vial is gone"
+   }
+  },
+  {
+   "id": "gear/couriers-satchel",
+   "class": "item",
+   "group": "gear",
+   "name": "Courier’s Satchel",
+   "facts": {
+    "slot": "pack",
+    "rarity": 1,
+    "line": "Oiled leather, and a seal nobody has dared to break yet.",
+    "does": "_When you keep a promise:_ Coin [+4] more\nEvery promise you make has 2 days more"
+   }
+  },
+  {
+   "id": "gear/road-book",
+   "class": "item",
+   "group": "gear",
+   "name": "Road-Book",
+   "facts": {
+    "slot": "pack",
+    "rarity": 2,
+    "line": "The straight roads are older than the Church. Somebody drew them before anybody counted years.",
+    "does": "You know the kind of every site within 3 moves of you"
+   }
+  },
+  {
+   "id": "gear/strongbox",
+   "class": "item",
+   "group": "gear",
+   "name": "Strongbox",
+   "facts": {
+    "slot": "pack",
+    "rarity": 2,
+    "line": "Iron-bound, and it rattles. Everybody within a mile knows that sound.",
+    "does": "_When you yield:_ the enemy takes no coin\nRisk of an attack each night in camp [+5!]%"
+   }
+  },
+  {
+   "id": "gear/the-red-ledger",
+   "class": "item",
+   "group": "gear",
+   "name": "The Red Ledger",
+   "facts": {
+    "slot": "pack",
+    "rarity": 3,
+    "line": "Every loan of the war is in it. Valosse would like it back before anybody reads the last page.",
+    "does": "_The first time you enter a village, a town or a city:_ Coin [+10]\n_After every 3rd fight you win:_ Debt in your deck [+1!]"
    }
   },
   {
@@ -8358,7 +8954,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. This card is removed from your deck when the fight ends.",
+    "does": "Cannot be played. This card is removed from your deck when this fight ends. If you receive it outside a fight, it is removed when your next fight ends.",
     "placeholderMotif": "dread"
    }
   },
@@ -8463,7 +9059,7 @@
     "type": "burden",
     "rarity": 0,
     "school": "burden",
-    "does": "Cannot be played. This card is removed from your deck when the fight ends.",
+    "does": "Cannot be played. This card is removed from your deck when this fight ends.",
     "placeholderMotif": "weariness"
    }
   },
@@ -9196,6 +9792,366 @@
     "does": "Held. Once in a fight. This round, if you would die, you stay at 1 Health instead.",
     "belongsTo": "the trait \"Unction\"",
     "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/f-quick-fingers",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Quick Fingers",
+   "facts": {
+    "type": "companion",
+    "cost": 0,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Once in a fight. Gain 3 coin and draw 1 card.",
+    "belongsTo": "follower/gutter-boy",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/f-say-the-words",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Say the Words",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Once in a fight. Gain 8 Guard and 1 Nerve.",
+    "belongsTo": "follower/sexton",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/f-last-orders",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Last Orders",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Deal 4. The enemy is Weakened this round.",
+    "belongsTo": "follower/alewife",
+    "placeholderMotif": "pilgrim"
+   }
+  },
+  {
+   "id": "card/f-the-psalter",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Psalter",
+   "facts": {
+    "type": "companion",
+    "cost": 0,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Gain 3 Guard. You see the cards the enemy will play next round. Those cards are Known.",
+    "belongsTo": "follower/runaway-novice",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/f-go-for-the-eyes",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Go for the Eyes",
+   "facts": {
+    "type": "companion",
+    "cost": 0,
+    "rarity": 0,
+    "school": "bound",
+    "does": "The enemy deals 4 less damage this round.",
+    "belongsTo": "follower/raven",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/f-from-the-trees",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "From the Trees",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 6. The enemy gains 3 Bleed.",
+    "belongsTo": "follower/poachers-daughter",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/f-something-in-the-pack",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Something in the Pack",
+   "facts": {
+    "type": "companion",
+    "cost": 0,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Once in a fight. Draw 2 cards.",
+    "belongsTo": "follower/pedlar",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/f-old-drill",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Old Drill",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 6 and gain 6 Guard.",
+    "belongsTo": "follower/straggler",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/f-the-lancet",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Lancet",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "The enemy gains 4 Bleed. Heal 2 Health.",
+    "belongsTo": "follower/plague-doctor",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/f-a-verse-about-you",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "A Verse About You",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Once in a fight. The enemy gains 6 Fear. Gain 1 Nerve.",
+    "belongsTo": "follower/gleeman",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/f-what-is-owed",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "What Is Owed",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 8, and 1 more for each Burden in your deck (up to 6 more).",
+    "belongsTo": "follower/moneylenders-bruiser",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/f-lance-couched",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Lance Couched",
+   "facts": {
+    "type": "companion",
+    "cost": 2,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 16. In the first round of a fight, deal 24 instead.",
+    "belongsTo": "follower/poor-knight",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/f-under-the-hooves",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Under the Hooves",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 8. The enemy gains 4 Fear.",
+    "belongsTo": "follower/destrier",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/f-the-quiet-knife",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Quiet Knife",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 9. This attack ignores Guard and Armour.",
+    "belongsTo": "follower/quiet-woman",
+    "placeholderMotif": "pilgrim"
+   }
+  },
+  {
+   "id": "card/f-her-rule",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Her Rule",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 3,
+    "school": "bound",
+    "does": "Gain 10 Guard. 1 Wound, 1 Guilt and 1 Dread in your hand are set aside until the fight ends. Draw 1 card.",
+    "belongsTo": "follower/abbess-of-saint-hilds",
+    "placeholderMotif": "pilgrim"
+   }
+  },
+  {
+   "id": "card/f-the-pale-horse",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Pale Horse",
+   "facts": {
+    "type": "companion",
+    "cost": 2,
+    "rarity": 4,
+    "school": "bound",
+    "does": "Once in a fight. The enemy is Stalled this round and gains 10 Fear.",
+    "belongsTo": "follower/pale-horse",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/g-the-sword-remembers",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Sword Remembers",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 7, and 2 more for each Oath card in your deck (up to 10 more).",
+    "belongsTo": "gear/sword-of-the-order",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/g-no-second-stroke",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "No Second Stroke",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 3,
+    "school": "bound",
+    "does": "Deal 14. If the enemy does not attack this round, deal 30 instead.",
+    "belongsTo": "gear/the-headsmans-axe",
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/g-the-answer",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Answer",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 4,
+    "school": "bound",
+    "does": "Held. Deal 8. If you lost Health last round, deal 8 3 times instead.",
+    "belongsTo": "gear/even-hand",
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/g-the-quiet-thrust",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Quiet Thrust",
+   "facts": {
+    "type": "attack",
+    "cost": 0,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Once in a fight. Deal 7. This attack ignores Guard and Armour.",
+    "belongsTo": "gear/regicides-dirk",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/g-throw-the-net",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Throw the Net",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Once in a fight. The enemy loses all Guard and is Stalled this round.",
+    "belongsTo": "gear/fowlers-net",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/g-the-eleventh-finger",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Eleventh Finger",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Gain 6 Guard. Litany 3.",
+    "belongsTo": "gear/saints-finger",
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/g-borrowed-time",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Borrowed Time",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 3,
+    "school": "bound",
+    "does": "Held. This round, if you would die, you stay at 1 Health instead. A Debt is added to your deck for the rest of the run.",
+    "belongsTo": "gear/the-lenders-coin",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/g-hemlock",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Hemlock",
+   "facts": {
+    "type": "curse",
+    "cost": 0,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Once in a fight. The enemy gains 9 Hex. When the fight ends, the Hemlock Vial is gone.",
+    "belongsTo": "gear/hemlock-vial",
+    "placeholderMotif": "fear"
    }
   },
   {
@@ -14327,6 +15283,17 @@
    }
   },
   {
+   "id": "figure/assassin",
+   "class": "person",
+   "group": "people",
+   "name": "Assassin",
+   "facts": {
+    "met": [
+     "in the event \"A Woman at the Next Table\""
+    ]
+   }
+  },
+  {
    "id": "event/terms-from-the-one-who-ran",
    "class": "scene",
    "group": "events",
@@ -16004,6 +16971,415 @@
      "Let the hound find the road",
      "Send the torch ahead",
      "Sit down until it lifts"
+    ]
+   }
+  },
+  {
+   "id": "event/the-mule-at-the-mill",
+   "class": "scene",
+   "group": "events",
+   "name": "The Mule at the Mill",
+   "facts": {
+    "line": "The miller is dead. His mule stands in the yard, still in harness, and nobody has fed it.",
+    "text": "The miller is dead. His mule stands in the yard, still in harness, and nobody has fed it. The widow and the miller’s brother are arguing over the stones.",
+    "fits": [
+     "town",
+     "hold"
+    ],
+    "choices": [
+     "Buy it from the widow",
+     "Lead it off while they argue",
+     "Shift the sacks for the widow",
+     "Fill its trough and go"
+    ]
+   }
+  },
+  {
+   "id": "event/a-boy-on-the-well",
+   "class": "scene",
+   "group": "events",
+   "name": "A Boy on the Well",
+   "facts": {
+    "line": "A boy sits on the lip of the town well. He tells you what everything in the market costs before you have asked.",
+    "text": "A boy sits on the lip of the town well. He tells you what everything in the market costs before you have asked. He also tells you what it costs him.",
+    "fits": [
+     "town"
+    ],
+    "choices": [
+     "Let him show you the town",
+     "Buy what he has under his shirt",
+     "Draw your water and go"
+    ]
+   }
+  },
+  {
+   "id": "event/a-bird-on-the-gibbet",
+   "class": "scene",
+   "group": "events",
+   "name": "A Bird on the Gibbet",
+   "facts": {
+    "line": "A raven sits on the gibbet arm and watches you come. It says one word. The word is bread.",
+    "text": "A raven sits on the gibbet arm and watches you come. It says one word. The word is bread. What hangs below it has been there since the autumn.",
+    "fits": [
+     "war",
+     "ruin"
+    ],
+    "choices": [
+     "Share your bread with it",
+     "Search under the gibbet",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/a-man-with-no-company",
+   "class": "scene",
+   "group": "events",
+   "name": "A Man with No Company",
+   "facts": {
+    "line": "A man in half a livery sits by the road with his boots off. He says his company went on ahead.",
+    "text": "A man in half a livery sits by the road with his boots off. He says his company went on ahead. The border is a mile behind him, and he keeps not looking at it.",
+    "fits": [
+     "hold",
+     "war"
+    ],
+    "choices": [
+     "Take him on",
+     "Tell the garrison where he sits",
+     "Share your water and go on"
+    ]
+   }
+  },
+  {
+   "id": "event/the-lenders-table",
+   "class": "scene",
+   "group": "events",
+   "name": "The Lender’s Table",
+   "facts": {
+    "line": "A table in the street, a ledger, a scale. The man behind it lends. The man behind him collects.",
+    "text": "A table in the street, a ledger, a scale. The man behind it lends. The man behind him collects. Both of them have already looked at your boots.",
+    "fits": [
+     "town",
+     "under"
+    ],
+    "choices": [
+     "Borrow, and take his man along",
+     "Pay off what you owe",
+     "Borrow without the man",
+     "Walk past the table"
+    ]
+   }
+  },
+  {
+   "id": "event/the-catchpole",
+   "class": "scene",
+   "group": "events",
+   "name": "The Catchpole",
+   "facts": {
+    "line": "A man with a pole and a loop of rope is reading the notices. He reads you as well, and nods.",
+    "text": "A man with a pole and a loop of rope is reading the notices. He reads you as well, and nods. You are not on the board. He has checked.",
+    "fits": [
+     "town",
+     "hold"
+    ],
+    "choices": [
+     "Hire him",
+     "Sell him a name",
+     "Pay him to show you a hold",
+     "Keep walking"
+    ]
+   }
+  },
+  {
+   "id": "event/a-woman-at-the-next-table",
+   "class": "scene",
+   "group": "events",
+   "name": "A Woman at the Next Table",
+   "facts": {
+    "line": "A woman at the next table has not touched her cup. When you look again she is at yours.",
+    "text": "A woman at the next table has not touched her cup. When you look again she is at yours. She names a price before you have asked her anything.",
+    "who": "figure/assassin",
+    "fits": [
+     "town",
+     "hold",
+     "outcast"
+    ],
+    "choices": [
+     "Pay what she asks",
+     "Buy her a cup and listen",
+     "Finish your own cup"
+    ]
+   }
+  },
+  {
+   "id": "event/the-nuns-in-the-barn",
+   "class": "scene",
+   "group": "events",
+   "name": "The Nuns in the Barn",
+   "facts": {
+    "line": "Six women in grey are singing matins in a barn. The seventh stops, and looks at you until you take your hat off.",
+    "text": "Six women in grey are singing matins in a barn. The seventh stops, and looks at you until you take your hat off. Their house went down a mine, with the choir in it.",
+    "fits": [
+     "holy",
+     "ruin",
+     "wild"
+    ],
+    "choices": [
+     "Offer her your road",
+     "Give for the house they lost",
+     "Stand at the back until it is over"
+    ]
+   }
+  },
+  {
+   "id": "event/the-child-at-the-gate",
+   "class": "scene",
+   "group": "events",
+   "name": "The Child at the Gate",
+   "facts": {
+    "line": "A child sits at the abbey gate with a bowl. The bowl is clean. So is the ground around it, for a yard on every side.",
+    "text": "A child sits at the abbey gate with a bowl. The bowl is clean. So is the ground around it, for a yard on every side. The sisters feed it through the grille and do not come out.",
+    "fits": [
+     "holy",
+     "ruin",
+     "uncanny"
+    ],
+    "choices": [
+     "Take it with you",
+     "Fill the bowl",
+     "Do not stop"
+    ]
+   }
+  },
+  {
+   "id": "event/the-woman-from-the-fen",
+   "class": "scene",
+   "group": "events",
+   "name": "The Woman from the Fen",
+   "facts": {
+    "line": "A woman stands in the reeds to her knees, quite dry. She says she has been waiting, and names the day you were born.",
+    "text": "A woman stands in the reeds to her knees, quite dry. She says she has been waiting, and names the day you were born. She has it right. You had it wrong.",
+    "fits": [
+     "water",
+     "wild",
+     "uncanny"
+    ],
+    "choices": [
+     "Let her walk with you",
+     "Ask her what is coming",
+     "Go round by the road"
+    ]
+   }
+  },
+  {
+   "id": "event/fever-in-the-street",
+   "class": "scene",
+   "group": "events",
+   "name": "Fever in the Street",
+   "facts": {
+    "line": "Chalk crosses on nine doors. A man in a beaked mask is working down the street with a cart and a bell.",
+    "text": "Chalk crosses on nine doors. A man in a beaked mask is working down the street with a cart and a bell. He stops the bell when he sees you are on your feet.",
+    "fits": [
+     "town",
+     "war"
+    ],
+    "choices": [
+     "Hire him away from it",
+     "Help him with the cart",
+     "Hold your breath and pass"
+    ]
+   }
+  },
+  {
+   "id": "event/the-tiltyard",
+   "class": "scene",
+   "group": "events",
+   "name": "The Tiltyard",
+   "facts": {
+    "line": "One knight in the tiltyard, riding at a post. His surcoat has been turned twice. He will not look at your purse.",
+    "text": "One knight in the tiltyard, riding at a post. His surcoat has been turned twice. He will not look at your purse. The innkeeper is looking at it for him.",
+    "fits": [
+     "hold",
+     "town"
+    ],
+    "choices": [
+     "Ask him to ride with you",
+     "Pay what he owes at the inn",
+     "Take a pass at the post yourself",
+     "Watch him ride"
+    ]
+   }
+  },
+  {
+   "id": "event/a-singer-at-the-fire",
+   "class": "scene",
+   "group": "events",
+   "name": "A Singer at the Fire",
+   "facts": {
+    "line": "Somebody is singing behind this door, and getting the names wrong.",
+    "text": "A man with a small harp, a fire that is not his, and a song about a battle you were at. He has given your side the hill.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Take him on the road",
+     "Pay for the song",
+     "Listen from the door"
+    ]
+   }
+  },
+  {
+   "id": "event/the-pedlars-cart",
+   "class": "scene",
+   "group": "events",
+   "name": "The Pedlar’s Cart",
+   "facts": {
+    "line": "A cart with a broken wheel, and a man sitting on the shaft as if he had chosen the spot.",
+    "text": "Ribbons, needles, three saints’ teeth, and a cart that will go nowhere today. He says that selling is walking, and he can walk.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Tell him to bring the pack",
+     "Look through the cart",
+     "Put your back under the axle",
+     "Wish him luck"
+    ]
+   }
+  },
+  {
+   "id": "event/a-girl-in-the-wood",
+   "class": "scene",
+   "group": "events",
+   "name": "A Girl in the Wood",
+   "facts": {
+    "line": "An arrow stands in the path a yard ahead of you. A girl comes down out of an oak to fetch it, and does not apologise.",
+    "text": "An arrow stands in the path a yard ahead of you. A girl comes down out of an oak to fetch it, and does not apologise. She says the path you are on goes nowhere you would like.",
+    "fits": [
+     "wild"
+    ],
+    "choices": [
+     "Ask her to guide you",
+     "Buy the hare at her belt",
+     "Give her the arrow back"
+    ]
+   }
+  },
+  {
+   "id": "event/the-abbey-wall",
+   "class": "scene",
+   "group": "events",
+   "name": "The Abbey Wall",
+   "facts": {
+    "line": "A girl in a novice’s habit drops off the top of the abbey wall, lands badly, and asks which way the road goes.",
+    "text": "A girl in a novice’s habit drops off the top of the abbey wall, lands badly, and asks which way the road goes. She has a book under her arm that is not hers to take.",
+    "fits": [
+     "holy"
+    ],
+    "choices": [
+     "Take her along",
+     "Take her back to the gate",
+     "Point down the road"
+    ]
+   }
+  },
+  {
+   "id": "event/the-churchyard",
+   "class": "scene",
+   "group": "events",
+   "name": "The Churchyard",
+   "facts": {
+    "line": "A spade is going behind this wall, slowly, worked by somebody in no hurry.",
+    "text": "An old man to his waist in a grave, and four more marked out with string. He says the parish has gone, and the work has not.",
+    "fits": [
+     "holy",
+     "ruin",
+     "town"
+    ],
+    "choices": [
+     "Offer him the road",
+     "Take the other spade",
+     "Sit on the wall a while"
+    ]
+   }
+  },
+  {
+   "id": "event/the-last-barrel",
+   "class": "scene",
+   "group": "events",
+   "name": "The Last Barrel",
+   "facts": {
+    "line": "The alehouse is shut for good. The brewer’s widow is nailing the door, and the last barrel stands in the road.",
+    "text": "The alehouse is shut for good. The brewer’s widow is nailing the door, and the last barrel stands in the road. She drives the nails as if each one had a name.",
+    "fits": [
+     "town",
+     "hold",
+     "war"
+    ],
+    "choices": [
+     "She can come, with the barrel",
+     "Buy what is left in it",
+     "Leave her to her door"
+    ]
+   }
+  },
+  {
+   "id": "event/a-boy-in-good-boots",
+   "class": "scene",
+   "group": "events",
+   "name": "A Boy in Good Boots",
+   "facts": {
+    "line": "Four men are arguing over a boy in good boots, who is tied to a cart. The boy is the calmest of the five.",
+    "text": "Four men are arguing over a boy in good boots, who is tied to a cart. The boy is the calmest of the five. He tells you whose son he is before anybody can stop him.",
+    "fits": [
+     "hold",
+     "ruin",
+     "war"
+    ],
+    "choices": [
+     "Buy him from them",
+     "Take him from them",
+     "Take a share for seeing nothing",
+     "It is not your quarrel"
+    ]
+   }
+  },
+  {
+   "id": "event/a-horse-nobody-rides",
+   "class": "scene",
+   "group": "events",
+   "name": "A Horse Nobody Rides",
+   "facts": {
+    "line": "A war horse stands in the trampled corn, saddled, with one rein cut. Three men have tried to catch it.",
+    "text": "A war horse stands in the trampled corn, saddled, with one rein cut. Three men have tried to catch it. One of them is still lying where it left him.",
+    "fits": [
+     "war",
+     "hold",
+     "wild"
+    ],
+    "choices": [
+     "Walk up to it slowly",
+     "Pay the men to hold it",
+     "Cut the saddlebags loose",
+     "Leave it to the corn"
+    ]
+   }
+  },
+  {
+   "id": "event/the-journeymans-fire",
+   "class": "scene",
+   "group": "events",
+   "name": "The Journeyman’s Fire",
+   "facts": {
+    "line": "Hammering behind this door, in a rhythm that stops whenever a footstep does.",
+    "text": "A young smith with a borrowed anvil and three years of road behind him. He shows you his hands before you have asked what he can do.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Offer him the rest of his road",
+     "Have him put an edge on it",
+     "Watch him work"
     ]
    }
   },

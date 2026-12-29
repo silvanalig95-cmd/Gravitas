@@ -6,35 +6,35 @@ Every proper name and every hint about the world that the content holds, with wh
 
 Three sources, never mixed:
 
-- **In the game**: `play/game/data/game.js`, what the build plays. 2886 names and lines read (73 enemies, 809 cards of which 415 have a flavour line, 83 events, 12 kinds of land, 60 pieces of gear, 10 followers, 17 traits, 28 services). Rules text is not read: it says nothing about the world.
+- **In the game**: `play/game/data/game.js`, what the build plays. 3170 names and lines read (73 enemies, 833 cards of which 415 have a flavour line, 104 events, 12 kinds of land, 90 pieces of gear, 32 followers, 17 traits, 28 services). Rules text is not read: it says nothing about the world.
 - **On the map**: the baked continent of seed 14 (`play/game/data/world-map.js`): 8 realms, 82 lands, 272 named sites, 37 named rivers, 6 lakes. Its names are dealt from tables in `play/game/world.js`; they were not written to mean anything, and the lore gives them their meaning afterwards.
-- **In the catalogue only**: enemies, places, events, rewards and quests under `design/` that the build does not hold (1769 names and lines). They are ideas in store, not facts; names and one-line descriptions only.
+- **In the catalogue only**: enemies, places, events, rewards and quests under `design/` that the build does not hold (1707 names and lines). They are ideas in store, not facts; names and one-line descriptions only.
 
 ## Contents
 
 - **Faith**
-  - Saints by name (146)
-  - The Church’s people and offices (71)
-  - What the Church does and keeps (100)
+  - Saints by name (148)
+  - The Church’s people and offices (78)
+  - What the Church does and keeps (115)
 - **The dead**
   - Dead kings and their courts (31)
-  - The dead that walk, and what is done about them (96)
+  - The dead that walk, and what is done about them (101)
 - **The uncanny**
   - The Night Mother (7)
-  - Witches, hexes, and the people who deal in them (24)
-  - Other uncanny things (36)
+  - Witches, hexes, and the people who deal in them (25)
+  - Other uncanny things (37)
 - **The riders and the great ills**
   - The Pale Rider, the Famine, plague and pox (45)
 - **Crown, law and lords**
-  - Kings, lords and their officers (143)
-  - Law, custom and oaths (74)
+  - Kings, lords and their officers (146)
+  - Law, custom and oaths (77)
 - **War**
-  - The war, the levy and the garrisons (92)
+  - The war, the levy and the garrisons (101)
   - Free companies, reavers and other armed bands (45)
 - **The old days**
-  - The old empire, and every count of years (69)
+  - The old empire, and every count of years (71)
 - **Money and work**
-  - Coin, debt and trade (64)
+  - Coin, debt and trade (77)
 - **The year**
   - Named days, seasons and weather (39)
 - **Beyond the map**
@@ -97,6 +97,11 @@ Three sources, never mixed:
 - event A Door Sealed From This Side, line: “Lead in the cracks, and a saint’s name scratched over and over.”
 - event The Weeping Saint in the Niche, line: “A saint in a niche, weeping. A queue. A friar with a bowl.”
 - event The Weeping Saint in the Niche, text: “A saint in a niche, weeping. A queue. A friar with a bowl. The tears are real water. Where it comes from is the question nobody is asking.”
+- event The Pedlar’s Cart, text: “Ribbons, needles, three saints’ teeth, and a cart that will go nowhere today. He says that selling is walking, and he can walk.”
+- gear Saint’s Finger, line: “There are eleven of Saint Velian’s fingers in the See alone. All genuine.”
+- follower The Pedlar, line: “Ribbons, needles, and a saint’s tooth, if you are the sort who asks.”
+- follower The Abbess of Saint Hild’s, line: “Her house went down a mine at matins, with the choir in it. She was away that morning.”
+- follower The Hungry Child, line: “It was sitting at the gate of Saint Ysmere’s. It has not grown since, or stopped eating.”
 - service The Martyrs’ Vault, line: “A relic behind a grille, kissed smooth. The lamp over it has never been let go out.”
 - Names only, kind of land Pilgrim road, a name it can bear: The Way of Saint Orran; Hild’s Mile; Saint Wend’s Way; Martyrs’ Walk.
 - Names only, kind of land Fallen hall, a name it can bear: The Hall at Dun Wend; Aldric’s Seat.
@@ -121,7 +126,6 @@ Three sources, never mixed:
 - event The Saint Among the Bones, line: “Six skulls on a shelf. One of them worked miracles. The labels have rotted.”
 - event The Truce of Saint Orran, line: “One day in the year when no blood may be shed. It is today.”
 - event The Saint Is Carried Out, line: “The way is clear. They bring the saint out, the first time in years.”
-- gear Saint’s Finger, line: “There are eleven of Saint Velian’s fingers in the See alone. All genuine.”
 - gear Saint’s Reliquary, line: “Silver-gilt, with a window. Whatever is behind it has gone brown.”
 - relic Painted Saint, line: “Lime-wood, life-size, with a face somebody loved.”
 - relic The Saint’s Tongue, line: “Saint Orran’s, who brought the faith on foot. It has not corrupted, and now and then it speaks.”
@@ -130,9 +134,7 @@ Three sources, never mixed:
 - relic The Black Charter, line: “Aldric’s eight wardens put their names to it at High Hall. Every law since is a gloss.”
 - follower The Palmer, line: “He has walked the Way of Saint Orran twice. Nothing has happened yet.”
 - follower The Relic-Thief, line: “He can tell a saint’s bone from a pig’s. He sells both as saint.”
-- follower The Pedlar, line: “Ribbons, needles, and a saint’s tooth, if you are the sort who asks.”
 - follower The Abbess in Exile, line: “Her house was Saint Hild’s, which went down a mine. She was away that morning.”
-- follower The Hungry Child, line: “It was sitting at the gate of Saint Ysmere’s. It has not grown since, or stopped eating.”
 - boon Blessed of the Road, line: “Saint Wend, in a niche at the landing, with no nose. He has seen everybody off.”
 - boon Saint’s-Day Child, line: “Born on the feast. The saint has taken a mild interest ever since.”
 - service Sanctuary, line: “Forty days, by Saint Wend’s law. Nobody has ever been let stay forty.”
@@ -216,6 +218,7 @@ Three sources, never mixed:
 - event The Dog That Growls, text: “A witchfinder’s dog has stopped in the road and will not look away. The witchfinder follows the dog’s eyes to you, and opens his book.”
 - event The Weeping Saint in the Niche, line: “A saint in a niche, weeping. A queue. A friar with a bowl.”
 - event The Weeping Saint in the Niche, text: “A saint in a niche, weeping. A queue. A friar with a bowl. The tears are real water. Where it comes from is the question nobody is asking.”
+- event The Nuns in the Barn, line: “Six women in grey are singing matins in a barn. The seventh stops, and looks at you until you take your hat off.”
 - gear Palmer’s Staff, line: “It has walked farther than you have. It complains less.”
 - gear Palmer’s Staff, later: “You pass for a pilgrim”
 - gear Flagellant’s Flail, line: “It has only ever been used on one man at a time.”
@@ -223,14 +226,20 @@ Three sources, never mixed:
 - gear Palmer’s Sandals, line: “Seven shrines in them already. The straps are newer than the soles.”
 - gear Palmer’s Sandals, later: “You pass for a pilgrim”
 - gear Sexton’s Shovel, line: “It has put more men in the ground than any sword here.”
+- gear Pilgrim’s Weeds, line: “Grey wool and a tin shell. Stops nothing but questions.”
+- gear Thelan’s Shirt, line: “The Flayed Prior of Grim Priory wore it under the other one. He had thirty monks.”
 - gear Penitent’s Scourge, line: “Knotted by its owner, for its owner.”
 - follower The Pilgrim, line: “He has been to the far shrine twice. Nothing has happened yet.”
 - follower The Pilgrim, later: “_While this follower is with you:_ you count as a pilgrim in events”
 - follower The Hedge-Priest, line: “No bishop ordained him. He says God did not wait for the paperwork.”
+- follower The Sexton, line: “He knows where everyone is. It is a small parish, underneath.”
+- follower The Abbess of Saint Hild’s, line: “Her house went down a mine at matins, with the choir in it. She was away that morning.”
 - trait Unction, line: “The last rites, taken early. The priest said it could do no harm.”
+- service The Shrine, an offer: “A sexton with no parish left”
 - service The Hospice, an offer: “A pilgrim falls in with you”
 - service The Station of the Stone, an offer: “Water from the monk”
 - service The Station of the Stone, an offer: “The priest shuts his book”
+- service The Station of the Stone, an offer: “An abbess without a house”
 - service The Bone-Sorter, line: “An old lay brother with a ledger of who lies where. He has a shelf for anything.”
 - Names only, school: The Penitent.
 - Names only, card: The Pilgrim.
@@ -317,19 +326,34 @@ Three sources, never mixed:
 - event A Body in the Weir, text: “Caught on the miller’s sluice. The miller would like it not to be. By law the parish that finds a corpse answers for it. The miller explains this with his purse already out.”
 - event A Body in the Weir, choice “Pole it over the weir for him”, said: “It is the next parish’s now.”
 - event A Voice From the Shaft, choice “Haul him up”: “A relic-thief, grey with dust, and very glad of you.”
+- event The Nuns in the Barn, line: “Six women in grey are singing matins in a barn. The seventh stops, and looks at you until you take your hat off.”
+- event The Nuns in the Barn, text: “Six women in grey are singing matins in a barn. The seventh stops, and looks at you until you take your hat off. Their house went down a mine, with the choir in it.”
+- event The Child at the Gate, line: “A child sits at the abbey gate with a bowl. The bowl is clean. So is the ground around it, for a yard on every side.”
+- event The Child at the Gate, text: “A child sits at the abbey gate with a bowl. The bowl is clean. So is the ground around it, for a yard on every side. The sisters feed it through the grille and do not come out.”
+- event Fever in the Street, choice “Help him with the cart”: “The parish pays by the load. You do not ask what the cough is that you take away with you.”
+- event The Abbey Wall, line: “A girl in a novice’s habit drops off the top of the abbey wall, lands badly, and asks which way the road goes.”
+- event The Abbey Wall, text: “A girl in a novice’s habit drops off the top of the abbey wall, lands badly, and asks which way the road goes. She has a book under her arm that is not hers to take.”
+- event The Churchyard, text: “An old man to his waist in a grave, and four more marked out with string. He says the parish has gone, and the work has not.”
 - terms of a fight On Hallowed Ground, line: “Blood on these stones has to be answered for.”
 - gear Palmer’s Sandals, line: “Seven shrines in them already. The straps are newer than the soles.”
 - gear Rosary of Knots, line: “One knot for each time you did not run.”
 - gear Hand of Glory, later: “_While you carry it:_ shrines are closed to you”
+- gear Sword of the Order, line: “The Vigil ended at Hoar Field. The sword has not been told.”
+- gear Thelan’s Shirt, line: “The Flayed Prior of Grim Priory wore it under the other one. He had thirty monks.”
+- gear The Restless Boots, line: “Cut from the last man of the Black Pilgrimage, on the Way of Ashes. He was still walking.”
 - gear Marking Staff, line: “A notch for every parish he has walked.”
 - follower The Pilgrim, line: “He has been to the far shrine twice. Nothing has happened yet.”
 - follower The Hedge-Priest, line: “No bishop ordained him. He says God did not wait for the paperwork.”
+- follower The Sexton, line: “He knows where everyone is. It is a small parish, underneath.”
+- follower The Runaway Novice, line: “She left the abbey over the wall. She kept the psalter.”
+- follower The Abbess of Saint Hild’s, line: “Her house went down a mine at matins, with the choir in it. She was away that morning.”
 - trait Unction, line: “The last rites, taken early. The priest said it could do no harm.”
 - trait Witch-Named, later: “Shrines are closed to you > Each is closed until you pay [10] **coin** in penance there”
 - service The Shrine, line: “There is a box by the altar. Nobody asks what goes into it.”
 - service The Shrine, an offer: “Confess”
 - service The Shrine, an offer: “Keep a short vigil”
 - service The Shrine, an offer: “A blessing”
+- service The Shrine, an offer: “A sexton with no parish left”
 - service The Hospice, line: “A bed, bread, and your feet washed by somebody who does not ask your name.”
 - service The Chapel of the House, line: “His lord lies here. Somebody still sweeps.”
 - service The Martyrs’ Vault, line: “A relic behind a grille, kissed smooth. The lamp over it has never been let go out.”
@@ -478,7 +502,12 @@ Three sources, never mixed:
 - event The Hollow Wall, choice “Break it open”: “A cache, and what was walled up with it. It had been trying to get out.”
 - event The Corner of Your Eye, choice “Follow where it goes”: “It leads you to what it was guarding. Grave silver. It comes away with you.”
 - event Fog on the Moor, choice “Follow the lights”, said: “They lead you true, and past a drowned cart nobody had found.”
+- event The Churchyard, text: “An old man to his waist in a grave, and four more marked out with string. He says the parish has gone, and the work has not.”
+- event The Churchyard, choice “Offer him the road”: “He finishes the grave first. Then he cleans the spade, and brings it.”
 - gear Barrow Blade, line: “Green with a rust that is not rust.”
+- gear Drowned Man’s Mail, line: “It has never dried. It will not start now.”
+- gear The Restless Boots, line: “Cut from the last man of the Black Pilgrimage, on the Way of Ashes. He was still walking.”
+- gear The Lender’s Coin, line: “From the mound at Chalk Barrow. The debt does not end when the borrower does.”
 - follower The Camp Follower, line: “She has buried two armies and sold the boots of both.”
 - service The Chapel of the House, an offer: “A prayer at the tomb”
 - service The Chapel of the House, an offer: “Leave the fear with the dead”
@@ -534,6 +563,7 @@ Three sources, never mixed:
 - gear Tooth Charm, line: “A wolf’s, the seller said. It is a dog’s.”
 - gear Hag-Stone, line: “A stone with a hole worn through. Look, and regret it.”
 - gear Hand of Glory, line: “A hanged man’s hand, pickled, with a candle of his own fat.”
+- follower The Cunning Woman, line: “She came out of the fen for you. She has not said why.”
 - trait Witch-Named, line: “Somebody said it in the market. That is all it takes.”
 - service The Keeper of the Ring, line: “She keeps the ring the way a shepherd keeps a hillside: by knowing it.”
 - Names only, school: The Evil Eye.
@@ -583,6 +613,7 @@ Three sources, never mixed:
 - event The Lamp Goes Out, line: “Not a draught. Something pinched the wick.”
 - event Your Reflection Is Late, line: “In the pool, your reflection moves a moment after you do.”
 - event The Thirteenth Stone, line: “Twelve stones on every map. You have counted thirteen, twice.”
+- event The Mule at the Mill, text: “The miller is dead. His mule stands in the yard, still in harness, and nobody has fed it. The widow and the miller’s brother are arguing over the stones.”
 
 
 ## The riders and the great ills
@@ -618,6 +649,8 @@ Three sources, never mixed:
 - enemy The Famine, spoils, slain: “Nothing. The next place has grain again, and prices fall.”
 - enemy The Barrow-King, line: “Earl Cenric had his household walled in with him in the famine winter. They were not asked.”
 - event The Saint’s Loan, choice “Kiss it and put it back”: “The glass is cold. Something in you is not.”
+- gear Leper’s Clapper, line: “Three boards on a cord. The road empties ahead of it.”
+- follower The Plague Doctor, line: “The beak is stuffed with herbs. So, he believes, is the problem.”
 - Names only, card: The Pox.
 - Names only, kind of land Ice road, a name it can bear: The Glass Mile.
 
@@ -637,10 +670,8 @@ Three sources, never mixed:
 - event The Pale Rider’s Game, line: “He has a board set up on a dead horse, and time.”
 - chain of events The Rumour, link “What the Carters Say”: “They say the next town down the road will be shut for plague, or besieged, or burned, before the month is out. One of the three, named. The man telling it buys his own round.”
 - chain of events The Rumour, link “It Is True”: “The stakes are up, or the gates are shut, or the smoke is rising. The law of this place is changed to match: quarantine, siege, or famine.”
-- gear Leper’s Clapper, line: “Three boards on a cord. The road empties ahead of it.”
 - gear Plague Censer, line: “Rue, wormwood, and whatever else was in the pot.”
 - gear Pot of Quicklime, line: “For mortar, for graves, and for one other thing.”
-- follower The Plague Doctor, line: “The beak is stuffed with herbs. So, he believes, is the problem.”
 - boon Plague-Marked, line: “It took the rest of the house. It looked at you and moved on.”
 - quest The Leper’s Letter, line: “From the lazar house, to my lord his brother. Handled, please note, with tongs.”
 - quest Physic for the Plague Village, line: “They do not ask for a cure. They ask for it to hurt less.”
@@ -732,6 +763,12 @@ Three sources, never mixed:
 - event The Magistrate Needs a Witness, line: “He needs one more witness to something you did not see.”
 - gear Herald’s Tabard, line: “A herald’s person is sacred. The tabard is all that says so.”
 - gear The Thirteenth Key, line: “Twelve doors in the house. The steward counted twice.”
+- gear Bailiff’s Tipstaff, line: “The crown on the end is brass. It still counts.”
+- gear The Raven Banner, line: “Lost with Earl Hargund at Sable Lea. The march would give a great deal to have it back, and has nothing to give.”
+- gear Straw Crown, line: “The harvest king wears it for a day. Then the harvest is brought in.”
+- gear Torc of the Ring-Giver, line: “Jarl Thrand gave rings while he had them. This is what he kept for himself.”
+- gear The High Crown, line: “Ormund’s. Two kings have gone to war for the chair it goes with. Neither has sent a carpenter.”
+- service The Armourer, an offer: “A knight without a lord”
 - service The Chapel of the House, line: “His lord lies here. Somebody still sweeps.”
 - glossary Serves a lord, text: “A lawman or a man in a lord’s livery. Some cards work only against such enemies, and some never do.”
 - Names only, enemy card: In the King’s Name; The Jarl’s Axe; Alms for the King.
@@ -764,10 +801,7 @@ Three sources, never mixed:
 - event The Reeve’s Reckoning, line: “The town has been watching. Towns do.”
 - event A Boon of the Lord, line: “He says to name it. He has plainly decided already what he will refuse.”
 - event Burn It or Leave It, line: “The reeve’s man is waiting at the fence with a torch and a purse.”
-- gear Bailiff’s Tipstaff, line: “The crown on the end is brass. It still counts.”
 - gear The Castellan’s Shield, line: “The third piece. He was buried without it, which was the insult intended.”
-- gear Torc of the Ring-Giver, line: “Jarl Thrand gave rings while he had them. This is what he kept for himself.”
-- gear Straw Crown, line: “The harvest king wears it for a day. Then the harvest is brought in.”
 - relic Boundary Stone, line: “Where it stands, the old lord’s word still runs. So you keep moving it.”
 - relic Dead Lord’s Banner, line: “Earl Hargund’s raven, lost at Sable Lea. His men will follow it. So will the men who killed him.”
 - relic Thief-Taker’s Book, line: “Mardrek’s: names, marks, and what each of three courts will pay. Yours may be in it.”
@@ -866,12 +900,15 @@ Three sources, never mixed:
 - event The Press, choice “Give them one of yours”: “The quota is met. You are paid the bounty for a recruit.”
 - event The Deserters’ Court, choice “Guilty”: “They hang him and split his share with you.”
 - event The Deserters’ Court, choice “Fine him, and keep the fine as the court’s fee”: “Both sides call it fair, which is rarer than justice.”
+- event The Lender’s Table, choice “Borrow without the man”: “He lends less to a debtor nobody is minding. He writes the smaller sum in the same careful hand.”
 - terms of a fight Blood Price, line: “Somebody has paid for this one dead, and he knows who.”
 - terms of a fight Trial by Combat, line: “The court has heard both sides and would now like to see them.”
 - gear Boundary Chain, line: “Forty links. It measured every field in the hundred, and moved a few.”
+- follower The Poacher’s Daughter, line: “She can put an arrow through a wedding ring. She was asked not to.”
 - trait Oathbound, line: “You swore, and you meant it. It has cost you since.”
 - trait Branded, line: “A thief’s brand, where a glove will not cover it. Nobody stands close to it.”
 - trait Vow of Silence, line: “You have not said a word since. It has not been missed.”
+- service The Muster Field, an offer: “A catchpole between warrants”
 - Names only, school: The Sworn Sword.
 - Names only, card: Vow of the Shield; Broken Oath; Show the Brand.
 - Names only, enemy card: Call the Court.
@@ -965,18 +1002,27 @@ Three sources, never mixed:
 - event An Army Passes, text: “A column four hours long. You stand in the ditch and watch it. Foot, then wagons, then the engines in pieces, then the people who follow armies.”
 - event An Army Passes, choice “Pick up what it drops”, said: “A straggler does look back.”
 - event The Deserters’ Court, line: “They are trying one of their own, and want a stranger to judge.”
+- event A Man with No Company, choice “Tell the garrison where he sits”: “The serjeant pays you from a bag kept for it. They are back with him before dark.”
+- event A Singer at the Fire, text: “A man with a small harp, a fire that is not his, and a song about a battle you were at. He has given your side the hill.”
+- event A Horse Nobody Rides, line: “A war horse stands in the trampled corn, saddled, with one rein cut. Three men have tried to catch it.”
+- event A Horse Nobody Rides, text: “A war horse stands in the trampled corn, saddled, with one rein cut. Three men have tried to catch it. One of them is still lying where it left him.”
 - gear Great Sword of War, line: “Too long for a doorway. Fight outside.”
 - gear Sergeant’s Halberd, line: “Three tools on one pole, and a use for each.”
 - gear Linden Shield, line: “Made to be broken, like a promise at a siege.”
 - gear The Standing Wall, line: “The Free Company’s great pavise. Forty years in the line, never once carried backward.”
 - gear Deserter’s Boots, line: “Very little wear on the toes. A great deal on the heels.”
 - gear War Horn, line: “It says one thing, and says it to everybody.”
+- gear The High Crown, line: “Ormund’s. Two kings have gone to war for the chair it goes with. Neither has sent a carpenter.”
+- gear The Red Ledger, line: “Every loan of the war is in it. Valosse would like it back before anybody reads the last page.”
 - follower The Camp Follower, line: “She has buried two armies and sold the boots of both.”
 - follower The Levy Spearman, line: “Forty days’ service owed. This is day two hundred.”
+- follower The Raven, line: “It followed an army for the food and stayed for the conversation.”
+- follower The Straggler, line: “He fell behind his company on purpose. He says the company fell behind first.”
 - trait Shield-Trained, line: “Six weeks of a sergeant hitting your shield until you stopped flinching.”
 - service The Sutler, line: “Broth, salve, and all of yesterday’s news.”
 - service The Muster Field, line: “A sergeant, a field, and the same six movements until your arms do them alone.”
 - service The Muster Field, an offer: “A levy man is spared to you”
+- service The Farrier, an offer: “A war horse, its rider not coming back”
 - Names only, enemy card: Levy a Fine.
 
 
@@ -1080,8 +1126,12 @@ Three sources, never mixed:
 - event The Long Night, text: “The sun does not come up. Old people say it has happened before. Cocks crow at nothing. Somebody is ringing a church bell and has been for hours.”
 - event A Man Holding His Belly In, line: “Sitting against a milestone, holding himself together with both hands.”
 - event A Man Holding His Belly In, text: “Sitting against a milestone, holding himself together with both hands. He asks if you have anything. He means anything at all.”
+- event The Journeyman’s Fire, text: “A young smith with a borrowed anvil and three years of road behind him. He shows you his hands before you have asked what he can do.”
 - gear The Standing Wall, line: “The Free Company’s great pavise. Forty years in the line, never once carried backward.”
+- gear Road-Book, line: “The straight roads are older than the Church. Somebody drew them before anybody counted years.”
 - follower The Levy Spearman, line: “Forty days’ service owed. This is day two hundred.”
+- follower The Gutter Boy, line: “Nine years old, or fourteen. He has never been asked.”
+- follower The Journeyman Smith, line: “Three years on the road before the guild calls him master. This is the third.”
 - trait Drilled, line: “Twenty years of the same six orders.”
 - service The Dew Pond, line: “Clay-lined, older than the sheep. The water is cold enough to count your teeth.”
 - service The Charcoal Sled, line: “He has not spoken since Lammas. The fire says what needs saying.”
@@ -1104,10 +1154,8 @@ Three sources, never mixed:
 - gear Hermit’s Staff, line: “He hit nobody with it for thirty years. It was a near thing.”
 - relic The Drowned Bell, line: “It rang for forty years under the water, for nobody.”
 - relic Indenture, line: “Seven years of a man, on one sheet, cut along a wavy line.”
-- follower The Gutter Boy, line: “Nine years old, or fourteen. He has never been asked.”
 - follower The Pensioner, line: “Thirty years in the line. He has opinions about your footwork.”
 - follower The Charcoal-Burner, line: “He has not spoken since Lammas. Nothing has needed saying.”
-- follower The Journeyman Smith, line: “Three years on the road before the guild calls him master. This is three.”
 - follower The Revenant Knight, line: “He stood two hundred years at a door of King Ormund’s. You told him he could go.”
 - quest The Truce-Oath, line: “Two houses, forty years, and nobody left who remembers the pig.”
 - quest Carry the Light, line: “Lit at the mother house a hundred years ago. Do not be the one.”
@@ -1178,6 +1226,19 @@ Three sources, never mixed:
 - event The Dog That Growls, choice “Run”: “He is paid by the head. He comes after yours.”
 - event The Corpse Road, choice “Walk it as one of their own”: “They know their own. Nothing looks up. Somebody left silver on a stile for the bearers.”
 - event The Corner of Your Eye, choice “Follow where it goes”: “It leads you to what it was guarding. Grave silver. It comes away with you.”
+- event The Lender’s Table, line: “A table in the street, a ledger, a scale. The man behind it lends. The man behind him collects.”
+- event The Lender’s Table, text: “A table in the street, a ledger, a scale. The man behind it lends. The man behind him collects. Both of them have already looked at your boots.”
+- event The Lender’s Table, choice “Walk past the table”: “The lender does not look up. The other one does.”
+- event Fever in the Street, choice “Help him with the cart”: “The parish pays by the load. You do not ask what the cough is that you take away with you.”
+- event The Pedlar’s Cart, line: “A cart with a broken wheel, and a man sitting on the shaft as if he had chosen the spot.”
+- gear Traveller’s Cloak, line: “Wool, grease, and the smell of every inn since.”
+- gear Pilgrim’s Weeds, line: “Grey wool and a tin shell. Stops nothing but questions.”
+- gear Brass Signet, line: “Some merchant’s. It still gets you served ahead of the queue.”
+- gear The Lender’s Coin, line: “From the mound at Chalk Barrow. The debt does not end when the borrower does.”
+- gear The Red Ledger, line: “Every loan of the war is in it. Valosse would like it back before anybody reads the last page.”
+- follower The Pedlar, line: “Ribbons, needles, and a saint’s tooth, if you are the sort who asks.”
+- follower The Journeyman Smith, line: “Three years on the road before the guild calls him master. This is the third.”
+- follower The Catchpole, line: “Paid on delivery. He has never asked what happens after delivery.”
 - service The Stalls, line: “Everything has a price. Most of it has had several.”
 - service The Armourer, line: “Sold by weight. He keeps a thumb on the scale.”
 - service The Tinker, line: “He mends what he can and sells what he cannot.”
@@ -1220,6 +1281,7 @@ Three sources, never mixed:
 - event A Chained Chest in the Ford, text: “Chained shut, and too heavy to have floated there. Somebody meant to come back for it. The river has other plans by spring.”
 - event A Chained Chest in the Ford, choice “Leave it for the river”: “By spring it will be somebody else’s puzzle.”
 - event Ice on the Mere, choice “Cross”, said: “Light feet. You pass a pack frozen to the ice, and its owner under it.”
+- gear Straw Crown, line: “The harvest king wears it for a day. Then the harvest is brought in.”
 - service The Sledge Camp, line: “Furs, a winter cloak, and things from across the water that nobody here can name.”
 - service The Charcoal Sled, line: “He has not spoken since Lammas. The fire says what needs saying.”
 - Names only, kind of land Ice road, a name it can bear: The Winter Road; The Frozen Sound.
@@ -1230,7 +1292,6 @@ Three sources, never mixed:
 - state of a place A feast day, line: “Bells since dawn, and the watch drunk by noon.”
 - state of a place A hard winter, line: “The wells are iron. The crows have stopped bothering to fly.”
 - state of a place Harvest home, line: “The one week of the year when there is enough.”
-- gear Straw Crown, line: “The harvest king wears it for a day. Then the harvest is brought in.”
 - relic Guild Papers, line: “Journeyman, in good standing, dues paid to Michaelmas.”
 - follower The Charcoal-Burner, line: “He has not spoken since Lammas. Nothing has needed saying.”
 - boon Saint’s-Day Child, line: “Born on the feast. The saint has taken a mild interest ever since.”
@@ -1363,6 +1424,22 @@ _For each **Wound** it stops:_ **Maximum Health** for the rest of the run [-1]
 - gear Herald’s Tabard: “A herald’s person is sacred. The tabard is all that says so.”
 - gear Outrider’s Boots: “Worn by a man paid to know what was over the hill.”
 - gear The Thirteenth Key: “Twelve doors in the house. The steward counted twice.”
+- gear Bailiff’s Tipstaff: “The crown on the end is brass. It still counts.”
+- gear The Headsman’s Axe: “The Headsman of Dorvel’s. It was never meant for anyone who could move.”
+- gear Leper’s Clapper: “Three boards on a cord. The road empties ahead of it.”
+- gear Regicide’s Dirk: “It has only ever been used once. Once was a great deal.”
+- gear Fowler’s Net: “Made for geese. Geese are stronger than they look.”
+- gear The Raven Banner: “Lost with Earl Hargund at Sable Lea. The march would give a great deal to have it back, and has nothing to give.”
+- gear Traveller’s Cloak: “Wool, grease, and the smell of every inn since.”
+- gear Pilgrim’s Weeds: “Grey wool and a tin shell. Stops nothing but questions.”
+- gear Drowned Man’s Mail: “It has never dried. It will not start now.”
+- gear Thelan’s Shirt: “The Flayed Prior of Grim Priory wore it under the other one. He had thirty monks.”
+- gear The Restless Boots: “Cut from the last man of the Black Pilgrimage, on the Way of Ashes. He was still walking.”
+- gear Saint’s Finger: “There are eleven of Saint Velian’s fingers in the See alone. All genuine.”
+- gear The Lender’s Coin: “From the mound at Chalk Barrow. The debt does not end when the borrower does.”
+- gear The High Crown: “Ormund’s. Two kings have gone to war for the chair it goes with. Neither has sent a carpenter.”
+- gear Courier’s Satchel: “Oiled leather, and a seal nobody has dared to break yet.”
+- gear The Red Ledger: “Every loan of the war is in it. Valosse would like it back before anybody reads the last page.”
 - gear Penitent’s Scourge: “Knotted by its owner, for its owner.”
 - follower The Hired Blade: “His sword is for hire. So, he points out, is yours.”
 - follower The Stray Hound: “Nobody’s dog. He has decided the matter is closed.”
@@ -1374,6 +1451,28 @@ _For each **Wound** it stops:_ **Maximum Health** for the rest of the run [-1]
 - follower The Herb-Wife: “She knows what cures. It is the same list as what kills, differently measured.”
 - follower The Hedge-Priest: “No bishop ordained him. He says God did not wait for the paperwork.”
 - follower The Hound-Keeper: “He talks to the dogs. The dogs are the better conversation.”
+- follower The Pack Mule: “It has carried three masters to market and one to the churchyard, at the same pace.”
+- follower The Gutter Boy: “Nine years old, or fourteen. He has never been asked.”
+- follower The Sexton: “He knows where everyone is. It is a small parish, underneath.”
+- follower The Alewife: “She has thrown out bigger men than you, and she watered their beer first.”
+- follower The Runaway Novice: “She left the abbey over the wall. She kept the psalter.”
+- follower The Raven: “It followed an army for the food and stayed for the conversation.”
+- follower The Poacher’s Daughter: “She can put an arrow through a wedding ring. She was asked not to.”
+- follower The Pedlar: “Ribbons, needles, and a saint’s tooth, if you are the sort who asks.”
+- follower The Journeyman Smith: “Three years on the road before the guild calls him master. This is the third.”
+- follower The Straggler: “He fell behind his company on purpose. He says the company fell behind first.”
+- follower The Plague Doctor: “The beak is stuffed with herbs. So, he believes, is the problem.”
+- follower The Gleeman: “He is making a song about you. You were not consulted on the tune.”
+- follower The Moneylender’s Bruiser: “He is here to see that nothing happens to you. Until it is paid.”
+- follower The Poor Knight: “No land, one horse, and a name he insists on in full.”
+- follower The Destrier: “Bred to run at spears. Nobody has asked what it thinks of that.”
+- follower The Cunning Woman: “She came out of the fen for you. She has not said why.”
+- follower The Catchpole: “Paid on delivery. He has never asked what happens after delivery.”
+- follower The Quiet Woman: “You hired her in a crowd and could not afterwards describe her.”
+- follower The Hostage: “Somebody’s second son, in good boots. His house pays on delivery, and the realm knows who has him.”
+- follower The Abbess of Saint Hild’s: “Her house went down a mine at matins, with the choir in it. She was away that morning.”
+- follower The Hungry Child: “It was sitting at the gate of Saint Ysmere’s. It has not grown since, or stopped eating.”
+- follower The Pale Horse: “It asked nobody the way to Arnbridge. It knew.”
 - trait Oathbound: “You swore, and you meant it. It has cost you since.”
 - trait Branded: “A thief’s brand, where a glove will not cover it. Nobody stands close to it.”
 - trait Shield-Trained: “Six weeks of a sergeant hitting your shield until you stopped flinching.”
@@ -1594,4 +1693,4 @@ Found while filing. None is fatal; each is a choice the lore has to make.
 
 ---
 
-605 of the 1514 lines of prose in the game are filed under at least one subject above. The other 909 name nothing and state nothing about the world beyond the moment they describe (run the script with `--unfiled` to print them).
+656 of the 1678 lines of prose in the game are filed under at least one subject above. The other 1022 name nothing and state nothing about the world beyond the moment they describe (run the script with `--unfiled` to print them).
