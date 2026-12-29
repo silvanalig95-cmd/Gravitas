@@ -252,6 +252,70 @@ the ties. Step 3 is the ledger. Step 4 is B and C, which need the ledger to be r
 year a rhythm (hunger in spring, war in summer, passes shut in winter), and it is cheap once troubles exist, but a median run is 63
 days, so most runs would see two seasons. Worth a trial after step 1, not before.
 
+## 12. Ideas gathered, not yet tried
+
+Written down on 29 December 2026 at the owner's wish to gather ideas and choose a direction before anything is trialled. Nothing
+here has been measured.
+
+### More that the map screen could ask of you
+
+| | Idea | The decision it adds | Reads from | Risk |
+|---|---|---|---|---|
+| **H** | **How you travel.** Each road is taken in a manner: at a march; a forced march (two days in one, and the Burden *Weary* for the next fight); by night (past a held site unseen, at a higher risk in camp); with a caravan (slow, safe, and it trades on the way); off the road (shorter, needs Wits or a guide, and may find what no road leads to) | Time against safety on every step, where today a step is a click | The day clock, troubles (a road shut, a pass in snow), followers (a guide) | One more choice per step: it must be a default with exceptions, not a question asked every time |
+| **I** | **Who is after you.** A bounty, a wronged lord, or the kin of someone you killed sends a pursuer. The map shows him as so many days behind. Outrun him, hide in a city, pay him off, or wait for him on ground you choose, which sets a term of the fight in your favour | A clock that your own deeds started, and a fight whose ground you pick | Renown, Favour, people on the road (B) | Must follow from a deed the player remembers, or it reads as the game aiming at you |
+| **J** | **Leads.** A rumour of a place that is on no chart: a hoard, a hermit who teaches, a lost shrine, a wreck. A lead is two or three steps, each learned somewhere (a dying man, a parish book, a drunk at an inn) and each pointing on. The last step puts the place on the map | Whether to leave your road for a thing that may be days away and may have been found by a rival first | Tidings, rival wanderers (C), Wits | Needs many leads, or the same hoard is found every run |
+| **K** | **Work in camp.** A camp is one decision today. With followers it becomes a small allotment: one forages (Health), one keeps watch (the risk falls), one mends (a piece of gear), you train (a card is upgraded for the next fight only) | What an evening is spent on, and a use for followers who do little in a fight | Followers, the land (forage is poor in a hungry land) | A second screen at every camp; it must fit into the one camp sheet |
+| **L** | **Seasons.** The year turns in four parts. Hunger comes in spring, armies march in summer, passes shut in winter, and fairs and feast days stand on days everybody knows | Planning a road against the calendar | Troubles | A median run sees two seasons; the fourth may never be met |
+
+### Keepers with a character
+
+Asked for on 29 December 2026: no two healers, smiths, or traders should be the same. Today a service is a kind with a fixed list
+of offers, and every Leech is the same Leech.
+
+**The idea.** A service at a place is **a person**, dealt for the run from a pool for that trade. A person has four things:
+
+1. **A name and one line**, in the sound of the realm.
+2. **A menu.** Three or four offers drawn from the trade's larger list (ten or so), and **one offer nobody else has**.
+3. **A want.** What they take in payment. Coin is one of nine: a trophy; a card out of your deck; Health (blood, sweat); a Burden
+   taken on (a debt, a promise); an errand (pay later, in kind); fresh news; a load; or nothing, for those the realm favours.
+4. **A temper.** Grasping, fair, or open-handed: a word on the sheet, and the price follows it. A second visit is remembered.
+
+| Trade | Some of the people | Their twist |
+|---|---|---|
+| Healer | The Leech | Good work for coin. Buys your blood |
+| | The Herb-Wife | Takes no coin: wants a thing gathered on a heath, or a beast's trophy. Lifts *The Pox* |
+| | The Bone-Setter | Only Wounds, and cheap. Each one closed costs Health now |
+| | The Grey Sister | Free to a deck with no *Guilt* in it. Asks a promise instead |
+| | The Field Surgeon | Cheaper the more Wounds you carry. The saw: every Wound, for Maximum Health |
+| | The Quack | Half price. The Health comes after your next two fights. Sells a tonic: strength now, a Burden later |
+| | The Bath-Keeper | Little Health, but Nerve, and all the news of the town for nothing |
+| Smith | The Armourer | Guard cards and shields only, and better at them: an upgrade and a point of Guard |
+| | The Bladesmith | Attack cards. Reforges a trophy weapon into gear |
+| | The Old Master | Any card, one a visit, and he wants a trophy for it |
+| | The Deserters' Forge | Sells cheap what was an army's. Buying there costs Favour with that realm |
+| | The Tinker | Cheap. His work holds for six fights, then the card is as it was |
+| Trader | The Pawnbroker | Buys anything. Lends coin against the Burden *Debt* |
+| | The Relic-Monger | Rare wares for trophies, never coin |
+| | The Fence | Half price, and one ware in three belongs to someone who will know it |
+| | The Bookseller | A card for a card of the same rarity |
+| | The Collector | Pays double for trophies of one kind |
+| Inn | The Good House | Dear. More Health, and a rider's news |
+| | The Thieves' Kitchen | Cheap. You wake five coin lighter and knowing every rumour in three lands |
+| | The Hospice | Free for one night to a deck with no *Guilt* |
+
+**Happenings.** A town has **a day**: market day, a hanging, a wedding, a press-gang, the tax being gathered, a preacher, a trial,
+the morning after a fire. One line on the town's sheet, and it changes what the town offers that day or adds one choice. Forty or
+so, drawn by realm, by kind of place, and by the troubles of the land, so a fever town has other days than a fair town.
+
+**Strangers.** People who belong to no place and are met by luck, one town visit in four: the Pardoner (a Burden lifted, for coin),
+the Card-Sharper (a wager), the Recruiting Sergeant, the Tooth-Puller, the Dog-Seller, the Story-Teller (tidings from far off), the
+Relic-Pedlar. One offer each, and gone when you leave.
+
+**What it costs.** The language of offers has prices in coin, Health, and Nerve today. Wants in cards, trophies, errands, and news
+need new kinds of price, shown before the choice as every price is. The pools are content: about forty people, forty days, thirty
+strangers. Risk: a healer who will not take coin when Health is what you need. So every town keeps at least one plain way to buy
+Health for coin, and the twist is the second door.
+
 ## Appendix A. Figures from the trial
 
 `node design/world/living/living-sim.js` on 540 recorded runs (9 characters, 60 seeds each), 3 seeded worlds a run.
