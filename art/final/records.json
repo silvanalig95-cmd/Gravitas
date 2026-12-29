@@ -7134,6 +7134,58 @@
       ],
       "saved": "png"
     },
+    "card/example": {
+      "seed": 1658435566,
+      "prompt": "dark_fantasy_illustration A view from close behind one person, looking past that person into the scene: a man in a grey hood, seen from behind, standing among others like him, and twenty paces before them a very tall heavy man in a close dark red hood and a long black leather coat, facing them, his long broad sword lowered, a split shield and an iron hat lying at his feet, on a trampled field in steady rain, under a low slate-grey storm sky with a pale band along the horizon. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person is seen beside and above the dark shape, and is lighter. The others are watching. Good. Cold rain light, and nobody stepping forward. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a man in a grey hood, seen from behind, standing among others like him, and twenty paces before them a very tall heavy man in a close dark red hood and a long black leather coat, facing them, his long broad sword lowered, a split shield and an iron hat lying at his feet",
+      "setting": "on a trampled field in steady rain, under a low slate-grey storm sky with a pale band along the horizon",
+      "mood": "The others are watching. Good. Cold rain light, and nobody stepping forward.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "back",
+      "for": "card/example",
+      "painted": "2026-12-29T12:27:34Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/eye": {
       "seed": 1689142085,
       "prompt": "dark_fantasy_illustration A close view of a small old woman in a white linen headcloth standing quite still in the open doorway of an alehouse, looking in, and nearer to us a big man in a rust-red coat on a bench, turned towards her, an earthenware cup falling from his open hand, in a low dark room with a plank table, the daylight from the doorway bright behind her and along the edge of the table. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. She only looked at him. He dropped the cup. Pale door light in a dark room. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -10970,6 +11022,58 @@
       ],
       "saved": "png"
     },
+    "card/hiredspear": {
+      "seed": 2364935815,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a hired spearman, a lean hard man of forty in a faded green quilted coat and a round iron cap, a leather purse at his belt, in a wide stance, driving one long ash spear up at a slant before him in both fists, on the trampled grass of a river meadow, with a line of pollard willows behind him under a wide pale overcast sky. Every figure is seen whole, from head to foot, large, in the middle and upper part of the image, with some ground below. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Paid for the day, and worth it: one hard thrust, well placed. Flat pale daylight on the spear. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a hired spearman, a lean hard man of forty in a faded green quilted coat and a round iron cap, a leather purse at his belt, in a wide stance, driving one long ash spear up at a slant before him in both fists",
+      "setting": "on the trampled grass of a river meadow, with a line of pollard willows behind him under a wide pale overcast sky",
+      "mood": "Paid for the day, and worth it: one hard thrust, well placed. Flat pale daylight on the spear.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "deed",
+      "for": "card/hiredspear",
+      "painted": "2026-12-29T12:30:38Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/hisback": {
       "seed": 1542800827,
       "prompt": "dark_fantasy_illustration A close view of the broad cloaked back of a soldier who has turned to walk away, filling the view, and close behind it a raised fist gripping a heavy short sword, drawn back at the top of its stroke, on a forest road at dusk in thin fog, with bare trees closing in on both sides under a darkening grey-violet sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Cold and without honour: he turned his back, and that was a decision. The last dull light on the lifted blade. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -12552,6 +12656,58 @@
       ],
       "saved": "png"
     },
+    "card/lettell": {
+      "seed": 147797010,
+      "prompt": "dark_fantasy_illustration A view from the dark, through an opening, onto a bareheaded man in a torn blue coat running headlong towards the viewer along a snowy road, looking back over his shoulder, and far behind him a very tall figure in a dark red hood and a long black leather coat standing quite still in the road, a long broad sword on his shoulder, seen from the dark under the round stone arch of a town gate, with white snowfields at both sides of the road under a low grey winter sky. The opening is near: its dark, uneven edge stands at both sides of the image and across the top, black and simple. What is seen through it lies in the middle of the image, in the light, and is the sharpest and brightest thing in it. The story walks faster than he does. Flat snow light: one man running, and one who lets him. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a bareheaded man in a torn blue coat running headlong towards the viewer along a snowy road, looking back over his shoulder, and far behind him a very tall figure in a dark red hood and a long black leather coat standing quite still in the road, a long broad sword on his shoulder",
+      "setting": "seen from the dark under the round stone arch of a town gate, with white snowfields at both sides of the road under a low grey winter sky",
+      "mood": "The story walks faster than he does. Flat snow light: one man running, and one who lets him.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "through",
+      "for": "card/lettell",
+      "painted": "2026-12-29T12:29:47Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/longbreath": {
       "seed": 1088972512,
       "prompt": "dark_fantasy_illustration A view from close behind one person, looking past that person into the scene: a man in a close dark red hood and a long black leather coat standing quite still with his shoulders lifted, his long broad sword resting on his shoulder, a long white breath streaming away from him, and far before him across the white field a dark line of men waiting, on a wide flat field under fresh snow, with a black wood behind the line of men, under a pale yellow winter sky with thin cloud. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person is seen beside and above the dark shape, and is lighter. One breath, as long as he can make it: after this there is no time for another. Still, cold, yellow-white light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -12581,6 +12737,58 @@
       "shot": "back",
       "for": "card/longbreath",
       "painted": "2026-12-29T11:22:17Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
+    "card/longshadow": {
+      "seed": 1027450190,
+      "prompt": "dark_fantasy_illustration A close view of a man in a pale grey coat backed against a whitewashed wall, crouched small behind his raised round shield, and across the ground, over the shield, over him and far up the wall the long black shadow of a very tall hooded man with a long sword on his shoulder, in an empty yard of pale beaten earth, in low red evening sun, with a closed barn door at one side. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. What he was afraid of arrives, and the shield is no help. Low red light and one long black shadow. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a man in a pale grey coat backed against a whitewashed wall, crouched small behind his raised round shield, and across the ground, over the shield, over him and far up the wall the long black shadow of a very tall hooded man with a long sword on his shoulder",
+      "setting": "in an empty yard of pale beaten earth, in low red evening sun, with a closed barn door at one side",
+      "mood": "What he was afraid of arrives, and the shield is no help. Low red light and one long black shadow.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "close",
+      "for": "card/longshadow",
+      "painted": "2026-12-29T12:29:08Z",
       "keep": [
         768,
         960
@@ -12857,6 +13065,58 @@
         0,
         1152,
         864
+      ],
+      "saved": "png"
+    },
+    "card/makeplain": {
+      "seed": 3090346670,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a big man in a torn grey shirt sitting in the mud, staring at his own open palm, red and wet, and three paces before him a very tall heavy man in a close dark red hood and a long black leather coat, his long broad sword with a square blunt tip lowered, on a muddy road outside a town wall, with a closed gate dim behind them under a smouldering orange evening sky with heavy dark cloud. Every figure is seen whole, from head to foot, large, in the middle and upper part of the image, with some ground below. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. He has seen his own blood. Now he believes. Low orange light on one wet red hand. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a big man in a torn grey shirt sitting in the mud, staring at his own open palm, red and wet, and three paces before him a very tall heavy man in a close dark red hood and a long black leather coat, his long broad sword with a square blunt tip lowered",
+      "setting": "on a muddy road outside a town wall, with a closed gate dim behind them under a smouldering orange evening sky with heavy dark cloud",
+      "mood": "He has seen his own blood. Now he believes. Low orange light on one wet red hand.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "deed",
+      "for": "card/makeplain",
+      "painted": "2026-12-29T12:24:26Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
       ],
       "saved": "png"
     },
@@ -13368,6 +13628,58 @@
       ],
       "saved": "png"
     },
+    "card/noquarter": {
+      "seed": 2404237317,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of a very tall heavy man lifting one long broad two-handed sword with a square blunt tip over his right shoulder, in a close dark red hood and a long black leather coat, and three paces before him a man in a white shirt on his knees, both empty hands held up open, on a threshing floor of pale beaten earth in bright noon sun, with a barn wall behind them under a clear blue sky. Every figure is seen whole, from head to foot, large, in the middle and upper part of the image, with some ground below. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. They know the word. That is why it is said. Hard noon light, and no shade anywhere. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a very tall heavy man lifting one long broad two-handed sword with a square blunt tip over his right shoulder, in a close dark red hood and a long black leather coat, and three paces before him a man in a white shirt on his knees, both empty hands held up open",
+      "setting": "on a threshing floor of pale beaten earth in bright noon sun, with a barn wall behind them under a clear blue sky",
+      "mood": "They know the word. That is why it is said. Hard noon light, and no shade anywhere.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "deed",
+      "for": "card/noquarter",
+      "painted": "2026-12-29T12:26:38Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/nostepback": {
       "seed": 1533144714,
       "prompt": "dark_fantasy_illustration A close view of a knight's two armoured feet planted wide in churned earth, the heels set hard against a line scored in the ground by a sword point, the lower tip of his shield grounded beside them, seen low and close on a narrow ridge path, with the ground falling away into mist behind the heels and a dim rank of spears coming on in front under a low lid of grey morning cloud. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Stubborn and spoken aloud: this far, and not one step further back. Cold clear morning light on scuffed steel. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -13721,6 +14033,110 @@
         0,
         1152,
         864
+      ],
+      "saved": "png"
+    },
+    "card/offerterms": {
+      "seed": 1170831125,
+      "prompt": "dark_fantasy_illustration A view from close behind one person, looking past that person into the scene: a very tall heavy man, seen from behind, in a close dark red hood and a long black leather coat, one arm stretched out to point along the open track, and before him a man in a torn brown coat, one hand pressed to his side, looking where the arm points, on an empty cart track that runs away over open heath to a far wood, in mild afternoon sun under a pale amber sky with thin cloud. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person is seen beside and above the dark shape, and is lighter. Walk away, and I will let you. Late mild light on an open road. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a very tall heavy man, seen from behind, in a close dark red hood and a long black leather coat, one arm stretched out to point along the open track, and before him a man in a torn brown coat, one hand pressed to his side, looking where the arm points",
+      "setting": "on an empty cart track that runs away over open heath to a far wood, in mild afternoon sun under a pale amber sky with thin cloud",
+      "mood": "Walk away, and I will let you. Late mild light on an open road.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "back",
+      "for": "card/offerterms",
+      "painted": "2026-12-29T12:26:00Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
+    "card/olddead": {
+      "seed": 3164535543,
+      "prompt": "dark_fantasy_illustration A close view of three dead men risen from their graves, grey-skinned and hollow-eyed in rotted grave linen, shrinking back together with their thin arms raised before their heads, and five paces before them the tall dark shape of a man in a dark red hood and a long black leather coat, a long broad sword on his shoulder, among the leaning wooden crosses of a churchyard at night, in low ground fog under a thin white moon. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. They were afraid once. It can be brought back. Thin moonlight on grey skin. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "three dead men risen from their graves, grey-skinned and hollow-eyed in rotted grave linen, shrinking back together with their thin arms raised before their heads, and five paces before them the tall dark shape of a man in a dark red hood and a long black leather coat, a long broad sword on his shoulder",
+      "setting": "among the leaning wooden crosses of a churchyard at night, in low ground fog under a thin white moon",
+      "mood": "They were afraid once. It can be brought back. Thin moonlight on grey skin.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "close",
+      "for": "card/olddead",
+      "painted": "2026-12-29T12:28:12Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
       ],
       "saved": "png"
     },
@@ -21231,6 +21647,58 @@
         0,
         1152,
         864
+      ],
+      "saved": "png"
+    },
+    "card/wearopenly": {
+      "seed": 968046384,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, seen from the waist up: a gaunt man of fifty with a shaved head and a ring-shaped brand scar burnt into his forehead, his chin lifted, in a grey wool shirt open at the neck over old pale whip scars, a black cap crushed in one fist at his chest, in a market street in bright noon sun, before a whitewashed wall, with the dim backs of townsfolk turning away at both sides under a clear blue sky. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler. The brand, the scars, and nothing pulled down over any of it. Hard clear daylight that hides nothing. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a gaunt man of fifty with a shaved head and a ring-shaped brand scar burnt into his forehead, his chin lifted, in a grey wool shirt open at the neck over old pale whip scars, a black cap crushed in one fist at his chest",
+      "setting": "in a market street in bright noon sun, before a whitewashed wall, with the dim backs of townsfolk turning away at both sides under a clear blue sky",
+      "mood": "The brand, the scars, and nothing pulled down over any of it. Hard clear daylight that hides nothing.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "person",
+      "for": "card/wearopenly",
+      "painted": "2026-12-29T12:25:04Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
       ],
       "saved": "png"
     },
