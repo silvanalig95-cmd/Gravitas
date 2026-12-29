@@ -1,0 +1,4 @@
+{
+  "_note": "Settings chosen on the page of Gravitas Art Studio. loraStrength: how strongly the style LoRA is applied to every picture painted from now on; without it the strength of style.json holds.",
+  "loraStrength": 0.9
+}
