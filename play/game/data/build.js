@@ -5,6 +5,8 @@ const fs = require('fs'), path = require('path');
 const C = require('../../../design/cards/cards.js'), FO = require('../../../design/cards/foes.js'), SH = require('./sheet.js'), PL = require('./places.js').PLACES, EV = require('./events.js');
 
 // ---- what the first build holds ----
+// personal names a player may give a character (design/world/character-names.json); none if the file is missing
+let GIVEN = {}; try { GIVEN = require('../../../design/world/character-names.json'); } catch (e) { GIVEN = {}; }
 const HEROES = ['sworn', 'sellsword', 'penitent', 'huntsman', 'executioner', 'crone', 'sergeant', 'deserter'];
 const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', make: { name: 'For Hire', kind: 'calling', line: 'Loyal while the purse is heavy.', text: 'Adds **Earn It** to your deck' } },
   penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds **The Scourge** to your deck' } },
@@ -16,7 +18,7 @@ const notes = [], broken = [];
 // ---- the world's side first, so that every card it names can be brought in ----
 const gear = JSON.parse(JSON.stringify(SH.GEAR)), followers = JSON.parse(JSON.stringify(SH.FOLLOWERS)), traits = JSON.parse(JSON.stringify(SH.TRAITS)), services = JSON.parse(JSON.stringify(SH.SERVICES));
 const heroes = {};
-for (const h of HEROES) { const o = C.ORIGINS[h], own = OWN[h]; const H = heroes[h] = { name: o.name, fig: o.fig, line: o.line, hard: o.bad, body: o.body, coin: o.coin, attr: o.attr, schools: o.schools, deck: o.deck.filter(id => id !== o.own), gear: [], traits: [], followers: [] };
+for (const h of HEROES) { const o = C.ORIGINS[h], own = OWN[h]; const H = heroes[h] = { name: o.name, fig: o.fig, line: o.line, hard: o.bad, body: o.body, coin: o.coin, attr: o.attr, schools: o.schools, deck: o.deck.filter(id => id !== o.own), gear: [], traits: [], followers: [], names: (GIVEN[h] || []).slice() };
   if (own.trait) { traits[own.trait] = Object.assign({ id: own.trait }, own.make, traits[own.trait], { card: o.own }); H.traits.push(own.trait); }
   if (own.gear) { gear[own.gear] = Object.assign({ id: own.gear }, own.make, { card: o.own }); H.gear.push(own.gear); }
   if (own.follower) { if (!followers[own.follower]) broken.push(`${h}: no follower "${own.follower}".`); H.followers.push(own.follower); } }

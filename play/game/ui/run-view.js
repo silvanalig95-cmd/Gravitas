@@ -47,7 +47,7 @@ K.tip.use(spec => { const D = LIVE.D, S = LIVE.S(); if (!D || !spec || typeof sp
 function start(el, opts) {
   const R = root.Run, X = root.Fight, D = opts.data, A = opts.art || (() => null), none = { load: () => null, save() {}, clear() {} }, store = opts.saves || none, old1 = opts.store || none;   // a run of version 1 is never loaded: old1 is only cleared
   const mapRuns = () => !!(R.D.world && R.D.land && root.MapView);
-  let S = null, fight = null, ui = { sheet: null, hero: Object.keys(D.heroes)[0], seen: null, moving: false, target: null, said: null, promise: null, giving: null, start: null, offers: null };
+  let S = null, fight = null, ui = { sheet: null, hero: Object.keys(D.heroes)[0], seen: null, moving: false, target: null, said: null, promise: null, giving: null, start: null, offers: null, given: {} };
   const mapEl = doc.createElement('div'); mapEl.className = 'rv-map'; mapEl.style.display = 'none'; el.appendChild(mapEl);   // the map lies under every other screen
   const rv = doc.createElement('div'); rv.className = 'rv'; el.appendChild(rv);
   K.config({ art: opts.art, state: () => S }); if (D.glossary && K.learn) K.learn(D.glossary);   // the words of the game, so that every term explains itself
@@ -174,7 +174,7 @@ function start(el, opts) {
   const statsRow = (m, b, deck) => `<div class="stats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}.${deck ? ' Select this to see every card.' : ''}` }, deck ? 'deck' : null)}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>`;
   const journalBtn = () => { const n = heldNow().length; return K.btn(`Journal${n ? ` <b class="n">${n}</b>` : ''} <span class="key">J</span>`, { quiet: true, attrs: 'data-do="journal"' }); };
   function side() { const m = S.me, b = R.burdens(S).length, cap = m.followers.length + Math.max(0, R.room(S));
-    return `<aside class="rv-side"><div class="whoami">${fig(m.fig, 1)}<div class="meinfo"><div class="t-name who">${esc(m.name)}</div><div class="t-label">Schools</div><div class="schools">${m.schools.map(schoolBadge).join('')}</div></div></div>
+    return `<aside class="rv-side"><div class="whoami">${fig(m.fig, 1)}<div class="meinfo"><div class="t-name who">${nameOf(m)}</div><div class="t-label">Schools</div><div class="schools">${m.schools.map(schoolBadge).join('')}</div></div></div>
       ${healthRow(m)}<div class="scroll">
       ${nerveRow(m)}
       ${statsRow(m, b, true)}
@@ -328,7 +328,7 @@ function start(el, opts) {
   // The character while the map is open: a strip in the corner of the map. The whole sheet opens with C, or from the portrait.
   function strip() { const m = S.me, b = R.burdens(S).length, st = R.standing(S), L = st && st.land, law = L && L.law, P = L && D.places[L.kind];
     return `<div class="rv-strip"><button type="button" class="sface" data-do="character"${K.tip({ h: m.name, k: 'Your character', t: 'Select this, or press C, to see your attributes, your gear, and your followers.' })}>${fig(m.fig, .5)}</button>
-      <div class="swho"><div class="sname"><span class="t-name">${esc(m.name)}</span><span class="schools">${m.schools.map(schoolBadge).join('')}</span></div>${healthRow(m)}${nerveRow(m)}</div>
+      <div class="swho"><div class="sname"><span class="t-name">${nameOf(m)}</span><span class="schools">${m.schools.map(schoolBadge).join('')}</span></div>${healthRow(m)}${nerveRow(m)}</div>
       <div class="sstats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}. Select this to see every card.` }, 'deck')}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>
       ${law && law.name ? `<div class="slaw"><span class="t-label">The law of this land</span><b class="term"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${esc(law.name)}</b><i>${esc(L.name)}</i></div>` : ''}
       <div class="sbtn">${K.btn('Character <span class="key">C</span>', { quiet: true, attrs: 'data-do="character"' })}${journalBtn()}${K.btn('Menu', { quiet: true, attrs: 'data-do="menu"' })}</div></div>
@@ -361,6 +361,8 @@ function start(el, opts) {
     for (const x of P.rows) { const v = x.v; if (v.says.late) out.get(x.k).push(['Too far', 'bad', v.says.late]);
       if (x.offer && v.shown != null) { const h = P.E.held.find(q => q.shown === v.shown || (q.way && q.way.sites.includes(v.shown))); if (h) out.get(x.k).push(['On your way', 'good', h.shown === v.shown ? `“${h.title}” leads to the same place.` : `It lies on the shortest way to ${goalName(h)}, where you have promised to go.`]); } }
     if (o.length > 1) { const near = one(x => x.v.way ? x.v.way.days : 999, Math.min), pay = one(x => x.v.pays ? x.v.tier * 1000 + x.v.coin : -1, Math.max); if (near) out.get(near.k).push(['Nearest', '', 'The shortest way of all errands on this board.']); if (pay) out.get(pay.k).push(['Pays most', '', 'The best card and the most coin of all errands on this board.']); } return out; }
+  // a character's name where room is short: the personal name, then what the character is, small
+  const nameOf = m => m.given ? `${esc(m.given)} <i class="what">${esc(m.what.charAt(0).toLowerCase() + m.what.slice(1))}</i>` : esc(m.name);
   function planRow(x, on, tags) { const v = x.v; return `<button type="button" class="erow${on ? ' on' : ''}${x.offer ? '' : ' held'}${v.off ? ' off' : ''}" data-do="pick:${esc(x.k)}" data-pick="${esc(x.k)}"><span class="en">${x.n}</span><span class="eb"><b>${esc(v.title)}</b><span class="eg">${esc(goalName(v))}</span><span class="etags"><i>${awayOf(v)}</i>${tags.map(([t, c, why]) => `<em class="${c}"${K.tip({ h: t, t: why })}>${t}</em>`).join('')}</span></span>
       <span class="ep">${x.offer ? v.pays ? `<span>${ic('coin', 'k-coin')}<b class="nm">${v.coin}</b></span><span class="thing r${v.tier}">${ic('card')}${esc(v.rarity)}</span>` : '<i>no pay</i>' : `<span class="${v.says.late ? 'bad' : ''}"><b class="nm">${v.left}</b> ${v.left === 1 ? 'day' : 'days'} left</span>`}</span></button>`; }
   // the errand that is chosen, in full
@@ -544,14 +546,25 @@ function start(el, opts) {
     return `<div class="rv-title rv-choice"><header><h1>GRAVITAS</h1><span class="sub">A road with no end, and eight ways to walk it</span></header>
       <div class="cbody"><div class="heroes">${Object.entries(D.heroes).map(([id, h]) => `<button type="button" class="hero${id === ui.hero ? ' on' : ''}" aria-pressed="${id === ui.hero}" data-do="hero:${id}">${K.plate('hero', id, tw, th)}<span class="t-name">${esc(h.name)}</span><span class="hsch">${(h.schools || []).map(schoolBadge).join('')}</span></button>`).join('')}</div>
         <div class="cpic">${K.plate('hero', ui.hero, pw, ph)}</div>
-        <div class="cabout" style="min-height:${ph}px"><div class="chead"><h2>${esc(H.name)}</h2><span class="vals">${K.val('body', H.body, { tip: gl('health'), label: 'Health' })}${K.val('coin', H.coin, { tip: gl('coin'), label: 'coin' })}</span><p class="hline">${esc(H.line || '')}</p></div>
+        <div class="cabout" style="min-height:${ph}px"><div class="chead"><h2 style="font-size:${headSize(ui.hero)}px"><label class="gname" data-v="${esc(givenOf(ui.hero) || 'Name')}"${K.tip({ h: 'Your character’s name', t: 'Write a name of your own, or take one of those suggested. With no name, your character is simply ' + H.name + '.' })}><input id="rv-given" type="text" size="1" maxlength="16" value="${esc(givenOf(ui.hero))}" placeholder="Name" autocomplete="off" spellcheck="false" aria-label="Your character’s name"></label><span class="gwhat">${esc(whatOf(ui.hero))}</span></h2><span class="vals">${K.val('body', H.body, { tip: gl('health'), label: 'Health' })}${K.val('coin', H.coin, { tip: gl('coin'), label: 'coin' })}</span><p class="hline">${esc(H.line || '')}</p>${(H.names || []).length > 1 ? K.btn('Another name', { quiet: true, cls: 'gnew', attrs: 'data-do="rename"' }) : ''}</div>
           <div class="ctwo"><div><div class="t-label">${plural(H.schools.length, 'school')} open to this character</div>${H.schools.map(school).join('')}</div>
             <div><div class="t-label">Attributes</div><div class="attrs">${Object.keys(R.ATTRS).map(a => `<span class="attr"${K.tip(attrTip(a))}>${ic(a)}<i>${esc(attrName(a).slice(0, 3))}</i><b>${H.attr[a] || 0}</b></span>`).join('')}</div>
               <div class="t-label">Begins with</div><div class="minis">${has.join('')}${minis}</div></div></div>
           <div class="chard"><div class="t-label">What is hard</div><p class="hard">${esc(H.hard || '')}</p></div>
-          <div class="cfoot">${startRow()}<div class="go">${go ? K.btn(`Go on: ${esc(saved.me.name)}, day ${saved.map.day}`, { attrs: 'data-do="resume"' }) : ''}${K.btn(`Take the road as ${esc(H.name)}`, { quiet: !!go, attrs: 'data-do="begin"' })}<p class="small${old ? ' old' : ''}">${old ? 'The run you saved with an earlier version of the game cannot be continued.' : 'An early build. The game saves itself after every step.'}</p></div></div></div></div></div>`; }
+          <div class="cfoot">${startRow()}<div class="go">${go ? K.btn(`Go on: ${esc(saved.me.name)}, day ${saved.map.day}`, { attrs: 'data-do="resume"' }) : ''}${K.btn(`Take the road as <span class="as">${esc(R.givenName(givenOf(ui.hero)) || H.name)}</span>`, { quiet: !!go, attrs: 'data-do="begin"' })}<p class="small${old ? ' old' : ''}">${old ? 'The run you saved with an earlier version of the game cannot be continued.' : 'An early build. The game saves itself after every step.'}</p></div></div></div></div></div>`; }
+  // The personal name of the character being chosen: a fitting one is suggested, the player may write their own, and an empty field is "no name".
+  function givenOf(id) { if (ui.given[id] == null) { const n = D.heroes[id].names || []; ui.given[id] = n.length ? n[Math.floor(Math.random() * n.length)] : ''; } return ui.given[id]; }
+  // what follows the name in the heading ("the Sergeant"; "The Sergeant" when the field is empty), and a size at which the whole heading stays on one line
+  function whatOf(id) { const w = D.heroes[id].name; return R.givenName(givenOf(id)) ? w.charAt(0).toLowerCase() + w.slice(1) : w; }
+  function headSize(id) { const n = (givenOf(id) || 'Name').length + 1 + D.heroes[id].name.length; return n <= 24 ? 30 : Math.max(19, Math.floor(30 * 24 / n)); }
+  // Typing does not redraw the screen (the field would lose the caret): the heading and the button follow the field by hand.
+  rv.addEventListener('input', e => { const t = e.target; if (!t || t.id !== 'rv-given' || !choosing()) return; const clean = t.value.replace(/[^\p{L}\p{M}' \-]/gu, '');
+    if (clean !== t.value) { const at = Math.max(0, (t.selectionStart || 0) - (t.value.length - clean.length)); t.value = clean; t.setSelectionRange(at, at); } ui.given[ui.hero] = clean;
+    const h = rv.querySelector('.rv-choice .chead h2'), w = h && h.querySelector('.gwhat'), as = rv.querySelector('.rv-choice [data-do="begin"] .as'); t.parentNode.dataset.v = clean || 'Name';
+    if (h) h.style.fontSize = headSize(ui.hero) + 'px'; if (w) w.textContent = whatOf(ui.hero); if (as) as.textContent = R.givenName(clean) || D.heroes[ui.hero].name; });
+  rv.addEventListener('keydown', e => { if (e.target && e.target.id === 'rv-given' && e.key === 'Enter' && !e.repeat) { e.preventDefault(); act('begin'); } });
   const choosing = () => !S && !ui.wait && !fight && !frontOn();
-  doc.addEventListener('keydown', e => { if (!rv.isConnected || !choosing() || ui.sheet || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey) return; const ids = Object.keys(D.heroes), i = ids.indexOf(ui.hero); e.preventDefault(); act('hero:' + ids[(i + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length]); });
+  doc.addEventListener('keydown', e => { if (!rv.isConnected || !choosing() || ui.sheet || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '') || e.altKey || e.ctrlKey || e.metaKey) return; const ids = Object.keys(D.heroes), i = ids.indexOf(ui.hero); e.preventDefault(); act('hero:' + ids[(i + (e.key === 'ArrowRight' ? 1 : ids.length - 1)) % ids.length]); });
   { const titled = title, drawn = render, acted = act;
     title = () => frontOn() ? front() : choice();
     act = d => { if (d === 'roads') { ui.front = false; K.tip.hide(); return render(); } if (d === 'resume' || d === 'begin') ui.front = false; return acted(d); };
@@ -589,7 +602,7 @@ function start(el, opts) {
     // a fault in the fight screen must never leave the player before a blank page: say so, keep the run, offer another try
     try { mountFight(pl, P, T); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
   function mountFight(pl, P, T) {
-    fight = root.FightView.mount(el, S, { art: opts.art, fast: !!opts.fast, you: { name: S.me.name, fig: S.me.fig }, place: pl ? { name: pl.name, src: A('place', pl.kind) } : null,
+    fight = root.FightView.mount(el, S, { art: opts.art, fast: !!opts.fast, you: { name: S.me.given || S.me.name, fig: S.me.fig }, place: pl ? { name: pl.name, src: A('place', pl.kind) } : null,
       terms: T ? { name: T.name, rule: T.rule || T.line, what: 'condition on this fight' } : P && P.lawName ? { name: P.lawName, rule: P.law, what: 'law of this land' } : null, onEnd: closeFight, onCharacter: () => character(true) }); }
   function closeFight() { const v = fight; fight = null; dropFloat(); if (v) v.destroy(); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); if (S && S.fight && S.fight.done) R.fightOver(S); settle(); }
   // a game saved by an older build is brought to the shape this one plays (a door once named an event with all its options)
@@ -600,7 +613,8 @@ function start(el, opts) {
     switch (k) {
       case 'hero': ui.hero = a; return render();
       case 'start': ui.start = i; return render();
-      case 'begin': return unroll(() => { old1.clear(); S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero, { start: ui.start }); ui.offers = null; settle(); });   // a run of an earlier version cannot be continued, and makes way
+      case 'rename': { const n = (D.heroes[ui.hero].names || []).filter(x => x !== ui.given[ui.hero]); if (n.length) ui.given[ui.hero] = n[Math.floor(Math.random() * n.length)]; return render(); }
+      case 'begin': return unroll(() => { old1.clear(); S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero, { start: ui.start, given: givenOf(ui.hero) }); ui.offers = null; settle(); });   // a run of an earlier version cannot be continued, and makes way
       case 'camp': if (at < 0) { if (!mapFree() || R.campOff(S)) return; ui.sheet = 'camp'; return render(); } if (ui.sheet !== 'camp' || !mapFree(true) || !R.camp(S, i)) return; ui.sheet = null; ui.said = null; break;
       case 'resume': return unroll(() => { S = tidy(store.load()); settle(); });
       case 'title': S = null; ui.sheet = null; return render();

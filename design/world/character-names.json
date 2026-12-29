@@ -1,0 +1,10 @@
+{
+  "sworn": ["Berengar", "Aimeric", "Guntram", "Anselm", "Varo", "Galeran", "Savaric", "Teodric", "Oda", "Mafalda", "Ermesind", "Hildrun"],
+  "sellsword": ["Jaume", "Arnau", "Vidal", "Guiscard", "Tibalt", "Ozren", "Malko", "Dragan", "Brana", "Zdenka", "Ilsabet", "Renza"],
+  "penitent": ["Benet", "Auber", "Calixt", "Domar", "Emeran", "Fulco", "Gereon", "Hilar", "Josse", "Odilo", "Pons", "Severin"],
+  "huntsman": ["Arvid", "Eskil", "Gunder", "Halvar", "Ivo", "Joren", "Ketil", "Lubin", "Marek", "Rurik", "Tormod", "Ulrik"],
+  "executioner": ["Bartol", "Cibor", "Dobrin", "Gorin", "Hadamar", "Lazar", "Meinrad", "Radu", "Volkmar", "Zavid", "Hemma", "Hersent"],
+  "crone": ["Agda", "Bertrade", "Cunza", "Dhuoda", "Ermelind", "Gisla", "Ingund", "Mahaut", "Odila", "Richenza", "Sunnhild", "Tetta"],
+  "sergeant": ["Arnulf", "Brunward", "Cuno", "Dankrad", "Eberwin", "Folkwin", "Gerlach", "Hartmud", "Lienhard", "Marbod", "Reinmar", "Wigand"],
+  "deserter": ["Anno", "Bero", "Cado", "Durand", "Evrard", "Folmar", "Gilo", "Hamo", "Imbert", "Lando", "Manno", "Otker"]
+}

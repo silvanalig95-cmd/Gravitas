@@ -303,3 +303,17 @@
 .rv-choice .go { align-items: center; margin-top: 16px; } .rv-choice .go .small { margin: 0 0 0 auto; text-align: right; max-width: 300px; }
 .rv.backed.choosing::after { background: linear-gradient(rgba(13, 15, 19, .74), rgba(13, 15, 19, .84)); }
 .rv.backed.ended::after { background: linear-gradient(rgba(13, 15, 19, .34), rgba(13, 15, 19, .5)); }
+
+/* The personal name of a character. On the choice screen it is written in the heading itself: a field as wide as its text, then what the
+   character is. The heading stays on one line (its size follows its length), so the name costs the screen no room. */
+.rv-choice .chead h2 { display: flex; align-items: baseline; gap: .34em; white-space: nowrap; min-width: 0; }
+.rv-choice .gname { display: inline-grid; align-items: baseline; cursor: text; }
+.rv-choice .gname::after { content: attr(data-v); grid-area: 1 / 1; visibility: hidden; white-space: pre; font: inherit; letter-spacing: inherit; padding: 0 .12em; }
+.rv-choice .gname input { grid-area: 1 / 1; width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 0 .12em; font: inherit; letter-spacing: inherit; color: var(--title); background: rgba(9, 11, 14, .5); border: 0; border-radius: 0; outline: none; box-shadow: inset 0 -2px 0 rgba(201, 162, 90, .5); }
+.rv-choice .gname input:hover { box-shadow: inset 0 -2px 0 rgba(201, 162, 90, .85); } .rv-choice .gname input:focus { background: rgba(9, 11, 14, .85); box-shadow: inset 0 -2px 0 var(--acc); }
+.rv-choice .gname input::placeholder { color: var(--muted); font-style: italic; font-weight: 400; opacity: .7; }
+.rv-choice .chead .hline { grid-column: 1; align-self: center; } .rv-choice .chead .gnew { grid-column: 2; justify-self: end; align-self: center; padding: 5px 12px 4px; font-size: 10.5px; }
+.rv-choice .go .btn .as { white-space: nowrap; }
+/* In a run: the personal name, and what the character is after it in small letters. */
+.t-name .what { font: italic 400 .82em/1.1 'Spectral', serif; letter-spacing: .01em; text-transform: none; color: var(--muted); }
+.rv-side .who .what { display: block; margin-top: 3px; font-size: 14px; }
