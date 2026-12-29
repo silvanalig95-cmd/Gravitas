@@ -716,6 +716,72 @@ function start(el, opts) {
   if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
     ({ front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } = root.GauntletView.lay(g)); }   // gauntlet:
   render();
+  // ==================================================================================================================================================
+  // KEEPERS (added block). Keepers with a character, the week, the day of a town, and strangers (play/game/keepers.js; design/world/living/KEEPERS.md).
+  // Laid over what stands above, which stays as it is: tile(), offer(), townSheet(), modal(), status(), describe() and act().
+  //   a town      Its services, its board, the choice of its day and a stranger stand side by side as rectangles, three to a row (two where there are two
+  //               or four), everything in a rectangle on its middle axis: the kind, the name, the line, what can be had there one thing to a line, and
+  //               the way in at the foot. The rectangles scroll. The head and the foot of the sheet stay.
+  //   a keeper    The sheet of a service says who keeps it, of which temper, and what they take. A price that is not coin stands where the coin stands.
+  //   the week    The day of the week stands beside the day, on the map and on a town's sheet.
+  // ==================================================================================================================================================
+  { K.kinds.today = ['hourglass', 'calm']; K.kinds.stranger = ['man', 'calm'];   // the signs of the two kinds of rectangle that are no service
+    // what can be had at a service, one thing to a line: the symbol, and the keyword in bold
+    const HAS = { heal: ['body', 'Heal **Health**'], wound: ['wound', 'Remove **Wounds**'], burden: ['burden', 'Remove **Burdens**'], nerve: ['nerve', 'Regain **Nerve**'], upgrade: ['upgrade', '**Upgrade** cards'], remove: ['remove', '**Remove** cards'],
+      hold: ['held', 'Make a card **Held**'], gear: ['hand', 'Get **gear**'], card: ['card', 'Get **cards**'], attr: ['might', 'Raise an **attribute**'], max: ['max', 'Raise maximum **Health**'], follower: ['companion', 'Take on a **follower**'],
+      coin: ['coin', 'Get **coin**'], sites: ['sight', 'Learn of **sites**'] };
+    // what a keeper takes that is not coin, and what an offer costs that is not coin: one symbol each
+    const WANT = { trophy: 'name', card: 'card', health: 'body', nerve: 'nerve', debt: 'burden', promise: 'promise', news: 'rumor', favour: 'favour', free: 'tick', coin: 'coin' };
+    const bold = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'), line = (sym, t, cls) => `<span${cls ? ` class="${cls}"` : ''}>${ic(sym)}${bold(t)}</span>`;
+    const hasList = s => (s.has || []).map(k => HAS[k] ? line(HAS[k][0], HAS[k][1]) : '').join('') + (s.keeper && s.want && s.want !== 'coin' && s.wants ? line(WANT[s.want] || 'coin', s.wants, 'twant') : '');
+    const costHtml = c => `<span class="price kcost">${ic(WANT[c.k] || 'coin')}${esc(c.text)}</span>`;
+    const painted = x => x && x.pic && K.final('figure/' + x.pic) ? x.pic : x ? x.stand : null;   // a keeper's own picture once it is painted, and until then the figure that stands in
+    // ---- what the rules of keepers.js give: later, favour, news, an upgrade that wears off ----
+    const LAW = { klater: it => ['hourglass', plural(it.n, 'fight') + ' later'], knews: () => ['rumor', 'News'], kwear: it => ['upgrade', 'For ' + plural(it.n, 'fight')] };
+    { const tile0 = tile; tile = it => { if (!it || it.k !== 'law' || !it.text) return tile0(it);
+        if (it.id === 'kfavour') return box(`v k-attr${it.bad ? ' bad' : ''}`, `${ic('favour')}<b>${K.signed(it.n)}</b>`, 'Favour', { h: 'Favour', t: it.text, words: gl('favour') ? ['favour'] : undefined });
+        const w = LAW[it.id] && LAW[it.id](it); if (!w) return tile0(it); const inner = it.id === 'klater' ? tiles(R.gives(S, { fx: it.fx })) : '';
+        return box(`i${it.bad ? ' bad' : ''}`, ic(w[0]), esc(w[1]), { h: w[1], t: it.text, words: it.id === 'knews' && gl('news') ? ['news'] : undefined }) + inner; }; }
+    // ---- an offer: what is asked in place of coin stands where the coin stands ----
+    { const offer0 = offer; offer = (o, j) => { const h = offer0(o, j); return o.cost ? h.replace('<span class="price">No cost</span>', () => costHtml(o.cost)) : h; }; }
+    // ---- the sheet of a town ----
+    const weekLine = M => { const w = M.week, d = M.day; if (!w) return ''; const tip = K.tip({ h: 'The week', t: [w.text, w.market ? `The market here is held on ${w.market.name}.` : ''].filter(Boolean), words: gl('week') ? ['week'] : undefined });
+      const market = w.market && !(d && d.id === 'market') ? ` <span class="tmk">Market here on ${esc(w.market.name)}${w.market.away === 1 ? ', tomorrow' : ''}.</span>` : '';
+      return `<p class="tday">${ic('hourglass')}<b class="term"${tip}>${esc(w.name)}.</b>${d ? ` <b>${esc(d.name)}.</b> ${d.offer ? '' : esc(d.line) + ' '}${K.rich(d.does || '')}` : ''}${market}</p>`; };
+    const doTile = (what, kind, label, name, flavour, o) => { if (!o) return ''; const rows = String(o.text || '').split('\n').map(t => `<span>${K.rich(t.replace(/^> /, ''))}</span>`).join('');
+      const price = o.cost ? costHtml(o.cost) : `<span class="price">${o.price ? `${ic('coin', 'k-coin')} <b>${o.price}</b> coin` : 'No cost'}</span>`;
+      return `<div class="tshop tdo${o.foul ? ' foul' : ''}${o.taken ? ' taken' : ''}"><span class="tbody"><span class="t-label">${K.kind(kind)} ${esc(label)}</span><b>${esc(name)}</b><i>${esc(flavour || '')}</i></span><span class="thas"><span class="tlabel"><b>${esc(o.label || '')}</b></span>${rows}${o.foul ? `<span class="tfoul">${ic('s-foul')}Foul</span>` : ''}</span><span class="tbuy">${price}${K.btn(o.taken ? 'Taken' : 'Take it', { quiet: true, off: !!o.off, attrs: `data-do="ktake:${what}"` })}${o.off && !o.taken ? `<em>${esc(o.off)}</em>` : ''}</span></div>`; };
+    { const townSheet0 = townSheet; townSheet = M => { let h = townSheet0(M); if (!S.map || !M.week) return h; const a = h.indexOf('<div class="tshops">'), z = h.lastIndexOf('<div class="foot">'); if (a < 0 || z < a) return h;
+        const B = R.boardOf(S, M.site), kinds = B ? [...new Map(B.offers.map(v => [v.kind, v.name])).entries()] : [], l = [];
+        if (B) l.push(`<button type="button" class="tshop board" data-do="board"><span class="tbody"><span class="t-label">The board of the town</span><b>${B.offers.length ? plural(B.offers.length, 'errand') : 'No errand now'}</b><i>What the town asks of a traveller, and what it pays.</i></span><span class="thas">${kinds.map(([k, n]) => line(K.icons['e-' + k] ? 'e-' + k : 'promise', `**${n}**`)).join('')}${B.low ? line('coin', 'Without pay') : ''}</span><span class="tgo">Read</span></button>`);
+        M.shops.forEach((s, j) => l.push(`<button type="button" class="tshop" data-do="shop:${j}"><span class="tbody">${(SORT[s.sort] || '').toLowerCase() === String(s.name).toLowerCase() ? '' : `<span class="t-label">${esc(SORT[s.sort] || 'A service')}</span>`}<b>${esc(s.name)}</b><i>${esc(s.line || '')}</i></span><span class="thas">${hasList(s)}</span><span class="tgo">Enter</span></button>`));
+        if (M.day && M.day.offer) l.push(doTile('day', 'today', 'Today', M.day.name, M.day.line, R.townOffer(S, 'day')));
+        if (M.stranger) l.push(doTile('stranger', 'stranger', 'A stranger', M.stranger.name, M.stranger.line, R.townOffer(S, 'stranger')));
+        const cells = l.filter(Boolean), two = cells.length === 2 || cells.length === 4, got = S.last && S.last.sheet === 'town' && S.last.took && S.note && S.note.length;
+        // what can be done here comes first; the tidings (living-view.js, at the mark) and what the town knows follow below it
+        const kn = h.indexOf('<div class="tknows">'), knows = kn >= 0 && kn < a ? h.slice(kn, a) : '', top = knows ? h.slice(0, kn) : h.slice(0, a);
+        h = top + `<div class="tshops">${cells.join('') || '<p class="nil">Nobody here offers anything.</p>'}</div>\n      <!--tidings-->${knows}` + h.slice(z);
+        if (got) h = h.replace(/<div class="foot">(?![\s\S]*<div class="foot">)/, () => `<div class="foot with"><div class="bought"><span class="t-label">You got</span>${outTiles(S.note)}</div>`);
+        h = h.replace('<div class="rv-sheet town">', () => `<div class="rv-sheet town kt${two ? ' two' : ''}">`);
+        return h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + weekLine(M)); }; }
+    // ---- the sheet of a keeper: who, of which temper, and what they take. The picture is the keeper's own once it is painted ----
+    { const modal0 = modal; modal = () => { const M = S && S.modal, kp = M && M.kind === 'shop' ? M.keeper : null; if (!kp) return modal0(); const who = M.who; M.who = painted(kp) || who; let h; try { h = modal0(); } finally { M.who = who; } if (!h) return h;
+        const T = `<b class="term"${K.tip({ h: kp.temperName, k: 'Temper', t: [kp.temperText, kp.known ? 'This keeper knows you, and asks 10% less coin than at your first visit.' : ''].filter(Boolean), words: gl('temper') ? ['temper'] : undefined })}>${esc(kp.temperName)}.</b>`;
+        const line2 = `<p class="kline">${T} ${R.law(S).fare ? `${ic('card')}In this land every service takes 1 card of yours instead.` : ic(WANT[kp.want] || 'coin') + bold(kp.wants || '')}${kp.known ? ' <span class="kknown">Knows you.</span>' : ''}</p>`;
+        return h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + line2); }; }
+    // ---- the day of the week beside the day, and the market day of a town in what the map says of it ----
+    { const status0 = status; status = () => { const h = status0(), w = S && S.map && R.weekOf ? R.weekOf(S) : null; return w ? h.replace(/<b>Day (\d+)\.<\/b>/, (all, n) => `<b>Day ${n}.</b> <b class="term rvm-wd"${K.tip({ h: 'The week', t: [w.text, `Today is ${w.name}.${w.holy ? ' It is the holy day.' : ''}`], words: gl('week') ? ['week'] : undefined })}>${esc(w.name)}.</b>`) : h; }; }
+    { const told0 = describe; describe = s => { const out = told0(s), v = S && S.map && s && s.kind === 'town' && R.weekOf && R.know(S, s.id) >= 2 ? R.weekOf(S, s.id) : null;
+        if (v && v.market && out.rows) out.rows.push(['Market day', `${esc(v.market.name)} <i>${v.market.away === 0 ? 'today' : v.market.away === 1 ? 'tomorrow' : `in ${v.market.away} days`}</i>`]); return out; }; }
+    // ---- a sheet of a town that goes on below says so beside Leave, until its end is in view ----
+    { const more = () => { const el = rv.querySelector('.rv-sheet.town.kt'); if (el) el.classList.toggle('more', el.scrollHeight - el.scrollTop - el.clientHeight > 14); }, soon = () => root.requestAnimationFrame && root.requestAnimationFrame(more);
+      const modal1 = modal; modal = () => { const M = S && S.modal; if (M && M.kind === 'town') soon(); return modal1(); }; rv.addEventListener('scroll', more, true); root.addEventListener('resize', soon); }
+    // ---- the choice of a town's day, and the offer of a stranger ----
+    { const act0 = act; act = d => { if (String(d).indexOf('ktake:') !== 0) return act0(d); K.tip.hide(); if (!R.townDo || !R.townDo(S, d.slice(6))) return; heard(); settle(); }; }
+  }
+  // ==================================================================================================================================================
+  // end of KEEPERS
+  // ==================================================================================================================================================
   return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }
 

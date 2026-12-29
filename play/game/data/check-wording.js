@@ -49,6 +49,11 @@ each('gear', Object.entries(DATA.gear), ['text']); each('followers', Object.entr
 each('terms', DATA.terms.map(t => [t.id, t]), ['rule']);
 each('events', DATA.events.map(e => [e.id, e]), ['hint', 'behind', o => (o.options || []).map((x, i) => ['options[' + i + '].hint', x.hint])]);
 each('keywords', Object.entries(G), ['text', 'foe']);
+// ---- KEEPERS (added block): the offers of the keepers, of a town's day, and of the strangers (data/keepers.js, data/days.js, data/strangers.js) ----
+if (DATA.keepers) { const K = DATA.keepers, texts = l => o => l(o).filter(Boolean).map((x, i) => [(x.label || 'offer ' + i) + '.text', x.text]);
+  each('keepers', Object.entries(K.TRADES), [texts(t => Object.values(t.offers))]); each('keepers', K.KEEPERS.map(k => [k.id, k]), [texts(k => (k.menu || []).concat([k.own]))]); each('keepers', Object.entries(K.TEMPERS), ['text']);
+  each('days', DATA.days.DAYS.map(d => [d.id, d]), ['does', texts(d => [d.offer])]); each('days', [['week', DATA.days.WEEK]], ['text']); each('strangers', DATA.strangers.STRANGERS.map(x => [x.id, x]), [texts(x => [x.offer])]); }
+// ---- end of KEEPERS ----
 // ---- the report ----
 let faults = 0; for (const group of Object.keys(out).sort()) { if (only.length && !only.includes(group)) continue; const L = out[group].filter(x => WARN || x.kind === 'fault'), f = out[group].filter(x => x.kind === 'fault').length, w = out[group].length - f; faults += f;
   console.log(`\n${group}: ${f} faults, ${w} warnings`); for (const x of ALL ? L : L.slice(0, 40)) console.log(`  ${x.kind === 'fault' ? 'FAULT' : 'look '} ${x.where}: ${x.msg}`); if (!ALL && L.length > 40) console.log(`  … and ${L.length - 40} more (--all shows them)`); }

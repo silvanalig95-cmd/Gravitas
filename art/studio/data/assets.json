@@ -19396,6 +19396,1044 @@
    }
   },
   {
+   "id": "figure/keeper-leech",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Leech",
+   "facts": {
+    "line": "Paid first. He has buried the ones who meant to pay after.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "Good work for coin, and he buys what he sells: your blood, twice a visit, at a better price than anyone.",
+    "wants": "Takes coin.",
+    "standIn": "figure/plague-doctor"
+   }
+  },
+  {
+   "id": "figure/keeper-herbalist",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Herbalist",
+   "facts": {
+    "line": "She takes no coin. Coin does not grow back.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "Never coin. Her strong work costs a trophy out of your deck. Her small work costs a promise.",
+    "wants": "Takes trophies, never coin.",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/keeper-bone-setter",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bone-Setter",
+   "facts": {
+    "line": "He does one thing. You will hear it done.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "Only Wounds, at less than half the price, and each one costs Health now. He sells no Health.",
+    "wants": "Takes coin.",
+    "standIn": "figure/executioner"
+   }
+  },
+  {
+   "id": "figure/keeper-grey-sister",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Grey Sister",
+   "facts": {
+    "line": "She washes your feet first. Then she looks at you.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "Her bed and her infirmary cost nothing while there is no Guilt in your deck. Her best work costs a promise.",
+    "wants": "Free to a deck with no Guilt.",
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/keeper-field-surgeon",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Field Surgeon",
+   "facts": {
+    "line": "He has done this four hundred times, mostly in the dark.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "The more Wounds you carry, the less he asks for each thing. And he has the saw.",
+    "wants": "Takes coin.",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/keeper-quack",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Quack",
+   "facts": {
+    "line": "Half the price of a leech. He would like you to dwell on that.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "Half price. His Health comes after you have won 2 more fights, his pills work half the time, and his tonic is paid for later.",
+    "wants": "Takes coin.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-bath-keeper",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bath-Keeper",
+   "facts": {
+    "line": "Hot water, a hard brush, and everything the town said this week.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "Little Health, but Nerve, and Dread washed off. What the bath-house says costs nothing: fresh news to pay another keeper with, and sites on the map.",
+    "wants": "Takes coin.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/keeper-barber",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Barber",
+   "facts": {
+    "line": "He bleeds, shaves, and draws teeth, with the one hand.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "Cheap and rough. He bleeds the Dread out of you for nothing, and a pulled tooth leaves you stronger.",
+    "wants": "Takes coin.",
+    "standIn": "figure/cutpurse"
+   }
+  },
+  {
+   "id": "figure/keeper-midwife",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Midwife",
+   "facts": {
+    "line": "She has seen worse come out of people.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "She takes coin for small things. Her best work is paid with fresh news from another town.",
+    "wants": "Takes fresh News for her best work.",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/keeper-good-house",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Innkeeper",
+   "facts": {
+    "line": "Clean straw, a lock on the door, and a price that says so.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "Dear, and worth it: more Health than any other bed. The rider at the next table knows the road ahead.",
+    "wants": "Takes coin.",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/keeper-thieves-kitchen",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Kitchen-Keeper",
+   "facts": {
+    "line": "Nobody here will rob you while you are awake.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "The cheapest bed there is. You wake 5 coin lighter, and you know what every thief in three lands knows.",
+    "wants": "Takes coin.",
+    "standIn": "figure/cutpurse"
+   }
+  },
+  {
+   "id": "figure/keeper-almoner",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Almoner",
+   "facts": {
+    "line": "A pallet, a blanket, and a look at your hands.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "A night costs nothing while there is no Guilt in your deck. With no coin at all, you can work for your keep and pay in Nerve.",
+    "wants": "Free to a deck with no Guilt.",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/keeper-widow",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Widow",
+   "facts": {
+    "line": "She lets the room her husband died in. She says so at the door.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "Fresh news buys the good room. The other room is free, and you do not sleep in it alone.",
+    "wants": "Takes fresh News for the good room.",
+    "standIn": "figure/grave-bride"
+   }
+  },
+  {
+   "id": "figure/keeper-ostler",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Ostler",
+   "facts": {
+    "line": "He likes the horses better. He has met the riders.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "A cheap bed over the stable, and he sells what the stable holds: a mule, and a dog that needs a master.",
+    "wants": "Takes coin.",
+    "standIn": "figure/hound-keeper"
+   }
+  },
+  {
+   "id": "figure/keeper-brewster",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Brewster",
+   "facts": {
+    "line": "Her ale is thin and her tally is exact.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "She sells on the slate. A bed and a full cup for no coin, and a Debt in your deck.",
+    "wants": "Sells on the slate, for a Debt.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/keeper-guest-master",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Guest-Master",
+   "facts": {
+    "line": "The rule says every guest is received as a saint. He has read the rule.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "No coin for a cell: you leave an attack card at the gate, and it stays there.",
+    "wants": "Takes a card of yours for a cell.",
+    "standIn": "figure/inquisitor"
+   }
+  },
+  {
+   "id": "figure/keeper-mess-sergeant",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Mess Sergeant",
+   "facts": {
+    "line": "He feeds whoever the roll says. He will look for you on the roll.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "A ration and a bunk cost nothing with Favour +2 or more in this realm. Yesterday’s orders show where the enemy stands.",
+    "wants": "Free with Favour +2 in this realm.",
+    "standIn": "figure/man-at-arms"
+   }
+  },
+  {
+   "id": "figure/keeper-armourer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Armourer",
+   "facts": {
+    "line": "He raps your chest with a knuckle, listens, and names a price.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Guard cards and armour only. His best work upgrades a Guard card and raises your maximum Health.",
+    "wants": "Takes coin.",
+    "standIn": "figure/smith"
+   }
+  },
+  {
+   "id": "figure/keeper-bladesmith",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bladesmith",
+   "facts": {
+    "line": "He has made one good sword. He is still looking at it.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Attack cards and blades for coin. For a trophy he forges it into a weapon: 1 of 2 Rare pieces for the hand.",
+    "wants": "Takes a trophy for his best work.",
+    "standIn": "figure/duelist"
+   }
+  },
+  {
+   "id": "figure/keeper-old-master",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Old Master",
+   "facts": {
+    "line": "His hands shake until he picks up the hammer.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "His journeyman works for coin, dear. The master works on any card, 2 at once, and only for a trophy.",
+    "wants": "Takes trophies for his own work.",
+    "standIn": "figure/hedge-knight"
+   }
+  },
+  {
+   "id": "figure/keeper-deserters-forge",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Army Smith",
+   "facts": {
+    "line": "The king’s stamp is filed off everything, including him.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Army work at half price. The stores he ran with are nearly free, and cost you Favour with this realm.",
+    "wants": "Cheap. His stores cost you Favour.",
+    "standIn": "figure/deserter"
+   }
+  },
+  {
+   "id": "figure/keeper-hedge-smith",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Hedge-Smith",
+   "facts": {
+    "line": "No guild would have him. His prices say so.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Cheap, and it shows. His edge is an upgrade that holds for 6 fights and then is gone.",
+    "wants": "Takes coin.",
+    "standIn": "figure/toll-breaker"
+   }
+  },
+  {
+   "id": "figure/keeper-nailer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Nailer",
+   "facts": {
+    "line": "She buys iron by weight and does not ask what it was.",
+    "trade": "A smith",
+    "is": "a woman",
+    "twist": "She buys cards: an attack card out of your deck for 5 coin, as often as you like.",
+    "wants": "Takes coin.",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/keeper-smiths-widow",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Smith’s Widow",
+   "facts": {
+    "line": "She kept the forge. The guild has not yet said whether she may.",
+    "trade": "A smith",
+    "is": "a woman",
+    "twist": "Fair prices. For a promise she works through the night: 2 upgrades for no coin.",
+    "wants": "Takes a promise for a night’s work.",
+    "standIn": "figure/wildman"
+   }
+  },
+  {
+   "id": "figure/keeper-pawnbroker",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Pawnbroker",
+   "facts": {
+    "line": "Three balls over the door, and a weight for every kind of grief.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "He buys any card out of your deck for 6 coin, and lends 25 coin against a Debt.",
+    "wants": "Buys cards. Lends against a Debt.",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/keeper-relic-monger",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Relic-Monger",
+   "facts": {
+    "line": "Everything on the cloth belonged to a saint. Some saints were very large.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Rare wares, and never for coin: every one costs a trophy out of your deck.",
+    "wants": "Takes trophies, never coin.",
+    "standIn": "figure/heretic-preacher"
+   }
+  },
+  {
+   "id": "figure/keeper-fence",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fence",
+   "facts": {
+    "line": "Half price. She does not say half of what.",
+    "trade": "A trader",
+    "is": "a woman",
+    "twist": "Every ware at half price. 1 in 3 belongs to somebody who will know it: Guilt in your deck. She pays well for a trophy.",
+    "wants": "Takes coin.",
+    "standIn": "figure/assassin"
+   }
+  },
+  {
+   "id": "figure/keeper-bookseller",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bookseller",
+   "facts": {
+    "line": "He will not sell a book. He will part with one, if another comes in.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "No coin. A card of his for a card out of your deck of the same rarity or better.",
+    "wants": "Takes a card for a card.",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/keeper-collector",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Collector",
+   "facts": {
+    "line": "A cabinet with forty drawers. He will show you thirty-nine.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "He buys trophies: 22 coin for any, 48 for a Rare one or better. His curios are for coin.",
+    "wants": "Buys trophies, and pays well.",
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/keeper-chapman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Chapman",
+   "facts": {
+    "line": "A pack, a staff, and the news of nine parishes, some of it true.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Cheap wares, and he buys fresh news from another town: 10 coin, and he shows you the road in return.",
+    "wants": "Pays coin for fresh News.",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/keeper-factor",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Factor",
+   "facts": {
+    "line": "She sells for a house in Valosse and writes down everything, including you.",
+    "trade": "A trader",
+    "is": "a woman",
+    "twist": "Good wares for coin. On the book they cost no coin: a Debt in your deck for each.",
+    "wants": "Sells for coin, or for a Debt.",
+    "standIn": "figure/witchfinder"
+   }
+  },
+  {
+   "id": "figure/keeper-quartermaster",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Storekeeper",
+   "facts": {
+    "line": "Everything is counted. Some of it is counted twice and sold once.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Army stores for coin. With Favour +2 or more in this realm, 1 piece is issued to you for nothing.",
+    "wants": "Issues free with Favour +2.",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/keeper-fencing-master",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fencing Master",
+   "facts": {
+    "line": "He corrects your feet before he asks your name.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "Dear and exact. Only he sells a Rare attack card of your choice.",
+    "wants": "Takes coin.",
+    "standIn": "figure/duelist"
+   }
+  },
+  {
+   "id": "figure/keeper-old-soldier",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Old Soldier",
+   "facts": {
+    "line": "He teaches for his supper, and for somebody to tell it to.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "Fresh news from another town buys a lesson. For coin he teaches one thing nobody else does: how to stand.",
+    "wants": "Takes fresh News for a lesson.",
+    "standIn": "figure/levy-spearman"
+   }
+  },
+  {
+   "id": "figure/keeper-drill-sergeant",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Drill Sergeant",
+   "facts": {
+    "line": "He has never been paid to be liked.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "No coin for anything. Every lesson is paid in Health.",
+    "wants": "Takes no coin. It costs you Health.",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/keeper-hedge-knight",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Poor Knight",
+   "facts": {
+    "line": "A good horse once, a good name once. He still has the seat.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "He drills you for coin. What a knight knows he teaches only to somebody who has taken a trophy.",
+    "wants": "Takes a trophy for a knight’s teaching.",
+    "standIn": "figure/hedge-knight"
+   }
+  },
+  {
+   "id": "figure/keeper-prize-fighter",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Prize-Fighter",
+   "facts": {
+    "line": "She has stood against every man in four parishes. Two of them got up.",
+    "trade": "A trainer",
+    "is": "a woman",
+    "twist": "She teaches for coin. Or stand a round with her: a test of Might, with coin and a lesson if you pass and Health if you fail.",
+    "wants": "Takes coin.",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/keeper-parish-priest",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Parish Priest",
+   "facts": {
+    "line": "He knows what everyone here has done. He marries them anyway.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "The plain work of a church, for coin. Named at his altar, your Nerve is whole again.",
+    "wants": "Takes coin.",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/keeper-anchoress",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Anchoress",
+   "facts": {
+    "line": "Walled in forty years. She hears it all through a hole the size of a hand.",
+    "trade": "A shrine",
+    "is": "a woman",
+    "twist": "No coin passes the hole in her wall. She prays a Burden off you for fresh news, and tells you what she has heard for nothing.",
+    "wants": "Takes fresh News, never coin.",
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/keeper-sacristan",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Sacristan",
+   "facts": {
+    "line": "He has the keys to everything, and a brother-in-law who buys candlesticks.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "Everything cheap, and it weighs on you. He looks away while you leave a card for 5 coin, or while you open the poor box.",
+    "wants": "Takes coin.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-penitent-brother",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Penitent Brother",
+   "facts": {
+    "line": "He will show you his back if you ask. Do not ask.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "No coin. Guilt and Dread are scourged off for Health. Take another’s penance on yourself, and the realm thinks better of you.",
+    "wants": "Takes no coin. It costs you Health.",
+    "standIn": "figure/flagellant"
+   }
+  },
+  {
+   "id": "figure/keeper-hermit",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Hermit",
+   "facts": {
+    "line": "Coin is no use to him. He would like the company to end.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "No coin. He takes a card off you, or shows you how to hold one, and each costs a point of Nerve to sit through.",
+    "wants": "Takes no coin. His talk costs Nerve.",
+    "standIn": "figure/wildman"
+   }
+  },
+  {
+   "id": "figure/stranger-pardoner",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Pardoner",
+   "facts": {
+    "line": "He sells forgiveness by the sheet, and has never run short.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A pardon, sealed: Removes 1 Burden of your choice from your deck",
+    "standIn": "figure/inquisitor"
+   }
+  },
+  {
+   "id": "figure/stranger-sharper",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Sharper",
+   "facts": {
+    "line": "Three cups and a pea. He is very patient with beginners.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Find the pea: _With Wits 3 or more:_ Coin [+16] / _With less:_ nothing",
+    "standIn": "figure/cutpurse"
+   }
+  },
+  {
+   "id": "figure/stranger-recruiting-sergeant",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Recruiting Sergeant",
+   "facts": {
+    "line": "He buys the drink, and then explains what you have agreed to.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Take the king’s coin: A Promise in your deck [+1!] / Coin [+16]",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/stranger-tooth-drawer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Tooth-Drawer",
+   "facts": {
+    "line": "He shows you the last one he drew. It is the size of a thumb.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Have it out: Health [-4] / Maximum Health [+2] / Health [+2]",
+    "standIn": "figure/executioner"
+   }
+  },
+  {
+   "id": "figure/stranger-dog-seller",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Dog-Seller",
+   "facts": {
+    "line": "She has one left. She says it chose you.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "The one that is left: The Stray Hound joins you as a follower",
+    "standIn": "figure/hound-keeper"
+   }
+  },
+  {
+   "id": "figure/stranger-teller",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Teller",
+   "facts": {
+    "line": "He has been everywhere twice, and remembers it differently each time.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Far tidings: 6 unknown sites within 12 moves are shown on the map",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/stranger-relic-pedlar",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Relic-Pedlar",
+   "facts": {
+    "line": "A tray of saints, in pieces. He will not say which pieces.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A finger of Saint Velian: _50 in 100:_ you get Saint’s Finger / > It goes into your Charm slot / _50 in 100:_ nothing",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/stranger-rat-catcher",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Rat-Catcher",
+   "facts": {
+    "line": "He carries his trade on a pole. It has been dead a while.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A night’s ratting with him: Costs no coin / Health [-3] / Coin [+9]",
+    "standIn": "figure/wildman"
+   }
+  },
+  {
+   "id": "figure/stranger-spae-wife",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Spae-Wife",
+   "facts": {
+    "line": "She reads hands. She holds yours a little too long.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "What is coming: _Your next fight:_ the enemy plays no card in round 1",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/stranger-mountebank",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Mountebank",
+   "facts": {
+    "line": "A stage on a cart, a boy with a drum, and a bottle that cures all of it.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The sovereign remedy: _After you win 1 more fight:_ Health [+15]",
+    "standIn": "figure/heretic-preacher"
+   }
+  },
+  {
+   "id": "figure/stranger-ballad-seller",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Ballad-Seller",
+   "facts": {
+    "line": "She sings the news for a farthing. Most of it rhymes.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "The newest one: You carry fresh News / Nerve [+1]",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/stranger-letter-writer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Letter-Writer",
+   "facts": {
+    "line": "A board on his knees and ink to the elbow. He writes what you cannot.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A letter to the reeve: Your Favour with this realm [+1]",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/stranger-landless-knight",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Landless Knight",
+   "facts": {
+    "line": "He would rather fight beside you than beg. He has done both.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Show him what you have killed: The Poor Knight joins you as a follower",
+    "standIn": "figure/hedge-knight"
+   }
+  },
+  {
+   "id": "figure/stranger-horse-coper",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Horse-Coper",
+   "facts": {
+    "line": "Sound in wind and limb, he says, with one hand over a limb.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The grey, as seen: _70 in 100:_ The Destrier joins you as a follower / _30 in 100:_ The Pack Mule joins you as a follower",
+    "standIn": "figure/toll-breaker"
+   }
+  },
+  {
+   "id": "figure/stranger-deserter",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Pressed Man",
+   "facts": {
+    "line": "He wants rid of what the king gave him, before somebody asks where it came from.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The king’s issue, cheap: You may take 1 of 2 pieces of gear / Your Favour with this realm [-1]",
+    "standIn": "figure/deserter"
+   }
+  },
+  {
+   "id": "figure/stranger-palmer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Palmer",
+   "facts": {
+    "line": "Back from the far shrine with a shell in his hat, and nothing else.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Give him your bread: Costs no coin / Health [-4] / Guilt in your deck [-1!] / Dread in your deck [-1!]",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/stranger-lenders-man",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Lender’s Man",
+   "facts": {
+    "line": "He lends at the church door, where it is not allowed.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Borrow at the door: Coin [+20] / Debt in your deck [+1!]",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/stranger-leech-gatherer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Leech-Gatherer",
+   "facts": {
+    "line": "She wades for them bare-legged and sells them by the dozen.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Leeches, put on: Health [-3] / Wound in your deck [-1!]",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/stranger-grinder",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Grinder",
+   "facts": {
+    "line": "A wheel on a barrow. He puts an edge on anything, the talk included.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "An edge off the wheel: Upgrade 1 attack card of your choice / > The upgrade holds for 6 fights",
+    "standIn": "figure/smith"
+   }
+  },
+  {
+   "id": "figure/stranger-blind-beggar",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Blind Beggar",
+   "facts": {
+    "line": "He hears a purse at twenty paces. He says so, to be fair.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A coin in the bowl: You carry fresh News / 2 unknown sites within 5 moves are shown on the map",
+    "standIn": "figure/flagellant"
+   }
+  },
+  {
+   "id": "figure/stranger-hedge-priest",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Unfrocked Priest",
+   "facts": {
+    "line": "No church will have him. He does the same work in a ditch, cheaper.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Shriven in a ditch: Removes every Guilt from your deck",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/stranger-runaway",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Runaway",
+   "facts": {
+    "line": "She asks for the road to the next town, and somebody on it.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Let her walk with you: Costs no coin / The Runaway Novice joins you as a follower / Your Favour with this realm [-1]",
+    "standIn": "figure/grave-bride"
+   }
+  },
+  {
+   "id": "figure/stranger-fowler",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Fowler",
+   "facts": {
+    "line": "The bird talks. He will not say who taught it those words.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The bird that talks: The Raven joins you as a follower",
+    "standIn": "figure/outlaw-chief"
+   }
+  },
+  {
+   "id": "figure/stranger-gravedigger",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Gravedigger",
+   "facts": {
+    "line": "He sells what the dead have stopped using.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Grave goods: You may add 1 of 3 cards to your deck / Guilt in your deck [+1!]",
+    "standIn": "figure/gaoler"
+   }
+  },
+  {
+   "id": "figure/stranger-champion",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Champion",
+   "facts": {
+    "line": "A silver mark to anyone who stands three falls. He still has the mark.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Stand three falls: _With Might 4 or more:_ Coin [+22] / _With less:_ Health [-6]",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/stranger-herald",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Herald",
+   "facts": {
+    "line": "He cries the king’s will at every cross, and sells what he hears between them.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "What he hears between: 2 seats of lords within 14 moves are shown on the map / You are told what they hold",
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/stranger-road-mender",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Road-Mender",
+   "facts": {
+    "line": "He has filled the same hole for eleven years. He knows where the others are.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The short way: 3 crossings within 10 moves are shown on the map",
+    "standIn": "figure/levy-spearman"
+   }
+  },
+  {
+   "id": "figure/stranger-orphan",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Orphan",
+   "facts": {
+    "line": "She has followed you since the gate. She has not asked for anything yet.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Let her come: Costs no coin / The Hungry Child joins you as a follower",
+    "standIn": "figure/squire"
+   }
+  },
+  {
+   "id": "figure/stranger-chained-man",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Chained Man",
+   "facts": {
+    "line": "He walks in irons he forged himself. He will tell you why, if you let him.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Carry his chain a mile: Costs no coin / Health [-7] / Maximum Health [+3] / Health [+3]",
+    "standIn": "figure/flagellant"
+   }
+  },
+  {
+   "id": "figure/stranger-bee-wife",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Bee-Wife",
+   "facts": {
+    "line": "Honey for the cut, wax for the boot, and a sting for the price.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Honey on the cut: Health [+9]",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
    "id": "event/terms-from-the-one-who-ran",
    "class": "scene",
    "group": "events",

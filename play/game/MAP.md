@@ -510,3 +510,13 @@ twist, fight, lord, tally, keys, lordDown, boss }`. `fight` is the law's line fo
 land), `lord` the lord's clause in the fight against him, `tally` the counts the law keeps (`{ label, n, of, unit, now, note, bar }`), and
 `keys` the terms of the fight that the law has set. How the screens show it: ui/README.md, "The law of the land on the map screens".
 
+
+## Keepers, the week, a town's day, strangers (keepers.js)
+
+Added by one marked block at the end of `run.js`, which lays `keepers.js` over `push`, `shopSheet`, `offersOf`, `buy`, `next`, `fits`, `pickCard`, `fightOver` and `sight`. The catalogue and the rules in full: `design/world/living/KEEPERS.md`.
+
+- **A keeper** keeps each service of a town and each lone healer, smith, trader, trainer, shrine and place to rest (`data/keepers.js`: `KEPT` says which services, `KEEPERS` who). The dice are `mix32(mix32(run, site), hash(service))`: the same run and place give the same person, temper, name and menu. `Run.keeperAt(S, site, service)`, `Run.menuOf(S, site, service)`.
+- **The safeguard** (`siteKeepers`): where a place sold Health for coin it still does, and a town that sold an upgrade or a removal for coin still does. `Run.staples(S, site)` gives `{ need, have, keepers }`.
+- **The price** of an offer is worked out in one function, `priceOf`: the keeper's temper, the second visit, what is free, the day of the town, and the state of the land (`landShift`, nothing today). `offersOf` gives an offer `cost: { k, text }` where it is paid with something that is not coin (`pay` on the offer: trophy, card, news, debt, errand), and `usual` where the day moved its price.
+- **The week:** `Run.weekOf(S, site)` gives `{ n, name, holy, market: { n, name, away } }`. The day of a town and a stranger are rolled on arrival from the run, the town and the day, and kept in `S.map.keep.day[site]` and `S.map.keep.str[site]`; a town's sheet carries them as `week`, `day` and `stranger`. `Run.townOffer(S, 'day' | 'stranger')` reads the one choice, `Run.townDo` takes it, `Run.townSet` sets them for a check.
+- **What the run keeps:** `S.map.keep = { paid, menus, later, news, day, str }`, made when first needed. A save without it loads: the places get their keepers at the next visit.

@@ -30,7 +30,7 @@ function block(R, S, M) { const T = R.Troubles, W = R.world(S), site = W.sites[M
     ${shown.length ? shown.map(row).join('') : '<p class="lv-nil">No tidings have come here.</p>'}
     ${rows.length ? `<p class="lv-tid-foot">${fresh ? `New to you: ${fresh}. ` : ''}${more > 0 ? `${more} more in the Journal. ` : ''}Tidings that name a place are marked on your map. The Journal <span class="key">J</span> keeps them all, with what comes next.</p>` : ''}</div>`; }
 // a sheet as run-view.js laid it, with what the living land adds: the tidings of a town or an inn, and the sign of the trouble on a shut gate
-function sheet(R, S, M, h) { if (M.kind === 'town' && M.tidings) { const b = block(R, S, M); return b ? h.replace('<div class="tshops">', () => b + '<div class="tshops">') : h; }
+function sheet(R, S, M, h) { if (M.kind === 'town' && M.tidings) { const b = block(R, S, M); return !b ? h : h.includes('<!--tidings-->') ? h.replace('<!--tidings-->', () => b) : h.replace('<div class="tshops">', () => b + '<div class="tshops">'); }
   if (M.kind === 'shop' && !M.town && M.tidings) { const b = block(R, S, M); return b ? h.replace('<div class="shopbody">', () => b + '<div class="shopbody">') : h; }
   if (M.kind === 'result' && M.living) { const L = M.living, kind = R.Troubles.KINDS[L.shut || (L.lost === 'sack' ? 'war' : null)] || (L.t != null && (R.Troubles.chron(S).byId.get(L.t) || {}).kind && R.Troubles.KINDS[R.Troubles.chron(S).byId.get(L.t).kind]) || null;
     return kind ? h.replace('<h3>', () => `<div class="lv-gate h-${kind.hue}">${K.icon(L.shut ? 't-gate' : kind.icon, 'lv-sym')}<span class="t-label term"${K.tip({ h: kind.name, t: kind.rule.split('\n').map(x => x.replace(/^> /, '')) })}>${esc(kind.name)}</span></div><h3>`) : h; }

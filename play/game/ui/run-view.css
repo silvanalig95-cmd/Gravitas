@@ -370,3 +370,40 @@
 .opts.side > .opt .gives.none { color: var(--dim); font-size: 14.5px; font-style: italic; }
 .opts.side > .opt.foul { border-left-color: var(--line); border-top-color: var(--badd); } .opts.side > .opt:hover:not(.off) { border-color: var(--acc); border-top-color: var(--acc); }
 
+
+/* ====================================================================================================================================================
+   KEEPERS (added block): a town's services, its board, the choice of its day and a stranger as rectangles side by side; the sheet of a keeper; the week.
+   (ui/run-view.js, the block KEEPERS.) A rectangle looks as a choice of an event does: one ground, one line around it, a top line in the accent.
+   ==================================================================================================================================================== */
+/* The sheet scrolls as before: its head (the town's name and its day) and its foot (the way out) stay, and what lies between them moves. */
+.rv-sheet.town.kt { width: 1120px; } .rv-sheet.town.kt.two { width: 900px; }
+.rv-sheet.town.kt .tshops { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; flex: none; }
+.rv-sheet.town.kt .tshop { position: relative; flex: 0 0 calc((100% - 20px) / 3); width: auto; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 17px 16px 15px; text-align: center; background: #181b21; border: 1px solid var(--line); border-top: 2px solid var(--accd); }
+.rv-sheet.town.kt.two .tshop { flex-basis: calc((100% - 10px) / 2); }
+.rv-sheet.town.kt .tshop:hover, .rv-sheet.town.kt .tshop:focus-visible, .rv-sheet.town.kt .tshop.tdo:hover { border-color: var(--acc); background: #181b21; }
+.rv-sheet.town.kt .tshop.board { border-left: 1px solid var(--line); } .rv-sheet.town.kt .tshop.board:hover { border-color: var(--acc); }
+.rv-sheet.town.kt .tshop.tdo { cursor: default; } .rv-sheet.town.kt .tshop.foul { border-top-color: var(--badd); } .rv-sheet.town.kt .tshop.taken .thas, .rv-sheet.town.kt .tshop.taken .tbody { opacity: .55; }
+.rv-sheet.town.kt .tshop .tbody { flex: none; display: grid; gap: 5px; justify-items: center; width: 100%; }
+.rv-sheet.town.kt .tshop .tbody .t-label { color: var(--acc); } .rv-sheet.town.kt .tshop .tbody .t-label .ic.kind { vertical-align: .02em; margin: -4px 6px -3px 0; }
+.rv-sheet.town.kt .tshop .tbody b { font: 600 13.5px/1.3 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); }
+.rv-sheet.town.kt .tshop .tbody i { color: var(--muted); font-size: 14.5px; line-height: 1.35; max-width: 34ch; }
+.rv-sheet.town.kt .tshop .thas { display: grid; gap: 4px; justify-items: center; width: 100%; margin: 11px 0 14px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.3; color: var(--text); }
+.rv-sheet.town.kt .tshop .thas:empty { border-top: 0; padding-top: 0; margin: 4px 0 10px; }
+.rv-sheet.town.kt .tshop .thas b { font-weight: 600; color: var(--title); } .rv-sheet.town.kt .tshop .thas .ic { font-size: 15px; margin: -3px 6px -3px 0; vertical-align: -.01em; color: var(--acc2); }
+.rv-sheet.town.kt .tshop .thas .twant { color: var(--acc2); } .rv-sheet.town.kt .tshop .thas .tlabel b { font: 600 12.5px/1.3 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; }
+.rv-sheet.town.kt .tshop .thas .tfoul { color: #e58378; } .rv-sheet.town.kt .tshop .thas .tfoul .ic { color: #e58378; }
+.rv-sheet.town.kt .tshop .tgo { margin-top: auto; }
+.rv-sheet.town.kt .tshop .tbuy { margin-top: auto; display: grid; gap: 7px; justify-items: center; width: 100%; } .rv-sheet.town.kt .tshop .tbuy .price { font-size: 15px; color: var(--text); } .rv-sheet.town.kt .tshop .tbuy .btn { width: auto; min-width: 150px; } .rv-sheet.town.kt .tshop .tbuy em { color: var(--bad); font-size: 13.5px; font-style: normal; line-height: 1.25; }
+.rv-sheet.town.kt .tshop .tnew { position: absolute; top: 8px; right: 8px; }
+.rv-sheet.town .tday { margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: var(--text); } .rv-sheet.town .tday > .ic { font-size: 15px; margin-right: 7px; vertical-align: -.16em; color: var(--acc); } .rv-sheet.town .tday b { color: var(--title); font-weight: 600; } .rv-sheet.town .tday .tmk { color: var(--muted); }
+.rv-sheet.town.kt > .foot { margin-top: 6px; }
+/* the sheet of a keeper: the temper in a word, and what the keeper takes */
+.rv-sheet.shop .kline { margin: 7px 0 0; font-size: 16px; line-height: 1.4; color: var(--text); } .rv-sheet.shop .kline b { color: var(--title); font-weight: 600; } .rv-sheet.shop .kline .ic { font-size: 15px; margin: 0 6px 0 4px; vertical-align: -.16em; color: var(--acc2); } .rv-sheet.shop .kline .kknown { color: var(--good); }
+.rv .price.kcost { color: var(--acc2); } .rv .price.kcost .ic { font-size: 15px; margin-right: 6px; vertical-align: -.16em; }
+/* the day of the week, beside the day */
+.rvm-day .rvm-wd { color: var(--title); font-weight: 600; }
+/* a town's sheet that goes on below says so beside Leave, until its end is in view (run-view.js sets `more`) */
+.rv-sheet.town.kt > .foot::after { content: '\25BE\00A0 More below'; position: absolute; right: 30px; bottom: 39px; font: 600 11px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.rv-sheet.town.kt.more > .foot::after { opacity: 1; }
+.rv-sheet.town.kt .tknows { margin: 14px 0 4px; flex: none; }
+/* ============================================================================ end of KEEPERS ============================================================================ */

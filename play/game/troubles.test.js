@@ -15,15 +15,17 @@ const stand = (S, id, meet) => { quiet(S); assert(R.jump(S, id, !!meet), 'could 
 const end = (S, how) => { assert(S.fight, 'no fight to end'); S.fight.done = how; R.fightOver(S); const ret = S.modal && S.modal.ret; clear(S); return ret; };
 const redeal = () => { R.newRun(999983, 'sworn'); };                       // run.js keeps one dealt world: another run makes it deal the next one anew, and with it a new chronicle
 const sig = (C, until) => JSON.stringify(C.list.filter(t => t.born <= until).map(t => [t.id, t.kind, t.born, t.seat, t.over, t.ev.map(e => [e.day, e.what, e.p])]));
-const walk = (S, days, salt) => { let a = salt; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }; for (let i = 0; i < 6000 && !S.over && S.map.day < days; i++) Sim.runStep(S, r, 'plain'); return S; };
+const walk = (S, days, salt) => { let a = salt; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }; for (let i = 0; i < 6000 && !S.over && S.map.day < days; i++) { Sim.runStep(S, r, 'plain'); if (S.hardy && !S.over) S.me.body = S.me.max = Math.max(S.me.max, 200); } return S; };
 const find = (seeds, f) => { for (const seed of seeds) { const S = fresh(seed), C = L.chron(Object.assign(S, { map: Object.assign(S.map, { day: 260 }) })); S.map.day = 0; const x = f(S, C); if (x) return Object.assign({ S, C, seed }, x); } throw new Error('no world among the seeds holds what the test asks for'); };
 const SEEDS = Array.from({ length: 40 }, (_, i) => i + 1), W0 = S => R.worldDealt(S), townKind = s => s.sub === 'village' || s.sub === 'city' ? s.sub : 'town';
 
 // ---- 1. the same seed gives the same troubles, whatever the walk ----
 { const world = World.deal(BAKED, 11, {}), pure = T.chronicle(world, 11).reach(60);                   // nobody walks this world
-  const A = walk(fresh(11), 45, 7), a = { at: A.map.at, day: A.map.day, done: Object.keys(A.map.done).length, s: sig(L.chron(A), 40) }; redeal();
-  const B = walk(fresh(11), 45, 90210), b = { at: B.map.at, day: B.map.day, done: Object.keys(B.map.done).length, s: sig(L.chron(B), 40) };
-  ok(a.at !== b.at || a.done !== b.done, 'the two walks must differ'); ok(a.s === b.s, 'two walks on one seed saw different troubles'); ok(a.s === sig(pure, 40), 'a world nobody walks has other troubles than a walked one');
+  // the walkers must live to see day 45: walk() heals a hardy one after every step
+  const hardy = S => { S.hardy = true; return S; };
+  const A = walk(hardy(fresh(11)), 45, 7), a = { at: A.map.at, day: A.map.day, done: Object.keys(A.map.done).length, s: sig(L.chron(A), 40) }; redeal();
+  const B = walk(hardy(fresh(11)), 45, 90210), b = { at: B.map.at, day: B.map.day, done: Object.keys(B.map.done).length, s: sig(L.chron(B), 40) };
+  ok(!A.over && !B.over && a.day >= 45 && b.day >= 45, 'a walk ended before day 45'); ok(a.at !== b.at || a.done !== b.done, 'the two walks must differ'); ok(a.s === b.s, 'two walks on one seed saw different troubles'); ok(a.s === sig(pure, 40), 'a world nobody walks has other troubles than a walked one');
   ok(pure.list.filter(t => t.born <= 40).length >= 8, 'about one trouble every 3 days: ' + pure.list.length); ok(sig(T.chronicle(World.deal(BAKED, 12, {}), 12).reach(60), 40) !== a.s, 'another seed, other troubles');
   const kinds = new Set(pure.list.map(t => t.kind)); ok(['war', 'fever', 'harvest', 'fair'].every(k => kinds.has(k)), 'all four kinds come'); ok(pure.list[0].born < 0 && pure.list[0].kind !== 'fair', 'one trouble is under way as the run begins, and it is no fair');
   for (const seed of [3, 4, 5]) { const C = T.chronicle(World.deal(BAKED, seed, {}), seed).reach(300); for (let d = 0; d <= 300; d += 5) ok(C.list.filter(t => t.kind === 'war' && t.born <= d && d < t.over).length <= TUNE.wars, `more than ${TUNE.wars} wars at once on day ${d}`);

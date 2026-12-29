@@ -136,5 +136,13 @@ Object.assign(GLOSSARY, {
 });
 GLOSSARY.stays.text += ' Some cards name Health instead of cards: such a card stops when the enemy has lost that much Health or more in a single round. A card that Stays and names nothing to do is played every round until what the card itself says ends it.';
 GLOSSARY.armour.text += ' What a Rite of yours deals is not reduced either.';
+// ---- KEEPERS (added block): the words the keepers, the week and the strangers add (play/game/keepers.js) ----
+Object.assign(GLOSSARY, {
+  news: { name: 'News', icon: 'rumor', text: 'You carry fresh News for 7 days after you leave a village, a town, or a city. It is not news in the place it comes from. Some keepers take fresh News in payment. When you pay with it, you carry none until you leave another town.' },
+  keeper: { name: 'Keeper', icon: 'man', text: 'The person who keeps a service at a place. A keeper has offers of their own, takes a payment of their own, and has a temper. The same keeper stays at that place for the whole run.' },
+  temper: { name: 'Temper', icon: 'coin', text: 'How a keeper sets prices. A Grasping keeper asks 20% more coin than others of the trade. A Fair keeper asks the usual price. An Open-handed keeper asks 15% less. A keeper you have paid on an earlier day asks 10% less coin from then on, unless that keeper is Grasping.' },
+  week: { name: 'Week', icon: 'hourglass', text: 'The week has 7 days. Sunday is the holy day everywhere. Every town holds its market on one other day of the week, always the same one.' },
+});
+// ---- end of KEEPERS ----
 if (typeof module !== 'undefined' && module.exports) module.exports = { GLOSSARY }; else root.GravitasGlossary = { GLOSSARY };
 })(typeof self !== 'undefined' ? self : this);

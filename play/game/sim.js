@@ -205,7 +205,24 @@ const NEEDS = { knowtools: d => d.bound >= 4, wellwornkit: d => d.gear >= 3, tig
     const d = deckFacts(S), rate2 = c => rate(c) - (NEEDS[c.id] && !NEEDS[c.id](d) ? 5 : 0); let b = 0; M.cards.forEach((c, i) => { if (rate2(c) > rate2(M.cards[b])) b = i; }); return R.takeCard(S, S.me.deck.length > 24 && rate2(M.cards[b]) < 4 ? null : b); }; }
 // ---- the living land (troubles.js): a bot does not walk to a town whose gate is shut, or that is sacked or empty. It needs no other cleverness: troubles are met as they come ----
 { const toward0 = toward; toward = function (S, avoid) { const T = R.Troubles; return toward0(S, T && S.map ? id => !!(avoid && avoid(id)) || (R.know(S, id) >= 2 && T.closed(S, id)) : avoid); }; }
+// ---- KEEPERS (added block): the bot and what keepers, a town's day and strangers ask ----
+// The plainest way. A price it can weigh, it pays as before: coin, a trophy or a card of its deck (it gives its worst that fits), fresh news, and what costs nothing.
+// Health it pays only where it is not hurt afterwards (the mark at which it looks for a healer): keepers ask Health far more often than the services did.
+// What it cannot weigh, it passes over: a Debt or a promise taken on as the price, and a ware that may turn out badly. The one choice of a day and of a stranger it takes
+// half the time, where it can be paid. KEEP_TALLY() gives what was met, shown and taken, for the figures of a balance run.
+const KEEP_SEEN = {}; if ('keepHook' in R) R.keepHook = (k, id) => { const t = KEEP_SEEN[k] = KEEP_SEEN[k] || {}; t[id] = (t[id] || 0) + 1; };
+const KEEP_TALLY = () => KEEP_SEEN;
+{ const runStep1 = runStep, blind = o => !!o && ((o.pay && (o.pay.k === 'debt' || o.pay.k === 'errand')) || !!o.risk || (o.fx || []).some(e => e[0] === 'burden' || (e[0] === 'errand' && e[1] === 'take')));
+  const bleeds = (S, o) => { const n = (o.fx || []).reduce((t, e) => t + (e[0] === 'body' && e[1] < 0 ? -e[1] : 0), 0); return (n > 0 && S.me.body - n < S.me.max * .55) || (o.fx || []).some(e => e[0] === 'fight' && S.me.body < S.me.max * .55); };
+  runStep = function (S, r, bot) { const M = S.modal; if (S.fight || !M || !R.townOffer || (M.kind !== 'town' && M.kind !== 'shop')) return runStep1(S, r, bot);
+    const m = S.me, hurt = m.body < m.max * .55;
+    if (M.kind === 'town') { for (const what of ['day', 'stranger']) { const o = R.townOffer(S, what); if (!o || o.off || o.taken || blind(o) || bleeds(S, o)) continue; if (r() < .5 && R.townDo(S, what)) return true; }
+      return runStep1(S, r, bot); }
+    if (!M.keeper) return runStep1(S, r, bot);
+    const off = R.offersOf(S), ok = off.map((o, i) => i).filter(i => !off[i].off && !off[i].fare && !blind(M.offers[i]) && !bleeds(S, M.offers[i])), heal = ok.find(i => hurt && (off[i].fx || []).some(e => e[0] === 'heal')); if (heal != null) return R.buy(S, heal);
+    return ok.length && r() < .5 ? R.buy(S, ok[Math.floor(r() * ok.length)]) : R.next(S); }; }
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
+module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();

@@ -300,6 +300,16 @@ The rules are in `../troubles.js`, the numbers and words in `../data/troubles.js
 - **The legend** gains the four symbols (`view.legendMore`).
 - **A world laid over another.** When the player learns that folk have settled a site or that a land has changed hands, `Run.world(S)` is another object and the map is mounted again. `prepare()` in `map-view.js` takes what was prepared for the same ground, so this is quick when only sites changed; when a land changed hands the borders are prepared anew.
 
+## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
+
+One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.
+
+- **A town's sheet** shows its board, its services, the choice of its day and a stranger as rectangles side by side (`.tshops > .tshop`): three to a row, two where there are two or four, the last row centred, everything on the rectangle's middle axis. The sheet is 1120px wide (900px with two to a row). Head and foot stay while the rectangles scroll; where more rectangles wait below, "More below" stands beside Leave (CSS only, `animation-timeline: scroll()`). A sheet of a run without keepers (an older save) keeps the rows it had.
+- **What a rectangle lists** comes from `HAS` (one line per thing a service sells: its symbol and the keyword in bold) and, where a keeper takes something that is not coin, one line from the keeper's `wants` with the symbol from `WANT`.
+- **A keeper's sheet** is the service sheet with the keeper's name, the picture `figure/keeper-<id>` once it is painted (until then the figure in `stand`), and one line: the temper (a term with its explanation), the want with its symbol, and "Knows you."
+- **A price that is not coin** stands where the coin stands: `offer.cost = { k, text }`, with the symbol of `WANT[k]` (trophy, card, news, debt, promise, health, nerve, free).
+- **The week:** the weekday stands after "Day N." on the map (`.rvm-wd`) and at the head of a town's sheet (`.tday`), each with the explanation of the week; what the map says of a known town has the row "Market day".
+- New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.
 ## Strokes over the fighters' pictures (fight-fx.js)
 
 What a card does to a fighter is drawn over that fighter's picture: a cut, a thrust, a bolt that sticks, claws, a bite, fire, storm, a falling

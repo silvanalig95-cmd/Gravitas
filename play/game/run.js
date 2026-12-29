@@ -1162,4 +1162,15 @@ if (LIVING) { const world0 = worldOf, pass0 = pass, meet0 = meet, travel0 = trav
   returnOf = function (S, id) { const g = live(S) && S.map.done[id] ? LIVING.gateNews(S, id) : null; return g && g.state !== 'shut' ? { state: 'over', text: g.text, rule: null, n: null } : return0(S, id); };
   Object.assign(api, { world: worldOf, travel, levelOf, returnOf, Troubles: LIVING, TROUBLES, worldDealt: S => worldDealt(S) }); }
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Run = api;
+// =====================================================================================================================================================
+// KEEPERS (added block). A service at a place is kept by a person with a menu, a want and a temper; a town has a day; strangers are met by luck.
+// The rules are in keepers.js, the content in data/keepers.js, data/days.js and data/strangers.js. Here the run only hands over what those rules
+// read, and takes back the eight functions they wrap. Every price a keeper sets is worked out in one place: priceOf in keepers.js, called from offersOf.
+// Without keepers.js, or without the data, the game plays as it did.
+// =====================================================================================================================================================
+{ const KP = typeof module !== 'undefined' && module.exports ? require('./keepers.js') : root.Keepers;
+  if (KP) { const k = KP.attach({ D, Fight, api, mix32, dice, DEEDS, ERRANDS, FAVOUR, worldOf, realmAt, landOf, dealt, period, favourNow, moveFavour, reckon, dealOffer, apply, lack, idle, law, won, gives, heals, errandView,
+      push, shopSheet, serviceOffers, offersOf, buy, next, fits, pickCard, fightOver, sight: api.sight });
+    push = k.push; shopSheet = k.shopSheet; offersOf = k.offersOf; buy = k.buy; next = k.next; fits = k.fits; pickCard = k.pickCard; fightOver = k.fightOver;
+    Object.assign(api, { fits, buy, next, pickCard, sight: k.sight }, k.api); } }
 })(typeof self !== 'undefined' ? self : this);
