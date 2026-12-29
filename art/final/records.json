@@ -806,6 +806,58 @@
       ],
       "saved": "png"
     },
+    "card/borrowedtime": {
+      "seed": 1695169825,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, seen from the waist up: a tall thin ferryman in a long grey hooded cloak, the inside of the hood quite dark, one bony hand on his upright pole and the other holding up a small sandglass, the last pale sand hanging in its narrow neck and not falling, in white river fog, with the black prow of his flat boat and still grey water dim behind him. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler. The ferryman can wait. He has said so. White fog, and sand that has stopped. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a tall thin ferryman in a long grey hooded cloak, the inside of the hood quite dark, one bony hand on his upright pole and the other holding up a small sandglass, the last pale sand hanging in its narrow neck and not falling",
+      "setting": "in white river fog, with the black prow of his flat boat and still grey water dim behind him",
+      "mood": "The ferryman can wait. He has said so. White fog, and sand that has stopped.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "person",
+      "for": "card/borrowedtime",
+      "painted": "2026-12-29T09:39:48Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 12
+      },
+      "kept": [
+        5,
+        0,
+        886,
+        1108
+      ],
+      "saved": "png"
+    },
     "card/brace": {
       "seed": 1944261116,
       "prompt": "dark_fantasy_illustration A close view of a spear set to meet a charge, the blunt lower end of its shaft jammed into the turf against the instep of a planted boot, the shaft slanting up and forward, gripped low in two fists by a crouching soldier, on a grassy ridge, with a dark rush of charging men coming up the slope under wind-torn grey morning cloud. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Tense and ready, the instant before the weight arrives. Cool, even morning light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
