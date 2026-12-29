@@ -5,10 +5,9 @@
 'use strict';
 const doc = root.document, X = () => root.Fight;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CFG = { art: () => null, state: () => null, frame: 'tablet', tone: 2 };
-// art(kind, id, tier): where a placeholder picture is; state(): the game as it stands; frame: the name of the card's frame (a card has the
-// class fr-<frame>, and an empty layer .c-frame above everything in it, so that another frame is a set of rules and one name); tone: the
-// level at which painted pictures are toned (2; 0 shows them as painted)
+const CFG = { art: () => null, state: () => null, tone: 2 };
+// art(kind, id, tier): where a placeholder picture is; state(): the game as it stands; tone: the level at which painted
+// pictures are toned (2; 0 shows them as painted)
 function config(o) { Object.assign(CFG, o); return api; }
 
 // ---------------------------------------------------------------------------------------------------------------- symbols
@@ -531,10 +530,8 @@ function plate(kind, id, w, h, o) { o = o || {}; const k = kind === 'foe' ? 'ene
 const TYPE = { attack: ['Attack', 'fight'], guard: ['Guard', 'guard'], trick: ['Trick', 'trick'], curse: ['Curse', 'hex'], companion: ['Companion', 'companion'], burden: ['Burden', 'burden'] };
 const RARITY = ['Common', 'Uncommon', 'Rare', 'Legendary', 'Mythic'];
 const TRAIT = { held: 'Held', once: 'Once in a fight', used: 'Used up', oath: 'Oath', foul: 'Foul', litany: 'Litany', opening: 'Begins in hand' };
-// A card's frame is one layer: rules for .fF.fr-<name> in kit.css and, where the frame has lines of its own, one drawing here, in the card's
-// measure (216 by 304), which stands in .c-frame above the picture and the panel. 'tablet' is the game's frame: a slab of dark stone with one
-// gilded line cut into it, which steps in at each corner. 'plain' (the bronze double rule) draws nothing here.
-const FRAMES = { tablet: (d => `<svg viewBox="0 0 216 304" width="216" height="304"><path class="f-hi" transform="translate(.9 .9)" d="${d}"/><path class="f-cut" d="${d}"/><path class="f-au" d="${d}"/></svg>`)('M11.5 5.5H204.5V11.5H210.5V292.5H204.5V298.5H11.5V292.5H5.5V11.5H11.5Z') };
+// The card's gilded line, in the card's measure (216 by 304): it stands in .c-frame, above the painting and the plate, and steps in at each corner.
+const FRAME = (d => `<svg viewBox="0 0 216 304" width="216" height="304"><path class="f-hi" transform="translate(.9 .9)" d="${d}"/><path class="f-cut" d="${d}"/><path class="f-au" d="${d}"/></svg>`)('M11.5 5.5H204.5V11.5H210.5V292.5H204.5V298.5H11.5V292.5H5.5V11.5H11.5Z');
 // The stone of the slab: a small tile of specks, drawn once into a canvas and used as a background image (--tx-stone). Nothing is filtered.
 let stoned = false;
 function stone() { if (stoned) return; stoned = true; if (typeof document === 'undefined') return;
@@ -617,7 +614,7 @@ function cardWords(I, o) { const S = sentences(I.text), short = S.length > 1 && 
   const today = Math.max(5, linesOf(rich(I.text, Object.assign({ sym: false }, base))) + more) + .2; let h = '', n = 0;
   // [each sentence on its own line, with symbols, lines of picture it may cost], the first that fits
   for (const [each, sym, over] of short ? [[true, true, 0], [true, false, 0], [true, true, 1], [true, false, 1], [false, true, 1], [false, false, 99]] : [[false, true, 0], [false, false, 99]]) { h = set(each, sym); n = linesOf(h) + more; if (n <= today + over) break; }
-  return { html: h, len: n <= 4.7 ? '' : n <= 5.2 ? 'len2' : n <= 7 ? 'len3' : n <= 11.4 ? 'len4' : n <= 13 ? 'len4 len5' : 'len4 len6' }; }
+  return { html: h, len: n <= 8.5 ? '' : n <= 11.4 ? 'len5' : n <= 13 ? 'len6' : 'len7' }; }
 
 // The mark of a card's school stands at its foot, before the word for its kind; its name and what the school does open from it. A card of no school has none.
 const ATTR_NAME = k => (gloss(k) || { name: '' }).name;
@@ -631,16 +628,17 @@ const schoolMark = (K, t) => { const T = K.school && ICONS['s-' + K.school] ? sc
 // A number that something changes opens its reckoning. A number that grows has a line of its own at the foot of the words: "Now 12".
 // With tips, the card as a whole explains itself too: its bold words and the cards it makes stand beside it while the pointer is on it.
 const KIND_WORD = { attack: 'attack', guard: 'guard card', trick: 'trick', curse: 'curse', companion: 'companion', burden: 'burden' };
-function card(ref, S, o) { o = o || {}; if (CFG.frame === 'tablet') stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
-  const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + I.c.id : null, fin = of ? final(of) : null;
+function card(ref, S, o) { o = o || {}; stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
+  const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + (K.pic || I.c.id) : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
   const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${!n.mark ? '' : (n.mark === '+') === !foe ? ' up' : ' dn'}"${n.tip ? t(n.tip) : ''}>${I.now.length > 1 && n.k ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
-  return `<div class="cw fw-${CFG.frame || 'plain'}${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF fr-${CFG.frame || 'plain'} t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${W.len}">
-    <div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}</div></div>
-    <div class="c-panel"><div class="c-name${nl > 19 ? ' xlong' : nl > 13 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div><div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${W.html}</div>${nowLine}</div></div>
-    <div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
-    <div class="c-type">${schoolMark(K, t)}<span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div>${I.tier != null ? `<i class="c-corn"></i>${setting(I.tier)}` : ''}<i class="c-frame">${FRAMES[CFG.frame] || ''}</i>
+  return `<div class="cw${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${W.len}"${K.at != null ? ` style="--at:${K.at}%"` : ''}>
+    <div class="c-in"><div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}</div></div>
+    <div class="c-panel"><div class="c-bar"><div class="c-name${nl > 19 ? ' xlong' : nl > 14 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div></div>
+      <div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${W.html}</div>${nowLine}</div>
+      <div class="c-type">${schoolMark(K, t)}<span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div></div></div>
+    ${I.tier != null ? setting(I.tier) : ''}<i class="c-frame">${FRAME}</i><div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
   </div></div>`; }
 // a card face down, at any size; with n it is a pile: empty at 0, stacked from 2
 function back(o) { o = o || {}; const s = o.scale || 1, one = `<span class="cback" style="transform:scale(${s})"><span><b>G</b></span></span>`, n = o.n;

@@ -128,7 +128,7 @@ img.pix { image-rendering: pixelated; display: block; }
 .c-type .ty { color: var(--k); }
 .c-box { display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .c-traits { font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: var(--acc2); margin-bottom: 5px; }
-.c-text { text-wrap: balance; } .c-text .c-s { display: block; text-wrap: balance; } .fF:not(.len2, .len3, .len4) .c-s + .c-s { margin-top: 3px; }
+.c-text { text-wrap: balance; } .c-text .c-s { display: block; text-wrap: balance; } 
 /* a number, its symbol and its word are one piece: a line never ends inside it */
 .pr { white-space: nowrap; } .pr .ic { width: .95em; height: .95em; vertical-align: -.13em; margin: 0 .17em; } .pr .ic:first-child { margin-left: 0; } .pr .ic:last-child { margin-right: 0; }
 /* a condition at the head of a line, and a line that stands under another */
@@ -147,119 +147,70 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
 .c-now b { font: 800 23px/1 var(--numf); font-feature-settings: 'lnum' 1; color: #fff; display: inline-flex; align-items: baseline; gap: 4px; } .c-now b.up { color: var(--good); } .c-now b.dn { color: var(--bad); }
 .c-now b[data-tip] { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; } .c-now b .ic { font-size: 13px; align-self: center; } .c-now i { font-style: normal; font-size: 12px; color: var(--muted); }
 
-/* Fate: a bronze double rule; cost and type are squares set into its corners. The border is the same on every card; rarity is a gem set
-   into a notch at its foot, and the colour of the name. The picture window is 204 by 153 of the card's 216 by 304: exactly four to three,
-   from the inner rule on the left to the inner rule on the right, and from the inner rule at the top down to where the words begin. */
-.fF { --cbg: #0c0e12; --bz: #a08350; --seam: 44px; border-radius: 5px; background: var(--cbg); box-shadow: inset 0 0 0 1px #6b5632, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz); }
-.fF .c-art { left: 6px; top: 6px; width: 204px; height: 153px; } .fF .c-win { position: relative; width: 204px; height: 153px; overflow: hidden; }
-/* a finished picture fills the window: one painted four to three is shown whole, a square one is cut evenly above and below */
-.fF .c-win .kit-pix.final { width: 100% !important; height: 100% !important; margin: 0 !important; }
-.fF .c-cost, .fF .c-tico, .fF .c-set, .fF .c-type, .fF .c-panel { z-index: 1; }
-/* The frame is a layer of its own, above everything in the card, and it takes no pointer. The plain frame (.fr-plain) draws nothing there:
-   its rule is the card's own. Another frame gives .fF.fr-<name> its rules and draws on .c-frame; the parts it has to work with are the
-   picture window (.c-art, four to three), the name (.c-name, first in .c-panel), the dark panel (.c-panel), and the kind (.c-type). */
-.fF .c-frame { position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit; }
-.fF .c-win.noart { background: radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--k) 44%, #0c0e12) 0 31%, transparent 31.6%),
-  repeating-conic-gradient(from 7.5deg at 50% 44%, color-mix(in srgb, var(--k) 24%, #0c0e12) 0 15deg, transparent 15deg 30deg), var(--cbg); }
-.fF .c-cost { left: 6px; top: 6px; width: 38px; height: 38px; background: linear-gradient(135deg, #f0dba6, var(--acc) 55%, #9c7c43); box-shadow: inset 0 0 0 1px rgba(255, 240, 200, .45), 2px 2px 0 0 var(--cbg), 3px 3px 0 0 var(--bz); }
+/* FULL ART. A slab of dark stone; six points in, a line is cut into it and gilded, and steps in at each corner. Inside the line everything is
+   painting: it begins at the upper line and runs down behind a dark plate that rises out of the foot. On the plate stand the name, the words,
+   the kind's word, and the stone of the rarity. The cost and the mark of the kind sit in sockets in the two upper corners, always in the same place. The plate is as tall as its words, and the painting
+   takes all the height that is left, so few words make a tall painting. It is shown as wide as that height allows: --at says where in a
+   landscape painting its subject stands. */
+.fF { --cbg: #0b0d11; --stone: #1a1e24; --gold: #cfae6a; border-radius: 2px; background: var(--tx-stone, none) 0 0 / 128px 128px, var(--stone);
+  box-shadow: 0 0 0 1px #050608, inset 1.5px 1.5px 0 rgba(255, 255, 255, .1), inset -1.5px -1.5px 0 rgba(0, 0, 0, .6); }
+.fF.r3 { --stone: #1f1814; } .fF.r4 { --stone: #171326; } .cw.lit .fF { --gold: #ff9a2a; }
+.fF .c-in { inset: 6px; display: flex; flex-direction: column; background: var(--cbg); }
+.fF .c-art { position: relative; flex: 1 1 0; min-height: 0; margin-bottom: -62px; overflow: hidden; } .fF .c-win { position: absolute; inset: 0; overflow: hidden; background: #0c0e12; }
+.fF .c-win .kit-pix.final { width: 100% !important; height: 100% !important; margin: 0 !important; object-position: var(--at, 50%) 28%; }
+.fF .c-win .kit-pix:not(.final) { width: 204px !important; height: 204px !important; }
+.fF .c-win.noart { background: radial-gradient(circle at 50% 92px, color-mix(in srgb, var(--k) 44%, #0c0e12) 0 62px, transparent 63px),
+  repeating-conic-gradient(from 7.5deg at 50% 92px, color-mix(in srgb, var(--k) 24%, #0c0e12) 0 15deg, transparent 15deg 30deg), var(--cbg); }
+/* the plate */
+.fF .c-panel { position: relative; z-index: 1; flex: none; min-height: 102px; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 11px 21px;
+  background: linear-gradient(transparent, rgba(11, 13, 17, .6) 20px, rgba(11, 13, 17, .92) 45px, rgba(11, 13, 17, .95) 62px, #0b0d11 92px); }
+.fF .c-bar { position: relative; flex: none; height: 43px; box-sizing: border-box; margin: 0 -11px 6px; padding: 0 8px 7px; display: flex; align-items: flex-end; justify-content: center; }
+.fF .c-name { position: relative; font-size: 15px; line-height: 1.05; white-space: normal; text-wrap: balance; text-align: center; padding-bottom: 1px; color: color-mix(in srgb, var(--r) 84%, #fff); text-shadow: 0 1px 0 #000, 0 0 6px #000, 0 0 12px rgba(0, 0, 0, .9); }
+.fF.r0 .c-name { color: #cdd1d8; } .fF.rn .c-name { color: #b9aca3; } .fF.r3 .c-name { color: #ff9a5c; } .fF .c-name em { font-style: normal; color: var(--good); margin-left: 1px; }
+.fF .c-name.long { font-size: 12.8px; } .fF .c-name.xlong { font-size: 12px; line-height: 1.03; letter-spacing: .02em; }
+.fF.r4 .c-name { text-shadow: none; filter: drop-shadow(0 0 4px #000) drop-shadow(0 1px 0 #000); } .fF.r4 .c-name span { background: linear-gradient(90deg, #a67cf7, #c9b0ff 30%, #86ead6 52%, #b592fa 74%, #f2a56e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* under the name a line in the colour of the kind */
+.fF .c-bar::after { content: ''; position: absolute; left: 26px; right: 26px; bottom: 2px; height: 1.4px; background: color-mix(in srgb, var(--k) 82%, #0c0e12); box-shadow: 0 0 0 .7px #040506; }
+.fF .c-cost { left: 3px; top: 3px; width: 36px; height: 36px; z-index: 5; background: linear-gradient(135deg, #f0dba6, var(--acc) 55%, #9c7c43); box-shadow: inset 0 0 0 1px rgba(255, 240, 200, .45), 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
 .fF .c-cost b { color: #14171c; font-size: 28px; top: -1px; }
 /* the kind's mark: a square of the kind's deep colour, ruled in the kind's tone, with the kind's symbol in light metal */
-.fF .c-tico { display: grid; place-items: center; right: 6px; top: 6px; width: 28px; height: 28px; background: var(--kd); color: #ece6d8; font-size: 17px; box-shadow: inset 0 0 0 1px var(--k), inset 0 0 0 2px rgba(5, 6, 8, .5), -2px 2px 0 0 var(--cbg), -3px 3px 0 0 var(--kd); }
+.fF .c-tico { right: 3px; top: 3px; z-index: 5; display: grid; place-items: center; width: 28px; height: 28px; color: #ece6d8; font-size: 17px; background: linear-gradient(135deg, color-mix(in srgb, var(--kd) 86%, #fff), var(--kd) 55%, color-mix(in srgb, var(--kd) 70%, #000)); box-shadow: inset 0 0 0 1px var(--k), inset 0 0 0 2px rgba(5, 6, 8, .5), 0 0 0 2px #08090b, -1px 1px 0 2.5px rgba(255, 255, 255, .1); }
 .fF .c-tico .ic { color: inherit; }
-/* The panel holds the words: anchored to the foot, never shorter than the standard, taller when the words need it. It is dark, and the
-   words on it are light. It begins where the picture ends (--seam, measured from the panel's top), and there lies one thin line in the
-   kind's colour. A taller panel covers the foot of the picture. */
-.fF .c-panel { left: 7px; right: 7px; bottom: 7px; min-height: 182px; max-height: 271px; display: flex; flex-direction: column; padding: 54px 10px 33px;
-  background: linear-gradient(transparent var(--seam), var(--cbg) var(--seam)); }
-.fF .c-panel::before { content: ''; position: absolute; left: -1px; right: -1px; top: var(--seam); height: 2px; background: color-mix(in srgb, var(--k) 82%, #0c0e12); box-shadow: 0 1px 0 rgba(0, 0, 0, .6); }
-.fF .c-name { flex: none; height: 20px; margin-bottom: 9px; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0 7px; text-shadow: 0 1px 0 #000, 0 0 10px #000; color: color-mix(in srgb, var(--r) 84%, #fff); }
-.fF.r0 .c-name { color: #c6cad1; } .fF.rn .c-name { color: #b9aca3; } .fF .c-name em { font-style: normal; color: var(--good); margin-left: 1px; }
-.fF .c-name.long { font-size: 12.5px; } .fF .c-name.xlong { font-size: 11px; letter-spacing: .02em; gap: 5px; padding: 0 2px; }
-.fF.r3 .c-name::before, .fF.r3 .c-name::after, .fF.r4 .c-name::before, .fF.r4 .c-name::after { content: ''; flex: 1; height: 1px; } .fF .c-name::after { transform: scaleX(-1); }
-.fF .c-box { flex: 1; }
-.fF.len3 .c-win .kit-pix { margin-top: -20px; } .fF.len4 .c-win .kit-pix { margin-top: -40px; }
-/* a text too long for the usual type (more than ten lines of it) is set smaller, so that it stays inside the field: the card's words never run over its edge */
-.fF.len5 .c-text { font-size: 12px; line-height: 1.22; } .fF.len6 .c-text { font-size: 11px; line-height: 1.19; } .fF.len6 .c-panel { padding-top: 51px; } .fF.len6 .c-name { margin-bottom: 6px; }
-.fF .c-type { left: 0; right: 0; bottom: 22px; }
-.fF .c-set { left: 76px; bottom: 0; width: 64px; height: 28px; overflow: visible; }
-.fF .s-mask { fill: var(--cbg); } .fF .s-bez { fill: none; stroke: var(--bz); stroke-width: 1; stroke-linecap: square; }
-.fF .g1 { fill: color-mix(in srgb, var(--r) 55%, #fff); } .fF .g2 { fill: var(--r); } .fF .g3 { fill: color-mix(in srgb, var(--r) 76%, #000); } .fF .g4 { fill: color-mix(in srgb, var(--r) 50%, #000); }
-/* the mark of the school, before the word for the card's kind */
-.fF .c-school { flex: none; margin: -4px 0; font-size: 14px; line-height: 0; } .fF .c-school .ic { width: 1em; height: 1em; vertical-align: top; }
-.fF .c-corn { display: none; }
 /* no cost: it cannot be played */
-.fF .c-cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #56514e; }
-.fF .c-cost.none b { font-size: 18px; opacity: .8; top: 0; }
+.fF .c-cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); } .fF .c-cost.none b { font-size: 18px; opacity: .8; top: 0; }
 .fF .c-cost.less b { color: #1d6b2c; } .fF .c-cost.more b { color: #a3160d; }
-/* an enemy's card: the corner shows what it deals, in red, or the Guard it raises, in steel */
-.cw.foe .fF .c-cost { background: linear-gradient(135deg, #b9574c, #8e2f28 55%, #651f1a); box-shadow: inset 0 0 0 1px rgba(255, 215, 205, .32), 2px 2px 0 0 var(--cbg), 3px 3px 0 0 #651f1a; }
-.cw.foe .fF .c-cost.grd { background: linear-gradient(135deg, #7f9bc0, #47658f 55%, #2b4568); box-shadow: inset 0 0 0 1px rgba(225, 235, 255, .32), 2px 2px 0 0 var(--cbg), 3px 3px 0 0 #2b4568; }
-.cw.foe .fF .c-cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), 2px 2px 0 0 #0c0e12, 3px 3px 0 0 #56514e; }
+/* an enemy's card: the square shows what it deals, in red, or the Guard it raises, in steel */
+.cw.foe .fF .c-cost { background: linear-gradient(135deg, #b9574c, #8e2f28 55%, #651f1a); box-shadow: inset 0 0 0 1px rgba(255, 215, 205, .32), 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
+.cw.foe .fF .c-cost.grd { background: linear-gradient(135deg, #7f9bc0, #47658f 55%, #2b4568); } .cw.foe .fF .c-cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); }
 .cw.foe .fF .c-cost b { color: #fff; font-size: 25px; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); } .cw.foe .fF .c-cost.wide b { font-size: 18px; letter-spacing: -.02em; top: 0; }
 .cw.foe .fF .c-cost.less b { color: #d9f2c9; } .cw.foe .fF .c-cost.more b { color: #ffe1a6; }
-/* The ladder. Common and uncommon: a small stone. Rare: a larger stone that glows, in a brighter setting. */
-.fF.r2 { --bz: #c9a45c; } .fF.r2 .s-gem { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--r) 70%, transparent)); }
-.fF.r2 .c-type { bottom: 24px; } .fF.r2 .c-panel { padding-bottom: 35px; min-height: 184px; max-height: 273px; }
-/* Legendary: ember. A larger stone again, two studs on the rule, and a third rule inside the border. */
-.fF.r3 { --cbg: #120c09; --bz: #d2b06c; --seam: 48px; --r3: #74300f; box-shadow: inset 0 0 0 1px #8a6f40, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz), inset 0 0 0 8px var(--cbg), inset 0 0 0 9px var(--r3); }
-/* the third rule of a legendary and of a mythic card runs on over the picture's edge */
-.fF.r3 .c-art::after, .fF.r4 .c-art::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 2px 0 0 var(--cbg), inset -2px 0 0 var(--cbg), inset 0 2px 0 var(--cbg), inset 3px 0 0 var(--r3), inset -3px 0 0 var(--r3), inset 0 3px 0 var(--r3); }
-.fF.r3 .c-name { color: #ff9a5c; } .fF.r3 .s-gem { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--r) 80%, transparent)); }
-.fF.r3 .s-stud, .fF.r4 .s-stud { fill: var(--r); stroke: var(--cbg); stroke-width: 1.6; paint-order: stroke; }
-/* legendary and mythic: the panel stands inside the third rule */
-.fF.r3 .c-panel, .fF.r4 .c-panel { left: 10px; right: 10px; bottom: 10px; padding-left: 7px; padding-right: 7px; }
-.fF.r3 .c-type { bottom: 26px; } .fF.r3 .c-panel { padding-bottom: 34px; min-height: 183px; max-height: 272px; }
-/* Mythic: black opal on royal purple. Three stones, the middle one of several colours; a third rule, worked corners, and a name that shifts. */
-.fF.r4 { --cbg: #0d0a17; --bz: #d8b872; --seam: 49px; --r3: #5a34a0; box-shadow: inset 0 0 0 1px #8a6f40, inset 0 0 0 5px var(--cbg), inset 0 0 0 6px var(--bz), inset 0 0 0 8px var(--cbg), inset 0 0 0 9px var(--r3); }
+/* the words. A long text is set smaller, so that the painting keeps a part of the card (the class comes from the count of its lines: Kit.card) */
+.fF .c-box { flex: 1; } .fF .c-text { text-shadow: 0 1px 0 #000, 0 0 5px rgba(0, 0, 0, .9); } .fF .c-s + .c-s { margin-top: 3px; }
+.fF.len5 .c-text { font-size: 12.5px; line-height: 1.22; } .fF.len6 .c-text { font-size: 11.6px; line-height: 1.19; } .fF.len7 .c-text { font-size: 11px; line-height: 1.17; } .fF:is(.len5, .len6, .len7) .c-s + .c-s { margin-top: 1px; } .fF:is(.len6, .len7) .c-bar { margin-bottom: 3px; }
+.fF .c-type { flex: none; margin-top: 7px; }
+/* the mark of the school, before the word for the card's kind */
+.fF .c-school { flex: none; margin: -4px 0; font-size: 14px; line-height: 0; } .fF .c-school .ic { width: 1em; height: 1em; vertical-align: top; }
+/* the gilded line, above everything in the card, and it takes no pointer; the four small blocks are the stone in its stepped corners */
+.fF .c-frame { inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(var(--stone), var(--stone)) 6px 6px / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) right 6px top 6px / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) 6px calc(100% - 6px) / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) right 6px bottom 6px / 6px 6px no-repeat; }
+.fF .c-frame svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; } .fF .c-frame path { fill: none; }
+.fF .f-hi { stroke: rgba(255, 255, 255, .11); stroke-width: .8; } .fF .f-cut { stroke: #040506; stroke-width: 3; } .fF .f-au { stroke: var(--gold); stroke-width: 1.4; }
+/* The stone at the foot. Common and uncommon: a small one. Rare: larger, and it glows. Legendary: ember, with two studs on the line and a thin second line. Mythic: black opal, three stones. */
+.fF .c-set { left: 76px; bottom: 0; width: 64px; height: 28px; overflow: visible; z-index: 5; }
+.fF .s-mask { fill: #0b0d11; stroke: #0b0d11; stroke-width: 1.8; } .fF .s-bez { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: square; }
+.fF .g1 { fill: color-mix(in srgb, var(--r) 55%, #fff); } .fF .g2 { fill: var(--r); } .fF .g3 { fill: color-mix(in srgb, var(--r) 76%, #000); } .fF .g4 { fill: color-mix(in srgb, var(--r) 50%, #000); }
+.fF.r2 .s-gem { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--r) 70%, transparent)); } .fF.r3 .s-gem { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--r) 80%, transparent)); } .fF.r4 .s-gem { filter: drop-shadow(0 0 4px rgba(170, 120, 250, .9)); }
+.fF .s-stud { fill: var(--r); stroke: var(--stone); stroke-width: 1.6; paint-order: stroke; }
 .fF.r4 .g1 { fill: #86ead6; } .fF.r4 .g2 { fill: #a678f6; } .fF.r4 .g3 { fill: #3a2a96; } .fF.r4 .g4 { fill: #f0884a; }
 .fF.r4 .side .g1 { fill: #c9a6fb; } .fF.r4 .side .g2 { fill: #9a62ea; } .fF.r4 .side .g3 { fill: #6a3fc0; } .fF.r4 .side .g4 { fill: #41247e; }
-.fF.r4 .s-gem { filter: drop-shadow(0 0 4px rgba(170, 120, 250, .9)); }
-.fF.r4 .c-name span { background: linear-gradient(90deg, #a67cf7, #c9b0ff 30%, #86ead6 52%, #b592fa 74%, #f2a56e); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
-.fF.r3 .c-name::before, .fF.r3 .c-name::after, .fF.r4 .c-name::before, .fF.r4 .c-name::after { background: linear-gradient(90deg, transparent, var(--r)); box-shadow: 0 3px 0 0 color-mix(in srgb, var(--r) 35%, transparent); }
-.fF.r4 .c-type { bottom: 27px; } .fF.r4 .c-panel { padding-bottom: 35px; min-height: 184px; max-height: 273px; }
-.fF.r4 .c-corn { display: block; inset: 0; pointer-events: none; background:
-  linear-gradient(#d8b872, #d8b872) right 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d8b872, #d8b872) right 12px bottom 12px / 1px 9px no-repeat,
-  linear-gradient(#d8b872, #d8b872) left 12px bottom 12px / 9px 1px no-repeat, linear-gradient(#d8b872, #d8b872) left 12px bottom 12px / 1px 9px no-repeat; }
-
-/* TABLET, the game's frame (.fr-tablet; the drafts' frame 3). A slab of dark stone with a chamfered edge; one line is cut into it and gilded,
-   and steps in at each corner. The window is 192 by 144 of the card's 216 by 304 (four to three), 12 from the left, the top and the right.
-   The foot of the window is a sill: a raised block of the same stone with stepped shoulders, which lies over the picture's foot and carries
-   the name; the groove under the name is filled with the colour of the kind. Cost and type sit in sockets cut into the slab. The sill is
-   the head of the panel, so it rises with a panel that long words make taller. */
-.cw.fw-tablet { border-radius: 2px; } .cw.fw-tablet.lit::before { border-radius: 4px; }
-.fF.fr-tablet { --cbg: #0b0d10; --gold: #cfae6a; --bz: var(--gold); border-radius: 2px; background: var(--tx-stone, none) 0 0 / 128px 128px, linear-gradient(170deg, #252a32, #1b1f26 45%, #15181d);
-  box-shadow: 0 0 0 1px #050608, inset 1.5px 1.5px 0 rgba(255, 255, 255, .1), inset -1.5px -1.5px 0 rgba(0, 0, 0, .6); }
-.cw.lit .fF.fr-tablet { --gold: #ff9a2a; }
-.fF.fr-tablet .c-art { left: 12px; top: 12px; width: 192px; height: 144px; } .fF.fr-tablet .c-win { width: 192px; height: 144px; box-shadow: 1px 1px 0 0 rgba(255, 255, 255, .09); background-color: #0c0e12; }
-.fF.fr-tablet .c-win .kit-pix:not(.final) { width: 192px !important; height: 192px !important; }
-/* the shadow the frame throws on the picture: no line */
-.fF.fr-tablet .c-win::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 5px 8px -3px rgba(0, 0, 0, .7), inset 5px 0 8px -4px rgba(0, 0, 0, .5); }
-.fF.fr-tablet .c-frame svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; } .fF.fr-tablet .c-frame path { fill: none; }
-.fF.fr-tablet .f-hi { stroke: rgba(255, 255, 255, .11); stroke-width: .8; } .fF.fr-tablet .f-cut { stroke: #040506; stroke-width: 3; } .fF.fr-tablet .f-au { stroke: var(--gold); stroke-width: 1.4; }
-.fF.fr-tablet .c-cost, .fF.fr-tablet .c-tico, .fF.fr-tablet .c-set { z-index: 5; }
-.cw .fF.fr-tablet .c-cost, .cw.foe .fF.fr-tablet .c-cost, .cw.foe .fF.fr-tablet .c-cost.grd, .cw .fF.fr-tablet .c-cost.none { left: 3px; top: 3px; width: 36px; height: 36px; box-shadow: 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
-.fF.fr-tablet .c-tico { right: 3px; top: 3px; background: linear-gradient(135deg, color-mix(in srgb, var(--kd) 86%, #fff), var(--kd) 55%, color-mix(in srgb, var(--kd) 70%, #000)); box-shadow: 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
-.fF.fr-tablet .c-panel { left: 12px; right: 12px; bottom: 12px; min-height: 149px; max-height: 266px; padding: 5px 5px 31px; --seam: 13px; background: linear-gradient(transparent 13px, var(--cbg) 13px); box-shadow: 1px 1px 0 0 rgba(255, 255, 255, .08); }
-.fF.fr-tablet .c-panel::before, .fF.fr-tablet .c-panel::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 30px; z-index: -1; box-shadow: none; }
-.fF.fr-tablet .c-panel::before { background: #050608; clip-path: polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 8px, 100% 8px, 100% 100%, 0 100%, 0 8px, 10px 8px); }
-.fF.fr-tablet .c-panel::after { clip-path: polygon(11.2px 1.2px, calc(100% - 11.2px) 1.2px, calc(100% - 11.2px) 9.2px, 100% 9.2px, 100% calc(100% - 1.2px), 0 calc(100% - 1.2px), 0 9.2px, 11.2px 9.2px);
-  background: linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .2)) 50% 1.2px / calc(100% - 22px) 1px no-repeat, linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .2)) 0 9.2px / 11px 1px no-repeat, linear-gradient(rgba(255, 255, 255, .2), rgba(255, 255, 255, .2)) 100% 9.2px / 11px 1px no-repeat,
-    linear-gradient(color-mix(in srgb, var(--k) 82%, #0c0e12), color-mix(in srgb, var(--k) 82%, #0c0e12)) 50% 25px / 140px 1.3px no-repeat, linear-gradient(#040506, #040506) 50% 24.3px / 141px 2.6px no-repeat,
-    var(--tx-stone, none) 40px 20px / 128px 128px, linear-gradient(#2c323b, #20242b); }
-.fF.fr-tablet .c-name { height: 18px; margin: 1px 18px 13px; padding: 0; text-shadow: 0 1px 0 rgba(0, 0, 0, .95), 0 -1px 0 rgba(255, 255, 255, .07); } .fF.fr-tablet.len6 .c-name { margin-bottom: 7px; } .fF.fr-tablet.len6 .c-panel { padding: 5px 5px 24px; } .fF.fr-tablet.len6 .c-type { bottom: 25px; } .fF.fr-tablet.len6 .c-text { line-height: 1.17; }
-/* five lines and more stand a little closer to the sill and to the foot, so that the fifth costs no picture */
-.fF.fr-tablet:is(.len2, .len3, .len4):not(.len6) .c-name { margin-bottom: 9px; } .fF.fr-tablet:is(.len2, .len3, .len4):not(.len6) .c-panel { padding-bottom: 29px; }
-.fF.fr-tablet .c-type { bottom: 27px; } .fF.fr-tablet .s-mask { fill: #171a20; stroke: #171a20; stroke-width: 1.8; } .fF.fr-tablet .s-bez { stroke-width: 1.4; }
-/* (the plain frame's rarity rules do not hold here: on the Tablet a card's rarity is the colour of its name and its stone) */
-.fF.fr-tablet .c-art::after { content: none; } .fF.fr-tablet .c-corn { display: none; }
+.fF:is(.r3, .r4) .c-in::after { content: ''; position: absolute; inset: 2px; z-index: 2; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--r) 60%, #000); }
 /* ---------- what a card can look like ---------- */
-.cw { border-radius: 5px; } .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge); }
+.cw { border-radius: 2px; } .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge); }
 /* A card whose condition holds right now is lit: a bright warm frame round its own, brighter than "can be played", and apart from it (a lit card
    that cannot be paid for is lit and dimmed). The frame is a firm rule with a close light, a layer of its own that only changes its opacity, so nothing is painted again while it breathes. */
-.cw.lit::before { content: ''; position: absolute; inset: -4px; z-index: 6; border-radius: 7px; border: 3px solid #f59c2f; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge), 0 0 11px 2px rgba(255, 128, 24, .6); pointer-events: none; animation: kit-lit 2.6s ease-in-out infinite alternate; }
+.cw.lit::before { content: ''; position: absolute; inset: -4px; z-index: 6; border-radius: 4px; border: 3px solid #f59c2f; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge), 0 0 11px 2px rgba(255, 128, 24, .6); pointer-events: none; animation: kit-lit 2.6s ease-in-out infinite alternate; }
 @keyframes kit-lit { from { opacity: .74; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cw.lit::before { animation: none; } }
-.cw.dim .card > *:not(.c-cost) { filter: saturate(.6) brightness(.56); } .cw.costly .fF .c-cost b { color: #a3160d; }
+.cw.dim :is(.c-art, .c-name, .c-tico, .c-box, .c-type, .c-set, .c-frame) { filter: saturate(.6) brightness(.56); } .cw.costly .fF .c-cost b { color: #a3160d; }
 .cw.struck .card > * { filter: saturate(.12) brightness(.5); }
 .cw.struck::after { content: ''; position: absolute; left: calc(50% - 178px); top: calc(50% - 1px); width: 356px; height: 2px; background: #d2685d; box-shadow: 0 0 0 1px #0c0e12, 0 0 8px #000; transform: rotate(-54.6deg); pointer-events: none; }
 .cw .tag { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); z-index: 5; font: 600 9px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: #14171c; background: var(--acc); padding: 5px 10px 4px; border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px #e9cf94; white-space: nowrap; }
