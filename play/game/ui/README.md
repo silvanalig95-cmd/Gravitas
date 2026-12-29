@@ -173,7 +173,7 @@ Things that give way when there is no room, so that nothing lies across anything
   the fight shows nothing. The data is `Run.lawNow(S)`: `{ icon, name, land, fight, lord, tally: [{ label, n, of, note }], keys, boss }`.
   The name of the place then stands at the left, after the round (a long name in 2 lines; in a narrow window the left end keeps the room
   the name needs and the law stands a little right of the middle), and the right end of the bar stays free: a voice line may stand there
-  (one that would lie across the law is set in one line to the right of the law, or else across the foot of the enemy's picture). A fight that the run did not open (no
+  (one that would lie across the law is set in one line to the right of the law, or else left out). A fight that the run did not open (no
   `S.ctx`, as on the trial page) shows no law unless `o.law` gives one. The bar is 50 high with a law in it and never reaches the enemy's cards:
   in a low window, where those stand higher, two rows are set closer (`.gv-law.tight`). The bar carries the class `lawtop` (not `law`,
   which is the kit's framed block).
@@ -185,7 +185,7 @@ Things that give way when there is no room, so that nothing lies across anything
   one underlined line that opens the list, and after that the words say only what the numbers do not.
 - A name longer than its place is set smaller.
 - A voice line stands in a box between the speaker's picture and the enemy's row. Where that room is under 190 points (a long row, a card
-  prepared for the next round, a small window) it stands across the foot of the speaker's own picture instead.
+  prepared for the next round, a small window) it is left out: nothing is written across a picture.
 
 **Voice lines.** The rules choose what is said (`S.fight.voice.now`, see `fight.js` and `design/cards/voices.js`); the screen only shows it:
 speech in quotation marks, a described sound or moment in italics (a boss's `turnLine` comes this way; the older box for it lay outside
@@ -310,16 +310,19 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - **A price that is not coin** stands where the coin stands: `offer.cost = { k, text }`, with the symbol of `WANT[k]` (trophy, card, news, debt, promise, health, nerve, free).
 - **The week:** the weekday stands after "Day N." on the map (`.rvm-wd`) and at the head of a town's sheet (`.tday`), each with the explanation of the week; what the map says of a known town has the row "Market day".
 - New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.
-## Strokes over the fighters' pictures (fight-fx.js)
+## Attacks and effects on the battlefield (fight-fx.js)
 
-What a card does to a fighter is drawn over that fighter's picture: a cut, a thrust, a bolt that sticks, claws, a bite, fire, storm, a falling
-stone, a sign of Hex, plates of steel for Guard, and so on (`FightFx.make(...).styles` lists them). `FightFx.styleOf(card)` chooses the stroke of
-an attack from its name, its school, and its data; `BY_ID` in fight-fx.js holds the exceptions. `fight-view.js` calls `stroke(style, who, q)` from
-`step()`, one line for each kind of event.
+What a card does is played out on the battlefield, from the card to the frame of the one it is meant for: a blade's path, an arrow, claws, fire, a
+bolt out of the dark above the table, stones, smoke, threads of a curse. What is not a blow (Guard, healing, Fear, Hex, a Doom) shows around the
+outside of the frame. `FightFx.field(...).styles` lists the kinds. `FightFx.styleOf(card)` chooses the kind of an attack from its name, its school,
+and its data; `BY_ID` in fight-fx.js holds the exceptions. `fight-view.js` calls `stroke(style, who, q)` from `step()`, one line for each event.
 
-- A stroke never holds up the game: nothing waits for it, and it goes on while the next card is played. The streak of a blow ends at the picture,
-  not at the Guard in the middle.
-- Only transform and opacity move. No filter, no blur. At most eight strokes at once.
-- Rarity: a rare card adds a frame of light, a legendary one rays, a mythic one an echo in violet. An enemy's Signature card counts as rare, that
-  of a boss as legendary.
-- Where the system asks for reduced motion there are no strokes.
+- **Nothing is ever drawn within a picture.** `frame()` cuts both pictures out of the canvas before anything is drawn, so no kind can break the
+  rule. Numbers and words (`pop`) stand beside the picture on the side of the battlefield, a fallen fighter's picture only fades in its frame, and a
+  voice line that finds no room beside its speaker is left out.
+- An effect never holds up the game. The number shows when the blow lands (about a tenth of a second after it leaves the card); what comes after
+  that goes on while the next card is played. Several blows of one card follow each other faster than the first.
+- One canvas over the cards, drawn only while something moves. No filter, no blur, no shadow; soft light is a small picture made once and copied.
+- Rarity: a rare card lights up in gold when it strikes, a legendary one sends waves and embers over the ground, a mythic one adds three more
+  blades and rings around the frame. An enemy's Signature card counts as rare, that of a boss as legendary.
+- Where the system asks for reduced motion there are none of these.

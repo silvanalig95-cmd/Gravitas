@@ -654,15 +654,16 @@ function mount(el, S, opts) {
     const rise = opt.rise || 60, a = d.animate([{ transform: 'translateY(12px) scale(.6)', opacity: 0 }, { transform: 'translateY(-6px) scale(1.14)', opacity: 1, offset: .15 }, { transform: `translateY(${-rise * .55}px) scale(1)`, opacity: 1, offset: .7 }, { transform: `translateY(${-rise}px) scale(1)`, opacity: 0 }], { duration: opt.ms || 1050, easing: 'ease-out' });
     st.live.add(a); a.onfinish = a.oncancel = () => { d.remove(); st.live.delete(a); st.pops[p.k]--; }; }
   function ring(p) { if (st.fast || (st.run && st.run.skip)) return; const d = doc.createElement('div'); d.className = 'ring'; d.style.left = p.x + 'px'; d.style.top = p.y + 30 + 'px'; fx.appendChild(d); const a = d.animate([{ transform: 'scale(.5)', opacity: .9 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 380, easing: 'ease-out' }); st.live.add(a); a.onfinish = a.oncancel = () => { d.remove(); st.live.delete(a); }; }
-  // Something that goes from one place on the table to another: a blow as a streak, anything else as a small token with its sign.
+  // What goes from a card of the enemy to the one it changes: a small token with its sign.
   const midOf = n => { const r = rect(n); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; }, figAt = a => ({ x: a === 'me' ? L.me.x + L.me.w + 54 : L.foe.x - 54, y: L[a].y + L[a].h * .42 }), shAt = a => { const p = at.sh(a); return { x: p.x, y: p.y + 30 }; };
-  function shot(R, from, to, html, cls, ms) { if (st.fast || R.skip || !from || !to) return Promise.resolve(); const d = doc.createElement('div'), rot = cls === 'blow' ? ` rotate(${Math.atan2(to.y - from.y, to.x - from.x).toFixed(3)}rad)` : ''; d.className = 'shot ' + cls; d.innerHTML = html || ''; fx.appendChild(d);
-    return R.run(d, [{ transform: `translate(${from.x}px, ${from.y}px)${rot} scale(.6)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${to.x}px, ${to.y}px)${rot} scale(1)`, opacity: 1 }], { duration: ms || 140, easing: 'ease-in' }).then(() => d.remove()); }
+  function shot(R, from, to, html, cls, ms) { if (st.fast || R.skip || !from || !to) return Promise.resolve(); const d = doc.createElement('div'); d.className = 'shot ' + cls; d.innerHTML = html || ''; fx.appendChild(d);
+    return R.run(d, [{ transform: `translate(${from.x}px, ${from.y}px) scale(.6)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${to.x}px, ${to.y}px) scale(1)`, opacity: 1 }], { duration: ms || 140, easing: 'ease-in' }).then(() => d.remove()); }
   // the colour of its kind passes over a card that acts
   function flash(n, type) { if (!n || st.fast || (st.run && st.run.skip)) return; const d = doc.createElement('i'); d.className = 'fc-flash'; d.style.background = KC[type] || KC.trick; n.appendChild(d);
     const a = d.animate([{ opacity: 0 }, { opacity: .5, offset: .3 }, { opacity: 0 }], { duration: 320, easing: 'ease-out' }); st.live.add(a); a.onfinish = a.oncancel = () => { d.remove(); st.live.delete(a); }; }
-  // What a card does to a fighter is drawn over the fighter's picture (fight-fx.js). Nothing waits for it: it goes on while the next card is played.
-  const strokes = root.FightFx && root.FightFx.field && !still ? root.FightFx.make({ doc, layer: fx, icon: K.icon, box: who => { const f = L && L[who]; return f ? { x: f.x, y: f.y, w: f.w, h: f.h } : null; } }) : null;
+  // What a card does is played out on the battlefield (fight-fx.js): from the card to the frame of the one it is meant for, never within a picture.
+  // Nothing waits for its end: it goes on while the next card is played.
+  const strokes = root.FightFx && !still ? root.FightFx.field({ doc, layer: gv, size: () => ({ W: L.W, H: L.H, k: L.z * (root.devicePixelRatio || 1) }), box: who => { const f = L && L[who]; return f ? { x: f.x, y: f.y, w: f.w, h: f.h + (f.painted ? 36 : 0) } : null; } }) : null;
   function stroke(style, who, q) { if (!strokes || st.fast || (st.run && st.run.skip)) return; strokes.play(style, who, q); }
   // what an enemy's card sends to the one it changes, and where it lands (1: on the shield, 0: on the figure)
   const LOSE_STROKE = { hex: 'curse', bleed: 'bleed', counter: 'cut', doom: 'doom', punish: 'cut', line: 'thrust' };   // Health lost to something other than a blow
@@ -680,8 +681,8 @@ function mount(el, S, opts) {
     const a = d.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none', offset: .08 }, { opacity: 1, transform: 'none', offset: .88 }, { opacity: 0, transform: 'none' }], { duration: 3600 }); a.onfinish = a.oncancel = () => d.remove(); }
   // ---- voice lines: the line that stands now (S.fight.voice.now, chosen by the rules) in a box beside the one who says it ----
   // The box takes no clicks and lies over nothing that is read or pressed. It stands beside the speaker's picture, towards the enemy's row:
-  // at the picture's head where there is room, else under the shorter cards of the next round, else (the enemy's) above the picture. Only
-  // where none of these holds it does it lie across the foot of the speaker's own picture. While an action plays out it is hidden (the style
+  // at the picture's head where there is room, else under the shorter cards of the next round, else (the enemy's) above the picture. Where
+  // none of these holds it, it is left out: nothing is ever written across a picture. While an action plays out it is hidden (the style
   // sheet does that, from .busy); what stands after the action shows when the screen is drawn again. A line in stars is a sound, not speech.
   // Over the sheet that ends the fight, or asks whether the enemy may go, it stays readable: it lies above the veil, beside the sheet.
   const vox = doc.createElement('div'); vox.className = 'gv-vox'; gv.appendChild(vox);
@@ -697,12 +698,12 @@ function mount(el, S, opts) {
     // Beside the picture, in the room `rm` from `y0` down; where it would reach the enemy's deck it stands 68 further out. MIN is the least width a line is set in.
     const MIN = 136, beside = (rm, y0) => { if (rm < MIN) return null; const d = put(Math.min(300, rm)), h = d.offsetHeight, y = Math.max(y0, Math.min(fig.y + 28, L.sum.y - 14 - h)); if (y + h > L.sum.y - 12) return null; const low = !me && y + h > L.fdeck.y - 8;
       if (low && rm - 68 < MIN) return null; if (low) d.style.maxWidth = Math.min(300, rm - 68) + 'px'; if (y + d.offsetHeight > L.sum.y - 12) return null; d.style.top = y + 'px'; d.style.left = (me ? inner : inner - (low ? 68 : 0) - d.offsetWidth) + 'px'; return d; };
-    // 1. beside the picture, at its head   2. beside it, under the cards of the next round   3. above the enemy's picture   4. (a last resort) across the picture's foot
+    // 1. beside the picture, at its head   2. beside it, under the cards of the next round   3. above the enemy's picture   else it is left out: nothing is written across a picture
     let d = beside(room, L.cards.top + 4) || (under ? beside(room2, under) : null);
     if (!d && !me) { const gap = fig.y - 12, right = Math.round(fig.x + fig.w), wide = right - Math.round(Math.max(L.XC + 210, edge));   // as wide as the picture, or (where that is too tall for the gap) in one line as far as the place's name
       d = put(Math.round(fig.w), 'above'); if (d.offsetHeight > gap && wide > fig.w) { d = put(wide, 'above'); d.style.width = 'max-content'; d.style.maxWidth = wide + 'px'; }
       if (d.offsetHeight > gap) d = null; else { d.style.left = right - d.offsetWidth + 'px'; d.style.top = Math.round(fig.y - 8 - d.offsetHeight) + 'px'; } }
-    if (!d) { d = put(Math.round(fig.w - 16), 'foot'); d.style.left = Math.round(fig.x + 8) + 'px'; d.style.top = Math.round(L.feet - 10 - d.offsetHeight) + 'px'; } }
+    if (!d) vox.innerHTML = ''; }
   // The enemy would leave (Fight.flees): you let the enemy go, or you go after the enemy. Either way the fight ends with your answer.
   function fleeAnswer(chase) { if (st.busy || !X.flees || !X.flees(S)) return; if (!(chase ? X.pursue(S) : X.letGo(S))) return; st.over = null; K.tip.hide(); render(); }
   function fleeHtml() { const F = S.fight, f = F.foe, D = X.FOES[f.id] || {}, Q = X.flees(S), s = stakes(), shown = !!(D.signature && f.showed.includes(D.signature)), pct = `<b class="nm">${Q.chance}%</b>`;
@@ -720,19 +721,19 @@ function mount(el, S, opts) {
     const src = fcard || (c.deal && e.t === 'guard' && e.who === 'foe' ? guardCard(c) : null), T = src && e.who ? TOKEN[e.t] : null; if (T) { if (!fcard) flash(src, 'guard'); await shot(R, midOf(src), T[2] ? shAt(e.who) : figAt(e.who), ic(T[0]), T[1], 130 * (c.q || 1)); }
     switch (e.t) {
       case 'hit': { const t = other(e.who);
-        // the blow goes from the card to the picture of the one it is meant for, and there the stroke of that card is drawn (fight-fx.js)
-        const blocked = !!e.guard && !e.body, blow = { tier: rank(c), blocked };
+        // the blow goes from the card over the battlefield to the frame of the one it is meant for (fight-fx.js); what it costs shows when it lands
+        const blocked = !!e.guard && !e.body, src = c.card || (c.plate && q(c.plate)), more = !!src && c.struck === src, ms = Math.round((more ? 85 : fcard ? 125 : 105) * (c.q || 1)); c.struck = src; c.more = more; stroke(c.card ? styleOf(c.def) : c.hint || 'cut', t, { tier: rank(c), blocked, ms, from: src ? rect(src) : null });
         // the enemy strikes: the enemy's figure comes at you
-        if (fcard && e.who === 'foe') { R.anim(q('.gv-fig-foe'), [{ translate: '0 0' }, { translate: '-26px 0', offset: .4 }, { translate: '0 0' }], { duration: 230, easing: 'ease-out', fill: 'none' }); await shot(R, midOf(fcard), figAt(t), '', 'blow', 120 * (c.q || 1)); }
-        else if (c.card) { R.anim(c.card, [{ translate: '0 0' }, { translate: e.who === 'me' ? '34px -8px' : '-44px 16px' }, { translate: '0 0' }], { duration: 200, easing: 'ease-out', fill: 'none' }); shot(R, midOf(c.card), figAt(t), '', 'blow', 95); await wait(60); }
-        stroke(c.card ? styleOf(c.def) : c.hint || 'cut', t, blow);
+        if (fcard && e.who === 'foe') { R.anim(q('.gv-fig-foe'), [{ translate: '0 0' }, { translate: '-26px 0', offset: .4 }, { translate: '0 0' }], { duration: 230, easing: 'ease-out', fill: 'none' }); }
+        else if (c.card) { R.anim(c.card, [{ translate: '0 0' }, { translate: e.who === 'me' ? '34px -8px' : '-44px 16px' }, { translate: '0 0' }], { duration: 200, easing: 'ease-out', fill: 'none' }); }
+        await R.wait(ms);
         if (e.guard) { V[t].guard -= e.guard; ring(at.sh(t)); pop(`${ic('guard')}${sg(-e.guard)}`, 'grd', at.sh(t), { rise: 44 }); bump(GRD(t)); } if (!e.n) pop('No damage', 'word', at.fig(t), { rise: 36 }); else if (e.guard && !e.body) pop('Blocked', 'word blk', at.fig(t), { rise: 36 });
-        updSide(t); await wait((e.body ? 50 : 150) - (c.card && !fcard ? 50 : 0)); break; }
+        updSide(t); await wait(e.body ? (more ? 10 : 40) : more ? 60 : 110); break; }
       case 'lose': { const w = e.why, lab = LOSS[w]; V[e.who].body -= e.n; if (e.who === 'foe') V.foe.lostNow += e.n;
         // a card of the enemy that answers your attack shows that it does
-        if (w === 'counter' && e.who === 'me' && !hidden()) { const k = S.fight.foe.shown.find(x => X.def(x).counter && !x.gone), n = k && q(`.fc[data-fuid="${k.uid}"]`); if (n) { flash(n, 'attack'); await shot(R, midOf(n), figAt('me'), '', 'blow', 110); } }
-        if (LOSE_STROKE[w]) stroke(LOSE_STROKE[w], e.who);
-        pop(`${ic(w === 'hex' ? 'hex' : w === 'bleed' ? 'bleed' : 'body')}${sg(-e.n)}${lab ? `<small>${lab}</small>` : ''}`, w === 'hex' ? 'hexc' : w === 'bleed' ? 'bleedc' : 'body', at.fig(e.who)); bump('.gv-fig-' + e.who, e.n); updSide(e.who); await wait(150); break; }
+        if (w === 'counter' && e.who === 'me' && !hidden()) { const k = S.fight.foe.shown.find(x => X.def(x).counter && !x.gone), n = k && q(`.fc[data-fuid="${k.uid}"]`); if (n) flash(n, 'attack'); stroke('cut', 'me', { from: n ? rect(n) : null, ms: 110 }); await R.wait(110); }
+        else if (LOSE_STROKE[w]) stroke(LOSE_STROKE[w], e.who, { ms: 60 });
+        pop(`${ic(w === 'hex' ? 'hex' : w === 'bleed' ? 'bleed' : 'body')}${sg(-e.n)}${lab ? `<small>${lab}</small>` : ''}`, w === 'hex' ? 'hexc' : w === 'bleed' ? 'bleedc' : 'body', at.fig(e.who)); bump('.gv-fig-' + e.who, e.n); updSide(e.who); await wait(c.more ? 80 : 150); break; }
       case 'spared': V.me.body = 1; updSide('me'); pop('Spared', 'word fine', at.fig('me')); await wait(160); break;
       case 'guard': stroke('guard', e.who, { tier: rank(c) }); V[e.who].guard += e.n; updSide(e.who); bump(GRD(e.who)); pop(`${ic('guard')}${sg(e.n)}`, 'grd', at.sh(e.who), { rise: 40 }); await wait(130); break;
       case 'broken': stroke('shatter', e.who); V[e.who].guard = Math.max(0, V[e.who].guard - e.n); updSide(e.who); ring(at.sh(e.who)); pop('Guard removed', 'word bad', at.sh(e.who), { rise: 40 }); await wait(130); break;
@@ -841,7 +842,7 @@ function mount(el, S, opts) {
       await R.wait(200 + leave.length * 22); st.played = [];
       // the next round
       if (S.fight.done) return fall(R, S.fight.done);
-      render(rewind(B)); pop(`Round ${S.fight.round}`, 'round', at.mid(), { rise: 16, ms: 1300 }); await deal(R, B); }, true); }
+      render(rewind(B)); pop(`Round ${S.fight.round}`, 'round', { k: 'rnd', x: L.XC, y: Math.round(L.htop + (L.H - L.htop) * .45) }, { rise: 16, ms: 950 }); await deal(R, B); }, true); }
   function nerve() { const F = S.fight; if (st.busy || F.done || F.ask || st.over || st.paused || S.me.nerve < 1 || !F.hand.length) return; const hand0 = F.hand.map(c => c.uid);
     if (!X.nerve(S)) return; const ev = S.fight.ev.slice(); note(ev); if (st.fast) return render();
     flow(async R => { const to = pileSpot('.gv-disc', .25); swap('.gv-acts', actsHtml()); pop(`${K.icon('nerve')}${K.signed(-1)}`, 'gold', at.nerve(), { rise: 40 });
@@ -1011,12 +1012,12 @@ function mount(el, S, opts) {
         case 'rite': case 'ally': { swapPlates(false); const sel = e.t === 'rite' ? '.gv-rite' : '.gv-ally', n = q(sel), g = c.card;
           if (g && g.isConnected && n && !st.fast && !R.skip) { const r = rect(n), s = Math.min(.5, r.w / CW); st.afield = true; await R.run(g, [{ opacity: 1 }, { transform: tf({ x: r.x + r.w / 2 - CW * s / 2, y: r.y, s }), opacity: 0 }], { duration: 200, easing: 'ease-in' }); g.remove(); }
           flashPlate(sel); await wait(120); return; }
-        case 'ritedeed': c.hint = deedOf(e, 'stone'); flashPlate('.gv-rite'); await wait(110); return;
-        case 'allydeed': c.hint = deedOf(e, 'bite'); flashPlate('.gv-ally'); await wait(110); return;
-        case 'riteecho': c.hint = deedOf(e, 'stone'); flashPlate('.gv-rite'); await wait(110); return;
+        case 'ritedeed': c.hint = deedOf(e, 'stone'); c.plate = '.gv-rite'; flashPlate('.gv-rite'); await wait(110); return;
+        case 'allydeed': c.hint = deedOf(e, 'bite'); c.plate = '.gv-ally'; flashPlate('.gv-ally'); await wait(110); return;
+        case 'riteecho': c.hint = deedOf(e, 'stone'); c.plate = '.gv-rite'; flashPlate('.gv-rite'); await wait(110); return;
         case 'ritecount': case 'ripen': swapPlates(false); if (e.ripe) { pop(`${K.icon('ripe')}Ripe`, 'gold', plateAt('.gv-rite'), { rise: 40 }); flashPlate('.gv-rite'); } await wait(e.ripe ? 220 : 60); return;
         case 'ritebroken': pop('Your Rite is broken', 'word bad', plateAt('.gv-rite'), { rise: 40 }); flashPlate('.gv-rite', 'no'); await wait(320); swapPlates(false); return;
-        case 'release': c.hint = deedOf(e, 'stone'); pop(e.ripe ? 'Released, Ripe' : 'Released', 'word fine', plateAt('.gv-rite'), { rise: 40 }); flashPlate('.gv-rite'); await wait(170); swapPlates(false); return;
+        case 'release': c.hint = deedOf(e, 'stone'); c.plate = '.gv-rite'; pop(e.ripe ? 'Released, Ripe' : 'Released', 'word fine', plateAt('.gv-rite'), { rise: 40 }); flashPlate('.gv-rite'); await wait(170); swapPlates(false); return;
         case 'allyhit': if (e.who === 'me') { pop(`${K.icon('body')}${K.signed(-e.n)}<small>Ally</small>`, 'body', plateAt('.gv-ally')); swapPlates(false); flashPlate('.gv-ally', 'no'); }
           else { V.foeAlly = e.left; pop(`${K.icon('body')}${K.signed(-e.n)}<small>Ally</small>`, 'body', foeAllyAt()); swap('.gv-foecards', foeCardsHtml(false)); } await wait(140); return;
         case 'allyfell': case 'allyleft': if (e.who === 'me') { pop(e.t === 'allyleft' ? 'Your Ally leaves' : 'Your Ally falls', 'word bad', plateAt('.gv-ally'), { rise: 40 }); await wait(200); swapPlates(false); }
@@ -1046,10 +1047,10 @@ function mount(el, S, opts) {
     if (lost > 0 && bar) { bar.insertAdjacentHTML('beforeend', `<b class="would" style="left:${pc(w.body[1])}%;width:${pc(lost)}%"></b>`); if (ls) { ls.dataset.was = ls.innerHTML; ls.innerHTML = num('−' + lost) + (w.body[1] <= 0 ? ' slain' : ''); ls.classList.add('would'); } }
     if (w.guard[0] !== w.guard[1]) { const g = q('.gv-sum .tk.fgrd'), n = g && g.querySelector('.n'); if (n) { g.dataset.was = n.innerHTML; n.textContent = w.guard[1]; g.classList.add('would'); } } wouldAlly(w); };
   main.addEventListener('mouseover', onRiteOver); main.addEventListener('mouseout', e => { if (st.relHov && (!e.relatedTarget || !main.contains(e.relatedTarget))) { st.relHov = false; wouldOff(); } });
-  // what you say stands clear of the plates: beside them where there is room, else across the foot of your picture
+  // what you say stands clear of the plates: beside them where there is room, else it is left out
   { const voiceBox0 = voiceBox; voiceBox = function () { voiceBox0(); const d = vox.firstChild, box = q('.gv-plates'); if (!d || !box || !d.classList || !d.classList.contains('me') || d.classList.contains('cap')) return; const p = rect(box), r = rect(d); if (r.x >= p.x + p.w || r.y >= p.y + p.h || r.y + r.h <= p.y) return;
       const row = foeRow(!!(V && V.noFoe)), room = (row.items.length ? row.left : L.XC) - 18 - (p.x + p.w + 12); if (room >= 136) { d.style.left = Math.round(p.x + p.w + 12) + 'px'; d.style.maxWidth = Math.min(300, Math.round(room)) + 'px'; return; }
-      d.classList.add('cap', 'foot'); d.style.maxWidth = ''; d.style.width = Math.round(L.me.w - 16) + 'px'; d.style.left = Math.round(L.me.x + 8) + 'px'; d.style.top = Math.round(L.feet - 10 - d.offsetHeight) + 'px'; }; }
+      vox.innerHTML = ''; }; }
 
   function pause(b) { st.paused = b !== false; if (st.paused) { if (st.drag) endDrag(false, true); K.tip.hide(); } gv.classList.toggle('paused', st.paused); return api; }
   function destroy() { if (st.drag) endDrag(false, true); doc.removeEventListener('keydown', onKey); root.removeEventListener('resize', onSize); clearTimeout(sizing); st.timers.forEach(clearTimeout); if (st.run) st.run.stop(); K.tip.hide(); K.tip.off = false; gv.remove(); }

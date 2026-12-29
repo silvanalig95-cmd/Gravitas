@@ -40,11 +40,10 @@
 /* A blow: the picture jolts in its frame, by more the more Health it costs (--amp). */
 .gv .gv-fig.hurt { animation: gv-shake .28s; }
 @keyframes gv-shake { 20% { translate: calc(var(--amp, 7px) * -1) 0; } 45% { translate: calc(var(--amp, 7px) * .85) 0; } 70% { translate: calc(var(--amp, 7px) * -.45) 0; } }
-/* what goes from a card to where it lands: a blow as a streak, anything else as a small token with its sign; the colour of its kind passes over a card that acts */
+/* what an enemy's card sends to where it lands, as a small token with its sign (a blow is drawn by fight-fx.js); the colour of its kind passes over a card that acts */
 .gv .shot { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; z-index: 95; display: grid; place-items: center; pointer-events: none; background: #14171c; color: var(--acc2); box-shadow: 0 0 0 1px #050608, inset 0 0 0 1.5px currentColor, 0 3px 6px rgba(0, 0, 0, .6); font-size: 15px; will-change: transform, opacity; }
 .gv .shot.grd { color: var(--sym-steel); } .gv .shot.hexc, .gv .shot.weakc { color: var(--sym-violet); } .gv .shot.bleedc { color: var(--sym-blood); } .gv .shot.heal { color: var(--good); }
-.gv .shot.blow { left: -48px; top: -4px; width: 96px; height: 8px; background: linear-gradient(90deg, rgba(226, 119, 107, 0), #e2776b 50%, #fff3ea); box-shadow: none; clip-path: polygon(0 50%, 78% 0, 100% 50%, 78% 100%); }
-.gv .stk { position: absolute; pointer-events: none; contain: layout style; } .gv .stk-m { position: absolute; inset: 0; } .gv .stk i { position: absolute; display: block; will-change: transform, opacity; } .gv .stk i .ic { width: 1em; height: 1em; }   /* strokes over a fighter's picture (fight-fx.js) */
+.gv .gv-field { position: absolute; left: 0; top: 0; z-index: 140; pointer-events: none; }   /* the battlefield's animations (fight-fx.js): over the cards, with both pictures cut out */
 .gv .fc-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; } .gv .fc.gone { pointer-events: none; } .gv .gv-fdeck.bump .kit-back { animation: gv-bump .28s; }
 .gv .pop.word.blk { color: #9dbdea; }
 .gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; position: relative; top: -4px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-side .t-name span[data-do] { cursor: pointer; } .gv .gv-side .t-name span[data-do]:hover { color: var(--acc2); } .gv .gv-foe .t-name { text-align: right; }
