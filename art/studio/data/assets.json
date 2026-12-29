@@ -173,6 +173,25 @@
    }
   },
   {
+   "id": "hero/stonekeeper",
+   "class": "figure",
+   "group": "characters",
+   "name": "The Stone-Keeper",
+   "facts": {
+    "line": "The Slate Circle has had a keeper longer than Sevar has had a king.",
+    "schools": [
+     "The Stone Rite",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Black Sky",
+     "Boar Out of the Bracken"
+    ]
+   }
+  },
+  {
    "id": "enemy/revenant-knight",
    "class": "figure",
    "group": "enemies",
@@ -708,7 +727,7 @@
     "several": false,
     "natures": [],
     "habit": "The enemy heals. Absolve and Knit each give Guard and heal 6 Health. Go for the Throat deals nearly double if you are at half your Health or less.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Go for the Throat. In a round with an even number the enemy plays Absolve instead, if the enemy lost Health in the round before and you are above half Health. 2 of the 6 cards in the deck heal the enemy. The enemy breaks at 8 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Go for the Throat. In a round with an even number the enemy plays Absolve instead, if the enemy lost Health in the round before, is still below full Health, and you are above half Health. 2 of the 6 cards in the deck heal the enemy. The enemy breaks at 8 Health or less.",
     "where": [
      "inside Pilgrim road",
      "at the gate of Catacomb",
@@ -1005,6 +1024,27 @@
    }
   },
   {
+   "id": "enemy/wychelm",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Wych Elm of Kerrock",
+   "facts": {
+    "line": "It has dropped a limb on four reeves. Kerrock has stopped appointing them.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "The enemy has 2 Armour: each attack of yours deals 2 less damage. Roots Under the Road Stays and deals 2 more damage each round, until the enemy loses 9 Health or more in a single round. A Limb Comes Down deals 11 damage in rounds with an even number. Old Bark gives the enemy 9 Guard and heals 4 Health.",
+    "plays": "1 card each round by choice from the cards at hand, and Roots Under the Road as well while it stays. The enemy plays Roots Under the Road in round 1, and again in every third round if it is gone. Otherwise the enemy plays A Limb Comes Down in rounds with an even number and Old Bark in rounds with an odd number. The enemy has no deck. The enemy does not break.",
+    "where": [
+     "inside Old road",
+     "inside Heath"
+    ],
+    "cards": []
+   }
+  },
+  {
    "id": "enemy/hedgeknight",
    "class": "figure",
    "group": "enemies",
@@ -1174,6 +1214,25 @@
    }
   },
   {
+   "id": "enemy/hildeth",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Hildeth of the Bleak Sisters",
+   "facts": {
+    "line": "The Sisters were women once. She has been asked to make up the number.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "What the Sisters Are Owed is a Rite of the enemy. It Stays and gives the enemy 6 Guard each round. When it has stayed 2 rounds it is Ripe: it is gone, and in the next round The Debt Is Called deals 20 damage. It ends at once, and nothing follows, if the enemy loses 12 Health or more in a single round. The enemy plays it in round 1, and again after each round in which the enemy lost no Health.",
+    "plays": "1 card each round by choice from the cards at hand, and What the Sisters Are Owed as well while it stays. The enemy plays What the Sisters Are Owed in round 1, and again in any round after one in which the enemy lost no Health, if it is gone. Otherwise the enemy plays The Sickle in rounds with an even number and Red Thread in rounds with an odd number. The Debt Is Called is played in place of the chosen card. The enemy has no deck. The enemy does not break.",
+    "where": [
+     "at the gate of Standing stones",
+     "inside Heath"
+    ],
+    "cards": []
+   }
+  },
+  {
    "id": "enemy/changeling",
    "class": "figure",
    "group": "enemies",
@@ -1212,6 +1271,25 @@
     "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Beckon, then Flare, then Through You, and begins again. Flare deals 9 damage. Through You deals 5 damage that Guard does not block. The enemy has no deck. The enemy does not break.",
     "where": [
      "inside Standing stones"
+    ],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/stonebull",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Bull at the Stones",
+   "facts": {
+    "line": "Led up for midsummer and tied to the tallest stone. Nobody came to do the rest.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Paws the Ground is a Wind-up: the enemy gains 6 Guard, and in the next round The Charge deals 17 damage. The enemy plays Paws the Ground in round 1 and in every third round. In the other rounds Horn Left, Horn Right deals 5 damage 2 times.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Paws the Ground in round 1 and in every third round, and The Charge in the round after each. In the other rounds the enemy plays Horn Left, Horn Right. The enemy has no deck. The enemy breaks at 8 Health or less.",
+    "where": [
+     "inside Standing stones",
+     "inside Heath"
     ],
     "cards": []
    }
@@ -1313,6 +1391,25 @@
      "Stiffen",
      "Take Your Measure"
     ]
+   }
+  },
+  {
+   "id": "enemy/yearking",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Year King",
+   "facts": {
+    "line": "Crowned at midsummer to be killed at midsummer. He has asked for another year.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy plays the year, always in the same order: Seed-Time, High Summer, The Reaping, Dead of the Year, and then again. The King’s Hart is an Ally of the enemy with Health of its own: your attacks take that Health before the enemy’s, and while the hart stands it deals 3 damage each round.",
+    "plays": "1 card each round by choice from the cards at hand, in a fixed order that begins again after the last: Seed-Time, High Summer, Dead of the Year. High Summer is a Wind-up for The Reaping, which is played in the round after it in place of the chosen card. The King’s Hart is played as well in every round while it stands. At half Health or less, each attack of the enemy deals 2 more damage for the rest of the fight. The enemy has no deck. The enemy does not break.",
+    "where": [
+     "holds the way out of Standing stones",
+     "holds the way out of Heath"
+    ],
+    "cards": []
    }
   },
   {
@@ -3882,6 +3979,18 @@
    }
   },
   {
+   "id": "gear/flint-knife",
+   "class": "item",
+   "group": "gear",
+   "name": "Flint Knife",
+   "facts": {
+    "slot": "hand",
+    "rarity": 1,
+    "line": "Knapped, not forged. It has been sharpened away to half its length.",
+    "does": "Adds The Flint Knife to your deck"
+   }
+  },
+  {
    "id": "place/market-town",
    "class": "place",
    "group": "places",
@@ -4206,7 +4315,7 @@
    "name": "Garrison",
    "facts": {
     "family": "hold",
-    "line": "A wall of shields is only as brave as its worst man.",
+    "line": "Some king built the wall, and no king has paid for it in three years.",
     "hint": "Armourers, drill, and soldiers. In fights in this land you play at most 3 cards a round and begin each round with Guard.",
     "calledForExample": [
      "Marchgarth",
@@ -4232,7 +4341,7 @@
    "name": "Garrison (the ground of a fight there)",
    "facts": {
     "family": "hold",
-    "line": "A wall of shields is only as brave as its worst man.",
+    "line": "Some king built the wall, and no king has paid for it in three years.",
     "hint": "Armourers, drill, and soldiers. In fights in this land you play at most 3 cards a round and begin each round with Guard.",
     "calledForExample": [
      "Marchgarth",
@@ -4310,7 +4419,7 @@
    "name": "Battlefield",
    "facts": {
     "family": "war",
-    "line": "Yesterday it was a barley field. The barley lost as well.",
+    "line": "It was a barley field before the war. The barley lost as well.",
     "hint": "Gear taken from the fallen. No enemy in this land breaks, and you cannot yield.",
     "calledForExample": [
      "Harrowfield",
@@ -4336,7 +4445,7 @@
    "name": "Battlefield (the ground of a fight there)",
    "facts": {
     "family": "war",
-    "line": "Yesterday it was a barley field. The barley lost as well.",
+    "line": "It was a barley field before the war. The barley lost as well.",
     "hint": "Gear taken from the fallen. No enemy in this land breaks, and you cannot yield.",
     "calledForExample": [
      "Harrowfield",
@@ -4414,7 +4523,7 @@
    "name": "Ice road",
    "facts": {
     "family": "water",
-    "line": "The lake is the road until spring, and spring has a say.",
+    "line": "The water is the road until the thaw, and the thaw is later every year.",
     "hint": "A frozen lake. In fights in this land you draw fewer cards, but the cards you do not play stay in your hand.",
     "calledForExample": [
      "The Winter Road",
@@ -4440,7 +4549,7 @@
    "name": "Ice road (the ground of a fight there)",
    "facts": {
     "family": "water",
-    "line": "The lake is the road until spring, and spring has a say.",
+    "line": "The water is the road until the thaw, and the thaw is later every year.",
     "hint": "A frozen lake. In fights in this land you draw fewer cards, but the cards you do not play stay in your hand.",
     "calledForExample": [
      "The Winter Road",
@@ -11432,6 +11541,305 @@
    }
   },
   {
+   "id": "card/nr_sky",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Black Sky",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Each round: deal 2 damage. Released: deal 5 damage. Ripe after 2 rounds: deal 16 damage instead.",
+    "flavour": "It came up against the wind. It usually does now.",
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/nr_thorn",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Blackthorn Ring",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Each round: gain 4 Guard. Released: gain 7 Guard. Ripe after 2 rounds: gain 18 Guard instead.",
+    "flavour": "Planted before the Church counted years. Nobody prunes it.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/nr_boar",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Boar Out of the Bracken",
+   "facts": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Ally with 4 Health. Each round: deal 3 damage. If a Rite of yours stands, deal 5 damage instead.",
+    "flavour": "Nobody called it. Somebody asked.",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/nr_brock",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The Brock",
+   "facts": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Ally with 5 Health. Each round: gain 2 Guard. If a Rite of yours stands, gain 4 Guard instead.",
+    "flavour": "Hendreth is named for them. They were here first.",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/nr_hide",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Hide and Bark",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Gain 6 Guard. If a Rite of yours stands, gain 10 Guard instead.",
+    "flavour": "Boar hide over oak bark. Neither was asked.",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/nr_blood",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Blood on the Stone",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Can only be played if a Rite of yours stands. Lose 1 Health. Your Rite counts 1 more round. Draw 1 card.",
+    "flavour": "The stone is not thirsty. It is used to it.",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/nr_horn",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Horn and Hoof",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Deal 7. Deal 3 more if a Rite of yours stands. Deal 3 more if an Ally of yours stands.",
+    "flavour": "Edmer’s deer no longer run from the horn.",
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/nr_break",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Let It Break",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Deal 9. If you have released a Rite this round, deal 9 again.",
+    "flavour": "The dam at Wendness held forty years. Then somebody leaned on it.",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/nr_beck",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The Beck Rises",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Released: deal 8 damage. Ripe after 3 rounds: deal 34 damage instead.",
+    "flavour": "At Wendness they sleep upstairs.",
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/nr_whin",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Fire in the Whin",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Each round: the enemy loses 3 Health. Released: the enemy loses 5 Health. Ripe after 2 rounds: the enemy loses 12 Health instead.",
+    "flavour": "Whin Down burns every dry year. This year somebody helped.",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/nr_frost",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Hoar Frost",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Each round: the enemy deals 3 less damage this round. Released: the enemy is Weakened this round and next round. Ripe after 2 rounds: the enemy is Weakened this round and the next 2 rounds instead.",
+    "flavour": "White on the hedge at noon. The sun did not move it.",
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/nr_ravens",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Ravens on the Stones",
+   "facts": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Ally with 3 Health. Each round: deal 2 damage. While this Ally stands, your Rite counts 2 rounds at the end of each round.",
+    "flavour": "They count the stones too. Their number is higher.",
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/nr_thunder",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Thunder Comes After",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Deal 9, and 5 more for each round your Rite has stood (up to 15 more).",
+    "flavour": "Count from the flash. At the Slate Circle, do not bother.",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/nr_inside",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Stand Inside",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Gain 7 Guard. Your Rite cannot be broken this round.",
+    "flavour": "Count the stones from inside. It comes out one more.",
+    "placeholderMotif": "hold"
+   }
+  },
+  {
+   "id": "card/nr_hill",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The Hill Comes Down",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Stone Rite",
+    "does": "Deal 22, and 8 more for each round your Rite has stood (up to 24 more). This attack ignores Armour.",
+    "flavour": "It took the road, the wall, and the man reading the boundary.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/nr_hind",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The White Hind",
+   "facts": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Stone Rite",
+    "does": "Ally with 6 Health. Each round: heal 1 Health. While this Ally stands, your Rite cannot be broken.",
+    "flavour": "Three verderers have sworn to her. None has shot at her.",
+    "placeholderMotif": "pilgrim"
+   }
+  },
+  {
+   "id": "card/nr_root",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Root and Stone",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Stone Rite",
+    "does": "Each round: gain 4 Guard. Released: gain 6 Guard. Ripe after 3 rounds: gain 6 Guard instead, and the enemy is Stalled this round.",
+    "flavour": "The plough stops there. So did the ox.",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/nr_wasted",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Nothing Is Wasted",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Stone Rite",
+    "does": "Once in a fight. For the rest of the fight, each time you release a Rite, draw 1 card and gain 5 Guard. For the rest of the fight, a Rite of yours that is broken does what its card says after Released.",
+    "flavour": "Leaf to mould, mould to root. Men are slower.",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/nr_circle",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The Slate Circle",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Stone Rite",
+    "does": "Can only be played if a Rite of yours stands. Your Rite does what its card says after Released, or after Ripe if it is Ripe. It stays on the field.",
+    "flavour": "Sevar taxes it as a quarry. Nobody has quarried it.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/nm_crown",
+   "class": "card",
+   "group": "cards-mythic",
+   "name": "The Year King’s Crown",
+   "facts": {
+    "type": "trick",
+    "rarity": 4,
+    "school": "mythic",
+    "does": "Cannot be played. When each fight begins, a Black Sky stands as your Rite. Each fight you win lowers your maximum Health by 1 for the rest of the run.",
+    "flavour": "Antler and green holly. It fits whoever is next.",
+    "placeholderMotif": "oath"
+   }
+  },
+  {
    "id": "card/g-loose",
    "class": "card",
    "group": "cards-bound",
@@ -12647,6 +13055,22 @@
     "does": "Deal 7. Stance: the enemy deals 5 less damage this round.",
     "flavour": "A notch for every parish. Three for every argument.",
     "belongsTo": "gear/marking-staff",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/tr_flint",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Flint Knife",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 6. This round you can release your Rite even if it is not Ripe and the enemy attacks.",
+    "flavour": "Older than iron. The Church will not touch it to bless it.",
+    "belongsTo": "gear/flint-knife",
     "placeholderMotif": "vein"
    }
   },
@@ -18274,6 +18698,335 @@
    }
   },
   {
+   "id": "card/n_paws",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Paws the Ground",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays The Charge. Spoil 9. The enemy gains 6 Guard.",
+    "playedBy": [
+     "enemy/stonebull"
+    ],
+    "prepares": "The Charge",
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/sn_charge",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Charge",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 17.",
+    "flavour": "It was led up here to die. It has had the summer to think about that.",
+    "playedBy": [
+     "enemy/stonebull"
+    ],
+    "comesAfter": "Paws the Ground (the round before)",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/n_hook",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Horn Left, Horn Right",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5. Then the enemy deals 5 again.",
+    "playedBy": [
+     "enemy/stonebull"
+    ],
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/tn_charge",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Head Down",
+   "facts": {
+    "type": "attack",
+    "rarity": 1,
+    "school": "Trophies with a name of their own",
+    "does": "Deal 13. If the enemy does not attack this round, deal 20 instead.",
+    "flavour": "The rope is still on one horn.",
+    "playedBy": [
+     "enemy/stonebull"
+    ],
+    "of": "What The Bull at the Stones leaves when beaten",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/sn_roots",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Roots Under the Road",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Stays until the enemy loses 9 Health or more in a single round. Deals 3, and 2 more for each round this card has stayed (up to 10 more).",
+    "flavour": "The road to Kerrock was straight once. The road-makers did not ask the elm.",
+    "playedBy": [
+     "enemy/wychelm"
+    ],
+    "prepares": "Roots Under the Road",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/n_limb",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "A Limb Comes Down",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 11.",
+    "playedBy": [
+     "enemy/wychelm"
+    ],
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/n_bark",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Old Bark",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 9 Guard. The enemy heals 4 Health.",
+    "playedBy": [
+     "enemy/wychelm"
+    ],
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/tn_roots",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Elm Board",
+   "facts": {
+    "type": "guard",
+    "rarity": 2,
+    "school": "Trophies with a name of their own",
+    "does": "Gain 7 Guard. Your Guard is not removed when the next round begins.",
+    "flavour": "Coffin wood. It has waited for somebody before.",
+    "playedBy": [
+     "enemy/wychelm"
+    ],
+    "of": "What The Wych Elm of Kerrock leaves when beaten",
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/sn_owed",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "What the Sisters Are Owed",
+   "facts": {
+    "type": "rite",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Stays until the enemy loses 12 Health or more in a single round. The enemy gains 6 Guard. Ripe after 2 rounds: this card is gone, and next round the enemy plays The Debt Is Called.",
+    "flavour": "Nine stones, and a gap the width of a woman.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "prepares": "What the Sisters Are Owed",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/sn_called",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Debt Is Called",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 20.",
+    "flavour": "They do not move. Something comes all the same.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/n_sickle",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Sickle",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 11.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/n_thread",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Red Thread",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 8 Guard. Deals 7.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "placeholderMotif": "hold"
+   }
+  },
+  {
+   "id": "card/tn_owed",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "A Place Among the Sisters",
+   "facts": {
+    "type": "rite",
+    "rarity": 2,
+    "school": "Trophies with a name of their own",
+    "does": "Each round: gain 2 Guard. Released: nothing happens. Ripe after 2 rounds: deal 24 damage.",
+    "flavour": "They kept a place open. Hildeth was to fill it.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "of": "What Hildeth of the Bleak Sisters leaves when beaten",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/n_hart",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The King’s Hart",
+   "facts": {
+    "type": "ally",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Ally of the enemy. This card has Health, and your attacks take that Health before the enemy’s. Stays until that Health is gone. Deals 3.",
+    "flavour": "Twelve points. Somebody has hung holly on them.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "prepares": "The King’s Hart",
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/n_seed",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Seed-Time",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 10 Guard. The enemy heals 4 Health.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/n_summer",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "High Summer",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Reaping. Deals 8. Then the enemy deals 8 again.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "prepares": "The Reaping",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/sn_reap",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Reaping",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Falters 10. Deals 20.",
+    "flavour": "What is ripe is cut. He agreed to that once.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "comesAfter": "High Summer (the round before)",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/sn_dead",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Dead of the Year",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 6. Next round you draw 2 cards fewer.",
+    "flavour": "Nothing grows. Nothing is owed. It is the only rest he gets.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/tn_reap",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "The Last Sheaf",
+   "facts": {
+    "type": "attack",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Deal 16. If the enemy is at half Health or less, deal 28 instead.",
+    "flavour": "Whoever cuts it is king next. Nobody hurries.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "of": "What The Year King leaves when beaten",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/tn_dead",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Another Year",
+   "facts": {
+    "type": "guard",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Gain 8 Guard. Heal 3 Health.",
+    "flavour": "It comes round again. That is all anybody promised.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "of": "What The Year King leaves when beaten",
+    "placeholderMotif": "parry"
+   }
+  },
+  {
    "id": "figure/plague-doctor",
    "class": "person",
    "group": "people",
@@ -21030,7 +21783,7 @@
     "land": "the Stonebourne Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lordOfThisLand": "sits at Winter Holdfast",
@@ -21047,7 +21800,7 @@
     "land": "the Stonebourne Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lordOfThisLand": "sits at Winter Holdfast",
@@ -21064,7 +21817,7 @@
     "land": "Hild’s Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "realm": "the Barrow Realm",
@@ -21083,7 +21836,7 @@
     "land": "the Stonebourne Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lord": "Another lord in every run, one of: The Jarl and His Hearth-Men, The Pale Rider, The Famine",
@@ -21117,7 +21870,7 @@
     "land": "the Glass Mile",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lord": "Another lord in every run, one of: The Jarl and His Hearth-Men, The Pale Rider, The Famine",
@@ -21134,7 +21887,7 @@
     "land": "the Winter Road",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "dangerous",
     "realm": "the Barrow Realm",
@@ -21153,7 +21906,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -21172,7 +21925,7 @@
     "land": "North Wardlands",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "snow",
     "danger": "quiet",
     "realm": "the Varsk March",
@@ -21191,7 +21944,7 @@
     "land": "North Wardlands",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "snow",
     "danger": "quiet",
     "realm": "the Varsk March",
@@ -21210,7 +21963,7 @@
     "land": "the Arn Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lord": "The Jarl and His Hearth-Men: He took eleven ships up the Arn for one summer. That was two winters ago.",
@@ -21246,7 +21999,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -21284,7 +22037,7 @@
     "land": "Hoar Field",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "snow",
     "danger": "dangerous",
     "realm": "the Barrow Realm",
@@ -21306,7 +22059,7 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "snow",
     "danger": "dangerous",
-    "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord",
+    "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord, The Year King",
     "general": "site/lord-uncanny"
    }
   },
@@ -21320,7 +22073,7 @@
     "land": "the Hoar Floes",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lord": "Another lord in every run, one of: The Jarl and His Hearth-Men, The Pale Rider, The Famine",
@@ -21375,7 +22128,7 @@
     "land": "the Hoar Floes",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lordOfThisLand": "sits at Snow Watch",
@@ -21392,7 +22145,7 @@
     "land": "the Redward March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "snow",
     "danger": "deadly",
     "realm": "the Varsk March",
@@ -21468,7 +22221,7 @@
     "land": "Sable Lea",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -21487,7 +22240,7 @@
     "land": "Sable Lea",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -21525,7 +22278,7 @@
     "land": "Sable Lea",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -21734,7 +22487,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -21792,7 +22545,7 @@
     "land": "Sable Lea",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -21868,7 +22621,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -21944,7 +22697,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -22324,7 +23077,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -22386,7 +23139,7 @@
     "danger": "quiet",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -22645,7 +23398,7 @@
     "land": "Cross Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -22821,7 +23574,7 @@
     "danger": "quiet",
     "realm": "the Varsk March",
     "ruler": "Countess Kelda",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -22912,7 +23665,7 @@
     "land": "the Stoneward Pale",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "heath",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -22993,7 +23746,7 @@
     "danger": "deadly",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -23045,7 +23798,7 @@
     "land": "Sable Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the League of Valosse",
@@ -23064,7 +23817,7 @@
     "land": "Cross Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23197,7 +23950,7 @@
     "land": "Sable Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the League of Valosse",
@@ -23216,7 +23969,7 @@
     "land": "Cross Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23235,7 +23988,7 @@
     "land": "Cross Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23273,7 +24026,7 @@
     "land": "the Stoneward Pale",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "heath",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -23292,7 +24045,7 @@
     "land": "the Stoneward Pale",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "heath",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -23311,7 +24064,7 @@
     "land": "Sable Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the League of Valosse",
@@ -23349,7 +24102,7 @@
     "land": "the Field of Weir",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Kingdom of Hendreth",
@@ -23426,7 +24179,7 @@
     "land": "the Flintpale Watch",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23667,7 +24420,7 @@
     "land": "the Flintpale Watch",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23725,7 +24478,7 @@
     "land": "the Flintpale Watch",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23744,7 +24497,7 @@
     "land": "the Field of Weir",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Kingdom of Hendreth",
@@ -23806,7 +24559,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -23858,7 +24611,7 @@
     "land": "the Field of Weir",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Kingdom of Hendreth",
@@ -23932,7 +24685,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -23951,7 +24704,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24099,7 +24852,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24118,7 +24871,7 @@
     "land": "the Field of Weir",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Kingdom of Hendreth",
@@ -24211,7 +24964,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24287,7 +25040,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24331,7 +25084,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord",
+    "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord, The Year King",
     "general": "site/lord-uncanny"
    }
   },
@@ -24459,7 +25212,7 @@
     "land": "the Cragpale Watch",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
@@ -24497,7 +25250,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24592,7 +25345,7 @@
     "land": "the Ironwall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "deadly",
     "lord": "The Free Company’s Captain: Three kings hired him to hold Ironwall. He has written to all of them about the money.",
@@ -24899,7 +25652,7 @@
     "danger": "quiet",
     "realm": "the Kingdom of Hendreth",
     "ruler": "King Carveth the Silent",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "The Year King: Crowned at midsummer to be killed at midsummer. He has asked for another year.",
     "general": "site/lord-wild"
    }
   },
@@ -24932,7 +25685,7 @@
     "land": "the Cross Marches",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
@@ -24951,7 +25704,7 @@
     "land": "the Cross Marches",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
@@ -25141,7 +25894,7 @@
     "land": "the Cross Marches",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
@@ -25508,7 +26261,7 @@
     "danger": "quiet",
     "realm": "the Reaver Coast",
     "ruler": "Sea-king Tavrel",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -25794,7 +26547,7 @@
     "danger": "quiet",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -25976,7 +26729,7 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -26148,7 +26901,7 @@
     "what": "A cache: Something was left here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -26340,7 +27093,7 @@
     "what": "A cache: Something was left here.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -26371,7 +27124,7 @@
     "what": "A cache: Something was left here.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
+     "Ice road: The water is the road until the thaw, and the thaw is later every year.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
@@ -26458,7 +27211,7 @@
     "what": "A ferry: A boat crosses the water here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "forest"
@@ -26562,7 +27315,7 @@
     "what": "A site held by enemies: You fight when you arrive.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -26756,7 +27509,7 @@
     "what": "A site held by enemies: You fight when you arrive.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -26788,7 +27541,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -26849,7 +27602,7 @@
     "what": "A healer: Health is restored here, at a price.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -27033,7 +27786,7 @@
     "what": "A healer: Health is restored here, at a price.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -27065,7 +27818,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -27124,7 +27877,7 @@
     "what": "A lord’s seat: The stronghold of the lord of a land.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "hills",
@@ -27298,7 +28051,7 @@
     "what": "A lord’s seat: The stronghold of the lord of a land.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "hills",
@@ -27325,7 +28078,7 @@
     "what": "A lord’s seat: The stronghold of the lord of a land.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
+     "Ice road: The water is the road until the thaw, and the thaw is later every year.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
@@ -27382,7 +28135,7 @@
     "what": "A pass: The way over the mountains.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "snow"
@@ -27469,7 +28222,7 @@
     "what": "A pass: The way over the mountains.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "hills"
@@ -27490,7 +28243,7 @@
     "what": "A pass: The way over the mountains.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "snow"
@@ -27511,7 +28264,7 @@
     "what": "A place to rest: A roof and a fire.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -27696,7 +28449,7 @@
     "what": "A place to rest: A roof and a fire.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -27727,7 +28480,7 @@
     "what": "A place to rest: A roof and a fire.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
+     "Ice road: The water is the road until the thaw, and the thaw is later every year.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
@@ -27787,7 +28540,7 @@
     "what": "A shrine: A holy place by the way.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -27964,7 +28717,7 @@
     "what": "A shrine: A holy place by the way.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -27995,7 +28748,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -28052,7 +28805,7 @@
     "what": "A smith: Gear is made and mended here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -28228,7 +28981,7 @@
     "what": "A smith: Gear is made and mended here.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -28258,7 +29011,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -28316,7 +29069,7 @@
     "what": "A town: A market, an inn, and people who talk.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland"
@@ -28431,7 +29184,7 @@
     "what": "A town: A market, an inn, and people who talk.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland"
@@ -28476,7 +29229,7 @@
     "what": "A trader: Wares are bought and sold here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -28651,7 +29404,7 @@
     "what": "A trader: Wares are bought and sold here.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -28676,7 +29429,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -28735,7 +29488,7 @@
     "what": "A trainer: Cards are taught and bettered here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -28881,7 +29634,7 @@
     "what": "A trainer: Cards are taught and bettered here.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -28905,7 +29658,7 @@
     "what": "A trainer: Cards are taught and bettered here.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
+     "Ice road: The water is the road until the thaw, and the thaw is later every year.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
@@ -28962,7 +29715,7 @@
     "what": "A village: A few roofs and a well.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland"
@@ -29105,7 +29858,7 @@
     "what": "A village: A few roofs and a well.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",

@@ -314,7 +314,8 @@ const PLACES = {
    "plaguecart",
    "reavers",
    "levy",
-   "thresher"
+   "thresher",
+   "wychelm"
   ],
   "wayout": [
    "hedgeknight",
@@ -405,7 +406,8 @@ const PLACES = {
    "hedgewitch",
    "cult-acolytes",
    "madhermit",
-   "preacher"
+   "preacher",
+   "hildeth"
   ],
   "gateAt": "The Outer Ditch",
   "foes": [
@@ -413,13 +415,15 @@ const PLACES = {
    "hedgewitch",
    "madhermit",
    "changeling",
-   "fenlights"
+   "fenlights",
+   "stonebull"
   ],
   "wayout": [
    "cult-hierophant",
    "mirror",
    "nightmother",
-   "lastlord"
+   "lastlord",
+   "yearking"
   ],
   "wayoutAt": "The Centre",
   "parting": {
@@ -513,12 +517,16 @@ const PLACES = {
    "beggars",
    "lostsoldier",
    "thresher",
-   "charcoal-burner"
+   "charcoal-burner",
+   "stonebull",
+   "wychelm",
+   "hildeth"
   ],
   "wayout": [
    "hedgeknight",
    "drunkknight",
-   "the-host"
+   "the-host",
+   "yearking"
   ],
   "wayoutAt": "The Far Stone",
   "parting": {
@@ -626,7 +634,7 @@ const PLACES = {
   "depth": "mid",
   "tier": 0,
   "danger": 2,
-  "line": "A wall of shields is only as brave as its worst man.",
+  "line": "Some king built the wall, and no king has paid for it in three years.",
   "hint": "Armourers, drill, and soldiers. In fights in this land you play at most 3 cards a round and begin each round with Guard.",
   "lawName": "In the line",
   "law": "_In every fight in this land:_ you may play no more than [3] cards a round\n_In every fight in this land:_ **Guard** at the start of every round [+5]",
@@ -815,7 +823,7 @@ const PLACES = {
   "depth": "mid",
   "tier": 0,
   "danger": 3,
-  "line": "Yesterday it was a barley field. The barley lost as well.",
+  "line": "It was a barley field before the war. The barley lost as well.",
   "hint": "Gear taken from the fallen. No enemy in this land breaks, and you cannot yield.",
   "lawName": "No quarter",
   "law": "No enemy in this land **breaks**, and you cannot **yield**\n_Each time you slay an enemy other than the lord of this land:_ you are offered 2 pieces of gear and may take 1 of them",
@@ -1024,7 +1032,7 @@ const PLACES = {
   "depth": "late",
   "tier": 1,
   "danger": 3,
-  "line": "The lake is the road until spring, and spring has a say.",
+  "line": "The water is the road until the thaw, and the thaw is later every year.",
   "hint": "A frozen lake. In fights in this land you draw fewer cards, but the cards you do not play stay in your hand.",
   "lawName": "Cold hands",
   "law": "_In fights in this land:_ you draw [3] cards a round instead of [5]\n> Cards you do not play are not discarded when the round ends\n> They stay in your hand, and your hand can hold up to [8] cards",

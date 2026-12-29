@@ -14,6 +14,8 @@ const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', mak
   sergeant: { trait: 'drilled', make: { name: 'Drilled', kind: 'calling', line: 'Twenty years of the same six orders.', text: 'Adds **The Front Rank** to your deck' } }, deserter: { trait: 'scarred', make: { name: 'Scarred', kind: 'calling', line: 'This? This is not the worst one.', text: 'Adds **Seen Worse** to your deck' } } };
 // the ninth starting character: the Bounds-Walker, with the school of Stance (the first playtest of design/cards/next)
 HEROES.push('boundswalker'); OWN.boundswalker = { gear: 'marking-staff', make: { name: 'Marking Staff', slot: 'hand', tier: 1, price: 20, line: 'A notch for every parish he has walked.', text: 'Adds **The Marking Staff** to your deck' } };
+// the tenth: The Stone-Keeper, with The Stone Rite (design/cards/stone-rite.js)
+HEROES.push('stonekeeper'); OWN.stonekeeper = { gear: 'flint-knife', make: { name: 'Flint Knife', slot: 'hand', tier: 1, price: 20, line: 'Knapped, not forged. It has been sharpened away to half its length.', text: 'Adds **The Flint Knife** to your deck' } };
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 

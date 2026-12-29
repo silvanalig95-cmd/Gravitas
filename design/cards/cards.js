@@ -1476,6 +1476,9 @@ const DOUBTS = [
 ];
 //==TAIL==
 
+// ---- The Stone Rite (design/cards/stone-rite.js): its keywords, its school, its cards and The Stone-Keeper are added here, from a file of their own ----
+{ const SR = typeof require === 'function' ? require('./stone-rite.js') : root.StoneRite; if (SR) SR.cards({ c, school, KEYWORDS, ORIGINS, ENGINE }); }
+
 const api = { KEYWORDS, WORDING, RATES, SCHOOLS, CARDS, ORDER, MYTHIC_RULES, REMOVED, ALIASES, ORIGINS, REWARDS, PROCESS, DOUBTS };
 api.EXP1 = x.all;   // expansion 1: for each new card, what it meets and what it is for
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Cards = api;

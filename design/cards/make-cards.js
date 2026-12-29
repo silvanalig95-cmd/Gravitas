@@ -46,12 +46,13 @@ const pool = inSchool('common').filter(k => !k.basic), mythics = inSchool('mythi
 counts.common = tiers(pool); counts.mythic = tiers(mythics); counts.bound = tiers(bound);
 fail('Common pool: 28 to 60 cards, 3 legendaries at most', pool.length >= 28 && pool.length <= 60 && counts.common[3] <= 3 ? [] : [String(pool.length)]);   // widened by expansion 1 (was 28 to 32, no legendary)
 fail('Mythics: 10 to 17', mythics.length >= 10 && mythics.length <= 17 ? [] : [String(mythics.length)]);   // widened by expansion 1 (was 10 to 14)
-fail('Number of schools: 11 to 14', schoolIds.length >= 11 && schoolIds.length <= 14 ? [] : [String(schoolIds.length)]);
+fail('Number of schools: 11 to 15', schoolIds.length >= 11 && schoolIds.length <= 15 ? [] : [String(schoolIds.length)]);
 fail('Mythics without a source', mythics.filter(k => !k.from).map(k => k.id));
 fail('Bound cards that do not say what they are bound to', bound.filter(k => typeof k.bound !== 'object').map(k => k.id));
 
 // ---- 3. every card: fields, upgrade, flavour ----------------------------------------------------------------------
 const TYPES = ['attack', 'guard', 'trick', 'curse', 'companion', 'burden'];
+TYPES.push('rite', 'ally');   // The Stone Rite (design/cards/stone-rite.js): a Rite and an Ally stay on the field
 fail('Cards with a missing field or an unknown type', all.filter(k => !k.name || !TYPES.includes(k.type) || !k.text || !Array.isArray(k.keywords) || (k.pool !== 'burden' && !(k.tier >= 0 && k.tier <= 4))).map(k => k.id));
 fail('Burdens with a tier or an upgrade', burdens.filter(k => k.tier != null || k.up).map(k => k.id));
 fail('Cards without an upgrade', all.filter(k => k.pool !== 'burden' && (!k.up || !Object.keys(k.up).length)).map(k => k.id));
@@ -64,6 +65,7 @@ fail('Two cards with one name', Object.values(names).filter(l => l.length > 1).m
 
 // an upgrade must change something the game can see
 const SEEN = ['fx', 'cost', 'unplayed', 'thrown', 'onDraw', 'needs', 'cheaper', 'costAll', 'spares', 'foeHealth', 'traits', 'wants', 'stance', 'lasts'];
+const FIELD = ['each', 'released', 'ripe', 'ripeAt', 'broken', 'deed', 'falls', 'wardsRite', 'ripens', 'standsFirst', 'standsAt', 'winCost']; SEEN.push(...FIELD);   // The Stone Rite: what a Rite, an Ally and the crown do is in these fields, not in fx
 fail('Upgrades whose text changes but nothing the engine runs does', all.filter(k => k.up && k.up.text && k.fx && !SEEN.some(f => k.up[f] !== undefined)).map(k => k.id));
 fail('Upgrades that change the effect and not the text', all.filter(k => k.up && !k.up.text && SEEN.some(f => f !== 'cost' && k.up[f] !== undefined)).map(k => k.id));
 // numbers only: same words, same cost, only digits differ
@@ -127,6 +129,7 @@ const engine = { ran: 0, errors: [] };
 if (X) {
   const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed', 'pierce', 'noCounter', 'tax', 'twice', 'firstOff', 'reflect'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield', 'chain', 'ledger', 'litany2', 'punish', 'punishWeak', 'open', 'hexTwice', 'still', 'bleedBy', 'tell', 'firstCompanion', 'colours', 'readEffort', 'readCut', 'openBook', 'absolved', 'stance2', 'habit', 'habitDraw'];
   TURN.push('heavy', 'ordered', 'boundCheap', 'thorns', 'noEscape'); POWER.push('chase', 'hobble', 'noEscape', 'ransom', 'ransomFear', 'ransomCap', 'parole', 'wager', 'allLitany', 'bloodShare', 'oath2');   // expansion 1 (play/game/EFFECTS.md)
+  TURN.push('riteFast', 'freeRite', 'releaseGuard'); POWER.push('releaseDraw', 'releaseGuard', 'brokenGives');   // The Stone Rite
   const bad = [];
   const num = (id, n) => { if (Array.isArray(n) && !X.COUNT[n[1]]) bad.push(`${id}: counter ${n[1]}`); };
   const ask = (id, q) => { if (Array.isArray(q)) return q.forEach(x => ask(id, x)); if (typeof q === 'string') { if (!X.ASK[q.replace(/^!/, '')]) bad.push(`${id}: question ${q}`); return; }
@@ -138,16 +141,18 @@ if (X) {
   const forms = k => [[k.id, k]].concat(k.up ? [[k.id + '+', upOf(k)]] : []);
   for (const k of all) for (const [id, f] of forms(k)) { walk(id, f.fx); walk(id, f.unplayed); walk(id, f.thrown); walk(id, f.onDraw); walk(id, f.stance); if (f.lasts) { walk(id, f.lasts.each); walk(id, f.lasts.after); if (f.lasts.until) ask(id, f.lasts.until); if (f.lasts.unless) ask(id, f.lasts.unless); } if (f.lights) ask(id, f.lights); if (f.needs) ask(id, f.needs); if (f.cheaper) ask(id, f.cheaper[0]);
     (f.traits || []).forEach(t => { if (!['held', 'once', 'used', 'oath', 'foul', 'litany', 'opening'].includes(t)) bad.push(`${id}: trait ${t}`); }); }
+  for (const k of all) for (const [id, f] of forms(k)) for (const key of ['each', 'released', 'ripe', 'broken', 'deed', 'falls']) walk(id, f[key]);   // The Stone Rite
   fail('Effects, questions, counters or keys the engine does not have', bad);
 
   // the numbers in the text must be the numbers in the effects
   const flat = (v, out) => { if (Array.isArray(v)) v.forEach(x => flat(x, out)); else if (v && typeof v === 'object') Object.values(v).forEach(x => flat(x, out)); else if (typeof v === 'number') { out.add(Math.abs(v)); if (v > 0 && v < 1) out.add(Math.round(1 / v)); } return out; };
   const KNOWN = { lookdeath: 'the 1 is the Health a spared loss leaves', 'lookdeath+': 'the same', levy: '', borrowedtime: 'the same 1', 'borrowedtime+': 'the same', penance: 'the card itself counts as the third', 'penance+': 'the same', 'unshaken+': 'three times one Dread', sig_knuckle: 'the same', 'sig_knuckle+': 'the same', 'eye+': 'this round and 2 more are 3', wound: 'the place in the hand is the card itself' };
   Object.assign(KNOWN, { additup: 'the 0 is the cost of the cards it counts', 'additup+': 'the same', travellight: 'the 15 is the size of the deck the question lightDeck asks for', 'travellight+': 'the same', 'offerup+': 'the card itself counts as the third' });   // expansion 1
+  KNOWN['nr_ravens+'] = 'the Rite counts 2 rounds: its own, and the 1 more that is in the effects';   // The Stone Rite
   const TWICE = /litany2|hexTwice|still|twice/;   // effects that make something count or happen 2 times
   const drift = [];
   for (const k of all) for (const [id, f] of forms(k)) { if (!f.fx || (id.endsWith('+') && f.wants)) continue;
-    const have = flat([f.fx, f.unplayed, f.thrown, f.onDraw, f.needs, f.cheaper, f.cost, f.spares, f.foeHealth, f.stance, f.lasts, f.noWound], new Set()); if (TWICE.test(JSON.stringify(f.fx))) have.add(2);
+    const have = flat([f.fx, f.unplayed, f.thrown, f.onDraw, f.needs, f.cheaper, f.cost, f.spares, f.foeHealth, f.stance, f.lasts, f.noWound].concat(FIELD.map(x => f[x])), new Set()); if (TWICE.test(JSON.stringify(f.fx))) have.add(2);
     const said = (f.text.match(/\{[a-z]\d+\}|\[\d+\]/g) || []).map(t => Number(t.replace(/\D/g, '')));
     const lost = said.filter(n => !have.has(n) && !(n === 1 && (/for each/i.test(f.text) || /spared|toss|mend|keep|stall/.test(JSON.stringify(f.fx))))); if (lost.length && !(id in KNOWN)) drift.push(`${id}: the text says ${lost.join(', ')} and the effects do not`); }
   fail('Text and fx that disagree on a number', drift);

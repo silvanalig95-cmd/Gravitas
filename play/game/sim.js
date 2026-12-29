@@ -24,6 +24,18 @@ function value(S, was) { const F = S.fight, f = F.foe; if (F.done === 'dead') re
 const staysOn = S => { const F = S.fight; let v = 0; for (const c of F.foe.shown) { const K = X.def(c); if (!K.until || c.gone) continue; let n = 0;
     for (const e of K.fx || []) { try { if (e[0] === 'hit') n += X.foeHit(S, c); else if (e[0] === 'lose') n += X.num(S, e[1], 'foe', c); } catch (x) { n += 4; } } v += 2.2 * n * 1.5; } return v; };
 { const value0 = value; value = (S, was) => { const v = value0(S, was); return S.fight.done ? v : v - staysOn(S); }; }
+// ---- Rites and allies (fight.js, "Rites and allies"): what the bot knows of them. Each part is 0 in a fight that has none. ----
+// A Rite that stands is worth a share of what it gives Ripe, the larger the nearer it is, and an ally is worth its Health and its deed. RITE_WORTH scales the guess (0: a bot that thinks a standing Rite worth nothing).
+const FX_WORTH = { fieldHit: e => 1.1 * (+e[1] || 0), hit: e => 1.1 * (+e[1] || 0), lose: e => 1.1 * (+e[1] || 0), fieldGuard: e => .7 * (+e[1] || 0), guard: e => .7 * (+e[1] || 0), heal: e => 2 * (+e[1] || 0), weak: e => 5 * (+e[1] || 1), stall: () => 12, draw: e => 3 * (+e[1] || 1), keep: () => 2, cut: e => .8 * (+e[1] || 0) };
+const fxWorth = fx => (fx || []).reduce((t, e) => t + (e[0] === 'if' ? Math.max(fxWorth(e[2]), fxWorth(e[3])) : FX_WORTH[e[0]] ? FX_WORTH[e[0]](e) : 0), 0);
+let RITE_WORTH = 1;
+function fieldWorth(S) { const F = S.fight, R = F.rite, A = F.ally; let v = 0; if (R) { const K = X.def(R), at = X.ripeAt(R), near = Math.min(1, R.n / at); v += RITE_WORTH * (fxWorth(K.ripe) * (.3 + .6 * near) + fxWorth(K.each) * .8); } if (A) v += A.body * 1.1 + fxWorth(X.def(A).deed) * 1.2; if (F.foe.ally) v -= F.foe.ally.body * .8; return v; }
+{ const value1 = value; value = (S, was) => { const v = value1(S, was); return S.fight.done ? v : v + fieldWorth(S); }; }
+// a step of the bot: a card of the hand by its uid, or 'release' (the Rite is let go, which is no card)
+const step = (S, first) => first === 'release' ? X.release(S) : X.play(S, first);
+// The plan below tries the cards of the hand. Where a Rite can be released, the bot also looks at the round with the Rite released first, and takes that where it ends better.
+// A card that wants the Rite standing is so played before the release, and one that wants it released after: the bot plans again after every step.
+const withRelease = plan0 => (S, budget) => { const best = plan0(S, budget); if (!S.fight.rite || X.releasable(S)) return best; const N = X.clone(S); X.release(N); const was = { burdens: burdensIn(S) }, v = N.fight.done ? value(N, was) : plan0(N, budget).v; return v > best.v ? { v, first: 'release' } : best; };
 // What the Stance of the last card gives for the next round, which the state after the round does not show: a stronger first attack, cards, Effort.
 const stanceNext = T => { if (!X.standing(T).length) return 0; const s = X.stance(T); return s ? s.once * .9 + s.draw * 2.5 + s.effort * 6 + s.guardNext * .4 : 0; };
 // The order in which plays are tried: a hand with Stance cards tries them last, so that the first lines looked at end on one of them.
@@ -45,15 +57,16 @@ const IN_PLAY = { runhot: S => S.me.body > 18 ? 9 : -12, nowayout: S => (S.fight
 { const answer0 = answer; answer = function (S) { const F = S.fight, A = F.ask; if (!A || A.do !== 'pick' || !A.opts.length || !A.opts.every(o => o.hand) || /Burden/.test(A.say || '')) return answer0(S);
     const worth = o => { const c = F.hand.find(k => k.uid === o.uid), K = c && X.def(c); if (!K) return -99; if (K.type === 'burden' || K.cost == null) return -50; return (X.cost(S, c) > F.turn.effort ? 10 : 0) + (K.tier || 0) * 2 + K.cost; };
     X.choose(S, [A.opts.slice().sort((a, b) => worth(b) - worth(a))[0].uid]); }; }
+plan = withRelease(plan);
 const BOTS = {
   // looks ahead within the round
-  plain(S) { const F = S.fight; if (F.ask) return answer(S); const p = plan(S, 60); if (p.first == null) { if (p.v < -1e5 && S.me.nerve > 0 && !F.turn.nerve && F.hand.length && X.nerve(S)) return; return X.endRound(S); } X.play(S, p.first); },
+  plain(S) { const F = S.fight; if (F.ask) return answer(S); const p = plan(S, 60); if (p.first == null) { if (p.v < -1e5 && S.me.nerve > 0 && !F.turn.nerve && F.hand.length && X.nerve(S)) return; return X.endRound(S); } step(S, p.first); },
   // plays whatever it can, left to right: the floor
   careless(S) { const F = S.fight; if (F.ask) return X.choose(S, F.hand.slice(0, F.ask.n).map(c => c.uid)); const c = F.hand.find(c => !X.refusal(S, c)); if (c) X.play(S, c.uid); else X.endRound(S); } };
 // plays long turns: after the play it thinks best, it goes on playing whatever it still can, cheapest first, and ends the round only with nothing left to play
-BOTS.long = S => { const F = S.fight; if (F.ask) return answer(S); const p = plan(S, 60); if (p.first != null) return X.play(S, p.first); const c = F.hand.filter(c => !X.refusal(S, c)).sort((a, b) => X.cost(S, a) - X.cost(S, b))[0]; if (c) return X.play(S, c.uid); X.endRound(S); };
+BOTS.long = S => { const F = S.fight; if (F.ask) return answer(S); const p = plan(S, 60); if (p.first != null) return step(S, p.first); const c = F.hand.filter(c => !X.refusal(S, c)).sort((a, b) => X.cost(S, a) - X.cost(S, b))[0]; if (c) return X.play(S, c.uid); X.endRound(S); };
 // plays 3 cards a round at most
-BOTS.three = S => { const F = S.fight; if (F.ask) return answer(S); if (F.turn.played >= 3) return X.endRound(S); const p = plan(S, 60); if (p.first == null) return X.endRound(S); X.play(S, p.first); };
+BOTS.three = S => { const F = S.fight; if (F.ask) return answer(S); if (F.turn.played >= 3) return X.endRound(S); const p = plan(S, 60); if (p.first == null) return X.endRound(S); step(S, p.first); };
 // An enemy that would leave (fight.js, "the enemy would leave"): every bot answers alike. It goes after the enemy when a trophy can come of it
 // (the enemy has one for this deck and has shown its Signature card) and the chance is 60% or better, and lets the enemy go for the ransom otherwise.
 function decide(S) { const F = S.fight, Q = X.flees(S), K = X.FOES[F.foe.id] || {}; let st = null; try { st = R.stakes(S); } catch (e) { /* a duel outside a run */ } return st && st.trophy && K.signature && F.foe.showed.includes(K.signature) && Q.chance >= 60 ? X.pursue(S) : X.letGo(S); }
@@ -190,7 +203,7 @@ const NEEDS = { knowtools: d => d.bound >= 4, wellwornkit: d => d.gear >= 3, tig
 // Spit Blood: the bot cannot weigh Health now against Effort next round (nor can it for Bide), so it leaves the card. Narrow Ground answers enemies that play two cards a round, and the bot cannot know whom it will meet.
 { const runStep0 = runStep; runStep = function (S, r, bot) { const M = S.modal; if (S.fight || !M || M.kind !== 'cards' || !M.cards.some(c => NEEDS[c.id])) return runStep0(S, r, bot);
     const d = deckFacts(S), rate2 = c => rate(c) - (NEEDS[c.id] && !NEEDS[c.id](d) ? 5 : 0); let b = 0; M.cards.forEach((c, i) => { if (rate2(c) > rate2(M.cards[b])) b = i; }); return R.takeCard(S, S.me.deck.length > 24 && rate2(M.cards[b]) < 4 ? null : b); }; }
-module.exports = { BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
+module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();

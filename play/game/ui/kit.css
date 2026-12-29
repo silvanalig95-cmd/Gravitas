@@ -48,6 +48,9 @@ h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .12em; color: var(--title);
 .sym-oath { color: var(--sym-oath); } .sym-counter { color: var(--sym-counter); } .sym-quick { color: var(--sym-quick); } .sym-foul { color: var(--sym-foul); } .sym-faith { color: var(--sym-faith); } .sym-common { color: var(--sym-common); } .sym-spent { color: var(--accd); } .k-man { color: var(--acc2); }
 /* the Fencing Loft: pale verdigris, the colour of an old blade's guard */
 :root { --sym-loft: #7fcfc6; } .sym-loft { color: var(--sym-loft); }
+/* The Stone Rite: the colour of a Rite (lichen on stone), and the two kinds of card that stand on the field. An Ally takes the colour of those who stand with you. */
+:root { --sym-rite: #b9c672; --k-rite: var(--sym-rite); --kd-rite: #4b5425; --k-ally: var(--sym-sage); --kd-ally: #2a513a; } .sym-rite { color: var(--sym-rite); }
+.card.t-rite { --k: var(--k-rite); --kd: var(--kd-rite); } .card.t-ally { --k: var(--k-ally); --kd: var(--kd-ally); } .mini.t-rite { --k: var(--k-rite); --kd: var(--kd-rite); } .mini.t-ally { --k: var(--k-ally); --kd: var(--kd-ally); }
 
 /* ---------- pictures: small pixel pictures, shown at whole multiples ---------- */
 .kit-pix { display: block; image-rendering: auto; } .kit-pix.whole { image-rendering: pixelated; }

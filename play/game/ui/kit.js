@@ -113,6 +113,9 @@ const HUE = { body: 'blood', max: 'blood', bleed: 'blood', wound: 'blood', count
   's-oath': 'oath', 's-counter': 'counter', 's-quick': 'quick', 's-foul': 'foul', 's-faith': 'faith', 's-blood': 'blood', 's-common': 'common', 's-any': 'common',
   's-heavy': 'bronze', 's-curse': 'violet', 's-bleed': 'blood', 's-fear': 'bone', 's-company': 'sage', 's-nerve': 'ember', 's-tempo': 'steel' };
 HUE['s-loft'] = 'loft';   // the Fencing Loft
+// The Stone Rite: the school's mark (standing stones), a Rite (a trilithon), Ripe (a fruit), Released (a burst) and an Ally (a paw)
+Object.assign(ICONS, { 's-rite': F('M6.1 15L5.2 6.4C5 3.6 6.3 1.4 8 1.4S11 3.6 10.8 6.4L9.9 15Z', 'M1.2 15L1.9 10.2H4.1L4.8 15Z', 'M11.2 15L11.9 10.2H14.1L14.8 15Z'), rite: F('M1.2 2.2H14.8V5.4H1.2Z', 'M2.6 6.4H6.2L6.6 14.8H2.2Z', 'M9.8 6.4H13.4L13.8 14.8H9.4Z'), ripe: F('M8 5.2C11.3 5.2 13.6 7.3 13.6 10.1S11.3 15 8 15 2.4 12.9 2.4 10.1 4.7 5.2 8 5.2Z', 'M8.3 4.6C8.3 2.7 9.5 1.3 11.8 1 11.8 3 10.6 4.4 8.3 4.6Z'), release: F('M5.9 8a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z', 'M7.2 .8H8.8V4.4H7.2Z', 'M7.2 11.6H8.8V15.2H7.2Z', 'M.8 7.2H4.4V8.8H.8Z', 'M11.6 7.2H15.2V8.8H11.6Z', 'M2.3 3.4L3.4 2.3 5.9 4.8 4.8 5.9Z', 'M12.6 2.3L13.7 3.4 11.2 5.9 10.1 4.8Z', 'M4.8 10.1L5.9 11.2 3.4 13.7 2.3 12.6Z', 'M11.2 10.1L13.7 12.6 12.6 13.7 10.1 11.2Z'), ally: F('M8 8.3C10.3 8.3 12.2 10.4 12.2 12.5 12.2 14.1 11 14.9 9.6 14.5 8.6 14.2 7.4 14.2 6.4 14.5 5 14.9 3.8 14.1 3.8 12.5 3.8 10.4 5.7 8.3 8 8.3Z', 'M1.5 7.3a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z', 'M4.3 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z', 'M8.5 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z', 'M11.5 7.3a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z') });
+Object.assign(HUE, { 's-rite': 'rite', rite: 'rite', ripe: 'gold', release: 'rite', ally: 'sage' });
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
@@ -693,6 +696,9 @@ const schoolMark = (K, t) => { const T = K.school && ICONS['s-' + K.school] ? sc
 // A number that something changes opens its reckoning. A number that grows has a line of its own at the foot of the words: "Now 12".
 // With tips, the card as a whole explains itself too: its bold words and the cards it makes stand beside it while the pointer is on it.
 const KIND_WORD = { attack: 'attack', guard: 'guard card', trick: 'trick', curse: 'curse', companion: 'companion', burden: 'burden' };
+// The Stone Rite (design/cards/stone-rite.js): two kinds of card that stand on the field, the words that go with them, and what its numbers count
+Object.assign(TYPE, { rite: ['Rite', 'rite'], ally: ['Ally', 'ally'] }); Object.assign(KIND_WORD, { rite: 'rite', ally: 'ally' }); Object.assign(ALIAS, { rites: 'rite', release: 'released', releasing: 'released', allies: 'ally' });
+Object.assign(COUNTED, { riteRounds: n => some(n, 'round') + ' your Rite has stood', field: n => `${n} of your Rite and your Ally on the field`, foeLost: n => `${n} Health the enemy has lost this round` });
 function card(ref, S, o) { o = o || {}; stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
   const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + (K.pic || I.c.id) : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';

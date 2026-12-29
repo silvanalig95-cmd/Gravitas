@@ -2364,13 +2364,13 @@ const foes = {
     line: 'She nursed for the Grey Sisters of Thessane until she saw how much quicker it could be.',
     habit: 'The enemy heals. Absolve and Knit each give Guard and heal 6 Health. Go for the Throat deals nearly double if you are at half your Health or less.',
     twist: 'Stay above half your Health. Something in the Cup takes 8 Health from you 2 rounds later, and Guard does not block it, so end the fight first or keep the Health to spare.',
-    plays: '2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Go for the Throat. In a round with an even number the enemy plays Absolve instead, if the enemy lost Health in the round before and you are above half Health. 2 of the 6 cards in the deck heal the enemy. The enemy breaks at 8 Health or less.',
+    plays: '2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Go for the Throat. In a round with an even number the enemy plays Absolve instead, if the enemy lost Health in the round before, is still below full Health, and you are above half Health. 2 of the 6 cards in the deck heal the enemy. The enemy breaks at 8 Health or less.',
     body: [30, 6],
     breakAt: 8,
     natures: [],
     pace: 2,
     hand: ['e_finish', 's_absolve'],
-    mind: [['youHurt', 'e_finish'], [['even', 'lostLast'], 's_absolve'], 'e_finish'],
+    mind: [['youHurt', 'e_finish'], [['even', 'lostLast', 'belowFull'], 's_absolve'], 'e_finish'],
     grow: 1,
     deck: [['s_absolve', 1], ['e_finish', 1], ['e_shiv', 1], ['e_slowpoison', 1], ['e_knit', 1], ['e_worry', 1]],
     adds: [[5, 'e_coated', 1]],
@@ -3994,6 +3994,9 @@ const DOUBTS = [
   'For the enemies marked †, `habit` and `twist` still describe the whole rule as designed, and the cards run a stand-in. Until the engine catches up, what the player is told is a little more than what happens.',
   'Names: the 47 enemies of the first pass kept their names, natures, terms, yields, habit and twist; only numbers inside those lines were brought in step with the cards. A few signature names are plain (Salute, Verse, Hymn, March) because the trophy keeps the name and a plain name reads best on a card.',
 ];
+
+// ---- The Stone Rite (design/cards/stone-rite.js): its four enemies, their cards and their trophies are added here, from a file of their own ----
+{ const SR = typeof require === 'function' ? require('./stone-rite.js') : root.StoneRite; if (SR) SR.foes({ cards, foes }); }
 
 const api = { MODEL, TWO_SIDES, BURDENS, BURDEN_CAP, CANNOT, cards, SHARED, STANDINS, foes, BUDGET, PROCESS, IDEAS, DOUBTS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Foes = api;

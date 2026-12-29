@@ -2020,6 +2020,13 @@ const DEPTH = {
 // how often each tier lies on the roads, out of 100 road cards. A mythic is never dealt by chance alone: it has a condition.
 const ROAD_ODDS = { early: [70, 26, 4, 0, 0], mid: [56, 32, 9, 3, 0], late: [46, 34, 13, 6, 1] };
 
+// ---- The Stone Rite (design/cards/stone-rite.js): where its four enemies stand. Added here, not in the lists above, so that the school can be read in one place ----
+// The Bull is tied at the stones and wanders the heath. The Wych Elm stands on a road and on open ground (not in the fallen hall: the game gives that land to one enemy alone).
+// Hildeth keeps the outer ditch of a ring. The Year King holds the centre of a ring or the far stone of a heath: his own seat is Pendrock Tower in the Wych Hursts (play/game/make-world.js).
+KINDS['standing-stones'].foes.push('stonebull'); KINDS['standing-stones'].gate.foes.push('hildeth'); KINDS['standing-stones'].wayout.foes.push('yearking');
+KINDS.heath.foes.push('stonebull', 'wychelm', 'hildeth'); KINDS.heath.wayout.foes.push('yearking');
+KINDS['old-road'].foes.push('wychelm');
+
 const api = { FAMILIES, DEPTHS, TIERS, TIER_COLOURS, COLUMNS, STEP_KINDS, HOW, HOLDS, LAW_HOLDS, TILT, KINDS, NEW_FOES, STATES,
   LAW_GROUPS, MECHANISMS, PARTING_IDEAS, RECIPE, CHECKLIST, DEPTH, ROAD_ODDS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Places = api;

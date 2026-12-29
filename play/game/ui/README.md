@@ -214,6 +214,23 @@ one mechanic each (`blocksOf` and `cardWords` in `kit.js`, the class `blk`). A n
 at a sentence that does not refer back to the one before ("Then ...", "If not, ...", "... instead", "This attack ..." refer back). Where a
 card's text keeps a mechanic apart from its explanation, change the order of the sentences in the card's source.
 
+**A Rite and an Ally on your side** (The Stone Rite; the rules are the block "RITES AND ALLIES" in `fight.js`, and `Fight.field(S)` is what
+the screen reads). Each has a plate of its own in a column right of your figure, from the top line of the enemy's cards down to above the
+round's sum (`.gv-plates`; the enemy's row gives way to the right, as it does for a long row). The plate of a Rite reads without a pointer: whose it
+is, its name, stones for the rounds it has counted with "Ripe in 2 rounds" or RIPE, what it does each round, what releasing it does now, what
+it will do when Ripe, one line that says what this round does to it (stands and counts, is Ripe when the round ends, or **breaks**: that line
+is red and comes from the forecast, `Fight.preview(S).field`), and the Release control. The control is a button, not a card: a click or the
+key `R`; it is gold when the Rite is Ripe, plain when it can be released early, and dimmed with the reason under it when the Rite is not Ripe
+and the enemy attacks this round. Hovering over it shows on the enemy's bar what releasing would do. The plate of an Ally has its name, its
+Health as a number and a bar with what this round takes from it ("−2", "falls"), and what it does each round. When the Rite would break, the
+round's sum also carries the chip "Your Rite breaks"; the Guard that a Rite or an Ally gives when the round ends stands on your Guard token
+as "+4", as the Guard of a Stance does, so that the row adds up. Where the column is short, the plates are set closer (`tight`), then lose
+their last lines (`tiny`), and the law of the place, if it would stand in their way, is set in its short form.
+On the enemy's side nothing new is placed: an enemy's Ally is a card that Stays, with its Health on the card's tag ("Ally · 6 / 8") and no
+second card under "Played next round"; an enemy's Rite is a card that Stays, with "Ripe in 2 rounds" on its tag, and in its last round the
+card it turns into stands under "Played next round" with the usual meter ("Take 12 Health from the enemy this round and this card is not
+played. 0 of 12.").
+
 ## The trial page
 
 `dev-fight.html` picks an enemy, a level, a deck, a law and a place, and runs fights in a loop. In the address: `foe`, `lvl`, `deck`,

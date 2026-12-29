@@ -8,6 +8,7 @@ const { DATA } = require('./game.js'), G = DATA.glossary, args = process.argv.sl
 const C = DATA.cards, names = new Set([].concat(Object.values(C).map(k => k.name), Object.values(DATA.foes).map(f => f.name), Object.values(DATA.gear).map(g => g.name), Object.values(DATA.followers).map(f => f.name), Object.values(DATA.traits).map(t => t.name)).map(n => n.toLowerCase()));
 const words = new Set(Object.keys(G).concat(Object.values(G).map(e => e.name.toLowerCase())));
 const ALIAS = { oaths: 'oath', wounds: 'wound', burdens: 'burden', 'the dead': 'dead', broken: 'breaks', breaks: 'breaks', once: 'once in a fight', known: 'known', hexed: 'hex', bleeding: 'bleed', stall: 'stalled', goaded: 'goad', 'broken oath': 'oath', attacks: 'attack', 'guard cards': 'guard card', break: 'breaks', 'breaking point': 'breaks' };
+Object.assign(ALIAS, { release: 'released', rites: 'rite', allies: 'ally' });   // The Stone Rite
 const known = w => { w = w.toLowerCase().replace(/[:.,]+$/, '').trim(); return words.has(w) || words.has(ALIAS[w]) || names.has(w) || names.has(w.replace(/^the /, '')); };
 const out = {}, add = (group, where, kind, msg) => { (out[group] = out[group] || []).push({ where, kind, msg }); };
 // ---- rules every rules text keeps ----
@@ -27,7 +28,8 @@ function foeVoice(where, t, k) { if (!t) return; const fault = m => add('foecard
   if (/\b(it|its)\b/i.test(t.replace(/\*\*[^*]+\*\*/g, ''))) warn('“it”: make sure it does not mean the enemy');
   if (/(?:^|[.:] )(?:\*\*[^*]+\*\*[.:]? )*(Gain|Deal|Draw|Lose|Take|Play|Add|Put|Apply|Heal|Discard|Spend) /.test(t)) fault('an instruction (“Gain”, “Deal”) on an enemy card (write “The enemy gains”, “Deals”)');
   if (/\bDeals? \[\d+\]/.test(t)) fault('a damage number written [n] (write {aN}, so the game shows what it is worth now)');
-  if (k && k.wind && k.until) { if (!/^\*\*Stays\*\* until you play \[\d+\] (attack|Guard) cards in a single round\. /.test(t)) fault('a card that Stays until you do something does not begin “**Stays** until you play [N] attack cards in a single round. ” (or Guard cards)'); }
+  if (k && k.wind && k.until) { if (!/^\*\*Stays\*\* until (?:you play \[\d+\] (attack|Guard) cards|the enemy loses \[\d+\] Health or more) in a single round\. /.test(t)) fault('a card that Stays until you do something does not begin “**Stays** until you play [N] attack cards in a single round. ” (or Guard cards, or “until the enemy loses [N] Health or more in a single round. ”)'); }
+  else if (k && k.ally) { if (!/^\*\*Ally\*\* of the enemy\. /.test(t) || !/\*\*Stays\*\* until that Health is gone\. /.test(t)) fault('an Ally of the enemy is not in the fixed form “**Ally** of the enemy. … **Stays** until that Health is gone. ”'); }
   else if (k && k.wind && !/\*\*Wind-up\*\*: next round the enemy plays \*\*/.test(t)) fault('a wind-up card not in the fixed form “**Wind-up**: next round the enemy plays **Name**. **Spoil** [N].”');
   if (k && k.ranged && !/^\*\*Ranged\*\*\. /.test(t)) fault('a ranged card that does not begin “**Ranged**. ”');
   if (k && k.falter && !new RegExp('^\\*\\*Falters\\*\\* \\[' + k.falter + '\\]\\. ').test(t)) fault('a card that Falters does not begin “**Falters** [N]. ” with its number'); }
