@@ -79,6 +79,10 @@ public class HostingTests
         Assert.Contains("Gravitas Art Studio", page.Text);
         Assert.Equal((HttpStatusCode.OK, "text/javascript"), ((await Get("/app.js")).Status, (await Get("/app.js")).Type));
         Assert.Equal((HttpStatusCode.OK, "text/css"), ((await Get("/app.css")).Status, (await Get("/app.css")).Type));
+        // The search of the page: its field is in the page, and its script is loaded before the script that uses it.
+        Assert.Equal((HttpStatusCode.OK, "text/javascript"), ((await Get("/search.js")).Status, (await Get("/search.js")).Type));
+        Assert.Contains("id=\"findIn\"", page.Text);
+        Assert.InRange(page.Text.IndexOf("src=\"search.js\"", StringComparison.Ordinal), 1, page.Text.IndexOf("src=\"app.js\"", StringComparison.Ordinal) - 1);
         Assert.Equal((HttpStatusCode.OK, "font/woff2"), ((await Get("/fonts/cinzel-600.woff2")).Status, (await Get("/fonts/cinzel-600.woff2")).Type));
         Assert.Equal(HttpStatusCode.NotFound, (await Get("/nothing.html")).Status);
 
