@@ -4,6 +4,44 @@ A proposal for the map as a game of its own beside the fights. **Nothing here is
 real continent (`living-sim.js` in this folder, 540 recorded runs of the game's own bot). The stills are sketches, drawn as static
 pages (appendix D).
 
+## 0. Rulings of the owner, 29 December 2026
+
+The owner read this proposal and said to go ahead, with the rulings below. **Where a ruling and a later section differ, the ruling
+holds.** The sections that follow are kept as they were written, for their reasons and figures.
+
+| # | Question (section 8) | Ruling |
+|---|---|---|
+| 1 | Clock | **Days.** |
+| 2 | Where troubles begin | **Anywhere on the continent, by natural causes. Never aimed at the traveller.** A run may meet one, or none, or stand in the middle of one. |
+| 3 | Stages fixed or rolled | **Rolled** (the owner was not sure, and found rolled the more interesting). Built as: the stages and their order are known, the day a stage ends is a span, and what a last stage ends in is a chance that is shown and that a deed moves. |
+| 4 | Worst stage a grade harder | **Yes.** |
+| 5 | Scars for good | **Yes, within a run.** |
+| 6 | Renown | **Yes, a new number,** with uses. |
+| 7 | Chart kept between runs | **No. Nothing is kept between runs:** every run begins anew, the world is as it was, and all is learned again. The chart is inked within one run only. |
+| 8 | Unknown parts of the chart | Blank. |
+| 9 | Marks on the map | Ink. |
+| 10 | News | A rider's pace, told at inns too. **Far off, nothing is heard, or a faint rumour that grows clearer the nearer you come.** |
+
+More rulings, which section 8 did not ask about:
+
+- **Troubles are one part, not the whole.** The map is to grow further: more that happens, more that acts on each other, more to do.
+- **A cleared site is not held again by the same enemy.** Today an enemy that broke and ran holds its site again after 6 won
+  fights. That ends. An emptied site is a slot: after a time something else may take it, another enemy of the land or something
+  that is no enemy at all, and what takes it follows from what goes on in that land.
+- **A tie is a card that does something,** good or bad, with its own logic. It is never a plain card that only fills the deck.
+
+**What ruling 2 costs, measured** (`living-sim.js --tune`, the same 540 recorded runs, troubles dealt anywhere):
+
+| A new trouble somewhere | Runs that stand inside one | First news | First time inside |
+|---|---|---|---|
+| every 14 days (the pace of section 2) | 28% | day 37 | day 49 |
+| every 3 days | 54% | day 27 | day 39 |
+| every 1.5 days | 65% | day 23 | day 31 |
+
+Aimed troubles gave 79%. So unaimed troubles need a land that is in trouble in many places at once, which is the premise of the
+world. The build takes about one new trouble every 3 days as its start and tunes from there. Rumours carry the rest: a run that
+meets no trouble still hears of several.
+
 ## 1. The idea on one screen
 
 **The land plays its own hand, and shows it.** A few *troubles* run at any time: a war, a fever, a failed harvest, a fair. Each is a
