@@ -443,8 +443,8 @@ function start(el, opts) {
       <div class="gears">${M.ids.map((id, j) => gearCard(id, `<span class="btnrow">${K.btn('Take it', { quiet: true, attrs: `data-do="gear:${j}"` })}</span>`)).join('')}</div><div class="foot">${K.btn(M.ids.length > 1 ? 'Leave them' : 'Leave it', { quiet: true, attrs: 'data-do="gear:none"' })}</div>`);
     if (M.kind === 'deck') { const why = { upgrade: ['Upgrade 1 card', 'Choose 1 card. It is upgraded for the rest of the run.'], remove: ['Remove 1 card', 'Choose 1 card. It is removed from your deck for the rest of the run.'], hold: ['Make 1 card Held', 'Choose 1 card. A Held card stays in your hand until you play it.'], fare: ['The fare', 'Choose 1 card. The ferryman keeps it for the rest of the run.'], leave: ['Leave 1 card behind', 'Choose 1 card. It stays here for the rest of the run.'] }[M.why] || ['Choose a card', ''];
       const list = S.me.deck.map((c, i) => [c, i]).filter(([c]) => R.eligible(S, c));
-      return sheet('deckpick', `<div class="t-label">${esc(why[1])}</div><h3>${esc(M.title || why[0])}</h3><div class="grid">${list.map(([c, i]) => `<button type="button" class="cardpick" data-do="pick:${i}">${K.card(M.why === 'upgrade' ? { id: c.id, up: true } : c, S)}</button>`).join('')}</div>
-        <div class="foot">${M.must ? '' : K.btn('None of them', { quiet: true, attrs: 'data-do="pick:none"' })}</div>`); }
+      return sheet('deckpick', `<div class="t-label">${esc(why[1])}</div><h3>${esc(M.title || why[0])}</h3><div class="grid">${list.map(([c, i]) => `<button type="button" class="cardpick" data-do="deckpick:${i}">${K.card(M.why === 'upgrade' ? { id: c.id, up: true } : c, S)}</button>`).join('')}</div>
+        <div class="foot">${M.must ? '' : K.btn('None of them', { quiet: true, attrs: 'data-do="deckpick:none"' })}</div>`); }
     if (M.kind === 'town') return townSheet(M);
     if (M.kind === 'shop') { const off = R.offersOf(S);
       return sheet('shop', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${M.town ? `A service in ${esc(M.town.title)}` : 'A service'}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', S.me.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${S.me.body} / ${S.me.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
@@ -622,7 +622,7 @@ function start(el, opts) {
       case 'next': R.next(S); break;
       case 'card': R.takeCard(S, i); break;
       case 'gear': R.takeGear(S, i); break;
-      case 'pick': R.pickCard(S, i); break;
+      case 'deckpick': R.pickCard(S, i); break;   // not 'pick': that word is the errand board's, above, and a second case of one name is never reached
       case 'buy': R.buy(S, i); break;
       default: return; }
     heard(); settle(); }
