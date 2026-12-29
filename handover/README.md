@@ -1,6 +1,6 @@
 # Handover: paused work
 
-Written on 2026-12-28. All work except the fight screen was paused on that day so it can be continued later by other agents. This file lists every open task, its state, and where its own note lies. Each note is meant to stand alone.
+Written on 2026-12-28, brought up to date on 2026-12-29. All work except the fight screen was paused on that day so it can be continued later by other agents. This file lists every open task, its state, and where its own note lies. Each note is meant to stand alone.
 
 ## How work is done in this repository
 
@@ -9,8 +9,21 @@ Written on 2026-12-28. All work except the fight screen was paused on that day s
 - The game: `play/game/`. Rules in `fight.js` and `run.js`, the map in `world.js`, `land.js`, `data/world-map.js`, screens in `ui/`. Data is built: sources in `design/cards/*.js` and `play/game/data/*.js`, then `node play/game/data/make-places.js` and `node play/game/data/build.js` write `play/game/data/game.js`.
 - Checks: `node play/game/fight.test.js`, `run.test.js`, `world.test.js`, `land.test.js`; on a packed folder `screens.test.js <folder>` and `input.test.js <folder>`; `node design/cards/check-foes.js`; `node play/game/data/check-wording.js`; `node play/game/pack.js <folder>` then `node play/game/screens.test.js <folder>` (opens every enemy's fight screen in a browser).
 - The playable for the designer is packed with `pack.js` and uploaded as an artifact ("Gravitas — first playable"). Only changed files are sent.
+- Finished pictures are kept as PNG in `art/final/` (394 pictures, 321 MB, since 2026-12-29; the designer wants no lossy compression). The game opened from the repository shows these files as they are. For the web, `python3 play/game/pack-web.py <packed folder>` writes each one again as lossless WebP (242 MB), compares it with the PNG pixel by pixel, and points the picture list at the new files. An artifact version holds at most 512 files, and one upload at most 256 files and 64 MiB, so pictures go up in parts of about 59 MB, each with a picture list that names only files already there. The playable holds 420 files now. `pack.js` writes the 164 placeholder pictures into the single file `art/placeholders.js`.
 - Design rules the designer has set are in the project memory notes (design pillars, visual direction, card design, art pipeline, enemy turns, rules-text wording, gathering small changes). Read them before designing anything. The shortest summary: a dark, declining medieval world without machines; decisions only, never real time; writing is short, dry, never comic; every explanation of a mechanic in plain descriptive words from the player's seat; cards must feel good to play; the designer judges looks from still pictures of alternatives.
 - Agents working beside others: change only the files you own, run no git command that changes anything, write no memory notes, put screenshots in a scratch folder and name the few worth looking at.
+
+## Rulings of 2026-12-29
+
+The designer answered the open decisions. These replace what the notes below say where they differ.
+
+- **Difficulty is not tied to the north.** Every area has its own flavour, history, and challenge, and a run can start in different places and still meet rising difficulty. The far north stays a hard area, one among several.
+- **No fixed interval in the world.** Enemies still grow stronger over a run, but not by a named 12-day step, and nothing of the kind is part of the lore ("tally day" and "the Harrow" are out).
+- **Camping** is one decision ("camp until healed enough"), and it has a risk or a cost, so that it cannot bring Health back to full after every fight for nothing.
+- **Card pictures show the action** the name says. The designer sorts out bad pictures and paints them again; prompts of the bad ones are rewritten first.
+- **Premise and the world's name are open.** Options given to the designer: old bargains (recommended), a great dying, a power that left, the long winter; names Swere, Ermengrund, the Fold, the Long Acre. Premise-bound lore lines in cards wait for the answer.
+
+In work on that day: difficulty by land grade and by deeds, 8 to 10 start places with 3 offered per run, and the camp sheet (files under `play/game/`); the judging of all painted pictures and new prompts for the bad ones (files under `art/studio/data/`). Still to do after these: painted pictures for the 105 enemy cards that show placeholders (list them in `art/studio/data/make-assets.js`, share the picture where an enemy plays a card the player also has).
 
 ## State of each task
 
