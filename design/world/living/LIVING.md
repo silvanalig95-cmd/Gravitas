@@ -30,6 +30,18 @@ More rulings, which section 8 did not ask about:
   that is no enemy at all, and what takes it follows from what goes on in that land.
 - **A tie is a card that does something,** good or bad, with its own logic. It is never a plain card that only fills the deck.
 
+**Approved later the same day:** everything in sections 11 and 12, to be built as proposed, with these three points.
+
+- **No year of seasons.** A shorter cycle instead: a seven-day week, with a market day for each town and one holy day all share.
+  It is built with the keepers.
+- **The one who ran turns up elsewhere,** never at his old site. He is to be recognisable: a voice line of the "so we meet again"
+  kind, and he may come back stronger. Built with step 1.
+- **Keepers with a character** (section 12) are built as their own job, beside step 1.
+
+**Order of the rest**, each after the one before it is merged: step 2 (Renown, loads, ties, the deeds); the ledger; people on the
+road and rival wanderers; how you travel, leads, and who is after you; then a land at peace, realms that act, followers with work,
+work in camp, and holdings.
+
 **What ruling 2 costs, measured** (`living-sim.js --tune`, the same 540 recorded runs, troubles dealt anywhere):
 
 | A new trouble somewhere | Runs that stand inside one | First news | First time inside |
