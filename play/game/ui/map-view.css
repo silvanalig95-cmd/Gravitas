@@ -130,19 +130,20 @@
 @media (max-width: 1500px), (max-height: 820px) { .mv-realmkey { width: 222px; padding: 10px 12px; } .mv-realmkey > div:not(.t-label):not(.here) > span, .mv-realmkey p { display: none; } .mv-realmkey > div:not(.t-label) { padding: 4px 0; align-items: center; } }
 .mv-lg-ways path.border { stroke: rgba(240, 222, 176, .78); stroke-width: 1.5; }
 .mv-where.low { right: 18px; max-width: min(430px, calc(100% - 36px)); }   /* under what the page lays over the top of the map */
-/* a picture of the place (describe().banner) lies behind the name of the site: across the whole head, clear at the top and the right, fading to the left,
-   where the name stands, and downward into the panel. The head is taller for it, and the name stands at its foot. No picture: the head is as it was. */
-.mv-head.pic { display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--mv-pic-h, 176px); }
-.mv-banner { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--mv-pic-o, .95);
-  -webkit-mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 48%, rgba(0, 0, 0, .5) 76%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, #000 55%));
-  mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 48%, rgba(0, 0, 0, .5) 76%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .4) 0%, #000 55%));
+/* a picture of the place (describe().banner) lies behind the name of the site: across the whole head, clear at the top and the right, a little darker at the left,
+   and fading downward into the panel, where the name stands. The head is taller for it, and the name stands at its foot. No picture: the head is as it was. */
+.mv-head.pic { display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--mv-pic-h, clamp(156px, 21vh, 228px)); }
+.mv-banner { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--mv-pic-o, 1);
+  -webkit-mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 56%, rgba(0, 0, 0, .45) 82%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .8) 0%, #000 40%));
+  mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 56%, rgba(0, 0, 0, .45) 82%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .8) 0%, #000 40%));
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .mv-banner .kit-plate { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; padding: 0; border: 0; background: none; box-shadow: none; }
 .mv-banner .kit-plate::before, .mv-banner .kit-plate::after, .mv-banner .kit-plate .ov { display: none; }
 .mv-banner .kit-plate .win { position: absolute; inset: 0; width: auto; height: auto; } .mv-banner .kit-plate .kit-pix { width: 100% !important; height: 100% !important; }
 .mv-head.pic > .mv-banner ~ * { position: relative; z-index: 1; }
-.mv-head.pic .mv-title h2, .mv-head.pic .mv-title .t-label, .mv-head.pic .mv-title .mv-kind { text-shadow: 0 1px 2px #0d0f13, 0 0 9px #0d0f13, 0 0 20px #0d0f13; }
-@media (max-height: 820px) { .mv-head.pic { min-height: var(--mv-pic-h, 148px); } }
+.mv-head.pic .mv-title h2, .mv-head.pic .mv-title .mv-kind { text-shadow: 0 1px 2px #0d0f13, 0 0 9px #0d0f13, 0 0 20px #0d0f13; }
+/* the small line over the name stands on the picture itself: a dark plate under it keeps it readable on any picture */
+.mv-head.pic .mv-title .t-label { display: inline-block; padding: 5px 8px 4px; margin: 0 0 5px -8px; background: rgba(13, 15, 19, .78); box-shadow: inset 0 0 0 1px rgba(201, 162, 90, .32); color: var(--title); text-shadow: none; }
 /* the studs of sites the player has been to, in the legend: three dots (quiet for now), a bright stud (something new) */
 .mv-badge.mv-lg-stud { background: none; box-shadow: none; } .mv-lg-stud > i { display: block; box-sizing: border-box; width: 17px; height: 17px; border-radius: 50%; }
 .mv-lg-stud.quiet > i { border: 1px solid #6a717c; background: radial-gradient(circle at 26% 50%, #b4b9c0 1.3px, transparent 1.7px), radial-gradient(circle at 50% 50%, #b4b9c0 1.3px, transparent 1.7px), radial-gradient(circle at 74% 50%, #b4b9c0 1.3px, transparent 1.7px), #1d2229; }
