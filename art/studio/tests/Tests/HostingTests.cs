@@ -37,6 +37,17 @@ public class HostingTests
     }
 
     [Fact]
+    public void Started_to_play_the_browser_is_sent_to_the_game_and_otherwise_to_the_programs_page()
+    {
+        Options play = Options.Parse(["--play"], out List<string> unknown);
+        Assert.Empty(unknown);
+        Assert.True(play.Play);
+        Assert.Equal("http://127.0.0.1:8831/repo/play/game/index.html", play.PageOf("http://127.0.0.1:8831"));
+        Assert.Equal("http://127.0.0.1:8831/repo/play/game/index.html", play.PageOf("http://127.0.0.1:8831/"));
+        Assert.Equal("http://127.0.0.1:8830", Options.Parse([], out _).PageOf("http://127.0.0.1:8830"));
+    }
+
+    [Fact]
     public async Task The_server_answers_its_page_its_pictures_and_the_repository_and_nothing_else()
     {
         using var repo = new TestRepo();

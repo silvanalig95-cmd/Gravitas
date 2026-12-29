@@ -16,6 +16,7 @@ JavaScript, no database. About 6,000 lines of C# and 1,900 lines of page.
 | Path | What it is |
 | --- | --- |
 | `Start Gravitas Art Studio.cmd` (repository root) | What the designer double-clicks. Copies `app` to `%LOCALAPPDATA%\GravitasArtStudio\program\<build>` and starts it from there with `--repo <the folder of the .cmd>`, so the repository's files are never in use during a sync. CRLF, ASCII. |
+| `Play Gravitas.cmd` (repository root) | What the designer double-clicks to play the game from the repository. Calls the start file above with `--play`: the program starts as always (or the running one is found), and the browser is sent to `/repo/play/game/index.html`, the game beside its pictures, in place of the Studio's page. The game's saves are the browser's, kept under the server's address, so they depend on the port (8830 unless another program has taken it). |
 | `art/studio/app/` | The published program: `GravitasArtStudio.exe` (one file, self-contained, trimmed, win-x64), `build.txt`, `version.txt`. Written only by `tools/publish.py`. |
 | `art/studio/src/` | The program. `Core/` is everything that does not know about HTTP, `Hosting/` the web server and the start, `page/` the page (`app.js`, with `spares.js` for the shelf of spare pictures and `search.js` for the search), `workflow/` the ComfyUI workflow and the model's files. |
 | `art/studio/tests/Tests/` | Unit tests (xunit). |

@@ -20,12 +20,24 @@ public sealed record Options
     public bool OpenBrowser { get; init; } = true;
 
     /// <summary>
+    /// Started to play: the browser shows the game from the repository, beside its pictures, in place of the program's
+    /// own page (the start file "Play Gravitas.cmd"). The program runs as always.
+    /// </summary>
+    public bool Play { get; init; }
+
+    /// <summary>Where the game is on this server: the repository is served read only under /repo.</summary>
+    public const string GamePath = "/repo/play/game/index.html";
+
+    /// <summary>The page the browser is sent to for a server at <paramref name="address"/>.</summary>
+    public string PageOf(string address) => Play ? address.TrimEnd('/') + GamePath : address;
+
+    /// <summary>
     /// For the tests: the one address of ComfyUI, the length of a round, when a picture counts as taking too long, and
     /// how patient the program is with a ComfyUI that answers late (--answer-seconds, --away-seconds, --status-seconds, --late-ms).
     /// </summary>
     public Tuning Tuning { get; init; } = new();
 
-    public const string Usage = "Gravitas Art Studio takes: --repo <folder>, --port <number>, --data <folder>, --no-browser, --comfy <address>.";
+    public const string Usage = "Gravitas Art Studio takes: --repo <folder>, --port <number>, --data <folder>, --no-browser, --play, --comfy <address>.";
 
     /// <summary>Reads the command line. What it does not know is named in <paramref name="unknown"/>.</summary>
     public static Options Parse(IReadOnlyList<string> args, out List<string> unknown)
@@ -37,6 +49,7 @@ public sealed record Options
             string a = args[i];
             string? value = i + 1 < args.Count ? args[i + 1].Trim() : null;
             if (a == "--no-browser") o = o with { OpenBrowser = false };
+            else if (a == "--play") o = o with { Play = true };
             else if (a == "--port" && int.TryParse(value, out int port) && port is >= 0 and <= 65535) { o = o with { Port = port }; i++; }
             else if (a == "--data" && !string.IsNullOrEmpty(value)) { o = o with { DataFolder = value }; i++; }
             else if (a == "--repo" && !string.IsNullOrEmpty(value)) { o = o with { Repo = value.Trim('"') }; i++; }
