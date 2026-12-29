@@ -48,8 +48,8 @@ const GLOSSARY = {
   'a promise': { name: 'A Promise', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'You carry it while you hold an errand. It cannot be played, and nothing removes it but the errand. When you draw it, you gain a little Guard. When you keep the promise, it becomes the card that the errand pays. When you break the promise, it becomes a Broken Oath.' },
 
   // ---- your deck and your run ----
-  'draw pile': { name: 'Draw pile', text: 'The cards of your deck that you have not drawn yet in this fight. You draw from it at the start of each round. When it is empty, your discard pile is shuffled and becomes the new draw pile.' },
-  'discard pile': { name: 'Discard pile', text: 'Cards you have played, and cards left in your hand when the round ends, go to your discard pile. When your draw pile is empty, the discard pile is shuffled and becomes the new draw pile.' },
+  'draw pile': { name: 'Draw pile', text: 'The cards of your deck that you have not drawn yet in this fight. You draw from it at the start of each round. When it is empty, your discard pile is shuffled and becomes the new draw pile. Cards you have played this round are left out until the round ends.' },
+  'discard pile': { name: 'Discard pile', text: 'Cards you have played, and cards left in your hand when the round ends, go to your discard pile. When your draw pile is empty, the discard pile is shuffled and becomes the new draw pile. Cards you have played this round are left out until the round ends.' },
   'set aside': { name: 'Set aside', text: 'A card that is set aside takes no further part in the fight: you do not draw it again until the fight ends. It is back in your deck for the next fight.' },
   upgrade: { name: 'Upgrade', text: 'An upgraded card is a stronger form of the same card. Each card has exactly one upgraded form. An upgrade lasts for the rest of the run.' },
   rarity: { name: 'Rarity', text: 'Cards and gear come in five rarities: Common (grey), Uncommon (blue), Rare (gold), Legendary (ember), and Mythic (black opal). A rarer card or piece of gear is stronger or does something unusual, and is offered less often.' },

@@ -229,7 +229,7 @@
     "band": 3,
     "natures": [],
     "habit": "A band of 3 with a shared Health bar. By choice the enemy plays Bristle in every third round, after a round in which you played 5 or more cards, and beside a Wind-up. In every other round the enemy plays Cudgel.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 4 coin or attacks. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 6 coin and deals 2 damage, or deals 9 if you have less coin. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.",
     "where": [
      "at the gate of Market town",
      "at the gate of Old road",
@@ -256,7 +256,7 @@
     "role": "ordinary",
     "several": true,
     "natures": [],
-    "habit": "The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you win.",
+    "habit": "The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you slay the enemy.",
     "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. If the card drawn is a Wind-up, the enemy plays Jostle to cover it, and the turn waits. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.",
     "where": [
      "at the gate of Market town",
@@ -340,7 +340,7 @@
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "A band of 5 with a shared Health bar. The enemy’s attacks are small and count the members still standing. Most cards take coin from you, and you get that coin back only if you win.",
+    "habit": "A band of 5 with a shared Health bar. The enemy’s attacks are small and count the members still standing. Most cards take coin from you, and you get that coin back only if you slay the enemy.",
     "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While you have coin, the enemy plays Snatch by choice in rounds with an even number, and also if the card drawn does not attack. In every other round the enemy plays Small Hands. Of the 5 cards in the deck, 3 are attacks that count the members still standing, 1 takes coin, and 1 makes you Crowded. The enemy breaks at 12 Health or less.",
     "where": [
      "inside Market town",
@@ -365,7 +365,7 @@
     "several": false,
     "natures": [],
     "habit": "Open You Up and Gash put Bleed on you. While you have Bleed, you lose Health each time you play an attack card.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Dirt in Your Face, which makes you Winded, in every third round and if the card drawn is a Wind-up. In every other round the enemy plays Open You Up. The deck holds small attacks that do more if you have no Guard. Break Away is a Wind-up for Out of Reach, which takes 6 coin from you. The enemy breaks at 10 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Dirt in Your Face, which makes you Winded, in every third round and if the card drawn is a Wind-up. In every other round the enemy plays Open You Up. The deck holds small attacks that do more if you have no Guard. Break Away is a Wind-up for Out of Reach, which takes 9 coin from you. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Market town",
      "inside Pilgrim road",
@@ -434,7 +434,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "The Big One is a Wind-up for The Swing They Paid For, which deals 20 damage and takes 3 coin from you if you have no Guard left after it.",
+    "habit": "The Big One is a Wind-up for The Swing They Paid For, which deals 20 damage and takes 6 coin from you if you have no Guard left after it.",
     "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Wild Swing, The Big One, and Clinch in that order, again and again. The Swing They Paid For is played in the round after The Big One, unless you cancelled it. Clinch gives the enemy 8 Guard and makes you Weakened. The enemy has no deck. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Market town"
@@ -575,7 +575,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you win.",
+    "habit": "Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you slay the enemy.",
     "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Snatch in rounds with an even number while you have coin, and Cut and Run in every other round. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.",
     "where": [
      "at the gate of Pilgrim road",
@@ -889,7 +889,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you win.",
+    "habit": "The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you slay the enemy.",
     "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Snatch in rounds with an even number while you have coin, and Starved Flail in every other round. The enemy has no deck. The enemy breaks at 8 Health or less.",
     "where": [
      "at the gate of Old road",
@@ -1086,7 +1086,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 4 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).",
+    "habit": "Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 6 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).",
     "plays": "1 card each round, by choice from the cards at hand. The enemy plays Foreclose in every third round. In the other rounds the enemy plays Lien if the number of the round is even, and Interest if it is odd. At 70% Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Old road"
@@ -1961,7 +1961,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Tribute takes 6 coin from you. If you have less than 6 coin, it deals 8 damage instead.",
+    "habit": "Tribute takes 10 coin from you and deals 2 damage. If you have less than 10 coin, it deals 9 damage instead of 2.",
     "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Crown’s Weight in round 1. After that the enemy plays Tribute in rounds with an even number and Great Blow in rounds with an odd number. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Catacomb"
@@ -2333,7 +2333,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less than 6 coin, The Arrears deals 13 damage.",
+    "habit": "A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less than 6 coin, The Arrears deals 13 damage.",
     "plays": "1 card each round, by choice from the cards at hand. The enemy plays Knit in every third round if the enemy lost Health in the round before, The Arrears in the other rounds with an even number, and Answer the Roll in the rest. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Chill Touch, Strike, and Set Spears. The enemy does not break.",
     "where": [],
     "cards": [
@@ -2443,7 +2443,7 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and coin the enemy took comes back when you win.",
+    "habit": "A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and that coin comes back only if you slay the enemy.",
     "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. After a round in which you played 5 or more cards, and in every third round, the enemy plays Set Spears by choice. In the other rounds with an even number the enemy plays Snatch while you have coin. In the rest the enemy plays Ship-Toll. The deck holds Strike, Gash, Swarm, Brace, and Stand and Deliver. The enemy breaks at 12 Health or less.",
     "where": [],
     "cards": [
@@ -5128,7 +5128,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "common",
-    "does": "Take a card of your choice from your discard pile into your hand. It cannot be a Burden.",
+    "does": "Take a card of your choice from your discard pile into your hand. It cannot be a Burden or another Try It Again.",
     "flavour": "It nearly worked. That is a reason of a kind.",
     "placeholderMotif": "spoil"
    }
@@ -7463,7 +7463,7 @@
     "cost": 0,
     "rarity": 2,
     "school": "The Penitent",
-    "does": "Litany. Take a Litany card of your choice from your discard pile into your hand.",
+    "does": "Litany. Take a Litany card of your choice from your discard pile into your hand. It cannot be another Antiphon.",
     "flavour": "One side of the choir asks. The other has heard it before.",
     "placeholderMotif": "wind"
    }
@@ -13132,16 +13132,16 @@
    "group": "cards-foe-common",
    "name": "Snatch",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "The enemy takes 3 coin from you. Backstab: the enemy takes 2 coin more.",
+    "does": "Deals 2. The enemy takes 4 coin from you. If you have no Guard left after this attack, the enemy takes 3 coin more.",
     "playedBy": [
      "enemy/beggars",
      "enemy/footpad",
      "enemy/deserter",
      "enemy/chaincaptain"
     ],
-    "placeholderMotif": "bones"
+    "placeholderMotif": "lunge"
    }
   },
   {
@@ -13150,14 +13150,14 @@
    "group": "cards-foe-common",
    "name": "Lift",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "The enemy takes 2 coin from you. You are Crowded (next round you draw 1 card fewer).",
+    "does": "Deals 2. The enemy takes 3 coin from you. You are Crowded (next round you draw 1 card fewer).",
     "playedBy": [
      "enemy/cutpurses",
      "enemy/beggars"
     ],
-    "placeholderMotif": "spoil"
+    "placeholderMotif": "lunge"
    }
   },
   {
@@ -13166,13 +13166,13 @@
    "group": "cards-foe-ordinary",
    "name": "Rifle the Pack",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Reads you. The enemy takes 3 coin from you. If you gain no Guard from your cards this round, the enemy takes 6 coin instead.",
+    "does": "Reads you. Deals 1. The enemy takes 4 coin from you. If you gain no Guard from your cards this round, the enemy takes 8 coin instead.",
     "playedBy": [
      "enemy/beggars"
     ],
-    "placeholderMotif": "caltrops"
+    "placeholderMotif": "vein"
    }
   },
   {
@@ -13215,15 +13215,15 @@
    "group": "cards-foe-common",
    "name": "Stand and Deliver",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "If you have 4 coin or more, the enemy takes 4 coin from you. If you have less, the enemy deals 9.",
+    "does": "If you have 6 coin or more, the enemy takes 6 coin from you and deals 2. If you have less, the enemy deals 9.",
     "playedBy": [
      "enemy/tollmen",
      "enemy/footpad",
      "enemy/chaincaptain"
     ],
-    "placeholderMotif": "wind"
+    "placeholderMotif": "hew"
    }
   },
   {
@@ -13234,7 +13234,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, an Irons is added to your discard pile for this fight.",
+    "does": "The enemy gains 3 Guard. If you have 7 coin or more, the enemy takes 7 coin from you. If you have less, an Irons is added to your discard pile for this fight.",
     "playedBy": [
      "enemy/bailiffs",
      "enemy/taxfarmer",
@@ -13283,7 +13283,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "The enemy gains 12 Guard. The enemy takes 6 coin from you.",
+    "does": "The enemy gains 12 Guard. The enemy takes 9 coin from you.",
     "playedBy": [
      "enemy/cutpurses",
      "enemy/knifeman"
@@ -13300,7 +13300,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "Reads you. The enemy takes 2 coin from you, and 1 more for each card you play this round.",
+    "does": "Reads you. The enemy takes 3 coin from you, and 1 more for each card you play this round. The enemy heals 3 Health.",
     "playedBy": [
      "enemy/deacon",
      "enemy/creditor"
@@ -13951,7 +13951,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Deals 8. If you have no Guard left after this attack, the enemy takes 2 coin from you.",
+    "does": "Deals 8. The enemy takes 3 coin from you. If you have no Guard left after this attack, the enemy takes 3 coin more.",
     "playedBy": [
      "enemy/footpad"
     ],
@@ -14017,7 +14017,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Reads you. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 5 coin from you and you are Crowded (next round you draw 1 card fewer).",
+    "does": "Reads you. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 7 coin from you and you are Crowded (next round you draw 1 card fewer).",
     "flavour": "He apologises. She is already gone.",
     "playedBy": [
      "enemy/cutpurses"
@@ -15200,15 +15200,15 @@
    "group": "cards-foe-boss",
    "name": "Tribute",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 8.",
+    "does": "If you have 10 coin or more, the enemy takes 10 coin from you and deals 2. If you have less, the enemy deals 9.",
     "flavour": "He still expects it.",
     "playedBy": [
      "enemy/barrowking"
     ],
     "alsoATrophy": true,
-    "placeholderMotif": "spoil"
+    "placeholderMotif": "twin"
    }
   },
   {
@@ -15315,14 +15315,14 @@
    "group": "cards-foe-gatekeeper",
    "name": "Counted and Gone",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "The enemy takes 6 coin from you.",
+    "does": "Deals 6. The enemy takes 12 coin from you.",
     "playedBy": [
      "enemy/taxfarmer"
     ],
     "comesAfter": "Count the Coin (the round before)",
-    "placeholderMotif": "pact"
+    "placeholderMotif": "lunge"
    }
   },
   {
@@ -16402,7 +16402,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Deals 20. If you have no Guard left after this attack, the enemy takes 3 coin from you.",
+    "does": "Deals 20. If you have no Guard left after this attack, the enemy takes 6 coin from you.",
     "flavour": "The crowd bet on him.",
     "playedBy": [
      "enemy/champion"
@@ -16437,7 +16437,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays Collected. Spoil 12. The enemy takes 4 coin from you.",
+    "does": "Wind-up: next round the enemy plays Collected. Spoil 12. The enemy takes 6 coin from you.",
     "flavour": "The paper was made out before you came.",
     "playedBy": [
      "enemy/creditor"
@@ -16591,7 +16591,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "If you are at half your Health or less, the enemy takes 5 coin from you. If you are above half your Health, the enemy deals 0, and 3 more for each member of the band still standing.",
+    "does": "Deals 0, and 3 more for each member of the band still standing. If you are at half your Health or less, the enemy takes 7 coin from you and deals only 1 for each member instead.",
     "flavour": "You are worth more whole.",
     "playedBy": [
      "enemy/slavers"
@@ -16624,7 +16624,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
+    "does": "If you have 7 coin or more, the enemy takes 7 coin from you and gains 6 Guard. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
     "playedBy": [
      "enemy/toll-breaker"
     ],
@@ -16898,14 +16898,14 @@
    "group": "cards-foe-common",
    "name": "Alms for the King",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "If you have 3 coin or more, the enemy takes 3 coin from you. If you have less, the enemy deals 0, and 1 more for each member of the band still standing.",
+    "does": "Deals 0, and 1 more for each member of the band still standing. The enemy takes 5 coin from you.",
     "playedBy": [
      "enemy/beggar-king"
     ],
     "alsoATrophy": true,
-    "placeholderMotif": "bones"
+    "placeholderMotif": "judgement"
    }
   },
   {
@@ -17783,7 +17783,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "The enemy gains 4 Guard. The enemy takes 2 coin from you.",
+    "does": "The enemy gains 4 Guard. The enemy takes 4 coin from you.",
     "flavour": "His hand is in your purse before the blessing is done.",
     "playedBy": [
      "enemy/falsepilgrim"
@@ -18081,7 +18081,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Reads you. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less coin, the enemy deals 13.",
+    "does": "Reads you. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less coin, the enemy deals 13.",
     "flavour": "Three hands, held out. They have been held out since the pay stopped.",
     "playedBy": [
      "enemy/flintthree"

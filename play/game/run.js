@@ -53,8 +53,10 @@ function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { caus
 function weighted(S, list, w) { let t = 0; for (const x of list) t += w(x); let r = rand(S) * t; for (const x of list) { r -= w(x); if (r < 0) return x; } return list[list.length - 1]; }
 function drawN(S, list, n, w) { const out = [], left = list.slice(); while (out.length < n && left.length) { const x = weighted(S, left, w); out.push(x); left.splice(left.indexOf(x), 1); } return out; }
 const inSchool = (S, K, school) => school === 'any' ? !['bound', 'burden', 'trophy', 'enemy'].includes(K.school) : school && school !== 'open' ? K.school === school : K.school === 'common' || S.me.schools.includes(K.school);
+// `most` on a card: how many copies of it your deck may hold. A card you hold that many of is no longer offered, and a shop that still has one does not sell it to you.
+const fullOf = (S, id) => { const K = Fight.CARDS[id]; return !!K && K.most != null && S.me.deck.filter(c => c.id === id).length >= K.most; };
 function drawCards(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], C = Fight.CARDS, odds = ODDS[band(S)], lift = o.lift || 0;
-  const ids = Object.keys(C).filter(id => { const K = C[id]; return K.type !== 'burden' && !K.bound && !K.enemy && K.tier >= lo && K.tier <= hi && inSchool(S, K, o.school) && (!o.type || K.type === o.type) && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)); });
+  const ids = Object.keys(C).filter(id => { const K = C[id]; return K.type !== 'burden' && !K.bound && !K.enemy && K.tier >= lo && K.tier <= hi && inSchool(S, K, o.school) && (!o.type || K.type === o.type) && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)) && !fullOf(S, id); });
   return drawN(S, ids, o.n || 3, id => Math.max(.5, odds[Math.min(4, C[id].tier + lift)] || 0) * (C[id].school === 'common' ? .6 : 1)).map(id => ({ id })); }
 function drawGear(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], odds = ODDS[band(S)], worn = Object.values(S.me.gear);
   const ids = Object.keys(D.gear).filter(id => { const G = D.gear[id]; return G.tier >= lo && G.tier <= hi && (!o.slot || G.slot === o.slot) && !worn.includes(id) && !G.wants && !G.unique; }); return drawN(S, ids, o.n || 2, id => Math.max(.5, odds[D.gear[id].tier] || 0)); }
@@ -276,7 +278,7 @@ const heals = fx => (fx || []).some(e => e[0] === 'heal' || (e[0] === 'body' && 
 const newVisit = offers => { for (const o of offers || []) delete o.taken; return offers; };
 function offersOf(S) { const X = S.modal; if (!X || X.kind !== 'shop') return []; const L = law(S);
   return X.offers.map(o => { const p0 = L.price ? L.price(S, o.price || 0) : o.price || 0, p1 = S.map && X.town ? favourPrice(S, X.town.site, p0) : p0, price = coPrice(S, X, o, p1), fare = L.fare ? L.fare(S, price) : null;
-    const off = o.used ? 'Already taken.' : o.taken ? 'Taken: once per visit' : coShut(S, X) || (fare ? fare.off : S.me.coin < price ? `Costs ${price} coin.` : null) || lack(S, o) || idle(S, o.fx); return Object.assign({}, o, { price, fare: fare ? fare.label : null, off, perVisit: !o.ware && !o.once && heals(o.fx) }, price !== p0 ? { usual: p0 } : null, price !== p1 ? { why: coPriceWhy(S, X, o) } : null); }); }
+    const off = o.used ? 'Already taken.' : o.ware === 'card' && fullOf(S, o.id) ? `Your deck holds ${Fight.CARDS[o.id].most} of this card, and it can hold no more.` : o.taken ? 'Taken: once per visit' : coShut(S, X) || (fare ? fare.off : S.me.coin < price ? `Costs ${price} coin.` : null) || lack(S, o) || idle(S, o.fx); return Object.assign({}, o, { price, fare: fare ? fare.label : null, off, perVisit: !o.ware && !o.once && heals(o.fx) }, price !== p0 ? { usual: p0 } : null, price !== p1 ? { why: coPriceWhy(S, X, o) } : null); }); }
 // an offer that would do nothing: no card to upgrade, to remove or to hold, no burden to lift
 function idle(S, fx) { const any = X => S.me.deck.some(c => fits(S, c, X)); for (const e of fx || []) { const a = e[1] || {};
     if (e[0] === 'upgrade' && !a.random && !any({ why: 'upgrade', type: a.type })) return 'No card of yours can be upgraded.'; if (e[0] === 'remove' && !any({ why: 'remove', burden: a.burden || false, type: a.type })) return a.burden === 'only' ? 'You have no Burden that can be removed.' : 'You have no card that can be removed.';
@@ -333,7 +335,9 @@ function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; cons
     // The player went after an enemy that would leave (fight.js): it was slain, or it got away, and either way it paid no ransom.
     if (F.escaped) { text = `${f.name} ${K.plural ? 'get' : 'gets'} away from you.`; out[out.length - 1] = { say: `You went after the enemy, and the enemy got away. The enemy pays no ransom${K.trophy ? ' and leaves no trophy' : ''}.` }; }
     else if (F.chased && how === 'slain') out.push({ say: 'You went after the enemy, and the enemy is slain. A slain enemy pays no ransom.' });
-    if (pay) apply(S, [['coin', pay + (f.took || 0)]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
+    // Coin the enemy took comes back only from a slain enemy. An enemy that breaks and leaves keeps it.
+    const back = how === 'slain' ? f.took || 0 : 0; if (f.took) out.push({ say: back ? `You take back the ${f.took} coin the enemy took from you.` : `The enemy keeps the ${f.took} coin it took from you.` });
+    if (pay + back) apply(S, [['coin', pay + back]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
     if ((L.pays !== false || boss) && c.kind !== 'camp') { const P = c.pays || null, cards = drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && f.showed.includes(K.signature) && (P ? P.trophy >= 1 || rand(S) < P.trophy : boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
       if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run
       if (cards.length + tr.length) push(S, { kind: 'cards', title: boss ? 'What the lord leaves' : 'Spoils', cards: cards.concat(tr) }); }
@@ -368,7 +372,8 @@ function fight(S, foe, o) { o = o || {}; if (!S || S.over || S.fight || !Fight.F
 
 // ---- moving on ----
 function advance(S) { for (let guard = 0; guard < 40; guard++) { if (S.over) return;
-    S.modal = S.queue.shift() || null; if (S.modal) { if ((S.modal.kind === 'gear' && !S.modal.ids.length) || (S.modal.kind === 'deck' && !S.me.deck.some(c => eligible(S, c)))) continue; return; }
+    S.modal = S.queue.shift() || null; if (S.modal) { if (S.modal.kind === 'cards' && S.modal.cards.some(c => fullOf(S, c.id))) { S.modal.cards = S.modal.cards.filter(c => !fullOf(S, c.id)); if (!S.modal.cards.length) continue; }   // two rewards in a row may have offered the same card
+      if ((S.modal.kind === 'gear' && !S.modal.ids.length) || (S.modal.kind === 'deck' && !S.me.deck.some(c => eligible(S, c)))) continue; return; }
     const p = S.pending; if (!p) { if (S.map && S.map.busy) { siteStep(S); if (S.fight || S.modal) return; if (S.pending || S.map.busy) continue; } return; }   // the site you stand on goes on to its next step
     S.pending = null; if (p.n) openFight(S, p.n);   // the fight a law asked something about first
     else openFight(S, { type: (p.o && p.o.kind) || 'fight', foe: p.foe, lvl: levelNow(S), up: p.o.lvl || 0, terms: p.o.terms, win: p.o.win, deep: p.o.deep || 0, asked: true });   // the fight an option set off
