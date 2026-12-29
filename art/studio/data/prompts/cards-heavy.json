@@ -1,7 +1,7 @@
 {
  "_thread": {
   "school": "The Headsman's Trade: one heavy stroke, and the wait before it",
-  "people": "the headsman, in the words of hero/executioner in figures.json, shortened: a very tall heavy man in a close dark red hood and a long black leather coat, seen from the side or from behind, his face never seen. Beside him the other men of heavy trades: a big woodcutter in a grey-brown wool hood and a sheepskin coat, a broad smith in a brown leather apron. Whoever is struck is a man of the land: a rust-red coat, a grey mail shirt, a quilted linen coat, a knight in plate armour",
+  "people": "the headsman, in the words of hero/executioner in figures.json, shortened: a very tall heavy man in a close dark red hood with two eyeholes and a long black leather coat, seen from the side or from behind, his face never seen. Beside him the other men of heavy trades: a big woodcutter in a grey-brown wool hood and a sheepskin coat, a broad smith in a brown leather apron. Whoever is struck is a man of the land: a rust-red coat, a grey mail shirt, a quilted linen coat, a knight in plate armour",
   "things": "one heavy weapon in a picture, and each man keeps his own: the headsman one long broad two-handed sword with a square blunt tip; the woodcutter a long axe with a broad dark iron head; the smith a long-handled sledgehammer",
   "places": "the raised plank platform in the town square, the gallows hill outside the wall, the fort gate, the ford, the clearing of stumps, the churchyard under its bell tower",
   "light": "every hour and every weather; the dark red hood is the one strong colour",
@@ -11,7 +11,7 @@
   "shot": "deed",
   "who": "one",
   "light": "overcast",
-  "subject": "a headsman in a wide stance at the top of a downward stroke, a very tall heavy man in a close dark red hood and a long black leather coat, his long broad two-handed sword with a square blunt tip raised high over his head",
+  "subject": "a headsman in a wide stance at the top of a downward stroke, a very tall heavy man in a close dark red hood with two eyeholes and a long black leather coat, his long broad two-handed sword with a square blunt tip raised high over his head",
   "setting": "on a raised platform of rough planks in a town square, with the dim gables of houses behind him under a flat pale grey overcast sky",
   "mood": "One stroke, and it is his whole trade. Flat grey daylight on dark red and black."
  },
@@ -19,7 +19,7 @@
   "shot": "pair",
   "who": "two",
   "light": "low sun",
-  "subject": "a heavy man in a close dark red hood and a long black leather coat sitting quite still on a felled log, his long broad two-handed sword resting on his right shoulder, and far off a man in a grey mail shirt walking towards him",
+  "subject": "a heavy man in a close dark red hood with two eyeholes and a long black leather coat sitting quite still on a felled log, his long broad two-handed sword resting on his right shoulder, and far off a man in a grey mail shirt walking towards him",
   "setting": "on a muddy track over open heath, with long shadows on the pale dry grass, under a wide amber evening sky",
   "mood": "He can wait; the other one has to walk all that way. Low amber sun and long shadows."
  },
@@ -101,13 +101,13 @@
   "light": "fire",
   "subject": "a big woodcutter twisting back the other way, in a grey-brown wool hood, his long axe already sweeping back level before him, a man in a grey coat falling stiffly backwards at one side of him and a second man in a brown coat starting back at the other",
   "setting": "in a farmyard at night, in the red firelight of a burning hayrick behind them, with sparks drifting over a black barn roof",
-  "mood": "The axe is already moving, so it may as well come back through somebody. Red firelight and long black shadows."
+  "mood": "The axe is already moving, and it comes back the other way. Red firelight and long black shadows."
  },
  "card/setfeet": {
   "shot": "deed",
   "who": "one",
   "light": "storm",
-  "subject": "a heavy man in a long black leather coat and a close dark red hood standing in a wide low stance knee-deep in a ford, the brown water piling up white against his legs, his long broad two-handed sword held low in both fists",
+  "subject": "a heavy man in a long black leather coat and a close dark red hood with two eyeholes, standing in a wide low stance knee-deep in a ford, brown water piling up white against his legs, his long broad sword held low in both fists",
   "setting": "in a swollen river with rain beating its surface, the far bank and its bent alders dim behind him under a low slate-grey storm sky",
   "mood": "Planted: the river goes round him, and so will whatever comes next. Grey rain light on white water."
  },
@@ -115,7 +115,7 @@
   "shot": "person",
   "who": "one",
   "light": "dawn",
-  "subject": "a very tall heavy man at rest, in a close dark red hood and a long black leather coat, his head bowed and his shoulders dropped, the cloth of the hood sucked in hollow against his mouth, his long broad two-handed sword resting on his shoulder",
+  "subject": "a very tall heavy man at rest, in a close dark red hood with two eyeholes and a long black leather coat, his head bowed and his shoulders dropped, the cloth of the hood sucked in hollow against his mouth, his long broad two-handed sword resting on his shoulder",
   "setting": "on a trampled field at daybreak, with a thin line of red along the horizon behind him under a cold dawn sky still dark blue overhead",
   "mood": "After the stroke and before the next: the only rest there is. Thin cold first light."
  },
@@ -123,7 +123,7 @@
   "shot": "close",
   "who": "two",
   "light": "clear",
-  "subject": "a very tall man in a close dark red hood at the end of a downward stroke, his long broad two-handed sword down before him, and a step beyond it a man in a grey coat stumbling back between the two halves of his rust-red shield, split from top to bottom",
+  "subject": "a very tall man in a close dark red hood with two eyeholes at the end of a downward stroke, his long broad sword down before him, and a step beyond it a man in a grey coat stumbling back between the two halves of his rust-red shield, split from top to bottom",
   "setting": "on a stone bridge, with the low parapet behind them and pale water beyond, under a clear windy blue sky with torn white cloud",
   "mood": "One stroke, and what was whole is two. Bright hard daylight on split boards."
  },
@@ -139,7 +139,7 @@
   "shot": "below",
   "who": "one",
   "light": "snow",
-  "subject": "a headsman in a close dark red hood and a long black leather coat, holding one long broad two-handed sword with a square blunt tip straight up over his head, quite still, snow lying along the blade and on his shoulders",
+  "subject": "a headsman in a close dark red hood with two eyeholes and a long black leather coat, holding one long broad two-handed sword with a square blunt tip straight up over his head, quite still, snow lying along the blade and on his shoulders",
   "setting": "against a heavy white-grey winter sky, with snow falling past him and the top of a gallows post dim at one side",
   "mood": "It has not fallen yet. The longer it hangs, the less he likes it. Flat snow light round a black shape."
  },
@@ -147,7 +147,7 @@
   "shot": "close",
   "who": "two",
   "light": "overcast",
-  "subject": "a tall man in a close dark red hood at the end of a rising stroke, his long broad sword swept up to one side, and a step before him a big man in a brown coat, both arms still raised over his head, holding only the cut-off stump of a wooden haft",
+  "subject": "a tall man in a close dark red hood with two eyeholes at the end of a rising stroke, his long broad sword swept up to one side, and a step before him a big man in a brown coat, both arms raised over his head, holding only the cut stump of a wooden haft",
   "setting": "on churned mud before the timber gate of a fort, where the iron head of his weapon has fallen, under a low leaden grey sky",
   "mood": "He had plans for that swing. Flat grey daylight on a stump of wood."
  },
@@ -163,7 +163,7 @@
   "shot": "pair",
   "who": "two",
   "light": "dusk",
-  "subject": "a spent man down on one knee, in a close dark red hood and a long black leather coat, his head hanging and his gloved hands empty, his long broad sword lying in the grass before him, and far behind him a knight in dented plate armour sitting slumped against a stone wall",
+  "subject": "a spent man down on one knee, in a close dark red hood with two eyeholes and a long black leather coat, his head hanging and his hands empty, his long broad sword lying in the grass, and far behind him a knight in dented plate armour sitting slumped against a stone wall",
   "setting": "on a trampled hillside below a ruined sheepfold, under a dim violet dusk sky with one last band of orange",
   "mood": "All of it went into one blow, and nobody asks what he had left. The last orange light, going."
  }
