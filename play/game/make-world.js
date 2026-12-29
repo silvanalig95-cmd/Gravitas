@@ -10,61 +10,106 @@ const out = path.join(__dirname, 'data', 'world-map.js');
 
 // ---- what is written by hand on a continent, by its seed ----
 // The generator gives the ground, the ways, and the first names. What the world draft decides on top of that stands here, so that a new bake of the
-// same seed gives the same map. Nothing here moves a site, a way, or a border: names, who holds which seat, and who the people and the rivals of a realm are.
-//   names   { sites, lands, realms, rulers }, each { id: [the name the generator gave, the name on the map] }. The old name is checked, so that a
-//           change to the generator that deals other names is noticed.
+// same seed gives the same map. Nothing here moves a site, a way, or a border: names, who holds which seat, who the people and the rivals of a realm are, how hard each land is, and where a run may begin.
+// Everything is written by name, never by number, so that it still fits when sites are placed or numbered anew. A name that is not on the map is reported.
+//   names   { sites, lands, realms, rulers }, each a list of [the name the generator gave, the name on the map]. All that follows uses the names on the map.
 //   lords   the lords with a seat of their own (design/world/NAMES.md, section 2): [enemy, [seat]]. The lord holds that seat in every run and is met
 //           nowhere else. With two seats, each run deals which one it is. An enemy that is not in the build yet may stand here: until it is, the
 //           seat is dealt like any other.
 //   people  { realm: [enemies] }, the enemies who are the people of a realm (LORE.md, section 3), ordinary and stronger ones. land.js deals about 1 fight
 //           in 3 of the realm from them. An enemy that is not in the build is left out. A realm needs one of each role at least.
 //   rivals  [realm, realm], the pairs that pull against each other (LORE.md, appendix B1). run.js: favour with one costs favour with the other.
+//   grades  { quiet, dangerous, deadly }, the lands of each grade: how hard a land is, in every run, after LORE.md, sections 3 and 4. Every land stands in one list. The grades
+//           are a patchwork: each part of the map has all three, each Quiet land borders a harder one, and the north has more Deadly lands than any other part.
+//   starts  [land, town], where a run may begin, in place of the sites the generator found: startBy below finds the site in that land, beside that town. The land is Quiet.
 const HAND = { 14: {
   names: {
-    realms: { 1: ['the Free Towns of Marrowric', 'the League of Lychbridge'] },
-    rulers: { 6: ['the Pale King', 'the Barrow King'] },
-    lands: { 29: ['the Lych Glebe', 'the Way of Saint Orran'], 39: ['Stagcross Way', 'the Way of Ashes'], 61: ['the Cold Ice', 'Hild’s Ice'], 62: ['the Snow Whites', 'the Glass Mile'],
-      68: ['the Winter Snows', 'the Winter Road'], 70: ['the Pale Marches', 'the Redward March'], 80: ['White Frost', 'the Stonebourne Ice'], 81: ['the Snow Ice', 'the Arn Ice'] },
-    sites: { 231: ['Palewatch', 'Boarwatch'], 777: ['the Hall at High', 'the Briar Hall'], 1853: ['Sorrow Gate', 'Lych Gate'], 2025: ['Sorrowden', 'Eelden'], 2286: ['Sorrowcombe', 'Gorsecombe'] } },
+    realms: [['the Free Towns of Marrowric', 'the League of Lychbridge']],
+    rulers: [['the Pale King', 'the Barrow King']],
+    lands: [['the Lych Glebe', 'the Way of Saint Orran'], ['Stagcross Way', 'the Way of Ashes'], ['the Cold Ice', 'Hild’s Ice'], ['the Snow Whites', 'the Glass Mile'],
+      ['the Winter Snows', 'the Winter Road'], ['the Pale Marches', 'the Redward March'], ['White Frost', 'the Stonebourne Ice'], ['the Snow Ice', 'the Arn Ice']],
+    sites: [['Palewatch', 'Boarwatch'], ['the Hall at High', 'the Briar Hall'], ['Sorrow Gate', 'Lych Gate'], ['Sorrowden', 'Eelden'], ['Sorrowcombe', 'Gorsecombe']] },
   lords: [
-    ['ferryman', [352]],          // Boar Staithe, on Yew Sound
-    ['deacon', [943]],            // Kiteminster
-    ['flayedprior', [1918]],      // Grim Priory
-    ['palesaint', [672, 1393]],   // Hazel Priory or Saint Sigeric’s: two houses say they have the body, and each run deals which is right
-    ['weepingsaint', [1015]],     // Saint Cyneburh’s
-    ['ashenhost', [390]],         // Stone Camp, on Sable Lea
-    ['cult-hierophant', [1580]],  // the Scar Stones
-    ['nightmother', [762]],       // the Slate Circle
-    ['captain', [1815]],          // Ironwall
-    ['jarl', [159]],              // the Frost Hearth
-    ['mute', [1319]],             // the Iron Adit
-    ['choirbelow', [1384]],       // Cragseam
-    ['bone-saint', [266]],        // Stag Undercroft
-    ['barrowking', [13]],         // the Winter Minster
-    ['trialchampion', [1247]],    // Oakgarth
-    ['lastlord', [2194]],         // the Iron Ring
-    // in the catalogue and not in the build yet
-    ['pilgrimage', [2252]], ['bog-witch', [475]] ],   // Eagle Priory, Heronhithe. (The Hollow King of High Hall is not here: the Revenant Knight holds that seat)
+    ['ferryman', ['Boar Staithe']], ['deacon', ['Kiteminster']], ['flayedprior', ['Grim Priory']],
+    ['palesaint', ['Hazel Priory', 'Saint Sigeric’s']],   // two houses say they have the body, and each run deals which is right
+    ['weepingsaint', ['Saint Cyneburh’s']], ['ashenhost', ['Stone Camp']], ['cult-hierophant', ['the Scar Stones']], ['nightmother', ['the Slate Circle']],
+    ['captain', ['Ironwall']], ['jarl', ['the Frost Hearth']], ['mute', ['the Iron Adit']], ['choirbelow', ['Cragseam']], ['bone-saint', ['Stag Undercroft']],
+    ['barrowking', ['the Winter Minster']], ['trialchampion', ['Oakgarth']], ['lastlord', ['Iron Ring']],
+    // in the catalogue and not in the build yet. (The Hollow King of High Hall is not here: the Revenant Knight holds that seat)
+    ['pilgrimage', ['Eagle Priory']], ['bog-witch', ['Heronhithe']] ],
   people: {
-    0: ['tollmen', 'bailiffs', 'taxfarmer', 'men-at-arms', 'crossbowmen', 'deserter'],   // Sorrowric: a toll on each road, the men who bought it, the soldiers it pays, and those it has not paid
-    1: ['tollmen', 'bailiffs', 'knifeman', 'cutpurses', 'fletcher'],            // the League: a chain across each road, debts collected, what a rich town draws, and the shot it hires
-    2: ['sergeant', 'levy', 'deserter', 'crossbowmen'],                         // Yarrowmark: three garrisons, and a levy that was called for forty days
-    3: ['lostsoldier', 'pitfighter', 'men-at-arms', 'poacher', 'footpad'],      // Aldricmark: the old king’s posted men, farmland, and garrisons that live by robbing
-    4: ['flagellants', 'hangedmen', 'resurrection', 'madhermit', 'deserter'],   // Brockmere: a realm put out of the Church, where nobody may be buried
-    5: ['flagellants', 'greysister', 'preacher', 'relic-thief', 'men-at-arms'], // the See: penitents, sisters, relic-sellers, and the bishop’s own army
-    6: ['wight', 'hangedmen', 'grave-bride', 'drowned', 'fenlights'],           // the Barrow Realm: the dead
-    7: ['reavers', 'tollmen', 'deserter', 'knifeman'] },                        // the Reaver Coast: Osric’s crews, his toll at Fen Crossing, and captains who take land without him
-  rivals: [[0, 2], [0, 3], [0, 7], [4, 5], [5, 1], [5, 6]] } };
+    'the Kingdom of Sorrowric': ['tollmen', 'bailiffs', 'taxfarmer', 'men-at-arms', 'crossbowmen', 'deserter'],   // a toll on each road, the men who bought it, the soldiers it pays, and those it has not paid
+    'the League of Lychbridge': ['tollmen', 'bailiffs', 'knifeman', 'cutpurses', 'fletcher'],   // a chain across each road, debts collected, what a rich town draws, and the shot it hires
+    'the Yarrowmark March': ['sergeant', 'levy', 'deserter', 'crossbowmen'],   // three garrisons, and a levy that was called for forty days
+    'the Realm of Aldricmark': ['lostsoldier', 'pitfighter', 'men-at-arms', 'poacher', 'footpad'],   // the old king’s posted men, farmland, and garrisons that live by robbing
+    'the Kingdom of Brockmere': ['flagellants', 'hangedmen', 'resurrection', 'madhermit', 'deserter'],   // a realm put out of the Church, where nobody may be buried
+    'the See of Greymouth': ['flagellants', 'greysister', 'preacher', 'relic-thief', 'men-at-arms'], // the See: penitents, sisters, relic-sellers, and the bishop’s own army
+    'the Barrow Realm': ['wight', 'hangedmen', 'grave-bride', 'drowned', 'fenlights'],   // the dead
+    'the Reaver Coast': ['reavers', 'tollmen', 'deserter', 'knifeman'] },   // Osric’s crews, his toll at Fen Crossing, and captains who take land without him
+  rivals: [['the Kingdom of Sorrowric', 'the Yarrowmark March'],
+    ['the Kingdom of Sorrowric', 'the Realm of Aldricmark'],
+    ['the Kingdom of Sorrowric', 'the Reaver Coast'],
+    ['the Kingdom of Brockmere', 'the See of Greymouth'],
+    ['the See of Greymouth', 'the League of Lychbridge'],
+    ['the See of Greymouth', 'the Barrow Realm']],
+  grades: {
+    quiet: [
+      'the Boar Street',   // north-west: its living tenants pay the Barrow King and are left alone
+      'North Wardlands', 'the Ravengate Liberty',   // north
+      'Ormbrook Fields', 'Grey Heath', 'the Vale of Stagbridge', 'Red Abbeylands', 'Saint Wystan’s Way',   // east
+      'the Way of Saint Orran', 'Whin Down', 'the Widow Glebe',   // middle
+      'Saint Wystan’s Mile', 'Greymouth Fields', 'the Lychbridge Shire',   // west
+      'Yarrowstow Fields', 'the Briar Straight', 'Hale Causeway', 'the Wych Hursts', 'Hawk Forest',   // south-west
+      'the Orrangate Shire', 'the Lych Mile', 'Hazel Chase', 'the Vale of Brackmouth',   // south
+      'Saint Edmund’s Way', 'Elm Frith', 'Saint Cuthred’s Mile',   // south-east
+    ],
+    dangerous: [
+      'Hoar Field', 'the Winter Road', 'Yew Sound',   // north-west
+      'the Birch Street', 'Sable Lea', 'the North Sisters',   // north
+      'the Marrowall March', 'the Wych Straight', 'the Yarrow Delfs', 'Widowborough Hundred', 'Gorsecross Way', 'the Dry Stones', 'the Rust Street', 'Fallow Moor', 'Cross Fell',   // east
+      'the Hawk Mile', 'the Stoneward Pale', 'the Hild Seams', 'the Field of Weir',   // middle
+      'the Old Oak Road', 'Sable Mead', 'Cross Mead', 'the Flintpale Watch',   // west
+      'the Old Fern Road', 'the Fern Mile',   // south-west
+      'Lychbury Hundred', 'the Cragpale Watch', 'the Cross Marches', 'the Way of Ashes', 'the Old Boar Road', 'the Ash Reaches',   // south
+      'the Hollowbridge Liberty', 'the Bleak Sisters', 'the Briar Shore',   // south-east
+    ],
+    deadly: [
+      'Frost Hollows', 'Hild’s Ice', 'the Bracken Lows',   // north-west: the court of the Barrow King
+      'the Stonebourne Ice', 'the Cold Graves', 'the Glass Mile', 'the Arn Ice', 'the Redward March', 'the Hoar Floes',   // north: the ice inside the garrisons, the graves of those who farmed there, and a wall its soldiers walk away from
+      'the Sedge Levels', 'Dry Common', 'Thorn Edge',   // east
+      'the Grim Wolds', 'Cinder Causeway',   // middle: four armies burned what they passed
+      'the Briar Weald', 'the Fallow Hills',   // west: a hall with one guard, and a mine that is the Inquisition’s prison
+      'Kettlehaven Hundred', 'the Fallow Furlongs',   // south-west: plague in the one, and in the other the dead walk
+      'the Widow Teeth', 'the Ironwall March', 'Cinder Barrows',   // south: a Company nobody paid, and burnt hills
+      'Salt Causeway',   // south-east: the burnt waste
+    ] },
+  starts: [
+    ['the Lych Mile', 'Brockton'], ['Saint Edmund’s Way', 'Orranden'], ['Hazel Chase', 'Sableby'], ['Saint Wystan’s Way', 'Larkwell'], ['Saint Cuthred’s Mile', 'Widowick'],   // the five the generator found
+    ['the Ravengate Liberty', 'Crosscroft'],      // Yarrowmark, the north
+    ['the Boar Street', 'Hollowness'],            // the Barrow Realm, the north-west
+    ['the Lychbridge Shire', 'Greycombe'],        // the League, the west
+    ['Greymouth Fields', 'Greymouth'],            // the See, west of the middle
+    ['Ormbrook Fields', 'Nethercross'] ] } };     // Sorrowric, the north-east
 // HAND written onto a continent the generator made
-function byHand(G) { const H = HAND[G.seed]; if (!H) return G; const wrong = [], put = (list, what, names) => { for (const id in names || {}) { const o = list[id], [was, now] = names[id]; if (!o || o[what] !== was) wrong.push(`${id} is ${o ? o[what] : 'missing'}, not ${was}`); else o[what] = now; } };
+const START = { ways: [3, 5], lord: 4, kinds: 3, within: 8 };   // what a start needs: so many ways out, so many moves to the nearest seat of a lord, and so many kinds of land within so many moves
+// The site where a run begins, by its land and the town near it: of the sites that meet START, the one with the shortest way from the town. Of several, the one with nearest to 4 ways out,
+// then the one farther from a lord. Null where there is none.
+function startBy(G, land, town) { const days = World.days(G, town), seats = G.sites.filter(p => p.kind === 'lord').map(p => p.id);
+  const fit = land.sites.map(id => { const p = G.sites[id], n = p.edges.length; if (p.kind || n < START.ways[0] || n > START.ways[1]) return null; const hop = World.moves(G, id), lord = Math.min(...seats.map(v => hop[v])), kinds = new Set(G.lands.filter(L => L.sites.some(v => hop[v] <= START.within)).map(L => L.kind)).size;
+    return lord < START.lord || kinds < START.kinds ? null : { id, days: days[id], ways: Math.abs(n - 4), lord }; }).filter(Boolean);
+  fit.sort((a, b) => a.days - b.days || a.ways - b.ways || b.lord - a.lord || a.id - b.id); return fit.length ? fit[0].id : null; }
+function byHand(G) { const H = HAND[G.seed]; if (!H) return G; const wrong = [], find = (list, name, what) => { const o = list.find(x => x.name === name); if (!o) wrong.push(`no ${what} is called ${name}`); return o; };
+  const put = (list, what, names) => { const now = (names || []).map(([was, name]) => { const o = list.find(x => x[what] === was); if (!o) wrong.push(`nothing is called ${was}, to be called ${name}`); return [o, name]; }); for (const [o, name] of now) if (o) o[what] = name; };
   put(G.sites, 'name', H.names.sites); put(G.lands, 'name', H.names.lands); put(G.realms, 'name', H.names.realms); put(G.realms, 'ruler', H.names.rulers);
-  G.lords = H.lords.map(([foe, seats]) => ({ foe, seats: seats.slice() })); for (const f of G.lords) for (const v of f.seats) if (!G.sites[v] || G.sites[v].kind !== 'lord') wrong.push(`${v} is not a seat, and ${f.foe} should hold it`);
-  for (const id in H.people || {}) { if (!G.realms[id]) wrong.push(id + ' is no realm, and has people'); else G.realms[id].people = H.people[id].slice(); }
-  for (const [a, b] of H.rivals || []) { if (!G.realms[a] || !G.realms[b] || a === b) wrong.push(`${a} and ${b} cannot be rivals`); else { G.realms[a].rivals.push(b); G.realms[b].rivals.push(a); } } for (const r of G.realms) r.rivals.sort((a, b) => a - b);
+  G.lords = H.lords.map(([foe, seats]) => ({ foe, seats: seats.map(name => { const p = find(G.sites, name, 'seat'); if (p && p.kind !== 'lord') wrong.push(`${name} is not a seat, and ${foe} should hold it`); return p ? p.id : -1; }) }));
+  for (const name in H.people || {}) { const R = find(G.realms, name, 'realm'); if (R) R.people = H.people[name].slice(); }
+  for (const [a, b] of H.rivals || []) { const A = find(G.realms, a, 'realm'), B = find(G.realms, b, 'realm'); if (A && B) { A.rivals.push(B.id); B.rivals.push(A.id); } } for (const r of G.realms) r.rivals.sort((a, b) => a - b);
+  if (H.grades) { const got = new Set(); ['quiet', 'dangerous', 'deadly'].forEach((k, i) => { for (const name of H.grades[k]) { const L = find(G.lands, name, 'land'); if (!L) continue; if (got.has(L)) wrong.push(`${name} has two grades`); got.add(L); L.grade = i + 1; } }); for (const L of G.lands) if (!got.has(L)) wrong.push(`${L.name} has no grade`); }
+  if (H.starts) G.starts = H.starts.map(([land, town]) => { const L = find(G.lands, land, 'land'), T = find(G.sites, town, 'town'); if (!L || !T) return -1; const id = startBy(G, L, T.id); if (id == null) wrong.push(`no site of ${land} is fit for a start`); else if (L.grade !== 1) wrong.push(`${land} is not Quiet, and a run begins there`); return id; });
   if (wrong.length) throw new Error('HAND does not fit the continent of seed ' + G.seed + ': ' + wrong.join('; ')); return G; }
 // the continent of a seed as it is baked
 const continent = (seed, o) => byHand(World.make(seed, o));
-module.exports = { HAND, byHand, continent };
+module.exports = { HAND, START, byHand, continent };
 
 if (require.main === module) {
   let seed = Number(process.argv[2]);

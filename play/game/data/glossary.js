@@ -27,7 +27,7 @@ const GLOSSARY = {
   // ---- conditions ----
   hex: { name: 'Hex', icon: 'hex', colour: 'violet', text: 'At the end of each round, whoever has Hex loses that much Health. Guard does not block it. Hex on an enemy stays for the whole fight. Hex on you goes down by 1 each round. Every 2 points of Wits add 1 to the Hex your cards apply.' },
   bleed: { name: 'Bleed', icon: 'bleed', colour: 'blood', text: 'When a fighter with Bleed attacks, that fighter first loses Health equal to the Bleed, and the Bleed is then halved. Guard does not block it.' },
-  fear: { name: 'Fear', icon: 'fear', colour: 'bone', text: 'Each Fear on an enemy raises its breaking point by 1 Health, up to half the Health the enemy started with. Fear stays for the whole fight. Every 2 points of Presence add 1 to the Fear your cards apply. An enemy that cannot break is not affected.' },
+  fear: { name: 'Fear', icon: 'fear', colour: 'bone', text: 'Each Fear on an enemy raises its breaking point by 1 Health, up to half the Health the enemy started with. Fear stays for the whole fight. Every 2 points of Presence add 1 to the Fear your cards apply. An enemy that cannot break fights on whatever its Fear, but cards of yours that count Fear still count it.' },
   weakened: { name: 'Weakened', icon: 'weak', colour: 'violet', text: 'Each attack of a Weakened fighter deals 6 less damage. It lasts for the number of rounds shown. Every 2 points of Wits make the Weakened you apply 1 stronger.' },
   armour: { name: 'Armour', icon: 'armour', colour: 'steel', text: 'Each of your attacks deals that much less damage to an enemy with Armour. Hex, Bleed, and Fear are not reduced.' },
   counter: { name: 'Counter', icon: 'counter', colour: 'blood', text: 'In a round in which the enemy shows a card with Counter, you lose that much Health each time you play a card that attacks. A card that hits several times counts once.' },
@@ -45,7 +45,7 @@ const GLOSSARY = {
   guilt: { name: 'Guilt', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'It cannot be played. While it is in your hand, you cannot play Oath or Litany cards. It stays in your deck until a service or an event removes it.' },
   debt: { name: 'Debt', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'When you draw it, you have 1 less Effort that round. You can play it for 6 coin. Then it is removed from your deck for the rest of the run.' },
   'broken oath': { name: 'Broken Oath', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'What an Oath card becomes when you play a Foul card, and what A Promise becomes when you break the promise. It cannot be played. In a round in which you draw it, your attacks deal 2 less damage. It stays a Broken Oath for the rest of the run unless a card or a service mends it.' },
-  'a promise': { name: 'A Promise', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'You carry it while you hold an errand. It cannot be played, and nothing removes it but the errand. When you keep the promise, it becomes the card that the errand pays. When you break the promise, it becomes a Broken Oath.' },
+  'a promise': { name: 'A Promise', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'You carry it while you hold an errand. It cannot be played, and nothing removes it but the errand. When you draw it, you gain a little Guard. When you keep the promise, it becomes the card that the errand pays. When you break the promise, it becomes a Broken Oath.' },
 
   // ---- your deck and your run ----
   'draw pile': { name: 'Draw pile', text: 'The cards of your deck that you have not drawn yet in this fight. You draw from it at the start of each round. When it is empty, your discard pile is shuffled and becomes the new draw pile.' },
@@ -55,7 +55,8 @@ const GLOSSARY = {
   rarity: { name: 'Rarity', text: 'Cards and gear come in five rarities: Common (grey), Uncommon (blue), Rare (gold), Legendary (ember), and Mythic (black opal). A rarer card or piece of gear is stronger or does something unusual, and is offered less often.' },
   follower: { name: 'Follower', icon: 'companion', colour: 'sage', text: 'Someone who travels with you. A follower adds a Companion card to your deck for as long as that follower stays with you.' },
   test: { name: 'Test', text: 'A test compares one of your attributes with a number. “Tests Will 3” means that you pass if your Will is 3 or more, and fail if it is less. Nothing is rolled. The choice shows what happens when you pass and when you fail.' },
-  level: { name: 'Level', text: 'How strong an enemy is. Each level gives an enemy more Health and makes each of its attacks deal more damage (1 more for each level, for most enemies). From some levels on, more cards join its deck. Enemies gain levels as a run goes on.' },
+  level: { name: 'Level', text: 'How strong an enemy is. Each level gives an enemy more Health and makes each of its attacks deal more damage (1 more for each level, for most enemies). From some levels on, more cards join its deck. All enemies gain levels with what you do in a run: every fight you win counts, and a lord counts most. Enemies in Dangerous and Deadly lands have more levels.' },
+  camp: { name: 'Camp', icon: 'rest', colour: 'ember', text: 'You can camp on any site you have dealt with, but not in a town. Each night takes 1 day and heals a fifth of your maximum Health and 1 Nerve. Each night you may be attacked, more often in a harder land and more often with every night at the same site.' },
   wake: { name: 'Wake', text: 'A count kept in a land under the law “Tread softly”. Each attack card with a cost of 2 or more Effort that you play there adds 1 Wake. Wake is counted at the end of each fight. For every 3 Wake, every enemy you meet in that land afterwards has 12 more Health and deals 2 more damage with each attack.' },
 
   // ---- words on your cards ----
@@ -79,8 +80,8 @@ const GLOSSARY = {
   order: { name: 'Order', text: 'This effect happens only if you have already played a Companion card this round.' },
   goad: { name: 'Goad', text: 'One card the enemy shows that does not attack is replaced by an attack card for this round. The enemy plays the next attack card from the deck, or an attack card at hand if the deck holds none. A card drawn from the deck is replaced first, then the chosen card. A card that a Wind-up prepared is never replaced. A Mindless enemy cannot be goaded.' },
   backstab: { name: 'Backstab', text: 'This effect happens only if the enemy has no Guard just before this card attacks.', foe: 'This effect happens only if you have no Guard just before this card takes effect. 1 Guard is enough to prevent it. The enemy’s cards take effect from left to right, so an earlier attack can use up your Guard first.' },
-  known: { name: 'Known', text: 'An enemy’s card is Known if you have seen this enemy play it before this round, in this fight or in an earlier fight of this run.' },
-  read: { name: 'Read', text: 'You have Read the round if every card the enemy shows this round is Known.' },
+  known: { name: 'Known', text: 'An enemy’s card is Known if you saw it before this round: this enemy played it in this fight or in an earlier fight of this run, a Wind-up prepared it, or one of your cards showed it to you.' },
+  read: { name: 'Read', text: 'You have Read the round if 1 or more of the cards the enemy shows this round are Known.' },
   now: { name: 'Now', text: 'What a growing number on this card comes to at this moment. It is worked out by the same rule that plays the card.' },
   raised: { name: 'Changed number', text: 'This number is not the one printed on the card. Hover it to see what changes it.' },
 

@@ -2,7 +2,8 @@
 
 A run is played on one map that the player roams. This file is the contract between the parts: the generator, the painter, the content
 dealer, and the run rules. Change it first, then the code. (The flow before the map, three roads from place to place, is gone from the code.
-A run saved in it, version 1, cannot be continued: the title says so, and it is cleared when a new run begins.)
+A run saved in it, version 1, cannot be continued, and neither can one saved under the rules of version 2, where days made enemies stronger. The
+title says so, and it is cleared when a new run begins.)
 
 ## What the player does
 
@@ -11,7 +12,8 @@ A run saved in it, version 1, cannot be continued: the title says so, and it is 
   run, with the exceptions that belong to the geography (towns, crossings, the seats of lords) and the lords with a seat of their own. A
   continent generated per run stays possible later: it is the same generator with another seed.
 - The continent is large: some 2,000 to 2,600 sites, 60 to 80 moves from one coast to the other by the shortest way.
-- A run begins on a quiet site of the continent. The player stands on a **site** and moves along a road to a neighbouring site. Arriving there
+- A run begins at 1 of 10 places, all over the map. The title offers 3 of them, and leaves it to chance if the player does not choose
+  (see Where a run begins). The player stands on a **site** and moves along a road to a neighbouring site. Arriving there
   resolves what the site is: a fight, an event, a service, a town, a cache, a crossing, a lord's stronghold. Then they choose again.
 - Most sites are **unknown** (a question mark) until the player stands on them. Landmarks (towns, strongholds, crossings) are seen from
   afar. Everything else becomes known through play: rumours in towns, events, gear, followers, attributes.
@@ -22,11 +24,14 @@ A run saved in it, version 1, cannot be continued: the title says so, and it is 
 - Lands belong to **realms** (a king, the Church, a league of towns, nobody). In this rework a realm is a name, a ruler, a border on the map,
   a faction, its **people** (the enemies you meet more often inside its border, see What a site holds), its **rivals**, and your **Favour**
   with it (see Errands and favour). Any further diplomacy between realms comes later and must not be blocked by anything built now.
-- **Time.** Every move takes days (1 on a road, 2 on a track through forest, marsh or hills, 3 over a pass or by ferry). The world declines:
-  every 12 days every enemy gains a level and prizes rise with them. Lands further from the start are also harder. So the run has no end
-  and no safe corner: it is lost when Health reaches 0.
-- **Healing is predictable.** On any site the player has dealt with they may make camp: heal a quarter of their maximum Health for 2 days.
-  Towns have an inn and often a healer, for coin. The generator guarantees that a place to rest or be treated and a trader are never far.
+- **Time.** Every move takes days (1 on a road, 2 on a track through forest, marsh or hills, 3 over a pass or by ferry). Days matter for the
+  promises held, and for nothing else: no enemy grows stronger because days pass.
+- **How hard a fight is** depends on the grade of the land and on what the player has done, never on how far they have walked or in which
+  direction (see How hard a fight is). It never stops rising, so the run has no end: it is lost when Health reaches 0.
+- **Healing is predictable.** On any site the player has dealt with, except in a town, they may make camp for as many nights as they choose, at a
+  risk that is stated (see Camp). Towns have an inn and often a healer, for coin and without risk. The generator guarantees that a place to
+  rest or be treated and a trader are never far: outside the Deadly lands a town, an inn, or a healer lies within 5 moves of every site, half of
+  them within 2 days, 9 in 10 within 6, none beyond 12.
 - Sites the player has dealt with can be passed through freely (the days still pass).
 
 ## Words
@@ -39,6 +44,8 @@ A run saved in it, version 1, cannot be continued: the title says so, and it is 
 | realm | a ruler's territory: several lands. |
 | biome | the ground of a cell: sea, ice, peaks, plain, farmland, forest, marsh, heath, hills, highland, waste, snow. |
 | landmark | a site seen from afar: a town, a stronghold, a crossing. |
+| grade | how hard a land is, the same in every run: Quiet, Dangerous, or Deadly. The same three words and marks stand for a single fight. |
+| growth | the levels every enemy has gained by what the player has done in this run. |
 
 Site kinds: `start`, `fight`, `elite`, `lord`, `event`, `service`, `town`, `cache`, `crossing`.
 `sub` narrows a kind: service → `healer` `rest` `smith` `trader` `trainer` `shrine`; town → `village` `town` `city`; crossing → `bridge`
@@ -52,12 +59,14 @@ Two steps, kept apart:
   realms, and the sites that are fixed by the geography (`town`, `crossing`, `lord`, with their names). Every other site has `kind: null`.
   It may take as long as it needs; it runs when we make the map, not when a run starts. `node play/game/make-world.js <seed>` writes `G` in
   a compact form to `play/game/data/world-map.js` (browser global `GravitasMap`), and `World.load(baked)` gives `G` back. What is written by
-  hand on top of the generator, names and the lords with a seat of their own, stands in `HAND` in make-world.js by the seed, so that a new
-  bake of the same seed gives the same map. It changes no id, no place, no way, and no distance (world.test.js checks that). The game loads
+  hand on top of the generator (names, the lords with a seat of their own, the people and the rivals of realms, the grades of the lands, and the
+  places where a run may begin) stands in `HAND` in make-world.js by the seed, so that a new bake of the same seed gives the same map. All of it is
+  written by name, never by number, so that it still fits when sites are placed or numbered anew, and a name that is not on the map stops the
+  bake. It changes no id, no place, no way, and no distance (world.test.js checks that). The game loads
   that file, so the map does not depend on how a browser rounds its arithmetic, and a later change to the generator cannot alter a map
   that runs are saved on.
-- `World.deal(G, runSeed)` → the run's world `W`: the same geography, with a `kind`, `sub`, `danger`, `prize`, and `seed` dealt for every
-  site that the geography left open, and the `start`. Deterministic and quick (well under a second), so a saved run keeps only its run seed.
+- `World.deal(G, runSeed, { start })` → the run's world `W`: the same geography, with a `kind`, `sub`, `danger`, `prize`, and `seed` dealt for every
+  site that the geography left open, and the `start` (the one asked for, or one of `G.starts` by the run seed). Deterministic and quick (well under a second), so a saved run keeps only its run seed and its start.
   The balance rules below are kept by the deal, for every run seed.
 
 Nothing in `W` changes during a run; what the player knows and has done lives in the run.
@@ -68,17 +77,18 @@ W = { v: 2, seed, run, w, h,                                 // grid of cells, w
            biome: Uint8Array (index into World.BIOMES), land, realm: Int16Array (id or -1), river: Uint8Array (0 none, 1 stream, 2 river, 3 great river) },
   sites:  [{ id, x, y,                                  // id is the index; x, y in cell units (not whole numbers)
              biome, land, realm, kind, sub, name,       // name: its own for landmarks, else null
-             landmark, danger (1..3), level (0.., from distance to the start), prize (0..4), seed, edges: [edge ids] }],
+             landmark, danger (1..3), level (0, 2, or 4, by the grade of its land), prize (0..4), seed, edges: [edge ids] }],
   edges:  [{ id, a, b, kind, days, pts: [[x, y], ...] }],   // pts: the line to draw, from a to b
   rivers: [{ pts: [[x, y], ...], width (1..3), name }], lakes: [{ pts, name }],
-  lands:  [{ id, kind, name, biome, realm, sites: [ids], seat (site id of its lord's stronghold or chief town), level, x, y (where its name goes), size }],
+  lands:  [{ id, kind, name, biome, realm, sites: [ids], seat (site id of its lord's stronghold or chief town), grade (1 Quiet, 2 Dangerous, 3 Deadly), level, x, y (where its name goes), size }],
   realms: [{ id, name, ruler, faction, capital (site id), lands: [ids], tint (0..7) }],
   lords: { [site id of a seat]: enemy id },             // the lords with a seat of their own, in this run
   start } // site id
 ```
 
 Helpers: `World.BIOMES`, `World.SITE_KINDS`, `World.SEA`, `World.neighbours(W, id) → [{ site, edge }]`, `World.within(W, id, steps) → [ids]`,
-`World.route(W, a, b) → { sites, days }`, `World.use(DATA.places)` to learn the twelve kinds and their names.
+`World.route(W, a, b) → { sites, days }`, `World.GRADES`, `World.GRADE_LEVEL`, `World.offers(G, seed, n)` (the places to begin a player is
+offered), `World.beginning(G, id)` (what lies near one of them).
 
 Rules the generator keeps (world.test.js checks them over many seeds):
 - geography makes sense: rivers run downhill from high ground to the sea or a lake; forests where it is wet, heath and waste where it is
@@ -90,27 +100,87 @@ Rules the generator keeps (world.test.js checks them over many seeds):
   outback, a lord's seat in every land that has a lord;
 - balance: from any site, a `rest` or `healer` or a town lies within 5 moves and a trader within 8; fights (with elites) are 40 to 50% of
   the sites of a land, and no way from the start to a third land avoids every fight;
-- the start is a quiet site in a mild land, with 3 to 5 ways out, no elite or lord within 3 moves. The geography names 4 to 8 such sites
-  in different parts of the continent (`G.starts`), and the deal chooses one, so that runs do not all begin in the same corner;
-- difficulty rises outward: `level` grows with distance from the start, and the late kinds (ice-road, catacomb) lie far out.
+- the start is an empty site in a land that is easy by its kind, with 3 to 5 ways out, no elite or lord within 3 moves. The generator finds 4 to
+  8 such sites in different parts of the continent (`G.starts`); on the baked continent they are chosen by hand;
+- a land has a grade. The generator gives it by the kind of land (`KIND_GRADE`); on the baked continent it is written by hand.
+
+## How hard a fight is
+
+**Level of an enemy = growth + grade of the land + what the site adds.**
+
+| part | levels |
+|---|---|
+| grade of the land | Quiet 0, Dangerous 2, Deadly 4 (`GRADE_LEVEL` in world.js) |
+| the site | a stronger enemy 1, a lord 1, the enemy of a hunt 1 more, a lord of a mine 1 for every level of it you have won |
+| growth | 1 for every 12 points (`GROWTH` in run.js): a won fight gives 3 points, a beaten lord 8, an event, a cache, or a crossing 1 |
+
+- Walking, waiting, camping, buying, towns, services, fights yielded, and fights at a camp add nothing. Growth never stops and has no upper end.
+- The player sees the number in three places: the line of the day in the panel ("All enemies are 2 levels stronger than at the start."), the tooltip
+  of an enemy's level, which adds up the parts, and the journal, with the points and the rule. `Run.strength(S)` and `Run.levelOf(S, id)` give them.
+- **Harder lands pay better.** `prize` of a site rises with the grade; `pays` in land.js turns it into coin, the rarity of the cards, and the gear. A lord
+  pays by the grade alone (`LORD_PAYS`): 22, 28, or 34 coin and 4 for each level, better cards, and in a Deadly land 4 cards and 3 pieces of gear to choose
+  from. `GRADE_TEXT` in land.js is the one place where the grades are explained; the panel, the legend, and the journal use it.
+- What is met goes by the grade as well: `lateOnly` bosses and events of the late band only in Deadly lands, `notEarly` ones in all but the Quiet.
+
+**The grades** are written by hand (`HAND[14].grades` in make-world.js), after LORE.md and the kinds of land. Of 82 lands 26 are Quiet, 34 Dangerous,
+22 Deadly. `design/world/maps/grades.png` shows them (`node design/world/make-maps.js grades`). They are a patchwork, and world.test.js checks it: every
+quarter of the map and every realm of 3 lands or more has all three, each Quiet land borders a harder one, from 9 lands in 10 every grade
+lies within 2 borders, and the north has more than twice the share of Deadly lands, with Quiet ones round its towns.
+
+## Where a run begins
+
+10 places, one in or beside every realm where living people rule, and one in the Barrow Realm. They are written as a land and a town
+(`HAND[14].starts`); `startBy` in make-world.js finds the site by the rule in `START`: in that land, 3 to 5 ways out, 4 moves or more from
+the seat of a lord, 3 kinds of land or more within 8 moves, and of these the one nearest to the town. The land must be Quiet, or the bake stops.
+
+| land | realm | town |
+|---|---|---|
+| the Lych Mile | the Kingdom of Brockmere | Brockton, 1 day |
+| Saint Edmund’s Way | the Kingdom of Sorrowric, beside the Reaver Coast | Orranden, 1 day |
+| Hazel Chase | the Realm of Aldricmark | Sableby, 1 day |
+| Saint Wystan’s Way | the Kingdom of Sorrowric | Larkwell, 1 day |
+| Saint Cuthred’s Mile | the Realm of Aldricmark | Widowick, 1 day |
+| the Ravengate Liberty | the Yarrowmark March | Crosscroft, 1 day |
+| the Boar Street | the Barrow Realm | Hollowness, 2 days |
+| the Lychbridge Shire | the League of Lychbridge | Greycombe, 1 day |
+| Greymouth Fields | the See of Greymouth | Greymouth, 1 day |
+| Ormbrook Fields | the Kingdom of Sorrowric, the north-east | Nethercross, 1 day |
+
+The title offers 3 of them, of 3 realms, new ones each time, beside "Leave it to chance", which is chosen until the player chooses otherwise. From every
+one of them the first 10 moves offer 7 fights or more without entering a harder land.
+
+## Camp
+
+"Make camp" opens one sheet (`Run.campPlan`): a row for 1 night, 2 nights, and so on until Health and Nerve are full, with the Health and Nerve you will have, the
+days, and the chance of an attack over all those nights. One choice, one result (`Run.camp(S, nights)`).
+
+- A night takes 1 day and heals 1/5 of maximum Health and 1 Nerve (`CAMP` in run.js).
+- The risk of a night is 10% in a Quiet land, 20% in a Dangerous one, 30% in a Deadly one, and 5% more for every night already spent at that site. The run keeps the
+  nights of each site (`S.map.slept`), so coming back does not start anew. It is never more than 90%.
+- Who keeps watch lowers it, each night: the Stray Hound and the Hound-Keeper by 5%, the Torchbearer and the Hooded Lantern by 3% (`kit.watch` in `data/sheet.js`).
+- An attack ends the camp in the night it comes. You keep what the nights before healed, and fight an ordinary enemy of the land or its realm (`Land.raiders`) at the level of
+  the land. A win pays 4 coin and 1 for each level, no card, no gear, no trophy, and no ransom, and adds no growth. Yielding costs half your coin, as in any fight.
+- No camp in a town: the inn is there for that. No camp with full Health and Nerve, and none while a sheet or a fight is open.
+- The page warns in the row of a night if the last day of a promise would pass in it.
+- The numbers were set with bots (150 runs each) that never camp, or camp below 40, 60, 80, or 100% of their Health. Mean score, Sworn: 119, 160, 150, 125, 145. Sellsword: 98, 113, 123, 118, 125.
+  Penitent: 62, 87, 86, 81, 75. So never to camp is clearly worst, and to camp for a scratch gains no score. It does bring about twice as many lords, and half of all
+  deaths then come in camp. With a risk of 8, 16, and 24% camping always was the best, so the risk may not be lower than it is.
 
 ## Lords
 
 - **Every land has one lord**, met at its seat (a `lord` site). `G.lords = [{ foe, seats }]` names the lords with a seat of their own
   (`HAND` in make-world.js, after `design/world/NAMES.md`, section 2). Such a lord holds that seat in every run and is met nowhere else, also
-  where the kind of land would never deal it. 16 of the 32 bosses of the build have one. With two seats, the deal of the run chooses one, and not one at level 0 while the other lies
-  further off. The seats of all other lands are dealt from the lords of the kind (`wayout` in places.js and `ALSO_LORDS` in land.js), without
+  where the kind of land would never deal it. 16 of the 32 bosses of the build have one. With two seats, the deal of the run chooses one. The seats of all other lands are dealt from the lords of the kind (`wayout` in places.js and `ALSO_LORDS` in land.js), without
   the lords who have a seat of their own. A lord named in `HAND` that the build does not know yet leaves the seat to the dealer.
-- **The free seats** (63 a run, beside the 3 fallen halls) are shared by 15 bosses: the Hedge Knight, the Drunk Knight, the Oath-Breaker, and the
-  Thief-Taker hold 6 to 9 each, the Champion of the Lists 6, the Creditor, the Headsman, the Famine, and the Host about 4 each, and the Witchfinder, the
-  Reeve's Champion, the Fallen Paladin, the Hollow King, the Pale Rider, and the Mirror less than 3 each.
-- **Grades.** A boss may be marked in build.js: `lateOnly` holds a free seat only from level 7 on (the Pale Rider, the Hollow King, the Fallen
-  Paladin), `notEarly` only from level 3 on (the Champion of the Lists, the Creditor, the Witchfinder, the Host). `stands` in land.js asks, for lords
+- **The free seats** (63 a run, beside the 3 fallen halls) are shared by 15 bosses. A run holds on average about 9 seats of the Hedge Knight and of the Drunk Knight, 7 of
+  the Oath-Breaker and of the Thief-Taker, 5 of the Headsman and of the Famine, 3 to 4 of the Champion of the Lists, the Reeve's Champion, the Creditor, and the Host, 1 to 2 of the Fallen
+  Paladin, the Hollow King, and the Pale Rider, and fewer than 1 of the Witchfinder and of the Mirror.
+- **Marks.** A boss may be marked in build.js: `lateOnly` holds a free seat only in a Deadly land (the Pale Rider, the Hollow King, the Fallen
+  Paladin), `notEarly` in none that is Quiet (the Champion of the Lists, the Creditor, the Witchfinder, the Host). `stands` in land.js asks, for lords
   and for the people of a realm alike. world.test.js checks that at least 12 bosses share the free seats and that none holds more than 1 in 5.
 - **The gate.** You never fall into the fight against a lord. At the seat you stand at the gate first (`gate` in run.js): a sheet says who
   holds the seat and at what level the fight would be today, and you go in or turn back. Turning back costs no day more, and the seat stays.
-  A lord close to a start is fair for that reason, and because its level is that of its site: `level` 0 to 9 by the distance from the
-  start of the run, and 1 more for every 12 days.
+  A lord is 1 level above the other enemies of its land, so a lord in a Quiet land is fair early, and one in a Deadly land is for a grown deck.
 - **Who tells of them.** Everybody in a realm knows its fixed lords: every town of the seat's realm tells of them, and the 4 towns
   nearest to the seat in moves (`KNOW.lords`), because some seats lie in nobody's land. Entering such a town raises the seat to level 3
   (`Run.lordsKnown` gives the page name, seat, land, level today, days, and the seats of other lords on the way, where no way avoids them).
@@ -148,14 +218,14 @@ at a site of its own role.
   the ground of the fight stay what they were, and a site asked twice answers the same.
 - `PEOPLE` (1 in 3) counts what the land deals anyway: the realm adds only what is missing, and a land that deals more keeps it.
 - Left alone: lords, fixed seats, a land held by one enemy (the fallen hall), and land that belongs to nobody. An enemy that is `lateOnly` or
-  `notEarly` stands aside where the level is too low.
+  `notEarly` stands aside where the grade is too low.
 - The page says it in the tooltip of the realm's name, and in the panel of a site at which you do not stand: "About 1 fight in 3 in this realm is
   against its own people: ...". `Run.sight(S, id).people` gives the ids.
 
 ## Errands and favour (run.js: ERRANDS, FAVOUR)
 
-A town has a **board** with 2, 3, or 4 errands (village, town, city), dealt anew every 12 days by dice of its own, so the same run, town, and
-period give the same board. An errand taken is a **promise**: the card A Promise (a Burden) lies in the deck until it is kept or broken. You
+A town has a **board** with 2, 3, or 4 errands (village, town, city), dealt anew after every 3 won fights (`ERRANDS.anew`), wherever they were won. The board says how many
+are still to win. It has dice of its own, so the same run, town, and period give the same board. An errand taken is a **promise**: the card A Promise (a Burden) lies in the deck until it is kept or broken. You
 hold at most 3.
 
 | kind | what is asked | the usual shortest way | time given | kept when |
@@ -165,7 +235,7 @@ hold at most 3.
 | Hunt | a named enemy at a marked site near by, 1 level above the others of that site | 2 to 9 days | × 1.75 | you win the fight |
 | Find | a lost thing at 1 of 3 marked sites that lie close together | 4 to 12 days over all 3 | × 1.4 | you choose to give it back |
 
-- Every errand gets 2 days on top, for 1 camp (`rest`). 1 offer in 5 is of a long way, 13 to 24 days (`far`). A way of 13 days or more pays
+- Every errand gets 2 days on top, for 2 nights of camp (`rest`). 1 offer in 5 is of a long way, 13 to 24 days (`far`). A way of 13 days or more pays
   a Rare card (`long`), a shorter one an Uncommon card: 1 of 3, or none.
 - **The shortest way** never leads through the seat of a lord who still holds it. A Find is reckoned over all 3 sites. A site you have been
   to, or whose holding you know, is out of the search, so knowledge shortens it.
@@ -190,9 +260,9 @@ hold at most 3.
 
 ## What the run keeps (run.js)
 
-`S.map = { seed, at, day, seen: { [siteId]: level }, done: { [siteId]: true } }` with knowledge levels 0 unseen, 1 a site is there,
+`S.map = { run, start, at, day, seen: { [siteId]: level }, done: { [siteId]: true }, grown (points of growth), won (fights), slept: { [siteId]: nights } }` with knowledge levels 0 unseen, 1 a site is there,
 2 kind known, 3 contents known, 4 dealt with. Besides these: `errands` (the promises held), `favour` (`{ [realmId]: n }`), and `boards`
-(`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 2` and refers to sites and lands by id, never by name, so a change of
+(`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 3` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A save without the three loads with none. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
@@ -201,7 +271,8 @@ option of every event at a site of a land where the event fits.
 ## The painter (ui/map-view.js)
 
 `MapView.mount(el, { W, at, know(site) → 0..4, describe(site) → panel content, status() → html, onTravel(site), onCamp() })` and
-`view.set({ at })`, `view.refresh()`. Optional: `errands()` → the promises to mark, `cover()` → what lies over the map's top left corner. It draws the land as an engraved map in the game's bronze and slate: ground by biome with drawn
+`view.set({ at })`, `view.refresh()`. Optional: `errands()` → the promises to mark, `cover()` → what lies over the map's top left corner, `grades` → what each grade means, for the legend. Three
+marks under the name of a land show its grade. It draws the land as an engraved map in the game's bronze and slate: ground by biome with drawn
 signs (trees, reeds, hills, peaks, fields, drifts), rivers, coasts, roads by kind, borders of realms, names of lands and realms, sites by
 what is known of them, and darkness over what has not been seen. It keeps nothing and decides nothing. The flag of a promise stands beside
 its goal on the side where it covers least: never the sign and the name of the goal where another side is free, and as little as can be of

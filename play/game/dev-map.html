@@ -23,7 +23,7 @@
 const q = new URLSearchParams(location.search), D = GameData.DATA, app = document.getElementById('app');
 const load = src => new Promise(done => { const s = document.createElement('script'); s.src = src; s.onload = () => done(true); s.onerror = () => done(false); document.head.appendChild(s); });
 const real = async () => { if (q.get('fake')) return null; if (!q.get('seed')) await load('data/world-map.js'); await load('world.js'); await load('land.js'); const Wd = window.World;
-  if (!Wd || !Wd.deal || !Wd.make) return null; if (Wd.use) Wd.use(D.places); await new Promise(r => setTimeout(r, 30)); const G = typeof GravitasMap !== 'undefined' && Wd.load && !q.get('seed') ? Wd.load(GravitasMap) : Wd.make(+q.get('seed') || 1); return Wd.deal(G, +q.get('run') || 1); };
+  if (!Wd || !Wd.deal || !Wd.make) return null; await new Promise(r => setTimeout(r, 30)); const G = typeof GravitasMap !== 'undefined' && Wd.load && !q.get('seed') ? Wd.load(GravitasMap) : Wd.make(+q.get('seed') || 1); return Wd.deal(G, +q.get('run') || 1); };
 
 real().catch(e => { console.warn('The real continent could not be made, so the stand-in is shown: ' + (e && e.message)); return null; }).then(Wr => { const fake = !Wr, A = fake ? MapFake : World, big = q.get('fake') === '2', W = Wr || MapFake.make(+q.get('seed') || 7919, big ? { w: 384, h: 352, step: 5 } : {});
   const N = id => W.sites[id].edges.map(k => { const e = W.edges[k]; return { site: W.sites[e.a === id ? e.b : e.a], edge: e }; }), K = new Uint8Array(W.sites.length), up = (id, l) => { if (K[id] < l) K[id] = l; };
@@ -45,10 +45,10 @@ real().catch(e => { console.warn('The real continent could not be made, so the s
     else if (s.kind === 'service') { const l = (P.locations || []).filter(l => l.step === 'service')[s.seed % 2]; if (l) out.holds = [{ name: l.name, text: l.holds }]; }
     else if (s.kind === 'event') { const l = pick((P.locations || []).filter(l => l.step !== 'service')); if (l) out.holds = [{ name: l.name, text: l.holds }]; }
     return out; }
-  const status = () => `<b>Day ${day}</b> of your road, ${moves} ${moves === 1 ? 'move' : 'moves'} made. Every 12 days every enemy gains a level: next on day ${Math.ceil((day + .5) / 12) * 12 + 1}.`;
+  const status = () => `<b>Day ${day}</b> of your road, ${moves} ${moves === 1 ? 'move' : 'moves'} made.`;
   const view = MapView.mount(app, { W, at, biomes: A.BIOMES, sea: A.SEA, shores: q.get('shores') !== '0', level: +q.get('z') || 0, know: s => K[s.id], describe, status,
     onTravel(s) { const w = N(at).find(x => x.site.id === s.id); if (!w) return; day += w.edge.days; moves++; at = s.id; stand(at); view.set({ at }); },
-    onCamp() { day += 2; view.refresh(); } });
+    onCamp() { day++; view.refresh(); } });
   window.DEV = { view, W, K, fake, get at() { return at; }, walk(n) { for (let i = 0; i < n; i++) step(); view.set({ at, instant: true }); }, go(id) { at = id; stand(id); view.set({ at, instant: true }); }, all() { K.fill(3); stand(at); view.refresh(); } };
 });
 </script>

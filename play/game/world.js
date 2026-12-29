@@ -5,13 +5,16 @@
 //   World.bake(G) / World.load(baked) →  G as a small plain object for data/world-map.js, and back.
 //   World.neighbours(W, id) → [{ site, edge }]     World.within(W, id, steps) → [ids, nearest first, the site itself at the head]
 //   World.route(W, a, b) → { sites, days } by the fewest days     World.days(W, id), World.moves(W, id) → distance to every site
-//   World.flaws(W) → what a deal got wrong, in words (nothing, for a fair deal)     World.use(DATA.places) → the dangers of the twelve kinds
+//   World.flaws(W) → what a deal got wrong, in words (nothing, for a fair deal)
+//   World.offers(G, seed, n) → n of the places to begin, for the player to choose from     World.beginning(G, id) → what lies near one of them
 //
 // The game does not call make: node play/game/make-world.js <seed> bakes G into data/world-map.js, and the game loads that file.
 // G.lords (the lords with a seat of their own: [{ foe, seats }]) is empty here: make-world.js writes it by hand, and deal turns it into W.lords, { [seat]: foe }.
 // So are people and rivals of a realm: the enemies that are its people (land.js deals them), and the realms that lose by favour with it (run.js).
+// land.grade (1 Quiet, 2 Dangerous, 3 Deadly) says how hard a land is, in every run. The generator gives it by the kind of land. For the continent the game is played on
+// make-world.js writes it by hand, and the starts as well.
 // Beyond MAP.md: G.step (cells between neighbouring sites), G.starts, edge.main (part of a main road), river.stem, lake.x/y/size,
-// land.town (its chief settlement or -1), and on W: starts, reach (the days of travel within which 97 sites in 100 lie: the top of the scale of levels), fair, tries.
+// land.town (its chief settlement or -1), and on W: starts, fair, tries.
 // Lakes are in rivers' company twice: as outlines in G.lakes, and as cells of biome sea (ice when frozen) that lie above World.SEA.
 //
 // Pure: no page, no clock, no Math.random. Everything follows from the seed, in a fixed order, and the arithmetic keeps to + - * /
@@ -605,7 +608,7 @@ function finish(C) { const { w, h, n, sites } = C, elev = new Float32Array(n), w
   G.edges = C.edges.map(e => ({ id: e.id, a: e.a, b: e.b, kind: e.kind, days: e.days, main: e.main, pts: e.pts }));
   G.rivers = C.riverPieces.map(p => ({ pts: p.pts, width: p.width, name: p.name, stem: p.stem }));
   G.lakes = C.lakeList.map(K => ({ pts: K.pts, name: K.name, x: K.x, y: K.y, size: K.cells.length }));
-  G.lands = C.lands.map(X => ({ id: X.id, kind: X.kind, name: X.name, biome: BIOMES[[B.plain, B.forest, B.marsh, B.heath, B.hills, B.waste, B.snow][X.g]], realm: X.realm, sites: X.sites.slice(), seat: X.seat, town: X.town, x: X.x, y: X.y, size: X.sites.length }));
+  G.lands = C.lands.map(X => ({ id: X.id, kind: X.kind, name: X.name, biome: BIOMES[[B.plain, B.forest, B.marsh, B.heath, B.hills, B.waste, B.snow][X.g]], realm: X.realm, sites: X.sites.slice(), seat: X.seat, town: X.town, x: X.x, y: X.y, size: X.sites.length, grade: KIND_GRADE[X.kind] }));
   G.realms = C.realms.map(r => ({ id: r.id, name: r.name, ruler: r.ruler, faction: r.faction, capital: r.capital, lands: r.lands.slice(), tint: r.tint, people: [], rivals: [] }));
   G.starts = C.starts.slice(); G.lords = []; return G; }
 
@@ -637,10 +640,10 @@ const days = (W, from) => daysFrom(net(W), from), moves = (W, from) => hopsFrom(
 // THE DEAL: what a run finds on the sites that the geography left open
 // =====================================================================================================================
 const KIND_LIST = ['market-town', 'pilgrim-road', 'old-road', 'standing-stones', 'heath', 'ferry', 'garrison', 'fallen-hall', 'battlefield', 'mine', 'ice-road', 'catacomb'];
-const DANGER = { 'market-town': 2, 'pilgrim-road': 2, 'old-road': 2, 'standing-stones': 2, heath: 1, ferry: 2, garrison: 2, 'fallen-hall': 3, battlefield: 3, mine: 2, 'ice-road': 3, catacomb: 3 };
-const danger = Object.assign({}, DANGER);
-// The game's own table of the twelve kinds may say how dangerous each is; the geography does not depend on it.
-function use(places) { for (const k of KIND_LIST) { const p = places && places[k]; if (p && p.danger >= 1) danger[k] = clamp(Math.round(p.danger), 1, 3); } return api; }
+// How hard a land is: its grade, the same in every run. A grade adds so many levels to every enemy of the land, and what is won there is worth more.
+const GRADES = ['', 'Quiet', 'Dangerous', 'Deadly'], GRADE_LEVEL = [0, 0, 2, 4];
+// the grade of a land by its kind, for a continent whose grades nobody has written by hand
+const KIND_GRADE = { 'market-town': 1, 'pilgrim-road': 1, 'old-road': 1, heath: 1, 'standing-stones': 2, ferry: 2, garrison: 2, mine: 2, 'fallen-hall': 3, battlefield: 3, 'ice-road': 3, catacomb: 3 };
 const TRADES = { city: ['smith', 'trainer', 'trader', 'healer', 'shrine', 'smith', 'trainer'], town: ['smith', 'trader', 'healer', 'shrine', 'trainer', 'rest'], village: ['shrine', 'healer', 'rest', 'smith', 'shrine'] };
 const MORE = { 'pilgrim-road': ['shrine', 'shrine'], garrison: ['smith', 'trainer'], 'market-town': ['trader', 'trader'], 'standing-stones': ['shrine', 'shrine'], mine: ['smith'], battlefield: ['healer'] };
 const isFight = k => k === 'fight' || k === 'elite' || k === 'lord';
@@ -658,7 +661,7 @@ function flaws(W) { const X = net(W), N = W.sites.length, out = [], S = W.sites,
 
 function dealOnce(G, runSeed, attempt, last, o) { const X = net(G), N = G.sites.length, L = G.lands, S = G.sites, base = mix(mix(G.seed, 7001), runSeed), sd = mix(base, 31 + attempt), u = (id, k) => unit(sd, id, k), R = rng(mix(sd, 5));
   const start = o.start != null ? o.start : G.starts[base % G.starts.length], kind = S.map(p => p.kind), sub = S.map(p => p.sub); kind[start] = 'start'; sub[start] = null;
-  const day = daysFrom(X, start), far = Float64Array.from(day).sort()[Math.floor((N - 1) * .97)] || 1, fromStart = hopsFrom(X, [start]), toTown = hopsFrom(X, S.filter(p => p.kind === 'town').map(p => p.id));
+  const fromStart = hopsFrom(X, [start]), toTown = hopsFrom(X, S.filter(p => p.kind === 'town').map(p => p.id));
   const open = v => kind[v] === null, size = L.map(l => l.sites.length), minF = size.map(v => Math.ceil(.4 * v)), maxF = size.map(v => Math.floor(.5 * v)), can = L.map(() => 0); for (let v = 0; v < N; v++) if (open(v)) can[S[v].land]++;
   // ---- the quiet country round the start: a few sites with no fight on them, in one land or two, and a fight on every way out of it ----
   const inQ = new Uint8Array(N), zone = []; let zoneLands = [];
@@ -696,19 +699,29 @@ function dealOnce(G, runSeed, attempt, last, o) { const X = net(G), N = G.sites.
     for (const v of left.filter(open).sort((a, b) => hide(a) - hide(b) || a - b)) { if (caches >= wantCaches) break; if (v === start) continue; kind[v] = 'cache'; caches++; }
     for (const v of left) if (open(v)) { kind[v] = 'event'; sub[v] = u(v, 27) < .36 ? 'door' : 'choice'; } }
   // ---- and for every site how hard it is, what it is worth, and the seed of what it holds ----
-  const sites = S.map(p => { const k = kind[p.id], r = u(p.id, 41), home = danger[L[p.land].kind] || 2, end = p.edges.length === 1 ? 1 : 0; let dg = home, prize = 0;
-    if (k === 'town' || k === 'service' || k === 'start') dg = 1; else if (k === 'elite' || k === 'lord') dg = home + 1; else if (k === 'fight' || k === 'event') dg = home + (r < .18 ? 1 : r > .86 ? -1 : 0);
-    dg = clamp(dg, 1, 3);
-    if (k === 'fight') prize = 1 + (dg === 3 ? 1 : 0) + (u(p.id, 42) < .25 ? 1 : 0) + end; else if (k === 'elite') prize = 3 + (u(p.id, 42) < .3 ? 1 : 0) + end; else if (k === 'lord') prize = 4; else if (k === 'cache') prize = 2 + Math.floor(u(p.id, 42) * 3) + end; else if (k === 'event') prize = Math.floor(u(p.id, 42) * 3) + end; else if (k === 'crossing') prize = u(p.id, 42) < .4 ? 1 : 0;
-    return { id: p.id, x: p.x, y: p.y, biome: p.biome, land: p.land, realm: p.realm, kind: k, sub: sub[p.id], name: p.name, landmark: p.landmark, danger: dg, level: Math.min(9, Math.floor(10 * day[p.id] / far)), prize: Math.min(4, prize), seed: mix(base, p.id + 1), edges: p.edges }; });
-  const lands = L.map(land => { const lv = land.sites.map(v => sites[v].level).sort((a, b) => a - b); return Object.assign({}, land, { level: lv[lv.length >> 1] }); });
-  // a lord with a seat of his own holds it in every run. One with two houses holds one of them, dealt by the run, and never one at level 0 while the other lies further off
-  const lords = {}; for (const f of G.lords || []) { const far = f.seats.filter(v => sites[v].level > 0), from = far.length ? far : f.seats; lords[from[mix(base, 7103 + f.seats[0]) % from.length]] = f.foe; }
-  const W = { v: 2, seed: G.seed, run: runSeed, w: G.w, h: G.h, step: G.step, cells: G.cells, sites, edges: G.edges, rivers: G.rivers, lakes: G.lakes, lands, realms: G.realms, starts: G.starts, lords, start, reach: far, tries: attempt + 1 };
+  // danger: the grade of the land, and 1 more for a stronger enemy or a lord. level: the levels the land adds to every enemy. prize: more in a harder land.
+  const sites = S.map(p => { const k = kind[p.id], g = L[p.land].grade, r = u(p.id, 42), end = p.edges.length === 1 ? 1 : 0, peace = k === 'town' || k === 'service' || k === 'start'; let prize = 0;
+    if (k === 'fight') prize = g + (r < .25 ? 1 : 0) + end; else if (k === 'elite') prize = g + 1 + (r < .3 ? 1 : 0) + end; else if (k === 'lord') prize = g + 1; else if (k === 'cache') prize = g + Math.floor(r * 2.5) + end; else if (k === 'event') prize = Math.floor(r * 2) + g - 1 + end; else if (k === 'crossing') prize = g - 1;
+    return { id: p.id, x: p.x, y: p.y, biome: p.biome, land: p.land, realm: p.realm, kind: k, sub: sub[p.id], name: p.name, landmark: p.landmark, danger: peace ? 1 : Math.min(3, g + (k === 'elite' || k === 'lord' ? 1 : 0)), level: GRADE_LEVEL[g], prize: Math.min(4, prize), seed: mix(base, p.id + 1), edges: p.edges }; });
+  const lands = L.map(land => Object.assign({}, land, { level: GRADE_LEVEL[land.grade] }));
+  // a lord with a seat of his own holds it in every run. One with two houses holds one of them, dealt by the run
+  const lords = {}; for (const f of G.lords || []) lords[f.seats[mix(base, 7103 + f.seats[0]) % f.seats.length]] = f.foe;
+  const W = { v: 2, seed: G.seed, run: runSeed, w: G.w, h: G.h, step: G.step, cells: G.cells, sites, edges: G.edges, rivers: G.rivers, lakes: G.lakes, lands, realms: G.realms, starts: G.starts, lords, start, tries: attempt + 1 };
   const wrong = flaws(W); if (wrong.length && !last) return null; W.fair = !wrong.length; if (wrong.length) W.flaws = wrong; return W; }
 
 // The world of one run: the geography G with something dealt on every site it left open, and the place where the run begins. o.start names the start (one of G.starts) instead of letting the run seed choose.
 function deal(G, runSeed, o) { o = o || {}; runSeed = (runSeed | 0) || 1; const TRIES = 12; for (let attempt = 0; attempt < TRIES; attempt++) { const W = dealOnce(G, runSeed, attempt, attempt === TRIES - 1, o); if (W) return W; } return null; }
+
+// ---- where a run may begin, for the page that asks the player ----
+// What lies near a site: { site, land: { id, name, kind, grade }, realm: { id, name }, town: { site, name, sub, days }, near: [{ id, name, kind, grade, moves }] }. near: the other lands
+// within 8 moves, the nearest first.
+function beginning(G, id) { const X = net(G), hop = hopsFrom(X, [id]), day = daysFrom(X, id), S = G.sites, best = new Map(); let town = -1;
+  for (const p of S) { if (p.kind === 'town' && (town < 0 || day[p.id] < day[town])) town = p.id; if (hop[p.id] <= 8 && p.land !== S[id].land && (!best.has(p.land) || hop[p.id] < best.get(p.land))) best.set(p.land, hop[p.id]); }
+  const land = k => { const l = G.lands[k]; return { id: k, name: l.name, kind: l.kind, grade: l.grade }; }, realm = G.realms[S[id].realm];
+  return { site: id, land: land(S[id].land), realm: { id: realm.id, name: realm.name }, town: town < 0 ? null : { site: town, name: S[town].name, sub: S[town].sub, days: day[town] }, near: [...best].map(([k, moves]) => Object.assign(land(k), { moves })).sort((a, b) => a.moves - b.moves || a.id - b.id) }; }
+// n of the places to begin, drawn by a seed: of different realms as far as there are enough
+function offers(G, seed, n) { const R = rng(mix(G.seed, seed | 0)), left = G.starts.slice(), out = []; for (let k = left.length - 1; k > 0; k--) { const j = R.int(k + 1); [left[k], left[j]] = [left[j], left[k]]; }
+  while (out.length < n && left.length) { let k = left.findIndex(v => !out.some(w => G.sites[w].realm === G.sites[v].realm)); if (k < 0) k = 0; out.push(left.splice(k, 1)[0]); } return out.map(v => beginning(G, v)); }
 
 // =====================================================================================================================
 // THE BAKED MAP: the geography as a small file, and back
@@ -733,7 +746,7 @@ function bake(G) { const n = G.w * G.h, c = G.cells, steps = [], byte = a => { c
     sites: G.sites.map(p => [Math.round(p.x * 100), Math.round(p.y * 100), B[p.biome], p.land, p.kind ? SITE_KINDS.indexOf(p.kind) : -1, p.sub || 0, p.name || 0]),
     edges: G.edges.map(e => [e.a, e.b, EDGE_KINDS.indexOf(e.kind), e.days, e.main ? 1 : 0, packLine(e.pts)]),
     rivers: G.rivers.map(r => [r.width, r.stem, r.name || 0, packLine(r.pts)]), lakes: G.lakes.map(k => [k.name, Math.round(k.x * 100), Math.round(k.y * 100), k.size, packLine(k.pts)]),
-    lands: G.lands.map(l => [KIND_LIST.indexOf(l.kind), l.name, B[l.biome], l.realm, l.seat, l.town, Math.round(l.x * 100), Math.round(l.y * 100)]),
+    lands: G.lands.map(l => [KIND_LIST.indexOf(l.kind), l.name, B[l.biome], l.realm, l.seat, l.town, Math.round(l.x * 100), Math.round(l.y * 100), l.grade]),
     realms: G.realms.map(r => [r.name, r.ruler, FACTIONS.indexOf(r.faction), r.capital, r.tint, r.lands.slice(), (r.people || []).slice(), (r.rivals || []).slice()]), starts: G.starts.slice(), lords: (G.lords || []).map(f => [f.foe, f.seats.slice()]) }; }
 
 // and G again from what bake gave: equal to what make gave, to the last number
@@ -744,9 +757,9 @@ function load(M) { if (!M || M.format !== 'gravitas-map' || M.version !== 2) thr
   G.sites = M.sites.map((p, id) => ({ id, x: p[0] / 100, y: p[1] / 100, biome: BIOMES[p[2]], land: p[3], realm: M.lands[p[3]][3], kind: p[4] < 0 ? null : SITE_KINDS[p[4]], sub: p[5] || null, name: p[6] || null, landmark: p[4] >= 0, edges: [] }));
   G.edges = M.edges.map((e, id) => ({ id, a: e[0], b: e[1], kind: EDGE_KINDS[e[2]], days: e[3], main: !!e[4], pts: unpackLine(e[5]) })); for (const e of G.edges) { G.sites[e.a].edges.push(e.id); G.sites[e.b].edges.push(e.id); }
   G.rivers = M.rivers.map(r => ({ pts: unpackLine(r[3]), width: r[0], name: r[2] || null, stem: r[1] })); G.lakes = M.lakes.map(k => ({ pts: unpackLine(k[4]), name: k[0], x: k[1] / 100, y: k[2] / 100, size: k[3] }));
-  G.lands = M.lands.map((l, id) => ({ id, kind: KIND_LIST[l[0]], name: l[1], biome: BIOMES[l[2]], realm: l[3], sites: [], seat: l[4], town: l[5], x: l[6] / 100, y: l[7] / 100, size: 0 })); for (const p of G.sites) G.lands[p.land].sites.push(p.id); for (const l of G.lands) l.size = l.sites.length;
+  G.lands = M.lands.map((l, id) => ({ id, kind: KIND_LIST[l[0]], name: l[1], biome: BIOMES[l[2]], realm: l[3], sites: [], seat: l[4], town: l[5], x: l[6] / 100, y: l[7] / 100, size: 0, grade: l[8] || KIND_GRADE[KIND_LIST[l[0]]] })); for (const p of G.sites) G.lands[p.land].sites.push(p.id); for (const l of G.lands) l.size = l.sites.length;
   G.realms = M.realms.map((r, id) => ({ id, name: r[0], ruler: r[1], faction: FACTIONS[r[2]], capital: r[3], lands: r[5].slice(), tint: r[4], people: (r[6] || []).slice(), rivals: (r[7] || []).slice() })); G.starts = M.starts.slice(); G.lords = (M.lords || []).map(f => ({ foe: f[0], seats: f[1].slice() })); return G; }
 
-const api = { BIOMES, SITE_KINDS, EDGE_KINDS, FACTIONS, KINDS: KIND_LIST, SEA, SIZE, make, deal, bake, load, use, neighbours, within, route, days, moves, flaws };
+const api = { BIOMES, SITE_KINDS, EDGE_KINDS, FACTIONS, KINDS: KIND_LIST, GRADES, GRADE_LEVEL, SEA, SIZE, make, deal, bake, load, offers, beginning, neighbours, within, route, days, moves, flaws };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.World = api;
 })(typeof self !== 'undefined' ? self : this);

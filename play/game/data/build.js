@@ -5,9 +5,11 @@ const fs = require('fs'), path = require('path');
 const C = require('../../../design/cards/cards.js'), FO = require('../../../design/cards/foes.js'), SH = require('./sheet.js'), PL = require('./places.js').PLACES, EV = require('./events.js');
 
 // ---- what the first build holds ----
-const HEROES = ['sworn', 'sellsword', 'penitent'];
+const HEROES = ['sworn', 'sellsword', 'penitent', 'huntsman', 'executioner', 'crone', 'sergeant', 'deserter'];
 const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', make: { name: 'For Hire', kind: 'calling', line: 'Loyal while the purse is heavy.', text: 'Adds **Earn It** to your deck' } },
-  penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds **The Scourge** to your deck' } } };
+  penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds **The Scourge** to your deck' } },
+  huntsman: { follower: 'hound' }, executioner: { trait: 'the-hood', make: { name: 'The Hood', kind: 'calling', line: 'Nobody has ever asked him to take it off.', text: 'Adds **The Hood** to your deck' } }, crone: { trait: 'the-sight', make: { name: 'The Sight', kind: 'calling', line: 'She has watched this before, from further off.', text: 'Adds **I Saw This** to your deck' } },
+  sergeant: { trait: 'drilled', make: { name: 'Drilled', kind: 'calling', line: 'Twenty years of the same six orders.', text: 'Adds **The Front Rank** to your deck' } }, deserter: { trait: 'scarred', make: { name: 'Scarred', kind: 'calling', line: 'This? This is not the worst one.', text: 'Adds **Seen Worse** to your deck' } } };
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 
@@ -16,7 +18,8 @@ const gear = JSON.parse(JSON.stringify(SH.GEAR)), followers = JSON.parse(JSON.st
 const heroes = {};
 for (const h of HEROES) { const o = C.ORIGINS[h], own = OWN[h]; const H = heroes[h] = { name: o.name, fig: o.fig, line: o.line, hard: o.bad, body: o.body, coin: o.coin, attr: o.attr, schools: o.schools, deck: o.deck.filter(id => id !== o.own), gear: [], traits: [], followers: [] };
   if (own.trait) { traits[own.trait] = Object.assign({ id: own.trait }, own.make, traits[own.trait], { card: o.own }); H.traits.push(own.trait); }
-  if (own.gear) { gear[own.gear] = Object.assign({ id: own.gear }, own.make, { card: o.own }); H.gear.push(own.gear); } }
+  if (own.gear) { gear[own.gear] = Object.assign({ id: own.gear }, own.make, { card: o.own }); H.gear.push(own.gear); }
+  if (own.follower) { if (!followers[own.follower]) broken.push(`${h}: no follower "${own.follower}".`); H.followers.push(own.follower); } }
 const places = {};
 for (const [id, p] of Object.entries(PL)) { const sv = SH.PLACE_SERVICES[id] || {}; places[id] = Object.assign({}, p, { locations: p.locations.map(l => Object.assign({}, l, l.step === 'service' ? { service: sv[l.name] || null } : null)) });
   for (const l of places[id].locations) if (l.step === 'service' && !services[l.service]) notes.push(`${id}: "${l.name}" has no service yet; it opens as an unknown.`); }
@@ -47,8 +50,8 @@ for (const id of wantFoes) { const f = FO.foes[id]; if (!f) { broken.push(`No en
 
 // One enemy or several: a band is several by its rule, and these are several by their name. The screens word them as "they".
 const SEVERAL = ['cutpurses', 'resurrection', 'deacon', 'fenlights'];
-// How far out an enemy begins (play/game/land.js, `here`). Late only, from level 7 on: the Pale Rider's Appointed Hour takes 30 Health that nothing stops, a whole character at the start,
-// and the Hollow King and the Fallen Paladin are measured against a grown one. Not early, from level 3 on: bosses whose fight needs a deck with a few answers in it.
+// In which lands an enemy may be met (play/game/land.js, `stands`). Late only, in Deadly lands alone: the Pale Rider's Appointed Hour takes 30 Health that nothing stops, a whole character at the start,
+// and the Hollow King and the Fallen Paladin are measured against a grown one. Not early, in every land but the Quiet ones: bosses whose fight needs a deck with a few answers in it.
 const LATE_ONLY = ['palerider', 'hollowking', 'fallen-paladin'], NOT_EARLY = ['tourney', 'creditor', 'finder', 'the-host'];
 // A boss is an enemy that holds some place's way out. One the catalogue calls a boss that holds none here is a gatekeeper.
 const holdsWayOut = new Set(Object.values(places).flatMap(p => p.wayout));
@@ -60,10 +63,10 @@ const cards = {};
 const put = (k, why) => { if (!k || cards[k.id]) return; const x = Object.assign({}, k); for (const drop of ['note', 'best', 'conditional', 'how', 'origin', 'later']) delete x[drop]; if (x.up && x.up.wants) delete x.up; if (x.type === 'burden') { x.tier = 0; x.up = null; } x.art = standInArt(x); cards[x.id] = x; };
 const alias = Object.assign({}, C.ALIASES), all = id => C.CARDS[alias[id] || id] || SH.CARDS[id] || (FO.cards || {})[id] || (FO.STANDINS || {})[id];
 let waiting = 0;
-for (const k of Object.values(C.CARDS)) { const mine = k.school === 'common' || SCHOOLS.includes(k.school) || k.type === 'burden'; if (!mine) continue; if (k.wants) { waiting++; continue; } put(k); }
+for (const k of Object.values(C.CARDS)) { const mine = k.school === 'common' || SCHOOLS.includes(k.school) || k.type === 'burden' || k.school === 'mythic'; if (!mine) continue; if (k.wants) { waiting++; continue; } put(k); }
 if (waiting) notes.push(`${waiting} cards of these schools wait on rules and are left out.`);
 for (const k of Object.values(SH.CARDS)) put(k);                                             // what gear, followers and traits bring
-for (const h of HEROES) { const k = C.CARDS[C.ORIGINS[h].own]; if (!k || k.wants) broken.push(`${h}: own card ${C.ORIGINS[h].own} does not run.`); else put(Object.assign({}, k, { school: 'bound', bound: true })); for (const id of C.ORIGINS[h].deck) { const d = all(id); if (!d) broken.push(`${h}: no card "${id}".`); else put(d); } }
+for (const h of HEROES) { const k = OWN[h].follower ? SH.CARDS[followers[OWN[h].follower].card] : C.CARDS[C.ORIGINS[h].own]; if (!k || k.wants) broken.push(`${h}: own card ${C.ORIGINS[h].own} does not run.`); else put(Object.assign({}, k, { school: 'bound', bound: true })); for (const id of heroes[h].deck) { const d = all(id); if (!d) broken.push(`${h}: no card "${id}".`); else put(d); } }
 for (const k of Object.values(FO.cards || {})) if (!k.wants) put(k);                           // enemy cards, signatures and trophies
 const needCards = new Set(named.card); for (const f of Object.values(foes)) { for (const [id] of f.deck.concat(f.adds ? f.adds.map(a => [a[1]]) : [], f.laterDeck || [])) needCards.add(id); for (const x of [f.plain, f.opens, f.signature, f.trophy]) if (x) needCards.add(x); for (const [s, t] of f.signatures || []) { needCards.add(s); if (t) needCards.add(t); } }
 for (const g of Object.values(gear)) for (const id of [].concat(g.card || [], g.cards || [])) needCards.add(id); for (const g of Object.values(followers)) for (const id of [].concat(g.card || [], g.cards || [])) needCards.add(id); for (const g of Object.values(traits)) for (const id of [].concat(g.card || [], g.cards || [])) needCards.add(id);
@@ -90,6 +93,6 @@ fs.writeFileSync(path.join(__dirname, 'game.js'), js);
 fs.writeFileSync(path.join(__dirname, 'index.js'), `// The game's data, installed into the rules. For node: the checks and the simulator.\n'use strict';\nconst data = require('./game.js').install(require('../fight.js'), require('../run.js'));\nmodule.exports = { data, heroes: Object.keys(data.heroes) };\n`);
 const count = (f) => Object.values(cards).filter(f).length;
 console.log(`game.js (${Math.round(js.length / 1024)} KB): ${HEROES.length} starting characters, ${SCHOOLS.length} schools (${SCHOOLS.join(', ')})`);
-console.log(`  cards ${Object.keys(cards).length}: for the player ${count(k => !k.enemy && !k.bound && k.type !== 'burden' && k.school !== 'trophy')} (common ${count(k => k.school === 'common')}, ${SCHOOLS.map(s => s + ' ' + count(k => k.school === s)).join(', ')}), bound ${count(k => k.bound)}, burdens ${count(k => k.type === 'burden')}, trophies ${count(k => k.school === 'trophy' || k.kind === 'trophy')}, enemy ${count(k => k.enemy)}`);
+console.log(`  cards ${Object.keys(cards).length}: for the player ${count(k => !k.enemy && !k.bound && k.type !== 'burden' && k.school !== 'trophy')} (common ${count(k => k.school === 'common')}, ${SCHOOLS.map(s => s + ' ' + count(k => k.school === s)).join(', ')}), bound ${count(k => k.bound)}, mythic ${count(k => k.school === 'mythic')}, burdens ${count(k => k.type === 'burden')}, trophies ${count(k => k.school === 'trophy' || k.kind === 'trophy')}, enemy ${count(k => k.enemy)}`);
 console.log(`  enemies ${Object.keys(foes).length}, places ${Object.keys(places).length}, events ${events.length} (doors ${events.filter(e => e.group === 'door').length}, unknown ${events.filter(e => e.group === 'unknown').length}), fight terms ${terms.length}, gear ${Object.keys(gear).length}, followers ${Object.keys(followers).length}, traits ${Object.keys(traits).length}, services ${Object.keys(services).length}`);
 if (notes.length) console.log('\nLeft out or incomplete:\n  - ' + notes.join('\n  - ')); if (broken.length) { console.log('\nBROKEN:\n  - ' + broken.join('\n  - ')); process.exit(1); }

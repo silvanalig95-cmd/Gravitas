@@ -18,7 +18,8 @@ const X = require('./fight.js'), R = require('./run.js');
 const burdensIn = S => { const F = S.fight; let n = 0; for (const l of [F.hand, F.draw, F.discard]) for (const c of l) if (X.CARDS[c.id].type === 'burden') n++; return n; };
 function value(S, was) { const F = S.fight, f = F.foe; if (F.done === 'dead') return -1e6; if (F.done === 'slain' || F.done === 'broke') return 1e5 + S.me.body * 12 - (burdensIn(S) - was.burdens) * 30; if (F.done === 'left') return S.me.body * 3 - f.body;
   return S.me.body * 2.2 - f.body * 1.1 - f.guard * .3 + (f.hex || 0) * 2.4 + (f.bleed || 0) * .7 + (f.fear || 0) * 1.6 + (f.weak || 0) * 1.5 + F.me.guard * .25 - (F.me.hex || 0) * 2 - (burdensIn(S) - was.burdens) * 9 + Object.keys(F.pw || {}).length * 4; }
-function answer(S) { const F = S.fight; if (!F.ask) return; const worth = c => { const K = X.def(c); return K.type === 'burden' ? -9 : K.cost == null ? -5 : K.tier + (K.cost <= F.me.effort ? 1 : 0); }; X.choose(S, F.hand.slice().sort((a, b) => worth(a) - worth(b)).slice(0, F.ask.n).map(c => c.uid)); }
+function answer(S) { const F = S.fight; if (!F.ask) return; if (F.ask.do === 'pick') { const was = { burdens: burdensIn(S) }, best = F.ask.opts.map(o => { const N = X.clone(S); X.choose(N, [o.uid]); if (!N.fight.done) X.endRound(N); return { uid: o.uid, v: value(N, was) }; }).sort((a, b) => b.v - a.v)[0]; X.choose(S, [best.uid]); return; }
+  const worth = c => { const K = X.def(c); return K.type === 'burden' ? -9 : K.cost == null ? -5 : K.tier + (K.cost <= F.me.effort ? 1 : 0); }; X.choose(S, F.hand.slice().sort((a, b) => worth(a) - worth(b)).slice(0, F.ask.n).map(c => c.uid)); }
 function plan(S, budget) { const was = { burdens: burdensIn(S) }; let best = { v: -Infinity, first: null }, nodes = 0;
   (function go(T, first) { nodes++; const E = X.clone(T); X.endRound(E); const v = value(E, was) - (first ? 0 : .01); if (v > best.v) best = { v, first }; if (nodes >= budget || T.fight.done) return;
     const tried = {}; for (const c of T.fight.hand) { const k = c.id + (c.up ? '+' : ''); if (tried[k] || X.refusal(T, c)) continue; tried[k] = 1; const N = X.clone(T); X.play(N, c.uid); answer(N); if (N.fight.done) { const v2 = value(N, was); if (v2 > best.v) best = { v: v2, first: first || c.uid }; continue; } go(N, first || c.uid); if (nodes >= budget) return; } })(S, null);
@@ -114,21 +115,26 @@ function turns(foes, n, levels) { const rows = []; for (const foe of foes) for (
 
 // ---- whole runs, on the map ----
 // The continent the game is played on, handed to the run. Without it R.newRun gives a character and no map.
-let BAKED = null; function onMap() { const World = require('./world.js'); if (!BAKED) { World.use(R.D.places); BAKED = World.load(require('./data/world-map.js')); } R.use({ world: seed => World.deal(BAKED, seed), land: require('./land.js') }); }
+let BAKED = null; function onMap() { const World = require('./world.js'); if (!BAKED) BAKED = World.load(require('./data/world-map.js')); R.use({ world: (seed, start) => World.deal(BAKED, seed, { start }), land: require('./land.js') }); }
 // The first step of the way to the nearest site not dealt with, by moves, or null. `avoid`: sites it does not go to.
 function toward(S, avoid) { const W = R.world(S), at = S.map.at, from = new Map([[at, null]]), q = [at];
   for (let i = 0; i < q.length; i++) { const id = q[i]; if (id !== at && !S.map.done[id]) { if (avoid && avoid(id)) continue; let x = id; while (from.get(x) !== at) x = from.get(x); return x; }
     for (const k of W.sites[id].edges) { const e = W.edges[k], nb = e.a === id ? e.b : e.a; if (!from.has(nb)) { from.set(nb, id); q.push(nb); } } } return null; }
 // A character goes for the seat of a lord only while it is hale: known seats are passed by, and at the gate it turns back.
 const hale = S => S.me.body > S.me.max * .8;
+// When a bot makes camp: below this share of its Health, and for as many nights as the chance of an attack before the end stays under `risk` in 100 (1 night at least).
+const CAMPS = { below: .6, risk: 35 };
+// The grade of a land is seen on the map: a bot goes into a Deadly land only while it is hale and enemies have grown by WARY levels at least, so that its deck has grown too.
+const WARY = 4, hard = (S, id) => { const W = R.world(S), l = W.sites[id].land; return W.lands[l].grade === 3 && l !== W.sites[S.map.at].land && !(hale(S) && R.growth(S) >= WARY); };
+const nightsFor = S => { const L = R.campPlan(S).nights.filter(x => x.chance <= CAMPS.risk); return Math.max(1, L.length); };
 const rate = c => { const K = X.def(c); return K.tier * 2 + (K.type === 'power' ? 1 : 0) + (c.trophy ? 2 : 0) + (K.school === 'common' ? 0 : .5); };
 function runStep(S, r, bot) { const one = l => l[Math.floor(r() * l.length)], m = S.me, hurt = m.body < m.max * .55;
   if (S.fight) { if (S.fight.done) return R.fightOver(S); return BOTS[bot](S); }
   const M = S.modal; if (M) {
     if (M.kind === 'doors') return R.door(S, Math.floor(r() * M.ids.length));
+    if (M.kind === 'event' && M.gate) return R.choose(S, hale(S) ? 1 : 0);
     if (M.kind === 'event') { const ok = M.options.map((o, i) => i).filter(i => !M.options[i].off && !R.lack(S, M.options[i])); if (!ok.length) throw new Error('No option can be taken: ' + M.title);
       const safe = ok.filter(i => !(M.options[i].fx || []).some(e => (e[0] === 'body' && e[1] < 0 && hurt) || (e[0] === 'fight' && hurt))); return R.choose(S, one(safe.length ? safe : ok)); }
-    if (M.kind === 'event' && M.gate) return R.choose(S, hale(S) ? 1 : 0);
     if (M.kind === 'town') { const i = Math.floor(r() * M.shops.length); return M.shops.length && r() < .55 ? R.shop(S, i) : R.next(S); }
     if (M.kind === 'result' || M.kind === 'board') return R.next(S);
     if (M.kind === 'shop') { const off = R.offersOf(S), ok = off.map((o, i) => i).filter(i => !off[i].off && !off[i].fare); const heal = ok.find(i => hurt && (off[i].fx || []).some(e => e[0] === 'heal')); if (heal != null) return R.buy(S, heal); return ok.length && r() < .5 ? R.buy(S, one(ok)) : R.next(S); }
@@ -138,13 +144,13 @@ function runStep(S, r, bot) { const one = l => l[Math.floor(r() * l.length)], m 
       return R.pickCard(S, M.why === 'upgrade' || M.why === 'hold' ? by(rate) : by(c => (X.def(c).type === 'burden' ? 10 : 0) - rate(c))); }
     throw new Error('Unknown screen: ' + M.kind); }
   if (!S.map) throw new Error('Nothing to do: there is no map. Call onMap() before the run is made.');
-  if (hurt && !R.visitOff(S) && r() < .4) return R.visit(S); if (m.body < m.max * .6 && !R.campOff(S) && !S.carry.noHeal) return R.camp(S);
-  const to = r() < .92 ? toward(S, id => R.know(S, id) >= 2 && R.world(S).sites[id].kind === 'lord' && !hale(S)) : null; return R.travel(S, to != null ? to : one(R.ways(S)).site); }
+  if (hurt && !R.visitOff(S) && r() < .4) return R.visit(S); if (m.body < m.max * CAMPS.below && !R.campOff(S) && !S.carry.noHeal) return R.camp(S, nightsFor(S));
+  const to = r() < .92 ? toward(S, id => hard(S, id) || (R.know(S, id) >= 2 && R.world(S).sites[id].kind === 'lord' && !hale(S))) : null; return R.travel(S, to != null ? to : one(R.ways(S)).site); }
 function playRun(seed, hero, bot, max) { let a = seed * 7919 + 1; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }, S = R.newRun(seed, hero), T = tallyNew(), by = {}; let last = null, seen = null;
   for (let n = 0; n < (max || 20000) && !S.over; n++) { if (S.fight && !S.fight.done) { last = { foe: S.fight.foe.id, land: R.standing(S).land.kind, kind: S.ctx && S.ctx.kind }; const F = S.fight; if (seen !== F || F.round !== F.simRound) { seen = F; F.simRound = F.round; const t = by[F.foe.id] = by[F.foe.id] || tallyNew(); note(t, S); } } runStep(S, r, bot || 'plain'); }
   for (const t of Object.values(by)) tallyAdd(T, t); return { moves: S.map.moves, days: S.map.day, lords: S.map.lords, over: S.over, last, deck: S.me.deck.length, coin: S.me.coin, stats: S.stats, alive: !S.over, feel: T, feelBy: by }; }
 
-module.exports = { BOTS, plan, playFight, duel, duels, onMap, toward, hale, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
+module.exports = { BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();

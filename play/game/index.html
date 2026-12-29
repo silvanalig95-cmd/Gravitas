@@ -43,28 +43,31 @@ const art = (kind, id, tier) => id == null ? null : kind === 'card' ? `${ART}car
 const data = GameData.install(Fight, Run);
 Kit.learn(data.glossary);   // every rule word is explained in one place, data/glossary.js: the kit shows those words and holds none of its own
 // The map. The continent is baked beforehand (data/world-map.js, made by make-world.js). What its sites hold is dealt from the seed of each run, so the world is not in a save.
-if (window.World && World.deal && World.load && window.Land && window.MapView && window.GravitasMap) { let G = null; Run.use({ land: Land, world: seed => World.deal(G || (G = World.use(data.places).load(GravitasMap)), seed) }); }
+// `starts` gives the title three places to begin, of three realms, for the player to choose from. `all` is how many there are on the map.
+let starts = null;
+if (window.World && World.deal && World.load && window.Land && window.MapView && window.GravitasMap) { let G = null; const map = () => G || (G = World.load(GravitasMap)); Run.use({ land: Land, world: (seed, start) => World.deal(map(), seed, { start }) });
+  starts = () => { starts.all = map().starts.length; return World.offers(map(), Math.floor(Math.random() * 2147483647), 3); }; }
 Kit.config({ art }).finals(window.GRAVITAS_FINAL, ART + 'final/');
 // A saved run names cards and enemies by id. A build with other ids cannot read it, so each set of ids keeps its saves apart.
 const STAMP = (() => { let h = 5381; for (const ch of Object.keys(Fight.CARDS).sort().join() + '|' + Object.keys(Fight.FOES).sort().join()) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); })();
-const KEY = 'gravitas.run.v1.' + STAMP, KEY2 = 'gravitas.run.v2.' + STAMP;
+const KEY = v => `gravitas.run.v${v}.${STAMP}`, NOW = 3, BEFORE = [1, 2];
 // One look per thing for a whole run: where a thing has several finished pictures, the run's seed chooses among them (Kit.look). A run is
 // saved the moment it starts or is taken up again, so that is where the kit learns the seed; the title screen, which asks whether a
 // run is kept, shows the main pictures.
-// A game of version 1 lies under its own key. It had no map and cannot be continued: `store` only clears it, when a new run begins.
-const store = { clear() { try { localStorage.removeItem(KEY); } catch (e) { /* nothing to clear */ } } };
-// A saved game is a run on the map (version 2). saves.old() says whether one of version 1 is kept, for the title's sentence about it.
-const kept2 = () => { try { const s = JSON.parse(localStorage.getItem(KEY2) || 'null'); return s && s.v === 2 && s.map && Run.D.heroes[s.me && s.me.hero] ? s : null; } catch (e) { return null; } };
-const saves = { v: 2, load() { if (!(window.GAME && GAME.state)) Kit.look(null); return kept2(); }, save(S) { Kit.look(S.seed); try { localStorage.setItem(KEY2, JSON.stringify(S)); } catch (e) { /* no storage here */ } }, clear() { try { localStorage.removeItem(KEY2); } catch (e) { /* nothing to clear */ } },
-  old() { try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(s && s.v === 1 && !s.over); } catch (e) { return false; } } };
+// A game of an earlier version lies under its own key and cannot be continued (version 1 had no map, and in version 2 enemies grew with the days): `store` only clears it, when a new run begins.
+const store = { clear() { for (const v of BEFORE) try { localStorage.removeItem(KEY(v)); } catch (e) { /* nothing to clear */ } } };
+// A saved game is a run of version 3. saves.old() says whether an earlier one is kept, for the title's sentence about it.
+const keptNow = () => { try { const s = JSON.parse(localStorage.getItem(KEY(NOW)) || 'null'); return s && s.v === NOW && s.map && Run.D.heroes[s.me && s.me.hero] ? s : null; } catch (e) { return null; } };
+const saves = { v: NOW, load() { if (!(window.GAME && GAME.state)) Kit.look(null); return keptNow(); }, save(S) { Kit.look(S.seed); try { localStorage.setItem(KEY(NOW), JSON.stringify(S)); } catch (e) { /* no storage here */ } }, clear() { try { localStorage.removeItem(KEY(NOW)); } catch (e) { /* nothing to clear */ } },
+  old() { return BEFORE.some(v => { try { const s = JSON.parse(localStorage.getItem(KEY(v)) || 'null'); return !!(s && s.v === v && !s.over); } catch (e) { return false; } }); } };
 // The run as it stands is written down when the page is left, so that a reload in the middle of a run, or of a fight, comes back to where it was.
 const keep = () => { const S = window.GAME && GAME.state; if (!S || S.over) return; saves.save(S); };
 window.addEventListener('pagehide', keep);
 // Where the page is hosted and reloaded under the player (a new version), the run is handed over and picked up again.
 const hot = window.claude && window.claude.hot;
-function start(kept) { window.GAME = RunView.start(document.getElementById('app'), { data, art, store, saves, fast: new URLSearchParams(location.search).get('fast') === '1' });
+function start(kept) { window.GAME = RunView.start(document.getElementById('app'), { data, art, store, saves, starts, fast: new URLSearchParams(location.search).get('fast') === '1' });
   // a run handed over is taken up where it stood, in the middle of a fight too
-  const run = kept && kept.stamp === STAMP && kept.run, fits = run && !run.over && run.v === 2 && run.map && Run.D.heroes[run.me && run.me.hero];
+  const run = kept && kept.stamp === STAMP && kept.run, fits = run && !run.over && run.v === NOW && run.map && Run.D.heroes[run.me && run.me.hero];
   if (fits) { try { GAME.state = run; } catch (e) { GAME.state = null; } } }
 if (hot && hot.snapshot) hot.snapshot(() => ({ stamp: STAMP, run: window.GAME ? GAME.state : null }));
 if (hot && hot.ready) hot.ready(start); else start(null);

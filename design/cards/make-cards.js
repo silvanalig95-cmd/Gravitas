@@ -63,7 +63,7 @@ const names = {}; all.forEach(k => (names[k.name] = names[k.name] || []).push(k.
 fail('Two cards with one name', Object.values(names).filter(l => l.length > 1).map(l => l.join(' = ')));
 
 // an upgrade must change something the game can see
-const SEEN = ['fx', 'cost', 'unplayed', 'thrown', 'onDraw', 'needs', 'cheaper', 'traits', 'wants'];
+const SEEN = ['fx', 'cost', 'unplayed', 'thrown', 'onDraw', 'needs', 'cheaper', 'costAll', 'spares', 'foeHealth', 'traits', 'wants'];
 fail('Upgrades whose text changes but nothing the engine runs does', all.filter(k => k.up && k.up.text && k.fx && !SEEN.some(f => k.up[f] !== undefined)).map(k => k.id));
 fail('Upgrades that change the effect and not the text', all.filter(k => k.up && !k.up.text && SEEN.some(f => f !== 'cost' && k.up[f] !== undefined)).map(k => k.id));
 // numbers only: same words, same cost, only digits differ
@@ -125,13 +125,13 @@ const wants = [];
 for (const k of all) { if (k.wants) wants.push(`${k.id} (${k.school}): ${k.wants}`); if (k.up && k.up.wants && k.up.wants !== k.wants && k.fx) wants.push(`${k.id}+ (${k.school}, the upgrade only): ${k.up.wants}`); }
 const engine = { ran: 0, errors: [] };
 if (X) {
-  const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed', 'pierce', 'noCounter', 'tax'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield', 'chain', 'ledger', 'litany2', 'punish', 'punishWeak', 'open'];
+  const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed', 'pierce', 'noCounter', 'tax', 'twice'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield', 'chain', 'ledger', 'litany2', 'punish', 'punishWeak', 'open', 'hexTwice', 'still', 'bleedBy', 'tell', 'firstCompanion', 'colours', 'readEffort', 'readCut', 'openBook', 'absolved'];
   const bad = [];
   const num = (id, n) => { if (Array.isArray(n) && !X.COUNT[n[1]]) bad.push(`${id}: counter ${n[1]}`); };
   const ask = (id, q) => { if (Array.isArray(q)) return q.forEach(x => ask(id, x)); if (typeof q === 'string') { if (!X.ASK[q.replace(/^!/, '')]) bad.push(`${id}: question ${q}`); return; }
     const key = Object.keys(q)[0]; if (key !== 'body' && key !== 'shows' && !X.COUNT[key]) bad.push(`${id}: question ${key}`); };
   const walk = (id, fx) => { for (const e of fx || []) { if (!X.OPS[e[0]]) { bad.push(`${id}: effect ${e[0]}`); continue; }
-    if (e[0] === 'if') { ask(id, e[1]); walk(id, e[2]); walk(id, e[3]); } else if (e[0] === 'chance') { walk(id, e[2]); walk(id, e[3]); }
+    if (e[0] === 'if') { ask(id, e[1]); walk(id, e[2]); walk(id, e[3]); } else if (e[0] === 'chance' || e[0] === 'steel') { walk(id, e[2]); walk(id, e[3]); } else if (e[0] === 'spend') walk(id, e[2]);
     else { e.slice(1).forEach(n => num(id, n)); if (e[2] && e[2].times) num(id, e[2].times); if (e[0] === 'turn' && !TURN.includes(e[1])) bad.push(`${id}: turn key ${e[1]}`); if (e[0] === 'power' && !POWER.includes(e[1])) bad.push(`${id}: power key ${e[1]}`);
       if (['burden', 'toss', 'mend'].includes(e[0]) && !C.CARDS[e[1]]) bad.push(`${id}: card ${e[1]}`); } } };
   const forms = k => [[k.id, k]].concat(k.up ? [[k.id + '+', upOf(k)]] : []);
@@ -141,12 +141,13 @@ if (X) {
 
   // the numbers in the text must be the numbers in the effects
   const flat = (v, out) => { if (Array.isArray(v)) v.forEach(x => flat(x, out)); else if (v && typeof v === 'object') Object.values(v).forEach(x => flat(x, out)); else if (typeof v === 'number') { out.add(Math.abs(v)); if (v > 0 && v < 1) out.add(Math.round(1 / v)); } return out; };
-  const KNOWN = { lookdeath: 'the 1 is the Body a spared blow leaves', 'lookdeath+': 'the same', levy: '', };
+  const KNOWN = { lookdeath: 'the 1 is the Health a spared loss leaves', 'lookdeath+': 'the same', levy: '', borrowedtime: 'the same 1', 'borrowedtime+': 'the same', penance: 'the card itself counts as the third', 'penance+': 'the same', 'unshaken+': 'three times one Dread', sig_knuckle: 'the same', 'sig_knuckle+': 'the same', 'eye+': 'this round and 2 more are 3', wound: 'the place in the hand is the card itself' };
+  const TWICE = /litany2|hexTwice|still|twice/;   // effects that make something count or happen 2 times
   const drift = [];
   for (const k of all) for (const [id, f] of forms(k)) { if (!f.fx || (id.endsWith('+') && f.wants)) continue;
-    const have = flat([f.fx, f.unplayed, f.thrown, f.onDraw, f.needs, f.cheaper, f.cost], new Set());
+    const have = flat([f.fx, f.unplayed, f.thrown, f.onDraw, f.needs, f.cheaper, f.cost, f.spares, f.foeHealth], new Set()); if (TWICE.test(JSON.stringify(f.fx))) have.add(2);
     const said = (f.text.match(/\{[a-z]\d+\}|\[\d+\]/g) || []).map(t => Number(t.replace(/\D/g, '')));
-    const lost = said.filter(n => !have.has(n) && !(n === 1 && (/for each/.test(f.text) || /spared|toss|mend|keep|stall/.test(JSON.stringify(f.fx))))); if (lost.length && !(id in KNOWN)) drift.push(`${id}: the text says ${lost.join(', ')} and the effects do not`); }
+    const lost = said.filter(n => !have.has(n) && !(n === 1 && (/for each/i.test(f.text) || /spared|toss|mend|keep|stall/.test(JSON.stringify(f.fx))))); if (lost.length && !(id in KNOWN)) drift.push(`${id}: the text says ${lost.join(', ')} and the effects do not`); }
   fail('Text and fx that disagree on a number', drift);
 
   // and they must run: each card played once, plain and upgraded, against an enemy that attacks and one that does not

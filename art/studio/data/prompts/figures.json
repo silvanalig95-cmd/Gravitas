@@ -14,6 +14,31 @@
   "setting": "standing on the worn steps of a wayside shrine in winter, with a stone cross and bare trees dim behind him under a low iron-grey sky",
   "mood": "Worn down and unbending, a man still paying. Thin cold daylight from above, and one small candle burning at the shrine behind him."
  },
+ "hero/huntsman": {
+  "subject": "a huntsman, a tall spare weathered man with a short grey beard, in a moss-green hooded wool coat and tall soft boots, a short boar spear resting on his right shoulder, a long knife at his belt, and a big rough-coated grey hound with one torn ear sitting at his left knee",
+  "setting": "standing at the edge of a beech wood in autumn, with bare trunks and a fallen mossy log dim behind him under a pale gold morning sky with drifting mist",
+  "mood": "Patient and unhurried, a man who can wait all day. Low soft gold light from the right, on the spear blade and the hound's rough coat."
+ },
+ "hero/executioner": {
+  "subject": "an executioner, a very tall heavy man in a close dark red hood that covers his whole head and shoulders, with two eyeholes, a long black leather coat belted at the waist and thick gloves, one long broad two-handed sword with a square blunt tip resting flat on his right shoulder",
+  "setting": "standing on a muddy road outside the wall of a town, with a bare gallows post and a closed gate dim behind him under a smouldering orange evening sky with heavy dark cloud",
+  "mood": "Still, heavy, and certain: good at one thing. Low orange light from behind, along the flat of the blade and the hood's edge."
+ },
+ "hero/crone": {
+  "subject": "an old woman, a small bent crone with a brown deeply lined face and one pale clouded eye, a white linen headcloth tied under her chin, in a dark olive wool gown and a patched shawl, a crooked blackthorn stick in her right hand",
+  "setting": "standing at the low door of a turf-roofed hut at the edge of a marsh, with reeds and still black water dim behind her under a sour pale yellow evening sky with low mist",
+  "mood": "Knowing, sour, and patient: she has seen how this ends. Flat yellow light from the left, and one rushlight burning in the dark doorway."
+ },
+ "hero/sergeant": {
+  "subject": "a grizzled sergeant of spearmen, a stocky grey-bearded man, bareheaded, in a dark red quilted coat under a dented steel breastplate, a round shield on his left arm, a short heavy sword held low in his right hand, his mouth open, calling an order",
+  "setting": "standing before a row of patched campaign tents, with stacked spears and a smoking cook-fire dim behind him under a cold pink dawn sky with thin streaks of cloud",
+  "mood": "Loud, tired, and in charge: twenty years of other men's wars. Cold early light from the left, on the breastplate and the rim of the shield."
+ },
+ "hero/deserter": {
+  "subject": "a deserter, a lean man with a shaved head and a scar down one cheek, in a grey soldier's coat with the badge torn off, a bloodstained rag round his left forearm, a short sword held low in his right hand, his head half turned",
+  "setting": "standing on a rain-soaked road beside a burned field, with crows on a broken fence and smoke on a far ridge dim behind him under a low slate-blue evening sky with driving rain",
+  "mood": "Wary, worn, and alive: he left before the end. Thin grey light from above, wet on the scar and on the edge of the blade."
+ },
  "enemy/revenant-knight": {
   "subject": "a revenant knight, a dead man in rusted plate armour hung with cobwebs and the rotted threads of a surcoat, the visor shut, a withered grey neck showing at the gorget, holding a notched longsword upright before his face in salute with both gauntlets",
   "setting": "standing before the high table of a roofless hall at night, with fallen roof beams and tarnished plate dim behind him, under a black night sky with a thin moon",

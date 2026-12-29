@@ -48,6 +48,18 @@ const SYMBOLS = {
   's-common-horseshoe': { name: 'The horseshoe', paths: ['M2 14.5V7.5A6 6 0 0 1 14 7.5V14.5H10.8V7.5A2.8 2.8 0 0 0 5.2 7.5V14.5ZM3 8.2h1.2v1.2H3ZM3 11h1.2v1.2H3ZM11.8 8.2H13v1.2h-1.2ZM11.8 11H13v1.2h-1.2Z'] },
   's-common-spear': { name: 'The winged spear', paths: ['M8 .8C10.4 3.6 11.4 6.6 10.2 9.8L8.9 10.6V15.2H7.1V10.6L5.8 9.8C4.6 6.6 5.6 3.6 8 .8Z', 'M4.8 11.4H11.2V12.7H4.8Z'] },
   's-common-nail': { name: 'The nail', paths: ['M4.4 1.6H11.6L10.6 4.2H5.4Z', 'M6.8 4.2H9.2L8 15.2Z'] },
+  // The Headsman’s Trade (heavy)
+  's-heavy-maul': { name: 'The great maul', paths: ['M2.2 1H13.8V7.6H2.2ZM4.4 1.8V6.8H5.6V1.8ZM10.4 1.8V6.8H11.6V1.8Z', 'M7 7.6H9V15.2H7Z'] },
+  // The Evil Eye (curse)
+  's-curse-knot': { name: 'The witch-knot', paths: [{ d: 'M1.4 8C5 2.6 11 2.6 14.6 8 11 13.4 5 13.4 1.4 8Z', w: 1.5 }, { d: 'M8 1.4C13.4 5 13.4 11 8 14.6 2.6 11 2.6 5 8 1.4Z', w: 1.5 }] },
+  // The Bleeder (bleed)
+  's-bleed-barb': { name: 'The barbed head', paths: ['M6.9 .8H9.1V5.2L13.2 2.6 8 10.6 2.8 2.6 6.9 5.2Z', 'M8 10.9C8.9 12 9.9 12.6 9.9 13.6A1.9 1.7 0 0 1 6.1 13.6C6.1 12.6 7.1 12 8 10.9Z'] },
+  // The Company (company)
+  's-company-banner': { name: 'The company’s banner', paths: ['M7.2 .6H8.8V15.4H7.2Z', 'M1.8 2H14.2V3.6H1.8Z', 'M3 3.6H13V12L10.4 9.8 8 12 5.6 9.8 3 12Z'] },
+  // Cold Nerve (nerve)
+  's-nerve-anvil': { name: 'The anvil', paths: ['M.8 4.6H4.6V3H15.2V5.6C12.4 5.8 10.6 7 10.4 9L13 11.6V14H4V11.6L6.6 9C6.4 7.6 3.6 7.6 .8 4.6Z'] },
+  // The Reader (tempo)
+  's-tempo-book': { name: 'The open book', paths: ['M.8 3.4C3.4 2.4 5.8 2.6 7.4 3.8V14C5.8 12.8 3.4 12.6 .8 13.6ZM2.4 5.6V6.8C3.8 6.5 4.9 6.6 5.9 7V5.8C4.9 5.4 3.8 5.3 2.4 5.6ZM2.4 8.6V9.8C3.8 9.5 4.9 9.6 5.9 10V8.8C4.9 8.4 3.8 8.3 2.4 8.6Z', 'M15.2 3.4C12.6 2.4 10.2 2.6 8.6 3.8V14C10.2 12.8 12.6 12.6 15.2 13.6Z'] },
 
   // ------------------------------------------------------------------------------------------------ mechanics
   'attack-swords': { name: 'Crossed swords', paths: ['M12.89 2.48L12.73 4.3L7.33 10.74L8.74 11.93L7.78 13.08L6.13 11.69L4.85 13.23L5.15 13.48L4.25 14.55L2.49 13.08L3.39 12L3.7 12.26L4.98 10.73L3.34 9.35L4.3 8.2L5.72 9.39L11.12 2.95Z', 'M3.11 2.48L4.88 2.95L10.28 9.39L11.7 8.2L12.66 9.35L11.02 10.73L12.3 12.26L12.61 12L13.51 13.08L11.75 14.55L10.85 13.48L11.15 13.23L9.87 11.69L8.22 13.08L7.26 11.93L8.67 10.74L3.27 4.3Z'] },
@@ -196,6 +208,14 @@ const SCHOOLS = [
     why: 'Blood let into a bowl is blood given on purpose, which is what the school does. Today’s mark is a drop, and the drop is Bleed.' },
   { key: 'common', colour: '#c9a467', today: 's-any', candidates: ['s-common-horseshoe', 's-common-spear', 's-common-nail'], pick: 's-common-horseshoe', keyword: null,
     why: 'What every road and every company has. An arch is like nothing else in the set. Common cards can also stay without a mark.' },
+  // the seven schools that came into the game later: one idea each, no older mark to compare with
+  { key: 'heavy', colour: '#b39d6e', today: 's-any', candidates: ['s-heavy-maul'], pick: 's-heavy-maul', keyword: 'Heavy', why: 'The heaviest thing a man can swing, standing on its shaft. The axe is taken: it is the hand slot.' },
+  { key: 'curse', colour: '#b384e0', today: 's-any', candidates: ['s-curse-knot'], pick: 's-curse-knot', keyword: null, why: 'Four loops tied shut: a wish tied into a cord. The eye itself is Hex.' },
+  { key: 'bleed', colour: '#dc6a5e', today: 's-any', candidates: ['s-bleed-barb'], pick: 's-bleed-barb', keyword: null, why: 'A barbed head and what it draws. The drop alone is Bleed.' },
+  { key: 'fear', colour: '#d9d3c2', today: 's-any', candidates: ['fear-gibbet'], pick: 'fear-gibbet', keyword: null, why: 'Drawn as a candidate for Fear, and better as the school: what is hung up at a crossroads for others to see.' },
+  { key: 'company', colour: '#7daa8a', today: 's-any', candidates: ['s-company-banner'], pick: 's-company-banner', keyword: 'Order', why: 'What a company stands around. It hangs from a crossbar, where the flag of the breaking point flies from its pole. The two men are the Companion card.' },
+  { key: 'nerve', colour: '#e59a55', today: 's-any', candidates: ['s-nerve-anvil'], pick: 's-nerve-anvil', keyword: 'Steel', why: 'It is struck and does not move. The flame is Nerve itself.' },
+  { key: 'tempo', colour: '#8aa3c6', today: 's-any', candidates: ['s-tempo-book'], pick: 's-tempo-book', keyword: 'Read', why: 'The school is The Reader. No other symbol is a book since the Litany took the beads.' },
 ];
 // what the game draws for the schools today (copied from play/game/ui/run-view.js: 24-unit line drawings, stroke 1.5 to 1.7, round ends)
 const TODAY_SCHOOL = {

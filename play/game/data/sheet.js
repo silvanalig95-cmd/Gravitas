@@ -193,7 +193,7 @@ const CARDS = byId('Card', [
 ]);
 
 // ---------------------------------------------------------------------------------------------------------------- gear
-// One piece to a slot. kit: atk, grd, hex, comp, ward, first, nerve, max, light. Tiers: 0 common, 1 uncommon, 2 rare, 3 legendary (never sold).
+// One piece to a slot. kit: atk, grd, hex, comp, ward, first, nerve, max, light, watch (so much less risk of an attack for each night in camp, in 100). Tiers: 0 common, 1 uncommon, 2 rare, 3 legendary (never sold).
 const GEAR = byId('Gear', [
   // ---- hand
   { id: 'arming-sword', name: 'Arming Sword', slot: 'hand', tier: 0, price: 12, art: 'arming-sword', from: 'arming-sword',
@@ -294,7 +294,7 @@ const GEAR = byId('Gear', [
     line: 'She has others.', text: '**Hex** your cards apply [+2]\n**Weakened** you apply [+2] stronger\n**Maximum Health** [-4]', kit: { hex: 2, max: -4 } },
   // ---- pack
   { id: 'lantern', name: 'Hooded Lantern', slot: 'pack', tier: 0, price: 12, art: 'lantern', from: 'hooded-lantern',
-    line: 'Shut, it shows nothing. That is what it is for.', text: 'You carry a light\n_In a mine:_ the cards of the lord of the land are not hidden from you', kit: { light: 1 } },
+    line: 'Shut, it shows nothing. That is what it is for.', text: 'You carry a light\n_In a mine:_ the cards of the lord of the land are not hidden from you\n**Camp** risk each night [-3!]%', kit: { light: 1, watch: 3 } },
   { id: 'sextons-shovel', name: 'Sexton’s Shovel', slot: 'pack', tier: 0, price: 12, art: 'shovel', from: 'sextons-shovel',
     line: 'It has put more men in the ground than any sword here.', text: 'Adds **Flat of the Spade** to your deck', card: 'g-flat-of-the-spade', later: 'You can dig' },
   { id: 'crowbar', name: 'Crowbar', slot: 'pack', tier: 0, price: 12, art: 'crowbar', from: 'crowbar',
@@ -339,13 +339,13 @@ const FOLLOWERS = byId('Follower', [
   { id: 'hired-blade', name: 'The Hired Blade', tier: 1, who: 'hired-blade', from: 'free-lance', card: 'f-hired-blade',
     line: 'His sword is for hire. So, he points out, is yours.', text: 'Adds **The Hired Blade** to your deck', later: '_In an event with armed men:_ this follower counts in your favour' },
   { id: 'hound', name: 'The Stray Hound', tier: 0, who: null, from: 'stray-hound', card: 'f-hound',
-    line: 'Nobody’s dog. He has decided the matter is closed.', text: 'Adds **The Hound** to your deck', later: 'Shows you whether a fight is hidden behind an unknown stop on the map' },
+    line: 'Nobody’s dog. He has decided the matter is closed.', text: 'Adds **The Hound** to your deck\n**Camp** risk each night [-5!]%', kit: { watch: 5 }, later: 'Shows you whether a fight is hidden behind an unknown stop on the map' },
   { id: 'pilgrim', name: 'The Pilgrim', tier: 1, who: 'pilgrim', from: 'palmer', card: 'f-pilgrim',
     line: 'He has been to the far shrine twice. Nothing has happened yet.', text: 'Adds **The Pilgrim** to your deck', later: '_While this follower is with you:_ you count as a pilgrim in events' },
   { id: 'squire', name: 'The Squire', tier: 1, who: 'squire', from: 'squire', card: 'f-squire',
     line: 'Fifteen, and certain you are a better man than you are.', text: 'Adds **The Squire** to your deck', later: 'Carries 1 spare piece of gear for you' },
-  { id: 'torchbearer', name: 'The Torchbearer', tier: 0, who: 'torchbearer', from: 'torchbearer', card: 'f-hold-the-light', kit: { light: 1 },
-    line: 'He holds the light and looks at the floor. Wise, on both counts.', text: 'You have a light, and it uses no gear slot\n_In a mine:_ the cards of the lord of the land are not hidden from you\nAdds **Hold the Light** to your deck' },
+  { id: 'torchbearer', name: 'The Torchbearer', tier: 0, who: 'torchbearer', from: 'torchbearer', card: 'f-hold-the-light', kit: { light: 1, watch: 3 },
+    line: 'He holds the light and looks at the floor. Wise, on both counts.', text: 'You have a light, and it uses no gear slot\n_In a mine:_ the cards of the lord of the land are not hidden from you\n**Camp** risk each night [-3!]%\nAdds **Hold the Light** to your deck' },
   { id: 'camp-follower', name: 'The Camp Follower', tier: 0, who: 'camp-follower', from: 'camp-follower', card: 'f-bind-it-up',
     line: 'She has buried two armies and sold the boots of both.', text: 'Adds **Bind It Up** to your deck', later: '_Every fight you win:_ **Coin** [+2] more\n_At a rest:_ **Health** [+3] more' },
   { id: 'levy-spearman', name: 'The Levy Spearman', tier: 0, who: 'levy-spearman', from: 'levy-spearman', card: 'f-set-spears',
@@ -355,7 +355,7 @@ const FOLLOWERS = byId('Follower', [
   { id: 'hedge-priest', name: 'The Hedge-Priest', tier: 1, who: 'hedge-priest', from: 'hedge-priest', card: 'f-shrive',
     line: 'No bishop ordained him. He says God did not wait for the paperwork.', text: 'Adds **Shrive** to your deck', later: '_At a rest:_ **Guilt** in your deck [-1!] for [5] **coin**' },
   { id: 'hound-keeper', name: 'The Hound-Keeper', tier: 1, who: 'hound-keeper', from: 'hound-keeper', card: 'f-loose-the-dogs',
-    line: 'He talks to the dogs. The dogs are the better conversation.', text: 'Adds **Loose the Dogs** to your deck' },
+    line: 'He talks to the dogs. The dogs are the better conversation.', text: 'Adds **Loose the Dogs** to your deck\n**Camp** risk each night [-5!]%', kit: { watch: 5 } },
 ]);
 
 // ---------------------------------------------------------------------------------------------------------------- traits

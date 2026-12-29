@@ -12,7 +12,7 @@ Rules that stay: change no file of the game (`play/`, `art/`, and the files that
 
 Write the first draft of the **world bible**: the lore of the game's one fixed continent, drawn out of what the game already contains, for the designer to read, correct, and choose from.
 
-The game: a dark-fantasy card roguelike. One character (attributes, gear, followers, traits, a deck from "schools") roams a large continent site by site; fights are card fights; the run has no end and gets harder until the character dies (every 12 days all enemies gain a level: "the world declines"). Late-medieval northern Europe in feel: no machines; crossbows and catapults are fine. The dead walk, hexes work, saints matter.
+The game: a dark-fantasy card roguelike. One character (attributes, gear, followers, traits, a deck from "schools") roams a large continent site by site; fights are card fights; the run has no end and gets harder until the character dies (enemies grow with what the player does. The rule of one level every 12 days, on which the premises below were written, is gone since 2026-12-29). Late-medieval northern Europe in feel: no machines; crossbows and catapults are fine. The dead walk, hexes work, saints matter.
 
 The designer's words that the brief quoted:
 
@@ -27,7 +27,7 @@ What the brief asked for:
 1. **A concordance** (`design/world/make-concordance.js` writes `design/world/concordance.md`): every proper name and every hint about the world that the content already holds, each with where it stands and its line, grouped by subject. "This is the evidence; the lore must not contradict it without saying so."
 2. **A survey of the continent**, as tables in the bible and one picture: per realm its lands with kind and biome, neighbours, coast and rivers, capital and other named towns, border lands and lands that belong to nobody, days between capitals (route helpers in `play/game/world.js`), where the five starting sites lie. Picture `shots-lore/realms.png` and a `-small` copy 1600 wide.
 3. **`design/world/LORE.md`**, short enough to read in fifteen minutes:
-   - The premise in ten lines (what the land is, what went wrong, why it keeps getting worse so that "every 12 days every enemy grows stronger, and there is no safe corner" is the world's own fact, why a lone character walks it). **Three different premises** for the decline, five lines each, all fitting the evidence; recommend one; write the rest to hold under the recommendation and mark what would change under the others.
+   - The premise in ten lines (what the land is, what went wrong, why it keeps getting worse, without any fixed interval, why a lone character walks it). **Three different premises** for the decline, five lines each, all fitting the evidence; recommend one; write the rest to hold under the recommendation and mark what would change under the others.
    - The eight realms, one short block each: who rules and from where, what they want, whom they hate and why (so favour with one costs favour with another), what a traveller meets (tied to the kinds of its lands and their laws), what they would pay a stranger to do, how they are declining. And the lands that belong to nobody.
    - Faith and the dead: the Church as the cards and enemies show it, its saints placed on the map (which road is whose), what the dead are and want, what hexes and the Night Mother are. Facts and limits, not metaphysics.
    - A timeline of ten to fifteen dated lines, most within living memory.

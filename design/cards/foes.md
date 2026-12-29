@@ -108,7 +108,7 @@ Each is one card and its trophy. Take one, find who would own it, and follow the
 6. The enemy’s Hex takes its toll, then yours, and yours falls by 1. Anything doomed for this round arrives.
 7. Slain or broken is checked all the way through. Guard on both sides is gone when the next round begins, unless a card kept it.
 
-**Level.** The level of a fight is the depth of the place: how many places lie behind you. 0 to 2 is early, 3 to 6 the middle of a run, 7 and on late. An enemy is written at level 0. Each level adds body[1] to its Health and `grow` to every blow it strikes; `hitMod` is added to every blow as well, a number or a list of [from level, number] of which the last that applies counts, so that a card more a round can be paid for with lighter blows; `paceAt` is the level from which it plays one card more; `adds` are cards that join its deck from a level on (the caller passes them as terms.deck). The cards themselves do not change: an enemy never plays an upgraded card.
+**Level.** The level of a fight is what enemies have grown by the deeds of the player, plus the grade of the land (0 in a Quiet land, 2 in a Dangerous, 4 in a Deadly one), plus 1 for a stronger enemy or a lord. An enemy is written at level 0. Each level adds body[1] to its Health and `grow` to every blow it strikes; `hitMod` is added to every blow as well, a number or a list of [from level, number] of which the last that applies counts, so that a card more a round can be paid for with lighter blows; `paceAt` is the level from which it plays one card more; `adds` are cards that join its deck from a level on (the caller passes them as terms.deck). The cards themselves do not change: an enemy never plays an upgraded card.
 
 **Stage.** Stage 1 to 4 says where an enemy belongs: 1 early road trouble, 2 professionals and the lesser uncanny, 3 names, 4 the great enemies. It does not scale anything. A place’s lists decide who is met; the level decides how strong.
 
@@ -288,7 +288,7 @@ The 75 cards written for enemies only. Each is held by more than one of them. Nu
 | **Break Away** `e_breakaway` | trick | **Wind-up**: next round the enemy plays **Out of Reach**. **Spoil** 6. *Then* **Out of Reach**: The enemy gains 12 Guard. The enemy takes 6 coin from you. † *Later: Next round the enemy is gone, and the fight ends without spoils. Needs: An ending where the enemy escapes with what it took.* | 1 to 2 | The Cutpurse and Her Brother, The Knife-Man |
 | **The Plate Goes Round** `e_plate` | trick | **Reads you**. The enemy takes 2 coin from you, and 1 more for each card you play this round. | 1 to 3 | The Deacon and His Choir, The Creditor |
 | **Wish You Ill** `e_wishill` | curse | An **Ill-Wished** is added to your discard pile for this fight. | 1 to 4 | The Acolytes, The Hierophant, The Hanged Men, The Night Mother, The Weeping Saint, The Bog-Witch |
-| **Chill Touch** `e_chill` | attack | Deals 5. If you have no Guard left after this attack, a **Dread** is added to your discard pile for this fight. | 1 to 3 | The Knocker, The Barrow-King, The Hanged Men, The Pale Saint, The Ashen Host, The Hollow King, The Grave-Bride |
+| **Chill Touch** `e_chill` | attack | Deals 5. If you have no Guard left after this attack, a **Dread** is added to your discard pile for this fight. | 1 to 3 | The Knocker, The Bone-Saint, The Barrow-King, The Hanged Men, The Pale Saint, The Ashen Host, The Hollow King, The Grave-Bride |
 | **Shriek** `e_shriek` | curse | Deals 4. A **Dread** is added to your discard pile for this fight. † *Later: Deals 4. You gain 5 Fear. Needs: Fear on the player.* | 2 to 4 | The Knocker, The Night Mother, The Black Pilgrimage |
 | **Grave Song** `e_dirge` | curse | Deals 2, and 2 more for each **Burden** in your deck (up to 10 more). A Burden that is in your deck for this fight only does not count. | 2 to 4 | The Bone-Saint, The Barrow-King, The Night Mother, The Ashen Host, The Hollow King, The Choir Below, The Weeping Saint |
 | **Clap in Irons** `e_clapirons` | attack | Deals 4. An **Irons** is added to your discard pile for this fight. | 1 to 3 | The Bailiff’s Men, The Thief-Taker, The Witchfinder, The Slaver and His Crew, The Gaoler |
@@ -2146,7 +2146,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > He was buried with his court. They were not asked.
 
-**Habit.** Tribute takes 6 coin from you. If you have less than 6 coin, it deals 12 damage instead, and Guard does not block that attack.
+**Habit.** Tribute takes 6 coin from you. If you have less than 6 coin, it deals 8 damage instead.
 
 **Twist.** Arrive with coin: a Tribute you can pay costs you no Health, and you get the coin back if you win. After round 1, Great Blow comes in every round with an odd number, so have Guard for 15 damage then.
 
@@ -2157,7 +2157,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Deck (5).** Call the Court (enemy card), Great Blow (enemy card), Chill Touch (enemy card), Through You (enemy card), Grave Song (enemy card).
 
 - **The Crown’s Weight** (curse): 2 **Dread** are added to your discard pile for this fight.
-- **Tribute** (trick): If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 12, and Guard does not block this attack.
+- **Tribute** (trick): If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 8.
 
 **The change.** At 50% of its Health: it plays one card more a round. *The court stands up.*
 
@@ -2167,7 +2167,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Signature 2: The Crown’s Weight.** Trophy: **The Crown’s Weight** (curse, 2 Effort, rare). For the rest of the fight, each of the enemy’s attacks deals 3 less damage. *Upgraded:* For the rest of the fight, each of the enemy’s attacks deals 4 less damage. *Fits:* Every slow deck, against the many-handed most: a band that plays three cards a round loses 9 a round for good. Played twice, an ordinary enemy barely scratches.
 
-**The offer.** Always, if the signature was shown. What seeing it costs: Tribute is always seen. What it costs is 6 coin, or 12 Health if the purse is empty.
+**The offer.** Always, if the signature was shown. What seeing it costs: Tribute is always seen. What it costs is 6 coin, or an attack for 8 damage if the purse is empty.
 
 **Known.** The cards it has shown. After one fight, the whole deck.
 
@@ -2919,11 +2919,11 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Habit.** Two of the enemy’s cards add a Grave-Rot to your deck for the rest of the run: What Was Kept always, and Grave-Dust if you have no Guard left after its attack.
 
-**Twist.** When the enemy shows The Reliquary Opens, make the enemy lose 14 Health that round, through 6 Guard, and What Was Kept is cancelled. Keep Guard left over against Grave-Dust.
+**Twist.** When the enemy shows The Reliquary Opens, make the enemy lose 14 Health that round, through 6 Guard, and What Was Kept is cancelled. Keep Guard left over against Chill Touch and Grave-Dust.
 
-**How it plays.** 1 card each round, by choice from the cards at hand. Above half Health the enemy plays The Reliquary Opens in every third round, and What Was Kept follows in the round after unless you cancelled it. In the other rounds the enemy plays Benediction of Bone if the round has an even number, and Through You if the round has an odd number. At half Health or less, the enemy plays The Reliquary Opens no more and also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.
+**How it plays.** 1 card each round, by choice from the cards at hand. Above half Health the enemy plays The Reliquary Opens in every third round, and What Was Kept follows in the round after unless you cancelled it. In the other rounds the enemy plays Benediction of Bone if the round has an even number, and Chill Touch if the round has an odd number. At half Health or less, the enemy plays The Reliquary Opens no more and also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.
 
-**At hand (3).** Through You (enemy card), Benediction of Bone (its own), The Reliquary Opens (its own). Each round the enemy plays 1 of these cards by choice, and no other card. The enemy plays The Reliquary Opens when the enemy is above half Health and the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Benediction of Bone when the round has an even number (2, 4, 6, and so on). Otherwise the enemy plays Through You. Once the enemy has fallen to half Health or less, the enemy also draws 1 card from the deck each round for the rest of the fight. A card that a Wind-up prepared is played in place of the chosen card.
+**At hand (3).** Chill Touch (enemy card), Benediction of Bone (its own), The Reliquary Opens (its own). Each round the enemy plays 1 of these cards by choice, and no other card. The enemy plays The Reliquary Opens when the enemy is above half Health and the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Benediction of Bone when the round has an even number (2, 4, 6, and so on). Otherwise the enemy plays Chill Touch. Once the enemy has fallen to half Health or less, the enemy also draws 1 card from the deck each round for the rest of the fight. A card that a Wind-up prepared is played in place of the chosen card.
 
 **Deck (5).** 2 × Grave-Dust (enemy card), Through You (enemy card), Call the Court (enemy card), Grave Song (enemy card).
 
@@ -3385,7 +3385,7 @@ Every signature beside the card the player can take from it. 134 trophies: 22 un
 | The Winter Pack | **Blood Scent**: Deals 5, and 3 more for each Wound in your deck (up to 12 more). | **Blood Scent** `t_scent` | 1 | rare | Deal 6, and 3 more for each Wound in your deck (up to 12 more). | Deal 8, and 4 more for each Wound in your deck (up to 16 more). |
 | The Bone-Saint | **What Was Kept**: Deals 10. Guard does not block this attack. A **Grave-Rot** is added to your discard pile and stays in your deck for the rest of the run. | **The Reliquary Opens** `t_reliquary` | 1 | legendary | **Once in a fight**. Gain 6 Guard. This round, if you would die, you stay at 1 Health instead. | **Once in a fight**. Gain 10 Guard. This round, if you would die, you stay at 1 Health instead. |
 | The Bone-Saint | **Benediction of Bone**: The enemy gains 8 Guard. The enemy heals 4 Health. You gain 1 **Hex**. | **Benediction of Bone** `t_benediction` | 2 | legendary | **Litany**. Gain 12 Guard. Heal 4 Health. The enemy gains 2 **Hex**. | **Litany**. Gain 15 Guard. Heal 5 Health. The enemy gains 3 **Hex**. |
-| The Barrow-King | **Tribute**: If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 12, and Guard does not block this attack. | **Tribute** `t_tribute` | 0 | legendary | Pay 6 coin. Deal 13. This attack ignores Guard and **Armour**. | Pay 6 coin. Deal 17. This attack ignores Guard and **Armour**. |
+| The Barrow-King | **Tribute**: If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 8. | **Tribute** `t_tribute` | 0 | legendary | Pay 6 coin. Deal 13. This attack ignores Guard and **Armour**. | Pay 6 coin. Deal 17. This attack ignores Guard and **Armour**. |
 | The Barrow-King | **The Crown’s Weight**: 2 **Dread** are added to your discard pile for this fight. | **The Crown’s Weight** `t_crown` | 2 | rare | For the rest of the fight, each of the enemy’s attacks deals 3 less damage. | For the rest of the fight, each of the enemy’s attacks deals 4 less damage. |
 | The Plague Cart | **Quicklime**: Deals 3. You are **Crowded** (next round you draw 1 card fewer). | **Quicklime** `t_quicklime` | 1 | uncommon | Deal 5. The enemy deals 4 less damage next round. | Deal 7. The enemy deals 5 less damage next round. |
 | The Duellist | **Parry and Answer**: **Reads you**. The enemy gains 10 Guard. **Counter** 4. If your attacks take no Health from the enemy this round, the enemy deals 9. | **Parry and Answer** ◆ `t_riposte` | 1 | rare | Gain 7 Guard. If the enemy attacks this round, deal 7. | Gain 9 Guard. If the enemy attacks this round, deal 10. |
@@ -3590,9 +3590,9 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Winter Pack | boss | 7 | 128 | 30.1 | 48 | 9.4 / 6.1 / 4.7 | 56.5 (149%) | 81% | 3.7 | 44% | 0.6 | SHORT, SPIKE |
 | The Winter Pack | boss | 8 | 136 | 31.2 | 46 | 10.2 / 6.8 / 5.0 | 62.8 (157%) | 81% | 4.0 | 49% | 0.8 | SHORT |
 | The Winter Pack | boss | 9 | 144 | 32.4 | 48 | 10.7 / 7.1 / 5.0 | 65.8 (165%) | 78% | 4.0 | 49% | 0.9 | DEADLY |
-| The Bone-Saint | boss | 7 | 108 | 6.3 | 24 | 15.5 / 8.7 / 5.4 | 25.8 (68%) | 99% | 3.3 | 49% | 1.4 | SHORT |
-| The Bone-Saint | boss | 8 | 117 | 9.1 | 27 | 18.1 / 9.8 / 6.7 | 42.4 (106%) | 77% | 3.4 | 61% | 1.4 | HIGH, SHORT, DEADLY |
-| The Bone-Saint | boss | 9 | 126 | 10.1 | 35 | 19.8 / 10.2 / 6.6 | 45.6 (114%) | 79% | 3.8 | 70% | 1.6 | HIGH, SHORT, DEADLY |
+| The Bone-Saint | boss | 7 | 108 | 6.3 | 24 | 15.0 / 8.6 / 5.4 | 17.8 (47%) | 100% | 3.6 | 20% | 0.5 | LOW, SHORT |
+| The Bone-Saint | boss | 8 | 117 | 9.1 | 27 | 19.8 / 10.0 / 6.7 | 32.4 (81%) | 99% | 3.8 | 24% | 0.7 | LOW, SHORT |
+| The Bone-Saint | boss | 9 | 126 | 10.0 | 31 | 20.7 / 10.5 / 6.6 | 33.7 (84%) | 98% | 4.2 | 27% | 0.7 | LOW |
 | The Barrow-King | boss | 0 | 53 | 6.4 | 30 | 4.4 / 3.3 / 2.3 | 11.0 (42%) | 96% | 4.2 | 27% | 0.3 |  |
 | The Barrow-King | boss | 4 | 81 | 7.1 | 19 | 6.7 / 5.0 / 3.2 | 16.0 (49%) | 97% | 3.8 | 27% | 0.6 | SHORT |
 | The Barrow-King | boss | 8 | 109 | 11.3 | 46 | 8.8 / 6.6 / 4.4 | 19.1 (48%) | 98% | 3.2 | 13% | 0.3 | LOW, SHORT |

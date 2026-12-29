@@ -9,7 +9,7 @@ Written on 2026-12-28, brought up to date on 2026-12-29. All work except the fig
 - The game: `play/game/`. Rules in `fight.js` and `run.js`, the map in `world.js`, `land.js`, `data/world-map.js`, screens in `ui/`. Data is built: sources in `design/cards/*.js` and `play/game/data/*.js`, then `node play/game/data/make-places.js` and `node play/game/data/build.js` write `play/game/data/game.js`.
 - Checks: `node play/game/fight.test.js`, `run.test.js`, `world.test.js`, `land.test.js`; on a packed folder `screens.test.js <folder>` and `input.test.js <folder>`; `node design/cards/check-foes.js`; `node play/game/data/check-wording.js`; `node play/game/pack.js <folder>` then `node play/game/screens.test.js <folder>` (opens every enemy's fight screen in a browser).
 - The playable for the designer is packed with `pack.js` and uploaded as an artifact ("Gravitas — first playable"). Only changed files are sent.
-- Finished pictures are kept as PNG in `art/final/` (394 pictures, 321 MB, since 2026-12-29; the designer wants no lossy compression). The game opened from the repository shows these files as they are. For the web, `python3 play/game/pack-web.py <packed folder>` writes each one again as lossless WebP (242 MB), compares it with the PNG pixel by pixel, and points the picture list at the new files. An artifact version holds at most 512 files, and one upload at most 256 files and 64 MiB, so pictures go up in parts of about 59 MB, each with a picture list that names only files already there. The playable holds 420 files now. `pack.js` writes the 164 placeholder pictures into the single file `art/placeholders.js`.
+- Finished pictures are kept as PNG in `art/final/` (394 pictures, 321 MB, since 2026-12-29; the designer wants no lossy compression). The game opened from the repository shows these files as they are. For the web, `python3 play/game/pack-web.py <packed folder>` lays the pictures on sheets: several pictures of one kind stacked in one lossless WebP file (`art/final/<kind>/sNNN.webp`; 394 pictures on 196 sheets, 240 MB), each part compared with its PNG point by point. The picture list then names, for each picture, its sheet and where on it the picture lies (`file`, `y`, `st`); `ui/kit.js` (`load`, `whole`, `own`) draws a part of a sheet like a file of its own. A picture's sheet follows from its name alone (a hash, modulo the number of sheets of its kind in `SHEETS` at the top of `pack-web.py`), so a new picture changes one sheet and nothing else. An artifact version holds at most 512 files, and one upload at most 256 files and 64 MiB; the playable holds 222 files now, and stays there however many pictures come, until a sheet grows past 24 MiB or 15000 points (then `pack-web.py` stops and says which number in `SHEETS` to raise; raising it moves every picture of that kind, so all its sheets go up again). Send only changed files: compare the hashes of the new pack with the last one sent. `pack.js` writes the 164 placeholder pictures into the single file `art/placeholders.js`.
 - Design rules the designer has set are in the project memory notes (design pillars, visual direction, card design, art pipeline, enemy turns, rules-text wording, gathering small changes). Read them before designing anything. The shortest summary: a dark, declining medieval world without machines; decisions only, never real time; writing is short, dry, never comic; every explanation of a mechanic in plain descriptive words from the player's seat; cards must feel good to play; the designer judges looks from still pictures of alternatives.
 - Agents working beside others: change only the files you own, run no git command that changes anything, write no memory notes, put screenshots in a scratch folder and name the few worth looking at.
 
@@ -23,7 +23,7 @@ The designer answered the open decisions. These replace what the notes below say
 - **Card pictures show the action** the name says. The designer sorts out bad pictures and paints them again; prompts of the bad ones are rewritten first.
 - **Premise and the world's name are open.** Options given to the designer: old bargains (recommended), a great dying, a power that left, the long winter; names Swere, Ermengrund, the Fold, the Long Acre. Premise-bound lore lines in cards wait for the answer.
 
-In work on that day: difficulty by land grade and by deeds, 8 to 10 start places with 3 offered per run, and the camp sheet (files under `play/game/`); the judging of all painted pictures and new prompts for the bad ones (files under `art/studio/data/`). Still to do after these: painted pictures for the 105 enemy cards that show placeholders (list them in `art/studio/data/make-assets.js`, share the picture where an enemy plays a card the player also has).
+Done since: difficulty by land grade and by deeds, 10 start places with 3 offered per run, and the camp sheet (section "Difficulty, starts, and camp" below). In work on that day: the judging of all painted pictures and new prompts for the bad ones (files under `art/studio/data/`). Still to do after these: painted pictures for the 105 enemy cards that show placeholders (list them in `art/studio/data/make-assets.js`, share the picture where an enemy plays a card the player also has).
 
 ## Requests of 2026-12-29, second round
 
@@ -51,8 +51,8 @@ Written down as they came, so that any model can continue. Visual work first, be
   blocks before "write" in `data/build.js`), and the design of new schools, card kinds and mechanics (`design/cards/next/`, a pitch for the designer first).
 - **All art in the Studio, in work.** `make-assets.js` lists 793 pictures. 399 had no prompt; they are being written into new files in
   `art/studio/data/prompts/` (`cards-foe-*.json`, `cards-trophies.json`, `events.json`, `people.json`, `sites.json`, `screens.json`). After them: show event
-  scenes, sites and full screens in the game (`Kit.picture('event', id)` and so on), and mind that one version of the web playable holds at most 512
-  files (420 now), so pictures have to be bundled there.
+  scenes, sites and full screens in the game (`Kit.picture('event', id)` and so on), which the web playable can hold now
+  (pictures lie on sheets there, see the top of this file).
 
 Further requests of that evening:
 
@@ -105,9 +105,22 @@ The follow-ups are done as well (4586cfc): seven enemies answer a round of five 
 
 **0.3, spare pictures** (done). A picture can be set aside as a spare, given to another card, or flagged "Make a card for this picture". Spares and their notes sync through git: `art/spare/<class>/<for-id>__<seed>` and the list `art/spare/spares.json` (every field is described in `art/studio/README.md`). After a sync, read that list: answer each `makeCard` wish by writing into `suggestions` (an existing card with a reason, or a new card with its rules), and touch no other field.
 
+## Difficulty, starts, and camp (done)
+
+The rules with all numbers stand in `play/game/MAP.md`: "How hard a fight is", "Where a run begins", "Camp". In short:
+
+- Each of the 82 lands has a grade, the same in every run: Quiet (26), Dangerous (34), Deadly (22), written by hand and by name in `HAND[14].grades` of `play/game/make-world.js`. Picture: `design/world/maps/grades.png`. After a change: `node play/game/make-world.js`, then `node design/world/make-maps.js grades`.
+- Enemies grow with what the player does (`GROWTH` in `run.js`), never with days. Boards change after every 3 won fights. No text names an interval or gives a reason in the story.
+- 10 places to begin (`HAND[14].starts`, land and town; the site is found by `startBy`), 3 offered on the title.
+- The camp is one sheet with a stated chance of an attack (`CAMP` in `run.js`).
+- **The northern seats.** The cause of 0 to 5% for the Sworn and the Penitent was damage that Guard could not stop and that grew by 1 with each level: the Barrow-King's Tribute dealt it to everybody with fewer than 6 coin, and the Bone-Saint in 2 rounds of 3. The Sellsword only won because he kills in 3 rounds. Both now strike with blows that Guard stops. With the decks the bot really has after 12 won fights (level 9 in a Deadly land) it wins, in % for Sworn, Sellsword, Penitent: Barrow-King 48, 67, 29; Bone-Saint 17, 41, 20; Jarl 28, 41, 26. Tables: `node design/cards/make-foes.js` writes `design/cards/foes.md`.
+- Still a wall, for all three heroes alike: the Last Lord (Iron Ring, Cinder Barrows, in the south) with 0 to 7%, and the Mute with 2 to 23%. Not touched.
+- Tools: `node play/game/sim.js <runs>` plays whole runs. The bot camps below 60% Health where the risk is 35% or less, and enters a Deadly land only while hale and after 4 levels of growth (`CAMPS`, `WARY`). It never yields, so its share of deaths in camp is higher than a player's.
+- Open: with days free of cost, a player who holds no promise can walk back to an inn after every fight, for coin alone. If that proves dull, inns could ask more with each stay.
+- Saves of version 2 are refused like those of version 1, and the title says so.
+
 ## Map follow-ups
 
-- **Balance of the far seats** (a decision for the designer): enemies grow 1 level every 12 days, so the northern seats are met at level 11 to 17. The plain test bot wins 0 to 5 % there with the Sworn and the Penitent, 70 to 88 % with the Sellsword. Near the starts every seat is fair (77 to 100 %). The bots are only a rough stand-in for a grown deck.
 - **A realm fields its own people** (done). About 1 ordinary fight in 3, and 1 stronger enemy in 3, inside a realm is from its list; the realm's tooltip and the site panel say so with the names. Lists and rules: `play/game/MAP.md`, "The people of a realm". The build has no ordinary witch-hunter for the See of Greymouth; the Witchfinder is a boss and holds pilgrim-road seats.
 - **Rival realms** (done). A kept promise raises Favour with one realm by 1 and lowers it with each rival by 1, never below −1. Six pairs, after `LORE.md` appendix B1.
 - **More bosses** (done). 32 bosses are in the build, 16 with a fixed seat; 15 share the 63 free seats. New: the Champion of the Lists, the Headsman, the Creditor, the Witchfinder, the Host, the Hollow King, the Fallen Paladin, and with fixed seats Wigmund (Oakgarth) and Waltheof (the Iron Ring); the Black Fletcher is an ordinary enemy. Still only in the catalogue: `pilgrimage` and `bog-witch` (their seats are named in `HAND`), and the others with a `wants` line in `foes.js`.
@@ -116,7 +129,6 @@ The follow-ups are done as well (4586cfc): seven enemies answer a round of five 
 - On the fight screen an enemy without a finished picture has its name on one line, and a name of more than about 30 letters is cut off there. With a finished picture the name wraps. For that reason the build says “Ordgar, Champion of the Lists” and not “Ordgar of Ormbrook, Champion of the Lists”; the long name can go in once the picture is there.
 - After a name on the map changes: `node design/world/make-concordance.js`, then `node design/world/make-maps.js realms` and `lands`.
 - Followers without a pixel figure; generator extras; balance (the test bot dies in 8 of 8 runs).
-- Camping costs only 2 days. The designer asked whether it has a downside. Proposal: errand deadlines make days matter; if that is not enough, supplies.
 - Ideas shown to the designer and not yet judged: a world that visibly declines on the map, a chronicle kept between runs, lords as givers of errands (opposed realms are built), trade, followers sent on errands, a holding.
 
 ## Gathered small notes
