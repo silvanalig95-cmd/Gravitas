@@ -50,6 +50,7 @@
 .gv .shot { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; z-index: 95; display: grid; place-items: center; pointer-events: none; background: #14171c; color: var(--acc2); box-shadow: 0 0 0 1px #050608, inset 0 0 0 1.5px currentColor, 0 3px 6px rgba(0, 0, 0, .6); font-size: 15px; will-change: transform, opacity; }
 .gv .shot.grd { color: var(--sym-steel); } .gv .shot.hexc, .gv .shot.weakc { color: var(--sym-violet); } .gv .shot.bleedc { color: var(--sym-blood); } .gv .shot.heal { color: var(--good); }
 .gv .shot.blow { left: -48px; top: -4px; width: 96px; height: 8px; background: linear-gradient(90deg, rgba(226, 119, 107, 0), #e2776b 50%, #fff3ea); box-shadow: none; clip-path: polygon(0 50%, 78% 0, 100% 50%, 78% 100%); }
+.gv .stk { position: absolute; pointer-events: none; contain: layout style; } .gv .stk-m { position: absolute; inset: 0; } .gv .stk i { position: absolute; display: block; will-change: transform, opacity; } .gv .stk i .ic { width: 1em; height: 1em; }   /* strokes over a fighter's picture (fight-fx.js) */
 .gv .fc-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; } .gv .fc.gone { pointer-events: none; } .gv .gv-fdeck.bump .kit-back { animation: gv-bump .28s; }
 .gv .pop.word.blk { color: #9dbdea; }
 /* a painted figure is a panel: the red of a blow is laid over the panel, since a glow around the figure has no outline to follow */

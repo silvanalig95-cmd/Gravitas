@@ -299,3 +299,17 @@ The rules are in `../troubles.js`, the numbers and words in `../data/troubles.js
 - **Ink on the map** (`LivingView.ink`, called by the map after its own overlay as `view.ink(env)`): for every trouble known by report or by sight, a ring at each place it holds (spiked: a siege · dotted outer ring: a gate shut · dashed: fever, a fair · a cross: in ruins or empty · a banner: taken), a dashed road with an arrow for a host on the march, and one label with the symbol, the stage and how old the word is. Far out the label is the symbol alone. A rumour draws nothing.
 - **The legend** gains the four symbols (`view.legendMore`).
 - **A world laid over another.** When the player learns that folk have settled a site or that a land has changed hands, `Run.world(S)` is another object and the map is mounted again. `prepare()` in `map-view.js` takes what was prepared for the same ground, so this is quick when only sites changed; when a land changed hands the borders are prepared anew.
+
+## Strokes over the fighters' pictures (fight-fx.js)
+
+What a card does to a fighter is drawn over that fighter's picture: a cut, a thrust, a bolt that sticks, claws, a bite, fire, storm, a falling
+stone, a sign of Hex, plates of steel for Guard, and so on (`FightFx.make(...).styles` lists them). `FightFx.styleOf(card)` chooses the stroke of
+an attack from its name, its school, and its data; `BY_ID` in fight-fx.js holds the exceptions. `fight-view.js` calls `stroke(style, who, q)` from
+`step()`, one line for each kind of event.
+
+- A stroke never holds up the game: nothing waits for it, and it goes on while the next card is played. The streak of a blow ends at the picture,
+  not at the Guard in the middle.
+- Only transform and opacity move. No filter, no blur. At most eight strokes at once.
+- Rarity: a rare card adds a frame of light, a legendary one rays, a mythic one an echo in violet. An enemy's Signature card counts as rare, that
+  of a boss as legendary.
+- Where the system asks for reduced motion there are no strokes.

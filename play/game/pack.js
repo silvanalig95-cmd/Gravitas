@@ -8,7 +8,7 @@ const G = require('./data/game.js').DATA, RANK = ['common', 'uncommon', 'rare', 
 const copy = (from, to) => { fs.mkdirSync(path.dirname(path.join(out, to)), { recursive: true }); fs.copyFileSync(from, path.join(out, to)); n++; };
 let n = 0; const missing = [];
 fs.rmSync(out, { recursive: true, force: true });
-for (const f of ['fight.js', 'data/troubles.js', 'troubles.js', 'ui/living-view.js', 'ui/living-view.css', 'run.js', 'data/game.js', 'ui/kit.js', 'ui/kit.css', 'ui/fight-view.js', 'ui/fight-view.css', 'ui/run-view.js', 'ui/run-view.css']) copy(path.join(here, f), f);
+for (const f of ['fight.js', 'data/troubles.js', 'troubles.js', 'ui/living-view.js', 'ui/living-view.css', 'run.js', 'data/game.js', 'ui/kit.js', 'ui/kit.css', 'ui/fight-fx.js', 'ui/fight-view.js', 'ui/fight-view.css', 'ui/run-view.js', 'ui/run-view.css']) copy(path.join(here, f), f);
 for (const f of ['gauntlet.js', 'ui/gauntlet-view.js', 'ui/gauntlet-view.css']) copy(path.join(here, f), f);   // gauntlet: the mode without a map
 // the map: the generator's dealer, what each site holds, the baked continent, and the painter
 const noMap = []; for (const f of ['world.js', 'land.js', 'data/world-map.js', 'ui/map-roads.js', 'ui/map-view.js', 'ui/map-view.css']) { if (fs.existsSync(path.join(here, f))) copy(path.join(here, f), f); else noMap.push(f); }

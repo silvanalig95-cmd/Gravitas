@@ -17,7 +17,7 @@
 (function (root) {
 'use strict';
 const K = root.Kit, doc = root.document;
-const KC = { attack: 'var(--sym-blood)', guard: 'var(--sym-steel)', trick: 'var(--sym-bronze)', curse: 'var(--sym-violet)', companion: 'var(--sym-sage)', burden: 'var(--sym-ash)' };   // the colour of a kind of card, for the moment it acts
+const KC = { attack: 'var(--sym-blood)', guard: 'var(--sym-steel)', trick: 'var(--sym-bronze)', curse: 'var(--sym-violet)', companion: 'var(--sym-sage)', burden: 'var(--sym-ash)', rite: 'var(--sym-sage)', ally: 'var(--sym-sage)' };   // the colour of a kind of card, for the moment it acts
 const other = a => a === 'me' ? 'foe' : 'me', plural = (n, w, many) => `${n} ${n === 1 ? w : many || w + 's'}`, clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const DESIGN = { w: 1600, h: 900, minW: 1440, minH: 880 }, CW = 216, CH = 304, PS = .68, PW = Math.round(CW * PS), PH = Math.round(CH * PS), EASE = 'cubic-bezier(.2,.8,.2,1)';
 const ORDER = ['attack', 'guard', 'trick', 'curse', 'companion', 'burden'];
@@ -629,7 +629,8 @@ function mount(el, S, opts) {
   const updPiles = () => { for (const n of qa('.gv-draw, .gv-disc, .gv-deckn')) n.remove(); main.insertAdjacentHTML('beforeend', pilesHtml()); };
   function bump(sel, n) { const el = q(sel); if (!el) return; const fig = sel.includes('gv-fig'); el.classList.remove('bump', 'hurt');
     if (fig) { el.style.setProperty('--amp', clamp(4 + (n || 4) * .9, 5, 17).toFixed(1) + 'px'); el.style.setProperty('--red', clamp(.45 + (n || 4) * .06, .5, 1).toFixed(2)); }   // a blow jolts the figure by more, and reddens it more, the more Health it costs
-    void el.offsetWidth; el.classList.add(fig ? 'hurt' : 'bump'); }
+    void el.offsetWidth; el.classList.add(fig ? 'hurt' : 'bump');
+    if (fig) { clearTimeout(el.hurtT); el.hurtT = setTimeout(() => el.classList.remove('hurt'), 420); } }   // the mark of a blow is taken off again: left on, a redrawn figure would light up red once more
   // Guard takes a blow: a steel line lights inside the frame of the figure and fades (a still shadow: only its opacity moves)
   function block(who) { if (st.fast || (st.run && st.run.skip)) return; const el = q('.gv-fig-' + who); if (!el) return; el.classList.remove('blk'); void el.offsetWidth; el.classList.add('blk'); }
   // A fallen figure in its frame: a colourless copy of the picture, drawn once by the kit, lies over it under a dark veil. Nothing is filtered.
@@ -665,7 +666,14 @@ function mount(el, S, opts) {
   // the colour of its kind passes over a card that acts
   function flash(n, type) { if (!n || st.fast || (st.run && st.run.skip)) return; const d = doc.createElement('i'); d.className = 'fc-flash'; d.style.background = KC[type] || KC.trick; n.appendChild(d);
     const a = d.animate([{ opacity: 0 }, { opacity: .5, offset: .3 }, { opacity: 0 }], { duration: 320, easing: 'ease-out' }); st.live.add(a); a.onfinish = a.oncancel = () => { d.remove(); st.live.delete(a); }; }
+  // What a card does to a fighter is drawn over the fighter's picture (fight-fx.js). Nothing waits for it: it goes on while the next card is played.
+  const strokes = root.FightFx && !still ? root.FightFx.make({ doc, layer: fx, icon: K.icon, box: who => { const f = L && L[who]; return f ? { x: f.x, y: f.y, w: f.w, h: f.h } : null; } }) : null;
+  function stroke(style, who, q) { if (!strokes || st.fast || (st.run && st.run.skip)) return; strokes.play(style, who, q); }
   // what an enemy's card sends to the one it changes, and where it lands (1: on the shield, 0: on the figure)
+  const LOSE_STROKE = { hex: 'curse', bleed: 'bleed', counter: 'cut', doom: 'doom', punish: 'cut', line: 'thrust' };   // Health lost to something other than a blow
+  const styleOf = D => root.FightFx ? root.FightFx.styleOf(D) : 'cut';
+  // how rare the acting card is; an enemy's Signature card counts as rare, that of a boss as legendary
+  function rank(c) { const D = c && c.def; if (!D) return 0; if (D.tier != null) return D.tier; const f = X.FOES[S.fight.foe.id] || {}; return f.signature && f.signature === D.id ? (f.role === 'boss' ? 3 : 2) : 0; }
   const TOKEN = { guard: ['guard', 'grd', 1], heal: ['body', 'heal', 0], hex: ['hex', 'hexc', 0], bleed: ['bleed', 'bleedc', 0], weak: ['weak', 'weakc', 0] };
   // at the start of a round the enemy's Guard comes from the cards that raise it, in their order (not from cards you do not see)
   function guardCard(c) { if (hidden()) return null; const fcs = qa('.fc'); c.gi = c.gi || 0; while (c.gi < fcs.length) { const n = fcs[c.gi++], k = S.fight.foe.shown.find(x => x.uid === +n.dataset.fuid); if (k && !k.gone && (X.def(k).fx || []).some(x => x[0] === 'guard')) return n; } return null; }
@@ -711,35 +719,40 @@ function mount(el, S, opts) {
       <p class="why">The chance is 50% at the breaking point. It is higher the further the enemy’s Health is below that point.</p></div>` }); }
 
   // one event of the engine, shown. c: who is acting, the card that acts, the runner.
+  const deedOf = (k, other) => { const D = k && X.CARDS[k.id]; if (!D) return other; const s = styleOf(D); return s === 'claw' || s === 'cut' ? other : s; };   // the stroke of what stands on your side, by its name
   async function step(e, c) { const R = c.R, sg = K.signed, ic = K.icon, wait = ms => R.wait(ms * (c.q || 1)), fcard = c.actor === 'foe' && c.card ? c.card : null;
     // what an enemy's card does goes from the card to where it lands, and then it shows there
     const src = fcard || (c.deal && e.t === 'guard' && e.who === 'foe' ? guardCard(c) : null), T = src && e.who ? TOKEN[e.t] : null; if (T) { if (!fcard) flash(src, 'guard'); await shot(R, midOf(src), T[2] ? shAt(e.who) : figAt(e.who), ic(T[0]), T[1], 130 * (c.q || 1)); }
     switch (e.t) {
       case 'hit': { const t = other(e.who);
-        // the enemy strikes: the enemy's figure comes at you and the blow goes from the card to your Guard, or past it to you
-        if (fcard && e.who === 'foe') { R.anim(q('.gv-fig-foe'), [{ translate: '0 0' }, { translate: '-26px 0', offset: .4 }, { translate: '0 0' }], { duration: 230, easing: 'ease-out', fill: 'none' }); await shot(R, midOf(fcard), e.guard && !e.body ? shAt(t) : figAt(t), '', 'blow', 120 * (c.q || 1)); }
-        else if (c.card) R.anim(c.card, [{ translate: '0 0' }, { translate: e.who === 'me' ? '34px -8px' : '-44px 16px' }, { translate: '0 0' }], { duration: 200, easing: 'ease-out', fill: 'none' });
+        // the blow goes from the card to the picture of the one it is meant for, and there the stroke of that card is drawn (fight-fx.js)
+        const blocked = !!e.guard && !e.body, blow = { tier: rank(c), blocked };
+        // the enemy strikes: the enemy's figure comes at you
+        if (fcard && e.who === 'foe') { R.anim(q('.gv-fig-foe'), [{ translate: '0 0' }, { translate: '-26px 0', offset: .4 }, { translate: '0 0' }], { duration: 230, easing: 'ease-out', fill: 'none' }); await shot(R, midOf(fcard), figAt(t), '', 'blow', 120 * (c.q || 1)); }
+        else if (c.card) { R.anim(c.card, [{ translate: '0 0' }, { translate: e.who === 'me' ? '34px -8px' : '-44px 16px' }, { translate: '0 0' }], { duration: 200, easing: 'ease-out', fill: 'none' }); shot(R, midOf(c.card), figAt(t), '', 'blow', 95); await wait(60); }
+        stroke(c.card ? styleOf(c.def) : c.hint || 'cut', t, blow);
         if (e.guard) { V[t].guard -= e.guard; ring(at.sh(t)); pop(`${ic('guard')}${sg(-e.guard)}`, 'grd', at.sh(t), { rise: 44 }); bump(GRD(t)); block(t); } if (!e.n) pop('No damage', 'word', at.fig(t), { rise: 36 }); else if (e.guard && !e.body) pop('Blocked', 'word blk', at.fig(t), { rise: 36 });
-        updSide(t); await wait(e.body ? 50 : 150); break; }
+        updSide(t); await wait((e.body ? 50 : 150) - (c.card && !fcard ? 50 : 0)); break; }
       case 'lose': { const w = e.why, lab = LOSS[w]; V[e.who].body -= e.n; if (e.who === 'foe') V.foe.lostNow += e.n;
         // a card of the enemy that answers your attack shows that it does
         if (w === 'counter' && e.who === 'me' && !hidden()) { const k = S.fight.foe.shown.find(x => X.def(x).counter && !x.gone), n = k && q(`.fc[data-fuid="${k.uid}"]`); if (n) { flash(n, 'attack'); await shot(R, midOf(n), figAt('me'), '', 'blow', 110); } }
+        if (LOSE_STROKE[w]) stroke(LOSE_STROKE[w], e.who);
         pop(`${ic(w === 'hex' ? 'hex' : w === 'bleed' ? 'bleed' : 'body')}${sg(-e.n)}${lab ? `<small>${lab}</small>` : ''}`, w === 'hex' ? 'hexc' : w === 'bleed' ? 'bleedc' : 'body', at.fig(e.who)); bump('.gv-fig-' + e.who, e.n); updSide(e.who); await wait(150); break; }
       case 'spared': V.me.body = 1; updSide('me'); pop('Spared', 'word fine', at.fig('me')); await wait(160); break;
-      case 'guard': V[e.who].guard += e.n; updSide(e.who); bump(GRD(e.who)); pop(`${ic('guard')}${sg(e.n)}`, 'grd', at.sh(e.who), { rise: 40 }); await wait(130); break;
-      case 'broken': V[e.who].guard = Math.max(0, V[e.who].guard - e.n); updSide(e.who); ring(at.sh(e.who)); pop('Guard removed', 'word bad', at.sh(e.who), { rise: 40 }); await wait(130); break;
-      case 'heal': V[e.who].body = Math.min(V[e.who].max, V[e.who].body + e.n); updSide(e.who); if (e.n) pop(`${ic('body')}${sg(e.n)}`, 'heal', at.fig(e.who)); await wait(140); break;
-      case 'hex': { const v = V[e.who], was = v.hex; v.hex = c.times ? e.n : was + e.n; pop(`${ic('hex')}${v.hex > was ? sg(v.hex - was) : ''}<small>Hex</small>`, 'hexc', at.fig(e.who), { rise: 48 }); updSide(e.who); await wait(110); break; }
-      case 'bleed': { const v = V[e.who], was = v.bleed; v.bleed = e.n; pop(`${ic('bleed')}${e.n > was ? sg(e.n - was) : ''}<small>Bleed</small>`, 'bleedc', at.fig(e.who), { rise: 48 }); updSide(e.who); await wait(110); break; }
-      case 'fear': V.foe.fear += e.n; pop(`${ic('fear')}${sg(e.n)}<small>Fear</small>`, 'gold', at.fig('foe'), { rise: 48 }); updSide('foe'); await wait(110); break;
-      case 'weak': V[e.who].weak = Math.max(V[e.who].weak, e.n); pop(`${ic('weak')}Weakened`, 'word', at.fig(e.who), { rise: 44 }); updSide(e.who); await wait(110); break;
+      case 'guard': stroke('guard', e.who, { tier: rank(c) }); V[e.who].guard += e.n; updSide(e.who); bump(GRD(e.who)); pop(`${ic('guard')}${sg(e.n)}`, 'grd', at.sh(e.who), { rise: 40 }); await wait(130); break;
+      case 'broken': stroke('shatter', e.who); V[e.who].guard = Math.max(0, V[e.who].guard - e.n); updSide(e.who); ring(at.sh(e.who)); pop('Guard removed', 'word bad', at.sh(e.who), { rise: 40 }); await wait(130); break;
+      case 'heal': V[e.who].body = Math.min(V[e.who].max, V[e.who].body + e.n); updSide(e.who); if (e.n) { stroke('heal', e.who, { tier: rank(c) }); pop(`${ic('body')}${sg(e.n)}`, 'heal', at.fig(e.who)); } await wait(140); break;
+      case 'hex': { const v = V[e.who], was = v.hex; v.hex = c.times ? e.n : was + e.n; if (v.hex > was) stroke('curse', e.who, { tier: rank(c) }); pop(`${ic('hex')}${v.hex > was ? sg(v.hex - was) : ''}<small>Hex</small>`, 'hexc', at.fig(e.who), { rise: 48 }); updSide(e.who); await wait(110); break; }
+      case 'bleed': { const v = V[e.who], was = v.bleed; v.bleed = e.n; if (e.n > was) stroke('bleed', e.who, { tier: rank(c) }); pop(`${ic('bleed')}${e.n > was ? sg(e.n - was) : ''}<small>Bleed</small>`, 'bleedc', at.fig(e.who), { rise: 48 }); updSide(e.who); await wait(110); break; }
+      case 'fear': stroke('fear', 'foe', { tier: rank(c) }); V.foe.fear += e.n; pop(`${ic('fear')}${sg(e.n)}<small>Fear</small>`, 'gold', at.fig('foe'), { rise: 48 }); updSide('foe'); await wait(110); break;
+      case 'weak': stroke('weaken', e.who); V[e.who].weak = Math.max(V[e.who].weak, e.n); pop(`${ic('weak')}Weakened`, 'word', at.fig(e.who), { rise: 44 }); updSide(e.who); await wait(110); break;
       case 'immune': pop(IMMUNE[e.what] || 'Nothing happens', 'word', at.fig('foe'), { rise: 40 }); await wait(130); break;
-      case 'cut': pop(`The enemy’s attacks ${sg(-e.n)}`, 'word fine', at.fig('foe'), { rise: 40 }); updSide('foe'); await wait(120); break;
-      case 'stronger': pop(`The enemy’s attacks ${sg(e.n)}`, 'word bad', at.fig('foe'), { rise: 40 }); updSide('foe'); await wait(160); break;
+      case 'cut': stroke('weaken', 'foe'); pop(`The enemy’s attacks ${sg(-e.n)}`, 'word fine', at.fig('foe'), { rise: 40 }); updSide('foe'); await wait(120); break;
+      case 'stronger': stroke('stronger', 'foe'); pop(`The enemy’s attacks ${sg(e.n)}`, 'word bad', at.fig('foe'), { rise: 40 }); updSide('foe'); await wait(160); break;
       case 'effort': V.me.effort = Math.max(0, V.me.effort + e.n); swap('.gv-effort', effortHtml()); bump('.gv-effort'); pop(`${ic('effort')}${sg(e.n)}`, 'gold', at.effort(), { rise: 34 }); await wait(120); break;
       case 'nerve': V.me.nerve = clamp(V.me.nerve + e.n, 0, S.me.nerveMax); swap('.gv-acts', actsHtml()); pop(`${ic('nerve')}${sg(e.n)}`, 'gold', at.nerve(), { rise: 40 }); await wait(120); break;
       case 'coin': pop(`${ic('coin')}${sg(e.n)}`, 'gold', at.fig('me'), { rise: 48 }); await wait(120); break;
-      case 'doom': pop(`${ic('skull')}Doom ${e.n}`, 'word bad', at.fig(other(c.actor)), { rise: 40 }); updSide(other(c.actor)); await wait(130); break;
+      case 'doom': stroke('doom', other(c.actor), { tier: rank(c) }); pop(`${ic('skull')}Doom ${e.n}`, 'word bad', at.fig(other(c.actor)), { rise: 40 }); updSide(other(c.actor)); await wait(130); break;
       case 'power': updSide('me'); updSide('foe'); break;
       case 'stall': V.foe.stalled = true; swap('.gv-foecards', foeCardsHtml(false)); updSide('foe'); pop('Stalled', 'word fine', at.cards(), { rise: 40 }); await wait(150); break;
       case 'spoiled': { swap('.gv-foecards', foeCardsHtml(false)); const n = qa('.fc').find(x => { const k = S.fight.foe.shown.find(s => s.uid === +x.dataset.fuid); return k && k.id === e.id && k.gone; }); if (n) { const r = rect(n); pop(X.def(e.id).until ? 'Stopped' : 'Spoiled', 'word fine', { k: 'sp', x: r.x + CW / 2, y: r.y + 70 }, { rise: 40 }); } await wait(170); break; }
@@ -793,7 +806,7 @@ function mount(el, S, opts) {
       await R.run(g, [{ transform: tf(from) }, { transform: tf({ x: land.x - CW * land.s * .06, y: land.y - CH * land.s * .06 - 10, s: land.s * 1.12 }), offset: .72, easing: 'ease-in' }, { transform: tf(land) }], { duration: 220 });
       if (lit !== V.litany) { V.litany = lit; const mk = q('.gv-me .marks'); if (mk) { mk.innerHTML = marksHtml('me', V.me); fitMarks(mk); } bump('.gv-lit'); }
       // what it does
-      const c2 = { R, actor: 'me', card: g, times: /"hexTimes"/.test(fxOf(Kd)) }; let ended = null;
+      const c2 = { R, actor: 'me', card: g, def: Kd, times: /"hexTimes"/.test(fxOf(Kd)) }; let ended = null;
       for (const e of ev) { if (e.t === 'play') continue; if (e.t === 'end') { ended = e.how; break; } await step(e, c2); }
       updSide('me'); updSide('foe'); await R.wait(c2.drew ? 100 : 50);
       // and it goes: to the discard pile, or out of the fight
@@ -816,8 +829,8 @@ function mount(el, S, opts) {
       // what happens once the enemy's cards are done: the Wound of a heavy round, Hex, a Doom that falls due, what your own cards answer with
       const after = e => (e.t === 'burden' && e.lasting) || (e.t === 'lose' && ['hex', 'doom', 'punish', 'line'].includes(e.why)) || e.t === 'turned';
       for (const e of A) { if (e.t === 'end') { ended = e.how; break; }
-        if (cur && after(e)) { await retire(cur, FWD); cur = c.card = null; }
-        if (e.t === 'foeplay') { if (cur) await retire(cur, FWD); const i = shown0.findIndex((k, j) => !used[j] && !k.gone && k.id === e.id), D = X.CARDS[e.id]; used[i] = true; cur = fcs[i] || null; c.actor = 'foe'; c.card = cur; c.times = D ? /"hexTimes"/.test(fxOf(D)) : false;
+        if (cur && after(e)) { await retire(cur, FWD); cur = c.card = null; c.def = null; }
+        if (e.t === 'foeplay') { if (cur) await retire(cur, FWD); const i = shown0.findIndex((k, j) => !used[j] && !k.gone && k.id === e.id), D = X.CARDS[e.id]; used[i] = true; cur = fcs[i] || null; c.actor = 'foe'; c.card = cur; c.def = D; c.times = D ? /"hexTimes"/.test(fxOf(D)) : false;
           // a card that only raises Guard did so when the round began: it has nothing left to do and goes
           if (cur && !hid && D && !(D.fx || []).some(x => x[0] !== 'guard')) { await retire(cur); cur = c.card = null; continue; }
           if (cur) { acted++; cur.style.zIndex = 70; cur.style.setProperty('--kc', KC[D && D.type] || KC.attack); cur.classList.add('acting'); if (hid) { await R.run(cur, [{ transform: 'none' }, { transform: 'scaleX(0)' }], { duration: 90, easing: 'ease-in' }); cur.innerHTML = K.card({ id: e.id }, S, { side: 'foe', tips: false }); }
@@ -1003,12 +1016,12 @@ function mount(el, S, opts) {
         case 'rite': case 'ally': { swapPlates(false); const sel = e.t === 'rite' ? '.gv-rite' : '.gv-ally', n = q(sel), g = c.card;
           if (g && g.isConnected && n && !st.fast && !R.skip) { const r = rect(n), s = Math.min(.5, r.w / CW); st.afield = true; await R.run(g, [{ opacity: 1 }, { transform: tf({ x: r.x + r.w / 2 - CW * s / 2, y: r.y, s }), opacity: 0 }], { duration: 200, easing: 'ease-in' }); g.remove(); }
           flashPlate(sel); await wait(120); return; }
-        case 'ritedeed': flashPlate('.gv-rite'); await wait(110); return;
-        case 'allydeed': flashPlate('.gv-ally'); await wait(110); return;
-        case 'riteecho': flashPlate('.gv-rite'); await wait(110); return;
+        case 'ritedeed': c.hint = deedOf(e, 'stone'); flashPlate('.gv-rite'); await wait(110); return;
+        case 'allydeed': c.hint = deedOf(e, 'bite'); flashPlate('.gv-ally'); await wait(110); return;
+        case 'riteecho': c.hint = deedOf(e, 'stone'); flashPlate('.gv-rite'); await wait(110); return;
         case 'ritecount': case 'ripen': swapPlates(false); if (e.ripe) { pop(`${K.icon('ripe')}Ripe`, 'gold', plateAt('.gv-rite'), { rise: 40 }); flashPlate('.gv-rite'); } await wait(e.ripe ? 220 : 60); return;
         case 'ritebroken': pop('Your Rite is broken', 'word bad', plateAt('.gv-rite'), { rise: 40 }); flashPlate('.gv-rite', 'no'); await wait(320); swapPlates(false); return;
-        case 'release': pop(e.ripe ? 'Released, Ripe' : 'Released', 'word fine', plateAt('.gv-rite'), { rise: 40 }); flashPlate('.gv-rite'); await wait(170); swapPlates(false); return;
+        case 'release': c.hint = deedOf(e, 'stone'); pop(e.ripe ? 'Released, Ripe' : 'Released', 'word fine', plateAt('.gv-rite'), { rise: 40 }); flashPlate('.gv-rite'); await wait(170); swapPlates(false); return;
         case 'allyhit': if (e.who === 'me') { pop(`${K.icon('body')}${K.signed(-e.n)}<small>Ally</small>`, 'body', plateAt('.gv-ally')); swapPlates(false); flashPlate('.gv-ally', 'no'); }
           else { V.foeAlly = e.left; pop(`${K.icon('body')}${K.signed(-e.n)}<small>Ally</small>`, 'body', foeAllyAt()); swap('.gv-foecards', foeCardsHtml(false)); } await wait(140); return;
         case 'allyfell': case 'allyleft': if (e.who === 'me') { pop(e.t === 'allyleft' ? 'Your Ally leaves' : 'Your Ally falls', 'word bad', plateAt('.gv-ally'), { rise: 40 }); await wait(200); swapPlates(false); }
