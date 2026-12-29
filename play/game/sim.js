@@ -18,11 +18,21 @@ const X = require('./fight.js'), R = require('./run.js');
 const burdensIn = S => { const F = S.fight; let n = 0; for (const l of [F.hand, F.draw, F.discard]) for (const c of l) if (X.CARDS[c.id].type === 'burden') n++; return n; };
 function value(S, was) { const F = S.fight, f = F.foe; if (F.done === 'dead') return -1e6; if (F.done === 'slain' || F.done === 'broke' || F.flee) return 1e5 + S.me.body * 12 - (burdensIn(S) - was.burdens) * 30; if (F.done === 'left') return S.me.body * 3 - f.body;
   return S.me.body * 2.2 - f.body * 1.1 - f.guard * .3 + (f.hex || 0) * 2.4 + (f.bleed || 0) * .7 + (f.fear || 0) * 1.6 + (f.weak || 0) * 1.5 + F.me.guard * .25 - (F.me.hex || 0) * 2 - (burdensIn(S) - was.burdens) * 9 + Object.keys(F.pw || {}).length * 4; }
+// ---- Stance, Falters, Stays (EFFECTS.md): what the bot knows of them. Each part is 0 in a fight that has none of the three. ----
+// Falters needs nothing here: the bot ends the round on a copy for every order of play it tries, and there a faltered attack deals half.
+// A card of the enemy that stays is there again next round. What it takes is counted for the rounds it would go on, so that the bot pays what stops it when that is cheap.
+const staysOn = S => { const F = S.fight; let v = 0; for (const c of F.foe.shown) { const K = X.def(c); if (!K.until || c.gone) continue; let n = 0;
+    for (const e of K.fx || []) { try { if (e[0] === 'hit') n += X.foeHit(S, c); else if (e[0] === 'lose') n += X.num(S, e[1], 'foe', c); } catch (x) { n += 4; } } v += 2.2 * n * 1.5; } return v; };
+{ const value0 = value; value = (S, was) => { const v = value0(S, was); return S.fight.done ? v : v - staysOn(S); }; }
+// What the Stance of the last card gives for the next round, which the state after the round does not show: a stronger first attack, cards, Effort.
+const stanceNext = T => { if (!X.standing(T).length) return 0; const s = X.stance(T); return s ? s.once * .9 + s.draw * 2.5 + s.effort * 6 + s.guardNext * .4 : 0; };
+// The order in which plays are tried: a hand with Stance cards tries them last, so that the first lines looked at end on one of them.
+const tries = T => { const h = T.fight.hand; return h.some(c => X.def(c).stance) ? h.filter(c => !X.def(c).stance).concat(h.filter(c => X.def(c).stance)) : h; };
 function answer(S) { const F = S.fight; if (!F.ask) return; if (F.ask.do === 'pick') { const was = { burdens: burdensIn(S) }, best = F.ask.opts.map(o => { const N = X.clone(S); X.choose(N, [o.uid]); if (!N.fight.done) X.endRound(N); return { uid: o.uid, v: value(N, was) }; }).sort((a, b) => b.v - a.v)[0]; X.choose(S, [best.uid]); return; }
   const worth = c => { const K = X.def(c); return K.type === 'burden' ? -9 : K.cost == null ? -5 : K.tier + (K.cost <= F.me.effort ? 1 : 0); }; X.choose(S, F.hand.slice().sort((a, b) => worth(a) - worth(b)).slice(0, F.ask.n).map(c => c.uid)); }
 function plan(S, budget) { const was = { burdens: burdensIn(S) }; let best = { v: -Infinity, first: null }, nodes = 0;
-  (function go(T, first) { nodes++; const E = X.clone(T); X.endRound(E); const v = value(E, was) - (first ? 0 : .01); if (v > best.v) best = { v, first }; if (nodes >= budget || T.fight.done) return;
-    const tried = {}; for (const c of T.fight.hand) { const k = c.id + (c.up ? '+' : ''); if (tried[k] || X.refusal(T, c)) continue; tried[k] = 1; const N = X.clone(T); X.play(N, c.uid); answer(N); if (N.fight.done) { const v2 = value(N, was); if (v2 > best.v) best = { v: v2, first: first || c.uid }; continue; } go(N, first || c.uid); if (nodes >= budget) return; } })(S, null);
+  (function go(T, first) { nodes++; const E = X.clone(T); X.endRound(E); const v = value(E, was) + stanceNext(T) - (first ? 0 : .01); if (v > best.v) best = { v, first }; if (nodes >= budget || T.fight.done) return;
+    const tried = {}; for (const c of tries(T)) { const k = c.id + (c.up ? '+' : ''); if (tried[k] || X.refusal(T, c)) continue; tried[k] = 1; const N = X.clone(T); X.play(N, c.uid); answer(N); if (N.fight.done) { const v2 = value(N, was); if (v2 > best.v) best = { v: v2, first: first || c.uid }; continue; } go(N, first || c.uid); if (nodes >= budget) return; } })(S, null);
   return best; }
 const BOTS = {
   // looks ahead within the round
@@ -64,6 +74,7 @@ function threatens(S, c, fx) { const F = S.fight; return (fx || []).some(e => { 
   if (k === 'hit') return amount(S, c, e[1]) + F.foe.bonus + (F.foe.hitMod || 0) > 0; if (k === 'coin') return S.me.coin > 0; if (k === 'drawNext' || k === 'effortNext') return e[1] < 0; if (k === 'nerve') return e[1] < 0 && S.me.nerve > 0;
   if (k === 'burden' || k === 'hex' || k === 'bleed' || k === 'doom' || k === 'weak' || k === 'toll') return true; if (k === 'again') return F.discard.some(d => X.def(d).type === e[1]);
   if (k === 'chance') return threatens(S, c, e[2]) || threatens(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => threatens(S, c, b)); return false; }); }
+{ const threatens0 = threatens; threatens = (S, c, fx) => threatens0(S, c, fx) || (fx || []).some(e => e[0] === 'lose'); }   // Health taken past your Guard is a threat too
 const COUNTS = {};   // enemy → does any card it can play count the counted cards (so that a counted card is a set-up)?
 function countsRage(id) { if (id in COUNTS) return COUNTS[id]; const D = X.FOES[id] || {}, ids = new Set([].concat(D.hand || [], (D.deck || []).map(d => d[0]), (D.adds || []).map(a => a[1]), (D.turnFx || []).filter(e => e[0] === 'addCard').map(e => e[1])));
   for (const c of [...ids]) { let w = (X.CARDS[c] || {}).wind, n = 0; while (w && !ids.has(w) && n++ < 6) { ids.add(w); w = (X.CARDS[w] || {}).wind; } }

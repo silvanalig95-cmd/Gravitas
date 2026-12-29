@@ -55,6 +55,13 @@ function flat(id, lvl, P, seed) { const S = start(id, lvl, 999, {}, Array(5).fil
 const W = { taken: 1.5, wound: 7, spoil: 10, hex: 1.6, kill: 500 };
 function look(S) { const P = X.preview(S), F = S.fight, f = F.foe; if (F.done) return F.done === 'dead' ? -1e6 : W.kill * 2; if (P.end === 'dead') return -1e5; const isB = c => X.def(c).type === 'burden'; let v = -(f.body + f.guard * .3) - P.foeLoses + W.taken * (S.me.body - P.taken) - 8 * S.me.deck.filter(isB).length - 2.5 * (F.hand.filter(isB).length + F.draw.filter(isB).length + F.discard.filter(isB).length) - (P.wound ? W.wound : 0) + f.hex * W.hex * 3 + f.bleed * .8 + f.fear * .5;
   if (P.end === 'slain' || P.end === 'broke') v += W.kill; for (const c of f.shown) if (X.def(c).wind && c.gone) v += W.spoil; v += F.turn.effort * .05 + F.pw.edge * 6 + (F.pw.guard || 0) * 4 + F.nx.guard * .8 + F.nx.once * .6 + F.nx.effort * 5 + F.nx.draw * 2 - F.nx.cut * -1; return v; }
+// Falters and Stays (play/game/EFFECTS.md). This bot looks one card ahead, and both ask for several cards before anything changes, so the way there
+// is given a worth of its own: half of what the faltered attack would spare, by the share of the Health already taken, and half of what stopping a
+// card that stays is worth, by the share of the cards already played. Both are 0 for an enemy that has neither.
+const leans = S => { const F = S.fight; if (F.done) return 0; let v = 0; for (const c of F.foe.shown) { const K = X.def(c); if (c.gone) continue;
+    if (K.falter && F.foe.lostNow < K.falter) { let full = 0; try { full = X.foeHit(S, c); } catch (e) { full = 0; } v += W.taken * (full - Math.floor(full / 2)) * .5 * F.foe.lostNow / K.falter; }
+    if (K.until) { const u = X.until(S, c); v += W.spoil * .5 * u.have / u.need; } } return v; };
+{ const look0 = look; look = S => look0(S) + leans(S); }
 function bot(id, lvl, seed) { const P = playerAt(lvl), body = bodyAt(lvl), S = start(id, lvl, body, P.attr, P.deck, seed);
   while (!S.fight.done && S.fight.round <= 20) { for (let guardStop = 0; guardStop < 12 && !S.fight.done; guardStop++) { answer(S); let best = null, bv = look(S); const tried = new Set();
       for (const c of S.fight.hand) { if (tried.has(c.id) || X.refusal(S, c)) continue; tried.add(c.id); const T = X.clone(S); X.play(T, c.uid); const v = look(T); if (v > bv + 1e-9) { bv = v; best = c; } }

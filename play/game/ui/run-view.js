@@ -403,7 +403,7 @@ function start(el, opts) {
   // ------------------------------------------------------------------------------------------------ the title: who takes the road
   function title() { const saved = store.load(), old = store.old ? store.old() : null, H = D.heroes[ui.hero];
     const school = s => { const C = D.schools[s] || { name: s }; return `<div class="sch">${schoolBadge(s)}<div><b>${esc(C.name)}</b><span>${esc(C.line || '')}</span></div></div>`; };
-    return `<div class="rv-title"><header><h1>GRAVITAS</h1><span class="sub">A road with no end, and eight ways to walk it</span></header>
+    return `<div class="rv-title"><header><h1>GRAVITAS</h1><span class="sub">A road with no end, and nine ways to walk it</span></header>
       <div class="heroes">${Object.entries(D.heroes).map(([id, h]) => `<button type="button" class="hero${id === ui.hero ? ' on' : ''}" aria-pressed="${id === ui.hero}" data-do="hero:${id}"><span class="hpic">${fig(h.fig, .82)}</span><span class="hb"><span class="t-name">${esc(h.name)}</span>
         <span class="vals">${K.val('body', h.body, { tip: gl('health'), label: 'Health' })}${K.val('coin', h.coin, { tip: gl('coin'), label: 'coin' })}</span><span class="hsch">${(h.schools || []).map(schoolBadge).join('')}</span></span></button>`).join('')}</div>
       <div class="about"><div><div class="t-label">Attributes</div><div class="attrs">${Object.keys(R.ATTRS).map(a => `<span class="attr"${K.tip(attrTip(a))}>${ic(a)}<i>${esc(attrName(a).slice(0, 3))}</i><b>${H.attr[a] || 0}</b></span>`).join('')}</div>
@@ -529,22 +529,23 @@ function start(el, opts) {
   const dressPanel = (side, s) => { dress(side); const shops = S && S.map ? ((R.sight(S, s.id).holds || {}).shops || []) : []; side.querySelectorAll('.mv-holds > div > b').forEach((b, i) => { const sg = shops[i] && K.kind(shops[i].sort); if (sg) b.insertAdjacentHTML('afterbegin', sg + ' '); }); };
   ui.front = true;
   const frontOn = () => !S && !ui.wait && ui.front && !!K.final('screen/title');
+  const waysWord = () => { const n = Object.keys(D.heroes).length; return ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] || String(n); };   // the count of characters, in a word
   function front() { const saved = store.load(), old = store.old ? store.old() : null, go = saved && !saved.over;
-    return `<div class="rv-front"><h1>GRAVITAS</h1><p class="sub">A road with no end, and eight ways to walk it</p>
+    return `<div class="rv-front"><h1>GRAVITAS</h1><p class="sub">A road with no end, and ${waysWord()} ways to walk it</p>
       <div class="go">${go ? K.btn(`Go on: ${esc(saved.me.name)}, day ${saved.map.day}`, { attrs: 'data-do="resume"' }) : ''}${K.btn('Take the road', { quiet: !!go, attrs: 'data-do="roads"' })}</div>
       ${old ? '<p class="small old">The run you saved with an earlier version of the game cannot be continued.</p>' : ''}<p class="small">An early build. The game saves itself after every step.</p></div>`; }
   // ---- the choice of a character (laid over title(), whose own lines above are no longer drawn) ----
-  // Three parts. On the left the characters as small tiles, two in a row; in the middle the painting of the one chosen, whole and as large as the height of
+  // Three parts. On the left the characters as small tiles, two in a row (from the ninth character on three in a row on a wide page, or more rows of smaller tiles on a narrow one); in the middle the painting of the one chosen, whole and as large as the height of
   // the window allows; on the right what one compares: Health and coin, the schools, the attributes, what the character begins with and what is hard, and
   // under that where the road begins and the way on. Every character has the same places for the same things, so nothing moves when another is chosen.
   // A click on a tile chooses, and so do the left and right arrows. The sizes of the pictures are worked out here, from the height the screen has.
   function choice() { const saved = store.load(), old = store.old ? store.old() : null, H = D.heroes[ui.hero], go = saved && !saved.over && !K.final('screen/title'), HH = parseFloat(rv.style.height) || DESIGN.h;
-    const ph = Math.round(Math.max(520, Math.min(780, HH * .66))), pw = Math.round(ph * 2 / 3), th = Math.floor(Math.max(100, Math.min(176, (HH - 153) / 4 - 67))), tw = Math.round(th * .75);
+    const ph = Math.round(Math.max(520, Math.min(780, HH * .66))), pw = Math.round(ph * 2 / 3), nH = Object.keys(D.heroes).length, WW = parseFloat(rv.style.width) || DESIGN.w, cols = nH > 8 && WW >= 1760 ? 3 : 2, rows = Math.max(4, Math.ceil(nH / cols)), th = Math.floor(Math.max(rows > 4 ? 54 : 100, Math.min(cols > 2 ? 150 : 176, (HH - 153) / rows - 67))), tw = Math.round(th * .75);   // up to eight characters stand two in a row. From the ninth on: three in a row where the page is wide, else two in a row on smaller plates, so that the text beside them keeps its width
     const school = s => { const C = D.schools[s] || { name: s }; return `<div class="sch">${schoolBadge(s)}<div><b>${esc(C.name)}</b><span>${esc(C.line || '')}</span></div></div>`; }, chip = (icn, name, tip) => `<span class="trait"${K.tip(tip)}>${ic(icn)}${esc(name)}</span>`;
     const has = [].concat((H.traits || []).map(t => chip('trait', (D.traits[t] || { name: t }).name, { rvTrait: t })), (H.gear || []).map(g => chip(SLOT_IC[(D.gear[g] || {}).slot] || 'hand', (D.gear[g] || { name: g }).name, { rvGear: g })), (H.followers || []).map(f => chip('companion', (D.followers[f] || { name: f }).name, { rvFollower: f })));
     const minis = Object.entries(H.deck.concat(startCards(H)).reduce((a, id) => (a[id] = (a[id] || 0) + 1, a), {})).map(([id, n]) => K.mini({ id }, null, { n })).join('');
-    return `<div class="rv-title rv-choice"><header><h1>GRAVITAS</h1><span class="sub">A road with no end, and eight ways to walk it</span></header>
-      <div class="cbody"><div class="heroes">${Object.entries(D.heroes).map(([id, h]) => `<button type="button" class="hero${id === ui.hero ? ' on' : ''}" aria-pressed="${id === ui.hero}" data-do="hero:${id}">${K.plate('hero', id, tw, th)}<span class="t-name">${esc(h.name)}</span><span class="hsch">${(h.schools || []).map(schoolBadge).join('')}</span></button>`).join('')}</div>
+    return `<div class="rv-title rv-choice"><header><h1>GRAVITAS</h1><span class="sub">A road with no end, and ${waysWord()} ways to walk it</span></header>
+      <div class="cbody"><div class="heroes" style="grid-template-columns:repeat(${cols}, auto)">${Object.entries(D.heroes).map(([id, h]) => `<button type="button" class="hero${id === ui.hero ? ' on' : ''}" aria-pressed="${id === ui.hero}" data-do="hero:${id}">${K.plate('hero', id, tw, th)}<span class="t-name">${esc(h.name)}</span><span class="hsch">${(h.schools || []).map(schoolBadge).join('')}</span></button>`).join('')}</div>
         <div class="cpic">${K.plate('hero', ui.hero, pw, ph)}</div>
         <div class="cabout" style="min-height:${ph}px"><div class="chead"><h2 style="font-size:${headSize(ui.hero)}px"><label class="gname" data-v="${esc(givenOf(ui.hero) || 'Name')}"${K.tip({ h: 'Your character’s name', t: 'Write a name of your own, or take one of those suggested. With no name, your character is simply ' + H.name + '.' })}><input id="rv-given" type="text" size="1" maxlength="16" value="${esc(givenOf(ui.hero))}" placeholder="Name" autocomplete="off" spellcheck="false" aria-label="Your character’s name"></label><span class="gwhat">${esc(whatOf(ui.hero))}</span></h2><span class="vals">${K.val('body', H.body, { tip: gl('health'), label: 'Health' })}${K.val('coin', H.coin, { tip: gl('coin'), label: 'coin' })}</span><p class="hline">${esc(H.line || '')}</p>${(H.names || []).length > 1 ? K.btn('Another name', { quiet: true, cls: 'gnew', attrs: 'data-do="rename"' }) : ''}</div>
           <div class="ctwo"><div><div class="t-label">${plural(H.schools.length, 'school')} open to this character</div>${H.schools.map(school).join('')}</div>
@@ -556,7 +557,7 @@ function start(el, opts) {
   function givenOf(id) { if (ui.given[id] == null) { const n = D.heroes[id].names || []; ui.given[id] = n.length ? n[Math.floor(Math.random() * n.length)] : ''; } return ui.given[id]; }
   // what follows the name in the heading ("the Sergeant"; "The Sergeant" when the field is empty), and a size at which the whole heading stays on one line
   function whatOf(id) { const w = D.heroes[id].name; return R.givenName(givenOf(id)) ? w.charAt(0).toLowerCase() + w.slice(1) : w; }
-  function headSize(id) { const n = (givenOf(id) || 'Name').length + 1 + D.heroes[id].name.length; return n <= 24 ? 30 : Math.max(19, Math.floor(30 * 24 / n)); }
+  function headSize(id) { const n = (givenOf(id) || 'Name').length + 1 + D.heroes[id].name.length; return n <= 22 ? 30 : Math.max(19, Math.floor(30 * 22 / n)); }
   // Typing does not redraw the screen (the field would lose the caret): the heading and the button follow the field by hand.
   rv.addEventListener('input', e => { const t = e.target; if (!t || t.id !== 'rv-given' || !choosing()) return; const clean = t.value.replace(/[^\p{L}\p{M}' \-]/gu, '');
     if (clean !== t.value) { const at = Math.max(0, (t.selectionStart || 0) - (t.value.length - clean.length)); t.value = clean; t.setSelectionRange(at, at); } ui.given[ui.hero] = clean;

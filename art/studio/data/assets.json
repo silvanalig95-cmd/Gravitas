@@ -154,12 +154,31 @@
    }
   },
   {
+   "id": "hero/boundswalker",
+   "class": "figure",
+   "group": "characters",
+   "name": "The Bounds-Walker",
+   "facts": {
+    "line": "He knows where every parish ends. He has buried somebody on most of the lines.",
+    "schools": [
+     "The Fencing Loft",
+     "A Thousand Cuts"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Long Point",
+     "Jab"
+    ]
+   }
+  },
+  {
    "id": "enemy/revenant-knight",
    "class": "figure",
    "group": "enemies",
    "name": "The Revenant Knight",
    "facts": {
-    "line": "His lord is two hundred years dead. Nobody has relieved the watch.",
+    "line": "King Ormund set a knight at each of his three doors, and died without relieving them.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -204,7 +223,7 @@
    "group": "enemies",
    "name": "The Toll-Men",
    "facts": {
-    "line": "A chain, three staves, and a toll that went up this morning.",
+    "line": "A chain, three staves, and a toll that has been sold on twice since it was last the king’s.",
     "role": "gatekeeper",
     "several": true,
     "band": 3,
@@ -260,7 +279,7 @@
    "group": "enemies",
    "name": "The Bailiff’s Men",
    "facts": {
-    "line": "They have a warrant. One of them can nearly read it.",
+    "line": "They have a warrant from a court that sells them. One of them can nearly read it.",
     "role": "gatekeeper",
     "several": true,
     "band": 3,
@@ -289,7 +308,7 @@
    "group": "enemies",
    "name": "The Tax Farmer and His Guard",
    "facts": {
-    "line": "He bought the tolls for four years. This is the fourth, and he is short.",
+    "line": "He bought four years of the king’s tolls. This is the fourth, and he is short.",
     "role": "gatekeeper",
     "several": true,
     "band": 4,
@@ -367,7 +386,7 @@
    "group": "enemies",
    "name": "The Pit’s Favourite",
    "facts": {
-    "line": "When the ox was sold, he pulled his father’s plough himself.",
+    "line": "In a bad year the ox was sold, and he pulled the plough himself until the pit paid better.",
     "role": "gatekeeper",
     "several": false,
     "natures": [],
@@ -429,7 +448,7 @@
    "group": "enemies",
    "name": "The Reeve’s Champion",
    "facts": {
-    "line": "Paid by the town to lose to nobody from out of it.",
+    "line": "Trial by combat is still law in all eight realms, and every town keeps a man for it.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -479,7 +498,7 @@
    "group": "enemies",
    "name": "The Headsman",
    "facts": {
-    "line": "He is paid by the stroke, and the city has asked why it takes him three.",
+    "line": "He is paid by the stroke, and Stagbridge has asked why it takes him three.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -502,7 +521,7 @@
    "group": "enemies",
    "name": "The Champion of the Lists",
    "facts": {
-    "line": "He has won forty tourneys and lost one, and he blames the horse.",
+    "line": "Ordgar of Ormbrook has won forty tourneys and lost one, and he blames the horse.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -606,7 +625,7 @@
    "group": "enemies",
    "name": "The Resurrection Men",
    "facts": {
-    "line": "The physicians pay by the body, and are not particular about the date.",
+    "line": "The physicians of Lychbridge pay by the body and are not particular about the date.",
     "role": "ordinary",
     "several": true,
     "natures": [],
@@ -633,7 +652,7 @@
    "group": "enemies",
    "name": "The Flagellants",
    "facts": {
-    "line": "They have started on themselves and are looking for company.",
+    "line": "Somebody’s sins spoiled the harvest. They have begun with their own and want company.",
     "role": "gatekeeper",
     "several": true,
     "band": 4,
@@ -659,7 +678,7 @@
    "group": "enemies",
    "name": "The Relic-Thief",
    "facts": {
-    "line": "He believes in the saint. He believes more in the price.",
+    "line": "He believes in Saint Wystan, and more in what Hazel Priory will pay for a finger of him.",
     "role": "ordinary",
     "several": false,
     "natures": [],
@@ -684,7 +703,7 @@
    "group": "enemies",
    "name": "The Grey Sister",
    "facts": {
-    "line": "She nursed the dying until she saw how much quicker it could be.",
+    "line": "She nursed for the Grey Sisters of Greymouth until she saw how much quicker it could be.",
     "role": "gatekeeper",
     "several": false,
     "natures": [],
@@ -711,7 +730,7 @@
    "group": "enemies",
    "name": "The Deacon and His Choir",
    "facts": {
-    "line": "The old hymns, with new words.",
+    "line": "He buried the dead of Cross Mead for the Bishop, until he decided they were meant to rise.",
     "role": "boss",
     "several": true,
     "natures": [
@@ -890,7 +909,7 @@
    "group": "enemies",
    "name": "The Plague Cart",
    "facts": {
-    "line": "Two carters, paid by the load.",
+    "line": "Two carters, paid by the load, in a town whose council says there is no plague.",
     "role": "ordinary",
     "several": false,
     "natures": [],
@@ -914,7 +933,7 @@
    "group": "enemies",
    "name": "The Reavers",
    "facts": {
-    "line": "They came up the river when the garrison stopped being paid.",
+    "line": "Sea-king Osric promised every crew land. These have come to look at theirs.",
     "role": "gatekeeper",
     "several": true,
     "band": 4,
@@ -942,7 +961,7 @@
    "group": "enemies",
    "name": "The Levy",
    "facts": {
-    "line": "Called up, not asked.",
+    "line": "Called up for forty days, some time last year.",
     "role": "ordinary",
     "several": true,
     "band": 6,
@@ -966,12 +985,32 @@
    }
   },
   {
+   "id": "enemy/thresher",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Thresher",
+   "facts": {
+    "line": "There is nothing left to thresh. He has kept his hand in.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Full Swing comes in every round with an even number and deals 17 damage. Full Swing Falters: if the enemy has lost 11 Health or more in that round when the attack is made, the attack deals half.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Full Swing in every round with an even number. In the other rounds the enemy plays Chaff in the Eyes if it lost Health in the round before, and Short Swing if it did not. The enemy has no deck. The enemy breaks at 9 Health or less.",
+    "where": [
+     "inside Old road",
+     "inside Heath",
+     "inside Battlefield"
+    ],
+    "cards": []
+   }
+  },
+  {
    "id": "enemy/hedgeknight",
    "class": "figure",
    "group": "enemies",
    "name": "The Hedge Knight",
    "facts": {
-    "line": "Landless, lordless, and still better armed than you.",
+    "line": "The war took his land and left him a horse, a harness, and no reason to be civil.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -996,7 +1035,7 @@
    "group": "enemies",
    "name": "The Oath-Breaker",
    "facts": {
-    "line": "He kept every oath but one. Nobody remembers the others.",
+    "line": "Aelfgar swore to the Earl to keep the gate of Sorrowstow shut, and to the town to open it.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -1234,7 +1273,7 @@
    "group": "enemies",
    "name": "The Night Mother",
    "facts": {
-    "line": "Every village has a story about her. The stories do not agree, and all of them are true.",
+    "line": "Every village in the Dry Stones has a story about her. They do not agree, and all are true.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -1258,7 +1297,7 @@
    "group": "enemies",
    "name": "The Last Lord",
    "facts": {
-    "line": "He holds a county of ash, and holds it well.",
+    "line": "Earl Waltheof holds the Cinder Barrows, a county of ash, and holds it well.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -1293,6 +1332,29 @@
      "inside Heath"
     ],
     "cards": []
+   }
+  },
+  {
+   "id": "enemy/charcoal-burner",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Charcoal-Burner",
+   "facts": {
+    "line": "He sits up nine nights with a fire. He can sit up with you.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Green Wood Stays: the enemy plays it again every round, beside the chosen card. Each round it takes Health from you that Guard does not block, 3 at first and 1 more for each round it has stayed. It stops when you play 2 attack cards in a single round.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While Green Wood stays, it takes the place of the drawn card. By choice the enemy plays Green Wood in round 1 and in every third round, The Long Rake in the other rounds with an odd number, and Shovel of Embers in the other rounds with an even number. The enemy does not break.",
+    "where": [
+     "inside Heath",
+     "inside Mine"
+    ],
+    "cards": [
+     "Cudgel",
+     "Brace",
+     "Dirt in Your Face"
+    ]
    }
   },
   {
@@ -1397,7 +1459,7 @@
    "group": "enemies",
    "name": "The Men-at-Arms",
    "facts": {
-    "line": "Paid, fed, armoured, and bored.",
+    "line": "Paid, fed, armoured, and bored: there are not many left of whom all four are true.",
     "role": "ordinary",
     "several": true,
     "band": 3,
@@ -1466,6 +1528,33 @@
    }
   },
   {
+   "id": "enemy/siege-wright",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Siege-Wright",
+   "facts": {
+    "line": "Paid by the wall. He has started on you while he waits.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [
+     "serves"
+    ],
+    "habit": "The Ram Stays: the enemy plays it again every round, beside the chosen card, and it deals 2 more damage for each round it has stayed. It stops when you play 3 attack cards in a single round. The Mallet Falters: it deals half if the enemy has lost 9 Health or more in that round.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While The Ram stays, it takes the place of the drawn card. By choice the enemy plays The Ram in round 1 and in every third round, The Mallet in the other rounds with an even number, and Behind the Mantlet in the other rounds with an odd number. The enemy does not break.",
+    "where": [
+     "inside Garrison",
+     "inside Battlefield",
+     "inside Mine"
+    ],
+    "cards": [
+     "Cudgel",
+     "Dirt in Your Face",
+     "Brace",
+     "Bark an Order"
+    ]
+   }
+  },
+  {
    "id": "enemy/captain",
    "class": "figure",
    "group": "enemies",
@@ -1517,12 +1606,35 @@
    }
   },
   {
+   "id": "enemy/wulfrun",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Wulfrun of the Low Gate",
+   "facts": {
+    "line": "Marrowall has never fallen. She has not been asked how.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "Portcullis deals 14 damage and Falters: it deals half if the enemy has lost 11 Health or more in that round. Hot Sand Stays: each round it takes 3 Health from you that Guard does not block, until you play 2 Guard cards in a single round. A Stone for Every Man deals 1 more damage for each round gone by.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While Hot Sand stays, it takes the place of the drawn card. By choice the enemy plays Hot Sand in every third round while the enemy is above half Health. Otherwise the enemy plays Portcullis in rounds with an even number and A Stone for Every Man in rounds with an odd number. At half Health or less, each attack of the enemy deals 1 more damage for the rest of the fight. The enemy does not break.",
+    "where": [
+     "holds the way out of Garrison"
+    ],
+    "cards": [
+     "Snap Shot",
+     "Brace",
+     "Parry",
+     "Bristle"
+    ]
+   }
+  },
+  {
    "id": "enemy/fallen-paladin",
    "class": "figure",
    "group": "enemies",
    "name": "The Fallen Paladin",
    "facts": {
-    "line": "The light still follows him, and it has stopped approving.",
+    "line": "Six hundred of the Vigil went to Hoar Field. He walked home, and the light came with him.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -1546,7 +1658,7 @@
    "group": "enemies",
    "name": "The Hollow King",
    "facts": {
-    "line": "The crown is still on, and there is nothing under it.",
+    "line": "Ormund was the last high king. The crown is still on, and there is nothing under it.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -1573,7 +1685,7 @@
    "group": "enemies",
    "name": "The Knocker",
    "facts": {
-    "line": "It taps before a fall, once for every man who will be under it.",
+    "line": "At Stormsump and at Scarlode it taps before a fall, once for every man who will be under it.",
     "role": "gatekeeper",
     "several": false,
     "natures": [
@@ -1598,7 +1710,7 @@
    "group": "enemies",
    "name": "The Barrow-Wight",
    "facts": {
-    "line": "It was a king once. It still expects tribute.",
+    "line": "One of the eleven kings Aldric beat. It was buried standing, and still expects tribute.",
     "role": "gatekeeper",
     "several": false,
     "natures": [
@@ -1643,7 +1755,7 @@
    "group": "enemies",
    "name": "The Choir Below",
    "facts": {
-    "line": "The abbey sank. The singing did not stop.",
+    "line": "They dug the silver out from under Saint Hild’s. The abbey sank at matins, which is still sung.",
     "role": "boss",
     "several": true,
     "band": 6,
@@ -1689,7 +1801,7 @@
    "group": "enemies",
    "name": "The Winter Pack",
    "facts": {
-    "line": "Grey, thin, and in no hurry at all.",
+    "line": "They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry.",
     "role": "gatekeeper",
     "several": true,
     "band": 5,
@@ -1714,7 +1826,7 @@
    "group": "enemies",
    "name": "The Pale Rider",
    "facts": {
-    "line": "Not Death. One of the ones who ride ahead and make the arrangements.",
+    "line": "Not Death. One of the ones who ride ahead, and he was last seen asking the way to Arnbridge.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -1740,7 +1852,7 @@
    "group": "enemies",
    "name": "The Famine",
    "facts": {
-    "line": "It walks behind the bad harvests, tidying up.",
+    "line": "It has walked behind every bad harvest since the famine year, tidying up.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -1765,7 +1877,7 @@
    "group": "enemies",
    "name": "The Hanged Men",
    "facts": {
-    "line": "Three on one beam. Nobody cut them down, so they came down.",
+    "line": "Three sergeants who asked about their pay. Nobody cut them down, so they came down.",
     "role": "gatekeeper",
     "several": true,
     "band": 3,
@@ -1792,7 +1904,7 @@
    "group": "enemies",
    "name": "The Grave-Bride",
    "facts": {
-    "line": "Buried in the dress, a week before it was needed.",
+    "line": "Eadgyth came to the Winter Minster to marry the earl’s son, and was walled in wearing the dress.",
     "role": "gatekeeper",
     "several": false,
     "natures": [
@@ -1818,7 +1930,7 @@
    "group": "enemies",
    "name": "The Bone-Saint",
    "facts": {
-    "line": "Hands still joined. Whatever it prays to has begun to answer.",
+    "line": "Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -1843,7 +1955,7 @@
    "group": "enemies",
    "name": "The Barrow-King",
    "facts": {
-    "line": "He was buried with his court. They were not asked.",
+    "line": "Earl Cenric had his household walled in with him in the famine winter. They were not asked.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -2682,6 +2794,18 @@
    }
   },
   {
+   "id": "gear/marking-staff",
+   "class": "item",
+   "group": "gear",
+   "name": "Marking Staff",
+   "facts": {
+    "slot": "hand",
+    "rarity": 1,
+    "line": "A notch for every parish he has walked.",
+    "does": "Adds The Marking Staff to your deck"
+   }
+  },
+  {
    "id": "place/market-town",
    "class": "place",
    "group": "places",
@@ -3352,6 +3476,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Deal 9.",
+    "flavour": "The first thing taught in the yard at Larkwell, and the last thing trusted.",
     "placeholderMotif": "lunge"
    }
   },
@@ -3394,6 +3519,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Gain 20 Guard.",
+    "flavour": "Marrowall’s whole drill, in two words.",
     "placeholderMotif": "hold"
    }
   },
@@ -3422,6 +3548,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Deal 6. The enemy deals 4 less damage this round.",
+    "flavour": "On Marrowall there is one way down that is not a stair.",
     "placeholderMotif": "hew"
    }
   },
@@ -3450,7 +3577,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Deal 13. The enemy deals 3 more damage to you this round.",
-    "flavour": "Free, on a round when nothing is coming back.",
+    "flavour": "Sigeric the Elder reached too far at the ford, and Aldricmark has a boy king.",
     "placeholderMotif": "sunder"
    }
   },
@@ -3507,7 +3634,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Gain 6 Guard. Unplayed: next round you have 1 more Effort.",
-    "flavour": "Two cards in one. Which one is the question.",
+    "flavour": "Raven Stair has a ledge cut every forty steps, for exactly this.",
     "placeholderMotif": "bide"
    }
   },
@@ -3522,6 +3649,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Gain 7 Guard. Unplayed: you begin next round with 5 Guard.",
+    "flavour": "The Council of Lychbridge has outwaited three kings so far.",
     "placeholderMotif": "guard"
    }
   },
@@ -3551,6 +3679,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Once in a fight. Heal 5 Health.",
+    "flavour": "Found by the levy somewhere after day one hundred.",
     "placeholderMotif": "wind"
    }
   },
@@ -3594,7 +3723,7 @@
     "rarity": 1,
     "school": "common",
     "does": "Deal 8. This attack ignores Armour.",
-    "flavour": "One hand on the grip, one on the blade.",
+    "flavour": "How the Free Company opens plate: one hand on the grip, one on the blade.",
     "placeholderMotif": "reckoning"
    }
   },
@@ -3669,7 +3798,7 @@
     "rarity": 1,
     "school": "common",
     "does": "Deal 12 and gain 12 Guard.",
-    "flavour": "The old drill. It is old because it works.",
+    "flavour": "Drilled on every wall the old kingdom paid for, and on a few since.",
     "placeholderMotif": "twin"
    }
   },
@@ -3729,7 +3858,7 @@
     "rarity": 2,
     "school": "common",
     "does": "Gain 14 Guard.",
-    "flavour": "Nothing clever about it.",
+    "flavour": "Stoneward was built on the same principle, and is still there.",
     "placeholderMotif": "bulwark"
    }
   },
@@ -3789,6 +3918,7 @@
     "rarity": 0,
     "school": "The Headsman’s Trade",
     "does": "Deal 20.",
+    "flavour": "Hawk Forest work, turned to another purpose.",
     "placeholderMotif": "hew"
    }
   },
@@ -3803,6 +3933,7 @@
     "rarity": 0,
     "school": "The Headsman’s Trade",
     "does": "Gain 4 Guard. Next round you have 1 more Effort.",
+    "flavour": "A word they use on the Redward March, for standing in snow until told.",
     "placeholderMotif": "bide"
    }
   },
@@ -3831,6 +3962,7 @@
     "rarity": 0,
     "school": "The Headsman’s Trade",
     "does": "Deal 13. Next round you draw 1 card fewer.",
+    "flavour": "Thurgar of Ashcroft pulled a plough this way, the year the ox was sold.",
     "placeholderMotif": "drain"
    }
   },
@@ -3873,6 +4005,7 @@
     "rarity": 0,
     "school": "The Headsman’s Trade",
     "does": "Deal 15. If your attacks have made the enemy lose Health this round, the enemy deals 6 less damage this round.",
+    "flavour": "Made at Stormsump for splitting ore, which stands still for it.",
     "placeholderMotif": "maul"
    }
   },
@@ -3887,7 +4020,7 @@
     "rarity": 0,
     "school": "The Headsman’s Trade",
     "does": "Next round, your first attack deals 12 more damage.",
-    "flavour": "You telegraph too. Pick a round when nobody is reading.",
+    "flavour": "The pit men at Ashcroft swing like this, for the back rows.",
     "placeholderMotif": "goad"
    }
   },
@@ -4052,7 +4185,7 @@
     "rarity": 3,
     "school": "The Headsman’s Trade",
     "does": "Once in a fight. Next round you have 3 more Effort and draw 1 card fewer.",
-    "flavour": "Six Effort, four cards. Choose them now.",
+    "flavour": "Taken before the great bell at Stagbridge is rung, and before worse.",
     "placeholderMotif": "grudge"
    }
   },
@@ -4067,7 +4200,7 @@
     "rarity": 3,
     "school": "The Headsman’s Trade",
     "does": "This card costs all the Effort you have, and at least 2. Deal 0, and 15 more for each Effort this card costs.",
-    "flavour": "Nobody asks what you had left.",
+    "flavour": "Old King Sigeric at the ford, when they told him to wait for the horse.",
     "placeholderMotif": "twin"
    }
   },
@@ -4082,6 +4215,7 @@
     "rarity": 0,
     "school": "A Thousand Cuts",
     "does": "Deal 3. Draw 1 card.",
+    "flavour": "Ormbrook fencing: small, rude, and first.",
     "placeholderMotif": "drain"
    }
   },
@@ -4124,6 +4258,7 @@
     "rarity": 0,
     "school": "A Thousand Cuts",
     "does": "Deal 2. Follow-up: deal 6 instead.",
+    "flavour": "As the tax farmers say: you collect again on the way back.",
     "placeholderMotif": "maul"
    }
   },
@@ -4180,6 +4315,7 @@
     "rarity": 0,
     "school": "A Thousand Cuts",
     "does": "Draw 1 card. Follow-up: draw 2 instead.",
+    "flavour": "Nobody on the Rust Street stands still long enough to be counted.",
     "placeholderMotif": "goad"
    }
   },
@@ -4194,7 +4330,7 @@
     "rarity": 1,
     "school": "A Thousand Cuts",
     "does": "Your attacks deal 3 more damage this round.",
-    "flavour": "You remember what he did. Your hands remember better.",
+    "flavour": "Yarrowmark has kept one for eleven years, and it is in good repair.",
     "placeholderMotif": "grudge"
    }
   },
@@ -4389,6 +4525,7 @@
     "rarity": 0,
     "school": "The Evil Eye",
     "does": "The enemy gains 3 Hex.",
+    "flavour": "Nobody in the Dry Stones asks an old woman to speak up.",
     "placeholderMotif": "hex"
    }
   },
@@ -4403,6 +4540,7 @@
     "rarity": 0,
     "school": "The Evil Eye",
     "does": "The enemy gains 1 Hex. Draw 1 card.",
+    "flavour": "It costs nothing, which is why Brockmere is so rich in them.",
     "placeholderMotif": "fear"
    }
   },
@@ -4417,6 +4555,7 @@
     "rarity": 0,
     "school": "The Evil Eye",
     "does": "The enemy gains 2 Hex, or 4 Hex if the enemy attacks this round.",
+    "flavour": "A name, a hair, or something he wore. The pins are the cheap part.",
     "placeholderMotif": "fear"
    }
   },
@@ -4445,6 +4584,7 @@
     "rarity": 0,
     "school": "The Evil Eye",
     "does": "Gain 6 Guard. The enemy gains 1 Hex.",
+    "flavour": "In Grimham the children learn it before they learn to count.",
     "placeholderMotif": "parry"
    }
   },
@@ -4501,7 +4641,7 @@
     "rarity": 1,
     "school": "The Evil Eye",
     "does": "The enemy gains 4 Hex.",
-    "flavour": "Said quietly. It does not need to be loud.",
+    "flavour": "It holds until somebody is paid, and the Church charges more than she does.",
     "placeholderMotif": "hex"
    }
   },
@@ -4606,7 +4746,7 @@
     "rarity": 1,
     "school": "The Evil Eye",
     "does": "The enemy cannot heal this round. The enemy gains 3 Hex, or 5 Hex if the enemy has Guard.",
-    "flavour": "Nothing he drinks will help him now.",
+    "flavour": "The well at Bittermill went sour the year of the battle. They blame the Bishop.",
     "placeholderMotif": "hex"
    }
   },
@@ -4621,7 +4761,7 @@
     "rarity": 2,
     "school": "The Evil Eye",
     "does": "The enemy gains 2 Hex, and 1 more for each Hex already on the enemy (up to 10 more).",
-    "flavour": "It spreads. That is all it knows how to do.",
+    "flavour": "It was in the rye round Arnbridge the summer after the Rider asked the way.",
     "placeholderMotif": "blight"
    }
   },
@@ -4666,7 +4806,7 @@
     "rarity": 2,
     "school": "The Evil Eye",
     "does": "The enemy gains 3 Hex, and 1 more for each 2 Guard the enemy has (up to 6 more).",
-    "flavour": "Its best defence is your curse.",
+    "flavour": "Tola of Heronhithe never looks straight at what she means to sink.",
     "placeholderMotif": "blight"
    }
   },
@@ -4680,7 +4820,7 @@
     "rarity": 3,
     "school": "The Evil Eye",
     "does": "Held. Cannot be played. Unplayed: the enemy gains 2 Hex.",
-    "flavour": "It asks for nothing but a place at the table.",
+    "flavour": "Fished out of the Sedge Levels and sold by a woman glad to see it go.",
     "placeholderMotif": "fear"
    }
   },
@@ -4695,7 +4835,7 @@
     "rarity": 3,
     "school": "The Evil Eye",
     "does": "Once in a fight. For the rest of the fight, the enemy loses Health to Hex 2 times at the end of every round.",
-    "flavour": "Once is a wish. Twice is a threat.",
+    "flavour": "At Grimham a thing said three times after dark is held to have been heard.",
     "placeholderMotif": "hex"
    }
   },
@@ -4724,6 +4864,7 @@
     "rarity": 0,
     "school": "The Red Ledger",
     "does": "Can only be played when Raw. Gain 1 Effort.",
+    "flavour": "What the Redward garrison was paid in, the last two winters.",
     "placeholderMotif": "held"
    }
   },
@@ -4752,6 +4893,7 @@
     "rarity": 0,
     "school": "The Red Ledger",
     "does": "Blood 2. The enemy gains 3 Hex.",
+    "flavour": "The See takes a tenth of everything. This is the other kind.",
     "placeholderMotif": "fear"
    }
   },
@@ -4898,7 +5040,7 @@
     "rarity": 1,
     "school": "The Red Ledger",
     "does": "Blood 3. Gain 2 Effort.",
-    "flavour": "Nobody asked what you promised. Nobody wants to know.",
+    "flavour": "Made at Chalk Barrow, with the usual lender, on the usual terms.",
     "placeholderMotif": "pact"
    }
   },
@@ -4928,7 +5070,7 @@
     "rarity": 2,
     "school": "The Red Ledger",
     "does": "Deal 24. A Wound is added to your deck.",
-    "flavour": "It can be done. Not for nothing.",
+    "flavour": "The old law set it at forty shillings for a free man. It has gone up.",
     "placeholderMotif": "bloodprice"
    }
   },
@@ -4958,7 +5100,7 @@
     "rarity": 2,
     "school": "The Red Ledger",
     "does": "Once in a fight. Can only be played if you have 8 Health or less. Gain 3 Effort.",
-    "flavour": "Nowhere left to go but through him.",
+    "flavour": "With the gates of Sorrowstow barred behind them, the watch fought very well.",
     "placeholderMotif": "smoke"
    }
   },
@@ -4973,7 +5115,7 @@
     "rarity": 2,
     "school": "The Red Ledger",
     "does": "Deal 10, and 1 more for each Health you are missing (up to 24 more).",
-    "flavour": "A man with nothing to lose swings like it.",
+    "flavour": "Redham was founded by men like this, from five armies.",
     "placeholderMotif": "hew"
    }
   },
@@ -5033,6 +5175,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "Gain 6 Guard. Litany 2.",
+    "flavour": "The one for travellers. Saint Orran is said to have walked the land on it.",
     "placeholderMotif": "shield-wall"
    }
   },
@@ -5047,6 +5190,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "Once in a fight. Heal 3 Health. Litany 1.",
+    "flavour": "Brockmere has sung it for eight years to a bishop who is not listening.",
     "placeholderMotif": "torch"
    }
   },
@@ -5061,6 +5205,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "Deal 6. Litany 2.",
+    "flavour": "The Bishop gave one to a king, and Brockmere has had no priest since.",
     "placeholderMotif": "bleed"
    }
   },
@@ -5075,6 +5220,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "The enemy deals 5 less damage this round. Litany 3.",
+    "flavour": "As Saint Hild did, going down after the buried shift.",
     "placeholderMotif": "wind"
    }
   },
@@ -5103,6 +5249,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "The enemy gains 2 Hex. Litany 1.",
+    "flavour": "In Brockmere it is sung at night, by men no bishop ordained.",
     "placeholderMotif": "hex"
    }
   },
@@ -5131,6 +5278,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "Deal 12. Litany 4.",
+    "flavour": "Short, by Greymouth’s standards: it ends before anyone is burned.",
     "placeholderMotif": "sunder"
    }
   },
@@ -5145,7 +5293,7 @@
     "rarity": 1,
     "school": "The Penitent",
     "does": "Litany. Lose 2 Health. This card counts as 3 Litany cards played.",
-    "flavour": "Three strokes, and count them aloud.",
+    "flavour": "Three strokes and count them aloud, which Prior Aldhelm no longer does.",
     "placeholderMotif": "feint"
    }
   },
@@ -5175,7 +5323,7 @@
     "rarity": 1,
     "school": "The Penitent",
     "does": "Gain 7 Guard, and 3 more for each Wound in your deck (up to 12 more).",
-    "flavour": "Every wound is a credit, somewhere.",
+    "flavour": "They charge a penny at Widowgate to see the tree Saint Edmund was tied to.",
     "placeholderMotif": "oath"
    }
   },
@@ -5250,7 +5398,7 @@
     "rarity": 2,
     "school": "The Penitent",
     "does": "Once in a fight. Heal 6 Health. A Wound in your hand is removed from your deck for the rest of the run.",
-    "flavour": "It should not work. He did not ask why it did.",
+    "flavour": "The Grey Sisters of Greymouth do it daily and call it nursing.",
     "placeholderMotif": "caltrops"
    }
   },
@@ -5280,7 +5428,7 @@
     "rarity": 2,
     "school": "The Penitent",
     "does": "Litany. Gain 14 Guard. If you have played no attack this round, your Guard is not removed when the next round begins.",
-    "flavour": "No blood on this floor. That is the whole law.",
+    "flavour": "Saint Wend’s law: no blood on this floor, whoever is following.",
     "placeholderMotif": "bide"
    }
   },
@@ -5310,7 +5458,7 @@
     "rarity": 3,
     "school": "The Penitent",
     "does": "Once in a fight. For the rest of the fight, each Litany card you play counts as 2 Litany cards.",
-    "flavour": "Seven times a day, and once in the night.",
+    "flavour": "Sung seven times a day under Cragseam, by a choir that has not come up.",
     "placeholderMotif": "spoil"
    }
   },
@@ -5325,6 +5473,7 @@
     "rarity": 0,
     "school": "Cold Nerve",
     "does": "Draw 2 cards. Unplayed: next round, draw 1 more card.",
+    "flavour": "The King Under the Hill has never called a debt in early.",
     "placeholderMotif": "spoil"
    }
   },
@@ -5353,6 +5502,7 @@
     "rarity": 0,
     "school": "Cold Nerve",
     "does": "Held. Deal 8, and 5 more if this card has been held for 1 round or more.",
+    "flavour": "The Free Company has waited three years at Ironwall for one.",
     "placeholderMotif": "vein"
    }
   },
@@ -5367,6 +5517,7 @@
     "rarity": 0,
     "school": "Cold Nerve",
     "does": "Gain 3 Guard. Unplayed: you begin next round with 4 Guard and draw 1 more card.",
+    "flavour": "What the sergeant says at Stoneward, where there is nothing else to give out.",
     "placeholderMotif": "bide"
    }
   },
@@ -5381,6 +5532,7 @@
     "rarity": 0,
     "school": "Cold Nerve",
     "does": "The enemy deals 8 less damage this round. Unplayed: the enemy deals 4 less damage this round.",
+    "flavour": "How an alderman of Lychbridge looks at a king, and then at his collateral.",
     "placeholderMotif": "rally"
    }
   },
@@ -5467,7 +5619,7 @@
     "rarity": 1,
     "school": "Cold Nerve",
     "does": "Gain 4 Guard. Thrown: the enemy deals 6 less damage this round.",
-    "flavour": "A bad hand, set down in good time.",
+    "flavour": "Wynflaed gave up Cragpale without a fight, and still has an army.",
     "placeholderMotif": "shield-wall"
    }
   },
@@ -5482,7 +5634,7 @@
     "rarity": 1,
     "school": "Cold Nerve",
     "does": "An even chance: gain 2 Effort. If not, lose 2 Health.",
-    "flavour": "The bones do not care. That is their whole appeal.",
+    "flavour": "Leofwine lost a warhorse on these at Ashstow, and still says they were honest.",
     "placeholderMotif": "bones"
    }
   },
@@ -5497,7 +5649,7 @@
     "rarity": 1,
     "school": "Cold Nerve",
     "does": "Gain 8 Guard. Unplayed: gain 5 Guard.",
-    "flavour": "What you do not say cannot be parried.",
+    "flavour": "King Thurstan has said nothing for eight years, and nobody has caught him out.",
     "placeholderMotif": "last-stand"
    }
   },
@@ -5557,7 +5709,7 @@
     "rarity": 2,
     "school": "Cold Nerve",
     "does": "Once in a fight. Needs 1 Nerve. This round, if you would die, you stay at 1 Health instead. Lose all your Nerve.",
-    "flavour": "Seen close, it is smaller than they say.",
+    "flavour": "Those at Arnbridge who gave him directions say he was civil about it.",
     "placeholderMotif": "poison"
    }
   },
@@ -5586,7 +5738,7 @@
     "rarity": 3,
     "school": "Cold Nerve",
     "does": "Held. Cannot be played. Unplayed: gain 4 Guard, and next round you have 1 more Effort.",
-    "flavour": "Four Effort, four cards, for as long as you leave it alone.",
+    "flavour": "The barber at Slate Camp cut for nine days after Cross Mead and never shook.",
     "placeholderMotif": "wind"
    }
   },
@@ -5601,7 +5753,7 @@
     "rarity": 3,
     "school": "Cold Nerve",
     "does": "Once in a fight. For the rest of the fight, your Unplayed effects happen 2 times.",
-    "flavour": "Nothing moves. Something is done.",
+    "flavour": "Widow Mere has shown no ripple in three years, whatever the wind does.",
     "placeholderMotif": "rally"
    }
   },
@@ -5644,6 +5796,7 @@
     "rarity": 0,
     "school": "The Wall",
     "does": "Gain 6 Guard. If the enemy attacks this round, deal 7.",
+    "flavour": "Aelfwyn’s pupils learn the answer before the question.",
     "placeholderMotif": "vein"
    }
   },
@@ -5658,6 +5811,7 @@
     "rarity": 0,
     "school": "The Wall",
     "does": "Gain 17 Guard. If you then have 20 Guard or more, draw 1 card.",
+    "flavour": "Cragmarch teaches this first, and for some of them it is the whole course.",
     "placeholderMotif": "parry"
    }
   },
@@ -5700,6 +5854,7 @@
     "rarity": 0,
     "school": "The Wall",
     "does": "Can only be played when Unmarked. Draw 2 cards and gain 3 Guard.",
+    "flavour": "The Council’s answer to three kings, since the autumn the war stopped.",
     "placeholderMotif": "pact"
    }
   },
@@ -5743,7 +5898,7 @@
     "rarity": 1,
     "school": "The Wall",
     "does": "Gain 8 Guard. For the rest of the fight, each of the enemy’s attacks deals 1 less damage.",
-    "flavour": "Every blow he throws costs him. Let him spend.",
+    "flavour": "How the League fought the Bishop: it let him pay his army a second summer.",
     "placeholderMotif": "oath"
    }
   },
@@ -5818,7 +5973,7 @@
     "rarity": 2,
     "school": "The Wall",
     "does": "Once in a fight. Gain 12 Guard. For the rest of the fight you begin every round with 4 Guard.",
-    "flavour": "A ditch, a stake, and patience. Ask any siege.",
+    "flavour": "Slate Camp was dug in a night before Cross Mead, and is a village now.",
     "placeholderMotif": "guard"
    }
   },
@@ -5922,6 +6077,7 @@
     "rarity": 0,
     "school": "The Bleeder",
     "does": "Deal 7. If the enemy has Bleed, deal 12 instead.",
+    "flavour": "Everybody over twenty has one from the war, and it still tells the weather.",
     "placeholderMotif": "maul"
    }
   },
@@ -5950,6 +6106,7 @@
     "rarity": 0,
     "school": "The Bleeder",
     "does": "Deal 4. The enemy gains 2 Bleed and deals 4 less damage this round.",
+    "flavour": "The reavers do it to the plough oxen first, so that nobody follows.",
     "placeholderMotif": "volley"
    }
   },
@@ -5964,6 +6121,7 @@
     "rarity": 0,
     "school": "The Bleeder",
     "does": "Gain 7 Guard. If the enemy has Bleed, gain 11 instead.",
+    "flavour": "What the guard at Kettlehaven is paid for, from the land side only.",
     "placeholderMotif": "brace"
    }
   },
@@ -6080,7 +6238,7 @@
     "rarity": 1,
     "school": "The Bleeder",
     "does": "Deal 6, and 1 more for each Bleed on the enemy (up to 10 more).",
-    "flavour": "He leaves a trail. Walk down it.",
+    "flavour": "Ulfric has followed worse trails than this across three realms, for less.",
     "placeholderMotif": "bloodprice"
    }
   },
@@ -6155,7 +6313,7 @@
     "rarity": 2,
     "school": "The Bleeder",
     "does": "Gain 16 Guard. If the enemy attacks this round, the enemy gains 8 Bleed.",
-    "flavour": "Let him run onto it.",
+    "flavour": "Done properly once, at Sable Lea, against the king’s horse.",
     "placeholderMotif": "shield-wall"
    }
   },
@@ -6170,7 +6328,7 @@
     "rarity": 3,
     "school": "The Bleeder",
     "does": "Deal 16. Then the enemy loses 2 Health for each Bleed on the enemy (up to 40). The Bleed stays.",
-    "flavour": "He has not been told yet.",
+    "flavour": "Nobody told the dead at Hoar Field either.",
     "placeholderMotif": "strike"
    }
   },
@@ -6185,7 +6343,7 @@
     "rarity": 3,
     "school": "The Bleeder",
     "does": "Once in a fight. The enemy gains 5 Bleed. For the rest of the fight, when the enemy attacks, the enemy’s Bleed goes down by 3 at most.",
-    "flavour": "Itemised. Paid in full.",
+    "flavour": "Four hundred from Widowborough alone, as it was read out after Sable Lea.",
     "placeholderMotif": "poison"
    }
   },
@@ -6200,6 +6358,7 @@
     "rarity": 0,
     "school": "The Terror",
     "does": "The enemy gains 3 Fear.",
+    "flavour": "The Mute of the Iron Adit does nothing else, and men confess.",
     "placeholderMotif": "spoil"
    }
   },
@@ -6256,6 +6415,7 @@
     "rarity": 0,
     "school": "The Terror",
     "does": "Deal 6, and 1 more for each 2 Fear on the enemy (up to 8 more).",
+    "flavour": "At Sable Lea the king’s line went all at once, like a hedge in a flood.",
     "placeholderMotif": "strike"
    }
   },
@@ -6417,7 +6577,7 @@
     "rarity": 2,
     "school": "The Terror",
     "does": "Your attacks deal 3 more damage this round. For each 2 Fear on the enemy, they deal 1 more (up to 8).",
-    "flavour": "They know the word. That is why you say it.",
+    "flavour": "Not offered at the Fallow Furlongs, by either side, on a holy day.",
     "placeholderMotif": "bones"
    }
   },
@@ -6432,7 +6592,7 @@
     "rarity": 2,
     "school": "The Terror",
     "does": "Deal 18. If your attacks have made the enemy lose Health this round, the enemy gains 8 Fear.",
-    "flavour": "The others are watching. Good.",
+    "flavour": "Oswin kept Earl Leofric’s head and sent the rest home, to be understood.",
     "placeholderMotif": "judgement"
    }
   },
@@ -6462,7 +6622,7 @@
     "rarity": 3,
     "school": "The Terror",
     "does": "Deal 5, and 1 more for each Fear on the enemy (up to 20 more). This attack ignores Guard. The enemy gains 6 Fear.",
-    "flavour": "What it was afraid of arrives.",
+    "flavour": "Seen on the ice below Redward, the evening before the garrison left.",
     "placeholderMotif": "lowblow"
    }
   },
@@ -6477,7 +6637,7 @@
     "rarity": 3,
     "school": "The Terror",
     "does": "Once in a fight. The enemy gains 9 Fear and is Weakened this round. If the enemy breaks in this fight, the next enemy you meet begins with half the Fear this enemy had.",
-    "flavour": "The story walks faster than you do.",
+    "flavour": "The reavers leave one man alive in each village, to spare themselves the next.",
     "placeholderMotif": "pact"
    }
   },
@@ -6492,6 +6652,7 @@
     "rarity": 0,
     "school": "The Company",
     "does": "Deal 9.",
+    "flavour": "Three years unpaid by one king or another, and glad of the change.",
     "placeholderMotif": "hound"
    }
   },
@@ -6520,6 +6681,7 @@
     "rarity": 0,
     "school": "The Company",
     "does": "Gain 4 Guard.",
+    "flavour": "She came north with Oswin’s army and saw no reason to go home with it.",
     "placeholderMotif": "pilgrim"
    }
   },
@@ -6534,6 +6696,7 @@
     "rarity": 0,
     "school": "The Company",
     "does": "Deal 10 and gain 10 Guard.",
+    "flavour": "Called to Coldmuster for forty days, some time ago.",
     "placeholderMotif": "foundling"
    }
   },
@@ -6619,7 +6782,7 @@
     "rarity": 1,
     "school": "The Company",
     "does": "Pay 2 coin. Gain 1 Effort and take a Companion card from your draw pile into your hand.",
-    "flavour": "Loyalty has a rate. So does everything.",
+    "flavour": "The Free Company’s rate for holding what the others ran from.",
     "placeholderMotif": "wind"
    }
   },
@@ -6739,7 +6902,7 @@
     "rarity": 2,
     "school": "The Company",
     "does": "Draw 1 card. Then, if you have a Companion card in your hand, set one aside until the fight ends and gain 2 Effort.",
-    "flavour": "There are always more. That is the trouble with them.",
+    "flavour": "How King Oswin fought at Sable Lea, and why he is short of men at Marrowall.",
     "placeholderMotif": "grudge"
    }
   },
@@ -6754,7 +6917,7 @@
     "rarity": 3,
     "school": "The Company",
     "does": "Once in a fight. For the rest of the fight, each Companion card you play also deals 4 and gives you 4 Guard.",
-    "flavour": "Men will die for a rag on a pole. Use that.",
+    "flavour": "Men will die for a rag on a pole, and the Free Company’s is red.",
     "placeholderMotif": "wind"
    }
   },
@@ -6769,7 +6932,7 @@
     "rarity": 3,
     "school": "The Company",
     "does": "Held. If you have a Companion card in your hand, set one aside until the fight ends, and the enemy’s attacks deal no damage to you this round. If not, gain 8 Guard.",
-    "flavour": "One of them does, each time.",
+    "flavour": "Nine men still salute Earl Waltheof, and he knows each one’s mother by name.",
     "placeholderMotif": "wind"
    }
   },
@@ -6869,6 +7032,7 @@
     "rarity": 0,
     "school": "The Sworn Sword",
     "does": "Oath. Your next attack this round deals 1 more damage for each Oath in your deck (up to 10 more).",
+    "flavour": "Aldric’s oath is still the form: on his name, with a hand on iron.",
     "placeholderMotif": "wind"
    }
   },
@@ -6942,7 +7106,7 @@
     "rarity": 1,
     "school": "The Sworn Sword",
     "does": "Oath. Held. Gain 8 Guard, and 4 more for each round this card has been held.",
-    "flavour": "A night on your knees, awake, with the sword.",
+    "flavour": "Kept by six hundred knights the night before Hoar Field.",
     "placeholderMotif": "oath"
    }
   },
@@ -6972,7 +7136,7 @@
     "rarity": 1,
     "school": "The Sworn Sword",
     "does": "Oath. Deal 9. If you lost Health last round, deal 17 instead.",
-    "flavour": "It was sworn over a grave. Graves are patient.",
+    "flavour": "Sworn by the Countess over a coffin that was a head short.",
     "placeholderMotif": "drain"
    }
   },
@@ -7002,7 +7166,7 @@
     "rarity": 2,
     "school": "The Sworn Sword",
     "does": "Oath. Once in a fight. For the rest of the fight you begin every round with 5 Guard, and you cannot yield.",
-    "flavour": "This ground. No other. Come and move me.",
+    "flavour": "Hereward said it at the door of High Hall, two hundred years ago, and meant it.",
     "placeholderMotif": "prayer"
    }
   },
@@ -7017,7 +7181,7 @@
     "rarity": 2,
     "school": "The Sworn Sword",
     "does": "Oath. Once in a fight. Can only be played if the enemy is at half Health or less. Gain 1 Nerve. If the enemy can break, the enemy breaks now.",
-    "flavour": "Mercy is cheaper than the last six rounds.",
+    "flavour": "Abbess Mildred buries both sides. It has made Candle Abbey very hard to burn.",
     "placeholderMotif": "pact"
    }
   },
@@ -7047,7 +7211,7 @@
     "rarity": 3,
     "school": "The Sworn Sword",
     "does": "Oath. Once in a fight. Deal 0, and 6 more for each Oath in your deck (up to 48 more).",
-    "flavour": "Eight promises, all of them kept, all at once.",
+    "flavour": "What eight wardens swore to Aldric held for a hundred and forty years.",
     "placeholderMotif": "volley"
    }
   },
@@ -7105,6 +7269,7 @@
     "rarity": 0,
     "school": "The Knife in the Dark",
     "does": "Foul. The enemy is Weakened this round.",
+    "flavour": "Fen Crossing sand is best, the reavers say: it has shell in it.",
     "placeholderMotif": "torch"
    }
   },
@@ -7133,6 +7298,7 @@
     "rarity": 0,
     "school": "The Knife in the Dark",
     "does": "Foul. Held. Deal 5.",
+    "flavour": "Lychbridge fashion. The aldermen call theirs a letter-opener.",
     "placeholderMotif": "lowblow"
    }
   },
@@ -7161,6 +7327,7 @@
     "rarity": 0,
     "school": "The Knife in the Dark",
     "does": "Foul. The enemy deals 4 less damage this round. In the first round of a fight, 8 less instead.",
+    "flavour": "Ask him about his back pay.",
     "placeholderMotif": "prayer"
    }
   },
@@ -7280,7 +7447,7 @@
     "rarity": 2,
     "school": "The Knife in the Dark",
     "does": "Foul. Once in a fight. The enemy is Stalled this round. Your first attack next round deals 8 more damage.",
-    "flavour": "The hard part is the breathing.",
+    "flavour": "Half of those who lived through Cross Mead lived through it like this.",
     "placeholderMotif": "prayer"
    }
   },
@@ -7325,7 +7492,7 @@
     "rarity": 2,
     "school": "The Knife in the Dark",
     "does": "Foul. Pay 6 coin. The enemy is Stalled this round.",
-    "flavour": "Everyone has a price. His is six.",
+    "flavour": "In Sorrowric it is called a fee, and there is a clerk to write the receipt.",
     "placeholderMotif": "pact"
    }
   },
@@ -7398,6 +7565,7 @@
     "rarity": 0,
     "school": "The Reader",
     "does": "Deal 7. Read: deal 12 instead.",
+    "flavour": "Every hedge knight from Scarfell to Larkham opens the same way.",
     "placeholderMotif": "twin"
    }
   },
@@ -7441,6 +7609,7 @@
     "rarity": 0,
     "school": "The Reader",
     "does": "Gain 6 Guard. If the enemy attacks this round, your next attack this round deals 6 more damage.",
+    "flavour": "A full purse, shown once, on the Rust Street.",
     "placeholderMotif": "riposte"
    }
   },
@@ -7618,7 +7787,7 @@
     "rarity": 2,
     "school": "The Reader",
     "does": "Deal 10. Read: deal 18 instead, and this attack ignores Guard and Armour.",
-    "flavour": "He does it every third stroke. Everyone does something.",
+    "flavour": "Ordgar of Ormbrook drops his shoulder on the third pass, and has lost once.",
     "placeholderMotif": "strike"
    }
   },
@@ -7633,7 +7802,7 @@
     "rarity": 3,
     "school": "The Reader",
     "does": "Once in a fight. For the rest of the fight, the enemy deals 6 less damage in each round you have Read.",
-    "flavour": "You have read this one. The ending is weak.",
+    "flavour": "Hunwald said so in the first year of the war, and lent to all three kings.",
     "placeholderMotif": "spoil"
    }
   },
@@ -7648,8 +7817,300 @@
     "rarity": 3,
     "school": "The Reader",
     "does": "Once in a fight. For the rest of the fight, you see the cards the enemy will play next round, and you have Read every round.",
-    "flavour": "Large print. Short words.",
+    "flavour": "The boy king at Brackmouth wants High Hall, and it is written all over him.",
     "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/lo_high",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "High Guard",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Fencing Loft",
+    "does": "Gain 7 Guard. Stance: gain 4 more Guard.",
+    "placeholderMotif": "bide"
+   }
+  },
+  {
+   "id": "card/lo_point",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Long Point",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Fencing Loft",
+    "does": "Deal 7. Stance: the enemy deals 6 less damage this round.",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/lo_half",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Half Step",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Fencing Loft",
+    "does": "Draw 1 card. Stance: gain 4 Guard.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/lo_low",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Low Line",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Fencing Loft",
+    "does": "Deal 7. Stance: your first attack next round deals 6 more damage.",
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/lo_plough",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "The Plough",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Fencing Loft",
+    "does": "Gain 7 Guard. Stance: you begin next round with 6 Guard.",
+    "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/lo_recover",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Recover",
+   "facts": {
+    "type": "guard",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Fencing Loft",
+    "does": "Gain 3 Guard. Stance: next round you draw 1 more card.",
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/lo_stand",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Thrust and Stand",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 0,
+    "school": "The Fencing Loft",
+    "does": "Deal 17. Stance: gain 8 Guard.",
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/lo_change",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Change of Line",
+   "facts": {
+    "type": "attack",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Fencing Loft",
+    "does": "Deal 4. If a Stance effect happened last round, deal 8 instead.",
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/lo_door",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Door Guard",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Fencing Loft",
+    "does": "Gain 9 Guard. Stance: if the enemy attacks this round, the enemy loses 7 Health.",
+    "flavour": "He may come in. It is the coming in that costs.",
+    "placeholderMotif": "bide"
+   }
+  },
+  {
+   "id": "card/lo_talk",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Let Him Walk",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Fencing Loft",
+    "does": "Draw 2 cards. Stance: next round you have 1 more Effort.",
+    "flavour": "He has walked further than you have. Let him.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/lo_blind",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Blind Side",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Fencing Loft",
+    "does": "Deal 8. Stance: the enemy is Weakened this round.",
+    "flavour": "One eye, one step to the left.",
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/lo_allout",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "All the Way Out",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Fencing Loft",
+    "does": "Deal 15. Stance: the enemy deals 6 more damage this round.",
+    "flavour": "Good reach. Now get back.",
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/lo_stay",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Stay in It",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Fencing Loft",
+    "does": "Gain 10 Guard. If a Stance effect happened last round, draw 1 card.",
+    "flavour": "You were comfortable there. So was he.",
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/lo_slow",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "The Slow Blade",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 1,
+    "school": "The Fencing Loft",
+    "does": "Deal 19. Stance: the enemy loses 10 Health.",
+    "flavour": "He saw it. He had time to think about it.",
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/lo_quarrel",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "An Old Quarrel",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Fencing Loft",
+    "does": "Deal 9, and 3 more for each Stance effect that has happened in this fight (up to 15 more).",
+    "flavour": "The same argument, a little shorter each time.",
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/lo_nothing",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Nobody There",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Fencing Loft",
+    "does": "Gain 5 Guard. Stance: the enemy’s first attack this round deals no damage.",
+    "flavour": "He put his whole back into it.",
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/lo_habit",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Good Habits",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Fencing Loft",
+    "does": "Once in a fight. For the rest of the fight, each time a Stance effect happens, gain 3 Guard, and next round you draw 1 more card.",
+    "flavour": "Ten years of being hit on the same knuckle.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/lo_return",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "The Returning Cut",
+   "facts": {
+    "type": "attack",
+    "cost": 0,
+    "rarity": 2,
+    "school": "The Fencing Loft",
+    "does": "Held. Can only be played if a Stance effect happened last round. Deal 13.",
+    "flavour": "It went past him once already.",
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/lo_two",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "Grimbald’s Two Guards",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 3,
+    "school": "The Fencing Loft",
+    "does": "Once in a fight. For the rest of the fight, the Stance effects of the last 2 cards you play each round happen.",
+    "flavour": "Grimbald of Larkwell stood in two places. Men died aiming at one.",
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/lo_forty",
+   "class": "card",
+   "group": "cards-loft",
+   "name": "The Forty-First Guard",
+   "facts": {
+    "type": "guard",
+    "cost": 2,
+    "rarity": 3,
+    "school": "The Fencing Loft",
+    "does": "Gain 14 Guard. Stance: the enemy’s first attack this round hits the enemy instead of you.",
+    "flavour": "Aelfwyn of Ormbrook teaches forty. This is the one she keeps.",
+    "placeholderMotif": "bide"
    }
   },
   {
@@ -7662,7 +8123,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Cannot be played. When you draw this card, gain 2 Effort and lose 2 Health.",
-    "flavour": "It was a man once. It remembers being fed.",
+    "flavour": "It was a man once, at Saint Cyneburh’s gate, in the famine year.",
     "placeholderMotif": "goad"
    }
   },
@@ -7677,7 +8138,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Take any card from your draw pile into your hand. A Debt is added to your deck for the rest of the run.",
-    "flavour": "Whatever you need. The interest is the same.",
+    "flavour": "The King Under the Hill keeps this one, and the dead are not crossed out of it.",
     "placeholderMotif": "feint"
    }
   },
@@ -7692,7 +8153,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Once in a fight. For the rest of the fight, Foul cards do not break your Oaths, and you lose 2 Health each time you play a Foul card.",
-    "flavour": "Signed, sealed, and priced by the sin.",
+    "flavour": "Greymouth keeps a price list, and this was the dearest thing on it.",
     "placeholderMotif": "feint"
    }
   },
@@ -7707,7 +8168,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Once in a fight. Discard your hand and draw 5 cards. Gain 3 Effort. Your maximum Health is 1 lower for the rest of the run.",
-    "flavour": "The bell has twelve strokes. You have heard one more.",
+    "flavour": "The bell at Candlestow struck it in the Long Night. People got dressed.",
     "placeholderMotif": "quick"
    }
   },
@@ -7721,7 +8182,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Cannot be played. Once in a fight, wherever this card is, a loss that would kill you leaves you at 1 Health instead. Your maximum Health is then 3 lower for the rest of the run.",
-    "flavour": "The ferryman can wait. He has said so.",
+    "flavour": "The ferryman of Yew Sound can wait, and has said what it will cost.",
     "placeholderMotif": "smoke"
    }
   },
@@ -7736,7 +8197,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Once in a fight. Held. Every card of this enemy is Known, and the enemy’s attack with the highest damage is not played this round. While this card is in your deck, every enemy has 4 more Health.",
-    "flavour": "Yours is in it too. Everyone’s is.",
+    "flavour": "Oslac’s register. All of Tallowstow is in it, and three of them twice.",
     "placeholderMotif": "feint"
    }
   },
@@ -7751,7 +8212,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that broke in this run counts as 1 fewer.",
-    "flavour": "A notch for each. The block is running out of edge.",
+    "flavour": "From the yard at Stagbridge, where they had to turn it over last year.",
     "placeholderMotif": "hew"
    }
   },
@@ -8850,6 +9311,22 @@
    }
   },
   {
+   "id": "card/tr_markstaff",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Marking Staff",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 7. Stance: the enemy deals 5 less damage this round.",
+    "flavour": "A notch for every parish. Three for every argument.",
+    "belongsTo": "gear/marking-staff",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
    "id": "card/broken",
    "class": "card",
    "group": "cards-common",
@@ -9165,7 +9642,8 @@
     "does": "Ranged. Deals 8.",
     "playedBy": [
      "enemy/crossbowmen",
-     "enemy/fletcher"
+     "enemy/fletcher",
+     "enemy/wulfrun"
     ],
     "placeholderMotif": "bloodprice"
    }
@@ -9383,7 +9861,9 @@
     "does": "The enemy gains 2 Guard. You are Winded (next round you have 1 less Effort).",
     "playedBy": [
      "enemy/knifeman",
-     "enemy/resurrection"
+     "enemy/resurrection",
+     "enemy/charcoal-burner",
+     "enemy/siege-wright"
     ],
     "placeholderMotif": "smoke"
    }
@@ -9830,7 +10310,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "Wind-up: next round the enemy plays Grip again. Spoil 8. Deals 4. Reaching the Spoil number also cancels this round’s attack.",
+    "does": "Wind-up: next round the enemy plays Grip again. Spoil 8. Reaching the Spoil number also cancels this round’s attack. Deals 4.",
     "playedBy": [],
     "prepares": "Grip",
     "placeholderMotif": "sunder"
@@ -9925,7 +10405,7 @@
      "enemy/lastlord",
      "enemy/sergeant",
      "enemy/men-at-arms",
-     "enemy/captain"
+     "enemy/siege-wright"
     ],
     "placeholderMotif": "held"
    }
@@ -10241,7 +10721,7 @@
    "facts": {
     "type": "curse",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays Knot in the Hair again. Spoil 8. An Ill-Wished is added to your discard pile for this fight. Reaching the Spoil number also cancels this round’s effect.",
+    "does": "Wind-up: next round the enemy plays Knot in the Hair again. Spoil 8. Reaching the Spoil number also cancels this round’s effect. An Ill-Wished is added to your discard pile for this fight.",
     "playedBy": [
      "enemy/hedgewitch"
     ],
@@ -11839,7 +12319,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Fall. Spoil 16. The enemy gains 3 Guard. Deals 2. Reaching the Spoil number also cancels this round’s attack.",
+    "does": "Wind-up: next round the enemy plays The Fall. Spoil 16. Reaching the Spoil number also cancels this round’s attack. The enemy gains 3 Guard. Deals 2.",
     "playedBy": [
      "enemy/mute"
     ],
@@ -13278,6 +13758,214 @@
     ],
     "alsoATrophy": true,
     "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/s_fullswing",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Full Swing",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Falters 11. Deals 17.",
+    "flavour": "He swings as if the barn were still full.",
+    "playedBy": [
+     "enemy/thresher"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/o_shortswing",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Short Swing",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 10.",
+    "playedBy": [
+     "enemy/thresher"
+    ],
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/o_chaff",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Chaff in the Eyes",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 8 Guard. Deals 4.",
+    "playedBy": [
+     "enemy/thresher"
+    ],
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/s_greenwood",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Green Wood",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Stays until you play 2 attack cards in a single round. You lose 3 Health, and 1 more for each round this card has stayed (up to 4 more). Guard does not block this loss.",
+    "flavour": "It does not burn. It does not go out either.",
+    "playedBy": [
+     "enemy/charcoal-burner"
+    ],
+    "prepares": "Green Wood",
+    "alsoATrophy": true,
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/o_rake",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Long Rake",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 12.",
+    "playedBy": [
+     "enemy/charcoal-burner"
+    ],
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/o_embers",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Shovel of Embers",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 6 Guard. Deals 7.",
+    "playedBy": [
+     "enemy/charcoal-burner"
+    ],
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/s_ram",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Ram",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Stays until you play 3 attack cards in a single round. Deals 2, and 2 more for each round this card has stayed (up to 6 more).",
+    "flavour": "Oak, iron, and a rope. It has all day.",
+    "playedBy": [
+     "enemy/siege-wright"
+    ],
+    "prepares": "The Ram",
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/o_mallet",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Mallet",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Falters 9. Deals 11.",
+    "playedBy": [
+     "enemy/siege-wright"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/o_mantlet",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Behind the Mantlet",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 10 Guard. Deals 3.",
+    "playedBy": [
+     "enemy/siege-wright"
+    ],
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/s_everyman",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "A Stone for Every Man",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 6 Guard. Deals 6, and 1 more for each round gone by (up to 6 more).",
+    "flavour": "The wall keeps count. She only reads it out.",
+    "playedBy": [
+     "enemy/wulfrun"
+    ],
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/o_portcullis",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Portcullis",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Falters 11. Deals 14.",
+    "playedBy": [
+     "enemy/wulfrun"
+    ],
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/o_hotsand",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Hot Sand",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Stays until you play 2 Guard cards in a single round. You lose 3 Health. Guard does not block this loss.",
+    "playedBy": [
+     "enemy/wulfrun"
+    ],
+    "prepares": "Hot Sand",
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/t_marrowall",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "A Stone at Marrowall",
+   "facts": {
+    "type": "attack",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Deal 18, and 4 more for each round gone by (up to 24 more).",
+    "flavour": "The wall takes one for every man. This one was yours.",
+    "playedBy": [
+     "enemy/wulfrun"
+    ],
+    "of": "What Wulfrun of the Low Gate leaves when beaten",
+    "placeholderMotif": "twin"
    }
   },
   {
@@ -15488,7 +16176,7 @@
     "realm": "the Barrow Realm",
     "ruler": "the Barrow King",
     "capital": true,
-    "lord": "The Barrow-King: He was buried with his court. They were not asked.",
+    "lord": "The Barrow-King: Earl Cenric had his household walled in with him in the famine winter. They were not asked.",
     "general": "site/lord-under"
    }
   },
@@ -15687,7 +16375,7 @@
     "danger": "quiet",
     "realm": "the Yarrowmark March",
     "ruler": "Countess Aethelflaed",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men",
+    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
@@ -15833,7 +16521,7 @@
     "danger": "deadly",
     "realm": "the Barrow Realm",
     "ruler": "the Barrow King",
-    "lord": "The Bone-Saint: Hands still joined. Whatever it prays to has begun to answer.",
+    "lord": "The Bone-Saint: Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself.",
     "general": "site/lord-under"
    }
   },
@@ -15888,7 +16576,7 @@
     "danger": "deadly",
     "realm": "the Yarrowmark March",
     "ruler": "Countess Aethelflaed",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men",
+    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
@@ -16364,7 +17052,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Sorrowric",
     "ruler": "King Oswin II",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men",
+    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
@@ -16668,7 +17356,7 @@
     "danger": "quiet",
     "realm": "the See of Greymouth",
     "ruler": "Prince-Bishop Wulfhere",
-    "lord": "Another lord in every run, one of: The Deacon and His Choir, The Flayed Prior, The Pale Saint, The Weeping Saint, The Witchfinder",
+    "lord": "The Pale Saint: Two abbeys claim the body of Saint Wystan. He has got up in one of them.",
     "general": "site/lord-holy"
    }
   },
@@ -16896,7 +17584,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Sorrowric",
     "ruler": "King Oswin II",
-    "lord": "The Night Mother: Every village has a story about her. The stories do not agree, and all of them are true.",
+    "lord": "The Night Mother: Every village in the Dry Stones has a story about her. They do not agree, and all are true.",
     "general": "site/lord-uncanny"
    }
   },
@@ -17350,7 +18038,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Sorrowric",
     "ruler": "King Oswin II",
-    "lord": "The Deacon and His Choir: The old hymns, with new words.",
+    "lord": "The Deacon and His Choir: He buried the dead of Cross Mead for the Bishop, until he decided they were meant to rise.",
     "general": "site/lord-holy"
    }
   },
@@ -17769,7 +18457,7 @@
     "danger": "dangerous",
     "realm": "the Yarrowmark March",
     "ruler": "Countess Aethelflaed",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men",
+    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
@@ -18221,7 +18909,7 @@
     "danger": "dangerous",
     "realm": "the See of Greymouth",
     "ruler": "Prince-Bishop Wulfhere",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men",
+    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
@@ -18259,7 +18947,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Brockmere",
     "ruler": "King Thurstan the Silent",
-    "lord": "The Choir Below: The abbey sank. The singing did not stop.",
+    "lord": "The Choir Below: They dug the silver out from under Saint Hild’s. The abbey sank at matins, which is still sung.",
     "general": "site/lord-under"
    }
   },
@@ -18278,7 +18966,7 @@
     "danger": "quiet",
     "realm": "the Kingdom of Sorrowric",
     "ruler": "King Oswin II",
-    "lord": "The Pale Saint: Two abbeys claim the body of Saint Wystan. He has got up in one of them.",
+    "lord": "Another lord in every run, one of: The Deacon and His Choir, The Flayed Prior, The Pale Saint, The Weeping Saint, The Witchfinder",
     "general": "site/lord-holy"
    }
   },
@@ -18955,7 +19643,7 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men",
+    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
@@ -19447,7 +20135,7 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men",
+    "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
@@ -19942,7 +20630,7 @@
     "danger": "deadly",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lord": "The Last Lord: He holds a county of ash, and holds it well.",
+    "lord": "The Last Lord: Earl Waltheof holds the Cinder Barrows, a county of ash, and holds it well.",
     "general": "site/lord-uncanny"
    }
   },
@@ -20653,12 +21341,12 @@
      "waste"
     ],
     "landsForExample": [
-     "North Wardlands",
-     "the Redward March",
+     "the Ironwall March",
      "the Marrowall March",
      "the Stoneward Pale",
+     "the Cross Marches",
      "the Flintpale Watch",
-     "the Cragpale Watch"
+     "North Wardlands"
     ],
     "general": "site/cache"
    }
@@ -20685,12 +21373,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Saint Wystan’s Mile",
+     "Saint Wystan’s Way",
      "the Way of Saint Orran",
+     "Saint Cuthred’s Mile",
      "Red Abbeylands",
-     "the Widow Glebe",
-     "Gorsecross Way",
-     "Saint Wystan’s Way"
+     "the Way of Ashes",
+     "Saint Edmund’s Way"
     ],
     "general": "site/cache"
    }
@@ -20704,8 +21392,8 @@
     "what": "A cache: Something was left here.",
     "family": "ruin",
     "kindsOfLand": [
-     "Old road: Built by an empire nobody remembers, and still the straightest thing for miles.",
-     "Fallen hall: The roof fell in. The watch was never stood down."
+     "Fallen hall: The roof fell in. The watch was never stood down.",
+     "Old road: Built by an empire nobody remembers, and still the straightest thing for miles."
     ],
     "grounds": [
      "farmland",
@@ -20719,12 +21407,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Birch Street",
-     "the Boar Street",
+     "the Grim Wolds",
      "the Wych Straight",
-     "the Old Oak Road",
-     "the Briar Weald",
-     "the Hawk Mile"
+     "the Briar Straight",
+     "Salt Causeway",
+     "the Old Boar Road",
+     "the Briar Weald"
     ],
     "general": "site/cache"
    }
@@ -20752,12 +21440,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Ormbrook Fields",
+     "the Orrangate Shire",
+     "the Lychbridge Shire",
      "the Ravengate Liberty",
-     "Widowborough Hundred",
-     "Greymouth Fields",
+     "Lychbury Hundred",
      "the Vale of Stagbridge",
-     "the Lychbridge Shire"
+     "Widowborough Hundred"
     ],
     "general": "site/cache"
    }
@@ -20774,7 +21462,6 @@
      "Standing stones: Nobody knows who raised them. Everybody knows not to count them."
     ],
     "grounds": [
-     "forest",
      "heath",
      "highland",
      "hills",
@@ -20783,11 +21470,11 @@
      "waste"
     ],
     "landsForExample": [
-     "the North Sisters",
-     "the Dry Stones",
      "the Widow Teeth",
      "the Bleak Sisters",
-     "Cinder Barrows"
+     "Cinder Barrows",
+     "the Dry Stones",
+     "the North Sisters"
     ],
     "general": "site/cache"
    }
@@ -20808,16 +21495,17 @@
      "forest",
      "highland",
      "hills",
-     "marsh",
-     "snow"
+     "plain",
+     "snow",
+     "waste"
     ],
     "landsForExample": [
      "Frost Hollows",
      "the Cold Graves",
      "the Bracken Lows",
-     "the Yarrow Delfs",
      "the Fallow Hills",
-     "the Hild Seams"
+     "the Hild Seams",
+     "the Yarrow Delfs"
     ],
     "general": "site/cache"
    }
@@ -20839,17 +21527,16 @@
      "heath",
      "highland",
      "hills",
-     "marsh",
      "plain",
      "snow"
     ],
     "landsForExample": [
-     "Hoar Field",
      "Sable Lea",
      "Cross Mead",
+     "the Fallow Furlongs",
      "Sable Mead",
-     "the Field of Weir",
-     "the Fallow Furlongs"
+     "Hoar Field",
+     "the Field of Weir"
     ],
     "general": "site/cache"
    }
@@ -20874,12 +21561,12 @@
      "snow"
     ],
     "landsForExample": [
-     "the Stonebourne Ice",
-     "Hild’s Ice",
-     "the Winter Road",
-     "the Arn Ice",
-     "the Glass Mile",
-     "the Hoar Floes"
+     "the Hoar Floes",
+     "the Briar Shore",
+     "the Ash Reaches",
+     "the Sedge Levels",
+     "Yew Sound",
+     "the Glass Mile"
     ],
     "general": "site/cache"
    }
@@ -20906,12 +21593,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Grey Heath",
-     "Whin Down",
-     "Dry Common",
-     "Fallow Moor",
      "the Wych Hursts",
-     "Elm Frith"
+     "Dry Common",
+     "Grey Heath",
+     "Hawk Forest",
+     "Fallow Moor",
+     "Hazel Chase"
     ],
     "general": "site/cache"
    }
@@ -21069,11 +21756,11 @@
     ],
     "landsForExample": [
      "North Wardlands",
+     "the Cross Marches",
      "the Marrowall March",
-     "the Redward March",
      "the Stoneward Pale",
      "the Flintpale Watch",
-     "the Cragpale Watch"
+     "the Redward March"
     ],
     "general": "site/fight"
    }
@@ -21100,12 +21787,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Saint Wystan’s Mile",
+     "Saint Edmund’s Way",
+     "Saint Wystan’s Way",
+     "Saint Cuthred’s Mile",
      "the Way of Saint Orran",
-     "Gorsecross Way",
      "Red Abbeylands",
-     "the Widow Glebe",
-     "Saint Wystan’s Way"
+     "the Way of Ashes"
     ],
     "general": "site/fight"
    }
@@ -21135,11 +21822,11 @@
     ],
     "landsForExample": [
      "the Boar Street",
-     "the Birch Street",
-     "the Wych Straight",
-     "the Hawk Mile",
-     "the Old Oak Road",
-     "the Briar Weald"
+     "the Briar Straight",
+     "the Grim Wolds",
+     "the Fern Mile",
+     "the Rust Street",
+     "Hale Causeway"
     ],
     "general": "site/fight"
    }
@@ -21167,12 +21854,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Ravengate Liberty",
+     "the Lychbridge Shire",
      "Ormbrook Fields",
-     "Widowborough Hundred",
-     "Greymouth Fields",
+     "the Orrangate Shire",
+     "Kettlehaven Hundred",
      "the Vale of Stagbridge",
-     "the Lychbridge Shire"
+     "Widowborough Hundred"
     ],
     "general": "site/fight"
    }
@@ -21189,21 +21876,21 @@
      "Standing stones: Nobody knows who raised them. Everybody knows not to count them."
     ],
     "grounds": [
+     "farmland",
      "forest",
      "heath",
      "highland",
      "hills",
-     "marsh",
      "plain",
      "snow",
      "waste"
     ],
     "landsForExample": [
-     "the North Sisters",
-     "the Dry Stones",
-     "the Widow Teeth",
      "the Bleak Sisters",
-     "Cinder Barrows"
+     "Cinder Barrows",
+     "the Dry Stones",
+     "the North Sisters",
+     "the Widow Teeth"
     ],
     "general": "site/fight"
    }
@@ -21224,16 +21911,17 @@
      "forest",
      "highland",
      "hills",
-     "marsh",
-     "snow"
+     "plain",
+     "snow",
+     "waste"
     ],
     "landsForExample": [
      "Frost Hollows",
      "the Cold Graves",
      "the Bracken Lows",
-     "the Yarrow Delfs",
+     "Cross Fell",
      "the Fallow Hills",
-     "the Hild Seams"
+     "the Yarrow Delfs"
     ],
     "general": "site/fight"
    }
@@ -21255,17 +21943,16 @@
      "heath",
      "highland",
      "hills",
-     "marsh",
      "plain",
      "snow"
     ],
     "landsForExample": [
-     "Hoar Field",
      "Sable Lea",
-     "Cross Mead",
+     "the Fallow Furlongs",
      "Sable Mead",
+     "Hoar Field",
      "the Field of Weir",
-     "the Fallow Furlongs"
+     "Cross Mead"
     ],
     "general": "site/fight"
    }
@@ -21279,8 +21966,8 @@
     "what": "A site held by enemies: You fight when you arrive.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
-     "Ferry: A rope, a flat boat, and a man who does not take coin."
+     "Ferry: A rope, a flat boat, and a man who does not take coin.",
+     "Ice road: The lake is the road until spring, and spring has a say."
     ],
     "grounds": [
      "farmland",
@@ -21290,11 +21977,11 @@
      "snow"
     ],
     "landsForExample": [
+     "the Briar Shore",
      "the Stonebourne Ice",
-     "Hild’s Ice",
-     "the Glass Mile",
-     "the Winter Road",
-     "the Arn Ice",
+     "the Ash Reaches",
+     "the Sedge Levels",
+     "Yew Sound",
      "the Hoar Floes"
     ],
     "general": "site/fight"
@@ -21323,11 +22010,11 @@
     ],
     "landsForExample": [
      "Grey Heath",
-     "Whin Down",
-     "Dry Common",
-     "Fallow Moor",
      "the Wych Hursts",
-     "Elm Frith"
+     "Fallow Moor",
+     "Hazel Chase",
+     "Elm Frith",
+     "Dry Common"
     ],
     "general": "site/fight"
    }
@@ -21349,18 +22036,16 @@
      "heath",
      "highland",
      "hills",
-     "marsh",
      "plain",
-     "snow",
      "waste"
     ],
     "landsForExample": [
-     "the Redward March",
-     "the Marrowall March",
      "the Stoneward Pale",
+     "the Cross Marches",
+     "the Flintpale Watch",
      "the Cragpale Watch",
      "the Ironwall March",
-     "the Flintpale Watch"
+     "the Marrowall March"
     ],
     "general": "site/healer"
    }
@@ -21380,19 +22065,18 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
      "plain",
      "waste"
     ],
     "landsForExample": [
-     "the Way of Saint Orran",
-     "Saint Wystan’s Mile",
-     "the Widow Glebe",
-     "Saint Wystan’s Way",
+     "Saint Cuthred’s Mile",
      "Saint Edmund’s Way",
-     "Saint Cuthred’s Mile"
+     "Gorsecross Way",
+     "the Way of Saint Orran",
+     "the Way of Ashes",
+     "Saint Wystan’s Way"
     ],
     "general": "site/healer"
    }
@@ -21406,14 +22090,13 @@
     "what": "A healer: Health is restored here, at a price.",
     "family": "ruin",
     "kindsOfLand": [
-     "Old road: Built by an empire nobody remembers, and still the straightest thing for miles.",
-     "Fallen hall: The roof fell in. The watch was never stood down."
+     "Fallen hall: The roof fell in. The watch was never stood down.",
+     "Old road: Built by an empire nobody remembers, and still the straightest thing for miles."
     ],
     "grounds": [
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
      "plain",
@@ -21421,11 +22104,11 @@
      "waste"
     ],
     "landsForExample": [
+     "the Briar Weald",
+     "the Rust Street",
+     "Hale Causeway",
      "the Wych Straight",
-     "the Hawk Mile",
-     "the Old Oak Road",
-     "Cinder Causeway",
-     "the Fern Mile",
+     "the Old Fern Road",
      "the Briar Straight"
     ],
     "general": "site/healer"
@@ -21452,12 +22135,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Ravengate Liberty",
-     "the Vale of Stagbridge",
-     "the Lychbridge Shire",
+     "Ormbrook Fields",
      "the Orrangate Shire",
+     "Widowborough Hundred",
+     "the Hollowbridge Liberty",
      "Greymouth Fields",
-     "Yarrowstow Fields"
+     "the Vale of Stagbridge"
     ],
     "general": "site/healer"
    }
@@ -21474,17 +22157,18 @@
      "Standing stones: Nobody knows who raised them. Everybody knows not to count them."
     ],
     "grounds": [
+     "farmland",
      "heath",
      "hills",
-     "marsh",
      "plain",
+     "snow",
      "waste"
     ],
     "landsForExample": [
-     "Cinder Barrows",
-     "the Widow Teeth",
+     "the North Sisters",
+     "the Bleak Sisters",
      "the Dry Stones",
-     "the Bleak Sisters"
+     "Cinder Barrows"
     ],
     "general": "site/healer"
    }
@@ -21498,22 +22182,23 @@
     "what": "A healer: Health is restored here, at a price.",
     "family": "under",
     "kindsOfLand": [
-     "Catacomb: Six hundred years of the faithful, shelved, and not all of them resting.",
-     "Mine: The silver ran out. The digging did not."
+     "Mine: The silver ran out. The digging did not.",
+     "Catacomb: Six hundred years of the faithful, shelved, and not all of them resting."
     ],
     "grounds": [
      "forest",
      "highland",
      "hills",
+     "plain",
      "snow"
     ],
     "landsForExample": [
-     "Frost Hollows",
-     "Cross Fell",
-     "the Bracken Lows",
      "the Yarrow Delfs",
+     "the Cold Graves",
      "the Fallow Hills",
-     "the Cold Graves"
+     "Cross Fell",
+     "Frost Hollows",
+     "the Hild Seams"
     ],
     "general": "site/healer"
    }
@@ -21535,13 +22220,15 @@
      "heath",
      "highland",
      "hills",
-     "plain"
+     "plain",
+     "snow"
     ],
     "landsForExample": [
      "Sable Lea",
-     "Cross Mead",
      "Sable Mead",
+     "Hoar Field",
      "the Field of Weir",
+     "Cross Mead",
      "the Fallow Furlongs"
     ],
     "general": "site/healer"
@@ -21556,8 +22243,8 @@
     "what": "A healer: Health is restored here, at a price.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
-     "Ferry: A rope, a flat boat, and a man who does not take coin."
+     "Ferry: A rope, a flat boat, and a man who does not take coin.",
+     "Ice road: The lake is the road until spring, and spring has a say."
     ],
     "grounds": [
      "farmland",
@@ -21567,12 +22254,12 @@
      "snow"
     ],
     "landsForExample": [
+     "Yew Sound",
+     "the Winter Road",
      "the Stonebourne Ice",
-     "the Sedge Levels",
-     "the Briar Shore",
-     "the Ash Reaches",
+     "the Arn Ice",
      "Hild’s Ice",
-     "the Arn Ice"
+     "the Ash Reaches"
     ],
     "general": "site/healer"
    }
@@ -21592,18 +22279,16 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
-     "plain",
-     "waste"
+     "plain"
     ],
     "landsForExample": [
      "Grey Heath",
-     "Fallow Moor",
-     "Whin Down",
      "the Wych Hursts",
-     "Hazel Chase",
+     "Elm Frith",
+     "Dry Common",
+     "Whin Down",
      "Hawk Forest"
     ],
     "general": "site/healer"
@@ -22011,20 +22696,18 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
-     "marsh",
      "plain",
      "snow",
      "waste"
     ],
     "landsForExample": [
-     "North Wardlands",
+     "the Marrowall March",
+     "the Cross Marches",
+     "the Flintpale Watch",
      "the Redward March",
      "the Stoneward Pale",
-     "the Flintpale Watch",
-     "the Cross Marches",
-     "the Cragpale Watch"
+     "the Ironwall March"
     ],
     "general": "site/rest"
    }
@@ -22044,19 +22727,18 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
      "plain",
      "waste"
     ],
     "landsForExample": [
+     "Saint Cuthred’s Mile",
      "Red Abbeylands",
      "the Way of Ashes",
-     "Saint Wystan’s Mile",
-     "Gorsecross Way",
      "Saint Wystan’s Way",
-     "Saint Edmund’s Way"
+     "Saint Wystan’s Mile",
+     "the Widow Glebe"
     ],
     "general": "site/rest"
    }
@@ -22070,8 +22752,8 @@
     "what": "A place to rest: A roof and a fire.",
     "family": "ruin",
     "kindsOfLand": [
-     "Old road: Built by an empire nobody remembers, and still the straightest thing for miles.",
-     "Fallen hall: The roof fell in. The watch was never stood down."
+     "Fallen hall: The roof fell in. The watch was never stood down.",
+     "Old road: Built by an empire nobody remembers, and still the straightest thing for miles."
     ],
     "grounds": [
      "farmland",
@@ -22085,12 +22767,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Boar Street",
-     "the Birch Street",
-     "the Old Oak Road",
-     "the Hawk Mile",
+     "the Briar Weald",
      "the Rust Street",
-     "Thorn Edge"
+     "Hale Causeway",
+     "the Wych Straight",
+     "the Old Oak Road",
+     "the Old Fern Road"
     ],
     "general": "site/rest"
    }
@@ -22110,18 +22792,18 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
-     "plain"
+     "plain",
+     "waste"
     ],
     "landsForExample": [
-     "Ormbrook Fields",
-     "Greymouth Fields",
-     "the Ravengate Liberty",
+     "Widowborough Hundred",
+     "Lychbury Hundred",
+     "the Orrangate Shire",
      "the Lychbridge Shire",
-     "Yarrowstow Fields",
-     "the Orrangate Shire"
+     "the Vale of Stagbridge",
+     "the Ravengate Liberty"
     ],
     "general": "site/rest"
    }
@@ -22138,20 +22820,19 @@
      "Standing stones: Nobody knows who raised them. Everybody knows not to count them."
     ],
     "grounds": [
-     "forest",
+     "farmland",
      "heath",
+     "highland",
      "hills",
-     "marsh",
      "plain",
      "snow",
      "waste"
     ],
     "landsForExample": [
+     "the Bleak Sisters",
      "the North Sisters",
      "the Dry Stones",
-     "the Widow Teeth",
-     "Cinder Barrows",
-     "the Bleak Sisters"
+     "Cinder Barrows"
     ],
     "general": "site/rest"
    }
@@ -22169,17 +22850,17 @@
      "Mine: The silver ran out. The digging did not."
     ],
     "grounds": [
-     "forest",
      "highland",
      "hills",
+     "plain",
      "snow"
     ],
     "landsForExample": [
      "the Cold Graves",
-     "the Bracken Lows",
+     "Cross Fell",
      "Frost Hollows",
      "the Hild Seams",
-     "Cross Fell",
+     "the Fallow Hills",
      "the Yarrow Delfs"
     ],
     "general": "site/rest"
@@ -22206,11 +22887,12 @@
      "snow"
     ],
     "landsForExample": [
-     "Sable Lea",
-     "the Fallow Furlongs",
-     "Sable Mead",
+     "Hoar Field",
      "the Field of Weir",
-     "Cross Mead"
+     "Cross Mead",
+     "Sable Lea",
+     "Sable Mead",
+     "the Fallow Furlongs"
     ],
     "general": "site/rest"
    }
@@ -22228,18 +22910,18 @@
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
+     "farmland",
      "forest",
      "marsh",
-     "plain",
      "snow"
     ],
     "landsForExample": [
-     "Hild’s Ice",
-     "the Winter Road",
-     "the Glass Mile",
-     "the Arn Ice",
      "the Hoar Floes",
-     "Yew Sound"
+     "the Winter Road",
+     "the Stonebourne Ice",
+     "the Sedge Levels",
+     "the Ash Reaches",
+     "the Briar Shore"
     ],
     "general": "site/rest"
    }
@@ -22259,19 +22941,18 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
      "plain",
      "waste"
     ],
     "landsForExample": [
+     "Grey Heath",
+     "the Wych Hursts",
+     "Elm Frith",
      "Whin Down",
      "Fallow Moor",
-     "Hazel Chase",
-     "Hawk Forest",
-     "the Wych Hursts",
-     "Grey Heath"
+     "Hawk Forest"
     ],
     "general": "site/rest"
    }
@@ -22297,11 +22978,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Marrowall March",
-     "the Stoneward Pale",
      "the Flintpale Watch",
      "the Cross Marches",
-     "North Wardlands"
+     "the Stoneward Pale",
+     "the Marrowall March",
+     "the Ironwall March",
+     "the Redward March"
     ],
     "general": "site/shrine"
    }
@@ -22328,11 +23010,11 @@
     ],
     "landsForExample": [
      "the Way of Saint Orran",
-     "Saint Wystan’s Mile",
-     "Gorsecross Way",
-     "Red Abbeylands",
+     "the Way of Ashes",
+     "the Widow Glebe",
      "Saint Wystan’s Way",
-     "the Widow Glebe"
+     "Saint Edmund’s Way",
+     "Gorsecross Way"
     ],
     "general": "site/shrine"
    }
@@ -22353,7 +23035,6 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
      "plain",
@@ -22361,12 +23042,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Birch Street",
-     "the Wych Straight",
-     "the Old Fern Road",
-     "the Lych Mile",
+     "the Rust Street",
+     "the Fern Mile",
      "Hale Causeway",
-     "the Briar Straight"
+     "the Briar Straight",
+     "the Hawk Mile",
+     "the Old Boar Road"
     ],
     "general": "site/shrine"
    }
@@ -22386,6 +23067,7 @@
      "farmland",
      "forest",
      "heath",
+     "highland",
      "hills",
      "marsh",
      "plain",
@@ -22393,11 +23075,11 @@
     ],
     "landsForExample": [
      "the Ravengate Liberty",
-     "Widowborough Hundred",
      "Greymouth Fields",
-     "the Lychbridge Shire",
      "the Orrangate Shire",
-     "Kettlehaven Hundred"
+     "the Hollowbridge Liberty",
+     "Kettlehaven Hundred",
+     "the Vale of Brackmouth"
     ],
     "general": "site/shrine"
    }
@@ -22414,18 +23096,15 @@
      "Standing stones: Nobody knows who raised them. Everybody knows not to count them."
     ],
     "grounds": [
-     "forest",
+     "farmland",
      "heath",
-     "hills",
-     "marsh",
      "plain",
-     "snow",
      "waste"
     ],
     "landsForExample": [
-     "the Dry Stones",
      "the Bleak Sisters",
-     "the North Sisters"
+     "the Dry Stones",
+     "Cinder Barrows"
     ],
     "general": "site/shrine"
    }
@@ -22442,13 +23121,15 @@
      "Mine: The silver ran out. The digging did not."
     ],
     "grounds": [
+     "forest",
      "highland",
-     "hills"
+     "hills",
+     "plain"
     ],
     "landsForExample": [
-     "the Fallow Hills",
      "the Hild Seams",
-     "the Yarrow Delfs"
+     "the Yarrow Delfs",
+     "the Fallow Hills"
     ],
     "general": "site/shrine"
    }
@@ -22474,11 +23155,11 @@
      "snow"
     ],
     "landsForExample": [
-     "Sable Lea",
-     "Cross Mead",
      "the Fallow Furlongs",
-     "Sable Mead",
-     "the Field of Weir"
+     "Sable Lea",
+     "the Field of Weir",
+     "Cross Mead",
+     "Sable Mead"
     ],
     "general": "site/shrine"
    }
@@ -22502,9 +23183,10 @@
      "plain"
     ],
     "landsForExample": [
-     "the Ash Reaches",
-     "the Briar Shore",
      "the Sedge Levels",
+     "the Ash Reaches",
+     "Yew Sound",
+     "the Briar Shore",
      "the Winter Road"
     ],
     "general": "site/shrine"
@@ -22525,19 +23207,17 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
-     "plain",
-     "waste"
+     "plain"
     ],
     "landsForExample": [
      "Grey Heath",
-     "Whin Down",
-     "the Wych Hursts",
      "Hawk Forest",
-     "Dry Common",
-     "Fallow Moor"
+     "Hazel Chase",
+     "the Wych Hursts",
+     "Elm Frith",
+     "Dry Common"
     ],
     "general": "site/shrine"
    }
@@ -22563,11 +23243,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Marrowall March",
      "the Stoneward Pale",
-     "the Flintpale Watch",
      "the Cross Marches",
-     "North Wardlands"
+     "North Wardlands",
+     "the Marrowall March",
+     "the Flintpale Watch",
+     "the Redward March"
     ],
     "general": "site/smith"
    }
@@ -22592,12 +23273,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Way of Saint Orran",
-     "Red Abbeylands",
+     "Saint Cuthred’s Mile",
+     "the Widow Glebe",
      "Saint Wystan’s Way",
+     "the Way of Ashes",
      "Saint Edmund’s Way",
-     "Saint Wystan’s Mile",
-     "the Widow Glebe"
+     "Gorsecross Way"
     ],
     "general": "site/smith"
    }
@@ -22626,12 +23307,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Birch Street",
-     "the Wych Straight",
-     "the Hawk Mile",
-     "Cinder Causeway",
      "the Old Fern Road",
-     "the Fern Mile"
+     "the Hawk Mile",
+     "the Rust Street",
+     "the Wych Straight",
+     "the Birch Street",
+     "the Lych Mile"
     ],
     "general": "site/smith"
    }
@@ -22657,12 +23338,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Widowborough Hundred",
+     "Yarrowstow Fields",
+     "the Vale of Stagbridge",
+     "the Orrangate Shire",
      "Greymouth Fields",
      "the Lychbridge Shire",
-     "Kettlehaven Hundred",
-     "Lychbury Hundred",
-     "the Hollowbridge Liberty"
+     "the Vale of Brackmouth"
     ],
     "general": "site/smith"
    }
@@ -22679,16 +23360,15 @@
      "Standing stones: Nobody knows who raised them. Everybody knows not to count them."
     ],
     "grounds": [
+     "farmland",
      "heath",
-     "hills",
-     "marsh",
      "plain",
-     "snow"
+     "waste"
     ],
     "landsForExample": [
-     "the Bleak Sisters",
-     "the North Sisters",
-     "the Dry Stones"
+     "Cinder Barrows",
+     "the Dry Stones",
+     "the Bleak Sisters"
     ],
     "general": "site/smith"
    }
@@ -22705,12 +23385,14 @@
      "Mine: The silver ran out. The digging did not."
     ],
     "grounds": [
+     "forest",
      "highland",
-     "hills"
+     "hills",
+     "plain"
     ],
     "landsForExample": [
-     "the Yarrow Delfs",
      "the Hild Seams",
+     "the Yarrow Delfs",
      "the Fallow Hills"
     ],
     "general": "site/smith"
@@ -22736,11 +23418,11 @@
      "plain"
     ],
     "landsForExample": [
-     "Sable Mead",
-     "Cross Mead",
      "Sable Lea",
+     "Cross Mead",
+     "the Fallow Furlongs",
      "the Field of Weir",
-     "the Fallow Furlongs"
+     "Sable Mead"
     ],
     "general": "site/smith"
    }
@@ -22760,13 +23442,15 @@
     "grounds": [
      "farmland",
      "forest",
-     "marsh"
+     "marsh",
+     "plain"
     ],
     "landsForExample": [
-     "the Sedge Levels",
+     "the Briar Shore",
      "the Ash Reaches",
-     "the Winter Road",
-     "the Briar Shore"
+     "the Sedge Levels",
+     "Yew Sound",
+     "the Winter Road"
     ],
     "general": "site/smith"
    }
@@ -22789,16 +23473,15 @@
      "highland",
      "hills",
      "marsh",
-     "plain",
-     "waste"
+     "plain"
     ],
     "landsForExample": [
      "Grey Heath",
+     "Hazel Chase",
+     "Dry Common",
      "the Wych Hursts",
      "Elm Frith",
-     "Fallow Moor",
-     "Hawk Forest",
-     "Dry Common"
+     "Hawk Forest"
     ],
     "general": "site/smith"
    }
@@ -22978,20 +23661,17 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
-     "marsh",
      "plain",
-     "snow",
      "waste"
     ],
     "landsForExample": [
      "North Wardlands",
-     "the Redward March",
      "the Marrowall March",
      "the Stoneward Pale",
+     "the Cross Marches",
      "the Flintpale Watch",
-     "the Ironwall March"
+     "the Redward March"
     ],
     "general": "site/trader"
    }
@@ -23012,16 +23692,15 @@
      "forest",
      "heath",
      "hills",
-     "plain",
-     "waste"
+     "plain"
     ],
     "landsForExample": [
-     "Saint Wystan’s Mile",
-     "Red Abbeylands",
-     "the Widow Glebe",
+     "Gorsecross Way",
+     "the Way of Saint Orran",
      "Saint Cuthred’s Mile",
-     "the Way of Ashes",
-     "the Way of Saint Orran"
+     "Red Abbeylands",
+     "Saint Wystan’s Mile",
+     "the Way of Ashes"
     ],
     "general": "site/trader"
    }
@@ -23035,14 +23714,12 @@
     "what": "A trader: Wares are bought and sold here.",
     "family": "ruin",
     "kindsOfLand": [
-     "Old road: Built by an empire nobody remembers, and still the straightest thing for miles.",
-     "Fallen hall: The roof fell in. The watch was never stood down."
+     "Old road: Built by an empire nobody remembers, and still the straightest thing for miles."
     ],
     "grounds": [
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
      "plain",
@@ -23050,12 +23727,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Boar Street",
-     "the Birch Street",
+     "the Fern Mile",
+     "Hale Causeway",
+     "the Wych Straight",
      "the Old Oak Road",
-     "Thorn Edge",
-     "Cinder Causeway",
-     "the Fern Mile"
+     "the Briar Straight",
+     "the Lych Mile"
     ],
     "general": "site/trader"
    }
@@ -23082,12 +23759,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Ravengate Liberty",
      "Widowborough Hundred",
-     "Ormbrook Fields",
      "Greymouth Fields",
+     "Kettlehaven Hundred",
      "the Vale of Stagbridge",
-     "Yarrowstow Fields"
+     "the Orrangate Shire",
+     "the Hollowbridge Liberty"
     ],
     "general": "site/trader"
    }
@@ -23104,16 +23781,15 @@
      "Standing stones: Nobody knows who raised them. Everybody knows not to count them."
     ],
     "grounds": [
+     "farmland",
      "heath",
-     "hills",
      "plain",
-     "snow",
      "waste"
     ],
     "landsForExample": [
-     "the North Sisters",
-     "the Dry Stones",
-     "the Bleak Sisters"
+     "Cinder Barrows",
+     "the Bleak Sisters",
+     "the Dry Stones"
     ],
     "general": "site/trader"
    }
@@ -23127,13 +23803,20 @@
     "what": "A trader: Wares are bought and sold here.",
     "family": "under",
     "kindsOfLand": [
-     "Mine: The silver ran out. The digging did not."
+     "Mine: The silver ran out. The digging did not.",
+     "Catacomb: Six hundred years of the faithful, shelved, and not all of them resting."
     ],
     "grounds": [
-     "hills"
+     "highland",
+     "hills",
+     "plain",
+     "snow"
     ],
     "landsForExample": [
-     "the Fallow Hills"
+     "Cross Fell",
+     "Frost Hollows",
+     "the Hild Seams",
+     "the Yarrow Delfs"
     ],
     "general": "site/trader"
    }
@@ -23152,19 +23835,12 @@
     "grounds": [
      "farmland",
      "forest",
-     "heath",
-     "highland",
-     "hills",
-     "plain",
-     "snow"
+     "plain"
     ],
     "landsForExample": [
-     "Hoar Field",
-     "Sable Mead",
-     "the Field of Weir",
      "the Fallow Furlongs",
      "Sable Lea",
-     "Cross Mead"
+     "Sable Mead"
     ],
     "general": "site/trader"
    }
@@ -23178,23 +23854,22 @@
     "what": "A trader: Wares are bought and sold here.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
-     "Ferry: A rope, a flat boat, and a man who does not take coin."
+     "Ferry: A rope, a flat boat, and a man who does not take coin.",
+     "Ice road: The lake is the road until spring, and spring has a say."
     ],
     "grounds": [
      "farmland",
      "forest",
-     "marsh",
      "plain",
      "snow"
     ],
     "landsForExample": [
-     "the Winter Road",
-     "the Stonebourne Ice",
-     "Hild’s Ice",
-     "the Hoar Floes",
+     "the Ash Reaches",
      "the Sedge Levels",
-     "the Ash Reaches"
+     "Yew Sound",
+     "the Briar Shore",
+     "the Winter Road",
+     "the Arn Ice"
     ],
     "general": "site/trader"
    }
@@ -23216,15 +23891,16 @@
      "heath",
      "highland",
      "hills",
-     "plain"
+     "plain",
+     "waste"
     ],
     "landsForExample": [
      "Whin Down",
-     "Dry Common",
+     "Hawk Forest",
      "Fallow Moor",
-     "the Wych Hursts",
+     "Hazel Chase",
      "Elm Frith",
-     "Hazel Chase"
+     "Dry Common"
     ],
     "general": "site/trader"
    }
@@ -23250,10 +23926,11 @@
      "waste"
     ],
     "landsForExample": [
-     "North Wardlands",
      "the Flintpale Watch",
-     "the Cross Marches",
      "the Marrowall March",
+     "the Redward March",
+     "the Cross Marches",
+     "North Wardlands",
      "the Stoneward Pale"
     ],
     "general": "site/trainer"
@@ -23275,17 +23952,15 @@
      "forest",
      "heath",
      "hills",
-     "marsh",
-     "plain",
-     "waste"
+     "plain"
     ],
     "landsForExample": [
-     "Saint Wystan’s Mile",
+     "the Way of Saint Orran",
      "Saint Cuthred’s Mile",
      "Red Abbeylands",
-     "Saint Wystan’s Way",
-     "the Widow Glebe",
-     "Saint Edmund’s Way"
+     "Saint Wystan’s Mile",
+     "the Way of Ashes",
+     "Gorsecross Way"
     ],
     "general": "site/trainer"
    }
@@ -23305,20 +23980,18 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
      "plain",
-     "snow",
      "waste"
     ],
     "landsForExample": [
-     "the Boar Street",
-     "the Birch Street",
-     "the Hawk Mile",
+     "the Lych Mile",
      "the Old Boar Road",
      "the Old Fern Road",
-     "Salt Causeway"
+     "the Wych Straight",
+     "the Birch Street",
+     "the Boar Street"
     ],
     "general": "site/trainer"
    }
@@ -23338,17 +24011,17 @@
      "farmland",
      "forest",
      "heath",
-     "highland",
      "hills",
      "marsh",
-     "plain"
+     "plain",
+     "waste"
     ],
     "landsForExample": [
-     "Ormbrook Fields",
-     "the Vale of Brackmouth",
-     "the Ravengate Liberty",
-     "Greymouth Fields",
      "the Vale of Stagbridge",
+     "the Lychbridge Shire",
+     "the Ravengate Liberty",
+     "the Vale of Brackmouth",
+     "Ormbrook Fields",
      "the Hollowbridge Liberty"
     ],
     "general": "site/trainer"
@@ -23366,14 +24039,14 @@
      "Standing stones: Nobody knows who raised them. Everybody knows not to count them."
     ],
     "grounds": [
+     "farmland",
      "heath",
-     "plain",
-     "snow"
+     "waste"
     ],
     "landsForExample": [
-     "the Bleak Sisters",
      "the Dry Stones",
-     "the North Sisters"
+     "the Bleak Sisters",
+     "Cinder Barrows"
     ],
     "general": "site/trainer"
    }
@@ -23392,14 +24065,12 @@
     "grounds": [
      "farmland",
      "forest",
-     "hills",
      "plain"
     ],
     "landsForExample": [
-     "Cross Mead",
+     "Sable Mead",
      "Sable Lea",
-     "the Fallow Furlongs",
-     "Sable Mead"
+     "the Fallow Furlongs"
     ],
     "general": "site/trainer"
    }
@@ -23413,19 +24084,19 @@
     "what": "A trainer: Cards are taught and bettered here.",
     "family": "water",
     "kindsOfLand": [
+     "Ice road: The lake is the road until spring, and spring has a say.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
      "farmland",
      "forest",
-     "marsh",
      "plain"
     ],
     "landsForExample": [
+     "the Winter Road",
+     "the Ash Reaches",
      "the Briar Shore",
-     "the Sedge Levels",
-     "Yew Sound",
-     "the Ash Reaches"
+     "the Sedge Levels"
     ],
     "general": "site/trainer"
    }
@@ -23445,15 +24116,18 @@
      "farmland",
      "forest",
      "heath",
+     "highland",
      "hills",
-     "plain"
+     "plain",
+     "waste"
     ],
     "landsForExample": [
      "Grey Heath",
-     "Elm Frith",
-     "Hawk Forest",
-     "Dry Common",
-     "Hazel Chase"
+     "Fallow Moor",
+     "the Wych Hursts",
+     "Whin Down",
+     "Hazel Chase",
+     "Elm Frith"
     ],
     "general": "site/trainer"
    }

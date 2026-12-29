@@ -6,5 +6,6 @@
   "executioner": ["Bartol", "Cibor", "Dobrin", "Gorin", "Hadamar", "Lazar", "Meinrad", "Radu", "Volkmar", "Zavid", "Hemma", "Hersent"],
   "crone": ["Agda", "Bertrade", "Cunza", "Dhuoda", "Ermelind", "Gisla", "Ingund", "Mahaut", "Odila", "Richenza", "Sunnhild", "Tetta"],
   "sergeant": ["Arnulf", "Brunward", "Cuno", "Dankrad", "Eberwin", "Folkwin", "Gerlach", "Hartmud", "Lienhard", "Marbod", "Reinmar", "Wigand"],
-  "deserter": ["Anno", "Bero", "Cado", "Durand", "Evrard", "Folmar", "Gilo", "Hamo", "Imbert", "Lando", "Manno", "Otker"]
+  "deserter": ["Anno", "Bero", "Cado", "Durand", "Evrard", "Folmar", "Gilo", "Hamo", "Imbert", "Lando", "Manno", "Otker"],
+  "boundswalker": ["Aldo", "Bertil", "Cosmas", "Detmar", "Eloy", "Frowin", "Gisbert", "Humbert", "Isarn", "Lambert", "Odger", "Wibald"]
 }

@@ -131,7 +131,6 @@
 .gv .spoil > b { display: block; font: 600 9.5px/1.25 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); } .gv .spoil b .nm { font: 800 15px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; } .gv .spoil .sl { display: block; font: 400 13px/1.3 'Spectral', serif; color: var(--text); } .gv .spoil .sl b { display: inline; font-weight: 600; color: var(--acc2); white-space: nowrap; } .gv .spoil .sl .nm { font-size: 1.2em; }
 .gv .spoil .meter { display: block; height: 6px; margin: 0 1px 7px; background: #07080a; box-shadow: 0 0 0 1px #5d4d2f; } .gv .spoil .meter i { display: block; height: 100%; background: var(--acc2); transition: width .25s ease-out; }
 .gv .spoil.done { border-left-color: var(--goodd); } .gv .spoil.done b, .gv .spoil.done .sl { color: var(--good); } .gv .spoil.done .meter i { background: var(--goodd); }
-.gv .cw .tag.stay { background: none; border: 0; padding: 0; bottom: -17px; } .gv .spoil.stays { position: static; width: auto; display: flex; align-items: baseline; gap: 9px; margin: 0; padding: 4px 10px 5px; } .gv .spoil.stays .sl { color: var(--muted); }
 .gv .gv-fdeck { position: absolute; z-index: 5; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 9px; } .gv .gv-fdeck .t-label { display: block; text-align: right; line-height: 1.2; white-space: nowrap; margin-bottom: 2px; } .gv .gv-fdeck .t-label b { display: block; font: 800 22px/1 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; color: var(--title); }
 .gv .gv-fdeck:hover .kit-back { opacity: 1; } .gv .gv-fdeck:hover .t-label { color: var(--acc2); }
 /* the cards the enemy has at hand, above the enemy's deck; and where each card on the table comes from */
@@ -210,3 +209,16 @@
 .gv .fleep p { margin: 0 auto; max-width: 52ch; color: var(--muted); font-size: 16px; line-height: 1.4; } .gv .fleep p .nm { color: var(--title); } .gv .fleep p.why { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--dim); }
 .gv .fleep .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; align-items: start; } .gv .fleep .way p { margin-top: 11px; font-size: 15px; line-height: 1.38; text-align: left; color: var(--text); }
 .gv .fleep .way .stake { margin-top: 12px; font-size: 16px; color: var(--title); text-align: left; } .gv .fleep .way .stake .val b { font-size: 1.5em; color: var(--acc2); } .gv .fleep .way .stake + p { margin-top: 6px; color: var(--muted); }
+
+/* ---- Stance, Falters, Stays ----
+   The plate of the Stance beside the sum of the round: it may run over two lines, and it takes the orange of a condition that holds (kit.css,
+   .cw.lit) while ending the round now would make the Stance effect happen. The Guard a Stance will add stands in that orange in the corner of
+   your Guard. The last card you played is marked in the list of what you played. */
+.gv .fxc.stance { height: auto; min-height: 28px; max-width: 100%; white-space: normal; line-height: 1.35; padding: 6px 9px 5px 7px; border-left-color: #6fb3ab; } .gv .fxc.stance > span { min-width: 0; } .gv .fxc.stance b { line-height: 1; }
+.gv .fxc.stance.lit { border-color: #f59c2f; border-left-color: #f59c2f; box-shadow: 0 0 0 1px var(--edge), 0 0 11px 2px rgba(255, 128, 24, .55); color: #ffe6c4; } .gv .fxc.stance.lit b { color: #ffb14f; } .gv .fxc.stance.bad { border-left-color: #b5463d; }
+.gv .gv-sum .tk.grd { position: relative; } .gv .gv-sum .tk.grd .stp { position: absolute; top: 5px; right: 7px; font: 800 19px/1 var(--numc); font-feature-settings: 'lnum' 1; font-style: normal; color: #ffa63f; text-shadow: 0 0 8px rgba(255, 128, 24, .5); }
+.gv .gv-played .mini.last > span:first-of-type::before { content: 'Last · '; color: var(--muted); } .gv .gv-played .mini.last.lit { border-color: #f59c2f; box-shadow: 0 0 0 1px var(--edge), 0 0 9px 1px rgba(255, 128, 24, .55); } .gv .gv-played .mini.last.lit > span:first-of-type::before { color: #ffb14f; }
+.gv .pop.word.stance { color: #ffb14f; font-size: 17px; }
+.gv .cw .tag.fal { background: #86bf92; box-shadow: inset 0 0 0 1px #c3e6ca; }   /* an attack that has faltered */
+/* the rule between this round's cards and the card of next round stays below the two headings, so that it does not run through them where the row is one card wide */
+.gv .prep::before { top: -5px; height: calc(304px * var(--ps) + 5px); }

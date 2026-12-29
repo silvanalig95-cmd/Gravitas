@@ -12,6 +12,8 @@ const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', mak
   penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds **The Scourge** to your deck' } },
   huntsman: { follower: 'hound' }, executioner: { trait: 'the-hood', make: { name: 'The Hood', kind: 'calling', line: 'Nobody has ever asked him to take it off.', text: 'Adds **The Hood** to your deck' } }, crone: { trait: 'the-sight', make: { name: 'The Sight', kind: 'calling', line: 'She has watched this before, from further off.', text: 'Adds **I Saw This** to your deck' } },
   sergeant: { trait: 'drilled', make: { name: 'Drilled', kind: 'calling', line: 'Twenty years of the same six orders.', text: 'Adds **The Front Rank** to your deck' } }, deserter: { trait: 'scarred', make: { name: 'Scarred', kind: 'calling', line: 'This? This is not the worst one.', text: 'Adds **Seen Worse** to your deck' } } };
+// the ninth starting character: the Bounds-Walker, with the school of Stance (the first playtest of design/cards/next)
+HEROES.push('boundswalker'); OWN.boundswalker = { gear: 'marking-staff', make: { name: 'Marking Staff', slot: 'hand', tier: 1, price: 20, line: 'A notch for every parish he has walked.', text: 'Adds **The Marking Staff** to your deck' } };
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 

@@ -387,8 +387,8 @@ ways as it did before.
 Optional as well, given at mount or set later on the view: `state(site)` → what has become of a site dealt with (see “Coming back”);
 `dress(side, site)` → the page sets its own signs into the panel after it is written. `describe(site)` may give `banner`: the html of a
 picture of the place. It lies behind the name of the site, always: across the whole head of the panel, clear in its upper half and
-fading downward into the panel; the head is taller for it (a fifth of the window's height, between 156px and 228px) and the name stands at its foot, with the small line
-over the name on a dark plate.
+fading downward into the panel; the head is taller for it (a fifth of the window's height, between 156px and 228px) and the name stands at its foot, low, where the picture fades into the panel. The small line
+stands close over the name, without a frame, in a light tone with a dark halo; the symbol is centred on the block of line, name and kind.
 Height and fades are four variables on `.mv-side` in map-view.css (`--mv-pic-h`, `--mv-pic-o`, `--mv-pic-side`, `--mv-pic-down`). Without a picture the head is as it was.
 Which picture a place shows is the page's matter (`ui/README.md`, “Pictures of places, people and screens”). In the game the signs of the
 kinds are the kit's (`Kit.kinds`), so the map and every list show one shape for one kind; the shapes in map-view.js stay for a page

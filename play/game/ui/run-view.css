@@ -317,3 +317,4 @@
 /* In a run: the personal name, and what the character is after it in small letters. */
 .t-name .what { font: italic 400 .82em/1.1 'Spectral', serif; letter-spacing: .01em; text-transform: none; color: var(--muted); }
 .rv-side .who .what { display: block; margin-top: 3px; font-size: 14px; }
+

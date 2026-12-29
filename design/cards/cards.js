@@ -118,11 +118,11 @@ const RATES = {
 //    from where a mythic comes from, how what lifts a burden, note, and the engine's own fields: unplayed, onDraw, thrown, cheaper, needs, needsText, wants.
 const SCHOOLS = {}, CARDS = {}, ORDER = [];
 const POOLS = { common: 1, mythic: 1, bound: 1, burden: 1 };
-const BOLD = /Once in a fight|Used up|Follow-up|Unplayed|Thrown|\bHeld\b|\bHex\b|Weakened|\bBleed\b|\bFear\b|\bSpoil\b|\bGoad\b|\bBackstab\b|\bArmour\b|\bHeavy\b|\bUnmarked\b|\bOrders?\b|(?<!Broken )\bOaths?\b|\bFoul\b|\bOpen\b|\bLitany\b|\bBlood(?= \[)|\bRaw\b|\bSteel(?=:)|\bKnown\b|\bRead(?=:)|(?<=have )Read\b|\bStalled\b|Wind-up/g;
+const BOLD = /Once in a fight|Used up|Follow-up|Unplayed|Thrown|\bHeld\b|\bHex\b|Weakened|\bBleed\b|\bFear\b|\bSpoil\b|\bGoad\b|\bBackstab\b|\bArmour\b|\bHeavy\b|\bUnmarked\b|\bOrders?\b|(?<!Broken )\bOaths?\b|\bFoul\b|\bOpen\b|\bLitany\b|\bBlood(?= \[)|\bRaw\b|\bSteel(?=:)|\bKnown\b|\bRead(?=:)|(?<=have )Read\b|\bStalled\b|Wind-up|\bStance\b/g;
 const TRAITS = { held: /(^|[.:] )Held\./, once: /Once in a fight\./, used: /Used up\./, oath: /^Oath\./, foul: /^Foul\./, litany: /Litany( \[\d+\])?\./, opening: /Begins every fight in your hand\./ };
 const traitsOf = t => Object.keys(TRAITS).filter(k => TRAITS[k].test(t));
 const bold = t => t.replace(BOLD, m => '**' + m + '**');
-const ENGINE = ['traits', 'unplayed', 'onDraw', 'thrown', 'cheaper', 'costAll', 'spares', 'foeHealth', 'needs', 'needsText', 'forbids', 'wants'];
+const ENGINE = ['traits', 'unplayed', 'onDraw', 'thrown', 'cheaper', 'costAll', 'spares', 'foeHealth', 'needs', 'needsText', 'forbids', 'wants', 'stance'];
 function c(where, id, name, type, tier, cost, text, fx, up, o) { o = o || {};
   if (CARDS[id]) throw new Error('card id used twice: ' + id);
   const card = { id, name, type, tier: where === 'burden' ? null : tier, cost, school: where };
@@ -855,6 +855,44 @@ c('tempo', 'openbook', 'An Open Book', 'trick', 3, 0, 'Once in a fight. For the 
   ['Once in a fight. Begins every fight in your hand. For the rest of the fight, you see the cards the enemy will play next round, and you have Read every round.', null],
   { f: 'The boy king at Brackmouth wants High Hall, and it is written all over him.' });
 
+// ---- THE FENCING LOFT -----------------------------------------------------------------------------------------------
+// The first school of design/cards/next. A card may carry `stance`: effects that happen when you end the round, if it is the last card you played (play/game/EFFECTS.md).
+KEYWORDS.stance = { name: 'Stance', home: 'loft', re: '\\bStance\\b', rule: 'A Stance effect happens when you end the round, before the enemy’s cards take effect, and only if the card is the last card you played in that round.' };
+school('loft', { name: 'The Fencing Loft', attr: 'finesse', keyword: 'stance', first: 'loft',
+  line: 'Cards with a second effect that happens only if they are the last card you play in the round.',
+  plays: 'A Stance effect happens when you end the round, before the enemy’s cards take effect, and only on the last card you played. So each round you choose the card to end on: one that protects you now, or one that makes your next round better. The order of the other cards does not matter. Some cards are stronger if a Stance effect happened last round. Finesse raises the Guard each of your cards gives.',
+  beats: 'Weak against: enemies that play several attacks in a round, because only 1 Stance effect happens each round. A hand with several Stance cards uses only one of them. Places that limit how many cards you may play. The school cannot heal and has few cards that deal high damage.',
+  with: [['quick', 'A Thousand Cuts always has a cheap card left over to end on, and the Stance pays for the Guard that school does not have.'], ['counter', 'The Wall wants to lose no Health. A Stance is Guard, or less damage, on top of the card you would have played.']],
+  against: ['nerve', 'Cold Nerve wants cards left in the hand and pays for them there. The Loft wants the one good card played last, not kept.'],
+  change: 'New. It takes the idea of the Fencing School from the list of schools not built, and leaves out cards that only set a stance: here every card is a card, and the order is the stance.' });
+c('loft', 'lo_high', 'High Guard', 'guard', 0, 1, 'Gain {g7} Guard. Stance: gain {g4} more Guard.', [['guard', 7]], ['Gain {g9} Guard. Stance: gain {g6} more Guard.', [['guard', 9]], { stance: [['guard', 6]] }], { stance: [['guard', 4]], cond: true });
+c('loft', 'lo_point', 'Long Point', 'attack', 0, 1, 'Deal {a7}. Stance: the enemy deals [6] less damage this round.', [['hit', 7]],
+  ['Deal {a9}. Stance: the enemy deals [8] less damage this round.', [['hit', 9]], { stance: [['cut', 8]] }], { stance: [['cut', 6]], cond: true });
+c('loft', 'lo_half', 'Half Step', 'trick', 0, 0, 'Draw [1] card. Stance: gain {g4} Guard.', [['draw', 1]], ['Draw [1] card. Stance: gain {g4} Guard, and next round you draw [1] more card.', null, { stance: [['guard', 4], ['drawNext', 1]] }], { stance: [['guard', 4]], cond: true });
+c('loft', 'lo_low', 'Low Line', 'attack', 0, 1, 'Deal {a7}. Stance: your first attack next round deals [6] more damage.', [['hit', 7]], ['Deal {a9}. Stance: your first attack next round deals [8] more damage.', [['hit', 9]], { stance: [['onceNext', 8]] }], { stance: [['onceNext', 6]], cond: true });
+c('loft', 'lo_plough', 'The Plough', 'guard', 0, 1, 'Gain {g7} Guard. Stance: you begin next round with {g6} Guard.', [['guard', 7]], ['Gain {g7} Guard. Stance: you begin next round with {g6} Guard and draw [1] more card.', null, { stance: [['guardNext', 6], ['drawNext', 1]] }], { stance: [['guardNext', 6]], cond: true });
+c('loft', 'lo_recover', 'Recover', 'guard', 0, 0, 'Gain {g3} Guard. Stance: next round you draw [1] more card.', [['guard', 3]], ['Gain {g5} Guard. Stance: next round you draw [1] more card.', [['guard', 5]]], { stance: [['drawNext', 1]], cond: true });
+c('loft', 'lo_stand', 'Thrust and Stand', 'attack', 0, 2, 'Deal {a17}. Stance: gain {g8} Guard.', [['hit', 17]], ['Deal {a21}. Stance: gain {g10} Guard.', [['hit', 21]], { stance: [['guard', 10]] }], { stance: [['guard', 8]], cond: true });
+c('loft', 'lo_change', 'Change of Line', 'attack', 0, 0, 'Deal {a4}. If a Stance effect happened last round, deal {a8} instead.', [['if', 'stoodLast', [['hit', 8]], [['hit', 4]]]],
+  ['Deal {a4}. If a Stance effect happened last round, deal {a8} instead and draw [1] card.', [['if', 'stoodLast', [['hit', 8], ['draw', 1]], [['hit', 4]]]]], { cond: true });
+// uncommon
+c('loft', 'lo_door', 'Door Guard', 'guard', 1, 1, 'Gain {g9} Guard. Stance: if the enemy attacks this round, the enemy loses [7] Health.', [['guard', 9]], ['Gain {g9} Guard. Stance: the enemy loses [9] Health.', null, { stance: [['lose', 9]] }],
+  { stance: [['if', 'foeAttacks', [['lose', 7]]]], cond: true, f: 'He may come in. It is the coming in that costs.' });
+c('loft', 'lo_talk', 'Let Him Walk', 'trick', 1, 1, 'Draw [2] cards. Stance: next round you have [1] more Effort.', [['draw', 2]], ['Draw [3] cards. Stance: next round you have [1] more Effort.', [['draw', 3]]], { stance: [['effortNext', 1]], cond: true, f: 'He has walked further than you have. Let him.' });
+c('loft', 'lo_blind', 'Blind Side', 'attack', 1, 1, 'Deal {a8}. Stance: the enemy is Weakened this round.', [['hit', 8]], ['Deal {a8}. Stance: the enemy is Weakened this round and next round.', null, { stance: [['weak', 2]] }], { stance: [['weak', 1]], cond: true, f: 'One eye, one step to the left.' });
+c('loft', 'lo_allout', 'All the Way Out', 'attack', 1, 1, 'Deal {a15}. Stance: the enemy deals [6] more damage this round.', [['hit', 15]], ['Deal {a18}. Stance: the enemy deals [6] more damage this round.', [['hit', 18]]],
+  { stance: [['more', 6]], cond: true, note: 'The one Stance you do not want: it asks for another card after it.', f: 'Good reach. Now get back.' });
+c('loft', 'lo_stay', 'Stay in It', 'guard', 1, 1, 'Gain {g10} Guard. If a Stance effect happened last round, draw [1] card.', [['guard', 10], ['if', 'stoodLast', [['draw', 1]]]], ['Gain {g10} Guard. Draw [1] card. If a Stance effect happened last round, draw [2] cards instead.', [['guard', 10], ['if', 'stoodLast', [['draw', 2]], [['draw', 1]]]]], { cond: true, f: 'You were comfortable there. So was he.' });
+c('loft', 'lo_slow', 'The Slow Blade', 'attack', 1, 2, 'Deal {a19}. Stance: the enemy loses [10] Health.', [['hit', 19]], ['Deal {a23}. Stance: the enemy loses [12] Health.', [['hit', 23]], { stance: [['lose', 12]] }], { stance: [['lose', 10]], cond: true, f: 'He saw it. He had time to think about it.' });
+// rare
+c('loft', 'lo_quarrel', 'An Old Quarrel', 'attack', 2, 1, 'Deal {a9}, and [3] more for each Stance effect that has happened in this fight (up to [15] more).', [['hit', [9, 'stances', 3, 15]]], ['Deal {a11}, and [4] more for each Stance effect that has happened in this fight (up to [20] more).', [['hit', [11, 'stances', 4, 20]]]], { cond: true, f: 'The same argument, a little shorter each time.' });
+c('loft', 'lo_nothing', 'Nobody There', 'guard', 2, 1, 'Gain {g5} Guard. Stance: the enemy’s first attack this round deals no damage.', [['guard', 5]], ['Held. Gain {g5} Guard. Stance: the enemy’s first attack this round deals no damage.', null], { stance: [['turn', 'firstOff']], cond: true, f: 'He put his whole back into it.' });
+c('loft', 'lo_habit', 'Good Habits', 'trick', 2, 1, 'Once in a fight. For the rest of the fight, each time a Stance effect happens, gain {g3} Guard, and next round you draw [1] more card.', [['power', 'habit', 3], ['power', 'habitDraw', 1]], { cost: 0 }, { f: 'Ten years of being hit on the same knuckle.' });
+c('loft', 'lo_return', 'The Returning Cut', 'attack', 2, 0, 'Held. Can only be played if a Stance effect happened last round. Deal {a13}.', [['hit', 13]], ['Held. Can only be played if a Stance effect happened last round. Deal {a13}. Stance: gain {g6} Guard.', null, { stance: [['guard', 6]] }], { needs: 'stoodLast', needsText: 'No Stance effect happened last round.', cond: true, f: 'It went past him once already.' });
+// legendary
+c('loft', 'lo_two', 'Grimbald’s Two Guards', 'trick', 3, 0, 'Once in a fight. For the rest of the fight, the Stance effects of the last [2] cards you play each round happen.', [['power', 'stance2', 2]], ['Once in a fight. Begins every fight in your hand. For the rest of the fight, the Stance effects of the last [2] cards you play each round happen.', null], { f: 'Grimbald of Larkwell stood in two places. Men died aiming at one.' });
+c('loft', 'lo_forty', 'The Forty-First Guard', 'guard', 3, 2, 'Gain {g14} Guard. Stance: the enemy’s first attack this round hits the enemy instead of you.', [['guard', 14]], { cost: 1 }, { stance: [['turn', 'reflect']], cond: true, f: 'Aelfwyn of Ormbrook teaches forty. This is the one she keeps.' });
+
 // =====================================================================================================================
 // MYTHICS: in no school and in no offer. Each is one of a kind, is earned by a deed, changes how the run is played,
 // and names its price on the card. `from` says where it comes from, so the world can place it.
@@ -1020,6 +1058,8 @@ c('bound', 'tr_hood', 'The Hood', 'trick', 1, 0, 'The enemy gains {f4} Fear. You
   ['The enemy gains {f4} Fear. Your next attack this round deals [4] more damage. Draw [1] card.', [['fear', 4], ['once', 4], ['draw', 1]]], { bound: { trait: 'The Hood' }, f: 'Nobody has ever asked him to take it off.' });
 c('bound', 'tr_drill', 'The Front Rank', 'companion', 1, 0, 'Gain {c3} Guard. Your next attack this round deals [3] more damage.', [['guard', 3], ['once', 3]],
   ['Gain {c4} Guard. Your next attack this round deals [5] more damage.', [['guard', 4], ['once', 5]]], { bound: { trait: 'Drilled' }, f: 'Six men who do what they are told. Rarer than it sounds.' });
+c('bound', 'tr_markstaff', 'The Marking Staff', 'attack', 1, 1, 'Deal {a7}. Stance: the enemy deals [5] less damage this round.', [['hit', 7]], ['Deal {a9}. Stance: the enemy deals [7] less damage this round.', [['hit', 9]], { stance: [['cut', 7]] }],
+  { stance: [['cut', 5]], cond: true, bound: { gear: 'Marking Staff' }, f: 'A notch for every parish. Three for every argument.' });
 
 // =====================================================================================================================
 // BURDENS: no rarity, no upgrade. Each takes a place in the hand. `how` says what lifts it.
@@ -1063,6 +1103,7 @@ const CARRIES = {
   counter: { type: 'guard', re: 'Unmarked|Guard you have|have \\[\\d+\\] Guard|Guard is not removed|shows an attack|lose more than' },
   company: { type: 'companion', re: 'Order|[Cc]ompanion' },
   tempo: { re: 'Read|Known|Goad|shows no attack|Wind-up|If the enemy attacks|Stalled|next round' },
+  loft: { re: 'Stance' },
 };
 for (const s in CARRIES) SCHOOLS[s].carries = CARRIES[s];
 
@@ -1122,6 +1163,11 @@ const ORIGINS = {
     deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'gash', 'waitopening', 'hound'],
     bad: 'Weak against: the Dead, who cannot Bleed, and enemies that do not attack, because Bleed takes Health from the enemy only when the enemy attacks. If the hound is lost, its card leaves the deck, and that is the best card of this character.' },
 };
+// the ninth: the first character of design/cards/next, here for the playtest of Stance. The proposal pairs the Loft with a school that is not built yet, so this character opens A Thousand Cuts beside it.
+ORIGINS.boundswalker = { name: 'The Bounds-Walker', fig: 'pilgrim', line: 'He knows where every parish ends. He has buried somebody on most of the lines.', body: 24, coin: 8,
+  attr: { might: 2, finesse: 3, wits: 1, will: 3, presence: 1 }, schools: ['loft', 'quick'], own: 'tr_markstaff', gear: 'Marking Staff',
+  deck: ['strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'lo_point', 'jab', 'tr_markstaff'],
+  bad: 'Weak against: enemies that play several attacks in a round, because only 1 Stance effect happens each round. Only the last card you play counts, so drawing several Stance cards in one hand wastes most of them. This character has Might 2 and no card that deals high damage, so an enemy with much Health or Armour takes many rounds.' };
 
 // ---- REWARDS: how cards reach the deck. A proposal in numbers for the world to use. Shares are per card shown.
 const REWARDS = {
