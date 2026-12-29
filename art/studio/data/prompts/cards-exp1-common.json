@@ -1,0 +1,211 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-common.json, where that file has one, and take their people, things and places from it.",
+  "card/latecut": {
+    "shot": "pair",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a levy man in a rust-red hood and a quilted linen coat standing quite still with his plain arming sword held low at his side, and six paces before him a big man in a grey mail shirt at the far end of a wild swing that has carried him half round, his back now turned",
+    "setting": "in a stubble field, in low amber evening sun with long shadows",
+    "mood": "Patient and exact: the other man has finished, and now it begins. Long amber light across the stubble."
+  },
+  "card/shoulderit": {
+    "shot": "back",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a traveller of the levy in a rust-red hood seen from behind, bent a little forward under a heavy grey sack roped high on his shoulders, one fist up on the rope, walking away up a muddy cart track",
+    "setting": "between bare hedges towards a timber fort on a rise, under a cold pink dawn sky",
+    "mood": "Dogged and unsmiling: it weighs what it weighed yesterday. Cold pink light on a long road."
+  },
+  "card/tightenstraps": {
+    "shot": "person",
+    "who": "one",
+    "light": "window",
+    "subject": "a farm man under arms in a quilted linen coat and a wide-brimmed iron hat, his head bent, hauling tight the side strap of a dented grey steel breastplate that he wears, his elbows out",
+    "setting": "in the doorway of a timber guardhouse, with pale daylight behind him",
+    "mood": "Careful and unhurried, a breath before it starts: every buckle one hole tighter. Pale daylight in a doorway."
+  },
+  "card/buymoment": {
+    "shot": "deed",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a stopped man in a grey mail shirt, big and with his head bent, looking down at a small leather purse that has burst open before his boots and scattered coins in the mud, his axe lowered, and six paces beyond him a thin man in a rust-red hood backing away with his palms open",
+    "setting": "in a village street between timber houses, under a flat grey sky",
+    "mood": "Cheap and quick: he looked down, as most men do. Dull grey daylight on wet mud and a little silver."
+  },
+  "card/giveandtake": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "a man of the levy in a wide-brimmed iron hat and a quilted linen coat, seen from the side in a long forward step, his rust-red wooden shield thrust out high before him and his plain arming sword held far back behind it, ready to follow",
+    "setting": "on a timber bridge slick with rain, with dim shapes at its far end under a storm-dark sky",
+    "mood": "One motion in halves: the shield goes first, and the arm comes after. Rain and a hard grey light."
+  },
+  "card/backoff": {
+    "shot": "deed",
+    "who": "two",
+    "light": "fog",
+    "subject": "a nimble levy man in a rust-red hood springing backwards with his rust-red wooden shield swung up before him, and four paces in front of him a heavy man in a brown coat sitting down hard in the shallows with one arm flung up",
+    "setting": "at a river ford, in thick grey morning fog with the far bank lost",
+    "mood": "Done, and gone again before the answer comes. Soft white fog over grey water."
+  },
+  "card/downtolast": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a mud-caked hand closing round the neck of a broken clay jug among trampled straw, the only thing within reach, its jagged edge turned outward",
+    "setting": "on the floor of a camp tent, in the low red light of a dying cook-fire",
+    "mood": "Nothing left to try, and then this. Low red firelight on wet clay."
+  },
+  "card/dresscut": {
+    "shot": "close",
+    "who": "one",
+    "light": "clear",
+    "subject": "a wounded levy man in a quilted linen coat sitting with his back to a wall, winding a strip torn from his own shirt round his upper arm over a pad of green moss, one end of the strip held between his teeth",
+    "setting": "against the sunlit timber wall of a fort yard, with a rust-red wooden shield leaning beside him, in bright cold daylight",
+    "mood": "Rough and quick, and it will have to do. Bright cold sun on a pale wall."
+  },
+  "card/toolstrade": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "window",
+    "subject": "a worn leather tool roll laid open on a bench, holding a hammer with a polished ash handle, a pair of iron pincers, an awl and a whetstone, each in its own stitched pocket, and one pocket empty",
+    "setting": "on a workbench under a small shuttered window, in a shaft of dusty daylight",
+    "mood": "Kept in order for years: everything in its place, and one place waiting. A warm shaft of daylight."
+  },
+  "card/tryagain": {
+    "shot": "deed",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a stubborn levy man in a rust-red hood and a quilted linen coat stooping in the middle of a stride to snatch up an ash spear from the trampled grass, his eyes still fixed on something ahead of him, his empty scabbard swinging",
+    "setting": "on a stubble field strewn with dropped gear, under a dull red dusk sky",
+    "mood": "It nearly worked the first time. Dull red evening light on trampled ground."
+  },
+  "card/gatheryourself": {
+    "shot": "person",
+    "who": "one",
+    "light": "snow",
+    "subject": "a tired man of the levy in a wide-brimmed iron hat and a grey-brown wool cloak standing with his eyes shut and his head tipped back, his breath a long white plume in the cold, his plain arming sword held slack at his side",
+    "setting": "in the snow-covered yard of a timber fort, with the gate standing open behind him, under a pale winter sky",
+    "mood": "Three breaths, and then all of it again. White breath in still, cold air."
+  },
+  "card/outlast": {
+    "shot": "pair",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a lean levy man in a rust-red hood standing upright and steady with his plain arming sword levelled, and eight paces from him a much bigger man in a grey mail shirt propped on his own knees with his head hanging and his shield arm drooping to the ground",
+    "setting": "on a trampled field with their long shadows lying over it, in the last amber light of a long evening",
+    "mood": "Slow and sure: the better man an hour ago is not the better man now. Last amber light, and long shadows."
+  },
+  "card/longguard": {
+    "shot": "deed",
+    "who": "many",
+    "light": "overcast",
+    "subject": "a steady levy man in a quilted linen coat and a wide-brimmed iron hat standing sideways with his feet planted wide, his plain arming sword held out level at the full length of his arm, its point towards a dim knot of men in brown hoods who hang back out of reach",
+    "setting": "on a narrow plank causeway over a marsh, under a low grey overcast sky",
+    "mood": "Dull, still and sufficient: nobody comes past the point. Flat grey daylight on still water."
+  },
+  "card/sidebet": {
+    "shot": "below",
+    "who": "many",
+    "light": "clear",
+    "subject": "three garrison men in grey-brown wool hoods leaning out over the top of a timber palisade and looking down at us, one of them holding up a few coins on his open palm and another pointing",
+    "setting": "along the walk of a fort wall of sharpened logs, against a clear bright blue noon sky",
+    "mood": "Idle and sharp-eyed: somebody up there is always taking odds. Bright noon light on pale logs."
+  },
+  "card/travellight": {
+    "shot": "deed",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a lean bareheaded man in a short undyed grey wool tunic, with no pack and no shield, running lightly and upright along the crest of a dyke with a plain arming sword held out to one side",
+    "setting": "above flat wet fields, against a pale yellow dawn sky with thin streaks of cloud",
+    "mood": "Light, quick and owing nothing: all he owns is in that one fist. A pale yellow dawn behind a dark runner."
+  },
+  "card/strengthnumbers": {
+    "shot": "back",
+    "who": "many",
+    "light": "fire",
+    "subject": "a wayfarer in a rust-red hood seen from behind, standing in a tight knot of four others in grey and brown wool cloaks who face the same way he does, shoulder to shoulder, one of them holding up a burning torch",
+    "setting": "on a forest road at night, with tree trunks lit red by the torch and black beyond",
+    "mood": "Close and wary: somebody else to hit is a kind of armour. One torch against a great dark."
+  },
+  "card/braceforit": {
+    "shot": "pair",
+    "who": "two",
+    "light": "snow",
+    "subject": "a crouching levy man in a quilted linen coat, low behind his rust-red wooden shield, its pointed foot dug into the snow and his shoulder set against it, and ten paces off a huge man in a black fur cloak with a great wooden mallet hauled far back over his head",
+    "setting": "in a snow-covered fort yard, under a low white winter sky",
+    "mood": "He can see it coming, and he has decided to be there. White snow light, and one black shape."
+  },
+  "card/layitdown": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a kneeling wayfarer in a rust-red hood, upright before a wayside cairn with his head turned sharply away and his eyes shut, laying a small bundle wrapped in black cloth on the top stone with his arm stretched out",
+    "setting": "beside a small fire of sticks on a bare hilltop, in the blue dark before morning",
+    "mood": "Final, and not looked at: it is put down here and it stays here. A small red fire in blue dark."
+  },
+  "card/wellwornkit": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "low sun",
+    "subject": "a full set of old war gear hung on one wooden stand, a dented grey steel breastplate, a wide-brimmed iron hat on top, a patched quilted linen coat beneath and a belt with a worn scabbard, every strap dark with years of oil",
+    "setting": "in the corner of a timber barrack room, in warm amber evening light from a low door",
+    "mood": "Old, mended and trusted: nothing here is new, and nothing here has failed. Warm amber light on worn leather."
+  },
+  "card/holdfield": {
+    "shot": "deed",
+    "who": "one",
+    "light": "storm",
+    "subject": "a lone levy man in a wide-brimmed iron hat and a quilted linen coat standing his ground behind a low bank of sharpened stakes that he has driven in round him, an ash spear with a rust-red rag below its head levelled over them",
+    "setting": "on a bare hillock in a stubble field, with dim riders circling far off, under a storm-grey sky with rain coming",
+    "mood": "Dug in and ready: whoever wants him has to come through all of it. Hard grey light before rain."
+  },
+  "card/mastershand": {
+    "shot": "person",
+    "who": "one",
+    "light": "clear",
+    "subject": "a slight grey-haired woman in a dark green doublet and a white linen coif, turned sideways, holding a slim sword quite still at the full length of her arm with its point at the height of her eye, her other fist resting on her belt",
+    "setting": "on the flagstones of an inner courtyard, with a rack of wooden practice swords dim behind her, in bright noon sunlight",
+    "mood": "Spare and perfect: twenty years of the same lesson, and it shows. Bright noon sun on pale stone."
+  },
+  "card/narrowground": {
+    "shot": "through",
+    "who": "many",
+    "light": "fire",
+    "subject": "a narrow stone stair seen through a low arch, a levy man in a quilted linen coat standing at its head with his rust-red wooden shield filling the whole width, and three men in grey mail crowded one behind another on the steps below him",
+    "setting": "inside a tower, lit by one torch in a bracket on the wall",
+    "mood": "Cramped and certain: they can only come one at a time. Torchlight on a rust-red shield."
+  },
+  "card/knowtools": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "overcast",
+    "subject": "an old scarred hand closed round the ash handle of a hatchet, the wood worn dark and smooth and hollowed exactly to the shape of the grip, the iron head nicked and many times reground",
+    "setting": "resting on a chopping block in a wet yard, in dull grey daylight",
+    "mood": "Ten years of the same handle: it has stopped arguing. Dull grey light on dark worn ash."
+  },
+  "card/walkitoff": {
+    "shot": "back",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a barefoot pilgrim in an undyed grey wool habit seen from behind, walking away upright and easy along a white chalk track, and behind him at the wayside a row of things he has put down one after another, a pack, a staff, a bundle and a pair of shoes",
+    "setting": "over open downland towards a far town gate, in low golden morning sun",
+    "mood": "Lighter with every mile, and not looking back. Low golden sun on a white road."
+  },
+  "card/thieftakersknot": {
+    "shot": "person",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a lean hard man in a long oiled brown leather coat and a wide-brimmed hat that shadows his eyes, holding up before his chest a short length of tarred rope tied in one hard knot, an open loop hanging below it",
+    "setting": "at a crossroads with a gibbet post dim behind him, under a dull red dusk sky",
+    "mood": "Sure of his work: nobody has yet slipped that knot. Dull red dusk behind a dark hat."
+  },
+  "card/standardstands": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "snow",
+    "subject": "a tall war banner standing bolt upright in a frozen field, its torn white cloth stiff with ice and hanging in hard folds from a leaning ash pole, rimed with frost from top to bottom",
+    "setting": "in the middle of a wide snow-covered battlefield, with low white mounds lying round it in rings as far as can be seen, under a pale grey winter sky",
+    "mood": "Nineteen winters, and it has not come down. White on white under a pale sky."
+  }
+}

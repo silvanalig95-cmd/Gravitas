@@ -4984,6 +4984,396 @@
    }
   },
   {
+   "id": "card/latecut",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Late Cut",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "common",
+    "does": "Deal 7. If this is the rightmost card in your hand, deal 11 instead.",
+    "flavour": "Let him finish. Then begin.",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/shoulderit",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Shoulder It",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "common",
+    "does": "Can only be played with a Burden in your hand. A Burden of your choice in your hand is set aside until the fight ends. Draw 2 cards.",
+    "flavour": "It does not get lighter. You get used to where it sits.",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/tightenstraps",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Tighten the Straps",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "common",
+    "does": "Gain 6 Guard, and 1 more for each piece of gear you carry (up to 4 more).",
+    "flavour": "Every buckle you own, one hole tighter.",
+    "placeholderMotif": "bide"
+   }
+  },
+  {
+   "id": "card/buymoment",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Buy a Moment",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "common",
+    "does": "Pay 2 coin. The enemy deals 6 less damage this round.",
+    "flavour": "A purse thrown at the feet makes most men look down.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/giveandtake",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Give and Take",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "common",
+    "does": "Deal 7. If the last card you played this round was a Guard card, deal 11 instead.",
+    "flavour": "The shield goes first. The arm follows it.",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/backoff",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Back Off",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "common",
+    "does": "Gain 7 Guard. If the last card you played this round was an attack card, gain 11 Guard instead.",
+    "flavour": "You hit him. Now be somewhere else.",
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/downtolast",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Down to the Last",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 0,
+    "school": "common",
+    "does": "Draw 2 cards. If this is the last card in your hand, draw 3 cards instead.",
+    "flavour": "When there is nothing left to try, you think of something.",
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/dresscut",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Dress the Cut",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 0,
+    "school": "common",
+    "does": "Once in a fight. Lasting. At the start of each round, heal 2 Health. Leaves play after 3 rounds.",
+    "flavour": "Moss, a strip of shirt, and no time to do it well.",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/toolstrade",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Tools of the Trade",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "common",
+    "does": "Take a Bound card from your draw pile into your hand. If there is none, draw 1 card.",
+    "flavour": "Your own hammer. Your own hound. You know where they are.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/tryagain",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Try It Again",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "common",
+    "does": "Take a card of your choice from your discard pile into your hand. It cannot be a Burden.",
+    "flavour": "It nearly worked. That is a reason of a kind.",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/gatheryourself",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Gather Yourself",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "common",
+    "does": "Discard your hand. Then draw 1 card for each card you discarded, and 1 more.",
+    "flavour": "Three breaths. Then the same fight, with better ideas.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/outlast",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Outlast",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "common",
+    "does": "Deal 6, and 1 more for each round of this fight that has passed (up to 8 more).",
+    "flavour": "He was better than you an hour ago.",
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/longguard",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Long Guard",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "common",
+    "does": "Lasting. At the start of each round, the enemy deals 3 less damage this round. Leaves play at the end of a round in which you played 4 or more cards.",
+    "flavour": "Point out, feet still. It is dull, and it works.",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/sidebet",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Side Bet",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "common",
+    "does": "Once in a fight. Pay 3 coin. Draw 1 card. If you win this fight, you gain 7 coin.",
+    "flavour": "Somebody on the wall is always taking odds.",
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/travellight",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Travel Light",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "common",
+    "does": "Deal 7. If your deck holds 15 cards or fewer, deal 12 instead.",
+    "flavour": "Everything you own, and none of it spare.",
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/strengthnumbers",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Strength in Numbers",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "common",
+    "does": "Gain 7 Guard, and 3 more for each follower with you (up to 6 more).",
+    "flavour": "Somebody else to hit is a kind of armour.",
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/braceforit",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Brace for It",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "common",
+    "does": "Gain 7 Guard. If the enemy shows a Wind-up card, you begin next round with 8 Guard.",
+    "flavour": "You can see it coming. So can your knees.",
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/layitdown",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Lay It Down",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "common",
+    "does": "Once in a fight. Can only be played with a Burden in your hand that is not A Promise. A Burden of your choice in your hand, other than A Promise, is removed from your deck for the rest of the run. You lose 3 Health.",
+    "flavour": "Cut it out, burn it shut, and do not look.",
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/wellwornkit",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Well-Worn Kit",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "common",
+    "does": "Lasting. At the start of each round, your attacks deal 1 more damage this round for each 2 pieces of gear you carry (up to 3 more). You also gain 1 Guard, and 1 more for each piece of gear you carry (up to 5 more).",
+    "flavour": "The Free Company buys nothing new. New has not been tried.",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/holdfield",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Hold the Field",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "common",
+    "does": "Deal 8, and 4 more for each of your cards in play (up to 12 more).",
+    "flavour": "What you have set up around you, he has to come through.",
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/mastershand",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Master’s Hand",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "common",
+    "does": "Deal 8, and 1 more for each upgraded card in your deck (up to 10 more).",
+    "flavour": "Tesra of Ormbrook charges by the lesson. It shows.",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/narrowground",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Narrow Ground",
+   "facts": {
+    "type": "trick",
+    "cost": 2,
+    "rarity": 2,
+    "school": "common",
+    "does": "Once in a fight. Can only be played if the enemy shows 2 or more cards. For the rest of the fight, the enemy plays 1 card fewer each round, and you can play no more than 3 cards each round.",
+    "flavour": "A doorway, a ford, a stair. One at a time.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/knowtools",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Know Your Tools",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "common",
+    "does": "Lasting. Your Bound cards cost 1 Effort less. Leaves play at the end of a round in which you played no Bound card.",
+    "flavour": "Ten years with the same axe. It has stopped arguing.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/walkitoff",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Walk It Off",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "common",
+    "does": "Lasting. At the start of each round, if you have a Burden in your hand, 1 Burden in your hand is set aside until the fight ends and you draw 1 card.",
+    "flavour": "Saint Orran came on foot, and left the rest by the road.",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/thieftakersknot",
+   "class": "card",
+   "group": "cards-common",
+   "name": "The Thief-Taker’s Knot",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 3,
+    "school": "common",
+    "does": "Once in a fight. Draw 1 card. For the rest of the fight, if the enemy breaks and you go after the enemy, the enemy does not get away. If the enemy breaks and you let the enemy go, you gain 5 coin.",
+    "flavour": "Mardrek works for whichever court pays. The knot is his own.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/standardstands",
+   "class": "card",
+   "group": "cards-common",
+   "name": "The Standard Still Stands",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "common",
+    "does": "Lasting. While this card is in play, your other cards in play do not leave play. At the start of each round, gain 2 Guard. Leaves play at the end of a round in which you lost 8 Health or more.",
+    "flavour": "The Vigil’s banner still stands on Hoar Field, frozen upright.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
    "id": "card/hew",
    "class": "card",
    "group": "cards-heavy",
@@ -5278,6 +5668,126 @@
     "does": "This card costs all the Effort you have, and at least 2. Deal 0, and 15 more for each Effort this card costs.",
     "flavour": "Old King Sigeric at the ford, when they told him to wait for the horse.",
     "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/shoulderthrough",
+   "class": "card",
+   "group": "cards-heavy",
+   "name": "Shoulder Through",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 0,
+    "school": "The Headsman’s Trade",
+    "does": "Deal 14. If the enemy shows 2 or more cards, deal 22 instead.",
+    "flavour": "Two of them in one doorway. Aim for the doorway.",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/putback",
+   "class": "card",
+   "group": "cards-heavy",
+   "name": "Put Your Back Into It",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Headsman’s Trade",
+    "does": "Blood 3. Deal 14. This card counts as a Heavy card.",
+    "flavour": "Something tears. Keep swinging.",
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/raisedaxe",
+   "class": "card",
+   "group": "cards-heavy",
+   "name": "Raised Axe",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Headsman’s Trade",
+    "does": "Lasting. At the start of each round, your first attack this round deals 5 more damage. Leaves play at the end of a round in which you played no attack card.",
+    "flavour": "Easier to keep it up there than to lift it twice.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/spitblood",
+   "class": "card",
+   "group": "cards-heavy",
+   "name": "Spit Blood",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Headsman’s Trade",
+    "does": "Blood 2. Next round you have 1 more Effort, and your first attack next round deals 4 more damage.",
+    "flavour": "Red on the snow, and then you get up.",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/bonebreaker",
+   "class": "card",
+   "group": "cards-heavy",
+   "name": "Bone-Breaker",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 1,
+    "school": "The Headsman’s Trade",
+    "does": "Deal 16. If this attack makes the enemy lose 12 Health or more, the enemy gains 6 Fear.",
+    "flavour": "Everybody in the yard heard it go.",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/savestrength",
+   "class": "card",
+   "group": "cards-heavy",
+   "name": "Save Your Strength",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "The Headsman’s Trade",
+    "does": "Effort you do not spend this round is not lost. Next round you have that much more Effort (up to 2 more).",
+    "flavour": "The Marrowall men have gone three years unpaid. They ration everything.",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/stagger",
+   "class": "card",
+   "group": "cards-heavy",
+   "name": "Stagger",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Headsman’s Trade",
+    "does": "Once in a fight. Deal 18. If your attacks have made the enemy lose 15 Health or more this round, the enemy is Stalled next round.",
+    "flavour": "He is still standing. He has not been told yet.",
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/championspace",
+   "class": "card",
+   "group": "cards-heavy",
+   "name": "The Champion’s Pace",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Headsman’s Trade",
+    "does": "Lasting. At the start of each round, gain 1 Effort. Leaves play at the end of a round in which you played 3 or more cards.",
+    "flavour": "Hadren, the King’s Champion, walks to his fights. They wait for him.",
+    "placeholderMotif": "rally"
    }
   },
   {
@@ -5588,6 +6098,111 @@
     "does": "Once in a fight. For the rest of the fight, each attack you make in a round deals 2 more damage than your attack before it.",
     "flavour": "Earl Hargund had thirty wounds at Sable Lea, and none was mortal.",
     "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/leadhand",
+   "class": "card",
+   "group": "cards-quick",
+   "name": "Lead Hand",
+   "facts": {
+    "type": "attack",
+    "cost": 0,
+    "rarity": 0,
+    "school": "A Thousand Cuts",
+    "does": "Deal 2. If this is the leftmost card in your hand, deal 6 instead.",
+    "flavour": "The hand he is not watching.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/papercuts",
+   "class": "card",
+   "group": "cards-quick",
+   "name": "Paper Cuts",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "A Thousand Cuts",
+    "does": "Deal 2 3 times. Each of these attacks that makes the enemy lose Health gives the enemy 1 Bleed.",
+    "flavour": "None of them would kill a man. All of them might.",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/additup",
+   "class": "card",
+   "group": "cards-quick",
+   "name": "Add It Up",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "A Thousand Cuts",
+    "does": "Deal 6, and 3 more for each card you have played this round that cost 0 Effort (up to 12 more).",
+    "flavour": "A sellsword’s arithmetic: nothing, nothing, nothing, and then the bill.",
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/worry",
+   "class": "card",
+   "group": "cards-quick",
+   "name": "Sore Spot",
+   "facts": {
+    "type": "attack",
+    "cost": 0,
+    "rarity": 1,
+    "school": "A Thousand Cuts",
+    "does": "Deal 3. If the enemy has Bleed, deal 3 3 times instead.",
+    "flavour": "The same place again. He knows, and it does not help.",
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/momentum",
+   "class": "card",
+   "group": "cards-quick",
+   "name": "Momentum",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "A Thousand Cuts",
+    "does": "Lasting. At the start of each round, your attacks deal 1 more damage this round for each round this card has been in play (up to 4 more). Leaves play at the end of a round in which you made fewer than 3 attacks.",
+    "flavour": "Stop once and you must learn it all again.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/secondpass",
+   "class": "card",
+   "group": "cards-quick",
+   "name": "Second Pass",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "A Thousand Cuts",
+    "does": "Deal 6, and 1 more for each card in your discard pile (up to 12 more).",
+    "flavour": "Everything you have already tried is still on the floor between you.",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/norest",
+   "class": "card",
+   "group": "cards-quick",
+   "name": "No Rest Between",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "A Thousand Cuts",
+    "does": "Lasting. At the start of each round, if you made 4 or more attacks last round, gain 1 Effort and draw 1 card.",
+    "flavour": "Ordgar of Ormbrook rode the lists until nobody was left to unhorse.",
+    "placeholderMotif": "spoil"
    }
   },
   {
@@ -5916,6 +6531,126 @@
    }
   },
   {
+   "id": "card/seencoming",
+   "class": "card",
+   "group": "cards-curse",
+   "name": "Seen Coming",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Evil Eye",
+    "does": "The enemy gains 2 Hex. Read: the enemy gains 4 Hex instead.",
+    "flavour": "She had the words ready before he moved.",
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/avert",
+   "class": "card",
+   "group": "cards-curse",
+   "name": "Avert",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Evil Eye",
+    "does": "Gain 7 Guard. If the enemy has 6 Hex or more, the enemy deals 4 less damage this round.",
+    "flavour": "Two fingers and a spit. It has stopped worse.",
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/oldacquaintance",
+   "class": "card",
+   "group": "cards-curse",
+   "name": "Old Acquaintance",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Evil Eye",
+    "does": "The enemy gains 2 Hex, and 1 more for each different card of this enemy that is Known (up to 3 more).",
+    "flavour": "You know its habits. That is most of a curse.",
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/hangingcurse",
+   "class": "card",
+   "group": "cards-curse",
+   "name": "Hanging Curse",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Evil Eye",
+    "does": "Lasting. At the start of each round, the enemy gains 1 Hex. Leaves play at the end of a round in which you played an attack card.",
+    "flavour": "Said once, and left in the air over him.",
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/passiton",
+   "class": "card",
+   "group": "cards-curse",
+   "name": "Pass It On",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Evil Eye",
+    "does": "A Burden of your choice in your hand is set aside until the fight ends, and the enemy gains 4 Hex. If you have no Burden in your hand, the enemy gains 2 Hex.",
+    "flavour": "It was never yours to begin with. Now it is his.",
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/dregs",
+   "class": "card",
+   "group": "cards-curse",
+   "name": "Dregs",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Evil Eye",
+    "does": "The enemy gains 2 Hex. If your draw pile is empty, the enemy gains 7 Hex instead.",
+    "flavour": "What is left in the cup was always going to be there.",
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/looktoolong",
+   "class": "card",
+   "group": "cards-curse",
+   "name": "Look Too Long",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Evil Eye",
+    "does": "The enemy gains 6 Hex. A Dread is added to your discard pile for this fight.",
+    "flavour": "It looked back, which the old women said it would.",
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/lullaby",
+   "class": "card",
+   "group": "cards-curse",
+   "name": "The Lullaby",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Evil Eye",
+    "does": "Lasting. At the start of each round, if the enemy has 8 Hex or more, the enemy is Weakened this round.",
+    "flavour": "No spinning after dark. The Night Mother hums it anyway.",
+    "placeholderMotif": "blight"
+   }
+  },
+  {
    "id": "card/bitedown",
    "class": "card",
    "group": "cards-blood",
@@ -6241,6 +6976,111 @@
    }
   },
   {
+   "id": "card/tasteofiron",
+   "class": "card",
+   "group": "cards-blood",
+   "name": "Taste of Iron",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Red Ledger",
+    "does": "Deal 7. If you have lost Health this round, deal 12 instead.",
+    "flavour": "Your own, mostly.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/bareteeth",
+   "class": "card",
+   "group": "cards-blood",
+   "name": "Bare Your Teeth",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Red Ledger",
+    "does": "Gain 5 Guard, and 1 more for each 2 Health you are missing (up to 7 more).",
+    "flavour": "Nothing guards like a man with little left to guard.",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/secondeffort",
+   "class": "card",
+   "group": "cards-blood",
+   "name": "Second Effort",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Red Ledger",
+    "does": "Can only be played if you have played a Heavy card this round. Blood 2. Gain 2 Effort.",
+    "flavour": "The first swing was strength. This one is spite.",
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/writeinred",
+   "class": "card",
+   "group": "cards-blood",
+   "name": "Write It in Red",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Red Ledger",
+    "does": "The enemy gains 2 Hex, and 1 more for each 2 Health you have lost this round (up to 4 more).",
+    "flavour": "The League keeps its books in ink. This one is older.",
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/runhot",
+   "class": "card",
+   "group": "cards-blood",
+   "name": "Run Hot",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "The Red Ledger",
+    "does": "Lasting. At the start of each round, lose 2 Health and gain 1 Effort. Leaves play at the end of a round in which you played no attack card.",
+    "flavour": "You can stop whenever you like. You only have to stop.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/lickwounds",
+   "class": "card",
+   "group": "cards-blood",
+   "name": "Lick Your Wounds",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Red Ledger",
+    "does": "Once in a fight. Heal 1 Health for each 2 Health you are missing (up to 8).",
+    "flavour": "Not a cure. Only less of it on the outside.",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/bloodforblood",
+   "class": "card",
+   "group": "cards-blood",
+   "name": "Blood for Blood",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Red Ledger",
+    "does": "Once in a fight. For the rest of the fight, each time one of your own cards costs you Health, the enemy loses as much Health.",
+    "flavour": "Prior Thelan had thirty monks, and kept count on his own back.",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
    "id": "card/psalm",
    "class": "card",
    "group": "cards-faith",
@@ -6539,6 +7379,126 @@
    }
   },
   {
+   "id": "card/mortify",
+   "class": "card",
+   "group": "cards-faith",
+   "name": "Mortify",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Penitent",
+    "does": "Litany. Blood 1. Draw 1 card.",
+    "flavour": "The Barefoot of Bittermill forgive one another with a rope’s end.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/invocation",
+   "class": "card",
+   "group": "cards-faith",
+   "name": "Invocation",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Penitent",
+    "does": "Your next attack this round deals 3 more damage. Litany 1.",
+    "flavour": "The saint’s name first. Then the arm.",
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/confession",
+   "class": "card",
+   "group": "cards-faith",
+   "name": "Confess",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Penitent",
+    "does": "Every Burden in your hand is set aside until the fight ends. Draw 1 card for each. If you have no Burden in your hand, draw 1 card.",
+    "flavour": "Said aloud, to anybody. It weighs the same but somewhere else.",
+    "placeholderMotif": "poison"
+   }
+  },
+  {
+   "id": "card/plainsong",
+   "class": "card",
+   "group": "cards-faith",
+   "name": "Plainsong",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Penitent",
+    "does": "Lasting. Litany. At the start of each round, this card counts as 1 Litany card played. Leaves play at the end of a round in which you played no Litany card.",
+    "flavour": "One note, held until the voice gives out. Then the next voice.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/offerup",
+   "class": "card",
+   "group": "cards-faith",
+   "name": "Offer It Up",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Penitent",
+    "does": "Litany. Can only be played with a Wound in your hand. The Wound is set aside until the fight ends. This card counts as 2 Litany cards played. Heal 2 Health.",
+    "flavour": "It hurt anyway. It may as well count.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/antiphon",
+   "class": "card",
+   "group": "cards-faith",
+   "name": "Antiphon",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "The Penitent",
+    "does": "Litany. Take a Litany card of your choice from your discard pile into your hand.",
+    "flavour": "One side of the choir asks. The other has heard it before.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/holyday",
+   "class": "card",
+   "group": "cards-faith",
+   "name": "Holy Day",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Penitent",
+    "does": "Litany. Once in a fight. Can only be played if you have not attacked this round. The enemy’s attacks deal no damage to you this round. You cannot play attack cards for the rest of this round.",
+    "flavour": "No blood may be shed on Saint Orran’s day. Ask Hendreth.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/newwords",
+   "class": "card",
+   "group": "cards-faith",
+   "name": "The New Words",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Penitent",
+    "does": "Once in a fight. For the rest of the fight, every card you play counts as a Litany card.",
+    "flavour": "The old hymns, with new words. The Deacon of Kiteminster sang them.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
    "id": "card/bidetime",
    "class": "card",
    "group": "cards-nerve",
@@ -6831,6 +7791,111 @@
     "does": "Once in a fight. For the rest of the fight, your Unplayed effects happen 2 times.",
     "flavour": "Widow Mere has shown no ripple in three years, whatever the wind does.",
     "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/deadweight",
+   "class": "card",
+   "group": "cards-nerve",
+   "name": "Dead Weight",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "Cold Nerve",
+    "does": "Gain 5 Guard, and 2 more for each other card in your hand (up to 8 more).",
+    "flavour": "Everything you are not doing, held in front of you.",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/keepback",
+   "class": "card",
+   "group": "cards-nerve",
+   "name": "Keep It Back",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "Cold Nerve",
+    "does": "Draw 1 card. Then choose a card in your hand. This round, that card counts as Held.",
+    "flavour": "Not this round. He will keep.",
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/setjaw",
+   "class": "card",
+   "group": "cards-nerve",
+   "name": "Set Your Jaw",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "Cold Nerve",
+    "does": "Gain 8 Guard. Steel: this round you also cannot lose more than 5 Health.",
+    "flavour": "Teeth together. It keeps them in.",
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/coldfury",
+   "class": "card",
+   "group": "cards-nerve",
+   "name": "Cold Fury",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "Cold Nerve",
+    "does": "Deal 8, and 3 more for each Nerve you have spent in this fight (up to 9 more).",
+    "flavour": "The shaking stopped a while ago. That is the worrying part.",
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/unblinking",
+   "class": "card",
+   "group": "cards-nerve",
+   "name": "Unblinking",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "Cold Nerve",
+    "does": "Lasting. At the start of each round, gain 2 Guard, and 2 more for each card that was in your hand when the last round ended (up to 6 more).",
+    "flavour": "Talek says what the king means. The king watches him say it.",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/nottoday",
+   "class": "card",
+   "group": "cards-nerve",
+   "name": "Not Today",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "Cold Nerve",
+    "does": "Can only be played if you have Nerve. Spend 1 Nerve. The enemy’s attack with the highest damage is not played this round.",
+    "flavour": "You look at it until it thinks better.",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/saynothing",
+   "class": "card",
+   "group": "cards-nerve",
+   "name": "Say Nothing",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "Cold Nerve",
+    "does": "Once in a fight. For the rest of the fight, cards left in your hand are not discarded when a round ends. You hold 8 cards at most.",
+    "flavour": "King Carveth has not spoken for eight years. Orrangate listens.",
+    "placeholderMotif": "snare"
    }
   },
   {
@@ -7129,6 +8194,126 @@
    }
   },
   {
+   "id": "card/coverup",
+   "class": "card",
+   "group": "cards-counter",
+   "name": "Cover Up",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wall",
+    "does": "Gain 3 Guard, and 4 more for each card the enemy shows (up to 12 more).",
+    "flavour": "Count what is coming. Then be smaller than that.",
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/holdthemoff",
+   "class": "card",
+   "group": "cards-counter",
+   "name": "Hold Them Off",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wall",
+    "does": "Gain 8 Guard. Order: the enemy also deals 4 less damage this round.",
+    "flavour": "Somebody else’s spear makes a fine fence.",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/shieldwall",
+   "class": "card",
+   "group": "cards-counter",
+   "name": "Shield Wall",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wall",
+    "does": "Lasting. Gain 3 Guard. At the start of each round, gain 3 Guard. Leaves play at the end of a round in which you lost Health.",
+    "flavour": "Brannok’s men at Stoneward hold it like a door.",
+    "placeholderMotif": "hold"
+   }
+  },
+  {
+   "id": "card/shieldstogether",
+   "class": "card",
+   "group": "cards-counter",
+   "name": "Shields Together",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wall",
+    "does": "Gain 8 Guard, and 3 more for each Companion card you have played this round (up to 6 more).",
+    "flavour": "Rim over rim. Nobody has to like his neighbour.",
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/standsworn",
+   "class": "card",
+   "group": "cards-counter",
+   "name": "Stand as Sworn",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wall",
+    "does": "Oath. Gain 9 Guard. Unmarked: gain 14 instead.",
+    "flavour": "The post is the oath. Leaving it is the other thing.",
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/turnedge",
+   "class": "card",
+   "group": "cards-counter",
+   "name": "Turn the Edge",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wall",
+    "does": "Gain 6 Guard. This round, each attack of the enemy that your Guard blocks completely makes the enemy lose 4 Health.",
+    "flavour": "He hits the boss of the shield. His wrist learns something.",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/shieldfirst",
+   "class": "card",
+   "group": "cards-counter",
+   "name": "Shield First",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wall",
+    "does": "Once in a fight. For the rest of the fight, you begin every round with 6 Guard, and your attacks deal 1 less damage.",
+    "flavour": "Dig first. Decide what you are defending afterwards.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/neverfirst",
+   "class": "card",
+   "group": "cards-counter",
+   "name": "Never Struck First",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wall",
+    "does": "Lasting. At the start of each round, if you are Unmarked, gain 1 Effort.",
+    "flavour": "Swithun the justiciar never did. He was very rarely second.",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
    "id": "card/gash",
    "class": "card",
    "group": "cards-bleed",
@@ -7424,6 +8609,111 @@
    }
   },
   {
+   "id": "card/stalk",
+   "class": "card",
+   "group": "cards-bleed",
+   "name": "Stalk",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Bleeder",
+    "does": "The enemy gains 2 Bleed. Unplayed: the enemy gains 3 Bleed.",
+    "flavour": "You do nothing, and you watch what that does to it.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/pickmoment",
+   "class": "card",
+   "group": "cards-bleed",
+   "name": "Pick Your Moment",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Bleeder",
+    "does": "Held. Deal 5. The enemy gains 1 Bleed, and 2 more for each round this card has been held (up to 6 more).",
+    "flavour": "The hide is thinnest behind the shoulder. It will turn.",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/drawhimon",
+   "class": "card",
+   "group": "cards-bleed",
+   "name": "Draw Him On",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Bleeder",
+    "does": "Goad the enemy. The enemy gains 6 Bleed.",
+    "flavour": "Show it your back. It cannot help itself.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/bloodtrail",
+   "class": "card",
+   "group": "cards-bleed",
+   "name": "Blood Trail",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Bleeder",
+    "does": "Lasting. The enemy gains 2 Bleed. At the start of each round, the enemy gains 2 Bleed. Leaves play at the end of a round in which your attacks made the enemy lose no Health.",
+    "flavour": "Bright spots on the bracken, closer together every mile.",
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/runitdown",
+   "class": "card",
+   "group": "cards-bleed",
+   "name": "Run It Down",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Bleeder",
+    "does": "Once in a fight. The enemy gains 4 Bleed. For the rest of the fight, if the enemy breaks and you go after the enemy, your chance to slay the enemy is 3% higher for each Bleed on the enemy.",
+    "flavour": "Nothing that leaves a trail gets far in the Hawk Forest.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/cutstraps",
+   "class": "card",
+   "group": "cards-bleed",
+   "name": "Cut the Straps",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Bleeder",
+    "does": "Deal 5. If the enemy has Armour, the enemy loses 1 Armour for the rest of the fight. If the enemy has none, the enemy gains 4 Bleed.",
+    "flavour": "Plate is only as good as the leather that holds it on.",
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/walkitdown",
+   "class": "card",
+   "group": "cards-bleed",
+   "name": "Walk It Down",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Bleeder",
+    "does": "Lasting. At the end of each round in which the enemy showed no attack card, the enemy loses 1 Health for each Bleed on the enemy.",
+    "flavour": "In the Hawk Forest nobody chases a hurt thing. They walk behind.",
+    "placeholderMotif": "held"
+   }
+  },
+  {
    "id": "card/stare",
    "class": "card",
    "group": "cards-fear",
@@ -7715,6 +9005,126 @@
     "does": "Once in a fight. The enemy gains 9 Fear and is Weakened this round. If the enemy breaks in this fight, the next enemy you meet begins with half the Fear this enemy had.",
     "flavour": "The reavers leave one man alive in each village, to spare themselves the next.",
     "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/takeyourtime",
+   "class": "card",
+   "group": "cards-fear",
+   "name": "Take Your Time",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Terror",
+    "does": "The enemy gains 3 Fear. Your first attack next round deals 6 more damage.",
+    "flavour": "You test the edge with your thumb where it can see.",
+    "placeholderMotif": "poison"
+   }
+  },
+  {
+   "id": "card/lethimthink",
+   "class": "card",
+   "group": "cards-fear",
+   "name": "Let Him Think",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Terror",
+    "does": "Gain 7 Guard. If the enemy shows no attack this round, the enemy gains 4 Fear.",
+    "flavour": "Silence does the work. You only have to stand in it.",
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/nowheretorun",
+   "class": "card",
+   "group": "cards-fear",
+   "name": "Nowhere to Run",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Terror",
+    "does": "The enemy gains 6 Fear. For the rest of the fight, if the enemy breaks and you go after the enemy, your chance to slay the enemy is 20% higher.",
+    "flavour": "You stand in the gate. That is the whole of it.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/unhurried",
+   "class": "card",
+   "group": "cards-fear",
+   "name": "Unhurried",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Terror",
+    "does": "Lasting. The enemy gains 2 Fear. At the start of each round, the enemy gains 2 Fear. Leaves play at the end of a round in which you lost 5 Health or more.",
+    "flavour": "The first rule of the trade: never be seen to hurry.",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/showofforce",
+   "class": "card",
+   "group": "cards-fear",
+   "name": "Show of Force",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Terror",
+    "does": "The enemy gains 6 Fear, and 2 more for each Companion card you have played this round (up to 6 more).",
+    "flavour": "One man is a threat. Four are an argument.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/nowayout",
+   "class": "card",
+   "group": "cards-fear",
+   "name": "No Way Out",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Terror",
+    "does": "Lasting. The enemy cannot break in this fight. At the start of each round, your attacks deal 1 more damage this round for each 3 Fear on the enemy (up to 5 more).",
+    "flavour": "A cornered thing fights badly. It also fights to the end.",
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/nameprice",
+   "class": "card",
+   "group": "cards-fear",
+   "name": "Name Your Price",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Terror",
+    "does": "Once in a fight. The enemy gains 6 Fear. If the enemy breaks in this fight and you let the enemy go, you gain 1 coin for each 2 Fear on the enemy (up to 10 coin).",
+    "flavour": "He will pay it. Look at him.",
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/headsenthome",
+   "class": "card",
+   "group": "cards-fear",
+   "name": "The Head Sent Home",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Terror",
+    "does": "Lasting. At the start of each round, if the enemy has 10 Fear or more and shows 2 or more cards, the last card the enemy shows is not played this round.",
+    "flavour": "Earl Hargund came home from Sable Lea without it.",
+    "placeholderMotif": "poison"
    }
   },
   {
@@ -8013,6 +9423,111 @@
    }
   },
   {
+   "id": "card/callback",
+   "class": "card",
+   "group": "cards-company",
+   "name": "Call Him Back",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Company",
+    "does": "Take a Companion card of your choice from your discard pile into your hand. If there is none, draw 1 card.",
+    "flavour": "He had not gone far. They never do before pay day.",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/veteran",
+   "class": "card",
+   "group": "cards-company",
+   "name": "Veteran",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Company",
+    "does": "Gain 6 Guard. Unmarked: also deal 6.",
+    "flavour": "He has stood in a line before. He has opinions about yours.",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/manatback",
+   "class": "card",
+   "group": "cards-company",
+   "name": "Man at Your Back",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Company",
+    "does": "Lasting. At the start of each round, the enemy loses 3 Health. Leaves play at the end of a round in which you lost 5 Health or more.",
+    "flavour": "He stays while you look like winning.",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/pushofpike",
+   "class": "card",
+   "group": "cards-company",
+   "name": "Level the Pikes",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Company",
+    "does": "Deal 5, and 1 more for each 2 Guard you have (up to 8 more). Order: this attack ignores Guard.",
+    "flavour": "Nobody fences in the press. You lean.",
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/rollcall",
+   "class": "card",
+   "group": "cards-company",
+   "name": "Roll Call",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Company",
+    "does": "Deal 4 and gain 4 Guard, each 3 more for each follower with you (up to 6 more).",
+    "flavour": "Dravent’s clerk reads the names every morning. Fewer answer than are paid.",
+    "placeholderMotif": "pilgrim"
+   }
+  },
+  {
+   "id": "card/standingorders",
+   "class": "card",
+   "group": "cards-company",
+   "name": "Standing Orders",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Company",
+    "does": "Lasting. The Order effects of your cards happen even if you have played no Companion card this round. Leaves play at the end of a round in which you lost Health.",
+    "flavour": "Said once, at the gate, so nobody has to shout later.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/standsto",
+   "class": "card",
+   "group": "cards-company",
+   "name": "The Company Stands To",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Company",
+    "does": "Lasting. At the start of each round, take a Companion card from your draw pile into your hand.",
+    "flavour": "Dravent’s Free Company stands to at Ironwall every dawn, paid or not.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
    "id": "card/firstblow",
    "class": "card",
    "group": "cards-oath",
@@ -8304,6 +9819,111 @@
     "does": "Once in a fight. 1 Broken Oath in your deck becomes the Oath card it was, for the rest of the run. Gain 1 Nerve.",
     "flavour": "Sworn to a dying man at Ashstow, and kept to his daughter.",
     "placeholderMotif": "poison"
+   }
+  },
+  {
+   "id": "card/unstained",
+   "class": "card",
+   "group": "cards-oath",
+   "name": "Unstained",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Sworn Sword",
+    "does": "Oath. Deal 9. If you have lost no Health in this fight, deal 14 instead.",
+    "flavour": "A white surcoat is a boast. Keep it white.",
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/keepword",
+   "class": "card",
+   "group": "cards-oath",
+   "name": "Keep Your Word",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Sworn Sword",
+    "does": "Oath. Gain 8 Guard, and 4 more for each Burden in your hand (up to 8 more).",
+    "flavour": "What you promised is in your hand, in the way.",
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/vowsword",
+   "class": "card",
+   "group": "cards-oath",
+   "name": "Vow of the Sword",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Sworn Sword",
+    "does": "Oath. Lasting. At the start of each round, your attacks deal 3 more damage this round. Leaves play at the end of a round in which you played a Guard card.",
+    "flavour": "The oldest form of it. It has no clause about shields.",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/notamark",
+   "class": "card",
+   "group": "cards-oath",
+   "name": "Not a Mark on You",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Sworn Sword",
+    "does": "Oath. Gain 6 Guard, and 2 more for each round of this fight in which you lost no Health (up to 10 more).",
+    "flavour": "Count them. He is.",
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/glove",
+   "class": "card",
+   "group": "cards-oath",
+   "name": "Throw Down the Glove",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Sworn Sword",
+    "does": "Oath. Once in a fight. For the rest of the fight, your attacks deal 4 more damage, each of the enemy’s attacks deals 2 more damage, and you cannot yield.",
+    "flavour": "Some still pick it up. Most kick it back.",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/parole",
+   "class": "card",
+   "group": "cards-oath",
+   "name": "His Parole",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Sworn Sword",
+    "does": "Oath. Once in a fight. Gain 6 Guard. If the enemy breaks in this fight and you let the enemy go, you gain 1 Nerve and 6 coin.",
+    "flavour": "He gives his word. You find out what yours is worth.",
+    "placeholderMotif": "poison"
+   }
+  },
+  {
+   "id": "card/oldestoath",
+   "class": "card",
+   "group": "cards-oath",
+   "name": "The Oldest Oath",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Sworn Sword",
+    "does": "Oath. Once in a fight. For the rest of the fight, each Oath in your deck counts as 2 Oaths.",
+    "flavour": "Eight wardens swore to Aldric at High Hall. Count who kept it.",
+    "placeholderMotif": "spoil"
    }
   },
   {
@@ -8603,6 +10223,111 @@
    }
   },
   {
+   "id": "card/shank",
+   "class": "card",
+   "group": "cards-foul",
+   "name": "Shank",
+   "facts": {
+    "type": "attack",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Knife in the Dark",
+    "does": "Foul. Deal 2 2 times. Open: deal 2 4 times instead.",
+    "flavour": "Quick, low, and more often than is polite.",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/spiteye",
+   "class": "card",
+   "group": "cards-foul",
+   "name": "Spit in His Eye",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Knife in the Dark",
+    "does": "Foul. The enemy deals 3 less damage this round. If you have lost Health this round, the enemy is also Weakened this round.",
+    "flavour": "Blood carries further than plain spit.",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/slowpoison",
+   "class": "card",
+   "group": "cards-foul",
+   "name": "Slow Poison",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Knife in the Dark",
+    "does": "Foul. Lasting. At the start of each round, the enemy loses 3 Health. Leaves play after 4 rounds.",
+    "flavour": "Sold as rat-bane. The rats are not consulted.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/hisproblem",
+   "class": "card",
+   "group": "cards-foul",
+   "name": "His Problem Now",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Knife in the Dark",
+    "does": "Foul. Can only be played with a Burden in your hand. A Burden of your choice in your hand is set aside until the fight ends, and the enemy is Weakened this round.",
+    "flavour": "You hand him your troubles. He takes them, being polite.",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/takeshield",
+   "class": "card",
+   "group": "cards-foul",
+   "name": "Take His Shield",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Knife in the Dark",
+    "does": "Foul. Gain 4 Guard. The enemy loses up to 10 Guard. You gain as much Guard as the enemy lost.",
+    "flavour": "It was only his while he was holding it.",
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/asheruns",
+   "class": "card",
+   "group": "cards-foul",
+   "name": "As He Runs",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Knife in the Dark",
+    "does": "Foul. Deal 10. If the enemy breaks this round and you go after the enemy, the enemy does not get away.",
+    "flavour": "The back is the largest part of a man.",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/onemoretrick",
+   "class": "card",
+   "group": "cards-foul",
+   "name": "One More Trick",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Knife in the Dark",
+    "does": "Foul. Once in a fight. Take a card of your choice that was set aside in this fight into your hand.",
+    "flavour": "Oslac hanged three at Kedrene and charged for four.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
    "id": "card/sizeup",
    "class": "card",
    "group": "cards-tempo",
@@ -8895,6 +10620,126 @@
     "does": "Once in a fight. For the rest of the fight, you see the cards the enemy will play next round, and you have Read every round.",
     "flavour": "The boy king at Brackmouth wants High Hall, and it is written all over him.",
     "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/thinkahead",
+   "class": "card",
+   "group": "cards-tempo",
+   "name": "Think Ahead",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Reader",
+    "does": "Draw 2 cards. Then put a card of your choice from your hand on top of your draw pile.",
+    "flavour": "This round is already lost or won. Think about the next.",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/feelout",
+   "class": "card",
+   "group": "cards-tempo",
+   "name": "Feel Him Out",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Reader",
+    "does": "Gain 6 Guard. Next round you have Read.",
+    "flavour": "The first exchange is for learning. Try to pay little for it.",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/foretold",
+   "class": "card",
+   "group": "cards-tempo",
+   "name": "Foretold",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Reader",
+    "does": "The enemy gains 3 Hex. You see the cards the enemy will play next round. Those cards are Known.",
+    "flavour": "She said what it would do. Then it had to.",
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/badtiming",
+   "class": "card",
+   "group": "cards-tempo",
+   "name": "Bad Timing",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Reader",
+    "does": "The enemy gains 2 Hex. If the enemy shows a Wind-up card, the enemy gains 5 Hex instead.",
+    "flavour": "The worst word at the worst moment. It is a craft.",
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/studyhim",
+   "class": "card",
+   "group": "cards-tempo",
+   "name": "Study Him",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Reader",
+    "does": "Lasting. At the start of each round you have Read, draw 1 card.",
+    "flavour": "Every habit he has is a door left open.",
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/whilerecovers",
+   "class": "card",
+   "group": "cards-tempo",
+   "name": "While He Recovers",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "The Reader",
+    "does": "Draw 1 card. If a card the enemy prepared was cancelled this round, also gain 2 Effort.",
+    "flavour": "All that weight in the air and nowhere to put it.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/stepahead",
+   "class": "card",
+   "group": "cards-tempo",
+   "name": "A Step Ahead",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Reader",
+    "does": "Gain 8 Guard. If you see the cards the enemy will play next round, you begin next round with 8 Guard.",
+    "flavour": "You stand where the blade was going to be, a little early.",
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/leaddance",
+   "class": "card",
+   "group": "cards-tempo",
+   "name": "Lead the Dance",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Reader",
+    "does": "Lasting. At the start of each round, Goad the enemy. The enemy deals 3 less damage this round.",
+    "flavour": "Wynflaed sold the horses. The boy king thinks he chose to stay.",
+    "placeholderMotif": "wind"
    }
   },
   {
@@ -9290,6 +11135,49 @@
     "does": "Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that broke in this run counts as 1 fewer.",
     "flavour": "From the yard at Dorvel, where they had to turn it over last year.",
     "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/crownunderhill",
+   "class": "card",
+   "group": "cards-mythic",
+   "name": "The Crown Under the Hill",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 4,
+    "school": "mythic",
+    "does": "Lasting. This card begins every fight in play. At the start of each round, gain 1 Effort. While this card is in your deck, no enemy breaks and you cannot yield.",
+    "flavour": "He lends gold at Chalk Barrow. This he did not lend.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/marrowstone",
+   "class": "card",
+   "group": "cards-mythic",
+   "name": "The Marrowall Stone",
+   "facts": {
+    "type": "trick",
+    "rarity": 4,
+    "school": "mythic",
+    "does": "Cannot be played. While this card is in your deck, no Wound is added to your deck in a fight. Each time a Wound would be added, your maximum Health is 1 lower for the rest of the run instead.",
+    "flavour": "Marrowall takes a stone for each man. This one was cut early.",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/taxseal",
+   "class": "card",
+   "group": "cards-mythic",
+   "name": "The Tax Farmer’s Seal",
+   "facts": {
+    "type": "trick",
+    "rarity": 4,
+    "school": "mythic",
+    "does": "Cannot be played. When you draw this card, gain 3 coin. While this card is in your deck, every enemy has 6 more Health.",
+    "flavour": "Four men collect one toll. The seal is why Flaven collects first.",
+    "placeholderMotif": "feint"
    }
   },
   {
@@ -18841,6 +20729,102 @@
      "Offer him the rest of his road",
      "Have him put an edge on it",
      "Watch him work"
+    ]
+   }
+  },
+  {
+   "id": "event/the-sleeper-in-the-chalk",
+   "class": "scene",
+   "group": "events",
+   "name": "The Sleeper in the Chalk",
+   "facts": {
+    "line": "A barrow door stands open, and a lamp burns inside that nobody trimmed.",
+    "text": "A barrow door stands open, and a lamp burns inside that nobody trimmed. A table is laid, with a purse on it. The sleeper at its head wears a crown, and has not moved since the chalk was cut.",
+    "fits": [
+     "ruin",
+     "under",
+     "uncanny"
+    ],
+    "choices": [
+     "Take the gold he lends",
+     "Take the crown from his head",
+     "Leave the lamp burning"
+    ]
+   }
+  },
+  {
+   "id": "event/a-stone-for-the-wall",
+   "class": "scene",
+   "group": "events",
+   "name": "A Stone for the Wall",
+   "facts": {
+    "line": "Masons on the wall walk, cutting stones for men who are not dead yet.",
+    "text": "Masons on the wall walk, cutting stones for men who are not dead yet. The pay stopped at Marrowall and the wall did not. The foreman looks at you, then at the stone he has just finished.",
+    "fits": [
+     "hold",
+     "war"
+    ],
+    "choices": [
+     "Carry a stone up for him",
+     "Pay for a name to be cut",
+     "Walk on under the wall"
+    ]
+   }
+  },
+  {
+   "id": "event/the-keepers-seal",
+   "class": "scene",
+   "group": "events",
+   "name": "The Keeper’s Seal",
+   "facts": {
+    "line": "A toll house with the bar down, and nobody at it but the keeper.",
+    "text": "A toll house with the bar down, and nobody at it but the keeper. His men went for their pay and did not come back. He puts the seal on the table between you. Flaven farms this road, and the seal is all of Flaven that is here.",
+    "fits": [
+     "town",
+     "water"
+    ],
+    "choices": [
+     "Take the seal and let him go",
+     "Take the strongbox",
+     "Pay the toll and pass"
+    ]
+   }
+  },
+  {
+   "id": "event/the-ice-standard",
+   "class": "scene",
+   "group": "events",
+   "name": "The Ice Standard",
+   "facts": {
+    "line": "A banner stands upright in a field of old dead, stiff with frost.",
+    "text": "A banner stands upright in a field of old dead, stiff with frost. Six hundred lie round it where they stood. Nobody has taken it down in nineteen years, and nobody has been asked to.",
+    "fits": [
+     "war",
+     "ruin"
+    ],
+    "choices": [
+     "Stand a night’s watch beside it",
+     "Search the dead around it",
+     "Pass by at a distance"
+    ]
+   }
+  },
+  {
+   "id": "event/the-thief-takers-rope",
+   "class": "scene",
+   "group": "events",
+   "name": "The Thief-Taker’s Rope",
+   "facts": {
+    "line": "A rider comes on at a walk, and a man on a rope walks ahead of the horse.",
+    "text": "A rider comes on at a walk, and a man on a rope walks ahead of the horse. Mardrek works for whichever court pays on delivery, and this one pays well. The prisoner looks at you as a drowning man looks at a plank.",
+    "fits": [
+     "town",
+     "wild"
+    ],
+    "choices": [
+     "Pay him to show you the knot",
+     "Cut the rope",
+     "Stand aside for the horse"
     ]
    }
   },

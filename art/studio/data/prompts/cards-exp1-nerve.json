@@ -1,0 +1,59 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-nerve.json, where that file has one, and take their people, things and places from it.",
+  "card/deadweight": {
+    "shot": "person",
+    "who": "one",
+    "light": "fog",
+    "subject": "a tall spare huntsman in a moss-green hooded wool coat, hood up, standing square with his short boar spear held level before his chest in both fists, and not moving",
+    "setting": "among grey beech trunks, in thick white fog",
+    "mood": "Everything he is not doing, held in front of him. White fog and one green shape."
+  },
+  "card/keepback": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a weathered hand lying flat and still on top of an upturned leather dice cup, keeping it shut, a few knucklebones beside it",
+    "setting": "on a scarred alehouse table, in the warm light of a candle out of view",
+    "mood": "Not this round. It will keep. Warm candlelight on old leather."
+  },
+  "card/setjaw": {
+    "shot": "close",
+    "who": "one",
+    "light": "snow",
+    "subject": "a hunter in a moss-green hooded wool coat seen from the side, his jaw clenched and his chin down in the collar, leaning into a wind full of driven snow with one forearm raised before his eyes",
+    "setting": "on the white flat of a frozen lake, with a dark line of pines far behind, under a low grey winter sky",
+    "mood": "Teeth together, and through it. Driven snow and a low grey sky."
+  },
+  "card/coldfury": {
+    "shot": "deed",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a calm hooded man in a moss-green wool coat walking forward at an even pace with a long knife held low and still at his side, and eight paces before him a broad man in a rust-red coat backing away with both palms raised",
+    "setting": "down a bare avenue of winter beeches, under a dull leaden sky",
+    "mood": "The shaking stopped a while ago. That is the worrying part. Dull leaden light through bare trees."
+  },
+  "card/unblinking": {
+    "shot": "back",
+    "who": "two",
+    "light": "window",
+    "subject": "a steward in a long black gown seen from behind, speaking with one palm lifted, and beyond him on a high-backed chair a thin king in a grey fur mantle who says nothing and watches him without blinking",
+    "setting": "in a bare stone hall, in cold daylight from one tall window at the side",
+    "mood": "Silent and missing nothing: one of them talks, and the other watches him do it. Cold window light."
+  },
+  "card/nottoday": {
+    "shot": "pair",
+    "who": "two",
+    "light": "dawn",
+    "subject": "a still huntsman in a moss-green hooded wool coat standing with his short boar spear grounded beside him, and twelve paces off a great grey boar halted in the middle of its charge and turning its head aside",
+    "setting": "in a frosted forest clearing, in the first pale light of dawn",
+    "mood": "He looks at it until it thinks better. Pale first light on frost."
+  },
+  "card/saynothing": {
+    "shot": "below",
+    "who": "one",
+    "light": "fire",
+    "subject": "a thin king in a grey fur mantle and an iron crown sitting upright on a high-backed wooden throne with his lips pressed shut and his palms flat on its arms, looking down",
+    "setting": "at the head of a dark hall, with the heads of a waiting crowd dim below him and two tall candles burning beside the throne",
+    "mood": "Eight years without a word, and a whole hall listening for one. Two candles and a shut mouth."
+  }
+}

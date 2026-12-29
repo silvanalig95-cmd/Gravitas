@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-faith.json, where that file has one, and take their people, things and places from it.",
+  "card/mortify": {
+    "shot": "deed",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a kneeling barefoot penitent in a coarse grey robe, upright with his bare shoulders bowed, and a pace behind him a second barefoot man in the same grey holding a short knotted rope's end raised no higher than his own shoulder",
+    "setting": "on the trodden earth before a tithe barn, under a flat grey sky",
+    "mood": "Plain, brotherly and without anger: they forgive one another like this. Flat grey daylight."
+  },
+  "card/invocation": {
+    "shot": "below",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a shouting penitent in a ragged grey robe and a deep hood, his head thrown back and his mouth open, one arm raised straight up with the palm open and the other fist clenched low and held back",
+    "setting": "on a bare hilltop beside a wooden wayside cross, against a pale gold dawn sky",
+    "mood": "The saint's name first, and then the arm. Pale gold light behind a raised palm."
+  },
+  "card/confession": {
+    "shot": "through",
+    "who": "two",
+    "light": "window",
+    "subject": "a penitent on his knees in a coarse grey robe and a deep hood, his head bowed before an old friar in an undyed grey habit, who sits on a stool with his ear turned and his eyes shut",
+    "setting": "seen from the dark of a side chapel through a low round arch, in a shaft of pale daylight from a window high up",
+    "mood": "Said aloud at last: it weighs the same, but somewhere else. One pale shaft of light in a dark church."
+  },
+  "card/plainsong": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "fire",
+    "subject": "a double row of hooded monks in black habits standing in their choir stalls, all mouths open on one note, each with a single candle burning before him",
+    "setting": "in the long dark choir of an abbey church, the two lines of candle flames running away into the dark",
+    "mood": "One note, held until the voice gives out, and then the next voice. Two long rows of small flames."
+  },
+  "card/offerup": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "window",
+    "subject": "a hand wound in bloodstained linen laying a strip of the same stained linen on a bare stone altar, between two unlit candles",
+    "setting": "in a small chapel, in a shaft of cold daylight from a narrow window",
+    "mood": "It hurt anyway. It may as well count. Cold daylight on stone and red linen."
+  },
+  "card/antiphon": {
+    "shot": "pair",
+    "who": "two",
+    "light": "night",
+    "subject": "two hooded monks in black habits facing each other over the width of a dark choir, the near one with his mouth open and one palm lifted, the far one small on the other side with his head already raised to answer",
+    "setting": "between two rows of empty stalls in an abbey church at night, with one hanging lamp between them",
+    "mood": "Asked from one side, and answered from the other, as it was last night. One lamp in a great dark."
+  },
+  "card/holyday": {
+    "shot": "deed",
+    "who": "many",
+    "light": "clear",
+    "subject": "an old friar in an undyed grey habit walking slowly between two lines of armed men in rust-red and grey coats, a tall wooden cross carried upright before him, and every spear on both sides held upright and still",
+    "setting": "over a stubble field, under a bright clear blue noon sky with high white cloud",
+    "mood": "A day on which no blood may be shed, and for once nobody tries. Bright noon light on pale stubble."
+  },
+  "card/newwords": {
+    "shot": "back",
+    "who": "many",
+    "light": "fire",
+    "subject": "a deacon in a white linen robe and a black stole seen from behind, both arms raised, singing to a packed dark nave of villagers in grey wool hoods who sing back with open mouths, every one of them holding a lit candle",
+    "setting": "in a timber church with its doors wide open on the dusk, and at the back among the living a few pale still shapes who do not sing",
+    "mood": "The old hymns, with new words, and nobody is sure who has come to hear them. A hundred small flames."
+  }
+}

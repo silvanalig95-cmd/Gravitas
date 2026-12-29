@@ -1,0 +1,59 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-company.json, where that file has one, and take their people, things and places from it.",
+  "card/callback": {
+    "shot": "pair",
+    "who": "two",
+    "light": "dawn",
+    "subject": "a beckoning sergeant, a stocky bareheaded grey-haired man in a dark red quilted coat with one arm raised, and thirty paces off a company man in the same dark red and a wide-brimmed iron hat turning round on the road with his bundle on his back",
+    "setting": "at the edge of a camp of patched tents, under a cold pink dawn sky",
+    "mood": "He had not gone far. They never do before pay day. A cold pink dawn over a camp."
+  },
+  "card/veteran": {
+    "shot": "person",
+    "who": "one",
+    "light": "overcast",
+    "subject": "an old company man with a white stubbled jaw and a broken nose, in a faded dark red quilted coat and a wide-brimmed iron hat, his arms folded over the shaft of an ash spear, looking sideways with one eyebrow raised",
+    "setting": "before a timber palisade, under a flat grey sky",
+    "mood": "He has stood in a line before, and he has opinions about this one. Flat grey daylight."
+  },
+  "card/manatback": {
+    "shot": "close",
+    "who": "two",
+    "light": "storm",
+    "subject": "two men standing back to back, the near one a stocky grey-haired man in a dark red quilted coat seen from the side, the one behind him a hired spearman in a faded green quilted coat and a round iron cap, glancing round towards the way out",
+    "setting": "on a muddy field in driving rain, with dim shapes closing in all round under a storm-grey sky",
+    "mood": "He stays while it looks like winning. Driving rain and a storm-grey sky."
+  },
+  "card/pushofpike": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "low sun",
+    "subject": "a close block of company men in dark red quilted coats and wide-brimmed iron hats, all leaning forward as one with a hedge of long ash pikes levelled before them, the front rank bent low",
+    "setting": "on a stubble field with their long shadows before them, in low golden evening sun",
+    "mood": "Nobody fences in the press. They lean. Low golden sun on a hedge of points."
+  },
+  "card/rollcall": {
+    "shot": "deed",
+    "who": "many",
+    "light": "snow",
+    "subject": "a thin clerk in a black gown and a fur cap reading the names from a long notched tally stick, and before him a short uneven line of company men in dark red quilted coats, a few of them answering with a raised arm, with gaps where others ought to stand",
+    "setting": "in a snow-covered fort yard, under a pale grey winter sky",
+    "mood": "Fewer answer than are paid. Snow light on a short line."
+  },
+  "card/standingorders": {
+    "shot": "through",
+    "who": "many",
+    "light": "fire",
+    "subject": "a sergeant seen from behind, a stocky bareheaded grey-haired man in a dark red quilted coat with one arm stretched out pointing along a wall, and before him a half ring of company men in wide-brimmed iron hats listening with their heads bent",
+    "setting": "seen through the dark arch of a fort gate, in the light of a brazier burning inside the yard",
+    "mood": "Said once, at the gate, so that nobody has to shout later. Brazier light through a dark arch."
+  },
+  "card/standsto": {
+    "shot": "below",
+    "who": "many",
+    "light": "dawn",
+    "subject": "a long rank of company men in dark red quilted coats and wide-brimmed iron hats standing to along the top of a great wall, each with an ash spear upright at his side, and a torn dark red banner on an ash pole in the middle of them",
+    "setting": "on the battlements of a black stone fortress seen from the ditch beneath, against a cold pink dawn sky",
+    "mood": "Every dawn, paid or not. A cold pink sky behind a row of dark hats."
+  }
+}

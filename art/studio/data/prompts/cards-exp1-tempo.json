@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-tempo.json, where that file has one, and take their people, things and places from it.",
+  "card/thinkahead": {
+    "shot": "person",
+    "who": "one",
+    "light": "window",
+    "subject": "an old marsh woman in a white linen headcloth tied under her chin and a dark olive wool gown, sitting with her back half turned to an open door and setting one flat river pebble on top of a small stack of others on the table before her",
+    "setting": "in a turf-roofed hut, in daylight from the door, with the small dim shape of a shouting man in a blue coat far outside",
+    "mood": "This round is already lost or won. She is thinking about the next. Quiet daylight through a door."
+  },
+  "card/feelout": {
+    "shot": "pair",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a wary old woman in a white linen headcloth and a patched shawl holding her crooked blackthorn stick out at arm's length, and eight paces off a big man in a brown quilted coat stopped with his spear levelled, each waiting for the other",
+    "setting": "on a dyke road between reed beds, under a low grey sky",
+    "mood": "The first exchange is for learning, and she means to pay little for it. Low grey light on still water."
+  },
+  "card/foretold": {
+    "shot": "back",
+    "who": "two",
+    "light": "dusk",
+    "subject": "a seer seen from behind, a small bent old woman in a white linen headcloth and a patched shawl pointing her crooked blackthorn stick at a patch of bare ground, and beyond it a big man in a red coat in the air in a leap that will bring him down exactly there",
+    "setting": "at the edge of a marsh, under a sour pale yellow evening sky with low mist",
+    "mood": "She said what he would do. Then he had to. A sour yellow evening over the marsh."
+  },
+  "card/badtiming": {
+    "shot": "close",
+    "who": "two",
+    "light": "storm",
+    "subject": "a toppling man in a grey mail shirt, a heavy maul hauled right back over his head for a great blow, caught off balance and tipping backwards, and before him, small and still, an old woman in a white linen headcloth with one finger raised and her mouth open on a word",
+    "setting": "on a plank bridge in a rising wind, under a storm-dark sky",
+    "mood": "The worst word at the worst moment. It is a craft. Storm light on a man who is falling."
+  },
+  "card/studyhim": {
+    "shot": "through",
+    "who": "one",
+    "light": "clear",
+    "subject": "a big man in a green coat practising cuts with an arming sword in a yard, in the middle of the same swing he has made a hundred times, his worn track plain in the dust round him",
+    "setting": "seen from the dark inside a turf-roofed hut through its low doorway, with the edge of a white headcloth at one side of the opening, in bright clear noon daylight",
+    "mood": "Every habit he has is a door left open. Bright noon light beyond a dark doorway."
+  },
+  "card/whilerecovers": {
+    "shot": "deed",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a huge man in a black quilted coat stumbling forward after a great swing that found nothing, his long axe buried in the mud and dragging him down on to one knee, and two paces to his side a small bent old woman in a white linen headcloth walking calmly past him",
+    "setting": "on a dyke road, in low amber evening sun over still black water",
+    "mood": "All that weight in the air, and nowhere to put it. Low amber sun on black water."
+  },
+  "card/stepahead": {
+    "shot": "above",
+    "who": "two",
+    "light": "snow",
+    "subject": "an old woman seen from straight above, small in a white linen headcloth and a dark olive gown, standing one step outside a long curved furrow that a sword has just cut in the snow, and the big man in a grey cloak who cut it stretched out at the far end of his swing",
+    "setting": "on the snow-covered ice of a marsh pool, with reeds at the edge",
+    "mood": "She stands where the blade was going to be, a little early. One dark furrow in white snow."
+  },
+  "card/leaddance": {
+    "shot": "deed",
+    "who": "two",
+    "light": "fire",
+    "subject": "a tall woman in a dark green gown and a white veil walking a slow measure with one arm held out behind her, and a step behind her a boy in a red tunic and a thin gold circlet following with his own arm raised towards hers, watching his feet",
+    "setting": "down the middle of a great hall between two rows of watching lords in the dark, in the light of many candles on iron stands",
+    "mood": "She leads, and he believes he chose the steps. Candlelight on green and gold."
+  }
+}

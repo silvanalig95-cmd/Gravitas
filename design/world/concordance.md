@@ -6,37 +6,37 @@ Every proper name and every hint about the world that the content holds, with wh
 
 Three sources, never mixed:
 
-- **In the game**: `play/game/data/game.js`, what the build plays. 3448 names and lines read (97 enemies, 916 cards of which 481 have a flavour line, 104 events, 12 kinds of land, 90 pieces of gear, 32 followers, 17 traits, 28 services). Rules text is not read: it says nothing about the world.
+- **In the game**: `play/game/data/game.js`, what the build plays. 3730 names and lines read (97 enemies, 1042 cards of which 607 have a flavour line, 109 events, 12 kinds of land, 90 pieces of gear, 32 followers, 17 traits, 28 services). Rules text is not read: it says nothing about the world.
 - **On the map**: the baked continent of seed 14 (`play/game/data/world-map.js`): 8 realms, 82 lands, 272 named sites, 37 named rivers, 6 lakes. Its names are dealt from tables in `play/game/world.js`; they were not written to mean anything, and the lore gives them their meaning afterwards.
 - **In the catalogue only**: enemies, places, events, rewards and quests under `design/` that the build does not hold (1707 names and lines). They are ideas in store, not facts; names and one-line descriptions only.
 
 ## Contents
 
 - **Faith**
-  - Saints by name (151)
-  - The Church’s people and offices (94)
-  - What the Church does and keeps (133)
+  - Saints by name (156)
+  - The Church’s people and offices (96)
+  - What the Church does and keeps (136)
 - **The dead**
-  - Dead kings and their courts (31)
-  - The dead that walk, and what is done about them (107)
+  - Dead kings and their courts (32)
+  - The dead that walk, and what is done about them (112)
 - **The uncanny**
-  - The Night Mother (7)
-  - Witches, hexes, and the people who deal in them (26)
+  - The Night Mother (8)
+  - Witches, hexes, and the people who deal in them (28)
   - Other uncanny things (39)
 - **The riders and the great ills**
   - The Pale Rider, the Famine, plague and pox (48)
 - **Crown, law and lords**
-  - Kings, lords and their officers (150)
-  - Law, custom and oaths (79)
+  - Kings, lords and their officers (158)
+  - Law, custom and oaths (83)
 - **War**
-  - The war, the levy and the garrisons (107)
-  - Free companies, reavers and other armed bands (57)
+  - The war, the levy and the garrisons (109)
+  - Free companies, reavers and other armed bands (60)
 - **The old days**
-  - The old empire, and every count of years (74)
+  - The old empire, and every count of years (77)
 - **Money and work**
-  - Coin, debt and trade (81)
+  - Coin, debt and trade (83)
 - **The year**
-  - Named days, seasons and weather (45)
+  - Named days, seasons and weather (47)
 - **Beyond the map**
   - What lies outside the continent (4)
 - **Registers**
@@ -57,13 +57,18 @@ Three sources, never mixed:
 **In the game**
 
 - card Overreach, flavour: “Sigeric the Elder reached too far at the ford, and Aldricmark has a boy king.”
+- card Walk It Off, flavour: “Saint Orran came on foot, and left the rest by the road.”
 - card Everything You Have, flavour: “Old King Sigeric at the ford, when they told him to wait for the horse.”
 - card Psalm, flavour: “The one for travellers. Saint Orran is said to have walked the land on it.”
 - card Hold Up the Light, flavour: “As Saint Hild did, going down after the buried shift.”
 - card Martyr’s Share, flavour: “They charge a penny at Ostrel to see the tree Saint Edran was tied to.”
 - card Sanctuary, flavour: “Saint Wend’s law: no blood on this floor, whoever is following.”
+- card Invocation, flavour: “The saint’s name first. Then the arm.”
+- card Holy Day, flavour: “No blood may be shed on Saint Orran’s day. Ask Hendreth.”
+- card Say Nothing, flavour: “King Carveth has not spoken for eight years. Orrangate listens.”
 - card The Given Word, flavour: “Aldric’s oath is still the form: on his name, with a hand on iron.”
 - card The Unbroken Word, flavour: “What eight wardens swore to Aldric held for a hundred and forty years.”
+- card The Oldest Oath, flavour: “Eight wardens swore to Aldric at High Hall. Count who kept it.”
 - card The Hunger, flavour: “It was a man once, at Saint Ysmere’s gate, in the famine year.”
 - enemy card Answer in Kind (The Lost Soldier), flavour: “His last order from old King Sigeric, and nobody has changed it.”
 - enemy card Remembered Drill (The Drunk Knight), flavour: “The drill of old King Sigeric’s household, which he was in until the ford.”
@@ -170,11 +175,13 @@ Three sources, never mixed:
 
 - character The Penitent, line: “Whatever it was, he has not finished paying.”
 - card Sour the Well, flavour: “The well at Bittermill went sour the year of the battle. They blame the Bishop.”
+- card Blood for Blood, flavour: “Prior Thelan had thirty monks, and kept count on his own back.”
 - card Miserere, flavour: “Hendreth has sung it for eight years to a bishop who is not listening.”
 - card Rebuke, flavour: “The Bishop gave one to a king, and Hendreth has had no priest since.”
 - card Dirge, flavour: “In Hendreth it is sung at night, by men no bishop ordained.”
 - card Penance, flavour: “Three strokes and count them aloud, which Prior Thelan no longer does.”
 - card Lay On Hands, flavour: “The Grey Sisters of Thessane do it daily and call it nursing.”
+- card The New Words, flavour: “The old hymns, with new words. The Deacon of Kiteminster sang them.”
 - card Wear Him Down, flavour: “How the League fought the Bishop: it let him pay his army a second summer.”
 - card Give Quarter, flavour: “Abbess Thalis buries both sides. It has made Candle Abbey very hard to burn.”
 - enemy card The Scourging (The Road Preacher), flavour: “He preaches the New Words on any road the Bishop’s men are not watching.”
@@ -271,6 +278,7 @@ Three sources, never mixed:
 **In the game**
 
 - character The Bounds-Walker, line: “He knows where every parish ends. He has buried somebody on most of the lines.”
+- card The Standard Still Stands, flavour: “The Vigil’s banner still stands on Hoar Field, frozen upright.”
 - card Blood Tithe, flavour: “The See takes a tenth of everything. This is the other kind.”
 - card Psalm, flavour: “The one for travellers. Saint Orran is said to have walked the land on it.”
 - card Sermon, flavour: “Short, by Thessane’s standards: it ends before anyone is burned.”
@@ -284,6 +292,8 @@ Three sources, never mixed:
 - card Sanctuary, flavour: “Saint Wend’s law: no blood on this floor, whoever is following.”
 - card Requiem, flavour: “Read each morning at Candle Abbey, for the dead of Sable Lea.”
 - card The Whole Office, flavour: “Sung seven times a day under Cragseam, by a choir that has not come up.”
+- card Confess, flavour: “Said aloud, to anybody. It weighs the same but somewhere else.”
+- card The New Words, flavour: “The old hymns, with new words. The Deacon of Kiteminster sang them.”
 - card Stare, flavour: “The Mute of the Iron Adit does nothing else, and men confess.”
 - card Vigil, flavour: “Kept by six hundred knights the night before Hoar Field.”
 - card Give Quarter, flavour: “Abbess Thalis buries both sides. It has made Candle Abbey very hard to burn.”
@@ -411,6 +421,7 @@ Three sources, never mixed:
 
 - card Bide Your Time, flavour: “The King Under the Hill has never called a debt in early.”
 - card The Black Ledger, flavour: “The King Under the Hill keeps this one, and the dead are not crossed out of it.”
+- card The Crown Under the Hill, flavour: “He lends gold at Chalk Barrow. This he did not lend.”
 - enemy card Tribute (The Barrow-King), flavour: “He still expects it.”
 - enemy card Waltheof’s Order (The Last Lord), flavour: “Earl Waltheof has nine men and a county of ash, and they still salute.”
 - enemy card Foreclose (The Creditor), flavour: “Sent from Chalk Barrow by the King Under the Hill.”
@@ -464,6 +475,7 @@ Three sources, never mixed:
 - card What the Dead Remember, flavour: “They were afraid once. It can be brought back.”
 - card Vengeance, flavour: “Sworn by the Countess over a coffin that was a head short.”
 - card The Black Ledger, flavour: “The King Under the Hill keeps this one, and the dead are not crossed out of it.”
+- card The Crown Under the Hill, flavour: “He lends gold at Chalk Barrow. This he did not lend.”
 - enemy card Grave-Cold (The Barrow-Wight), flavour: “The cold of the Cold Graves, which were farms once.”
 - enemy card Verse (The Deacon and His Choir), flavour: “From the New Words: the dead who walk are the ones who were promised.”
 - enemy card Overhand of the Dead (The Revenant Knight), flavour: “Two hundred years at one door, and it has not changed.”
@@ -547,6 +559,10 @@ Three sources, never mixed:
 - event Fog on the Moor, choice “Follow the lights”, said: “They lead you true, and past a drowned cart nobody had found.”
 - event The Churchyard, text: “An old man to his waist in a grave, and four more marked out with string. He says the parish has gone, and the work has not.”
 - event The Churchyard, choice “Offer him the road”: “He finishes the grave first. Then he cleans the spade, and brings it.”
+- event The Sleeper in the Chalk, line: “A barrow door stands open, and a lamp burns inside that nobody trimmed.”
+- event The Sleeper in the Chalk, text: “A barrow door stands open, and a lamp burns inside that nobody trimmed. A table is laid, with a purse on it. The sleeper at its head wears a crown, and has not moved since the chalk was cut.”
+- event A Stone for the Wall, line: “Masons on the wall walk, cutting stones for men who are not dead yet.”
+- event A Stone for the Wall, text: “Masons on the wall walk, cutting stones for men who are not dead yet. The pay stopped at Marrowall and the wall did not. The foreman looks at you, then at the stone he has just finished.”
 - gear Barrow Blade, line: “Green with a rust that is not rust.”
 - gear Drowned Man’s Mail, line: “It has never dried. It will not start now.”
 - gear The Restless Boots, line: “Cut from the last man of the Black Pilgrimage, on the Way of Ashes. He was still walking.”
@@ -570,6 +586,7 @@ Three sources, never mixed:
 
 **In the game**
 
+- card The Lullaby, flavour: “No spinning after dark. The Night Mother hums it anyway.”
 - enemy The Night Mother, line: “Every village in the Dry Stones has a story about her. They do not agree, and all are true.”
 - enemy The Night Mother, when it turns: “The stories stop disagreeing.”
 - gear The Night Mother’s Distaff, line: “She spins. Nobody asks what from.”
@@ -591,6 +608,8 @@ Three sources, never mixed:
 - card Evil Eye, flavour: “She only looked at him. He dropped the cup.”
 - card Witch-Knot, flavour: “Tied and left on the table, it only gets tighter.”
 - card Overlook, flavour: “Tola of Heronhithe never looks straight at what she means to sink.”
+- card Old Acquaintance, flavour: “You know its habits. That is most of a curse.”
+- card Hanging Curse, flavour: “Said once, and left in the air over him.”
 - enemy card Entered Against You (The Summoner), flavour: “Item: one curse, spoken. Item: one threat, uttered.”
 - enemy The Hedge-Witch, line: “She was here before the hedge.”
 - enemy The Acolytes, line: “Five hoods, five candles. One of them is somebody’s daughter.”
@@ -738,16 +757,21 @@ Three sources, never mixed:
 - card Overreach, flavour: “Sigeric the Elder reached too far at the ford, and Aldricmark has a boy king.”
 - card Patience, flavour: “The Council of Valosse has outwaited three kings so far.”
 - card Cut and Cover, flavour: “Drilled on every wall the old kingdom paid for, and on a few since.”
+- card The Thief-Taker’s Knot, flavour: “Mardrek works for whichever court pays. The knot is his own.”
 - card Everything You Have, flavour: “Old King Sigeric at the ford, when they told him to wait for the horse.”
+- card The Champion’s Pace, flavour: “Hadren, the King’s Champion, walks to his fights. They wait for him.”
 - card A Thousand Cuts, flavour: “Earl Hargund had thirty wounds at Sable Lea, and none was mortal.”
 - card The Red Ledger, flavour: “The book is kept at Valosse. Three kings are in it.”
 - card Rebuke, flavour: “The Bishop gave one to a king, and Hendreth has had no priest since.”
 - card Cold Eye, flavour: “How an alderman of Valosse looks at a king, and then at his collateral.”
 - card Keep Your Counsel, flavour: “King Carveth has said nothing for eight years, and nobody has caught him out.”
+- card Unblinking, flavour: “Talek says what the king means. The king watches him say it.”
+- card Say Nothing, flavour: “King Carveth has not spoken for eight years. Orrangate listens.”
 - card Give Nothing, flavour: “The Council’s answer to three kings, since the autumn the war stopped.”
 - card Meet the Charge, flavour: “Done properly once, at Sable Lea, against the king’s horse.”
 - card Rout, flavour: “At Sable Lea the king’s line went all at once, like a hedge in a flood.”
 - card Make an Example, flavour: “Tavian kept Earl Hargund’s head and sent the rest home, to be understood.”
+- card The Head Sent Home, flavour: “Earl Hargund came home from Sable Lea without it.”
 - card Hired Spear, flavour: “Three years unpaid by one king or another, and glad of the change.”
 - card Spend Them, flavour: “How King Tavian fought at Sable Lea, and why he is short of men at Marrowall.”
 - card They Would Die for You, flavour: “Nine men still salute Earl Waltheof, and he knows each one’s mother by name.”
@@ -755,6 +779,8 @@ Three sources, never mixed:
 - card Goad, flavour: “His mother, his lord, his sword arm. Pick one.”
 - card I Know How This Ends, flavour: “Jorent said so in the first year of the war, and lent to all three kings.”
 - card An Open Book, flavour: “The boy king at Brackmouth wants High Hall, and it is written all over him.”
+- card Lead the Dance, flavour: “Wynflaed sold the horses. The boy king thinks he chose to stay.”
+- card The Tax Farmer’s Seal, flavour: “Four men collect one toll. The seal is why Flaven collects first.”
 - card By My Oath, flavour: “The lord is dead. The oath did not notice.”
 - enemy card Answer in Kind (The Lost Soldier), flavour: “His last order from old King Sigeric, and nobody has changed it.”
 - enemy card Nock and Aim (The Poacher), flavour: “The forest is the lord’s. The bow is his.”
@@ -814,6 +840,7 @@ Three sources, never mixed:
 - event A Body in the Weir, choice “Fetch the reeve”: “The reeve pays the finder’s penny. The miller will remember you.”
 - event Nobody in Particular, choice “Carry something heavy somewhere important”: “A steward who thinks he hired you writes you a pass.”
 - event The Magistrate Needs a Witness, line: “He needs one more witness to something you did not see.”
+- event The Thief-Taker’s Rope, line: “A rider comes on at a walk, and a man on a rope walks ahead of the horse.”
 - gear Herald’s Tabard, line: “A herald’s person is sacred. The tabard is all that says so.”
 - gear The Thirteenth Key, line: “Twelve doors in the house. The steward counted twice.”
 - gear Bailiff’s Tipstaff, line: “The crown on the end is brass. It still counts.”
@@ -894,13 +921,17 @@ Three sources, never mixed:
 - character The Sworn, line: “The oath outlived the lord.”
 - card Blood Price, flavour: “The old law set it at forty shillings for a free man. It has gone up.”
 - card Sanctuary, flavour: “Saint Wend’s law: no blood on this floor, whoever is following.”
+- card Stand as Sworn, flavour: “The post is the oath. Leaving it is the other thing.”
 - card Wear It Openly, flavour: “The brand, the scars, the thing that follows you.”
+- card Roll Call, flavour: “Dravent’s clerk reads the names every morning. Fewer answer than are paid.”
 - card The Given Word, flavour: “Aldric’s oath is still the form: on his name, with a hand on iron.”
 - card Sworn Stroke, flavour: “Every promise kept is weight behind the edge.”
 - card Vengeance, flavour: “Sworn by the Countess over a coffin that was a head short.”
 - card Shield-Oath, flavour: “Sworn on the shield, so the shield stays up.”
 - card The Unbroken Word, flavour: “What eight wardens swore to Aldric held for a hundred and forty years.”
 - card Kept at Last, flavour: “Sworn to a dying man at Ashstow, and kept to his daughter.”
+- card Vow of the Sword, flavour: “The oldest form of it. It has no clause about shields.”
+- card The Oldest Oath, flavour: “Eight wardens swore to Aldric at High Hall. Count who kept it.”
 - card Bribe, flavour: “In Sevar it is called a fee, and there is a clerk to write the receipt.”
 - card By My Oath, flavour: “The lord is dead. The oath did not notice.”
 - enemy card Beg Your Pardon (The Cutpurse and Her Brother), flavour: “He apologises. She is already gone.”
@@ -997,6 +1028,8 @@ Three sources, never mixed:
 - card Levy Spearmen, flavour: “Called to Coldmuster for forty days, some time ago.”
 - card Crossbowman, flavour: “One bolt, well chosen. Then the long business of the windlass.”
 - card Sergeant, flavour: “He does not shout. He has not needed to for years.”
+- card Veteran, flavour: “He has stood in a line before. He has opinions about yours.”
+- card Level the Pikes, flavour: “Nobody fences in the press. You lean.”
 - card I Know How This Ends, flavour: “Jorent said so in the first year of the war, and lent to all three kings.”
 - enemy card Starved Flail (The Starved Deserter), flavour: “Army issue, like the hunger behind it.”
 - enemy card Called Up, Not Asked (The Levy), flavour: “Whoever is next gets sent.”
@@ -1095,12 +1128,15 @@ Three sources, never mixed:
 
 - character The Sellsword, line: “Loyal while the purse is heavy.”
 - card Half-Sword, flavour: “How the Free Company opens plate: one hand on the grip, one on the blade.”
+- card Well-Worn Kit, flavour: “The Free Company buys nothing new. New has not been tried.”
+- card Add It Up, flavour: “A sellsword’s arithmetic: nothing, nothing, nothing, and then the bill.”
 - card Wait for the Opening, flavour: “The Free Company has waited three years at Ironwall for one.”
 - card Let Him Break on It, flavour: “How the Free Company holds Ironwall: the others do the running.”
 - card Hamstring, flavour: “The reavers do it to the plough oxen first, so that nobody follows.”
 - card Let One Go to Tell It, flavour: “The reavers leave one man alive in each village, to spare themselves the next.”
 - card Double Pay, flavour: “The Free Company’s rate for holding what the others ran from.”
 - card The Company’s Colours, flavour: “Men will die for a rag on a pole, and the Free Company’s is red.”
+- card The Company Stands To, flavour: “Dravent’s Free Company stands to at Ironwall every dawn, paid or not.”
 - card Sand in the Eyes, flavour: “Fen Crossing sand is best, the reavers say: it has shell in it.”
 - enemy card Push of Pike (The Free Company’s Captain), flavour: “The Free Company learned it guarding silver carts out of Hendreth.”
 - enemy card The Company’s Pay Chest (The Free Company’s Captain), flavour: “Three kings owe the Free Company. The captain still pays.”
@@ -1161,6 +1197,8 @@ Three sources, never mixed:
 **In the game**
 
 - character The Sergeant, line: “Twenty years of other men’s wars, and a voice to show for it.”
+- card Know Your Tools, flavour: “Ten years with the same axe. It has stopped arguing.”
+- card Save Your Strength, flavour: “The Marrowall men have gone three years unpaid. They ration everything.”
 - card Wait for the Opening, flavour: “The Free Company has waited three years at Ironwall for one.”
 - card Still Water, flavour: “Widow Mere has shown no ripple in three years, whatever the wind does.”
 - card Hired Spear, flavour: “Three years unpaid by one king or another, and glad of the change.”
@@ -1203,6 +1241,7 @@ Three sources, never mixed:
 - event A Man Holding His Belly In, line: “Sitting against a milestone, holding himself together with both hands.”
 - event A Man Holding His Belly In, text: “Sitting against a milestone, holding himself together with both hands. He asks if you have anything. He means anything at all.”
 - event The Journeyman’s Fire, text: “A young smith with a borrowed anvil and three years of road behind him. He shows you his hands before you have asked what he can do.”
+- event The Ice Standard, text: “A banner stands upright in a field of old dead, stiff with frost. Six hundred lie round it where they stood. Nobody has taken it down in nineteen years, and nobody has been asked to.”
 - gear The Standing Wall, line: “The Free Company’s great pavise. Forty years in the line, never once carried backward.”
 - gear Road-Book, line: “The straight roads are older than the Church. Somebody drew them before anybody counted years.”
 - follower The Levy Spearman, line: “Forty days’ service owed. This is day two hundred.”
@@ -1253,6 +1292,7 @@ Three sources, never mixed:
 - card Martyr’s Share, flavour: “They charge a penny at Ostrel to see the tree Saint Edran was tied to.”
 - card Bide Your Time, flavour: “The King Under the Hill has never called a debt in early.”
 - card The Black Ledger, flavour: “The King Under the Hill keeps this one, and the dead are not crossed out of it.”
+- card The Crown Under the Hill, flavour: “He lends gold at Chalk Barrow. This he did not lend.”
 - enemy card Push of Pike (The Free Company’s Captain), flavour: “The Free Company learned it guarding silver carts out of Hendreth.”
 - enemy card By the Head (The Slaver and His Crew), flavour: “You are worth more whole.”
 - enemy card By the Head (The Slaver and His Crew), flavour: “Ketil’s price on the quay at Ormness, for anyone nobody has ransomed.”
@@ -1311,6 +1351,7 @@ Three sources, never mixed:
 - event The Lender’s Table, choice “Walk past the table”: “The lender does not look up. The other one does.”
 - event Fever in the Street, choice “Help him with the cart”: “The parish pays by the load. You do not ask what the cough is that you take away with you.”
 - event The Pedlar’s Cart, line: “A cart with a broken wheel, and a man sitting on the shaft as if he had chosen the spot.”
+- event The Keeper’s Seal, choice “Take the strongbox”: “It is mostly clipped pennies. He watches you count them.”
 - gear Traveller’s Cloak, line: “Wool, grease, and the smell of every inn since.”
 - gear Pilgrim’s Weeds, line: “Grey wool and a tin shell. Stops nothing but questions.”
 - gear Brass Signet, line: “Some merchant’s. It still gets you served ahead of the queue.”
@@ -1338,6 +1379,7 @@ Three sources, never mixed:
 
 **In the game**
 
+- card The Standard Still Stands, flavour: “The Vigil’s banner still stands on Hoar Field, frozen upright.”
 - card I Know How This Ends, flavour: “Jorent said so in the first year of the war, and lent to all three kings.”
 - card The Thirteenth Hour, flavour: “The bell at Candlestow struck it in the Long Night. People got dressed.”
 - enemy card Lifts the Veil (The Grave-Bride), flavour: “She has worn it since the famine winter, behind a wall.”
@@ -1367,6 +1409,7 @@ Three sources, never mixed:
 - event A Chained Chest in the Ford, text: “Chained shut, and too heavy to have floated there. Somebody meant to come back for it. The river has other plans by spring.”
 - event A Chained Chest in the Ford, choice “Leave it for the river”: “By spring it will be somebody else’s puzzle.”
 - event Ice on the Mere, choice “Cross”, said: “Light feet. You pass a pack frozen to the ice, and its owner under it.”
+- event The Ice Standard, choice “Search the dead around it”: “Rings, a buckle, a purse frozen shut. The banner does not turn to watch you.”
 - gear Straw Crown, line: “The harvest king wears it for a day. Then the harvest is brought in.”
 - service The Sledge Camp, line: “Furs, a winter cloak, and things from across the water that nobody here can name.”
 - service The Charcoal Sled, line: “He has not spoken since Lammas. The fire says what needs saying.”
@@ -1803,4 +1846,4 @@ Found while filing. None is fatal; each is a choice the lore has to make.
 
 ---
 
-726 of the 1849 lines of prose in the game are filed under at least one subject above. The other 1123 name nothing and state nothing about the world beyond the moment they describe (run the script with `--unfiled` to print them).
+763 of the 2000 lines of prose in the game are filed under at least one subject above. The other 1237 name nothing and state nothing about the world beyond the moment they describe (run the script with `--unfiled` to print them).

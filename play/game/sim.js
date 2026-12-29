@@ -34,6 +34,17 @@ function plan(S, budget) { const was = { burdens: burdensIn(S) }; let best = { v
   (function go(T, first) { nodes++; const E = X.clone(T); X.endRound(E); const v = value(E, was) + stanceNext(T) - (first ? 0 : .01); if (v > best.v) best = { v, first }; if (nodes >= budget || T.fight.done) return;
     const tried = {}; for (const c of tries(T)) { const k = c.id + (c.up ? '+' : ''); if (tried[k] || X.refusal(T, c)) continue; tried[k] = 1; const N = X.clone(T); X.play(N, c.uid); answer(N); if (N.fight.done) { const v2 = value(N, was); if (v2 > best.v) best = { v: v2, first: first || c.uid }; continue; } go(N, first || c.uid); if (nodes >= budget) return; } })(S, null);
   return best; }
+// ---- expansion 1 (added lines): what the bots must know to play the cards of design/cards/expansion-1.md ----
+// A card in play is worth the rounds it still has: the more of the enemy is left, the more. A card that would leave play loses that worth, so a bot plays to keep it
+// (an attack card for Raised Axe, three attacks for Momentum). What a card played makes hold for the fight, a round made Read, an enemy Stalled next round and Effort
+// carried over count too. Two cards in play are weighed by what they cost: Run Hot only while Health is plentiful, No Way Out only once the Fear is there.
+const IN_PLAY = { runhot: S => S.me.body > 18 ? 9 : -12, nowayout: S => (S.fight.foe.fear || 0) >= 9 ? 12 : -8 };
+{ const value0 = value; value = function (S, was) { const v = value0(S, was), F = S.fight; if (F.done || F.flee) return v; const long = Math.min(1, F.foe.body / 40);
+    return v + (F.inPlay || []).reduce((t, c) => t + (IN_PLAY[c.id] ? IN_PLAY[c.id](S) : 6 + 3 * (X.def(c).tier || 0)), 0) * long + (F.standing || []).filter(e => !e.round).length * 4 * long + (F.readThis ? 3 : 0) + (F.foe.stalled ? 8 : 0) + (F.banked || 0) * 6; }; }
+// A choice among the cards of the hand (Keep It Back, Think Ahead): the bot keeps or puts back the best card it cannot pay for now, else its dearest; never a Burden while another card is there.
+{ const answer0 = answer; answer = function (S) { const F = S.fight, A = F.ask; if (!A || A.do !== 'pick' || !A.opts.length || !A.opts.every(o => o.hand) || /Burden/.test(A.say || '')) return answer0(S);
+    const worth = o => { const c = F.hand.find(k => k.uid === o.uid), K = c && X.def(c); if (!K) return -99; if (K.type === 'burden' || K.cost == null) return -50; return (X.cost(S, c) > F.turn.effort ? 10 : 0) + (K.tier || 0) * 2 + K.cost; };
+    X.choose(S, [A.opts.slice().sort((a, b) => worth(b) - worth(a))[0].uid]); }; }
 const BOTS = {
   // looks ahead within the round
   plain(S) { const F = S.fight; if (F.ask) return answer(S); const p = plan(S, 60); if (p.first == null) { if (p.v < -1e5 && S.me.nerve > 0 && !F.turn.nerve && F.hand.length && X.nerve(S)) return; return X.endRound(S); } X.play(S, p.first); },
@@ -165,6 +176,20 @@ function playRun(seed, hero, bot, max) { let a = seed * 7919 + 1; const r = () =
   for (let n = 0; n < (max || 20000) && !S.over; n++) { if (S.fight && !S.fight.done) { last = { foe: S.fight.foe.id, land: R.standing(S).land.kind, kind: S.ctx && S.ctx.kind }; const F = S.fight; if (seen !== F || F.round !== F.simRound) { seen = F; F.simRound = F.round; const t = by[F.foe.id] = by[F.foe.id] || tallyNew(); note(t, S); } } runStep(S, r, bot || 'plain'); }
   for (const t of Object.values(by)) tallyAdd(T, t); return { moves: S.map.moves, days: S.map.day, lords: S.map.lords, over: S.over, last, deck: S.me.deck.length, coin: S.me.coin, stats: S.stats, alive: !S.over, feel: T, feelBy: by }; }
 
+// ---- expansion 1 (added lines): which cards the bot takes ----
+// The bot takes the rarest card it is shown. That is blind to what a card needs, and many of the expansion's cards need something: a follower, gear, Burdens, cards of one kind.
+// So a card of this list is passed over while the deck cannot use it (it counts 5 less). Offers without such a card are answered exactly as before.
+const deckFacts = S => { const m = S.me, D = m.deck.map(c => X.def(c)), n = f => D.filter(f).length, txt = K => K.text || '';
+  return { n: D.length, bound: n(K => K.bound), gear: Object.values(m.gear || {}).filter(Boolean).length, followers: (m.followers || []).length, companions: n(K => K.type === 'companion'), burdens: n(K => K.type === 'burden'), wounds: m.deck.filter(c => c.id === 'wound').length,
+    ups: m.deck.filter(c => c.up).length, heavy: n(K => K.cost >= 2), guards: n(K => K.type === 'guard'), attacks: n(K => K.type === 'attack'), order: n(K => /\*\*Order\*\*/.test(txt(K))), oaths: n(K => /"oaths"/.test(JSON.stringify(K.fx || []))), blood: n(K => /\*\*Blood\*\*/.test(txt(K))),
+    once: n(K => /Once in a fight/.test(txt(K))), lasting: n(K => K.lasts), fear: n(K => /\*\*Fear\*\*|Fear/.test(txt(K))) }; };
+const NEEDS = { knowtools: d => d.bound >= 4, wellwornkit: d => d.gear >= 3, tightenstraps: d => d.gear >= 2, strengthnumbers: d => d.followers >= 1, rollcall: d => d.followers >= 1, shieldstogether: d => d.companions >= 2, showofforce: d => d.companions >= 2,
+  holdthemoff: d => d.companions >= 1, standingorders: d => d.order >= 3, shoulderit: d => d.burdens >= 2, layitdown: d => d.burdens >= 3, walkitoff: d => d.burdens >= 2, hisproblem: d => d.burdens >= 2, offerup: d => d.wounds >= 1,
+  mastershand: d => d.ups >= 3, travellight: d => d.n <= 16, secondeffort: d => d.heavy >= 3, vowsword: d => d.guards * 3 <= d.n, momentum: d => d.attacks * 2 >= d.n, norest: d => d.attacks * 2 >= d.n, oldestoath: d => d.oaths >= 3, bloodforblood: d => d.blood >= 4,
+  onemoretrick: d => d.once >= 2, holdfield: d => d.lasting >= 2, nowayout: d => d.fear >= 5, runhot: d => d.blood >= 4, spitblood: () => false, narrowground: () => false };
+// Spit Blood: the bot cannot weigh Health now against Effort next round (nor can it for Bide), so it leaves the card. Narrow Ground answers enemies that play two cards a round, and the bot cannot know whom it will meet.
+{ const runStep0 = runStep; runStep = function (S, r, bot) { const M = S.modal; if (S.fight || !M || M.kind !== 'cards' || !M.cards.some(c => NEEDS[c.id])) return runStep0(S, r, bot);
+    const d = deckFacts(S), rate2 = c => rate(c) - (NEEDS[c.id] && !NEEDS[c.id](d) ? 5 : 0); let b = 0; M.cards.forEach((c, i) => { if (rate2(c) > rate2(M.cards[b])) b = i; }); return R.takeCard(S, S.me.deck.length > 24 && rate2(M.cards[b]) < 4 ? null : b); }; }
 module.exports = { BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');

@@ -1,0 +1,32 @@
+{
+  "event/the-sleeper-in-the-chalk": {
+    "shot": "through",
+    "subject": "a low chamber cut in white chalk with a long table laid for a guest, a leather purse lying on the board, and at its head a crowned sleeper sitting upright in a dusty purple mantle",
+    "setting": "seen from the dark of a barrow passage through its rough open doorway, in the yellow light of one oil lamp on the table",
+    "mood": "Waiting, and has been for a very long time. One yellow lamp in white chalk."
+  },
+  "event/a-stone-for-the-wall": {
+    "shot": "wide",
+    "subject": "a foreman mason in a leather apron and a grey wool cap, straightened up from his work and looking at us with a small squared block of pale stone in his fists, and behind him three more masons bent over trestles, cutting others like it",
+    "setting": "along the top of a long grey fortress wall with one gap in its parapet, under a low overcast sky",
+    "mood": "Busy, and grim about it: every stone here is for somebody. Low grey light on pale dust."
+  },
+  "event/the-keepers-seal": {
+    "shot": "person",
+    "subject": "a frightened toll keeper, a stout man in a fur-trimmed brown gown and a rolled cloth hat, standing behind a table with both palms open, a heavy round brass seal stamp with a wooden handle lying on the bare boards before him",
+    "setting": "inside a small toll house with the bar down over the road outside its window and nobody else in sight, in grey afternoon daylight",
+    "mood": "Frightened and reasonable: he has one thing left to offer. Grey daylight on brass."
+  },
+  "event/the-ice-standard": {
+    "shot": "place",
+    "subject": "a frozen field of low snow-covered mounds lying in rings round one tall war banner that still stands bolt upright, its torn white cloth stiff with ice",
+    "setting": "on a wide white plain with a few black crows on the nearest mounds, under a pale grey winter sky",
+    "mood": "Nobody has taken it down, and nobody has been asked to. White on white, and a pale sky."
+  },
+  "event/the-thief-takers-rope": {
+    "shot": "wide",
+    "subject": "a rider in a long oiled brown leather coat and a wide-brimmed hat coming on at a walk on a brown horse, and ahead of the horse, on a long rope tied to the saddle, a thin bareheaded man in a torn shirt walking with his wrists bound and looking straight at us",
+    "setting": "on a road between bare hedges, under a low yellow evening sky",
+    "mood": "Unhurried, and paid on delivery. A low yellow sky behind a dark rider."
+  }
+}

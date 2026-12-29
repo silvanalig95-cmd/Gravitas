@@ -1,0 +1,59 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-oath.json, where that file has one, and take their people, things and places from it.",
+  "card/unstained": {
+    "shot": "deed",
+    "who": "two",
+    "light": "storm",
+    "subject": "a spotless knight in plate armour and a white surcoat at the end of a long level cut, his longsword swept out to one side, and four paces beyond it a man in a mud-brown coat reeling back, mud flying up between them and none of it on the white",
+    "setting": "on a churned field in driving rain, under a storm-dark sky",
+    "mood": "A white surcoat is a boast, and he is keeping it. Rain, mud and one clean white shape."
+  },
+  "card/keepword": {
+    "shot": "close",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a knight in a shut helmet and a white surcoat, his shield held up before him on one arm and, in the fist of that same arm, awkwardly, a child's small wooden horse on a string",
+    "setting": "on a road beside a burnt cottage, under a dull red dusk sky",
+    "mood": "What he promised is in his fist, and in the way. Dull red dusk on a white surcoat."
+  },
+  "card/vowsword": {
+    "shot": "below",
+    "who": "one",
+    "light": "clear",
+    "subject": "a bareheaded knight in a white surcoat standing with his longsword held straight up before him in both gauntlets, the crossguard level with his eyes, and his shield cast down in the grass behind his heel",
+    "setting": "on a bare hilltop, against a clear bright blue morning sky",
+    "mood": "The oldest form of it: it has no clause about shields. Bright blue light behind a raised sword."
+  },
+  "card/notamark": {
+    "shot": "pair",
+    "who": "two",
+    "light": "overcast",
+    "subject": "an untouched knight in a white surcoat standing easy with his shield held loosely before him, and ten paces off a big man in a black quilted coat propped on his knees and heaving for breath, his axe hanging at his side and a dozen fresh notches hacked in the turf between them",
+    "setting": "on a tilting ground with a low fence, under a flat grey sky",
+    "mood": "Count them. The other man is. Flat grey daylight on a clean white surcoat."
+  },
+  "card/glove": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "fire",
+    "subject": "a steel gauntlet lying palm up on a floor of trodden rushes, a little curled, and the toe of a muddy boot standing just short of it, not yet moved",
+    "setting": "in a hall, in the red light of a hearth out of view, with the legs of benches dim behind",
+    "mood": "Some still pick it up. Most kick it back. Red hearth light on grey steel."
+  },
+  "card/parole": {
+    "shot": "deed",
+    "who": "two",
+    "light": "dawn",
+    "subject": "a beaten knight in dented grey plate kneeling upright and holding up his sheathed sword hilt-first on both open palms, and before him a knight in a white surcoat standing with one gauntlet half stretched out to take it",
+    "setting": "at a river ford, under a pale gold dawn sky with mist on the water",
+    "mood": "He gives his word, and somebody has to decide what it is worth. Pale gold dawn on still water."
+  },
+  "card/oldestoath": {
+    "shot": "place",
+    "who": "nobody",
+    "light": "snow",
+    "subject": "eight tall stone seats standing in a ring round one greater high seat, every one of them empty, with snow lying on each",
+    "setting": "in a great roofless hall with broken pillars, open to a low grey winter sky",
+    "mood": "Eight swore, and the seats are still here to be counted. Snow on old stone under a grey sky."
+  }
+}

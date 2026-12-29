@@ -1,0 +1,59 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-bleed.json, where that file has one, and take their people, things and places from it.",
+  "card/stalk": {
+    "shot": "through",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a big man in a pale linen shirt sitting on a fallen trunk in a clearing, one arm held over a red stain on his sleeve, looking round over his shoulder at the trees",
+    "setting": "seen from the dark of a thicket through a gap in the leaves, in low golden afternoon light",
+    "mood": "Nothing is done to him, and he is watched while it works. Low golden light in a clearing."
+  },
+  "card/pickmoment": {
+    "shot": "back",
+    "who": "two",
+    "light": "fog",
+    "subject": "a patient hunter in a moss-green hooded wool coat seen from behind, crouched low and still behind a beech trunk with a long knife held ready at his side, and ten paces beyond him a great stag standing side-on, its head just beginning to turn away",
+    "setting": "in a beech wood, in thin white morning mist",
+    "mood": "Waiting for it to turn: the hide is thinnest behind the shoulder. Thin white mist between grey trunks."
+  },
+  "card/drawhimon": {
+    "shot": "pair",
+    "who": "two",
+    "light": "clear",
+    "subject": "a huntsman walking calmly away, a man in a moss-green hooded wool coat with his back turned and his short boar spear trailing low at his side, and twelve paces behind him a big man in a pale linen shirt lumbering after him with a long red stain down his flank",
+    "setting": "on a pale stubble field, under a bright clear sky with a white sun",
+    "mood": "He shows it his back, and it cannot help itself. Bright white sun on pale stubble."
+  },
+  "card/bloodtrail": {
+    "shot": "trace",
+    "who": "nobody",
+    "light": "overcast",
+    "subject": "a line of small red drops on yellow bracken fronds and pale dead leaves, leading away along a narrow deer path, the drops closer together the farther they go",
+    "setting": "between grey beech trunks, in dull flat autumn daylight",
+    "mood": "Closer together every mile. Dull grey light, and red on yellow bracken."
+  },
+  "card/runitdown": {
+    "shot": "deed",
+    "who": "one",
+    "light": "snow",
+    "subject": "a running man in a moss-green hooded wool coat going at a long easy lope beside a broken trail of red in the snow, his short boar spear carried level at his side, his breath streaming behind him",
+    "setting": "over a white snow field towards a dark line of forest, under a pale winter sky",
+    "mood": "Nothing that leaves a trail gets far. Red on white snow under a pale sky."
+  },
+  "card/cutstraps": {
+    "shot": "close",
+    "who": "two",
+    "light": "dusk",
+    "subject": "a knight in grey plate armour staggering forward a step with one steel shoulder plate swinging loose from a cut strap and sliding down his arm, and close behind him a man in a moss-green hood already pulling back a long knife",
+    "setting": "in a sunken lane between high banks, under a dull red dusk sky",
+    "mood": "Plate is only as good as the leather that holds it on. Dull red dusk on loose steel."
+  },
+  "card/walkitdown": {
+    "shot": "back",
+    "who": "many",
+    "light": "dawn",
+    "subject": "three hunters in moss-green hooded wool coats seen from behind, walking abreast at an unhurried pace with their boar spears on their shoulders, and far ahead of them a big wounded stag walking too, its head low, no faster than they",
+    "setting": "over a frost-white heath towards a dark wood, under a cold pale yellow dawn sky",
+    "mood": "Nobody chases a hurt thing here. They walk behind. Cold yellow dawn over white frost."
+  }
+}

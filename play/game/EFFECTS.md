@@ -107,3 +107,75 @@ One block of added lines in `fight.js`, before `minds`. Nothing older was change
 - **An enemy card that remembers the round before** has no counter of its own: `was.attacked` is the enemy's attack, not yours. The Canon's Man keeps your answer in `rage` (`Asked Once` adds 1 if you attacked, `Asked Again` compares with `answerChanged` and takes it off). The fight screen shows it under the enemy as “The enemy’s Rage: 1”. An enemy that does this must not use `rage` for anything else.
 - **A card kept off the list.** `hidden: true` on an enemy card (it existed already) is what The False Pilgrim's knife uses: the card is in the deck and is not listed among the enemy's cards until it has been played once.
 - **An enemy that ends the fight by its own card** uses `['breakNow']` (it existed already). It works only while the enemy has a breaking point (a `breakAt` above 0, which the term `noBreak` sets to 0: on a battlefield the bell and the bread do nothing), and it ends the fight at once: the player is not asked whether to go after the enemy. The Leper (third Bell) and the Captain Who Ploughs (Break Bread) use it.
+
+## Expansion 1
+
+The cards of `design/cards/expansion-1.md`. Everything here lives in one block at the end of `fight.js` (headed `EXPANSION 1`); it adds to the tables above and wraps a few functions, and changes no line of them. `cards-exp1.test.js` plays every card of the expansion in both forms.
+
+### A card that stays in play: `lasts`, and the keyword Lasting
+
+A card whose data carries `lasts` does not go to the discard pile when it is played. It goes to `S.fight.inPlay` and carries `since`, the round it was played in. Its `fx` still happens when it is played. The text of such a card begins with the keyword **Lasting** (glossary: `lasting`) and says what makes it leave play.
+
+| Field of `lasts` | Does |
+|---|---|
+| `each: fx` | Happens at the start of each round after the round in which the card was played, after the hand is drawn and the enemy's cards are shown |
+| `after: fx` | Happens at the end of each round, after the enemy's cards were played and before the next round begins |
+| `until: question` | Asked when a round ends, about the round that ended. True: the card leaves play |
+| `unless: question` | Asked when a round ends. False: the card leaves play |
+| `rounds: n` | The card leaves play after its effect has happened n times |
+| `anchor: true` | While this card is in play, no other card of yours leaves play |
+| `opens: true` | The card begins every fight in play (`since` 0), wherever it lies in the deck |
+
+A card that leaves play goes to the discard pile, or is set aside for the fight if it is `once`. Effects in `each` and `after` that take Health from the enemy use `lose`, not `hit`: they are not attacks, do not trigger Counter and do not use up `once`. A growing number in `each` or `after` is printed with what it comes to now, like any other. The fight view lists the cards in play beside the character (two added lines in `marks()`, `ui/fight-view.js`).
+
+### Other card fields
+
+| Field | Does |
+|---|---|
+| `lights: question` | The card is lit in the hand when the question holds. For a condition that is not written as an `if` in `fx` (a card that needs something lights when it has it) |
+| `stands: 'fight'` `'round'` `'next'` | When the card is played it is listed in `S.fight.standing` (`{ id, up, round }`: 0 for the fight, else the round it holds in), so that the view can show beside the character what still holds |
+| `noWound: n` | On a card in the deck (The Marrowall Stone): no Wound is added to the deck in a fight. The maximum Health goes down by n in its place |
+| `toTheEnd: true` | On a card in the deck (The Crown Under the Hill): in every fight the enemy does not break and the player cannot yield |
+
+### Effects
+
+| Effect | Does |
+|---|---|
+| `['hit', n, { then: fx, min: k }]` | After each of these attacks that takes k or more Health (1 where `min` is left out) from the enemy, `fx` happens |
+| `['hexFlat', n]` | Hex to which Wits and gear add nothing: for a card in play that applies Hex every round |
+| `['stand']` | The enemy cannot break in this fight |
+| `['rend', n]` | The enemy's Armour goes down by n for the rest of the fight |
+| `['drop']` | Where the enemy shows 2 or more cards, the last of them is not played this round. Not against the Mindless |
+| `['stallNext']` `['readNext']` | The enemy is Stalled next round; next round counts as a round you have Read |
+| `['bank', n]` | Effort left when the round ends, up to n, is added to the Effort of the next round (`fight.banked` holds how much was carried over, for the simulator's bot) |
+| `['recall', what]` | Choose a card of the discard pile and take it into the hand. `what`: a type, `'litany'`, `'any'`, or `'spent'` (a card set aside in this fight). Never a Burden |
+| `['holdOne']` | Choose a card of the hand. It counts as Held this round |
+| `['stow']` | Choose a card of the hand. It goes on top of the draw pile |
+| `['shed']` `['shed1']` | Every Burden in the hand is set aside for the fight, and a card is drawn for each (1 where there was none); one Burden is set aside |
+| `['unburden']` | Choose a Burden of the hand. It leaves the deck for the rest of the run. A Promise cannot be chosen |
+| `['mulligan', more]` | The hand goes to the discard pile and as many cards are drawn, plus `more`. Nothing is Thrown |
+| `['fetchBound', n]` | Take a Bound card from the draw pile; where there is none, draw n |
+| `['slow', n, most]` | The enemy shows n cards fewer each round (at least 1) and the player plays no more than `most` cards a round, for the fight |
+| `['keepAll', n]` | The hand is not discarded when a round ends in this fight; n is the size the hand is filled to, which the text names |
+| `['payCoin', n]` | The player pays n coin. It is not coin the enemy took, so a win does not return it (`['coin', -n]` does come back on a win) |
+| `['stealGuard', n]` | The enemy loses up to n Guard and the player gains as much |
+| `['truce']` | The enemy's attacks deal no damage this round, and the player cannot play attack cards for the rest of it |
+
+`turn` keys added: `heavy` (a Heavy card counts as played), `ordered` (Order effects happen without a Companion card), `boundCheap` (Bound cards cost n less), `thorns` (each enemy attack blocked completely costs the enemy n Health), `noEscape` (an enemy that breaks this round does not get away).
+`power` keys added: `chase` (the chance to slay an enemy that breaks, +n), `hobble` (that chance +n for each Bleed on the enemy), `noEscape` (the chance is 100), `ransom` (coin if the enemy breaks and is let go), `ransomFear` and `ransomCap` (coin for each Fear on it, and the most), `parole` (Nerve back if it is let go), `wager` (coin if the fight is won), `allLitany` (every card played counts as a Litany card), `bloodShare` (Health the player's own cards cost is also lost by the enemy), `oath2` (each Oath counts as n).
+
+### Counters
+
+`hand` (other cards in the hand), `theirCards` (cards the enemy shows), `drawPile`, `discardPile`, `lasting` (cards in play), `inplay` (rounds this card has been in play when its effect next happens), `lostNow` (Health lost this round), `wasLost` (Health lost last round), `followers`, `gear`, `deck`, `ups` (upgraded cards in the deck), `free` (cards played this round that cost no Effort), `companions` (Companion cards played this round), `nerveUsed` (Nerve spent in this fight), `left` (cards left in the hand when the last round ended), `attacksLast`, `aheadCards` (cards known for next round), `cleanRounds` (rounds of this fight without loss of Health), `companionsDiscard`, `kept` (rounds this card has been held). `oaths` now counts each Oath `oath2` times.
+
+### Questions
+
+`'afterAttack'`, `'afterGuard'` (the last card played this round), `'firstPlay'`, `'leftmost'`, `'rightmost'` (where this card lies in the hand), `'drawEmpty'`, `'spoiled'` (a prepared card was cancelled this round), `'ahead'` (next round is known), `'attackCard'`, `'guardCard'` (one was played this round), `'noLitany'`, `'noBound'`, `'foeArmoured'`, `'foeQuiet'` (the enemy shows no attack), `'lightDeck'` (15 cards or fewer), `'canLay'` (a Burden other than A Promise is in the hand), `'foeSatOut'` (the enemy did not attack last round), `'unhurt'` (no Health lost in this fight). `'read'` also holds in a round made Read by `readNext`, and `'companionPlayed'` under `ordered`.
+
+### What happens outside the tables
+
+- `waver`: the chance to slay an enemy that breaks counts `chase`, `hobble` and `noEscape`.
+- `finish`: an enemy that broke and was not chased pays `ransom` and gives `parole`; a fight won pays `wager`.
+- `give`: with a `noWound` card in the deck, a lasting Wound is not added.
+- `cost`, `refusal`, `lit`, `if`: these set the card that a question is asked about, so that `leftmost`, `rightmost` and `kept` can answer for one card.
+- `choose`: a choice of one card that is answered with no card at all takes the first card offered. A choice among cards that are not in the hand (`recall`) can come up when the hand is empty, and an answer made of cards of the hand is then empty.

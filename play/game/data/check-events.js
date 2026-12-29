@@ -15,6 +15,7 @@ const NEEDS = ['coin', 'body', 'nerve', 'attr', 'trait', 'notTrait', 'card', 'bu
 const ENGINE_TERMS = ['hand', 'keepHand', 'startHand', 'maxPlays', 'roundGuard', 'guard', 'allyHits', 'piles', 'body', 'max', 'hex', 'fear', 'extraBody', 'extraHit', 'breakMore', 'noBreak', 'noYield', 'foeGuard', 'foeHeal', 'curseHeals', 'deck', 'idle', 'leaveAfter', 'hidden', 'foresee', 'ring'];
 // what this file may name while the other lists are being written
 const CARD_IDS = ['strike', 'guard', 'wound', 'debt', 'dread', 'guilt'];
+CARD_IDS.push('crownunderhill', 'marrowstone', 'taxseal', 'standardstands', 'thieftakersknot');   // expansion 1: the events at the end of events.js hand out these cards by name
 const BURDENS = ['wound', 'debt', 'dread', 'guilt'];
 const FOLLOWERS = ['hired-blade', 'hound', 'pilgrim', 'squire', 'torchbearer'];
 FOLLOWERS.push('pack-mule', 'gutter-boy', 'sexton', 'alewife', 'runaway-novice', 'raven', 'poachers-daughter', 'pedlar', 'journeyman-smith', 'straggler', 'plague-doctor', 'gleeman', 'moneylenders-bruiser', 'poor-knight', 'destrier', 'cunning-woman', 'catchpole', 'quiet-woman', 'hostage', 'abbess-of-saint-hilds', 'hungry-child');   // the second company (data/sheet.js)

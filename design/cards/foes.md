@@ -4427,39 +4427,39 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 - **Bot:** a careful player with the plain reference deck of the level: fights won, rounds, share of Body lost, burdens kept for good a fight.
 - **Flags:** outside the band for its role. A flag in small letters is one the enemy’s entry accepts, with the reason there.
 
-336 rows, 100 bot fights each. Outside its band and not accepted: 126 rows (The Starved Deserter, The Toll-Men, The Resurrection Men, The Hedge-Witch, The Lost Soldier, The Road Preacher, The Levy, The Wildman, The Pit’s Favourite, The Sergeant-at-Arms, The Men-at-Arms, The Crossbowmen, The Drunk Knight, The Hedge Knight, The Reavers, The Reeve’s Champion, The Deacon and His Choir, The Flayed Prior, The Ferryman, The Free Company’s Captain, The Knocker, The Jarl and His Hearth-Men, The Winter Pack, The Bone-Saint, The Barrow-King, The Duellist, The Tax Farmer and His Guard, The Hanged Men, The Fen Lights, The Lord’s Champion, The Knife-Man, The Grey Sister, The Oath-Breaker, The Thief-Taker, The One Who Wears Your Face, The Pale Saint, The Champion of the Lists, The Night Mother, The Ashen Host, The Last Lord, The Choir Below, The Pale Rider, The Weeping Saint, The Creditor, The Headsman, The Witchfinder, The Toll-Breaker, The Fallen Paladin, The Grave-Bride, The Wrecked Crew, The Boar, The Carrion Birds, The Ice-Bound, The Fevered Man, The Sin-Eater, The Canon’s Man, The Summoner, The Leper, The False Pilgrim, The Hart, The Confessor, The Thing in the Weir, The Bell Under the Ice, The Standard-Bearer, The Three of Flintpale, The Captain of the Wall, The Captain Who Ploughs, The Captain of the Chain, The Keeper of the Fingers, Ceolwulf). Accepted: 39 rows across 21 enemies.
+336 rows, 100 bot fights each. Outside its band and not accepted: 128 rows (The Starved Deserter, The Toll-Men, The Resurrection Men, The Hedge-Witch, The Lost Soldier, The Road Preacher, The Levy, The Wildman, The Pit’s Favourite, The Sergeant-at-Arms, The Men-at-Arms, The Crossbowmen, The Drunk Knight, The Hedge Knight, The Reavers, The Reeve’s Champion, The Deacon and His Choir, The Flayed Prior, The Ferryman, The Free Company’s Captain, The Knocker, The Jarl and His Hearth-Men, The Winter Pack, The Bone-Saint, The Barrow-King, The Duellist, The Tax Farmer and His Guard, The Hanged Men, The Fen Lights, The Lord’s Champion, The Knife-Man, The Grey Sister, The Oath-Breaker, The Thief-Taker, The One Who Wears Your Face, The Pale Saint, The Champion of the Lists, The Night Mother, The Ashen Host, The Last Lord, The Choir Below, The Pale Rider, The Weeping Saint, The Creditor, The Headsman, The Witchfinder, The Toll-Breaker, The Fallen Paladin, The Grave-Bride, The Wrecked Crew, The Boar, The Carrion Birds, The Ice-Bound, The Fevered Man, The Sin-Eater, The Canon’s Man, The Summoner, The Leper, The False Pilgrim, The Hart, The Confessor, The Thing in the Weir, The Bell Under the Ice, The Standard-Bearer, The Three of Flintpale, The Captain of the Wall, The Captain Who Ploughs, The Captain of the Chain, The Keeper of the Fingers, Ceolwulf). Accepted: 39 rows across 21 enemies.
 
 | Enemy | Role | Level | Body | Shown a round | Worst round | Rounds at 14 / 20 / 28 | Lost, blocking half | Bot: won | Rounds | Body lost | Burdens kept | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| The Footpad | ordinary | 0 | 33 | 7.9 | 16 | 2.8 / 2.0 / 1.4 | 6.2 (24%) | 100% | 2.8 | 4% | 0.1 |  |
-| The Footpad | ordinary | 4 | 49 | 11.3 | 24 | 4.2 / 3.0 / 2.0 | 11.3 (34%) | 99% | 2.4 | 15% | 0.3 | short (accepted) |
+| The Footpad | ordinary | 0 | 33 | 5.7 | 16 | 2.8 / 2.0 / 1.4 | 6.2 (24%) | 100% | 2.8 | 4% | 0.1 |  |
+| The Footpad | ordinary | 4 | 49 | 10.5 | 24 | 4.2 / 3.0 / 2.0 | 11.3 (34%) | 99% | 2.4 | 15% | 0.3 | short (accepted) |
 | The Footpad | ordinary | 8 | 65 | 11.7 | 32 | 5.9 / 4.0 / 3.0 | 11.7 (29%) | 96% | 2.2 | 15% | 0.3 | short (accepted) |
 | The Starved Deserter | ordinary | 0 | 42 | 6.0 | 12 | 3.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 3.0 | 3% | 0.0 | LOW |
-| The Starved Deserter | ordinary | 4 | 66 | 8.0 | 16 | 5.0 / 3.0 / 3.0 | 8.0 (24%) | 100% | 2.8 | 15% | 0.3 |  |
-| The Starved Deserter | ordinary | 8 | 90 | 10.0 | 20 | 6.0 / 5.0 / 3.0 | 10.0 (25%) | 100% | 2.7 | 12% | 0.2 |  |
-| The Toll-Men | gatekeeper | 0 | 40 | 6.8 | 16 | 3.3 / 2.0 / 2.0 | 10.3 (39%) | 100% | 3.7 | 15% | 0.0 |  |
-| The Toll-Men | gatekeeper | 4 | 60 | 9.1 | 24 | 5.8 / 3.9 / 2.3 | 17.0 (52%) | 100% | 3.3 | 31% | 0.3 | HIGH |
-| The Toll-Men | gatekeeper | 8 | 80 | 12.6 | 32 | 7.9 / 5.0 / 3.7 | 20.4 (51%) | 100% | 2.8 | 34% | 0.5 | SHORT |
-| The Cutpurse and Her Brother | ordinary | 0 | 38 | 4.9 | 10 | 3.0 / 2.0 / 2.0 | 5.5 (21%) | 100% | 3.0 | 4% | 0.0 |  |
+| The Starved Deserter | ordinary | 4 | 66 | 5.3 | 16 | 5.0 / 3.0 / 3.0 | 8.0 (24%) | 100% | 2.8 | 15% | 0.3 |  |
+| The Starved Deserter | ordinary | 8 | 90 | 6.7 | 20 | 6.0 / 5.0 / 3.0 | 10.0 (25%) | 100% | 2.7 | 12% | 0.2 |  |
+| The Toll-Men | gatekeeper | 0 | 40 | 4.8 | 16 | 3.3 / 2.0 / 2.0 | 13.0 (50%) | 100% | 3.7 | 17% | 0.0 |  |
+| The Toll-Men | gatekeeper | 4 | 60 | 7.4 | 24 | 5.8 / 3.9 / 2.3 | 21.5 (65%) | 100% | 3.3 | 33% | 0.3 | HIGH |
+| The Toll-Men | gatekeeper | 8 | 80 | 10.5 | 32 | 7.9 / 5.0 / 3.7 | 25.0 (63%) | 100% | 2.8 | 38% | 0.5 | HIGH, SHORT |
+| The Cutpurse and Her Brother | ordinary | 0 | 38 | 4.0 | 10 | 3.0 / 2.0 / 2.0 | 5.5 (21%) | 100% | 3.0 | 4% | 0.0 |  |
 | The Cutpurse and Her Brother | ordinary | 4 | 54 | 7.6 | 18 | 4.0 / 3.0 / 2.0 | 8.1 (24%) | 100% | 2.9 | 8% | 0.2 |  |
 | The Cutpurse and Her Brother | ordinary | 8 | 70 | 10.2 | 26 | 5.0 / 4.0 / 3.0 | 10.6 (27%) | 100% | 2.4 | 15% | 0.4 | short (accepted) |
-| The Resurrection Men | ordinary | 0 | 43 | 5.3 | 11 | 4.9 / 3.0 / 2.0 | 11.4 (44%) | 100% | 5.3 | 6% | 0.0 | LONG |
-| The Resurrection Men | ordinary | 4 | 51 | 8.7 | 19 | 5.8 / 3.5 / 2.1 | 11.7 (35%) | 100% | 3.3 | 14% | 0.3 |  |
+| The Resurrection Men | ordinary | 0 | 43 | 4.3 | 11 | 4.9 / 3.0 / 2.0 | 11.4 (44%) | 100% | 5.3 | 6% | 0.0 | LONG |
+| The Resurrection Men | ordinary | 4 | 51 | 7.2 | 19 | 5.8 / 3.5 / 2.1 | 11.7 (35%) | 100% | 3.3 | 14% | 0.3 |  |
 | The Resurrection Men | ordinary | 8 | 59 | 12.3 | 27 | 6.7 / 4.0 / 3.0 | 12.9 (32%) | 100% | 2.3 | 13% | 0.4 | SHORT |
 | The Hedge-Witch | ordinary | 0 | 40 | 0.0 | 0 | 3.0 / 2.0 / 2.0 | 3.0 (12%) | 100% | 3.0 | 12% | 0.0 |  |
 | The Hedge-Witch | ordinary | 4 | 68 | 3.7 | 11 | 5.0 / 4.0 / 3.0 | 11.0 (33%) | 100% | 3.1 | 10% | 0.0 |  |
 | The Hedge-Witch | ordinary | 8 | 96 | 5.0 | 15 | 7.0 / 5.0 / 4.0 | 13.0 (33%) | 100% | 2.8 | 6% | 0.0 | LOW |
-| The Bailiff’s Men | gatekeeper | 0 | 36 | 7.3 | 22 | 5.5 / 2.6 / 1.8 | 20.7 (79%) | 98% | 4.2 | 18% | 0.1 |  |
-| The Bailiff’s Men | gatekeeper | 4 | 64 | 9.2 | 28 | 8.9 / 4.5 / 2.9 | 17.9 (54%) | 100% | 3.3 | 18% | 0.1 |  |
-| The Bailiff’s Men | gatekeeper | 8 | 92 | 12.3 | 38 | 16.1 / 6.6 / 4.2 | 21.6 (54%) | 100% | 3.1 | 18% | 0.3 | spike (accepted) |
-| The Lost Soldier | gatekeeper | 0 | 33 | 3.0 | 9 | 4.0 / 2.0 / 2.0 | 7.0 (27%) | 100% | 3.5 | 13% | 0.0 |  |
-| The Lost Soldier | gatekeeper | 4 | 45 | 6.5 | 13 | 5.0 / 3.0 / 2.0 | 9.0 (27%) | 100% | 2.6 | 20% | 0.1 | SHORT |
-| The Lost Soldier | gatekeeper | 8 | 57 | 8.5 | 17 | 7.0 / 4.0 / 3.0 | 11.0 (28%) | 100% | 2.1 | 16% | 0.1 | SHORT |
+| The Bailiff’s Men | gatekeeper | 0 | 36 | 5.9 | 22 | 5.5 / 2.6 / 1.8 | 22.0 (85%) | 98% | 4.2 | 18% | 0.1 |  |
+| The Bailiff’s Men | gatekeeper | 4 | 64 | 7.7 | 28 | 8.7 / 4.5 / 2.9 | 19.2 (58%) | 100% | 3.3 | 19% | 0.1 |  |
+| The Bailiff’s Men | gatekeeper | 8 | 92 | 10.5 | 38 | 16.1 / 6.6 / 4.2 | 23.5 (59%) | 100% | 3.1 | 20% | 0.3 | spike (accepted) |
+| The Lost Soldier | gatekeeper | 0 | 33 | 3.0 | 9 | 4.0 / 2.0 / 2.0 | 9.0 (35%) | 100% | 3.5 | 13% | 0.0 |  |
+| The Lost Soldier | gatekeeper | 4 | 45 | 6.5 | 13 | 5.0 / 3.0 / 2.0 | 11.0 (33%) | 100% | 2.6 | 20% | 0.1 | SHORT |
+| The Lost Soldier | gatekeeper | 8 | 57 | 8.5 | 17 | 7.0 / 4.0 / 3.0 | 13.0 (33%) | 100% | 2.1 | 18% | 0.1 | SHORT |
 | The Drowned Man | ordinary | 0 | 40 | 5.0 | 9 | 4.0 / 2.0 / 2.0 | 8.0 (31%) | 100% | 3.4 | 5% | 0.0 |  |
 | The Drowned Man | ordinary | 4 | 64 | 7.7 | 13 | 6.0 / 4.0 / 3.0 | 12.0 (36%) | 100% | 3.6 | 8% | 0.1 |  |
 | The Drowned Man | ordinary | 8 | 88 | 10.3 | 17 | 8.0 / 5.0 / 4.0 | 16.0 (40%) | 100% | 3.4 | 12% | 0.2 |  |
-| The Beggar King’s Boys | ordinary | 0 | 40 | 6.1 | 12 | 2.4 / 2.0 / 1.2 | 3.8 (14%) | 100% | 2.2 | 1% | 0.0 | low (accepted), short (accepted) |
-| The Beggar King’s Boys | ordinary | 4 | 60 | 5.6 | 20 | 4.0 / 3.0 / 2.0 | 5.6 (17%) | 100% | 2.5 | 8% | 0.2 |  |
+| The Beggar King’s Boys | ordinary | 0 | 40 | 3.3 | 12 | 2.4 / 2.0 / 1.2 | 3.8 (14%) | 100% | 2.2 | 1% | 0.0 | low (accepted), short (accepted) |
+| The Beggar King’s Boys | ordinary | 4 | 60 | 5.1 | 20 | 4.0 / 3.0 / 2.0 | 5.6 (17%) | 100% | 2.5 | 8% | 0.2 |  |
 | The Beggar King’s Boys | ordinary | 8 | 80 | 7.5 | 28 | 5.8 / 4.0 / 3.0 | 7.5 (19%) | 100% | 2.3 | 12% | 0.3 | short (accepted) |
 | The Road Preacher | ordinary | 0 | 42 | 5.0 | 10 | 3.0 / 2.0 / 2.0 | 5.0 (19%) | 100% | 2.6 | 5% | 0.0 |  |
 | The Road Preacher | ordinary | 4 | 66 | 10.0 | 16 | 5.0 / 4.0 / 3.0 | 15.0 (45%) | 100% | 3.0 | 10% | 0.1 |  |
@@ -4467,27 +4467,27 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Poacher | ordinary | 0 | 44 | 4.0 | 12 | 4.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 3.2 | 6% | 0.1 |  |
 | The Poacher | ordinary | 4 | 72 | 5.3 | 16 | 6.0 / 4.0 / 3.0 | 8.0 (24%) | 100% | 3.2 | 16% | 0.3 |  |
 | The Poacher | ordinary | 8 | 100 | 6.7 | 20 | 8.0 / 6.0 / 4.0 | 10.0 (25%) | 99% | 3.0 | 10% | 0.1 |  |
-| The Levy | ordinary | 0 | 47 | 10.1 | 16 | 2.3 / 1.9 / 1.1 | 6.7 (26%) | 100% | 2.4 | 8% | 0.0 | short (accepted) |
-| The Levy | ordinary | 4 | 67 | 12.9 | 22 | 4.0 / 2.7 / 1.8 | 14.4 (44%) | 100% | 2.5 | 25% | 0.3 | HIGH |
-| The Levy | ordinary | 8 | 87 | 16.3 | 30 | 5.4 / 3.8 / 2.6 | 17.6 (44%) | 99% | 2.4 | 27% | 0.3 | HIGH, short (accepted) |
-| The Relic-Thief | ordinary | 0 | 38 | 9.2 | 16 | 3.2 / 2.4 / 2.0 | 0.0 (0%) | 100% | 2.9 | 1% | 0.0 | low (accepted) |
-| The Relic-Thief | ordinary | 4 | 58 | 11.7 | 24 | 5.5 / 3.5 / 2.7 | 4.7 (14%) | 100% | 3.1 | 6% | 0.1 | low (accepted) |
-| The Relic-Thief | ordinary | 8 | 78 | 17.5 | 32 | 7.2 / 4.7 / 3.1 | 9.1 (23%) | 100% | 2.8 | 12% | 0.3 |  |
+| The Levy | ordinary | 0 | 47 | 5.4 | 16 | 2.3 / 1.9 / 1.1 | 7.5 (29%) | 100% | 2.4 | 9% | 0.0 | short (accepted) |
+| The Levy | ordinary | 4 | 67 | 9.4 | 22 | 4.0 / 2.7 / 1.8 | 16.2 (49%) | 100% | 2.5 | 25% | 0.3 | HIGH |
+| The Levy | ordinary | 8 | 87 | 12.4 | 30 | 5.4 / 3.8 / 2.6 | 19.7 (49%) | 99% | 2.4 | 30% | 0.3 | HIGH, short (accepted) |
+| The Relic-Thief | ordinary | 0 | 38 | 6.9 | 16 | 3.2 / 2.4 / 2.0 | 0.0 (0%) | 100% | 2.9 | 1% | 0.0 | low (accepted) |
+| The Relic-Thief | ordinary | 4 | 58 | 9.4 | 24 | 5.5 / 3.5 / 2.7 | 4.7 (14%) | 100% | 3.1 | 6% | 0.1 | low (accepted) |
+| The Relic-Thief | ordinary | 8 | 78 | 13.7 | 32 | 7.2 / 4.7 / 3.1 | 9.1 (23%) | 100% | 2.8 | 12% | 0.3 |  |
 | The Wildman | ordinary | 0 | 38 | 9.5 | 12 | 3.0 / 2.0 / 2.0 | 10.0 (38%) | 100% | 2.7 | 1% | 0.0 | LOW |
 | The Wildman | ordinary | 4 | 62 | 14.3 | 16 | 5.0 / 4.0 / 3.0 | 22.0 (67%) | 100% | 3.0 | 8% | 0.1 |  |
 | The Wildman | ordinary | 8 | 86 | 18.3 | 20 | 7.0 / 5.0 / 4.0 | 28.0 (70%) | 100% | 2.8 | 8% | 0.1 | LOW |
-| The Pit’s Favourite | gatekeeper | 0 | 43 | 10.1 | 19 | 4.3 / 2.7 / 2.1 | 15.8 (61%) | 100% | 4.2 | 8% | 0.1 |  |
-| The Pit’s Favourite | gatekeeper | 4 | 59 | 14.6 | 27 | 6.2 / 4.1 / 2.4 | 20.8 (63%) | 97% | 3.3 | 27% | 0.6 |  |
-| The Pit’s Favourite | gatekeeper | 8 | 75 | 23.0 | 35 | 7.4 / 4.6 / 3.4 | 26.3 (66%) | 95% | 2.6 | 33% | 0.6 | SHORT |
-| The Sergeant-at-Arms | gatekeeper | 0 | 31 | 6.3 | 15 | 3.3 / 2.5 / 1.2 | 11.4 (44%) | 100% | 3.7 | 8% | 0.0 |  |
-| The Sergeant-at-Arms | gatekeeper | 4 | 55 | 11.2 | 23 | 7.3 / 4.5 / 3.0 | 25.3 (77%) | 100% | 3.8 | 27% | 0.4 |  |
-| The Sergeant-at-Arms | gatekeeper | 8 | 79 | 14.8 | 31 | 10.7 / 5.7 / 3.7 | 25.3 (63%) | 99% | 2.9 | 31% | 0.4 | SHORT |
-| The Men-at-Arms | ordinary | 3 | 52 | 6.3 | 14 | 8.3 / 4.4 / 2.8 | 15.8 (51%) | 100% | 3.7 | 22% | 0.1 | HIGH |
-| The Men-at-Arms | ordinary | 5 | 62 | 7.2 | 18 | 9.2 / 5.1 / 3.1 | 21.1 (60%) | 100% | 3.0 | 19% | 0.1 |  |
-| The Men-at-Arms | ordinary | 8 | 77 | 6.4 | 14 | 11.6 / 6.3 / 4.0 | 14.3 (36%) | 100% | 2.8 | 18% | 0.1 |  |
-| The Crossbowmen | ordinary | 0 | 38 | 11.0 | 20 | 3.2 / 2.1 / 1.4 | 6.3 (24%) | 100% | 3.3 | 6% | 0.1 |  |
-| The Crossbowmen | ordinary | 4 | 62 | 15.4 | 28 | 5.7 / 3.8 / 2.6 | 14.2 (43%) | 99% | 3.2 | 21% | 0.4 | HIGH, spike (accepted) |
-| The Crossbowmen | ordinary | 8 | 86 | 15.0 | 32 | 9.1 / 5.7 / 3.9 | 12.6 (31%) | 98% | 2.8 | 22% | 0.4 |  |
+| The Pit’s Favourite | gatekeeper | 0 | 43 | 7.4 | 19 | 4.3 / 2.7 / 2.1 | 15.8 (61%) | 100% | 4.2 | 8% | 0.1 |  |
+| The Pit’s Favourite | gatekeeper | 4 | 59 | 11.6 | 27 | 6.2 / 4.1 / 2.4 | 20.8 (63%) | 97% | 3.3 | 27% | 0.6 |  |
+| The Pit’s Favourite | gatekeeper | 8 | 75 | 21.5 | 35 | 7.4 / 4.6 / 3.4 | 26.3 (66%) | 95% | 2.6 | 33% | 0.6 | SHORT |
+| The Sergeant-at-Arms | gatekeeper | 0 | 31 | 4.5 | 15 | 3.3 / 2.5 / 1.2 | 15.0 (58%) | 100% | 3.7 | 9% | 0.0 |  |
+| The Sergeant-at-Arms | gatekeeper | 4 | 55 | 9.7 | 23 | 7.3 / 4.5 / 3.0 | 30.9 (94%) | 100% | 3.8 | 28% | 0.4 | HIGH |
+| The Sergeant-at-Arms | gatekeeper | 8 | 79 | 12.3 | 31 | 10.7 / 5.7 / 3.7 | 30.3 (76%) | 99% | 2.9 | 33% | 0.5 | SHORT |
+| The Men-at-Arms | ordinary | 3 | 52 | 5.3 | 14 | 8.3 / 4.4 / 2.8 | 20.6 (66%) | 100% | 3.7 | 24% | 0.1 | HIGH |
+| The Men-at-Arms | ordinary | 5 | 62 | 6.5 | 18 | 9.2 / 5.1 / 3.1 | 26.9 (77%) | 100% | 3.0 | 22% | 0.1 | HIGH |
+| The Men-at-Arms | ordinary | 8 | 77 | 6.1 | 14 | 11.8 / 6.3 / 4.0 | 18.3 (46%) | 100% | 2.8 | 22% | 0.1 |  |
+| The Crossbowmen | ordinary | 0 | 38 | 7.7 | 20 | 3.2 / 2.1 / 1.4 | 6.3 (24%) | 100% | 3.3 | 6% | 0.1 |  |
+| The Crossbowmen | ordinary | 4 | 62 | 12.7 | 28 | 5.7 / 3.8 / 2.6 | 14.2 (43%) | 99% | 3.2 | 21% | 0.4 | HIGH, spike (accepted) |
+| The Crossbowmen | ordinary | 8 | 86 | 12.8 | 32 | 9.1 / 5.7 / 3.9 | 12.6 (31%) | 98% | 2.8 | 22% | 0.4 |  |
 | The Acolytes | ordinary | 0 | 36 | 5.5 | 13 | 4.5 / 3.0 / 2.0 | 14.9 (57%) | 100% | 4.0 | 11% | 0.0 |  |
 | The Acolytes | ordinary | 4 | 56 | 9.8 | 21 | 6.6 / 4.0 / 3.0 | 18.7 (57%) | 100% | 3.5 | 20% | 0.3 |  |
 | The Acolytes | ordinary | 8 | 76 | 13.4 | 29 | 8.0 / 5.6 / 4.0 | 23.7 (59%) | 100% | 3.0 | 20% | 0.4 |  |
@@ -4500,18 +4500,18 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Barrow-Wight | gatekeeper | 0 | 33 | 7.0 | 8 | 3.0 / 2.0 / 2.0 | 10.0 (38%) | 100% | 3.0 | 14% | 0.0 |  |
 | The Barrow-Wight | gatekeeper | 4 | 65 | 7.3 | 12 | 6.0 / 4.0 / 3.0 | 14.0 (42%) | 100% | 3.4 | 16% | 0.1 |  |
 | The Barrow-Wight | gatekeeper | 8 | 97 | 10.0 | 16 | 9.0 / 6.0 / 4.0 | 18.0 (45%) | 100% | 3.5 | 18% | 0.3 |  |
-| The Drunk Knight | boss | 0 | 44 | 7.7 | 31 | 7.1 / 3.0 / 2.0 | 25.2 (97%) | 93% | 5.9 | 27% | 0.5 |  |
-| The Drunk Knight | boss | 4 | 80 | 7.4 | 41 | 13.4 / 7.3 / 4.2 | 24.7 (75%) | 94% | 5.0 | 21% | 0.3 | low (accepted), SPIKE |
-| The Drunk Knight | boss | 8 | 116 | 8.7 | 34 | 21.6 / 10.8 / 6.2 | 24.0 (60%) | 96% | 3.9 | 19% | 0.4 | low (accepted), short (accepted) |
-| The Hedge Knight | boss | 0 | 42 | 9.3 | 25 | 5.0 / 3.0 / 1.0 | 19.0 (73%) | 96% | 5.6 | 34% | 0.6 |  |
-| The Hedge Knight | boss | 4 | 86 | 10.3 | 39 | 14.8 / 7.5 / 4.2 | 32.4 (98%) | 65% | 5.2 | 57% | 0.8 | HIGH, DEADLY |
-| The Hedge Knight | boss | 8 | 130 | 12.2 | 47 | 22.4 / 11.4 / 7.0 | 36.2 (91%) | 86% | 4.3 | 41% | 0.6 |  |
-| The Reavers | boss | 0 | 48 | 8.5 | 17 | 3.6 / 2.4 / 2.0 | 12.2 (47%) | 100% | 4.0 | 16% | 0.1 | LOW, SHORT |
-| The Reavers | boss | 4 | 104 | 12.8 | 27 | 8.7 / 6.0 / 4.1 | 35.2 (107%) | 80% | 4.7 | 51% | 0.9 | DEADLY |
-| The Reavers | boss | 8 | 160 | 17.8 | 36 | 14.2 / 9.0 / 6.4 | 51.2 (128%) | 79% | 4.6 | 59% | 1.0 | DEADLY |
-| The Reeve’s Champion | boss | 0 | 42 | 15.7 | 31 | 5.8 / 3.5 / 2.0 | 38.7 (149%) | 90% | 8.8 | 31% | 0.3 |  |
-| The Reeve’s Champion | boss | 4 | 74 | 21.7 | 39 | 10.9 / 6.2 / 4.1 | 57.4 (174%) | 79% | 5.8 | 46% | 0.7 | DEADLY |
-| The Reeve’s Champion | boss | 8 | 106 | 25.5 | 46 | 18.4 / 8.9 / 5.6 | 59.5 (149%) | 91% | 4.9 | 40% | 0.6 |  |
+| The Drunk Knight | boss | 0 | 44 | 6.6 | 31 | 7.1 / 3.0 / 2.0 | 25.2 (97%) | 93% | 5.9 | 27% | 0.5 |  |
+| The Drunk Knight | boss | 4 | 80 | 6.4 | 41 | 13.4 / 7.3 / 4.2 | 24.7 (75%) | 94% | 5.0 | 21% | 0.3 | low (accepted), SPIKE |
+| The Drunk Knight | boss | 8 | 116 | 7.5 | 34 | 21.6 / 10.8 / 6.2 | 24.0 (60%) | 96% | 3.9 | 19% | 0.4 | low (accepted), short (accepted) |
+| The Hedge Knight | boss | 0 | 42 | 7.4 | 25 | 5.0 / 3.0 / 1.0 | 19.0 (73%) | 96% | 5.6 | 34% | 0.6 |  |
+| The Hedge Knight | boss | 4 | 86 | 8.9 | 39 | 14.8 / 7.5 / 4.2 | 32.4 (98%) | 65% | 5.2 | 57% | 0.8 | HIGH, DEADLY |
+| The Hedge Knight | boss | 8 | 130 | 11.3 | 47 | 22.4 / 11.4 / 7.0 | 36.2 (91%) | 86% | 4.3 | 41% | 0.6 |  |
+| The Reavers | boss | 0 | 48 | 6.0 | 17 | 3.6 / 2.4 / 2.0 | 12.2 (47%) | 100% | 4.0 | 17% | 0.1 | LOW, SHORT |
+| The Reavers | boss | 4 | 104 | 11.2 | 27 | 8.7 / 6.0 / 4.1 | 35.2 (107%) | 80% | 4.7 | 51% | 0.9 | DEADLY |
+| The Reavers | boss | 8 | 160 | 16.0 | 36 | 14.2 / 9.0 / 6.4 | 51.2 (128%) | 79% | 4.6 | 59% | 1.0 | DEADLY |
+| The Reeve’s Champion | boss | 0 | 42 | 13.4 | 31 | 5.8 / 3.5 / 2.0 | 38.7 (149%) | 90% | 8.8 | 31% | 0.3 |  |
+| The Reeve’s Champion | boss | 4 | 74 | 18.7 | 39 | 10.9 / 6.2 / 4.1 | 57.4 (174%) | 79% | 5.8 | 46% | 0.7 | DEADLY |
+| The Reeve’s Champion | boss | 8 | 106 | 23.4 | 46 | 18.4 / 8.9 / 5.6 | 59.5 (149%) | 91% | 4.9 | 40% | 0.6 |  |
 | The Deacon and His Choir | boss | 0 | 52 | 9.5 | 29 | 5.0 / 3.2 / 3.0 | 19.4 (75%) | 78% | 4.9 | 41% | 0.3 | DEADLY |
 | The Deacon and His Choir | boss | 4 | 84 | 12.0 | 31 | 7.6 / 5.3 / 4.0 | 26.1 (79%) | 95% | 4.4 | 32% | 0.5 |  |
 | The Deacon and His Choir | boss | 8 | 116 | 16.9 | 41 | 9.9 / 7.0 / 5.0 | 34.7 (87%) | 95% | 3.9 | 37% | 0.7 | SHORT |
@@ -4524,36 +4524,36 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Ferryman | boss | 0 | 36 | 9.1 | 20 | 6.7 / 3.6 / 2.1 | 26.9 (103%) | 91% | 7.1 | 35% | 0.6 |  |
 | The Ferryman | boss | 4 | 60 | 14.1 | 28 | 11.6 / 5.7 / 3.5 | 33.9 (103%) | 90% | 4.6 | 51% | 0.9 |  |
 | The Ferryman | boss | 8 | 84 | 17.9 | 36 | 18.4 / 7.7 / 4.9 | 36.2 (91%) | 88% | 3.6 | 51% | 0.8 | SHORT |
-| The Free Company’s Captain | boss | 3 | 53 | 7.7 | 24 | 8.9 / 4.7 / 3.1 | 17.9 (58%) | 100% | 3.6 | 27% | 0.2 | SHORT |
-| The Free Company’s Captain | boss | 5 | 63 | 15.0 | 36 | 8.8 / 5.2 / 3.5 | 34.7 (99%) | 93% | 3.0 | 41% | 0.6 | SHORT |
-| The Free Company’s Captain | boss | 8 | 78 | 21.9 | 53 | 16.8 / 8.3 / 5.1 | 48.3 (121%) | 76% | 3.4 | 66% | 0.9 | HIGH, SHORT, DEADLY, SPIKE |
+| The Free Company’s Captain | boss | 3 | 53 | 6.5 | 24 | 8.9 / 4.7 / 3.1 | 20.9 (67%) | 100% | 3.6 | 27% | 0.2 | SHORT |
+| The Free Company’s Captain | boss | 5 | 63 | 12.4 | 36 | 8.8 / 5.2 / 3.5 | 38.2 (109%) | 93% | 3.0 | 42% | 0.6 | SHORT |
+| The Free Company’s Captain | boss | 8 | 78 | 19.8 | 53 | 16.8 / 8.3 / 5.1 | 51.8 (130%) | 77% | 3.4 | 67% | 1.0 | HIGH, SHORT, DEADLY, SPIKE |
 | The Revenant Knight | boss | 3 | 90 | 6.8 | 20 | 17.3 / 9.0 / 5.0 | 28.0 (90%) | 95% | 5.8 | 34% | 0.6 |  |
 | The Revenant Knight | boss | 5 | 102 | 6.0 | 22 | 18.7 / 11.0 / 6.0 | 31.0 (89%) | 96% | 5.1 | 23% | 0.4 | low (accepted) |
 | The Revenant Knight | boss | 8 | 120 | 7.8 | 25 | 22.4 / 12.0 / 7.0 | 24.0 (60%) | 99% | 4.4 | 14% | 0.4 | low (accepted) |
 | The Knocker | boss | 0 | 28 | 9.0 | 30 | 5.0 / 3.0 / 2.0 | 18.1 (70%) | 99% | 4.2 | 31% | 0.3 |  |
 | The Knocker | boss | 4 | 48 | 11.9 | 38 | 8.0 / 5.0 / 4.0 | 24.0 (73%) | 100% | 4.0 | 39% | 1.0 | SHORT |
 | The Knocker | boss | 8 | 68 | 10.7 | 29 | 12.3 / 7.0 / 5.0 | 23.7 (59%) | 91% | 3.6 | 41% | 0.8 | SHORT |
-| The Jarl and His Hearth-Men | boss | 3 | 47 | 9.3 | 22 | 8.7 / 4.2 / 3.0 | 22.6 (73%) | 100% | 3.5 | 33% | 0.3 | SHORT |
-| The Jarl and His Hearth-Men | boss | 5 | 57 | 11.2 | 27 | 9.8 / 5.1 / 3.3 | 33.5 (96%) | 100% | 3.1 | 29% | 0.3 | SHORT |
-| The Jarl and His Hearth-Men | boss | 8 | 72 | 11.2 | 39 | 25.4 / 8.7 / 4.9 | 33.4 (83%) | 99% | 3.3 | 32% | 0.5 | SHORT |
-| The Winter Pack | boss | 7 | 128 | 30.1 | 48 | 9.4 / 6.1 / 4.7 | 56.5 (149%) | 81% | 3.7 | 44% | 0.6 | SHORT, SPIKE |
-| The Winter Pack | boss | 8 | 136 | 31.2 | 46 | 10.2 / 6.8 / 5.0 | 62.8 (157%) | 81% | 4.0 | 49% | 0.8 | SHORT |
-| The Winter Pack | boss | 9 | 144 | 32.4 | 48 | 10.7 / 7.1 / 5.0 | 65.8 (165%) | 78% | 4.0 | 49% | 0.9 | DEADLY |
+| The Jarl and His Hearth-Men | boss | 3 | 47 | 9.3 | 22 | 8.7 / 4.2 / 3.0 | 26.1 (84%) | 100% | 3.5 | 33% | 0.3 | SHORT |
+| The Jarl and His Hearth-Men | boss | 5 | 57 | 11.2 | 27 | 9.9 / 5.1 / 3.3 | 38.7 (111%) | 100% | 3.2 | 31% | 0.3 | SHORT |
+| The Jarl and His Hearth-Men | boss | 8 | 72 | 11.2 | 39 | 25.7 / 8.7 / 4.9 | 39.2 (98%) | 100% | 3.4 | 35% | 0.5 | SHORT |
+| The Winter Pack | boss | 7 | 128 | 27.8 | 48 | 9.4 / 6.1 / 4.7 | 56.5 (149%) | 81% | 3.7 | 44% | 0.6 | SHORT, SPIKE |
+| The Winter Pack | boss | 8 | 136 | 25.5 | 46 | 10.2 / 6.8 / 5.0 | 62.8 (157%) | 81% | 4.0 | 49% | 0.8 | SHORT |
+| The Winter Pack | boss | 9 | 144 | 25.9 | 48 | 10.7 / 7.1 / 5.0 | 65.8 (165%) | 78% | 4.0 | 49% | 0.9 | DEADLY |
 | The Bone-Saint | boss | 7 | 108 | 6.3 | 24 | 15.0 / 8.6 / 5.4 | 17.8 (47%) | 100% | 3.6 | 20% | 0.5 | LOW, SHORT |
 | The Bone-Saint | boss | 8 | 117 | 9.1 | 27 | 19.8 / 10.0 / 6.7 | 32.4 (81%) | 99% | 3.8 | 24% | 0.7 | LOW, SHORT |
 | The Bone-Saint | boss | 9 | 126 | 10.0 | 31 | 20.7 / 10.5 / 6.6 | 33.7 (84%) | 98% | 4.2 | 27% | 0.7 | LOW |
 | The Barrow-King | boss | 0 | 53 | 6.4 | 30 | 4.4 / 3.3 / 2.3 | 11.0 (42%) | 96% | 4.2 | 27% | 0.3 |  |
 | The Barrow-King | boss | 4 | 81 | 7.1 | 19 | 6.7 / 5.0 / 3.2 | 16.0 (49%) | 97% | 3.8 | 27% | 0.6 | SHORT |
 | The Barrow-King | boss | 8 | 109 | 11.3 | 46 | 8.8 / 6.6 / 4.4 | 19.1 (48%) | 98% | 3.2 | 13% | 0.3 | LOW, SHORT |
-| The Plague Cart | ordinary | 0 | 41 | 8.1 | 12 | 2.3 / 2.0 / 1.2 | 5.3 (20%) | 100% | 2.3 | 3% | 0.2 | low (accepted), short (accepted) |
-| The Plague Cart | ordinary | 4 | 57 | 15.4 | 20 | 4.0 / 3.0 / 2.0 | 16.1 (49%) | 100% | 2.5 | 17% | 0.7 | short (accepted) |
+| The Plague Cart | ordinary | 0 | 41 | 4.3 | 12 | 2.3 / 2.0 / 1.2 | 5.3 (20%) | 100% | 2.3 | 3% | 0.2 | low (accepted), short (accepted) |
+| The Plague Cart | ordinary | 4 | 57 | 13.7 | 20 | 4.0 / 3.0 / 2.0 | 16.1 (49%) | 100% | 2.5 | 17% | 0.7 | short (accepted) |
 | The Plague Cart | ordinary | 8 | 73 | 20.9 | 28 | 5.0 / 3.3 / 3.0 | 21.6 (54%) | 100% | 2.2 | 26% | 1.1 | short (accepted) |
-| The Duellist | gatekeeper | 0 | 29 | 6.0 | 12 | 3.0 / 2.0 / 2.0 | 10.0 (38%) | 100% | 5.0 | 3% | 0.0 | LOW |
-| The Duellist | gatekeeper | 4 | 57 | 10.7 | 16 | 6.0 / 4.0 / 3.0 | 24.0 (73%) | 100% | 4.0 | 28% | 0.1 |  |
-| The Duellist | gatekeeper | 8 | 85 | 13.3 | 20 | 9.0 / 6.0 / 4.0 | 28.0 (70%) | 100% | 3.1 | 29% | 0.6 |  |
-| The Tax Farmer and His Guard | gatekeeper | 0 | 42 | 5.9 | 12 | 3.5 / 2.3 / 1.7 | 8.7 (33%) | 100% | 3.4 | 5% | 0.0 | LOW |
-| The Tax Farmer and His Guard | gatekeeper | 4 | 86 | 9.2 | 16 | 8.3 / 5.3 / 3.5 | 22.4 (68%) | 100% | 4.4 | 17% | 0.1 |  |
-| The Tax Farmer and His Guard | gatekeeper | 8 | 130 | 12.3 | 20 | 12.4 / 7.8 / 5.2 | 28.1 (70%) | 100% | 3.9 | 19% | 0.4 |  |
+| The Duellist | gatekeeper | 0 | 29 | 6.0 | 12 | 3.0 / 2.0 / 2.0 | 14.0 (54%) | 100% | 5.0 | 3% | 0.0 | LOW |
+| The Duellist | gatekeeper | 4 | 57 | 10.7 | 16 | 6.0 / 4.0 / 3.0 | 32.0 (97%) | 100% | 4.0 | 28% | 0.1 |  |
+| The Duellist | gatekeeper | 8 | 85 | 13.3 | 20 | 9.1 / 6.0 / 4.0 | 36.0 (90%) | 100% | 3.1 | 33% | 0.6 |  |
+| The Tax Farmer and His Guard | gatekeeper | 0 | 42 | 4.1 | 12 | 3.5 / 2.3 / 1.7 | 9.9 (38%) | 100% | 3.4 | 5% | 0.0 | LOW |
+| The Tax Farmer and His Guard | gatekeeper | 4 | 86 | 7.7 | 16 | 8.3 / 5.3 / 3.5 | 24.5 (74%) | 100% | 4.4 | 18% | 0.1 |  |
+| The Tax Farmer and His Guard | gatekeeper | 8 | 130 | 10.6 | 20 | 12.4 / 7.8 / 5.2 | 29.5 (74%) | 100% | 3.9 | 20% | 0.4 |  |
 | The Hanged Men | gatekeeper | 0 | 39 | 8.6 | 16 | 3.6 / 2.3 / 2.0 | 13.2 (51%) | 100% | 3.8 | 15% | 0.1 |  |
 | The Hanged Men | gatekeeper | 4 | 51 | 16.9 | 24 | 4.6 / 3.2 / 2.2 | 19.8 (60%) | 100% | 3.0 | 22% | 0.4 | SHORT |
 | The Hanged Men | gatekeeper | 8 | 63 | 23.2 | 28 | 5.6 / 4.0 / 3.0 | 24.2 (61%) | 98% | 2.5 | 30% | 0.6 | SHORT |
@@ -4563,21 +4563,21 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Lord’s Champion | boss | 0 | 48 | 9.2 | 35 | 7.4 / 4.1 / 3.0 | 30.5 (117%) | 28% | 7.4 | 86% | 0.6 | HIGH, DEADLY, spike (accepted) |
 | The Lord’s Champion | boss | 4 | 84 | 13.1 | 43 | 13.5 / 7.4 / 5.0 | 43.1 (131%) | 63% | 5.6 | 62% | 0.8 | HIGH, DEADLY, spike (accepted) |
 | The Lord’s Champion | boss | 8 | 120 | 15.2 | 51 | 19.8 / 10.6 / 6.4 | 42.3 (106%) | 85% | 4.5 | 50% | 0.9 | spike (accepted) |
-| The Knife-Man | ordinary | 0 | 34 | 8.4 | 13 | 2.3 / 2.0 / 1.2 | 6.6 (25%) | 100% | 2.4 | 8% | 0.0 | SHORT |
-| The Knife-Man | ordinary | 4 | 54 | 14.0 | 21 | 4.0 / 3.0 / 2.0 | 16.4 (50%) | 100% | 2.6 | 26% | 0.4 | HIGH |
-| The Knife-Man | ordinary | 8 | 74 | 20.3 | 29 | 5.8 / 4.0 / 3.0 | 21.4 (54%) | 97% | 2.5 | 31% | 0.6 | HIGH, SHORT |
-| The Black Fletcher | ordinary | 0 | 32 | 5.7 | 24 | 3.3 / 2.4 / 2.0 | 9.9 (38%) | 100% | 3.3 | 10% | 0.1 | spike (accepted) |
-| The Black Fletcher | ordinary | 4 | 52 | 12.4 | 32 | 5.5 / 3.7 / 2.5 | 19.8 (60%) | 100% | 3.0 | 9% | 0.2 | spike (accepted) |
-| The Black Fletcher | ordinary | 8 | 72 | 10.6 | 27 | 7.7 / 5.0 / 3.0 | 12.6 (31%) | 100% | 2.6 | 15% | 0.4 |  |
-| The Grey Sister | gatekeeper | 0 | 30 | 8.7 | 15 | 3.4 / 2.1 / 1.0 | 10.6 (41%) | 100% | 3.0 | 4% | 0.0 | LOW |
-| The Grey Sister | gatekeeper | 4 | 54 | 12.7 | 23 | 9.1 / 3.9 / 2.4 | 18.5 (56%) | 99% | 3.4 | 15% | 0.3 |  |
-| The Grey Sister | gatekeeper | 8 | 78 | 18.3 | 33 | 12.8 / 6.3 / 3.7 | 27.4 (68%) | 89% | 3.0 | 31% | 0.5 | DEADLY |
+| The Knife-Man | ordinary | 0 | 34 | 4.6 | 13 | 2.3 / 2.0 / 1.2 | 6.6 (25%) | 100% | 2.4 | 8% | 0.0 | SHORT |
+| The Knife-Man | ordinary | 4 | 54 | 11.8 | 21 | 4.0 / 3.0 / 2.0 | 16.4 (50%) | 100% | 2.6 | 26% | 0.4 | HIGH |
+| The Knife-Man | ordinary | 8 | 74 | 20.0 | 29 | 5.8 / 4.0 / 3.0 | 21.4 (54%) | 97% | 2.5 | 31% | 0.6 | HIGH, SHORT |
+| The Black Fletcher | ordinary | 0 | 32 | 4.3 | 24 | 3.3 / 2.4 / 2.0 | 9.9 (38%) | 100% | 3.3 | 10% | 0.1 | spike (accepted) |
+| The Black Fletcher | ordinary | 4 | 52 | 9.9 | 32 | 5.5 / 3.7 / 2.5 | 19.8 (60%) | 100% | 3.0 | 9% | 0.2 | spike (accepted) |
+| The Black Fletcher | ordinary | 8 | 72 | 9.3 | 27 | 7.7 / 5.0 / 3.0 | 12.6 (31%) | 100% | 2.6 | 15% | 0.4 |  |
+| The Grey Sister | gatekeeper | 0 | 30 | 5.6 | 15 | 3.4 / 2.1 / 1.0 | 10.6 (41%) | 100% | 3.0 | 4% | 0.0 | LOW |
+| The Grey Sister | gatekeeper | 4 | 54 | 9.6 | 23 | 9.1 / 3.9 / 2.4 | 18.5 (56%) | 99% | 3.4 | 15% | 0.3 |  |
+| The Grey Sister | gatekeeper | 8 | 78 | 15.7 | 33 | 12.8 / 6.3 / 3.7 | 27.4 (68%) | 89% | 3.0 | 31% | 0.5 | DEADLY |
 | The Oath-Breaker | boss | 0 | 35 | 7.8 | 11 | 5.0 / 3.0 / 2.0 | 21.0 (81%) | 100% | 3.8 | 30% | 0.8 | SHORT |
 | The Oath-Breaker | boss | 4 | 67 | 11.8 | 15 | 8.0 / 5.0 / 4.0 | 31.0 (94%) | 97% | 4.1 | 58% | 1.2 | HIGH |
 | The Oath-Breaker | boss | 8 | 99 | 15.8 | 19 | 11.2 / 7.0 / 5.0 | 41.0 (103%) | 99% | 3.7 | 54% | 1.1 | SHORT |
-| The Thief-Taker | boss | 0 | 30 | 6.2 | 24 | 4.6 / 2.4 / 2.0 | 20.3 (78%) | 94% | 4.4 | 29% | 0.2 |  |
-| The Thief-Taker | boss | 4 | 62 | 10.6 | 32 | 13.1 / 5.9 / 3.9 | 37.7 (114%) | 93% | 4.3 | 40% | 0.5 |  |
-| The Thief-Taker | boss | 8 | 94 | 21.3 | 47 | 17.8 / 9.1 / 5.0 | 51.3 (128%) | 95% | 3.7 | 47% | 0.9 | SHORT |
+| The Thief-Taker | boss | 0 | 30 | 6.2 | 24 | 4.6 / 2.4 / 2.0 | 22.2 (86%) | 94% | 4.4 | 29% | 0.2 |  |
+| The Thief-Taker | boss | 4 | 62 | 10.6 | 32 | 13.0 / 5.9 / 3.9 | 40.0 (121%) | 93% | 4.3 | 40% | 0.5 |  |
+| The Thief-Taker | boss | 8 | 94 | 21.3 | 47 | 18.0 / 9.2 / 5.0 | 52.5 (131%) | 95% | 3.7 | 48% | 0.9 | SHORT |
 | The Inquisitor’s Mute | boss | 3 | 103 | 5.6 | 12 | 8.0 / 6.0 / 4.0 | 14.0 (45%) | 95% | 4.7 | 29% | 0.4 |  |
 | The Inquisitor’s Mute | boss | 5 | 125 | 6.7 | 16 | 9.0 / 7.0 / 5.0 | 20.0 (57%) | 94% | 4.5 | 23% | 0.3 | low (accepted) |
 | The Inquisitor’s Mute | boss | 8 | 158 | 11.6 | 22 | 12.2 / 9.0 / 6.0 | 29.0 (73%) | 96% | 4.7 | 30% | 0.6 |  |
@@ -4605,9 +4605,9 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Thing in the Fen | boss | 3 | 94 | 8.0 | 30 | 20.6 / 10.7 / 6.2 | 39.5 (128%) | 89% | 6.7 | 41% | 0.7 |  |
 | The Thing in the Fen | boss | 5 | 114 | 10.7 | 32 | 23.7 / 12.7 / 7.2 | 63.6 (182%) | 95% | 6.0 | 35% | 0.6 |  |
 | The Thing in the Fen | boss | 8 | 144 | 10.9 | 26 | 26.0 / 16.9 / 8.8 | 43.4 (109%) | 95% | 5.3 | 37% | 0.9 |  |
-| The Last Lord | boss | 0 | 56 | 8.9 | 22 | 7.4 / 3.8 / 2.0 | 32.3 (124%) | 82% | 7.3 | 52% | 0.7 | HIGH, DEADLY |
-| The Last Lord | boss | 4 | 92 | 15.0 | 31 | 17.0 / 8.0 / 5.1 | 64.8 (196%) | 28% | 4.8 | 87% | 1.2 | HIGH, DEADLY |
-| The Last Lord | boss | 8 | 128 | 22.8 | 43 | 25.5 / 13.2 / 7.2 | 85.0 (212%) | 26% | 3.9 | 91% | 1.3 | HIGH, SHORT, DEADLY |
+| The Last Lord | boss | 0 | 56 | 7.7 | 22 | 7.4 / 3.8 / 2.0 | 32.3 (124%) | 82% | 7.3 | 52% | 0.7 | HIGH, DEADLY |
+| The Last Lord | boss | 4 | 92 | 13.1 | 31 | 17.0 / 8.0 / 5.1 | 64.8 (196%) | 28% | 4.8 | 87% | 1.2 | HIGH, DEADLY |
+| The Last Lord | boss | 8 | 128 | 19.6 | 43 | 25.5 / 13.2 / 7.2 | 85.0 (212%) | 26% | 3.9 | 91% | 1.3 | HIGH, SHORT, DEADLY |
 | The Choir Below | boss | 3 | 83 | 9.5 | 29 | 7.5 / 5.1 / 3.4 | 20.4 (66%) | 99% | 4.2 | 15% | 0.3 | LOW |
 | The Choir Below | boss | 5 | 97 | 12.1 | 33 | 8.6 / 5.8 / 4.1 | 32.8 (94%) | 100% | 3.8 | 13% | 0.3 | LOW, SHORT |
 | The Choir Below | boss | 8 | 118 | 16.2 | 43 | 19.9 / 9.3 / 5.6 | 40.4 (101%) | 96% | 3.9 | 40% | 1.2 | SHORT |
@@ -4617,14 +4617,14 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Weeping Saint | boss | 0 | 48 | 12.3 | 30 | 4.4 / 3.0 / 2.2 | 28.3 (109%) | 82% | 4.0 | 53% | 0.2 | HIGH, SHORT, DEADLY |
 | The Weeping Saint | boss | 4 | 84 | 15.8 | 38 | 6.6 / 5.0 / 3.2 | 46.8 (142%) | 58% | 4.9 | 71% | 1.2 | HIGH, DEADLY |
 | The Weeping Saint | boss | 8 | 120 | 20.8 | 46 | 10.1 / 6.6 / 5.0 | 61.1 (153%) | 64% | 4.2 | 71% | 1.6 | HIGH, DEADLY |
-| The Black Pilgrimage | boss | 7 | 272 | 10.0 | 42 | 9.3 / 9.2 / 8.0 | 35.0 (92%) | 97% | 5.5 | 32% | 0.6 |  |
-| The Black Pilgrimage | boss | 8 | 288 | 10.6 | 46 | 9.6 / 9.3 / 8.7 | 42.4 (106%) | 97% | 5.6 | 38% | 0.7 |  |
-| The Black Pilgrimage | boss | 9 | 304 | 11.5 | 46 | 9.5 / 10.0 / 8.8 | 46.1 (115%) | 95% | 6.0 | 41% | 0.7 |  |
+| The Black Pilgrimage | boss | 7 | 272 | 8.8 | 42 | 9.3 / 9.2 / 8.0 | 35.0 (92%) | 97% | 5.5 | 32% | 0.6 |  |
+| The Black Pilgrimage | boss | 8 | 288 | 9.7 | 46 | 9.6 / 9.3 / 8.7 | 42.4 (106%) | 97% | 5.6 | 38% | 0.7 |  |
+| The Black Pilgrimage | boss | 9 | 304 | 10.5 | 46 | 9.5 / 10.0 / 8.8 | 46.1 (115%) | 95% | 6.0 | 41% | 0.7 |  |
 | Your Own Dead | boss | 7 | 121 | 14.2 | 44 | 17.6 / 9.3 / 6.1 | 36.5 (96%) | 91% | 4.3 | 33% | 0.6 |  |
 | Your Own Dead | boss | 8 | 130 | 14.5 | 46 | 19.5 / 9.9 / 6.6 | 41.7 (104%) | 97% | 4.6 | 36% | 0.8 |  |
 | Your Own Dead | boss | 9 | 139 | 15.6 | 48 | 21.2 / 11.4 / 7.0 | 47.7 (119%) | 87% | 4.7 | 51% | 1.0 |  |
-| The Fair’s Champion | ordinary | 0 | 44 | 5.5 | 11 | 3.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 2.6 | 7% | 0.0 |  |
-| The Fair’s Champion | ordinary | 4 | 68 | 5.0 | 15 | 6.0 / 4.0 / 3.0 | 8.0 (24%) | 100% | 2.8 | 12% | 0.1 |  |
+| The Fair’s Champion | ordinary | 0 | 44 | 3.7 | 11 | 3.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 2.6 | 7% | 0.0 |  |
+| The Fair’s Champion | ordinary | 4 | 68 | 3.8 | 15 | 6.0 / 4.0 / 3.0 | 8.0 (24%) | 100% | 2.8 | 12% | 0.1 |  |
 | The Fair’s Champion | ordinary | 8 | 92 | 6.3 | 19 | 10.0 / 5.0 / 4.0 | 10.0 (25%) | 100% | 2.7 | 12% | 0.2 |  |
 | The Creditor | boss | 3 | 86 | 10.9 | 39 | 8.0 / 5.4 / 4.0 | 24.8 (80%) | 97% | 4.5 | 23% | 0.4 | LOW, SPIKE |
 | The Creditor | boss | 5 | 106 | 14.2 | 43 | 9.5 / 6.2 / 4.5 | 37.9 (108%) | 98% | 4.4 | 23% | 0.4 | LOW, SPIKE |
@@ -4641,13 +4641,13 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Toll-Breaker | boss | 0 | 58 | 8.5 | 19 | 4.5 / 3.2 / 2.7 | 15.4 (59%) | 98% | 4.2 | 31% | 0.2 |  |
 | The Toll-Breaker | boss | 4 | 102 | 12.5 | 27 | 7.2 / 5.4 / 4.0 | 28.6 (87%) | 82% | 4.5 | 56% | 1.3 | HIGH, DEADLY |
 | The Toll-Breaker | boss | 8 | 146 | 16.8 | 35 | 10.4 / 7.6 / 5.8 | 41.7 (104%) | 89% | 4.2 | 55% | 1.1 |  |
-| The Gaoler | boss | 7 | 137 | 10.9 | 42 | 19.3 / 10.1 / 6.2 | 31.3 (82%) | 99% | 4.1 | 29% | 0.5 |  |
-| The Gaoler | boss | 8 | 148 | 11.9 | 50 | 21.1 / 10.8 / 6.8 | 37.3 (93%) | 98% | 4.4 | 32% | 0.6 | spike (accepted) |
-| The Gaoler | boss | 9 | 159 | 12.6 | 52 | 21.1 / 11.3 / 7.3 | 42.9 (107%) | 93% | 4.8 | 41% | 0.7 | spike (accepted) |
+| The Gaoler | boss | 7 | 137 | 10.9 | 42 | 19.3 / 10.1 / 6.2 | 33.0 (87%) | 99% | 4.1 | 30% | 0.5 |  |
+| The Gaoler | boss | 8 | 148 | 11.9 | 50 | 21.1 / 10.8 / 6.8 | 39.3 (98%) | 98% | 4.4 | 33% | 0.7 | spike (accepted) |
+| The Gaoler | boss | 9 | 159 | 12.6 | 52 | 21.1 / 11.3 / 7.3 | 44.9 (112%) | 93% | 4.8 | 42% | 0.7 | spike (accepted) |
 | The Flagellants | gatekeeper | 0 | 52 | 7.2 | 14 | 3.6 / 3.0 / 2.1 | 10.8 (42%) | 100% | 3.8 | 7% | 0.0 |  |
 | The Flagellants | gatekeeper | 4 | 84 | 10.7 | 16 | 6.0 / 4.2 / 3.0 | 17.3 (52%) | 100% | 3.8 | 14% | 0.2 |  |
 | The Flagellants | gatekeeper | 8 | 116 | 17.7 | 26 | 8.0 / 6.0 / 4.2 | 30.4 (76%) | 99% | 3.5 | 28% | 0.6 |  |
-| The Inquisitor | boss | 7 | 128 | 14.1 | 38 | 9.7 / 8.2 / 5.6 | 33.3 (88%) | 98% | 4.0 | 33% | 0.7 |  |
+| The Inquisitor | boss | 7 | 128 | 13.6 | 38 | 9.7 / 8.2 / 5.6 | 33.3 (88%) | 98% | 4.0 | 33% | 0.7 |  |
 | The Inquisitor | boss | 8 | 138 | 14.4 | 40 | 9.7 / 8.5 / 6.1 | 36.7 (92%) | 94% | 4.3 | 42% | 0.7 |  |
 | The Inquisitor | boss | 9 | 148 | 15.2 | 42 | 9.6 / 9.3 / 6.7 | 45.1 (113%) | 88% | 4.5 | 54% | 0.9 |  |
 | The Fallen Paladin | boss | 7 | 78 | 19.3 | 30 | 15.2 / 7.1 / 4.7 | 37.3 (98%) | 71% | 3.5 | 60% | 1.2 | HIGH, SHORT, DEADLY |
@@ -4677,13 +4677,13 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Plague Doctor | boss | 3 | 92 | 9.7 | 26 | 12.4 / 7.0 / 4.6 | 44.2 (143%) | 100% | 5.2 | 31% | 0.4 |  |
 | The Plague Doctor | boss | 5 | 112 | 12.0 | 30 | 16.4 / 8.6 / 5.5 | 67.7 (193%) | 98% | 4.9 | 29% | 0.3 |  |
 | The Plague Doctor | boss | 8 | 142 | 14.6 | 36 | 22.5 / 10.9 / 6.9 | 57.8 (144%) | 95% | 4.6 | 37% | 0.6 |  |
-| The Townsmen | gatekeeper | 3 | 55 | 15.7 | 25 | 3.7 / 2.3 / 2.0 | 10.0 (32%) | 100% | 2.2 | 12% | 0.2 | short (accepted) |
-| The Townsmen | gatekeeper | 5 | 65 | 15.0 | 29 | 4.0 / 3.0 / 2.0 | 15.6 (45%) | 100% | 2.2 | 11% | 0.3 | short (accepted) |
-| The Townsmen | gatekeeper | 8 | 80 | 19.1 | 40 | 5.0 / 4.0 / 3.0 | 19.3 (48%) | 100% | 2.3 | 22% | 0.5 | short (accepted), spike (accepted) |
+| The Townsmen | gatekeeper | 3 | 55 | 8.4 | 25 | 3.7 / 2.3 / 2.0 | 10.0 (32%) | 100% | 2.2 | 12% | 0.2 | short (accepted) |
+| The Townsmen | gatekeeper | 5 | 65 | 10.0 | 29 | 4.0 / 3.0 / 2.0 | 15.6 (45%) | 100% | 2.2 | 11% | 0.3 | short (accepted) |
+| The Townsmen | gatekeeper | 8 | 80 | 15.1 | 40 | 5.0 / 4.0 / 3.0 | 19.3 (48%) | 100% | 2.3 | 22% | 0.5 | short (accepted), spike (accepted) |
 | The Assassin | boss | 3 | 75 | 11.9 | 36 | 10.3 / 5.9 / 3.9 | 23.3 (75%) | 94% | 4.7 | 26% | 0.4 |  |
 | The Assassin | boss | 5 | 93 | 14.6 | 40 | 13.0 / 7.3 / 4.9 | 33.1 (95%) | 92% | 4.5 | 28% | 0.5 |  |
 | The Assassin | boss | 8 | 120 | 17.4 | 46 | 17.0 / 9.2 / 6.0 | 33.6 (84%) | 90% | 4.3 | 35% | 0.5 |  |
-| The Thresher | ordinary | 0 | 42 | 9.0 | 10 | 3.0 / 2.0 / 2.0 | 9.0 (35%) | 100% | 2.8 | 7% | 0.0 |  |
+| The Thresher | ordinary | 0 | 42 | 6.0 | 10 | 3.0 / 2.0 / 2.0 | 9.0 (35%) | 100% | 2.8 | 7% | 0.0 |  |
 | The Thresher | ordinary | 4 | 66 | 10.7 | 14 | 6.0 / 4.0 / 3.0 | 16.0 (48%) | 100% | 3.2 | 12% | 0.1 |  |
 | The Thresher | ordinary | 8 | 90 | 14.0 | 18 | 8.0 / 5.0 / 4.0 | 21.0 (53%) | 100% | 2.8 | 17% | 0.4 |  |
 | The Charcoal-Burner | ordinary | 0 | 38 | 7.1 | 12 | 4.0 / 3.0 / 2.0 | 23.1 (89%) | 100% | 4.2 | 5% | 0.0 |  |
@@ -4692,9 +4692,9 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Siege-Wright | gatekeeper | 0 | 40 | 7.5 | 13 | 3.6 / 2.8 / 2.0 | 10.6 (41%) | 100% | 3.5 | 9% | 0.0 |  |
 | The Siege-Wright | gatekeeper | 4 | 68 | 13.6 | 19 | 6.0 / 4.0 / 3.0 | 21.3 (65%) | 100% | 3.5 | 18% | 0.3 |  |
 | The Siege-Wright | gatekeeper | 8 | 96 | 19.4 | 25 | 9.0 / 6.0 / 4.0 | 30.1 (75%) | 96% | 3.0 | 31% | 0.8 |  |
-| Wulfrun of the Low Gate | boss | 3 | 71 | 8.2 | 20 | 7.9 / 5.3 / 4.0 | 26.6 (86%) | 96% | 4.6 | 35% | 0.5 |  |
-| Wulfrun of the Low Gate | boss | 5 | 89 | 10.3 | 24 | 9.5 / 6.0 / 4.3 | 37.3 (107%) | 97% | 4.3 | 30% | 0.5 |  |
-| Wulfrun of the Low Gate | boss | 8 | 116 | 12.4 | 30 | 12.9 / 8.0 / 5.9 | 41.4 (103%) | 96% | 4.2 | 42% | 0.8 |  |
+| Wulfrun of the Low Gate | boss | 3 | 71 | 8.2 | 20 | 7.9 / 5.3 / 4.0 | 28.0 (90%) | 96% | 4.6 | 35% | 0.5 |  |
+| Wulfrun of the Low Gate | boss | 5 | 89 | 10.3 | 24 | 9.5 / 6.0 / 4.3 | 38.5 (110%) | 97% | 4.3 | 30% | 0.5 |  |
+| Wulfrun of the Low Gate | boss | 8 | 116 | 12.4 | 30 | 13.0 / 8.0 / 5.9 | 42.7 (107%) | 95% | 4.2 | 43% | 0.8 |  |
 | The Boar | ordinary | 0 | 40 | 7.3 | 13 | 4.0 / 2.0 / 2.0 | 12.0 (46%) | 100% | 3.3 | 3% | 0.0 | LOW |
 | The Boar | ordinary | 4 | 64 | 11.3 | 17 | 5.0 / 4.0 / 3.0 | 18.0 (55%) | 100% | 3.5 | 10% | 0.2 |  |
 | The Boar | ordinary | 8 | 88 | 15.3 | 21 | 7.0 / 5.0 / 4.0 | 24.0 (60%) | 100% | 3.1 | 10% | 0.3 |  |
@@ -4704,23 +4704,23 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Ice-Bound | ordinary | 0 | 32 | 3.0 | 4 | 3.0 / 2.0 / 2.0 | 9.0 (35%) | 100% | 2.8 | 21% | 0.0 | HIGH |
 | The Ice-Bound | ordinary | 4 | 52 | 7.0 | 8 | 4.0 / 3.0 / 2.0 | 13.0 (39%) | 100% | 2.9 | 18% | 0.3 |  |
 | The Ice-Bound | ordinary | 8 | 72 | 11.0 | 12 | 6.0 / 4.0 / 3.0 | 17.0 (43%) | 100% | 2.8 | 26% | 0.6 | HIGH |
-| The Fevered Man | ordinary | 0 | 36 | 10.0 | 10 | 2.0 / 2.0 / 1.0 | 5.0 (19%) | 100% | 2.2 | 7% | 0.0 | SHORT |
+| The Fevered Man | ordinary | 0 | 36 | 5.0 | 10 | 2.0 / 2.0 / 1.0 | 5.0 (19%) | 100% | 2.2 | 7% | 0.0 | SHORT |
 | The Fevered Man | ordinary | 4 | 60 | 12.0 | 14 | 4.0 / 3.0 / 2.0 | 12.0 (36%) | 100% | 2.8 | 11% | 0.1 |  |
 | The Fevered Man | ordinary | 8 | 84 | 16.0 | 18 | 5.0 / 4.0 / 3.0 | 16.0 (40%) | 100% | 2.8 | 9% | 0.1 |  |
-| The Sin-Eater | ordinary | 0 | 34 | 9.1 | 15 | 2.8 / 2.0 / 1.5 | 8.6 (33%) | 100% | 2.5 | 6% | 0.0 |  |
-| The Sin-Eater | ordinary | 4 | 54 | 16.7 | 26 | 5.0 / 3.2 / 2.0 | 18.4 (56%) | 100% | 2.7 | 16% | 0.4 |  |
-| The Sin-Eater | ordinary | 8 | 74 | 23.5 | 34 | 8.1 / 4.5 / 3.0 | 24.1 (60%) | 96% | 2.6 | 27% | 0.5 | HIGH, SPIKE |
+| The Sin-Eater | ordinary | 0 | 34 | 5.7 | 15 | 2.8 / 2.0 / 1.5 | 8.6 (33%) | 100% | 2.5 | 6% | 0.0 |  |
+| The Sin-Eater | ordinary | 4 | 54 | 11.9 | 26 | 5.0 / 3.2 / 2.0 | 18.4 (56%) | 100% | 2.7 | 16% | 0.4 |  |
+| The Sin-Eater | ordinary | 8 | 74 | 17.1 | 34 | 8.1 / 4.5 / 3.0 | 24.1 (60%) | 96% | 2.6 | 27% | 0.5 | HIGH, SPIKE |
 | The Kinsman | ordinary | 0 | 38 | 7.5 | 9 | 3.0 / 2.0 / 2.0 | 8.0 (31%) | 100% | 3.0 | 5% | 0.0 |  |
 | The Kinsman | ordinary | 4 | 62 | 11.5 | 13 | 4.0 / 3.0 / 2.0 | 12.0 (36%) | 100% | 2.9 | 7% | 0.0 |  |
 | The Kinsman | ordinary | 8 | 86 | 15.5 | 17 | 6.0 / 4.0 / 3.0 | 16.0 (40%) | 100% | 2.8 | 12% | 0.3 |  |
 | The Canon’s Man | ordinary | 0 | 42 | 6.5 | 7 | 3.0 / 2.0 / 2.0 | 7.0 (27%) | 100% | 3.0 | 1% | 0.0 | LOW |
-| The Canon’s Man | ordinary | 4 | 66 | 10.5 | 11 | 5.0 / 3.0 / 3.0 | 11.0 (33%) | 100% | 3.0 | 6% | 0.1 |  |
-| The Canon’s Man | ordinary | 8 | 90 | 14.5 | 15 | 6.0 / 5.0 / 3.0 | 15.0 (38%) | 100% | 2.9 | 16% | 0.3 |  |
-| The Summoner | ordinary | 0 | 42 | 6.0 | 7 | 3.0 / 2.0 / 2.0 | 7.0 (27%) | 100% | 3.2 | 1% | 0.0 | LOW |
+| The Canon’s Man | ordinary | 4 | 66 | 7.0 | 11 | 5.0 / 3.0 / 3.0 | 11.0 (33%) | 100% | 3.0 | 6% | 0.1 |  |
+| The Canon’s Man | ordinary | 8 | 90 | 9.7 | 15 | 6.0 / 5.0 / 3.0 | 15.0 (38%) | 100% | 2.9 | 16% | 0.3 |  |
+| The Summoner | ordinary | 0 | 42 | 4.0 | 7 | 3.0 / 2.0 / 2.0 | 7.0 (27%) | 100% | 3.2 | 1% | 0.0 | LOW |
 | The Summoner | ordinary | 4 | 66 | 6.7 | 11 | 5.0 / 4.0 / 3.0 | 11.0 (33%) | 100% | 3.0 | 7% | 0.1 |  |
 | The Summoner | ordinary | 8 | 90 | 9.3 | 15 | 7.3 / 5.0 / 4.0 | 15.0 (38%) | 100% | 2.8 | 12% | 0.2 |  |
 | The Leper | ordinary | 0 | 36 | 5.5 | 11 | 3.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 2.6 | 5% | 0.0 |  |
-| The Leper | ordinary | 4 | 56 | 7.5 | 15 | 5.0 / 3.0 / 3.0 | 8.0 (24%) | 100% | 2.9 | 9% | 0.0 |  |
+| The Leper | ordinary | 4 | 56 | 5.0 | 15 | 5.0 / 3.0 / 3.0 | 8.0 (24%) | 100% | 2.9 | 9% | 0.0 |  |
 | The Leper | ordinary | 8 | 76 | 9.5 | 19 | 6.1 / 4.0 / 3.0 | 10.0 (25%) | 100% | 2.5 | 3% | 0.0 | LOW, SHORT |
 | The Rat King | ordinary | 0 | 42 | 8.3 | 12 | 3.7 / 3.0 / 2.0 | 10.8 (42%) | 100% | 3.8 | 4% | 0.0 |  |
 | The Rat King | ordinary | 4 | 66 | 10.3 | 16 | 6.0 / 4.0 / 3.0 | 15.8 (48%) | 100% | 3.5 | 15% | 0.3 |  |
@@ -4728,18 +4728,18 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Lampreys | ordinary | 0 | 34 | 4.5 | 6 | 3.0 / 2.0 / 2.0 | 8.0 (31%) | 100% | 2.7 | 15% | 0.0 |  |
 | The Lampreys | ordinary | 4 | 54 | 8.5 | 10 | 5.0 / 3.0 / 2.0 | 12.0 (36%) | 100% | 3.0 | 12% | 0.1 |  |
 | The Lampreys | ordinary | 8 | 74 | 12.5 | 14 | 7.0 / 4.0 / 3.0 | 16.0 (40%) | 100% | 2.6 | 17% | 0.3 |  |
-| The False Pilgrim | ordinary | 0 | 34 | 7.1 | 21 | 3.1 / 2.0 / 2.0 | 5.4 (21%) | 100% | 3.0 | 3% | 0.0 | LOW, SPIKE |
-| The False Pilgrim | ordinary | 4 | 54 | 9.6 | 29 | 5.0 / 3.7 / 2.3 | 9.5 (29%) | 100% | 2.8 | 7% | 0.1 | SPIKE |
-| The False Pilgrim | ordinary | 8 | 74 | 13.2 | 37 | 7.3 / 5.0 / 3.0 | 12.2 (31%) | 100% | 2.5 | 12% | 0.3 | SPIKE |
+| The False Pilgrim | ordinary | 0 | 34 | 4.8 | 21 | 3.1 / 2.0 / 2.0 | 5.4 (21%) | 100% | 3.0 | 3% | 0.0 | LOW, SPIKE |
+| The False Pilgrim | ordinary | 4 | 54 | 8.0 | 29 | 5.0 / 3.7 / 2.3 | 9.5 (29%) | 100% | 2.8 | 7% | 0.1 | SPIKE |
+| The False Pilgrim | ordinary | 8 | 74 | 8.8 | 37 | 7.3 / 5.0 / 3.0 | 12.2 (31%) | 100% | 2.5 | 12% | 0.3 | SPIKE |
 | The Hart | gatekeeper | 0 | 40 | 7.3 | 15 | 5.2 / 2.5 / 2.0 | 16.7 (64%) | 100% | 5.2 | 8% | 0.1 |  |
 | The Hart | gatekeeper | 4 | 72 | 12.3 | 27 | 8.0 / 5.2 / 3.6 | 27.1 (82%) | 94% | 4.7 | 38% | 0.8 | HIGH, DEADLY |
 | The Hart | gatekeeper | 8 | 104 | 17.3 | 39 | 10.1 / 7.0 / 5.0 | 35.5 (89%) | 98% | 4.0 | 42% | 0.8 | HIGH, SPIKE |
-| The Halberdiers | gatekeeper | 0 | 42 | 8.9 | 11 | 4.0 / 3.0 / 2.0 | 14.5 (56%) | 100% | 4.4 | 22% | 0.3 |  |
-| The Halberdiers | gatekeeper | 4 | 74 | 10.3 | 11 | 7.0 / 6.0 / 4.0 | 27.5 (83%) | 100% | 4.4 | 14% | 0.2 |  |
-| The Halberdiers | gatekeeper | 8 | 106 | 14.3 | 15 | 10.4 / 8.1 / 5.0 | 30.0 (75%) | 99% | 3.7 | 26% | 0.6 |  |
-| The Confessor | gatekeeper | 0 | 35 | 7.0 | 11 | 5.7 / 2.8 / 2.0 | 17.4 (67%) | 100% | 4.8 | 8% | 0.0 |  |
-| The Confessor | gatekeeper | 4 | 59 | 13.5 | 19 | 10.8 / 5.0 / 3.0 | 28.0 (85%) | 100% | 4.2 | 25% | 0.7 |  |
-| The Confessor | gatekeeper | 8 | 83 | 19.7 | 27 | 19.5 / 6.8 / 4.0 | 30.3 (76%) | 99% | 3.3 | 38% | 0.7 | HIGH |
+| The Halberdiers | gatekeeper | 0 | 42 | 6.7 | 11 | 4.0 / 3.0 / 2.0 | 14.5 (56%) | 100% | 4.4 | 22% | 0.3 |  |
+| The Halberdiers | gatekeeper | 4 | 74 | 8.6 | 11 | 7.0 / 6.0 / 4.0 | 27.5 (83%) | 100% | 4.4 | 14% | 0.2 |  |
+| The Halberdiers | gatekeeper | 8 | 106 | 11.4 | 15 | 10.4 / 8.1 / 5.0 | 30.0 (75%) | 99% | 3.7 | 27% | 0.6 |  |
+| The Confessor | gatekeeper | 0 | 35 | 6.1 | 11 | 5.7 / 2.8 / 2.0 | 17.4 (67%) | 100% | 4.8 | 8% | 0.0 |  |
+| The Confessor | gatekeeper | 4 | 59 | 12.3 | 19 | 10.8 / 5.0 / 3.0 | 28.0 (85%) | 100% | 4.2 | 25% | 0.7 |  |
+| The Confessor | gatekeeper | 8 | 83 | 14.8 | 27 | 19.5 / 6.8 / 4.0 | 30.3 (76%) | 99% | 3.3 | 38% | 0.7 | HIGH |
 | The Thing in the Weir | gatekeeper | 0 | 46 | 9.3 | 14 | 7.0 / 4.0 / 2.0 | 28.0 (108%) | 98% | 4.6 | 21% | 0.3 |  |
 | The Thing in the Weir | gatekeeper | 4 | 78 | 14.4 | 18 | 10.4 / 6.0 / 4.0 | 36.0 (109%) | 95% | 4.5 | 46% | 1.5 | HIGH |
 | The Thing in the Weir | gatekeeper | 8 | 110 | 16.5 | 22 | 16.4 / 8.0 / 5.0 | 33.0 (83%) | 99% | 3.7 | 39% | 1.2 | HIGH |
@@ -4749,24 +4749,24 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Standard-Bearer | boss | 0 | 56 | 16.2 | 29 | 4.8 / 3.2 / 2.4 | 31.5 (121%) | 93% | 8.3 | 25% | 0.4 |  |
 | The Standard-Bearer | boss | 4 | 92 | 20.6 | 37 | 7.8 / 5.6 / 4.0 | 47.5 (144%) | 79% | 5.7 | 49% | 0.8 | DEADLY |
 | The Standard-Bearer | boss | 8 | 128 | 23.9 | 45 | 11.6 / 7.2 / 5.1 | 49.6 (124%) | 81% | 4.5 | 54% | 1.2 |  |
-| The Three of Flintpale | boss | 0 | 51 | 12.9 | 20 | 5.0 / 3.0 / 2.0 | 28.5 (109%) | 100% | 5.0 | 10% | 0.1 | LOW |
-| The Three of Flintpale | boss | 4 | 87 | 15.6 | 28 | 8.0 / 5.2 / 4.0 | 34.2 (104%) | 98% | 4.9 | 37% | 0.8 |  |
-| The Three of Flintpale | boss | 8 | 123 | 18.9 | 36 | 12.3 / 8.0 / 5.0 | 39.9 (100%) | 98% | 4.3 | 44% | 1.0 |  |
-| The Captain of the Wall | boss | 0 | 50 | 10.3 | 15 | 6.0 / 3.4 / 2.0 | 28.2 (109%) | 100% | 5.3 | 19% | 0.2 | LOW |
-| The Captain of the Wall | boss | 4 | 86 | 15.9 | 23 | 12.0 / 7.2 / 4.0 | 52.0 (158%) | 81% | 5.2 | 54% | 0.8 | HIGH, DEADLY |
-| The Captain of the Wall | boss | 8 | 122 | 20.2 | 31 | 17.7 / 11.0 / 6.2 | 53.9 (135%) | 93% | 4.3 | 48% | 1.0 |  |
-| The Captain Who Ploughs | boss | 0 | 54 | 10.4 | 15 | 5.4 / 3.4 / 2.1 | 24.2 (93%) | 100% | 5.0 | 11% | 0.1 | LOW |
-| The Captain Who Ploughs | boss | 4 | 86 | 14.1 | 23 | 8.4 / 5.7 / 4.0 | 35.0 (106%) | 97% | 4.2 | 38% | 0.7 |  |
-| The Captain Who Ploughs | boss | 8 | 118 | 19.9 | 31 | 12.3 / 7.7 / 5.0 | 41.6 (104%) | 98% | 3.8 | 34% | 0.6 | SHORT |
-| The Captain of the Chain | boss | 0 | 52 | 7.4 | 18 | 4.0 / 2.3 / 2.0 | 15.9 (61%) | 100% | 3.9 | 29% | 0.1 | SHORT |
-| The Captain of the Chain | boss | 4 | 92 | 10.8 | 27 | 7.0 / 5.0 / 3.5 | 27.1 (82%) | 96% | 4.4 | 48% | 0.6 |  |
-| The Captain of the Chain | boss | 8 | 132 | 13.8 | 35 | 11.3 / 7.0 / 5.0 | 32.9 (82%) | 98% | 4.0 | 47% | 0.8 | SHORT |
-| The Keeper of the Fingers | gatekeeper | 0 | 36 | 8.4 | 15 | 5.0 / 2.3 / 1.8 | 17.9 (69%) | 100% | 5.2 | 16% | 0.2 |  |
-| The Keeper of the Fingers | gatekeeper | 4 | 60 | 13.1 | 23 | 11.8 / 5.2 / 2.9 | 28.6 (87%) | 97% | 4.1 | 32% | 0.6 | HIGH |
-| The Keeper of the Fingers | gatekeeper | 8 | 84 | 17.3 | 31 | 23.3 / 9.2 / 5.0 | 35.8 (90%) | 96% | 3.3 | 42% | 0.8 | HIGH |
-| Ceolwulf | gatekeeper | 0 | 38 | 10.1 | 15 | 4.1 / 2.6 / 2.0 | 17.0 (65%) | 100% | 5.0 | 11% | 0.1 |  |
-| Ceolwulf | gatekeeper | 4 | 66 | 16.2 | 23 | 6.8 / 4.4 / 3.0 | 30.3 (92%) | 95% | 4.2 | 41% | 0.8 | HIGH |
-| Ceolwulf | gatekeeper | 8 | 94 | 22.6 | 31 | 10.0 / 6.0 / 4.0 | 38.2 (96%) | 83% | 3.5 | 52% | 0.9 | HIGH, DEADLY |
+| The Three of Flintpale | boss | 0 | 51 | 12.9 | 20 | 5.0 / 3.0 / 2.0 | 29.1 (112%) | 100% | 5.0 | 10% | 0.1 | LOW |
+| The Three of Flintpale | boss | 4 | 87 | 15.6 | 28 | 8.0 / 5.2 / 4.0 | 35.0 (106%) | 98% | 4.9 | 37% | 0.8 |  |
+| The Three of Flintpale | boss | 8 | 123 | 18.9 | 36 | 12.3 / 8.0 / 5.0 | 40.9 (102%) | 98% | 4.3 | 45% | 1.0 |  |
+| The Captain of the Wall | boss | 0 | 50 | 8.5 | 15 | 6.0 / 3.4 / 2.0 | 30.3 (117%) | 100% | 5.3 | 21% | 0.2 | LOW |
+| The Captain of the Wall | boss | 4 | 86 | 14.5 | 23 | 12.0 / 7.2 / 4.0 | 53.6 (162%) | 81% | 5.2 | 55% | 0.8 | HIGH, DEADLY |
+| The Captain of the Wall | boss | 8 | 122 | 17.0 | 31 | 17.7 / 11.0 / 6.2 | 55.0 (137%) | 93% | 4.3 | 49% | 1.0 |  |
+| The Captain Who Ploughs | boss | 0 | 54 | 8.6 | 15 | 5.4 / 3.4 / 2.1 | 24.9 (96%) | 100% | 5.0 | 11% | 0.1 | LOW |
+| The Captain Who Ploughs | boss | 4 | 86 | 13.1 | 23 | 8.4 / 5.7 / 4.0 | 35.9 (109%) | 97% | 4.2 | 38% | 0.7 |  |
+| The Captain Who Ploughs | boss | 8 | 118 | 17.2 | 31 | 12.4 / 7.7 / 5.0 | 42.5 (106%) | 98% | 3.8 | 35% | 0.6 | SHORT |
+| The Captain of the Chain | boss | 0 | 52 | 6.0 | 18 | 4.0 / 2.3 / 2.0 | 17.9 (69%) | 100% | 3.9 | 30% | 0.1 | SHORT |
+| The Captain of the Chain | boss | 4 | 92 | 9.0 | 27 | 7.0 / 5.0 / 3.5 | 29.1 (88%) | 96% | 4.4 | 48% | 0.6 |  |
+| The Captain of the Chain | boss | 8 | 132 | 11.3 | 35 | 11.3 / 7.0 / 5.0 | 34.9 (87%) | 98% | 4.0 | 48% | 0.8 | SHORT |
+| The Keeper of the Fingers | gatekeeper | 0 | 36 | 7.2 | 15 | 5.0 / 2.3 / 1.8 | 17.9 (69%) | 100% | 5.2 | 16% | 0.2 |  |
+| The Keeper of the Fingers | gatekeeper | 4 | 60 | 11.0 | 23 | 11.8 / 5.2 / 2.9 | 28.6 (87%) | 97% | 4.1 | 32% | 0.6 | HIGH |
+| The Keeper of the Fingers | gatekeeper | 8 | 84 | 16.9 | 31 | 23.3 / 9.2 / 5.0 | 35.8 (90%) | 96% | 3.3 | 42% | 0.8 | HIGH |
+| Ceolwulf | gatekeeper | 0 | 38 | 8.0 | 15 | 4.1 / 2.6 / 2.0 | 17.0 (65%) | 100% | 5.0 | 11% | 0.1 |  |
+| Ceolwulf | gatekeeper | 4 | 66 | 13.4 | 23 | 6.8 / 4.4 / 3.0 | 30.3 (92%) | 95% | 4.2 | 42% | 0.8 | HIGH |
+| Ceolwulf | gatekeeper | 8 | 94 | 18.6 | 31 | 10.0 / 6.0 / 4.0 | 38.2 (96%) | 83% | 3.5 | 53% | 0.9 | HIGH, DEADLY |
 
 ## Counts
 

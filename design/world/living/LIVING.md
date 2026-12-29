@@ -4,6 +4,44 @@ A proposal for the map as a game of its own beside the fights. **Nothing here is
 real continent (`living-sim.js` in this folder, 540 recorded runs of the game's own bot). The stills are sketches, drawn as static
 pages (appendix D).
 
+## 0. Rulings of the owner, 29 December 2026
+
+The owner read this proposal and said to go ahead, with the rulings below. **Where a ruling and a later section differ, the ruling
+holds.** The sections that follow are kept as they were written, for their reasons and figures.
+
+| # | Question (section 8) | Ruling |
+|---|---|---|
+| 1 | Clock | **Days.** |
+| 2 | Where troubles begin | **Anywhere on the continent, by natural causes. Never aimed at the traveller.** A run may meet one, or none, or stand in the middle of one. |
+| 3 | Stages fixed or rolled | **Rolled** (the owner was not sure, and found rolled the more interesting). Built as: the stages and their order are known, the day a stage ends is a span, and what a last stage ends in is a chance that is shown and that a deed moves. |
+| 4 | Worst stage a grade harder | **Yes.** |
+| 5 | Scars for good | **Yes, within a run.** |
+| 6 | Renown | **Yes, a new number,** with uses. |
+| 7 | Chart kept between runs | **No. Nothing is kept between runs:** every run begins anew, the world is as it was, and all is learned again. The chart is inked within one run only. |
+| 8 | Unknown parts of the chart | Blank. |
+| 9 | Marks on the map | Ink. |
+| 10 | News | A rider's pace, told at inns too. **Far off, nothing is heard, or a faint rumour that grows clearer the nearer you come.** |
+
+More rulings, which section 8 did not ask about:
+
+- **Troubles are one part, not the whole.** The map is to grow further: more that happens, more that acts on each other, more to do.
+- **A cleared site is not held again by the same enemy.** Today an enemy that broke and ran holds its site again after 6 won
+  fights. That ends. An emptied site is a slot: after a time something else may take it, another enemy of the land or something
+  that is no enemy at all, and what takes it follows from what goes on in that land.
+- **A tie is a card that does something,** good or bad, with its own logic. It is never a plain card that only fills the deck.
+
+**What ruling 2 costs, measured** (`living-sim.js --tune`, the same 540 recorded runs, troubles dealt anywhere):
+
+| A new trouble somewhere | Runs that stand inside one | First news | First time inside |
+|---|---|---|---|
+| every 14 days (the pace of section 2) | 28% | day 37 | day 49 |
+| every 3 days | 54% | day 27 | day 39 |
+| every 1.5 days | 65% | day 23 | day 31 |
+
+Aimed troubles gave 79%. So unaimed troubles need a land that is in trouble in many places at once, which is the premise of the
+world. The build takes about one new trouble every 3 days as its start and tunes from there. Rumours carry the rest: a run that
+meets no trouble still hears of several.
+
 ## 1. The idea on one screen
 
 **The land plays its own hand, and shows it.** A few *troubles* run at any time: a war, a fever, a failed harvest, a fair. Each is a
@@ -178,6 +216,105 @@ Step 1 alone answers whether a land that moves is fun to walk through.
    roads. Step 1 needs a bot that heeds the marks.
 
 ---
+
+## 11. More than troubles
+
+Added 29 December 2026, after the owner's ruling that troubles are one part and not the whole. Seven more systems, each small by
+itself, that act on each other and on the troubles. None is aimed at the traveller: each follows from what stands where.
+
+| | System | What moves without you | What you do with it | What it does to fights and the deck |
+|---|---|---|---|---|
+| **A** | **Slots: who holds a place** | An emptied site waits, then the land fills it. Near a held camp, that camp's kin spread to it. In a land with a trouble, the trouble's people take it. In a land you have cleared, peaceful folk settle: a peddler, charcoal-burners, a hermit, a shrine, a realm's toll-post. A land with every camp emptied **is at peace**: a grade easier, wares cheaper. A land left alone drifts the other way | Clear a land for good, or leave a camp standing because its kin keep worse out. Hold a slot yourself (a holding) | The same enemy never holds its old site again. Who comes is known from the land, so it can be read ahead |
+| **B** | **People on the road** | About forty named people have a place, and some a round: a tax-farmer on circuit, a relic carried in procession, a free company that goes where a war is, a physician who follows the fever. The enemy who broke and ran from you goes to ground in the next land, never at his old site | Meet them by being where they are. The ledger says where each was last seen and how old that is. Wait for one, ride after one, avoid one | The one who ran remembers you: he opens the next fight knowing one card of yours. A trophy missed can be had after all |
+| **C** | **Rival wanderers** | Three to five others live as you do. They take errands, empty camps, claim bounties, and buy the one rare ware. The chronicle writes it down: “The Thief-Taker took the head at Skalm” | Race one, hire one, rob one, travel a stretch with one, or be glad of the camp one emptied | An errand ends because someone else did it, not because a clock ran out. A rival is a fight with a deck like a player's |
+| **D** | **Realms that act** | A realm is as strong as the lands it holds in peace. It posts bounties, sets tolls, sends patrols that hold slots, and musters when a rival is weak. Troubles weaken it. A weak realm loses border lands to its rival or to the wild | Serve one, play two against each other, or profit where neither rules. At Favour −2 the bounty is on you | The law of the land changes with the realm that holds it. A patrol is a fight or a friend |
+| **E** | **Renown** | Word of you travels as all news does: a rider's pace, and it goes stale. A town that has not heard of you treats you as nobody | Gained by deeds others saw: the head of a trouble, a town saved, the lists won. Lost, or turned to ill fame, by a gate opened or a side changed. It opens audiences where you have no Favour, makes hires cheaper, brings followers who ask to join | An enemy who has heard of you breaks sooner, or does not break at all if the tale is of what you do to those who yield. High Renown brings challengers |
+| **F** | **Loads** | Prices differ by land and by trouble: hunger pays for grain, fever for physic, war for arms. Three goods, no more | Carry a load in a Pack slot from where it is cheap to where it is dear. The far price is news like any other, and can be stale | A load lies in the deck as a card that can be **spent in a fight**: grain heals, physic takes a Wound, arms add damage for a round. Spent, the load is gone. So it is never a dead card |
+| **G** | **Followers with work** | A follower sent away is on the map as a person on the road (B), and can be met, delayed, or lost in a trouble | Send one to carry word, scout a land (it is inked and its news is fresh), run a load, or keep a holding. Away for the days shown, and out of your fights meanwhile | The deck is thinner while they are gone: their Companion cards leave with them |
+
+**How they act on each other.** A war (trouble) weakens two realms (D), empties villages into slots (A) that deserters take, draws the
+free company (B) and a rival wanderer after the pay (C), makes arms dear (F), and whoever ends it is talked of (E). None of these
+lines is written as a story. Each system only reads the others' state.
+
+**Ties do something** (ruling). Each tie is a card with its own effect, as the thing it stands for would have:
+
+| Tie | Stands for | In the fight | Broken |
+|---|---|---|---|
+| *The Banner* | A side's coin | Gain Guard; more against that side's enemy. That enemy's people never yield to you | *Turncoat* |
+| *The Warden's Staff* | An office | The enemy gains Fear; outlaws of your own land gain double | *Shame* |
+| *The Deed* (mill, inn, or farm) | A holding | Unplayed, it heals a little at the fight's end: something to come home to | *Ashes* |
+| *The Writ* | A realm's commission | Once in a fight, an enemy of that realm's own people breaks at once. Worthless elsewhere | Returned, no Burden |
+
+**Order.** Step 1 takes A in its plain form (an emptied site is taken by someone else, by the state of its land). Step 2 adds E, F and
+the ties. Step 3 is the ledger. Step 4 is B and C, which need the ledger to be read. Step 5 is D, G and holdings.
+
+**Left out on purpose.** Food and upkeep (bookkeeping, no decision). More than three goods. A calendar of seasons: it would give the
+year a rhythm (hunger in spring, war in summer, passes shut in winter), and it is cheap once troubles exist, but a median run is 63
+days, so most runs would see two seasons. Worth a trial after step 1, not before.
+
+## 12. Ideas gathered, not yet tried
+
+Written down on 29 December 2026 at the owner's wish to gather ideas and choose a direction before anything is trialled. Nothing
+here has been measured.
+
+### More that the map screen could ask of you
+
+| | Idea | The decision it adds | Reads from | Risk |
+|---|---|---|---|---|
+| **H** | **How you travel.** Each road is taken in a manner: at a march; a forced march (two days in one, and the Burden *Weary* for the next fight); by night (past a held site unseen, at a higher risk in camp); with a caravan (slow, safe, and it trades on the way); off the road (shorter, needs Wits or a guide, and may find what no road leads to) | Time against safety on every step, where today a step is a click | The day clock, troubles (a road shut, a pass in snow), followers (a guide) | One more choice per step: it must be a default with exceptions, not a question asked every time |
+| **I** | **Who is after you.** A bounty, a wronged lord, or the kin of someone you killed sends a pursuer. The map shows him as so many days behind. Outrun him, hide in a city, pay him off, or wait for him on ground you choose, which sets a term of the fight in your favour | A clock that your own deeds started, and a fight whose ground you pick | Renown, Favour, people on the road (B) | Must follow from a deed the player remembers, or it reads as the game aiming at you |
+| **J** | **Leads.** A rumour of a place that is on no chart: a hoard, a hermit who teaches, a lost shrine, a wreck. A lead is two or three steps, each learned somewhere (a dying man, a parish book, a drunk at an inn) and each pointing on. The last step puts the place on the map | Whether to leave your road for a thing that may be days away and may have been found by a rival first | Tidings, rival wanderers (C), Wits | Needs many leads, or the same hoard is found every run |
+| **K** | **Work in camp.** A camp is one decision today. With followers it becomes a small allotment: one forages (Health), one keeps watch (the risk falls), one mends (a piece of gear), you train (a card is upgraded for the next fight only) | What an evening is spent on, and a use for followers who do little in a fight | Followers, the land (forage is poor in a hungry land) | A second screen at every camp; it must fit into the one camp sheet |
+| **L** | **Seasons.** The year turns in four parts. Hunger comes in spring, armies march in summer, passes shut in winter, and fairs and feast days stand on days everybody knows | Planning a road against the calendar | Troubles | A median run sees two seasons; the fourth may never be met |
+
+### Keepers with a character
+
+Asked for on 29 December 2026: no two healers, smiths, or traders should be the same. Today a service is a kind with a fixed list
+of offers, and every Leech is the same Leech.
+
+**The idea.** A service at a place is **a person**, dealt for the run from a pool for that trade. A person has four things:
+
+1. **A name and one line**, in the sound of the realm.
+2. **A menu.** Three or four offers drawn from the trade's larger list (ten or so), and **one offer nobody else has**.
+3. **A want.** What they take in payment. Coin is one of nine: a trophy; a card out of your deck; Health (blood, sweat); a Burden
+   taken on (a debt, a promise); an errand (pay later, in kind); fresh news; a load; or nothing, for those the realm favours.
+4. **A temper.** Grasping, fair, or open-handed: a word on the sheet, and the price follows it. A second visit is remembered.
+
+| Trade | Some of the people | Their twist |
+|---|---|---|
+| Healer | The Leech | Good work for coin. Buys your blood |
+| | The Herb-Wife | Takes no coin: wants a thing gathered on a heath, or a beast's trophy. Lifts *The Pox* |
+| | The Bone-Setter | Only Wounds, and cheap. Each one closed costs Health now |
+| | The Grey Sister | Free to a deck with no *Guilt* in it. Asks a promise instead |
+| | The Field Surgeon | Cheaper the more Wounds you carry. The saw: every Wound, for Maximum Health |
+| | The Quack | Half price. The Health comes after your next two fights. Sells a tonic: strength now, a Burden later |
+| | The Bath-Keeper | Little Health, but Nerve, and all the news of the town for nothing |
+| Smith | The Armourer | Guard cards and shields only, and better at them: an upgrade and a point of Guard |
+| | The Bladesmith | Attack cards. Reforges a trophy weapon into gear |
+| | The Old Master | Any card, one a visit, and he wants a trophy for it |
+| | The Deserters' Forge | Sells cheap what was an army's. Buying there costs Favour with that realm |
+| | The Tinker | Cheap. His work holds for six fights, then the card is as it was |
+| Trader | The Pawnbroker | Buys anything. Lends coin against the Burden *Debt* |
+| | The Relic-Monger | Rare wares for trophies, never coin |
+| | The Fence | Half price, and one ware in three belongs to someone who will know it |
+| | The Bookseller | A card for a card of the same rarity |
+| | The Collector | Pays double for trophies of one kind |
+| Inn | The Good House | Dear. More Health, and a rider's news |
+| | The Thieves' Kitchen | Cheap. You wake five coin lighter and knowing every rumour in three lands |
+| | The Hospice | Free for one night to a deck with no *Guilt* |
+
+**Happenings.** A town has **a day**: market day, a hanging, a wedding, a press-gang, the tax being gathered, a preacher, a trial,
+the morning after a fire. One line on the town's sheet, and it changes what the town offers that day or adds one choice. Forty or
+so, drawn by realm, by kind of place, and by the troubles of the land, so a fever town has other days than a fair town.
+
+**Strangers.** People who belong to no place and are met by luck, one town visit in four: the Pardoner (a Burden lifted, for coin),
+the Card-Sharper (a wager), the Recruiting Sergeant, the Tooth-Puller, the Dog-Seller, the Story-Teller (tidings from far off), the
+Relic-Pedlar. One offer each, and gone when you leave.
+
+**What it costs.** The language of offers has prices in coin, Health, and Nerve today. Wants in cards, trophies, errands, and news
+need new kinds of price, shown before the choice as every price is. The pools are content: about forty people, forty days, thirty
+strangers. Risk: a healer who will not take coin when Health is what you need. So every town keeps at least one plain way to buy
+Health for coin, and the twist is the second door.
 
 ## Appendix A. Figures from the trial
 

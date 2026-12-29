@@ -1,0 +1,59 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-quick.json, where that file has one, and take their people, things and places from it.",
+  "card/leadhand": {
+    "shot": "close",
+    "who": "two",
+    "light": "clear",
+    "subject": "a lean sellsword in a short blue cloak, seen from the side, his slim sword held far back and low while his empty leading arm flicks out flat towards the eyes of a stout man in a brown quilted coat, who jerks his head back an arm's length away",
+    "setting": "in a sunlit drill yard of trodden earth, with a low fence behind, in bright clear daylight",
+    "mood": "Small, rude and first: the arm he was not watching. Bright daylight on trodden earth."
+  },
+  "card/papercuts": {
+    "shot": "person",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a heavy man in a pale linen shirt standing with his arms held out from his sides and looking down at himself, a few thin red lines slanting over the sleeve and the breast of the linen",
+    "setting": "on a village green, with the small dim shape of a lean man in a blue cloak walking away behind him, under a flat grey sky",
+    "mood": "None of them would kill a man. He is counting them all the same. Flat grey light on pale linen."
+  },
+  "card/additup": {
+    "shot": "deed",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a sellsword lunging full length, a lean man in a short blue cloak seen from the side with his slim sword at the end of a long straight thrust, and a pace beyond its point a big man in a brown coat stumbling backwards, the coat already cut in a dozen small places",
+    "setting": "on the trodden earth of a drill yard, in low amber evening sun with long shadows",
+    "mood": "Nothing, nothing, nothing, and then the bill. Low amber sun and long shadows."
+  },
+  "card/worry": {
+    "shot": "back",
+    "who": "two",
+    "light": "fog",
+    "subject": "a lean man's back in a short blue cloak, near and dark, his slim sword held low and forward, and four paces before him a big man in a grey quilted coat turned half away, one arm pressed over a red stain on his side and the other held out to keep him off",
+    "setting": "on a plank bridge over a ditch, in thick white morning fog",
+    "mood": "The same place again: he knows, and it does not help. White fog and one red stain."
+  },
+  "card/momentum": {
+    "shot": "above",
+    "who": "one",
+    "light": "snow",
+    "subject": "a turning man in a short blue cloak seen from straight above, the cloak swung out in a full circle round him and his slim sword at the end of its sweep, and round him in the snow the marks of his feet in one tight unbroken spiral",
+    "setting": "on the snow-covered floor of a small yard, with the corner of a fence and a drift at the edge",
+    "mood": "Never once stopped: every turn feeds the next. A blue circle on white snow."
+  },
+  "card/secondpass": {
+    "shot": "trace",
+    "who": "nobody",
+    "light": "fire",
+    "subject": "a floor of trodden straw strewn with what a long bout left behind, a split buckler, a cut cloak clasp, a snapped sword blade and a torn glove, and through the middle of it one clean line of fresh footmarks going forward",
+    "setting": "in a barn lit by one lantern hanging on a post",
+    "mood": "Everything already tried still lies there, and somebody went through it once more. Warm lantern light on straw."
+  },
+  "card/norest": {
+    "shot": "deed",
+    "who": "one",
+    "light": "clear",
+    "subject": "a tourney knight in plate armour and a blue and white surcoat riding at a canter on a grey horse, a fresh lance held level under his arm, with the splintered stubs of several others lying in the grass behind him",
+    "setting": "along the rail of a tilting ground, with dark empty stands behind, under a bright clear blue sky with small white clouds",
+    "mood": "Tireless: he has ridden them all down, and turns for another. Bright noon light on a grey horse."
+  }
+}
