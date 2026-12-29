@@ -63,7 +63,7 @@ const names = {}; all.forEach(k => (names[k.name] = names[k.name] || []).push(k.
 fail('Two cards with one name', Object.values(names).filter(l => l.length > 1).map(l => l.join(' = ')));
 
 // an upgrade must change something the game can see
-const SEEN = ['fx', 'cost', 'unplayed', 'thrown', 'onDraw', 'needs', 'cheaper', 'costAll', 'spares', 'foeHealth', 'traits', 'wants'];
+const SEEN = ['fx', 'cost', 'unplayed', 'thrown', 'onDraw', 'needs', 'cheaper', 'costAll', 'spares', 'foeHealth', 'traits', 'wants', 'stance'];
 fail('Upgrades whose text changes but nothing the engine runs does', all.filter(k => k.up && k.up.text && k.fx && !SEEN.some(f => k.up[f] !== undefined)).map(k => k.id));
 fail('Upgrades that change the effect and not the text', all.filter(k => k.up && !k.up.text && SEEN.some(f => f !== 'cost' && k.up[f] !== undefined)).map(k => k.id));
 // numbers only: same words, same cost, only digits differ
@@ -125,7 +125,7 @@ const wants = [];
 for (const k of all) { if (k.wants) wants.push(`${k.id} (${k.school}): ${k.wants}`); if (k.up && k.up.wants && k.up.wants !== k.wants && k.fx) wants.push(`${k.id}+ (${k.school}, the upgrade only): ${k.up.wants}`); }
 const engine = { ran: 0, errors: [] };
 if (X) {
-  const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed', 'pierce', 'noCounter', 'tax', 'twice'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield', 'chain', 'ledger', 'litany2', 'punish', 'punishWeak', 'open', 'hexTwice', 'still', 'bleedBy', 'tell', 'firstCompanion', 'colours', 'readEffort', 'readCut', 'openBook', 'absolved'];
+  const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed', 'pierce', 'noCounter', 'tax', 'twice', 'firstOff', 'reflect'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield', 'chain', 'ledger', 'litany2', 'punish', 'punishWeak', 'open', 'hexTwice', 'still', 'bleedBy', 'tell', 'firstCompanion', 'colours', 'readEffort', 'readCut', 'openBook', 'absolved', 'stance2', 'habit', 'habitDraw'];
   const bad = [];
   const num = (id, n) => { if (Array.isArray(n) && !X.COUNT[n[1]]) bad.push(`${id}: counter ${n[1]}`); };
   const ask = (id, q) => { if (Array.isArray(q)) return q.forEach(x => ask(id, x)); if (typeof q === 'string') { if (!X.ASK[q.replace(/^!/, '')]) bad.push(`${id}: question ${q}`); return; }
@@ -135,7 +135,7 @@ if (X) {
     else { e.slice(1).forEach(n => num(id, n)); if (e[2] && e[2].times) num(id, e[2].times); if (e[0] === 'turn' && !TURN.includes(e[1])) bad.push(`${id}: turn key ${e[1]}`); if (e[0] === 'power' && !POWER.includes(e[1])) bad.push(`${id}: power key ${e[1]}`);
       if (['burden', 'toss', 'mend'].includes(e[0]) && !C.CARDS[e[1]]) bad.push(`${id}: card ${e[1]}`); } } };
   const forms = k => [[k.id, k]].concat(k.up ? [[k.id + '+', upOf(k)]] : []);
-  for (const k of all) for (const [id, f] of forms(k)) { walk(id, f.fx); walk(id, f.unplayed); walk(id, f.thrown); walk(id, f.onDraw); if (f.needs) ask(id, f.needs); if (f.cheaper) ask(id, f.cheaper[0]);
+  for (const k of all) for (const [id, f] of forms(k)) { walk(id, f.fx); walk(id, f.unplayed); walk(id, f.thrown); walk(id, f.onDraw); walk(id, f.stance); if (f.needs) ask(id, f.needs); if (f.cheaper) ask(id, f.cheaper[0]);
     (f.traits || []).forEach(t => { if (!['held', 'once', 'used', 'oath', 'foul', 'litany', 'opening'].includes(t)) bad.push(`${id}: trait ${t}`); }); }
   fail('Effects, questions, counters or keys the engine does not have', bad);
 
@@ -145,7 +145,7 @@ if (X) {
   const TWICE = /litany2|hexTwice|still|twice/;   // effects that make something count or happen 2 times
   const drift = [];
   for (const k of all) for (const [id, f] of forms(k)) { if (!f.fx || (id.endsWith('+') && f.wants)) continue;
-    const have = flat([f.fx, f.unplayed, f.thrown, f.onDraw, f.needs, f.cheaper, f.cost, f.spares, f.foeHealth], new Set()); if (TWICE.test(JSON.stringify(f.fx))) have.add(2);
+    const have = flat([f.fx, f.unplayed, f.thrown, f.onDraw, f.needs, f.cheaper, f.cost, f.spares, f.foeHealth, f.stance], new Set()); if (TWICE.test(JSON.stringify(f.fx))) have.add(2);
     const said = (f.text.match(/\{[a-z]\d+\}|\[\d+\]/g) || []).map(t => Number(t.replace(/\D/g, '')));
     const lost = said.filter(n => !have.has(n) && !(n === 1 && (/for each/i.test(f.text) || /spared|toss|mend|keep|stall/.test(JSON.stringify(f.fx))))); if (lost.length && !(id in KNOWN)) drift.push(`${id}: the text says ${lost.join(', ')} and the effects do not`); }
   fail('Text and fx that disagree on a number', drift);

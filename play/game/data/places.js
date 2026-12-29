@@ -306,7 +306,8 @@ const PLACES = {
    "footpad",
    "plaguecart",
    "reavers",
-   "levy"
+   "levy",
+   "thresher"
   ],
   "wayout": [
    "hedgeknight",
@@ -499,7 +500,9 @@ const PLACES = {
    "deserter",
    "poacher",
    "beggars",
-   "lostsoldier"
+   "lostsoldier",
+   "thresher",
+   "charcoal-burner"
   ],
   "wayout": [
    "hedgeknight",
@@ -689,11 +692,13 @@ const PLACES = {
    "crossbowmen",
    "deserter",
    "lostsoldier",
-   "fletcher"
+   "fletcher",
+   "siege-wright"
   ],
   "wayout": [
    "captain",
-   "jarl"
+   "jarl",
+   "wulfrun"
   ],
   "wayoutAt": "The Breach in the Wall",
   "parting": {
@@ -874,7 +879,9 @@ const PLACES = {
    "crossbowmen",
    "men-at-arms",
    "plaguecart",
-   "fletcher"
+   "fletcher",
+   "thresher",
+   "siege-wright"
   ],
   "wayout": [
    "hedgeknight",
@@ -976,7 +983,9 @@ const PLACES = {
    "knocker",
    "wight",
    "changeling",
-   "madhermit"
+   "madhermit",
+   "charcoal-burner",
+   "siege-wright"
   ],
   "wayout": [
    "mute",

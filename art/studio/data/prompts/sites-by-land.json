@@ -1,0 +1,662 @@
+{
+ "site/bridge-ruin": {
+  "shot": "place",
+  "subject": "an ancient stone bridge of great round arches carrying a straight paved road over a slow brown river, its middle arch fallen and mended with a span of rough new timber, and the stump of a square gate tower beside the gap",
+  "setting": "on open heath of dark heather, with the great cracked slabs of the old road running up to it through the grass, under a torn grey and yellow afternoon sky",
+  "mood": "Built to last for ever, and kept up with planks. Slanting yellow light on old stone and slow water."
+ },
+ "site/bridge-town": {
+  "shot": "wide",
+  "subject": "a well-kept stone bridge of three round arches over a calm river, with a small gate tower under a red tiled roof at its middle, a chain hung across the roadway in the tower's arch, and a toll-keeper in a blue coat sitting on a stool beside it",
+  "setting": "among hay meadows and pollard willows, with a loaded hay cart waiting at the near end, under a bright noon sky of blue with white clouds",
+  "mood": "Sound, swept, and a penny each way. Clear daylight on pale stone and green water."
+ },
+ "site/cache-hold": {
+  "shot": "close",
+  "subject": "an iron-bound pay chest pushed into a hollow dug under the foot of a palisade of sharpened logs, half covered with cut turf and an old grey wool cloak",
+  "setting": "behind an empty watch-post, with a dented iron hat hung on a stake above it for a mark and frost on the trampled grass, in cold yellow early light",
+  "mood": "Somebody's pay, put by against the day there is none. Cold light on iron bands and wet turf."
+ },
+ "site/cache-holy": {
+  "shot": "close",
+  "subject": "a small iron-bound offering chest hidden under the fallen arm of a broken stone wayside cross, with dry grass pulled over it and a pilgrim's scallop shell laid on its lid",
+  "setting": "on a chalky bank beside a pale dusty road, with faded ribbons still tied to the stump of the cross, in soft rose-gold morning light",
+  "mood": "Alms that never reached the shrine. Rosy light on pale stone and old iron."
+ },
+ "site/cache-ruin": {
+  "shot": "close",
+  "subject": "a tall clay jar sealed with wax and a small bronze-bound chest in a hollow under a great paving slab that has been levered up and propped on a stone, with a few green bronze coins spilled beside them",
+  "setting": "in the grass-grown floor of a roofless ancient waystation, with a broken pillar standing over it and an iron bar left leaning there, in low yellow light under torn grey cloud",
+  "mood": "Buried when the road was new, and found again by its weeds. Yellow light on old clay and green bronze."
+ },
+ "site/cache-town": {
+  "shot": "close",
+  "subject": "a merchant's small strongbox of dark oak and brass wedged inside the hollow trunk of an old pollard willow, with a sack of grain and a wrapped cheese pushed in beside it",
+  "setting": "at the corner of a hedged lane, with a white rag tied to a twig above it for a mark and a town's church tower far off, under a mild blue sky with small clouds",
+  "mood": "Kept out of the town, and out of the tax. Mild daylight on brass and grey bark."
+ },
+ "site/cache-uncanny": {
+  "shot": "close",
+  "subject": "a small chest wrapped in black oxhide and bound with cord, pushed into a hollow at the foot of a tall leaning standing stone, with a bowl of milk and a ring of white pebbles set carefully before it",
+  "setting": "on bare ground in thick grey fog, with other tall rough stones standing dim behind and the sun a pale disc above them",
+  "mood": "Left where nobody would dare to look. Grey fog, and the pebbles very white."
+ },
+ "site/cache-under": {
+  "shot": "close",
+  "subject": "an iron-bound chest pushed deep into a low side passage of rough rock behind two leaning timber props, with a coil of rope and a worn pick laid across its lid",
+  "setting": "far underground, lit by one tallow lamp left burning on a ledge, with wet stone above and black dark beyond",
+  "mood": "Put where daylight never comes, by somebody who knew the way back. One small yellow flame on iron and wet rock."
+ },
+ "site/cache-war": {
+  "shot": "close",
+  "subject": "a heavy pay chest with a broken lock lying under the bed of an overturned wagon, half hidden by a torn red and white standard dragged over it",
+  "setting": "in a field of trampled barley, with broken spears standing in the ground round it and crows on the wagon wheel, under a wet grey morning sky with low mist over the field",
+  "mood": "The paymaster did not come back for it. Grey wet light on splintered wood and brass nails."
+ },
+ "site/cache-water": {
+  "shot": "close",
+  "subject": "a tarred sea chest hidden under an upturned rowing boat, the boat propped on a stone at one side so that the chest shows beneath, with a coil of rope and a cork net float beside it",
+  "setting": "on a shingle bank at the water's edge, with frost on the dead reeds and thin ice along the shore, under a white-grey sky heavy with snow",
+  "mood": "A boatman's store, kept for the thaw. Flat cold light on black tar and frost."
+ },
+ "site/cache-wild": {
+  "shot": "close",
+  "subject": "a small cairn of grey stones with one side pulled open, and inside it an old leather-covered chest and a sheaf of arrows wrapped in oiled cloth",
+  "setting": "on rough open ground among heather and yellow gorse, with a wind-bent thorn tree beside it and a sheep's skull set on top for a mark, under fast grey-white clouds",
+  "mood": "An outlaw's larder, a day from any road. Windy light on heather, gorse and grey stone."
+ },
+ "site/city-town": {
+  "shot": "place",
+  "subject": "a walled trading city on flat ground beside a broad river, its long stone wall set with square towers, a great twin-towered gate with the road running in, and behind the wall a mass of red-tiled roofs, a tall guildhall tower and one church spire",
+  "setting": "among ploughed strips and orchards, with a stone bridge before the gate and pale wheel tracks on the road, under a wide clear morning sky of pale blue with gold-edged clouds",
+  "mood": "Walls, guilds, and a price on everything inside. Fresh morning sun on red roofs and grey stone."
+ },
+ "site/ferry-hold": {
+  "shot": "wide",
+  "subject": "a flat ferry boat chained to a plank landing under a square timber watchtower, with a ferryman in a brown hood leaning on his pole and a levy man in a quilted grey coat and iron hat standing guard beside the chain",
+  "setting": "on a cold dark river between walls of pine forest, with a row of sharpened stakes along the bank, under a hard yellow morning sky with grey cloud",
+  "mood": "Nobody crosses unseen, and nobody crosses free. Cold yellow light on black water."
+ },
+ "site/ferry-ruin": {
+  "shot": "wide",
+  "subject": "the great stone ramp of an ancient road running straight down into a wide river and under it, with a flat ferry boat tied to the last broken pier of a fallen bridge and a ferryman in a grey hood sitting in its stern",
+  "setting": "between banks of dark forest, with more broken piers standing out of the water in a line to the far side, under a drizzling silver-grey sky",
+  "mood": "The bridge went long ago, and the boat does its work. Soft grey light on old piers and slow water."
+ },
+ "site/ferry-town": {
+  "shot": "wide",
+  "subject": "a broad flat ferry boat loaded with sacks, a crate of white geese and a brown cow, with a ferryman in a red hood hauling on its guide rope and a small thatched toll hut at the landing behind",
+  "setting": "on a slow river through green fen, with reeds and pollard willows along the banks and a town's church tower far off, under a bright noon sky of blue and white cloud",
+  "mood": "Market day, and the boat goes over full. Clear daylight on green water and red cloth."
+ },
+ "site/ferry-water": {
+  "shot": "wide",
+  "subject": "a flat ferry boat with a lantern burning on a pole at its bow, lying at a long plank landing, with a stooped ferryman in a black hood untying its rope and a small wooden saint in a roofed niche on the landing post",
+  "setting": "on a very wide still water with the far shore lost in mist, among tall reeds, under a green-grey dusk sky",
+  "mood": "The water is the road here, and he keeps its gate. One yellow lantern in a wide green dusk."
+ },
+ "site/ferry-wild": {
+  "shot": "place",
+  "subject": "a small flat boat drawn up on the gravel of an empty river bank, with a bronze bell hanging from a tall post beside it for calling the ferryman, and his low turf hut smoking on the far bank",
+  "setting": "in open treeless country of heather and yellow gorse, with a faint track coming down to the water, under fast grey-white clouds and a pale blue windy sky",
+  "mood": "Ring the bell, and wait as long as it takes. Wind, wide light, and nobody in sight."
+ },
+ "site/fight-hold": {
+  "shot": "crowd",
+  "subject": "a band of deserters in rusted iron hats and torn quilted coats of brown and dull red, standing close in the broken gateway of a log palisade fort with their spears levelled, every head turned towards us",
+  "setting": "with a square wooden watchtower leaning behind them and the gate hanging from one hinge, under a low iron-grey sky with sleet",
+  "mood": "Unpaid for a year, and they have kept the fort for themselves. Grey sleet, and dark shapes in the gate."
+ },
+ "site/fight-holy": {
+  "shot": "crowd",
+  "subject": "robbers in dirty grey pilgrim cloaks and broad hats standing in a line across a pale dusty road with cudgels in their hands, and one sitting above them on the steps of a tall stone wayside cross",
+  "setting": "on open downs, with faded ribbons blowing from the cross, under a grey and rose dawn sky with a cold wind",
+  "mood": "They dress as pilgrims, and take what the pilgrims carry. Soft early light, and no kindness in it."
+ },
+ "site/fight-ruin": {
+  "shot": "crowd",
+  "subject": "armed toll-men in brown hoods and rusted mail standing behind a heavy iron chain stretched across an ancient paved road, between the two broken gate towers of an old mile-fort, their spears upright",
+  "setting": "with the great cracked slabs of the road running straight to them through rank grass, under a torn grey and yellow afternoon sky",
+  "mood": "Whoever holds the chain holds the road, this week. Low yellow light through the broken towers."
+ },
+ "site/fight-town": {
+  "shot": "crowd",
+  "subject": "the town watch in red hoods and iron hats standing shoulder to shoulder before a shut town gate with long spears upright, and in front of them one very big man in a black leather coat, leaning on a long sword",
+  "setting": "under a stone gatehouse with two lanterns lit, with a market road running up to it between hedges, under a heavy grey evening sky with a yellow rim",
+  "mood": "The gate is shut to strangers, and they are paid to keep it so. Lantern light on iron hats."
+ },
+ "site/fight-uncanny": {
+  "shot": "crowd",
+  "subject": "a ring of hooded figures in long black cloaks, each holding a small candle, standing between the tall rough stones of a circle on a bare hilltop, all turned to face us",
+  "setting": "with ground mist round their feet and a flat altar stone in their middle, under a deep violet night sky with a thin moon",
+  "mood": "They were about something, and you have walked into it. Small yellow flames in a cold violet dark."
+ },
+ "site/fight-under": {
+  "shot": "wide",
+  "subject": "a band of gaunt men in grey rags and leather caps standing shoulder to shoulder across a narrow gallery of rough rock, picks and rusted blades in their hands, their eyes shining, all looking straight at us",
+  "setting": "deep underground between leaning timber props, with one tallow lamp burning on the floor before them and black passages opening behind",
+  "mood": "What lives down here does not want company. One low yellow flame, and many pale faces."
+ },
+ "site/fight-war": {
+  "shot": "crowd",
+  "subject": "a ragged company left over from the battle, in dented helmets and torn surcoats of faded red, drawn up in a tight ring round a torn standard on a low mound, their spears pointing outward",
+  "setting": "in a wide field of trampled barley and broken spear shafts, with crows wheeling above, under a heavy grey sky with drifting smoke and one dull red band low down",
+  "mood": "The battle ended, and nobody told them, or paid them. Grey light, and one red band low down."
+ },
+ "site/fight-water": {
+  "shot": "crowd",
+  "subject": "a crew of boatmen turned robbers, in tarred hoods and sheepskin coats, standing along a plank landing and on the deck of a flat boat moored across its end, long boathooks in their hands, all turned towards us",
+  "setting": "at the edge of a wide grey water with thin ice among dead reeds, with a fire burning in an iron basket on the landing, under a dull orange winter sunset sky with dark cloud",
+  "mood": "They hold the landing, and so they hold the crossing. Low orange light on ice, and one fire."
+ },
+ "site/fight-wild": {
+  "shot": "crowd",
+  "subject": "a line of outlaws in hoods of green and russet standing along the crest of a low ridge, longbows in their hands and arrows on the strings, dark shapes all looking down at us",
+  "setting": "above a slope of heather and yellow gorse, with a wind-bent thorn tree at one end of the ridge, under fast grey-white clouds and a pale windy sky",
+  "mood": "They saw you an hour ago. Wind in the heather, and nowhere to stand but the open."
+ },
+ "site/healer-hold": {
+  "shot": "wide",
+  "subject": "a barber-surgeon's brown canvas tent pitched against a palisade of logs, its front tied open, with a big bald man in a stained white apron washing his hands in a brass basin and, inside, a cot with a grey blanket and bundles of clean linen",
+  "setting": "on the trampled edge of a muster field, with a pot of water steaming over a small fire, under a cold yellow morning sky with torn grey cloud",
+  "mood": "Rough, quick, and paid before he begins. Cold light on brass, linen and wet canvas."
+ },
+ "site/healer-holy": {
+  "shot": "wide",
+  "subject": "the arched porch of a small stone hospice with a bell-cote on its roof, a nursing nun in a grey habit, white wimple and apron standing in it with a steaming bowl in her hands, and a row of crutches left leaning against the wall beside the door",
+  "setting": "beside a pale dusty road over open downs, with herbs in pots along the step, under a warm rose-gold morning sky with thin cloud",
+  "mood": "Nobody is turned away, and everybody is asked to give. Warm early light on pale stone and grey wool."
+ },
+ "site/healer-ruin": {
+  "shot": "wide",
+  "subject": "a healer's lean-to of new thatch built under one surviving round arch of an ancient ruin, with an old man in a long brown gown and linen cap grinding herbs in a stone mortar at its door, and bunches of drying herbs hung along the arch",
+  "setting": "beside the great cracked slabs of an old paved road, with a broken column for his table, under a soft blue morning sky with thin white cloud",
+  "mood": "He has the old cures, or says he does. Mild morning light on thatch and worn stone."
+ },
+ "site/healer-town": {
+  "shot": "wide",
+  "subject": "an apothecary's shop front in a half-timbered house, its wide shutter let down as a counter set with stone jars and small glass bottles, a polished brass basin hung on a pole over the door, and a neat woman in a dark blue gown and white coif weighing out dried herbs",
+  "setting": "at a cobbled street corner, with bunches of herbs drying under the eave and a bench by the door, under a fresh early morning sky of pale gold and blue",
+  "mood": "Clean, exact, and dear. Early light on brass and bottle glass."
+ },
+ "site/healer-uncanny": {
+  "shot": "wide",
+  "subject": "a herb-wife's low turf hut built in the lee of one tall leaning standing stone, its doorway hung with bunches of herbs and charms of bone, feather and red thread, and an old woman in a black shawl and rust-red skirt sitting before it, stirring an iron pot over a small fire",
+  "setting": "on bare open ground in thin mist, with more tall stones standing dim behind, under a violet evening sky with a yellow streak",
+  "mood": "She heals what the priest will not look at. One small fire, and cold violet light on the stones."
+ },
+ "site/healer-under": {
+  "shot": "through",
+  "subject": "a small rock-cut chamber fitted as a sickroom, with two straw pallets, clean linen folded on a ledge, a copper pot steaming on a brazier, and a broad woman in a grey gown and leather apron rolling a bandage by the light of three tallow lamps",
+  "setting": "seen from a black underground gallery through a low rough-hewn arch, with timber props leaning at either side",
+  "mood": "For crushed hands and bad air, and no questions asked. Warm lamplight in cold black rock."
+ },
+ "site/healer-war": {
+  "shot": "wide",
+  "subject": "a field surgeon's awning of stained canvas stretched from the side of an overturned wagon, and under it a nun in a black habit and white wimple tearing a linen sheet into strips, with a table of bowls and small knives and a heap of clean straw beside her",
+  "setting": "at the edge of a field of trampled barley and broken spears, with a cooking fire smoking near by, under a dull red dusk sky with long smoke",
+  "mood": "Still at work, long after the armies went. Red evening light on white linen."
+ },
+ "site/healer-water": {
+  "shot": "wide",
+  "subject": "a healer's small plank hut on stilts at the end of a landing, its door open on a lit room, with a lean man in a long grey coat and fur cap standing in the doorway holding a lantern, and bunches of dried herbs and a string of dried fish hanging under the eave",
+  "setting": "at the edge of a wide cold water, with thin ice among the dead reeds and a boat tied below the hut, under a deep blue winter dusk sky with one star",
+  "mood": "Chills, fevers, and frostbitten feet. A warm yellow door over cold blue water."
+ },
+ "site/healer-wild": {
+  "shot": "wide",
+  "subject": "a low turf-roofed stone cot with three straw bee skeps on a bench by its door, and an old woman in a faded green gown and white kerchief cutting herbs in a small walled garden before it, with linen bleaching on the gorse beside her",
+  "setting": "in a hollow of open moor among heather, with a peat stack against the wall, under a wide blue sky with fast white clouds",
+  "mood": "A long walk from anywhere, and worth it. Bright windy daylight on linen and yellow gorse."
+ },
+ "site/lord-hold": {
+  "shot": "place",
+  "subject": "a long stone curtain wall running straight across the land, with square towers at even distances and a great fortified gate in its middle, a beacon fire burning in an iron basket on the gate tower and a long red banner above it",
+  "setting": "with a ditch and rows of sharpened stakes before it and an empty road leading to the shut gate, under a red winter sunset sky with long black cloud",
+  "mood": "Built to stop an army, and manned by whoever is left. Red evening light on a mile of stone."
+ },
+ "site/lord-holy": {
+  "shot": "place",
+  "subject": "a great fortified abbey behind a high stone wall, with a tall church of two towers, a round-arched gatehouse with its doors shut, and the long tiled roofs of barns and a guest hall showing inside the wall",
+  "setting": "at the end of a pale road lined with stone wayside crosses, with rooks circling the towers, under a rose-gold evening sky with thin violet cloud",
+  "mood": "Rich, fed, and well walled against its own pilgrims. Warm low sun on pale stone."
+ },
+ "site/lord-ruin": {
+  "shot": "below",
+  "subject": "a square toll tower of immense old masonry standing astride an ancient paved road, the road running in through its dark arch, with one lit window high up, a patch of new timber roof, and a roofless hall and broken walls at its foot",
+  "setting": "with great cracked slabs leading to the arch through rank grass and fallen columns, under a heavy violet-grey dusk sky with one yellow break",
+  "mood": "Somebody rules from what the old builders left. One yellow window in a great deal of ruin."
+ },
+ "site/lord-town": {
+  "shot": "place",
+  "subject": "a well-kept castle of pale stone with four round towers under conical slate roofs, standing in a wide moat, with a lowered drawbridge, a gatehouse hung with a long green banner, and the tiled roof of a great hall inside",
+  "setting": "among meadows and orchards, with swans on the moat and a town's roofs behind, under a bright noon sky of blue with tall white clouds",
+  "mood": "Comfortable, watchful, and owed money by everybody. Clear daylight on pale stone and still water."
+ },
+ "site/lord-uncanny": {
+  "shot": "below",
+  "subject": "a great grass-grown barrow mound crowned with a ring of tall standing stones, with a doorway of three huge slabs in its side, a fire burning deep inside the doorway, and a row of horse skulls on poles before it",
+  "setting": "on a bare high hill in thin mist, with a trodden path winding up to the door, under a violet evening sky with a cold yellow rim",
+  "mood": "Whoever rules here did not build it. Firelight in the door, and cold violet on the stones."
+ },
+ "site/lord-under": {
+  "shot": "place",
+  "subject": "a great round-arched gateway cut into a face of grey rock, with iron-bound doors standing half open on a torch-lit passage, worn carved pillars at either side of the arch, and a walled forecourt before it",
+  "setting": "with heaps of broken rock and a cart track leading in, and bare hillside above the arch, under a low slate-grey sky with rain coming",
+  "mood": "The lord of this land sits under it. Torchlight in the gate, and grey daylight failing outside."
+ },
+ "site/lord-war": {
+  "shot": "place",
+  "subject": "a war camp on a low rise ringed by an earth bank and sharpened stakes, with a great striped pavilion of faded red and white in its middle, a tall pole beside it carrying a huge torn standard, and smoke rising from a few fires among brown tents",
+  "setting": "above a wide trampled field stuck with broken spears, with crows along the bank, under a dull red dusk sky with dark bars of cloud",
+  "mood": "The army never went home, and its captain calls himself lord. Red dusk behind a torn flag."
+ },
+ "site/lord-water": {
+  "shot": "place",
+  "subject": "a timber hall with a steep shingled roof and a squat stone tower beside it, standing on a small island behind a palisade, joined to the shore by a long plank causeway on piles, with boats drawn up under the wall and one window lit",
+  "setting": "in a wide grey water rimmed with ice and dead reeds, with dark pines on the far shore, under a white-grey sky heavy with snow",
+  "mood": "Reached by one plank road, and by boat when it suits him. Flat cold light, and one warm window."
+ },
+ "site/lord-wild": {
+  "shot": "place",
+  "subject": "a squat stone tower-house with a turf-roofed hall built against it, inside a high drystone wall, with a great pair of stag's antlers nailed over its shut gate and peat smoke blowing flat from its chimney",
+  "setting": "on open rough ground of heather and gorse, with a beacon mound behind it and a few shaggy cattle in a walled fold, under a stormy blue-black sky with one shaft of sun on the tower",
+  "mood": "A lord of sheep, wind and long memory. Storm light on grey stone."
+ },
+ "site/pass-hold": {
+  "shot": "below",
+  "subject": "a stone wall and a gate tower built right across a narrow snowy notch between two mountain walls, with a beacon fire burning in an iron basket on the tower and a thin path climbing to the shut gate past tall marker poles",
+  "setting": "with snow blowing in veils from the ridges, under a hard cold yellow morning sky with dark cloud behind the peaks",
+  "mood": "The mountain made the gap, and the garrison put a door in it. Cold light on snow, and one orange fire."
+ },
+ "site/pass-ruin": {
+  "shot": "below",
+  "subject": "an ancient paved road climbing in great worn slab steps through a deep cutting hewn straight through a rocky ridge, with a huge fallen stone arch lying across it and one pillar of the arch still standing",
+  "setting": "on bare grey highland with patches of rough grass, with ravens on the pillar, under a torn grey and yellow afternoon sky",
+  "mood": "Cut through the hill by people who meant to stay. Yellow light down the cutting."
+ },
+ "site/pass-town": {
+  "shot": "below",
+  "subject": "a packhorse trail climbing in zigzags to a high saddle between two rocky shoulders, with a small stone toll house and a pole gate at the top, and a string of laden mules led by a drover in a red hood halfway up",
+  "setting": "on a steep mountainside with patches of old snow and dark pines far below, under a clear cold blue sky with white cloud streaming over the saddle",
+  "mood": "The merchants' way over, kept open because it pays. Bright cold sun on rock and snow."
+ },
+ "site/pass-under": {
+  "shot": "below",
+  "subject": "a steep stair cut in the living rock, climbing a narrow cleft between two cliff walls to a notch of light at the top, with dark tunnel mouths opening off it at either side and a small lamp burning in a niche beside the lowest",
+  "setting": "on a snow-streaked mountainside, with heaps of broken rock at the foot of the stair, under a pale green winter evening sky with one star",
+  "mood": "The way over goes past the ways down. Cold blue shadow in the cleft, and one small flame."
+ },
+ "site/pass-war": {
+  "shot": "below",
+  "subject": "a gap between two steep grassy hills closed by an old earth bank and a line of sharpened stakes, with a wrecked wagon in the gateway, broken spears standing in the bank and a torn standard still upright on its crest",
+  "setting": "with a trampled road climbing to it and crows sitting along the stakes, under a dull red dusk sky with smoke",
+  "mood": "Two armies wanted this gap, and neither has it now. Red light through the stakes."
+ },
+ "site/pass-water": {
+  "shot": "place",
+  "subject": "a frozen river winding up through a narrow gorge between two walls of black rock hung with ice, a sledge track down its middle marked by tall poles tied with rags, climbing to a low white notch at the head of the gorge",
+  "setting": "with snow-laden pines along both rims, under a white-grey sky with fine snow falling",
+  "mood": "In winter the river is the road over. Flat white light, and blue shadow under the walls."
+ },
+ "site/rest-hold": {
+  "shot": "through",
+  "subject": "a bare guardroom with a glowing iron brazier in the middle of its floor, a row of plank bunks with grey blankets along the wall, an empty stool by the brazier, and iron hats and a horn hung on pegs",
+  "setting": "seen from the freezing night outside through a low arched doorway of rough logs, with frost on the timbers",
+  "mood": "A bunk nobody is using, and a fire somebody else pays for. Red brazier glow in a hard black night."
+ },
+ "site/rest-holy": {
+  "shot": "through",
+  "subject": "a hospice dormitory with a row of straw pallets under grey blankets, a small fire on a stone hearth at its end, a wooden cross on the whitewashed wall, and a loaf and a jug set on a bench",
+  "setting": "seen from the blue dusk outside through a pointed stone doorway, with a pilgrim's staff and broad hat left leaning in the porch",
+  "mood": "A bed for anybody on the road, and a prayer asked in return. Warm firelight on white walls."
+ },
+ "site/rest-ruin": {
+  "shot": "place",
+  "subject": "a campfire burning under the one surviving stone vault of a ruined ancient waystation, with a bed of dry bracken, a pot hung over the fire and a pack set against a broken pillar",
+  "setting": "with roofless walls open to the weather all round it and the old paved road outside, under a moonlit night sky with torn silver cloud",
+  "mood": "One arch still keeps the rain off. Orange fire under old stone, and cold moonlight beyond."
+ },
+ "site/rest-town": {
+  "shot": "through",
+  "subject": "an inn's common room with a bright fire in a broad stone fireplace, a long oak table set with a loaf, a jug and pewter cups, a cushioned settle, and a stair going up to the beds",
+  "setting": "seen from a dark street through the round arch of the inn door, with a lantern hung over it and wet cobbles before it",
+  "mood": "A real bed, a real supper, and a real bill. Warm yellow light spilling into a blue evening."
+ },
+ "site/rest-uncanny": {
+  "shot": "place",
+  "subject": "a low drystone bothy with a turf roof, its door open on a small peat fire and a bed of heather, with a rowan branch tied over the lintel and a horseshoe nailed beneath it",
+  "setting": "in the lee of a bank, with a ring of tall standing stones on the hill behind it and mist creeping up the slope, under a violet evening sky with the first stars",
+  "mood": "A roof, a fire, and rowan against whatever walks up there. A warm door below cold stones."
+ },
+ "site/rest-under": {
+  "shot": "through",
+  "subject": "a dry rock chamber with a small fire burning in a ring of stones, a bed of straw and sacking on a ledge, a kettle beside the fire, and lamps and a coil of rope hung on a timber prop",
+  "setting": "seen from a black tunnel through a low rough-hewn opening in the rock, with smoke going up a crack in the roof",
+  "mood": "Dry, still, and a long way from daylight. A small orange fire in black rock."
+ },
+ "site/rest-war": {
+  "shot": "place",
+  "subject": "a half-burned stone barn with one end of its roof still whole, and under that end a cooking fire, a heap of clean straw, and a dented helmet hung over the flames for a pot",
+  "setting": "at the edge of a trampled field of broken spears, with charred rafters open above the other end and a torn banner nailed up for a door curtain, under a dull red dusk sky with smoke",
+  "mood": "Half a roof is a roof. One small fire in a burnt barn, and red dusk through the rafters."
+ },
+ "site/rest-water": {
+  "shot": "place",
+  "subject": "a boatman's hut roofed with the upturned hull of an old boat, its low door open on a driftwood fire and a bunk heaped with sheepskins, with oars and a net leaning beside the door",
+  "setting": "on a shingle bank at the edge of a wide cold water rimmed with ice, with dead reeds bending in the wind, under a white-grey sky with snow beginning to fall",
+  "mood": "Out of the wind, with the water a step from the door. A warm orange doorway in a white cold."
+ },
+ "site/rest-wild": {
+  "shot": "place",
+  "subject": "a shepherd's low turf hut dug half into a bank, a peat fire glowing red inside its open door and thin smoke rising from a hole in the roof, with a bed of heather, a crook and a sheepskin just seen within",
+  "setting": "on open rough ground of heather and gorse, with a drystone sheepfold beside it and a wind-bent thorn tree, under a low blue-grey sky with rain sweeping nearer",
+  "mood": "Nobody's, and so anybody's for a night. A red peat glow, and grey rain coming."
+ },
+ "site/shrine-hold": {
+  "shot": "thing",
+  "subject": "a small timber shrine no bigger than a sentry's shelter, with a carved wooden saint in mail inside it holding a spear, candle stubs burning at his feet, and worn boots, belts and a dented iron hat left on the step as offerings",
+  "setting": "at the foot of a square wooden watchtower beside a palisade of logs, with a watch-fire burning far behind, under a dark blue night sky with a few cold stars",
+  "mood": "Where men pray who expect to need it by morning. Small flames, cold iron, and a hard frost."
+ },
+ "site/shrine-holy": {
+  "shot": "thing",
+  "subject": "a roadside shrine of pale stone with a painted wooden saint in blue and gold under its pointed roof, banked with scores of burning candles and hung all round with crutches, small wax hands, ribbons and tin pilgrim badges",
+  "setting": "beside a pale dusty road over open downs, with an iron-bound offering box chained to its step, under a soft gold evening sky with long thin clouds",
+  "mood": "Everybody who passes leaves something, and most leave hoping. Many small flames in a golden evening."
+ },
+ "site/shrine-ruin": {
+  "shot": "thing",
+  "subject": "an ancient broken column standing by the road, with a niche cut into it long after it was raised, a small worn stone saint in the niche, two candle stubs burning before it, and a wreath of fresh wild flowers laid on the fallen capital at its foot",
+  "setting": "beside the great cracked slabs of an old paved road, among rank grass and fallen blocks, under a pale grey sky with thin drizzle",
+  "mood": "A newer faith, housed in an older stone. Two small flames in soft grey rain."
+ },
+ "site/shrine-town": {
+  "shot": "thing",
+  "subject": "a small stone chapel-shrine with a tiled roof and an open arched front, a freshly painted saint in red and green inside it, a row of fat lit candles on a rail, flowers in pots, and an iron-bound coin box set in its step",
+  "setting": "at a crossroads between hedged fields, with a town's roofs and church tower in the distance, under a bright morning sky of blue with small white clouds",
+  "mood": "Well kept, by a guild that counts the box every week. Clear daylight on fresh colours."
+ },
+ "site/shrine-uncanny": {
+  "shot": "thing",
+  "subject": "a single standing stone with a round hole worn through it, the hole stuffed with knotted red thread, and on the flat rock at its foot a bowl of milk, a row of small white teeth and a few copper coins",
+  "setting": "on bare ground in thin mist, with a ring of taller stones standing dim behind, under a pale green dawn sky with a thin white moon still up",
+  "mood": "Not a saint's, and older than any. Cold dawn light, and nobody to see who takes the milk."
+ },
+ "site/shrine-under": {
+  "shot": "close",
+  "subject": "a niche cut in the rock beside the timbered mouth of a mine tunnel, holding a small carved woman saint with a lamp in her hand, a real oil lamp burning before her, and miners' offerings of candle ends, bread and a worn pick head on the ledge",
+  "setting": "on a bare hillside of grey spoil heaps, with a plank track running into the dark of the tunnel, under a low slate-grey sky with drizzle",
+  "mood": "Every miner touches it going in. One steady flame at the edge of the dark."
+ },
+ "site/shrine-war": {
+  "shot": "thing",
+  "subject": "a rough cross of two lashed spear shafts planted on a long grave mound, with a dented helmet set on its top, a rusted mail shirt hung from its arms, and one candle burning in a horn lantern at its foot",
+  "setting": "in a wide field of trampled barley and broken spears, with red poppies growing on the mound, under a cold pale dawn sky with crows and thin smoke",
+  "mood": "Nobody knows which side lies under it. One small flame in a grey dawn."
+ },
+ "site/shrine-water": {
+  "shot": "thing",
+  "subject": "a tall tarred post at the end of a plank landing with a small roofed niche near its top, a carved wooden ferryman saint in the niche holding an oar, a lantern burning under him, and offerings of old oars and cork net floats tied all down the post",
+  "setting": "at the edge of a wide still water among reeds, with a flat boat moored beside it, under a green-grey dusk sky with mist on the far shore",
+  "mood": "A coin for the saint before the coin for the ferryman. One yellow lantern over still green water."
+ },
+ "site/shrine-wild": {
+  "shot": "thing",
+  "subject": "a holy well under an old thorn tree hung all over with rags and ribbons of faded red, blue and white, the spring rising into a small stone basin under a mossy slab roof, with a wooden cup on a chain beside it",
+  "setting": "in a hollow of rough open ground among heather and gorse, with a trodden path leading down to it, under a mild blue sky with fast white clouds",
+  "mood": "Older than the church, and tolerated by it. Bright windy light on rags and clear water."
+ },
+ "site/smith-hold": {
+  "shot": "wide",
+  "subject": "a garrison armourer's forge under a lean-to roof built against a palisade of logs, its fire blazing, a thick-set smith in a scorched leather apron and red cap hammering a spearhead on the anvil, and bundles of spears, a rack of iron hats and a mended mail shirt hung beside him",
+  "setting": "at the edge of a muddy muster field, with a square wooden watchtower behind, under a heavy blue-grey sky with sleet falling",
+  "mood": "A hundred spearheads owed, and paid for by promise. Orange fire against grey sleet."
+ },
+ "site/smith-holy": {
+  "shot": "close",
+  "subject": "a farrier's small roadside forge under a thatched awning, the farrier in a leather apron and blue cap holding up the hoof of a pilgrim's grey mule to fit a shoe, with the forge fire glowing behind him and horseshoes and iron-shod staffs hung along the beam",
+  "setting": "beside a pale dusty road, under a tall stone wayside cross hung with ribbons, with open downs beyond, under a rose-gold dawn sky",
+  "mood": "Every pilgrim's beast goes lame somewhere near here. Warm early light and a small red fire."
+ },
+ "site/smith-ruin": {
+  "shot": "wide",
+  "subject": "a forge built inside a great ancient stone arch, its fire blazing in the dark under the vault, with the anvil set on the drum of a fallen column and a lean grey-bearded smith in a leather apron and brown hood pulling a glowing bar from the coals with tongs",
+  "setting": "beside the great cracked slabs of an old paved road, with scrap of old bronze and iron heaped against the arch, under a deep blue dusk sky with a yellow band",
+  "mood": "He melts down what the old people made, and makes nails of it. Orange fire in a grey ruin."
+ },
+ "site/smith-town": {
+  "shot": "wide",
+  "subject": "an armourer's shop in a street of half-timbered houses, its wide front open on a lit forge, with a finished helmet, a breastplate, a row of sword blades and brass buckles hung on show along the shutter, and a stout smith in a leather apron and green cap filing a blade at his bench",
+  "setting": "between tall gables, with a great iron key hung over the door for a mark and the first lamps lit along the street, under a deep blue dusk sky with a rose band",
+  "mood": "Good work, guild prices, and a week's wait. A red glow in a blue evening street."
+ },
+ "site/smith-uncanny": {
+  "shot": "wide",
+  "subject": "a smithy of rough stone with a turf roof, horseshoes nailed thick round its door and round every window, its forge blazing inside, and a gaunt smith in a black leather apron and grey hood standing in the doorway with his hammer in his hand",
+  "setting": "on bare open ground beside one tall leaning standing stone, with iron nails driven in a line across the path before the door, under a blue-black night sky with a low red moon",
+  "mood": "Cold iron keeps things off, and he sells it by the pound. Forge glow, and a red moon."
+ },
+ "site/smith-under": {
+  "shot": "wide",
+  "subject": "a pit-head smithy under a plank roof at the mouth of a mine, its forge blazing, a soot-black smith in a leather apron and felt cap sharpening a pick on the anvil, with heaps of blunt picks and iron wedges waiting beside him and a great wooden treadwheel hoist standing behind",
+  "setting": "on a bare hillside of grey spoil heaps, with the timbered tunnel mouth dark beside the forge, under a cold clear dusk sky of deep blue and orange",
+  "mood": "The rock blunts forty picks a day. Orange fire, grey rock, and a cold dusk."
+ },
+ "site/smith-war": {
+  "shot": "close",
+  "subject": "a field forge set up beside an overturned wagon, with its anvil on a tree stump and its fire in an iron pan, a one-eyed smith in a scorched leather apron and red hood beating the dents out of a helmet, and a great heap of gathered battered armour beside him",
+  "setting": "in a field of trampled barley stuck with broken spears, under a dull red dusk sky with smoke and crows",
+  "mood": "What the dead no longer need, made fit to sell. Fire glow and red dusk on dented iron."
+ },
+ "site/smith-water": {
+  "shot": "wide",
+  "subject": "a boatwright's forge in an open shed on the bank, its fire blazing, a broad smith in a tarred leather apron and blue knitted cap hammering a link of heavy chain, with a great iron anchor leaning against the post and a half-built boat on the slip beside the shed",
+  "setting": "at the edge of a wide slow water among reeds, with mist on the far bank, under a green-grey dusk sky",
+  "mood": "Anchors, chain, and ten thousand boat nails. Orange forge light on dark water."
+ },
+ "site/smith-wild": {
+  "shot": "wide",
+  "subject": "a low turf-roofed smithy of rough stone standing by itself where two rough tracks cross, its forge glowing through the open front, a wiry smith in a leather apron and russet hood shoeing a shaggy pony, and scythe blades, shears and arrowheads hung along the beam",
+  "setting": "among heather and yellow gorse, with a peat stack against the wall and a wind-bent thorn tree, under a wide orange sunset sky with long purple cloud",
+  "mood": "The only iron for a day's walk either way. Sunset on the heather, and a small red forge."
+ },
+ "site/town-hold": {
+  "shot": "wide",
+  "subject": "a muddy market street of low timber houses running up to the gate of a log palisade fort, with a few stalls of bread and boots, an inn with a green bush hung over its door, and levy men in quilted grey coats and iron hats drinking on the bench outside it",
+  "setting": "with a square wooden watchtower and a red banner above the roofs at the street's end, and ploughed fields behind, under a cold clear evening sky of green and orange",
+  "mood": "A town that lives off the garrison, when the garrison is paid. Cold evening light on mud and thatch."
+ },
+ "site/town-holy": {
+  "shot": "wide",
+  "subject": "a street of pilgrims' inns and stalls of candles, tin badges and small wooden saints, leading up to the great west door of a tall shrine church, with a few pilgrims in grey cloaks and broad hats climbing towards it",
+  "setting": "with half-timbered gables and inn lanterns on both sides and ribbons strung across the street, under a rose-gold dawn sky behind the church's two towers",
+  "mood": "Everything in the street is for sale, and some of it is blessed. Rosy early light on pale stone."
+ },
+ "site/town-ruin": {
+  "shot": "wide",
+  "subject": "a dead-straight main street paved with great ancient slabs, with small thatched houses and an inn built against huge old arches and broken pillars far taller than they are, a few stalls set out between the pillars, and townsfolk in brown and blue hoods about them",
+  "setting": "with a toll chain hung across the street at its far end and ploughed fields beyond, under a torn grey and yellow afternoon sky",
+  "mood": "A small town living in the bones of a great one. Slanting yellow light between old pillars."
+ },
+ "site/town-town": {
+  "shot": "wide",
+  "subject": "a broad market square full of covered stalls of cloth, cheese and crockery round a stone well with a windlass, with a guildhall on open arches at its far side, a big inn with a carved white swan hung over its door, and townsfolk in red, blue and brown hoods bargaining",
+  "setting": "with tall gabled half-timbered houses all round and a church tower behind the guildhall, under a bright noon sky of blue with white clouds",
+  "mood": "Busy, loud, and glad of anybody with money. Clear noon light on awnings and red roofs."
+ },
+ "site/town-uncanny": {
+  "shot": "place",
+  "subject": "a town's small cobbled market place at dusk with every shutter barred and a rowan branch nailed over every door, one tall rough standing stone in the middle of the cobbles with the empty stalls set well back from it, and one inn window still lit",
+  "setting": "with dark half-timbered gables all round and a ring of stones on the bare hill behind the roofs, under a violet evening sky with a yellow rim",
+  "mood": "They trade by day and bar the doors by dusk. One yellow window, and a stone nobody moved."
+ },
+ "site/town-war": {
+  "shot": "wide",
+  "subject": "a town street half rebuilt, with new houses of raw yellow timber standing between the black shells of burnt ones, a few stalls under patched awnings, an inn with a new door in an old scorched wall, and townsfolk in grey and brown hoods carrying planks",
+  "setting": "with a cage of lashed timber poles round a fire-blackened church tower at its end and a trampled field beyond the last houses, under a heavy grey sky with a band of dull red low down",
+  "mood": "Burnt once, and building again on the same ground. Grey light on new wood and old soot."
+ },
+ "site/town-wild": {
+  "shot": "wide",
+  "subject": "a drovers' town of low grey stone houses with turf and slate roofs round a wide trampled green, with sheep pens of hurdles, wool sacks stacked by a stone market cross, an inn with a ram's skull over its door, and a few drovers in sheepskin coats and russet hoods leaning on their staffs",
+  "setting": "with open moor of heather rising behind the roofs and peat smoke blowing flat, under fast grey-white clouds and a pale blue windy sky",
+  "mood": "Wool, mutton, and news a month old. Bright windy daylight on grey stone."
+ },
+ "site/trader-hold": {
+  "shot": "close",
+  "subject": "a sutler's stall of planks under a patched brown awning, set against a palisade of logs beside its gate, stacked with boots, belts, blankets, whetstones and strings of onions, and a broad woman in a red kerchief and grey gown behind it with her open hand held out",
+  "setting": "on trampled mud at the edge of a muster field, with tent tops and a watchtower behind the stakes, under a grey noon sky with a cold wind and spits of rain",
+  "mood": "She sells to men who are paid late, so she is paid first. Grey light on leather and wet canvas."
+ },
+ "site/trader-holy": {
+  "shot": "close",
+  "subject": "a relic-seller's small booth under a striped awning of faded red and white, its tray set out with tin pilgrim badges, candles, small stoppered bottles and wooden beads, and a smooth smiling man in a long black gown and broad grey hat holding up one bottle between finger and thumb",
+  "setting": "beside a pale dusty road at the foot of a tall stone wayside cross, with open downs behind, under a warm blue noon sky with high thin cloud",
+  "mood": "Water from the saint's own well, and he has plenty. Warm daylight on tin and glass."
+ },
+ "site/trader-ruin": {
+  "shot": "close",
+  "subject": "a dealer's stall set up under an ancient stone archway, its plank counter laid with things dug out of the ruins, green bronze bowls, old coins, a cracked marble head, clay lamps and iron keys, and a thin sharp-faced man in a patched grey cloak and yellow hood sitting behind it",
+  "setting": "beside the great cracked slabs of an old paved road, with his handcart and a spade against the wall, under a hot pale ochre noon sky with dust in the wind",
+  "mood": "He digs it up at night and sells it by day. Dusty light on green bronze."
+ },
+ "site/trader-town": {
+  "shot": "wide",
+  "subject": "a cloth merchant's shop front under a broad striped awning, its counter heaped with bolts of red, blue and green cloth, a brass yard-measure and a pair of scales on it, and a plump merchant in a fur-trimmed brown gown and black cap spreading out a length of cloth with both hands",
+  "setting": "on a cobbled market place, with half-timbered gables behind and his iron-bound strongbox under the counter, under a bright noon sky of blue with white clouds",
+  "mood": "Good cloth, honest measure, and no credit. Clear daylight on strong colours."
+ },
+ "site/trader-uncanny": {
+  "shot": "close",
+  "subject": "a charm-seller's handcart hung with horseshoes, bunches of iron nails, rowan crosses tied with red thread, little bags of salt and strings of holed stones, and an old woman in a patched black cloak and rust-red hood sitting on its shaft, counting nails into her lap",
+  "setting": "on a bare track below a hilltop ring of tall standing stones, with thin white mist on the ground, under a pale cold morning sky of grey and faint yellow",
+  "mood": "Iron, salt and rowan, for people who live too near the stones. Cold early light on small bright things."
+ },
+ "site/trader-under": {
+  "shot": "close",
+  "subject": "a mine-head shop in a plank hut with its shutter propped open, the counter set with tallow candles, lamps, pick heads, coils of rope and loaves, a big pair of iron scales hung in the opening for weighing ore, and a heavy man in a leather apron and brown cap leaning on the counter",
+  "setting": "on a bare hillside among grey spoil heaps, with a timbered tunnel mouth and a treadwheel hoist beside it, under a low slate-grey sky with drizzle",
+  "mood": "He buys the ore and sells the candles, and sets both prices. Dull wet light on iron and tallow."
+ },
+ "site/trader-war": {
+  "shot": "close",
+  "subject": "a battlefield scavenger's wares laid out in rows on a grey blanket, dented helmets, pairs of boots, belts, knives and a mail shirt, with a handcart piled with more behind them and a thin man in a muddy brown coat and a stolen red surcoat sitting on the shaft of the cart",
+  "setting": "at the edge of a trampled field of broken spears, with crows on an overturned wagon behind, under a cold grey noon sky with thin smoke",
+  "mood": "Every piece had an owner last month. Cold grey light on dented iron and worn leather."
+ },
+ "site/trader-water": {
+  "shot": "wide",
+  "subject": "a trader's broad flat boat run up on a shingle shore and used as a shop, a plank counter laid across its side and stacked with salt fish, furs, coils of tarred rope, pots and a tub of nails, and a ruddy man in a sheepskin coat and blue cap standing in the boat behind it",
+  "setting": "at the edge of a wide cold water with thin ice among the dead reeds, with his mast and furled brown sail above him, under a clear pale blue frosty morning sky with a low sun",
+  "mood": "He comes with the open water and leaves before the ice. Bright cold light on fur, tar and salt fish."
+ },
+ "site/trader-wild": {
+  "shot": "close",
+  "subject": "a pack-pedlar's wares spread on an oilcloth beside a stone cairn, needles, ribbons, knives, tin cups, salt and a bolt of blue cloth, with two shaggy laden ponies standing behind and the pedlar, a small quick man in a green hood and russet cloak, kneeling to unroll more",
+  "setting": "on a rough track over open ground of heather and gorse, with a wind-bent thorn tree beside the cairn, under fast grey-white clouds and a pale blue sky",
+  "mood": "He walks a month to sell a needle, and knows every farm. Windy daylight on small bright wares."
+ },
+ "site/trainer-hold": {
+  "shot": "back",
+  "subject": "a grizzled drill-master in a quilted brown coat and iron hat, standing with a long staff under his arm, and before him a row of levy lads in grey tunics thrusting their spears at a line of straw-stuffed posts",
+  "setting": "on a muddy muster field under a palisade of logs, with a square wooden watchtower behind, under a cold yellow morning sky with grey cloud",
+  "mood": "Ploughboys on Monday, a shield wall by Friday, he says. Cold early light and breath in the air."
+ },
+ "site/trainer-holy": {
+  "shot": "wide",
+  "subject": "a big friar in a grey habit with the sleeves rolled, holding a quarterstaff level in both hands, and facing him two pilgrims in brown cloaks with staffs of their own, copying his guard, well apart",
+  "setting": "on a patch of worn grass beside a pale dusty road, with a stone wayside cross and a small hospice behind them, under a mild noon sky of soft blue with small white clouds",
+  "mood": "The road is long, and not all who walk it are pilgrims. Mild daylight and three long staffs."
+ },
+ "site/trainer-ruin": {
+  "shot": "back",
+  "subject": "a scarred old veteran in a faded red surcoat over rusted mail, sitting on the drum of a fallen column with a wooden sword across his knees, and before him two young pupils in padded linen coats trading slow cuts with wooden swords, well apart",
+  "setting": "on the great cracked slabs of an ancient paved road between two rows of broken pillars, with rank grass in the joints, under a long red-gold sunset sky with dark bars of cloud",
+  "mood": "He learned it in a war nobody won. Long red-gold light down the old road."
+ },
+ "site/trainer-town": {
+  "shot": "back",
+  "subject": "a fencing master in a slashed black and yellow doublet, a blunt practice sword held lightly at his side, and before him a merchant's son in a red jerkin lunging at a leather-covered post",
+  "setting": "in a paved town yard between half-timbered houses, with wooden swords in a rack on the wall and a gallery above, under a bright noon sky of blue with white clouds between the gables",
+  "mood": "Paid by the hour, by fathers who want sons that come home. Clear daylight in a walled yard."
+ },
+ "site/trainer-uncanny": {
+  "shot": "wide",
+  "subject": "an old sword-master with long white hair, in a black wool gown belted with rope, sitting on a fallen standing stone with a sword across his knees, and before him one pupil in a grey tunic cutting at a wooden post",
+  "setting": "on bare ground inside a ring of tall rough stones, with thin mist round the post, under a pale grey dawn sky with a cold yellow streak",
+  "mood": "He teaches where nobody will come to watch. Cold early light and one patient old man."
+ },
+ "site/trainer-war": {
+  "shot": "back",
+  "subject": "a scarred veteran in a dented iron hat and a patched leather coat, pointing with a wooden sword, and before him two pupils in padded grey coats striking with wooden swords at a post dressed in a battered breastplate and helmet",
+  "setting": "at the edge of a trampled field of broken spears, with an overturned wagon behind the post, under a pale yellow dawn sky with long grey smoke",
+  "mood": "He was there, and teaches what kept him alive. Early yellow light on a dented dummy."
+ },
+ "site/trainer-water": {
+  "shot": "wide",
+  "subject": "two pupils in grey shirts fencing with wooden swords along a narrow plank jetty, well apart, and a broad boatman in a tarred brown jerkin and blue cap watching them from its landward end with a long boathook in his hand",
+  "setting": "over a wide still water among reeds, with a flat boat moored beside the jetty, under a pale gold morning sky with mist lifting off the water",
+  "mood": "Footwork first: one wrong step and you swim. Soft early light on still water."
+ },
+ "site/trainer-wild": {
+  "shot": "back",
+  "subject": "a tall archer in a green hood and brown leather jerkin, standing with his own longbow unstrung in his hand, and beside him a boy in a russet tunic at full draw, aiming at a straw butt far off",
+  "setting": "on open ground of heather and gorse, with arrows stuck in the turf at their feet and a wind-bent thorn tree beside the butt, under fast grey-white clouds and a pale blue sky",
+  "mood": "He lets you loose a thousand arrows before he says a word. Windy daylight and one far target."
+ },
+ "site/village-hold": {
+  "shot": "wide",
+  "subject": "a small village of low thatched houses round a stone well, ringed by a new palisade of sharpened logs, with a square wooden watchtower over its one gate, a beacon basket on a pole beside the well, and a girl in a grey gown carrying two pails from it",
+  "setting": "among ploughed strips, with a muddy lane leading to the gate, under a cold yellow morning sky with torn grey cloud",
+  "mood": "They farm with one eye on the beacon. Cold early light on thatch and raw stakes."
+ },
+ "site/village-holy": {
+  "shot": "wide",
+  "subject": "a small village of whitewashed thatched cottages round a stone well, with a tall stone wayside cross hung with ribbons beside the well, a great tithe barn behind the cottages, and an old man in a brown hood filling a pilgrim's flask at the well",
+  "setting": "beside a pale dusty road through ripe barley, with a small chapel bell-cote above the roofs, under a warm late afternoon sky of gold and pale blue",
+  "mood": "The fields are the abbey's, and so is the tenth sheaf. Warm low light on white walls."
+ },
+ "site/village-ruin": {
+  "shot": "wide",
+  "subject": "a small village of thatched cottages built among the standing columns of an ancient ruin, with a stone well in the middle of an old paved floor, one cottage wall made of huge fallen blocks, and a woman in a red kerchief spreading washing over a broken column",
+  "setting": "beside the great cracked slabs of an old straight road, with small fields behind, under a torn grey and yellow afternoon sky",
+  "mood": "They hang their washing on what the old people built. Slanting yellow light on thatch and old stone."
+ },
+ "site/village-town": {
+  "shot": "wide",
+  "subject": "a tidy prosperous village of half-timbered thatched houses round a stone well with a tiled roof over it, with a duck pond, apple trees heavy with fruit, a laden cart standing ready for market, and a woman in a blue gown and white apron at the well",
+  "setting": "among hedged fields and orchards, with a town's church tower far off down the lane, under a golden late afternoon sky with long soft clouds",
+  "mood": "Near enough to the market to do well out of it. Golden light on thatch and red apples."
+ },
+ "site/village-uncanny": {
+  "shot": "place",
+  "subject": "a huddle of low thatched houses round one stone well, every door and shutter closed, with one tall rough standing stone on the green beside the well, a bowl of milk set at its foot, and rowan branches tied over the doors",
+  "setting": "among small fields, with a ring of taller stones on the bare hill behind the roofs and thin mist on the ground, under a violet evening sky with a yellow rim",
+  "mood": "Indoors before dark, and the stone gets its milk. Cold violet light, and no lit window."
+ },
+ "site/village-under": {
+  "shot": "wide",
+  "subject": "a row of small stone miners' cottages with slate roofs round a stone well, with a great wooden treadwheel hoist standing over a pit mouth beside them, grey spoil heaps behind, and a miner in a leather cap and brown jerkin washing at the well",
+  "setting": "on a bare hillside with a few thin fields below and a plank track running from the pit, under a pale wet morning sky with low cloud on the hilltops",
+  "mood": "Half the village is under the ground by daybreak. Dull wet light on slate and grey spoil."
+ },
+ "site/village-war": {
+  "shot": "wide",
+  "subject": "a small village with most of its houses burned to black roofless shells, two cottages still thatched and smoking, a stone well with a bright new rope, and a woman in a grey gown and black kerchief carrying a pail from it",
+  "setting": "in fields of trampled barley stuck with broken spears, with crows on the charred rafters, under a heavy grey sky with a band of dull red low down",
+  "mood": "Two roofs left, and somebody has put a new rope on the well. Grey light, black timbers, one thread of smoke."
+ },
+ "site/village-water": {
+  "shot": "wide",
+  "subject": "a small fishing village of thatched plank houses on stilts round a stone well on the one dry rise, with flat boats tied under the houses, nets drying on poles, and an old man in a blue cap and brown jerkin mending a net by the well",
+  "setting": "at the edge of a wide slow water among tall reeds, with small fields behind, under a pale gold morning sky with mist on the water",
+  "mood": "They fish, they ferry, and they wait out the floods. Soft early light on reeds and still water."
+ },
+ "site/village-wild": {
+  "shot": "wide",
+  "subject": "a small village of low turf-roofed longhouses in a hollow round a stone well, with peat stacks against the walls, a thorn hedge round the whole, shaggy sheep in a fold, and a girl in a russet gown and grey shawl carrying a pail from the well",
+  "setting": "on open moor of heather and gorse with a few small walled fields, under a low soft grey sky with mist on the high ground",
+  "mood": "Low to the ground and out of the wind. Soft grey light on turf and wet stone."
+ }
+}

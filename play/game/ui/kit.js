@@ -57,6 +57,7 @@ const ICONS = {
   's-company': F('M7.2 .6H8.8V15.4H7.2Z', 'M1.8 2H14.2V3.6H1.8Z', 'M3 3.6H13V12L10.4 9.8 8 12 5.6 9.8 3 12Z'),
   's-nerve': F('M.8 4.6H4.6V3H15.2V5.6C12.4 5.8 10.6 7 10.4 9L13 11.6V14H4V11.6L6.6 9C6.4 7.6 3.6 7.6 .8 4.6Z'),
   's-tempo': F('M.8 3.4C3.4 2.4 5.8 2.6 7.4 3.8V14C5.8 12.8 3.4 12.6 .8 13.6ZM2.4 5.6V6.8C3.8 6.5 4.9 6.6 5.9 7V5.8C4.9 5.4 3.8 5.3 2.4 5.6ZM2.4 8.6V9.8C3.8 9.5 4.9 9.6 5.9 10V8.8C4.9 8.4 3.8 8.3 2.4 8.6Z', 'M15.2 3.4C12.6 2.4 10.2 2.6 8.6 3.8V14C10.2 12.8 12.6 12.6 15.2 13.6Z'),
+  's-loft': F('M6.1 3.9a1.9 1.9 0 1 0 3.8 0a1.9 1.9 0 1 0 -3.8 0Z', 'M7.2 1H8.8V2.6H7.2Z', 'M6.2 4.8L8.3 5.8 4.2 15H2.8Z', 'M9.8 4.8L7.7 5.8 11.8 15H13.2Z'),
   // the attributes
   might: F('M.8 1.4C1.4 3.6 3 4.6 5.4 4.6H10.6C13 4.6 14.6 3.6 15.2 1.4 16 5 14.2 7.4 11.6 7.6L10.4 12.2 9.8 14.8H6.2L5.6 12.2 4.4 7.6C1.8 7.4 0 5 .8 1.4ZM5.6 7.6L7 8.8 6.6 9.8 5.8 9.2ZM10.4 7.6L9 8.8 9.4 9.8 10.2 9.2Z'),
   finesse: F('M14.8 1.2C8.6 1 3.6 5 3.8 11.6L10.8 5.2 5.6 12C10.2 11.6 11.4 9.4 11.6 8.6L10.4 8.4C12.4 7.4 13.4 5.8 13.6 4.6H12.6C13.8 3.6 14.6 2.6 14.8 1.2Z', 'M3.9 11.2L1.2 13.9 2.2 14.9 5.2 11.9Z'),
@@ -111,6 +112,7 @@ const HUE = { body: 'blood', max: 'blood', bleed: 'blood', wound: 'blood', count
   fear: 'bone', skull: 'bone', flag: 'bone', litany: 'faith', hourglass: 'ash', spoil: 'ash', burden: 'ash', card: 'ash', trick: 'bronze', companion: 'sage', spent: 'spent', favour: 'gold', promise: 'steel',
   's-oath': 'oath', 's-counter': 'counter', 's-quick': 'quick', 's-foul': 'foul', 's-faith': 'faith', 's-blood': 'blood', 's-common': 'common', 's-any': 'common',
   's-heavy': 'bronze', 's-curse': 'violet', 's-bleed': 'blood', 's-fear': 'bone', 's-company': 'sage', 's-nerve': 'ember', 's-tempo': 'steel' };
+HUE['s-loft'] = 'loft';   // the Fencing Loft
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
@@ -302,6 +304,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
     case 'edge': if (who === 'foe') add(p.n > 0 ? 'The enemy grew stronger in this fight' : 'Lowered for the rest of this fight', p.n);
       else { const t = fight ? fight.turn.edge : 0, f = fight ? fight.pw.edge : 0; if (t && f && t + f === p.n) { add('Raised for this round', t); add('Raised for this fight', f); } else add(f && !t ? 'Raised for this fight' : t && !f ? 'Raised for this round' : 'Raised for this round or this fight', p.n); } break;
     case 'grow': if (whole) { let n = null; try { n = F.COUNT[p.key](S, who, c); } catch (e) { n = null; } add(n != null && COUNTED[p.key] ? COUNTED[p.key](n, who) : 'What it has grown by', p.n); } break;
+    case 'falter': add('The attack has faltered: half, rounded down', p.n); break;
     default: add('Something else', p.n); }
   const v = whole ? x.value : Math.max(0, x.value - (x.grown || 0)), raw = rows.reduce((t, r, i) => t + (i ? +String(r[1]).replace('\u2212', '-') : +r[1]), 0); if (raw < 0) rows.push(['It is never less than 0', '']);
   if (x.grows && !whole) notes.push('This number grows. “Now” at the foot of the card shows what it comes to.');
@@ -637,12 +640,29 @@ function linesOf(html) { const W = 1348; let lines = 0;   // the column is 182 p
       else if (t === ' ' && !st.includes('pr') && !st.includes('kw')) { end(); x += 25; } else w += t[0] === '&' || t === '\u2019' ? 25 : st.includes('n') && /\d/.test(t) ? 54 : (LETTERS[t.charCodeAt(0) - 32] || 48) * (st.includes('kw') ? 1.03 : 1); }
     end(); lines += n; } return lines; }
 const sentences = t => t.replace(/([.!?]["\u201d\u2019]?\u0002?)\s+(?=\u0001?(?:\*\*|\[|[A-Z\u201c"]))/g, '$1\n').split('\n');
-function cardWords(I, o) { const S = sentences(I.text), short = S.length > 1 && S.length <= 3, base = { tips: o.tips, foe: I.foe, nums: I.nums, kinds: I.kinds }, more = (I.traits.length ? .85 : 0) + (I.now.length ? 1.8 : 0);
-  const set = (each, sym) => { const h = rich(each ? S.join('\n') : I.text, Object.assign({ values: true, sym, br: each ? '</span><span class="c-s">' : '' }, base)); return each ? `<span class="c-s">${h}</span>` : h; };
-  const today = Math.max(5, linesOf(rich(I.text, Object.assign({ sym: false }, base))) + more) + .2; let h = '', n = 0;
-  // [each sentence on its own line, with symbols, lines of picture it may cost], the first that fits
-  for (const [each, sym, over] of short ? [[true, true, 0], [true, false, 0], [true, true, 1], [true, false, 1], [false, true, 1], [false, false, 99]] : [[false, true, 0], [false, false, 99]]) { h = set(each, sym); n = linesOf(h) + more; if (n <= today + over) break; }
-  return { html: h, len: n <= 8.5 ? '' : n <= 11.4 ? 'len5' : n <= 13 ? 'len6' : 'len7' }; }
+// One mechanic, one block. A text of several mechanics that does not stand as lines of single sentences is set as blocks with a small gap between
+// them, not as one paragraph. A block is a keyword clause together with the sentences that only explain it: a new block begins at a sentence that
+// begins with a keyword, and at a sentence that does not refer back to the one before. A sentence refers back where it carries on in words
+// ("Then …", "If not, …", "… deal 12 instead", "… again", "This attack …", "Guard does not block this loss", "Reaching the Spoil number …"),
+// or begins with "The" and a name its block has given ("The Bleed stays."). Where a card's text keeps a mechanic apart from its explanation, the
+// order of the sentences is changed in the card's source, not here.
+const BACK = /^(?:Then|If not|Otherwise|If fewer|If there is none|If you have less|If you gain none|If the enemy does not attack|If you are above half|If you play \S+ (?:or more )?cards|Either|Each later time|Before round|Those|These|They|It|Its|That|Reaching the|This (?:attack|loss|damage|penalty)|The (?:second|third) attack|Guard (?:and Armour )?do(?:es)? not (?:block|reduce))\b|\b(?:this attack|these attacks|this way|again|a second|does not count|you also|(?:you|is) then)\b|\b(?:deals?|gains?|heals?|loses?|draws?) \S+(?: \w+)? instead\b|\b(?:deals?|gains?|heals?) \S+ (?:more|less)(?: \(up to [^)]*\))?\.$|\bcounts as \S+ fewer\b/;
+function blocksOf(S) { const B = []; let all = '';
+  for (const s of S) { const p = s.replace(/[\u0001\u0002]/g, ''), the = /^The \*\*([^*]+)\*\*/.exec(p), lit = /^\*\*Litany\*\* \[/.test(p), back = B.length && (lit || (!/^\*\*/.test(p) && ((the && all.includes('**' + the[1] + '**')) || BACK.test(p.replace(/\*\*/g, '')))));   // a Litany number speaks of the number before it
+    if (back) { B[B.length - 1] += ' ' + s; all += ' ' + p; } else { B.push(s); all = p; } }
+  return B; }
+// A bare keyword ("**Reads you**.") is no mechanic of its own on a card's face: where a keyword clause follows it, the two stand together
+// ("Reads you. Wind-up: next round the enemy plays Weep Still."), so that the name at the end of the clause is not read as a new mechanic.
+const BARE = /^(?:\*\*[^*]+\*\*[.!]?\s*)+$/, plain = t => t.replace(/[\u0001\u0002]/g, '');
+const joinBare = S => { const O = []; for (const s of S) { const l = O.length - 1; if (l >= 0 && BARE.test(plain(O[l])) && /^\*\*/.test(plain(s))) O[l] += ' ' + s; else O.push(s); } return O; };
+function cardWords(I, o) { const S = joinBare(sentences(I.text)), B = blocksOf(S), short = S.length > 1 && S.length <= 3, base = { tips: o.tips, foe: I.foe, nums: I.nums, kinds: I.kinds }, more = (I.traits.length ? .85 : 0) + (I.now.length ? 1.8 : 0);
+  const set = (each, sym) => { const h = rich(each ? (each === 'b' ? B : S).join('\n') : I.text, Object.assign({ values: true, sym, br: each ? '</span><span class="c-s">' : '' }, base)); return each ? `<span class="c-s">${h}</span>` : h; };
+  const today = Math.max(5, linesOf(rich(I.text, Object.assign({ sym: false }, base))) + more) + .2; let h = '', n = 0, how = false;
+  // Several mechanics stand as blocks ('b'), with a gap between them that counts as a part of a line; `room` is what the blocks cost over the running text.
+  const blk = B.length > 1 ? 'b' : false, gaps = blk ? (B.length - 1) * .35 : 0, room = blk ? Math.max(5, linesOf(set('b', false)) + more + gaps) + .2 - today : 0;
+  // [each sentence on its own line, or the blocks, or the running text; with symbols; lines of picture it may cost], the first that fits
+  for (const [each, sym, over] of short ? [[true, true, 0], [true, false, 0], [true, true, 1], [true, false, 1], [blk, true, room + 1], [blk, false, 99]] : [[blk, true, room], [blk, false, 99]]) { h = set(each, sym); how = each; n = linesOf(h) + more + (each === 'b' ? gaps : 0); if (n <= today + over) break; }
+  return { html: h, len: (n <= 8.5 ? '' : n <= 11.4 ? 'len5' : n <= 13 ? 'len6' : 'len7') + (how === 'b' ? ' blk' : '') }; }
 
 // The mark of a card's school stands at its foot, before the word for its kind; its name and what the school does open from it. A card of no school has none.
 const ATTR_NAME = k => (gloss(k) || { name: '' }).name;

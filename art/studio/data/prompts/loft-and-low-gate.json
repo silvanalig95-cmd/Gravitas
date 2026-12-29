@@ -1,0 +1,313 @@
+{
+ "_thread": {
+  "school": "The Fencing Loft: the long sword, taught in a loft over a town hall. This file also holds the Bounds-Walker, his staff and its card, and the four enemies of the same playtest with their cards and one trophy",
+  "people": "the fencers of the loft, in the same words wherever they are seen: a pale padded linen coat and thick leather gloves (the pupils of site/trainer wear padded linen coats); a man or a woman, young or old, seen from the side or from behind, a black hood over the coat out of doors. The old master is an old spare man in a long black coat. The woman of The Forty-First Guard is the duellist of figures.json, in the same words. Those they fence against are men of the land: a rust-red coat, a brown coat, a dark blue coat",
+  "things": "one longsword in a picture, of grey steel, held in both gloved hands as one straight line: upright, level, or slanting. The blunt practice swords that hang in a row on the lime-washed wall. The master teaches with a thin ash rod, not with a second sword. The marking staff, in the same words on the Bounds-Walker, as gear and on its card: a straight ash staff, its upper half cut with rows of small notches, an iron spike at its foot",
+  "places": "nearly half of the cards in the loft (a long bare room under dark roof beams, pale scuffed floorboards, a row of tall windows down one side), half where the lesson is used: the river bank, the quay, the ploughed field, the market square and the steps of the town hall, the town wall, the lane, the village green",
+  "light": "in the loft, daylight from the tall windows, or one candle or lantern; out of doors every hour and weather. The pale linen of the coats is what comes back",
+  "views": "High Guard from the ground; Long Point and All the Way Out as two figures far apart; Half Step, Low Line, Thrust and Stand and An Old Quarrel from the side; Change of Line and The Forty-First Guard from behind; Door Guard up a dark stair; Let Him Walk from straight above; Good Habits close on the gloves and the hilt; Nobody There is the empty loft",
+  "enemies": "each of the four in the words of its figure here, shortened to what the view shows, in another pose and another corner of its place: the Thresher at his empty barn and on the old road, the Charcoal-Burner at his stack (a low round smoking mound covered in turf) in the forest by night and at first light, the Siege-Wright in the yard of his siege camp, Wulfrun at the Low Gate of Marrowall. The wall of Marrowall is that of card/wallremembers: weathered dark stone with single new blocks of pale stone set into it"
+ },
+ "hero/boundswalker": {
+  "subject": "a bounds-walker, a spare weathered grey-bearded man, bareheaded, in a long mud-brown wool coat and a short dark green cape, a sheathed longsword at his left hip, a straight ash staff as tall as himself upright in his right hand, its upper half cut with rows of small notches",
+  "setting": "on a bare ridge beside a rough standing stone where two overgrown hedges meet, with strip fields and a small church tower dim far below under a high pale blue-grey morning sky with long streaks of white cloud",
+  "mood": "Dry, exact, and hard to argue with: he knows where every parish ends. Cool clear morning light from the left, on the notched staff."
+ },
+ "enemy/thresher": {
+  "subject": "a thresher, a big raw-boned farmhand with cropped fair hair, in a sleeveless faded straw-yellow linen smock and patched grey hose, a threshing flail resting on his right shoulder, its long ash handle in his fist and its short thick wooden club hanging behind him on a leather strap",
+  "setting": "standing on the stubble of a reaped field, with an empty farm cart and the open door of a bare barn dim behind him under a dull ochre evening sky with heavy cloud",
+  "mood": "Big, idle, and in practice: nothing is left to thresh. Low ochre light from the left, on the worn wood of the flail."
+ },
+ "enemy/charcoal-burner": {
+  "subject": "a charcoal-burner, a lean stooped man black with soot, with red-rimmed eyes and a singed grey beard, in a sacking hood and a scorched leather apron over a ragged dark tunic, holding a long wooden rake upright beside him in his right hand, its head of long iron teeth above his shoulder",
+  "setting": "standing before his stack, a low round smoking mound covered in turf, with black forest trunks dim behind him under a deep blue dusk sky with the first stars",
+  "mood": "Sleepless and patient: he can sit up as long as you can. A dull red glow from the stack behind him, and cold blue dusk."
+ },
+ "enemy/siege-wright": {
+  "subject": "a siege-wright, a broad thick-armed master carpenter with a square grey-flecked beard, in a close brown leather cap and a long tan leather apron over a dark blue-grey wool tunic, a coil of rope at his belt, one long-handled wooden mallet with a great iron-bound head resting on his right shoulder",
+  "setting": "in the trampled yard of a siege camp before a half-built battering ram, a great oak trunk hanging by ropes from a trestle of raw beams, with a far town wall dim behind him under a cold white-grey overcast sky",
+  "mood": "Unhurried, exact, and on a contract: he is paid by the wall. Flat cold daylight, pale on fresh-cut oak and the iron of the mallet."
+ },
+ "enemy/wulfrun": {
+  "subject": "a gate captain, a tall broad-shouldered woman of fifty with a hard lined face and a thick iron-grey braid over one shoulder, in a mail shirt under a long sleeveless dark red surcoat, a ring of iron keys at her belt, a short heavy sword held low in her right hand",
+  "setting": "before a low arched gate in a huge old wall of weathered dark stone with single new blocks of pale stone set into it, the iron teeth of a raised portcullis above her, under a cold white-grey winter sky",
+  "mood": "Tired, exact, and immovable: the gate has never been forced, and nobody asks how. Flat cold daylight, pale on the mail and the new stones."
+ },
+ "gear/marking-staff": {
+  "subject": "a marking staff, a long straight staff of grey weathered ash wood, with a short iron spike at its foot, worn dark and smooth where the hand holds it, its upper half cut with close rows of small notches",
+  "setting": "lying slantwise across the flat top of a low drystone wall, on moss and grey stones, in hard clear noon light",
+  "mood": "Straight, worn, and exact: a notch for every parish he has walked. Hard clear daylight on old wood."
+ },
+ "card/lo_high": {
+  "shot": "below",
+  "who": "one",
+  "light": "window",
+  "subject": "a young man in a pale padded linen coat and thick leather gloves standing quite still with his feet apart, a plain longsword of grey steel held upright above his right shoulder in both hands, its point straight up among the roof beams",
+  "setting": "in a long bare loft, with a tall window full of white morning daylight behind him",
+  "mood": "Everything is still up there, and all of it can come down. Hard white window light behind a raised blade."
+ },
+ "card/lo_point": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a tall woman in a pale padded linen coat standing sideways in a wide stance, her longsword held out level at the full stretch of both arms, and far along the bank beyond its point a broad man in a black hood who has stopped and comes no nearer",
+  "setting": "on the flat top of a long raised earth bank between a wide grey river and wet meadows, against a pale gold dawn sky with thin cloud",
+  "mood": "No blow at all: the point is simply there first, and he must come past it. Cold gold first light."
+ },
+ "card/lo_half": {
+  "shot": "deed",
+  "who": "two",
+  "light": "window",
+  "subject": "a slim young fencer in a pale padded linen coat stepping back half a pace, a longsword held upright before the chest in both gloved hands, and two paces off an old spare man in a long black coat whose thin ash rod has just swept through the place where the young fencer stood",
+  "setting": "on the pale scuffed floorboards of a long bare loft, with blunt practice swords hanging in a row on the lime-washed wall behind, in dusty daylight from tall windows",
+  "mood": "No more than is needed: half a pace, and the rod finds air. Even dusty window light."
+ },
+ "card/lo_low": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a lean man in a black hood and a pale padded linen coat dropped low on a deeply bent front knee, his longsword thrust out level at knee height, and just beyond its point a tall man in a rust-red coat hopping back with one foot off the ground",
+  "setting": "on the wet cobbles of a harbour quay, with moored boats and wide pale water behind them under a flat grey overcast sky",
+  "mood": "Under the guard, where nobody looks: next time he will watch his knees. Flat silver daylight on wet stone."
+ },
+ "card/lo_plough": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a heavy man in a pale padded linen coat and a black hood, seen from the side, standing low and wide at the end of a ploughed field, his longsword held at his hip in both gloved hands with its point slanting up before him",
+  "setting": "on dark wet furrows that run away behind him into white morning fog, with an old wooden plough standing dim at the end of them",
+  "mood": "Low, patient and already aimed: he can stand like this all day, and begin from here tomorrow. Soft white fog light."
+ },
+ "card/lo_recover": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a young woman in a pale padded linen coat and a close linen cap, seen from the side, pulling her longsword back from a thrust in both gloved hands until its grey blade stands upright beside her head, her mouth open for breath",
+  "setting": "in a long bare loft, with the dim shape of an old man in a black coat watching from the far wall, in slanting daylight from a tall window at one side",
+  "mood": "Back where she started, and a breath wiser. Dusty slanting daylight on pale linen."
+ },
+ "card/lo_stand": {
+  "shot": "deed",
+  "who": "two",
+  "light": "clear",
+  "subject": "a thickset man in a pale padded linen coat, both feet planted wide, his longsword still held out level at the full reach of both arms after one straight thrust, and three paces beyond its point a man in a rust-red coat sitting on the ground, one hand pressed to his chest",
+  "setting": "on pale sunlit cobbles in a market square before the stone steps of a town hall, with shuttered stalls dim behind them under a clear hard blue noon sky",
+  "mood": "All of it goes in, and then he does not move an inch. Hard bright noon sun and short shadows."
+ },
+ "card/lo_change": {
+  "shot": "back",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a slim fencer in a pale padded linen coat, the longsword in both gloved hands running straight out to its point, which rests a hand's breadth from the open shoulder of a startled man in a dark blue coat who still holds his small round steel shield pushed far out to the wrong side",
+  "setting": "on the wide stone steps of a town hall, with its dark arcade behind them, in low gold evening sun that throws both long shadows up the steps",
+  "mood": "He shut one door with all his strength, and the point came in at the other. Low gold evening light."
+ },
+ "card/lo_door": {
+  "shot": "through",
+  "who": "one",
+  "light": "fire",
+  "subject": "a broad fencer in a pale padded linen coat standing square in the middle of the way with feet apart, a plain longsword of grey steel held low before the knees in both gloved hands, its point slanting down to the boards before the feet",
+  "setting": "seen from the dark of a steep stair through the low round stone arch at its head, on the bare boards of a loft lit by one hanging lantern",
+  "mood": "He may come in. It is the coming in that costs. Warm lantern light beyond a black arch."
+ },
+ "card/lo_talk": {
+  "shot": "above",
+  "who": "two",
+  "light": "snow",
+  "subject": "a hooded fencer in a black cloak standing quite still with a longsword resting on one shoulder, and all round the fencer a wide trodden ring of dark footprints in the snow, along which a big man in a rust-red coat goes on walking",
+  "setting": "in the middle of a walled inn yard deep in white snow, with the corner of a snow-covered cart at one edge, in flat cold winter daylight",
+  "mood": "He has walked further than you have. Let him. Flat white snow light, and one dark ring."
+ },
+ "card/lo_blind": {
+  "shot": "close",
+  "who": "two",
+  "light": "storm",
+  "subject": "a small quick fencer in a pale padded linen coat, longsword pulled back to cut, standing one step behind the shoulder of a big man in a rust-brown hood with a black patch over one eye, who is still turning his head the wrong way with both fists raised at nothing",
+  "setting": "in a narrow town lane between dark timber houses, in slanting rain under a low slate-grey storm sky",
+  "mood": "One eye, and one step to the left: he is looking where you were. Grey rain light on wet timber."
+ },
+ "card/lo_allout": {
+  "shot": "pair",
+  "who": "two",
+  "light": "clear",
+  "subject": "a young fencer in a pale padded linen coat at the very end of a lunge, front knee bent deep and back leg straight, body and arms and longsword one long slanting line, and far down the yard an old spare man in a long black coat who stands with folded arms and watches",
+  "setting": "on the pale beaten earth of a long yard behind a town hall, with a high lime-washed wall along one side, under a clear cold blue sky with thin white cloud",
+  "mood": "Good reach. Now get back. Clear cold daylight, and a long way home to his own feet."
+ },
+ "card/lo_stay": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a lean fencer in a pale padded linen coat, seen from the side, holding a longsword slanting up before the chest in both gloved hands, quite still, sweat on the jaw, and on a wall bracket beside the fencer a candle burnt down to a stub",
+  "setting": "in a long dark loft at the end of the day, with the dim shape of another fencer in the same guard at the far end of the boards",
+  "mood": "You were comfortable there. So was he. One low candle flame, and nobody willing to move first."
+ },
+ "card/lo_slow": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a tall fencer in a pale padded linen coat and a black hood walking slowly straight towards us along the top of a town wall, a longsword held out level in both gloved hands so that its point comes first, very near and large",
+  "setting": "between dark battlements at both sides, against a wide dull red dusk sky with one long bar of black cloud",
+  "mood": "He saw it. He had time to think about it. A dark shape and one grey point against red evening light."
+ },
+ "card/lo_quarrel": {
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "two grey-haired men facing each other on a patch of bare trodden earth, the one in a pale padded linen coat standing with his longsword out level in both gloved hands, the other, in a faded black coat patched in many places, three paces off and still tugging his own blade from its scabbard",
+  "setting": "in the middle of a village green, with the grass worn away where they have met before, in low gold morning sun that throws their long shadows towards a dim church tower",
+  "mood": "The same argument, a little shorter each time. Low gold light, and two long shadows that know the way."
+ },
+ "card/lo_nothing": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a long axe sunk deep into the pale floorboards of an empty loft, its haft standing up at a slant, between two footprints in the chalk dust where a fencer stood a breath ago",
+  "setting": "with a long row of blunt practice swords hanging on pegs along the lime-washed wall behind, in one shaft of dusty daylight from a tall window",
+  "mood": "He put his whole back into it, and nobody was there. Quiet dusty daylight on split boards."
+ },
+ "card/lo_habit": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "the thick leather gloves of a fencer closed one above the other round the long grip of a sword, just below its straight grey crossguard, the leather over the first knuckle of the upper glove worn through and patched again and again with darker hide",
+  "setting": "before the dim breast of a pale padded linen coat, in the warm light of a candle on the wall of a loft",
+  "mood": "Ten years of being hit on the same knuckle. Warm candlelight on old leather and one patch upon another."
+ },
+ "card/lo_return": {
+  "shot": "close",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a wiry fencer in a pale padded linen coat, seen from the side, wound far round at the end of a cut that has gone by, the longsword already swinging back from behind the shoulder, and two paces off a big man in a brown coat still leaning away from the first cut",
+  "setting": "on the pale stubble of a reaped field beside a hedge, under a wide flat white-grey overcast sky",
+  "mood": "It went past him once already. He thinks that was all of it. Flat pale daylight on stubble."
+ },
+ "card/lo_two": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "an old spare white-haired man in a long black coat standing in a low guard, a longsword held at his hip in both hands with its point slanting up, and on the lime-washed wall behind him his own huge black shadow, which holds its sword straight up over its head",
+  "setting": "in an empty loft at night, lit from the floor by one candle that stands before his feet",
+  "mood": "The old master stood in two places, and men died aiming at one. One low flame, one old man, and a second guard on the wall."
+ },
+ "card/lo_forty": {
+  "shot": "back",
+  "who": "one",
+  "light": "night",
+  "subject": "a tall lean woman in a fitted black doublet, her dark hair bound tight under a feathered cap, standing still in an empty loft with her longsword held low behind her in one gloved hand, its point just above the floorboards",
+  "setting": "facing a long row of blunt practice swords that hang on the far wall, on pale floorboards barred with cold blue moonlight from tall windows at one side",
+  "mood": "She teaches forty. This is the one she keeps, and nobody has seen it twice. Cold blue moonlight and a waiting blade."
+ },
+ "card/tr_markstaff": {
+  "shot": "back",
+  "who": "two",
+  "light": "clear",
+  "subject": "a spare bareheaded man in a long mud-brown wool coat and a short dark green cape, a straight ash staff cut with rows of notches thrust out before him at full length in both hands, and just beyond its iron spike a heavy farmer in a russet tunic stepping back with both palms raised",
+  "setting": "beside a rough standing stone at the corner of two hedges, on a green ridge under a clear pale blue sky with small white clouds",
+  "mood": "Dry and exact: this is where the parish ends, and he is past it. Clear cool daylight on green turf."
+ },
+ "card/s_fullswing": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a big raw-boned farmhand in a sleeveless faded straw-yellow linen smock, striding towards us in the middle of one huge level swing, the long ash handle of his threshing flail in both fists and its short thick wooden club flying out wide on its leather strap",
+  "setting": "on the swept earth floor of an empty timber barn, with dust hanging in bars of white daylight that fall through the gaps in its boards behind him",
+  "mood": "Huge, unhurried, and practised: he swings as if the barn were still full. Hard bars of daylight in brown dark."
+ },
+ "card/o_shortswing": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a big raw-boned farmhand facing us in a sleeveless faded straw-yellow linen smock, his threshing flail gripped short, one fist halfway down its ash handle, the short thick wooden club whipping round beside his head on its leather strap",
+  "setting": "on an old paved road across open heath, with one bare thorn tree dim behind him in thin white morning fog",
+  "mood": "Quick, cheap, and only to keep his hand in: the big one is for later. Soft white fog light on yellow linen."
+ },
+ "card/o_chaff": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a big raw-boned farmhand half hidden behind a great cloud of pale gold chaff and dust that he has just flung at us from a wide shallow basket, the basket still swung out before him in both arms, his faded straw-yellow linen smock dim in the haze",
+  "setting": "in the wide doorway of an empty timber barn, with low gold evening sun slanting in behind him and lighting every husk in the air",
+  "mood": "Mean and sudden: a faceful of husks, and he is somewhere behind it. Low gold sun in drifting dust."
+ },
+ "card/s_greenwood": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a lean stooped man black with soot, with red-rimmed eyes and a singed grey beard, in a sacking hood and a scorched leather apron, hugging an armful of green leafy boughs to his chest and looking at us over them, thick yellow-white smoke rising all round him",
+  "setting": "beside a low round smoking mound covered in turf, among black forest trunks at night, lit from below by the dull red glow of embers",
+  "mood": "It does not burn, and it does not go out either. Dull red ember light in thick smoke, and one armful of green."
+ },
+ "card/o_rake": {
+  "shot": "below",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a lean stooped man standing on top of a low round smoking mound covered in turf, black with soot, in a sacking hood and a scorched leather apron, a long wooden rake lifted over his head in both hands, its row of long iron teeth about to come down on us",
+  "setting": "in a forest clearing, with bare black branches at both sides, against a cold green dawn sky",
+  "mood": "He has sat up all through the dark, and his reach is long. Cold green first light behind a black shape."
+ },
+ "card/o_embers": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a lean stooped man swinging a long iron shovel towards us, black with soot, in a sacking hood and a scorched leather apron, a wide fan of glowing red embers and sparks flying off the shovel through the dark between us",
+  "setting": "beside the torn-open side of a low round mound covered in turf that glows dull red within, among black trunks under a starless black night sky",
+  "mood": "He opens the stack for you: one shovelful of what he has been watching. Red sparks in black dark."
+ },
+ "card/s_ram": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a broad thick-armed man in a close brown leather cap and a long tan leather apron, hauling a battering ram far back by its rope, a great oak trunk that hangs level under a tall trestle of raw beams, its iron-shod head very large and near, pointing straight at us",
+  "setting": "in the trampled yard of a siege camp, with stacked planks at one side and a far town wall dim behind under a flat white-grey overcast sky",
+  "mood": "Oak, iron, and a rope: it has all day, and so has he. Flat grey daylight on the iron head."
+ },
+ "card/o_mallet": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a broad thick-armed man at the top of an overhand blow, in a close brown leather cap and a long tan leather apron, his feet set wide, one long-handled wooden mallet with a great iron-bound head lifted high over his head in both hands",
+  "setting": "under the raw beams of a half-built siege tower, in driving rain against a low slate-grey storm sky",
+  "mood": "Meant for driving pegs into oak: it will do for you. Cold grey rain light on wet iron."
+ },
+ "card/o_mantlet": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a broad thick-armed man crouched low behind a mantlet, a wide siege shield of rough upright planks like a barn door, in a close brown leather cap and a long tan leather apron, his shoulder set against its boards, pushing it one step forward, a few broken arrows standing in its far side",
+  "setting": "on churned mud before a far town wall, with wicker baskets full of earth in a row behind him, under a cold grey dawn sky with one pale yellow band",
+  "mood": "Crude and dependable: a door with a man behind it, coming closer. Cold grey first light."
+ },
+ "card/s_everyman": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a tall broad-shouldered woman of fifty holding one squared block of pale stone before her chest in both hands and looking down at us over it, a thick iron-grey braid over one shoulder, in a mail shirt under a sleeveless dark red surcoat",
+  "setting": "on the walkway along the top of a huge old city wall of weathered dark stone, with a long row of the same pale blocks set ready along the parapet beside her under a low flat grey winter sky",
+  "mood": "The wall keeps count, and she only reads it out: one for every man. Flat grey daylight on pale stone."
+ },
+ "card/o_portcullis": {
+  "shot": "through",
+  "who": "one",
+  "light": "window",
+  "subject": "a tall broad-shouldered woman of fifty standing beyond a falling portcullis, a heavy grating of oak beams with iron spikes along its foot, dropping across the archway before us, her arm raised to the rope she has let go, a thick iron-grey braid over one shoulder, in a mail shirt under a sleeveless dark red surcoat",
+  "setting": "seen from inside the dark gate passage of a city wall, through its round inner arch, with a paved yard in cold white daylight behind her",
+  "mood": "It has never been forced, and this is how. Black iron coming down across cold white daylight."
+ },
+ "card/o_hotsand": {
+  "shot": "below",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a tall broad-shouldered woman of fifty tipping a wide black iron cauldron over the edge of a parapet high above us, the first thin stream of glowing red-hot sand spilling from its lip, a thick iron-grey braid over one shoulder, in a mail shirt under a sleeveless dark red surcoat",
+  "setting": "between two battlements on a gate tower of weathered dark stone, with single new blocks of pale stone set into it here and there, against a deep violet dusk sky",
+  "mood": "It finds every gap in mail, and there is plenty more. A thin red glow against cold violet dusk."
+ },
+ "card/t_marrowall": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "overcast",
+  "subject": "one squared block of pale new-cut stone standing on the edge of a parapet of weathered dark stone, and laid flat against its side a hand in a thick leather glove, about to push it over",
+  "setting": "high on a city wall, with a brown plain and a few tiny dark men with ladders far below, under a low flat grey winter sky",
+  "mood": "The wall takes one for every man. This one was yours, and now you choose where it falls. Flat grey daylight on pale stone."
+ }
+}

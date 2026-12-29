@@ -183,11 +183,39 @@ fight ends with the answer, and the end sheet says which way it went.
 The stage is a dark one. A background picture that is bright is brought down to dusk, each part by how bright the picture is around it:
 a dark picture stays as it is and keeps its lights. `place.dusk: false` leaves a picture untouched.
 
-An enemy's card that winds up carries a plate with what it brings and how much of its spoil number has been taken this round; a card
-whose `wind` is its own id reads **Stays**.
+The card an enemy plays next round stands apart at the far end of the row, smaller, under the heading "Played next round": every Wind-up has one,
+and so has a card that prepares itself again (a Wind-up whose `wind` is its own id, and a card that **Stays**). What ends such a card has one
+place for all of them, under that card: a meter and one plain sentence (`spoilHtml`), for a Spoil number ("Deal 8 damage this round and this
+card is not played. 0 of 8.") and for a card that Stays ("Play 3 attack cards this round and ... 1 of 3."). Where reaching the number also
+cancels what the card does this round, the sentence says so; it reads that from the card's effects, not from its name. Nothing is placed
+between an enemy's card and the sum of the round. The tag on a card's top edge reads Wind-up, Stays (the keyword alone), or
+"Falters 11 · 6 taken"; a card that was ended reads Spoiled, or Stopped for a card that Stays.
+
+The words of a card: a text of several mechanics that does not stand as lines of single sentences is set in blocks with a gap between them,
+one mechanic each (`blocksOf` and `cardWords` in `kit.js`, the class `blk`). A new block begins at a sentence that begins with a keyword, and
+at a sentence that does not refer back to the one before ("Then ...", "If not, ...", "... instead", "This attack ..." refer back). Where a
+card's text keeps a mechanic apart from its explanation, change the order of the sentences in the card's source.
 
 ## The trial page
 
 `dev-fight.html` picks an enemy, a level, a deck, a law and a place, and runs fights in a loop. In the address: `foe`, `lvl`, `deck`,
 `terms`, `place`, `seed`, `body`, `fast=1`, `go=1` (start at once), `gallery=1` (every card and part of the kit on one page). `window.DEV` holds the state
 and the view.
+
+Also in the address of the trial page: `hero` (the character: `hero=boundswalker`), `add` (cards added to the deck: `add=lo_high,lo_low*2`), `hand`
+(cards of the deck that are drawn first), `first` (the cards the enemy shows first), `fhand` and `mind` (the cards the enemy has at hand, and how it
+chooses), `met=1`, `lay`. The top of the page's source lists every key. The page lists every character and every enemy of the game, so a new one
+needs nothing done here.
+
+**A fight to try on the game page.** The trial page is not part of the packed game. The game page itself takes a fight by its address:
+`index.html?try=<enemy id>&hero=<character id>&lvl=<0 to 9>&add=<card ids>` puts a new character straight into a fight with that enemy. Nothing
+of it is saved, and the run kept on the device is left as it is. After the fight the character stands on a map of its own.
+
+The first playtest of Stance, Falters and Stays (`play/game/EFFECTS.md`), the Bounds-Walker with 5 more cards of The Fencing Loft:
+
+- `?try=thresher&hero=boundswalker&lvl=1&add=lo_high,lo_low,lo_plough,lo_recover,lo_door` (Falters: Full Swing in every round with an even number)
+- `?try=charcoal-burner&hero=boundswalker&lvl=1&add=lo_high,lo_low,lo_plough,lo_recover,lo_door` (Stays until 2 attack cards)
+- `?try=siege-wright&hero=boundswalker&lvl=2&add=lo_high,lo_low,lo_plough,lo_recover,lo_door` (Stays until 3 attack cards, and Falters)
+- `?try=wulfrun&hero=boundswalker&lvl=3&add=lo_high,lo_low,lo_plough,lo_recover,lo_door` (Falters, and Stays until 2 Guard cards)
+
+On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswalker&lvl=1&add=…&go=1`.

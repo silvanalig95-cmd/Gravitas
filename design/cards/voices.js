@@ -429,6 +429,23 @@ const FOES = {
   crossbowmen: { nature: 'living', start: ['One of us is always loaded. Guess which.', 'Stand there. No, there. Good.'], blow: ['Span. I have the next.'], low: ['Stop moving about. You waste good bolts.'], breaks: ['Leave the pavise. Run!'] },
   fletcher: { nature: 'living', start: ['Close enough. I work better from here.', 'Somebody paid for you. I did not ask who.'], blow: ['The black ones are the dear ones. Be honoured.'], breaks: ['Too near. I do not work near.'], wins: ['From over there it would have been kinder.'] },
   wildman: { nature: 'living', pool: false, start: ['*He bares his teeth. There was a word in it, once.*', 'Mine. Wood. Mine.'], hurt: ['*A howl with half a name in it.*'], dies: ['Mother.'] },
+  // ---- the four enemies of the playtest of Stance, Falters and Stays ----
+  thresher: { nature: 'living', start: ['The barn is empty. The flail is not.', 'No corn this year. You will do.'], hurt: ['That put me off my swing.'], blow: ['Same as barley. It only wants the rhythm.'], breaks: ['Enough. There is no bread in you either.'], dies: ['Leave the flail by the door.'], wins: ['Chaff.'] },
+  'charcoal-burner': { nature: 'living', start: ['Mind the smoke. It minds nobody.', 'I sit up with a fire for a living. I am not tired.'], hurt: ['The fire has done worse to me.'], blow: ['Slow does it. Slow does everything.'], low: ['Breathe it in. It is quicker than I am.'], dies: ['Somebody rake the stack over. It must not flare.'], wins: ['You will burn poorly. Too wet.'] },
+  'siege-wright': { nature: 'living',
+    start: ['Walls or men, I am paid the same.', 'Stand there. I have the range of there.'],
+    hurt: ['Careful. This frame took me a month.', 'Noted. I will brace that side.'],
+    blow: ['Everything comes down. It is only a matter of where you knock.', 'That was the weak course. There is always one.'],
+    low: ['You are sagging at the corner. It goes quickly now.', 'One more and you are rubble. Good rubble.'],
+    dies: ['The ram will still swing. I built it true.', 'Unfinished. I hate to leave a thing unfinished.'],
+    wins: ['Down in a morning. I have had sheds hold longer.', 'Clear it away. I need the ground.'] },
+  wulfrun: { nature: 'living',
+    start: ['This gate has never opened for a stranger. Not once.', 'Nobody has asked how the wall still stands. Do not.'],
+    hurt: ['The wall has cracks too. It stands.', 'Good. Now you know what it costs to knock.'],
+    blow: ['That was the gate. I have not started.', 'Every stone here was dropped on someone first.'],
+    low: ['They all look up, at the end. At the sand.', 'Lie down in the gateway. The others did.'],
+    dies: ['Then it has fallen. Tell no one how.', 'Shut the gate behind you. Somebody must.'],
+    wins: ['Rake the gateway clean. Leave the helmet up as a mark.', 'Never fallen. Write it under the others.'] },
 };
 
 // ---- the eight you can play: fewer lines, and they speak less often than the enemy ----
@@ -481,6 +498,12 @@ const HEROES = {
     blow: ['They taught me that. Then I left.', 'Take it. I never wanted it.'],
     wins: ['Nobody saw. Good.', 'Still alive. It is all I am good at.'],
     dies: ['I should have kept running.', 'It caught up with me. Fair.'] },
+  boundswalker: {
+    start: ['You are standing on a boundary. I walked it this spring.', 'I know this ground. It has no place for you.'],
+    hurt: ['Over the line, that. Well over.', 'I was beaten at every boundary stone as a boy. It teaches.'],
+    blow: ['Marked.', 'That is where your ground ends.'],
+    wins: ['Buried on the line, like the rest.', 'One more stone to remember by.'],
+    dies: ['Set me on the boundary. Either parish may deny me.', 'So this is where it ends. I had it further on.'] },
 };
 
 module.exports = { OCCASIONS, HERO_OCCASIONS, POOLS, FOES, HEROES };

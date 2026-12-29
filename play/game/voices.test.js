@@ -9,13 +9,13 @@ let bad = 0; const say = (ok, what, more) => { if (!ok) bad++; console.log(ok ? 
 (async () => { const page = 'file://' + path.resolve(process.argv[2] || __dirname, 'index.html'); const b = await chromium.launch(); const errs = [];
   // ---- 1. where the box lies ----
   for (const [w, h] of [[1600, 900], [1366, 768]]) { const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => errs.push(e.message));
-    await p.goto(page + '?fast=1'); await p.waitForTimeout(500); const ids = (await p.evaluate(() => Object.keys(Fight.FOES))); const over = []; let boxes = 0, caps = 0, quiet = 0;
+    await p.goto(page + '?fast=1'); await p.waitForTimeout(500); const ids = (await p.evaluate(() => Object.keys(Fight.FOES))); const over = []; let boxes = 0, caps = 0, above = 0, quiet = 0; const feet = [];
     for (const id of ids) for (const lvl of [0, 4, 8]) { const r = await p.evaluate(async ([id, lvl]) => { const heroes = Object.keys(Run.D.heroes), S = Run.newRun(7 + lvl, heroes[(id.length + lvl) % heroes.length]); S.me.body = S.me.max = 60 + lvl * 20;
         const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(el); Fight.begin(S, id, lvl, { chase: true });
         const v = FightView.mount(el, S, { art: () => null, fast: true, you: { name: 'x', fig: null }, place: null, terms: null, onEnd() {} }); await new Promise(r => setTimeout(r, 60));
         const out = { seen: 0, caps: 0, quiet: !(S.fight.voice && S.fight.voice.now), hit: [] };
         // the box as it stands now, against every part of the screen that shows something, but the speaker's own picture and a sheet the box lies above
-        const look = when => { const box = el.querySelector('.gv-voice'); if (!box) return; const a = box.getBoundingClientRect(), who = box.classList.contains('me') ? 'me' : 'foe', top = box.parentNode.classList.contains('top'); out.seen++; if (box.classList.contains('cap')) out.caps++;
+        const look = when => { const box = el.querySelector('.gv-voice'); if (!box) return; const a = box.getBoundingClientRect(), who = box.classList.contains('me') ? 'me' : 'foe', top = box.parentNode.classList.contains('top'); out.seen++; if (box.classList.contains('foot')) { out.caps++; (out.feet = out.feet || []).push(who + ' ' + when); } if (box.classList.contains('above')) out.above = (out.above || 0) + 1;
           if (getComputedStyle(box).pointerEvents !== 'none') out.hit.push(when + ': takes clicks'); if (a.left < 0 || a.top < 0 || a.right > innerWidth || a.bottom > innerHeight) out.hit.push(when + ': leaves the window');
           for (const x of el.querySelectorAll(top ? '.gv-over .kit-sheet' : '.gv-main *')) { if ((!top && x.children.length) || x.closest('.gv-fig-' + who)) continue; const c = x.getBoundingClientRect(), cs = getComputedStyle(x); if (c.width < 2 || c.height < 2 || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
             if (c.left < a.right - 1 && c.right > a.left + 1 && c.top < a.bottom - 1 && c.bottom > a.top + 1) out.hit.push(when + ': ' + (x.closest('[class]') || x).className + ' "' + (x.textContent || '').trim().slice(0, 24) + '"'); } };
@@ -25,8 +25,8 @@ let bad = 0; const say = (ok, what, more) => { if (!ok) bad++; console.log(ok ? 
         for (let i = 0; lvl === 4 && i < 80 && !S.fight.done; i++) { const F = S.fight; if (Fight.flees(S)) Fight.letGo(S); else if (F.ask) Fight.choose(S, F.hand.slice(0, F.ask.n).map(c => c.uid)); else { const can = F.hand.filter(c => !Fight.refusal(S, c)); if (can.length && r() < .6) Fight.play(S, can[Math.floor(r() * can.length)].uid); else Fight.endRound(S); }
           const now = line(); if (now && now !== last) { v.render(); await new Promise(r => setTimeout(r, 0)); look('round ' + S.fight.round + (S.fight.done ? ', ' + S.fight.done : Fight.flees(S) ? ', the decision' : '')); } last = now; }
         v.destroy(); el.remove(); return out; }, [id, lvl]);
-      boxes += r.seen; caps += r.caps; if (r.quiet) quiet++; if (r.hit.length) over.push(`${id} at level ${lvl}: ${r.hit.slice(0, 3).join(', ')}`); }
-    say(!over.length, `${w}x${h}: a voice line lies across nothing and takes no clicks`, `${boxes} times a line stood (${caps} of them in the picture's foot), ${quiet} fights begin in silence` + (over.length ? '\n     ' + over.slice(0, 12).join('\n     ') : ''));
+      boxes += r.seen; caps += r.caps; above += r.above || 0; if (r.feet) feet.push(`${id} at level ${lvl}: ${r.feet.join(', ')}`); if (r.quiet) quiet++; if (r.hit.length) over.push(`${id} at level ${lvl}: ${r.hit.slice(0, 3).join(', ')}`); }
+    say(!over.length, `${w}x${h}: a voice line lies across nothing and takes no clicks`, `${boxes} times a line stood (${above} above the enemy's picture, ${caps} across a picture's foot), ${quiet} fights begin in silence` + (feet.length ? '\n     across a foot: ' + feet.slice(0, 8).join('; ') : '') + (over.length ? '\n     ' + over.slice(0, 12).join('\n     ') : ''));
     await p.close(); }
   // ---- 2. the decision, and 3. the switch ----
   const p = await b.newPage({ viewport: { width: 1600, height: 900 } }); p.on('pageerror', e => errs.push(e.message));

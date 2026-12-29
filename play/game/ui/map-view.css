@@ -134,16 +134,19 @@
    and fading downward into the panel, where the name stands. The head is taller for it, and the name stands at its foot. No picture: the head is as it was. */
 .mv-head.pic { display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--mv-pic-h, clamp(156px, 21vh, 228px)); }
 .mv-banner { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--mv-pic-o, 1);
-  -webkit-mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 56%, rgba(0, 0, 0, .45) 82%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .8) 0%, #000 40%));
-  mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 56%, rgba(0, 0, 0, .45) 82%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .8) 0%, #000 40%));
+  -webkit-mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 64%, rgba(0, 0, 0, .5) 86%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .8) 0%, #000 40%));
+  mask-image: var(--mv-pic-down, linear-gradient(180deg, #000 64%, rgba(0, 0, 0, .5) 86%, transparent 100%)), var(--mv-pic-side, linear-gradient(90deg, rgba(0, 0, 0, .8) 0%, #000 40%));
   -webkit-mask-composite: source-in; mask-composite: intersect; }
 .mv-banner .kit-plate { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; padding: 0; border: 0; background: none; box-shadow: none; }
 .mv-banner .kit-plate::before, .mv-banner .kit-plate::after, .mv-banner .kit-plate .ov { display: none; }
 .mv-banner .kit-plate .win { position: absolute; inset: 0; width: auto; height: auto; } .mv-banner .kit-plate .kit-pix { width: 100% !important; height: 100% !important; }
 .mv-head.pic > .mv-banner ~ * { position: relative; z-index: 1; }
 .mv-head.pic .mv-title h2, .mv-head.pic .mv-title .mv-kind { text-shadow: 0 1px 2px #0d0f13, 0 0 9px #0d0f13, 0 0 20px #0d0f13; }
-/* the small line over the name stands on the picture itself: a dark plate under it keeps it readable on any picture */
-.mv-head.pic .mv-title .t-label { display: inline-block; padding: 5px 8px 4px; margin: 0 0 5px -8px; background: rgba(13, 15, 19, .78); box-shadow: inset 0 0 0 1px rgba(201, 162, 90, .32); color: var(--title); text-shadow: none; }
+/* the small line over the name stands on the picture without a frame, close over the name, in a light tone with a dark halo. The whole block (symbol, line, name,
+   kind) stands low, where the picture fades into the panel, and the symbol is centred on it, so that as little of the picture as possible is covered. */
+.mv-head.pic .mv-title { align-items: center; padding: 0 26px 9px; } .mv-head.pic .mv-title .mv-badge { margin-top: 0; }
+.mv-head.pic .mv-title .t-label { display: block; font-size: 10.5px; color: #f1e3c4; text-shadow: 0 1px 1px #0d0f13, 0 0 4px #0d0f13, 0 0 9px #0d0f13, 0 0 18px #0d0f13; }
+.mv-head.pic .mv-title h2 { margin: 5px 0 1px; }
 /* the studs of sites the player has been to, in the legend: three dots (quiet for now), a bright stud (something new) */
 .mv-badge.mv-lg-stud { background: none; box-shadow: none; } .mv-lg-stud > i { display: block; box-sizing: border-box; width: 17px; height: 17px; border-radius: 50%; }
 .mv-lg-stud.quiet > i { border: 1px solid #6a717c; background: radial-gradient(circle at 26% 50%, #b4b9c0 1.3px, transparent 1.7px), radial-gradient(circle at 50% 50%, #b4b9c0 1.3px, transparent 1.7px), radial-gradient(circle at 74% 50%, #b4b9c0 1.3px, transparent 1.7px), #1d2229; }

@@ -27,8 +27,10 @@ function foeVoice(where, t, k) { if (!t) return; const fault = m => add('foecard
   if (/\b(it|its)\b/i.test(t.replace(/\*\*[^*]+\*\*/g, ''))) warn('“it”: make sure it does not mean the enemy');
   if (/(?:^|[.:] )(?:\*\*[^*]+\*\*[.:]? )*(Gain|Deal|Draw|Lose|Take|Play|Add|Put|Apply|Heal|Discard|Spend) /.test(t)) fault('an instruction (“Gain”, “Deal”) on an enemy card (write “The enemy gains”, “Deals”)');
   if (/\bDeals? \[\d+\]/.test(t)) fault('a damage number written [n] (write {aN}, so the game shows what it is worth now)');
-  if (k && k.wind && !/\*\*Wind-up\*\*: next round the enemy plays \*\*/.test(t)) fault('a wind-up card not in the fixed form “**Wind-up**: next round the enemy plays **Name**. **Spoil** [N].”');
-  if (k && k.ranged && !/^\*\*Ranged\*\*\. /.test(t)) fault('a ranged card that does not begin “**Ranged**. ”'); }
+  if (k && k.wind && k.until) { if (!/^\*\*Stays\*\* until you play \[\d+\] (attack|Guard) cards in a single round\. /.test(t)) fault('a card that Stays until you do something does not begin “**Stays** until you play [N] attack cards in a single round. ” (or Guard cards)'); }
+  else if (k && k.wind && !/\*\*Wind-up\*\*: next round the enemy plays \*\*/.test(t)) fault('a wind-up card not in the fixed form “**Wind-up**: next round the enemy plays **Name**. **Spoil** [N].”');
+  if (k && k.ranged && !/^\*\*Ranged\*\*\. /.test(t)) fault('a ranged card that does not begin “**Ranged**. ”');
+  if (k && k.falter && !new RegExp('^\\*\\*Falters\\*\\* \\[' + k.falter + '\\]\\. ').test(t)) fault('a card that Falters does not begin “**Falters** [N]. ” with its number'); }
 // ---- the groups ----
 const inDecks = new Set(Object.values(DATA.foes).flatMap(f => f.deck.map(d => d[0]).concat((f.adds || []).map(a => a[1]), f.plain ? [f.plain] : [])));
 for (const k of Object.values(C)) { const enemy = k.enemy || /^(e_|s_|o_)/.test(k.id), texts = [['', k.text], k.up && [' (upgraded)', k.up.text]].filter(Boolean);

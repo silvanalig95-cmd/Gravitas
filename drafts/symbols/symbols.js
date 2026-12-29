@@ -60,6 +60,7 @@ const SYMBOLS = {
   's-nerve-anvil': { name: 'The anvil', paths: ['M.8 4.6H4.6V3H15.2V5.6C12.4 5.8 10.6 7 10.4 9L13 11.6V14H4V11.6L6.6 9C6.4 7.6 3.6 7.6 .8 4.6Z'] },
   // The Reader (tempo)
   's-tempo-book': { name: 'The open book', paths: ['M.8 3.4C3.4 2.4 5.8 2.6 7.4 3.8V14C5.8 12.8 3.4 12.6 .8 13.6ZM2.4 5.6V6.8C3.8 6.5 4.9 6.6 5.9 7V5.8C4.9 5.4 3.8 5.3 2.4 5.6ZM2.4 8.6V9.8C3.8 9.5 4.9 9.6 5.9 10V8.8C4.9 8.4 3.8 8.3 2.4 8.6Z', 'M15.2 3.4C12.6 2.4 10.2 2.6 8.6 3.8V14C10.2 12.8 12.6 12.6 15.2 13.6Z'] },
+  's-loft-dividers': { name: 'The dividers', paths: [disc(8, 3.9, 1.9), 'M7.2 1H8.8V2.6H7.2Z', 'M6.2 4.8L8.3 5.8 4.2 15H2.8Z', 'M9.8 4.8L7.7 5.8 11.8 15H13.2Z'] },
 
   // ------------------------------------------------------------------------------------------------ mechanics
   'attack-swords': { name: 'Crossed swords', paths: ['M12.89 2.48L12.73 4.3L7.33 10.74L8.74 11.93L7.78 13.08L6.13 11.69L4.85 13.23L5.15 13.48L4.25 14.55L2.49 13.08L3.39 12L3.7 12.26L4.98 10.73L3.34 9.35L4.3 8.2L5.72 9.39L11.12 2.95Z', 'M3.11 2.48L4.88 2.95L10.28 9.39L11.7 8.2L12.66 9.35L11.02 10.73L12.3 12.26L12.61 12L13.51 13.08L11.75 14.55L10.85 13.48L11.15 13.23L9.87 11.69L8.22 13.08L7.26 11.93L8.67 10.74L3.27 4.3Z'] },
@@ -216,6 +217,8 @@ const SCHOOLS = [
   { key: 'company', colour: '#7daa8a', today: 's-any', candidates: ['s-company-banner'], pick: 's-company-banner', keyword: 'Order', why: 'What a company stands around. It hangs from a crossbar, where the flag of the breaking point flies from its pole. The two men are the Companion card.' },
   { key: 'nerve', colour: '#e59a55', today: 's-any', candidates: ['s-nerve-anvil'], pick: 's-nerve-anvil', keyword: 'Steel', why: 'It is struck and does not move. The flame is Nerve itself.' },
   { key: 'tempo', colour: '#8aa3c6', today: 's-any', candidates: ['s-tempo-book'], pick: 's-tempo-book', keyword: 'Read', why: 'The school is The Reader. No other symbol is a book since the Litany took the beads.' },
+  // the first school of design/cards/next
+  { key: 'loft', colour: '#7fcfc6', today: 's-any', candidates: ['s-loft-dividers'], pick: 's-loft-dividers', keyword: 'Stance', why: 'A fencing master’s dividers: the school measures where you stand, and the two legs are a stance. Nothing else in the set is an instrument.' },
 ];
 // what the game draws for the schools today (copied from play/game/ui/run-view.js: 24-unit line drawings, stroke 1.5 to 1.7, round ends)
 const TODAY_SCHOOL = {

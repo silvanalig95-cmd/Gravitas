@@ -1,0 +1,494 @@
+{
+ "site/winter-minster": {
+  "shot": "below",
+  "subject": "a vast black stone minster church with two blunt towers on a snowbound rock, its great west door walled up with pale masonry, a faint cold blue glow in the high narrow windows, and a long stair leading down to the ice",
+  "setting": "from the frozen lake below, where a few torn market stalls stand deserted on the ice, under a black winter night sky with a ringed white moon",
+  "mood": "The king was buried in it with all his court, and holds court still. Moonlight on snow, and a cold light inside."
+ },
+ "site/hoar-holdfast": {
+  "shot": "place",
+  "subject": "a squat round stone tower furred white with hoar frost on a low rock in a frozen lake, ringed by a palisade of frosted stakes, with a shut plank gate, one thread of dark smoke, and a sledge track over the ice to the gate",
+  "setting": "on a vast flat sheet of grey-white ice with tall beacon poles going off into freezing fog, under a pale pearl winter sky with a dim low sun",
+  "mood": "Everything on it is white but the smoke. Dim, flat, freezing light."
+ },
+ "site/winter-holdfast": {
+  "shot": "below",
+  "subject": "a stockaded hall of black logs on a snow-covered bluff, its long roof heaped with snow, crossed carved beams at the gable, a watch fire in an iron basket at the stockade corner, and a stair of logs climbing to its gate",
+  "setting": "from the lake ice below, with two boats frozen in at the foot of the stair, under a deep blue winter dusk sky with the first stars",
+  "mood": "Shut for the winter, and the winter is long. Blue dusk, one orange fire."
+ },
+ "site/frostgate-vaults": {
+  "shot": "place",
+  "subject": "a massive stone gateway built into the flank of a snow-covered hill, with two squat guard towers, an iron-barred gate white with frost standing half open on blackness, and a brazier burning on the step",
+  "setting": "at the end of a sunken road between rows of low snow-capped burial mounds, under a heavy grey-violet snow sky at dusk",
+  "mood": "The lost farms of the north buried their dead here, and somebody still keeps the gate. One small fire against the cold."
+ },
+ "site/rime-hearth": {
+  "shot": "wide",
+  "subject": "a long low hall of stone and turf half buried in snowdrifts, its wide door standing open on a great red hearth fire inside, with icicles as long as spears along the eaves and round shields white with rime on the wall",
+  "setting": "at the edge of a lake of clear black ice swept bare by the wind, with sharp white peaks behind, under a hard deep blue night sky thick with stars",
+  "mood": "The only fire for a long way in any direction, and it is not free. Red firelight on blue snow."
+ },
+ "site/north-watch": {
+  "shot": "place",
+  "subject": "a tall thin stone watchtower with a jutting wooden gallery round its top and an iron fire-basket burning above, a low walled yard at its foot where two sledges stand, on a spit of snow-covered rock",
+  "setting": "beside a line of beacon poles running north across a frozen lake, under a yellow-green winter dawn sky with long violet cloud",
+  "mood": "It watches the ice road, and what crosses it behind the traveller. Cold clear dawn."
+ },
+ "site/coldmuster": {
+  "shot": "place",
+  "subject": "a wide square palisade of pine logs round a camp of low turf-banked huts built where the tents once stood, with a trampled muster ground, a tall pole flying a faded red banner, a square gate tower, and many thin smokes",
+  "setting": "on a white plain at the edge of dark pine forest, with spears stacked in sheaves by the gate, under a calm pale blue winter noon sky with a low sun",
+  "mood": "Called up for forty days, and this is day two hundred. Calm, bright, bored light on snow."
+ },
+ "site/frost-hearth": {
+  "shot": "place",
+  "subject": "a fleet of long lean ships with carved prows frozen fast in a row in river ice, each roofed over with its own striped sail as a tent, thin smoke rising from most of them, and one great fire burning on the ice among them",
+  "setting": "on a wide frozen river between low banks of snow-laden pines, with paths trodden in the snow from ship to ship, under a pale rose and grey winter evening sky",
+  "mood": "He came up the river for one summer. That was two winters ago. Cold pink light, one warm fire."
+ },
+ "site/boarwatch": {
+  "shot": "place",
+  "subject": "a small square fort of huge ancient blocks beside a paved road buried in snow, roofless but for one corner covered again with pine logs, a worn stone boar over its arch, smoke rising from the corner, and a blanketed horse at the door",
+  "setting": "in a silent snowbound pine forest, under a soft pink and grey winter afternoon sky with slow snowflakes",
+  "mood": "Somebody keeps it, quietly, and asks very little. Soft snow light."
+ },
+ "site/ice-standard": {
+  "shot": "crowd",
+  "subject": "an army frozen where it stood, hundreds of men grey with frost in close ranks with their spears still upright, and in their midst a tall war banner sheathed in ice standing stiff on its pole",
+  "setting": "on a wide white snowfield with a black line of pines far off, under a clear pale green winter dawn sky with a hard low sun",
+  "mood": "Six hundred of them, still keeping the vigil round the banner. Hard low sun through ice."
+ },
+ "site/north-ring": {
+  "shot": "place",
+  "subject": "a ring of tall rough stones on a snowbound knoll, the gaps between them walled up with stacked turf and blocks of ice to make a fort, with one low doorway, a horse skull on a pole above it, and smoke rising from inside",
+  "setting": "above a frozen plain with a black line of forest, under a deep green and violet winter twilight sky",
+  "mood": "Nobody knows who raised the stones. Somebody has moved in. Cold green twilight."
+ },
+ "site/snow-watch": {
+  "shot": "place",
+  "subject": "a fort of piled boulders and whole pine trunks dug into a snowbank, only its gate of sharpened logs, a squat lookout turret and a pole with a ragged black pennon showing above the drifts, and a watch fire burning on the turret",
+  "setting": "above a strait of jammed and tilted ice floes, in driving snow, under a dark slate-grey storm sky",
+  "mood": "Where the watch fires went out, the wolves came in. This one is lit. Snow, wind, and one red spark."
+ },
+ "site/stag-undercroft": {
+  "shot": "close",
+  "subject": "a low arched doorway under the stump of a ruined chapel, with a stair going down into the dark, a great stag's skull with antlers fixed over the arch, an iron grille standing open, and dozens of lit candles set on the steps",
+  "setting": "in a hollow of brown bracken and bare oaks, with skulls stacked in a niche beside the door, under a low dull amber dusk sky with mist",
+  "mood": "A town has sent the saint candles for thirty years, to ask one favour. Small flames at a black door."
+ },
+ "site/white-toll": {
+  "shot": "wide",
+  "subject": "a toll tower of whitewashed stone beside an ancient paved road, with a heavy black chain stretched from its wall to a post across the way, a shuttered booth at its foot, and an archer in a white hooded cloak on the roof",
+  "setting": "among white birch trunks in deep snow, with the dark slabs of the road swept clear, under a flat white-grey sky with fine snow falling",
+  "mood": "The road is older than the kingdom, and the chain is newer than the snow. White on white, and one dark line."
+ },
+ "site/redward": {
+  "shot": "place",
+  "subject": "a square fort of dark red stone with its gateway standing empty, the great doors gone from their posts and snow drifted through into the yard, one thin smoke from a corner tower, and a line of lone watchtowers going off along the ridge",
+  "setting": "on a bare snowfield facing a frozen white horizon, under a dull red winter sunset sky with long grey cloud",
+  "mood": "Nearly all of it left at the first snow, and sold the gate hinges on the way. Red light on red stone."
+ },
+ "site/boar-staithe": {
+  "shot": "wide",
+  "subject": "an ancient timber landing stage with a boar's head carved on its mooring post, a long black ferry boat tied there with a ferryman in a grey hooded cloak standing in its stern, and above it a tarred house on stilts with one lit window",
+  "setting": "on a still sound under dark yew trees, the far shore lost in mist, under a dim silver-grey dusk sky",
+  "mood": "He has rowed this water since before there was a bishop, and remembers every fare. Grey stillness, one yellow window."
+ },
+ "site/stone-camp": {
+  "shot": "place",
+  "subject": "a war camp built among huge grey boulders on a hillside, the gaps between the rocks walled with piled stones, its one gate barred with charred black beams, smoke-stained grey tents inside, and a pole hung with scorched rags",
+  "setting": "above a wide plain of rank grass and standing broken spears, under a heavy grey sky with drifting ash and a dull red rim",
+  "mood": "Three hundred of them, behind a barred gate, as they once barred another. Grey light with red at the edge."
+ },
+ "site/slatehold": {
+  "shot": "wide",
+  "subject": "a tall grey tower house with steep roofs of blue slate shining after rain, a walled yard with a stout gatehouse and a covered well, and a string of pack ponies waiting at the gate with a groom in a brown hood",
+  "setting": "on a rocky hill above pine forest and the small roofs of a market town, under a clearing sky of silver and pale blue after rain",
+  "mood": "Solid, dry, and open for business on market days. Clean light after rain."
+ },
+ "site/heronhithe": {
+  "shot": "place",
+  "subject": "a stockaded landing raised on black piles in the fen, with a reed-thatched hall on stilts inside, grey herons standing along the palisade, a narrow plank causeway to its gate, and beside it a round black pool where nothing floats",
+  "setting": "in a wide fen of sedge at first light, under a dull pearl dawn sky with thick mist and a red sun just up",
+  "mood": "There is a pool here that has never given anything back. Red sun, grey mist, black water."
+ },
+ "site/reedgarth": {
+  "shot": "place",
+  "subject": "a moated manor on a river island, its long hall thatched thick with golden reed, a timber gate tower with the drawbridge down, two swans on the moat, and reed-cutters' boats tied below the wall",
+  "setting": "among tall reed beds at the edge of a beech forest, under a soft apricot and blue sunset sky with still air",
+  "mood": "Well thatched, well moated, and on good terms with its market. Still gold evening."
+ },
+ "site/boar-mile-fort": {
+  "shot": "through",
+  "subject": "a small ancient roadside fort with one round tower still whole, its gateway closed by a new gate of rough oak planks studded with boar tusks, a boar's hide stretched on the wall beside it, and smoke rising from the tower's top",
+  "setting": "seen from the dark of the forest between two great trunks, astride a dead-straight paved road strewn with wet autumn leaves, under a low brown-grey sky with drizzle",
+  "mood": "The empire that built it is forgotten. Whoever has it now would like to be remembered. Dull wet light."
+ },
+ "site/marrowall": {
+  "shot": "wide",
+  "subject": "a long grey stone wall running across a plain to a gate fort with two square towers, its top courses built of newer, paler stones, with a sentry in a patched grey cloak and an iron cap on the wall-walk beside a small fire",
+  "setting": "above cold bare ploughland, with a muddy track to the shut gate, under a sky of ragged grey cloud with a pale yellow break",
+  "mood": "A stone is added for every man killed on it. Nobody has added any pay for three years. Cold raw light."
+ },
+ "site/stormsump": {
+  "shot": "place",
+  "subject": "a squat stone tower built over a mine shaft on a bare hillside, with a great wooden treadwheel hoist under a roof beside it, a walled yard of ore heaps, a smithy with a red forge glow, and water pouring from a drain arch below",
+  "setting": "on a high stony slope pocked with old pits, in slanting rain, under a dark blue-grey storm sky with a livid yellow edge",
+  "mood": "The silver ran out and the water came in, and still they dig. Storm light, one red forge."
+ },
+ "site/tarn-keep": {
+  "shot": "place",
+  "subject": "a square keep rising straight out of a small dark lake on a rock barely larger than itself, reached by one narrow wooden bridge on trestles, with a lit window high up and a black banner hanging limp",
+  "setting": "in a bowl of forested hills, with black firs down to the water's edge, under a cold violet dusk sky with a yellow streak",
+  "mood": "One bridge in, and it can be lifted. Cold dusk on still water."
+ },
+ "site/hazel-priory": {
+  "shot": "wide",
+  "subject": "a small walled priory of grey stone and mossy tiles in a hazel wood, with a gatehouse, a hatch in the gate with a lamp over it, and a monk in a brown habit handing a loaf out to a pilgrim in a grey cloak",
+  "setting": "on a wooded slope above a quiet grey sea, with hazel coppice right up to the wall, under a soft green-gold spring evening sky",
+  "mood": "It counts its saint's fingers every feast day, and feeds whoever knocks. Gentle evening light."
+ },
+ "site/flint-mile-fort": {
+  "shot": "below",
+  "subject": "a small square fort of black flint and old red brick on a rocky rise, its broken wall patched with felled trunks, a lookout platform lashed high in a tall pine above it, and an archer in a green hood on the platform",
+  "setting": "above an ancient paved road cutting through hill forest, under a cool silver-grey morning sky with mist in the firs",
+  "mood": "The road's toll is collected from up there, at whatever range suits. Cool misty light."
+ },
+ "site/candle-abbey": {
+  "shot": "wide",
+  "subject": "a great abbey church with every window lit and its doors shut, and before it a big thatched barn with rows of narrow beds seen through its open doors and two nuns in black veils and grey habits carrying straw in",
+  "setting": "inside an abbey wall on a flat plain, with a heap of spades by the gate, under a pale lemon and grey dusk sky",
+  "mood": "The nuns sleep in the barn. A choir with new words has taken the church. Lit windows, cold dusk."
+ },
+ "site/red-lodge": {
+  "shot": "wide",
+  "subject": "a hunting lodge of weathered red brick and red-painted timber, with a steep tiled roof, a small stair turret, kennels along its yard wall, and two grey hounds asleep at the open gate",
+  "setting": "the one spot of colour on a wide grey-green grass plain, under a mild dove-grey sky with a pale gold break",
+  "mood": "A knight's house with more dogs than servants. Mild grey day, red walls."
+ },
+ "site/slate-circle": {
+  "shot": "close",
+  "subject": "a low turf hut built against the largest leaning stone of a circle of thin dark slate slabs, its doorway a black hole with a rushlight burning deep inside, and cords strung with small teeth and hanks of grey thread hanging from the lintel",
+  "setting": "on a bare heathery hilltop at the last of dusk, under a dark blue-green evening sky with a low red moon",
+  "mood": "Nobody counts the stones, and nobody knocks. A red moon and one small flame."
+ },
+ "site/eaglewatch": {
+  "shot": "below",
+  "subject": "a tall ruined signal tower on a bare hilltop, its top storey gone, a huge untidy eagle's nest on the broken wall, a new timber stair up its side, and a lantern burning in the doorway",
+  "setting": "with oak forest rolling away below and the pale line of an ancient road through it, under a vast clear sunset sky of orange and green",
+  "mood": "It sees the whole road, and whoever is on it. Wide clear evening light."
+ },
+ "site/briar-hall": {
+  "shot": "wide",
+  "subject": "a roofless great hall with tall empty windows, briars as thick as a wrist grown over its walls and in at its door, and in the doorway a small figure in rusted full plate armour standing guard with a grounded sword",
+  "setting": "in a dark forest clearing choked with thorn, under a dull green-grey dusk sky with mist",
+  "mood": "The roof fell in long ago. The watch was never stood down. Dim green dusk."
+ },
+ "site/broom-steading": {
+  "shot": "place",
+  "subject": "a fortified farmstead of stone and turf on a rise yellow with broom, its house and barns joined in a closed square with one gate, a squat lookout turret on the barn, beehives along the wall, and a worn shield hung by the door",
+  "setting": "on rolling open heath with grazing sheep, under a gold early-evening sky with long thin cloud",
+  "mood": "Half farm, half castle, and the farm half pays. Warm evening light on broom."
+ },
+ "site/kiteminster": {
+  "shot": "below",
+  "subject": "a tall gaunt minster church on a hill of gorse, its doors wide open on rows of candles, kites circling its tower, and the churchyard below it dug open, the graves empty and the spades thrown down",
+  "setting": "on open heath beside a pilgrim road, under a wide bruise-coloured evening sky with a yellow rim",
+  "mood": "The old hymns, with new words. Candlelight in the door, and a sullen sky."
+ },
+ "site/stone-abbey": {
+  "shot": "place",
+  "subject": "a rich abbey built like a fortress on a low hill, with a high buttressed precinct wall, a great stone gatehouse, a church tower rising behind, and a long iron measuring chain hung in loops beside the gate",
+  "setting": "above neat fields marked off by lines of new white stakes, under a cool clear blue morning sky with flat-bottomed clouds",
+  "mood": "It measured the land with its own chain and came out three farms ahead. Clear, cool, prosperous light."
+ },
+ "site/storm-steading": {
+  "shot": "place",
+  "subject": "a walled farmstead of grey stone on a bare hill, its well dry with the bucket lying in the dust, its thorn trees dead, every shutter barred, and a dust storm climbing behind it like a brown wall",
+  "setting": "on a parched heath of cracked earth and dead heather, under a dark copper storm sky without rain",
+  "mood": "The wells failed here first. Somebody has stayed all the same. Brown storm light."
+ },
+ "site/saint-cyneburh-s": {
+  "shot": "close",
+  "subject": "the deep porch of a rich red sandstone abbey, with a pale limestone statue of a veiled woman in a niche, dark streaks of water running from her eyes down the stone, and a heap of loaves, coins and candles at her feet",
+  "setting": "under carved arches, with the abbey's red towers and full granaries behind, under a bright cold blue winter sky with snow on the roofs",
+  "mood": "Rich and well fed. The statue began to weep in the famine winter and has not stopped. Bright cold light."
+ },
+ "site/eaglegarth": {
+  "shot": "wide",
+  "subject": "a walled manor on a green hilltop with a round corner tower, a great stone eagle with spread wings over its gate arch, a white and gold banner above, and a steward in a black gown riding up to the gate on a grey mule",
+  "setting": "above a patchwork of rich fields and hedges, under a serene blue noon sky with small round clouds",
+  "mood": "The bishop's man lives well up here, and can see who is late with the rent. Bright calm noon."
+ },
+ "site/kite-toll": {
+  "shot": "place",
+  "subject": "a fortified toll-house with a squat tower beside a great road, and across the road before it four separate toll bars of rough timber one behind another, each with its own small hut and smoking brazier",
+  "setting": "on a wide waste of rust-brown heather and bare red earth, with kites wheeling overhead, under a hot hazy white-gold noon sky",
+  "mood": "The king sold the tolls on this road to four men. All four collect. Flat hot light."
+ },
+ "site/stormfield": {
+  "shot": "below",
+  "subject": "a ring of earth ramparts and sharpened stakes crowning a bare hill, with a timber gate tower, the wreck of a siege tower leaning against the bank, and long wet banners straining from the gate in the wind",
+  "setting": "above hay meadows scarred with old trenches, in slanting rain, under a blue-black thunder sky split by one pale rent",
+  "mood": "The battle was years ago. The hill has not been told. Thunder light."
+ },
+ "site/slate-camp": {
+  "shot": "place",
+  "subject": "a square camp of banked earth and slate rubble on a hillside, grown into a village, with slate-roofed cottages in rows where the tents stood, washing on the palisade, and in the middle a squat slate hall with a watch platform and a white banner",
+  "setting": "above a long grey lake between green hills, under a mild blue and white afternoon sky",
+  "mood": "Dug in one night before a battle, and never left. Mild, settled light."
+ },
+ "site/stoneward": {
+  "shot": "place",
+  "subject": "a plain square fort of big grey blocks with no ornament at all, four blunt corner towers, a low arched gate with its portcullis down, and a wall-walk with only two spears showing along its whole length",
+  "setting": "on a hill of brown heather and grey boulders, with a road passing under its wall, under a wide windy sky of white and slate-blue cloud",
+  "mood": "Nothing clever about it, and it is still there. Sixty men short, though. Hard windy light."
+ },
+ "site/slatehall": {
+  "shot": "place",
+  "subject": "the shell of a hall of dark slate on the lip of a long cliff, its roof fallen in, one end wall standing high with a round window hole, and a rusted helmet and shield set on a post at the door",
+  "setting": "on a bare windy escarpment edged with thorn trees, under a racing sky of torn white and blue-black cloud",
+  "mood": "Nobody lives in it. Somebody still holds it. Fast cloud, hard light."
+ },
+ "site/oakgarth": {
+  "shot": "wide",
+  "subject": "a strong old manor house of oak and stone, with a squat gaol tower at one corner, barred slits at the tower's foot and one barred window lit near its top, and a wooden tilt rail with a red and white shield before the gate",
+  "setting": "among great oaks in parkland, with deer under the trees, under a gentle rose-gold evening sky",
+  "mood": "A boy of twelve is kept in the lit room, over the gaoler's cells, as a pledge. Gentle light on a hard house."
+ },
+ "site/storm-keep": {
+  "shot": "place",
+  "subject": "a blunt round keep on a bald hilltop, its stone streaked black by centuries of weather, with a lead-roofed turret, heavy shutters, a walled court below, and a striped banner standing straight out in the wind",
+  "setting": "above beech forest tossing in a gale, under a wild sky of fast silver and charcoal cloud with sun breaking through",
+  "mood": "It has stood through worse than this, and looks it. Wild bright weather."
+ },
+ "site/high-hall": {
+  "shot": "below",
+  "subject": "a vast roofless royal hall on the crest of a high bare ridge, tall stone gables at either end with the great roof beams fallen slantwise between them, wide steps up to its doorway, and one small armoured figure standing guard at the top",
+  "setting": "on high moorland with the land falling away on every side, under a towering grey rain sky with one shaft of silver light on the gable",
+  "mood": "Two kings have gone to war for it. Neither has sent a carpenter. Rain, and one hard gleam."
+ },
+ "site/chalk-mile-fort": {
+  "shot": "place",
+  "subject": "a small square roadside fort of white chalk blocks burned black to half its height, roofless, with charred beams sticking from its walls, a gate patched together from old shields, and one small fire glowing inside",
+  "setting": "on a raised causeway across a waste of cinders and burnt stumps, under an ochre sky thick with blowing ash",
+  "mood": "Every army burned it on the way out. There were four. Yellow ash-light."
+ },
+ "site/iron-adit": {
+  "shot": "close",
+  "subject": "the mouth of a mine tunnel in a hillside closed by a heavy iron grille, with a guard tower of dark stone built over it, a great winch with an iron cage on a chain beside it, and empty leg-irons hanging on the wall",
+  "setting": "at the head of a bare stony valley, with a black and white banner on the tower, under a cold grey dawn sky with a thin red line",
+  "mood": "The prisoners go down in the morning. The man at the winch cannot say what he has seen. Cold dawn on iron."
+ },
+ "site/flintpale": {
+  "shot": "below",
+  "subject": "a hill fort with walls of dark knapped flint banded with white stone, a gatehouse with a jutting timber gallery, and three short ropes hanging empty from the gallery beside a faded white banner",
+  "setting": "on a steep green hill above a road closed by a heavy wooden bar, under a sour yellow-grey afternoon sky with rain coming",
+  "mood": "The garrison is paid in pardons. Three sergeants asked about the other kind of pay. Sour, heavy light."
+ },
+ "site/tarn-standard": {
+  "shot": "place",
+  "subject": "a great torn standard on a tall pole planted on a rock at the edge of a small black lake, and under it a camp of weathered tents inside a ring of upturned wagons and stacked shields, with one fire burning",
+  "setting": "on a bare hillside where bones and rusted helmets lie in the grass, under a low lead-grey sky with a cold white gap at the horizon",
+  "mood": "The battle ended years ago and nobody may bury it. The standard is still up. Flat grey light."
+ },
+ "site/cragseam": {
+  "shot": "place",
+  "subject": "the top of a church tower and the ridge of an abbey roof standing up out of a great collapsed pit in a mountainside, with mine timbers and ladders leading down past them into dark water, and a guard hut on the pit's rim",
+  "setting": "on a high crag of grey rock seamed with ore, under a pale silver evening sky with mist rising from the pit",
+  "mood": "The abbey sank into the workings. The singing did not stop. Silver light, black water."
+ },
+ "site/saint-sigeric-s": {
+  "shot": "place",
+  "subject": "a low grey abbey church with a short tower, its west door wide open, a white marble tomb just inside with its heavy lid pushed off and lying broken on the floor, and candles still burning round it",
+  "setting": "on a heather rise beside a pilgrim road, with a row of crutches leaning against the wall, under a still white-gold noon sky with haze",
+  "mood": "Two abbeys claim the saint's body. In this one he has got up. Bright, still, and wrong."
+ },
+ "site/scar-lodge": {
+  "shot": "place",
+  "subject": "a large stone lodge built hard under a long grey cliff, with a turf roof, a walled yard, a porch with its door standing wide open, and every one of its many windows blazing with yellow light",
+  "setting": "on a dark empty moor of dead bracken at nightfall, with no path worn to its gate, under a deep blue-black evening sky with a last green streak",
+  "mood": "Every window lit, and nobody local has been in it twice. Warm light in a cold wide dark."
+ },
+ "site/scarlode": {
+  "shot": "below",
+  "subject": "a long raw gash of a mine working cut down a bare mountainside, and across its foot a small fort of dry-stone walls with a plank gate, turf-roofed huts, ore sledges, and a lamp burning at the black tunnel mouth behind",
+  "setting": "on a high treeless fell with cloud dragging over the top, under a white-grey sky with cold drizzle",
+  "mood": "It belongs to no king and digs for nobody but itself. Something taps. Grey wet light, one lamp."
+ },
+ "site/hawk-toll": {
+  "shot": "back",
+  "subject": "a carter in a brown hood and a grey cloak halted with his ox before a toll gate of two ancient stone towers joined by a timber gallery over the road, a chain across the way and a hooded hawk perched on the gallery rail",
+  "setting": "on a paved road deep in ferny forest at dusk, one torch lit under the arch, under a deep green-blue evening sky",
+  "mood": "Whoever holds the chain this year names the toll. Torchlight under dark trees."
+ },
+ "site/fern-tower": {
+  "shot": "place",
+  "subject": "a slender ancient tower wrapped to its top in ferns and ivy, standing where a paved road runs out onto a marshy shore, with a new plank door, a rope ladder to a high window, and a boat tied at its foot",
+  "setting": "between dark forest and grey tidal marsh, under a pearl-grey morning sky with a pale sun in sea mist",
+  "mood": "Green to the top, and older than anyone's claim to it. Soft sea-mist light."
+ },
+ "site/scar-stones": {
+  "shot": "crowd",
+  "subject": "a ring of hooded figures in dark robes kneeling close together round a flat altar stone where five tall candles burn, inside a circle of jagged stones like broken teeth",
+  "setting": "on a high bare ridge of scarred rock at night, under a black sky with torn cloud and a few stars",
+  "mood": "Nobody knows who raised the stones. Everybody on this hill knows who lit the candles. Five small flames in a great dark."
+ },
+ "site/stagmead": {
+  "shot": "wide",
+  "subject": "a moated manor house with a stone tower, every lower window walled up and the drawbridge raised, a stag's antlers over the gate, torches burning along its wall, and beyond the moat a ring of dark still shapes standing in the barley",
+  "setting": "on a flat plain of rank uncut barley, under a black night sky with a low yellow moon in haze",
+  "mood": "The dead of the battle have walked this far, and wait. Torchlight, and a dull moon."
+ },
+ "site/longhold": {
+  "shot": "place",
+  "subject": "a very long low fortified manor of ochre stone, one range of many small windows under a single red-tiled roof, with a tower at each end, a moat full of water lilies, and two wool wagons standing at its gate",
+  "setting": "among flat sheep pastures and hedges, under a broad calm sky of cream cloud and pale blue",
+  "mood": "Long, low, and rich in wool, in a kingdom the Church has shut out. Calm, even daylight."
+ },
+ "site/elm-castle": {
+  "shot": "place",
+  "subject": "a small trim castle with four round towers under conical slate roofs, standing in a ring of enormous elms taller than its walls, with rooks' nests in the elms and a stone bridge over its ditch",
+  "setting": "in a clearing of green forest, with mown grass up to the ditch, under a high summer sky of clear blue with white towers of cloud",
+  "mood": "Kept up, paid for, and a little pleased with itself. Full summer light."
+ },
+ "site/chalk-barrow": {
+  "shot": "place",
+  "subject": "a great long burial mound heaped with white chalk rubble, a low doorway of three huge stones in its side with a faint gold glow far inside, a worn path leading in, and a handcart of cut stone left before it",
+  "setting": "on a grey waste of burnt heather, with thin standing stones on the skyline, under a low moonlit night sky of grey-blue cloud",
+  "mood": "The king under it lends gold, and the debt does not end when the borrower does. Moonlight on chalk."
+ },
+ "site/tarnwatch": {
+  "shot": "wide",
+  "subject": "a small grey watch fort on a grassy knoll beside a round mountain pool, its one tower roofed with new slate, its gate standing open, and a goose-girl in a blue kerchief and a grey gown driving white geese out of the ditch",
+  "setting": "beside the green terrace of an old straight road over open hills, under a fresh blue summer morning sky with cloud shadows on the slopes",
+  "mood": "Nothing to watch for but the geese, and it watches them well. Fresh morning light."
+ },
+ "site/cragpale": {
+  "shot": "wide",
+  "subject": "a palisade fort on a rocky crag with half its stakes already pulled up and stacked, the timber tower stripped to its posts, two loaded ox-carts waiting at the open gate, and one banner still flying from the stone keep",
+  "setting": "above a fast shallow river in bare brown hills, under a soft grey sky with a watery sun",
+  "mood": "The crown is giving it up, a cartload at a time. Soft grey light."
+ },
+ "site/ironwall": {
+  "shot": "place",
+  "subject": "a high wall of iron-grey stone closing a gap between two hills, its one gate shut and banded with iron, with a camp of striped red and white tents along its foot, stacked pikes, and three different banners hanging side by side above the gate",
+  "setting": "in a narrow valley of scree and thorn, with cook fires smoking, under a hard blue-black evening sky with a red band",
+  "mood": "Three kings hired the Company to hold this wall. None has paid, so none gets through. Hard evening light."
+ },
+ "site/bracken-castle": {
+  "shot": "below",
+  "subject": "a castle on a bracken-covered mound with its drawbridge raised and its gate shut, a basket on a long rope lowered from the wall for supplies, and smoky fires of green juniper burning along the battlements",
+  "setting": "above a sodden forest road where a handcart lies overturned, under a low yellow-white sky of still fog",
+  "mood": "The castellan counts the marked doors from up there, and does not come down. Fog and sour smoke."
+ },
+ "site/withywatch": {
+  "shot": "place",
+  "subject": "a watch fort raised on a mound at the end of a causeway, its palisade woven of live willow that has rooted and come into leaf, a thatched tower inside, and a ford marked with tall poles below it",
+  "setting": "in green river marsh with pollard willows, under a soft gold evening sky with long light on the water",
+  "mood": "The fence took root years ago. It is the best-kept wall in the kingdom. Soft gold evening."
+ },
+ "site/grim-priory": {
+  "shot": "place",
+  "subject": "a stern square priory of dark stone with slit windows and no ornament, a whipping post standing in the middle of its swept yard, a long row of grey habits hanging empty on pegs along the cloister wall, and one lit window",
+  "setting": "among flat harvested fields beside a pilgrim road, under a clean cold yellow dawn sky with one long bar of cloud",
+  "mood": "He flogged his thirty monks until there were none left. Very clean, very quiet, very cold light."
+ },
+ "site/elm-tower": {
+  "shot": "place",
+  "subject": "a slim old tower of mossy stone among wych elms as tall as itself, with a wooden hall leaning against its foot, an outside stair, white doves at the upper windows, and a lance with a faded pennon propped by the door",
+  "setting": "in a sunny clearing of bracken, under a soft blue autumn sky with thin gold cloud",
+  "mood": "A poor knight's whole estate, and he is fond of it. Soft autumn sun."
+ },
+ "site/cragmarch": {
+  "shot": "wide",
+  "subject": "a stone tower fort straddling a great road on a rocky ridge, its arched gate passage the only way through, a wooden beam down across the road, a guard in a rust-brown quilted coat sitting on it, and salt carts drawn up in the yard",
+  "setting": "among bare tawny hills, under a deep blue afternoon sky with high white cloud",
+  "mood": "It guards the great road, and helps itself to what uses it. Dry bright southern light."
+ },
+ "site/bone-tower": {
+  "shot": "below",
+  "subject": "a pale windowless tower of ancient white stone bleached like bone, with rows of animal skulls and long bones set in the mortar round its iron door, and a thin black smoke rising from its top",
+  "setting": "on a white salt flat cracked into plates, beside a raised causeway, under a white-hot noon sky bleached almost to yellow",
+  "mood": "Nothing lives within sight of it but whoever lit the fire. Blinding, shadowless light."
+ },
+ "site/high-keep": {
+  "shot": "below",
+  "subject": "a thin tall keep on a pinnacle of rock far above a forested gorge, reached by a stair cut in the cliff with a gate halfway up, an iron beacon cage on its roof, and wisps of cloud drifting below its walls",
+  "setting": "with snow-streaked peaks behind it, under a cold clear blue morning sky",
+  "mood": "Whatever comes over the pass, it sees first. Thin clear mountain light."
+ },
+ "site/gorse-castle": {
+  "shot": "wide",
+  "subject": "a low wide castle of tawny stone on a rise covered in flowering gorse, with a new ditch and stakes, cattle being driven in at its gate by a herdsman in a straw hat and a grey smock, and a beacon smoking on its tower",
+  "setting": "above flat wheat land, with a brown smear of smoke on the far horizon, under a red-gold evening sky with long cloud",
+  "mood": "There were riders on the road again last night. Tonight the cattle sleep inside. Red-gold light."
+ },
+ "site/wych-chain": {
+  "shot": "place",
+  "subject": "a great iron chain stretched across the mouth of a wooded inlet between two timber towers, and behind it a harbour of beached longships with striped sails and a high carved hall on a mound above them",
+  "setting": "on a forested coast with a fresh wind, under a bright stormy sky of white and deep blue cloud",
+  "mood": "The sea-king's own harbour. The chain keeps other ships out, and he would like it to keep his own in. Bright, restless light."
+ },
+ "site/yew-mile-fort": {
+  "shot": "place",
+  "subject": "a small ancient roadside fort with a huge dark yew tree grown up through its middle and out over its walls, a tidy new gate under the old arch, a mule tethered outside, and a keeper's lamp hanging in the gateway",
+  "setting": "beside a paved road through warm southern oak wood, under a mellow gold late-afternoon sky",
+  "mood": "The yew is older than the fort and will outlast its keeper. Mellow gold light."
+ },
+ "site/iron-ring": {
+  "shot": "wide",
+  "subject": "a hill of grey cinders ringed by leaning black stones, with a breastwork of burnt beams and rubble between the stones, a charred banner pole on the summit, and a few men in ash-grey cloaks standing watch round one small fire",
+  "setting": "above a burned country of ash and black stumps reaching to the horizon, under a dull ochre evening sky streaked with ash",
+  "mood": "He holds a county of ash with nine men, and holds it well. Dull yellow light."
+ },
+ "site/fern-lodge": {
+  "shot": "wide",
+  "subject": "a long low lodge of logs with a turf roof green with ferns, crossed carved beams at its gables, round shields hung along the wall, a fenced yard, and a big man in a blue tunic splitting wood at the door",
+  "setting": "in a clearing of elm forest thick with fern, under a cool green-white morning sky with sea mist",
+  "mood": "A raider's hall turned hunting lodge, and very nearly peaceful. Cool misty morning."
+ },
+ "site/sableminster": {
+  "shot": "place",
+  "subject": "a great minster church of black stone with two square towers and a gilded cross on its gable, a walled close of canons' houses round it, a strong gate with its wicket open, and white doves on the dark roofs",
+  "setting": "among orchards and pale wheat on a sunny southern plain, under a warm deep blue afternoon sky with a few gold-edged clouds",
+  "mood": "Black stone in bright country, and richer than it looks. Warm afternoon sun."
+ },
+ "site/eagle-priory": {
+  "shot": "crowd",
+  "subject": "a long thin line of pilgrims in black hoods and cloaks climbing a rocky hill to the gate of a fire-blackened priory, its church roof burnt off, its cracked tower still standing, and a palisade of charred beams round it",
+  "setting": "on a road worn deep into ashy ground, under a brown-violet dusk sky with ash on the wind",
+  "mood": "The shrine burned, and still they walk to it, in black. Low dusk, no lights."
+ },
+ "site/broomhold": {
+  "shot": "place",
+  "subject": "a stronghold of pale gold stone on a low headland yellow with broom, with a round sea tower, red-tiled roofs inside the wall, a long stone bridge leading to its gate, and a blue and white banner",
+  "setting": "above a calm blue bay with small sails, under a brilliant clear southern morning sky of deep blue",
+  "mood": "The one seat in the realm with nothing yet to complain of. Clear warm morning."
+ },
+ "site/birch-tower": {
+  "shot": "below",
+  "subject": "a square tower of ancient stone with its upper half rebuilt in pale birch logs, a timber gallery of birch poles round the top, a ladder drawn up to a door high in the wall, and a single shuttered window showing a crack of light",
+  "setting": "in a stand of white birches on a broken paved road, under a clear lilac dusk sky with a rising yellow moon",
+  "mood": "The ladder goes up at dusk, and nobody is at home until morning. Lilac twilight, pale trunks."
+ },
+ "site/gall-steading": {
+  "shot": "wide",
+  "subject": "a fortified hilltop farmstead of honey-coloured stone with a tower porch, a high fence of split oak pales round its yard, shed antlers racked along the barn wall, and a forester in a green hood and a brown jerkin at the gate",
+  "setting": "above hazel woods turning gold, with deer grazing on the slope, under a clear cool October sky of pale blue",
+  "mood": "Every deer in the chase is known here by sight, and every poacher. Clear autumn light."
+ },
+ "site/holl-steading": {
+  "shot": "through",
+  "subject": "a stockaded farmstead sunk in a deep wooded hollow, its log hall and barns roofed with bark, a lookout platform high in a great oak above it reached by a rope ladder, and a hawk sitting on the gatepost",
+  "setting": "seen from the hollow's rim between dark trunks, in dense green southern forest, under a hot white-blue noon sky glimpsed through the leaves",
+  "mood": "Built by men who did not mean to be found. Green shade, bright gaps."
+ },
+ "site/eel-landing": {
+  "shot": "place",
+  "subject": "a strong house of black tarred timber on a mound of grey mud above a ferry landing, with a palisade of old ship's planks, a watch platform, two flat ferry boats chained to posts under its wall, and eel baskets hanging from the eaves",
+  "setting": "on a wide tidal reach among mudbanks and reeds, under a hot hazy white sky with a pale yellow sun",
+  "mood": "Both ferries land here, so both pay here. Hazy, heavy, low-tide light."
+ }
+}

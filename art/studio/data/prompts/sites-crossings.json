@@ -1,0 +1,134 @@
+{
+ "site/white-ice": {
+  "shot": "place",
+  "subject": "a narrow strait of dead-white ice between two high bluffs of snow and black rock, crossed by a line of tall marker poles each topped with a horse skull, with a single sledge track running down the middle",
+  "setting": "with low burial cairns along both shores, in thin blowing snow, under a huge white-grey winter sky with a pale ring round the sun",
+  "mood": "Four days over the ice, between the mounds of the old dead. White, flat, soundless light."
+ },
+ "site/ice-crossing": {
+  "shot": "back",
+  "subject": "a traveller in a grey fur cloak and hood leading a shaggy pony and a loaded sledge out onto lake ice, toward a narrow gap between two dark rocky headlands, along a line of tall beacon poles",
+  "setting": "with wind-blown snow snaking over the ice, under a cold yellow winter sunset sky with long blue cloud",
+  "mood": "The lake is the road until spring, and spring has a say. Low yellow light on ice."
+ },
+ "site/rime-crossing": {
+  "shot": "place",
+  "subject": "a line of tall beacon poles furred thick with white rime, leading across lake ice through a gap between two frozen cliffs hung with icicles, with a small fire-basket burning on the nearest pole and a crack of black open water beside the way",
+  "setting": "in freezing fog at dawn, under a dim rose-grey winter sky",
+  "mood": "There is more ice each year, and it is the only road. Dim pink fog, one small fire."
+ },
+ "site/hoar-crossing": {
+  "shot": "wide",
+  "subject": "a frozen sea inlet crossed by a track marked with spruce branches stuck in the ice, passing between two low white headlands, with a timber guard tower on the near point and a sentry in a grey cloak beside a small fire on the ice",
+  "setting": "on a flat shore of reeds stiff with hoar frost, under a clear hard pale blue winter morning sky with a low white sun",
+  "mood": "The garrison takes its toll even on frozen water. Hard bright frost."
+ },
+ "site/wych-boat": {
+  "shot": "wide",
+  "subject": "a broad heavy ferry boat of dark elm planks with a square sail of patched brown cloth, lying at a log jetty, a ferry master in a tarred coat and a fur cap at the steering oar, and a rack of spears on the jetty",
+  "setting": "on a cold grey firth with ice along the shore and pine forest behind, under a low pewter sky with sleet over the water",
+  "mood": "Four days of cold water, and the garrison counts who boards. Grey sleet light."
+ },
+ "site/snow-gap": {
+  "shot": "below",
+  "subject": "a deep gap choked with snow high between two white peaks, a cold iron fire-basket standing unlit on a pole at its mouth, and a single line of wolf tracks coming down the drifts from it",
+  "setting": "with snow smoking off the ridges in the wind, under a dark steel-blue evening sky with a thin moon",
+  "mood": "When the watch fires went out, the wolves came in this way. Blue cold, and no fire."
+ },
+ "site/rime-gate": {
+  "shot": "wide",
+  "subject": "a train of three pack ponies led by a drover in a red hood and a sheepskin coat, climbing a track between two tall rock pillars white with rime that stand like gateposts, with a small stone hut and its smoke beside them",
+  "setting": "high above the tree line, with dark pine forest far below, under a bright cold blue noon sky with ice glitter in the air",
+  "mood": "The market's back door to the north, open on fine days. Bright frost and thin air."
+ },
+ "site/withy-crossing": {
+  "shot": "wide",
+  "subject": "a causeway of bundled willow rods laid over marsh to a ferry stage, a flat boat on a rope waiting there, and under a thatched shelter a king's officer in a dark blue coat and a black cap sitting at a table with a strongbox",
+  "setting": "among willow beds and brown marsh water, under a soft grey sky with a white sun",
+  "mood": "The king's man sits at the ferry all day, and pays well to know what is carried over. Soft grey light."
+ },
+ "site/mire-ferry": {
+  "shot": "place",
+  "subject": "a flat black ferry boat waiting at the end of a plank walk over black mire, its thick guide rope sagging away into fog, and on the last plank a leather purse of silver coins left lying untouched",
+  "setting": "in a wide marsh at dusk, under a dim green-grey sky with heavy fog",
+  "mood": "He does not take coin. He asks for a day you remember, and keeps it. Dim fog."
+ },
+ "site/sorrow-ferry": {
+  "shot": "wide",
+  "subject": "a big flat ferry carrying a wagon and two oxen across a very broad brown river, hauled along a thick rope by two ferrymen in grey smocks and straw hats, with the far bank low and blue",
+  "setting": "between low heathery banks with sand martins over the water, under a wide warm sky of gold afternoon cloud",
+  "mood": "A wide slow river with a sad name, and a good-tempered ferry. Warm gold afternoon."
+ },
+ "site/kettle-bridge": {
+  "shot": "wide",
+  "subject": "a broad old stone bridge of five low arches carrying a great road over a slow river, with a tiny chapel built out on its middle pier, a cart loaded with cabbages crossing, and a carter in a blue hood walking at the ox's head",
+  "setting": "in rich flat farmland with willows and a far church tower, under a pleasant blue and white morning sky",
+  "mood": "A day from the bishop's city, and busy on market mornings. Easy, open daylight."
+ },
+ "site/old-gap": {
+  "shot": "place",
+  "subject": "a low grassy saddle between two steep green hills, barred by an old turf rampart with one gap where the track goes through, rotted stakes leaning along it, and a cairn of stones topped with a rusted helmet",
+  "setting": "with a long grey lake shining far below, under a clean windy sky of white cloud and washed blue",
+  "mood": "Held for a day, six years ago, at some cost. Sheep use it now. High windy light."
+ },
+ "site/lych-stair": {
+  "shot": "below",
+  "subject": "a steep stair of rough stone steps climbing a rocky gully to a notch on the skyline, with two bearers in dark cloaks and hoods carrying a pale wooden coffin up it, and small cairns at every turn",
+  "setting": "on a bare grey hillside with ravens on the rocks, under a heavy purple-grey sky with sleet",
+  "mood": "The kingdom's dead go up it in coffins, to be buried where a priest may. Sleet on grey stone."
+ },
+ "site/hild-stair": {
+  "shot": "through",
+  "subject": "a steep stair hewn by miners up a dark cliff to a notch of sky, with a chain for a handrail, and at its foot a small shrine niche holding a carved woman saint with a lamp and a real flame burning before her",
+  "setting": "seen from the mouth of an old mine level, on a high bare fell, under a deep blue dusk sky with the last light on the notch",
+  "mood": "The miners' saint went down after them once, with a lamp. They keep one lit for the way up. Blue dusk, one flame."
+ },
+ "site/stag-stair": {
+  "shot": "below",
+  "subject": "a broad ancient stair of worn stone steps climbing between two crags to a broken arch on the skyline, with fallen statues of stags lying at its foot and grass growing in the joints",
+  "setting": "on high moorland, with cloud pouring through the arch, under a cold gold evening sky behind black crags",
+  "mood": "A high king's road once. Not much comes down it now that you would wish to meet. Cold gold light behind the arch."
+ },
+ "site/coldwater-bridge": {
+  "shot": "place",
+  "subject": "a long ancient bridge of many narrow arches over a wide grey river, with a stone toll gate and its wooden bar at the near end, and at the middle of the span a second barrier of overturned carts with a fire burning behind it",
+  "setting": "on a salt-white waste with a raised causeway running up to it, under a harsh pale yellow evening sky with wind and dust",
+  "mood": "The king's toll ends in the middle of the bridge. Another man's begins there. Harsh yellow light on cold water."
+ },
+ "site/lych-gate": {
+  "shot": "place",
+  "subject": "a deep straight cutting hewn through a mountain ridge by ancient road-builders, its sheer walls still tool-marked, with a great worn stone arch spanning it at the summit and the paved way running through underneath",
+  "setting": "on a high green ridge with sheep and distant blue hills, under a fine clear summer evening sky of gold and pale blue",
+  "mood": "Cut by an empire nobody remembers, and still the easiest way over. Clear gold evening."
+ },
+ "site/fen-crossing": {
+  "shot": "wide",
+  "subject": "a toll-keeper's hut on stilts beside a ferry stage, its door hanging open, a frayed rope swinging from the gable beam, and a flat ferry boat waiting below with a raider in a red cap and a mail shirt leaning on its pole",
+  "setting": "in a green fen of reeds and channels near the sea, under a bright hard blue sky with small fast clouds",
+  "mood": "They hanged the toll-keeper. The toll is the same. They only wanted the box. Bright, careless light."
+ },
+ "site/raven-stair": {
+  "shot": "wide",
+  "subject": "a stair of steps cut in a black cliff, with a resting ledge at every turn, and on it a guide in a dark hood with a shuttered lantern leading a priest in a grey cloak on a mule, and ravens on the crags above",
+  "setting": "high above a forested valley with a town's few lights far below, under a deep blue night sky with a half moon and torn cloud",
+  "mood": "Smugglers bring priests in this way, by night, for a kingdom that may not have them. One small lantern."
+ },
+ "site/oak-crossing": {
+  "shot": "place",
+  "subject": "an ancient landing of great stone slabs under a huge old oak whose roots have lifted them, with a broad ferry boat tied to an old bronze ring, its sail furled, and a lantern hung from the lowest bough",
+  "setting": "on a warm wooded shore of clear green water, under a soft blue summer afternoon sky with high haze",
+  "mood": "The old landing still serves, three days by water from the other side. Drowsy blue afternoon."
+ },
+ "site/mourn-boat": {
+  "shot": "wide",
+  "subject": "a long black-tarred ferry boat with a single dark sail pulling away from a shingle landing, a few passengers in dark grey cloaks sitting silent amidships and a steersman in a black hood standing at the stern",
+  "setting": "on a wide ash-grey reach of flat water with the far shore a thin line, under a violet-grey evening sky with a low orange streak",
+  "mood": "The fare is not coin, and nobody talks on the way over. Violet dusk on grey water."
+ },
+ "site/holl-ferry": {
+  "shot": "through",
+  "subject": "a tubby ferry boat with a patched ochre sail moored at a log jetty in a hidden creek, a boatman in a faded green tunic and a straw hat coiling rope on the jetty, and bright open water beyond the creek mouth",
+  "setting": "seen from the dark under overhanging forest oaks, on a hot southern shore, under a blazing blue noon sky with white haze over the sea",
+  "mood": "Three days by water to the other landing, and no questions at either end. Shade, then glare."
+ }
+}
