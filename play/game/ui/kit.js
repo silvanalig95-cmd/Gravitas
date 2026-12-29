@@ -116,6 +116,23 @@ HUE['s-loft'] = 'loft';   // the Fencing Loft
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
+// ---- the twelve laws of the land: one symbol for each kind of land, named law-<kind> (Kit.icon('law-ice-road')). They are drawn by the rules of the family above:
+// a solid shape on the field of 16, one idea each, nothing thinner than 1.2. Kit.lawPaths holds the same drawings as plain paths, for the map, which draws on a canvas.
+const LAW_PATHS = {
+  'ice-road': ['M1.5 2H14.5V4.4H13.5L12.2 10.2 10.9 4.4H9.5L8 14.6 6.5 4.4H5.1L3.8 10.2 2.5 4.4H1.5Z'],                                                    // icicles under an edge: cold hands
+  garrison: ['M1.6 2.6H5.2V10.2L3.4 13.4 1.6 10.2Z', 'M6.2 2.6H9.8V10.2L8 13.4 6.2 10.2Z', 'M10.8 2.6H14.4V10.2L12.6 13.4 10.8 10.2Z'],                   // three shields side by side: in the line
+  battlefield: ['M7.2 1.2H8.8V14.8H7.2Z', 'M8.8 5.3C10.6 5.1 12.1 4.1 13.1 2.3C15.5 5.1 15.5 8.7 13.1 11.5C12.1 9.7 10.6 8.7 8.8 8.5Z', 'M7.2 5.3C5.4 5.1 3.9 4.1 2.9 2.3C.5 5.1 .5 8.7 2.9 11.5C3.9 9.7 5.4 8.7 7.2 8.5Z'],   // a war axe with two blades: no quarter
+  heath: ['M3.4 9.4a4.6 4.6 0 0 1 9.2 0Z', 'M1 10.6H15V12.3H1Z', 'M4 13.4H12V14.7H4Z'],                                                                  // a low sun over flat land: open ground
+  'market-town': ['M7.3 1.6H8.7V3H14V4.4H8.7V12.6H11V14.2H5V12.6H7.3V4.4H2V3H7.3Z', 'M1.2 8.2H5.8A2.3 2.3 0 0 1 1.2 8.2Z', 'M10.2 8.2H14.8A2.3 2.3 0 0 1 10.2 8.2Z', 'M2.9 4.4H4.1V8.2H2.9Z', 'M11.9 4.4H13.1V8.2H11.9Z'],   // scales: the peace of the market
+  mine: ['M.8 8.6C2.4 3 13.6 3 15.2 8.6L13.3 8.9C11.8 5.6 4.2 5.6 2.7 8.9Z', 'M7.1 4.6H8.9V14.6H7.1Z'],                                                  // a pick: deeper
+  catacomb: ['M.6 6.6L1.9 5.8C3.7 8.4 5.8 9.6 8 9.6S12.3 8.4 14.1 5.8L15.4 6.6C13.3 9.8 10.8 11.3 8 11.3S2.7 9.8.6 6.6Z', 'M7.3 11.9H8.7V14.6H7.3Z', 'M3.5 10.6L4.8 11.3 3.6 13.6 2.3 12.9Z', 'M12.5 10.6L13.7 12.9 12.4 13.6 11.2 11.3Z'],   // a closed eye: tread softly
+  ferry: ['M1.2 9.2H14.8L12.4 13.8H3.6Z', 'M7.2 1.6H8.6V8.2H7.2Z', 'M9.4 2.2L13.2 4.4 9.4 6.6Z'],                                                        // a boat: the fare
+  'old-road': ['M4.4 14.6V5.6A3.6 3.6 0 0 1 11.6 5.6V14.6ZM6.4 6.6V8H9.6V6.6ZM6.4 9.4V10.8H9.6V9.4Z', 'M2 13.2H14V14.6H2Z'],                              // a milestone: the long march
+  'fallen-hall': ['M3.2 14.4V6.6A4.8 4.8 0 0 1 12.8 6.6V14.4H9.4V11.4H6.6V14.4ZM5 6.4V7.9H11V6.4Z'],                                                     // a helm: the one who is left
+  'pilgrim-road': ['M7.1 1.4H8.9V4.2H11.8V6H8.9V11.4H7.1V6H4.2V4.2H7.1Z', 'M4.6 11.4H11.4V12.9H13V14.6H3V12.9H4.6Z'],                                    // a wayside cross on its steps: the pilgrim road
+  'standing-stones': ['M3.2 7.4H6V14.6H3.2Z', 'M10 6.4H12.8V14.6H10Z', 'M1.8 4.6L13.6 1.6 14.2 3.9 2.4 6.9Z'] };                                         // two stones, and the lintel slipped: nothing where it was
+for (const k of Object.keys(LAW_PATHS)) ICONS['law-' + k] = F(...LAW_PATHS[k]);
+
 // ---------------------------------------------------------------------------------------------------------------- the glossary
 // Every rule word is explained in one place: data/glossary.js. A page teaches the kit those words once, Kit.learn(DATA.glossary), and the
 // kit shows them. The kit holds no explanation of its own: only the symbol for a word whose entry names none, and other spellings of a word.
@@ -723,6 +740,7 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
 
 const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
   TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
+api.lawPaths = LAW_PATHS;   // the symbols of the laws of the land as plain paths (the map draws them on its canvas)
 // ---------------------------------------------------------------------------------------------------------------- the kinds of place
 // One sign for every kind of site and of service, the same on the map and in every list: Kit.kind('healer') beside "A healer" in a town, in the
 // map's panel, in a line that counts kinds. kind: [its drawing, its tone]. A drawing is the name of a symbol above, or the map's own shape on a field

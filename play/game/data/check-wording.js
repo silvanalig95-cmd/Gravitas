@@ -41,7 +41,7 @@ const each = (group, list, fields) => { for (const [id, o] of list) for (const f
 each('foes', Object.entries(DATA.foes), ['habit', 'twist', 'plays', 'rule', 'yields']);
 each('schools', Object.entries(DATA.schools), ['plays', 'beats', 'rule']);
 each('heroes', Object.entries(DATA.heroes), ['hard', 'plays']);
-each('places', Object.entries(DATA.places), ['law', 'twist', 'hint', o => (o.locations || []).map((l, i) => ['locations[' + i + '].holds', l.holds])]);
+each('places', Object.entries(DATA.places), ['law', 'twist', 'hint', 'lawShort', 'lawFight', 'twistFight', 'twistFightElse', o => (o.locations || []).map((l, i) => ['locations[' + i + '].holds', l.holds])]);
 each('services', Object.entries(DATA.services), [o => (o.offers || []).map((x, i) => ['offers[' + i + '].text', x.text])]);
 each('gear', Object.entries(DATA.gear), ['text']); each('followers', Object.entries(DATA.followers), ['text', 'later']); each('traits', Object.entries(DATA.traits), ['text']);
 each('terms', DATA.terms.map(t => [t.id, t]), ['rule']);

@@ -56,6 +56,9 @@ name plate that opens the card on hover, `Kit.cardInfo(ref, S, opts)` what a car
 - `Kit.icon(name, cls)`: an inline SVG that takes the colour of its text. Names are the keys of `Kit.icons` (body, guard, effort, nerve,
   coin, hex, bleed, fear, weak, armour, counter, wound, fight, trick, companion, burden, pile, law, hourglass, and more). Add to
   `Kit.icons` to have more.
+- The twelve laws of the land have a symbol each, named `law-<kind of land>` (`Kit.icon('law-ice-road')`): icicles, three shields, a war
+  axe, a low sun, scales, a pick, a closed eye, a boat, a milestone, a helm, a wayside cross, two stones with the lintel slipped.
+  `Kit.lawPaths[kind]` holds the same drawings as plain paths on a field of 16, for the map, which draws them on its canvas.
 - `Kit.kind(name, cls)`: the sign of a kind of place or service (healer, rest, trader, smith, trainer, shrine, fight, elite, lord, cache,
   event, door, village, town, city, bridge, ford, ferry, pass, board, camp), in the tone the map gives that kind. `Kit.kinds` is the one
   table of these signs: the map draws from it, and the run screens set the sign beside the label of a service (“A healer”), into the
@@ -144,7 +147,8 @@ const view = FightView.mount(element, S, {
   art: (kind, id) => address or null,      // as for Kit.config
   you: { name, fig },                      // your name and figure id
   place: { name, art, src, w, h, dusk },   // the place and its background picture: a picture id for art('place', id), or an address
-  terms: { name, rule },                   // the law of the place in words; without it the screen words S.fight.terms itself
+  terms: { name, rule },                   // a condition on this fight in words; without it the screen words S.fight.terms itself
+  law: () => Run.lawNow(S),                // the law of the land in this fight (see below); left out, the screen asks the run itself
   fast: false                              // no animation
 });
 ```
@@ -161,8 +165,22 @@ card, `E` or the space bar ends the round, `N` steels yourself, `Esc` closes a s
 
 Things that give way when there is no room, so that nothing lies across anything else:
 
-- The law of the place stands in full where there is room above your figure; otherwise only its name stands there and the text opens
-  from it.
+- The law of the land stands in the top bar, in the middle, in words that need no hovering: the symbol of the law (`Kit.icon('law-<kind>')`),
+  its name, one line on what it does in this fight (`lawFight` in `data/places.js`), and the count the law keeps (Wake and its next step, the
+  level of the mine, the round of three against the Revenant Knight, the Guard brought in on the old road, the Health paid on the pilgrim
+  road). In the fight against the lord of the land the lord's clause stands under it in the same way (`twistFight`). Where the clause
+  changes the law itself (the ice road, the standing stones, the fallen hall) only the clause stands there. A law that does nothing in
+  the fight shows nothing. The data is `Run.lawNow(S)`: `{ icon, name, land, fight, lord, tally: [{ label, n, of, note }], keys, boss }`.
+  The name of the place then stands at the left, after the round (a long name in 2 lines; in a narrow window the left end keeps the room
+  the name needs and the law stands a little right of the middle), and the right end of the bar stays free: a voice line may stand there
+  (one that would lie across the law is set in one line to the right of the law, or else across the foot of the enemy's picture). A fight that the run did not open (no
+  `S.ctx`, as on the trial page) shows no law unless `o.law` gives one. The bar is 50 high with a law in it and never reaches the enemy's cards:
+  in a low window, where those stand higher, two rows are set closer (`.gv-law.tight`). The bar carries the class `lawtop` (not `law`,
+  which is the kit's framed block).
+- Under "Answered in kind" each attack card in your hand carries the Health it costs you (a red plate with a heart on its upper edge):
+  the top bar gets the class `pen1` to `pen3` from `terms.penance`, and fight-view.css draws the plate on `.card.t-attack`.
+- The block beside your figure (`.gv-terms`) now holds only what the law does not say: a condition of the site ("The chosen ground"), or
+  terms that no land has set. The terms the law has set (`lawNow().keys`) are left out of it.
 - The forecast (what the round would cost you) is shown in full where it stays clear of the hand. Otherwise the coming rounds become
   one underlined line that opens the list, and after that the words say only what the numbers do not.
 - A name longer than its place is set smaller.
@@ -229,3 +247,25 @@ On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswa
 - **A follower who left** stands in the list of what happened with the mark “Left you”.
 - **Days of a way.** The map panel and the map show the days a way takes this character (`mapView.days = e => Run.daysOf(S, e)`), so a mount or a guide is seen before the way is chosen.
 - **A service with six offers** draws its rows closer (`.rv-sheet.shop:has(.offers > .offer:nth-child(6))`), so the sheet fits a 1920x1080 window; at 1600x900 it scrolls, as a service with five offers and a choice of cards already did.
+
+## The law of the land on the map screens (map-view.js, run-view.js)
+
+- **On the map.** The symbol of its law stands before the name of every land (map-view.js, the block "the laws of the lands", which lies
+  over `letter()` and `names()`). "Laws" beside "Realms" (key L, `view.laws(on)`, `view.lawMode`) marks every land the player knows of
+  with the symbol of its law in a disc, also far out where no land is named, and lists the laws at the right: symbol, name, kind of
+  land, one line. The list shows the law you stand under, and in a window under 1000 high it is set closer so that all twelve stand in it
+  without scrolling (the scale of a day's journey gives way to it). Laws and Realms are not on at the same time. The words come from
+  `o.lawWords` or `view.lawWords` (`{ kind: { name, lawName, lawShort } }`), else from `Run.D.places`.
+- **On a way.** In the panel's list of ways, a way into a land under another law carries that law's symbol and "Law changes: <name>".
+- **On arrival.** When the land you enter has another law than the land you left, the block of the law in the panel is framed in gold and
+  says "A different law holds here", and the law in the strip is set in gold, for as long as you stand at the site where you entered
+  (run-view.js, `lawFresh`). No sheet opens.
+- **Counts.** The block of the law in the panel holds what the law counts (`Run.lawNow(S).tally`): Wake with what it does now and when
+  the next step comes, the Health the Revenant Knight has left as a bar and the fights so far, the deepest level of the mine, the price
+  to skip the next fight in a market town, the Guard and the piles kept on the old road, the cards paid as fares.
+- **Where you stand.** The strip has one block for it: "You stand in", the land, its law with its symbol (the whole law opens from it),
+  and the realm with its colour, its ruler, and your Favour. Side by side where the strip has room beside the panel; one under the other
+  (land, law, realm and Favour; the ruler opens from the name of the realm) where it has not. The map's own "You stand in" box
+  (`.mv-where`, map-roads.js) is not shown in the game (`.rv-map .mv-where` in run-view.css); the crossing of a border is still said
+  for a moment in the middle of the map.
+

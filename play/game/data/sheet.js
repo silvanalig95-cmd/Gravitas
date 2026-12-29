@@ -440,7 +440,7 @@ const SERVICES = byId('Service', [
   { id: 'station-of-the-stone', name: 'The Station of the Stone', who: null, line: 'A stone the size of a child, worn where the hands go.',
     offers: [{ label: 'Carry the stone', text: 'Costs no **coin**\n**Health** [-8]\n> _With Might 3 or more:_ **Health** [-4] instead\n**Maximum Health** [+4]\n**Health** [+4]', price: 0, need: { body: 8 }, fx: [['test', 'might', 3, [['body', -4]], [['body', -8]]], ['max', 4]], once: true },
       lift('Leave a sin under it', 'guilt', 'Guilt', 6), heal('Water from the monk', 6, 5), hire('The priest shuts his book', 'hedge-priest', 'The Hedge-Priest', 18)],
-    wants: 'Blood given at this station counts double for the law of the road. In run.js as it stands that would be [["body", -4], ["var", "blood", 2]], answered only when the shrine is won.' },
+    wants: 'Nothing of the law of the road: under the earlier law, blood given at this station counted double. The law now in force (your attacks hit harder, each attack card costs you Health) keeps no such count.' },
   { id: 'waystation', name: 'The Waystation', who: null, line: 'Four walls and most of a roof. The well still draws.',
     offers: [heal('A night under what roof there is', 10, 8, { once: true }), wound('A Wound bound', 14), nerve('An hour by the well', 5)],
     wants: 'For 4 coin the deck is gathered and shuffled: the next fight on this road starts with every card back in the draw pile. The old road’s law already has the deed (gather); an offer needs a way to call it.' },

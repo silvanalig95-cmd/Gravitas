@@ -332,6 +332,27 @@
 /* In a run: the personal name, and what the character is after it in small letters. */
 .t-name .what { font: italic 400 .82em/1.1 'Spectral', serif; letter-spacing: .01em; text-transform: none; color: var(--muted); }
 .rv-side .who .what { display: block; margin-top: 3px; font-size: 14px; }
+/* Where you stand, in the strip: the land and its law, and the realm with its colour, its ruler, and your favour (run-view.js, "where you stand").
+   The map's own box for it is not shown in the game. */
+.rv-map .mv-where { display: none; }
+.rv-strip .swhere { display: grid; grid-auto-flow: column; align-items: center; gap: 16px; padding: 0 2px 0 14px; border-left: 1px solid var(--line); min-width: 0; }
+.rv-strip .swhere > div { display: grid; align-content: center; gap: 5px; min-width: 0; } .rv-strip .sw-land { max-width: 224px; } .rv-strip .sw-realm { max-width: 250px; padding-left: 16px; border-left: 1px solid var(--line); align-self: stretch; }
+.rv-strip .swhere .t-label { color: var(--acc); }
+.rv-strip .sw-name { display: flex; align-items: center; gap: 8px; font: 600 14.5px/1.2 'Cinzel', serif; letter-spacing: .03em; color: var(--title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rv-strip .sw-name > span { overflow: hidden; text-overflow: ellipsis; }
+.rv-strip .sw-name .chip { flex: none; width: 10px; height: 16px; box-shadow: inset 0 0 0 1px rgba(7, 9, 12, .7), 0 0 0 1px var(--accd); } .rv-strip .sw-name .chip.none { background: repeating-linear-gradient(135deg, #2a2f38 0 3px, #14171c 3px 6px); }
+.rv-strip .sw-law { display: inline-flex; align-items: center; gap: 7px; justify-self: start; max-width: 100%; font: 600 14px/1.25 'Spectral', serif; color: var(--text); white-space: nowrap; border-bottom: 1px dotted var(--accd); cursor: help; } .rv-strip .sw-law .ic { font-size: 17px; color: var(--acc2); flex: none; }
+.rv-strip .sw-law.new { padding: 1px 8px 1px 6px; margin-left: -6px; color: #14171c; background: var(--acc2); border-bottom-color: transparent; } .rv-strip .sw-law.new .ic { color: #14171c; }
+.rv-strip .sw-ruler { display: flex; gap: 6px; font: italic 400 13.5px/1.25 'Spectral', serif; color: var(--muted); white-space: nowrap; overflow: hidden; } .rv-strip .sw-ruler i { overflow: hidden; text-overflow: ellipsis; } .rv-strip .sw-ruler em { flex: none; font-style: normal; color: var(--text); } .rv-strip .sw-ruler i:not(:empty) + em::before { content: '· '; color: var(--dim); }
+.rv-strip .swhere.stack { grid-auto-flow: row; gap: 5px; align-content: center; width: 252px; } .rv-strip .swhere.stack > div { max-width: none; }
+.rv-strip .swhere.stack .sw-realm { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; align-self: auto; } .rv-strip .swhere.stack .sw-realm .t-label, .rv-strip .swhere.stack .sw-ruler i { display: none; } .rv-strip .swhere.stack .sw-realm .sw-name { font-size: 12px; letter-spacing: .05em; } .rv-strip .swhere.stack .sw-ruler { flex: none; }
+.rv-strip .sw-name .term { border-bottom: 0; cursor: help; }
+/* the counts a law keeps, in the block of the law in the panel; and a law that is new to you */
+.rv-tally { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); display: grid; gap: 7px; }
+.rv-tally .tl { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: baseline; } .rv-tally .tl > span { color: var(--muted); font-size: 14px; } .rv-tally .tl > b { font: 600 17px/1 var(--numf, 'Cinzel', serif); color: var(--title); } .rv-tally .tl > b i { font: 400 13px 'Spectral', serif; font-style: normal; color: var(--muted); }
+.rv-tally .tl > u { grid-column: 1 / -1; display: block; height: 7px; margin-top: 5px; background: #0b0d10; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; } .rv-tally .tl > u s { display: block; height: 100%; background: linear-gradient(#b5463c, #7c2a25); }
+.rv-tally .tl > p { grid-column: 1 / -1; margin: 3px 0 0; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
+.rv-lawnew { margin: 7px 0 2px; padding: 4px 9px 3px; font: 600 10.5px/1.2 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: #14171c; background: var(--acc2); justify-self: start; display: inline-block; }
+.mv-law:has(.rv-lawnew) { border-color: var(--acc2); border-left-width: 3px; box-shadow: 0 0 0 1px rgba(214, 178, 110, .25), 0 0 22px rgba(214, 178, 110, .16); }
 
 /* ==== CHOICES SIDE BY SIDE ====
    The choices of an event stand next to each other as rectangles that share the sheet's width, not as rows below each other. Up to four

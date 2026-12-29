@@ -658,15 +658,11 @@ const LAND = {
     do: { bought(S) { const v = landVars(S); v.bought = (v.bought || 0) + 1; if (S.map.busy) S.map.busy.free = true; },
       closing(S) { const g = drawGear(S, { n: 1, tier: [0, 2] })[0], c = drawCards(S, { n: 2 }), offers = c.map(x => ({ ware: 'card', id: x.id, price: Math.ceil(cardPrice(x) / 2), once: true })).concat(g ? [{ ware: 'gear', id: g, price: Math.ceil(gearPrice(g) / 2), once: true }] : []);
         push(S, { kind: 'shop', title: 'The closing bell', line: 'Each thing here costs half its usual price.', offers }); } } },
-  'pilgrim-road': { init(S, v) { Object.assign(v, { coin: 0, blood: 0, cards: 0, stations: 0, left: 0 }); },
-    went(S) { const v = landVars(S), l = S.map.lands[landAt(S).id]; if (l.lordDown) return; v.stations++; push(S, { kind: 'event', title: 'The station', text: 'You pass a station of the road. What you leave here is repaid when you win the fight at the seat of this land’s lord. If you have left something at every station, the lord plays no card in round 1.', options: [
-      opt('Leave coin', 'When you are repaid, 1 Wound is removed from your deck for every 8 coin left.', [['coin', -8], ['var', 'coin', 1], ['var', 'left', 1]], 'The coin drops a long way before it lands.', { need: { coin: 8 } }),
-      opt('Leave blood', 'When you are repaid, your maximum Health rises by 1 for every 4 Health given.', [['body', -4], ['var', 'blood', 1], ['var', 'left', 1]], 'The stone is dark where others have done the same.'),
-      opt('Lay down a card', 'When you are repaid, you are offered 3 better cards for each card laid down, and may add 1 of them to your deck.', [['remove', { n: 1 }], ['var', 'cards', 1], ['var', 'left', 1]], 'You leave it face down in the niche.', { need: { card: {} } }),
-      opt('Leave nothing', 'The lord of this land has 6 more Health for each station where you leave nothing (36 at most).', [], 'The saint is used to it.')] }); },
-    terms(S, n, t) { const v = landVars(S); if (n.type === 'boss') { t.extraBody = Math.min(36, 6 * Math.max(0, v.stations - v.left)); if (v.stations && v.left >= v.stations) t.idle = 1; } },
-    after(S, F, how, c, out) { const v = landVars(S); if (c.kind !== 'boss' || !won(how)) return; if (v.coin) mend(S, 'wound', v.coin, out); if (v.blood) apply(S, [['max', v.blood]], out); for (let i = 0; i < v.cards; i++) apply(S, [['cards', { tier: [1, 3], lift: 1, title: 'The shrine answers' }]], out); },
-    parting(S) { return { text: 'The shrine has answered. You may keep the vigil: a night awake on the stones before it.', options: [opt('Keep the vigil', 'You cannot be healed until you have won your next fight.', [['upgrade', { n: 1 }], ['carry', 'noHeal', true]], 'Cold, and long, and you are better for it.'), opt('Sleep', null, [], 'You sleep like the dead, which is a kind of prayer.')] }; } },
+  // Answered in kind: each of your attacks deals EDGE more damage, and each attack card you play costs you COST Health (fight.js: terms.edge, terms.penance).
+  // The lord is under the same law, and pays more for it. A run saved under the earlier law of this land (stations) keeps what it counted in vars: nothing reads it.
+  'pilgrim-road': { edge: 3, cost: 1, lordCost: 3,
+    terms(S, n, t) { const L = LAND['pilgrim-road']; t.edge = (t.edge || 0) + L.edge; t.penance = L.cost; if (L.once) t.penanceOnce = true; if (n.type === 'boss') { t.extraHit = (t.extraHit || 0) + L.edge; t.foePenance = L.lordCost; } },
+    parting(S) { return { text: 'The lord of the road is beaten. You may keep the vigil: a night awake on the stones before the shrine.', options: [opt('Keep the vigil', 'You cannot be healed until you have won your next fight.', [['upgrade', { n: 1 }], ['carry', 'noHeal', true]], 'Cold, and long, and you are better for it.'), opt('Sleep', null, [], 'You sleep like the dead, which is a kind of prayer.')] }; } },
   'old-road': { init(S, v) { v.piles = null; v.guard = 0; }, leave(S, v) { v.piles = null; v.guard = 0; },
     terms(S, n, t) { const v = landVars(S); if (v.piles) t.piles = v.piles; if (v.guard) t.guard = v.guard; },
     before(S, n) { const v = landVars(S), k = v.piles ? v.piles.spent.length : 0; return n.type === 'boss' && k ? { kind: 'event', title: 'The last milestone', text: `${plural(k, 'card')} of yours ${k === 1 ? 'is' : 'are'} set aside and ${k === 1 ? 'is' : 'are'} not in your deck for the fight against the lord of this land. You can stop to gather your deck. The enemy attacks you while you do.`,
@@ -676,15 +672,13 @@ const LAND = {
       return { text: `Under the last milestone travellers leave the cards they are tired of carrying. ${plural(cards.length, 'card')} lie there. You may leave 1 card of your own for good and take 1 of them.`, options: [opt('Leave a card and take one', 'A Burden cannot be left here.', [['law', 'swap', cards]], '', { need: { card: {} },
         gives: [{ k: 'remove', n: 1, burden: false, type: null, text: 'Choose 1 card in your deck. It stays here for the rest of the run.' }, { k: 'cards', n: cards.length, ids: cards.map(x => x.id), text: `Then you may add 1 of these ${cards.length} cards to your deck.` }] }), opt('Leave it be', null, [], 'Somebody else’s luck.')] }; },
     do: { gather(S) { landVars(S).piles = null; }, swap(S, out, cards) { cards = cards || drawCards(S, { n: 3, tier: [0, 1] }); push(S, { kind: 'deck', why: 'leave', n: 1, title: 'Leave one under the stone', must: false, then: [['law', 'took', cards]] }); }, took(S, out, cards) { push(S, { kind: 'cards', title: 'Under the milestone', cards }); } } },
-  'standing-stones': { enter(S, v) { if (v.swap) return; const a = S.me.attr, K = Object.keys(ATTRS), options = [], val = k => a[k] || 0;
-      for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) if (val(K[i]) !== val(K[j])) { const x = K[i], y = K[j], item = (k, n) => Object.assign({ k: 'attr', id: k, n, text: `Your ${ATTRS[k]} is ${val(k) + n} while you are in this land.` }, n < 0 ? { bad: true } : null);
-        options.push(opt(`${ATTRS[x]} and ${ATTRS[y]}`, null, [['law', 'swap', x, y]], 'Something in you is not where it was.', { gives: [item(x, val(y) - val(x)), item(y, val(x) - val(y))] })); }
-      options.push(opt('Enter as you are', null, [], 'The stones let you. They have time.')); push(S, { kind: 'event', title: 'Nothing where it was', text: 'You enter a land of standing stones. Choose 2 of your attributes. Their values change places for as long as you are in this land.', options }); },
-    leave(S, v) { if (!v.swap) return; const [x, y] = v.swap, a = S.me.attr, t = a[x] || 0; a[x] = a[y] || 0; a[y] = t; v.swap = null; refresh(S); },
-    terms(S, n, t) { if (n.type === 'boss') t.ring = true; },
-    parting(S) { const v = landVars(S), a = S.me.attr; if (!v.swap) return null; const [x, y] = v.swap;
-      return { text: 'The lord of the stones is beaten. The 2 attributes you exchanged change back when you leave this land, unless you keep them as they are now.', options: [opt('Keep them exchanged', `Your ${ATTRS[x]} stays ${a[x] || 0} and your ${ATTRS[y]} stays ${a[y] || 0} for the rest of the run.`, [['law', 'keep']], 'You walk on a little differently than you came.'),
-        opt('Let them change back', `When you leave this land, your ${ATTRS[x]} is ${a[y] || 0} again and your ${ATTRS[y]} is ${a[x] || 0} again.`, [], 'It will settle, like a joint going back in.')] }; },
+  // Nothing where it was: every round 1 card in your hand costs 1 Effort less and 1 other costs 1 more (fight.js: terms.drift). Against the lord 2 cards cost more.
+  // A run saved under the earlier law of this land may hold 2 attributes exchanged (vars.swap): they change back once, when the land is entered or left.
+  'standing-stones': { enter(S, v) { LAND['standing-stones'].back(S, v); }, leave(S, v) { LAND['standing-stones'].back(S, v); },
+    back(S, v) { if (!v || !v.swap) return; const [x, y] = v.swap, a = S.me.attr, t = a[x] || 0; a[x] = a[y] || 0; a[y] = t; v.swap = null; refresh(S); },
+    terms(S, n, t) { t.drift = n.type === 'boss' ? 2 : 1; },
+    parting(S) { const a = S.me.attr, K = Object.keys(ATTRS), val = k => a[k] || 0, hi = K.reduce((b, k) => val(k) > val(b) ? k : b, K[0]), lo = K.filter(k => k !== hi && val(k) >= 1).reduce((b, k) => b == null || val(k) < val(b) ? k : b, null); if (lo == null) return null;
+      return { text: 'The lord of the stones is beaten. As you step out of the ring, it would move one thing more in you, from where you have least to where you have most.', options: [opt('Let the ring move it', null, [['attr', hi, 1], ['attr', lo, -1]], 'Something in you is not where it was.'), opt('Step out as you came', null, [], 'The stones let you. They have time.')] }; },
     do: { swap(S, out, x, y) { const a = S.me.attr, t = a[x] || 0; a[x] = a[y] || 0; a[y] = t; landVars(S).swap = [x, y]; refresh(S); coRoom(S, out); }, keep(S) { landVars(S).swap = null; } } },
   heath: { terms(S, n, t) { t.foeGuard = (t.foeGuard || 0) + 6; if (n.type === 'boss') t.foresee = 3; },
     parting(S) { return { text: 'The lord of the heath is beaten, and night comes on. Nothing hides on the heath, and that includes you.', options: [opt('Sleep', null, [['heal', 8], ['nerve', 9]], 'Gorse roots burn slow. You wake before the fire is out.'), opt('Walk through the night', null, [['carry', 'gateIdle', true]], 'You come upon your next enemy before the watch is set.')] }; } },
@@ -731,6 +725,36 @@ const LAND = {
     parting(S) { return { text: 'You come up holding a bone of the saint, and three buyers are waiting.', options: [opt('The Bishop’s man', null, [['mend', 'any', 2]], 'He takes it in a silk cloth and does not look at you again.', { need: { burden: 'any' } }), opt('The relic-thief', null, [['coin', 40]], 'He counts it out quickly. He has another buyer already.', { foul: true }),
       opt('The hooded one', null, [['cards', { n: 2, tier: [2, 2], type: 'curse', school: 'any', title: 'What the hooded one gives' }]], 'She does not say what she wants it for.'), opt('Keep it', null, [['max', 3]], 'All three will remember.')] }; } },
 };
+// ---- the law of the land as the page shows it ----
+// lawNow(S): what the law of the land you stand in says at this moment, on the map and in a fight. Null where no land has a law.
+//   { kind, icon, name, land, short, text, twist, fight, lord, tally, lordDown }
+//   fight: what the law does in the fight under way, in one line (on the map: in every fight of this land). Null where it does nothing in a fight.
+//   lord:  the clause of the lord of the land, in the fight against him: in one line. Null in every other fight, and where the clause does nothing.
+//   tally: the counts the law keeps, each { label, n, of, unit, note, bar }: Wake, the Health the Revenant Knight has left, the level of the mine, the price of the market.
+// The lines come from data/places.js (lawFight, twistFight, twistFightElse). Only a line with a number that moves is put together here.
+const LORD_ALONE = { 'ice-road': true, 'standing-stones': true, 'fallen-hall': true };   // here the lord's clause changes the law itself: it stands in its place
+function lawNow(S) { const st = S && S.map ? standing(S) : null, L = st && st.land, P = L && D.places[L.kind]; if (!P || !P.lawName) return null;
+  const v = L.vars || {}, F = S.fight, c = S.ctx || {}, on = !!(F && S.ctx), boss = on && c.kind === 'boss', t = on ? F.terms || {} : {}, tally = [], many = (n, w) => `[${n}] ${w}${n === 1 ? '' : 's'}`;
+  let fight = P.lawFight || null, lord = boss ? P.twistFight || null : null;
+  switch (L.kind) {
+    case 'market-town': if (boss) lord = v.bought ? P.twistFight : P.twistFightElse || null; if (!on && !L.lordDown) tally.push({ label: 'The price to skip your next fight here', n: LAND['market-town'].buyOff(S), unit: 'coin', note: `It rises by ${BUY_OFF.more} coin each time you pay.` }); break;
+    case 'pilgrim-road': if (on) tally.push({ label: 'Health you paid', n: F.penance || 0 }); break;
+    case 'old-road': if (on) tally.push({ label: 'Guard you brought in', n: t.guard || 0 }); else { tally.push({ label: 'Guard kept for your next fight here', n: v.guard || 0, of: 15 }); if (v.piles) tally.push({ label: 'Draw pile', n: v.piles.draw.length, unit: 'cards' }, { label: 'Discard pile', n: v.piles.discard.length, unit: 'cards' }, { label: 'Set aside', n: v.piles.spent.length, unit: 'cards' }); }
+      if (!on && !v.piles) fight = P.lawFight; break;
+    case 'ferry': if (boss && !t.deck) lord = null; if (!on && v.fares && v.fares.length) tally.push({ label: 'Cards you paid as fares', n: v.fares.length, note: 'The lord of this land plays them against you.' }); break;
+    case 'fallen-hall': { const knight = on && F.foe.id === 'revenant-knight';
+      if (on && !knight) { fight = null; lord = null; } else if (on && !boss) tally.push({ label: 'Round', n: Math.min(F.round, t.leaveAfter || 3), of: t.leaveAfter || 3, note: 'Then the knight withdraws.' });
+      if (!on) { if (v.down) { fight = null; tally.push({ label: 'The Revenant Knight is slain', n: 0, of: v.max || 0, bar: true, unit: 'Health' }); } else tally.push({ label: 'Health the Revenant Knight has left', n: v.body, of: v.max, bar: true }, { label: 'Fights against him so far', n: v.met || 0 }); } break; }
+    case 'mine': { const pay = LAND.mine.pay, deep = on ? c.deep || 0 : 0, up = v.deepest || 0;
+      if (deep) { fight = `You are ${many(deep, 'level')} down. The enemy is ${many(deep, 'level')} stronger. Winning pays [${pay[deep - 1]}] **coin** at once.`; tally.push({ label: 'Level', n: deep, of: 3 }); }
+      if (boss) lord = [up ? `The lord is ${many(up, 'level')} stronger for the levels you won below.` : null, t.hidden ? P.twistFight : null].filter(Boolean).join(' ') || null;
+      if (!on) tally.push({ label: 'Deepest level you have won on', n: up, of: 3, note: up && !L.lordDown ? `The lord of this land is ${up === 1 ? '1 level' : up + ' levels'} stronger for it.` : null }); break; }
+    case 'catacomb': { const w = (v.wake || 0) + (on ? F.heavies || 0 : 0), step = Math.floor((v.wake || 0) / 3), next = (Math.floor(w / 3) + 1) * 3;
+      tally.push({ label: 'Wake', n: w, of: next, now: step ? `Every enemy here has ${12 * step} more Health and deals ${2 * step} more damage.` : null, note: `At ${next} Wake every enemy ${on ? 'after this one' : 'here'} gains ${step ? 'another ' : ''}12 Health and 2 damage.` }); break; }
+  }
+  if (boss && lord && LORD_ALONE[L.kind]) fight = null;
+  const keys = {}; if (on && LAND[L.kind] && LAND[L.kind].terms) { try { LAND[L.kind].terms(S, { type: boss ? 'boss' : 'fight' }, keys); } catch (e) { /* a law that needs more than this to say its terms */ } }
+  return { keys: Object.keys(keys), kind: L.kind, icon: 'law-' + L.kind, name: P.lawName, land: L.name, short: P.lawShort || '', text: P.law || '', twist: P.twist || '', fight, lord, tally, lordDown: !!L.lordDown, boss }; }
 
 // ======== errands and favour ========
 // An errand is a promise (MAP.md, “Errands and favour”). A town asks for something to be done at a place on the map by a day. While you hold the
@@ -1098,5 +1122,6 @@ const api = { givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, 
   // the company
   daysOf, slotsOf, swapOf, company };
 Object.assign(api, { RETURN, returnOf, returnHere, fightOver: fightDone, offersOf: offersKept, sight: sightKept, standing: standingKept });   // places that remember you ("coming back", above)
+api.lawNow = lawNow;   // the law of the land as the page shows it
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Run = api;
 })(typeof self !== 'undefined' ? self : this);

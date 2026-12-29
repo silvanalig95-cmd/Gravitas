@@ -406,3 +406,28 @@ without the kit.
 ## The company on the map (run.js: “the company”)
 
 Followers and gear of the second round change the map rules at fixed places, each through one small function: the days of a way (`daysOf`: The Destrier on a long way, The Poacher’s Daughter and the Fen Pattens on a path, a ford or a pass, The Pale Horse and The Restless Boots on every way), what is known of the sites ahead (`KNOW.carried`: The Raven, the Road-Book), tolls (`coToll`: the Leper’s Clapper, the Pilgrim’s Weeds), camp (`coNoCamp`: The Restless Boots; `coNight`: The Sexton; `kit.camp`: The Alewife, the Traveller’s Cloak; `kit.lure`: the Strongbox), the first visit to a village, a town or a city (`coTown`: The Gutter Boy, The Red Ledger), doors (`kit.doors`: The Runaway Novice), errands (`coKept`, `coSlack`: The Gleeman, the Courier’s Satchel), and the prices of services (`coPrice`, `coShut`). The fields they read are listed in WORLD.md under “The second company”.
+
+## The law of the land (run.js: LAND, lawNow)
+
+Each of the twelve kinds of land has one law, and its lord one clause that twists it. `data/places.js` holds the words: `lawName`, `law`
+(in full), `lawShort` (for the panel and the list of laws), `twist` (the lord's clause in full), and what each does inside a fight in one
+line: `lawFight`, `twistFight`, `twistFightElse` (null where it does nothing in a fight). `LAND[kind]` in run.js is what plays them.
+
+Two laws were made anew:
+
+- **Answered in kind** (pilgrim road). Each of your attacks deals 3 more damage, and each attack card you play costs you 1 Health (never
+  your last). The lord is under the same law: his attacks deal 3 more, and each attack card he plays costs him 3 Health. Terms of the
+  fight: `edge`, `penance`, `foePenance` (fight.js). `LAND['pilgrim-road']` holds the numbers (`edge`, `cost`, `lordCost`; `once: true`
+  makes only the first attack card of a round cost Health).
+- **Nothing where it was** (standing stones). At the start of every round 1 card in your hand costs 1 Effort less and 1 other costs 1
+  more, for that round. Against the lord 2 cards cost more. Term of the fight: `drift` (fight.js; the card carries `shift`). When the lord
+  is beaten, the ring offers to move 1 point from the attribute where you have least to the one where you have most.
+
+A run saved under the earlier laws still loads: what the stations of the pilgrim road had counted stays in the land's `vars` and is not
+read, and 2 attributes left exchanged by the standing stones (`vars.swap`) change back once, when that land is next entered or left.
+
+`Run.lawNow(S)` says what the law of the land you stand in does at this moment, for the screens: `{ kind, icon, name, land, short, text,
+twist, fight, lord, tally, keys, lordDown, boss }`. `fight` is the law's line for the fight under way (on the map: for every fight of the
+land), `lord` the lord's clause in the fight against him, `tally` the counts the law keeps (`{ label, n, of, unit, now, note, bar }`), and
+`keys` the terms of the fight that the law has set. How the screens show it: ui/README.md, "The law of the land on the map screens".
+

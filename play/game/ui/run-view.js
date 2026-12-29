@@ -339,6 +339,28 @@ function start(el, opts) {
       ${law && law.name ? `<div class="slaw"><span class="t-label">The law of this land</span><b class="term"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${esc(law.name)}</b><i>${esc(L.name)}</i></div>` : ''}
       <div class="sbtn">${K.btn('Character <span class="key">C</span>', { quiet: true, attrs: 'data-do="character"' })}${journalBtn()}${K.btn('Menu', { quiet: true, attrs: 'data-do="menu"' })}</div></div>
       ${ui.said ? `<div class="rv-said">${ui.said.lead ? `<b>${esc(ui.said.lead)}</b>` : ''}${ui.said.html}</div>` : ''}`; }
+  // ---- where you stand, in the strip and in the panel. The strip has one block for it: the land and its law (with the symbol of the law), and the realm with its
+  // colour, its ruler, and your favour there. So no box of its own hangs over the map: the map's "You stand in" box is not shown in the game (run-view.css).
+  // In the panel the block of the law holds the counts the law keeps (Run.lawNow: Wake, the Health the Revenant Knight has left, the level of the mine, the price of
+  // the market), and a law that is new to you is marked once. These lie over describe(), landState() and strip(), whose own lines stay as they are. ----
+  // A law is new to you when the land you entered has another law than the land you left: it is marked while you stand at the site where you entered.
+  const lawFresh = () => { if (!S || !S.map) return false; const W = R.world(S), s = W.sites[S.map.at], land = W.lands[s.land], k = land ? land.kind : null, m = ui.lawMark || (ui.lawMark = { run: null });
+    if (m.run !== S) { Object.assign(m, { run: S, land: s.land, kind: k, at: null }); return false; }
+    if (m.land !== s.land) { m.at = k && k !== m.kind ? S.map.at : null; m.land = s.land; m.kind = k; } else if (m.at != null && m.at !== S.map.at) m.at = null;
+    return m.at === S.map.at; };
+  const tallyHtml = now => !now || !now.tally.length ? '' : `<div class="rv-tally">${now.tally.map(c => `<div class="tl"><span>${esc(c.label)}</span><b>${c.n}${c.of != null ? `<i> of ${c.of}</i>` : ''}${c.unit ? `<i> ${esc(c.unit)}</i>` : ''}</b>${c.bar && c.of ? `<u><s style="width:${Math.round(100 * c.n / c.of)}%"></s></u>` : ''}${c.now ? `<p>${esc(c.now)}</p>` : ''}${c.note ? `<p>${esc(c.note)}</p>` : ''}</div>`).join('')}</div>`;
+  { const told = describe, stripped = strip;
+    describe = s => { const out = told(s); if (!out.law || !S || !S.map) return out; const W = R.world(S), mine = W.sites[S.map.at].land === s.land, now = mine ? R.lawNow(S) : null;
+      if (now) out.law.html = (lawFresh() ? '<div class="rv-lawnew">A different law holds here</div>' : '') + out.law.html + tallyHtml(now); return out; };
+    landState = st => st.land && st.land.lordDown ? '<p class="rvm-state">The lord of this land is beaten.</p>' : '';
+    strip = () => { const h = stripped(); if (!S || !S.map) return h; const W = R.world(S), s = W.sites[S.map.at], st = R.standing(S), L = st && st.land, P = L && D.places[L.kind], law = L && L.law && L.law.name ? L.law : null, Rm = s.realm >= 0 ? W.realms[s.realm] : null, d = describe(s), T = (root.MapView && root.MapView.TINT) || [];
+      const tint = Rm ? (T[Rm.tint & 7] || [150, 150, 150]).map(v => Math.round(v + (255 - v) * .14)).join(',') : '', fav = (d.realmRows || []).map(r => `${esc(r[0])} ${r[1]}`).join(' · '), up = t => String(t || '').replace(/^./, c => c.toUpperCase());
+      const land = L ? `<div class="sw-land"><span class="t-label">You stand in</span><b class="sw-name">${esc(up(L.name))}</b>${law ? `<span class="sw-law term${lawFresh() ? ' new' : ''}"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${K.icon('law-' + L.kind)}${esc(law.name)}</span>` : ''}</div>` : '';
+      const realm = `<div class="sw-realm"><span class="t-label">Realm</span>${Rm ? `<b class="sw-name"><i class="chip" style="background:rgb(${tint})"></i><span class="term"${d.realmTip || K.tip({ h: up(Rm.name), k: 'Realm', t: Rm.ruler ? `${up(Rm.ruler)} holds this realm.` : 'A realm.' })}>${esc(up(d.realm || Rm.name))}</span></b><span class="sw-ruler"><i>${esc(Rm.ruler || '')}</i>${fav ? `<em>${fav}</em>` : ''}</span>` : '<b class="sw-name"><i class="chip none"></i>No lord’s land</b><span class="sw-ruler"><i>No realm holds this ground.</i></span>'}</div>`;
+      return h.replace(/<div class="slaw">[\s\S]*?<\/div>(?=\s*<div class="sbtn">)/, '').replace('<div class="sbtn">', () => `<div class="swhere${roomy() ? '' : ' stack'}">${land}${realm}</div><div class="sbtn">`); };
+    // Side by side where the strip has room beside the panel of the map (it is as wide as 1340 then, at most); else one under the other.
+    const roomy = () => { const side = mapEl && mapEl.querySelector('.mv-side'), z = K.zoom || 1, edge = side && side.offsetWidth ? side.getBoundingClientRect().left : root.innerWidth || 1600; return (edge - rv.getBoundingClientRect().left) / z >= 1340 + 16 + 14; };
+    root.addEventListener('resize', () => { const w = rv.querySelector('.rv-strip .swhere'); if (w) w.classList.toggle('stack', !roomy()); }); }
   // a town: its services, each of which opens its own sheet, and what the town has told
   const favourLine = f => `<p class="favline">${ic('favour')}<span>Favour with <b>${esc(f.name)}</b>:</span> ${favourVal(f)}</p>`;
   // the lords every town of a realm knows: who, where, how strong now, and how far. The kind of site and its way are on the map from then on

@@ -188,6 +188,22 @@ const ATTR = ['might', 'finesse', 'wits', 'will', 'presence'];
 function lay(S, piles) { const F = S.fight, left = S.me.deck.map(c => ({ id: c.id, up: c.up, hold: c.hold })), out = { draw: [], discard: [], spent: [] };
   for (const k of ['draw', 'discard', 'spent']) for (const c of piles[k] || []) { const i = left.findIndex(d => d.id === c.id && !d.up === !c.up); if (i >= 0) out[k].push(Object.assign({ uid: F.uid++ }, left.splice(i, 1)[0])); }
   out.discard.push(...left.map(c => Object.assign({ uid: F.uid++ }, c))); return out; }
+// ---- two laws of the land that act inside a fight (run.js, LAND). Each lies over the plain function, whose own lines stay as they are. ----
+// terms.edge n: each of your attacks deals n more damage for the whole fight. terms.penance n: each attack card you play costs you n Health (never your last); with terms.penanceOnce only the first of a round.
+// terms.foePenance n: each attack card the enemy plays costs the enemy n Health. (The pilgrim road: "Answered in kind".)
+// terms.drift n: at the start of every round 1 card in your hand costs 1 Effort less and n others cost 1 more, for that round: card.shift. (The standing stones: "Nothing where it was".)
+{ const begun = begin, played = play, costs = cost, rounds = nextRound, settled = settle;
+  begin = function (S, id, lvl, terms) { const F = begun(S, id, lvl, terms); if (F && term(S, 'edge')) F.pw.edge += term(S, 'edge'); return F; };
+  cost = function (S, c) { const x = costs(S, c); return x == null || !c.shift ? x : Math.max(0, x + c.shift); };
+  play = function (S, uid) { const F = S.fight, c = F && !F.done ? F.hand.find(k => k.uid === uid) : null, atk = !!c && def(c).type === 'attack', ok = played(S, uid); if (!ok) return ok;
+    if (atk && term(S, 'penance') && !S.fight.done && !(term(S, 'penanceOnce') && S.fight.turn.penance)) { S.fight.turn.penance = true; const n = Math.min(term(S, 'penance'), S.me.body - 1); if (n > 0) { lose(S, 'me', n, 'price'); S.fight.paid = (S.fight.paid || 0) + n; S.fight.penance = (S.fight.penance || 0) + n; } }
+    return ok; };
+  settle = function (S) { const F = S.fight, f = F.foe, n = term(S, 'foePenance') && !f.stalled ? f.shown.filter(c => !c.gone && strikes(S, c)).length : 0; settled(S); if (n && !F.done) { lose(S, 'foe', n * term(S, 'foePenance'), 'price'); check(S); } };
+  // the costs that moved go back, and after the draw of the new round others move
+  function shift(S) { const F = S.fight, n = term(S, 'drift'); for (const l of [F.hand, F.draw, F.discard, F.spent]) for (const c of l) delete c.shift; if (!n || F.done) return;
+    const can = F.hand.filter(c => { const K = def(c); return K.cost != null && !K.costAll && K.type !== 'burden'; }), down = can.filter(c => costs(S, c) >= 1); if (!down.length || can.length < 2) return;
+    const a = pick(S, down), rest = can.filter(c => c !== a); a.shift = -1; for (let i = 0; i < n && rest.length; i++) { const b = pick(S, rest); rest.splice(rest.indexOf(b), 1); b.shift = 1; } }
+  nextRound = function (S) { rounds(S); if (term(S, 'drift')) shift(S); }; }
 // the enemy's next n rounds, dealt on a copy. The enemy shuffles by its own chance, so nothing you do changes what it draws, short of stalling or spoiling it.
 // What it chooses from its hand can turn on what you do, so the rounds ahead are dealt again at the start of every round.
 function foresee(S, n) { const C = clone(S), out = []; for (let r = 0; r < n; r++) { const f = C.fight.foe; C.fight.round++; putBack(f); f.stalled = false; f.shown = []; reveal(C); out.push(f.shown.map(c => c.id)); } return out; }

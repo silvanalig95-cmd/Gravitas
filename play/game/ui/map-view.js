@@ -684,6 +684,39 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   // ---- the days a way takes this character (days(edge), given at mount or set later as view.days: a mount, a guide). It lies over learn(), whose own lines stay as they are ----
   { const learnt = learn; learn = () => { learnt(); const fn = o.days || view.days; if (fn) for (const w of ways) { const d = fn(w.edge); if (d !== w.edge.days) w.edge = Object.assign({}, w.edge, { days: d }); } }; }
 
+  // ---- the laws of the lands. Every kind of land has a law, and every law a symbol (kit.js, Kit.lawPaths: drawn on a field of 16). The words come from the page:
+  // o.lawWords or view.lawWords, { <kind of land>: { name, lawName, lawShort } }, else the run's own data. The symbol stands before the name of its land on the map.
+  // "Laws" beside "Realms" (L) marks every land the player knows of with the symbol of its law and lists the laws: symbol, name, one line. In the panel the law of
+  // the land carries its symbol, and a way that leads into a land under another law says "law changes". These lie over letter(), names(), panel() and realms(),
+  // whose own lines stay as they are.
+  let lawsOn = false; const lawKeys = e => { if (dead || !el.isConnected || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return; if (e.key === 'l' || e.key === 'L') laws(); };
+  function laws() { /* set below, where the map has laws to show */ }
+  { const LP = (root.Kit && root.Kit.lawPaths) || {}, words = () => o.lawWords || view.lawWords || (root.Run && root.Run.D && root.Run.D.places) || {}, drawn = {}, shape = k => drawn[k] || (drawn[k] = (LP[k] || []).map(d => new Path2D(d)));
+    const kindOf = id => { const l = W.lands[id]; return l && LP[l.kind] ? l.kind : null; }, byText = new Map(P.landNames.map(N => [N.text, N.id])), ic = k => root.Kit && root.Kit.icon ? root.Kit.icon('law-' + k) : '';
+    // the law in one line of plain words, from its short form in lines
+    const plain = t => String(t || '').replace(/\*\*|_/g, '').replace(/\[([+-]?\d+)!?\]/g, '$1').split('\n').map(l => l.replace(/^> /, '').trim()).filter(Boolean).map((l, i) => i ? l[0].toUpperCase() + l.slice(1) : l).join('. ') + '.';
+    // one symbol on the canvas: (x, y) its middle, in the frame the canvas has at this moment
+    const sym = (k, x, y, sz, fill, halo) => { ctx.save(); ctx.translate(x - sz / 2, y - sz / 2); ctx.scale(sz / 16, sz / 16); ctx.lineJoin = 'round'; for (const p of shape(k)) { if (halo) { ctx.strokeStyle = halo; ctx.lineWidth = Math.max(1.6, 40 / sz); ctx.stroke(p); } } ctx.fillStyle = fill; for (const p of shape(k)) ctx.fill(p, 'evenodd'); ctx.restore(); };
+    // before the name of a land: the name moves half the symbol's room along its line, so that the two together lie where the name alone would
+    const lettered = letter; letter = (text, x, y, ang, fs, track, fill, halo, grade) => { const id = grade ? byText.get(text) : null, k = id != null ? kindOf(id) : null; if (!k) return lettered(text, x, y, ang, fs, track, fill, halo, grade);
+      const sz = fs * (lawsOn ? 1.5 : 1.08), gap = fs * .5, dx = (sz + gap) / 2, tw = lettered(text, x + Math.cos(ang) * dx, y + Math.sin(ang) * dx, ang, fs, track, fill, halo, grade), u = -tw / 2 - gap / 2, v = tw * .021 - fs * .04;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang); if (lawsOn) { ctx.beginPath(); ctx.arc(u, v, sz * .82, 0, TAU); ctx.fillStyle = 'rgba(11,13,17,.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(214,178,110,.9)'; ctx.lineWidth = 1.4; ctx.stroke(); }
+      sym(k, u, v, sz, lawsOn ? '#f0dba6' : 'rgba(226,196,132,.86)', lawsOn ? null : 'rgba(9,11,14,.6)'); ctx.restore(); return tw + sz + gap; };
+    // far out, where no land is named: in the view of the laws every known land still shows the symbol of its law
+    const named = names; names = (z, near, boxes) => { named(z, near, boxes); if (!lawsOn || z * P.stride >= 22) return; const known = new Uint8Array(W.lands.length); for (const s of shown) if (s.land >= 0 && s.land < known.length) known[s.land] = 1; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (const N of P.landNames) { const k = known[N.id] ? kindOf(N.id) : null; if (!k) continue; const x = SX(N.x), y = SY(N.y); if (x < -30 || x > vw + 30 || y < -30 || y > vh + 30) continue; ctx.beginPath(); ctx.arc(x, y, 11.5, 0, TAU); ctx.fillStyle = 'rgba(11,13,17,.9)'; ctx.fill(); ctx.strokeStyle = 'rgba(214,178,110,.9)'; ctx.lineWidth = 1.2; ctx.stroke(); sym(k, x, y, 15, '#f0dba6', null); } };
+    if (Object.keys(LP).length) { const rb = el.querySelector('[data-do="realms"]'), list = document.createElement('div'); list.className = 'mv-lawkey'; list.hidden = true; map.appendChild(list);
+      if (rb) rb.insertAdjacentHTML('afterend', '<button type="button" data-do="laws" title="The laws of the lands: which law holds where (L)" aria-pressed="false">Laws</button>');
+      const fill = () => { { const c = o.cover && o.cover(); list.style.top = c && c[0] > vw - 360 && c[1] > 70 ? Math.round(c[1] + 12) + 'px' : ''; }   // under what the page lays over the top of the map
+        const Wd = words(), here = kindOf(site(at).land), kinds = Object.keys(Wd).filter(k => LP[k] && Wd[k] && Wd[k].lawName && W.lands.some(l => l && l.kind === k));
+        list.innerHTML = '<div class="t-label">The laws of the lands</div>' + kinds.map(k => `<div class="${k === here ? 'here' : ''}">${ic(k)}<b>${esc(Wd[k].lawName)}<i>${k === here ? 'you stand under this law' : esc(Wd[k].name || '')}</i></b><span>${esc(plain(Wd[k].lawShort))}</span></div>`).join('') + '<p>The symbol of its law stands before the name of each land.</p>'; };
+      laws = on => { lawsOn = on == null ? !lawsOn : !!on; if (lawsOn && realmOn) realms(false); map.classList.toggle('laws', lawsOn); const b = el.querySelector('[data-do="laws"]'); if (b) b.setAttribute('aria-pressed', lawsOn ? 'true' : 'false'); list.hidden = !lawsOn; if (lawsOn) fill(); redraw(); };
+      const realmed = realms; realms = on => { realmed(on); if (realmOn && lawsOn) laws(false); };
+      el.addEventListener('click', e => { const b = e.target.closest('[data-do="laws"]'); if (b) laws(); }); root.addEventListener('keydown', lawKeys);
+      // the panel: the symbol beside the name of the law, and on each way that leads under another law
+      const panelled = panel; panel = () => { panelled(); if (lawsOn) fill(); const s = hover || point || sel || site(at), k = kindOf(s.land), b = side.querySelector('.mv-law > b'), mine = kindOf(site(at).land), Wd = words(); if (b && k) b.insertAdjacentHTML('afterbegin', ic(k));
+        for (const w of side.querySelectorAll('.mv-way[data-id]')) { const t = site(+w.dataset.id), kt = t ? kindOf(t.land) : null, sp = w.querySelector(':scope > span:not(.mv-g)'); if (!kt || kt === mine || t.land === site(at).land || !sp || !Wd[kt]) continue; sp.insertAdjacentHTML('beforeend', `<em class="mv-lawch">${ic(kt)}<span>Law changes: <b>${esc(Wd[kt].lawName)}</b></span></em>`); } }; } }
+
   // ---- the player's hand: drag, wheel, pointer, keys ----
   function siteAt(px, py) { const z = cam.z, f = clamp(Math.pow(z / Z[0], .55), .42, 1.15), wx = cam.x + (px - vw / 2) / z, wy = cam.y + (py - vh / 2) / z, R = 30 / z; let best = null, bd = 1e9;
     const bx0 = clamp(Math.floor((wx - R) / P.BK), 0, P.bw - 1), bx1 = clamp(Math.floor((wx + R) / P.BK), 0, P.bw - 1), by0 = clamp(Math.floor((wy - R) / P.BK), 0, P.bh - 1), by1 = clamp(Math.floor((wy + R) / P.BK), 0, P.bh - 1);
@@ -721,10 +754,12 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   const view = { set, refresh, home, zoom, fit, realms, get realmMode() { return realmOn; }, destroy() { dead = true; if (RD) RD.destroy(); cancelAnimationFrame(raf); clearTimeout(ahead); root.removeEventListener('keydown', key); root.removeEventListener('resize', fit); el.innerHTML = ''; },
     get selected() { return sel; }, get at() { return at; }, get centre() { return { x: cam.x, y: cam.y, z: cam.z }; }, get level() { return li; }, get levels() { return Z.slice(); }, get ready() { return !want.length && !anim && !trip && !fading && !dirty; }, get stats() { const r = m => ({ n: m.n, mean: m.n ? +(m.ms / m.n).toFixed(2) : 0, max: +m.max.toFixed(2) }); return { prepare: Math.round(P.ms), parts: P.parts, tiles: tiles.size, ground: r(meter.g), dark: r(meter.d), join: r(meter.join), draw: r(meter.draw), fog: r(meter.fog), learn: r(meter.learn), panel: r(meter.panel) }; }, resetStats() { for (const k in meter) meter[k] = { n: 0, ms: 0, max: 0 }; },
     look(x, y, level) { if (level != null) li = clamp(level, 0, Z.length - 1); cam.x = x; cam.y = y; cam.z = Z[li]; anim = null; hold(); zlab.textContent = LEVELS[Z.length - 1 === li && Z.length < 4 ? 3 : li]; redraw(); } };
+  { const gone = view.destroy; Object.assign(view, { laws: on => laws(on), destroy() { root.removeEventListener('keydown', lawKeys); gone(); } }); Object.defineProperty(view, 'lawMode', { get: () => lawsOn }); }   // the view of the laws (above)
   learn(); size(); li = clamp(o.level | 0, 0, Z.length - 1); cam.z = Z[li]; { const s = site(at); cam.x = s.x; cam.y = s.y; hold(); } zlab.textContent = LEVELS[Z.length - 1 === li && Z.length < 4 ? 3 : li]; panel(); redraw(); if (o.realmMode) realms(true);
   if (document.fonts && document.fonts.load) Promise.all(['600 12px Cinzel', '400 12px Cinzel', 'italic 400 12px Spectral'].map(f => document.fonts.load(f))).then(() => { if (dead) return; for (const k of [...tiles.keys()]) if (k[0] !== 'd') tiles.delete(k); redraw(); }, () => {});   // the names of rivers and lakes are in the ground: paint it again in the right hand
   return view; }
 
 const api = { mount, ground, GLYPH, SIGN, DANGER, PRIZE, WAY, tools: { chaikin, lengths, along } };   // tools: for world.test.js, which holds the lines of ui/map-roads.js against the world
+api.TINT = TINT;   // the colours of the realms, for a page that names a realm beside the map
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MapView = api;
 })(typeof self !== 'undefined' ? self : this);
