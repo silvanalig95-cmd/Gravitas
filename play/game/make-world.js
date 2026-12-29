@@ -134,6 +134,10 @@ const HAND = { 14: {
     ['Dorvel', 'Vesmar', 'the Long Causey'], ['Vesmar', 'Brackmouth', 'the Mark Road'], ['Orrangate', 'Brackmouth', 'the Drove'],                        // the great roads, city to city
     ['Kelvern', 'Wendbury', 'the Corpse Road'], ['Loresse', 'Valosse', 'the Tallow Road'], ['Ostrel', 'Ormness', 'the Sedge Road'], ['Dorvel', 'Tibar', 'the Hithe Road'],
     ['Corsane', 'Aldricwell', 'the Thieves’ Road'] ] } };                                                                                                       // and five roads of the towns
+// The third lot of enemies (design/cards/more-foes.md): five lords with a seat of their own, and more people for the realms. Added lines, so that the lists above stay as they were.
+HAND[14].lords.push(['vigilbearer', ['the Ice Standard']], ['flintthree', ['Flintpale']], ['wallcaptain', ['Marrowall']], ['ploughcaptain', ['Sableminster']], ['chaincaptain', ['the Wych Chain']]);
+for (const [realm, ids] of Object.entries({ 'the Kingdom of Sevar': ['halberdiers'], 'the League of Valosse': ['fevered'], 'the Varsk March': ['halberdiers'], 'the Kingdom of Hendreth': ['sineater'], 'the See of Thessane': ['canonsman', 'confessor'],
+  'the Barrow Realm': ['icebound', 'crows'], 'the Reaver Coast': ['kinsman'] })) HAND[14].people[realm].push(...ids);   // a realm has 7 people at most (world.test.js)
 // HAND written onto a continent the generator made
 const START = { ways: [3, 5], lord: 4, kinds: 3, within: 8 };   // what a start needs: so many ways out, so many moves to the nearest seat of a lord, and so many kinds of land within so many moves
 // The site where a run begins, by its land and the town near it: of the sites that meet START, the one with the shortest way from the town. Of several, the one with nearest to 4 ways out,

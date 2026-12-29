@@ -1,0 +1,130 @@
+{
+  "card/s_getsup": {
+    "shot": "sign",
+    "who": "nobody",
+    "light": "dawn",
+    "subject": "a huge white stag rising from its knees, forelegs already braced, its pale coat scarred and grey with age, a wide rack of fourteen points lifting high, four old broken arrows standing out of its side",
+    "setting": "between two leaning standing stones on a bare hilltop, under a pale grey dawn sky with mist in the hollow below",
+    "mood": "It has been killed here before. Cold dawn light, white on the hide."
+  },
+  "card/e_antlers": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "fog",
+    "subject": "a huge white stag coming straight at us with its head lowered, a wide rack of fourteen points filling the view, dark eyes behind the tines",
+    "setting": "on a bare hillside in thick white mist, with one leaning standing stone dim behind it",
+    "mood": "Fourteen points, and all of them for you. White mist, pale horn."
+  },
+  "card/e_hooves": {
+    "shot": "below",
+    "who": "nobody",
+    "light": "overcast",
+    "subject": "a huge white stag reared up on its hind legs above us, both forelegs raised with the dark cloven hooves foremost, its scarred pale belly and the underside of its jaw seen from beneath",
+    "setting": "against a flat slate-grey sky, with the tip of a standing stone at one side",
+    "mood": "It comes down like stones off a wall. Flat grey light behind a white shape."
+  },
+  "card/s_count1": {
+    "shot": "close",
+    "who": "many",
+    "light": "overcast",
+    "subject": "three halberdiers facing us shoulder to shoulder, in wide-brimmed iron hats and quilted grey-blue coats with a red stripe down one sleeve, lifting three tall halberds upright together",
+    "setting": "on the packed earth of a drill yard, with a timber palisade dim behind them under a low slate-grey sky",
+    "mood": "Halberds up. Nobody looks at you yet. Flat grey daylight."
+  },
+  "card/s_count2": {
+    "shot": "deed",
+    "who": "many",
+    "light": "overcast",
+    "subject": "three halberdiers seen from the side in one rank, in wide-brimmed iron hats and quilted grey-blue coats with a red stripe down one sleeve, all leaning forward on the front foot with their halberds lowered level and hooked forward",
+    "setting": "on the packed earth of a drill yard, with a watchtower dim behind them under a low slate-grey sky",
+    "mood": "The hooks come down together, and pull. Flat grey daylight on the axe heads."
+  },
+  "card/s_count3": {
+    "shot": "below",
+    "who": "many",
+    "light": "storm",
+    "subject": "three halberdiers towering over us shoulder to shoulder, in wide-brimmed iron hats and quilted grey-blue coats with a red stripe down one sleeve, their halberds swung up high and about to fall together",
+    "setting": "against a low slate-grey sky with rain beginning, the top of a timber palisade at one side",
+    "mood": "The third movement is the one the drill is for. Dark shapes against grey rain light."
+  },
+  "card/e_hook": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "low sun",
+    "subject": "the hooked back-spike of a halberd head reaching towards us, dark grey steel with a long axe blade above it, on a thick ash shaft",
+    "setting": "over a trampled field, with a timber palisade small and dim far behind under an amber evening sky",
+    "mood": "It is not the edge you need to mind. Low amber light on grey steel."
+  },
+  "card/s_whatyoufear": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "a tall priest leaning towards us with one hand cupped behind his ear, in a long black habit with a violet stole round his neck, a narrow shaven face with heavy-lidded eyes and a small patient smile",
+    "setting": "beside a carved wooden screen in a dim side chapel, with a rack of small candles burning behind him",
+    "mood": "Tell him what frightens you. Then it is his. Warm candlelight that does not reach his eyes."
+  },
+  "card/e_goinpeace": {
+    "shot": "below",
+    "who": "one",
+    "light": "window",
+    "subject": "a tall priest standing over us, in a long black habit with a violet stole, his right arm raised high as if to bless, the hand closed into a fist",
+    "setting": "under the dark vault of a chapel, with one tall narrow window of grey daylight behind him",
+    "mood": "He raises his hand to bless, and it is a fist. Cold daylight from the window."
+  },
+  "card/s_itdrinks": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "dusk",
+    "subject": "a long pale thing like a great eel with a blunt eyeless head, risen out of a river weir and bending towards us, its round mouth wide open, its grey-white body draped in long black water weed like wet hair",
+    "setting": "over the woven hurdles of a fish weir in brown water, under a low green-grey evening sky",
+    "mood": "It is thinner each time you see it, unless it has fed. Dull evening light on slack water."
+  },
+  "card/e_coils": {
+    "shot": "above",
+    "who": "nobody",
+    "light": "overcast",
+    "subject": "a long grey-white body as thick as a man's waist, wound in three wide coils just under the surface of brown water, draped in long black water weed, with no head to be seen",
+    "setting": "among the broken stakes of a fish weir, seen from the bank above, the water dull under a flat grey light",
+    "mood": "There is a great deal more of it than you thought. Flat grey light on brown water."
+  },
+  "card/s_toll": {
+    "shot": "above",
+    "who": "one",
+    "light": "night",
+    "subject": "a great bronze church bell hanging mouth-down in black water under clear lake ice, seen from straight above through the ice, and below it the pale drowned shape of a bell-ringer in a frozen grey habit with both hands closed on the rope",
+    "setting": "under a wide sheet of black ice swept bare by the wind, in cold light from a thin moon",
+    "mood": "Each stroke is for somebody. This one is for you. Cold moonlight in black ice."
+  },
+  "card/e_icegives": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "snow",
+    "subject": "a long black crack splitting a sheet of lake ice and running straight towards us, the ice tilting up in broken plates on either side and dark water welling through",
+    "setting": "on a wide frozen lake, with the top of a sunken stone tower far behind under a pale winter dusk sky",
+    "mood": "A crack runs out from under the bell and finds you. Pale snow light, black water."
+  },
+  "card/s_countshort": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a stout anxious monk holding an open gilded reliquary box out towards us and staring into it, in a black habit with the hood down, a ring of pale hair round his shaven crown, sweat on his round face",
+    "setting": "before a side altar in a priory church, with rows of small votive candles behind him",
+    "mood": "Nine. There should be ten. Warm candlelight, gold on the box."
+  },
+  "card/e_candlestick": {
+    "shot": "below",
+    "who": "one",
+    "light": "window",
+    "subject": "a stout monk in a black habit with the hood down, seen from below, swinging a tall brass altar candlestick up over his head in both hands like a club",
+    "setting": "under a dark church arch, with a round window of pale daylight high behind him",
+    "mood": "Blessed, and heavy. Pale daylight on brass."
+  },
+  "card/s_hoarfield": {
+    "shot": "deed",
+    "who": "one",
+    "light": "snow",
+    "subject": "a gaunt knight seen from the side in a wide stance, past his best years, in old dented plate armour with no surcoat and no helmet, short grey hair and a long scar down one cheek, a longsword swept out level at the end of a great cut, his head turned away from it",
+    "setting": "on a heath white with hoar frost, beside a lone thorn tree, under a low pale grey winter sky",
+    "mood": "His hands remember. He wishes they did not. Flat cold light on frost."
+  }
+}

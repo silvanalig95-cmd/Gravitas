@@ -300,6 +300,14 @@ const WHEN = { drawnAttack: ['another card the enemy shows that round attacks', 
   third: ['the number of the round can be divided by 3 (3, 6, 9, and so on)', 'the number of the round cannot be divided by 3'],
   drawnWind: ['another card the enemy shows that round is a Wind-up', 'no other card the enemy shows that round is a Wind-up'], youLostLast: ['you lost Health in the round before', 'you lost no Health in the round before'],
   youHexed: ['you have Hex', 'you have no Hex'], youCoin: ['you have coin', 'you have no coin'], youLong: [`you played ${RULES.longTurn} or more cards in the round before`, `you played ${RULES.longTurn - 1} or fewer cards in the round before`] };
+// ---- added with the third lot of enemies (design/cards/more-foes.md). New lines only: three counters, one condition for a rule of choice, one condition for a card, two effects ----
+COUNT.landed = S => S.fight.foe.landed;   // the Health the enemy's attacks have taken from you so far this round. For a condition, not for a number: before the round ends it is 0, and a number would show that (It Drinks)
+COUNT.inHand = (S, a, c) => S.fight.hand.filter(k => !c || k.uid !== c.uid).length;   // the cards in your hand: at the end of a round those you did not play, for your own card those beside it, before and after you play it (The Cold Gets In)
+COUNT.laid = (S, a) => { const f = S.fight.foe; return Math.max(0, f.hex) + Math.max(0, f.fear) + (a === 'foe' ? 0 : Math.max(0, f.bleed)); };   // the Hex and Fear on the enemy, and on a card of yours its Bleed too. An enemy pays its Bleed and halves it as it attacks, so its own card does not count it (Entered Against You)
+MIND.youNerve = S => S.me.nerve > 0; WHEN.youNerve = ['you have Nerve', 'you have no Nerve'];   // a rule of choice may ask whether you have Nerve (the Confessor)
+ASK.answerChanged = S => (S.fight.foe.rage > 0) !== (S.fight.turn.attacks > 0);   // the enemy wrote down in its Rage whether you attacked last round, and this round you do the other thing (Asked Again)
+OPS.wage = (S, a, c, n) => { const f = S.fight.foe; f.took = Math.max(0, (f.took || 0) - num(S, n, a, c)); };   // n of the coin the enemy has taken is pay and not loot: a win does not bring it back. Written after ['coin', -n], which takes it and which the screen shows (The Arrears)
+OPS.quail = (S, a, c, n) => { const f = S.fight.foe, x = num(S, n, a, c); f.fear += x; say(S, 'fear', { who: 'foe', n: x }); check(S); };   // Fear an enemy lays on itself: the number as written, nothing of yours added (Hoar Field)
 const minds = (S, q) => Array.isArray(q) ? q.every(x => minds(S, x)) : q[0] === '!' ? !MIND[q.slice(1)](S) : MIND[q](S);
 const handOf = id => ((FOES[id] || {}).hand || []).filter(c => CARDS[c]);
 function chooseCard(S) { const f = S.fight.foe, H = handOf(f.id); if (!H.length) return null; const m = (FOES[f.id] || {}).mind || 'gap';

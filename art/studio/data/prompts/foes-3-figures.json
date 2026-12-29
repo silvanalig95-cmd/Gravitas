@@ -1,0 +1,122 @@
+{
+  "enemy/boar": {
+    "subject": "a huge wild boar standing square on a forest track, black bristles raised along its high shoulders, small eyes fixed straight ahead, long yellow tusks curving up from a mud-caked snout, an old pale scar across its flank",
+    "setting": "among torn-up roots and fallen acorns under bare oaks, with brown bracken dim behind it under a low rust-grey autumn sky",
+    "mood": "Heavy, short-sighted and not yet angry. Dull brown afternoon light under the trees."
+  },
+  "enemy/crows": {
+    "subject": "three large carrion crows standing close together on a broken shield half sunk in mud, black and heavy, the one in front with its wings half spread and its thick beak open, the others with heads cocked and one pale eye each turned towards us",
+    "setting": "on a churned field of old mud strewn with rusted helmets, with a leaning banner pole far behind them under a low ash-grey sky",
+    "mood": "Well fed and unhurried, waiting to see which way it goes. Flat grey daylight, a dull sheen on black feathers."
+  },
+  "enemy/icebound": {
+    "subject": "a dead traveller rising stiffly from a wayside stone, a tall thin man cased in ice, his grey wool cloak frozen in hard folds, frost thick in his beard and over his shut eyes, icicles hanging from his sleeves, one blue-white hand held out open before him",
+    "setting": "on a snow-covered road across a frozen lake, with a line of tall beacon poles dim behind him under a dark blue winter dusk sky",
+    "mood": "Patient and without malice, like the cold itself. Blue snow light, and no breath in the air."
+  },
+  "enemy/fevered": {
+    "subject": "a sick townsman swaying on his feet, thin and bareheaded, his linen shirt soaked dark with sweat and open at the throat, a brown blanket slipping off one shoulder, his skin flushed red and shining, eyes too wide, a butcher's cleaver hanging loose in one hand",
+    "setting": "on a rutted road before a shut town gate with a yellow cloth nailed to it, under a heavy yellow-grey sky",
+    "mood": "Burning up, and stronger for an hour than he has ever been. Sickly warm light, wet on his skin."
+  },
+  "enemy/sineater": {
+    "subject": "a gaunt old man in a long patched black coat, bareheaded, with lank grey hair and a hollow unshaven face, a wooden bowl held in one hand and a crust of dark bread in the other, a small heavy purse tied at his belt, standing stooped",
+    "setting": "beside a bier covered with a grey sheet, in a low farmhouse room lit by one candle, with shuttered windows dim behind him",
+    "mood": "Shunned and needed in the same house. Low candlelight on a man nobody looks at."
+  },
+  "enemy/kinsman": {
+    "subject": "a young farm man in a dark green wool hood and a mud-brown coat too big for him, a long narrow face with a clenched jaw and red-rimmed eyes, a plain arming sword held low in both hands with its point trembling",
+    "setting": "standing in the middle of a rutted road beside a fresh grave mound with a rough wooden cross, with bare hedges dim behind him under a low storm-grey sky",
+    "mood": "Grief with a blade in it, and no skill. Cold grey daylight before rain."
+  },
+  "enemy/canonsman": {
+    "subject": "a lean clerk in a long grey-blue gown with a black hood on his shoulders and a flat black cap, a small wooden board hung at his chest on a strap, a goose quill behind his ear, a long oak rod with a silver cap held upright in one hand",
+    "setting": "in the porch of a stone church, with a studded door half open behind him and cold daylight on the worn steps",
+    "mood": "Polite, exact, and never satisfied with one answer. Cool grey light, dull on the silver."
+  },
+  "enemy/summoner": {
+    "subject": "a heavy red-faced man in a rust-red coat with a fur collar and a wide black hat, a stuffed leather satchel held under one arm, a short thick cudgel hanging from his wrist by a thong, his free hand raised with the forefinger up",
+    "setting": "at a wayside cross on a muddy pilgrim road, with a tethered mule dim behind him under a pale overcast sky",
+    "mood": "Petty power, quite sure of itself. Flat silver daylight."
+  },
+  "enemy/leper": {
+    "subject": "a leper in a long undyed grey robe with a deep hood that hides the face, hands wrapped in strips of stained linen, a small bronze handbell held up in one hand and a wooden begging bowl in the other, standing very still",
+    "setting": "at the side of a rutted road beside a low thorn bush, with the long empty road dim behind him under a pale yellow evening sky",
+    "mood": "He has given fair warning. Low yellow light, and a wide space kept round him."
+  },
+  "enemy/ratking": {
+    "subject": "a great knot of black rats grown together at their tails, as wide as a cartwheel, the tails one matted tangle in the middle and the rats straining outward all round it, wet fur, bared yellow teeth, dozens of small red eyes",
+    "setting": "on the wet stone floor of a town drain, with a round brick culvert mouth dark behind it and one shaft of grey daylight falling through a grating above",
+    "mood": "One thing made of many, and all of it hungry. Thin grey light on wet fur."
+  },
+  "enemy/lampreys": {
+    "subject": "three long grey eel-like fish rising out of black water, each as long as a man's arm, blind and smooth, each with a round sucker mouth ringed with rows of small teeth, the one in front reared up highest with its mouth turned towards us",
+    "setting": "in a flooded mine gallery with rotten pit props, the water lit by a lantern left on a rock ledge",
+    "mood": "Blind, cold, and drawn to anything warm. Yellow lantern light on black water."
+  },
+  "enemy/falsepilgrim": {
+    "subject": "a smiling pilgrim in a wide grey felt hat with a cockle shell pinned to its brim, a long brown cloak wrapped close round him, a tall wooden staff in one hand and the other hand held out open for alms, his eyes sharp under the hat brim",
+    "setting": "on a pilgrim road beside a wayside shrine with burnt-down candles, with a line of bare poplars dim behind him under a pale gold morning sky",
+    "mood": "Humble, friendly, and watching your purse. Soft early light."
+  },
+  "enemy/hart": {
+    "subject": "a huge white stag standing with its head high, a wide rack of fourteen points, its pale coat scarred and grey with age, four old broken arrows standing out of its side and shoulder, dark eyes looking straight at us",
+    "setting": "between two leaning standing stones on a bare hilltop, with mist in the hollow behind it under a pale grey dawn sky",
+    "mood": "Old beyond its kind, and past being killed. Cold dawn light, white on the hide."
+  },
+  "enemy/halberdiers": {
+    "subject": "three halberdiers standing in step shoulder to shoulder, in wide-brimmed iron hats and quilted grey-blue coats with a red stripe down one sleeve, each holding a tall halberd upright at the same angle, the one in front with his mouth open, calling the count",
+    "setting": "on the packed earth of a drill yard, with a timber palisade and a watchtower dim behind them under a low slate-grey sky",
+    "mood": "Drilled past thinking: three men and one movement. Flat grey daylight, dull on the axe heads."
+  },
+  "enemy/confessor": {
+    "subject": "a tall priest in a long black habit with a violet stole round his neck, a narrow shaven face with heavy-lidded eyes and a small patient smile, one hand raised in blessing, the other holding a shut book against his chest",
+    "setting": "beside a carved wooden screen in a dim side chapel, with a rack of small candles burning behind him",
+    "mood": "Gentle, attentive, and keeping all of it. Warm candlelight that does not reach his eyes."
+  },
+  "enemy/weirthing": {
+    "subject": "a long pale thing risen half out of a river weir, like a great eel with a blunt eyeless head and a round mouth, its grey-white body as thick as a man's waist, draped in long black water weed like wet hair, coiled once round a row of broken stakes",
+    "setting": "in the brown water of a fish weir of woven hurdles, with wicker eel baskets on the bank and reeds dim behind it under a low green-grey evening sky",
+    "mood": "Thin, and waiting to be fed. Dull evening light on slack water."
+  },
+  "enemy/icebell": {
+    "subject": "a drowned bell-ringer standing upright under black lake ice, seen through the ice, a pale monk in a frozen grey habit with both hands closed on a rope that runs up to a great bronze bell hanging in the dark water above him, white cracks spreading across the ice",
+    "setting": "on a wide frozen lake swept bare by the wind, with the top of a sunken stone tower breaking the ice far behind under a dark night sky with a thin moon",
+    "mood": "Still ringing for a service nobody is coming to. Cold moonlight in black ice."
+  },
+  "enemy/vigilbearer": {
+    "subject": "a dead knight standing guard, tall in rusted plate armour rimed with frost, the visor shut, a torn white surcoat stiff with ice, both gauntlets closed on the pole of a great ragged banner frozen in mid-fold, a longsword at his hip",
+    "setting": "on a frozen battlefield strewn with snow-covered shapes, with broken shafts standing out of the snow dim behind him under a black night sky with pale stars",
+    "mood": "Faithful past any use, and counting the hours of his watch. Starlight on frost and rust."
+  },
+  "enemy/flintthree": {
+    "subject": "three hanged sergeants standing in a row, dead men in rusted mail shirts and faded yellow tabards, each with a frayed noose still round his neck and his head a little to one side, grey faces, the one in front holding out an open empty hand",
+    "setting": "before the shut gate of a stone fort, with a gallows beam jutting from the wall above and frost on the ground, under a heavy iron-grey sky",
+    "mood": "Owed, and not going anywhere until it is paid. Hard grey light, no shadows."
+  },
+  "enemy/wallcaptain": {
+    "subject": "a grey-bearded captain in a dented breastplate over a patched brown leather coat, bareheaded, broad and tired, a mason's trowel hanging from his belt, a short pike held upright in one hand and the other hand resting flat on a block of cut stone",
+    "setting": "on the walkway of a high fortress wall whose top courses are new pale stone, with a few men far along the parapet behind him under a low storm-grey sky",
+    "mood": "Stubborn, unpaid, and building his own monument. Cold wind and flat grey light."
+  },
+  "enemy/ploughcaptain": {
+    "subject": "a big sea-raider turned farmer, a broad man with a braided red-grey beard, in a mud-stained undyed linen shirt with the sleeves rolled and a sealskin cap, standing behind a wooden plough with one hand on its handle and a long bearded axe resting on his shoulder",
+    "setting": "in a half-ploughed barley field beside a small grey stone church, with a beached longship dim behind him under a pale gold evening sky",
+    "mood": "A man trying hard to be something else. Warm low light on turned earth."
+  },
+  "enemy/chaincaptain": {
+    "subject": "a tall hard-faced woman, a reaver captain in a salt-stained grey sealskin coat over a mail shirt, her fair hair in one thick braid, an iron ring of keys at her belt, one boot up on a great iron chain as thick as her arm, a broad-bladed sword held low in one hand",
+    "setting": "on a stone quay where the chain runs down into a harbour mouth, with three raiders and a striped sail dim behind her under a low red dusk sky",
+    "mood": "She has promised them this rock and means to keep it. Red evening light on wet iron."
+  },
+  "enemy/fingerkeeper": {
+    "subject": "a stout anxious monk in a black habit with the hood down, a ring of pale hair round his shaven crown, sweat on his round face, a small gilded reliquary box clutched against his chest with one arm and a tall brass altar candlestick raised in his other hand like a club",
+    "setting": "before a side altar in a priory church, with rows of small votive candles and a dark arch dim behind him",
+    "mood": "Frightened of the count, and more frightened of the prior. Warm candlelight, gold on the box."
+  },
+  "enemy/ceolwulf": {
+    "subject": "a gaunt knight past his best years, in old dented plate armour with no surcoat and no helmet, short grey hair and a long scar down one cheek, looking past us, a longsword held low at his side in one hand, the other hand open and half raised as if to wave us by",
+    "setting": "on a windy heath road beside a lone thorn tree, with a thin tired horse grazing dim behind him under a low pale grey sky",
+    "mood": "He walked away from the worst day of the realm, and has been walking since. Flat cold daylight."
+  }
+}

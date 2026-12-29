@@ -1,0 +1,250 @@
+{
+  "card/e_tusk": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "overcast",
+    "subject": "a huge wild boar coming straight towards us at a trot, head low, long yellow tusks curving up from a mud-caked snout, black bristles flat along its high shoulders",
+    "setting": "on a forest track among torn-up roots, with bare oaks dim behind it under a low rust-grey autumn sky",
+    "mood": "Not yet angry, only in the way. Dull grey-brown light under the trees."
+  },
+  "card/e_hackles": {
+    "shot": "sign",
+    "who": "nobody",
+    "light": "low sun",
+    "subject": "a huge wild boar standing side-on with its black bristles raised in a stiff ridge along its high shoulders and back, head lowered, one forefoot scraping the earth",
+    "setting": "at the edge of a bracken slope, with a fallen oak behind it under a pale yellow evening sky",
+    "mood": "A warning, and the only one. Low amber light along the ridge of bristles."
+  },
+  "card/s_woundedcharge": {
+    "shot": "below",
+    "who": "nobody",
+    "light": "storm",
+    "subject": "a huge wild boar at full charge straight at us, mouth open, long yellow tusks curving up from a mud-caked snout, black bristles raised along its high shoulders, a broken wooden shaft standing out of its bleeding flank",
+    "setting": "bursting out of brown bracken with clods of earth flying, against a low storm-grey sky",
+    "mood": "Hurt, and past stopping. Dark storm light behind a black shape."
+  },
+  "card/e_peck": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "overcast",
+    "subject": "a large carrion crow with its thick black beak driving down towards us, one pale eye turned on us, its wings half spread",
+    "setting": "against a flat ash-grey sky, with two more crows circling small above",
+    "mood": "Testing whether you still mind. Flat grey daylight on black feathers."
+  },
+  "card/e_rise": {
+    "shot": "sign",
+    "who": "nobody",
+    "light": "dawn",
+    "subject": "a great flock of carrion crows lifting all at once off a field of old mud, a black cloud of wings that hides the light",
+    "setting": "over rusted helmets and a leaning banner pole, under a pale yellow dawn sky",
+    "mood": "Nothing to hit: only wings and noise. Cold first light behind a black mass."
+  },
+  "card/s_eyes": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "dusk",
+    "subject": "three large carrion crows coming straight at us out of the air, black and heavy, claws forward and thick beaks open, the one in front very near with its wings spread wide and one pale eye fixed on us",
+    "setting": "over a churned field of old mud, under a dull red dusk sky",
+    "mood": "They have stopped waiting. Red evening light behind black wings."
+  },
+  "card/e_frozengrip": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "snow",
+    "subject": "a dead man's blue-white hand cased in clear ice, held out open towards us, frost thick on the frozen grey wool sleeve behind it and icicles hanging from the cuff",
+    "setting": "over a snow-covered road, with tall beacon poles dim behind under a dark blue winter dusk sky",
+    "mood": "It does not close. It does not need to. Blue snow light."
+  },
+  "card/s_coldgetsin": {
+    "shot": "person",
+    "who": "one",
+    "light": "night",
+    "subject": "a dead traveller cased in ice, a tall thin man with frost thick in his beard and over his shut eyes, his grey wool cloak frozen in hard folds, standing very close and facing us, white frost creeping outward from him over everything near",
+    "setting": "on a frozen lake at night, with a line of tall beacon poles behind him under a black sky with a thin moon",
+    "mood": "It finds the hand that is doing nothing. Thin moonlight on ice."
+  },
+  "card/s_feverstrength": {
+    "shot": "below",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a sick townsman lunging towards us, thin and bareheaded, his linen shirt soaked dark with sweat and open at the throat, his flushed red skin shining, eyes too wide, a butcher's cleaver swung up high in one hand",
+    "setting": "on a rutted road before a shut town gate, against a heavy yellow-grey sky",
+    "mood": "For an hour he is stronger than he has ever been. Sickly flat light, wet on his skin."
+  },
+  "card/e_feverpasses": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "a sick townsman seen close, thin and bareheaded, his linen shirt soaked dark with sweat, his flushed red skin shining, coughing towards us with one open hand reaching out",
+    "setting": "in a narrow lane at night, lit from one side by a watch fire in an iron basket",
+    "mood": "What he has, he shares. Hot orange firelight on wet skin."
+  },
+  "card/s_takeiton": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a gaunt old man, bareheaded, in a long patched black coat, with lank grey hair and a hollow unshaven face, lifting a crust of dark bread to his open mouth with one hand, his eyes fixed on us over it",
+    "setting": "beside a bier covered with a grey sheet, in a low room lit by one candle",
+    "mood": "He eats what you carry, and it feeds him. Low candlelight on a hollow face."
+  },
+  "card/e_nameyourdead": {
+    "shot": "close",
+    "who": "one",
+    "light": "window",
+    "subject": "a gaunt bareheaded old man in a long patched black coat, pointing one long finger straight at us, his mouth open in mid-word",
+    "setting": "in the doorway of a farmhouse, with grey daylight behind him and a covered bier dim in the room",
+    "mood": "He knows who you buried, and says so. Cold daylight from the door."
+  },
+  "card/e_corpsebread": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "window",
+    "subject": "a flat round loaf of dark bread with a pinch of white salt on it, resting on the chest of a shrouded body under a grey linen sheet",
+    "setting": "on a trestle in a bare cold room, with one shuttered window letting in a thin shaft of daylight",
+    "mood": "Somebody has to eat it. Thin daylight, and nothing else in the room."
+  },
+  "card/s_formybrother": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "a young farm man running at us, in a dark green wool hood and a mud-brown coat too big for him, a plain arming sword raised over his shoulder, his long narrow face twisted and his mouth open",
+    "setting": "on a rutted road beside a fresh grave mound with a rough wooden cross, under a low storm-grey sky with rain coming",
+    "mood": "No skill in it at all, and all of his weight. Cold grey light before rain."
+  },
+  "card/e_blindwithit": {
+    "shot": "deed",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a young farm man seen from the side, in a dark green wool hood and a mud-brown coat, swinging a plain arming sword so wide that he has turned half round and nearly lost his footing, his head down",
+    "setting": "on a muddy road between bare hedges, under a flat pale grey sky",
+    "mood": "He is not looking at anything. Flat grey daylight."
+  },
+  "card/e_askedonce": {
+    "shot": "person",
+    "who": "one",
+    "light": "window",
+    "subject": "a lean clerk with a goose quill held ready over a small wooden board at his chest, in a long grey-blue gown and a flat black cap, his head tilted and his pale eyes on us, waiting",
+    "setting": "in the porch of a stone church, with cold daylight from the open door on one side of him",
+    "mood": "The question is simple. He will ask it again. Cool daylight."
+  },
+  "card/s_askedagain": {
+    "shot": "below",
+    "who": "one",
+    "light": "window",
+    "subject": "a lean clerk standing over us, in a long grey-blue gown with a black hood on his shoulders and a flat black cap, a long oak rod with a silver cap raised in one hand, his other hand holding a small wooden board against his chest",
+    "setting": "in the porch of a stone church, under the dark ribs of its roof, with grey daylight from the door behind him",
+    "mood": "That is not what you said before. Cool light, dull on the silver."
+  },
+  "card/e_rod": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a long oak rod with a worn silver cap, held upright in a thin hand in a grey-blue sleeve, the silver cap large and near",
+    "setting": "in the dark nave of a church, with a row of small candle flames far behind it",
+    "mood": "It keeps order in the nave. Candlelight on old silver."
+  },
+  "card/s_entered": {
+    "shot": "close",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a heavy red-faced man holding a long tally stick cut with many notches out towards us, in a rust-red coat with a fur collar and a wide black hat, pointing at the stick with his other hand",
+    "setting": "at a wayside cross on a muddy pilgrim road, under a pale overcast sky",
+    "mood": "Everything you did to him is counted. Flat silver daylight."
+  },
+  "card/e_bell": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "low sun",
+    "subject": "a small bronze handbell held up in a hand wrapped in strips of stained linen, the sleeve of an undyed grey robe behind it",
+    "setting": "over a long empty road, under a pale yellow evening sky",
+    "mood": "Fair warning, given three times. Low amber light on old bronze."
+  },
+  "card/s_touch": {
+    "shot": "close",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a leper very near and facing us, in a long undyed grey robe with a deep hood that hides the face, one hand wrapped in strips of stained linen reaching out towards us with the fingers spread",
+    "setting": "on a rutted road beside a low thorn bush, under a dull red dusk sky",
+    "mood": "He kept away from you. You did not keep away from him. Red evening light, and the hood full of dark."
+  },
+  "card/e_hundredteeth": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "fire",
+    "subject": "a dozen black rats pressed side by side, all facing us with their mouths open, yellow teeth bared and small red eyes, wet fur bristling",
+    "setting": "on the wet stones of a town drain, lit by a torch dropped on the floor",
+    "mood": "Small bites, a great many of them. Low torchlight in wet eyes."
+  },
+  "card/s_morecomeup": {
+    "shot": "above",
+    "who": "nobody",
+    "light": "window",
+    "subject": "a great knot of black rats as wide as a cartwheel, grown together at their tails, and more black rats pouring up towards it out of a round drain hole in the floor",
+    "setting": "on the wet stone floor of a town drain, under one shaft of grey daylight from a grating",
+    "mood": "There were thirty. There are more now. Thin grey daylight on wet fur."
+  },
+  "card/e_overboots": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "fire",
+    "subject": "a stream of black rats running straight towards us along a narrow stone ledge, shoulder to shoulder, the nearest ones already leaping",
+    "setting": "in a brick drain tunnel lit by a lantern hung on a hook, with black water below the ledge",
+    "mood": "No room to stand, and less each moment. Yellow lantern light."
+  },
+  "card/e_squeal": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "night",
+    "subject": "a great knot of black rats drawn tight into one bristling ball, grown together at their tails, every head thrown back and every mouth open at once",
+    "setting": "in the mouth of a round brick culvert, on wet cobbles under a night sky with a thin moon",
+    "mood": "One voice from thirty throats. Cold moonlight on wet fur."
+  },
+  "card/e_latch": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "fire",
+    "subject": "the round sucker mouth of a long grey eel-like fish, ringed with rows of small hooked teeth, wide open and coming straight at us out of black water",
+    "setting": "in a flooded mine gallery, with a lantern on a rock ledge far behind it",
+    "mood": "It fastens on and stays. Yellow lantern light on wet teeth."
+  },
+  "card/s_drink": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "window",
+    "subject": "three long grey eel-like fish hanging in dark red water, blind and smooth, each with a round sucker mouth ringed with rows of small teeth, their bodies swollen thick",
+    "setting": "in the pool under a flooded mine shaft, in a shaft of pale daylight falling from far above",
+    "mood": "What you still carry feeds them. Pale daylight in reddened water."
+  },
+  "card/e_thrash": {
+    "shot": "sign",
+    "who": "nobody",
+    "light": "fog",
+    "subject": "a long grey eel-like fish thrashing half out of the water in a great loop, water flying off its smooth body, its round toothed mouth turned towards us",
+    "setting": "among the reeds of a ferry landing, in thick white morning mist over still brown water",
+    "mood": "All muscle, and nothing to hold it by. White mist and dull water."
+  },
+  "card/s_knifecloak": {
+    "shot": "close",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a pilgrim very near and stepping in towards us, in a wide grey felt hat with a cockle shell pinned to its brim, his long brown cloak thrown open by one arm and a narrow grey knife held low in the hand beneath it, his smile gone",
+    "setting": "on a pilgrim road beside a wayside shrine, under a dull red dusk sky",
+    "mood": "The shell is real. So is this. Red evening light under the hat brim."
+  },
+  "card/e_alms": {
+    "shot": "person",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a smiling pilgrim holding out an open hand towards us for alms, in a wide grey felt hat with a cockle shell pinned to its brim and a long brown cloak, his head bowed a little and his eyes sharp under the hat brim",
+    "setting": "beside a wayside shrine on a pilgrim road, under a pale gold morning sky",
+    "mood": "A penny for the road, friend. Soft early light."
+  },
+  "card/e_pilgrimstaff": {
+    "shot": "deed",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a pilgrim in a wide grey felt hat and a long brown cloak, seen from the side, swinging a tall wooden staff round in both hands at shoulder height",
+    "setting": "on a muddy road between bare poplars, under a flat pale grey sky",
+    "mood": "Clumsy, and meant to look it. Flat grey daylight."
+  }
+}
