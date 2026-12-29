@@ -26,16 +26,17 @@ public class LibraryTests
     [Fact]
     public void The_manifest_is_one_line_of_JavaScript_in_this_exact_shape()
     {
+        // A picture is a PNG; one the first version saved is listed under the name it has, as a JPEG.
         string text = Library.ManifestText(new Dictionary<string, Library.FinalInfo>
         {
-            ["card/strike"] = new(1234567890123, 512, 512),
-            ["card/guard"] = new(42, 512, 512),
-            ["hero/sworn"] = new(7, 512, 768),
+            ["card/strike"] = new(1234567890123, 768, 576),
+            ["card/guard"] = new(42, 512, 512, Jpeg: true),
+            ["hero/sworn"] = new(7, 768, 1152),
         });
         Assert.Equal("window.GRAVITAS_FINAL = {\"v\":1,\"pictures\":{"
             + "\"card/guard\":{\"file\":\"card/guard.jpg\",\"w\":512,\"h\":512,\"t\":42},"
-            + "\"card/strike\":{\"file\":\"card/strike.jpg\",\"w\":512,\"h\":512,\"t\":1234567890123},"
-            + "\"hero/sworn\":{\"file\":\"hero/sworn.jpg\",\"w\":512,\"h\":768,\"t\":7}}};\n", text);
+            + "\"card/strike\":{\"file\":\"card/strike.png\",\"w\":768,\"h\":576,\"t\":1234567890123},"
+            + "\"hero/sworn\":{\"file\":\"hero/sworn.png\",\"w\":768,\"h\":1152,\"t\":7}}};\n", text);
         Assert.Equal("window.GRAVITAS_FINAL = {\"v\":1,\"pictures\":{}};\n", Library.ManifestText([]));
     }
 
@@ -62,13 +63,13 @@ public class LibraryTests
 
         Assert.True(isFinal);
         Assert.Equal(png, File.ReadAllBytes(repo.Layout.OriginalFile(strike.Id)));                 // the original, untouched
-        Assert.Equal((128, 128), Pictures.JpegSize(repo.Layout.FinalFile(strike.Id)));             // the keep size of its class
-        Assert.Equal((128, 192), Pictures.JpegSize(repo.Layout.FinalFile(sworn.Id)));
+        Assert.Equal((128, 128), Pictures.SizeOf(repo.Layout.FinalFile(strike.Id)));             // the keep size of its class
+        Assert.Equal((128, 192), Pictures.SizeOf(repo.Layout.FinalFile(sworn.Id)));
 
         JsonObject pictures = Manifest(repo)["pictures"]!.AsObject();
         Assert.Equal(1, (int)Manifest(repo)["v"]!);
         Assert.Equal(["card/strike", "hero/sworn"], pictures.Select(p => p.Key));
-        Assert.Equal("card/strike.jpg", (string)pictures["card/strike"]!["file"]!);
+        Assert.Equal("card/strike.png", (string)pictures["card/strike"]!["file"]!);
         Assert.Equal((128, 128), ((int)pictures["card/strike"]!["w"]!, (int)pictures["card/strike"]!["h"]!));
         Assert.Equal((128, 192), ((int)pictures["hero/sworn"]!["w"]!, (int)pictures["hero/sworn"]!["h"]!));
         Assert.True((long)pictures["card/strike"]!["t"]! > 0);
@@ -125,7 +126,7 @@ public class LibraryTests
         Assert.False(File.Exists(repo.Layout.FinalFile(strike.Id)));
         Assert.False(File.Exists(repo.Layout.OriginalFile(strike.Id)));
         Assert.Equal(png, File.ReadAllBytes(Path.Combine(repo.Layout.Removed, "card", "strike__11.png")));
-        Assert.Equal(jpg, File.ReadAllBytes(Path.Combine(repo.Layout.Removed, "card", "strike__11.jpg")));
+        Assert.Equal(jpg, File.ReadAllBytes(Path.Combine(repo.Layout.Removed, "card", "strike__11.final.png")));
         Assert.Null(library.Of(strike.Id).Final);
         Assert.Empty(Manifest(repo)["pictures"]!.AsObject());
         Assert.Empty(Records(repo));
@@ -305,10 +306,10 @@ public class LibraryTests
         Assert.Contains(11L, here.SeedsUsed(strike.Id));               // the committed record remembers the seed
         Assert.False(here.Rebuild(strike, cls, repo.Style.Trim, whole: true));
 
-        // Deleting it there still destroys nothing: the JPEG goes to the removed folder.
+        // Deleting it there still destroys nothing: the picture goes to the removed folder.
         byte[] jpg = File.ReadAllBytes(repo.Layout.FinalFile(strike.Id));
         here.Delete(strike);
-        Assert.Equal(jpg, File.ReadAllBytes(Path.Combine(repo.Layout.Removed, "card", "strike__11.jpg")));
+        Assert.Equal(jpg, File.ReadAllBytes(Path.Combine(repo.Layout.Removed, "card", "strike__11.final.png")));
     }
 
     [Fact]

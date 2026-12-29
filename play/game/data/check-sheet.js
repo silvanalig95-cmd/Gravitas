@@ -79,13 +79,13 @@ const picture = (where, key, id, group) => { if (id === undefined) bad(where, `n
     if (all[k]) bad('ids', `'${k}' is both a ${all[k]} and a ${kind}`); all[k] = kind; } }
 
 // ---------------------------------------------------------------------------------------------------------------- what a thing's text says its kit is
-// The text of a piece of gear, a follower or a trait states its numbers in fixed sentences. They are read back and must be the kit, no more and no less.
-function said(text) { const k = {}, sign = w => /less|lower/.test(w) ? -1 : 1, put = (key, n) => { k[key] = (k[key] || 0) + n; }; let m;
-  if ((m = /Your attacks deal (\d+) (more|less)\./.exec(text))) put('atk', +m[1] * sign(m[2])); if ((m = /Your guard cards block (\d+) (more|less)\./.exec(text))) put('grd', +m[1] * sign(m[2]));
-  if ((m = /Your curse cards give (\d+) (more|less) Hex\./.exec(text))) put('hex', +m[1] * sign(m[2])); if ((m = /Your companion cards deal, block and heal (\d+) (more|less)\./.exec(text))) put('comp', +m[1] * sign(m[2]));
-  if ((m = /Start every round with (\d+) Guard\./.exec(text))) put('ward', +m[1]); if ((m = /(\d+) (more|less) Effort in the first round/.exec(text))) put('first', +m[1] * sign(m[2]));
-  if ((m = /Your Nerve holds (\d+) (more|less)\./.exec(text))) put('nerve', +m[1] * sign(m[2])); if ((m = /Your greatest Body is (\d+) (higher|lower)\./.exec(text))) put('max', +m[1] * sign(m[2]));
-  if (/A light that lasts/.test(text)) put('light', 1); return { kit: k, card: (/Adds (.+?) to your deck\./.exec(text) || [])[1] || null }; }
+// The text of a piece of gear, a follower or a trait states its numbers in fixed lines (WORDING.md). They are read back and must be the kit,
+// no more and no less.
+const LINES = { atk: 'Damage of each of your **attacks** [N]', grd: '**Guard** from each of your cards that gives Guard [N]', hex: '**Hex** your cards apply [N]', comp: 'Numbers on your **Companion** cards [N]',
+  ward: '**Guard** at the start of every round [N]', first: '_First round of every fight:_ **Effort** [N]', nerve: 'Maximum **Nerve** [N]', max: '**Maximum Health** [N]' };
+function said(text) { const kit = {}; let card = null; for (const l of text.split('\n')) { const n = /\[([+-]\d+)\]/.exec(l), k = n && Object.keys(LINES).find(x => LINES[x] === l.replace(n[0], '[N]')), c = /^Adds \*\*(.+?)\*\* to your deck$/.exec(l);
+    if (k) kit[k] = (kit[k] || 0) + +n[1]; else if (/^You (carry|have) a light\b/.test(l)) kit.light = 1; else if (c) card = c[1]; }
+  return { kit, card }; }
 function carried(where, T, o) { o = o || {};
   if (!str(T.name)) bad(where, 'no name'); if (!str(T.text)) bad(where, 'no text'); if (!str(T.line)) bad(where, 'no line'); if (T.later !== undefined && !str(T.later)) bad(where, '`later` is a sentence, or left out');
   if (T.from === undefined) bad(where, 'no `from`: name the catalogue entry, or null'); else if (T.from !== null && !CATALOGUE.has(T.from)) bad(where, `from '${T.from}' is not an entry in design/world/rewards.js`);
@@ -94,7 +94,7 @@ function carried(where, T, o) { o = o || {};
   for (const k in kit) { if (!KIT.has(k)) bad(where, `unknown kit key '${k}' (WORLD.md knows ${[...KIT].join(', ')})`); else if (!isInt(kit[k]) || kit[k] === 0) bad(where, `kit.${k} is ${kit[k]}: a whole number, not 0`); else if (k === 'light' && kit[k] !== 1) bad(where, 'kit.light is 1'); else if (k === 'ward' && kit[k] < 0) bad(where, 'kit.ward cannot be less than 0'); }
   if (T.card != null && !CARDS[T.card]) bad(where, `its card '${T.card}' is not defined in CARDS`);
   if (str(T.text)) { const S = said(T.text); if (!same(Object.entries(S.kit).sort(), Object.entries(kit).sort())) bad(where, `the text says ${JSON.stringify(S.kit)} and the kit is ${JSON.stringify(kit)}`);
-    const name = T.card && CARDS[T.card] ? CARDS[T.card].name : null; if (S.card !== name) bad(where, name ? `the text should say “Adds ${name} to your deck.”${S.card ? ` It says “${S.card}”.` : ''}` : `the text adds “${S.card}”, and there is no card`); }
+    const name = T.card && CARDS[T.card] ? CARDS[T.card].name : null; if (S.card !== name) bad(where, name ? `the text should have the line “Adds **${name}** to your deck”${S.card ? ` It says “${S.card}”.` : ''}` : `the text adds “${S.card}”, and there is no card`); }
   if (!T.wants && !o.bare && !T.card && !Object.keys(kit).length) bad(where, 'it does nothing: no kit and no card'); }
 
 // ---------------------------------------------------------------------------------------------------------------- gear
@@ -121,7 +121,7 @@ for (const s of SLOTS) { const cheap = working.filter(g => g.slot === s && g.tie
 
 // ---------------------------------------------------------------------------------------------------------------- traits
 { const list = Object.values(TRAITS); if (list.length < 10 || list.length > 14) bad('traits', `${list.length}: the first build has about 12`);
-  const O = TRAITS.oathbound; if (!O) bad('traits', "'oathbound' is missing"); else { if (O.oathbound !== true) bad('trait oathbound', 'it must carry oathbound: true'); if (O.text !== 'You will not choose anything foul. Your Nerve holds 1 more.') bad('trait oathbound', 'its text is “You will not choose anything foul. Your Nerve holds 1 more.”'); }
+  const O = TRAITS.oathbound; if (!O) bad('traits', "'oathbound' is missing"); else { if (O.oathbound !== true) bad('trait oathbound', 'it must carry oathbound: true'); if (!/^You cannot take a \*\*Foul\*\* choice/.test(O.text)) bad('trait oathbound', 'its text begins “You cannot take a **Foul** choice”'); }
   if (!TRAITS.branded) bad('traits', "'branded' is missing");
   for (const t of list) { const where = `trait ${t.id}`; carried(where, t, { bare: t.oathbound === true }); if (t.wants) bad(where, 'a trait that waits for a rule: leave it out');
     if (t.oathbound !== undefined && t.id !== 'oathbound') bad(where, 'only the Oathbound carry `oathbound`');
@@ -302,10 +302,10 @@ for (const V of Object.values(SERVICES)) { const at = `service ${V.id}`, g = giv
     if (of('remove').some(e => !e[1] || e[1].burden !== 'only') && !body && o.price < PRICES.remove) bad(where, `a card removed for ${o.price}: the going rate is ${PRICES.remove}, and rising`);
     if (of('upgrade').length && !body && (o.price < PRICES.upgrade - 2 || o.price > PRICES.upgrade + 2)) bad(where, `a card upgraded for ${o.price}: the going rate is ${PRICES.upgrade}`);
     // the text says the numbers the effects carry, and no others
-    const inText = (o.text.match(/\d+/g) || []).map(Number), inFx = []; (function nums(l) { for (const e of l) { const k = e[0];
-      if (k === 'heal' && e[1] >= 90) { if (!/greatest Body/.test(o.text)) bad(where, 'it heals everything and the text does not say “to your greatest Body”'); } else if (k === 'nerve' && e[1] >= 9) { if (!/Nerve is whole/.test(o.text)) bad(where, 'it gives all Nerve and the text does not say “Your Nerve is whole.”'); }
-      else if (['coin', 'body', 'heal', 'max', 'nerve', 'nerveMax'].includes(k)) inFx.push(Math.abs(e[1])); else if (k === 'attr') inFx.push(Math.abs(e[2])); else if (k === 'test') { inFx.push(e[2]); nums(e[3] || []); nums(e[4] || []); } else if (k === 'chance') { nums(e[2] || []); nums(e[3] || []); } else if (k === 'pick') for (const x of e[1] || []) nums(x.fx || []); } })(o.fx);
-    for (const n of inText) if (!inFx.includes(n) && n !== o.price) bad(where, `the text says ${n} and the effects do not: “${o.text}”`); for (const n of inFx) if (!inText.includes(n) && n !== 1) bad(where, `the effects have ${n} and the text does not: “${o.text}”`);
+    const inText = [...o.text.matchAll(/\[[+-]?(\d+)!?\]/g)].map(m => +m[1]), digits = (o.text.match(/\d+/g) || []).map(Number), inFx = []; (function nums(l) { for (const e of l) { const k = e[0];
+      if (k === 'heal' && e[1] >= 90) { if (!/\*\*Health\*\*.* maximum/.test(o.text)) bad(where, 'it heals everything and the text does not say “**Health** up to your maximum”'); } else if (k === 'nerve' && e[1] >= 9) { if (!/\*\*Nerve\*\*.* maximum/.test(o.text)) bad(where, 'it gives all Nerve and the text does not say “**Nerve** up to your maximum”'); }
+      else if (['coin', 'body', 'heal', 'max', 'nerve', 'nerveMax'].includes(k)) inFx.push(Math.abs(e[1])); else if (k === 'mend' && isInt(e[2])) inFx.push(e[2]); else if (k === 'attr') inFx.push(Math.abs(e[2])); else if (k === 'test') { inFx.push(e[2]); nums(e[3] || []); nums(e[4] || []); } else if (k === 'chance') { nums(e[2] || []); nums(e[3] || []); } else if (k === 'pick') for (const x of e[1] || []) nums(x.fx || []); } })(o.fx);
+    for (const n of inText) if (!inFx.includes(n) && n !== o.price) bad(where, `the text says ${n} and the effects do not: “${o.text}”`); for (const n of inFx) if (!digits.includes(n) && n !== 1) bad(where, `the effects have ${n} and the text does not: “${o.text}”`);
     if (o.price > 0) { if (of('heal').length || of('body').some(e => e[1] > 0)) g.heal = true; if (of('mend').some(e => e[1] === 'wound' || e[1] === 'any')) g.mend = true; if (of('remove').some(e => !e[1] || e[1].burden !== 'only')) g.remove = true; if (of('upgrade').length) g.upgrade = true; if (of('cards').length) g.card = true; if (of('gear').length || of('gears').length) g.gear = true; } }); }
 
 // ---------------------------------------------------------------------------------------------------------------- places

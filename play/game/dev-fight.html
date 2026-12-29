@@ -51,6 +51,8 @@
 //   add     card ids added to the character's deck, written the same way
 //   terms   a rule a fight can come with (a key of the table: quietly, in-the-dark, the-line ...)      t   more terms, as JSON: t={"foeGuard":8}
 //   place   a picture from img/places (market-town, heath, garrison ...)
+//   tone    tone=0 shows painted pictures as they were painted (the game tones them: Kit.config({ tone }))
+//   frame   frame=plain shows the cards in the earlier bronze double rule (the game's frame is the Tablet: Kit.config({ frame }))
 //   ground  a finished picture to lie behind the fight, where one exists: ground=place/market-town (a land's own picture), or ground=1 for the picture of the place chosen
 //   law     the law of a land by the land's kind, with its own words: law=mine          lay   the arrangement of the middle: a (the game's), b, c
 //   attr    might:4,finesse:3                 body, nerve   numbers            seed   a number: the same fight again
@@ -67,7 +69,7 @@
 const ART = window.GRAVITAS_ART || '../../art/', RANK = ['common', 'uncommon', 'rare', 'rare', 'rare'];
 const art = (kind, id, tier) => id == null ? null : kind === 'card' ? `${ART}cards/${id}.png` : kind === 'figure' ? `${ART}figures/${id}.png` : kind === 'item' ? `${ART}items/${RANK[tier || 0]}/${id}.png` : kind === 'place' ? `img/places/${id}.png` : null;
 const data = GameData.install(Fight, Run);
-Kit.config({ art }).finals(window.GRAVITAS_FINAL, ART + 'final/'); Kit.learn(data.glossary);   // the one glossary of the game: the kit holds no words of its own
+Kit.config(Object.assign({ art }, /[?&]tone=0/.test(location.search) ? { tone: 0 } : null, /[?&]frame=(\w+)/.test(location.search) ? { frame: RegExp.$1 } : null)).finals(window.GRAVITAS_FINAL, ART + 'final/'); Kit.learn(data.glossary);   // the one glossary of the game: the kit holds no words of its own
 
 // ---- rules a fight can come with: those of the game, and a few to try the screen with ----
 const TERMS = { none: { name: 'No rule', note: 'An open fight' } };

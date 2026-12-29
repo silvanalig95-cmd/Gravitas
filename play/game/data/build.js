@@ -6,8 +6,8 @@ const C = require('../../../design/cards/cards.js'), FO = require('../../../desi
 
 // ---- what the first build holds ----
 const HEROES = ['sworn', 'sellsword', 'penitent'];
-const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', make: { name: 'For Hire', kind: 'calling', line: 'Loyal while the purse is heavy.', text: 'Adds Earn It to your deck.' } },
-  penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds The Scourge to your deck.' } } };
+const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', make: { name: 'For Hire', kind: 'calling', line: 'Loyal while the purse is heavy.', text: 'Adds **Earn It** to your deck' } },
+  penitent: { gear: 'penitents-scourge', make: { name: 'Penitent’s Scourge', slot: 'hand', tier: 1, price: 20, line: 'Knotted by its owner, for its owner.', text: 'Adds **The Scourge** to your deck' } } };
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 
@@ -38,7 +38,7 @@ for (const id of ['wound', 'dread', 'debt', 'guilt', 'weariness', 'broken']) nam
 const wantFoes = new Set(['revenant-knight', 'ferryman']); for (const p of Object.values(places)) for (const f of p.gate.concat(p.foes, p.wayout)) wantFoes.add(f); for (const f of named.fight) wantFoes.add(f);
 const foes = {};
 // placeholder pictures: enemies that are a crowd or a thing have no figure of their own yet, and most cards no picture
-const STAND_IN = { beggars: 'camp-follower', resurrection: 'plague-doctor', weepingsaint: 'abbess', plaguecart: 'plague-doctor', ashenhost: 'fallen-paladin', mirror: 'lantern-ghost', choirbelow: 'cult-hierophant', 'the-pack': 'hound-keeper', palerider: 'hollow-king', famine: 'drowned-man', hangedmen: 'barrow-wight' };
+const STAND_IN = { beggars: 'camp-follower', resurrection: 'plague-doctor', weepingsaint: 'abbess', plaguecart: 'plague-doctor', ashenhost: 'fallen-paladin', mirror: 'lantern-ghost', choirbelow: 'cult-hierophant', 'the-pack': 'hound-keeper', palerider: 'hollow-king', famine: 'drowned-man', hangedmen: 'barrow-wight', 'the-host': 'castellan' };
 const ART = { attack: ['strike', 'hew', 'lunge', 'twin', 'cleave', 'sunder', 'lowblow', 'vein', 'drain', 'reckoning', 'bloodprice', 'maul', 'volley', 'bleed', 'judgement'], guard: ['guard', 'brace', 'parry', 'riposte', 'hold', 'bide', 'oath', 'bulwark', 'shield-wall', 'last-stand'],
   trick: ['wind', 'feint', 'quick', 'grudge', 'bones', 'pact', 'rally', 'caltrops', 'smoke', 'snare', 'goad', 'torch', 'spoil', 'held', 'poison', 'prayer'], curse: ['hex', 'eye', 'blight', 'curse', 'fear'], companion: ['hound', 'hired', 'pilgrim', 'foundling'], burden: ['wound', 'debt', 'dread', 'weariness', 'brand', 'vow'] };
 const HAVE = new Set(Object.values(ART).flat()), hash = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
@@ -47,11 +47,12 @@ for (const id of wantFoes) { const f = FO.foes[id]; if (!f) { broken.push(`No en
 
 // One enemy or several: a band is several by its rule, and these are several by their name. The screens word them as "they".
 const SEVERAL = ['cutpurses', 'resurrection', 'deacon', 'fenlights'];
-// Met only late in a run: the Pale Rider's Appointed Hour takes 30 Health that nothing stops, a whole character at the start.
-const LATE_ONLY = ['palerider'];
+// How far out an enemy begins (play/game/land.js, `here`). Late only, from level 7 on: the Pale Rider's Appointed Hour takes 30 Health that nothing stops, a whole character at the start,
+// and the Hollow King and the Fallen Paladin are measured against a grown one. Not early, from level 3 on: bosses whose fight needs a deck with a few answers in it.
+const LATE_ONLY = ['palerider', 'hollowking', 'fallen-paladin'], NOT_EARLY = ['tourney', 'creditor', 'finder', 'the-host'];
 // A boss is an enemy that holds some place's way out. One the catalogue calls a boss that holds none here is a gatekeeper.
 const holdsWayOut = new Set(Object.values(places).flatMap(p => p.wayout));
-for (const [id, f] of Object.entries(foes)) { const more = {}; if (f.band || SEVERAL.includes(id)) more.plural = true; if (LATE_ONLY.includes(id)) more.lateOnly = true; if (f.role === 'boss' && !holdsWayOut.has(id)) more.role = 'gatekeeper'; if (Object.keys(more).length) foes[id] = Object.assign({}, f, more); }
+for (const [id, f] of Object.entries(foes)) { const more = {}; if (f.band || SEVERAL.includes(id)) more.plural = true; if (LATE_ONLY.includes(id)) more.lateOnly = true; if (NOT_EARLY.includes(id)) more.notEarly = true; if (f.role === 'boss' && !holdsWayOut.has(id)) more.role = 'gatekeeper'; if (Object.keys(more).length) foes[id] = Object.assign({}, f, more); }
 notes.push(`${Object.values(foes).filter(f => f.role === 'boss').length} bosses hold a way out; ${Object.values(foes).filter(f => f.plural).length} enemies are several.`);
 
 // ---- cards ----

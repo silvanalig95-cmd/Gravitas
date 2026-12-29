@@ -13,15 +13,15 @@
 .gv.paused { pointer-events: none; }
 
 /* the place */
-.gv .gv-bg { z-index: 0; } .gv .gv-bg.dusk canvas.fx-live { filter: url(#gv-dusk); } .gv .gv-defs { position: absolute; width: 0; height: 0; } .gv .gv-bg.none { left: 0; right: 0; top: 0; background: radial-gradient(ellipse 30% 46% at 50% 26%, #2a3442, transparent 72%), linear-gradient(#141a24, #0f1115 92%); }
+.gv .gv-bg { z-index: 0; } .gv .gv-bg.none { left: 0; right: 0; top: 0; background: radial-gradient(ellipse 30% 46% at 50% 26%, #2a3442, transparent 72%), linear-gradient(#141a24, #0f1115 92%); }
 .gv .gv-veil { left: 0; right: 0; top: 0; z-index: 1; background: linear-gradient(rgba(15, 17, 21, .34), rgba(15, 17, 21, .26) 50%, #0f1115 98%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
 .gv .gv-shade { left: 0; right: 0; top: 0; z-index: 1; pointer-events: none; }
 /* A painted ground is not brought down to dusk as a pixel ground is: nothing recolours a finished picture. The veil of the stage lies heavier on it, so that the words of the stage stay readable. */
-.gv .gv-bg.painted ~ .gv-veil { background: linear-gradient(rgba(15, 17, 21, .66), rgba(15, 17, 21, .6) 50%, #0f1115 98%), linear-gradient(90deg, #0f1115, transparent 12%, transparent 88%, #0f1115); }
+.gv .gv-bg.painted ~ .gv-veil { background: linear-gradient(rgba(15, 17, 21, .34), rgba(15, 17, 21, .08) 44%, rgba(15, 17, 21, .46) 80%, #0f1115 99.5%), linear-gradient(90deg, #0f1115, transparent 10%, transparent 90%, #0f1115), linear-gradient(rgba(13, 15, 19, .26), rgba(13, 15, 19, .32) 14%, rgba(13, 15, 19, .32) 84%, rgba(13, 15, 19, 0)); }
 .gv .gv-under { left: 0; right: 0; bottom: 0; z-index: 2; background: linear-gradient(#171a20, #0f1115 70%); border-top: 2px solid #8d7242; box-shadow: 0 -1px 0 var(--edge), inset 0 1px 0 var(--edge), inset 0 3px 0 #0f1115, inset 0 4px 0 #4a4233; }
 .gv .gv-top { left: 0; right: 0; top: 0; height: 46px; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: linear-gradient(#0f1115ee, #0f111500); }
 .gv .gv-top .nm, .gv .gv-deckn .nm, .gv .gv-fhand .t-label .nm, .gv .gv-over h4.part .nm { font-size: 1.6em; letter-spacing: .02em; } .gv .gv-top > span { flex: 1; } .gv .gv-top > .t-name { text-align: center; } .gv .gv-top > span:last-child { text-align: right; } .gv .gv-deckn { z-index: 5; white-space: nowrap; }
-.gv .gv-terms { z-index: 3; max-width: 318px; } .gv .gv-terms.short { padding: 7px 13px 6px; } .gv .gv-terms.short .lawname { margin: 0; display: flex; align-items: center; gap: 8px; } .gv .gv-terms.short .ic { color: var(--acc); } .gv .gv-terms .t-label { color: var(--acc); } .gv .gv-terms .lawname { font: 600 12.5px/1.2 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); margin-top: 5px; } .gv .gv-terms p { font-size: 14px; }
+.gv .gv-terms { z-index: 3; max-width: 318px; } .gv .gv-terms.short { padding: 7px 13px 6px; } .gv .gv-terms.short .lawname { margin: 0; display: flex; align-items: center; gap: 8px; } .gv .gv-terms.short .ic { color: var(--acc); } .gv .gv-terms .t-label { color: var(--acc); } .gv .gv-terms .lawname { font: 600 12.5px/1.2 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); margin-top: 5px; } .gv .gv-terms p, .gv .gv-terms ul.fx { font-size: 14px; } .gv .gv-terms ul.fx + p { margin-top: 5px; }
 
 /* the field takes a card that is carried onto it */
 .gv .gv-drop { z-index: 7; pointer-events: none; opacity: 0; transition: opacity .12s; border: 2px solid #5d4d2f; box-shadow: inset 0 0 0 1px var(--edge), 0 0 0 1px var(--edge); background: rgba(230, 200, 135, .03); }
@@ -32,30 +32,49 @@
 .gv .gv-drop.cant { border-color: #6e2f29; background: none; } .gv .gv-drop.cant.over { border-color: var(--badd); background: rgba(197, 84, 76, .06); } .gv .gv-drop.cant.over .no { opacity: 1; }
 
 /* the two sides: a figure; under it the name, the Health, and one plate for each thing that changes that fighter's numbers */
-.gv .gv-fig { z-index: 4; transition: opacity .45s, filter .45s, transform .45s; } .gv .gv-fig.down { opacity: .5; filter: grayscale(1) brightness(.45); transform: translateY(10px); } .gv .gv-fig.fled { opacity: 0; transform: translateX(60px); }
-.gv .gv-fig.hurt { animation: gv-shake .26s; } .gv .gv-fig.hurt .kit-pix { animation: gv-red .32s; }
-@keyframes gv-shake { 20% { translate: -7px 0; } 45% { translate: 6px 0; } 70% { translate: -3px 0; } }
-@keyframes gv-red { 0%, 55% { filter: brightness(1.35) saturate(1.3) drop-shadow(0 0 10px #c5544c); } }
+/* What happens to a figure is shown without any filter: only translate, transform and opacity move, over still layers.
+   A figure that falls: a pixel placeholder sinks and fades. A painted one stays in its frame: a colourless copy of the picture (drawn once by
+   the kit) fades in under a dark veil, and the frame sinks behind its base, so the name stays where it was. */
+.gv .gv-fig { z-index: 4; transition: opacity .45s, transform .45s; } .gv .gv-fig.down { opacity: .34; transform: translateY(10px); } .gv .gv-fig.fled { opacity: 0; transform: translateX(60px); }
+.gv .gv-fig.pt.down { opacity: 1; transform: none; } .gv .gv-fig.pt .kit-fig.final, .gv .gv-fig.pt .kf-base { transition: transform .5s; } .gv .gv-fig.pt.down .kit-fig.final { transform: translateY(8px); } .gv .gv-fig.pt.down .kf-base { transform: translateY(-8px); }
+.gv .gv-fig .fx-fallen { opacity: 0; transition: opacity .5s; pointer-events: none; } .gv .gv-fig.down .fx-fallen { opacity: 1; } .gv .gv-fig .fx-veil { position: absolute; inset: var(--m, 9px); background: rgba(8, 9, 12, .4); }
+/* A blow: the figure jolts, by more the more Health it costs (--amp), and red lies over it and fades (--red: how strong). */
+.gv .gv-fig.hurt { animation: gv-shake .28s; }
+@keyframes gv-shake { 20% { translate: calc(var(--amp, 7px) * -1) 0; } 45% { translate: calc(var(--amp, 7px) * .85) 0; } 70% { translate: calc(var(--amp, 7px) * -.45) 0; } }
+.gv .gv-fig .kit-fig:not(.final)::before { content: ''; position: absolute; inset: -4% -12%; z-index: 2; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 52%, rgba(214, 84, 72, .6), rgba(214, 84, 72, 0) 66%); }
+/* Guard takes the blow: a steel line lights inside the frame and fades (around a pixel placeholder, a steel light) */
+.gv .gv-fig::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 50%, rgba(126, 168, 226, .42), rgba(126, 168, 226, 0) 66%); }
+.gv .gv-fig.pt::after { inset: var(--fm, 9px); background: none; box-shadow: inset 0 0 0 3px #9dbdea, inset 0 0 26px 4px rgba(126, 168, 226, .5); }
+.gv .gv-fig.blk::after { animation: gv-blk .46s ease-out; } @keyframes gv-blk { 0%, 25% { opacity: 1; } }
+/* what goes from a card to where it lands: a blow as a streak, anything else as a small token with its sign; the colour of its kind passes over a card that acts */
+.gv .shot { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; z-index: 95; display: grid; place-items: center; pointer-events: none; background: #14171c; color: var(--acc2); box-shadow: 0 0 0 1px #050608, inset 0 0 0 1.5px currentColor, 0 3px 6px rgba(0, 0, 0, .6); font-size: 15px; will-change: transform, opacity; }
+.gv .shot.grd { color: var(--sym-steel); } .gv .shot.hexc, .gv .shot.weakc { color: var(--sym-violet); } .gv .shot.bleedc { color: var(--sym-blood); } .gv .shot.heal { color: var(--good); }
+.gv .shot.blow { left: -48px; top: -4px; width: 96px; height: 8px; background: linear-gradient(90deg, rgba(226, 119, 107, 0), #e2776b 50%, #fff3ea); box-shadow: none; clip-path: polygon(0 50%, 78% 0, 100% 50%, 78% 100%); }
+.gv .fc-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; } .gv .fc.gone { pointer-events: none; } .gv .gv-fdeck.bump .kit-back { animation: gv-bump .28s; }
+.gv .pop.word.blk { color: #9dbdea; }
 /* a painted figure is a panel: the red of a blow is laid over the panel, since a glow around the figure has no outline to follow */
 .gv .gv-fig .kit-fig.final::before { content: ''; position: absolute; inset: var(--m, 9px); z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, rgba(197, 84, 76, .1), rgba(197, 84, 76, .5)); }
-.gv .gv-fig.hurt .kit-fig.final::before { animation: gv-redp .32s; }
-@keyframes gv-redp { 0%, 55% { opacity: 1; } }
-.gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-side .t-name span[data-do] { cursor: pointer; } .gv .gv-side .t-name span[data-do]:hover { color: var(--acc2); } .gv .gv-foe .t-name { text-align: right; }
+.gv .gv-fig.hurt .kit-fig::before { animation: gv-redp .36s; }
+@keyframes gv-redp { 0%, 45% { opacity: var(--red, 1); } }
+.gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; position: relative; top: -4px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-side .t-name span[data-do] { cursor: pointer; } .gv .gv-side .t-name span[data-do]:hover { color: var(--acc2); } .gv .gv-foe .t-name { text-align: right; }
 .gv .gv-side .bar u, .gv .gv-side .lose { transition: opacity .2s; } .gv.busy .gv-side .bar u, .gv.busy .gv-side .lose { opacity: 0; }
 .gv .gv-side .bar { height: 14px; margin: 8px 4px 5px; } .gv .gv-side .barnum { line-height: 19px; } .gv .gv-side .barnum .bnum { font-size: 20px; line-height: 19px; } .gv .gv-foe .barnum { justify-content: flex-end; } .gv .gv-foe .barnum small { margin: 0 4px 0 0; }
+.gv .kf-base .bn span[data-do] { cursor: pointer; } .gv .kf-base .bn span[data-do]:hover { color: var(--acc2); } .gv .kf-base .gv-char { text-shadow: none; }
 .gv .gv-char { flex: none; display: inline-flex; align-items: center; gap: 7px; font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); background: #15181d; border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px var(--accd); padding: 5px 6px 4px 10px; }
+.gv .gv-char.short { padding: 4px 5px 3px 7px; gap: 5px; } .gv .gv-char.short .ic { font-size: 13px; }
 .gv .gv-char:hover { box-shadow: inset 0 0 0 1px var(--acc); background: #1f232a; } .gv .gv-char kbd { font: 600 9px/1 'Cinzel', serif; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); padding: 2px 4px 1px; }
 .gv .gv-side .marks { position: absolute; top: 76px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px 5px; overflow: hidden; } .gv .gv-me .marks { left: 0; } .gv .gv-foe .marks { right: 0; justify-content: flex-end; }
 .gv .mk { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px 0 6px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid #5d4d2f; box-shadow: 0 0 0 1px var(--edge); font: 600 9.5px/1 'Cinzel', serif; letter-spacing: .09em; text-transform: uppercase; white-space: nowrap; color: var(--title); }
-.gv .mk .ic { font-size: 14px; color: var(--acc); } .gv .mk b { font-family: var(--numc); font-weight: 800; font-size: 17px; line-height: 0; letter-spacing: .02em; font-feature-settings: 'lnum' 1; color: var(--title); } .gv .mk b.pos { color: var(--acc2); } .gv .mk b.neg { color: #f0958b; } .gv .mk.good { border-left-color: #d9bb7c; } .gv .mk.bad { border-left-color: #b5463d; } .gv .mk.bad .ic { color: #d2685d; }
+/* a plate: the symbol in its own colour; the edge and the number say whether it is for you (green) or against you (red) */
+.gv .mk .ic { font-size: 15px; } .gv .mk b { font-family: var(--numc); font-weight: 800; font-size: 17px; line-height: 0; letter-spacing: .02em; font-feature-settings: 'lnum' 1; color: var(--title); } .gv .mk b.pos { color: var(--good); } .gv .mk b.neg { color: var(--bad); } .gv .mk.good { border-left-color: #6f9c74; } .gv .mk.bad { border-left-color: #b5463d; }
 .gv .mk.tagc { letter-spacing: .16em; color: var(--acc2); border-left-width: 1px; padding: 1px 8px 0; } .gv .mk.more { color: var(--muted); border-left-width: 1px; }
 .gv .marks .shrt { display: none; } .gv .marks.tight .full { display: none; } .gv .marks.tight .shrt { display: inline; } .gv .marks.tiny .mk { font-size: 8.5px; letter-spacing: .06em; padding: 0 6px 0 4px; gap: 4px; } .gv .marks.tiny .mk b { font-size: 15.5px; } .gv .marks.tiny .mk.tagc { font-size: 8.5px; letter-spacing: .12em; }
 /* Litany cards played, beside your figure */
 .gv .mk.gv-lit.bump { animation: gv-bump .28s; }
-.gv .gv-sh { z-index: 5; } .gv .gv-sh .shield { width: 56px; height: 63px; } .gv .gv-sh .shield svg { width: 56px; height: 63px; } .gv .gv-sh .shield b { font-size: 27px; margin-top: -6px; }
+.gv .gv-sh { z-index: 5; } .gv .gv-sh .shield { width: 50px; height: 56px; } .gv .gv-sh .shield svg { width: 50px; height: 56px; } .gv .gv-sh .shield b { font-size: 25px; margin-top: -5px; }
 .gv .gv-sh.bump .shield { animation: gv-bump .28s; } @keyframes gv-bump { 35% { scale: 1.22; } }
 /* a band: its members as figures, how many stand, and when the next one falls */
-.gv .gv-band { z-index: 5; text-align: right; } .gv .gv-band .men { display: inline-flex; justify-content: flex-end; gap: 3px; height: 25px; cursor: help; } .gv .gv-band .men .ic { font-size: 25px; color: var(--acc2); fill: #e6c88740; stroke-width: 1.5; } .gv .gv-band .men .ic.o { color: #56606e; fill: none; stroke-dasharray: 2.2 2.2; } .gv .gv-band .men.many .ic { font-size: 19px; }
+.gv .gv-band { z-index: 5; text-align: right; } .gv .gv-band .men { display: inline-flex; justify-content: flex-end; gap: 3px; height: 25px; cursor: help; } .gv .gv-band .men .ic { font-size: 25px; color: var(--acc2); } .gv .gv-band .men .ic.o { color: #3f4652; } .gv .gv-band .men.many .ic { font-size: 19px; }
 .gv .gv-band .cnt { font: 600 12.5px/1.2 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); margin-top: 5px; white-space: nowrap; } .gv .gv-band .cnt .nm { font-size: 21px; } .gv .gv-band .cnt b { color: var(--acc2); }
 .gv .gv-band .nxt { font: 13.5px/1.25 'Spectral', serif; color: var(--muted); margin-top: 1px; white-space: nowrap; } .gv .gv-band .nxt b { color: var(--text); font-family: var(--numf); font-weight: 800; font-size: 17px; line-height: 0; font-feature-settings: 'lnum' 1; }
 
@@ -65,19 +84,19 @@
 /* three tokens of one build: a plate with a rule, in it a symbol and the number, and under them the token's name. The symbol and its
    colour tell them apart; only the answer (what you lose) has the stronger rule. Between them, marks that point from the enemy to you. */
 .gv .gv-sum .tk { flex: none; width: 112px; height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0d0f13f0; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px #5d4d2f; cursor: help; } .gv .gv-sum.tight .tk { height: 62px; }
-.gv .gv-sum .tk > b { height: 40px; display: inline-flex; align-items: center; gap: 8px; font: 800 42px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--title); } .gv .gv-sum .tk > b .ic { font-size: 20px; stroke-width: 1.9; }
+.gv .gv-sum .tk > b { height: 40px; display: inline-flex; align-items: center; gap: 8px; font: 800 42px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--title); } .gv .gv-sum .tk > b .ic { font-size: 21px; }
 .gv .gv-sum .tk small { font: 600 8.5px/1 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; margin-top: 5px; }
-.gv .gv-sum .tk.atk .ic { color: #dd8479; } .gv .gv-sum .tk.grd .ic { color: #8fa6c8; } .gv .gv-sum .tk.oth .ic { color: #b39de0; } .gv .gv-sum .tk.res .ic { color: #d9bb7c; }
 .gv .gv-sum .tk.quiet > b { color: #6d7684; } .gv .gv-sum .tk.quiet .ic { color: #6d7684; }
-.gv .gv-sum .tk.res { box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #a08350, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad { background: #2a1210f5; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #b5463d, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad > b, .gv .gv-sum .tk.res.bad .ic { color: #f5a197; } .gv .gv-sum .tk.res.bad small { color: #e3b1aa; }
+.gv .gv-sum .tk.res { box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #a08350, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad { background: #2a1210f5; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 2px #b5463d, inset 0 0 0 3px var(--edge); } .gv .gv-sum .tk.res.bad > b { color: #f5a197; } .gv .gv-sum .tk.res.bad small { color: #e3b1aa; }
 .gv .gv-sum .to { flex: none; width: 9px; height: 9px; margin: 0 3px 0 7px; border-left: 2px solid #a08350; border-bottom: 2px solid #a08350; transform: rotate(45deg); }
+.gv .gv-sum .to.r { margin: 0 7px 0 3px; transform: rotate(225deg); }
 .gv .gv-sum .fade { transition: opacity .2s; } .gv.turning .gv-sum .fade { opacity: 0; }
 /* beside the sum: one plate for each thing the enemy's cards do this round beside their damage. A plate is hollow while the condition it
    hangs on does not hold. The pointer on a plate names the card it comes from and lights that card. */
 .gv .gv-sum .fxs { position: absolute; top: 0; min-height: 70px; display: flex; flex-wrap: wrap; align-content: center; align-items: center; gap: 5px 6px; } .gv .gv-sum .fxs.mine { justify-content: flex-end; } .gv .gv-sum .fxs.theirs { justify-content: flex-start; } .gv .gv-sum .fxs.under { justify-content: center; min-height: 0; } .gv .gv-sum .fxs.under.mine { justify-content: flex-end; } .gv .gv-sum .fxs.under.theirs { justify-content: flex-start; }
 .gv .fxc { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px 0 7px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid #5d4d2f; box-shadow: 0 0 0 1px var(--edge); font: 600 10.5px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); white-space: nowrap; cursor: help; }
 .gv .fxc .ic { font-size: 15px; flex: none; } .gv .fxc b { font: 800 19px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .01em; }
-.gv .fxc.bad { border-left-color: #b5463d; } .gv .fxc.bad .ic, .gv .fxc.bad b { color: #f0958b; } .gv .fxc.foe { border-left-color: #8fa6c8; } .gv .fxc.foe .ic, .gv .fxc.foe b { color: #a9bfdf; } .gv .fxc.good { border-left-color: #d9bb7c; } .gv .fxc.good b { color: var(--acc2); }
+.gv .fxc.bad, .gv .fxc.foe { border-left-color: #b5463d; } .gv .fxc.bad b, .gv .fxc.foe b { color: var(--bad); } .gv .fxc.good { border-left-color: #6f9c74; } .gv .fxc.good b { color: var(--good); }
 .gv .fxc.hollow { background: #0d0f13b0; border-style: dashed; border-left-style: dashed; color: var(--muted); } .gv .fxc.hollow .ic, .gv .fxc.hollow b { color: var(--muted); opacity: .8; }
 .gv .gv-sum .fxs .warn { height: 28px; align-items: center; padding: 0 4px; }
 .gv .warn { font-size: 13.5px; line-height: 1.3; color: var(--bad); display: flex; gap: 7px; align-items: flex-start; } .gv .warn .ic { flex: none; font-size: 16px; margin-top: 1px; } .gv .warn.quiet { color: var(--muted); } .gv .warn.fine { color: var(--good); } .gv .warn + .warn { margin-top: 4px; }
@@ -91,7 +110,7 @@
 .gv .gv-effort > .num, .gv .gv-effort > .plays { position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%); } .gv .gv-effort > .num + .plays { left: calc(100% + 62px); }
 .gv .gv-effort .num { font: 800 32px/1 var(--numc); font-feature-settings: 'lnum' 1; color: var(--acc2); }
 .gv .gv-effort.bump .egems { animation: gv-bump .28s; }
-.gv .gv-effort .plays { display: inline-flex; align-items: baseline; gap: 9px; margin-left: 2px; padding-left: 16px; border-left: 2px solid #5d4d2f; } .gv .gv-effort .plays b { font: 600 14px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); } .gv .gv-effort .plays b .nm { font: 800 24px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: 0; }
+.gv .gv-effort .plays { display: inline-flex; align-items: baseline; gap: 9px; margin-left: 2px; padding: 4px 12px 4px 16px; border-left: 2px solid #5d4d2f; background: #0f1115; } .gv .gv-effort .plays b { font: 600 14px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); } .gv .gv-effort .plays b .nm { font: 800 24px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: 0; }
 .gv .gv-effort .plays.full .t-label, .gv .gv-effort .plays.full b { color: #f0958b; }
 
 /* the enemy's cards */
@@ -101,7 +120,7 @@
 .gv .fc > .cw, .gv .fc > .kit-back { position: absolute; left: calc((var(--fs) - 1) * 108px); top: 0; transform: scale(var(--fs)); transform-origin: 50% 0; transition: transform .13s ease-out; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc > .kit-back, .gv .fly > .kit-back { border-radius: 4px; }
 .gv:not(.busy):not(.dragging) .fc:hover { z-index: 60 !important; } .gv:not(.busy):not(.dragging) .fc > .cw:hover { transform: scale(max(1.12, calc(var(--fs) * 1.25))); }
 .gv .fc.on > .cw, .gv .prep.on .pc > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px #e9cf94, 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .6); }
-.gv .fc.acting > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px #d2685d, 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc.done > .cw, .gv .fc.done > .prep { opacity: .5; }
+.gv .fc.acting > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 3px var(--kc, #d2685d), 0 0 0 4px var(--edge), -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fc.done > .cw, .gv .fc.done > .prep { opacity: .5; }
 /* a Wind-up card has the card it prepares at its right: smaller, marked with when it comes, and under it how far the Spoil has come */
 .gv .prep { position: absolute; top: 0; --ps: .68; } .gv .prep .plab { position: absolute; left: 0; top: -31px; text-align: left; font-size: 11.5px; white-space: nowrap; color: var(--acc2); letter-spacing: .2em; cursor: help; }
 .gv .prep::before { content: ''; position: absolute; left: -21px; top: -22px; height: calc(304px * var(--ps) + 22px); border-left: 1px solid #5d4d2f; box-shadow: 1px 0 0 var(--edge); }
@@ -130,8 +149,6 @@
 .gv .slot { position: absolute; width: calc(216px * var(--hs)); height: 316px; cursor: pointer; touch-action: none; pointer-events: none; transition: left .22s cubic-bezier(.2, .8, .2, 1), transform .14s ease-out; }
 .gv .slot > .cw { pointer-events: auto; position: absolute; left: calc((var(--hs) - 1) * 108px); top: 0; transform: scale(var(--hs)); transform-origin: 50% 100%; transition: transform .13s ease-out, box-shadow .5s; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); }
 .gv .slot > .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
-.gv .slot > .cw.offered:has(.r3) { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e0803c, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
-.gv .slot > .cw.offered:has(.r4) { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #a37ee6, 0 0 0 3.5px var(--edge), -7px 5px 9px rgba(0, 0, 0, .55); }
 .gv:not(.busy) .slot:hover { z-index: 60 !important; } .gv:not(.busy) .slot:hover > .cw { transform: translate(calc(-1 * var(--nudge, 0px)), -10px) scale(1.25); }
 .gv:not(.busy) .slot:hover ~ .slot { transform: translateX(var(--part)); } .gv:not(.busy) .slot:has(~ .slot:hover) { transform: translateX(calc(-1 * var(--partl))); }
 .gv:not(.busy) .slot:hover > .cw.dim .card > *:not(.c-cost) { filter: saturate(.55) brightness(.86); }
@@ -151,8 +168,10 @@
 
 /* what flies: numbers off a figure, marks off a shield, cards between the piles and the table */
 .gv .pop { position: absolute; white-space: nowrap; display: flex; align-items: center; gap: 6px; font: 600 30px/1 'Cinzel', serif; color: var(--title); -webkit-text-stroke: 5px #0b0c0f; paint-order: stroke fill; text-shadow: 0 0 12px #000, 0 0 4px #000; translate: -50% -50%; font-family: var(--numc); font-weight: 800; font-feature-settings: 'lnum' 1; }
-.gv .pop .ic { font-size: .72em; stroke-width: 2.2; color: inherit; filter: drop-shadow(0 0 1.5px #0b0c0f) drop-shadow(0 0 1.5px #0b0c0f) drop-shadow(0 0 5px #000); }
-.gv .pop.body { color: #ff9c8f; font-size: 46px; } .gv .pop.grd { color: #bcd0ee; font-size: 31px; } .gv .pop.heal { color: var(--good); font-size: 37px; } .gv .pop.hexc { color: #c9a0f2; font-size: 30px; } .gv .pop.bleedc { color: #e0685d; font-size: 30px; } .gv .pop.gold { color: var(--acc2); font-size: 28px; }
+.gv .pop .ic { font-size: .78em; }
+/* a symbol that stands on the picture itself has a dark line around it, as the numbers have (drawn with the shape: no filter) */
+.gv .pop .ic g, .gv .gv-top .ic g, .gv .gv-side .barnum .ic g, .gv .gv-sum .warn .ic g { stroke: #0b0c0f; stroke-width: 2px; paint-order: stroke; stroke-linejoin: round; }
+.gv .pop.body { color: #ff9c8f; font-size: 46px; } .gv .pop.grd { color: #bcd0ee; font-size: 31px; } .gv .pop.heal { color: var(--good); font-size: 37px; } .gv .pop.hexc { color: #c9a0f2; font-size: 30px; } .gv .pop.bleedc { color: #ea8176; font-size: 30px; } .gv .pop.gold { color: var(--acc2); font-size: 28px; }
 .gv .pop small { font: 600 .45em 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke-width: 4px; } .gv .pop.word { font: 600 14px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke-width: 4px; } .gv .pop.word.bad { color: var(--bad); } .gv .pop.word.fine { color: var(--good); }
 .gv .pop.round { font: 400 34px 'Cinzel', serif; letter-spacing: .3em; color: var(--acc2); text-transform: uppercase; }
 .gv .ring { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid #8fa6c8; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge); }
@@ -173,4 +192,3 @@
 
 /* Words that stand on the picture itself keep a dark ground of their own: a place may be bright. Over a dark picture this is not seen. */
 .gv .gv-top > span, .gv .gv-foecards > .t-label, .gv .gv-fdeck .t-label, .gv .gv-side .t-name, .gv .gv-side .barnum, .gv .gv-side .bar em .lab, .gv .gv-sum .warn, .gv .prep .plab, .gv .gv-band .cnt, .gv .gv-band .nxt, .gv .gv-effort .t-label, .gv .gv-effort .num, .gv .gv-effort .plays b { text-shadow: 0 0 2px #0b0c0f, 0 0 4px #0b0c0f, 0 0 8px #0b0c0f, 0 0 14px #0b0c0fd9; }
-.gv .gv-top .ic, .gv .gv-side .barnum .ic, .gv .gv-sum .warn .ic { filter: drop-shadow(0 0 2px #0b0c0f) drop-shadow(0 0 5px #0b0c0f); }

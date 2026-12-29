@@ -60,11 +60,11 @@ internal static class J
     /// </summary>
     public static void Put(this JsonArray list, JsonNode? item) => list.Add(item);
 
-    /// <summary>The node as text. Letters outside ASCII and quotation marks inside texts are written as they are, so the files stay readable.</summary>
+    /// <summary>The node as text. Letters outside ASCII and quotation marks inside texts are written as they are, so the files stay readable. Line ends are LF on every system, so a text can be compared with the file it was written to.</summary>
     public static string Text(JsonNode node, bool indented = false)
     {
         using var stream = new MemoryStream();
-        using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = indented, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
+        using (var writer = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = indented, NewLine = "\n", Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }))
             node.WriteTo(writer);
         return Utf8.GetString(stream.ToArray());
     }

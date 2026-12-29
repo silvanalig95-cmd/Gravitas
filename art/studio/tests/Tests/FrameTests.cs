@@ -140,17 +140,18 @@ public class FrameTests
         PictureClass figure = repo.ClassOf("hero/sworn");
         Pictures.Made made = Pictures.MakeFinal(Draw.Painted(figure, 1), figure, repo.Style.Trim);
 
-        using Image<Rgb24> jpeg = Image.Load<Rgb24>(made.Jpeg);
-        Assert.Equal((figure.KeepW, figure.KeepH), (jpeg.Width, jpeg.Height));
-        Assert.Null(jpeg.Metadata.ExifProfile);
-        Assert.Null(jpeg.Metadata.IccProfile);
-        Assert.Null(jpeg.Metadata.XmpProfile);
-        Assert.Null(jpeg.Metadata.IptcProfile);
-        string bytes = System.Text.Encoding.Latin1.GetString(made.Jpeg);
-        Assert.DoesNotContain("Exif", bytes);
-        Assert.DoesNotContain("ICC_PROFILE", bytes);
-        Assert.DoesNotContain("http://ns.adobe.com", bytes);
-        Assert.Equal((0xFF, 0xD8), (made.Jpeg[0], made.Jpeg[1]));
+        using Image<Rgb24> picture = Image.Load<Rgb24>(made.Png);
+        Assert.Equal((figure.KeepW, figure.KeepH), (picture.Width, picture.Height));
+        Assert.Equal((figure.KeepW, figure.KeepH), (made.W, made.H));
+        Assert.Null(picture.Metadata.ExifProfile);
+        Assert.Null(picture.Metadata.IccProfile);
+        Assert.Null(picture.Metadata.XmpProfile);
+        Assert.Null(picture.Metadata.IptcProfile);
+        // The file is a PNG that holds the picture and nothing else: its head, its pixels, its end.
+        Assert.True(Pictures.IsWholePng(made.Png));
+        Assert.All(Draw.PngChunks(made.Png), chunk => Assert.Contains(chunk, new[] { "IHDR", "IDAT", "IEND" }));
+        // 8 bits for each of red, green and blue; no transparency, not interlaced
+        Assert.Equal((8, 2, 0), (made.Png[24], made.Png[25], made.Png[28]));
     }
 
     [Fact]

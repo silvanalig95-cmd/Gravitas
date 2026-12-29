@@ -5,43 +5,47 @@
 //   text   what it means on your own cards and for you
 //   foe    what it means when it stands on an enemy's card, where that differs (the reader is still you, the player)
 //   kind   a small heading above the name, for words that are a kind of thing (a Nature, a Burden, a kind of card)
-//   icon   the symbol the screens show beside it, where there is one
+//   icon   the symbol the screens show beside it, where there is one (the names are in ../ui/kit.js, ICONS)
+//   colour the colour that symbol stands in: a name of the palette in ../ui/kit.css (--sym-…). With both, the word carries its symbol wherever
+//          it is printed as a keyword; with an icon alone, the symbol stands over its explanation only
 // The numbers 3, 5, 6, 7 and 9 below restate Fight.RULES (effort, hand, weak, woundAt, wearyAt); build.js checks that they still agree.
 (function (root) { 'use strict';
 const GLOSSARY = {
   // ---- what a fighter has ----
-  health: { name: 'Health', icon: 'body', text: 'How much damage you can still take. At 0 Health you die and the run ends. An enemy at 0 Health is slain.' },
-  guard: { name: 'Guard', icon: 'guard', text: 'Guard blocks damage from attacks. Each point of Guard blocks 1 damage and is used up by it. Guard you have left is removed when the next round begins. The enemy’s Guard is in place as soon as its cards are shown. Guard does not block Hex, Bleed, or any other loss of Health that is not an attack.' },
-  effort: { name: 'Effort', icon: 'effort', text: 'Effort pays for your cards. You have 3 Effort each round. Effort you do not spend is lost when the round ends.' },
-  nerve: { name: 'Nerve', icon: 'nerve', text: 'Spend 1 Nerve to steel yourself: you discard your whole hand and draw the same number of new cards. Nerve does not come back during a fight.' },
-  coin: { name: 'Coin', icon: 'coin', text: 'Money. You pay with it at services and in some events, and you win it in fights.' },
-  might: { name: 'Might', kind: 'Attribute', text: 'Every 2 points of Might add 1 damage to each of your attacks.' },
-  finesse: { name: 'Finesse', kind: 'Attribute', text: 'Every 2 points of Finesse add 1 to the Guard each of your cards gives.' },
-  wits: { name: 'Wits', kind: 'Attribute', text: 'Every 2 points of Wits add 1 to the Hex your cards apply, and make the Weakened you apply 1 stronger.' },
-  will: { name: 'Will', kind: 'Attribute', text: 'Every 2 points of Will give you 1 more Nerve.' },
-  presence: { name: 'Presence', kind: 'Attribute', text: 'Every 2 points of Presence add 1 to the numbers on your Companion cards and to the Fear your cards apply.' },
+  health: { name: 'Health', icon: 'body', colour: 'blood', text: 'How much damage you can still take. At 0 Health you die and the run ends. An enemy at 0 Health is slain.' },
+  'maximum health': { name: 'Maximum Health', icon: 'max', colour: 'blood', text: 'The most Health you can have. You cannot heal above it. Some gear, traits, services, and events raise or lower it.' },
+  guard: { name: 'Guard', icon: 'guard', colour: 'steel', text: 'Guard blocks damage from attacks. Each point of Guard blocks 1 damage and is used up by it. Guard you have left is removed when the next round begins. The enemy’s Guard is in place as soon as its cards are shown. Guard does not block Hex, Bleed, or any other loss of Health that is not an attack.' },
+  effort: { name: 'Effort', icon: 'effort', colour: 'gold', text: 'Effort pays for your cards. You have 3 Effort each round. Effort you do not spend is lost when the round ends.' },
+  nerve: { name: 'Nerve', icon: 'nerve', colour: 'ember', text: 'Spend 1 Nerve to steel yourself: you discard your whole hand and draw the same number of new cards. Nerve does not come back during a fight.' },
+  coin: { name: 'Coin', icon: 'coin', colour: 'gold', text: 'Money. You pay with it at services and in some events, and you win it in fights.' },
+  might: { name: 'Might', icon: 'might', kind: 'Attribute', text: 'Every 2 points of Might add 1 damage to each of your attacks.' },
+  finesse: { name: 'Finesse', icon: 'finesse', kind: 'Attribute', text: 'Every 2 points of Finesse add 1 to the Guard each of your cards gives.' },
+  wits: { name: 'Wits', icon: 'wits', kind: 'Attribute', text: 'Every 2 points of Wits add 1 to the Hex your cards apply, and make the Weakened you apply 1 stronger.' },
+  will: { name: 'Will', icon: 'will', kind: 'Attribute', text: 'Every 2 points of Will give you 1 more Nerve.' },
+  presence: { name: 'Presence', icon: 'presence', kind: 'Attribute', text: 'Every 2 points of Presence add 1 to the numbers on your Companion cards and to the Fear your cards apply.' },
 
   // ---- conditions ----
-  hex: { name: 'Hex', icon: 'hex', text: 'At the end of each round, whoever has Hex loses that much Health. Guard does not block it. Hex on an enemy stays for the whole fight. Hex on you goes down by 1 each round. Every 2 points of Wits add 1 to the Hex your cards apply.' },
-  bleed: { name: 'Bleed', icon: 'bleed', text: 'When a fighter with Bleed attacks, that fighter first loses Health equal to the Bleed, and the Bleed is then halved. Guard does not block it.' },
-  fear: { name: 'Fear', icon: 'fear', text: 'Each Fear on an enemy raises its breaking point by 1 Health, up to half the Health the enemy started with. Fear stays for the whole fight. Every 2 points of Presence add 1 to the Fear your cards apply. An enemy that cannot break is not affected.' },
-  weakened: { name: 'Weakened', icon: 'weak', text: 'Each attack of a Weakened fighter deals 6 less damage. It lasts for the number of rounds shown. Every 2 points of Wits make the Weakened you apply 1 stronger.' },
-  armour: { name: 'Armour', icon: 'armour', text: 'Each of your attacks deals that much less damage to an enemy with Armour. Hex, Bleed, and Fear are not reduced.' },
-  counter: { name: 'Counter', icon: 'counter', text: 'In a round in which the enemy shows a card with Counter, you lose that much Health each time you play a card that attacks. A card that hits several times counts once.' },
+  hex: { name: 'Hex', icon: 'hex', colour: 'violet', text: 'At the end of each round, whoever has Hex loses that much Health. Guard does not block it. Hex on an enemy stays for the whole fight. Hex on you goes down by 1 each round. Every 2 points of Wits add 1 to the Hex your cards apply.' },
+  bleed: { name: 'Bleed', icon: 'bleed', colour: 'blood', text: 'When a fighter with Bleed attacks, that fighter first loses Health equal to the Bleed, and the Bleed is then halved. Guard does not block it.' },
+  fear: { name: 'Fear', icon: 'fear', colour: 'bone', text: 'Each Fear on an enemy raises its breaking point by 1 Health, up to half the Health the enemy started with. Fear stays for the whole fight. Every 2 points of Presence add 1 to the Fear your cards apply. An enemy that cannot break is not affected.' },
+  weakened: { name: 'Weakened', icon: 'weak', colour: 'violet', text: 'Each attack of a Weakened fighter deals 6 less damage. It lasts for the number of rounds shown. Every 2 points of Wits make the Weakened you apply 1 stronger.' },
+  armour: { name: 'Armour', icon: 'armour', colour: 'steel', text: 'Each of your attacks deals that much less damage to an enemy with Armour. Hex, Bleed, and Fear are not reduced.' },
+  counter: { name: 'Counter', icon: 'counter', colour: 'blood', text: 'In a round in which the enemy shows a card with Counter, you lose that much Health each time you play a card that attacks. A card that hits several times counts once.' },
   crowded: { name: 'Crowded', text: 'Next round you draw 1 card fewer.' },
   winded: { name: 'Winded', text: 'Next round you have 1 less Effort.' },
-  stalled: { name: 'Stalled', icon: 'hourglass', text: 'The enemy’s cards do nothing this round. Next round the enemy plays the card it was showing.' },
-  open: { name: 'Open', text: 'The enemy is Open in a round in which it shows no attack card. Some of your cards do more against an Open enemy.' },
+  stalled: { name: 'Stalled', icon: 'hourglass', colour: 'ash', text: 'The enemy’s cards do nothing this round. Next round the enemy plays the card it was showing.' },
+  open: { name: 'Open', text: 'The enemy is Open in a round in which no card the enemy shows will attack you. A card that attacks only under a condition counts as an attack while the condition holds. Some of your cards do more against an Open enemy.' },
 
   // ---- burdens ----
-  burden: { name: 'Burden', icon: 'burden', text: 'A card that cannot be played. When you draw it, it takes up one place in your hand for that round.' },
-  wound: { name: 'Wound', icon: 'wound', kind: 'Burden', text: 'If you lose 7 or more Health in one round, a Wound is added to your deck for the rest of the run. It cannot be played and takes up a place in your hand when you draw it. Some services and events remove Wounds.' },
-  weariness: { name: 'Weariness', kind: 'Burden', text: 'From round 9 of a fight, one Weariness card is added to your discard pile every round. It cannot be played. All Weariness is removed when the fight ends.' },
-  dread: { name: 'Dread', kind: 'Burden', text: 'A Burden that enemies and events put in your deck during a fight. It cannot be played, and it takes up one place in your hand in a round in which you draw it. It is removed from your deck when the fight ends.' },
-  doubt: { name: 'Doubt', kind: 'Burden', text: 'It cannot be played. When you draw it, 1 other card in your hand is discarded at random. A Burden is never discarded this way.' },
-  guilt: { name: 'Guilt', kind: 'Burden', text: 'It cannot be played. While it is in your hand, you cannot play Oath or Litany cards. It stays in your deck until a service or an event removes it.' },
-  debt: { name: 'Debt', kind: 'Burden', text: 'When you draw it, you have 1 less Effort that round. You can play it for 6 coin. Then it is removed from your deck for the rest of the run.' },
-  'broken oath': { name: 'Broken Oath', kind: 'Burden', text: 'What an Oath card becomes when you play a Foul card. It cannot be played. In a round in which you draw it, your attacks deal 2 less damage. It stays a Broken Oath for the rest of the run unless a card or a service mends it.' },
+  burden: { name: 'Burden', icon: 'burden', colour: 'ash', text: 'A card that cannot be played. When you draw it, it takes up one place in your hand for that round.' },
+  wound: { name: 'Wound', icon: 'wound', colour: 'blood', kind: 'Burden', text: 'If you lose 7 or more Health in one round, a Wound is added to your deck for the rest of the run. It cannot be played and takes up a place in your hand when you draw it. Some services and events remove Wounds.' },
+  weariness: { name: 'Weariness', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'From round 9 of a fight, one Weariness card is added to your discard pile every round. It cannot be played. All Weariness is removed when the fight ends.' },
+  dread: { name: 'Dread', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'A Burden that enemies and events put in your deck during a fight. It cannot be played, and it takes up one place in your hand in a round in which you draw it. It is removed from your deck when the fight ends.' },
+  doubt: { name: 'Doubt', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'It cannot be played. When you draw it, 1 other card in your hand is discarded at random. A Burden is never discarded this way.' },
+  guilt: { name: 'Guilt', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'It cannot be played. While it is in your hand, you cannot play Oath or Litany cards. It stays in your deck until a service or an event removes it.' },
+  debt: { name: 'Debt', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'When you draw it, you have 1 less Effort that round. You can play it for 6 coin. Then it is removed from your deck for the rest of the run.' },
+  'broken oath': { name: 'Broken Oath', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'What an Oath card becomes when you play a Foul card, and what A Promise becomes when you break the promise. It cannot be played. In a round in which you draw it, your attacks deal 2 less damage. It stays a Broken Oath for the rest of the run unless a card or a service mends it.' },
+  'a promise': { name: 'A Promise', icon: 'burden', colour: 'ash', kind: 'Burden', text: 'You carry it while you hold an errand. It cannot be played, and nothing removes it but the errand. When you keep the promise, it becomes the card that the errand pays. When you break the promise, it becomes a Broken Oath.' },
 
   // ---- your deck and your run ----
   'draw pile': { name: 'Draw pile', text: 'The cards of your deck that you have not drawn yet in this fight. You draw from it at the start of each round. When it is empty, your discard pile is shuffled and becomes the new draw pile.' },
@@ -49,7 +53,7 @@ const GLOSSARY = {
   'set aside': { name: 'Set aside', text: 'A card that is set aside takes no further part in the fight: you do not draw it again until the fight ends. It is back in your deck for the next fight.' },
   upgrade: { name: 'Upgrade', text: 'An upgraded card is a stronger form of the same card. Each card has exactly one upgraded form. An upgrade lasts for the rest of the run.' },
   rarity: { name: 'Rarity', text: 'Cards and gear come in five rarities: Common (grey), Uncommon (blue), Rare (gold), Legendary (ember), and Mythic (black opal). A rarer card or piece of gear is stronger or does something unusual, and is offered less often.' },
-  follower: { name: 'Follower', text: 'Someone who travels with you. A follower adds a Companion card to your deck for as long as that follower stays with you.' },
+  follower: { name: 'Follower', icon: 'companion', colour: 'sage', text: 'Someone who travels with you. A follower adds a Companion card to your deck for as long as that follower stays with you.' },
   test: { name: 'Test', text: 'A test compares one of your attributes with a number. “Tests Will 3” means that you pass if your Will is 3 or more, and fail if it is less. Nothing is rolled. The choice shows what happens when you pass and when you fail.' },
   level: { name: 'Level', text: 'How strong an enemy is. Each level gives an enemy more Health and makes each of its attacks deal more damage (1 more for each level, for most enemies). From some levels on, more cards join its deck. Enemies gain levels as a run goes on.' },
   wake: { name: 'Wake', text: 'A count kept in a land under the law “Tread softly”. Each attack card with a cost of 2 or more Effort that you play there adds 1 Wake. Wake is counted at the end of each fight. For every 3 Wake, every enemy you meet in that land afterwards has 12 more Health and deals 2 more damage with each attack.' },
@@ -64,16 +68,17 @@ const GLOSSARY = {
   'begins in hand': { name: 'Begins in hand', text: 'This card is in your first hand of every fight. It takes the place of one card you would have drawn.' },
   bound: { name: 'Bound', text: 'This card is in your deck because of a piece of gear, a follower, or a trait. If you lose that, the card leaves your deck with it.' },
   heavy: { name: 'Heavy', text: 'A card is Heavy if you pay 2 or more Effort for it.' },
-  oath: { name: 'Oath', text: 'An Oath card is stronger than its cost. If you ever play a Foul card, every Oath card in your deck becomes a Broken Oath, a Burden, for the rest of the run.' },
-  foul: { name: 'Foul', text: 'Playing a Foul card breaks your Oaths: every Oath card in your deck becomes a Broken Oath, a Burden, for the rest of the run. If you have no Oath cards, a Foul card costs you nothing extra.' },
-  litany: { name: 'Litany', text: 'Litany with a number: the first number on this card is that much higher for each Litany card you have already played in this fight. The card shows what it comes to after “Now”. The number of Litany cards you have played is shown beside your character.',
+  oath: { name: 'Oath', icon: 's-oath', colour: 'oath', text: 'An Oath card is stronger than its cost. If you ever play a Foul card, every Oath card in your deck becomes a Broken Oath, a Burden, for the rest of the run.' },
+  foul: { name: 'Foul', icon: 's-foul', colour: 'foul', text: 'Playing a Foul card breaks your Oaths: every Oath card in your deck becomes a Broken Oath, a Burden, for the rest of the run. If you have no Oath cards, a Foul card costs you nothing extra.' },
+  litany: { name: 'Litany', icon: 's-faith', colour: 'faith', text: 'Litany with a number: the first number on this card is that much higher for each Litany card you have already played in this fight. The card shows what it comes to after “Now”. The number of Litany cards you have played is shown beside your character.',
     foe: 'The number on this card grows each time the enemy plays a Litany card. The card shows what it comes to after “Now”.' },
-  blood: { name: 'Blood', icon: 'body', text: 'Blood with a number: you lose that much Health when you play this card.' },
+  blood: { name: 'Blood', icon: 's-blood', colour: 'blood', text: 'Blood with a number: you lose that much Health when you play this card.' },
   raw: { name: 'Raw', text: 'This effect happens only if you lost Health last round, whether to the enemy or to your own Blood cards.' },
-  unmarked: { name: 'Unmarked', text: 'This effect happens only if the enemy attacked you last round and you lost no Health in that round. A Ranged attack does not count as an attack for this.' },
-  'follow-up': { name: 'Follow-up', text: 'This effect happens only if you have already attacked this round.' },
+  unmarked: { name: 'Unmarked', icon: 's-counter', colour: 'counter', text: 'This effect happens only if the enemy attacked you last round and you lost no Health in that round. A Ranged attack does not count as an attack for this.' },
+  'follow-up': { name: 'Follow-up', icon: 's-quick', colour: 'quick', text: 'This effect happens only if you have already attacked this round.' },
   order: { name: 'Order', text: 'This effect happens only if you have already played a Companion card this round.' },
-  goad: { name: 'Goad', text: 'One card the enemy is showing that is not an attack is put back on top of its deck, and the enemy plays the next attack card from its deck in its place. A Mindless enemy cannot be goaded.' },
+  goad: { name: 'Goad', text: 'One card the enemy shows that does not attack is replaced by an attack card for this round. The enemy plays the next attack card from the deck, or an attack card at hand if the deck holds none. A card drawn from the deck is replaced first, then the chosen card. A card that a Wind-up prepared is never replaced. A Mindless enemy cannot be goaded.' },
+  backstab: { name: 'Backstab', text: 'This effect happens only if the enemy has no Guard just before this card attacks.', foe: 'This effect happens only if you have no Guard just before this card takes effect. 1 Guard is enough to prevent it. The enemy’s cards take effect from left to right, so an earlier attack can use up your Guard first.' },
   known: { name: 'Known', text: 'An enemy’s card is Known if you have seen this enemy play it before this round, in this fight or in an earlier fight of this run.' },
   read: { name: 'Read', text: 'You have Read the round if every card the enemy shows this round is Known.' },
   now: { name: 'Now', text: 'What a growing number on this card comes to at this moment. It is worked out by the same rule that plays the card.' },
@@ -81,18 +86,22 @@ const GLOSSARY = {
 
   // ---- words on an enemy's cards ----
   ranged: { name: 'Ranged', text: 'An attack from a distance. Guard blocks it like any other attack. Your cards and powers that react to an enemy attack (for example “If the enemy attacks this round”) do not count a Ranged attack. The enemy still counts as attacking, so it is not Open.' },
-  'wind-up': { name: 'Wind-up', icon: 'hourglass', text: 'This card prepares another card, which is shown beside it. Next round the enemy plays the prepared card as one of its cards. Spoil can cancel it.' },
-  spoil: { name: 'Spoil', icon: 'none', text: 'Spoil with a number: if the enemy loses that much Health or more during the round in which it plays this Wind-up card, the prepared card is cancelled and is not played. The Wind-up card itself also does nothing more that round; Guard it has already given stays. Health blocked by the enemy’s Guard does not count.' },
-  'chosen card': { name: 'Chosen card', text: 'Some enemies always have a few cards at hand. Each round such an enemy plays 1 of them by a rule of its own, and draws its other cards from its deck. Once you have seen its cards at hand and know its rule, you can tell which one it will choose. A card that a Wind-up prepared is played in place of the chosen card.' },
+  'wind-up': { name: 'Wind-up', icon: 'hourglass', colour: 'ash', text: 'This card prepares another card, which is shown beside it. Next round the enemy plays the prepared card as one of the cards of that round. If this card shows a Spoil number, you can cancel the prepared card by making the enemy lose that much Health this round. If it shows none, losing Health does not cancel the prepared card.' },
+  spoil: { name: 'Spoil', icon: 'spoil', colour: 'ash', text: 'Spoil with a number: if the enemy loses that much Health or more during the round in which it plays this Wind-up card, the prepared card is cancelled and is not played. The Wind-up card itself also does nothing more that round. Guard it has already given stays. Health blocked by the enemy’s Guard does not count.' },
+  'chosen card': { name: 'Chosen card', text: 'Some enemies always have a few cards at hand. Each round such an enemy plays 1 of them by a rule of its own, and draws its other cards from its deck. Once you have seen its cards at hand and know its rule, you can tell which one it will choose. A card that a Wind-up prepared is played in place of the chosen card. A card that prepares itself again each round is played as well as the chosen card, not in place of it.' },
   'counted card': { name: 'Counted card', text: 'Some enemy cards say that they are counted cards. Other cards of that enemy are stronger for each counted card the enemy has already played in this fight. Such a card shows what it comes to after “Now”.' },
-  'reads you': { name: 'Reads you', text: 'What this card does depends on what you do this round (for example, whether you gain Guard), or on whether you lost Health last round. The card says which. The enemy does not see your hand.' },
-  stays: { name: 'Stays', icon: 'hourglass', text: 'Stays with a number: the enemy plays this card again every round. It stops when the enemy loses that much Health in a single round.' },
+  'reads you': { name: 'Reads you', text: 'What this card does depends on you: on what you do this round (whether you attack, how much Guard you gain or have, how many cards you play), or on whether you lost Health last round. The card says which of these counts. What the screen shows for this card is what it would do if you ended the round now. The enemy does not see your hand.' },
+  stays: { name: 'Stays', icon: 'hourglass', text: 'Stays with a number: the enemy plays this card again every round, as well as the chosen card. It stops when the enemy loses that much Health in a single round.' },
   signature: { name: 'Signature', text: 'A card that only this enemy has. If you slay the enemy after it has shown this card, you may be offered it as a trophy for your own deck.' },
   trophy: { name: 'Trophy', text: 'A card taken from an enemy you have slain. Only a slain enemy leaves a trophy, and only if it showed its Signature card during the fight. A broken enemy leaves none.' },
 
+  // ---- the map: errands and favour ----
+  errand: { name: 'Errand', icon: 'promise', text: 'Something a town asks you to do at a place on the map, by a day. When you take an errand, you make a promise. You keep the promise when you do what was asked by the last day. You break it when the last day passes, or when you give the errand up.' },
+  favour: { name: 'Favour', icon: 'favour', colour: 'gold', text: 'How a realm regards you, from −3 to +3. It begins at 0. It rises by 1 when you keep a promise made in a town of that realm, and falls by 1 when you break one. When it rises, your favour with each rival of that realm falls by 1, but not below −1. It changes the prices in the towns of that realm and what their boards hold.' },
+
   // ---- how a fight ends ----
-  breaks: { name: 'Breaking point', icon: 'flag', text: 'An enemy that can break gives up when its Health is at or below its breaking point, and you win the fight. The point is marked on its Health bar, and Fear raises it. A broken enemy pays a ransom in coin and leaves no trophy. To slay such an enemy instead, one loss of Health must take it from above the breaking point to 0.' },
-  slain: { name: 'Slain', text: 'An enemy at 0 Health is slain. You win the fight, and a slain enemy may leave its Signature card as a trophy.' },
+  breaks: { name: 'Breaking point', icon: 'flag', colour: 'bone', text: 'An enemy that can break gives up when its Health is at or below its breaking point, and you win the fight. The point is marked on its Health bar, and Fear raises it. A broken enemy pays a ransom in coin and leaves no trophy. To slay such an enemy instead, one loss of Health must take it from above the breaking point to 0.' },
+  slain: { name: 'Slain', icon: 'skull', colour: 'bone', text: 'An enemy at 0 Health is slain. You win the fight, and a slain enemy may leave its Signature card as a trophy.' },
   ransom: { name: 'Ransom', text: 'Extra coin a broken enemy pays to be let go. A slain enemy pays no ransom.' },
   yield: { name: 'Yield', text: 'Give up the fight. You lose half your coin, rounded up, and you travel on. Some enemies and some places do not let you yield.' },
 
@@ -105,11 +114,11 @@ const GLOSSARY = {
   band: { name: 'Band', kind: 'Nature', text: 'Several enemies who share one Health bar. Each time the band loses one member’s share of Health, one member is down. Cards that count the members still standing get weaker as members fall.' },
 
   // ---- kinds of card ----
-  attack: { name: 'Attack', icon: 'fight', kind: 'Kind of card', text: 'Deals damage to the enemy. Every 2 points of Might add 1 damage to each attack.' },
-  'guard card': { name: 'Guard card', icon: 'guard', kind: 'Kind of card', text: 'Gives you Guard. Every 2 points of Finesse add 1 to the Guard each card gives.' },
-  trick: { name: 'Trick', icon: 'trick', kind: 'Kind of card', text: 'Changes the round without dealing damage by itself: your cards, your Effort, or the cards the enemy shows.' },
-  curse: { name: 'Curse', icon: 'hex', kind: 'Kind of card', text: 'Harms the enemy without an attack, mostly with Hex, Fear, or Weakened. Every 2 points of Wits add 1 to Hex.' },
-  companion: { name: 'Companion', icon: 'companion', kind: 'Kind of card', text: 'A follower or an animal that acts for you. Every 2 points of Presence add 1 to the numbers on a Companion card.' },
+  attack: { name: 'Attack', icon: 'fight', colour: 'blood', kind: 'Kind of card', text: 'Deals damage to the enemy. Every 2 points of Might add 1 damage to each attack.' },
+  'guard card': { name: 'Guard card', icon: 'guard', colour: 'steel', kind: 'Kind of card', text: 'Gives you Guard. Every 2 points of Finesse add 1 to the Guard each card gives.' },
+  trick: { name: 'Trick', icon: 'trick', colour: 'bronze', kind: 'Kind of card', text: 'Changes the round without dealing damage by itself: your cards, your Effort, or the cards the enemy shows.' },
+  curse: { name: 'Curse', icon: 'hex', colour: 'violet', kind: 'Kind of card', text: 'Harms the enemy without an attack, mostly with Hex, Fear, or Weakened. Every 2 points of Wits add 1 to Hex.' },
+  companion: { name: 'Companion', icon: 'companion', colour: 'sage', kind: 'Kind of card', text: 'A follower or an animal that acts for you. Every 2 points of Presence add 1 to the numbers on a Companion card.' },
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = { GLOSSARY }; else root.GravitasGlossary = { GLOSSARY };
 })(typeof self !== 'undefined' ? self : this);

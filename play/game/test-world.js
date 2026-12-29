@@ -13,10 +13,10 @@ const foes = { footpad: F('Footpad', [24, 5], [['jab', 3], ['cover', 1]]), tollm
   ferryman: F('Ferryman', [50, 8], [['jab', 2], ['cover', 2]], { breakAt: 0, yields: null }), champion: F('Champion', [55, 9], [['swing', 2], ['toll', 1], ['cover', 1]], { breakAt: 0, yields: null, pace: 2, signature: 'toll', trophy: 'tolltrophy' }) };
 X.use({ cards, foes });
 const loc = (name, step, service) => ({ name, step, holds: 'Something', service });
-const P = (id, family, depth, columns) => ({ name: id, family, depth, tier: 0, columns, names: [id + ' One', id + ' Two'], gate: ['footpad', 'tollman'], foes: ['footpad', 'tollman', 'bruiser'], wayout: ['champion', 'ferryman'], parting: { name: 'Parting' },
+const P = (id, family, depth) => ({ name: id, family, depth, tier: 0, names: [id + ' One', id + ' Two'], gate: ['footpad', 'tollman'], foes: ['footpad', 'tollman', 'bruiser'], wayout: ['champion', 'ferryman'], parting: { name: 'Parting' },
   locations: [loc('Stalls', 'service', 'stalls'), loc('Leech', 'service', 'leech'), loc('Well', 'unknown'), loc('Shrine', 'unknown'), loc('Vault', 'door'), loc('Tables', 'door'), loc('Yard', 'service', 'nothing')] });
-const places = {}; for (const [id, fam, d, cols] of [['market-town', 'town', 'any', 'gate,go,fight,go,wayout'], ['pilgrim-road', 'holy', 'any', 'gate,go,fight,go,fight,go,wayout'], ['old-road', 'ruin', 'any', 'gate,go,fight,go,fight,go,wayout'], ['standing-stones', 'uncanny', 'any', 'gate,go,fight,go,wayout'], ['heath', 'wild', 'early', 'gate,go,fight,go,wayout'], ['ferry', 'water', 'early', 'gate,go,go,wayout'],
-  ['garrison', 'hold', 'mid', 'gate,go,fight,go,wayout'], ['fallen-hall', 'ruin', 'mid', 'gate,go,fight,go,go,wayout'], ['battlefield', 'war', 'mid', 'gate,go,fight,go,wayout'], ['mine', 'under', 'mid', 'gate,go,fight,wayout'], ['ice-road', 'water', 'late', 'gate,go,fight,go,go,wayout'], ['catacomb', 'under', 'late', 'gate,go,fight,go,fight,go,wayout']]) places[id] = P(id, fam, d, cols.split(','));
+const places = {}; for (const [id, fam, d] of [['market-town', 'town', 'any'], ['pilgrim-road', 'holy', 'any'], ['old-road', 'ruin', 'any'], ['standing-stones', 'uncanny', 'any'], ['heath', 'wild', 'early'], ['ferry', 'water', 'early'],
+  ['garrison', 'hold', 'mid'], ['fallen-hall', 'ruin', 'mid'], ['battlefield', 'war', 'mid'], ['mine', 'under', 'mid'], ['ice-road', 'water', 'late'], ['catacomb', 'under', 'late']]) places[id] = P(id, fam, d);
 const O = (label, fx, more) => Object.assign({ label, fx, text: 'So it goes.' }, more);
 const events = [];
 for (let i = 0; i < 8; i++) events.push({ id: 'door' + i, group: 'door', name: 'Door ' + i, fits: ['any'], depth: 'any', tier: i % 3, line: 'A door.', hint: 'Something.', options: [

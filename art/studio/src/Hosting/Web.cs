@@ -14,8 +14,12 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/assets            the list of pictures and groups
 /// GET  /api/state             ComfyUI, the waiting line, where each picture stands
 /// GET  /api/asset?id=         one picture in full
+/// GET  /api/spares            the shelf of spare pictures, and the moves that can be undone
+/// GET  /api/spare?key=        one spare picture in full, with what it could fit
+/// GET  /api/give?...          what a picture may be given to: a spare (key=), a picture of the game (id=, n=) or one to choose from (id=, seed=)
 /// POST /api/&lt;button&gt;          a button of the page, with its details as JSON
-/// GET  /picture?kind=&amp;id=     a picture file: final, original or candidate
+/// GET  /picture?kind=&amp;id=     a picture file: final, original (with n= for a further picture) or candidate (with seed=);
+///                             with key= instead of id=: spare, or spare-original
 /// GET  /repo/...              the repository, read only: /repo/play/game/index.html is the game beside its pictures
 /// GET  /api/ping, POST /api/quit   for a second start of the program
 /// </code>
@@ -72,6 +76,17 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
                     if (studio.AssetJson(request.Query["id"].ToString()) is { } asset) await Json(context, asset);
                     else await Json(context, Answer(new Said(false, "This picture is not in the list of pictures.")), 404);
                     return;
+                case "spares": await Json(context, studio.SparesJson()); return;
+                case "spare":
+                    if (studio.SpareJson(request.Query["key"].ToString()) is { } spare) await Json(context, spare);
+                    else await Json(context, Answer(new Said(false, "This spare picture is no longer there.")), 404);
+                    return;
+                case "give":
+                    int.TryParse(request.Query["n"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out int which);
+                    if (studio.GiveJson(request.Query["key"].ToString(), request.Query["id"].ToString(), Math.Min(which, Layout.MostPictures),
+                            long.TryParse(request.Query["seed"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out long its) ? its : null) is { } give) await Json(context, give);
+                    else await Json(context, Answer(new Said(false, "That picture is no longer there.")), 404);
+                    return;
             }
             await Text(context, "Not found.", 404);
             return;
@@ -102,24 +117,41 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
         JsonNode? body = text.Length == 0 ? new JsonObject() : J.Parse(text);
         string id = body.Str("id") ?? "";
         long seed = J.AsWhole(body.At("seed")) ?? 0;
+        // Which picture of the asset a button means, where an asset has several: 0 stands for its main picture.
+        int number = (int)Math.Clamp(J.AsWhole(body.At("n")) ?? 0, 0, Layout.MostPictures);
 
         if (name == "preview")
         {
-            await Json(context, studio.PreviewJson(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? ""));
+            await Json(context, studio.PreviewJson(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Str("shot")));
             return;
         }
         Said? said = name switch
         {
             "paint-missing" => studio.PaintMissing(body.Str("group")),
+            "paint-more" => studio.PaintMore(body.Str("group")),
+            "paint-changed" => studio.PaintChanged(body.Str("group")),
+            "remake" => body.Str("id") is { Length: > 0 } one ? studio.Remake(one, number) : studio.Remake(),
+            "strength" => studio.SetStrength(J.AsNumber(body.At("value")) ?? -1),
             "stop" => studio.Stop(),
             "paint" => studio.Paint(id),
-            "repaint" => studio.Repaint(id),
+            "repaint" => studio.Repaint(id, number),
             "more" => studio.More(id, (int)(J.AsWhole(body.At("count")) ?? 2)),
-            "use" => studio.Use(id, seed),
+            "another" => studio.Another(id),
+            "use" => studio.Use(id, seed, number),
+            "add" => studio.Add(id, seed),
             "remove-candidate" => studio.RemoveCandidate(id, seed),
-            "delete" => studio.Delete(id),
-            "whole" => studio.KeepWhole(id, body.Flag("whole")),
-            "prompt" => studio.SavePrompt(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Flag("paint")),
+            "delete" => studio.Delete(id, number),
+            "main" => studio.MakeMain(id, number),
+            "whole" => studio.KeepWhole(id, body.Flag("whole"), number),
+            "prompt" => studio.SavePrompt(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Flag("paint"), number, body.Str("shot")),
+            "set-aside" => studio.SetAside(id, number, J.AsWhole(body.At("seed")), J.AsWhole(body.At("use"))),
+            // From a spare (key), a picture of the game (id, n) or one to choose from (id, seed), to the thing "to".
+            // "place": the picture of that thing it replaces; without it, it becomes the first or a further one.
+            "give" => studio.Give(body.Str("key") ?? "", id, number, J.AsWhole(body.At("seed")), body.Str("to") ?? "",
+                (int)Math.Clamp(J.AsWhole(body.At("place")) ?? 0, 0, Layout.MostPictures), body.Str("old") == "removed"),
+            "spare-note" => studio.NoteSpare(body.Str("key") ?? "", body.Str("note"), body.At("makeCard") == null ? null : body.Flag("makeCard"), body.Str("makeCardNote")),
+            "spare-remove" => studio.RemoveSpare(body.Str("key") ?? ""),
+            "undo" => studio.Undo((int)Math.Clamp(J.AsWhole(body.At("move")) ?? 0, 0, int.MaxValue)),
             "looked" => studio.Looked(body.At("ids") is JsonArray ids ? ids.Select(J.AsText).OfType<string>().ToList() : null, body.Str("group")),
             "comfy" => studio.NameComfy(body.Str("address") ?? ""),
             "check" => studio.CheckAgain(),
@@ -130,7 +162,12 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
         else await Json(context, Answer(said), said.Ok ? 200 : 400);
     }
 
-    private static string Answer(Said said) => J.Text(new JsonObject { ["ok"] = said.Ok, ["message"] = said.Message });
+    private static string Answer(Said said)
+    {
+        var answer = new JsonObject { ["ok"] = said.Ok, ["message"] = said.Message };
+        if (said.Move > 0) answer["move"] = said.Move;
+        return J.Text(answer);
+    }
 
     // ------------------------------------------------------------------ files
 
@@ -151,7 +188,9 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
     {
         IQueryCollection query = context.Request.Query;
         long.TryParse(query["seed"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out long seed);
-        string? file = studio.PictureFile(query["kind"].ToString(), query["id"].ToString(), seed);
+        int.TryParse(query["n"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out int number);
+        string? file = query.ContainsKey("key") ? studio.SpareFile(query["kind"].ToString(), query["key"].ToString())
+            : studio.PictureFile(query["kind"].ToString(), query["id"].ToString(), seed, number);
         if (file == null || !File.Exists(file)) { await Text(context, "Not found.", 404); return; }
         await Send(context, file, query.ContainsKey("t") ? "private, max-age=31536000, immutable" : "no-store");
     }

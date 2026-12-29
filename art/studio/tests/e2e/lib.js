@@ -34,11 +34,25 @@ function program() {
   return built;
 }
 
-// A repository of its own for a test: the data of the Studio and the game, copied; no pictures yet.
-function makeRepo(name) {
-  const repo = path.join(work, name);
-  fs.cpSync(path.join(repoRoot, 'art', 'studio', 'data'), path.join(repo, 'art', 'studio', 'data'), { recursive: true });
+// The kinds of picture a test gives the card class where the real style.json has none yet.
+const sampleShots = {
+  close: { label: 'Close detail', frame: 'A close detail: {subject}, {setting}. Nothing else is in view.' },
+  alone: { label: 'A thing by itself', frame: 'One thing by itself: {subject}. Nothing stands beside it.' },
+  wide: { label: 'A wide scene', frame: 'A wide scene of {subject}, {setting}, seen from far off.' },
+};
+
+// A repository of its own for a test: the data of the Studio and the game, copied; no pictures yet. What the designer
+// chose on their page (changed prompts, the style strength) is left out, so that a test starts from the written data.
+// Nothing of art/final or art/originals is copied or read.
+function makeRepo(name, options = {}) {
+  const repo = path.join(work, name), data = path.join(repo, 'art', 'studio', 'data');
+  fs.cpSync(path.join(repoRoot, 'art', 'studio', 'data'), data, { recursive: true });
   fs.cpSync(path.join(repoRoot, 'play', 'game'), path.join(repo, 'play', 'game'), { recursive: true });
+  for (const file of ['prompts-edited.json', 'settings.json']) fs.rmSync(path.join(data, file), { force: true });
+  if (options.shots) {
+    const file = path.join(data, 'style.json'), style = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (!style.classes.card.shots) { style.classes.card.shots = sampleShots; fs.writeFileSync(file, JSON.stringify(style, null, 2) + '\n'); }
+  }
   return repo;
 }
 
@@ -82,8 +96,9 @@ async function startFake(mode = 'ok', ms = 150) {
 }
 
 // The program, on a port of its own, with its own folder for its notes.
-async function startStudio(repo, own, comfy, more = [], onPort = 0) {
-  const port = onPort || await freePort(), file = program();
+// "file" names another program than the one under test: an older build, to see that its folders are read as they are.
+async function startStudio(repo, own, comfy, more = [], onPort = 0, file = program()) {
+  const port = onPort || await freePort();
   const args = ['--repo', repo, '--data', own, '--port', String(port), '--no-browser', '--comfy', comfy, '--pace-ms', '100', ...more];
   const child = file.endsWith('.dll') ? run('dotnet', [file, ...args]) : run(file, args);
   const address = `http://127.0.0.1:${port}`;
@@ -111,6 +126,13 @@ async function cleanUp() {
   fs.rmSync(work, { recursive: true, force: true });
 }
 
+// Every file under a folder with the hash of its content, as { 'relative/path': hash }.
+function hashesUnder(folder) {
+  const crypto = require('node:crypto'), found = {};
+  for (const file of filesUnder(folder)) found[file] = crypto.createHash('sha256').update(fs.readFileSync(path.join(folder, file))).digest('hex');
+  return found;
+}
+
 // Every file under a folder, as relative paths with forward slashes.
 function filesUnder(folder) {
   if (!fs.existsSync(folder)) return [];
@@ -118,4 +140,4 @@ function filesUnder(folder) {
     .map(e => path.relative(folder, path.join(e.parentPath, e.name)).split(path.sep).join('/')).sort();
 }
 
-module.exports = { repoRoot, studioRoot, work, freePort, program, makeRepo, run, until, getJson, postJson, startFake, startStudio, stop, cleanUp, filesUnder };
+module.exports = { repoRoot, studioRoot, work, freePort, program, makeRepo, run, until, getJson, postJson, startFake, startStudio, stop, cleanUp, filesUnder, hashesUnder };

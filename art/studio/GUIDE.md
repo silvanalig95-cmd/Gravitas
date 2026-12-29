@@ -29,12 +29,18 @@ If you start the file a second time while the program runs, it only opens the pa
 ## The page
 
 - **ComfyUI** (top left) says whether ComfyUI answers and whether the model and the LoRA are there. A green dot means
-  it is ready to paint. If something is missing, the page says what and where to put it.
+  it is ready to paint. An amber dot with "ComfyUI is busy painting and answers slowly. That is normal." means just
+  that: while it paints, ComfyUI takes its time to answer, and the program waits for it. A red dot appears only when
+  ComfyUI has not answered at all for a minute, and the box then says since when. If something is missing, the page
+  says what and where to put it.
 - **Painting** (top right) says what is being painted now, how many pictures wait, and about how long that will take.
-  The time is measured from the pictures already painted, so it appears after the first one.
+  The first picture after ComfyUI starts is much slower than the rest, because ComfyUI loads the model for it. The
+  page says so, and shows the time left from the second picture on. Below the buttons are the **style strength** (see
+  "The style strength") and how much room the finished pictures take on the disk.
 - **The list on the left** holds the groups: Characters, Enemies, Followers, Gear, Places, Fight grounds, and the cards
   by school. Each line shows how many of its pictures are finished.
 - **All pictures** shows every group with four counts: finished, missing, waiting, no prompt yet.
+- **Spare pictures** is the shelf for pictures that do not suit their card but may suit another (see "Spare pictures").
 
 ## Paint the first pictures
 
@@ -64,7 +70,8 @@ An open picture shows:
 
 The filter above the tiles shows all pictures of a group, the missing ones, the finished ones, or the ones that are
 **new since I last looked**. A picture counts as looked at once you have opened it. **Mark all as looked at** does that
-for the whole group.
+for the whole group. Three more filters appear where they find something: **With one picture only**, **Prompt changed
+since painted** and **Painted at another strength**. They are explained in the sections below.
 
 ## Replace a picture
 
@@ -78,9 +85,77 @@ for the whole group.
 
 Nothing you delete is erased. It is moved to the folder `art\originals\removed`, with its seed in the name.
 
+## Several pictures of one thing
+
+A character, an enemy, a follower, a piece of gear, a place and a fight ground may each have up to six pictures in the
+game. A card has exactly one, so that a card is always recognised by its picture; on a card nothing in this section
+applies, and the page shows none of it.
+
+- The first picture of a thing is its **main picture**. The game shows the main picture wherever it shows one picture
+  only, for example in a list.
+- Where a thing has several pictures, the game shows one of them. Which one is fixed for a whole run, so a thing looks
+  the same from the start of a run to its end, and can look different in the next run.
+- An open thing shows the row **In the game** above the large picture: every picture it has, the main one first and
+  marked. Click one to see it large. The buttons below then act on that picture, and the seed, the day, the frame
+  note and **Keep the whole picture** are its own.
+- **Paint another picture of this** paints one more and keeps the ones there are. When a thing has six, the page says
+  so and paints nothing: take one out of the game first.
+- **Delete and paint again** replaces only the picture shown large.
+- **Remove from the game** moves only the picture shown large to the removed folder. If it was the main picture, the
+  next one becomes the main picture. When the last one is removed, the game shows its placeholder again.
+- **Make this the main picture** lets the picture shown large and the main picture change places.
+- A picture to choose from has two buttons: **Use this one** puts it in the place of the picture shown large, and
+  **Add to the game as another picture** keeps every picture there is and adds this one.
+- In a group, a tile with more than one picture carries a small mark, for example "3 pictures". The counts keep
+  counting things, not pictures: a follower with three pictures is one finished follower.
+- **Paint one more picture of each** on a group paints one further picture for every thing of the group that has a
+  picture already. Before it starts, the page says how many pictures that is and about how long it takes.
+- The filter **With one picture only** shows the things that have exactly one picture so far.
+
+## Spare pictures
+
+A picture can be good and still be wrong for its card. Set it aside, and give it to another card later. This works for
+every kind of picture: cards, figures, followers, gear, places and fight grounds.
+
+1. **Set it aside.** Open the picture and press **Set aside as spare** under it. If there are pictures to choose from,
+   the page asks whether one of them is to take its place. If none does, the tile says "missing" again. A picture to
+   choose from can be set aside in the same way.
+2. **Find it again.** **Spare pictures** in the list on the left holds them all, each with what it was painted for.
+   Show one kind only, or only those with a note, with a suggestion, or with the wish for a card.
+3. **Write a note.** Open a spare and write what is on it. The note counts when the program looks for a card that fits.
+4. **Give it away.** Press **Give it to another card**, type a part of the name, and choose. Things without a picture
+   stand first. If the card has a picture already, the page shows both and asks whether the old one becomes a spare or
+   goes to the removed folder. A thing that may have several pictures can also take it as a further one.
+
+The same button stands under every picture that is in use, so a picture can go straight from one card to another.
+
+**What it could fit.** An open spare names up to six things it could fit, each with the reason. The program cannot see
+the picture. It compares words: what the picture was painted from, and your note, against names, prompts and rules. Take
+it as a hint. The other way round, a card without a picture shows the spares that could fit it.
+
+**A card for the picture.** Turn on **Make a card for this picture** and write a line about it. Your notes and wishes
+are in the file `art\spare\spares.json`, which goes to GitHub with the next sync. Your coding assistant can read them
+there, name a card that fits or design a new one, and write that into the same file. After you have synced again, the
+page shows it under **Suggested by your assistant**.
+
+**Taking it back.** The message after each move has an **Undo** button, and the last moves are listed at the bottom of
+**Spare pictures**. A move can be undone as long as no other picture has taken the place. The list of moves is kept on
+this computer only.
+
+- A picture goes only to things whose pictures have the same shape: a card's picture not to a place, for example. The
+  page says which kinds it does not offer.
+- When the painted original is on this computer, the picture is cut from it anew for its new place. When it is not, the
+  picture goes as it is.
+- A picture that was given to a card is not counted under **Prompt changed since painted**, although the card's prompt
+  is another one.
+
 ## Change a prompt
 
 Change any of the three texts of an open picture. The whole prompt below follows what you type.
+
+A card also has a **Kind of picture** above its three texts: very close, one thing in its place, one person from the
+waist up, two small figures far off, a place with nobody there, and so on. It chooses the sentence the subject and the
+setting are set into, so the same subject is seen in another way. It is saved, put back and recorded with the texts.
 
 - **Save** keeps the change.
 - **Save and paint again** keeps the change and paints the picture with it. If there is a picture already, it goes to
@@ -89,6 +164,32 @@ Change any of the three texts of an open picture. The whole prompt below follows
 
 Your changes are kept in the file `art\studio\data\prompts-edited.json`. It is sent to GitHub with the next sync, so
 the changes are not lost and can be taken over into the prompt files.
+
+## When a prompt has changed since a picture was painted
+
+Prompts change: you change one on the page, or better ones arrive with a sync. A picture that was painted from the
+older prompt stays in the game, and its tile and its page say "the prompt has changed since this was painted". The
+filter **Prompt changed since painted** shows these pictures of a group, and **Paint these again** on the group
+replaces them all: each old picture goes to the removed folder, and a new one from the prompt as it is now takes the
+same place. The page says how many pictures that is and about how long it takes before it starts.
+
+## The style strength
+
+**Style strength** in the Painting box says how strongly the style is laid over a picture: 1.0, 0.9, 0.8, 0.7 or 0.6.
+Lower can give cleaner hands and weapons, and less of the look. The strength you choose holds for every picture that
+is sent to ComfyUI from then on; the pictures there are already stay as they are. An open picture says the strength
+it was painted at, and so does each picture to choose from. The filter **Painted at another strength** shows the
+pictures of a group that were painted at another strength than the one set now. The choice is kept in
+`art\studio\data\settings.json` and goes to GitHub with the next sync.
+
+To compare two strengths on a few cards before you paint a whole group:
+
+1. Set the strength to 1.0, open each of the cards and press **Paint two more to choose from**. Wait until the
+   waiting line is empty, because a picture is painted at the strength that is set when its turn comes.
+2. Set the strength to 0.8 and press **Paint two more to choose from** on the same cards again.
+3. Each open card now shows its pictures side by side, each with its strength and its seed. **Use this one** takes the
+   one you like, and **Remove** clears the others. A seed is never used twice for the same card, so judge the two
+   strengths over several pictures rather than by one pair.
 
 ## Frames the painter adds
 
@@ -99,6 +200,31 @@ the width or the height was cut, the tile says "much was cut off: have a look". 
 belongs to the picture, turn on **Keep the whole picture** below it: the picture for the game is then made again from
 the whole original, and turning the switch off cuts the frame again.
 
+## Pictures without loss, and pictures from the first version
+
+Every finished picture is saved without loss, as a PNG: what the game shows is exactly what was painted, cut and
+brought to size. The pictures are also kept larger than in the first version: a card at 768 by 576, a figure at 768 by
+1152, a place at 1536 by 640, gear and followers at 512 by 512.
+
+That costs room. Measured on real paintings, a card takes about 0.7 MB, a figure about 1.5 MB, a place about 1.7 MB
+and a gear or follower picture about 0.4 MB. All 384 pictures of the first batch together come to about 315 MB, where
+the first version's smaller JPEG files came to about 36 MB. That is also what GitHub Desktop sends. The Painting box
+says how much the finished pictures take at the moment.
+
+The pictures of the first version stay valid: the program lists them and the game shows them as before. For those
+whose painted original is still on this computer, the page shows a line at the top: "N finished pictures can be made
+sharper from their originals", with how much room they take now and will take then, and the button **Make them
+again**. It paints nothing. Each picture is cut as before, from its original, and saved again without loss at the
+larger size; this takes about a second for each. An open picture has the same as **Make it again**.
+
+- A picture whose original is not on this computer, because it was painted on another one, is left as it is. The page
+  says so.
+- A picture that was painted in a shape its class no longer has, for example a square card now that cards are four
+  wide to three high, keeps its shape. It is marked "painted in the old shape", the game cuts it to fit, and it is
+  listed under **Prompt changed since painted**, so **Paint these again** gives it the new shape.
+- If you mean to paint a picture again anyway, do that instead of making it again: a newly painted picture is saved
+  without loss from the start.
+
 ## See the pictures in the game
 
 **Play the game with these pictures** at the top opens the game from this computer, beside the pictures. The game shows
@@ -106,7 +232,8 @@ a finished picture where there is one and its placeholder everywhere else.
 
 ## Send the pictures to GitHub
 
-1. Open **GitHub Desktop**. It lists the new and the changed files in `art\final`.
+1. Open **GitHub Desktop**. It lists the new and the changed files in `art\final` and, when you have set pictures aside
+   or given them away, in `art\spare`. Leave them all ticked: a picture that moved is in both.
 2. Write a short summary, press the blue **Commit to ...** button (it names the branch you are on; stay on the
    branch you started the program from), then **Push origin**.
 
@@ -117,21 +244,28 @@ game**.
 
 | Folder or file | What it holds | Sent to GitHub |
 | --- | --- | --- |
-| `art\final` | The finished pictures the game uses, for example `art\final\card\strike.jpg` | yes |
+| `art\final` | The finished pictures the game uses, for example `art\final\card\strike.png`. A further picture of a thing has a number: `art\final\enemy\footpad.2.png` | yes |
 | `art\final\manifest.js` | The list of finished pictures, which the game reads | yes |
-| `art\final\records.json` | For each finished picture: seed, prompt, model, LoRA and the day it was painted | yes |
-| `art\originals` | The painted originals at full size, and the pictures to choose from | no |
-| `art\originals\removed` | Every picture that was deleted or replaced | no |
+| `art\final\records.json` | For each finished picture: seed, prompt, kind of picture, style strength, model, LoRA and the day it was painted | yes |
+| `art\spare` | The spare pictures, for example `art\spare\card\card\strike__4142638860.png`: painted for Strike, with its seed | yes |
+| `art\spare\spares.json` | The list of the spare pictures: what each was painted with, your notes and wishes, and your assistant's suggestions | yes |
+| `art\originals` | The painted originals at full size, the pictures to choose from, and the list of the last moves | no |
+| `art\originals\removed` | Every picture that was deleted or replaced: its original, and the picture the game had (`...final.png`) | no |
 | `art\studio\data\prompts-edited.json` | The prompts you changed on the page | yes |
+| `art\studio\data\settings.json` | The style strength you chose | yes |
 | `%LOCALAPPDATA%\GravitasArtStudio` | The program's own notes: the waiting line, the address of ComfyUI, a log | no |
 
 The program's own notes can be deleted at any time. The program then reads everything again from the folders above.
 
 ## When something does not work
 
-**"ComfyUI does not answer."** Start ComfyUI and wait until its window is ready. The page finds it by itself within a
-few seconds. If ComfyUI runs at an address of its own, press **ComfyUI is at another address** and type the address
-the browser shows when ComfyUI is open.
+**"ComfyUI is busy painting and answers slowly. That is normal."** Nothing is wrong. While ComfyUI paints, it takes
+longer to answer. The program waits, and the pictures go on.
+
+**"ComfyUI does not answer."** or **"ComfyUI has not answered since 14:05."** Start ComfyUI and wait until its window
+is ready. The page finds it by itself within a few seconds, and the pictures that wait are painted then. If ComfyUI
+runs at an address of its own, press **ComfyUI is at another address** and type the address the browser shows when
+ComfyUI is open.
 
 **"ComfyUI answers, but it cannot paint the pictures yet."** The page lists what is not there, for example the LoRA
 file, and the folder it belongs in. Put the file there, then press **Check again**.
@@ -149,6 +283,10 @@ goes on by itself.
 
 **The start file says that the program was not found.** Sync the repository with GitHub Desktop, then start the file
 again.
+
+**"The list of spare pictures ... does not read as JSON."** The file `art\spare\spares.json` was changed by hand or by
+a sync in a way the program cannot read. Nothing is lost: the pictures are there, and the program writes nothing over the
+file. Ask your assistant to repair it. Until then no spare picture can be moved.
 
 **A tile says "no prompt yet".** No prompt has been written for that picture. Write one on the page, or wait for it to
 arrive with the next sync.

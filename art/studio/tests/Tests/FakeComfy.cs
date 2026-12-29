@@ -39,6 +39,28 @@ public sealed class FakeComfy : HttpMessageHandler
     /// <summary>The job that is being painted never finishes while this is set.</summary>
     public bool Hold { get; set; }
     public int Milliseconds { get; set; } = 25;
+
+    /// <summary>The first job takes this long instead: ComfyUI loads the model for it.</summary>
+    public int FirstMilliseconds { get; set; }
+
+    /// <summary>While a job runs, every answer comes this much later: ComfyUI is busy painting and answers slowly.</summary>
+    public int LateMs { get; set; }
+
+    /// <summary>No request is answered at all, and none is refused: the questions wait until the asker gives up.</summary>
+    public bool Silent { get; set; }
+
+    /// <summary>The next jobs sent are taken, and the answer to the sending never comes.</summary>
+    public int SwallowNext { get; set; }
+
+    /// <summary>The next fetches of a finished picture fail with an answer that is no picture.</summary>
+    public int ViewFailsNext { get; set; }
+
+    /// <summary>The next questions are refused at once, as when nothing listens at the address; <see cref="Refused"/> counts them.</summary>
+    public int RefuseNext { get; set; }
+    public int Refused { get; private set; }
+
+    /// <summary>How many times a question was asked, by its path's first part ("system_stats", "history", "queue", "view", "prompt").</summary>
+    public Dictionary<string, int> Asked { get; } = [];
     public List<string> Loras { get; } = [TestRepo.LoraFile, "another.safetensors"];
     public bool HasModel { get; set; } = true;
 
@@ -72,7 +94,8 @@ public sealed class FakeComfy : HttpMessageHandler
         Job? running = Jobs.FirstOrDefault(j => j.State == "running");
         if (running != null)
         {
-            if (Hold || (DateTime.UtcNow - running.Started).TotalMilliseconds < Milliseconds) return;
+            int needs = FirstMilliseconds > 0 && !Jobs.Any(j => j.State == "done") ? FirstMilliseconds : Milliseconds;
+            if (Hold || (DateTime.UtcNow - running.Started).TotalMilliseconds < needs) return;
             running.State = "done";
         }
         if (Jobs.FirstOrDefault(j => j.State == "pending") is { } next)
@@ -85,9 +108,31 @@ public sealed class FakeComfy : HttpMessageHandler
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancel)
     {
         string body = request.Content == null ? "" : await request.Content.ReadAsStringAsync(cancel);
+        int late;
+        bool silent, swallow = false;
         lock (gate)
         {
+            string first = request.RequestUri!.AbsolutePath.Trim('/').Split('/')[0];
+            Asked[first] = Asked.GetValueOrDefault(first) + 1;
             if (Down) throw new HttpRequestException("Connection refused (the stand-in is switched off).");
+            if (RefuseNext > 0) { RefuseNext--; Refused++; throw new HttpRequestException("Connection refused (the stand-in refuses this one question)."); }
+            Step();
+            silent = Silent;
+            late = Jobs.Any(j => j.State == "running") ? LateMs : 0;
+            if (!silent && SwallowNext > 0 && request.Method == HttpMethod.Post && request.RequestUri.AbsolutePath == "/prompt") { SwallowNext--; swallow = true; }
+        }
+        // Lateness and silence are waited out without the lock, so that the jobs go on meanwhile as in ComfyUI.
+        if (silent) await Task.Delay(Timeout.Infinite, cancel);
+        if (late > 0) await Task.Delay(late, cancel);
+        HttpResponseMessage answer = Answer(request, body);
+        if (swallow) await Task.Delay(Timeout.Infinite, cancel);
+        return answer;
+    }
+
+    private HttpResponseMessage Answer(HttpRequestMessage request, string body)
+    {
+        lock (gate)
+        {
             Step();
             string path = request.RequestUri!.AbsolutePath;
             bool post = request.Method == HttpMethod.Post;
@@ -134,8 +179,9 @@ public sealed class FakeComfy : HttpMessageHandler
             {
                 var running = new JsonArray();
                 var pending = new JsonArray();
-                foreach (Job j in Jobs.Where(j => j.State == "running")) running.Add((JsonNode)new JsonArray(0, j.Id, new JsonObject()));
-                foreach (Job j in Jobs.Where(j => j.State == "pending")) pending.Add((JsonNode)new JsonArray(0, j.Id, new JsonObject()));
+                // As ComfyUI lists a job: its number, its id, and the workflow it was sent with.
+                foreach (Job j in Jobs.Where(j => j.State == "running")) running.Add((JsonNode)new JsonArray(0, j.Id, j.Graph?.DeepClone() ?? new JsonObject()));
+                foreach (Job j in Jobs.Where(j => j.State == "pending")) pending.Add((JsonNode)new JsonArray(0, j.Id, j.Graph?.DeepClone() ?? new JsonObject()));
                 return Json(new JsonObject { ["queue_running"] = running, ["queue_pending"] = pending });
             }
             if (path.StartsWith("/history/", StringComparison.Ordinal))
@@ -171,6 +217,7 @@ public sealed class FakeComfy : HttpMessageHandler
                 var query = System.Web.HttpUtility.ParseQueryString(request.RequestUri.Query);
                 string name = (query["subfolder"] is { Length: > 0 } sub ? sub + "/" : "") + query["filename"];
                 if (Jobs.FirstOrDefault(j => j.State == "done" && j.Prefix + "_00001_.png" == name) is not { } job) return new HttpResponseMessage(HttpStatusCode.NotFound);
+                if (ViewFailsNext > 0) { ViewFailsNext--; return new HttpResponseMessage(HttpStatusCode.InternalServerError); }
                 return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Paint(job)) };
             }
             if (post) OtherChanges.Add("POST " + path + " " + body);

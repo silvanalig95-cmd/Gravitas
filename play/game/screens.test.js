@@ -9,7 +9,7 @@ const path = require('path'); const { chromium } = require('playwright');
   await p.goto('file://' + page + '?fast=1'); await p.waitForTimeout(500);
   const ids = await p.evaluate(() => Object.keys(Fight.FOES)); const bad = [];
   for (const id of ids) for (const lvl of [0, 4, 8]) { const before = errs.length;
-    const r = await p.evaluate(async ([id, lvl]) => { const S = Run.newRun(7, Object.keys(Run.D.heroes)[0]); Run.takeRoad(S, 0); let msg = null;
+    const r = await p.evaluate(async ([id, lvl]) => { const S = Run.newRun(7, Object.keys(Run.D.heroes)[0]); let msg = null;
       const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(el);
       try { Fight.begin(S, id, lvl, {}); const v = FightView.mount(el, S, { art: () => null, fast: true, you: { name: 'x', fig: null }, place: null, terms: null, onEnd() {} });
         await new Promise(r => setTimeout(r, 200)); if (!el.querySelector('.gv')) msg = 'nothing was drawn'; v.destroy(); } catch (e) { msg = (e.stack || e.message).split('\n').slice(0, 3).join(' | '); }

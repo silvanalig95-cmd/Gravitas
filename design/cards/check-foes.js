@@ -4,14 +4,13 @@
 //   node design/cards/check-foes.js [--only a,b] [--levels 0,3,6] [--rounds 300] [--jobs 4] [--quiet]
 // What is checked, by the data alone:
 //   - every card of a hand exists and is no blank, and a hand has 2 or 3 cards;
-//   - the rule names only cards of the hand and only conditions the engine knows, ends on a bare card, and can reach every card of the hand;
-//   - a card that stays in play once shown (its Wind-up prepares itself, like Grip) is not in the deck of an enemy with a hand: it would take the chosen card's place for good;
+//   - the rule names only cards of the hand and only conditions the engine knows (`youLong` only if the engine records the cards you played), ends on a bare card, and can reach every card of the hand;
 //   - an enemy with a hand and 1 card a round has a deck only if something raises its cards a round (its turn, `paceAt`), and has no `opens`;
 //   - `plays` begins with the right number of cards a round and the texts name every card of the hand.
 // What is checked by playing (three starting characters, at least --rounds rounds for each enemy and level):
 //   - no round in which the enemy does nothing, and none in which all it does is gain Guard (enemies with a hand);
 //   - no round of an enemy with a hand without its chosen card, except where a prepared card took its place or the enemy was stalled;
-//   - the chosen card is never a Wind-up beside a second Wind-up (only one prepared card can follow);
+//   - printed to look at: a chosen Wind-up beside a second Wind-up. Both prepared cards follow, so the next round is a heavy one;
 //   - dead rounds: rounds that are neither a threat nor a set-up that pays (play/game/sim.js, roundFeel). Never 2 in a row for an enemy with a hand,
 //     and no enemy above 1 dead round in 10;
 //   - printed: the share of rounds without an attack and the share of dead rounds, for each enemy and level.
@@ -41,11 +40,10 @@ function still(id) { const f = FO.foes[id], F = [], W = [], H = f.hand || [], pa
   else if (!Array.isArray(m) || !m.length) F.push('the rule is neither `gap`, `cycle`, nor a list');
   else { m.forEach((r, i) => { if (typeof r === 'string') { named.add(r); if (i !== m.length - 1) F.push(`the rule has a line after its last card (${r})`); return; }
       if (!Array.isArray(r) || r.length !== 2) return F.push(`line ${i + 1} of the rule is not [when, card]`); named.add(r[1]);
-      for (const k of conds(r[0])) { if (!X.MIND[k]) F.push(`the rule asks "${k}", which the engine does not know`); else if (k === 'youLong' && !RECORDS_PLAYED) F.push('the rule asks "youLong", but the engine does not yet record how many cards you played in the round before (fight.js, settle: F.was needs "played")'); } });
+      for (const k of conds(r[0])) { if (!X.MIND[k]) F.push(`the rule asks "${k}", which the engine does not know`); else if (k === 'youLong' && !RECORDS_PLAYED) F.push('the rule asks "youLong", but the engine records no number of cards played in the round before (fight.js, settle: F.was.played)'); } });
     if (typeof m[m.length - 1] !== 'string') F.push('the rule does not end on a bare card for "otherwise"'); }
   for (const c of named) if (!H.includes(c)) F.push(`the rule names ${c}, which is not in the hand`);
   for (const c of H) if (!named.has(c)) F.push(`hand card ${c} (${name(c)}) is never chosen by the rule`);
-  for (const c of deck.concat(later)) { const K = CARDS[c]; if (K && K.wind === c && !H.includes(c)) F.push(`${name(c)} stays in play once shown and would take the chosen card’s place: not for the deck of an enemy with a hand`); }
   if (pace === 1 && deck.length && !lifts) F.push('1 card a round by choice, yet a deck that nothing ever draws from');
   if (pace === 1 && !deck.length && later.length) F.push('cards join a deck that nothing ever draws from');
   if (pace === 1 && f.opens) F.push('`opens` does nothing for an enemy that never draws in round 1');
@@ -56,8 +54,8 @@ function still(id) { const f = FO.foes[id], F = [], W = [], H = f.hand || [], pa
   if (pace === 1 && !deck.length && !/has no deck/.test(f.plays || '')) W.push('`plays` does not say that the enemy has no deck');
   return { F, W }; }
 
-// does the engine record how many cards the player played in the round before? (The condition youLong reads S.fight.was.played.)
-const RECORDS_PLAYED = (() => { const S = R.newRun(7, heroes[0]); S.phase = 'place'; X.begin(S, built[0], 0, {}); X.endRound(S); return S.fight && S.fight.was && typeof S.fight.was.played === 'number'; })();
+// The condition youLong ("you played 5 or more cards in the round before") reads S.fight.was.played. It is asked of the engine itself: play 1 round and see whether the number is there.
+const RECORDS_PLAYED = (() => { const S = R.newRun(7, heroes[0]); S.phase = 'place'; X.begin(S, built[0], 0, {}); const c = S.fight.hand.find(c => !X.refusal(S, c)); if (c) X.play(S, c.uid); const n = S.fight.turn ? S.fight.turn.played : 0; if (S.fight.ask || S.fight.done) return typeof S.fight.was.played === 'number'; X.endRound(S); return S.fight.was.played === n; })();
 
 // ---- the rounds ----
 function played(id, lvl) { const hand = ((X.FOES[id] || {}).hand || []).length > 0, o = { rounds: 0, attack: 0, other: 0, guard: 0, nothing: 0, unchosen: 0, twoWinds: 0, dead: 0, deadRun: 0, deadTwice: 0, picks: {}, examples: [] }; let row = 0;
@@ -74,7 +72,7 @@ function check(id) { const f = FO.foes[id], out = { id, hand: !!(f.hand || []).l
     if (o.nothing) out.F.push(`${at}: ${o.nothing} of ${o.rounds} rounds do nothing (${o.examples[0] || ''})`);
     if (o.guard) (out.hand ? out.F : out.W).push(`${at}: ${o.guard} of ${o.rounds} rounds are only Guard (${o.examples.find(e => e.startsWith('only')) || ''})`);
     if (o.unchosen) out.F.push(`${at}: ${o.unchosen} rounds without the chosen card and without a prepared card in its place`);
-    if (o.twoWinds) out.F.push(`${at}: ${o.twoWinds} rounds show the chosen Wind-up beside another Wind-up (${o.examples.find(e => e.startsWith('two')) || ''})`);
+    if (o.twoWinds) out.W.push(`${at}: ${o.twoWinds} rounds show the chosen Wind-up beside another Wind-up (${o.examples.find(e => e.startsWith('two')) || ''})`);
     if (o.deadTwice) (out.hand ? out.F : out.W).push(`${at}: ${o.deadTwice} times 2 dead rounds in a row, longest run ${o.deadRun} (${o.examples.find(e => e.startsWith('second')) || ''})`);
     if (o.dead > o.rounds * .105) (out.hand ? out.F : out.W).push(`${at}: ${o.dead} of ${o.rounds} rounds are dead, more than 1 in 10 (${o.examples.find(e => e.startsWith('dead')) || ''})`);
     if (out.hand) for (const c of f.hand) if (!o.picks[c] && lvl === LEVELS[0]) out.W.push(`${at}: ${name(c)} was never chosen in ${o.rounds} rounds`); }

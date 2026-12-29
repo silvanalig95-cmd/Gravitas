@@ -38,29 +38,51 @@ public class PromptTests
         string shown = node.StandardOutput.ReadToEnd();
         node.WaitForExit();
 
+        // The checker ends with one line that counts what it printed. Without that line its output was cut off, and
+        // the comparison would cover only the prompts that came through before.
+        Match closing = Regex.Match(shown.TrimEnd(), @"\n(\d+) prompts written, (\d+) missing, \d+ faults\.$");
+        Assert.True(closing.Success, $"The output of check-prompts.js --show does not end with its closing line, so it is not whole. It has {shown.Length} characters and ends: {shown[Math.Max(0, shown.Length - 200)..]}");
+        int said = int.Parse(closing.Groups[1].Value), saidMissing = int.Parse(closing.Groups[2].Value);
+
         // "  <id>  [<w>x<h>]" and on the next line, after four spaces, the prompt.
         var expected = new Dictionary<string, (string Size, string Prompt)>();
         string[] lines = shown.Split('\n');
         for (int i = 0; i + 1 < lines.Length; i++)
             if (Regex.Match(lines[i], @"^  (\S+)  \[(\d+x\d+)\]$") is { Success: true } m && lines[i + 1].StartsWith("    ", StringComparison.Ordinal))
                 expected[m.Groups[1].Value] = (m.Groups[2].Value, lines[i + 1][4..]);
+        // every prompt the checker says it printed was read here: none was lost on the way
+        Assert.Equal(said, expected.Count);
 
         var data = new StudioData(new Layout(TestRepo.RealRepo));
         data.Refresh();
         Assert.Empty(data.Problems);
-        var written = data.Assets.Where(a => data.FilePrompt(a.Id) != null && PromptText.Problem(data.ClassOf(a), data.FilePrompt(a.Id)) == null).ToList();
+        // the checker and the program read the same list of pictures and the same prompt files
+        Assert.Equal(data.Assets.Count, said + saidMissing);
+        List<Asset> written = data.Assets.Where(a => data.FilePrompt(a.Id) != null).ToList();
+        Assert.Equal(said, written.Count);
         Assert.True(written.Count >= 5, $"Only {written.Count} prompts are written; the comparison needs several.");
-        int compared = 0;
+
+        int compared = 0, perShot = 0;
+        var classes = new HashSet<string>(StringComparer.Ordinal);
         foreach (Asset asset in written)
         {
-            if (!expected.TryGetValue(asset.Id, out var want)) continue;   // the checker left it out for a fault of its own rules
+            Assert.True(expected.TryGetValue(asset.Id, out var want), $"check-prompts.js --show did not print the prompt of {asset.Id}.");
             PictureClass cls = data.ClassOf(asset)!;
-            Assert.Equal(want.Prompt, PromptText.Build(data.Style!, cls, data.FilePrompt(asset.Id)!));
+            PromptEntry prompt = data.FilePrompt(asset.Id)!;
             Assert.Equal(want.Size, $"{cls.PaintW}x{cls.PaintH}");
+            // A prompt that lacks a text cannot be sent by the program; the checker prints it with the gap and calls it a fault.
+            if (PromptText.Problem(cls, prompt) != null) continue;
+            Assert.Equal(want.Prompt, PromptText.Build(data.Style!, cls, prompt));
             compared++;
+            classes.Add(asset.Class);
+            if (prompt.Shot != null && cls.Shots.Any(s => s.Id == prompt.Shot)) perShot++;
         }
-        Assert.True(compared >= Math.Min(5, written.Count), $"Only {compared} of {written.Count} prompts could be compared with the checker's output.");
-        Assert.Equal(expected.Count, compared);
+        // Every prompt that is written and whole was compared: all of the list, when all of it is written.
+        Assert.Equal(written.Count(a => PromptText.Problem(data.ClassOf(a), data.FilePrompt(a.Id)) == null), compared);
+        Assert.True(compared >= written.Count - 5, $"Only {compared} of {written.Count} written prompts are whole enough to be compared.");
+        // The comparison reaches every class that has prompts, the cards among them, and prompts that name a kind of picture.
+        Assert.Equal(written.Select(a => a.Class).Distinct().Order(StringComparer.Ordinal), classes.Order(StringComparer.Ordinal));
+        if (written.Any(a => data.FilePrompt(a.Id)!.Shot != null)) Assert.True(perShot > 0, "No prompt with a kind of picture was compared.");
     }
 
     [Fact]

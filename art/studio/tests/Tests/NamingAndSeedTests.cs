@@ -7,13 +7,14 @@ public class NamingAndSeedTests
     {
         var layout = new Layout(Path.Combine(Path.GetTempPath(), "r"));
         string repo = layout.Repo;
-        Assert.Equal(Path.Combine(repo, "art", "final", "card", "strike.jpg"), layout.FinalFile("card/strike"));
+        Assert.Equal(Path.Combine(repo, "art", "final", "card", "strike.png"), layout.FinalFile("card/strike"));
+        Assert.Equal(Path.Combine(repo, "art", "final", "card", "strike.jpg"), layout.FinalFile("card/strike", jpeg: true));   // as the first version saved it
         Assert.Equal(Path.Combine(repo, "art", "originals", "card", "strike.png"), layout.OriginalFile("card/strike"));
         Assert.Equal(Path.Combine(repo, "art", "originals", "card", "strike__4142638859.png"), layout.CandidateFile("card/strike", 4142638859));
         Assert.Equal(Path.Combine(repo, "art", "originals", "removed", "card", "strike__4142638858.png"), layout.RemovedFile("card/strike", "4142638858", ".png"));
         Assert.Equal(Path.Combine(repo, "art", "originals", "removed", "card", "strike__4142638858.jpg"), layout.RemovedFile("card/strike", "4142638858", ".jpg"));
-        Assert.Equal(Path.Combine(repo, "art", "final", "card", "tr_oathbound.jpg"), layout.FinalFile("card/tr_oathbound"));
-        Assert.Equal(Path.Combine(repo, "art", "final", "place", "market-town.jpg"), layout.FinalFile("place/market-town"));
+        Assert.Equal(Path.Combine(repo, "art", "final", "card", "tr_oathbound.png"), layout.FinalFile("card/tr_oathbound"));
+        Assert.Equal(Path.Combine(repo, "art", "final", "place", "market-town.png"), layout.FinalFile("place/market-town"));
         Assert.Equal(Path.Combine(repo, "art", "final", "manifest.js"), layout.Manifest);
         Assert.Equal(Path.Combine(repo, "art", "final", "records.json"), layout.Records);
         Assert.Equal(Path.Combine(repo, "art", "studio", "data", "prompts-edited.json"), layout.EditedPrompts);
@@ -44,12 +45,12 @@ public class NamingAndSeedTests
     public void The_name_of_a_file_says_whose_it_is_and_with_which_seed()
     {
         var known = new HashSet<string> { "card/strike", "card/tr_oathbound", "card/a__b" };
-        Assert.Equal(("card/strike", null), Layout.ReadName("card", "strike", known.Contains));
-        Assert.Equal(("card/strike", "123"), Layout.ReadName("card", "strike__123", known.Contains));
-        Assert.Equal(("card/tr_oathbound", "7"), Layout.ReadName("card", "tr_oathbound__7", known.Contains));
-        Assert.Equal(("card/a__b", null), Layout.ReadName("card", "a__b", known.Contains));          // an id that itself holds "__"
-        Assert.Equal(("card/a__b", "9"), Layout.ReadName("card", "a__b__9", known.Contains));
-        Assert.Equal(("card/strike", "123-2"), Layout.ReadName("card", "strike__123-2", known.Contains));
+        Assert.Equal(("card/strike", null, 1), Layout.ReadName("card", "strike", known.Contains));
+        Assert.Equal(("card/strike", "123", 0), Layout.ReadName("card", "strike__123", known.Contains));
+        Assert.Equal(("card/tr_oathbound", "7", 0), Layout.ReadName("card", "tr_oathbound__7", known.Contains));
+        Assert.Equal(("card/a__b", null, 1), Layout.ReadName("card", "a__b", known.Contains));          // an id that itself holds "__"
+        Assert.Equal(("card/a__b", "9", 0), Layout.ReadName("card", "a__b__9", known.Contains));
+        Assert.Equal(("card/strike", "123-2", 0), Layout.ReadName("card", "strike__123-2", known.Contains));
         Assert.Null(Layout.ReadName("card", "nobody", known.Contains));
         Assert.Null(Layout.ReadName("card", "nobody__5", known.Contains));
     }

@@ -1,0 +1,81 @@
+# Handover: paused work
+
+Written on 2026-12-28. All work except the fight screen was paused on that day so it can be continued later by other agents. This file lists every open task, its state, and where its own note lies. Each note is meant to stand alone.
+
+## How work is done in this repository
+
+- Branch: `claude/nice-planck-k0m9te` only. No pull request unless the designer asks. The designer pushes pictures to the same branch from their PC (`art/final/`), so before every push: `git fetch origin claude/nice-planck-k0m9te && git merge --no-edit FETCH_HEAD`.
+- When several agents edit the tree at once, commit by explicit path, never everything. To test or pack a clean state: `git archive HEAD | tar -x -C <scratch folder>`, copy the files under test over it, test there.
+- The game: `play/game/`. Rules in `fight.js` and `run.js`, the map in `world.js`, `land.js`, `data/world-map.js`, screens in `ui/`. Data is built: sources in `design/cards/*.js` and `play/game/data/*.js`, then `node play/game/data/make-places.js` and `node play/game/data/build.js` write `play/game/data/game.js`.
+- Checks: `node play/game/fight.test.js`, `run.test.js`, `world.test.js`, `land.test.js`; on a packed folder `screens.test.js <folder>` and `input.test.js <folder>`; `node design/cards/check-foes.js`; `node play/game/data/check-wording.js`; `node play/game/pack.js <folder>` then `node play/game/screens.test.js <folder>` (opens every enemy's fight screen in a browser).
+- The playable for the designer is packed with `pack.js` and uploaded as an artifact ("Gravitas — first playable"). Only changed files are sent.
+- Design rules the designer has set are in the project memory notes (design pillars, visual direction, card design, art pipeline, enemy turns, rules-text wording, gathering small changes). Read them before designing anything. The shortest summary: a dark, declining medieval world without machines; decisions only, never real time; writing is short, dry, never comic; every explanation of a mechanic in plain descriptive words from the player's seat; cards must feel good to play; the designer judges looks from still pictures of alternatives.
+- Agents working beside others: change only the files you own, run no git command that changes anything, write no memory notes, put screenshots in a scratch folder and name the few worth looking at.
+
+## State of each task
+
+| Task | State | Note |
+|---|---|---|
+| Fight screen (toning, Plate frames, Tablet card border, rarity tiles, figure scaling, forecast order, the enemy's turn played out card by card) | **Done and committed** (a01033f, 6d17bc8) | section below |
+| Errands and Favour on the map | **Done and committed** (4586cfc) | `handover/errands-and-favour.md` (background) |
+| Symbols for schools and mechanics; effect lines | **Done and committed**. Drawings in `drafts/symbols/symbols.js`, written into the kit by `to-kit.js`; how texts are marked stands in `play/game/WORDING.md` | `handover/symbols-and-effect-lines.md` (background) |
+| World bible; lore referenced in cards | First draft written: `design/world/LORE.md` and `NAMES.md`. Waits for the designer's choices (section 10 of `LORE.md`), then names and flavour go into the data and the picture prompts | `handover/world-bible.md` (background; the two files replace its working decisions) |
+| Enemy rounds, answers to long turns, Backstab | **Done and committed** (a732dac, 4586cfc, b3c45ff) | section below |
+| Art Studio 0.3.0 | **Done and committed**; not yet run on Windows | section below |
+| Card picture prompts for the schools beyond the common cards | Not started, waits for a trial | section below |
+| Map follow-ups: fixed seats for named bosses, map names, removal of the old flow, thin pools | **Done and committed**; rules in `play/game/MAP.md` | section below: what is left |
+| Gathered small notes | Open | section below |
+
+## Fight screen (done)
+
+Owner files: `play/game/ui/fight-view.js`, `fight-view.css`, `kit.js`, `kit.css`, `play/game/index.html`, `dev-fight.html`, `pack.js`. Committed so far: dark cards with a four-to-three picture, cleared stage, forecast row, enemy sheet on key E, Space ends the round (dd7a586).
+
+In progress, in this order:
+1. Toning level 2 baked into each picture; the Plate frame for people and places; tiles for gear and followers ruled in rarity colour (rule B in `drafts/frames/frames2.css`); stronger ground behind the stage; painted figures scale continuously with the window (checked at 1865×820, 1920×1080, 1536×864, 1366×768, 2560×1440).
+2. Forecast row ordered: your Guard, what you lose in the middle, what the enemy deals. The designer asked for exactly this order.
+3. Card border: frame 3, Tablet, from `drafts/frames/frames2.css`, as a swappable layer (`Kit.config({ frame: 'tablet' })`). The designer was shown six frames and did not object to the recommendation.
+4. Afterwards: the enemy's turn played out card by card, so that enemies are seen to act (the designer: enemies "don't really feel like they're playing out something").
+
+Steps 1 to 3 are committed (a01033f) and in the playable. Step 4 is in progress, together with blow, block and death on the Plate figure.
+
+Left for the run screens (`play/game/ui/run-view.js`, not the fight job's file): use the new kit calls `Kit.tile(kind, id, { size, tier, name })` for gear and follower tiles and `Kit.plate(kind, id, w, h, { name })` for place banners, and use the `saves` object `index.html` passes in instead of the screen's own save store. The card's picture window is now 192×144 card units, still four to three. The data holds no mythic gear, so mythic tiles were only checked with a forced tier.
+
+## Enemy rounds (done; follow-ups)
+
+All 69 enemies of the build but 3 play one card chosen from a small hand by a stated rule and draw the rest. Dead rounds fell from 4% to about 0.1%. Checks at the commit: `fight.test.js` 57 passed, `run.test.js` passed, `check-foes.js` 0 faults and 3 to look at.
+
+The follow-ups are done as well (4586cfc): seven enemies answer a round of five or more cards, six late enemies draw one more card, no dead rounds, both of two Wind-ups follow through, Goad works on enemies without a deck. Rounds without an attack are 25% by a stricter count. Six enemies have none on purpose (Duellist, Oath-Breaker, Fen Lights, Mad Hermit, Mirror, Winter Pack). `foes.md` lists 78 of 252 rows outside their balance band.
+
+## Art Studio (0.3.0 done)
+
+`art/studio/`: a Windows program (`app/GravitasArtStudio.exe`) with a page at `http://127.0.0.1:8830` that sends prompts to the designer's ComfyUI, keeps, replaces and names pictures, and writes `art/final/`. Version 0.2.0 adds several pictures per thing (one per card), PNG pictures made again from their originals, the kind of picture of a card, a style strength setting, a filter for prompts changed since painting, and tolerant handling of a slow ComfyUI. Its tests pass on Linux against a stand-in ComfyUI; the Windows program itself and a real ComfyUI could not be run here. `art/studio/GUIDE.md` is the designer's manual.
+
+First things for the designer to check on Windows: the footer says 0.3.0; "Cards: Common" offers "Paint these again (34)"; the ComfyUI box never turns red while a picture paints; the band for making older pictures again appears.
+
+The trial before more prompts are written: six cards (Strike, Guard, Hold Fast, Shove, Catch Your Breath, Second Wind) painted at style strength 1 and 0.8, to judge the new card prompts (twelve kinds of view, four to three; see `art/studio/data/WRITING.md`, section "Card pictures").
+
+**0.3, spare pictures** (done). A picture can be set aside as a spare, given to another card, or flagged "Make a card for this picture". Spares and their notes sync through git: `art/spare/<class>/<for-id>__<seed>` and the list `art/spare/spares.json` (every field is described in `art/studio/README.md`). After a sync, read that list: answer each `makeCard` wish by writing into `suggestions` (an existing card with a reason, or a new card with its rules), and touch no other field.
+
+## Card picture prompts beyond the common cards (not started)
+
+`art/studio/data/prompts/cards-common.json` (52 prompts) is rewritten to the new rules. The other card files still follow the old rules; `node art/studio/data/check-prompts.js --shots` lists them. Rewrite them after the designer has judged the trial. Open questions for the designer after the trial: 36 of the 52 common cards show no person and none shows a blow in progress, which is in tension with the wish that a picture show what the card's name says; whether the "sign" kind of picture is liked. Nine kinds of view lack the words "plain corners and lower edge" in their frame sentence in `style.json`.
+
+## Map follow-ups
+
+- **Balance of the far seats** (a decision for the designer): enemies grow 1 level every 12 days, so the northern seats are met at level 11 to 17. The plain test bot wins 0 to 5 % there with the Sworn and the Penitent, 70 to 88 % with the Sellsword. Near the starts every seat is fair (77 to 100 %). The bots are only a rough stand-in for a grown deck.
+- **A realm fields its own people** (done). About 1 ordinary fight in 3, and 1 stronger enemy in 3, inside a realm is from its list; the realm's tooltip and the site panel say so with the names. Lists and rules: `play/game/MAP.md`, "The people of a realm". The build has no ordinary witch-hunter for the See of Greymouth; the Witchfinder is a boss and holds pilgrim-road seats.
+- **Rival realms** (done). A kept promise raises Favour with one realm by 1 and lowers it with each rival by 1, never below −1. Six pairs, after `LORE.md` appendix B1.
+- **More bosses** (done). 32 bosses are in the build, 16 with a fixed seat; 15 share the 63 free seats. New: the Champion of the Lists, the Headsman, the Creditor, the Witchfinder, the Host, the Hollow King, the Fallen Paladin, and with fixed seats Wigmund (Oakgarth) and Waltheof (the Iron Ring); the Black Fletcher is an ordinary enemy. Still only in the catalogue: `pilgrimage` and `bog-witch` (their seats are named in `HAND`), and the others with a `wants` line in `foes.js`.
+- Open for the designer: whether the Creditor should have a seat of its own at Chalk Barrow (1678) and the Host one on Fallow Moor (left free for variety), and the proper names of the Hollow King and the Fallen Paladin, which wait for the premise.
+- The Hollow King punishes lasting Burdens hard: at level 7 the bots win 97 to 100% with none in the deck and about half with 3 Wounds.
+- On the fight screen an enemy without a finished picture has its name on one line, and a name of more than about 30 letters is cut off there. With a finished picture the name wraps. For that reason the build says “Ordgar, Champion of the Lists” and not “Ordgar of Ormbrook, Champion of the Lists”; the long name can go in once the picture is there.
+- After a name on the map changes: `node design/world/make-concordance.js`, then `node design/world/make-maps.js realms` and `lands`.
+- Followers without a pixel figure; generator extras; balance (the test bot dies in 8 of 8 runs).
+- Camping costs only 2 days. The designer asked whether it has a downside. Proposal: errand deadlines make days matter; if that is not enough, supplies.
+- Ideas shown to the designer and not yet judged: a world that visibly declines on the map, a chronicle kept between runs, lords as givers of errands (opposed realms are built), trade, followers sent on errands, a holding.
+
+## Gathered small notes
+
+- `check-sheet.js` prints many complaints and is not looked after; missing placeholder pictures for the hound and several pieces of gear; stale design `.md` files; five `terms` texts in `foes.js` that the game does not show keep old wording.
+- Figure prompts: heroes are painted facing left (mirrored on the stage for now); crops differ (the Revenant Knight is cut at the thighs).
+- Lore draft: many lines end on a short dry second sentence; thin that out when the lines go into the game.

@@ -3,7 +3,7 @@
 // It stops without writing if an id does not resolve.
 'use strict';
 const fs = require('fs'), path = require('path');
-const D = require('./foes.js'), T = require('./threat.js');
+const D = require('./foes.js'), T = require('./threat.js'), X = require('../../play/game/fight.js');   // threat.js has put these enemies into the engine, which says in words how each one chooses
 let Player = {}; try { Player = require('./cards.js').CARDS || {}; } catch (e) { /* the page can be written without the player's cards */ }
 
 const arg = process.argv.slice(2), at = arg.indexOf('--fights'), FIGHTS = at >= 0 ? +arg[at + 1] : 100;
@@ -22,6 +22,7 @@ const holders = {};
 const hold = (cid, fid) => { (holders[cid] = holders[cid] || new Set()).add(fid); };
 const inFx = (fx, fn) => { for (const e of fx || []) if (Array.isArray(e)) { if (e[0] === 'addCard') fn(e[1]); for (const x of e) if (Array.isArray(x)) inFx(Array.isArray(x[0]) ? x : [x], fn); } };
 for (const [fid, f] of Object.entries(D.foes)) {
+  for (const cid of f.hand || []) hold(cid, fid);
   for (const [cid] of f.deck) hold(cid, fid);
   for (const a of f.adds || []) hold(a[1], fid);
   for (const [cid] of f.laterDeck || []) hold(cid, fid);
@@ -33,7 +34,7 @@ for (let pass = 0; pass < 4; pass++) for (const [cid, set] of Object.entries(hol
 // ---- what a change at half Body does, in words
 const turnWords = fx => (fx || []).map(e => {
   if (e[0] === 'pace') return `it plays ${e[1] === 1 ? 'one card' : e[1] + ' cards'} more a round`;
-  if (e[0] === 'bonus') return `its blows deal ${e[1]} more`;
+  if (e[0] === 'bonus') return `its attacks deal ${e[1]} more damage`;
   if (e[0] === 'addCard') return `${times(e[2] || 1, name(e[1]))} ${(e[2] || 1) > 1 ? 'join' : 'joins'} its deck`;
   if (e[0] === 'heal') return `it heals ${e[1]}`;
   return JSON.stringify(e);
@@ -114,24 +115,27 @@ for (const k of pool) {
 out('', `**Shared cards.** Enemy decks also hold these cards of the player’s, read from the enemy’s side: ${D.SHARED.map(id => `${name(id)} (\`${id}\`)`).join(', ')}. They must stay cards that read the same from both sides: no drawing, no Effort, no Nerve.`, '');
 
 // ---- the opponents
+const modWords = f => { const m = f.hitMod; if (!m) return null; const say = n => `every attack ${Math.abs(n)} ${n < 0 ? 'less' : 'more'}`; return Array.isArray(m) ? m.map(([at, n]) => `${say(n)} from level ${at}`).join(', ') : say(m); };
 const natureWords = f => (f.natures || []).length ? f.natures.join(', ') : null;
 function entry(id, f) {
-  const facts = [`stage ${f.stage}`, f.role, `pace ${f.pace}${f.paceAt ? `, ${f.pace + 1} from level ${f.paceAt}` : ''}`, `Body ${f.body[0]} and ${f.body[1]} a level`,
+  const facts = [`stage ${f.stage}`, f.role, `pace ${f.pace}${f.paceAt ? `, ${f.pace + 1} from level ${f.paceAt}` : ''}`, `Health ${f.body[0]} and ${f.body[1]} a level`, modWords(f),
     f.band ? `a band of ${f.band}` : null, f.armour ? `Armour ${f.armour}` : null, f.breakAt ? `breaks at ${f.breakAt}` : 'does not break', natureWords(f), `first met at level ${f.from}`].filter(Boolean);
   out(`### ${f.name}${mark(f)}${f.wants ? ' †' : ''}`, '', `\`${id}\` · ${facts.join(' · ')}`, '', `> ${f.line}`, '');
   if (f.habit) out(`**Habit.** ${show(f.habit)}`, '');
   if (f.twist) out(`**Twist.** ${show(f.twist)}`, '');
   out(`**How it plays.** ${show(f.plays)}`, '');
   const n = f.deck.reduce((a, d) => a + d[1], 0);
-  out(`**Deck (${n}).** ${f.deck.map(([cid, c]) => `${times(c, name(cid))} (${kindOf(cid, f)})`).join(', ')}.${f.opens ? ` It opens with ${name(f.opens)}.` : ''}${f.note ? ' ' + show(f.note) : ''}`, '');
+  const M = X.mind(id); if (M) out(`**At hand (${f.hand.length}).** ${f.hand.map(cid => `${name(cid)} (${kindOf(cid, f)})`).join(', ')}. ${M.lines.join(' ')}`, '');
+  if (!n) out('**No deck.**' + (f.note ? ' ' + show(f.note) : ''), ''); else out(`**Deck (${n}).** ${f.deck.map(([cid, c]) => `${times(c, name(cid))} (${kindOf(cid, f)})`).join(', ')}.${f.opens ? ` It opens with ${name(f.opens)}.` : ''}${f.note ? ' ' + show(f.note) : ''}`, '');
   const seen = new Set();
   const tell = cid => { if (seen.has(cid)) return; seen.add(cid); const k = card(cid); if (!D.cards[cid] || k.kind === 'enemy') return;
     out(`- **${k.name}**${mark(k)} (${k.type}): ${show(k.text)}${k.hidden ? ' *Never listed until seen.*' : ''}`); if (k.wind) tell(k.wind); };
+  for (const cid of f.hand || []) tell(cid);
   for (const [cid] of f.deck) tell(cid);
   inFx(f.turnFx, tell);
   for (const a of f.adds || []) tell(a[1]);
   out('');
-  if (f.turnAt) out(`**The change.** At ${Math.round(f.turnAt * 100)}% of its Body: ${turnWords(f.turnFx)}. *${f.turnLine}*`, '');
+  if (f.turnAt) out(`**The change.** At ${Math.round(f.turnAt * 100)}% of its Health: ${turnWords(f.turnFx)}. *${f.turnLine}*`, '');
   out(`**With depth.** ${show(f.scaling)}`, '');
   if (f.laterDeck) out(`**Waiting.** ${f.laterDeck.map(([cid, c]) => times(c, name(cid))).join(', ')} ${f.laterDeck.length > 1 || f.laterDeck[0][1] > 1 ? 'join' : 'joins'} the deck once the engine can run ${f.laterDeck.length > 1 ? 'them' : 'it'}.`, '');
   f.signatures.forEach(([s, t], i) => {

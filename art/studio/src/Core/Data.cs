@@ -6,10 +6,40 @@ namespace Gravitas.ArtStudio;
 /// <summary>One picture the game needs. Its id is "&lt;kind&gt;/&lt;the game's id&gt;" and names its file.</summary>
 public sealed record Asset(string Id, string Class, string Group, string Name, JsonNode? Facts);
 
-/// <summary>A class of pictures: how it is asked for, the size ComfyUI paints and the size the game keeps. All of it comes from style.json.</summary>
-public sealed record PictureClass(string Id, string Label, int PaintW, int PaintH, int KeepW, int KeepH, string Frame, double Inset)
+/// <summary>
+/// One kind of picture a class can be asked for (style.json, "shots" of a class): a close detail, a thing by itself,
+/// and so on. Each has its own frame sentence; the label is what the page calls it.
+/// </summary>
+public sealed record Shot(string Id, string Label, string Frame);
+
+/// <summary>
+/// A class of pictures: how it is asked for, the size ComfyUI paints, the size the game keeps, and how many pictures
+/// a thing of this class may have in the game ("variants": 1 for a card, which has exactly one). All of it comes from
+/// style.json.
+/// </summary>
+public sealed record PictureClass(string Id, string Label, int PaintW, int PaintH, int KeepW, int KeepH, string Frame, double Inset, int Variants = 1, IReadOnlyList<Shot>? Shots = null)
 {
+    /// <summary>The kinds of picture this class has, in the order of style.json. Empty for a class with one frame sentence.</summary>
+    public IReadOnlyList<Shot> Shots { get; init; } = Shots ?? [];
+
     public bool NeedsSetting => Frame.Contains("{setting}", StringComparison.Ordinal);
+
+    /// <summary>A thing of this class may have more than one picture in the game.</summary>
+    public bool Several => Variants > 1;
+
+    /// <summary>The kind of picture of that name, or null when the class has none of that name.</summary>
+    public Shot? ShotOf(string? name) => string.IsNullOrEmpty(name) ? null : Shots.FirstOrDefault(s => s.Id == name);
+
+    /// <summary>
+    /// The frame sentence of a prompt, as check-prompts.js chooses it: that of the prompt's shot when the prompt names
+    /// one and the class has it, and the class's own otherwise.
+    /// </summary>
+    public string FrameFor(string? shot) => ShotOf(shot)?.Frame ?? Frame;
+
+    public bool NeedsSettingFor(string? shot) => FrameFor(shot).Contains("{setting}", StringComparison.Ordinal);
+
+    /// <summary>A prompt of this class can have a setting: its own frame sentence or that of one of its shots takes one.</summary>
+    public bool TakesSetting => NeedsSetting || Shots.Any(s => s.Frame.Contains("{setting}", StringComparison.Ordinal));
 }
 
 /// <summary>The style LoRA. Its strength is kept as it is written, so that it is sent as it is written.</summary>
@@ -20,8 +50,13 @@ public sealed record TrimSettings(double Search, double Flat, double Same, int M
 
 public sealed record Style(string Model, Lora Lora, string World, string Edge, IReadOnlyDictionary<string, PictureClass> Classes, TrimSettings? Trim);
 
-/// <summary>The three texts of a picture. From says where they stand: the name of a prompt file, or "edited".</summary>
-public sealed record PromptEntry(string? Subject, string? Setting, string? Mood, string From);
+/// <summary>
+/// The three texts of a picture, and for a class with several kinds of picture the kind it is asked for ("shot").
+/// From says where they stand: the name of a prompt file, or "edited". More holds whatever else the entry carries
+/// in its file (the plan keys "who" and "light" of a card, for example): the program does not use it, and writes it
+/// back as it was when the designer changes the prompt.
+/// </summary>
+public sealed record PromptEntry(string? Subject, string? Setting, string? Mood, string From, string? Shot = null, JsonObject? More = null);
 
 public sealed record Group(string Id, string Label, string Class, IReadOnlyList<Asset> Assets);
 
@@ -44,6 +79,21 @@ public sealed class StudioData(Layout layout)
     public IReadOnlyList<Asset> Assets { get; private set; } = [];
     public IReadOnlyList<Group> Groups { get; private set; } = [];
     public Style? Style { get; private set; }
+
+    /// <summary>
+    /// The style strength the designer chose on the page (settings.json beside the prompts), or null: then the
+    /// strength of style.json holds. It is kept as a number is written, and sent to ComfyUI as it is.
+    /// </summary>
+    public JsonNode? ChosenStrength { get; private set; }
+
+    /// <summary>
+    /// The strength the style LoRA is applied with from now on: the designer's choice, or else what style.json says.
+    /// A choice that equals the number of style.json is sent as style.json writes it.
+    /// </summary>
+    public JsonNode? Strength => ChosenStrength != null && J.AsNumber(ChosenStrength) != J.AsNumber(Style?.Lora.Strength) ? ChosenStrength : Style?.Lora.Strength ?? ChosenStrength;
+
+    /// <summary>The strengths the page offers.</summary>
+    public static readonly double[] Strengths = [1.0, 0.9, 0.8, 0.7, 0.6];
 
     /// <summary>What is wrong with the files, in plain words. Empty when all is well.</summary>
     public IReadOnlyList<string> Problems { get; private set; } = [];
@@ -71,8 +121,26 @@ public sealed class StudioData(Layout layout)
         Style = ReadStyle(problems);
         fromFiles = ReadPromptFiles(problems);
         edited = ReadPrompts(layout.EditedPrompts, "prompts-edited.json", Edited, problems) ?? new(StringComparer.Ordinal);
+        JsonNode? chosen = J.ReadFile(layout.SettingsFile).At("loraStrength");
+        ChosenStrength = J.AsNumber(chosen) is >= 0 and <= 2 ? chosen!.DeepClone() : null;
         Problems = problems;
         return true;
+    }
+
+    /// <summary>
+    /// Keeps the style strength the designer chose: it is written to settings.json beside the prompts, which is
+    /// committed, so the choice travels with the sync like a changed prompt does. A whole number is written as one.
+    /// </summary>
+    public void SaveStrength(double value)
+    {
+        value = Math.Round(Math.Clamp(value, 0, 2), 2);
+        var settings = new JsonObject
+        {
+            ["_note"] = "Settings chosen on the page of Gravitas Art Studio. loraStrength: how strongly the style LoRA is applied to every picture painted from now on; without it the strength of style.json holds.",
+            ["loraStrength"] = value == Math.Floor(value) ? JsonValue.Create((long)value) : JsonValue.Create(value),
+        };
+        J.WriteFile(layout.SettingsFile, J.Text(settings, indented: true) + "\n");
+        seenFiles = "";   // read again at the next look
     }
 
     private IEnumerable<string> PromptFiles() =>
@@ -83,7 +151,7 @@ public sealed class StudioData(Layout layout)
     private string FilesNow()
     {
         var text = new StringBuilder();
-        foreach (string file in new[] { layout.AssetsFile, layout.StyleFile, layout.EditedPrompts }.Concat(PromptFiles()))
+        foreach (string file in new[] { layout.AssetsFile, layout.StyleFile, layout.EditedPrompts, layout.SettingsFile }.Concat(PromptFiles()))
         {
             var info = new FileInfo(file);
             text.Append(file).Append('|').Append(info.Exists ? info.Length : -1).Append('|').Append(info.Exists ? info.LastWriteTimeUtc.Ticks : 0).Append('\n');
@@ -158,7 +226,17 @@ public sealed class StudioData(Layout layout)
                 problems.Add($"The class '{id}' of style.json has no frame, or no size to paint or to keep. Its pictures cannot be painted.");
                 continue;
             }
-            classes[id] = new PictureClass(id, row.Str("label") ?? id, paint.A, paint.B, keep.A, keep.B, frame, Math.Clamp(row.Num("inset", 0), 0, 0.4));
+            // A class that names no number of pictures has one, as before there could be several.
+            int variants = (int)Math.Clamp(row.Num("variants", 1), 1, Layout.MostPictures);
+            // The kinds of picture of the class, each with its own frame sentence. One without a frame is left out.
+            var shots = new List<Shot>();
+            if (row.At("shots") is JsonObject shotRows)
+                foreach ((string name, JsonNode? shot) in shotRows)
+                {
+                    if (shot.Str("frame") is { Length: > 0 } shotFrame) shots.Add(new Shot(name, shot.Str("label") ?? name, shotFrame));
+                    else problems.Add($"The kind of picture '{name}' of the class '{id}' in style.json has no frame sentence, so it is not offered.");
+                }
+            classes[id] = new PictureClass(id, row.Str("label") ?? id, paint.A, paint.B, keep.A, keep.B, frame, Math.Clamp(row.Num("inset", 0), 0, 0.4), variants, shots);
         }
         TrimSettings? trim = null;
         if (file.At("trim") is JsonObject t)
@@ -199,7 +277,11 @@ public sealed class StudioData(Layout layout)
         foreach ((string id, JsonNode? row) in rows)
         {
             if (id.StartsWith('_') || row is not JsonObject) continue;
-            entries[id] = new PromptEntry(row.Str("subject"), row.Str("setting"), row.Str("mood"), from);
+            // What the program does not read is kept as it is written, in its order.
+            JsonObject? more = null;
+            foreach ((string key, JsonNode? value) in (JsonObject)row)
+                if (key is not ("subject" or "setting" or "mood" or "shot")) (more ??= [])[key] = value?.DeepClone();
+            entries[id] = new PromptEntry(row.Str("subject"), row.Str("setting"), row.Str("mood"), from, row.Str("shot") is { Length: > 0 } shot ? shot : null, more);
         }
         return entries;
     }
@@ -207,13 +289,19 @@ public sealed class StudioData(Layout layout)
     /// <summary>
     /// Keeps a prompt the designer changed on the page: it is written to prompts-edited.json, which is committed, so
     /// the change reaches whoever writes the prompt files. A text set back to what the prompt files say leaves no entry.
+    /// The kind of picture ("shot") is part of the prompt and is kept with it.
     /// </summary>
-    public void SaveEdit(Asset asset, string subject, string setting, string mood)
+    public void SaveEdit(Asset asset, string subject, string setting, string mood, string? shot = null)
     {
-        bool needsSetting = ClassOf(asset)?.NeedsSetting ?? true;
-        var entry = new PromptEntry(subject.Trim(), needsSetting ? setting.Trim() : null, mood.Trim(), Edited);
+        shot = string.IsNullOrWhiteSpace(shot) ? null : shot.Trim();
+        // The setting is kept wherever a kind of picture of the class takes one, so that it is still there when the
+        // designer changes the kind of picture back.
+        bool takesSetting = ClassOf(asset)?.TakesSetting ?? true;
         PromptEntry? file = fromFiles.GetValueOrDefault(asset.Id);
-        bool same = file != null && file.Subject == entry.Subject && file.Mood == entry.Mood && (file.Setting ?? "") == (entry.Setting ?? "");
+        // What else the entry carried (the plan keys of a card) goes back into the file as it was.
+        JsonObject? more = (edited.GetValueOrDefault(asset.Id) ?? file)?.More;
+        var entry = new PromptEntry(subject.Trim(), takesSetting && setting.Trim().Length > 0 ? setting.Trim() : null, mood.Trim(), Edited, shot, more);
+        bool same = file != null && file.Subject == entry.Subject && file.Mood == entry.Mood && (file.Setting ?? "") == (entry.Setting ?? "") && (file.Shot ?? "") == (entry.Shot ?? "");
         if (same) edited.Remove(asset.Id);
         else edited[asset.Id] = entry;
 
@@ -226,6 +314,8 @@ public sealed class StudioData(Layout layout)
             var row = new JsonObject { ["subject"] = e.Subject };
             if (!string.IsNullOrEmpty(e.Setting)) row["setting"] = e.Setting;
             row["mood"] = e.Mood;
+            if (!string.IsNullOrEmpty(e.Shot)) row["shot"] = e.Shot;
+            if (e.More != null) foreach ((string key, JsonNode? value) in e.More) row[key] = value?.DeepClone();
             rows[id] = row;
         }
         if (edited.Count == 0 && !File.Exists(layout.EditedPrompts)) return;
