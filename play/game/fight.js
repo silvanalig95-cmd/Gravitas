@@ -368,6 +368,10 @@ function endRound(S) { const F = S.fight; if (!F || F.done || F.ask) return fals
   const keep = [], gone = [], all = term(S, 'keepHand'); for (const c of F.hand) if (all || c.hold || has(def(c), 'held')) { c.held = (c.held || 0) + 1; keep.push(c); } else gone.push(c); F.discard.push(...gone); F.hand = keep; nextRound(S); return true; }
 const clone = S => JSON.parse(JSON.stringify(S));
 // the round as it would end now, played out on a copy: the same rules, so it cannot disagree with what happens
+// What one card of the hand would do to the enemy at once, were it played now: the enemy's Guard and Health before and after. null where the card
+// cannot be played now. `ask` says that the card would first ask for a choice, so what is shown is only what happens before it.
+function previewPlay(S, uid) { const F0 = S.fight; if (!F0 || F0.done || F0.ask) return null; const C = clone(S); C.fight.ev = []; if (!play(C, uid)) return null; const f0 = F0.foe, f1 = C.fight.foe;
+  return { guard: [Math.max(0, f0.guard || 0), Math.max(0, f1.guard || 0)], body: [Math.max(0, f0.body), Math.max(0, f1.body)], ask: !!C.fight.ask, done: C.fight.done || null }; }
 function preview(S) { const C = clone(S), F = C.fight; if (F.done) return null; F.ev = []; const b = C.me.body, fb = F.foe.body; settle(C); let shown = 0; for (const e of F.ev) if (e.t === 'hit' && e.who === 'foe') shown += e.n; return { incoming: shown, hits: F.ev.filter(e => e.t === 'hit' && e.who === 'foe').map(e => ({ card: e.card, uid: e.uid, n: e.n, guard: e.guard, health: e.body })), taken: b - C.me.body, foeLoses: fb - F.foe.body, wound: F.ev.some(e => e.t === 'burden' && e.id === 'wound'), end: F.done }; }
 function yieldNow(S) { const F = S.fight; if (!F || F.done || !FOES[F.foe.id].yields || F.pw.noYield || term(S, 'noYield')) return false; F.ev = []; finish(S, 'yield'); return true; }
 
@@ -422,7 +426,7 @@ function voiceAfter(S, b) { const F = S.fight, V = F && F.voice; if (!V || !b) r
   if (took >= Math.max(3, m.max * .2)) C.push(['foe', 'blow', 1 + took / m.max], ['me', 'hurt', .9 + took / m.max]);
   C.sort((x, y) => y[2] - x[2]); for (const [who, occ] of C) if (F.round - V.last[who] >= 2 && speak(S, who, occ)) break; }
 
-const api = { RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, endRound, yieldNow, foresee, clone, has };
+const api = { RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
 // ---- the entrances: what the screen, the bots and the tests call. Each is the function above with two things added: a fight that waits on
 // your decision (the enemy would leave) takes no other step, and after a step the words are chosen (voice lines). Inside this file the plain
 // functions are used, so a look ahead on a copy (preview) says nothing and decides nothing.

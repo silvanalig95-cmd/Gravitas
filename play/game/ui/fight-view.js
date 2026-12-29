@@ -735,7 +735,7 @@ function mount(el, S, opts) {
     if (F.ask) { if (!mayPick(uid)) return; const i = st.sel.indexOf(uid); if (i >= 0) st.sel.splice(i, 1); else { if (st.sel.length >= F.ask.n) st.sel.shift(); st.sel.push(uid); } qa('.slot').forEach(n => n.classList.toggle('sel', st.sel.includes(+n.dataset.uid))); swap('.gv-ask', askHtml()); return; }
     const slot = slotOf(uid); if (X.refusal(S, c)) return refuse(uid);
     const Kd = X.def(c), cost = X.cost(S, c), cw = slot && slot.firstElementChild, r0 = cw ? rect(cw) : null, V0 = snap(), cut0 = F.turn.cut || 0, ncut0 = F.nx.cut || 0;
-    X.play(S, uid); const ev = S.fight.ev.slice(), lit = S.fight.litany; st.played.push({ id: c.id, up: c.up }); note(ev);
+    wouldOff(); X.play(S, uid); const ev = S.fight.ev.slice(), lit = S.fight.litany; st.played.push({ id: c.id, up: c.up }); note(ev);
     if (!S.fight.done) { const T = S.fight.turn, N = S.fight.nx; if ((T.cut || 0) > cut0) st.cuts.push({ name: Kd.name, n: T.cut - cut0 }); if ((N.cut || 0) > ncut0) st.cutsNext.push({ name: Kd.name, n: N.cut - ncut0 }); }
     if (st.fast || !cw) return render();
     flow(async R => { V = V0; V.me.effort = Math.max(0, V.me.effort - cost); V.hand = V.hand.filter(u => u !== uid); swap('.gv-effort', effortHtml());
@@ -855,10 +855,17 @@ function mount(el, S, opts) {
   function liftEffort(slot) { const ef = q('.gv-effort'); let lift = 0;
     if (ef && slot && !st.busy && !st.drag && !S.fight.ask && !S.fight.done) { const x = parseFloat(slot.style.left) + slot.offsetWidth / 2; const off = x - L.effort.cx, half = CW * L.hand.hz / 2 + 6 + ef.offsetWidth / 2; if (off < half && off > -half - 92) { const why = slot.querySelector('.tag.why'); lift = L.lift + (why && why.offsetHeight ? Math.round(why.offsetHeight * L.hand.hz) + 16 : 0); } }
     st.lift = lift; if (ef) { ef.style.setProperty('--lift', lift + 'px'); ef.classList.toggle('up', lift > 0); } }
+  // A card of the hand under the pointer shows what it would do to the enemy at once, were it played now: the part of the enemy's Health that
+  // would go is marked on the bar, with its number, and the enemy's Guard in the middle row shows what would be left of it. Nothing is drawn anew.
+  function wouldOff() { for (const n of qa('.gv-foe .bar > b.would')) n.remove(); for (const n of qa('.gv-foe .lose.would, .gv-sum .tk.fgrd.would')) { n.classList.remove('would'); const t = n.classList.contains('tk') ? n.querySelector('.n') : n; if (t && n.dataset.was != null) t.innerHTML = n.dataset.was; delete n.dataset.was; } }
+  function would(slot) { wouldOff(); const F = S.fight; if (!slot || st.busy || !F || F.done || F.ask || !X.previewPlay) return; const c = slot.dataset.uid ? slot : slot.querySelector('[data-uid]'), k = c && F.hand.find(h => String(h.uid) === c.dataset.uid), w = k && X.previewPlay(S, k.uid); if (!w) return;
+    const lost = w.body[0] - w.body[1], bar = q('.gv-foe .bar'), ls = q('.gv-foe .barnum .lose'), max = Math.max(1, V.foe.max), pc = n => Math.max(0, Math.min(100, 100 * n / max));
+    if (lost > 0 && bar) { bar.insertAdjacentHTML('beforeend', `<b class="would" style="left:${pc(w.body[1])}%;width:${pc(lost)}%"></b>`); if (ls) { ls.dataset.was = ls.innerHTML; ls.innerHTML = num('−' + lost) + (w.body[1] <= 0 ? ' slain' : ''); ls.classList.add('would'); } }
+    if (w.guard[0] !== w.guard[1]) { const g = q('.gv-sum .tk.fgrd'), n = g && g.querySelector('.n'); if (n) { g.dataset.was = n.innerHTML; n.textContent = w.guard[1]; g.classList.add('would'); } } }
   const onOver = e => { const t = e.target; if (!t || !t.closest) return; const fc = t.closest('.fc.wind'), pr = t.closest('.prep'), ch = t.closest('.fxc[data-fxuid]'), sl = t.closest('.slot'), on = (sel) => { const n = q(sel); if (n) n.classList.add('on'); };
     lightOff(); if (fc) on(`.prep[data-puid="${fc.dataset.fuid}"]`); if (pr) on(`.fc[data-fuid="${pr.dataset.puid}"]`); if (ch) on(`.fc[data-fuid="${ch.dataset.fxuid}"]`);
-    if (sl !== st.hov) { st.hov = sl; liftEffort(sl); } };
-  const onOut = e => { if (!e.relatedTarget || !main.contains(e.relatedTarget)) { lightOff(); if (st.hov) { st.hov = null; liftEffort(null); } } };
+    if (sl !== st.hov) { st.hov = sl; liftEffort(sl); would(sl); } };
+  const onOut = e => { if (!e.relatedTarget || !main.contains(e.relatedTarget)) { lightOff(); if (st.hov) { st.hov = null; liftEffort(null); would(null); } } };
   const onDragStart = e => e.preventDefault();   // the browser's own dragging of pictures and text has no place here
   gv.addEventListener('pointerdown', onDown, true); gv.addEventListener('click', onClick, true); gv.addEventListener('dragstart', onDragStart); main.addEventListener('mouseover', onOver); main.addEventListener('mouseout', onOut); doc.addEventListener('keydown', onKey); root.addEventListener('resize', onSize);
   // The page has laid something of its own over the fight (pause(true)), or taken it away again (pause(false)): a paused fight takes no keys and no clicks.

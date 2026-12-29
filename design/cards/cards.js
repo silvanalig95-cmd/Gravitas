@@ -1080,7 +1080,7 @@ c('burden', 'brokenoath', 'Broken Oath', 'burden', 0, null, 'Cannot be played. I
   { onDraw: [['edge', -2]], how: 'Kept at Last turns it back into the Oath card it was. One that was a broken promise has no card to turn back into. What removes a Burden removes either.', note: 'One card under two ids: the engine calls it `broken` (see ALIASES), and Kept at Last mends it under either.' });
 c('burden', 'debt', 'Debt', 'burden', 0, 0, 'When you draw this card, you have [1] less Effort this round. You can play this card for [6] coin. Then it is removed from your deck for the rest of the run.', [['coin', -6]], null,
   { traits: ['used'], onDraw: [['effort', -1]], needs: { coin: 6 }, needsText: 'Needs 6 coin.', how: 'Pay it, in a fight or to the lender.' });
-c('burden', 'dread', 'Dread', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when the fight ends.', [], null, { how: 'Gone when the fight ends. Unshaken, Cast Out and a saint’s knuckle put it out sooner.' });
+c('burden', 'dread', 'Dread', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when this fight ends. If you receive it outside a fight, it is removed when your next fight ends.', [], null, { how: 'Gone when the fight ends, drawn or not. Unshaken, Cast Out and a saint’s knuckle put it out sooner.' });
 c('burden', 'rot', 'Grave-Rot', 'burden', 0, null, 'Cannot be played. If this card is in your hand when the round ends, lose [1] Health.', [], null, { unplayed: [['pay', 1]], how: 'An infirmary cures it.' });
 c('burden', 'fenwater', 'Fen-Water', 'burden', 0, null, 'Cannot be played. When you draw this card, the next Guard card you play this round gives [4] less Guard.', [], null, { onDraw: [['guardOnce', -4]], how: 'A night by a fire.' });
 c('burden', 'promise', 'A Promise', 'burden', 0, null, 'Cannot be played. When you draw this card, gain {g2} Guard. When you keep the promise, this card becomes the card that the errand pays. If you break the promise, this card becomes a Broken Oath.', [], null, { onDraw: [['guard', 2]], how: 'Keep the promise. Nothing else lifts it, and breaking it makes it a Broken Oath.' });
@@ -1088,7 +1088,7 @@ c('burden', 'evilluck', 'Evil Luck', 'burden', 0, null, 'Cannot be played. When 
 c('burden', 'shame', 'Shame', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when you next win a fight in which you could have yielded.', [], null, { how: 'Win a fight you could have yielded.' });
 c('burden', 'caltrop', 'Caltrops Underfoot', 'burden', 0, 1, 'When you draw this card, lose [2] Health. You can play this card for [1] Effort. Then it is set aside until the fight ends.', [], null, { traits: ['once'], onDraw: [['pay', 2]], how: 'Gone when the fight ends.' });
 c('burden', 'illwished', 'Ill-Wished', 'burden', 0, null, 'Cannot be played. When you draw this card, lose [2] Health.', [], null, { onDraw: [['pay', 2]], how: 'A hedge-witch lifts it, or the death of whoever wished it.' });
-c('burden', 'weariness', 'Weariness', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when the fight ends.', [], null, { how: 'Gone when the fight ends. One joins your deck each round from the ninth.' });
+c('burden', 'weariness', 'Weariness', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when this fight ends.', [], null, { how: 'Gone when the fight ends. One joins your deck each round from the ninth.' });
 
 //==CARDS==
 

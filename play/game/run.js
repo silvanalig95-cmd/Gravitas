@@ -315,7 +315,7 @@ function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.ma
 // What the fight under way pays, by how it ends: coin for a win, the ransom a broken enemy adds, and whether a trophy can be taken from it slain.
 function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : 11 + 2 * f.lvl;
   const T = K.trophy && Fight.CARDS[K.trophy]; return { breaksAt: Fight.breaksAt(f), coin, ransom: c.kind !== 'camp' && K.ransom || Math.ceil(coin / 2), yields: !!K.yields, trophy: !!(T && c.kind !== 'camp' && !S.me.deck.some(x => x.id === K.trophy) && !(T.tier === 4 && (S.trophies || {})[K.trophy])) }; }
-const FLEETING = id => /removed from your deck when the fight ends/.test((Fight.CARDS[id] || {}).text || '');
+const FLEETING = id => /removed from your deck when (this|the) fight ends/.test((Fight.CARDS[id] || {}).text || '');
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
   // A burden that says it is removed when the fight ends is removed from the deck of the run too, drawn or not: one that a site gave you
   // before the fight (a Dread from an event) weighs on that one fight, as its card says. (One added during a fight never stood in this deck.)

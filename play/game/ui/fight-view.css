@@ -225,3 +225,10 @@
 .gv .cw .tag.fal { background: #86bf92; box-shadow: inset 0 0 0 1px #c3e6ca; }   /* an attack that has faltered */
 /* the rule between this round's cards and the card of next round stays below the two headings, so that it does not run through them where the row is one card wide */
 .gv .prep::before { top: -5px; height: calc(304px * var(--ps) + 5px); }
+
+/* what the card under the pointer would do to the enemy at once: the part of the Health that would go, and the Guard that would be left */
+.gv .gv-foe .bar > b.would { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, #f2d9a0 0 3px, #c9853a 3px 6px); box-shadow: inset 1px 0 0 #fff3d6, inset -1px 0 0 #fff3d6; animation: gvWould .9s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes gvWould { from { opacity: .5; } to { opacity: 1; } }
+.gv .gv-foe .barnum .lose.would { color: #f2d9a0; }
+.gv .gv-sum .tk.fgrd.would { box-shadow: 0 0 0 1px #f2d9a0, 0 0 14px rgba(242, 217, 160, .35); } .gv .gv-sum .tk.fgrd.would .n { color: #f2d9a0; }
+@media (prefers-reduced-motion: reduce) { .gv .gv-foe .bar > b.would { animation: none; } }
