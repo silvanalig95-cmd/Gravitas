@@ -7,7 +7,7 @@ Written on 2026-12-28. All work except the fight screen was paused on that day s
 - Branch: `claude/nice-planck-k0m9te` only. No pull request unless the designer asks. The designer pushes pictures to the same branch from their PC (`art/final/`), so before every push: `git fetch origin claude/nice-planck-k0m9te && git merge --no-edit FETCH_HEAD`.
 - When several agents edit the tree at once, commit by explicit path, never everything. To test or pack a clean state: `git archive HEAD | tar -x -C <scratch folder>`, copy the files under test over it, test there.
 - The game: `play/game/`. Rules in `fight.js` and `run.js`, the map in `world.js`, `land.js`, `data/world-map.js`, screens in `ui/`. Data is built: sources in `design/cards/*.js` and `play/game/data/*.js`, then `node play/game/data/make-places.js` and `node play/game/data/build.js` write `play/game/data/game.js`.
-- Checks: `node play/game/fight.test.js`, `run.test.js`, `world.test.js`, `land.test.js`; `node design/cards/check-foes.js`; `node play/game/data/check-wording.js`; `node play/game/pack.js <folder>` then `node play/game/screens.test.js <folder>` (opens every enemy's fight screen in a browser).
+- Checks: `node play/game/fight.test.js`, `run.test.js`, `world.test.js`, `land.test.js`; on a packed folder `screens.test.js <folder>` and `input.test.js <folder>`; `node design/cards/check-foes.js`; `node play/game/data/check-wording.js`; `node play/game/pack.js <folder>` then `node play/game/screens.test.js <folder>` (opens every enemy's fight screen in a browser).
 - The playable for the designer is packed with `pack.js` and uploaded as an artifact ("Gravitas — first playable"). Only changed files are sent.
 - Design rules the designer has set are in the project memory notes (design pillars, visual direction, card design, art pipeline, enemy turns, rules-text wording, gathering small changes). Read them before designing anything. The shortest summary: a dark, declining medieval world without machines; decisions only, never real time; writing is short, dry, never comic; every explanation of a mechanic in plain descriptive words from the player's seat; cards must feel good to play; the designer judges looks from still pictures of alternatives.
 - Agents working beside others: change only the files you own, run no git command that changes anything, write no memory notes, put screenshots in a scratch folder and name the few worth looking at.
@@ -42,7 +42,7 @@ Left for the run screens (`play/game/ui/run-view.js`, not the fight job's file):
 
 ## Enemy rounds (done; follow-ups)
 
-56 of 59 enemies play one card chosen from a small hand by a stated rule and draw the rest. Dead rounds fell from 4% to about 0.1%. Checks at the commit: `fight.test.js` 57 passed, `run.test.js` passed, `check-foes.js` 0 faults and 3 to look at.
+All 69 enemies of the build but 3 play one card chosen from a small hand by a stated rule and draw the rest. Dead rounds fell from 4% to about 0.1%. Checks at the commit: `fight.test.js` 57 passed, `run.test.js` passed, `check-foes.js` 0 faults and 3 to look at.
 
 The follow-ups are done as well (4586cfc): seven enemies answer a round of five or more cards, six late enemies draw one more card, no dead rounds, both of two Wind-ups follow through, Goad works on enemies without a deck. Rounds without an attack are 25% by a stricter count. Six enemies have none on purpose (Duellist, Oath-Breaker, Fen Lights, Mad Hermit, Mirror, Winter Pack). `foes.md` lists 78 of 252 rows outside their balance band.
 
@@ -63,12 +63,16 @@ The trial before more prompts are written: six cards (Strike, Guard, Hold Fast, 
 ## Map follow-ups
 
 - **Balance of the far seats** (a decision for the designer): enemies grow 1 level every 12 days, so the northern seats are met at level 11 to 17. The plain test bot wins 0 to 5 % there with the Sworn and the Penitent, 70 to 88 % with the Sellsword. Near the starts every seat is fair (77 to 100 %). The bots are only a rough stand-in for a grown deck.
-- Realms do not weight the enemies yet. Proposal: about 1 fight in 3 inside a realm comes from a list of its own, and the realm panel says so.
-- Only about 8 bosses without a seat share 65 free seats; more bosses help most.
+- **A realm fields its own people** (done). About 1 ordinary fight in 3, and 1 stronger enemy in 3, inside a realm is from its list; the realm's tooltip and the site panel say so with the names. Lists and rules: `play/game/MAP.md`, "The people of a realm". The build has no ordinary witch-hunter for the See of Greymouth; the Witchfinder is a boss and holds pilgrim-road seats.
+- **Rival realms** (done). A kept promise raises Favour with one realm by 1 and lowers it with each rival by 1, never below −1. Six pairs, after `LORE.md` appendix B1.
+- **More bosses** (done). 32 bosses are in the build, 16 with a fixed seat; 15 share the 63 free seats. New: the Champion of the Lists, the Headsman, the Creditor, the Witchfinder, the Host, the Hollow King, the Fallen Paladin, and with fixed seats Wigmund (Oakgarth) and Waltheof (the Iron Ring); the Black Fletcher is an ordinary enemy. Still only in the catalogue: `pilgrimage` and `bog-witch` (their seats are named in `HAND`), and the others with a `wants` line in `foes.js`.
+- Open for the designer: whether the Creditor should have a seat of its own at Chalk Barrow (1678) and the Host one on Fallow Moor (left free for variety), and the proper names of the Hollow King and the Fallen Paladin, which wait for the premise.
+- The Hollow King punishes lasting Burdens hard: at level 7 the bots win 97 to 100% with none in the deck and about half with 3 Wounds.
+- On the fight screen an enemy without a finished picture has its name on one line, and a name of more than about 30 letters is cut off there. With a finished picture the name wraps. For that reason the build says “Ordgar, Champion of the Lists” and not “Ordgar of Ormbrook, Champion of the Lists”; the long name can go in once the picture is there.
 - After a name on the map changes: `node design/world/make-concordance.js`, then `node design/world/make-maps.js realms` and `lands`.
 - Followers without a pixel figure; generator extras; balance (the test bot dies in 8 of 8 runs).
 - Camping costs only 2 days. The designer asked whether it has a downside. Proposal: errand deadlines make days matter; if that is not enough, supplies.
-- Ideas shown to the designer and not yet judged: a world that visibly declines on the map, a chronicle kept between runs, opposed realms and lords as givers of errands, trade, followers sent on errands, a holding.
+- Ideas shown to the designer and not yet judged: a world that visibly declines on the map, a chronicle kept between runs, lords as givers of errands (opposed realms are built), trade, followers sent on errands, a holding.
 
 ## Gathered small notes
 

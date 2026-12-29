@@ -379,6 +379,79 @@
    }
   },
   {
+   "id": "enemy/headsman",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Headsman",
+   "facts": {
+    "line": "He is paid by the stroke, and the city has asked why it takes him three.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "Heft the Axe is a Wind-up for The Fall of the Axe, which deals 18 damage. After each Fall of the Axe, every later attack of the enemy deals 2 more damage. You cannot yield to this enemy.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Heft the Axe, then The Fall of the Axe, then Wrench Free, then Hammer the Guard, and then begins again. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
+    "where": [
+     "holds the way out of Market town"
+    ],
+    "cards": [
+     "Cudgel",
+     "Tighten the Ring",
+     "Great Blow",
+     "Parry"
+    ]
+   }
+  },
+  {
+   "id": "enemy/tourney",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Champion of the Lists",
+   "facts": {
+    "line": "He has won forty tourneys and lost one, and he blames the horse.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "Armour 2: each of your attacks deals 2 less damage. First Lance deals 8 damage and is a Wind-up for Second Lance. Second Lance deals 12 damage and is a Wind-up for Third Lance, which deals 20.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays First Lance, then the 2 cards that follow from it, then Rush, and then begins again. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
+    "where": [
+     "holds the way out of Market town"
+    ],
+    "cards": [
+     "Lunge",
+     "Harder Each Time",
+     "Hammer the Guard",
+     "Stop-Hit",
+     "Parry"
+    ]
+   }
+  },
+  {
+   "id": "enemy/trialchampion",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Lord’s Champion",
+   "facts": {
+    "line": "He fights for King Oswin’s claim, in any yard, against anybody who doubts it.",
+    "role": "boss",
+    "several": false,
+    "natures": [
+     "serves"
+    ],
+    "habit": "You cannot play Foul cards in this fight. Armour 2: each of your attacks deals 2 less damage. The Judgement is a Wind-up for The Judgement Falls, which deals 20 damage and adds a Shame to your deck for this fight if you have no Guard.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Take Your Measure, then The Judgement, then The Judgement Falls, then Throw Down the Gauntlet, and then begins again. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
+    "where": [
+     "holds the way out of Market town"
+    ],
+    "cards": [
+     "Lunge",
+     "Great Blow",
+     "Hammer the Guard",
+     "Go for the Throat",
+     "Parry"
+    ]
+   }
+  },
+  {
    "id": "enemy/footpad",
    "class": "figure",
    "group": "enemies",
@@ -644,6 +717,31 @@
    }
   },
   {
+   "id": "enemy/finder",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Witchfinder",
+   "facts": {
+    "line": "He hanged three at Tallowstow and charged the parish for four.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "Put to the Question adds a Dread to your deck for this fight, and a second one if you gain no Guard from your cards that round. The Brand deals 7 damage, and 4 more for each Dread in your hand (up to 12 more). You cannot yield to this enemy.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Brand in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Hard Question if the number of the round is even, and Put to the Question if it is odd. At half Health or less, 2 copies of The Brand are added to the deck. The enemy does not break.",
+    "where": [
+     "holds the way out of Pilgrim road"
+    ],
+    "cards": [
+     "The Brand",
+     "Clap in Irons",
+     "Brimstone",
+     "Chant",
+     "Prayer",
+     "Put to the Question"
+    ]
+   }
+  },
+  {
    "id": "enemy/lostsoldier",
    "class": "figure",
    "group": "enemies",
@@ -845,6 +943,30 @@
    }
   },
   {
+   "id": "enemy/creditor",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Creditor",
+   "facts": {
+    "line": "The King Under the Hill wants his gold, and it need not be you who borrowed it.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 4 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Foreclose in every third round. In the other rounds the enemy plays Lien if the number of the round is even, and Interest if it is odd. At 70% Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
+    "where": [
+     "holds the way out of Old road"
+    ],
+    "cards": [
+     "Interest",
+     "Lien",
+     "Levy a Fine",
+     "Call the Court",
+     "The Plate Goes Round"
+    ]
+   }
+  },
+  {
    "id": "enemy/hedgewitch",
    "class": "figure",
    "group": "enemies",
@@ -1036,6 +1158,30 @@
    }
   },
   {
+   "id": "enemy/lastlord",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Last Lord",
+   "facts": {
+    "line": "He holds a county of ash, and holds it well.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "Armour 2: each of your attacks deals 2 less damage. After Command, the first Attack card you play in the next round also costs 1 Nerve. The Standard takes all Fear off the enemy, and every later attack of the enemy deals 1 more damage.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Standard in every third round. In the other rounds the enemy plays Command if the number of the round is even, and Hammer the Guard if it is odd. At half Health or less, every attack of the enemy deals 2 more damage.",
+    "where": [
+     "holds the way out of Standing stones"
+    ],
+    "cards": [
+     "Great Blow",
+     "Lunge",
+     "Bark an Order",
+     "Stiffen",
+     "Take Your Measure"
+    ]
+   }
+  },
+  {
    "id": "enemy/poacher",
    "class": "figure",
    "group": "enemies",
@@ -1074,6 +1220,29 @@
      "Remembered Drill",
      "Lunge",
      "Stumble"
+    ]
+   }
+  },
+  {
+   "id": "enemy/the-host",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Host",
+   "facts": {
+    "line": "Every window of his house on Fallow Moor is lit, and nobody local has been in it twice.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "Returned with Thanks deals 4 damage, and 1 more for each Health your attacks took from the enemy that round. Something in the Cup takes 8 Health from you 2 rounds later, and Guard does not block it. Delighted You Could Come adds a Doubt to your deck for this fight if you do not attack that round.",
+    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Something in the Cup in every third round. In the other rounds the enemy plays Delighted You Could Come if the number of the round is even, and Returned with Thanks if it is odd. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
+    "where": [
+     "holds the way out of Heath"
+    ],
+    "cards": [
+     "Returned with Thanks",
+     "Great Blow",
+     "Through You",
+     "Something in the Cup"
     ]
    }
   },
@@ -1178,6 +1347,30 @@
    }
   },
   {
+   "id": "enemy/fletcher",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Black Fletcher",
+   "facts": {
+    "line": "He has never needed to be near anybody to earn his pay.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Behind the Pavise gives the enemy 12 Guard and is a Wind-up for Steps Out to Span. Steps Out to Span gives no Guard and is a Wind-up for The Black Bolt, which deals 16 damage.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Behind the Pavise, then the 2 cards that follow from it, then Snap Shot, and then begins again. The enemy breaks at 10 Health or less.",
+    "where": [
+     "inside Garrison",
+     "inside Battlefield"
+    ],
+    "cards": [
+     "Snap Shot",
+     "Coated Edge",
+     "Parry",
+     "Strew Caltrops"
+    ]
+   }
+  },
+  {
    "id": "enemy/captain",
    "class": "figure",
    "group": "enemies",
@@ -1225,6 +1418,57 @@
      "War Cry",
      "Lock Shields",
      "Bristle"
+    ]
+   }
+  },
+  {
+   "id": "enemy/fallen-paladin",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Fallen Paladin",
+   "facts": {
+    "line": "The light still follows him, and it has stopped approving.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "Armour 3: each of your attacks deals 3 less damage. The Light Still Follows heals the enemy 1 Health for each 2 Guard you have when it takes effect (up to 8). Smite deals 6 damage, or 11 if you gain Guard from your cards that round.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Smite in round 1 and if the card drawn does not attack, and The Light Still Follows in every other round. At half Health or less, the enemy plays only Smite by choice, and every attack of the enemy deals 2 more damage. The enemy does not break.",
+    "where": [
+     "holds the way out of Battlefield"
+    ],
+    "cards": [
+     "Lunge",
+     "Tighten the Ring",
+     "Hammer the Guard",
+     "Through You",
+     "Parry"
+    ]
+   }
+  },
+  {
+   "id": "enemy/hollowking",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Hollow King",
+   "facts": {
+    "line": "The crown is still on, and there is nothing under it.",
+    "role": "boss",
+    "several": false,
+    "natures": [
+     "dead"
+    ],
+    "habit": "Crownfall deals 9 damage, and 2 more for each Burden in your deck (up to 10 more). Burdens that are in your deck for this fight only, such as Dread, do not count. Dread Decree adds a Dread to your deck for this fight and takes 1 Nerve if you attack in that round.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Crownfall in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Call the Court if the number of the round is even, and Dread Decree if it is odd. At half Health or less, every attack of the enemy deals 2 more damage. The enemy is one of The Dead and does not break.",
+    "where": [
+     "holds the way out of Battlefield"
+    ],
+    "cards": [
+     "Crownfall",
+     "Chill Touch",
+     "Grave Song",
+     "Through You",
+     "Prayer",
+     "Sap the Will"
     ]
    }
   },

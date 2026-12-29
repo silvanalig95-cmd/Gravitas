@@ -97,7 +97,7 @@ const GLOSSARY = {
 
   // ---- the map: errands and favour ----
   errand: { name: 'Errand', icon: 'promise', text: 'Something a town asks you to do at a place on the map, by a day. When you take an errand, you make a promise. You keep the promise when you do what was asked by the last day. You break it when the last day passes, or when you give the errand up.' },
-  favour: { name: 'Favour', icon: 'favour', colour: 'gold', text: 'How a realm regards you, from −3 to +3. It begins at 0. It rises by 1 when you keep a promise made in a town of that realm, and falls by 1 when you break one. It changes the prices in the towns of that realm and what their boards hold.' },
+  favour: { name: 'Favour', icon: 'favour', colour: 'gold', text: 'How a realm regards you, from −3 to +3. It begins at 0. It rises by 1 when you keep a promise made in a town of that realm, and falls by 1 when you break one. When it rises, your favour with each rival of that realm falls by 1, but not below −1. It changes the prices in the towns of that realm and what their boards hold.' },
 
   // ---- how a fight ends ----
   breaks: { name: 'Breaking point', icon: 'flag', colour: 'bone', text: 'An enemy that can break gives up when its Health is at or below its breaking point, and you win the fight. The point is marked on its Health bar, and Fear raises it. A broken enemy pays a ransom in coin and leaves no trophy. To slay such an enemy instead, one loss of Health must take it from above the breaking point to 0.' },

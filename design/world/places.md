@@ -58,10 +58,10 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Rest, mending, small troubles. Coin is little use here; a strong back is. It may hold: Rest, Mending, A follower, Rumours.
 
-**The law: A day’s work.** Nobody here has change for silver. Every price in the hamlet is paid in labour: 1 Body for each 3 coin asked, rounded up. Coin buys nothing.
+**The law: A day’s work.** Nobody here has change for silver. Every price in the hamlet is paid in labour: 1 Health for each 3 coin asked, rounded up. Coin buys nothing.
 
 - Holds: between the gate and the way out. Cuts both ways. Mechanism: `price-in-body`.
-- On the sheet: Body is the purse, so a high greatest Body is wealth and a hurt character is poor. Labour cannot take you below 1 Body. Once in the stay a follower may work in your place: the price is paid, and their card is out of your next fight.
+- On the sheet: Health is the purse, so a high maximum Health is wealth and a hurt character is poor. Labour cannot take you below 1 Health. Once in the stay a follower may work in your place: the price is paid, and their card is out of your next fight.
 
 **The stay.** gate → places → places → way out.
 
@@ -81,7 +81,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 - Twist: The hamlet watches from the hedge. For each price you paid here in labour, one of them comes out to stand behind you: 2 Guard at the start of every round, each.
 
-**The parting: What there is.** They have nothing, and give it. Your greatest Body rises by 1 for each price you paid here in labour, to 3 at most. If you paid none, the reeve nods, and that is all.
+**The parting: What there is.** They have nothing, and give it. Your maximum Health rises by 1 for each price you paid here in labour, to 3 at most. If you paid none, the reeve nods, and that is all.
 
 - On the card: The hamlet’s thanks, in the only coin it has. Mechanism: `labour-repaid`.
 
@@ -100,7 +100,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** A mill, a reeve’s court, a brawl for a purse. Nobody dies inside the bounds. It may hold: Rest, Trade, Coin, Rumours.
 
-**The law: The reeve’s peace.** No killing inside the bounds. Every fight between the gate and the way out is to first blood: whoever loses 10 or more Body in one round has lost. Nobody dies, and the loser pays the winner 8 coin.
+**The law: The reeve’s peace.** No killing inside the bounds. Every fight between the gate and the way out is to first blood: whoever loses 10 or more Health in one round has lost. Nobody dies, and the loser pays the winner 8 coin.
 
 - Holds: between the gate and the way out. Cuts both ways. Mechanism: `first-blood`.
 - On the sheet: One clean exchange decides it. A heavy blow or a stack of Hex wins outright, and a slow deck must guard every round until it can strike. An enemy beaten this way is broken, not slain: Ransom pays, Guilt does not come. Your own Wound line still stands at 7.
@@ -163,9 +163,9 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The gate: The Gate.** They take what the gate is worth to you. Bars it: The Toll-Men, The Cutpurse and Her Brother, The Bailiff’s Men, The Tax Farmer and His Guard.
 
-**The guardian: The Way Out.** The town’s man, paid to see strangers off. Bars it: The Reeve’s Champion\*, The Pit’s Favourite, The Thief-Taker.
+**The guardian: The Way Out.** The town’s man, paid to see strangers off. Bars it: The Reeve’s Champion\*, The Pit’s Favourite, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion.
 
-- Twist: The town’s own man. He fights you as the town found you: if you bought off a fight inside, he opens with 14 Guard; if you bought none, he breaks at 15 Body, not 8.
+- Twist: The town’s own man. He fights you as the town found you: if you bought off a fight inside, he opens with 14 Guard; if you bought none, he breaks at 15 Health, not 8.
 
 **The parting: The closing bell.** The market is closing. Every service you did not use during the stay offers you one thing now, at half its price. Buy any, all, or none.
 
@@ -251,7 +251,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Harbour Mouth.** Whoever came in on the tide looking for cargo. Bars it: The Jarl and His Hearth-Men, The Slaver and His Crew\*, The Free Company’s Captain, The Creditor.
 
-- Twist: Word goes from the customs house to the harbour mouth. For each 20 coin you declared at the gate, whoever waits there has 5 more Body, and 5 more coin on him when he falls.
+- Twist: Word goes from the customs house to the harbour mouth. For each 20 coin you declared at the gate, whoever waits there has 5 more Health, and 5 more coin on him when he falls.
 
 **The parting: A share in a voyage.** Before you leave you may buy a share in a voyage: any sum up to 30 coin. At the third place from here, if you reach it, a factor’s man finds you and pays it back doubled.
 
@@ -340,7 +340,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Far Bank.** A second collector, with no office and a maul. Bars it: The Toll-Breaker\*, The Drunk Knight, The Sergeant-at-Arms.
 
-- Twist: Guard above 10 is wasted on his maul. If you paid the toll in full he has no quarrel worth dying for, and breaks at half Body. If the reeve kept cards of yours, they are in the Toll-Breaker’s belt: beat him and they come back.
+- Twist: Guard above 10 is wasted on his maul. If you paid the toll in full he has no quarrel worth dying for, and breaks at half Health. If the reeve kept cards of yours, they are in the Toll-Breaker’s belt: beat him and they come back.
 
 **The parting: A stamped pass.** If you paid the whole toll in coin, your pass is stamped. Show it at the gate of the next town or hold: there is no gate fight, and no spoils from one. If the reeve kept a card, there is no stamp.
 
@@ -465,13 +465,13 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Breach in the Wall.** What the wall was built against, coming through it. Bars it: The Reavers, The Free Company’s Captain, The Jarl and His Hearth-Men.
 
-- Twist: The whole line fights it with you. You are still held to 3 cards and still begin each round with 5 Guard, and the men either side deal 4 to the enemy every round. Fall below half Body and the line gives: they stop.
+- Twist: The whole line fights it with you. You are still held to 3 cards and still begin each round with 5 Guard, and the men either side deal 4 to the enemy every round. Fall below half Health and the line gives: they stop.
 
 **The parting: Sharing by lot.** Six lots go into a helmet, and you are shown them: 2 of gear, 2 of 10 coin, 2 blank. Draw 3. With Presence 4, draw 4.
 
 - On the card: The spoil of the breach is shared by lot. Soldiers’ luck. Mechanism: `lots-drawn`.
 
-**Enemies inside.** The Levy\*, The Sergeant-at-Arms, The Men-at-Arms\*, The Crossbowmen\*, The Starved Deserter, The Lost Soldier.
+**Enemies inside.** The Levy\*, The Sergeant-at-Arms, The Men-at-Arms\*, The Crossbowmen\*, The Starved Deserter, The Lost Soldier, The Black Fletcher.
 
 **Names.** Marchgarth, Coldmuster, Ironpale, The Long Pale, Spearhold, Wardstone, Mustergate, Harrowmarch, Greymuster, Stakewall.
 
@@ -486,10 +486,10 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Harness to win or to lose in the lists. Nobody dies here. It may hold: Gear, A follower, Coin, A wager.
 
-**The law: Three passes.** Every fight on the field lasts 3 rounds, with the enemy’s 3 moves shown from the start. Whoever has lost less Body wins; nobody dies. Before each fight you and your opponent each stake 1 piece of gear, slot for slot: the winner takes both.
+**The law: Three passes.** Every fight on the field lasts 3 rounds, with the enemy’s 3 moves shown from the start. Whoever has lost less Health wins; nobody dies. Before each fight you and your opponent each stake 1 piece of gear, slot for slot: the winner takes both.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `fixed-length-fights`.
-- On the sheet: Nine Effort, fifteen cards, three known blows. Hex, Litany and Held cards have no time; every point of Guard is a point of the score. You choose which piece you stake, and the slot decides what you can win. With no gear to stake, the stake is 15 coin. A blow that would kill leaves you at 1 Body, beaten.
+- On the sheet: Nine Effort, fifteen cards, three known blows. Hex, Litany and Held cards have no time; every point of Guard is a point of the score. You choose which piece you stake, and the slot decides what you can win. With no gear to stake, the stake is 15 coin. A blow that would kill leaves you at 1 Health, beaten.
 
 **The stay.** gate → places → fight → places → way out. Fights at: The Tilt, The Barriers.
 
@@ -550,7 +550,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Judgement.** God defends the right. The lord has made sure of God’s champion. Bars it: The Lord’s Champion, The Oath-Breaker, The Gaoler\*, The Last Lord.
 
-- Twist: Trial by combat, before the lord. If no Foul card of yours was seen in the whole stay, God is held to favour you: the champion breaks at 12 more Body. If one was, it is remembered: he has 12 more.
+- Twist: Trial by combat, before the lord. If no Foul card of yours was seen in the whole stay, God is held to favour you: the champion breaks at 12 more Health. If one was, it is remembered: he has 12 more.
 
 **The parting: The lord’s boon.** Ask one boon: a pardon (the Brand lifted, or one Debt struck out), arms (a Rare piece from his armoury), or a man (a Squire to follow you). Whichever you take, you swear for it: Sworn Man joins your deck and cannot be laid down. It is an Oath card: 1 Effort, gain 8 Guard. While it is in your deck, every Foul card costs you 1 more, anywhere.
 
@@ -595,7 +595,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Road Beyond.** Somebody leaving faster than a pilgrim should. Bars it: The Relic-Thief\*, The Mad Hermit, The Deacon and His Choir.
 
-- Twist: He is leaving with the saint’s finger. Each round he does not lose 8 Body he is a step further off, and at three steps he is gone with it. A round on your knees is a round he runs.
+- Twist: He is leaving with the saint’s finger. Each round he does not lose 8 Health he is a step further off, and at three steps he is gone with it. A round on your knees is a round he runs.
 
 **The parting: The saint’s finger.** If you broke the thief, you hold the relic. Put it back: your Nerve is full, and holds 1 more until you have passed three more ways out. Or keep it: a relic for the charm slot (once a fight, kneel for a round as the law of the shrine allows, wherever you are), and a Guilt.
 
@@ -657,7 +657,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Stations, relic-sellers, and a shrine at the end that answers what you gave. It may hold: Mending, A blessing, A card, A relic, A follower.
 
-**The law: Answered in kind.** At each station on the road you may leave one offering: coin, blood (Body), or a card laid down. Beat what bars the shrine and it answers in kind: for every 8 coin left, a Wound is mended; for every 4 Body, your greatest Body rises by 1; for each card, you choose one of three a tier higher.
+**The law: Answered in kind.** At each station on the road you may leave one offering: coin, blood (Health), or a card laid down. Beat what bars the shrine and it answers in kind: for every 8 coin left, a Wound is mended; for every 4 Health, your maximum Health rises by 1; for each card, you choose one of three a tier higher.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `offerings-answered`.
 - On the sheet: Blood given leaves you weaker for the fights between the stations, so every offering is a wager that you reach the end. Yield at the shrine and the offerings stay where you left them. Burdens cannot be offered as cards. With the Pilgrim among your followers the first answer is doubled.
@@ -678,9 +678,9 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The gate: The First Milestone.** The road is holy. The men beside it are not. Bars it: The Footpad, The Road Preacher, The Resurrection Men, The Flagellants\*.
 
-**The guardian: The Shrine Steps.** Whatever stands between the faithful and the bones. Bars it: The Deacon and His Choir, The Flayed Prior, The Pale Saint, The Weeping Saint.
+**The guardian: The Shrine Steps.** Whatever stands between the faithful and the bones. Bars it: The Deacon and His Choir, The Flayed Prior, The Pale Saint, The Weeping Saint, The Witchfinder.
 
-- Twist: What bars the shrine has watched the stations. For each station where you left nothing, it has 6 more Body. Leave something at every one and it opens with its lightest move.
+- Twist: What bars the shrine has watched the stations. For each station where you left nothing, it has 6 more Health. Leave something at every one and it opens with its lightest move.
 
 **The parting: The vigil.** After the shrine has answered, you may keep the vigil: no healing of any kind reaches you until you have passed the next gate, and one card of your choice is made better (its upgraded form), for good.
 
@@ -701,7 +701,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Healing, learning, a sealed crypt. No one may be killed on its ground. It may hold: Mending, A lesson, A relic, A blessing, Something laid down.
 
-**The law: Sanctuary.** No blood may be spilled to the death on abbey ground. Every enemy here breaks at 10 more Body. Slay one anyway and the brothers shut their doors: every service is closed to you for the rest of the stay, and a Guilt joins your deck.
+**The law: Sanctuary.** No blood may be spilled to the death on abbey ground. Every enemy here breaks at 10 more Health. Slay one anyway and the brothers shut their doors: every service is closed to you for the rest of the stay, and a Guilt joins your deck.
 
 - Holds: after the gate fight, the way out included. Cuts both ways. Mechanism: `no-slaying`.
 - On the sheet: The last blow needs measuring. Hex ticks at the round’s end and does not stop for mercy, so a curse deck must count. The Dead and the Fearless do not break and may be destroyed freely: the rule protects the living. Fear raises the break point further, as it always does.
@@ -725,7 +725,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 - Twist: One of their own, gone further than the rule allows. The brothers watch and will not help. Break him and they take him back. Slay him, even now, and no abbey opens its infirmary to you again on this road.
 
-**The parting: Guest-house and tithe.** You sleep in the guest-house: Body full, and one Wound mended. In the morning the abbot asks his tithe: one thing you gained inside these walls (a card, a piece of gear, a relic), your choice which, or 12 coin in its place.
+**The parting: Guest-house and tithe.** You sleep in the guest-house: Health full, and one Wound mended. In the morning the abbot asks his tithe: one thing you gained inside these walls (a card, a piece of gear, a relic), your choice which, or 12 coin in its place.
 
 - On the card: A night in the guest-house, and in the morning the abbot’s tenth. Mechanism: `rest-then-tithe`.
 
@@ -787,10 +787,10 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** No rest and no way back. What the climb costs you is paid back at the top. It may hold: A blessing, Something laid down, A relic, Something worse.
 
-**The law: Suffering counted.** There is no way off the stair but the top, and no healing on it by any means. Every point of Body an enemy takes from you on the stair is counted. At the top, for every 10 counted you choose one: greatest Body 2 more, a burden lifted, or Nerve that holds 1 more.
+**The law: Suffering counted.** There is no way off the stair but the top, and no healing on it by any means. Every point of Health an enemy takes from you on the stair is counted. At the top, for every 10 counted you choose one: maximum Health 2 more, a burden lifted, or Nerve that holds 1 more.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `pain-counted`.
-- On the sheet: Guard is a choice here, not a reflex: each blow let through is paid toward the top, and nothing closes it until you get there. Body you pay to your own cards (Pact, Blood Price) is not counted. A Wound taken on the stair counts 5 more.
+- On the sheet: Guard is a choice here, not a reflex: each blow let through is paid toward the top, and nothing closes it until you get there. Health you pay to your own cards (Pact, Blood Price) is not counted. A Wound taken on the stair counts 5 more.
 - Condition: Met once in a run at the most.
 
 **The stay.** gate → places → fight → places → fight → places → way out. Fights at: The Narrow Flight, The Broken Flight.
@@ -800,7 +800,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 | The First Landing | door | Leave something heavy for the brothers: gear, or coin | Choice |
 | The Cell of the Counter | service | Your tally read out, and a wager on the rest of the climb | Wager |
 | The Fallen Pilgrim | unknown | Someone who stopped halfway | Choice |
-| The Scourging Post | door | Add to the count by your own hand: 1 counted for each 2 Body | Price |
+| The Scourging Post | door | Add to the count by your own hand: 1 counted for each 2 Health | Price |
 | The Wind Chapel | service | Nerve restored, a Litany learned | Price |
 | The Ossuary Niche | unknown | Those who did not reach the top | Venture |
 | The Bell at the Turn | door | Ring it, and something comes down to meet you | Choice |
@@ -809,7 +809,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Last Step.** It has not moved from the niche in two hundred years. It has moved now. Bars it: The Fallen Paladin\*, The Pale Saint, The Weeping Saint.
 
-- Twist: The count is still open on the last step, and here it is doubled: every point of Body he takes from you counts as 2. He heals as much as you guard. Guarding is how you lose.
+- Twist: The count is still open on the last step, and here it is doubled: every point of Health he takes from you counts as 2. He heals as much as you guard. Guarding is how you lose.
 
 **The parting: A name in the wall.** After the count is paid: if it reached 40, the brothers cut your name in the wall, and for the rest of the road every holy place mends you for nothing. Under 40, they give you water.
 
@@ -834,7 +834,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Game, timber, a keeper’s lodge. Everything you take is counted against you. It may hold: Food, Coin, Gear, A follower.
 
-**The law: Forest law.** Everything in the forest is the king’s. Each thing you take here (game, a find, a door’s gain) is 1 Trespass. The Verderer bars the way out with 34 Body, and for each Trespass he has 8 more and one aimed shot (18) before he closes. With no Trespass he stands aside: no fight, and no spoils.
+**The law: Forest law.** Everything in the forest is the king’s. Each thing you take here (game, a find, a door’s gain) is 1 Trespass. The Verderer bars the way out with 34 Health, and for each Trespass he has 8 more and one aimed shot (18) before he closes. With no Trespass he stands aside: no fight, and no spoils.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `trespass-tally`.
 - On the sheet: Services you pay for are not Trespass; what is found, hunted or lifted is. The Landed have rights of chase: their first Trespass is not counted. A Forged Seal passes for a warrant: 2 struck off. The Hound finds more game, which is more to take.
@@ -855,7 +855,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Verderer’s Gate.** He has counted the deer. He will count them again as you leave. Bars it: The Verderer\*.
 
-- Twist: He is as strong as you were greedy: 8 Body and one aimed shot more for each Trespass. With none he stands aside, and there is no fight at all.
+- Twist: He is as strong as you were greedy: 8 Health and one aimed shot more for each Trespass. With none he stands aside, and there is no fight at all.
 
 **The parting: The swainmote.** The forest court sits at the gate, whether or not its officer is on his feet. For each Trespass, pay 5 coin, or carry the charge out: one Debt for every 2 Trespass, rounded up. If you carried none, the court pays you an informer’s fee: 10 coin.
 
@@ -895,7 +895,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The gate: The Heath Road.** You saw him a mile off. He saw you first. Bars it: The Footpad, The Starved Deserter, The Poacher.
 
-**The guardian: The Far Stone.** A horseman, standing where the road must pass, since morning. Bars it: The Hedge Knight, The Fair’s Champion, The Drunk Knight, The Reavers.
+**The guardian: The Far Stone.** A horseman, standing where the road must pass, since morning. Bars it: The Hedge Knight, The Fair’s Champion, The Drunk Knight, The Reavers, The Host\*.
 
 - Twist: You have watched each other since the gate. His first three moves are shown before you play a card, and he starts with 6 Guard, like everything else here.
 
@@ -941,7 +941,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 - Twist: At the far edge the mist is thickest: its move is hidden in every round, not two, and blind blows fall short for the whole fight. Light, the Hound and the Sight still see through.
 
-**The parting: The mist lifts.** As you come off the moor it clears, and every door and “?” you did not take is shown for what it was. You may go back for one of them. The way out must then be passed again: the same enemy, at half its Body, with no spoils.
+**The parting: The mist lifts.** As you come off the moor it clears, and every door and “?” you did not take is shown for what it was. You may go back for one of them. The way out must then be passed again: the same enemy, at half its Health, with no spoils.
 
 - On the card: The mist lifts behind you and shows what you walked past. Mechanism: `go-back-for-one`.
 
@@ -1065,9 +1065,9 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The High Gate.** Somebody fresh, on the higher ground, who did not have to climb. Bars it: The Jarl and His Hearth-Men, The Free Company’s Captain, The Pale Rider, The Famine.
 
-- Twist: On the higher ground, in the thinnest air. The climb is slower here: 2 Effort in rounds 1 and 2, 3 in round 3, 4 from round 4. His blows deal 3 more until you have taken 15 Body from him, and the ground with it.
+- Twist: On the higher ground, in the thinnest air. The climb is slower here: 2 Effort in rounds 1 and 2, 3 in round 3, 4 from round 4. His blows deal 3 more until you have taken 15 Health from him, and the ground with it.
 
-**The parting: Two ways down.** Choose your descent. The mule road: heal 6, and the next roads are drawn as usual. The goat track: Finesse 3 or lose 6 Body, and one of the next roads leads a depth band further on than it should, with everything it holds a tier better.
+**The parting: Two ways down.** Choose your descent. The mule road: heal 6, and the next roads are drawn as usual. The goat track: Finesse 3 or lose 6 Health, and one of the next roads leads a depth band further on than it should, with everything it holds a tier better.
 
 - On the card: A long safe road down, or a goat track to somewhere deeper. Mechanism: `descent-choice`.
 
@@ -1153,7 +1153,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The gate: The Paved Mile.** A soldier, still holding a road for a war that ended. Bars it: The Lost Soldier, The Starved Deserter, The Footpad, The Toll-Men.
 
-**The guardian: The Last Milestone.** Others use the road. They are faster than you. Bars it: The Hedge Knight, The Reavers, The Oath-Breaker, The Ashen Host.
+**The guardian: The Last Milestone.** Others use the road. They are faster than you. Bars it: The Hedge Knight, The Reavers, The Oath-Breaker, The Ashen Host, The Creditor.
 
 - Twist: The last fight of the march, with whatever the road has left of your deck. If your draw pile is empty when it begins you may stop to gather the deck, once, and the enemy takes a free blow at you (10) while you do.
 
@@ -1176,7 +1176,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** A lord’s hall, plate still on the table. One guardian, met again and again. It may hold: Gear, A relic, A title, Coin.
 
-**The law: The one who is left.** One enemy holds the hall: the Revenant Knight, in every fight of the stay. He has 90 Body for the whole of it and none comes back; Hex and Fear stay on him too. He leaves each meeting but the last after 3 rounds, and pays nothing until he falls: then he pays for every meeting at once.
+**The law: The one who is left.** One enemy holds the hall: the Revenant Knight, in every fight of the stay. He has 90 Health for the whole of it and none comes back; Hex and Fear stay on him too. He leaves each meeting but the last after 3 rounds, and pays nothing until he falls: then he pays for every meeting at once.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `one-enemy`.
 - On the sheet: His three moves never change order (Salute, Cut, Overhand), so what you learn at the gate is true at the way out. Each early meeting is a choice between hurting him for later and sparing yourself now. Bring him down before the last meeting and the columns left are empty: the hall is yours.
@@ -1197,7 +1197,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Dais.** The last place he was told to hold. Bars it: The Revenant Knight\*.
 
-- Twist: The last meeting is to the end, and he does not withdraw. He has whatever Body you left him, and every Hex and Fear you put on him at the earlier meetings.
+- Twist: The last meeting is to the end, and he does not withdraw. He has whatever Health you left him, and every Hex and Fear you put on him at the earlier meetings.
 
 **The parting: The watch relieved.** Say the words that relieve a sentry (Will 3, or a priest among your followers): every Dread leaves your deck, and none can join it until you have passed the next way out. Or strip him: his harness is a Rare piece of armour, and it comes with a Guilt.
 
@@ -1260,7 +1260,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Everything still behind its lock, untouched. Each lock asks something different of you. It may hold: Gear, A relic, Coin, A card, Something worse.
 
-**The law: Shut doors.** Every place to go in the city is locked, and the map shows what each lock asks: one attribute at 4 or more, or the tool that answers it, or 8 Body to force it. Nothing here has been touched: whatever is behind a lock is one tier better than it would be elsewhere.
+**The law: Shut doors.** Every place to go in the city is locked, and the map shows what each lock asks: one attribute at 4 or more, or the tool that answers it, or 8 Health to force it. Nothing here has been touched: whatever is behind a lock is one tier better than it would be elsewhere.
 
 - Holds: between the gate and the way out. Cuts both ways. Mechanism: `locks`.
 - On the sheet: The tools: a crowbar for Might, picks for Finesse, a key or a cipher for Wits, a light for Will, a seal for Presence. A follower may answer one lock in the stay with their own skill. A character strong in one thing sees a third of the city; a rounded one, or a well-packed one, sees it all.
@@ -1414,7 +1414,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Last Farm.** The rearguard, with orders to leave nothing. Bars it: The Sergeant-at-Arms, The Reavers, The Plague Cart, The Hedge Knight.
 
-- Twist: The hazards you left face down are still out there. From round 2, one goes off each round until they are spent, on whoever holds less Guard at that moment: 6 Body.
+- Twist: The hazards you left face down are still out there. From round 2, one goes off each round until they are spent, on whoever holds less Guard at that moment: 6 Health.
 
 **The parting: What is left.** Whatever is still face down may be turned over together: every find is yours and every hazard lands. Or leave it all in the ash. You know exactly what is there.
 
@@ -1454,15 +1454,15 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The gate: The Field’s Edge.** The first of the crows have two legs. Bars it: The Resurrection Men, The Levy\*, The Lost Soldier, The Starved Deserter.
 
-**The guardian: The Hill of the Standard.** Somebody is still holding the hill. Nobody told him it is over. Bars it: The Sergeant-at-Arms, The Hedge Knight, The Oath-Breaker, The Free Company’s Captain, The Ashen Host.
+**The guardian: The Hill of the Standard.** Somebody is still holding the hill. Nobody told him it is over. Bars it: The Sergeant-at-Arms, The Hedge Knight, The Oath-Breaker, The Free Company’s Captain, The Ashen Host, The Fallen Paladin\*, The Hollow King.
 
-- Twist: He fights under the standard. While it stands he heals 5 at the end of each round. It has 15 Body of its own and may be struck in place of him.
+- Twist: He fights under the standard. While it stands he heals 5 at the end of each round. It has 15 Health of its own and may be struck in place of him.
 
 **The parting: The victor’s harness.** Arm yourself from the man who held the hill: for each gear slot, you may exchange what you wear for what he wore, piece for piece. His pieces are Uncommon, and one of them, which you are shown, is Rare. What you take off stays on the field.
 
 - On the card: A captain’s whole harness, and time to change into it. Mechanism: `re-arm`.
 
-**Enemies inside.** The Levy\*, The Lost Soldier, The Resurrection Men, The Starved Deserter, The Crossbowmen\*, The Men-at-Arms\*, The Plague Cart.
+**Enemies inside.** The Levy\*, The Lost Soldier, The Resurrection Men, The Starved Deserter, The Crossbowmen\*, The Men-at-Arms\*, The Plague Cart, The Black Fletcher.
 
 **Names.** Harrowfield, The Red Furlong, Crow’s Table, Sorrowfield, The Field of Rooks, Wend Bridge Field, Ravenmead, The Lost Morning, Bitterfield, Carrion Lea.
 
@@ -1520,7 +1520,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** A rich town, open and burning. The fire takes a place for every step you take. It may hold: Coin, Gear, A relic, A follower, Something worse.
 
-**The law: Still burning.** After every step you take, the fire takes one place to go that you have not reached, and whatever it held. The map marks which goes next. You may still enter a marked place before it goes, through the fire, for 5 Body.
+**The law: Still burning.** After every step you take, the fire takes one place to go that you have not reached, and whatever it held. The map marks which goes next. You may still enter a marked place before it goes, through the fire, for 5 Health.
 
 - Holds: between the gate and the way out. Hurts. Mechanism: `map-burns`.
 - On the sheet: By the last column there may be one door left of three, and the map tells you which from the start: the stay is a choice of what to let burn. A cloak soaked at any water passes through fire once for nothing. The Scarred does not flinch: fire costs them 3.
@@ -1542,7 +1542,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The River Gate.** The man who gave the order, counting what is carried out. Bars it: The Free Company’s Captain, The Jarl and His Hearth-Men, The Oath-Breaker, The Pale Rider.
 
-- Twist: The fire reaches the gate as you do. The fight lasts 6 rounds; if he is still standing then, the gate falls between you, and you leave through the fire for 10 Body, without his spoils.
+- Twist: The fire reaches the gate as you do. The fight lasts 6 rounds; if he is still standing then, the gate falls between you, and you leave through the fire for 10 Health, without his spoils.
 
 **The parting: The people on the road.** Survivors beg an escort to the next place. Take them: its gate fight is 1 level harder, because you cannot move fast, and at its first service they pay you with what they saved: a Rare thing. Refuse, and nothing changes but their faces.
 
@@ -1612,7 +1612,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 **The law: Deeper.** The mine is as deep as you make it. After each fight below, turn back or go down a level: one more fight, with no rest before it, against an enemy 1 level stronger. The seam pays for each level reached: 8 coin, then 16, then 32, weighed out when you come up. There are 3 levels down.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `go-deeper`.
-- On the sheet: A stay of four steps or of seven, and you choose which with your Body in front of you. Yield below and you come up with nothing from the seam. What bars the way up is as strong as the deepest level you reached.
+- On the sheet: A stay of four steps or of seven, and you choose which with your Health in front of you. Yield below and you come up with nothing from the seam. What bars the way up is as strong as the deepest level you reached.
 
 **The stay.** gate → places → fight → way out. Four steps at the least. Each level deeper adds one fight: seven at the most. Fights at: The First Level, The Second Level, The Third Level, The Deep Level.
 
@@ -1693,7 +1693,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Relics and grave goods among the quiet dead. They stay quiet if you do. It may hold: A relic, Something laid down, A blessing, Coin, Something worse.
 
-**The law: Tread softly.** Every attack card costing 2 or more that you play down here adds 1 Wake, and Wake does not fade. For every 3 Wake, another of the dead gets up: the next enemy you meet has 12 more Body and deals 2 more with every blow.
+**The law: Tread softly.** Every attack card costing 2 or more that you play down here adds 1 Wake, and Wake does not fade. For every 3 Wake, another of the dead gets up: the next enemy you meet has 12 more Health and deals 2 more with every blow.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `noise`.
 - On the sheet: Light blows and curses are quiet; a greatsword is not. A Sworn reaches the last chamber with a crowd behind the saint, and a Crone on tiptoe meets it alone. The count is shown on the map. Walking past a place to go lets 1 Wake settle.
@@ -1715,7 +1715,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Saint’s Chamber.** Hands still joined. Whatever it prays to has begun to answer. Bars it: The Bone-Saint\*, The Barrow-King, The Choir Below, The Weeping Saint.
 
-- Twist: It answers prayer: each curse or Litany you play heals it 4. And the dead you woke stand beside it: for every 3 Wake you carry in, 12 more Body and 2 more to each of its blows.
+- Twist: It answers prayer: each curse or Litany you play heals it 4. And the dead you woke stand beside it: for every 3 Wake you carry in, 12 more Health and 2 more to each of its blows.
 
 **The parting: Three buyers.** You come up holding a bone of the saint, and three buyers are waiting. The Bishop’s man gives a pardon: the Brand lifted, or two burdens. The relic-thief gives 40 coin. The hooded one gives a Rare curse. Or keep it: a relic for the charm slot, and all three will remember.
 
@@ -1887,7 +1887,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Headland.** The excise, or the people the excise is afraid of. Bars it: The Reavers, The Tax Farmer and His Guard, The Thief-Taker, The Jarl and His Hearth-Men.
 
-- Twist: For each ship you brought in, whoever holds the headland has 8 more Body, and the village will not be seen with you. If you never lit the lamp, the village wants you gone as well: stones from the cliff, 3 Body a round.
+- Twist: For each ship you brought in, whoever holds the headland has 8 more Health, and the village will not be seen with you. If you never lit the lamp, the village wants you gone as well: stones from the cliff, 3 Health a round.
 
 **The parting: The stranger’s share.** The village shares out what came ashore. Of the cargo you landed, half stays here, rounded up, and you choose which half. Presence 4, or 10 coin to the widows, makes it a third. If you landed nothing, a widow feeds you: heal 6.
 
@@ -1908,7 +1908,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Salt pans, cockle beds, a wreck out on the flats. Rich while the tide is out. Then the tide comes in. It may hold: Food, Coin, Gear, Mending, Something worse.
 
-**The law: The tide.** The tide is out when you arrive and turns after your fourth step. While it is out, every set of doors has a fourth, out on the flats. Once it is in, every fight is fought in rising water: from round 4, each side loses 4 Body at the end of every round.
+**The law: The tide.** The tide is out when you arrive and turns after your fourth step. While it is out, every set of doors has a fourth, out on the flats. Once it is in, every fight is fought in rising water: from round 4, each side loses 4 Health at the end of every round.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `two-phase`.
 - On the sheet: Two laws in one stay, and the map shows where the turn falls. Take from the flats early; after the turn, win fast or lose alongside your enemy. The rising water counts toward the Wound line like any other loss.
@@ -1930,7 +1930,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Last Causeway.** A boat, drawn up where no boat should be at this tide. Bars it: The Reavers, The Fen Lights, The Jarl and His Hearth-Men.
 
-- Twist: The tide is full. From round 4 each side loses 4 Body at the round’s end, as the law has it; from round 7, 8. The enemy knows the marsh and you do not: it is spared the first loss.
+- Twist: The tide is full. From round 4 each side loses 4 Health at the round’s end, as the law has it; from round 7, 8. The enemy knows the marsh and you do not: it is spared the first loss.
 
 **The parting: Ebb or flood.** Wait for low water: take one door out on the flats that you passed by. Or go with the tide and reach the next place before its trouble does: if it lies under a state, the state has not yet come, and the place is plain.
 
@@ -2006,7 +2006,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 | The Sledge Camp | service | Furs, a winter cloak, gear from across the water | Price |
 | The Charcoal Sled | service | A warm hour: in your next fight you draw 5, as anywhere | Price |
 | The Ice-Bound Ship | door | Frozen in since the first frost, with her crew’s winter stores | Venture |
-| The Thin Place | door | The short way. Walk past the next fight, or go through: 8 Body and a Fen-Water | Check |
+| The Thin Place | door | The short way. Walk past the next fight, or go through: 8 Health and a Fen-Water | Check |
 | The Beacon Poles | unknown | The marked road. Somebody has moved the poles | Choice |
 | The Frozen Traveller | unknown | Sitting up, pack still on, a letter in his hand | Choice |
 
@@ -2059,7 +2059,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The gate: The Outer Ditch.** Five hoods, five candles. One of them is somebody’s daughter. Bars it: The Hedge-Witch, The Acolytes\*, The Mad Hermit, The Road Preacher.
 
-**The guardian: The Centre.** A bone mask, and behind it someone who read the wrong book properly. Bars it: The Hierophant\*, The Child on the Road, The One Who Wears Your Face, The Night Mother.
+**The guardian: The Centre.** A bone mask, and behind it someone who read the wrong book properly. Bars it: The Hierophant\*, The Child on the Road, The One Who Wears Your Face, The Night Mother, The Last Lord.
 
 - Twist: He turns the ring. Each round your attributes move one place round: Might to Finesse, Finesse to Wits, Wits to Will, Will to Presence, Presence to Might. The same deck is paid by a different number every round.
 
@@ -2082,10 +2082,10 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** You may ask for anything here. You will be told what it costs, and it is never coin. It may hold: What you ask for, A change in you, Something worse.
 
-**The law: Ask and be answered.** Once at each place to go you may name what you want, in place of what it holds: gear, a card, coin, a mending, a follower, a burden gone. It is offered at once, at a price that is never coin: 6 Body, 2 of your greatest Body, a burden, a card, a follower, or 1 Nerve that you hold. Refuse the first price and you must pay the second.
+**The law: Ask and be answered.** Once at each place to go you may name what you want, in place of what it holds: gear, a card, coin, a mending, a follower, a burden gone. It is offered at once, at a price that is never coin: 6 Health, 2 of your maximum Health, a burden, a card, a follower, or 1 Nerve that you hold. Refuse the first price and you must pay the second.
 
 - Holds: between the gate and the way out. Cuts both ways. Mechanism: `ask-and-pay`.
-- On the sheet: The price is drawn from what you have, so a character with nothing to lose is asked for Body. A card taken in payment is of the crossroads’ choosing, not yours. The Pact-bound have dealt here before and hears both prices at once.
+- On the sheet: The price is drawn from what you have, so a character with nothing to lose is asked for Health. A card taken in payment is of the crossroads’ choosing, not yours. The Pact-bound have dealt here before and hears both prices at once.
 - By depth: Late: what is offered is a tier better, and so is what is asked: an attribute point and a trait are added to the prices.
 
 **The stay.** gate → places → places → way out.
@@ -2104,7 +2104,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Road You Did Not Come By.** It arrives when you are ready to leave. It has your walk. Bars it: The Child on the Road, The Hanged Men, The One Who Wears Your Face, The Night Mother, The Pale Rider.
 
-- Twist: It came by the road you did not take, and it knows what you asked for. For each thing you asked for and were given, it has 6 more Body. Ask for nothing and it is a tired traveller, 1 level lower.
+- Twist: It came by the road you did not take, and it knows what you asked for. For each thing you asked for and were given, it has 6 more Health. Ask for nothing and it is a tired traveller, 1 level lower.
 
 **The parting: The fourth road.** Name a family of place. A fourth road is added to the next three, leading to a place of that family. The crossroads keeps your shadow for it: one Dread joins your deck, and it cannot be cast out until that place is behind you.
 
@@ -2167,17 +2167,17 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** A lit house, a generous host, anything you could want. You cannot die here. That is counted. It may hold: A card, Rest, Gear, A change in you, Something worse.
 
-**The law: The Host keeps count.** You cannot die in this house. Your Body cannot fall below 1 here, whatever is done to you. The Host keeps count: for each blow that would have killed you, a Deep Wound joins your deck at the door as you leave.
+**The law: The Host keeps count.** You cannot die in this house. Your Health cannot fall below 1 here, whatever is done to you. The Host keeps count: for each blow that would have killed you, a Deep Wound joins your deck at the door as you leave.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `cannot-die`.
-- On the sheet: Fight as recklessly as you like, and count. A Deep Wound cannot be played and costs 1 Body each time it is drawn; a leech can make it a Wound. At 1 Body you fight on: the fights here end when the enemy is down or when you yield.
+- On the sheet: Fight as recklessly as you like, and count. A Deep Wound cannot be played and costs 1 Health each time it is drawn; a leech can make it a Wound. At 1 Health you fight on: the fights here end when the enemy is down or when you yield.
 - Condition: Met once in a run at the most. It is never on the same road twice.
 
 **The stay.** gate → places → fight → places → places → way out. Fights at: The Long Corridor, The Stair That Goes Up Twice.
 
 | Location | Step | Tends to hold | Settled by |
 |---|---|---|---|
-| The Dining Hall | service | A feast: Body full, and you will be asked back | Price |
+| The Dining Hall | service | A feast: Health full, and you will be asked back | Price |
 | The Library | service | Any one card you can name, taught in an evening | Price |
 | The Guest Room | service | The best sleep of your life, and a dream that stays | Price |
 | The Cellar | door | A hundred years of wine, and the door to the lower cellar | Venture |
@@ -2190,9 +2190,9 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Door You Came In By.** He is delighted you could come. He would be so sorry to see you go. Bars it: The Host\*, The One Who Wears Your Face.
 
-- Twist: He cannot kill you and does not try. At each round’s end he returns, in one blow, exactly the Body your attacks took from him that round. The fight ends when he is down, or when you walk out: then every death he counted is owed twice.
+- Twist: He cannot kill you and does not try. At each round’s end he returns, in one blow, exactly the Health your attacks took from him that round. The fight ends when he is down, or when you walk out: then every death he counted is owed twice.
 
-**The parting: Staying to dinner.** At the door the count is paid: a Deep Wound for each death. Or the Host forgives all of it, if one of your followers stays to dinner. They do not leave the house. With no follower to offer, he will take 3 of your greatest Body for each Deep Wound in its place, should you prefer.
+**The parting: Staying to dinner.** At the door the count is paid: a Deep Wound for each death. Or the Host forgives all of it, if one of your followers stays to dinner. They do not leave the house. With no follower to offer, he will take 3 of your maximum Health for each Deep Wound in its place, should you prefer.
 
 - On the card: The Host will forgive the whole count, if somebody stays. Mechanism: `guest-for-the-count`.
 
@@ -2211,7 +2211,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** A fair held by the dead. On one table lies everything you carried in your last life. Coin is not taken. It may hold: Gear, A card, A relic, A change in you, Something worse.
 
-**The law: Priced in what you are.** Coin does not pass at the Dead Men’s Fair. Everything is priced in what you are. A Common thing costs 2 of your greatest Body. An Uncommon thing costs 4, or 1 Nerve that you hold. A Rare thing costs 1 point of an attribute. The dead buy as well as sell: for each burden you sell them, your greatest Body rises by 2.
+**The law: Priced in what you are.** Coin does not pass at the Dead Men’s Fair. Everything is priced in what you are. A Common thing costs 2 of your maximum Health. An Uncommon thing costs 4, or 1 Nerve that you hold. A Rare thing costs 1 point of an attribute. The dead buy as well as sell: for each burden you sell them, your maximum Health rises by 2.
 
 - Holds: between the gate and the way out. Cuts both ways. Mechanism: `pay-in-self`.
 - On the sheet: On the first table lie the deck and the gear your last character died with, piece by piece, at these prices. If nobody of yours has died on the road, the table holds a stranger’s. What is paid here does not come back by any means.
@@ -2226,7 +2226,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 | The Weigher | service | He tells you what you are worth, and changes one kind for another | Price |
 | The Stall of Last Words | service | What the dead know of the roads ahead: the whole of the next place, shown | Price |
 | The Stall of Names | door | A trait to sell, and somebody else’s to buy | Deal |
-| The Ring of the Dead | door | They will fight you for a stake of Body. They are not tired | Wager |
+| The Ring of the Dead | door | They will fight you for a stake of Health. They are not tired | Wager |
 | The Players | unknown | A play about somebody’s death. The lead is familiar | Choice |
 | The Pie-Woman | unknown | Hot, and she will not say of what. Do not eat | Choice |
 | The Gate-Penny Man | unknown | He kept what you paid to come in | Choice |
@@ -2262,7 +2262,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **On the road card.** Stolen goods, a fence, hard men round a fire. A man beaten here can be spared, and remembers it. It may hold: Gear, A follower, A lesson, Coin.
 
-**The law: An open hand.** When an enemy in the camp is at half Body or less, you may offer your hand in place of a blow: the fight ends, you take no spoils, and he stands with you at the way out: his card (deal 6, or gain 6 Guard) is in your deck for that fight. The Chief cannot be offered your hand.
+**The law: An open hand.** When an enemy in the camp is at half Health or less, you may offer your hand in place of a blow: the fight ends, you take no spoils, and he stands with you at the way out: his card (deal 6, or gain 6 Guard) is in your deck for that fight. The Chief cannot be offered your hand.
 
 - Holds: from the gate fight to the way out. Cuts both ways. Mechanism: `spared-men-join`.
 - On the sheet: Spoils now, or a man later. You choose which the card does each time it is played. After the way out one of them may follow you, if your Presence has room.
@@ -2368,9 +2368,9 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Lime Pit.** A beak full of herbs, and a rod to keep you at its length. Bars it: The Plague Doctor\*, The Plague Cart, The Famine.
 
-- Twist: The rod keeps you at its length: you may play no attack card in a round until you have played a guard card. Each blow of his that reaches your Body adds a red cross to the village’s deck.
+- Twist: The rod keeps you at its length: you may play no attack card in a round until you have played a guard card. Each blow of his that reaches your Health adds a red cross to the village’s deck.
 
-**The parting: Burn what you took.** After the three cards are turned, you may burn everything you took from the village, down to the bread. What cannot be burned, a mending or a night’s rest, is paid for with 5 Body each. Do it, and the red crosses you turned are struck out: no Pox joins your deck.
+**The parting: Burn what you took.** After the three cards are turned, you may burn everything you took from the village, down to the bread. What cannot be burned, a mending or a night’s rest, is paid for with 5 Health each. Do it, and the red crosses you turned are struck out: no Pox joins your deck.
 
 - On the card: After the reckoning, there is still one way to be clean. Mechanism: `give-all-back`.
 
@@ -2453,9 +2453,9 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **The guardian: The Bar Again.** Everyone you owe is waiting where the law begins again. Bars it: The Creditor, The Thief-Taker, The Beggar King\*, The Assassin\*.
 
-- Twist: Everyone you owe is waiting where the law begins again. For each 20 coin on your slate he has 6 more Body and a clerk beside him. Pay any part of the slate during the fight, as a play that costs nothing, and that much of him sits down.
+- Twist: Everyone you owe is waiting where the law begins again. For each 20 coin on your slate he has 6 more Health and a clerk beside him. Pay any part of the slate during the fight, as a play that costs nothing, and that much of him sits down.
 
-**The parting: A favour owed.** Any Debts you would carry out, the Beggar King will take in their place, all of them. You owe him one favour, and he chooses when: at some later way out on this road, the enemy there begins with 15 more Body. Until it is called in, beggars everywhere know you and do not ask.
+**The parting: A favour owed.** Any Debts you would carry out, the Beggar King will take in their place, all of them. You owe him one favour, and he chooses when: at some later way out on this road, the enemy there begins with 15 more Health. Until it is called in, beggars everywhere know you and do not ask.
 
 - On the card: The Beggar King buys debts. He is paid back in other ways. Mechanism: `debts-for-a-favour`.
 
@@ -2471,34 +2471,34 @@ Opponents the places need that the combat catalogue does not have. One line on h
 
 | Opponent | Stage | How it fights | Found at | Picture |
 |---|---|---|---|---|
-| **The Reeve’s Champion** `reeves-champion`<br>*Paid by the town to lose to nobody from out of it.* | 2 | Armour 2. He keeps the town’s peace: if you bought off a fight inside, he opens with 14 Guard and a sneer. If you bought none, he salutes, and breaks at 15 Body, not 8. | Market town | bruiser |
-| **The Slaver and His Crew** `slavers`<br>*He pays for the living, by the head, and never asks whose.* | 3 | Band of 4, 13 Body each. His Net takes a companion’s card out of your deck for this fight, and the next Net takes another. Yield, and he keeps one follower. Slain, the hold opens: a follower freed. | Port, Sacked town, Wreck, Fair of thieves | slaver |
-| **The Toll-Breaker** `toll-breaker`<br>*He collects on the far bank, where there is no toll.* | 2 | One maul. Guard above 10 is wasted on it: the blow goes through whatever is left. If the bridge-reeve was paid in full he has no quarrel worth dying for, and breaks at half Body. | Toll bridge | toll-breaker |
+| **The Reeve’s Champion** `reeves-champion`<br>*Paid by the town to lose to nobody from out of it.* | 2 | Armour 2. He keeps the town’s peace: if you bought off a fight inside, he opens with 14 Guard and a sneer. If you bought none, he salutes, and breaks at 15 Health, not 8. | Market town | bruiser |
+| **The Slaver and His Crew** `slavers`<br>*He pays for the living, by the head, and never asks whose.* | 3 | Band of 4, 13 Health each. His Net takes a companion’s card out of your deck for this fight, and the next Net takes another. Yield, and he keeps one follower. Slain, the hold opens: a follower freed. | Port, Sacked town, Wreck, Fair of thieves | slaver |
+| **The Toll-Breaker** `toll-breaker`<br>*He collects on the far bank, where there is no toll.* | 2 | One maul. Guard above 10 is wasted on it: the blow goes through whatever is left. If the bridge-reeve was paid in full he has no quarrel worth dying for, and breaks at half Health. | Toll bridge | toll-breaker |
 | **The Crossbowmen** `crossbowmen`<br>*Two of them, spanning in turn. One is always loaded.* | 2 | A bolt every round (9), with no wind-up to spoil. They need room: after any round in which you deal 12 or more, they miss a round finding it. | Watchtower, Garrison, Mountain pass, Battlefield, Siege camp | crossbowman |
-| **The Men-at-Arms** `men-at-arms`<br>*Paid, fed, armoured, and bored.* | 2 | Band of 3 with Armour 2, 16 Body each. The hurt man steps back: they cannot lose more than one man’s worth of Body in a round. | Old capital, Keep, Garrison, Castle, Battlefield, Siege camp, Sacked town | man-at-arms |
-| **The Levy** `levy`<br>*Called up, not asked.* | 1 | Band of 6, 7 Body each. They break when two are down, unless a sergeant is in the same place: then they do not break at all, and he is the one you should have hit. | Watchtower, Garrison, Old road, Burnt land, Battlefield, Siege camp, Sacked town | levy-spearman |
+| **The Men-at-Arms** `men-at-arms`<br>*Paid, fed, armoured, and bored.* | 2 | Band of 3 with Armour 2, 16 Health each. The hurt man steps back: they cannot lose more than one man’s worth of Health in a round. | Old capital, Keep, Garrison, Castle, Battlefield, Siege camp, Sacked town | man-at-arms |
+| **The Levy** `levy`<br>*Called up, not asked.* | 1 | Band of 6, 7 Health each. They break when two are down, unless a sergeant is in the same place: then they do not break at all, and he is the one you should have hit. | Watchtower, Garrison, Old road, Burnt land, Battlefield, Siege camp, Sacked town | levy-spearman |
 | **The Gaoler** `gaoler`<br>*Every key on the ring fits something better left shut.* | 3 | Each round he turns a key: one card in your hand, your choice, is locked away until the fight ends. He has 5 keys. He hits hardest when your hand is smallest: 4 more for each card locked. | Castle | gaoler |
-| **The Relic-Thief** `relic-thief`<br>*He believes in the saint. He believes more in the price.* | 1 | He runs. Each round he does not lose 8 Body he is a step further off; at three steps he is gone, with the spoils. Break him and the relic is yours, to keep or to carry back. | Wayside shrine, Pilgrim road, Abbey, Cathedral close, Barrow field, Catacomb | relic-thief |
-| **The Wildman** `wildman`<br>*Somebody’s son once. The wood has him now.* | 1 | Body 30. He learns as an animal learns: any move that reached your Body he makes again next round; any that did not, he never makes twice. | Hermitage, King’s forest, Moor, Wolf-wood, Mountain pass, Cave, Ice road, Witch-wood | wildman |
-| **The Flagellants** `flagellants`<br>*They have started on themselves and are looking for company.* | 2 | Band of 4, 12 Body each. Each round every man standing loses 2 Body and their blows grow by 2. They never break. Left alone behind Guard for five rounds, they fall down by themselves. | Old capital, Pilgrim road, Cathedral close, Penitents’ stair, Leper house, Plague village, the Black Pilgrimage (state) | flagellant |
+| **The Relic-Thief** `relic-thief`<br>*He believes in the saint. He believes more in the price.* | 1 | He runs. Each round he does not lose 8 Health he is a step further off; at three steps he is gone, with the spoils. Break him and the relic is yours, to keep or to carry back. | Wayside shrine, Pilgrim road, Abbey, Cathedral close, Barrow field, Catacomb | relic-thief |
+| **The Wildman** `wildman`<br>*Somebody’s son once. The wood has him now.* | 1 | Health 30. He learns as an animal learns: any move that reached your Health he makes again next round; any that did not, he never makes twice. | Hermitage, King’s forest, Moor, Wolf-wood, Mountain pass, Cave, Ice road, Witch-wood | wildman |
+| **The Flagellants** `flagellants`<br>*They have started on themselves and are looking for company.* | 2 | Band of 4, 12 Health each. Each round every man standing loses 2 Health and their blows grow by 2. They never break. Left alone behind Guard for five rounds, they fall down by themselves. | Old capital, Pilgrim road, Cathedral close, Penitents’ stair, Leper house, Plague village, the Black Pilgrimage (state) | flagellant |
 | **The Inquisitor** `inquisitor`<br>*He only asks questions. The answers are your affair.* | 3 | Each round he names a kind of card. Play one of that kind and his Brand that round deals 6 more. Three rounds running without the named kind, and he must release you: the fight ends, neither won nor lost. | Cathedral close | inquisitor |
-| **The Fallen Paladin** `fallen-paladin`<br>*The light still follows him. It has stopped approving.* | 3 | Armour 4. Each round he heals as much as you guarded. Take the blow, and he bleeds like anyone. | Cathedral close, Penitents’ stair | fallen-paladin |
-| **The Verderer** `verderer`<br>*He knows every deer by sight, and now he knows you.* | 2 | Body 34, and 8 more for each Trespass. He opens with one aimed shot (18) for each Trespass, round after round, none of them to be spoiled, before he draws his knife (9). | King’s forest | hound-keeper |
-| **The Bog-Witch** `bog-witch`<br>*She does not curse. She puts things where they sink.* | 3 | Body 52. Each round, the first card you play goes into the bog until the fight ends. Play your worst card first, every round, and she takes nothing you will miss. | Fen, Witch-wood | bog-witch |
-| **The Winter Pack** `the-pack`<br>*Grey, thin, and in no hurry at all.* | 3 | Band of 5, 9 Body each. A worry (4 a wolf) while you hold Guard; a rush (7 a wolf) on any round after one you ended with none. The bite is 2 heavier for each Wound in your deck. They break when two are left, and come back. | Wolf-wood, Ice road | none |
+| **The Fallen Paladin** `fallen-paladin`<br>*The light still follows him. It has stopped approving.* | 3 | Armour 4. Each round he heals as much as you guarded. Take the blow, and he bleeds like anyone. | Cathedral close, Penitents’ stair, Battlefield | fallen-paladin |
+| **The Verderer** `verderer`<br>*He knows every deer by sight, and now he knows you.* | 2 | Health 34, and 8 more for each Trespass. He opens with one aimed shot (18) for each Trespass, round after round, none of them to be spoiled, before he draws his knife (9). | King’s forest | hound-keeper |
+| **The Bog-Witch** `bog-witch`<br>*She does not curse. She puts things where they sink.* | 3 | Health 52. Each round, the first card you play goes into the bog until the fight ends. Play your worst card first, every round, and she takes nothing you will miss. | Fen, Witch-wood | bog-witch |
+| **The Winter Pack** `the-pack`<br>*Grey, thin, and in no hurry at all.* | 3 | Band of 5, 9 Health each. A worry (4 a wolf) while you hold Guard; a rush (7 a wolf) on any round after one you ended with none. The bite is 2 heavier for each Wound in your deck. They break when two are left, and come back. | Wolf-wood, Ice road | none |
 | **The Revenant Knight** `revenant-knight`<br>*His lord is two hundred years dead. Nobody has relieved the watch.* | 3 | The Dead, Armour 3. Three moves in an order that never changes: Salute (10 Guard, no attack), Cut (14), Overhand (a wind-up, Spoil 10, then 24). Learn it in the first fight and it is true in the last. | Fallen hall | revenant-knight |
-| **The Grave-Bride** `grave-bride`<br>*Buried in the dress, a week before it was needed.* | 3 | The Dead, Body 60. Each round she takes 1 card from your hand and holds it; they come back when she falls. Let her take a companion’s card and she takes nothing else for two rounds. | Drowned village, Dead city, The Hollow Court, Catacomb, The Dead Men’s Fair | grave-bride |
+| **The Grave-Bride** `grave-bride`<br>*Buried in the dress, a week before it was needed.* | 3 | The Dead, Health 60. Each round she takes 1 card from your hand and holds it; they come back when she falls. Let her take a companion’s card and she takes nothing else for two rounds. | Drowned village, Dead city, The Hollow Court, Catacomb, The Dead Men’s Fair | grave-bride |
 | **The Knocker** `knocker`<br>*A light where no miner is, and a tapping that counts.* | 2 | Bodiless. One knock: a light blow next round (8). Three knocks: the roof (a wind-up, Spoil 12, then 22). Without light you cannot count the knocks: in the dark its moves are hidden. | Cave, Mine | lantern-ghost |
-| **The Beggar King** `beggar-king`<br>*He taxes every bowl in the city and has never held one.* | 3 | He does not fight; his court does. Band of 7, 6 Body each, and while one of them stands he takes no harm. At any time you may pay 3 coin, and one of them sits down. | Cistern, Liberty | none |
+| **The Beggar King** `beggar-king`<br>*He taxes every bowl in the city and has never held one.* | 3 | He does not fight; his court does. Band of 7, 6 Health each, and while one of them stands he takes no harm. At any time you may pay 3 coin, and one of them sits down. | Cistern, Liberty | none |
 | **The Bone-Saint** `bone-saint`<br>*Hands still joined. Whatever it prays to has begun to answer.* | 4 | The Dead. It answers prayer: each curse or Litany card you play heals it 4. Plain steel it must meet with Guard like anything else. It is beaten by ordinary means and by nothing else. | Catacomb | bone-saint |
-| **The Ferryman** `ferryman`<br>*He remembers every fare. He has had the time.* | 2 | Body 44. He fights only with what you paid him: the cards you gave up on the boat, played back at you in the order you paid them, 2 a round. Paid nothing, he does not bar the way out, and whoever waited on the far bank does. | Ferry | ferryman |
-| **The Wrecked Crew** `wreck-crew`<br>*Half-drowned, robbed of a ship, and looking at your lamp.* | 2 | Band of 6, 8 Body each. They start with three men down, and one finds his feet each round. Finish it before they are all standing. | Wreckers’ coast, Salt marsh, Wreck | none |
-| **The Acolytes** `cult-acolytes`<br>*Five hoods, five candles. One of them is somebody’s daughter.* | 2 | Band of 5, 7 Body each, a candle to each. While three or more candles burn, your curses do nothing to them. Put two out and they are frightened children. | Cistern, Standing stones, Witch-wood | cult-acolyte |
-| **The Hierophant** `cult-hierophant`<br>*A bone mask, and behind it someone who read the wrong book properly.* | 3 | Body 58. Each round he turns you 1 place round the ring: Might to Finesse, Finesse to Wits, Wits to Will, Will to Presence, Presence to Might. Every round the same deck is paid by a different number. | Standing stones | cult-hierophant |
-| **The Host** `the-host`<br>*He is delighted you could come. He is always delighted.* | 3 | Body 70. He never strikes first. At each round’s end he returns, in one blow, exactly the Body your attacks took from him that round. Hex does not offend him. | The house that was not there | none |
+| **The Ferryman** `ferryman`<br>*He remembers every fare. He has had the time.* | 2 | Health 44. He fights only with what you paid him: the cards you gave up on the boat, played back at you in the order you paid them, 2 a round. Paid nothing, he does not bar the way out, and whoever waited on the far bank does. | Ferry | ferryman |
+| **The Wrecked Crew** `wreck-crew`<br>*Half-drowned, robbed of a ship, and looking at your lamp.* | 2 | Band of 6, 8 Health each. They start with three men down, and one finds his feet each round. Finish it before they are all standing. | Wreckers’ coast, Salt marsh, Wreck | none |
+| **The Acolytes** `cult-acolytes`<br>*Five hoods, five candles. One of them is somebody’s daughter.* | 2 | Band of 5, 7 Health each, a candle to each. While three or more candles burn, your curses do nothing to them. Put two out and they are frightened children. | Cistern, Standing stones, Witch-wood | cult-acolyte |
+| **The Hierophant** `cult-hierophant`<br>*A bone mask, and behind it someone who read the wrong book properly.* | 3 | Health 58. Each round he turns you 1 place round the ring: Might to Finesse, Finesse to Wits, Wits to Will, Will to Presence, Presence to Might. Every round the same deck is paid by a different number. | Standing stones | cult-hierophant |
+| **The Host** `the-host`<br>*He is delighted you could come. He is always delighted.* | 3 | Health 70. He never strikes first. At each round’s end he returns, in one blow, exactly the Health your attacks took from him that round. Hex does not offend him. | Heath, The house that was not there | none |
 | **The Outlaw Chief** `outlaw-chief`<br>*He leads because nobody has yet beaten him before the others.* | 2 | He fights in front of his men, and they count: for each man you spared in the camp his Rally (heal 8) fails once; for each you killed there his blows deal 2 more. He cannot be offered your hand. | Outlaw camp | outlaw-chief |
-| **The Plague Doctor** `plague-doctor`<br>*A beak full of herbs, and a rod to keep you at its length.* | 3 | Body 62. The rod: you may not play an attack card in a round until you have played a guard card. Each of his blows that reaches your Body adds a black card to the village’s deck. | Plague village | plague-doctor |
-| **The Townsmen** `townsmen`<br>*Decent people, with torches, doing what decent people do in a crowd.* | 2 | Band of 8, 5 Body each. Brave together: while 5 or more stand, their blows deal 2 more. Put 3 down in one round and the rest remember their suppers. | Leper house | torchbearer |
+| **The Plague Doctor** `plague-doctor`<br>*A beak full of herbs, and a rod to keep you at its length.* | 3 | Health 62. The rod: you may not play an attack card in a round until you have played a guard card. Each of his blows that reaches your Health adds a black card to the village’s deck. | Plague village | plague-doctor |
+| **The Townsmen** `townsmen`<br>*Decent people, with torches, doing what decent people do in a crowd.* | 2 | Band of 8, 5 Health each. Brave together: while 5 or more stand, their blows deal 2 more. Put 3 down in one round and the rest remember their suppers. | Leper house | torchbearer |
 | **The Assassin** `assassin`<br>*Somebody paid in advance. She is thorough about earning it.* | 3 | One blow (30), on a round she chose before the fight began: the second to the fifth, hidden. Each round you end holding 10 Guard or more, you learn one round it is not. | Walled city, Old capital, Fair of thieves, Liberty | assassin |
 
 ## States
@@ -2511,7 +2511,7 @@ A state is a condition that lies over a place and changes it: the same market to
 
 `plague` · Uncommon
 
-**What changes.** Half the services are shut, and the map shows which. In any fight here, from round 5 on, every blow that reaches your Body puts the Pox in your deck. A plague doctor has set up in one of the shut doors: for 10 coin, a mask, and no Pox while you are in this place.
+**What changes.** Half the services are shut, and the map shows which. In any fight here, from round 5 on, every blow that reaches your Health puts the Pox in your deck. A plague doctor has set up in one of the shut doors: for 10 coin, a mask, and no Pox while you are in this place.
 
 - The road card shows: A red cross in the corner of the road card; half its “may hold” chips struck through.
 - The road card says: Half the doors are shut. Long fights leave a mark that does not wash off.
@@ -2548,7 +2548,7 @@ A state is a condition that lies over a place and changes it: the same market to
 
 `hard-winter` · Common
 
-**What changes.** The Wound line here is 5, not 7: you take a Wound whenever you lose 5 or more Body in one round. Every rest costs double. Fire puts the line back to 7 for your next fight: a torch, a torchbearer, or 2 coin of charcoal at any service.
+**What changes.** The Wound line here is 5, not 7: you take a Wound whenever you lose 5 or more Health in one round. Every rest costs double. Fire puts the line back to 7 for your next fight: a torch, a torchbearer, or 2 coin of charcoal at any service.
 
 - The road card shows: Snow on the card’s picture; a breath-cloud beside the danger marks.
 - The road card says: Cold that opens wounds. Beds are dear, and fire is worth carrying.
@@ -2621,7 +2621,7 @@ A state is a condition that lies over a place and changes it: the same market to
 
 `flood` · Common
 
-**What changes.** One column of places to go is under water, and the map shows which. It can be reached only by wading: 6 Body, or Might 3, or a rope. The flood has carried things in: whatever a flooded place holds, it holds twice.
+**What changes.** One column of places to go is under water, and the map shows which. It can be reached only by wading: 6 Health, or Might 3, or a rope. The flood has carried things in: whatever a flooded place holds, it holds twice.
 
 - The road card shows: Water drawn across the lower third of the card; one column of the map shown blue.
 - The road card says: Part of the place is under water. What the water brought in is there for the wading.
@@ -2802,7 +2802,7 @@ A state is a condition that lies over a place and changes it: the same market to
 
 `harvest` · Common
 
-**What changes.** Every rest here heals you to full. Followers cost nothing to keep while you are here, and food is half price. Once in the stay you may give a step to the harvest: walk past a place to go, and take 12 coin and 8 Body for the work.
+**What changes.** Every rest here heals you to full. Followers cost nothing to keep while you are here, and food is half price. Once in the stay you may give a step to the harvest: walk past a place to go, and take 12 coin and 8 Health for the work.
 
 - The road card shows: A sheaf beside the card’s name; the rest chip doubled.
 - The road card says: Plenty: full bellies, followers fed, and paid work for anyone with a back.
@@ -2833,7 +2833,7 @@ Answer in order.
 1. **What is it, and who is still there?** One sentence. If you cannot say who is left in the place and what they want from a stranger, it is a backdrop, not a place.
 2. **Which family is it, and what lies next to it?** Fill in `leadsTo` both ways: which places offer this one, and which this one offers. A port is not followed by a mountain mine without a road between.
 3. **What does the player come here to get?** Three to five kinds of gain for the road card (`holds`), and one of them something the last three places did not give.
-4. **What is the one thing that is different here?** The law. Choose the group in the taxonomy first (fights, deck, map, money, burdens, Nerve, followers, Body, the sheet), then read the ticked list in that group and stay off it.
+4. **What is the one thing that is different here?** The law. Choose the group in the taxonomy first (fights, deck, map, money, burdens, Nerve, followers, Health, the sheet), then read the ticked list in that group and stay off it.
 5. **Who wants to come here, and who dreads it?** Name one kind of character the law favours and one it punishes. If you cannot, the law is a number, not a rule.
 6. **Which decision does the law change, and at which step?** If it only touches fights, add a location that bites on it. If it only touches the map, give it an echo in the last fight.
 7. **How long is the stay, and in what pattern?** Five to seven steps as a rule; three or four only where the place is a single act (a shrine, a bridge). Columns alternate places and fights; the gate first, the way out last.
@@ -2857,17 +2857,17 @@ Every law mechanism used or proposed, sorted by what it touches. A ticked one is
 
 **How a fight ends**
 
-- [x] `first-blood` Fights end when one side loses a set amount of Body in one round. Nobody dies. *(Village)*
+- [x] `first-blood` Fights end when one side loses a set amount of Health in one round. Nobody dies. *(Village)*
 - [x] `no-slaying` Enemies break sooner, and slaying one closes the place to you. *(Abbey)*
 - [x] `no-quarter` Nobody breaks or yields, on either side. Each win pays in gear. *(Battlefield)*
-- [x] `fixed-length-fights` Every fight lasts a set number of rounds with all moves shown; least Body lost wins; a stake of gear on each. *(Tourney field)*
+- [x] `fixed-length-fights` Every fight lasts a set number of rounds with all moves shown; least Health lost wins; a stake of gear on each. *(Tourney field)*
 - [x] `foul-forfeits` One kind of card forfeits the fight; another kind is stronger. *(Castle)*
-- [x] `cannot-die` Body cannot fall below 1; each death avoided is paid for at the door. *(The house that was not there)*
+- [x] `cannot-die` Health cannot fall below 1; each death avoided is paid for at the door. *(The house that was not there)*
 - [x] `hold-to-win` A fight is won by standing to the end of a set round; sooner pays more. *(Ford)*
 - [x] `buy-off` Once in the stay a fight can be bought off for coin. *(Market town)*
-- [x] `one-enemy` One enemy for the whole stay, with one Body that does not come back, met several times. *(Fallen hall)*
+- [x] `one-enemy` One enemy for the whole stay, with one Health that does not come back, met several times. *(Fallen hall)*
 - [ ] `ransom-ground` Broken enemies pay double Ransom; slain ones pay nothing at all. *Might fit: A border march where prisoners are the trade.*
-- [ ] `early-yield` Every enemy offers to yield at half Body for half its spoils. Refuse, and it fights on with 4 more to every blow. *Might fit: A mercenaries’ muster.*
+- [ ] `early-yield` Every enemy offers to yield at half Health for half its spoils. Refuse, and it fights on with 4 more to every blow. *Might fit: A mercenaries’ muster.*
 - [ ] `by-champion` Any fight may be fought by a follower in your place: their card is played every round and nothing else is. Lose, and they are gone. *Might fit: A lawcourt, a duelling ground.*
 
 **Effort, rounds and the order of play**
@@ -2914,7 +2914,7 @@ Every law mechanism used or proposed, sorted by what it touches. A ticked one is
 - [x] `go-deeper` The length of the stay is yours: each further level is a harder fight for a doubling reward. *(Mine)*
 - [x] `two-phase` Two laws in one stay, with the turn marked on the map. *(Salt marsh)*
 - [x] `one-venture-deck` One counted search deck for the whole stay, turned a little at each place. *(Burnt land)*
-- [x] `locks` Every place to go asks an attribute, a tool or Body to open, and pays a tier better. *(Dead city)*
+- [x] `locks` Every place to go asks an attribute, a tool or Health to open, and pays a tier better. *(Dead city)*
 - [x] `make-a-fight` Any place to go can be turned into a fight for richer goods and a Guilt. *(Wreckers’ coast)*
 - [x] `doors-for-nerve` More than one door may be taken at each choice, paid in Nerve that does not return. *(Drowned village)*
 - [ ] `backtrack-once` Once in the stay you may go back one column and take a second place there. The fight between must be fought again, 1 level harder. *Might fit: A walled garden, a cloister.*
@@ -2926,11 +2926,11 @@ Every law mechanism used or proposed, sorted by what it touches. A ticked one is
 
 **Prices, and what counts as money**
 
-- [x] `price-in-body` No coin: prices are paid in Body, as labour. *(Hamlet)*
+- [x] `price-in-body` No coin: prices are paid in Health, as labour. *(Hamlet)*
 - [x] `declare-purse` Declare coin at the gate, pay a share, and spend only what you declared. *(Port)*
 - [x] `burdens-for-coin` Any burden can be bought out at a listed price; each enemy slain raises every price. *(Cathedral close)*
 - [x] `on-the-slate` Buy now on a slate that is read at the way out; unpaid, it becomes Debts. *(Liberty)*
-- [x] `pay-in-self` Prices are paid in greatest Body, Nerve and attribute points; burdens can be sold. *(The Dead Men’s Fair)*
+- [x] `pay-in-self` Prices are paid in maximum Health, Nerve and attribute points; burdens can be sold. *(The Dead Men’s Fair)*
 - [x] `free-with-reckoning` Everything is free; each thing taken adds a card to a counted deck that is turned at the end. *(Plague village)*
 - [x] `ask-and-pay` Name what you want; a price that is never coin is named; one refusal allowed. *(Crossroads)*
 - [x] `bet-on-yourself` Stake coin on each fight: quick wins double it. *(Fair of thieves)*
@@ -2960,18 +2960,18 @@ Every law mechanism used or proposed, sorted by what it touches. A ticked one is
 **Followers and gear**
 
 - [x] `extra-followers` More followers than Presence allows, hired by the step, who leave at the end. *(Siege camp)*
-- [x] `spared-men-join` Enemies spared at half Body fight beside you at the way out. *(Outlaw camp)*
+- [x] `spared-men-join` Enemies spared at half Health fight beside you at the way out. *(Outlaw camp)*
 - [x] `weight-sinks` Heavy gear and followers put a burden in the deck each fight, unless left at the gate. *(Fen)*
 - [ ] `precedence` At each choice you are shown as many doors as your Presence, from 1 to 5. *Might fit: A court, a guild feast.*
 - [ ] `followers-earn` A follower left at work earns 4 coin a step, and their card is out of your deck. *Might fit: A harvest country, a building site at a cathedral.*
 - [ ] `hostage` Leave a follower as surety and every price is waived. Lose or yield at the way out, and they stay. *Might fit: A border hold, a pirate port.*
 - [ ] `relic-wakes` What sits in your charm slot happens twice here. *Might fit: A place of pilgrimage, a field of standing crosses.*
 
-**Body and mending**
+**Health and mending**
 
-- [x] `pain-counted` No healing; Body lost to enemies is counted and paid back in lasting gains at the end. *(Penitents’ stair)*
+- [x] `pain-counted` No healing; Health lost to enemies is counted and paid back in lasting gains at the end. *(Penitents’ stair)*
 - [x] `offerings-answered` Coin, blood or cards left along the way are answered in kind at the end. *(Pilgrim road)*
-- [ ] `body-toll` Each step costs 2 Body to the cold, unless you carry fire or a cloak. Every rest heals double. *Might fit: A high moor in winter, a salt desert of the far coast.*
+- [ ] `body-toll` Each step costs 2 Health to the cold, unless you carry fire or a cloak. Every rest heals double. *Might fit: A high moor in winter, a salt desert of the far coast.*
 - [ ] `time-skip` You leave healed to full, with every burden a season older: a Wound is a Scar. Every place after it is 1 level harder. *Might fit: A hill you sleep under; a long sickness in a hospice.*
 
 **The character sheet**
@@ -2998,8 +2998,8 @@ Every law mechanism used or proposed, sorted by what it touches. A ticked one is
 ### A good law
 
 - [ ] **It is one rule.** It fits the law box on a road card: two to four sentences. A second clause is allowed only if it is the other edge of the same rule.
-- [ ] **It has numbers, in the game’s scale.** Body 20 to 40, 3 Effort and 5 cards a round, a Wound at 7, a fight worth 10 to 30 coin, a bed 3, a mending 6.
-- [ ] **It changes a decision, not a total.** Name the choice the player makes differently because of it. “Enemies have 5 more Body” changes nothing they do.
+- [ ] **It has numbers, in the game’s scale.** Health 20 to 40, 3 Effort and 5 cards a round, a Wound at 7, a fight worth 10 to 30 coin, a bed 3, a mending 6.
+- [ ] **It changes a decision, not a total.** Name the choice the player makes differently because of it. “Enemies have 5 more Health” changes nothing they do.
 - [ ] **It reads differently for different characters.** At least one attribute, trait, piece of gear, follower or kind of deck is better off, and one worse off. Put the sentence in `lawNote`.
 - [ ] **It can be seen coming.** The road card’s hint tells its direction without numbers, so that taking the road is a choice.
 - [ ] **It is not already in use.** Not on the ticked list, and not a ticked mechanism with different numbers.

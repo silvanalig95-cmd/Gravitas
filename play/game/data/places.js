@@ -97,7 +97,10 @@ const PLACES = {
   ],
   "wayout": [
    "reeves-champion",
-   "thieftaker"
+   "thieftaker",
+   "headsman",
+   "tourney",
+   "trialchampion"
   ],
   "wayoutAt": "The Way Out",
   "parting": {
@@ -203,7 +206,8 @@ const PLACES = {
    "deacon",
    "flayedprior",
    "palesaint",
-   "weepingsaint"
+   "weepingsaint",
+   "finder"
   ],
   "wayoutAt": "The Shrine Steps",
   "parting": {
@@ -307,7 +311,8 @@ const PLACES = {
   "wayout": [
    "hedgeknight",
    "oathbreaker",
-   "ashenhost"
+   "ashenhost",
+   "creditor"
   ],
   "wayoutAt": "The Last Milestone",
   "parting": {
@@ -403,7 +408,8 @@ const PLACES = {
   "wayout": [
    "cult-hierophant",
    "mirror",
-   "nightmother"
+   "nightmother",
+   "lastlord"
   ],
   "wayoutAt": "The Centre",
   "parting": {
@@ -497,7 +503,8 @@ const PLACES = {
   ],
   "wayout": [
    "hedgeknight",
-   "drunkknight"
+   "drunkknight",
+   "the-host"
   ],
   "wayoutAt": "The Far Stone",
   "parting": {
@@ -681,7 +688,8 @@ const PLACES = {
    "men-at-arms",
    "crossbowmen",
    "deserter",
-   "lostsoldier"
+   "lostsoldier",
+   "fletcher"
   ],
   "wayout": [
    "captain",
@@ -865,13 +873,16 @@ const PLACES = {
    "deserter",
    "crossbowmen",
    "men-at-arms",
-   "plaguecart"
+   "plaguecart",
+   "fletcher"
   ],
   "wayout": [
    "hedgeknight",
    "oathbreaker",
    "captain",
-   "ashenhost"
+   "ashenhost",
+   "fallen-paladin",
+   "hollowking"
   ],
   "wayoutAt": "The Hill of the Standard",
   "parting": {

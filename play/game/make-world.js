@@ -10,12 +10,15 @@ const out = path.join(__dirname, 'data', 'world-map.js');
 
 // ---- what is written by hand on a continent, by its seed ----
 // The generator gives the ground, the ways, and the first names. What the world draft decides on top of that stands here, so that a new bake of the
-// same seed gives the same map. Nothing here moves a site, a way, or a border: names, and who holds which seat.
+// same seed gives the same map. Nothing here moves a site, a way, or a border: names, who holds which seat, and who the people and the rivals of a realm are.
 //   names   { sites, lands, realms, rulers }, each { id: [the name the generator gave, the name on the map] }. The old name is checked, so that a
 //           change to the generator that deals other names is noticed.
 //   lords   the lords with a seat of their own (design/world/NAMES.md, section 2): [enemy, [seat]]. The lord holds that seat in every run and is met
 //           nowhere else. With two seats, each run deals which one it is. An enemy that is not in the build yet may stand here: until it is, the
 //           seat is dealt like any other.
+//   people  { realm: [enemies] }, the enemies who are the people of a realm (LORE.md, section 3), ordinary and stronger ones. land.js deals about 1 fight
+//           in 3 of the realm from them. An enemy that is not in the build is left out. A realm needs one of each role at least.
+//   rivals  [realm, realm], the pairs that pull against each other (LORE.md, appendix B1). run.js: favour with one costs favour with the other.
 const HAND = { 14: {
   names: {
     realms: { 1: ['the Free Towns of Marrowric', 'the League of Lychbridge'] },
@@ -38,12 +41,26 @@ const HAND = { 14: {
     ['choirbelow', [1384]],       // Cragseam
     ['bone-saint', [266]],        // Stag Undercroft
     ['barrowking', [13]],         // the Winter Minster
+    ['trialchampion', [1247]],    // Oakgarth
+    ['lastlord', [2194]],         // the Iron Ring
     // in the catalogue and not in the build yet
-    ['trialchampion', [1247]], ['lastlord', [2194]], ['pilgrimage', [2252]], ['bog-witch', [475]] ] } };   // Oakgarth, Iron Ring, Eagle Priory, Heronhithe. (The Hollow King of High Hall is not here: the Revenant Knight holds that seat)
+    ['pilgrimage', [2252]], ['bog-witch', [475]] ],   // Eagle Priory, Heronhithe. (The Hollow King of High Hall is not here: the Revenant Knight holds that seat)
+  people: {
+    0: ['tollmen', 'bailiffs', 'taxfarmer', 'men-at-arms', 'crossbowmen', 'deserter'],   // Sorrowric: a toll on each road, the men who bought it, the soldiers it pays, and those it has not paid
+    1: ['tollmen', 'bailiffs', 'knifeman', 'cutpurses', 'fletcher'],            // the League: a chain across each road, debts collected, what a rich town draws, and the shot it hires
+    2: ['sergeant', 'levy', 'deserter', 'crossbowmen'],                         // Yarrowmark: three garrisons, and a levy that was called for forty days
+    3: ['lostsoldier', 'pitfighter', 'men-at-arms', 'poacher', 'footpad'],      // Aldricmark: the old king’s posted men, farmland, and garrisons that live by robbing
+    4: ['flagellants', 'hangedmen', 'resurrection', 'madhermit', 'deserter'],   // Brockmere: a realm put out of the Church, where nobody may be buried
+    5: ['flagellants', 'greysister', 'preacher', 'relic-thief', 'men-at-arms'], // the See: penitents, sisters, relic-sellers, and the bishop’s own army
+    6: ['wight', 'hangedmen', 'grave-bride', 'drowned', 'fenlights'],           // the Barrow Realm: the dead
+    7: ['reavers', 'tollmen', 'deserter', 'knifeman'] },                        // the Reaver Coast: Osric’s crews, his toll at Fen Crossing, and captains who take land without him
+  rivals: [[0, 2], [0, 3], [0, 7], [4, 5], [5, 1], [5, 6]] } };
 // HAND written onto a continent the generator made
 function byHand(G) { const H = HAND[G.seed]; if (!H) return G; const wrong = [], put = (list, what, names) => { for (const id in names || {}) { const o = list[id], [was, now] = names[id]; if (!o || o[what] !== was) wrong.push(`${id} is ${o ? o[what] : 'missing'}, not ${was}`); else o[what] = now; } };
   put(G.sites, 'name', H.names.sites); put(G.lands, 'name', H.names.lands); put(G.realms, 'name', H.names.realms); put(G.realms, 'ruler', H.names.rulers);
   G.lords = H.lords.map(([foe, seats]) => ({ foe, seats: seats.slice() })); for (const f of G.lords) for (const v of f.seats) if (!G.sites[v] || G.sites[v].kind !== 'lord') wrong.push(`${v} is not a seat, and ${f.foe} should hold it`);
+  for (const id in H.people || {}) { if (!G.realms[id]) wrong.push(id + ' is no realm, and has people'); else G.realms[id].people = H.people[id].slice(); }
+  for (const [a, b] of H.rivals || []) { if (!G.realms[a] || !G.realms[b] || a === b) wrong.push(`${a} and ${b} cannot be rivals`); else { G.realms[a].rivals.push(b); G.realms[b].rivals.push(a); } } for (const r of G.realms) r.rivals.sort((a, b) => a - b);
   if (wrong.length) throw new Error('HAND does not fit the continent of seed ' + G.seed + ': ' + wrong.join('; ')); return G; }
 // the continent of a seed as it is baked
 const continent = (seed, o) => byHand(World.make(seed, o));

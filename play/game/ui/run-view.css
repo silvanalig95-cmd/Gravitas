@@ -213,6 +213,8 @@
 .facts .ic { font-size: 15px; vertical-align: -.16em; color: var(--acc); } .facts .ic.k-coin { color: var(--sym-gold); }
 .facts.ends { gap: 4px; padding-left: 14px; white-space: nowrap; border-left: 1px solid var(--line); } .facts.ends > div { display: block; } .facts.ends > div:first-child dt { color: var(--bad); } .facts.ends.good > div:first-child dt { color: var(--good); } .facts.ends > div:first-child dd, .facts.ends > div + div dt { display: none; }
 .errands { display: grid; gap: 7px; margin-top: 14px; }
+.efav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 20px; margin: 11px 0 0; font-size: 15px; line-height: 1.3; color: var(--text); } .efav .term { white-space: nowrap; } .efav .ic { font-size: 14px; vertical-align: -.14em; color: var(--acc); } .efav + .errands { margin-top: 10px; }
+.errand > .efav { grid-column: 2 / -1; margin: 0; padding-top: 7px; border-top: 1px solid var(--line); }
 .rv-sheet.board .ehead .text { max-width: none; text-wrap: pretty; } .rv-sheet.board .bfoot { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-top: 14px; } .rv-sheet.board .bfoot .erule, .rv-sheet.board .bfoot .foot { margin: 0; }
 .errands.many { gap: 5px; } .errands.many .errand { padding-top: 6px; padding-bottom: 6px; } .errands.many .errand p, .errands.many .facts dd, .errands.many .facts dd i { font-size: 14px; line-height: 1.22; } .errands.many .facts { gap: 2px; } .errands.many h4 { font-size: 14.5px; margin: 1px 0 2px; }
 .errand { display: grid; grid-template-columns: 38px minmax(0, 1.05fr) minmax(0, 1.15fr) 204px 134px 132px; gap: 15px; align-items: start; padding: 9px 14px 9px 13px; background: #181b21; border: 1px solid var(--line); border-left: 3px solid var(--accd); }
@@ -224,10 +226,10 @@
 .egive { display: grid; gap: 2px; margin-top: 7px; padding: 7px 10px; background: var(--well); border-left: 2px solid var(--badd); font-size: 14.5px; line-height: 1.32; } .egive b { color: var(--bad); } .rv .btn.quiet.bad { color: var(--bad); border-color: var(--badd); }
 .rv-journal .errands { margin-top: 4px; } .rv-journal .jnone { color: var(--muted); font-size: 16px; max-width: 70ch; }
 .rv-journal .jfoot { display: grid; grid-template-columns: 220px minmax(0, 1fr) minmax(0, 1.3fr); gap: 34px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); } .rv-journal .jfoot p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; } .rv-journal .jfoot .t-label { margin: 0 0 8px; }
-.rv-journal .jfoot section:nth-child(2) .facts > div { grid-template-columns: minmax(0, 1fr) 40px; } .rv-journal .jfoot section:nth-child(2) .facts dt { font: 400 15.5px 'Spectral', serif; letter-spacing: 0; text-transform: none; color: var(--text); }
+.rv-journal .jfoot section:nth-child(2) .facts > div { grid-template-columns: minmax(0, 1fr) 40px; } .rv-journal .jfoot section:nth-child(2) .facts dt { font: 400 15.5px 'Spectral', serif; letter-spacing: 0; text-transform: none; color: var(--text); } .rv-journal .jfoot dt i { display: block; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
 .offer .price s { color: var(--dim); } .offer .price b.good { color: var(--good); } .offer .price b.bad { color: var(--bad); }
 .tshop.board { border-left: 3px solid var(--acc); }
-.rv-sheet.cards .gives.outs { justify-content: center; }
+.rv-sheet.cards .gives.outs, .rv-sheet.cards .efav { justify-content: center; } .rv-sheet.cards .efav { max-width: 590px; margin-inline: auto; }
 /* the end of a run on the map */
 .rv-over .tally.three { grid-template-columns: repeat(3, 1fr); } .rv-over .tally.three > div { padding: 18px 22px; box-shadow: inset 0 0 0 1px var(--accd); } .rv-over .tally.three b { font-size: 44px; color: var(--acc2); } .rv-over .tally.three + .tally { margin-top: 12px; }
 .rv-title .small.old { color: #d9a69f; margin-top: 18px; } .rv-title .small.old + .small { margin-top: 6px; }

@@ -16,6 +16,8 @@
 //   in plain words of its own. status() is the line for where the player stands (the day, and whatever else the run wants said there).
 //   A law may also give { html (its text with the page's own marks, in place of text), tip (the attributes of the page's hover for its name) }.
 //   realmRows: [[label, html]] are laid under the realm: what the page has to say of it (your favour).
+//   people: html, the sentence under those rows on who the people of the realm are and how often you fight them. realmTip: the attributes of the page's hover for the
+//   realm's name, which says the same.
 // cover() → [width, height] of what the page lays over the top left corner of the map, so that no flag stands under it.
 // errands() gives the promises held as the map shows them, asked for whenever what is known is: [{ title, label (the name of the goal), left (days), late,
 //   chosen, to (the site the way ends at, or null), land (the land that is searched, or null), maybe: [sites that can hold what is searched for], way: { sites, edges } or null }].
@@ -603,8 +605,9 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
     if (!here) { if (w) h += row('The way there', `${svgGlyph('days')} ${esc(WAYSAY[w.edge.kind] || WAY[w.edge.kind] || 'A way')} · ${days(w.edge.days)}`, 'way');
       if (tone === 'foe' && key !== 'unknown' && !done) h += row('Danger', `${pips(clamp(s.danger | 0, 1, 3))} ${DANGER[clamp(s.danger | 0, 1, 3)]}`, 'd' + s.danger); if (k === 3 && s.prize != null && tone === 'foe') h += row('Prize', PRIZE[clamp(s.prize | 0, 0, 4)], 'p' + s.prize); }
     if (D.rows) for (const r of D.rows) h += row(esc(r[0]), r[1]);
-    h += row('Land', esc(cap(landName)) + (landKind ? ` <i>${esc(landKind)}</i>` : '')) + row('Realm', R ? esc(cap(D.realm || R.name)) + (R.ruler ? ` <i>${esc(R.ruler)}</i>` : '') : 'No lord’s land');
+    h += row('Land', esc(cap(landName)) + (landKind ? ` <i>${esc(landKind)}</i>` : '')) + row('Realm', R ? `<span class="mv-realm${D.realmTip ? ' term' : ''}"${D.realmTip || ''}>${esc(cap(D.realm || R.name))}</span>` + (R.ruler ? ` <i>${esc(R.ruler)}</i>` : '') : 'No lord’s land');
     if (D.realmRows) for (const r of D.realmRows) h += row(r[0], r[1]);
+    if (D.people) h += `<p class="mv-people">${D.people}</p>`;
     if (D.law) h += `<div class="mv-law"><div class="t-label">The law of the land</div><b><span${D.law.tip ? ` class="term"${D.law.tip}` : ''}>${esc(D.law.name)}</span></b>${D.law.html || `<p>${esc(D.law.text)}</p>`}</div>`;
     if (D.holds && D.holds.length && !here) h += `<div class="mv-holds"><div class="t-label">What it holds</div>${D.holds.map(x => `<div class="${x.good ? 'good' : ''}"><b>${esc(x.name)}</b><span>${esc(x.text || '')}</span></div>`).join('')}</div>`;
     if (D.notes) h += D.notes.map(x => `<div class="mv-note ${x.good ? 'good' : x.bad ? 'bad' : ''}">${x.html || esc(x.text)}</div>`).join('');

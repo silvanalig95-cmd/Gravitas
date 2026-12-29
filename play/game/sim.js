@@ -57,14 +57,14 @@ function branches(S, e) { const q = e[1], neg = typeof q === 'string' && q[0] ==
 const amount = (S, c, n) => { if (!Array.isArray(n)) return n; if (n[1] === 'played' || n[1] === 'attacks') return (n[0] || 0) + n[2]; try { return X.num(S, n, 'foe', c); } catch (x) { return 1; } };
 function threatens(S, c, fx) { const F = S.fight; return (fx || []).some(e => { const k = e[0];
   if (k === 'hit') return amount(S, c, e[1]) + F.foe.bonus + (F.foe.hitMod || 0) > 0; if (k === 'coin') return S.me.coin > 0; if (k === 'drawNext' || k === 'effortNext') return e[1] < 0; if (k === 'nerve') return e[1] < 0 && S.me.nerve > 0;
-  if (k === 'burden' || k === 'hex' || k === 'bleed' || k === 'doom' || k === 'weak') return true; if (k === 'again') return F.discard.some(d => X.def(d).type === e[1]);
+  if (k === 'burden' || k === 'hex' || k === 'bleed' || k === 'doom' || k === 'weak' || k === 'toll') return true; if (k === 'again') return F.discard.some(d => X.def(d).type === e[1]);
   if (k === 'chance') return threatens(S, c, e[2]) || threatens(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => threatens(S, c, b)); return false; }); }
 const COUNTS = {};   // enemy → does any card it can play count the counted cards (so that a counted card is a set-up)?
 function countsRage(id) { if (id in COUNTS) return COUNTS[id]; const D = X.FOES[id] || {}, ids = new Set([].concat(D.hand || [], (D.deck || []).map(d => d[0]), (D.adds || []).map(a => a[1]), (D.turnFx || []).filter(e => e[0] === 'addCard').map(e => e[1])));
   for (const c of [...ids]) { let w = (X.CARDS[c] || {}).wind, n = 0; while (w && !ids.has(w) && n++ < 6) { ids.add(w); w = (X.CARDS[w] || {}).wind; } }
   return COUNTS[id] = [...ids].some(c => { const s = JSON.stringify((X.CARDS[c] || {}).fx || []); return /\["hit",\[-?\d+,"rage"/.test(s) || /\{"rage":/.test(s.replace(/\["if",\{"rage":1\},\[\]/g, '')); }); }
 function setsUp(S, c, fx) { const F = S.fight, f = F.foe, D = X.FOES[f.id] || {}; return (fx || []).some(e => { const k = e[0];
-  if (k === 'bonus') return e[1] > 0; if (k === 'pace') return e[1] > 0; if (k === 'rage') return countsRage(f.id); if (k === 'heal') return f.body < f.max; if (k === 'fear') return e[1] < 0 && f.fear > 0; if (k === 'breakNow') return true;
+  if (k === 'bonus') return e[1] > 0; if (k === 'pace') return e[1] > 0; if (k === 'rage') return countsRage(f.id); if (k === 'heal') return f.body < f.max; if (k === 'fear') return e[1] < 0 && f.fear > 0; if (k === 'calm') return f.fear > 0; if (k === 'breakNow') return true;
   if (k === 'addCard') return (X.CARDS[e[1]] || {}).type !== 'burden' && (f.pace > ((D.hand || []).length ? 1 : 0)); if (k === 'chance') return setsUp(S, c, e[2]) || setsUp(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => setsUp(S, c, b)); return false; }); }
 function roundFeel(S) { const L = S.fight.foe.shown.filter(c => !c.gone); let setup = false; for (const c of L) { const K = X.def(c); if (K.type === 'burden') continue; if (K.counter || threatens(S, c, K.fx)) return 'threat'; if (K.wind || setsUp(S, c, K.fx)) setup = true; } return setup ? 'setup' : 'dead'; }
 // a count of rounds by what they ask, with the longest run of dead rounds in a row inside one fight. Rounds a law of the place made idle are left out.

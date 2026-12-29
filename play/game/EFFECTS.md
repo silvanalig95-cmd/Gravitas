@@ -35,6 +35,7 @@ strike: { name: 'Strike', type: 'attack', cost: 1, tier: 0, school: 'common', te
 | `['litany', n]` `['turn', key, value]` `['power', key, n]` | See below |
 | `['if', question, [then], [else]]` `['chance', p, [won], [lost]]` | |
 | `['rage', n]` `['bonus', n]` `['pace', n]` `['addCard', id, n]` | Enemy only: rage counter; all its attacks +n for good; more cards a round; shuffle cards into its deck |
+| `['calm', n?]` `['toll', n]` | Enemy only: takes n Fear off itself, or all of it; the first attack card you play next round also costs n Nerve |
 
 `turn` keys (this round): `cap` (lose at most n Body), `spared` (a killing blow leaves 1), `untouched`, `hexOnHit`, `noHeal` (the enemy cannot heal), `noWound`, `salt` (Bleed does not halve), `blessed`.
 `power` keys (rest of the fight): `edge`, `guard` (each round), `keep` (Guard never fades), `noGuard`, `bleedOnHit`, `caltrops`, `firstAttack` (first attack costs n less), `calm` (Effort when Nerve is spent), `scar` (Body lost before a Wound), `noYield`.
@@ -54,7 +55,7 @@ poacher: { name: 'The Poacher', stage: 0, line: '…', habit: '…', body: [40, 
            deck: [['snapshot', 3], ['nock', 2], ['guard', 1]], opens: 'snapshot', yields: 'He takes half your purse.', signature: 'snapshot', trophy: 'poachersshot' }
 ```
 
-`body: [base, per level]`. Every attack gains `grow` a level. `pace` cards are drawn and shown each round; `paceAt: 3` adds one from level 3. `natures`: `dead`, `bodiless`, `fearless`, `mindless`, `serves`. `band: 3` makes three men with one Body. A boss may change once: `turnAt: .5, turnLine: '…', turnFx: [['pace', 1]]`.
+`body: [base, per level]`. Every attack gains `grow` a level. `pace` cards are drawn and shown each round; `paceAt: 3` adds one from level 3. `natures`: `dead`, `bodiless`, `fearless`, `mindless`, `serves`. `band: 3` makes three men with one Body. A boss may change once: `turnAt: .5, turnLine: '…', turnFx: [['pace', 1]]`. `forbids: ['foul']` names a kind of card (a trait) that cannot be played in its fight.
 
 If a card needs something that is not here, leave its `fx` out and add `wants: 'what the engine would need'`.
 

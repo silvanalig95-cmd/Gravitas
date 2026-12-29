@@ -290,7 +290,7 @@ Each is a line the game could show as it stands.
 1. **The premise.** Recommended: A. It decides what the twelve days are and why the dead walk, and with that every entry marked [B] or [C].
 2. **The Barrow King of the map and the Barrow-King of the game.** Done: one person. The map said “the Pale King” and now says “the Barrow King”. The game says “The Barrow-King” and gives him “The Pale Crown”. Open: whether the enemy loses the hyphen.
 3. **Who he was.** Recommended: an earl, thirty-one years dead, who still wants his rent. The other way is the old high king himself: grander, close to premise C, and Hollowness and the Grave-Bride would need new stories.
-4. **Named bosses stay in one place.** Done: fourteen bosses of the build have a fixed seat (list in `NAMES.md`, section 2), hold it in every run, and are met nowhere else. Every town of their realm knows them. The other seats are dealt anew each run. The bosses keep the names they have in the game. Open: whether they take the names of `NAMES.md` (*Harold, the Free Company’s Captain*).
+4. **Named bosses stay in one place.** Done: sixteen bosses of the build have a fixed seat (list in `NAMES.md`, section 2), hold it in every run, and are met nowhere else. Every town of their realm knows them. The other seats are dealt anew each run. The bosses keep the names they have in the game. Open: whether they take the names of `NAMES.md` (*Harold, the Free Company’s Captain*).
 5. **A name for the land, and a word for the twelfth day.** Recommended: *the Harrow*, a root the game already uses in its own names for six of the twelve kinds of land, and *tally day*, since the game has tally sticks and a tally-man. It changes the wording of rumours, errands, and the calendar on the map.
 6. **New names for some places on the map.** Done: fifteen names, in Appendix C. This book uses the new ones.
 
@@ -461,11 +461,11 @@ From the baked map (seed 14). 2,398 sites, 82 lands, 8 realms, 272 named sites. 
 
 ## Appendix B. Hooks
 
-Proposals only. Nothing here is built.
+Proposals only. Nothing here is built, except B1.
 
 ### B1. Realms that pull against each other
 
-Favour with one of a pair costs favour with the other.
+Favour with one of a pair costs favour with the other. Built: the rule stands in `play/game/MAP.md`, "Errands and favour".
 
 | Pair | Why |
 |---|---|

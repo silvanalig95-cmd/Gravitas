@@ -39,7 +39,7 @@ function mount(el, S, opts) {
   const gv = doc.createElement('div'); gv.className = 'gv'; gv.innerHTML = '<div class="gv-back"></div><div class="gv-drop"><span class="go"></span><span class="no"></span></div><div class="gv-main"></div><div class="gv-fx"></div><div class="gv-over"></div>'; el.appendChild(gv);
   const back = gv.children[0], drop = gv.children[1], main = gv.children[2], fx = gv.children[3], over = gv.children[4], q = s => main.querySelector(s), qa = s => Array.from(main.querySelectorAll(s));
   const still = !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const st = { fast: !!o.fast || still, busy: false, paused: false, run: null, over: null, sel: [], played: [], spoiled: {}, fresh: {}, peak: { round: 0, n: 0 }, pops: {}, live: new Set(), wounds: 0, P: null, cuts: [], cutsNext: [], swallow: 0, dragged: 0, drag: null, left: false, timers: [] };
+  const st = { fast: !!o.fast || still, busy: false, paused: false, run: null, over: null, sel: [], played: [], spoiled: {}, fresh: {}, peak: { round: 0, n: 0 }, pops: {}, live: new Set(), wounds: 0, P: null, cuts: [], cutsNext: [], swallow: 0, dragged: 0, drag: null, left: false, timers: [], next: null, down: null };
   let V = null, L = null;
   const hidden = () => !!(S.fight.terms && S.fight.terms.hidden);
   // The page has laid something over the fight: it said so (pause), or it put something after the fight in the same box, which then lies over it.
@@ -214,9 +214,12 @@ function mount(el, S, opts) {
       if (P.punish) add('fight', 'good', `If the enemy attacks and you lose no Health, the enemy loses ${good(P.punish)} Health`, `No Health lost: the enemy loses ${good(P.punish)}`, { h: 'An attack that fails', i: 'fight', t: [`At the end of each round in which the enemy attacked you and you lost no Health, the enemy loses ${P.punish} Health.`, P.punishWeak ? 'The enemy is then also Weakened for 2 rounds.' : null] });
       if (P.ledger) add('body', 'good', 'If you win, Health your cards cost you comes back', 'Health paid comes back if you win', { h: 'Health paid', i: 'body', t: `If you win this fight, you get back the Health your own cards cost you in it. So far: ${F.paid || 0}.` });
       if (P.noYield) add('none', '', 'You cannot yield in this fight', null, { h: 'No yielding', t: 'A card you played took away your way out. You cannot yield in this fight.' });
+      if (T.toll) add('nerve', 'bad', `Your first attack card this round also costs ${bad(T.toll)} Nerve`, `First attack: ${bad(sg(-T.toll))} Nerve`, { h: 'A price on your first attack', i: 'nerve', t: [`The first Attack card you play this round costs ${T.toll} Nerve beside its Effort.`, S.me.nerve < T.toll ? 'You have no Nerve for it, so you can play no Attack card this round.' : null].filter(Boolean) });
+      { const no = (D.forbids || []).filter(k => deckHas(Kd => X.has(Kd, k))).map(k => K.TRAIT[k] || k).join(' or '); if (no) add('none', 'bad', `You cannot play ${no} cards in this fight`, `No ${no} cards`, { h: `No ${no} cards`, t: `This fight is fought by rules. ${no} cards stay in your hand.` }); }
       // the round to come
       if (N.effort < 0) add('effort', 'bad', `Winded: next round you have ${bad(-N.effort)} less Effort`, `Winded: ${bad(sg(N.effort))} Effort next round`, { h: 'You are Winded', i: 'effort', t: [`Next round you have ${-N.effort} less Effort.`, G('winded')] });
       if (N.effort > 0) add('effort', 'good', `Next round you have ${good(N.effort)} more Effort`, `Next round: ${good(sg(N.effort))} Effort`, { h: 'Next round', i: 'effort', t: `Next round you have ${N.effort} more Effort.` });
+      if (N.toll) add('nerve', 'bad', `Next round your first attack card also costs ${bad(N.toll)} Nerve`, `Next round, first attack: ${bad(sg(-N.toll))} Nerve`, { h: 'A price on your first attack', i: 'nerve', t: `The first Attack card you play next round costs ${N.toll} Nerve beside its Effort.` });
       if (N.draw < 0) add('card', 'bad', `Crowded: next round you draw ${bad(-N.draw)} ${-N.draw === 1 ? 'card' : 'cards'} fewer`, `Crowded: ${bad(sg(N.draw))} ${-N.draw === 1 ? 'card' : 'cards'} next round`, { h: 'You are Crowded', i: 'card', t: [`Next round you draw ${plural(-N.draw, 'card')} fewer.`, G('crowded')] });
       if (N.draw > 0) add('card', 'good', `Next round you draw ${good(N.draw)} more ${N.draw === 1 ? 'card' : 'cards'}`, `Next round: ${good(sg(N.draw))} ${N.draw === 1 ? 'card' : 'cards'}`, { h: 'Next round', i: 'card', t: `Next round you draw ${plural(N.draw, 'card')} more.` });
       if (N.guard) add('guard', 'good', `Next round you begin with ${good(N.guard)} more Guard`, `Next round: ${good(sg(N.guard))} Guard`, { h: 'Next round', i: 'guard', t: `You have ${N.guard} more Guard when the next round begins.` });
@@ -317,6 +320,8 @@ function mount(el, S, opts) {
         case 'effortNext': if (e[1] < 0) add('effort', `−${-e[1]} Effort next round`, 'bad', { word: 'winded' }); break;
         case 'drawNext': if (e[1] < 0) add('card', `${plural(-e[1], 'card')} fewer next round`, 'bad', { note: `Next round you draw ${plural(-e[1], 'card')} fewer.` }); break;
         case 'nerve': if (e[1] < 0) add('nerve', `−${-e[1]} Nerve`, 'bad', { word: 'nerve' }); break;
+        case 'toll': add('nerve', `−${e[1]} Nerve for your first attack next round`, 'bad', { word: 'nerve' }); break;
+        case 'calm': if (S.fight.foe.fear > 0) add('fear', `The enemy −${e[1] == null ? S.fight.foe.fear : Math.min(S.fight.foe.fear, n)} Fear`, 'foe', { word: 'fear' }); break;
         case 'doom': add('skull', `${e[2]} Doom in ${plural(e[1], 'round')}`, 'bad', { word: 'doom' }); break;
         case 'breakGuard': add('guard', e[1] == null ? 'Your Guard is broken' : `−${e[1]} Guard`, 'bad', { note: e[1] == null ? 'You lose all the Guard you have.' : `You lose ${e[1]} of the Guard you have.` }); break;
         case 'guard': if (n > 0) add('guard', `The enemy +${n} Guard`, 'foe', { note: 'The enemy gained this Guard when the card was shown. It is counted in the enemy’s Guard.' }); break;
@@ -528,7 +533,8 @@ function mount(el, S, opts) {
     return R; }
   async function flow(fn, turning) { if (st.busy) return; st.busy = true; st.over = null; gv.classList.add('busy'); gv.classList.toggle('turning', !!turning); K.tip.off = true; const R = st.run = Runner();
     try { await fn(R); } catch (e) { if (root.console) root.console.error(e); }
-    fx.querySelectorAll('.fly:not(.late), .ring').forEach(n => n.remove()); st.run = null; st.busy = false; gv.classList.remove('busy', 'turning'); K.tip.off = false; if (gv.isConnected) render(); }
+    fx.querySelectorAll('.fly:not(.late), .ring').forEach(n => n.remove()); st.run = null; st.busy = false; gv.classList.remove('busy', 'turning'); K.tip.off = false; if (gv.isConnected) render();
+    const go = st.next; st.next = null; if (go && gv.isConnected && !S.fight.done && !S.fight.ask && !st.over && !st.paused) go(); }
   // a number or a word that lifts off a place on the screen
   function pop(html, cls, p, opt) { if (st.fast || (st.run && st.run.skip)) return; opt = opt || {}; const n = st.pops[p.k] = (st.pops[p.k] || 0) + 1, d = doc.createElement('div'); d.className = 'pop ' + cls; d.innerHTML = html; d.style.left = p.x + 'px'; d.style.top = p.y + ((n - 1) % 4) * 32 + 'px'; fx.appendChild(d);
     const rise = opt.rise || 60, a = d.animate([{ transform: 'translateY(12px) scale(.6)', opacity: 0 }, { transform: 'translateY(-6px) scale(1.14)', opacity: 1, offset: .15 }, { transform: `translateY(${-rise * .55}px) scale(1)`, opacity: 1, offset: .7 }, { transform: `translateY(${-rise}px) scale(1)`, opacity: 0 }], { duration: opt.ms || 1050, easing: 'ease-out' });
@@ -702,7 +708,7 @@ function mount(el, S, opts) {
   function moveDrag() { const d = st.drag; if (!d) return; d.raf = 0; const dx = (d.x - d.x0) / L.z, dy = (d.y - d.y0) / L.z; d.cw.style.transform = `translate(${d.tx + dx}px, ${d.ty + dy}px) scale(${d.s})`;
     const y = (d.y - d.b.top) / L.z, x = (d.x - d.b.left) / L.z, over = y < L.top - 8 && y > 0 && x > 0 && x < L.W && dy < -44; if (over !== d.over) { d.over = over; drop.classList.toggle('over', over); } }
   const onMove = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; d.x = e.clientX; d.y = e.clientY; if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 7) return; lift(); } e.preventDefault(); if (!d.raf) d.raf = root.requestAnimationFrame(moveDrag); };
-  const onUp = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; if (d.on) { if (d.raf) { root.cancelAnimationFrame(d.raf); moveDrag(); } st.dragged = now(); } endDrag(d.on && d.over); };
+  const onUp = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; if (d.on) { if (d.raf) { root.cancelAnimationFrame(d.raf); moveDrag(); } st.dragged = now(); } endDrag(d.on && d.over); if (d.tap && !d.on) { st.swallow = now(); playCard(d.uid); } };
   const onCancel = e => { const d = st.drag; if (d && e.pointerId === d.id) endDrag(false); };
   // play: it was let go over the field. at_once: without the way back (the screen is about to be drawn again).
   function endDrag(play, at_once) { const d = st.drag; if (!d) return; st.drag = null; root.removeEventListener('pointermove', onMove, true); root.removeEventListener('pointerup', onUp, true); root.removeEventListener('pointercancel', onCancel, true); if (d.raf) root.cancelAnimationFrame(d.raf);
@@ -713,15 +719,23 @@ function mount(el, S, opts) {
     d.slot.classList.add('back'); d.cw.style.transition = `transform .2s ${EASE}`; d.cw.style.transform = ''; st.timers.push(setTimeout(() => { home(); if (play && !d.can && gv.isConnected && !st.busy) refuse(d.uid); }, 210)); }
 
   // ------------------------------------------------------------------------------------------------ listening
-  // a press while something plays skips it, and the click that belongs to that press does nothing else
-  const onDown = e => { if (st.paused) return; if (st.busy && st.run) { st.swallow = now(); st.run.stop(); e.preventDefault(); e.stopPropagation(); return; } st.swallow = 0;
+  // A press while something plays skips it. While your own card is flying the press also counts: the next card is played or picked up, the round
+  // ends. While the enemy plays it only skips, so that no round ends by accident. The click that belongs to the press does nothing else. The
+  // second press of a double click only skips as well: the card beside the one just played has slid under the pointer by then.
+  const own = () => !gv.classList.contains('turning') && !S.fight.done;
+  function press(e, uid) { let up = null; const seen = v => { if (v.pointerId === e.pointerId) { up = v; root.removeEventListener('pointerup', seen, true); } }; root.addEventListener('pointerup', seen, true);
+    st.next = () => { root.removeEventListener('pointerup', seen, true); if (up) { if (Math.hypot(up.clientX - e.clientX, up.clientY - e.clientY) < 12) playCard(uid); return; } const s = slotOf(uid); if (s) { startDrag(e, s); if (st.drag) st.drag.tap = true; } }; }
+  const onDown = e => { if (st.paused) return; const was = st.down, twice = was && now() - was.t < 320 && Math.hypot(e.clientX - was.x, e.clientY - was.y) < 10; st.down = { t: now(), x: e.clientX, y: e.clientY };
+    if (st.busy && st.run) { st.swallow = now(); st.next = null; if (own() && !twice && e.button === 0) { const s = e.target.closest('.slot'), d = e.target.closest('[data-do]'), what = d && !d.disabled && d.dataset.do; if (s) press(e, +s.dataset.uid); else if (what) st.next = () => act(what); }
+      st.run.stop(); e.preventDefault(); e.stopPropagation(); return; } st.swallow = 0;
     const s = e.target.closest && e.target.closest('.slot'); if (s && e.button === 0 && !st.drag && !st.over && !S.fight.done && !S.fight.ask && main.contains(s)) startDrag(e, s); };
   const onClick = e => { if (st.paused) return; if (st.swallow) { const late = now() - st.swallow > 700; st.swallow = 0; if (!late) { e.preventDefault(); e.stopPropagation(); return; } } if (st.dragged) { const late = now() - st.dragged > 500; st.dragged = 0; if (!late) { e.preventDefault(); e.stopPropagation(); return; } }
     if (st.busy) return; const t = e.target, d = t.closest('[data-do]'); if (d) { if (!d.disabled) act(d.dataset.do); return; }
     if (st.over) { const cl = t.closest('[data-close]'); if (cl && st.over !== 'end' && (cl.dataset.close !== 'veil' || t === cl)) { st.over = null; renderOver(); } return; } const s = t.closest('.slot'); if (s) playCard(+s.dataset.uid); };
   const onKey = e => { if (!gv.isConnected || covered() || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || '')) return;
     if (st.drag && st.drag.on) { if (e.key === 'Escape') endDrag(false); e.preventDefault(); return; }
-    if (st.busy) { if (st.run && (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape')) { st.run.stop(); e.preventDefault(); } return; }
+    if (st.busy) { const skip = e.key === ' ' || e.key === 'Enter' || e.key === 'Escape', c = own() && /^[1-9]$/.test(e.key) && S.fight.hand[+e.key - 1]; if (!st.run || !(skip || c)) return; e.preventDefault(); if (e.repeat) return;
+      st.next = c ? () => playCard(c.uid) : e.key === ' ' && own() ? endRound : null; st.run.stop(); return; }
     if (st.over) { if ((e.key === 'Escape' || (st.over === 'foedeck' && (e.key === 'e' || e.key === 'E'))) && st.over !== 'end') { st.over = null; renderOver(); } return; }
     if (/^[1-9]$/.test(e.key)) { const c = S.fight.hand[+e.key - 1]; if (c) playCard(c.uid); } else if (e.key === ' ' && !e.repeat) { e.preventDefault(); endRound(); } else if (e.key === 'e' || e.key === 'E') { e.preventDefault(); act('foedeck'); } else if (e.key === 'n' || e.key === 'N') nerve(); else if ((e.key === 'c' || e.key === 'C') && o.onCharacter) { e.preventDefault(); character(); } };
   let sizing = 0; const onSize = () => { clearTimeout(sizing); sizing = setTimeout(() => { if (!gv.isConnected) return; if (st.busy && st.run) st.run.stop(); else render(); }, 90); };

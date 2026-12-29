@@ -4,12 +4,13 @@
 //   Land.deal(W, site, DATA)     what the site holds, as plain data that can be saved and shown
 //   Land.law(W, site, DATA)      the law of the land the site lies in: { kind, name, text, short }
 //   Land.summary(W, land, DATA)  what is typical of a land, in plain words for the map's panel
+//   Land.people(W, realm, DATA)  the enemies who are the people of a realm
 //   Land.sorts                   which service is of which sort (healer, rest, smith, trader, trainer, shrine)
 //
 // A land is what a place used to be: it has one of the twelve kinds of DATA.places, and with the kind its law, its enemies, its lord, its
 // events, and its services. Everything a site holds is drawn from the kind of its land and from what the map says of the site (sub, level,
 // danger, prize, biome), by a draw seeded with site.seed alone. So the same site always holds the same thing, and the map can show a known
-// site exactly as it will be when the player arrives.
+// site exactly as it will be when the player arrives. The realm adds one thing: about 1 ordinary or stronger fight in 3 is against its own people.
 // Two things look past the site's own seed, to the other sites of its land:
 //   an event  The sites of a land are dealt their events in the order of their ids, and an event already dealt in that land is left out
 //             while others can still occur there, so that no event is met twice in one land.
@@ -58,11 +59,12 @@ const IN_TOWN = ['hospice', 'armourer', 'muster-field', 'farrier'];
 const ALSO_SERVICES = { garrison: ['sutler'] };
 // The enemies a kind of land has besides those its place lists (its gate and its inside), so that a run through one land does not meet the same few again
 // and again. They are ordinary enemies, stronger enemies (gatekeepers), and lords. A large land holds 10 to 17 fights and 2 or 3 stronger enemies.
-const ALSO_FIGHTS = { 'market-town': ['footpad', 'preacher', 'relic-thief'], 'old-road': ['cutpurses', 'poacher', 'preacher'], heath: ['champion', 'hedgewitch', 'wildman'], ferry: ['poacher', 'plaguecart', 'fenlights'],
+const ALSO_FIGHTS = { 'market-town': ['footpad', 'preacher', 'relic-thief'], 'old-road': ['cutpurses', 'poacher', 'preacher', 'fletcher'], heath: ['champion', 'hedgewitch', 'wildman'], ferry: ['poacher', 'plaguecart', 'fenlights'],
   garrison: ['champion', 'poacher', 'cutpurses'], mine: ['levy', 'deserter', 'fenlights'], 'ice-road': ['deserter', 'poacher'], catacomb: ['cult-acolytes', 'madhermit', 'knifeman', 'plaguecart'] };
 const ALSO_ELITES = { 'standing-stones': ['wight', 'hangedmen', 'grave-bride'], heath: ['hangedmen', 'wight'], ferry: ['reavers', 'bailiffs'], battlefield: ['sergeant', 'reavers'], 'pilgrim-road': ['tollmen'] };
 // The lords who are bound to no seat and may hold one in more than one kind of land. Without them a kind whose own lords all have a seat of their own would have none left.
-const ALSO_LORDS = { 'pilgrim-road': ['thieftaker', 'famine'], 'old-road': ['drunkknight'], 'standing-stones': ['famine'], ferry: ['drunkknight', 'oathbreaker'], garrison: ['hedgeknight', 'drunkknight', 'thieftaker'], mine: ['oathbreaker', 'thieftaker'], catacomb: ['oathbreaker', 'famine'] };
+const ALSO_LORDS = { 'market-town': ['creditor', 'finder'], 'pilgrim-road': ['thieftaker', 'famine', 'fallen-paladin'], 'old-road': ['drunkknight', 'tourney', 'the-host', 'fallen-paladin'], heath: ['tourney'], 'standing-stones': ['famine', 'creditor', 'the-host', 'hollowking'],
+  ferry: ['drunkknight', 'oathbreaker', 'creditor'], garrison: ['hedgeknight', 'drunkknight', 'thieftaker', 'headsman', 'tourney'], mine: ['oathbreaker', 'thieftaker', 'headsman'], catacomb: ['oathbreaker', 'famine', 'hollowking'], 'ice-road': ['hollowking', 'fallen-paladin'] };
 // The names a service goes by in a town, and at a site of its own where the kind of the land has no name for it. Which one is drawn from the site's seed.
 // No name stands in two rows, so that no two services of one town share one.
 const NAMES = {
@@ -86,6 +88,9 @@ const TIER_W = [5, 3, 1.5, .7, .25];                                            
 const GRADE = [{ tier: [0, 1], coin: 10 }, { tier: [0, 2], coin: 16 }, { tier: [1, 2], coin: 24 }, { tier: [1, 3], coin: 36 }, { tier: [2, 3], coin: 50 }];
 // What a cache is, by its prize: coin, a piece of gear, or a choice of cards. The better the prize, the less often it is only coin.
 const CACHE_ODDS = [{ coin: 6, gear: 1, card: 3 }, { coin: 4, gear: 3, card: 3 }, { coin: 3, gear: 4, card: 3 }, { coin: 2, gear: 4, card: 4 }, { coin: 1, gear: 5, card: 4 }];
+// How often a fight inside a realm is against the realm's own people (W.realms[].people, written by hand in make-world.js), ordinary and stronger fights alike.
+// Where the land's own enemies are already of them so often or oftener, nothing is changed. A lord, a crossing, and a land held by one enemy have no part in it.
+const PEOPLE = 1 / 3;
 // How often a condition (DATA.terms) lies on a fight, by the site's danger 1, 2, 3. A lord's fight carries none: the law of the land has its own for it.
 const TERM_ODDS = { fight: [0, 0, .25, .6], elite: [0, 0, 0, .35] };
 // A toll in coin: 6, 2 more for each level, 2 more for each point of danger.
@@ -173,8 +178,9 @@ function groundOf(site) { const b = site.biome, name = typeof b === 'number' ? (
 // everything about a site that a deal asks for
 function context(W, site, DATA) { const T = read(DATA), land = landOf(W, site), kind = land && T.kinds[land.kind] ? land.kind : null, K = T.kinds[kind || T.spare], level = Math.max(0, site.level | 0);
   return { W, site, DATA, T, land, K, P: DATA.places[K.kind], seed: seedOf(site), level, band: band(level), danger: Math.max(1, Math.min(3, site.danger == null ? 1 : site.danger | 0)), prize: Math.max(0, Math.min(4, site.prize | 0)), ground: groundOf(site), law: kind ? lawOf(DATA, kind) : null }; }
-// the enemies of a list that may stand here: a late-only enemy stands only where the land is late
-const here = (c, ids) => { const now = ids.filter(id => !c.DATA.foes[id].lateOnly || c.band === 'late'); return now.length ? now : ids; };
+// the enemies of a list that may stand here: a late-only enemy stands only where the land is late, and one that is not early nowhere that is early
+const stands = (c, id) => { const E = c.DATA.foes[id]; return E.lateOnly ? c.band === 'late' : !E.notEarly || c.band !== 'early'; };
+const here = (c, ids) => { const now = ids.filter(id => stands(c, id)); return now.length ? now : ids; };
 
 // ---- settling: what chance would decide on arrival is decided now, so that it can be shown ----
 // Gear is named, and "one of this place" becomes a named enemy. Cards are not named: which cards a character is offered depends on the schools
@@ -193,7 +199,14 @@ function settle(c, fx, r, foe) { const out = [];
 const fights = fx => (fx || []).some(e => e[0] === 'fight' || (e[0] === 'chance' && (fights(e[2]) || fights(e[3]))) || (e[0] === 'test' && (fights(e[3]) || fights(e[4]))) || (e[0] === 'pick' && e[1].some(o => fights(o.fx))));
 
 // ---- fights ----
-// role: 'fight' an ordinary enemy of the land, 'elite' one of its gatekeepers, 'lord' the land's lord. In a land held by one enemy all three are that enemy.
+// The people of a realm who are in the build, in the order they are written: the ordinary ones, the stronger ones ('elite'), or both. realm: its index in W.realms, or -1.
+function people(W, realm, DATA, role) { const R = ((W || {}).realms || [])[realm], F = DATA.foes || {}, want = { fight: 'ordinary', elite: 'gatekeeper' };
+  return ((R && R.people) || []).filter(id => F[id] && (role ? F[id].role === want[role] : F[id].role !== 'boss')); }
+// The enemy of the realm who stands at this site in place of `foe`, the one its land dealt, or null. The draw is its own, so that the condition and the ground of the fight stay
+// what they were. `pool` is what the land deals from: the draw makes up only what the land's own enemies lack of 1 in 3.
+function peopleAt(c, role, pool) { const land = c.land, own = c.K.one || !land ? [] : people(c.W, c.site.realm == null ? land.realm : c.site.realm, c.DATA, role).filter(id => stands(c, id)); if (!own.length) return null;
+  const has = pool.filter(id => own.includes(id)).length / (pool.length || 1), r = draw(c.seed, 'people'); return has < PEOPLE && r() < (PEOPLE - has) / (1 - has) ? pick(r, own) : null; }
+// role: 'fight' an ordinary enemy of the land or of its realm, 'elite' one of its gatekeepers, 'lord' the land's lord. In a land held by one enemy all three are that enemy.
 // the lord whose own seat a site is, or null: { [seat]: enemy } of the world, as far as the enemy is in the data
 const seated = c => { const id = ((c.W || {}).lords || {})[c.site.id]; return id && c.DATA.foes[id] && own(c) ? id : null; };
 const lordsGround = c => { const first = own(c) && world(c.W).lands.get(c.site.land).find(s => s.kind === 'lord'); return first && first.id !== c.site.id ? context(c.W, first, c.DATA) : c; };   // every stronghold of a land is its one lord's
@@ -204,7 +217,8 @@ function lordOf(c) { const at = lordsGround(c);
   return pick(draw(at.seed, 'lord'), here(at, free.length ? free : at.K.lord)); }
 function fight(c, role) { const K = c.K, F = c.DATA.foes, r = draw(c.seed, role), P = c.P; let pool = role === 'lord' ? K.lord : role === 'elite' ? K.elite : K.fight, up = role === 'elite' && !K.one ? 1 : 0;
   if (!pool.length) { pool = role === 'elite' ? K.fight : K.elite.length ? K.elite : K.lord; if (role === 'elite') up = 2; }   // a kind with no enemy of the role: one of its others, and for an elite 2 levels stronger
-  const foe = role === 'lord' ? lordOf(c) : pick(r, here(c, pool)), E = F[foe], odds = (TERM_ODDS[role] || [])[c.danger] || 0, terms = K.one ? [] : c.T.terms[K.family] || [];
+  let foe = role === 'lord' ? lordOf(c) : pick(r, here(c, pool)); const his = role === 'lord' ? null : peopleAt(c, role, here(c, pool)); if (his) { foe = his; if (up) up = 1; }
+  const E = F[foe], odds = (TERM_ODDS[role] || [])[c.danger] || 0, terms = K.one ? [] : c.T.terms[K.family] || [];
   const term = terms.length && r() < odds ? pick(r, terms) : null, grounds = role === 'lord' ? [P.wayoutAt] : role === 'elite' ? [P.gateAt] : (P.fightsAt || []).length ? P.fightsAt : [P.gateAt];
   const holds = role === 'lord' ? `A fight against ${E.name}, the lord of this land.` : role === 'elite' && up ? `A fight against ${E.name}, a stronger enemy of this land. The enemy is ${plural(up, 'level')} above the others. A win pays more coin and offers better cards.` : `A fight against ${E.name}.`;
   const called = role === 'lord' ? calledOf(c, E) : null;
@@ -304,7 +318,7 @@ function law(W, site, DATA) { return context(W, site, DATA).law; }
 // What is typical of a land, in plain words. `land` is a land of W.lands or its id. It returns
 //   { land, name, kind, kindName, line, law, foes, elites, lord, services, towns, lines: [{ k, text }], text }
 // foes, elites: the enemies of the kind. lord: the enemy at the land's stronghold, or null. services: how many sites of the land hold each
-// sort. towns: how many towns of each size. `lines` are sentences for the panel, one thing each: kind, law, foes, elites, lord, services,
+// sort. towns: how many towns of each size. `lines` are sentences for the panel, one thing each: kind, law, foes, elites, people (of its realm), lord, services,
 // missing, towns. What the land holds is counted from its sites as they are, so the run decides which lines the player is shown.
 function summary(W, land, DATA) { const T = read(DATA); if (typeof land !== 'object' || !land) land = landOf(W, { land }) || { id: land, kind: null, name: null };
   const K = T.kinds[land.kind] || T.kinds[T.spare], P = DATA.places[K.kind], F = DATA.foes, L = lawOf(DATA, K.kind), mine = world(W).lands.get(land.id) || [], names = ids => ids.map(id => F[id].name);
@@ -316,6 +330,7 @@ function summary(W, land, DATA) { const T = read(DATA); if (typeof land !== 'obj
   if (K.one) say('foes', `Every fight in this land is against ${F[K.one].name}.`);
   else { if (K.fight.length) say('foes', `The enemies of this land are ${list(names(K.fight))}.`);
     if (K.elite.length) say('elites', `${K.elite.length === 1 ? 'The stronger enemy of this land is' : 'The stronger enemies of this land are'} ${list(names(K.elite))}. A stronger enemy is 1 level above the others. A win against a stronger enemy pays more coin and offers better cards.`); }
+  const his = K.one ? [] : people(W, land.realm, DATA); if (his.length) say('people', `About 1 fight in 3 in this realm is against its own people: ${list(names(his))}.`);
   say('lord', lord ? `The lord of this land is ${F[lord].name}.` : 'This land has no lord.');
   if (found.length) say('services', `In this land you can find ${list(found.map(s => services[s] === 1 ? SORT_WORDS[s][0] : `${services[s]} ${SORT_WORDS[s][1]}`))}.`);
   if (missing.length) say('missing', `This land has ${list(missing.map(s => 'no ' + SORT_WORDS[s][0].replace(/^an? /, '')))}.`);
@@ -328,6 +343,6 @@ function kind(DATA, id) { const K = read(DATA).kinds[id]; if (!K) return null; c
 // The events that may be dealt to a site, with how likely each is: [{ id, w }]. group: 'door', 'unknown', or nothing for both.
 function events(W, site, DATA, group) { return eventPool(context(W, site, DATA), group || null, 0).map(x => ({ id: x.e.id, w: x.w })); }
 
-const api = { deal, law, summary, sorts, SORTS, COMMON, sortOf: (DATA, id) => read(DATA).sortOf[id] || null, offersOf, kind, events, band, pays, biomes: BIOMES, LATE, RARITY, GRADE, CACHE_ODDS, TERM_ODDS, TOLL, GUARDS, OWN, IN_TOWN, TOWN_EVENT, GROUND, OUTBACK, NAMES, ALSO_SERVICES, ALSO_FIGHTS, ALSO_ELITES, ALSO_LORDS };
+const api = { deal, law, summary, sorts, SORTS, COMMON, sortOf: (DATA, id) => read(DATA).sortOf[id] || null, offersOf, kind, people, events, band, pays, biomes: BIOMES, LATE, RARITY, GRADE, CACHE_ODDS, TERM_ODDS, PEOPLE, TOLL, GUARDS, OWN, IN_TOWN, TOWN_EVENT, GROUND, OUTBACK, NAMES, ALSO_SERVICES, ALSO_FIGHTS, ALSO_ELITES, ALSO_LORDS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Land = api;
 })(typeof self !== 'undefined' ? self : this);

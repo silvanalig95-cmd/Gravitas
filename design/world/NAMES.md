@@ -180,13 +180,13 @@ A named person has to be found where the rumours say. These bosses hold the seat
 | The Choir of Saint Hild’s | Cragseam (1384) | mine | yes |
 | Saint Werburh, the Bone-Saint | Stag Undercroft (266) | catacomb | yes |
 | Cenric, the Barrow-King | The Winter Minster (13) | catacomb | yes |
-| Wigmund, the King’s Champion | Oakgarth (1247) | market town | catalogue only |
-| Ormund, the Hollow King | High Hall (1278) | fallen hall | catalogue only |
-| Waltheof, the Last Lord | Iron Ring (2194) | standing stones | catalogue only |
+| Wigmund, the King’s Champion | Oakgarth (1247) | market town | yes |
+| Ormund, the Hollow King | High Hall (1278) | fallen hall | in the build without this name and without this seat |
+| Waltheof, the Last Lord | Iron Ring (2194) | standing stones | yes |
 | The Black Pilgrimage of the Way of Ashes | Eagle Priory (2252) | pilgrim road | catalogue only |
 | Tola of Heronhithe, the Bog-Witch | Heronhithe (475) | ferry | catalogue only |
 
-High Hall holds two: Ormund in the chair, once he is in the build, and Hereward at the door. Until then Hereward is the lord there, and the Hollow King has no seat in `HAND`.
+High Hall holds two: Ormund in the chair, once the premise is chosen, and Hereward at the door. Until then Hereward is the lord there, and the Hollow King has no seat in `HAND` and is dealt to far battlefields and ice roads.
 
 In the tables below, *pin* gives that seat. *Seat* means the enemy takes a name from wherever it stands (*the Champion of Ormbrook*). *Roams* means a person who may turn up anywhere. *A kind* stays a kind of enemy. *Person* and *band* stand at one gate or road, and matter only there.
 
@@ -336,7 +336,7 @@ Planned in `design/cards/cards.js`, not in the build.
 
 ### 3.6 Catalogue only: bosses and gatekeepers
 
-Their prize cards are already in the build.
+Their prize cards are already in the build. Now in the build themselves, with the names of the rows that have no premise mark: the Champion of the Lists (Ordgar, with *Ordgar’s Third Lance*), the Lord’s Champion (Wigmund), the Last Lord (Waltheof, with *Waltheof’s Order* and *The Cinder Banner*), the Creditor, the Headsman, and the Witchfinder (Oslac, with *Oslac’s Iron*). The Hollow King, the Fallen Paladin, the Host, and the Black Fletcher are in the build under their plain names.
 
 | Now | Tied to the world now | Proposal | New line | Picture shows | Where, premise |
 |---|---|---|---|---|---|
