@@ -30,6 +30,7 @@
 <script src="world.js"></script>
 <script src="land.js"></script>
 <script src="data/world-map.js"></script>
+<script src="ui/map-roads.js"></script>
 <script src="ui/map-view.js"></script>
 <script src="ui/run-view.js"></script>
 <!-- The finished pictures the Art Studio has delivered so far: this file lists them (window.GRAVITAS_FINAL). The game runs without it. -->
@@ -50,13 +51,13 @@ if (window.World && World.deal && World.load && window.Land && window.MapView &&
 Kit.config({ art }).finals(window.GRAVITAS_FINAL, ART + 'final/');
 // A saved run names cards and enemies by id. A build with other ids cannot read it, so each set of ids keeps its saves apart.
 const STAMP = (() => { let h = 5381; for (const ch of Object.keys(Fight.CARDS).sort().join() + '|' + Object.keys(Fight.FOES).sort().join()) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); })();
-const KEY = v => `gravitas.run.v${v}.${STAMP}`, NOW = 3, BEFORE = [1, 2];
+const KEY = v => `gravitas.run.v${v}.${STAMP}`, NOW = 4, BEFORE = [1, 2, 3];
 // One look per thing for a whole run: where a thing has several finished pictures, the run's seed chooses among them (Kit.look). A run is
 // saved the moment it starts or is taken up again, so that is where the kit learns the seed; the title screen, which asks whether a
 // run is kept, shows the main pictures.
-// A game of an earlier version lies under its own key and cannot be continued (version 1 had no map, and in version 2 enemies grew with the days): `store` only clears it, when a new run begins.
+// A game of an earlier version lies under its own key and cannot be continued (version 1 had no map, in version 2 enemies grew with the days, and version 3 was played on the map before its roads, whose sites had other numbers): `store` only clears it, when a new run begins.
 const store = { clear() { for (const v of BEFORE) try { localStorage.removeItem(KEY(v)); } catch (e) { /* nothing to clear */ } } };
-// A saved game is a run of version 3. saves.old() says whether an earlier one is kept, for the title's sentence about it.
+// A saved game is a run of version 4. saves.old() says whether an earlier one is kept, for the title's sentence about it.
 const keptNow = () => { try { const s = JSON.parse(localStorage.getItem(KEY(NOW)) || 'null'); return s && s.v === NOW && s.map && Run.D.heroes[s.me && s.me.hero] ? s : null; } catch (e) { return null; } };
 const saves = { v: NOW, load() { if (!(window.GAME && GAME.state)) Kit.look(null); return keptNow(); }, save(S) { Kit.look(S.seed); try { localStorage.setItem(KEY(NOW), JSON.stringify(S)); } catch (e) { /* no storage here */ } }, clear() { try { localStorage.removeItem(KEY(NOW)); } catch (e) { /* nothing to clear */ } },
   old() { return BEFORE.some(v => { try { const s = JSON.parse(localStorage.getItem(KEY(v)) || 'null'); return !!(s && s.v === v && !s.over); } catch (e) { return false; } }); } };

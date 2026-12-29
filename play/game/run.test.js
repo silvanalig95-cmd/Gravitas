@@ -163,7 +163,7 @@ function mapTests(runs) { const Land = require('./land.js'), Wd = require('./wor
   const W = tinyWorld(1); assert.strictEqual(new Set(W.lands.map(l => l.kind)).size, 12, 'the small world must hold a land of each of the twelve kinds');
 
   // ---- the state, and what does not change ----
-  { const S = fresh(W, 5), M = S.map; assert.strictEqual(S.v, 3, 'a run on the map is save version 3'); assert.strictEqual(S.phase, 'map'); assert(M && M.run === 5 && M.at === W.start && M.day === 0 && M.done[W.start], 'the run does not begin on the start');
+  { const S = fresh(W, 5), M = S.map; assert.strictEqual(S.v, 4, 'a run on the map is save version 4'); assert.strictEqual(S.phase, 'map'); assert(M && M.run === 5 && M.at === W.start && M.day === 0 && M.done[W.start], 'the run does not begin on the start');
     assert(!('world' in S) && !JSON.stringify(S).includes('"edges"'), 'the world must not be in the saved game'); assert(R.ways(S).length > 0, 'no way leads from the start');
     for (const w of R.ways(S)) assert(w.known >= 1 && w.days >= 1 && w.way, 'a way without its days or with a neighbour that is not seen');
     assert(!R.travel(S, 999999) && !R.travel(S, M.at), 'travel must refuse a site that is no neighbour'); const far = [...R.within(S, M.at, 3).keys()].find(id => R.within(S, M.at, 3).get(id) === 3); assert(!R.travel(S, far), 'travel must refuse a site 3 moves away');
@@ -284,7 +284,7 @@ function mapTests(runs) { const Land = require('./land.js'), Wd = require('./wor
           quiet(S); arrive(S, t.id); clear(S, M => M.kind === 'town'); assert(S.modal && S.modal.kind === 'town', 'the town did not lay its sheet'); assert(R.board(S) && S.modal.kind === 'board', 'the board did not open from the town'); return { S, t, j, v: R.boardOf(S, t.id).offers[j], raw: S.map.boards[t.id].offers[j] }; } } throw new Error('no offer of the kind ' + kind + ' on any board of the small world'); };
     const leaveTown = S => { assert(R.next(S) && S.modal.kind === 'town', 'leaving the board must lead back to the town'); R.next(S); clear(S); assert(!S.modal && !S.map.busy, 'the town was not left'); };
     // a game saved before there were errands
-    { const S = fresh(W, 31); delete S.map.errands; delete S.map.favour; delete S.map.boards; const T = R.tidy(JSON.parse(JSON.stringify(S))); assert(Array.isArray(T.map.errands) && T.map.errands.length === 0 && T.map.favour && T.map.boards && T.v === 3, 'a game saved before there were errands must load with none, and its version stays 3');
+    { const S = fresh(W, 31); delete S.map.errands; delete S.map.favour; delete S.map.boards; const T = R.tidy(JSON.parse(JSON.stringify(S))); assert(Array.isArray(T.map.errands) && T.map.errands.length === 0 && T.map.favour && T.map.boards && T.v === 4, 'a game saved before there were errands must load with none, and its version stays 4');
       assert(R.errands(T).held.length === 0 && R.errands(T).limit === E.limit && R.favourOf(T, towns(W)[0].id).n === 0, 'with no errands and no favour, the journal is empty and favour is 0'); }
     // the boards: the same for the same seed, town, and period. Every target can be reached in the days given
     const boards = (Wd0, seed, won, day) => { const S = fresh(Wd0, seed); if (won) S.map.won = won; if (day) S.map.day = day; const out = {}; for (const t of towns(Wd0)) { R.boardOf(S, t.id); out[t.id] = JSON.parse(JSON.stringify(S.map.boards[t.id])); } return { S, out }; };

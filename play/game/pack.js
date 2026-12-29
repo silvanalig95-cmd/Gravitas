@@ -10,7 +10,7 @@ let n = 0; const missing = [];
 fs.rmSync(out, { recursive: true, force: true });
 for (const f of ['fight.js', 'run.js', 'data/game.js', 'ui/kit.js', 'ui/kit.css', 'ui/fight-view.js', 'ui/fight-view.css', 'ui/run-view.js', 'ui/run-view.css']) copy(path.join(here, f), f);
 // the map: the generator's dealer, what each site holds, the baked continent, and the painter
-const noMap = []; for (const f of ['world.js', 'land.js', 'data/world-map.js', 'ui/map-view.js', 'ui/map-view.css']) { if (fs.existsSync(path.join(here, f))) copy(path.join(here, f), f); else noMap.push(f); }
+const noMap = []; for (const f of ['world.js', 'land.js', 'data/world-map.js', 'ui/map-roads.js', 'ui/map-view.js', 'ui/map-view.css']) { if (fs.existsSync(path.join(here, f))) copy(path.join(here, f), f); else noMap.push(f); }
 if (noMap.length) throw new Error('Not there, and the game needs it: ' + noMap.join(', ') + (noMap.includes('data/world-map.js') ? '. Bake the map with node play/game/make-world.js <seed>.' : '.'));
 for (const f of fs.readdirSync(path.join(here, 'ui', 'fonts'))) copy(path.join(here, 'ui', 'fonts', f), 'ui/fonts/' + f);
 // the page finds its pictures beside it here, not two folders up

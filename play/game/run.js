@@ -38,7 +38,7 @@ const levelNow = S => S.map ? siteLevel(S) : S.lvl || 0;   // how hard a fight i
 
 // o.start: the site where the run begins, one of World.offers. Without it the run's seed chooses.
 function newRun(seed, hero, o) { const H = D.heroes[hero]; if (!H) throw new Error('No such character: ' + hero);
-  const S = { v: 3, seed: seed | 0, phase: 'bare', modal: null, queue: [], pending: null, fight: null, ctx: null, seen: {}, met: {}, carry: {}, note: null, over: null,
+  const S = { v: 4, seed: seed | 0, phase: 'bare', modal: null, queue: [], pending: null, fight: null, ctx: null, seen: {}, met: {}, carry: {}, note: null, over: null,
     stats: { fights: 0, slain: 0, broke: 0, bosses: 0, coin: 0, cards: 0 },
     me: { hero, name: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: (H.followers || []).slice(), traits: (H.traits || []).slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
   for (const g of H.gear || []) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; refresh(S); S.me.nerve = S.me.nerveMax; return D.world ? setOut(S, o && o.start) : S; }   // with a world handed in, the run begins on the map
@@ -366,8 +366,8 @@ const opt = (label, hint, fx, text, more) => Object.assign({ label, hint, fx, te
 // ======== the run on the map ========
 // One continent, roamed site by site (MAP.md). It is handed in: Run.use({ world, land }). `world` is the run's
 // world W, or a function that deals it from the run's seed ((seed, start) => World.deal(G, seed, { start })); `land` is land.js. The world is not in the saved
-// game: S.map keeps the run's seed and the site where the run began, and the world is dealt from them again. A saved game is of version 3 (S.v). One of version 1, from before
-// there was a map, and one of version 2, from before the lands had grades, cannot be played any more.
+// game: S.map keeps the run's seed and the site where the run began, and the world is dealt from them again. A saved game is of version 4 (S.v). One of version 1, from before
+// there was a map, one of version 2, from before the lands had grades, and one of version 3, from before the roads (its sites have other numbers), cannot be played any more.
 //   S.map = { run, start, at, from, day, moves, seen: { [site]: 0..4 }, done: { [site]: true }, lands: { [land]: { vars, entered, lordDown } },
 //             shops: { [site:service]: offers }, told: { [site]: true }, busy, dealt, won, lords, grown, camps, slept: { [site]: nights }, errands, favour, boards }   (the last three: “errands and favour”, below)
 //   busy is the site being resolved, { site, ... }, and null while the player is free to travel, to make camp, or to enter a town again.

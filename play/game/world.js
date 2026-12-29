@@ -15,6 +15,8 @@
 // make-world.js writes it by hand, and the starts as well.
 // Beyond MAP.md: G.step (cells between neighbouring sites), G.starts, edge.main (part of a main road), river.stem, lake.x/y/size,
 // land.town (its chief settlement or -1), and on W: starts, fair, tries.
+// G.roads, edge.cls and edge.segs (MAP.md, "Roads"): the generator here gives every way of its lattice one stretch of its own;
+// the net the game is played on is laid over this ground by roads.js, at bake time (make-world.js).
 // Lakes are in rivers' company twice: as outlines in G.lakes, and as cells of biome sea (ice when frozen) that lie above World.SEA.
 //
 // Pure: no page, no clock, no Math.random. Everything follows from the seed, in a fixed order, and the arithmetic keeps to + - * /
@@ -25,7 +27,8 @@
 const BIOMES = ['sea', 'ice', 'peaks', 'plain', 'farmland', 'forest', 'marsh', 'heath', 'hills', 'highland', 'waste', 'snow'];
 const B = {}; BIOMES.forEach((b, i) => { B[b] = i; });
 const SITE_KINDS = ['start', 'fight', 'elite', 'lord', 'event', 'service', 'town', 'cache', 'crossing'];
-const EDGE_KINDS = ['road', 'track', 'path', 'bridge', 'ford', 'ferry', 'pass'];
+const EDGE_KINDS = ['road', 'track', 'path', 'bridge', 'ford', 'ferry', 'pass', 'great'];
+const VERSION = 3;   // of the world's data: 3 since the ways follow a road network (roads.js) and the open sites stand elsewhere
 const FACTIONS = ['crown', 'church', 'league', 'march', 'reavers', 'dead', 'none'];
 const SEA = 0.3;                                    // height below which a cell is sea
 const SIZE = { w: 384, h: 352, step: 5 };           // cells across and down, and cells between two neighbouring sites
@@ -603,9 +606,11 @@ function outline(C, cells) { const { w } = C, inside = new Set(cells), next = ne
 // ---- the geography as it is handed on: plain data, numbers rounded as the baked file keeps them ----
 function finish(C) { const { w, h, n, sites } = C, elev = new Float32Array(n), wet = new Float32Array(n), temp = new Float32Array(n);
   for (let i = 0; i < n; i++) { const e = C.land[i] ? Math.max(SEA + .002, C.elev[i]) : Math.min(SEA - .002, C.elev[i]); elev[i] = Math.round(clamp(e, 0, 1) * 65535) / 65535; wet[i] = Math.round(clamp(C.wet[i], 0, 1) * 255) / 255; temp[i] = Math.round(clamp(C.temp[i], 0, 1) * 255) / 255; }
-  const G = { v: 2, seed: C.seed, w, h, step: C.step, cells: { elev, wet, temp, biome: C.biome, land: C.cellLand, realm: C.cellRealm, river: C.river } };
+  const G = { v: VERSION, seed: C.seed, w, h, step: C.step, cells: { elev, wet, temp, biome: C.biome, land: C.cellLand, realm: C.cellRealm, river: C.river } };
   G.sites = sites.map(p => ({ id: p.id, x: p.x, y: p.y, biome: BIOMES[p.b], land: p.land, realm: p.realm, kind: p.kind, sub: p.sub, name: p.name, landmark: !!p.kind, edges: p.edges.slice() }));
-  G.edges = C.edges.map(e => ({ id: e.id, a: e.a, b: e.b, kind: e.kind, days: e.days, main: e.main, pts: e.pts }));
+  // every way of the lattice is a stretch of road of its own: a main road a road (class 1), a path a path (3), any other a track (2). roads.js lays them anew
+  G.edges = C.edges.map(e => ({ id: e.id, a: e.a, b: e.b, kind: e.kind, days: e.days, main: e.main, cls: e.main ? 1 : e.kind === 'path' ? 3 : 2, segs: [e.id + 1], pts: e.pts }));
+  G.roads = G.edges.map(e => ({ id: e.id, cls: e.cls, kind: ['bridge', 'ford', 'ferry', 'pass'].includes(e.kind) ? e.kind : null, old: false, name: null, pts: e.pts }));
   G.rivers = C.riverPieces.map(p => ({ pts: p.pts, width: p.width, name: p.name, stem: p.stem }));
   G.lakes = C.lakeList.map(K => ({ pts: K.pts, name: K.name, x: K.x, y: K.y, size: K.cells.length }));
   G.lands = C.lands.map(X => ({ id: X.id, kind: X.kind, name: X.name, biome: BIOMES[[B.plain, B.forest, B.marsh, B.heath, B.hills, B.waste, B.snow][X.g]], realm: X.realm, sites: X.sites.slice(), seat: X.seat, town: X.town, x: X.x, y: X.y, size: X.sites.length, grade: KIND_GRADE[X.kind] }));
@@ -706,7 +711,7 @@ function dealOnce(G, runSeed, attempt, last, o) { const X = net(G), N = G.sites.
   const lands = L.map(land => Object.assign({}, land, { level: GRADE_LEVEL[land.grade] }));
   // a lord with a seat of his own holds it in every run. One with two houses holds one of them, dealt by the run
   const lords = {}; for (const f of G.lords || []) lords[f.seats[mix(base, 7103 + f.seats[0]) % f.seats.length]] = f.foe;
-  const W = { v: 2, seed: G.seed, run: runSeed, w: G.w, h: G.h, step: G.step, cells: G.cells, sites, edges: G.edges, rivers: G.rivers, lakes: G.lakes, lands, realms: G.realms, starts: G.starts, lords, start, tries: attempt + 1 };
+  const W = { v: VERSION, seed: G.seed, run: runSeed, w: G.w, h: G.h, step: G.step, cells: G.cells, sites, edges: G.edges, roads: G.roads, rivers: G.rivers, lakes: G.lakes, lands, realms: G.realms, starts: G.starts, lords, start, tries: attempt + 1 };
   const wrong = flaws(W); if (wrong.length && !last) return null; W.fair = !wrong.length; if (wrong.length) W.flaws = wrong; return W; }
 
 // The world of one run: the geography G with something dealt on every site it left open, and the place where the run begins. o.start names the start (one of G.starts) instead of letting the run seed choose.
@@ -741,25 +746,29 @@ const unpackLine = a => { const pts = []; let x = 0, y = 0; for (let k = 0; k < 
 // G as plain data that JSON can carry: heights to 16 bits, moisture and warmth to 8, runs of equal cells as one, lines as steps in hundredths of a cell
 function bake(G) { const n = G.w * G.h, c = G.cells, steps = [], byte = a => { const out = new Uint8Array(n); for (let i = 0; i < n; i++) out[i] = Math.round(a[i] * 255); return toB64(out); };
   for (let i = 0, last = 0; i < n; i++) { const e = Math.round(c.elev[i] * 65535), d = e - last; putInt(steps, d < 0 ? -2 * d - 1 : 2 * d); last = e; }
-  return { format: 'gravitas-map', version: 2, seed: G.seed, w: G.w, h: G.h, step: G.step,
+  // the lines are kept once, as stretches of road; a way names the stretches it runs over (from 1, negative where it runs against the stretch)
+  return { format: 'gravitas-map', version: VERSION, seed: G.seed, w: G.w, h: G.h, step: G.step,
     cells: { elev: toB64(steps), wet: byte(c.wet), temp: byte(c.temp), biome: packRuns(c.biome, 0), land: packRuns(c.land, 1), realm: packRuns(c.realm, 1), river: packRuns(c.river, 0) },
     sites: G.sites.map(p => [Math.round(p.x * 100), Math.round(p.y * 100), B[p.biome], p.land, p.kind ? SITE_KINDS.indexOf(p.kind) : -1, p.sub || 0, p.name || 0]),
-    edges: G.edges.map(e => [e.a, e.b, EDGE_KINDS.indexOf(e.kind), e.days, e.main ? 1 : 0, packLine(e.pts)]),
+    roads: G.roads.map(r => [r.cls, r.kind ? EDGE_KINDS.indexOf(r.kind) : -1, r.old ? 1 : 0, r.name || 0, packLine(r.pts)]),
+    edges: G.edges.map(e => [e.a, e.b, EDGE_KINDS.indexOf(e.kind), e.days, e.cls, e.segs.slice()]),
     rivers: G.rivers.map(r => [r.width, r.stem, r.name || 0, packLine(r.pts)]), lakes: G.lakes.map(k => [k.name, Math.round(k.x * 100), Math.round(k.y * 100), k.size, packLine(k.pts)]),
     lands: G.lands.map(l => [KIND_LIST.indexOf(l.kind), l.name, B[l.biome], l.realm, l.seat, l.town, Math.round(l.x * 100), Math.round(l.y * 100), l.grade]),
     realms: G.realms.map(r => [r.name, r.ruler, FACTIONS.indexOf(r.faction), r.capital, r.tint, r.lands.slice(), (r.people || []).slice(), (r.rivals || []).slice()]), starts: G.starts.slice(), lords: (G.lords || []).map(f => [f.foe, f.seats.slice()]) }; }
 
 // and G again from what bake gave: equal to what make gave, to the last number
-function load(M) { if (!M || M.format !== 'gravitas-map' || M.version !== 2) throw new Error('World.load: this is not a baked map of version 2');
+function load(M) { if (!M || M.format !== 'gravitas-map' || M.version !== VERSION) throw new Error('World.load: this is not a baked map of version ' + VERSION);
   const { w, h } = M, n = w * h, elev = new Float32Array(n), next = reader(fromB64(M.cells.elev)), bytes = s => { const a = fromB64(s), out = new Float32Array(n); for (let i = 0; i < n; i++) out[i] = a[i] / 255; return out; };
   for (let i = 0, last = 0; i < n; i++) { const z = next(); last += z % 2 ? -(z + 1) / 2 : z / 2; elev[i] = last / 65535; }
-  const G = { v: 2, seed: M.seed, w, h, step: M.step, cells: { elev, wet: bytes(M.cells.wet), temp: bytes(M.cells.temp), biome: unpackRuns(M.cells.biome, new Uint8Array(n), 0), land: unpackRuns(M.cells.land, new Int16Array(n), 1), realm: unpackRuns(M.cells.realm, new Int16Array(n), 1), river: unpackRuns(M.cells.river, new Uint8Array(n), 0) } };
+  const G = { v: VERSION, seed: M.seed, w, h, step: M.step, cells: { elev, wet: bytes(M.cells.wet), temp: bytes(M.cells.temp), biome: unpackRuns(M.cells.biome, new Uint8Array(n), 0), land: unpackRuns(M.cells.land, new Int16Array(n), 1), realm: unpackRuns(M.cells.realm, new Int16Array(n), 1), river: unpackRuns(M.cells.river, new Uint8Array(n), 0) } };
   G.sites = M.sites.map((p, id) => ({ id, x: p[0] / 100, y: p[1] / 100, biome: BIOMES[p[2]], land: p[3], realm: M.lands[p[3]][3], kind: p[4] < 0 ? null : SITE_KINDS[p[4]], sub: p[5] || null, name: p[6] || null, landmark: p[4] >= 0, edges: [] }));
-  G.edges = M.edges.map((e, id) => ({ id, a: e[0], b: e[1], kind: EDGE_KINDS[e[2]], days: e[3], main: !!e[4], pts: unpackLine(e[5]) })); for (const e of G.edges) { G.sites[e.a].edges.push(e.id); G.sites[e.b].edges.push(e.id); }
+  G.roads = M.roads.map((r, id) => ({ id, cls: r[0], kind: r[1] < 0 ? null : EDGE_KINDS[r[1]], old: !!r[2], name: r[3] || null, pts: unpackLine(r[4]) }));
+  const line = segs => { const pts = []; for (const s of segs) { const p = G.roads[Math.abs(s) - 1].pts, n = p.length; for (let k = pts.length ? 1 : 0; k < n; k++) pts.push(s > 0 ? p[k] : p[n - 1 - k]); } return pts; };
+  G.edges = M.edges.map((e, id) => ({ id, a: e[0], b: e[1], kind: EDGE_KINDS[e[2]], days: e[3], main: e[4] <= 1, cls: e[4], segs: e[5].slice(), pts: line(e[5]) })); for (const e of G.edges) { G.sites[e.a].edges.push(e.id); G.sites[e.b].edges.push(e.id); }
   G.rivers = M.rivers.map(r => ({ pts: unpackLine(r[3]), width: r[0], name: r[2] || null, stem: r[1] })); G.lakes = M.lakes.map(k => ({ pts: unpackLine(k[4]), name: k[0], x: k[1] / 100, y: k[2] / 100, size: k[3] }));
   G.lands = M.lands.map((l, id) => ({ id, kind: KIND_LIST[l[0]], name: l[1], biome: BIOMES[l[2]], realm: l[3], sites: [], seat: l[4], town: l[5], x: l[6] / 100, y: l[7] / 100, size: 0, grade: l[8] || KIND_GRADE[KIND_LIST[l[0]]] })); for (const p of G.sites) G.lands[p.land].sites.push(p.id); for (const l of G.lands) l.size = l.sites.length;
   G.realms = M.realms.map((r, id) => ({ id, name: r[0], ruler: r[1], faction: FACTIONS[r[2]], capital: r[3], lands: r[5].slice(), tint: r[4], people: (r[6] || []).slice(), rivals: (r[7] || []).slice() })); G.starts = M.starts.slice(); G.lords = (M.lords || []).map(f => ({ foe: f[0], seats: f[1].slice() })); return G; }
 
-const api = { BIOMES, SITE_KINDS, EDGE_KINDS, FACTIONS, KINDS: KIND_LIST, GRADES, GRADE_LEVEL, SEA, SIZE, make, deal, bake, load, offers, beginning, neighbours, within, route, days, moves, flaws };
+const api = { VERSION, BIOMES, SITE_KINDS, EDGE_KINDS, FACTIONS, KINDS: KIND_LIST, GRADES, GRADE_LEVEL, SEA, SIZE, make, deal, bake, load, offers, beginning, neighbours, within, route, days, moves, flaws };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.World = api;
 })(typeof self !== 'undefined' ? self : this);

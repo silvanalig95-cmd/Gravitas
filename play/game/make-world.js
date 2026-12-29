@@ -5,7 +5,7 @@
 //
 // The file is a node module and, in a browser, the global GravitasMap. World.load(GravitasMap) gives the geography G, and
 // World.deal(G, runSeed) the world of a run. MAP.md is the contract.
-const fs = require('fs'), path = require('path'), World = require('./world.js');
+const fs = require('fs'), path = require('path'), World = require('./world.js'), Roads = require('./roads.js');
 const out = path.join(__dirname, 'data', 'world-map.js');
 
 // ---- what is written by hand on a continent, by its seed ----
@@ -21,6 +21,8 @@ const out = path.join(__dirname, 'data', 'world-map.js');
 //   rivals  [realm, realm], the pairs that pull against each other (LORE.md, appendix B1). run.js: favour with one costs favour with the other.
 //   grades  { quiet, dangerous, deadly }, the lands of each grade: how hard a land is, in every run, after LORE.md, sections 3 and 4. Every land stands in one list. The grades
 //           are a patchwork: each part of the map has all three, each Quiet land borders a harder one, and the north has more Deadly lands than any other part.
+//   roads   [town, town, ..., name], the names of the great roads: every stretch of great road or road on the quickest made road from each town to the next takes the name, unless it has
+//           one already (so the first of two names keeps what they share). The generator names no road.
 //   starts  [land, town], where a run may begin, in place of the sites the generator found: startBy below finds the site in that land, beside that town. The land is Quiet.
 const HAND = { 14: {
   names: {
@@ -89,7 +91,13 @@ const HAND = { 14: {
     ['the Boar Street', 'Hollowness'],            // the Barrow Realm, the north-west
     ['the Lychbridge Shire', 'Greycombe'],        // the League, the west
     ['Greymouth Fields', 'Greymouth'],            // the See, west of the middle
-    ['Ormbrook Fields', 'Nethercross'] ] } };     // Sorrowric, the north-east
+    ['Ormbrook Fields', 'Nethercross'] ],         // Sorrowric, the north-east
+  roads: [
+    ['Ormbrook', 'Stagbridge', 'the King’s Road'], ['Nethercross', 'Candlestow', 'Arnbridge', 'Sablewick', 'Widowborough', 'the Herepath'], ['Ravengate', 'Widowborough', 'the March Road'], ['Ravengate', 'Greymouth', 'the Bishop’s Road'],
+    ['Greymouth', 'Kettlehaven', 'the Saltway'], ['Netherstow', 'Orrangate', 'the Harrow Way'], ['Lychbridge', 'Kettlehaven', 'the Portway'], ['Widowborough', 'Hartden', 'Stagbridge', 'the Ox Road'],
+    ['Stagbridge', 'Hollowbridge', 'the Long Causey'], ['Hollowbridge', 'Brackmouth', 'the Mark Road'], ['Orrangate', 'Brackmouth', 'the Drove'],                        // the great roads, city to city
+    ['Lychbury', 'Wendbury', 'the Corpse Road'], ['Candlewell', 'Lychbridge', 'the Tallow Road'], ['Widowgate', 'Ormness', 'the Sedge Road'], ['Stagbridge', 'Greyhithe', 'the Hithe Road'],
+    ['Rookmarket', 'Aldricwell', 'the Thieves’ Road'] ] } };                                                                                                       // and five roads of the towns
 // HAND written onto a continent the generator made
 const START = { ways: [3, 5], lord: 4, kinds: 3, within: 8 };   // what a start needs: so many ways out, so many moves to the nearest seat of a lord, and so many kinds of land within so many moves
 // The site where a run begins, by its land and the town near it: of the sites that meet START, the one with the shortest way from the town. Of several, the one with nearest to 4 ways out,
@@ -98,6 +106,10 @@ function startBy(G, land, town) { const days = World.days(G, town), seats = G.si
   const fit = land.sites.map(id => { const p = G.sites[id], n = p.edges.length; if (p.kind || n < START.ways[0] || n > START.ways[1]) return null; const hop = World.moves(G, id), lord = Math.min(...seats.map(v => hop[v])), kinds = new Set(G.lands.filter(L => L.sites.some(v => hop[v] <= START.within)).map(L => L.kind)).size;
     return lord < START.lord || kinds < START.kinds ? null : { id, days: days[id], ways: Math.abs(n - 4), lord }; }).filter(Boolean);
   fit.sort((a, b) => a.days - b.days || a.ways - b.ways || b.lord - a.lord || a.id - b.id); return fit.length ? fit[0].id : null; }
+// The ways of a made road (a great road or a road, with its bridges and ferries) from one site to another, the shortest in days; null where none runs
+function highway(G, a, b) { const d = G.sites.map(() => 1e9), via = G.sites.map(() => null), open = [a]; d[a] = 0;
+  while (open.length) { open.sort((p, q) => d[q] - d[p]); const v = open.pop(); if (v === b) break; for (const k of G.sites[v].edges) { const e = G.edges[k]; if (e.cls > 1) continue; const u = e.a === v ? e.b : e.a; if (d[v] + e.days < d[u]) { d[u] = d[v] + e.days; via[u] = e; if (!open.includes(u)) open.push(u); } } }
+  if (d[b] >= 1e9) return null; const way = []; for (let v = b; v !== a;) { const e = via[v]; way.push(e); v = e.a === v ? e.b : e.a; } return way.reverse(); }
 function byHand(G) { const H = HAND[G.seed]; if (!H) return G; const wrong = [], find = (list, name, what) => { const o = list.find(x => x.name === name); if (!o) wrong.push(`no ${what} is called ${name}`); return o; };
   const put = (list, what, names) => { const now = (names || []).map(([was, name]) => { const o = list.find(x => x[what] === was); if (!o) wrong.push(`nothing is called ${was}, to be called ${name}`); return [o, name]; }); for (const [o, name] of now) if (o) o[what] = name; };
   put(G.sites, 'name', H.names.sites); put(G.lands, 'name', H.names.lands); put(G.realms, 'name', H.names.realms); put(G.realms, 'ruler', H.names.rulers);
@@ -105,11 +117,18 @@ function byHand(G) { const H = HAND[G.seed]; if (!H) return G; const wrong = [],
   for (const name in H.people || {}) { const R = find(G.realms, name, 'realm'); if (R) R.people = H.people[name].slice(); }
   for (const [a, b] of H.rivals || []) { const A = find(G.realms, a, 'realm'), B = find(G.realms, b, 'realm'); if (A && B) { A.rivals.push(B.id); B.rivals.push(A.id); } } for (const r of G.realms) r.rivals.sort((a, b) => a - b);
   if (H.grades) { const got = new Set(); ['quiet', 'dangerous', 'deadly'].forEach((k, i) => { for (const name of H.grades[k]) { const L = find(G.lands, name, 'land'); if (!L) continue; if (got.has(L)) wrong.push(`${name} has two grades`); got.add(L); L.grade = i + 1; } }); for (const L of G.lands) if (!got.has(L)) wrong.push(`${L.name} has no grade`); }
+  for (const list of H.roads || []) { const name = list[list.length - 1], towns = list.slice(0, -1).map(t => find(G.sites, t, 'town')); let got = 0; if (towns.some(t => !t)) continue;
+    for (let k = 0; k + 1 < towns.length; k++) { const way = highway(G, towns[k].id, towns[k + 1].id); if (!way) { wrong.push(`no great road or road runs from ${towns[k].name} to ${towns[k + 1].name}, to be called ${name}`); continue; } for (const e of way) for (const s of e.segs) { const R = G.roads[Math.abs(s) - 1]; if (R.cls <= 1 && !R.name) { R.name = name; got++; } } }
+    if (!got) wrong.push(`${name} names no stretch of road: all of its way has a name already`); }
   if (H.starts) G.starts = H.starts.map(([land, town]) => { const L = find(G.lands, land, 'land'), T = find(G.sites, town, 'town'); if (!L || !T) return -1; const id = startBy(G, L, T.id); if (id == null) wrong.push(`no site of ${land} is fit for a start`); else if (L.grade !== 1) wrong.push(`${land} is not Quiet, and a run begins there`); return id; });
   if (wrong.length) throw new Error('HAND does not fit the continent of seed ' + G.seed + ': ' + wrong.join('; ')); return G; }
 // the continent of a seed as it is baked
-const continent = (seed, o) => byHand(World.make(seed, o));
-module.exports = { HAND, START, byHand, continent };
+// The places where HAND lets a run begin, for the roads: by the numbers of the geography as the generator gave it, before any name was changed
+function wanted(G, H) { const was = (pairs, name) => { const p = (pairs || []).find(x => x[1] === name); return p ? p[0] : name; }, out = [];
+  for (const [land, town] of (H && H.starts) || []) { const L = G.lands.find(x => x.name === was(H.names.lands, land)), T = G.sites.find(x => x.name === was(H.names.sites, town)); if (L && T) out.push({ land: L.id, town: T.id }); } return out; }
+// the continent with its roads laid, before anything is written on it by hand; and the continent of a seed as it is baked
+const laid = (seed, o) => { const G = World.make(seed, o); return Roads.lay(G, { starts: wanted(G, HAND[seed]) }); }, continent = (seed, o) => byHand(laid(seed, o));
+module.exports = { HAND, START, byHand, laid, continent };
 
 if (require.main === module) {
   let seed = Number(process.argv[2]);
