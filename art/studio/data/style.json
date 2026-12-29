@@ -13,12 +13,12 @@
     "card": {
       "label": "Card pictures",
       "paint": [
-        1152,
-        864
+        896,
+        1120
       ],
       "keep": [
         768,
-        576
+        960
       ],
       "frame": "A close view of {subject}, {setting}. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler.",
       "shots": {
@@ -28,31 +28,31 @@
         },
         "deed": {
           "label": "A deed: one or two whole figures, seen from the side",
-          "frame": "A full-length view, from the side, of {subject}, {setting}. Every figure is seen whole, from head to foot, and fills most of the height of the image, with clear space around it. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler."
+          "frame": "A full-length view, from the side, of {subject}, {setting}. Every figure is seen whole, from head to foot, large, in the middle and upper part of the image, with some ground below. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler."
         },
         "person": {
           "label": "One person from the waist up",
-          "frame": "A half-length view of one person, seen from the waist up: {subject}, {setting}. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The place is seen to the left and to the right of the person. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler."
+          "frame": "A half-length view of one person, seen from the waist up: {subject}, {setting}. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler."
         },
         "back": {
           "label": "Seen from close behind one person, over whose shoulder the scene lies",
-          "frame": "A view from close behind one person, looking past that person into the scene: {subject}, {setting}. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person spreads wide to the left and to the right, and is lighter."
+          "frame": "A view from close behind one person, looking past that person into the scene: {subject}, {setting}. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person is seen beside and above the dark shape, and is lighter."
         },
         "pair": {
-          "label": "Two figures some way off, with open ground between them",
-          "frame": "A view from some way off of two figures with open ground between them: {subject}, {setting}. The two stand on one level, one towards the left and one towards the right, with a wide clear gap between them. Each is seen whole, a dark shape with a sharp outline, about half as tall as the image. The land and the sky take up the rest and are simple."
+          "label": "Two figures apart, one near and one farther off",
+          "frame": "A view of two figures with open ground between them: {subject}, {setting}. The one named first is near and large, towards one side; the other stands farther back and higher in the image, towards the other side, small and whole. There is a wide clear gap between them. Both are dark shapes with sharp outlines. The land and the sky take up the rest and are simple."
         },
         "below": {
           "label": "Seen from the ground, looking up",
-          "frame": "A low view from the ground, looking steeply up at {subject}, {setting}. It stands high above the eye and rises through the middle of the image, with open space to the left and to the right of it. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple."
+          "frame": "A low view from the ground, looking steeply up at {subject}, {setting}. It stands high above the eye and rises through the middle of the image. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple."
         },
         "crowd": {
           "label": "Many small figures, far off, as one shape",
-          "frame": "A distant view of many small figures who together make one shape: {subject}, {setting}. The figures are small, dark and alike, and stand close; together they lie across the middle band of the image, and the outline of the whole mass is sharp and clear. The land and the sky around it are simple."
+          "frame": "A distant view of many small figures who together make one shape: {subject}, {setting}. The figures are small, dark and alike, and stand close; together they lie across the middle of the image, and the outline of the whole mass is sharp and clear. The land below them and the sky above them are simple."
         },
         "detail": {
           "label": "Very close: one thing, or one hand with one small thing, fills the picture",
-          "frame": "An extreme close-up of {subject}, {setting}. It is seen from very near and is very large: it reaches across the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple."
+          "frame": "An extreme close-up of {subject}, {setting}. It is seen from very near and is very large: it fills the middle of the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple."
         },
         "above": {
           "label": "Seen straight down from above",
@@ -64,11 +64,11 @@
         },
         "sign": {
           "label": "A creature or the weather doing what the card does",
-          "frame": "A view from the side, out in open country, of {subject}, {setting}. It is seen whole in the middle of the image, at the one instant that matters, with the country open to the left and to the right of it. It is the sharpest and brightest thing in the image; the country around it is wild and empty, dimmer and simpler."
+          "frame": "A view from the side, out in open country, of {subject}, {setting}. It is seen whole in the middle of the image, at the one instant that matters. It is the sharpest and brightest thing in the image; the country around it is wild and empty, dimmer and simpler."
         },
         "thing": {
           "label": "One thing in its place, with nobody there",
-          "frame": "A still view of one object in the place where it was left: {subject}, {setting}. The object is seen whole from a few steps away and stands in the middle of the image, with the place open to the left and to the right of it. The place is deserted and quiet. The object is the sharpest and brightest thing in the image; the rest is dimmer and simpler, and plainest in the upper corners and along the lower edge."
+          "frame": "A still view of one object in the place where it was left: {subject}, {setting}. The object is seen whole from a few steps away and stands in the middle of the image. The place is deserted and quiet. The object is the sharpest and brightest thing in the image; the rest is dimmer and simpler, and plainest in the upper corners and along the lower edge."
         },
         "trace": {
           "label": "What was left behind when it was over",
@@ -76,7 +76,7 @@
         },
         "place": {
           "label": "A building or a piece of country, with nobody there",
-          "frame": "A wide view of a quiet place with nobody in it: {subject}, {setting}. The shapes are large and few. The one that matters stands in the middle of the image and is larger, sharper and brighter than the rest; the upper corners and the lower edge are plain."
+          "frame": "A view of a quiet place with nobody in it: {subject}, {setting}. The shapes are large and few. The one that matters stands in the middle of the image and is larger, sharper and brighter than the rest; the upper corners and the lower edge are plain."
         }
       },
       "inset": 0,
@@ -151,6 +151,94 @@
       "frame": "A very wide view of a quiet place with nobody in it, seen at eye level like a stage: {subject}. The middle of the image is open ground; the things of the place stand at the far left, at the far right and in the distance.",
       "inset": 0,
       "variants": 6
+    },
+    "person": {
+      "label": "People one meets (from the waist up)",
+      "paint": [
+        832,
+        1152
+      ],
+      "keep": [
+        624,
+        864
+      ],
+      "frame": "A half-length view of one person, from the waist up: {subject}, {setting}. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple.",
+      "inset": 0,
+      "variants": true
+    },
+    "scene": {
+      "label": "Scenes: events and the sites of the map",
+      "paint": [
+        1216,
+        832
+      ],
+      "keep": [
+        1216,
+        832
+      ],
+      "frame": "A wide view, from a few steps away, of {subject}, {setting}. What is named first lies near the middle of the image and is the sharpest and brightest thing in it; the place around it is seen, and is dimmer and simpler.",
+      "shots": {
+        "wide": {
+          "label": "The usual view: the whole scene, a few steps away",
+          "frame": "A wide view, from a few steps away, of {subject}, {setting}. What is named first lies near the middle of the image and is the sharpest and brightest thing in it; the place around it is seen, and is dimmer and simpler."
+        },
+        "close": {
+          "label": "The usual view: close and large, in the middle",
+          "frame": "A close view of {subject}, {setting}. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler."
+        },
+        "person": {
+          "label": "One person from the waist up",
+          "frame": "A half-length view of one person, seen from the waist up: {subject}, {setting}. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The place is seen to the left and to the right of the person. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler."
+        },
+        "back": {
+          "label": "Seen from close behind one person, over whose shoulder the scene lies",
+          "frame": "A view from close behind one person, looking past that person into the scene: {subject}, {setting}. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person spreads wide to the left and to the right, and is lighter."
+        },
+        "pair": {
+          "label": "Two figures some way off, with open ground between them",
+          "frame": "A view from some way off of two figures with open ground between them: {subject}, {setting}. The two stand on one level, one towards the left and one towards the right, with a wide clear gap between them. Each is seen whole, a dark shape with a sharp outline, about half as tall as the image. The land and the sky take up the rest and are simple."
+        },
+        "crowd": {
+          "label": "Many small figures, far off, as one shape",
+          "frame": "A distant view of many small figures who together make one shape: {subject}, {setting}. The figures are small, dark and alike, and stand close; together they lie across the middle band of the image, and the outline of the whole mass is sharp and clear. The land and the sky around it are simple."
+        },
+        "through": {
+          "label": "Seen from the dark, through an opening",
+          "frame": "A view from the dark, through an opening, onto {subject}, {setting}. The opening is near: its dark, uneven edge stands at both sides of the image and across the top, black and simple. What is seen through it lies in the middle of the image, in the light, and is the sharpest and brightest thing in it."
+        },
+        "thing": {
+          "label": "One thing in its place, with nobody there",
+          "frame": "A still view of one object in the place where it was left: {subject}, {setting}. The object is seen whole from a few steps away and stands in the middle of the image, with the place open to the left and to the right of it. The place is deserted and quiet. The object is the sharpest and brightest thing in the image; the rest is dimmer and simpler, and plainest in the upper corners and along the lower edge."
+        },
+        "trace": {
+          "label": "What was left behind when it was over",
+          "frame": "A close, still view of what was left behind when it was over: {subject}, {setting}. Whoever was here has gone, and nothing moves. What was left is seen whole, spread across the middle of the image, and is the sharpest and brightest thing in it; the place around it is dimmer and simpler, and plainest in the upper corners and along the lower edge."
+        },
+        "place": {
+          "label": "A building or a piece of country, with nobody there",
+          "frame": "A wide view of a quiet place with nobody in it: {subject}, {setting}. The shapes are large and few. The one that matters stands in the middle of the image and is larger, sharper and brighter than the rest; the upper corners and the lower edge are plain."
+        },
+        "below": {
+          "label": "Seen from the ground, looking up",
+          "frame": "A low view from the ground, looking steeply up at {subject}, {setting}. It stands high above the eye and rises through the middle of the image, with open space to the left and to the right of it. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple."
+        }
+      },
+      "inset": 0,
+      "variants": true
+    },
+    "screen": {
+      "label": "Full screens",
+      "paint": [
+        1536,
+        864
+      ],
+      "keep": [
+        1536,
+        864
+      ],
+      "frame": "A wide view of {subject}, {setting}. The shapes are large and few; the upper middle of the image is open and quiet, and what matters lies in its lower half and at its sides.",
+      "inset": 0,
+      "variants": true
     }
   },
   "trim": {

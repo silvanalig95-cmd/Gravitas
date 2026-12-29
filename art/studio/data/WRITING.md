@@ -161,7 +161,7 @@ the cards of the other schools that stayed name no shot, which is the same.
 | `deed` | One or two whole figures from the side, head to foot | one, two, many | its sentence is that of the enemies, which came out sound |
 | `person` | One person from the waist up, doing one simple thing or none | one | the followers are painted like this |
 | `back` | Over the shoulder of someone who is near and dark, onto what he sees or does | one, two, many | views from behind worked with `close` |
-| `pair` | Two whole figures some way off, wide ground between them, much sky | two | no |
+| `pair` | Two whole figures, one near and large, one farther back and smaller, clear ground between them | two | no |
 | `below` | From the ground, looking steeply up: a blow about to fall, a preacher, a leap | anybody | no |
 | `crowd` | Many small figures as one shape | many | no |
 | `detail` | One thing, or one hand with one small thing, fills the picture | nobody, a hand | hands with one object worked with `close` |
@@ -190,23 +190,26 @@ A card prompt, whole:
 `clear`, `snow`, `fog`, `fire` (by a flame, indoors or out), `window` (indoors by daylight). A card planned as `snow` has snow or ice in its
 words.
 
-### The field is four wide to three high
+### The field is four wide to five high, and the words lie over its foot
 
-Cards are painted four wide to three high (1152 by 864, kept at 768 by 576). The window of a card has about that shape, and a square
-painting lost a quarter of itself there, cut from the top and from the bottom. Now the card shows the whole painting. For the writer:
+The painting fills the whole card. The game shows it in its full width, from the upper line of the card down behind a dark plate that rises from
+the foot and carries the name and the words. The more words a card has, the higher the plate: a card of one line shows nearly the whole
+painting, one of four or five lines a square of it, the longest texts a band across its upper half. So, for the writer:
 
-- **The subject lies in the middle band, with room at its sides.** Say what is at the sides: "with the open gateway at one side and the log
-  palisade running away at the other". A wide field with nothing named for its sides invites a second copy of the subject. No trial of ours
-  has shown that yet, and naming the sides costs a dozen words.
+- **What matters lies in the upper two thirds**: the face, the hands, the weapon, the thing the card is named after. The figure may stand on
+  its feet, but the picture must still say its name when it ends at the knees.
+- **Nothing that matters along the lower quarter.** Ground, water, grass, a table top, the hem of a cloak belong there.
 - **Nothing that matters in the two upper corners.** The card's cost and its type mark lie over them. Sky, a wall, the dark under a roof
   belong there.
-- **Nothing that matters along the lower edge.** There the picture passes into the dark panel of the card's text. Ground, water, a table
-  top, a step belong there.
-- **A wide field suits two figures apart, a `crowd`, a `place`** better than a square did. It suits a single tall thing (a standing spear, a
-  tower, a post, a gallows) worse: the thing can only be small, between two empty sides. For a tall thing, name what stands at each side of
-  it, or choose another shot: the head of the spear as a `detail`, the tower from `below` with a gable beside it, the post as one of a row.
-  The checker warns of a tall thing whose prompt says nothing of a side.
+- **One figure, or two staggered in depth**, suit the field: one near and large, the other farther back, smaller and higher. Two figures side
+  by side at one distance become small. Say it: "ten paces behind him", "far off across the field".
+- **A tall thing suits it well** (a standing spear, a tower, a gallows, a raised axe). A long level thing (a spear held flat, a bridge, a row of
+  people) is seen at a slant, or coming towards us, or it is cut off at the sides.
 - **Left and right cannot be ordered.** "At one side ..., at the other ..." is as much as the model keeps.
+
+Until 29 December 2026 cards were painted four wide to three high (and the first ones square). Those that are good stay in the game: it cuts them
+to the tall window around their subject (`play/game/data/card-focus.json`). The Studio lists them under "Painted in the old shape"; painting them
+again is a choice, not a need. The prompts written for the wide field name something for both sides: that does no harm in the tall one.
 
 ### Hands, weapons, and their words
 
@@ -261,6 +264,35 @@ surcoats, the Foul school its brown hoods and town lanes, the Faith school its r
 
 No shot but `close` has been painted when this was written. If the first dozen of `deed` come out smaller, stiffer, or more alike than the
 `close` ones, give them `close` and write "seen from the side" into the subject: nothing else has to change. Then rewrite this paragraph.
+
+## Enemy cards and trophies
+
+The groups `cards-foe-*` and `cards-trophies`. All rules of the section "Card pictures" hold, with these on top:
+
+- **An enemy's card is seen from where the player stands.** The one who does the deed faces us, comes at us, or looks past us; whoever suffers it is
+  not in the picture. At least half of a group is like this ("coming towards us along the narrow lane, his cudgel already raised"). Only when the
+  deed needs a second person is that person there, turned away and plain. So a player tells at a glance: this is done to me.
+- **A signature shows the one who plays it.** `facts.playedBy` names the enemy. Look up its prompt in `prompts/figures.json` and describe the same person
+  in the same words (build, clothing, headgear, weapon), shortened to what the view shows. Not the same pose and not the same place as there.
+- **A card many enemies play** shows somebody ordinary who could be any of them: a footpad in a brown hood, a levy man, a robed one. Vary them.
+- **A card that prepares another** (`facts.prepares`) shows the drawn breath: the arm going back, the bow being spanned, the bell rope in the hand.
+  **The card that comes after** (`facts.comesAfter`) shows the same person in the same place a moment later, when it lands, from another view.
+- **A trophy** is what the player took from a beaten boss, and now uses: the thing or the deed, without its former owner.
+- The dead, the bodiless and the beasts do their deeds in their own way: say what is wrong with them in one plain detail.
+
+## People, events, sites, and full screens
+
+- **People** (`figure/…`, group `people`): half-length, like followers (rule 7), painted a little taller than wide. Someone the player talks to: who they are,
+  age, clothing with its colour, what they hold at chest height, how they look at us. `facts.met` says where. Behind them the place where they are met,
+  dim. They are not enemies: tired, sly, kind, proud, frightened, all of it, but nobody poses.
+- **Events** (`event/…`): what the player sees on arriving, a breath before the choice. Read `facts` for what happens and what can be chosen, and show the
+  question, not an answer. The player is never in the picture; whoever waits there may look at us. A wide field of three to two, with shots of its own
+  (`style.json`, class `scene`): `wide` is the usual one; use at least six different shots over the group, and none on more than a third. The words of the event stand
+  beside the picture, not over it: the whole field may be used.
+- **Sites** (`site/…`): the place where a service is had or a kind of spot on the map, as one comes upon it: the door, the light in it, the one thing that
+  says what it is. A person may be there, small. It must fit any land of the continent: no coast, no high mountains, no desert, unless the kind says so.
+- **Full screens** (`screen/…`): very wide, few large shapes. `title` stands behind the name of the game, `heroes` behind the choice of a character, `death` and
+  `victory` behind the end of a run. The upper middle stays quiet, for words.
 
 ## What worked in the trials
 

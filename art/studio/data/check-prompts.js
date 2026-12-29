@@ -94,9 +94,8 @@ const WEAPONS = { sword: /\b(?:long|short)?swords?\b|\bfalchions?\b/, axe: /\b(?
 const PEOPLE = /\b(?:man|men|woman|women|boys?|girls?|child|children|lads?|person|people|figures?|levy|levies|monks?|friars?|priests?|nuns?|pilgrims?|watchm[ae]n|sentr(?:y|ies)|serjeants?|sergeants?|captains?|pikem[ae]n|spearm[ae]n|archers?|riders?|horsem[ae]n|crowd|villagers?|peasants?|beggars?|travell?ers?|walkers?|sleepers?|defenders?|soldiers?|knights?|hands?|fists?)\b(?!['’]s)/;
 const DRESS = /\b(?:wool\w*|linen|hood\w*|cloak\w*|habits?|gowns?|aprons?|tunics?|jacks?|jerkins?|doublets?|coats?|kirtles?|mail|hats?|caps?|coifs?|kerchiefs?|shawls?|mantles?|robe\w*|furs?|leather|sheepskin|rags|sackcloth|surcoats?|blankets?|shirts?|hose|veils?|cowls?|smocks?|plate|bare to the waist|naked to the waist|bare-chested)\b/i;
 const COLOUR = /\b(?:undyed|grey|gray|brown|rust\w*|red|black|white|blue|green|ochre|yellow|russet|madder|woad|bleached|dun|tawny|crimson|scarlet|violet|purple|bone|ash\w*|mud\w*|moss\w*|slate|dark|pale)\b/i;
-// a card is painted four wide to three high: a tall upright thing needs something named beside it
-const TALL = /\b(?:tall|upright|towers?|spires?|steeples?|poles?|masts?|pillars?|columns?|stakes?|posts?|gateposts?|gallows|gibbets?|pillory|ladders?)\b/, TALL_SHOTS = ['thing', 'trace', 'place', 'below', 'sign'];
-const SIDES = /\b(?:either side|each side|both sides|one side|every side|side to side|to the left|to the right|on the left|on the right|beside|among|between|amid|flank\w*|a?round (?:it|him|her|them)|running away|going away|runs away)\b/i;
+// a card is painted four wide to five high, and its words lie over its foot: what the picture is about must not be said to lie low in it
+const LOW = /\b(?:at the (?:very )?(?:bottom|foot) of|along the (?:lower|bottom) edge|in the (?:lower|bottom) (?:third|half|part|corner)|low in the (?:foreground|front))\b/i;
 
 // what the card rules find in the wording of one card: a list of 'what is wrong: "the words"'
 function wording(p, shot) {
@@ -157,7 +156,7 @@ for (const g of allGroups) {
         }
         if (p.who === 'nobody') { const who = found(text, PEOPLE); if (who.length) warn(`${at}: "who" says nobody, and the prompt names ${who.map(x => `"${x}"`).join(', ')}`); }
         if (['one', 'two', 'many'].includes(p.who) && !(DRESS.test(text) && COLOUR.test(text))) warn(`${at}: a person without clothing and its colour: the model then paints the same blue knight`);
-        if (TALL_SHOTS.includes(shot) && TALL.test(p.subject) && !SIDES.test(p.subject + ' . ' + p.setting)) warn(`${at}: a tall upright thing ("${p.subject.match(TALL)[0]}") in a field four wide to three high: say what is beside it, or choose another shot`);
+        if (LOW.test(p.subject)) warn(`${at}: the subject is said to lie low ("${p.subject.match(LOW)[0]}"): the card's words cover the foot of the picture, so what matters belongs in the upper two thirds`);
       }
     }
   }

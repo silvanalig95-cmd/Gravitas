@@ -1,5 +1,5 @@
 {
- "note": "Written by make-assets.js from the game data. One entry for each picture of the first production batch. An id is \"<kind>/<the game's id>\" and names the finished file: art/final/<id>.jpg. `class` says how it is framed and sized (see style.json). `facts` is what the game says about the thing: read it before writing its prompt. `rarity` is 0 common, 1 uncommon, 2 rare, 3 legendary, 4 mythic. `belongsTo` names the gear or follower a bound card comes with.",
+ "note": "Written by make-assets.js from the game data. One entry for each picture the game can show. An id is \"<kind>/<the game's id>\" and names the finished file: art/final/<id>.jpg. `class` says how it is framed and sized (see style.json). `facts` is what the game says about the thing: read it before writing its prompt. `rarity` is 0 common, 1 uncommon, 2 rare, 3 legendary, 4 mythic. `belongsTo` names the gear or follower a bound card comes with.",
  "assets": [
   {
    "id": "hero/sworn",
@@ -1730,7 +1730,7 @@
      "dead"
     ],
     "habit": "Two of the enemy’s cards add a Grave-Rot to your deck for the rest of the run: What Was Kept always, and Grave-Dust if you have no Guard left after its attack.",
-    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays The Reliquary Opens in every third round, and What Was Kept follows in the round after unless you cancelled it. In the other rounds the enemy plays Benediction of Bone if the round has an even number, and Through You if the round has an odd number. At half Health or less, the enemy plays The Reliquary Opens no more and also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
+    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays The Reliquary Opens in every third round, and What Was Kept follows in the round after unless you cancelled it. In the other rounds the enemy plays Benediction of Bone if the round has an even number, and Chill Touch if the round has an odd number. At half Health or less, the enemy plays The Reliquary Opens no more and also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Catacomb"
     ],
@@ -1754,7 +1754,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Tribute takes 6 coin from you. If you have less than 6 coin, it deals 12 damage instead, and Guard does not block that attack.",
+    "habit": "Tribute takes 6 coin from you. If you have less than 6 coin, it deals 8 damage instead.",
     "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Crown’s Weight in round 1. After that the enemy plays Tribute in rounds with an even number and Great Blow in rounds with an odd number. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Catacomb"
@@ -1786,7 +1786,7 @@
    "name": "The Stray Hound",
    "facts": {
     "line": "Nobody’s dog. He has decided the matter is closed.",
-    "does": "Adds The Hound to your deck",
+    "does": "Adds The Hound to your deck\nCamp risk each night [-5!]%",
     "card": "The Hound: Deal 5 and gain 5 Guard."
    }
   },
@@ -1819,7 +1819,7 @@
    "name": "The Torchbearer",
    "facts": {
     "line": "He holds the light and looks at the floor. Wise, on both counts.",
-    "does": "You have a light, and it uses no gear slot\n_In a mine:_ the cards of the lord of the land are not hidden from you\nAdds Hold the Light to your deck",
+    "does": "You have a light, and it uses no gear slot\n_In a mine:_ the cards of the lord of the land are not hidden from you\nCamp risk each night [-3!]%\nAdds Hold the Light to your deck",
     "card": "Hold the Light: Draw 1 card and gain 2 Guard."
    }
   },
@@ -1874,7 +1874,7 @@
    "name": "The Hound-Keeper",
    "facts": {
     "line": "He talks to the dogs. The dogs are the better conversation.",
-    "does": "Adds Loose the Dogs to your deck",
+    "does": "Adds Loose the Dogs to your deck\nCamp risk each night [-5!]%",
     "card": "Loose the Dogs: Deal 4 2 times. If the enemy has Bleed, deal 4 3 times instead."
    }
   },
@@ -2415,7 +2415,7 @@
     "slot": "pack",
     "rarity": 0,
     "line": "Shut, it shows nothing. That is what it is for.",
-    "does": "You carry a light\n_In a mine:_ the cards of the lord of the land are not hidden from you"
+    "does": "You carry a light\n_In a mine:_ the cards of the lord of the land are not hidden from you\nCamp risk each night [-3!]%"
    }
   },
   {
@@ -6552,6 +6552,6652 @@
     "school": "curse",
     "does": "The enemy gains 3 Hex.",
     "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/e_cudgel",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Cudgel",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 6.",
+    "playedBy": [
+     "enemy/tollmen",
+     "enemy/bailiffs",
+     "enemy/taxfarmer",
+     "enemy/headsman",
+     "enemy/resurrection"
+    ],
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/e_shiv",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Shiv",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 4. Backstab: the enemy deals 8 instead.",
+    "playedBy": [
+     "enemy/knifeman",
+     "enemy/footpad",
+     "enemy/relic-thief",
+     "enemy/greysister",
+     "enemy/crossbowmen"
+    ],
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/e_wildswing",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Wild Swing",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 11. Your first attack next round deals 5 more damage.",
+    "flavour": "He has left himself open.",
+    "playedBy": [
+     "enemy/champion"
+    ],
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/e_overhead",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Overhead",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays The Blow Falls. Spoil 8.",
+    "playedBy": [
+     "enemy/resurrection",
+     "enemy/wildman"
+    ],
+    "prepares": "The Blow Falls",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/e_overhead2",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Blow Falls",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 18.",
+    "playedBy": [
+     "enemy/resurrection",
+     "enemy/wildman"
+    ],
+    "comesAfter": "Overhead (the round before)",
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/e_greatblow",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Great Blow",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 15.",
+    "playedBy": [
+     "enemy/reeves-champion",
+     "enemy/thieftaker",
+     "enemy/headsman",
+     "enemy/trialchampion",
+     "enemy/deacon"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/e_rush",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Rush",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 7. If you do not attack this round, the enemy deals 12 instead.",
+    "playedBy": [
+     "enemy/tourney",
+     "enemy/wildman"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/e_jostle",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Jostle",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 3 Guard. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/tollmen",
+     "enemy/cutpurses",
+     "enemy/beggars",
+     "enemy/pitfighter",
+     "enemy/footpad"
+    ],
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/e_harder",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Harder Each Time",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 8. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.",
+    "playedBy": [
+     "enemy/tourney",
+     "enemy/flagellants",
+     "enemy/drunkknight"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/e_closein",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Tighten the Ring",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 5, and 1 more for each round gone by (up to 8 more).",
+    "playedBy": [
+     "enemy/pitfighter",
+     "enemy/headsman",
+     "enemy/fallen-paladin",
+     "enemy/knocker",
+     "enemy/wight"
+    ],
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_getinside",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Get Inside",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 6. If you gain no Guard from your cards this round, the enemy deals 12 instead.",
+    "playedBy": [
+     "enemy/duellist",
+     "enemy/reeves-champion"
+    ],
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/e_stophit",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Stop-Hit",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 6. If you attack 2 or more times this round, the enemy deals 12 instead.",
+    "playedBy": [
+     "enemy/duellist",
+     "enemy/reeves-champion",
+     "enemy/tourney"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/e_hammer",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Hammer the Guard",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 6. If you have 8 or more Guard when this attack is made, the enemy deals 13 instead.",
+    "playedBy": [
+     "enemy/headsman",
+     "enemy/tourney",
+     "enemy/trialchampion",
+     "enemy/hedgeknight",
+     "enemy/lastlord"
+    ],
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_punish",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Press the Hurt",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 5. If you lost Health last round, the enemy deals 10 instead.",
+    "playedBy": [
+     "enemy/pitfighter",
+     "enemy/the-pack"
+    ],
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/e_finish",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Go for the Throat",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 7. If you are at half your Health or less, the enemy deals 13 instead.",
+    "playedBy": [
+     "enemy/pitfighter",
+     "enemy/trialchampion",
+     "enemy/greysister"
+    ],
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/e_cornered",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Cornered",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 6. If the enemy is at half Health or less, the enemy deals 12 instead.",
+    "playedBy": [],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/e_worry",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Worry the Wound",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 4, and 3 more for each Wound in your deck (up to 12 more).",
+    "playedBy": [
+     "enemy/resurrection",
+     "enemy/greysister"
+    ],
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/e_snapshot",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Snap Shot",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Ranged. Deals 8.",
+    "playedBy": [
+     "enemy/crossbowmen",
+     "enemy/fletcher"
+    ],
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_span",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Span and Loose",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays The Bolt. Spoil 8.",
+    "playedBy": [
+     "enemy/fletcher"
+    ],
+    "prepares": "The Bolt",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/e_span2",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Bolt",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Ranged. Deals 15.",
+    "playedBy": [
+     "enemy/fletcher"
+    ],
+    "comesAfter": "Span and Loose (the round before)",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/e_handgonne",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Great Arbalest",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays The Heavy Bolt. Spoil 10. The enemy gains 3 Guard.",
+    "flavour": "It takes two men to span it. It takes one to stand in front of it.",
+    "playedBy": [
+     "enemy/taxfarmer",
+     "enemy/crossbowmen"
+    ],
+    "prepares": "The Heavy Bolt",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/e_handgonne2",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Heavy Bolt",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Ranged. Deals 10. Then the enemy deals 10 again, and Guard does not block the second attack.",
+    "playedBy": [
+     "enemy/taxfarmer",
+     "enemy/crossbowmen"
+    ],
+    "comesAfter": "Great Arbalest (the round before)",
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/e_bristle",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Bristle",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 6 Guard. Counter 2.",
+    "playedBy": [
+     "enemy/tollmen",
+     "enemy/bailiffs",
+     "enemy/thieftaker",
+     "enemy/lostsoldier",
+     "enemy/levy"
+    ],
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/e_shieldwait",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Shield and Wait",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 12 Guard. Counter 3.",
+    "playedBy": [
+     "enemy/sergeant"
+    ],
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/e_fade",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Fade",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. The enemy gains 8 Guard. If your attacks take no Health from the enemy this round, the enemy deals 6.",
+    "playedBy": [
+     "enemy/knifeman",
+     "enemy/footpad",
+     "enemy/relic-thief",
+     "enemy/lostsoldier",
+     "enemy/hedgeknight"
+    ],
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/e_slip",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Sway Aside",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. The enemy gains 5 Guard. If you play a Heavy card this round, the enemy deals 8.",
+    "playedBy": [
+     "enemy/footpad",
+     "enemy/relic-thief"
+    ],
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/e_measure",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Take Your Measure",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. The enemy gains 7 Guard. Deals 0, and 2 more for each card you play this round (up to 10 more).",
+    "playedBy": [
+     "enemy/reeves-champion",
+     "enemy/trialchampion",
+     "enemy/mirror",
+     "enemy/lastlord"
+    ],
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/e_snatch",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Snatch",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy takes 3 coin from you. Backstab: the enemy takes 2 coin more.",
+    "playedBy": [
+     "enemy/beggars",
+     "enemy/footpad",
+     "enemy/deserter"
+    ],
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/e_lift",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Lift",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy takes 2 coin from you. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/cutpurses",
+     "enemy/beggars"
+    ],
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/e_rifle",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Rifle the Pack",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. The enemy takes 3 coin from you. If you gain no Guard from your cards this round, the enemy takes 6 coin instead.",
+    "playedBy": [
+     "enemy/beggars"
+    ],
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/e_dirt",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Dirt in Your Face",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 2 Guard. You are Winded (next round you have 1 less Effort).",
+    "playedBy": [
+     "enemy/knifeman",
+     "enemy/resurrection"
+    ],
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/e_net",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Cast the Net",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 4 Guard. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/thieftaker",
+     "enemy/resurrection"
+    ],
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/e_standdeliver",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Stand and Deliver",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "If you have 4 coin or more, the enemy takes 4 coin from you. If you have less, the enemy deals 9.",
+    "playedBy": [
+     "enemy/tollmen",
+     "enemy/footpad"
+    ],
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/e_fine",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Levy a Fine",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, an Irons is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/bailiffs",
+     "enemy/taxfarmer",
+     "enemy/creditor"
+    ],
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/e_lastoffer",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Last Offer",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 6 Guard. The first time the enemy plays this card in a fight, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
+    "playedBy": [
+     "enemy/tollmen"
+    ],
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/e_breakaway",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Break Away",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays Out of Reach. Spoil 6.",
+    "playedBy": [
+     "enemy/cutpurses",
+     "enemy/knifeman"
+    ],
+    "prepares": "Out of Reach",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/e_breakaway2",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Out of Reach",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 12 Guard. The enemy takes 6 coin from you.",
+    "playedBy": [
+     "enemy/cutpurses",
+     "enemy/knifeman"
+    ],
+    "comesAfter": "Break Away (the round before)",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/e_plate",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Plate Goes Round",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. The enemy takes 2 coin from you, and 1 more for each card you play this round.",
+    "playedBy": [
+     "enemy/deacon",
+     "enemy/creditor"
+    ],
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/e_wishill",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Wish You Ill",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, the common stock",
+    "does": "An Ill-Wished is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/weepingsaint",
+     "enemy/cult-acolytes",
+     "enemy/cult-hierophant",
+     "enemy/nightmother",
+     "enemy/hangedmen"
+    ],
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/e_chill",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Chill Touch",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 5. If you have no Guard left after this attack, a Dread is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/palesaint",
+     "enemy/ashenhost",
+     "enemy/hollowking",
+     "enemy/knocker",
+     "enemy/hangedmen"
+    ],
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/e_shriek",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Shriek",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, the common stock",
+    "does": "Deals 4. A Dread is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/nightmother",
+     "enemy/knocker"
+    ],
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/e_dirge",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Grave Song",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, the common stock",
+    "does": "Deals 2, and 2 more for each Burden in your deck (up to 10 more). A Burden that is in your deck for this fight only does not count.",
+    "playedBy": [
+     "enemy/weepingsaint",
+     "enemy/ashenhost",
+     "enemy/hollowking",
+     "enemy/choirbelow",
+     "enemy/bone-saint"
+    ],
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/e_clapirons",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Clap in Irons",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 4. An Irons is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/bailiffs",
+     "enemy/thieftaker",
+     "enemy/finder"
+    ],
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/e_lien",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Lien",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 5. A Debt is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/taxfarmer",
+     "enemy/creditor"
+    ],
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/e_dragdown",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Drag Down",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 6. If you have no Guard left after this attack, a Fen-Water is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/drowned"
+    ],
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/e_foulbreath",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Foul Breath",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 3. If you have no Guard left after this attack, The Pox is added to your discard pile and stays in your deck for the rest of the run.",
+    "playedBy": [
+     "enemy/plaguecart"
+    ],
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/e_hardquestion",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Hard Question",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 5 Guard. A Doubt is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/finder"
+    ],
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/e_strew",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Strew Caltrops",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "A Caltrops Underfoot is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/thieftaker",
+     "enemy/fletcher"
+    ],
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/e_coated",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Coated Edge",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 5. If you have no Guard left after this attack, you gain 2 Hex.",
+    "playedBy": [
+     "enemy/greysister",
+     "enemy/cult-acolytes",
+     "enemy/nightmother",
+     "enemy/fletcher"
+    ],
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/e_gravedust",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Grave-Dust",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 4. If you have no Guard left after this attack, a Grave-Rot is added to your discard pile and stays in your deck for the rest of the run.",
+    "playedBy": [
+     "enemy/grave-bride",
+     "enemy/bone-saint"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/e_sap",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Sap the Will",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, the common stock",
+    "does": "You lose 1 Nerve. A Dread is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/nightmother",
+     "enemy/hollowking"
+    ],
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/e_scab",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Pick at the Scab",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 4 Guard. A Burden from your discard pile is put on top of your draw pile.",
+    "playedBy": [
+     "enemy/plaguecart"
+    ],
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/e_blacken",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Blacken",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, the common stock",
+    "does": "Deals 3, and 2 more for each Hex on you (up to 10 more).",
+    "playedBy": [
+     "enemy/hedgewitch",
+     "enemy/cult-acolytes",
+     "enemy/cult-hierophant",
+     "enemy/nightmother"
+    ],
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/e_slowpoison",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Something in the Cup",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, the common stock",
+    "does": "At the end of the round 2 rounds after this one, you lose 8 Health. Guard does not block this loss.",
+    "playedBy": [
+     "enemy/greysister",
+     "enemy/the-host"
+    ],
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/e_knit",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Knit",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 4 Guard. The enemy heals 6 Health.",
+    "playedBy": [
+     "enemy/greysister",
+     "enemy/drowned",
+     "enemy/wight",
+     "enemy/hangedmen",
+     "enemy/grave-bride"
+    ],
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/e_through",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Through You",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 5. Guard does not block this attack.",
+    "playedBy": [
+     "enemy/palesaint",
+     "enemy/weepingsaint",
+     "enemy/ashenhost",
+     "enemy/fenlights",
+     "enemy/the-host"
+    ],
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/e_bite",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Bite",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 6. If you have no Guard left after this attack, the enemy heals 4 Health.",
+    "playedBy": [
+     "enemy/changeling",
+     "enemy/the-pack"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/e_grip",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Grip",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays Grip again. Spoil 8. Deals 4. Reaching the Spoil number also cancels this round’s attack.",
+    "playedBy": [],
+    "prepares": "Grip",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/e_court",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Call the Court",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard, and 2 more for each round gone by (up to 10 more).",
+    "playedBy": [
+     "enemy/weepingsaint",
+     "enemy/creditor",
+     "enemy/hollowking",
+     "enemy/palerider",
+     "enemy/grave-bride"
+    ],
+    "placeholderMotif": "hold"
+   }
+  },
+  {
+   "id": "card/e_allatonce",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "All at Once",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 0, and 3 more for each member of the band still standing.",
+    "playedBy": [
+     "enemy/tollmen",
+     "enemy/bailiffs",
+     "enemy/taxfarmer",
+     "enemy/men-at-arms"
+    ],
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/e_swarm",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Swarm",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 0, and 2 more for each member of the band still standing.",
+    "playedBy": [
+     "enemy/beggars",
+     "enemy/flagellants",
+     "enemy/levy",
+     "enemy/cult-acolytes",
+     "enemy/the-pack"
+    ],
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/e_closeranks",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Lock Shields",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 3 Guard for each member of the band still standing.",
+    "playedBy": [
+     "enemy/taxfarmer",
+     "enemy/reavers",
+     "enemy/ashenhost",
+     "enemy/men-at-arms",
+     "enemy/captain"
+    ],
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/e_order",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Bark an Order",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 5 Guard. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.",
+    "playedBy": [
+     "enemy/taxfarmer",
+     "enemy/lastlord",
+     "enemy/sergeant",
+     "enemy/men-at-arms",
+     "enemy/captain"
+    ],
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/e_regroup",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Regroup",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays Back on His Feet. Spoil 8.",
+    "playedBy": [
+     "enemy/reavers"
+    ],
+    "prepares": "Back on His Feet",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/e_regroup2",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Back on His Feet",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy heals 10 Health.",
+    "playedBy": [
+     "enemy/reavers"
+    ],
+    "comesAfter": "Regroup (the round before)",
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/e_hueandcry",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Hue and Cry",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays Help Comes. Spoil 8.",
+    "playedBy": [
+     "enemy/bailiffs",
+     "enemy/levy",
+     "enemy/sergeant"
+    ],
+    "prepares": "Help Comes",
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/e_hueandcry2",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Help Comes",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The first time the enemy plays this card in a fight, the enemy plays 1 more card each round for the rest of the fight. Each later time, the enemy gains 6 Guard at the end of the round, and that Guard is removed when the next round begins.",
+    "playedBy": [
+     "enemy/bailiffs",
+     "enemy/levy",
+     "enemy/sergeant"
+    ],
+    "comesAfter": "Hue and Cry (the round before)",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/e_stiffen",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Stiffen",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 6 Guard. The Fear on the enemy goes down by 6.",
+    "playedBy": [
+     "enemy/lastlord",
+     "enemy/captain"
+    ],
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/e_warcry",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "War Cry",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "For the rest of the fight, each of the enemy’s attacks deals 2 more damage.",
+    "playedBy": [
+     "enemy/reavers",
+     "enemy/jarl"
+    ],
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/e_clinch",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Clinch",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard. You are Weakened next round.",
+    "playedBy": [
+     "enemy/pitfighter",
+     "enemy/champion"
+    ],
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/e_drink",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Drink Deep",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy heals 5 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. A Stumble is added to the enemy’s deck.",
+    "playedBy": [
+     "enemy/drunkknight"
+    ],
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/e_prayer",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Prayer",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard. The enemy heals 5 Health.",
+    "playedBy": [
+     "enemy/flayedprior",
+     "enemy/palesaint",
+     "enemy/finder",
+     "enemy/cult-hierophant",
+     "enemy/hollowking"
+    ],
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/e_sermon",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Brimstone",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 4, and 3 more for each counted card the enemy has already played in this fight (up to 12 more). This is a counted card.",
+    "playedBy": [
+     "enemy/preacher",
+     "enemy/flagellants",
+     "enemy/deacon",
+     "enemy/flayedprior",
+     "enemy/palesaint"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/e_chant",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Chant",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 5 Guard, and 2 more for each counted card the enemy has already played in this fight (up to 8 more). This is a counted card.",
+    "playedBy": [
+     "enemy/flagellants",
+     "enemy/deacon",
+     "enemy/flayedprior",
+     "enemy/palesaint",
+     "enemy/finder"
+    ],
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/e_falter",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Stumble",
+   "facts": {
+    "type": "burden",
+    "rarity": 0,
+    "school": "Enemies, signatures of the bosses",
+    "does": "This card does nothing. If every card the enemy shows in a round is a Stumble or a Wound, the enemy also plays an attack card.",
+    "playedBy": [
+     "enemy/drunkknight"
+    ],
+    "placeholderMotif": "vow"
+   }
+  },
+  {
+   "id": "card/s_cutandrun",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Cut and Run",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 8. If you have no Guard left after this attack, the enemy takes 2 coin from you.",
+    "playedBy": [
+     "enemy/footpad"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/s_flail",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Starved Flail",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 12, and 1 less for each round gone by.",
+    "flavour": "He swings like a man who has not eaten.",
+    "playedBy": [
+     "enemy/deserter"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_whistle",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Whistle for Another",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays A Fourth Man. Spoil 8.",
+    "playedBy": [
+     "enemy/tollmen"
+    ],
+    "prepares": "A Fourth Man",
+    "alsoATrophy": true,
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/s_whistle2",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "A Fourth Man",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy heals 12 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.",
+    "playedBy": [
+     "enemy/tollmen"
+    ],
+    "comesAfter": "Whistle for Another (the round before)",
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/s_pardon",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Beg Your Pardon",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 5 coin from you and you are Crowded (next round you draw 1 card fewer).",
+    "flavour": "He apologises. She is already gone.",
+    "playedBy": [
+     "enemy/cutpurses"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/s_sackrope",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Sack and Rope",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 5 Guard. Deals 5. If you have no Guard left after this attack, you are Winded (next round you have 1 less Effort).",
+    "playedBy": [
+     "enemy/resurrection"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/s_knot",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Knot in the Hair",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays Knot in the Hair again. Spoil 8. An Ill-Wished is added to your discard pile for this fight. Reaching the Spoil number also cancels this round’s effect.",
+    "playedBy": [
+     "enemy/hedgewitch"
+    ],
+    "prepares": "Knot in the Hair",
+    "alsoATrophy": true,
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/s_warrant",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Read the Warrant",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays In the King’s Name. Spoil 9. The enemy gains 9 Guard.",
+    "flavour": "One of them can nearly read it.",
+    "playedBy": [
+     "enemy/bailiffs"
+    ],
+    "prepares": "In the King’s Name",
+    "alsoATrophy": true,
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/s_warrant2",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "In the King’s Name",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 16. If you have no Guard left after this attack, an Irons is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/bailiffs"
+    ],
+    "comesAfter": "Read the Warrant (the round before)",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/s_answerkind",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Answer in Kind",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Reads you. Deals 5, and 2 more for each attack you make this round (up to 8 more).",
+    "playedBy": [
+     "enemy/lostsoldier"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_holdunder",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Hold You Under",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 9. If you have no Guard left after this attack, you are Winded (next round you have 1 less Effort).",
+    "flavour": "You come up short of breath.",
+    "playedBy": [
+     "enemy/drowned"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/s_smallhands",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Small Hands",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 0, and 1 more for each member of the band still standing. The enemy takes 1 coin from you for each member still standing.",
+    "playedBy": [
+     "enemy/beggars"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_scourging",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Scourging",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy loses 4 Health. For the rest of the fight, each of the enemy’s attacks deals 3 more damage. This is a counted card, which makes Brimstone and Chant stronger.",
+    "playedBy": [
+     "enemy/preacher"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/s_nock",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Nock and Aim",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays Loose. Spoil 10. The enemy gains 4 Guard.",
+    "flavour": "The forest is the lord’s. The bow is his.",
+    "playedBy": [
+     "enemy/poacher"
+    ],
+    "prepares": "Loose",
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/o_quickshot",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Quick Shot",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Ranged. Deals 12.",
+    "playedBy": [
+     "enemy/poacher"
+    ],
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_calledup",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Called Up, Not Asked",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "If 5 or more members of the band are still standing, the enemy deals 0, and 2 more for each member still standing. If fewer are standing, the enemy is broken and you win the fight.",
+    "flavour": "Whoever is next gets sent.",
+    "playedBy": [
+     "enemy/levy"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_stepfurther",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "A Step Further Off",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays Further Off. Spoil 8.",
+    "playedBy": [
+     "enemy/relic-thief"
+    ],
+    "prepares": "Further Off",
+    "alsoATrophy": true,
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/s_stepfurther2",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Further Off",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 4 Guard. The third time the enemy plays this card in a fight, the enemy is broken and you win the fight.",
+    "playedBy": [
+     "enemy/relic-thief"
+    ],
+    "comesAfter": "A Step Further Off (the round before)",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/s_whatworked",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "What Worked",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Deals 5. If you lost Health last round, the enemy deals 12 instead.",
+    "playedBy": [
+     "enemy/wildman"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_crowd",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Play to the Crowd",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Reads you. The enemy gains 6 Guard. If you gain Guard from your cards this round, each of the enemy’s attacks deals 1 more damage for the rest of the fight. If you gain none, you have 1 more Effort next round.",
+    "flavour": "The crowd is his, or it is yours.",
+    "playedBy": [
+     "enemy/pitfighter"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/s_shieldrush",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Shield Rush",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 3, and 1 more for each Guard the enemy still has when this attack is made (up to 10 more).",
+    "flavour": "The boss of it, in your teeth.",
+    "playedBy": [
+     "enemy/sergeant"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/s_closegap",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Close the Gap",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. If your attacks take Health from the enemy this round, the enemy deals 0, and 3 more for each member of the band still standing. If not, the enemy deals 0, and 1 more for each member still standing.",
+    "playedBy": [
+     "enemy/men-at-arms"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/s_span",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Span the Bow",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays Loose the Bolt. Spoil 12. The enemy gains 3 Guard.",
+    "playedBy": [
+     "enemy/crossbowmen"
+    ],
+    "prepares": "Loose the Bolt",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/s_bolt",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Loose the Bolt",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Ranged. Deals 12.",
+    "playedBy": [
+     "enemy/crossbowmen"
+    ],
+    "comesAfter": "Span the Bow (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_candles",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Five Candles",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 2 Guard for each member of the band still standing. If 3 or more members are still standing, you gain 1 Hex.",
+    "playedBy": [
+     "enemy/cult-acolytes"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/s_stone",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "A Stone, or a Blessing",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "One of two things happens, each with an even chance. Either the enemy deals 10, or you begin next round with 5 Guard.",
+    "playedBy": [
+     "enemy/madhermit"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_embrace",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "An Embrace, or Sleep",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "One of two things happens, each with an even chance. Either the enemy deals 16, or this card does nothing.",
+    "playedBy": [
+     "enemy/madhermit"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/o_staffhowl",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Staff, or a Howl",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "One of two things happens, each with an even chance. Either the enemy deals 12, or a Dread is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/madhermit"
+    ],
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/s_weep",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Weep",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Wind-up: next round the enemy plays Weep On. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 4 more damage for the rest of the fight.",
+    "flavour": "Alone, crying, and a long way from any house.",
+    "playedBy": [
+     "enemy/changeling"
+    ],
+    "prepares": "Weep On",
+    "alsoATrophy": true,
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/s_weep2",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Weep On",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Wind-up: next round the enemy plays Weep Still. Deals 4. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 4 more damage for the rest of the fight.",
+    "playedBy": [
+     "enemy/changeling"
+    ],
+    "comesAfter": "Weep (the round before)",
+    "prepares": "Weep Still",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/s_weep3",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Weep Still",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. Deals 4. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 4 more damage for the rest of the fight.",
+    "playedBy": [
+     "enemy/changeling"
+    ],
+    "comesAfter": "Weep On (the round before)",
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/o_turn",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Turn",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 10.",
+    "flavour": "It was never a child.",
+    "playedBy": [
+     "enemy/changeling"
+    ],
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_gravecold",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Grave-Cold",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 8. You gain 2 Hex.",
+    "playedBy": [
+     "enemy/wight"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_greatswing",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Great Swing",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Swing. Spoil 12.",
+    "flavour": "He sways.",
+    "playedBy": [
+     "enemy/drunkknight"
+    ],
+    "prepares": "The Swing",
+    "alsoATrophy": true,
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/s_greatswing2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Swing",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 20.",
+    "flavour": "It would cut a door in half.",
+    "playedBy": [
+     "enemy/drunkknight"
+    ],
+    "comesAfter": "Great Swing (the round before)",
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_drill",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Remembered Drill",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 9 Guard. Deals 9.",
+    "flavour": "He had a lord somewhere.",
+    "playedBy": [
+     "enemy/drunkknight"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_couch",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Couch the Lance",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Lance. Spoil 10. The enemy gains 4 Guard.",
+    "playedBy": [
+     "enemy/hedgeknight"
+    ],
+    "prepares": "The Lance",
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_lance",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Lance",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 22.",
+    "playedBy": [
+     "enemy/hedgeknight"
+    ],
+    "comesAfter": "Couch the Lance (the round before)",
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_ridedown",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Ride Him Down",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Backstab: the enemy deals 16. If you have Guard, you lose all your Guard instead, and then the enemy deals 8.",
+    "playedBy": [
+     "enemy/hedgeknight"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_allhands",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "All Hands",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 0, and 3 more for each member of the band still standing.",
+    "playedBy": [
+     "enemy/reavers"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/s_torch",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Put It to the Torch",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays Fire. Spoil 10.",
+    "playedBy": [
+     "enemy/reavers"
+    ],
+    "prepares": "Fire",
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_torch2",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Fire",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 8. Guard does not block this attack. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/reavers"
+    ],
+    "comesAfter": "Put It to the Torch (the round before)",
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/o_chiefaxe",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Chief’s Axe",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 13.",
+    "playedBy": [
+     "enemy/reavers"
+    ],
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/s_salute",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Town’s Salute",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. The enemy gains 8 Guard. If you attack this round, the enemy deals 12.",
+    "playedBy": [
+     "enemy/reeves-champion"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/s_firstblood",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "To First Blood",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 12. If you have no Guard left after this attack, each of the enemy’s attacks deals 1 more damage for the rest of the fight.",
+    "playedBy": [
+     "enemy/reeves-champion"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/s_verse",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Verse",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays So Be It. Spoil 10. The enemy gains 5 Guard.",
+    "playedBy": [
+     "enemy/deacon"
+    ],
+    "prepares": "So Be It",
+    "alsoATrophy": true,
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/s_verse2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "So Be It",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 6. Then, for the rest of the fight, each of the enemy’s attacks deals 3 more damage. This is a counted card, which makes Brimstone and Chant stronger.",
+    "playedBy": [
+     "enemy/deacon"
+    ],
+    "comesAfter": "Verse (the round before)",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_hymn",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Hymn",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 10. This is a counted card, which makes Brimstone and Chant stronger.",
+    "flavour": "The old hymns, with new words.",
+    "playedBy": [
+     "enemy/deacon"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/s_penance",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Shared Penance",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy loses 6 Health. At the end of this round, you lose 6 Health, and Guard does not block this loss. This is a counted card, which makes Litany of Knives, Brimstone, and Chant stronger.",
+    "playedBy": [
+     "enemy/flayedprior"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/s_knives",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Litany of Knives",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 8, and 2 more for each counted card the enemy has already played in this fight (up to 4 more). This is a counted card.",
+    "flavour": "He knows it by heart.",
+    "playedBy": [
+     "enemy/flayedprior"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_ring",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Ring Turns",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 0, and 3 more for each card you play this round (up to 18 more).",
+    "playedBy": [
+     "enemy/cult-hierophant"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_unname",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Unname",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "You lose all your Guard. You gain 2 Hex.",
+    "playedBy": [
+     "enemy/cult-hierophant"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/s_pole",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Pole",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 4 Guard. Deals 7.",
+    "playedBy": [
+     "enemy/ferryman"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_fare",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Count the Fare",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 6 Guard. You are Crowded (next round you draw 1 card fewer).",
+    "flavour": "The boat rocks.",
+    "playedBy": [
+     "enemy/ferryman"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/s_pushpike",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Push of Pike",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 3, and 2 more for each member of the band still standing.",
+    "playedBy": [
+     "enemy/captain"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_doublepay",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Pay Chest",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Chest Is Opened. Spoil 12.",
+    "playedBy": [
+     "enemy/captain"
+    ],
+    "prepares": "The Chest Is Opened",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/s_doublepay2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Chest Is Opened",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "For the rest of the fight, each of the enemy’s attacks deals 3 more damage.",
+    "playedBy": [
+     "enemy/captain"
+    ],
+    "comesAfter": "The Pay Chest (the round before)",
+    "placeholderMotif": "poison"
+   }
+  },
+  {
+   "id": "card/t_doublepay",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "The Company’s Pay Chest",
+   "facts": {
+    "type": "trick",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Once in a fight. Pay 6 coin. For the rest of the fight, your attacks deal 3 more damage and you begin each round with 3 Guard.",
+    "flavour": "Three kings owe the Free Company. The captain still pays.",
+    "playedBy": [
+     "enemy/captain"
+    ],
+    "of": "What The Free Company’s Captain leaves when beaten",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/s_rksalute",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Salute",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Cut. The enemy gains 10 Guard.",
+    "playedBy": [
+     "enemy/revenant-knight"
+    ],
+    "prepares": "Cut",
+    "alsoATrophy": true,
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/s_rkcut",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Cut",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Sword Raised. Deals 14.",
+    "playedBy": [
+     "enemy/revenant-knight"
+    ],
+    "comesAfter": "Salute (the round before)",
+    "prepares": "The Sword Raised",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_rkraise",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Sword Raised",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Overhand of the Dead. Spoil 10.",
+    "playedBy": [
+     "enemy/revenant-knight"
+    ],
+    "comesAfter": "Cut (the round before)",
+    "prepares": "Overhand of the Dead",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_rkfall",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Overhand of the Dead",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 24.",
+    "playedBy": [
+     "enemy/revenant-knight"
+    ],
+    "comesAfter": "The Sword Raised (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_knock",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "One Knock",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays It Comes.",
+    "playedBy": [
+     "enemy/knocker"
+    ],
+    "prepares": "It Comes",
+    "alsoATrophy": true,
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/s_knock2",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "It Comes",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 8.",
+    "playedBy": [
+     "enemy/knocker"
+    ],
+    "comesAfter": "One Knock (the round before)",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_threeknocks",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Three Knocks",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays The Roof. Spoil 12.",
+    "playedBy": [
+     "enemy/knocker"
+    ],
+    "prepares": "The Roof",
+    "alsoATrophy": true,
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/s_roof",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Roof",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 22.",
+    "playedBy": [
+     "enemy/knocker"
+    ],
+    "comesAfter": "Three Knocks (the round before)",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_shieldstorm",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Shield-Storm",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 2 Guard for each member of the band still standing. Deals 2, and 2 more for each member still standing.",
+    "flavour": "The whole line, leaning.",
+    "playedBy": [
+     "enemy/jarl"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_horn",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Horn",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Horn Is Answered. Spoil 12.",
+    "playedBy": [
+     "enemy/jarl"
+    ],
+    "prepares": "The Horn Is Answered",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/s_horn2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Horn Is Answered",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy heals 16 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.",
+    "playedBy": [
+     "enemy/jarl"
+    ],
+    "comesAfter": "Horn (the round before)",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/o_jarlaxe",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Jarl’s Axe",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 13.",
+    "playedBy": [
+     "enemy/jarl"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/t_horn",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Beorn’s Horn",
+   "facts": {
+    "type": "trick",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Once in a fight. Heal 8 Health. Next round you have 2 more Effort and draw 2 more cards.",
+    "flavour": "Eleven ships answered it on the river Arn.",
+    "playedBy": [
+     "enemy/jarl"
+    ],
+    "of": "What The Jarl and His Hearth-Men leaves when beaten",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/s_worry",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Worry",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Reads you. If you gain Guard from your cards this round, the enemy deals 0, and 2 more for each member of the band still standing. If you gain none, the enemy deals 0, and 4 more for each member still standing.",
+    "playedBy": [
+     "enemy/the-pack"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/s_scent",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Blood Scent",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 5, and 3 more for each Wound in your deck (up to 12 more).",
+    "playedBy": [
+     "enemy/the-pack"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/s_reliquary",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Reliquary Opens",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays What Was Kept. Spoil 14. The enemy gains 6 Guard.",
+    "playedBy": [
+     "enemy/bone-saint"
+    ],
+    "prepares": "What Was Kept",
+    "alsoATrophy": true,
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/s_reliquary2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "What Was Kept",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 10. Guard does not block this attack. A Grave-Rot is added to your discard pile and stays in your deck for the rest of the run.",
+    "playedBy": [
+     "enemy/bone-saint"
+    ],
+    "comesAfter": "The Reliquary Opens (the round before)",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_benediction",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Benediction of Bone",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 8 Guard. The enemy heals 4 Health. You gain 1 Hex.",
+    "playedBy": [
+     "enemy/bone-saint"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/s_tribute",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Tribute",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 8.",
+    "flavour": "He still expects it.",
+    "playedBy": [
+     "enemy/barrowking"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/s_crown",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Crown’s Weight",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "2 Dread are added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/barrowking"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/s_bringout",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Bring Out Your Dead",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays The Cart Tips. Spoil 8.",
+    "playedBy": [
+     "enemy/plaguecart"
+    ],
+    "prepares": "The Cart Tips",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/s_bringout2",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Cart Tips",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 6. The Pox is added to your discard pile and stays in your deck for the rest of the run.",
+    "playedBy": [
+     "enemy/plaguecart"
+    ],
+    "comesAfter": "Bring Out Your Dead (the round before)",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/s_quicklime",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Quicklime",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 3. You are Crowded (next round you draw 1 card fewer).",
+    "flavour": "By the shovel, with no ill will.",
+    "playedBy": [
+     "enemy/plaguecart"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_riposte",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Parry and Answer",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Reads you. The enemy gains 10 Guard. Counter 4. If your attacks take no Health from the enemy this round, the enemy deals 9.",
+    "playedBy": [
+     "enemy/duellist"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bide"
+   }
+  },
+  {
+   "id": "card/s_countcoin",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Count the Coin",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays Counted and Gone. Spoil 10.",
+    "playedBy": [
+     "enemy/taxfarmer"
+    ],
+    "prepares": "Counted and Gone",
+    "alsoATrophy": true,
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/s_countcoin2",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Counted and Gone",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy takes 6 coin from you.",
+    "playedBy": [
+     "enemy/taxfarmer"
+    ],
+    "comesAfter": "Count the Coin (the round before)",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/s_kick",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Gallows Kick",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 10, and 2 less for each member of the band still standing.",
+    "flavour": "Heels first.",
+    "playedBy": [
+     "enemy/hangedmen"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/o_rope",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Rope",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 3. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/hangedmen"
+    ],
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/s_beckon",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Beckon",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Reads you. If you play 1 card or none this round, the enemy deals 6. If you play 2 cards, the enemy deals 3. If you play 3 or more cards, this card does nothing. Guard does not block this attack.",
+    "flavour": "Follow me, in the voice of whoever you last buried.",
+    "playedBy": [
+     "enemy/fenlights"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/o_flare",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Flare",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 9.",
+    "playedBy": [
+     "enemy/fenlights"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/s_judgement",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Judgement",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Judgement Falls. Spoil 16. The enemy gains 4 Guard.",
+    "flavour": "The rules were read out twice, for the benefit of whoever loses.",
+    "playedBy": [
+     "enemy/trialchampion"
+    ],
+    "prepares": "The Judgement Falls",
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/s_judgement2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Judgement Falls",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 20. Backstab: a Shame is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/trialchampion"
+    ],
+    "comesAfter": "The Judgement (the round before)",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_gauntlet",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Throw Down the Gauntlet",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 8. If you do not attack this round, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
+    "flavour": "It lies on the stones until somebody answers it.",
+    "playedBy": [
+     "enemy/trialchampion"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_slash",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Open You Up",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5. If you have no Guard left after this attack, you gain 2 Bleed.",
+    "playedBy": [
+     "enemy/knifeman"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/s_pavise",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Behind the Pavise",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays Steps Out to Span. The enemy gains 12 Guard. Deals 3.",
+    "flavour": "Through the slot.",
+    "playedBy": [
+     "enemy/fletcher"
+    ],
+    "prepares": "Steps Out to Span",
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/s_fspan",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Steps Out to Span",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays The Black Bolt. Spoil 12.",
+    "flavour": "He needs both hands and one foot for it.",
+    "playedBy": [
+     "enemy/fletcher"
+    ],
+    "comesAfter": "Behind the Pavise (the round before)",
+    "prepares": "The Black Bolt",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/s_fbolt",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Black Bolt",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Ranged. Deals 16.",
+    "flavour": "He cuts the flights himself, from crow.",
+    "playedBy": [
+     "enemy/fletcher"
+    ],
+    "comesAfter": "Steps Out to Span (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_absolve",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Absolve",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 6 Guard. The enemy heals 6 Health.",
+    "playedBy": [
+     "enemy/greysister"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/s_breakguard",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Break Guard",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "You lose all your Guard. Then the enemy deals 8.",
+    "playedBy": [
+     "enemy/oathbreaker"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_sneer",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Sneer",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. The enemy gains 6 Guard. Deals 3. If you gain Guard from your cards this round, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
+    "playedBy": [
+     "enemy/oathbreaker"
+    ],
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/t_sneer",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "The Oath-Breaker’s Answer",
+   "facts": {
+    "type": "trick",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Once in a fight. Can only be played when the enemy is Open. For the rest of the fight, your attacks deal 3 more damage.",
+    "flavour": "Aelfgar gave it at Sorrowstow, when they asked him for the key.",
+    "playedBy": [
+     "enemy/oathbreaker"
+    ],
+    "of": "What The Oath-Breaker leaves when beaten",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/s_soften",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Soften the Goods",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 8. You are Weakened next round.",
+    "playedBy": [
+     "enemy/thieftaker"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/s_closetrap",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Close the Trap",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Take Alive. Spoil 14. The enemy gains 5 Guard.",
+    "playedBy": [
+     "enemy/thieftaker"
+    ],
+    "prepares": "Take Alive",
+    "alsoATrophy": true,
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/s_closetrap2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Take Alive",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 10. An Irons is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/thieftaker"
+    ],
+    "comesAfter": "Close the Trap (the round before)",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/s_raise",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Raise",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Higher. Deals 2.",
+    "flavour": "A shove with the haft.",
+    "playedBy": [
+     "enemy/mute"
+    ],
+    "prepares": "Higher",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/s_higher",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Higher",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Fall. Spoil 16. The enemy gains 3 Guard. Deals 2. Reaching the Spoil number also cancels this round’s attack.",
+    "playedBy": [
+     "enemy/mute"
+    ],
+    "comesAfter": "Raise (the round before)",
+    "prepares": "The Fall",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/s_mfall",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Fall",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Drag It Free. Deals 26.",
+    "playedBy": [
+     "enemy/mute"
+    ],
+    "comesAfter": "Higher (the round before)",
+    "prepares": "Drag It Free",
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/s_dragfree",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Drag It Free",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Your first attack next round deals 6 more damage. For the rest of the fight, each of the enemy’s attacks deals 2 more damage.",
+    "flavour": "He drags the maul out of the floor.",
+    "playedBy": [
+     "enemy/mute"
+    ],
+    "comesAfter": "The Fall (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/s_yourface",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Face You Wore",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 14.",
+    "playedBy": [
+     "enemy/mirror"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_coat",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Wearing Your Coat",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 8 Guard.",
+    "playedBy": [
+     "enemy/mirror"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/s_blessing",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Blessing",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 8 Guard. The enemy heals 3 Health.",
+    "playedBy": [
+     "enemy/palesaint"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/s_laylow",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Lay Low",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. If you have 8 or more Guard when this card takes effect, you lose all your Guard. Then the enemy deals 11.",
+    "flavour": "For the proud.",
+    "playedBy": [
+     "enemy/palesaint"
+    ],
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/t_laylow",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Wystan Gets Up",
+   "facts": {
+    "type": "attack",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Deal 6, and 1 more for each 2 Guard the enemy has (up to 12 more).",
+    "flavour": "Two abbeys had his body. He got up in one of them.",
+    "playedBy": [
+     "enemy/palesaint"
+    ],
+    "of": "What The Pale Saint leaves when beaten",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_lance1",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "First Lance",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Second Lance. Deals 8.",
+    "flavour": "To see how you sit.",
+    "playedBy": [
+     "enemy/tourney"
+    ],
+    "prepares": "Second Lance",
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/s_lance2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Second Lance",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Third Lance. Spoil 10. The enemy gains 4 Guard. Deals 12.",
+    "flavour": "He has the distance now.",
+    "playedBy": [
+     "enemy/tourney"
+    ],
+    "comesAfter": "First Lance (the round before)",
+    "prepares": "Third Lance",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/s_lance3",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Third Lance",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 20. If you have no Guard left after this attack, you are Weakened next round.",
+    "flavour": "For the gallery.",
+    "playedBy": [
+     "enemy/tourney"
+    ],
+    "comesAfter": "Second Lance (the round before)",
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/t_lance3",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Ordgar’s Third Lance",
+   "facts": {
+    "type": "attack",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Deal 12. From round 3 on, deal 22 instead.",
+    "flavour": "Ordgar of Ormbrook has unhorsed forty men with his third lance.",
+    "playedBy": [
+     "enemy/tourney"
+    ],
+    "of": "What The Champion of the Lists leaves when beaten",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_forbid",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "She Forbids",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 3. You are Winded (next round you have 1 less Effort).",
+    "playedBy": [
+     "enemy/nightmother"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/s_brew",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Brew",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "2 Ill-Wished are added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/nightmother"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/s_march",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "March",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 2, and 2 more for each member of the band still standing.",
+    "flavour": "They do not hurry.",
+    "playedBy": [
+     "enemy/ashenhost"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_bury",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Bury",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "A Dread is added to your discard pile for this fight. If the enemy is at half Health or less, a second Dread is added.",
+    "flavour": "There are more of them in the ground than standing.",
+    "playedBy": [
+     "enemy/ashenhost"
+    ],
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/t_bury",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "The Cellars of Sorrowstow",
+   "facts": {
+    "type": "guard",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Gain 0 Guard, and 5 more for each Burden in your hand (up to 25 more).",
+    "flavour": "Three hundred went down there from the fire.",
+    "playedBy": [
+     "enemy/ashenhost"
+    ],
+    "of": "What The Ashen Host leaves when beaten",
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/s_decree",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Dread Decree",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. If you attack this round, a Dread is added to your discard pile for this fight, and you lose 1 Nerve.",
+    "flavour": "It is read out in an empty hall, and it is still the law.",
+    "playedBy": [
+     "enemy/hollowking"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/s_crownfall",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Crownfall",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 11, and 2 more for each Burden in your deck (up to 10 more). A Burden that is in your deck for this fight only does not count.",
+    "flavour": "It was always going to fall on someone.",
+    "playedBy": [
+     "enemy/hollowking"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/s_gnaw",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Gnaw",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 5, and 1 more for each round gone by (up to 10 more).",
+    "playedBy": [
+     "enemy/famine"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/s_emptybowl",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Empty Bowl",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "You are Crowded (next round you draw 1 card fewer). The enemy heals 3 Health.",
+    "playedBy": [
+     "enemy/famine"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/s_swallow",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Swallow",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 6 Guard. The enemy heals 3 Health. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/fenthing"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/s_heave",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Heave",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays The Heave Lands. Spoil 18.",
+    "playedBy": [
+     "enemy/fenthing"
+    ],
+    "prepares": "The Heave Lands",
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/s_heave2",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Heave Lands",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 24. A Fen-Water is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/fenthing"
+    ],
+    "comesAfter": "Heave (the round before)",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/s_command",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Command",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 7. Next round, the first Attack card you play also costs 1 Nerve.",
+    "flavour": "He has not raised his voice since the county burned.",
+    "playedBy": [
+     "enemy/lastlord"
+    ],
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_standard",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Standard",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 8 Guard and loses all Fear. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.",
+    "flavour": "Nine men stand up straight when it is lifted.",
+    "playedBy": [
+     "enemy/lastlord"
+    ],
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/t_command",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Waltheof’s Order",
+   "facts": {
+    "type": "trick",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Needs 1 Nerve. Lose 1 Nerve and gain 2 Effort. The enemy deals 5 less damage this round.",
+    "flavour": "Earl Waltheof has nine men and a county of ash, and they still salute.",
+    "playedBy": [
+     "enemy/lastlord"
+    ],
+    "of": "What The Last Lord leaves when beaten",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/t_standard",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "The Cinder Banner",
+   "facts": {
+    "type": "trick",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Once in a fight. For the rest of the fight, the first attack card you play each round costs 1 Effort less.",
+    "flavour": "Nobody had carried it for thirty years, until it went up at Iron Ring in the spring.",
+    "playedBy": [
+     "enemy/lastlord"
+    ],
+    "of": "What The Last Lord leaves when beaten",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/s_cverse",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Drowned Verse",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Second Verse. Deals 7. This is a counted card, which makes Brimstone and Chant stronger.",
+    "playedBy": [
+     "enemy/choirbelow"
+    ],
+    "prepares": "Second Verse",
+    "alsoATrophy": true,
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/s_cverse2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Second Verse",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Third Verse. Deals 7. This is a counted card, which makes Brimstone and Chant stronger.",
+    "playedBy": [
+     "enemy/choirbelow"
+    ],
+    "comesAfter": "Drowned Verse (the round before)",
+    "prepares": "Third Verse",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/s_cverse3",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Third Verse",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Hymn Below. Spoil 18. This is a counted card, which makes Brimstone and Chant stronger.",
+    "playedBy": [
+     "enemy/choirbelow"
+    ],
+    "comesAfter": "Second Verse (the round before)",
+    "prepares": "The Hymn Below",
+    "placeholderMotif": "poison"
+   }
+  },
+  {
+   "id": "card/s_chymn",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Hymn Below",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 0, and 6 more for each member of the band still standing.",
+    "playedBy": [
+     "enemy/choirbelow"
+    ],
+    "comesAfter": "Third Verse (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_hour",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Appointed Hour",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "At the end of the round 7 rounds after this one, you lose 30 Health. Guard does not block this loss.",
+    "flavour": "Not Death. One of the ones who ride ahead and make the arrangements.",
+    "playedBy": [
+     "enemy/palerider"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/s_glass",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Glass",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Sand Runs. Spoil 15. The enemy gains 6 Guard.",
+    "playedBy": [
+     "enemy/palerider"
+    ],
+    "prepares": "The Sand Runs",
+    "alsoATrophy": true,
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/s_glass2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Sand Runs",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "At the end of next round, you lose 10 Health. Guard does not block this loss.",
+    "playedBy": [
+     "enemy/palerider"
+    ],
+    "comesAfter": "The Glass (the round before)",
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/s_tears",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Tears",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. An Ill-Wished is added to your discard pile for this fight. If your attacks take Health from the enemy this round, the enemy deals 4, and Guard does not block this attack.",
+    "playedBy": [
+     "enemy/weepingsaint"
+    ],
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/s_stonehand",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Stone Hand",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 9, and 1 more for every 2 Health you are missing (up to 6 more).",
+    "flavour": "It has had a long time to think about where.",
+    "playedBy": [
+     "enemy/weepingsaint"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/t_tears",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Cyneburh’s Tears",
+   "facts": {
+    "type": "guard",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Gain 8 Guard. This round you cannot lose more than 8 Health.",
+    "flavour": "Sold by the phial at Saint Cyneburh’s.",
+    "playedBy": [
+     "enemy/weepingsaint"
+    ],
+    "of": "What The Weeping Saint leaves when beaten",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/s_press",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Ten Thousand Feet",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 4, and 2 more for each round gone by.",
+    "flavour": "It has no choice.",
+    "playedBy": [
+     "enemy/pilgrimage"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/s_trample",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Crush",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays Trample.",
+    "playedBy": [
+     "enemy/pilgrimage"
+    ],
+    "prepares": "Trample",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/s_trample2",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Trample",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 10, and 2 more for each round gone by.",
+    "playedBy": [
+     "enemy/pilgrimage"
+    ],
+    "comesAfter": "The Crush (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/o_passes",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Column Passes",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "From round 8 on, the enemy is broken when this card takes effect, and you win the fight. Before round 8, this card does nothing.",
+    "flavour": "They have gone by.",
+    "playedBy": [
+     "enemy/pilgrimage"
+    ],
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/s_yoursword",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Sword You Carried",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 15.",
+    "playedBy": [
+     "enemy/yourdead"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/s_yourwalk",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "You Know the Walk",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. The enemy gains 10 Guard. If you do not attack this round, the enemy heals 6 Health.",
+    "playedBy": [
+     "enemy/yourdead"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/s_bigone",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Big One",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays The Swing They Paid For. Spoil 10. The enemy gains 4 Guard.",
+    "playedBy": [
+     "enemy/champion"
+    ],
+    "prepares": "The Swing They Paid For",
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_bigone2",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Swing They Paid For",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 20. If you have no Guard left after this attack, the enemy takes 3 coin from you.",
+    "flavour": "The crowd bet on him.",
+    "playedBy": [
+     "enemy/champion"
+    ],
+    "comesAfter": "The Big One (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_interest",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Interest",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 10, and 1 more for each round gone by.",
+    "flavour": "It is worked out to the day.",
+    "playedBy": [
+     "enemy/creditor"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/s_foreclose",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Foreclose",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays Collected. Spoil 12. The enemy takes 4 coin from you.",
+    "flavour": "The paper was made out before you came.",
+    "playedBy": [
+     "enemy/creditor"
+    ],
+    "prepares": "Collected",
+    "alsoATrophy": true,
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/s_foreclose2",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Collected",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 8, and 6 more for each Burden in your hand (up to 18 more).",
+    "flavour": "Nothing is left off the list.",
+    "playedBy": [
+     "enemy/creditor"
+    ],
+    "comesAfter": "Foreclose (the round before)",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_heft",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Heft the Axe",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Fall of the Axe. Spoil 14. The enemy gains 4 Guard.",
+    "flavour": "He takes his time over it.",
+    "playedBy": [
+     "enemy/headsman"
+    ],
+    "prepares": "The Fall of the Axe",
+    "alsoATrophy": true,
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/s_hfall",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Fall of the Axe",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 18. Then, for the rest of the fight, each of the enemy’s attacks deals 2 more damage.",
+    "flavour": "He has never needed a second look at where to put it.",
+    "playedBy": [
+     "enemy/headsman"
+    ],
+    "comesAfter": "Heft the Axe (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/s_wrench",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Wrench Free",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 8. Your first attack next round deals 5 more damage.",
+    "flavour": "The axe is in the block, so he uses his boot.",
+    "playedBy": [
+     "enemy/headsman"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/s_question",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Put to the Question",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. A Dread is added to your discard pile for this fight. If you gain no Guard from your cards this round, a second Dread is added.",
+    "flavour": "He writes the answer down before you give it.",
+    "playedBy": [
+     "enemy/finder"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/s_brand",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Brand",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 7, and 4 more for each Dread in your hand (up to 12 more).",
+    "flavour": "He keeps it hot between questions.",
+    "playedBy": [
+     "enemy/finder"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/t_brand",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Oslac’s Iron",
+   "facts": {
+    "type": "attack",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Deal 6. The enemy gains 2 Hex and 4 Fear.",
+    "flavour": "Oslac carries his own iron, and the parish pays for the coals.",
+    "playedBy": [
+     "enemy/finder"
+    ],
+    "of": "What The Witchfinder leaves when beaten",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_slavenet",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Slaver’s Net",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "An Irons is added to your discard pile for this fight. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/slavers"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/s_headcount",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "By the Head",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "If you are at half your Health or less, the enemy takes 5 coin from you. If you are above half your Health, the enemy deals 0, and 3 more for each member of the band still standing.",
+    "flavour": "You are worth more whole.",
+    "playedBy": [
+     "enemy/slavers"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_maul",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Maul",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 10. Then the enemy deals 3, and Guard does not block the second attack.",
+    "playedBy": [
+     "enemy/toll-breaker"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_farbank",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "No Toll on This Side",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
+    "playedBy": [
+     "enemy/toll-breaker"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/s_key",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Turn a Key",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "You are Crowded (next round you draw 1 card fewer). Each Turn a Key the enemy plays makes What the Keys Are For stronger.",
+    "playedBy": [
+     "enemy/gaoler"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/s_keysfor",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "What the Keys Are For",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 8, and 3 more for each time the enemy has played Turn a Key in this fight (up to 15 more).",
+    "playedBy": [
+     "enemy/gaoler"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/s_lash",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Lash",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy loses 6 Health. For the rest of the fight, each of the enemy’s attacks deals 2 more damage.",
+    "flavour": "They have started on themselves and are looking for company.",
+    "playedBy": [
+     "enemy/flagellants"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/s_namesteel",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Name the Steel",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 6. If you attack this round, the enemy deals 12 instead.",
+    "playedBy": [
+     "enemy/inquisitor"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/s_namecaution",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Name the Caution",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 6. If you gain Guard from your cards this round, the enemy deals 12 instead.",
+    "playedBy": [
+     "enemy/inquisitor"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/o_release",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "He Must Release You",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "From round 7 on, the enemy is broken when this card takes effect, and you win the fight. Before round 7, this card does nothing.",
+    "playedBy": [
+     "enemy/inquisitor"
+    ],
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/s_light",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Light Still Follows",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. The enemy heals 1 Health for each 2 Guard you have when this card takes effect (up to 8).",
+    "flavour": "It follows him as it always did.",
+    "playedBy": [
+     "enemy/fallen-paladin"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/s_smite",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Smite",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 9. If you gain Guard from your cards this round, the enemy deals 14 instead.",
+    "flavour": "He still says the words before the blow.",
+    "playedBy": [
+     "enemy/fallen-paladin"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_aimed",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Takes Aim",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays Aimed Shot.",
+    "playedBy": [
+     "enemy/verderer"
+    ],
+    "prepares": "Aimed Shot",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/s_aimed2",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Aimed Shot",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Ranged. Deals 18.",
+    "playedBy": [
+     "enemy/verderer"
+    ],
+    "comesAfter": "Takes Aim (the round before)",
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/s_drawknife",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Draws His Knife",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 10. If your attacks take Health from the enemy this round, the enemy deals 10 a second time.",
+    "playedBy": [
+     "enemy/verderer"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_sink",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Where Things Sink",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "A Fen-Water is added to your discard pile for this fight. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/bog-witch"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/s_peat",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Peat Hands",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 8. If you have no Guard left after this attack, the enemy heals 5 Health and you gain 1 Hex.",
+    "playedBy": [
+     "enemy/bog-witch"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_veil",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Lifts the Veil",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 5. A Dread is added to your discard pile for this fight. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [
+     "enemy/grave-bride"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/s_vow",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Vow",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Wind-up: next round the enemy plays Till Death. Spoil 14.",
+    "playedBy": [
+     "enemy/grave-bride"
+    ],
+    "prepares": "Till Death",
+    "alsoATrophy": true,
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/s_vow2",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Till Death",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 16. A Guilt is added to your discard pile for this fight.",
+    "playedBy": [
+     "enemy/grave-bride"
+    ],
+    "comesAfter": "The Vow (the round before)",
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/s_alms",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Alms for the King",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "If you have 3 coin or more, the enemy takes 3 coin from you. If you have less, the enemy deals 0, and 1 more for each member of the band still standing.",
+    "playedBy": [
+     "enemy/beggar-king"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/s_bowls",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Every Bowl in the City",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 2, and 1 more for each member of the band still standing.",
+    "playedBy": [
+     "enemy/beggar-king"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/s_findfeet",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Find Your Feet",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 3 Guard. The enemy heals 8 Health.",
+    "flavour": "A man gets up.",
+    "playedBy": [
+     "enemy/wreck-crew"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/s_courtesy",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Returned with Thanks",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 4, and 1 more for each Health your attacks take from the enemy this round.",
+    "flavour": "He gives back everything he is given.",
+    "playedBy": [
+     "enemy/the-host"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/s_delighted",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Delighted You Could Come",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. The enemy gains 6 Guard. The enemy heals 4 Health. If you do not attack this round, a Doubt is added to your discard pile for this fight.",
+    "flavour": "He has laid a place for you.",
+    "playedBy": [
+     "enemy/the-host"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/s_infront",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "In Front of the Men",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. Deals 10. If your attacks take no Health from the enemy this round, each of the enemy’s attacks deals 1 more damage for the rest of the fight.",
+    "playedBy": [
+     "enemy/outlaw-chief"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/s_rally",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Rally the Camp",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "The enemy heals 8 Health. If the enemy is then still at half Health or less, the enemy heals 4 more.",
+    "playedBy": [
+     "enemy/outlaw-chief"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "caltrops"
+   }
+  },
+  {
+   "id": "card/s_rod",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "At the Rod’s Length",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. The enemy gains 8 Guard. If you gain no Guard from your cards this round, the enemy deals 10.",
+    "playedBy": [
+     "enemy/plague-doctor"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/s_bleedyou",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Let a Little Blood",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 5. You gain 3 Bleed.",
+    "flavour": "He calls it treatment.",
+    "playedBy": [
+     "enemy/plague-doctor"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/s_torches",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Torches",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "If 5 or more members of the band are still standing, the enemy deals 4, and 1 more for each member still standing. If fewer are standing, the enemy deals 0, and 1 more for each member still standing.",
+    "playedBy": [
+     "enemy/townsmen"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_paidblow",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Paid Blow",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, the common stock",
+    "does": "Deals 22.",
+    "flavour": "Somebody paid in advance.",
+    "playedBy": [
+     "enemy/assassin"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/s_watch",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "She Watches",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "Reads you. The enemy gains 8 Guard. If you have less than 10 Guard when this card takes effect, the enemy deals 7.",
+    "playedBy": [
+     "enemy/assassin"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "figure/plague-doctor",
+   "class": "person",
+   "group": "people",
+   "name": "Plague doctor",
+   "facts": {
+    "met": [
+     "keeps The Leech",
+     "keeps The Surgeon’s Wagon"
+    ]
+   }
+  },
+  {
+   "id": "figure/smith",
+   "class": "person",
+   "group": "people",
+   "name": "Smith",
+   "facts": {
+    "met": [
+     "keeps The Smith",
+     "keeps The Armourer",
+     "in the event \"The Smith Who Is Owed\"",
+     "in the event \"The Grinder’s Wheel\"",
+     "in the event \"The Quenching Trough\""
+    ]
+   }
+  },
+  {
+   "id": "figure/duelist",
+   "class": "person",
+   "group": "people",
+   "name": "Duelist",
+   "facts": {
+    "met": [
+     "keeps The Master’s Yard",
+     "in the event \"The Fencing-Master’s Fee\"",
+     "in the event \"They Have Heard of You\"",
+     "in the event \"Spilled Wine\""
+    ]
+   }
+  },
+  {
+   "id": "figure/camp-follower",
+   "class": "person",
+   "group": "people",
+   "name": "Camp follower",
+   "facts": {
+    "met": [
+     "keeps The Sutler",
+     "in the event \"A Bottle Going Round\"",
+     "in the event \"The Sutler’s Wagon\""
+    ]
+   }
+  },
+  {
+   "id": "figure/abbess",
+   "class": "person",
+   "group": "people",
+   "name": "Abbess",
+   "facts": {
+    "met": [
+     "keeps The Hospice",
+     "in the event \"Keep the Hours\"",
+     "in the event \"Wear the Chain\"",
+     "in the event \"Confession\""
+    ]
+   }
+  },
+  {
+   "id": "figure/bog-witch",
+   "class": "person",
+   "group": "people",
+   "name": "Bog witch",
+   "facts": {
+    "met": [
+     "keeps The Keeper of the Ring",
+     "in the event \"The Witch-Bottle\""
+    ]
+   }
+  },
+  {
+   "id": "figure/ferryman",
+   "class": "person",
+   "group": "people",
+   "name": "Ferryman",
+   "facts": {
+    "met": [
+     "keeps The Landing Stage",
+     "keeps The Ferryman’s Chest",
+     "keeps The Lantern at the Prow",
+     "in the event \"Something Heavy in the Net\""
+    ]
+   }
+  },
+  {
+   "id": "figure/charcoal-burner",
+   "class": "person",
+   "group": "people",
+   "name": "Charcoal burner",
+   "facts": {
+    "met": [
+     "keeps The Charcoal Sled"
+    ]
+   }
+  },
+  {
+   "id": "figure/sergeant",
+   "class": "person",
+   "group": "people",
+   "name": "Sergeant",
+   "facts": {
+    "met": [
+     "keeps The Muster Field",
+     "in the event \"Drill Until You Drop\"",
+     "in the event \"The Press\""
+    ]
+   }
+  },
+  {
+   "id": "figure/deserter",
+   "class": "person",
+   "group": "people",
+   "name": "Deserter",
+   "facts": {
+    "met": [
+     "in the event \"Terms From the One Who Ran\"",
+     "in the event \"The Old Wound Teaches\"",
+     "in the event \"A Man Holding His Belly In\"",
+     "in the event \"The Deserters’ Court\""
+    ]
+   }
+  },
+  {
+   "id": "figure/cutpurse",
+   "class": "person",
+   "group": "people",
+   "name": "Cutpurse",
+   "facts": {
+    "met": [
+     "in the event \"The Bones\"",
+     "in the event \"A Hand in Your Purse\""
+    ]
+   }
+  },
+  {
+   "id": "figure/hired-blade",
+   "class": "person",
+   "group": "people",
+   "name": "Hired blade",
+   "facts": {
+    "met": [
+     "in the event \"A Quarrel Not Yours\""
+    ]
+   }
+  },
+  {
+   "id": "figure/cult-acolyte",
+   "class": "person",
+   "group": "people",
+   "name": "Cult acolyte",
+   "facts": {
+    "met": [
+     "in the event \"A Buyer of Bad Things\""
+    ]
+   }
+  },
+  {
+   "id": "figure/torchbearer",
+   "class": "person",
+   "group": "people",
+   "name": "Torchbearer",
+   "facts": {
+    "met": [
+     "in the event \"Company on the Road\"",
+     "in the event \"Hire a Light\""
+    ]
+   }
+  },
+  {
+   "id": "figure/bruiser",
+   "class": "person",
+   "group": "people",
+   "name": "Bruiser",
+   "facts": {
+    "met": [
+     "in the event \"Learn by Losing\""
+    ]
+   }
+  },
+  {
+   "id": "figure/castellan",
+   "class": "person",
+   "group": "people",
+   "name": "Castellan",
+   "facts": {
+    "met": [
+     "in the event \"Draw From the Armoury\""
+    ]
+   }
+  },
+  {
+   "id": "figure/magistrate",
+   "class": "person",
+   "group": "people",
+   "name": "Magistrate",
+   "facts": {
+    "met": [
+     "in the event \"The Debtor’s Stone\"",
+     "in the event \"The Magistrate Needs a Witness\""
+    ]
+   }
+  },
+  {
+   "id": "figure/herbwife",
+   "class": "person",
+   "group": "people",
+   "name": "Herbwife",
+   "facts": {
+    "met": [
+     "in the event \"Cards Laid Out\""
+    ]
+   }
+  },
+  {
+   "id": "figure/hedge-priest",
+   "class": "person",
+   "group": "people",
+   "name": "Hedge priest",
+   "facts": {
+    "met": [
+     "in the event \"Unlearning\""
+    ]
+   }
+  },
+  {
+   "id": "figure/relic-thief",
+   "class": "person",
+   "group": "people",
+   "name": "Relic thief",
+   "facts": {
+    "met": [
+     "in the event \"The Relic-Monger\"",
+     "in the event \"A Voice From the Shaft\""
+    ]
+   }
+  },
+  {
+   "id": "figure/bone-saint",
+   "class": "person",
+   "group": "people",
+   "name": "Bone saint",
+   "facts": {
+    "met": [
+     "in the event \"The Saint’s Loan\""
+    ]
+   }
+  },
+  {
+   "id": "figure/barrow-wight",
+   "class": "person",
+   "group": "people",
+   "name": "Barrow wight",
+   "facts": {
+    "met": [
+     "in the event \"The King Under the Hill Lends\""
+    ]
+   }
+  },
+  {
+   "id": "figure/hollow-king",
+   "class": "person",
+   "group": "people",
+   "name": "Hollow king",
+   "facts": {
+    "met": [
+     "in the event \"The Hollow King’s Seat\""
+    ]
+   }
+  },
+  {
+   "id": "figure/lantern-ghost",
+   "class": "person",
+   "group": "people",
+   "name": "Lantern ghost",
+   "facts": {
+    "met": [
+     "in the event \"Follow the Lantern\"",
+     "in the event \"A Stranger at Your Fire\"",
+     "in the event \"The Corner of Your Eye\""
+    ]
+   }
+  },
+  {
+   "id": "figure/wildman",
+   "class": "person",
+   "group": "people",
+   "name": "Wildman",
+   "facts": {
+    "met": [
+     "in the event \"The Wildman’s Barter\""
+    ]
+   }
+  },
+  {
+   "id": "figure/reaver-chief",
+   "class": "person",
+   "group": "people",
+   "name": "Reaver chief",
+   "facts": {
+    "met": [
+     "in the event \"The False Beacon\""
+    ]
+   }
+  },
+  {
+   "id": "figure/drowned-man",
+   "class": "person",
+   "group": "people",
+   "name": "Drowned man",
+   "facts": {
+    "met": [
+     "in the event \"A Body in the Weir\""
+    ]
+   }
+  },
+  {
+   "id": "figure/man-at-arms",
+   "class": "person",
+   "group": "people",
+   "name": "Man at arms",
+   "facts": {
+    "met": [
+     "in the event \"That Is My Brother’s Sword\""
+    ]
+   }
+  },
+  {
+   "id": "figure/levy-spearman",
+   "class": "person",
+   "group": "people",
+   "name": "Levy spearman",
+   "facts": {
+    "met": [
+     "in the event \"An Army Passes\""
+    ]
+   }
+  },
+  {
+   "id": "figure/witchfinder",
+   "class": "person",
+   "group": "people",
+   "name": "Witchfinder",
+   "facts": {
+    "met": [
+     "in the event \"The Dog That Growls\""
+    ]
+   }
+  },
+  {
+   "id": "event/terms-from-the-one-who-ran",
+   "class": "scene",
+   "group": "events",
+   "name": "Terms From the One Who Ran",
+   "facts": {
+    "line": "He ran from the gate. Now a boy brings his offer.",
+    "text": "The boy holds the purse out at arm’s length and keeps his weight on his back foot.",
+    "who": "figure/deserter",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Take the purse and let him be",
+     "Send the boy back with your answer",
+     "Follow the boy",
+     "Send the boy home"
+    ]
+   }
+  },
+  {
+   "id": "event/a-fire-left-burning",
+   "class": "scene",
+   "group": "events",
+   "name": "A Fire Left Burning",
+   "facts": {
+    "line": "Somebody banked it with turf and went. They did not go far.",
+    "text": "A pot, a blanket, a whetstone left on a flat rock. Nobody.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Sleep by it, and leave something on the stone",
+     "Sit up with the whetstone",
+     "Wait for whoever lit it",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/the-bones",
+   "class": "scene",
+   "group": "events",
+   "name": "The Bones",
+   "facts": {
+    "line": "Three bones, a flat stone, and a man who has not lost today.",
+    "text": "He shakes them in a horn cup and does not ask whether you are playing.",
+    "who": "figure/cutpurse",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Throw against him",
+     "Watch his hand first, then throw",
+     "Palm one of his",
+     "Leave him to it"
+    ]
+   }
+  },
+  {
+   "id": "event/a-dead-mans-pack",
+   "class": "scene",
+   "group": "events",
+   "name": "A Dead Man’s Pack",
+   "facts": {
+    "line": "He sat down against it to rest. That was some days ago.",
+    "text": "No wound on him that you can see. The straps are still over his shoulders.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Bury him",
+     "Bury him, and carry his name on",
+     "Go through the pack",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/a-quarrel-not-yours",
+   "class": "scene",
+   "group": "events",
+   "name": "A Quarrel Not Yours",
+   "facts": {
+    "line": "Two men, one debt, and one of them looking round for a second.",
+    "text": "The one who is losing the argument sees you first.",
+    "who": "figure/hired-blade",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Stand with him",
+     "Talk them both down",
+     "Hold the coats and lay a bet",
+     "Leave them to it"
+    ]
+   }
+  },
+  {
+   "id": "event/buyer-of-bad-things",
+   "class": "scene",
+   "group": "events",
+   "name": "A Buyer of Bad Things",
+   "facts": {
+    "line": "He pays for what others pay to be rid of.",
+    "text": "A clean cloth laid out on the ground, and nothing on it yet.",
+    "who": "figure/cult-acolyte",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Sell him a Dread",
+     "Sell him a Guilt",
+     "Sell him a Debt",
+     "Sell him a year off the end",
+     "Sell nothing"
+    ]
+   }
+  },
+  {
+   "id": "event/company-on-the-road",
+   "class": "scene",
+   "group": "events",
+   "name": "Company on the Road",
+   "facts": {
+    "line": "Three at a milestone, each with a reason not to walk alone.",
+    "text": "A boy with a torch, a pilgrim with one shoe, and a man who keeps his sword arm free.",
+    "who": "figure/torchbearer",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "The boy with the torch",
+     "The pilgrim",
+     "The man with the sword",
+     "The man with the sword, at your price",
+     "Walk on alone"
+    ]
+   }
+  },
+  {
+   "id": "event/a-bottle-going-round",
+   "class": "scene",
+   "group": "events",
+   "name": "A Bottle Going Round",
+   "facts": {
+    "line": "Carters at a fire, and a jug that does not seem to empty.",
+    "text": "They make room. The jug comes round before anybody has asked your name.",
+    "who": "figure/camp-follower",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Take a pull and pay for it",
+     "Drink until it is funny",
+     "Drink them under the cart",
+     "Keep walking"
+    ]
+   }
+  },
+  {
+   "id": "event/smith-who-is-owed",
+   "class": "scene",
+   "group": "events",
+   "name": "The Smith Who Is Owed",
+   "facts": {
+    "line": "He does not want your coin. He wants his apprentice back, breathing.",
+    "text": "The boy was taken for a debt that was not his. The men who took him are still in the yard.",
+    "who": "figure/smith",
+    "fits": [
+     "town",
+     "hold"
+    ],
+    "choices": [
+     "Take the errand",
+     "Give your word the boy comes home",
+     "Pay him and skip the errand",
+     "Leave him to his forge"
+    ]
+   }
+  },
+  {
+   "id": "event/fencing-masters-fee",
+   "class": "scene",
+   "group": "events",
+   "name": "The Fencing-Master’s Fee",
+   "facts": {
+    "line": "He will not build on bad habits. He removes them first.",
+    "text": "He watches you cross the yard and has found three things wrong before you reach him.",
+    "who": "figure/duelist",
+    "fits": [
+     "town",
+     "hold"
+    ],
+    "choices": [
+     "Pay for the whole lesson",
+     "Show him you are worth the trouble",
+     "Let him beat one habit out of you",
+     "Go on as you are"
+    ]
+   }
+  },
+  {
+   "id": "event/grinders-wheel",
+   "class": "scene",
+   "group": "events",
+   "name": "The Grinder’s Wheel",
+   "facts": {
+    "line": "He looks at the edge and tells you how you fight. Usually rightly.",
+    "text": "Sparks, a bucket, a queue of two. He holds your blade to the light and grunts.",
+    "who": "figure/smith",
+    "fits": [
+     "town",
+     "hold",
+     "war"
+    ],
+    "choices": [
+     "Let him see to what is worn",
+     "Tell him which",
+     "Work the treadle for him all day",
+     "Keep your edge as it is"
+    ]
+   }
+  },
+  {
+   "id": "event/learn-by-losing",
+   "class": "scene",
+   "group": "events",
+   "name": "Learn by Losing",
+   "facts": {
+    "line": "The pit keeper lets you spar. Sparring is his word for it.",
+    "text": "Sawdust, a rope ring, and a man with forearms like fence posts waiting in it.",
+    "who": "figure/bruiser",
+    "fits": [
+     "town",
+     "outcast",
+     "hold"
+    ],
+    "choices": [
+     "Stand one round",
+     "Stand three",
+     "Put him down in the second",
+     "Watch from the rail"
+    ]
+   }
+  },
+  {
+   "id": "event/bet-on-yourself",
+   "class": "scene",
+   "group": "events",
+   "name": "Bet on Yourself",
+   "facts": {
+    "line": "The odds-maker looks you over like a horse he does not rate.",
+    "text": "He has a slate, a boy to run the bets, and a man waiting in the ring already.",
+    "fits": [
+     "town",
+     "outcast",
+     "hold"
+    ],
+    "choices": [
+     "Back yourself",
+     "Let him see the Wound first",
+     "Ask for his best man",
+     "Keep your coin"
+    ]
+   }
+  },
+  {
+   "id": "event/draw-from-the-armoury",
+   "class": "scene",
+   "group": "events",
+   "name": "Draw From the Armoury",
+   "facts": {
+    "line": "Signed for, in a book, by a man who can count.",
+    "text": "Racks to the rafters, and a ledger chained to the desk as if it were the valuable thing.",
+    "who": "figure/castellan",
+    "fits": [
+     "hold"
+    ],
+    "choices": [
+     "Sign for it",
+     "Take it on your oath",
+     "Carry stores for the quartermaster",
+     "Leave the book shut"
+    ]
+   }
+  },
+  {
+   "id": "event/debtors-stone",
+   "class": "scene",
+   "group": "events",
+   "name": "The Debtor’s Stone",
+   "facts": {
+    "line": "Stand on it bareheaded, say you cannot pay, and it is somebody else’s.",
+    "text": "A worn block in the market, a clerk with a list, and a crowd that came for this.",
+    "who": "figure/magistrate",
+    "fits": [
+     "town"
+    ],
+    "choices": [
+     "Stand on the stone",
+     "Pay one off like an honest fool",
+     "Give your word in place of the coin",
+     "Throw something at whoever is on it",
+     "Walk past"
+    ]
+   }
+  },
+  {
+   "id": "event/cards-laid-out",
+   "class": "scene",
+   "group": "events",
+   "name": "Cards Laid Out",
+   "facts": {
+    "line": "She turns your own deck face up and tuts.",
+    "text": "A back room, a low table, a candle. She lays them out in an order you did not choose.",
+    "who": "figure/herbwife",
+    "fits": [
+     "uncanny",
+     "town",
+     "outcast"
+    ],
+    "choices": [
+     "Have one fixed",
+     "Let her keep the one she tuts at",
+     "Ask about the black card",
+     "Gather them up and go"
+    ]
+   }
+  },
+  {
+   "id": "event/drill-until-you-drop",
+   "class": "scene",
+   "group": "events",
+   "name": "Drill Until You Drop",
+   "facts": {
+    "line": "The sergeant has buried better men than you. He says so often.",
+    "text": "A trampled field, a line of stakes, and a voice that carries to the next county.",
+    "who": "figure/sergeant",
+    "fits": [
+     "hold",
+     "war"
+    ],
+    "choices": [
+     "The spear line",
+     "The sword ring",
+     "Either, and pay him to call it early",
+     "Fall out"
+    ]
+   }
+  },
+  {
+   "id": "event/quenching-trough",
+   "class": "scene",
+   "group": "events",
+   "name": "The Quenching Trough",
+   "facts": {
+    "line": "Old smiths say water will not do. They do not say it loudly.",
+    "text": "A stone trough black at the rim. The smith holds out the knife handle first.",
+    "who": "figure/smith",
+    "fits": [
+     "hold",
+     "war",
+     "under"
+    ],
+    "choices": [
+     "Quench it in your own",
+     "Open the Wound over it",
+     "Use water"
+    ]
+   }
+  },
+  {
+   "id": "event/sing-the-office",
+   "class": "scene",
+   "group": "events",
+   "name": "Keep the Hours",
+   "facts": {
+    "line": "Seven offices a day, the first before light. They expect you at all.",
+    "text": "A bell, a cold choir, and a place in the stalls with nobody’s name on it.",
+    "who": "figure/abbess",
+    "fits": [
+     "holy"
+    ],
+    "choices": [
+     "Keep all seven",
+     "Sing it as one sworn",
+     "Stay for matins",
+     "Sleep through the bell"
+    ]
+   }
+  },
+  {
+   "id": "event/wear-the-chain",
+   "class": "scene",
+   "group": "events",
+   "name": "Wear the Chain",
+   "facts": {
+    "line": "Eleven links, a collar, and a lock the abbess keeps the key to.",
+    "text": "It hangs by the chapter-house door, worn bright on the inside of the collar.",
+    "who": "figure/abbess",
+    "fits": [
+     "holy"
+    ],
+    "choices": [
+     "Wear it",
+     "Ask for the heavier one",
+     "Kiss a link and pay the box",
+     "Leave it on its hook"
+    ]
+   }
+  },
+  {
+   "id": "event/confession",
+   "class": "scene",
+   "group": "events",
+   "name": "Confession",
+   "facts": {
+    "line": "She has heard worse. She will not say from whom.",
+    "text": "A grille, a stool, and a silence that has been kept open for you.",
+    "who": "figure/abbess",
+    "fits": [
+     "holy"
+    ],
+    "choices": [
+     "Confess what weighs on you",
+     "Confess as one sworn",
+     "Confess somebody else",
+     "Say nothing"
+    ]
+   }
+  },
+  {
+   "id": "event/unlearning",
+   "class": "scene",
+   "group": "events",
+   "name": "Unlearning",
+   "facts": {
+    "line": "He asks what you would rather not know how to do.",
+    "text": "A cell, a water jug, no bread. He fasts with you and looks better on it than you do.",
+    "who": "figure/hedge-priest",
+    "fits": [
+     "holy",
+     "wild"
+    ],
+    "choices": [
+     "Put down one",
+     "Put down two",
+     "Put down three",
+     "Eat, and keep what you know"
+    ]
+   }
+  },
+  {
+   "id": "event/alms-box",
+   "class": "scene",
+   "group": "events",
+   "name": "The Alms Box",
+   "facts": {
+    "line": "Oak, iron-bound, and nobody about. The saint above it is looking elsewhere.",
+    "text": "The lock is old. The hinge pins are older.",
+    "fits": [
+     "holy"
+    ],
+    "choices": [
+     "Put something in",
+     "Take what a beggar would",
+     "Empty it",
+     "Leave it be"
+    ]
+   }
+  },
+  {
+   "id": "event/vigil-of-arms",
+   "class": "scene",
+   "group": "events",
+   "name": "The Vigil of Arms",
+   "facts": {
+    "line": "A night on your knees with the blade on the altar.",
+    "text": "One candle. The sacristan shows you where to kneel and takes the cushion away.",
+    "fits": [
+     "holy",
+     "hold"
+    ],
+    "choices": [
+     "Keep the vigil",
+     "Keep it as one sworn",
+     "Sleep in the porch"
+    ]
+   }
+  },
+  {
+   "id": "event/relic-monger",
+   "class": "scene",
+   "group": "events",
+   "name": "The Relic-Monger",
+   "facts": {
+    "line": "Three fingers of the same saint. He had large hands, it seems.",
+    "text": "Three parcels in waxed cloth, each with its own seal and its own story.",
+    "who": "figure/relic-thief",
+    "fits": [
+     "holy",
+     "town"
+    ],
+    "choices": [
+     "Buy one wrapped",
+     "Look at the joints first",
+     "Tell the queue what the other two are",
+     "Buy nothing"
+    ]
+   }
+  },
+  {
+   "id": "event/saints-loan",
+   "class": "scene",
+   "group": "events",
+   "name": "The Saint’s Loan",
+   "facts": {
+    "line": "The bones are owed to the parish. The parish is twelve people now.",
+    "text": "A finger in a glass, on a shelf anyone could reach. Nobody has.",
+    "who": "figure/bone-saint",
+    "fits": [
+     "holy",
+     "under"
+    ],
+    "choices": [
+     "Kiss it and put it back",
+     "Swear to carry it to its parish",
+     "Keep it",
+     "Leave the dead their finger"
+    ]
+   }
+  },
+  {
+   "id": "event/old-wound-teaches",
+   "class": "scene",
+   "group": "events",
+   "name": "The Old Wound Teaches",
+   "facts": {
+    "line": "He has carried his since the ford. He shows you how to stand.",
+    "text": "He sits with one leg out straight and watches how you set your weight down.",
+    "who": "figure/deserter",
+    "fits": [
+     "war",
+     "hold",
+     "outcast"
+    ],
+    "choices": [
+     "Learn to stand on it",
+     "Bring him salve, and learn the rest",
+     "Sit and listen",
+     "Leave him his fire"
+    ]
+   }
+  },
+  {
+   "id": "event/wind-the-great-sling",
+   "class": "scene",
+   "group": "events",
+   "name": "Wind the Great Sling",
+   "facts": {
+    "line": "Forty men on the ropes of a trebuchet, and a gap where one fell.",
+    "text": "The arm creaks back a hand’s width at a time. Somebody is calling the stroke.",
+    "fits": [
+     "war"
+    ],
+    "choices": [
+     "Take the dead man’s place",
+     "Buy a share in the sack",
+     "Watch it throw"
+    ]
+   }
+  },
+  {
+   "id": "event/the-unburied",
+   "class": "scene",
+   "group": "events",
+   "name": "The Unburied",
+   "facts": {
+    "line": "A season in the open. The crows have finished; the rest is yours.",
+    "text": "Eleven, in a row, where a line stood and then did not.",
+    "fits": [
+     "war",
+     "ruin"
+    ],
+    "choices": [
+     "Bury them",
+     "Have the pilgrim say the words",
+     "Go through what is left",
+     "Pass by"
+    ]
+   }
+  },
+  {
+   "id": "event/sutlers-wagon",
+   "class": "scene",
+   "group": "events",
+   "name": "The Sutler’s Wagon",
+   "facts": {
+    "line": "Half now. The rest when somebody else has finished bleeding.",
+    "text": "A tilt cart, a pot on the boil, and a woman who has out-lasted four armies.",
+    "who": "figure/camp-follower",
+    "fits": [
+     "war"
+    ],
+    "choices": [
+     "Eat and be bound up, coin down",
+     "Take it on the slate",
+     "Talk her price down",
+     "Walk on hungry"
+    ]
+   }
+  },
+  {
+   "id": "event/mosaic-floor",
+   "class": "scene",
+   "group": "events",
+   "name": "The Mosaic Floor",
+   "facts": {
+    "line": "Gold tesserae, each the size of a tooth. Somebody has started already.",
+    "text": "A face a room wide, looking up. One eye is already gone.",
+    "fits": [
+     "ruin"
+    ],
+    "choices": [
+     "Pry up three",
+     "Lift three with careful hands",
+     "Take the rest of the face",
+     "Leave the floor"
+    ]
+   }
+  },
+  {
+   "id": "event/king-under-the-hill-lends",
+   "class": "scene",
+   "group": "events",
+   "name": "The King Under the Hill Lends",
+   "facts": {
+    "line": "He has gold and no use for it. He has uses for you.",
+    "text": "The gold is heaped where he can see it. He does not blink, having nothing to blink with.",
+    "who": "figure/barrow-wight",
+    "fits": [
+     "ruin",
+     "under"
+    ],
+    "choices": [
+     "Take a little",
+     "Take a great deal",
+     "Name your own terms",
+     "Leave his gold where it lies"
+    ]
+   }
+  },
+  {
+   "id": "event/break-the-seal",
+   "class": "scene",
+   "group": "events",
+   "name": "A Door Sealed From This Side",
+   "facts": {
+    "line": "Lead in the cracks, and a saint’s name scratched over and over.",
+    "text": "The lead is newer than the door. The scratches are newer than the lead.",
+    "fits": [
+     "ruin",
+     "under"
+    ],
+    "choices": [
+     "Break it",
+     "Listen at it first",
+     "Add your own seal",
+     "Leave it"
+    ]
+   }
+  },
+  {
+   "id": "event/hollow-kings-seat",
+   "class": "scene",
+   "group": "events",
+   "name": "The Hollow King’s Seat",
+   "facts": {
+    "line": "Every barrow in the land faces this chair.",
+    "text": "Black stone, worn hollow where a back has rested. The crown lies on the seat like a thing left to keep a place.",
+    "who": "figure/hollow-king",
+    "fits": [
+     "ruin",
+     "under"
+    ],
+    "choices": [
+     "Sit",
+     "Stand before it and give your name",
+     "Back out the way you came"
+    ]
+   }
+  },
+  {
+   "id": "event/hire-a-light",
+   "class": "scene",
+   "group": "events",
+   "name": "Hire a Light",
+   "facts": {
+    "line": "A boy with a torch and a price. The price changes at the bottom.",
+    "text": "He names a figure and looks at the dark behind you while you think about it.",
+    "who": "figure/torchbearer",
+    "fits": [
+     "under",
+     "ruin"
+    ],
+    "choices": [
+     "Pay what he asks",
+     "Hold him to the first price",
+     "Buy the torches and not the boy",
+     "Go down dark"
+    ]
+   }
+  },
+  {
+   "id": "event/knockers-share",
+   "class": "scene",
+   "group": "events",
+   "name": "The Knockers’ Share",
+   "facts": {
+    "line": "The miners leave a crust at every gallery mouth. Ask them why.",
+    "text": "A row of crusts on a ledge, none of them mouldy, none of them old.",
+    "fits": [
+     "under"
+    ],
+    "choices": [
+     "Leave them something",
+     "Knock back, in their count",
+     "Leave nothing, and say so",
+     "Step over the crusts"
+    ]
+   }
+  },
+  {
+   "id": "event/work-the-seam",
+   "class": "scene",
+   "group": "events",
+   "name": "Work the Seam",
+   "facts": {
+    "line": "Silver, they say. The props say otherwise.",
+    "text": "A face of grey rock with a bright thread in it, and a roof held up by habit.",
+    "fits": [
+     "under"
+    ],
+    "choices": [
+     "Fill a basket",
+     "Set props first, then dig it out",
+     "Swing the big pick",
+     "Leave it to the miners"
+    ]
+   }
+  },
+  {
+   "id": "event/drown-the-paper",
+   "class": "scene",
+   "group": "events",
+   "name": "Drown the Paper",
+   "facts": {
+    "line": "Black water at the bottom of the workings. It has taken wills and bailiffs.",
+    "text": "No ripple, no far side. A stone dropped in makes no sound you can wait for.",
+    "fits": [
+     "under",
+     "water"
+    ],
+    "choices": [
+     "Drown it",
+     "Drown it, and go out by the old adit",
+     "Throw in a coin for whoever is down there",
+     "Step back from the edge"
+    ]
+   }
+  },
+  {
+   "id": "event/witch-bottle",
+   "class": "scene",
+   "group": "events",
+   "name": "The Witch-Bottle",
+   "facts": {
+    "line": "Pins, hair, a little of your own water, and the right word.",
+    "text": "She has the bottle ready. She had it ready before you knocked.",
+    "who": "figure/bog-witch",
+    "fits": [
+     "uncanny",
+     "wild"
+    ],
+    "choices": [
+     "Fill the bottle and call him out",
+     "Buy the word and not the bottle",
+     "Thank her and go"
+    ]
+   }
+  },
+  {
+   "id": "event/drowning-stone",
+   "class": "scene",
+   "group": "events",
+   "name": "The Drowning Stone",
+   "facts": {
+    "line": "A flat stone in black water. It takes weight, and gives some back.",
+    "text": "Whatever is set on it sinks, stone and all, and the stone comes back alone.",
+    "fits": [
+     "uncanny",
+     "water",
+     "wild"
+    ],
+    "choices": [
+     "Leave a handful of coin",
+     "Leave a full purse",
+     "Leave a card you value",
+     "Leave nothing"
+    ]
+   }
+  },
+  {
+   "id": "event/the-bone-fire",
+   "class": "scene",
+   "group": "events",
+   "name": "The Bone-Fire",
+   "facts": {
+    "line": "They burn what the year has finished with. It is not all bones.",
+    "text": "A fire on a hill, taller than a man. People come up, throw something in, and go down without speaking.",
+    "fits": [
+     "wild",
+     "uncanny",
+     "outcast"
+    ],
+    "choices": [
+     "Give it one card",
+     "Give it two",
+     "Give it a burden",
+     "Warm your hands"
+    ]
+   }
+  },
+  {
+   "id": "event/hang-it-on-the-oak",
+   "class": "scene",
+   "group": "events",
+   "name": "Hang It on the Oak",
+   "facts": {
+    "line": "Rags, shoes, a rusted sword. Each a thing somebody could carry no further.",
+    "text": "Three things hang low enough to reach. They turn, though there is no wind.",
+    "fits": [
+     "wild",
+     "uncanny"
+    ],
+    "choices": [
+     "Hang one of yours, and take one down",
+     "Hang a burden",
+     "Touch nothing"
+    ]
+   }
+  },
+  {
+   "id": "event/sleep-inside-the-ring",
+   "class": "scene",
+   "group": "events",
+   "name": "Sleep Inside the Ring",
+   "facts": {
+    "line": "Dry ground, no wind, and nobody local will go near it.",
+    "text": "The grass inside is a different green. Your shadow gets there first.",
+    "fits": [
+     "uncanny"
+    ],
+    "choices": [
+     "Lie down inside",
+     "Sleep outside the stones"
+    ]
+   }
+  },
+  {
+   "id": "event/well-that-weighs",
+   "class": "scene",
+   "group": "events",
+   "name": "The Well That Weighs",
+   "facts": {
+    "line": "Throw in what you can spare. It knows the difference.",
+    "text": "No rope, no bucket. A long way down, something is listening for the splash.",
+    "fits": [
+     "uncanny"
+    ],
+    "choices": [
+     "A handful",
+     "A fistful",
+     "The purse",
+     "Keep your coin dry"
+    ]
+   }
+  },
+  {
+   "id": "event/follow-the-lantern",
+   "class": "scene",
+   "group": "events",
+   "name": "Follow the Lantern",
+   "facts": {
+    "line": "A light over the mere, patient as a hired guide.",
+    "text": "It stops when you stop. It moves off when you take a step.",
+    "who": "figure/lantern-ghost",
+    "fits": [
+     "wild",
+     "uncanny",
+     "water"
+    ],
+    "choices": [
+     "Follow it",
+     "Watch it from the bank"
+    ]
+   }
+  },
+  {
+   "id": "event/wildmans-barter",
+   "class": "scene",
+   "group": "events",
+   "name": "The Wildman’s Barter",
+   "facts": {
+    "line": "He has no use for coin. He bit one once.",
+    "text": "Hides on a line, meat on a spit, and a man who watches your hands and not your face.",
+    "who": "figure/wildman",
+    "fits": [
+     "wild"
+    ],
+    "choices": [
+     "Show him how a thing is done",
+     "Walk his traplines for him",
+     "Wrestle him for the hide coat",
+     "Let the hound make the introductions",
+     "Hold up empty hands and go"
+    ]
+   }
+  },
+  {
+   "id": "event/fishwifes-credit",
+   "class": "scene",
+   "group": "events",
+   "name": "The Fishwife’s Credit",
+   "facts": {
+    "line": "She gives credit to anyone. She has six sons.",
+    "text": "Smoked eel on a string, a slate behind her, and a boy mending nets who is larger than you.",
+    "fits": [
+     "water"
+    ],
+    "choices": [
+     "Take the basket on the slate",
+     "Pay coin like a stranger",
+     "Settle the slate",
+     "Buy nothing"
+    ]
+   }
+  },
+  {
+   "id": "event/rake-the-pans",
+   "class": "scene",
+   "group": "events",
+   "name": "Rake the Pans",
+   "facts": {
+    "line": "Salt is worth more than the men who rake it.",
+    "text": "Grey flats to the horizon, white squares on them, and bent backs in every square.",
+    "fits": [
+     "water"
+    ],
+    "choices": [
+     "Rake a day",
+     "Rake for two",
+     "Rake with the Wound open",
+     "Leave the pans"
+    ]
+   }
+  },
+  {
+   "id": "event/false-beacon",
+   "class": "scene",
+   "group": "events",
+   "name": "The False Beacon",
+   "facts": {
+    "line": "A lantern on a pole, swung where the harbour light should be.",
+    "text": "Men on the shingle with hooks and sacks, looking out at a sail.",
+    "who": "figure/reaver-chief",
+    "fits": [
+     "water"
+    ],
+    "choices": [
+     "Take a turn at the pole",
+     "Put the light out",
+     "Walk the other way"
+    ]
+   }
+  },
+  {
+   "id": "event/riders-behind",
+   "class": "scene",
+   "group": "events",
+   "name": "Riders Behind",
+   "facts": {
+    "line": "Dust on the road behind, and it is keeping your pace.",
+    "text": "Dust on the road behind, and it is keeping your pace. Three of them, riding easy. They have no need to hurry.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Lie in a ditch until they pass",
+     "Outrun them",
+     "Pay a shepherd to point the wrong way",
+     "Choose your ground and wait",
+     "Walk on and let them come up"
+    ]
+   }
+  },
+  {
+   "id": "event/they-have-heard-of-you",
+   "class": "scene",
+   "group": "events",
+   "name": "They Have Heard of You",
+   "facts": {
+    "line": "A young man with a new sword has been waiting for your name.",
+    "text": "A young man with a new sword has been waiting for your name. He has practised what he is going to say. He says it badly.",
+    "who": "figure/duelist",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Give him his fight",
+     "Talk him out of it",
+     "Show him the Wound, and what it cost",
+     "Walk past him"
+    ]
+   }
+  },
+  {
+   "id": "event/what-he-left",
+   "class": "scene",
+   "group": "events",
+   "name": "What He Left",
+   "facts": {
+    "line": "A woman is going through a dead man’s pockets at the gate.",
+    "text": "A woman is going through a dead man’s pockets at the gate. She looks up, and does not ask whether it was you.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Give her what you took from him",
+     "Tell her how he died",
+     "Walk past"
+    ]
+   }
+  },
+  {
+   "id": "event/you-saw-it-done",
+   "class": "scene",
+   "group": "events",
+   "name": "You Saw It Done",
+   "facts": {
+    "line": "You watched a man do a thing he will hang for. He knows you watched.",
+    "text": "You watched a man do a thing he will hang for. He knows you watched. He is standing very still, the way a man does who is deciding something.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Name your price",
+     "Tell the reeve",
+     "Hold his eye, and say nothing",
+     "Look away"
+    ]
+   }
+  },
+  {
+   "id": "event/the-long-night",
+   "class": "scene",
+   "group": "events",
+   "name": "The Long Night",
+   "facts": {
+    "line": "The sun does not come up. Old people say it has happened before.",
+    "text": "The sun does not come up. Old people say it has happened before. Cocks crow at nothing. Somebody is ringing a church bell and has been for hours.",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Walk on in it",
+     "Wait for morning",
+     "Keep a fire, and let people come to it"
+    ]
+   }
+  },
+  {
+   "id": "event/a-hand-in-your-purse",
+   "class": "scene",
+   "group": "events",
+   "name": "A Hand in Your Purse",
+   "facts": {
+    "line": "Somebody light is walking very close behind you.",
+    "text": "Somebody light is walking very close behind you. A touch at your belt, no heavier than a moth.",
+    "who": "figure/cutpurse",
+    "fits": [
+     "any"
+    ],
+    "choices": [
+     "Catch the wrist",
+     "Lift the thief’s own purse",
+     "Turn and grab",
+     "Shout thief"
+    ]
+   }
+  },
+  {
+   "id": "event/something-follows-the-blood",
+   "class": "scene",
+   "group": "events",
+   "name": "Something Follows the Blood",
+   "facts": {
+    "line": "Wolves, keeping to the trees. They are following the blood, not you.",
+    "text": "Wolves, keeping to the trees. They are following the blood, not you. They have been behind you since noon, and they are in no hurry.",
+    "fits": [
+     "wild"
+    ],
+    "choices": [
+     "Cut the Wound clean and burn the rags",
+     "Set the hound on them",
+     "Keep a fire all night, and your back to it",
+     "Throw them your meat",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/shelter-already-taken",
+   "class": "scene",
+   "group": "events",
+   "name": "Shelter Already Taken",
+   "facts": {
+    "line": "The only dry place for a mile has a fire in it already.",
+    "text": "The only dry place for a mile has a fire in it already. Three men round it. None of them gets up.",
+    "fits": [
+     "wild",
+     "ruin"
+    ],
+    "choices": [
+     "Buy a place",
+     "Take it",
+     "Ask as if it were yours to ask",
+     "Sleep in the rain",
+     "Walk on through the night"
+    ]
+   }
+  },
+  {
+   "id": "event/stranger-at-your-fire",
+   "class": "scene",
+   "group": "events",
+   "name": "A Stranger at Your Fire",
+   "facts": {
+    "line": "He asks to share your fire. The fire throws no shadow off him.",
+    "text": "He asks to share your fire. The fire throws no shadow off him. He is courteous. He stands just outside the light until he is asked.",
+    "who": "figure/lantern-ghost",
+    "fits": [
+     "wild",
+     "uncanny"
+    ],
+    "choices": [
+     "Share food",
+     "Ask him his name",
+     "Refuse him"
+    ]
+   }
+  },
+  {
+   "id": "event/man-holding-his-belly",
+   "class": "scene",
+   "group": "events",
+   "name": "A Man Holding His Belly In",
+   "facts": {
+    "line": "Sitting against a milestone, holding himself together with both hands.",
+    "text": "Sitting against a milestone, holding himself together with both hands. He asks if you have anything. He means anything at all.",
+    "who": "figure/deserter",
+    "fits": [
+     "war",
+     "wild"
+    ],
+    "choices": [
+     "Use your salve on him",
+     "End it quickly",
+     "Sit with him",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/chained-chest",
+   "class": "scene",
+   "group": "events",
+   "name": "A Chained Chest in the Ford",
+   "facts": {
+    "line": "Chained shut, and too heavy to have floated there.",
+    "text": "Chained shut, and too heavy to have floated there. Somebody meant to come back for it. The river has other plans by spring.",
+    "fits": [
+     "water"
+    ],
+    "choices": [
+     "Pick the lock",
+     "Break it open",
+     "Drag it to the bank and stamp on the hasp",
+     "Leave it for the river"
+    ]
+   }
+  },
+  {
+   "id": "event/body-in-the-weir",
+   "class": "scene",
+   "group": "events",
+   "name": "A Body in the Weir",
+   "facts": {
+    "line": "Caught on the miller’s sluice. The miller would like it not to be.",
+    "text": "Caught on the miller’s sluice. The miller would like it not to be. By law the parish that finds a corpse answers for it. The miller explains this with his purse already out.",
+    "who": "figure/drowned-man",
+    "fits": [
+     "water"
+    ],
+    "choices": [
+     "Pole it over the weir for him",
+     "Go through its coat first",
+     "Bury him above the flood line",
+     "Fetch the reeve"
+    ]
+   }
+  },
+  {
+   "id": "event/something-heavy-in-the-net",
+   "class": "scene",
+   "group": "events",
+   "name": "Something Heavy in the Net",
+   "facts": {
+    "line": "Six men on a rope, and whatever it is does not want to come.",
+    "text": "Six men on a rope, and whatever it is does not want to come. They offer a share to anyone who will haul. One of them offers to sell his now, unseen, and laughs.",
+    "who": "figure/ferryman",
+    "fits": [
+     "water"
+    ],
+    "choices": [
+     "Haul",
+     "Buy a share unseen",
+     "Watch how the rope hangs, then buy",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/ice-on-the-mere",
+   "class": "scene",
+   "group": "events",
+   "name": "Ice on the Mere",
+   "facts": {
+    "line": "Grey ice, and a line of holes where the last man’s luck ran out.",
+    "text": "Grey ice, and a line of holes where the last man’s luck ran out. It creaks when you put a foot on it, and goes on creaking after you take the foot off.",
+    "fits": [
+     "water",
+     "wild"
+    ],
+    "choices": [
+     "Cross",
+     "Follow the eel-fisher",
+     "Go round by the shore",
+     "Wait for a harder frost"
+    ]
+   }
+  },
+  {
+   "id": "event/washed-out-ford",
+   "class": "scene",
+   "group": "events",
+   "name": "The Ford Is Out",
+   "facts": {
+    "line": "Brown water where the ford was, with a fence post going by in it.",
+    "text": "Brown water where the ford was, with a fence post going by in it. A carter on the far bank shouts something. The river takes it.",
+    "fits": [
+     "water",
+     "wild"
+    ],
+    "choices": [
+     "Wade it",
+     "Carry a merchant’s bales over on your back",
+     "Walk up to the ferry",
+     "Wait for it to drop"
+    ]
+   }
+  },
+  {
+   "id": "event/brothers-sword",
+   "class": "scene",
+   "group": "events",
+   "name": "That Is My Brother’s Sword",
+   "facts": {
+    "line": "A man-at-arms looks at your weapon the way a man looks at a face.",
+    "text": "A man-at-arms looks at your weapon the way a man looks at a face. He asks where you got it. He already knows where his brother went.",
+    "who": "figure/man-at-arms",
+    "fits": [
+     "hold",
+     "town",
+     "war"
+    ],
+    "choices": [
+     "Pay the blood-price",
+     "Offer to settle it",
+     "Say you bought it fairly",
+     "Swear that you came by it clean",
+     "Deny it and walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/nobody-in-particular",
+   "class": "scene",
+   "group": "events",
+   "name": "Nobody in Particular",
+   "facts": {
+    "line": "The porter waves you in with the day-labourers. Nobody looks at your face.",
+    "text": "The porter waves you in with the day-labourers. Nobody looks at your face. Somebody hands you a basket. Nobody asks whose man you are.",
+    "fits": [
+     "town",
+     "hold"
+    ],
+    "choices": [
+     "Go where the labourers go",
+     "Go where the labourers may not",
+     "Carry something heavy somewhere important",
+     "Put the basket down and leave"
+    ]
+   }
+  },
+  {
+   "id": "event/spilled-wine",
+   "class": "scene",
+   "group": "events",
+   "name": "Spilled Wine",
+   "facts": {
+    "line": "Your elbow, his wine, his sleeve. He is already taking off a glove.",
+    "text": "Your elbow, his wine, his sleeve. He is already taking off a glove. The room has gone quiet in the way rooms do.",
+    "who": "figure/duelist",
+    "fits": [
+     "town",
+     "hold"
+    ],
+    "choices": [
+     "Meet him",
+     "Pay for the wine and the sleeve",
+     "Send your second",
+     "Apologise"
+    ]
+   }
+  },
+  {
+   "id": "event/magistrate-needs-a-witness",
+   "class": "scene",
+   "group": "events",
+   "name": "The Magistrate Needs a Witness",
+   "facts": {
+    "line": "He needs one more witness to something you did not see.",
+    "text": "He needs one more witness to something you did not see. The accused is in the dock already, and has the look of a man who knows the count.",
+    "who": "figure/magistrate",
+    "fits": [
+     "town",
+     "hold"
+    ],
+    "choices": [
+     "Swear to it",
+     "Ask to read the deposition",
+     "Swear to what you saw, which was nothing",
+     "Refuse, aloud"
+    ]
+   }
+  },
+  {
+   "id": "event/press-gang",
+   "class": "scene",
+   "group": "events",
+   "name": "The Press",
+   "facts": {
+    "line": "A sergeant with a list, and a quota he has not met.",
+    "text": "A sergeant with a list, and a quota he has not met. He looks at your shoulders, then at his list, and licks his pencil.",
+    "who": "figure/sergeant",
+    "fits": [
+     "war",
+     "hold",
+     "town"
+    ],
+    "choices": [
+     "Show them the Wound",
+     "Buy yourself off the list",
+     "Tell him who you are",
+     "Give them one of yours",
+     "Serve the day",
+     "Refuse"
+    ]
+   }
+  },
+  {
+   "id": "event/an-army-passes",
+   "class": "scene",
+   "group": "events",
+   "name": "An Army Passes",
+   "facts": {
+    "line": "A column four hours long. You stand in the ditch and watch it.",
+    "text": "A column four hours long. You stand in the ditch and watch it. Foot, then wagons, then the engines in pieces, then the people who follow armies.",
+    "who": "figure/levy-spearman",
+    "fits": [
+     "war",
+     "town"
+    ],
+    "choices": [
+     "Fall in at the rear",
+     "Count it",
+     "Pick up what it drops",
+     "Stay in the ditch"
+    ]
+   }
+  },
+  {
+   "id": "event/deserters-court",
+   "class": "scene",
+   "group": "events",
+   "name": "The Deserters’ Court",
+   "facts": {
+    "line": "They are trying one of their own, and want a stranger to judge.",
+    "text": "They are trying one of their own, and want a stranger to judge. He is charged with stealing from the common pot. He says the pot was light before he touched it.",
+    "who": "figure/deserter",
+    "fits": [
+     "war",
+     "outcast"
+    ],
+    "choices": [
+     "Guilty",
+     "Fine him, and keep the fine as the court’s fee",
+     "Look in the pot",
+     "Not proven"
+    ]
+   }
+  },
+  {
+   "id": "event/dog-that-growls",
+   "class": "scene",
+   "group": "events",
+   "name": "The Dog That Growls",
+   "facts": {
+    "line": "A witchfinder’s dog has stopped in the road and will not look away.",
+    "text": "A witchfinder’s dog has stopped in the road and will not look away. The witchfinder follows the dog’s eyes to you, and opens his book.",
+    "who": "figure/witchfinder",
+    "fits": [
+     "holy",
+     "town"
+    ],
+    "choices": [
+     "Bribe the man, not the dog",
+     "Stare him down",
+     "Say a word to the dog",
+     "Submit to the needle",
+     "Run"
+    ]
+   }
+  },
+  {
+   "id": "event/weeping-statue",
+   "class": "scene",
+   "group": "events",
+   "name": "The Weeping Saint in the Niche",
+   "facts": {
+    "line": "A saint in a niche, weeping. A queue. A friar with a bowl.",
+    "text": "A saint in a niche, weeping. A queue. A friar with a bowl. The tears are real water. Where it comes from is the question nobody is asking.",
+    "fits": [
+     "holy",
+     "town"
+    ],
+    "choices": [
+     "Queue, and pay",
+     "Look behind the niche",
+     "Take the bowl",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/the-dead-road",
+   "class": "scene",
+   "group": "events",
+   "name": "The Corpse Road",
+   "facts": {
+    "line": "The straight way is the one the coffins take. Nobody walks it at night.",
+    "text": "The straight way is the one the coffins take. Nobody walks it at night. It runs dead straight between the hedges, and the hedges lean away from it.",
+    "fits": [
+     "uncanny",
+     "ruin",
+     "holy"
+    ],
+    "choices": [
+     "Walk it as one of their own",
+     "Walk it with your eyes down",
+     "Walk it with your eyes up",
+     "Go round by the lanes"
+    ]
+   }
+  },
+  {
+   "id": "event/grave-with-your-name",
+   "class": "scene",
+   "group": "events",
+   "name": "A Grave With Your Name on It",
+   "facts": {
+    "line": "The stone is not old. The name on it is yours.",
+    "text": "The stone is not old. The name on it is yours. Somebody cut it decently, and left the date blank.",
+    "fits": [
+     "ruin",
+     "holy",
+     "war"
+    ],
+    "choices": [
+     "Dig",
+     "Leave something on it",
+     "Read the rest of the stone",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/hollow-wall",
+   "class": "scene",
+   "group": "events",
+   "name": "The Hollow Wall",
+   "facts": {
+    "line": "A stretch of wall that rings hollow when your scabbard knocks it.",
+    "text": "A stretch of wall that rings hollow when your scabbard knocks it. New mortar over old stone, and the old stone is scratched from the inside.",
+    "fits": [
+     "ruin",
+     "under",
+     "hold"
+    ],
+    "choices": [
+     "Break it open",
+     "Look before you break",
+     "Have a light held to the crack",
+     "Leave it walled"
+    ]
+   }
+  },
+  {
+   "id": "event/corner-of-your-eye",
+   "class": "scene",
+   "group": "events",
+   "name": "The Corner of Your Eye",
+   "facts": {
+    "line": "Not there when you turn. Only you can see it.",
+    "text": "Not there when you turn. Only you can see it. It has been at the edge of sight since the gate, and it is nearer now.",
+    "who": "figure/lantern-ghost",
+    "fits": [
+     "uncanny",
+     "ruin",
+     "under"
+    ],
+    "choices": [
+     "Turn and look at it",
+     "Follow where it goes",
+     "Have the pilgrim pray it off",
+     "Do not turn"
+    ]
+   }
+  },
+  {
+   "id": "event/voice-from-the-shaft",
+   "class": "scene",
+   "group": "events",
+   "name": "A Voice From the Shaft",
+   "facts": {
+    "line": "Somebody is calling from the bottom. He has been calling a while.",
+    "text": "Somebody is calling from the bottom. He has been calling a while. He says he has a sack down there, and then plainly wishes he had not said it.",
+    "who": "figure/relic-thief",
+    "fits": [
+     "under",
+     "wild",
+     "ruin"
+    ],
+    "choices": [
+     "Haul him up",
+     "Haul up the sack first",
+     "Lower him your salve and tell the next village",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/tapping-from-the-other-side",
+   "class": "scene",
+   "group": "events",
+   "name": "Tapping From the Other Side",
+   "facts": {
+    "line": "A fall of rock, and tapping from behind it. Three taps, then three.",
+    "text": "A fall of rock, and tapping from behind it. Three taps, then three. It is slower than it was when you first heard it.",
+    "fits": [
+     "under"
+    ],
+    "choices": [
+     "Dig",
+     "Shore it first, then dig",
+     "Listen to it stop",
+     "Go back the way you came"
+    ]
+   }
+  },
+  {
+   "id": "event/the-lamp-goes-out",
+   "class": "scene",
+   "group": "events",
+   "name": "The Lamp Goes Out",
+   "facts": {
+    "line": "Not a draught. Something pinched the wick.",
+    "text": "Not a draught. Something pinched the wick. You can hear it breathing, or the mine breathing, which down here may be the same.",
+    "fits": [
+     "under"
+    ],
+    "choices": [
+     "Have a light struck",
+     "Stand still until it has finished looking",
+     "Go on by the wall",
+     "Sit down and wait to be let go"
+    ]
+   }
+  },
+  {
+   "id": "event/your-reflection-is-late",
+   "class": "scene",
+   "group": "events",
+   "name": "Your Reflection Is Late",
+   "facts": {
+    "line": "In the pool, your reflection moves a moment after you do.",
+    "text": "In the pool, your reflection moves a moment after you do. It puts its hand to the surface from underneath, and waits for yours.",
+    "fits": [
+     "uncanny",
+     "water"
+    ],
+    "choices": [
+     "Reach in",
+     "Ask what it wants",
+     "Step back from the water"
+    ]
+   }
+  },
+  {
+   "id": "event/the-thirteenth-stone",
+   "class": "scene",
+   "group": "events",
+   "name": "The Thirteenth Stone",
+   "facts": {
+    "line": "Twelve stones on every map. You have counted thirteen, twice.",
+    "text": "Twelve stones on every map. You have counted thirteen, twice. It is a little shorter than the rest, and it stands the way a man stands who is waiting.",
+    "fits": [
+     "uncanny"
+    ],
+    "choices": [
+     "Stand in the gap beside it until dawn",
+     "Scrape the moss off its face",
+     "Leave something at its foot",
+     "Count twelve, and walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/fog-on-the-moor",
+   "class": "scene",
+   "group": "events",
+   "name": "Fog on the Moor",
+   "facts": {
+    "line": "You can see your hand. You are less sure about your feet.",
+    "text": "You can see your hand. You are less sure about your feet. The road was here a moment ago. There are lights, off to the left, where no house is.",
+    "fits": [
+     "wild",
+     "uncanny",
+     "water"
+    ],
+    "choices": [
+     "Walk on",
+     "Follow the lights",
+     "Let the hound find the road",
+     "Send the torch ahead",
+     "Sit down until it lifts"
+    ]
+   }
+  },
+  {
+   "id": "site/village",
+   "class": "scene",
+   "group": "sites",
+   "name": "A village",
+   "facts": {
+    "line": "A few roofs and a well."
+   }
+  },
+  {
+   "id": "site/town",
+   "class": "scene",
+   "group": "sites",
+   "name": "A town",
+   "facts": {
+    "line": "A market, an inn, and people who talk."
+   }
+  },
+  {
+   "id": "site/city",
+   "class": "scene",
+   "group": "sites",
+   "name": "A city",
+   "facts": {
+    "line": "Walls, guilds, and everything for sale."
+   }
+  },
+  {
+   "id": "site/healer",
+   "class": "scene",
+   "group": "sites",
+   "name": "A healer",
+   "facts": {
+    "line": "Health is restored here, at a price."
+   }
+  },
+  {
+   "id": "site/rest",
+   "class": "scene",
+   "group": "sites",
+   "name": "A place to rest",
+   "facts": {
+    "line": "A roof and a fire."
+   }
+  },
+  {
+   "id": "site/smith",
+   "class": "scene",
+   "group": "sites",
+   "name": "A smith",
+   "facts": {
+    "line": "Gear is made and mended here."
+   }
+  },
+  {
+   "id": "site/trader",
+   "class": "scene",
+   "group": "sites",
+   "name": "A trader",
+   "facts": {
+    "line": "Wares are bought and sold here."
+   }
+  },
+  {
+   "id": "site/trainer",
+   "class": "scene",
+   "group": "sites",
+   "name": "A trainer",
+   "facts": {
+    "line": "Cards are taught and bettered here."
+   }
+  },
+  {
+   "id": "site/shrine",
+   "class": "scene",
+   "group": "sites",
+   "name": "A shrine",
+   "facts": {
+    "line": "A holy place by the way."
+   }
+  },
+  {
+   "id": "site/cache",
+   "class": "scene",
+   "group": "sites",
+   "name": "A cache",
+   "facts": {
+    "line": "Something was left here."
+   }
+  },
+  {
+   "id": "site/bridge",
+   "class": "scene",
+   "group": "sites",
+   "name": "A bridge",
+   "facts": {
+    "line": "The river is crossed here by a bridge."
+   }
+  },
+  {
+   "id": "site/ford",
+   "class": "scene",
+   "group": "sites",
+   "name": "A ford",
+   "facts": {
+    "line": "The river is waded here."
+   }
+  },
+  {
+   "id": "site/ferry",
+   "class": "scene",
+   "group": "sites",
+   "name": "A ferry",
+   "facts": {
+    "line": "A boat crosses the water here."
+   }
+  },
+  {
+   "id": "site/pass",
+   "class": "scene",
+   "group": "sites",
+   "name": "A pass",
+   "facts": {
+    "line": "The way over the mountains."
+   }
+  },
+  {
+   "id": "site/lord",
+   "class": "scene",
+   "group": "sites",
+   "name": "A lord’s seat",
+   "facts": {
+    "line": "The stronghold of the lord of a land."
+   }
+  },
+  {
+   "id": "site/fight",
+   "class": "scene",
+   "group": "sites",
+   "name": "A site held by enemies",
+   "facts": {
+    "line": "You fight when you arrive."
+   }
+  },
+  {
+   "id": "site/camp",
+   "class": "scene",
+   "group": "sites",
+   "name": "Your camp",
+   "facts": {
+    "line": "You sleep outside, a night or several, and something may find you."
+   }
+  },
+  {
+   "id": "screen/title",
+   "class": "screen",
+   "group": "screens",
+   "name": "The title",
+   "facts": {
+    "line": "The first thing one sees: the whole continent and one person before it. The name of the game stands in the upper middle."
+   }
+  },
+  {
+   "id": "screen/heroes",
+   "class": "screen",
+   "group": "screens",
+   "name": "Choosing a character",
+   "facts": {
+    "line": "Three people who set out. Large portraits stand in front of it."
+   }
+  },
+  {
+   "id": "screen/death",
+   "class": "screen",
+   "group": "screens",
+   "name": "The end of a run",
+   "facts": {
+    "line": "You are dead. What you did stands written in the middle."
+   }
+  },
+  {
+   "id": "screen/victory",
+   "class": "screen",
+   "group": "screens",
+   "name": "A lord is beaten",
+   "facts": {
+    "line": "The seat of a lord, empty."
    }
   }
  ]
