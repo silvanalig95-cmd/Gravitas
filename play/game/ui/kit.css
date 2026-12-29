@@ -9,17 +9,16 @@
 @font-face { font-family: 'Spectral'; src: url(fonts/spectral-400.woff2) format('woff2'); font-weight: 400; font-display: block; }
 @font-face { font-family: 'Spectral'; src: url(fonts/spectral-400i.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: block; }
 @font-face { font-family: 'Spectral'; src: url(fonts/spectral-600.woff2) format('woff2'); font-weight: 600; font-display: block; }
-/* The numerals: Grenze Gotisch, heavy, for numbers and for nothing else. The face is given the digits and the signs that stand with a number
-   only (unicode-range), so that a word beside a number keeps its own face whatever a rule says. Its figures are old-style unless lining
-   figures are asked for: every rule that names it also sets font-feature-settings: 'lnum' 1 (after any font shorthand, which resets it).
-   It is narrower than the text faces and smaller on the body: set it some 2 to 3 points larger than the words around it. */
-@font-face { font-family: 'Grenze Gotisch'; src: url(fonts/grenze-gotisch-700.woff2) format('woff2'); font-weight: 700; font-display: block; unicode-range: U+30-39, U+2B, U+2D, U+2F, U+25, U+D7, U+2212; }
-@font-face { font-family: 'Grenze Gotisch'; src: url(fonts/grenze-gotisch-800.woff2) format('woff2'); font-weight: 800; font-display: block; unicode-range: U+30-39, U+2B, U+2D, U+2F, U+25, U+D7, U+2212; }
+/* The numerals: Cormorant Garamond, bold, for numbers and for nothing else. The face is given the digits and the signs that stand with a number
+   only (unicode-range), so that a word beside a number keeps its own face whatever a rule says. One file serves every weight a rule asks for,
+   so no weight is ever faked. Rules that name it also set font-feature-settings: 'lnum' 1 (lining figures), which this face has by default.
+   The sizes were set for the face before it (Grenze Gotisch, which read as comic from close) and suit this one. */
+@font-face { font-family: 'Cormorant Garamond'; src: url(fonts/cormorant-garamond-700.woff2) format('woff2'); font-weight: 100 900; font-display: block; unicode-range: U+30-39, U+2B, U+2D, U+2F, U+25, U+D7, U+2212; }
 :root { color-scheme: dark; --bg1: #1c2027; --bg2: #14171c; --stage: #0f1115; --panel: #20252d; --panel2: #262c36; --well: #171a1f; --line: #343b47;
   --text: #d6d2c9; --muted: #a2a7ae; --dim: #7f8690; --title: #efe2c6; --acc: #c9a467; --acc2: #e6c887; --accd: #7a6238;
   --bad: #f0a6a6; --badd: #c5544c; --good: #a6dca8; --goodd: #4f8a58; --hex: #b384e0; --steel: #9db4d6; --kz: 1;
   /* a number among words of the text face (--numf), and among words of the label face (--numc) */
-  --numf: 'Grenze Gotisch', 'Spectral', Georgia, serif; --numc: 'Grenze Gotisch', 'Cinzel', serif;
+  --numf: 'Cormorant Garamond', 'Spectral', Georgia, serif; --numc: 'Cormorant Garamond', 'Cinzel', serif;
   /* The six kinds of card: oxblood, steel blue, old bronze, faded violet, verdigris, lead. Each has a tone for words and symbols on dark
      ground (--k-…: readable, and never brighter than a card's name) and a deep tone for what is filled or ruled (--kd-…).
      Wherever a kind is shown (a card, a name plate, a symbol, the sum of a round) it is these and no other. */

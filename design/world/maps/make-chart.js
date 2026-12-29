@@ -22,7 +22,7 @@ const { chromium } = require('playwright');
 const GAME = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', '..', 'play', 'game')), OUT = path.resolve(process.argv[3] || __dirname);
 const NEED = ['world.js', 'data/world-map.js', 'ui/map-roads.js', 'ui/map-view.js'];
 const FONTS = [['Cinzel', 400, 'normal', 'cinzel-400.woff2'], ['Cinzel', 600, 'normal', 'cinzel-600.woff2'], ['Spectral', 400, 'normal', 'spectral-400.woff2'], ['Spectral', 400, 'italic', 'spectral-400i.woff2'],
-  ['Spectral', 600, 'normal', 'spectral-600.woff2'], ['Grenze Gotisch', 700, 'normal', 'grenze-gotisch-700.woff2']];
+  ['Spectral', 600, 'normal', 'spectral-600.woff2'], ['Cormorant Garamond', 700, 'normal', 'cormorant-garamond-700.woff2']];
 
 // ======================================================================================================================================
 // Everything below this line, to the end of chart(), runs in the page.
@@ -34,7 +34,7 @@ async function chart(o) {
   const vn = (s, x, y) => { const x0 = Math.floor(x), y0 = Math.floor(y), tx = sm(x - x0), ty = sm(y - y0), a = hf(s, x0, y0), b = hf(s, x0 + 1, y0), c = hf(s, x0, y0 + 1), d = hf(s, x0 + 1, y0 + 1); return (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty; };
   const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
   const log = [], say = (...a) => log.push(a.join(' '));
-  await document.fonts.ready; await Promise.all(['400 20px Cinzel', '600 20px Cinzel', '400 20px Spectral', 'italic 400 20px Spectral', '600 20px Spectral', '700 20px "Grenze Gotisch"'].map(f => document.fonts.load(f)));
+  await document.fonts.ready; await Promise.all(['400 20px Cinzel', '600 20px Cinzel', '400 20px Spectral', 'italic 400 20px Spectral', '600 20px Spectral', '700 20px "Cormorant Garamond"'].map(f => document.fonts.load(f)));
   if (!self.MapView || !MapView.ground) throw new Error('The map painter of this folder has no MapView.ground: it is older than the chart. Use play/game of this repository, or pack a build from it.');
 
   // ---------------------------------------------------------------------------------------------------------------- the sheet
@@ -181,7 +181,7 @@ async function chart(o) {
   for (const p of PLACES) p.ob = lay(box((p.sb[0] + p.sb[2]) / 2, (p.sb[1] + p.sb[3]) / 2, p.sb[2] - p.sb[0] - 2, p.sb[3] - p.sb[1] - 2, 0, 'sign'));
 
   // ---------------------------------------------------------------------------------------------------------------- lettering
-  const F = { cinzel: (px, wt) => `${wt || 600} ${px}px Cinzel, serif`, ital: px => `italic 400 ${px}px Spectral, serif`, text: (px, wt) => `${wt || 400} ${px}px Spectral, serif`, num: px => `700 ${px}px "Grenze Gotisch", Cinzel, serif` };
+  const F = { cinzel: (px, wt) => `${wt || 600} ${px}px Cinzel, serif`, ital: px => `italic 400 ${px}px Spectral, serif`, text: (px, wt) => `${wt || 400} ${px}px Spectral, serif`, num: px => `700 ${px}px "Cormorant Garamond", Cinzel, serif` };
   const mctx = sheet(8, 8).getContext('2d'), wcache = new Map(), widthOf = (font, text) => { const k = font + '|' + text; let w = wcache.get(k); if (w == null) { mctx.font = font; w = mctx.measureText(text).width; wcache.set(k, w); } return w; };
   // one line of lettering, set letter by letter along a line that may bend. at(t) → [x, y, angle] for the distance t from the middle of the line.
   const setLine = (text, font, px, track, at, capsOnly) => { const ch = [...text], ws = ch.map(c => c === ' ' ? px * .3 + track * .55 : widthOf(font, c)), total = ws.reduce((a, b) => a + b, 0) + track * (ch.length - 1), hgt = capsOnly ? px * .74 : px * .98, lift = capsOnly ? px * .35 : px * .26, glyphs = []; let t = -total / 2;
