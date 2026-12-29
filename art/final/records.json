@@ -15374,6 +15374,58 @@
       ],
       "saved": "png"
     },
+    "event/confession": {
+      "seed": 3306105507,
+      "prompt": "dark_fantasy_illustration A close view of an iron grille set in a thick stone wall, with the pale lined face of an old abbess in a white wimple and a black veil dim behind its bars, and a low empty wooden stool standing before it, in a narrow stone passage, with one shaft of grey-blue daylight falling from a slit window onto the stool. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. A silence kept open for somebody. One cold shaft of daylight, and darkness behind the bars. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an iron grille set in a thick stone wall, with the pale lined face of an old abbess in a white wimple and a black veil dim behind its bars, and a low empty wooden stool standing before it",
+      "setting": "in a narrow stone passage, with one shaft of grey-blue daylight falling from a slit window onto the stool",
+      "mood": "A silence kept open for somebody. One cold shaft of daylight, and darkness behind the bars.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "close",
+      "for": "event/confession",
+      "painted": "2026-12-29T08:39:22Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
     "event/debtors-stone": {
       "seed": 1029816357,
       "prompt": "dark_fantasy_illustration A distant view of many small figures who together make one shape: a crowd of townsfolk in brown and grey hoods standing in a wide ring in a market square, and in the open middle one thin bareheaded man in a white shirt, up on a low worn block of stone, with a heavy man in a black gown and a scarlet cap at a table beside the stone and tall gabled house fronts behind, under a low blue-grey sky of rolling cloud. The figures are small, dark and alike, and stand close; together they lie across the middle band of the image, and the outline of the whole mass is sharp and clear. The land and the sky around it are simple. Shabby and festive: they came for this. Dull even daylight, with the white shirt the one bright thing. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
