@@ -77,11 +77,18 @@ Further requests of that evening:
   screen's word "Stays" for a Wind-up that names itself goes, so that Stays means only the new keyword; no plate between the card and the sum row, the
   Spoil meter stands under the next-round card with one plain sentence; card words are set one mechanic to a block. Given to the playtest job (its
   worktree), which builds Stance, Falters and Stays in the same functions.
-- **Still running in worktrees under `.claude/worktrees`:** the playtest build (Stance, Falters, Stays), and voice lines with the choice at an enemy's
-  flight. Both edit `ui/fight-view.js`; merge them one after the other by three-way merge, as the map and the places were.
+- **11, done** (99d7ed2). Voice lines: `design/cards/voices.js`, built into the data by `data/build.js`; the rule of the decision when an enemy would
+  leave is in `EFFECTS.md` (let it go for the ransom, or go after it at a shown chance of 50% at the breaking point rising to 100% near 0 Health). Test:
+  `node play/game/voices.test.js <packed folder>`.
+- **Still running in a worktree under `.claude/worktrees`:** the playtest build (Stance, Falters, Stays, and the notes on the enemy's card above). It
+  began before the map, the places and the voices were merged and edits `ui/fight-view.js`, `ui/kit.js`, `fight.js`: merge it by three-way merge against
+  its base commit, as the others were, then run every test and `voices.test.js`.
 - **The world's name** is set aside by the designer for later. The offers stand at the end of `design/world/LORE.md`; two further rounds were given in
   conversation (Latin names with a descriptive second name; the designer wants it opaque and ominous, a name people in the world may never use).
-- **The nature school** is a proposal only: `design/cards/next/PITCH.md` (The Hungry Gap). The designer has not yet said whether it is what was meant.
+- **The nature school.** The designer on The Hungry Gap (`design/cards/next/PITCH.md`): it may stay as a school of its own, but it is not the nature
+  school. That one is nature magic, tribal magic and druidism, dealings with animals, the forces of nature, primal attacks. A second proposal is being
+  written to `design/cards/next/NATURE.md` and `nature-cards.js`. **After it no further new schools:** the work goes to playtesting and to more cards
+  for the schools that exist.
 - **The web playable** is behind the repository (no new map, no places work, 37 pictures missing in its store). The designer plays from the repository
   with `Play Gravitas.cmd`. Update it when the two running jobs are merged.
 
