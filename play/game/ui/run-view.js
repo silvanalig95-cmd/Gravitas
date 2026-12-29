@@ -498,7 +498,9 @@ function start(el, opts) {
   function deckSheet() { const order = { attack: 0, guard: 1, trick: 2, curse: 3, companion: 4, burden: 5 }, l = S.me.deck.slice().sort((a, b) => (order[X.def(a).type] - order[X.def(b).type]) || X.def(a).name.localeCompare(X.def(b).name));
     return K.sheet({ title: 'Your fight deck', sub: plural(l.length, 'card'), body: `<div class="kit-grid">${l.map(c => K.card(c, S)).join('')}</div>` }); }
   function faultSheet() { return K.sheet({ title: 'The fight would not open', sub: 'A fault in the game, not in your play', close: false, body: `<div class="menu wide"><p>Your run is saved, with this fight still to be fought. The fault, for the report: <b>${esc(ui.fault)}</b></p>${K.btn('Try again', { attrs: 'data-do="retry"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
-  function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
+  // voice lines: what the people of a fight say, in a box beside them. The fight screen keeps the choice (FightView.voices) and leaves them out when it is off.
+  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) : ''; };
+  function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${voicesBtn()}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
 
   // ------------------------------------------------------------------------------------------------ the full screens before their pictures
   // The title (screen/title), the choice of a character (screen/heroes) and the end of a run (screen/death) lie before their painted pictures, turned down as
@@ -604,6 +606,7 @@ function start(el, opts) {
       case 'title': S = null; ui.sheet = null; return render();
       case 'retry': ui.fault = null; return settle();
       case 'abandon': store.clear(); S = null; ui.sheet = null; ui.fault = null; return render();
+      case 'voices': { const v = voices(); if (v) v.set(!v.on); return render(); }
       case 'deck': case 'menu': ui.sheet = k; return render();
       case 'character': character(); return;
       case 'journal': journal(); return;

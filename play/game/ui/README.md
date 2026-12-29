@@ -161,6 +161,19 @@ Things that give way when there is no room, so that nothing lies across anything
 - The forecast (what the round would cost you) is shown in full where it stays clear of the hand. Otherwise the coming rounds become
   one underlined line that opens the list, and after that the words say only what the numbers do not.
 - A name longer than its place is set smaller.
+- A voice line stands in a box between the speaker's picture and the enemy's row. Where that room is under 190 points (a long row, a card
+  prepared for the next round, a small window) it stands across the foot of the speaker's own picture instead.
+
+**Voice lines.** The rules choose what is said (`S.fight.voice.now`, see `fight.js` and `design/cards/voices.js`); the screen only shows it:
+speech in quotation marks, a described sound or moment in italics (a boss's `turnLine` comes this way; the older box for it lay outside
+the window and is retired). The box takes no clicks, is hidden while an action plays out, and stands until the
+player's next action or the next line. Over the sheet that ends the fight, and over the decision below, it lies above the veil so that the
+last word can be read. `FightView.voices.on` says whether lines are shown and `FightView.voices.set(true | false)` changes it (kept in the
+browser under `gravitas.voices`); the game's menu has the switch.
+
+**The enemy would leave.** When `Fight.flees(S)` answers, a sheet opens by itself, as the choice of a card does, and cannot be closed: *Let the
+enemy go* (`Fight.letGo`) or *Go after the enemy* (`Fight.pursue`), each with what it pays and, for the second, the chance as a number. The
+fight ends with the answer, and the end sheet says which way it went.
 
 The stage is a dark one. A background picture that is bright is brought down to dusk, each part by how bright the picture is around it:
 a dark picture stays as it is and keeps its lights. `place.dusk: false` leaves a picture untouched.

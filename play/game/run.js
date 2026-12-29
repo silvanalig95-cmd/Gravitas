@@ -300,6 +300,7 @@ function takeGear(S, j) { const X = S.modal; if (!X || X.kind !== 'gear') return
 
 // ---- fights ----
 function termsFor(S, n, extra) { const T = n.term ? D.terms.find(t => t.id === n.term) : null, t = Object.assign({}, T && T.terms, extra), L = law(S); if (n.type === 'boss') t.noYield = true;
+  t.chase = true;   // in a run, an enemy that would leave waits on the player: let it go, or go after it (fight.js, "the enemy would leave")
   if (S.carry.gateIdle) { t.idle = Math.max(t.idle || 0, 1); delete S.carry.gateIdle; } if (L.terms) L.terms(S, n, t); return t; }
 function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.map ? localFoe(S) : null) : n.foe; if (L.foe) foe = L.foe(S, n, foe);
   if (n.type === 'gate' && S.carry.noGate) { delete S.carry.noGate; foe = null; }
@@ -318,8 +319,11 @@ function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; cons
   else if (how === 'left') text = `${f.name} ${K.plural ? 'withdraw' : 'withdraws'}. Nobody has won this fight, and it pays nothing.`;
   else { how === 'slain' ? S.stats.slain++ : S.stats.broke++; text = (c.errand == null && K.end && K.end[how]) || (how === 'slain' ? `${f.name} ${K.plural ? 'are' : 'is'} dead.` : `${f.name} ${K.plural ? 'break and run' : 'breaks and runs'}.`);
     // Slain or broken: a broken enemy buys its way out (the ransom), and only a slain one leaves its trophy.
-    const boss = c.kind === 'boss', st = stakes(S, F, c), ransom = how === 'broke' ? st.ransom : 0, pay = st.coin ? st.coin + Math.floor(rand(S) * 5) + ransom : ransom;
+    const boss = c.kind === 'boss', st = stakes(S, F, c), ransom = how === 'broke' && !F.escaped ? st.ransom : 0, pay = st.coin ? st.coin + Math.floor(rand(S) * 5) + ransom : ransom;
     if (how === 'broke') out.push({ say: `The enemy broke and was not slain.${ransom ? ` The enemy pays a ransom of ${ransom} coin.` : ''}${K.trophy ? ' A broken enemy leaves no trophy.' : ''}` });
+    // The player went after an enemy that would leave (fight.js): it was slain, or it got away, and either way it paid no ransom.
+    if (F.escaped) { text = `${f.name} ${K.plural ? 'get' : 'gets'} away from you.`; out[out.length - 1] = { say: `You went after the enemy, and the enemy got away. The enemy pays no ransom${K.trophy ? ' and leaves no trophy' : ''}.` }; }
+    else if (F.chased && how === 'slain') out.push({ say: 'You went after the enemy, and the enemy is slain. A slain enemy pays no ransom.' });
     if (pay) apply(S, [['coin', pay + (f.took || 0)]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
     if ((L.pays !== false || boss) && c.kind !== 'camp') { const P = c.pays || null, cards = drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && f.showed.includes(K.signature) && (P ? P.trophy >= 1 || rand(S) < P.trophy : boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
       if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run

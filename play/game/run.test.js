@@ -71,7 +71,7 @@ function doorRules() { const S = R.newRun(3, WORLD.heroes[0]), evs = R.D.events.
 
 // ---- a player with no plan: every legal thing has a chance ----
 function step(S, r) { const one = l => l[Math.floor(r() * l.length)];
-  if (S.fight) { const F = S.fight; if (F.done) return R.fightOver(S); if (F.ask) return X.choose(S, F.hand.slice(0, F.ask.n).map(c => c.uid)); const can = F.hand.filter(c => !X.refusal(S, c)); if (can.length && r() < .85) return X.play(S, one(can).uid); if (r() < .05 && X.nerve(S) && F.done) return true; return X.endRound(S); }   // spending Nerve can end the fight by itself (the Thrown effect of the Javelin deals damage): there is then no round left to end
+  if (S.fight) { const F = S.fight; if (F.done) return R.fightOver(S); if (X.flees(S)) return r() < .5 ? X.pursue(S) : X.letGo(S); if (F.ask) return X.choose(S, F.hand.slice(0, F.ask.n).map(c => c.uid)); const can = F.hand.filter(c => !X.refusal(S, c)); if (can.length && r() < .85) return X.play(S, one(can).uid); if (r() < .05 && X.nerve(S) && F.done) return true; return X.endRound(S); }   // spending Nerve can end the fight by itself (the Thrown effect of the Javelin deals damage): there is then no round left to end
   const M = S.modal; if (M) { if (M.kind === 'doors') { const ds = R.doorsOf(S), open = ds.map((d, i) => i).filter(i => !R.doorLack(S, ds[i])); stat.doors++; if (!open.length) { stat.shut++; return R.door(S, null); } const j = one(open), name = R.doorOption(S, ds[j]).event.name, ok = R.door(S, j);
       assert(ok && (S.over || (S.modal && S.modal.kind === 'result' && S.modal.title === name)), 'a door did not show its one result'); return ok; }
     if (M.kind === 'event') { const ok = M.options.map((o, i) => i).filter(i => !M.options[i].off && !R.lack(S, M.options[i])); assert(ok.length, 'no option possible in ' + M.title); return R.choose(S, one(ok)); }
@@ -486,6 +486,15 @@ function mapTests(runs) { const Land = require('./land.js'), Wd = require('./wor
   if (!real) console.log(typeof Wd.deal !== 'function' || typeof Wd.load !== 'function' ? 'The continent itself was not played: world.js has no World.deal and World.load.' : 'The continent itself was not played: data/world-map.js is not there. Bake it with node play/game/make-world.js <seed>, or name a baked map with --baked <file>.');
   R.use({ world: null, land: null }); }
 
+// ---- an enemy that would leave (fight.js): let go, it pays its ransom; gone after, it is slain or it gets away, and pays no ransom either way ----
+function leaving() { const foe = Object.keys(X.FOES).find(id => X.FOES[id].breakAt > 0 && !X.FOES[id].stands); assert(foe, 'no enemy that can break'); let slain = 0, away = 0;
+  const open = seed => { const S = R.newRun(seed, WORLD.heroes[0]); S.me.body = S.me.max = S.me.max0 = 300; S.me.coin = 0; assert(R.fight(S, foe, { lvl: 0 }), 'the fight did not begin'); const F = S.fight; assert(F.terms && F.terms.chase, 'in a run the enemy that would leave waits on the player');
+    /* a loss of 2 Health at the round's end takes the enemy under its point */ F.foe.body = X.breaksAt(F.foe) + 1; F.doom.push({ at: F.round, n: 2, on: 'foe' }); assert(X.endRound(S) && !F.done && X.flees(S), 'the round did not end on the decision'); assert(!R.fightOver(S) && S.fight === F, 'a fight that waits on the decision is not over'); return S; };
+  const said = S => (S.modal && S.modal.out || []).map(o => o.say || '').join(' '), over = S => { const st = R.stakes(S); assert(R.fightOver(S)); return st; };
+  { const S = open(3), st = (X.letGo(S), over(S)); assert(st.ransom > 0 && S.me.coin >= st.coin + st.ransom && /pays a ransom of/.test(said(S)) && S.stats.broke === 1, 'an enemy let go pays its ransom'); }
+  for (let seed = 1; seed <= 60; seed++) { const S = open(seed), chance = X.flees(S).chance; assert(chance > 50 && chance < 100); X.pursue(S); const how = S.fight.done, st = over(S); assert(S.me.coin <= st.coin + 4, 'a chase pays no ransom, whichever way it goes');
+    if (how === 'slain') { slain++; assert(S.stats.slain === 1 && /is slain/.test(said(S)) && !/ransom of/.test(said(S))); } else { away++; assert(how === 'broke' && S.stats.broke === 1 && /got away/.test(said(S)) && /gets? away/.test(S.modal.text) && !/ransom of/.test(said(S))); } }
+  assert(slain > 0 && away > 0, `60 chases: ${slain} slain, ${away} got away`); return { slain, away }; }
 // ---- the checks, in order ----
 const stat = { doors: 0, shut: 0 };
 if (MAP) { mapTests(+process.argv.slice(2).find(a => /^\d+$/.test(a)) || 40); process.exit(0); }
@@ -514,6 +523,7 @@ function readers() { const D = 'guard', begin = (foe, lvl, deck, o) => { const S
   return 9; }
 
 const all = readAll(); doorRules(); const named = byName();
+const chases = leaving(); console.log(`An enemy that would leave: let go, it pays its ransom; of 60 gone after, ${chases.slain} were slain and ${chases.away} got away, and none paid a ransom.`);
 if (REAL) console.log(`${readers()} bosses whose cards read your hand, your purse, or your turn, and their prize cards, do what their words say.`);
 if (ONLY_READ) { console.log(`The game's own data: ${all.opts} options of ${R.D.events.length} events, ${all.doors} doors dealt (${all.shut} shut by a price or a need), ${all.offers} offers of services and ${all.effects} effects read by gives(): ${read} things, none unknown. ${named.laid} sheets laid by name with no map under them and played to their end.`); process.exit(0); }
 const runs = +process.argv.slice(2).find(a => /^\d+$/.test(a)) || 60; let steps = 0, moves = 0, lords = 0; const seen = {}, kinds = {}, Land = require('./land.js');
