@@ -35,9 +35,12 @@
   "mood": "Quiet and intent: something learned, and more to come on the next page. Clear cool daylight from the window."
  },
  "card/sermon": {
-  "subject": "a preacher's clenched fist hammering down on the rail of a wooden pulpit, the wide wool sleeve flying back from a sinewy forearm, a brass candlestick leaping from the blow",
-  "setting": "high above a dark crowd of bowed heads in a stone church, with tall candles shaking at the pulpit's corners",
-  "mood": "Thunderous and hard: every word lands on the crowd below with full weight. Fierce candlelight from beneath."
+  "shot": "below",
+  "who": "many",
+  "light": "window",
+  "subject": "a gaunt preacher in a black habit leaning far out over the rail of a high stone pulpit, one arm flung up over his head and his mouth open in a shout, a row of hooded heads small and dark below him",
+  "setting": "in a tall bare church, with a great pillar at one side and at the other one broad shaft of gold daylight falling from a high window",
+  "mood": "Thunderous, long, and aimed at somebody. One gold shaft of light in a dark church."
  },
  "card/penance": {
   "subject": "a penitent climbing a flight of worn stone steps on his bare knees, seen close from behind, the coarse grey robe hitched up over scraped raw knees and the soles of his bare feet turned up behind him",

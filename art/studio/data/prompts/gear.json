@@ -10,13 +10,13 @@
   "mood": "Patient and trusty: it has walked farther than its owner. Soft warm morning sun."
  },
  "gear/hunting-bow": {
-  "subject": "a hunting bow of dark yew, strung with a waxed cord, its grip wound with deer leather, and laid across it three arrows with grey goose feathers and broad iron heads",
-  "setting": "lying on a spread deer hide over dry bracken, in low amber evening light",
+  "subject": "a hunting bow of dark yew, one long smooth curve, its thin waxed string running straight from tip to tip, its grip wound with pale deer leather",
+  "setting": "lying slantwise on a spread brown deer hide, seen from above, in low amber evening light",
   "mood": "Quiet and ready: a hunter's tool, in the last warm light of the evening."
  },
  "gear/butchers-falchion": {
-  "subject": "a butcher's falchion, a short heavy sword with one cutting edge and a broad blade that widens toward a clipped point like a cleaver, nicked along the edge, with a stubby iron crossguard and a grip of two riveted wooden scales",
-  "setting": "lying on a scarred butcher's block dark with old stains, in cold light from a shop door",
+  "subject": "one butcher's falchion, a short heavy sword with a single cutting edge, its blade growing broader toward the tip like a cleaver and nicked along the edge, with a stubby iron crossguard and a grip of two riveted wooden scales",
+  "setting": "standing with its point sunk in a scarred butcher's block dark with old stains, close before a dim plank wall, in cold light from one side",
   "mood": "Blunt and ugly: a trade tool put to another trade. Cold flat morning light."
  },
  "gear/great-sword-of-war": {
@@ -25,9 +25,9 @@
   "mood": "Grand and heavy: more steel than a doorway allows. Clear cold morning light."
  },
  "gear/hag-fork": {
-  "subject": "a hag-fork, a staff of twisted black wood with the bark still on it, splitting at its head into two crooked prongs, with a knot of grey hair, a few small bird bones, and a rusted nail hung where it forks",
-  "setting": "lying across a flat hearthstone strewn with ash and candle stubs, lit low and red by one guttering flame",
-  "mood": "Sly and unclean: cut from a tree nobody would hang washing on. One low red flame."
+  "subject": "a crooked walking staff of twisted black wood with the bark still on it, forked at its top into two bent prongs like a branch, a rusted nail, a twist of grey hair and three small bird bones hanging on a string from the fork",
+  "setting": "leaning slantwise against a mossy boulder within arm's reach, in dim green-grey light after rain",
+  "mood": "Old, crooked and unlucky to somebody else. Dim green-grey light on wet bark."
  },
  "gear/misericord": {
   "subject": "a misericord, a long thin dagger with a stiff needle blade of three flat sides tapering to a fine point, two small round steel discs for its guard and its pommel, and a slim grip of dark horn",
@@ -50,19 +50,19 @@
   "mood": "Costly, slow, and certain: fine work made for one hard shot. Steady lantern light."
  },
  "gear/flagellants-flail": {
-  "subject": "a flail with a short haft of dark oak ringed with bands of tarnished silver, and three iron chains hanging from its head, each ending in a small spiked iron star crusted dark",
-  "setting": "lying on a worn stone kneeling step spotted with candle wax, in the light of a row of small votive candles",
-  "mood": "Devout and cruel: fine work for a hard penance. Warm wavering candlelight."
+  "subject": "a flail for one hand, a short thick haft of dark oak ringed with bands of tarnished silver, and joined to its end by one short iron chain a single iron ball set with blunt spikes",
+  "setting": "lying on a worn stone kneeling step spotted with candle wax, the chain and the ball laid out beside the haft, in warm candlelight from one side",
+  "mood": "Penance made into a weapon, and well used. Low warm candlelight on tarnished silver."
  },
  "gear/night-mothers-distaff": {
-  "subject": "a tall distaff of bone-white wood, its head carved as fine as lace and bound round with a great hank of pale human hair in place of flax, one thread running down to a hanging spindle weighted with a black stone whorl",
-  "setting": "leaning in a narrow wall niche hung with old cobweb, in a cold blue shaft of moonlight",
-  "mood": "Still and dreadful: she spins, and nobody asks what from. Cold moonlight, and no other light."
+  "subject": "a slender spinning staff of bone-white wood, its upper end carved as fine as lace and wound smooth and tight with pale human hair, like thread on a bobbin, thicker in the middle and narrow at both ends, one single thread running from it to a small round black stone",
+  "setting": "lying slantwise across a fold of black velvet, seen from close above, in cold blue moonlight",
+  "mood": "Fine, patient and wrong: nobody asks what she spins from. Cold blue moonlight on white."
  },
  "gear/penitents-scourge": {
-  "subject": "a scourge of five hemp cords, each tied with three hard knots and stiff with old dried blood, bound to a short bare wooden handle wrapped in grey rag",
-  "setting": "hanging from an iron nail on a bare lime-washed cell wall, in cold light from a slit window",
-  "mood": "Bare and severe: knotted by its owner, for its owner. Cold thin light."
+  "subject": "a whip of five long thin hemp cords on a short bare wooden handle, the cords laid out well apart from one another in loose curves, each tied with three big hard knots stained dark red",
+  "setting": "lying flat on a pale limestone slab, seen from straight above, in cold light from one side",
+  "mood": "Bare and severe: knotted by its owner, for its owner. Cold thin light on pale stone."
  },
 
  "gear/round-shield": {
@@ -81,9 +81,9 @@
   "mood": "Crude and dependable: a door with a handle. Cold grey first light."
  },
  "gear/spiked-buckler": {
-  "subject": "a small round buckler of blue-black steel, hardly wider than a spread hand, with a raised rim, a domed boss, and a long four-sided spike standing straight out of the boss",
-  "setting": "lying on its back on an oak table so that the spike points straight up, lit from one side by a lantern",
-  "mood": "Small and spiteful: a shield with an opinion. Sharp sidelong lantern light."
+  "subject": "a small round shield of blue-black steel no wider than a plate, with a raised rim and a domed boss in its middle, and one long four-sided iron spike standing straight out of the boss",
+  "setting": "propped upright on an oak table and turned half sideways, so that the spike stands out clear against a dim wall, lit from one side by a lantern",
+  "mood": "Small, hard and quarrelsome. Warm lantern light along one iron spike."
  },
  "gear/brace-of-javelins": {
   "subject": "three javelins, short throwing spears with slim barbed iron heads and shafts of pale ash, strapped together by two leather thongs with a carrying loop",
@@ -127,8 +127,8 @@
   "mood": "Rich once and hard-used since: steel under tired velvet. Warm candlelight."
  },
  "gear/arming-doublet": {
-  "subject": "an arming doublet, a close-fitting quilted jacket of dark blue cloth, laced shut from waist to throat with one long red cord in tight crossings, with pairs of red laces hanging loose at the shoulders and elbows",
-  "setting": "laid out flat on an oak table with its sleeves spread, in the light of one candle",
+  "subject": "an arming doublet, a close-fitting quilted jacket of dark blue cloth with a high collar, laced shut from waist to throat with one long red cord in tight crossings, short red laces hanging at the shoulders",
+  "setting": "set on a short wooden stand on an oak table, in the light of one candle",
   "mood": "Tight and upright: it holds a man straight whether he means it or not. Close candlelight."
  },
  "gear/great-helm": {
@@ -142,9 +142,9 @@
   "mood": "Cold and unreadable: there is a man in there, perhaps. One candle, lighting it from below."
  },
  "gear/hair-shirt": {
-  "subject": "a hair shirt, a sleeveless tunic woven of coarse dark goat hair that bristles all over like a boar's back, frayed at the neck and hem, with a knotted rope belt lying across it",
-  "setting": "spread flat on the bare planks of a narrow bed, in the light of one thin candle",
-  "mood": "Harsh, and meant to be: the itching is the point. A thin still candlelight."
+  "subject": "a hair shirt, a rough sleeveless tunic of coarse dark brown goat hair, bristling and shaggy all over, with a round neck hole and frayed armholes, a knotted rope belt tied round its waist",
+  "setting": "hanging on one thick wooden peg against a lime-washed cell wall, in the thin light of one candle",
+  "mood": "Humble and unkind: worn on purpose, against the skin. One thin candle on bare lime wash."
  },
  "gear/plate-of-proof": {
   "subject": "a breastplate of bright polished steel with a sharp ridge down its middle, rolled edges trimmed with gilded brass, leather shoulder straps, and one deep round dent the size of a thumb high on its left side",
@@ -152,9 +152,9 @@
   "mood": "Proud and proven: the dent is the armourer's promise. Bright steel in orange firelight."
  },
  "gear/thorn-jack": {
-  "subject": "a quilted jack of grey-brown canvas, sleeveless, stitched in neat diamonds and fastened with small silver hooks, with long black blackthorn spines pushed through every seam so that it bristles outward",
-  "setting": "hanging from an iron hook on a rough stone wall, a hand's breadth clear of the stones, in cold grey light from a slit above",
-  "mood": "Mean and patient: it is not kind in either direction. Cold grey light."
+  "subject": "a sleeveless quilted jack of grey-brown canvas, thick as a mattress and stitched in upright rows, long black blackthorn spines pushed out through every seam so that it bristles all over like a hedgehog",
+  "setting": "set on a short wooden stand on a rough table, close before a dark stone wall, in cold grey light from one side",
+  "mood": "Not kind in either direction. Cold side light that picks out every thorn."
  },
  "gear/the-hollow-mail": {
   "subject": "a long-sleeved shirt of fine dark mail with a band of gilded rings at its collar, cuffs, and hem, sitting upright in the full shape of a man's chest and arms with nothing inside it, the neck hole an empty black round",
@@ -168,7 +168,7 @@
  },
 
  "gear/hobnailed-boots": {
-  "subject": "a pair of heavy ankle boots of thick greased black leather, one standing upright and the other lying on its side so that its sole shows, studded all over with round iron nails",
+  "subject": "a pair of heavy low boots of thick greased black leather, each held shut by one strap and an iron buckle, one standing upright and the other lying on its side with its sole turned to the viewer, the sole studded with rows of round iron nails",
   "setting": "on wet cobblestones beside a shallow puddle, in cold grey morning light",
   "mood": "Loud and solid: you can hear them coming. Cold wet morning light."
  },
@@ -183,8 +183,8 @@
   "mood": "Light, neat, and vain: you feel the ground through them. Pale clear light."
  },
  "gear/palmers-sandals": {
-  "subject": "a pair of pilgrim's sandals with thick soles worn thin and dark at the heel, fresh pale leather straps much newer than the soles, and a small scallop shell tied to one strap",
-  "setting": "lying on the sun-warmed stone step of a wayside shrine, among road dust and a few fallen petals, in warm afternoon sunlight",
+  "subject": "a pair of pilgrim's sandals cut by hand from thick dark ox-hide, the flat soles worn thin and curled at the toe, two pale rawhide straps crossed over each and tied in a knot, a white scallop shell tied to one of them",
+  "setting": "lying side by side on a worn stone step, among dust and a few fallen petals, in warm afternoon sunlight",
   "mood": "Humble and well travelled: seven shrines in them already. Warm afternoon sun."
  },
  "gear/hare-skin-shoes": {
@@ -198,8 +198,8 @@
   "mood": "Furtive and well made: little wear on the toes, a great deal on the heels. Thin cold moonlight."
  },
  "gear/outriders-boots": {
-  "subject": "a pair of long soft boots of grey-green waxed leather, laced up the side from ankle to above the knee, with light thin soles pale with road dust, tied together by their top straps",
-  "setting": "slung over a weathered wooden fence rail, one boot hanging on each side, with long dry grass at its foot, in windy gold evening light",
+  "subject": "a pair of soft tall boots of grey-green deerskin, wrinkled at the ankle, with wide loose tops folded down below the knee, flat thin soles without a heel, and a long thong wound round each ankle and tied",
+  "setting": "standing side by side on a flat mossy stone, with long dry grass close behind them, in windy gold evening light",
   "mood": "Lean and far-sighted: worn by a man paid to know what was over the hill. Gold evening light."
  },
 
@@ -209,8 +209,8 @@
   "mood": "Cheap and a little sinister: a wolf's, the seller said. Dim amber lamplight."
  },
  "gear/copper-torc": {
-  "subject": "a neck ring of thick twisted copper rod, open at the front and ending in two round knobs, bright orange where it is rubbed and green with verdigris in the twists",
-  "setting": "lying on a folded grey sheepskin, in warm firelight",
+  "subject": "a neck ring of thick copper rod twisted like a rope and bent into one wide open hoop, a gap at the front between its two round knobs, bright orange where it is rubbed and green in the twists",
+  "setting": "lying flat on a grey sheepskin, seen from above, in warm firelight",
   "mood": "Bold and cheap: it turns the neck green, and they follow anyway. Warm firelight."
  },
  "gear/hag-stone": {
@@ -239,9 +239,9 @@
   "mood": "Foul and still: a thief's charm, waiting to be lit. Cold pale light."
  },
  "gear/night-mothers-tooth": {
-  "subject": "a single grey tooth as long as a finger, too long and too narrow for any beast or man, with a root that splits into three hooked prongs, held in a claw mount of dark silver filigree on a fine silver chain",
-  "setting": "resting in a small open casket lined with dark red silk, seen from a hand's breadth away, lit by one candle",
-  "mood": "Precious and loathsome: she has others. One candle, and deep red shadow."
+  "subject": "one long narrow grey fang, a little curved and sharp at the tip, its thick root gripped in a claw of dark silver wire, on a fine silver chain that lies round it in a loop",
+  "setting": "lying on a folded black cloth, seen from a hand's breadth away, in cold blue moonlight",
+  "mood": "She has others. Cold blue light on old bone and thin silver."
  },
  "gear/marked-ring": {
   "subject": "a broad heavy ring of dull grey iron with a flat oval face, cut with three deep marks side by side: a circle, a straight stroke, and a crescent",
@@ -255,9 +255,9 @@
  },
 
  "gear/lantern": {
-  "subject": "a hooded lantern of black sheet iron, squat and round, with a cone-shaped cap, a ring handle, and a sliding shutter drawn half open over a window of yellow horn, a small flame burning behind the horn",
-  "setting": "standing on the head of a barrel, throwing a small pool of warm light on the staves around it",
-  "mood": "A small steady light that can be shut away: warm gold on black iron."
+  "subject": "a hand lantern of black sheet iron, a tall narrow box with a pointed roof and a big carrying ring on top, its small hinged door standing half open, one candle burning inside behind a pane of yellow horn",
+  "setting": "standing on a rough oak shelf against a dark wall, throwing one narrow bar of warm light",
+  "mood": "Discreet and useful: shut, it shows nothing. One warm bar of light in the dark."
  },
  "gear/sextons-shovel": {
   "subject": "a gravedigger's spade with a short ash shaft, a T-shaped grip polished by hands, and a wooden blade shod along its edge with a strip of iron, clotted with yellow clay",
@@ -265,8 +265,8 @@
   "mood": "Grim and workaday: it has put more men in the ground than any sword. Thin grey rain light."
  },
  "gear/crowbar": {
-  "subject": "a crowbar, a thick bar of black forged iron as long as a forearm, one end flattened into a split wedge and bent like a claw, the other end hammered to a blunt point, its middle wrapped in a strip of rag",
-  "setting": "lying across the splintered lid of an iron-bound strongbox beside a burst padlock, in the light of a shaded candle",
+  "subject": "a straight thick bar of black forged iron as long as a forearm, one end flattened, split in two and bent up into a short claw, the other end beaten to a flat edge, its middle wrapped in dirty red rag",
+  "setting": "lying slantwise on the splintered boards of a broken chest lid, seen from above, in the light of a shaded candle",
   "mood": "Blunt and stealthy: the poor man's key. One shaded candle in the dark."
  },
  "gear/poppy-milk": {
@@ -285,8 +285,8 @@
   "mood": "Splendid and commanding: it says one thing, to everybody. Flickering torchlight on gilt."
  },
  "gear/grapnel": {
-  "subject": "a grapnel of black forged iron with three curved hooks spreading from one shank and a ring at its top, knotted to a thick coil of bell-rope that still has its tuft of red wool",
-  "setting": "lying on its coiled rope on roof slates wet with rain, in cold moonlight",
+  "subject": "a grapnel of black forged iron, three long curved hooks spreading from one short shank like the claws of a bird, with an iron ring at its top and a thick pale rope knotted through the ring",
+  "setting": "lying hooks upward on wet roof slates beside a neat coil of its own rope, in cold moonlight",
   "mood": "Sly and bold: three hooks, and somebody's bell-rope. Cold moonlight on wet slate."
  },
  "gear/the-thirteenth-key": {

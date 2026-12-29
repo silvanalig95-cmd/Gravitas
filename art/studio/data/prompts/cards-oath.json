@@ -15,14 +15,20 @@
   "mood": "Solemn and sure: a promise made on the shield, and the shield already in its place. Clear light on white."
  },
  "card/fairstroke": {
-  "subject": "a longsword swung in a clean level cut from the shoulder, two gauntleted hands on the grip, the bright blade landing square on the shield of an opponent who stands ready and facing",
-  "setting": "on a roped duelling ground of open grass, with a row of dim watchers beyond the ropes, under a high clear blue noon sky",
-  "mood": "Open and honest: face to face, in full view, nothing hidden. Bright noon light on the blade."
+  "shot": "deed",
+  "who": "two",
+  "light": "clear",
+  "subject": "a knight in a white surcoat standing in a wide stance, his longsword raised over his right shoulder for an open level cut, and four paces off, squarely facing him, a knight in a black surcoat waiting ready behind his shield",
+  "setting": "on a roped duelling ground of short grass, with a low row of dim watchers beyond the ropes, under a high clear blue noon sky",
+  "mood": "Open and honest: face to face, in full view, nothing hidden. Bright noon light on white cloth."
  },
  "card/straight": {
-  "subject": "a knight in a white surcoat seen from behind at a dead run, his longsword levelled point-first in both hands like a lance, his cloak streaming straight back",
-  "setting": "down the middle of a long straight avenue of bare poplars, toward one dim armed figure waiting at its far end, under a wide wind-swept grey-blue sky",
-  "mood": "Headlong and without guile: the shortest road, taken at full speed. Clear cold light on the levelled blade."
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a knight in a white surcoat running flat out, leaning far forward, his longsword levelled before him, his long white cloak streaming out straight behind him, and far ahead of him a dim rank of round shields waiting",
+  "setting": "across a bare trampled field with nothing on it to hide behind, under a wind-torn dark storm sky with one pale band along the horizon",
+  "mood": "Headlong and without guile: the shortest road, taken at full speed. Pale storm light on white cloth."
  },
  "card/nostepback": {
   "subject": "a knight's two armoured feet planted wide in churned earth, the heels set hard against a line scored in the ground by a sword point, the lower tip of his shield grounded beside them",
@@ -30,9 +36,12 @@
   "mood": "Stubborn and spoken aloud: this far, and not one step further back. Cold clear morning light on scuffed steel."
  },
  "card/givenword": {
-  "subject": "a bare right hand laid flat on the lid of a small house-shaped reliquary casket of gilded bronze, the left hand closed round the hilt of the sheathed sword beside it, a strip of blue cloth knotted round the right wrist",
-  "setting": "on the white cloth of a field altar set up under an old oak, with a blue banner hanging behind in bright morning sun",
-  "mood": "Firm and binding: a word given aloud, and from now on carried into every stroke. Bright warm morning light on gold and steel."
+  "shot": "close",
+  "who": "two",
+  "light": "window",
+  "subject": "a young knight in a white surcoat kneeling on one knee with his head bowed and his bare right hand laid on his own breast, and two paces before him an old lord in a long blue gown standing very straight, one palm raised to hear the promise",
+  "setting": "on the steps of a stone chapel, with one tall narrow window behind them throwing a broad shaft of gold daylight across the floor between the two",
+  "mood": "Firm and binding: a word given aloud, and from now on carried into every stroke. Gold window light on white and blue."
  },
  "card/weightword": {
   "subject": "the flat of a bright sword blade laid on the chain-mail shoulder of a kneeling knight, seen close from the side, his mail-hooded head bowed low under it and his back braced as if the steel weighed like stone, a lord's ringed hand on the hilt",
@@ -40,9 +49,12 @@
   "mood": "Grave and steadying: a few words, and he will carry them like armour. Clear morning light on the blade."
  },
  "card/challenge": {
-  "subject": "a steel gauntlet flung down, caught in the air a hand's breadth above the dust, and above it the bare hand that threw it, still stretched out toward a dim armoured man",
-  "setting": "in a castle yard at noon, inside a wide ring of dim watching townsfolk, with the challenged man stopped in mid-step across the yard, under a bright blue sky with high white cloud",
-  "mood": "Loud, public and impossible to ignore: by name, with people watching. Hard noon light on the falling steel."
+  "shot": "close",
+  "who": "two",
+  "light": "low sun",
+  "subject": "an armoured knight in a white surcoat, seen from the side, standing with his arm stretched out straight to point at a knight in a black cloak who has stopped ten paces off, a steel gauntlet lying in the dust between the two",
+  "setting": "in a castle yard, inside a wide ring of dim watching townsfolk, with long shadows across the ground under a golden evening sky",
+  "mood": "Loud, public and impossible to ignore: by name, with people watching. Low golden sun and long shadows."
  },
  "card/swornstroke": {
   "subject": "a longsword in two gauntleted hands at the bottom of a great downward stroke, smashing an opponent's raised blade down and aside and carrying on into the shoulder of his mail, a strip of blue cloth streaming from the sword's crossguard",
@@ -90,13 +102,19 @@
   "mood": "Whole and holding: each word kept holds up the next. Clear daylight on a wall of white shields."
  },
  "card/unbrokenword": {
-  "subject": "a flawless bright longsword held straight up overhead in both gauntleted hands at the very top of a great stroke, a cluster of knotted cords in many colours streaming from its crossguard, the rising sun flashing along its whole length",
-  "setting": "above a field of battle, with the dim enemy line shrinking back below, as the sun breaks over far hills under a tall clear golden morning sky",
-  "mood": "Radiant and overwhelming: eight promises, all of them kept, all at once. Golden sunlight blazing on the blade."
+  "shot": "below",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a knight in a white surcoat holding one longsword straight up over his head at the very top of a great stroke, narrow strips of coloured cloth tied along his sleeve and streaming in the wind",
+  "setting": "on the bare crest of a hill, with the huge pale disc of the rising sun directly behind his head and shoulders in a clear red-gold dawn sky",
+  "mood": "Radiant and final: every promise, all of them kept, all at once. Blazing dawn light round a dark shape."
  },
  "card/keptatlast": {
-  "subject": "a gaunt hand in a worn chain-mail sleeve, scarred and road-stained, laying a small tarnished silver ring into the open wrinkled palm of an old woman's waiting hand",
-  "setting": "on the threshold of a cottage door at evening, with warm hearth light spilling out over the two hands and a long empty road dim behind under a soft gold sunset sky",
-  "mood": "Late, humble and whole again: late is not the same as never. Warm hearth light on the two hands."
+  "shot": "close",
+  "who": "two",
+  "light": "snow",
+  "subject": "a weary grey-bearded man in a worn mail shirt and a road-stained grey cloak, holding out his open palm with a small silver ring on it, to a woman in a blue kerchief and a brown gown who stands in the doorway of a cottage, a step above him",
+  "setting": "with a snowy path and one line of footprints going off behind him, in soft falling snow, and warm light from the door behind her",
+  "mood": "Quiet and late, and done: it was promised to a dying man. Soft snow light, and a warm door."
  }
 }

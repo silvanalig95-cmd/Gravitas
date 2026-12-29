@@ -310,8 +310,8 @@
   "mood": "Regal, hollow, and owed. Low torchlight from both sides, with the crown the palest thing in the vault."
  },
  "enemy/headsman": {
-  "subject": "a headsman, a broad heavy-shouldered man in a black hood with two eyeholes, a sleeveless brown leather jerkin and a stained apron, his thick arms bare, a long broad-bladed axe standing on its head before him, his palms resting on its haft",
-  "setting": "on the boards of a low scaffold in a city square, with a scarred wooden block at his side and gabled house fronts dim behind him under a cold yellow morning sky with torn cloud",
+  "subject": "a headsman, a broad heavy-shouldered man standing upright in a black hood with two eyeholes, a sleeveless brown leather jerkin and a long stained apron, his thick arms bare, one long-hafted axe resting on his right shoulder, its broad square iron head behind his ear, his left thumb hooked in his belt",
+  "setting": "on the boards of a low scaffold in a city square, with a scarred wooden block behind him and gabled house fronts dim beyond under a cold yellow morning sky with torn cloud",
   "mood": "Patient, unmoved, and in no hurry. Cold low morning light from the left lies along the edge of the axe."
  },
  "enemy/tourney": {
@@ -325,9 +325,9 @@
   "mood": "Exact, courteous, and very old. The last green daylight from above, with chalk dust pale on the hem of the cloth."
  },
  "enemy/finder": {
-  "subject": "a witchfinder, a thin upright clean-shaven man in a long buttoned black coat, a wide white collar and a tall black flat-crowned hat, a heavy book clasped under his left arm and a long iron rod with a red-hot tip held low in his right hand",
-  "setting": "standing on a village green by night, with an iron brazier of glowing coals at his side, a tall bare post, and shuttered thatched houses dim behind him under a black sky with a thin moon",
-  "mood": "Tidy, certain, and paid by the head. Red light of the coals from below on the black coat and the white collar."
+  "subject": "a witchfinder, a gaunt clean-shaven man of fifty in a long black wool gown belted with a rope, a white linen coif under a wide floppy black felt hat, a long iron rod with a red-hot tip held low in his right hand, a small wooden cross held up in his left",
+  "setting": "standing on a village green by night, with an iron brazier of glowing coals beside him, a tall bare post, and shuttered thatched houses dim behind him under a black sky with a thin moon",
+  "mood": "Tidy, certain, and paid by the head. Red light of the coals from below on the black gown and the white linen."
  },
  "enemy/the-host": {
   "subject": "a host at his own door, a stout smiling silver-haired man in a long wine-red velvet gown trimmed with dark fur, a gold chain across his chest, his arms opened wide in welcome, his eyes quite still above the smile",
@@ -340,19 +340,19 @@
   "mood": "Grave, exhausted, and still at his post. Pale steady light from behind him that has no source, his face in shadow."
  },
  "enemy/hollowking": {
-  "subject": "a hollow king, a tall empty coat of mail standing upright with nobody inside it, a rotted dark blue mantle hanging from its shoulders, a plain iron-grey crown resting in the air above the empty collar, an empty steel gauntlet holding a long sword upright",
-  "setting": "on a hilltop strewn with broken shields at nightfall, with a stone chair and a row of still, helmeted dead dim behind it under a deep blue night sky with torn cloud",
+  "subject": "a hollow king, an empty suit of mail and black plate standing upright as if it were worn, a rotted dark blue mantle on its shoulders, only darkness above its open collar, and over that darkness a plain iron crown hanging in the air, a broad old sword resting on its right shoulder",
+  "setting": "on a bare hilltop strewn with broken shields at nightfall, with an empty stone chair dim behind it under a deep blue night sky with torn cloud and a thin moon",
   "mood": "Majestic, silent, and vacant. Cold moonlight from above on the crown and the mail, and only darkness inside the collar."
  },
  "enemy/fletcher": {
-  "subject": "the black fletcher, a lean weathered man in a black quilted coat and a black hood pushed back from a shaven head, a quiver of black-feathered bolts at his belt, a heavy steel crossbow resting across his forearms, a tall black wooden shield propped upright at his side",
-  "setting": "standing on the wall walk of a frontier fort, with timber battlements and a dark pine wood dim behind him under a pale windy sky of broken grey and yellow cloud",
-  "mood": "Quiet, careful, and well paid for the distance. Cool side light from the left on the steel bow and the feathers."
+  "subject": "the black fletcher, a lean shaven-headed man in a black quilted coat, facing the viewer, holding a heavy crossbow level before his chest in both hands, its curved steel bow spread wide like a pair of horns, a black-feathered bolt in its groove, a quiver of black bolts at his belt",
+  "setting": "on the wall walk of a frontier fort, with timber battlements and a dark pine wood dim behind him under a pale windy sky of broken grey and yellow cloud",
+  "mood": "Quiet, careful, and well paid for the distance. Cool side light from the left on the bow and the feathers."
  },
  "enemy/trialchampion": {
-  "subject": "a lord's champion, a broad fair-bearded man in his prime in polished half-armour under a deep blue surcoat, a white stag on the tall blue shield on his left arm, bareheaded, a broad sword held out level before him in his right hand",
-  "setting": "standing on the clean-swept stones of a castle yard, with a low rope barrier, a covered wooden gallery of seated townsfolk, and a stone gatehouse dim behind him under a clear cold blue morning sky with thin cloud",
-  "mood": "Calm, lawful, and sure of the verdict. Clear cold morning light from the left on the blue shield."
+  "subject": "a lord's champion, a broad fair-bearded man in his prime, bareheaded, in polished half-armour under a deep blue surcoat with one white stag on its breast, a long broad-bladed sword held upright before his right shoulder, his left fist on his hip",
+  "setting": "standing on the clean-swept stones of a castle yard, with a covered wooden gallery of seated townsfolk and a stone gatehouse dim behind him under a clear cold blue morning sky with thin cloud",
+  "mood": "Calm, lawful, and sure of the verdict. Clear cold morning light from the left on the blue surcoat."
  },
  "enemy/lastlord": {
   "subject": "an old earl, a straight-backed white-bearded man in blackened scale armour under a scorched ochre and brown cloak, a thin iron circlet on his brow, one hand resting on the pommel of a sheathed sword, a tall charred banner pole planted upright at his side",

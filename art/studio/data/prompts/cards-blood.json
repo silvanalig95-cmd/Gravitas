@@ -5,14 +5,20 @@
   "mood": "Pain swallowed and put to use. Grey wet light, with one bright thread of blood."
  },
  "card/grit": {
-  "subject": "a split-knuckled fist pressed hard into the gravel as a beaten fighter pushes up off the ground on it, grit and small stones squeezed between the fingers and blood dripping onto the stones beside it",
-  "setting": "on a stony pilgrim road seen from ground level, with the boots of a shadowed foe turning back in surprise under a bleak yellow afternoon sky",
-  "mood": "Stubborn beyond sense: down, and getting up anyway. Harsh low yellow light."
+  "shot": "close",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a beaten man in a torn brown coat getting up off one knee, seen from the side, one hand still pressed on the gravel and his muddy, bloodied head lifted, his jaw set hard",
+  "setting": "on the stony bed of a shallow stream, with a wooden shield lying broken behind him, under a cold yellow dawn sky with grey cloud",
+  "mood": "Down, and not staying there. Cold first light on wet stones."
  },
  "card/bleedfor": {
-  "subject": "a bare left hand closed tight round the naked blade of an enemy's sword, blood running between the fingers and down the wrist, dragging the blade aside while the right hand drives a short sword into the shadowed enemy's opened body",
-  "setting": "among the overturned benches of a ransacked chapel, in dusty light from a smashed window",
-  "mood": "A bad bargain, gladly struck: his opening, bought with your own blood. Dusty light, bright red on steel."
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a grim man in a torn grey shirt striding forward with a sword raised in his right hand, his left arm hanging and his whole left sleeve soaked dark red, a trail of red drops on the white ground behind him",
+  "setting": "across a wide field of clean snow, with a black pine wood behind under a heavy white-grey snow sky",
+  "mood": "Paid in advance: he has already been hurt for this one. Flat snow light, and red on white."
  },
  "card/tithe": {
   "subject": "a clenched fist held out with a cut across its palm, squeezing a thin steady thread of blood down into a small shallow iron bowl that is already a third full",
@@ -20,9 +26,12 @@
   "mood": "A payment made to something that keeps count. Uncanny and hushed, with three small flames."
  },
  "card/clench": {
-  "subject": "a hooded figure braced with head down and shoulders hunched, both fists wrapped in bloodstained linen and clenched tight before the chest, taking the full swing of an enemy's cudgel across the shoulder without giving a step",
-  "setting": "at a crossroads under a tall wooden gallows, in a cold wind under a storm-dark afternoon sky",
-  "mood": "Braced and bitter: take it, and stay standing. Dark stormy daylight."
+  "shot": "close",
+  "who": "one",
+  "light": "storm",
+  "subject": "a broad bareheaded man, seen from the front, standing with his head down and his shoulders hunched, his fists wrapped in bloodstained linen and held close together before his chest, rain streaming off him",
+  "setting": "on a bare muddy hill in driving rain, with the dim shapes of spears behind him, under a black storm sky with one pale rent in it",
+  "mood": "Let it come: it will find something harder than it is. Pale storm light on wet skin."
  },
  "card/redhand": {
   "subject": "a hand red and wet to the wrist with its own blood, gripping the hilt of a broad single-edged falchion and bringing it across in a hard flat cut at a shadowed raider",
@@ -35,34 +44,52 @@
   "mood": "Unnatural and quiet: what leaves him comes to you. One weak flame and a dark red gleam."
  },
  "card/headbutt": {
-  "subject": "a shaven head seen from behind, driven forward so that the brow cracks into the nose-guard of an enemy's helmet, both fists gripping the enemy by the collar and a spatter of the fighter's own blood flying from the brow",
-  "setting": "against the wall of a toll-house on a stone bridge, in flat grey noon light under a low overcast sky",
-  "mood": "Ugly and desperate: it costs you nearly what it costs him. Flat hard grey light."
+  "shot": "deed",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a huge bald man in a torn grey shirt leaning far forward from the waist, his bare head thrust out like a ram's, his arms flung back and blood on his brow, and a step before him a man in an iron hat toppling stiffly backwards",
+  "setting": "on a stone bridge, with the low parapet running behind them, against a flat deep orange dusk sky",
+  "mood": "It hurts him more. Slightly. Two dark shapes on burning orange light."
  },
  "card/usepain": {
-  "subject": "a hand closing hard on the fighter's own bandaged forearm and squeezing the wound until fresh blood wells up through the linen, while the fist of that wounded arm tightens white-knuckled on a sword hilt",
-  "setting": "where the fighter crouches in a ditch under a thorn hedge, with the dark shapes of fighting men beyond the hedge in the last red light of dusk",
-  "mood": "Pain turned into fuel: it hurts, good, hold on to that. Low red dusk light."
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a lean wild-eyed man in a ragged black shirt, holding his own bandaged fist up before him and squeezing it tight, dark red soaking through the linen and running down his wrist, his teeth bared in a hard grin",
+  "setting": "before a burning thatched house at night, sparks flying behind his shoulders",
+  "mood": "It hurts. Good. Hold on to that. Hot orange firelight on one side of him, black on the other."
  },
  "card/oldscars": {
-  "subject": "two bare forearms ridged from wrist to elbow with old pale scars, crossed above a bowed hooded head to catch the falling blade of an enemy's sword on their thick leather wrist straps",
-  "setting": "in a sunken fighting pit with a board fence and a shadowed crowd above it, lit by torches on poles",
-  "mood": "Toughened and unafraid: the skin is thicker where it was opened. Smoky torchlight on scarred skin."
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a big grey-haired man, bare to the waist, standing square with his arms folded, his chest, his shoulders and his forearms ridged all over with dozens of old pale scars, looking straight out without any hurry",
+  "setting": "at the door of a fishing hut, with nets hung out to dry at either side, in clear bright morning light",
+  "mood": "The skin is thicker where it was opened. Clear daylight that hides nothing."
  },
  "card/scab": {
-  "subject": "a bare sword arm at the full stretch of a furious swing, the old bandage torn loose from it and flying, and the half-healed gash along the upper arm splitting open again with fresh blood springing from it",
-  "setting": "on a bare hilltop in a hard wind, with a shadowed foe under the falling blade and torn grey cloud racing behind",
-  "mood": "Savage and self-spending: nearly healed is no use. Hard, windy, cold daylight."
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a gaunt man in a torn brown shirt sitting on a bench, seen from the side, bent over his own bare forearm and picking with his thumbnail at a long dark scab, one thread of fresh red running down to his elbow",
+  "setting": "in a bare plank room, beside a small open window that throws a square of grey daylight on the wall",
+  "mood": "It was nearly healed, and nearly is no use to him. Thin grey window light."
  },
  "card/cauterise": {
-  "subject": "the glowing orange tip of a hot iron pressed down onto a gash in a bare forearm, a curl of smoke rising from it, the arm held rigid on a wooden block and the fist of that arm clenched",
-  "setting": "under a canvas lean-to at night beside a brazier of coals, with pincers and a second iron heating in the coals",
-  "mood": "Agony chosen to stop a worse thing. Orange glow from the iron and the coals in deep dark."
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a bare-chested man sitting on a stool, seen from the side, a leather strap clenched between his teeth, pressing the flat glowing orange end of an iron rod to a wound in his own upper arm, white smoke curling up from it",
+  "setting": "beside a brazier of red coals in a dark smithy, with hanging tongs dim behind him",
+  "mood": "Hot iron, a strap to bite, and no more bleeding. Red light from the coals below."
  },
  "card/scartissue": {
-  "subject": "the edge of an enemy's sword glancing off a bare shoulder that is one mass of thick, knotted old scar tissue, leaving only a thin red line, the shoulder not flinching and the arm below it steady",
-  "setting": "in the cold stone cloister of a penitents' house, with grey daylight between the pillars and a shadowed swordsman behind the blade",
-  "mood": "Indifferent and hard: after enough of them, a cut is only a cut. Cold grey daylight."
+  "shot": "back",
+  "who": "one",
+  "light": "overcast",
+  "subject": "an old grey-haired man, naked to the waist, his broad back crossed from the neck to the belt by thick knotted pale scars, one thin fresh red cut among them, walking on as if he had not noticed it",
+  "setting": "toward a dark line of spearmen on the far side of a pale stubble field, under a wide overcast white-grey sky with heavy cloud",
+  "mood": "After enough of them, a cut is only a cut. Flat pale daylight on old scars."
  },
  "card/pact": {
   "subject": "a hand cut across the palm and held out over a candle flame, its blood dripping and hissing into the flame, while out of the dark opposite a second hand, long, grey and thin-fingered, reaches to clasp it",
@@ -70,14 +97,20 @@
   "mood": "A bargain nobody should ask about. Uncanny and close: one candle, and a great deal of dark."
  },
  "card/reckoning": {
-  "subject": "a long-hafted bearded axe swung down from high overhead by two arms wound from wrist to shoulder in stained bandages, the wooden haft cut with a long row of tally notches, one for every wound",
-  "setting": "before the broken gate of a fallen hall, with a shadowed foe beneath the blade and a red rim of dusk under a black sky",
+  "shot": "deed",
+  "who": "many",
+  "light": "dusk",
+  "subject": "a tall gaunt man, bandaged in stained linen from his fists to his shoulders, standing in a wide stance at the start of one huge swing, a long axe drawn far back behind him, and six paces before him five men in dark coats backing away in a huddle",
+  "setting": "before the broken gate of a fallen hall, under a black sky with a red rim of dusk along the horizon",
   "mood": "Every one remembered, every one returned. Solemn and terrible, edged in red."
  },
  "card/bloodprice": {
-  "subject": "a hooded fighter seen from the side, forcing forward along the shaft of the enemy spear that has gone through the fighter's own shoulder, to bring a hand-axe down on the helmet of the shadowed spearman who still holds it",
-  "setting": "knee-deep in the shallows of a river ford, in cold grey dawn light with mist on the water",
-  "mood": "It can be done, and not for nothing. Brutal and deliberate, in cold dawn light."
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a broad man in a torn grey hood standing upright, breathing hard, the snapped shaft of a spear standing out of his left shoulder, and in his right hand, held by its strap, the empty iron helmet of the man he has beaten",
+  "setting": "on a trampled barley field, with crows coming down behind him in low red-gold evening light",
+  "mood": "It can be done. Not for nothing. Low red sun behind a tired shape."
  },
  "card/redmist": {
   "subject": "a helmeted fighter seen from behind, striding forward with a sword gripped in both hands, having flung the shield away so that it spins in the air to one side, breath steaming",
@@ -105,8 +138,11 @@
   "mood": "Beyond pain and beyond stopping: it is only meat now. Flat, cold, rainy light."
  },
  "card/redledger": {
-  "subject": "a thick account book bound in blood-red leather and shut with an iron clasp, with a bandaged, bloodstained hand laid flat on its cover as if to swear on it",
-  "setting": "on the lid of an iron-bound chest in a dark room, beside a guttering candle and a short knife with a wet blade",
-  "mood": "Every entry will be paid by someone. Sombre and exact, in low candlelight."
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a tall pale clerk in a long black gown and a black cap, clasping a huge book bound in smooth blood-red leather shut against his chest with both arms, looking down at the ground before him",
+  "setting": "on a battlefield at first light, with the small dark shapes of the fallen at either side of him, in white morning fog",
+  "mood": "Exact and unmoved: he has come to see what is owed. White fog, and one red thing in it."
  }
 }

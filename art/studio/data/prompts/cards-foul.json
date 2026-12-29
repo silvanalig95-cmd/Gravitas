@@ -1,13 +1,19 @@
 {
  "card/lowblow": {
-  "subject": "a clenched fist in a filthy leather glove driven in low, under the hem of a soldier's chain-mail shirt and deep into his belly, so that the soldier folds forward over the arm",
-  "setting": "in the churned mud of a cattle yard at dusk, with a fence and a dim shed behind under a dull yellow-grey sky",
-  "mood": "Mean and quick: below the belt, where no rule looks. Dull failing light."
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a small ragged man in a brown hood pulling back his fist with a crooked grin, and a step before him a tall man in a long mail shirt standing with his knees pressed together, his eyes wide, his hands pressed below his belt",
+  "setting": "at a toll bar on a muddy road, with a plank hut at one side and a grey river at the other, under a flat overcast sky",
+  "mood": "Petty, mean and effective. Flat grey daylight."
  },
  "card/knee": {
-  "subject": "a knee in a patched woollen leg driven up hard to meet the head of a hooded man, two grimy hands hauling him down onto it by the back of his hood",
-  "setting": "in a tanner's shed among hanging hides, lit only by a torch burning beyond the doorway",
-  "mood": "Brutal and close: no room, no rules, no warning. A dirty orange light from the side."
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "a bald man in a patched brown coat standing on one leg with his other knee driven up high before his chest, and a step before him a man in a red hood reeling back, his head flung up and a hand clapped to his nose",
+  "setting": "in a tavern with an overturned bench and a spilled jug between them, by the light of a big log fire",
+  "mood": "Close, quick and nothing to be proud of. Red firelight and long shadows on a plank wall."
  },
  "card/sand": {
   "subject": "a grimy hand flinging a fistful of sand, the grains fanning out through the air in a bright cloud toward a dim swordsman who jerks his head aside and throws a forearm across his eyes",
@@ -15,9 +21,12 @@
   "mood": "Cheap, sudden and effective: for one breath he cannot see. Low orange light in the dust."
  },
  "card/kidney": {
-  "subject": "a short dagger driven in low beside the spine of a broad man in a leather jerkin, just above his belt, by a hand from behind, the man's back arching and his head thrown up",
-  "setting": "in a packed crowd on a town street at dusk, among the dim turned backs of people who have seen nothing, lit from one side by a brazier",
-  "mood": "Quiet, practised and vicious: in close, from behind, in a crowd. Red brazier light and deep shadow."
+  "shot": "close",
+  "who": "two",
+  "light": "clear",
+  "subject": "the broad back of a man in an ochre leather jerkin standing at a market stall, and one step behind him a thin figure in a black hood, seen from behind too, a short dagger held low and pointed at the small of the broad man's back",
+  "setting": "in a crowded market street at noon, among bright awnings and the dim turned backs of people who have seen nothing, under a clear blue sky",
+  "mood": "Quiet, practised and vicious: in a crowd, in full daylight. Bright noon sun and one black shape."
  },
  "card/bootknife": {
   "subject": "a hand sliding a short flat knife out of the top of a muddy leather boot, the fingers hooked round its hilt and the bright blade half clear of the boot leg",
@@ -25,9 +34,12 @@
   "mood": "Sly and patient: it has been there all evening, waiting for its moment. A thin dirty candlelight."
  },
  "card/gouge": {
-  "subject": "a clawed hand hooked over the brow of a struggling bareheaded soldier from behind, the thumb digging in at the corner of his screwed-shut eye, his head wrenched back against the attacker's shoulder",
-  "setting": "on the dirt floor of a barn among kicked-up straw, lit by a lantern lying on its side",
-  "mood": "Savage and shameless: a fight with nothing held back. Low, crooked lantern light."
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a thick-necked man in a pale quilted coat, his head thrown back and his mouth open in a shout, the heel of one hand pressed over his left eye and dark blood running down his cheek below it",
+  "setting": "on a trampled field, with a small ragged figure in a brown hood slipping away dim behind his shoulder, under a dull red dusk sky",
+  "mood": "Vile and lasting: he will see half of the rest of this fight. Dull red evening light."
  },
  "card/talking": {
   "subject": "a ragged man's two open hands spread wide, palms up, in an easy shrug of talk, seen from behind his shoulder, and beyond them a dim armed guard who has grounded his spear and leans on it to listen",
@@ -50,14 +62,20 @@
   "mood": "Abject and false: he likes it, they always like it. Dull red evening light, and one glint at the belt."
  },
  "card/cuthispurse": {
-  "subject": "a small curved knife slicing through the leather cords of a fat purse at a man's belt, the purse dropping into a cupped dirty hand below and two silver coins spilling out",
-  "setting": "in the crush of a brawl in a market lane, with the dim back of the purse's owner twisting away and stalls and awnings behind in grey afternoon light",
-  "mood": "Nimble and greedy: one cut, and the coin changes hands. A dull glint of silver in bad light."
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a thin man in a brown hood walking off quickly with a fat leather purse swinging by its cut cords from one hand and a small knife in the other, and four paces behind him a stout merchant in a long blue gown looking down at his empty belt",
+  "setting": "in a narrow market lane between leaning timber houses, in low yellow afternoon sun with long shadows",
+  "mood": "Nimble and greedy: one cut, and the coin changes hands. Low yellow sun down a dark lane."
  },
  "card/caltrops": {
-  "subject": "a gloved hand scattering a fistful of iron caltrops low across the ground, the four-pointed spikes bouncing and spinning on wet cobbles, each landing with one point upward",
-  "setting": "on a river quay at night, lit by a lantern set down behind, with the dim boots of a pursuer running up out of the dark",
-  "mood": "Spiteful and clever: four points, and one is always up. Hard little glints on wet stone."
+  "shot": "deed",
+  "who": "two",
+  "light": "night",
+  "subject": "a hooded man in a short grey cloak running and looking back over his shoulder, one arm flung out behind him as a spray of small black four-pointed iron spikes scatters from his open hand, and far behind him a heavy man in a red coat running after him",
+  "setting": "in a steep cobbled lane at night, wet stones shining under a white moon in a dark blue sky",
+  "mood": "Four points, and one is always up. Cold moonlight on wet cobbles."
  },
  "card/hisback": {
   "subject": "the broad cloaked back of a soldier who has turned to walk away, filling the view, and close behind it a raised fist gripping a heavy short sword, drawn back at the top of its stroke",
@@ -65,9 +83,12 @@
   "mood": "Cold and without honour: he turned his back, and that was a decision. The last dull light on the lifted blade."
  },
  "card/bootin": {
-  "subject": "a muddy hobnailed boot swinging hard into the ribs of a man curled up on the ground with his arms wrapped round his head",
-  "setting": "in the mud of a stable yard in heavy rain at night, lit by the yellow light of an open stable door behind",
-  "mood": "Ugly and safe: he is down, and that is when it is safest. Yellow light in the rain."
+  "shot": "back",
+  "who": "two",
+  "light": "storm",
+  "subject": "a big man in a long black coat and hobnailed boots, one leg swung far back for a kick, and before him a man in a torn white shirt sitting in the mud, leaning away, one arm raised to shield his head",
+  "setting": "in a farmyard in pouring rain, with a dung cart at one side and a low barn at the other, under a dark storm-grey sky",
+  "mood": "He is down, and that is when it is safest. Cold rain and grey light."
  },
  "card/playdead": {
   "subject": "a ragged fighter lying face down in battlefield mud, perfectly still, a crow settled on his back, while his hand, half hidden under his chest, stays closed round the hilt of a knife",
@@ -80,9 +101,12 @@
   "mood": "Humble on its surface and deadly beneath: nobody believes it twice, and once is enough. Flat grey light, one glint low down."
  },
  "card/cutthroat": {
-  "subject": "a long thin knife laid flat across the throat of a helmeted sentry from behind, a second hand clamped over his mouth, his helmet tipping back and his spear slipping from his fingers",
-  "setting": "at the edge of a sleeping war camp, beside a low camp fire, with dim tents behind under a night sky with a thin moon",
-  "mood": "Silent and merciless: no trumpet, no challenge, no second cut. Low red firelight and darkness."
+  "shot": "close",
+  "who": "two",
+  "light": "night",
+  "subject": "a sentry in a wide-brimmed iron hat, seen from the front, yawning as he leans on a stone parapet, and rising out of the dark close behind his shoulder a figure in a black hood holding a long thin knife upright",
+  "setting": "on a castle wall at night, with one torch burning low at the far end of the wall walk under a black sky with a thin moon",
+  "mood": "No trumpet, no challenge, no second cut. Weak torchlight, and a great deal of dark."
  },
  "card/bribe": {
   "subject": "a hand pressing a small stack of silver coins into the open palm of a guard in chain mail, who holds that hand low behind his back while his helmeted head stays turned the other way",

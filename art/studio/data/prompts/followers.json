@@ -15,13 +15,13 @@
   "mood": "Tired and steady, in mild morning light: someone good to walk beside."
  },
  "follower/squire": {
-  "subject": "a squire, a boy of fifteen with a freckled open face and fair hair cut like a bowl, in a quilted jack too wide in the shoulders and a faded red hood pushed back, hugging a sheathed sword upright against his chest with both arms",
-  "setting": "with the neck of a grey horse and the peaks of striped tents dim behind him, under a cold blue morning sky streaked with thin cloud",
-  "mood": "Eager and devoted, in bright morning light: he is certain you are a better man than you are."
+  "subject": "a squire, a lad of fifteen with a long, thin, freckled face, narrow eyes and fair hair cut like a bowl, looking off to one side with his jaw set, in a quilted jack too wide in the shoulders and a faded red hood pushed back, a sheathed sword held upright against his shoulder",
+  "setting": "with the peaks of striped tents dim behind him under a cold blue morning sky streaked with thin cloud",
+  "mood": "Earnest and devoted, in bright morning light: he is certain you are a better man than you are."
  },
  "follower/torchbearer": {
-  "subject": "a torchbearer, a thin boy of twelve with cropped dark hair, in a patched wool tunic too big for him, holding a burning torch up beside his head, his eyes cast down",
-  "setting": "at night, with the black trunks of a wood close behind his shoulders",
+  "subject": "a torchbearer, a thin boy of twelve with cropped dark hair and a grave, tired face, his eyes cast down, seen from close by, in a patched wool tunic too big for him, one burning torch held up close beside his cheek",
+  "setting": "before the rough dark stone of a vault wall close behind his shoulders",
   "mood": "Watchful, and brave for his age, lit warm by his own torch."
  },
  "follower/camp-follower": {
@@ -35,18 +35,18 @@
   "mood": "Worn out and still here: forty days owed, and this is day two hundred. Flat wet light."
  },
  "follower/herb-wife": {
-  "subject": "a herb-wife, a small bent woman of seventy with a brown deeply lined face, sharp pale eyes, and wisps of white hair under a dark green hood, bunches of dried herbs at her breast, holding up a horn spoon of dark powder",
-  "setting": "under the eaves of a thatched hut hung with drying plants, with a dim doorway behind her, in soft green-gold afternoon light",
+  "subject": "an old woman of seventy, a herb-wife, with a soft brown wrinkled face, sharp pale eyes and two long white braids hanging from under a dark green hood, a grey woollen shawl pinned over her gown, a thick bunch of dried herbs held to her breast",
+  "setting": "under low eaves hung with drying plants, in soft green-gold afternoon light",
   "mood": "Knowing and dry: what cures and what kills, differently measured. Soft afternoon light."
  },
  "follower/hedge-priest": {
-  "subject": "a hedge-priest, a burly man of fifty with a shaggy black beard going grey, a tonsure half grown out, and a weather-reddened face, in a patched brown habit with a stole of sacking and a wooden cross on a cord, two fingers raised in blessing",
-  "setting": "before a tall thorn hedge, with a cross of two tied branches leaning in it behind his shoulder, under a dawn sky of gold light and long grey cloud",
+  "subject": "a hedge-priest, a burly man of fifty with a shaggy black beard going grey and the crown of his head shaved bald, seen from close by, broad in the shoulders, in a patched brown habit with a stole of rough sacking, a plain wooden cross on a cord on his breast",
+  "setting": "close before a tall dark thorn hedge, under a dawn sky of gold light and long grey cloud",
   "mood": "Rough, warm, and sure of himself: God did not wait for the paperwork. Gold morning light."
  },
  "follower/hound-keeper": {
-  "subject": "a hound-keeper, a short wiry bald man of fifty-five with grey side-whiskers, in a leather jerkin and bite-scarred leather arm guards, holding the head of a lean brindle hound in a studded collar in the crook of his arm, leashes coiled over his shoulder",
-  "setting": "before the wattle fence of a kennel yard, with the thatch of a dim lean-to behind his shoulders, in grey-gold early morning light",
+  "subject": "a hound-keeper, a short wiry bald man of fifty-five with grey side-whiskers, in a leather jerkin and bite-scarred leather arm guards, his arm laid round the neck of a big brindle hound that sits up beside him, the dog's head and broad chest next to his own, a studded collar on its neck",
+  "setting": "before the wattle fence of a kennel yard, in grey-gold early morning light",
   "mood": "Gruff, and gentle only with the dogs: they are the better conversation. Mild early light."
  }
 }

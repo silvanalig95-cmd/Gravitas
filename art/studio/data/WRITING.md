@@ -21,12 +21,17 @@ of `assets.json`, three short texts that are set into the frame:
 A card has three more fields (its shot, who is seen, its light), and rules of its own: see "Card pictures". An entry of a prompt file whose
 name begins with `_` is a note, not a prompt (`_thread`: what a school of cards keeps in common).
 
+**A picture that is good keeps its prompt, to the letter.** The Studio compares the prompt a picture was painted with to the prompt it would
+send now, and lists every difference under "Prompt changed since painted", from where it is painted again. So change a text only when the
+picture shall be painted anew, and never change the frame of a class, `world`, `edge` or the trigger in `style.json`: that marks every picture
+of the class. `check-prompts.js --changed` prints the list.
+
 ## The rules, each learned from a trial picture that went wrong
 
 1. **The picture shows what the name says.** A player who sees the picture beside the name must think "yes, that". Read the facts of the
-   asset too (`facts.does`, `facts.flavour`): they often say which detail matters. A card shows its name by an emblem, not by acting it out:
-   see "Card pictures".
-2. **One subject, large, doing one thing.** Not a list of five things. Subject: 12 to 45 words (a card: 8 to 40).
+   asset too (`facts.does`, `facts.flavour`): they often say which detail matters. A card whose name is a deed shows the deed: see "Card
+   pictures".
+2. **One subject, large, doing one thing.** Not a list of five things. Subject: 12 to 45 words (two people doing something: up to 55).
 3. **Always a setting, never a blank ground.** Name the place and what is behind the subject. A single object "alone" came out on a blank
    field of colour, which looked awkward.
 4. **Every sky has a colour and a weather.** "A grey sky" or plain daylight came out as a blank white field. Write "a low storm-grey sky",
@@ -35,23 +40,46 @@ name begins with `_` is a note, not a prompt (`_thread`: what a school of cards 
    surface it rests or hangs on, within arm's reach: a table, a fold of cloth, straw, a wall with a hook. No room, no distance: a setting such
    as "with the dark of a chapel behind it" pulled the view back and made the object too small to read in an inventory square. Rarity shows in
    how the thing is made (common: plain and worn. rare and above: fine work, gilding, a relic. mythic: one uncanny trait), never in a glow.
+   What the finished gear taught:
+   - **Say the outline first, in plain words** ("a straight thick bar", "one wide open hoop", "a tall narrow box with a pointed roof"). The
+     Crowbar became a pickaxe and the Hooded Lantern a cauldron ("squat and round, with a cone-shaped cap").
+   - **A stick with something hanging from its end is painted as a broom or a mop**: the Penitent's Scourge, the Night Mother's Distaff. Lay
+     it down, and lay the cords apart from one another.
+   - **One thing, once.** A bow with arrows laid across it got an arrow for a string; a flail with three chains became three flails.
+   - **A garment stands on a short wooden stand or hangs on a peg** (Brigandine, Gambeson: good). Laid out with its sleeves spread it grew
+     hands (Arming Doublet); on a bed it was a rug (Hair Shirt); clear of the wall on a hook it got a wire hanger (Thorn Jack).
+   - **Boots and shoes turn modern** when they are tall and laced: name the period's way of closing them (a strap, a thong wound round, a
+     tied knot) and the flat sole without a heel.
 6. **Cards** have rules of their own: the section "Card pictures". What this rule used to say (a card fits any character) is kept there.
 7. **Followers** are half-length: who they are, their age, what they wear, what they hold, their look. Describe nothing below the waist and
    nothing that reaches the ground (no staff planted on the road, no boots, no path at their feet): a pilgrim described with her staff on an
    open road came out as a small whole figure. What they hold is held at chest height; the setting is what is behind their head and shoulders. A follower and the card that comes with
    them (`facts.belongsTo`) are described with the same words for their look. The same holds for a piece of gear and its card.
+   Say "an old woman" or "an old man" first, and give a woman something no man has: "a herb-wife, a small bent woman with a brown deeply
+   lined face" came out bearded. A young face turns into a cartoon with big eyes (The Squire): make it long and thin, with narrow eyes, looking
+   aside. An animal is held by nobody: it stands or sits whole beside its keeper (The Hound-Keeper got a dog's head to hold).
 8. **Characters and enemies** are whole standing figures: build, clothing, headgear, what is in each hand, the stance. The setting is where they
    stand and what is dimly behind them. An enemy that is several (`facts.several`) is at most three figures standing close together, one in
-   front. The dead and the bodiless must look it. Grim and serious, never comic, and no heaps of gore.
+   front. The dead and the bodiless must look it. Grim and serious, never comic, and no heaps of gore. Whole standing figures are what the
+   model does best: of 69 enemies nearly all came out sound. What went wrong was in their hands: an axe "standing on its head" became an anchor
+   (The Headsman), a crossbow a longbow or a tangle (The Crossbowmen, The Black Fletcher), a sword planted point-down got a spearhead for a
+   pommel (The Hollow King, The Fallen Paladin). One weapon, resting on a shoulder, held low, or in use; a longbow at full draw is safe (The
+   Poacher). An enemy whose cards are about a crossbow keeps it, whatever paints more easily (The Black Fletcher plays Behind the Pavise,
+   Steps Out to Span and The Black Bolt): describe the crossbow by its shape, "its curved steel bow spread wide like a pair of horns", held
+   level in both hands, and leave the shield out of the subject.
 9. **Places** are wide and empty of people: the whole place in a few large shapes, with its time of day and its sky. **Fight grounds** are the
    same place seen at eye level as a stage: open ground in the middle, the things of the place at the far left, the far right, and far off.
 10. **The world**: the late Middle Ages in northern Europe, harsh and in decline. Swords, bows, crossbows, catapults: yes. Guns, machines,
     anything modern: no. The uncanny is physical and quiet (bones, fog, candle flames, eyes in the dark), not beams and sparkles.
+    Some words of the period are painted as things of ours: "a low rope barrier" became the brass posts of a museum (The Lord's Champion),
+    barrels became steel drums (Bulwark), a crossbow with a "walnut stock" a rifle (Quarrel), a straight road with ruts a railway (Kept at
+    Last), "a tall flat-crowned hat" a top hat (The Witchfinder). Describe the shape, or choose another thing.
 11. **Light and dark both.** The world is dark, but not every picture is: healing, shelter, loyalty, and faith are warm and may be in daylight
     or firelight. Let the mood follow what the thing is.
 12. **Never write** the words picture, image, print, poster, border, frame, card, illustration, drawing, painting, or any word for the style
     (woodcut, ink, engraving, dark fantasy): they made margins and frames, or fought the style. Never ask for writing, letters, or a readable
-    sign: it comes out as scribble. Never write "alone", "isolated", or "blank", "plain" or "white background".
+    sign: it comes out as scribble. A milestone and an account book bring it by themselves (the "1" on the milestone of Old Road, the
+    cover of The Red Ledger): say a rough standing stone, a smooth red book. Never write "alone", "isolated", or "blank", "plain" or "white background".
 13. **Vary within a group.** The pictures of one group (the enemies of one place, the gear of one kind) may share their things and their
     light, but differ in setting, stance, and detail, so that no two could be mistaken for each other at the size the game shows them. For
     the cards of a school the difference is planned and counted: see "The spread within a school".
@@ -62,91 +90,98 @@ Rules 3, 4, 10, 11, and 12 hold for cards as they stand.
 
 ### Where these rules come from
 
-The first fourteen cards were written to an earlier rule: a weapon in a fist, doing what the name says to a shadowed foe, with men behind.
-All fourteen came out as one picture: an armoured knight, whole body, at middle distance, in the middle of a blow. The words began with the
-weapon, but the sentence described a fight, so the model drew the fighter. And what such a sentence asks for (hands on long thin weapons, a
-second body, the two in contact) is what this model draws worst. *Strike* got a sword held at the hilt and at the point. *Guard* asked for a
-shield with an enemy's axe landing on it, and one knight carried both. *Overhand* asked for a flanged mace and got a great drum on a pole.
-*Overreach* got two bodies run into one. Whoever was asked for, "a crouching soldier" or "a swordsman", the same knight in blue and a great
-helm appeared: he is the Sworn, one of the three characters, and the model's own habit.
+In December 2026 nearly every card was painted: 229 of them, all with the frame of the class ("A close view of ..."). 138 stayed, 91 are
+painted again. The first rule of this section had been that a card shows an emblem and nobody in it: Guard was a shield on a peg, Lunge a
+heron. **That rule is gone. A card's picture shows the deed its name says**: a shove shows someone being shoved, a kick a kick. Some of these
+come out badly, and then they are painted again. What follows is how to ask for a deed so that it seldom does.
 
-The same model, in the same weeks, painted the twelve places without a fault: each empty of people, a few large shapes, one thing standing
-in it (a boat with a lantern, a well, a cart, a ring of stones), a crowd as one dark mass, a sky of one strong colour. The rules below ask
-for that kind of picture.
+Counted by the first words of the subject, of all 229: it begins with **a whole person** ("a hooded figure ..."): 12 of 49 had to be painted
+again. With **a thing** ("a longsword ..."): 34 of 89. With **a hand, an arm, a boot, a knee**: 45 of 91. Name the person first, then what the
+person does.
 
-### An emblem, not a film still
+### What the picture shows
 
-A card's picture is one clear thing that says the card's name at a glance, when the card is 190 pixels wide. The emblem books of the
-Renaissance did this work: a picture, a motto, a short text, and the picture is never the motto acted out. *Guard* is a shield hung on a peg
-with a fresh axe cut in it. *Lunge* is a heron striking at a fish. *Patience* is a mill wheel stopped by ice. *Press* is a hedge of spear
-points seen from behind the men who carry them. Nobody has to count limbs to read it, so nothing is lost when the model miscounts them.
+- **The name is a deed** (Shove, Press, Pry, Headbutt): someone does it, and we see it done, or about to be done, or just done.
+- **The name is a thing, a place, or a state** (Broken Oath, Debt, Irons, The Pox): the thing itself, close and still, is right. So are most
+  burdens. A state that a person is in (Weariness, Shame) shows the person.
+- **The name is an idea** (Reckoning, Find the Beat, Clean Stroke): find who does it, to whom, and the one moment. Never build the idea into an
+  object: Half-Sword was a breastplate on a stake and became a disc on a post, Pommel a ball on a sword.
 
-### The picture still shows what the name says
+Read `facts.does`, `facts.type`, and `facts.flavour`: they choose the moment. *Overreach* deals heavy damage and leaves you open, so the man
+hangs far out over his front foot, and the one he missed stands calmly behind him.
 
-Rule 1 holds in this sense: the name is read from the picture by the clearest image of it, not by a figure acting out the verb. Ask of a
-name:
+### How to show a deed: a breath before the blow, or a breath after
 
-- What **thing** is it? Guard: a shield. Bind: an axe held fast in a log.
-- What does it **leave behind**? Sunder: a shield split in two in the mud. Slip: an empty cloak pinned to a door by a crossbow bolt.
-- What **creature or weather** does the same? Lunge: a heron. Give Ground: a birch bent flat by a gale, and not broken.
-- What **place** is it? Bulwark: a barricade across a street. Patience: a frozen mill.
-- Who is **in the middle of it and not moving**? Unshaken: a watchman facing a dark wood. Take Stock: a captain looking over a field.
+The model cannot join two bodies. Whoever grips, stabs, or strikes another grows into him (Gouge, Knee, Headbutt, Shield Rim, Roll With It). So
+the two stand apart, and the picture still says who did what:
 
-Read `facts.does`, `facts.type`, and `facts.flavour`: what the card does chooses between the candidates. *Overreach* deals heavy damage and
-leaves you open, so its fox is far out on thin ice, and the duck it wanted is already in the air. A name that is an idea (Doubt, Debt,
-Guilt) takes one concrete thing of the period, as before.
+| Name | Asked for, and broken | Now |
+|---|---|---|
+| *Shove* | two hands flat on a man's chest: one knight with four arms | the one falling off the end of a jetty, the other with both arms still stretched out |
+| *Put the Boot In* | a boot in the ribs of a man curled on the ground | the kicker from behind, his leg swung back; before him a man sitting in the mud with an arm raised |
+| *Sunder* | an axe splitting a shield | the axe in the mud, a man staggering back with half a shield on his arm |
+| *Cut-Throat* | a knife across a throat, a hand over the mouth | a yawning sentry, and a black hood rising close behind him with a knife |
+| *Riposte* | a blade running along a blade into a chest | one man at the end of a thrust, the other small and dim, reeling |
 
-Six names, each done three ways with three different shots (the first of each row is the kind of answer to look for first):
+How to write it:
 
-| Name | One way | Another | A third |
-|---|---|---|---|
-| *Strike* | `detail`: the edge of an arming sword sunk in the iron-bound rim of a shield | `trace`: a hacked oak post in a drill yard, one deep fresh cut in it, pale chips on the earth | `sign`: a kestrel dropping out of a storm sky, claws open, just above the grass |
-| *Guard* | `thing`: a rust-red shield on a peg on a fort gatepost, one fresh axe cut across it | `place`: a small timber fort on a rise, its gate shut and its bridge drawn up | `sign`: a hedgehog rolled tight on a path, a fox sitting a pace off |
-| *Patience* | `place`: a watermill, its wheel stopped and sheathed in ice | `back`: an old angler in a brown wool cloak, seen from behind on a river bank, his rod propped on a forked stick | `sign`: a fox sitting quite still by a rabbit hole in a snowy bank |
-| *Shove* | `pair`: two levy men on a jetty, one stumbling backwards off the end, the other three paces short of him | `above`: a rowing boat just pushed off, a widening gap of dark water between it and the jetty | `trace`: an overturned bench and a spilled jug before an open tavern door, one shoe on the threshold |
-| *Doubt* | `back`: a traveller in a grey cloak, stopped where a track splits in fog | `place`: a ford whose stepping stones go under brown flood water halfway across | `detail`: a hand holding a key just short of the keyhole of an iron-bound door |
-| *Lay On Hands* | `trace`: a pair of crutches left leaning on a wayside shrine, footprints going on down the road | `thing`: a stone basin of clear water on an infirmary windowsill, a folded linen cloth beside it | `crowd`: the sick sitting in a line along a cloister wall, all turned toward one lit door |
+1. **Name each figure once, with clothing and colour, and say where it stands** ("three paces before him a man in a grey coat"). The clothing
+   keeps the two apart. The one who does the deed comes first.
+2. **Say what the hands do only as far as the deed needs it.** "Both arms stretched out before him" is a pose, and works. Fingers, grips and
+   counted limbs do not.
+3. **One weapon in the picture where one is enough.** Two in reach of one hand melt together: Press, Twin Cut, Great Stroke. Two that meet
+   become one sword with two hilts: Counter-Cut, Find the Beat. A big shield and a spear, axe or hammer in one picture broke 8 times of 10
+   (Match Him, Stop-Thrust, Let It Split). The beaten man has dropped his, or never had one.
+4. **Bodies stand, lean, run, kneel, sit, or fall stiffly backwards.** Lying, bent double, upside down and rolling break (Old Scars, Spring
+   Back, Roll With It). A leap has an upright body and spread arms.
+5. **Nobody reaches in from outside.** An arm or a leg whose body is not in the picture lies there like a cut-off limb: The Given Word, Long
+   Point, Loose, Brace. Show the whole archer, from the side, at full draw.
+6. **A wound belongs to someone who is still.** On a figure in motion it was a mess of red (Bleed for It, Pick the Scab).
 
-The last name is itself something these rules forbid (hands on a body). Many names in the schools are (Knee, Gouge, Headbutt, Cut-Throat).
-Show what the act leaves, what it is done with, or what does the same in nature.
+**What works, to take as patterns:**
+
+- one large armoured or hooded figure, seen from the side, in a wide stance with one weapon: Strike, Lunge, Red Mist, Vengeance, Nothing Left
+  to Lose;
+- two figures apart with clear ground between them: Feint, Give Ground, Close In, Keep Moving;
+- someone seen from behind: Hold Fast, Unshaken, Behind the Boards, His Back;
+- one large thing in the front and a small enemy far behind it: Deflect, Exactly Enough;
+- a hand with one simple object, very close: Call Them In, Through the Hole, Light the Hand;
+- robed people, books that are shut, candles: nearly the whole Faith school;
+- light from behind, and a flat sky of one strong colour, against which a shape is read at once.
 
 ### The shots
 
-Every card prompt names its **shot**: the kind of picture. `style.json` has, under the class `card`, a table `shots`. Each shot has a frame
-sentence of its own, which says the view first, then what fills the picture, then what stays simple. The frame of a card's shot takes the
-place of the frame of the class; everything else is put together as before. A card without a shot gets the frame of the class ("A close
-view of ..."): that is how the schools not yet rewritten are still painted.
+A card prompt names its **shot**: the kind of view. `style.json` has them under the class `card`; the frame sentence of a card's shot takes the
+place of the frame of the class. `close` is the frame of the class itself, word for word: the 32 common cards that stayed are `close`, and
+the cards of the other schools that stayed name no shot, which is the same.
 
-| Shot | The picture | Who is in it | What to write |
+| Shot | The picture | Who is in it | Tried? |
 |---|---|---|---|
-| `detail` | So close that one thing, or one hand with one thing, fills everything and is cut off by the edges | nobody, or a hand | The thing and its telling part. The setting is the surface, and the little that shows behind |
-| `thing` | One object in its place: lying, standing, hanging, leaning | nobody | The object and how it rests. The setting is the place, and what is at each side |
-| `trace` | What the act left behind when it was over | nobody | The things as they lie, and what they lie on |
-| `person` | One person from the waist up, at rest, from the front, the side, or three-quarters | one | Who, how old, what they wear and its colour, which way they are turned. Nothing in the hands |
-| `back` | One person seen from behind, looking into the scene | one | Who, and what they wear. The setting is what they look at: it is wide, and lighter than they are |
-| `pair` | Two small figures far off and apart, before or after the blow | two | Who both are, what each is doing, and the distance between them ("three paces off") |
-| `crowd` | Many small figures as one shape | many | The shape (a rank, a ring, a line, a knot), what they wear, where they are |
-| `place` | A building or a piece of country | nobody | The one shape that matters, large, and the weather |
-| `through` | Out of the dark, through an opening, onto something in the light | anybody | The thing seen. The setting begins "seen from ... through ..." and names the opening |
-| `above` | Straight down from above | anybody | What reads from above: tracks, rows, a table top, hats and shields |
-| `below` | From the ground, looking steeply up | anybody | A thing high up. The setting names what is at each side of it, and the sky |
-| `sign` | A creature or the weather doing what the card does, out of doors | nobody | The creature or the event, and the one instant |
+| `close` | Close and large, in the middle: whatever the subject says, one person, two, or a thing. Say in the subject from where it is seen | anybody | 229 cards |
+| `deed` | One or two whole figures from the side, head to foot | one, two, many | its sentence is that of the enemies, which came out sound |
+| `person` | One person from the waist up, doing one simple thing or none | one | the followers are painted like this |
+| `back` | Over the shoulder of someone who is near and dark, onto what he sees or does | one, two, many | views from behind worked with `close` |
+| `pair` | Two whole figures some way off, wide ground between them, much sky | two | no |
+| `below` | From the ground, looking steeply up: a blow about to fall, a preacher, a leap | anybody | no |
+| `crowd` | Many small figures as one shape | many | no |
+| `detail` | One thing, or one hand with one small thing, fills the picture | nobody, a hand | hands with one object worked with `close` |
+| `above`, `through` | Straight down; out of the dark through an opening | anybody | no |
+| `sign`, `thing`, `trace`, `place` | A creature or the weather; an object; what was left behind; a building or country: for burdens, things, and states | nobody | no |
 
-Read the frame of your shot in `style.json` before you write: your subject and setting are set into it, and the whole must read as one
-sentence. `node art/studio/data/check-prompts.js --show card/guard` prints it as it is sent. The frame's opening and your subject are the
-first sixty words, which is all that one of the model's two readers takes in: put the thing itself first in the subject, and its telling
-detail early.
+Read the frame of your shot before you write: your subject and setting are set into it, and the whole must read as one sentence.
+`node art/studio/data/check-prompts.js --show card/guard` prints it as it is sent. The frame's opening and your subject are the first sixty
+words, which is all that one of the model's two readers takes in: the doer and the deed come first.
 
 A card prompt, whole:
 
 ```json
-"card/guard": {
-  "shot": "thing",
-  "who": "nobody",
-  "light": "dawn",
-  "subject": "a wooden shield, flat along the top and pointed at the foot, painted rust-red, hanging by its strap from an iron peg, with one fresh pale axe cut across its boards",
-  "setting": "on the timber gatepost of a small fort, with the open gateway at one side and the log palisade running away at the other, in thin cold first light under a pale yellow dawn sky",
-  "mood": "Steady and stubborn: it has held, and it will hold. Thin, cold morning light on scarred wood."
+"card/shove": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "two farm men at the end of a wooden jetty, the broad one in a rust-red hood leaning forward with both arms stretched out before him and his palms open, the thin one in a grey coat already falling backwards off the last plank, his arms flung up and one foot in the air",
+  "setting": "over a wide grey harbour, with a moored fishing boat at one side and open water at the other, under a pale overcast sky with long bars of cloud",
+  "mood": "Blunt and sudden: one push, and there is nothing behind him. Flat silver daylight on the water."
 }
 ```
 
@@ -167,122 +202,76 @@ painting lost a quarter of itself there, cut from the top and from the bottom. N
   belong there.
 - **Nothing that matters along the lower edge.** There the picture passes into the dark panel of the card's text. Ground, water, a table
   top, a step belong there.
-- **A wide field suits `pair`, `crowd`, `place`, and `trace`** better than a square did. It suits a single tall thing (a standing spear, a
+- **A wide field suits two figures apart, a `crowd`, a `place`** better than a square did. It suits a single tall thing (a standing spear, a
   tower, a post, a gallows) worse: the thing can only be small, between two empty sides. For a tall thing, name what stands at each side of
   it, or choose another shot: the head of the spear as a `detail`, the tower from `below` with a gable beside it, the post as one of a row.
   The checker warns of a tall thing whose prompt says nothing of a side.
 - **Left and right cannot be ordered.** "At one side ..., at the other ..." is as much as the model keeps.
 
-### Nothing complicated touches
+### Hands, weapons, and their words
 
-Never two weapons meeting, a weapon entering a body, hands on a body, or a thing held in two hands. Each is a place where long thin shapes
-cross, and there the model joins them: the first *Parry* asked for two edges meeting and got one sword with a second cross-guard on its
-blade. Show instead:
-
-- **the moment before**: the heron's beak just above the water, the lantern flame shrunk to a bead;
-- **the moment after**: the split shield in the mud, the gouge across the crown of an iron hat;
-- **the thing by itself**: the buckler on its nail, scored by a dozen old cuts.
-
-Things that are simply fixed in each other are fine, because nothing has to be held: an axe sunk in a log, a bolt in a door, a sword edge in
-a shield rim, seen so close that no arm is in view. People in one picture stand apart, and the words say how far: "three paces off", "at the
-far end of the planks". A rank of men behind their shields is one shape, not forty contacts, and is right for a `crowd`.
-
-### Hands
-
-At most one hand in a picture, and only in a `detail`, where it is as large as the picture and has nothing to do but lie open or hold one
-small thing still (a conjuror's hand lifting a cup, an open palm under a falling coin). Everywhere else people are small, cloaked, gloved
-and at rest, or seen from behind. Write nothing about their hands and give them nothing to hold: what a person has with them hangs from a
-shoulder, leans beside them, or stands on the ground ("a lit iron lantern set down on the road at his heel"). Never count fingers, hands,
-arms, or legs ("two fists", "both hands", "one knee"): a limb that is counted is looked at, and drawn wrong, more often than one that is
-not mentioned. Most of the first fourteen cards had a hand, a limb, or a grip wrong.
-
-### One weapon or tool, by its common word
-
-One weapon or tool in a picture, named by its common word with one short description: "a plain arming sword of grey steel", "a
-long-hafted felling axe", "a buckler, a small round shield of dark steel". A second weapon in the words is a second weapon in the wrong
-place: the first *Turn the Blade* named a sword and a spear, and one knight carried both. A rare word is guessed at: "a flanged iron mace"
-became a drum, "the heavy round iron pommel" a ball on a chain. Where the common word may not be known, describe the thing: "a
-wide-brimmed iron hat", not "a kettle hat". A shield is not a weapon in this count, and a row of the same weapon (a hedge of spears) is one
-thing.
-
-Give steel its colour: grey steel, dark iron, rusted iron. Steel that was asked to be "bright", or "a bright streak", came out as a flat
-white bar, and far too large. Size follows from what stands beside the thing: a sword with nobody holding it cannot be twice the length of
-its bearer.
+- **A hand holds one simple thing, and its arm belongs to someone in the picture.** In a `detail` it may come in from the edge, large and still.
+  "A hand", "a fist", "two hands" at the head of a subject give a giant hand (Quick Hands) or limbs without a body (Flat of the Spade).
+- **A weapon by its common word**, with one short description: "a plain arming sword", "a long axe". A rare word is guessed at: "a flanged iron
+  mace" became a drum. Where the word may not be known, describe the thing: "a wide-brimmed iron hat", not "a kettle hat". A crossbow is
+  seen from the front, its steel bow spread like a pair of horns, or it becomes a rifle or a longbow.
+- **Steel has a colour**: grey, dark, rusted. "Bright" or "white" steel, or light that "runs along the blade", came out as a flat white bar, far
+  too large (Clean Stroke, The Unbroken Word). A sword held by someone is never longer than that person.
+- **Things thrown or falling through the air** are few and plain: a flying gauntlet or hand hangs in the sky like the sun (Challenge).
+- **Cords, ribbons and hair in a bunch** knot into something else: a cluster of knotted cords on a hilt became a ball of worms.
+- **A horn at the lips** grew out of the head (The Long Note): the blower is bareheaded, and the horn points away from him.
 
 ### Who is seen
 
-Every time a person appears, say who it is, with their clothing and its colour: "a peasant levy man of middle years in a quilted linen
-coat, a rust-red hood pushed back", "a woman in a rust-red hood", "a friar in an undyed grey habit", "a hired pikeman in a yellow and black
-coat", "an old steward in a long brown gown". Clothing was obeyed wherever it was given (the first *Lunge* asked for a hood and got one).
-Where it was not, the model painted its own knight. The words soldier, warrior, fighter, swordsman, man-at-arms, and champion say nothing
-about clothing and bring him at once: do not use them. Plate armour, great helms, visors, and gauntlets appear only in a school that is
-about knights (The Sworn Sword). The checker takes the word "knights" in the `people` of the school's `_thread` as leave to use them.
+Every time a person appears, say who it is, with their clothing and its colour: "a farm man in a rust-red hood", "a woman in a blue kerchief", "a
+friar in an undyed grey habit". Clothing was obeyed wherever it was given; where it was not, the model painted its own knight in blue. The words
+soldier, warrior, fighter, swordsman, man-at-arms, and champion say nothing about clothing and bring him at once. Plate armour is painted well and
+may be used anywhere, on one large figure. A closed helmet or a deep hood hides a face, and hidden faces were the better ones.
 
 **A card fits any character** (this was rule 6). The player may be the Sworn, the Sellsword, or the Penitent, so a card never shows a
-recognisable hero. The people on cards are the people of the school (the levy, the garrison, friars, footpads): small, from behind, from
-the side, hooded. Describe age and build, never a face.
+recognisable hero: the people on cards are the people of the land, seen from the side, from behind, hooded. Describe age and build, not a face.
+The card of a follower shows that follower.
 
 ### The spread within a school
 
-A school is planned as a whole before one prompt is written: a table with a row for each card (what it does in the game, its shot, who or
-what is seen, its light). `--plan <group>` prints the table back from the file. The rules of the spread, which `--shots` checks for every
-school of eight cards or more:
+What is still to be painted is planned as a whole: a row for each card (what it does, its shot, who is seen, its light). `--plan <group>`
+prints the table from the file. Look at the pictures that stay, too: a new one must not be taken for its neighbour. `--shots` checks, for every
+school with eight cards or more still to be painted (the finished ones are judged by eye):
 
-- **No shot on more than a quarter of the school's cards.** The first fourteen were one shot.
-- **Neighbours in the list differ in shot.** The list is the order of `assets.json`, in which the Studio and the game show the cards: the
-  cards that are met together are the ones that must not be taken for each other.
-- **At least a third of the cards show no person at all** (`who` is `nobody`; a hand is not nobody). People are what the model draws
-  worst, and what makes cards look alike.
-- **At most a third of the cards at night or dusk.** The rest are spread over dawn, overcast day, storm, low sun, clear day, snow light,
-  fog, and indoors by fire or by a window. No one light on more than a quarter of the cards, at least five different lights in a school of
-  twelve or more, and neighbours in different light where it can be had (a warning, not a fault). The world is dark (rule 11) because of
-  what is shown, not because every hour is midnight.
-- **A day needs something large that is light.** The style fills every shadow with black: five of the first fourteen cards came out more
-  than half black, and only three of those were set at dusk or by a lamp. Name the light thing (snow, water, a pale sky, a lit wall,
-  stubble), not only the hour.
-- **Rule 4 stands**: every sky still gets its colour and its weather, and a daylight sky needs it most.
+- **`close` and `deed` on at most half of them each, any other shot on at most a quarter.** Angles, distances and numbers of people differ.
+- **Neighbours in the list** (the order in which the Studio and the game show the cards) never share both shot and light.
+- **Nobody is seen on at most a quarter**, burdens and curses not counted.
+- **No one light on more than a third, at least five lights on twelve cards or more, night and dusk on at most half.** Light and dark, whatever
+  fits: a stabbing in bright noon sun, a promise kept in falling snow. The world is dark because of what is shown, not because it is always midnight.
+- **A day needs something large that is light.** The style fills every shadow with black: name the light thing (snow, water, a pale sky, a lit
+  wall, stubble, dust), not only the hour. Rule 4 stands: every sky gets its colour and its weather.
 
 ### What a school keeps in common
 
-The cards of a school differ in shot and in light, so something else must hold them together and make each one known as a card of its
-school: its **thread**. A thread is four short lists:
+The cards of a school differ in shot and in light; what may hold them together is a **thread**: its things, its people, its places, its one
+strong colour, each described in the same words in every card. It stands at the top of the school's file as `_thread`. It is a help for whoever
+writes a school anew, not a duty. Rule 7 holds across classes: a follower or a piece of gear and the card that comes with it are described
+in the same words, but the card is a different view from the tile of its owner.
 
-- its **things**, described once and then in the same words in every card ("a wooden shield, flat along the top and pointed at the foot,
-  painted rust-red");
-- its **people**: who they are, what they wear, in which colour;
-- its **places**;
-- its **light**, or its one strong colour.
-
-The thread stands at the top of the school's file as `_thread`, with these four names (`things`, `people`, `places`, `light`), and
-`--shots` wants it there for every school of eight cards or more. A card shows at least one thing, person, or place of its thread, unless it is a `sign`. Rule 7 holds across
-classes: a follower or a piece of gear and the card that comes with it are described in the same words, but the card is a different shot
-from the tile of its owner.
-
-The thread of the common cards is the levy's war: the rust-red shield, the plain arming sword, the ash spear with a rust-red rag below its
-head, the wide-brimmed iron hat, the quilted linen coat; farm men under arms in undyed grey-brown wool; the timber fort, the bridge, the
-ford, the stubble field, the camp, the village street. The burdens in the same file are what a hard life leaves behind: things at the
-height of the ground or of a table, close and still, seldom a person, in cold or sickly light, with red only where blood is the meaning.
+The thread of the common cards is the levy's war: the rust-red shield, the wide-brimmed iron hat, the rust-red hood, the quilted linen coat; farm
+men under arms; the timber fort, the bridge, the ford, the stubble field, the village street. The Oath school has its knights in white
+surcoats, the Foul school its brown hoods and town lanes, the Faith school its robes and candles.
 
 ### What has not been tried
 
-None of the shots had been painted when these rules were written. They are reasoned from the fourteen first cards and the twelve places,
-and the LoRA at full strength may still pull a person shot back to its knight. The first trial: *Strike*, *Guard*, *Hold Fast*, *Shove*,
-*Catch Your Breath*, and *Second Wind*, three seeds each, at LoRA strength 1 and again with the same seeds at 0.8. Compare with the old
-square pictures of the first five: is the person the one described, are there as many people as asked for, is the view the one the shot
-names, is there one weapon of a believable size. If the person shots still bring the knight at strength 1, lower the strength before giving
-up the shots. Then rewrite this paragraph to say what was learned.
+No shot but `close` has been painted when this was written. If the first dozen of `deed` come out smaller, stiffer, or more alike than the
+`close` ones, give them `close` and write "seen from the side" into the subject: nothing else has to change. Then rewrite this paragraph.
 
 ## What worked in the trials
 
 - "a healer's two hands winding a clean linen bandage round a wounded forearm" + "over a rough wooden table with a bowl of water and a bundle of
   herbs on it, in a room lit by a window" + "Gentle and warm, in soft daylight: an image of care." (hands doing one thing, a near setting.
-  It came right in the trial; a card now asks for at most one hand, see "Hands")
+  It came right in the trial. Most of what was asked for in the same way later did not: see "Hands, weapons, and their words")
 - "a crude straw doll pierced through by three long iron nails" + "hanging on a cord from a roof beam inside a dark hut, with bundles of dried
   herbs dim behind it" (a dark scene whose dark is the dark of a room)
 - Gear that read well small: a sword lying across a table beside a candle. A pair of boots standing before embers. A flask on a shelf among
   dried herbs. Each is close, on a surface, with a near light.
-- The twelve places: nobody in them, a few large shapes, one thing standing there, a sky of one strong colour. The card shots `place`,
-  `thing`, and `trace` ask for the same again, nearer.
+- The twelve places and the fight grounds: nobody in them, a few large shapes, one thing standing there, a sky of one strong colour.
 
 ## Checking
 
@@ -292,26 +281,26 @@ A line that begins `FAULT` breaks a rule for certain; a line that begins `look` 
 - `check-prompts.js <group>` shows one group (the groups are those of `assets.json`), `check-prompts.js <id>` one picture.
 - `--show` prints the whole prompts as they will be sent. `--show card/strike` prints that one.
 - `--strict` makes an asset without a prompt a fault.
-- `--shots` applies the card rules in full: a card without a shot, without `who` and `light`, or in a file without `_thread` is a fault,
-  and so is a school that breaks a rule of the spread. Without `--shots` these are `look` lines, because the schools not yet rewritten have
-  no shots. A rewritten school must pass `check-prompts.js <group> --shots` with 0 faults before it is painted.
-- `--plan` prints the plan of each school of cards as a table: id, shot, who, light, name.
+- `--changed` lists what the Studio lists under "Prompt changed since painted", what it lists only for its old shape, and what has no picture.
+- `--shots` applies the card rules in full to the cards still to be painted: one without a shot, or without `who` and `light`, is a fault, and
+  so is a school that breaks a rule of the spread. Run it before a school is painted.
+- `--plan` prints the plan of each school of cards as a table: id, shot, who, light, name; `*` marks a card still to be painted.
 
-For every school of cards the checker prints the spread of its shots, of who is seen, and of its light (for a school that has no shots
-yet: as near as its words tell). It also looks at the words of a card for what the card rules forbid, and names the card and the words: hands and counted limbs, things that touch ("striking the", "edges
-meeting", "crashing down onto", "locked"), a weapon against a body, a blow in the middle of being struck, a second body outside a `pair`
-or a `crowd`, the words that bring the knight, plate armour outside a school of knights, more than one kind of weapon, steel asked to be
-bright, a person without clothing and its colour, a `who` or a `light` that the words contradict, and a tall thing with nothing beside it.
-These are `look` lines: the machine reads words, not sense, and a hit may be innocent ("locked in ice" is let through; a "bolt" on a door
-counts as a crossbow bolt).
+A picture painted from the very prompt that stands in the file has been judged by eye: the `look` lines leave it out, unless you name its id. For
+the others the checker looks for wording that broke pictures: two bodies in a grip, a body that lies or is bent double, counted limbs, a limb
+at the head of the subject, weapons that meet or enter a body, more than one kind of weapon, a shield beside a long weapon, an enemy who is only
+"a foe", the words that bring the knight, bright steel, a person without clothing and its colour, things that bring writing or turn modern, a
+`who` or a `light` that the words contradict, and a tall thing with nothing beside it. A hit may be innocent, and may be worth the risk
+(*Counter-Cut* needs the axe stuck in the log): the machine reads words, not sense.
 
 ## Frames
 
 The painter sometimes puts a frame round a picture that nobody asked for: a pale paper margin, or a dark bar down each side. No wording has
 stopped it, so the prompts do not try: they say nothing about edges, margins, or borders beyond the one fixed sentence in `style.json`. The
 Studio cuts a frame off when it takes a picture in (a band of one flat colour along a whole side, ending at a straight line), and figures are
-painted two wide to three high, the shape at which the trial pictures came without side bars. What a writer can do: give the top of every
-picture something to be (rule 4). A blank pale sky runs into a paper margin, and then no tool can tell the two apart.
+painted two wide to three high, the shape at which the trial pictures came without side bars. A thin dark bar at one side or both still stands
+in 17 of the 394 finished pictures (The Inquisitor's Mute, The Pale Saint, Rot, Quarter), most of them dark scenes. What a writer can do: give the top of
+every picture something to be (rule 4). A blank pale sky runs into a paper margin, and then no tool can tell the two apart.
 
 A card of the shot `through` asks for a dark surround on purpose. Name an opening with a curved or broken edge (an arch, a gap in a wall, a
 cave mouth, a torn tent flap): two straight door jambs are exactly the band the Studio cuts off.
