@@ -593,7 +593,7 @@ function stone() { if (stoned) return; stoned = true; if (typeof document === 'u
     document.documentElement.style.setProperty('--tx-stone', `url(${c.toDataURL('image/png')})`); } catch (e) {} }
 // The gem sits in a notch of the border: the inner rule lifts into a point over it, and the stone hangs into the channel between the rules.
 // Each rarity has a stone of its own cut, and it grows with the rarity: a common card has a plain iron stud, an uncommon one a stone of four
-// facets, a rare one a table cut into it. From there on a setting grows to the sides and not upwards, so that it stays clear of the words above it
+// facets and a small one at each side of it, a rare one a table cut into it and two small ones at each side. From there on a setting grows to the sides and not upwards, so that it stays clear of the words above it
 // (no setting rises higher than the one of an uncommon card): a legendary card has a long stone and a row of small ones at each side, and a mythic
 // one a long opal between two shorter ones, with a row of small stones beyond them.
 function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
@@ -607,7 +607,7 @@ function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
     const k = r2(h * .5); if (t === 2) return four(x, cy, h) + dia(x, cy, k, 'gt') + `<path class="gl" d="M${r2(x - k + .6)} ${cy}L${x} ${r2(cy - k + .6)}"/>`;
     return ''; };
   const svg = (...a) => `<svg class="c-set" viewBox="0 -4 64 28" width="64" height="28">${a.join('')}</svg>`;
-  if (t < 3) { const m = stone(cx, [4.6, 5.6, 6.6][t], 4.24); return svg(m.mask, m.bez, m.gem); }
+  if (t === 0) { const m = stone(cx, 4.6, 4.24); return svg(m.mask, m.bez, m.gem); }
   // a long stone: six-sided, w to each side and h up and down, with a table cut into it; its bezel keeps the same distance from it all round
   const hex = (x, cy, w, h) => [[x - w, cy], [x - w + h, cy - h], [x + w - h, cy - h], [x + w, cy], [x + w - h, cy + h], [x - w + h, cy + h]].map(([a, b]) => [r2(a), r2(b)]), P = l => 'M' + l.map(q => q.join(' ')).join('L') + 'Z';
   const long = (x, w, h, tones, table) => { const cy = base - h, pk = r2(cy - h - 3), f = r2(w + 18.5 - cy + 4.24), g = r2(w - (cy - pk) + 4.24), o = hex(x, cy, w, h), i = hex(x, cy, w - h * .92, h * .46);
@@ -618,6 +618,8 @@ function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
   // a low step of the rule at both sides of the stones: from a to b (from the middle), with small stones in the channel under it
   const step = (a, b, xs) => [-1, 1].map(d => { const X = v => r2(cx + d * v); return { mask: `<path class="s-mask" d="M${X(a)} 19.4V15.4H${X(b - 3.4)}L${X(b)} 18.8V19.4Z"/>`, bez: `<path class="s-bez" d="M${X(a)} 14.6H${X(b - 3.9)}L${X(b)} 18.5"/>`,
     gem: xs.map(([v, h]) => `<g class="s-gem side">${four(X(v), 19.6, h)}</g>`).join('') }; });
+  if (t < 3) { const m = stone(cx, t === 1 ? 5.6 : 6.6, 4.24), S = t === 1 ? step(m.f - 3.9, 29, [[20.5, 2.6]]) : step(m.f - 3.9, 43, [[23.5, 3], [33.5, 2.4]]);   // the small stones beside an uncommon and a rare one
+    return svg(S.map(p => p.mask).join(''), S.map(p => p.bez).join(''), m.mask, m.bez, m.gem, S.map(p => p.gem).join('')); }
   const L = t === 3 ? [long(cx, 15, 4.7, ['g1', 'g1', 'g2', 'g4', 'g4', 'g3'], ['gt'])] : [long(cx, 17, 4.7, ['g1', 'g2', 'g1', 'g4', 'g3', 'g3'], ['o1', 'o2', 'o3', 'o4']), long(cx - 38, 7.4, 3.4, ['g2', 'g1', 'g2', 'g3', 'g3', 'g3'], ['gt']), long(cx + 38, 7.4, 3.4, ['g2', 'g1', 'g2', 'g3', 'g3', 'g3'], ['gt'])];
   const S = t === 3 ? step(17, 60, [[30, 3], [40, 2.5], [49, 2]]) : step(44, 84, [[58, 2.8], [67, 2.3], [75, 1.8]]), all = [...S, ...L];
   return svg(all.map(p => p.mask).join(''), S.map(p => p.bez).join(''), L.map(p => p.mask + p.bez).join(''), all.map(p => p.gem).join('')); }
