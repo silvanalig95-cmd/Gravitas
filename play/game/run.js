@@ -37,10 +37,14 @@ const eventById = id => D.events.find(e => e.id === id) || null;
 const levelNow = S => S.map ? siteLevel(S) : S.lvl || 0;   // how hard a fight is where you stand
 
 // o.start: the site where the run begins, one of World.offers. Without it the run's seed chooses.
-function newRun(seed, hero, o) { const H = D.heroes[hero]; if (!H) throw new Error('No such character: ' + hero);
+// A character may be given a personal name. It stands before what the character is: "Varo the Sergeant".
+// Letters, spaces, hyphens and apostrophes, 16 signs at most; anything else is dropped, and a name neither begins nor ends with a hyphen.
+function givenName(t) { return String(t == null ? '' : t).replace(/[^\p{L}\p{M}' \-]/gu, '').replace(/\s+/g, ' ').slice(0, 16).replace(/^[\s'\-]+|[\s\-]+$/g, ''); }
+function fullName(given, what) { return given ? given + ' ' + what.charAt(0).toLowerCase() + what.slice(1) : what; }
+function newRun(seed, hero, o) { const H = D.heroes[hero]; if (!H) throw new Error('No such character: ' + hero); const given = givenName(o && o.given);
   const S = { v: 4, seed: seed | 0, phase: 'bare', modal: null, queue: [], pending: null, fight: null, ctx: null, seen: {}, met: {}, carry: {}, note: null, over: null,
     stats: { fights: 0, slain: 0, broke: 0, bosses: 0, coin: 0, cards: 0 },
-    me: { hero, name: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: (H.followers || []).slice(), traits: (H.traits || []).slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
+    me: { hero, name: fullName(given, H.name), given: given || null, what: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: (H.followers || []).slice(), traits: (H.traits || []).slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
   for (const g of H.gear || []) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; refresh(S); S.me.nerve = S.me.nerveMax; return D.world ? setOut(S, o && o.start) : S; }   // with a world handed in, the run begins on the map
 function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { cause, stats: Object.assign({}, st), score: st.bosses * 15 + st.fights * 2 + Math.floor(st.coin / 10) }; if (S.map) Object.assign(S.over, tally(S)); S.phase = 'over'; S.modal = null; S.queue = []; S.pending = null; S.fight = null; }
 
@@ -943,7 +947,7 @@ function errands(S) { const M = S && S.map; if (!M || !worldOf(S)) return null; 
   rule: `You can hold ${plural(ERRANDS.limit, 'promise')} at a time. An errand pays a Rare card if its shortest way took ${ERRANDS.long} days or more when it was offered. A shorter one pays an Uncommon card.`, way: WAY_RULE }; }
 const WAY_RULE = 'The shortest way is the way of the fewest days that does not pass the seat of a lord who still holds it.';
 
-const api = { ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
+const api = { givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
   // the run on the map
   GROWTH, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campPlan, campOff, visit, visitOff, shop, know, sight, strength, levelOf, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), lordsKnown, dealt: (S, id) => dealt(S, worldOf(S).sites[id]), growth, lawWords, carryWords, jump,
   // errands and favour

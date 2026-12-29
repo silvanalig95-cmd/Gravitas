@@ -123,6 +123,11 @@ no room kept.
 - The choice of a character: the characters as small tiles on the left, the painting of the one chosen in the middle (upright, two to
   three, two thirds of the height of the window), and on the right what one compares, with the same places for the same things for every
   character. A click on a tile chooses, and so do the left and right arrows.
+- The character's own name: on the choice screen the heading is `<name> the Sergeant`, and the name in it is a field as wide as its
+  text. A fitting name is suggested (`heroes[id].names`, from `design/world/character-names.json`), *Another name* gives another, the
+  player may write their own (letters, spaces, hyphens, apostrophes; 16 signs), and an empty field is no name. `Run.newRun(seed, hero,
+  { given })` keeps it as `me.given`, with `me.what` (“The Sergeant”) and `me.name` (“Varo the Sergeant”). Where room is short (the
+  strip, the side panel) the name stands large and what the character is small after it; the fight shows the name alone.
 
 ### Fitting a screen
 
