@@ -152,8 +152,8 @@ How to write it:
 ### The shots
 
 A card prompt names its **shot**: the kind of view. `style.json` has them under the class `card`; the frame sentence of a card's shot takes the
-place of the frame of the class. `close` is the frame of the class itself, word for word: the 32 common cards that stayed are `close`, and
-the cards of the other schools that stayed name no shot, which is the same.
+place of the frame of the class. `close` is the frame of the class itself, word for word. Every player card names its shot since the review of
+29 December 2026; `close` holds for about a quarter of them, and no other shot for more.
 
 | Shot | The picture | Who is in it | Tried? |
 |---|---|---|---|

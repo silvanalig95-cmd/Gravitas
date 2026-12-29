@@ -81,6 +81,9 @@ public sealed partial class Studio
         "figure" => "characters and enemies",
         "place" => "places",
         "background" => "fight grounds",
+        "person" => "people",
+        "scene" => "events and sites",
+        "screen" => "full screens",
         _ => data.Style?.Classes.GetValueOrDefault(cls)?.Label ?? cls,
     };
 

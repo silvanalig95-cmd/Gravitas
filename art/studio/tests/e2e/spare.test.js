@@ -131,6 +131,11 @@ test('a note and "Make a card for this picture" are kept in the list, and the fi
   await page.locator('[data-act="spareSave"]').click();
   await answer(/^Noted\. After the next sync, your assistant can read that you want a card for this picture\.$/);
   assert.deepEqual([list()[key].note, list()[key].makeCard, list()[key].makeCardNote], ['a shield over a wounded man', true, 'a card about standing over someone']);
+  // The box is not drawn anew after "Save": the cursor and the first words typed next would be lost.
+  await page.locator('#sNote').evaluate(e => { e.dataset.mark = '1'; });
+  await page.locator('[data-act="spareSave"]').click();
+  await page.waitForTimeout(1000);
+  assert.equal(await page.locator('#sNote[data-mark="1"]').count(), 1, 'the box stays the same one');
   // Typed and left without "Save": it is saved all the same.
   await page.locator('#sNote').fill('a shield over a wounded man, in barley');
   await page.keyboard.press('Escape');
@@ -191,7 +196,7 @@ test('a spare is given to a card that has a picture: the page says so, and the o
   await page.locator('.tile', { hasText: 'Painted for Guard' }).click();
   await page.locator('#sacts [data-act="giveSpare"]').click();
   await page.locator('#giveAll .giverow').first().waitFor();
-  assert.equal(await page.locator('#giveNot').innerText(), 'Not offered: characters and enemies, followers, gear, places and fight grounds. Their pictures have another shape.');
+  assert.equal(await page.locator('#giveNot').innerText(), 'Not offered: characters and enemies, followers, gear, places, fight grounds, people, events and sites and full screens. Their pictures have another shape.');
   const states = await page.locator('#giveAll .giverow .st').allInnerTexts();
   assert.ok(states.every(s => s === 'no picture yet'), 'cards without a picture stand first');
   await page.locator('#giveFind').fill('stri');

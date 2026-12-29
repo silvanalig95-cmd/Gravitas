@@ -310,7 +310,7 @@ test('a thing can have several pictures: one is added, another painted, each has
   await answer(/^Another picture of it is at the head of the waiting line\. The ones it has are kept\.$/);
   await lib.until(async () => (await row(id)).k === 3, 'the third picture', 30);
   await idle();
-  await lib.until(async () => (await thumbs()).length === 3, 'three pictures in the row');
+  await lib.until(async () => (await thumbs()).length === 3 && /\b3 pictures\./.test(await page.locator('#vstrip').innerText()), 'three pictures in the row');
   assert.deepEqual(await thumbs(), [1, 2, 3]);
   assert.match(await page.locator('#vstrip').innerText(), /In the game\s+3 pictures\. Click one to see it large\.\s+A thing of this kind may have up to 6\./i);
   assert.deepEqual(await page.locator('#vstrip .thumb .mark').allInnerTexts().then(l => l.map(x => x.toLowerCase())), ['main picture'], 'the main picture is first and marked');
@@ -500,7 +500,7 @@ test('the kind of picture of a card is chosen beside its texts, saved, painted w
   const other = Object.keys(shots).find(s => s !== written.shot && shots[s].frame !== shots[written.shot].frame);
   await openAsset(id);
   assert.match(await page.locator('#vprompt').innerText(), /Kind of picture: how the subject is shown/);
-  assert.deepEqual(await page.locator('#pShot option').evaluateAll(l => l.map(o => [o.value, o.textContent])), Object.entries(shots).map(([k, v]) => [k, v.label]), 'the kinds of picture of the class, by their labels');
+  assert.deepEqual(await page.locator('#pShot option').evaluateAll(l => l.map(o => [o.value, o.textContent])), Object.entries(shots).map(([k, v]) => [k, v.label + (k === written.shot ? ' (recommended for this picture)' : '')]), 'the kinds of picture of the class, by their labels, and which one the prompt was written for');
   assert.equal(await page.locator('#pShot').inputValue(), written.shot);
   assert.equal(await page.locator('#vfull').innerText(), promptOf(id, written.shot));
   assert.equal(records()[id].shot, written.shot, 'the record of a picture names its kind');
@@ -607,8 +607,13 @@ test('pictures painted from an older prompt say so, and a group paints these aga
   const seeds = [records()[a].seed, records()[b].seed], had = [fs.readFileSync(final(a)), fs.readFileSync(final(b))];
   await again.click();
   await page.locator('#ask:not([hidden])').waitFor();
-  assert.match(await page.locator('#askBody').innerText(), /^2 pictures of this group were painted from a prompt that has changed since\. Each of them is moved to the removed folder and painted again from the prompt as it is now\. The new picture takes the same place\./);
-  assert.match(await page.locator('#askBody').innerText(), /Nothing is erased: the old pictures stay in art\/originals\/removed on this computer\.\s+2 pictures at a second each take about a minute\./);
+  const says = await page.locator('#askBody').innerText();
+  assert.match(says, /^2 pictures of this group were painted from a prompt that has changed since\. Each of them is painted again from the prompt as it is now\. What becomes of the old ones\?/);
+  assert.match(says, /They stay in the game\. The new ones lie beside them, and you choose\./);
+  assert.match(says, /2 pictures at a second each take about a minute\./);
+  assert.equal(await page.locator('#askBody input[value="beside"]').isChecked(), true, 'nothing is replaced unless it is asked for');
+  await shot('v4-paint-again');
+  await page.locator('#askBody input[value="replace"]').check();
   await page.locator('#askYes').click();
   await answer(/^2 pictures were moved to the removed folder\. New ones from the prompts as they are now are in the waiting line\.$/);
   await idle();
@@ -622,6 +627,41 @@ test('pictures painted from an older prompt say so, and a group paints these aga
   await lib.until(async () => await page.locator('#grid .tile').count() === 0, 'no picture to be left under the filter');
   assert.match(await page.locator('#gnone').innerText(), /No picture of this group was painted from an older prompt\./);
   assert.equal(await page.locator('[data-act="askChanged"]').count(), 0);
+});
+
+test('a group is painted again beside its pictures: "Use this one" takes the new one, "Keep this one" marks the old one as good', async () => {
+  const b = group('cards-common')[1], file = path.join(repo, 'art', 'studio', 'data', 'prompts', 'cards-common.json'), all = JSON.parse(fs.readFileSync(file, 'utf8'));
+  all[b].mood = all[b].mood + ' A crow calls.';
+  fs.writeFileSync(file, JSON.stringify(all, null, 2) + '\n');
+  await lib.until(async () => (await row(b)).x === 1, 'the card to count as painted from an older prompt', 20);
+  const had = fs.readFileSync(final(b));
+  await openGroup('cards-common');
+  await page.locator('[data-act="askChanged"]').click();
+  await page.locator('#askYes').click();
+  await answer(/^1 picture was added to the waiting line\. It will lie beside the one there is, and nothing is replaced\.$/);
+  await idle();
+  await lib.until(async () => (await row(b)).c === 1, 'the new one to lie beside it', 30);
+  assert.deepEqual(fs.readFileSync(final(b)), had, 'the picture of the game is the one it was');
+  await page.locator(`#grid .tile[data-id="${b}"] .badge.right`, { hasText: /^\+1 to choose$/i }).waitFor();
+  await page.locator('.filters [data-id="choose"]').click();
+  assert.ok((await page.locator('#grid .tile').evaluateAll(l => l.map(t => t.dataset.id))).includes(b));
+  assert.equal(await page.locator('#grid .tile').count(), await page.locator('#grid .tile .badge.right', { hasText: /to choose/i }).count(), 'only things with pictures to choose from');
+  await shot('v4-choose');
+  await page.locator(`#grid .tile[data-id="${b}"]`).click();
+  await page.locator('#vacts [data-act="keep"]').click();
+  await answer(/^This picture is marked as good, and painting the group again leaves it alone\. The other one was moved to the removed folder\.$/);
+  await page.locator('#vfine').waitFor();
+  const r = await row(b);
+  assert.deepEqual([r.c, r.x, r.pc, r.fine], [undefined, undefined, undefined, 1]);
+  assert.equal(await page.locator('#vacts [data-act="keep"]').count(), 0);
+  assert.deepEqual(fs.readFileSync(final(b)), had);
+  await page.locator('#vfine [data-act="unkeep"]').click();
+  await answer(/^The mark was taken back\.$/);
+  await lib.until(async () => (await row(b)).x === 1, 'the older prompt to be pointed out again');
+  await studio.press('repaint', { id: b });
+  await idle();
+  await lib.until(async () => { const now = await row(b); return now.s === 'finished' && !now.x; }, 'the card to be as the other tests expect it', 30);
+  await page.keyboard.press('Escape');
 });
 
 test('the filter: all, missing, finished, new since I last looked', async () => {
@@ -783,6 +823,12 @@ test('a larger batch for the overview', async () => {
   const cardKeep = style().classes.card.keep;
   assert.deepEqual(await page.locator('#vshows .field').evaluate(f => [f.offsetWidth, f.offsetHeight]), [230, Math.round(230 * cardKeep[1] / cardKeep[0])], 'a card picture 230 wide, in the shape the class keeps');
   await shot('asset-missing');
+  // the kinds of picture that came with the full list: each fits into the column it stands in
+  for (const [g, size] of [['people', [110, 142]], ['events', [380, 260]], ['screens', [512, 288]]]) if (style().classes[{ people: 'person', events: 'scene', screens: 'screen' }[g]] && group(g).length) {
+    await openAsset(group(g)[0]);
+    assert.deepEqual(await page.locator('#vshows .field').evaluate(f => [f.offsetWidth, f.offsetHeight]), size, `${g}: the size the game shows`);
+    assert.ok(await page.evaluate(() => { const f = document.querySelector('#vshows .field').getBoundingClientRect(), s = document.querySelector('#vshows').closest('section').getBoundingClientRect(); return f.right <= s.right; }), `${g}: the preview stays in its column`);
+  }
 });
 
 test('when ComfyUI is gone the page says so, and the pictures wait', async () => {

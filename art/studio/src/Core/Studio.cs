@@ -159,6 +159,7 @@ public sealed partial class Studio : IAsyncDisposable
                         if (Frames.Words(cut, w, h) is { Length: > 0 } words) row["cut"] = words;
                         if (Frames.Much(cut, w, h)) row["look"] = 1;
                         if (record.Flag("whole")) row["whole"] = 1;
+                        if (record.Flag("fine")) row["fine"] = 1;
                     }
                     if (RoomFor(a, f) > 0) row["r"] = 1;
                     List<(int Number, Standing Is)> stand = StandingOf(a, f);
@@ -192,6 +193,7 @@ public sealed partial class Studio : IAsyncDisposable
                         diskNow += info.Bytes;
                     }
                 if (f is { Candidates.Count: > 0 }) row["c"] = f.Candidates.Count;
+                if (jobs.Count(j => j.Candidate) is > 0 and int beside) row["cj"] = beside;
                 if (errors.TryGetValue(a.Id, out string? why)) row["e"] = why;
                 if (jobs.Any(j => j.Slow)) row["slow"] = 1;
                 assets[a.Id] = row;
@@ -328,6 +330,7 @@ public sealed partial class Studio : IAsyncDisposable
             ["cut"] = Frames.Words(cut, w, h),
             ["look"] = Frames.Much(cut, w, h),
             ["whole"] = record.Flag("whole"),
+            ["fine"] = record.Flag("fine"),
             // It was painted for another thing and given to this one: the name of that thing.
             ["paintedFor"] = PaintedForName(record, id),
             ["promptChanged"] = stands.PromptChanged,
@@ -379,8 +382,9 @@ public sealed partial class Studio : IAsyncDisposable
     {
         if (!files.Pictures.TryGetValue(number, out Library.FinalInfo? info)) return default;
         JsonObject? record = library.RecordOf(asset.Id, number);
-        bool own = !Library.PaintedForAnother(record, asset.Id);
-        bool promptChanged = own && full != null && record.Str("prompt") is { } then && then != full;
+        // A picture the designer marked as good is not asked to be painted again, whatever its prompt or its shape.
+        bool own = !Library.PaintedForAnother(record, asset.Id), fine = record.Flag("fine");
+        bool promptChanged = own && !fine && full != null && record.Str("prompt") is { } then && then != full;
         bool hasOriginal = files.Originals.Contains(number);
         bool oldShape, rightSize;
         (int W, int H) painted, kept;
@@ -404,7 +408,7 @@ public sealed partial class Studio : IAsyncDisposable
         bool stale = info.Jpeg || !rightSize;
         long bytesThen = stale && hasOriginal && files.OriginalBytes.TryGetValue(number, out long bytes)
             ? (long)(bytes * ((double)kept.W * kept.H / ((double)painted.W * painted.H))) : 0;
-        return new Standing(promptChanged, oldShape, stale, hasOriginal, bytesThen, kept.W, kept.H);
+        return new Standing(promptChanged, oldShape && !fine, stale, hasOriginal, bytesThen, kept.W, kept.H);
     }
 
     /// <summary><see cref="Standing"/> for every picture of an asset, by its number.</summary>
@@ -563,11 +567,12 @@ public sealed partial class Studio : IAsyncDisposable
     /// "Paint the old shapes again" is the same with <paramref name="shapes"/>, for the pictures whose prompt is as it was
     /// and that are in a shape their class no longer has. The game cuts those to fit, so nobody has to paint them again.
     /// </summary>
-    public Said PaintChanged(string? group, bool shapes = false)
+    public Said PaintChanged(string? group, bool shapes = false, bool beside = false)
     {
         lock (gate)
         {
             Refresh(now: true);
+            if (beside) return PaintBeside(data.Assets.Where(a => (group == null || a.Group == group) && Changed(a, library.Of(a.Id), shapes).Count > 0).ToList());
             int added = 0, failed = 0;
             foreach (Asset asset in data.Assets.Where(a => group == null || a.Group == group))
             {
@@ -588,6 +593,53 @@ public sealed partial class Studio : IAsyncDisposable
                 : added == 1 ? "1 picture was moved to the removed folder. A new one from the prompt as it is now is in the waiting line."
                 : $"{added} pictures were moved to the removed folder. New ones from the prompts as they are now are in the waiting line.") + not);
         }
+    }
+
+    /// <summary>
+    /// "Paint a new one of each to choose from", for one group: every finished thing of it gets one new picture beside the
+    /// ones it has. Nothing is replaced. Pictures marked as good are left alone.
+    /// </summary>
+    public Said PaintEach(string? group)
+    {
+        lock (gate)
+        {
+            Refresh(now: true);
+            return PaintBeside(data.Assets.Where(a => (group == null || a.Group == group) && CanGetBeside(a)).ToList());
+        }
+    }
+
+    /// <summary>A finished thing whose prompt can be sent, and whose main picture is not marked as good.</summary>
+    private bool CanGetBeside(Asset asset) =>
+        library.Of(asset.Id) is { Pictures.Count: > 0 } files && ProblemOf(asset) == null && !library.RecordOf(asset.Id, files.Main).Flag("fine");
+
+    /// <summary>
+    /// One new picture for each of these things, to choose from, behind everything that waits already. A thing that has
+    /// one from the prompt as it is now, or one on its way, gets no further one: the button can be pressed twice.
+    /// </summary>
+    private Said PaintBeside(List<Asset> things)
+    {
+        int added = 0, had = 0;
+        foreach (Asset asset in things)
+        {
+            if (line.Any(j => j.AssetId == asset.Id && j.Candidate) || HasNewCandidate(asset)) { had++; continue; }
+            line.Add(new Job { AssetId = asset.Id, Seed = NextSeed(asset.Id), Slot = 0 });
+            errors.Remove(asset.Id);
+            added++;
+        }
+        BeginAnew();
+        string also = had == 0 ? "" : had == 1 ? " 1 has a new one to choose from already, or on its way, and was left out." : $" {had} have a new one to choose from already, or on its way, and were left out.";
+        return new Said(true, (added == 0 ? "Nothing was added to the waiting line." : added == 1 ? "1 picture was added to the waiting line. It will lie beside the one there is, and nothing is replaced."
+            : $"{added} pictures were added to the waiting line. They will lie beside the ones there are, and nothing is replaced.") + also);
+    }
+
+    /// <summary>One of the pictures to choose from was painted from the prompt as it is now, in the shape the class paints now.</summary>
+    private bool HasNewCandidate(Asset asset)
+    {
+        Library.Files files = library.Of(asset.Id);
+        if (files.Candidates.Count == 0 || data.ClassOf(asset) is not { } cls || data.Style is not { } style || data.Prompt(asset.Id) is not { } prompt) return false;
+        string full = PromptText.Build(style, cls, prompt);
+        return files.Candidates.Select(seed => library.LocalRecordOf(asset.Id, seed)).Any(made => made.Str("prompt") == full
+            && (J.Pair(made.At("original")) is not { A: > 0, B: > 0 } size || Pictures.SameShape(size.A, size.B, cls.PaintW, cls.PaintH)));
     }
 
     private int makingLeft;                    // pictures still to be made again by the run that is under way
@@ -907,6 +959,33 @@ public sealed partial class Studio : IAsyncDisposable
             return Files(() => library.MakeMain(asset, number), files.Pictures.ContainsKey(1)
                 ? "This is now the main picture. It changed places with the one that was the main picture before."
                 : "This is now the main picture.");
+        }
+    }
+
+    /// <summary>
+    /// "Keep this one": the picture of the game is good as it is (without a number, the main one). It is no longer said
+    /// to have an older prompt or an old shape, and painting a whole group again leaves it alone. The pictures to choose
+    /// from beside it go to the removed folder, and those on their way are taken out of the line. With
+    /// <paramref name="fine"/> false the mark is taken back, and nothing else changes.
+    /// </summary>
+    public Said KeepThis(string id, bool fine, int number = 0)
+    {
+        lock (gate)
+        {
+            if (data.Find(id) is not { } asset) return Unknown;
+            Library.Files files = library.Look(now: true).GetValueOrDefault(id, new Library.Files());
+            if (number <= 0) number = Math.Max(1, files.Main);
+            int place = number, gone = 0;
+            bool done = false;
+            Said said = Files(() => done = library.MarkFine(asset, place, fine), "");
+            if (!said.Ok) return said;
+            if (!done) return new Said(false, "There is no picture in this place to keep.");
+            if (!fine) return new Said(true, "The mark was taken back.");
+            line.RemoveAll(j => j.AssetId == id && j.Candidate && j.PromptId == null);
+            foreach (long seed in files.Candidates.ToList())
+                if (Files(() => library.RemoveCandidate(asset, seed), "").Ok) gone++;
+            return new Said(true, "This picture is marked as good, and painting the group again leaves it alone."
+                + (gone == 0 ? "" : gone == 1 ? " The other one was moved to the removed folder." : $" The {gone} others were moved to the removed folder."));
         }
     }
 

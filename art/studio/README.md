@@ -97,7 +97,9 @@ frozen copy of the 0.1.0 writer in `Tests/Old010.cs`). With no finished picture 
 
 **records.json** holds, for each finished picture, what is needed to paint it again and what was done to it. The key
 is the picture's file name without its ending: `enemy/footpad` for the main picture, `enemy/footpad.2` for number 2.
-The records are sorted by id and then by number.
+The records are sorted by id and then by number. A record with `"fine": true` is a picture the player of the page
+marked as good (**Keep this one**): a changed prompt or a new shape no longer lists it. Making the picture anew, or
+putting another in its place, writes a record without the mark.
 
 ```json
 {

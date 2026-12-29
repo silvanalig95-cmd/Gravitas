@@ -51,7 +51,10 @@ test('a folder that version 0.1.0 made is read as it is, and nothing in it chang
   fs.writeFileSync(styleFile, JSON.stringify(then, null, 2) + '\n');
   const assets = JSON.parse(fs.readFileSync(path.join(repo, 'art', 'studio', 'data', 'assets.json'), 'utf8')).assets;
   const group = id => assets.filter(a => a.group === id).map(a => a.id);
-  const followers = group('followers'), hero = group('characters')[0], places = group('places'), card = assets.find(a => a.class === 'card').id;
+  const followers = group('followers'), hero = group('characters')[0], places = group('places'), dir = path.join(repo, 'art', 'studio', 'data', 'prompts');
+  // a card whose prompt names a view of its own: version 0.1.0 knew only the usual one (`close`), so for this card the prompt is another today
+  const shotOf = Object.assign({}, ...fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => { const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); return d.prompts || d; }));
+  const card = assets.find(a => a.class === 'card' && shotOf[a.id] && shotOf[a.id].shot && shotOf[a.id].shot !== 'close').id;
 
   // ---- version 0.1.0 at work
   let old = await lib.startStudio(repo, own, fake.address, ['--stall-seconds', '30'], 0, OLD);

@@ -63,7 +63,8 @@ group is looked through quickly. Escape goes back to the group.
 An open picture shows:
 
 - the picture large, as it was painted;
-- **As the game shows it**: the picture at the size and shape the game uses, with what the game says about the card,
+- **As the game shows it**: the picture at the size and shape the game uses (on a card also the dark foot where the words
+  lie, and the two corner marks), with what the game says about the card,
   the figure or the place beside it;
 - **The prompt**: the three texts the picture was painted from, and below them the whole prompt as it is sent to
   ComfyUI.
@@ -79,6 +80,9 @@ since painted** and **Painted at another strength**. They are explained in the s
   seed and takes its place. Use this when a picture has too many fingers, or when you simply do not like it.
 - **Paint two more to choose from**: two more pictures appear beside the current one. **Use this one** makes one of
   them the picture of the game. The one it replaces stays beside it, so you can change your mind.
+- **Keep this one**: the picture is good as it is. The new ones beside it go to the removed folder, its older prompt or
+  shape is no longer pointed out, and painting the whole group again leaves it alone. The button is there when a picture
+  has new ones beside it, or an older prompt or shape. **Take the mark back** below the picture undoes the mark.
 - **Delete**: the picture goes to the removed folder and the tile says "missing" again. The game then shows its
   placeholder in that place.
 - **Paint**: on a missing picture, paints it.
@@ -169,9 +173,33 @@ the changes are not lost and can be taken over into the prompt files.
 
 Prompts change: you change one on the page, or better ones arrive with a sync. A picture that was painted from the
 older prompt stays in the game, and its tile and its page say "the prompt has changed since this was painted". The
-filter **Prompt changed since painted** shows these pictures of a group, and **Paint these again** on the group
-replaces them all: each old picture goes to the removed folder, and a new one from the prompt as it is now takes the
-same place. The page says how many pictures that is and about how long it takes before it starts.
+filter **Prompt changed since painted** shows these pictures of a group. It means that a better prompt is there, not
+that the picture is bad.
+
+**Paint these again** on the group paints one new picture for each of them from the prompt as it is now. Before it
+starts, the page says how many that is and about how long it takes, and asks what becomes of the pictures you have:
+
+- **They stay in the game** (already chosen): the new pictures are laid beside them as pictures to choose from.
+  Nothing changes in the game until you take one. A picture that already has a new one waiting is left out.
+- **They are replaced**: each old picture goes to the removed folder, and the new one takes its place.
+
+A picture you like as it is can be left out for good: open it and press **Keep this one**. It is then marked as good,
+and neither a changed prompt nor a new shape lists it any more. **Take the mark back** undoes this.
+
+## Which pictures have others behind them
+
+A tile with new pictures waiting says **+2 to choose** (or however many there are) in its corner, and the group says how
+many of its pictures have some. The filter **With pictures to choose from** shows only these. Open one to compare them:
+**Use this one** takes a new picture, **Keep this one** keeps the present one and moves the others to the removed folder.
+
+**Paint a new one of each to choose from** on a group paints one more for every finished picture in it, and leaves all
+of them in the game.
+
+## Which view a prompt uses
+
+Every prompt already names the view it was written for: from above, over the shoulder, a detail, a crowd, and so on. You
+need not choose anything. To try another view, open the picture's prompt and change **Kind of picture**; the view the
+prompt was written for has **(recommended for this picture)** beside it.
 
 ## The style strength
 
@@ -222,8 +250,9 @@ larger size; this takes about a second for each. An open picture has the same as
 - A picture that was painted in a shape its class no longer has, for example a square card now that cards are four
   wide to three high, keeps its shape. It is marked "painted in the old shape", and the game cuts it to fit. If its
   prompt is still the same, it needs no new painting: it is listed under **Painted in the old shape**, and **Paint
-  these again** leaves it alone. **Paint the old shapes again** paints those anew in the new shape, if you want that;
-  the new picture will not look like the old one.
+  these again** leaves it alone. **Paint the old shapes again** paints those anew in the new shape, if you want that.
+  It asks the same question as **Paint these again**, and by default the old pictures stay in the game. The new picture
+  will not look like the old one.
 - If you mean to paint a picture again anyway, do that instead of making it again: a newly painted picture is saved
   without loss from the start.
 

@@ -419,6 +419,55 @@ public class SeveralPicturesTests
     // ------------------------------------------------------------------ a whole group
 
     [Fact]
+    public async Task A_group_is_painted_again_beside_the_pictures_it_has_and_a_picture_marked_as_good_is_left_alone()
+    {
+        await using var run = new Run();
+        await run.UntilReady();
+        run.Studio.PaintMissing("cards-common");
+        await run.UntilIdle();
+        Dictionary<string, string> Final() => run.Repo.FilesUnder(Path.Combine(run.Repo.Root, "art", "final"));
+        Dictionary<string, string> before = Final();
+        int cards = run.Repo.Data.Assets.Count(a => a.Group == "cards-common" && run.StateOf(a.Id) == "finished");
+        Assert.True(cards >= 2);
+
+        // the prompt of one card changes: a new picture lies beside the old one, which stays in the game
+        Assert.True(run.Studio.SavePrompt(Strike, "a sword raised over a fallen banner", "over churned mud", "Sudden.", paintAgain: false).Ok);
+        Assert.Equal(1, (int)run.Row(Strike)["pc"]!);
+        Assert.Equal("1 picture was added to the waiting line. It will lie beside the one there is, and nothing is replaced.", run.Studio.PaintChanged("cards-common", beside: true).Message);
+        await run.Until(() => run.Row(Strike)["c"] != null, "the new one beside it");
+        await run.UntilIdle();
+        Assert.Equal(before, Final());
+        // pressed again, it adds none: there is one from the prompt as it is now
+        Assert.Equal("Nothing was added to the waiting line. 1 has a new one to choose from already, or on its way, and was left out.", run.Studio.PaintChanged("cards-common", beside: true).Message);
+
+        // "Keep this one": the marks are gone, the other one is put away, and the list for the game is as it was
+        string manifest = File.ReadAllText(run.Repo.Layout.Manifest);
+        Assert.Equal("This picture is marked as good, and painting the group again leaves it alone. The other one was moved to the removed folder.", run.Studio.KeepThis(Strike, true).Message);
+        Assert.Null(run.Row(Strike)["pc"]);
+        Assert.Null(run.Row(Strike)["x"]);
+        Assert.Null(run.Row(Strike)["c"]);
+        Assert.Equal(1, (int)run.Row(Strike)["fine"]!);
+        Assert.Equal(manifest, File.ReadAllText(run.Repo.Layout.Manifest));
+        Assert.Contains("\"fine\": true", File.ReadAllText(run.Repo.Layout.Records));
+
+        // a new one of each: all but the one that is marked
+        Said each = run.Studio.PaintEach("cards-common");
+        Assert.StartsWith(cards == 2 ? "1 picture was added" : $"{cards - 1} pictures were added", each.Message);
+        await run.UntilIdle();
+        Assert.Null(run.Row(Strike)["c"]);
+
+        // the mark is taken back, and the older prompt is pointed out again; a new painting has no mark
+        Assert.True(run.Studio.KeepThis(Strike, false).Ok);
+        Assert.Equal(1, (int)run.Row(Strike)["pc"]!);
+        Assert.True(run.Studio.KeepThis(Strike, true).Ok);
+        Assert.True(run.Studio.Repaint(Strike).Ok);
+        await run.Until(() => run.StateOf(Strike) == "finished", "the new painting");
+        await run.UntilIdle();
+        Assert.Null(run.Row(Strike)["fine"]);
+        Assert.False(run.Studio.KeepThis("card/nothing", true).Ok);
+    }
+
+    [Fact]
     public async Task Paint_one_more_picture_of_each_adds_one_to_every_thing_that_has_a_picture_and_may_have_more()
     {
         await using var run = new Run();

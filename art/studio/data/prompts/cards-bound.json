@@ -8,7 +8,10 @@
   "mood": "Quiet, and about to be over: one breath out. The last warm light of the evening."
  },
  "card/g-butchers-work": {
-  "subject": "a thick bare arm chopping down with a butcher's falchion, a short heavy sword with a broad blade that widens toward a clipped point like a cleaver, the edge opening a long red gash across the padded sleeve of a dim reeling figure",
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a thick-armed butcher of a man in a bloodstained leather apron, his sleeves rolled up, a butcher's falchion raised beside his head, a short heavy sword whose broad blade widens toward its clipped point like a cleaver",
   "setting": "in a narrow lane between market stalls hung with carcasses, under a smoky ochre evening sky",
   "mood": "Brutal and businesslike: he cuts where it bleeds. Sullen ochre light on the wet blade."
  },
@@ -29,8 +32,11 @@
   "mood": "Cut from a bad tree, and it knows its own kind. Sickly storm light."
  },
  "card/g-mercy-stroke": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "dusk",
   "subject": "a gloved hand holding a misericord, a long thin dagger with a stiff needle blade and two small round steel discs for its guard and its pommel, point down over the gap between the helmet and the collar of a fallen man in armour",
-  "setting": "on trampled battlefield grass, with broken lances standing in the ground behind under a dusk sky of dull red behind black smoke",
+  "setting": "on trampled battlefield grass, in the dull red light of dusk",
   "mood": "Quiet and final: mercy, in the old sense. The last red light on the needle point."
  },
  "card/g-hook-the-leg": {
@@ -50,11 +56,11 @@
   "mood": "Slow to load, and in no doubt whatever. Flat grey light on dark steel."
  },
  "card/g-the-distaff": {
-  "shot": "close",
+  "shot": "through",
   "who": "one",
   "light": "night",
   "subject": "a very tall thin woman in a black gown and a long black veil, sitting on a low stool, seen from the side, pulling one long pale thread out sideways from a slender bone-white staff that stands beside her, the top of it wound smooth and tight with pale hair like a bobbin",
-  "setting": "in a bare stone room at night, in a cold blue shaft of moonlight, with cobweb hanging in the corners",
+  "setting": "in a bare stone room at night, in a cold blue shaft of moonlight, seen through a ragged hole in its broken wall",
   "mood": "She spins, and nobody asks what from. Cold blue moonlight on one long thread."
  },
  "card/g-dagger-hand": {
@@ -66,8 +72,11 @@
   "mood": "Everybody watches the shield. Cold thin morning light."
  },
  "card/g-behind-the-boards": {
-  "subject": "a hooded figure seen from behind, crouching close in the shelter of a mantlet, a wide siege shield of rough upright planks nailed to two cross-beams like a barn door, while arrows thud into its boards and stand quivering",
-  "setting": "on churned mud before a castle wall, with more arrows falling out of a low smoke-grey dawn sky and a siege ladder dim beyond",
+  "shot": "back",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a man in a rust-red hood crouching close in the shelter of a mantlet, a wide siege shield of rough upright planks nailed to two cross-beams like a barn door, while arrows thud into its far side and more come flying over its upper edge",
+  "setting": "on churned mud before a castle wall, with a siege ladder dim beyond under a low smoke-grey dawn sky",
   "mood": "Cramped and safe for now: a door between a man and the wall. Grey dawn light on the planks."
  },
  "card/g-boss-and-spike": {
@@ -79,8 +88,11 @@
   "mood": "A small shield with an opinion. Clear hard sunlight on the spike."
  },
  "card/g-javelin": {
-  "subject": "a bare right arm at full stretch hurling a javelin, a short throwing spear with a slim barbed iron head and a shaft of pale ash, the spear just free of the hand and flying, with two more gripped ready in the left fist",
-  "setting": "seen from behind the thrower on a grassy bank above a ford, with dim riders in the water below under a cold morning sky of high wind-torn cloud",
+  "shot": "below",
+  "who": "one",
+  "light": "clear",
+  "subject": "a bareheaded man in a short green tunic leaning far back on his hind foot at the start of a throw, a javelin held ready above his shoulder, a short throwing spear with a slim barbed iron head and a shaft of pale ash",
+  "setting": "on a grassy river bank, under a clear cold blue morning sky of high wind-torn cloud",
   "mood": "Free and deadly: the whole arm goes into it. Clear cold morning light."
  },
  "card/g-let-it-split": {
@@ -92,6 +104,9 @@
   "mood": "It was made for this once, and only once. Dull daylight on fresh pale wood."
  },
  "card/g-stand-together": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
   "subject": "a wall of three overlapping shields seen from the front, the middle one a large round shield painted with a long timber hall in dark red with gold flames rising from its roof, around a gilded bronze boss, helmeted heads low behind the rims",
   "setting": "before the glow of a burning hall at night, with sparks going up into a black smoky sky",
   "mood": "Loyal and unbroken: they stood in front of it then, and they stand now. Red firelight behind, gold on the shield."
@@ -113,12 +128,18 @@
   "mood": "Tight and upright, whether he means it or not. Cool window light."
  },
  "card/g-visor-down": {
-  "subject": "two gauntleted hands pulling a great helm down over a mailed head, a flat-topped bucket of riveted steel plates with a narrow dark eye slit and a brass bar in the shape of a cross running down its front, only darkness in the slit",
-  "setting": "in the front rank before a charge, with dim lances and pennons behind under a cold morning sky banked with grey cloud",
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a knight in mail and a dark blue surcoat pulling a great helm down over his head with both hands, a flat-topped bucket of riveted steel plates with a narrow dark eye slit and a brass bar in the shape of a cross running down its front",
+  "setting": "in the front rank before a charge, with dim lances and pennons behind him under a cold yellow dawn sky banked with grey cloud",
   "mood": "Shut in and safe: the world goes away, with most of the blows. Cold morning light on grey steel."
  },
  "card/g-faceless": {
-  "subject": "an armed figure looming close over the viewer in a barbute, a tall rounded helmet of blackened steel, its front a smooth mask with no features but one narrow slit in the shape of a T, with nothing but black to be seen inside",
+  "shot": "below",
+  "who": "one",
+  "light": "fire",
+  "subject": "a tall armed man in a long black cloak leaning over the viewer in a barbute, a tall rounded helmet of blackened steel, its front a smooth mask with no features but one narrow slit in the shape of a T, with nothing but black to be seen inside",
   "setting": "in a dark gateway, lit from below by a torch dropped on the stones, with the black arch close behind",
   "mood": "Cold and unreadable: there is a man in there, and he would rather you were not sure. Light from below, as on a mask."
  },
@@ -131,16 +152,25 @@
   "mood": "Hit it again. Go on. Clear plain daylight."
  },
  "card/g-nothing-inside": {
-  "subject": "a spear driven through the breast of a long-sleeved shirt of fine dark mail with a band of gilded rings at its collar, the mail standing upright in the shape of a man with nothing inside it, the point coming out behind",
-  "setting": "on a dark battlefield, with the dim spearman staring along his shaft under a thin cold moon in a black night sky",
+  "shot": "back",
+  "who": "two",
+  "light": "night",
+  "subject": "a spearman in a brown leather cap stopped dead at the end of his thrust, and before him, run through by his spear, a long-sleeved shirt of fine dark mail with a band of gilded rings at its collar, standing upright in the shape of a man with nothing inside it",
+  "setting": "on a dark battlefield, under a thin cold moon in a black night sky",
   "mood": "Hollow and untouchable: the blow goes home, and there is nobody there. Cold moonlight on the rings."
  },
  "card/g-on-your-toes": {
+  "shot": "close",
+  "who": "two",
+  "light": "window",
   "subject": "two feet in low slim shoes of soft oxblood-red leather with thin flat soles and long pointed toes, up on their toes in the middle of a quick sidestep, a sword point stabbing into the floor where one foot has just been",
   "setting": "on bare floorboards dusted with chalk and scuffed with footmarks, with the dim legs of the other fencer beyond, in a slant of pale window light",
   "mood": "Light and quick: always already somewhere else. Pale clear light on red leather."
  },
  "card/g-show-your-heels": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
   "subject": "the legs of a running man seen from behind in full flight, in tall soldier's boots of good black leather with brass buckles at the calf, the worn-down muddy heels thrown up toward the viewer, a dropped shield lying in the mud behind him",
   "setting": "on a rutted track running off between dark hedges, with dim spearmen left standing behind under a thin moon in a ragged night sky",
   "mood": "Shameful and alive: nothing lands on a man who is not there. Thin moonlight on flying mud."
@@ -154,26 +184,41 @@
   "mood": "An old habit in the dark, and it helps. Warm low firelight on yellow bone."
  },
  "card/g-through-the-hole": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "dusk",
   "subject": "a hand holding up a hag-stone, a flat grey river pebble with a smooth hole worn clean through its middle, on a loop of plaited red wool, and in the hole one wide unblinking eye looking straight out",
-  "setting": "close against the shadow of a hood, on a heath with bare thorn trees behind under a bruise-violet dusk sky",
+  "setting": "close against the black shadow of a hood, with bare thorn twigs dim behind in bruise-violet dusk light",
   "mood": "Sly and chilling: looked at through the hole, a man is less than he was. Violet dusk, one pale eye."
  },
  "card/g-call-them-in": {
-  "subject": "a raised hand ringing a shepherd's bell of hammered sheet iron, tall and flat-sided, swinging on its broad leather collar strap, the bone clapper struck hard against its side",
-  "setting": "on a hillside pasture in early mist, with the dim shapes of a hound and two men coming up through the mist under a gold dawn sky streaked with rose-grey cloud",
+  "shot": "back",
+  "who": "many",
+  "light": "dawn",
+  "subject": "an old shepherd in a sheepskin coat ringing a bell high over his head, a shepherd's bell of hammered sheet iron, tall and flat-sided, on a broad leather strap, and before him a hound and two men coming up the hill towards him through the mist",
+  "setting": "on a hillside pasture, under a gold dawn sky streaked with rose-grey cloud",
   "mood": "Homely and sure: they come when it rings. Soft gold light through mist."
  },
  "card/g-a-knot-tied": {
-  "subject": "two scarred hands pulling tight one more hard knot in a rosary of undyed grey cord tied with a long row of hard round knots in place of beads, the small cross made of two iron nails swinging at its end",
-  "setting": "over the knees of a figure kneeling in armour on a stone floor, with a sheathed sword lying beside and one small votive candle burning",
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a pair of scarred hands pulling tight one more hard knot in a rosary of undyed grey cord, tied with a long row of hard round knots in place of beads, a small cross made of two iron nails hanging from its end",
+  "setting": "over the dark wool of a kneeling man's robe, in the light of one small votive candle",
   "mood": "Stubborn and devout: one knot for each time you did not run. One small steady flame."
  },
  "card/g-what-is-left": {
-  "subject": "a bandaged and bloodied fist gripping a notched sword raised for one more blow, with a small finger ring of worn red gold set with one square black stone forced onto its little finger",
-  "setting": "over trampled mud at nightfall, with the dim shapes of the fallen behind under a nearly black sky with one last ember-red streak",
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a gaunt woman of fifty in a black widow's veil and a torn brown gown, a notched sword raised beside her head in her bandaged fist, on her finger a small ring of worn red gold set with one square black stone",
+  "setting": "on a trampled field at dusk, with the dim shapes of the fallen far behind her under a nearly black sky with one last ember-red streak",
   "mood": "Grieving and furious: everything else is gone, and this is what is left. Last red light on gold and steel."
  },
  "card/g-light-the-hand": {
+  "shot": "close",
+  "who": "two",
+  "light": "fire",
   "subject": "a gloved fist holding up a hand of glory, a hanged man's severed hand dried grey-brown and hard as leather, the stub of yellow tallow candle between its half-curled fingers now burning with a tall still flame",
   "setting": "in a dark passage, with an armed man standing stock-still behind it as if asleep on his feet, his sword half raised, in the candle's sickly yellow light",
   "mood": "Foul and hushed: while it burns, nobody can stir. One sickly still flame."
@@ -195,8 +240,11 @@
   "mood": "Every lock is a matter of leverage. One low candle and a big shadow on the wall."
  },
  "card/g-poppy-milk": {
-  "subject": "a bloodied, bandaged hand tipping up a small round-bellied flask of cloudy greenish glass with two dried poppy heads tied to its neck, the last of the thick milk-white juice running toward the parted lips of a shadowed jaw",
-  "setting": "against the wheel of a cart at the edge of a battlefield, with the dim shapes of the fight gone soft behind under a dull amber evening sky hazed with smoke",
+  "shot": "person",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a wounded man in a torn grey shirt, his head sunk back and his eyes half shut, lifting a small round-bellied flask of cloudy greenish glass to his mouth in one bandaged hand, two dried poppy heads tied to its neck, a little thick milk-white juice on his lips",
+  "setting": "against the tall wheel of a cart at the edge of a battlefield, under a dull amber evening sky hazed with smoke",
   "mood": "Soft and treacherous: nothing is mended, and nothing hurts. Warm blurred amber light."
  },
  "card/g-probe-and-needle": {
@@ -233,60 +281,84 @@
   "mood": "Quick, bored and worth the money. Flat grey daylight."
  },
  "card/f-hound": {
-  "shot": "close",
+  "shot": "sign",
   "who": "nobody",
   "light": "low sun",
-  "subject": "a big rough-coated grey mongrel, seen from the side, standing across a path with all his paws on the ground, his head low and his teeth bared, one torn ear, a scarred muzzle, the hair on his back bristling, a frayed end of rope hanging from his neck",
+  "subject": "a big rough-coated grey mongrel standing across a path with all his paws on the ground, his head low and his teeth bared, one torn ear, a scarred muzzle, the hair on his back bristling, a frayed end of rope hanging from his neck",
   "setting": "on a sandy track between dry gorse bushes, in low amber evening sun with a long shadow before him",
   "mood": "Nobody's dog, and nobody gets past. Low amber light on rough fur."
  },
  "card/f-pilgrim": {
-  "subject": "a lean weathered man of sixty in a broad-brimmed grey felt hat with a scallop shell pinned to it and a patched grey travelling cloak, kneeling to hold a water gourd to the lips of a wounded soldier slumped against a wayside cross",
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a lean weathered man of sixty in a broad-brimmed grey felt hat with a scallop shell pinned to it and a patched grey travelling cloak, down on one knee and holding out a water gourd to a wounded man in a torn mail shirt who sits slumped against a wayside cross",
   "setting": "at the side of a road, with low green hills behind under a morning sky of soft gold light and broken grey cloud",
   "mood": "Kind and unhurried, in mild morning light: small help, freely given."
  },
  "card/f-squire": {
-  "shot": "close",
+  "shot": "back",
   "who": "two",
   "light": "clear",
-  "subject": "a boy of fifteen with fair hair cut like a bowl, in a quilted jack too wide in the shoulders and a faded red hood, seen from behind, holding up a sheathed sword on his two open palms to a tall knight in grey plate armour who turns toward him",
+  "subject": "a boy of fifteen with fair hair cut like a bowl, in a quilted jack too wide in the shoulders and a faded red hood, holding up a sheathed sword on his two open palms, and before him a tall knight in grey plate armour who turns toward him and reaches out for it",
   "setting": "on the trodden grass of a tourney field, with striped tents behind, under a cold clear blue morning sky streaked with thin cloud",
   "mood": "He has polished it twice. Clear bright morning light."
  },
  "card/f-hold-the-light": {
+  "shot": "below",
+  "who": "one",
+  "light": "fire",
   "subject": "a thin boy of twelve with cropped dark hair, in a patched wool tunic too big for him, holding a burning torch high at the full stretch of his arm, his eyes cast down, so that its light falls wide over wet stone steps",
-  "setting": "at the head of a stair going down into a crypt, with the mailed shoulder of the one he lights dim beside him and the black opening below",
+  "setting": "at the head of a steep stair, seen from the crypt below, with the black vault close above him",
   "mood": "Brave in a small way: he holds the light and looks at the floor. Warm torchlight pushing back a large dark."
  },
  "card/f-bind-it-up": {
+  "shot": "close",
+  "who": "two",
+  "light": "fire",
   "subject": "a broad woman of fifty in a grey headcloth knotted at the nape and a stained apron, sleeves rolled above thick forearms, kneeling to haul a linen bandage tight round the bleeding thigh of a seated soldier, one end held in her teeth",
   "setting": "beside the wheel of a baggage cart at the edge of a camp, with cook-fires and tents dim behind under a smoky amber evening sky",
   "mood": "Rough and capable: she has done this for two armies. Warm firelight on busy hands."
  },
  "card/f-set-spears": {
-  "subject": "a lanky farmer of thirty with a long unshaven face, in a rusty iron kettle hat too big for him and a patched quilted jack, down on one knee, the butt of his long ash spear braced in the earth and the point slanted forward",
-  "setting": "in a line of kneeling spearmen on a wet meadow, with the dim shape of a charging horseman bearing down under a low rain-grey sky",
+  "shot": "pair",
+  "who": "two",
+  "light": "storm",
+  "subject": "a lanky farmer of thirty with a long unshaven face, in a rusty iron kettle hat too big for him and a patched quilted jack, down on one knee with the butt of his long ash spear braced in the earth and its point slanted forward, and far off a dark horseman charging towards him",
+  "setting": "on a wide wet meadow, under a low rain-grey sky",
   "mood": "Frightened and holding: let them come onto the point. Cold wet light on the spearhead."
  },
  "card/f-herb-wife": {
-  "subject": "a small bent woman of seventy with a brown deeply lined face and wisps of white hair under a dark green hood, bunches of dried herbs at her breast, blowing a cloud of dark powder off her open palm, sharp pale eyes fixed over it",
-  "setting": "on a heath at dusk, with the dim shape of an armed man beginning to stagger in the drifting powder under a bruise-violet sky",
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "an old woman of seventy, a herb-wife, with a brown wrinkled face, sharp pale eyes and two long white braids hanging from under a dark green hood, a grey woollen shawl pinned over her gown, blowing a cloud of dark powder off her open palm",
+  "setting": "on a heath at dusk, with a dim man beginning to stagger in the drifting powder beyond her, under a bruise-violet sky",
   "mood": "Knowing and cold: the same herbs, differently measured, and she takes her due. Violet dusk light."
  },
  "card/f-shrive": {
-  "subject": "a burly man of fifty with a shaggy black beard going grey and a tonsure half grown out, in a patched brown habit with a stole of sacking, laying one hand on the bowed head of an armed figure kneeling before him, seen from behind",
-  "setting": "before a tall thorn hedge at the side of a road, a wooden cross on a cord swinging at his breast, under a dawn sky of gold light and long grey cloud",
+  "shot": "back",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a man in a mail shirt and a brown cloak kneeling with his bare head bowed, and before him a burly man of fifty with a shaggy black beard going grey, in a patched brown habit with a stole of sacking, one hand held out over him in blessing",
+  "setting": "before a tall thorn hedge at the side of a road, under a dawn sky of gold light and long grey cloud",
   "mood": "Rough and kind: the weight comes off. Gold dawn light."
  },
  "card/f-loose-the-dogs": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dusk",
   "subject": "two lean brindle hounds in studded collars bounding forward side by side with open jaws, their slipped leashes flying loose, and behind them a short wiry bald man in a leather jerkin and bite-scarred leather arm guards, stooped with one arm flung out",
-  "setting": "across a stubble ground at dusk, with a dim limping man turning to run ahead of the hounds under a low dusk sky of orange and slate",
+  "setting": "across a wide stubble field at dusk, under a low dusk sky of orange and slate",
   "mood": "Fierce and glad: the dogs do not need telling twice. Low orange light on running backs."
  },
 
  "card/t-show-the-brand": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
   "subject": "a gloved hand dragging down the collar of a hooded figure to bare a thief's brand on the side of the neck, an old raised burn scar in the shape of a circle with a bar through it, the head lost in the hood's shadow",
-  "setting": "close by a watch-fire at night, with two dim armed men stepping back in the dark behind",
+  "setting": "in the red light of a watch-fire at night, with the dark close behind",
   "mood": "Shameless and menacing: this is what I am, and you know what such men do. Red firelight on the scar."
  },
  "card/t-long-point": {
@@ -298,8 +370,11 @@
   "mood": "The distance is already taken. Cold, even snow light."
  },
  "card/t-old-arrow": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
   "subject": "the short snapped-off end of an old arrow shaft, grey and weathered, standing a finger's length out of the back of a bare shoulder, the skin long healed in a puckered ring of scar around it, and a hand reaching back to grip the place",
-  "setting": "by a low campfire at night, with the figure's head turned away into the dark and a sword leaning near",
+  "setting": "in the low red light of a campfire at night, the head turned away into the dark",
   "mood": "Sore and familiar: it aches before a fight, and the ache makes the arm angry. Low red firelight."
  },
  "card/t-rope-scar": {
@@ -311,8 +386,11 @@
   "mood": "It was done once, and it did not take. Dull grey light."
  },
  "card/t-leechcraft": {
-  "subject": "two steady hands pressing a pad of green herb poultice into a cleaned sword cut on a bare forearm, with a brass barber's bowl, a small sharp knife, and a clay jar of black leeches set ready beside",
-  "setting": "on a bench outside a barber's door, with a red-and-white striped pole leaning dim against the timber wall behind, in warm morning sunlight",
+  "shot": "above",
+  "who": "a hand",
+  "light": "low sun",
+  "subject": "a wooden bench with a wounded man's bare forearm laid along it, a pair of steady hands pressing a pad of green herbs onto the cleaned cut, and set ready at either side a brass barber's bowl, a small sharp knife and a clay jar of black leeches",
+  "setting": "on worn paving stones outside a barber's door, in warm morning sunlight",
   "mood": "Calm and knowing, in warm morning sun: he has seen what is inside people, and how to keep it there."
  },
  "card/t-last-rites": {
@@ -324,13 +402,19 @@
   "mood": "Not yet. But he has been made ready. The last gold light of the day."
  },
  "card/tr_oathbound": {
-  "subject": "an armoured figure seen from behind, kneeling with both gauntleted hands clasped over the cross-hilt of a sword set point down on the flagstones, head bowed, a shield slung on its back",
-  "setting": "before the stone tomb of a dead lord with a carved knight lying on its lid, in a chapel lit by one tall candle and a cold blue window",
+  "shot": "back",
+  "who": "one",
+  "light": "fire",
+  "subject": "a knight in dark plate armour kneeling with both gauntleted hands clasped over the cross-hilt of a sword set point down on the flagstones, his bare head bowed, a shield slung on his back, and before him the stone tomb of a dead lord with a carved knight lying on its lid",
+  "setting": "in a dark chapel lit by one tall candle and a cold blue window",
   "mood": "Grave and unbending: the lord is dead, and the oath did not notice. One candle, and cold blue light."
  },
  "card/tr_forhire": {
-  "subject": "a sword arm in a worn leather sleeve cutting hard across, and below it at the belt a heavy leather coin purse swinging with the blow, three silver coins flying loose from its mouth",
-  "setting": "on a muddy road before a toll bridge, with a dim merchant's wagon and its guards behind under a low yellow-grey evening sky",
+  "shot": "person",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a hard-eyed man in a worn leather jerkin with his sword resting on one shoulder, weighing a fat leather coin purse in one open hand before his chest and looking down at it without a smile, a few silver coins spilling from its mouth",
+  "setting": "on a muddy road before a toll bridge, with a dim merchant's wagon behind him under a low yellow-grey evening sky",
   "mood": "Mercenary and exact: the work is worth what the purse says. Hard evening light on steel and silver."
  }
 }

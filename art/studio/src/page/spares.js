@@ -164,7 +164,9 @@ function drawSpare(first) {
   meta += ` <span class="quiet small">Its file: ${esc(s.file)}</span>`;
   put($('#smeta'), meta);
 
-  if (first || !noteDirty) {
+  // The box stays as it stands while it says what the file says: drawn anew just after "Save", it would lose the cursor and the first words typed next.
+  const same = !first && $('#sNote') && $('#sNote').value === s.note && $('#sMake').checked === !!s.makeCard && $('#sMakeNote').value === (s.makeCardNote || '');
+  if (first || (!noteDirty && !same)) {
     put($('#snote'), `<h3>Your note</h3><textarea id="sNote" rows="2" spellcheck="true" placeholder="What is on it, or what it could be good for">${esc(s.note)}</textarea>
       <label class="switch"><input type="checkbox" id="sMake" ${s.makeCard ? 'checked' : ''}><span><span class="t">Make a card for this picture</span>
         <span class="d">Your assistant finds this wish after the next sync and can design a card for it.</span></span></label>

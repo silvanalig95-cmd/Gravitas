@@ -288,6 +288,27 @@ public sealed partial class Library(Layout layout, Func<string, bool> known)
     }
 
     /// <summary>
+    /// Notes in a picture's record that the designer finds it good as it is ("fine"), or takes that note back. The note
+    /// goes with the record, so it is synced, and it is gone when another picture takes the place. False when there is
+    /// no such picture. A picture laid there by hand gets a record for it.
+    /// </summary>
+    public bool MarkFine(Asset asset, int number, bool fine)
+    {
+        lock (gate)
+        {
+            MustSettle();
+            if (!Has(asset.Id, number)) return false;
+            JsonObject record = RecordOf(asset.Id, number)?.DeepClone() as JsonObject ?? new JsonObject();
+            if (record.Flag("fine") == fine) return true;
+            if (fine) record["fine"] = true;
+            else record.Remove("fine");
+            Records()[Layout.Key(asset.Id, number)] = record;
+            Scan();
+            return true;
+        }
+    }
+
+    /// <summary>
     /// Makes a picture of the game again from its original, without painting: with the same frame cut as the first
     /// time, at the size its class keeps now, and saved as pictures are saved now (a PNG, which loses nothing). Only
     /// the picture's file and its record change, and a JPEG of the first version is gone when its PNG is written;
