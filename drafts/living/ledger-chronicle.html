@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sketch: the ledger, the chronicle</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="living.css">
+<script src="living-data.js"></script><script src="living.js"></script></head>
+<body><div class="stage" id="stage"></div>
+<script>
+// The ledger open at the chronicle: the history anybody in the character's realm knows (from design/world/LORE.md), this life by days, and what is to come as far as it is known.
+// A line of the world says where and when it was heard. A line of your own is gold. Nothing here is built.
+const { g, ledger } = LV;
+const yr = (y, t) => `<div class="line yr old"><span class="d">${y}</span><span>${t}</span></div>`;
+const d = (n, ic, t, heard, cls) => `<div class="line ${cls || ''}"><span class="d">day<b>${n}</b></span>${ic}<span>${t}${heard ? `<i>${heard}</i>` : ''}</span></div>`;
+document.getElementById('stage').innerHTML = ledger('chronicle', `<div class="cols" style="grid-template-columns: 430px minmax(0, 1fr) 380px">
+  <div><h3>Before your time <span>years ago, as the See tells it</span></h3>
+    ${yr('<b>600</b>', 'The Church comes and begins to count years.')}
+    ${yr('<b>340</b>', '<b>Aldric</b> beats eleven other kings.')}
+    ${yr('<b>200</b>', '<b>King Ormund</b> dies without an heir. His mail is empty.')}
+    ${yr('<b>31</b>', 'The famine year.')}
+    ${yr('<b>19</b>', '<b>Hoar Field.</b> The Vigil does not come home.')}
+    ${yr('<b>15</b>', '<b>Tavian</b> claims the high throne. The war begins.')}
+    ${yr('<b>9</b>', 'Saint Hild’s abbey falls in at matins.')}
+    ${yr('<b>8</b>', '<b>Carveth</b> marches on the Bishop’s mine. The interdict.')}
+    ${yr('<b>6</b>', 'The See and the League fight over the tithe.')}
+    ${yr('<b>3</b>', 'The war stops in one autumn. No winner, no treaty.')}
+    ${yr('last winter', 'The Long Night. Nine days without a sunrise.')}</div>
+  <div><h3>This life <span>the Sergeant</span></h3>
+    ${d(0, g('deed', 'c-acc'), '<b>You set out</b> from the Thessane Fields.', '', 'mine')}
+    ${d(0, g('fever', 'c-fever'), '<b>The fever</b> is at Marvane.', 'Known when you set out.')}
+    ${d(11, g('fever', 'c-fever'), 'The fever comes to <b>Bittermill</b>.', 'Heard at Thessane, day 16.')}
+    ${d(16, g('promise', 'c-acc'), '<b>Favour with the See +1.</b> Word carried to Thessane.', '', 'mine')}
+    ${d(22, g('war', 'c-war'), '<b>Hendreth musters</b> at Hildbury.', 'Heard at Thessane, day 27.')}
+    ${d(30, g('war', 'c-war'), 'The host takes the Saltway. <b>Marrowick</b> lets it pass.', 'Heard at an inn, day 35.')}
+    ${d(31, g('fight', 'c-acc'), '<b>You beat the Toll-Men</b> at Ourn Bridge.', '', 'mine')}
+    ${d(36, g('war', 'c-war'), 'Hendreth lays siege to <b>Galatene</b>.', 'Heard at Averan, day 40.')}
+    ${d(36, g('fever', 'c-fever'), 'The fever comes to <b>Thornton</b>.', 'Heard at Averan, day 40.')}
+    ${d(38, g('cross', 'c-war'), '<b>Oslac the Witchfinder</b> dies at Thornton.', 'Heard at Averan, day 40.')}
+    ${d(40, g('deed', 'c-acc'), '<b>You come to Averan.</b>', '', 'mine')}</div>
+  <div><h3>To come <span>as far as you know</span></h3>
+    ${d(44, g('fever', 'c-fever'), '<b>Thornton</b> shuts its gate.', '', 'next')}
+    ${d(44, g('good', 'c-good'), 'The feast opens at <b>Clemere Abbey</b>.', 'Until day 51.', 'next')}
+    ${d(46, g('fever', 'c-fever'), 'The fever comes to <b>Lannoss</b>.', '', 'next')}
+    ${d(48, g('war', 'c-war'), '<b>Galatene</b> falls.', 'Then the host turns to Averan.', 'next')}
+    <div class="treat" style="margin-top:26px"><b>How to read it</b>A line of the world says where and when you heard it. Your own deeds are in gold. What a trouble does next is written until it happens or you turn it.</div></div>
+  </div>`);
+</script></body></html>

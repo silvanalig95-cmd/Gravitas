@@ -1,0 +1,312 @@
+# A living land
+
+A proposal for the map as a game of its own beside the fights. **Nothing here is built.** The figures come from a trial on the
+real continent (`living-sim.js` in this folder, 540 recorded runs of the game's own bot). The stills are sketches, drawn as static
+pages (appendix D).
+
+## 1. The idea on one screen
+
+**The land plays its own hand, and shows it.** A few *troubles* run at any time: a war, a fever, a failed harvest, a fair. Each is a
+short chain of stages with days. A trouble you know of shows its **next move and the day of it** on the map, as an enemy shows its
+next card in a fight. You answer with days, coin, and what your character is. No new number on the character.
+
+- **Days get a price.** Today a day costs nothing: 6 of the 540 recorded runs walked 1,200 days and never died. With troubles,
+  where you spend the next ten days is a decision.
+- **Troubles begin near your road.** One is under way when you set out. More run at once the longer you live: the open end.
+- **Tidings.** You learn of a stage where there are people. News has an age and puts a mark on the map.
+- **Your hand in it.** Seventeen deeds at places the map already has. Price and outcome are shown first. Attributes are gates, and
+  followers and gear lend to them.
+- **What you hold lies in your deck.** A side taken, a holding, an office: each is a *tie*, a bound card while it stands and a
+  Burden when the world breaks it. Three at most.
+- **One book, the ledger:** realms and wars, people alive and dead, places, the chart, the chronicle. Only what you have learned.
+
+## 2. Troubles
+
+Rules they share:
+
+- A trouble is laid down whole on the day it begins. Nothing is rolled later. A deed of yours can turn a stage, and the map shows
+  the new course.
+- The first stage is mild and is the warning: prices only.
+- A land a trouble stands in **carries its mark**: 1 fight in 3 there is against the trouble's people, and it may set a term of the
+  fight. At the worst stage the land is **one grade harder** and pays as that grade.
+- Each stage is one line of tidings and one mark. No pop-up.
+- Cities never fall. Lone inns and healers are never touched.
+
+| Trouble: stages, days | Changes | You can | Scar | In the fight | On the real map |
+|---|---|---|---|---|---|
+| **War** of two rivals: muster 8, march 6, siege 12, sack or relief | Town shut. Its land harder in the siege. Prices +15% | Take a side, carry word, hold or open the gate | A town in ruins, or under a new realm | The Levy, the Siege-Wright. *The Breach* | Hendreth before Galatene, Averan next |
+| **Fever:** per town fever 8, cordon 10, then the next town, 6 at most | Healer dear, then gate shut | Pass the cordon, bring physic, stop the cart | A village empty | The Plague Cart, the Grey Sister. *After a Bad Night* | Marvane, Bittermill, Thornton |
+| **Failed harvest**, 3 lands: dearth 14, hunger 18, flight 10 | Bread dear, villages shut, then a grade harder | Run grain, open a tithe barn | 1 village in 3 empty | The Famine, the Thresher. *Blood Price* | Thessane Fields, the Widow Glebe |
+| **Hard winter:** frost 10, snow 20, thaw 8 | Passes shut. Camp heals nothing. Rivers bear | Cross the ice, guide a caravan | A pass shut for good | The Winter Pack, the Ice-Bound. *Knee-Deep* | Raven Stair. The Arn at Ravorn |
+| **Flood:** rain 6, flood 12, mud 10 | Fords and ferries shut. Roads slower | Ferry people out, break a dyke | A bridge gone | The Drowned Man, the Fen Lights. *Knee-Deep* | The Sedge Levels, Yew Sound |
+| **Rising** of a garrison: grumbling 8, mutiny 14 | A seat changes hands. Tolls on its roads | Bring the pay, lead them, hang one | A free company loose | The Starved Deserter, the Halberdiers. *Chained Together* | Flintpale, paid in pardons |
+| **Witch-hunt:** preaching 8, finding 14, burning 6 | Healers shut. Some followers wanted | Hide someone, inform, be champion | A healer gone | The Witchfinder, the Confessor. *Trial by Combat* | Oslac, out of Kedrene |
+| **The dead walk further:** sightings 10, the field moves 16 | The mark takes one more land. Camp risk doubled | Say the office, burn the mill | A land turns Deadly | The Hanged Men, the Ashen Host. *In the Dark* | The Fallow Furlongs to Thornton |
+| **Reaver landing:** sails 5, raid 8 | A village burnt, a staithe shut | Light the beacon, ransom captives | A village in ruins | The Reavers, the Slaver. *Chained Together* | Ostrel, Saint Cuthred's Mile |
+| **A ruler dies:** sick 10, two claims 20 | Favour there halved. Errands pay double | Carry the seal, back a claim | A new ruler in the ledger | The Lord's Champion, the Assassin | Tavian, childless at 58 |
+| **Debts called in:** notice 10, distraint 14 | Traders shut. Gear sells at half | Buy the debt, beat the bailiffs | A town owned by the League | The Bailiff's Men, the Creditor. *Blood Price* | Orrangate owes Valosse |
+| **Fair** (good): cried 16 ahead, open 10 | Wares 20% cheaper, more hires | Buy, sell trophies, fight for the prize | None. A trouble calls it off | The Fair's Champion. *The Chosen Ground* | Ephane |
+| **Tournament** (good): cried 20 ahead, 5 days | Lists open at Might 3 or Finesse 3 | Enter, wager, find a patron | The winner is written down | The Champion of the Lists | Ormbrook, where Ordgar rides |
+| **Feast of a saint** (good): cried 16 ahead, 8 days | Pilgrim road Quiet. A Burden lifted free | Walk it, guard pilgrims, steal the relic | None | The False Pilgrim, the Relic-Thief. *On Hallowed Ground* | Hazel Priory, Clemere Abbey |
+
+The first build step holds four: war, fever, failed harvest, fair. The trial ran these.
+
+**Pace, from the trial** (appendix A):
+
+- A run of the bot lasts 63 days at the median (153 at the ninth tenth) and stands in 3 lands. Runs are local.
+- So placement decides. Dealt anywhere, a run of 60 days stands inside 0.3 troubles. Dealt 3 to 10 days of road from the
+  traveller, it knows of 4.1 and stands inside 1.9. I chose that.
+- Pace: one under way on day 0, then one about every 14 days, the gaps shrinking. 2.5 run at day 30, 3.6 at day 100.
+- News is 7 days old when first heard, at the median.
+- All six rival pairs have fronts the roads reach, 28 in all.
+
+## 3. What you can do on the map
+
+Price and outcome are shown before you choose. No dice. A gate reads "Presence 4: you 3, the Poor Knight 1".
+
+| Deed | Where | Cost, gate (lender) | Gives | Changes | Deck and fight |
+|---|---|---|---|---|---|
+| Take a side's coin | Town at war | A tie | 8 coin a fight won there | Favour +1, rival −1 | Tie *The Banner*. *Turncoat* if you change sides |
+| Carry word through the lines | Besieged town | Days. Finesse 3 (the Gutter Boy), else a fight | A card, Favour +1 | Relief 4 days sooner | *Quietly* |
+| Hold the gate | Siege, last day | A hard fight. Might 3 picks the ground | Favour +2, a trophy | The town stands | The Siege-Wright, *The Breach* |
+| Open the gate | The same | 30 coin or Finesse 4 (the Quiet Woman) | First pick of the sack | The town falls today | Burden *Guilt* |
+| Hunt the head | A trouble's seat, worst stage | A boss fight | A trophy | The trouble ends there | The Pale Rider, the Host, the Famine |
+| Pass the cordon | Shut town | 15 coin or Will 3 (the Plague Doctor) | Its services, at double | | Ungated: *The Pox* |
+| Bring physic | Healer to fever town | Days (the Herb-Wife counts double) | A card, Favour +1 | The village is not emptied | A promise card |
+| Stop the cart | Road to the next town | A fight, by the day shown | Coin | The fever stops here | The Plague Cart |
+| Run grain | Cheap town to hungry town | A Pack slot a load (the Pack Mule: 2 more) | 20 to 40 coin a load | Sold fair, Favour +1. Dear, −1 | A load is a dead card |
+| Open the tithe barn | Abbey or seat | Presence 4 (Herald's Tabard), or its lord beaten | The Hungry Child may join | No village empties. Realm −1 | |
+| Buy or sell tidings | An inn. A town that has not heard | 5 coin (the Raven: free). To sell, news under 5 days old | What a town 24 days off knows, or 5 to 10 coin | A warned town shuts its gate in time | |
+| Buy a chart | Chart-maker, city | 15 coin (Road-Book: 1 free) | Every site's kind in one land | The land is inked | |
+| Audience | A realm's seat | A gift or a trophy. Favour +1 or Presence 3 | A writ, a pardon, a teaching, or a commission | Favour as chosen | A teaching is a card of that realm |
+| Speak at a council | Truce day | Presence 4 or Wits 4 | Favour with both | The war ends 10 days sooner | |
+| Hold an office | Town, Favour +2 | A tie. 1 fight won in its land each 3 fights | 12 coin each 3 fights | The land's tolls end | Tie *The Warden's Staff*. *Shame* if you fail |
+| Buy a holding | Town or village | 40 coin, or granted for a deed. A tie | 10 coin each 3 fights, free rest | It can burn with its town | Tie by kind. *Ashes* until rebuilt |
+| Enter the lists | Fair or tournament | 10 coin. Might 3 or Finesse 3 | Prize gear, a patron | Favour +1 | The Champion of the Lists |
+
+**A holding does not pay as an investment.** At price 60 and rent 15 each 10 days it paid back in 22% to 32% of runs of 60 to
+120 days, and in almost none under 60 days, which is nearly half of all runs. So it pays in kind at once, costs 40 or is granted, and
+pays rent by fights won.
+
+## 4. Numbers and attributes outside the fight
+
+| Attribute | Work on the map | Gates |
+|---|---|---|
+| Might | Force | Hold a gate, break a toll-bar, 1 more load |
+| Finesse | Pass unseen | Siege lines, a gate by night |
+| Wits | Read | The move after next, the far price, a council |
+| Will | Endure | A fever town, a pass in snow |
+| Presence | Be heard | An audience, a tithe barn, a council |
+
+Gates are fixed and shown. One lender at most adds to a gate.
+
+**Everything new to track:**
+
+1. The troubles you know of, 2 to 4 at a time in the first 100 days: a mark, a stage, a next move, a day.
+2. The day. It is on screen today and means little.
+3. The age of a tiding.
+4. Ties, 3 at most. They are cards.
+5. Loads of grain. They use Pack slots.
+
+No Renown, no food, no other goods.
+
+## 5. The ledger and the chart
+
+The Journal (key J) grows into **the ledger**, one book with six leaves: Tidings (with promises and ties), Realms (still 1),
+People (2a), Places, Chart (3a, 3b), Chronicle (2b). Every entry says where and when it was learned. At the start it holds the
+history anybody in your realm knows. The chronicle ends with what is to come, as far as you know.
+
+**The chart.** A run inks 3 to 6 of 82 lands. So I propose the chart is **kept between runs**: a land walked in any life stays
+inked. This life's road is gold. Older roads are faint and end in a cross. Sites are dealt anew each run, so discovery on the map
+is untouched. Other uses: the road of the life on the death screen, the title screen filling in over lives, sheets as a
+chart-maker's wares.
+
+Unlearned parts, two treatments: **3a** blank, the coast unknown too. **3b** the whole land as a faint under-drawing.
+
+The town sheet gets one block of tidings (still 4), and the lords it lists today move into the ledger. Map marks: **5a** ink on
+the map, **5b** tinted lands, seals, and a short list.
+
+## 6. What each part does to fights and cards
+
+- **A mark** puts the trouble's people into 1 fight in 3 and may set a term beside the law of the land.
+- **A worst stage** makes fights two levels harder and better paid.
+- **The head of a trouble** is a boss with a trophy.
+- **A tie** is a bound card, and a Burden when broken: *Turncoat*, *Ashes*, *Shame*.
+- **A realm teaches** one card of its own at an audience.
+- **Burdens the game has** get new sources: *The Pox*, *Debt*, *Guilt*.
+- **A fair** sells cards cheaper and holds a prize fight.
+
+## 7. Build order
+
+| Step | Playable | Files | A saved run keeps | Size |
+|---|---|---|---|---|
+| **1. Troubles and tidings** | War, fever, failed harvest, fair. Marks, tidings in towns and inns, a list in the Journal. You watch and steer round | New `play/game/troubles.js`, `data/troubles.js`. `run.js` (clock, gates, prices, who is met, grade). `ui/map-view.js`, `ui/run-view.js`, styles. `sim.js`, `MAP.md`, tests | `troubles: { turned }`, `heard: { id: [stage, day] }`. The list is dealt again from seed and days. Save version 5 | Large, about 1,200 lines |
+| **2. Your hand in it** | The war and fever deeds, grain, the head of a trouble. Ties | `data/events.js`, `data/places.js`, `run.js`, `design/cards` (about 8 cards, 4 Burdens) | `ties`, `loads` | Large |
+| **3. Ledger and chart** | Six leaves, the chronicle, the chart inked, the chart at death | `ui/run-view.js`, new `ui/ledger.js`, `make-chart.js` (layers), people from `LORE.md` as data | `log: [[day, kind, ids]]`, `known`. Outside the run: `chart` | Medium |
+| **4. Rulers, holdings, the rest** | Audiences, councils, offices, holdings, and the other ten troubles one at a time | As step 2 | `office`, `holding`, `writs` | Large, in slices |
+
+Step 1 alone answers whether a land that moves is fun to walk through.
+
+## 8. Open decisions
+
+1. **Clock: days or won fights?** Days. They give travel a price, and the game has none today.
+2. **Troubles near your road or anywhere?** Near. Anywhere, a run of 60 days stands inside 0.3 of them.
+3. **Stages fixed and shown, or rolled?** Fixed and shown one stage ahead. It keeps your rule for doors and events.
+4. **A worst stage a grade harder?** Yes. It is 7% of a run's days in the trial, and it sets loot against risk.
+5. **Scars for good?** Yes, within a run. Cities, inns, and healers never fall, so a floor holds.
+6. **Renown?** No. Favour and trophies already open doors.
+7. **Chart kept between runs?** Yes. One life inks too little to fill a leaf.
+8. **Chart blank (3a) or faint (3b)?** Blank. A faint land gives the shape away on day one, and the islands of ink look better.
+9. **Marks as ink (5a) or tints and seals (5b)?** Ink, with the short list of 5b. The tints hide the land under them.
+10. **News at a rider's pace, told at inns too?** Yes. At a walker's pace and in towns only it was 12 days old, not 7.
+
+## 9. Five ideas I rejected
+
+1. **A full simulation of every realm.** Most of it would never be seen: runs are local.
+2. **Food as a resource.** Bookkeeping. Hunger is prices and shut villages instead.
+3. **False rumours.** They punish reading. News is true and can be stale.
+4. **Ruling a town.** Another game. A tie in the deck keeps the character at the centre.
+5. **Troubles that heal when you help.** It breaks the premise. A deed saves one place and the land still declines.
+
+## 10. The three largest risks
+
+1. **Harder, shorter runs, unmeasured.** A run spends 43% of its days in a marked land. Places to rest within 6 days fall from 5.9
+   to 4.2, and after day 100 from 6.3 to 3.3. The trial does not replay fights, so I do not know how much sooner runs end.
+2. **More to read.** Tidings, marks, and a book are three new surfaces for an owner who wants fewer. The sketches hold to one line
+   a stage and no pop-up. Only play shows whether four troubles at once are too many.
+3. **The bot is not a player.** It does not listen, walks little, and dies early. Every figure on what a run meets rests on its
+   roads. Step 1 needs a bot that heeds the marks.
+
+---
+
+## Appendix A. Figures from the trial
+
+`node design/world/living/living-sim.js` on 540 recorded runs (9 characters, 60 seeds each), 3 seeded worlds a run.
+
+**Runs of the bot `plain`**
+
+| | quarter | half | three quarters | nine in ten |
+|---|---|---|---|---|
+| Days | 30 | 63 | 97 | 153 |
+| Moves | 18 | 40 | 63 | 104 |
+| Fights won | 6 | 12 | 18 | 23 |
+
+In 10 days: 6.7 moves, 1.9 fights won, 1.6 nights in camp. 6.6 coin earned a day. A run stands in 3 lands (nine in ten: 6) of
+1 realm (3), enters 4 settlements (9), and gets 13 days of road from its beginning (24). 6 runs did not end in 1,200 days.
+
+**What a run meets, with the chosen numbers** (troubles begin 3 to 10 days of road from the traveller)
+
+| A run of at least | begun | running | known | stood inside | settlements lost within 10 days | shut gates met |
+|---|---|---|---|---|---|---|
+| 30 days | 3.0 | 2.5 | 2.3 | 1.0 | 0.4 | 0.4 |
+| 60 days | 5.0 | 2.8 | 4.1 | 1.9 | 1.4 | 1.3 |
+| 100 days | 9.0 | 3.6 | 6.8 | 3.0 | 2.3 | 2.3 |
+| 150 days | 15.0 | 4.6 | 9.3 | 4.2 | 4.3 | 3.1 |
+| 250 days | 32.0 | 6.6 | 15.2 | 7.6 | 8.6 | 8.1 |
+
+- 79% of all runs stand inside a trouble. Half of those do so by day 14. The first news after setting out comes on day 16.
+- Of the troubles stood inside, 30% were walked into and 70% came to the land where the traveller already stood.
+- News: 7 days old at first hearing (half), 11 (three quarters), 17 (nine in ten). A warning comes 8 days ahead.
+- By kind: a fever is stood in most often (62% of those begun), then a failed harvest (30%), then a war (16%).
+- Days in a marked land: 43% of a run. Days in a land at a worst stage: 7%.
+- Places to rest or be treated within 6 days of road: 5.9 with every gate open, 4.2 with the troubles. One or none: on 6% of
+  days, then 14%. After day 100: 6.3 falls to 3.3, and one or none rises from 6% to 22%.
+- Fairs: 54% heard of, 33% heard of in time to walk there, 14% called off.
+
+**The same, with one number changed**
+
+| Variant | Known at 60 days | Stood inside at 60 days | News age, half |
+|---|---|---|---|
+| Chosen | 4.1 | 1.9 | 7 days |
+| Troubles begin anywhere | 1.9 | 0.3 | 12 days |
+| The frame as first given: 4 to 20 days off, news at a walker's pace, towns only, nothing under way on day 0 | 2.0 | 0.9 | 15 days |
+| Troubles begin 4 to 20 days off | 3.6 | 0.9 | 9 days |
+| News at a walker's pace | 3.8 | 1.9 | 11 days |
+| Only settlements tell | 3.9 | 1.9 | 8 days |
+| News at a walker's pace, and only settlements tell | 3.6 | 1.9 | 12 days |
+| Nothing under way on day 0 | 3.3 | 1.7 | 7 days |
+
+With the frame as first given, 31% of runs never heard of a trouble.
+
+**The six wars**
+
+| Pair | Ways over the border | Fronts | Road between the seats | Towns that can be struck |
+|---|---|---|---|---|
+| Sevar and Varsk | 5 | 6 | 35 days | Meldar, Aldricote, Crossby. Sirmel, Ardel, Tolmar |
+| Sevar and Aldricmark | 9 | 6 | 29 days | Vindar, Vesmar, Thistleden. Keth, Malvor, Ostrel |
+| Sevar and the Reaver Coast | 3 | 2 | 28 days | Garvik. Ostrel |
+| The League and the See | 11 | 5 | 23 days | Galatene. Gildesse, Tesent, Quillane, Valosse |
+| Hendreth and the See | 15 | 7 | 20 days | Brisane, Galatene. Thornton, Lannoss, Lostreth, Ludock, Marrowick |
+| The See and the Barrow Realm | 4 | 2 | 45 days | Hollowness. Lystrene |
+
+From the 10 beginnings the nearest front is 1, 2, 5, 5, 6, 7, 13, 16, 19, and 19 days of road away.
+
+**A holding** (rent for each 10 days, 3 rents kept at most, bought in the first town the run can pay in)
+
+| Price, rent | Runs of 60 to 120 days: paid back | Runs of 120 to 240 days: paid back |
+|---|---|---|
+| 60, 10 | 8% in its realm, 11% anywhere, 4% by fights | 47%, 67%, 39% |
+| 60, 15 | 22%, 32%, 27% | 53%, 84%, 67% |
+| 60, 20 | 37%, 54%, 47% | 61%, 88%, 86% |
+| 40, 10 | 25%, 37%, 32% | 57%, 86%, 71% |
+| 90, 15 | 7%, 7%, 3% | 44%, 60%, 31% |
+
+"In its realm": rent is collected in a settlement of its realm. "Anywhere": in any settlement. "By fights": 1 rent for each
+3 fights won, wherever you are. In runs under 60 days a holding of 60 coin was bought in 27% of runs and paid back in 0% to 4%.
+With troubles running, a holding was lost in 3% to 10% of the runs that bought one.
+
+## Appendix B. The numbers chosen, and why
+
+| Number | Value | Why |
+|---|---|---|
+| Under way on day 0 | 1 trouble, begun 10 days before | Without it 16% of runs never learn of a trouble, and the first is stood in on day 24, not day 14 |
+| Next beginnings | Day 10, then every 14 days, each gap 5% shorter, least 6 | 2 to 3 running in the first 60 days, where half of all runs end. A first gap of 12 gave 3.3 at day 60 and 4.6 at day 100 |
+| Where | 3 to 10 days of road from the traveller. A fair 2 to 8 | A run gets 13 days of road from its beginning. At 4 to 20 days a run of 60 days stood inside 0.9, not 1.9 |
+| War | Muster 8, march 6, siege 12. The road stays marked 14 days after | 26 days from the first tiding to the fall of a town: time to hear of it, 8 days of warning, and to walk there |
+| Fever | Fever 8, cordon 10. Passes on after 7 days, from a city again after 12. Reach 6 days, 6 towns | A chain of about 39 days that crosses 2 or 3 lands |
+| Failed harvest | Dearth 14, hunger 18, flight 10. 3 lands | The slow one: 42 days, so a grain run can be planned |
+| Fair | Cried 16 days ahead, open 10 | Cried 12 ahead and open 8, 28% were heard of in time to walk there. Now 33% |
+| News | 2 days of road a day. A village or an inn hears 12 days off, a town 24, a city 40. Told for 40 days | See the variants in appendix A |
+| Seen | From 3 days of road | A column or smoke. It adds 0.4 known troubles in a run of 100 days |
+| Comes again | 40 days after its end | Without it long runs ran out of troubles near them |
+
+## Appendix C. What the model leaves out
+
+- The traveller does not react. The bot was recorded in a world without troubles and walks the same roads here.
+- No deed changes a trouble. Whether a town falls is set by the seed.
+- Troubles do not act on each other, except that a fair is called off.
+- Only war, fever, failed harvest, and fair are modelled.
+- Fights are not replayed in harder lands. Length of run and coin are those of the game today.
+- Sight is reckoned from the place of a stage, not from the border of a marked land. In the game the way into a marked land would
+  show the mark first, as it shows the grade today.
+- A holding is bought late, by a bot that also spends on other things.
+
+## Appendix D. The stills
+
+Sketches. Nothing in them is built. All show one moment: the Sergeant, day 40, at Averan in the See of Thessane. Hendreth besieges
+Galatene, 3 days south, and the town falls on day 48. The fever of Marvane has reached Thornton and comes to Lannoss on day 46. A
+feast is cried at Clemere Abbey for days 44 to 51.
+
+| Still | Shows | Page in `drafts/living/` | File made by `shoot.js` |
+|---|---|---|---|
+| 1 | The ledger at the realms: who is at war with whom | `ledger-realms.html` | `01-ledger-realms.png` |
+| 2a | The ledger at a person who is dead | `ledger-person.html` | `02a-ledger-person.png` |
+| 2b | The ledger at the chronicle | `ledger-chronicle.html` | `02b-ledger-chronicle.png` |
+| 3a | The chart, unlearned parts blank | `ledger-chart.html?t=a` | `03a-chart-blank.png` |
+| 3b | The chart, unlearned parts faint | `ledger-chart.html?t=b` | `03b-chart-faint.png` |
+| 4 | The sheet of a town with the tidings heard there | `town-tidings.html` | `04-town-tidings.png` |
+| 5a | The map with a front, a fever, and a tiding: ink | `map-marks.html?t=a` | `05a-map-ink.png` |
+| 5b | The same: tinted lands, seals, and a short list | `map-marks.html?t=b` | `05b-map-seals.png` |
+
+`node drafts/living/shoot.js <folder>` renders them again at 1920 by 1080 (it needs Playwright).
+
+What is real in them and what is drawn:
+
+- **Real:** the map under 5a and 5b (`drafts/living/img/map-base.png`, a picture of the game taken from a packed build), the sheet
+  of Averan in 4 (the game's own markup and styles), the chart (`design/world/maps/chart-preview.png`), the roads of the host and
+  of the fever (real roads of the baked map), the six older roads on the chart (recorded runs of the bot), every name, and the
+  days of road.
+- **Drawn for the sketch:** every mark and tag, the upper block of the side panel and its three deeds, the block of tidings, the
+  line about the war, and the whole ledger. The story of the moment is written by hand, with the stage lengths of appendix B. It
+  is not an output of the trial.
+- The counts on the leaves of the ledger and the lines about Oslac are examples.

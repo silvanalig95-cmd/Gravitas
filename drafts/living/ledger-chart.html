@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sketch: the ledger, the chart</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="living.css">
+<script src="living-data.js"></script><script src="living.js"></script></head>
+<body><div class="stage" id="stage"></div>
+<script>
+// The ledger open at the chart: the chart of the continent (design/world/maps/chart-preview.png) with every land that has not been learned left out.
+// A land is learned by walking in it, in this life or an earlier one, or by buying its sheet. ?t=a: the rest is blank, the coast too. ?t=b: the rest is a faint under-drawing.
+// The roads are real: this life's is the road of the example, the six older ones are recorded runs of the game's own bot from other beginnings. Nothing here is built.
+const T = new URLSearchParams(location.search).get('t') === 'b' ? 'b' : 'a', { g, ledger } = LV, C = LIVING.chart, HERO = { crone: 'The Crone', sworn: 'The Sworn', huntsman: 'The Huntsman', penitent: 'The Penitent', sellsword: 'The Sellsword' };
+const BOUGHT = 4;                                                             // the Fallow Hills: a sheet bought from a chart-maker
+const walked = new Set(LIVING.now.lands), old = new Set(); LIVING.lives.forEach(v => v.lands.forEach(l => { if (!walked.has(l)) old.add(l); }));
+const known = new Set([...walked, ...old, BOUGHT]), W = 1160, H = 816;
+document.getElementById('stage').innerHTML = ledger('chart', `
+  <div class="chartbox" style="width:${W}px;height:${H}px"><canvas id="cv" width="${W}" height="${H}"></canvas><svg id="ov" viewBox="0 0 ${W} ${H}"></svg></div>
+  <div class="sheetp">
+    <div class="zoom"><button class="btn quiet on">Whole chart</button><button class="btn quiet">This realm</button><button class="btn quiet">This land</button></div>
+    <div class="big"><b>${known.size}</b><s>of 82</s><span>lands inked</span></div>
+    <h3>How a land is inked</h3>
+    <div class="road"><svg class="swatch"><path d="M2 6H44" stroke="#120f08" stroke-width="5"/><path d="M2 6H44" stroke="#f0cf85" stroke-width="2.6"/></svg><span><b>This life.</b> The Sergeant, day 40</span><em><b>${walked.size}</b> lands</em></div>
+    <div class="road"><svg class="swatch"><path d="M2 6H36" stroke="#cfc7b4" stroke-width="1.5" opacity=".8"/><path d="M38 2v8M34.5 4.6h7" stroke="#cfc7b4" stroke-width="1.5"/></svg><span><b>Earlier lives.</b> Each road ends in a cross</span><em><b>${old.size}</b> lands</em></div>
+    <div class="road"><svg class="swatch"><rect x="8" y="1" width="30" height="10" fill="none" stroke="#cfc7b4" stroke-width="1.2" stroke-dasharray="2 3"/></svg><span><b>A sheet bought.</b> The Fallow Hills, at Thessane</span><em><b>15</b> coin</em></div>
+    <h3 style="margin-top:22px">Close-up <span>where you are</span></h3>
+    <div class="chartbox" style="width:438px;height:274px"><canvas id="cz" width="438" height="274"></canvas><svg id="oz" viewBox="0 0 438 274"></svg></div>
+    <div class="treat"><b>Treatment ${T === 'a' ? 'A: blank' : 'B: faint'}</b>${T === 'a' ? 'What you have not learned is left out, and its coast with it. The chart grows as an island of ink.' : 'What you have not learned is a faint under-drawing. The shape of the land is known from the first day.'}</div>
+  </div>`);
+
+const img = new Image(); img.onload = draw; img.src = '../../design/world/maps/chart-preview.png';
+function draw() {
+  // the cells that are known: the learned lands, and the water within 4 cells of them, so that a learned land has its coast
+  const w = LIVING.w, h = LIVING.h, m = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (known.has(LV.land(x, y))) m[y * w + x] = 1;
+  for (let k = 0; k < 4; k++) { const n = m.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) if (!m[y * w + x] && LV.land(x, y) === 255 && (m[y * w + x - 1] || m[y * w + x + 1] || m[y * w + x - w] || m[y * w + x + w])) n[y * w + x] = 1; m.set(n); }
+  const mask = document.createElement('canvas'); mask.width = w; mask.height = h; const mx = mask.getContext('2d'), id = mx.createImageData(w, h); for (let i = 0; i < w * h; i++) { id.data[i * 4 + 3] = m[i] ? 255 : 0; } mx.putImageData(id, 0, 0);
+  const sea = 'rgb(14,20,28)';                                              // the colour of the open sea on the sheet
+  // one view of the chart: sx, sy, sw, sh in the points of the chart's own sheet
+  const view = (cv, ov, sx, sy, sw, sh, big) => { const X = cv.getContext('2d'), k = cv.width / sw, P = p => [((C.EDGE + (p[0] - C.X0) * C.ppc) - sx) * k, ((C.EDGE + (p[1] - C.Y0) * C.ppc) - sy) * k], f = img.naturalWidth / C.SW;
+    X.drawImage(img, sx * f, sy * f, sw * f, sh * f, 0, 0, cv.width, cv.height);
+    const cover = document.createElement('canvas'); cover.width = cv.width; cover.height = cv.height; const c = cover.getContext('2d'), R = (x, y, ww, hh) => [(x - sx) * k, (y - sy) * k, ww * k, hh * k];
+    c.fillStyle = sea; c.fillRect(...R(C.EDGE + 14, C.EDGE + 14, C.SW - 2 * C.EDGE - 28, C.SH - 2 * C.EDGE - 28));
+    c.globalCompositeOperation = 'destination-out'; c.filter = `blur(${(big ? 5 : 2.2)}px)`; c.imageSmoothingEnabled = true;
+    c.drawImage(mask, ...R(C.EDGE + (0 - C.X0) * C.ppc, C.EDGE + (0 - C.Y0) * C.ppc, w * C.ppc, h * C.ppc));
+    // what belongs to the sheet and not to the land stays: the title, the signs, the rose, the ships
+    c.filter = `blur(${big ? 14 : 7}px)`; for (const r of [[215, 3125, 850, 450], [4580, 2670, 600, 960]]) c.fillRect(...R(...r));
+    for (const [x, y, rx, ry] of [[4812, 1760, 270, 290], [545, 2140, 190, 150], [3400, 885, 100, 85], [489, 1411, 60, 60]]) { c.beginPath(); c.ellipse((x - sx) * k, (y - sy) * k, rx * k, ry * k, 0, 0, 7); c.fill(); }
+    X.globalAlpha = T === 'a' ? 1 : .8; X.drawImage(cover, 0, 0); X.globalAlpha = 1;
+    // the roads
+    const line = pts => pts.map((p, i) => (i ? 'L' : 'M') + P(p).map(v => v.toFixed(1)).join(' ')).join(''), s = big ? 1.9 : 1; let o = '';
+    LIVING.lives.forEach(v => { const e = P(v.pts[v.pts.length - 1]); if (e[0] < -20 || e[1] < -20 || e[0] > cv.width + 20 || e[1] > cv.height + 20) { o += `<path d="${line(v.pts)}" fill="none" stroke="#d6cdb6" stroke-width="${1.3 * s}" stroke-linejoin="round" opacity=".7"/>`; return; }
+      o += `<path d="${line(v.pts)}" fill="none" stroke="#0a0d14" stroke-width="${3.4 * s}" stroke-linejoin="round" opacity=".55"/><path d="${line(v.pts)}" fill="none" stroke="#d6cdb6" stroke-width="${1.3 * s}" stroke-linejoin="round" opacity=".8"/>`;
+      o += `<path d="M${e[0]} ${e[1] - 7 * s}v${13 * s}M${e[0] - 4 * s} ${e[1] - 3 * s}h${8 * s}" stroke="#0a0d14" stroke-width="${4 * s}" stroke-linecap="round"/><path d="M${e[0]} ${e[1] - 7 * s}v${13 * s}M${e[0] - 4 * s} ${e[1] - 3 * s}h${8 * s}" stroke="#efe6cf" stroke-width="${1.6 * s}" stroke-linecap="round"/>`;
+      const left = v.hero === 'penitent';
+      o += `<text x="${e[0] + (left ? -9 : 9) * s}" y="${e[1] + 4}" ${left ? 'text-anchor="end"' : ''} font-family="Spectral, serif" font-style="italic" font-size="${big ? 15 : 13}" fill="#efe6cf" stroke="#0a0d14" stroke-width="3" paint-order="stroke">${HERO[v.hero]}, ${v.days} days</text>`; });
+    const now = LIVING.now.pts, e = P(now[now.length - 1]), b = P(now[0]);
+    o += `<path d="${line(now)}" fill="none" stroke="#120f08" stroke-width="${5 * s}" stroke-linejoin="round" stroke-linecap="round"/><path d="${line(now)}" fill="none" stroke="#f0cf85" stroke-width="${2.4 * s}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    o += `<circle cx="${b[0]}" cy="${b[1]}" r="${3 * s}" fill="#120f08" stroke="#f0cf85" stroke-width="${1.4 * s}"/><circle cx="${e[0]}" cy="${e[1]}" r="${4.5 * s}" fill="#f0cf85" stroke="#120f08" stroke-width="${1.6 * s}"/>`;
+    o += big ? `<text x="${e[0] + 14}" y="${e[1] + 5}" font-family="Cinzel, serif" font-weight="600" font-size="12" letter-spacing="1.6" fill="#f6dfa6" stroke="#0a0d14" stroke-width="3.5" paint-order="stroke">YOU · DAY 40</text>`
+      : `<path d="M${e[0] + 6} ${e[1] - 5}L${e[0] + 58} ${e[1] - 44}" stroke="#f0cf85" stroke-width="1.2"/><text x="${e[0] + 62}" y="${e[1] - 42}" font-family="Cinzel, serif" font-weight="600" font-size="11.5" letter-spacing="1.6" fill="#f6dfa6" stroke="#0a0d14" stroke-width="3.5" paint-order="stroke">YOU · DAY 40</text>`;
+    ov.innerHTML = o; };
+  view(document.getElementById('cv'), document.getElementById('ov'), 0, 0, C.SW, C.SH, false);
+  const zc = [C.EDGE + (106 - C.X0) * C.ppc, C.EDGE + (176 - C.Y0) * C.ppc], zw = 1000; view(document.getElementById('cz'), document.getElementById('oz'), zc[0] - zw / 2, zc[1] - zw * 274 / 438 / 2, zw, zw * 274 / 438, true);
+  document.body.dataset.ready = '1';
+}
+</script></body></html>

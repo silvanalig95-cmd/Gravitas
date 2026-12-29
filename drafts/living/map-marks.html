@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sketch: troubles on the map</title>
+<link rel="stylesheet" href="../../play/game/ui/kit.css"><link rel="stylesheet" href="../../play/game/ui/map-view.css"><link rel="stylesheet" href="living.css">
+<script src="living-data.js"></script><script src="living.js"></script></head>
+<body><div class="stage" id="stage"></div>
+<script>
+// The real map of the game (img/map-base.png, taken from a packed build: the Sergeant on day 40 at Averan) with the marks of troubles drawn on it.
+// ?t=a: ink on the map. ?t=b: tinted lands, seals, and a short list. Nothing here is built.
+const T = new URLSearchParams(location.search).get('t') === 'b' ? 'b' : 'a', { g, el, smooth, land } = LV, W = LIVING.ways;
+const P = p => [(p[0] - 106) * 16.5 + 760, (p[1] - 190) * 16.5 + 540], town = n => { const t = LIVING.towns.find(t => t.name === n) || LIVING.seats.find(t => t.name === n); return P([t.x, t.y]); };
+const stage = document.getElementById('stage'), add = h => stage.appendChild(el(h));
+add('<div class="base"></div>');
+const marks = add('<div class="marks"></div>');
+const GAL = town('Galatene'), AVE = town('Averan'), THO = town('Thornton'), LAN = town('Lannoss'), MAR = town('Marrowick'), CLE = town('Clemere Abbey');
+// arrowheads along a line, every `gap` points
+const chevrons = (pts, gap, size) => { const Q = pts.map(P); let out = '', run = gap * .6; for (let i = 1; i < Q.length; i++) { const dx = Q[i][0] - Q[i - 1][0], dy = Q[i][1] - Q[i - 1][1], len = Math.hypot(dx, dy); run += len; if (run >= gap) { run = 0; const a = Math.atan2(dy, dx) * 180 / Math.PI; out += `<path transform="translate(${Q[i][0].toFixed(1)} ${Q[i][1].toFixed(1)}) rotate(${a.toFixed(0)})" d="M${-size} ${-size}L${size * .7} 0L${-size} ${size}"/>`; } } return out; };
+const head = (pts, size) => { const Q = pts.map(P), n = Q.length - 1, a = Math.atan2(Q[n][1] - Q[n - 2][1], Q[n][0] - Q[n - 2][0]) * 180 / Math.PI; return `<path transform="translate(${Q[n][0].toFixed(1)} ${Q[n][1].toFixed(1)}) rotate(${a.toFixed(0)})" d="M${-size * 1.5} ${-size}L0 0L${-size * 1.5} ${size}z"/>`; };
+// a line that stops short of a place by r points
+const short = (pts, r0, r1) => { const Q = pts.slice(); const cut = (end, r) => { for (;;) { const a = end ? Q[Q.length - 1] : Q[0], b = end ? Q[Q.length - 2] : Q[1], ref = end ? pts[pts.length - 1] : pts[0]; if (Q.length > 2 && Math.hypot(b[0] - ref[0], b[1] - ref[1]) * 16.5 < r) { end ? Q.pop() : Q.shift(); } else break; } }; if (r0) cut(false, r0); if (r1) cut(true, r1); return Q; };
+const arc = (c, r, a0, a1) => { const p = a => [(c[0] + Math.cos(a * Math.PI / 180) * r).toFixed(1), (c[1] + Math.sin(a * Math.PI / 180) * r).toFixed(1)]; return `M${p(a0)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${p(a1)}`; };   // degrees, clockwise from the east
+const ring = (c, r, n, col, w, gap) => { let d = ''; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, deg = a * 180 / Math.PI; if (gap && deg > gap[0] && deg < gap[1]) continue; const x0 = c[0] + Math.cos(a) * r, y0 = c[1] + Math.sin(a) * r, x1 = c[0] + Math.cos(a) * (r + 7), y1 = c[1] + Math.sin(a) * (r + 7); d += `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`; } return `<path d="${gap ? arc(c, r, gap[1] - 360, gap[0]) : arc(c, r, 0, 359.9)}" fill="none" stroke="${col}" stroke-width="${w}"/><path d="${d}" stroke="${col}" stroke-width="${w + .6}" stroke-linecap="butt"/>`; };
+const WAR = '#e0685a', FEV = '#b98be6', GOOD = '#8fd0c4', WORD = '#d9d3c2';
+
+if (T === 'a') {
+  // ------------------------------------------------------------------------------------------------ A: ink on the map
+  marks.appendChild(el(`<svg viewBox="0 0 1520 1080">
+    <!-- the war: the road the host came by, the ring round the town, the road it takes next -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${smooth(short(W.host.pts, 0, 44), P)}" stroke="#120706" stroke-width="8" opacity=".7"/>
+      <path d="${smooth(short(W.host.pts, 0, 44), P)}" stroke="${WAR}" stroke-width="3.4"/>
+      <g stroke="#120706" stroke-width="5" opacity=".8">${chevrons(short(W.host.pts, 0, 60), 62, 6)}</g><g stroke="#ffd9cf" stroke-width="2.2">${chevrons(short(W.host.pts, 0, 60), 62, 6)}</g>
+      <path d="${smooth(short(W.next.pts, 44, 30), P)}" stroke="#120706" stroke-width="7" opacity=".6"/>
+      <path d="${smooth(short(W.next.pts, 44, 30), P)}" stroke="${WAR}" stroke-width="3" stroke-dasharray="2 9"/>
+      <g fill="${WAR}" stroke="#120706" stroke-width="1.5">${head(short(W.next.pts, 44, 30), 7)}</g>
+      <g opacity=".95">${ring(GAL, 33, 18, '#120706', 5, [152, 208])}${ring(GAL, 33, 18, WAR, 2.4, [152, 208])}</g>
+      <circle cx="${AVE[0]}" cy="${AVE[1]}" r="25" stroke="${WAR}" stroke-width="2" stroke-dasharray="5 6"/>
+      <path d="M${GAL[0] + 31} ${GAL[1] - 26}L868 520" stroke="${WAR}" stroke-width="1.2"/>
+    </g>
+    <!-- the fever: the town it is in, the road it came by, the road to the next town -->
+    <g fill="none" stroke-linecap="round">
+      <path d="${smooth(short(W.feverCame.pts, 0, 34), P)}" stroke="${FEV}" stroke-width="2.2" stroke-dasharray="1 7" opacity=".75"/>
+      <path d="${smooth(short(W.feverNext.pts, 36, 30), P)}" stroke="#0d0812" stroke-width="6" opacity=".6"/>
+      <path d="${smooth(short(W.feverNext.pts, 36, 30), P)}" stroke="${FEV}" stroke-width="2.8" stroke-dasharray="1 8"/>
+      <g fill="${FEV}" stroke="#0d0812" stroke-width="1.5">${head(short(W.feverNext.pts, 36, 30), 6.5)}</g>
+      <path d="${arc(THO, 23, 140, 400)}" stroke="${FEV}" stroke-width="2.4"/><path d="${arc(THO, 31, 132, 408)}" stroke="${FEV}" stroke-width="1.6" stroke-dasharray="3 6" opacity=".8"/><circle cx="${THO[0]}" cy="${THO[1]}" r="40" stroke="${FEV}" stroke-width="1.2" stroke-dasharray="2 9" opacity=".5"/>
+      <path d="${arc(LAN, 23, 140, 400)}" stroke="${FEV}" stroke-width="1.8" stroke-dasharray="5 6"/>
+    </g>
+    <!-- tidings: a feast that is cried, and a village in country not yet seen -->
+    <g fill="none"><circle cx="${CLE[0]}" cy="${CLE[1]}" r="21" stroke="${GOOD}" stroke-width="2" stroke-dasharray="5 5"/><path d="M${CLE[0] + 19} ${CLE[1] - 9}L1252 106" stroke="${GOOD}" stroke-width="1.2"/>
+      <circle cx="${MAR[0]}" cy="${MAR[1]}" r="15" stroke="${WORD}" stroke-width="1.6" stroke-dasharray="3 5" opacity=".7"/></g>
+  </svg>`));
+  const tag = (x, y, tone, html, cls) => marks.appendChild(el(`<div class="tag ${cls || ''}" style="left:${x}px;top:${y}px;--tone:${tone}">${html}</div>`));
+  tag(868, 520, WAR, `${g('war', 'c-war')} Siege · falls day <b>48</b><i>in 8 days, unless the gate is held</i>`, 'left');
+  tag(AVE[0] - 34, AVE[1] + 4, WAR, `then Averan`, 'right soft');
+  tag(THO[0] - 2, THO[1] + 46, FEV, `${g('fever', 'c-fever')} Fever · gate shuts day <b>44</b>`);
+  tag(LAN[0], LAN[1] + 34, FEV, `Lannoss day <b>46</b>`, 'soft');
+  tag(1252, 106, GOOD, `${g('good', 'c-good')} Feast · days <b>44</b> to <b>51</b><i>5 days of road · heard 2 days ago</i>`, 'left');
+  tag(MAR[0] + 24, MAR[1], WORD, `${g('word', 'c-word')} Marrowick<i>the host passed · heard 5 days ago</i>`, 'left soft');
+} else {
+  // ------------------------------------------------------------------------------------------------ B: tinted lands, seals, and a short list
+  const wash = (id, col, deep) => { const c = document.createElement('canvas'); c.width = 380; c.height = 270; const x = c.getContext('2d'); x.fillStyle = '#000';   // 4 dots to a point of the mask, then blurred
+    for (let py = 0; py < 270; py++) for (let px = 0; px < 380; px++) { const wx = (px * 4 + 2 - 760) / 16.5 + 106, wy = (py * 4 + 2 - 540) / 16.5 + 190; if (land(wx, wy) === id) x.fillRect(px, py, 1, 1); }
+    const big = document.createElement('canvas'); big.width = 1520; big.height = 1080; const X = big.getContext('2d'); X.filter = 'blur(5px)'; X.drawImage(c, 0, 0, 1520, 1080);
+    const url = big.toDataURL(); marks.appendChild(el(`<div class="wash" style="-webkit-mask-image:url(${url});mask-image:url(${url});background:repeating-linear-gradient(135deg, ${col} 0 2px, transparent 2px 13px), ${deep}"></div>`)); };
+  wash(49, 'rgba(224,104,90,.34)', 'rgba(170,50,40,.13)'); wash(28, 'rgba(185,139,230,.3)', 'rgba(120,80,190,.13)');
+  marks.appendChild(el(`<svg viewBox="0 0 1520 1080"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${smooth(short(W.next.pts, 40, 30), P)}" stroke="#120706" stroke-width="7" opacity=".6"/><path d="${smooth(short(W.next.pts, 40, 30), P)}" stroke="${WAR}" stroke-width="3" stroke-dasharray="2 9"/><g fill="${WAR}" stroke="#120706" stroke-width="1.5">${head(short(W.next.pts, 40, 30), 7)}</g>
+      <path d="${smooth(short(W.feverNext.pts, 36, 30), P)}" stroke="#0d0812" stroke-width="6" opacity=".6"/><path d="${smooth(short(W.feverNext.pts, 36, 30), P)}" stroke="${FEV}" stroke-width="2.8" stroke-dasharray="1 8"/><g fill="${FEV}" stroke="#0d0812" stroke-width="1.5">${head(short(W.feverNext.pts, 36, 30), 6.5)}</g>
+      <path d="M${GAL[0] + 12} ${GAL[1] - 12}L${GAL[0] + 26} ${GAL[1] - 26}" stroke="${WAR}" stroke-width="2"/><path d="M${THO[0] - 12} ${THO[1] - 12}L${THO[0] - 26} ${THO[1] - 26}" stroke="${FEV}" stroke-width="2"/><path d="M${CLE[0] - 8} ${CLE[1] - 13}L1100 104" stroke="${GOOD}" stroke-width="2"/>
+    </g></svg>`));
+  const seal = (x, y, kind, tone, deep, part, cls) => marks.appendChild(el(`<div class="seal ${cls || ''}" style="left:${x}px;top:${y}px;--tone:${tone};--toned:${deep}">${g(kind)}${part != null ? `<svg class="ring" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" stroke="${deep}"/><circle cx="30" cy="30" r="27" stroke="${tone}" stroke-dasharray="${(169.6 * part).toFixed(1)} 200"/></svg>` : ''}</div>`));
+  const tag = (x, y, tone, html, cls) => marks.appendChild(el(`<div class="tag ${cls || ''}" style="left:${x}px;top:${y}px;--tone:${tone}">${html}</div>`));
+  seal(GAL[0] + 46, GAL[1] - 46, 'war', WAR, '#8f2f27', 4 / 12); tag(GAL[0] + 80, GAL[1] - 46, WAR, `Siege · falls day <b>48</b>`, 'left');
+  seal(AVE[0] - 36, AVE[1] + 6, 'war', WAR, '#8f2f27', null, 'small hollow'); tag(AVE[0] - 58, AVE[1] + 6, WAR, `then Averan`, 'right soft');
+  seal(THO[0] - 46, THO[1] - 46, 'fever', FEV, '#5a3a8a', 4 / 8); tag(THO[0] - 80, THO[1] - 46, FEV, `Fever · gate shuts day <b>44</b>`, 'right');
+  seal(LAN[0] + 30, LAN[1] - 24, 'fever', FEV, '#5a3a8a', null, 'small hollow'); tag(LAN[0] + 52, LAN[1] - 24, FEV, `day <b>46</b>`, 'left soft');
+  seal(1090, 84, 'good', GOOD, '#2f6a62', 2 / 6); tag(1126, 97, GOOD, `Feast · days <b>44</b> to <b>51</b>`, 'left');
+  seal(MAR[0], MAR[1], 'word', WORD, '#6b6658', null, 'small hollow'); tag(MAR[0] + 24, MAR[1], WORD, `Marrowick<i>the host passed · heard 5 days ago</i>`, 'left soft');
+  add(`<div class="known"><div class="t-label"><span>What you know of</span><span>Day 40</span></div>
+    <div class="row">${g('war', 'c-war')}<span><b>Galatene</b> is under siege</span><em>falls day <b>48</b></em></div>
+    <div class="row">${g('fever', 'c-fever')}<span><b>The fever</b> is at Thornton</span><em>Lannoss day <b>46</b></em></div>
+    <div class="row">${g('good', 'c-good')}<span><b>A feast</b> at Clemere Abbey</span><em>days <b>44</b> to <b>51</b></em></div></div>`);
+}
+// the game's own bars lie over the marks
+for (const [x, y, w, h] of [[16, 14, 1006, 118], [1184, 16, 244, 62], [1442, 14, 60, 60], [1196, 1009, 310, 59]].concat(T === 'a' ? [[18, 1033, 740, 31]] : [[18, 1033, 740, 31]])) add(`<div class="patch" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-position:${-x}px ${-y}px"></div>`);
+
+// ---------------------------------------------------------------------------------------------------- the panel of the town that is chosen
+const pips = (n, cls) => `<i class="mv-pips ${cls}">${[0, 1, 2].map(i => `<s class="${i < n ? 'on' : ''}"></s>`).join('')}</i>`;
+add(`<aside class="mv-side lv-side"><div class="mv-body">
+  <div class="lv-tr" style="--tone:${WAR}"><div class="t-label">${g('war')}War · Hendreth against the See</div><b>Under siege</b>
+    <ul class="fx"><li><span class="fx-i">${g('gate', 'c-war')}</span><span>The gate is shut. No <b class="kw">services</b>, no board.</span></li>
+      <li><span class="fx-i">${g('fight', 'c-war')}</span><span>1 fight in 3 in this land is against <b class="kw">the host</b>.</span></li></ul>
+    <div class="lv-next"><span>Next</span><b>Galatene falls</b><em>day <b>48</b> · in 8 days</em></div>
+    <div class="lv-age">Heard at Averan today. The news is 2 days old.</div></div>
+  <div class="mv-row"><span>Land</span><b>The Flintpale Watch <i>Garrison · the See of Thessane</i></b></div>
+  <div class="mv-row d3"><span>The land is</span><b>${pips(3, 'd3')}<span class="mv-grade term">Deadly</span> <i>a grade harder while the siege lasts</i></b></div>
+  <div class="mv-law"><div class="t-label">In a fight here</div><b><span class="term">In the line</span> <span style="color:var(--muted);font:400 13px Spectral,serif;letter-spacing:0">· the law of the land</span></b>
+    <b style="margin-top:5px"><span class="term">The Breach</span> <span style="color:var(--muted);font:400 13px Spectral,serif;letter-spacing:0">· the term of the siege</span></b></div>
+  <div class="mv-list"><div class="t-label">What you can do about it</div>
+    <button class="mv-way" style="--tone:${WAR}">${g('word')}<span><b>Carry word through the lines</b><i>Finesse 3: you 2, nobody lends. Else a fight.</i><i>Relief comes 4 days sooner.</i></span></button>
+    <button class="mv-way" style="--tone:${WAR}">${g('gate')}<span><b>Hold the gate</b><i>On day 48: a hard fight. The town does not fall.</i></span></button>
+    <button class="mv-way" style="--tone:var(--accd)">${g('coin')}<span><b>Take Hendreth’s coin</b><i>8 coin for each fight won in this land.</i><i class="no">Favour with the See −1</i></span></button></div>
+  </div><div class="mv-foot" style="position:absolute;left:0;right:0;bottom:0">3 days of road from where you stand.</div></aside>`);
+add('<div class="lv-note" style="left:18px;right:auto;bottom:2px">Sketch for design/world/living/LIVING.md. The map is the game’s own. The marks, the tags, and the upper block of the panel are not built.</div>');
+</script></body></html>
