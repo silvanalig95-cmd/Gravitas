@@ -129,8 +129,8 @@ How this file grows. A new mechanic is a new school of about twenty cards, so th
 | **Raw** | The Red Ledger | A Raw effect happens if you lost Health last round, to the enemy or to your own Blood cards. |
 | **Thrown** | Cold Nerve | A Thrown effect happens when you spend Nerve to throw your hand away with the card in it. |
 | **Steel** | Cold Nerve | Steel: you may spend 1 Nerve as you play the card, for the effect after the word. |
-| **Known** | The Reader | An enemy’s card is Known if you have seen this enemy play it before this round: earlier in this fight, or in an earlier fight of this run. A card one of your own cards shows you is Known from then on. |
-| **Read** | The Reader | You have Read the round if every card the enemy shows this round is Known. |
+| **Known** | The Reader | An enemy’s card is Known if you saw it before this round: this enemy played it earlier in this run, a Wind-up prepared it, or one of your cards showed it to you. |
+| **Read** | The Reader | You have Read the round if 1 or more of the cards the enemy shows this round are Known. |
 
 How cards are worded:
 
@@ -250,7 +250,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Ring His Bell | attack | 2 | Deal 18. The enemy is **Weakened** this round. *He will hear it for a week.* | Deal 18. The enemy is **Weakened** this round and next round. |
 | **Backswing** ◆ | attack | 2 (1) | Deal 16. This card costs 1 Effort if you have already played a **Heavy** card this round. *The axe is already moving.* | Deal 20. This card costs 1 Effort if you have already played a **Heavy** card this round. |
 | Set Your Feet | guard | 2 | Gain 16 Guard. Next round you have 1 more Effort. *Plant them. The rest follows from the feet.* | Gain 20 Guard. Next round you have 1 more Effort. |
-| Draw Breath | trick | 0 | Can only be played if you have played a **Heavy** card this round. Next round you have 1 more Effort and draw 1 more card. *After the stroke, before the next: the only rest there is.* | Can only be played if you have played a **Heavy** card this round. Next round you have 1 more Effort and draw 2 more cards. |
+| Draw Breath | trick | 0 | Next round you draw 1 more card. If you have played a **Heavy** card this round, you also have 1 more Effort next round. *After the stroke, before the next: the only rest there is.* | Next round you draw 2 more cards. If you have played a **Heavy** card this round, you also have 1 more Effort next round. |
 
 **Rare** (4)
 
@@ -258,18 +258,18 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 |---|---|---|---|---|
 | Cleave | attack | 2 | Deal 28. *One stroke. Two of him.* | Deal 36. |
 | Fell | attack | 3 | Deal 42. *Like a tree. Like a man who was standing near the tree.* | **Held**. Deal 45. |
-| **Held Blow** ◆ | attack | 2 | **Held**. Deal 18, and 5 more for each round this card has been held. *The longer it hangs, the less he likes it.* | **Held**. Deal 18, and 8 more for each round this card has been held. |
-| Cut It Short | attack | 2 | Deal 14. If the enemy shows a **Wind-up** card, the prepared card is cancelled. *He had plans for that swing.* | Costs 1 in place of 2. |
+| **Held Blow** ◆ | attack | 2 | **Held**. Deal 18, and 5 more for each round this card has been held (up to 25 more). *The longer it hangs, the less he likes it.* | **Held**. Deal 18, and 8 more for each round this card has been held (up to 40 more). |
+| Cut It Short | attack | 2 | Deal 18. If the enemy shows a **Wind-up** card, the prepared card is cancelled. *He had plans for that swing.* | Costs 1 in place of 2. |
 
 **Legendary** (2)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **The Long Breath** ◆ | trick | 0 | **Once in a fight**. Next round you have 3 more Effort and draw 2 cards fewer. *Six Effort, three cards. Choose them now.* | **Once in a fight**. Next round you have 3 more Effort and draw 1 card fewer. |
-| Everything You Have † | attack | 2 | This card costs all the Effort you have, and at least 2. Deal 14 for each Effort spent. *Nobody asks what you had left.* | This card costs all the Effort you have, and at least 2. Deal 14 for each Effort spent. Next round you have 1 more Effort. |
+| **The Long Breath** ◆ | trick | 0 | **Once in a fight**. Next round you have 3 more Effort and draw 1 card fewer. *Six Effort, four cards. Choose them now.* | **Once in a fight**. Next round you have 3 more Effort. |
+| Everything You Have | attack | 2 | This card costs all the Effort you have, and at least 2. Deal 0, and 15 more for each Effort this card costs. *Nobody asks what you had left.* | This card costs all the Effort you have, and at least 2. Deal 0, and 15 more for each Effort this card costs. Next round you have 1 more Effort. |
 
 - *Set Your Feet.* A Heavy card that guards: it turns on Follow Through, Brace the Haft and Backswing without a blow.
-- *Held Blow.* Every round you wait costs a draw and buys 5. Behind a wall of Guard it grows without limit; the ninth round’s Weariness is the brake.
+- *Held Blow.* Every round you wait costs a draw and buys 5.
 - *Cut It Short.* A Spoil without the arithmetic. Rare on purpose.
 
 ### A Thousand Cuts
@@ -343,7 +343,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 **Goes badly with** The Headsman’s Trade: Heavy ends a fight in three rounds. Hex laid in round one has paid back less than a Strike by then, and the Effort for it came out of the blow.
 
-**Against the first pass.** Kept. Open Vein, Hex, Evil Eye and Blight come in from the game. Drain goes to the Red Ledger, where healing is wanted. Blight and Name It are the only two cards that multiply or cash Hex, on purpose.
+**Against the first pass.** Kept. Open Vein, Hex, Evil Eye and Blight come in from the game. Drain goes to the Red Ledger, where healing is wanted. Blight and Name It are the only two cards that multiply or cash Hex, on purpose, and since the third pass both have a ceiling.
 
 **Common** (8)
 
@@ -367,29 +367,29 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Wither | curse | 1 | The enemy gains 2 **Hex**. For the rest of the fight, each of the enemy’s attacks deals 1 less damage. *The strength goes out of the arm first.* | The enemy gains 3 **Hex**. For the rest of the fight, each of the enemy’s attacks deals 1 less damage. |
 | **Spite** ◆ | curse | 1 | The enemy gains 2 **Hex**, and 2 more for each Burden in your hand. *Everything done to you, handed on.* | The enemy gains 2 **Hex**, and 3 more for each Burden in your hand. |
 | Hollow Words | curse | 1 | If the enemy attacks this round, the enemy is **Weakened** this round. If the enemy does not attack, the enemy gains 5 **Hex**. *Whatever he does next, he was told it would fail.* | **Held**. If the enemy attacks this round, the enemy is **Weakened** this round. If the enemy does not attack, the enemy gains 5 **Hex**. |
-| Witch-Knot | curse | 1 | **Held**. The enemy gains 3 **Hex**. **Unplayed**: the enemy gains 1 **Hex**. *Tied and left on the table, it works for nothing.* | **Held**. The enemy gains 3 **Hex**. **Unplayed**: the enemy gains 2 **Hex**. |
-| Feed on It | trick | 1 | **Once in a fight**. Heal Health equal to the enemy’s **Hex** (up to 7). *His bad luck has to go somewhere.* | Costs 0 in place of 1. |
+| Witch-Knot | curse | 1 | **Held**. The enemy gains 3 **Hex**, and 1 more for each round this card has been held (up to 4 more). *Tied and left on the table, it only gets tighter.* | **Held**. The enemy gains 3 **Hex**, and 2 more for each round this card has been held (up to 6 more). |
+| Feed on It | trick | 1 | **Once in a fight**. Heal 2 Health, and 1 more for each **Hex** on the enemy (up to 6 more). *His bad luck has to go somewhere.* | Costs 0 in place of 1. |
 | Sour the Well | curse | 1 | The enemy cannot heal this round. The enemy gains 3 **Hex**, or 5 **Hex** if the enemy has Guard. *Nothing he drinks will help him now.* | The enemy cannot heal this round. The enemy gains 4 **Hex**, or 7 **Hex** if the enemy has Guard. |
 
 **Rare** (4)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Blight | curse | 1 | Double the enemy’s **Hex**. Then the enemy gains 2 **Hex**. *It spreads. That is all it knows how to do.* | **Held**. Double the enemy’s **Hex**. Then the enemy gains 2 **Hex**. |
-| Name It | curse | 1 | **Once in a fight**. The enemy loses Health equal to the enemy’s **Hex** now. The **Hex** stays. *A thing with a name can be found again.* | The enemy loses Health equal to the enemy’s **Hex** now. The **Hex** stays. |
+| Blight | curse | 1 | The enemy gains 2 **Hex**, and 1 more for each **Hex** already on the enemy (up to 10 more). *It spreads. That is all it knows how to do.* | **Held**. The enemy gains 2 **Hex**, and 1 more for each **Hex** already on the enemy (up to 10 more). |
+| Name It | curse | 1 | **Once in a fight**. The enemy loses 4 Health, and 1 more for each **Hex** on the enemy (up to 20 more). The **Hex** stays. *A thing with a name can be found again.* | The enemy loses 4 Health, and 1 more for each **Hex** on the enemy (up to 20 more). The **Hex** stays. |
 | Doom | curse | 2 | In 3 rounds, at the end of the round, the enemy loses 34 Health. Guard does not block this. *Three days, said the old women. They were generous.* | In 2 rounds, at the end of the round, the enemy loses 34 Health. Guard does not block this. |
-| **Overlook** ◆ | curse | 1 | The enemy gains 0 **Hex**, and 1 more for each 2 Guard the enemy has. *Its best defence is your curse.* | Costs 0 in place of 1. |
+| **Overlook** ◆ | curse | 1 | The enemy gains 3 **Hex**, and 1 more for each 2 Guard the enemy has (up to 6 more). *Its best defence is your curse.* | Costs 0 in place of 1. |
 
 **Legendary** (2)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **The Thing in the Jar** ◆ | curse | — | **Held**. Cannot be played. **Unplayed**: the enemy gains 3 **Hex**. *It asks for nothing but a place at the table.* | **Held**. Cannot be played. **Unplayed**: the enemy gains 3 **Hex** and you gain 3 Guard. |
-| Said Three Times † | curse | 2 | **Once in a fight**. For the rest of the fight, the enemy loses Health to **Hex** twice at the end of every round. *Once is a wish. Twice is a threat.* | Costs 1 in place of 2. |
+| **The Thing in the Jar** ◆ | curse | — | **Held**. Cannot be played. **Unplayed**: the enemy gains 2 **Hex**. *It asks for nothing but a place at the table.* | **Held**. Cannot be played. **Unplayed**: the enemy gains 2 **Hex** and you gain 4 Guard. |
+| Said Three Times | curse | 2 | **Once in a fight**. For the rest of the fight, the enemy loses Health to **Hex** 2 times at the end of every round. *Once is a wish. Twice is a threat.* | Costs 1 in place of 2. |
 
 - *Tally.* The curse deck’s own attack, so that Hex is worth something on the round it is laid.
 - *Spite.* A hand full of Wounds and Dread is a good hand for exactly one card.
-- *Blight.* The one doubler. Two in a deck would end any fight of six rounds: one copy in a run, like a legendary, would be a fair rule for it.
+- *Blight.* The one doubler, with a ceiling since the third pass.
 - *Doom.* A promise the fight has to live long enough to keep. Wits does not add to it.
 
 ### The Red Ledger
@@ -539,7 +539,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **Steeled Blow** ◆ † | attack | 1 | Deal 8. **Steel**: deal 20 instead. *Decide first. Then swing.* | Deal 10. **Steel**: deal 24 instead. |
+| **Steeled Blow** ◆ | attack | 1 | Deal 8. **Steel**: deal 20 instead. *Decide first. Then swing.* | Deal 10. **Steel**: deal 24 instead. |
 | Second Look | trick | 0 | Draw 3 cards. Then discard 2 cards. *The first look is what he wants you to see.* | Draw 3 cards. Then discard 1 card. |
 | Know When to Fold | guard | 0 | Gain 4 Guard. **Thrown**: the enemy deals 6 less damage this round. *A bad hand, set down in good time.* | Gain 5 Guard. **Thrown**: the enemy deals 8 less damage this round. |
 | Knucklebones | trick | 0 | An even chance: gain 2 Effort. If not, lose 2 Health. *The bones do not care. That is their whole appeal.* | An even chance: gain 2 Effort. If not, lose 1 Health. |
@@ -550,8 +550,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **Iron Will** ◆ | guard | 1 | Gain 5 Guard for each Nerve you have. *Fear is a thing you may have later.* | Gain 6 Guard for each Nerve you have. |
-| Resolve | trick | 1 | **Once in a fight**. Gain 1 Nerve. *You find there is a little more. There always is.* | Costs 0 in place of 1. |
+| **Iron Will** ◆ | guard | 1 | Gain 5 Guard, and 4 more for each Nerve you have (up to 16 more). *Fear is a thing you may have later.* | Gain 6 Guard, and 5 more for each Nerve you have (up to 20 more). |
+| Resolve | trick | 1 | **Once in a fight**. Gain 1 Nerve. Draw 1 card. *You find there is a little more. There always is.* | Costs 0 in place of 1. |
 | Look It in the Eye | trick | 0 | **Once in a fight**. Needs 1 Nerve. This round, if you would die, you stay at 1 Health instead. Lose all your Nerve. *Seen close, it is smaller than they say.* | **Once in a fight**. Needs 1 Nerve. This round, if you would die, you stay at 1 Health instead. Lose 1 Nerve. |
 | Dead Calm | trick | 1 | **Once in a fight**. For the rest of the fight, each Nerve you spend also gives you 1 Effort. *The heart slows. The hands get on with it.* | Costs 0 in place of 1. |
 
@@ -559,8 +559,8 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **The Still Hand** ◆ | trick | — | **Held**. Cannot be played. **Unplayed**: next round you have 1 more Effort. *Four Effort, four cards, for as long as you leave it alone.* | **Held**. Cannot be played. **Unplayed**: next round you have 1 more Effort and draw 1 more card. |
-| Still Water † | trick | 1 | **Once in a fight**. For the rest of the fight, your **Unplayed** effects happen 2 times. *Nothing moves. Something is done.* | Costs 0 in place of 1. |
+| **The Still Hand** ◆ | trick | — | **Held**. Cannot be played. **Unplayed**: gain 4 Guard, and next round you have 1 more Effort. *Four Effort, four cards, for as long as you leave it alone.* | **Held**. Cannot be played. **Unplayed**: gain 4 Guard, and next round you have 1 more Effort and draw 1 more card. |
+| Still Water | trick | 1 | **Once in a fight**. For the rest of the fight, your **Unplayed** effects happen 2 times. *Nothing moves. Something is done.* | Costs 0 in place of 1. |
 
 - *Steeled Blow.* Twelve more for a Nerve. The Nerve was also your second look at a bad hand and your way past a hazard, so the price is different every time.
 - *Keep Your Counsel.* Guard for nothing, for leaving it alone. The plainest reason to hold a card back.
@@ -655,12 +655,12 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Twist the Blade | attack | 1 | Deal 5. The enemy gains **Bleed** equal to the **Bleed** already on the enemy (up to 8 more). *In is the easy part.* | Deal 5. The enemy gains **Bleed** equal to the **Bleed** already on the enemy (up to 12 more). |
-| Wait for It | trick | 0 | Can only be played if the enemy shows no attack this round. The enemy gains 7 **Bleed**. *He rests. The wound does not.* | Can only be played if the enemy shows no attack this round. The enemy gains 7 **Bleed**. Draw 1 card. |
-| **Salt in the Cut** ◆ | trick | 1 | This round, the enemy’s **Bleed** is not halved when the enemy attacks. Draw 1 card. *It keeps meat. It does other things to the living.* | Costs 0 in place of 1. |
+| Twist the Blade | attack | 1 | Deal 5. The enemy gains 2 **Bleed**, and 1 more for each **Bleed** already on the enemy (up to 8 more). *In is the easy part.* | Deal 5. The enemy gains 2 **Bleed**, and 1 more for each **Bleed** already on the enemy (up to 12 more). |
+| Wait for It | trick | 0 | The enemy gains 3 **Bleed**. If the enemy shows no attack this round, the enemy gains 8 **Bleed** instead. *He rests. The wound does not.* | The enemy gains 3 **Bleed**. If the enemy shows no attack this round, the enemy gains 8 **Bleed** instead. Draw 1 card. |
+| **Salt in the Cut** ◆ | trick | 1 | The enemy gains 3 **Bleed**. This round, the enemy’s **Bleed** is not halved when the enemy attacks. Draw 1 card. *It keeps meat. It does other things to the living.* | Costs 0 in place of 1. |
 | Blood on the Floor | guard | 1 | Gain 5 Guard, and 1 more for each **Bleed** on the enemy (up to 10 more). *He slips in it before you do.* | Gain 7 Guard, and 1 more for each **Bleed** on the enemy (up to 12 more). |
 | Follow the Blood | attack | 1 | Deal 6, and 1 more for each **Bleed** on the enemy (up to 10 more). *He leaves a trail. Walk down it.* | Deal 6, and 1 more for each **Bleed** on the enemy (up to 10 more). This attack ignores Guard. |
-| He Is Slowing | trick | 0 | The enemy deals 1 less damage this round for each 2 **Bleed** on the enemy (up to 8 less). *Count his breaths. There are fewer each time.* | The enemy deals 1 less damage this round for each 2 **Bleed** on the enemy (up to 8 less). Draw 1 card. |
+| He Is Slowing | trick | 0 | The enemy deals 3 less damage this round. For each 2 **Bleed** on the enemy, the enemy deals 1 less (up to 6). *Count his breaths. There are fewer each time.* | The enemy deals 3 less damage this round. For each 2 **Bleed** on the enemy, the enemy deals 1 less (up to 6). Draw 1 card. |
 
 **Rare** (4)
 
@@ -668,17 +668,16 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 |---|---|---|---|---|
 | Let It Run | attack | 2 | Deal 14. The enemy gains 1 **Bleed** for each 2 Health the enemy has lost to your attacks this round. *Open it wide and step back.* | Deal 18. The enemy gains 1 **Bleed** for each 2 Health the enemy has lost to your attacks this round. |
 | Butcher’s Eye | trick | 1 | **Once in a fight**. For the rest of the fight, each of your attacks that makes the enemy lose Health gives the enemy 2 **Bleed**. *A carcass has seams. So does a man.* | Costs 0 in place of 1. |
-| White as Tallow | trick | 1 | The enemy loses Health equal to the enemy’s **Bleed** now. The **Bleed** is not halved. *The colour goes first. Then the opinions.* | Costs 0 in place of 1. |
+| White as Tallow | trick | 1 | The enemy loses 6 Health, and 1 more for each **Bleed** on the enemy (up to 20 more). The **Bleed** stays. *The colour goes first. Then the opinions.* | Costs 0 in place of 1. |
 | Meet the Charge | guard | 2 | Gain 16 Guard. If the enemy attacks this round, the enemy gains 8 **Bleed**. *Let him run onto it.* | Gain 16 Guard. The enemy gains 8 **Bleed**. |
 
 **Legendary** (2)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **Dead on His Feet** ◆ | attack | 2 | Deal 16. Then the enemy loses Health equal to the enemy’s **Bleed**, 2 times. The **Bleed** is not halved. *He has not been told yet.* | Deal 16. Then the enemy loses Health equal to the enemy’s **Bleed**, 3 times. The **Bleed** is not halved. |
-| The Butcher’s Bill † | trick | 1 | **Once in a fight**. For the rest of the fight, when the enemy attacks, the enemy’s **Bleed** goes down by 3 instead of being halved. *Itemised. Paid in full.* | **Once in a fight**. For the rest of the fight, when the enemy attacks, the enemy’s **Bleed** goes down by 2 instead of being halved. Costs 0. |
+| **Dead on His Feet** ◆ | attack | 2 | Deal 16. Then the enemy loses 2 Health for each **Bleed** on the enemy (up to 40). The **Bleed** stays. *He has not been told yet.* | Deal 16. Then the enemy loses 3 Health for each **Bleed** on the enemy (up to 60). The **Bleed** stays. |
+| The Butcher’s Bill | trick | 1 | **Once in a fight**. The enemy gains 5 **Bleed**. For the rest of the fight, when the enemy attacks, the enemy’s **Bleed** goes down by 3 at most. *Itemised. Paid in full.* | **Once in a fight**. The enemy gains 5 **Bleed**. For the rest of the fight, when the enemy attacks, the enemy’s **Bleed** goes down by 2 at most. Costs 0. |
 
-- *Twist the Blade.* The first pass doubled without a ceiling. Eight is the ceiling.
 - *Wait for It.* The school’s dead round, given a use.
 - *Salt in the Cut.* Against an enemy that plays two attack cards a round, the Bleed is paid twice in full.
 - *Let It Run.* Play it last. Guard and Armour take from the blow and so from the Bleed.
@@ -714,28 +713,28 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Say Your Name | trick | 1 | **Once in a fight**. The enemy gains 11 **Fear**. *It has been heard before, in worse places.* | Costs 0 in place of 1. |
-| Laugh | trick | 0 | Can only be played if you lost Health last round. The enemy gains 5 **Fear**. Draw 1 card. *Nothing worries a man like the wrong reaction.* | Can only be played if you lost Health last round. The enemy gains 7 **Fear**. Draw 1 card. |
-| **His Knees Go** ◆ | trick | 1 | The enemy deals 1 less damage this round for each **Fear** on the enemy (up to 12 less). *The sword arm is willing. The legs have other plans.* | **Held**. The enemy deals 1 less damage this round for each **Fear** on the enemy (up to 12 less). |
-| Falter | trick | 1 | **Once in a fight**. Can only be played if the enemy has 10 **Fear** or more. The enemy is **Stalled** this round. *One step back. He did not mean to take it.* | **Once in a fight**. Can only be played if the enemy has 8 **Fear** or more. The enemy is **Stalled** this round. |
+| Say Your Name | trick | 1 | **Once in a fight**. The enemy gains 9 **Fear** and is **Weakened** this round and next round. *It has been heard before, in worse places.* | Costs 0 in place of 1. |
+| Laugh | trick | 0 | The enemy gains 3 **Fear**. If you lost Health last round, the enemy gains 5 **Fear** instead and you draw 1 card. *Nothing worries a man like the wrong reaction.* | The enemy gains 4 **Fear**. If you lost Health last round, the enemy gains 7 **Fear** instead and you draw 1 card. |
+| **His Knees Go** ◆ | trick | 1 | The enemy deals 6 less damage this round. For each 2 **Fear** on the enemy, the enemy deals 1 less (up to 8). *The sword arm is willing. The legs have other plans.* | **Held**. The enemy deals 6 less damage this round. For each 2 **Fear** on the enemy, the enemy deals 1 less (up to 8). |
+| Falter | trick | 1 | **Once in a fight**. The enemy is **Weakened** this round. If the enemy has 10 **Fear** or more, the enemy is **Stalled** this round instead. *One step back. He did not mean to take it.* | **Once in a fight**. The enemy is **Weakened** this round. If the enemy has 6 **Fear** or more, the enemy is **Stalled** this round instead. |
 | Make It Plain | attack | 1 | Deal 8. If the enemy is at half Health or less, the enemy gains 6 **Fear**. *He has seen his own blood. Now he believes.* | Deal 8. If the enemy is at half Health or less, the enemy gains 6 **Fear** and is **Weakened** this round. |
-| Wear It Openly | trick | 1 | The enemy gains 3 **Fear**, and 2 more for each Burden in your hand. *The brand, the scars, the thing that follows you.* | The enemy gains 3 **Fear**, and 3 more for each Burden in your hand. |
+| Wear It Openly | trick | 1 | The enemy gains 5 **Fear**, and 2 more for each Burden in your hand (up to 6 more). The enemy deals 4 less damage this round. *The brand, the scars, the thing that follows you.* | The enemy gains 5 **Fear**, and 3 more for each Burden in your hand (up to 9 more). The enemy deals 6 less damage this round. |
 
 **Rare** (4)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Offer Terms | trick | 1 | If the enemy is at half Health or less and can break, the enemy breaks now. If the enemy is above half Health, the enemy gains 6 **Fear**. *Walk away, and I will let you.* | Costs 0 in place of 1. |
-| No Quarter | trick | 1 | This round your attacks deal 1 more damage for each 2 **Fear** on the enemy (up to 8 more). *They know the word. That is why you say it.* | Costs 0 in place of 1. |
+| Offer Terms | trick | 1 | If the enemy is at half Health or less and can break, the enemy breaks now. Otherwise the enemy gains 7 **Fear** and is **Weakened** this round. *Walk away, and I will let you.* | Costs 0 in place of 1. |
+| No Quarter | trick | 1 | Your attacks deal 3 more damage this round. For each 2 **Fear** on the enemy, they deal 1 more (up to 8). *They know the word. That is why you say it.* | Costs 0 in place of 1. |
 | Make an Example | attack | 2 | Deal 18. If your attacks have made the enemy lose Health this round, the enemy gains 8 **Fear**. *The others are watching. Good.* | Deal 18. The enemy gains 8 **Fear**. |
-| What the Dead Remember † | trick | 1 | **Once in a fight**. For the rest of the fight, your **Fear** also works on the Dead and on Fearless enemies. *They were afraid once. It can be brought back.* | Costs 0 in place of 1. |
+| What the Dead Remember | trick | 1 | **Once in a fight**. For the rest of the fight, Dead and Fearless enemies take **Fear** too, and break by it. The enemy gains 7 **Fear**. *They were afraid once. It can be brought back.* | Costs 0 in place of 1. |
 
 **Legendary** (2)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **The Long Shadow** ◆ | attack | 1 | The enemy gains 6 **Fear**. Then deal 0, and 1 more for each **Fear** on the enemy (up to 24 more). This attack ignores Guard. *What it was afraid of arrives.* | Costs 0 in place of 1. |
-| Let One Go to Tell It † | trick | 1 | **Once in a fight**. The enemy gains 8 **Fear**. If the enemy breaks in this fight, the next enemy you meet begins with half the **Fear** this enemy had. *The story walks faster than you do.* | **Once in a fight**. The enemy gains 8 **Fear**. If the enemy breaks in this fight, the next enemy you meet begins with all the **Fear** this enemy had. |
+| **The Long Shadow** ◆ | attack | 1 | Deal 5, and 1 more for each **Fear** on the enemy (up to 20 more). This attack ignores Guard. The enemy gains 6 **Fear**. *What it was afraid of arrives.* | Costs 0 in place of 1. |
+| Let One Go to Tell It | trick | 1 | **Once in a fight**. The enemy gains 9 **Fear** and is **Weakened** this round. If the enemy breaks in this fight, the next enemy you meet begins with half the **Fear** this enemy had. *The story walks faster than you do.* | **Once in a fight**. The enemy gains 9 **Fear** and is **Weakened** this round. If the enemy breaks in this fight, the next enemy you meet begins with all the **Fear** this enemy had. |
 
 - *Falter.* The Mindless do not falter.
 - *What the Dead Remember.* The school’s one answer to the enemies that blank it. Rare, so it is not a given.
@@ -760,11 +759,11 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 |---|---|---|---|---|
 | Hired Spear | companion | 1 | Deal 9. | Deal 12. |
 | Torchbearer | companion | 1 | Gain 6 Guard. Draw 1 card. | Gain 8 Guard. Draw 1 card. |
-| Camp Follower | companion | 0 | Gain 4 Guard. | Gain 4 Guard. Heal 1 Health. |
+| Camp Follower | companion | 0 | Gain 4 Guard. | **Held**. Gain 4 Guard. |
 | Levy Spearmen | companion | 2 | Deal 10 and gain 10 Guard. | Deal 12 and gain 12 Guard. |
 | Flank | attack | 1 | Deal 7. **Order**: deal 13 instead. | Deal 9. **Order**: deal 16 instead. |
-| Whistle | trick | 0 | Take a Companion card from your draw pile into your hand. | Take a Companion card from your draw pile into your hand. Gain 3 Guard. |
-| That One | attack | 0 | Can only be played if you have already played a Companion card this round. Deal 9. | Can only be played if you have already played a Companion card this round. Deal 9. Draw 1 card. |
+| Whistle | trick | 0 | Take a Companion card from your draw pile into your hand. If there is none, draw 1 card. | Take a Companion card from your draw pile into your hand. If there is none, draw 1 card. Gain 4 Guard. |
+| That One | attack | 0 | Deal 3. **Order**: deal 9 instead. | Deal 4. **Order**: deal 11 instead and draw 1 card. |
 | Cover Me | guard | 1 | Gain 7 Guard. **Order**: gain 12 instead. | Gain 9 Guard. **Order**: gain 15 instead. |
 
 **Uncommon** (6)
@@ -773,7 +772,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 |---|---|---|---|---|
 | Stand Behind Me | guard | 1 | Gain 8 Guard, and 3 more for each Companion card in your hand. *They are behind you. That works both ways.* | Gain 8 Guard, and 5 more for each Companion card in your hand. |
 | Double Pay | trick | 0 | Pay 2 coin. Gain 1 Effort and take a Companion card from your draw pile into your hand. *Loyalty has a rate. So does everything.* | Pay 1 coin. Gain 1 Effort and take a Companion card from your draw pile into your hand. |
-| On My Word † | trick | 1 | The next Companion card you play this round takes effect twice. *Again. And this time as if you meant it.* | Costs 0 in place of 1. |
+| On My Word | trick | 1 | Take a Companion card from your draw pile into your hand. The next Companion card you play this round takes effect 2 times. *Again. And this time as if you meant it.* | Costs 0 in place of 1. |
 | Crossbowman | companion | 1 | **Held**. Deal 11. This attack ignores **Armour**. *One bolt, well chosen. Then the long business of the windlass.* | **Held**. Deal 11. This attack ignores Guard and **Armour**. |
 | Close Ranks | guard | 2 | Gain 16 Guard. **Order**: gain 25 instead. *Shoulder to shoulder, and nobody the hero.* | Gain 16 Guard. **Order**: gain 25 instead, and you begin next round with 6 Guard. |
 | Sergeant | companion | 1 | Your attacks and the attacks of your Companion cards deal 3 more damage this round. Draw 1 card. *He does not shout. He has not needed to for years.* | Costs 0 in place of 1. |
@@ -784,15 +783,15 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 |---|---|---|---|---|
 | **All Together** ◆ | attack | 2 | Deal 18. **Order**: deal 32 instead. *Not one after another. All of you. Now.* | Deal 18. **Order**: deal 32 instead, and this card costs 1 Effort. |
 | Hold the Line | guard | 2 | Gain 18 Guard. Take up to 2 Companion cards from your draw pile into your hand. *Nobody is asked to win. Only to stay.* | Costs 1 in place of 2. |
-| They Know Their Work † | trick | 1 | **Once in a fight**. For the rest of the fight, the first Companion card you play each round costs 1 Effort less. *You stopped giving the order a long time ago.* | Costs 0 in place of 1. |
-| Spend Them † | trick | 0 | A Companion card in your hand is set aside until the fight ends. Gain 2 Effort and draw 1 card. *There are always more. That is the trouble with them.* | A Companion card in your hand is set aside until the fight ends. Gain 2 Effort and draw 2 cards. |
+| They Know Their Work | trick | 1 | **Once in a fight**. For the rest of the fight, the first Companion card you play each round costs 1 Effort less. Draw 1 card. *You stopped giving the order a long time ago.* | Costs 0 in place of 1. |
+| Spend Them | trick | 0 | Draw 1 card. Then, if you have a Companion card in your hand, set one aside until the fight ends and gain 2 Effort. *There are always more. That is the trouble with them.* | Draw 2 cards. Then, if you have a Companion card in your hand, set one aside until the fight ends and gain 2 Effort. |
 
 **Legendary** (2)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| The Company’s Colours † | trick | 1 | **Once in a fight**. For the rest of the fight, each Companion card you play also deals 4 and gives you 4 Guard. *Men will die for a rag on a pole. Use that.* | Costs 0 in place of 1. |
-| **They Would Die for You** ◆ † | trick | 0 | **Held**. Can only be played with a Companion card in your hand. The enemy’s attacks deal no damage to you this round. That Companion card is set aside until the fight ends. *One of them does, each time.* | **Held**. Can only be played with a Companion card in your hand. The enemy’s attacks deal no damage to you this round. That Companion card is set aside until the round after next. |
+| The Company’s Colours | trick | 1 | **Once in a fight**. For the rest of the fight, each Companion card you play also deals 4 and gives you 4 Guard. *Men will die for a rag on a pole. Use that.* | Costs 0 in place of 1. |
+| **They Would Die for You** ◆ | trick | 0 | **Held**. If you have a Companion card in your hand, set one aside until the fight ends, and the enemy’s attacks deal no damage to you this round. If not, gain 8 Guard. *One of them does, each time.* | **Held**. If you have a Companion card in your hand, discard one, and the enemy’s attacks deal no damage to you this round. If not, gain 8 Guard. |
 
 - *Camp Follower.* Its work is to be a companion’s card that costs nothing: every Order after it is on.
 - *Double Pay.* The purse is a price the fight cannot refill.
@@ -913,60 +912,60 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 ### The Reader
 
-*Cards that are stronger when you already know the cards the enemy shows.* Leans on Wits. Its word: **Read**, with Known, Goad. Id `tempo`.
+*Cards that are stronger once you have seen what the enemy plays, and cards that show you the enemy’s next round.* Leans on Wits. Its word: **Read**, with Known, Goad. Id `tempo`.
 
-**How it plays.** An enemy’s card is Known if you have seen this enemy play it before this round, in this fight or in an earlier fight of this run. You have Read the round if every card the enemy shows this round is Known, and a Read effect happens only then. Early in a fight you play cards that show you more of the enemy’s deck. Wits raises the Hex and the Weakened your cards apply.
+**How it plays.** An enemy’s card is Known if you saw it before this round: the enemy played it, a Wind-up prepared it, or one of your cards showed it to you. You have Read a round if 1 or more of the cards the enemy shows are Known, and a Read effect happens only in such a round. In a long fight most rounds from the third on are Read. Size Up lets you Read the next round at once. Wits raises the Hex and the Weakened your cards apply.
 
-**What beats it.** Weak against: the first fight against a new enemy, because no card is Known yet. Enemies with many different cards. Mindless enemies, who cannot be goaded or Stalled. The school deals little damage of its own.
+**What beats it.** Weak against: the first 2 rounds against a new enemy, because no card is Known yet. Enemies with many different cards. Mindless enemies, who cannot be goaded, Stalled, or put off. The school deals little damage of its own.
 
 **Goes well with** The Wall: To guard exactly you must know the blow. The Reader knows it, and Goad makes sure there is one. And The Knife in the Dark: Wrong-Foot and Not Yet make rounds in which he shows no attack, which is when the knife comes out.
 
 **Goes badly with** The Red Ledger: The Red Ledger wants to be hit and to hit back at once. Reading is slow, and its rounds of looking are paid for in Health that school has already spent.
 
-**Against the first pass.** Rebuilt around the rule that came after the first pass: an enemy’s deck is hidden until its cards are seen. The first pass’s tempo cards looked at next round’s move; now the school is the one that turns seeing into numbers.
+**Against the first pass.** Made simpler in the third pass. The enemy’s whole round and its prepared card are shown to everybody now, so a school that is paid for finding out what comes had little left to find. Read asks for one Known card instead of all of them (true in 2 rounds of 10 in round 2, in 7 of 10 in round 4), a prepared or foreseen card is Known, and the school’s own sight goes one round further than everybody’s: Size Up and An Open Book show the round after this one.
 
 **Common** (8)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Size Up † | trick | 0 | Draw 1 card. You are shown the next card in the enemy’s deck. That card is **Known**. | Draw 1 card. You are shown the next 2 cards in the enemy’s deck. Those cards are **Known**. |
-| Anticipate † | guard | 1 | Gain 7 Guard. **Read**: gain 12 instead. | Gain 9 Guard. **Read**: gain 15 instead. |
-| Seen It Before † | attack | 1 | Deal 7. **Read**: deal 13 instead. | Deal 9. **Read**: deal 16 instead. |
-| Take the Opening | trick | 0 | Can only be played if the enemy shows no attack this round. Gain 1 Effort. | Can only be played if the enemy shows no attack this round. Gain 1 Effort and draw 1 card. |
+| Size Up | trick | 0 | Draw 1 card. You see the cards the enemy will play next round. Those cards are **Known**. | Draw 1 card. You see the cards the enemy will play in the next 2 rounds. Those cards are **Known**. |
+| Anticipate | guard | 1 | Gain 7 Guard. **Read**: gain 12 instead. | Gain 9 Guard. **Read**: gain 15 instead. |
+| Seen It Before | attack | 1 | Deal 7. **Read**: deal 12 instead. | Deal 9. **Read**: deal 15 instead. |
+| Take the Opening | trick | 0 | Draw 1 card. If the enemy shows no attack this round, gain 1 Effort. | Draw 1 card. If the enemy shows no attack this round, gain 2 Effort. |
 | **The Tell** ◆ | trick | 1 | If the enemy attacks this round, the enemy deals 8 less damage this round. If the enemy does not attack, draw 2 cards. *Everyone has one. His is the shoulder.* | If the enemy attacks this round, the enemy deals 10 less damage this round. If the enemy does not attack, draw 3 cards. |
 | Bait | guard | 1 | Gain 6 Guard. If the enemy attacks this round, your next attack this round deals 6 more damage. | Gain 6 Guard. Your next attack this round deals 6 more damage. |
-| Watch His Feet † | trick | 0 | Draw 1 card. **Read**: draw 2 instead. | Draw 1 card. **Read**: draw 2 instead and gain 4 Guard. |
+| Watch His Feet | trick | 0 | Draw 1 card. **Read**: draw 2 instead. | Draw 1 card. **Read**: draw 2 instead and gain 4 Guard. |
 | Crowd Him | attack | 1 | Deal 7. If the enemy shows no attack this round, deal 13 instead. | Deal 7. If the enemy shows no attack this round, deal 13 instead and draw 1 card. |
 
 **Uncommon** (6)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Goad † | trick | 1 | **Goad** the enemy. The enemy deals 4 less damage this round. *His mother, his lord, his sword arm. Pick one.* | **Goad** the enemy. The enemy deals 4 less damage this round. Draw 1 card. |
-| Half a Step † | guard | 0 | Gain 4 Guard. **Read**: gain 10 instead. *Half a step is enough, if it is the right half.* | Gain 5 Guard. **Read**: gain 13 instead. |
-| Call It † | trick | 0 | Can only be played when you have Read the round. Gain 1 Effort. *Say it before he does it. He hates that.* | Can only be played when you have Read the round. Gain 1 Effort and draw 1 card. |
+| Goad | trick | 1 | **Goad** the enemy. The enemy deals 6 less damage this round. Draw 1 card. *His mother, his lord, his sword arm. Pick one.* | Costs 0 in place of 1. |
+| Half a Step | guard | 0 | Gain 4 Guard. **Read**: gain 8 instead. *Half a step is enough, if it is the right half.* | Gain 5 Guard. **Read**: gain 10 instead. |
+| Call It | trick | 0 | Gain 4 Guard. **Read**: gain 1 Effort instead. *Say it before he does it. He hates that.* | Gain 6 Guard. **Read**: gain 1 Effort instead and draw 1 card. |
 | Step Inside the Swing | attack | 1 | Deal 9. If the enemy shows a **Wind-up** card, deal 18 instead. *A big swing has a quiet place in the middle.* | **Held**. Deal 9. If the enemy shows a **Wind-up** card, deal 18 instead. |
-| **Not Yet** ◆ † | trick | 1 | 1 card the enemy shows is put back on top of the enemy’s deck. The enemy plays that card next round, and the card is **Known**. *He will do it. Only not when he meant to.* | Costs 0 in place of 1. |
-| The Measure of Him † | attack | 1 | Deal 6, and 2 more for each different card of this enemy that is **Known** (up to 10 more). *Reach, temper, bad knee. You have his sum.* | Deal 8, and 2 more for each different card of this enemy that is **Known** (up to 12 more). |
+| **Not Yet** ◆ | trick | 1 | The enemy’s attack with the highest damage is put off to next round, where it takes the place of another card. If the enemy shows no attack, draw 2 cards. *He will do it. Only not when he meant to.* | **Held**. The enemy’s attack with the highest damage is put off to next round, where it takes the place of another card. If the enemy shows no attack, draw 2 cards. |
+| The Measure of Him | attack | 1 | Deal 7, and 2 more for each different card of this enemy that is **Known** (up to 10 more). *Reach, temper, bad knee. You have his sum.* | Deal 9, and 2 more for each different card of this enemy that is **Known** (up to 12 more). |
 
 **Rare** (4)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | Wrong-Foot | trick | 1 | **Once in a fight**. The enemy is **Stalled** this round. *He steps where you were going to be. You are not.* | Costs 0 in place of 1. |
-| By Heart † | trick | 1 | **Once in a fight**. For the rest of the fight you have 1 more Effort in every round you have Read. *You could say his part along with him.* | Costs 0 in place of 1. |
+| By Heart | trick | 1 | **Once in a fight**. For the rest of the fight, you begin each round you have **Read** with 1 more Effort. *You could say his part along with him.* | Costs 0 in place of 1. |
 | Three Moves Ahead | guard | 2 | Gain 18 Guard. Next round you have 1 more Effort and draw 1 more card. *This round is settled. You are fighting the next.* | Gain 22 Guard. Next round you have 1 more Effort and draw 1 more card. |
-| The Gap in the Pattern † | attack | 1 | Deal 10. **Read**: deal 20 instead, and this attack ignores Guard and **Armour**. *He does it every third stroke. Everyone does something.* | Deal 12. **Read**: deal 24 instead, and this attack ignores Guard and **Armour**. |
+| The Gap in the Pattern | attack | 1 | Deal 10. **Read**: deal 18 instead, and this attack ignores Guard and **Armour**. *He does it every third stroke. Everyone does something.* | Deal 12. **Read**: deal 22 instead, and this attack ignores Guard and **Armour**. |
 
 **Legendary** (2)
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| **I Know How This Ends** ◆ † | trick | 1 | **Once in a fight**. Choose 1 **Known** card of this enemy. That card is removed from the enemy’s deck for the rest of the fight. *You have read this one. The ending is weak.* | **Once in a fight**. Choose 1 **Known** card of this enemy. That card is removed from the enemy’s deck for the rest of the fight, and from the deck of every enemy of the same kind you meet in this run. |
-| An Open Book † | trick | 0 | **Once in a fight**. For the rest of the fight, you see the cards the enemy will play next round as well as this round, and every card the enemy shows is **Known**. *Large print. Short words.* | **Once in a fight**. Begins every fight in your hand. For the rest of the fight, you see the cards the enemy will play next round as well as this round, and every card the enemy shows is **Known**. |
+| **I Know How This Ends** ◆ | trick | 1 | **Once in a fight**. For the rest of the fight, the enemy deals 6 less damage in each round you have **Read**. *You have read this one. The ending is weak.* | **Once in a fight**. For the rest of the fight, the enemy deals 9 less damage in each round you have **Read**. |
+| An Open Book | trick | 0 | **Once in a fight**. For the rest of the fight, you see the cards the enemy will play next round, and you have **Read** every round. *Large print. Short words.* | **Once in a fight**. Begins every fight in your hand. For the rest of the fight, you see the cards the enemy will play next round, and you have **Read** every round. |
 
-- *Goad.* You choose which blow comes. It is still a blow.
-- *Not Yet.* It skips nothing: the card is owed. But next round is Read, and you chose which round to take it in.
+- *Goad.* You choose that a blow comes, and are paid for it. It is still a blow.
+- *Not Yet.* The card is owed, and it is Known when it comes. The Mindless cannot be put off.
 - *Wrong-Foot.* The Mindless cannot be wrong-footed.
 
 ## Plain steel
@@ -1043,14 +1042,14 @@ Cannot be played. When you draw this card, gain 2 Effort and lose 2 Health. *It 
 - Where it comes from: A deed: sit down and eat at the table of a barrow lord when the place’s last boss offers a place at it, in place of fighting for the spoils.
 - Five Effort and four cards, on the rounds it comes, and two Health each time. It makes the next round Raw. The only mythic the engine can run today.
 
-**The Black Ledger** † · trick · cost 0
+**The Black Ledger** · trick · cost 0
 
 Take any card from your draw pile into your hand. A Debt is added to your deck for the rest of the run. *Whatever you need. The interest is the same.*
 
 - Upgraded: Take any card from your draw pile or your discard pile into your hand. A Debt is added to your deck for the rest of the run.
 - Where it comes from: A kind of place: the strongroom of a counting-house or a tollkeeper’s hall, taken from its last boss when you ruin him in place of robbing him.
 
-**Absolution Bought** † · trick · cost 1
+**Absolution Bought** · trick · cost 1
 
 **Once in a fight**. For the rest of the fight, **Foul** cards do not break your **Oaths**, and you lose 2 Health each time you play a **Foul** card. *Signed, sealed, and priced by the sin.*
 
@@ -1065,11 +1064,11 @@ Until the fight ends, this card is a copy of the last card the enemy played, as 
 - Upgraded: Until the fight ends, this card is a copy of any **Known** card of this enemy, as a card of your own.
 - Where it comes from: A kind of boss: taken from a thing that wears other people, in a mummers’ hall or a plague house, when it is slain and not let go.
 
-**The Thirteenth Hour** † · trick · cost 0
+**The Thirteenth Hour** · trick · cost 0
 
-**Once in a fight**. You take another round now, before the enemy’s cards take effect. Draw a new hand and get your Effort again. Your maximum Health is 1 lower for the rest of the run. *The bell has twelve strokes. You have heard one more.*
+**Once in a fight**. Discard your hand and draw 5 cards. Gain 3 Effort. Your maximum Health is 1 lower for the rest of the run. *The bell has twelve strokes. You have heard one more.*
 
-- Upgraded: **Once in a fight**. You take another round now, before the enemy’s cards take effect. Draw a new hand, get your Effort again, and keep your Guard. Your maximum Health is 1 lower for the rest of the run.
+- Upgraded: **Once in a fight**. Discard your hand and draw 6 cards. Gain 4 Effort. Your maximum Health is 1 lower for the rest of the run.
 - Where it comes from: A deed: ring the cracked bell at the top of a drowned or ruined church, which every sign in the place tells you not to do.
 
 **The Sin-Eater’s Bread** ◆ † · trick · cost 0
@@ -1088,11 +1087,11 @@ A Burden in your hand is set aside until the fight ends. Gain 1 Effort and draw 
 - Where it comes from: A kind of place: the last lit shrine in a barrow or a crypt, taken from the altar after its boss, in place of the place’s relic.
 - Thirty Health, in a game where Health does not come back. Then a Dread that never leaves.
 
-**Borrowed Time** † · trick · cost —
+**Borrowed Time** · trick · cost —
 
-Cannot be played. **Once in a fight**, wherever this card is, if you would die you stay at 1 Health instead. Each time this happens, your maximum Health is 3 lower for the rest of the run. *The ferryman can wait. He has said so.*
+Cannot be played. **Once in a fight**, wherever this card is, a loss that would kill you leaves you at 1 Health instead. Your maximum Health is then 3 lower for the rest of the run. *The ferryman can wait. He has said so.*
 
-- Upgraded: Cannot be played. **Once in a fight**, wherever this card is, if you would die you stay at 1 Health instead. Each time this happens, your maximum Health is 2 lower for the rest of the run.
+- Upgraded: Cannot be played. **Once in a fight**, wherever this card is, a loss that would kill you leaves you at 1 Health instead. Your maximum Health is then 2 lower for the rest of the run.
 - Where it comes from: A deed: die. The first time you fall in a run, the ferryman offers it once, in place of the end.
 
 **The Old Master’s Hand** † · trick · cost 1
@@ -1102,11 +1101,11 @@ Cannot be played. **Once in a fight**, wherever this card is, if you would die y
 - Upgraded: Costs 0 in place of 1.
 - Where it comes from: A deed: beat a fencing-master in a bout without losing Health, and then sit with him until he dies.
 
-**The Book of Names** † · trick · cost 0
+**The Book of Names** · trick · cost 0
 
-**Held**. Every card in this enemy’s deck is **Known**, and the enemy plays 1 card fewer this round. Every enemy you meet after taking this card has 4 more Health. *Yours is in it too. Everyone’s is.*
+**Once in a fight**. **Held**. Every card of this enemy is **Known**, and the enemy’s attack with the highest damage is not played this round. While this card is in your deck, every enemy has 4 more Health. *Yours is in it too. Everyone’s is.*
 
-- Upgraded: **Held**. Every card in this enemy’s deck is **Known**. The enemy plays 1 card fewer this round and is **Weakened** this round. Every enemy you meet after taking this card has 4 more Health.
+- Upgraded: **Held**. Every card of this enemy is **Known**, and the enemy’s attack with the highest damage is not played this round. While this card is in your deck, every enemy has 4 more Health.
 - Where it comes from: A kind of boss: the register of an inquisitor or a witchfinder, taken from his table when he is beaten.
 
 **The Lost Banner** † · companion · cost 2
@@ -1116,11 +1115,11 @@ Cannot be played. **Once in a fight**, wherever this card is, if you would die y
 - Upgraded: **Once in a fight**. Play every Companion card in your hand, your draw pile, and your discard pile at no cost. While this card is in your deck, the attacks of soldiers and deserters deal 2 more damage.
 - Where it comes from: A kind of place: carried out of a battlefield or a fallen keep past its boss. Giving it back to its lord ends it, for a legendary of your choosing.
 
-**The Notched Block** † · attack · cost 1
+**The Notched Block** · attack · cost 1
 
-Deal 4, and 2 more for each different kind of enemy you have slain in this run. Each enemy that broke or fled lowers this damage by 4 for the rest of the run. *A notch for each. The block is running out of edge.*
+Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that broke in this run counts as 1 fewer. *A notch for each. The block is running out of edge.*
 
-- Upgraded: Deal 4, and 2 more for each different kind of enemy you have slain in this run. This attack ignores Guard and **Armour**. Each enemy that broke or fled lowers this damage by 4 for the rest of the run.
+- Upgraded: Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that broke in this run counts as 1 fewer. This attack ignores Guard and **Armour**.
 - Where it comes from: A deed: slay three bosses in a row and spare nothing in their places. The headsman’s block is waiting at the third.
 - It grows only by killing, in a game that pays you to let men yield.
 
@@ -1167,7 +1166,7 @@ In your deck while you carry the gear, keep the follower or have the trait, and 
 | Rub the Foot † | Hare’s Foot (charm) | common | trick | 0 | **Once in a fight**. Discard your hand and draw the same number of cards. This costs no Nerve. | **Once in a fight**. Discard your hand and draw the same number of cards. This costs no Nerve, and every **Thrown** effect happens. |
 | Kiss the Knuckle | Saint’s Knuckle (charm) | uncommon | trick | 0 | **Once in a fight**. Up to 3 Dread in your hand are set aside until the fight ends. *A finger bone, worn smooth by frightened lips.* | **Once in a fight**. Up to 3 Dread in your hand are set aside until the fight ends. Draw 1 card. |
 | The Crown Speaks | The Pale Crown (charm) | legendary | trick | 0 | **Once in a fight**. The enemy gains 14 **Fear**. A Dread is added to your discard pile for this fight. *It speaks. You are only where it stands.* | **Once in a fight**. The enemy gains 14 **Fear**. |
-| Raise the Lantern † | Horn Lantern (pack) | uncommon | trick | 0 | **Once in a fight**. For the rest of the fight, you also see the cards the enemy will play next round. This round, Bodiless enemies take full damage from your attacks. *Light enough to see what is coming. No more.* | **Once in a fight**. For the rest of the fight, you also see the cards the enemy will play next round, and Bodiless enemies take full damage from your attacks. |
+| Raise the Lantern | Horn Lantern (pack) | uncommon | trick | 0 | **Once in a fight**. For the rest of the fight, you see the cards the enemy will play next round. This round, Bodiless enemies take full damage from your attacks. *Light enough to see what is coming. No more.* | **Once in a fight**. For the rest of the fight, you see the cards the enemy will play next round. This round, Bodiless enemies take full damage from your attacks. Draw 1 card. |
 | Tangle | Rope and Irons (pack) | common | trick | 1 | **Once in a fight**. The enemy deals 6 less damage this round and next round. | Costs 0 in place of 1. |
 | Find the Gap | Thief’s Picks (pack) | common | attack | 1 | Deal 7. This attack ignores **Armour**. | Deal 7. This attack ignores Guard and **Armour**. |
 | Wave the Seal † | Forged Seal (pack) | uncommon | trick | 0 | **Once in a fight**. Can only be played against an enemy that serves a lord. The enemy is **Stalled** this round. *The wax is real. The rest is confidence.* | **Once in a fight**. Can only be played against an enemy that serves a lord. The enemy is **Stalled** this round, and you draw 1 card. |
@@ -1181,10 +1180,10 @@ In your deck while you carry the gear, keep the follower or have the trait, and 
 | Fire-Pot | A pot of pitch in the pack | rare | attack | 1 | **Used up**. Deal 16, and 4 more for each member of the enemy’s band still standing (up to 24 more). A single enemy counts as 1 member. This attack ignores Guard. *Pitch, a rag, and somebody else’s thatch.* | **Used up**. Deal 20, and 5 more for each member of the enemy’s band still standing (up to 30 more). A single enemy counts as 1 member. This attack ignores Guard. |
 | Strong Spirits | A flask in the pack | common | trick | 0 | **Used up**. Gain 2 Effort. Next round you draw 1 card fewer. | **Used up**. Gain 2 Effort. |
 | **Earn It** ◆ | For Hire | uncommon | attack | 1 | Deal 9, and 1 more for each 5 coin you have (up to 6 more). *A full purse steadies the hand. So does an empty one, differently.* | Deal 9, and 1 more for each 4 coin you have (up to 8 more). |
-| I Saw This † | The Sight | uncommon | trick | 0 | **Once in a fight**. For the rest of the fight, you also see the cards the enemy will play next round. Draw 1 card. *She has watched this before, from further off.* | **Once in a fight**. For the rest of the fight, you also see the cards the enemy will play next round. Draw 2 cards. |
+| I Saw This | The Sight | uncommon | trick | 0 | **Once in a fight**. For the rest of the fight, you see the cards the enemy will play next round. Draw 1 card. *She has watched this before, from further off.* | **Once in a fight**. For the rest of the fight, you see the cards the enemy will play next round. Draw 2 cards. |
 | Show the Brand | Branded | uncommon | trick | 0 | **Once in a fight**. The enemy gains 8 **Fear**. *They burned it in so that everyone would know. Everyone does.* | **Once in a fight**. The enemy gains 8 **Fear** and is **Weakened** this round. |
 | Barrow-Chill | Barrow-touched | uncommon | curse | 1 | The enemy gains 3 **Hex**. If you have a Dread in your hand, the enemy gains 6 **Hex** instead. *Something cold came home with you.* | The enemy gains 4 **Hex**. If you have a Dread in your hand, the enemy gains 7 **Hex** instead. |
-| Seen Worse | Scarred | uncommon | guard | 0 | Can only be played if the enemy shows an attack that deals 15 or more. Gain 12 Guard. *This? This is not the worst one.* | Can only be played if the enemy shows an attack that deals 12 or more. Gain 12 Guard. |
+| Seen Worse | Scarred | uncommon | guard | 0 | Gain 4 Guard. If the enemy shows an attack that deals 12 or more, gain 12 Guard instead. *This? This is not the worst one.* | Gain 5 Guard. If the enemy shows an attack that deals 10 or more, gain 14 Guard instead. |
 | What Is Owed | Pact-bound | rare | curse | 0 | **Once in a fight**. **Blood** 3. Double the enemy’s **Hex**. *The debt is real. So is the lender.* | **Once in a fight**. **Blood** 2. Double the enemy’s **Hex**. |
 | By My Oath | Oathbound | uncommon | guard | 1 | **Oath**. Gain 8 Guard, and 2 more for each **Oath** in your deck (up to 10 more). *The lord is dead. The oath did not notice.* | **Oath**. Gain 10 Guard, and 2 more for each **Oath** in your deck (up to 12 more). |
 | The Hood | The Hood | uncommon | trick | 0 | The enemy gains 4 **Fear**. Your next attack this round deals 4 more damage. *Nobody has ever asked him to take it off.* | The enemy gains 4 **Fear**. Your next attack this round deals 4 more damage. Draw 1 card. |
@@ -1211,7 +1210,7 @@ No rarity and no upgrade. Each takes a place in the hand.
 | Dread | — | Cannot be played. This card is removed from your deck when the fight ends. | Gone when the fight ends. Unshaken, Cast Out and a saint’s knuckle put it out sooner. |
 | Grave-Rot | — | Cannot be played. If this card is in your hand when the round ends, lose 1 Health. | An infirmary cures it. |
 | Fen-Water | — | Cannot be played. When you draw this card, the next Guard card you play this round gives 4 less Guard. | A night by a fire. |
-| A Promise | — | Cannot be played. When you keep the promise, this card becomes the card that the errand pays. If you break the promise, this card becomes a Broken Oath. | Keep the promise. Nothing else lifts it, and breaking it makes it a Broken Oath. |
+| A Promise | — | Cannot be played. When you draw this card, gain 2 Guard. When you keep the promise, this card becomes the card that the errand pays. If you break the promise, this card becomes a Broken Oath. | Keep the promise. Nothing else lifts it, and breaking it makes it a Broken Oath. |
 | Evil Luck | — | Cannot be played. When you draw this card, there is an even chance that you have 1 less Effort this round. | A hedge-witch, for a price. |
 | Shame | — | Cannot be played. This card is removed from your deck when you next win a fight in which you could have yielded. | Win a fight you could have yielded. |
 | Caltrops Underfoot | 1 | When you draw this card, lose 2 Health. You can play this card for 1 Effort. Then it is set aside until the fight ends. | Gone when the fight ends. |
@@ -1238,7 +1237,7 @@ Eight starting characters. Each opens two schools and starts with seven plain ca
 
 - Opens: The Evil Eye and The Reader.
 - Starts with: 3 Strike, 4 Guard, Murmur, The Tell, I Saw This. Its own card is I Saw This, from the trait The Sight.
-- Bad at: Weak against: short fights and fights with a limit of rounds. This character has Might 0, so attacks deal only their printed damage. Hex needs several rounds to work, and this character has only 20 Health to last them. No enemy card is Known the first time this character meets an enemy.
+- Bad at: Weak against: short fights and fights with a limit of rounds. This character has Might 0, so attacks deal only their printed damage. Hex needs several rounds to work, and this character has only 20 Health to last them. In the first rounds against a new enemy no card is Known, so Read effects do not happen.
 
 **The Deserter.** *He left before the end. So he saw the end coming.* Figure `deserter`. Body 24, coin 6. Might 3, Finesse 2, Wits 1, Will 2, Presence 2.
 
@@ -1327,7 +1326,7 @@ Shares are for each card shown, in a hundred. Each offer that shows no rare adds
 
 - `debt_r`: It was the revised Debt, kept beside the old one for comparison. The revision is now the Debt. Replaced by `debt`.
 
-Every other id of the first pass is still a card. Against the first pass’s 218 cards: 9 are unchanged, 18 keep their words with new numbers or a new price, 190 are rewritten, 1 dropped; 14 of them changed home. Of the 36 cards of the game, 25 keep their home and 11 moved.
+Every other id of the first pass is still a card. Against the first pass’s 218 cards: 9 are unchanged, 17 keep their words with new numbers or a new price, 191 are rewritten, 1 dropped; 14 of them changed home. Of the 36 cards of the game, 25 keep their home and 11 moved.
 
 Changed home: `finishit` to common, `bind` to common, `slip` to common, `sleight` to common, `inandout` to common, `squire` to bound, `surgeon` to bound, `fool` to bound, `bannerman` to bound, `bowgirl` to bound, `ox` to bound, `lightfingers` to bound, `herbwife` to bound, `unshaken` to common, `sunder` to common, `bide` to heavy, `feint` to common, `quick` to common, `rally` to common, `drain` to blood, `bones` to nerve, `hound` to bound, `hired` to bound, `pilgrim` to bound, `foundling` to bound.
 
@@ -1338,87 +1337,41 @@ The engine’s name for a broken Oath is `broken`; here it is `brokenoath`. `ALI
 - The character’s bonus is added to every hit (the engine does it so). Cards with many hits are priced low for it, but Needlework with Might 4 and Grudge is 4 hits of 9. Armour is the only brake. If quick hands win too easily, add the bonus once a card and raise their numbers.
 - Open means “shows no attack”. Against an enemy that plays two or three cards a round that is seldom true, and the Knife in the Dark shrinks to cheap Foul cards. The other reading, “shows any card that is not an attack”, would make Open common. It needs play to choose.
 - Unmarked is last round’s news: the enemy attacked and took none of your Health. It runs in the engine as it stands, but it is never true in the first round or after a round with no blow in it. The first idea, “your Guard covers all he shows this round”, is the better word and needs one engine question.
-- The Reader is mostly `wants`: 13 of its 20 cards wait on one question (`read`) and a few small effects. It is the school tied most closely to the hidden-deck rule, and the least ready to build.
+- The Reader runs since the third pass, on a softer Read (one Known card, not all). In a long fight Read is true in nearly every round from the fourth on, which is close to the word that is always true. If it plays flat, ask for two Known cards, or let Known fade.
 - Rates moved the old staples: Hew 18 to 20, Cleave 25 to 28, Hold Fast 16 to 20, Fell 36 to 42, and Lunge from an uncommon 10 to a common 9. Enemy decks that hold these cards by id will hit harder or softer than their writer meant.
 - Kept Guard: Lower Nothing, Shield-Oath, Sanctuary and The Wall Remembers. Each is one round or one copy, but a Wall and Oath deck can hold all four.
-- Doublers: Blight (rare) and What Is Owed (Bound to the Pact). Either is fair. Both in one deck is 4 Hex made 16 for two cards. One copy of Blight in a run is the cheap fix.
+- Doublers: Blight has a ceiling of 10 more since the third pass. What Is Owed (Bound to the Pact) still doubles without one, and has no trait in the game yet. Give it the same ceiling when it comes.
 - Coat the Blade gives 2 Hex a hit. With Needlework that is 8 Hex for 2 Effort and two uncommons. It may need to be 1.
 - The Terror against the Dead and the Fearless: eight of its twenty cards do something else as well, and What the Dead Remember is rare. A crypt may still be a place a Fear character should not enter, which is a fair thing for a place to be.
 - The Company depends on drawing a companion’s card. It has six hands of its own, Whistle, Double Pay and Hold the Line to find them; if Order is still off more than half the time, Camp Follower should cost nothing and draw.
 - Will has no card type of its own. It feeds Nerve, and three schools lean on it (the Sworn Sword, the Penitent, Cold Nerve) without Will making any of their numbers bigger. A rule such as “every 2 Will adds 1 to Oath and Litany cards” would fix that and is not mine to make.
-- Legendaries: 9 of 26 carry `wants`, and 12 of the 13 mythics. Each school has at least one legendary the engine runs today.
+- Every legendary runs since the third pass, and 7 of the 13 mythics. No deed in the world hands a mythic out yet, and no offer reaches tier 4. The other six ask for rules of the run (mending closed, upgrading closed, followers barred), for a counter on one card, or for a copy of an enemy’s card.
 - An upgrade that only adds `wants` (The Knife in the Dark+) leaves a card whose plain form runs and whose upgraded form does not. The build has to treat `up.wants` as “no upgrade yet”.
 - Healing: Second Wind, Miserere, Drain, Feed on It, Lay On Hands, the Pilgrim and the Barber-Surgeon. The Pilgrim heals each time she is drawn and Presence adds to it. She may be the strongest follower in a long run.
-- Held Blow and Vigil grow without a ceiling while held. The ninth round’s Weariness is the only brake.
-- The Crone’s own card, I Saw This, waits on the engine (a power for seeing the next round). Until it has one she starts a card short; of the eight origins she is the only one whose own card does not run.
+- Vigil grows without a ceiling while held. The ninth round’s Weariness is the only brake. Held Blow has a ceiling since the third pass.
 - The numbers are from a table and arithmetic, not from play. The engine has played every card that has effects once, plain and upgraded, against four test enemies, which shows that they run and not that they are fair.
 
 ## What the checks say
 
 Counts by school and tier (common / uncommon / rare / legendary): heavy 8/6/4/2, quick 8/6/5/2, curse 8/8/4/2, blood 8/6/6/2, faith 8/6/4/2, nerve 8/6/4/2, counter 8/6/4/2, bleed 8/6/4/2, fear 8/6/4/2, company 8/6/4/2, oath 8/6/4/2, foul 8/6/4/2, tempo 8/6/4/2. Plain steel 16/10/4. Bound 11/34/5/2. Mythic 13. Burdens 19.
 
-Upgrades that change numbers only: 128 of 362 (35%). Free cards among those offered: 67 of 295. Marked best: 37.
+Upgrades that change numbers only: 131 of 362 (36%). Free cards among those offered: 67 of 295. Marked best: 37.
 
-Engine: 338 cards carry `fx`, 43 carry `wants`. Every effect, question and counter named exists in play/game/fight.js, and 2604 trial plays (each card, plain and upgraded, against four kinds of enemy) ran with 0 errors.
+Engine: 371 cards carry `fx`, 10 carry `wants`. Every effect, question and counter named exists in play/game/fight.js, and 2864 trial plays (each card, plain and upgraded, against four kinds of enemy) ran with 0 errors.
 
-**Failing:**
-
-- Text and fx that disagree on a number:
-  - unshaken+: the text says 3 and the effects do not
-  - eye+: the text says 2 and the effects do not
-  - penance: the text says 3 and the effects do not
-  - penance+: the text says 3 and the effects do not
-  - wholeoffice: the text says 2 and the effects do not
-  - wholeoffice+: the text says 2 and the effects do not
-  - deadonfeet+: the text says 3 and the effects do not
-  - sig_knuckle: the text says 3 and the effects do not
-  - sig_knuckle+: the text says 3 and the effects do not
-  - wound: the text says 1 and the effects do not
+Nothing fails.
 
 ### What the engine would need
 
-43 entries. Several share one need: the question `read` unlocks 6 cards.
+10 entries. Several share one need: the question `read` unlocks 0 cards.
 
-- everything (heavy): A cost of “all Effort left, at least 2”, and a counter for the Effort a card was paid.
-- saidthrice (curse): A power that makes the enemy’s Hex be taken twice each round.
-- steeled (nerve): An optional price of 1 Nerve, asked as the card is played, and a question for whether it was paid.
-- stillwater (nerve): A power that runs each Unplayed effect a second time.
-- butchersbill (bleed): A power that makes Bleed fall by n when it pays, in place of halving.
-- olddead (fear): A power that lets Fear land on the Dead and the Fearless.
-- lettell (fear): Fear carried from a broken enemy into the next fight. The fight’s setup already takes a starting Fear; the run has to store it.
-- onmyword (company): A flag that makes the next card of one type run its effects twice.
-- knowwork (company): A power like `firstAttack`, for the first companion’s card of each round.
-- spendthem (company): An effect that puts a card of a given type, chosen from the hand, out of the fight (`toss` takes an id only).
-- colours (company): A power that runs a small effect each time a companion’s card is played.
-- diefor (company): The same toss-by-type as Spend Them; the upgrade wants a card that comes back after two rounds.
-- sizeup (tempo): An effect that shows the top n cards of the enemy’s deck and marks them seen.
-- anticipate (tempo): A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).
-- seenbefore (tempo): A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).
-- watchfeet (tempo): A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).
-- goad (tempo): Goad: one shown card that is not an attack goes back on the enemy’s deck and its next attack card is played in its place.
-- halfstep (tempo): A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).
-- callit (tempo): A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).
-- notyet (tempo): An effect that puts one shown enemy card, chosen by the player, back on top of its deck.
-- measure (tempo): A counter `known`: how many different cards of this enemy have been seen.
-- byheart (tempo): A power that gives 1 Effort at the start of each round whose shown cards were all seen before.
-- gapinpattern (tempo): A question `read`: every card the enemy shows this round was already seen from this enemy before the round began (the engine keeps `S.seen` for the hidden decks; the question has to look at it before this round’s cards are added).
-- howitends (tempo): An effect that removes a chosen, seen card from the enemy’s deck; the upgrade wants the run to remember it for that kind of enemy.
-- openbook (tempo): A power that shows next round’s enemy cards (the engine has `foresee` as a fight term) and makes `read` true; the upgrade wants a card that starts in the first hand.
-- blackledger (mythic): A choice of any card from the draw pile (`fetch` takes a type only); the Debt is `burden debt lasting`.
-- absolution (mythic): A power that stops Foul cards breaking Oaths and takes n Health for each Foul card played; the upgrade wants a card that starts in the first hand.
 - borrowedface (mythic): A card that becomes the player’s version (the Trophy) of an enemy card for the rest of the fight.
-- thirteenth (mythic): An extra player round before the enemy’s cards resolve, and a lasting cut to maximum Health.
 - sineater (mythic): A toss of any burden from the hand, and a rule of the run that forbids mending while the card is held.
 - lastcandle (mythic): A counter on one card that lasts across fights, and a card that turns into another when the counter runs out.
-- borrowedtime (mythic): A deck-wide rule (the turn key `spared` on every round until used) and a lasting cut to maximum Health.
 - oldmaster (mythic): A power that plays every card as its `up` form, and a rule of the run that closes the smith, the shrine and the witch to you.
-- bookofnames (mythic): An effect that marks a whole enemy deck seen and cuts its pace for a round; the price is the fight term `extraBody` on every later fight.
 - lostbanner (mythic): An effect that plays every card of one type from the hand and the draw pile for nothing; the price is the fight term `extraHit` against soldiery.
-- notchedblock (mythic): Two counters of the run: kinds of enemy slain, and enemies spared.
 - bloodsilver (mythic): A card that asks for an amount of coin and a choice, and two rules of the run: double spoils in coin, no followers.
 - sig_hammer (bound): An effect that lowers the enemy’s Armour.
 - sig_hare (bound): The Nerve action as an effect that spends no Nerve (and, for the upgrade, runs `thrown`).
-- sig_lantern (bound): A power for `foresee` (it exists as a fight term only); the rest is `turn blessed`.
 - sig_seal (bound): A question on the enemy’s kind (it serves a lord); the effect is `stall`.
 - use_smoke (bound): An effect that ends the fight as a flight.
-- tr_sight (bound): A power for `foresee` (it exists as a fight term only).

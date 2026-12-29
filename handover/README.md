@@ -23,7 +23,7 @@ The designer answered the open decisions. These replace what the notes below say
 - **Card pictures show the action** the name says. The designer sorts out bad pictures and paints them again; prompts of the bad ones are rewritten first.
 - **Premise and the world's name are open.** Options given to the designer: old bargains (recommended), a great dying, a power that left, the long winter; names Swere, Ermengrund, the Fold, the Long Acre. Premise-bound lore lines in cards wait for the answer.
 
-In work on that day: difficulty by land grade and by deeds, 8 to 10 start places with 3 offered per run, and the camp sheet (files under `play/game/`); the judging of all painted pictures and new prompts for the bad ones (files under `art/studio/data/`). Still to do after these: painted pictures for the 105 enemy cards that show placeholders (list them in `art/studio/data/make-assets.js`, share the picture where an enemy plays a card the player also has).
+Done since: difficulty by land grade and by deeds, 10 start places with 3 offered per run, and the camp sheet (section "Difficulty, starts, and camp" below). In work on that day: the judging of all painted pictures and new prompts for the bad ones (files under `art/studio/data/`). Still to do after these: painted pictures for the 105 enemy cards that show placeholders (list them in `art/studio/data/make-assets.js`, share the picture where an enemy plays a card the player also has).
 
 ## Requests of 2026-12-29, second round
 
@@ -105,9 +105,22 @@ The follow-ups are done as well (4586cfc): seven enemies answer a round of five 
 
 **0.3, spare pictures** (done). A picture can be set aside as a spare, given to another card, or flagged "Make a card for this picture". Spares and their notes sync through git: `art/spare/<class>/<for-id>__<seed>` and the list `art/spare/spares.json` (every field is described in `art/studio/README.md`). After a sync, read that list: answer each `makeCard` wish by writing into `suggestions` (an existing card with a reason, or a new card with its rules), and touch no other field.
 
+## Difficulty, starts, and camp (done)
+
+The rules with all numbers stand in `play/game/MAP.md`: "How hard a fight is", "Where a run begins", "Camp". In short:
+
+- Each of the 82 lands has a grade, the same in every run: Quiet (26), Dangerous (34), Deadly (22), written by hand and by name in `HAND[14].grades` of `play/game/make-world.js`. Picture: `design/world/maps/grades.png`. After a change: `node play/game/make-world.js`, then `node design/world/make-maps.js grades`.
+- Enemies grow with what the player does (`GROWTH` in `run.js`), never with days. Boards change after every 3 won fights. No text names an interval or gives a reason in the story.
+- 10 places to begin (`HAND[14].starts`, land and town; the site is found by `startBy`), 3 offered on the title.
+- The camp is one sheet with a stated chance of an attack (`CAMP` in `run.js`).
+- **The northern seats.** The cause of 0 to 5% for the Sworn and the Penitent was damage that Guard could not stop and that grew by 1 with each level: the Barrow-King's Tribute dealt it to everybody with fewer than 6 coin, and the Bone-Saint in 2 rounds of 3. The Sellsword only won because he kills in 3 rounds. Both now strike with blows that Guard stops. With the decks the bot really has after 12 won fights (level 9 in a Deadly land) it wins, in % for Sworn, Sellsword, Penitent: Barrow-King 48, 67, 29; Bone-Saint 17, 41, 20; Jarl 28, 41, 26. Tables: `node design/cards/make-foes.js` writes `design/cards/foes.md`.
+- Still a wall, for all three heroes alike: the Last Lord (Iron Ring, Cinder Barrows, in the south) with 0 to 7%, and the Mute with 2 to 23%. Not touched.
+- Tools: `node play/game/sim.js <runs>` plays whole runs. The bot camps below 60% Health where the risk is 35% or less, and enters a Deadly land only while hale and after 4 levels of growth (`CAMPS`, `WARY`). It never yields, so its share of deaths in camp is higher than a player's.
+- Open: with days free of cost, a player who holds no promise can walk back to an inn after every fight, for coin alone. If that proves dull, inns could ask more with each stay.
+- Saves of version 2 are refused like those of version 1, and the title says so.
+
 ## Map follow-ups
 
-- **Balance of the far seats** (a decision for the designer): enemies grow 1 level every 12 days, so the northern seats are met at level 11 to 17. The plain test bot wins 0 to 5 % there with the Sworn and the Penitent, 70 to 88 % with the Sellsword. Near the starts every seat is fair (77 to 100 %). The bots are only a rough stand-in for a grown deck.
 - **A realm fields its own people** (done). About 1 ordinary fight in 3, and 1 stronger enemy in 3, inside a realm is from its list; the realm's tooltip and the site panel say so with the names. Lists and rules: `play/game/MAP.md`, "The people of a realm". The build has no ordinary witch-hunter for the See of Greymouth; the Witchfinder is a boss and holds pilgrim-road seats.
 - **Rival realms** (done). A kept promise raises Favour with one realm by 1 and lowers it with each rival by 1, never below −1. Six pairs, after `LORE.md` appendix B1.
 - **More bosses** (done). 32 bosses are in the build, 16 with a fixed seat; 15 share the 63 free seats. New: the Champion of the Lists, the Headsman, the Creditor, the Witchfinder, the Host, the Hollow King, the Fallen Paladin, and with fixed seats Wigmund (Oakgarth) and Waltheof (the Iron Ring); the Black Fletcher is an ordinary enemy. Still only in the catalogue: `pilgrimage` and `bog-witch` (their seats are named in `HAND`), and the others with a `wants` line in `foes.js`.
@@ -116,7 +129,6 @@ The follow-ups are done as well (4586cfc): seven enemies answer a round of five 
 - On the fight screen an enemy without a finished picture has its name on one line, and a name of more than about 30 letters is cut off there. With a finished picture the name wraps. For that reason the build says “Ordgar, Champion of the Lists” and not “Ordgar of Ormbrook, Champion of the Lists”; the long name can go in once the picture is there.
 - After a name on the map changes: `node design/world/make-concordance.js`, then `node design/world/make-maps.js realms` and `lands`.
 - Followers without a pixel figure; generator extras; balance (the test bot dies in 8 of 8 runs).
-- Camping costs only 2 days. The designer asked whether it has a downside. Proposal: errand deadlines make days matter; if that is not enough, supplies.
 - Ideas shown to the designer and not yet judged: a world that visibly declines on the map, a chronicle kept between runs, lords as givers of errands (opposed realms are built), trade, followers sent on errands, a holding.
 
 ## Gathered small notes

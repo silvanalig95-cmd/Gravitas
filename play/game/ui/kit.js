@@ -50,6 +50,13 @@ const ICONS = {
   's-faith': F('M6.95 1.7a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM9.89 2.65a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM4.01 2.65a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM11.71 5.15a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM2.19 5.15a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM11.71 8.25a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM2.19 8.25a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM9.89 10.75a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0ZM4.01 10.75a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0Z', 'M7.4 11.2h1.2v1.4h1.2v1.2H8.6v1.6H7.4v-1.6H6.2v-1.2h1.2Z'),
   's-blood': F('M2 8.6H14A6 6 0 0 1 2 8.6Z', 'M5.5 14.2h5v1.2h-5Z', 'M8 .8C9 2.6 10.1 3.7 10.1 4.9A2.1 2.1 0 0 1 5.9 4.9C5.9 3.7 7 2.6 8 .8Z'),
   's-common': F('M2 14.5V7.5A6 6 0 0 1 14 7.5V14.5H10.8V7.5A2.8 2.8 0 0 0 5.2 7.5V14.5ZM3 8.2h1.2v1.2H3ZM3 11h1.2v1.2H3ZM11.8 8.2H13v1.2h-1.2ZM11.8 11H13v1.2h-1.2Z'),
+  's-heavy': F('M2.2 1H13.8V7.6H2.2ZM4.4 1.8V6.8H5.6V1.8ZM10.4 1.8V6.8H11.6V1.8Z', 'M7 7.6H9V15.2H7Z'),
+  's-curse': F(['M1.4 8C5 2.6 11 2.6 14.6 8 11 13.4 5 13.4 1.4 8Z', 1.5], ['M8 1.4C13.4 5 13.4 11 8 14.6 2.6 11 2.6 5 8 1.4Z', 1.5]),
+  's-bleed': F('M6.9 .8H9.1V5.2L13.2 2.6 8 10.6 2.8 2.6 6.9 5.2Z', 'M8 10.9C8.9 12 9.9 12.6 9.9 13.6A1.9 1.7 0 0 1 6.1 13.6C6.1 12.6 7.1 12 8 10.9Z'),
+  's-fear': F('M3.4 1.5H5V15H3.4Z', 'M3.4 1.5H13.2V3H3.4Z', 'M5 5.9L7.9 3H9.6L5 7.6Z', 'M10.8 3h1.2v2.6h-1.2Z', 'M11.4 5.2C13 6.6 14.3 8.3 14.3 10A2.9 2.9 0 0 1 8.5 10C8.5 8.3 9.8 6.6 11.4 5.2ZM11.4 7.6C10.6 8.4 10 9.2 10 10A1.4 1.4 0 0 0 12.8 10C12.8 9.2 12.2 8.4 11.4 7.6Z', 'M1.5 13.8H7V15H1.5Z'),
+  's-company': F('M7.2 .6H8.8V15.4H7.2Z', 'M1.8 2H14.2V3.6H1.8Z', 'M3 3.6H13V12L10.4 9.8 8 12 5.6 9.8 3 12Z'),
+  's-nerve': F('M.8 4.6H4.6V3H15.2V5.6C12.4 5.8 10.6 7 10.4 9L13 11.6V14H4V11.6L6.6 9C6.4 7.6 3.6 7.6 .8 4.6Z'),
+  's-tempo': F('M.8 3.4C3.4 2.4 5.8 2.6 7.4 3.8V14C5.8 12.8 3.4 12.6 .8 13.6ZM2.4 5.6V6.8C3.8 6.5 4.9 6.6 5.9 7V5.8C4.9 5.4 3.8 5.3 2.4 5.6ZM2.4 8.6V9.8C3.8 9.5 4.9 9.6 5.9 10V8.8C4.9 8.4 3.8 8.3 2.4 8.6Z', 'M15.2 3.4C12.6 2.4 10.2 2.6 8.6 3.8V14C10.2 12.8 12.6 12.6 15.2 13.6Z'),
   // the attributes
   might: F('M.8 1.4C1.4 3.6 3 4.6 5.4 4.6H10.6C13 4.6 14.6 3.6 15.2 1.4 16 5 14.2 7.4 11.6 7.6L10.4 12.2 9.8 14.8H6.2L5.6 12.2 4.4 7.6C1.8 7.4 0 5 .8 1.4ZM5.6 7.6L7 8.8 6.6 9.8 5.8 9.2ZM10.4 7.6L9 8.8 9.4 9.8 10.2 9.2Z'),
   finesse: F('M14.8 1.2C8.6 1 3.6 5 3.8 11.6L10.8 5.2 5.6 12C10.2 11.6 11.4 9.4 11.6 8.6L10.4 8.4C12.4 7.4 13.4 5.8 13.6 4.6H12.6C13.8 3.6 14.6 2.6 14.8 1.2Z', 'M3.9 11.2L1.2 13.9 2.2 14.9 5.2 11.9Z'),
@@ -102,7 +109,8 @@ Object.assign(ICONS, { litany: ICONS['s-faith'], 's-any': ICONS['s-common'], fou
 // The colour each symbol stands in: a name of the palette (kit.css, --sym-…). A symbol that is not listed takes the colour of the text around it.
 const HUE = { body: 'blood', max: 'blood', bleed: 'blood', wound: 'blood', counter: 'blood', fight: 'blood', guard: 'steel', armour: 'steel', hex: 'violet', weak: 'violet', effort: 'gold', coin: 'gold', nerve: 'ember',
   fear: 'bone', skull: 'bone', flag: 'bone', litany: 'faith', hourglass: 'ash', spoil: 'ash', burden: 'ash', card: 'ash', trick: 'bronze', companion: 'sage', spent: 'spent', favour: 'gold', promise: 'steel',
-  's-oath': 'oath', 's-counter': 'counter', 's-quick': 'quick', 's-foul': 'foul', 's-faith': 'faith', 's-blood': 'blood', 's-common': 'common', 's-any': 'common' };
+  's-oath': 'oath', 's-counter': 'counter', 's-quick': 'quick', 's-foul': 'foul', 's-faith': 'faith', 's-blood': 'blood', 's-common': 'common', 's-any': 'common',
+  's-heavy': 'bronze', 's-curse': 'violet', 's-bleed': 'blood', 's-fear': 'bone', 's-company': 'sage', 's-nerve': 'ember', 's-tempo': 'steel' };
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
@@ -276,7 +284,7 @@ const NUMBER_OF = { me: { a: 'Damage of this attack', g: 'Guard this card gives'
 const NUMBER_IC = { a: 'fight', g: 'guard', h: 'hex', f: 'fear', c: 'companion' };
 const some = (n, one, many) => `${n} ${n === 1 ? one : many || one + 's'}`;
 // what a growing number counts, with the count
-const COUNTED = { litany: (n, who) => who === 'foe' ? `Litany count ${n}` : some(n, 'Litany card', 'Litany cards') + ' played', wounds: n => some(n, 'Wound') + ' in your deck', woundsHand: n => some(n, 'Wound') + ' in your hand', burdensHand: n => some(n, 'Burden') + ' in your hand',
+const COUNTED = { paid: n => `This card costs ${n} Effort`, known: n => some(n, 'Known card') + ' of this enemy', notches: n => some(n, 'enemy', 'enemies') + ' counted in this run', litany: (n, who) => who === 'foe' ? `Litany count ${n}` : some(n, 'Litany card', 'Litany cards') + ' played', wounds: n => some(n, 'Wound') + ' in your deck', woundsHand: n => some(n, 'Wound') + ' in your hand', burdensHand: n => some(n, 'Burden') + ' in your hand',
   dreadHand: n => `${n} Dread in your hand`, burdens: n => some(n, 'Burden') + ' in your deck', oaths: n => some(n, 'Oath card') + ' in your deck', companionsHand: n => some(n, 'Companion card') + ' in your hand', attacks: n => some(n, 'attack') + ' you made this round',
   played: n => some(n, 'card') + ' you played this round', nerve: n => `${n} Nerve`, missing: n => `${n} Health you are missing`, round: n => `Round ${n}`, gone: n => some(n, 'round') + ' gone by', guard: (n, who) => `${who === 'foe' ? 'The enemy’s' : 'Your'} Guard ${n}`,
   theirGuard: (n, who) => `${who === 'foe' ? 'Your' : 'The enemy’s'} Guard ${n}`, theirHex: (n, who) => `${n} Hex on ${who === 'foe' ? 'you' : 'the enemy'}`, theirBleed: (n, who) => `${n} Bleed on ${who === 'foe' ? 'you' : 'the enemy'}`, theirFear: n => `${n} Fear on the enemy`,
@@ -598,8 +606,8 @@ function info(ref, S, o) { o = o || {}; const F = X(), c = typeof ref === 'strin
     else cost.cls = 'none'; }
   else { const base = K.cost; cost.n = o.cost !== undefined ? o.cost : fight && !bare ? F.cost(S, c) : base; const first = !bare && K.upgraded ? F.CARDS[c.id].cost : base;
     if (cost.n == null) { cost.cls = 'none'; cost.tip = { h: 'No cost', t: 'This card cannot be played.' }; }
-    else { if (base != null && (cost.n < base || base < first)) cost.cls = 'less'; else if (base != null && cost.n > base) cost.cls = 'more';
-      cost.tip = { h: 'Cost', i: 'effort', t: `This card costs ${cost.n} Effort to play${base != null && cost.n !== base ? `. ${base} is printed on it` : ''}.` }; } }
+    else { if (base != null && (cost.n < base || base < first)) cost.cls = 'less'; else if (base != null && cost.n > base && !K.costAll) cost.cls = 'more';
+      cost.tip = { h: 'Cost', i: 'effort', t: `This card costs ${cost.n} Effort to play${K.costAll ? ': all the Effort you have' : base != null && cost.n !== base ? `. ${base} is printed on it` : ''}.` }; } }
   // the trait line: the card's own traits, and what the caller adds (a string, or { label, tip, word })
   // a trait the words carry with its number ("**Litany** 2.") stays in the words and is not said twice
   const traits = traitsOwn.filter(w => !new RegExp('\\*\\*' + w + '\\*\\*\\s*\\[', 'i').test(text)).concat(o.traits || []), words = traitsOwn.concat((o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean));
@@ -641,7 +649,7 @@ function card(ref, S, o) { o = o || {}; stone(); const I = info(ref, S, o), K = 
   const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + (K.pic || I.c.id) : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
-  const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${!n.mark ? '' : (n.mark === '+') === !foe ? ' up' : ' dn'}"${n.tip ? t(n.tip) : ''}>${I.now.length > 1 && n.k ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
+  const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${!n.mark ? '' : (n.mark === '+') === !foe ? ' up' : ' dn'}"${n.tip ? t(n.tip) : ''}>${I.now.length > 1 && NUMBER_IC[n.k] ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
   return `<div class="cw${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${W.len}"${K.at != null ? ` style="--at:${K.at}%"` : ''}>
     <div class="c-in"><div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}</div></div>
     <div class="c-panel"><div class="c-bar"><div class="c-name${nl > 19 ? ' xlong' : nl > 14 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div></div>

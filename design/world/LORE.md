@@ -1,6 +1,8 @@
 # The world of Gravitas: lore, first draft
 
 > **Not decided yet.** The designer has not chosen the premise. This draft assumes premise A, *the unpaid kingdom*, so that there is something whole to read and correct. Section 1 gives all three. Entries that would change under another premise are marked **[B]**, **[C]**, or **[BC]**.
+>
+> **No fixed interval any more.** On 29 December 2026 the designer ruled out any interval in the world. Enemies now grow with what the player does, not every 12 days. Every line here on the twelfth day, on tally day, or on the turning of the glass is out, whichever premise is chosen.
 
 - Words in “quotation marks” stand in the game today. Words in *italics* are proposed terms. A number in brackets is a site or a land of the map. **Everything else is invented for this draft** and can be struck out.
 - This is a reference for whoever writes cards, events, and errands. The player meets it one line at a time and never reads it as text.
