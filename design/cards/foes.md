@@ -278,16 +278,16 @@ The 110 cards written for enemies only. Each is held by more than one of them. N
 | **Fade** ◆ `e_fade` | guard | **Reads you**. The enemy gains 8 Guard. If your attacks take no Health from the enemy this round, the enemy deals 6. | 1 to 3 | The Footpad, The Lost Soldier, The Relic-Thief, The Hedge Knight, The Knife-Man, The Pale Rider, The Verderer, The Assassin, Ceolwulf |
 | **Sway Aside** `e_slip` | guard | **Reads you**. The enemy gains 5 Guard. If you play a **Heavy** card this round, the enemy deals 8. | 2 to 4 | The Footpad, The Relic-Thief, The Assassin |
 | **Take Your Measure** `e_measure` | guard | **Reads you**. The enemy gains 7 Guard. Deals 0, and 2 more for each card you play this round (up to 10 more). | 2 to 4 | The Reeve’s Champion, The Lord’s Champion, The One Who Wears Your Face, The Last Lord, The Plague Doctor |
-| **Snatch** `e_snatch` | trick | The enemy takes 3 coin from you. **Backstab**: the enemy takes 2 coin more. | 1 to 2 | The Footpad, The Starved Deserter, The Beggar King’s Boys, The Beggar King, The Wrecked Crew, The Captain of the Chain |
-| **Lift** `e_lift` | trick | The enemy takes 2 coin from you. You are **Crowded** (next round you draw 1 card fewer). † *Later: Deals 2. The enemy takes 1 card from your hand at random. That card is set aside until the fight ends. Needs: A card taken from the hand until the fight ends.* | 1 to 3 | The Cutpurse and Her Brother, The Beggar King’s Boys |
-| **Rifle the Pack** `e_rifle` | trick | **Reads you**. The enemy takes 3 coin from you. If you gain no Guard from your cards this round, the enemy takes 6 coin instead. † *Later: The enemy takes 1 **Used up** card from your deck. If the enemy wins the fight or gets away, that card is removed from your deck for the rest of the run. Needs: A Used-up card taken from the deck.* | 1 to 3 | The Beggar King’s Boys, The Beggar King |
+| **Snatch** `e_snatch` | attack | Deals 2. The enemy takes 4 coin from you. If you have no Guard left after this attack, the enemy takes 3 coin more. | 1 to 2 | The Footpad, The Starved Deserter, The Beggar King’s Boys, The Beggar King, The Wrecked Crew, The Captain of the Chain |
+| **Lift** `e_lift` | attack | Deals 2. The enemy takes 3 coin from you. You are **Crowded** (next round you draw 1 card fewer). † *Later: Deals 2. The enemy takes 1 card from your hand at random. That card is set aside until the fight ends. Needs: A card taken from the hand until the fight ends.* | 1 to 3 | The Cutpurse and Her Brother, The Beggar King’s Boys |
+| **Rifle the Pack** `e_rifle` | attack | **Reads you**. Deals 1. The enemy takes 4 coin from you. If you gain no Guard from your cards this round, the enemy takes 8 coin instead. † *Later: The enemy takes 1 **Used up** card from your deck. If the enemy wins the fight or gets away, that card is removed from your deck for the rest of the run. Needs: A Used-up card taken from the deck.* | 1 to 3 | The Beggar King’s Boys, The Beggar King |
 | **Dirt in Your Face** `e_dirt` | trick | The enemy gains 2 Guard. You are **Winded** (next round you have 1 less Effort). † *Later: Next round the enemy’s cards are shown face down. Needs: An enemy’s cards shown face down for a round.* | 1 to 2 | The Resurrection Men, The Knife-Man, The Charcoal-Burner, The Siege-Wright |
 | **Cast the Net** `e_net` | trick | The enemy gains 4 Guard. You are **Crowded** (next round you draw 1 card fewer). | 1 to 3 | The Resurrection Men, The Thief-Taker |
-| **Stand and Deliver** ◆ `e_standdeliver` | trick | If you have 4 coin or more, the enemy takes 4 coin from you. If you have less, the enemy deals 9. † *Later: You choose: the enemy takes 4 coin from you, or the enemy deals 9. Needs: A choice put to the player by an enemy’s card.* | 1 to 2 | The Footpad, The Toll-Men, The Captain of the Chain |
-| **Levy a Fine** `e_fine` | trick | If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, an **Irons** is added to your discard pile for this fight. | 1 to 3 | The Bailiff’s Men, The Tax Farmer and His Guard, The Creditor |
+| **Stand and Deliver** ◆ `e_standdeliver` | attack | If you have 6 coin or more, the enemy takes 6 coin from you and deals 2. If you have less, the enemy deals 9. † *Later: You choose: the enemy takes 4 coin from you, or the enemy deals 9. Needs: A choice put to the player by an enemy’s card.* | 1 to 2 | The Footpad, The Toll-Men, The Captain of the Chain |
+| **Levy a Fine** `e_fine` | trick | The enemy gains 3 Guard. If you have 7 coin or more, the enemy takes 7 coin from you. If you have less, an **Irons** is added to your discard pile for this fight. | 1 to 3 | The Bailiff’s Men, The Tax Farmer and His Guard, The Creditor |
 | **Last Offer** ◆ `e_lastoffer` | guard | The enemy gains 6 Guard. The first time the enemy plays this card in a fight, each of the enemy’s attacks deals 2 more damage for the rest of the fight. | 1 to 3 | The Toll-Men |
-| **Break Away** `e_breakaway` | trick | **Wind-up**: next round the enemy plays **Out of Reach**. **Spoil** 6. *Then* **Out of Reach**: The enemy gains 12 Guard. The enemy takes 6 coin from you. † *Later: Next round the enemy is gone, and the fight ends without spoils. Needs: An ending where the enemy escapes with what it took.* | 1 to 2 | The Cutpurse and Her Brother, The Knife-Man |
-| **The Plate Goes Round** `e_plate` | trick | **Reads you**. The enemy takes 2 coin from you, and 1 more for each card you play this round. | 1 to 3 | The Deacon and His Choir, The Creditor |
+| **Break Away** `e_breakaway` | trick | **Wind-up**: next round the enemy plays **Out of Reach**. **Spoil** 6. *Then* **Out of Reach**: The enemy gains 12 Guard. The enemy takes 9 coin from you. † *Later: Next round the enemy is gone, and the fight ends without spoils. Needs: An ending where the enemy escapes with what it took.* | 1 to 2 | The Cutpurse and Her Brother, The Knife-Man |
+| **The Plate Goes Round** `e_plate` | trick | **Reads you**. The enemy takes 3 coin from you, and 1 more for each card you play this round. The enemy heals 3 Health. | 1 to 3 | The Deacon and His Choir, The Creditor |
 | **Wish You Ill** `e_wishill` | curse | An **Ill-Wished** is added to your discard pile for this fight. | 1 to 4 | The Acolytes, The Hierophant, The Hanged Men, The Night Mother, The Weeping Saint, The Bog-Witch |
 | **Chill Touch** `e_chill` | attack | Deals 5. If you have no Guard left after this attack, a **Dread** is added to your discard pile for this fight. | 1 to 3 | The Knocker, The Bone-Saint, The Barrow-King, The Hanged Men, The Pale Saint, The Ashen Host, The Hollow King, The Grave-Bride, The Ice-Bound, The Standard-Bearer, The Three of Flintpale |
 | **Shriek** `e_shriek` | curse | Deals 4. A **Dread** is added to your discard pile for this fight. † *Later: Deals 4. You gain 5 Fear. Needs: Fear on the player.* | 2 to 4 | The Knocker, The Night Mother, The Black Pilgrimage |
@@ -345,7 +345,7 @@ The 110 cards written for enemies only. Each is held by more than one of them. N
 | **The Squeal** `e_squeal` | guard | The enemy gains 5 Guard. | 3 to 4 | The Rat King |
 | **Latch On** `e_latch` | attack | Deals 3. You gain 2 **Bleed**. | 2 to 3 | The Lampreys |
 | **Thrash** `e_thrash` | guard | The enemy gains 6 Guard. Deals 4. | 2 to 3 | The Lampreys |
-| **Alms for the Road** `e_alms` | trick | The enemy gains 4 Guard. The enemy takes 2 coin from you. | 1 to 2 | The False Pilgrim |
+| **Alms for the Road** `e_alms` | trick | The enemy gains 4 Guard. The enemy takes 4 coin from you. | 1 to 2 | The False Pilgrim |
 | **Pilgrim’s Staff** `e_pilgrimstaff` | attack | Deals 5. | 1 to 2 | The False Pilgrim |
 | **Antlers** `e_antlers` | attack | Deals 7. | 3 to 4 | The Hart |
 | **Hooves** `e_hooves` | attack | Deals 4 2 times. | 3 to 4 | The Hart |
@@ -378,7 +378,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > A knife and an apology.
 
-**Habit.** Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you win.
+**Habit.** Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you slay the enemy.
 
 **Twist.** Gain some Guard every round. Shiv deals less damage if you have any Guard, and Snatch takes less coin.
 
@@ -388,7 +388,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Deck (6).** Cut and Run (its own), Shiv (enemy card), Stand and Deliver (enemy card), Fade (enemy card), Brace (shared), Jostle (enemy card).
 
-- **Cut and Run** (attack): Deals 8. If you have no Guard left after this attack, the enemy takes 2 coin from you.
+- **Cut and Run** (attack): Deals 8. The enemy takes 3 coin from you. If you have no Guard left after this attack, the enemy takes 3 coin more.
 
 **With depth.** Health 33, and 4 more a level. Every blow 1 heavier a level. From level 5: Sway Aside joins its deck.
 
@@ -412,7 +412,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > He ran from the war, and then from the war’s rations.
 
-**Habit.** The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you win.
+**Habit.** The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you slay the enemy.
 
 **Twist.** Waiting behind Guard makes the enemy weaker, but every Snatch costs you coin while you wait.
 
@@ -444,7 +444,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > He apologises for bumping into you. She is already gone.
 
-**Habit.** The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you win.
+**Habit.** The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you slay the enemy.
 
 **Twist.** In a round with Beg Your Pardon, end the round with no card in your hand, or lose 5 coin and draw 1 card fewer. When the enemy shows Break Away, make the enemy lose 6 Health that round, or lose 6 coin.
 
@@ -454,7 +454,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Deck (5).** Jostle (enemy card), 2 × Strike (shared), Beg Your Pardon (its own), Break Away (enemy card).
 
-- **Beg Your Pardon** (trick): **Reads you**. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 5 coin from you and you are **Crowded** (next round you draw 1 card fewer).
+- **Beg Your Pardon** (trick): **Reads you**. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 7 coin from you and you are **Crowded** (next round you draw 1 card fewer).
 
 **With depth.** Health 38, and 4 more a level. Every blow 1 heavier a level. From level 4: Lift joins its deck.
 
@@ -576,9 +576,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > Five of them. None over twelve.
 
-**Habit.** A band of 5 with a shared Health bar. The enemy’s attacks are small and count the members still standing. Most cards take coin from you, and you get that coin back only if you win.
+**Habit.** A band of 5 with a shared Health bar. The enemy’s attacks are small and count the members still standing. Most cards take coin from you, and you get that coin back only if you slay the enemy.
 
-**Twist.** Each member you put down lowers both the damage and the coin taken. Gain Guard from a card in a round with Rifle the Pack, and it takes 3 coin instead of 6.
+**Twist.** Each member you put down lowers both the damage and the coin taken. Gain Guard from a card in a round with Rifle the Pack, and it takes 4 coin instead of 8.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While you have coin, the enemy plays Snatch by choice in rounds with an even number, and also if the card drawn does not attack. In every other round the enemy plays Small Hands. Of the 5 cards in the deck, 3 are attacks that count the members still standing, 1 takes coin, and 1 makes you Crowded. The enemy breaks at 12 Health or less.
 
@@ -779,7 +779,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > Undefeated, the banner says. The banner is new.
 
-**Habit.** The Big One is a Wind-up for The Swing They Paid For, which deals 20 damage and takes 3 coin from you if you have no Guard left after it.
+**Habit.** The Big One is a Wind-up for The Swing They Paid For, which deals 20 damage and takes 6 coin from you if you have no Guard left after it.
 
 **Twist.** The order never changes: Wild Swing, The Big One, The Swing They Paid For, Clinch. Wild Swing makes your first attack next round deal 5 more damage, and that is the round of The Big One. Make the enemy lose 10 Health in that round, through 4 Guard, and the heavy attack is cancelled.
 
@@ -790,7 +790,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **No deck.**
 
 - **The Big One** (attack): **Wind-up**: next round the enemy plays **The Swing They Paid For**. **Spoil** 10. The enemy gains 4 Guard.
-- **The Swing They Paid For** (attack): Deals 20. If you have no Guard left after this attack, the enemy takes 3 coin from you.
+- **The Swing They Paid For** (attack): Deals 20. If you have no Guard left after this attack, the enemy takes 6 coin from you.
 
 **With depth.** Health 44, and 6 more a level. Every blow 1 heavier a level.
 
@@ -1004,7 +1004,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Habit.** The enemy begs and takes a little coin, and most of the enemy’s cards are weak. 1 card in the deck is not on the list of the enemy’s cards until the enemy has played it: The Knife Under the Cloak deals 10 damage, and 16 if you have no Guard.
 
-**Twist.** Keep a little Guard in every round until the knife has been shown. Coin the enemy took comes back to you when you win.
+**Twist.** Keep a little Guard in every round until the knife has been shown. Coin the enemy took comes back to you only if you slay the enemy.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Alms for the Road in rounds with an odd number while you have coin, and Pilgrim’s Staff in the others. The deck holds 5 cards: weak attacks, a little Guard, and The Knife Under the Cloak once. The enemy breaks at 8 Health or less.
 
@@ -1279,7 +1279,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** Keep Guard left over after Open You Up, and it adds no Bleed. With Bleed on you, 1 strong attack costs less Health than several small ones.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Dirt in Your Face, which makes you Winded, in every third round and if the card drawn is a Wind-up. In every other round the enemy plays Open You Up. The deck holds small attacks that do more if you have no Guard. Break Away is a Wind-up for Out of Reach, which takes 6 coin from you. The enemy breaks at 10 Health or less.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Dirt in Your Face, which makes you Winded, in every third round and if the card drawn is a Wind-up. In every other round the enemy plays Open You Up. The deck holds small attacks that do more if you have no Guard. Break Away is a Wind-up for Out of Reach, which takes 9 coin from you. The enemy breaks at 10 Health or less.
 
 **At hand (2).** Open You Up (its own), Dirt in Your Face (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Dirt in Your Face when another card the enemy shows that round is a Wind-up, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Open You Up. A card that a Wind-up prepared is played in place of the chosen card.
 
@@ -1564,7 +1564,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Twist.** In a round with Bristle, each card you attack with costs you 2 Health, so make few attacks then. Each member you put down takes 3 damage off All at Once. When the enemy shows Whistle for Another, make the enemy lose 8 Health that round, or the band heals 12 Health.
 
-**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 4 coin or attacks. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.
+**How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 6 coin and deals 2 damage, or deals 9 if you have less coin. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.
 
 **At hand (2).** Cudgel (enemy card), Bristle (enemy card). Each round the enemy plays 1 of these cards by choice, and draws the other cards of the round from the deck. The enemy plays Bristle when you played 5 or more cards in the round before, and also when another card the enemy shows that round is a Wind-up, and also when the number of the round can be divided by 3 (3, 6, 9, and so on). Otherwise the enemy plays Cudgel. The enemy does not spend a whole round on defence: when every other card the enemy shows that round gives nothing but Guard or Counter, the enemy plays Cudgel in place of Bristle. A card that a Wind-up prepared is played in place of the chosen card.
 
@@ -1790,7 +1790,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Habit.** A band of 4 with a shared Health bar. Levy a Fine and Counted and Gone take coin from you, and Lien adds a Debt to your deck for this fight.
 
-**Twist.** Cancel Count the Coin by making the enemy lose 10 Health in that round, or lose 6 coin. You get back the coin the enemy took only if you win.
+**Twist.** Cancel Count the Coin by making the enemy lose 10 Health in that round, or lose 6 coin. You get back the coin the enemy took only if you slay the enemy.
 
 **How it plays.** 2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Lock Shields if the card drawn is a Wind-up, to cover it. If not, the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.
 
@@ -1799,7 +1799,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Deck (5).** All at Once (enemy card), Lien (enemy card), Bark an Order (enemy card), Count the Coin (its own), Set Spears (enemy card).
 
 - **Count the Coin** (trick): **Wind-up**: next round the enemy plays **Counted and Gone**. **Spoil** 10.
-- **Counted and Gone** (trick): The enemy takes 6 coin from you.
+- **Counted and Gone** (attack): Deals 6. The enemy takes 12 coin from you.
 
 **With depth.** Health 42, and 11 more a level. Every blow 1 heavier a level. From level 5: Great Arbalest joins its deck.
 
@@ -2539,12 +2539,12 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > Penda has the far end of Coldwater Bridge, where there is no toll, and collects it.
 
-**How it plays.** 1 card each round. The Maul deals 10 damage and then 3 more that Guard does not block. No Toll on This Side takes 5 coin, or makes the enemy’s attacks stronger if you have less than 5 coin. At half Health or less, every attack of the enemy deals 3 more damage.
+**How it plays.** 1 card each round. The Maul deals 10 damage and then 3 more that Guard does not block. No Toll on This Side takes 7 coin, or makes the enemy’s attacks stronger if you have less than 7 coin. At half Health or less, every attack of the enemy deals 3 more damage.
 
 **Deck (10).** 3 × The Maul (its own), No Toll on This Side (its own), Overhead (enemy card), 2 × Wild Swing (enemy card), Cudgel (enemy card), Stiffen (enemy card), Stumble (enemy card).
 
 - **The Maul** (attack): Deals 10. Then the enemy deals 3, and Guard does not block the second attack.
-- **No Toll on This Side** (trick): If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight.
+- **No Toll on This Side** (trick): If you have 7 coin or more, the enemy takes 7 coin from you and gains 6 Guard. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight.
 
 **The change.** At 50% of its Health: its attacks deal 3 more damage. *He stops collecting and starts breaking.*
 
@@ -2897,13 +2897,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Barrow-King
 
-`barrowking` · stage 3 · boss · pace 1 · Health 53 and 7 a level · does not break · dead · first met at level 0
+`barrowking` · stage 3 · boss · pace 1 · Health 51 and 6 a level · does not break · dead · first met at level 0
 
 > Earl Cenric had his household walled in with him in the famine winter. They were not asked.
 
-**Habit.** Tribute takes 6 coin from you. If you have less than 6 coin, it deals 8 damage instead.
+**Habit.** Tribute takes 10 coin from you and deals 2 damage. If you have less than 10 coin, it deals 9 damage instead of 2.
 
-**Twist.** Arrive with coin: a Tribute you can pay costs you no Health, and you get the coin back if you win. After round 1, Great Blow comes in every round with an odd number, so have Guard for 15 damage then.
+**Twist.** Arrive with coin: a Tribute you can pay deals 2 damage instead of 9, and you get the coin back if you slay the enemy. After round 1, Great Blow comes in every round with an odd number, so have Guard for 15 damage then.
 
 **How it plays.** 1 card each round, by choice from the cards at hand. The enemy plays The Crown’s Weight in round 1. After that the enemy plays Tribute in rounds with an even number and Great Blow in rounds with an odd number. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.
 
@@ -2912,17 +2912,17 @@ By role, then by stage. Numbers on cards are at level 0.
 **Deck (5).** Call the Court (enemy card), Great Blow (enemy card), Chill Touch (enemy card), Through You (enemy card), Grave Song (enemy card).
 
 - **The Crown’s Weight** (curse): 2 **Dread** are added to your discard pile for this fight.
-- **Tribute** (trick): If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 8.
+- **Tribute** (attack): If you have 10 coin or more, the enemy takes 10 coin from you and deals 2. If you have less, the enemy deals 9.
 
 **The change.** At 50% of its Health: it plays one card more a round. *The court stands up.*
 
-**With depth.** Health 53, and 7 more a level. Every blow 1 heavier a level.
+**With depth.** Health 51, and 6 more a level. Every blow 1 heavier a level.
 
 **Signature 1: Tribute.** Trophy: **Tribute** (trick, 0 Effort, legendary). Pay 6 coin. Deal 13. This attack ignores Guard and **Armour**. *Upgraded:* Pay 6 coin. Deal 17. This attack ignores Guard and **Armour**. *Fits:* Any deck with a purse: a Hew that costs no Effort, as often as it comes round and the coin lasts. It turns every later choice between coin and anything else.
 
 **Signature 2: The Crown’s Weight.** Trophy: **The Crown’s Weight** (curse, 2 Effort, rare). For the rest of the fight, each of the enemy’s attacks deals 3 less damage. *Upgraded:* For the rest of the fight, each of the enemy’s attacks deals 4 less damage. *Fits:* Every slow deck, against the many-handed most: a band that plays three cards a round loses 9 a round for good. Played twice, an ordinary enemy barely scratches.
 
-**The offer.** Always, if the signature was shown. What seeing it costs: Tribute is always seen. What it costs is 6 coin, or an attack for 8 damage if the purse is empty.
+**The offer.** Always, if the signature was shown. What seeing it costs: Tribute is always seen. What it costs is 10 coin, or an attack for 9 damage if the purse is too light.
 
 **Known.** The cards it has shown. After one fight, the whole deck.
 
@@ -3207,7 +3207,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > The King Under the Hill wants his gold, and it need not be you who borrowed it.
 
-**Habit.** Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 4 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).
+**Habit.** Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 6 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).
 
 **Twist.** A Debt in your hand makes Collected stronger, and you can play that Debt for 6 coin before the enemy collects. If the enemy loses 12 Health in the round of Foreclose, Collected is cancelled.
 
@@ -3218,7 +3218,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Deck (5).** Interest (its own), Lien (enemy card), Levy a Fine (enemy card), Call the Court (enemy card), The Plate Goes Round (enemy card).
 
 - **Interest** (attack): Deals 10, and 1 more for each round gone by.
-- **Foreclose** (trick): **Wind-up**: next round the enemy plays **Collected**. **Spoil** 12. The enemy takes 4 coin from you.
+- **Foreclose** (trick): **Wind-up**: next round the enemy plays **Collected**. **Spoil** 12. The enemy takes 6 coin from you.
 - **Collected** (attack): **Reads you**. Deals 8, and 6 more for each **Burden** in your hand (up to 18 more).
 
 **The change.** At 70% of its Health: it plays one card more a round. *It opens the older book.*
@@ -3318,12 +3318,12 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > Ketil buys the prisoners nobody will ransom, and pays for them on the quay at Ormness.
 
-**How it plays.** A band of 4 with a shared Health bar, playing 2 cards each round. The Slaver’s Net and Clap in Irons add Irons to your deck for this fight. By the Head deals 3 damage for each member still standing, or takes 5 coin instead if you are at half your Health or less. At half Health or less, every attack of the enemy deals 2 more damage.
+**How it plays.** A band of 4 with a shared Health bar, playing 2 cards each round. The Slaver’s Net and Clap in Irons add Irons to your deck for this fight. By the Head deals 3 damage for each member still standing. If you are at half your Health or less, it deals 1 for each member and takes 7 coin. At half Health or less, every attack of the enemy deals 2 more damage.
 
 **Deck (10).** 2 × The Slaver’s Net (its own), 2 × By the Head (its own), All at Once (enemy card), Lock Shields (enemy card), 2 × Clap in Irons (enemy card), Cudgel (enemy card), Regroup (enemy card).
 
 - **The Slaver’s Net** (trick): An **Irons** is added to your discard pile for this fight. You are **Crowded** (next round you draw 1 card fewer).
-- **By the Head** (attack): If you are at half your Health or less, the enemy takes 5 coin from you. If you are above half your Health, the enemy deals 0, and 3 more for each member of the band still standing.
+- **By the Head** (attack): Deals 0, and 3 more for each member of the band still standing. If you are at half your Health or less, the enemy takes 7 coin from you and deals only 1 for each member instead.
 
 **The change.** At 50% of its Health: its attacks deal 2 more damage. *He counts what he has lost and decides you will cover it.*
 
@@ -3536,7 +3536,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Deck (10).** 2 × Alms for the King (its own), 3 × Every Bowl in the City (its own), 2 × Swarm (enemy card), Snatch (enemy card), Rifle the Pack (enemy card), Jostle (enemy card).
 
-- **Alms for the King** (trick): If you have 3 coin or more, the enemy takes 3 coin from you. If you have less, the enemy deals 0, and 1 more for each member of the band still standing.
+- **Alms for the King** (attack): Deals 0, and 1 more for each member of the band still standing. The enemy takes 5 coin from you.
 - **Every Bowl in the City** (attack): Deals 2, and 1 more for each member of the band still standing.
 
 **The change.** At 60% of its Health: 2 × Great Blow join its deck. *The King stands up. He has never had to.*
@@ -3738,7 +3738,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > Three sergeants asked about the pay. They are still asking.
 
-**Habit.** A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less than 6 coin, The Arrears deals 13 damage.
+**Habit.** A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less than 6 coin, The Arrears deals 13 damage.
 
 **Twist.** You can pay the dead. 6 coin and a round without an attack take about one member off the enemy. Answer the Roll deals 4 less damage for each member who is down.
 
@@ -3748,7 +3748,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Deck (5).** 2 × Chill Touch (enemy card), 2 × Strike (shared), Set Spears (enemy card).
 
-- **The Arrears** (attack): **Reads you**. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less coin, the enemy deals 13.
+- **The Arrears** (attack): **Reads you**. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less coin, the enemy deals 13.
 
 **The change.** At 50% of its Health: it plays one card more a round. *One of them is down. The other two close up and do not look at him.*
 
@@ -3800,11 +3800,11 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Captain of the Chain
 
-`chaincaptain` · stage 3 · boss · pace 2 · Health 52 and 10 a level · a band of 4 · breaks at 12 · first met at level 2
+`chaincaptain` · stage 3 · boss · pace 2 · Health 52 and 8 a level · a band of 4 · breaks at 12 · first met at level 2
 
 > Sigrid has told the crew that the island is theirs. The chain across the harbour is how she means to keep it.
 
-**Habit.** A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and coin the enemy took comes back when you win.
+**Habit.** A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and that coin comes back only if you slay the enemy.
 
 **Twist.** The less coin you carry into this fight, the weaker Ship-Toll is. Every coin the enemy takes from you also makes it weaker. At half Health or less every attack of the enemy deals 2 more damage.
 
@@ -3818,7 +3818,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The change.** At 50% of its Health: its attacks deal 2 more damage. *The chain goes up behind you. Nobody is leaving by water.*
 
-**With depth.** Health 52, and 10 more a level. Every blow 1 heavier a level.
+**With depth.** Health 52, and 8 more a level. Every blow 1 heavier a level.
 
 **Signature: Ship-Toll.** Trophy: **Ship-Toll** (attack, 1 Effort, rare). Deal 5, and 1 more for each 4 coin you carry (up to 10 more). *Upgraded:* Deal 7, and 1 more for each 4 coin you carry (up to 12 more). *Fits:* Whoever is saving for something. It stands beside The Arrears in a deck that travels with a full purse.
 
@@ -4254,10 +4254,10 @@ Every signature beside the card the player can take from it. 162 trophies: 29 un
 
 | Enemy | Signature (the enemy’s card) | Trophy | Cost | Tier | The player’s card | Upgraded |
 |---|---|---|---|---|---|---|
-| The Footpad | **Cut and Run**: Deals 8. If you have no Guard left after this attack, the enemy takes 2 coin from you. | **Cut and Run** ◆ `t_cutandrun` | 1 | uncommon | Deal 6. You begin next round with 6 Guard. | Deal 8. You begin next round with 8 Guard. |
+| The Footpad | **Cut and Run**: Deals 8. The enemy takes 3 coin from you. If you have no Guard left after this attack, the enemy takes 3 coin more. | **Cut and Run** ◆ `t_cutandrun` | 1 | uncommon | Deal 6. You begin next round with 6 Guard. | Deal 8. You begin next round with 8 Guard. |
 | The Starved Deserter | **Starved Flail**: Deals 12, and 1 less for each round gone by. | **Starved Flail** `t_flail` | 1 | uncommon | Deal 13, and 2 less for each round gone by. | Deal 16, and 2 less for each round gone by. |
 | The Toll-Men | **A Fourth Man**: The enemy heals 12 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. | **Whistle for Another** `t_whistle` | 0 | uncommon | If you lost no Health last round, next round you have 1 more Effort and draw 1 more card. | Gain 4 Guard. If you lost no Health last round, next round you have 1 more Effort and draw 1 more card. |
-| The Cutpurse and Her Brother | **Beg Your Pardon**: **Reads you**. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 5 coin from you and you are **Crowded** (next round you draw 1 card fewer). | **Beg Your Pardon** `t_pardon` | 0 | rare | **Foul**. **Once in a fight**. Gain 4 coin. **Open**: gain 8 coin instead. Draw 1 card. | **Foul**. **Once in a fight**. Gain 6 coin. **Open**: gain 10 coin instead. Draw 2 cards. |
+| The Cutpurse and Her Brother | **Beg Your Pardon**: **Reads you**. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 7 coin from you and you are **Crowded** (next round you draw 1 card fewer). | **Beg Your Pardon** `t_pardon` | 0 | rare | **Foul**. **Once in a fight**. Gain 4 coin. **Open**: gain 8 coin instead. Draw 1 card. | **Foul**. **Once in a fight**. Gain 6 coin. **Open**: gain 10 coin instead. Draw 2 cards. |
 | The Resurrection Men | **Sack and Rope**: The enemy gains 5 Guard. Deals 5. If you have no Guard left after this attack, you are **Winded** (next round you have 1 less Effort). | **Sack and Rope** `t_sackrope` | 2 | rare | **Once in a fight**. The enemy is **Stalled** this round. | **Once in a fight**. The enemy is **Stalled** this round. |
 | The Hedge-Witch | **Knot in the Hair**: **Wind-up**: next round the enemy plays **Knot in the Hair** again. **Spoil** 8. Reaching the **Spoil** number also cancels this round’s effect. An **Ill-Wished** is added to your discard pile for this fight. | **Knot in the Hair** ◆ `t_knot` | 1 | rare | **Held**. The enemy gains 3 **Hex**. **Unplayed**: the enemy gains 1 **Hex**. | **Held**. The enemy gains 4 **Hex**. **Unplayed**: the enemy gains 2 **Hex**. |
 | The Bailiff’s Men | **In the King’s Name**: Deals 16. If you have no Guard left after this attack, an **Irons** is added to your discard pile for this fight. | **Read the Warrant** `t_warrant` | 1 | uncommon | Gain 5 Guard. Your first attack next round deals 6 more damage. | Gain 8 Guard. Your first attack next round deals 8 more damage. |
@@ -4306,11 +4306,11 @@ Every signature beside the card the player can take from it. 162 trophies: 29 un
 | The Winter Pack | **Blood Scent**: Deals 5, and 3 more for each Wound in your deck (up to 12 more). | **Blood Scent** `t_scent` | 1 | rare | Deal 6, and 3 more for each Wound in your deck (up to 12 more). | Deal 8, and 4 more for each Wound in your deck (up to 16 more). |
 | The Bone-Saint | **What Was Kept**: Deals 10. Guard does not block this attack. A **Grave-Rot** is added to your discard pile and stays in your deck for the rest of the run. | **The Reliquary Opens** `t_reliquary` | 1 | legendary | **Once in a fight**. Gain 6 Guard. This round, if you would die, you stay at 1 Health instead. | **Once in a fight**. Gain 10 Guard. This round, if you would die, you stay at 1 Health instead. |
 | The Bone-Saint | **Benediction of Bone**: The enemy gains 8 Guard. The enemy heals 4 Health. You gain 1 **Hex**. | **Benediction of Bone** `t_benediction` | 2 | legendary | **Litany**. Gain 12 Guard. Heal 4 Health. The enemy gains 2 **Hex**. | **Litany**. Gain 15 Guard. Heal 5 Health. The enemy gains 3 **Hex**. |
-| The Barrow-King | **Tribute**: If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 8. | **Tribute** `t_tribute` | 0 | legendary | Pay 6 coin. Deal 13. This attack ignores Guard and **Armour**. | Pay 6 coin. Deal 17. This attack ignores Guard and **Armour**. |
+| The Barrow-King | **Tribute**: If you have 10 coin or more, the enemy takes 10 coin from you and deals 2. If you have less, the enemy deals 9. | **Tribute** `t_tribute` | 0 | legendary | Pay 6 coin. Deal 13. This attack ignores Guard and **Armour**. | Pay 6 coin. Deal 17. This attack ignores Guard and **Armour**. |
 | The Barrow-King | **The Crown’s Weight**: 2 **Dread** are added to your discard pile for this fight. | **The Crown’s Weight** `t_crown` | 2 | rare | For the rest of the fight, each of the enemy’s attacks deals 3 less damage. | For the rest of the fight, each of the enemy’s attacks deals 4 less damage. |
 | The Plague Cart | **Quicklime**: Deals 3. You are **Crowded** (next round you draw 1 card fewer). | **Quicklime** `t_quicklime` | 1 | uncommon | Deal 5. The enemy deals 4 less damage next round. | Deal 7. The enemy deals 5 less damage next round. |
 | The Duellist | **Parry and Answer**: **Reads you**. The enemy gains 10 Guard. **Counter** 4. If your attacks take no Health from the enemy this round, the enemy deals 9. | **Parry and Answer** ◆ `t_riposte` | 1 | rare | Gain 7 Guard. If the enemy attacks this round, deal 7. | Gain 9 Guard. If the enemy attacks this round, deal 10. |
-| The Tax Farmer and His Guard | **Counted and Gone**: The enemy takes 6 coin from you. | **Count the Coin** `t_countcoin` | 1 | uncommon | Gain 0 Guard, and 1 more for each 2 coin you have (up to 14 more). | Gain 0 Guard, and 1 more for each 2 coin you have (up to 20 more). |
+| The Tax Farmer and His Guard | **Counted and Gone**: Deals 6. The enemy takes 12 coin from you. | **Count the Coin** `t_countcoin` | 1 | uncommon | Gain 0 Guard, and 1 more for each 2 coin you have (up to 14 more). | Gain 0 Guard, and 1 more for each 2 coin you have (up to 20 more). |
 | The Hanged Men | **Gallows Kick**: Deals 10, and 2 less for each member of the band still standing. | **Gallows Kick** `t_kick` | 1 | uncommon | Deal 5, and 1 more for each Health you are missing (up to 8 more). | Deal 6, and 1 more for each Health you are missing (up to 11 more). |
 | The Fen Lights | **Beckon**: **Reads you**. If you play 1 card or none this round, the enemy deals 6. If you play 2 cards, the enemy deals 3. If you play 3 or more cards, this card does nothing. Guard does not block this attack. | **Beckon** ◆ `t_beckon` | 1 | rare | The enemy gains 2 **Hex**, and 1 more for each card you have already played this round (up to 4 more). | The enemy gains 3 **Hex**, and 1 more for each card you have already played this round (up to 5 more). |
 | The Lord’s Champion | **The Judgement Falls**: Deals 20. **Backstab**: a **Shame** is added to your discard pile for this fight. | **The Judgement** `t_judgement` | 3 | rare | Deal 26. If the enemy shows a **Wind-up** card, deal 36 instead. | Deal 30. If the enemy shows a **Wind-up** card, deal 42 instead. |
@@ -4352,7 +4352,7 @@ Every signature beside the card the player can take from it. 162 trophies: 29 un
 | The Black Pilgrimage | **Trample**: Deals 10, and 2 more for each round gone by. | **Trample** `t_trample` | 2 | legendary | Deal 9 2 times. If the enemy has no Guard left after these attacks, deal 9 again. | Deal 11 2 times. If the enemy has no Guard left after these attacks, deal 11 again. |
 | Your Own Dead | **The Sword You Carried**: Deals 15. | **The Sword You Carried** ◆ `t_yoursword` | 2 | mythic | **Held**. Deal 18. This attack ignores Guard and **Armour**. | **Held**. Deal 24. This attack ignores Guard and **Armour**. |
 | Your Own Dead | **You Know the Walk**: **Reads you**. The enemy gains 10 Guard. If you do not attack this round, the enemy heals 6 Health. | **You Know the Walk** `t_yourwalk` | 1 | legendary | Gain 10 Guard. **Open**: heal 5 Health. | Gain 13 Guard. **Open**: heal 6 Health. |
-| The Fair’s Champion | **The Swing They Paid For**: Deals 20. If you have no Guard left after this attack, the enemy takes 3 coin from you. | **The Swing They Paid For** `t_bigone` | 2 | uncommon | Deal 15. If the enemy is at half Health or less, deal 22 instead and gain 3 coin. | Deal 18. If the enemy is at half Health or less, deal 26 instead and gain 4 coin. |
+| The Fair’s Champion | **The Swing They Paid For**: Deals 20. If you have no Guard left after this attack, the enemy takes 6 coin from you. | **The Swing They Paid For** `t_bigone` | 2 | uncommon | Deal 15. If the enemy is at half Health or less, deal 22 instead and gain 3 coin. | Deal 18. If the enemy is at half Health or less, deal 26 instead and gain 4 coin. |
 | The Creditor | **Interest**: Deals 10, and 1 more for each round gone by. | **Interest** `t_interest` | 1 | rare | The enemy gains 1 **Hex**, and 1 more for each round gone by (up to 5 more). | The enemy gains 2 **Hex**, and 1 more for each round gone by (up to 6 more). |
 | The Creditor | **Collected**: **Reads you**. Deals 8, and 6 more for each **Burden** in your hand (up to 18 more). | **Foreclose** `t_foreclose` | 2 | legendary | Deal 10, and 1 more for each 4 coin you have (up to 16 more). | Deal 13, and 1 more for each 4 coin you have (up to 20 more). |
 | The Headsman | **The Fall of the Axe**: Deals 18. Then, for the rest of the fight, each of the enemy’s attacks deals 2 more damage. | **The Fall of the Axe** `t_hfall` | 3 | legendary | Deal 24. For the rest of the fight, your attacks deal 2 more damage. | Deal 30. For the rest of the fight, your attacks deal 2 more damage. |
@@ -4360,9 +4360,9 @@ Every signature beside the card the player can take from it. 162 trophies: 29 un
 | The Witchfinder | **The Brand**: **Reads you**. Deals 7, and 4 more for each **Dread** in your hand (up to 12 more). | **Oslac’s Iron** `t_brand` | 1 | legendary | Deal 6. The enemy gains 2 **Hex** and 4 **Fear**. | Deal 8. The enemy gains 3 **Hex** and 5 **Fear**. |
 | The Witchfinder | **Put to the Question**: **Reads you**. A **Dread** is added to your discard pile for this fight. If you gain no Guard from your cards this round, a second **Dread** is added. | **Put to the Question** `t_question` | 1 | rare | The enemy gains 5 **Fear**. **Open**: the enemy gains another 5 **Fear**. | The enemy gains 7 **Fear**. **Open**: the enemy gains another 7 **Fear**. |
 | The Slaver and His Crew | **The Slaver’s Net**: An **Irons** is added to your discard pile for this fight. You are **Crowded** (next round you draw 1 card fewer). | **The Slaver’s Net** `t_slavenet` | 1 | rare | The enemy is **Weakened** this round and next round. | The enemy is **Weakened** this round and next round. Gain 4 Guard. |
-| The Slaver and His Crew | **By the Head**: If you are at half your Health or less, the enemy takes 5 coin from you. If you are above half your Health, the enemy deals 0, and 3 more for each member of the band still standing. | **By the Head** ◆ `t_headcount` | 1 | legendary | Deal 5 2 times. Against a band, deal 5 again for each member still standing beyond the first (up to 3 times). | Deal 6 2 times. Against a band, deal 6 again for each member still standing beyond the first (up to 4 times). |
+| The Slaver and His Crew | **By the Head**: Deals 0, and 3 more for each member of the band still standing. If you are at half your Health or less, the enemy takes 7 coin from you and deals only 1 for each member instead. | **By the Head** ◆ `t_headcount` | 1 | legendary | Deal 5 2 times. Against a band, deal 5 again for each member still standing beyond the first (up to 3 times). | Deal 6 2 times. Against a band, deal 6 again for each member still standing beyond the first (up to 4 times). |
 | The Toll-Breaker | **The Maul**: Deals 10. Then the enemy deals 3, and Guard does not block the second attack. | **The Maul** `t_maul` | 2 | rare | Deal 13. Then deal 7. The second attack ignores Guard. | Deal 16. Then deal 9. The second attack ignores Guard. |
-| The Toll-Breaker | **No Toll on This Side**: If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight. | **No Toll on This Side** `t_farbank` | 0 | rare | If you have 10 coin or more, gain 1 Effort and draw 1 card. If you have less, gain 3 coin. | If you have 10 coin or more, gain 1 Effort and draw 2 cards. If you have less, gain 4 coin. |
+| The Toll-Breaker | **No Toll on This Side**: If you have 7 coin or more, the enemy takes 7 coin from you and gains 6 Guard. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight. | **No Toll on This Side** `t_farbank` | 0 | rare | If you have 10 coin or more, gain 1 Effort and draw 1 card. If you have less, gain 3 coin. | If you have 10 coin or more, gain 1 Effort and draw 2 cards. If you have less, gain 4 coin. |
 | The Gaoler | **Turn a Key**: You are **Crowded** (next round you draw 1 card fewer). Each **Turn a Key** the enemy plays makes **What the Keys Are For** stronger. | **Turn a Key** `t_key` | 1 | rare | Draw 2 cards. Then discard 1 card. | Draw 3 cards. Then discard 1 card. |
 | The Gaoler | **What the Keys Are For**: Deals 8, and 3 more for each time the enemy has played **Turn a Key** in this fight (up to 15 more). | **What the Keys Are For** `t_keysfor` | 1 | legendary | Deal 6, and 3 more for each Burden in your hand (up to 12 more). | Deal 8, and 3 more for each Burden in your hand (up to 15 more). |
 | The Flagellants | **The Lash**: The enemy loses 6 Health. For the rest of the fight, each of the enemy’s attacks deals 2 more damage. | **The Lash** `t_lash` | 0 | rare | Lose 3 Health. Your attacks deal 3 more damage this round. | Lose 3 Health. Your attacks deal 4 more damage this round. |
@@ -4377,7 +4377,7 @@ Every signature beside the card the player can take from it. 162 trophies: 29 un
 | The Grave-Bride | **Lifts the Veil**: Deals 5. A **Dread** is added to your discard pile for this fight. You are **Crowded** (next round you draw 1 card fewer). | **Lifts the Veil** `t_veil` | 1 | rare | The enemy gains 6 **Fear**. Draw 1 card. | The enemy gains 8 **Fear**. Draw 1 card. |
 | The Grave-Bride | **Till Death**: Deals 16. A **Guilt** is added to your discard pile for this fight. | **The Vow** ◆ `t_vow` | 2 | legendary | **Once in a fight**. For the rest of the fight, your Guard is not removed when a new round begins. | **Once in a fight**. For the rest of the fight, your Guard is not removed when a new round begins. Gain 6 Guard. |
 | The Beggar King | **Every Bowl in the City**: Deals 2, and 1 more for each member of the band still standing. | **Every Bowl in the City** ◆ `t_bowls` | 1 | legendary | Deal 2 4 times. | Deal 2 5 times. |
-| The Beggar King | **Alms for the King**: If you have 3 coin or more, the enemy takes 3 coin from you. If you have less, the enemy deals 0, and 1 more for each member of the band still standing. | **Alms for the King** `t_alms` | 0 | rare | Pay 2 coin. Gain 1 Effort and 4 Guard. | Pay 2 coin. Gain 1 Effort and 6 Guard. |
+| The Beggar King | **Alms for the King**: Deals 0, and 1 more for each member of the band still standing. The enemy takes 5 coin from you. | **Alms for the King** `t_alms` | 0 | rare | Pay 2 coin. Gain 1 Effort and 4 Guard. | Pay 2 coin. Gain 1 Effort and 6 Guard. |
 | The Wrecked Crew | **Find Your Feet**: The enemy gains 3 Guard. The enemy heals 8 Health. | **Find Your Feet** `t_findfeet` | 1 | uncommon | Gain 6 Guard. If you lost Health last round, heal 4 Health. | Gain 8 Guard. If you lost Health last round, heal 5 Health. |
 | The Host | **Returned with Thanks**: **Reads you**. Deals 4, and 1 more for each Health your attacks take from the enemy this round. | **Returned with Thanks** `t_courtesy` | 1 | legendary | Deal 6, and 1 more for each Health your attacks have made the enemy lose this round (up to 14 more). | Deal 8, and 1 more for each Health your attacks have made the enemy lose this round (up to 18 more). |
 | The Host | **Delighted You Could Come**: **Reads you**. The enemy gains 6 Guard. The enemy heals 4 Health. If you do not attack this round, a **Doubt** is added to your discard pile for this fight. | **Delighted You Could Come** `t_delighted` | 1 | rare | **Held**. Heal 3 Health, and 2 more for each round this card has been held (up to 8 more). | **Held**. Heal 4 Health, and 3 more for each round this card has been held (up to 9 more). |
@@ -4410,7 +4410,7 @@ Every signature beside the card the player can take from it. 162 trophies: 29 un
 | The Thing in the Weir | **It Drinks**: **Reads you**. Deals 14. If the enemy’s attacks have taken Health from you this round, the enemy heals 6 Health. If those attacks have taken none, the enemy loses 4 Health. | **It Drinks** `t_itdrinks` | 1 | legendary | Heal 1 Health for each Health your attacks have made the enemy lose this round (up to 6). Then deal 7. | Heal 1 Health for each Health your attacks have made the enemy lose this round (up to 8). Then deal 9. |
 | The Bell Under the Ice | **The Toll**: The enemy gains 7 Guard. At the end of the round 2 rounds after this one, you lose 5 Health. Guard does not block this loss. | **The Toll** `t_toll` | 1 | rare | At the end of the round 2 rounds after this one, the enemy loses 14 Health. Guard does not block this loss. | At the end of the round 2 rounds after this one, the enemy loses 19 Health. Guard does not block this loss. |
 | The Standard-Bearer | **The First Man**: **Reads you**. Deals 7. If you attack this round, the enemy deals 14 instead. | **The First Man** `t_firstman` | 1 | rare | Deal 7. If the enemy attacks this round, deal 12 instead. | Deal 9. If the enemy attacks this round, deal 15 instead. |
-| The Three of Flintpale | **The Arrears**: **Reads you**. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less coin, the enemy deals 13. | **The Arrears** `t_arrears` | 1 | rare | Gain 6 Guard, and 1 more for each 4 coin you carry (up to 8 more). | Gain 8 Guard, and 1 more for each 4 coin you carry (up to 10 more). |
+| The Three of Flintpale | **The Arrears**: **Reads you**. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less coin, the enemy deals 13. | **The Arrears** `t_arrears` | 1 | rare | Gain 6 Guard, and 1 more for each 4 coin you carry (up to 8 more). | Gain 8 Guard, and 1 more for each 4 coin you carry (up to 10 more). |
 | The Captain of the Wall | **Lay the Stone**: The enemy gains 20 Guard, and 4 less for each member of the band still standing. Deals 8. | **Lay the Stone** `t_laystone` | 1 | rare | Gain 5 Guard, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that broke in this run counts as 1 fewer. | Gain 7 Guard, and 2 more for each different enemy you have slain in this run (up to 12 more). Each enemy that broke in this run counts as 1 fewer. |
 | The Captain Who Ploughs | **The Old Trade**: Deals 19. | **The Old Trade** `t_oldtrade` | 2 | rare | Deal 14. If the enemy can break, the enemy gains 4 **Fear**. | Deal 17. If the enemy can break, the enemy gains 6 **Fear**. |
 | The Captain of the Chain | **Ship-Toll**: Deals 5, and 1 more for each 5 coin you carry (up to 8 more). | **Ship-Toll** `t_shiptoll` | 1 | rare | Deal 5, and 1 more for each 4 coin you carry (up to 10 more). | Deal 7, and 1 more for each 4 coin you carry (up to 12 more). |
@@ -4427,40 +4427,40 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 - **Bot:** a careful player with the plain reference deck of the level: fights won, rounds, share of Body lost, burdens kept for good a fight.
 - **Flags:** outside the band for its role. A flag in small letters is one the enemy’s entry accepts, with the reason there.
 
-336 rows, 100 bot fights each. Outside its band and not accepted: 124 rows (The Starved Deserter, The Toll-Men, The Resurrection Men, The Hedge-Witch, The Lost Soldier, The Road Preacher, The Levy, The Wildman, The Pit’s Favourite, The Sergeant-at-Arms, The Men-at-Arms, The Crossbowmen, The Drunk Knight, The Hedge Knight, The Reavers, The Reeve’s Champion, The Deacon and His Choir, The Flayed Prior, The Ferryman, The Free Company’s Captain, The Knocker, The Jarl and His Hearth-Men, The Winter Pack, The Bone-Saint, The Barrow-King, The Duellist, The Hanged Men, The Fen Lights, The Lord’s Champion, The Knife-Man, The Grey Sister, The Oath-Breaker, The Thief-Taker, The One Who Wears Your Face, The Pale Saint, The Champion of the Lists, The Night Mother, The Ashen Host, The Last Lord, The Choir Below, The Pale Rider, The Weeping Saint, The Creditor, The Headsman, The Witchfinder, The Toll-Breaker, The Fallen Paladin, The Grave-Bride, The Wrecked Crew, The Boar, The Carrion Birds, The Ice-Bound, The Fevered Man, The Sin-Eater, The Canon’s Man, The Summoner, The Leper, The False Pilgrim, The Hart, The Confessor, The Thing in the Weir, The Bell Under the Ice, The Standard-Bearer, The Three of Flintpale, The Captain of the Wall, The Captain Who Ploughs, The Captain of the Chain, The Keeper of the Fingers, Ceolwulf). Accepted: 40 rows across 21 enemies.
+336 rows, 100 bot fights each. Outside its band and not accepted: 128 rows (The Toll-Men, The Resurrection Men, The Hedge-Witch, The Lost Soldier, The Beggar King’s Boys, The Road Preacher, The Levy, The Wildman, The Pit’s Favourite, The Sergeant-at-Arms, The Men-at-Arms, The Crossbowmen, The Drunk Knight, The Hedge Knight, The Reavers, The Reeve’s Champion, The Deacon and His Choir, The Flayed Prior, The Ferryman, The Free Company’s Captain, The Knocker, The Jarl and His Hearth-Men, The Winter Pack, The Bone-Saint, The Barrow-King, The Duellist, The Hanged Men, The Fen Lights, The Lord’s Champion, The Knife-Man, The Grey Sister, The Oath-Breaker, The Thief-Taker, The One Who Wears Your Face, The Pale Saint, The Champion of the Lists, The Night Mother, The Ashen Host, The Last Lord, The Choir Below, The Pale Rider, The Weeping Saint, The Creditor, The Headsman, The Witchfinder, The Toll-Breaker, The Fallen Paladin, The Grave-Bride, The Beggar King, The Wrecked Crew, The Boar, The Carrion Birds, The Ice-Bound, The Fevered Man, The Sin-Eater, The Canon’s Man, The Summoner, The Leper, The False Pilgrim, The Hart, The Confessor, The Thing in the Weir, The Bell Under the Ice, The Standard-Bearer, The Three of Flintpale, The Captain of the Wall, The Captain Who Ploughs, The Captain of the Chain, The Keeper of the Fingers, Ceolwulf). Accepted: 38 rows across 20 enemies.
 
 | Enemy | Role | Level | Body | Shown a round | Worst round | Rounds at 14 / 20 / 28 | Lost, blocking half | Bot: won | Rounds | Body lost | Burdens kept | Flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| The Footpad | ordinary | 0 | 33 | 6.1 | 16 | 2.8 / 2.0 / 1.4 | 6.2 (24%) | 100% | 2.7 | 5% | 0.1 |  |
-| The Footpad | ordinary | 4 | 49 | 9.6 | 24 | 4.2 / 3.0 / 2.0 | 9.6 (29%) | 100% | 2.4 | 15% | 0.3 | short (accepted) |
-| The Footpad | ordinary | 8 | 65 | 12.5 | 32 | 5.9 / 4.0 / 3.0 | 11.7 (29%) | 100% | 2.3 | 18% | 0.4 | short (accepted) |
-| The Starved Deserter | ordinary | 0 | 42 | 6.0 | 12 | 3.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 3.0 | 3% | 0.0 | LOW |
-| The Starved Deserter | ordinary | 4 | 66 | 5.3 | 16 | 5.0 / 3.0 / 3.0 | 8.0 (24%) | 100% | 2.8 | 15% | 0.3 |  |
-| The Starved Deserter | ordinary | 8 | 90 | 6.7 | 20 | 6.0 / 5.0 / 3.0 | 10.0 (25%) | 100% | 2.7 | 12% | 0.2 |  |
-| The Toll-Men | gatekeeper | 0 | 40 | 4.8 | 16 | 3.3 / 2.0 / 2.0 | 13.0 (50%) | 100% | 3.7 | 17% | 0.0 |  |
-| The Toll-Men | gatekeeper | 4 | 60 | 8.2 | 24 | 5.6 / 3.8 / 2.3 | 21.4 (65%) | 100% | 3.2 | 34% | 0.3 | HIGH |
-| The Toll-Men | gatekeeper | 8 | 80 | 11.2 | 32 | 7.6 / 5.0 / 3.5 | 24.5 (61%) | 100% | 2.8 | 36% | 0.5 | HIGH, SHORT |
+| The Footpad | ordinary | 0 | 33 | 6.9 | 16 | 2.8 / 2.0 / 1.4 | 7.0 (27%) | 100% | 2.7 | 5% | 0.1 |  |
+| The Footpad | ordinary | 4 | 49 | 13.2 | 24 | 4.2 / 3.0 / 2.0 | 13.6 (41%) | 100% | 2.5 | 20% | 0.4 |  |
+| The Footpad | ordinary | 8 | 65 | 18.6 | 32 | 5.9 / 4.0 / 3.0 | 17.8 (44%) | 97% | 2.4 | 25% | 0.6 | short (accepted) |
+| The Starved Deserter | ordinary | 0 | 42 | 7.0 | 12 | 3.0 / 2.0 / 2.0 | 7.0 (27%) | 100% | 3.0 | 6% | 0.0 |  |
+| The Starved Deserter | ordinary | 4 | 66 | 7.3 | 16 | 5.0 / 3.0 / 3.0 | 11.0 (33%) | 100% | 2.8 | 19% | 0.3 |  |
+| The Starved Deserter | ordinary | 8 | 90 | 10.0 | 20 | 6.0 / 5.0 / 3.0 | 15.0 (38%) | 100% | 2.8 | 19% | 0.5 |  |
+| The Toll-Men | gatekeeper | 0 | 40 | 5.1 | 16 | 3.3 / 2.0 / 2.0 | 13.5 (52%) | 100% | 3.8 | 17% | 0.0 |  |
+| The Toll-Men | gatekeeper | 4 | 60 | 8.9 | 24 | 5.6 / 3.8 / 2.3 | 22.5 (68%) | 100% | 3.3 | 36% | 0.3 | HIGH |
+| The Toll-Men | gatekeeper | 8 | 80 | 12.2 | 32 | 7.6 / 5.0 / 3.5 | 26.0 (65%) | 100% | 2.8 | 38% | 0.5 | HIGH, SHORT |
 | The Cutpurse and Her Brother | ordinary | 0 | 38 | 3.5 | 10 | 3.0 / 2.0 / 2.0 | 5.3 (20%) | 100% | 3.0 | 4% | 0.0 | low (accepted) |
-| The Cutpurse and Her Brother | ordinary | 4 | 54 | 7.2 | 18 | 4.0 / 3.0 / 2.0 | 8.0 (24%) | 100% | 2.9 | 8% | 0.2 |  |
-| The Cutpurse and Her Brother | ordinary | 8 | 70 | 10.2 | 26 | 5.3 / 4.0 / 3.0 | 10.6 (27%) | 100% | 2.4 | 15% | 0.4 | short (accepted) |
+| The Cutpurse and Her Brother | ordinary | 4 | 54 | 8.8 | 18 | 4.0 / 3.0 / 2.0 | 9.7 (29%) | 100% | 2.9 | 11% | 0.2 |  |
+| The Cutpurse and Her Brother | ordinary | 8 | 70 | 13.5 | 26 | 5.3 / 4.0 / 3.0 | 13.9 (35%) | 100% | 2.5 | 18% | 0.4 | short (accepted) |
 | The Resurrection Men | ordinary | 0 | 43 | 4.3 | 11 | 4.9 / 3.0 / 2.0 | 11.4 (44%) | 100% | 5.3 | 6% | 0.0 | LONG |
 | The Resurrection Men | ordinary | 4 | 51 | 7.2 | 19 | 5.8 / 3.5 / 2.1 | 11.7 (35%) | 100% | 3.3 | 14% | 0.3 |  |
 | The Resurrection Men | ordinary | 8 | 59 | 12.3 | 27 | 6.7 / 4.0 / 3.0 | 12.9 (32%) | 100% | 2.3 | 13% | 0.4 | SHORT |
 | The Hedge-Witch | ordinary | 0 | 40 | 0.0 | 0 | 3.0 / 2.0 / 2.0 | 3.0 (12%) | 100% | 3.0 | 12% | 0.0 |  |
 | The Hedge-Witch | ordinary | 4 | 68 | 3.7 | 11 | 5.0 / 4.0 / 3.0 | 11.0 (33%) | 100% | 3.1 | 10% | 0.0 |  |
 | The Hedge-Witch | ordinary | 8 | 96 | 5.0 | 15 | 7.0 / 5.0 / 4.0 | 13.0 (33%) | 100% | 2.8 | 6% | 0.0 | LOW |
-| The Bailiff’s Men | gatekeeper | 0 | 36 | 5.9 | 22 | 5.5 / 2.6 / 1.8 | 22.0 (85%) | 98% | 4.2 | 18% | 0.1 |  |
-| The Bailiff’s Men | gatekeeper | 4 | 64 | 7.7 | 28 | 8.7 / 4.5 / 2.9 | 19.2 (58%) | 100% | 3.3 | 19% | 0.1 |  |
-| The Bailiff’s Men | gatekeeper | 8 | 92 | 10.5 | 38 | 16.1 / 6.6 / 4.2 | 23.5 (59%) | 100% | 3.1 | 20% | 0.3 | spike (accepted) |
+| The Bailiff’s Men | gatekeeper | 0 | 36 | 6.6 | 22 | 6.5 / 2.7 / 1.8 | 27.7 (106%) | 95% | 4.6 | 22% | 0.2 |  |
+| The Bailiff’s Men | gatekeeper | 4 | 64 | 8.1 | 30 | 9.6 / 4.6 / 2.9 | 20.4 (62%) | 100% | 3.3 | 19% | 0.2 | spike (accepted) |
+| The Bailiff’s Men | gatekeeper | 8 | 92 | 10.3 | 38 | 17.8 / 6.8 / 4.3 | 24.2 (60%) | 100% | 3.1 | 19% | 0.3 | spike (accepted) |
 | The Lost Soldier | gatekeeper | 0 | 33 | 3.0 | 9 | 4.0 / 2.0 / 2.0 | 9.0 (35%) | 100% | 3.5 | 13% | 0.0 |  |
 | The Lost Soldier | gatekeeper | 4 | 45 | 6.5 | 13 | 5.0 / 3.0 / 2.0 | 11.0 (33%) | 100% | 2.6 | 20% | 0.1 | SHORT |
 | The Lost Soldier | gatekeeper | 8 | 57 | 8.5 | 17 | 7.0 / 4.0 / 3.0 | 13.0 (33%) | 100% | 2.1 | 18% | 0.1 | SHORT |
 | The Drowned Man | ordinary | 0 | 40 | 5.0 | 9 | 4.0 / 2.0 / 2.0 | 8.0 (31%) | 100% | 3.4 | 5% | 0.0 |  |
 | The Drowned Man | ordinary | 4 | 64 | 7.7 | 13 | 6.0 / 4.0 / 3.0 | 12.0 (36%) | 100% | 3.6 | 8% | 0.1 |  |
 | The Drowned Man | ordinary | 8 | 88 | 10.3 | 17 | 8.0 / 5.0 / 4.0 | 16.0 (40%) | 100% | 3.4 | 12% | 0.2 |  |
-| The Beggar King’s Boys | ordinary | 0 | 40 | 3.3 | 12 | 2.4 / 2.0 / 1.2 | 3.8 (14%) | 100% | 2.2 | 1% | 0.0 | low (accepted), short (accepted) |
-| The Beggar King’s Boys | ordinary | 4 | 60 | 5.1 | 20 | 4.0 / 3.0 / 2.0 | 5.6 (17%) | 100% | 2.5 | 8% | 0.2 |  |
-| The Beggar King’s Boys | ordinary | 8 | 80 | 7.5 | 28 | 5.8 / 4.0 / 3.0 | 7.5 (19%) | 100% | 2.3 | 12% | 0.3 | short (accepted) |
+| The Beggar King’s Boys | ordinary | 0 | 40 | 4.2 | 12 | 2.4 / 2.0 / 1.2 | 5.0 (19%) | 100% | 2.3 | 2% | 0.0 | low (accepted), short (accepted) |
+| The Beggar King’s Boys | ordinary | 4 | 60 | 11.3 | 20 | 4.0 / 3.0 / 2.0 | 13.1 (40%) | 100% | 2.6 | 16% | 0.3 |  |
+| The Beggar King’s Boys | ordinary | 8 | 80 | 20.1 | 28 | 5.8 / 4.0 / 3.0 | 20.3 (51%) | 100% | 2.6 | 28% | 0.6 | HIGH |
 | The Road Preacher | ordinary | 0 | 42 | 5.0 | 10 | 3.0 / 2.0 / 2.0 | 5.0 (19%) | 100% | 2.6 | 5% | 0.0 |  |
 | The Road Preacher | ordinary | 4 | 66 | 10.0 | 16 | 5.0 / 4.0 / 3.0 | 15.0 (45%) | 100% | 3.0 | 10% | 0.1 |  |
 | The Road Preacher | ordinary | 8 | 90 | 12.7 | 20 | 6.0 / 5.0 / 4.0 | 19.0 (48%) | 100% | 2.7 | 6% | 0.1 | LOW |
@@ -4512,9 +4512,9 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Reeve’s Champion | boss | 0 | 42 | 13.4 | 31 | 5.8 / 3.5 / 2.0 | 38.7 (149%) | 90% | 8.8 | 31% | 0.3 |  |
 | The Reeve’s Champion | boss | 4 | 74 | 18.7 | 39 | 10.9 / 6.2 / 4.1 | 57.4 (174%) | 79% | 5.8 | 46% | 0.7 | DEADLY |
 | The Reeve’s Champion | boss | 8 | 106 | 23.4 | 46 | 18.4 / 8.9 / 5.6 | 59.5 (149%) | 91% | 4.9 | 40% | 0.6 |  |
-| The Deacon and His Choir | boss | 0 | 52 | 9.5 | 29 | 5.0 / 3.2 / 3.0 | 19.4 (75%) | 78% | 4.9 | 41% | 0.3 | DEADLY |
+| The Deacon and His Choir | boss | 0 | 52 | 9.6 | 29 | 5.0 / 3.2 / 3.0 | 19.7 (76%) | 78% | 4.9 | 42% | 0.3 | DEADLY |
 | The Deacon and His Choir | boss | 4 | 84 | 12.0 | 31 | 7.6 / 5.3 / 4.0 | 26.1 (79%) | 95% | 4.4 | 32% | 0.5 |  |
-| The Deacon and His Choir | boss | 8 | 116 | 16.9 | 41 | 9.9 / 7.0 / 5.0 | 34.7 (87%) | 95% | 3.9 | 37% | 0.7 | SHORT |
+| The Deacon and His Choir | boss | 8 | 116 | 16.9 | 41 | 10.2 / 7.0 / 5.0 | 34.7 (87%) | 95% | 3.9 | 37% | 0.7 | SHORT |
 | The Flayed Prior | boss | 0 | 40 | 8.9 | 24 | 3.3 / 2.3 / 2.0 | 17.0 (65%) | 82% | 3.4 | 54% | 0.4 | HIGH, SHORT, DEADLY |
 | The Flayed Prior | boss | 4 | 76 | 11.6 | 33 | 5.6 / 4.1 / 3.0 | 25.6 (78%) | 74% | 3.5 | 61% | 0.5 | HIGH, SHORT, DEADLY |
 | The Flayed Prior | boss | 8 | 112 | 12.8 | 41 | 9.2 / 6.2 / 4.4 | 33.1 (83%) | 89% | 3.5 | 46% | 0.5 | SHORT |
@@ -4542,18 +4542,18 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Bone-Saint | boss | 7 | 108 | 6.3 | 24 | 15.0 / 8.6 / 5.4 | 17.8 (47%) | 100% | 3.6 | 20% | 0.5 | LOW, SHORT |
 | The Bone-Saint | boss | 8 | 117 | 9.1 | 27 | 19.8 / 10.0 / 6.7 | 32.4 (81%) | 99% | 3.8 | 24% | 0.7 | LOW, SHORT |
 | The Bone-Saint | boss | 9 | 126 | 10.0 | 31 | 20.7 / 10.5 / 6.6 | 33.7 (84%) | 98% | 4.2 | 27% | 0.7 | LOW |
-| The Barrow-King | boss | 0 | 53 | 6.4 | 30 | 4.4 / 3.3 / 2.3 | 11.0 (42%) | 96% | 4.2 | 27% | 0.3 |  |
-| The Barrow-King | boss | 4 | 81 | 7.1 | 19 | 6.7 / 5.0 / 3.2 | 16.0 (49%) | 97% | 3.8 | 27% | 0.6 | SHORT |
-| The Barrow-King | boss | 8 | 109 | 11.3 | 46 | 8.8 / 6.6 / 4.4 | 19.1 (48%) | 98% | 3.2 | 13% | 0.3 | LOW, SHORT |
+| The Barrow-King | boss | 0 | 51 | 7.2 | 30 | 4.4 / 3.3 / 2.3 | 12.3 (47%) | 97% | 4.1 | 23% | 0.2 |  |
+| The Barrow-King | boss | 4 | 75 | 11.4 | 38 | 6.7 / 4.4 / 3.2 | 19.3 (58%) | 95% | 3.6 | 29% | 0.5 | SHORT |
+| The Barrow-King | boss | 8 | 99 | 14.6 | 46 | 8.8 / 5.3 / 4.2 | 23.4 (59%) | 96% | 3.0 | 19% | 0.5 | LOW, SHORT |
 | The Plague Cart | ordinary | 0 | 41 | 4.3 | 12 | 2.3 / 2.0 / 1.2 | 5.3 (20%) | 100% | 2.3 | 3% | 0.2 | low (accepted), short (accepted) |
 | The Plague Cart | ordinary | 4 | 57 | 13.7 | 20 | 4.0 / 3.0 / 2.0 | 16.1 (49%) | 100% | 2.5 | 17% | 0.7 | short (accepted) |
 | The Plague Cart | ordinary | 8 | 73 | 20.9 | 28 | 5.0 / 3.3 / 3.0 | 21.6 (54%) | 100% | 2.2 | 26% | 1.1 | short (accepted) |
 | The Duellist | gatekeeper | 0 | 29 | 6.0 | 12 | 3.0 / 2.0 / 2.0 | 14.0 (54%) | 100% | 5.0 | 3% | 0.0 | LOW |
 | The Duellist | gatekeeper | 4 | 57 | 10.7 | 16 | 6.0 / 4.0 / 3.0 | 32.0 (97%) | 100% | 4.0 | 28% | 0.1 |  |
 | The Duellist | gatekeeper | 8 | 85 | 13.3 | 20 | 9.1 / 6.0 / 4.0 | 36.0 (90%) | 100% | 3.1 | 33% | 0.6 |  |
-| The Tax Farmer and His Guard | gatekeeper | 0 | 42 | 3.0 | 12 | 4.2 / 2.6 / 2.0 | 9.9 (38%) | 100% | 4.0 | 8% | 0.0 |  |
-| The Tax Farmer and His Guard | gatekeeper | 4 | 86 | 6.4 | 16 | 9.8 / 5.8 / 3.8 | 23.2 (70%) | 100% | 4.6 | 17% | 0.1 |  |
-| The Tax Farmer and His Guard | gatekeeper | 8 | 130 | 7.0 | 20 | 16.3 / 9.3 / 6.2 | 24.0 (60%) | 97% | 4.0 | 19% | 0.3 |  |
+| The Tax Farmer and His Guard | gatekeeper | 0 | 42 | 4.0 | 15 | 4.4 / 2.6 / 2.0 | 12.5 (48%) | 100% | 4.2 | 9% | 0.0 |  |
+| The Tax Farmer and His Guard | gatekeeper | 4 | 86 | 6.7 | 23 | 10.6 / 6.0 / 4.0 | 25.6 (78%) | 100% | 4.7 | 21% | 0.2 |  |
+| The Tax Farmer and His Guard | gatekeeper | 8 | 130 | 6.7 | 20 | 17.7 / 9.5 / 6.4 | 24.4 (61%) | 97% | 4.1 | 19% | 0.3 |  |
 | The Hanged Men | gatekeeper | 0 | 39 | 7.5 | 12 | 4.0 / 2.0 / 2.0 | 13.7 (53%) | 100% | 3.8 | 11% | 0.0 |  |
 | The Hanged Men | gatekeeper | 4 | 51 | 17.0 | 20 | 5.0 / 3.0 / 2.0 | 17.8 (54%) | 100% | 3.1 | 20% | 0.3 |  |
 | The Hanged Men | gatekeeper | 8 | 63 | 24.6 | 28 | 6.1 / 4.0 / 3.0 | 25.7 (64%) | 99% | 2.5 | 29% | 0.7 | SHORT |
@@ -4626,9 +4626,9 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Fair’s Champion | ordinary | 0 | 44 | 3.7 | 11 | 3.0 / 2.0 / 2.0 | 6.0 (23%) | 100% | 2.6 | 7% | 0.0 |  |
 | The Fair’s Champion | ordinary | 4 | 68 | 3.8 | 15 | 6.0 / 4.0 / 3.0 | 8.0 (24%) | 100% | 2.8 | 12% | 0.1 |  |
 | The Fair’s Champion | ordinary | 8 | 92 | 6.3 | 19 | 10.0 / 5.0 / 4.0 | 10.0 (25%) | 100% | 2.7 | 12% | 0.2 |  |
-| The Creditor | boss | 3 | 86 | 10.9 | 39 | 8.0 / 5.4 / 4.0 | 24.8 (80%) | 97% | 4.5 | 23% | 0.4 | LOW, SPIKE |
-| The Creditor | boss | 5 | 106 | 14.2 | 43 | 9.5 / 6.2 / 4.5 | 37.9 (108%) | 98% | 4.4 | 23% | 0.4 | LOW, SPIKE |
-| The Creditor | boss | 8 | 136 | 15.6 | 44 | 12.3 / 7.9 / 5.6 | 36.9 (92%) | 96% | 4.3 | 35% | 0.7 |  |
+| The Creditor | boss | 3 | 86 | 11.7 | 39 | 8.1 / 5.6 / 4.0 | 28.1 (91%) | 97% | 4.7 | 24% | 0.4 | LOW, SPIKE |
+| The Creditor | boss | 5 | 106 | 13.9 | 43 | 9.8 / 6.7 / 4.5 | 40.2 (115%) | 98% | 4.4 | 25% | 0.4 | SPIKE |
+| The Creditor | boss | 8 | 136 | 16.1 | 44 | 13.9 / 8.1 / 5.7 | 39.1 (98%) | 95% | 4.4 | 36% | 0.7 |  |
 | The Headsman | boss | 0 | 60 | 10.5 | 25 | 5.5 / 3.2 / 3.0 | 29.1 (112%) | 90% | 4.9 | 44% | 0.7 |  |
 | The Headsman | boss | 4 | 104 | 11.3 | 43 | 8.0 / 6.0 / 4.3 | 28.6 (87%) | 75% | 4.6 | 48% | 0.7 | DEADLY, spike (accepted) |
 | The Headsman | boss | 8 | 148 | 15.6 | 39 | 11.8 / 8.0 / 6.0 | 39.5 (99%) | 93% | 4.2 | 45% | 0.9 |  |
@@ -4636,8 +4636,8 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Witchfinder | boss | 5 | 99 | 16.5 | 40 | 16.8 / 7.8 / 4.7 | 56.8 (162%) | 100% | 4.8 | 25% | 0.5 |  |
 | The Witchfinder | boss | 8 | 126 | 18.8 | 54 | 22.8 / 10.8 / 6.4 | 53.1 (133%) | 98% | 4.5 | 34% | 0.7 | SPIKE |
 | The Slaver and His Crew | boss | 3 | 82 | 11.1 | 24 | 24.0 / 7.0 / 3.9 | 34.3 (111%) | 100% | 4.5 | 27% | 0.6 |  |
-| The Slaver and His Crew | boss | 5 | 102 | 13.6 | 34 | 25.1 / 9.5 / 5.2 | 59.5 (170%) | 100% | 4.3 | 37% | 0.8 |  |
-| The Slaver and His Crew | boss | 8 | 132 | 17.2 | 34 | 25.9 / 13.4 / 6.7 | 49.6 (124%) | 95% | 4.1 | 51% | 1.1 |  |
+| The Slaver and His Crew | boss | 5 | 102 | 13.6 | 34 | 25.1 / 9.5 / 5.2 | 59.5 (170%) | 99% | 4.3 | 37% | 0.8 |  |
+| The Slaver and His Crew | boss | 8 | 132 | 17.2 | 34 | 25.9 / 13.4 / 6.7 | 49.6 (124%) | 88% | 4.1 | 54% | 1.1 |  |
 | The Toll-Breaker | boss | 0 | 58 | 8.5 | 19 | 4.5 / 3.2 / 2.7 | 15.4 (59%) | 98% | 4.2 | 31% | 0.2 |  |
 | The Toll-Breaker | boss | 4 | 102 | 12.5 | 27 | 7.2 / 5.4 / 4.0 | 28.6 (87%) | 82% | 4.5 | 56% | 1.3 | HIGH, DEADLY |
 | The Toll-Breaker | boss | 8 | 146 | 16.8 | 35 | 10.4 / 7.6 / 5.8 | 41.7 (104%) | 89% | 4.2 | 55% | 1.1 |  |
@@ -4662,12 +4662,12 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Grave-Bride | boss | 3 | 71 | 11.0 | 27 | 7.6 / 4.8 / 3.2 | 21.7 (70%) | 93% | 4.1 | 36% | 0.9 |  |
 | The Grave-Bride | boss | 5 | 85 | 14.0 | 31 | 9.1 / 5.8 / 4.0 | 34.7 (99%) | 97% | 3.8 | 37% | 1.1 | SHORT |
 | The Grave-Bride | boss | 8 | 106 | 15.0 | 26 | 12.2 / 7.2 / 4.9 | 30.0 (75%) | 91% | 3.5 | 43% | 1.2 | SHORT |
-| The Beggar King | boss | 3 | 89 | 9.3 | 26 | 7.0 / 5.0 / 4.0 | 19.4 (63%) | 100% | 4.2 | 19% | 0.3 | low (accepted) |
-| The Beggar King | boss | 5 | 115 | 11.7 | 34 | 9.0 / 6.2 / 5.0 | 31.6 (90%) | 98% | 4.3 | 32% | 0.6 |  |
-| The Beggar King | boss | 8 | 154 | 14.5 | 40 | 12.4 / 8.0 / 6.0 | 36.8 (92%) | 89% | 4.4 | 49% | 0.9 |  |
-| The Wrecked Crew | gatekeeper | 3 | 60 | 8.3 | 26 | 6.6 / 4.4 / 3.0 | 14.7 (47%) | 100% | 3.4 | 11% | 0.2 |  |
-| The Wrecked Crew | gatekeeper | 5 | 72 | 13.1 | 34 | 7.2 / 4.9 / 3.3 | 26.7 (76%) | 98% | 3.2 | 22% | 0.4 | SPIKE |
-| The Wrecked Crew | gatekeeper | 8 | 90 | 17.5 | 40 | 9.0 / 5.9 / 4.0 | 26.4 (66%) | 99% | 3.2 | 32% | 0.7 | SPIKE |
+| The Beggar King | boss | 3 | 89 | 13.5 | 26 | 7.0 / 5.0 / 4.0 | 27.8 (90%) | 100% | 4.4 | 37% | 0.6 |  |
+| The Beggar King | boss | 5 | 115 | 17.7 | 34 | 9.1 / 6.2 / 5.0 | 47.2 (135%) | 85% | 4.3 | 62% | 1.2 | HIGH |
+| The Beggar King | boss | 8 | 154 | 23.0 | 40 | 12.5 / 8.0 / 6.0 | 58.5 (146%) | 41% | 3.9 | 89% | 1.5 | HIGH, SHORT, DEADLY |
+| The Wrecked Crew | gatekeeper | 3 | 60 | 9.4 | 26 | 6.6 / 4.4 / 3.0 | 16.6 (54%) | 100% | 3.5 | 14% | 0.3 |  |
+| The Wrecked Crew | gatekeeper | 5 | 72 | 14.5 | 34 | 7.2 / 4.9 / 3.3 | 29.3 (84%) | 98% | 3.3 | 26% | 0.5 | SPIKE |
+| The Wrecked Crew | gatekeeper | 8 | 90 | 18.9 | 40 | 8.9 / 5.9 / 4.0 | 28.5 (71%) | 98% | 3.2 | 37% | 0.8 | HIGH, SPIKE |
 | The Host | boss | 3 | 97 | 14.8 | 48 | 10.0 / 6.0 / 5.0 | 45.7 (147%) | 99% | 6.0 | 35% | 0.1 | spike (accepted) |
 | The Host | boss | 5 | 115 | 12.5 | 48 | 12.1 / 7.0 / 5.0 | 46.1 (132%) | 100% | 5.6 | 24% | 0.1 | low (accepted), spike (accepted) |
 | The Host | boss | 8 | 142 | 18.3 | 64 | 13.5 / 9.0 / 6.0 | 54.5 (136%) | 100% | 4.9 | 14% | 0.1 | low (accepted), spike (accepted) |
@@ -4758,9 +4758,9 @@ From `node design/cards/threat.js --fights 100`. Every enemy at three levels: 0,
 | The Captain Who Ploughs | boss | 0 | 54 | 8.6 | 15 | 5.4 / 3.4 / 2.1 | 24.9 (96%) | 100% | 5.0 | 11% | 0.1 | LOW |
 | The Captain Who Ploughs | boss | 4 | 86 | 13.1 | 23 | 8.4 / 5.7 / 4.0 | 35.9 (109%) | 97% | 4.2 | 38% | 0.7 |  |
 | The Captain Who Ploughs | boss | 8 | 118 | 17.2 | 31 | 12.4 / 7.7 / 5.0 | 42.5 (106%) | 98% | 3.8 | 35% | 0.6 | SHORT |
-| The Captain of the Chain | boss | 0 | 52 | 6.8 | 18 | 4.0 / 2.3 / 2.0 | 18.2 (70%) | 100% | 3.9 | 30% | 0.1 | SHORT |
-| The Captain of the Chain | boss | 4 | 92 | 9.6 | 27 | 7.0 / 5.0 / 3.4 | 29.4 (89%) | 95% | 4.4 | 49% | 0.6 |  |
-| The Captain of the Chain | boss | 8 | 132 | 12.9 | 35 | 11.1 / 7.0 / 5.0 | 36.0 (90%) | 97% | 4.0 | 47% | 0.8 |  |
+| The Captain of the Chain | boss | 0 | 52 | 7.8 | 18 | 4.0 / 2.3 / 2.0 | 19.9 (77%) | 100% | 4.0 | 30% | 0.1 | SHORT |
+| The Captain of the Chain | boss | 4 | 84 | 13.3 | 27 | 6.7 / 4.5 / 3.0 | 33.3 (101%) | 95% | 4.2 | 55% | 0.8 | HIGH |
+| The Captain of the Chain | boss | 8 | 116 | 19.1 | 35 | 9.1 / 6.0 / 4.5 | 44.0 (110%) | 87% | 3.8 | 62% | 1.1 | HIGH, SHORT |
 | The Keeper of the Fingers | gatekeeper | 0 | 36 | 7.2 | 15 | 5.0 / 2.3 / 1.8 | 17.9 (69%) | 100% | 5.2 | 16% | 0.2 |  |
 | The Keeper of the Fingers | gatekeeper | 4 | 60 | 11.0 | 23 | 11.8 / 5.2 / 2.9 | 28.6 (87%) | 97% | 4.1 | 32% | 0.6 | HIGH |
 | The Keeper of the Fingers | gatekeeper | 8 | 84 | 16.9 | 31 | 23.3 / 9.2 / 5.0 | 35.8 (90%) | 96% | 3.3 | 42% | 0.8 | HIGH |
@@ -4795,7 +4795,7 @@ First met at level 0: 73. From level 3: 21. From level 7: 8. In a band: 24. With
 - The Appointed Hour is a kill clock: 30 Health that nothing stops. At level 0 that is the whole of a character. It is meant to be, but it is the one enemy card that can end a run outright.
 - Trophies were written to be worth a slot in two decks, but none has been played. Three look strong to me: The Vow (Guard never fades), She Forbids (a round in which its attacks do nothing) and Wearing Your Coat. Two look thin: Count the Coin and No Toll on This Side.
 - Three mythic trophies: The Face You Wore, The Appointed Hour, The Sword You Carried. Whether an enemy should be able to drop a mythic at all is a decision about rarity, not about enemies.
-- Coin taken by an enemy’s card is meant to come back if it is slain. The engine also counts coin the player spends by a card as taken.
+- Coin taken by an enemy’s card is meant to come back if it is slain. It does so only then: an enemy that breaks and leaves keeps it.
 - Only the first signature and trophy of a boss are read by the run rules today; the second pair is in `signatures`.
 - Forty-nine of the 84 are written as bosses, because anything a place names for a way out was given two signatures and a change. Many of them are small bosses. If way-outs should mostly be held by hard ordinary enemies, about twenty of these could lose their second signature and nothing else.
 - The bands are narrow next to the noise of the measure: at 20 fights a row about thirty rows fall outside, at 200 one. The numbers were set against the 200-fight table, so a different seed will move a few rows over an edge by a point or two.
