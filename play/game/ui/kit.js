@@ -349,7 +349,7 @@ const OTHER_NAME = { enemy: 'foe', foe: 'enemy' };
 function final(name, key) { if (!FIN.n || !name) return null; const i = name.indexOf('/'), k0 = name.slice(0, i), kind = k0 === 'foe' ? 'enemy' : k0, own = kind + name.slice(i); let p = FIN.pics[name]; if (!p && OTHER_NAME[k0]) p = FIN.pics[OTHER_NAME[k0] + name.slice(i)];
   if (!p || !p.file) return null; let nth = 0; const by = key != null && key !== '' ? String(key) : LOOK;
   if (kind !== 'card' && by != null && Array.isArray(p.more) && p.more.length) { const all = [p].concat(p.more.filter(m => m && m.file)); nth = mixed(by + '|' + own) % all.length; p = all[nth]; }
-  return { name: own, kind, nth, src: FIN.base + p.file + (p.t != null ? '?t=' + p.t : ''), w: p.w, h: p.h }; }
+  return { name: own, kind, nth, src: FIN.base + p.file + (p.y != null ? (p.st != null ? '?t=' + p.st : '') + '#' + [p.y, p.w, p.h].join(',') : p.t != null ? '?t=' + p.t : ''), w: p.w, h: p.h }; }
 // every thing of the game that has a placeholder picture, by the address of that placeholder
 function things() { if (THINGS && THINGS.art === CFG.art) return THINGS; const by = new Map(), names = {}, F = X(), D = (root.Run && root.Run.D) || {};
   const add = (src, name, called) => { if (!src) return; names[name] = called; const l = by.get(src); if (l) l.push(name); else by.set(src, [name]); };
@@ -415,8 +415,8 @@ const TONES = {
 // more than BUDGET of it is done between two frames: the pictures left over stay dark for a frame or two and are drawn then.
 const BAKE = { spent: 0, raf: 0, wait: new Set(), n: 0, ms: 0, most: 0, BUDGET: 6 };
 function pump() { BAKE.raf = 0; BAKE.spent = 0; const l = [...BAKE.wait]; BAKE.wait.clear(); for (const c of l) if (c.isConnected) draw(c); }
-function toned(r, level) { const key = String(level), f = TONES[key]; if (!f) return r.img; r.tones = r.tones || {}; if (r.tones[key]) return r.tones[key];
-  const t0 = root.performance.now(), w = r.img.naturalWidth, h = r.img.naturalHeight, s = Math.min(1, 1280 / Math.max(w, h)), c = blank(w * s, h * s), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(r.img, 0, 0, c.width, c.height); f(g); r.tones[key] = c;
+function toned(r, level) { const key = String(level), f = TONES[key]; if (!f) return own(r); r.tones = r.tones || {}; if (r.tones[key]) return r.tones[key];
+  const t0 = root.performance.now(), w = r.img.naturalWidth, h = r.img.naturalHeight, s = Math.min(1, 1280 / Math.max(w, h)), c = blank(w * s, h * s), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; whole(g, r, c.width, c.height); f(g); r.tones[key] = c;
   const ms = root.performance.now() - t0; BAKE.spent += ms; BAKE.n++; BAKE.ms += ms; BAKE.most = Math.max(BAKE.most, ms); if (!BAKE.raf) BAKE.raf = root.requestAnimationFrame(pump); return c; }
 // A picture shown much smaller than it was painted is made smaller by halves, and each half is kept: a browser that shrinks it in one step may
 // skip most of its points, and a painting then looks like coarse pixels. k: how large it is wanted, as a part of its full size.
@@ -447,9 +447,20 @@ function cut(cv) { let p = cv.parentElement, frame = null; for (let n = 0; p && 
 function unfinish(cv) { cv._final = null; cv._key = null; BAKE.wait.delete(cv); cv.className = cv.className.replace(/\b(final(-\w+)?|cut)\b/g, '').replace(/\s+/g, ' ').trim(); cv.style.backgroundImage = ''; if (cv._was) { cv.style.width = cv._was[0]; cv.style.height = cv._was[1]; cv.style.margin = cv._was[2]; cv._was = null; }
   const box = cv.parentNode; if (box && box.classList) { box.classList.remove('final', 'slight', 'mid');   // a figure that stood as a panel stands free again, with its outline
     if (box.classList.contains('kit-fig') && doc && !(cv.previousElementSibling && cv.previousElementSibling.classList.contains('kit-halo'))) { const hc = doc.createElement('canvas'); hc.className = 'kit-halo'; hc.width = hc.height = 1; hc.setAttribute('aria-hidden', 'true'); box.insertBefore(hc, cv); } } }
-function load(src) { let r = IMGS.get(src); if (!r) { r = { img: new Image(), ok: null, wait: new Set() }; IMGS.set(src, r);
+// The web pack lays several pictures on one sheet (pack-web.py), because a page there may hold only so many files. Such a picture's
+// address ends in '#y,w,h': the sheet is loaded once, and the picture is the part of it that begins y points down. Its `img` is then
+// no image but { naturalWidth, naturalHeight, sheet, y }, and whole() draws it.
+function load(src) { let r = IMGS.get(src); if (r) return r; r = { img: null, ok: null, wait: new Set(), then: null }; IMGS.set(src, r);
+  const done = ok => { r.ok = ok; r.wait.forEach(draw); r.wait.clear(); const l = r.then; r.then = null; if (l) l.forEach(f => f()); }, at = src.indexOf('#');
+  if (at > 0) { const [y, w, h] = src.slice(at + 1).split(',').map(Number), s = load(src.slice(0, at)); r.img = { naturalWidth: w, naturalHeight: h, sheet: s.img, y };
+    if (s.ok === null) (s.then = s.then || []).push(() => done(s.ok)); else r.ok = s.ok; return r; }
   // (decoded before it is drawn, so that the first drawing of a painted picture does not wait for it)
-  const ready = () => { r.ok = true; r.wait.forEach(draw); r.wait.clear(); }; r.img.onload = () => { if (r.img.decode) r.img.decode().then(ready, ready); else ready(); }; r.img.onerror = () => { r.ok = false; r.wait.forEach(draw); r.wait.clear(); }; r.img.src = src; } return r; }
+  r.img = new Image(); r.img.onload = () => { if (r.img.decode) r.img.decode().then(() => done(true), () => done(true)); else done(true); }; r.img.onerror = () => done(false); r.img.src = src; return r; }
+// Draws a loaded picture whole into a field dw by dh. A part of a sheet that is made smaller is cut out first, so that no point of its
+// neighbour on the sheet is mixed into its edge.
+function whole(g, r, dw, dh) { const i = r.img; if (!i.sheet) return g.drawImage(i, 0, 0, dw, dh); const w = i.naturalWidth, h = i.naturalHeight;
+  if (dw === w && dh === h) return g.drawImage(i.sheet, 0, i.y, w, h, 0, 0, w, h); const c = blank(w, h); c.getContext('2d').drawImage(i.sheet, 0, i.y, w, h, 0, 0, w, h); g.drawImage(c, 0, 0, dw, dh); }
+const own = r => { if (!r.img.sheet) return r.img; if (!r.own) { r.own = blank(r.img.naturalWidth, r.img.naturalHeight); whole(r.own.getContext('2d'), r, r.own.width, r.own.height); } return r.own; };
 // What never changes is drawn into the picture once. A CSS filter on the element would do the same work again for every frame of
 // every animation near it, which is what made the fight screen slow.
 //   data-fx="dusk": a bright picture is darkened where it is bright, so that figures and cards stand out before it. The local
@@ -458,7 +469,7 @@ function load(src) { let r = IMGS.get(src); if (!r) { r = { img: new Image(), ok
 //   file), the picture gets the class fx-live and the style sheet may run a filter on it instead.
 const GAIN = [1, 1, .8, .65, .54, .45, .39, .34, .3, .27, .24];
 function dusked(r) { if (r.dusk !== undefined) return r.dusk; const w = r.img.naturalWidth, h = r.img.naturalHeight; r.dusk = null;
-  try { const c = doc.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(r.img, 0, 0); const d = g.getImageData(0, 0, w, h), p = d.data;
+  try { const c = doc.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); whole(g, r, w, h); const d = g.getImageData(0, 0, w, h), p = d.data;
     const gw = Math.min(w, 48), gh = Math.min(h, 24), num = new Float64Array(gw * gh), den = new Float64Array(gw * gh);
     for (let y = 0; y < h; y++) { const gy = Math.min(gh - 1, Math.floor(y * gh / h)); for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, a = p[i + 3] / 255, k = gy * gw + Math.min(gw - 1, Math.floor(x * gw / w)); num[k] += (.2126 * p[i] + .7152 * p[i + 1] + .0722 * p[i + 2]) / 255 * a; den[k] += a; } }
     const blur = (src, n, m, sig, across) => { const out = new Float64Array(src.length), wt = []; for (let k = 0; k < n; k++) wt.push(Math.exp(-k * k / (2 * sig * sig)));
