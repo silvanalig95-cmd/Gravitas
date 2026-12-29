@@ -76,7 +76,7 @@ const W = s => new RegExp('\\b(?:' + s + ')\\b');
 const Wi = s => new RegExp('\\b(?:' + s + ')\\b', 'i');
 const SUBJECTS = [
   { group: 'Faith', title: 'Saints by name', cat: true,
-    reads: 'Three saints are named in the build: Orran, Hild and Wend, each only in the name of a place a land can bear. The map names five on its lands and seats (Cuthred, Edmund, Wystan twice, Cyneburh, Sigeric) and builds village names on four more roots that are saints in the stock (Orran-, Hild-, Wend-, Aldric-). No saint has a story, a feast or a deed yet. Kings and saints share one stock of names: the three living kings (Oswin, Sigeric, Thurstan) all bear a saint’s name.',
+    reads: 'Three saints are named in the build: Orran, Hild and Wend, each only in the name of a place a land can bear. The map names five on its lands and seats (Cuthred, Edran, Velian twice, Ysmere, Sigeric) and builds village names on four more roots that are saints in the stock (Orran-, Hild-, Wend-, Aldric-). No saint has a story, a feast or a deed yet. Kings and saints share one stock of names: the three living kings (Tavian, Sigeric, Carveth) all bear a saint’s name.',
     re: /\bSaint\b|\bSt\.\s|\bOrran|\bHild\b|\bHild[a-z]|\bWend(?:’s)?\b|\bWend[a-z]|\bCuthred|\bCyneburh|\bWystan|\bEdmund|\bSigeric|\bAldric|\bMartyrs?\b|\bsaints?\b/, not: /^The Saint Maren$/ },
   { group: 'Faith', title: 'The Church’s people and offices', map: false,
     reads: 'A church with bishops (a hedge-priest is one “no bishop ordained”), abbesses, priors, deacons, friars, sextons, sacristans and lay brothers; an inquisition that keeps a mute; witchfinders paid by the head; flagellants and road preachers outside its walls. Pilgrims are common enough to pass for. In the game it is an abbess who keeps the hours, locks the penitent’s chain and hears confession (“She holds you to more, so she lifts more”), which the real Church never allowed. No pope, no council and no head of the Church is named anywhere.',
@@ -242,13 +242,13 @@ P('- By-names of rulers: ' + tableOf('STYLE').map(s => s.trim()).filter(Boolean)
 const RN = (WORLD_SRC.match(/const REALM_NAMES = \{[\s\S]*?\n\s*none:[^\n]*/) || [''])[0];
 for (const f of World.FACTIONS) { const m = RN.match(new RegExp(f + ': \\[\\[([^\\]]+)\\], \\[([^\\]]+)\\]\\]')); if (m) P('- Faction ' + f + ': realm names ' + m[1].replace(/'/g, '').replace(/\{X\}/g, '(a region)').replace(/\{C\}/g, '(its capital)').replace(/\{N\}/g, '(a saint)') + '; rulers ' + m[2].replace(/'/g, '').replace(/\{M\}/g, '(a man)').replace(/\{F\}/g, '(a woman)').replace(/\{E\}/g, '').replace(/\{C\}/g, '(its capital)') + '.'); }
 const sharedSK = SAINT_STOCK.filter(s => tableOf('MEN').includes(s) || tableOf('WOMEN').includes(s));
-P('- Names that are both a saint’s and a person’s in these lists: ' + sharedSK.join(', ') + '. On this map: ' + G.realms.filter(r => SAINT_STOCK.some(s => new RegExp('\\b' + s + '\\b').test(r.ruler))).map(r => r.ruler).join(', ') + ' bear a saint’s name; Saint Sigeric’s (site 1393) and King Sigeric the Younger share one.'); P('');
+P('- Names that are both a saint’s and a person’s in these lists: ' + sharedSK.join(', ') + '. On this map: ' + G.realms.filter(r => SAINT_STOCK.some(s => new RegExp('\\b' + s + '\\b').test(r.ruler))).map(r => r.ruler).join(', ') + ' bear a saint’s name; Saint Sidran’s (site 1393) and King Sigeric the Younger share one.'); P('');
 
 // ---------------------------------------------------------------------------------------------------------------------
 // what contradicts what (written by hand from the evidence above; each item names its lines)
 // ---------------------------------------------------------------------------------------------------------------------
 const landNamed = n => G.lands.find(l => l.name === n);
-const wystan = World.route(G, landNamed('Saint Wystan’s Way').seat, landNamed('Saint Wystan’s Mile').seat).days;
+const wystan = World.route(G, landNamed('Saint Velian’s Way').seat, landNamed('Saint Velian’s Mile').seat).days;
 const fromChain = World.days(G, G.realms[7].capital); let iceFar = Infinity; for (const st of G.sites) if (G.lands[st.land].kind === 'ice-road' && fromChain[st.id] < iceFar) iceFar = fromChain[st.id];
 P('### What contradicts what'); P('');
 P('Found while filing. None is fatal; each is a choice the lore has to make.'); P('');
@@ -258,11 +258,11 @@ P('Found while filing. None is fatal; each is a choice the lore has to make.'); 
   'An empire “nobody remembers” (kind of land Old road) beside exact counts of six hundred and two hundred years (Catacomb; King Under the Hill; Revenant Knight; Pale Saint). Either somebody remembers, or the counts are the Church’s and the empire is older than the Church’s books.',
   'A hand-gonne (enemy card of the Tax Farmer’s guard, “More noise than aim”) in a world set as “no machines; crossbows and catapults are fine”. One card; black powder exists nowhere else.',
   'Two stocks of place names that never meet: the game’s kinds of land carry names such as “The Way of Saint Orran”, “Saint Wend’s Way”, “The King’s Old Road”, “The Legion Road”, “Aldric’s Seat”; the generator names every land from its own tables and uses none of them. Five were put on the map by hand: the Way of Saint Orran (land 29), the Way of Ashes (39), Hild’s Ice (61), the Glass Mile (62), the Winter Road (68). Saint Wend still has no road of his own, only villages (Wendhaven and others).',
-  'Saint Wystan has two roads in two realms: Saint Wystan’s Way (land in Sorrowric) and Saint Wystan’s Mile (land in the See of Greymouth), ' + wystan + ' days apart by the quickest way.',
-  'The seat called Saint Sigeric’s stands on Saint Wystan’s Way, in the kingdom of King Oswin, while the living King Sigeric rules the neighbour. The seat called Saint Cyneburh’s stands in Red Abbeylands.',
-  'River and realm do not match: the Yarrow runs to Stagbridge, capital of Sorrowric; the Yarrowmark March lies north-west across the Sorrow. The Sorrow is the border of Sorrowric, not its middle.',
-  'The reavers “came up the river when the garrison stopped being paid” and their hearth-men are “the ones who stayed when the river froze” (game); on the map the Reaver Coast is an island in the warm south-east with a toehold on Saint Edmund’s Way, and the nearest ice is ' + iceFar + ' days’ travel from its capital.',
-  'The Barrow Realm has “the Winter Minster” as its capital (a catacomb seat) and one living-looking town, Hollowness, with a road to the See’s landing at Boar Staithe: the dead hold a town and a trade road.',
+  'Saint Velian has two roads in two realms: Saint Velian’s Way (land in Sevar) and Saint Velian’s Mile (land in the See of Thessane), ' + wystan + ' days apart by the quickest way.',
+  'The seat called Saint Sidran’s stands on Saint Velian’s Way, in the kingdom of King Tavian, while the living King Sigeric rules the neighbour. The seat called Saint Ysmere’s stands in Red Abbeylands.',
+  'River and realm do not match: the Varsk runs to Dorvel, capital of Sevar; the Varsk March lies north-west across the Sevar. The Sevar is the border of Sevar, not its middle.',
+  'The reavers “came up the river when the garrison stopped being paid” and their hearth-men are “the ones who stayed when the river froze” (game); on the map the Reaver Coast is an island in the warm south-east with a toehold on Saint Edran’s Way, and the nearest ice is ' + iceFar + ' days’ travel from its capital.',
+  'The Barrow Realm has “the Winter Minster” as its capital (a catacomb seat) and one living-looking town, Hollowness, with a road to the See’s landing at Emene Staithe: the dead hold a town and a trade road.',
   'The catalogue’s “Old capital” (“Two banners on one wall, and the crown under neither”: a Regent and a Bishop) has no place on the map: no capital is shared, and no realm is ruled by a regent.',
   'One coinage is assumed everywhere (prices in “coin”) across eight realms that are at odds, the dead among them.',
 ].forEach(s => P('- ' + s));

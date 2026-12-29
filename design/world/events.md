@@ -56,7 +56,7 @@ Every entry should do at least one of three jobs. An entry that does none is fla
 5. **Add the line that reads the sheet.** One option that only opens, closes, or changes because of what the character carries. Use the hook list. An option open to everybody and an option closed to somebody, in the same entry, is the aim. A closed option is shown with its reason: the player should learn what the sheet could have done.
 6. **Decide what is hidden.** Prices are shown in full. Gains and risks are shown as kinds. One fact stays behind the door, and the hint must point at its kind (“holy ground remembers”). A hidden cost with no hint is a trick played on the player, not a mystery.
 7. **Say what it does to the next fight or the next place.** If the answer is nothing, give it a mark that a later entry reads, or cut it.
-8. **Write the name, then the line, then the rules.** The name is what a carter would call it. The line is 14 words at most and does not explain. The rules use the game’s own sentences: “Lose 4 Body.” “A Wound joins your deck.” “Once in a fight.”
+8. **Write the name, then the line, then the rules.** The name is what a carter would call it. The line is 14 words at most and does not explain. The rules use the game’s own sentences: “Lose 4 Health.” “A Wound joins your deck.” “Once in a fight.”
 9. **Price it, then spoil the best option a little.** Put every option through the price list. If one option is better for every character, raise its price or give it a string. If one is worse for every character, cut it or make it the only one open to somebody.
 10. **Tag it honestly.** Families, steps, depth, rarity. If it fits “any”, ask whether that is because it is about the sheet (good) or about nothing (rewrite). A Legendary is one of a kind and makes a stay memorable: a long life should meet one. A Mythic changes how the rest of the life is played, has a name people in the world would know, and carries a price that never stops being paid.
 
@@ -64,7 +64,7 @@ Every entry should do at least one of three jobs. An entry that does none is fla
 
 1. Would two different characters choose differently here? Name the two.
 2. Is there an option I would take rich and another I would take desperate?
-3. Does at least one option cost something that is not coin and not Body?
+3. Does at least one option cost something that is not coin and not Health?
 4. Can the hint be understood with no number in it, and does it still tell me what kind of thing I am risking?
 5. If it is a challenge: what do I do on the second turn that depends on what happened on the first?
 6. If there is a roll: is it shown first, can I pay to move it, and can I walk away?
@@ -159,8 +159,8 @@ An entry is a skeleton with a place’s skin on it. There are 44 here. Pick the 
 | 27 | Resources | An empty purse opens what money shuts. | With 3 coin or less the beggars share with you. | `needs.coinMax` | 2 |
 | 28 | Resources | A price that is a share of what you carry. | A tenth of your coin at the chain. | `reads: purse` | 8 |
 | 29 | Resources | Nerve in hand, to be spent here and missed in the fight. | Steel yourself past the dead on the road. | `needs.nerve` | 16 |
-| 30 | Resources | Body at half or less: pity, contempt, and the leech’s interest. | The leech offers a price for you in advance. | `needs.hurt` | 2 |
-| 31 | Resources | Body full: you have blood to spare. | Only the whole may give at the altar. | `needs.whole` | 1 |
+| 30 | Resources | Health at half or less: pity, contempt, and the leech’s interest. | The leech offers a price for you in advance. | `needs.hurt` | 2 |
+| 31 | Resources | Health full: you have blood to spare. | Only the whole may give at the altar. | `needs.whole` | 1 |
 | 32 | Resources | Goods in the pack, spent on somebody else. | A pot of salve buys what coin cannot. | `needs.salve` | 12 |
 | 33 | Resources | A name that has travelled ahead of you. | The drawbridge comes down for Name 5. | `needs.name` | 10 |
 | 34 | Resources | Being nobody in particular. | You go in with the labourers. | `needs.nameMax` | 2 |
@@ -202,11 +202,11 @@ What things are worth to each other, so that an entry can be priced by compariso
 
 | Thing | Worth about | Why |
 |---|---|---|
-| 1 Body, away from a bed | 1 coin | An inn sells 13 Body for 3 coin, so Body is cheap in town and dear on the road. Price road Body at 1. |
-| 1 point of greatest Body | 5 coin | For good. The usual price of anything quick and thorough. |
+| 1 Health, away from a bed | 1 coin | An inn sells 13 Health for 3 coin, so Health is cheap in town and dear on the road. Price road Health at 1. |
+| 1 point of maximum Health | 5 coin | For good. The usual price of anything quick and thorough. |
 | 1 Nerve in hand | 4 coin | The pool is 2 to 5 and it is also a redraw in a fight. |
 | 1 more Nerve held | 10 coin | The abbot sells it for that in the last playable. |
-| 1 point of an attribute | 14 coin | The last playable sells it for 7 or for 3 Body. That is too cheap once attributes open doors, so it is priced double here. |
+| 1 point of an attribute | 14 coin | The last playable sells it for 7 or for 3 Health. That is too cheap once attributes open doors, so it is priced double here. |
 | 1 Name | 3 coin | Until something reads Name, it is worth nothing; price it by what it opens. |
 | A Wound | 8 coin | 6 to mend, and the fights it sits dead in your hand. |
 | A Debt | 9 coin | 8 to pay, and it draws a collector. |
@@ -219,8 +219,8 @@ What things are worth to each other, so that an entry can be priced by compariso
 | Common gear | 8 coin |  |
 | Uncommon gear | 18 coin |  |
 | Rare gear | 40 coin |  |
-| A pot of salve | 3 coin | 6 Body, when you choose. |
-| Delay 1 | 7 coin | One level on the next enemy: about 8 Body more to cut through and 2 more on each blow. |
+| A pot of salve | 3 coin | 6 Health, when you choose. |
+| Delay 1 | 7 coin | One level on the next enemy: about 8 Health more to cut through and 2 more on each blow. |
 | 1 Patience | 4 coin | A third of a follower. |
 | A card tired for one fight | 2 coin | More if the deck is thin or the card is the plan. |
 | A slot emptied | the gear, and 5 coin | The fights fought without it. |
@@ -230,7 +230,7 @@ What things are worth to each other, so that an entry can be priced by compariso
 
 ## What an entry can pay in
 
-- Body now; Body after every fight here; greatest Body
+- Health now; Health after every fight here; maximum Health
 - Nerve now; Nerve held
 - An attribute
 - Name
@@ -267,7 +267,7 @@ Who is there, what they are short of, what they pay in, and the turn a place of 
 
 ## Mistakes
 
-- **The fight in other words.** Two tracks that are Body, options that are attacks and blocks. If the best play is “do the most each turn”, it is a fight. A challenge needs an action that builds, an action that pays, and a reason to switch.
+- **The fight in other words.** Two tracks that are Health, options that are attacks and blocks. If the best play is “do the most each turn”, it is a fight. A challenge needs an action that builds, an action that pays, and a reason to switch.
 - **One click, one roll.** A check with nothing to decide but whether to try. Give it stages, a stock of help to spend across them, and a prize at each stage that tempts the player to stop.
 - **The free lunch and the dominated option.** An option that every character takes, or one that none does. Both are text nobody reads twice.
 - **The gotcha.** A hidden cost that the hint did not point at. Hide a fact; never hide a kind.
@@ -282,7 +282,7 @@ Who is there, what they are short of, what they pay in, and the turn a place of 
 - **The paragraph.** If the situation needs more than two short sentences, the mechanism is doing no work. Cut the prose until the rule shows.
 - **The joke.** Dry is welcome; a wink is not. Nothing modern, nothing that knows it is in a game.
 - **The even chance nobody was told about.** Chance appears as shown odds or as a known deck. “Sometimes” is not a rule.
-- **The number that is the reward.** Coin and Body again. Ask what rule, slot, card, follower, or door could be the reward instead.
+- **The number that is the reward.** Coin and Health again. Ask what rule, slot, card, follower, or door could be the reward instead.
 - **The closed option that is not shown.** An option the character cannot take should be seen, greyed, with its reason. That is how a player learns what Presence is for.
 - **The place-shaped hole.** An entry tagged “any” that mentions a mill. If it names a thing, it belongs to the families that have that thing.
 
@@ -291,12 +291,12 @@ Who is there, what they are short of, what they pay in, and the turn a place of 
 1. Want or fear: the player has two Wounds and 9 coin, and is two steps from the way out. A leech would take 12.
 2. The other side: a herb-wife who sets bones for cottars and cattle. She is not short of patients; she is short of time. She wants to be done with you.
 3. Skeleton: convert (one part of the sheet into another), since a leech step is already a plain price.
-4. Price: not coin, or not only. Fast work sets crooked: greatest Body, for good. Coin buys care.
+4. Price: not coin, or not only. Fast work sets crooked: maximum Health, for good. Coin buys care.
 5. The sheet: the price is per Wound, so the entry is a different offer at one Wound and at three. A Deep Wound she will not touch.
 6. Hidden: what she says when she refuses a Deep Wound, which is where to go. The hint says “crooked, unless you pay for straight”.
 7. Next fight: every Wound out of the deck now. That is the whole point, and it is why the player takes it two steps from the way out.
-8. Name, line, rules: “Have It Set”. “She sets bones for cottars and cattle. The method is the same.” Rules: every Wound leaves; each one, 6 coin or 1 greatest Body.
-9. Price check: a Wound is 8 coin; 1 greatest Body is 5. So crooked is the bargain for the poor and straight is the bargain for anybody planning a long life. Neither dominates.
+8. Name, line, rules: “Have It Set”. “She sets bones for cottars and cattle. The method is the same.” Rules: every Wound leaves; each one, 6 coin or 1 maximum Health.
+9. Price check: a Wound is 8 coin; 1 maximum Health is 5. So crooked is the bargain for the poor and straight is the bargain for anybody planning a long life. Neither dominates.
 10. Tags: wild, hamlet, war; a door; any depth; Common.
 
 ## How a place draws from this file
@@ -316,7 +316,7 @@ Who is there, what they are short of, what they pay in, and the turn a place of 
 - **★** marks the 30 entries to build first. They are picked for the decision they make.
 - **Needs** on an option means it is only there for a character who has it. **Comes only with** on an entry means the whole event only turns up for such a character.
 - **Foul** is the combat catalogue’s word: closed to the Oathbound, and it breaks Oaths for anybody who holds them.
-- Numbers are set against the last playable: Body 20 to 40, Nerve 2 to 5, a fight pays 10 to 30 coin, gear costs 7 to 44, a hand of 5 and 3 Effort a round.
+- Numbers are set against the last playable: Health 20 to 40, Nerve 2 to 5, a fight pays 10 to 30 coin, gear costs 7 to 44, a hand of 5 and 3 Effort a round.
 
 ## How a thing that is not a fight is settled
 
@@ -328,7 +328,7 @@ Who is there, what they are short of, what they pay in, and the turn a place of 
 | **Clock** | Two tracks. Yours fills by what you do; theirs fills by itself, and what it will add next is shown before you act, as an enemy’s move is. Each turn you pick one action of two to four; each shows what it adds and what it costs. Whichever track fills first decides it. | 8 |
 | **Deal** | The other side has an asking weight, shown as a range. Everything you can put on the scale shows its weight to them: coin (1 for every 3 coin unless the entry says otherwise), goods, a service, your Name, a promise. What they like weighs double; what they scorn weighs nothing; one like is shown and the rest are found by offering. You have three offers. A refused offer raises the low end of the range to what you offered. Anything over the asking is lost. | 7 |
 | **Venture** | A known deck of finds and hazards, turned one card at a time; leave when you like and keep what you turned. The first hazard of a kind only warns. The second of that kind ends it: you lose what you gathered and the hazard bites. An attribute at 3 shrugs off one hazard of its kind and at 5 two; gear and followers shrug off what they say. You may look at the next card once for every 2 Wits. Once in a venture, 1 Nerve lets an ending pass. | 9 |
-| **Wager** | You stake something you carry: coin, Body, a card, gear, a follower’s service. The game and its odds are shown first. Unless the entry sets its own game, it is the bones: each throw is won on the shown odds; after a win you take the pot or let it ride, and the pot doubles; one lost throw loses stake and pot. Three throws at most. | 5 |
+| **Wager** | You stake something you carry: coin, Health, a card, gear, a follower’s service. The game and its odds are shown first. Unless the entry sets its own game, it is the bones: each throw is won on the shown odds; after a win you take the pot or let it ride, and the pot doubles; one lost throw loses stake and pot. Three throws at most. | 5 |
 | **Posts** (new here) | You have hands: yourself, each follower, and sometimes coin as a hired hand. There are more posts than hands. Every post shows what happens if it is manned and what if it stands empty, and each hand is better at some posts than others. You place every hand once; then everything happens at once, with no roll. One post in each such challenge is not what it shows, and Wits, The Sight, or the right follower uncovers it before you place. *Why a new kind:* Followers and Presence need a job outside the fight that is not a bonus to a roll. Placing is pure planning: the whole problem is on the table, and a larger company is a different problem, not an easier one. | 4 |
 | **Inquiry** (new here) | Several things lie face down: cups, graves, suspects, ledger lines. One or more is what you want. You have a small stock of looks: 1, and 1 more for every 2 Wits; The Sight, a Horn Lantern, or a fitting follower gives 1 more each. A look turns one thing up, or answers one question truly. Further looks cost what the entry says. Then you commit: choose, accuse, open, drink. *Why a new kind:* Wits has no work outside a fight except to move odds. An inquiry makes knowledge a thing you buy and spend, and it lets a challenge end on a decision made with part of the truth, which a roll never does. | 6 |
 | **Fight** | A fight under a Term: one line that changes how this one fight begins, ends, or pays. | 27 |
@@ -337,17 +337,17 @@ Who is there, what they are short of, what they pay in, and the turn a place of 
 
 | Word | Rule | Standing |
 |---|---|---|
-| **Delay** | Delay 1: you are late, and the next fight you come to is one level harder. In the last playable a level is 5 to 13 Body and 1 to 3 on every attack. Time is never counted any other way. | new in this catalogue |
+| **Delay** | Delay 1: you are late, and the next fight you come to is one level harder. In the last playable a level is 5 to 13 Health and 1 to 3 on every attack. Time is never counted any other way. | new in this catalogue |
 | **Patience** | Every follower has 3. Some options cost 1. At 0 the follower leaves, and their card with them. A rest step, or a fight won in which their card was played, gives 1 back. | new in this catalogue |
 | **Tire a card** | The card sits out your next fight, then returns. | new in this catalogue |
 | **Mark** | A line on the sheet under the traits: something you did that somebody noted. Not a card and not a trait. A mark does nothing until a later entry reads it. No more than four at once: a fifth pushes out the oldest, which then comes due at the next place. | new in this catalogue |
 | **Upgrade** | Every card has a better version of itself. To upgrade a card is to change it for that version, for good. An entry says how the card is picked: by you, at random, among cards of one type, or by how you have been playing. A card can be upgraded once, unless an entry says twice. | planned; defined by the cards |
 | **Parting** | The event that closes a stay, after the fight at the way out and before the three roads. It comes only if that fight was won, by killing or by breaking; yield it or buy it off and you leave with nothing more, unless the entry says otherwise. A parting may read the whole stay: what was kept, broken, bought, borrowed, and left. | new in this catalogue |
 | **A Promise** | A dead card in your deck that becomes a Rare card of your choosing when the thing promised is done. From the combat catalogue. | from the combat catalogue |
-| **Shown** | An enemy that is shown has its picture, its Body, and its moves on the map before you commit to the step. | new in this catalogue |
+| **Shown** | An enemy that is shown has its picture, its Health, and its moves on the map before you commit to the step. | new in this catalogue |
 | **Level** | How hard an enemy is. “One level up” is one more than the place would give. | in the last playable |
 | **Name** | Renown, as in the last playable (0 nobody, 9 a name on the road, 24 a name that travels ahead of you). It is not in the shared list of resources, so every use of it here could be struck or swapped. | in the last playable |
-| **Salve** | A pot heals 6 Body between fights. Carried in numbers, as in the last playable. | in the last playable |
+| **Salve** | A pot heals 6 Health between fights. Carried in numbers, as in the last playable. | in the last playable |
 | **Pack good** | A thing carried in numbers that is a card in your deck and is Used up when played. From the combat catalogue. | from the combat catalogue |
 | **Card pools** | As in the last playable. Spoils: mostly Common. Train: mostly Uncommon. Fine: Uncommon or Rare. Rare: Rare only. Curses: curse cards. | in the last playable |
 | **The law of the place** | Owned by the catalogue of places. Entries here refer to a law by a tag, not by its text: peace (steel stays sheathed), sanctuary, curfew, quarantine, fast or famine, siege, darkness, silence, toll, lawless. | owned by the catalogue of places |
@@ -388,8 +388,8 @@ Burdens have no rarity. The tier of an entry is how often it should be offered, 
 | `coin` | At least this much coin. | 2 |
 | `coinMax` | At most this much coin. | 2 |
 | `nerve` | At least this much Nerve in hand. | 16 |
-| `hurt` | Body at half or less. | 2 |
-| `whole` | Body full. | 1 |
+| `hurt` | Health at half or less. | 2 |
+| `whole` | Health full. | 1 |
 | `salve` | At least this many pots of salve. | 12 |
 | `name` | Name at this level or more. | 10 |
 | `nameMax` | Name at this level or less. | 2 |
@@ -405,7 +405,7 @@ Burdens have no rarity. The tier of an entry is how often it should be offered, 
 
 ## The kinds of cost a way past an obstacle can carry
 
-`body` body · `coin` coin · `nerve` nerve · `card` a card, tired or lost · `patience` a follower’s patience · `time` time: a harder next fight · `gear` gear or goods · `salve` salve · `name` name · `burden` a burden taken · `mark` a mark or a brand · `fight` a fight · `luck` a risk at shown odds · `sheet` nothing, because of what you carry.
+`body` health · `coin` coin · `nerve` nerve · `card` a card, tired or lost · `patience` a follower’s patience · `time` time: a harder next fight · `gear` gear or goods · `salve` salve · `name` name · `burden` a burden taken · `mark` a mark or a brand · `fight` a fight · `luck` a risk at shown odds · `sheet` nothing, because of what you carry.
 
 ## The roads to an upgraded card
 
@@ -433,7 +433,7 @@ Burdens have no rarity. The tier of an entry is how often it should be offered, 
 - **Bespoke.** One attribute stands at 6. You hold no ambition. He collects at every fifth way out.
 - **Marked of the Camp.** Branded by choice. Outcast places are a quarter cheaper, give one free door a stay, and never ambush you.
 - **Unshriven.** No Dread can join your deck. No holy door opens to you.
-- **On Borrowed Time.** The first time in each place that you would die, you stand at 1 Body. Each time, your greatest Body is 2 less.
+- **On Borrowed Time.** The first time in each place that you would die, you stand at 1 Health. Each time, your maximum Health is 2 less.
 - **Hart-Slayer.** The gate fight of every wild place is two levels up. Every keep knows your name.
 - **The Last Lord’s Man.** Every hold gives you a free service and the loan of its armoury. A third of all coin you win is his.
 - **Truce-Breaker.** No holy place opens a door to you. No enemy takes your yield.
@@ -453,7 +453,7 @@ Burdens have no rarity. The tier of an entry is how often it should be offered, 
 - **Sold.** read by the chain The Sold Corpse.
 - **Informer.** at outcast places every price is half as much again, one door of three is shut, and no fight there can be bought off.
 - **Turncoat.** the gate fight at every war place is one level up, and no captain hires you or is hired by you.
-- **Owed a Turn.** spend it at any fight step, before the fight: that fight takes the Term Beside Someone (12 Body, dealing 5). One use for each time the mark was earned.
+- **Owed a Turn.** spend it at any fight step, before the fight: that fight takes the Term Beside Someone (12 Health, dealing 5). One use for each time the mark was earned.
 - **The Loaf.** read by the chain The Curse Carried.
 - **Buried at the Crossroads.** read by the chain What You Buried at the Crossroads.
 - **Carries the Book.** read by the chain The Heretic and the Inquisitor. Any search finds it.
@@ -558,7 +558,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Asked:** 6 coin a phial. Three on the table.
 
-**What happens:** Each is a pack good, Used up when played. The cordial: heal 10. The bane: your next attack this fight also gives 6 Hex. The spirits: gain 1 Nerve, and discard a card from your hand at random. You have the looks of an inquiry; a herb-wife in your company names all three. Tasting one costs 2 Body and names it.
+**What happens:** Each is a pack good, Used up when played. The cordial: heal 10. The bane: your next attack this fight also gives 6 Hex. The spirits: gain 1 Nerve, and discard a card from your hand at random. You have the looks of an inquiry; a herb-wife in your company names all three. Tasting one costs 2 Health and names it.
 
 **Hidden until inside:** He buys back any phial you can name, for 4 coin. He would like to know as well.
 
@@ -570,8 +570,8 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Coin for parts of you. They do not grow back.
 
-- **Teeth**: +8 coin. Your greatest Body is 1 less.
-- **A pint of blood** — *needs Body full*: +5 coin. Lose 4 Body.
+- **Teeth**: +8 coin. Your maximum Health is 1 less.
+- **A pint of blood** — *needs Health full*: +5 coin. Lose 4 Health.
 - **Your hair, and what went with it** — *needs Presence 3 or more*: +10 coin. 1 less Presence until the way out of the next place.
 
 **Hidden until inside:** Sell teeth a second time in one life and it shows when you speak: 1 less Presence, for good.
@@ -664,7 +664,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 - **The sword ring**: Upgrade one guard card of your choice. The same Weariness, the same short round.
 - **Either, and pay him to call it early** (8 coin): Upgrade one attack or one guard card. No Weariness; the first round is whole.
 
-**Hidden until inside:** With a Wound in your deck the drill opens it: lose 3 Body as well, whichever you chose.
+**Hidden until inside:** With a Wound in your deck the drill opens it: lose 3 Health as well, whichever you chose.
 
 ### ★ The Old Wound Teaches
 
@@ -678,7 +678,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Asked:** One Wound in your deck.
 
-**What happens:** It becomes a Scar: still a dead card, but in a round when it is in your hand you cannot take a Wound. Your greatest Body is 1 less.
+**What happens:** It becomes a Scar: still a dead card, but in a round when it is in your hand you cannot take a Wound. Your maximum Health is 1 less.
 
 **Hidden until inside:** He asks nothing. If you have salve he asks for a pot, and tells you which way the men who gave him his are marching: the enemy at the way out is shown, moves and all.
 
@@ -728,7 +728,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Lessons paid in bruises. You choose how many.
 
-**What happens:** Stand one, two, or three rounds, chosen before you start; each costs 4 Body. One: the enemy at the way out is shown, moves and all. Two: also one guard card in your deck, picked at random, is upgraded: the one he hit you through. Three: also your greatest Body is 1 more.
+**What happens:** Stand one, two, or three rounds, chosen before you start; each costs 4 Health. One: the enemy at the way out is shown, moves and all. Two: also one guard card in your deck, picked at random, is upgraded: the one he hit you through. Three: also your maximum Health is 1 more.
 
 **Hidden until inside:** Might 4 or more and you put him down in the second round. There is no third lesson, but the pit pays you 8 coin and remembers the name: 1 Name.
 
@@ -768,7 +768,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Cards put down for good. He takes his fee in hunger.
 
-**What happens:** Remove one, two, or three cards from your deck. You fast with him: lose 3 Body for the first, 4 more for the second, 5 more for the third. A burden cannot be put down here.
+**What happens:** Remove one, two, or three cards from your deck. You fast with him: lose 3 Health for the first, 4 more for the second, 5 more for the third. A burden cannot be put down here.
 
 **Hidden until inside:** Put down three attack cards at one sitting and he gives you his Prayer Beads (charm: your Nerve holds 1 more), since you plainly mean it.
 
@@ -836,7 +836,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Grave goods. Each of the dead keeps something back for you.
 
-**Asked:** Dig one. A Shovel makes it free; without one, lose 4 Body.
+**Asked:** Dig one. A Shovel makes it free; without one, lose 4 Health.
 
 **What happens:** The soldier: an Uncommon hand weapon, and the mark Wearing a Dead Man’s Steel. The merchant: 16 coin and a Debt, since his creditors bought his book. The child: a Tooth Charm (charm: your Nerve holds 1 more) and two lasting Dread.
 
@@ -850,7 +850,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Gold, piece by piece. The floor counts what you take.
 
-**What happens:** Each tile is 4 coin. The first costs 1 Body in torn fingers, the next 2, then 3, and so on. Take as many as you like, one at a time. A Crowbar halves the Body lost, rounding up.
+**What happens:** Each tile is 4 coin. The first costs 1 Health in torn fingers, the next 2, then 3, and so on. Take as many as you like, one at a time. A Crowbar halves the Health lost, rounding up.
 
 **Hidden until inside:** With the fifth tile the picture is past mending, and whatever it was a picture of minds: you are Barrow-touched.
 
@@ -944,7 +944,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** A vow to keep. A fine thing if kept, a foul one if not.
 
-**What happens:** Choose one vow; A Promise joins your deck. Mercy: the next three enemies that would break, you let break. Poverty: take no coin from your next three fights. First Blood: play no guard card in the first round of your next three fights. Kept, the Promise becomes a Rare card of your choosing. Broken, it becomes Ill-Wished (when drawn, lose 2 Body), for good.
+**What happens:** Choose one vow; A Promise joins your deck. Mercy: the next three enemies that would break, you let break. Poverty: take no coin from your next three fights. First Blood: play no guard card in the first round of your next three fights. Kept, the Promise becomes a Rare card of your choosing. Broken, it becomes Ill-Wished (when drawn, lose 2 Health), for good.
 
 **Hidden until inside:** The Oathbound may swear two at once.
 
@@ -1002,7 +1002,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 - **Eat for the dead man yourself**: +9 coin for each lasting Dread you take, up to three.
 - **Ask to be taught the trade** — *needs Will 4 or more*: You are a Sin-Eater: a trait. At any wake, burial, or deathbed you may take a lasting Dread for 9 coin. When you draw a Dread, draw another card.
 
-**Hidden until inside:** He is dying of it. Learn the trade and you learn that as well: your greatest Body is 2 less.
+**Hidden until inside:** He is dying of it. Learn the trade and you learn that as well: your maximum Health is 2 less.
 
 ### The King Under the Hill Lends
 
@@ -1024,7 +1024,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** True answers. Paid for at the foot of the tree, in blood.
 
-**What happens:** Ask up to three questions: the first costs 3 Body, the second 5, the third 8. What waits at the way out: the enemy, its moves, and its Term are shown. Where it is buried: a cache is added to the next three doors of this place (14 coin and a card from the spoils pool). What follows me: every mark on you is named, with the place where it comes due.
+**What happens:** Ask up to three questions: the first costs 3 Health, the second 5, the third 8. What waits at the way out: the enemy, its moves, and its Term are shown. Where it is buried: a cache is added to the next three doors of this place (14 coin and a card from the spoils pool). What follows me: every mark on you is named, with the place where it comes due.
 
 **Hidden until inside:** Ask all three and he asks one back: will you cut me down? With a blade in your hand slot, do it and gain 1 Name. Leave him, and a Dread comes with you into the next fight.
 
@@ -1040,7 +1040,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Asked:** A ring: whatever is in your charm slot, or a Signet Ring.
 
-**What happens:** The Grave-Bride follows you. Her card: 1 Effort, the enemy gains 8 Fear; the Dead, who do not fear, lose 8 Body instead. While she follows you no living follower will join, and each one you have loses 1 Patience at every place.
+**What happens:** The Grave-Bride follows you. Her card: 1 Effort, the enemy gains 8 Fear; the Dead, who do not fear, lose 8 Health instead. While she follows you no living follower will join, and each one you have loses 1 Patience at every place.
 
 **Hidden until inside:** She is waiting for one man. If the Revenant Knight is ever the enemy at a gate, she goes to him, and he does not fight.
 
@@ -1052,7 +1052,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** A relic to carry for this place only. Or to keep, and answer for.
 
-**What happens:** Carry the Saint’s Finger until the way out: your Nerve holds 2 more, and it needs no slot. Give it back there: 1 Name. Keep it: your Nerve holds 2 more for good, and Ill-Wished joins your deck (when drawn, lose 2 Body), which nothing removes while you hold the Finger.
+**What happens:** Carry the Saint’s Finger until the way out: your Nerve holds 2 more, and it needs no slot. Give it back there: 1 Name. Keep it: your Nerve holds 2 more for good, and Ill-Wished joins your deck (when drawn, lose 2 Health), which nothing removes while you hold the Finger.
 
 **Hidden until inside:** Return it with an Oath in your deck and the sexton lets you kiss it first: gain 1 Nerve now, and at every holy gate after.
 
@@ -1064,7 +1064,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** A place not on the map. The way there is not free.
 
-**What happens:** A hidden step is added before the way out: the Drowned Hoard. Take one of 20 coin, an Uncommon charm, or a Rare card of three. The way there costs 3 Body of cold and a lasting Dread. Will 4: no Dread.
+**What happens:** A hidden step is added before the way out: the Drowned Hoard. Take one of 20 coin, an Uncommon charm, or a Rare card of three. The way there costs 3 Health of cold and a lasting Dread. Will 4: no Dread.
 
 **Hidden until inside:** It leads the next traveller the same way, to you. If you carry the mark of any theft, the hoard is empty and the light is the Lantern Ghost: a fight, one level up.
 
@@ -1092,7 +1092,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **What happens:** Sit, and you are Heir to Ash, for good. The Dead do not act in the first round of any fight with you, and no Dead card wakes in your ventures. Every Dread in your deck, and every one that joins it, becomes Tribute: 0 Effort, the enemy gains 4 Hex. The living see it on you: every price is half as much again, no shrine or leech will serve you, and no follower has more than 2 Patience.
 
-**Hidden until inside:** He was the heir before you. He is the fight at the way out of the third place from here, whatever road you take, and he wants it back. Beat him and the chair is truly yours: the prices stay, and from then the Dead yield to you at half Body.
+**Hidden until inside:** He was the heir before you. He is the fight at the way out of the third place from here, whatever road you take, and he wants it back. Beat him and the chair is truly yours: the prices stay, and from then the Dead yield to you at half Health.
 
 ### Dig for the Parish
 
@@ -1102,9 +1102,9 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Hard work among the dead. It pays in tools, and in getting used to them.
 
-- **Dig one pit** (3 Body): You keep the Shovel (pack). One Dread leaves your deck: you have seen where it all ends, and it is only a hole.
-- **Dig all week** (6 Body, and Delay 1): The Shovel, a dead man’s Riding Boots (feet, Common), and every Dread leaves your deck. Any Dread you would take in this place afterwards, you do not: you are used to it now.
-- **Dig, and keep what turns up** (3 Body) — *foul*: The Shovel, and 9 coin in rings and buckles. No Dread leaves, and a lasting one joins it.
+- **Dig one pit** (3 Health): You keep the Shovel (pack). One Dread leaves your deck: you have seen where it all ends, and it is only a hole.
+- **Dig all week** (6 Health, and Delay 1): The Shovel, a dead man’s Riding Boots (feet, Common), and every Dread leaves your deck. Any Dread you would take in this place afterwards, you do not: you are used to it now.
+- **Dig, and keep what turns up** (3 Health) — *foul*: The Shovel, and 9 coin in rings and buckles. No Dread leaves, and a lasting one joins it.
 
 **Hidden until inside:** With a Wound in your deck the pit gives you Grave-Rot, unless you bind it first with a pot of salve.
 
@@ -1144,7 +1144,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** A share in the sack, if the wall comes down and you are there.
 
-**What happens:** Lose 5 Body. You hold a Share in the Sack: win the fight at this place’s way out and take 15 coin more. Might 4: the master of engines notices, and shows you how weight is thrown: one attack card of your choice is upgraded.
+**What happens:** Lose 5 Health. You hold a Share in the Sack: win the fight at this place’s way out and take 15 coin more. Might 4: the master of engines notices, and shows you how weight is thrown: one attack card of your choice is upgraded.
 
 **Hidden until inside:** The share is a tally stick, and before the wall falls it can be sold or staked as 8 coin. After, it is worth 15 or nothing.
 
@@ -1168,7 +1168,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Good pay if the box arrives. The next fight has something to guard.
 
-**What happens:** The next fight in this place takes the Term The Ward (the cart, 14 Body). Win with the cart standing: 16 coin above the spoils. Lose the cart: nothing above, and 2 Name gone.
+**What happens:** The next fight in this place takes the Term The Ward (the cart, 14 Health). Win with the cart standing: 16 coin above the spoils. Lose the cart: nothing above, and 2 Name gone.
 
 **Hidden until inside:** Let the cart fall on purpose and the box is yours in the confusion: 30 coin, you are Branded, and the lord’s men are the gate fight at your next hold.
 
@@ -1304,7 +1304,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Asked:** 14 coin.
 
-**What happens:** The enemy at the way out of this place begins with 10 Hex; one of the Dead begins with 10 less Body instead. It is Foul: every Oath in your deck breaks.
+**What happens:** The enemy at the way out of this place begins with 10 Hex; one of the Dead begins with 10 less Health instead. It is Foul: every Oath in your deck breaks.
 
 **Hidden until inside:** She keeps a list of customers. You carry the mark On Her List: one day somebody pays her 14 coin with your name.
 
@@ -1344,7 +1344,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Wounds mended at once. Crooked, unless you pay for straight.
 
-**What happens:** Every Wound leaves your deck. For each one, pay 6 coin, or it sets crooked and your greatest Body is 1 less.
+**What happens:** Every Wound leaves your deck. For each one, pay 6 coin, or it sets crooked and your maximum Health is 1 less.
 
 **Hidden until inside:** A Deep Wound she will not touch. She says who can: an infirmary is added to the hints of one of your next three roads.
 
@@ -1384,7 +1384,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Help in the next fight. The spoils are counted out many ways.
 
-**What happens:** Heal 6. The next fight in this place takes the Term Beside Someone (four outlaws: 12 Body, dealing 5 a round). You keep half the coin from it; cards and gear are yours whole.
+**What happens:** Heal 6. The next fight in this place takes the Term Beside Someone (four outlaws: 12 Health, dealing 5 a round). You keep half the coin from it; cards and gear are yours whole.
 
 **Hidden until inside:** Name 8 or more and the chief asks whether you want the band. Light-Fingers follows you, if you have room, and the split is two thirds to you.
 
@@ -1424,7 +1424,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 - **Take his coin and let him be**: +10 coin.
 - **Send the boy back with your answer** — *needs Presence 3 or more*: He comes over. For this place a Deserter fights beside you, needing no room (1 Effort: deal 7). He leaves at the way out with whatever is nearest: 4 coin.
-- **Follow the boy**: The next fight in this place is him again, at half Body, with whoever he ran to: one level up, and the spoils of two fights.
+- **Follow the boy**: The next fight in this place is him again, at half Health, with whoever he ran to: one level up, and the spoils of two fights.
 
 **Hidden until inside:** Open this door and take nothing (it is allowed) and he takes it as contempt, and warns the way out: that enemy begins with 6 Guard.
 
@@ -1541,7 +1541,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Paid in salt, which keeps meat, and keeps things out.
 
-**What happens:** Lose 2 Body; with a Wound in your deck, 4, since salt finds it. Take three measures of Salt. A measure is a pack good, Used up: 0 Effort, the Dead and the uncanny deal 6 less this round. Or pour one across a threshold between fights: the next fight cannot be an Ambush.
+**What happens:** Lose 2 Health; with a Wound in your deck, 4, since salt finds it. Take three measures of Salt. A measure is a pack good, Used up: 0 Effort, the Dead and the uncanny deal 6 less this round. Or pour one across a threshold between fights: the next fight cannot be an Ambush.
 
 **Hidden until inside:** Where the law is a fast, a famine, or a siege, salt is coin: 6 a measure. Anywhere else nobody will give you a farthing for it.
 
@@ -1607,7 +1607,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Perfect rest. In the morning something will be missing.
 
-**What happens:** Heal to full, and your Nerve is full. Every Wound, Deep Wound, and Pox leaves your deck. In the morning the inn is gone, and so is some time: your greatest Body is 2 less.
+**What happens:** Heal to full, and your Nerve is full. Every Wound, Deep Wound, and Pox leaves your deck. In the morning the inn is gone, and so is some time: your maximum Health is 2 less.
 
 **Hidden until inside:** Followers love it. Each must be told to leave: Presence 4, or 1 Patience each. One whose Patience is already 1 stays for good, and is happy there, which is the worst of it.
 
@@ -1647,7 +1647,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** An edge that curses what it cuts. It is not particular about whom.
 
-**What happens:** Chip a shard and bind it to your blade: every attack card you play also gives 1 Hex. The Black Edge joins your deck: a burden; when drawn, lose 1 Body.
+**What happens:** Chip a shard and bind it to your blade: every attack card you play also gives 1 Hex. The Black Edge joins your deck: a burden; when drawn, lose 1 Health.
 
 **Hidden until inside:** A second shard from another seam: 2 Hex an attack, and the burden bites for 2. There is no third. The blade breaks, and the slot is empty.
 
@@ -1687,9 +1687,9 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** Everything this life has cost you, for sale. Not for coin.
 
-**What happens:** Every card you have removed, every follower who left, every piece of gear you sold or lost, and every point of greatest Body you have spent in this life is on a stall. Buy back as many as you can pay for. A card costs a card. A follower costs a follower, or 1 Presence. Gear costs gear of the same slot. A point of Body costs 3 Name.
+**What happens:** Every card you have removed, every follower who left, every piece of gear you sold or lost, and every point of maximum Health you have spent in this life is on a stall. Buy back as many as you can pay for. A card costs a card. A follower costs a follower, or 1 Presence. Gear costs gear of the same slot. A point of Health costs 3 Name.
 
-**Hidden until inside:** One stall sells what you have not lost yet, and its goods are covered. The covered thing costs one point of any attribute. The next time you would die, you do not: you leave that fight at 1 Body, and the stall has something new on it.
+**Hidden until inside:** One stall sells what you have not lost yet, and its goods are covered. The covered thing costs one point of any attribute. The next time you would die, you do not: you leave that fight at 1 Health, and the stall has something new on it.
 
 ### The Gentleman at the Crossroads
 
@@ -1727,7 +1727,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **Shown before choosing:** One card made better. The trough wants blood, and is not particular whose.
 
-**What happens:** Upgrade one card of your choice. The quench is blood: lose 5 Body. If the last fight you won in this place ended in a kill, there is blood to hand, and it costs you nothing.
+**What happens:** Upgrade one card of your choice. The quench is blood: lose 5 Health. If the last fight you won in this place ended in a kill, there is blood to hand, and it costs you nothing.
 
 **Hidden until inside:** Quench with your own blood while carrying a Wound and the card takes it in: it is upgraded, and a Scar joins your deck in place of that Wound.
 
@@ -1753,7 +1753,7 @@ Options that stand as one of three doors at a place to go. A door is taken once,
 
 **What happens:** Give one card to the fire: it is gone. One other card of the same type is upgraded, your choice. Do it up to three times.
 
-**Hidden until inside:** Burn a burden and nothing is upgraded, but it is gone, and the fire spits: lose 3 Body. Burn a Rare card and two cards of its type are upgraded.
+**Hidden until inside:** Burn a burden and nothing is upgraded, but it is gone, and the fire spits: lose 3 Health. Burn a Rare card and two cards of its type are upgraded.
 
 ### The Grinder’s Wheel
 
@@ -1822,7 +1822,7 @@ It has been at the edge of sight since the gate, and it is nearer now.
 - **Turn and look at it**: Will 3 or more: every Dread leaves your deck and you gain 1 Nerve. Less: another lasting Dread joins it.
 - **Follow where it goes**: It leads to what it was guarding: 15 coin in grave silver. A lasting Dread.
 - **Have the Pilgrim pray it off** — *needs The Pilgrim or The Hedge-Priest*: One Dread leaves. He loses 1 Patience: he saw it too.
-- **Feed it** (4 Body): It is quiet until the way out: every Dread you draw in this place is discarded and replaced.
+- **Feed it** (4 Health): It is quiet until the way out: every Dread you draw in this place is discarded and replaced.
 
 ### A Thing That Wants Clean Hands
 
@@ -1844,7 +1844,7 @@ He has a pyx under his cloak and a cough that will not see him to the next abbey
 
 `price-on-what-is-left` · Uncommon · Choice · Town, Outcast, War · at: “?” · picture: plague-doctor
 
-**Comes only with:** Body at half or less.
+**Comes only with:** Health at half or less.
 
 **Shown before choosing:** Coin now, against what you will be worth later.
 
@@ -1852,7 +1852,7 @@ He is buying in advance. He says it is nothing personal and that the price is go
 
 - **Sell**: +12 coin now. You carry the mark Sold: the first link of the chain The Sold Corpse.
 - **Sell him somebody else** — *needs any follower; foul*: +8 coin. That follower hears of it within a place, and leaves with 8 coin of yours.
-- **Let him practise** — *needs 2 Wounds or more*: He has a saw and a theory. Every Wound leaves your deck. Your greatest Body is 2 less, and a Scar joins it.
+- **Let him practise** — *needs 2 Wounds or more*: He has a saw and a theory. Every Wound leaves your deck. Your maximum Health is 2 less, and a Scar joins it.
 - **Show him the Wound for nothing** — *needs a Wound*: He is interested. One Wound mended, free. He keeps a drawing.
 
 ### What He Left
@@ -1901,7 +1901,7 @@ He asks where you got it. He already knows where his brother went.
 
 She knows which altar it came from, and roughly when.
 
-- **Give it**: The slot is empty. Every Dread leaves your deck, and your greatest Body is 2 more.
+- **Give it**: The slot is empty. Every Dread leaves your deck, and your maximum Health is 2 more.
 - **Sell it to her**: She pays its price and half again.
 - **Keep it**: No holy place gives you any service while you wear it.
 - **Offer to carry it home** — *needs Oathbound or no burden in the deck*: A Promise joins your deck: wear it to the next holy place but one. Kept, it becomes a Rare card, and the charm is given back to you freely.
@@ -1974,7 +1974,7 @@ He asks if you have anything. He means anything at all.
 
 He says he has a sack down there, and then plainly wishes he had not said it.
 
-- **Haul him up** (4 Body; nothing with Rope and Irons): A relic-thief and his sack. He offers half of it (10 coin), or himself: Light-Fingers follows you, if you have room.
+- **Haul him up** (4 Health; nothing with Rope and Irons): A relic-thief and his sack. He offers half of it (10 coin), or himself: Light-Fingers follows you, if you have room.
 - **Haul up the sack first** — *foul*: +20 coin. Then there is nobody calling. A lasting Dread.
 - **Lower him your salve and tell the next village** (1 pot of salve) — *needs 1 salve*: 1 Name.
 
@@ -2041,7 +2041,7 @@ They have his description, near enough, and one of them has his name.
 
 - **Hand him over**: +10 coin bounty. He is gone. Every other follower loses 1 Patience.
 - **Pay his fine** (8 coin): He is yours: he takes no wage from now on.
-- **Say he has been with you all month** — *needs Presence 3 or more*: They go away. If you are Branded they take you both: lose 6 Body, and he is gone anyway.
+- **Say he has been with you all month** — *needs Presence 3 or more*: They go away. If you are Branded they take you both: lose 6 Health, and he is gone anyway.
 - **Let him settle it his way**: The next fight in this place is the Watch, with the Term Beside Someone: him.
 
 ### A Woman Claims the Child
@@ -2089,7 +2089,7 @@ The witchfinder follows the dog’s eyes to you, and opens his book.
 
 - **Bribe the man, not the dog** (12 coin): He was never here.
 - **Stare him down** — *needs Presence 4 or more*: He calls the dog off, and remembers. 1 Name.
-- **Submit to the needle** (6 Body): He finds nothing he can use and pays for his error: 10 coin and a Letter of Passage. If you are Pact-bound he finds it: you are Branded, and he is the next fight.
+- **Submit to the needle** (6 Health): He finds nothing he can use and pays for his error: 10 coin and a Letter of Passage. If you are Pact-bound he finds it: you are Branded, and he is the next fight.
 - **Run**: He is the fight at this place’s way out, one level up.
 
 ### Do You Know the Words
@@ -2201,9 +2201,9 @@ He asks which assize, and laughs at the answer.
 
 It is not unfriendly. It is not anything you have a word for.
 
-- **Dig where it hums** (3 Body; nothing with a Shovel): A hoard jar: 16 coin. No Dread: it wanted to be found by you.
+- **Dig where it hums** (3 Health; nothing with a Shovel): A hoard jar: 16 coin. No Dread: it wanted to be found by you.
 - **Put your ear to it and wait** (1 Nerve) — *needs 1 Nerve*: It tells you what walks here: every fight step in this place is shown.
-- **Walk away from it** — *needs Will 3 or more*: It lets go. You are Barrow-touched no longer: your greatest Body is 2 more, and the dark is only dark again.
+- **Walk away from it** — *needs Will 3 or more*: It lets go. You are Barrow-touched no longer: your maximum Health is 2 more, and the dark is only dark again.
 
 ### A Better Offer
 
@@ -2250,7 +2250,7 @@ He says it quietly, as a man does who has said it to others.
 He has been counting your pack, your followers, and something else you cannot see.
 
 - **Let him take what he likes**: He removes three cards from your deck: the three you have played least in this life. They are shown before you agree.
-- **Choose one to put down** (3 Body): Remove one card of your choice.
+- **Choose one to put down** (3 Health): Remove one card of your choice.
 - **Tell him to carry it, then** — *needs Presence 3 or more, any burden*: He laughs, and does: one burden leaves your deck and is his.
 
 ### Hue and Cry
@@ -2264,7 +2264,7 @@ He has been counting your pack, your followers, and something else you cannot se
 She looks at you once as she passes, and that is the whole of her plea.
 
 - **Trip her** — *needs Finesse 2 or more*: +8 coin from the Watch. She knew your face: the mark Informer.
-- **Point the wrong way**: She leaves a purse where you will find it: 11 coin. If you are Branded the Watch does not believe you: lose 4 Body, and there is no purse.
+- **Point the wrong way**: She leaves a purse where you will find it: 11 coin. If you are Branded the Watch does not believe you: lose 4 Health, and there is no purse.
 - **Step into a doorway with her** — *needs Presence 3 or more or Traveller’s Cloak*: She is hidden. Light-Fingers follows you, if you have room; if not, the mark Owed a Turn.
 
 ### Beggars at the Gate
@@ -2320,7 +2320,7 @@ And that he happens to know where it stops.
 
 He is standing very still, the way a man does who is deciding something.
 
-- **Say nothing**: He stands beside you at this place’s way out: Beside Someone (10 Body, dealing 4 a round).
+- **Say nothing**: He stands beside you at this place’s way out: Beside Someone (10 Health, dealing 4 a round).
 - **Name your price** — *foul*: +12 coin. He pays, and tells his friends your face: the next fight here is one level harder.
 - **Tell the reeve**: +8 coin, and the law of the place is not pressed on you once. The mark Informer.
 
@@ -2378,7 +2378,7 @@ Three men round it. None of them gets up.
 
 - **Buy a place** (4 coin or a pot of salve): Heal 6. One of them talks: the obstacle on your next road is named.
 - **Take it** — *needs Presence 4 or more or Might 4 or more*: They go. Heal 8. One of them will remember this at a worse time: the next fight in this place is an Ambush.
-- **Sleep in the rain** (4 Body): Gain 1 Nerve.
+- **Sleep in the rain** (4 Health): Gain 1 Nerve.
 - **Look as harmless as you are** — *needs Might 1 or less*: They make room without being asked, and one of them gives you his second blanket. Heal 6.
 
 ### The Cart Stops for You
@@ -2387,7 +2387,7 @@ Three men round it. None of them gets up.
 
 `the-cart-stops-for-you` · Rare · Choice · Outcast, Town · at: “?” · picture: plague-doctor
 
-**Comes only with:** Body at half or less.
+**Comes only with:** Health at half or less.
 
 **Shown before choosing:** You look near enough dead to ride with them.
 
@@ -2407,7 +2407,7 @@ He has the hook out before he sees your eyes move.
 
 He is courteous. He stands just outside the light until he is asked.
 
-- **Share food** (a pot of salve, or 4 Body of your own rations): He is gone by morning. So is the first obstacle on your next road: he walked it for you.
+- **Share food** (a pot of salve, or 4 Health of your own rations): He is gone by morning. So is the first obstacle on your next road: he walked it for you.
 - **Ask him his name** — *needs Will 3 or more*: He tells you, and you wish he had not: a lasting Dread. But he owes you for the asking: one burden of another kind leaves your deck.
 - **Refuse him**: He stands at the edge of the light all night. Your next rest heals nothing.
 
@@ -2495,7 +2495,7 @@ Six wagons. The factor already has his purse out, from habit.
 
 - **Stand at the chain and hold out your hand** — *foul*: +15 coin. The real keepers hear of it: the Toll-Men are the gate fight at your next crossing.
 - **Lower the chain for them**: The factor is pleased: 4 coin, and a seat on a wagon. No obstacle on your next road.
-- **Ask where the keeper is** — *needs Wits 3 or more*: In the ditch, with his throat cut: whoever did it is waiting up the road for the train. The factor hires you on the spot: the next fight is Beside Someone (his guards: 14 Body, dealing 5), and pays 10 coin more.
+- **Ask where the keeper is** — *needs Wits 3 or more*: In the ditch, with his throat cut: whoever did it is waiting up the road for the train. The factor hires you on the spot: the next fight is Beside Someone (his guards: 14 Health, dealing 5), and pays 10 coin more.
 
 ### Somebody Who Knows About Births
 
@@ -2521,7 +2521,7 @@ Nobody in the street answers. Some of them look at you because you stopped.
 
 There is a placard. There is a small heap of stones, for the convenience of travellers.
 
-- **Give him water** (a pot of salve, or 2 Body of your own ration): He tells you where it is: a cache is added to the next three doors of this place (14 coin).
+- **Give him water** (a pot of salve, or 2 Health of your own ration): He tells you where it is: a cache is added to the next three doors of this place (14 coin).
 - **Break the lock** — *needs Thief’s Picks or Crowbar or Might 4 or more*: He follows you: Light-Fingers, if you have room; if not, a Deserter beside you for this place. Where the law is a peace, or at any hold, you are Branded for it.
 - **Throw a stone, like everybody else**: Gain 1 Nerve. That is the arrangement.
 
@@ -2579,8 +2579,8 @@ It puts its hand to the surface from underneath, and waits for yours.
 
 It is slower than it was when you first heard it.
 
-- **Dig** (5 Body; 2 with a Shovel): Three miners. They share what they have: 9 coin, a Horn Lantern, and the way: the next step in this place is shown, and may be swapped with the one after.
-- **Shore it first, then dig** (Delay 1) — *needs Wits 3 or more or Rope and Irons*: The same, and no Body lost.
+- **Dig** (5 Health; 2 with a Shovel): Three miners. They share what they have: 9 coin, a Horn Lantern, and the way: the next step in this place is shown, and may be swapped with the one after.
+- **Shore it first, then dig** (Delay 1) — *needs Wits 3 or more or Rope and Irons*: The same, and no Health lost.
 - **Listen to it stop**: A lasting Dread. Their tools are by the fall: a Shovel or a Crowbar, for the pack.
 
 ### A Calf With Two Heads
@@ -2679,7 +2679,7 @@ They are going the other way, at the pace of people with a long way still to go.
 
 Somebody buried you decently. You find you would like to know who.
 
-- **Dig** (4 Body; nothing with a Shovel): What your last life died holding: take one piece of its gear, or one card from its deck.
+- **Dig** (4 Health; nothing with a Shovel): What your last life died holding: take one piece of its gear, or one card from its deck.
 - **Leave something on it** (one card from your deck): Your next life begins with that card.
 - **Read the rest of the stone** — *needs Wits 2 or more*: It says what killed you. That enemy is the fight at this place’s way out, at the level it had then, and shown. Beating it pays double.
 
@@ -2694,7 +2694,7 @@ Somebody buried you decently. You find you would like to know who.
 Men are kneeling to it who do not kneel to anything.
 
 - **Kneel**: You are the Last Lord’s Man. Every hold gives you one free service and the loan of its armoury. A third of all coin you win is his. At the gate of every fourth place his horn sounds: the fight there is his fight, one level up, Beside Someone.
-- **Offer your sword for this fight only**: The fight at the way out is Beside Someone (his household: 20 Body, dealing 8). The spoils are his, and you are paid 20 coin.
+- **Offer your sword for this fight only**: The fight at the way out is Beside Someone (his household: 20 Health, dealing 8). The spoils are his, and you are paid 20 coin.
 - **Ask who he is, to ask it** — *needs Name 12 or more*: He likes that. A duel at once, Before Witnesses, To First Blood, against the Last Lord two levels down. Win: his sword (a Rare hand weapon) and 8 Name. Lose: 6 Name gone, and a Wound.
 
 ### The Lamp Goes Out
@@ -2709,7 +2709,7 @@ You can hear it breathing, or the mine breathing, which down here may be the sam
 
 - **Strike a light** — *needs Torch or Horn Lantern or Grave Candle or The Torchbearer*: It is gone before the flame is steady. You saw enough: the enemy at the next fight step is shown.
 - **Stand still until it has finished looking** (1 Nerve) — *needs 1 Nerve*: It moves off, knocking as it goes: it is showing you where the seam runs. A cache is added to the next door of this place (10 coin).
-- **Go on by the wall**: Finesse 3 or more: nothing. Less: 3 Body, on something you did not see.
+- **Go on by the wall**: Finesse 3 or more: nothing. Less: 3 Health, on something you did not see.
 - **Speak to it** — *needs Barrow-touched or The Sight*: It answers, after a fashion. It does not like what is at the way out either: that enemy is shown, and is one level easier.
 
 ### Pay Day at the Pit Head
@@ -2811,7 +2811,7 @@ A man, a woman, three children, and a goat, in what was a chapter house. They ow
 
 Two hundred years of knives. Near the bottom, in a hand like your own, a name you had in another life, and an arrow scratched under it.
 
-- **Follow the arrow** (2 Body, lifting the stone): What that life hid here: 10 coin, or one Common card from its deck. If there was no such life, the name is a stranger’s, and the cache is 5 coin.
+- **Follow the arrow** (2 Health, lifting the stone): What that life hid here: 10 coin, or one Common card from its deck. If there was no such life, the name is a stranger’s, and the cache is 5 coin.
 - **Cut your name under it**: Gain 1 Nerve. Your next life, reading it, begins with 2 Name.
 - **Read every one** — *needs Wits 3 or more, an ambition*: One of them is the name your ambition turns on, with a date. The next step of your ambition may be done at the next door of this place.
 
@@ -2827,7 +2827,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** A river in spate. Strength, coin, patience, a rope, or somebody’s broad back.
 
-- **Wade it** — body (5 Body; 2 with Might 4; 2 more in body armour above Common): You are across, and wet to the neck.
+- **Wade it** — health (5 Health; 2 with Might 4; 2 more in body armour above Common): You are across, and wet to the neck.
 - **Walk up to the ferry** — coin (4 coin): Across dry.
 - **Wait for it to drop** — time: a harder next fight (Delay 1): It drops by morning.
 - **Rig a line and go over on it** — nothing, because of what you carry — *needs Rope and Irons*: Across, and the line stays for the next traveller: 1 Name.
@@ -2869,7 +2869,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 - **Open it yourself** — nothing, because of what you carry — *needs Thief’s Picks or Iron Key or Grapnel*: Quietly.
 - **Give your name** — name — *needs Name 6 or more*: He has heard it, and the gate opens. He also tells the steward who came in after dark: the law of the place is pressed on you first.
-- **Climb** — body (4 Body; nothing with Finesse 4): Over.
+- **Climb** — health (4 Health; nothing with Finesse 4): Over.
 - **Sleep against the wall** — time: a harder next fight (Delay 1): It opens at dawn, as it always did.
 - **Tip the porter** — coin (5 coin): He finds the wicket was never barred.
 
@@ -2881,7 +2881,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** Cold, and a long push. Warm gear helps; so do other backs.
 
-- **Push through** — body (6 Body; 3 with a Traveller’s Cloak or Good Boots): Over the top by dark.
+- **Push through** — health (6 Health; 3 with a Traveller’s Cloak or Good Boots): Over the top by dark.
 - **Have the company break trail in turns** — a follower’s patience (1 Patience from each follower) — *needs any follower*: Nobody is hurt and nobody is pleased.
 - **Burn something and sit it out** — gear or goods (one thing from your pack) — *needs something in the pack slot*: It burns, whatever it was. Clear by morning.
 - **Go back down and round** — time: a harder next fight (Delay 1): The low road is longer.
@@ -2896,7 +2896,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 - **Eat what is in the jars** — salve (2 pots of salve) — *needs 2 salve*: It is mostly lard. It will do.
 - **Buy at famine prices** — coin (9 coin): A loaf, some of it flour.
-- **Go hungry** — body: Your greatest Body is 3 less until you next rest at an inn, a table, or a fire.
+- **Go hungry** — health: Your maximum Health is 3 less until you next rest at an inn, a table, or a fire.
 - **Stop and hunt** — time: a harder next fight (Delay 1) — *needs Finesse 3 or more or Longbow or The Poacher’s Daughter*: Enough for you and yours. Free of Delay with a Longbow or the Poacher’s Daughter.
 - **Eat the followers’ share** — a follower’s patience (1 Patience from each follower) — *needs any follower*: You are fed.
 
@@ -2909,7 +2909,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 **Shown before choosing:** Somebody is after you. Hide, run, pay for a lie, or pick the ground.
 
 - **Lie in a ditch until they pass** — nerve (1 Nerve) — *needs 1 Nerve*: They pass. They will be ahead of you now: the gate fight at the next place is shown, and is them.
-- **Outrun them** — body (4 Body; nothing with Good Boots): You lose them by dark.
+- **Outrun them** — health (4 Health; nothing with Good Boots): You lose them by dark.
 - **Pay a shepherd to point the wrong way** — coin (5 coin): He does. He would have done it for 2.
 - **Choose your ground and wait** — a fight: A fight now, at the level of the last place, with the Term The Chosen Ground. Its spoils are theirs: horses, which sell for 12 coin.
 - **Leave what they came for in the road** — gear or goods (your dearest piece of gear, or all goods marked Hot): They stop for it.
@@ -2935,10 +2935,10 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** A broken span. A light traveller jumps; a laden one decides what to leave.
 
-- **Jump the gap** — a risk at shown odds: A Finesse check, shown, and 15% worse for body armour above Common. Fail: 6 Body, and you are across anyway.
+- **Jump the gap** — a risk at shown odds: A Finesse check, shown, and 15% worse for body armour above Common. Fail: 6 Health, and you are across anyway.
 - **Leave the weight behind** — gear or goods (what is in your body slot) — *needs something in the body slot*: Without it the jump is certain.
 - **Help the village mend it** — time: a harder next fight (Delay 1): They pay 4 coin for the day, and you gain 1 Name.
-- **Ford below the weir** — body (4 Body): Across.
+- **Ford below the weir** — health (4 Health): Across.
 
 ### The Heath Is Burning
 
@@ -2948,7 +2948,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** Fire across the road. Run it, round it, or burn it back.
 
-- **Run through where it is thin** — body (6 Body): Through, with less hair.
+- **Run through where it is thin** — health (6 Health): Through, with less hair.
 - **Beat it out beside the village** — time: a harder next fight (Delay 1): They needed every hand. 4 coin, 1 Name, and a meal afterwards: heal 4.
 - **Light a fire of your own and stand in the black** — nothing, because of what you carry — *needs Wits 3 or more*: It burns out to meet the other. You walk through on ash.
 - **Soak a cloak and go under it** — gear or goods (a Traveller’s Cloak, or a Round Flask) — *needs Traveller’s Cloak or Round Flask*: It is ruined. You are not.
@@ -2988,7 +2988,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** It burns what you carry in your deck. The clean cross free.
 
-- **Step over** — body (2 Body for every curse card in your deck): With none, it is only salt. If you are Pact-bound you cannot step over at all.
+- **Step over** — health (2 Health for every curse card in your deck): With none, it is only salt. If you are Pact-bound you cannot step over at all.
 - **Leave the words on this side** — a card, tired or lost (every curse card sits out your next fight) — *needs 1 curse card or more*: You cross clean.
 - **Have them break it for you** — coin (6 coin): They sweep a gap, and sweep it back.
 - **Go round by the midden** — name (1 Name): They watch you do that as well.
@@ -3002,7 +3002,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 **Shown before choosing:** A bad stair. Care takes time; haste takes skin; a light body goes first.
 
 - **Test every tread** — time: a harder next fight (Delay 1): Up, slowly.
-- **Go fast and light** — a risk at shown odds: A Finesse check, shown. Fail: 6 Body, and a Wound.
+- **Go fast and light** — a risk at shown odds: A Finesse check, shown. Fail: 6 Health, and a Wound.
 - **Send the lightest one up with a line** — a follower’s patience (1 Patience) — *needs The Foundling or Light-Fingers or The Poacher’s Daughter*: She goes up like a cat and ties it off.
 - **Throw a grapnel** — nothing, because of what you carry — *needs Grapnel or Rope and Irons*: It bites stone on the second throw.
 
@@ -3014,7 +3014,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** A gallery you cannot breathe in. Speed, patience, or a flame to read.
 
-- **Hold your breath and run** — body (4 Body): Through, seeing spots.
+- **Hold your breath and run** — health (4 Health): Through, seeing spots.
 - **Go back and wait for it to move** — time: a harder next fight (Delay 1): It moves.
 - **Read the flame and keep low** — nothing, because of what you carry — *needs Horn Lantern or Grave Candle or Torch*: It lies along the roof. You go under it on your belly.
 - **Pay a knocker to show you the adit** — coin (4 coin): There is always another way, to those who dug the first.
@@ -3029,7 +3029,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 - **Strip, and push it ahead of you** — time: a harder next fight (Delay 1): Through, an inch at a time.
 - **Leave the armour** — gear or goods (what is in your body slot) — *needs something in the body slot*: Through at once.
-- **Force it** — body (5 Body): Through, missing some skin.
+- **Force it** — health (5 Health): Through, missing some skin.
 - **Walk through** — nothing, because of what you carry — *needs an empty body slot*: With nothing on your back but a shirt it is only a tight door.
 
 ### A Tree Across the Road
@@ -3056,7 +3056,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 - **Show a Letter of Passage** — nothing, because of what you carry — *needs Letter of Passage*: He reads all of it.
 - **Write your own** — a mark or a brand — *needs Forged Seal; foul*: It passes. It is on file now, with your face: the mark Saw Too Much, turned round.
 - **Pay the clerk** — coin (6 coin): He finds he has read enough.
-- **Be searched** — gear or goods (every good marked Hot): Honest goods are left alone. If you are Branded you are held as well: 4 Body, and Delay 1.
+- **Be searched** — gear or goods (every good marked Hot): Honest goods are left alone. If you are Branded you are held as well: 4 Health, and Delay 1.
 - **Go over the wall at night** — nerve (1 Nerve) — *needs Finesse 3 or more, 1 Nerve*: Over.
 
 ### The Ferry Is on the Far Bank
@@ -3069,7 +3069,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 - **Shout until he wakes** — time: a harder next fight (Delay 1): He wakes at his own speed.
 - **Ring the bell twice: double fare** — coin (6 coin): He is awake.
-- **Swim** — body (5 Body; 3 with Might 3): Across. Body armour above Common must be carried over on your head: 2 Body more.
+- **Swim** — health (5 Health; 3 with Might 3): Across. Body armour above Common must be carried over on your head: 2 Health more.
 - **Sound a horn** — nothing, because of what you carry — *needs Hunting Horn*: He takes you for a lord’s man and comes at once, with his cap off.
 - **Take the other boat** — a burden taken: There is another, upstream, and a boatman who does not ask a fare. Across. A lasting Dread, and the first link of the chain The Ferryman’s Coin.
 
@@ -3110,7 +3110,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 - **Give your name and your business, or let them look at your harness** — nothing, because of what you carry — *needs Name 5 or more or gear that is Rare or better*: It comes down with some ceremony, and the castellan wants to see you: one door here is free.
 - **Send something up in the basket** — coin (5 coin): It comes down without ceremony.
-- **Swim the moat to the water-gate** — body (4 Body) — *needs Finesse 3 or more*: In. It was not only water.
+- **Swim the moat to the water-gate** — health (4 Health) — *needs Finesse 3 or more*: In. It was not only water.
 - **Wait for the supply cart and walk in behind it** — time: a harder next fight (Delay 1): Nobody counts who comes in with the flour.
 
 ### A Feud in the Lane
@@ -3135,7 +3135,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 **Shown before choosing:** Something is owed at the door. Silver, blood, or kinship.
 
 - **Leave silver** — coin (3 coin): You pass.
-- **Leave blood** — body (3 Body): You pass.
+- **Leave blood** — health (3 Health): You pass.
 - **Walk in as one who has been before** — nothing, because of what you carry — *needs Barrow-touched*: Nothing is asked of you.
 - **Leave nothing** — a burden taken: You pass. A lasting Dread goes in with you.
 - **Take the silver that is there** — a mark or a brand — *foul*: +7 coin. Every one of the Dead in this place is one level up.
@@ -3162,7 +3162,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 **Shown before choosing:** Thirst, and it is counted per head. A larger company pays more.
 
 - **Buy from the water-seller** — coin (2 coin a head: you and each follower): He is the only one for a day each way, and prices to match.
-- **Go dry** — body (3 Body, and 1 Patience from each follower): You get there.
+- **Go dry** — health (3 Health, and 1 Patience from each follower): You get there.
 - **Dig in the river bed** — time: a harder next fight (Delay 1; nothing with a Shovel): Water at an arm’s depth.
 - **Follow the cattle** — nothing, because of what you carry — *needs Wits 3 or more*: There is a seep under the alders. There always is.
 
@@ -3188,7 +3188,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** A hedge that was grown to keep people out. It can be cut, asked, or paid.
 
-- **Cut through** — body (3 Body, and Delay 1 unless you carry an axe or a falchion): It closes behind you.
+- **Cut through** — health (3 Health, and Delay 1 unless you carry an axe or a falchion): It closes behind you.
 - **Ask leave** — nerve (1 Nerve) — *needs 1 Nerve*: A gap, where there was none. Whoever grew it knows you are polite.
 - **Hang something on it** — a card, tired or lost (one curse card, for good) — *needs 1 curse card or more*: A gate, with a latch. The card hangs there turning.
 - **See the way** — nothing, because of what you carry — *needs The Sight*: It was always there, a little to the left of where you looked.
@@ -3201,7 +3201,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** A frozen crossing. Weight is the danger. The shore is the long way.
 
-- **Cross** — a risk at shown odds: A Finesse check, shown, and 15% worse for each rarity of your body armour above none. Fail: 6 Body, and Fen-Water joins your deck until you rest.
+- **Cross** — a risk at shown odds: A Finesse check, shown, and 15% worse for each rarity of your body armour above none. Fail: 6 Health, and Fen-Water joins your deck until you rest.
 - **Lay a rope and crawl** — nothing, because of what you carry — *needs Rope and Irons*: Flat on your belly, it holds.
 - **Follow the eel-fisher** — coin (3 coin): He knows where it is thick, and walks in front.
 - **Go round by the shore** — time: a harder next fight (Delay 1): Reeds, and more reeds.
@@ -3242,7 +3242,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 **Shown before choosing:** A follower is hurt. Carry, pay, tend, or slow to their pace.
 
-- **Carry them** — body (4 Body; 2 with Might 3): They gain 1 Patience.
+- **Carry them** — health (4 Health; 2 with Might 3): They gain 1 Patience.
 - **Leave them at a farm, with coin for their keep** — coin (6 coin): Their card sits out the next place. They meet you at the one after.
 - **Use the jar** — salve (1 pot of salve) — *needs 1 salve*: They can walk.
 - **Go at their pace** — time: a harder next fight (Delay 1): You get there.
@@ -3258,7 +3258,7 @@ Things in the way, on the road between places or inside one. No two ways past on
 
 - **Feed them** — salve (1 pot of salve) — *needs 1 salve*: It is mostly lard. They are grateful.
 - **Let your own speak to them** — nothing, because of what you carry — *needs The Hound*: There is a short discussion.
-- **Run for the door** — body (4 Body): You reach it. Most of you.
+- **Run for the door** — health (4 Health): You reach it. Most of you.
 - **Wait for the keeper and tip him** — coin (2 coin): He whistles once.
 - **Walk through as if you fed them every day** — nerve (1 Nerve) — *needs 1 Nerve*: They believe it.
 
@@ -3299,9 +3299,9 @@ Things in the way, on the road between places or inside one. No two ways past on
 **Shown before choosing:** A night with no end in sight. Walk in it, wait in it, hold a fire, or go looking.
 
 - **Walk on in it** — a fight: The next place lies under the Long Night as well as its own law: every fight there is In the Dark and every one of the Dead is one level up. Every door there is drawn one rarity higher. The sun rises as you leave.
-- **Wait for morning** — body (your greatest Body is 4 less, for good): It comes, after what the priests later agree was nine days.
+- **Wait for morning** — health (your maximum Health is 4 less, for good): It comes, after what the priests later agree was nine days.
 - **Keep a fire, and let people come to it** — gear or goods (all your salve and 10 coin) — *needs Presence 4 or more*: They come. When the sun rises you have 5 Name, and two followers offer themselves at no wage, with their Patience full.
-- **Go and find where it went** — nothing, because of what you carry — *needs The Sight or Barrow-touched or Pact-bound*: A fourth road stands with your next three: Where the Sun Went. One fight, shown, three levels up. Its spoils are A Coal of the Sun (charm, Mythic: no fight of yours is ever In the Dark, and the Dead lose 2 Body at the start of each round).
+- **Go and find where it went** — nothing, because of what you carry — *needs The Sight or Barrow-touched or Pact-bound*: A fourth road stands with your next three: Where the Sun Went. One fight, shown, three levels up. Its spoils are A Coal of the Sun (charm, Mythic: no fight of yours is ever In the Dark, and the Dead lose 2 Health at the start of each round).
 
 ## Challenges (36)
 
@@ -3325,7 +3325,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Won:** What you carried out, all of it marked Hot until you leave this place.
 
-**Lost:** At 3 Noise: everything taken is lost, you lose 5 Body, and you are Branded. The next fight in this place is the Watch, with the Term Seized.
+**Lost:** At 3 Noise: everything taken is lost, you lose 5 Health, and you are Branded. The next fight in this place is the Watch, with the Term Seized.
 
 **What you carry:**
 
@@ -3341,7 +3341,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A way in above the gate. What you wear is weighed against you.
 
-**On the table:** Three pitches. Each is climbed by strength (a Might check; costs 2 Body, pass or fail) or by care (a Finesse check; costs nothing). Every piece of gear above Common in your hand, off hand, and body slots makes every roll 10% worse. A fall costs 3 Body for each pitch already climbed, and you start again from the foot.
+**On the table:** Three pitches. Each is climbed by strength (a Might check; costs 2 Health, pass or fail) or by care (a Finesse check; costs nothing). Every piece of gear above Common in your hand, off hand, and body slots makes every roll 10% worse. A fall costs 3 Health for each pitch already climbed, and you start again from the foot.
 
 **The decision, turn by turn:** At the foot you decide what to leave behind: anything left waits there and is collected only if you come back out by the gate. At each pitch you pick strength or care, and what to pay to better the odds. After a fall you choose whether the wall is still worth it.
 
@@ -3349,12 +3349,12 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Won:** You are inside, above them. The armoury window yields one piece of Uncommon gear, and in the next fight here you have 2 more Effort in the first round.
 
-**Lost:** Nothing but the Body the falls cost. Three falls and the garrison has heard: the next fight here is one level harder.
+**Lost:** Nothing but the Health the falls cost. Three falls and the garrison has heard: the next fight here is one level harder.
 
 **What you carry:**
 
 - A Grapnel passes the first pitch with no roll.
-- Rope and Irons: a fall costs 3 Body flat, and you keep your height.
+- Rope and Irons: a fall costs 3 Health flat, and you keep your height.
 - An empty body slot is worth more here than mail.
 
 ### The Ordeal of Iron
@@ -3365,7 +3365,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A judgement by burning. You may stand for yourself, or for a stranger.
 
-**On the table:** Nine paces, taken three at a time: three Will checks. Each costs 2 Body whether it passes or not. Drop the iron at any time and you are judged guilty. You stand for a stranger accused (she is shown), or, if you are Branded, for yourself.
+**On the table:** Nine paces, taken three at a time: three Will checks. Each costs 2 Health whether it passes or not. Drop the iron at any time and you are judged guilty. You stand for a stranger accused (she is shown), or, if you are Branded, for yourself.
 
 **The decision, turn by turn:** Before each three paces you choose your grip. Bare: the odds as shown. Wrapped in a lie, a cloth soaked in vinegar and alum under the bandage: 30% better, and Foul. After each three you may drop it and take the lesser shame.
 
@@ -3389,7 +3389,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A crowd to turn. Shame, a name, or a promise you will have to keep.
 
-**On the table:** The crowd has Heat 3. At Heat 0 it goes home; at Heat 5 the door comes in. Each round you say one thing. Shame them: a Presence check, and Heat falls by 1. Name the man who started it: a Wits check; right, Heat falls by 2; wrong, it rises by 1. A failed check also raises Heat by 1, and a stone finds you: 2 Body. Four rounds at most.
+**On the table:** The crowd has Heat 3. At Heat 0 it goes home; at Heat 5 the door comes in. Each round you say one thing. Shame them: a Presence check, and Heat falls by 1. Name the man who started it: a Wits check; right, Heat falls by 2; wrong, it rises by 1. A failed check also raises Heat by 1, and a stone finds you: 2 Health. Four rounds at most.
 
 **The decision, turn by turn:** Each round you see the Heat and your odds, and pick which thing to say. Twice in the whole exchange you may make a promise instead, with no roll.
 
@@ -3439,7 +3439,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A flood to hold. Backs, voices, and one hard choice about a field.
 
-**On the table:** Your track is the Wall: fill 8. Theirs is the Water, which fills 8 as well, by an amount shown before each turn (1, 2, 1, 3, 2, and so on). Carry sacks: Wall 1, or 2 with Might 3; costs 1 Body. Drive the village: Wall 2, with Presence 3; every second use, they flag and it gives 1. Each follower adds 1 to the Wall every turn without being asked.
+**On the table:** Your track is the Wall: fill 8. Theirs is the Water, which fills 8 as well, by an amount shown before each turn (1, 2, 1, 3, 2, and so on). Carry sacks: Wall 1, or 2 with Might 3; costs 1 Health. Drive the village: Wall 2, with Presence 3; every second use, they flag and it gives 1. Each follower adds 1 to the Wall every turn without being asked.
 
 **The decision, turn by turn:** Each turn you see what the Water will add, then choose to carry, to drive, or to open the sluice. Followers work every turn; you decide only whether to keep them at it once the Water is past 6.
 
@@ -3453,7 +3453,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 - A large company holds a flood almost alone, and pays for it in Patience.
 - The Ox counts as two followers on the bank.
-- A Shovel: carrying costs no Body.
+- A Shovel: carrying costs no Health.
 
 ### Over the Roofs
 
@@ -3463,7 +3463,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A chase. What you carry slows you, and can be thrown, dropped, or left.
 
-**On the table:** He took something: a third of your coin, or one thing from your pack. The Gap is 3; close it to 0 and you have him. His track is the town wall: he reaches it in 5 turns. Run: Gap 1 less, or 2 with Finesse 3. Jump the alley: Gap 2 less; costs 2 Body, or 4 in body armour above Common. Shout for the Watch: Gap 2 less, once.
+**On the table:** He took something: a third of your coin, or one thing from your pack. The Gap is 3; close it to 0 and you have him. His track is the town wall: he reaches it in 5 turns. Run: Gap 1 less, or 2 with Finesse 3. Jump the alley: Gap 2 less; costs 2 Health, or 4 in body armour above Common. Shout for the Watch: Gap 2 less, once.
 
 **The decision, turn by turn:** Each turn you see how far he is from the wall and choose to run, jump, throw, drop weight, or shout. The turn after a jump you may only run.
 
@@ -3539,7 +3539,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **The decision, turn by turn:** Each round you choose how to drink. After any round you may stand up and take what his Tongue has reached. There are six rounds before he falls asleep.
 
-**Its own twist:** You stop when you like, and you carry your Head out with you: for every 2 Head, a Weariness sits in your deck for the next fight. The prizes are a ladder. Tongue 3: he tells you the map of this place. Tongue 4: he lends a man for the way out (Beside Someone: 12 Body, dealing 5). Tongue 5: he shows you the cut he is proud of, and one attack card of your choice is upgraded.
+**Its own twist:** You stop when you like, and you carry your Head out with you: for every 2 Head, a Weariness sits in your deck for the next fight. The prizes are a ladder. Tongue 3: he tells you the map of this place. Tongue 4: he lends a man for the way out (Beside Someone: 12 Health, dealing 5). Tongue 5: he shows you the cut he is proud of, and one attack card of your choice is upgraded.
 
 **Won:** One prize, the highest his Tongue reached.
 
@@ -3559,7 +3559,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** Five rooms, and not time for five. What you carry out, and for whom, is asked afterwards.
 
-**On the table:** Five rooms: the scriptorium (books), the treasury (plate: 16 coin), the reliquary (a Rare charm), the infirmary (four old men), and the cellar (unknown). The fire takes one room each turn, and the next two it will take are shown. Each turn you go into one standing room and bring out one armful; Might 3 carries two. From the third turn, every turn costs 2 Body in smoke.
+**On the table:** Five rooms: the scriptorium (books), the treasury (plate: 16 coin), the reliquary (a Rare charm), the infirmary (four old men), and the cellar (unknown). The fire takes one room each turn, and the next two it will take are shown. Each turn you go into one standing room and bring out one armful; Might 3 carries two. From the third turn, every turn costs 2 Health in smoke.
 
 **The decision, turn by turn:** Each turn you see which two rooms go next and choose one room to enter. You will reach three rooms, perhaps four, never five; the order is the whole decision.
 
@@ -3567,7 +3567,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Won:** Whatever you carried, settled as above.
 
-**Lost:** There is no losing, only less. Stay a turn after the last room is shown burning and the roof comes in: 8 Body and a Wound.
+**Lost:** There is no losing, only less. Stay a turn after the last room is shown burning and the roof comes in: 8 Health and a Wound.
 
 **What you carry:**
 
@@ -3583,7 +3583,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** An interrogation. Truth ends it and costs somebody. Lies must be remembered.
 
-**On the table:** He wants a name: a stranger you met, a follower, or your own business here. His Patience is 5; at 0 he lets you go. Your story may take 2 Holes; the third breaks it. Each round he asks a thing, shown. A half-truth: a Wits check; pass, his Patience 1 less; fail, a Hole. Silence: his Patience 1 less, and he has ways: 1 Nerve or 3 Body. A prepared lie: a Presence check; pass, his Patience 2 less; fail, 2 Holes.
+**On the table:** He wants a name: a stranger you met, a follower, or your own business here. His Patience is 5; at 0 he lets you go. Your story may take 2 Holes; the third breaks it. Each round he asks a thing, shown. A half-truth: a Wits check; pass, his Patience 1 less; fail, a Hole. Silence: his Patience 1 less, and he has ways: 1 Nerve or 3 Health. A prepared lie: a Presence check; pass, his Patience 2 less; fail, 2 Holes.
 
 **The decision, turn by turn:** Each round you see the question and your odds for each kind of answer, and choose one. At any time you may tell the truth, which ends it.
 
@@ -3595,7 +3595,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **What you carry:**
 
-- Will 4: silence costs 1 Body.
+- Will 4: silence costs 1 Health.
 - An Oath in your deck: you cannot lie, only half-tell or be silent.
 - A Letter of Passage: his Patience begins at 4.
 
@@ -3607,7 +3607,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A drowned church. Breath is everything, and the way up is paid for too.
 
-**On the table:** You have Breath: 3, and 1 more for every 2 Might, and 1 more with nothing in your body slot. Going down a level costs 1 Breath, and so does coming up one. Searching where you are costs 1 and turns up that level’s find: the nave (9 coin in the alms chest), the chancel (a chalice worth 15 coin, or a Censer), the tower (the bell: two searches, and it is a Rare charm). Surfacing refills your Breath; every surfacing after the first costs 2 Body in cold.
+**On the table:** You have Breath: 3, and 1 more for every 2 Might, and 1 more with nothing in your body slot. Going down a level costs 1 Breath, and so does coming up one. Searching where you are costs 1 and turns up that level’s find: the nave (9 coin in the alms chest), the chancel (a chalice worth 15 coin, or a Censer), the tower (the bell: two searches, and it is a Rare charm). Surfacing refills your Breath; every surfacing after the first costs 2 Health in cold.
 
 **The decision, turn by turn:** Each dive you plan a budget: how deep, how many searches, and enough left to come up. On each action you may turn back. The tower needs four Breath to reach and return before a single search.
 
@@ -3615,7 +3615,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Won:** What you brought up. The Drowned Bell (charm, Rare): at the start of each fight, the enemy has 1 Fear; the Drowned are one level up against you.
 
-**Lost:** Run out of Breath below: 4 Body for each level you still had to climb, and whatever you were carrying goes back down.
+**Lost:** Run out of Breath below: 4 Health for each level you still had to climb, and whatever you were carrying goes back down.
 
 **What you carry:**
 
@@ -3679,7 +3679,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** Hire a free company for one fight. Somebody else is bidding.
 
-**On the table:** They will stand with you at the way out (Beside Someone: 20 Body, dealing 6). Their asking is 8 to 13. Coin weighs 1 for every 3. They like a share: a half share of the spoils of that fight weighs 5, and you get half. Name weighs 1 for every 4 you have. They scorn promises and salve.
+**On the table:** They will stand with you at the way out (Beside Someone: 20 Health, dealing 6). Their asking is 8 to 13. Coin weighs 1 for every 3. They like a share: a half share of the spoils of that fight weighs 5, and you get half. Name weighs 1 for every 4 you have. They scorn promises and salve.
 
 **The decision, turn by turn:** Each of three offers you choose the mix of coin in hand, share to come, and reputation. After each refusal their captain tells you, as a courtesy, what the other side has offered so far.
 
@@ -3729,7 +3729,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** Great things, paid for in parts of yourself. She gives no change, and likes it exact.
 
-**On the table:** She offers three works, each with its weight shown exactly. Unbinding: every burden leaves your deck (9). The Whetting: two cards of your choice are upgraded, and one of them a second time (12). The Road: your ambition’s next two steps are done (15). Coin weighs nothing. A year: your greatest Body is 2 less (4). Your shadow: your Nerve holds 1 less (5). A memory: a card of yours is hers; Common 2, Uncommon 3, Rare 5. Your name: all your Name; weighs 1 for every 3. A season of service: a follower goes to her for two places (4). A tooth: 2 Body (1).
+**On the table:** She offers three works, each with its weight shown exactly. Unbinding: every burden leaves your deck (9). The Whetting: two cards of your choice are upgraded, and one of them a second time (12). The Road: your ambition’s next two steps are done (15). Coin weighs nothing. A year: your maximum Health is 2 less (4). Your shadow: your Nerve holds 1 less (5). A memory: a card of yours is hers; Common 2, Uncommon 3, Rare 5. Your name: all your Name; weighs 1 for every 3. A season of service: a follower goes to her for two places (4). A tooth: 2 Health (1).
 
 **The decision, turn by turn:** There is no range to find: the price is known. Each of three offers is a pile of things from your sheet, and you are building a sum. She refuses anything under the weight, and takes anything over.
 
@@ -3777,7 +3777,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A wreck to pick over. The sea takes the deck from the bottom while you work the top.
 
-**On the table:** Twelve cards. Finds: cargo worth 6, 8, and 10 coin; the captain’s chest (14 coin; needs Thief’s Picks, a Crowbar, or Might 3 to open); two Round Flasks; the ship’s bell (sells for 12, or hangs as a charm). Hazards: Rotten Deck twice (the second: 5 Body and you drop one find), the Drowned once (a Dread for the next fight; it does not end the venture), and the Tide three times.
+**On the table:** Twelve cards. Finds: cargo worth 6, 8, and 10 coin; the captain’s chest (14 coin; needs Thief’s Picks, a Crowbar, or Might 3 to open); two Round Flasks; the ship’s bell (sells for 12, or hangs as a charm). Hazards: Rotten Deck twice (the second: 5 Health and you drop one find), the Drowned once (a Dread for the next fight; it does not end the venture), and the Tide three times.
 
 **The decision, turn by turn:** Each turn you turn a card, spend a look, or leave. You know what is in the deck and, as it thins, how much of the good is still down there.
 
@@ -3785,7 +3785,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Won:** What you carried up the beach.
 
-**Lost:** The second Rotten Deck: you go through into the hold. 5 Body, and one find stays there.
+**Lost:** The second Rotten Deck: you go through into the hold. 5 Health, and one find stays there.
 
 **What you carry:**
 
@@ -3831,7 +3831,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **The decision, turn by turn:** Each turn you turn a card, look, or leave by the window you came in at. You count the Miasma you have turned and the Miasma still in the deck.
 
-**Its own twist:** No hazard ends it and none can be shrugged off. Each Miasma is a token you carry out. One token: nothing. Two: The Pox joins your deck until a leech sees to it. Three: The Pox stays for good, and 4 Body. Four: you do not walk out; you are found at 1 Body with nothing. The child, if you bring her down, costs a token herself: 3 Name, and the Foundling, if you have room.
+**Its own twist:** No hazard ends it and none can be shrugged off. Each Miasma is a token you carry out. One token: nothing. Two: The Pox joins your deck until a leech sees to it. Three: The Pox stays for good, and 4 Health. Four: you do not walk out; you are found at 1 Health with nothing. The child, if you bring her down, costs a token herself: 3 Name, and the Foundling, if you have room.
 
 **Won:** What you carried out, and what you carried out in you.
 
@@ -3875,7 +3875,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A mine in three levels. Going deeper is easy. Coming back is counted.
 
-**On the table:** Three levels, each its own deck of five. The first: 4 and 6 coin, a Shovel, Bad Air, Rockfall. The second: 9 and 12 coin, a Horn Lantern, Bad Air, Rockfall. The third: 16 coin, a vein worth 22, a Rare thing, Rockfall, the Knockers. Hazards count across all three levels: the second Bad Air costs 6 Body and your finds from that level; the second Rockfall ends it with a Wound.
+**On the table:** Three levels, each its own deck of five. The first: 4 and 6 coin, a Shovel, Bad Air, Rockfall. The second: 9 and 12 coin, a Horn Lantern, Bad Air, Rockfall. The third: 16 coin, a vein worth 22, a Rare thing, Rockfall, the Knockers. Hazards count across all three levels: the second Bad Air costs 6 Health and your finds from that level; the second Rockfall ends it with a Wound.
 
 **The decision, turn by turn:** On each level you turn cards or stop. When you stop you choose: go down, or start back. You carry two props, and one more for a Shovel or Rope and Irons; each level you go down uses one.
 
@@ -3899,20 +3899,20 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** They do not take coin. They play fair. What they pay in is not coin either.
 
-**On the table:** The stake is Body: 3 for each throw, paid when you throw. The odds are even, and shown. You win marks, not coin. One mark buys a drowned man’s purse: 12 coin. Two buy a lesson (one card of your choice is upgraded; they have had time to think). Three buy a Breath: once in this life, when you would die, you stand at 1 Body.
+**On the table:** The stake is Health: 3 for each throw, paid when you throw. The odds are even, and shown. You win marks, not coin. One mark buys a drowned man’s purse: 12 coin. Two buy a lesson (one card of your choice is upgraded; they have had time to think). Three buy a Breath: once in this life, when you would die, you stand at 1 Health.
 
-**The decision, turn by turn:** Before each throw you decide whether to pay 3 Body and throw. After each win you decide whether to cash your marks or let them ride towards the dearer prize. Three throws at most.
+**The decision, turn by turn:** Before each throw you decide whether to pay 3 Health and throw. After each win you decide whether to cash your marks or let them ride towards the dearer prize. Three throws at most.
 
-**Its own twist:** The pot does not double; it climbs a ladder of different things, and the top rung cannot be bought anywhere else. A lost throw wipes your marks and not your chance: you may start again from nothing if you have throws and Body left.
+**Its own twist:** The pot does not double; it climbs a ladder of different things, and the top rung cannot be bought anywhere else. A lost throw wipes your marks and not your chance: you may start again from nothing if you have throws and Health left.
 
 **Won:** What your marks bought.
 
-**Lost:** The Body you staked. They thank you for the game, which is worse.
+**Lost:** The Health you staked. They thank you for the game, which is worse.
 
 **What you carry:**
 
 - Knucklebones in your deck: you may use your own, and the odds are 60%.
-- Barrow-touched or carrying a lasting Dread: they deal you in for 2 Body a throw.
+- Barrow-touched or carrying a lasting Dread: they deal you in for 2 Health a throw.
 - A weighted set is noticed. They do not mind; they play you for the bones.
 
 ### ★ The Captain’s Table
@@ -3971,13 +3971,13 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Shown before choosing:** A wager with the one who collects. The stake is years. It is not settled here.
 
-**On the table:** He turns your next three fights face up, as a courtesy: enemy, level, and Term. On each you may lay one wager, or none. Untouched: you will lose no more than 5 Body in it. Clean: you will play no Foul card and take no burden. Quick: it will end in four rounds. Each wager kept wins a year. Each one lost costs one: your greatest Body is 3 less, for good.
+**On the table:** He turns your next three fights face up, as a courtesy: enemy, level, and Term. On each you may lay one wager, or none. Untouched: you will lose no more than 5 Health in it. Clean: you will play no Foul card and take no burden. Quick: it will end in four rounds. Each wager kept wins a year. Each one lost costs one: your maximum Health is 3 less, for good.
 
 **The decision, turn by turn:** At his board you choose, fight by fight, which wager to lay, knowing the enemy. Then you go and fight them, and the wager is settled by how you play, not by any throw.
 
 **Its own twist:** The game is not played at the table. The bets are on your own conduct in real fights, so they change how the next three fights must be played: a Quick wager turns a careful fight into a race. He takes no stake up front and forgets nothing.
 
-**Won:** Two years won: you are On Borrowed Time. The first time in each place that you would die, you stand at 1 Body; each time, your greatest Body is 2 less. Three: the same, and he gives back one thing he took from you in an earlier life.
+**Won:** Two years won: you are On Borrowed Time. The first time in each place that you would die, you stand at 1 Health; each time, your maximum Health is 2 less. Three: the same, and he gives back one thing he took from you in an earlier life.
 
 **Lost:** The years you lost. He tips his hat. You will see him once more, and that time there is no board.
 
@@ -4077,7 +4077,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Won:** Alarm 0: clean. He is yours: Light-Fingers or a Hired Blade at no wage, or 25 coin from whoever wanted him. Alarm 1: the same, and the next fight in this place takes the Term Seized.
 
-**Lost:** Alarm 2 or more: it fails in the yard. You are Branded, Irons join your deck for the next fight, and you are 6 Body the worse.
+**Lost:** Alarm 2 or more: it fails in the yard. You are Branded, Irons join your deck for the next fight, and you are 6 Health the worse.
 
 **What you carry:**
 
@@ -4101,7 +4101,7 @@ Tests with something to play well. None is a fight in other words, and none is o
 
 **Won:** The lord saved by a word: 3 Name, and the loan of his armoury. The brother dead: 25 coin, a Deed, and a lasting Guilt. The poisoner dead by their own cup: gain 1 Nerve, and the house is a quieter place.
 
-**Lost:** Drink the wrong cup: 10 Body, and The Pox’s cousin: you have 1 less Effort in the first round of your next two fights. Denounce wrongly: 3 Name gone, and you are shown the gate.
+**Lost:** Drink the wrong cup: 10 Health, and The Pox’s cousin: you have 1 less Effort in the first round of your next two fights. Denounce wrongly: 3 Name gone, and you are shown the gate.
 
 **What you carry:**
 
@@ -4231,7 +4231,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** A fight you may buy off, at any point. The price moves with the fight.
 
-**Rule:** On your turn, at any time, you may pay and end it. The price opens at 20 coin and falls by 4 for every 10 Body the enemy has lost. It rises by 4 for every Wound you have taken in this fight: he can see how it is going.
+**Rule:** On your turn, at any time, you may pay and end it. The price opens at 20 coin and falls by 4 for every 10 Health the enemy has lost. It rises by 4 for every Wound you have taken in this fight: he can see how it is going.
 
 **On the map:** A purse on the step, with the opening price.
 
@@ -4270,9 +4270,9 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** An ally in the fight who is not a card. They can die in it.
 
-**Rule:** An ally stands with you: Body and damage as the entry says (most often 12 Body, dealing 5). At the end of each of your turns the ally deals their damage. The enemy’s first attack each round falls on the ally if you have no Guard, and on you if you have. Your Guard cards may be played on the ally.
+**Rule:** An ally stands with you: Health and damage as the entry says (most often 12 Health, dealing 5). At the end of each of your turns the ally deals their damage. The enemy’s first attack each round falls on the ally if you have no Guard, and on you if you have. Your Guard cards may be played on the ally.
 
-**On the map:** A second, smaller picture beside the enemy’s, with the ally’s Body and damage.
+**On the map:** A second, smaller picture beside the enemy’s, with the ally’s Health and damage.
 
 **Pays:** If the ally lives, the coin is split as the entry says. If the ally dies, the coin is yours, and so is the telling of it: 1 Name gone, or a Dread for the next fight, by who they were.
 
@@ -4289,7 +4289,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** An enemy you must not kill. Harder than killing.
 
-**Rule:** The enemy is taken when their Body stands between 1 and 5 at the start of their turn: they go down and stay down. Take them to 0 and they are dead, and the Term is failed. Each Fear on them widens the window by 2. Poison, Bleed, and anything that deals damage outside your turn still counts.
+**Rule:** The enemy is taken when their Health stands between 1 and 5 at the start of their turn: they go down and stay down. Take them to 0 and they are dead, and the Term is failed. Each Fear on them widens the window by 2. Poison, Bleed, and anything that deals damage outside your turn still counts.
 
 **On the map:** A rope on the step, and who wants them.
 
@@ -4309,7 +4309,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** A short fight that nobody dies in, unless somebody refuses to stop.
 
-**Rule:** The fight ends when either side has lost 8 Body in all, past Guard. That side has lost. Nobody takes a Wound, and Body cannot fall below 1. When blood is called, the winner may refuse to stop: the Term is gone, the fight goes on as an ordinary one with full spoils, and it costs 2 Name. An enemy three levels or more above you refuses for certain if you bleed first.
+**Rule:** The fight ends when either side has lost 8 Health in all, past Guard. That side has lost. Nobody takes a Wound, and Health cannot fall below 1. When blood is called, the winner may refuse to stop: the Term is gone, the fight goes on as an ordinary one with full spoils, and it costs 2 Name. An enemy three levels or more above you refuses for certain if you bleed first.
 
 **On the map:** A single drop on the step.
 
@@ -4329,7 +4329,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** You are not asked to win. You are asked to still be standing.
 
-**Rule:** Five rounds. The enemy’s Body does not matter: each round a fresh one steps up, and its move is shown. You hold if you are standing, and have not yielded, at the end of the fifth. Every enemy you do drop (10 damage in one round, past Guard) is worth 4 coin.
+**Rule:** Five rounds. The enemy’s Health does not matter: each round a fresh one steps up, and its move is shown. You hold if you are standing, and have not yielded, at the end of the fifth. Every enemy you do drop (10 damage in one round, past Guard) is worth 4 coin.
 
 **On the map:** A bridge, a gate, or a stair on the step, with the number 5.
 
@@ -4425,7 +4425,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** A crowd with a mood. It pays those who please it and pelts those who do not.
 
-**Rule:** The crowd has a Mood from 3 against you to 3 for you, starting at 0. Any single attack of yours that lands 8 or more past Guard: 1 for you. Any round in which you play no attack: 1 against. A Foul card they can see: 2 against. At 3 for you, coin is thrown (8 coin at the end) and the enemy has 1 Fear each round. At 3 against, things are thrown: 2 Body a round.
+**Rule:** The crowd has a Mood from 3 against you to 3 for you, starting at 0. Any single attack of yours that lands 8 or more past Guard: 1 for you. Any round in which you play no attack: 1 against. A Foul card they can see: 2 against. At 3 for you, coin is thrown (8 coin at the end) and the enemy has 1 Fear each round. At 3 against, things are thrown: 2 Health a round.
 
 **On the map:** A row of heads along the top of the step.
 
@@ -4444,7 +4444,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** A fight under the peace. Weapons do nothing; nobody dies.
 
-**Rule:** Gear in the hand and off-hand slots gives nothing. Every attack deals half, rounded up. Nobody takes a Wound, and nobody dies: at 0 Body a side is down, and the other goes through their pockets.
+**Rule:** Gear in the hand and off-hand slots gives nothing. Every attack deals half, rounded up. Nobody takes a Wound, and nobody dies: at 0 Health a side is down, and the other goes through their pockets.
 
 **On the map:** A peace-knot on the step. It appears only where the law of the place is a peace.
 
@@ -4482,7 +4482,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** Somebody is held between you. Heavy blows land on the wrong person.
 
-**Rule:** The hostage has 9 Body. Every single attack of yours that lands 10 or more past Guard also deals 3 to the hostage. At 3 Fear the enemy lets go, and the Term ends. If the enemy’s Body falls below a third, they cut: the hostage takes 5 at the start of each round.
+**Rule:** The hostage has 9 Health. Every single attack of yours that lands 10 or more past Guard also deals 3 to the hostage. At 3 Fear the enemy lets go, and the Term ends. If the enemy’s Health falls below a third, they cut: the hostage takes 5 at the start of each round.
 
 **On the map:** A second, bound figure in the enemy’s picture, and who it is.
 
@@ -4501,7 +4501,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** Something of yours to keep alive. The enemy chooses each round whom to hit.
 
-**Rule:** The ward has 14 Body. Each round the enemy’s move shows whether it is aimed at you or at the ward. Your Guard cards may be played on either. If the ward falls the fight goes on, and what the ward was worth is lost.
+**Rule:** The ward has 14 Health. Each round the enemy’s move shows whether it is aimed at you or at the ward. Your Guard cards may be played on either. If the ward falls the fight goes on, and what the ward was worth is lost.
 
 **On the map:** A small cart or figure behind your side of the step.
 
@@ -4539,7 +4539,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** A purse for going down. It has to look right. Winning has a price too.
 
-**Rule:** Yield in round four or later, having dealt at least 10 past Guard and lost at least 8 Body, and the purse is yours: 18 coin. Yield too early or too clean and nobody is fooled: no purse, and 2 Name gone. Win and the man who paid has lost a great deal of money.
+**Rule:** Yield in round four or later, having dealt at least 10 past Guard and lost at least 8 Health, and the purse is yours: 18 coin. Yield too early or too clean and nobody is fooled: no purse, and 2 Name gone. Win and the man who paid has lost a great deal of money.
 
 **On the map:** A purse with a line through it. It appears only on fights that are watched.
 
@@ -4558,7 +4558,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** A killing paid for in advance. He will try to outbid them.
 
-**Rule:** You were paid, or will be, for this enemy’s death: 8 coin more if he dies. At half Body he offers for his life: 15 coin, on your turn, once. Take it and the fight ends; it is Foul, your word to the one who paid being what it was.
+**Rule:** You were paid, or will be, for this enemy’s death: 8 coin more if he dies. At half Health he offers for his life: 15 coin, on your turn, once. Take it and the fight ends; it is Foul, your word to the one who paid being what it was.
 
 **On the map:** A coin with a skull side on the step.
 
@@ -4597,7 +4597,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** A fight inside a fire. It hurts both sides more each round, and something in it is worth saving.
 
-**Rule:** At the end of round one both sides lose 1 Body; round two, 2; and so on, past any Guard. Somewhere in the hall is a thing worth having, shown as a kind: on any turn, 2 Effort drags it clear. Either side may walk out through the fire at any time: for you it is a yield with no shame and no pursuit, and 4 Body.
+**Rule:** At the end of round one both sides lose 1 Health; round two, 2; and so on, past any Guard. Somewhere in the hall is a thing worth having, shown as a kind: on any turn, 2 Effort drags it clear. Either side may walk out through the fire at any time: for you it is a yield with no shame and no pursuit, and 4 Health.
 
 **On the map:** Flame along the top of the step, and a chest, a child, or a book under it.
 
@@ -4636,7 +4636,7 @@ Conditions laid over a fight step. A Term is not an enemy: any enemy that fits c
 
 **Shown before choosing:** A narrow place. They cannot all come at once. They can keep coming.
 
-**Rule:** Only one can reach you: enemy moves that strike more than once strike once. Rubble is cover: every Guard card, yours and theirs, gives 3 more. At the start of every third round a fresh man steps up: the enemy regains 8 Body.
+**Rule:** Only one can reach you: enemy moves that strike more than once strike once. Rubble is cover: every Guard card, yours and theirs, gives 3 more. At the start of every third round a fresh man steps up: the enemy regains 8 Health.
 
 **On the map:** A broken wall across the step.
 
@@ -4859,7 +4859,7 @@ A strongroom, an armoury, and a door with a grille at the bottom for passing foo
 They have a remarkably full account of it.
 
 - **Be blessed**: Offered after a stay with no foul act. Choose one: every burden of one kind leaves your deck; or your Nerve holds 1 more; or one card, picked at random, is upgraded for every step you took here, three at most.
-- **Do penance** (6 Body): Then be blessed, as above.
+- **Do penance** (6 Health): Then be blessed, as above.
 - **Pay for a mass** (10 coin): One burden leaves your deck.
 - **Walk out unshriven**: A lasting Dread. If you killed On Hallowed Ground here, also the mark Alms-Thief.
 
@@ -5136,7 +5136,7 @@ He killed a man today, or thinks he did. He has not eaten since, and keeps looki
 
 A knight of the house has watched him in the yard and wants him. The boy wants it more than he has wanted anything.
 
-- **Give him up, with your blessing**: His card leaves your deck. From now on, at one fight in each place, your choice, he rides in: Beside Someone (14 Body, dealing 6).
+- **Give him up, with your blessing**: His card leaves your deck. From now on, at one fight in each place, your choice, he rides in: Beside Someone (14 Health, dealing 6).
 - **Keep him**: He stays, and his card is upgraded a second time. He does not forget that you kept him: he will not stand a yield, and leaves at the first one.
 - **Ask the knight what he will pay** — *foul*: +20 coin. The boy hears the figure. His card leaves your deck, and nobody rides in.
 
@@ -5241,7 +5241,7 @@ He is old, courteous, and has kept everything you ever sold. He lays it all out 
 
 - **Buy it all back** (10 coin for each thing sold): It is yours again, and you are quit of them.
 - **Be received**: You are Pact-bound. Choose a Rare curse card. Every lasting Dread in your deck becomes a card that does something: 1 Effort, the enemy takes 1 Fear.
-- **Stand aside for the witchfinder**: If you informed: the fight at the way out is the Hierophant, with the Witchfinder Beside you (16 Body, dealing 6). His book has your name in it as a friend: no witchfinder troubles you again in this life.
+- **Stand aside for the witchfinder**: If you informed: the fight at the way out is the Hierophant, with the Witchfinder Beside you (16 Health, dealing 6). His book has your name in it as a friend: no witchfinder troubles you again in this life.
 
 ### The Debt Sold On
 
@@ -5309,7 +5309,7 @@ A girl, hungry, with her hand out. You understand all at once what the man on th
 
 A woman in a hut made of doors. She made the curse for a faithless husband forty years ago and has been waiting to see how far it would walk.
 
-- **Ask her to take it back** (6 Body): She unpicks it. Ill-Wished leaves your deck; if you gave it to the girl, it leaves hers, and the Guilt goes with it.
+- **Ask her to take it back** (6 Health): She unpicks it. Ill-Wished leaves your deck; if you gave it to the girl, it leaves hers, and the Guilt goes with it.
 - **Ask her to teach it** (12 coin) — *needs Wits 3 or more*: Ill-Wished becomes a curse card of your own, Rare: 1 Effort, the enemy’s next move deals 4 less and gives 4 less Guard.
 - **Kill her**: A fight: the Bog-Witch, one level up. Win, and every curse of hers ends at once, wherever it has walked.
 
@@ -5340,7 +5340,7 @@ Four men in good boots, asking after a child of her age with a mark behind the e
 
 - **Sell her** — *foul*: +30 coin. Her card leaves your deck. A lasting Guilt. The chain ends.
 - **Hide her and lie**: A Presence check, shown. Pass: they ride on. Fail: the fight below, as an Ambush.
-- **Fight for her**: A fight at once, with the Term The Ward: she is the ward, with 8 Body. Win, and her card is upgraded.
+- **Fight for her**: A fight at once, with the Term The Ward: she is the ward, with 8 Health. Win, and her card is upgraded.
 
 **3. Her Own Gate** `foundling-3` · at: door, way out · Hold · ends the chain
 
@@ -5367,7 +5367,7 @@ The hold is her mother’s family’s. They have a room that has been kept for e
 Four ways, a gallows post with nothing on it, and soft ground. People have been digging here for a long time.
 
 - **Bury a burden** (Delay 1; nothing with a Shovel): One lasting burden of your choice leaves your deck. You carry the mark Buried at the Crossroads. The chain goes on.
-- **Dig up somebody else’s** (3 Body): A pot with 9 coin in it, and whatever they were burying with it: a lasting Dread.
+- **Dig up somebody else’s** (3 Health): A pot with 9 coin in it, and whatever they were burying with it: a lasting Dread.
 - **Walk on**: The chain ends.
 
 **2. Somebody Dug** `buried-2` · at: “?”, road · ends the chain
@@ -5469,12 +5469,12 @@ You carry the mark Sold. (This link is the entry `price-on-what-is-left`.)
 
 **2. You Are Looking Well** `sold-corpse-2` · at: “?”, road
 
-*Comes when:* Two places later, whenever your Body is at half or less.
+*Comes when:* Two places later, whenever your Health is at half or less.
 
 Two men with a handcart and a shovel fall in beside you. They say you are looking well, and seem sorry about it.
 
 - **Buy the paper back** (20 coin): The mark is struck out. The chain ends.
-- **Ask for an advance on the rest**: +8 coin. They will be at every fight you look like losing from now on: whenever you fall below a quarter Body in a fight, the enemy deals 1 more. They are betting.
+- **Ask for an advance on the rest**: +8 coin. They will be at every fight you look like losing from now on: whenever you fall below a quarter Health in a fight, the enemy deals 1 more. They are betting.
 - **Break the cart**: A fight at once: the Resurrection Men. Win, and the paper is on one of them: the mark is struck out.
 
 **3. Delivery** `sold-corpse-3` · at: way out · ends the chain
@@ -5546,7 +5546,7 @@ A blind woman at a ford takes your hand, though you did not offer it. You will b
 
 A bridge. An ordinary one.
 
-- **Cut your palm on the rail and walk over** (1 Body): It has come true. Gain 1 Nerve, and your Nerve holds 1 more.
+- **Cut your palm on the rail and walk over** (1 Health): It has come true. Gain 1 Nerve, and your Nerve holds 1 more.
 - **Go round by the ford** (Delay 1): It will be another bridge, then. This link waits.
 - **Walk over and see**: The next fight is on it, and in it you take a Wound in the first round, whatever your Guard.
 
@@ -5567,7 +5567,7 @@ Nobody is dying. That is what worries you.
 
 - **Bury a card** (one card from your deck that you have played more than any other): You dig a hole and put it in. It has come true. Every other card of its type in your deck is upgraded.
 - **Bury a follower’s name** — *needs any follower*: Send your longest-serving follower home for good. It has come true. Each follower who stays has full Patience, for good.
-- **Wait and see**: In your next fight, the first time a follower’s card is played, that follower dies. With no follower: you are 1 Body from it, and somebody you helped in this life is not.
+- **Wait and see**: In your next fight, the first time a follower’s card is played, that follower dies. With no follower: you are 1 Health from it, and somebody you helped in this life is not.
 
 ### The Ferryman’s Coin
 
@@ -5599,7 +5599,7 @@ It is in your purse among the others, a little apart. Every merchant’s hand go
 
 The boat is there. He holds out his hand, and you find you have the fare.
 
-- **Pay him**: He rows you back. You stand at 1 Body, the fight goes on, and the coin is gone. The mark is struck out.
+- **Pay him**: He rows you back. You stand at 1 Health, the fight goes on, and the coin is gone. The mark is struck out.
 - **Keep it and go with him**: This life ends. Your next begins with the coin, and with the Drowned one level down against you for good.
 
 ### The Sleeper Under the Hedge
@@ -5660,9 +5660,9 @@ You carry the mark On Her List. (This link is the entry `the-poisoner`.)
 
 Something under the wine. You have a mouthful of it already.
 
-- **Spit** — *needs Wits 3 or more or The Crone*: You are quick: 2 Body, and nothing more.
-- **Swallow, and reach for the salve** (2 pots of salve) — *needs 2 salve*: 4 Body.
-- **Swallow**: 8 Body, and you have 1 less Effort in the first round of your next two fights.
+- **Spit** — *needs Wits 3 or more or The Crone*: You are quick: 2 Health, and nothing more.
+- **Swallow, and reach for the salve** (2 pots of salve) — *needs 2 salve*: 4 Health.
+- **Swallow**: 8 Health, and you have 1 less Effort in the first round of your next two fights.
 
 **3. The Shop Again** `poisoners-list-3` · at: door · Town, Outcast · ends the chain
 
@@ -5690,7 +5690,7 @@ She is not embarrassed. She says it was only business and that she gave you the 
 
 # Doubts
 
-1. Nothing here has been played. Every number is set by comparison with the last playable (Body 20 to 40, a fight pays 10 to 30 coin, gear 7 to 44), not by test. The price list in the process section is the reasoning; it will be wrong in places.
+1. Nothing here has been played. Every number is set by comparison with the last playable (Health 20 to 40, a fight pays 10 to 30 coin, gear 7 to 44), not by test. The price list in the process section is the reasoning; it will be wrong in places.
 2. This catalogue leans on words the game does not have yet: Delay (time as a harder next fight), Patience (3 for each follower), Marks (four at most), a tired card, and tags for the law of a place. Each is defined once at the top and marked as new. If another document defines any of them differently, the entries follow that document, and about a third of them need their costs read again.
 3. Name is used throughout as a resource and as a requirement. It is in the last playable but not in the shared list of resources. If Name goes, well over a hundred lines need another currency.
 4. An upgraded card is assumed, not defined: “upgraded” here means whatever the cards document says it means, and “upgraded twice” assumes a card can be bettered a second time, which it may not.

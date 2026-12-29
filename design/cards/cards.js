@@ -168,7 +168,7 @@ c('common', 'turnblade', 'Turn the Blade', 'guard', 0, 1, 'Gain {g6} Guard. Draw
 c('common', 'breath', 'Catch Your Breath', 'guard', 0, 1, 'Gain {g6} Guard. Unplayed: next round you have [1] more Effort.', [['guard', 6]],
   ['Gain {g9} Guard. Unplayed: next round you have [1] more Effort.', [['guard', 9]]], { unplayed: [['effortNext', 1]], best: true, f: 'Raven Stair has a ledge cut every forty steps, for exactly this.' });
 c('common', 'patience', 'Patience', 'guard', 0, 1, 'Gain {g7} Guard. Unplayed: you begin next round with {g5} Guard.', [['guard', 7]],
-  ['Held. Gain {g7} Guard. Unplayed: you begin next round with {g5} Guard.', null], { f: 'The Council of Lychbridge has outwaited three kings so far.', unplayed: [['guardNext', 5]] });
+  ['Held. Gain {g7} Guard. Unplayed: you begin next round with {g5} Guard.', null], { f: 'The Council of Valosse has outwaited three kings so far.', unplayed: [['guardNext', 5]] });
 c('common', 'giveground', 'Give Ground', 'guard', 0, 0, 'Gain {g9} Guard. Next round you have [1] less Effort.', [['guard', 9], ['effortNext', -1]],
   ['Gain {g9} Guard. Next round you draw [1] card fewer.', [['guard', 9], ['drawNext', -1]]], { f: 'A loan, at the usual rate.' });
 c('common', 'wind', 'Second Wind', 'trick', 0, 1, 'Once in a fight. Heal [5] Health.', [['heal', 5]], { cost: 0 }, { f: 'Found by the levy somewhere after day one hundred.' });
@@ -217,14 +217,14 @@ c('heavy', 'bide', 'Bide', 'guard', 0, 1, 'Gain {g4} Guard. Next round you have 
 c('heavy', 'followthrough', 'Follow Through', 'attack', 0, 1, 'Deal {a6}. If you have played a Heavy card this round, deal {a14} instead.', [['if', 'heavyPlayed', [['hit', 14]], [['hit', 6]]]],
   ['Deal {a6}. If you have played a Heavy card this round, deal {a14} instead and draw [1] card.', [['if', 'heavyPlayed', [['hit', 14], ['draw', 1]], [['hit', 6]]]]], { cond: true });
 c('heavy', 'weight', 'All Your Weight', 'attack', 0, 1, 'Deal {a13}. Next round you draw [1] card fewer.', [['hit', 13], ['drawNext', -1]],
-  ['Deal {a13}.', [['hit', 13]]], { f: 'Thurgar of Ashcroft pulled a plough this way, the year the ox was sold.' });
+  ['Deal {a13}.', [['hit', 13]]], { f: 'Thurgar of Dravar pulled a plough this way, the year the ox was sold.' });
 c('heavy', 'bracehaft', 'Brace the Haft', 'guard', 0, 1, 'Gain {g7} Guard. If you have played a Heavy card this round, gain {g12} instead.', [['if', 'heavyPlayed', [['guard', 12]], [['guard', 7]]]],
   ['Gain {g9} Guard. If you have played a Heavy card this round, gain {g15} instead.', [['if', 'heavyPlayed', [['guard', 15]], [['guard', 9]]]]], { cond: true });
 c('heavy', 'heft', 'Heft', 'trick', 0, 0, 'Your next attack this round deals [5] more damage.', [['once', 5]], ['Your next attack this round deals [5] more damage. Draw [1] card.', [['once', 5], ['draw', 1]]]);
 c('heavy', 'maul', 'Maul', 'attack', 0, 2, 'Deal {a15}. If your attacks have made the enemy lose Health this round, the enemy deals [6] less damage this round.', [['hit', 15], ['if', 'reached', [['cut', 6]]]],
   ['Deal {a15}. The enemy deals [6] less damage this round.', [['hit', 15], ['cut', 6]]], { f: 'Made at Stormsump for splitting ore, which stands still for it.' });
 c('heavy', 'windup', 'Wind Up', 'trick', 0, 1, 'Next round, your first attack deals [12] more damage.', [['onceNext', 12]], ['Next round, your first attack deals [12] more damage. Draw [1] card.', [['onceNext', 12], ['draw', 1]]],
-  { f: 'The pit men at Ashcroft swing like this, for the back rows.' });
+  { f: 'The pit men at Dravar swing like this, for the back rows.' });
 // uncommon
 c('heavy', 'breaker', 'Breaker', 'attack', 1, 2, 'Deal {a17}. If the enemy shows a Wind-up card, deal {a30} instead.', [['if', 'foeWinding', [['hit', 30]], [['hit', 17]]]],
   ['Deal {a20}. If the enemy shows a Wind-up card, deal {a36} instead.', [['if', 'foeWinding', [['hit', 36]], [['hit', 20]]]]], { f: 'He draws back to strike. That is the moment.', cond: true });
@@ -248,7 +248,7 @@ c('heavy', 'cutshort', 'Cut It Short', 'attack', 2, 2, 'Deal {a18}. If the enemy
   { f: 'He had plans for that swing.', cond: true, note: 'A Spoil without the arithmetic. Rare on purpose.' });
 // legendary
 c('heavy', 'longbreath', 'The Long Breath', 'trick', 3, 0, 'Once in a fight. Next round you have [3] more Effort and draw [1] card fewer.', [['effortNext', 3], ['drawNext', -1]],
-  ['Once in a fight. Next round you have [3] more Effort.', [['effortNext', 3]]], { best: true, f: 'Taken before the great bell at Stagbridge is rung, and before worse.' });
+  ['Once in a fight. Next round you have [3] more Effort.', [['effortNext', 3]]], { best: true, f: 'Taken before the great bell at Dorvel is rung, and before worse.' });
 c('heavy', 'everything', 'Everything You Have', 'attack', 3, 2, 'This card costs all the Effort you have, and at least [2]. Deal {a0}, and [15] more for each Effort this card costs.', [['hit', [0, 'paid', 15]]],
   ['This card costs all the Effort you have, and at least [2]. Deal {a0}, and [15] more for each Effort this card costs. Next round you have [1] more Effort.', [['hit', [0, 'paid', 15]], ['effortNext', 1]]],
   { costAll: true, f: 'Old King Sigeric at the ford, when they told him to wait for the horse.' });
@@ -275,7 +275,7 @@ c('quick', 'flurry', 'Flurry', 'attack', 0, 2, 'Deal {a5} [3] times.', [['hit', 
 c('quick', 'keepmoving', 'Keep Moving', 'trick', 0, 0, 'Draw [1] card. Follow-up: draw [2] instead.', [['if', 'attacked', [['draw', 2]], [['draw', 1]]]],
   ['Draw [1] card. Follow-up: draw [2] instead, and your next attack this round deals [3] more damage.', [['if', 'attacked', [['draw', 2], ['once', 3]], [['draw', 1]]]]], { f: 'Nobody on the Rust Street stands still long enough to be counted.', cond: true });
 // uncommon
-c('quick', 'grudge', 'Grudge', 'trick', 1, 0, 'Your attacks deal [3] more damage this round.', [['edge', 3]], ['Your attacks deal [3] more damage this round. Draw [1] card.', [['edge', 3], ['draw', 1]]], { f: 'Yarrowmark has kept one for eleven years, and it is in good repair.' });
+c('quick', 'grudge', 'Grudge', 'trick', 1, 0, 'Your attacks deal [3] more damage this round.', [['edge', 3]], ['Your attacks deal [3] more damage this round. Draw [1] card.', [['edge', 3], ['draw', 1]]], { f: 'Varsk has kept one for eleven years, and it is in good repair.' });
 c('quick', 'thirdcut', 'Third Cut', 'attack', 1, 0, 'Can only be played if you have attacked twice this round. Deal {a13}.', [['hit', 13]],
   ['Can only be played if you have attacked twice this round. Deal {a13}. Draw [1] card.', [['hit', 13], ['draw', 1]]], { f: 'The first two were questions.', needs: { attacks: 2 }, needsText: 'Attack twice first.', cond: true, best: true });
 c('quick', 'needlework', 'Needlework', 'attack', 1, 1, 'Deal {a2} [4] times.', [['hit', 2, { times: 4 }]], ['Deal {a2} [5] times.', [['hit', 2, { times: 5 }]]],
@@ -298,9 +298,9 @@ c('quick', 'insidereach', 'Inside His Reach', 'trick', 2, 1, 'This round, your a
 // legendary
 c('quick', 'nevertwice', 'Never Twice in One Place', 'trick', 3, 0, 'Gain [1] Effort. Draw [1] card for each attack you have made this round (up to [5]).', [['effort', 1], ['draw', [0, 'attacks', 1, 5]]],
   ['Gain [1] Effort. Draw [1] card for each attack you have made this round (up to [5]). Your attacks deal [2] more damage this round.', [['effort', 1], ['draw', [0, 'attacks', 1, 5]], ['edge', 2]]],
-  { cond: true, best: true, f: 'Taught by Aelfwyn of Ormbrook, in a loft above the fish market.' });
+  { cond: true, best: true, f: 'Taught by Tesra of Ormbrook, in a loft above the fish market.' });
 c('quick', 'thousand', 'A Thousand Cuts', 'trick', 3, 1, 'Once in a fight. For the rest of the fight, each attack you make in a round deals [2] more damage than your attack before it.', [['power', 'chain', 2]], { cost: 0 },
-  { f: 'Earl Leofric had thirty wounds at Sable Lea, and none was mortal.' });
+  { f: 'Earl Hargund had thirty wounds at Sable Lea, and none was mortal.' });
 
 // ---- CURSE ----------------------------------------------------------------------------------------------------------
 school('curse', { name: 'The Evil Eye', attr: 'wits', keyword: 'hex', first: 'curse',
@@ -311,11 +311,11 @@ school('curse', { name: 'The Evil Eye', attr: 'wits', keyword: 'hex', first: 'cu
   against: ['heavy', 'Heavy ends a fight in three rounds. Hex laid in round one has paid back less than a Strike by then, and the Effort for it came out of the blow.'],
   change: 'Kept. Open Vein, Hex, Evil Eye and Blight come in from the game. Drain goes to the Red Ledger, where healing is wanted. Blight and Name It are the only two cards that multiply or cash Hex, on purpose, and since the third pass both have a ceiling.' });
 c('curse', 'murmur', 'Murmur', 'curse', 0, 1, 'The enemy gains {h3} Hex.', [['hex', 3]], ['The enemy gains {h3} Hex. Unplayed: the enemy gains {h1} Hex.', null, { unplayed: [['hex', 1]] }], { f: 'Nobody in the Dry Stones asks an old woman to speak up.', foeText: 'You gain {h3} Hex.' });
-c('curse', 'illwish', 'Ill Wish', 'curse', 0, 0, 'The enemy gains {h1} Hex. Draw [1] card.', [['hex', 1], ['draw', 1]], ['The enemy gains {h2} Hex. Draw [1] card.', [['hex', 2], ['draw', 1]]], { f: 'It costs nothing, which is why Brockmere is so rich in them.' });
+c('curse', 'illwish', 'Ill Wish', 'curse', 0, 0, 'The enemy gains {h1} Hex. Draw [1] card.', [['hex', 1], ['draw', 1]], ['The enemy gains {h2} Hex. Draw [1] card.', [['hex', 2], ['draw', 1]]], { f: 'It costs nothing, which is why Hendreth is so rich in them.' });
 c('curse', 'pins', 'Pins', 'curse', 0, 1, 'The enemy gains {h2} Hex, or {h4} Hex if the enemy attacks this round.', [['if', 'foeAttacks', [['hex', 4]], [['hex', 2]]]],
   ['The enemy gains {h3} Hex, or {h5} Hex if the enemy attacks this round.', [['if', 'foeAttacks', [['hex', 5]], [['hex', 3]]]]], { f: 'A name, a hair, or something he wore. The pins are the cheap part.', cond: true });
 c('curse', 'vein', 'Open Vein', 'attack', 0, 1, 'Deal {a6}. The enemy gains {h1} Hex.', [['hit', 6], ['hex', 1]], ['Deal {a6}. The enemy gains {h2} Hex.', [['hit', 6], ['hex', 2]]]);
-c('curse', 'wardsign', 'Ward Sign', 'guard', 0, 1, 'Gain {g6} Guard. The enemy gains {h1} Hex.', [['guard', 6], ['hex', 1]], ['Held. Gain {g6} Guard. The enemy gains {h1} Hex.', null], { f: 'In Grimham the children learn it before they learn to count.' });
+c('curse', 'wardsign', 'Ward Sign', 'guard', 0, 1, 'Gain {g6} Guard. The enemy gains {h1} Hex.', [['guard', 6], ['hex', 1]], ['Held. Gain {g6} Guard. The enemy gains {h1} Hex.', null], { f: 'In Skalm the children learn it before they learn to count.' });
 c('curse', 'sourlook', 'Sour Look', 'curse', 0, 0, 'The enemy deals [2] less damage this round. If the enemy has Hex, the enemy gains {h1} Hex.', [['cut', 2], ['if', { theirHex: 1 }, [['hex', 1]]]],
   ['The enemy deals [2] less damage this round. If the enemy has Hex, the enemy gains {h1} Hex and you draw [1] card.', [['cut', 2], ['if', { theirHex: 1 }, [['hex', 1], ['draw', 1]]]]], { cond: true });
 c('curse', 'layiton', 'Lay It On', 'curse', 0, 2, 'The enemy gains {h7} Hex.', [['hex', 7]], ['The enemy gains {h9} Hex.', [['hex', 9]]]);
@@ -352,7 +352,7 @@ c('curse', 'jar', 'The Thing in the Jar', 'curse', 3, null, 'Held. Cannot be pla
   ['Held. Cannot be played. Unplayed: the enemy gains {h2} Hex and you gain {g4} Guard.', null, { unplayed: [['hex', 2], ['guard', 4]] }],
   { unplayed: [['hex', 2]], best: true, f: 'Fished out of the Sedge Levels and sold by a woman glad to see it go.' });
 c('curse', 'saidthrice', 'Said Three Times', 'curse', 3, 2, 'Once in a fight. For the rest of the fight, the enemy loses Health to Hex [2] times at the end of every round.', [['power', 'hexTwice', 1]], { cost: 1 },
-  { f: 'At Grimham a thing said three times after dark is held to have been heard.' });
+  { f: 'At Skalm a thing said three times after dark is held to have been heard.' });
 
 // ---- BLOOD ----------------------------------------------------------------------------------------------------------
 school('blood', { name: 'The Red Ledger', attr: 'might', keyword: 'blood', also: ['raw'], first: 'blood',
@@ -394,7 +394,7 @@ c('blood', 'bloodprice', 'Blood Price', 'attack', 2, 1, 'Deal {a24}. A Wound is 
 c('blood', 'redmist', 'Red Mist', 'trick', 2, 1, 'Once in a fight. For the rest of the fight your attacks deal [4] more damage, and your cards give you no Guard.', [['power', 'edge', 4], ['power', 'noGuard']],
   ['Once in a fight. For the rest of the fight your attacks deal [6] more damage, and your cards give you no Guard.', [['power', 'edge', 6], ['power', 'noGuard']]], { f: 'Armour still works. So does being dead.' });
 c('blood', 'backwall', 'Back to the Wall', 'trick', 2, 0, 'Once in a fight. Can only be played if you have [8] Health or less. Gain [3] Effort.', [['effort', 3]],
-  ['Once in a fight. Can only be played if you have [12] Health or less. Gain [3] Effort.', null, { needs: { body: 12 }, needsText: 'Only if you have 12 Health or less.' }], { f: 'With the gates of Sorrowstow barred behind them, the watch fought very well.', needs: { body: 8 }, needsText: 'Only if you have 8 Health or less.', cond: true });
+  ['Once in a fight. Can only be played if you have [12] Health or less. Gain [3] Effort.', null, { needs: { body: 12 }, needsText: 'Only if you have 12 Health or less.' }], { f: 'With the gates of Meldar barred behind them, the watch fought very well.', needs: { body: 8 }, needsText: 'Only if you have 8 Health or less.', cond: true });
 c('blood', 'nothingleft', 'Nothing Left to Lose', 'attack', 2, 2, 'Deal {a10}, and [1] more for each Health you are missing (up to [24] more).', [['hit', [10, 'missing', 1, 24]]], { cost: 1 }, { f: 'Redham was founded by men like this, from five armies.', cond: true });
 c('blood', 'sharewound', 'Share the Wound', 'attack', 2, 1, 'Deal {a7}. If you have a Wound in your hand, the Wound is set aside until the fight ends, and each of the enemy’s attacks deals [3] less damage for the rest of the fight.',
   [['hit', 7], ['if', 'woundHand', [['toss', 'wound'], ['cutFight', 3]]]],
@@ -405,7 +405,7 @@ c('blood', 'pastcaring', 'Past Caring', 'trick', 3, 1, 'Once in a fight. For the
   { cost: 0 }, { f: 'Eleven wounds at Slate Camp, and he complained of his feet.' });
 c('blood', 'redledger', 'The Red Ledger', 'trick', 3, 0, 'Once in a fight. If you win this fight, heal all the Health your own cards have cost you in this fight.', [['power', 'ledger', 1]],
   ['Once in a fight. Begins every fight in your hand. If you win this fight, heal all the Health your own cards have cost you in this fight.', null],
-  { best: true, f: 'The book is kept at Lychbridge. Three kings are in it.' });
+  { best: true, f: 'The book is kept at Valosse. Three kings are in it.' });
 
 // ---- FAITH ----------------------------------------------------------------------------------------------------------
 school('faith', { name: 'The Penitent', attr: 'will', keyword: 'litany', first: 'faith',
@@ -416,24 +416,24 @@ school('faith', { name: 'The Penitent', attr: 'will', keyword: 'litany', first: 
   against: ['quick', 'Every Jab between two Psalms is a verse not said. Amen never lands, and the riders have nothing with hits to ride on.'],
   change: 'Kept, with the growth written as Litany N and held to 2 a card. Judgement has a ceiling. The Scourge stays with the gear it belongs to. It leans on Will through Nerve: Penance+ can be paid in it.' });
 c('faith', 'psalm', 'Psalm', 'guard', 0, 1, 'Gain {g6} Guard. Litany [2].', [['guard', [6, 'litany', 2]]], ['Gain {g8} Guard. Litany [2].', [['guard', [8, 'litany', 2]]]], { f: 'The one for travellers. Saint Orran is said to have walked the land on it.' });
-c('faith', 'miserere', 'Miserere', 'trick', 0, 1, 'Once in a fight. Heal [3] Health. Litany [1].', [['heal', [3, 'litany', 1]]], { cost: 0 }, { f: 'Brockmere has sung it for eight years to a bishop who is not listening.' });
+c('faith', 'miserere', 'Miserere', 'trick', 0, 1, 'Once in a fight. Heal [3] Health. Litany [1].', [['heal', [3, 'litany', 1]]], { cost: 0 }, { f: 'Hendreth has sung it for eight years to a bishop who is not listening.' });
 c('faith', 'rebuke', 'Rebuke', 'attack', 0, 1, 'Deal {a6}. Litany [2].', [['hit', [6, 'litany', 2]]],
-  ['Deal {a6}. Litany [2]. This attack deals double damage to the Dead and to Bodiless enemies.', [['hit', [6, 'litany', 2], { dead2: true }]]], { f: 'The Bishop gave one to a king, and Brockmere has had no priest since.' });
+  ['Deal {a6}. Litany [2]. This attack deals double damage to the Dead and to Bodiless enemies.', [['hit', [6, 'litany', 2], { dead2: true }]]], { f: 'The Bishop gave one to a king, and Hendreth has had no priest since.' });
 c('faith', 'holdlight', 'Hold Up the Light', 'trick', 0, 1, 'The enemy deals [5] less damage this round. Litany [3].', [['cut', [5, 'litany', 3]]],
   ['The enemy deals [7] less damage this round. Litany [3].', [['cut', [7, 'litany', 3]]]], { f: 'As Saint Hild did, going down after the buried shift.' });
 c('faith', 'response', 'Response', 'trick', 0, 0, 'Gain {g2} Guard. Litany [1].', [['guard', [2, 'litany', 1]]], ['Gain {g2} Guard. Litany [1]. Draw [1] card.', [['guard', [2, 'litany', 1]], ['draw', 1]]],
   { note: 'A verse for nothing: its work is to raise the count.' });
-c('faith', 'dirge', 'Dirge', 'curse', 0, 1, 'The enemy gains {h2} Hex. Litany [1].', [['hex', [2, 'litany', 1]]], ['The enemy gains {h3} Hex. Litany [1].', [['hex', [3, 'litany', 1]]]], { f: 'In Brockmere it is sung at night, by men no bishop ordained.' });
+c('faith', 'dirge', 'Dirge', 'curse', 0, 1, 'The enemy gains {h2} Hex. Litany [1].', [['hex', [2, 'litany', 1]]], ['The enemy gains {h3} Hex. Litany [1].', [['hex', [3, 'litany', 1]]]], { f: 'In Hendreth it is sung at night, by men no bishop ordained.' });
 c('faith', 'lesson', 'Lesson', 'trick', 0, 1, 'Litany. Draw [2] cards.', [['draw', 2]], { cost: 0 });
-c('faith', 'sermon', 'Sermon', 'attack', 0, 2, 'Deal {a12}. Litany [4].', [['hit', [12, 'litany', 4]]], ['Deal {a15}. Litany [4].', [['hit', [15, 'litany', 4]]]], { f: 'Short, by Greymouth’s standards: it ends before anyone is burned.' });
+c('faith', 'sermon', 'Sermon', 'attack', 0, 2, 'Deal {a12}. Litany [4].', [['hit', [12, 'litany', 4]]], ['Deal {a15}. Litany [4].', [['hit', [15, 'litany', 4]]]], { f: 'Short, by Thessane’s standards: it ends before anyone is burned.' });
 // uncommon
 c('faith', 'penance', 'Penance', 'trick', 1, 0, 'Litany. Lose [2] Health. This card counts as [3] Litany cards played.', [['pay', 2], ['litany', 2]],
-  ['Litany. Lose [1] Health. This card counts as [3] Litany cards played.', [['pay', 1], ['litany', 2]]], { f: 'Three strokes and count them aloud, which Prior Aldhelm no longer does.' });
+  ['Litany. Lose [1] Health. This card counts as [3] Litany cards played.', [['pay', 1], ['litany', 2]]], { f: 'Three strokes and count them aloud, which Prior Thelan no longer does.' });
 c('faith', 'amen', 'Amen', 'trick', 1, 0, 'Can only be played if you have played at least [1] card this round and every card you played this round was a Litany card. Gain [1] Effort and draw [1] card.', [['effort', 1], ['draw', 1]],
   ['Can only be played if you have played at least [1] card this round and every card you played this round was a Litany card. Gain [1] Effort and draw [2] cards.', [['effort', 1], ['draw', 2]]],
   { f: 'So be it. The oldest word they know.', needs: ['onlyLitany', { played: 1 }], needsText: 'Only if every card you played this round was a Litany card.', cond: true, best: true });
 c('faith', 'martyr', 'Martyr’s Share', 'guard', 1, 1, 'Gain {g7} Guard, and [3] more for each Wound in your deck (up to [12] more).', [['guard', [7, 'wounds', 3, 12]]],
-  ['Gain {g7} Guard, and [4] more for each Wound in your deck (up to [16] more).', [['guard', [7, 'wounds', 4, 16]]]], { f: 'They charge a penny at Widowgate to see the tree Saint Edmund was tied to.', cond: true });
+  ['Gain {g7} Guard, and [4] more for each Wound in your deck (up to [16] more).', [['guard', [7, 'wounds', 4, 16]]]], { f: 'They charge a penny at Ostrel to see the tree Saint Edran was tied to.', cond: true });
 c('faith', 'bell', 'Ring the Bell', 'trick', 1, 1, 'Once in a fight. The enemy loses all Guard and cannot heal this round. If the enemy is one of the Dead, the enemy loses [8] Health at the end of the round.',
   [['breakGuard'], ['turn', 'noHeal'], ['if', 'dead', [['doom', 0, 8]]]],
   ['Once in a fight. The enemy loses all Guard and cannot heal this round. If the enemy is one of the Dead, the enemy loses [14] Health at the end of the round.', [['breakGuard'], ['turn', 'noHeal'], ['if', 'dead', [['doom', 0, 14]]]]], { f: 'The dead know that sound. They were buried to it.' });
@@ -445,7 +445,7 @@ c('faith', 'judgement', 'Judgement', 'attack', 2, 2, 'Once in a fight. Deal {a0}
   ['Once in a fight. Deal {a0}, and [6] more for each Litany card you have played in this fight (up to [60] more).', [['hit', [0, 'litany', 6, 60]]]],
   { f: 'Everything said so far was the charge.', cond: true, best: true, note: 'The whole fight is the wind-up. Six Litany cards make it 30, ten make it 50, and it comes once.' });
 c('faith', 'layhands', 'Lay On Hands', 'trick', 2, 1, 'Once in a fight. Heal [6] Health. A Wound in your hand is removed from your deck for the rest of the run.', [['heal', 6], ['mend', 'wound']],
-  { cost: 0 }, { f: 'The Grey Sisters of Greymouth do it daily and call it nursing.' });
+  { cost: 0 }, { f: 'The Grey Sisters of Thessane do it daily and call it nursing.' });
 c('faith', 'castout', 'Cast Out', 'curse', 2, 2, 'The enemy gains {h5} Hex, and [3] more for each Dread in your hand. Then [1] Dread in your hand is set aside until the fight ends.', [['hex', [5, 'dreadHand', 3]], ['toss', 'dread']], { cost: 1 },
   { f: 'Named, and told to go.', cond: true, note: 'Turns a Dread-giver’s whole plan into a curse on it. The first pass removed every Dread from every pile; the engine can toss one from the hand.' });
 c('faith', 'sanctuary', 'Sanctuary', 'guard', 2, 2, 'Litany. Gain {g14} Guard. If you have played no attack this round, your Guard is not removed when the next round begins.', [['guard', 14], ['if', 'noAttack', [['keep']]]],
@@ -473,7 +473,7 @@ c('nerve', 'waitopening', 'Wait for the Opening', 'attack', 0, 1, 'Held. Deal {a
 c('nerve', 'steady', 'Steady', 'guard', 0, 0, 'Gain {g3} Guard. Unplayed: you begin next round with {g4} Guard and draw [1] more card.', [['guard', 3]],
   ['Gain {g5} Guard. Unplayed: you begin next round with {g6} Guard and draw [1] more card.', [['guard', 5]], { unplayed: [['guardNext', 6], ['drawNext', 1]] }], { f: 'What the sergeant says at Stoneward, where there is nothing else to give out.', unplayed: [['guardNext', 4], ['drawNext', 1]] });
 c('nerve', 'coldeye', 'Cold Eye', 'trick', 0, 1, 'The enemy deals [8] less damage this round. Unplayed: the enemy deals [4] less damage this round.', [['cut', 8]],
-  ['The enemy deals [10] less damage this round. Unplayed: the enemy deals [5] less damage this round.', [['cut', 10]], { unplayed: [['cut', 5]] }], { f: 'How an alderman of Lychbridge looks at a king, and then at his collateral.', unplayed: [['cut', 4]] });
+  ['The enemy deals [10] less damage this round. Unplayed: the enemy deals [5] less damage this round.', [['cut', 10]], { unplayed: [['cut', 5]] }], { f: 'How an alderman of Valosse looks at a king, and then at his collateral.', unplayed: [['cut', 4]] });
 c('nerve', 'coiled', 'Coiled', 'attack', 0, 1, 'Deal {a7}. Unplayed: your first attack next round deals [5] more damage.', [['hit', 7]],
   ['Deal {a9}. Unplayed: your first attack next round deals [7] more damage.', [['hit', 9]], { unplayed: [['onceNext', 7]] }], { unplayed: [['onceNext', 5]] });
 c('nerve', 'throwitin', 'Throw It In', 'trick', 0, 0, 'Draw [1] card. Thrown: gain [1] Effort.', [['draw', 1]],
@@ -490,7 +490,7 @@ c('nerve', 'fold', 'Know When to Fold', 'guard', 1, 0, 'Gain {g4} Guard. Thrown:
 c('nerve', 'bones', 'Knucklebones', 'trick', 1, 0, 'An even chance: gain [2] Effort. If not, lose [2] Health.', [['chance', 0.5, [['effort', 2]], [['pay', 2]]]],
   ['An even chance: gain [2] Effort. If not, lose [1] Health.', [['chance', 0.5, [['effort', 2]], [['pay', 1]]]]], { f: 'Leofwine lost a warhorse on these at Ashstow, and still says they were honest.' });
 c('nerve', 'keepcounsel', 'Keep Your Counsel', 'guard', 1, 1, 'Gain {g8} Guard. Unplayed: gain {g5} Guard.', [['guard', 8]],
-  ['Held. Gain {g8} Guard. Unplayed: gain {g5} Guard.', null], { f: 'King Thurstan has said nothing for eight years, and nobody has caught him out.', unplayed: [['guard', 5]], note: 'Guard for nothing, for leaving it alone. The plainest reason to hold a card back.' });
+  ['Held. Gain {g8} Guard. Unplayed: gain {g5} Guard.', null], { f: 'King Carveth has said nothing for eight years, and nobody has caught him out.', unplayed: [['guard', 5]], note: 'Guard for nothing, for leaving it alone. The plainest reason to hold a card back.' });
 c('nerve', 'readypoint', 'Ready Point', 'attack', 1, 1, 'Deal {a8}. Unplayed: if the enemy attacks this round, deal {a4}.', [['hit', 8]],
   ['Deal {a8}. Unplayed: deal {a4}.', null, { unplayed: [['hit', 4]] }], { f: 'It does nothing. It is only there, pointing.', unplayed: [['if', 'foeAttacks', [['hit', 4]]]], cond: true });
 // rare
@@ -520,7 +520,7 @@ c('counter', 'deflect', 'Deflect', 'guard', 0, 1, 'Gain {g7} Guard. If the enemy
 c('counter', 'countercut', 'Counter-Cut', 'attack', 0, 1, 'Deal {a7}. Unmarked: deal {a13} instead.', [['if', 'tookNoneLast', [['hit', 13]], [['hit', 7]]]],
   ['Deal {a9}. Unmarked: deal {a16} instead.', [['if', 'tookNoneLast', [['hit', 16]], [['hit', 9]]]]], { cond: true });
 c('counter', 'riposte', 'Riposte', 'attack', 0, 1, 'Gain {g6} Guard. If the enemy attacks this round, deal {a7}.', [['guard', 6], ['if', 'foeAttacks', [['hit', 7]]]],
-  ['Held. Gain {g6} Guard. If the enemy attacks this round, deal {a7}.', null], { f: 'Aelfwyn’s pupils learn the answer before the question.', cond: true });
+  ['Held. Gain {g6} Guard. If the enemy attacks this round, deal {a7}.', null], { f: 'Tesra’s pupils learn the answer before the question.', cond: true });
 c('counter', 'standsquare', 'Stand Square', 'guard', 0, 2, 'Gain {g17} Guard. If you then have [20] Guard or more, draw [1] card.', [['guard', 17], ['if', { guard: 20 }, [['draw', 1]]]],
   ['Gain {g19} Guard. Draw [1] card.', [['guard', 19], ['draw', 1]]], { f: 'Cragmarch teaches this first, and for some of them it is the whole course.' });
 c('counter', 'shieldrim', 'Shield Rim', 'attack', 0, 0, 'Deal {a3}. If you have [8] Guard or more, deal {a7} instead.', [['if', { guard: 8 }, [['hit', 7]], [['hit', 3]]]],
@@ -573,7 +573,7 @@ c('bleed', 'nick', 'Nick', 'attack', 0, 0, 'Deal {a2}. The enemy gains [2] Bleed
 c('bleed', 'hamstring', 'Hamstring', 'attack', 0, 1, 'Deal {a4}. The enemy gains [2] Bleed and deals [4] less damage this round.', [['hit', 4], ['bleed', 2], ['cut', 4]],
   ['Deal {a5}. The enemy gains [3] Bleed and deals [5] less damage this round.', [['hit', 5], ['bleed', 3], ['cut', 5]]], { f: 'The reavers do it to the plough oxen first, so that nobody follows.' });
 c('bleed', 'keepdistance', 'Keep Your Distance', 'guard', 0, 1, 'Gain {g7} Guard. If the enemy has Bleed, gain {g11} instead.', [['if', 'foeBleeding', [['guard', 11]], [['guard', 7]]]],
-  ['Gain {g9} Guard. If the enemy has Bleed, gain {g14} instead.', [['if', 'foeBleeding', [['guard', 14]], [['guard', 9]]]]], { f: 'What the guard at Kettlehaven is paid for, from the land side only.', cond: true });
+  ['Gain {g9} Guard. If the enemy has Bleed, gain {g14} instead.', [['if', 'foeBleeding', [['guard', 14]], [['guard', 9]]]]], { f: 'What the guard at Marvane is paid for, from the land side only.', cond: true });
 c('bleed', 'openhim', 'Open Him Up', 'trick', 0, 1, 'The enemy gains [6] Bleed.', [['bleed', 6]], ['Held. The enemy gains [6] Bleed.', null]);
 c('bleed', 'lethimcome', 'Let Him Come', 'guard', 0, 1, 'Gain {g6} Guard. If the enemy attacks this round, the enemy gains [3] Bleed.', [['guard', 6], ['if', 'foeAttacks', [['bleed', 3]]]],
   ['Gain {g6} Guard. The enemy gains [3] Bleed.', [['guard', 6], ['bleed', 3]]], { cond: true });
@@ -589,7 +589,7 @@ c('bleed', 'salt', 'Salt in the Cut', 'trick', 1, 1, 'The enemy gains [3] Bleed.
 c('bleed', 'bloodfloor', 'Blood on the Floor', 'guard', 1, 1, 'Gain {g5} Guard, and [1] more for each Bleed on the enemy (up to [10] more).', [['guard', [5, 'theirBleed', 1, 10]]],
   ['Gain {g7} Guard, and [1] more for each Bleed on the enemy (up to [12] more).', [['guard', [7, 'theirBleed', 1, 12]]]], { cond: true, f: 'He slips in it before you do.' });
 c('bleed', 'followblood', 'Follow the Blood', 'attack', 1, 1, 'Deal {a6}, and [1] more for each Bleed on the enemy (up to [10] more).', [['hit', [6, 'theirBleed', 1, 10]]],
-  ['Deal {a6}, and [1] more for each Bleed on the enemy (up to [10] more). This attack ignores Guard.', [['hit', [6, 'theirBleed', 1, 10], { through: true }]]], { f: 'Ulfric has followed worse trails than this across three realms, for less.', cond: true });
+  ['Deal {a6}, and [1] more for each Bleed on the enemy (up to [10] more). This attack ignores Guard.', [['hit', [6, 'theirBleed', 1, 10], { through: true }]]], { f: 'Mardrek has followed worse trails than this across three realms, for less.', cond: true });
 c('bleed', 'slowhim', 'He Is Slowing', 'trick', 1, 0, 'The enemy deals [3] less damage this round. For each 2 Bleed on the enemy, the enemy deals [1] less (up to [6]).', [['cut', [3, 'theirBleed', 0.5, 6]]],
   ['The enemy deals [3] less damage this round. For each 2 Bleed on the enemy, the enemy deals [1] less (up to [6]). Draw [1] card.', [['cut', [3, 'theirBleed', 0.5, 6]], ['draw', 1]]], { f: 'Count his breaths. There are fewer each time.', cond: true });
 // rare
@@ -604,7 +604,7 @@ c('bleed', 'deadonfeet', 'Dead on His Feet', 'attack', 3, 2, 'Deal {a16}. Then t
   ['Deal {a16}. Then the enemy loses [3] Health for each Bleed on the enemy (up to [60]). The Bleed stays.', [['hit', 16], ['lose', [0, 'theirBleed', 3, 60]]]], { cond: true, best: true, f: 'Nobody told the dead at Hoar Field either.' });
 c('bleed', 'butchersbill', 'The Butcher’s Bill', 'trick', 3, 1, 'Once in a fight. The enemy gains [5] Bleed. For the rest of the fight, when the enemy attacks, the enemy’s Bleed goes down by [3] at most.', [['bleed', 5], ['power', 'bleedBy', 3]],
   ['Once in a fight. The enemy gains [5] Bleed. For the rest of the fight, when the enemy attacks, the enemy’s Bleed goes down by [2] at most.', [['bleed', 5], ['power', 'bleedBy', 2]], { cost: 0 }],
-  { f: 'Four hundred from Widowborough alone, as it was read out after Sable Lea.' });
+  { f: 'Four hundred from Morvar alone, as it was read out after Sable Lea.' });
 
 // ---- FEAR -----------------------------------------------------------------------------------------------------------
 school('fear', { name: 'The Terror', attr: 'presence', keyword: 'fear', first: 'fear',
@@ -645,7 +645,7 @@ c('fear', 'wearopenly', 'Wear It Openly', 'trick', 1, 1, 'The enemy gains {f5} F
 c('fear', 'offerterms', 'Offer Terms', 'trick', 2, 1, 'If the enemy is at half Health or less and can break, the enemy breaks now. Otherwise the enemy gains {f7} Fear and is Weakened this round.', [['if', ['foeHalf', 'foeCanBreak'], [['breakNow']], [['fear', 7], ['weak', 1]]]], { cost: 0 }, { f: 'Walk away, and I will let you.', cond: true });
 c('fear', 'noquarter', 'No Quarter', 'trick', 2, 1, 'Your attacks deal [3] more damage this round. For each 2 Fear on the enemy, they deal [1] more (up to [8]).', [['edge', [3, 'theirFear', 0.5, 8]]], { cost: 0 }, { f: 'Not offered at the Fallow Furlongs, by either side, on a holy day.', cond: true });
 c('fear', 'example', 'Make an Example', 'attack', 2, 2, 'Deal {a18}. If your attacks have made the enemy lose Health this round, the enemy gains {f8} Fear.', [['hit', 18], ['if', 'reached', [['fear', 8]]]],
-  ['Deal {a18}. The enemy gains {f8} Fear.', [['hit', 18], ['fear', 8]]], { f: 'Oswin kept Earl Leofric’s head and sent the rest home, to be understood.' });
+  ['Deal {a18}. The enemy gains {f8} Fear.', [['hit', 18], ['fear', 8]]], { f: 'Tavian kept Earl Hargund’s head and sent the rest home, to be understood.' });
 c('fear', 'olddead', 'What the Dead Remember', 'trick', 2, 1, 'Once in a fight. For the rest of the fight, Dead and Fearless enemies take Fear too, and break by it. The enemy gains {f7} Fear.', [['haunt'], ['fear', 7]], { cost: 0 },
   { f: 'They were afraid once. It can be brought back.', note: 'The school’s one answer to the enemies that blank it. Rare, so it is not a given.' });
 // legendary
@@ -667,7 +667,7 @@ school('company', { name: 'The Company', attr: 'presence', keyword: 'order', fir
 c('company', 'hiredspear', 'Hired Spear', 'companion', 0, 1, 'Deal {c9}.', [['hit', 9]], ['Deal {c12}.', [['hit', 12]]], { f: 'Three years unpaid by one king or another, and glad of the change.' });
 c('company', 'torchbearer', 'Torchbearer', 'companion', 0, 1, 'Gain {c6} Guard. Draw [1] card.', [['guard', 6], ['draw', 1]], ['Gain {c8} Guard. Draw [1] card.', [['guard', 8], ['draw', 1]]]);
 c('company', 'campfollower', 'Camp Follower', 'companion', 0, 0, 'Gain {c4} Guard.', [['guard', 4]], ['Held. Gain {c4} Guard.', null],
-  { f: 'She came north with Oswin’s army and saw no reason to go home with it.', note: 'Its work is to be a companion’s card that costs nothing: every Order after it is on.' });
+  { f: 'She came north with Tavian’s army and saw no reason to go home with it.', note: 'Its work is to be a companion’s card that costs nothing: every Order after it is on.' });
 c('company', 'levy', 'Levy Spearmen', 'companion', 0, 2, 'Deal {c10} and gain {c10} Guard.', [['hit', 10], ['guard', 10]], ['Deal {c12} and gain {c12} Guard.', [['hit', 12], ['guard', 12]]], { f: 'Called to Coldmuster for forty days, some time ago.' });
 c('company', 'flank', 'Flank', 'attack', 0, 1, 'Deal {a7}. Order: deal {a13} instead.', [['if', 'companionPlayed', [['hit', 13]], [['hit', 7]]]],
   ['Deal {a9}. Order: deal {a16} instead.', [['if', 'companionPlayed', [['hit', 16]], [['hit', 9]]]]], { cond: true });
@@ -699,7 +699,7 @@ c('company', 'knowwork', 'They Know Their Work', 'trick', 2, 1, 'Once in a fight
   { f: 'You stopped giving the order a long time ago.' });
 c('company', 'spendthem', 'Spend Them', 'trick', 2, 0, 'Draw [1] card. Then, if you have a Companion card in your hand, set one aside until the fight ends and gain [2] Effort.', [['draw', 1], ['spend', 'companion', [['effort', 2]]]],
   ['Draw [2] cards. Then, if you have a Companion card in your hand, set one aside until the fight ends and gain [2] Effort.', [['draw', 2], ['spend', 'companion', [['effort', 2]]]]],
-  { cond: true, f: 'How King Oswin fought at Sable Lea, and why he is short of men at Marrowall.' });
+  { cond: true, f: 'How King Tavian fought at Sable Lea, and why he is short of men at Marrowall.' });
 // legendary
 c('company', 'colours', 'The Company’s Colours', 'trick', 3, 1, 'Once in a fight. For the rest of the fight, each Companion card you play also deals {c4} and gives you {c4} Guard.', [['power', 'colours', 4]], { cost: 0 },
   { f: 'Men will die for a rag on a pole, and the Free Company’s is red.' });
@@ -745,7 +745,7 @@ c('oath', 'oath', 'Shield-Oath', 'guard', 2, 2, 'Oath. Gain {g16} Guard. Your Gu
 c('oath', 'herestand', 'Here I Stand', 'trick', 2, 1, 'Oath. Once in a fight. For the rest of the fight you begin every round with [5] Guard, and you cannot yield.', [['power', 'guard', 5], ['power', 'noYield', 1]], { cost: 0 }, { f: 'Hereward said it at the door of High Hall, two hundred years ago, and meant it.' });
 c('oath', 'quarter', 'Give Quarter', 'trick', 2, 0, 'Oath. Once in a fight. Can only be played if the enemy is at half Health or less. Gain [1] Nerve. If the enemy can break, the enemy breaks now.', [['nerve', 1], ['breakNow']],
   ['Oath. Once in a fight. Can only be played if the enemy is at half Health or less. Gain [1] Nerve and heal [4] Health. If the enemy can break, the enemy breaks now.', [['nerve', 1], ['heal', 4], ['breakNow']]],
-  { needs: 'foeHalf', needsText: 'Only if the enemy is at half Health or less.', cond: true, f: 'Abbess Mildred buries both sides. It has made Candle Abbey very hard to burn.' });
+  { needs: 'foeHalf', needsText: 'Only if the enemy is at half Health or less.', cond: true, f: 'Abbess Thalis buries both sides. It has made Candle Abbey very hard to burn.' });
 c('oath', 'unbroken', 'Unbroken', 'guard', 2, 2, 'Oath. Gain {g14} Guard, and [2] more for each Oath in your deck (up to [16] more).', [['guard', [14, 'oaths', 2, 16]]],
   ['Oath. Gain {g18} Guard, and [2] more for each Oath in your deck (up to [20] more).', [['guard', [18, 'oaths', 2, 20]]]], { f: 'Each word kept holds up the next.' });
 // legendary
@@ -768,7 +768,7 @@ c('foul', 'knee', 'Knee', 'attack', 0, 0, 'Foul. Deal {a6}.', [['hit', 6]], ['Fo
 c('foul', 'sand', 'Sand in the Eyes', 'trick', 0, 0, 'Foul. The enemy is Weakened this round.', [['weak', 1]], ['Foul. The enemy is Weakened this round. Draw [1] card.', [['weak', 1], ['draw', 1]]], { f: 'Fen Crossing sand is best, the reavers say: it has shell in it.' });
 c('foul', 'kidney', 'Kidney', 'attack', 0, 1, 'Foul. Deal {a8}. Open: deal {a18} instead.', [['if', 'foeIdle', [['hit', 18]], [['hit', 8]]]],
   ['Foul. Held. Deal {a8}. Open: deal {a18} instead.', null], { cond: true });
-c('foul', 'bootknife', 'Boot Knife', 'attack', 0, 0, 'Foul. Held. Deal {a5}.', [['hit', 5]], ['Foul. Held. Deal {a5}. Open: deal {a11} instead.', [['if', 'foeIdle', [['hit', 11]], [['hit', 5]]]]], { f: 'Lychbridge fashion. The aldermen call theirs a letter-opener.' });
+c('foul', 'bootknife', 'Boot Knife', 'attack', 0, 0, 'Foul. Held. Deal {a5}.', [['hit', 5]], ['Foul. Held. Deal {a5}. Open: deal {a11} instead.', [['if', 'foeIdle', [['hit', 11]], [['hit', 5]]]]], { f: 'Valosse fashion. The aldermen call theirs a letter-opener.' });
 c('foul', 'gouge', 'Gouge', 'attack', 0, 1, 'Foul. Deal {a7}. For the rest of the fight, each of the enemy’s attacks deals [1] less damage.', [['hit', 7], ['cutFight', 1]],
   ['Foul. Deal {a9}. For the rest of the fight, each of the enemy’s attacks deals [1] less damage.', [['hit', 9], ['cutFight', 1]]]);
 c('foul', 'talking', 'Keep Him Talking', 'trick', 0, 0, 'Foul. The enemy deals [4] less damage this round. In the first round of a fight, [8] less instead.', [['if', 'firstRound', [['cut', 8]], [['cut', 4]]]],
@@ -796,12 +796,12 @@ c('foul', 'cutthroat', 'Cut-Throat', 'attack', 2, 2, 'Foul. Deal {a26}. This att
   ['Foul. Deal {a30}. This attack ignores Guard. Open: deal {a44} instead.', [['if', 'foeIdle', [['hit', 44, { through: true }]], [['hit', 30, { through: true }]]]]], { f: 'No trumpet, no challenge, no second cut.', cond: true });
 c('foul', 'bribe', 'Bribe', 'trick', 2, 0, 'Foul. Pay [6] coin. The enemy is Stalled this round.', [['coin', -6], ['stall']],
   ['Foul. Pay [4] coin. The enemy is Stalled this round.', [['coin', -4], ['stall']], { needs: { coin: 4 }, needsText: 'Needs 4 coin.' }],
-  { needs: { coin: 6 }, needsText: 'Needs 6 coin.', best: true, f: 'In Sorrowric it is called a fee, and there is a clerk to write the receipt.', note: 'Not once in a fight: the purse is the limit. Wasted on the Mindless.' });
+  { needs: { coin: 6 }, needsText: 'Needs 6 coin.', best: true, f: 'In Sevar it is called a fee, and there is a clerk to write the receipt.', note: 'Not once in a fight: the purse is the limit. Wasted on the Mindless.' });
 // legendary
 c('foul', 'knifedark', 'The Knife in the Dark', 'attack', 3, 1, 'Foul. Held. Deal {a12}. This attack ignores Guard and Armour. Open: deal {a30} instead.',
   [['if', 'foeIdle', [['hit', 30, { through: true, pierce: true }]], [['hit', 12, { through: true, pierce: true }]]]],
   ['Foul. Held. Begins every fight in your hand. Deal {a12}. This attack ignores Guard and Armour. Open: deal {a30} instead.', null],
-  { cond: true, f: 'How a seat comes free on the Council of Lychbridge.' });
+  { cond: true, f: 'How a seat comes free on the Council of Valosse.' });
 c('foul', 'nothingbeneath', 'Nothing Is Beneath You', 'trick', 3, 1, 'Foul. Once in a fight. For the rest of the fight, the enemy always counts as Open.', [['power', 'open', 1]], { cost: 0 },
   { f: 'He robbed the wounded at the Bram Burn, and bought a mill.' });
 
@@ -850,7 +850,7 @@ c('tempo', 'gapinpattern', 'The Gap in the Pattern', 'attack', 2, 1, 'Deal {a10}
 // legendary
 c('tempo', 'howitends', 'I Know How This Ends', 'trick', 3, 1, 'Once in a fight. For the rest of the fight, the enemy deals [6] less damage in each round you have Read.', [['power', 'readCut', 6], ['if', 'read', [['cut', 6]]]],
   ['Once in a fight. For the rest of the fight, the enemy deals [9] less damage in each round you have Read.', [['power', 'readCut', 9], ['if', 'read', [['cut', 9]]]]],
-  { best: true, f: 'Hunwald said so in the first year of the war, and lent to all three kings.' });
+  { best: true, f: 'Jorent said so in the first year of the war, and lent to all three kings.' });
 c('tempo', 'openbook', 'An Open Book', 'trick', 3, 0, 'Once in a fight. For the rest of the fight, you see the cards the enemy will play next round, and you have Read every round.', [['foresee', 1], ['power', 'openBook', 1]],
   ['Once in a fight. Begins every fight in your hand. For the rest of the fight, you see the cards the enemy will play next round, and you have Read every round.', null],
   { f: 'The boy king at Brackmouth wants High Hall, and it is written all over him.' });
@@ -891,7 +891,7 @@ c('loft', 'lo_habit', 'Good Habits', 'trick', 2, 1, 'Once in a fight. For the re
 c('loft', 'lo_return', 'The Returning Cut', 'attack', 2, 0, 'Held. Can only be played if a Stance effect happened last round. Deal {a13}.', [['hit', 13]], ['Held. Can only be played if a Stance effect happened last round. Deal {a13}. Stance: gain {g6} Guard.', null, { stance: [['guard', 6]] }], { needs: 'stoodLast', needsText: 'No Stance effect happened last round.', cond: true, f: 'It went past him once already.' });
 // legendary
 c('loft', 'lo_two', 'Grimbald’s Two Guards', 'trick', 3, 0, 'Once in a fight. For the rest of the fight, the Stance effects of the last [2] cards you play each round happen.', [['power', 'stance2', 2]], ['Once in a fight. Begins every fight in your hand. For the rest of the fight, the Stance effects of the last [2] cards you play each round happen.', null], { f: 'Grimbald of Larkwell stood in two places. Men died aiming at one.' });
-c('loft', 'lo_forty', 'The Forty-First Guard', 'guard', 3, 2, 'Gain {g14} Guard. Stance: the enemy’s first attack this round hits the enemy instead of you.', [['guard', 14]], { cost: 1 }, { stance: [['turn', 'reflect']], cond: true, f: 'Aelfwyn of Ormbrook teaches forty. This is the one she keeps.' });
+c('loft', 'lo_forty', 'The Forty-First Guard', 'guard', 3, 2, 'Gain {g14} Guard. Stance: the enemy’s first attack this round hits the enemy instead of you.', [['guard', 14]], { cost: 1 }, { stance: [['turn', 'reflect']], cond: true, f: 'Tesra of Ormbrook teaches forty. This is the one she keeps.' });
 
 // =====================================================================================================================
 // MYTHICS: in no school and in no offer. Each is one of a kind, is earned by a deed, changes how the run is played,
@@ -899,7 +899,7 @@ c('loft', 'lo_forty', 'The Forty-First Guard', 'guard', 3, 2, 'Gain {g14} Guard.
 // =====================================================================================================================
 c('mythic', 'hunger', 'The Hunger', 'trick', 4, null, 'Cannot be played. When you draw this card, gain [2] Effort and lose [2] Health.', [],
   ['Cannot be played. When you draw this card, gain [2] Effort, lose [2] Health, and draw [1] card.', null, { onDraw: [['effort', 2], ['pay', 2], ['draw', 1]] }],
-  { onDraw: [['effort', 2], ['pay', 2]], best: true, f: 'It was a man once, at Saint Cyneburh’s gate, in the famine year.',
+  { onDraw: [['effort', 2], ['pay', 2]], best: true, f: 'It was a man once, at Saint Ysmere’s gate, in the famine year.',
     from: 'A deed: sit down and eat at the table of a barrow lord when the place’s last boss offers a place at it, in place of fighting for the spoils.',
     note: 'Five Effort and four cards, on the rounds it comes, and two Health each time. It makes the next round Raw. The only mythic the engine can run today.' });
 c('mythic', 'blackledger', 'The Black Ledger', 'trick', 4, 0, 'Take any card from your draw pile into your hand. A Debt is added to your deck for the rest of the run.', [['burden', 'debt', true], ['search']],
@@ -908,7 +908,7 @@ c('mythic', 'blackledger', 'The Black Ledger', 'trick', 4, 0, 'Take any card fro
     from: 'A kind of place: the strongroom of a counting-house or a tollkeeper’s hall, taken from its last boss when you ruin him in place of robbing him.' });
 c('mythic', 'absolution', 'Absolution Bought', 'trick', 4, 1, 'Once in a fight. For the rest of the fight, Foul cards do not break your Oaths, and you lose [2] Health each time you play a Foul card.', [['power', 'absolved', 2]],
   ['Once in a fight. Begins every fight in your hand. For the rest of the fight, Foul cards do not break your Oaths, and you lose [2] Health each time you play a Foul card.', null],
-  { f: 'Greymouth keeps a price list, and this was the dearest thing on it.',
+  { f: 'Thessane keeps a price list, and this was the dearest thing on it.',
     from: 'A deed: buy the great indulgence at a cathedral or an abbey, for most of a full purse, from a prelate who should not be selling it.',
     note: 'The one way to hold both the Sworn Sword and the Knife in the Dark. Until it is drawn, every Foul card in the hand is a decision.' });
 c('mythic', 'borrowedface', 'The Borrowed Face', 'trick', 4, 1, 'Until the fight ends, this card is a copy of the last card the enemy played, as a card of your own.', null,
@@ -921,12 +921,12 @@ c('mythic', 'thirteenth', 'The Thirteenth Hour', 'trick', 4, 0, 'Once in a fight
     from: 'A deed: ring the cracked bell at the top of a drowned or ruined church, which every sign in the place tells you not to do.' });
 c('mythic', 'sineater', 'The Sin-Eater’s Bread', 'trick', 4, 0, 'A Burden in your hand is set aside until the fight ends. Gain [1] Effort and draw [1] card. While this card is in your deck, none of your Burdens can be removed.', null,
   ['Every Burden in your hand is set aside until the fight ends. Gain [1] Effort and draw [1] card for each. While this card is in your deck, none of your Burdens can be removed.', null],
-  { wants: 'A toss of any burden from the hand, and a rule of the run that forbids mending while the card is held.', best: true, f: 'In Brockmere no priest may shrive the dead, so somebody eats this instead.',
+  { wants: 'A toss of any burden from the hand, and a rule of the run that forbids mending while the card is held.', best: true, f: 'In Hendreth no priest may shrive the dead, so somebody eats this instead.',
     from: 'A deed: take the bread at a wake in a village with a death in it, when nobody else will.',
     note: 'Wounds, Debts and Dread become fuel, and none of them ever leaves. The deck to build is the one that should be dead.' });
 c('mythic', 'lastcandle', 'The Last Candle', 'trick', 4, null, 'Held. Cannot be played. Unplayed: heal [2] Health. This card can do this [15] times in the whole run. After that it becomes a Dread for the rest of the run.', null,
   ['Held. Cannot be played. Unplayed: heal [2] Health. This card can do this [15] times in the whole run. After that it leaves your deck.', null],
-  { wants: 'A counter on one card that lasts across fights, and a card that turns into another when the counter runs out.', f: 'Hollowness has burned one for Saint Werburh every night for thirty years.',
+  { wants: 'A counter on one card that lasts across fights, and a card that turns into another when the counter runs out.', f: 'Hollowness has burned one for Saint Elvine every night for thirty years.',
     from: 'A kind of place: the last lit shrine in a barrow or a crypt, taken from the altar after its boss, in place of the place’s relic.',
     note: 'Thirty Health, in a game where Health does not come back. Then a Dread that never leaves.' });
 c('mythic', 'borrowedtime', 'Borrowed Time', 'trick', 4, null, 'Cannot be played. Once in a fight, wherever this card is, a loss that would kill you leaves you at [1] Health instead. Your maximum Health is then [3] lower for the rest of the run.', [],
@@ -938,7 +938,7 @@ c('mythic', 'oldmaster', 'The Old Master’s Hand', 'trick', 4, 1, 'Once in a fi
     from: 'A deed: beat a fencing-master in a bout without losing Health, and then sit with him until he dies.' });
 c('mythic', 'bookofnames', 'The Book of Names', 'trick', 4, 0, 'Once in a fight. Held. Every card of this enemy is Known, and the enemy’s attack with the highest damage is not played this round. While this card is in your deck, every enemy has [4] more Health.', [['allKnown'], ['delay', true]],
   ['Held. Every card of this enemy is Known, and the enemy’s attack with the highest damage is not played this round. While this card is in your deck, every enemy has [4] more Health.', null],
-  { foeHealth: 4, f: 'Oslac’s register. All of Tallowstow is in it, and three of them twice.',
+  { foeHealth: 4, f: 'Oslac’s register. All of Kedrene is in it, and three of them twice.',
     from: 'A kind of boss: the register of an inquisitor or a witchfinder, taken from his table when he is beaten.' });
 c('mythic', 'lostbanner', 'The Lost Banner', 'companion', 4, 2, 'Once in a fight. Play every Companion card in your hand and your draw pile at no cost. While this card is in your deck, the attacks of soldiers and deserters deal [2] more damage.', null,
   ['Once in a fight. Play every Companion card in your hand, your draw pile, and your discard pile at no cost. While this card is in your deck, the attacks of soldiers and deserters deal [2] more damage.', null],
@@ -946,7 +946,7 @@ c('mythic', 'lostbanner', 'The Lost Banner', 'companion', 4, 2, 'Once in a fight
     from: 'A kind of place: carried out of a battlefield or a fallen keep past its boss. Giving it back to its lord ends it, for a legendary of your choosing.' });
 c('mythic', 'notchedblock', 'The Notched Block', 'attack', 4, 1, 'Deal {a6}, and [2] more for each different enemy you have slain in this run (up to [30] more). Each enemy that broke in this run counts as [1] fewer.', [['hit', [6, 'notches', 2, 30]]],
   ['Deal {a6}, and [2] more for each different enemy you have slain in this run (up to [30] more). Each enemy that broke in this run counts as [1] fewer. This attack ignores Guard and Armour.', [['hit', [6, 'notches', 2, 30], { through: true, pierce: true }]]],
-  { f: 'From the yard at Stagbridge, where they had to turn it over last year.',
+  { f: 'From the yard at Dorvel, where they had to turn it over last year.',
     from: 'A deed: slay three bosses in a row and spare nothing in their places. The headsman’s block is waiting at the third.',
     note: 'It grows only by killing, in a game that pays you to let men yield.' });
 c('mythic', 'bloodsilver', 'Blood Silver', 'trick', 4, 0, 'Spend any amount of coin. For each coin, deal [2] or gain [2] Guard. While this card is in your deck, fights pay you double coin, and you can have no followers.', null,
@@ -1013,7 +1013,7 @@ c('bound', 'sig_hare', 'Rub the Foot', 'trick', 0, 0, 'Once in a fight. Discard 
   ['Once in a fight. Discard your hand and draw the same number of cards. This costs no Nerve, and every Thrown effect happens.', null],
   { bound: { gear: 'Hare’s Foot (charm)' }, wants: 'The Nerve action as an effect that spends no Nerve (and, for the upgrade, runs `thrown`).' });
 c('bound', 'sig_knuckle', 'Kiss the Knuckle', 'trick', 1, 0, 'Once in a fight. Up to [3] Dread in your hand are set aside until the fight ends.', [['toss', 'dread'], ['toss', 'dread'], ['toss', 'dread']],
-  ['Once in a fight. Up to [3] Dread in your hand are set aside until the fight ends. Draw [1] card.', [['toss', 'dread'], ['toss', 'dread'], ['toss', 'dread'], ['draw', 1]]], { f: 'Saint Wystan’s, the seller swore. Hazel Priory counts its own every feast.', bound: { gear: 'Saint’s Knuckle (charm)' } });
+  ['Once in a fight. Up to [3] Dread in your hand are set aside until the fight ends. Draw [1] card.', [['toss', 'dread'], ['toss', 'dread'], ['toss', 'dread'], ['draw', 1]]], { f: 'Saint Velian’s, the seller swore. Hazel Priory counts its own every feast.', bound: { gear: 'Saint’s Knuckle (charm)' } });
 c('bound', 'sig_crown', 'The Crown Speaks', 'trick', 3, 0, 'Once in a fight. The enemy gains {f14} Fear. A Dread is added to your discard pile for this fight.', [['fear', 14], ['burden', 'dread']],
   ['Once in a fight. The enemy gains {f14} Fear.', [['fear', 14]]], { bound: { gear: 'The Pale Crown (charm)' }, f: 'It has Earl Cenric’s voice, and it is asking about the rent.' });
 // gear: pack
@@ -1031,7 +1031,7 @@ c('bound', 'sig_whet', 'Whetted Edge', 'trick', 0, 1, 'Once in a fight. Your att
 c('bound', 'use_salve', 'Pot of Salve', 'trick', 0, 0, 'Used up. Heal [6] Health.', [['heal', 6]], ['Used up. Heal [10] Health.', [['heal', 10]]], { bound: { gear: 'A pot of salve in the pack' } });
 c('bound', 'use_linen', 'Clean Linen', 'trick', 0, 1, 'Used up. A Wound in your hand is removed from your deck for the rest of the run.', [['mend', 'wound']], { cost: 0 }, { bound: { gear: 'Linen in the pack' }, cond: true });
 c('bound', 'use_holywater', 'Holy Water', 'trick', 1, 0, 'Used up. The Dead lose [12] Health when the round ends. Anyone else gets wet.', [['if', 'dead', [['doom', 0, 12]]]],
-  ['Used up. The Dead lose [18] Health when the round ends. Anyone else gets wet.', [['if', 'dead', [['doom', 0, 18]]]]], { f: 'Blessed at Greymouth, or so the seller swore, three realms from Greymouth.', bound: { gear: 'A flask in the pack' }, cond: true });
+  ['Used up. The Dead lose [18] Health when the round ends. Anyone else gets wet.', [['if', 'dead', [['doom', 0, 18]]]]], { f: 'Blessed at Thessane, or so the seller swore, three realms from Thessane.', bound: { gear: 'A flask in the pack' }, cond: true });
 c('bound', 'use_smoke', 'Smoke-Pot', 'trick', 1, 0, 'Used up. You escape. The fight ends, and you win nothing from it.', null, ['Used up. You escape. The fight ends, and you keep what you had already won in it.', null],
   { f: 'Courage is one thing. This is another, and cheaper.', bound: { gear: 'A smoke-pot in the pack' }, wants: 'An effect that ends the fight as a flight.' });
 c('bound', 'use_nightshade', 'Nightshade', 'curse', 1, 0, 'Foul. Used up. The enemy gains {h6} Hex.', [['hex', 6]], ['Used up. The enemy gains {h6} Hex.', null], { f: 'A drop for sleep. Two for the long sleep.', bound: { gear: 'A vial in the pack' } });
@@ -1080,7 +1080,7 @@ c('burden', 'brokenoath', 'Broken Oath', 'burden', 0, null, 'Cannot be played. I
   { onDraw: [['edge', -2]], how: 'Kept at Last turns it back into the Oath card it was. One that was a broken promise has no card to turn back into. What removes a Burden removes either.', note: 'One card under two ids: the engine calls it `broken` (see ALIASES), and Kept at Last mends it under either.' });
 c('burden', 'debt', 'Debt', 'burden', 0, 0, 'When you draw this card, you have [1] less Effort this round. You can play this card for [6] coin. Then it is removed from your deck for the rest of the run.', [['coin', -6]], null,
   { traits: ['used'], onDraw: [['effort', -1]], needs: { coin: 6 }, needsText: 'Needs 6 coin.', how: 'Pay it, in a fight or to the lender.' });
-c('burden', 'dread', 'Dread', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when the fight ends.', [], null, { how: 'Gone when the fight ends. Unshaken, Cast Out and a saint’s knuckle put it out sooner.' });
+c('burden', 'dread', 'Dread', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when this fight ends. If you receive it outside a fight, it is removed when your next fight ends.', [], null, { how: 'Gone when the fight ends, drawn or not. Unshaken, Cast Out and a saint’s knuckle put it out sooner.' });
 c('burden', 'rot', 'Grave-Rot', 'burden', 0, null, 'Cannot be played. If this card is in your hand when the round ends, lose [1] Health.', [], null, { unplayed: [['pay', 1]], how: 'An infirmary cures it.' });
 c('burden', 'fenwater', 'Fen-Water', 'burden', 0, null, 'Cannot be played. When you draw this card, the next Guard card you play this round gives [4] less Guard.', [], null, { onDraw: [['guardOnce', -4]], how: 'A night by a fire.' });
 c('burden', 'promise', 'A Promise', 'burden', 0, null, 'Cannot be played. When you draw this card, gain {g2} Guard. When you keep the promise, this card becomes the card that the errand pays. If you break the promise, this card becomes a Broken Oath.', [], null, { onDraw: [['guard', 2]], how: 'Keep the promise. Nothing else lifts it, and breaking it makes it a Broken Oath.' });
@@ -1088,7 +1088,7 @@ c('burden', 'evilluck', 'Evil Luck', 'burden', 0, null, 'Cannot be played. When 
 c('burden', 'shame', 'Shame', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when you next win a fight in which you could have yielded.', [], null, { how: 'Win a fight you could have yielded.' });
 c('burden', 'caltrop', 'Caltrops Underfoot', 'burden', 0, 1, 'When you draw this card, lose [2] Health. You can play this card for [1] Effort. Then it is set aside until the fight ends.', [], null, { traits: ['once'], onDraw: [['pay', 2]], how: 'Gone when the fight ends.' });
 c('burden', 'illwished', 'Ill-Wished', 'burden', 0, null, 'Cannot be played. When you draw this card, lose [2] Health.', [], null, { onDraw: [['pay', 2]], how: 'A hedge-witch lifts it, or the death of whoever wished it.' });
-c('burden', 'weariness', 'Weariness', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when the fight ends.', [], null, { how: 'Gone when the fight ends. One joins your deck each round from the ninth.' });
+c('burden', 'weariness', 'Weariness', 'burden', 0, null, 'Cannot be played. This card is removed from your deck when this fight ends.', [], null, { how: 'Gone when the fight ends. One joins your deck each round from the ninth.' });
 
 //==CARDS==
 

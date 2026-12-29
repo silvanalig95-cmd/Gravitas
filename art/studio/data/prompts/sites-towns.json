@@ -11,13 +11,13 @@
   "setting": "with pine forest black behind the roofs and the first thin snow settling on the slabs, under a blue-black evening sky with a band of cold green in the north",
   "mood": "The one living town in a dead man's realm, and the rent has not gone up. One candle, and many dark windows."
  },
- "site/longhithe": {
+ "site/askorn": {
   "shot": "place",
   "subject": "a town strung out along one very long ancient stone quay, its narrow gabled houses and net sheds built in a single row on the great old blocks, with a few fishing boats at the mooring rings, most of the rings empty, and an inn with a lantern at the landward end",
   "setting": "on a cold grey sea, with yellow autumn birch forest coming down the hills behind the roofs, under a ragged grey and white sky with a hard west wind",
   "mood": "The old people built the quay for a fleet, and a handful of boats still dare it. Cold windy light on grey water."
  },
- "site/sorrowstow": {
+ "site/meldar": {
   "shot": "through",
   "subject": "a market street of new houses built of fresh yellow timber with their thatch still pale, a new well, a few stalls of bread and cloth, and townsfolk in blue and brown hoods buying and talking",
   "setting": "seen through the fire-blackened stone arch of the old town gate, with a charred beam and a rusted iron bar still hanging across it, under a bright spring morning sky of blue with small clouds",
@@ -29,7 +29,7 @@
   "setting": "in deep forest, with grass and ferns in the joints of the great slabs and mist between the trunks, under a dim green-grey overcast sky seen in a strip above the road",
   "mood": "A clearing on the old straight road, and the forest leaning in on it. Green gloom, and one lantern far down."
  },
- "site/hollowgate": {
+ "site/lystrene": {
   "shot": "back",
   "subject": "a pilgrim in a grey cloak and broad hat leaning on a staff under the doorless stone arch of an old town gate, and before him the town's one street running downhill between inns hung with scallop shells to a small harbour",
   "setting": "with stalls of candles and tin badges under the eaves, a church tower by the water and wooded headlands closing the bay, under a soft grey evening sky with a yellow break over the sea",
@@ -47,13 +47,13 @@
   "setting": "on a flat shore of dune grass, with a carved wooden ferryman saint holding an oar on a post at the mole's end, under a cold yellow dawn sky with long grey cloud over an iron-grey sea",
   "mood": "Grain for a wall that is not paid. Hard early light, and a chain across the water."
  },
- "site/longwell": {
+ "site/lucrane": {
   "shot": "wide",
   "subject": "an ancient well-house of massive weathered stone in the middle of a town's market place, a round shaft under a heavy old dome with a great wooden windlass and a very long rope, two women in brown and green gowns hauling on it, and the half-timbered houses and inn of the town standing round",
   "setting": "under huge old oaks dropping copper leaves on the cobbles, with a toll chain across the road where it leaves the square, under a low amber autumn sun and a pale gold sky",
   "mood": "The well is older than the town and deeper than anybody has measured. Amber light, falling leaves, a long rope."
  },
- "site/blackstaithe": {
+ "site/durnask": {
   "shot": "place",
   "subject": "a harbour town of black tarred timber houses crowded along an ancient wharf of huge dark stone blocks, with heavy waves breaking white against the wharf, two fishing boats straining at their ropes, and a single lantern swinging over the inn door",
   "setting": "below steep forested hills, with spray blowing across the roofs, under a green-black storm sky with slanting rain and one pale tear of light out at sea",
@@ -65,25 +65,25 @@
   "setting": "among fields of blighted rust-brown rye with open heath beyond, under a still, heavy, pearl-grey late summer sky",
   "mood": "Something came this way the week before the fever. Flat grey light, and a horse nobody will claim."
  },
- "site/nethercross": {
+ "site/dunmar": {
   "shot": "through",
   "subject": "a town's crossroads by moonlight, four empty streets of shuttered half-timbered houses meeting at a tall rough standing stone that has been cut into the shape of a cross, with one inn window still lit behind it",
   "setting": "seen from a dark room through a small round-topped window, with a child's milk tooth and a saucer of milk on the stone sill, under a cold blue night sky with a white moon and bare heath beyond the roofs",
   "mood": "Nobody spins after dark here, and every sill pays its tooth. Moonlight on a cross that was a stone first."
  },
- "site/tallowstow": {
+ "site/kedrene": {
   "shot": "thing",
   "subject": "a new gallows of pale timber on a town green, with three cut rope ends hanging from its beam and a fourth rope lying coiled and unused at its foot, and a row of spent tallow candles stuck along its step",
   "setting": "with the thatched roofs, the inn and the small stone bridge of a quiet town behind it and wet meadows beyond, under a grey morning sky with thin rain and rooks",
   "mood": "Three ropes used, and the parish billed for four. Soft grey rain, and nobody on the green."
  },
- "site/ravenhaven": {
+ "site/ephane": {
   "shot": "wide",
   "subject": "a round-bellied pilgrim ship moored at the stone quay of a small harbour town, with pilgrims in grey cloaks and broad hats filing down its gangplank, a tall stone cross at the quay head with ravens on its arms, and gabled inns with lit lanterns along the waterfront",
   "setting": "in a wooded bay facing west, with the sun going down red into a calm sea, under a wide orange and rose sunset sky with small violet clouds",
   "mood": "The abbey's own harbour, where the pilgrims come ashore and start paying. Warm red light on water and stone."
  },
- "site/hartbrook": {
+ "site/torrek": {
   "shot": "wide",
   "subject": "a clear brook running down the middle of a small town's one broad street, crossed by little plank bridges to the house doors, with a girl in a blue gown driving white geese along its bank, thatched half-timbered houses on both sides, and an inn with a carved stag's head over its door",
   "setting": "in open farmland, with a stone pilgrim cross at the street's head and haystacks behind the roofs, under a soft pink and pale blue early morning sky with mist lifting",
@@ -95,31 +95,31 @@
   "setting": "with gorse and bare heath running off dark behind the roofs, under a black night sky with no moon and a few hard stars",
   "mood": "The bell struck thirteen here in the Long Night, and people got dressed. Many small flames under a black sky."
  },
- "site/sablewick": {
+ "site/murel": {
   "shot": "wide",
   "subject": "four toll chains hung one behind another across an ancient paved road at the entry of a small town, each with its own hut and its own collector, in hoods of red, blue, green and yellow, sitting at a table with a strongbox",
   "setting": "with the low stone houses and the inn of the town beyond the last chain and bare burnt hills of black and rust-red waste all round, under a dry, dusty ochre afternoon sky",
   "mood": "The king sold the tolls to four men, and all four collect. Dusty yellow light on iron chain."
  },
- "site/greyham": {
+ "site/nordask": {
   "shot": "place",
   "subject": "a grey stone town huddled behind a long fence of sharpened stakes that runs away over the heath in both directions, with a gate in the stakes where the road goes through, a square stone watchtower flying a tattered pennon, and slate roofs and one smoking inn chimney behind",
   "setting": "beside a shallow ford in a cold brown river, with heather hills beyond, under a low iron-grey sky driving sleet across the moor",
   "mood": "Inside the pale by the width of one street. Sleet, grey stone, and a ford nobody watches at night."
  },
- "site/brackwell": {
+ "site/lucor": {
   "shot": "wide",
   "subject": "a holy well in a town's market place, a little open well-house of red sandstone with a carved abbess saint above the basin, pilgrims in grey cloaks and townswomen in white kerchiefs filling flasks at it, and stalls of fat cheeses, loaves and apples round about",
   "setting": "with comfortable red stone houses and a big inn round the square and the towers of a rich abbey above the roofs, under a mild afternoon sky of pale blue with soft white haze from the sea",
   "mood": "Abbey land, and nobody here has gone hungry yet. Mild light on red stone and full stalls."
  },
- "site/weirstead": {
+ "site/tolmar": {
   "shot": "place",
   "subject": "a great ancient stone weir slanting across a river, white water pouring over its worn blocks, with a small town along the bank above it, a mill at the weir's end, eel traps on poles, and one tall new stone house with barred windows standing over all the other roofs",
   "setting": "with bare rust-red and black burnt hills behind the town, under a cold clear dawn sky of pale green and rose with mist rising off the falling water",
   "mood": "The weir is the old people's, the mill is the town's, and the tall house is the tax farmer's. Cold clear light on white water."
  },
- "site/candlewell": {
+ "site/loresse": {
   "shot": "crowd",
   "subject": "a long slanting line of townsfolk in white shirts and straw hats mowing hay with scythes across a hillside meadow, working fast and close together, with old broken spears and a rusted helmet standing in the uncut grass before them",
   "setting": "below a small walled hill town of slate roofs and one church tower, with haycarts waiting and the sea far off to the west, under a hot hazy gold evening sky",
@@ -131,13 +131,13 @@
   "setting": "among heather in full purple bloom, with the lake mirroring the town and a line of black burnt hills far beyond the water, under a tall clear morning sky of fresh blue with larks high up",
   "mood": "Quiet, sound, and a good yard for learning the sword. Clear early light on white walls and purple heath."
  },
- "site/greyhithe": {
+ "site/tibar": {
   "shot": "place",
   "subject": "a row of broad fishing boats hauled up side by side on a grey shingle beach, with wooden capstans above them, tall black net sheds, and behind those the low houses and the lit inn window of a small town fading into sea fog",
   "setting": "with a calm grey sea lapping the stones and a stone cross at the head of the beach, in soft pearl-grey fog with the sun a pale disc in it",
   "mood": "The abbey takes every tenth fish, and the fog takes the rest of the morning. Soft grey light, very still."
  },
- "site/netherstow": {
+ "site/galatene": {
   "shot": "wide",
   "subject": "a baker's stall at the foot of a steep market street of dark flint-walled houses, with a woman in a white apron and brown gown behind the loaves, and three gaunt levy men in quilted grey coats and iron hats before it, holding out a belt, a knife and a pair of boots in trade",
   "setting": "with a square flint watchtower on the bare hill above the roofs and an inn's lantern halfway up the street, under a cold windy evening sky of grey with a yellow rim",
@@ -149,7 +149,7 @@
   "setting": "where the stream runs out over grey sand to the sea, with fields gone back to bracken and gorse up the hills behind, under a cold bright late autumn sky of thin blue with a low sun",
   "mood": "Farms given up, and the people who stayed do not ask names. Long cold shadows and three threads of smoke."
  },
- "site/blackcross": {
+ "site/narvent": {
   "shot": "below",
   "subject": "a tall market cross of black stone, old and worn smooth, standing on worn steps where three ancient paved roads meet in the middle of a town, with an empty iron cage hanging from a post beside it and ferns growing in the joints of the steps",
   "setting": "with dark half-timbered gables and an inn's hanging lantern closing round the crossing and forest above the roofs, under a wet violet-grey sky breaking to pale yellow after rain",
@@ -161,7 +161,7 @@
   "setting": "with rank uncut barley growing thick and golden right up to the barn and the shuttered houses, and crows along the roof ridge, under a brassy thunder-yellow afternoon sky with a dark bank of cloud",
   "mood": "No priest may bury them, so the barn is full; nobody will eat the barley. Sultry yellow light before thunder."
  },
- "site/mournstead": {
+ "site/venard": {
   "shot": "wide",
   "subject": "a priest in a white and gold cope carrying a gilded reliquary shaped like a forearm with a raised hand, upright on a red cushion, and close behind him a second priest carrying another exactly like it, walking down a town street between kneeling townsfolk in brown and blue hoods",
   "setting": "past low whitewashed houses hung with green boughs, with an inn at the corner and heath and a strip of blue sea beyond the last roofs, under a bright breezy noon sky with white clouds",
@@ -173,25 +173,25 @@
   "setting": "with reed beds and a few thorn trees along the shore and two swans on the lake, under a calm evening sky of pale gold and rose with thin high cloud",
   "mood": "The old people's road still carries the market carts dry-shod. Calm gold light on still water."
  },
- "site/yarrowstow": {
+ "site/isarne": {
   "shot": "wide",
   "subject": "a herb market on a town quay, its stalls hung with bunches of dried herbs and set with stone jars, baskets of roots and small bottles, an apothecary in a long green gown and black cap weighing powder on brass scales, and a flat river boat being loaded with crates beside him",
   "setting": "with tall red brick warehouses with hoist beams along the quay, walled physic gardens white with yarrow behind them, and the river widening to the sea, under a mild bright sky of pale blue with high white cloud",
   "mood": "Half the coast's physic is grown, dried and priced here. Clean daylight on brick, brass and white flowers."
  },
- "site/brockton": {
+ "site/bosvern": {
   "shot": "below",
   "subject": "a small hill town of grey stone and slate on a steep green ridge, an ancient paved road climbing to it in long worn slab steps between old stone pillars, with a round-arched gate at the top, a carved stone badger over the arch, and washing blowing from a window in the wall",
   "setting": "with sheep on the slopes and higher bare hills behind, under a fresh spring sky of bright blue with big white clouds and moving sun",
   "mood": "The king's own badge is over the gate, and the town does well enough without him. Fresh wind and moving sunlight."
  },
- "site/kettlepool": {
+ "site/vindar": {
   "shot": "close",
   "subject": "a dented war helmet with a thin gold crown round its brow, set out for sale among black iron kettles, pans and old boots on a rough market stall of planks",
   "setting": "in the empty market place of a low stone town beside a black still lake, with ash blowing along the ground and burnt black hills all round the water, under a smoke-brown sky with a dull orange sun",
   "mood": "A dead king's helmet, priced with the kettles. Dull orange light through drifting ash."
  },
- "site/widowgate": {
+ "site/ostrel": {
   "shot": "wide",
   "subject": "a huge dead oak tree, bare and silver-grey, standing inside a fence of stakes outside a town gate, its trunk bound with iron bands and hung with ribbons and small votive arrows, and a keeper in a brown hood sitting at the fence's wicket with a wooden bowl for pennies",
   "setting": "with the stone gate, the wall and the roofs of a small coastal town behind the tree and a grey sea beyond, under a windy sky of white and blue-grey cloud with gulls",
@@ -203,19 +203,19 @@
   "setting": "in a cobbled yard between grey stone houses, with a garrison watchtower on the bare hill above the roofs and ash-grey waste beyond, under a dull red and slate-grey evening sky",
   "mood": "A warhorse lost at dice, and a garrison going home unpaid. Lamplight in the door, dusk in the yard."
  },
- "site/grimworth": {
+ "site/tolgoss": {
   "shot": "place",
   "subject": "a small town built inside the huge square walls of an ancient shore fort, its thatched and tiled roofs just showing above the old grey ramparts, with the ancient paved road running in through a gateway far too tall for the carts that use it, and bright market awnings inside the arch",
   "setting": "on a low green shore, with a calm sea beyond the far wall and a few oaks at the fort's corner, under a wide summer noon sky of soft blue with high white cloud",
   "mood": "A market town living snug inside somebody else's walls. Warm even light on old grey stone."
  },
- "site/lychbury": {
+ "site/kelvern": {
   "shot": "crowd",
   "subject": "nine families in black cloaks and hoods standing in a close silent row along a churchyard wall, each beside a plain coffin set on trestles, all turned towards the forest road, under and beside the timber roof of the lychgate",
   "setting": "before a town church whose door is barred with planks, with wet slate roofs and an inn lantern behind and a wall of dark forest rising to a mountain notch, under a blue-grey dusk sky with fine rain",
   "mood": "Nine coffins, and a priest expected over the pass last week. Rain, dusk, and one lantern."
  },
- "site/rookmarket": {
+ "site/corsane": {
   "shot": "wide",
   "subject": "an ancient paved road running straight down a town's market street and on into the sea without stopping, its great slabs showing pale under the clear green water and a line of old stone pillars standing out of the waves beyond, with market stalls, gabled houses and a few townsfolk in red and blue hoods",
   "setting": "with rooks along the roof ridges and boats pulled up where the road goes under, under a clean bright morning sky of blue with white gulls and small clouds",
@@ -227,7 +227,7 @@
   "setting": "with herring nets drying on tall racks, turf-roofed timber halls along the shore and elm woods on the headland, under a cool silver morning sky with thin high cloud over a flat bright sea",
   "mood": "Herring by the basket and people by the head, both paid for on the quay. Cool silver light."
  },
- "site/rookbury": {
+ "site/varenth": {
   "shot": "place",
   "subject": "a small walled town among great bare elms loaded with rooks' nests, a cloud of rooks wheeling over its tiled roofs and squat church tower, with a pilgrim road running to its open gate and a carved bishop saint in a niche above the arch",
   "setting": "on a flat coastal plain of ploughed fields, with a strip of pale sea beyond the town, under a late winter sunset sky of smoky orange and grey",

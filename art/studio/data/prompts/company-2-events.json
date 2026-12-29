@@ -1,0 +1,128 @@
+{
+ "event/the-mule-at-the-mill": {
+  "shot": "wide",
+  "subject": "a grey-brown pack mule standing in harness in the middle of a mill yard, its head low over an empty stone trough, and behind it a woman in a black kerchief and a man in a floury grey apron shouting at each other across a millstone",
+  "setting": "before a timber watermill with a still wheel, under a pale grey morning sky with thin high cloud",
+  "mood": "Neglect in the middle of a quarrel. Flat mild morning light."
+ },
+ "event/a-boy-on-the-well": {
+  "shot": "person",
+  "subject": "a thin boy of twelve with a long narrow dirty face, narrow eyes and cropped mouse-brown hair, in a man's brown jerkin far too big for him, sitting on the stone lip of a town well and holding out one open hand",
+  "setting": "in a market square with stalls and awnings to both sides, under a smoky yellow afternoon sky",
+  "mood": "Quick and watchful: he knows what everything costs. Dull yellow town light."
+ },
+ "event/a-bird-on-the-gibbet": {
+  "shot": "below",
+  "subject": "a big black raven perched on the arm of a wooden gibbet, looking down at us with its beak open, and below it the still shape of a hanged man in a ragged grey shirt, turned away",
+  "setting": "on a bare rise above winter fields, under a low storm-grey sky with a yellow break at the horizon",
+  "mood": "Sharp and patient: it is waiting for an answer. Hard grey light."
+ },
+ "event/a-man-with-no-company": {
+  "shot": "close",
+  "subject": "a gaunt unshaven man in a torn dark red quilted coat with one sleeve gone, sitting on a bank with his bare shins in the grass and a dented wide-brimmed iron hat on his knee, looking up at us sideways",
+  "setting": "beside a dirt lane, with a low timber palisade and a thread of smoke far behind under a dull red dusk sky with dark bars of cloud",
+  "mood": "Shifty and worn out: his company went on ahead, he says. Sullen red evening light."
+ },
+ "event/the-lenders-table": {
+  "shot": "pair",
+  "subject": "a thin moneylender in a black gown and a black skullcap sitting at a small table with a brass scale and a shut red book before him, and close behind him a huge bald man in a tight brown leather jerkin standing with his arms folded",
+  "setting": "in a narrow town street between timber houses, under a flat grey noon sky with low cloud",
+  "mood": "Polite and heavy: one of them lends, and the other collects. Flat grey daylight."
+ },
+ "event/the-catchpole": {
+  "shot": "wide",
+  "subject": "a thickset man with a cropped grey head in a boiled leather coat with a brass badge, a coil of rope over one shoulder, leaning on a long pole with an iron loop at its end and looking straight at us",
+  "setting": "before the barred gate of a town gaol in a stone gatehouse, under a grey-blue morning sky with low cloud",
+  "mood": "Businesslike and incurious: he has checked, and you are not wanted. Flat cold morning light."
+ },
+ "event/a-woman-at-the-next-table": {
+  "shot": "close",
+  "subject": "a woman of forty in a grey linen kerchief and a dark cloak sitting at a tavern table with her eyes lowered, her hands folded beside a full pewter cup that she has not touched, and an empty stool pulled out across from her",
+  "setting": "in a dim crowded tavern, the other drinkers blurred brown shapes behind her, lit from one side by a single tallow candle",
+  "mood": "Mild and exact: she has already named her price. Low candlelight."
+ },
+ "event/the-nuns-in-the-barn": {
+  "shot": "crowd",
+  "subject": "six women in undyed grey wool habits and white veils standing in a half circle and singing, and a seventh, an old abbess in a black veil with a long stern pale face, turned round toward us with one hand raised",
+  "setting": "inside a timber barn with hay heaped to both sides, pale gold dawn light falling in through the gaps between the wall planks",
+  "mood": "Upright and unsparing: the office goes on, wherever the house is. Mild gold dawn light."
+ },
+ "event/the-child-at-the-gate": {
+  "shot": "wide",
+  "subject": "a small thin child in a clean undyed linen smock much too big, sitting cross-legged on bare swept earth with an empty wooden bowl before it, looking straight at us",
+  "setting": "before the shut iron-bound gate of an abbey with a small grille in it, under a white fog sky with a pale disc of sun",
+  "mood": "Quiet and wrong: the bowl is clean, and so is everything near it. Cold even fog light."
+ },
+ "event/the-woman-from-the-fen": {
+  "shot": "wide",
+  "subject": "an old woman with long loose grey hair in a shawl of dark green wool standing knee-deep among tall reeds, quite dry, looking straight at us with one hand held out",
+  "setting": "at the edge of still black fen water, under a low fog-white evening sky",
+  "mood": "Still and knowing: she has been waiting. Pale fog light on black water."
+ },
+ "event/fever-in-the-street": {
+  "shot": "wide",
+  "subject": "a tall thin man in a black waxed gown, a black wide-brimmed hat and a long pale leather beak mask, standing beside a two-wheeled handcart covered with a grey cloth, a small brass bell raised in one gloved hand",
+  "setting": "in a narrow town street whose shut doors are marked with chalk crosses, under a sour yellow-grey evening sky",
+  "mood": "Grave and tired: nine doors, one cart. Sour yellow light."
+ },
+ "event/the-tiltyard": {
+  "shot": "wide",
+  "subject": "a spare knight in an old dented steel breastplate and a faded blue surcoat riding a thin grey horse at a wooden post, one long lance lowered, and at the fence a man in a white apron watching with his arms folded",
+  "setting": "in an empty tiltyard of pale sand with a long wooden rail, under a cold clear pale-gold morning sky",
+  "mood": "Proud and threadbare: he hits the post every time, and nobody else is watching. Cold clear morning light."
+ },
+ "event/a-singer-at-the-fire": {
+  "shot": "through",
+  "subject": "a lean man with curling black hair in a parti-coloured hood of faded red and yellow sitting on a stool with a small wooden harp on his knee, his head thrown back in song, seen through a half-open door",
+  "setting": "in a low room lit warm by a hearth fire, with two listeners in brown hoods as dark shapes at one side",
+  "mood": "Bright and shameless: a good tune, and most of it is not true. Warm firelight through a dark doorway."
+ },
+ "event/the-pedlars-cart": {
+  "shot": "wide",
+  "subject": "a small two-wheeled cart tipped onto one side with its broken wheel in the grass, ribbons and small bundles spilling from it, and a small stooped man in a patched russet hood and a faded blue coat sitting on its shaft with a big canvas pack beside him",
+  "setting": "at the side of a hedged lane, under a windy pale blue sky with fast white cloud",
+  "mood": "Cheerful against the odds: selling is walking, and he can walk. Bright windy daylight."
+ },
+ "event/a-girl-in-the-wood": {
+  "shot": "below",
+  "subject": "a wiry young woman with a thick brown plait, in a moss-green hood and a patched brown leather jerkin, sitting astride the low bough of an old oak with a short bow across her knees and looking down at us, and one arrow standing upright in the leaf mould before us",
+  "setting": "in a wood of old oaks and bracken, with a green-gold evening sky bright through the leaves",
+  "mood": "Wary and unapologetic: the next one would not have missed. Low green-gold light."
+ },
+ "event/the-abbey-wall": {
+  "shot": "wide",
+  "subject": "a young woman in an undyed grey wool habit and a slipping white linen veil dropping from the top of a high stone wall, her body upright and her arms spread, a small thick brown book in one hand",
+  "setting": "at the outer side of an abbey wall with an apple tree leaning over it, under a cold pink dawn sky with thin grey cloud",
+  "mood": "Frightened and decided: there is no going back up. Cold dawn light."
+ },
+ "event/the-churchyard": {
+  "shot": "through",
+  "subject": "an old man in a black wool cap and an earth-stained brown coat standing waist-deep in an open grave with a short iron-shod spade in his fists, seen through a gap in a low stone wall, with four more plots pegged out with string beside him",
+  "setting": "in a small churchyard of leaning wooden markers, under a cold slate-blue evening sky with a thin moon",
+  "mood": "Calm and unhurried: the parish has gone, and the work has not. Cool evening light."
+ },
+ "event/the-last-barrel": {
+  "shot": "close",
+  "subject": "a stout red-faced woman in a white linen coif and a brown wool gown with the sleeves pushed up, a hammer raised in her fist before a door with two planks nailed across it, and one big oak barrel standing in the street beside her",
+  "setting": "before a shut alehouse in a village street, under a warm amber evening sky with long clouds",
+  "mood": "Angry and done with it: every nail has a name. Amber evening light."
+ },
+ "event/a-boy-in-good-boots": {
+  "shot": "crowd",
+  "subject": "a boy of fourteen in a fine dark green velvet doublet with a fur collar sitting calmly on the tail of a cart with his wrists bound, and around him four rough men in brown hoods arguing with their arms raised",
+  "setting": "in the weedy yard of a ruined hall, under a cold violet dusk sky with a band of yellow at the horizon",
+  "mood": "Composed among fools: he is the calmest of the five. Cold dusk light."
+ },
+ "event/a-horse-nobody-rides": {
+  "shot": "wide",
+  "subject": "a big heavy-necked black war horse with a white blaze standing saddled in a field of trampled corn, one cut rein hanging, its head high and turned toward us, and far behind it a man in a grey coat sitting in the corn holding his arm",
+  "setting": "under a dull orange evening sky with dark smoke along the horizon",
+  "mood": "Fierce and unclaimed: three men have tried. Low orange light on a black coat."
+ },
+ "event/the-journeymans-fire": {
+  "shot": "close",
+  "subject": "a broad-shouldered young man with a short brown beard in a scorched leather apron over a rolled linen shirt, a smith's hammer with a square iron head raised over a glowing bar that he holds with tongs on a small anvil",
+  "setting": "under a lean-to roof with a small forge fire at one side, lit red from the fire, with a dark blue evening sky beyond",
+  "mood": "Proud and careful: the hammer stops whenever a footstep does. Red forge light."
+ }
+}

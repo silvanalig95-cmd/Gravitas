@@ -90,6 +90,8 @@
 .rv-char .ctraits { display: grid; gap: 7px; } .rv-char .ctrait { display: grid; grid-template-columns: 158px minmax(0, 1fr); gap: 14px; align-items: baseline; } .rv-char .ctrait .trait { justify-self: start; } .rv-char .ctrait > p, .rv-char .ctrait > ul { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.35; }
 .rv-char .trait { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 3px 8px; background: var(--well); border: 1px solid var(--line); color: var(--title); font-size: 15px; cursor: help; flex: none; } .rv .rv-char .trait .ic { font-size: 15px; color: var(--acc); }
 .rv-char .cinv, .rv-char .cfols { display: flex; gap: 14px; flex-wrap: wrap; } .rv-char .named { width: 104px; display: grid; gap: 5px; justify-items: center; text-align: center; align-content: start; }
+.rv-char .cinv.seven { gap: 8px; } .rv-char .cinv.seven .named { width: 92px; }   /* with a Pack Mule there are seven slots: they stay in one row */
+@media (max-height: 960px) { .rv-char h3 { margin: 9px 0 6px; padding-bottom: 3px; } }   /* in a 1600x900 window, gear and followers whose names take two lines made the sheet 23 points too tall: its headings stand closer there */
 .rv-char .named > b { font: 500 13.5px/1.2 'Spectral', serif; color: var(--cc, var(--title)); } .rv-char .named > i { font: 400 8.5px 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); font-style: normal; } .rv-char .named.none b { color: var(--dim); font-style: italic; }
 .rv-char .gslot em { display: none !important; } .rv-char .gslot.empty .ic { font-size: 40px; margin-top: 0; } .rv-char .fslot.empty .ic { font-size: 40px; }
 /* the room of a screen these files do not draw: sheets lie over it all the same */
@@ -167,6 +169,7 @@
 .rv-sheet.shop { width: 1120px; } .shopbody { display: flex; gap: 22px; align-items: flex-start; margin-top: 20px; } .shopbody .offers { flex: 1; min-width: 0; margin: 0; }
 .wcards { display: flex; gap: 16px; flex: none; } .wcard { display: grid; gap: 12px; justify-items: center; } .wcard.off .cw { opacity: .55; } .wcard .buy { width: 216px; display: grid; gap: 6px; text-align: center; } .wcard .buy em { color: var(--bad); font-size: 13.5px; font-style: normal; line-height: 1.25; } .purse { display: grid; gap: 6px; justify-items: end; font-size: 17px; flex: none; color: var(--muted); }
 .offers { display: grid; gap: 10px; margin-top: 20px; }
+.rv-sheet.shop:has(.offers > .offer:nth-child(6)) .offers { gap: 6px; } .rv-sheet.shop:has(.offers > .offer:nth-child(6)) .offer:not(.ware) { padding: 5px 16px; } .rv-sheet.shop:has(.offers > .offer:nth-child(6)) .shopbody { margin-top: 12px; }   /* a service with six offers (a hire beside its five): its rows stand closer, so the sheet still fits a 1920x1080 window */
 .offer { display: flex; gap: 16px; align-items: center; padding: 12px 16px; background: #181b21; border: 1px solid var(--line); } .offer.ware { padding: 0 16px 0 0; } .offer.ware .gear { flex: 1; border: 0; border-left: 3px solid var(--tc, #9aa0aa); background: none; }
 .offer.off .svc, .offer.off .gear, .offer.off > .gives { opacity: .55; }
 .offer .svc .once { font: 400 9.5px 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); border: 1px solid var(--accd); padding: 3px 7px 2px; cursor: help; } .offer.taken .buy em { color: var(--muted); }

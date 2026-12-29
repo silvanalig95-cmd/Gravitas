@@ -15,14 +15,14 @@ const PLACES = {
   "twist": "_If you paid to skip any fight in this land:_ the lord of this land starts the fight with [14] **Guard**\n_If you paid for none:_ the **breaking point** of the lord is [7] **Health** higher, so the lord breaks sooner",
   "names": [
    "Coldbury",
-   "Ravengate",
+   "Ravorn",
    "Wolfmarket",
    "Dunbury",
    "Greygate",
    "Ashbury",
    "Kettlemere",
    "Stonemarket",
-   "Rookmarket",
+   "Corsane",
    "Elderbury"
   ],
   "locations": [

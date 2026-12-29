@@ -36,9 +36,9 @@ const LIVE = { D: null, S: () => null, slots: {} };
 const para = (t, cls) => t ? K.lines(String(t), { tips: false, cls }) : '';   // a text in lines stands as a list, one in sentences as a paragraph (Kit.lines)
 const beside = (cardId, html) => cardId && root.Fight.CARDS[cardId] ? `<div>${K.card({ id: cardId }, LIVE.S(), { tips: false })}</div><div class="side">${html}</div>` : html;
 K.tip.use(spec => { const D = LIVE.D, S = LIVE.S(); if (!D || !spec || typeof spec !== 'object') return null;
-  if (spec.rvGear) { const G = D.gear[spec.rvGear]; if (!G) return null; const slot = LIVE.slots[G.slot] || G.slot, old = S && S.me && S.me.gear[G.slot] && S.me.gear[G.slot] !== G.id ? D.gear[S.me.gear[G.slot]] : null;
-    return beside(spec.card, `<h4>${esc(G.name)}</h4><span class="k">${esc(K.RARITY[G.tier] || '')} gear · ${esc(slot)} slot</span>${para(G.text)}${old ? `<p class="no">It replaces ${esc(old.name)} in your ${esc(slot)} slot.</p>` : ''}${para(G.line, 'foot')}`); }
-  if (spec.rvFollower) { const G = D.followers[spec.rvFollower]; return G ? beside(spec.card, `<h4>${esc(G.name)}</h4><span class="k">Follower</span>${para(G.text)}${para(spec.t)}${para(G.line, 'foot')}`) : null; }
+  if (spec.rvGear) { const G = D.gear[spec.rvGear]; if (!G) return null; const slot = LIVE.slots[G.slot] || G.slot, w = S && S.me && LIVE.swap ? LIVE.swap(G.id) : {}, old = w.old ? D.gear[w.old] : null, moved = w.moved ? D.gear[w.moved] : null, note = S && S.me && LIVE.note ? LIVE.note(G.id) : '';
+    return beside(spec.card, `<h4>${esc(G.name)}</h4><span class="k">${esc(K.RARITY[G.tier] || '')} gear · ${esc(slot)} slot</span>${para(G.text)}${moved ? `<p class="no">${esc(moved.name)} goes to the Mule${old ? `, and ${esc(old.name)} is left behind` : ''}.</p>` : old ? `<p class="no">It replaces ${esc(old.name)} in your ${esc(slot)} slot.</p>` : ''}${para(note)}${para(G.line, 'foot')}`); }
+  if (spec.rvFollower) { const G = D.followers[spec.rvFollower]; return G ? beside(spec.card, `<h4>${esc(G.name)}</h4><span class="k">Follower</span>${para(G.text)}${para(spec.t)}${para(S && S.me && LIVE.note && S.me.followers.includes(G.id) ? LIVE.note(G.id) : '')}${para(G.line, 'foot')}`) : null; }
   if (spec.rvTrait) { const G = D.traits[spec.rvTrait]; return G ? beside(spec.card, `<h4>${ic('trait')}${esc(G.name)}</h4><span class="k">Trait</span>${para(G.text)}${para(spec.t)}${para(G.line, 'foot')}`) : null; }
   if (spec.rvSchool) { const G = D.schools[spec.rvSchool]; return G ? `<h4>${ic(schoolIc(spec.rvSchool))}${esc(G.name)}</h4><span class="k">School</span>${para(spec.t)}${para(G.line)}${para(G.plays)}${para(G.beats, 'foot')}` : null; }
   if (spec.rvFoe) { const G = D.foes[spec.rvFoe]; return G ? `<h4>${ic('fight')}${esc(G.name)}</h4><span class="k">A fight</span>${[].concat(spec.t || []).map(t => para(t)).join('')}${para(G.line, 'foot')}` : null; }
@@ -51,7 +51,7 @@ function start(el, opts) {
   const mapEl = doc.createElement('div'); mapEl.className = 'rv-map'; mapEl.style.display = 'none'; el.appendChild(mapEl);   // the map lies under every other screen
   const rv = doc.createElement('div'); rv.className = 'rv'; el.appendChild(rv);
   K.config({ art: opts.art, state: () => S }); if (D.glossary && K.learn) K.learn(D.glossary);   // the words of the game, so that every term explains itself
-  LIVE.D = D; LIVE.S = () => S; LIVE.slots = R.SLOTS;
+  LIVE.D = D; LIVE.S = () => S; LIVE.slots = R.SLOTS; LIVE.swap = id => R.swapOf(S, id); LIVE.note = id => R.company.note(S, id);
   const fig = (id, mul, o) => K.figure(id, mul, o);
   const gl = key => K.gloss(key) ? key : null;   // a word explains itself where the glossary holds it
   const cardsOf = G => [].concat(G.card || [], G.cards || []).filter(id => X.CARDS[id]);
@@ -120,7 +120,7 @@ function start(el, opts) {
   // favour with a realm, up or down; what a promise gives when it is kept, and what it costs when it is broken
   const rivalsHurt = v => v.favours.slice(1).filter(x => x.n), favTile = (n, name, text, label) => box(`v k-attr${n < 0 ? ' bad' : ''}`, `${ic('favour')}<b>${n ? sg0(n) : '0'}</b>`, label || 'Favour', { h: `Favour with ${name}`, t: text, words: gl('favour') ? ['favour'] : undefined }), sg0 = n => K.signed(n);
   const keptTiles = v => (v.coin ? tile({ k: 'coin', n: v.coin, text: `You gain ${v.coin} coin.` }) : '') + (v.pays ? backTile(v.tier, `${v.rarity} card`, v.says.reward) : box('i', ic('remove'), 'A Promise leaves', { h: 'A Promise', t: v.says.reward })) + (v.realm ? favTile(v.favours[0].n, v.realm.name, v.favours[0].n ? `Your favour with ${v.realm.name} rises by 1.` : `Your favour with ${v.realm.name} is already ${K.signed(v.favours[0].now)}.`) : '') + (rivalsHurt(v).length ? favTile(-1, 'the rivals of ' + v.realm.name, rivalsHurt(v).map(x => `Your favour with ${x.name} falls by 1.`), 'Rivals’ favour') : '');
-  // the same as words, where the names of the realms must be read: “Favour with the Kingdom of Sorrowric +1”
+  // the same as words, where the names of the realms must be read: “Favour with the Kingdom of Sevar +1”
   const favWord = (x, t) => `<span class="term"${K.tip({ h: `Favour with ${x.name}`, k: 'Favour', t, words: gl('favour') ? ['favour'] : undefined })}>${ic('favour')} Favour with ${esc(x.name)} <b class="fav${x.n > 0 ? ' up' : x.n < 0 ? ' down' : ''}">${x.n ? K.signed(x.n) : `stays at ${K.signed(x.now)}`}</b></span>`;
   const brokenTiles = v => cardTile(R.ERRANDS.broken, false, { bad: true, t: 'A Promise in your deck becomes a Broken Oath.' }) + (v.realm ? favTile(-1, v.realm.name, `Your favour with ${v.realm.name} falls by 1.`) : '');
   function tiles(items) { return (items || []).map(tile).join(''); }
@@ -142,7 +142,7 @@ function start(el, opts) {
         case 'card': return cardTile(o.id, o.up, { tag: 'Added' });
         case 'burden': return cardTile(o.id, false, { n: o.n, bad: true, tag: 'Added' });
         case 'mended': case 'lost': return cardTile(o.id, o.up, { tag: 'Removed', dim: true, t: `${name(o.id)} is removed from your deck.` });
-        case 'left': return cardTile(o.id, o.up, { tag: 'Left here', dim: true, t: `${name(o.id)} is no longer in your deck.` });
+        case 'left': return D.followers[o.id] ? followerTile(o.id, { tag: 'Left you', dim: true }) : cardTile(o.id, o.up, { tag: 'Left here', dim: true, t: `${name(o.id)} is no longer in your deck.` });
         case 'upgraded': return cardTile(o.id, true, { tag: 'Upgraded' });
         case 'held': return cardTile(o.id, o.up, { tag: 'Held', t: `${name(o.id)} is Held from now on.` });
         case 'gear': return gearTile(o.id);
@@ -174,24 +174,24 @@ function start(el, opts) {
   const statsRow = (m, b, deck) => `<div class="stats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}.${deck ? ' Select this to see every card.' : ''}` }, deck ? 'deck' : null)}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>`;
   const journalBtn = () => { const n = heldNow().length; return K.btn(`Journal${n ? ` <b class="n">${n}</b>` : ''} <span class="key">J</span>`, { quiet: true, attrs: 'data-do="journal"' }); };
   function side() { const m = S.me, b = R.burdens(S).length, cap = m.followers.length + Math.max(0, R.room(S));
-    return `<aside class="rv-side"><div class="whoami">${fig(m.fig, 1)}<div class="meinfo"><div class="t-name who">${nameOf(m)}</div><div class="t-label">Schools</div><div class="schools">${m.schools.map(schoolBadge).join('')}</div></div></div>
+    return `<aside class="rv-side"><div class="whoami">${fig(m.fig, 1, { of: 'hero/' + m.hero })}<div class="meinfo"><div class="t-name who">${nameOf(m)}</div><div class="t-label">Schools</div><div class="schools">${m.schools.map(schoolBadge).join('')}</div></div></div>
       ${healthRow(m)}<div class="scroll">
       ${nerveRow(m)}
       ${statsRow(m, b, true)}
       <h3>Attributes</h3><div class="attrs">${Object.keys(R.ATTRS).map(a => `<span class="attr"${K.tip(attrTip(a))}>${ic(a)}<i>${esc(attrName(a).slice(0, 3))}</i><b>${m.attr[a] || 0}</b></span>`).join('')}</div>
       ${m.traits.length ? `<h3>Traits</h3><div class="traits">${m.traits.map(t => { const G = D.traits[t] || { name: t }, c = cardsOf(G)[0]; return `<span class="trait"${K.tip(Object.assign({ rvTrait: t }, c ? { card: c } : null))}>${ic('trait')}${esc(G.name)}</span>`; }).join('')}</div>` : ''}
-      <h3>Gear</h3><div class="inv">${Object.keys(R.SLOTS).map(s => gearSlot(s)).join('')}</div>
+      <h3>Gear</h3><div class="inv">${R.slotsOf(S).map(s => gearSlot(s)).join('')}</div>
       <h3>Followers<span>${m.followers.length} of ${cap}</span></h3><div class="fols">${Array.from({ length: Math.max(cap, 1) }, (_, i) => followerSlot(m.followers[i])).join('')}</div></div>
       <div class="foot">${K.btn('Character <span class="key">C</span>', { quiet: true, attrs: 'data-do="character"' })}${S.map ? journalBtn() : ''}${K.btn('Menu', { quiet: true, attrs: 'data-do="menu"' })}</div></aside>`; }
   // the character as a sheet of its own: the same things as the panel, larger and with their names, to lay over any screen (a fight included)
   function characterSheet(still) { const m = S.me, b = R.burdens(S).length, cap = m.followers.length + Math.max(0, R.room(S));
     const school = s => { const C = D.schools[s] || { name: s }; return `<div class="sch">${schoolBadge(s)}<div><b>${esc(C.name)}</b><span>${esc(C.line || '')}</span></div></div>`; };
     const trait = t => { const G = D.traits[t] || { name: t }, c = cardsOf(G)[0]; return `<div class="ctrait"><span class="trait"${K.tip(Object.assign({ rvTrait: t }, c ? { card: c } : null))}>${ic('trait')}${esc(G.name)}</span>${K.lines(G.text || '', { tips: false })}</div>`; };
-    return K.sheet({ title: esc(m.name), sub: 'Your character', style: 'width:1080px', body: `<div class="rv-char"><div class="cleft">${fig(m.fig, 2)}${healthRow(m)}${nerveRow(m)}${statsRow(m, b, !still)}</div>
+    return K.sheet({ title: esc(m.name), sub: 'Your character', style: 'width:1080px', body: `<div class="rv-char"><div class="cleft">${fig(m.fig, 2, { of: 'hero/' + m.hero })}${healthRow(m)}${nerveRow(m)}${statsRow(m, b, !still)}</div>
       <div class="cright"><h3>Schools</h3><div class="cschools">${m.schools.map(school).join('')}</div>
         <h3>Attributes</h3><div class="attrs">${Object.keys(R.ATTRS).map(a => `<span class="attr"${K.tip(attrTip(a))}>${ic(a)}<i>${esc(attrName(a))}</i><b>${m.attr[a] || 0}</b></span>`).join('')}</div>
         ${m.traits.length ? `<h3>Traits</h3><div class="ctraits">${m.traits.map(trait).join('')}</div>` : ''}
-        <h3>Gear</h3><div class="cinv">${Object.keys(R.SLOTS).map(s => gearSlot(s, 104, true)).join('')}</div>
+        <h3>Gear</h3><div class="cinv${R.slotsOf(S).length > 6 ? ' seven' : ''}">${R.slotsOf(S).map((s, i, l) => gearSlot(s, l.length > 6 ? 88 : 104, true)).join('')}</div>
         <h3>Followers<span>${m.followers.length} of ${cap}</span></h3><div class="cfols">${Array.from({ length: Math.max(cap, 1) }, (_, i) => followerSlot(m.followers[i], 104, true)).join('')}</div></div></div>` }); }
 
   // ------------------------------------------------------------------------------------------------ the map: the main screen of a run
@@ -207,6 +207,7 @@ function start(el, opts) {
     if (!mapView || mapW !== W) { dropMap(); mapW = W; mapEl.style.display = ''; const A2 = W.fake && root.MapFake ? root.MapFake : root.World || {};
       mapView = root.MapView.mount(mapEl, { W, at: S.map.at, biomes: A2.BIOMES, sea: A2.SEA, grades: R.D.land.GRADE_TEXT.map(t => t.replace(/^\w+ land\. /, '')), know: s => S && S.map ? R.know(S, s.id) : 0, describe, status, errands: marks, cover: () => { const b = rv.querySelector('.rv-strip'), m = mapEl.getBoundingClientRect(), c = b && b.getBoundingClientRect(); return c ? [c.right - m.left, c.bottom - m.top] : null; }, onTravel, pick: planPick, onCamp: () => { if (mapFree() && !R.campOff(S)) act('camp'); } }); mapSig = sigOf(); }
     if (!mapView.dress) mapView.dress = dressPanel;
+    if (!mapView.days) mapView.days = e => R.daysOf(S, e);   // the days a way takes this character (a mount, a guide: run.js, “the company”)
     if (!mapView.state) { mapView.state = s => S && S.map && S.map.done[s.id] ? (R.returnOf(S, s.id) || {}).state || '' : ''; mapWon = -1; }   // what has become of the sites you have dealt with (MAP.md, "Coming back")
     if (mapWon !== (S.map.won | 0)) { mapWon = S.map.won | 0; mapSig = ''; }                                                                // towns, services and enemies that ran change with the fights you win
     mapEl.style.visibility = ''; const sig = sigOf(), at = S.map.at;
@@ -327,7 +328,7 @@ function start(el, opts) {
     return `<p class="rvm-day"><b>Day ${S.map.day}.</b> <span class="term"${K.tip(strongTip())}>${esc(T.text)}</span></p>${L ? `<p class="rvm-land">You stand in <b>${esc(L.name)}</b>.</p>${landState(st)}` : ''}${again}`; }
   // The character while the map is open: a strip in the corner of the map. The whole sheet opens with C, or from the portrait.
   function strip() { const m = S.me, b = R.burdens(S).length, st = R.standing(S), L = st && st.land, law = L && L.law, P = L && D.places[L.kind];
-    return `<div class="rv-strip"><button type="button" class="sface" data-do="character"${K.tip({ h: m.name, k: 'Your character', t: 'Select this, or press C, to see your attributes, your gear, and your followers.' })}>${fig(m.fig, .5)}</button>
+    return `<div class="rv-strip"><button type="button" class="sface" data-do="character"${K.tip({ h: m.name, k: 'Your character', t: 'Select this, or press C, to see your attributes, your gear, and your followers.' })}>${fig(m.fig, .5, { of: 'hero/' + m.hero })}</button>
       <div class="swho"><div class="sname"><span class="t-name">${nameOf(m)}</span><span class="schools">${m.schools.map(schoolBadge).join('')}</span></div>${healthRow(m)}${nerveRow(m)}</div>
       <div class="sstats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}. Select this to see every card.` }, 'deck')}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>
       ${law && law.name ? `<div class="slaw"><span class="t-label">The law of this land</span><b class="term"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${esc(law.name)}</b><i>${esc(L.name)}</i></div>` : ''}
@@ -487,11 +488,11 @@ function start(el, opts) {
       const won = S.map.busy && S.map.busy.lord ? backdrop('screen/victory') : ''; if (won) h = h.replace('<div class="rv-veil">', () => '<div class="rv-veil backed">' + won);
       return h; }; }
   // a piece of gear laid out in full: where it is taken or bought
-  function gearCard(id, foot) { const G = D.gear[id], old = S.me.gear[G.slot], c = cardsOf(G)[0], O = old && old !== id ? D.gear[old] : null;
+  function gearCard(id, foot) { const G = D.gear[id], w = R.swapOf(S, id), old = w.old, c = cardsOf(G)[0], O = old && old !== id ? D.gear[old] : null, M = w.moved ? D.gear[w.moved] : null;
     return `<div class="gear r${G.tier}">${K.tile('gear', id, { size: 96 })}<div class="gbody"><div class="t-label">${esc(K.RARITY[G.tier] || '')} · ${esc(R.SLOTS[G.slot] || G.slot)} slot</div><h4>${esc(G.name)}</h4>${K.lines(G.text || '')}${G.line ? `<p class="fl">${esc(G.line)}</p>` : ''}
-      ${c ? `<div class="brings">${K.mini({ id: c })}</div>` : ''}${O ? `<p class="swap">It replaces <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> in your ${esc(R.SLOTS[G.slot] || G.slot)} slot.</p>` : ''}</div>${foot || ''}</div>`; }
+      ${c ? `<div class="brings">${K.mini({ id: c })}</div>` : ''}${M ? `<p class="swap"><span class="thing r${M.tier || 0}"${K.tip(gearSpec(w.moved))}>${esc(M.name)}</span> goes to the Mule${O ? `, and <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> is left behind` : ''}.</p>` : O ? `<p class="swap">It replaces <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> in your ${esc(R.SLOTS[G.slot] || G.slot)} slot.</p>` : ''}</div>${foot || ''}</div>`; }
   // where your favour changes the price, the usual price stands struck through beside it
-  const favourPrice = o => { const f = S.map && R.favourOf(S, S.modal && S.modal.town ? S.modal.town.site : S.map.at); return `<b class="term${o.price > o.usual ? ' bad' : ' good'}"${f ? K.tip(favourTip(f)) : ''}>${o.price}</b>`; };
+  const favourPrice = o => { const f = S.map && R.favourOf(S, S.modal && S.modal.town ? S.modal.town.site : S.map.at); return `<b class="term${o.price > o.usual ? ' bad' : ' good'}"${o.why ? K.tip({ h: 'This price', k: 'Price', t: o.why.split('\n').concat(f && (f.good || f.bad) ? [f.now] : []) }) : f ? K.tip(favourTip(f)) : ''}>${o.price}</b>`; };
   function offer(o, j) { const price = o.fare ? esc(o.fare) : o.price ? `${ic('coin', 'k-coin')} ${o.usual ? `<s>${o.usual}</s> ${favourPrice(o)}` : `<b>${o.price}</b>`} coin` : 'No cost', buy = label => `<div class="buy"><span class="price">${price}</span>${K.btn(label, { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em>${esc(o.off)}</em>` : ''}</div>`;
     if (o.ware === 'card') return `<div class="wcard${o.off ? ' off' : ''}">${K.card({ id: o.id, up: o.up }, S)}${buy('Buy')}</div>`;
     if (o.ware === 'gear') return `<div class="offer ware${o.off ? ' off' : ''}">${gearCard(o.id, '')}${buy('Buy')}</div>`;

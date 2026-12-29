@@ -219,3 +219,13 @@ The first playtest of Stance, Falters and Stays (`play/game/EFFECTS.md`), the Bo
 - `?try=wulfrun&hero=boundswalker&lvl=3&add=lo_high,lo_low,lo_plough,lo_recover,lo_door` (Falters, and Stays until 2 Guard cards)
 
 On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswalker&lvl=1&add=…&go=1`.
+
+## The second company on the screens (run-view.js, map-view.js)
+
+- **Seven slots.** With The Pack Mule there is a seventh slot, “Mule”. The panel and the character sheet list the slots that are there (`Run.slotsOf`); on the sheet seven slots are drawn a little smaller so that they stay in one row (`.cinv.seven`).
+- **What a new piece does to the old ones.** The line under a piece on offer and in its hover text comes from `Run.swapOf`: “It replaces X”, or, with a Mule, “X goes to the Mule, and Y is left behind”.
+- **A note of the run under a hover text.** A follower with you and a piece you carry show one line on where they stand: fights until the wage, places entered, upgrades done (`Run.company.note`).
+- **A price that is not the usual one** is struck through with the usual price beside it, as favour does it; its hover text names each thing that moves it.
+- **A follower who left** stands in the list of what happened with the mark “Left you”.
+- **Days of a way.** The map panel and the map show the days a way takes this character (`mapView.days = e => Run.daysOf(S, e)`), so a mount or a guide is seen before the way is chosen.
+- **A service with six offers** draws its rows closer (`.rv-sheet.shop:has(.offers > .offer:nth-child(6))`), so the sheet fits a 1920x1080 window; at 1600x900 it scrolls, as a service with five offers and a choice of cards already did.

@@ -63,7 +63,7 @@ Two steps, kept apart:
   realms, and the sites that are fixed by the geography (`town`, `crossing`, `lord`, with their names). Every other site has `kind: null`.
   It may take as long as it needs; it runs when we make the map, not when a run starts. `node play/game/make-world.js <seed>` writes `G` in
   a compact form to `play/game/data/world-map.js` (browser global `GravitasMap`), and `World.load(baked)` gives `G` back. What is written by
-  hand on top of the generator (names, the lords with a seat of their own, the people and the rivals of realms, the grades of the lands, and the
+  hand on top of the generator (names of sites, lands, realms, rulers, rivers and lakes, as `design/world/renames.json` lists them; the lords with a seat of their own, the people and the rivals of realms, the grades of the lands, and the
   places where a run may begin) stands in `HAND` in make-world.js by the seed, so that a new bake of the same seed gives the same map. All of it is
   written by name, never by number, so that it still fits when sites are placed or numbered anew, and a name that is not on the map stops the
   bake. It changes no id, no place, no way, and no distance (world.test.js checks that). The game loads
@@ -145,16 +145,16 @@ the seat of a lord, 3 kinds of land or more within 8 moves, and of these the one
 
 | land | realm | town |
 |---|---|---|
-| the Lych Mile | the Kingdom of Brockmere | Brockton, 1 day |
-| Saint Edmund’s Way | the Kingdom of Sorrowric, beside the Reaver Coast | Orranden, 1 day |
+| the Lych Mile | the Kingdom of Hendreth | Bosvern, 1 day |
+| Saint Edran’s Way | the Kingdom of Sevar, beside the Reaver Coast | Orranden, 1 day |
 | Hazel Chase | the Realm of Aldricmark | Sableby, 1 day |
-| Saint Wystan’s Way | the Kingdom of Sorrowric | Larkwell, 1 day |
+| Saint Velian’s Way | the Kingdom of Sevar | Larkwell, 1 day |
 | Saint Cuthred’s Mile | the Realm of Aldricmark | Widowick, 1 day |
-| the Ravengate Liberty | the Yarrowmark March | Crosscroft, 1 day |
+| the Ravorn Liberty | the Varsk March | Uldar, 1 day |
 | the Boar Street | the Barrow Realm | Hollowness, 2 days |
-| the Lychbridge Shire | the League of Lychbridge | Greycombe, 1 day |
-| Greymouth Fields | the See of Greymouth | Greymouth, 1 day |
-| Ormbrook Fields | the Kingdom of Sorrowric, the north-east | Nethercross, 1 day |
+| the Valosse Shire | the League of Valosse | Pontane, 1 day |
+| Thessane Fields | the See of Thessane | Thessane, 1 day |
+| Ormbrook Fields | the Kingdom of Sevar, the north-east | Dunmar, 1 day |
 
 The title offers 3 of them, of 3 realms, new ones each time, beside "Leave it to chance", which is chosen until the player chooses otherwise. From every
 one of them the first 10 moves offer 7 fights or more without entering a harder land.
@@ -253,12 +253,12 @@ at a site of its own role.
 
 | realm | its people |
 |---|---|
-| the Kingdom of Sorrowric | the Toll-Men, the Bailiff's Men, the Tax Farmer, the Men-at-Arms, the Crossbowmen, the Starved Deserter |
-| the League of Lychbridge | the Toll-Men, the Bailiff's Men, the Knife-Man, the Cutpurses, the Black Fletcher |
-| the Yarrowmark March | the Sergeant, the Levy, the Starved Deserter, the Crossbowmen |
+| the Kingdom of Sevar | the Toll-Men, the Bailiff's Men, the Tax Farmer, the Men-at-Arms, the Crossbowmen, the Starved Deserter |
+| the League of Valosse | the Toll-Men, the Bailiff's Men, the Knife-Man, the Cutpurses, the Black Fletcher |
+| the Varsk March | the Sergeant, the Levy, the Starved Deserter, the Crossbowmen |
 | the Realm of Aldricmark | the Lost Soldier, the Pit Fighter, the Men-at-Arms, the Poacher, the Footpad |
-| the Kingdom of Brockmere | the Flagellants, the Hanged Men, the Resurrection Men, the Mad Hermit, the Starved Deserter |
-| the See of Greymouth | the Flagellants, the Grey Sister, the Preacher, the Relic-Thief, the Men-at-Arms |
+| the Kingdom of Hendreth | the Flagellants, the Hanged Men, the Resurrection Men, the Mad Hermit, the Starved Deserter |
+| the See of Thessane | the Flagellants, the Grey Sister, the Preacher, the Relic-Thief, the Men-at-Arms |
 | the Barrow Realm | the Barrow-Wight, the Hanged Men, the Grave-Bride, the Drowned, the Fen Lights |
 | the Reaver Coast | the Reavers, the Toll-Men, the Starved Deserter, the Knife-Man |
 
@@ -291,8 +291,8 @@ hold at most 3.
   yielded, you give the errand up, or you keep what you found): A Promise becomes a Broken Oath, and Favour −1.
 - **Favour** with a realm runs from −3 to +3. From +2, services in its towns cost 15% less and its boards hold 1 more errand. From −2,
   services cost 25% more, and a board holds 1 errand without coin and without a card (`amends`), which is the way back.
-- **Rivals.** Six pairs of realms pull against each other (`HAND.rivals` in make-world.js, after appendix B1 of LORE.md): Sorrowric with
-  Yarrowmark, Aldricmark, and the Reaver Coast; the See of Greymouth with Brockmere, the League, and the Barrow Realm. When your Favour with a
+- **Rivals.** Six pairs of realms pull against each other (`HAND.rivals` in make-world.js, after appendix B1 of LORE.md): Sevar with
+  Varsk, Aldricmark, and the Reaver Coast; the See of Thessane with Hendreth, the League, and the Barrow Realm. When your Favour with a
   realm rises by a kept promise, your Favour with each of its rivals falls by 1, but never below −1 in this way (`FAVOUR.rival`). Only a broken
   promise goes lower, and it pleases no rival. Where your Favour is already +3 it does not rise, and no rival is hurt.
 - What a promise does to your Favour is said before you take it (`errandView().favours`: on the board, and on the errand's own sheet), in the
@@ -402,3 +402,7 @@ without the kit.
 | painter | `play/game/ui/map-view.js`, `play/game/ui/map-roads.js`, `play/game/ui/map-view.css`, `play/game/dev-map.html` |
 | content dealer | `play/game/land.js`, `play/game/land.test.js` |
 | run rules and screens | `play/game/run.js`, `play/game/ui/run-view.*`, `play/game/run.test.js` (after the generator and the dealer exist) |
+
+## The company on the map (run.js: “the company”)
+
+Followers and gear of the second round change the map rules at fixed places, each through one small function: the days of a way (`daysOf`: The Destrier on a long way, The Poacher’s Daughter and the Fen Pattens on a path, a ford or a pass, The Pale Horse and The Restless Boots on every way), what is known of the sites ahead (`KNOW.carried`: The Raven, the Road-Book), tolls (`coToll`: the Leper’s Clapper, the Pilgrim’s Weeds), camp (`coNoCamp`: The Restless Boots; `coNight`: The Sexton; `kit.camp`: The Alewife, the Traveller’s Cloak; `kit.lure`: the Strongbox), the first visit to a village, a town or a city (`coTown`: The Gutter Boy, The Red Ledger), doors (`kit.doors`: The Runaway Novice), errands (`coKept`, `coSlack`: The Gleeman, the Courier’s Satchel), and the prices of services (`coPrice`, `coShut`). The fields they read are listed in WORLD.md under “The second company”.
