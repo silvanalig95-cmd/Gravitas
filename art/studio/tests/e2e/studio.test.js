@@ -607,7 +607,7 @@ test('pictures painted from an older prompt say so, and a group paints these aga
   const seeds = [records()[a].seed, records()[b].seed], had = [fs.readFileSync(final(a)), fs.readFileSync(final(b))];
   await again.click();
   await page.locator('#ask:not([hidden])').waitFor();
-  assert.match(await page.locator('#askBody').innerText(), /^2 pictures of this group were painted from a prompt that has changed since, or in a shape their class no longer has\. Each of them is moved to the removed folder and painted again from the prompt as it is now\. The new picture takes the same place\./);
+  assert.match(await page.locator('#askBody').innerText(), /^2 pictures of this group were painted from a prompt that has changed since\. Each of them is moved to the removed folder and painted again from the prompt as it is now\. The new picture takes the same place\./);
   assert.match(await page.locator('#askBody').innerText(), /Nothing is erased: the old pictures stay in art\/originals\/removed on this computer\.\s+2 pictures at a second each take about a minute\./);
   await page.locator('#askYes').click();
   await answer(/^2 pictures were moved to the removed folder\. New ones from the prompts as they are now are in the waiting line\.$/);

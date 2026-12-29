@@ -254,7 +254,7 @@ public class ShotStrengthAndChangedTests
         await run.UntilIdle();
         long strike = Seeds.First(Strike), guard = Seeds.First(Guard);
         Assert.All(run.State()["assets"]!.AsObject(), p => Assert.Null(p.Value!["x"]));
-        Assert.Equal("Nothing was added to the waiting line: no picture of this group was painted from an older prompt or in an older shape.", run.Studio.PaintChanged("cards-common").Message);
+        Assert.Equal("Nothing was added to the waiting line: no picture of this group was painted from an older prompt.", run.Studio.PaintChanged("cards-common").Message);
         byte[] guardPicture = File.ReadAllBytes(run.Repo.Layout.FinalFile(Guard)), strikePicture = File.ReadAllBytes(run.Repo.Layout.FinalFile(Strike));
 
         // The prompts of two cards arrive rewritten with the sync: one in its text, one in its kind of picture only.

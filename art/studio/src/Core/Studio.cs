@@ -116,6 +116,7 @@ public sealed partial class Studio : IAsyncDisposable
     /// r      "Paint one more picture of each" reaches it: it has a picture, may have more, and has a prompt
     /// c      pictures to choose from
     /// x      how many of its pictures should be painted again: the prompt has changed since, or the class has another shape now
+    /// xs     how many of those are marked for the shape alone: their prompt is as it was when they were painted
     /// pc     how many of its pictures were painted from a prompt that has changed since
     /// sh     one of its pictures was painted in the old shape of its class
     /// m      how many of its pictures can be made again from their originals: without loss, at the size the class keeps now
@@ -162,6 +163,7 @@ public sealed partial class Studio : IAsyncDisposable
                     if (RoomFor(a, f) > 0) row["r"] = 1;
                     List<(int Number, Standing Is)> stand = StandingOf(a, f);
                     if (ProblemOf(a) == null && stand.Count(p => p.Is.Repaint) is > 0 and int again) row["x"] = again;
+                    if (ProblemOf(a) == null && stand.Count(p => p.Is.ShapeOnly) is > 0 and int shaped) row["xs"] = shaped;
                     if (stand.Count(p => p.Is.PromptChanged) is > 0 and int older) row["pc"] = older;
                     if (stand.Any(p => p.Is.OldShape)) row["sh"] = 1;
                     if (stand.Count(p => p.Is.CanRemake) is > 0 and int sharper) row["m"] = sharper;
@@ -357,6 +359,8 @@ public sealed partial class Studio : IAsyncDisposable
     {
         /// <summary>It should be painted again: only a new painting has the new prompt or the new shape.</summary>
         public bool Repaint => PromptChanged || OldShape;
+        /// <summary>Its prompt is as it was; only the shape of its class has changed. The game cuts it to fit, so it needs no new painting.</summary>
+        public bool ShapeOnly => OldShape && !PromptChanged;
 
         /// <summary>It can be made again from its original, without painting.</summary>
         public bool CanRemake => Stale && HasOriginal;
@@ -414,11 +418,12 @@ public sealed partial class Studio : IAsyncDisposable
     }
 
     /// <summary>
-    /// The pictures of an asset that should be painted again: painted from a prompt that has changed since, or in a
-    /// shape the class no longer has. An asset whose prompt cannot be sent has none: it could not be painted again.
+    /// The pictures of an asset that were painted from a prompt that has changed since; with <paramref name="shapes"/>,
+    /// those whose prompt is as it was and that are in a shape the class no longer has. The two never overlap.
+    /// An asset whose prompt cannot be sent has none: it could not be painted again.
     /// </summary>
-    private List<int> Changed(Asset asset, Library.Files files) =>
-        ProblemOf(asset) != null ? [] : StandingOf(asset, files).Where(p => p.Is.Repaint).Select(p => p.Number).ToList();
+    private List<int> Changed(Asset asset, Library.Files files, bool shapes) =>
+        ProblemOf(asset) != null ? [] : StandingOf(asset, files).Where(p => shapes ? p.Is.ShapeOnly : p.Is.PromptChanged).Select(p => p.Number).ToList();
 
     /// <summary>A picture's record names another style strength than the one that holds now.</summary>
     private bool OtherStrength(JsonObject? record) =>
@@ -554,9 +559,11 @@ public sealed partial class Studio : IAsyncDisposable
     /// <summary>
     /// "Paint these again", for one group: every picture of it that was painted from a prompt that has changed since
     /// goes to the removed folder, and a new one from the prompt as it is now joins the waiting line. It takes the
-    /// same place. Pictures whose prompt is as it was are not touched.
+    /// same place. Pictures whose prompt is as it was are not touched, whatever their shape.
+    /// "Paint the old shapes again" is the same with <paramref name="shapes"/>, for the pictures whose prompt is as it was
+    /// and that are in a shape their class no longer has. The game cuts those to fit, so nobody has to paint them again.
     /// </summary>
-    public Said PaintChanged(string? group)
+    public Said PaintChanged(string? group, bool shapes = false)
     {
         lock (gate)
         {
@@ -565,7 +572,7 @@ public sealed partial class Studio : IAsyncDisposable
             foreach (Asset asset in data.Assets.Where(a => group == null || a.Group == group))
             {
                 Library.Files files = library.Of(asset.Id);
-                foreach (int number in Changed(asset, files))
+                foreach (int number in Changed(asset, files, shapes))
                 {
                     int place = number;
                     if (!Files(() => library.Delete(asset, place, promote: false), "").Ok) { failed++; continue; }
@@ -577,7 +584,7 @@ public sealed partial class Studio : IAsyncDisposable
             }
             BeginAnew();
             string not = failed == 0 ? "" : failed == 1 ? " 1 picture could not be moved and was left as it is." : $" {failed} pictures could not be moved and were left as they are.";
-            return new Said(failed == 0, (added == 0 ? "Nothing was added to the waiting line: no picture of this group was painted from an older prompt or in an older shape."
+            return new Said(failed == 0, (added == 0 ? shapes ? "Nothing was added to the waiting line: no picture of this group is in an older shape with its prompt as it was." : "Nothing was added to the waiting line: no picture of this group was painted from an older prompt."
                 : added == 1 ? "1 picture was moved to the removed folder. A new one from the prompt as it is now is in the waiting line."
                 : $"{added} pictures were moved to the removed folder. New ones from the prompts as they are now are in the waiting line.") + not);
         }

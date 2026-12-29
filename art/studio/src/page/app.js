@@ -18,7 +18,7 @@ const SHOWN = {
 const STATE_WORD = { finished: 'finished', missing: 'missing', waiting: 'waiting', painting: 'being painted', noprompt: 'no prompt yet' };
 // The filters of a group. "one" is offered where a thing may have several pictures; "changed" and "strength" where they find something.
 const FILTERS = [['all', 'All'], ['missing', 'Missing'], ['finished', 'Finished'], ['new', 'New since I last looked'],
-  ['one', 'With one picture only'], ['changed', 'Prompt changed since painted'], ['strength', 'Painted at another strength']];
+  ['one', 'With one picture only'], ['changed', 'Prompt changed since painted'], ['shape', 'Painted in the old shape'], ['strength', 'Painted at another strength']];
 const several = cls => ((A && A.classes[cls]) || {}).variants > 1;
 const most = cls => ((A && A.classes[cls]) || {}).variants || 1;
 const strength = v => (v == null ? '' : Number(v).toFixed(Math.round(v * 10) === v * 10 ? 1 : 2));
@@ -116,7 +116,7 @@ function tally(ids) {
   // get one more picture; "changed": pictures painted from a prompt that has changed since; "other": things with a
   // picture painted at another style strength than the one set now.
   // "remake": pictures that can be made again from their originals; "remakeNo": pictures that would need it and whose originals are elsewhere.
-  const t = { all: ids.length, finished: 0, missing: 0, waiting: 0, noprompt: 0, fresh: 0, one: 0, room: 0, changed: 0, changedThings: 0, other: 0, remake: 0, remakeNo: 0 };
+  const t = { all: ids.length, finished: 0, missing: 0, waiting: 0, noprompt: 0, fresh: 0, one: 0, room: 0, changed: 0, changedThings: 0, shape: 0, shapeThings: 0, other: 0, remake: 0, remakeNo: 0 };
   for (const id of ids) {
     const r = rowOf(id);
     if (r.s === 'finished') {
@@ -124,7 +124,9 @@ function tally(ids) {
       if (r.n) t.fresh++;
       if (!r.k) t.one++;
       if (r.r) t.room++;
-      if (r.x) { t.changed += r.x; t.changedThings++; }
+      // "changed": painted from a prompt that has changed since. "shape": the prompt is as it was, only the shape of the class is another.
+      if (r.x > (r.xs || 0)) { t.changed += r.x - (r.xs || 0); t.changedThings++; }
+      if (r.xs) { t.shape += r.xs; t.shapeThings++; }
       if (r.o) t.other++;
       t.remake += r.m || 0;
       t.remakeNo += r.mo || 0;
@@ -315,7 +317,8 @@ function listed(group) {
     if (view.filter === 'finished') return r.s === 'finished';
     if (view.filter === 'new') return r.s === 'finished' && r.n;
     if (view.filter === 'one') return r.s === 'finished' && !r.k;
-    if (view.filter === 'changed') return r.s === 'finished' && r.x;
+    if (view.filter === 'changed') return r.s === 'finished' && r.x > (r.xs || 0);
+    if (view.filter === 'shape') return r.s === 'finished' && r.xs;
     if (view.filter === 'strength') return r.s === 'finished' && r.o;
     return true;
   });
@@ -324,11 +327,11 @@ function listed(group) {
 // The filters a group offers, each with the number it would show where that helps.
 function filtersOf(group, t) {
   const on = id => view.filter === id;
-  return FILTERS.filter(([id]) => id === 'one' ? several(group.class) : id === 'changed' ? t.changedThings || on(id) : id === 'strength' ? t.other || on(id) : true)
+  return FILTERS.filter(([id]) => id === 'one' ? several(group.class) : id === 'changed' ? t.changedThings || on(id) : id === 'shape' ? t.shapeThings || on(id) : id === 'strength' ? t.other || on(id) : true)
     .map(([id, label]) => {
-      const n = { new: t.fresh, changed: t.changedThings, strength: t.other }[id];
+      const n = { new: t.fresh, changed: t.changedThings, shape: t.shapeThings, strength: t.other }[id];
       const title = id === 'strength' ? `Pictures painted at another style strength than the one set now (${strength(S.strength.now)})`
-        : id === 'changed' ? 'Pictures painted from a prompt that has been changed since, and pictures painted in a shape their class no longer has' : id === 'one' ? 'Things that have exactly one picture in the game' : '';
+        : id === 'changed' ? 'Pictures painted from a prompt that has been changed since' : id === 'shape' ? 'Pictures in a shape their class no longer has, painted from a prompt that is still the same. The game cuts them to fit' : id === 'one' ? 'Things that have exactly one picture in the game' : '';
       return `<button type="button" data-act="filter" data-id="${id}" class="${on(id) ? 'on' : ''}" ${title ? `title="${esc(title)}"` : ''}>${label}${n ? ' (' + n + ')' : ''}</button>`;
     }).join('');
 }
@@ -344,7 +347,8 @@ function drawWork() {
       <div class="filters">${filtersOf(group, t)}</div></div>
     <div class="tools"><button class="btn main" type="button" data-act="paintGroup" ${t.missing ? '' : 'disabled'}>Paint the missing ones of this group${t.missing ? ' (' + t.missing + ')' : ''}</button>
       ${many ? `<button class="btn" type="button" data-act="askMore" ${t.room ? '' : 'disabled'} title="One further picture for each thing of this group that has a picture already">Paint one more picture of each${t.room ? ' (' + t.room + ')' : ''}</button>` : ''}
-      ${t.changed ? `<button class="btn" type="button" data-act="askChanged" title="The pictures of this group that were painted from a prompt that has changed since, or in a shape their class no longer has">Paint these again (${t.changed})</button>` : ''}
+      ${t.changed ? `<button class="btn" type="button" data-act="askChanged" title="The pictures of this group that were painted from a prompt that has changed since">Paint these again (${t.changed})</button>` : ''}
+      ${t.shape ? `<button class="btn" type="button" data-act="askShape" title="The pictures of this group that are in a shape their class no longer has. Their prompt is as it was and the game cuts them to fit, so they need no new painting">Paint the old shapes again (${t.shape})</button>` : ''}
       ${t.fresh ? '<button class="btn" type="button" data-act="lookedGroup">Mark all as looked at</button>' : ''}
       <span class="quiet small">Click a picture to open it. The arrow keys then go to the one before and the next.</span></div>`);
 
@@ -366,7 +370,7 @@ function drawWork() {
   for (const el of have.values()) el.remove();
   const none = { all: 'This group has no pictures.', missing: 'No picture of this group is missing.', finished: 'No picture of this group is finished yet.',
     new: 'There is no finished picture here that you have not looked at.', one: 'No thing of this group has exactly one picture.',
-    changed: 'No picture of this group was painted from an older prompt.', strength: `Every picture of this group was painted at the style strength set now (${strength(S.strength.now)}).` }[view.filter];
+    changed: 'No picture of this group was painted from an older prompt.', shape: 'No picture of this group is in an older shape with its prompt as it was.', strength: `Every picture of this group was painted at the style strength set now (${strength(S.strength.now)}).` }[view.filter];
   put($('#gnone'), ids.length ? '' : `<div class="empty">${none}</div>`);
 }
 
@@ -755,9 +759,16 @@ const ACTS = {
   askChanged() {
     const g = A.groups.find(x => x.id === view.group), n = g ? tally(g.ids).changed : 0;
     if (!n) return;
-    ask('Paint these again', `<p>${n === 1 ? '1 picture of this group was painted from a prompt that has changed since, or in a shape its class no longer has. It is' : n + ' pictures of this group were painted from a prompt that has changed since, or in a shape their class no longer has. Each of them is'} moved to the removed folder and painted again from the prompt as it is now. The new picture takes the same place.</p>
+    ask('Paint these again', `<p>${n === 1 ? '1 picture of this group was painted from a prompt that has changed since. It is' : n + ' pictures of this group were painted from a prompt that has changed since. Each of them is'} moved to the removed folder and painted again from the prompt as it is now. The new picture takes the same place.</p>
       <p>Until a new picture arrives, the game shows its placeholder in that place. Nothing is erased: the old pictures stay in art/originals/removed on this computer.</p>
       <p>${howLong(n)}${behindWhat()}</p>`, n === 1 ? 'Paint 1 picture again' : `Paint ${n} pictures again`, () => press('paint-changed', { group: view.group }));
+  },
+  askShape() {
+    const g = A.groups.find(x => x.id === view.group), n = g ? tally(g.ids).shape : 0;
+    if (!n) return;
+    ask('Paint the old shapes again', `<p>${n === 1 ? '1 picture of this group is in a shape its class no longer has. Its prompt is as it was, and the game cuts it to fit, so it needs no new painting. If you want it in the new shape, it is' : n + ' pictures of this group are in a shape their class no longer has. Their prompts are as they were, and the game cuts them to fit, so they need no new painting. If you want them in the new shape, each of them is'} moved to the removed folder and painted again from the same prompt. The new picture takes the same place and will not look like the old one.</p>
+      <p>Until a new picture arrives, the game shows its placeholder in that place. Nothing is erased: the old pictures stay in art/originals/removed on this computer.</p>
+      <p>${howLong(n)}${behindWhat()}</p>`, n === 1 ? 'Paint 1 picture again' : `Paint ${n} pictures again`, () => press('paint-changed', { group: view.group, shapes: true }));
   },
   strength(el) { press('strength', { value: Number(el.dataset.v) }); },
   remakeAll() { press('remake', {}); },

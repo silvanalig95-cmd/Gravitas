@@ -129,7 +129,7 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
         {
             "paint-missing" => studio.PaintMissing(body.Str("group")),
             "paint-more" => studio.PaintMore(body.Str("group")),
-            "paint-changed" => studio.PaintChanged(body.Str("group")),
+            "paint-changed" => studio.PaintChanged(body.Str("group"), body.Flag("shapes")),
             "remake" => body.Str("id") is { Length: > 0 } one ? studio.Remake(one, number) : studio.Remake(),
             "strength" => studio.SetStrength(J.AsNumber(body.At("value")) ?? -1),
             "stop" => studio.Stop(),

@@ -314,8 +314,10 @@ the rest. The first Windows run showed the program calling that "does not answer
   in the old shape keeps its shape: as wide as the class keeps (or as its original, if that is smaller), with the
   height its shape gives.
 
-Pictures with a changed prompt or an old shape are what "Prompt changed since painted" lists and "Paint these again"
-replaces (each goes to the removed folder; the new one takes the same number). A stale picture whose original is on
+Pictures with a changed prompt are what "Prompt changed since painted" lists and "Paint these again" replaces (each
+goes to the removed folder; the new one takes the same number). Pictures in an old shape whose prompt is as it was are
+listed apart, under "Painted in the old shape", and replaced only by "Paint the old shapes again": the game cuts them
+to fit, so a good one need not be painted again. In the state a row's `x` counts both kinds and `xs` the second. A stale picture whose original is on
 the disk can be made again without painting (`Library.Remake`, "Make them again" for all, "Make it again" for one):
 same cut, new size, saved without loss; nothing goes to the removed folder, since the painting is the same. A
 picture whose original is missing is skipped, and the page says so. The run for all pictures works in the background,

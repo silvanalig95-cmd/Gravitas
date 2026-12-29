@@ -377,8 +377,14 @@ public class LosslessTests
         Assert.Equal((1, 1), ((int)row["sh"]!, (int)row["x"]!));          // and it is still marked, and still one to paint again
         Assert.True((bool)run.Detail(Strike)["final"]!["oldShape"]!);
 
-        // "Paint these again": both square cards are painted anew, in the shape the class has now
-        Said said = run.Studio.PaintChanged("cards-common");
+        // "Paint these again" leaves them alone: their prompt is as it was, and only the shape of the class is another
+        Assert.Equal(1, (int)row["xs"]!);
+        Assert.Equal("Nothing was added to the waiting line: no picture of this group was painted from an older prompt.", run.Studio.PaintChanged("cards-common").Message);
+        Assert.Equal("finished", run.StateOf(Strike));
+        Assert.Equal((192, 192), Pictures.SizeOf(run.Repo.Layout.FinalFile(Strike)));
+
+        // "Paint the old shapes again": both square cards are painted anew, in the shape the class has now
+        Said said = run.Studio.PaintChanged("cards-common", shapes: true);
         Assert.Equal("2 pictures were moved to the removed folder. New ones from the prompts as they are now are in the waiting line.", said.Message);
         await run.Until(() => run.StateOf(Strike) == "finished" && run.StateOf(Guard) == "finished", "the cards in the new shape");
         await run.UntilIdle();
@@ -387,8 +393,10 @@ public class LosslessTests
         Assert.Equal(first + 1, (long)Records(run.Repo)[Strike]!["seed"]!);
         Assert.Null(run.Row(Strike)["sh"]);
         Assert.Null(run.Row(Strike)["x"]);
+        Assert.Null(run.Row(Strike)["xs"]);
         Assert.True(File.Exists(Path.Combine(run.Repo.Layout.Removed, "card", $"strike__{first}.final.png")));
-        Assert.Equal("Nothing was added to the waiting line: no picture of this group was painted from an older prompt or in an older shape.", run.Studio.PaintChanged("cards-common").Message);
+        Assert.Equal("Nothing was added to the waiting line: no picture of this group is in an older shape with its prompt as it was.", run.Studio.PaintChanged("cards-common", shapes: true).Message);
+        Assert.Equal("Nothing was added to the waiting line: no picture of this group was painted from an older prompt.", run.Studio.PaintChanged("cards-common").Message);
     }
 
     // ------------------------------------------------------------------ what a record keeps

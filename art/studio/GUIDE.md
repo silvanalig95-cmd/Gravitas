@@ -220,8 +220,10 @@ larger size; this takes about a second for each. An open picture has the same as
 - A picture whose original is not on this computer, because it was painted on another one, is left as it is. The page
   says so.
 - A picture that was painted in a shape its class no longer has, for example a square card now that cards are four
-  wide to three high, keeps its shape. It is marked "painted in the old shape", the game cuts it to fit, and it is
-  listed under **Prompt changed since painted**, so **Paint these again** gives it the new shape.
+  wide to three high, keeps its shape. It is marked "painted in the old shape", and the game cuts it to fit. If its
+  prompt is still the same, it needs no new painting: it is listed under **Painted in the old shape**, and **Paint
+  these again** leaves it alone. **Paint the old shapes again** paints those anew in the new shape, if you want that;
+  the new picture will not look like the old one.
 - If you mean to paint a picture again anyway, do that instead of making it again: a newly painted picture is saved
   without loss from the start.
 
