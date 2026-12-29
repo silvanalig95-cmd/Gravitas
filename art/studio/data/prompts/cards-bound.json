@@ -416,5 +416,37 @@
   "subject": "a hard-eyed man in a worn leather jerkin with his sword resting on one shoulder, weighing a fat leather coin purse in one open hand before his chest and looking down at it without a smile, a few silver coins spilling from its mouth",
   "setting": "on a muddy road before a toll bridge, with a dim merchant's wagon behind him under a low yellow-grey evening sky",
   "mood": "Mercenary and exact: the work is worth what the purse says. Hard evening light on steel and silver."
+ },
+ "card/tr_hood": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "the close dark red hood of an executioner, seen from the front and very near, covering his whole head and shoulders, two eyeholes cut in it and nothing to be seen behind them but dark, the collar of a long black leather coat below",
+  "setting": "lit from one side by a torch that stands out of view, with the dark of a gateway behind it",
+  "mood": "Nobody has ever asked him to take it off. Warm torchlight on dark red cloth, and two black holes."
+ },
+ "card/tr_sight": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a small bent crone, an old woman in a white linen headcloth and a patched shawl, her head lifted, one pale clouded eye wide open and fixed on something far off, a crooked blackthorn stick held upright before her chest",
+  "setting": "on a bare rise above a marsh, with two tiny men circling each other on the dyke road far below behind her, dim in thin white morning mist",
+  "mood": "She has watched this before, from further off. Soft white mist light, and no surprise in it."
+ },
+ "card/tr_drill": {
+  "shot": "close",
+  "who": "many",
+  "light": "low sun",
+  "subject": "six spearmen in dark red quilted coats and wide-brimmed iron hats down on one knee in one straight rank, seen from behind at a slant, every ash spear slanted forward at the same angle, and far before them across the field a dark line of men coming on",
+  "setting": "on a field of pale stubble, in low gold morning sun that throws the same long shadow from every man",
+  "mood": "Six men who do what they are told: rarer than it sounds. Low gold light on six iron hats."
+ },
+ "card/tr_scarred": {
+  "shot": "pair",
+  "who": "two",
+  "light": "storm",
+  "subject": "a lean man with a shaved head and a scar down one cheek, in a grey wool coat with the badge torn off, standing easy with his arms hanging and his head tilted, and far before him a huge man in black plate armour coming on with a great hammer raised over his head",
+  "setting": "on a narrow causeway through a flooded field, in driving rain under a low slate-grey storm sky",
+  "mood": "This? This is not the worst one. Grey rain light, and a man who does not bother to flinch."
  }
 }

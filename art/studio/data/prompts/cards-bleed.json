@@ -1,0 +1,163 @@
+{
+ "_thread": {
+  "school": "The Bleeder: one cut, and then the wound does the work",
+  "people": "the huntsman as in Cold Nerve (hero/huntsman in figures.json, shortened): a man in a moss-green hooded wool coat, hood up; his quarry is a big man of the land, in pale linen or a grey mail shirt where the red must show, in a rust-red coat where it need not; the butcher in a bloodstained leather apron, in the words of card/g-butchers-work, on the two butcher's cards",
+  "things": "his long knife for the cut, his short boar spear for keeping off and for the charge, never both in one picture; red as one line, one stain, one trail: never a heap",
+  "places": "the hunt: the beech wood, the stubble field, the snow field, the ford, the sunken lane; and the butcher's block and stall",
+  "light": "every hour and every weather; red on something pale (linen, snow, leaves, water) is the one strong colour",
+  "wounds": "a wound is on someone who stands, sits or kneels still; the one who cut him is a step away, or far off",
+  "gash": "card/gash was written before the school had its thread and stands in cards-other.json: a cut grey sleeve, very close"
+ },
+ "card/oldwounds": {
+  "shot": "close",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a hooded man lowering a long knife, seen from the side, in a moss-green wool coat, and two paces before him a big man in an undyed linen shirt standing bowed, one hand pressed to an old stained bandage round his ribs, fresh red coming through under his fingers",
+  "setting": "on dry bracken at the edge of a fir wood, in low amber evening sun, with long shadows behind them",
+  "mood": "It had nearly closed. He knew exactly where it was. Low amber light and one new red stain."
+ },
+ "card/nick": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a big man in a leather cap and a grey mail shirt, standing still with one hand held up before him, looking at the red on his own fingertips, more puzzled than hurt, a thin red cut on the side of his neck",
+  "setting": "on a sunlit village green, with a pale thatched roof behind him under a clear blue morning sky with small white clouds",
+  "mood": "Hardly anything: a scratch. It will not stop. Bright clear daylight and one thin red line."
+ },
+ "card/hamstring": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fog",
+  "subject": "a lean hooded man already past and turning away, in a moss-green wool coat, his long knife low, and two paces behind him a big man in a rust-red coat sunk on one knee, one leg gone from under him and a hand clapped to the back of his thigh",
+  "setting": "on a muddy cattle track in grey morning fog, with a leaning fence and one bare willow dim behind them",
+  "mood": "He can still fight. He cannot follow. Soft grey fog, and a man who will not get up fast."
+ },
+ "card/keepdistance": {
+  "shot": "pair",
+  "who": "two",
+  "light": "clear",
+  "subject": "a huntsman stepping lightly backwards in a moss-green hooded wool coat, his short boar spear held out long before him, and well beyond its point a big man in a torn linen shirt coming after him heavily, one side of the shirt dark red",
+  "setting": "across a wide field of pale stubble, under a clear cold blue sky with a few high clouds",
+  "mood": "No need to go near him: every step he takes costs him. Bright open daylight and a great deal of room."
+ },
+ "card/openhim": {
+  "shot": "close",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a big man in a quilted linen coat looking down at himself, the coat slit open in one long slanting line from the shoulder to the hip and red beginning to soak along its edges, and behind him a man in a moss-green hood walking away with a long knife held low",
+  "setting": "in the trampled yard of a farm, with a grey plank barn behind them under a flat dull overcast sky",
+  "mood": "Nothing hurts yet. It is only open. Dull flat daylight on pale quilting and one red line."
+ },
+ "card/lethimcome": {
+  "shot": "back",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a man standing quite still in a narrow gap in a blackthorn hedge, in a moss-green hooded wool coat, a long knife held low and ready at his side, and before him a big man in a rust-red coat running at him up the lane with his fists raised",
+  "setting": "in a sunken lane between tall thorn hedges, under a dull red dusk sky with dark bars of cloud",
+  "mood": "Every step is the other man's, and so is every thorn. Dull red dusk behind a running shape."
+ },
+ "card/deepcut": {
+  "shot": "deed",
+  "who": "two",
+  "light": "storm",
+  "subject": "a tall man at the end of a long low slash, in a moss-green hooded wool coat, his knife arm swept out wide and the long blade dark red, and a step before him a broad man in a grey mail shirt standing rigid, both hands pressed to his reddening side",
+  "setting": "on a bare hillside in driving rain, with a bent thorn tree behind them under a low slate-grey storm sky",
+  "mood": "This one went in properly, and it will go on. Cold rain light and a dark red blade."
+ },
+ "card/twist": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a fist in a moss-green wool sleeve turned hard over on the horn hilt of a long knife, the blade sunk to its guard in a pale quilted linen coat, and the cloth round it wrung into a tight spiral of dark red folds",
+  "setting": "close against the side of a standing man, in red torchlight, with nothing but dark beyond him",
+  "mood": "In is the easy part. Close, slow and deliberate, in red torchlight."
+ },
+ "card/waitforit": {
+  "shot": "pair",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a big man in a torn linen shirt sitting slumped against the foot of a beech, a dark red stain spread down his side and into the pale leaves under him, and far off between the trunks a man in a moss-green hooded wool coat standing quite still, watching him",
+  "setting": "in a beech wood in autumn, on a floor of pale fallen leaves, in low gold afternoon sun",
+  "mood": "He rests. The wound does not. Low gold light, and someone with all the time there is."
+ },
+ "card/salt": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "window",
+  "subject": "a big cupped hand heaped with coarse grey salt, tilted so that a thin stream of it pours off the palm, with red smears on the wrist and on the cuff of a moss-green wool sleeve",
+  "setting": "over a wet red-stained butcher's block, with a hanging side of meat dim behind it, in grey daylight from a small window",
+  "mood": "It keeps meat. It does other things to the living. Thin grey window light on coarse grains."
+ },
+ "card/bloodfloor": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "a man standing firm and well back in a moss-green hooded wool coat, his long knife low, and four paces before him a big man in a grey mail shirt slipping on the wet dark flagstones, his feet going from under him and his arms flung up, falling stiffly backwards",
+  "setting": "in a stone hall, the floor shining dark and wet between them, lit by two torches in iron holders on the wall behind",
+  "mood": "He slips in it before you do. Red torchlight on a wet floor."
+ },
+ "card/followblood": {
+  "shot": "back",
+  "who": "one",
+  "light": "snow",
+  "subject": "a tall man walking steadily in a moss-green hooded wool coat, his short boar spear resting on his shoulder, and before him one long line of red drops and footprints running away across the white field into a black fir wood",
+  "setting": "on an open field under fresh snow, with the wood standing dark ahead under a heavy white-grey winter sky",
+  "mood": "He leaves a trail. Walk down it. Flat snow light, and red on white."
+ },
+ "card/slowhim": {
+  "shot": "deed",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a big man in a torn rust-red coat labouring forward with his head down and one arm hanging, leaning on a broken branch as a crutch, his breath a small white cloud, and thirty paces behind him a hooded man in a moss-green wool coat following at an easy walk",
+  "setting": "across a frozen ploughed field, under a cold pink dawn sky with thin grey cloud",
+  "mood": "Count his breaths. There are fewer each time. Cold first light on hard ground."
+ },
+ "card/letitrun": {
+  "shot": "close",
+  "who": "two",
+  "light": "clear",
+  "subject": "a man stepping back up the bank in a moss-green hooded wool coat, his long knife lowered, and before him a tall man in a grey mail shirt standing bowed knee-deep in a shallow ford, a long ribbon of red trailing away from him down the pale water",
+  "setting": "at a stony ford in open country, the water running pale and wide under a clear bright blue sky with thin high cloud",
+  "mood": "Open it wide and step back: the stream does the rest. Clear bright daylight on pale water and one red ribbon."
+ },
+ "card/butcher": {
+  "shot": "close",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a thick-armed butcher in a bloodstained leather apron, his sleeves rolled up, standing beside a hanging split carcass with a long knife in his fist, his head turned to look across the lane at a passing knight in plate armour, small beyond him",
+  "setting": "at an open market stall hung with iron hooks, under a low dull grey sky",
+  "mood": "A carcass has seams. So does a man. Dull grey daylight, and one long measuring look."
+ },
+ "card/white": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a swaying man in a grey mail shirt, big and broad, his eyes half shut, his skin gone as white as candle wax and his lips grey, one hand pressed to his side and dark red to the wrist",
+  "setting": "in a dark barn, beside a single tallow candle burning on a post, which is no whiter than he is",
+  "mood": "The colour goes first. Then the opinions. One candle flame on a white, wet brow."
+ },
+ "card/meetcharge": {
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a huntsman down on one knee in a moss-green hooded wool coat, his short boar spear braced with its butt in the earth and its broad grey blade slanting up before him, and far up the track a big man in a rust-red coat running straight down at him, head lowered",
+  "setting": "on a sandy track between gorse banks, with dust rising behind the runner, in low amber evening sun",
+  "mood": "Let him run onto it. Low amber light on a blade that is not going anywhere."
+ },
+ "card/deadonfeet": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a man walking away without looking back, in a moss-green hooded wool coat, wiping a long knife on a rag, and far behind him a big man in a pale linen shirt still standing upright in the field, swaying, his whole front dark, two crows already down in the stubble beside him",
+  "setting": "on a wide stubble field, under a dim violet dusk sky with one low band of red",
+  "mood": "He has not been told yet. The last red light, and a shape that is still standing."
+ },
+ "card/butchersbill": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a heavy bald butcher in a bloodstained leather apron holding out one broad open hand, palm up and red to the wrist, waiting to be paid, a cleaver hanging from his other fist",
+  "setting": "in the door of his shop, with a neat row of hung joints on iron hooks dim behind him, in flat daylight from the lane",
+  "mood": "Itemised. Paid in full. Flat daylight on an open red hand."
+ }
+}

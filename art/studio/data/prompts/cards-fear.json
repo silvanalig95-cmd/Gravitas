@@ -1,0 +1,169 @@
+{
+ "_thread": {
+  "school": "The Terror: Fear, and what it does to the one who feels it",
+  "people": "the one who frightens is the Executioner of prompts/figures.json, in the same words, shortened to what the view shows: a very tall heavy man in a close dark red hood that covers his whole head and shoulders, with two eyeholes, a long black leather coat belted at the waist, thick gloves, one long broad two-handed sword with a square blunt tip. His face is never seen (Laugh shows his mouth, and nothing more). The frightened are armed men of the land, each in another colour, and what the card is about is seen on them: they flinch, stop, give ground, sit down, run. Wear It Openly shows a branded man of the land, not the hood",
+  "things": "one weapon in a picture: his sword, or the other man's, never both in use",
+  "places": "the edge of a town: the muddy road outside the wall, the gate, the gallows post, the churchyard, the tavern, and the fields beyond",
+  "light": "every hour; the dark red of the hood is the one strong colour, set against fog, snow, stubble, or a whitewashed wall"
+ },
+ "card/stare": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a very tall heavy man staring straight out through the two eyeholes of a close dark red hood that covers his whole head and shoulders, in a long black leather coat, standing quite still with his head lowered a little",
+  "setting": "at a crossroads in thick white morning fog, with a bare gallows post dim behind his shoulder",
+  "mood": "Nothing is said and nothing is done: he only looks. White fog, and one dark red thing in it."
+ },
+ "card/bellow": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a very tall heavy man bellowing, leaning far forward with his chest thrust out and his fists clenched, in a close dark red hood with two eyeholes and a long black leather coat, and five paces before him a man in a green coat flinching back with both arms flung up before his head",
+  "setting": "on a muddy road outside a town wall, with a flock of crows bursting up from a bare tree behind them, in flat daylight under a low pale grey sky",
+  "mood": "One great shout, and the nerve goes out of him. Flat grey light, and black birds going up."
+ },
+ "card/loom": {
+  "shot": "below",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a very tall heavy man standing over the viewer with his feet apart, in a close dark red hood with two eyeholes and a long black leather coat, his gloved hands hanging empty, his hooded head bent to look straight down",
+  "setting": "on a bare rise, his wide shoulders black against a smouldering dull red dusk sky with heavy cloud",
+  "mood": "He does nothing yet. He is only there, and very large. Dull red light behind a black shape."
+ },
+ "card/showblood": {
+  "shot": "close",
+  "who": "two",
+  "light": "clear",
+  "subject": "a thick black leather glove held up open and quite still, its palm and fingers wet and red, the black leather sleeve passing out of sight at one side, and far beyond its fingertips a small man in a yellow coat standing stock-still with one hand pressed to his side, staring at it",
+  "setting": "over a field of pale stubble in bright noon sun, under a clear hard blue sky with a few white clouds",
+  "mood": "Here. This is yours. Hard noon light on wet red and black leather."
+ },
+ "card/rout": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "low sun",
+  "subject": "a broken band of men in brown and grey coats running headlong down a hillside, their shields and iron hats thrown away behind them, and on the crest above them one very tall figure in a dark red hood walking after them without hurry, a long broad sword on his shoulder",
+  "setting": "on a long slope of pale stubble, in low gold evening sun that throws every runner's shadow far before him, under an amber sky with long grey cloud",
+  "mood": "Nobody gave the order to run. Low gold light, and long shadows all pointing the same way."
+ },
+ "card/stepforward": {
+  "shot": "deed",
+  "who": "many",
+  "light": "snow",
+  "subject": "a very tall heavy man taking one long step forward, in a close dark red hood and a long black leather coat, his long broad sword with a square blunt tip held low before him, and six paces off five men in grey quilted coats all giving ground at once",
+  "setting": "on a field of trampled snow, with a black hedge behind them under a heavy white-grey snow sky",
+  "mood": "One step, and five men make room for it. Flat snow light, black and dark red on white."
+ },
+ "card/holdeye": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a very tall heavy man standing quite still with his arms folded, in a close dark red hood with two eyeholes and a long black leather coat, and far across the open ground a man in a rust-brown coat stopped in mid-stride, staring back at him, his sword half raised and going no further",
+  "setting": "on a bare dyke road between flooded meadows, under a cold yellow dawn sky barred with thin grey cloud",
+  "mood": "While he looks he cannot strike, and he cannot stop looking. Cold first light on still water."
+ },
+ "card/cowhim": {
+  "shot": "close",
+  "who": "two",
+  "light": "window",
+  "subject": "a watchman in a mail shirt and a blue cloak backed against a stone wall, his shoulders hunched to his ears, his sword hanging forgotten, and two paces before him a very tall heavy man in a close dark red hood and a long black leather coat, bending his hooded head towards him",
+  "setting": "under the arch of a town gatehouse, in a broad shaft of grey daylight from the open gate behind them",
+  "mood": "Mail, a sword and the law behind him, and none of it is any use. Cold daylight through the gate."
+ },
+ "card/sayname": {
+  "shot": "back",
+  "who": "many",
+  "light": "fire",
+  "subject": "a very tall heavy man standing in an open doorway, seen from behind, in a close dark red hood and a long black leather coat, and before him a low room full of men in brown and grey coats who have all stopped and turned to stare, one half risen from his bench",
+  "setting": "in a roadside tavern at night, lit by a hearth fire at the far wall and one tallow candle on the table",
+  "mood": "It has been heard before, in worse places. Warm firelight on a room gone quite silent."
+ },
+ "card/laugh": {
+  "shot": "person",
+  "who": "one",
+  "light": "storm",
+  "subject": "a very tall heavy man laughing with his head thrown back, his close dark red hood pushed up over his nose to bare a wide open mouth, in a long black leather coat, the broken shaft of an arrow standing in his left shoulder",
+  "setting": "on a bare heath in driving rain, with the small dim shape of an archer in a green hood lowering his bow far behind him, under a low slate-dark storm sky",
+  "mood": "The arrow went in, and he laughs. Nothing worries a man like that. Cold grey rain light."
+ },
+ "card/kneesgo": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a big man in a rusty mail shirt and an iron cap, his sword raised high over his head in one fist, and under him his knees buckling inwards, his body sinking where he stands, his free hand groping at the air",
+  "setting": "on a lane of wet pale cobbles between dark house walls, with one tall dark shape waiting dim at the far end of the lane, under a flat pale overcast sky",
+  "mood": "The sword arm is willing. The legs have other plans. Flat grey daylight on wet stone."
+ },
+ "card/falter": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a bearded watchman in an ochre coat and an iron cap, seen from the side, his sword still held out before him and his whole body leaning away from it, one foot set a full pace behind him at the very edge of the planks",
+  "setting": "on a narrow plank footbridge without a rail, over still black water, with reeds dim in thin white morning mist",
+  "mood": "One step back. He did not mean to take it. Pale mist, and nothing behind him but water."
+ },
+ "card/makeplain": {
+  "shot": "deed",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a big man in a torn grey shirt sitting in the mud, staring at his own open palm, red and wet, and three paces before him a very tall heavy man in a close dark red hood and a long black leather coat, his long broad sword with a square blunt tip lowered",
+  "setting": "on a muddy road outside a town wall, with a closed gate dim behind them under a smouldering orange evening sky with heavy dark cloud",
+  "mood": "He has seen his own blood. Now he believes. Low orange light on one wet red hand."
+ },
+ "card/wearopenly": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a gaunt man of fifty with a shaved head and a ring-shaped brand scar burnt into his forehead, his chin lifted, in a grey wool shirt open at the neck over old pale whip scars, a black cap crushed in one fist at his chest",
+  "setting": "in a market street in bright noon sun, before a whitewashed wall, with the dim backs of townsfolk turning away at both sides under a clear blue sky",
+  "mood": "The brand, the scars, and nothing pulled down over any of it. Hard clear daylight that hides nothing."
+ },
+ "card/offerterms": {
+  "shot": "back",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a very tall heavy man, seen from behind, in a close dark red hood and a long black leather coat, one arm stretched out to point along the open track, and before him a man in a torn brown coat, one hand pressed to his side, looking where the arm points",
+  "setting": "on an empty cart track that runs away over open heath to a far wood, in mild afternoon sun under a pale amber sky with thin cloud",
+  "mood": "Walk away, and I will let you. Late mild light on an open road."
+ },
+ "card/noquarter": {
+  "shot": "deed",
+  "who": "two",
+  "light": "clear",
+  "subject": "a very tall heavy man lifting one long broad two-handed sword with a square blunt tip over his right shoulder, in a close dark red hood and a long black leather coat, and three paces before him a man in a white shirt on his knees, both empty hands held up open",
+  "setting": "on a threshing floor of pale beaten earth in bright noon sun, with a barn wall behind them under a clear blue sky",
+  "mood": "They know the word. That is why it is said. Hard noon light, and no shade anywhere."
+ },
+ "card/example": {
+  "shot": "back",
+  "who": "many",
+  "light": "storm",
+  "subject": "a man in a grey hood, seen from behind, standing among others like him, and twenty paces before them a very tall heavy man in a close dark red hood and a long black leather coat, facing them, his long broad sword lowered, a split shield and an iron hat lying at his feet",
+  "setting": "on a trampled field in steady rain, under a low slate-grey storm sky with a pale band along the horizon",
+  "mood": "The others are watching. Good. Cold rain light, and nobody stepping forward."
+ },
+ "card/olddead": {
+  "shot": "close",
+  "who": "many",
+  "light": "night",
+  "subject": "three dead men risen from their graves, grey-skinned and hollow-eyed in rotted grave linen, shrinking back together with their thin arms raised before their heads, and five paces before them the tall dark shape of a man in a dark red hood and a long black leather coat, a long broad sword on his shoulder",
+  "setting": "among the leaning wooden crosses of a churchyard at night, in low ground fog under a thin white moon",
+  "mood": "They were afraid once. It can be brought back. Thin moonlight on grey skin."
+ },
+ "card/longshadow": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a man in a pale grey coat backed against a whitewashed wall, crouched small behind his raised round shield, and across the ground, over the shield, over him and far up the wall the long black shadow of a very tall hooded man with a long sword on his shoulder",
+  "setting": "in an empty yard of pale beaten earth, in low red evening sun, with a closed barn door at one side",
+  "mood": "What he was afraid of arrives, and the shield is no help. Low red light and one long black shadow."
+ },
+ "card/lettell": {
+  "shot": "through",
+  "who": "two",
+  "light": "snow",
+  "subject": "a bareheaded man in a torn blue coat running headlong towards the viewer along a snowy road, looking back over his shoulder, and far behind him a very tall figure in a dark red hood and a long black leather coat standing quite still in the road, a long broad sword on his shoulder",
+  "setting": "seen from the dark under the round stone arch of a town gate, with white snowfields at both sides of the road under a low grey winter sky",
+  "mood": "The story walks faster than he does. Flat snow light: one man running, and one who lets him."
+ }
+}

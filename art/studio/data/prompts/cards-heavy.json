@@ -1,0 +1,170 @@
+{
+ "_thread": {
+  "school": "The Headsman's Trade: one heavy stroke, and the wait before it",
+  "people": "the headsman, in the words of hero/executioner in figures.json, shortened: a very tall heavy man in a close dark red hood and a long black leather coat, seen from the side or from behind, his face never seen. Beside him the other men of heavy trades: a big woodcutter in a grey-brown wool hood and a sheepskin coat, a broad smith in a brown leather apron. Whoever is struck is a man of the land: a rust-red coat, a grey mail shirt, a quilted linen coat, a knight in plate armour",
+  "things": "one heavy weapon in a picture, and each man keeps his own: the headsman one long broad two-handed sword with a square blunt tip; the woodcutter a long axe with a broad dark iron head; the smith a long-handled sledgehammer",
+  "places": "the raised plank platform in the town square, the gallows hill outside the wall, the fort gate, the ford, the clearing of stumps, the churchyard under its bell tower",
+  "light": "every hour and every weather; the dark red hood is the one strong colour",
+  "apart": "The Terror (cards-fear.json) shares the headsman, in the same words: there he frightens and the picture is about the other man; here he strikes, or waits to. Loom there is seen from below against a red dusk and Stare is the hood in fog, so Held Blow is under snow and The Hood (cards-bound.json) is the hood alone, by torchlight"
+ },
+ "card/hew": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a headsman in a wide stance at the top of a downward stroke, a very tall heavy man in a close dark red hood and a long black leather coat, his long broad two-handed sword with a square blunt tip raised high over his head",
+  "setting": "on a raised platform of rough planks in a town square, with the dim gables of houses behind him under a flat pale grey overcast sky",
+  "mood": "One stroke, and it is his whole trade. Flat grey daylight on dark red and black."
+ },
+ "card/bide": {
+  "shot": "pair",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a heavy man in a close dark red hood and a long black leather coat sitting quite still on a felled log, his long broad two-handed sword resting on his right shoulder, and far off a man in a grey mail shirt walking towards him",
+  "setting": "on a muddy track over open heath, with long shadows on the pale dry grass, under a wide amber evening sky",
+  "mood": "He can wait; the other one has to walk all that way. Low amber sun and long shadows."
+ },
+ "card/followthrough": {
+  "shot": "deed",
+  "who": "two",
+  "light": "clear",
+  "subject": "a big woodcutter in a grey-brown wool hood and a sheepskin coat, turned half round at the end of a level stroke, his long axe carried on far past him, and three paces off a man in a quilted linen coat reeling backwards with his arms flung wide",
+  "setting": "on a wide field of pale yellow stubble, with a line of bare poplars far behind, under a clear cold blue sky with high streaks of cloud",
+  "mood": "The first stroke has not stopped: it only goes on to the next man. Clear bright daylight on stubble."
+ },
+ "card/weight": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a broad smith in a brown leather apron, his thick arms bare, coming down out of a short leap with his body upright, a long-handled sledgehammer swung up high over his head in both fists, his mouth open in a shout",
+  "setting": "against a low black storm sky with one pale rent in it, rain driving past him",
+  "mood": "Nothing is kept back, and nothing will be left for after. Pale storm light on wet arms."
+ },
+ "card/bracehaft": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a levy man in a wide-brimmed iron hat and a grey quilted linen coat, holding the thick ash haft of a long axe slantwise before his chest in both fists like a bar, its broad dark iron head up beside his shoulder",
+  "setting": "on a river meadow in thick white fog, with the dark shapes of willows dim behind him",
+  "mood": "Whatever comes out of the fog meets a hand's breadth of ash first. Soft white fog light."
+ },
+ "card/heft": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "the broad dark iron head of a long axe held upright, and just below it one big hand in a grey-brown wool sleeve closed round the ash haft, lifting it a little to feel its weight",
+  "setting": "before the red coals of a smithy hearth, with a dark roof beam and a hanging chain dim behind",
+  "mood": "A moment to feel what it weighs, and where that weight will go. Red glow from the coals on dark iron."
+ },
+ "card/maul": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a broad smith standing square in a brown leather apron, a long-handled sledgehammer hanging low in both fists, and three paces before him a man in a grey mail shirt sitting in the mud, one arm hanging limp and his dented helmet beside him",
+  "setting": "in a churned village street, with a plank fence behind them under a low dull grey sky heavy with cloud",
+  "mood": "He is still alive, and a good deal less dangerous. Dull grey daylight on mud."
+ },
+ "card/windup": {
+  "shot": "back",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a very tall man seen from behind, in a close dark red hood and a long black leather coat, his long broad two-handed sword drawn far back over his shoulder, its square blunt tip large and near, and ten paces before him a man in a grey cloak looking the other way",
+  "setting": "on a gallows hill outside a town wall, with one bare gallows post far off under a dull red dusk sky banded with dark cloud",
+  "mood": "It takes a long time to bring round, so he starts while nobody is reading him. Dull red dusk beyond a black back."
+ },
+ "card/breaker": {
+  "shot": "deed",
+  "who": "two",
+  "light": "snow",
+  "subject": "a big woodcutter stepping in low, in a grey-brown wool hood and a sheepskin coat, his long axe already coming round, and two paces before him a tall man in a rust-red coat still drawn far back, both fists raised over his head for his own blow, his whole chest open",
+  "setting": "in a snow-covered yard before a timber barn, under a heavy white-grey snow sky",
+  "mood": "He draws back to strike, and that is the moment. Flat snow light and two dark shapes."
+ },
+ "card/bullthrough": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "clear",
+  "subject": "a long close rank of men behind rust-red shields, torn open in its middle, where one very tall man in a dark red hood and a long black coat walks straight out through the gap, the men nearest him tumbling away to either side",
+  "setting": "on a wide field of pale trampled grass, with dust hanging over the rank, under a clear hard blue sky",
+  "mood": "Through the shield, the arm and the argument. Bright dusty daylight, and one gap in the line."
+ },
+ "card/ringbell": {
+  "shot": "close",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a broad bare-armed smith in a brown leather apron at the end of a sideways swing, his long-handled sledgehammer carried on past him, and a step before him a man in a grey quilted coat and a dented wide-brimmed iron hat reeling with both hands clapped over his ears",
+  "setting": "in a churchyard, with the square bell tower of the church behind them, in low gold evening sun under a yellow sky with thin cloud",
+  "mood": "He will hear it for a week. Low gold light on dented iron."
+ },
+ "card/backswing": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
+  "subject": "a big woodcutter twisting back the other way, in a grey-brown wool hood, his long axe already sweeping back level before him, a man in a grey coat falling stiffly backwards at one side of him and a second man in a brown coat starting back at the other",
+  "setting": "in a farmyard at night, in the red firelight of a burning hayrick behind them, with sparks drifting over a black barn roof",
+  "mood": "The axe is already moving, so it may as well come back through somebody. Red firelight and long black shadows."
+ },
+ "card/setfeet": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a heavy man in a long black leather coat and a close dark red hood standing in a wide low stance knee-deep in a ford, the brown water piling up white against his legs, his long broad two-handed sword held low in both fists",
+  "setting": "in a swollen river with rain beating its surface, the far bank and its bent alders dim behind him under a low slate-grey storm sky",
+  "mood": "Planted: the river goes round him, and so will whatever comes next. Grey rain light on white water."
+ },
+ "card/drawbreath": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a very tall heavy man at rest, in a close dark red hood and a long black leather coat, his head bowed and his shoulders dropped, the cloth of the hood sucked in hollow against his mouth, his long broad two-handed sword resting on his shoulder",
+  "setting": "on a trampled field at daybreak, with a thin line of red along the horizon behind him under a cold dawn sky still dark blue overhead",
+  "mood": "After the stroke and before the next: the only rest there is. Thin cold first light."
+ },
+ "card/cleave": {
+  "shot": "close",
+  "who": "two",
+  "light": "clear",
+  "subject": "a very tall man in a close dark red hood at the end of a downward stroke, his long broad two-handed sword down before him, and a step beyond it a man in a grey coat stumbling back between the two halves of his rust-red shield, split from top to bottom",
+  "setting": "on a stone bridge, with the low parapet behind them and pale water beyond, under a clear windy blue sky with torn white cloud",
+  "mood": "One stroke, and what was whole is two. Bright hard daylight on split boards."
+ },
+ "card/fell": {
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a big woodcutter in a sheepskin coat and a grey-brown wool hood at the end of a low level stroke, his long axe with a broad dark iron head swept out past him, and three paces off a tall knight in plate armour toppling stiffly sideways, straight as a trunk",
+  "setting": "in a forest clearing full of fresh-cut stumps and pale wood chips, with one felled pine behind them, in low amber morning sun slanting between the standing trees",
+  "mood": "Like a tree, and like a man who was standing near the tree. Low amber light between the trunks."
+ },
+ "card/heldblow": {
+  "shot": "below",
+  "who": "one",
+  "light": "snow",
+  "subject": "a headsman in a close dark red hood and a long black leather coat, holding one long broad two-handed sword with a square blunt tip straight up over his head, quite still, snow lying along the blade and on his shoulders",
+  "setting": "against a heavy white-grey winter sky, with snow falling past him and the top of a gallows post dim at one side",
+  "mood": "It has not fallen yet. The longer it hangs, the less he likes it. Flat snow light round a black shape."
+ },
+ "card/cutshort": {
+  "shot": "close",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a tall man in a close dark red hood at the end of a rising stroke, his long broad sword swept up to one side, and a step before him a big man in a brown coat, both arms still raised over his head, holding only the cut-off stump of a wooden haft",
+  "setting": "on churned mud before the timber gate of a fort, where the iron head of his weapon has fallen, under a low leaden grey sky",
+  "mood": "He had plans for that swing. Flat grey daylight on a stump of wood."
+ },
+ "card/longbreath": {
+  "shot": "back",
+  "who": "many",
+  "light": "snow",
+  "subject": "a man in a close dark red hood and a long black leather coat standing quite still with his shoulders lifted, his long broad sword resting on his shoulder, a long white breath streaming away from him, and far before him across the white field a dark line of men waiting",
+  "setting": "on a wide flat field under fresh snow, with a black wood behind the line of men, under a pale yellow winter sky with thin cloud",
+  "mood": "One breath, as long as he can make it: after this there is no time for another. Still, cold, yellow-white light."
+ },
+ "card/everything": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a spent man down on one knee, in a close dark red hood and a long black leather coat, his head hanging and his gloved hands empty, his long broad sword lying in the grass before him, and far behind him a knight in dented plate armour sitting slumped against a stone wall",
+  "setting": "on a trampled hillside below a ruined sheepfold, under a dim violet dusk sky with one last band of orange",
+  "mood": "All of it went into one blow, and nobody asks what he had left. The last orange light, going."
+ }
+}
