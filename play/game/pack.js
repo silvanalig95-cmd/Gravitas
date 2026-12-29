@@ -13,7 +13,6 @@ for (const f of ['fight.js', 'run.js', 'data/game.js', 'ui/kit.js', 'ui/kit.css'
 const noMap = []; for (const f of ['world.js', 'land.js', 'data/world-map.js', 'ui/map-view.js', 'ui/map-view.css']) { if (fs.existsSync(path.join(here, f))) copy(path.join(here, f), f); else noMap.push(f); }
 if (noMap.length) throw new Error('Not there, and the game needs it: ' + noMap.join(', ') + (noMap.includes('data/world-map.js') ? '. Bake the map with node play/game/make-world.js <seed>.' : '.'));
 for (const f of fs.readdirSync(path.join(here, 'ui', 'fonts'))) copy(path.join(here, 'ui', 'fonts', f), 'ui/fonts/' + f);
-for (const f of fs.readdirSync(path.join(here, 'img', 'places'))) copy(path.join(here, 'img', 'places', f), 'img/places/' + f);
 // the page finds its pictures beside it here, not two folders up
 const page = fs.readFileSync(path.join(here, 'index.html'), 'utf8'); if (!page.includes("'../../art/'")) throw new Error('index.html no longer names ../../art/');
 // The finished pictures (art/final, written by the Art Studio): the list and every picture it names, where there are any. The page reads
@@ -24,7 +23,15 @@ let finals = 0; if (fs.existsSync(path.join(fin, 'manifest.js'))) { const w = {}
   for (const k of Object.keys(pics).sort()) for (const one of [pics[k]].concat(pics[k].more || [])) { const f = String((one && one.file) || ''), from = path.resolve(fin, f);
     if (f && from.startsWith(fin + path.sep) && fs.existsSync(from)) { copy(from, 'art/final/' + f); finals++; } else missing.push('final/' + (f || k)); }
   if (finals) copy(path.join(fin, 'manifest.js'), 'art/final/manifest.js'); }
-fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), page.replace("'../../art/'", "'art/'").replace(FTAG, finals ? FTAG.replace('../../art/', 'art/') : '')); n++;
+// The placeholders are some 170 tiny pictures. They travel in one file, because a hosted page may hold 512 files at most and the painted
+// pictures need the room. The page asks for a path as before and gets the picture itself. The name in the picture's type keeps two
+// placeholders with the same content apart: the game tells things apart by their picture.
+const LOOK = 'const art = (kind, id, tier) =>'; if (page.split(LOOK).length !== 2) throw new Error('index.html no longer defines its pictures with "' + LOOK + '"');
+const PTAG = '<script src="art/placeholders.js"></script>', pix = {}, keep = (from, f) => { pix[f] = `data:image/png;name=${encodeURIComponent(f.replace(/[^a-z0-9]+/gi, '-'))};base64,${fs.readFileSync(from).toString('base64')}`; };
+for (const f of fs.readdirSync(path.join(here, 'img', 'places'))) keep(path.join(here, 'img', 'places', f), 'img/places/' + f);
+fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'index.html'), page.replace("'../../art/'", "'art/'")
+  .replace(LOOK, 'const PIX = window.GRAVITAS_PIX || {}, art = (...a) => { const f = artFile(...a); return f && (PIX[f] || f); };\nconst artFile = (kind, id, tier) =>')
+  .replace(FTAG, PTAG + (finals ? '\n' + FTAG.replace('../../art/', 'art/') : ''))); n++;
 const want = new Set(), add = (kind, id, tier) => { if (id == null) return; want.add(kind === 'item' ? `items/${RANK[tier || 0]}/${id}.png` : `${kind}s/${id}.png`); };
 for (const h of Object.values(G.heroes)) add('figure', h.fig);
 for (const f of Object.values(G.foes)) add('figure', f.fig);
@@ -34,6 +41,7 @@ for (const f of Object.values(G.followers)) add('figure', f.who);
 for (const p of Object.values(G.places)) for (const l of p.locations || []) add('figure', l.who);
 for (const g of Object.values(G.gear)) add('item', g.art, g.tier);
 for (const c of Object.values(G.cards)) add('card', c.art);
-for (const f of [...want].sort()) { const from = path.join(art, f); if (fs.existsSync(from)) copy(from, 'art/' + f); else missing.push(f); }
+for (const f of [...want].sort()) { const from = path.join(art, f); if (fs.existsSync(from)) keep(from, 'art/' + f); else missing.push(f); }
+fs.mkdirSync(path.join(out, 'art'), { recursive: true }); fs.writeFileSync(path.join(out, 'art', 'placeholders.js'), '// The placeholder pictures of the game, written by pack.js.\nwindow.GRAVITAS_PIX = ' + JSON.stringify(pix) + ';\n'); n++;
 const size = (function walk(d) { return fs.readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? walk(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size), 0); })(out);
-console.log(`${out}: ${n} files, ${(size / 1048576).toFixed(1)} MB${finals ? `, ${finals} finished pictures` : ''}`); if (missing.length) console.log('Pictures the data names that are not there: ' + missing.join(', '));
+console.log(`${out}: ${n} files, ${(size / 1048576).toFixed(1)} MB, ${Object.keys(pix).length} placeholders in one file${finals ? `, ${finals} finished pictures` : ''}`); if (n > 512) console.log(`Careful: a hosted page may hold 512 files, and this is ${n}.`); if (missing.length) console.log('Pictures the data names that are not there: ' + missing.join(', '));
