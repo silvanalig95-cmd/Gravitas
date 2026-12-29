@@ -126,7 +126,7 @@ const GLOSSARY = {
 };
 // ---- THE HAND (added block): deeds, loads, ties, Renown (play/game/deeds.js) ----
 Object.assign(GLOSSARY, {
-  renown: { name: 'Renown', icon: 'renown', colour: 'gold', text: 'What is told of you, from −5 to +10. Deeds that others saw raise it, and foul ones lower it. Word of a deed travels 3 days of road in a day: a town that has not heard of it treats you as nobody.' },
+  renown: { name: 'Renown', icon: 'renown', colour: 'gold', text: 'What is told of you, from −5 to +10. Deeds that others saw, errands you kept, and lords you beat raise it. Foul deeds lower it. Word travels 3 days of road in a day: a town that has not heard of you treats you as nobody.' },
   load: { name: 'Load', icon: 'load', text: 'Goods you carry: grain, physic, or arms. You buy a load on the market of a town and sell it in another, where it is dear. It lies in your deck as a card. If you play the card in a fight, the load is used up.' },
   grain: { name: 'Grain', icon: 'ld-grain', text: 'A load. It is dear where a harvest has failed. Played in a fight, it heals you.' },
   physic: { name: 'Physic', icon: 'ld-physic', text: 'A load. It is dear in a town that has the fever. Played in a fight, it removes your Bleed, Hex, and Weakened, and a Wound from your deck.' },

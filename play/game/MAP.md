@@ -346,16 +346,16 @@ Step 1 of `design/world/living/LIVING.md` (its section 0 holds the owner's rulin
 of its own. Nothing is kept between runs. Every number below is in `data/troubles.js` (`TUNE`, `SLOTS`).
 
 **Troubles.** Four kinds: war, fever, failed harvest, fair. One is 10 days old when a run begins; the next begins on day 4, and then one
-every 3 days, somewhere on the continent. The kinds are dealt like cards (each comes once before any comes twice). **Where the traveller
+every 2 days, somewhere on the continent. The kinds are dealt like cards from a bag of seven: one fever, one failed harvest, two wars, three fairs. **Where the traveller
 stands is never asked**: two walks on one seed see the same troubles on the same days (`troubles.test.js`). At most 2 wars at a time; a
 town, a land, or a pair of realms is left alone for 40 days after its trouble ends.
 
 | Kind | Where it begins | Stages, in this order (days) | What it does | What may last for the rest of the run |
 | --- | --- | --- | --- | --- |
-| War | A front between two rival realms | Muster 6 to 10 · march 4 to 8 · siege 9 to 15 · then a second town (march, siege) if the first fell · truce | Services in the towns of both realms cost 15% more. In the lands of the march 1 fight in 3 is against the host. A besieged town is shut, and its land is one grade harder. | The town falls: 1 in 2 (the second town: 35 in 100). A fallen town is sacked (in ruins), or its land passes to the realm that took it: 1 in 2 each. A city never falls. |
+| War | A front between two rival realms | Muster 6 to 10 · march 4 to 8 · siege 11 to 18 · then a second town (march, siege) if the first fell · truce | Services in the towns of both realms cost 15% more. In the lands of the march 1 fight in 3 is against the host. A besieged town is shut, and its land is one grade harder. | The town falls: 1 in 2 (the second town: 35 in 100). A fallen town is sacked (in ruins), or its land passes to the realm that took it: 1 in 2 each. A city never falls. |
 | Fever | A town | Fever 6 to 10 · gate shut 8 to 12 · passed. After 5 to 9 days it reaches the nearest town within 6 days of road; at most 6 towns | Services in a town with fever cost 25% more. Then its gate is shut. In its land 1 fight in 3 is against the fever's people. | A village is left empty: 35 in 100. |
 | Failed harvest | Up to 3 neighbouring farming lands of one realm | Bread is dear 11 to 17 · hunger 14 to 22 · flight 8 to 12 · over | Services in their towns and villages cost 20% more. In the hunger the villages shut their doors and 1 fight in 3 is against the hungry. In the flight those lands are one grade harder. | A village is left empty: 1 in 3. |
-| Fair | A town, not one whose land has a trouble | Cried 16 days ahead · open 8 to 12 · over | Services in that town cost 20% less. In its land 1 fight in 3 is against the people of the fair. | Nothing. |
+| Fair | A town, not one whose land has a trouble | Cried 16 days ahead · open 16 to 24 · over | Services in that town cost 20% less. In its land 1 fight in 3 is against the people of the fair. | Nothing. |
 
 - **The trouble's people** are enemies the game already has (`KINDS[kind].people`, by the role of the site). In a land named by a law as
   having one enemy, and at a lord's seat, nothing changes.

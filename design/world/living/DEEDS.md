@@ -122,7 +122,7 @@ where every Burden is.
 One number, −5 to 10, beside coin on the strip, in the side panel and on the character sheet, with a wreath as its sign. The hover says what is told of
 you, what the place you stand in has heard, what it does there, and what the next step up would do.
 
-- **It is earned** by deeds that others saw, by each lord beaten (+1), and by a challenge met. It is lost by foul deeds, down to ill fame.
+- **It is earned** by deeds that others saw, by each lord beaten (+2), by each errand kept (+1), and by a challenge met. It is lost by foul deeds, down to ill fame.
 - **Word travels 3 days of road in a day**, as tidings do. Each deed is kept with its day and its place, and a town adds up only what has reached it. A
   place that has not heard treats you as nobody, in both senses: ill fame has to catch up with you too.
 
@@ -144,6 +144,19 @@ you, what the place you stand in has heard, what it does there, and what the nex
   burn the bedding* (fever); *A grain cart was stopped*, *Bark in the bread* (hunger); *The bear is loose*, *The hiring row* (fair). They are met nowhere else.
 - **Six keepers take a load** for an offer of their own: the Grey Sister takes physic; the Mess Sergeant, the Almoner, and the Parish Priest take grain; the Old
   Master and the Drill Sergeant take arms.
+
+## What was changed after the first measuring
+
+The tables below are from before these changes.
+
+- **Sieges and fairs come more often.** A trouble begins every 2 days, not 3, out of a bag with two wars and three fairs beside one fever and one failed harvest. Up to 3
+  wars may run at once, not 2. A siege lasts 11 to 18 days (before: 9 to 15), a fair 16 to 24 (before: 8 to 12). On a given day 20% of the lands are marked by a trouble, before 16%.
+- ***Take their coin* is offered in half of the towns at war.** Which ones is fixed for each war of a run.
+- **Renown grows faster:** a beaten lord gives 2, not 1, and a kept errand gives 1.
+
+Measured with 80 and 90 short runs a side (standard error of the fights 0.7): the bot that seeks deeds stood before a besieged gate 18 times in 100 runs (before: 1 in 100 in this
+sample, 5 in 100 in the large one below) and at an open fair 7 times (before: 0, and 4), and reached Renown 3 in 17% of its runs (before: 3%). The number of fights in a run did not
+change beyond chance. The bot keeps no errands, so what those add is not in these numbers.
 
 ## What was measured
 

@@ -44,12 +44,13 @@ const LENDERS = {
 // ======================================================================================================== deeds
 // id, kind (of the trouble), label (the kind of deed, above the name), name, line (one line of flavour). The rules of each are in ../deeds.js, under the same id.
 // The numbers: price (coin), days, coin (what you get), favour, renown, fall (what it does to the chance that the town falls, in hundredths), cut (days taken off a stage),
+// share: the part of the towns at war where it is offered; which ones is fixed for each war (Take their coin),
 // gate: { attribute: how much } (one of them is enough), foe (who is fought), up (levels above the enemies of this land)
 // the sign of a kind: the sign its trouble has everywhere else (ui/living-view.js), the seal of a realm, and the sign of Renown
 const SIGNS = { war: ['t-war', 'war'], fever: ['t-fever', 'fever'], harvest: ['t-harvest', 'dearth'], fair: ['t-fair', 'good'], realm: ['tie', 'acc'], renown: ['renown', 'renown'] };
 const DEEDS = [
   // ---- war ----
-  { id: 'coin', kind: 'war', label: 'War', name: 'Take their coin', verb: 'Sign on', line: 'A sergeant writes your name down. He spells it his own way.', favour: 1, fall: 10, cut: 2 },
+  { id: 'coin', kind: 'war', label: 'War', name: 'Take their coin', verb: 'Sign on', line: 'A sergeant writes your name down. He spells it his own way.', favour: 1, fall: 10, cut: 2, share: .5 },
   { id: 'turn', kind: 'war', label: 'War', name: 'Change sides', verb: 'Change sides', line: 'They ask what the others paid. They pay more. They do not smile.', coin: 30, renown: -2, fall: 20, cut: 3, foul: true },
   { id: 'back', kind: 'war', label: 'War', name: 'Give the Banner back', verb: 'Give it back', line: 'The sergeant strikes your name out. He presses hard.', favour: -1 },
   { id: 'council', kind: 'war', label: 'War', name: 'Speak at the council', verb: 'Speak', line: 'Nine men at a table, and eight of them want to go home.', price: 20, days: 3, gate: { presence: 4, wits: 4 }, heard: 3, favour: 1, renown: 2 },
@@ -86,7 +87,8 @@ const TIDINGS = { price: 5, free: 'raven', far: 40, most: 3, sell: 8, fresh: 5, 
 
 // ======================================================================================================== Renown
 const RENOWN = { min: -5, max: 10,
-  lord: 1,                                    // a lord beaten
+  lord: 2,                                    // a lord beaten
+  promise: 1,                                 // an errand kept
   hire: { at: 2, pct: -25 }, ill: { at: -2, pct: 25 },   // what a town that has heard asks for a follower
   breaks: { per: 3, most: 3 },                // each so many points: the breaking point of enemies in a land that has heard is 1 Health higher
   stand: -2,                                  // at this or less, enemies in a land that has heard do not break

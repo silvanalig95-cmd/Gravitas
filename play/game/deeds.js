@@ -81,7 +81,7 @@ function attach(E) {
   // for the strip: the number, what is told, and the rule. `here` is what the place you stand in has heard
   function renownView(S) { if (!on(S)) return null; const h = kept(S), n = renown(S), here = heard(S), R = RN(), J = defOf('joins').at;
     return { n, here, last: h.fame.slice(-4).reverse().map(x => ({ n: x.n, text: x.w, where: nameOf(S, x.s), day: x.d })), does: nameDoes(S, here), next: nameNext(here), wait: hearsIn(S, S.map.at),
-      rule: ['Renown is what is told of you. Deeds that others saw raise it, and foul ones lower it.', `Word of a deed travels ${TU.pace} days of road in a day. A place that has not heard of it treats you as nobody.`],
+      rule: [`Renown is what is told of you. An errand you kept raises it by ${R.promise}, a lord you beat by ${R.lord}, and a deed by what it says. Foul deeds lower it.`, `Word of a deed travels ${TU.pace} days of road in a day. A place that has not heard of it treats you as nobody.`],
       steps: [`${R.hire.at} or more: taking on a follower costs ${-R.hire.pct}% less.`, `Every ${R.breaks.per}: the breaking point of enemies is 1 Health higher, up to ${R.breaks.most}.`, `${J.join(' and ')}: someone asks to join you.`, `${defOf('council').heard} or more: councils hear you, and realms trust you with a Writ.`, `${defOf('challenge').heard} or more: challengers come.`, `${signed(R.ill.at)} or less: followers cost ${R.ill.pct}% more, and enemies do not break.`, `${signed(defOf('shun').heard)} or less: villages pay you to leave.`] }; }
 
   // ======================================================================================================== 4. loads
@@ -153,8 +153,10 @@ function attach(E) {
     lineRen = n => `**Renown** ${mark(n)}`, foeName = id => (Fight.FOES[id] || {}).name || id;
   const foeFor = (S, def, salt) => { const l = [].concat(def.foe || []); return l[T.mix(S.map.run, 5100 + (salt || 0) * 13 + S.map.at) % l.length]; };
   const lvlHere = S => E.levelNow(S);
+  // a sergeant signs men on in some of the towns at war only: which ones is fixed for each war of a run
+  const signsHere = (S, X, site) => T.mix(T.mix(chron(S).seed, 7100 + X.id), site) / 4294967296 < defOf('coin').share;
   const MAKE = {
-    coin(S, o, c) { const X = c.war, h = kept(S), b = h.ties.banner, R = realmHere(S, S.map.at), aim = aimOf(S, X), mine = c.s.realm === X.plan.b; if (b) return null; const P = H().TIES.banner.pay;
+    coin(S, o, c) { const X = c.war, h = kept(S), b = h.ties.banner, R = realmHere(S, S.map.at), aim = aimOf(S, X), mine = c.s.realm === X.plan.b; if (b || !signsHere(S, X, S.map.at)) return null; const P = H().TIES.banner.pay;
       side(S, o, X, aim, mine);
       o.text = [`You take on the tie **The Banner**`, `**Coin** [+${P}] for each fight you win in the lands of this war`, 'Enemies there do not break', lineFav(S, R, o.def.favour)]; return o; },
     turn(S, o, c) { const X = c.war, b = kept(S).ties.banner, aim = aimOf(S, X), mine = c.s.realm === X.plan.b; if (!b || b.t !== X.id || b.side === c.s.realm) return null; side(S, o, X, aim, mine);
@@ -219,7 +221,7 @@ function attach(E) {
   // the names of what could be done at a place, for the map: what stands there is taken as it was last told
   function deedsAt(S, id) { if (!on(S)) return []; const C = chron(S), s = C.W.sites[id], K = S.map.heard || {}; if (!s || s.kind !== 'town') return []; const out = []; const c = scene(S, id), knows = X => X && K[X.id] && K[X.id][0] >= 2; const over = x => { const tw = turnedOf(S, x[2]); return (x[0] === 'cart' && tw.stop != null) || ((x[0] === 'barn' || x[0] === 'guard') && !(T.oddsOf(tw, 'leaves', TU.leaves) > 0)); };
     const add = l => { for (const x of l) if (kept(S).done[`${x[2].id}:${x[0]}:${id}`] == null && !over(x)) out.push({ id: x[0], name: defOf(x[0]).name, icon: signOf(defOf(x[0]))[0], hue: signOf(defOf(x[0]))[1] }); };
-    if (knows(c.siege && c.siege.T)) add(['word', 'hold', 'open'].filter(x => x !== 'open' || s.sub !== 'city').map(x => [x, 'war', c.siege.T])); else if (knows(c.war)) add(['coin'].concat(s.sub === 'village' ? [] : ['council']).filter(x => x !== 'coin' || !kept(S).ties.banner).map(x => [x, 'war', c.war]));
+    if (knows(c.siege && c.siege.T)) add(['word', 'hold', 'open'].filter(x => x !== 'open' || s.sub !== 'city').map(x => [x, 'war', c.siege.T])); else if (knows(c.war)) add(['coin'].concat(s.sub === 'village' ? [] : ['council']).filter(x => x !== 'coin' || (!kept(S).ties.banner && signsHere(S, c.war, id))).map(x => [x, 'war', c.war]));
     if (c.fever && knows(c.fever.T)) add((c.fever.stage === 'cordon' ? ['pass', 'physic', 'cart'] : ['physic', 'cart']).map(x => [x, 'fever', c.fever.T])); if (c.hunger && knows(c.hunger.T)) add((s.sub === 'village' ? ['share'] : c.hunger.stage === 'flight' ? ['share', 'famine'] : ['share', 'barn', 'guard']).map(x => [x, 'dearth', c.hunger.T])); if (c.fair && knows(c.fair)) add(['lists', 'purse'].map(x => [x, 'good', c.fair]));
     return out; }
 
@@ -320,10 +322,12 @@ function attach(E) {
   const payLoad = { text: g => `A load of ${H().LOADS[g].name}`, off: (S, g) => on(S) && countOf(S, g) ? null : `You carry no load of ${H() ? H().LOADS[g].name : g}.`, take: (S, g) => { const c = drop(S, c => loadOf(c) === g); note('spent', g, c && c.paid || 0); return !!c; } };
   // a gate that is open to you for this visit (troubles.js asks it first)
   { const gate0 = LIVING && LIVING.gate; if (LIVING) LIVING.gate = function (S, site, b) { const p = on(S) && S.map.hand && S.map.hand.pass; if (p && p.s === site.id && p.d === S.map.day && !T.lostAt(chron(S), site.id, S.map.day)) return false; return gate0(S, site, b); }; }
-  api.landHook = { state, shift, pay: payLoad };
+  // an errand kept: whoever waited for it tells it on
+  const errandKept = (S, out) => { if (on(S)) fame(S, RN().promise, 'A promise kept', out); }, errandTells = S => on(S) ? RN().promise : 0;
+  api.landHook = { state, shift, pay: payLoad, errandKept, errandTells };
 
   return { next, fits, push, fightOver, openFight, termsFor, pass,
-    api: { handHook: null, deeds, deedsAt, priceAt, deed, market, openMarket, trade, tidings, tellTidings: tell, renown, heard, renownView, fame, ties: tiesOf, loads, loadLimit: limitOf, loadPrice: worth, loadPays: paysFor, gateOf, bindTie: bind, scene, handOf: kept, seePrices } };
+    api: { handHook: null, deeds, deedsAt, priceAt, deed, market, openMarket, trade, tidings, tellTidings: tell, renown, heard, renownView, fame, ties: tiesOf, loads, loadLimit: limitOf, loadPrice: worth, loadPays: paysFor, gateOf, bindTie: bind, signsHere, scene, handOf: kept, seePrices } };
 }
 
 const Hand = { attach, ATTR, GOODS };

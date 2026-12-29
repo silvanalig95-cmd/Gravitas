@@ -897,7 +897,7 @@ function errandView(S, e) { const W = worldOf(S), M = S.map, K = ERRANDS.kinds[e
   const way = shown != null ? wayBetween(S, M.at, shown) : wayOver(S, M.at, maybe), among = maybe ? maybe.length : 0;
   const last = held ? e.last : M.day + timeFor(S, e, M.at) + coSlack(S), left = last - M.day, need = way ? way.days : null, lvl = to && K.keep === 'win' ? (dealt(S, to).level || 0) + growth(S) + (K.up || 0) : null, E = e.foe ? Fight.FOES[e.foe] : null;
   const seat = !!to && heldSeat(S, to), landName = land ? land.name : 'that land';
-  const kept = R ? ' ' + favourKeptSays(S, R) : '', lost = R ? ` Your favour with ${R.name} falls by 1.` : '', dayWord = n => n === 1 ? '1 day is' : `${n} days are`;
+  const told = api.landHook ? api.landHook.errandTells(S) : 0, kept = (R ? ' ' + favourKeptSays(S, R) : '') + (told ? ` Your Renown rises by ${told}.` : ''), lost = R ? ` Your favour with ${R.name} falls by 1.` : '', dayWord = n => n === 1 ? '1 day is' : `${n} days are`;
   const says = { where: to && to.name ? `${to.name}, ${siteWord(W, to)} in ${landName}.` : shown != null ? `A site in ${landName}. It is marked on the map.` : `1 of ${among} sites in ${landName}. ${held ? 'They are' : 'They will be'} marked on the map.`,
     day: held ? (left > 0 ? `The last day is day ${last}. ${dayWord(left)} left.` : `The last day is day ${last}. That is today.`) : `If you promise it today, the last day is day ${last}. That is ${plural(left, 'day')} from today.`,
     way: !way ? 'No way leads there from where you stand.' : shown == null ? `The shortest way over all ${among} sites takes ${plural(way.days, 'day')} from where you stand. The nearest of them is ${plural(near, 'day')} away.` : way.days ? `The shortest way from where you stand takes ${plural(way.days, 'day')}.` : 'You stand on this site.',
@@ -907,7 +907,7 @@ function errandView(S, e) { const W = worldOf(S), M = S.map, K = ERRANDS.kinds[e
       : K.keep === 'win' ? `The enemy is ${E ? E.name : 'an enemy of that land'}, at level ${lvl}. That is ${plural(K.up || 0, 'level')} stronger than the other enemies of that site. The promise is kept when you win this fight. If you yield, the promise is broken.`
       : shown != null ? 'You know which site holds it. When you arrive there, you choose what to do with what you find.' : `It is at 1 of these ${among} sites. You are not told which. A site is out of the search when you have been there, or when you know what it holds. When you find it, you choose what to do with it.`,
     late: need != null && need > left ? (shown != null ? 'The shortest way takes more days than are left.' : 'The shortest way over all of these sites takes more days than are left.') : null };
-  return { id: e.id, kind: e.kind, name: K.name, title: w.title, line: w.line, held, by: { site: e.by, name: (W.sites[e.by] || {}).name || null }, realm: R ? { id: R.id, name: R.name } : null, favours: R ? favourKept(S, R) : [], to: to ? { site: to.id, name: to.name || null, kind: to.kind, sub: to.sub || null } : null,
+  return { id: e.id, kind: e.kind, name: K.name, title: w.title, line: w.line, held, by: { site: e.by, name: (W.sites[e.by] || {}).name || null }, realm: R ? { id: R.id, name: R.name } : null, favours: R ? favourKept(S, R) : [], tells: told, to: to ? { site: to.id, name: to.name || null, kind: to.kind, sub: to.sub || null } : null,
     land: land ? { id: land.id, name: land.name } : null, shown, hidden: shown == null, found: !!e.found, took: held ? e.took : null, last, left, need, can: need == null ? null : need <= left, way, near, maybe, coin: e.coin, tier: e.tier, rarity: e.tier == null ? null : RARITY[e.tier], pays: e.tier != null, level: lvl, foe: e.foe || null, band: e.band || null, lost: w.lost, says }; }
 
 // ---- the board of a town ----
@@ -967,7 +967,7 @@ function errandsArrive(S, id) { let kept = false;
   return kept; }
 function keepErrand(S, id) { const M = S.map, i = openErrands(S).findIndex(e => e.id === id); if (i < 0) return false; const e = M.errands[i], w = errandWords(S, e), m = S.me, out = []; M.errands.splice(i, 1);
   const k = m.deck.findIndex(c => c.id === ERRANDS.card && c.errand === id); if (k >= 0) m.deck.splice(k, 1);
-  if (e.coin) apply(S, [['coin', e.coin]], out); coKept(S, e, out); moveFavour(S, e.realm, 1, out); S.stats.kept = (S.stats.kept || 0) + 1;
+  if (e.coin) apply(S, [['coin', e.coin]], out); coKept(S, e, out); moveFavour(S, e.realm, 1, out); if (api.landHook) api.landHook.errandKept(S, out); S.stats.kept = (S.stats.kept || 0) + 1;
   let cards = e.tier == null ? [] : drawCards(S, { n: 3, tier: [e.tier, e.tier] }); if (e.tier != null && cards.length < 3) cards = drawCards(S, { n: 3, tier: [Math.max(0, e.tier - 1), e.tier] });
   if (cards.length) push(S, { kind: 'cards', title: 'A promise kept', label: cards.length > 1 ? `A Promise becomes 1 of these ${cards.length} cards. Choose 1, or none.` : 'A Promise becomes this card, if you take it.', text: `${w.kept} The promise is kept: ${w.title}.`, out, cards, kept: id });
   else push(S, { kind: 'result', title: 'A promise kept', text: `${w.kept} The promise is kept: ${w.title}. A Promise is removed from your deck.`, out, kept: id });
