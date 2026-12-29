@@ -1,0 +1,696 @@
+{
+ "_thread": {
+  "school": "The signature cards of the bosses",
+  "people": "each boss is the person of prompts/figures.json, in the same words, with the deed named first and the look after it",
+  "places": "one place for each boss, another corner of it than in the figure, and the same one for cards that follow each other: the hall under snow (The Revenant Knight), the heath in fog (The Hedge Knight), the lake ice (The Jarl), the mine chamber (The Inquisitor's Mute), the flooded abbey (The Choir Below), the scaffold in copper light (The Headsman), the chalk track (The Creditor)",
+  "view": "mostly from where the player stands: the boss faces us, comes at us, or stands over us"
+ },
+ "card/e_hardquestion": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a gaunt clean-shaven witchfinder of fifty leaning forward over a bare table towards the viewer, in a long black wool gown, a white linen coif under a wide floppy black felt hat, a small wooden cross held up in one hand, his lips parted and his pale eyes waiting for the answer",
+  "setting": "in a bare whitewashed parish room, with grey daylight from one small window lying across the wall behind him",
+  "mood": "Quiet and patient: there is no right answer. Cold window light on white linen and black wool."
+ },
+ "card/e_drink": {
+  "shot": "person",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a heavy red-faced drunk knight drinking deep, seen from the side, his head thrown back and a fat leather wine flask tipped up to his mouth in one raised hand, red wine running down his unshaven chin, bareheaded, in a dented mail shirt and a rusted breastplate half unbuckled",
+  "setting": "on an open heath, with one wind-bent thorn tree dim behind him under a wide yellow and grey evening sky",
+  "mood": "Thirsty, and lost to everything else: each swallow makes him worse, and harder to stop. Low yellow sun on wet leather."
+ },
+ "card/e_falter": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a heavy unshaven drunk knight stumbling forward off his balance, one foot caught behind him and both arms flung out, bareheaded, in a dented mail shirt and a rusted breastplate half unbuckled, his longsword dropped in the mud three paces back",
+  "setting": "on a rutted sheep track over a bare heath, with a tall wayside stone at one side and pale puddles at the other, in slanting rain under a low slate-grey storm sky",
+  "mood": "Heavy and sad: the legs have stopped listening. Cold grey light on wet iron."
+ },
+ "card/s_greatswing": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a heavy red-faced drunk knight swaying on wide-set feet and facing the viewer, his longsword drawn far back behind his right shoulder in both hands and his whole body twisted round after it, unshaven and bareheaded, in a dented mail shirt and a rusted breastplate half unbuckled",
+  "setting": "beside a thick wooden tether post on a darkening heath, under a dull orange and purple dusk sky",
+  "mood": "One long unsteady breath before something very heavy. Last orange light from behind him."
+ },
+ "card/s_greatswing2": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a heavy unshaven drunk knight at the end of one huge level swing, bareheaded, in a dented mail shirt and a rusted breastplate half unbuckled, his longsword flung out straight in both hands, and before him a thick wooden post cut clean through, its upper half toppling away",
+  "setting": "on a darkening heath with heather to the horizon, under a dull orange and purple dusk sky with long dark clouds",
+  "mood": "Blind, wide, and terrible: it would have cut a door in half. Last orange light on flying splinters."
+ },
+ "card/s_drill": {
+  "shot": "close",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a heavy unshaven drunk knight standing suddenly straight and steady, his longsword held upright beside his right shoulder in both hands in a perfect guard, his feet square and his eyes clear, bareheaded, in a dented mail shirt and a rusted breastplate, a leather flask lying forgotten in the grass behind him",
+  "setting": "facing the viewer on a frost-pale heath, with white mist in the hollows behind him under a clear pale gold dawn sky",
+  "mood": "Sober for the length of one breath: somebody once taught him well. Thin gold morning light on old mail."
+ },
+ "card/s_couch": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fog",
+  "subject": "a tall hedge knight sitting a heavy grey horse and lowering a long lance with a faded pennon, the lance halfway down from upright to level, in full mismatched plate harness dulled with mud and dents, his visor down, the horse stamping and blowing steam",
+  "setting": "on a grassy track across an open heath beside a tall boundary stone, in pale morning fog that hides everything behind him",
+  "mood": "Unhurried: he settles in the saddle, and the point comes down. Flat white fog light on dull iron."
+ },
+ "card/s_lance": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a tall hedge knight charging out of the fog straight towards the viewer on a heavy grey horse at full gallop, bent low behind one long levelled lance, its iron point already very near, in full mismatched plate harness dulled with mud and dents, his visor down",
+  "setting": "on a grassy track across an open heath, with torn turf flying up from the hooves and pale fog closing behind him",
+  "mood": "Thunder out of a white silence: one point, and a whole horse behind it. Pale flat fog light."
+ },
+ "card/s_ridedown": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a great grey horse rearing up over the viewer, its iron-shod front hooves high in the air, and leaning forward over its neck a tall hedge knight in full mismatched plate harness dulled with mud and dents, his visor down",
+  "setting": "on a road deep in mud, with clods flying up at both sides, in driving rain under a black and grey storm sky",
+  "mood": "Merciless and heavy: he does not mean to stop. Cold storm light on wet flanks and dull iron."
+ },
+ "card/s_salute": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a trim grey-bearded man raising his sword straight up before him in a courteous salute and looking calmly at the viewer over its crossguard, in a steel cap, a breastplate over a green padded doublet and a town officer's gilt chain",
+  "setting": "in the cobbled market square of a walled town, with long flags hung from the gabled houses and a dim ring of watching townsfolk behind him under a clear blue noon sky",
+  "mood": "Courteous and confident: he has already seen how you stand. Clear noon light on grey steel and green cloth."
+ },
+ "card/s_firstblood": {
+  "shot": "deed",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a trim grey-bearded man straightening up again after a lunge, his sword still held out level at arm's length, its point dark red and one red drop falling from it, in a steel cap, a breastplate over a green padded doublet and a town officer's gilt chain",
+  "setting": "inside a wide ring of white chalk on the cobbles of a market square, with a dim row of watching townsfolk behind him under a dull orange evening sky",
+  "mood": "Neat and lawful: a small wound, and the town will call it fair. Low orange evening light and long shadows."
+ },
+ "card/s_verse": {
+  "shot": "back",
+  "who": "many",
+  "light": "fire",
+  "subject": "a thin chorister in a ragged white linen surplice seen from behind, his head bowed, and before him, facing the viewer, a tall heavy tonsured deacon in a stained gold-embroidered vestment, one hand raised high to beat time, his chest filled and his lips just parted",
+  "setting": "before the altar of a small shrine church, with banks of candles burning behind the deacon and more choristers waiting in the shadow at both sides",
+  "mood": "The breath before the first word, and everyone here knows what it will be. Gold candlelight behind a raised hand."
+ },
+ "card/s_verse2": {
+  "shot": "below",
+  "who": "many",
+  "light": "fire",
+  "subject": "a tall heavy tonsured deacon in a stained gold-embroidered vestment, both arms flung up and wide and his head thrown back in one great shout, and close behind him hollow-eyed choristers in ragged white linen surplices, their mouths wide open",
+  "setting": "on the altar steps of a small shrine church, with every candle flame behind them blown flat to one side and the dark vault above",
+  "mood": "Final and exultant: it has been said, and it will be so. Wild gold candlelight from behind."
+ },
+ "card/s_hymn": {
+  "shot": "close",
+  "who": "many",
+  "light": "dusk",
+  "subject": "two hollow-eyed choristers in ragged white surplices walking side by side straight towards the viewer, singing with wide open mouths, and close behind them a tall heavy tonsured deacon in a stained gold-embroidered vestment, beating time with one raised hand",
+  "setting": "coming down the worn steps of a hillside shrine, with the small church black behind them under a deep red dusk sky",
+  "mood": "Sweet and wrong: the old tune, with new words. Deep red evening light on torn white linen."
+ },
+ "card/s_penance": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a tall emaciated flayed prior holding out a curved knife to the viewer with its handle first, his other palm open beside it and dark with blood, in a black habit, the skin gone from his scalp, face and hands to leave dark dry sinew",
+  "setting": "in a bare stone chapter house, with cold grey daylight falling from one high narrow window onto the empty wall benches behind him",
+  "mood": "Grave, almost kind: he has done his share, and now it is your turn. Cold window light on dark sinew."
+ },
+ "card/s_knives": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a long loop of black prayer beads held up in the raised hand of a flayed prior, the hand all dark dry sinew without skin, and among the beads a row of small bare iron knives hanging down side by side",
+  "setting": "against the black wool of his habit, in the light of many small candle flames close behind",
+  "mood": "Devout and deadly: he knows it by heart, and there is a blade for every line. Low red candlelight."
+ },
+ "card/s_ring": {
+  "shot": "above",
+  "who": "one",
+  "light": "night",
+  "subject": "a ring of tall rough standing stones round a small fire, the long black shadows of the stones thrown outwards on every side like the spokes of a great wheel, and beside the fire a hierophant in robes of undyed wool and a stag's skull mask with sawn antlers, his arms spread wide",
+  "setting": "on the bare turf of a hilltop at night, with a pale path trodden round outside the stones",
+  "mood": "Slow and enormous: the stones do not move, and the ring turns. Red firelight in the centre, and black night all round."
+ },
+ "card/s_unname": {
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a tall hierophant holding up one torn page that burns away in his raised hand, his masked head bent towards the viewer, in robes of undyed wool and a dark mantle, the face behind a mask cut from a stag's skull with sawn antlers",
+  "setting": "among tall standing stones that rise black behind him under a deep violet dusk sky",
+  "mood": "Calm and final: when it has burned, there was never anyone. One small yellow flame in cold violet dusk."
+ },
+ "card/s_pole": {
+  "shot": "below",
+  "who": "one",
+  "light": "fog",
+  "subject": "a gaunt stooped old ferryman standing in the prow of his flat boat, a long heavy ferry pole swung back over his shoulder in both hands and river water streaming from its end, in a deep hood and a long patched brown coat",
+  "setting": "seen from the water, with the wide river behind him lost in thick grey-green fog",
+  "mood": "Practised and pitiless: the river has shown him where to push. Dull green fog light."
+ },
+ "card/s_fare": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "night",
+  "subject": "the bony open hand of an old ferryman held out in the light of a small iron lantern, a few worn silver coins lying in its palm, the frayed cuff of a long patched brown coat round the wrist",
+  "setting": "over the wet planks of a flat ferry boat that tilts on black river water at night",
+  "mood": "He counts it twice, and the boat rocks while he does. Small yellow lantern light on worn silver."
+ },
+ "card/s_pushpike": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a close-packed block of pikemen in steel caps and brown padded coats marching down straight towards the viewer, the long pikes of the front rank levelled and all the others standing up behind them like a forest, their grey-bearded captain in a breastplate walking at the corner with one arm raised",
+  "setting": "over a wide slope of trampled yellow stubble, under a dull grey overcast sky",
+  "mood": "One slow step and then another: nobody in the front rank could stop if he wanted to. Flat grey daylight."
+ },
+ "card/s_doublepay": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "the compact grey-bearded captain of a free company sitting on the shut lid of a great iron-bound chest and holding up one large iron key for everybody to see, looking straight at the viewer, in a well-kept breastplate over a padded brown leather coat",
+  "setting": "before the striped tents of a mercenary camp, with the dim shapes of waiting men in steel caps behind him under a low golden evening sky",
+  "mood": "Shrewd and still: every eye in the camp is on the key. Low gold evening light."
+ },
+ "card/s_doublepay2": {
+  "shot": "back",
+  "who": "many",
+  "light": "low sun",
+  "subject": "the captain of a free company seen from behind, in a breastplate over a padded brown leather coat, standing at one side and throwing back the lid of a great iron-bound chest heaped with silver coin, and beyond the chest a press of men in steel caps leaning in with wide eyes and lit faces",
+  "setting": "before the striped tents of a mercenary camp, under a low golden evening sky",
+  "mood": "Greedy and glad: now they will fight as though it were their own war. Low gold light on silver."
+ },
+ "card/s_rksalute": {
+  "shot": "person",
+  "who": "one",
+  "light": "snow",
+  "subject": "a dead knight holding a notched longsword upright before his shut visor in both gauntlets, in rusted plate armour hung with cobwebs and the rotted threads of a surcoat, a withered grey neck showing at the gorget, snow lying on his shoulders",
+  "setting": "in the roofless great hall of a ruined castle, with snow falling through the broken rafters behind him out of a dark slate-blue winter sky",
+  "mood": "Cold, correct, and patient: the watch is still being kept. Pale snow light on rust."
+ },
+ "card/s_rkcut": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a dead knight striding forward out of a hard slanting cut, his notched longsword swept down and out before him in both gauntlets, in rusted plate armour hung with cobwebs and the rotted threads of a surcoat, the visor shut, snow whirling off his shoulders",
+  "setting": "across the snow-covered flagstones of a roofless great hall, with broken rafters and a cold hearth dim behind him under a dark slate-blue winter sky",
+  "mood": "Exact and without anger: a lesson learned two hundred years ago. Pale snow light on rusted steel."
+ },
+ "card/s_rkraise": {
+  "shot": "below",
+  "who": "one",
+  "light": "snow",
+  "subject": "a dead knight standing over the viewer with his notched longsword raised straight up above his helmet in both gauntlets, in rusted plate armour hung with cobwebs and the rotted threads of a surcoat, the visor shut, a withered grey neck showing at the gorget",
+  "setting": "between the broken walls of a roofless great hall, with snow drifting down past him out of a dark slate-blue winter sky",
+  "mood": "The arms go up and stay there, and nothing in them trembles. Pale snow light on rust and a dark blade."
+ },
+ "card/s_rkfall": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a dead knight bowed towards the viewer over the blow that has just fallen, his notched longsword driven down in both gauntlets through a split flagstone, snow and stone chips bursting up round it, in rusted plate armour hung with cobwebs and the rotted threads of a surcoat, the visor shut",
+  "setting": "on the snow-covered floor of a roofless great hall, with broken rafters dim behind him under a dark slate-blue winter sky",
+  "mood": "It fell where you were standing, and the stone did not stop it. Pale snow light on rusted steel."
+ },
+ "card/s_shieldstorm": {
+  "shot": "close",
+  "who": "many",
+  "light": "storm",
+  "subject": "a line of northern hearth-men in grey furs and iron caps all leaning forward together behind big round red and ochre shields held rim over rim, coming straight at the viewer, and in the middle above the shields an old jarl with a braided grey beard and a wolf-fur cloak",
+  "setting": "across wide lake ice, in driving sleet under a heavy dark grey storm sky",
+  "mood": "The whole line, leaning: it does not strike, it arrives. Grey storm light on wet wood and fur."
+ },
+ "card/s_horn": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dusk",
+  "subject": "an old northern jarl with a braided grey beard standing with his head thrown back and his chest filled, a great curved war horn held in both hands just before his mouth, its wide end pointing away over the ice, bareheaded, in a wolf-fur cloak over mail",
+  "setting": "on a frozen lake beside the tall carved prow of a longship held fast in the ice, under a deep red winter dusk sky",
+  "mood": "One long breath, and then the whole lake will know. Red winter dusk, and breath like smoke."
+ },
+ "card/s_horn2": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dusk",
+  "subject": "a long dark line of northern men in furs with round shields and burning torches coming out of a black pine forest onto the ice, and out in front of them an old jarl in a grey wolf-fur cloak, standing with his war horn lifted high in one hand",
+  "setting": "on a wide frozen lake under a deep red winter dusk sky",
+  "mood": "He had thought there was nobody left to hear it. A row of small yellow flames under a red sky."
+ },
+ "card/o_jarlaxe": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "an old northern jarl coming at the viewer in long strides with bared teeth and a braided grey beard, one long-hafted axe swung back over his right shoulder in both hands, in a fur-rimmed iron cap and mail, a grey wolf-fur cloak flying behind him",
+  "setting": "over wind-swept lake ice, with the bare mast of a frozen longship far behind him under a hard clear pale blue winter sky",
+  "mood": "Old, proud, and finished with giving orders: this one he does himself. Hard clear winter daylight."
+ },
+ "card/s_reliquary": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a small gilt reliquary shaped like a little house with a pointed roof, hanging at the bare ribs of a skeleton bound in tarnished gold wire, and the long finger bones of one hand pulling its tiny door open onto pitch darkness",
+  "setting": "among rags of faded red brocade, in the light of many low candle flames",
+  "mood": "Very slow and very quiet: it was shut for a reason. Low gold candlelight, and none behind the door."
+ },
+ "card/s_reliquary2": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "the upright skeleton of a saint with its arms spread, and out of the open door of a small gilt reliquary at its ribs a thick black swarm of flies pouring towards the viewer, the bones bound in tarnished gold wire and rags of red brocade, a dented halo plate fixed behind the skull",
+  "setting": "in a painted crypt, with banks of low candles burning dim behind it",
+  "mood": "What was kept so long has not kept well. Gold candlelight, darkened by wings."
+ },
+ "card/s_benediction": {
+  "shot": "below",
+  "who": "one",
+  "light": "window",
+  "subject": "the skeleton of a saint bending down over the viewer with one hand of bare bones stretched out in blessing, the bones bound in tarnished gold wire and rags of red brocade, a dented halo plate fixed behind the skull, a small gilt reliquary hanging at the ribs",
+  "setting": "under the painted vault of a crypt, in one slanting shaft of pale daylight from a broken hatch above",
+  "mood": "Tender, and much too close: it blesses what it means to keep. Pale daylight on old gold and bone."
+ },
+ "card/s_tribute": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "the tall broad skeleton of a barrow-king sitting on a stone throne and leaning forward, one bony hand held out open towards the viewer, palm up and empty, large and near, in a corroded scale hauberk and a rotted purple mantle, a pale crown on the bare skull",
+  "setting": "in a great burial vault, with heaps of grave silver and two guttering torches dim behind him",
+  "mood": "Regal and unashamed: he is dead, and it is still due. Low torchlight on bone and dull silver."
+ },
+ "card/s_crown": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "window",
+  "subject": "the bare skull of a barrow-king bowed under a broad pale crown, the crown so heavy that the bone of the brow has cracked beneath it, chips of bone fallen on the collar of a rotted purple mantle",
+  "setting": "in the dark of a burial vault, where one thin shaft of grey daylight comes in between broken roof stones",
+  "mood": "He was not allowed to put it down when he died. Thin grey daylight on pale metal and bone."
+ },
+ "card/s_judgement": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a broad fair-bearded man standing before the viewer and raising a long broad-bladed sword straight up over his head in one hand, his other palm laid on his breast as if to swear, bareheaded, in polished half-armour under a deep blue surcoat with one white stag on it",
+  "setting": "in the clean-swept yard of a castle, with a covered wooden gallery of seated lords and townsfolk dim behind him under a clear cold blue sky",
+  "mood": "Lawful and certain: the rules have been read out twice, and this is the last of them. Clear cold daylight."
+ },
+ "card/s_judgement2": {
+  "shot": "deed",
+  "who": "one",
+  "light": "clear",
+  "subject": "a broad fair-bearded man throwing his whole weight forward behind one great downward cut, a long broad-bladed sword sweeping down before him in both hands, bareheaded, in polished half-armour under a deep blue surcoat with one white stag on it, the cloth flying out behind him",
+  "setting": "on the clean-swept stones of a castle yard, with a wooden gallery of townsfolk risen to their feet dim behind him under a clear cold blue sky",
+  "mood": "The law comes down, and everybody stands up to see it. Hard clear daylight on blue cloth."
+ },
+ "card/s_gauntlet": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a steel gauntlet lying on bare paving stones, large and near, seen from the level of the ground, and ten paces behind it a broad fair-bearded man waiting with folded arms, bareheaded, in polished half-armour under a deep blue surcoat with one white stag on it",
+  "setting": "in the wide empty yard of a castle, with a stone gatehouse dim behind him under a low amber evening sun",
+  "mood": "It will lie there until somebody answers it, and he has all evening. Low amber light and long shadows."
+ },
+ "card/s_breakguard": {
+  "shot": "through",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a big grey-haired knight stepping in towards the viewer with a scarred sneering face, a great two-handed sword swung back over his right shoulder for the next blow, bareheaded, in blackened plate and a black cloak",
+  "setting": "seen through the jagged hole just broken in a thick wooden shield, its split planks black and near, with a dull red dusk sky behind him",
+  "mood": "Whatever was held up against him is gone. Red dusk through splintered wood."
+ },
+ "card/s_sneer": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a big grey-haired knight half turned away and looking back at the viewer over one shoulder with a curled lip and half-shut eyes, scarred and bareheaded, in blackened plate and a black cloak, a ragged hole in his surcoat where the badge was cut out",
+  "setting": "on a low hill above a trampled field, with a torn standard leaning dim behind him under a dull grey overcast sky",
+  "mood": "He has watched better people than you run away. Flat grey daylight on black plate."
+ },
+ "card/s_soften": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a lean hard-faced thief-taker walking unhurried down a narrow lane straight towards the viewer, a short heavy cudgel drawn back at his side in one fist, in a long oiled leather coat and a wide-brimmed brown hat that shadows his eyes",
+  "setting": "between the shuttered timber houses of a town, on wet cobbles in thick yellowish morning fog",
+  "mood": "Nothing personal: bruised goods are easier to carry. Dull fog light, and nobody at any window."
+ },
+ "card/s_closetrap": {
+  "shot": "through",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a lean hard-faced thief-taker standing square in the only way out and spreading a wide weighted net between both raised hands, in a long oiled leather coat and a wide-brimmed brown hat that shadows his eyes",
+  "setting": "seen through the broken stone arch of a cellar mouth, in an empty town lane under a slate-blue dusk sky",
+  "mood": "He was here first, and there is no other door. Cold blue dusk, and a little yellow light from a far gate."
+ },
+ "card/s_closetrap2": {
+  "shot": "below",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a lean hard-faced thief-taker leaning down over the viewer with a pair of open iron shackles hanging on their chain from one fist, in a long oiled leather coat and a wide-brimmed brown hat that shadows his eyes, the coarse cords of a net spread across the whole view before him",
+  "setting": "in an empty town lane, with the broken stone arch of a cellar mouth above him under a slate-blue dusk sky",
+  "mood": "A live one pays better, and that is the only reason. Cold blue dusk through the meshes."
+ },
+ "card/s_raise": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a huge thick-armed man shoving the thick haft of a great iron-bound wooden maul out crosswise before him in both fists, straight at the viewer, in a black leather hood with two eyeholes that covers his whole head, bare to the waist under a long brown leather apron",
+  "setting": "in a mine chamber between timber pit props, with a red brazier of coals dim behind him",
+  "mood": "Only a shove, to make room for what comes next. Red coal light from behind and below."
+ },
+ "card/s_higher": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "a huge thick-armed man heaving a great iron-bound wooden maul up past his shoulder in both fists, leaning back under its weight, in a black leather hood with two eyeholes that covers his whole head, bare to the waist under a long brown leather apron",
+  "setting": "in a mine chamber between timber pit props, with a red brazier of coals behind him and the rock roof close above",
+  "mood": "Higher, and it has not stopped yet. Red coal light climbing up the iron."
+ },
+ "card/s_mfall": {
+  "shot": "below",
+  "who": "one",
+  "light": "fire",
+  "subject": "the huge iron-bound wooden head of a maul coming down out of the dark straight at the viewer, and high behind it the huge thick-armed man who swings it, in a black leather hood with two eyeholes that covers his whole head, bare to the waist under a long brown leather apron",
+  "setting": "under the rock roof of a mine chamber, with the red light of a coal brazier behind him",
+  "mood": "Wordless, and too late to move. Red coal light round one great black weight."
+ },
+ "card/s_dragfree": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a huge thick-armed man leaning back with all his weight and dragging at the haft of a great wooden maul, its iron-bound head sunk deep in the broken stone floor, in a black leather hood with two eyeholes that covers his whole head, bare to the waist under a long brown leather apron",
+  "setting": "facing the viewer in a mine chamber full of hanging stone dust, with timber pit props and a red brazier of coals dim behind him",
+  "mood": "For one moment his back is bent and his hands are full. Red coal light through dust."
+ },
+ "card/s_yourface": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a man-shaped thing pressing both its long hands to its own unfinished face of smooth wet clay, pushing hollow eyes and a mouth into shape while it stares at the viewer, in a traveller's stolen brown coat with the hood up, dripping fen water and weed",
+  "setting": "among tall dead reeds at the edge of a black fen pool, in low green-grey fog",
+  "mood": "Familiar and utterly wrong: another moment, and you will know it. Dim green-grey light on wet clay."
+ },
+ "card/s_coat": {
+  "shot": "back",
+  "who": "two",
+  "light": "fire",
+  "subject": "a man-shaped thing in a traveller's stolen brown coat with the hood up, seen from behind, fen water and weed dripping from the hem and one pale hand too long for its sleeve, and before it in an open inn door a stout woman in a white apron, lifting a candle and smiling",
+  "setting": "on a wet doorstep, with a warm room and a stair behind her and falling rain in the dark all round",
+  "mood": "It has your coat, and they will give it your room. Warm candlelight that does not reach under its hood."
+ },
+ "card/s_blessing": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "the dried wax-white body of a long-dead bishop saint standing upright and raising one thin white hand in blessing, its sunken eyes closed, in rotted embroidered vestments over a long white robe, a tarnished mitre on its head, cobwebs and candle wax on its shoulders",
+  "setting": "in the choir of an old shrine church, with cold morning light falling through a tall coloured window behind it and dust hanging in the air",
+  "mood": "Still and gracious: the wounds close, and they are its own. Cold blue and gold window light on bloodless skin."
+ },
+ "card/s_laylow": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "a long-dead bishop saint, wax-white and dried to the bone, standing upright and stretching out a bent crozier, in rotted embroidered vestments and a tarnished mitre, and three paces before it a proud knight in gilded plate and a scarlet cloak brought down on his hands and knees as if under a great weight",
+  "setting": "on the flagstones of a dark shrine church, with ledges of guttering candles behind them",
+  "mood": "For the proud: nobody has touched him. Low candlelight on white skin and gilded steel."
+ },
+ "card/s_lance1": {
+  "shot": "deed",
+  "who": "one",
+  "light": "clear",
+  "subject": "a tall proud tourney rider going by at an easy canter, one thick striped lance held level before him, in fluted plate and a great crested helm, a short red and gold quartered surcoat over his armour, his tall horse draped to the hooves in red and gold cloth",
+  "setting": "on the yellow sand of a tourney field, with a low wooden barrier and striped pavilions dim behind him under a bright blue noon sky with white cloud",
+  "mood": "Easy and curious: the first one is only to see how you sit. High clear sunlight on silk and fluted steel."
+ },
+ "card/s_lance2": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a tourney rider galloping straight towards the viewer, bent low behind one thick striped lance, its blunt iron point large and near, in fluted plate and a great crested helm, a short red and gold quartered surcoat over his armour, his tall horse draped in red and gold cloth",
+  "setting": "down the length of a tourney field, with yellow sand flying up and a low wooden barrier running away behind him under a bright blue noon sky",
+  "mood": "He has the distance now. Hard clear sunlight and flying sand."
+ },
+ "card/s_lance3": {
+  "shot": "below",
+  "who": "many",
+  "light": "clear",
+  "subject": "a proud tourney rider standing up in his stirrups, the broken stump of a thick striped lance lifted high in one hand and splinters falling round him, in fluted plate and a great crested helm, a short red and gold quartered surcoat over his armour, his tall horse draped in red and gold cloth",
+  "setting": "before a high wooden gallery hung with banners, its crowd on their feet, under a bright blue noon sky with white cloud",
+  "mood": "The third is for the gallery, and they have waited all day for it. Brilliant clear noon sun."
+ },
+ "card/s_forbid": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a very tall gaunt woman filling the gap between two leaning stones, both long arms stretched out to either side so that her long black mantle, stitched from many dark cloths, bars the way like a curtain, a black veil over all but her long pale chin",
+  "setting": "at the top of a hill path, with a huge ringed moon low behind her in a deep blue night sky",
+  "mood": "No further: there is no voice, and no need of one. Cold moonlight round a great black shape."
+ },
+ "card/s_brew": {
+  "shot": "above",
+  "who": "one",
+  "light": "fire",
+  "subject": "a wide black iron cauldron of dark green water with two small straw dolls turning slowly on its steaming surface, and bent over its rim a very tall gaunt woman in a black veil and a long black mantle stitched from many dark cloths, stirring with a long bare branch",
+  "setting": "on the earth floor of a turf hut strewn with dry herbs, with red embers glowing round the foot of the cauldron",
+  "mood": "One for each name she was given. Dull red ember light and thin green steam."
+ },
+ "card/s_march": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "overcast",
+  "subject": "the burned dead of a whole town walking slowly along a road straight towards the viewer, rank behind rank, all charred black and cracked grey like burnt logs, their clothes burned to a few black rags, grey ash rising round them like mist",
+  "setting": "on an ancient paved road over a plain of ash, with the black shell of a town gate behind them under a dull ash-grey sky",
+  "mood": "They do not hurry, and they do not stop. Flat grey light through drifting smoke."
+ },
+ "card/s_bury": {
+  "shot": "below",
+  "who": "many",
+  "light": "dusk",
+  "subject": "three burned dead townsfolk standing close round the edge of an open grave and leaning over to look down at the viewer, charred black and cracked grey like burnt logs, their clothes burned to a few black rags, grey ash running out of their open hands",
+  "setting": "seen from the bottom of the grave, its dark earth walls near at both sides, against a dull red dusk sky",
+  "mood": "There are more of them in the ground than standing, and there is still room. Dull red dusk, going out."
+ },
+ "card/s_decree": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "an empty suit of mail and black plate sitting upright like a king on a high stone chair, one empty gauntlet raised in command, a rotted dark blue mantle on its shoulders, only darkness above its open collar, and over that darkness a plain iron crown hanging in the air",
+  "setting": "at the end of a long bare hall with rows of empty benches, in cold grey daylight from high narrow windows",
+  "mood": "It is read out to nobody, and it is still the law. Cold window light, and none inside the collar."
+ },
+ "card/s_crownfall": {
+  "shot": "below",
+  "who": "one",
+  "light": "night",
+  "subject": "a plain heavy iron crown falling through the air towards the viewer, large and near, and high above it the empty suit of mail and black plate that wore it, bending forward in a rotted dark blue mantle, with only darkness over its open collar",
+  "setting": "at the head of a broken stone stair, with torn cloud and a thin moon in a deep blue night sky behind",
+  "mood": "It was always going to fall on someone. Cold moonlight on dark iron."
+ },
+ "card/s_gnaw": {
+  "shot": "person",
+  "who": "one",
+  "light": "snow",
+  "subject": "a very tall stick-thin figure holding a long bare bone crosswise up to the black hollow of its cowl in both its hands of dry straw, the bone gnawed thin in the middle, in a threadbare brown sacking shroud that hangs flat as if on nothing",
+  "setting": "on a snow-dusted field of broken stubble, with the gnawed posts of an empty granary dim behind it under a hard white-yellow winter sky",
+  "mood": "It has had the marrow, and it is still hungry. Thin sour winter light."
+ },
+ "card/s_emptybowl": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "low sun",
+  "subject": "an empty wooden bowl held out in a hand of dry straw, its worn inside so deep and dark that no bottom can be seen, a little chaff on its rim, a sleeve of threadbare brown sacking hanging from a wrist as thin as a stick",
+  "setting": "over snow-dusted stubble, in the long yellow light of a low winter sun",
+  "mood": "Meek and bottomless: it asks for very little, and then it asks again. Thin yellow evening light."
+ },
+ "card/s_command": {
+  "shot": "close",
+  "who": "many",
+  "light": "low sun",
+  "subject": "an old white-bearded earl stretching out one arm before him in a quiet order, straight-backed, in blackened scale armour under a scorched ochre and brown cloak, a thin iron circlet on his brow, and close behind him a few gaunt armed men in burnt brown coats all stepping forward as one",
+  "setting": "on a hill of grey cinders with burned fields running off behind them, under a low ochre evening sun",
+  "mood": "He has not raised his voice since the county burned, and he has not needed to. Low ochre light."
+ },
+ "card/s_standard": {
+  "shot": "below",
+  "who": "many",
+  "light": "dawn",
+  "subject": "an old white-bearded earl lifting a tall charred banner pole upright in both hands, its scorched ochre cloth opening in the wind high above him, in blackened scale armour under a brown cloak, a thin iron circlet on his brow, and at both sides of him gaunt men in burnt brown coats rising to their feet",
+  "setting": "on a hill of grey cinders among leaning black stones, against a deep red dawn sky streaked with ash",
+  "mood": "What is left of a county stands up straight. Deep red first light behind the cloth."
+ },
+ "card/s_cverse": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
+  "subject": "three drowned monks risen from black water only to the shoulders, their swollen pale faces turned to the viewer and their mouths just beginning to sing, in sodden black cowls hung with water weed, slow rings spreading over the water round them",
+  "setting": "in the flooded nave of a sunken abbey, with drowned stone arches and a few tapers burning on a ledge dim behind them",
+  "mood": "Very soft at first, so that you lean closer. A few weak yellow flames, doubled in the black water."
+ },
+ "card/s_cverse2": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a drowned monk standing waist-deep in black water before the viewer, his mouth wide open in song and dark water running out of it down his chin, the face swollen and pale, in a sodden black habit and cowl hung with water weed",
+  "setting": "in the flooded nave of a sunken abbey, with drowned stone arches, the cowls of two others and a few burning tapers dim behind him",
+  "mood": "The second verse is louder, and there is no breath in it. Weak yellow candle flames and wet black wool."
+ },
+ "card/s_cverse3": {
+  "shot": "deed",
+  "who": "many",
+  "light": "fire",
+  "subject": "three drowned monks climbing one behind another up broad stone steps out of black water, their heads thrown back and their mouths wide open, in sodden black habits and cowls hung with water weed, water streaming from their sleeves, the first one holding a swollen old book shut against his breast",
+  "setting": "in the flooded nave of a sunken abbey, with a great fallen bell half under water and a ledge of burning tapers dim behind them",
+  "mood": "They have come up to be heard. Weak yellow candle flames on streaming wool."
+ },
+ "card/s_chymn": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "fire",
+  "subject": "the whole drowned choir of an abbey standing in close rows and facing the viewer, dozens of monks in sodden black habits and cowls with swollen pale faces, every mouth wide open in one great chord, the black water before them leaping up in rings and spray",
+  "setting": "under the huge drowned arches of a sunken abbey, with long rows of tapers flaring behind them",
+  "mood": "Vast and beautiful, and nothing living can stand in it. Yellow candle flames on a thousand ripples."
+ },
+ "card/s_hour": {
+  "shot": "through",
+  "who": "one",
+  "light": "fog",
+  "subject": "a thin bloodless rider with long white hair coming slowly straight towards the viewer on a gaunt white horse along a line of seven tall dark poles, an hourglass held up in one gloved hand, in a herald's long wool tabard bleached of all colour",
+  "setting": "seen through the broken plank wall of a fisherman's hut on a frozen lake, in still pearl-grey fog",
+  "mood": "Courteous, punctual, and seven poles away. Pale even fog light with no shadows."
+ },
+ "card/s_glass": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "snow",
+  "subject": "an hourglass with dark wooden ends held upright in a white-gloved hand, all its black sand still heaped in the upper glass and the lower glass empty, the bleached sleeve of a herald's tabard at the wrist",
+  "setting": "before the white mane of a gaunt horse, in softly falling snow",
+  "mood": "He turns it over, and waits politely. Soft white snow light; the sand is the one dark thing."
+ },
+ "card/s_glass2": {
+  "shot": "below",
+  "who": "one",
+  "light": "snow",
+  "subject": "a thin bloodless white-haired rider leaning down from the saddle of a gaunt white horse and holding an hourglass out over the viewer, its black sand pouring down in a thick stream and almost gone from the upper glass, in a herald's long wool tabard bleached of all colour",
+  "setting": "on a frozen lake, with snow falling past him out of a heavy pearl-grey snow sky",
+  "mood": "No malice in it at all: the sand runs, and he watches it for you. Pale snow light with no shadows."
+ },
+ "card/s_tears": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "storm",
+  "subject": "the weathered face of a veiled lady carved in limestone, spotted with lichen, dark water welling up in the carved eyes and running down both cheeks in black streaks, one drop hanging from the chin",
+  "setting": "in the open porch of a hilltop shrine, with grey rain falling behind",
+  "mood": "She has wept since the famine winter, and the stone is wearing away. Dim wet storm light."
+ },
+ "card/s_stonehand": {
+  "shot": "below",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a weathered limestone statue of a veiled woman saint reaching down over the viewer from its plinth with one heavy stone hand, the hand very large and near and its carved fingers half closed, in a long carved robe spotted with grey lichen, dark stains running down from the carved eyes",
+  "setting": "in the yard of a hilltop shrine, against a flat dull grey sky",
+  "mood": "Slow and certain: it has had a long time to think about where. Flat grey daylight on old stone."
+ },
+ "card/s_interest": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "dusk",
+  "subject": "a row of silver coins in stacks on a flat stone, each stack taller than the one before it, and a long dry brown hand wound in grey grave cloth laying one more coin on top of the tallest",
+  "setting": "at the low stone doorway of a grassy burial mound, under a dull green dusk sky",
+  "mood": "It is worked out to the day, and it does not stop growing. Last dull green light on silver."
+ },
+ "card/s_foreclose": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a very tall gaunt figure stooping before the shut door of a small farmhouse and pressing a lump of red wax onto an iron chain drawn across it, wound in a long grey grave cloth that trails on the ground, a dry brown face in the shadow of its hood",
+  "setting": "at the side of a white chalk track, with a grassy burial mound beyond under a dull grey sky",
+  "mood": "The house was taken before anybody knocked. Flat grey daylight, white chalk, and one spot of red."
+ },
+ "card/s_foreclose2": {
+  "shot": "close",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a very tall stooping gaunt figure stepping towards the viewer with one long brown hand held out, wound in a long grey grave cloth, a dry brown face in the shadow of its hood, and behind it a file of bent porters in grey shrouds carrying away a cradle, a table and a bed",
+  "setting": "along a white chalk track to a low dark doorway in a grassy burial mound, under a dull grey sky",
+  "mood": "Nothing is left off the list, and there is one thing still to fetch. Flat grey daylight on chalk."
+ },
+ "card/s_heft": {
+  "shot": "person",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a broad heavy-shouldered headsman holding one long-hafted axe level before him in both hands and weighing it, his head bent over its broad square iron blade, in a black hood with two eyeholes and a sleeveless brown leather jerkin, his thick arms bare",
+  "setting": "on a high scaffold above a city square, with gabled roofs dim behind him and a low copper sun in a hazy yellow sky",
+  "mood": "He takes his time over it. Low copper light on dark iron and bare arms."
+ },
+ "card/s_hfall": {
+  "shot": "deed",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a broad heavy-shouldered headsman bringing one long-hafted axe down from high above his head in both hands towards a bare wooden block, the axe head broad, square and dark, in a black hood with two eyeholes, a sleeveless brown leather jerkin and a long stained apron, his thick arms bare",
+  "setting": "on the boards of a high scaffold over a silent city square, with gabled roofs dim behind him and a low copper sun in a hazy yellow sky",
+  "mood": "One stroke, and no second look at where to put it. Low copper light behind a dark shape."
+ },
+ "card/s_wrench": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a broad heavy-shouldered headsman with one boot set hard on a scarred wooden block, hauling with both arms at the haft of an axe sunk deep in the wood, in a black hood with two eyeholes, a sleeveless brown leather jerkin and a long stained apron, his thick arms bare",
+  "setting": "facing the viewer on the boards of a high scaffold, with gabled roofs and a low copper sun in a hazy yellow sky behind him",
+  "mood": "The wood has hold of it, and for a moment he has only a handle. Low copper light."
+ },
+ "card/s_question": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "an empty heavy oak chair with open iron cuffs on both its arms, turned to face the viewer, large and near, and standing behind it with one hand laid on its high back a gaunt clean-shaven witchfinder in a long black wool gown, a white linen coif under a wide floppy black felt hat",
+  "setting": "in a low stone cellar, in the yellow light of one hanging lantern",
+  "mood": "The chair is ready, and so is the answer. Small yellow lantern light, and the black cellar all round."
+ },
+ "card/s_brand": {
+  "shot": "below",
+  "who": "one",
+  "light": "night",
+  "subject": "a gaunt clean-shaven witchfinder of fifty bending over the viewer and lowering a long iron rod, its red-hot glowing tip very near and smoking, in a long black wool gown, a white linen coif under a wide floppy black felt hat",
+  "setting": "on a village green by night, with shuttered thatched houses behind him under a black sky with a thin moon",
+  "mood": "He keeps it hot between questions. Red light from below on black wool and white linen."
+ },
+ "card/s_light": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fog",
+  "subject": "a worn bearded knight of fifty walking with bowed head, his longsword trailing from one hand, bareheaded, in dented grey plate under a torn white coat burned at the hem, and five paces behind him a round pale light hanging in the air at the height of his shoulders and following him",
+  "setting": "across a snowy field of leaning banner poles, in thick slate-grey fog",
+  "mood": "It follows him as it always did, and he no longer looks round. Pale steady light in grey fog."
+ },
+ "card/s_smite": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a worn bearded knight of fifty with his longsword raised high in both gauntlets and his lips moving in prayer, looking down at the viewer with hollow sleepless eyes, bareheaded, in dented grey plate under a torn white coat burned at the hem",
+  "setting": "on a field of trampled snow, with a round pale light standing close behind his head and a black storm sky above",
+  "mood": "He still says the words before the blow, and they are still answered. Pale hard light behind a dark figure."
+ },
+ "card/s_courtesy": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a stout smiling silver-haired host holding out to the viewer a broad silver dish on which a blood-stained dagger lies, his eyes quite still above the smile, in a long wine-red velvet gown trimmed with dark fur, a gold chain on his breast",
+  "setting": "in the doorway of a candlelit dining hall, with a laid table dim and golden behind him",
+  "mood": "Courteous to a fault: he gives back everything he is given. Warm gold candlelight on silver and red velvet."
+ },
+ "card/s_delighted": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a stout smiling silver-haired host standing with his arms opened wide in welcome at the far end of a long table laid with white linen, silver and burning candles, in a long wine-red velvet gown trimmed with dark fur, a gold chain on his breast, one empty chair drawn out at the near end",
+  "setting": "in a great dark hall where every other chair is empty",
+  "mood": "He has laid a place for you, and he knew the day. Golden candlelight, and no other guest."
+ }
+}

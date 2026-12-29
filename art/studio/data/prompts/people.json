@@ -1,0 +1,152 @@
+{
+ "figure/plague-doctor": {
+  "subject": "a leech, a spare stooping man of fifty-five with a short grey beard and red-rimmed eyes, in a close black leather cap and a long black waxed coat, a linen cloth pulled down from his mouth to his chin, holding up a squat glass jar of dark water with black leeches clinging inside it",
+  "setting": "in the open back of a canvas-covered wagon, with hanging knives, a bone saw and rolls of linen dim behind his shoulders, and rain falling in a dark blue-grey sky beyond",
+  "mood": "Courteous, tired, and paid first. Cold wet daylight on the glass, and shadow under the canvas."
+ },
+ "figure/smith": {
+  "subject": "a smith, a broad man of fifty with cropped iron-grey hair, heavy black brows and burn-scarred forearms, in a scorched leather apron over a dark wool shirt with the sleeves rolled high, a heavy hammer resting on one shoulder, looking straight out",
+  "setting": "before the red mouth of his forge, with tongs and horseshoes hanging dim on the wall behind him",
+  "mood": "Slow, blunt, and not to be hurried. Red coal light on one side of him, dark on the other."
+ },
+ "figure/duelist": {
+  "subject": "a fencing master, a lean upright man of forty with a long pale face, short black hair and an old scar down one cheek, in a tight dark green doublet buttoned to the chin, a blunt practice sword held upright against his shoulder in one gloved hand, his chin raised",
+  "setting": "in a swept yard, with a rack of wooden swords along a sunlit wall dim behind his shoulders, under a clear deep blue morning sky",
+  "mood": "Exact, cool, and never quite satisfied. Clear morning sun from one side, sharp on the scar."
+ },
+ "figure/camp-follower": {
+  "subject": "a broad woman of fifty with a hard shrewd look, a camp follower, in a grey headcloth knotted at the nape and a stained apron, sleeves rolled above thick forearms, holding out a wooden bowl of steaming broth before her",
+  "setting": "under the canvas tilt of her cart, with strings of onions and snow-covered tents dim behind her shoulders, under a slate-blue winter sky",
+  "mood": "Practical, unsentimental, and open for business. Blue snow-light, with a warm glow from a fire out of view."
+ },
+ "figure/abbess": {
+  "subject": "an abbess, a tall straight-backed woman of sixty with a long pale lined face and steady grey eyes, in a white linen wimple, a black veil and a black wool habit, a ring of big iron keys held at her breast",
+  "setting": "in a bare stone cloister, with a row of narrow arched windows and grey-blue daylight dim behind her",
+  "mood": "Severe, patient, and hard to shock. Cool daylight from one side on white linen and iron."
+ },
+ "figure/bog-witch": {
+  "subject": "an old woman, a witch of the bog, thin and upright, with a narrow weathered face, one clouded eye and long loose wet grey hair, in a mud-brown hooded cloak pinned with a small bird skull, a round-bellied clay bottle held ready before her breast",
+  "setting": "among tall reeds and dead alders, with one standing stone dim in thick olive-green fog behind her",
+  "mood": "Unsurprised: she had it ready before anybody knocked. Dim green light, wet on hair and clay."
+ },
+ "figure/ferryman": {
+  "subject": "an old ferryman, gaunt and stooped, his long stubbled jaw showing under a deep hood, in a long patched grey coat, holding up a small iron lantern beside his face, a cord of other men's knives and rings slung across his chest",
+  "setting": "on the river at night, with the thick guide rope and wide black water dim behind him, under a starless dark green night sky",
+  "mood": "Patient and weary: he knows what everything is worth. One small yellow flame on his jaw and his knuckles."
+ },
+ "figure/charcoal-burner": {
+  "subject": "a charcoal burner, a thickset silent man of sixty, his face and beard black with soot and his eyes very pale, in a scorched sheepskin coat and a round leather cap, a small clay pot of glowing coals held against his chest",
+  "setting": "before snow-covered pines, with a thin column of smoke rising dim behind his shoulders, under a cold yellow-green winter sky",
+  "mood": "Speechless, and kinder than he looks. Red light of the coals from below, and cold snow-light round him."
+ },
+ "figure/sergeant": {
+  "subject": "a sergeant, a thickset man of fifty with a grey moustache and a broad red face, in a wide-brimmed iron hat, a mail shirt and a faded red and white livery coat, a short stick gripped across his chest, one eyebrow raised as he looks us over",
+  "setting": "on a dusty muster field, with a row of wooden posts and a palisade dim behind him, under a hazy yellow-ochre evening sky",
+  "mood": "Hard, loud, and not impressed so far. Low dusty sun from one side, with his eyes in the shade of the brim."
+ },
+ "figure/deserter": {
+  "subject": "a deserter, a gaunt bareheaded man of thirty-five with sunken cheeks and lank brown hair, in a torn quilted coat with the badge ripped from its breast, a dirty blanket round his shoulders, half a black loaf clutched to his chest, looking sideways over it",
+  "setting": "beside a broken field wall and bare thorn trees, dim behind him under a dull purple dusk sky",
+  "mood": "Hungry, ashamed, and ready to run again. The last cold light on hollow cheeks."
+ },
+ "figure/cutpurse": {
+  "subject": "a cutpurse, a slight young man of twenty with a sharp narrow face and a thin smile, in a frayed grey hood and a brown jerkin, a small horn dice cup held against his chest, his eyes sliding away to one side",
+  "setting": "among red and yellow market awnings, with the dim backs of townsfolk behind him under a strip of blue noon sky",
+  "mood": "Friendly, quick, and already counting. High noon sun, with half his face in the shade of the hood."
+ },
+ "figure/hired-blade": {
+  "subject": "a scarred man of forty, a hired blade, with a broken nose and a short grey beard, in a padded jack with a mail collar, his arms folded over a sheathed sword, rain dripping from his brows",
+  "setting": "in the yard of an inn, with a stable door and a hanging lantern dim behind him, under a dark indigo rain sky",
+  "mood": "Out of work, and in a poor temper about it. Wet blue light, and a little yellow from the lantern."
+ },
+ "figure/cult-acolyte": {
+  "subject": "a cult acolyte, a soft pale beardless man of thirty with a round patient face, in the deep hood of a long rough dark-brown robe, a clean white cloth folded over one forearm, the other hand held out with its palm up",
+  "setting": "at an empty crossroads, with one leaning standing stone dim behind him in thick grey-green fog",
+  "mood": "Gentle, attentive, and buying. Flat fog-light on the pale face and the white cloth."
+ },
+ "figure/torchbearer": {
+  "subject": "a thin boy of twelve, a torchbearer, with cropped dark hair and a grave tired face, in a patched wool tunic too big for him, a bundle of unlit torches hugged under one arm and one burning torch held up close beside his head",
+  "setting": "close before the rough stones of a low vault, with a stair dim in the dark behind his shoulder",
+  "mood": "Watchful, and asking a grown man's price. Warm torchlight on one side of his face."
+ },
+ "figure/bruiser": {
+  "subject": "a bruiser, a huge thick-necked man of thirty-five with a shaved head, a flattened nose and small calm eyes, in a sweat-stained undyed shirt with the sleeves torn off, his great forearms crossed, his knuckles bound in strips of linen",
+  "setting": "before the plank wall of a fighting pit, with the dim faces of onlookers above it, in dusty light from a roof hatch",
+  "mood": "Calm, good-natured, and very hard to move. Dusty gold light from above."
+ },
+ "figure/castellan": {
+  "subject": "a castellan, a dry narrow man of sixty with a clipped white beard and a pinched mouth, in a long dark grey gown and a close black cap, hugging a thick shut brown book to his chest, a bunch of keys on a cord round his neck",
+  "setting": "in a tall stone storeroom, with racks of spears rising into the dark behind him, in a slanting shaft of dusty daylight",
+  "mood": "Careful, and sorry to see anything leave. Pale daylight on the beard and the keys."
+ },
+ "figure/magistrate": {
+  "subject": "a magistrate, a heavy man of fifty-five with pouched eyes, smooth jowls and a small tight mouth, in a wide black gown with a broad grey fur collar and a round scarlet cap, a thin white staff held upright in one hand",
+  "setting": "before the high carved back of an oak chair, with a tall window of greenish glass dim beside it",
+  "mood": "Comfortable, bored, and never in doubt. Cold green daylight on the fur and the red cap."
+ },
+ "figure/herbwife": {
+  "subject": "a herbwife, an old woman of seventy, with a soft brown wrinkled face, sharp pale eyes and two long white braids hanging from under a dark green hood, a grey woollen shawl pinned over her gown, a lit candle held up in one hand, her lips pursed",
+  "setting": "in a low back room, with shelves of clay jars and hanging roots dim behind her",
+  "mood": "Nosy, wise, and about to say so. One candle, warm on brown skin and white hair."
+ },
+ "figure/hedge-priest": {
+  "subject": "a burly man of fifty, a hedge-priest, with a shaggy black beard going grey and the crown of his head shaved bald, in a patched brown habit with a stole of rough sacking, a plain wooden cross on his breast, a clay water jug held in both hands",
+  "setting": "inside a bare rock cell on a hillside, with daylight and a strip of blue sky at its mouth behind his shoulder",
+  "mood": "Cheerful on nothing at all. Clear daylight from the cave mouth on one side of him, cool rock on the other."
+ },
+ "figure/relic-thief": {
+  "subject": "a relic-thief, a thin sharp-faced man of thirty-five in a dusty pilgrim's cloak sewn with scallop shells, the hood fallen back, holding out a small parcel of waxed cloth closed with a red seal, smiling with his mouth only",
+  "setting": "before the porch of a church, with hanging ribbons and a queue of country people dim behind him, under a strong blue noon sky with white cloud",
+  "mood": "Devout, false, and in a hurry to sell. Bright noon sun on the waxed cloth."
+ },
+ "figure/bone-saint": {
+  "subject": "a bone-saint, the skeleton of a holy man bound upright in tarnished gold wire and rags of red brocade, a dented halo plate fixed behind the skull, its finger bones pressed together before its ribs",
+  "setting": "in the painted niche of a small crypt, with rows of candle stubs burning dim behind and below it",
+  "mood": "Humble, patient, and one finger short. Many low warm flames on wire and bone."
+ },
+ "figure/barrow-wight": {
+  "subject": "a barrow-wight, the dried leathery corpse of an ancient chieftain, with empty eye sockets, lank grey hair and long black nails, a corroded green bronze torc at its neck and a rotted wool cloak on its shoulders, holding out one tarnished gold cup",
+  "setting": "in a low stone burial chamber, with a heap of dull gold dim behind it",
+  "mood": "Cold, courteous, and glad to lend. Weak yellow lamplight from below on gold and dry skin."
+ },
+ "figure/hollow-king": {
+  "subject": "an empty suit of mail and black plate, upright as if it were worn, a rotted dark blue mantle on its shoulders, only darkness above its open collar, and over that darkness a plain iron crown hanging in the air",
+  "setting": "before the tall back of a black stone seat, with the dark doorways of tombs dim behind it in blue moonlight",
+  "mood": "Majestic, silent, and vacant. Cold moonlight from above on crown and mail."
+ },
+ "figure/lantern-ghost": {
+  "subject": "a lantern ghost, a tall hollow-cheeked old man made of pale mist, in a long faded grey hooded cloak, the reeds behind him showing faintly through his shoulders, an old lantern with a small pale flame held up before his chest",
+  "setting": "over the black water of a mere, with tall reeds dim behind him, under a starless deep teal night sky",
+  "mood": "Courteous, distant, and in no hurry. One small pale flame, cold on mist."
+ },
+ "figure/wildman": {
+  "subject": "a wildman, a sinewy sunburnt man wrapped in filthy brown animal skins, with matted hair and a beard to his belly full of twigs, a string of teeth round his neck, a rolled wolf hide hugged against his chest, his eyes lowered and sidelong",
+  "setting": "in a birch wood, with pale trunks and drifting smoke dim behind him, in low copper evening sun",
+  "mood": "Wary, proud of his goods, and not used to talk. Copper light from one side through smoke."
+ },
+ "figure/reaver-chief": {
+  "subject": "a reaver chief, a big wind-burned man of fifty with a red beard going grey and a long red plait over one shoulder, in a dark wet sealskin coat over rusty mail, a lit lantern held up in one fist, his eyes narrowed at something far off",
+  "setting": "on a black beach at night, with white surf dim behind him under a torn indigo storm sky",
+  "mood": "Patient, for a man of his trade. Yellow lantern light on wet hide, and spray in the wind."
+ },
+ "figure/drowned-man": {
+  "subject": "a drowned man, a swollen grey-white corpse in a sodden brown coat, water streaming from his hair, river weed over one shoulder, his eyes filmed white, one pale hand laid flat on his breast as if to beg pardon",
+  "setting": "before the wet black boards of a mill weir, with thin sheets of water falling dim behind him, under a heavy green-grey evening sky",
+  "mood": "Slow, sorry, and in everybody's way. Dim green light, with a wet shine on skin and cloth."
+ },
+ "figure/man-at-arms": {
+  "subject": "a man-at-arms, a square-built man of thirty-five with a heavy fair moustache and tired blue eyes, in an open steel helmet and a breastplate over a red and white livery coat, an empty leather scabbard held across his chest in both hands",
+  "setting": "before the dark arch of a castle gate, dim behind him under a slate-blue overcast sky",
+  "mood": "Steady, and grieving: the scabbard was his brother's. Flat cool daylight on steel and leather."
+ },
+ "figure/levy-spearman": {
+  "subject": "a lanky farmer of thirty, a levy spearman, with a long unshaven face grey with dust, in a rusty iron hat too big for him and a patched quilted jack, the ash shaft of a spear in the crook of his arm, looking back over his shoulder",
+  "setting": "in a marching column, with the spear points of others dim behind him in golden dust under a deep orange afternoon sky",
+  "mood": "Footsore, and looking for the way home. Low sun through the dust of an army."
+ },
+ "figure/witchfinder": {
+  "subject": "a witchfinder, a gaunt clean-shaven man of fifty with sunken cheeks, in a white linen coif under a wide floppy black felt hat and a plain round-necked black wool gown, a small black book held shut against his chest, looking down his long nose",
+  "setting": "on a village green, with low thatched houses and one bare post dim behind him, under a sulphur-yellow overcast sky",
+  "mood": "Tidy, certain, and paid by the head. Sour yellow daylight on white linen and black wool."
+ }
+}

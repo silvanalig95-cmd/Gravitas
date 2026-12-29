@@ -1,0 +1,777 @@
+{
+ "_thread": {
+  "school": "The common stock of the enemies, and the signature cards of the enemies that have no prompt in figures.json",
+  "view": "seen from where the player stands: whoever plays the card faces the viewer or comes at him; whoever suffers it is not there, or is turned away and plain (Sap the Will)",
+  "people": "a card that many enemies play shows ordinary people of the land, each in another colour; the dead (grey skin, grave linen) and the wolf only where nobody else plays the card",
+  "pairs": "a card that prepares another and the card that comes after show the same people in the same place from another view: Overhead, The Blow Falls (the giant in the sheepskin coat, a snowy fir wood); Great Arbalest, The Heavy Bolt (two men in ochre jacks, a siege camp at dawn); Break Away, Out of Reach (the thief in the green hood, the lane that ends at a high wall); Hue and Cry, Help Comes (the village green with its bell-cote at night); Heave, The Heave Lands (the drowned alder wood at green dusk); The Crush, Trample, The Column Passes (the narrow stone bridge over the flood); Takes Aim, Aimed Shot (the mossy oak wood in the morning)",
+  "enemies": {
+   "The Thing in the Fen": "a huge slow hill of black wet peat and tangled roots, old bones and broken fence posts sticking from its back, a wide dark mouth in its side",
+   "The Black Pilgrimage": "hooded penitents in torn black robes, barefoot, tall bare wooden crosses above their heads",
+   "Your Own Dead": "a dead man in a torn blue-grey travelling cloak and rust-eaten mail, the hood hanging over a withered grey jaw, a notched old sword with a faded red rag round its grip",
+   "The Slaver and His Crew": "a lean sunburnt man in a long dark red leather coat, a row of iron collars hanging from his belt; bare-armed men in grey shirts",
+   "The Toll-Breaker": "a huge bald man with a plaited black beard and a sleeveless bearskin coat, a massive wooden maul, its head a short thick log bound with two iron hoops",
+   "The Gaoler": "a heavy stooping man in a long frayed grey coat, a small lantern, a great ring of iron keys",
+   "The Inquisitor": "a thin pale old man with a shaven crown, in a white habit under a long black cloak",
+   "The Verderer": "a lean grey-bearded man in a dark green hooded coat with a silver-bound horn at his belt, a longbow or a broad hunting knife",
+   "The Bog-Witch": "as figure/bog-witch in people.json: a thin old woman with a narrow weathered face, one clouded eye and long loose wet grey hair, in a mud-brown hooded cloak pinned with a small bird skull",
+   "The Beggar King": "a fat pale man in a robe sewn from a hundred coloured rags, a crown of bent pewter spoons on his head",
+   "The Wrecked Crew": "half-drowned seamen in sodden grey shirts and brown canvas breeches",
+   "The Outlaw Chief": "a big broad man in a dark ochre hood and a long studded leather coat, a long axe; his men in brown hoods",
+   "The Plague Doctor": "a tall figure in a long waxed brown coat and a wide-brimmed black hat, a long beaked leather mask and round glass eyes, a thin white rod",
+   "The Townsmen": "plain townspeople in brown aprons, grey wool caps and white kerchiefs, each with a burning torch",
+   "The Assassin": "a slight woman in a close-fitting dark grey coat, a grey scarf over her nose and mouth, a long thin knife"
+  }
+ },
+ "card/e_cudgel": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a broad bearded man in a wool cap and a patched leather jerkin striding straight towards the viewer, one thick knotted wooden cudgel already raised beside his head, his jaw set",
+  "setting": "down a narrow muddy lane between high wattle fences, with leaning thatched roofs at either side under a flat grey overcast sky",
+  "mood": "Plain and heavy: he has done this before, and it will not take long. Dull grey daylight on wet mud."
+ },
+ "card/e_shiv": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a lean dirty hand sliding out of a wide ragged brown sleeve with a short crude knife held low, its narrow blade ground thin from an old iron spike, its grip wound with a strip of grey rag",
+  "setting": "against the dark folds of a cloak, in an alley lit by one lantern close behind",
+  "mood": "Hidden until now, and meant for the back. One small yellow light on dull iron."
+ },
+ "card/e_overhead": {
+  "shot": "below",
+  "who": "one",
+  "light": "snow",
+  "subject": "a giant of a man in a ragged sheepskin coat and a fur cap, leaning back with his legs wide apart, a huge rough club cut from a whole young tree held up high over his head in both hands",
+  "setting": "in deep snow between tall black fir trunks, against a flat yellow-grey winter sky",
+  "mood": "Slow and terrible: there is still a moment left to do something about it. A dark shape against cold snow light."
+ },
+ "card/e_overhead2": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a giant in a ragged sheepskin coat and a fur cap stooping over the huge rough club he has just brought down, its thick end sunk deep in the snow right before the viewer, snow and broken branches bursting up high at both sides of it",
+  "setting": "between tall black fir trunks, with powder snow hanging in the air under a flat yellow-grey winter sky",
+  "mood": "The whole weight of it has come down, and the ground shook. Cold, even snow light."
+ },
+ "card/e_greatblow": {
+  "shot": "deed",
+  "who": "one",
+  "light": "window",
+  "subject": "a heavy man in a dark red coat and an iron cap at the end of one huge downward blow with a great two-handed axe, the long oak table before him split clean in two, both halves of it tipping up and the jugs and plates flying",
+  "setting": "in the hall of a stone house, with overturned benches and a row of tall windows behind, in hard yellow daylight",
+  "mood": "One blow, and the thing that stood in its way is two things. Hard daylight in flying dust."
+ },
+ "card/e_rush": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a shaggy barefoot man in ragged brown furs running straight at the viewer with his head down and his mouth open in a shout, a short axe flung back behind him in one hand, dry earth flying up from under his feet",
+  "setting": "over a field of golden stubble, with a low orange sun close behind him and his long shadow reaching out before him under a hazy amber evening sky",
+  "mood": "Fast and thoughtless, and leaving no time to think. Low burning light from behind."
+ },
+ "card/e_jostle": {
+  "shot": "close",
+  "who": "many",
+  "light": "clear",
+  "subject": "three big men in patched leather coats and red wool caps walking abreast straight at the viewer, shoulder to shoulder and filling the whole width of a narrow street, the middle one with a hard thin smile, their elbows pushed out",
+  "setting": "between the crooked timber houses of a market town, with a spilled basket of apples before them, under a strip of bright blue morning sky",
+  "mood": "Rude and close: there is no way round them, and they know it. Bright morning light on plaster walls."
+ },
+ "card/e_harder": {
+  "shot": "close",
+  "who": "one",
+  "light": "storm",
+  "subject": "a red-faced man in a torn yellow coat coming towards the viewer along a row of straw men tied to posts, a thick wooden club in his fist, the farthest straw man only knocked askew, the next one bent over, the nearest smashed clean off its post",
+  "setting": "in a muddy drill yard in pouring rain, with a log palisade dim behind under a slate-blue storm sky",
+  "mood": "Each blow has been harder than the last, and he has come to the end of the row. Grey storm light on wet straw."
+ },
+ "card/e_closein": {
+  "shot": "above",
+  "who": "many",
+  "light": "fire",
+  "subject": "a dozen men in round iron caps and dull red coats standing shoulder to shoulder in one tight ring round a small bare patch of pale sand, all facing inwards, their lowered wooden staves pointing at the middle of it like the spokes of a wheel",
+  "setting": "on the trodden floor of a sunken pit, with torches burning along its rim and long shadows running in across the last bare ground",
+  "mood": "The open ground is smaller every time. Red torchlight round a shrinking patch of sand."
+ },
+ "card/e_getinside": {
+  "shot": "close",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a lean man in a close green doublet slipping sideways through the last narrow gap between the two halves of a great timber gate as it swings shut, his short sword already stretched out before him, his eyes on the viewer",
+  "setting": "seen from inside the dark gate passage of a castle, with a tall thin bar of rose-red dawn sky and a misty road behind him",
+  "mood": "Quick and thin as a knife: a gate left half shut is a gate left open. Cold pink first light in a dark passage."
+ },
+ "card/e_stophit": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a grave grey-haired man in a black doublet with a white collar, standing sidelong and quite still, one arm stretched out straight, the long narrow sword in his hand pointing directly at the viewer",
+  "setting": "in a bare fencing hall, with a row of tall windows down one side and dusty grey daylight falling across the wall behind him",
+  "mood": "He does not come forward. He only holds it there, and waits to be run on to. Calm, even window light."
+ },
+ "card/e_hammer": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a huge man in dark plate armour and a closed helmet towering over the cracked and splintered top of a big wooden shield that stands between him and the viewer, an iron hammer lifted high in both hands for another blow",
+  "setting": "in driving rain, against a heavy slate-black storm sky torn by one yellow gap of light",
+  "mood": "The shield may be as strong as it likes: he has all day. Wet steel and wet wood in storm light."
+ },
+ "card/e_punish": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a wiry scarred man bare to the waist, with a shaved head and a torn ear, holding up one fist bound in leather thongs, fresh red blood on its knuckles, and looking past it straight at the viewer with a thin smile",
+  "setting": "on the sand of a fighting pit, with a plank wall and a dim shouting crowd behind him, by the light of torches on poles",
+  "mood": "He has found the place that hurts, and he will not leave it. Hot torchlight out of the dark."
+ },
+ "card/e_finish": {
+  "shot": "below",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a hard-jawed man in a dark red coat and a black hood leaning over the viewer from straight above, a long dagger held point down in his raised fist, his open left hand reaching down",
+  "setting": "with tall grass heads standing black at both sides of him, against a flat blood-red dusk sky",
+  "mood": "The last thing seen from the ground: no anger in it, only haste. A dark shape on deep red light."
+ },
+ "card/e_cornered": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a young man in a torn grey coat backed into the corner of two high stone walls, crouching low, his teeth bared and his eyes wide, holding a broken spear out towards the viewer in both hands",
+  "setting": "at the dead end of a town yard at night, with white moonlight on the stones behind him and a strip of deep blue sky over the wall",
+  "mood": "There is nowhere left to go, so he will come this way. Cold moonlight, and black shadow at either side."
+ },
+ "card/e_worry": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a heavy bald barber-surgeon in a stained leather apron over a rolled-up white shirt, leaning in close with a calm attentive look, a pair of long thin iron pincers held up in one hand and a strip of blood-soaked linen hanging from the other",
+  "setting": "in a dim camp tent, with bowls and folded cloths on a chest behind him, by the light of one lamp hung low beside his head",
+  "mood": "Busy fingers and a kind voice: he will just take one more look. Yellow lamplight, and one red stain."
+ },
+ "card/e_snapshot": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a lean man in a padded grey jack and a round steel cap rising suddenly from behind a low field wall, facing the viewer, a crossbow held level in both hands, its curved steel bow spread wide like a pair of horns",
+  "setting": "on a green sheep hill, with yellow gorse at either side, under a bright blue windy sky with torn white cloud",
+  "mood": "There was nobody there a moment ago. Clear, hard spring sunlight."
+ },
+ "card/e_handgonne": {
+  "shot": "deed",
+  "who": "two",
+  "light": "dawn",
+  "subject": "two men in round steel caps and padded ochre jacks at either side of a huge crossbow mounted on a heavy wooden trestle, both leaning back with all their weight to haul on its thick string, its great steel bow spread wide like a pair of horns",
+  "setting": "on the earth bank of a siege camp, with sharpened stakes and dim tents behind, under a cold red and yellow dawn sky",
+  "mood": "Slow work, and both of them know what it is for. Raw first light on a great dark bow."
+ },
+ "card/e_handgonne2": {
+  "shot": "close",
+  "who": "two",
+  "light": "dawn",
+  "subject": "one thick iron-headed bolt, as long as an arm, standing right through the split boards of a big wooden shield and jutting out towards the viewer, and small and far off behind it two men in padded ochre jacks beside a huge crossbow on a trestle",
+  "setting": "on trampled ground before an earth bank with sharpened stakes, under a cold red and yellow dawn sky",
+  "mood": "The shield was good oak. It made no difference. Raw first light through the split wood."
+ },
+ "card/e_bristle": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "overcast",
+  "subject": "some thirty farm men in mud-brown smocks and straw hats crowded back to back in one tight round knot, their long spears pointing outwards on every side like the spines of a hedgehog",
+  "setting": "on the bare top of a low green hill, under a heavy slate-grey overcast sky",
+  "mood": "Frightened men, very close together, and not one soft place to touch. Flat grey daylight."
+ },
+ "card/e_fade": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a thin man in a long ash-grey cloak and hood stepping backwards into thick fog, already half gone, only the edge of his hood, one shoulder and the small knife in his hand still dark and clear",
+  "setting": "between the dim trunks of a birch wood, the fog green-grey and closing over him",
+  "mood": "There, and then not quite there: he will be back from another side. Flat, shadowless fog light."
+ },
+ "card/e_slip": {
+  "shot": "deed",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a slim young man in a short blue hood and patched brown hose, a scarf tied over his nose, leaning his whole body far over to one side on light feet, his arms loose, and beside him a heavy axe standing buried in the top of the fence post where he stood",
+  "setting": "at a split-rail fence on the edge of a village, with round haystacks behind, in low gold evening sun and long shadows",
+  "mood": "So heavy a blow, and he only leaned. Low gold light through straw dust."
+ },
+ "card/e_measure": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a tall dark-bearded man in an ochre tunic over mail, one eye shut, holding a short straight hazel stick upright at arm’s length before him with his thumb set against it, taking the height of the viewer as a builder takes the height of a tower",
+  "setting": "before a sunlit castle wall, with an empty wooden gallery above him under a clear blue morning sky",
+  "mood": "Patient and exact: he is in no hurry to begin. Clear, even sunlight."
+ },
+ "card/e_snatch": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "overcast",
+  "subject": "a thin dirty hand in a ragged grey sleeve, spread wide and reaching out for a fat brown leather purse that hangs by its cord from a broad belt over a blue wool coat",
+  "setting": "in the press of a street, with dim coats and baskets close behind, in dull overcast daylight",
+  "mood": "One quick pull, and then a great many corners to run round. Dull grey street light."
+ },
+ "card/e_lift": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a thin barefoot girl of ten with narrow eyes, in a patched brown dress and a red kerchief, holding a bunch of yellow wild flowers up to the viewer with one hand, while her other hand, held at her side, slips a leather purse into her apron",
+  "setting": "in a crowded market, with the dim backs and baskets of buyers pressing close behind her under striped awnings, in bright noon sunshine",
+  "mood": "A smile, and it is already gone. Bright market light and soft shade."
+ },
+ "card/e_dirt": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a stubbled man in a long mud-brown coat down on one knee with his arm flung out towards the viewer, a great spray of dry earth and grit bursting from his open hand and spreading wide through the air",
+  "setting": "on a dry churned field, the dust lit gold by a low evening sun behind him, under a dim orange sky",
+  "mood": "Cheap and quick: nobody fights well with his eyes shut. Low sun burning through dust."
+ },
+ "card/e_net": {
+  "shot": "below",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a lean man in a long dark leather coat and a wide-brimmed hat with both arms flung out, and above him a wide round net just thrown, opening in the air like a great web over the viewer, small lead weights flying out round its rim",
+  "setting": "on a bare road bank, against a wide pale orange dawn sky",
+  "mood": "It is already overhead. Black cords against a cold orange morning."
+ },
+ "card/e_standdeliver": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a masked rider in a long black cloak on a tall dark horse that stands square across the road, leaning down from the saddle towards the viewer with one gloved hand held out open, palm upwards",
+  "setting": "in a sunken lane between bare hedges at night, with a big white moon behind his shoulder in a dark green sky",
+  "mood": "Polite enough, and quite certain of the answer. Cold moonlight round a black shape."
+ },
+ "card/e_fine": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a thin sour man in a long black gown and a flat red cap, holding a pair of brass scales up before the viewer, a heap of silver coins in the one pan and an open iron shackle in the other",
+  "setting": "behind a bare table in the room of a toll house, with a barred window beside him and hard grey daylight on the wall",
+  "mood": "Pay it, or wear it: he does not mind which. Grey daylight on silver and rust."
+ },
+ "card/e_breakaway": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a wiry young man in a short green hood and patched red hose spinning round on one heel to run, his cloak torn loose and flying out behind him, one arm flung back to pull down a tall stack of empty baskets",
+  "setting": "in a steep cobbled lane that climbs between tall crooked houses to a high wall, in low yellow evening sun",
+  "mood": "Stopped now, or not at all. Long evening shadows on the cobbles."
+ },
+ "card/e_breakaway2": {
+  "shot": "below",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a thief in a short green hood and patched red hose sitting at his ease on top of a very high stone wall and looking down, one leg dangling, a fat purse swinging by its cord from his hand",
+  "setting": "above a steep cobbled lane, with crooked chimneys at either side, against a flat amber evening sky",
+  "mood": "Too high to follow, and in no hurry at all. The last warm light is up there with him."
+ },
+ "card/e_plate": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a stout tonsured man in a white surplice over a black gown, holding a wide round brass plate out towards the viewer in both hands, very near and large, a few silver coins on it, his eyes fixed on the viewer over its rim",
+  "setting": "in the aisle of a dark church, with rows of bowed heads and a bank of small candles dim behind him",
+  "mood": "It comes past again, and then again, and he remembers who gave what. Warm candlelight on brass."
+ },
+ "card/e_wishill": {
+  "shot": "close",
+  "who": "one",
+  "light": "storm",
+  "subject": "a gaunt woman in a long black shawl and a torn dun skirt standing quite still in a field of grey barley, one thin arm stretched out straight, her finger pointing at the viewer, her lips moving, the barley lying flat in a wide ring round her",
+  "setting": "with one bare thorn tree far behind her, under a low yellow-grey storm sky",
+  "mood": "She does not shout it. She says it once, and it is done. Sour storm light before the rain."
+ },
+ "card/e_chill": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "snow",
+  "subject": "a long dead grey hand with black nails, its fingertips resting on the thick planks of an oak door, and white frost spreading out from them over the wood in wide feathered stars",
+  "setting": "in the dark of a cold passage, with ice on the iron nails of the door",
+  "mood": "No grip and no weight, only the cold of it. Pale blue ice light on old wood."
+ },
+ "card/e_shriek": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a very thin woman in a torn white shift, her long black hair streaming, her head thrown back and her mouth stretched wide open in a scream, her arms held stiffly out from her sides, a cloud of black crows bursting up behind her",
+  "setting": "on a bare moor at night, with one leaning dead tree, under a dark green sky with a ringed moon",
+  "mood": "It goes through stone, and it goes on too long. Cold moonlight on white linen."
+ },
+ "card/e_dirge": {
+  "shot": "close",
+  "who": "many",
+  "light": "fog",
+  "subject": "five dead people in earth-stained grey linen shrouds standing waist-deep in a row of open graves, all turned towards the viewer, their hands folded and their mouths open in the same slow song",
+  "setting": "in a churchyard of leaning wooden crosses, in thick blue-grey morning fog",
+  "mood": "Not loud, and it knows every weight that anyone carries. Flat, pale fog light."
+ },
+ "card/e_clapirons": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a thickset man in a red and grey town coat and a round iron cap, holding a pair of heavy open wrist irons out towards the viewer, one ring in each hand, the short rusty chain hanging between them",
+  "setting": "before the barred door of a town gaol, with wet cobbles and a stone wall dim behind him under a dull grey sky",
+  "mood": "Hold still: it is the law, and it pinches. Dull grey daylight on rust."
+ },
+ "card/e_lien": {
+  "shot": "deed",
+  "who": "two",
+  "light": "snow",
+  "subject": "a thin man in a long black gown and a black cap tying a red cord with a heavy wax seal round the neck of a brown cow, and three paces behind him a broad man in a grey coat carrying a wooden chest out of a thatched cottage, the same red cord tied round it",
+  "setting": "at the edge of a snowbound village, with footprints across the white yard, under a low yellow-grey winter sky",
+  "mood": "Nothing is stolen. It has only stopped being yours. Flat cold light, and two red cords."
+ },
+ "card/e_strew": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a stooped man in a grey sheepskin and a brown felt cap walking along a road and scattering small black four-pointed iron spikes with a wide swing of his arm, a leather bag at his hip, like a farmer sowing corn",
+  "setting": "on a wet road through flat bare fields, the ground behind him thick with little black points, under a wide red dawn sky",
+  "mood": "He sows, and someone else will reap it. Red first light on a wet road."
+ },
+ "card/e_coated": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a thin knife held upright in a gloved hand, its narrow dark blade coated from point to grip with something thick and green that gathers along the edge in slow heavy drops",
+  "setting": "over a small clay pot on a stained table, in the light of one low candle",
+  "mood": "The cut is nothing. It is what comes with it. A small yellow flame behind green drops."
+ },
+ "card/e_gravedust": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a dead woman in yellowed grave linen with a sunken grey face, holding one flat withered hand before her mouth and blowing a long pale cloud of dust off it straight at the viewer",
+  "setting": "in a narrow burial vault, with bones on the shelves at either side, lit by one small oil lamp",
+  "mood": "Soft as flour, and two hundred years old. Dim lamplight in drifting grey dust."
+ },
+ "card/e_sap": {
+  "shot": "pair",
+  "who": "two",
+  "light": "fog",
+  "subject": "a man in a rust-red hood and a quilted coat sunk on his knees in the grass, his hands hanging open and his sword lying forgotten before him, and ten paces behind him a very tall thin figure in a long black mantle, one pale hand lifted towards his back",
+  "setting": "on an empty moor in drifting grey fog, with a cold violet glow low behind the tall one",
+  "mood": "There is no wound on him. He simply cannot remember why he came. Cold light in thin fog."
+ },
+ "card/e_blacken": {
+  "shot": "deed",
+  "who": "one",
+  "light": "clear",
+  "subject": "a small bent old woman in a brown shawl walking slowly through a field of ripe yellow wheat, one hand trailing over the ears, and behind her, the whole way she has come, a broad path of wheat turned black and withered",
+  "setting": "in wide open farmland, under a clear deep blue summer sky",
+  "mood": "She touches it and goes by, and it does not stop where she touched. Bright sun on gold and black."
+ },
+ "card/e_slowpoison": {
+  "shot": "above",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a silver cup of dark red wine on a laid table, a thin thread of green uncurling in the wine, and beside it a man’s hand in a dark red velvet sleeve just letting go of the cup",
+  "setting": "on a white linen cloth, among torn bread, two pears and a burning candle",
+  "mood": "Drink, it was a long road. It will be a while before anybody knows. Warm candlelight on silver."
+ },
+ "card/e_knit": {
+  "shot": "person",
+  "who": "one",
+  "light": "night",
+  "subject": "a dead man with grey-white skin, lank wet hair and a frayed rope round his neck, in a torn brown linen shirt, calmly sewing shut a long bloodless cut in his own forearm with a bone needle and black thread",
+  "setting": "sitting under a bare tree at night, with a white moon in a deep blue sky behind his head",
+  "mood": "He does not hurry, and it does not hurt. Cold white moonlight on dead skin."
+ },
+ "card/e_through": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a dead man in a long grey linen shroud walking straight out through a thick closed oak door, the front half of him already in the passage and the rest still in the wood, one long thin arm stretched out towards the viewer",
+  "setting": "in a bare stone passage, with thin cold daylight falling from a slit window onto the iron-bound planks",
+  "mood": "The door is shut, and it does not matter. Thin grey daylight that falls through him as well."
+ },
+ "card/e_bite": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a gaunt grey wolf springing straight at the viewer, its jaws wide open and its ears laid flat, its yellow eyes fixed, snow flying up from its forepaws",
+  "setting": "on a frozen lake at the edge of a black pine wood, under a heavy blue-grey snow sky",
+  "mood": "Hunger, and nothing else in it. Cold blue winter light."
+ },
+ "card/e_grip": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fog",
+  "subject": "a huge swollen grey hand, streaming with black water and green weed, closed round the side of a small wooden boat, the plank cracking and bending under its fingers",
+  "setting": "over still black fen water, with dead reeds in yellow fog close behind",
+  "mood": "It has hold now. The next thing it does is pull. Sour, shadowless fog light."
+ },
+ "card/e_court": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dusk",
+  "subject": "a great company of dead lords and ladies in tattered pale robes and tarnished crowns, rising out of the ground and closing in behind one tall hooded figure who stands before them with one arm raised",
+  "setting": "along the crest of a long burial mound, against a deep violet dusk sky",
+  "mood": "He called, and they are still coming. Cold violet light behind a hundred thin dark shapes."
+ },
+ "card/e_allatonce": {
+  "shot": "below",
+  "who": "many",
+  "light": "clear",
+  "subject": "five rough men in wool caps and patched coats of brown, red and ochre leaning in over the viewer from every side in one close ring, each with a cudgel lifted high",
+  "setting": "with one round patch of bright blue noon sky in the middle between their heads",
+  "mood": "One of them could be dealt with. Dark shapes against a hard bright sky."
+ },
+ "card/e_swarm": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "low sun",
+  "subject": "a flood of ragged barefoot people in brown and grey rags pouring out through a broken town gate and down the slope towards the viewer, so many that they cover the whole road",
+  "setting": "before a long half-fallen town wall, in clouds of yellow dust with a low sun behind them",
+  "mood": "None of them is strong, and it makes no difference. Low gold light through dust."
+ },
+ "card/e_closeranks": {
+  "shot": "close",
+  "who": "many",
+  "light": "dusk",
+  "subject": "a wall of tall wooden shields painted yellow and black, standing side by side and overlapping edge over edge, seen straight from the front, and just above their upper edges a row of iron hats and watchful eyes",
+  "setting": "across the whole width of a sunken road between high dark banks, under a low red dusk sky",
+  "mood": "One thing now, and no longer six men. The last red light on painted wood."
+ },
+ "card/e_order": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a tall man with a cropped black beard, in a dented grey breastplate over a yellow coat, one arm flung out to point straight at the viewer, his head half turned to shout to the men behind him",
+  "setting": "before a dim row of upright spears and iron hats, under a cold yellow dawn sky with long thin clouds",
+  "mood": "They were slow until he opened his mouth. Thin yellow morning light."
+ },
+ "card/e_hueandcry": {
+  "shot": "deed",
+  "who": "one",
+  "light": "night",
+  "subject": "a barefoot man in a white nightshirt and a brown cloak hanging with his whole weight on a thick rope, and above him a big bronze bell swinging wide in an open timber bell-cote",
+  "setting": "on a village green at night, with the first window lit yellow among the dark houses behind, under a blue-black sky with stars",
+  "mood": "One bell in a sleeping village: it is stopped now, or not at all. Cold starlight, and one yellow window."
+ },
+ "card/e_hueandcry2": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "night",
+  "subject": "a whole village running down its street with lanterns and hayforks, men and women in white nightshirts, brown cloaks and wool caps, doors standing open in yellow light behind them, all coming towards the viewer past an open timber bell-cote",
+  "setting": "on a village green at night, between black thatched roofs under a blue-black sky with stars",
+  "mood": "Everybody has heard it, and everybody is coming. A hundred small yellow lights in the dark."
+ },
+ "card/e_stiffen": {
+  "shot": "person",
+  "who": "one",
+  "light": "storm",
+  "subject": "a grizzled bareheaded man in a dark blue padded coat, pulling himself up very straight with his chin lifted and his jaw set, both hands closed hard on the pommel of the sheathed sword that stands before him",
+  "setting": "on a bare hilltop in driving rain, with a torn grey banner blowing dim behind him under a black-grey storm sky",
+  "mood": "He was afraid a moment ago, and has decided against it. Cold rain, and a strip of pale light behind him."
+ },
+ "card/e_warcry": {
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a red-bearded man in a wolf-fur cloak over mail, a broad stripe of blue clay daubed across his brow and eyes, roaring straight at the viewer with his mouth wide open, both fists clenched before him, his breath smoking in the cold",
+  "setting": "before a dark line of round shields and lifted axes, against a smoke-streaked deep orange dusk sky",
+  "mood": "It is meant to be heard in the next valley, and it is. Burning light behind a dark shape."
+ },
+ "card/e_clinch": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a bull-necked bald man with huge sloping shoulders, in a sleeveless jerkin of dull red leather, stooping towards the viewer with both arms spread wide open and his fingers hooked, about to close them",
+  "setting": "in a trodden grass ring on a fairground, with striped awnings and a dim watching crowd behind under a bright blue sky with white cloud",
+  "mood": "Once he has hold, nobody swings anything any more. Bright fairground daylight."
+ },
+ "card/e_prayer": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "an old man in a black hooded habit kneeling upright on a stone step with his hands pressed together before his bowed head, a curved knife lying on the step beside him",
+  "setting": "before a tall iron stand of many small burning candles, in a dark bare chapel",
+  "mood": "He takes his time over it, and he will get up stronger. Warm, steady candlelight."
+ },
+ "card/e_sermon": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a gaunt long-bearded preacher in a black robe leaning far out over the rail of a high wooden pulpit, one fist thrust up high and his mouth open in a shout",
+  "setting": "in an open field, against a boiling sulphur-yellow and red storm sky with one fork of lightning",
+  "mood": "He has got as far as the fire, and there he stays. Hot yellow light from behind him, as from a furnace."
+ },
+ "card/e_chant": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
+  "subject": "a double file of men in undyed white hooded robes walking slowly towards the viewer, their eyes lost in their hoods and their mouths open in one slow chant, each holding one thin lit candle upright before him",
+  "setting": "along a dark vaulted cloister, the two rows of small flames running back into blackness",
+  "mood": "The same few words, and each time they weigh more. Small steady flames in deep dark."
+ },
+ "card/s_swallow": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "fog",
+  "subject": "a huge slow hill of black wet peat and tangled roots risen out of the fen, old bones and broken fence posts sticking from its back, a wide dark mouth open in its side, and a small empty boat tipping stern up as it slides into that mouth",
+  "setting": "among drowned dead alders, in thick yellow-grey fog over black water",
+  "mood": "It does not chew. It keeps. Dull fog light on wet black earth."
+ },
+ "card/s_heave": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a huge black mass of wet peat and tangled roots heaving itself up out of the fen, higher than the dead trees, black water and whole clods pouring down its sides, old bones and fence posts standing out of it",
+  "setting": "among drowned dead alders, against a sickly green dusk sky",
+  "mood": "Up, and up, and it has not stopped yet, and all of it has to come down. A black shape on sour green light."
+ },
+ "card/s_heave2": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a great wall of black water and mud thrown up straight towards the viewer, reeds, bones and a whole uprooted alder tumbling in it, and behind it the huge dark hill of peat and roots that has just come down",
+  "setting": "in a drowned wood of dead alders, under a sickly green dusk sky",
+  "mood": "The whole fen jumps. Cold black water, and it gets in everywhere."
+ },
+ "card/s_press": {
+  "shot": "close",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a great crowd of penitents walking towards the viewer, seen from the level of the road itself, only their bare muddy feet and the torn hems of their black robes in view, row behind endless row",
+  "setting": "on a broad road of wet grey mud, with flat silver daylight shining between the hems",
+  "mood": "It cannot stop, because the ones behind are not stopping. Flat grey daylight on wet mud."
+ },
+ "card/s_trample": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "storm",
+  "subject": "thousands of hooded penitents in black robes jammed tight between the low walls of one narrow stone bridge and coming on towards the viewer, tall bare wooden crosses swaying above their heads",
+  "setting": "over a brown river in flood, under a towering blue-black storm sky",
+  "mood": "Every one of them is pushing, and not one of them can turn round. Heavy yellow light before the rain."
+ },
+ "card/s_trample2": {
+  "shot": "close",
+  "who": "many",
+  "light": "storm",
+  "subject": "a front rank of hooded penitents in torn black robes bursting off the end of a stone bridge at a stumbling run straight at the viewer, their arms stretched out before them, a tall wooden cross toppling over their heads, the black mass of the others behind",
+  "setting": "as the low bridge wall breaks away beside them above a brown river in flood, in rain under a blue-black storm sky",
+  "mood": "They are not angry. They simply cannot stop. Cold rain light on wet black wool."
+ },
+ "card/o_passes": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dawn",
+  "subject": "the last of a long black column of hooded walkers in black robes going away over the crest of a far hill with their backs to the viewer, tall thin crosses above them, smaller and smaller along the road",
+  "setting": "beyond an empty stone bridge and a broad trampled road strewn with lost sandals, under a wide clear gold dawn sky after rain",
+  "mood": "They have gone by, and the river can be heard again. Clean gold morning light."
+ },
+ "card/s_yoursword": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a dead man in a torn blue-grey travelling cloak and rust-eaten mail, the hood hanging over a withered grey jaw, stepping out of the fog with a notched old sword lifted over his shoulder, its grip bound with a faded red rag",
+  "setting": "on an old paved road between bare thorn trees, in thick cold slate-blue fog",
+  "mood": "That sword is known, and so is the place where it was lost. Pale fog light on rust."
+ },
+ "card/s_yourwalk": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a hooded dead man in a torn blue-grey travelling cloak and rust-eaten mail walking steadily along a snowy road, one foot swinging and the other dragging, a long line of uneven footprints stretching away behind him",
+  "setting": "across an empty white plain, with one bare thorn tree far off, under a low violet-grey winter sky",
+  "mood": "Nobody else ever walked like that. Cold, even snow light, and no sound."
+ },
+ "card/s_slavenet": {
+  "shot": "close",
+  "who": "many",
+  "light": "clear",
+  "subject": "a lean sunburnt man in a long dark red leather coat with a row of iron collars hanging from his belt, holding up one corner of a heavy tarred net, and at either side of him a bare-armed man in a grey shirt stretching it wide, all walking towards the viewer",
+  "setting": "on a stone harbour quay, with the black hull and furled sails of a ship behind, under a hard bright blue noon sky",
+  "mood": "Nobody needs to be hurt, they say, and come on. Hard bright light, salt and tar."
+ },
+ "card/s_headcount": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a slaver, a lean sunburnt man in a long dark red leather coat, pointing at the viewer with one lifted finger as he counts, a notched tally stick in his other hand",
+  "setting": "in the hold of a ship, with a dim row of bowed people roped together behind him, under one square hatch of hard daylight",
+  "mood": "He is only counting. Hard daylight from above, and darkness at both sides."
+ },
+ "card/s_maul": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a huge bald man with a plaited black beard and a sleeveless bearskin coat stepping over the smashed beam of a toll bar, swinging far back behind him in both hands a massive wooden maul, its head a short thick log bound with two iron hoops",
+  "setting": "on a muddy river bank at the end of a plank bridge, with a grey river behind under a flat leaden sky",
+  "mood": "There is not much to say about it: it is big, and it is coming round. Flat grey light on wet iron."
+ },
+ "card/s_farbank": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a bald giant with a plaited black beard and a sleeveless bearskin coat sitting broadly in the middle of the way at the far end of a plank bridge, one great open hand held out towards the viewer, his iron-bound maul leaning on the rail beside him",
+  "setting": "over a wide river, seen along the wet planks, with a dark wooded bank behind him in low yellow morning fog",
+  "mood": "There is no toll here. He would like it all the same. Pale fog light over moving water."
+ },
+ "card/s_key": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a big black iron key turning in the lock of a heavy oak door, held in a thick heavy hand in a frayed grey sleeve, a great ring of other keys hanging from it",
+  "setting": "beside a wet stone wall, in the light of a lantern held close",
+  "mood": "One more turn, and one more door. Small yellow light on worn iron."
+ },
+ "card/s_keysfor": {
+  "shot": "through",
+  "who": "one",
+  "light": "fire",
+  "subject": "a heavy stooping man in a long frayed grey coat coming down the last steps of a stone stair, holding up a small lantern in one hand and a great ring of iron keys in the other, his shadow huge on the wall behind him",
+  "setting": "seen from inside a black cell through its low stone arch, its iron-barred door standing wide open",
+  "mood": "Now everything has been opened, and he has come in. One lantern, and a great deal of dark."
+ },
+ "card/s_namesteel": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a thin pale old man with a shaven crown, in a white habit under a long black cloak, sitting behind a table spread with black cloth, one long finger pointing down at a plain sword that lies on it, his eyes lifted to the viewer",
+  "setting": "in a bare chapter room with ochre walls, in cold daylight from one tall window",
+  "mood": "Is this yours? He asks it quite softly. Cold clean daylight, and one dark blade."
+ },
+ "card/s_namecaution": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "an inquisitor, a thin pale old man with a shaven crown, in a white habit under a long black cloak, holding a small round wooden shield upright on the table before him with both hands and looking at the viewer over its rim",
+  "setting": "in a dark room, with one tall candle burning close beside him and a shut door behind",
+  "mood": "And why, he asks, should an honest man need this? One candle, very near."
+ },
+ "card/o_release": {
+  "shot": "through",
+  "who": "one",
+  "light": "clear",
+  "subject": "an old inquisitor in a white habit and a long black cloak standing aside on a sunlit church step, his shaven head bowed and one arm held out to show the open way down into a bright town square",
+  "setting": "seen from the dark inside through the high pointed arch of the church door, with red roofs beyond under a clear blue morning sky",
+  "mood": "He has asked everything he may ask, and the way is open. Bright sun after a long dark room."
+ },
+ "card/s_aimed": {
+  "shot": "close",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a lean grey-bearded man in a dark green hooded coat with a silver-bound horn at his belt, standing beside a great oak and facing the viewer, his longbow fully bent and the arrow pulled back to his cheek",
+  "setting": "in an old forest, with huge mossy trunks at either side and thin mist under a pink dawn sky",
+  "mood": "He is not in any hurry. He has done this for forty years. Cool rose light between black trunks."
+ },
+ "card/s_aimed2": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a long arrow with grey goose feathers standing deep in the bark of a great oak right before the viewer, and far off down the misty glade the small figure of a man in a dark green hooded coat with his bow already lowered",
+  "setting": "between huge mossy trunks, in pale green morning fog",
+  "mood": "The sound of it comes after. Soft fog light, and one straight dark shaft."
+ },
+ "card/s_drawknife": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a forest warden, a lean grey-bearded man in a dark green hooded coat with a silver-bound horn at his belt, walking towards the viewer through high bracken and pulling a long broad hunting knife out of the sheath at his side",
+  "setting": "in an old beech wood, with low gold evening sun slanting between the trunks behind him",
+  "mood": "The bow was for the deer. Low warm light on a broad grey blade."
+ },
+ "card/s_sink": {
+  "shot": "above",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a thin old woman with long loose wet grey hair, in a mud-brown hooded cloak, crouching at the rim of a round black pool and letting an iron helmet go down into it, and dim under the dark water a sword, a silver cup and a cartwheel, each deeper than the last",
+  "setting": "in thick wet yellow-green bog moss, in flat grey daylight",
+  "mood": "She does not curse. She puts things where they sink. Flat grey light on still black water."
+ },
+ "card/s_peat": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "an old woman, a witch of the bog, with a narrow weathered face, one clouded eye and long loose wet grey hair, in a mud-brown hooded cloak pinned with a small bird skull, holding both her hands up open before the viewer, black to the elbows with wet dripping peat",
+  "setting": "among tall dead reeds in thick yellow-grey fog",
+  "mood": "Give me your hand, she says. Sour fog light on wet black earth."
+ },
+ "card/s_alms": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
+  "subject": "a fat pale man in a robe sewn from a hundred coloured rags, a crown of bent pewter spoons on his head, lolling in a broken bishop’s chair with his empty hands folded, and before him three thin people in grey rags holding out empty wooden bowls towards the viewer",
+  "setting": "in an underground cistern of stone pillars standing in black water, lit by smoking torches",
+  "mood": "He never touches the money himself. Smoky red torchlight on wet stone."
+ },
+ "card/s_bowls": {
+  "shot": "above",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a packed crowd of beggars in grey and brown rags filling a town square from wall to wall, every one of them looking up and holding an empty round wooden bowl high over his head, and in their midst one fat man in a robe of coloured rags and a crown of bent spoons",
+  "setting": "on wet cobbles, in flat grey daylight",
+  "mood": "One bowl is nothing. This is all of them. Dull light on a thousand round rims."
+ },
+ "card/s_findfeet": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a half-drowned seaman in a sodden grey shirt and brown canvas breeches getting up from the wet sand, one knee still down, his head lifted to look at the viewer, sea water streaming from his hair and beard",
+  "setting": "on a wide beach, with the black ribs of a wrecked ship and breaking surf behind, under a torn iron-grey storm sky",
+  "mood": "He had been counted among the dead. A man gets up. Cold grey light on wet sand."
+ },
+ "card/s_infront": {
+  "shot": "close",
+  "who": "many",
+  "light": "snow",
+  "subject": "a big broad man in a dark ochre hood and a long studded leather coat striding out towards the viewer with a long axe held ready in both hands, and well behind him a half ring of men in brown hoods standing still to watch",
+  "setting": "in the clearing of a snowy forest, with black trunks and thin smoke behind under a yellow-grey winter sky",
+  "mood": "He goes first, every time, and sees to it that they see it. Cold light on trodden snow."
+ },
+ "card/s_rally": {
+  "shot": "back",
+  "who": "many",
+  "light": "fire",
+  "subject": "an outlaw chief, a big broad man in a dark ochre hood and a long studded leather coat, one arm raised with his fist closed, and before him some thirty men in brown hoods getting to their feet round their campfires and lifting their fists in answer",
+  "setting": "in a snowy forest clearing at night, between tall black trunks lit red from below",
+  "mood": "They were beaten men until he stood up. Warm red firelight on snow."
+ },
+ "card/s_rod": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a plague doctor, a tall figure in a long waxed brown coat and a wide-brimmed black hat, with a long beaked leather mask and round glass eyes, holding a thin white rod straight out towards the viewer at the full stretch of one arm",
+  "setting": "in an empty village street, with closed shutters at either side, under a dull yellow-grey sky",
+  "mood": "That is near enough. Dull, sickly daylight on wax and glass."
+ },
+ "card/s_bleedyou": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a tall masked doctor in a long waxed brown coat and a wide-brimmed black hat, a long leather beak and round glass eyes where a face should be, holding up a small thin lancet in one gloved hand and a shallow brass bowl in the other",
+  "setting": "in a shuttered sickroom, with bundles of herbs hanging from a beam and one stripe of daylight from the window",
+  "mood": "He calls it treatment, and it always begins with a little. One stripe of yellow daylight on brass."
+ },
+ "card/s_torches": {
+  "shot": "close",
+  "who": "many",
+  "light": "dusk",
+  "subject": "eight plain townspeople, men and women in brown aprons, grey wool caps and white kerchiefs, walking shoulder to shoulder straight towards the viewer, each holding a burning torch up high",
+  "setting": "across a dark field outside a small town, with its roofs and church tower black behind them under a deep blue dusk sky",
+  "mood": "Decent people, all of them, and that is the worst of it. Hot orange light on cold blue."
+ },
+ "card/s_paidblow": {
+  "shot": "below",
+  "who": "one",
+  "light": "night",
+  "subject": "a slight woman in a close-fitting dark grey coat, a grey scarf over her nose and mouth, dropping from a high roof edge straight towards the viewer, her body upright, her arms and her short cloak spread wide, a long thin knife in her right hand",
+  "setting": "between two black gables of a narrow street at night, against a huge white full moon in a deep blue sky",
+  "mood": "Somebody paid in advance. Not a sound. Cold moonlight round one dark shape."
+ },
+ "card/s_watch": {
+  "shot": "below",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a quiet slight woman in a close-fitting dark grey coat, a grey scarf over her nose and mouth, sitting motionless between two weathered stone saints on the high ledge of a church front and looking down at the viewer",
+  "setting": "above a town square, with a dark pointed window behind her, under a flat dove-grey overcast sky",
+  "mood": "She was there before the first bell, and nobody looked up. Even grey daylight on grey stone."
+ }
+}

@@ -270,7 +270,7 @@ The 75 cards written for enemies only. Each is held by more than one of them. Nu
 | **Worry the Wound** `e_worry` | attack | Deals 4, and 3 more for each Wound in your deck (up to 12 more). | 1 to 4 | The Resurrection Men, The Grey Sister |
 | **Snap Shot** `e_snapshot` | attack | **Ranged**. Deals 8. | 1 to 3 | The Crossbowmen, The Black Fletcher, The Verderer |
 | **Span and Loose** `e_span` | attack | **Wind-up**: next round the enemy plays **The Bolt**. **Spoil** 8. *Then* **The Bolt**: **Ranged**. Deals 15. | 1 to 3 | The Black Fletcher |
-| **Hand-Gonne** `e_handgonne` | attack | **Wind-up**: next round the enemy plays **The Shot**. **Spoil** 10. The enemy gains 3 Guard. *Then* **The Shot**: **Ranged**. Deals 10. Then the enemy deals 10 again, and Guard does not block the second attack. | 2 to 4 | The Crossbowmen, The Tax Farmer and His Guard |
+| **Great Arbalest** `e_handgonne` | attack | **Wind-up**: next round the enemy plays **The Heavy Bolt**. **Spoil** 10. The enemy gains 3 Guard. *Then* **The Heavy Bolt**: **Ranged**. Deals 10. Then the enemy deals 10 again, and Guard does not block the second attack. | 2 to 4 | The Crossbowmen, The Tax Farmer and His Guard |
 | **Bristle** `e_bristle` | guard | The enemy gains 6 Guard. **Counter** 2. | 1 to 2 | The Toll-Men, The Bailiff’s Men, The Lost Soldier, The Levy, The Jarl and His Hearth-Men, The Thief-Taker, The Gaoler |
 | **Shield and Wait** ◆ `e_shieldwait` | guard | The enemy gains 12 Guard. **Counter** 3. | 2 to 4 | The Sergeant-at-Arms |
 | **Visor Down** `e_visor` | guard | **Reads you**. The enemy gains 10 Guard. If you do not attack this round, the enemy heals 4 Health. | 2 to 4 | The Hedge Knight |
@@ -823,7 +823,7 @@ By role, then by stage. Numbers on cards are at level 0.
 - **Span the Bow** (trick): **Wind-up**: next round the enemy plays **Loose the Bolt**. **Spoil** 12. The enemy gains 3 Guard.
 - **Loose the Bolt** (attack): **Ranged**. Deals 12.
 
-**With depth.** Health 38, and 6 more a level. Every blow 1 heavier a level. From level 5: Hand-Gonne joins its deck. From level 7: Parry joins its deck.
+**With depth.** Health 38, and 6 more a level. Every blow 1 heavier a level. From level 5: Great Arbalest joins its deck. From level 7: Parry joins its deck.
 
 **Signature: Span the Bow, then Loose the Bolt.** Trophy: **Loose the Bolt** (attack, 2 Effort, uncommon). Deal 14. If the enemy shows a **Wind-up** card, deal 22 instead. This attack ignores **Armour**. *Upgraded:* Deal 17. If the enemy shows a **Wind-up** card, deal 26 instead. This attack ignores **Armour**. *Fits:* Any deck that has met Armour and lost. Curses and quick hands, which cannot spoil a wind-up through harness. A crossbow: a siege engine for one.
 
@@ -1328,7 +1328,7 @@ By role, then by stage. Numbers on cards are at level 0.
 - **Count the Coin** (trick): **Wind-up**: next round the enemy plays **Counted and Gone**. **Spoil** 10.
 - **Counted and Gone** (trick): The enemy takes 6 coin from you.
 
-**With depth.** Health 42, and 11 more a level. Every blow 1 heavier a level. From level 5: Hand-Gonne joins its deck.
+**With depth.** Health 42, and 11 more a level. Every blow 1 heavier a level. From level 5: Great Arbalest joins its deck.
 
 **Signature: Count the Coin, then Counted and Gone.** Trophy: **Count the Coin** (guard, 1 Effort, uncommon). Gain 0 Guard, and 1 more for each 2 coin you have (up to 14 more). *Upgraded:* Gain 0 Guard, and 1 more for each 2 coin you have (up to 20 more). *Fits:* Any character who hoards: a full purse is a shield. It turns every shop into a choice between the card and the Guard.
 

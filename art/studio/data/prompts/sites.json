@@ -1,0 +1,104 @@
+{
+ "site/village": {
+  "shot": "wide",
+  "subject": "a small village of a few low thatched houses round one stone well, a woman in a blue kerchief winding up a bucket and thin smoke rising from the roofs",
+  "setting": "in open fields of brown stubble, with a muddy lane leading in, under a low blue-grey sky with broken cloud",
+  "mood": "Small, poor, and up early. Soft dull daylight on thatch and wet mud."
+ },
+ "site/town": {
+  "shot": "wide",
+  "subject": "a narrow market street of tall half-timbered houses, with covered stalls along it, an inn door standing open under a lit lantern, and a few townsfolk in brown and red hoods talking before it",
+  "setting": "with warm windows up both sides and a church tower at its end, under a deep blue dusk sky with a rose band",
+  "mood": "Busy, curious, and glad of strangers with coin. Yellow light in doors and windows, and blue evening above."
+ },
+ "site/city": {
+  "shot": "place",
+  "subject": "a great walled city on a low hill, ring behind ring of stone walls and round towers, with hundreds of steep roofs and three tall spires above them and a wide gate at the end of the road",
+  "setting": "with a river and ploughed fields before the walls, under a broad gold evening sky with dark blue cloud",
+  "mood": "Rich, crowded, and shut at sundown. Low gold sun on the walls."
+ },
+ "site/healer": {
+  "shot": "wide",
+  "subject": "the open half-door of a low stone cottage, an old woman in a white apron standing in it and wringing out a cloth, and long strips of clean linen drying on a line before the wall",
+  "setting": "with a small herb garden, a bench and a basin of water by the door, under a mild blue sky with soft cloud",
+  "mood": "Clean, kind, and not free. Bright washed sunlight on white linen."
+ },
+ "site/rest": {
+  "shot": "through",
+  "subject": "a low timbered room with a big log fire on an open stone hearth, an empty bench drawn up to it, and a straw bed with a thick red blanket",
+  "setting": "seen from the wet night outside through a low round-arched doorway, with rain dripping from the thatch above it",
+  "mood": "Dry, plain, and exactly enough. Warm orange firelight within, and black night round the arch."
+ },
+ "site/smith": {
+  "shot": "wide",
+  "subject": "an open-fronted smithy with its forge blazing, a broad smith in a scorched leather apron at the anvil with his hammer raised, and horseshoes, buckles and a finished breastplate hanging along the front beam",
+  "setting": "by a dark village road, with orange light thrown out over wet cobbles, under a blue-black night sky",
+  "mood": "Hot, loud, and still at work. A blaze of orange in a sleeping street."
+ },
+ "site/trader": {
+  "shot": "close",
+  "subject": "a pedlar's covered cart with one side let down as a counter, hung all over with belts, boots, pots and coils of rope, and a weathered man in an ochre hood sitting behind it with a small pair of brass scales",
+  "setting": "at the side of a muddy road, with his mule grazing behind the wheels, under a rolling slate-grey overcast sky",
+  "mood": "Everything has a price, and most of it has had several. Dull daylight on brass and leather."
+ },
+ "site/trainer": {
+  "shot": "back",
+  "subject": "a lean fencing master in a tight dark green doublet, his hands clasped behind him, and before him two pupils in padded linen coats circling each other with wooden swords, well apart",
+  "setting": "in a walled practice yard of raked sand, with straw targets along the wall, under a cool dawn sky of peach and blue",
+  "mood": "The same six steps until they are right. Early light on pale sand and breath in the cold."
+ },
+ "site/shrine": {
+  "shot": "thing",
+  "subject": "a small wayside shrine of old stone with a steep mossy roof, a worn carved saint standing inside it and a dozen candle stubs burning at its feet",
+  "setting": "where a footpath leaves the road, with faded ribbons tied to a thorn tree beside it, in soft blue-grey fog",
+  "mood": "Quiet, and open to anybody. Small warm flames, and cool fog all round."
+ },
+ "site/cache": {
+  "shot": "close",
+  "subject": "an old leather-covered chest half buried in dead leaves under the roots of a great fallen tree, the leaves scraped away from its lid",
+  "setting": "in a beech wood, with a strip of red cloth tied to a branch above it for a mark, in low amber sun between the trunks",
+  "mood": "Hidden by somebody who meant to come back. Low amber light on red leaves and old brass nails."
+ },
+ "site/bridge": {
+  "shot": "place",
+  "subject": "an old stone bridge of three round arches crossing a wide river, with a small square gate tower standing at its middle",
+  "setting": "with reeds along both banks and the road climbing away on the far side, under a low violet-grey overcast sky",
+  "mood": "Narrow, solid, and the only dry way over. Dull silver light on slow water."
+ },
+ "site/ford": {
+  "shot": "wide",
+  "subject": "a broad shallow river running bright over gravel, with a line of tall wooden poles marking the way across and a carter in a brown hood leading his horse and cart through the water",
+  "setting": "with wheel tracks going down into it from a grassy bank, under a clear blue sky with small clouds",
+  "mood": "Cold to the knee, and passable today. Bright sun broken up on moving water."
+ },
+ "site/ferry": {
+  "shot": "wide",
+  "subject": "a flat wooden ferry boat lying at a small plank landing, with a stooped ferryman in a deep hood waiting beside its thick guide rope, the rope stretched away over the wide water",
+  "setting": "on a calm river with a dark wooded bank far on the other side, under a rose and violet dawn sky mirrored in the water",
+  "mood": "Still, patient, and one fare short. Soft early colours, and one dark boat."
+ },
+ "site/pass": {
+  "shot": "below",
+  "subject": "a narrow notch high between two black snow-streaked mountain walls, with a thin path climbing to it from side to side past tall marker poles",
+  "setting": "with the wind blowing long veils of snow from the ridges, under a deep cobalt winter sky",
+  "mood": "The only way over, when it allows it. Hard cold light on snow, and blue shadow in the notch."
+ },
+ "site/lord": {
+  "shot": "place",
+  "subject": "a massive stone stronghold on a steep rock, with a square keep, high outer walls, one narrow lit window, and a long causeway rising to its shut gate",
+  "setting": "above a dark valley of leafless trees, under a torn green-black storm sky",
+  "mood": "Shut, proud, and watching the road. One yellow window, and a break in the storm behind the towers."
+ },
+ "site/fight": {
+  "shot": "crowd",
+  "subject": "armed men in brown hoods and iron hats standing on and behind a barricade of overturned carts and sharpened stakes, their spears upright, every head turned towards us",
+  "setting": "where a road squeezes between two dark banks of trees, under a blood-red dusk sky",
+  "mood": "The road is theirs until somebody says otherwise. Red light behind them, and one thin line of smoke."
+ },
+ "site/camp": {
+  "shot": "place",
+  "subject": "a small campfire before a low shelter of brown canvas propped on branches, with a bedroll, a black pot and a leather pack beside it",
+  "setting": "under the bare boughs of one great tree, with a dark wood all round and pale eyes shining far back between the trunks, under a deep blue night sky with a few stars",
+  "mood": "Safe as far as the firelight reaches. One orange fire, and a great deal of dark."
+ }
+}

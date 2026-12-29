@@ -71,14 +71,16 @@ function mount(el, S, opts) {
     // A pixel figure stands at a whole multiple of its points on the screen, so in a large window the multiple in the layout's own measure may be a
     // fraction. A window below the design is the design made smaller: there the multiples stay whole in the layout's measure.
     const mul = (want, least) => zd < 1 ? Math.floor(clamp(want, least, 6) + .001) : Math.max(Math.ceil(least * zd - .01), Math.floor(clamp(want, least, 6) * zd + .01)) / zd;
-    // The hand has the foot of the screen. In a high window its cards lie at full size; in a low one they lie smaller (down to .82), so that
-    // the stage above keeps its height. A card of the hand that the pointer is on rises to 1.25 whatever its size at rest: lift is how far the
-    // Effort must go up to stand clear of it.
-    const hs0 = clamp(.82 + .18 * (H - 880) / 120, .82, 1), foot = Math.round(40 + CH * hs0), top = H - foot, lift = Math.round(388 - CH * hs0);
+    const XL = 40, XR = W - 40;
+    // The foot of the screen (from "top" down) holds your piles, the hand and what you can do. The cards of the hand are larger than the foot is
+    // high: they stand up over its rule into the open ground in the middle, where nothing else is, while the figures at the sides keep their height.
+    // hs1 is the size a card of the hand may have (handX makes it smaller where the row has no room), htop the upper edge of such a card. A card that
+    // the pointer is on rises to hz, whatever its size at rest: lift is how far the Effort, which stands over the hand, must go up to stand clear of it.
+    const foot = Math.round(40 + CH * clamp(.82 + .18 * (H - 880) / 120, .82, 1)), top = H - foot, hl = XL + 212, hr = XR - 176, hs1 = clamp(Math.min((foot + 26) / CH, (hr - hl - 16) / (5 * CW)), .85, 1.3), hz = Math.max(1.2, hs1 * 1.12), htop = Math.round(H - 10 - CH * hs1), lift = Math.round(Math.max(0, htop - (H - 20 - CH * hz)));
     // The lines everything stands on. XL: the left edge of your column (figure, name, Health, markers; above it the round and the law, below it
     // your piles). XR: the right edge of the enemy's column. XC: the middle of the screen, on which the middle column is centred.
     // nameY: the line of both names; the two Health bars and the two Guard shields share their lines below it. feet: where both figures stand.
-    const XL = 40, XR = W - 40, XC = Math.round(W / 2), colW = W < 1500 ? 320 : 360, nameY = top - 140, feet = nameY - 14, lay = LAYS.includes(o.layout) ? o.layout : 'a';
+    const XC = Math.round(W / 2), colW = W < 1500 ? 320 : 360, nameY = top - 140, feet = nameY - 14, lay = LAYS.includes(o.layout) ? o.layout : 'a';
     // A figure has a field: from under the top line down to its feet, two wide to three high. A painted figure fills its field whole, at any
     // size of window. A pixel figure stands in the same field at a whole multiple, so the two sides weigh the same when only one is painted.
     const fld = (y0, right) => { const h = Math.round(clamp(feet - y0, 200, 660)), w = Math.round(h * 2 / 3); return { x: right ? XR - w : XL, y: feet - h, w, h }; };
@@ -93,11 +95,11 @@ function mount(el, S, opts) {
     const band = S.fight.foe.band ? { x: foeSh.x - 16 - 184, y: nameY, w: 184 } : null, fdeck = { x: Math.round(Math.min(foe.x, foe.field.x)) - 18 - 54, y: feet - 76 };
     // the middle, between the two columns: the enemy's row at the top, the sum of the round right under it, then open ground down to the hand.
     // In a low window the enemy's cards are drawn smaller (fs), so that the sum stays clear of the Effort when a raised card lifts it.
-    const zl = Math.round(Math.max(XL + colW, me.x + me.w, me.field.x + me.field.w)) + 22, zr = Math.round(Math.min(XR - colW, foe.x, foe.field.x)) - 22, fs = lay === 'c' ? clamp((top - lift - 316) / (CH * 1.62), .5, .84) : clamp((top - lift - 210) / CH, .72, 1), rowTop = Math.round(clamp(76 + (top - 598) * .25, 76, 112)), sumY = Math.round(rowTop + CH * fs + 16);
+    const zl = Math.round(Math.max(XL + colW, me.x + me.w, me.field.x + me.field.w)) + 22, zr = Math.round(Math.min(XR - colW, foe.x, foe.field.x)) - 22, cl = Math.round(Math.max(me.x + me.w, me.field.x + me.field.w)) + 22, cr = fdeck.x - 14, effY = htop - 42, rowTop = Math.round(clamp(70 + (top - 598) * .25, 70, 112)), fs = lay === 'c' ? clamp((effY - lift - 300) / (CH * 1.62), .5, .84) : clamp(Math.min((effY - lift - rowTop - 84) / CH, (nameY - 82 - rowTop) / CH, (cr - cl - 36) / (4 * CW)), .72, 1.2), sumY = Math.round(rowTop + CH * fs + 16);
     // your markers may run out towards the middle, under the sum, but keep clear of the Effort on the hand's rule
-    meInfo.mw = foeInfo.mw = Math.round(Math.min(640, XC - 150 - XL)); meInfo.mh = foeInfo.mh = top - 6 - (nameY + 76);
-    return { W, H, z, top, lay, XL, XR, XC, colW, nameY, feet, fs, tight: fs < 1 && lay !== 'c', me, foe, meInfo, foeInfo, meSh, foeSh, band, fdeck, zone: { l: zl, r: zr }, sum: { y: sumY, r: band ? Math.min(zr, band.x - 16) : zr, ur: Math.min(zr, fdeck.x - 58, band ? band.x - 16 : zr) },
-      cards: { top: rowTop, right: zr, limit: zl }, hand: { l: XL + 224, r: XR - 184, y: top + 30 - Math.round(CH * (1 - hs0)), s: hs0 }, foot, lift, effort: { cx: XC, y: top - 16 }, piles: { x: XL, y: top + 40 }, acts: { x: XR - 160, y: top + 38, w: 160 },
+    meInfo.mw = foeInfo.mw = Math.round(Math.min(640, XC - 150 - XL)); meInfo.mh = foeInfo.mh = Math.min(top - 6, Math.max(htop - 4, nameY + 100)) - (nameY + 76);
+    return { W, H, z, top, lay, XL, XR, XC, colW, nameY, feet, fs, tight: fs < 1.1 && lay !== 'c', me, foe, meInfo, foeInfo, meSh, foeSh, band, fdeck, zone: { l: sumY + 74 < nameY + 21 ? cl : zl, r: zr }, sum: { y: sumY, r: band ? Math.min(zr, band.x - 16) : zr, ur: Math.min(zr, fdeck.x - 58, band ? band.x - 16 : zr), ur0: Math.min(zr, fdeck.x - 58) },
+      cards: { top: rowTop, right: cr, limit: cl }, hand: { l: hl, r: hr, y: H - 10 - CH, s: hs1, hz }, foot, htop, lift, effort: { cx: XC, y: effY }, piles: { x: XL, y: top + 40 }, acts: { x: XR - 160, y: top + 38, w: 160 },
       bg: { m: bm, w: pw, h: ph, x: Math.round((W - pw * bm) / 2), y: -20 } }; }
   // The enemy's cards stand in one row: every card in it is played this round. In layout a the row is centred on the middle of the screen; in
   // layout b it runs leftwards from the enemy's figure. The card a Wind-up prepares is not in the row: it stands apart at the row's far end,
@@ -108,19 +110,19 @@ function mount(el, S, opts) {
     else { l = L.XC - need / 2; r = l + need; if (r + tail > L.cards.right) { r = L.cards.right - tail; l = r - need; } if (l < L.cards.limit) { l = L.cards.limit; r = Math.min(l + need, L.cards.right - tail); } }
     items.forEach((it, i) => { it.x = Math.round(n < 2 ? l : l + i * (r - cw - l) / (n - 1)); }); preps.forEach((it, i) => { it.px = Math.round(r + 40 + i * (bw + 14)); it.pw = pw; it.bw = bw; });
     return { items, preps, fs, left: n ? items[0].x : Math.round(L.XC - cw / 2), right: Math.round(n ? Math.max(r, items[n - 1].x + cw) : L.XC + cw / 2) }; }
-  // The hand lies flat in one row, side by side. When the cards do not fit at full size they are drawn smaller (down to four fifths); only
-  // beyond that do they overlap. The cards beside a raised one make room.
-  function handX(n) { const A = L.hand.r - L.hand.l, g = 6, s = clamp(Math.min(L.hand.s, (A - g * Math.max(0, n - 1)) / (Math.max(1, n) * CW)), .72, 1), w = CW * s;
-    const step = n < 2 ? 0 : Math.min(Math.round(w + (s < 1 ? g : 4)), Math.floor((A - w) / (n - 1))), span = step * (n - 1) + w, x0 = Math.round(L.hand.l + (A - span) / 2), need = clamp(Math.round(138 + w / 2 - step), 0, 64), free = Math.max(0, A - span) / 2;
+  // The hand lies flat in one row, side by side. When the cards do not fit at full size they are drawn smaller (down to .9, which still
+  // reads); only beyond that do they overlap. The cards beside a raised one make room.
+  function handX(n) { const A = L.hand.r - L.hand.l, g = 4, s = clamp(Math.min(L.hand.s, (A - g * Math.max(0, n - 1)) / (Math.max(1, n) * CW)), .9, 1.3), w = CW * s;
+    const step = n < 2 ? 0 : Math.min(Math.round(w + g), Math.floor((A - w) / (n - 1))), span = step * (n - 1) + w, x0 = Math.round(L.hand.l + (A - span) / 2), need = clamp(Math.round(CW * L.hand.hz / 2 + 3 + w / 2 - step), 0, 64), free = Math.max(0, A - span) / 2;
     // The cards beside a raised one make room, as far as the things beside the hand let them. Where that is not enough, the raised card leans
     // to the left, so that the cost of the card to its right stays in sight.
-    const part = Math.min(need, Math.floor(free + 22)), partl = Math.min(need, Math.floor(free + 40)), nudge = Math.min(need - part, 34);
+    const part = Math.min(need, Math.floor(free + 10)), partl = Math.min(need, Math.floor(free + 12)), nudge = Math.min(need - part, 34);
     return { xs: Array.from({ length: n }, (_, i) => x0 + i * step), part, partl, nudge, s, w }; }
   const mid = () => L.XC;
   const centre = (sel, fb) => { const n = q(sel); if (!n) return fb; const r = rect(n); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; };
   const at = { fig: a => a === 'me' ? { k: 'me', x: L.me.x + L.me.w / 2, y: L.me.y + L.me.h * .36 } : { k: 'foe', x: L.foe.x + L.foe.w / 2, y: L.foe.y + L.foe.h * .36 },
     sh: a => { const p = centre(`.gv-sh-${a} .shield`, a === 'me' ? { x: L.meSh.x + 28, y: L.meSh.y + 32 } : { x: L.foeSh.x + 28, y: L.foeSh.y + 32 }); return { k: 'sh' + a, x: p.x, y: p.y - 30 }; },
-    effort: () => ({ k: 'eff', x: L.effort.cx, y: L.effort.y - 22 }), nerve: () => ({ k: 'nrv', x: L.acts.x + L.acts.w / 2, y: L.acts.y + 96 }), cards: () => ({ k: 'fc', x: L.XC, y: L.cards.top + 60 }), mid: () => ({ k: 'mid', x: L.XC, y: Math.round(Math.min(L.top - 96, L.sum.y + 150)) }), hand: () => ({ k: 'hand', x: L.XC, y: L.top - 64 }) };
+    effort: () => ({ k: 'eff', x: L.effort.cx, y: L.effort.y - 22 }), nerve: () => ({ k: 'nrv', x: L.acts.x + L.acts.w / 2, y: L.acts.y + 96 }), cards: () => ({ k: 'fc', x: L.XC, y: L.cards.top + 60 }), mid: () => ({ k: 'mid', x: L.XC, y: Math.round(Math.min(L.htop - 96, L.sum.y + 150)) }), hand: () => ({ k: 'hand', x: L.XC, y: L.htop - 64 }) };
 
   // ------------------------------------------------------------------------------------------------ the state as it is shown
   // What the screen shows is a copy of a few numbers. While an action plays out, the events change the copy; afterwards it is taken from the state again.
@@ -363,9 +365,9 @@ function mount(el, S, opts) {
       else mine.push(note('none', 'quiet', 'The enemy does not attack you this round.'));
       if (P.end === 'slain' || P.end === 'broke') theirs.push(note('tick', 'fine', `${P.end === 'slain' ? 'The enemy is slain' : 'The enemy breaks'} when the round ends.`)); }
     const grd = tok('grd' + (g ? '' : ' quiet'), 'guard', g, 'your Guard', guardTip('me')), cm = chips.filter(x => x.cls !== 'foe').map(chipHtml).join('') + mine.join(''), cf = chips.filter(x => x.cls === 'foe').map(chipHtml).join('') + theirs.join('');
-    const tw = more ? 512 : 380, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - tw / 2, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = zr - (x + tw + 14), under = (cm && lw < 190) || (cf && rw < 190), uy = L.tight ? 72 : 80;
+    const tw = more ? 512 : 380, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - tw / 2, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = (L.sum.y + 68 < L.nameY ? L.sum.ur0 : zr) - (x + tw + 14), left = !!cf && rw < 190 && lw >= 260, under = !left && ((cm && lw < 190) || (cf && rw < 190)), uy = L.tight ? 72 : 80;
     // where the ends have no room, the plates stand in one row under the tokens: yours first, then the enemy's
-    const ur = L.sum.ur, half = Math.min(L.XC - zl, ur - L.XC), wide = 2 * half >= 560, ends = under ? `<div class="fxs fade under" style="left:${wide ? L.XC - half : zl}px;width:${wide ? 2 * half : ur - zl}px;top:${uy}px">${cm}${cf}</div>` : (cm ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade theirs" style="left:${x + tw + 14}px;width:${rw}px">${cf}</div>` : '');
+    const ur = L.sum.ur, half = Math.min(L.XC - zl, ur - L.XC), wide = 2 * half >= 560, ends = under ? `<div class="fxs fade under" style="left:${wide ? L.XC - half : zl}px;width:${wide ? 2 * half : ur - zl}px;top:${uy}px">${cm}${cf}</div>` : left ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}${cf}</div>` : (cm ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade theirs" style="left:${x + tw + 14}px;width:${rw}px">${cf}</div>` : '');
     return `<div class="gv-sum${L.tight ? ' tight' : ''}" style="top:${L.sum.y}px"><div class="terms fade" style="left:${x}px;width:${tw}px">${grd}<i class="to r"></i>${r}${to}${more}${a}</div>${ends}</div>`; }
   // The Effort you have left: a row of diamonds on the upper rule of the hand, in the middle, gold while they are left, hollow when spent. The
   // word stands small beside them and no count (the count is said when the pointer is on the row); only beyond twelve points, which the
@@ -464,14 +466,14 @@ function mount(el, S, opts) {
     // a card whose condition holds right now is lit, whether or not you can pay for it
     let lit = false; try { lit = !F.done && !!X.lit && X.lit(c, S); } catch (e) { lit = false; }
     return `<div class="slot${st.sel.includes(c.uid) ? ' sel' : ''}" data-uid="${c.uid}" style="left:${H.xs[i]}px;top:${L.hand.y}px;z-index:${i + 1}">${K.card(c, S, { cls: (asking ? '' : why ? 'dim' + (costly ? ' costly' : '') : 'playable') + (lit ? ' lit' : '') + (st.fresh[c.uid] ? ' offered' : ''), tag: tags })}</div>`; }
-  const handVars = H => `--part:${H.part}px;--partl:${H.partl}px;--nudge:${H.nudge}px;--hs:${H.s}`;
+  const handVars = H => `--part:${H.part}px;--partl:${H.partl}px;--nudge:${H.nudge}px;--hs:${H.s};--hz:${L.hand.hz}`;
   function handHtml(uids) { const F = S.fight, H = handX(F.hand.length); return `<div class="gv-hand" style="${handVars(H)}">${F.hand.map((c, i) => uids.includes(c.uid) ? slotHtml(c, i, H) : '').join('')}</div>`; }
   function actsHtml() { const F = S.fight, D = X.FOES[F.foe.id] || {}, canYield = !!D.yields && !F.pw.noYield && !(F.terms && F.terms.noYield), off = !!F.done || !!F.ask;
     return `<div class="gv-acts" style="left:${L.acts.x}px;top:${L.acts.y}px;width:${L.acts.w}px">${K.btn('End the round<small class="key">Space</small>', { attrs: 'data-do="end"', off })}${K.btn('Steel yourself', { quiet: true, attrs: 'data-do="nerve"', off: off || S.me.nerve < 1 || !F.hand.length })}
       <div class="gv-nerve"><span${K.tip({ h: 'Nerve', i: 'nerve', k: `${V.me.nerve} of ${S.me.nerveMax}`, t: G('nerve') })}>${K.pips(V.me.nerve, S.me.nerveMax, { icon: 'nerve' })}</span></div><div class="t-label">1 ${K.term('nerve', 'Nerve')} · a new hand</div>
       ${canYield && !F.done ? K.btn('Yield', { quiet: true, attrs: 'data-do="yield"', off }) : ''}</div>`; }
   function askHtml() { const A = S.fight.ask; if (!A || S.fight.done) return ''; const k = st.sel.length;
-    return `<div class="gv-ask" style="left:${Math.round(L.W / 2 - 190)}px;top:${L.top - 62}px"><b>Choose ${plural(A.n, 'card')} to discard</b><span class="t-label">${k} of ${A.n}</span>${K.btn('Discard', { attrs: 'data-do="choose"', off: k !== A.n })}</div>`; }
+    return `<div class="gv-ask" style="left:${Math.round(L.W / 2 - 190)}px;top:${L.htop - 96}px"><b>Choose ${plural(A.n, 'card')} to discard</b><span class="t-label">${k} of ${A.n}</span>${K.btn('Discard', { attrs: 'data-do="choose"', off: k !== A.n })}</div>`; }
 
   // ------------------------------------------------------------------------------------------------ sheets over the fight
   const grouped = list => { const m = new Map(); for (const c of list) { const k = c.id + (c.up ? '+' : ''); if (!m.has(k)) m.set(k, { c: { id: c.id, up: c.up }, n: 0 }); m.get(k).n++; }
@@ -495,7 +497,7 @@ function mount(el, S, opts) {
   // With no argument the screen is the state. During an action it is given the numbers to show instead.
   function render(pre) { const F = S.fight; if (st.drag) endDrag(false, true); st.hov = null; st.lift = 0; V = pre || snap(); st.peak.n = st.peak.round === V.round ? st.peak.n : 0; L = layout(); st.P = F.done ? null : X.preview(S); if (!F.ask) st.sel = [];
     gv.style.width = L.W + 'px'; gv.style.height = L.H + 'px'; gv.style.transform = L.z === 1 ? '' : `scale(${L.z})`; gv.classList.toggle('fast', st.fast); gv.classList.toggle('asking', !!F.ask);
-    drop.style.cssText = `left:12px;top:50px;width:${L.W - 24}px;height:${L.top - 58}px`;
+    drop.style.cssText = `left:12px;top:50px;width:${L.W - 24}px;height:${L.htop - 58}px`;
     const bh = bgHtml(); if (st.bg !== bh) back.innerHTML = st.bg = bh;   // the ground is kept from one render to the next
     main.innerHTML = topHtml() + termsHtml() + meHtml() + foeHtml() + fdeckHtml() + foeCardsHtml(V.noFoe) + sumHtml() + effortHtml() + pilesHtml() + playedHtml() + handHtml(V.hand) + actsHtml() + askHtml();
     fitMarks(q('.gv-me .marks')); fitMarks(q('.gv-foe .marks')); const law = q('.gv-terms'); if (law && law.offsetTop + law.offsetHeight > L.me.y - 6) swap('.gv-terms', termsHtml(true));
@@ -706,7 +708,7 @@ function mount(el, S, opts) {
     K.tip.off = true; gv.classList.add('dragging'); d.slot.classList.add('drag'); d.cw.style.transition = 'none'; d.cw.style.transform = `translate(${d.tx}px, ${d.ty}px) scale(${d.s})`; drop.classList.toggle('cant', !d.can); drop.classList.remove('over');
     drop.children[0].textContent = `Let go here to play ${d.name}`; drop.children[1].textContent = `${d.name} cannot be played now`; }
   function moveDrag() { const d = st.drag; if (!d) return; d.raf = 0; const dx = (d.x - d.x0) / L.z, dy = (d.y - d.y0) / L.z; d.cw.style.transform = `translate(${d.tx + dx}px, ${d.ty + dy}px) scale(${d.s})`;
-    const y = (d.y - d.b.top) / L.z, x = (d.x - d.b.left) / L.z, over = y < L.top - 8 && y > 0 && x > 0 && x < L.W && dy < -44; if (over !== d.over) { d.over = over; drop.classList.toggle('over', over); } }
+    const y = (d.y - d.b.top) / L.z, x = (d.x - d.b.left) / L.z, over = y < L.htop + 24 && y > 0 && x > 0 && x < L.W && dy < -44; if (over !== d.over) { d.over = over; drop.classList.toggle('over', over); } }
   const onMove = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; d.x = e.clientX; d.y = e.clientY; if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 7) return; lift(); } e.preventDefault(); if (!d.raf) d.raf = root.requestAnimationFrame(moveDrag); };
   const onUp = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; if (d.on) { if (d.raf) { root.cancelAnimationFrame(d.raf); moveDrag(); } st.dragged = now(); } endDrag(d.on && d.over); if (d.tap && !d.on) { st.swallow = now(); playCard(d.uid); } };
   const onCancel = e => { const d = st.drag; if (d && e.pointerId === d.id) endDrag(false); };
@@ -743,7 +745,7 @@ function mount(el, S, opts) {
   // lights the card it comes from. A card of the hand that rises under the Effort lifts the Effort above itself (and above its note).
   const lightOff = () => { for (const n of qa('.fc.on, .prep.on')) n.classList.remove('on'); };
   function liftEffort(slot) { const ef = q('.gv-effort'); let lift = 0;
-    if (ef && slot && !st.busy && !st.drag && !S.fight.ask && !S.fight.done) { const x = parseFloat(slot.style.left) + slot.offsetWidth / 2; if (Math.abs(x - L.effort.cx) < 142 + ef.offsetWidth / 2) { const why = slot.querySelector('.tag.why'); lift = L.lift + (why && why.offsetHeight ? Math.round(why.offsetHeight * 1.25) + 16 : 0); } }
+    if (ef && slot && !st.busy && !st.drag && !S.fight.ask && !S.fight.done) { const x = parseFloat(slot.style.left) + slot.offsetWidth / 2; const off = x - L.effort.cx, half = CW * L.hand.hz / 2 + 6 + ef.offsetWidth / 2; if (off < half && off > -half - 92) { const why = slot.querySelector('.tag.why'); lift = L.lift + (why && why.offsetHeight ? Math.round(why.offsetHeight * L.hand.hz) + 16 : 0); } }
     st.lift = lift; if (ef) { ef.style.setProperty('--lift', lift + 'px'); ef.classList.toggle('up', lift > 0); } }
   const onOver = e => { const t = e.target; if (!t || !t.closest) return; const fc = t.closest('.fc.wind'), pr = t.closest('.prep'), ch = t.closest('.fxc[data-fxuid]'), sl = t.closest('.slot'), on = (sel) => { const n = q(sel); if (n) n.classList.add('on'); };
     lightOff(); if (fc) on(`.prep[data-puid="${fc.dataset.fuid}"]`); if (pr) on(`.fc[data-fuid="${pr.dataset.puid}"]`); if (ch) on(`.fc[data-fuid="${ch.dataset.fxuid}"]`);

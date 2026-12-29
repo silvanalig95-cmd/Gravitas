@@ -1,0 +1,87 @@
+{
+ "_thread": {
+  "school": "What the player took from a beaten boss",
+  "view": "the thing or the deed as the player has it now, without its former owner",
+  "from the figures": "the striped red and gold lance (The Champion of the Lists), the iron rod with its red-hot end (The Witchfinder), the charred banner pole and the scorched ochre cloth (The Last Lord), the stone cheek with dark streaks (The Weeping Saint), the black steel gauntlet (The Oath-Breaker), the iron-bound pay chest and the striped tent (The Free Company’s Captain)"
+ },
+ "card/t_doublepay": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a heavy oak chest bound with broad iron bands, its lid thrown open, heaped to the rim with silver coin, a row of small full leather purses tied with red cord standing along its front edge",
+  "setting": "on trampled yellow grass before the open flap of a striped blue and white tent, in low amber evening sun",
+  "mood": "Three kings owe this company, and still everybody in it is paid. Low warm light on silver."
+ },
+ "card/t_horn": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "a great curved war horn of dark ox horn bound with three broad bands of silver, hanging by its leather strap from the tall carved prow of a longship, and far behind it a line of square red sails coming up a wide river",
+  "setting": "in still frosty air between white banks, under a wide pale gold dawn sky",
+  "mood": "One long note, and the whole river answered. Cold gold light on silver bands."
+ },
+ "card/t_sneer": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a big old iron gate key hanging by its ring from one finger of a black steel gauntlet, held out over the dark round mouth of a stone well, about to be let go",
+  "setting": "in the red glow of a great fire close by, with sparks drifting past",
+  "mood": "They asked for the key, and this was the answer. Hot red light on black steel."
+ },
+ "card/t_laylow": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "window",
+  "subject": "an open stone tomb, its heavy carved lid pushed aside and cracked in two, a long strip of yellowed grave linen trailing out over its edge, and a line of bare dusty footprints leading away from it up three worn steps",
+  "setting": "in a bare abbey chapel, towards an open door full of pale gold daylight, with burnt-down candle stubs round the tomb",
+  "mood": "Two hundred years of lying still, and then this. Quiet pale daylight on old dust."
+ },
+ "card/t_lance3": {
+  "shot": "deed",
+  "who": "one",
+  "light": "clear",
+  "subject": "a groom in a plain grey tunic walking out over the sand with a tall striped red and gold lance carried upright in both hands, and on the ground behind him two other striped lances, both snapped in half",
+  "setting": "in an empty tourney field, with a long wooden barrier and rows of bright pavilions behind, under a deep blue noon sky with small white clouds",
+  "mood": "Two are broken, and it is still not settled. Here comes the third. Clear, hard noon sun."
+ },
+ "card/t_bury": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
+  "subject": "a great crowd of townsfolk in brown and grey wool and white kerchiefs, old people and children among them, sitting packed close together under the low stone vault of a cellar, all looking up at one small square hatch above them",
+  "setting": "where red firelight and a little smoke come in, with stacked sacks at both sides in the dark",
+  "mood": "Up there the town burns. Down here the stone holds. Red light on lifted faces."
+ },
+ "card/t_command": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dusk",
+  "subject": "nine old men in scorched ochre coats and dented iron caps standing in one straight rank, their spears upright, each with a closed fist laid on his breast in salute",
+  "setting": "on a bare hill of grey cinders, against a wide dull orange dusk sky streaked with ash",
+  "mood": "Nine men and a county of ash, and an order is still an order. Low sullen light behind them."
+ },
+ "card/t_standard": {
+  "shot": "back",
+  "who": "many",
+  "light": "dawn",
+  "subject": "a man in a plain brown cloak and hood carrying a tall charred banner pole upright before him, its huge scorched banner of ochre cloth with burnt ragged edges streaming out over his head, and beyond him on a wide green plain small scattered groups of people on foot turning and coming towards it",
+  "setting": "from the edge of a ring of leaning black standing stones, under a clear yellow spring dawn sky with long clouds",
+  "mood": "Thirty years in the ashes, and it goes up again, and they come. Fresh yellow light through burnt cloth."
+ },
+ "card/t_tears": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "window",
+  "subject": "a tiny glass phial of clear water, stopped with blue wax, held up between the finger and thumb of a weathered hand so that the light shines through it",
+  "setting": "before the wet grey cheek of a stone statue, dark streaks running down from its carved eye, in soft daylight from a church window",
+  "mood": "She weeps, and it is sold at the door, and it keeps off the worst. Soft daylight in clear water."
+ },
+ "card/t_brand": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a long straight iron rod, glowing red-hot at the end nearest the viewer, lifted out of a brazier of burning coals by a man in a brown leather apron and thick gloves who stands half in the dark behind it",
+  "setting": "on a village green at night, with sparks rising past black gables under a starless black sky",
+  "mood": "The parish pays for the coals. Hot red light, and everything else dark."
+ }
+}

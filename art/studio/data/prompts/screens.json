@@ -1,0 +1,22 @@
+{
+ "screen/title": {
+  "subject": "one small traveller in a dark hooded cloak, seen from behind on a bare rocky height at one side, and below him a whole wide land going away to the horizon, with a shining river, black forests, ruined towers, a far walled city and a thin line of sea",
+  "setting": "with snow mountains along the other side of the distance, under a vast open sky of deep red and amber dusk",
+  "mood": "Enormous, darkening, and all of it still to be walked. The last low light lies along the river and the far hills."
+ },
+ "screen/heroes": {
+  "subject": "three people setting out on foot along a pale road, seen from behind and some way off, a tall man in worn mail and a faded blue surcoat with a shield on his back, a lean man in a short hooded cape, and a gaunt barefoot man in a sackcloth robe",
+  "setting": "beside the black jagged stump of a ruined gate tower, with low dark hills before them under a wide dim grey-gold dawn sky",
+  "mood": "Grave and quiet: none of them expects to be thanked. Faint gold at the horizon, and the rest in soft shadow."
+ },
+ "screen/death": {
+  "subject": "a low fresh grave mound at the side of an empty road, marked by a plain wooden cross with a worn leather pack hanging on it, and one crow standing on the turned earth",
+  "setting": "on a wide dark plain with thin snow in the furrows, the road running on to the horizon, under a great slate-blue evening sky with one narrow cold streak of light",
+  "mood": "Finished, and noticed by one crow. Very little light, all of it far away."
+ },
+ "screen/victory": {
+  "subject": "a lord's tall carved oak seat standing empty on three stone steps, a thin gold circlet lying overturned on the lowest step and a heavy fur mantle slipped down over one arm of the seat",
+  "setting": "in a great dim hall with a bare dark wall above, a torn red banner hanging at one side and gold morning sun falling through an open door at the other, across the empty floor",
+  "mood": "Won, and very quiet. One long path of gold daylight, and dust settling in it."
+ }
+}

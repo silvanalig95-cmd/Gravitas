@@ -5,10 +5,9 @@
 'use strict';
 const doc = root.document, X = () => root.Fight;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CFG = { art: () => null, state: () => null, frame: 'tablet', tone: 2 };
-// art(kind, id, tier): where a placeholder picture is; state(): the game as it stands; frame: the name of the card's frame (a card has the
-// class fr-<frame>, and an empty layer .c-frame above everything in it, so that another frame is a set of rules and one name); tone: the
-// level at which painted pictures are toned (2; 0 shows them as painted)
+const CFG = { art: () => null, state: () => null, tone: 2 };
+// art(kind, id, tier): where a placeholder picture is; state(): the game as it stands; tone: the level at which painted
+// pictures are toned (2; 0 shows them as painted)
 function config(o) { Object.assign(CFG, o); return api; }
 
 // ---------------------------------------------------------------------------------------------------------------- symbols
@@ -411,6 +410,11 @@ function pump() { BAKE.raf = 0; BAKE.spent = 0; const l = [...BAKE.wait]; BAKE.w
 function toned(r, level) { const key = String(level), f = TONES[key]; if (!f) return r.img; r.tones = r.tones || {}; if (r.tones[key]) return r.tones[key];
   const t0 = root.performance.now(), w = r.img.naturalWidth, h = r.img.naturalHeight, s = Math.min(1, 1280 / Math.max(w, h)), c = blank(w * s, h * s), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(r.img, 0, 0, c.width, c.height); f(g); r.tones[key] = c;
   const ms = root.performance.now() - t0; BAKE.spent += ms; BAKE.n++; BAKE.ms += ms; BAKE.most = Math.max(BAKE.most, ms); if (!BAKE.raf) BAKE.raf = root.requestAnimationFrame(pump); return c; }
+// A picture shown much smaller than it was painted is made smaller by halves, and each half is kept: a browser that shrinks it in one step may
+// skip most of its points, and a painting then looks like coarse pixels. k: how large it is wanted, as a part of its full size.
+function smaller(r, key, src, k) { r.half = r.half || {}; const l = r.half[key] = r.half[key] && r.half[key][0] === src ? r.half[key] : [src]; let i = 0;
+  while (k <= .5 && Math.min(l[i].width, l[i].height) > 48) { if (!l[i + 1]) { const c = blank(l[i].width / 2, l[i].height / 2), g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'medium'; g.drawImage(l[i], 0, 0, c.width, c.height); l[i + 1] = c; } i++; k *= 2; }
+  return l[i]; }
 const toneOf = cv => cv.dataset.tone != null && cv.dataset.tone !== '' ? cv.dataset.tone : cv.dataset.fx === 'dusk' ? 'g' : CFG.tone;
 // A finished picture takes its field. The figure it stands in becomes a panel (kit.css). The canvas holds the picture whole (or, in a
 // frame that showed the head of a pixel figure, its head and shoulders), no larger than the screen needs; data-flip="1" mirrors it.
@@ -420,11 +424,11 @@ function finish(cv, f) { const r = load(f.src), box = cv.parentNode;
     cut(cv); }
   const level = toneOf(cv), iw = r.img.naturalWidth, ih = r.img.naturalHeight, cw = cv.offsetWidth, ch = cv.offsetHeight, person = f.kind === 'hero' || f.kind === 'enemy', head = cw > 0 && ((cv.classList.contains('cut') && person) || (cv.dataset.cut === 'head' && (person || (f.kind === 'follower' && ih > iw))));
   let sx = 0, sy = 0, sw = iw, sh = ih; if (head) { sw = iw / 1.45; sh = Math.min(ih, sw * ch / cw); sx = (iw - sw) / 2; sy = .2 * (ih - sh); }
-  // as large as it is seen: the field covered, at the density of the screen and the size of the window (a card may rise to 1.25)
-  const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.25 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
+  // as large as it is seen: the field covered, at the density of the screen and the size of the window (a card may rise to about 1.36)
+  const dpr = root.devicePixelRatio || 1, grow = cv.closest('.c-win') ? 1.36 : 1, need = cw && ch ? Math.max(cw / sw, ch / sh) * dpr * ZOOM * grow : 1, k = Math.min(1, Math.max(need, 64 / Math.max(sw, sh))), bw = Math.max(1, Math.round(sw * k)), bh = Math.max(1, Math.round(sh * k));
   const key = [f.src, level, cv.dataset.flip || '', bw, bh, Math.round(sx), Math.round(sy)].join('|'); if (cv._key === key) return;
   if (TONES[String(level)] && !(r.tones && r.tones[String(level)]) && BAKE.spent > BAKE.BUDGET) { BAKE.wait.add(cv); cv.width = cv.height = 2; return; }
-  const src = toned(r, level), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  const full = toned(r, level), src = smaller(r, String(level), full, bw * iw / (sw * (full.width || iw))), q = (src.width || iw) / iw; cv.width = bw; cv.height = bh; const g = cv.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
   if (cv.dataset.flip === '1') { g.translate(bw, 0); g.scale(-1, 1); } g.drawImage(src, sx * q, sy * q, sw * q, sh * q, 0, 0, bw, bh); cv._key = key; }
 // A frame around a picture may show only a part of its field (a tile that showed the head of a pixel figure). A finished picture
 // covers what is seen: where less than three quarters of the field is inside the frame, the picture fills the frame instead.
@@ -523,7 +527,11 @@ function tile(kind, id, o) { o = o || {}; const D = (root.Run && root.Run.D) || 
   return `<span class="kit-tile r${t} k-${k}${sm ? ' z-s' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="--s:${s}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${pic}<i class="ov"></i></span>${more}</span>`; }
 // A place in the Plate frame: its picture (finished, else the placeholder) w × h points large, in a bronze bar with a dark line against
 // the picture. o.name: true (the place's own name) or a name: the frame then stands on a base that carries it. o.cls, o.attrs.
-function plate(kind, id, w, h, o) { o = o || {}; const k = kind === 'foe' ? 'enemy' : kind, of = k + '/' + id, fin = final(of, o.look), src = fin ? null : placeholder(k, id), m = Math.min(w, h) < 110 ? 3 : Math.min(w, h) < 190 ? 6 : 9, iw = w - 2 * m, ih = h - 2 * m, name = o.name === true ? called(of) : o.name || '';
+// A caller may know somebody only by the figure of the placeholders ('figure', 'poacher'). Where that figure has no painting of its own, the painting of
+// whoever it stands for is meant: the enemy, the character or the follower of the same id, else the only one who has that figure.
+function behind(id) { if (final('figure/' + id)) return null; for (const k of ['enemy/', 'hero/', 'follower/']) if (final(k + id)) return k + id; const l = (things().by.get(CFG.art('figure', id)) || []).filter(n => final(n)); return l.length === 1 ? l[0] : null; }
+function plate(kind, id, w, h, o) { o = o || {}; const who = kind === 'figure' && FIN.n ? behind(id) : null; if (who) { kind = who.slice(0, who.indexOf('/')); id = who.slice(who.indexOf('/') + 1); }
+  const k = kind === 'foe' ? 'enemy' : kind, of = k + '/' + id, fin = final(of, o.look), src = fin ? null : placeholder(k, id), m = Math.min(w, h) < 110 ? 3 : Math.min(w, h) < 190 ? 6 : 9, iw = w - 2 * m, ih = h - 2 * m, name = o.name === true ? called(of) : o.name || '';
   const pw = k === 'place' ? 364 : 96, ph = k === 'place' ? 150 : k === 'gear' ? 96 : 128, mul = n2(Math.max(iw / pw, ih / ph));
   return `<span class="kit-plate${m === 3 ? ' slight' : m === 6 ? ' mid' : ''}${name ? ' named' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="width:${w}px;height:${h}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${fin ? pix('', iw, ih, 1, '', '', of, o.look) : src ? `<span class="tp" style="left:${n2((iw - pw * mul) / 2)}px;top:${n2((ih - ph * mul) / 2)}px">${pix(src, pw, ph, mul, '', '', false)}</span>` : ''}<i class="ov"></i></span>${name ? `<span class="kf-base">${esc(name)}</span>` : ''}</span>`; }
 
@@ -531,10 +539,8 @@ function plate(kind, id, w, h, o) { o = o || {}; const k = kind === 'foe' ? 'ene
 const TYPE = { attack: ['Attack', 'fight'], guard: ['Guard', 'guard'], trick: ['Trick', 'trick'], curse: ['Curse', 'hex'], companion: ['Companion', 'companion'], burden: ['Burden', 'burden'] };
 const RARITY = ['Common', 'Uncommon', 'Rare', 'Legendary', 'Mythic'];
 const TRAIT = { held: 'Held', once: 'Once in a fight', used: 'Used up', oath: 'Oath', foul: 'Foul', litany: 'Litany', opening: 'Begins in hand' };
-// A card's frame is one layer: rules for .fF.fr-<name> in kit.css and, where the frame has lines of its own, one drawing here, in the card's
-// measure (216 by 304), which stands in .c-frame above the picture and the panel. 'tablet' is the game's frame: a slab of dark stone with one
-// gilded line cut into it, which steps in at each corner. 'plain' (the bronze double rule) draws nothing here.
-const FRAMES = { tablet: (d => `<svg viewBox="0 0 216 304" width="216" height="304"><path class="f-hi" transform="translate(.9 .9)" d="${d}"/><path class="f-cut" d="${d}"/><path class="f-au" d="${d}"/></svg>`)('M11.5 5.5H204.5V11.5H210.5V292.5H204.5V298.5H11.5V292.5H5.5V11.5H11.5Z') };
+// The card's gilded line, in the card's measure (216 by 304): it stands in .c-frame, above the painting and the plate, and steps in at each corner.
+const FRAME = (d => `<svg viewBox="0 0 216 304" width="216" height="304"><path class="f-hi" transform="translate(.9 .9)" d="${d}"/><path class="f-cut" d="${d}"/><path class="f-au" d="${d}"/></svg>`)('M11.5 5.5H204.5V11.5H210.5V292.5H204.5V298.5H11.5V292.5H5.5V11.5H11.5Z');
 // The stone of the slab: a small tile of specks, drawn once into a canvas and used as a background image (--tx-stone). Nothing is filtered.
 let stoned = false;
 function stone() { if (stoned) return; stoned = true; if (typeof document === 'undefined') return;
@@ -617,7 +623,7 @@ function cardWords(I, o) { const S = sentences(I.text), short = S.length > 1 && 
   const today = Math.max(5, linesOf(rich(I.text, Object.assign({ sym: false }, base))) + more) + .2; let h = '', n = 0;
   // [each sentence on its own line, with symbols, lines of picture it may cost], the first that fits
   for (const [each, sym, over] of short ? [[true, true, 0], [true, false, 0], [true, true, 1], [true, false, 1], [false, true, 1], [false, false, 99]] : [[false, true, 0], [false, false, 99]]) { h = set(each, sym); n = linesOf(h) + more; if (n <= today + over) break; }
-  return { html: h, len: n <= 4.7 ? '' : n <= 5.2 ? 'len2' : n <= 7 ? 'len3' : n <= 11.4 ? 'len4' : n <= 13 ? 'len4 len5' : 'len4 len6' }; }
+  return { html: h, len: n <= 8.5 ? '' : n <= 11.4 ? 'len5' : n <= 13 ? 'len6' : 'len7' }; }
 
 // The mark of a card's school stands at its foot, before the word for its kind; its name and what the school does open from it. A card of no school has none.
 const ATTR_NAME = k => (gloss(k) || { name: '' }).name;
@@ -631,16 +637,17 @@ const schoolMark = (K, t) => { const T = K.school && ICONS['s-' + K.school] ? sc
 // A number that something changes opens its reckoning. A number that grows has a line of its own at the foot of the words: "Now 12".
 // With tips, the card as a whole explains itself too: its bold words and the cards it makes stand beside it while the pointer is on it.
 const KIND_WORD = { attack: 'attack', guard: 'guard card', trick: 'trick', curse: 'curse', companion: 'companion', burden: 'burden' };
-function card(ref, S, o) { o = o || {}; if (CFG.frame === 'tablet') stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
-  const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + I.c.id : null, fin = of ? final(of) : null;
+function card(ref, S, o) { o = o || {}; stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
+  const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + (K.pic || I.c.id) : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
   const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${!n.mark ? '' : (n.mark === '+') === !foe ? ' up' : ' dn'}"${n.tip ? t(n.tip) : ''}>${I.now.length > 1 && n.k ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
-  return `<div class="cw fw-${CFG.frame || 'plain'}${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF fr-${CFG.frame || 'plain'} t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${W.len}">
-    <div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}</div></div>
-    <div class="c-panel"><div class="c-name${nl > 19 ? ' xlong' : nl > 13 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div><div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${W.html}</div>${nowLine}</div></div>
-    <div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
-    <div class="c-type">${schoolMark(K, t)}<span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div>${I.tier != null ? `<i class="c-corn"></i>${setting(I.tier)}` : ''}<i class="c-frame">${FRAMES[CFG.frame] || ''}</i>
+  return `<div class="cw${foe ? ' foe' : ''}${o.cls ? ' ' + o.cls : ''}"${tips && spec ? ` data-help="${esc(JSON.stringify(spec))}"` : ''}${o.attrs ? ' ' + o.attrs : ''}${o.style ? ` style="${o.style}"` : ''}>${plate(o.tag, '')}${plate(o.foot, 'foot')}<div class="card fF t-${TYPE[K.type] ? K.type : 'trick'} ${rc} ${W.len}"${K.at != null ? ` style="--at:${K.at}%"` : ''}>
+    <div class="c-in"><div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}">${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}</div></div>
+    <div class="c-panel"><div class="c-bar"><div class="c-name${nl > 19 ? ' xlong' : nl > 14 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div></div>
+      <div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${W.html}</div>${nowLine}</div>
+      <div class="c-type">${schoolMark(K, t)}<span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div></div></div>
+    ${I.tier != null ? setting(I.tier) : ''}<i class="c-frame">${FRAME}</i><div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
   </div></div>`; }
 // a card face down, at any size; with n it is a pile: empty at 0, stacked from 2
 function back(o) { o = o || {}; const s = o.scale || 1, one = `<span class="cback" style="transform:scale(${s})"><span><b>G</b></span></span>`, n = o.n;

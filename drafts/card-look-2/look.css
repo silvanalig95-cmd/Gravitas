@@ -1,0 +1,84 @@
+/* Drafts for the look of a card. Every direction is the same parts, placed differently: .art, .bar (cost, name, kind), .field (words, kind word). */
+html, body { margin: 0; background: #0f1115; height: auto; overflow: visible; }
+body { font: 14px/1.4 'Spectral', serif; color: #d6d2c9; }
+#app { padding: 22px 26px 26px; width: max-content; }
+h1 { font: 600 19px/1.2 'Cinzel', serif; letter-spacing: .08em; color: #efe2c6; margin: 0 0 3px; } h1 b { color: #e6c887; margin-right: 10px; }
+p.say { width: 1100px; margin: 0 0 16px; color: #a2a7ae; }
+.row { display: flex; gap: 20px; align-items: flex-start; } .row + .row { margin-top: 18px; }
+figure { margin: 0; width: 216px; } figcaption { white-space: normal; line-height: 1.4; font: 600 10px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: #7f8690; margin-top: 8px; text-align: center; }
+.grid { display: grid; gap: 14px 16px; } .grid .head { text-align: center; font: 600 13px/1.25 'Cinzel', serif; letter-spacing: .06em; color: #efe2c6; } .grid .head b { display: block; font-size: 24px; color: #e6c887; }
+
+.kw-wrap { position: relative; width: 216px; height: 304px; flex: none; }
+.card.k { --slate1: #2a3039; --slate2: #1d2128; --stone: #1a1e24; --gold: #cfae6a; border-radius: 2px; background: var(--stone);
+  box-shadow: 0 0 0 1px #050608, inset 1.5px 1.5px 0 rgba(255, 255, 255, .1), inset -1.5px -1.5px 0 rgba(0, 0, 0, .6); --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.16'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+  --streak: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .32' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='200' height='90' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); }
+.k .in { inset: 6px; display: flex; flex-direction: column; background: var(--slate2); }
+.k .art { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: #0c0e12; }
+.k .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) var(--fy, 35%); display: block; }
+.k .art.none { background: repeating-conic-gradient(from 7.5deg at 50% 50%, color-mix(in srgb, var(--k) 22%, #0c0e12) 0 15deg, #0c0e12 15deg 30deg); }
+/* the bar: cost, name, kind */
+.k .bar { flex: none; margin: 0; position: static; height: 23px; display: flex; align-items: center; justify-content: center; background: var(--grain), linear-gradient(#333a45, #252a32); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 -1px 0 #050608, 0 -1px 0 #050608; }
+.k .name { position: relative; font: 600 15px/1.05 'Cinzel', serif; letter-spacing: .04em; color: color-mix(in srgb, var(--r) 84%, #fff); text-shadow: 0 1px 0 rgba(0, 0, 0, .95); text-align: center; white-space: nowrap; padding-bottom: 1px; }
+.k.r0 .name { color: #c6cad1; } .k.rn .name { color: #b9aca3; } .k.r3 .name { color: #ff9a5c; }
+.k.r4 .name span { background: linear-gradient(90deg, #a67cf7, #c9b0ff 30%, #86ead6 52%, #b592fa 74%, #f2a56e); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.k .name.long { font-size: 12.5px; } .k .name.xlong { font-size: 11px; letter-spacing: .02em; }
+.k .name::after { content: ''; position: absolute; left: 50%; bottom: -3px; width: 132px; margin-left: -66px; height: 1.3px; background: color-mix(in srgb, var(--k) 82%, #0c0e12); box-shadow: 0 0 0 .7px #040506; }
+.k .cost { position: absolute; left: -3px; top: -3px; z-index: 5; width: 34px; height: 34px; display: grid; place-items: center; background: linear-gradient(135deg, #f0dba6, #c9a467 55%, #9c7c43); box-shadow: inset 0 0 0 1px rgba(255, 240, 200, .45), 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
+.k .cost b { font: 800 27px/1 var(--numf); font-feature-settings: 'lnum' 1; color: #14171c; position: relative; top: -1px; }
+.k .cost.none { background: linear-gradient(135deg, #8f8985, #56514e 60%, #3d3937); } .k .cost.none b { font-size: 18px; opacity: .8; top: 0; }
+.k .kind { position: absolute; right: -3px; top: -3px; z-index: 5; width: 27px; height: 27px; display: grid; place-items: center; color: #ece6d8; font-size: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--kd) 86%, #fff), var(--kd) 55%, color-mix(in srgb, var(--kd) 70%, #000)); box-shadow: inset 0 0 0 1px var(--k), inset 0 0 0 2px rgba(5, 6, 8, .5), 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
+.k .kind .ic { color: inherit; }
+/* the field: slate, a quiet grain, one fine rule inside its edge */
+.k .field { flex: none; position: relative; display: flex; flex-direction: column; padding: 9px 9px 21px; min-height: 80px; box-sizing: border-box;
+  background: var(--streak), var(--grain), linear-gradient(var(--slate1), var(--slate2) 70%); box-shadow: inset 0 0 0 1px rgba(5, 6, 8, .8), inset 0 0 0 2px rgba(255, 255, 255, .055); }
+.k .field .c-box { flex: 1; } .k .c-text { text-shadow: 0 1px 0 rgba(0, 0, 0, .7); } .k .c-s + .c-s { margin-top: 3px; }
+.k .type { flex: none; margin-top: 7px; font: 600 9px/1 'Cinzel', serif; letter-spacing: .2em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--k); white-space: nowrap; }
+.k .type .c-school { font-size: 14px; line-height: 0; margin: -4px 0; } .k .type .c-school .ic { width: 1em; height: 1em; vertical-align: top; }
+/* the stone and the gilded line */
+.k .c-set { left: 76px; bottom: 0; width: 64px; height: 28px; overflow: visible; z-index: 6; }
+.k .s-mask { fill: var(--slate2); stroke: var(--slate2); stroke-width: 1.8; } .k .s-bez { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: square; }
+.k .g1 { fill: color-mix(in srgb, var(--r) 55%, #fff); } .k .g2 { fill: var(--r); } .k .g3 { fill: color-mix(in srgb, var(--r) 76%, #000); } .k .g4 { fill: color-mix(in srgb, var(--r) 50%, #000); }
+.k.r2 .s-gem { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--r) 70%, transparent)); } .k.r3 .s-gem { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--r) 80%, transparent)); }
+.k .s-stud { fill: var(--r); stroke: var(--stone); stroke-width: 1.6; paint-order: stroke; }
+.k.r4 .g1 { fill: #86ead6; } .k.r4 .g2 { fill: #a678f6; } .k.r4 .g3 { fill: #3a2a96; } .k.r4 .g4 { fill: #f0884a; } .k.r4 .side .g1 { fill: #c9a6fb; } .k.r4 .side .g2 { fill: #9a62ea; } .k.r4 .side .g3 { fill: #6a3fc0; } .k.r4 .side .g4 { fill: #41247e; }
+.k.r4 .s-gem { filter: drop-shadow(0 0 4px rgba(170, 120, 250, .9)); }
+.k .frame { inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(var(--stone), var(--stone)) 6px 6px / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) right 6px top 6px / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) 6px calc(100% - 6px) / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) right 6px bottom 6px / 6px 6px no-repeat; }
+.k .frame svg { position: absolute; left: 0; top: 0; overflow: visible; } .k .frame path { fill: none; } .k .f-cut { stroke: #040506; stroke-width: 3; } .k .f-au { stroke: var(--gold); stroke-width: 1.4; }
+.k.r4 { --stone: #171326; } .k.r3 { --stone: #1f1814; }
+
+/* A. Today's card, trimmed: the picture is whole (four to three) and runs to the gilded line; the field keeps today's height */
+.dA .field { min-height: 116px; }
+/* B. The picture's height follows the words: the field is as tall as its words and no taller */
+/* C, D, E, G: cost and kind flank the name, so nothing lies on the upper picture */
+.wide .bar { position: relative; padding: 0 31px 0 38px; }
+.wide .cost { left: 0; top: auto; bottom: 0; width: 34px; height: 36px; box-shadow: inset 0 0 0 1px rgba(255, 240, 200, .45), 0 0 0 1.5px #08090b; } .wide .cost b { font-size: 28px; }
+.wide .kind { right: 0; top: auto; bottom: 0; width: 28px; height: 28px; box-shadow: inset 0 0 0 1px var(--k), inset 0 0 0 2px rgba(5, 6, 8, .5), 0 0 0 1.5px #08090b; }
+.wide .name { white-space: normal; text-wrap: balance; } .wide .name.long { font-size: 12.5px; } .wide .name.xlong { font-size: 12px; line-height: 1.02; letter-spacing: .02em; }
+/* C. A head bar carries cost, name and kind: the picture is shown whole */
+.dC .bar, .dG .bar { height: 30px; } .dC .name::after, .dG .name::after { content: none; }
+.dC .bar { order: -1; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 -1px 0 #050608, 0 1px 0 #050608; }
+.dC .cost { width: 30px; height: 30px; box-shadow: inset 0 0 0 1px rgba(255, 240, 200, .45), 1.5px 0 0 #08090b; } .dC .cost b { font-size: 25px; }
+.dC .kind, .dG .kind { width: 30px; height: 30px; font-size: 17px; box-shadow: inset 0 0 0 1px var(--k), inset 0 0 0 2px rgba(5, 6, 8, .5), -1.5px 0 0 #08090b; }
+.dC .bar::after, .dG .bar::after { content: ''; position: absolute; left: 30px; right: 30px; bottom: 0; height: 2px; background: color-mix(in srgb, var(--k) 70%, #0c0e12); box-shadow: 0 -1px 0 #050608; }
+.dC .field { min-height: 109px; }
+/* D. No seam: the picture runs out into the slate, and the name stands where it ends */
+.dD .art { margin-bottom: -32px; -webkit-mask-image: linear-gradient(#000 calc(100% - 78px), rgba(0, 0, 0, .3) calc(100% - 30px), transparent calc(100% - 4px)); mask-image: linear-gradient(#000 calc(100% - 78px), rgba(0, 0, 0, .3) calc(100% - 30px), transparent calc(100% - 4px)); }
+.dD .in { background: var(--streak), var(--grain), linear-gradient(var(--slate1), var(--slate2)); }
+.dD .bar { z-index: 1; height: 28px; background: none; box-shadow: none; } .dD .field { background: none; box-shadow: none; z-index: 1; padding-top: 8px; }
+.dD .name, .dE .name { text-shadow: 0 1px 0 #000, 0 0 6px #000, 0 0 12px rgba(0, 0, 0, .9); } .dD .c-text, .dE .c-text { text-shadow: 0 1px 0 #000, 0 0 5px rgba(0, 0, 0, .9); }
+/* E. Full art: the picture is the card; the words stand on a dark plate that rises out of it */
+.dE .art { position: absolute; inset: 0; flex: none; }
+.dE .bar { margin-top: auto; z-index: 1; background: linear-gradient(transparent, rgba(11, 13, 17, .62) 42%, rgba(11, 13, 17, .92)); box-shadow: none; height: 46px; align-items: flex-end; padding-bottom: 7px; box-sizing: border-box; }
+.dE .cost, .dE .kind { bottom: 3px; }
+.dE .field { z-index: 1; background: var(--grain), linear-gradient(rgba(11, 13, 17, .92), rgba(11, 13, 17, .96)); box-shadow: none; min-height: 60px; padding-top: 6px; }
+.dE .s-mask { fill: #0d0f13; stroke: #0d0f13; }
+.dE.r3 .in::after, .dE.r4 .in::after { content: ''; position: absolute; inset: 2px; z-index: 2; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--r) 60%, #000); }
+/* G. The seam bar: cost, name and kind lie on one bar where the picture meets the words; the cost stands a little proud of it */
+.dG .bar { padding-left: 40px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), 0 -1px 0 #050608; } .dG .bar::after { left: 34px; }
+
+/* the hand: five cards, overlapping, on the game's ground */
+.stage { position: relative; width: 1600px; height: 900px; background: radial-gradient(ellipse at 50% 0, #1c2027, #0f1115 70%); overflow: hidden; }
+.stage .lab { position: absolute; left: 40px; font: 600 13px/1 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: #a2a7ae; } .stage .lab b { color: #e6c887; font-size: 20px; margin-right: 8px; }
+.hand { position: absolute; left: 0; right: 0; display: flex; justify-content: center; } .hand .kw-wrap { margin: 0 -22px; transform-origin: 50% 100%; filter: drop-shadow(-5px 3px 6px rgba(0, 0, 0, .7)); }
+.crops { display: grid; grid-template-columns: repeat(14, 96px); gap: 6px; } .crops div { width: 96px; height: 135px; background-size: cover; background-position: 50% 35%; } .crops.whole div { height: 72px; }
+.crops u { font: 10px/1 sans-serif; color: #fff; background: #000; text-decoration: none; }
