@@ -417,7 +417,9 @@ function mount(el, S, opts) {
     { const sc = stanceChip(); if (sc) chips.unshift(sc); }   // the Stance stands first among the plates on your side
     const grd = tok('grd' + (g || stanceGuard() ? '' : ' quiet'), 'guard', g + stancePlus(), 'your Guard', stanceGuardTip(guardTip('me'))), cm = chips.filter(x => x.cls !== 'foe').map(chipHtml).join('') + mine.join(''), cf = chips.filter(x => x.cls === 'foe').map(chipHtml).join('') + theirs.join('');
     const fg = Math.max(0, V.foe.guard), fgrd = tok('fgrd' + (fg ? '' : ' quiet'), 'guard', fg, 'the enemy’s Guard', guardTip('foe'));
-    const tw = more ? 664 : 532, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - tw / 2, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = (L.sum.y + 68 < L.nameY ? L.sum.ur0 : zr) - (x + tw + 14), left = !!cf && rw < 190 && lw >= 260, under = !left && ((cm && lw < 190) || (cf && rw < 190)), uy = L.tight ? 72 : 80;
+    // The row is centred on what you lose: that token stands on the middle of the screen, your Guard to its left, what the enemy deals and
+    // the enemy's Guard to its right. (A token is 112 wide, a mark between two tokens 19; only where the right end has no room does the row move left.)
+    const tw = more ? 656 : 525, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - 56 - 131, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = (L.sum.y + 68 < L.nameY ? L.sum.ur0 : zr) - (x + tw + 14), left = !!cf && rw < 190 && lw >= 260, under = !left && ((cm && lw < 190) || (cf && rw < 190)), uy = L.tight ? 72 : 80;
     // where the ends have no room, the plates stand in one row under the tokens: yours first, then the enemy's
     const ur = L.sum.ur, half = Math.min(L.XC - zl, ur - L.XC), wide = 2 * half >= 560, ends = under ? `<div class="fxs fade under" style="left:${wide ? L.XC - half : zl}px;width:${wide ? 2 * half : ur - zl}px;top:${uy}px">${cm}${cf}</div>` : left ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}${cf}</div>` : (cm ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade theirs" style="left:${x + tw + 14}px;width:${rw}px">${cf}</div>` : '');
     return `<div class="gv-sum${L.tight ? ' tight' : ''}" style="top:${L.sum.y}px"><div class="terms" style="left:${x}px;width:${tw}px">${grd}<i class="to r fade"></i>${r}${to}${more}${a}<i class="sep"></i>${fgrd}</div>${ends}</div>`; }
@@ -625,8 +627,9 @@ function mount(el, S, opts) {
   function say(line) { if (!line || st.fast) return; const d = doc.createElement('div'); d.className = 'gv-say'; d.textContent = line; d.style.right = L.W - L.foe.x + 14 + 'px'; d.style.top = L.foe.y + 30 + 'px'; fx.appendChild(d);
     const a = d.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none', offset: .08 }, { opacity: 1, transform: 'none', offset: .88 }, { opacity: 0, transform: 'none' }], { duration: 3600 }); a.onfinish = a.oncancel = () => d.remove(); }
   // ---- voice lines: the line that stands now (S.fight.voice.now, chosen by the rules) in a box beside the one who says it ----
-  // The box takes no clicks and lies over nothing that is read or pressed. It stands between the speaker's picture and the enemy's row where
-  // there is room for it, and otherwise across the foot of the speaker's own picture. While an action plays out it is hidden (the style
+  // The box takes no clicks and lies over nothing that is read or pressed. It stands beside the speaker's picture, towards the enemy's row:
+  // at the picture's head where there is room, else under the shorter cards of the next round, else (the enemy's) above the picture. Only
+  // where none of these holds it does it lie across the foot of the speaker's own picture. While an action plays out it is hidden (the style
   // sheet does that, from .busy); what stands after the action shows when the screen is drawn again. A line in stars is a sound, not speech.
   // Over the sheet that ends the fight, or asks whether the enemy may go, it stays readable: it lies above the veil, beside the sheet.
   const vox = doc.createElement('div'); vox.className = 'gv-vox'; gv.appendChild(vox);
@@ -635,11 +638,19 @@ function mount(el, S, opts) {
     // the room beside the picture, towards the middle: as far as the enemy's row, or the sheet that lies there
     const inner = me ? Math.round(Math.max(fig.x + fig.w, fig.field.x + fig.field.w)) + 16 : Math.round(Math.min(fig.x, fig.field.x)) - 16, rowL = R.items.length ? R.left : L.XC, rowR = R.items.length ? R.right + tail : L.XC;
     const edge = me ? Math.min(rowL, sr ? sr.x : 1e9) - 18 : Math.max(rowR, sr ? sr.x + sr.w : -1e9) + 18, room = me ? edge - inner : inner - edge, sound = /^\*.*\*$/.test(n.text), text = sound ? n.text.slice(1, -1) : '“' + n.text + '”';
-    const key = [n.who, n.text, Math.round(room), inner, top, L.W, L.H].join('|'); vox.classList.toggle('top', top); if (key === st.vox) return; st.vox = key;
-    const put = (w, cap) => { vox.innerHTML = `<div class="gv-voice ${n.who}${sound ? ' snd' : ''}${cap ? ' cap' : ''}" style="${cap ? `width:${w}px` : `max-width:${w}px`}">${K.esc(text)}</div>`; return vox.firstChild; };
-    let d = null; if (room >= 190) { d = put(Math.min(300, room)); const h = d.offsetHeight, y = Math.max(L.cards.top + 4, Math.min(fig.y + 28, L.sum.y - 14 - h)), low = !me && y + h > L.fdeck.y - 8;   // (low: it would reach down to the enemy's deck)
-      if (low && room - 68 < 190) d = null; else { if (low) d.style.maxWidth = Math.min(300, room - 68) + 'px'; d.style.top = y + 'px'; d.style.left = (me ? inner : inner - (low ? 68 : 0) - d.offsetWidth) + 'px'; } }
-    if (!d) { d = put(Math.round(fig.w - 16), true); d.style.left = Math.round(fig.x + 8) + 'px'; d.style.top = Math.round(L.feet - 10 - d.offsetHeight) + 'px'; } }
+    // the cards the enemy plays next round are shorter than the row: under them the row ends at its last card of this round
+    const pre = !me && !sr && R.preps.length ? [...gv.querySelectorAll('.gv-foecards .prep, .gv-foecards .prep > *, .gv-foecards .prep > .spoil *')].map(rect).filter(q => q.w > 1 && q.h > 1) : [], under = pre.length ? Math.ceil(Math.max(...pre.map(q => q.y + q.h))) + 12 : 0, room2 = under ? inner - (R.right + 18) : 0;
+    const key = [n.who, n.text, Math.round(room), inner, top, L.W, L.H, under, Math.round(room2)].join('|'); vox.classList.toggle('top', top); if (key === st.vox) return; st.vox = key;
+    const put = (w, cap) => { vox.innerHTML = `<div class="gv-voice ${n.who}${sound ? ' snd' : ''}${cap ? ' cap ' + cap : ''}" style="${cap ? `width:${w}px` : `max-width:${w}px`}">${K.esc(text)}</div>`; return vox.firstChild; };
+    // Beside the picture, in the room `rm` from `y0` down; where it would reach the enemy's deck it stands 68 further out. MIN is the least width a line is set in.
+    const MIN = 136, beside = (rm, y0) => { if (rm < MIN) return null; const d = put(Math.min(300, rm)), h = d.offsetHeight, y = Math.max(y0, Math.min(fig.y + 28, L.sum.y - 14 - h)); if (y + h > L.sum.y - 12) return null; const low = !me && y + h > L.fdeck.y - 8;
+      if (low && rm - 68 < MIN) return null; if (low) d.style.maxWidth = Math.min(300, rm - 68) + 'px'; if (y + d.offsetHeight > L.sum.y - 12) return null; d.style.top = y + 'px'; d.style.left = (me ? inner : inner - (low ? 68 : 0) - d.offsetWidth) + 'px'; return d; };
+    // 1. beside the picture, at its head   2. beside it, under the cards of the next round   3. above the enemy's picture   4. (a last resort) across the picture's foot
+    let d = beside(room, L.cards.top + 4) || (under ? beside(room2, under) : null);
+    if (!d && !me) { const gap = fig.y - 12, right = Math.round(fig.x + fig.w), wide = right - Math.round(Math.max(L.XC + 210, edge));   // as wide as the picture, or (where that is too tall for the gap) in one line as far as the place's name
+      d = put(Math.round(fig.w), 'above'); if (d.offsetHeight > gap && wide > fig.w) { d = put(wide, 'above'); d.style.width = 'max-content'; d.style.maxWidth = wide + 'px'; }
+      if (d.offsetHeight > gap) d = null; else { d.style.left = right - d.offsetWidth + 'px'; d.style.top = Math.round(fig.y - 8 - d.offsetHeight) + 'px'; } }
+    if (!d) { d = put(Math.round(fig.w - 16), 'foot'); d.style.left = Math.round(fig.x + 8) + 'px'; d.style.top = Math.round(L.feet - 10 - d.offsetHeight) + 'px'; } }
   // The enemy would leave (Fight.flees): you let the enemy go, or you go after the enemy. Either way the fight ends with your answer.
   function fleeAnswer(chase) { if (st.busy || !X.flees || !X.flees(S)) return; if (!(chase ? X.pursue(S) : X.letGo(S))) return; st.over = null; K.tip.hide(); render(); }
   function fleeHtml() { const F = S.fight, f = F.foe, D = X.FOES[f.id] || {}, Q = X.flees(S), s = stakes(), shown = !!(D.signature && f.showed.includes(D.signature)), pct = `<b class="nm">${Q.chance}%</b>`;

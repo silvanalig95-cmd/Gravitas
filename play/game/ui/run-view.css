@@ -116,7 +116,7 @@
 /* ---------- what happens: sheets over the map ---------- */
 .rv-veil { position: fixed; inset: 0; z-index: 20; background: rgba(8, 9, 12, .88); display: grid; place-items: center; padding: 30px 354px 30px 30px; animation: rv-in .16s ease-out; } .rv-veil:has(.rv-sheet.doors) { background: rgba(8, 9, 12, .965); }
 @keyframes rv-in { from { opacity: 0; } }
-.rv-sheet { width: 880px; max-height: 100%; display: flex; flex-direction: column; overflow: auto; background: linear-gradient(var(--bg1), var(--bg2)); box-shadow: inset 0 0 0 1px var(--accd), 0 24px 60px #000d; padding: 26px 30px 26px; scrollbar-color: var(--accd) transparent; animation: rv-up .2s ease-out; }
+.rv-sheet { width: 880px; max-height: 100%; display: flex; flex-direction: column; overflow: auto; background: linear-gradient(var(--bg1), var(--bg2)); box-shadow: 0 0 0 1px var(--accd), 0 24px 60px #000d; padding: 26px 30px 26px; scrollbar-color: var(--accd) transparent; animation: rv-up .2s ease-out; }
 @keyframes rv-up { from { transform: translateY(10px); } }
 .rv-sheet h3 { font: 600 24px/1.15 'Cinzel', serif; letter-spacing: .08em; color: var(--title); margin: 5px 0 8px; text-transform: uppercase; }
 .rv-sheet .text { margin: 0; font-size: 17px; line-height: 1.45; color: var(--text); max-width: 104ch; }
@@ -147,6 +147,19 @@
 .pick, .rv-sheet .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; margin-top: 22px; padding: 12px 4px 6px; } .rv-sheet .grid { gap: 26px 14px; }
 .cardpick { background: none; border: 0; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 12px; transition: transform .14s; } .cardpick:hover { transform: translateY(-8px); } .cardpick:hover .cw { box-shadow: 0 0 1.5px .5px #f3d595, 0 0 9px 1px rgba(243, 213, 149, .65); }
 .cardpick .t-label { color: var(--acc); max-width: 216px; line-height: 1.4; }
+/* a result with its choice of cards in one sheet: what happened at the top, a headed rule, the cards under it */
+.rv-sheet.result.joined { width: auto; min-width: 880px; max-width: 1196px; }
+.rv-sheet.joined .jhead { display: flex; align-items: center; gap: 18px; margin: 22px 0 8px; } .rv-sheet.joined .jhead::before, .rv-sheet.joined .jhead::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.rv-sheet.joined .jhead h4 { margin: 0; font: 600 17px/1 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--title); }
+.rv-sheet.joined .rv-ret.mid { margin: 16px 0 0; padding: 0; border: 0; } .rv-sheet.joined .jsub { text-align: center; } .rv-sheet.joined .pick { margin-top: 8px; } .rv-sheet.joined > .foot { margin-top: 2px; }
+/* The foot of a sheet (leave, go back, go on, take none) is always in sight: the sheet scrolls under it. On the sheet of a service and of a town the head stays
+   as well (it holds your coin and Health), so the wheel moves the offers only. What a service just gave stands in its foot, beside the way out. */
+.rv-sheet { padding-bottom: 0; } .rv-sheet > :last-child:not(.foot) { margin-bottom: 26px; } .rv-sheet.doors > :last-child:not(.foot) { margin-bottom: 0; }
+.rv-sheet > .foot { position: sticky; bottom: -2px; z-index: 4; flex: none; margin: 10px -30px 0; padding: 14px 30px 26px; background: linear-gradient(rgba(20, 23, 28, 0), var(--bg2) 14px); }
+.rv-sheet.doors > .foot { position: static; margin: 24px 0 0; padding: 0; background: none; }
+.rv-sheet.shop, .rv-sheet.town { padding-top: 0; }
+.rv-sheet.shop > .ehead, .rv-sheet.town > .ehead { position: sticky; top: -2px; z-index: 4; flex: none; margin: 0 -30px; padding: 28px 30px 14px; background: linear-gradient(var(--bg1) calc(100% - 14px), rgba(28, 32, 39, 0)); }
+.rv-sheet > .foot.with { justify-content: space-between; align-items: center; } .rv-sheet > .foot.with .bought { margin: 0; padding: 0; border: 0; min-width: 0; }
 .gears { display: grid; gap: 12px; margin-top: 18px; text-align: left; }
 .gear { display: flex; gap: 18px; align-items: center; padding: 12px 16px; background: #181b21; border: 1px solid var(--line); border-left: 3px solid var(--tc, #9aa0aa); }
 .gear .gbody { flex: 1; min-width: 0; } .gear h4 { font: 600 17px 'Cinzel', serif; letter-spacing: .06em; color: var(--cc, var(--title)); margin: 3px 0 4px; text-transform: uppercase; }
@@ -199,7 +212,6 @@
 .rv-said b { font: 600 12px 'Cinzel', serif; letter-spacing: .08em; color: var(--title); } .rv-said .gives { gap: 6px; } .rv-said .say { margin: 0; color: var(--text); font-size: 14.5px; }
 /* a town: what it knows, and its services */
 .rv-sheet.town { width: 900px; }
-.rv-sheet.town > .foot { position: sticky; bottom: -25px; z-index: 2; flex: none; margin: 10px -29px -25px; padding: 14px 0 25px; background: linear-gradient(transparent, var(--bg2) 14px); }   /* the way out stays in sight where the sheet is longer than the window */
 .rv-sheet.town .tknows { margin: 16px 0 4px; padding: 10px 14px 11px; background: var(--well); border: 1px solid var(--line); border-left: 2px solid var(--acc); } .rv-sheet.town .tknows .t-label { color: var(--acc); cursor: help; border-bottom: 1px dotted var(--accd); } .rv-sheet.town .tknows p { margin: 6px 0 0; }
 .rv-sheet.town .tlords { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); } .rv-sheet.town .tlords .tlord { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.6fr) 74px 78px; gap: 14px; align-items: baseline; margin-top: 4px; font-size: 15.5px; line-height: 1.3; color: var(--muted); }
 .rv-sheet.town .tlord b { font-weight: 400; color: var(--text); } .rv-sheet.town .tlord i { font-style: normal; text-align: right; color: var(--text); } .rv-sheet.town .tlord.down { opacity: .6; }

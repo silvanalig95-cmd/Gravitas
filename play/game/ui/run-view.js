@@ -436,10 +436,15 @@ function start(el, opts) {
       <div class="opts">${M.options.map((o, j) => { const no = o.off || R.lack(S, o), G = givesOf(o), hint = o.hint && (!M.id || !G.tiles);   // an event of the data says in its hint what the tiles now show
         return `<button type="button" class="opt${o.foul ? ' foul' : ''}${no ? ' off' : ''}"${no ? ' aria-disabled="true"' : ` data-do="choose:${j}"`}><span class="otext"><b>${esc(o.label)}</b>${G.asks}${hint ? `<span class="hint">${told(o.hint, { tips: false })}</span>` : ''}${no ? `<em>${esc(no === true ? 'You cannot choose this.' : no)}</em>` : ''}</span>${G.tiles ? `<span class="gives">${G.tiles}</span>` : ''}</button>`; }).join('')}</div>`);
     if (M.kind === 'result') { const how = M.broke != null || M.kept != null ? 'Your errand' : M.camp ? 'Your camp' : M.how ? ({ slain: 'The enemy is slain', broke: 'The enemy broke', yield: 'You yielded', left: 'The enemy withdrew' }[M.how] || '') : M.did ? `${M.from ? esc(M.from) + ' · ' : ''}${M.door ? 'Behind the door you opened' : 'You chose'}: ${esc(M.did)}` : 'What happened';
-      return sheet('result', `<div class="ehead">${whoFig(M.who, M.foe)}<div><div class="t-label">${how}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outTiles(M.out)}</div></div>
+      const head = `<div class="ehead">${whoFig(M.who, M.foe)}<div><div class="t-label">${how}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outTiles(M.out)}</div></div>`, N = joined();
+      // One sheet in place of two: a choice of cards that follows at once (the spoils of a fight, what an event teaches) stands under what happened.
+      // A card taken, or none, answers both; the rules still hold two sheets (S.modal and the first of S.queue), and act('jcard') closes the one and answers the other.
+      if (N) return sheet('result joined', `${head}<div class="jhead"><h4>${esc(N.title)}</h4></div><div class="t-label jsub">${cardsLabel(N)}</div>${pickRow(N, 'jcard')}
+        <div class="foot">${K.btn(N.cards.length > 1 ? 'Take none' : 'Leave it', { quiet: true, attrs: 'data-do="jcard:none"' })}</div>`);
+      return sheet('result', `${head}
         <div class="foot">${K.btn(S.pending && !S.queue.length ? 'To the fight' : 'Go on', { attrs: 'data-do="next"' })}</div>`); }
-    if (M.kind === 'cards') return sheet('cards', `<div class="t-label">${M.kept != null ? esc(M.label) : M.price ? `For ${M.price} coin` : M.cards.length > 1 ? 'Add 1 of these cards to your deck, or none' : 'Add this card to your deck, or leave it'}</div><h3>${esc(M.title)}</h3>${M.text ? `<p class="text">${esc(M.text)}</p>` : ''}${M.kept != null ? outTiles(M.out) : ''}
-      <div class="pick">${M.cards.map((c, j) => `<button type="button" class="cardpick${c.trophy ? ' trophy' : ''}" data-do="card:${j}">${K.card(c, S)}${c.trophy ? '<span class="t-label">A trophy: a card of the enemy, made yours</span>' : ''}</button>`).join('')}</div>
+    if (M.kind === 'cards') return sheet('cards', `<div class="t-label">${cardsLabel(M)}</div><h3>${esc(M.title)}</h3>${M.text ? `<p class="text">${esc(M.text)}</p>` : ''}${M.kept != null ? outTiles(M.out) : ''}
+      ${pickRow(M, 'card')}
       <div class="foot">${K.btn('Take none', { quiet: true, attrs: 'data-do="card:none"' })}</div>`);
     if (M.kind === 'gear') return sheet('gearpick', `<div class="t-label">${M.left > 1 ? `Take up to ${M.left} of these pieces` : M.ids.length > 1 ? 'Take 1 of these pieces, or none' : 'Take this piece, or leave it'}</div><h3>${esc(M.title)}</h3>
       <div class="gears">${M.ids.map((id, j) => gearCard(id, `<span class="btnrow">${K.btn('Take it', { quiet: true, attrs: `data-do="gear:${j}"` })}</span>`)).join('')}</div><div class="foot">${K.btn(M.ids.length > 1 ? 'Leave them' : 'Leave it', { quiet: true, attrs: 'data-do="gear:none"' })}</div>`);
@@ -451,9 +456,14 @@ function start(el, opts) {
     if (M.kind === 'shop') { const off = R.offersOf(S);
       return sheet('shop', `<div class="ehead">${whoFig(M.who)}<div><div class="t-label">${M.town ? `A service in ${esc(M.town.title)}` : 'A service'}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', S.me.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${S.me.body} / ${S.me.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
         <div class="shopbody"><div class="offers">${off.map((o, j) => o.ware === 'card' ? '' : offer(o, j)).join('')}</div>${off.some(o => o.ware === 'card') ? `<div class="wcards">${off.map((o, j) => o.ware === 'card' ? offer(o, j) : '').join('')}</div>` : ''}</div>
-        ${S.note && S.note.length ? `<div class="bought"><span class="t-label">You got</span>${outTiles(S.note)}</div>` : ''}<div class="foot">${K.btn(M.town ? `Back to ${esc(M.town.title)}` : 'Leave', { attrs: 'data-do="next"' })}</div>`); }
+        <div class="foot${S.note && S.note.length ? ' with' : ''}">${S.note && S.note.length ? `<div class="bought"><span class="t-label">You got</span>${outTiles(S.note)}</div>` : ''}${K.btn(M.town ? `Back to ${esc(M.town.title)}` : 'Leave', { attrs: 'data-do="next"' })}</div>`); }   // what you just got stands in the foot, beside the way out: both stay in sight while the offers scroll
     return ''; }
   const sheet = (cls, body) => `<div class="rv-veil"><div class="rv-sheet ${cls}">${body}</div></div>`;
+  // the cards of a choice in a row, and the line that says what the choice is
+  const cardsLabel = M => M.kept != null ? esc(M.label) : M.price ? `For ${M.price} coin` : M.cards.length > 1 ? 'Add 1 of these cards to your deck, or none' : 'Add this card to your deck, or leave it';
+  const pickRow = (M, verb) => `<div class="pick">${M.cards.map((c, j) => `<button type="button" class="cardpick${c.trophy ? ' trophy' : ''}" data-do="${verb}:${j}">${K.card(c, S)}${c.trophy ? '<span class="t-label">A trophy: a card of the enemy, made yours</span>' : ''}</button>`).join('')}</div>`;
+  // the choice of cards that follows a result at once and asks nothing else (no price, no errand kept, no words of its own): it is drawn inside the result
+  const joined = () => { const M = S && S.modal, N = S && S.queue && S.queue[0]; return M && M.kind === 'result' && !S.pending && N && N.kind === 'cards' && !N.price && N.kept == null && !N.text && N.cards.length <= 4 ? N : null; };
   // ---- the sheet of a town or a service you stand in: the picture of the place, and one line on what a return finds (laid over modal(), whose own lines stay as they are) ----
   const NEW_TAG = '<em class="tnew">New</em>', siteNow = () => R.world(S).sites[S.map.at];
   function townKept(h, M) { const here = R.returnHere(S), pic = placePlate(placePic(siteNow(), true), 146, 99, 'eplace'); if (pic) h = h.replace('<div class="ehead">', () => '<div class="ehead">' + pic);
@@ -473,7 +483,7 @@ function start(el, opts) {
   // (turned down as the ground of a fight is, so that a sheet or a screen full of words reads well before it; `full`: the picture as it is painted, for the title, which has few words)
   const backdrop = (name, cls) => K.final(name) ? K.pix('', 1536, 864, 1, 'rv-back' + (cls ? ' ' + cls : ''), 'dusk', name).replace('<canvas ', () => cls === 'full' ? '<canvas data-tone="2" ' : '<canvas ') : '';
   { const laid = modal; modal = () => { let h = laid(); const M = S && S.modal; if (!h || !M || !S.map || !onMap()) return h;
-      if (M.kind === 'town') h = townKept(h, M); else if (M.kind === 'shop') h = shopKept(h, M); else if (M.kind === 'result' && M.ret) h = h.replace('<div class="foot">', () => `<p class="rv-ret s-${/again/.test(M.ret) ? 'quiet' : 'over'} after"><i></i><span>${esc(M.ret)}</span></p><div class="foot">`);
+      if (M.kind === 'town') h = townKept(h, M); else if (M.kind === 'shop') h = shopKept(h, M); else if (M.kind === 'result' && M.ret) { const mark = h.includes('<div class="jhead">') ? '<div class="jhead">' : '<div class="foot">'; h = h.replace(mark, () => `<p class="rv-ret s-${/again/.test(M.ret) ? 'quiet' : 'over'} after${mark.includes('jhead') ? ' mid' : ''}"><i></i><span>${esc(M.ret)}</span></p>${mark}`); }   // what becomes of the site belongs to what happened: it stands over the choice of cards, where there is one
       const won = S.map.busy && S.map.busy.lord ? backdrop('screen/victory') : ''; if (won) h = h.replace('<div class="rv-veil">', () => '<div class="rv-veil backed">' + won);
       return h; }; }
   // a piece of gear laid out in full: where it is taken or bought
@@ -636,6 +646,7 @@ function start(el, opts) {
       case 'choose': R.choose(S, i); break;
       case 'next': R.next(S); break;
       case 'card': R.takeCard(S, i); break;
+      case 'jcard': if (joined() && R.next(S)) R.takeCard(S, i); break;   // the choice of cards drawn inside a result: close the result, then answer the choice
       case 'gear': R.takeGear(S, i); break;
       case 'deckpick': R.pickCard(S, i); break;   // not 'pick': that word is the errand board's, above, and a second case of one name is never reached
       case 'buy': R.buy(S, i); break;

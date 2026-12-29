@@ -161,6 +161,9 @@ function mapTests(runs) { const Land = require('./land.js'), Wd = require('./wor
     for (const [name, plan] of [['none', null], ['careful', PLAN || CAREFUL], ['all', TAKER]]) { if (!only.includes(name)) continue; const st = blank(); for (let i = 0; i < n; i++) play(real(from + i), from + i, i, { bot: 'plain', steps: 20000, moves: 300, stat: st, errands: plan }); if (process.argv.includes('--json')) console.log(JSON.stringify([name, st])); else say(`The continent, the plain bot, errands: ${name}`, st); }
     return; }
   const W = tinyWorld(1); assert.strictEqual(new Set(W.lands.map(l => l.kind)).size, 12, 'the small world must hold a land of each of the twelve kinds');
+  // a burden that lasts one fight leaves the deck of the run when a fight ends, drawn or not; a burden that lasts the run stays
+  { const S = fresh(W, 23), n = S.me.deck.length; S.me.deck.push({ id: 'dread' }, { id: 'dread' }, { id: 'wound' }); X.begin(S, 'tollmen', 0, {}); end(S, 'slain');
+    assert(S.me.deck.length === n + 1 && !S.me.deck.some(c => c.id === 'dread') && S.me.deck.some(c => c.id === 'wound'), 'a Dread carried into a fight is gone when the fight ends, and a Wound stays'); }
 
   // ---- the state, and what does not change ----
   { const S = fresh(W, 5), M = S.map; assert.strictEqual(S.v, 4, 'a run on the map is save version 4'); assert.strictEqual(S.phase, 'map'); assert(M && M.run === 5 && M.at === W.start && M.day === 0 && M.done[W.start], 'the run does not begin on the start');

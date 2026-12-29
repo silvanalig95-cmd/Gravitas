@@ -651,7 +651,11 @@ function blocksOf(S) { const B = []; let all = '';
   for (const s of S) { const p = s.replace(/[\u0001\u0002]/g, ''), the = /^The \*\*([^*]+)\*\*/.exec(p), lit = /^\*\*Litany\*\* \[/.test(p), back = B.length && (lit || (!/^\*\*/.test(p) && ((the && all.includes('**' + the[1] + '**')) || BACK.test(p.replace(/\*\*/g, '')))));   // a Litany number speaks of the number before it
     if (back) { B[B.length - 1] += ' ' + s; all += ' ' + p; } else { B.push(s); all = p; } }
   return B; }
-function cardWords(I, o) { const S = sentences(I.text), B = blocksOf(S), short = S.length > 1 && S.length <= 3, base = { tips: o.tips, foe: I.foe, nums: I.nums, kinds: I.kinds }, more = (I.traits.length ? .85 : 0) + (I.now.length ? 1.8 : 0);
+// A bare keyword ("**Reads you**.") is no mechanic of its own on a card's face: where a keyword clause follows it, the two stand together
+// ("Reads you. Wind-up: next round the enemy plays Weep Still."), so that the name at the end of the clause is not read as a new mechanic.
+const BARE = /^(?:\*\*[^*]+\*\*[.!]?\s*)+$/, plain = t => t.replace(/[\u0001\u0002]/g, '');
+const joinBare = S => { const O = []; for (const s of S) { const l = O.length - 1; if (l >= 0 && BARE.test(plain(O[l])) && /^\*\*/.test(plain(s))) O[l] += ' ' + s; else O.push(s); } return O; };
+function cardWords(I, o) { const S = joinBare(sentences(I.text)), B = blocksOf(S), short = S.length > 1 && S.length <= 3, base = { tips: o.tips, foe: I.foe, nums: I.nums, kinds: I.kinds }, more = (I.traits.length ? .85 : 0) + (I.now.length ? 1.8 : 0);
   const set = (each, sym) => { const h = rich(each ? (each === 'b' ? B : S).join('\n') : I.text, Object.assign({ values: true, sym, br: each ? '</span><span class="c-s">' : '' }, base)); return each ? `<span class="c-s">${h}</span>` : h; };
   const today = Math.max(5, linesOf(rich(I.text, Object.assign({ sym: false }, base))) + more) + .2; let h = '', n = 0, how = false;
   // Several mechanics stand as blocks ('b'), with a gap between them that counts as a part of a line; `room` is what the blocks cost over the running text.
