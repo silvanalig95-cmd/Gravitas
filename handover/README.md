@@ -25,6 +25,19 @@ The designer answered the open decisions. These replace what the notes below say
 
 In work on that day: difficulty by land grade and by deeds, 8 to 10 start places with 3 offered per run, and the camp sheet (files under `play/game/`); the judging of all painted pictures and new prompts for the bad ones (files under `art/studio/data/`). Still to do after these: painted pictures for the 105 enemy cards that show placeholders (list them in `art/studio/data/make-assets.js`, share the picture where an enemy plays a card the player also has).
 
+## Requests of 2026-12-29, second round
+
+Written down as they came, so that any model can continue. Visual work first, because the designer has limited use of the stronger model.
+
+1. **Cards, look (drafts first, as still pictures of alternatives).** More room for the painting; a taller picture where the effect is short, a larger text field where it is long. No inner border between the gold line and the painting (it may stay around the text field), no shadow at the painting's edge. The name banner looks good but costs picture space. Cost and type mark perhaps not on top of the picture. The text field must not be plain black: a pattern, a transition, or the grey of the name banner. Try full-art cards, for special cards or as the default.
+2. **Cards, size.** Larger cards in the fight: first the hand, then the cards in the middle. Easier to read.
+3. **Map, roads.** A real road network across the continent that follows terrain and joins the places, with kinds (main road, lesser road, trail) that may also change how far one gets in a day. The lines that show where one can go follow the roads. No straight links.
+4. **Map, places.** Not spaced evenly. Places stand where a real place would (river, crossing, coast, pass), crowded here and empty there.
+5. **Map, realms.** A map mode that shows the political borders and whose land it is; it must be plain in which realm the hero stands.
+6. **Map, further ideas** for looks, interaction and immersion.
+7. **More cards.** First bring designed cards that are not in the build yet up to today's rules (compare what changed in the design rules, no deep review). Then a separate job: new cards, new schools, new mechanics, for the player and for enemies.
+8. The laws of the lands are "sometimes a bit weird"; left alone for now.
+
 ## State of each task
 
 | Task | State | Note |
