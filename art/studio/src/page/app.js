@@ -31,8 +31,10 @@ const mb = b => (b >= 1e7 ? Math.round(b / 1e6) + ' MB' : b >= 1e5 ? (b / 1e6).t
 let A = null;            // the list of pictures and groups (/api/assets)
 let S = null;            // where everything stands (/api/state)
 let stateText = '';
-// "spare", "kind" and "flag" belong to the shelf of spare pictures (spares.js).
-let view = { group: '', filter: 'all', open: '', list: [], spare: '', spares: [], kind: '', flag: 'all' };
+// "spare", "kind" and "flag" belong to the shelf of spare pictures (spares.js). "q", "at", "all" and "before" belong to
+// the search (search.js): the words in the field, the row the arrow keys chose, whether every row is shown, and where
+// the page was before the search.
+let view = { group: '', filter: 'all', open: '', list: [], spare: '', spares: [], kind: '', flag: 'all', q: '', at: 0, all: false, before: null };
 let detail = null;       // the open picture in full (/api/asset)
 let detailRow = '';      // its row of the state when the detail was read
 let pick = 0;            // which of its pictures is shown large: the number in its file name, 0 for the main one
@@ -148,12 +150,14 @@ function bar(t) {
   return `<div class="bar"><i class="f" style="width:${pc(t.finished)}"></i><i class="w" style="width:${pc(t.waiting)}"></i><i class="n" style="width:${pc(t.noprompt)}"></i></div>`;
 }
 
-function countsLine(t) {
+function countsOf(t) {
   const parts = [count(t.finished, 'finished', 'finished'), t.missing + ' missing'];
   if (t.waiting) parts.push(t.waiting + ' waiting');
   if (t.noprompt) parts.push(t.noprompt + ' with no prompt yet');
-  return `${count(t.all, 'picture', 'pictures')}: ${parts.join(', ')}.`;
+  return parts;
 }
+
+const countsLine = t => `${count(t.all, 'picture', 'pictures')}: ${countsOf(t).join(', ')}.`;
 
 const secs = n => (n < 1.5 ? 'a second' : n < 100 ? Math.round(n) + ' seconds' : Math.round(n / 60) + ' minutes');
 
@@ -304,9 +308,11 @@ function drawBands() {
 function drawGroups() {
   const all = tally(Object.keys(A.assets));
   let html = `<button class="grp all ${view.group ? '' : 'on'}" type="button" data-act="overview"><span class="gl">All pictures</span><span class="gc">${all.finished} of ${all.all}</span>${bar(all)}</button>${shelfButton()}`;
-  let cards = false;
+  let cards = false, after = false;
   for (const g of A.groups) {
+    // The groups of cards stand under a line of their own, and so do the groups that follow them: they are no schools of cards.
     if (!cards && g.id.startsWith('cards-')) { cards = true; html += '<div class="gsep">Cards, by school</div>'; }
+    else if (cards && !after && !g.id.startsWith('cards-')) { cards = false; after = true; html += '<div class="gsep">People, scenes, and screens</div>'; }
     const t = tally(g.ids);
     const label = cards ? g.label.replace(/^Cards: /, '') : g.label;
     html += `<button class="grp ${view.group === g.id ? 'on' : ''}" type="button" data-act="group" data-id="${esc(g.id)}" title="${esc(countsLine(t))}">
@@ -344,6 +350,8 @@ function filtersOf(group, t) {
 
 function drawWork() {
   const work = $('#work');
+  leftSearch();
+  if (view.group === SEARCH) { drawSearch(work); return; }
   if (view.group === SHELF) { drawShelf(work); return; }
   const group = A.groups.find(g => g.id === view.group);
   if (!group) { drawOverview(work); return; }
@@ -381,11 +389,10 @@ function drawWork() {
   put($('#gnone'), ids.length ? '' : `<div class="empty">${none}</div>`);
 }
 
-function tileHtml(id, r, kw, kh) {
-  const a = A.assets[id];
-  let pic, lines = [];
+// What a tile says about its picture, the most pressing first. A row of the search says the same (search.js).
+function tileLines(r) {
+  const lines = [];
   if (r.s === 'finished') {
-    pic = `<img loading="lazy" alt="" src="/picture?kind=final&id=${enc(id)}&t=${r.t}">${r.n ? '<span class="badge">new</span>' : ''}`;
     if (r.slow) lines.push(['err', 'the new one takes far longer than usual']);
     else if (r.e) lines.push(['err', 'the new one could not be painted']);
     else if (r.b) lines.push(['note', r.cj ? 'a new one to choose from is on its way' : 'another is on its way']);
@@ -399,10 +406,14 @@ function tileHtml(id, r, kw, kh) {
     else if (r.cut) lines.push(['note', r.cut]);
     if (r.whole) lines.push(['note', 'kept whole']);
     if (!lines.length) lines.push(['', 'finished']);
-  } else {
-    pic = `<span class="none">${STATE_WORD[r.s] || r.s}</span>`;
-    lines.push(r.slow ? ['err', 'takes far longer than usual'] : r.e ? ['err', 'could not be painted'] : ['', STATE_WORD[r.s] || r.s]);
-  }
+  } else lines.push(r.slow ? ['err', 'takes far longer than usual'] : r.e ? ['err', 'could not be painted'] : ['', STATE_WORD[r.s] || r.s]);
+  return lines;
+}
+
+function tileHtml(id, r, kw, kh) {
+  const a = A.assets[id], lines = tileLines(r);
+  let pic = r.s === 'finished' ? `<img loading="lazy" alt="" src="/picture?kind=final&id=${enc(id)}&t=${r.t}">${r.n ? '<span class="badge">new</span>' : ''}`
+    : `<span class="none">${STATE_WORD[r.s] || r.s}</span>`;
   if (r.c) pic += `<span class="badge right" title="Painted, and not in the game: open it to choose">+${r.c} to choose</span>`;
   if (r.k) pic += `<span class="badge low">${r.k} pictures</span>`;
   return `<div class="pic" style="aspect-ratio:${kw}/${kh}">${pic}</div>
@@ -437,7 +448,8 @@ function openAsset(id, list) {
   if (list) view.list = list;
   else if (!view.list.includes(id)) view.list = group ? (view.group === group.id ? listed(group) : group.ids) : [id];
   if (!view.list.includes(id)) view.list = group ? group.ids : [id];
-  if (group && view.group !== group.id) { view.group = group.id; view.filter = 'all'; }
+  // A picture that the search found stays with what was found: "Back" goes there, not to its group.
+  if (group && view.group !== group.id && !(list && view.group === SEARCH)) { view.group = group.id; view.filter = 'all'; }
   view.open = id;
   detail = null;
   dirty = false;
@@ -454,12 +466,15 @@ function openAsset(id, list) {
 
 function closeViewer() {
   if (view.spare) { closeSpare(); return; }
+  const was = view.open;
   view.open = '';
   detail = null;
+  dirty = false;           // what was typed into its prompt and not saved went with the picture
   $('#viewer').hidden = true;
   document.body.style.overflow = '';
   saveHash();
   draw();
+  if (view.group === SEARCH) backToHits(was);
 }
 
 function step(by) {
@@ -490,7 +505,7 @@ function drawViewer(first) {
     for (const el of v.querySelectorAll('[id]')) el.__html = null;
   }
   const r = rowOf(d.id), at = view.list.indexOf(d.id), group = A.groups.find(g => g.id === d.group);
-  put($('#vtop'), `<button class="btn" type="button" data-act="close">Back to ${esc(group ? group.label : 'the pictures')}</button>
+  put($('#vtop'), `<button class="btn" type="button" data-act="close">Back to ${view.group === SEARCH ? 'the search' : esc(group ? group.label : 'the pictures')}</button>${view.group === SEARCH ? '' : FIND_BUTTON}
     <div class="grow"><h2>${esc(d.name)}</h2></div><span class="kind">${esc(d.classLabel)}</span>
     <button class="btn" type="button" data-act="prev" ${at > 0 ? '' : 'disabled'} title="Left arrow key">&#8592; Before</button>
     <span class="pos">${at + 1} of ${view.list.length}</span>
@@ -736,6 +751,7 @@ function saveHash() {
   const p = new URLSearchParams();
   if (view.group) p.set('g', view.group);
   if (view.filter !== 'all') p.set('f', view.filter);
+  if (view.group === SEARCH && view.q.trim()) p.set('q', view.q.trim());
   if (view.group === SHELF && view.kind) p.set('k', view.kind);
   if (view.group === SHELF && view.flag !== 'all') p.set('w', view.flag);
   if (view.open) p.set('a', view.open);
@@ -750,6 +766,7 @@ function readHash() {
   view.filter = FILTERS.some(([id]) => id === p.get('f')) ? p.get('f') : 'all';
   view.kind = /^[a-z]+$/.test(p.get('k')) ? p.get('k') : '';
   view.flag = FLAGS.some(([id]) => id === p.get('w')) ? p.get('w') : 'all';
+  view.q = view.group === SEARCH ? p.get('q') || '' : '';
   return { asset: p.get('a') || '', spare: p.get('s') || '' };
 }
 
@@ -843,7 +860,7 @@ const ACTS = {
     document.body.appendChild(z);
   },
 };
-Object.assign(ACTS, SPARE_ACTS);
+Object.assign(ACTS, SPARE_ACTS, SEARCH_ACTS);
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
@@ -871,6 +888,8 @@ document.addEventListener('keydown', e => {
     else if (!$('#give').hidden) closeGive();
     else if (!$('#how').hidden) $('#how').hidden = true;
     else if (view.open || view.spare) closeViewer();
+    else if (view.group === SEARCH || $('#findIn').value) endSearch();
+    else if (e.target.id === 'findIn') e.target.blur();
     return;
   }
   if (e.key === 'Enter' && e.target.id === 'addrIn') { ACTS.addrSave(); return; }
@@ -885,8 +904,10 @@ addEventListener('beforeunload', e => { if (dirty || noteDirty) e.preventDefault
 
 (async function start() {
   const open = readHash();
+  $('#findIn').value = view.q;
   await tick(true);
-  if (open.asset && A && A.assets[open.asset]) openAsset(open.asset);
+  const hits = A && view.group === SEARCH ? search(view.q.trim()) : [];
+  if (open.asset && A && A.assets[open.asset]) openAsset(open.asset, hits.includes(open.asset) ? hits : null);
   else if (view.group === SHELF) { await readShelf(); if (open.spare && shelf && shelf.spares.some(s => s.key === open.spare)) openSpare(open.spare, true); }
   setInterval(tick, 1000);
 })();

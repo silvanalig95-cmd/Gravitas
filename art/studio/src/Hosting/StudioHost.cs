@@ -58,7 +58,8 @@ public static class StudioHost
             if (theirBuild == AppInfo.Build)
             {
                 Console.WriteLine($"{AppInfo.Name} is already running. Its page: {other.Address}");
-                if (options.OpenBrowser) OpenBrowser(other.Address);
+                if (options.Play) Console.WriteLine($"The game: {options.PageOf(other.Address)}");
+                if (options.OpenBrowser) OpenBrowser(options.PageOf(other.Address));
                 return 0;
             }
             Console.WriteLine($"Another build of {AppInfo.Name} is running ({theirBuild}). It is asked to end, and this one ({AppInfo.Build}) takes its place.");
@@ -81,9 +82,10 @@ public static class StudioHost
         own.Log($"{AppInfo.Name} {AppInfo.Build} started at {address}. Repository: {studio.Layout.Repo}. Its own folder: {own.Folder}.");
         Console.WriteLine($"{AppInfo.Name} {AppInfo.Version} is running.");
         Console.WriteLine($"Its page: {address}");
+        if (options.Play) Console.WriteLine($"The game: {options.PageOf(address)}");
         Console.WriteLine($"The finished pictures go into: {studio.Layout.Final}");
         Console.WriteLine("Leave this window open while you use the program. To end the program, close this window.");
-        if (options.OpenBrowser) OpenBrowser(address);
+        if (options.OpenBrowser) OpenBrowser(options.PageOf(address));
         _ = Task.Run(() => RemoveOlderCopies(own));
 
         await app.WaitForShutdownAsync();

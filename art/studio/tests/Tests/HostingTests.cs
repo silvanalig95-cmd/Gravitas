@@ -37,6 +37,17 @@ public class HostingTests
     }
 
     [Fact]
+    public void Started_to_play_the_browser_is_sent_to_the_game_and_otherwise_to_the_programs_page()
+    {
+        Options play = Options.Parse(["--play"], out List<string> unknown);
+        Assert.Empty(unknown);
+        Assert.True(play.Play);
+        Assert.Equal("http://127.0.0.1:8831/repo/play/game/index.html", play.PageOf("http://127.0.0.1:8831"));
+        Assert.Equal("http://127.0.0.1:8831/repo/play/game/index.html", play.PageOf("http://127.0.0.1:8831/"));
+        Assert.Equal("http://127.0.0.1:8830", Options.Parse([], out _).PageOf("http://127.0.0.1:8830"));
+    }
+
+    [Fact]
     public async Task The_server_answers_its_page_its_pictures_and_the_repository_and_nothing_else()
     {
         using var repo = new TestRepo();
@@ -79,6 +90,10 @@ public class HostingTests
         Assert.Contains("Gravitas Art Studio", page.Text);
         Assert.Equal((HttpStatusCode.OK, "text/javascript"), ((await Get("/app.js")).Status, (await Get("/app.js")).Type));
         Assert.Equal((HttpStatusCode.OK, "text/css"), ((await Get("/app.css")).Status, (await Get("/app.css")).Type));
+        // The search of the page: its field is in the page, and its script is loaded before the script that uses it.
+        Assert.Equal((HttpStatusCode.OK, "text/javascript"), ((await Get("/search.js")).Status, (await Get("/search.js")).Type));
+        Assert.Contains("id=\"findIn\"", page.Text);
+        Assert.InRange(page.Text.IndexOf("src=\"search.js\"", StringComparison.Ordinal), 1, page.Text.IndexOf("src=\"app.js\"", StringComparison.Ordinal) - 1);
         Assert.Equal((HttpStatusCode.OK, "font/woff2"), ((await Get("/fonts/cinzel-600.woff2")).Status, (await Get("/fonts/cinzel-600.woff2")).Type));
         Assert.Equal(HttpStatusCode.NotFound, (await Get("/nothing.html")).Status);
 

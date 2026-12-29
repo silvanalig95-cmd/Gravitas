@@ -78,9 +78,11 @@ test('the overview shows ComfyUI, the groups and their counts', async () => {
   await page.locator('#comfy .dot.good').waitFor();
   assert.match(await page.locator('#comfy').innerText(), /ComfyUI is ready to paint\./);
   assert.match(await page.locator('#comfy').innerText(), new RegExp('The model FLUX.1 dev and the LoRA ' + fake.lora.replace(/[.]/g, '\\.') + ' are there'));
-  assert.match(await page.locator('#work .counts').innerText(), new RegExp(`^${assets.length} pictures: 0 finished, ${assets.length} missing\\.`));
+  // A picture whose prompt is not written yet is counted apart, and "Paint everything that is missing" leaves it out.
+  const unwritten = Object.values((await studio.state()).assets).filter(r => r.s === 'noprompt').length, missing = assets.length - unwritten;
+  assert.match(await page.locator('#work .counts').innerText(), new RegExp(`^${assets.length} pictures: 0 finished, ${missing} missing${unwritten ? `, ${unwritten} with no prompt yet` : ''}\\.`));
   assert.match(await page.locator('.gcard[data-id="followers"]').innerText(), /0 of 10[\s\S]*0\s*finished\s*10\s*missing\s*0\s*waiting\s*0\s*no prompt yet/i);
-  assert.match(await page.locator('[data-act="paintAll"]').innerText(), new RegExp(`Paint everything that is missing \\(${assets.length}\\)`, 'i'));
+  assert.match(await page.locator('[data-act="paintAll"]').innerText(), new RegExp(`Paint everything that is missing \\(${missing}\\)`, 'i'));
   assert.equal(await page.locator('[data-act="stop"]').isDisabled(), true);
   assert.equal(fs.existsSync(path.join(repo, 'art', 'final')), false, 'nothing is written before anything is painted');
 });
@@ -691,7 +693,7 @@ test('"Stop painting" takes effect at once and touches no job that is not the pr
   const before = await finished();
   const callsBefore = (await fake.calls()).length;
   await page.locator('[data-act="paintAll"]').click();
-  await answer(/^\d+ pictures were added to the waiting line\.$/);
+  await answer(/^\d+ pictures were added to the waiting line\.( \d+ missing pictures? ha(s|ve) no prompt yet and w(as|ere) left out\.)?$/);
   await lib.until(async () => (await studio.state()).line.handed.some(h => h.running), 'ComfyUI to be painting');
   await lib.until(async () => /ComfyUI is painting: /.test(await page.locator('#paint').innerText()), 'the page to say what is being painted');
   assert.match(await page.locator('#paint').innerText(), /\d+ pictures wait behind it\./);

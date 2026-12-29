@@ -9,17 +9,18 @@ the .NET runtime inside, committed to `art/studio/app`, and started by `Start Gr
 repository's root.
 
 It is small on purpose: one web server (Kestrel, one handler, no framework above it), one page of plain HTML, CSS and
-JavaScript, no database. About 6,000 lines of C# and 1,500 lines of page.
+JavaScript, no database. About 6,000 lines of C# and 1,900 lines of page.
 
 ## Where things are
 
 | Path | What it is |
 | --- | --- |
 | `Start Gravitas Art Studio.cmd` (repository root) | What the designer double-clicks. Copies `app` to `%LOCALAPPDATA%\GravitasArtStudio\program\<build>` and starts it from there with `--repo <the folder of the .cmd>`, so the repository's files are never in use during a sync. CRLF, ASCII. |
+| `Play Gravitas.cmd` (repository root) | What the designer double-clicks to play the game from the repository. Calls the start file above with `--play`: the program starts as always (or the running one is found), and the browser is sent to `/repo/play/game/index.html`, the game beside its pictures, in place of the Studio's page. The game's saves are the browser's, kept under the server's address, so they depend on the port (8830 unless another program has taken it). |
 | `art/studio/app/` | The published program: `GravitasArtStudio.exe` (one file, self-contained, trimmed, win-x64), `build.txt`, `version.txt`. Written only by `tools/publish.py`. |
-| `art/studio/src/` | The program. `Core/` is everything that does not know about HTTP, `Hosting/` the web server and the start, `page/` the page, `workflow/` the ComfyUI workflow and the model's files. |
+| `art/studio/src/` | The program. `Core/` is everything that does not know about HTTP, `Hosting/` the web server and the start, `page/` the page (`app.js`, with `spares.js` for the shelf of spare pictures and `search.js` for the search), `workflow/` the ComfyUI workflow and the model's files. |
 | `art/studio/tests/Tests/` | Unit tests (xunit). |
-| `art/studio/tests/e2e/` | Tests that run the real program: against the trial script, in a browser, against a slow ComfyUI, with spare pictures, on folders of the versions 0.1.0 and 0.2.0, and of the delivery. |
+| `art/studio/tests/e2e/` | Tests that run the real program: against the trial script, in a browser, against a slow ComfyUI, with spare pictures, with the search, on folders of the versions 0.1.0 and 0.2.0, and of the delivery. |
 | `art/studio/tests/fake-comfy.js` | A stand-in for ComfyUI (Node, no packages). |
 | `art/studio/tools/publish.py` | Builds `app`. |
 | `art/studio/data/` | The list of pictures, the style and the prompts. Not written by the program, except `prompts-edited.json` and `settings.json`. |
@@ -339,6 +340,40 @@ repository and must not be added to it. The C# code was run on them once: the fo
 to the pixel (22/22, 45/45/31/31, 27/26, 60/59), and twelve pictures without a frame came through uncut. The
 committed tests (`Tests/FrameTests.cs`) draw their own pictures.
 
+## The search
+
+`page/search.js`. The field in the top bar finds a picture by its name in all groups at once. The page holds the whole
+list already (`/api/assets`), so typing asks nothing of the program: the list is folded once (no capitals, accents or
+apostrophes, every other sign a space) and every keystroke compares against that; 949 pictures take well under a
+millisecond. A picture is found when every word that was typed is part of its name, of its id or of the name of its
+group. A file name (`art\final\card\hew.png`, `art/originals/card/hew__123.png`) is read as the id in it. The order:
+the name or id itself, a name that begins with the words, words that begin words of the name, words inside the name,
+found by the id, found by the group; within each, the order of the list.
+
+What was found is a view of the work area like a group or the shelf (`view.group === 'search'`, in the address as
+`#g=search&q=heads`), so "Back", "Before" and "Next" of an open picture work on it as they do on a group, and the rows
+follow the state every second like tiles do (`hitLines` uses `tileLines` of `app.js`, so a row and a tile say the
+same). The first 60 rows are drawn; "show them all" draws the rest. A row has the buttons of the open picture that
+can do no harm unseen: "Paint" for a missing picture (`/api/paint`) and "Paint two more to choose from" for a finished
+one (`/api/more`). "Delete and paint again" replaces a picture at once, so it stays in the open picture.
+
+Escape and "Clear" lead back to where the page was before the first letter (`view.before`). The top bar is sticky, so
+the field is in reach from a long group; an open picture covers it, and has a "Search" button and the keys "/" and
+Ctrl+K instead, which close the picture and go to the field.
+
+### Not built: one seed at several strengths
+
+The designer compares strengths today as the guide says: set a strength, "Paint two more to choose from", set
+another, paint two more; each candidate says its strength. Painting the *same seed* at 1.0, 0.8 and 0.6 does not fit
+the files as they are, because a painting is named by its asset and its seed everywhere: the candidate's file
+(`art/originals/<id>__<seed>.png`), its record (`records.json`, by id and then seed), ComfyUI's file prefix by which
+an unanswered job is found again, the removed folder and the spares, `/picture?kind=candidate&id=&seed=`, and the
+buttons "Use this one", "Remove", "Set aside" and "Give", which name a candidate by its seed. `Seeds.Next` therefore
+never gives a seed twice for one asset, and a job carries no strength of its own: it takes the one that is set when
+it is handed to ComfyUI. Three pictures of one seed would overwrite each other. It would take: a strength on the job
+(`Job`, `line.json`, `/api/more`), and the strength as a second part of the name wherever the seed is one now (file,
+record key, prefix, picture address, the candidate buttons, removed and spare names), with the old names still read.
+
 ## Local only
 
 The server listens on `127.0.0.1` alone. `Hosting/LocalOnly.cs` refuses every request whose `Host` is not that
@@ -359,6 +394,7 @@ dotnet test  art/studio/tests/Tests --artifacts-path <folder outside the reposit
 node --test art/studio/tests/e2e/workflow.test.js     the same job as the trial script
 node --test art/studio/tests/e2e/studio.test.js       the page in a browser, against the stand-in
 node --test art/studio/tests/e2e/spare.test.js        spare pictures, in a browser
+node --test art/studio/tests/e2e/search.test.js       the search field, in a browser
 node --test art/studio/tests/e2e/busy.test.js         a ComfyUI that answers late, and one that falls silent
 node --test art/studio/tests/e2e/upgrade.test.js      a folder made by version 0.1.0 (needs STUDIO_OLD)
 node --test art/studio/tests/e2e/upgrade-0.2.0.test.js  a folder made by version 0.2.0 (needs STUDIO_OLD_020)
@@ -375,7 +411,12 @@ frozen copy of the 0.1.0 writer (`Tests/Old010.cs`). `upgrade-0.2.0.test.js` doe
 
 The e2e tests build the program themselves into the system's temporary folder, or run the program that `STUDIO_EXE`
 names. They work on a temporary copy of `art/studio/data` and `play/game` and never write into the repository.
-`SHOTS=<folder>` makes the browser test save screenshots at 1920 by 1080.
+`SHOTS=<folder>` makes the browser tests save screenshots (`studio.test.js` at 1920 by 1080, `search.test.js` at
+1600 by 900). To run all of them, name the files (`node --test --test-concurrency=1 art/studio/tests/e2e/*.test.js`):
+Node 22 does not take the folder.
+
+Two checks of `studio.test.js` count the pictures of the real list that have no prompt yet, so they hold while prompts
+are still being written for new cards.
 
 To run the program from source:
 

@@ -37,8 +37,11 @@ If you start the file a second time while the program runs, it only opens the pa
   The first picture after ComfyUI starts is much slower than the rest, because ComfyUI loads the model for it. The
   page says so, and shows the time left from the second picture on. Below the buttons are the **style strength** (see
   "The style strength") and how much room the finished pictures take on the disk.
-- **The list on the left** holds the groups: Characters, Enemies, Followers, Gear, Places, Fight grounds, and the cards
-  by school. Each line shows how many of its pictures are finished.
+- **The search field** (at the very top, and it stays there when you scroll) finds a picture by its name in all
+  groups at once (see "Find a picture by its name").
+- **The list on the left** holds the groups: Characters, Enemies, Followers, Gear, Places and Fight grounds, then the
+  cards by school under **Cards, by school**, and under **People, scenes, and screens** the people you meet, the events,
+  the sites and the screens. Each line shows how many of its pictures are finished.
 - **All pictures** shows every group with four counts: finished, missing, waiting, no prompt yet.
 - **Spare pictures** is the shelf for pictures that do not suit their card but may suit another (see "Spare pictures").
 
@@ -73,6 +76,35 @@ The filter above the tiles shows all pictures of a group, the missing ones, the 
 **new since I last looked**. A picture counts as looked at once you have opened it. **Mark all as looked at** does that
 for the whole group. Three more filters appear where they find something: **With one picture only**, **Prompt changed
 since painted** and **Painted at another strength**. They are explained in the sections below.
+
+## Find a picture by its name
+
+To paint one card again, you need not know its school. Click the field **Search all pictures by name** at the top of
+the page, or press **/** or **Ctrl+K**, and type a part of the name. The page shows what it finds while you type, from
+all groups at once: cards, characters, enemies, gear, followers, places, events and the rest.
+
+- A part of a word is enough, and capitals, accents and apostrophes do not matter: "heads" finds the enemy The
+  Headsman and every card of the school The Headsman's Trade.
+- A picture is also found by its id ("card/hew"), by the name of its group, and by the name of its file as GitHub
+  Desktop shows it ("art\final\card\hew.png"). Several words narrow the search: "evil hex" finds the card Hex of the
+  school The Evil Eye.
+- Pictures with the words in their own name come first, then those found by their id, then those found by their group.
+
+Each line shows the picture if it is painted, its name and id, its group, and where it stands: finished, missing,
+waiting, being painted or no prompt yet, and below that what its tile would say, for example "2 pictures to choose
+from" or "the prompt has changed since this was painted".
+
+- **Click a line** to open the picture, or choose one with the **arrow keys** and press **Enter**. There you replace it
+  as always (see "Replace a picture"). **Before** and **Next** go through what was found, and **Back to the search**
+  returns to the list.
+- **Paint two more to choose from** on the line of a finished picture paints two new ones beside the one it has,
+  without opening it. Nothing is replaced: open the picture later to choose. A missing picture has **Paint** there.
+  **Delete and paint again** is only in the open picture, because it replaces a picture at once and you should see
+  which one.
+- **Escape** or **Clear** ends the search and shows what the page showed before. Clicking a group ends it too.
+
+When more than 60 pictures are found, the first 60 are shown; type more of the name, or press **show them all**. From an
+open picture, **Search** beside "Back" (or **/**) leads to the field.
 
 ## Replace a picture
 

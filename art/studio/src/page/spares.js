@@ -147,7 +147,7 @@ function drawSpare(first) {
       <div class="side"><section id="snote"></section><section id="stold" hidden></section><section id="sfits"></section><section id="sprompt"></section></div></div>`;
   }
   const at = view.spares.indexOf(s.key), n = view.spares.length;
-  put($('#vtop'), `<button class="btn" type="button" data-act="close">Back to the spare pictures</button>
+  put($('#vtop'), `<button class="btn" type="button" data-act="close">Back to the spare pictures</button>${FIND_BUTTON}
     <div class="grow"><h2>Painted for ${esc(s.name)}</h2></div><span class="kind">${esc(kindOf(s.class))}, spare</span>
     <button class="btn" type="button" data-act="prev" ${at > 0 ? '' : 'disabled'} title="Left arrow key">&#8592; Before</button>
     <span class="pos">${at + 1} of ${n}</span>

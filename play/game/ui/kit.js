@@ -349,7 +349,7 @@ const OTHER_NAME = { enemy: 'foe', foe: 'enemy' };
 function final(name, key) { if (!FIN.n || !name) return null; const i = name.indexOf('/'), k0 = name.slice(0, i), kind = k0 === 'foe' ? 'enemy' : k0, own = kind + name.slice(i); let p = FIN.pics[name]; if (!p && OTHER_NAME[k0]) p = FIN.pics[OTHER_NAME[k0] + name.slice(i)];
   if (!p || !p.file) return null; let nth = 0; const by = key != null && key !== '' ? String(key) : LOOK;
   if (kind !== 'card' && by != null && Array.isArray(p.more) && p.more.length) { const all = [p].concat(p.more.filter(m => m && m.file)); nth = mixed(by + '|' + own) % all.length; p = all[nth]; }
-  return { name: own, kind, nth, src: FIN.base + p.file + (p.y != null ? (p.st != null ? '?t=' + p.st : '') + '#' + [p.y, p.w, p.h].join(',') : p.t != null ? '?t=' + p.t : ''), w: p.w, h: p.h }; }
+  return { name: own, kind, nth, src: (p.file[0] === '/' ? '' : FIN.base) + p.file + (p.y != null ? (p.st != null ? '?t=' + p.st : '') + '#' + [p.y, p.w, p.h].join(',') : p.t != null ? '?t=' + p.t : ''), w: p.w, h: p.h }; }
 // every thing of the game that has a placeholder picture, by the address of that placeholder
 function things() { if (THINGS && THINGS.art === CFG.art) return THINGS; const by = new Map(), names = {}, F = X(), D = (root.Run && root.Run.D) || {};
   const add = (src, name, called) => { if (!src) return; names[name] = called; const l = by.get(src); if (l) l.push(name); else by.set(src, [name]); };
