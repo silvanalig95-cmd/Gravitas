@@ -628,8 +628,10 @@ function drawViewer(first) {
 
   put($('#vswitch'), f && f.hasOriginal ? `<label class="switch"><input type="checkbox" data-act="whole" ${f.whole ? 'checked' : ''}>
       <span><span class="t">Keep the whole picture</span><span class="d">${f.whole ? 'The search for a frame is off for this picture. Nothing is cut off.'
-        : f.cut ? 'The painter added a frame, and the program cut it off. Turn this on if that was no frame.'
-        : 'The program found no frame the painter added, so nothing was cut off.'}</span></span></label>` : '');
+        : f.cut && !f.hand ? 'The painter added a frame, and the program cut it off. Turn this on if that was no frame.'
+        : f.hand ? 'You set the edges of this picture by hand. Turning this on takes them back.'
+        : 'The program found no frame the painter added, so nothing was cut off.'}</span></span></label>
+      <div class="byhand"><button class="btn small" type="button" data-act="cutOpen">${f.hand ? 'Change the edges' : 'Set the edges by hand'}</button>${f.hand ? '<button class="linkbtn" type="button" data-act="cutBack">Let the program find the frame again</button>' : '<span class="quiet">When the program left a piece of a frame, or cut too much.</span>'}</div>` : '');
 
   // as the game shows it
   // A card shows its picture 230 wide, in the shape the class keeps; a picture in another shape is cut to fit, as in the game. Drawn over it is what the
@@ -862,7 +864,7 @@ const ACTS = {
     document.body.appendChild(z);
   },
 };
-Object.assign(ACTS, SPARE_ACTS, SEARCH_ACTS);
+Object.assign(ACTS, SPARE_ACTS, SEARCH_ACTS, CUT_ACTS);
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');

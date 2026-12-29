@@ -265,6 +265,13 @@ the width or the height was cut, the tile says "much was cut off: have a look". 
 belongs to the picture, turn on **Keep the whole picture** below it: the picture for the game is then made again from
 the whole original, and turning the switch off cuts the frame again.
 
+When the program left a piece of a frame, or cut too much, press **Set the edges by hand** below the picture. The
+painted original opens large with a box over it: what is inside the box is what the game gets, and beside it you see
+the picture as the game shows it. Pull a side or a corner, or move the whole box; the box keeps the shape this kind of
+picture has. **Use this part** makes the picture for the game again from the original, without painting. The tile then
+says "edges set by hand", and the same part is used whenever the picture is made again. **Let the program find the frame
+again** takes your edges back. The painted original has to be on this computer for this.
+
 ## Pictures without loss, and pictures from the first version
 
 Every finished picture is saved without loss, as a PNG: what the game shows is exactly what was painted, cut and

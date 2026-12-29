@@ -68,7 +68,11 @@ public static class Pictures
     /// The picture was painted for another thing: it is cut to the shape the class has now, whatever shape it was
     /// painted in. Without it, a picture painted in another shape keeps its own (<see cref="KeepSize"/>).
     /// </param>
-    public static Made MakeFinal(byte[] png, PictureClass cls, TrimSettings? trim, Cut? sameCut = null, bool fit = false)
+    /// <param name="byHand">
+    /// The cut was set by the designer on the picture itself (<see cref="Library.CutByHand"/>): what it leaves is kept
+    /// as it is, and the class's inset share is not taken from it as well.
+    /// </param>
+    public static Made MakeFinal(byte[] png, PictureClass cls, TrimSettings? trim, Cut? sameCut = null, bool fit = false, bool byHand = false)
     {
         using Image<Rgb24> image = Image.Load<Rgb24>(new DecoderOptions { Configuration = Formats }, png);
         int width = image.Width, height = image.Height;
@@ -81,7 +85,7 @@ public static class Pictures
             cut = Frames.Find(Frames.Luminance(rgb, width, height), width, height, trim);
         }
         (int keepW, int keepH) = fit ? (cls.KeepW, cls.KeepH) : KeepSize(cls, width, height);
-        Box kept = Frames.Kept(width, height, cut, cls.Inset, keepW, keepH);
+        Box kept = Frames.Kept(width, height, cut, byHand ? 0 : cls.Inset, keepW, keepH);
         // A part that has the kept size already is taken as it is, pixel for pixel. Any other is brought to that size.
         image.Mutate(x =>
         {

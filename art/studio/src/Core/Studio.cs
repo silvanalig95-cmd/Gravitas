@@ -156,8 +156,9 @@ public sealed partial class Studio : IAsyncDisposable
                     {
                         (int w, int h) = J.Pair(record.At("original")) ?? (0, 0);
                         Cut cut = Cut.FromJson(record.At("cut"));
-                        if (Frames.Words(cut, w, h) is { Length: > 0 } words) row["cut"] = words;
-                        if (Frames.Much(cut, w, h)) row["look"] = 1;
+                        bool hand = record.Flag("hand");
+                        if ((hand ? Frames.ByHand : Frames.Words(cut, w, h)) is { Length: > 0 } words) row["cut"] = words;
+                        if (!hand && Frames.Much(cut, w, h)) row["look"] = 1;
                         if (record.Flag("whole")) row["whole"] = 1;
                         if (record.Flag("fine")) row["fine"] = 1;
                     }
@@ -327,9 +328,12 @@ public sealed partial class Studio : IAsyncDisposable
             ["hasOriginal"] = files.Originals.Contains(number),
             ["original"] = record.At("original")?.DeepClone(),
             ["kept"] = record.At("kept")?.DeepClone(),
-            ["cut"] = Frames.Words(cut, w, h),
-            ["look"] = Frames.Much(cut, w, h),
+            ["cut"] = record.Flag("hand") ? Frames.ByHand : Frames.Words(cut, w, h),
+            ["look"] = !record.Flag("hand") && Frames.Much(cut, w, h),
             ["whole"] = record.Flag("whole"),
+            // The designer set its edges on the picture itself; and the shape such a part has to have.
+            ["hand"] = record.Flag("hand"),
+            ["shape"] = stands.W > 0 ? J.PairOf(stands.W, stands.H) : null,
             ["fine"] = record.Flag("fine"),
             // It was painted for another thing and given to this one: the name of that thing.
             ["paintedFor"] = PaintedForName(record, id),
@@ -1033,6 +1037,21 @@ public sealed partial class Studio : IAsyncDisposable
             bool done = false;
             Said said = Files(() => done = library.Rebuild(asset, cls, data.Style?.Trim, whole, place),
                 whole ? "The picture of the game was made again from the whole original." : "The picture of the game was made again, with the frame cut off where one was found.");
+            return !said.Ok || done ? said : new Said(false, "The original of this picture is not on this computer, so the picture cannot be made again. Paint it again instead.");
+        }
+    }
+
+    /// <summary>"Set the edges by hand": a picture of the game is made again from the part of its original that the designer chose. Without a number it is the main picture.</summary>
+    public Said CutByHand(string id, Box box, int number = 0)
+    {
+        lock (gate)
+        {
+            if (data.Find(id) is not { } asset || data.ClassOf(asset) is not { } cls) return Unknown;
+            if (box.W < Frames.LeastByHand || box.H < Frames.LeastByHand) return new Said(false, $"This part is too small. It needs at least {Frames.LeastByHand} by {Frames.LeastByHand} pixels of the original.");
+            if (number <= 0) number = Math.Max(1, library.Look(now: true).GetValueOrDefault(id, new Library.Files()).Main);
+            int place = number;
+            bool done = false;
+            Said said = Files(() => done = library.CutByHand(asset, cls, box, place), "The picture of the game was made again with the edges you set.");
             return !said.Ok || done ? said : new Said(false, "The original of this picture is not on this computer, so the picture cannot be made again. Paint it again instead.");
         }
     }

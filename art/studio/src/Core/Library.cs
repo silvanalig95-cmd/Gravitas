@@ -195,7 +195,10 @@ public sealed partial class Library(Layout layout, Func<string, bool> known)
             MustSettle();
             string id = asset.Id, candidate = layout.CandidateFile(id, seed);
             if (!File.Exists(candidate)) throw new FileNotFoundException("That picture is no longer there to choose.", candidate);
-            Pictures.Made made = Pictures.MakeFinal(File.ReadAllBytes(candidate), cls, trim, fit: PaintedForAnother(LocalRecordOf(id, seed), id));
+            // Edges the designer had set by hand on it, when it was in the game before, hold again.
+            JsonObject? own = LocalRecordOf(id, seed);
+            bool hand = own.Flag("hand") && own.At("cut") != null;
+            Pictures.Made made = Pictures.MakeFinal(File.ReadAllBytes(candidate), cls, trim, hand ? Cut.FromJson(own.At("cut")) : null, PaintedForAnother(own, id), hand);
             string original = layout.OriginalFile(id, number);
             long? before = J.AsWhole(Records()[Layout.Key(id, number)].At("seed"));
             if (File.Exists(original) && before is { } old && old != seed && !File.Exists(layout.CandidateFile(id, old)))
@@ -281,7 +284,34 @@ public sealed partial class Library(Layout layout, Func<string, bool> known)
             string original = layout.OriginalFile(asset.Id, number);
             if (!File.Exists(original) || !Has(asset.Id, number)) return false;
             JsonObject record = RecordOf(asset.Id, number)?.DeepClone() as JsonObject ?? new JsonObject();
+            record.Remove("hand");   // the program cuts again: what the designer had set by hand is over
             Finish(asset, cls, Pictures.MakeFinal(File.ReadAllBytes(original), cls, whole ? null : trim, fit: PaintedForAnother(record, asset.Id)), record, whole, number);
+            Scan();
+            return true;
+        }
+    }
+
+    /// <summary>
+    /// Makes a picture of the game again from its original with the part the designer chose on it. The box is in pixels
+    /// of the original. It is brought inside the picture, and to the shape the game keeps, around its centre. The
+    /// record says "hand": the same part is taken whenever the picture is made again, until the program is told to look
+    /// for the frame itself (<see cref="Rebuild"/>) or another painting takes the place. Says false when the original is
+    /// not on this computer or the box is too small to be a picture.
+    /// </summary>
+    public bool CutByHand(Asset asset, PictureClass cls, Box box, int number = 1)
+    {
+        lock (gate)
+        {
+            MustSettle();
+            string original = layout.OriginalFile(asset.Id, number);
+            if (!File.Exists(original) || !Has(asset.Id, number) || Pictures.SizeOf(original) is not { } size) return false;
+            int left = Math.Clamp(box.X, 0, size.W), top = Math.Clamp(box.Y, 0, size.H);
+            int right = Math.Clamp(box.X + box.W, 0, size.W), bottom = Math.Clamp(box.Y + box.H, 0, size.H);
+            if (right - left < Frames.LeastByHand || bottom - top < Frames.LeastByHand) return false;
+            JsonObject record = RecordOf(asset.Id, number)?.DeepClone() as JsonObject ?? new JsonObject();
+            record["hand"] = true;
+            var cut = new Cut(left, size.W - right, top, size.H - bottom);
+            Finish(asset, cls, Pictures.MakeFinal(File.ReadAllBytes(original), cls, null, cut, PaintedForAnother(record, asset.Id), byHand: true), record, whole: false, number);
             Scan();
             return true;
         }
@@ -326,7 +356,7 @@ public sealed partial class Library(Layout layout, Func<string, bool> known)
             bool whole = record.Flag("whole");
             // The cut that was found then is used again. A record that knows none (a picture laid there by hand) is looked at anew.
             Cut? same = whole ? default(Cut) : record.At("cut") != null ? Cut.FromJson(record.At("cut")) : null;
-            Finish(asset, cls, Pictures.MakeFinal(File.ReadAllBytes(original), cls, whole ? null : trim, same, PaintedForAnother(record, asset.Id)), record, whole, number);
+            Finish(asset, cls, Pictures.MakeFinal(File.ReadAllBytes(original), cls, whole ? null : trim, same, PaintedForAnother(record, asset.Id), record.Flag("hand")), record, whole, number);
             Scan();
             return true;
         }

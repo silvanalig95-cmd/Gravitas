@@ -257,7 +257,7 @@
     "several": true,
     "natures": [],
     "habit": "The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you win.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. If the card drawn is a Wind-up, the enemy plays Jostle to cover it, and the turn waits. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.",
     "where": [
      "at the gate of Market town",
      "inside Market town",
@@ -316,7 +316,7 @@
      "serves"
     ],
     "habit": "A band of 4 with a shared Health bar. Levy a Fine and Counted and Gone take coin from you, and Lien adds a Debt to your deck for this fight.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Lock Shields if the card drawn is a Wind-up, to cover it. If not, the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.",
     "where": [
      "at the gate of Market town"
     ],
@@ -576,7 +576,7 @@
     "several": false,
     "natures": [],
     "habit": "Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you win.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Cut and Run if the card drawn attacks. If the card drawn does not attack, the enemy plays Snatch while you have coin, and Cut and Run if you have none. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Snatch in rounds with an even number while you have coin, and Cut and Run in every other round. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.",
     "where": [
      "at the gate of Pilgrim road",
      "inside Pilgrim road",
@@ -967,7 +967,7 @@
     "band": 6,
     "natures": [],
     "habit": "A band of 6 with a shared Health bar. The enemy breaks early, at 26 Health or less.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle if you played 5 or more cards in the round before, or if the card drawn is a Wind-up. If not, the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2, so each card you attack with then costs you 2 Health. The deck holds small attacks, Jostle, and the Wind-up Hue and Cry. Called Up, Not Asked attacks while 5 or more members stand. With fewer standing, that card breaks the enemy at once.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle if you played 5 or more cards in the round before, if the card drawn is a Wind-up, and in every third round. If not, the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2, so each card you attack with then costs you 2 Health. The deck holds small attacks, Jostle, and the Wind-up Hue and Cry. Called Up, Not Asked attacks while 5 or more members stand. With fewer standing, that card breaks the enemy at once.",
     "where": [
      "inside Old road",
      "at the gate of Garrison",
@@ -1566,7 +1566,7 @@
     "band": 5,
     "natures": [],
     "habit": "A band of 5 with a shared Health bar. Push of Pike deals 3 damage, and 2 more for each member still standing. Stiffen takes 6 Fear off the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Push of Pike, Set Spears, and Bark an Order in that order, again and again. Set Spears gives Guard that counts the members still standing and Counter 2. Of the 5 cards in the deck, 3 give Guard, 1 is an attack, and 1 is the Wind-up The Pay Chest. At half Health or less, the enemy heals 8 Health and adds 2 copies of Push of Pike to the deck. The enemy breaks at 10 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Push of Pike, Set Spears, and Bark an Order in that order, again and again. If the card drawn is a Wind-up, the enemy plays Set Spears to cover it, and the order waits. Set Spears gives Guard that counts the members still standing and Counter 2. Of the 5 cards in the deck, 3 give Guard, 1 is an attack, and 1 is the Wind-up The Pay Chest. At half Health or less, the enemy heals 8 Health and adds 2 copies of Push of Pike to the deck. The enemy breaks at 10 Health or less.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Battlefield"
@@ -1591,7 +1591,7 @@
     "band": 4,
     "natures": [],
     "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield-Storm, Set Spears, and Gash in that order, again and again. Set Spears gives Guard that counts the members still standing and Counter 2. When the enemy is at 40% Health or less, 2 copies of The Jarl’s Axe are added to the deck. Each deals 13 damage and does not count the members.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield-Storm, Set Spears, and Gash in that order, again and again. If the card drawn is a Wind-up, the enemy plays Set Spears to cover it, and the order waits. Set Spears gives Guard that counts the members still standing and Counter 2. When the enemy is at 40% Health or less, 2 copies of The Jarl’s Axe are added to the deck. Each deals 13 damage and does not count the members.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Ice road"
@@ -1885,7 +1885,7 @@
      "dead"
     ],
     "habit": "A band of 3 with a shared Health bar. Gallows Kick deals 10 damage, and 2 less for each member still standing, so it gets stronger as members go down.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Knit if the card drawn does not attack. If it does, the enemy plays The Rope in rounds with an even number and Gallows Kick in rounds with an odd number. Of the 5 cards in the deck, 4 are attacks and 1 is Wish You Ill. The enemy is one of The Dead and does not break.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Knit in every third round if the enemy lost Health in the round before. If not, the enemy plays The Rope in rounds with an even number and Gallows Kick in rounds with an odd number. Of the 5 cards in the deck, 4 are attacks and 1 is Wish You Ill. The enemy is one of The Dead and does not break.",
     "where": [
      "at the gate of Catacomb",
      "inside Catacomb"
@@ -3943,7 +3943,7 @@
    "facts": {
     "family": "holy",
     "line": "Everyone on it will be forgiven. Most are robbed first.",
-    "hint": "Stations where you can leave coin, Health, or a card. The lord of this land repays what you left.",
+    "hint": "A road of penitents. In fights in this land your attacks hit harder, and each attack card you play costs you Health.",
     "calledForExample": [
      "The Way of Saint Orran",
      "The Barefoot Road",
@@ -3970,7 +3970,7 @@
    "facts": {
     "family": "holy",
     "line": "Everyone on it will be forgiven. Most are robbed first.",
-    "hint": "Stations where you can leave coin, Health, or a card. The lord of this land repays what you left.",
+    "hint": "A road of penitents. In fights in this land your attacks hit harder, and each attack card you play costs you Health.",
     "calledForExample": [
      "The Way of Saint Orran",
      "The Barefoot Road",
@@ -4051,7 +4051,7 @@
    "facts": {
     "family": "uncanny",
     "line": "Nobody knows who raised them. Everybody knows not to count them.",
-    "hint": "A ring of stones. While you are in this land, 2 of your attributes can change places.",
+    "hint": "A ring of stones. In fights in this land the costs of the cards in your hand shift every round.",
     "calledForExample": [
      "The Nine Sisters",
      "The Crone’s Teeth",
@@ -4077,7 +4077,7 @@
    "facts": {
     "family": "uncanny",
     "line": "Nobody knows who raised them. Everybody knows not to count them.",
-    "hint": "A ring of stones. While you are in this land, 2 of your attributes can change places.",
+    "hint": "A ring of stones. In fights in this land the costs of the cards in your hand shift every round.",
     "calledForExample": [
      "The Nine Sisters",
      "The Crone’s Teeth",
