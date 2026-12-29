@@ -232,3 +232,8 @@
 .gv .gv-foe .barnum .lose.would { color: #f2d9a0; }
 .gv .gv-sum .tk.fgrd.would { box-shadow: 0 0 0 1px #f2d9a0, 0 0 14px rgba(242, 217, 160, .35); } .gv .gv-sum .tk.fgrd.would .n { color: #f2d9a0; }
 @media (prefers-reduced-motion: reduce) { .gv .gv-foe .bar > b.would { animation: none; } }
+
+/* the enemy is at or below its breaking point and it is still your turn: the words under the mark say when it breaks */
+.gv .gv-foe .bar em .lab .wav { color: var(--sym-gold, #e3bd62); text-shadow: 0 0 8px rgba(227, 189, 98, .45); animation: gv-wav 1.6s ease-in-out infinite; }
+@keyframes gv-wav { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+@media (prefers-reduced-motion: reduce) { .gv .gv-foe .bar em .lab .wav { animation: none; } }
