@@ -34,6 +34,8 @@
 .gterm { padding: 10px 14px 12px; background: var(--well); border-left: 2px solid var(--bad); } .gterm .t-label { color: var(--bad); } .gterm .t-label .ic { margin-right: 6px; } .gterm.good { border-left-color: var(--good); } .gterm.good .t-label { color: var(--good); } .gterm .gives { margin-top: 9px; }
 .gpays > div { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 8px; font-size: 16.5px; } .gpays b { color: var(--title); }
 .gsay > .foot { margin-top: auto !important; display: flex; justify-content: flex-end; padding-top: 8px; } .gsay > .foot .btn { width: auto; min-width: 240px; } .gsay > .foot .key { display: inline-block; margin-left: 10px; padding: 2px 6px 1px; border: 1px solid currentColor; font-size: .78em; letter-spacing: .06em; opacity: .7; }
+.gterm.job { border-left-color: var(--acc); } .gterm.job .t-label { color: var(--acc); } .gterm.job i { color: var(--dim, var(--text)); }
+.gjobs { flex: none; padding-left: 22px; border-left: 1px solid var(--line); } .gjobs b { margin-right: 8px; cursor: help; } .gjobs b .ic { font-size: 21px; }
 .gcamp .opts.side > .opt { min-height: 210px; } .gsign { display: grid; place-items: center; font-size: 34px; color: var(--acc); }
 .rv.gaunt .gmore .svc { flex: 1; min-width: 0; } .rv.gaunt .gmore .ask { white-space: normal; text-align: left; } .rv.gaunt .gmore .asks { max-width: 100%; }
 .gcards { display: flex; align-items: center; gap: 9px; font-size: 17px; color: var(--text); } .gcards .ic { font-size: 18px; color: var(--acc); } .gcards b { color: var(--title); font-weight: 600; } .gcards .kn { font-size: 22px; line-height: .8; } .gcards .up { color: var(--bad); }

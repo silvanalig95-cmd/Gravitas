@@ -19,6 +19,7 @@ says how work is done here, what is built, what is open, and in which order it i
 | Part | Rules | Data | Screens | Read |
 |---|---|---|---|---|
 | The fight | `fight.js` | `design/cards/*.js` | `ui/fight-view.js`, `ui/fight-fx.js` (attacks and effects on the battlefield; a blow runs a little way onto the picture it strikes) | `EFFECTS.md`, `ui/README.md` |
+| What every enemy does, round by round | `fight.js` (THE PLAN OF AN ENEMY) | `design/cards/foe-scripts.js` (the plans, by hand), `design/cards/foe-hits.json` (written by `design/cards/tune-foes.js`) | `ui/fight-view.js` | `design/cards/next/ENEMIES-AND-ROUND.md` |
 | The run, towns, errands, camp, laws | `run.js` | `data/sheet.js`, `data/events.js`, `data/places.js` | `ui/run-view.js` | `MAP.md` |
 | The map | `world.js`, `roads.js`, `land.js`, `make-world.js` | `data/world-map.js` | `ui/map-view.js`, `ui/map-roads.js` | `MAP.md`, `ROADS-NOTES.md` |
 | The living land: wars, fevers, failed harvests, fairs, tidings, who takes an emptied site, the enemy that ran | `troubles.js` | `data/troubles.js` | `ui/living-view.js` | `MAP.md`, `design/world/living/LIVING.md` |
@@ -27,8 +28,9 @@ says how work is done here, what is built, what is open, and in which order it i
 
 Data is built: `node play/game/data/make-places.js`, then `node play/game/data/build.js` (writes `data/game.js`). The map: `node play/game/make-world.js`.
 The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalogue of enemies: `node design/cards/make-foes.js` (writes `foes.md`).
+A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute), then `data/build.js` again.
 
-**Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `troubles`, `keepers`,
+**Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `keepers`,
 `gauntlet` (each `.test.js`); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two
 fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
@@ -57,6 +59,6 @@ Set aside by the designer: the name of the world. Not wanted for now: further sc
 - The Stone-Keeper, the Stone Rite's cards and enemies, the keepers, and the strangers have no painted pictures yet; their prompts are in the Studio.
 - Balance, by the bots: the Stone-Keeper is weak late in the Gauntlet, the Penitent weak early; Unstained, Throw Down the Glove, and Unblinking may be
   too strong; Let It Break is weak.
-- In the Gauntlet the Revenant Knight and the Mute get no extra cards, and most enemies without a deck stay at 2 or 3 cards a round.
+- The Revenant Knight costs more Health than he should at level 0, where he is hardly ever met. On the map the bot dies about a fifth sooner than before the enemies had plans.
 
 Background to older parts: `errands-and-favour.md`, `symbols-and-effect-lines.md`, and `world-bible.md` in this folder.

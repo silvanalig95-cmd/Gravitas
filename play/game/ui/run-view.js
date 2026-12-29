@@ -245,7 +245,7 @@ function start(el, opts) {
 
   const SORT = { healer: 'A healer', rest: 'A place to rest', smith: 'A smith', trader: 'A trader', trainer: 'A trainer', shrine: 'A shrine' };
   const inl = html => html ? `<span class="rv rv-in">${html}</span>` : '';      // tiles of these screens inside the painter's panel
-  const foeName = (id, called) => { const f = D.foes[id]; return f ? `<span class="thing"${K.tip({ rvFoe: id, t: [f.habit, f.plays].filter(Boolean) })}>${esc(called || f.name)}</span>` : 'An enemy'; };
+  const foeName = (id, called) => { const f = D.foes[id]; return f ? `<span class="thing"${K.tip({ rvFoe: id, t: S.met && S.met[id] ? [f.habit].filter(Boolean) : [] })}>${esc(called || f.name)}</span>` : 'An enemy'; };
   const range = (t, word) => !t ? '' : t[0] === t[1] ? `${K.RARITY[t[0]]} ${word}` : `${K.RARITY[t[0]]} to ${K.RARITY[t[1]]} ${word}`;
   // what a fight pays, in words: coin by the enemy's level, cards to choose from, gear, a trophy
   function paysWords(p, lvl) { if (!p) return ''; const bits = [`${ic('coin', 'k-coin')} <b>${p.coin[0] + p.coin[1] * lvl}</b> coin`];

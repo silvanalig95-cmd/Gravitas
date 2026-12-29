@@ -570,7 +570,7 @@ function readers() { const D = 'guard', begin = (foe, lvl, deck, o) => { const S
 
 const all = readAll(); doorRules(); const named = byName();
 const chases = leaving(); console.log(`An enemy that would leave: let go, it pays its ransom; of 60 gone after, ${chases.slain} were slain and ${chases.away} got away, and none paid a ransom.`);
-if (REAL) console.log(`${readers()} bosses whose cards read your hand, your purse, or your turn, and their prize cards, do what their words say.`);
+if (REAL) { const plans = X.RULES.plans; X.RULES.plans = false; const n = readers(); X.RULES.plans = plans; console.log(`${n} bosses whose cards read your hand, your purse, or your turn, and their prize cards, do what their words say.`); }   // their cards are asked one by one, in the order of their own decks; the rounds they play in the game are asked in plans.test.js
 if (ONLY_READ) { console.log(`The game's own data: ${all.opts} options of ${R.D.events.length} events, ${all.doors} doors dealt (${all.shut} shut by a price or a need), ${all.offers} offers of services and ${all.effects} effects read by gives(): ${read} things, none unknown. ${named.laid} sheets laid by name with no map under them and played to their end.`); process.exit(0); }
 const runs = +process.argv.slice(2).find(a => /^\d+$/.test(a)) || 60; let steps = 0, moves = 0, lords = 0; const seen = {}, kinds = {}, Land = require('./land.js');
 for (let i = 0; i < runs; i++) { let a = i * 7919 + 1; const r = () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }; R.use({ world: tinyWorld(1 + i % 5), land: Land }); let S = R.newRun(i + 1, WORLD.heroes[i % WORLD.heroes.length]); S.me.body = S.me.max = S.me.max0 = 400;   // a long life, to reach every land

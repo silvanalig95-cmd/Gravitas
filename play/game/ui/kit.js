@@ -792,6 +792,7 @@ const KINDS = { fight: ['fight', 'foe'], elite: ['skull', 'foe'], lord: ['M3 7.5
   trainer: [{ d: 'M12 3.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM12 7.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zM8.5 15.8L6 21M15.5 15.8L18 21', line: 1.8 }, 'gain'],
   shrine: ['M10.8 2.5h2.4V7h4v2.4h-4V17h3.3v2H19v2.5H5V19h2.5v-2h3.3V9.4h-4V7h4z', 'calm'], door: ['M5 21V10a7 7 0 0 1 14 0v11zM8.2 21h7.6V10.2a3.8 3.8 0 0 0-7.6 0z', 'calm'],
   event: [{ d: 'M12 21v-8M12 13L6.5 6.5M12 13l5.5-6.5M6.3 10.7l.2-4.2 4.2.4M17.7 10.7l-.2-4.2-4.2.4', line: 2 }, 'calm'],
+  unknown: [{ d: 'M8 8.6a4 4 0 1 1 5.9 3.5c-1.2.7-1.9 1.4-1.9 3M12 18.4v1.6', line: 2.2 }, 'calm'], job: ['promise', 'gain'],
   village: ['M3.5 12L12 5l8.5 7h-2.3v7.5h-4.4V15h-3.6v4.5H5.8V12z', 'home'], town: ['M4 20v-9l5-4 5 4v9zM15 20v-6l2.5-2.5L20 14v6z', 'home'],
   city: ['M5 21V9H4V4h3.2v2H10V4h4v2h2.8V4H20v5h-1v12h-4.5v-5a2.5 2.5 0 0 0-5 0v5z', 'home'], board: ['promise', 'home'], start: ['M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z', 'home'],
   bridge: ['M2 8.5h20v2.4h-1.6V17h-2.3a3.05 3.05 0 0 0-6.1 0 3.05 3.05 0 0 0-6.1 0H3.6v-6.1H2z', 'way'], ferry: ['M2.5 14.5h19l-3.5 5H6zM11 3.5h1.4V13H11zM13.4 4.5l5.6 8h-5.6z', 'way'],

@@ -1,6 +1,28 @@
 # Enemies that keep up, and more to answer in a round
 
-Ideas, nothing decided and nothing tried, except where a line says "being built". The question behind them: a deck with a few good
+## Built: every enemy has a plan
+
+Decided after play: against an enemy with 3 cards every round the fight was much better, more interesting, and more balanced. So no enemy of the
+game draws from a deck any more, in the Journey and in the Gauntlet alike. Each of the 101 has a plan written by hand in
+`design/cards/foe-scripts.js`, in the manner of Slay the Spire: a row of cards for each round, the rows in their order, others from half Health down.
+
+- **2 or 3 cards a round**, 1 more from level 5 on, more in the later stretches of the Gauntlet, 5 at most.
+- **Hardly ever nothing but blows.** In 5598 rounds played by the test: 2.8 cards a round, an attack in 95%, Guard in 88%, an attack and something else in 88%.
+- **The cards fit each other.** What an enemy lays on you in one round, it uses in another. Some rows answer you: many cards played in a round, coin in your purse, Health you lost.
+- **The stronger the enemy, the rarer the cards.** Lords also play rare and legendary cards of your own schools.
+- **Nothing is explained before the fight.** The sheet with the enemy's cards shows only what it has played. How it fights is told once you have met it.
+- **Balanced by play.** `tune-foes.js` plays each enemy against real decks of three moments of a run and sets how much its attacks deal and how much Health it has. The aim is the share of
+  your maximum Health a fight costs: an ordinary enemy 10%, 20%, 34% at levels 0, 3, 6; a gatekeeper 18%, 31%, 48%; a boss 26%, 41%, 58%.
+- A plan is checked by `play/game/plans.test.js`: the number of cards, the mix of a round, that each card exists and does something.
+
+## On trial: a round played card by card
+
+You play a card, the enemy plays a card, and so on, with the cards as they are. The rules can do it (`terms.exchange` in `fight.js`); the fight screen does not show it yet. It is to be a switch
+to try, off unless you turn it on.
+
+# Ideas from before the plans
+
+Nothing here is decided, except where a line says "being built". The question behind them: a deck with a few good
 rewards plays about seven cards a round, and the enemy still plays one or two. The numbers can be balanced and the fight feels one-sided
 all the same. So an enemy has to grow in what it does, and the round needs more moments in which it answers.
 

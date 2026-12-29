@@ -100,7 +100,7 @@ function threatens(S, c, fx) { const F = S.fight; return (fx || []).some(e => { 
   if (k === 'chance') return threatens(S, c, e[2]) || threatens(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => threatens(S, c, b)); return false; }); }
 { const threatens0 = threatens; threatens = (S, c, fx) => threatens0(S, c, fx) || (fx || []).some(e => e[0] === 'lose'); }   // Health taken past your Guard is a threat too
 const COUNTS = {};   // enemy → does any card it can play count the counted cards (so that a counted card is a set-up)?
-function countsRage(id) { if (id in COUNTS) return COUNTS[id]; const D = X.FOES[id] || {}, ids = new Set([].concat(D.hand || [], (D.deck || []).map(d => d[0]), (D.adds || []).map(a => a[1]), (D.turnFx || []).filter(e => e[0] === 'addCard').map(e => e[1])));
+function countsRage(id) { if (id in COUNTS) return COUNTS[id]; const D = X.FOES[id] || {}, ids = X.planOf(id) ? new Set(X.planCards(id, 9, 2)) : new Set([].concat(D.hand || [], (D.deck || []).map(d => d[0]), (D.adds || []).map(a => a[1]), (D.turnFx || []).filter(e => e[0] === 'addCard').map(e => e[1])));
   for (const c of [...ids]) { let w = (X.CARDS[c] || {}).wind, n = 0; while (w && !ids.has(w) && n++ < 6) { ids.add(w); w = (X.CARDS[w] || {}).wind; } }
   return COUNTS[id] = [...ids].some(c => { const s = JSON.stringify((X.CARDS[c] || {}).fx || []); return /\["hit",\[-?\d+,"rage"/.test(s) || /\{"rage":/.test(s.replace(/\["if",\{"rage":1\},\[\]/g, '')); }); }
 function setsUp(S, c, fx) { const F = S.fight, f = F.foe, D = X.FOES[f.id] || {}; return (fx || []).some(e => { const k = e[0];
@@ -129,7 +129,7 @@ function roundKind(S) { const F = S.fight, L = F.foe.shown.filter(c => !c.gone);
 function grow(S, lvl) { const m = S.me, up = lvl >= 7 ? 1 : lvl >= 5 ? .5 : 0, a = lvl >= 7 ? 6 : lvl >= 5 ? 5 : lvl >= 3 ? 4 : 0; m.max += Math.round(1.75 * Math.min(8, lvl)); m.body = m.max; m.attr.might += a; m.attr.finesse += a; if (lvl >= 5) m.attr.wits += 2;
   let n = 0; for (const c of m.deck) if (X.CARDS[c.id].up && (n++ % 2 === 0 ? up > 0 : up >= 1)) c.up = true; return S; }
 // One character against one enemy, n fights, every round logged. opts: { grown, bot, log(S, kind) }
-function profile(hero, foe, lvl, n, opts) { opts = opts || {}; const r = { n, won: 0, dead: 0, lost: 0, rounds: 0, shown: 0, worst: 0, kinds: { attack: 0, other: 0, guard: 0, nothing: 0 }, strikes: 0, unchosen: 0, played: 0 }, hand = ((X.FOES[foe] || {}).hand || []).length > 0, T = tallyNew();
+function profile(hero, foe, lvl, n, opts) { opts = opts || {}; const r = { n, won: 0, dead: 0, lost: 0, rounds: 0, shown: 0, worst: 0, kinds: { attack: 0, other: 0, guard: 0, nothing: 0 }, strikes: 0, unchosen: 0, played: 0 }, hand = !X.planOf(foe) && ((X.FOES[foe] || {}).hand || []).length > 0, T = tallyNew();
   for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero); if (opts.grown) grow(S, lvl); if (opts.build) opts.build(S, lvl); const b = S.me.body; X.begin(S, foe, lvl, {}); const F = S.fight; let seen = 0, steps = 0, prepared = [], stalled = false;
     while (!F.done && steps++ < 600) { if (F.round !== seen) { seen = F.round; const k = roundKind(S), feel = note(T, S); r.kinds[k]++; r.rounds++; if (X.foeStrikes(S)) r.strikes++; const inc = X.preview(S).incoming; r.shown += inc; r.worst = Math.max(r.worst, inc);
         if (hand && !F.foe.shown.some(c => c.chosen) && !(F.foe.shown[0] && F.foe.shown[0].forced && (stalled || prepared.includes(F.foe.shown[0].id)))) r.unchosen++;
@@ -148,7 +148,7 @@ const CYCLER = ['quick', 'sleight', 'bitedown', 'headbutt', 'response', 'respons
 function cycler(S, lvl) { for (const id of CYCLER) if (X.CARDS[id]) S.me.deck.push({ id }); S.me.max += 6 + Math.round(1.75 * Math.min(8, lvl || 0)); S.me.body = S.me.max; return S; }
 // Every enemy against two players: the deck above played in long turns, and an ordinary grown deck held to 3 cards a round. The two are not equally strong,
 // so each one's Health lost is set against its own mean over the enemies shown; `answer` is how much more an enemy costs the long turn than the short one, on that scale.
-const answersTurn = id => ((X.FOES[id] || {}).hand || []).filter(c => { const K = X.CARDS[c] || {}; return K.counter || /"played"|"attacks"/.test(JSON.stringify(K.fx || [])); });
+const answersTurn = id => (X.planOf(id) ? X.planCards(id, 9, 0) : (X.FOES[id] || {}).hand || []).filter(c => { const K = X.CARDS[c] || {}; return K.counter || /"played"|"attacks"/.test(JSON.stringify(K.fx || [])); });
 function turns(foes, n, levels) { const rows = []; for (const foe of foes) for (const lvl of levels) rows.push({ foe, lvl, long: profile('penitent', foe, lvl, n, { bot: 'long', build: cycler }), three: profile('penitent', foe, lvl, n, { bot: 'three', grown: true }), reads: answersTurn(foe) });
   for (const lvl of levels) { const L = rows.filter(r => r.lvl === lvl), m = k => L.reduce((t, r) => t + r[k].lost, 0) / L.length, ml = m('long'), mt = m('three'); for (const r of L) { r.relLong = r.long.lost / ml; r.relThree = r.three.lost / mt; r.answer = r.relLong - r.relThree; } } return rows; }
 

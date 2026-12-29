@@ -203,8 +203,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "The enemy plays the same 4 cards in the same order, again and again: Salute, Cut, The Sword Raised, and Overhand of the Dead. Armour 3.",
-    "plays": "1 card each round, in a fixed order of 4 rounds. At half Health or less, every attack of the enemy deals 3 more damage. The enemy is one of The Dead and does not break.",
+    "habit": "The enemy’s sword takes the same 4 steps in the same order, again and again: Salute, Cut, The Sword Raised, and Overhand of the Dead. Armour 3.",
     "where": [
      "at the gate of Fallen hall",
      "inside Fallen hall",
@@ -225,8 +224,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "The enemy’s own deck has only 3 cards. At the ferry, every card you paid as a fare is added to the enemy’s deck and played against you.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Pole and Count the Fare in turn, and begins with The Pole. The Pole is a small attack with Guard. Count the Fare gives Guard and makes you Crowded. At half Health or less, every attack of the enemy deals 2 more damage. The enemy does not break.",
+    "habit": "Every card you paid as a fare at the ferry is played against you: one of them in every third round, beside the enemy’s own cards.",
     "where": [
      "holds the way out of Ferry"
     ],
@@ -247,8 +245,7 @@
     "several": true,
     "band": 3,
     "natures": [],
-    "habit": "A band of 3 with a shared Health bar. By choice the enemy plays Bristle in every third round, after a round in which you played 5 or more cards, and beside a Wind-up. In every other round the enemy plays Cudgel.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 6 coin and deals 2 damage, or deals 9 if you have less coin. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.",
+    "habit": "A band of 3 with a shared Health bar. Bristle has Counter: in that round you lose Health with each of your attacks. The Whistle is a Wind-up that calls a heavier round.",
     "where": [
      "at the gate of Market town",
      "at the gate of Old road",
@@ -276,7 +273,6 @@
     "several": true,
     "natures": [],
     "habit": "The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you slay the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. If the card drawn is a Wind-up, the enemy plays Jostle to cover it, and the turn waits. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.",
     "where": [
      "at the gate of Market town",
      "inside Market town",
@@ -306,7 +302,6 @@
      "serves"
     ],
     "habit": "A band of 3 with a shared Health bar. The enemy adds Irons to your deck for this fight and takes coin from you as a fine.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle after every round in which you played 5 or more cards. If you played fewer, the enemy plays Read the Warrant, a Wind-up for the heaviest attack, in rounds with an even number, unless the card drawn is a Wind-up too. In the other rounds the enemy plays Bristle if the card drawn attacks, and Cudgel if not. The deck holds attacks that count the members still standing, a fine of 5 coin, Irons, and Guard. The enemy breaks at 12 Health or less.",
     "where": [
      "at the gate of Market town",
      "inside Market town",
@@ -335,7 +330,6 @@
      "serves"
     ],
     "habit": "A band of 4 with a shared Health bar. Levy a Fine and Counted and Gone take coin from you, and Lien adds a Debt to your deck for this fight.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Lock Shields if the card drawn is a Wind-up, to cover it. If not, the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.",
     "where": [
      "at the gate of Market town"
     ],
@@ -360,7 +354,6 @@
     "band": 5,
     "natures": [],
     "habit": "A band of 5 with a shared Health bar. The enemy’s attacks are small and count the members still standing. Most cards take coin from you, and you get that coin back only if you slay the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While you have coin, the enemy plays Snatch by choice in rounds with an even number, and also if the card drawn does not attack. In every other round the enemy plays Small Hands. Of the 5 cards in the deck, 3 are attacks that count the members still standing, 1 takes coin, and 1 makes you Crowded. The enemy breaks at 12 Health or less.",
     "where": [
      "inside Market town",
      "inside Heath"
@@ -384,7 +377,6 @@
     "several": false,
     "natures": [],
     "habit": "Open You Up and Gash put Bleed on you. While you have Bleed, you lose Health each time you play an attack card.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Dirt in Your Face, which makes you Winded, in every third round and if the card drawn is a Wind-up. In every other round the enemy plays Open You Up. The deck holds small attacks that do more if you have no Guard. Break Away is a Wind-up for Out of Reach, which takes 9 coin from you. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Market town",
      "inside Pilgrim road",
@@ -410,7 +402,6 @@
     "several": false,
     "natures": [],
     "habit": "Play to the Crowd rewards one of you. If you gain Guard from your cards that round, the enemy’s attacks deal 1 more damage for the rest of the fight. If you gain none, you have 1 more Effort next round.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Play to the Crowd in every third round, and also in rounds with an even number if the card drawn gives Guard. In the other rounds the enemy plays Press the Hurt if you lost Health in the round before, and Knee if not. The deck holds attacks, Guard, and cards that make you Crowded or Weakened. The enemy breaks at 12 Health or less.",
     "where": [
      "inside Market town",
      "at the gate of Mine",
@@ -436,7 +427,6 @@
     "several": false,
     "natures": [],
     "habit": "Every card of the enemy depends on what you do in the same round. Parry and Answer has Counter 4 and attacks only if your attacks take no Health from the enemy.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Parry and Answer, Stop-Hit, and Get Inside in that order, again and again. The enemy has no deck. The enemy does not break.",
     "where": [
      "inside Market town"
     ],
@@ -454,7 +444,6 @@
     "several": false,
     "natures": [],
     "habit": "The Big One is a Wind-up for The Swing They Paid For, which deals 20 damage and takes 6 coin from you if you have no Guard left after it.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Wild Swing, The Big One, and Clinch in that order, again and again. The Swing They Paid For is played in the round after The Big One, unless you cancelled it. Clinch gives the enemy 8 Guard and makes you Weakened. The enemy has no deck. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Market town"
     ],
@@ -472,7 +461,6 @@
     "several": false,
     "natures": [],
     "habit": "Armour 2. Most of the enemy’s cards depend on what you do in the same round: whether you attack, how often you attack, and whether you gain Guard.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Town’s Salute, To First Blood, and Stop-Hit in that order, again and again. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy breaks at 8 Health or less.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -498,7 +486,6 @@
      "serves"
     ],
     "habit": "The enemy adds Caltrops Underfoot and Irons to your deck for this fight, and makes you Crowded and Weakened.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Strew Caltrops, Soften the Goods, and Close the Trap in that order, again and again. Close the Trap is a Wind-up for Take Alive, which is played in place of the chosen card in the round after. At half Health or less, every attack of the enemy deals 3 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -522,7 +509,6 @@
     "several": false,
     "natures": [],
     "habit": "Heft the Axe is a Wind-up for The Fall of the Axe, which deals 18 damage. After each Fall of the Axe, every later attack of the enemy deals 2 more damage. You cannot yield to this enemy.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Heft the Axe, then The Fall of the Axe, then Wrench Free, then Hammer the Guard, and then begins again. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -545,7 +531,6 @@
     "several": false,
     "natures": [],
     "habit": "Armour 2: each of your attacks deals 2 less damage. First Lance deals 8 damage and is a Wind-up for Second Lance. Second Lance deals 12 damage and is a Wind-up for Third Lance, which deals 20.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays First Lance, then the 2 cards that follow from it, then Rush, and then begins again. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -571,7 +556,6 @@
      "serves"
     ],
     "habit": "You cannot play Foul cards in this fight. Armour 2: each of your attacks deals 2 less damage. The Judgement is a Wind-up for The Judgement Falls, which deals 20 damage and adds a Shame to your deck for this fight if you have no Guard.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Take Your Measure, then The Judgement, then The Judgement Falls, then Throw Down the Gauntlet, and then begins again. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -595,7 +579,6 @@
     "several": false,
     "natures": [],
     "habit": "Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you slay the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Snatch in rounds with an even number while you have coin, and Cut and Run in every other round. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.",
     "where": [
      "at the gate of Pilgrim road",
      "inside Pilgrim road",
@@ -629,7 +612,6 @@
      "fearless"
     ],
     "habit": "The Scourging costs the enemy 4 Health and makes every attack of the enemy deal 3 more damage for the rest of the fight. Brimstone grows with each counted card the enemy has already played.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays The Scourging, Brimstone, and Lunge in that order, again and again. The Scourging and Brimstone are counted cards. The enemy has no deck. The enemy does not break.",
     "where": [
      "at the gate of Pilgrim road",
      "inside Pilgrim road",
@@ -648,8 +630,7 @@
     "role": "ordinary",
     "several": true,
     "natures": [],
-    "habit": "The enemy shortens your next round. 6 of the enemy’s 8 cards can make you Winded or Crowded.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Sack and Rope and Cast the Net in turn, and begins with Sack and Rope. The deck holds small attacks and small Guard, most of them with Winded or Crowded attached. Worry the Wound deals more for each Wound in your deck. The enemy breaks at 10 Health or less.",
+    "habit": "The enemy shortens your next round. Most of the enemy’s cards can make you Winded or Crowded.",
     "where": [
      "at the gate of Pilgrim road",
      "at the gate of Battlefield",
@@ -677,7 +658,6 @@
     "band": 4,
     "natures": [],
     "habit": "A band of 4 with a shared Health bar. The Lash takes 6 Health from the enemy and makes every attack of the enemy deal 2 more damage for the rest of the fight.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Lash in every third round, and Swarm in every other round. Brimstone and Chant are counted cards, and both grow with each counted card already played. The enemy does not break.",
     "where": [
      "at the gate of Pilgrim road",
      "inside Pilgrim road"
@@ -702,7 +682,6 @@
     "several": false,
     "natures": [],
     "habit": "A Step Further Off is a Wind-up for Further Off. The third time the enemy plays Further Off, the enemy is broken and the fight ends.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays A Step Further Off in every third round, unless the card drawn is that Wind-up already, and Shiv in every other round. Further Off is played in place of the chosen card in the round after the Wind-up. The deck holds 1 more copy of the Wind-up, small attacks, and Guard. The enemy breaks at 8 Health or less.",
     "where": [
      "inside Pilgrim road",
      "at the gate of Catacomb",
@@ -727,7 +706,6 @@
     "several": false,
     "natures": [],
     "habit": "The enemy heals. Absolve and Knit each give Guard and heal 6 Health. Go for the Throat deals nearly double if you are at half your Health or less.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Go for the Throat. In a round with an even number the enemy plays Absolve instead, if the enemy lost Health in the round before, is still below full Health, and you are above half Health. 2 of the 6 cards in the deck heal the enemy. The enemy breaks at 8 Health or less.",
     "where": [
      "inside Pilgrim road",
      "at the gate of Catacomb",
@@ -756,7 +734,6 @@
      "fearless"
     ],
     "habit": "Verse is a Wind-up for So Be It, which makes every attack of the enemy deal 3 more damage for the rest of the fight. Brimstone and Chant grow with each counted card the enemy has already played.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Hymn, Verse, and Brimstone in that order, again and again. So Be It is played in the round after Verse, unless you cancelled it. Hymn, So Be It, and Brimstone are counted cards. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
@@ -782,7 +759,6 @@
      "fearless"
     ],
     "habit": "Shared Penance takes 6 Health from the enemy and 6 Health from you. Guard does not block your loss.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Shared Penance, Litany of Knives, and Brimstone in that order, again and again. All 3 are counted cards, and Litany of Knives and Brimstone grow with each counted card already played. At half Health or less, the enemy also draws 1 card from the deck each round, and every attack of the enemy deals 1 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
@@ -806,8 +782,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "Lay Low removes all your Guard if you have 8 Guard or more, and then deals 10 damage. The enemy plays Lay Low in every third round, and heals with Blessing and Prayer.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Lay Low in every third round. In the other rounds with an even number the enemy plays Blessing, if the enemy lost Health in the round before. In every other round the enemy plays Chill Touch. At half Health or less, the enemy also draws 1 card from the deck each round. 2 of the 7 cards in the deck are Great Blow. The enemy does not break.",
+    "habit": "Lay Low removes all your Guard if you have 8 Guard or more, and then deals 10 damage. The enemy heals with Blessing and Prayer.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
@@ -835,7 +810,6 @@
      "mindless"
     ],
     "habit": "Tears adds an Ill-Wished to your deck for this fight. If your attacks take Health from the enemy in that round, Tears also deals 4 damage that Guard does not block.",
-    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays Tears in rounds with an odd number and Stone Hand in rounds with an even number. At half Health or less, the enemy plays Stone Hand every round and also draws 1 card from the deck each round. The enemy is Mindless and does not break.",
     "where": [
      "holds the way out of Pilgrim road",
      "holds the way out of Catacomb"
@@ -860,7 +834,6 @@
     "several": false,
     "natures": [],
     "habit": "Put to the Question adds a Dread to your deck for this fight, and a second one if you gain no Guard from your cards that round. The Brand deals 7 damage, and 4 more for each Dread in your hand (up to 12 more). You cannot yield to this enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Brand in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Hard Question if the number of the round is even, and Put to the Question if it is odd. At half Health or less, 2 copies of The Brand are added to the deck. The enemy does not break.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
@@ -885,7 +858,6 @@
     "several": false,
     "natures": [],
     "habit": "The enemy answers what you do in the same round. Answer in Kind deals 2 more damage for each attack you make that round. Fade attacks only if your attacks take no Health from the enemy.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Answer in Kind, Bristle, and Fade in that order, again and again. The enemy has no deck. The enemy does not break.",
     "where": [
      "at the gate of Old road",
      "inside Old road",
@@ -909,7 +881,6 @@
     "several": false,
     "natures": [],
     "habit": "The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you slay the enemy.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Snatch in rounds with an even number while you have coin, and Starved Flail in every other round. The enemy has no deck. The enemy breaks at 8 Health or less.",
     "where": [
      "at the gate of Old road",
      "inside Old road",
@@ -933,7 +904,6 @@
     "several": false,
     "natures": [],
     "habit": "The enemy can add The Pox to your deck for the rest of the run: Foul Breath does it if you have no Guard left after its attack, and The Cart Tips always does.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bring Out Your Dead, a Wind-up for The Cart Tips, in every third round and if the card drawn gives Guard. In every other round the enemy plays Cudgel. The Cart Tips is played in place of the chosen card in the round after. The attacks are small. Pick at the Scab, the 1 card in the deck that gives Guard, puts a Burden from your discard pile on top of your draw pile. The enemy breaks at 14 Health or less.",
     "where": [
      "inside Old road",
      "inside Battlefield"
@@ -958,7 +928,6 @@
     "band": 4,
     "natures": [],
     "habit": "A band of 4 with a shared Health bar. All Hands deals 3 damage for each member still standing. Gash puts Bleed on you, and War Cry adds 2 damage to every later attack of the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Strike. If the card drawn is a Wind-up, the enemy plays Brace instead. At half Health or less, the enemy adds 2 copies of The Chief’s Axe to the deck, and every attack of the enemy deals 1 more damage. The enemy breaks at 12 Health or less.",
     "where": [
      "inside Old road",
      "at the gate of Ice road",
@@ -986,7 +955,6 @@
     "band": 6,
     "natures": [],
     "habit": "A band of 6 with a shared Health bar. The enemy breaks early, at 26 Health or less.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle if you played 5 or more cards in the round before, if the card drawn is a Wind-up, and in every third round. If not, the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2, so each card you attack with then costs you 2 Health. The deck holds small attacks, Jostle, and the Wind-up Hue and Cry. Called Up, Not Asked attacks while 5 or more members stand. With fewer standing, that card breaks the enemy at once.",
     "where": [
      "inside Old road",
      "at the gate of Garrison",
@@ -1013,8 +981,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Full Swing comes in every round with an even number and deals 17 damage. Full Swing Falters: if the enemy has lost 11 Health or more in that round when the attack is made, the attack deals half.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Full Swing in every round with an even number. In the other rounds the enemy plays Chaff in the Eyes if it lost Health in the round before, and Short Swing if it did not. The enemy has no deck. The enemy breaks at 9 Health or less.",
+    "habit": "Full Swing comes in every second round and deals 17 damage. Full Swing Falters: if the enemy has lost 11 Health or more in that round when the attack is made, the attack deals half.",
     "where": [
      "inside Old road",
      "inside Heath",
@@ -1035,8 +1002,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "The enemy has 2 Armour: each attack of yours deals 2 less damage. Roots Under the Road Stays and deals 2 more damage each round, until the enemy loses 9 Health or more in a single round. A Limb Comes Down deals 11 damage in rounds with an even number. Old Bark gives the enemy 9 Guard and heals 4 Health.",
-    "plays": "1 card each round by choice from the cards at hand, and Roots Under the Road as well while it stays. The enemy plays Roots Under the Road in round 1, and again in every third round if it is gone. Otherwise the enemy plays A Limb Comes Down in rounds with an even number and Old Bark in rounds with an odd number. The enemy has no deck. The enemy does not break.",
+    "habit": "The enemy has 2 Armour: each attack of yours deals 2 less damage. Roots Under the Road Stays and deals 2 more damage each round, until the enemy loses 9 Health or more in a single round. A Limb Comes Down deals 11 damage. Old Bark gives the enemy 9 Guard and heals 4 Health.",
     "where": [
      "inside Old road",
      "inside Heath"
@@ -1055,7 +1021,6 @@
     "several": false,
     "natures": [],
     "habit": "Armour 3: each of your attacks deals 3 less damage. Couch the Lance is a Wind-up for The Lance, which deals 25 damage. The enemy breaks early, at about 20 Health.",
-    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays Couch the Lance in every third round, and Visor Down in the other rounds with an even number if the enemy lost Health in the round before. In every other round the enemy plays Lunge. At half Health or less, the enemy plays only Lunge by choice, also draws 1 card from the deck each round, and adds 2 copies of Stop-Hit to the deck.",
     "where": [
      "holds the way out of Old road",
      "holds the way out of Heath",
@@ -1080,7 +1045,6 @@
     "several": false,
     "natures": [],
     "habit": "Armour 2. The enemy punishes Guard. Sneer opens the fight: it deals 3 damage, and makes the enemy’s attacks stronger for the rest of the fight if you gain Guard that round. Break Guard removes all your Guard before it attacks.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Sneer in round 1 and Break Guard in every third round. In every other round the enemy plays Lunge. The enemy has no deck. At half Health or less, every attack of the enemy deals 2 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Old road",
      "holds the way out of Battlefield"
@@ -1102,7 +1066,6 @@
      "dead"
     ],
     "habit": "A band of 5 with a shared Health bar. The first time the enemy is at 30% Health or less at the end of a round, the enemy heals 20 Health.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bury in every third round, and also if a card drawn gives Guard. In every other round the enemy plays March. March deals 2 damage, and 2 more for each member still standing. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Old road",
      "holds the way out of Battlefield"
@@ -1127,7 +1090,6 @@
     "several": false,
     "natures": [],
     "habit": "Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 6 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Foreclose in every third round. In the other rounds the enemy plays Lien if the number of the round is even, and Interest if it is odd. At 70% Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Old road"
     ],
@@ -1151,7 +1113,6 @@
     "several": false,
     "natures": [],
     "habit": "The enemy adds Ill-Wished cards to your deck for this fight and puts Hex on you. Blacken deals more damage for each Hex on you.",
-    "plays": "1 card each round, always by choice from the cards at hand. In round 1 the enemy plays Knot in the Hair, and plays it again every round until the enemy loses 8 Health in a single round. After that the enemy plays Blacken while you have Hex, and Murmur while you have none. The enemy has no deck. The enemy does not break.",
     "where": [
      "at the gate of Standing stones",
      "inside Standing stones"
@@ -1171,7 +1132,6 @@
     "band": 5,
     "natures": [],
     "habit": "A band of 5 with a shared Health bar. While 3 or more members stand, Five Candles puts 1 Hex on you each time the enemy plays it.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Five Candles in rounds with an odd number and Swarm in rounds with an even number. The deck holds small attacks, Hex, and an Ill-Wished for your deck. Brimstone and Chant are counted cards, and both grow with each counted card already played. The enemy does not break.",
     "where": [
      "at the gate of Standing stones",
      "inside Standing stones"
@@ -1198,7 +1158,6 @@
      "fearless"
     ],
     "habit": "Each of the enemy’s cards names 2 outcomes. An even chance decides which one happens when the card takes effect.",
-    "plays": "1 card each round, drawn from the deck. Each of the 7 cards has 2 outcomes: an attack, or something milder. The enemy does not break.",
     "where": [
      "at the gate of Standing stones",
      "inside Standing stones",
@@ -1223,8 +1182,7 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "What the Sisters Are Owed is a Rite of the enemy. It Stays and gives the enemy 6 Guard each round. When it has stayed 2 rounds it is Ripe: it is gone, and in the next round The Debt Is Called deals 20 damage. It ends at once, and nothing follows, if the enemy loses 12 Health or more in a single round. The enemy plays it in round 1, and again after each round in which the enemy lost no Health.",
-    "plays": "1 card each round by choice from the cards at hand, and What the Sisters Are Owed as well while it stays. The enemy plays What the Sisters Are Owed in round 1, and again in any round after one in which the enemy lost no Health, if it is gone. Otherwise the enemy plays The Sickle in rounds with an even number and Red Thread in rounds with an odd number. The Debt Is Called is played in place of the chosen card. The enemy has no deck. The enemy does not break.",
+    "habit": "What the Sisters Are Owed is a Rite of the enemy. It Stays and gives the enemy 6 Guard each round. When it has stayed 2 rounds it is Ripe: it is gone, and in the next round The Debt Is Called deals 20 damage. It ends at once, and nothing follows, if the enemy loses 12 Health or more in a single round. The enemy plays it in round 1. Later the enemy can play it again only after a round in which the enemy lost no Health.",
     "where": [
      "at the gate of Standing stones",
      "inside Heath"
@@ -1245,7 +1203,6 @@
      "fearless"
     ],
     "habit": "The enemy opens with Weep, Weep On, and Weep Still in rounds 1 to 3. Weep On and Weep Still also deal 4 damage. In each of those rounds, if your attacks take Health from the enemy, a Guilt is added to your deck for the rest of the run. If not, the enemy’s attacks deal 4 more damage for the rest of the fight.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Weep in round 1, and Weep On and Weep Still follow in rounds 2 and 3. After that the enemy plays The Turn in rounds with an even number and Bite in rounds with an odd number. Bite heals the enemy if you have no Guard left. The enemy has no deck. The enemy does not break.",
     "where": [
      "inside Standing stones",
      "inside Mine",
@@ -1268,7 +1225,6 @@
      "fearless"
     ],
     "habit": "Bodiless: your attacks deal half damage to the enemy. Beckon deals 6 damage that Guard does not block. It deals 3 if you play 2 cards that round, and nothing if you play 3 or more.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Beckon, then Flare, then Through You, and begins again. Flare deals 9 damage. Through You deals 5 damage that Guard does not block. The enemy has no deck. The enemy does not break.",
     "where": [
      "inside Standing stones"
     ],
@@ -1285,8 +1241,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Paws the Ground is a Wind-up: the enemy gains 6 Guard, and in the next round The Charge deals 17 damage. The enemy plays Paws the Ground in round 1 and in every third round. In the other rounds Horn Left, Horn Right deals 5 damage 2 times.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Paws the Ground in round 1 and in every third round, and The Charge in the round after each. In the other rounds the enemy plays Horn Left, Horn Right. The enemy has no deck. The enemy breaks at 8 Health or less.",
+    "habit": "Paws the Ground is a Wind-up: the enemy gains 6 Guard, and in the next round The Charge deals 17 damage. The enemy plays Paws the Ground in round 1, and again and again after that. Horn Left, Horn Right deals 5 damage 2 times.",
     "where": [
      "inside Standing stones",
      "inside Heath"
@@ -1305,7 +1260,6 @@
     "several": false,
     "natures": [],
     "habit": "The Ring Turns deals 3 damage for each card you play that round (up to 18). Unname removes all your Guard and puts 2 Hex on you. Blacken deals more for each Hex on you.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Ring Turns in every third round, and also after every round in which you played 5 or more cards. In the other rounds the enemy plays Blacken if the number of the round is even, and Unname if the number is odd. At half Health or less, the enemy also draws 1 card from the deck each round. Most cards in the deck put Hex on you or add an Ill-Wished to your deck. The enemy does not break.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1331,8 +1285,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "The enemy plays plain attacks and plain Guard. In every third round, and after every round in which you played 5 or more cards, the enemy plays Take Your Measure, which deals 2 damage for each card you play that round.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Take Your Measure in every third round, and also after every round in which you played 5 or more cards. In the other rounds the enemy plays Strike if the card drawn does not attack, and Wearing Your Coat if it does. At half Health or less, every attack of the enemy deals 3 more damage. The enemy does not break.",
+    "habit": "The enemy plays plain attacks and plain Guard, as you do. After a round in which you played 5 or more cards, the enemy plays Take Your Measure, which deals 2 damage for each card you play that round.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1356,7 +1309,6 @@
     "several": false,
     "natures": [],
     "habit": "The enemy works on your deck and your Effort. She Forbids makes you Winded. Brew, Wish You Ill, Shriek, and Sap the Will add Ill-Wished and Dread to your deck for this fight.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Brew in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Shriek if the number of the round is even, and She Forbids if it is odd. The attacks are small, and most cards leave a Burden or Hex behind. At half Health or less, 2 copies of Grave Song are added to the deck. The enemy does not break.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1380,7 +1332,6 @@
     "several": false,
     "natures": [],
     "habit": "Armour 2: each of your attacks deals 2 less damage. After Command, the first Attack card you play in the next round also costs 1 Nerve. The Standard takes all Fear off the enemy, and every later attack of the enemy deals 1 more damage.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Standard in every third round. In the other rounds the enemy plays Command if the number of the round is even, and Hammer the Guard if it is odd. At half Health or less, every attack of the enemy deals 2 more damage.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1404,7 +1355,6 @@
     "several": false,
     "natures": [],
     "habit": "The enemy plays the year, always in the same order: Seed-Time, High Summer, The Reaping, Dead of the Year, and then again. The King’s Hart is an Ally of the enemy with Health of its own: your attacks take that Health before the enemy’s, and while the hart stands it deals 3 damage each round.",
-    "plays": "1 card each round by choice from the cards at hand, in a fixed order that begins again after the last: Seed-Time, High Summer, Dead of the Year. High Summer is a Wind-up for The Reaping, which is played in the round after it in place of the chosen card. The King’s Hart is played as well in every round while it stands. At half Health or less, each attack of the enemy deals 2 more damage for the rest of the fight. The enemy has no deck. The enemy does not break.",
     "where": [
      "holds the way out of Standing stones",
      "holds the way out of Heath"
@@ -1423,7 +1373,6 @@
     "several": false,
     "natures": [],
     "habit": "The enemy’s attacks are Ranged. Nock and Aim is a Wind-up for Loose, which deals 17 damage, and 4 more for each Loose the enemy has already played.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Nock and Aim and Quick Shot in turn, and begins with Nock and Aim. Loose is played in the round after Nock and Aim, unless you cancelled it. The enemy has no deck. The enemy breaks at 8 Health or less.",
     "where": [
      "at the gate of Heath",
      "inside Heath"
@@ -1441,8 +1390,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Green Wood Stays: the enemy plays it again every round, beside the chosen card. Each round it takes Health from you that Guard does not block, 3 at first and 1 more for each round it has stayed. It stops when you play 2 attack cards in a single round.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While Green Wood stays, it takes the place of the drawn card. By choice the enemy plays Green Wood in round 1 and in every third round, The Long Rake in the other rounds with an odd number, and Shovel of Embers in the other rounds with an even number. The enemy does not break.",
+    "habit": "Green Wood Stays: the enemy plays it again every round, beside its other cards. Each round it takes Health from you that Guard does not block, 3 at first and 1 more for each round it has stayed. It stops when you play 2 attack cards in a single round.",
     "where": [
      "inside Heath",
      "inside Mine"
@@ -1465,7 +1413,6 @@
     "several": false,
     "natures": [],
     "habit": "Armour 3: each of your attacks deals 3 less damage. Great Swing is a Wind-up for The Swing, which deals 20 damage.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Great Swing in every third round. Above half Health the enemy plays Drink Deep in the other rounds with an even number. In every other round the enemy plays In and Out. At half Health or less, the enemy drinks no more, also draws 1 card from the deck each round, and adds a Remembered Drill to the deck. 2 of the 5 cards in the deck are Stumble, which does nothing. The enemy breaks at 12 Health or less.",
     "where": [
      "holds the way out of Heath"
     ],
@@ -1488,7 +1435,6 @@
     "several": false,
     "natures": [],
     "habit": "Returned with Thanks deals 4 damage, and 1 more for each Health your attacks took from the enemy that round. Something in the Cup takes 8 Health from you 2 rounds later, and Guard does not block it. Delighted You Could Come adds a Doubt to your deck for this fight if you do not attack that round.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Something in the Cup in every third round. In the other rounds the enemy plays Delighted You Could Come if the number of the round is even, and Returned with Thanks if it is odd. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Heath"
     ],
@@ -1513,7 +1459,6 @@
      "dead"
     ],
     "habit": "Two of the enemy’s attacks do more if you have no Guard left after them. Hold You Under makes you Winded, and Drag Down adds a Fen-Water to your deck for this fight.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Hold You Under in rounds with an odd number and Drag Down in rounds with an even number. In every third round the enemy plays Knit instead and heals 6 Health, if the enemy lost Health in the round before. The enemy has no deck. The enemy is one of The Dead and does not break.",
     "where": [
      "at the gate of Ferry",
      "inside Ferry",
@@ -1536,7 +1481,6 @@
      "serves"
     ],
     "habit": "Shield and Wait gives the enemy 12 Guard and Counter 3: in that round you lose 3 Health each time you play a card that attacks. Shield Rush deals more damage for each Guard the enemy still has.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield and Wait in rounds with an even number, and also after every round in which you played 5 or more cards. In every other round the enemy plays Strike. 2 of the 5 cards in the deck are Shield Rush, which turns Guard that is left into damage. The enemy breaks at 10 Health or less.",
     "where": [
      "at the gate of Garrison",
      "inside Garrison",
@@ -1562,7 +1506,6 @@
     "band": 3,
     "natures": [],
     "habit": "A band of 3 with Armour 2: each of your attacks deals 2 less damage. Close the Gap deals 3 times as much in a round in which your attacks take Health from the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Set Spears in rounds with an odd number, and also after every round in which you played 5 or more cards. In every other round the enemy plays Close the Gap. Set Spears gives Guard that counts the members still standing and Counter 2. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Garrison",
      "inside Battlefield"
@@ -1586,8 +1529,7 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "The enemy spans the bow whenever the other card shown is only Guard. Span the Bow is a Wind-up for Loose the Bolt, a Ranged attack that deals 12 damage.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shiv if the card drawn attacks or is a Wind-up, and Span the Bow if not. Loose the Bolt is played in place of the chosen card in the round after Span the Bow. The enemy is a band of 4 and breaks at 10 Health or less.",
+    "habit": "Span the Bow is a Wind-up for Loose the Bolt, a Ranged attack that deals 12 damage.",
     "where": [
      "inside Garrison",
      "inside Battlefield"
@@ -1611,7 +1553,6 @@
     "several": false,
     "natures": [],
     "habit": "Behind the Pavise gives the enemy 12 Guard and is a Wind-up for Steps Out to Span. Steps Out to Span gives no Guard and is a Wind-up for The Black Bolt, which deals 16 damage.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Behind the Pavise, then the 2 cards that follow from it, then Snap Shot, and then begins again. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Garrison",
      "inside Battlefield"
@@ -1636,8 +1577,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "The Ram Stays: the enemy plays it again every round, beside the chosen card, and it deals 2 more damage for each round it has stayed. It stops when you play 3 attack cards in a single round. The Mallet Falters: it deals half if the enemy has lost 9 Health or more in that round.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While The Ram stays, it takes the place of the drawn card. By choice the enemy plays The Ram in round 1 and in every third round, The Mallet in the other rounds with an even number, and Behind the Mantlet in the other rounds with an odd number. The enemy does not break.",
+    "habit": "The Ram Stays: the enemy plays it again every round, beside its other cards, and it deals 2 more damage for each round it has stayed. It stops when you play 3 attack cards in a single round. The Mallet Falters: it deals half if the enemy has lost 9 Health or more in that round.",
     "where": [
      "inside Garrison",
      "inside Battlefield",
@@ -1663,7 +1603,6 @@
     "band": 5,
     "natures": [],
     "habit": "A band of 5 with a shared Health bar. Push of Pike deals 3 damage, and 2 more for each member still standing. Stiffen takes 6 Fear off the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Push of Pike, Set Spears, and Bark an Order in that order, again and again. If the card drawn is a Wind-up, the enemy plays Set Spears to cover it, and the order waits. Set Spears gives Guard that counts the members still standing and Counter 2. Of the 5 cards in the deck, 3 give Guard, 1 is an attack, and 1 is the Wind-up The Pay Chest. At half Health or less, the enemy heals 8 Health and adds 2 copies of Push of Pike to the deck. The enemy breaks at 10 Health or less.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Battlefield"
@@ -1688,7 +1627,6 @@
     "band": 4,
     "natures": [],
     "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield-Storm, Set Spears, and Gash in that order, again and again. If the card drawn is a Wind-up, the enemy plays Set Spears to cover it, and the order waits. Set Spears gives Guard that counts the members still standing and Counter 2. When the enemy is at 40% Health or less, 2 copies of The Jarl’s Axe are added to the deck. Each deals 13 damage and does not count the members.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Ice road"
@@ -1713,7 +1651,6 @@
     "several": false,
     "natures": [],
     "habit": "Portcullis deals 14 damage and Falters: it deals half if the enemy has lost 11 Health or more in that round. Hot Sand Stays: each round it takes 3 Health from you that Guard does not block, until you play 2 Guard cards in a single round. A Stone for Every Man deals 1 more damage for each round gone by.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While Hot Sand stays, it takes the place of the drawn card. By choice the enemy plays Hot Sand in every third round while the enemy is above half Health. Otherwise the enemy plays Portcullis in rounds with an even number and A Stone for Every Man in rounds with an odd number. At half Health or less, each attack of the enemy deals 1 more damage for the rest of the fight. The enemy does not break.",
     "where": [
      "holds the way out of Garrison"
     ],
@@ -1736,7 +1673,6 @@
     "several": false,
     "natures": [],
     "habit": "Armour 3: each of your attacks deals 3 less damage. The Light Still Follows heals the enemy 1 Health for each 2 Guard you have when it takes effect (up to 8). Smite deals 6 damage, or 11 if you gain Guard from your cards that round.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Smite in round 1 and if the card drawn does not attack, and The Light Still Follows in every other round. At half Health or less, the enemy plays only Smite by choice, and every attack of the enemy deals 2 more damage. The enemy does not break.",
     "where": [
      "holds the way out of Battlefield"
     ],
@@ -1762,7 +1698,6 @@
      "dead"
     ],
     "habit": "Crownfall deals 9 damage, and 2 more for each Burden in your deck (up to 10 more). Burdens that are in your deck for this fight only, such as Dread, do not count. Dread Decree adds a Dread to your deck for this fight and takes 1 Nerve if you attack in that round.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Crownfall in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Call the Court if the number of the round is even, and Dread Decree if it is odd. At half Health or less, every attack of the enemy deals 2 more damage. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Battlefield"
     ],
@@ -1788,8 +1723,7 @@
     "natures": [
      "bodiless"
     ],
-    "habit": "Bodiless: your attacks deal half damage to the enemy. Above half Health the enemy plays only Wind-ups, so every attack is shown a round early.",
-    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays One Knock in round 1 and Three Knocks after that, and each is a Wind-up for the attack of the round after. At half Health or less, the enemy plays Through You every round and also draws 1 card from the deck each round. The enemy does not break.",
+    "habit": "Bodiless: your attacks deal half damage to the enemy. Its heaviest blows are Wind-ups: One Knock for It Comes, and Three Knocks for The Roof, which deals 22 damage.",
     "where": [
      "inside Mine"
     ],
@@ -1813,8 +1747,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Grave-Cold deals 8 damage and puts 2 Hex on you. While you have Hex, the enemy plays Tighten the Ring, which grows by 1 each round.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Grave-Cold while you have no Hex, and Tighten the Ring while you have Hex. In every third round the enemy plays Knit instead and heals 6 Health, if the enemy lost Health in the round before. The enemy has no deck. The enemy is one of The Dead and does not break.",
+    "habit": "Grave-Cold deals 8 damage and puts 2 Hex on you. While you have Hex, the enemy also plays Tighten the Ring, which grows by 1 each round.",
     "where": [
      "inside Mine",
      "inside Catacomb"
@@ -1835,8 +1768,7 @@
      "fearless",
      "mindless"
     ],
-    "habit": "The enemy plays the same 4 cards in the same order, again and again: Raise, Higher, The Fall, and Drag It Free. The Fall deals 26 damage.",
-    "plays": "1 card each round, in a fixed order of 4 rounds. At half Health or less, every attack of the enemy deals 4 more damage. The enemy does not break.",
+    "habit": "The maul takes the same 4 steps in the same order, again and again: Raise, Higher, The Fall, and Drag It Free. The Fall deals 26 damage.",
     "where": [
      "holds the way out of Mine",
      "inside Catacomb"
@@ -1860,7 +1792,6 @@
      "fearless"
     ],
     "habit": "A band of 6 with a shared Health bar. Drowned Verse, Second Verse, and Third Verse follow one another. Then The Hymn Below deals 6 damage for each member still standing.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Drowned Verse, and Second Verse, Third Verse, and The Hymn Below follow in the 3 rounds after. Then the enemy plays Brimstone and Through You, and begins again. The 3 Verses, Brimstone, and Chant are counted cards, and Brimstone and Chant grow with each counted card already played. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Mine",
      "holds the way out of Catacomb"
@@ -1883,8 +1814,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "What Worked deals 12 damage, and the enemy plays it in every round after a round in which you lost Health.",
-    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays What Worked if you lost Health in the round before. If not, the enemy plays Overhead in rounds with an even number and Rush in rounds with an odd number. Overhead is a Wind-up for The Blow Falls, and does not attack in its own round. The enemy has no deck. The enemy does not break.",
+    "habit": "What Worked deals 12 damage. The enemy plays it when you lost Health in the round before.",
     "where": [
      "at the gate of Ice road",
      "inside Ice road"
@@ -1904,7 +1834,6 @@
     "band": 5,
     "natures": [],
     "habit": "A band of 5 with a shared Health bar. Worry deals 2 damage for each member standing if you gain Guard from your cards that round, and 4 for each if you gain none. Blood Scent deals more for each Wound in your deck.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Press the Hurt if you lost Health in the round before, and Worry if not. When the enemy is at 70% Health or less, the enemy draws 2 cards each round and every attack deals 1 more damage. The enemy breaks at 20 Health or less.",
     "where": [
      "inside Ice road"
     ],
@@ -1931,7 +1860,6 @@
      "mindless"
     ],
     "habit": "The enemy opens with The Appointed Hour: at the end of round 8, you lose 30 Health, and Guard does not block it.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Appointed Hour in round 1, The Glass in every third round, and Great Blow in every other round. The Sand Runs is played in the round after The Glass, unless you cancelled it. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy is Mindless and does not break.",
     "where": [
      "holds the way out of Ice road"
     ],
@@ -1957,7 +1885,6 @@
      "fearless"
     ],
     "habit": "Bodiless: your attacks deal half damage to the enemy. Empty Bowl makes you Crowded and heals the enemy. Gnaw and Tighten the Ring grow by 1 each round.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Empty Bowl in every third round, and Gnaw in every other round. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Ice road"
     ],
@@ -1982,7 +1909,6 @@
      "dead"
     ],
     "habit": "A band of 3 with a shared Health bar. Gallows Kick deals 10 damage, and 2 less for each member still standing, so it gets stronger as members go down.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Knit in every third round if the enemy lost Health in the round before. If not, the enemy plays The Rope in rounds with an even number and Gallows Kick in rounds with an odd number. Of the 5 cards in the deck, 4 are attacks and 1 is Wish You Ill. The enemy is one of The Dead and does not break.",
     "where": [
      "at the gate of Catacomb",
      "inside Catacomb"
@@ -2008,7 +1934,6 @@
      "dead"
     ],
     "habit": "Lifts the Veil deals 5 damage, adds a Dread to your deck for this fight, and makes you Crowded. The Vow is a Wind-up for Till Death, which deals 16 damage and adds a Guilt to your deck for this fight.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Vow in every third round, and also if the card drawn does not attack. In the other rounds the enemy plays Chill Touch if the number of the round is even, and Lifts the Veil if it is odd. Till Death is played in place of the chosen card in the round after The Vow. At half Health or less, 1 more copy of Chill Touch is added to the deck. The enemy is one of The Dead and does not break.",
     "where": [
      "inside Catacomb"
     ],
@@ -2034,7 +1959,6 @@
      "dead"
     ],
     "habit": "Two of the enemy’s cards add a Grave-Rot to your deck for the rest of the run: What Was Kept always, and Grave-Dust if you have no Guard left after its attack.",
-    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays The Reliquary Opens in every third round, and What Was Kept follows in the round after unless you cancelled it. In the other rounds the enemy plays Benediction of Bone if the round has an even number, and Chill Touch if the round has an odd number. At half Health or less, the enemy plays The Reliquary Opens no more and also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Catacomb"
     ],
@@ -2059,7 +1983,6 @@
      "dead"
     ],
     "habit": "Tribute takes 10 coin from you and deals 2 damage. If you have less than 10 coin, it deals 9 damage instead of 2.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Crown’s Weight in round 1. After that the enemy plays Tribute in rounds with an even number and Great Blow in rounds with an odd number. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Catacomb"
     ],
@@ -2083,7 +2006,6 @@
     "several": false,
     "natures": [],
     "habit": "Above half Health the enemy is slow: Tusk deals 6 damage, and Hackles Up gives 5 Guard and deals 3. At half Health or less the enemy plays The Wounded Charge in every round, which deals 13 damage.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. At half Health or less the enemy plays The Wounded Charge in every round. Above half Health the enemy plays Hackles Up in rounds with an even number and Tusk in the others. The enemy does not break.",
     "where": [],
     "cards": []
    }
@@ -2098,8 +2020,7 @@
     "role": "ordinary",
     "several": true,
     "natures": [],
-    "habit": "Peck deals 2 damage, and 1 more for each 3 Health you are missing. While you are near full Health the enemy can hardly hurt you. After a round in which you lost Health, the enemy plays Eyes First by choice.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Eyes First if you lost Health in the round before, and Peck if you did not. The deck holds more Peck, Rise in a Cloud, which gives 6 Guard, and 1 Eyes First. The enemy does not break.",
+    "habit": "Peck deals 2 damage, and 1 more for each 3 Health you are missing. While you are near full Health the enemy can hardly hurt you. After a round in which you lost Health, the enemy plays Eyes First.",
     "where": [],
     "cards": [
      "Peck",
@@ -2121,7 +2042,6 @@
      "dead"
     ],
     "habit": "The Cold Gets In takes 2 Health from you for each card still in your hand when the round ends, up to 6, and Guard does not block that loss. Frozen Grip makes you Winded, so that you can play less in the round of The Cold Gets In.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays the cards at hand in order, again and again: Frozen Grip, The Cold Gets In, Chill Touch. The enemy does not break.",
     "where": [],
     "cards": []
    }
@@ -2137,7 +2057,6 @@
     "several": false,
     "natures": [],
     "habit": "Each time the enemy plays Fever’s Strength the enemy loses Health without your doing: 2, and 2 more for each round gone by. The Fever Passes On gives you The Pox for this fight if your attacks take Health from the enemy in that round.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays Fever’s Strength in rounds with an odd number and The Fever Passes On in rounds with an even number. The enemy breaks at 6 Health or less.",
     "where": [],
     "cards": []
    }
@@ -2153,7 +2072,6 @@
     "several": false,
     "natures": [],
     "habit": "I Take It on Me deals 3 more damage for each Burden in your hand when the round ends, and heals the enemy 2 Health for each. A Wound counts. He Names Your Dead and Corpse-Bread add Dread to your deck for this fight.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays He Names Your Dead in every third round and I Take It on Me in the others. The deck holds Corpse-Bread, Strike, Brace, and 1 more He Names Your Dead. The enemy breaks at 8 Health or less.",
     "where": [],
     "cards": [
      "Corpse-Bread",
@@ -2174,7 +2092,6 @@
     "several": false,
     "natures": [],
     "habit": "For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy you let go after it broke counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays For My Brother in rounds with an odd number and Blind With It in rounds with an even number. The enemy breaks at 6 Health or less and takes no yield.",
     "where": [],
     "cards": []
    }
@@ -2192,7 +2109,6 @@
      "serves"
     ],
     "habit": "The enemy asks in pairs of rounds. Asked Once is a Wind-up for Asked Again. Asked Again deals 7 damage. If you attack in 1 of those 2 rounds and not in the other, Asked Again deals 14 and adds a Doubt to your deck for this fight.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays The Verger’s Rod in every third round and Asked Once in the others. Asked Again is played in place of the chosen card in the round after Asked Once. The enemy breaks at 8 Health or less.",
     "where": [],
     "cards": []
    }
@@ -2210,7 +2126,6 @@
      "serves"
     ],
     "habit": "Entered Against You deals 1 more damage for each Hex and Fear on the enemy, up to 10 more. Hex on an enemy stays for the whole fight, so that number only grows.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays Hard Question in every third round, Entered Against You in the other rounds with an even number, and Strike in the rest. The enemy breaks at 8 Health or less.",
     "where": [],
     "cards": []
    }
@@ -2226,7 +2141,6 @@
     "several": false,
     "natures": [],
     "habit": "While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy is broken and you win the fight. After a round in which the enemy lost Health, the enemy plays The Touch.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays The Touch if the enemy lost Health in the round before, and The Bell if not. The enemy also breaks at 5 Health or less.",
     "where": [],
     "cards": []
    }
@@ -2243,8 +2157,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "The fight gets worse the longer it lasts. In every third round the enemy plays More Come Up: the first time, the enemy plays 1 more card each round for the rest of the fight, and each later time every attack of the enemy deals 1 more damage.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays More Come Up in every third round and A Hundred Teeth in the others. The deck holds A Hundred Teeth, Over Your Boots, which makes you Crowded, and The Squeal, which gives 5 Guard. The enemy does not break.",
+    "habit": "The fight gets worse the longer it lasts. Again and again the enemy plays More Come Up: the first time, the enemy plays 1 more card each round for the rest of the fight, and each later time every attack of the enemy deals 1 more damage.",
     "where": [],
     "cards": [
      "A Hundred Teeth",
@@ -2264,7 +2177,6 @@
     "several": true,
     "natures": [],
     "habit": "Latch On gives you 2 Bleed. Each attack card you play costs you Health equal to your Bleed, and then your Bleed is halved. Drink deals 2 more damage for each Bleed still on you.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays the cards at hand in order, again and again: Latch On, Drink, Thrash. The enemy does not break.",
     "where": [],
     "cards": []
    }
@@ -2279,8 +2191,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "The enemy begs and takes a little coin, and most of the enemy’s cards are weak. 1 card in the deck is not on the list of the enemy’s cards until the enemy has played it: The Knife Under the Cloak deals 10 damage, and 16 if you have no Guard.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Alms for the Road in rounds with an odd number while you have coin, and Pilgrim’s Staff in the others. The deck holds 5 cards: weak attacks, a little Guard, and The Knife Under the Cloak once. The enemy breaks at 8 Health or less.",
+    "habit": "The enemy begs and takes a little coin, and most of the enemy’s cards are weak. One card is not on the list of the enemy’s cards until the enemy has played it: The Knife Under the Cloak deals 10 damage, and 16 if you have no Guard.",
     "where": [],
     "cards": [
      "The Knife Under the Cloak",
@@ -2303,7 +2214,6 @@
      "fearless"
     ],
     "habit": "After every round in which the enemy lost Health, the enemy plays It Gets Up and heals: 12 Health the first time, 8 the second, 4 the third. The enemy never heals above its full Health, so a small wound wastes most of a healing.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays It Gets Up if the enemy lost Health in the round before, and Antlers if not. The deck holds Antlers, Hooves, and Brace. The enemy does not break.",
     "where": [],
     "cards": [
      "Antlers",
@@ -2325,8 +2235,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "A band of 3 with a shared Health bar. The enemy fights by a count of 3 rounds. By the Count: One is a Wind-up for Two, and Two is a Wind-up for Three, which deals 6 damage and 5 more for each member still standing.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays By the Count: One. Two and Three follow in the next rounds in place of the chosen card, unless you cancel them. After a round in which you played 5 or more cards, the enemy plays Set Spears by choice instead. The deck holds Strike, The Hook, and Cudgel. The enemy breaks at 10 Health or less.",
+    "habit": "A band of 3 with a shared Health bar. The enemy fights by a count. By the Count: One is a Wind-up for Two, and Two is a Wind-up for Three, which deals 6 damage and 5 more for each member still standing.",
     "where": [],
     "cards": [
      "Strike",
@@ -2347,8 +2256,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "What You Fear deals 2 damage, and 2 more for each Nerve you have, up to 8 more. While you have any Nerve, the enemy plays it in every round.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays What You Fear while you have Nerve, and Go in Peace when you have none. The deck holds Strike, Parry, and Hard Question, which adds a Doubt to your deck for this fight. The enemy breaks at 8 Health or less.",
+    "habit": "What You Fear deals 2 damage, and 2 more for each Nerve you have, up to 8 more. While you have any Nerve, the enemy plays it in every round. Without Nerve it plays Go in Peace instead.",
     "where": [],
     "cards": [
      "Strike",
@@ -2369,8 +2277,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "It Drinks deals 14 damage. If that attack takes any Health from you, the enemy heals 6 Health. If that attack takes none, the enemy loses 4 Health. In every third round the enemy plays Coils, which gives 8 Guard and adds a Fen-Water to your deck for this fight.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays Coils in every third round and It Drinks in the others. The enemy does not break.",
+    "habit": "It Drinks deals 14 damage. If that attack takes any Health from you, the enemy heals 6 Health. If that attack takes none, the enemy loses 4 Health. Coils gives the enemy 8 Guard and adds a Fen-Water to your deck for this fight.",
     "where": [],
     "cards": []
    }
@@ -2389,7 +2296,6 @@
      "mindless"
     ],
     "habit": "Each time the enemy plays The Toll, you lose 5 Health at the end of the round 2 rounds later. Guard does not block that loss, and nothing takes a toll back once it is rung. The Toll also gives the enemy 7 Guard.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy has no deck. The enemy plays The Ice Gives in every third round and The Toll in the others. The enemy does not break.",
     "where": [],
     "cards": []
    }
@@ -2406,8 +2312,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "The enemy plays 3 cards in a fixed order, again and again, and each punishes one thing. The First Man deals 14 damage, not 7, if you attack that round. The Second Man deals 14 if you gain no Guard from your cards. The Third Man deals 14 if you play fewer than 3 cards.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays the cards at hand in order, again and again: The First Man, The Second Man, The Third Man. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Chill Touch, Great Blow, Parry, and Knit. The enemy does not break.",
+    "habit": "Three of the enemy’s attacks each punish one thing. The First Man deals 14 damage, not 7, if you attack that round. The Second Man deals 14 if you gain no Guard from your cards. The Third Man deals 14 if you play fewer than 3 cards.",
     "where": [],
     "cards": [
      "Chill Touch",
@@ -2431,7 +2336,6 @@
      "dead"
     ],
     "habit": "A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less than 6 coin, The Arrears deals 13 damage.",
-    "plays": "1 card each round, by choice from the cards at hand. The enemy plays Knit in every third round if the enemy lost Health in the round before, The Arrears in the other rounds with an even number, and Answer the Roll in the rest. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Chill Touch, Strike, and Set Spears. The enemy does not break.",
     "where": [],
     "cards": [
      "Chill Touch",
@@ -2452,7 +2356,6 @@
     "band": 5,
     "natures": [],
     "habit": "A band of 5 with a shared Health bar. After every round in which the enemy lost Health, the enemy plays Lay the Stone, which gives 4 Guard for each member who is down: none while all 5 stand, 16 when 1 is left. Pikes on the Wall-Walk deals 3 damage for each member still standing, and 2 more.",
-    "plays": "1 card each round, by choice from the cards at hand. After a round in which you played 5 or more cards, the enemy plays Set Spears. If not, the enemy plays Lay the Stone if the enemy lost Health in the round before, Set Spears in every third round, and Pikes on the Wall-Walk in the rest. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Strike, Cudgel, Bristle, and Brace. The enemy breaks at 12 Health or less.",
     "where": [],
     "cards": [
      "Strike",
@@ -2474,8 +2377,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "In every third round the enemy plays The Count Is Short: the enemy gains 7 Guard, and in the next round the first Attack card you play also costs 1 Nerve. If you have no Nerve in that round, you cannot play an Attack card.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays The Count Is Short in every third round and Altar Candlestick in the others. The deck holds Strike, In and Out, Parry, Jostle, and Hard Question. The enemy breaks at 8 Health or less.",
+    "habit": "When the enemy plays The Count Is Short, the enemy gains 7 Guard, and in the next round the first Attack card you play also costs 1 Nerve. If you have no Nerve in that round, you cannot play an Attack card.",
     "where": [],
     "cards": [
      "Strike",
@@ -2496,8 +2398,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "At half Health or less the enemy offers Break Bread in rounds with an odd number. If you do not attack in that round, the enemy is broken and you win the fight. Break Bread is also a Wind-up for The Old Trade, which deals 19 damage in the round after.",
-    "plays": "1 card each round, by choice from the cards at hand. Above half Health the enemy plays Off This Field in rounds with an even number and Mattock in the others. At half Health or less the enemy plays Break Bread in rounds with an odd number, and also draws 1 card from the deck each round. The Old Trade is played in place of the chosen card in the round after Break Bread. The deck holds Strike, Gash, Bristle, and Brace. The enemy breaks at 10 Health or less.",
+    "habit": "Now and then the enemy offers Break Bread, and more often at half Health or less. If you do not attack in that round, the enemy is broken and you win the fight. Break Bread is also a Wind-up for The Old Trade, which deals 19 damage in the round after.",
     "where": [],
     "cards": [
      "Strike",
@@ -2518,7 +2419,6 @@
     "several": false,
     "natures": [],
     "habit": "Armour 2: each of your attacks deals 2 less damage. In every round in which your attacks take Health from the enemy, Hoar Field gives the enemy 4 Fear, and Fear raises the breaking point. In every round in which they take none, 4 of that Fear goes away.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Hoar Field. After a round in which you played 5 or more cards, the enemy plays Bristle by choice instead. The deck holds Lunge, Strike, In and Out, Parry, and Fade. The enemy breaks at 6 Health or less, and Fear raises that number.",
     "where": [],
     "cards": [
      "Lunge",
@@ -2541,7 +2441,6 @@
     "band": 4,
     "natures": [],
     "habit": "A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and that coin comes back only if you slay the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. After a round in which you played 5 or more cards, and in every third round, the enemy plays Set Spears by choice. In the other rounds with an even number the enemy plays Snatch while you have coin. In the rest the enemy plays Ship-Toll. The deck holds Strike, Gash, Swarm, Brace, and Stand and Deliver. The enemy breaks at 12 Health or less.",
     "where": [],
     "cards": [
      "Strike",
@@ -14287,7 +14186,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "The enemy heals 5 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. A Stumble is added to the enemy’s deck.",
+    "does": "The enemy heals 5 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. Next round a Stumble takes the place of one of the enemy’s cards.",
     "playedBy": [
      "enemy/drunkknight"
     ],
@@ -20264,7 +20163,7 @@
      "a stranger in a town, met by luck"
     ],
     "is": "a man",
-    "offers": "An edge off the wheel: Upgrade 1 attack card of your choice / > The upgrade holds for 6 fights",
+    "offers": "An edge off the wheel: Upgrade 1 card of your choice / > The upgrade holds for 6 fights",
     "standIn": "figure/smith"
    }
   },
@@ -20779,7 +20678,7 @@
     "choices": [
      "The spear line",
      "The sword ring",
-     "Either, and pay him to call it early",
+     "Pay him to call it early",
      "Fall out"
     ]
    }
