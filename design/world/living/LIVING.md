@@ -217,6 +217,41 @@ Step 1 alone answers whether a land that moves is fun to walk through.
 
 ---
 
+## 11. More than troubles
+
+Added 29 December 2026, after the owner's ruling that troubles are one part and not the whole. Seven more systems, each small by
+itself, that act on each other and on the troubles. None is aimed at the traveller: each follows from what stands where.
+
+| | System | What moves without you | What you do with it | What it does to fights and the deck |
+|---|---|---|---|---|
+| **A** | **Slots: who holds a place** | An emptied site waits, then the land fills it. Near a held camp, that camp's kin spread to it. In a land with a trouble, the trouble's people take it. In a land you have cleared, peaceful folk settle: a peddler, charcoal-burners, a hermit, a shrine, a realm's toll-post. A land with every camp emptied **is at peace**: a grade easier, wares cheaper. A land left alone drifts the other way | Clear a land for good, or leave a camp standing because its kin keep worse out. Hold a slot yourself (a holding) | The same enemy never holds its old site again. Who comes is known from the land, so it can be read ahead |
+| **B** | **People on the road** | About forty named people have a place, and some a round: a tax-farmer on circuit, a relic carried in procession, a free company that goes where a war is, a physician who follows the fever. The enemy who broke and ran from you goes to ground in the next land, never at his old site | Meet them by being where they are. The ledger says where each was last seen and how old that is. Wait for one, ride after one, avoid one | The one who ran remembers you: he opens the next fight knowing one card of yours. A trophy missed can be had after all |
+| **C** | **Rival wanderers** | Three to five others live as you do. They take errands, empty camps, claim bounties, and buy the one rare ware. The chronicle writes it down: “The Thief-Taker took the head at Skalm” | Race one, hire one, rob one, travel a stretch with one, or be glad of the camp one emptied | An errand ends because someone else did it, not because a clock ran out. A rival is a fight with a deck like a player's |
+| **D** | **Realms that act** | A realm is as strong as the lands it holds in peace. It posts bounties, sets tolls, sends patrols that hold slots, and musters when a rival is weak. Troubles weaken it. A weak realm loses border lands to its rival or to the wild | Serve one, play two against each other, or profit where neither rules. At Favour −2 the bounty is on you | The law of the land changes with the realm that holds it. A patrol is a fight or a friend |
+| **E** | **Renown** | Word of you travels as all news does: a rider's pace, and it goes stale. A town that has not heard of you treats you as nobody | Gained by deeds others saw: the head of a trouble, a town saved, the lists won. Lost, or turned to ill fame, by a gate opened or a side changed. It opens audiences where you have no Favour, makes hires cheaper, brings followers who ask to join | An enemy who has heard of you breaks sooner, or does not break at all if the tale is of what you do to those who yield. High Renown brings challengers |
+| **F** | **Loads** | Prices differ by land and by trouble: hunger pays for grain, fever for physic, war for arms. Three goods, no more | Carry a load in a Pack slot from where it is cheap to where it is dear. The far price is news like any other, and can be stale | A load lies in the deck as a card that can be **spent in a fight**: grain heals, physic takes a Wound, arms add damage for a round. Spent, the load is gone. So it is never a dead card |
+| **G** | **Followers with work** | A follower sent away is on the map as a person on the road (B), and can be met, delayed, or lost in a trouble | Send one to carry word, scout a land (it is inked and its news is fresh), run a load, or keep a holding. Away for the days shown, and out of your fights meanwhile | The deck is thinner while they are gone: their Companion cards leave with them |
+
+**How they act on each other.** A war (trouble) weakens two realms (D), empties villages into slots (A) that deserters take, draws the
+free company (B) and a rival wanderer after the pay (C), makes arms dear (F), and whoever ends it is talked of (E). None of these
+lines is written as a story. Each system only reads the others' state.
+
+**Ties do something** (ruling). Each tie is a card with its own effect, as the thing it stands for would have:
+
+| Tie | Stands for | In the fight | Broken |
+|---|---|---|---|
+| *The Banner* | A side's coin | Gain Guard; more against that side's enemy. That enemy's people never yield to you | *Turncoat* |
+| *The Warden's Staff* | An office | The enemy gains Fear; outlaws of your own land gain double | *Shame* |
+| *The Deed* (mill, inn, or farm) | A holding | Unplayed, it heals a little at the fight's end: something to come home to | *Ashes* |
+| *The Writ* | A realm's commission | Once in a fight, an enemy of that realm's own people breaks at once. Worthless elsewhere | Returned, no Burden |
+
+**Order.** Step 1 takes A in its plain form (an emptied site is taken by someone else, by the state of its land). Step 2 adds E, F and
+the ties. Step 3 is the ledger. Step 4 is B and C, which need the ledger to be read. Step 5 is D, G and holdings.
+
+**Left out on purpose.** Food and upkeep (bookkeeping, no decision). More than three goods. A calendar of seasons: it would give the
+year a rhythm (hunger in spring, war in summer, passes shut in winter), and it is cheap once troubles exist, but a median run is 63
+days, so most runs would see two seasons. Worth a trial after step 1, not before.
+
 ## Appendix A. Figures from the trial
 
 `node design/world/living/living-sim.js` on 540 recorded runs (9 characters, 60 seeds each), 3 seeded worlds a run.
