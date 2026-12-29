@@ -12,6 +12,7 @@ for (const f of ['fight.js', 'data/troubles.js', 'troubles.js', 'ui/living-view.
 for (const f of ['gauntlet.js', 'ui/gauntlet-view.js', 'ui/gauntlet-view.css']) copy(path.join(here, f), f);   // gauntlet: the mode without a map
 copy(path.join(here, 'keepers.js'), 'keepers.js');   // KEEPERS (added line): the rules of keepers, days and strangers, which run.js reads when it loads
 for (const f of ['deeds.js', 'ui/deeds-view.js', 'ui/deeds-view.css']) copy(path.join(here, f), f);   // THE HAND (added line): deeds, loads, ties and Renown (its data is in data/game.js)
+for (const f of ['ledger.js', 'data/ledger.js', 'ui/ledger-view.js', 'ui/ledger-view.css', 'img/chart/chart-ground.webp', 'img/chart/chart-marks.webp']) copy(path.join(here, f), f);   // THE LEDGER (added line): the book, and the two pictures of its chart
 // the map: the generator's dealer, what each site holds, the baked continent, and the painter
 const noMap = []; for (const f of ['world.js', 'land.js', 'data/world-map.js', 'ui/map-roads.js', 'ui/map-view.js', 'ui/map-view.css']) { if (fs.existsSync(path.join(here, f))) copy(path.join(here, f), f); else noMap.push(f); }
 if (noMap.length) throw new Error('Not there, and the game needs it: ' + noMap.join(', ') + (noMap.includes('data/world-map.js') ? '. Bake the map with node play/game/make-world.js <seed>.' : '.'));

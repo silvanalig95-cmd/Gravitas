@@ -1185,4 +1185,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
       push, next, fits, fightOver, openFight, termsFor, pass });
     push = h.push; next = h.next; fits = h.fits; fightOver = h.fightOver; openFight = h.openFight; termsFor = h.termsFor; pass = h.pass;
     Object.assign(api, { fits, next }, h.api); } }
+// =====================================================================================================================================================
+// THE LEDGER (added block). What the traveller learned, where and when: S.map.log, and the six leaves that are read from it.
+// The rules are in ledger.js, what anybody knows at the start in data/ledger.js. Here the run hands over what those rules read, and lets them write down what
+// came of each step. Nothing in the game reads the log: without ledger.js the game plays as it did.
+// =====================================================================================================================================================
+{ const LG = typeof module !== 'undefined' && module.exports ? require('./ledger.js') : root.Ledger;
+  if (LG && LIVING) { const l = LG.attach({ D, Fight, api, LIVING, TROUBLES: api.TROUBLES, worldOf, errandWords, errandById, keepErrand, breakErrand }); keepErrand = l.keepErrand; breakErrand = l.breakErrand; Object.assign(api, l.api); } }
 })(typeof self !== 'undefined' ? self : this);

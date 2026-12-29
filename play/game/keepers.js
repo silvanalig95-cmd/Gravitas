@@ -236,6 +236,7 @@ function attach(E) {
   const staples = (S, site) => { if (!on(S)) return null; const o = siteKeepers(S, site); return { need: o.need.slice(), have: o.have.slice(), keepers: Object.fromEntries(Object.entries(o.picks).map(([sid, p]) => [sid, p.id])) }; };
   const menuOf = (S, site, sid) => on(S) && KD().KEPT[sid] && siteKeepers(S, site).picks[sid] ? comp(siteKeepers(S, site).picks[sid], sid) : null;
 
+  api.strangerNamed = (S, id) => { const d = strangerDef(id); return d ? strangerName(S, d) : null; };   // THE LEDGER (added line): the name of a stranger met before (ledger.js)
   return { push, shopSheet, offersOf, buy, next, fits, pickCard, fightOver, sight,
     api: { keepHook: null, NEWS_DAYS, keeperAt, menuOf, staples, weekOf, newsOf, townOffer, townDo, townSet, plainOf, landState } };
 }

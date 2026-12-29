@@ -385,7 +385,7 @@ News travels 3 days of road in a day and is no longer told when it is 40 days ol
 from within 10 days of road and a rumour from within 20; a town 18 and 36; a city 28 and 56. Further off nothing is heard: a place tells
 about 3 of the 9 troubles that are abroad at one time. Tidings are told
 in one block on the sheet of the town, the village or the inn (at most 4 lines, the new and the near first), and all of them stand in the
-Journal under Tidings, each with where and on what day it was learned. One symbol stands for each kind wherever it is named: a banner
+ledger under Tidings, each with where and on what day it was learned. One symbol stands for each kind wherever it is named: a banner
 (war), a bell (fever), a sickle (failed harvest), a pavilion (fair). The panel of the map says what a known trouble does in the land of
 the chosen site, and the legend names the four symbols.
 
@@ -448,6 +448,16 @@ and its place, and word of it goes 3 days of road in a day. `Run.renownView(S)` 
 **What the run keeps:** `S.map.hand = { ties, done, fame, seen, sold, pass, wait, told, joined, chall, shun }`, made when first needed. A save without it
 loads with none, and the save version stays 5.
 
+## The ledger (ledger.js, data/ledger.js, ui/ledger-view.js)
+
+What the player has learned, in six leaves; the design is `design/world/living/LEDGER.md`. Added by one marked block at the end of `run.js` (THE
+LEDGER), which lays `ledger.js` over the functions that change a run and writes down after each what is new. It decides nothing in the game.
+
+`Run.ledger`: `tidings(S)`, `realms(S)`, `people(S)`, `person(S, id)`, `places(S)`, `place(S, id)`, `near(S, id)`, `chart(S)`, `chronicle(S)`,
+`counts(S)`. Each returns plain data with its sentences made, and reads only: `ledger.test.js` holds every line against what the run truly
+knows. `sync(S)` writes the log. The log is `S.map.log`, a list of `[day, kind, ids]`; the kinds are listed at the head of `ledger.js`. A run saved
+without one gets it in `Run.tidy(S)`. **What is new in the game and may be learned belongs in the log only if nothing kept says it already.**
+
 ## What the run keeps (run.js)
 
 `S.map = { run, start, at, day, seen: { [siteId]: level }, done: { [siteId]: true }, grown (points of growth), won (fights), slept: { [siteId]: nights } }` with knowledge levels 0 unseen, 1 a site is there,
@@ -455,7 +465,7 @@ loads with none, and the save version stays 5.
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
 version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
-has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”. The rules own knowledge; the painter only draws what it is told.
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.

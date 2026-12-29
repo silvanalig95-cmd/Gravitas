@@ -41,6 +41,8 @@ for (const [id, at] of Object.entries(people)) add('figure', id, 'person', 'peop
 // Painted as the people one meets are: from the waist up. `standIn` is the picture the game shows in their place until theirs is painted.
 for (const k of (DATA.keepers || {}).KEEPERS || []) add('figure', k.pic, 'person', 'keepers', 'The ' + k.title, { line: k.line, trade: ((DATA.keepers.TRADES[k.sort] || {}).name) || k.sort, is: k.sex === 'w' ? 'a woman' : 'a man', twist: plain(k.twist), wants: plain(k.wants), standIn: k.stand ? 'figure/' + k.stand : undefined });
 for (const s of (DATA.strangers || {}).STRANGERS || []) add('figure', s.pic, 'person', 'strangers', 'The ' + s.title, { line: s.line, met: ['a stranger in a town, met by luck'], is: s.sex === 'w' ? 'a woman' : 'a man', offers: s.offer.label + ': ' + plain(s.offer.text).replace(/\n/g, ' / '), standIn: s.stand ? 'figure/' + s.stand : undefined });
+// ---- THE LEDGER (added line): the rulers of the realms, shown in the ledger (play/game/data/ledger.js). The Barrow King is an enemy and has his picture there.
+for (const r of require('../../../play/game/data/ledger.js').REALMS) if (r.ruler.pic) add('figure', r.ruler.pic, 'person', 'rulers', r.ruler.name, { line: r.ruler.line, realm: r.name, is: r.ruler.what, known: r.ruler.know.map(k => (k[0] ? k[0] + ' years ago: ' : '') + k[1]), standIn: r.ruler.stand ? 'figure/' + r.ruler.stand : undefined });
 // ---- the events ----
 for (const e of Object.values(DATA.events)) add('event', e.id, 'scene', 'events', e.name, { line: e.line, text: e.text, who: e.who ? 'figure/' + e.who : undefined, fits: e.fits, choices: (e.options || []).map(o => o.label) });
 // ---- the kinds of sites on the map (the signs of ui/map-view.js), and the full screens ----

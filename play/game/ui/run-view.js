@@ -806,6 +806,33 @@ function start(el, opts) {
   // ==================================================================================================================================================
   // end of THE HAND
   // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.
+  // The first leaf is the Journal as it was: ui.sheet stays 'journal', and the promises, their keys and the way on the map are those above. The other five are ui.sheet 'ledger'.
+  // Laid over planList(), planItem(), layPlan(), dropMap(), strip(), side(), over(), render() and act(), whose own lines stay as they are. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.LedgerView && R.ledger && root.MapView) { const LG = root.LedgerView.make({ R, S: () => S, ui, rv, esc, plural, favourVal, placePic }), here = () => LG.here() && !!R.world(S), fitted = () => K.fit(el, DESIGN);
+    { const list0 = planList; planList = (mode, P) => { const h = list0(mode, P); return mode === 'journal' && here() ? LG.list(h, P) : h; }; }
+    { const item0 = planItem; planItem = (x, mode) => item0(x, mode).replace('You can give it up in the journal, on the road.', 'You can give it up in the ledger, on the road.'); }
+    // the live map stands in the frame of the book, between the two panels, and shows at once where you are and what is chosen
+    { const lay0 = layPlan, drop0 = dropMap; dropMap = () => { drop0(); mapEl.classList.remove('mv-booked'); mapEl.style.top = mapEl.style.bottom = ''; };
+      layPlan = (mode, z) => { if (mode !== 'journal' || !here() || !mapView) { if (mapEl.style.top) { mapEl.classList.remove('mv-booked'); mapEl.style.top = mapEl.style.bottom = ''; } return lay0(mode, z); } const f = fitted(), B = LG.box(f, planRows(mode)); if (planKept && planKept.key === B.key) return;
+        const was = planKept, before = was ? was.before : { x: mapView.centre.x, y: mapView.centre.y, level: mapView.level }, W = R.world(S), pts = [S.map.at, ...B.sites].map(i => W.sites[i]), xs = pts.map(p => p.x), ys = pts.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        mapEl.classList.add('planned', 'mv-booked'); for (const [k, v] of [['left', B.l], ['right', B.r], ['top', B.t], ['bottom', B.b]]) mapEl.style[k] = v * f.z + 'px'; mapView.fit(); planKept = { key: B.key, before }; const m = mapEl.querySelector('.mv-map'), Z = mapView.levels; let lv = 0;
+        while (lv < Z.length - 1 && ((x1 - x0) * Z[lv] > m.clientWidth - 190 * f.z || (y1 - y0) * Z[lv] > m.clientHeight - 170 * f.z)) lv++; mapView.look((x0 + x1) / 2, (y0 + y1) / 2, lv); }; }
+    { const named = h => h.replace(/(data-do="journal"[^>]*>)Journal/, '$1Ledger'), strip0 = strip, side0 = side, over0 = over; strip = () => named(strip0()); side = () => named(side0()); over = () => here() ? LG.over(over0()) : over0(); }
+    { const plain = render; render = () => { if (fight) return plain(); const leaf = here() && ui.sheet === 'ledger' && !ui.fault, first = here() && planMode() === 'journal', was = rv.dataset.leaf || '', now = leaf ? LG.leafNow() : first ? 'tidings' : ''; if (leaf || first) LG.keep(); rv.dataset.leaf = now; rv.classList.toggle('ledgered', !!now);
+        if (leaf) { const f = fitted(); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`; if (S.over) plain(); else rv.className = 'rv onmap ledgered'; const h = LG.html(); if (S.over) { rv.insertAdjacentHTML('beforeend', h); rv.classList.add('ledgered'); } else rv.innerHTML = h; K.paint(rv); LG.after(was !== now); return; }
+        plain(); if (first) { const l = rv.querySelector('.rv-plan.list'), i = rv.querySelector('.rv-plan.item'); if (l) { const P = planRows('journal'), a = l.outerHTML, b = i ? i.outerHTML : ''; l.remove(); if (i) i.remove(); rv.insertAdjacentHTML('afterbegin', LG.tidings(P, a, b)); rv.classList.add('ledgered'); K.paint(rv); LG.after(was !== now); } } }; }
+    { const act0 = act; act = d => { if (!here() || fight || ui.moving || ui.fault) return act0(d); const r = LG.act(d === 'journal' && S.over ? 'ledger:chronicle' : d); if (!r) return act0(d); K.tip.hide(); if (r === 'map') { const id = +String(d).split(':')[1], s = R.world(S).sites[id]; ui.sheet = null; render(); if (mapView && s) mapView.look(s.x, s.y, Math.min(1, mapView.levels.length - 1)); return; } render(); }; }
+    // a key is heard here before the page hears it: the leaves are turned, and the lists gone through, on every leaf
+    root.addEventListener('keydown', e => { if (!rv.isConnected || fight || !here() || ui.fault || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) return; const d = LG.key(e); if (!d) return; e.stopImmediatePropagation(); e.preventDefault(); if (d !== 'none') act(d); }, true);
+    if (root.requestIdleCallback) root.requestIdleCallback(LG.load); else setTimeout(LG.load, 400);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE LEDGER
+  // ==================================================================================================================================================
   return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }
 

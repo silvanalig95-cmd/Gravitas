@@ -292,8 +292,8 @@ On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswa
 The rules are in `../troubles.js`, the numbers and words in `../data/troubles.js`, and `../MAP.md` ("The living land") says what they do. `living-view.js` draws all of it. `run-view.js` and `map-view.js` call into it from one marked block each; nothing here opens a sheet of its own.
 
 - **One symbol for each kind of trouble**, wherever it is named: a banner (war), a bell (fever), a sickle (failed harvest), a pavilion (fair). They are icons of the Kit (`t-war`, `t-fever`, `t-harvest`, `t-fair`; also `t-word` for tidings, `t-gate` for a shut gate, `t-site` for news of a site), drawn filled, in the colour of their kind (`--t-war`, `--t-fever`, `--t-dearth`, `--t-good`).
-- **Tidings on a sheet** (`LivingView.sheet`). A town, a village and an inn that stands alone carry one block, “Tidings heard here”, above their services: at most 4 lines (`Run.Troubles.lines`), the new and the near first, each with how far and how old. A rumour stands in italics and names no place. What comes next is not on the sheet: it is in the hover text of the line and in the Journal.
-- **The Journal** (`LivingView.journal`) has a section “Tidings” above “Favour”: every tiding, marked Rumour, Report or Seen, with where and on what day it was learned, and for a report or a sighting what comes next with its numbers.
+- **Tidings on a sheet** (`LivingView.sheet`). A town, a village and an inn that stands alone carry one block, “Tidings heard here”, above their services: at most 4 lines (`Run.Troubles.lines`), the new and the near first, each with how far and how old. A rumour stands in italics and names no place. What comes next is not on the sheet: it is in the hover text of the line and in the ledger.
+- **The Journal** (`LivingView.journal`; the leaf Tidings of the ledger has taken its place, see below) has a section “Tidings” above “Favour”: every tiding, marked Rumour, Report or Seen, with where and on what day it was learned, and for a report or a sighting what comes next with its numbers.
 - **A shut town** is a sheet of the usual kind (“What happened”) with the symbol of its trouble over the title. So is a town in ruins and a village left empty.
 - **The panel of the map** (`LivingView.describe`) adds one note for each trouble the player knows of in the land of the chosen site: its stage, what it does there, and what comes next. A land known to be one grade harder shows that grade, and “usually …” under it (`mapView.landNow`).
 - **Ink on the map** (`LivingView.ink`, called by the map after its own overlay as `view.ink(env)`): for every trouble known by report or by sight, a ring at each place it holds (spiked: a siege · dotted outer ring: a gate shut · dashed: fever, a fair · a cross: in ruins or empty · a banner: taken), a dashed road with an arrow for a host on the march, and one label with the symbol, the stage and how old the word is. Far out the label is the symbol alone. A rumour draws nothing.
@@ -313,6 +313,19 @@ The rules are in `../deeds.js`, the words and numbers in `../data/deeds.js`. `de
 - **Ties and loads** have their own sections on the character sheet; the ties also stand in the Journal.
 - **The map's panel** adds “What you could do there” for a town where a known trouble stands, and what a town paid for the loads you carry.
 - New symbols (`DeedsView.SYM`): `renown`, `load`, `tie`, `ld-grain`, `ld-physic`, `ld-arms`.
+
+## The ledger on the screens (ledger-view.js, ledger-view.css)
+
+The rules are in `../ledger.js`; the design is `design/world/living/LEDGER.md`. `run-view.js` calls into it from one marked block (THE LEDGER).
+
+- **Two sheets, one book.** The leaf Tidings is the Journal's own sheet (`ui.sheet = 'journal'`) in a new dress: the live map stands in the middle, held in
+  the book by the margins of the plan mode and marked `.mv-booked`. The other five are `ui.sheet = 'ledger'` with `ui.leaf`. Actions: `leaf:<name>`, `ledger:shut`,
+  `ledger:chronicle` (from the end of a run), `lgt:` a tiding, `lgr:` a realm, `lgp:` a person, `lgs:` a place, `lgv:whole|realm|land` the chart.
+- **Every leaf** has the same head (title, tabs, the way out) and one alignment to a field. A list has its rows in `[data-row]`: Up and Down go through them.
+  A day stands in a column of its own, the number in `--numf`; your own deeds are gold, a rumour is in italics.
+- **The chart** is one canvas (`.lg-cv`). The two pictures of `img/chart/` are unpacked in idle time after a run is shown, so that the first opening is quick.
+  Ground is drawn, cut to the lands you have been in (`maskOf`, soft at its edge), then the roads you know, your road, signs, names (none on another), and the frame.
+- **Portraits:** `portrait(o)`. A person without a picture has the arms of the realm.
 
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 

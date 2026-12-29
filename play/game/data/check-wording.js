@@ -1,6 +1,6 @@
 // Gravitas — the wording checker. Reads the built game data and lists every rules text that breaks ../WORDING.md.
 //   node play/game/data/build.js && node play/game/data/check-wording.js [group ...] [--warn] [--all]
-// Groups: cards (your cards), foecards (enemy cards), foes, schools, heroes, places, services, gear, followers, traits, terms, events, keywords.
+// Groups: cards (your cards), foecards (enemy cards), foes, schools, heroes, places, services, gear, followers, traits, terms, events, keywords, ledger.
 // A fault is a rule broken for certain. A warning (--warn) is a place to look at: a pronoun that may mean the enemy, a word the rules avoid.
 // It prints at most 40 lines a group unless --all is given, and exits with 1 if there is any fault.
 'use strict';
@@ -57,6 +57,11 @@ if (DATA.keepers) { const K = DATA.keepers, texts = l => o => l(o).filter(Boolea
 // ---- THE HAND (added block): what a load does in a fight, and what a tie holds you to (data/deeds.js). The lines of the deeds are built by the rules: deeds.test.js reads them as they are shown ----
 if (DATA.deeds) { each('deeds', Object.entries(DATA.deeds.LOADS), ['fight']); each('deeds', Object.entries(DATA.deeds.TIES), ['holds']); }
 // ---- end of THE HAND ----
+// ---- THE LEDGER (added block): what anybody knows, and the words the ledger is written in (data/ledger.js) ----
+{ const L = require('./ledger.js'), know = o => (o.know || []).map((k, i) => ['know[' + i + ']', k[1]]);
+  each('ledger', L.REALMS.map(r => [r.name, r]), ['say']); each('ledger', L.REALMS.flatMap(r => [r.ruler, ...r.folk]).map(p => [p.name, p]), ['what', 'line', know]); each('ledger', L.QUARRELS.map(q => [q.over, q]), ['line']);
+  each('ledger', L.PAST.map(p => [p[0] + ' years ago', p]), [1]); each('ledger', [['DID', L.DID]], Object.keys(L.DID)); }
+// ---- end of THE LEDGER ----
 // ---- the report ----
 let faults = 0; for (const group of Object.keys(out).sort()) { if (only.length && !only.includes(group)) continue; const L = out[group].filter(x => WARN || x.kind === 'fault'), f = out[group].filter(x => x.kind === 'fault').length, w = out[group].length - f; faults += f;
   console.log(`\n${group}: ${f} faults, ${w} warnings`); for (const x of ALL ? L : L.slice(0, 40)) console.log(`  ${x.kind === 'fault' ? 'FAULT' : 'look '} ${x.where}: ${x.msg}`); if (!ALL && L.length > 40) console.log(`  … and ${L.length - 40} more (--all shows them)`); }

@@ -12,6 +12,10 @@
 // CHART_WIDTH=2700 makes a smaller sheet (everything is drawn to scale), CHART_DEBUG=1 lists every name that found no room, CHART_BOXES=1 draws
 // the boxes the lettering was held against. Each run prints how many names were set and how many left out, and the result of the last check.
 //
+// CHART_LEDGER=1 makes the two pictures the game's ledger is drawn from (ui/ledger-view.js), for the leaf Chart: chart-ground.webp, the same chart
+// without its roads, signs and lettering, because a run may not see a place it has not learned of; and chart-marks.webp, the ornaments alone on
+// nothing (the frame, the title, the rose, the ships). They go to play/game/img/chart unless a folder is given, 3600 wide unless CHART_WIDTH says so.
+//
 // What is on the chart: the realms with their rulers and their borders, the lands, the cities, towns and villages, the seats of the lords, the
 // passes, ferries and bridges that have a name, the great roads and the roads (no tracks and no paths), the rivers and lakes. No lettering lies
 // on other lettering: what finds no room is moved, and where that does not help the least important name is left out. Nothing on it is a name
@@ -19,7 +23,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const GAME = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', '..', 'play', 'game')), OUT = path.resolve(process.argv[3] || __dirname);
+const GAME = path.resolve(process.argv[2] || path.join(__dirname, '..', '..', '..', 'play', 'game')), LEDGER = !!process.env.CHART_LEDGER, OUT = path.resolve(process.argv[3] || (LEDGER ? path.join(GAME, 'img', 'chart') : __dirname));
 const NEED = ['world.js', 'data/world-map.js', 'ui/map-roads.js', 'ui/map-view.js'];
 const FONTS = [['Cinzel', 400, 'normal', 'cinzel-400.woff2'], ['Cinzel', 600, 'normal', 'cinzel-600.woff2'], ['Spectral', 400, 'normal', 'spectral-400.woff2'], ['Spectral', 400, 'italic', 'spectral-400i.woff2'],
   ['Spectral', 600, 'normal', 'spectral-600.woff2'], ['Cormorant Garamond', 700, 'normal', 'cormorant-garamond-700.woff2']];
@@ -66,7 +70,7 @@ async function chart(o) {
   const t0 = performance.now(), GR = MapView.ground(G, { ppc: ppc * u, q: (o.q || 1.5) * u, box: [BX0, BY0, BX0 + cw, BY0 + ch], bare: true }), P = GR.P, C = G.cells; say('ground', Math.round(performance.now() - t0), 'ms, points to a cell', ppc);
   const cellAt = (x, y) => clamp(Math.floor(CY(y)), 0, G.h - 1) * G.w + clamp(Math.floor(CX(x)), 0, G.w - 1);   // the cell under a point of the sheet
 
-  const cv = sheet(SW * u, SH * u), ctx = cv.getContext('2d', { alpha: false }); ctx.imageSmoothingQuality = 'high';
+  const cv = sheet(SW * u, SH * u), ctx = cv.getContext('2d', { alpha: !!o.ledger }); ctx.imageSmoothingQuality = 'high';
   const SHEET = (g = ctx) => g.setTransform(u, 0, 0, u, 0, 0), WORLD = (g = ctx) => g.setTransform(ppc * u, 0, 0, ppc * u, (mx0 - BX0 * ppc) * u, (my0 - BY0 * ppc) * u);
   // ---- the colours: the game's own (ui/map-view.js, ui/map-roads.js) ----
   const PLATE = '#090b0e', PALE = '#efdcae', LINE = '#e2cc98', BRONZE = '#9c7a44', GOLD = '#c9a467', BONE = '#ece0c2', SLATE = '#a9bfdc', WATERINK = 'rgba(150,182,208,.9)', FOE = '#dc9280', HALO = 'rgba(8,10,13,.8)';
@@ -118,7 +122,7 @@ async function chart(o) {
 
   // ---------------------------------------------------------------------------------------------------------------- the roads
   const ROADS = P.net.roads, trace = (g, r) => { const p = r.p; g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); };
-  { WORLD(); const p = v => v / ppc; ctx.lineJoin = ctx.lineCap = 'round'; const of = f => { const q = new Path2D(); for (const r of ROADS) if (f(r)) trace(q, r); return q; };
+  if (!o.ledger) { WORLD(); const p = v => v / ppc; ctx.lineJoin = ctx.lineCap = 'round'; const of = f => { const q = new Path2D(); for (const r of ROADS) if (f(r)) trace(q, r); return q; };
     const lesser = of(r => r.cls === 1 && r.kind !== 'ferry'), great = of(r => r.cls === 0 && r.kind !== 'ferry'), ferry = of(r => r.kind === 'ferry' && r.cls <= 3);
     ctx.strokeStyle = 'rgba(7,9,12,.5)'; ctx.lineWidth = p(4.2); ctx.stroke(lesser); ctx.strokeStyle = 'rgba(226,204,152,.86)'; ctx.lineWidth = p(1.8); ctx.stroke(lesser);
     ctx.strokeStyle = 'rgba(7,9,12,.62)'; ctx.lineWidth = p(7.4); ctx.stroke(great); ctx.strokeStyle = BRONZE; ctx.lineWidth = p(4.8); ctx.stroke(great); ctx.strokeStyle = PALE; ctx.lineWidth = p(2); ctx.stroke(great);
@@ -275,11 +279,13 @@ async function chart(o) {
     for (const nr of [...longest.values()].sort((a, b) => b.len - a.len)) { const px = 15.5, font = F.ital(px), ln = alongLine(sheetLine(nr.p), cap1(nr.name), font, px, px * .14, 1, 1.1) || alongLine(sheetLine(nr.p), cap1(nr.name), font, px, px * .14, -1, 1.1); tally('road', !!ln); if (ln) put('road', ln, () => drawLine(ln, 'rgba(226,196,138,.92)', 'rgba(8,10,13,.74)', px * .27)); } }
 
   // ---------------------------------------------------------------------------------------------------------------- now it is drawn: lettering of the ground, signs, names
+  if (!o.ledger) {
   ctx.save(); mapClip(); SHEET();
   for (const l of LETTERED) if (l.kind === 'realm' || l.kind === 'land') l.draw();
   for (const p of PLACES.slice().sort((a, b) => a.y - b.y)) { ctx.save(); ctx.translate(p.x, p.y); if (p.ang) { let a = p.ang; ctx.rotate(a); } SIGN[p.key].draw(ctx, p.cap ? tintOf(p.cap) : null); ctx.restore(); }
   for (const l of LETTERED) if (l.kind !== 'realm' && l.kind !== 'land') l.draw();
   ctx.restore();
+  } else { self.GROUND = sheet(cv.width, cv.height); self.GROUND.getContext('2d').drawImage(cv, 0, 0); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }   // for the ledger: the ground is put by, and the ornaments go on an empty sheet
 
   // ---------------------------------------------------------------------------------------------------------------- the ornaments
   SHEET();
@@ -349,8 +355,9 @@ async function chart(o) {
   { const { x, y, w, h } = TITLE, cx2 = x + w / 2; tablet(x, y, w, h);
     const g = ctx.createLinearGradient(0, y + 110, 0, y + 232); g.addColorStop(0, '#f3e3b6'); g.addColorStop(1, '#c9a467'); centred('GRAVITAS', F.cinzel(114, 400), 28, cx2, y + 212, g);
     const yr = y + 262; rule(cx2 - 300, yr, cx2 - 22, yr, 'rgba(201,164,103,.8)', 1.4); rule(cx2 + 22, yr, cx2 + 300, yr, 'rgba(201,164,103,.8)', 1.4); ctx.fillStyle = GOLD; ctx.beginPath(); ctx.moveTo(cx2, yr - 9); ctx.lineTo(cx2 + 9, yr); ctx.lineTo(cx2, yr + 9); ctx.lineTo(cx2 - 9, yr); ctx.closePath(); ctx.fill();
-    centred('A chart of the continent,', F.ital(40), .6, cx2, y + 330, 'rgba(236,224,194,.92)'); centred(`its ${inWords(G.realms.length)} realms, their roads and towns`, F.ital(40), .6, cx2, y + 382, 'rgba(236,224,194,.92)'); }
-  { const { x, y, w, h } = LEGEND, cx2 = x + w / 2; tablet(x, y, w, h); centred('THE SIGNS', F.cinzel(34, 600), 9, cx2, y + 74, PALE); rule(x + 60, y + 98, x + w - 60, y + 98, 'rgba(201,164,103,.7)', 1.2);
+    if (o.ledger) { centred('A chart of the continent,', F.ital(56), .6, cx2, y + 338, 'rgba(236,224,194,.92)'); centred('inked where you have been', F.ital(56), .6, cx2, y + 402, 'rgba(236,224,194,.92)'); } else {
+    centred('A chart of the continent,', F.ital(40), .6, cx2, y + 330, 'rgba(236,224,194,.92)'); centred(`its ${inWords(G.realms.length)} realms, their roads and towns`, F.ital(40), .6, cx2, y + 382, 'rgba(236,224,194,.92)'); } }
+  if (!o.ledger) { const { x, y, w, h } = LEGEND, cx2 = x + w / 2; tablet(x, y, w, h); centred('THE SIGNS', F.cinzel(34, 600), 9, cx2, y + 74, PALE); rule(x + 60, y + 98, x + w - 60, y + 98, 'rgba(201,164,103,.7)', 1.2);
     const word = (k, plain) => { const s = MapView.SIGN && MapView.SIGN[k] && MapView.SIGN[k][0]; return s ? cap1(String(s).replace(/^(a|an|the)\s+/i, '')) : plain; }, way = (k, plain) => (MapView.WAY && MapView.WAY[k]) || plain;
     const rows = [['city', word('city', 'City')], ['town', word('town', 'Town')], ['village', word('village', 'Village')], ['cap', 'Chief seat of a realm'], ['lord', word('lord', 'Lord’s seat')], ['pass', word('pass', 'Pass')], ['ferry', word('ferry', 'Ferry')], ['bridge', word('bridge', 'Bridge')], ['great', way('great', 'Great road')], ['road', way('road', 'Road')], ['realm', 'Border of a realm'], ['land', 'Border of a land']].slice(0, ROWS);
     let ry = y + 112 + 22.5; const sx = x + 106, tx = x + 180; ctx.lineCap = 'round';
@@ -376,6 +383,7 @@ async function chart(o) {
     check.crossed = crossed.size; check.cut = cut.size; check.onSign = onSign.size; }
 
   self.CHART = cv; self.SMALL = (wide => { const c2 = sheet(wide, cv.height * wide / cv.width), g = c2.getContext('2d'); g.imageSmoothingQuality = 'high'; let src = cv; while (src.width / 2 > wide) { const t = sheet(src.width / 2, src.height / 2), tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.drawImage(src, 0, 0, t.width, t.height); src = t; } g.drawImage(src, 0, 0, c2.width, c2.height); return c2; })(o.preview);
+  if (o.ledger) { const webp = async (c, q) => new Uint8Array(await (await new Promise(done => c.toBlob(done, 'image/webp', q))).arrayBuffer()); self.FILES = { ground: await webp(self.GROUND, .8), marks: await webp(cv, .86) }; return { size: [cv.width, cv.height], count, check, log, bytes: { ground: self.FILES.ground.length, marks: self.FILES.marks.length }, ms: Math.round(performance.now() - t0) }; }
   const bytes = async c => new Uint8Array(await (await new Promise(done => c.toBlob(done, 'image/png'))).arrayBuffer()); self.FILES = { chart: await bytes(self.CHART), preview: await bytes(self.SMALL) };
   return { size: [cv.width, cv.height], count, check, log, bytes: { chart: self.FILES.chart.length, preview: self.FILES.preview.length }, ms: Math.round(performance.now() - t0) };
 }
@@ -402,17 +410,17 @@ function repack(png) { const zlib = require('zlib'); try {
 
 (async () => {
   for (const f of NEED.concat(FONTS.map(v => 'ui/fonts/' + v[3]))) if (!fs.existsSync(path.join(GAME, f))) { console.error(`Not there: ${path.join(GAME, f)}\nGive the folder of the game (play/game) or of a packed build as the first argument.`); process.exit(1); }
-  const started = Date.now(), width = +process.env.CHART_WIDTH || 5400;
+  const started = Date.now(), width = +process.env.CHART_WIDTH || (LEDGER ? 3600 : 5400);
   const face = FONTS.map(([family, weight, style, file]) => `@font-face { font-family: '${family}'; font-weight: ${weight}; font-style: ${style}; src: url(data:font/woff2;base64,${fs.readFileSync(path.join(GAME, 'ui', 'fonts', file)).toString('base64')}) format('woff2'); }`).join('\n');
   const browser = await chromium.launch(), page = await browser.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e.stack || e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
   try {
     await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${face}\nbody { margin: 0; background: #090b0e; }</style></head><body>${FONTS.map(([family, weight, style]) => `<span style="font-family:'${family}';font-weight:${weight};font-style:${style}">a1</span>`).join('')}</body></html>`);
     for (const f of NEED) await page.addScriptTag({ path: path.join(GAME, f) });
-    const res = await page.evaluate(`(${chart})(${JSON.stringify({ width, preview: Math.min(2560, width), ppc: +process.env.CHART_PPC || 0, q: +process.env.CHART_Q || 0, shiftX: +process.env.CHART_SHIFT_X || 0, shiftY: +process.env.CHART_SHIFT_Y || 0, boxes: !!process.env.CHART_BOXES })})`);
+    const res = await page.evaluate(`(${chart})(${JSON.stringify({ width, preview: Math.min(2560, width), ppc: +process.env.CHART_PPC || 0, q: +process.env.CHART_Q || 0, shiftX: +process.env.CHART_SHIFT_X || 0, shiftY: +process.env.CHART_SHIFT_Y || 0, boxes: !!process.env.CHART_BOXES, ledger: LEDGER })})`);
     fs.mkdirSync(OUT, { recursive: true });
-    for (const [key, file] of [['chart', 'chart.png'], ['preview', 'chart-preview.png']]) { const parts = [], STEP = 6 << 20; for (let at = 0; at < res.bytes[key]; at += STEP) parts.push(Buffer.from(await page.evaluate(([k, a, b]) => { const v = self.FILES[k].subarray(a, b); let s = ''; for (let i = 0; i < v.length; i += 32768) s += String.fromCharCode.apply(null, v.subarray(i, i + 32768)); return btoa(s); }, [key, at, Math.min(res.bytes[key], at + STEP)]), 'base64'));
-      const png = repack(Buffer.concat(parts)); fs.writeFileSync(path.join(OUT, file), png); console.log(`${path.join(OUT, file)}  ${key === 'chart' ? res.size.join(' by ') : 'preview'}  ${(png.length / 1048576).toFixed(1)} MB`); }
+    for (const [key, file] of LEDGER ? [['ground', 'chart-ground.webp'], ['marks', 'chart-marks.webp']] : [['chart', 'chart.png'], ['preview', 'chart-preview.png']]) { const parts = [], STEP = 6 << 20; for (let at = 0; at < res.bytes[key]; at += STEP) parts.push(Buffer.from(await page.evaluate(([k, a, b]) => { const v = self.FILES[k].subarray(a, b); let s = ''; for (let i = 0; i < v.length; i += 32768) s += String.fromCharCode.apply(null, v.subarray(i, i + 32768)); return btoa(s); }, [key, at, Math.min(res.bytes[key], at + STEP)]), 'base64'));
+      const png = LEDGER ? Buffer.concat(parts) : repack(Buffer.concat(parts)); fs.writeFileSync(path.join(OUT, file), png); console.log(`${path.join(OUT, file)}  ${key === "preview" ? "preview" : res.size.join(" by ")}  ${(png.length / 1048576).toFixed(1)} MB`); }
     console.log(`check: ${res.check.crossed} names cross another name or an ornament, ${res.check.cut} are cut by the frame, ${res.check.onSign} names of realms touch a sign`);
     console.log('lettered (left out): ' + Object.keys(res.count).map(k => `${k} ${res.count[k][0]} (${res.count[k][1]})`).join(', '));
     if (process.env.CHART_DEBUG) console.log(res.log.join('\n'));

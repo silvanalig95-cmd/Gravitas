@@ -25,6 +25,7 @@ says how work is done here, what is built, what is open, and in which order it i
 | The map | `world.js`, `roads.js`, `land.js`, `make-world.js` | `data/world-map.js` | `ui/map-view.js`, `ui/map-roads.js` | `MAP.md`, `ROADS-NOTES.md` |
 | The living land: wars, fevers, failed harvests, fairs, tidings, who takes an emptied site, the enemy that ran | `troubles.js` | `data/troubles.js` | `ui/living-view.js` | `MAP.md`, `design/world/living/LIVING.md` |
 | Your hand in a trouble: deeds, loads, ties, Renown | `deeds.js` | `data/deeds.js`, `design/cards/hand.js` | `ui/deeds-view.js` | `MAP.md`, `design/world/living/DEEDS.md` |
+| The ledger (key J): tidings and promises, realms, people, places, the chart, the chronicle; only what the player has learned | `ledger.js` (`S.map.log`) | `data/ledger.js`; the chart's pictures in `img/chart/` (`CHART_LEDGER=1 node design/world/maps/make-chart.js`, anew when the map changes) | `ui/ledger-view.js`, block THE LEDGER in `ui/run-view.js` | `MAP.md`, `design/world/living/LEDGER.md` |
 | Keepers, the week, a town's day, strangers | `keepers.js` | `data/keepers.js`, `data/days.js`, `data/strangers.js` | block KEEPERS in `ui/run-view.js` | `design/world/living/KEEPERS.md` |
 | The Gauntlet: fights and drafting without the map | `gauntlet.js` | as the run | `ui/gauntlet-view.js` | `design/gauntlet/GAUNTLET.md` |
 
@@ -33,7 +34,7 @@ The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalo
 A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute), then `data/build.js` again.
 
 **Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
-`gauntlet` (each `.test.js`); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two
+`gauntlet`, `ledger` (each `.test.js`; `ledger` with a folder also opens every leaf on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two
 fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 
@@ -43,8 +44,8 @@ merges.
 
 ## Open, in this order
 
-1. **The living map, step 3 and later** (approved): the ledger; people on the road and rival wanderers; how you travel, leads, and who is after you; a land at
-   peace, realms that act, followers with work, work in camp, holdings. Not to be built: a year of seasons, and anything kept between runs.
+1. **The living map, step 4 and later** (approved): people on the road and rival wanderers; how you travel, leads, and who is after you; a land at peace, realms
+   that act, followers with work, work in camp, holdings. Not to be built: a year of seasons, and anything kept between runs. The ledger (step 3) is built: `LEDGER.md`.
 2. **Waiting for the designer's verdict after play:** the enemies' plans, the Gauntlet's scarcity, the round played card by card (a switch in the menu), and the deeds,
    loads, ties, and Renown of the living map (`DEEDS.md`; its open questions: fairs and sieges are rare, *Take their coin* is offered in nearly every war town, high Renown is seldom reached).
 3. **The playable on the web,** and the leftovers of the lore.

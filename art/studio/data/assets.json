@@ -20437,6 +20437,127 @@
    }
   },
   {
+   "id": "figure/ruler-tavian",
+   "class": "person",
+   "group": "rulers",
+   "name": "King Tavian II",
+   "facts": {
+    "line": "He has been crowned once. He is still waiting for the other one.",
+    "realm": "the Kingdom of Sevar",
+    "is": "King of Sevar. Fifty-eight and childless.",
+    "known": [
+     "15 years ago: Claims the high throne through King Ormund’s sister, and goes to war on borrowed money.",
+     "11 years ago: Loses his northern march at Sable Lea.",
+     "His heir by law is his brother Tavrel, who raids his coast.",
+     "Sold the tolls of one road to four men. All four collect."
+    ],
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/ruler-council",
+   "class": "person",
+   "group": "rulers",
+   "name": "The Council of Valosse",
+   "facts": {
+    "line": "They lent to three kings so that no one of them would win.",
+    "realm": "the League of Valosse",
+    "is": "Twelve aldermen, and twelve locks on one door.",
+    "known": [
+     "15 years ago: Lends three kings the money for their war.",
+     "6 years ago: Fights the Bishop over the tithe, at Cross Mead and Sable Mead.",
+     "3 years ago: Stops lending. The war stops with it.",
+     "Keeps the crown of Hendreth in its strong-room, in pawn."
+    ],
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/ruler-kelda",
+   "class": "person",
+   "group": "rulers",
+   "name": "Countess Kelda",
+   "facts": {
+    "line": "She pays her garrison before she eats. Lately she eats late.",
+    "realm": "the Varsk March",
+    "is": "Holds the March. A widow for eleven years.",
+    "known": [
+     "11 years ago: Her husband, Earl Hargund, is killed at Sable Lea and sent home without his head.",
+     "Her son Odrek is a hostage at Dorvel.",
+     "Called a levy for forty days. It is on day two hundred."
+    ],
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/ruler-sigeric",
+   "class": "person",
+   "group": "rulers",
+   "name": "King Sigeric the Younger",
+   "facts": {
+    "line": "He has his father’s sword. It has been shortened.",
+    "realm": "the Realm of Aldricmark",
+    "is": "King of Aldricmark. Fourteen years old.",
+    "known": [
+     "4 years ago: His father, Sigeric the Elder, is killed at the ford because he would not wait for his horse.",
+     "Claims the high throne by blood from Aldric, the first high king.",
+     "His mother Wynflaed signs for him."
+    ],
+    "standIn": "figure/squire"
+   }
+  },
+  {
+   "id": "figure/ruler-carveth",
+   "class": "person",
+   "group": "rulers",
+   "name": "King Carveth the Silent",
+   "facts": {
+    "line": "He has not spoken for eight years. His steward has not stopped.",
+    "realm": "the Kingdom of Hendreth",
+    "is": "King of Hendreth. Put out of the Church, with his whole realm.",
+    "known": [
+     "9 years ago: His miners dig the silver out from under Saint Hild’s abbey. It falls in at matins, with the choir in it.",
+     "8 years ago: Marches on the Bishop’s mine on Saint Orran’s day, when no blood may be shed.",
+     "8 years ago: Is put out of the Church, and vows not to speak until he is forgiven.",
+     "His crown is in pawn at Valosse."
+    ]
+   }
+  },
+  {
+   "id": "figure/ruler-domran",
+   "class": "person",
+   "group": "rulers",
+   "name": "Prince-Bishop Domran",
+   "facts": {
+    "line": "He forgives nothing that he can still charge for.",
+    "realm": "the See of Thessane",
+    "is": "Holds the See. The only bishop left with an army.",
+    "known": [
+     "19 years ago: Sends an army and the six hundred knights of the Vigil against the Barrow King. It is still there.",
+     "8 years ago: Puts King Carveth and all of Hendreth out of the Church.",
+     "6 years ago: Fights the League over the tithe.",
+     "Sells burials and pardons to pay his soldiers."
+    ]
+   }
+  },
+  {
+   "id": "figure/ruler-tavrel",
+   "class": "person",
+   "group": "rulers",
+   "name": "Sea-king Tavrel",
+   "facts": {
+    "line": "Their father left Tavian the kingdom and Tavrel a ship. He has more ships now.",
+    "realm": "the Reaver Coast",
+    "is": "King Tavian’s younger brother, and his heir by law.",
+    "known": [
+     "Takes a toll at Fen Crossing. They hanged the toll-keeper and kept the toll.",
+     "2 years ago: Eleven of his ships freeze into the Arn, with Jarl Thrand.",
+     "Promised every crew land. Some have stopped waiting for it."
+    ],
+    "standIn": "figure/reaver-chief"
+   }
+  },
+  {
    "id": "event/terms-from-the-one-who-ran",
    "class": "scene",
    "group": "events",
