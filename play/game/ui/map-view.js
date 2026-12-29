@@ -309,8 +309,8 @@ function scatter(P, ppc, q, tx, ty, u, css) { const W = P.W, B = P.B, C = W.cell
       if (kind) S.push([y, kind, x, r1, o]); }
   S.sort((a, b) => a[0] - b[0]); return S; }
 
-// one tile of the ground: 512 dots square, at ppc dots to a cell. q is the dots to a CSS pixel.
-function paintGround(P, ppc, q, tx, ty) { const W = P.W, B = P.B, C = W.cells, c = sheet(TILE, TILE), g = c.getContext('2d'), x0 = tx * TILE / ppc, y0 = ty * TILE / ppc, span = TILE / ppc, U = P.U, css = ppc / q * U, u = q * clamp(4.4 + css * .112, 4.8, 12);   // css: dots of the screen to a stretch of 1 / 2.4 of the way between two sites
+// one tile of the ground: 512 dots square, at ppc dots to a cell. q is the dots to a CSS pixel. bare: without the borders and the names of the waters (only ground() asks for that).
+function paintGround(P, ppc, q, tx, ty, bare) { const W = P.W, B = P.B, C = W.cells, c = sheet(TILE, TILE), g = c.getContext('2d'), x0 = tx * TILE / ppc, y0 = ty * TILE / ppc, span = TILE / ppc, U = P.U, css = ppc / q * U, u = q * clamp(4.4 + css * .112, 4.8, 12);   // css: dots of the screen to a stretch of 1 / 2.4 of the way between two sites
   const T = P.stat, world = () => g.setTransform(ppc, 0, 0, ppc, -x0 * ppc, -y0 * ppc), dots = () => g.setTransform(1, 0, 0, 1, 0, 0), px = v => v * q / ppc, hit = (b, m) => b[2] >= x0 - m && b[0] <= x0 + span + m && b[3] >= y0 - m && b[1] <= y0 + span + m;
   g.fillStyle = '#0f151d'; g.fillRect(0, 0, TILE, TILE); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.lineJoin = g.lineCap = 'round';
   world(); g.drawImage(P.seaWash, 0, 0, W.w, W.h);
@@ -323,8 +323,8 @@ function paintGround(P, ppc, q, tx, ty) { const W = P.W, B = P.B, C = W.cells, c
   g.save(); g.clip(P.landPath, 'evenodd'); g.strokeStyle = 'rgba(8,10,13,.2)'; g.lineWidth = px(css > 30 ? 12 : 7); g.stroke(P.landPath); g.strokeStyle = 'rgba(8,10,13,.22)'; g.lineWidth = px(css > 30 ? 5 : 3); g.stroke(P.landPath); g.restore();
   g.strokeStyle = 'rgba(220,192,134,.86)'; g.lineWidth = px(css > 30 ? 1.3 : 1.1); g.stroke(P.landPath);
   // borders of lands (hardly seen) and of realms (a fine line of dashes and dots: a dotted line is a path)
-  g.save(); g.clip(P.landPath, 'evenodd'); if (css > 14) { g.strokeStyle = 'rgba(236,214,160,.13)'; g.lineWidth = px(1); g.setLineDash([px(3), px(4)]); g.lineCap = 'butt'; g.stroke(P.landBorder); g.lineCap = 'round'; }
-  g.strokeStyle = 'rgba(10,12,15,.5)'; g.lineWidth = px(css > 30 ? 3.4 : 2.6); g.setLineDash(W.roads ? (css > 30 ? [px(8), px(5), 0, px(5)] : [px(6), px(4), 0, px(4)]) : [0, px(css > 30 ? 5.2 : 4)]); g.stroke(P.realmPath); g.strokeStyle = W.roads ? 'rgba(240,222,176,.7)' : 'rgba(240,222,176,.8)'; g.lineWidth = px(css > 30 ? (W.roads ? 1.5 : 1.8) : (W.roads ? 1.3 : 1.4)); g.stroke(P.realmPath); g.setLineDash([]); g.restore();
+  if (!bare) { g.save(); g.clip(P.landPath, 'evenodd'); if (css > 14) { g.strokeStyle = 'rgba(236,214,160,.13)'; g.lineWidth = px(1); g.setLineDash([px(3), px(4)]); g.lineCap = 'butt'; g.stroke(P.landBorder); g.lineCap = 'round'; }
+  g.strokeStyle = 'rgba(10,12,15,.5)'; g.lineWidth = px(css > 30 ? 3.4 : 2.6); g.setLineDash(W.roads ? (css > 30 ? [px(8), px(5), 0, px(5)] : [px(6), px(4), 0, px(4)]) : [0, px(css > 30 ? 5.2 : 4)]); g.stroke(P.realmPath); g.strokeStyle = W.roads ? 'rgba(240,222,176,.7)' : 'rgba(240,222,176,.8)'; g.lineWidth = px(css > 30 ? (W.roads ? 1.5 : 1.8) : (W.roads ? 1.3 : 1.4)); g.stroke(P.realmPath); g.setLineDash([]); g.restore(); }
   // rivers widen downstream; lakes
   const rf = clamp(Math.pow(css / 68, .5), .4, 1.1), RW = [1.4, 2.6, 4.6];
   for (const pass of [0, 1]) for (const r of P.rivers) { if (!hit(r.box, 1) || (css < 12 && r.width < 2)) continue; const wd = RW[r.width - 1] * rf, n = r.L.length, tot = r.L[n - 1] || 1; g.strokeStyle = pass ? '#5b7d98' : 'rgba(8,11,15,.5)';
@@ -346,7 +346,7 @@ function paintGround(P, ppc, q, tx, ty) { const W = P.W, B = P.B, C = W.cells, c
   for (const s of S) SIGNS[s[1]](g, X(s[2]), Y(s[0]), u, s[3], s[4]);
 
   // the names of rivers and lakes, in the hand of the map
-  if (css >= 26) { const fs = q * clamp(css * .17, 9.5, 12.5), out = [0, 0, 0]; g.font = `italic 400 ${fs}px Spectral, Georgia, serif`; g.textBaseline = 'middle'; g.textAlign = 'center'; g.lineJoin = 'round';
+  if (css >= 26 && !bare) { const fs = q * clamp(css * .17, 9.5, 12.5), out = [0, 0, 0]; g.font = `italic 400 ${fs}px Spectral, Georgia, serif`; g.textBaseline = 'middle'; g.textAlign = 'center'; g.lineJoin = 'round';
     const put = (ch, x, y, a) => { g.save(); g.translate(x, y); g.rotate(a); g.strokeStyle = 'rgba(9,12,16,.7)'; g.lineWidth = fs * .26; g.strokeText(ch, 0, 0); g.fillStyle = 'rgba(150,182,208,.86)'; g.fillText(ch, 0, 0); g.restore(); };
     for (const r of P.named.values()) { if (!hit(r.box, 2)) continue; const tot = r.L[r.L.length - 1] * ppc, gap = fs * .16, ws = [...r.name].map(ch => g.measureText(ch).width + gap), tw = ws.reduce((a, b) => a + b, 0); if (tw > tot * .9) continue;
       const mid = along(r.p, r.L, tot / ppc / 2, out), flip = Math.cos(mid[2]) < 0; let d = (tot - tw) / 2; const chars = [...r.name]; for (let k = 0; k < chars.length; k++) { const kk = flip ? chars.length - 1 - k : k, at = along(r.p, r.L, (d + ws[kk] / 2) / ppc, out), nx = -Math.sin(at[2]), ny = Math.cos(at[2]), side = flip ? 1 : -1; put(chars[kk], X(at[0]) + nx * side * fs * .78, Y(at[1]) + ny * side * fs * .78, at[2] + (flip ? Math.PI : 0)); d += ws[kk]; } }
@@ -370,6 +370,15 @@ function paintDark(P, ppc, q, tx, ty, shores) { const c = sheet(TILE, TILE), g =
   const u = q * clamp(4.4 + css * .112, 4.8, 12), S = scatter(P, ppc, q, tx, ty, u, css).filter(s => s[1] !== 'wave'); if (S.length) { const t = sheet(TILE, TILE), tg = t.getContext('2d'); tg.lineJoin = tg.lineCap = 'round'; for (const s of S) SIGNS[s[1]](tg, (s[2] - x0) * ppc, (s[0] - y0) * ppc, u, s[3], s[4]);
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'luminosity'; g.globalAlpha = .3; g.drawImage(t, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
   world(); g.strokeStyle = 'rgba(201,164,103,.4)'; g.lineWidth = px(1); g.stroke(P.landPath); return c; }
+
+// The ground of a world in one piece, for a chart that is made outside the game (design/world/maps/make-chart.js): all of it lit, nobody on it, and no site,
+// no way and no name. Nothing in the game calls it. o: { ppc: dots to a cell, q: how many dots wide a line of 1 is, box: [x0, y0, x1, y1] in cells, which may
+// reach beyond the world (open sea lies there), bare: true leaves the borders and the names of the waters to the caller, biomes, sea }.
+// Gives { canvas, P: what prepare() made of the world (the coast, the waters, the borders, the roads), ppc, q, x0, y0: the dot of the world at the corner of the canvas }.
+function ground(W, o) { o = o || {}; const cfg = { biomes: o.biomes || (root.World && root.World.BIOMES) || BIOMES, sea: o.sea != null ? o.sea : (root.World && typeof root.World.SEA === 'number' ? root.World.SEA : null) }, P = prepare(W, cfg);
+  const ppc = o.ppc || 8, q = o.q || 1, b = o.box || [0, 0, W.w, W.h], x0 = Math.round(b[0] * ppc), y0 = Math.round(b[1] * ppc), c = sheet(Math.round(b[2] * ppc) - x0, Math.round(b[3] * ppc) - y0), g = c.getContext('2d');
+  for (let ty = Math.floor(y0 / TILE); ty * TILE < y0 + c.height; ty++) for (let tx = Math.floor(x0 / TILE); tx * TILE < x0 + c.width; tx++) g.drawImage(paintGround(P, ppc, q, tx, ty, !!o.bare), tx * TILE - x0, ty * TILE - y0);
+  return { canvas: c, P, ppc, q, x0, y0 }; }
 
 // ============ the screen ============
 function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World && root.World.BIOMES) || BIOMES, sea: o.sea != null ? o.sea : (root.World && typeof root.World.SEA === 'number' ? root.World.SEA : null) }, P = prepare(W, cfg);
@@ -713,6 +722,6 @@ function mount(el, o) { const W = o.W, cfg = { biomes: o.biomes || (root.World &
   if (document.fonts && document.fonts.load) Promise.all(['600 12px Cinzel', '400 12px Cinzel', 'italic 400 12px Spectral'].map(f => document.fonts.load(f))).then(() => { if (dead) return; for (const k of [...tiles.keys()]) if (k[0] !== 'd') tiles.delete(k); redraw(); }, () => {});   // the names of rivers and lakes are in the ground: paint it again in the right hand
   return view; }
 
-const api = { mount, GLYPH, SIGN, DANGER, PRIZE, WAY, tools: { chaikin, lengths, along } };   // tools: for world.test.js, which holds the lines of ui/map-roads.js against the world
+const api = { mount, ground, GLYPH, SIGN, DANGER, PRIZE, WAY, tools: { chaikin, lengths, along } };   // tools: for world.test.js, which holds the lines of ui/map-roads.js against the world
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MapView = api;
 })(typeof self !== 'undefined' ? self : this);
