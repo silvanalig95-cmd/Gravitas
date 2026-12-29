@@ -127,7 +127,8 @@ function mount(el, S, opts) {
   const mid = () => L.XC;
   const GRD = a => `.gv-sum .tk.${a === 'me' ? 'grd' : 'fgrd'}`;   // where a fighter's Guard stands: your token at your end of the round's sum, the enemy's at the enemy's end
   const centre = (sel, fb) => { const n = q(sel); if (!n) return fb; const r = rect(n); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; };
-  const at = { fig: a => a === 'me' ? { k: 'me', x: L.me.x + L.me.w / 2, y: L.me.y + L.me.h * .36 } : { k: 'foe', x: L.foe.x + L.foe.w / 2, y: L.foe.y + L.foe.h * .36 },
+  // What happens to a fighter shows beside the picture, on the side of the battlefield. Nothing is ever drawn, tinted, or written within a picture (the user's rule).
+  const at = { fig: a => a === 'me' ? { k: 'me', side: 'l', x: L.me.x + L.me.w + 20, y: L.me.y + L.me.h * .3 } : { k: 'foe', side: 'r', x: L.foe.x - 20, y: L.foe.y + L.foe.h * .3 },
     sh: a => { const p = centre(GRD(a), { x: L.XC + (a === 'me' ? -200 : 200), y: L.sum.y + 35 }); return { k: 'sh' + a, x: p.x, y: p.y - 30 }; },   // a fighter's Guard: its token in the round's sum
     effort: () => ({ k: 'eff', x: L.effort.cx, y: L.effort.y - 22 }), nerve: () => ({ k: 'nrv', x: L.acts.x + L.acts.w / 2, y: L.acts.y + 96 }), cards: () => ({ k: 'fc', x: L.XC, y: L.cards.top + 60 }), mid: () => ({ k: 'mid', x: L.XC, y: Math.round(Math.min(L.htop - 96, L.sum.y + 150)) }), hand: () => ({ k: 'hand', x: L.XC, y: L.htop - 64 }) };
 
@@ -618,7 +619,6 @@ function mount(el, S, opts) {
     main.innerHTML = topHtml() + termsHtml() + meHtml() + foeHtml() + fdeckHtml() + foeCardsHtml(V.noFoe) + sumHtml() + effortHtml() + pilesHtml() + playedHtml() + handHtml(V.hand) + actsHtml() + askHtml();
     fitMarks(q('.gv-me .marks')); fitMarks(q('.gv-foe .marks')); const law = q('.gv-terms'); if (law && law.offsetTop + law.offsetHeight > L.me.y - 6) swap('.gv-terms', termsHtml(true));
     for (const nm of qa('.gv-side .t-name')) if (nm.scrollWidth > nm.clientWidth + 1) { nm.style.letterSpacing = '.06em'; nm.style.fontSize = Math.max(11.5, Math.floor(155 * nm.clientWidth / nm.scrollWidth) / 10) + 'px'; }   // a name longer than its place is set smaller
-    if (F.done === 'dead') fallen('me'); else if (F.done === 'slain') fallen('foe');
     renderOver(); }
   function updSide(a) { const v = V[a], box = q(a === 'me' ? '.gv-me' : '.gv-foe'); if (!box) return; const p = clamp(100 * v.body / Math.max(1, v.max), 0, 100) + '%', b = box.querySelector('.bar'), mk = box.querySelector('.marks');
     b.querySelector('i').style.width = p; b.querySelector('s').style.width = p; box.querySelector('.bnum').textContent = `${Math.max(0, v.body)} / ${v.max}`; mk.innerHTML = marksHtml(a, v); fitMarks(mk);
@@ -628,14 +628,9 @@ function mount(el, S, opts) {
   const swap = (sel, html) => { const n = q(sel); if (n) n.outerHTML = html; else if (html) main.insertAdjacentHTML('beforeend', html); };
   const updPiles = () => { for (const n of qa('.gv-draw, .gv-disc, .gv-deckn')) n.remove(); main.insertAdjacentHTML('beforeend', pilesHtml()); };
   function bump(sel, n) { const el = q(sel); if (!el) return; const fig = sel.includes('gv-fig'); el.classList.remove('bump', 'hurt');
-    if (fig) { el.style.setProperty('--amp', clamp(4 + (n || 4) * .9, 5, 17).toFixed(1) + 'px'); el.style.setProperty('--red', clamp(.45 + (n || 4) * .06, .5, 1).toFixed(2)); }   // a blow jolts the figure by more, and reddens it more, the more Health it costs
+    if (fig) el.style.setProperty('--amp', clamp(4 + (n || 4) * .9, 5, 17).toFixed(1) + 'px');   // a blow jolts the picture in its frame by more, the more Health it costs
     void el.offsetWidth; el.classList.add(fig ? 'hurt' : 'bump');
-    if (fig) { clearTimeout(el.hurtT); el.hurtT = setTimeout(() => el.classList.remove('hurt'), 420); } }   // the mark of a blow is taken off again: left on, a redrawn figure would light up red once more
-  // Guard takes a blow: a steel line lights inside the frame of the figure and fades (a still shadow: only its opacity moves)
-  function block(who) { if (st.fast || (st.run && st.run.skip)) return; const el = q('.gv-fig-' + who); if (!el) return; el.classList.remove('blk'); void el.offsetWidth; el.classList.add('blk'); }
-  // A fallen figure in its frame: a colourless copy of the picture, drawn once by the kit, lies over it under a dark veil. Nothing is filtered.
-  function fallen(who) { const fig = q(`.gv-fig-${who} .kit-fig.final`); if (!fig || fig.querySelector('.fx-fallen')) return; const cv = fig.querySelector('canvas.kit-pix'); if (!cv) return;
-    const c2 = cv.cloneNode(false), veil = doc.createElement('i'); c2.classList.add('fx-fallen'); c2.dataset.tone = 'x'; veil.className = 'fx-veil fx-fallen'; fig.appendChild(c2); fig.appendChild(veil); }
+    if (fig) { clearTimeout(el.hurtT); el.hurtT = setTimeout(() => el.classList.remove('hurt'), 420); } }   // taken off again: left on, a redrawn figure would jolt once more
   function layHand() { const F = S.fight, H = handX(F.hand.length), box = q('.gv-hand'); if (box) box.style.cssText = handVars(H);
     qa('.slot').forEach(n => { const i = F.hand.findIndex(k => k.uid === +n.dataset.uid); if (i < 0) n.remove(); else { n.style.left = H.xs[i] + 'px'; n.style.zIndex = i + 1; } }); return H; }
 
@@ -655,19 +650,19 @@ function mount(el, S, opts) {
     fx.querySelectorAll('.fly:not(.late), .ring').forEach(n => n.remove()); st.run = null; st.busy = false; gv.classList.remove('busy', 'turning'); K.tip.off = false; if (gv.isConnected) render();
     const go = st.next; st.next = null; if (go && gv.isConnected && !S.fight.done && !S.fight.ask && !st.over && !st.paused) go(); }
   // a number or a word that lifts off a place on the screen
-  function pop(html, cls, p, opt) { if (st.fast || (st.run && st.run.skip)) return; opt = opt || {}; const n = st.pops[p.k] = (st.pops[p.k] || 0) + 1, d = doc.createElement('div'); d.className = 'pop ' + cls; d.innerHTML = html; d.style.left = p.x + 'px'; d.style.top = p.y + ((n - 1) % 4) * 32 + 'px'; fx.appendChild(d);
+  function pop(html, cls, p, opt) { if (st.fast || (st.run && st.run.skip)) return; opt = opt || {}; const n = st.pops[p.k] = (st.pops[p.k] || 0) + 1, d = doc.createElement('div'); d.className = 'pop ' + cls + (p.side ? ' ' + p.side : ''); d.innerHTML = html; d.style.left = p.x + 'px'; d.style.top = p.y + ((n - 1) % 4) * 32 + 'px'; fx.appendChild(d);
     const rise = opt.rise || 60, a = d.animate([{ transform: 'translateY(12px) scale(.6)', opacity: 0 }, { transform: 'translateY(-6px) scale(1.14)', opacity: 1, offset: .15 }, { transform: `translateY(${-rise * .55}px) scale(1)`, opacity: 1, offset: .7 }, { transform: `translateY(${-rise}px) scale(1)`, opacity: 0 }], { duration: opt.ms || 1050, easing: 'ease-out' });
     st.live.add(a); a.onfinish = a.oncancel = () => { d.remove(); st.live.delete(a); st.pops[p.k]--; }; }
   function ring(p) { if (st.fast || (st.run && st.run.skip)) return; const d = doc.createElement('div'); d.className = 'ring'; d.style.left = p.x + 'px'; d.style.top = p.y + 30 + 'px'; fx.appendChild(d); const a = d.animate([{ transform: 'scale(.5)', opacity: .9 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 380, easing: 'ease-out' }); st.live.add(a); a.onfinish = a.oncancel = () => { d.remove(); st.live.delete(a); }; }
   // Something that goes from one place on the table to another: a blow as a streak, anything else as a small token with its sign.
-  const midOf = n => { const r = rect(n); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; }, figAt = a => ({ x: L[a].x + L[a].w / 2, y: L[a].y + L[a].h * .42 }), shAt = a => { const p = at.sh(a); return { x: p.x, y: p.y + 30 }; };
+  const midOf = n => { const r = rect(n); return { x: r.x + r.w / 2, y: r.y + r.h / 2 }; }, figAt = a => ({ x: a === 'me' ? L.me.x + L.me.w + 54 : L.foe.x - 54, y: L[a].y + L[a].h * .42 }), shAt = a => { const p = at.sh(a); return { x: p.x, y: p.y + 30 }; };
   function shot(R, from, to, html, cls, ms) { if (st.fast || R.skip || !from || !to) return Promise.resolve(); const d = doc.createElement('div'), rot = cls === 'blow' ? ` rotate(${Math.atan2(to.y - from.y, to.x - from.x).toFixed(3)}rad)` : ''; d.className = 'shot ' + cls; d.innerHTML = html || ''; fx.appendChild(d);
     return R.run(d, [{ transform: `translate(${from.x}px, ${from.y}px)${rot} scale(.6)`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: `translate(${to.x}px, ${to.y}px)${rot} scale(1)`, opacity: 1 }], { duration: ms || 140, easing: 'ease-in' }).then(() => d.remove()); }
   // the colour of its kind passes over a card that acts
   function flash(n, type) { if (!n || st.fast || (st.run && st.run.skip)) return; const d = doc.createElement('i'); d.className = 'fc-flash'; d.style.background = KC[type] || KC.trick; n.appendChild(d);
     const a = d.animate([{ opacity: 0 }, { opacity: .5, offset: .3 }, { opacity: 0 }], { duration: 320, easing: 'ease-out' }); st.live.add(a); a.onfinish = a.oncancel = () => { d.remove(); st.live.delete(a); }; }
   // What a card does to a fighter is drawn over the fighter's picture (fight-fx.js). Nothing waits for it: it goes on while the next card is played.
-  const strokes = root.FightFx && !still ? root.FightFx.make({ doc, layer: fx, icon: K.icon, box: who => { const f = L && L[who]; return f ? { x: f.x, y: f.y, w: f.w, h: f.h } : null; } }) : null;
+  const strokes = root.FightFx && root.FightFx.field && !still ? root.FightFx.make({ doc, layer: fx, icon: K.icon, box: who => { const f = L && L[who]; return f ? { x: f.x, y: f.y, w: f.w, h: f.h } : null; } }) : null;
   function stroke(style, who, q) { if (!strokes || st.fast || (st.run && st.run.skip)) return; strokes.play(style, who, q); }
   // what an enemy's card sends to the one it changes, and where it lands (1: on the shield, 0: on the figure)
   const LOSE_STROKE = { hex: 'curse', bleed: 'bleed', counter: 'cut', doom: 'doom', punish: 'cut', line: 'thrust' };   // Health lost to something other than a blow
@@ -731,7 +726,7 @@ function mount(el, S, opts) {
         if (fcard && e.who === 'foe') { R.anim(q('.gv-fig-foe'), [{ translate: '0 0' }, { translate: '-26px 0', offset: .4 }, { translate: '0 0' }], { duration: 230, easing: 'ease-out', fill: 'none' }); await shot(R, midOf(fcard), figAt(t), '', 'blow', 120 * (c.q || 1)); }
         else if (c.card) { R.anim(c.card, [{ translate: '0 0' }, { translate: e.who === 'me' ? '34px -8px' : '-44px 16px' }, { translate: '0 0' }], { duration: 200, easing: 'ease-out', fill: 'none' }); shot(R, midOf(c.card), figAt(t), '', 'blow', 95); await wait(60); }
         stroke(c.card ? styleOf(c.def) : c.hint || 'cut', t, blow);
-        if (e.guard) { V[t].guard -= e.guard; ring(at.sh(t)); pop(`${ic('guard')}${sg(-e.guard)}`, 'grd', at.sh(t), { rise: 44 }); bump(GRD(t)); block(t); } if (!e.n) pop('No damage', 'word', at.fig(t), { rise: 36 }); else if (e.guard && !e.body) pop('Blocked', 'word blk', at.fig(t), { rise: 36 });
+        if (e.guard) { V[t].guard -= e.guard; ring(at.sh(t)); pop(`${ic('guard')}${sg(-e.guard)}`, 'grd', at.sh(t), { rise: 44 }); bump(GRD(t)); } if (!e.n) pop('No damage', 'word', at.fig(t), { rise: 36 }); else if (e.guard && !e.body) pop('Blocked', 'word blk', at.fig(t), { rise: 36 });
         updSide(t); await wait((e.body ? 50 : 150) - (c.card && !fcard ? 50 : 0)); break; }
       case 'lose': { const w = e.why, lab = LOSS[w]; V[e.who].body -= e.n; if (e.who === 'foe') V.foe.lostNow += e.n;
         // a card of the enemy that answers your attack shows that it does
@@ -758,7 +753,7 @@ function mount(el, S, opts) {
       case 'spoiled': { swap('.gv-foecards', foeCardsHtml(false)); const n = qa('.fc').find(x => { const k = S.fight.foe.shown.find(s => s.uid === +x.dataset.fuid); return k && k.id === e.id && k.gone; }); if (n) { const r = rect(n); pop(X.def(e.id).until ? 'Stopped' : 'Spoiled', 'word fine', { k: 'sp', x: r.x + CW / 2, y: r.y + 70 }, { rise: 40 }); } await wait(170); break; }
       case 'gone': case 'mended': layHand(); pop(e.t === 'gone' ? 'Set aside' : 'Removed from your deck', 'word fine', at.hand(), { rise: 36 }); await wait(100); break;
       case 'oathbroken': if (!c.oath) { c.oath = true; pop('Your Oaths are broken', 'word bad', at.fig('me'), { rise: 44 }); await R.wait(160); } break;
-      case 'burden': { V.discard++; const B = X.CARDS[e.id]; if (B) { const p = fcard ? Object.assign({ k: 'bd' }, midOf(fcard)) : at.fig('me'), g = carrier(K.card({ id: e.id }, S, { tips: false }), { x: p.x - CW * .2, y: p.y - CH * .2, s: .4 }); pop(K.esc(B.name), 'word bad', p, { rise: 34 });
+      case 'burden': { V.discard++; const B = X.CARDS[e.id]; if (B) { const p = fcard ? Object.assign({ k: 'bd' }, midOf(fcard)) : { k: 'bd', x: at.fig('me').x + 90, y: at.fig('me').y }, g = carrier(K.card({ id: e.id }, S, { tips: false }), { x: p.x - CW * .2, y: p.y - CH * .2, s: .4 }); pop(K.esc(B.name), 'word bad', p, { rise: 34 });
           R.anim(g, [{ transform: tf({ x: p.x - CW * .2, y: p.y - CH * .2, s: .4 }), opacity: 0 }, { transform: tf({ x: p.x - CW * .2, y: p.y - CH * .2 - 14, s: .4 }), opacity: 1, offset: .25 }, { transform: tf(pileSpot('.gv-disc', .25)), opacity: .2 }], { duration: 520 }).then(() => { g.remove(); updPiles(); bump('.gv-disc'); }); } await wait(230); break; }
       case 'draw': { V.draw = Math.max(0, V.draw - 1); const F = S.fight, i = F.hand.findIndex(k => k.uid === e.uid); if (i < 0) break; if (!V.hand.includes(e.uid)) V.hand.push(e.uid); const H = layHand(), box = q('.gv-hand'), tmp = doc.createElement('div'); tmp.innerHTML = slotHtml(F.hand[i], i, H);
         const slot = tmp.firstElementChild, next = qa('.slot').find(n => F.hand.findIndex(k => k.uid === +n.dataset.uid) > i); box.insertBefore(slot, next || null); const from = pileSpot('.gv-draw', .25), dx = from.x + CW * .125 - (H.xs[i] + H.w / 2), dy = from.y + CH * .25 - (L.hand.y + CH);
@@ -780,7 +775,7 @@ function mount(el, S, opts) {
   // a run of events that needs no card of its own: the start of a round, a new hand
   async function deal(R, ev) { const list = ev.slice(), r = list.findIndex(e => e.t === 'reveal'); let a = r; while (a > 0 && list[a - 1].t === 'guard' && list[a - 1].who === 'foe') a--; if (r > a) list.splice(a, 0, list.splice(r, 1)[0]);   // the enemy's cards are shown before their Guard stands
     const c = { R, actor: 'me', card: null, deal: true }; for (const e of list) { if (e.t === 'end') break; await step(e, c); } if (c.drew) await R.wait(160); }
-  async function fall(R, how) { const who = how === 'dead' ? 'me' : how === 'yield' ? null : 'foe'; if (who) { const n = q('.gv-fig-' + who), dies = how === 'slain' || how === 'dead'; if (n) { if (dies) { fallen(who); void n.offsetWidth; } n.classList.add(dies ? 'down' : 'fled'); } } await R.wait(who ? 560 : 120); }
+  async function fall(R, how) { const who = how === 'dead' ? 'me' : how === 'yield' ? null : 'foe'; if (who) { const n = q('.gv-fig-' + who), dies = how === 'slain' || how === 'dead'; if (n) { n.classList.add(dies ? 'down' : 'fled'); } } await R.wait(who ? 560 : 120); }
   const fxOf = Kd => JSON.stringify(Kd.fx || []);
   function note(ev) { let fresh = false; for (const e of ev) { if (e.t === 'burden' && e.id === 'wound' && e.lasting) st.wounds++;
       if (e.t === 'spoiled') { const c = S.fight.foe.shown.find(k => k.id === e.id && k.gone && !st.spoiled[k.uid]); if (c) st.spoiled[c.uid] = true; }
