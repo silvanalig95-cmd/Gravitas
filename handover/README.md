@@ -49,10 +49,7 @@ Written down as they came, so that any model can continue. Visual work first, be
   the small sites are laid anew by a step at bake time.
 - **7, in work.** Two jobs: the port of about 200 designed cards and 5 characters (its own git worktree under `.claude/worktrees`, merge by hand: mind the two
   blocks before "write" in `data/build.js`), and the design of new schools, card kinds and mechanics (`design/cards/next/`, a pitch for the designer first).
-- **All art in the Studio, in work.** `make-assets.js` lists 793 pictures. 399 had no prompt; they are being written into new files in
-  `art/studio/data/prompts/` (`cards-foe-*.json`, `cards-trophies.json`, `events.json`, `people.json`, `sites.json`, `screens.json`). After them: show event
-  scenes, sites and full screens in the game (`Kit.picture('event', id)` and so on), which the web playable can hold now
-  (pictures lie in its picture store, see the top of this file).
+- **All art in the Studio.** `make-assets.js` lists 949 pictures (2026-12-29), and every one has a prompt (`node art/studio/data/check-prompts.js`: 949 written, 0 missing, 0 faults; the 151 newer cards are in `prompts/cards-heavy.json`, `cards-curse.json`, `cards-nerve.json`, `cards-bleed.json`, `cards-fear.json`, `cards-company.json`, `cards-tempo.json`, `cards-mythic.json`). The Studio is at 0.4.1 (search by name across all groups, paint from a result row). 436 pictures are painted. Still to do in the game: show event scenes, people, sites and full screens (`Kit.picture('event', id)` and so on); the places job builds that. The web playable holds these pictures already (pictures lie in its picture store, see the top of this file).
 
 Further requests of that evening:
 
