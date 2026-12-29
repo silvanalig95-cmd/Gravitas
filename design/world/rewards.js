@@ -218,7 +218,7 @@ gear('misericord', 'Misericord', 'hand', 1, 16, 'stiletto', 'Mercy, in the old s
   'Adds Mercy Stroke to your deck.', 'A finishing stroke for an enemy already failing.',
   { s: 'spoils shop', r: 'body', m: 'card ender', k: 'blade',
     cards: [card('g_mercy', 'Mercy Stroke', 'attack', 1, 0, 'Deal 5. An enemy with no Guard and 12 Health or less is slain.', 'Deal 5. An enemy with no Guard and 16 Health or less is slain. Held.', { s: 'atk', k: 'held' })] });
-gear('barrow-blade', 'Barrow Blade', 'hand', 1, 22, 'arming-sword', 'Green with a rust that is not rust.',
+gear('barrow-blade', 'Barrow Blade', 'hand', 1, 22, 'arming-sword', 'Out of a mound in the Cold Graves. Green with a rust that is not rust.',
   'Your attacks deal 2 more, and 4 more to the Dead. When you enter a holy place, lose 1 Nerve.', 'A grave-blade: the Dead feel it. So does consecrated ground.',
   { f: 'ruin under uncanny', s: 'venture boss', r: 'nature place', m: 'number cost', k: 'blade' });
 gear('sergeants-halberd', 'Sergeant’s Halberd', 'hand', 1, 20, 'halberd', 'Three tools on one pole, and a use for each.',
@@ -232,7 +232,7 @@ gear('long-spear', 'Long Spear', 'hand', 1, 18, 'spear', 'Twice the reach, half 
   'Counter on an enemy’s move costs you 2 less Health for each attack. In the first round the enemy’s attack loses 3.', 'Keeps a dangerous enemy at the far end.',
   { f: 'war hold wild', s: 'spoils shop', r: 'keyword intent', m: 'ward number' });
 
-gear('headsmans-axe', 'The Headsman’s Axe', 'hand', 3, 80, 'great-axe', 'It was never meant for anyone who could move.',
+gear('headsmans-axe', 'The Headsman’s Axe', 'hand', 3, 80, 'great-axe', 'The Headsman of Stagbridge’s. It was never meant for anyone who could move.',
   'Takes both hands. Your attacks count double toward Spoil. When you spoil a move, you have 1 more Effort next round. Your guard cards block 2 less.', 'Built to stop a wind-up dead. Poor at anything else.',
   { f: 'town hold war', d: 'mid', s: 'boss', from: 'The Headsman', r: 'keyword intent', m: 'rule trigger cost', two: true });
 gear('arbalest', 'Arbalest', 'hand', 2, 42, 'crossbow', 'A winch, a hook, and a long minute of your life.',
@@ -244,19 +244,19 @@ gear('hand-gonne', 'Hand Gonne', 'hand', 2, 44, null, 'An iron pot on a stick. T
   { f: 'war hold town', d: 'late', s: 'shop boss', r: 'keyword nature', m: 'card cost', k: 'shot noise fire',
     cards: [card('g_give_fire', 'Give Fire', 'attack', 2, 2, 'Once in a fight. Deal 14, through Guard and Armour, and the enemy gains 5 Fear. One time in four it only smokes: the Fear lands, the shot does not.', 'Once in a fight. Deal 14, through Guard and Armour, and the enemy gains 5 Fear. In the first round it never fails.', { s: 'atk', k: 'spent fear armour', chance: true })],
     n: 'The one powder weapon in the list. It is crude, unreliable, and loud, and should stay that way.' });
-gear('sword-of-the-order', 'Sword of the Order', 'hand', 2, 40, 'arming-sword', 'The order is gone. The sword has not been told.',
+gear('sword-of-the-order', 'Sword of the Order', 'hand', 2, 40, 'arming-sword', 'The Vigil ended at Hoar Field. The sword has not been told.',
   'Your Oath cards deal 3 more and block 3 more. If you play a Foul card, the blade breaks and is gone.', 'Makes a sworn deck stronger, and will not survive one dishonest blow.',
   { f: 'holy hold ruin', d: 'mid', s: 'boss quest door', r: 'keyword', m: 'number cost', k: 'knight blade' });
 gear('flagellants-flail', 'Flagellant’s Flail', 'hand', 2, 38, 'flail', 'It has only ever been used on one man at a time.',
   'Your attacks deal 4 more. At the end of each round, lose 2 Health for each attack card Unplayed in your hand.', 'A great deal more from every blow, and a price for every blow withheld.',
   { f: 'holy outcast', s: 'spoils door', r: 'keyword type', m: 'number cost', k: 'penitent' });
-gear('night-mothers-distaff', 'The Night Mother’s Distaff', 'hand', 3, 80, 'hex-staff', 'She spins. Nobody asks what from.',
+gear('night-mothers-distaff', 'The Night Mother’s Distaff', 'hand', 3, 80, 'hex-staff', 'She spins after dark. At Grimham nobody else does, and nobody asks what from.',
   'At the end of each round the enemy gains 2 Hex for each burden in your hand. Your attacks deal 2 less.', 'Your burdens become their curse. A poor thing to hit with.',
   { f: 'uncanny outcast', d: 'mid', s: 'boss', from: 'The Night Mother', r: 'burden', m: 'trigger burden cost', k: 'witch', best: true });
-gear('sword-of-justice', 'Sword of Justice', 'hand', 3, 85, 'greatsword', 'Blunt at the tip. It was never made to thrust.',
+gear('sword-of-justice', 'Sword of Justice', 'hand', 3, 85, 'greatsword', 'Carried before the assize at Stagbridge, blunt at the tip. It was never made to thrust.',
   'Takes both hands. Any attack of yours that lands on an enemy at or below a third of its maximum Health slays it. Your attacks that cost 0 deal nothing. Nobody it slays pays a ransom.', 'Ends a failing enemy at a stroke. No use for quick work, and it takes no prisoners.',
   { f: 'town hold', d: 'late', s: 'boss', r: 'body ending deck', m: 'ender cost', k: 'lawman', two: true });
-gear('even-hand', 'Even-Hand', 'hand', 4, null, 'arming-sword', 'The Justiciar’s sword. It has never struck first, and never failed to answer.',
+gear('even-hand', 'Even-Hand', 'hand', 4, null, 'arming-sword', 'Swithun the Justiciar’s sword. It has never struck first, and never failed to answer.',
   'Any attack card may be played as a guard for the same number, and any guard card as an attack. You cannot play a card as an attack in a round where the enemy shows no attack.', 'Every blow is a shield and every shield a blow. It only answers; it never begins.',
   { d: 'late', s: 'quest', r: 'type intent', m: 'rule cost', k: 'lawman blade', q: 'the-justiciars-circuit', best: true,
     n: 'Mythic. It doubles the worth of every attack and guard in the deck, and takes away every round the enemy spends winding up, cursing, or calling. Spoil builds cannot use it; counter-fighters become something else.' });
@@ -391,7 +391,7 @@ gear('thorn-jack', 'Thorn Jack', 'body', 2, 38, 'gambeson', 'Quilted with blackt
 gear('winding-sheet', 'Winding Sheet', 'body', 2, 40, 'cloak', 'It was cut for somebody. They may want it back.',
   'Dread cannot join your deck. The Dead take you for their own: they do nothing in the first round. No leech will treat you, and your Presence counts 1 lower for how many followers you may keep.', 'Nothing frightens you, and the Dead hesitate. The living keep their distance.',
   { f: 'ruin under uncanny', d: 'mid', s: 'venture boss', r: 'burden nature follower', m: 'ward cost', k: 'dead', alt: 'back' });
-gear('the-hollow-mail', 'The Hollow Mail', 'body', 3, null, 'mail-shirt', 'The Hollow King wore it. When they opened it, that was all there was.',
+gear('the-hollow-mail', 'The Hollow Mail', 'body', 3, null, 'mail-shirt', 'King Ormund’s mail. When they opened it at High Hall to bury him, that was all there was.',
   'You cannot be Wounded. Each time you would be, your maximum Health falls by 1 instead, for good. It cannot be taken off.', 'No Wound will ever touch you again. Something else is taken each time, and it does not come off.',
   { d: 'late', s: 'boss', from: 'The Hollow King', r: 'burden body', m: 'rule convert cost', best: true,
     n: 'Legendary. The deck stays clean for the rest of the run and the body slot is closed for the rest of the run. About one point of maximum Health a hard fight: a slow death in place of a cluttered one.' });
@@ -432,7 +432,7 @@ gear('deserters-boots', 'Deserter’s Boots', 'feet', 2, 38, 'boots', 'Very litt
 gear('hare-skin-shoes', 'Hare-Skin Shoes', 'feet', 2, 40, null, 'A hare runs fastest the first hundred paces. Then it is a meal.',
   'You have 2 more Effort in the first round of every fight and 1 less in the second.', 'A furious first round and a winded second.',
   { f: 'wild uncanny', s: 'door venture', r: 'deck', m: 'rule cost' });
-gear('the-restless-boots', 'The Restless Boots', 'feet', 3, null, 'boots', 'Cut from the last man of the Black Pilgrimage. He was still walking.',
+gear('the-restless-boots', 'The Restless Boots', 'feet', 3, null, 'boots', 'Cut from the last man of the Black Pilgrimage, on the Way of Ashes. He was still walking.',
   'Five roads are offered, not three: the two extra lie farther off and are one danger higher. Every place loses its last place to go before the way out. They cannot be taken off while you have Nerve left.', 'The whole country lies open to you, and you cannot stay anywhere long.',
   { d: 'late', s: 'boss', from: 'The Black Pilgrimage', r: 'road nerve', m: 'road cost',
     n: 'Legendary. More choice of place and less of each place: fewer doors and services per fight, so it starves a run that lives on shops and feeds one that lives on spoils and quests.' });
@@ -463,7 +463,7 @@ gear('marked-ring', 'Marked Ring', 'charm', 1, 20, 'rune-ring', 'Three marks. No
 gear('hag-stone', 'Hag-Stone', 'charm', 1, 16, 'amulet', 'A stone with a hole worn through. Look, and regret it.',
   'At the roads, choose one road whose enemy is only hinted: it is shown plainly.', 'See what waits at one gate before you choose.',
   { f: 'wild water uncanny', s: 'door venture', r: 'road', m: 'sight', k: 'witch' });
-gear('saints-finger', 'Saint’s Finger', 'charm', 1, 18, 'finger-bone', 'There are eleven of these in the diocese. All genuine.',
+gear('saints-finger', 'Saint’s Finger', 'charm', 1, 18, 'finger-bone', 'There are eleven of Saint Wystan’s fingers in the See alone. All genuine.',
   'Your first Litany card in each fight counts one Litany as already said. Any shrine will take it for 15 coin or a blessing.', 'Starts your prayers one step along. A shrine will pay for it.',
   { f: 'holy', s: 'door venture spoils', r: 'keyword', m: 'number trade', k: 'holy' });
 gear('plague-censer', 'Plague Censer', 'charm', 1, 18, 'censer', 'Rue, wormwood, and whatever else was in the pot.',
@@ -498,7 +498,7 @@ gear('hand-of-glory', 'Hand of Glory', 'charm', 2, 42, 'candle', 'A hanged man�
 gear('saints-reliquary', 'Saint’s Reliquary', 'charm', 2, 40, 'reliquary', 'Silver-gilt, with a window. Whatever is behind it has gone brown.',
   'After any fight you end without killing (the enemy broke or yielded), heal 5. Every holy place asks for it at the gate: refuse, and its services are closed to you for the stay.', 'Mercy heals you. Every shrine thinks it belongs on their altar.',
   { f: 'holy ruin', d: 'mid', s: 'venture boss quest', r: 'ending place', m: 'ender convert hunted', k: 'holy' });
-gear('torc-of-the-ring-giver', 'Torc of the Ring-Giver', 'charm', 3, 80, 'torc', 'A lord gives rings. That is what a lord is.',
+gear('torc-of-the-ring-giver', 'Torc of the Ring-Giver', 'charm', 3, 80, 'torc', 'Jarl Beorn gave rings while he had them. This is what he kept for himself.',
   'You may keep 1 more follower. At each gate every follower expects a gift of 3 coin beyond wages; one who gets none plays their cards at 1 more Effort for the stay.', 'A larger company, and a company that expects to be kept.',
   { f: 'war water hold', d: 'mid', s: 'boss', from: 'The Jarl and His Hearth-Men', r: 'follower coin', m: 'rule trade cost' });
 gear('night-mothers-tooth', 'The Night Mother’s Tooth', 'charm', 2, 38, 'tooth-charm', 'She has others.',
@@ -510,7 +510,7 @@ gear('lodestone', 'Lodestone', 'charm', 2, 42, 'amulet', 'It points at what you 
 gear('straw-crown', 'Straw Crown', 'charm', 2, 38, 'crown', 'The harvest king wears it for a day. Then the harvest is brought in.',
   'Your Presence counts 2 higher. At the gates of town and hold places the enemy is one level higher: somebody always wants to be the one who knocked it off.', 'People follow a crown, even this one. People also aim at it.',
   { f: 'town outcast wild', s: 'door unknown', r: 'attr place', m: 'number hunted' });
-gear('the-face-glass', 'The Face-Glass', 'charm', 4, null, null, 'The One Who Wears Your Face carried a mirror. Now you know why.',
+gear('the-face-glass', 'The Face-Glass', 'charm', 4, null, null, 'It carried a glass out of the Sedge Levels, to practise. Thorness thought it vain.',
   'Every round, a copy of the move the enemy shows is a card in your hand: it costs 1 Effort and does to the enemy what the move would do to you. Your Presence counts as 0.', 'Whatever they mean to do to you, you may do to them first. Nobody is sure any longer who you are.',
   { d: 'late', s: 'boss', from: 'The One Who Wears Your Face', r: 'intent attr', m: 'rule card cost', best: true,
     n: 'Mythic. The stronger the enemy, the better the mirror, so it scales with depth by itself. Presence 0 means one follower at most, no Fear bonus, and weak companions: it is a solitary item.' });
@@ -572,7 +572,7 @@ gear('pot-of-quicklime', 'Pot of Quicklime', 'pack', 1, 16, null, 'For mortar, f
   { f: 'war town under', s: 'shop spoils', r: 'intent keyword', m: 'card charge', goods: 2,
     cards: [card('g_quicklime', 'Quicklime', 'trick', 1, 1, 'Foul. Used up. The enemy’s attacks lose 6 this round and next. The Dead and the Bodiless have no eyes to burn.', 'Foul. Used up. The enemy’s attacks lose 6 this round and next, and it cannot wind up next round.', { k: 'foul' })] });
 
-gear('the-thirteenth-key', 'The Thirteenth Key', 'pack', 3, 85, 'key', 'Twelve doors in the house. The steward counted twice.',
+gear('the-thirteenth-key', 'The Thirteenth Key', 'pack', 3, 85, 'key', 'Twelve aldermen hold twelve keys to the strong-room at Lychbridge. This is not one of them.',
   'Once in each place, at three doors, a fourth stands open: it is drawn from a later depth than this one and carries no hint. Take it, and the boss of this place is one level higher.', 'A door that should not be there, with no word of what is behind it.',
   { f: 'ruin under uncanny hold', d: 'mid', s: 'boss quest', r: 'place', m: 'door cost', k: 'lock', q: 'the-collector', best: true });
 gear('war-horn', 'War Horn', 'pack', 2, 40, 'hunting-horn', 'It says one thing, and says it to everybody.',
@@ -582,7 +582,7 @@ gear('war-horn', 'War Horn', 'pack', 2, 40, 'hunting-horn', 'It says one thing, 
 gear('relic-thiefs-sack', 'Relic-Thief’s Sack', 'pack', 2, 38, 'purse', 'Lined with lead, in case what is inside objects.',
   'Once in each place, at a shop or a service, take one thing without paying. A Foul deed: every Oath in your deck is broken, and the boss of this place is one level higher, for word travels.', 'Anything on the counter, for nothing. Word gets to the way out before you do.',
   { f: 'town holy ruin', d: 'mid', s: 'spoils door', r: 'keyword place', m: 'trade cost', k: 'thief hidden' });
-gear('boundary-chain', 'Boundary Chain', 'pack', 3, 80, null, 'Forty links. It measured every field in the hundred, and moved a few.',
+gear('boundary-chain', 'Boundary Chain', 'pack', 3, 80, null, 'Forty links. Stone Abbey measured the Widow Glebe with it, and came out three farms ahead.',
   'At the roads, exchange the laws of two of the places on offer before you choose. Three uses, a link for each.', 'Move a law from one place to another before you walk in.',
   { f: 'town hold wild', d: 'mid', s: 'boss quest', r: 'law road', m: 'law charge', k: 'read', q: 'knows-the-law', best: true });
 
@@ -632,7 +632,7 @@ relic('chest-of-books', 'Chest of Books', 1, 'heavy', 'chained-book', 'Chained s
   'Each time you rest, read. After three rests you have learned something: take one of two training boons. Then the chest is empty of use, and a scribe gives 20 coin for it.',
   'Heavy for as long as it takes you to rest three times.', 'Carry it long enough and it teaches you something.',
   { f: 'holy town ruin', s: 'venture door', r: 'attr', m: 'grow cost', k: 'read' });
-relic('dead-lords-banner', 'Dead Lord’s Banner', 3, 'heavy', null, 'His men will follow it. So will the men who killed him.',
+relic('dead-lords-banner', 'Dead Lord’s Banner', 3, 'heavy', null, 'Earl Leofric’s raven, lost at Sable Lea. His men will follow it. So will the men who killed him.',
   'Your companion cards deal 2 more and block 2 more, and you may keep 1 more follower.',
   'Heavy unless a follower bears it. Enemies who Serve a lord are one level higher everywhere: one side or the other, they all know whose it was.', 'A banner to gather people under, and a mark for every liveried man.',
   { f: 'war hold ruin', d: 'mid', s: 'boss', from: 'The Last Lord', r: 'follower nature', m: 'number rule hunted cost' });
@@ -650,15 +650,15 @@ relic('rams-head', 'The Ram’s Head', 1, 'heavy', null, 'The iron end of a batt
   { f: 'war hold ruin', s: 'spoils door', r: 'place follower', m: 'trigger door cost', k: 'force noise' });
 
 // ---- wanted
-relic('saints-tongue', 'The Saint’s Tongue', 3, 'wanted', 'reliquary', 'It has not corrupted. Now and then it has something to say.',
+relic('saints-tongue', 'The Saint’s Tongue', 3, 'wanted', 'reliquary', 'Saint Orran’s, who brought the faith on foot. It has not corrupted, and now and then it speaks.',
   'In any deal your Presence counts 2 higher. Once in each place it will name what an unknown step truly is.',
   'Wanted by the cathedral. At every holy place the enemy at the gate is one level higher and has come for the tongue; lose to them and it is gone.', 'It speaks for you and tells you true. The church is hunting it.',
   { f: 'holy ruin', d: 'mid', s: 'venture boss', r: 'attr place', m: 'sight number hunted', k: 'holy speaker' });
-relic('tax-roll', 'The Tax Roll', 1, 'wanted', 'chained-book', 'Every hearth in the shire, and what each can be made to bear.',
+relic('tax-roll', 'The Tax Roll', 1, 'wanted', 'chained-book', 'Every hearth in the Vale of Stagbridge, and what each can be made to bear.',
   'At the gate of any town you may collect: gain 12 coin, and prices in that town are a quarter more for you.',
   'Wanted by the Tax Farmer. After your third collection he comes for it himself, as the boss of the next town or hold.', 'Coin at every town gate, until the man it belongs to finds you.',
   { f: 'town hold', s: 'spoils boss', from: 'The Tax Farmer', r: 'place coin', m: 'trade hunted grow', k: 'read lawman' });
-relic('thief-takers-book', 'Thief-Taker’s Book', 1, 'wanted', 'chained-book', 'Names, marks, and prices. Yours may be in it.',
+relic('thief-takers-book', 'Thief-Taker’s Book', 1, 'wanted', 'chained-book', 'Ulfric’s: names, marks, and what each of three courts will pay. Yours may be in it.',
   'Any footpad, cutpurse, poacher, deserter or outlaw you break and do not kill is worth 8 coin at the next town or hold.',
   'Wanted by everyone in it. In outcast places every enemy is one level higher while you carry it.', 'Pays you for bringing thieves in alive. Thieves take that personally.',
   { f: 'town hold', s: 'boss', from: 'The Thief-Taker', r: 'ending place nature', m: 'ender trade hunted', k: 'lawman read' });
@@ -666,11 +666,11 @@ relic('a-ladys-letters', 'A Lady’s Letters', 0, 'wanted', 'deed', 'Tied with a
   'One use. Sell them to her husband at a hold for 30 coin, give them back to her in a town for 15 coin and a favour, or burn them at a shrine and lift one Guilt or Shame.',
   'Wanted by both of them. At every hold gate you are searched and they are found, unless they are hidden.', 'Three people would pay for these, each for a different reason.',
   { f: 'town hold', s: 'spoils door unknown', r: 'place burden', m: 'trade burden charge', k: 'writ' });
-relic('abbots-seal-matrix', 'The Abbot’s Seal Matrix', 2, 'wanted', 'forged-seal', 'Bronze, the size of a plum. It has forgiven more men than the abbot.',
+relic('abbots-seal-matrix', 'The Abbot’s Seal Matrix', 2, 'wanted', 'forged-seal', 'Grim Priory’s seal, bronze, the size of a plum. It has forgiven more men than the Prior.',
   'At any step where you could rest, you may seal an indulgence in place of resting: sell it at the next town for 10 coin, or keep it and spend it to lift a Guilt or a Shame.',
   'Wanted by the abbey. If it is seen at a holy place, that place’s services are closed to you and its boss is one level higher.', 'Forgiveness by the sheet, for sale or for yourself. The abbey has noticed the trade.',
   { f: 'holy town', d: 'mid', s: 'boss door', from: 'The Flayed Prior', r: 'burden place', m: 'convert burden hunted', k: 'writ holy' });
-relic('pretenders-head', 'The Pretender’s Head', 2, 'wanted', null, 'In a sack, in salt. Half the country will pay to be sure.',
+relic('pretenders-head', 'The Pretender’s Head', 2, 'wanted', null, 'Somebody who claimed High Hall, in a sack, in salt. Two courts will pay to be sure.',
   'Carry it to a hold at late depth: 70 coin, and the reputation King’s Man.',
   'Wanted by the other half. Every band you fight has one more man, and a Dread joins your deck at every third gate.', 'A fortune at the far end of a long road, and company all the way.',
   { f: 'war hold', d: 'mid', s: 'boss unknown', r: 'road nature', m: 'road hunted burden', q: null });
@@ -678,11 +678,11 @@ relic('stolen-chalice', 'Stolen Chalice', 0, 'wanted', 'reliquary', 'Silver. It 
   'Whenever you rest, drink from it: heal 4 more. A fence gives 25 coin for it; a shrine gives a blessing for its return.',
   'Wanted by the parish it came from. Every third time you drink, a Guilt joins your deck.', 'Better rest, on stolen silver.',
   { f: 'holy town outcast', s: 'spoils door', from: 'The Resurrection Men', r: 'burden', m: 'number burden trade', k: 'holy' });
-relic('witchfinders-list', 'The Witchfinder’s List', 1, 'wanted', 'deed', 'Forty names. Some of them have even done something.',
+relic('witchfinders-list', 'The Witchfinder’s List', 1, 'wanted', 'deed', 'Oslac’s forty names for next year. Some of them have even done something.',
   'Any hedge-witch, herb-wife or cunning man will do one service for nothing to be struck off it. Or give a name to a lawman at a gate: the levy there is waived, and a Guilt joins your deck.',
   'Wanted by the Witchfinder. He bars the road at the first uncanny or outcast place after you strike a third name.', 'A list people will pay to be off, and one man will kill to get back.',
   { f: 'uncanny outcast town', s: 'spoils boss', from: 'The Witchfinder', r: 'law burden place', m: 'trade law hunted', k: 'read lawman' });
-relic('companys-pay-chest', 'The Company’s Pay Chest', 2, 'wanted', 'purse', 'Three months’ pay for two hundred men. They are counting the days too.',
+relic('companys-pay-chest', 'The Company’s Pay Chest', 2, 'wanted', 'purse', 'Three months’ pay for the Free Company at Ironwall. They are counting the days too.',
   'It holds 80 coin. Take what you like, when you like.',
   'Wanted by the Free Company, and heavy. For every 20 coin taken, the next band you meet in a war or hold place has one more man. Carry what is left to the Captain and he calls it square.', 'A great deal of money that two hundred armed men consider theirs.',
   { f: 'war hold', d: 'mid', s: 'venture unknown', r: 'coin nature place', m: 'trade hunted grow', heavy: true });
@@ -694,7 +694,7 @@ relic('bishops-crozier', 'The Bishop’s Crozier', 2, 'wanted', 'pilgrim-staff',
   'In holy places you are obeyed: services cost half and the law’s levy is waived.',
   'Wanted by the Bishop. Outside holy ground it is a stolen stick: in towns, enemies who Serve a lord are one level higher.', 'Holy ground is yours to command. Everywhere else it is evidence.',
   { f: 'holy', d: 'mid', s: 'boss', from: 'The Deacon and His Choir', r: 'place law nature', m: 'trade law hunted', k: 'holy' });
-relic('unsigned-pardon', 'Unsigned Pardon', 1, 'wanted', 'deed', 'The king’s mercy, with a gap where the sinner goes.',
+relic('unsigned-pardon', 'Unsigned Pardon', 1, 'wanted', 'deed', 'King Oswin’s mercy, sold blank at Stagbridge, with a gap where the sinner goes.',
   'One use. Write your own name: lose one reputation or brand of your choice. Write a follower’s: the thing they would leave you over no longer applies. Or sell it to any outlaw for 30 coin.',
   'Wanted by anyone who knows you have it. Until it is used, lose a fight or yield and it is taken first.', 'One clean slate, for you or somebody else.',
   { f: 'town hold outcast', s: 'boss door quest', r: 'follower attr', m: 'door trade charge', k: 'writ' });
@@ -706,7 +706,7 @@ relic('bundle-of-indulgences', 'Bundle of Indulgences', 0, 'wanted', 'deed', 'Fo
   'Six slips. Spend one to lift a Guilt or a Shame, or to settle a follower who has just watched you do the thing they will not watch. Pilgrims give 4 coin a slip.',
   'Wanted by the Road Preacher, who calls it theft from God: while you hold any, he is the enemy at the gate of every pilgrim road.', 'Small forgiveness, by the sheet.',
   { f: 'holy town', s: 'spoils shop door', r: 'burden follower', m: 'burden charge hunted', k: 'writ' });
-relic('the-regents-signet', 'The Regent’s Signet', 3, 'wanted', 'signet-ring', 'Whoever wears it speaks for the crown. The Regent is asking where it went.',
+relic('the-regents-signet', 'The Regent’s Signet', 3, 'wanted', 'signet-ring', 'Whoever wears it signs for the boy king. Wynflaed is asking where it went.',
   'In town and hold places nothing has a price: every shop and service is yours for the showing of the ring.',
   'Each thing taken adds 1 to the Reckoning, which you can see. At 4, and at every 3 after, the Thief-Taker bars your next gate, a level higher each time. He cannot be bought, and he does not stop.', 'Everything in the realm, free, on the Regent’s account. The account is being kept.',
   { f: 'town hold', d: 'late', s: 'boss', from: 'The Lord’s Champion', r: 'coin place', m: 'trade hunted grow cost', k: 'writ lawman', best: true,
@@ -765,7 +765,7 @@ relic('liars-tongue', 'Liar’s Tongue', 2, 'cursed', null, 'Dried, on a cord. I
   'In a deal, one promise you make weighs double on the scale, and you need not keep it: no Promise and no Broken Oath comes of it.',
   'Cursed. Your people hear you too. Each time you use it, every follower’s wages rise by 1 coin for the rest of the run.', 'A promise that costs nothing, except with those who know you.',
   { f: 'town outcast', s: 'door spoils', r: 'follower coin', m: 'trade cost grow', k: 'speaker' });
-relic('fen-kings-ring', 'The Fen-King’s Ring', 3, 'cursed', 'rune-ring', 'Bog-gold. The finger it came off was still pointing.',
+relic('fen-kings-ring', 'The Fen-King’s Ring', 3, 'cursed', 'rune-ring', 'Bog-gold, off one of the eleven kings Aldric beat. The finger it came from was still pointing.',
   'The first Hex you put on each enemy counts twice.',
   'Cursed. A Fen-Water joins your deck at every third gate, and no service will lift Fen-Water from you while you wear it.', 'Your curses land twice as hard at first. The fen comes with you.',
   { f: 'water wild uncanny', d: 'mid', s: 'boss', from: 'The Thing in the Fen', r: 'type burden', m: 'number burden cost', k: 'witch' });
@@ -773,14 +773,14 @@ relic('soldiers-die', 'Soldier’s Die', 0, 'cursed', null, 'Bone, with the six 
   'A die is thrown for every fight. On 5 or 6 you have 1 more Effort in the first round. Where a column offers a choice of fights, you see each throw before you choose.',
   'Cursed. On 1 or 2 the enemy starts with 4 Guard. You cannot refuse the throw.', 'Luck before every fight, good or bad, and sometimes a look at it first.',
   { f: 'war outcast', s: 'spoils unknown', r: 'intent', m: 'trigger sight cost' });
-relic('the-midwifes-knife', 'The Midwife’s Knife', 4, 'cursed', 'dagger', 'It cut the cord for half the valley. The Night Mother wants the rest.',
+relic('the-midwifes-knife', 'The Midwife’s Knife', 4, 'cursed', 'dagger', 'It cut the cord for half of Grimham. The Night Mother wants the other half.',
   'Whenever you are offered a card as a reward, you may cut one card from your deck instead, for good.',
   'Cursed. Every card cut goes to the Night Mother, and you can see her count. At 7 she comes as the boss of your next place, and plays every one of them against you.', 'Cut away anything you do not want to be. Somebody is collecting the pieces.',
   { d: 'mid', s: 'boss', from: 'The Night Mother', r: 'deck', m: 'deckwork hunted grow cost', k: 'blade witch', best: true,
     n: 'Mythic. Free removal at every card reward, and a boss built out of your own discards. What you choose to cut decides how bad the reckoning is: seven burdens make her nearly harmless, seven good cards do not.' });
 
 // ---- owed
-relic('ferrymans-coin', 'The Ferryman’s Coin', 3, 'owed', 'purse', 'You were given it for the crossing. You have not crossed.',
+relic('ferrymans-coin', 'The Ferryman’s Coin', 3, 'owed', 'purse', 'Given for the crossing of Yew Sound, by a ferryman who takes no coin. You have not crossed.',
   'When you would die, you do not: you stand at 5 Health and the fight goes on. The coin is gone.',
   'Owed. From that moment the Ferryman is short one passenger, and comes for the fare.', 'One death refused. The one who was to carry you notices.',
   { f: 'water ruin uncanny', d: 'mid', s: 'boss unknown', from: 'The Drowned Man', r: 'body', m: 'ward hunted charge', q: 'the-ferrymans-fare', best: true });
@@ -792,7 +792,7 @@ relic('companys-colours', 'The Company’s Colours', 1, 'owed', null, 'A strip o
   'In war places the Company’s men stand with you: you start every fight there with 6 Guard, and a Levy Spearman will join you for no wages.',
   'Owed. You have taken their side: in every war place one more fight stands in your stay, against whoever they are fighting.', 'Friends on every battlefield, and a share of their work.',
   { f: 'war hold', s: 'door service', r: 'place follower', m: 'number road cost' });
-relic('letter-of-credit', 'Letter of Credit', 1, 'owed', 'deed', 'A banker’s promise. Good wherever the banker is still believed.',
+relic('letter-of-credit', 'Letter of Credit', 1, 'owed', 'deed', 'On the Council of Lychbridge. Good wherever the Council is still believed.',
   'Good for 50 coin at shops and services in any town.',
   'Owed. Every time you draw on it, for any sum, a Debt joins your deck. From late depth the house has failed and it is paper.', 'Money you do not have, wherever there is a town. Each use is a debt.',
   { f: 'town', s: 'door service', r: 'coin burden place', m: 'trade burden charge', k: 'writ read' });
@@ -804,11 +804,11 @@ relic('indenture', 'Indenture', 1, 'owed', 'deed', 'Seven years of a man, on one
   'Name one follower: they take no wages and cannot leave you, whatever they see.',
   'Owed to them. After 7 places the term is served and they walk away, with their cards. Tear it up before then and they stay of their own will: their cards are upgraded and they still take no wages.', 'A follower who must stay, until you choose what kind of master you are.',
   { f: 'town hold', s: 'shop door', r: 'follower', m: 'trade deckwork charge', k: 'writ' });
-relic('beggar-kings-mark', 'The Beggar King’s Mark', 1, 'owed', null, 'A chalk sign on your coat. Every beggar in the realm can read it.',
+relic('beggar-kings-mark', 'The Beggar King’s Mark', 1, 'owed', null, 'Siward’s chalk on your coat. Every beggar from Widowborough to the coast can read it.',
   'No footpad, cutpurse or beggar will bar your way in a town: the fight at a town gate is always against a lawman. The Gutter Boy joins for no wages.',
   'Owed. His boys take a tenth of your purse at every town gate, and count it in front of you.', 'The streets leave you alone, for a cut.',
   { f: 'town outcast', s: 'door boss', from: 'The Beggar King’s Boys', r: 'nature coin place', m: 'rule trade cost', k: 'outlaw' });
-relic('pilgrim-badges', 'Pilgrim Badges', 0, 'owed', null, 'Lead, a penny each, one from every shrine. Proof you went.',
+relic('pilgrim-badges', 'Pilgrim Badges', 0, 'owed', null, 'Lead, a penny each: Orran, Wystan twice, Edmund, Cuthred. Proof you went.',
   'Every holy place adds a badge. At each town gate, people give 1 coin in alms for each badge you wear.',
   'Owed to the road. Pass over a holy road when one is offered and two badges fall off in the night.', 'Alms that grow with every shrine, so long as you never pass one by.',
   { f: 'holy', s: 'door service start', r: 'road place', m: 'grow trade road', k: 'pilgrim' });
@@ -820,11 +820,11 @@ relic('guild-papers', 'Guild Papers', 1, 'owed', 'deed', 'Journeyman, in good st
   'Smiths charge you half, and a smith will do two things for you at one visit.',
   'Owed dues: 5 coin at every town gate. Miss two and the papers are void and a Shame joins your deck.', 'The smiths treat you as one of their own, while you keep up the dues.',
   { f: 'town', s: 'service door', r: 'coin place deck', m: 'trade deckwork cost', k: 'writ' });
-relic('share-in-a-ship', 'Share in a Ship', 2, 'owed', 'deed', 'A twelfth of a cog you have never seen. She is said sound.',
+relic('share-in-a-ship', 'Share in a Ship', 2, 'owed', 'deed', 'A twelfth of the Good Hope, out of Brackmouth. She is said sound.',
   'At every water place, collect your share: 5 coin, and 3 more for every place since you last collected.',
   'Owed to the other eleven. Go 8 places without touching water and you are struck from the book.', 'Money waiting at every coast and crossing, if you keep coming back.',
   { f: 'water town', d: 'mid', s: 'door quest', r: 'road place coin', m: 'grow trade road' });
-relic('deed-to-somewhere', 'Deed to Somewhere', 1, 'owed', 'deed', 'A tollhouse, three fields, and a mill. You have never been there.',
+relic('deed-to-somewhere', 'Deed to Somewhere', 1, 'owed', 'deed', 'A tollhouse, three fields, and a mill, in the Fallow Furlongs. You have never been there.',
   'Hold places take no levy from you, and your tenants send 6 coin to every hold you pass through.',
   'Owed, by somebody else’s reading. At every third hold, a claimant bars the gate with a better lawyer and a worse temper.', 'A landholder’s welcome, and a landholder’s lawsuit.',
   { f: 'hold town', s: 'door quest', r: 'law place', m: 'trade law hunted', k: 'writ' });
@@ -832,11 +832,11 @@ relic('night-mothers-thimble', 'The Night Mother’s Thimble', 2, 'owed', null, 
   'At every gate, one Wound is lifted from your deck.',
   'Owed. Each mending is a stitch. At 5 stitches she calls the debt in.', 'Your Wounds close at every gate. Somebody is keeping count of the thread.',
   { f: 'uncanny outcast', d: 'mid', s: 'door service', from: 'The Night Mother', r: 'burden', m: 'burden grow hunted', q: 'the-night-mothers-favour' });
-relic('kings-shilling', 'The King’s Shilling', 0, 'owed', 'purse', 'You took it. That is all the law needs to know.',
+relic('kings-shilling', 'The King’s Shilling', 0, 'owed', 'purse', 'Oswin’s head on one side. You took it, and that is all the law needs to know.',
   'Gain 10 coin now. Fights in war places pay you 6 coin more.',
   'Owed service. Pass over a war road when one is offered and you are a deserter: a Dread joins your deck, and the Sergeant-at-Arms is the enemy at your next hold or war gate.', 'Soldier’s pay, and a soldier’s obligations.',
   { f: 'war hold town', d: 'early', s: 'door service start', r: 'road place', m: 'trade road hunted' });
-relic('the-black-charter', 'The Black Charter', 4, 'owed', 'chained-book', 'The first law, older than the realm. Every later law is a gloss.',
+relic('the-black-charter', 'The Black Charter', 4, 'owed', 'chained-book', 'Aldric’s eight wardens put their names to it at High Hall. Every law since is a gloss.',
   'You carry a law. When you leave a place you may write its law into the Charter, over the last. In any place, at the gate, you may invoke the Charter: its law holds for your stay in place of the local one.',
   'Owed to the realm. Every invocation adds a Debt to your deck that no moneylender will touch: only the Last Assize can clear them.', 'Carry one law with you and lay it down wherever you choose. The realm bills you each time.',
   { d: 'late', s: 'quest', r: 'law burden', m: 'law burden cost', k: 'writ read lawman', q: 'the-last-assize', best: true,
@@ -924,13 +924,13 @@ follower('free-lance', 'The Free Lance', 1, 'hired-blade', 'His sword is for hir
   '4 coin at each gate, in advance.', 'Against a boss who can pay (a tax farmer, a creditor, a lord’s man), pay him 8 coin more before the fight or he sits it out.',
   'A good blade, honestly for sale.',
   { f: 'war hold town', s: 'service door', r: 'coin nature', m: 'card trade', k: 'speaker' });
-follower('palmer', 'The Palmer', 1, 'pilgrim', 'He has been to the far shrine twice. Nothing has happened yet.',
+follower('palmer', 'The Palmer', 1, 'pilgrim', 'He has walked the Way of Saint Orran twice. Nothing has happened yet.',
   [ex(card('pilgrim', 'The Pilgrim', 'companion', 1, 1, 'Heal 3 and gain 3 Guard.', 'Heal 3 and gain 3 Guard. Litany 2.', { k: 'litany' }), 'pilgrim')],
   'You pass for a pilgrim in his company. At the roads, a holy place shows its law and all its hints.',
   'No wages. He must reach holy ground: go 4 places without a holy one and he walks on alone.', 'He leaves if you rob a shrine, deal with a witch, or carry a hanged man’s hand.',
   'A healer of small hurts who knows every shrine on the road.',
   { f: 'holy wild', s: 'door unknown', r: 'road place', m: 'card sight road', k: 'pilgrim' });
-follower('hedge-priest', 'The Hedge-Priest', 1, 'hedge-priest', 'No bishop ordained him. He says God did not wait for the paperwork.',
+follower('hedge-priest', 'The Hedge-Priest', 1, 'hedge-priest', 'He buries people in Brockmere, where no ordained man may. He is never short of work.',
   [card('f_shrive', 'Shrive', 'companion', 1, 1, 'Gain 6 Guard. Every Guilt, Shame and Dread in your hand is out of this fight.', 'Gain 6 Guard. Every Guilt, Shame and Dread in your hand is out of this fight, and you draw a card for each.', {})],
   'At any step where you rest he will hear you: lift one Guilt for 5 coin. He buries whoever you kill, which some places count in your favour.',
   '3 coin at each gate, for the poor. He does give it to the poor.', 'He leaves if you make a pact, or kill an enemy who had yielded.',
@@ -1059,7 +1059,7 @@ follower('hedge-knight', 'The Hedge Knight', 2, 'hedge-knight', 'No land, one ho
   'A third of the coin from every boss.', 'Play a Foul card and he rides off. His shield stays in your deck as a Broken Oath.',
   'A charge to open a fight and a sworn shield, for a man who keeps to the rules.',
   { f: 'hold war', d: 'mid', s: 'spoils door', from: 'The Hedge Knight', r: 'keyword nature', m: 'card ender cost', k: 'knight speaker' });
-follower('fallen-paladin', 'The Fallen Paladin', 3, 'fallen-paladin', 'He still says the office every dawn. Nobody is listening. He knows.',
+follower('fallen-paladin', 'The Fallen Paladin', 3, 'fallen-paladin', 'The last of the Vigil. He still says the office every dawn, to nobody, and he knows it.',
   [card('f_whats_left', 'What Is Left of the Vow', 'companion', 2, 1, 'Deal 6 and gain 6 Guard. If a Guilt, a Shame or a Broken Oath is in your hand, deal 10 and gain 10.', 'Deal 6 and gain 6 Guard, or 10 and 10 with a Guilt, a Shame or a Broken Oath in your hand. Then it costs 0.', {})],
   'Holy things still know him: he may carry an altar or a relic past any gate with no levy, and he names the nature of any enemy among the Dead before you meet it.',
   '5 coin at each gate. It goes on drink.', 'Keep an oath to its end with him beside you and he is restored: his card is upgraded and he takes no more pay. Break one and he is gone, and a Doubt stays.',
@@ -1084,7 +1084,7 @@ follower('bog-witch', 'The Bog Witch', 2, 'bog-witch', 'She came out of the fen 
   'No coin. In every place she takes the first card you are offered as a reward: you get nothing from that fight.', 'She waits outside holy ground. Yield to a witchfinder, or lose to one, and she burns.',
   'Curses, and a way to hand your burdens to somebody else. She is paid in what you might have learned.',
   { f: 'uncanny water wild', d: 'mid', s: 'door quest', r: 'burden type place', m: 'card burden trade cost', k: 'witch healer' });
-follower('abbess-in-exile', 'The Abbess in Exile', 2, 'abbess', 'Her house was dissolved. She was not.',
+follower('abbess-in-exile', 'The Abbess in Exile', 2, 'abbess', 'Her house was Saint Hild’s, which went down a mine. She was away that morning.',
   [card('f_rule', 'Rule of the House', 'companion', 2, 1, 'Gain 7 Guard. Litany 3.', 'Gain 7 Guard. Litany 3. Held.', { k: 'litany held' })],
   'She keeps a household: every follower’s wages are halved, and nobody leaves over pay. She speaks for you in holy places and in holds, and can read.',
   'No wages. She sets a rule: no Foul card may be added to your deck, and you rest at every holy place you enter.', 'Break the rule and she leaves, and takes with her any follower who came from holy ground.',
@@ -1103,20 +1103,20 @@ follower('a-lords-hostage', 'A Lord’s Hostage', 2, null, 'Twelve years old, we
   '5 coin at each gate: he is kept as befits him.', 'Leave him outside any gate and he is gone by morning. Lose a fight with him beside you and his father’s men come for you.',
   'A shield no liveried man will strike, and a ransom at the end of the road.',
   { f: 'hold war', d: 'mid', s: 'boss unknown', r: 'nature place road', m: 'card law trade road', k: 'speaker knight' });
-follower('revenant-knight', 'The Revenant Knight', 3, 'revenant-knight', 'He got up for one reason. He will lie down when it is done.',
+follower('revenant-knight', 'The Revenant Knight', 3, 'revenant-knight', 'He stood two hundred years at a door of King Ormund’s. You told him he could go.',
   [card('f_does_not_tire', 'He Does Not Tire', 'companion', 2, 1, 'Deal 8 and gain 4 Guard. From round 5 on it costs 0.', 'Deal 8 and gain 4 Guard. From round 3 on it costs 0.', {})],
   'The Dead take you for his squire: Dead enemies do nothing in the first round. He needs no pay, no food, and no sleep.',
   'He hunts the one who killed him, a boss he names when he joins. At every set of roads he points; go another way and a Dread joins your deck.', 'When his killer is dead he lies down where he stands, and leaves you his sword. He waits outside holy ground.',
   'A dead man who fights longer than the living, on his way to one particular fight.',
   { f: 'ruin war uncanny', d: 'mid', s: 'venture unknown', r: 'nature road quest', m: 'card road grow', k: 'dead knight' });
-follower('hungry-clerk', 'The Hungry Clerk', 2, 'magistrate', 'He knows every law in the realm, and has eaten well under none.',
+follower('hungry-clerk', 'The Hungry Clerk', 2, 'magistrate', 'He knows the law of all eight realms, and has eaten well under none.',
   [card('f_point_of_law', 'Point of Law', 'companion', 2, 1, 'The enemy’s attack loses 5 this round. A lawman or anyone who Serves a lord is Stalled instead.', 'The enemy’s attack loses 5 this round, and you draw 1 card. A lawman or anyone who Serves a lord is Stalled instead.', { k: 'stall serves' })],
   'He reads the law of every place at the gate and finds the gap in it: once in each stay, one clause of the law does not bind you.',
   '5 coin at each gate, and he eats like two men.', 'He will take any paying post. At a town with a scribe, give him 10 coin to stay or watch him go.',
   'Somebody who has read the small print of every place you walk into.',
   { f: 'town hold holy', d: 'mid', s: 'service door', r: 'law nature intent', m: 'card law', k: 'read writ speaker', best: true });
 
-follower('the-grave-bride', 'The Grave-Bride', 4, 'grave-bride', 'She was promised, and buried in the dress. A promise is a promise.',
+follower('the-grave-bride', 'The Grave-Bride', 4, 'grave-bride', 'Eadgyth was promised to an earl’s son and walled in wearing the dress. A promise is a promise.',
   [card('f_her_hand', 'Her Hand in Yours', 'companion', 2, 0, 'Lose 3 Health. The enemy loses 9 Health, and no Guard stops it.', 'Lose 2 Health. The enemy loses 9 Health, and no Guard stops it.', {}),
    card('f_till_death', 'Till Death', 'companion', 2, 2, 'Once in a fight. Gain 10 Guard. If you would die this round, you stand at 1 Health instead.', 'Once in a fight. Gain 10 Guard. If you would die this round, you stand at 1 Health instead. Held.', { k: 'spent held' })],
   'The Dead know whose you are: Dead enemies do nothing for the first two rounds, and every living enemy starts with 4 Fear. She needs nothing.',
@@ -1124,7 +1124,7 @@ follower('the-grave-bride', 'The Grave-Bride', 4, 'grave-bride', 'She was promis
   'A wife among the dead: they will not touch you, and the living will not come near. She is cold to hold.',
   { d: 'mid', s: 'quest', r: 'nature body follower', m: 'card rule cost', k: 'dead', q: 'the-wedding-road', best: true,
     n: 'Mythic. A clock on the run (maximum Health falls every place) in exchange for the strongest pair of companion cards in the list and near-immunity to one family of enemy.' });
-follower('the-hungry-child', 'The Hungry Child', 3, null, 'It was sitting by the road. It has not grown, or stopped eating.',
+follower('the-hungry-child', 'The Hungry Child', 3, null, 'It was sitting at the gate of Saint Cyneburh’s. It has not grown since, or stopped eating.',
   [card('f_it_looks', 'It Looks at Them', 'companion', 2, 1, 'Gain 5 Guard. The enemy gains 1 Fear for each card the Child has eaten, up to 10.', 'Gain 5 Guard. The enemy gains 1 Fear for each card the Child has eaten, up to 10. Even the Fearless take half.', { s: 'fear', k: 'fear fearless' })],
   'At every gate it eats one card from your deck, for good. You choose which, burdens included. If you will not choose, it does.',
   'It is always hungry. Once your deck holds 10 cards or fewer, it starts on you: 1 from your maximum Health at every gate.', 'It does not leave, and nothing you do troubles it. Town and holy doors close when they see it: three-door steps there show two doors. No other follower will walk beside it.',
@@ -1141,7 +1141,7 @@ follower('the-hungry-child', 'The Hungry Child', 3, null, 'It was sitting by the
 boon('shriven', 'Shriven', 0, 'blessing', 'Clean, for now. It is the “for now” that costs.',
   'Lift every Guilt and Shame from your deck. The next 2 that would join it do not.', 'A clean conscience, and a little room to dirty it.',
   { f: 'holy', s: 'service door', r: 'burden', m: 'burden ward charge' });
-boon('blessed-of-the-road', 'Blessed of the Road', 0, 'blessing', 'A wayside saint with no nose. He has seen everybody off.',
+boon('blessed-of-the-road', 'Blessed of the Road', 0, 'blessing', 'Saint Wend, in a niche at the landing, with no nose. He has seen everybody off.',
   'Whenever the place you enter is of a different family from the last, gain 1 Nerve at the gate.', 'Nerve for a traveller who keeps changing ground.',
   { f: 'holy wild', s: 'door service', r: 'road place nerve', m: 'trigger road' });
 boon('grace-at-table', 'Grace at Table', 0, 'blessing', 'Bread broken with somebody goes farther.',
@@ -1197,7 +1197,7 @@ boon('siege-craft', 'Siege-Craft', 1, 'training', 'You have served a trebuchet. 
 boon('second-wind', 'Second Wind', 2, 'training', 'There is always a little more. Finding it costs.',
   'The first time in each fight that you spend Nerve, gain 1 Effort. Your Nerve holds 1 less.', 'Steeling yourself buys Effort, once a fight. Less Nerve to spend.',
   { f: 'war wild', d: 'mid', s: 'service boss', r: 'nerve', m: 'convert cost' });
-boon('master-stroke', 'Master-Stroke', 3, 'training', 'One blow, practised until it is the only thing you are sure of.',
+boon('master-stroke', 'Master-Stroke', 3, 'training', 'Ordgar of Ormbrook’s third pass, practised until it is the only thing you are sure of.',
   'Name one upgraded attack in your deck: it is upgraded again, and costs 1 less. It is the only card you may ever upgrade twice. If it leaves your deck, the training goes with it.', 'One card, taken further than any card should go.',
   { f: 'hold town war', d: 'mid', s: 'quest boss', from: 'The Champion of the Lists', r: 'deck type', m: 'deckwork cost', n: 'Legendary. A second upgrade, once a run, on one card. A 2-cost attack becomes a 1-cost attack, a 1-cost a free one.' });
 boon('captains-voice', 'Captain’s Voice', 2, 'training', 'They do not obey the words. They obey the certainty.',
@@ -1220,7 +1220,7 @@ boon('friend-of-the-commons', 'Friend of the Commons', 1, 'reputation', 'They wi
 boon('kings-man', 'King’s Man', 1, 'reputation', 'You did the crown a service. The crown remembers, in its way.',
   'Hold places take no levy from you. Anyone who Serves a lord takes your yield for a quarter of your purse. In outcast places every enemy is one level higher.', 'The law is gentle with you. The lawless are not.',
   { f: 'hold town', s: 'quest boss', r: 'nature place ending law', m: 'law ender hunted', k: 'lawman' });
-boon('wolfs-head', 'Wolf’s-Head', 3, 'reputation', 'Outside the law. Anyone may kill you, as they might a wolf.',
+boon('wolfs-head', 'Wolf’s-Head', 3, 'reputation', 'Cried at the market cross in Stagbridge: anyone may kill you now, as they might a wolf.',
   'The law of the place neither binds you nor protects you: nothing it forbids is forbidden to you, nothing it levies is taken, and nothing it grants is yours. The enemy at every town and hold gate is a lawman, one level higher.', 'No law holds you anywhere. No law shelters you either, and every officer has your description.',
   { d: 'mid', s: 'quest boss', from: 'The Thief-Taker', r: 'law place nature', m: 'law hunted cost', k: 'outlaw', q: 'the-wolfs-head', best: true,
     n: 'Legendary. Turns off the game’s best mechanic for one character, in both directions. Half the laws help; an outlaw loses those too.' });
@@ -1307,11 +1307,11 @@ boon('vow-of-the-narrow-road', 'Vow of the Narrow Road', 2, 'vow', 'Fewer things
   { f: 'holy hold', s: 'service quest', r: 'deck', m: 'deckwork cost', best: true, n: 'Upgrade by refusal. The deck stops growing and starts sharpening.' });
 
 // ---- the legendary pact and the mythic blessing
-boon('the-tallymans-mark', 'The Tallyman’s Mark', 3, 'pact', 'Every account in the realm, kept on one stick. He has cut your notch.',
+boon('the-tallymans-mark', 'The Tallyman’s Mark', 3, 'pact', 'The Council of Lychbridge has cut you a stick. It hangs between two kings’.',
   'Whenever you draw a Debt, gain 1 Effort. A Debt joins your deck at every gate, and nothing lifts a Debt from you any more.', 'Your debts work for you. There is another one at every gate, and none of them can ever be paid.',
   { d: 'mid', s: 'service unknown', f: 'town outcast uncanny', r: 'burden', m: 'convert burden grow cost', q: 'the-creditors-loan', best: true,
     n: 'Legendary. Debt becomes fuel: each one is a dead card that pays an Effort. The deck fattens by a card a place for the rest of the run, and at 7 Debts the Creditor comes.' });
-boon('the-patience-of-stones', 'The Patience of Stones', 4, 'blessing', 'The stones on the heath were men once, who learned to wait.',
+boon('the-patience-of-stones', 'The Patience of Stones', 4, 'blessing', 'The Bleak Sisters were women once, they say at Ravenden, who learned to wait.',
   'When a round ends you keep every card in your hand, and draw only up to five. Burdens are kept too: a burden in your hand stays there until the fight is over.', 'Nothing in your hand is ever lost. Nothing in your hand ever leaves, either.',
   { d: 'late', s: 'quest', r: 'deck burden keyword', m: 'rule cost', q: 'the-patience-of-stones', best: true,
     n: 'Mythic. Every card is Held, with no draw penalty. The cost is that every burden drawn shrinks the hand for the rest of the fight, so a clean deck is everything and Nerve becomes the only way to clear a clogged hand.' });
@@ -1336,7 +1336,7 @@ service('lighten', 'Lighten', 1, 'smith', 'price', '15 coin.', 'Fuller the blade
 service('melt-down', 'Melt Down', 1, 'smith', 'price', 'One piece of your gear, of uncommon tier or better. No coin.', 'Everything is iron in the end. He tells you so while he works.',
   'He melts the piece and works the metal into your kit: upgrade two cards. A weapon upgrades attacks, armour or a shield upgrades guards, a charm or a tool upgrades tricks or curses.', 'The gear is gone, with its card if it had one.', 'Turn a piece of gear you have outgrown into two better cards.',
   { f: 'town war', s: 'service', r: 'gear deck', m: 'deckwork convert' });
-service('the-wound-smith', 'The Smith Under the Hill', 3, 'smith', 'deal', 'Every Wound in your deck, and one card of his choosing.', 'He does not work iron. Iron, he says, has not suffered enough.',
+service('the-wound-smith', 'The Smith Under the Hill', 3, 'smith', 'deal', 'Every Wound in your deck, and one card of his choosing.', 'The smith under Chalk Barrow does not work iron. Iron, he says, has not suffered enough.',
   'He draws every Wound out of your deck and forges them into Scar-Iron, a hand weapon: your attacks deal 1 more for each Wound that went into it. He keeps one card from your deck as his fee; in the deal you may load the scale to steer which.', 'He takes the fee first. Scar-Iron cannot be sold, mended, or melted down, and takes the hand slot until you die.', 'Every Wound you carry, hammered into a blade. He chooses his own payment.',
   { f: 'under uncanny ruin', d: 'mid', s: 'service', r: 'burden deck', m: 'burden convert deckwork cost', best: true,
     n: 'Legendary. He stands once in a run. A character carrying six Wounds walks out with a clean deck and a weapon better than any on a stall; a careful character has nothing to sell him.' });
@@ -1368,7 +1368,7 @@ service('consecrate', 'Consecrate', 1, 'shrine', 'price', '15 coin.', 'Oil, a wo
 service('renounce', 'Renounce', 2, 'shrine', 'price', '20 coin, and you say it in front of everybody.', 'They make you name each thing. It takes longer than you would like.',
   'Every Foul card leaves your deck. Take one Oath card of two for each, up to 3. If you are Forsworn, you are no longer.', 'A Shame joins your deck. Add a Foul card again in this run and every Oath in your deck breaks on the spot.', 'Give up the dirty work and be sworn in its place.',
   { f: 'holy', d: 'mid', s: 'service', r: 'keyword', m: 'deckwork burden cost' });
-service('sanctuary', 'Sanctuary', 1, 'shrine', 'price', '15 coin to the house, and your weapon left at the door for the stay.', 'Forty days by the old law. Nobody has ever been let stay forty.',
+service('sanctuary', 'Sanctuary', 1, 'shrine', 'price', '15 coin to the house, and your weapon left at the door for the stay.', 'Forty days, by Saint Wend’s law. Nobody has ever been let stay forty.',
   'Whoever hunts you loses the trail: a vendetta’s clock is set back to its start, and no hunter bars a gate in this place.', 'Your hand-slot weapon and its card are out of your deck until the way out.', 'Shake a pursuer, for a while, by going unarmed.',
   { f: 'holy', s: 'service', r: 'quest gear', m: 'ward law cost' });
 
@@ -1408,7 +1408,7 @@ service('stand-surety', 'Stand Surety', 1, 'lender', 'price', 'He pays you 15 co
 service('no-questions', 'No Questions', 0, 'fence', 'price', 'He buys at half price, and pays full price for anything wanted.', 'He does not ask where it came from. He already knows.',
   'Sell gear and relics at half their price, not a third. A wanted relic sold here stops being your problem. He has one piece for sale unseen, uncommon or rare, at 20 coin: you learn what it is when you have paid.', 'What you sell here cannot be bought back anywhere.', 'A better price for anything, and the only buyer for what is being looked for.',
   { f: 'town outcast', s: 'service', r: 'coin gear', m: 'trade ward' });
-service('buy-a-name', 'Buy a Name', 1, 'fence', 'price', '25 coin.', 'A dead man’s papers. He died of something that is not catching.',
+service('buy-a-name', 'Buy a Name', 1, 'fence', 'price', '25 coin.', 'A dead man’s papers, out of Kettlehaven. He died of something that is not catching.',
   'Lose one reputation or brand of your choice. Or, for the next 3 places, pass for a knight, a pilgrim, or an officer of the law.', 'The gleeman, if you keep one, will not sing the new name. A hunter already on your trail is not fooled.', 'Be somebody else, on paper, for long enough.',
   { f: 'town outcast', s: 'service', r: 'attr', m: 'door charge' });
 
