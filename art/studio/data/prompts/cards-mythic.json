@@ -1,0 +1,63 @@
+{
+ "_thread": {
+  "school": "The mythic cards: the rarest things in the game",
+  "view": "one uncanny trait each, physical and quiet: a mouth a little too wide, a chain that ends in an open shackle, wax that will not set, a bell that swings with nobody at the rope, sand that does not fall, candle flames that lean, a notch nobody is seen to cut. Never a glow, a beam or a sparkle. Books are shut: an open page is painted as scribble",
+  "places": "each in the place its deed names (design/cards/cards.md, Mythics): the barrow lord's table, the strongroom, the cathedral, the drowned church, the ferry, the inquisitor's table, the scaffold"
+ },
+ "card/hunger": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a gaunt grey figure in the rotted fur-trimmed gown of a lord, sitting upright at the head of a bare table before one empty wooden bowl, its long thin hands laid flat at either side of the bowl, its mouth hanging open a little too wide",
+  "setting": "in a low stone chamber inside a barrow, with empty benches along the table, lit by one tallow candle that stands beside the bowl",
+  "mood": "It was a man once. It remembers being fed. One small flame, and a place laid for nobody."
+ },
+ "card/blackledger": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "window",
+  "subject": "a great book bound in smooth black leather with iron corners, shut and clasped, lying on a bare counting table, and from its spine a thin iron chain lying in a loop on the table top, ending in one small open shackle beside the book",
+  "setting": "in a stone strongroom, with an iron-bound door standing ajar behind it, in one narrow shaft of grey daylight from a barred window high up",
+  "mood": "Whatever is needed. The interest is the same. Thin grey light on black leather and an open iron cuff."
+ },
+ "card/absolution": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a sheet of pale vellum folded shut, held out in a prelate's hand gloved in white silk with a heavy gold ring over the glove, a great round seal of dark red wax hanging from the sheet on a cord, the wax still wet, one slow red drop falling from it",
+  "setting": "before the dim gold-embroidered breast of a cope, in the warm light of altar candles",
+  "mood": "Sealed, and priced by the sin. Warm candlelight on white silk, and wax that will not set."
+ },
+ "card/thirteenth": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a great cracked bronze church bell swung far over to one side on its timber beam, its iron clapper hanging out of its tilted mouth, and under it the frayed end of a cut bell rope swaying, with nobody there to pull it",
+  "setting": "in the roofless belfry of a drowned church, its broken stone arches wet and hung with weed, under a night sky with a thin moon in torn cloud",
+  "mood": "The bell has twelve strokes. This is one more. Cold moonlight on cracked bronze, and nothing else stirring."
+ },
+ "card/borrowedtime": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a tall thin ferryman in a long grey hooded cloak, the inside of the hood quite dark, one bony hand on his upright pole and the other holding up a small sandglass, the last pale sand hanging in its narrow neck and not falling",
+  "setting": "in white river fog, with the black prow of his flat boat and still grey water dim behind him",
+  "mood": "The ferryman can wait. He has said so. White fog, and sand that has stopped."
+ },
+ "card/bookofnames": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a huge thick book bound in pale cracked hide, shut with two iron clasps, lying on a black table between two tall candles whose flames both lean hard towards it, though nothing else in the room stirs",
+  "setting": "in a bare stone chamber, with an empty high-backed chair pushed back from the table behind it",
+  "mood": "Every name is in it, and it knows who is in the room. Two flames that bend the wrong way."
+ },
+ "card/notchedblock": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a low headsman's block of dark oak with a shallow hollow in its top, its upper edge cut all the way along with small notches as close as the teeth of a comb, and the last notch fresh and pale, a curl of new shaving still hanging from it",
+  "setting": "on the bare boards of an empty scaffold, with dark straw scattered round it, under a smouldering orange evening sky with heavy dark cloud",
+  "mood": "A notch for each. The block is running out of edge. Low orange light on old oak and one new cut."
+ }
+}

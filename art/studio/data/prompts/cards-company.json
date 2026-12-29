@@ -1,0 +1,169 @@
+{
+ "_thread": {
+  "school": "The Company: hired and pressed men, and the one who gives them their orders",
+  "people": "the one who gives the orders is the Sergeant of prompts/figures.json in the same words, seen from behind or behind his shield, never as a face: a stocky man, bareheaded and grey-haired, in a dark red quilted coat under a dented steel breastplate, a round shield on his left arm. The company's own men wear the dark red quilted coat and a wide-brimmed iron hat and carry ash spears. Each hand of the company is one person: the hired spearman (faded green quilted coat, round iron cap, a purse at his belt), the crossbowman (black quilted coat, grey moustache), the old sergeant of the card Sergeant (tall and spare, white moustache, iron hat: another man than the hero, and he does not shout). The Torchbearer, the Camp Follower and the Levy Spearmen are the followers of prompts/followers.json, in the same words, in another view than their tile and their Bound card",
+  "things": "ash spears, and no shield beside them: a shield and a spear in one picture broke 8 times of 10. Shields only where the card is a wall (Cover Me, Stand Behind Me, Close Ranks), and no spear there. The banner is a torn dark red rag on an ash pole. Where the one who orders stands among spears, his sword is left out",
+  "places": "the camp of patched tents with its stacked spears and cook-fire under a cold pink dawn sky, the palisade, the stubble field, the ford, the snow-covered fort yard",
+  "light": "every hour; dark red is the one strong colour"
+ },
+ "card/hiredspear": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a hired spearman, a lean hard man of forty in a faded green quilted coat and a round iron cap, a leather purse at his belt, in a wide stance, driving one long ash spear up at a slant before him in both fists",
+  "setting": "on the trampled grass of a river meadow, with a line of pollard willows behind him under a wide pale overcast sky",
+  "mood": "Paid for the day, and worth it: one hard thrust, well placed. Flat pale daylight on the spear."
+ },
+ "card/torchbearer": {
+  "shot": "back",
+  "who": "two",
+  "light": "fire",
+  "subject": "a thin boy of twelve, seen from behind, with cropped dark hair, in a patched wool tunic too big for him, holding one burning torch high at the full stretch of his arm, and before him in its light a man in a black hood stopped short, one arm thrown up before his eyes",
+  "setting": "in a narrow town lane at night, with wet stone walls close at both sides shining in the torchlight",
+  "mood": "What is seen in time is half parried. Warm torchlight, and whatever waited in the dark caught in it."
+ },
+ "card/campfollower": {
+  "shot": "close",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a broad woman of fifty, seen from the side, in a grey headcloth knotted at the nape and a stained apron, sleeves rolled above thick forearms, standing square with a round wooden shield held up before her, and behind her a wounded lad in a dark red quilted coat sitting propped against a cart wheel",
+  "setting": "beside a baggage cart at the edge of a camp, with tent peaks dim behind under a cold pink dawn sky with thin streaks of cloud",
+  "mood": "Nobody pays her to stand there, and she stands there. Cold early light on scarred boards."
+ },
+ "card/levy": {
+  "shot": "close",
+  "who": "many",
+  "light": "storm",
+  "subject": "three lanky farmers standing shoulder to shoulder, seen from the front at a slant, in rusty wide-brimmed iron kettle hats too big for them and patched quilted jacks, their long ash spears levelled side by side before them, the three iron heads nearest of all",
+  "setting": "before the sharpened stakes of a palisade, on pale trodden straw, in thin rain under a low rain-grey sky",
+  "mood": "Forty days owed, and still in the line. Flat wet light on three spear heads."
+ },
+ "card/flank": {
+  "shot": "back",
+  "who": "many",
+  "light": "low sun",
+  "subject": "a man in a dark red quilted coat and a wide-brimmed iron hat, seen from behind, running in at a crouch with his ash spear held low, and before him the open side of a row of men in grey coats, all turned away, facing a far dim line of dark red coats",
+  "setting": "round the corner of a tall thorn hedge on a field of pale stubble, in low gold evening sun with long shadows",
+  "mood": "They are all looking the other way. That was the plan. Low gold light along the hedge."
+ },
+ "card/whistle": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a stocky bareheaded man in a dark red quilted coat, seen from the side, his head lifted and one hand at his lips, whistling, his other arm raised to beckon, and far off on the ridge a spearman who has stopped, turned and started down the slope towards him at a run",
+  "setting": "on a bare hillside of short grass, under a wide orange evening sky with long bars of dark cloud",
+  "mood": "One note, and somebody is already coming. Two dark shapes on a burning evening sky."
+ },
+ "card/thatone": {
+  "shot": "back",
+  "who": "many",
+  "light": "snow",
+  "subject": "a stocky bareheaded grey-haired man in a dark red quilted coat under a dented steel breastplate, seen from behind, one arm stretched out straight to point, and before him across the yard a row of men in brown hoods, and the one he points at, in a yellow hood, stepping back from the rest",
+  "setting": "in the snow-covered yard of a timber fort, with the log palisade behind them under a low white-grey winter sky",
+  "mood": "Not all of them. That one. Flat snow light, and one yellow hood among the brown."
+ },
+ "card/coverme": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fog",
+  "subject": "a lanky man in a dark red quilted coat and a wide-brimmed iron hat standing braced behind one tall wooden shield, its boards stuck with arrows, and a pace behind him in its shelter a stocky grey-haired man in a dark red quilted coat under a dented steel breastplate, down on one knee, getting his breath",
+  "setting": "on the gravel of a shallow ford, with more arrows standing in the bank behind them, in thick white morning fog",
+  "mood": "A wall with a man holding it up, for as long as it takes. White fog, and arrows out of it."
+ },
+ "card/standbehind": {
+  "shot": "close",
+  "who": "many",
+  "light": "clear",
+  "subject": "a stocky man in a dark red quilted coat and a dented steel breastplate walking forward, his grey head down behind a round shield raised on his left arm, and close behind him in single file a thin boy, a broad woman in a grey headcloth and a lanky man in an iron hat",
+  "setting": "seen at a slant from the front on a pale dusty road, with arrows standing in the shield and in the dust, in hard clear daylight under a cold blue sky streaked with thin cloud",
+  "mood": "They are behind him. That works both ways. Clear cold light on the shield and the dust."
+ },
+ "card/doublepay": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a lean brown hand held out open in a frayed green quilted cuff, two small heaps of silver coins lying side by side on its palm, the fingers just beginning to close",
+  "setting": "before the dim ash shaft of a spear and a dark red quilted coat close behind it, in the warm light of a camp fire at night",
+  "mood": "Loyalty has a rate. So does everything. Warm firelight on silver and a hard palm."
+ },
+ "card/onmyword": {
+  "shot": "below",
+  "who": "many",
+  "light": "dawn",
+  "subject": "a stocky grey-haired man, seen from behind and below, bareheaded, in a dark red quilted coat under a dented steel breastplate, his right arm raised straight up with the fist closed, and at both sides of him the tall ash spears of his men standing upright above him, waiting for the arm to fall",
+  "setting": "on a low grassy bank in the camp, under a cold pink dawn sky with thin streaks of cloud",
+  "mood": "Nobody moves until the arm comes down. Cold early light on a raised fist and a row of spear heads."
+ },
+ "card/crossbowman": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a crossbowman, a heavy-set man of fifty with a grey moustache, in a black quilted coat and a round iron cap, seen from the front, sighting along a crossbow held level in both hands, its curved steel bow spread wide like a pair of horns",
+  "setting": "at the sill of a wide loft hatch, his elbows on the boards, with dim roof beams behind his head, in cold grey daylight from the open hatch",
+  "mood": "One bolt, well chosen, and all the time in the world to choose it. Still grey light on the steel bow."
+ },
+ "card/closeranks": {
+  "shot": "close",
+  "who": "many",
+  "light": "low sun",
+  "subject": "a row of men in dark red quilted coats and wide-brimmed iron hats standing shoulder to shoulder, seen from the front at a slant, their round wooden shields held rim over rim in one unbroken wall, and the last man stepping sideways into the one gap that is left",
+  "setting": "on a field of pale stubble, in low gold evening sun, with their long shadows running out before them under an amber sky",
+  "mood": "Shoulder to shoulder, and nobody the hero. Low gold light on a wall of scarred boards."
+ },
+ "card/sergeant": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "an old sergeant of spearmen, a tall spare man of sixty with a clipped white moustache and a shut mouth, in a wide-brimmed iron hat that shadows his eyes and a dark red quilted coat, lifting one gloved hand a little, palm down",
+  "setting": "before a rank of men in dark red coats who have all turned their heads to the hand, dim behind his shoulders, under a flat pale grey sky",
+  "mood": "He does not shout. He has not needed to for years. Flat grey daylight, and every eye on one hand."
+ },
+ "card/together": {
+  "shot": "deed",
+  "who": "many",
+  "light": "clear",
+  "subject": "five men in dark red quilted coats and wide-brimmed iron hats lunging forward in the same instant, their long ash spears thrust out side by side like the teeth of a rake, and six paces before the points a big man in grey mail reeling back with his arms flung wide",
+  "setting": "on a wide bare field of pale dust, in bright noon sun under a clear blue sky with small white clouds",
+  "mood": "Not one after another. All of them. Now. Hard noon light on five spears that move as one."
+ },
+ "card/holdline": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "snow",
+  "subject": "a single thin line of men in dark red quilted coats standing shoulder to shoulder along the top of a low earth bank, their spears upright, and below them, coming up the white slope from the whole width of the valley, a great dark crowd many times their number",
+  "setting": "on a bare snow-covered hillside, under a low iron-grey winter sky",
+  "mood": "Nobody is asked to win. Only to stay. Flat snow light, and one thin dark red line."
+ },
+ "card/knowwork": {
+  "shot": "through",
+  "who": "many",
+  "light": "dawn",
+  "subject": "a rank of spearmen in dark red quilted coats and wide-brimmed iron hats standing ready on wet grass, their ash spears upright and their breath smoking, all of them already armed and in their places, looking towards the viewer and waiting",
+  "setting": "seen from the dark inside a tent through its torn open flap, with the grey ash of a dead cook-fire before them, under a cold pink dawn sky with thin streaks of cloud",
+  "mood": "Nobody called them. Nobody has had to for a long time. Cold early light on men who are ready."
+ },
+ "card/spendthem": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a row of four fresh grave mounds, each with a broken ash spear stuck upright at its head and a rusty iron hat hung on the spear",
+  "setting": "beside a muddy road, with the churned tracks of a marching column going on past them and away, under a dull red dusk sky with long dark cloud",
+  "mood": "There are always more. That is the trouble with them. The last red light on four iron hats."
+ },
+ "card/colours": {
+  "shot": "below",
+  "who": "many",
+  "light": "storm",
+  "subject": "a tall ash pole with a torn dark red rag of a banner streaming from its top, held upright by a bareheaded lad in a dark red quilted coat, and crowding close round him the iron hats and lifted faces of men who all look up at the cloth",
+  "setting": "on a bare hilltop in a hard wind, under a black storm sky split by one band of pale light",
+  "mood": "Men will die for a rag on a pole. It only has to stay up. Pale storm light on torn red cloth."
+ },
+ "card/diefor": {
+  "shot": "back",
+  "who": "two",
+  "light": "fire",
+  "subject": "a thin young man in a dark red quilted coat, seen from behind, standing with his bare head up and both arms spread wide to bar the way, and four paces before him a huge man in black mail with one long axe raised high over his head for the blow",
+  "setting": "between the burning tents of a camp at night, with sparks blowing past and the red glare of the fire behind the axe",
+  "mood": "One of them does, each time. Red firelight round two dark shapes, and the blow not yet fallen."
+ }
+}

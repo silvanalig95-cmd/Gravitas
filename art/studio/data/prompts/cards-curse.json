@@ -1,0 +1,179 @@
+{
+ "_thread": {
+  "school": "The Evil Eye: ill will that is said, looked, tied and left lying, and what it does to a man",
+  "people": "an old woman of the village, in the words of hero/crone in figures.json, shortened: a white linen headcloth (tied under her chin), a dark olive wool gown, a patched shawl, a crooked blackthorn stick; seen from the side or from behind, her pale clouded eye only where the look is the deed (Sour Look). Whoever it falls on is a man of the land, most often a big man in a rust-red coat",
+  "things": "what a curse is made of, close and still, one in a picture: the straw doll and its pins, the knot in the red wool cord, the black egg on the doorstep, the jar, the notched stick, the eye marked in soot",
+  "places": "the turf-roofed hut at the edge of the marsh, the village lane and its doors, the well, the churchyard, the crossroads on the heath",
+  "light": "every hour; the sour pale yellow sky with low mist of the crone's marsh comes back (Lay It On, Blight). The uncanny is physical and quiet: nothing glows",
+  "apart": "The Reader (cards-tempo.json) shares the old woman, in the same words: there she watches an armed man and steps out of his way; here she does something to him, and he is most often still. Call It there has her pointing stick and a man stopped on a causeway, so Name It has crows and a man running; How It Ends has her walking away, so Hollow Words has her waiting at the end of both roads",
+  "murmur": "card/murmur was written before the school had its thread and stands in cards-other.json: a figure in a ragged black hood, at dusk"
+ },
+ "card/illwish": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "a single black hen's egg set in a small ring of thorn twigs on the worn stone doorstep of a farmhouse, close against the foot of its shut plank door",
+  "setting": "with white frost on the step and on the lowest boards of the door, in the first grey-pink light of dawn",
+  "mood": "Left in the dark for whoever opens the door first. Small, cold and meant. Thin first light."
+ },
+ "card/pins": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a small crude straw doll stuck through with a dozen long iron pins, held upright in the thin brown hand of an old woman, the cuff of a dark olive wool sleeve at her wrist",
+  "setting": "over a rough table in a dark hut, with bundles of dried herbs dim behind it, lit by the small flame of one tallow candle",
+  "mood": "Each pin is for something he has not done yet. Patient and close, by one small flame."
+ },
+ "card/vein": {
+  "shot": "close",
+  "who": "two",
+  "light": "clear",
+  "subject": "an old woman in a white linen headcloth and a dark olive wool gown stepping back with a small curved knife held low, and a step before her a big man in a rust-red coat standing still, clasping his own bare forearm, one thin line of red running down over his wrist",
+  "setting": "in a village lane, against a sunlit limewashed wall, under a clear blue noon sky with a few small clouds",
+  "mood": "A small cut, and she keeps a little of what comes out. Bright noon sun on a white wall, and one red thread."
+ },
+ "card/wardsign": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fog",
+  "subject": "an open palm held up flat towards us with its thin brown fingers spread, a wide staring eye marked on it in black soot, and dim behind it the white linen headcloth and patched shawl of the old woman who holds it up",
+  "setting": "in thick grey fog on a marsh path, with the stems of dead reeds dim at either side",
+  "mood": "It looks back at whatever is coming, and does not blink. Flat grey fog light on the marked palm."
+ },
+ "card/sourlook": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "an old woman looking back over her shoulder, small and bent, in a white linen headcloth tied under her chin and a patched shawl, half turned away, one pale clouded eye on whoever is behind her, her mouth drawn down hard at the corners",
+  "setting": "at the half-door of a dairy, with a shelf of milk pans dim behind her, in grey daylight from the yard",
+  "mood": "One look, and the day turns a little. Thin grey daylight on white linen."
+ },
+ "card/layiton": {
+  "shot": "deed",
+  "who": "two",
+  "light": "dusk",
+  "subject": "an old woman standing with both arms stretched out before her and her palms turned down, in a dark olive wool gown and a white linen headcloth, and three paces before her a man in a rust-red hood sinking to one knee, his head and shoulders bowed as if under a great load",
+  "setting": "on a marsh causeway among reeds, with still black water at either side, under a sour pale yellow evening sky with low mist",
+  "mood": "All of it at once, and it has weight. Flat sour yellow light and two dark shapes."
+ },
+ "card/tally": {
+  "shot": "below",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a bent old woman in a patched shawl and a white linen headcloth, raising a crooked blackthorn stick high in one fist, the whole black length of it cut with rows of small pale notches",
+  "setting": "against a wide amber evening sky with long thin bars of cloud, the bare top of a thorn tree at one side",
+  "mood": "Every notch is one he already owes, and the stick comes down for all of them. Low amber light behind her."
+ },
+ "card/hex": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "an old woman standing close against the shut plank door of a house, seen from the side, in a white linen headcloth and a dark olive wool gown, her mouth at the crack of the door and one palm laid flat on the wood",
+  "setting": "in a village lane at night, with a thin line of warm light under the door and a thin moon over the black thatch",
+  "mood": "Said quietly; it does not need to be loud. Blue night, and one thread of warm light."
+ },
+ "card/eye": {
+  "shot": "close",
+  "who": "two",
+  "light": "window",
+  "subject": "a small old woman in a white linen headcloth standing quite still in the open doorway of an alehouse, looking in, and near before her a big man in a rust-red coat turned towards her on his bench, an earthenware cup falling from his open hand",
+  "setting": "in a low dark room with a plank table, the daylight from the doorway bright behind her and along the edge of the table",
+  "mood": "She only looked at him. He dropped the cup. Pale door light in a dark room."
+ },
+ "card/wither": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a big man in a rust-red coat staring down at his own right arm, which hangs thin, grey and wasted out of its rolled sleeve, his sword hanging slack in its hand",
+  "setting": "on a bare field, with a dead leafless tree behind him under a low flat grey sky",
+  "mood": "The strength goes out of the arm first. Dull grey daylight, and nothing left to hit with."
+ },
+ "card/spite": {
+  "shot": "deed",
+  "who": "many",
+  "light": "snow",
+  "subject": "an old woman in a torn dark olive wool gown and a white linen headcloth standing very straight, holding out one grey stone on her open palm, more stones lying dark in the snow round her, and six paces before her a knot of villagers in brown hoods backing away",
+  "setting": "on the trodden snow of a village green, with one low thatched house dim behind them under a heavy white-grey winter sky",
+  "mood": "Everything done to her, handed on. Flat snow light on one stone in an open palm."
+ },
+ "card/hollow": {
+  "shot": "back",
+  "who": "many",
+  "light": "dawn",
+  "subject": "a man in a rust-red coat stopped at a fork in the road, seen from behind, his sword half out of its scabbard, and far off along each of the two roads the same small old woman in a white linen headcloth standing in the middle of the way, waiting",
+  "setting": "on a bare heath where the track divides round one thorn tree, under a cold green-yellow dawn sky with one long dark cloud",
+  "mood": "Whatever he does next, he was told it would fail. Cold first light on two roads."
+ },
+ "card/knot": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "one hard knot tied in the middle of a thick red wool cord, pulled so tight that the cord has bitten into itself, the ends of the cord lying out straight to either side",
+  "setting": "on a bare scrubbed table top, beside the foot of a clay candlestick, in the small light of one candle",
+  "mood": "Tied and left on the table, it only gets tighter. One steady flame on red wool."
+ },
+ "card/feed": {
+  "shot": "close",
+  "who": "two",
+  "light": "fire",
+  "subject": "an old woman sitting upright on a stool, in a white linen headcloth and a patched shawl, lifting a wooden bowl to her mouth, her cheeks round and red, and across the hearth from her a big man in a rust-red coat sunk grey and hollow on a bench, his own bowl untouched",
+  "setting": "in a low turf-roofed hut, with a small fire of red embers on the floor between them and smoke-black rafters above",
+  "mood": "His bad luck has to go somewhere. Warm red firelight on her, and almost none on him."
+ },
+ "card/sourwell": {
+  "shot": "deed",
+  "who": "one",
+  "light": "night",
+  "subject": "an old woman in a patched shawl and a white linen headcloth leaning over the low stone rim of a village well, letting one small dead black bird fall from her open hand into the dark of it",
+  "setting": "on an empty village green, with the well's tall timber windlass and its little roof standing over her, under a deep blue night sky with a thin moon",
+  "mood": "Nothing he drinks will help him now. Cold moonlight on stone, and no sound."
+ },
+ "card/blight": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "fog",
+  "subject": "a wide field of ripe yellow barley with one ragged black patch of rot in its middle, the stalks there fallen, wet and dark, and long black tongues of it reaching out into the standing grain",
+  "setting": "below a low bare hill with one dead tree, under a sour pale yellow sky, with thin mist lying along the hedges",
+  "mood": "It spreads. That is all it knows how to do. Sickly yellow light through mist."
+ },
+ "card/nameit": {
+  "shot": "pair",
+  "who": "two",
+  "light": "storm",
+  "subject": "an old woman pointing, in a white linen headcloth and a wind-torn patched shawl, one arm stretched out straight and her mouth open on a single word, and far off a man in a grey cloak running, a line of black crows flying straight after him",
+  "setting": "on an open heath of bent dry grass, with one leaning wooden wayside cross far off, under a black storm sky with one pale rent",
+  "mood": "A thing with a name can be found again. Pale storm light, and one word said aloud."
+ },
+ "card/doom": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a narrow grave freshly dug in a snowy churchyard, a spade standing upright in the heap of black earth beside it, three crows sitting on the heap, and far beyond it a man in a rust-red coat walking past along the churchyard wall, small, not looking",
+  "setting": "among leaning wooden crosses capped with snow, under a heavy white-grey winter sky",
+  "mood": "Three days, said the old women, and they were generous. Flat snow light on black earth."
+ },
+ "card/overlook": {
+  "shot": "back",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a man crouched behind his tall rust-red shield, in a wide-brimmed iron hat and a quilted linen coat, and above the rim of the shield, on the bank beyond, an old woman in a white linen headcloth and a dark olive wool gown standing quite still and looking down over the shield at him",
+  "setting": "in a sunken lane below an earth bank, with bare hawthorn along its top, under a flat pale grey sky",
+  "mood": "Its best defence is no defence against this. Flat grey daylight, and one steady look."
+ },
+ "card/jar": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a squat brown clay jar with a waxed cloth tied down over its mouth, the cloth bulging a little as if pressed from inside, standing on a plank table before an empty chair, a wooden plate set before it as for a guest",
+  "setting": "in a low dark room, lit by one candle burning on the table beside it, with the black mouth of a cold hearth behind",
+  "mood": "It asks for nothing but a place at the table. One candle, and something that is not asleep."
+ },
+ "card/saidthrice": {
+  "shot": "person",
+  "who": "one",
+  "light": "night",
+  "subject": "an old woman seen from the side, in a white linen headcloth and a patched shawl, her mouth just shut, three small white clouds of breath hanging in a row in the still air before her lips, the first as whole as the last",
+  "setting": "on a frozen track before the black wall of a pine wood, under a black night sky with small hard stars",
+  "mood": "Once is a wish. Twice is a threat. The third has nowhere left to go. Cold starlight on three white breaths."
+ }
+}

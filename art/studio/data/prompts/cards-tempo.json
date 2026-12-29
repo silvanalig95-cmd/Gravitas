@@ -1,0 +1,169 @@
+{
+ "_thread": {
+  "school": "The Reader: the one who watches, and the one who is read",
+  "people": "the one who reads is the Crone of prompts/figures.json in the same words, small in the picture and nearly still, seen from behind or from the side, never her face or her clouded eye: a small bent old woman in a white linen headcloth tied under her chin, a dark olive wool gown and a patched shawl, a crooked blackthorn stick in her hand. The white headcloth is what keeps her a woman: it is in every card that shows her. The one who is read is a big armed man of the land, another one in every card (another coat, another weapon), loud and in motion: he winds up, swings, misses, stops",
+  "things": "his one weapon and her stick, and the two never touch: his blow is a breath before her or a breath past her",
+  "places": "her country: the marsh with its reeds and still black water, the dyke road, the turf-roofed hut, the village at its edge",
+  "light": "every hour, more day than dark: reading needs light. Her own sky, a sour pale yellow evening with low mist, comes back in Size Up and I Know How This Ends"
+ },
+ "card/sizeup": {
+  "shot": "back",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a small bent old woman, seen from behind, in a white linen headcloth and a dark olive wool gown, leaning on a crooked blackthorn stick with her head tilted to one side, and six paces before her a huge man in a rusty mail shirt, his fists on his hips, looking down at her",
+  "setting": "at the edge of a marsh, with reeds and still black water dim behind him under a sour pale yellow evening sky with low mist",
+  "mood": "She has not moved, and she is already at work on him. Flat yellow light, and a long look."
+ },
+ "card/anticipate": {
+  "shot": "deed",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a big man in a brown leather jerkin with a heavy wooden club drawn far back over his shoulder, only now beginning his swing, and four paces before him a small bent old woman in a white linen headcloth and a dark olive wool gown already stepping behind the trunk of a pollard willow",
+  "setting": "on a dyke beside a ditch of still water, under a flat pale overcast sky",
+  "mood": "The blow has not started, and she is already where it cannot reach. Flat pale daylight."
+ },
+ "card/seenbefore": {
+  "shot": "close",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a small bent old woman standing aside with her crooked blackthorn stick lifted, in a white linen headcloth and a dark olive wool gown, and two paces past her a big man in a green coat who has lunged at where she stood, far out over his front foot, his sword in empty air",
+  "setting": "on a village green, with thatched roofs dim behind them, in low gold morning sun with long shadows on the grass",
+  "mood": "The same lunge as the last three. The stick is already up. Low gold light on the green."
+ },
+ "card/takeopening": {
+  "shot": "through",
+  "who": "two",
+  "light": "clear",
+  "subject": "a gate guard in a blue coat and a wide-brimmed iron hat turned away with a leather flask tilted to his mouth, and behind his back a small bent old woman in a white linen headcloth and a dark olive wool gown walking quietly past him out into the road",
+  "setting": "seen from the dark inside a gate passage through its round stone arch, with the sunlit road and a bright clear blue sky beyond",
+  "mood": "He is busy. That is all an opening is. Bright daylight beyond a dark arch."
+ },
+ "card/tell": {
+  "shot": "person",
+  "who": "one",
+  "light": "fog",
+  "subject": "a big heavy-jawed man in a brown hood and a grey quilted coat, seen from the front, his sword still held low, and his right shoulder already hitched up high beside his ear, a breath before he swings",
+  "setting": "on a marsh track in thin white mist, with reeds dim behind his shoulders",
+  "mood": "Everyone has one. His is the shoulder. Pale mist light, and one thing that gives him away."
+ },
+ "card/bait": {
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a small bent old woman holding out a leather purse at the full stretch of one arm, seen from the side, in a white linen headcloth tied under her chin and a dark olive wool gown, and in her other hand, behind her back, a crooked blackthorn stick",
+  "setting": "on a lonely heath road at dusk, with the dim shape of a man in a black hood stepping out of the gorse before her, under a dull violet evening sky with long dark clouds",
+  "mood": "Here it is. Come and take it. The last dull light on the purse, and none on the stick."
+ },
+ "card/watchfeet": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "snow",
+  "subject": "the feet of a big man in low soft leather shoes tied with a thong round each ankle, set wide apart in trodden snow, the back heel already lifted and the weight going onto the front foot, the hem of his brown coat passing out of sight above",
+  "setting": "among his own footprints, which make the same three steps over and over in the snow, with the tip of a blackthorn stick resting in the snow a few paces beyond",
+  "mood": "The sword lies. The feet cannot. Flat winter light on trodden snow."
+ },
+ "card/crowd": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "clear",
+  "subject": "a close press of marsh folk in brown hoods and grey shawls packed tight on every side round one big man in mail and a tall iron helmet, who stands head and shoulders above them with his sword held high over their heads, where he has no room to swing it",
+  "setting": "in a narrow village street between low thatched houses, in bright clear daylight under a pale blue sky with high thin cloud",
+  "mood": "No room to swing, no room to step, and they keep coming closer. Bright daylight on one raised sword."
+ },
+ "card/goad": {
+  "shot": "deed",
+  "who": "two",
+  "light": "storm",
+  "subject": "a small bent old woman behind a low stone wall, in a white linen headcloth and a dark olive wool gown, jabbing her crooked blackthorn stick out over it, and six paces off a huge red-faced man in a yellow coat coming at her with his head down and his sword swung up wildly",
+  "setting": "on a bare hill pasture, under a black storm sky with one pale rent in it, the first rain falling",
+  "mood": "His mother, his lord, his sword arm. She picked one. Pale storm light on a man past thinking."
+ },
+ "card/halfstep": {
+  "shot": "close",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a huge man in a grey leather coat at the end of his stroke, the head of his long axe sunk in the top of a gatepost, and half a pace beside the post a small bent old woman in a white linen headcloth and a dark olive wool gown, leaning calmly on her blackthorn stick",
+  "setting": "at the gate of a muddy farmyard with pale puddles, with a wattle fence behind them under a flat grey overcast sky",
+  "mood": "Half a step is enough, if it is the right half. Flat grey daylight on a post split to the middle."
+ },
+ "card/callit": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a small bent old woman pointing her crooked blackthorn stick at the place where the cut will come, seen from behind, in a white linen headcloth and a dark olive wool gown, and far along the causeway a tall man in an ochre coat stopped with his sword only just lifted, glaring at the stick",
+  "setting": "on a causeway of pale planks over the marsh, with still water at both sides, under a cold green-gold dawn sky with thin cloud",
+  "mood": "Say it before he does it. He hates that. Two dark shapes in cold first light."
+ },
+ "card/stepinside": {
+  "shot": "back",
+  "who": "two",
+  "light": "fire",
+  "subject": "a small bent old woman with her crooked blackthorn stick lifted, in a white linen headcloth and a dark olive wool gown, and two paces before her a huge man in a red coat at the top of a great backswing, his long two-handed sword swung far back behind him and his whole chest open",
+  "setting": "in a barn at night, among heaped straw, by the light of one lantern hung on a post behind him",
+  "mood": "A big swing has a quiet place in the middle. Lantern light on an open chest."
+ },
+ "card/notyet": {
+  "shot": "deed",
+  "who": "two",
+  "light": "snow",
+  "subject": "a small bent old woman holding up one open palm without looking round, in a white linen headcloth and a dark olive wool gown, and four paces behind her a huge man in a black coat standing with a great wooden mallet held high over his head, and not bringing it down",
+  "setting": "on a frozen pond in falling snow, with white reeds behind them under a low white-grey snow sky",
+  "mood": "He will do it. Only not when he meant to. Soft snow light on a blow that has to wait."
+ },
+ "card/measure": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "low sun",
+  "subject": "a thin brown old hand in a frayed olive wool cuff holding a crooked blackthorn stick upright, the thumb set against the wood as a mark, and far beyond it a big man in a green hood with a sword, no taller than the span from the thumb to the tip of the stick",
+  "setting": "on a pale dusty road between low fields, in low amber evening sun with his long shadow lying towards the viewer",
+  "mood": "Reach, temper, bad knee. She has his sum. Low amber light on an old hand."
+ },
+ "card/wrongfoot": {
+  "shot": "close",
+  "who": "two",
+  "light": "fog",
+  "subject": "a big man in a blue hood and a mail shirt plunged to the thighs in black marsh water, his sword arm flung up, and four paces behind him on a dry tussock a small bent old woman in a white linen headcloth and a dark olive wool gown, leaning on her stick",
+  "setting": "among tall reeds in white marsh mist, with a line of stepping stones going off to one side",
+  "mood": "He stepped where she was going to be. She is not. White mist on still black water."
+ },
+ "card/byheart": {
+  "shot": "close",
+  "who": "two",
+  "light": "window",
+  "subject": "a small bent old woman sitting on a low stool, in a white linen headcloth and a dark olive wool gown, holding her crooked blackthorn stick out behind her without looking round, its tip aimed at the throat of a big man in a brown coat stopped short two paces behind her, his sword raised",
+  "setting": "inside a low turf-roofed hut, beside the open door, which throws a square of grey daylight across the earth floor",
+  "mood": "She could say his part along with him. Grey daylight from the door, and a stick that is already there."
+ },
+ "card/threemoves": {
+  "shot": "above",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a worn wooden chequered game board with rough carved pieces of pale bone and dark wood standing on it, and over its far corner a thin brown old hand in an olive wool cuff setting one pale piece down well ahead of all the others",
+  "setting": "on a rough plank table, beside one tallow candle in an iron holder that lights the board from one side",
+  "mood": "This round is settled. She is playing the next one. One warm flame, and long shadows from small pieces."
+ },
+ "card/gapinpattern": {
+  "shot": "close",
+  "who": "two",
+  "light": "clear",
+  "subject": "a knight in dented grey plate armour, his sword arm lifted high so that the plates part at his armpit and show dark cloth, and two paces before him a small bent old woman in a white linen headcloth and a dark olive wool gown, her blackthorn stick levelled at that one place",
+  "setting": "on a tourney ground of pale sand, with striped tents far behind them, in bright clear morning sun under a blue sky with thin white cloud",
+  "mood": "He does it every third stroke. Everyone does something. Clear morning light on grey plate and one dark gap."
+ },
+ "card/howitends": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a small bent old woman walking away with her back already turned, in a white linen headcloth and a dark olive wool gown, leaning on a crooked blackthorn stick, and far behind her a big man in a torn red coat sunk on his knees, his head hanging and his sword fallen beside him",
+  "setting": "on a dyke road at the edge of a marsh, with reeds and still black water at both sides, under a sour pale yellow evening sky with low mist",
+  "mood": "She has read this one before. The ending is weak. Flat yellow light, and she does not look back."
+ },
+ "card/openbook": {
+  "shot": "below",
+  "who": "one",
+  "light": "clear",
+  "subject": "a huge bare-armed man in a sleeveless grey sheepskin jerkin standing square with both arms flung wide, his sword held far out to one side, his whole chest and belly open, his head thrown back and his mouth wide open in a shout",
+  "setting": "on a bare green hilltop, in bright noon sun under a wide clear blue sky with a few small white clouds",
+  "mood": "Nothing about him is hidden, and nothing is hard to follow. Clear noon light on a man in plain sight."
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "_thread": {
+  "school": "Cold Nerve: the one who can wait, and does not flinch",
+  "people": "the huntsman, in the words of hero/huntsman in figures.json, shortened: a tall spare man in a moss-green hooded wool coat, hood up, seen from the side or from behind; those he waits for are men of the land (a rust-red coat, a grey mail shirt, a grey cloak)",
+  "things": "his short boar spear or his long knife, never both in one picture; the leather dice cup and the knucklebones of the gaming table; frost, ice, still water, breath",
+  "places": "the beech wood in autumn and in winter, the frozen lake, the forest pool, the alehouse table, the camp fire",
+  "light": "cold and still for the most part: fog, frost, snow, first light; fire only at the table and in the camp; moss-green is the one colour that comes back",
+  "apart": "The Bleeder shares the huntsman: there he cuts and follows, and red is the colour; here nothing bleeds, and he stands, sits or kneels still"
+ },
+ "card/bidetime": {
+  "shot": "back",
+  "who": "many",
+  "light": "fog",
+  "subject": "a tall spare man in a moss-green hooded wool coat sitting quite still on a mossy log, his short boar spear resting on his shoulder, and far down the slope before him three riders in dark cloaks passing along the valley road without looking up",
+  "setting": "at the edge of a beech wood in autumn, with white mist lying in the valley and the far hills dim above it",
+  "mood": "He has all day, and they do not know it. Soft white fog light, and nothing stirring."
+ },
+ "card/stillness": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a spare weathered man in a moss-green wool hood and coat standing with his back flat against a pale birch trunk, perfectly still, a grey-feathered arrow standing in the bark a hand's breadth from his hood",
+  "setting": "in a bare birch wood in late autumn, with thin white trunks going back into flat grey daylight",
+  "mood": "He did not move before it came, and he does not move now. Flat grey light among white trunks."
+ },
+ "card/waitopening": {
+  "shot": "deed",
+  "who": "two",
+  "light": "low sun",
+  "subject": "a huntsman in a moss-green hooded wool coat standing side-on and quite still, his short boar spear held back low at his hip, and four paces before him a big man in a rust-red coat at the end of a wild swing, his arms carried wide and his whole side open",
+  "setting": "in a beech wood in autumn, on a floor of pale fallen leaves, with low gold morning sun slanting between the bare trunks through drifting mist",
+  "mood": "He has waited a whole round for this, and here it is. Low gold light on the spear blade."
+ },
+ "card/steady": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a tall man in a moss-green hooded wool coat standing quite still in the middle of a frozen lake, his arms held a little out from his sides, long black cracks running out across the white ice from where he stands",
+  "setting": "on a wide sheet of grey-white ice, with a dark line of firs along the far shore under a heavy white-grey snow sky",
+  "mood": "Not a step, not a breath too many, until it settles. Flat white winter light."
+ },
+ "card/coldeye": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a spare man in a moss-green hooded wool coat standing quite still with his arms at his sides, looking, and far before him a huge man in a grey wolfskin checked in mid-stride, the club in his raised fist sinking",
+  "setting": "on a bare frozen heath, under a cold blue dusk sky with one thin band of green light along the horizon",
+  "mood": "He is looked at, and weighed, and the blow comes out smaller. Cold blue dusk, very still."
+ },
+ "card/coiled": {
+  "shot": "deed",
+  "who": "two",
+  "light": "night",
+  "subject": "a lean man in a moss-green hooded wool coat down on one knee behind a mossy boulder, his body gathered tight and leaning forward, a long knife held back at his hip, and far beyond the boulder a sentry in a grey cloak standing by a small watch fire",
+  "setting": "on a rocky wooded slope at night, under a deep blue night sky with a thin moon behind bare branches",
+  "mood": "Everything is drawn in tight, and it will all come out at once. Cold moonlight on a still shape."
+ },
+ "card/throwitin": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a hooded man in a moss-green wool coat sitting on a log beside a campfire, seen from the side, tossing a leather dice cup into the flames with one open hand, his head already turned away to the dark",
+  "setting": "in a forest camp at night, with a pack and a rolled blanket behind him and black pine trunks at the edge of the firelight",
+  "mood": "A bad throw is not worth keeping: into the fire with it, and on. Warm firelight, cold dark behind."
+ },
+ "card/coldblood": {
+  "shot": "close",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a tall spare man standing calm and unhurried in a moss-green hooded wool coat, wiping a long knife clean on a rag, and a few paces behind him a man in a grey mail shirt sitting slumped against a tree trunk with his head sunk on his chest",
+  "setting": "on a frosted woodland path, with bare grey trunks behind them under a low dull grey sky",
+  "mood": "No anger in it and no hurry: a thing that needed doing. Dull grey light and white frost."
+ },
+ "card/steeled": {
+  "shot": "below",
+  "who": "one",
+  "light": "clear",
+  "subject": "a huntsman standing upright and unhurried in a moss-green hooded wool coat, his short boar spear raised high in both hands with its broad grey blade pointing straight down, held there a moment before the thrust",
+  "setting": "against a high clear cold blue sky with thin streaks of cloud, the bare top of one beech at one side",
+  "mood": "Decide first. The rest is only the arm. Clear hard daylight, and no doubt left in it."
+ },
+ "card/secondlook": {
+  "shot": "close",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a man in a moss-green hooded wool coat down on one knee beside a line of footprints in the mud, seen from the side, one bare hand held just above the nearest of them, his head turned to look back the way the tracks came",
+  "setting": "on a muddy forest track at daybreak, with wet ferns at either side under a pale yellow dawn sky seen through bare branches",
+  "mood": "The first look is what he wants you to see; the second is what he did. Thin early light on wet mud."
+ },
+ "card/fold": {
+  "shot": "close",
+  "who": "many",
+  "light": "window",
+  "subject": "a tall spare man rising from a tavern table in a moss-green hooded wool coat, one hand setting his leather dice cup mouth down on the boards, already turning to go, while across the table two men in dark brown hoods stay seated and watch him",
+  "setting": "in a low alehouse room, with grey daylight from one small window on the table top and on a little heap of coins left lying",
+  "mood": "A bad hand, set down in good time. Thin grey window light, and a stool pushed back."
+ },
+ "card/bones": {
+  "shot": "above",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "five small pale knucklebones just cast on the dark boards of a table, lying scattered where they fell, a weathered hand in a moss-green wool sleeve drawn back open above them, and a small heap of silver coins at one side",
+  "setting": "on a rough tavern table, with a tallow candle burning at its edge and a wet ring left by a cup",
+  "mood": "The bones do not care; that is their whole appeal. One candle flame on pale bone."
+ },
+ "card/keepcounsel": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a weathered man with the moss-green wool hood of his coat pulled low over his eyes, his arms folded on his chest and his mouth shut in a hard straight line, saying nothing",
+  "setting": "in a stone guardroom, with the dim shapes of two men leaning in at him from either side, lit by one horn lantern on a hook",
+  "mood": "What he does not say cannot be parried. Warm lantern light on a shut mouth."
+ },
+ "card/readypoint": {
+  "shot": "close",
+  "who": "two",
+  "light": "fog",
+  "subject": "a tall man seen from close beside him, in a moss-green hooded wool coat, holding his short boar spear out level and quite still, its broad grey blade large and near, and ten paces beyond its point a big man in a rust-red coat who has stopped short",
+  "setting": "on a forest ride in thick white fog, with the trunks of beeches dim at either side",
+  "mood": "It does nothing. It is only there, pointing. Soft white fog light on grey steel."
+ },
+ "card/ironwill": {
+  "shot": "deed",
+  "who": "one",
+  "light": "night",
+  "subject": "a tall spare man walking steadily along a forest path in a moss-green hooded wool coat, a small horn lantern held low in one hand, looking straight ahead, while pairs of pale eyes watch him from the black between the trunks at either side",
+  "setting": "in a dense pine wood at night, the lantern's small warm circle on the path and on the nearest trunks, and nothing but black beyond",
+  "mood": "Fear is a thing he may have later. One small warm light, and a great many eyes."
+ },
+ "card/resolve": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a worn man in a moss-green hooded wool coat walking on up a long bare slope, leaning into the wind with his short boar spear in his fist like a staff, one long line of his own footprints running back down behind him",
+  "setting": "on an open hillside in driving sleet, under a low iron-grey storm sky with a paler band at the crest of the hill",
+  "mood": "There is a little more. There always is. Grey storm light, and the top not far now."
+ },
+ "card/lookdeath": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a spare grey-bearded man in a moss-green wool coat with its hood pushed back, seen from the side, holding up a brown human skull in one hand at the height of his own eyes and looking steadily into its sockets",
+  "setting": "in the doorway of a charnel house, with shelves of stacked bones dim behind him and pale daylight from the door on the skull",
+  "mood": "Seen close, it is smaller than they say. Pale daylight on old bone."
+ },
+ "card/deadcalm": {
+  "shot": "close",
+  "who": "many",
+  "light": "fire",
+  "subject": "a man sitting calmly on a stone in a moss-green hooded wool coat, whetting his long knife, sparks and burning straw drifting down round him, and far behind him men in dark hoods running with torches",
+  "setting": "in the yard of a burning farm at night, the smoke rising straight up in the windless air",
+  "mood": "The heart slows; the hands get on with it. Red firelight, and one man not hurrying."
+ },
+ "card/stillhand": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "snow",
+  "subject": "a weathered hand resting palm up on the knee of a seated man, perfectly still, a little heap of fresh snow gathered unmelted in the palm and along the fingers, the cuff of a moss-green wool sleeve at the wrist",
+  "setting": "with snow falling straight down past it, and the dim grey trunks of a winter wood behind",
+  "mood": "It has not moved for a long time, and that is the whole of it. Soft snow light."
+ },
+ "card/stillwater": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a tall man standing motionless on the far bank of a black forest pool, in a moss-green hooded wool coat, his short boar spear upright beside him, and his whole reflection standing in the still water beneath him, as sharp as he is",
+  "setting": "among bare beeches, with thin mist lying on the water, under a pale gold dawn sky without a breath of wind",
+  "mood": "Nothing moves. Something is done. The first pale light, doubled in black water."
+ }
+}
