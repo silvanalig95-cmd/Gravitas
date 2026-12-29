@@ -498,7 +498,7 @@
    "group": "enemies",
    "name": "The Headsman",
    "facts": {
-    "line": "He is paid by the stroke, and Stagbridge has asked why it takes him three.",
+    "line": "He is paid by the stroke, and Dorvel has asked why it takes him three.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -545,7 +545,7 @@
    "group": "enemies",
    "name": "The Lord’s Champion",
    "facts": {
-    "line": "He fights for King Oswin’s claim, in any yard, against anybody who doubts it.",
+    "line": "He fights for King Tavian’s claim, in any yard, against anybody who doubts it.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -625,7 +625,7 @@
    "group": "enemies",
    "name": "The Resurrection Men",
    "facts": {
-    "line": "The physicians of Lychbridge pay by the body and are not particular about the date.",
+    "line": "The physicians of Valosse pay by the body and are not particular about the date.",
     "role": "ordinary",
     "several": true,
     "natures": [],
@@ -678,7 +678,7 @@
    "group": "enemies",
    "name": "The Relic-Thief",
    "facts": {
-    "line": "He believes in Saint Wystan, and more in what Hazel Priory will pay for a finger of him.",
+    "line": "He believes in Saint Velian, and more in what Hazel Priory will pay for a finger of him.",
     "role": "ordinary",
     "several": false,
     "natures": [],
@@ -703,7 +703,7 @@
    "group": "enemies",
    "name": "The Grey Sister",
    "facts": {
-    "line": "She nursed for the Grey Sisters of Greymouth until she saw how much quicker it could be.",
+    "line": "She nursed for the Grey Sisters of Thessane until she saw how much quicker it could be.",
     "role": "gatekeeper",
     "several": false,
     "natures": [],
@@ -756,7 +756,7 @@
    "group": "enemies",
    "name": "The Flayed Prior",
    "facts": {
-    "line": "Prior Aldhelm flogged his thirty monks until there were none left, and then he went on.",
+    "line": "Prior Thelan flogged his thirty monks until there were none left, and then he went on.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -781,7 +781,7 @@
    "group": "enemies",
    "name": "The Pale Saint",
    "facts": {
-    "line": "Two abbeys claim the body of Saint Wystan. He has got up in one of them.",
+    "line": "Two abbeys claim the body of Saint Velian. He has got up in one of them.",
     "role": "boss",
     "several": false,
     "natures": [
@@ -836,7 +836,7 @@
    "group": "enemies",
    "name": "The Witchfinder",
    "facts": {
-    "line": "He hanged three at Tallowstow and charged the parish for four.",
+    "line": "He hanged three at Kedrene and charged the parish for four.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -933,7 +933,7 @@
    "group": "enemies",
    "name": "The Reavers",
    "facts": {
-    "line": "Sea-king Osric promised every crew land. These have come to look at theirs.",
+    "line": "Sea-king Tavrel promised every crew land. These have come to look at theirs.",
     "role": "gatekeeper",
     "several": true,
     "band": 4,
@@ -1035,7 +1035,7 @@
    "group": "enemies",
    "name": "The Oath-Breaker",
    "facts": {
-    "line": "Aelfgar swore to the Earl to keep the gate of Sorrowstow shut, and to the town to open it.",
+    "line": "Valgar swore to the Earl to keep the gate of Meldar shut, and to the town to open it.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -1054,7 +1054,7 @@
    "group": "enemies",
    "name": "The Ashen Host",
    "facts": {
-    "line": "Sorrowstow burned with its gates barred. They have seen that somebody lives there now.",
+    "line": "Meldar burned with its gates barred. They have seen that somebody lives there now.",
     "role": "boss",
     "several": true,
     "band": 5,
@@ -1222,7 +1222,7 @@
    "group": "enemies",
    "name": "The Hierophant",
    "facts": {
-    "line": "He was a canon at Greymouth, and had the key to the wrong cupboard.",
+    "line": "He was a canon at Thessane, and had the key to the wrong cupboard.",
     "role": "boss",
     "several": false,
     "natures": [],
@@ -2816,7 +2816,7 @@
     "hint": "Shops, a trainer, and a place to rest. In this land you can pay coin to skip a fight.",
     "calledForExample": [
      "Coldbury",
-     "Ravengate",
+     "Ravorn",
      "Wolfmarket",
      "Dunbury"
     ],
@@ -2843,7 +2843,7 @@
     "hint": "Shops, a trainer, and a place to rest. In this land you can pay coin to skip a fight.",
     "calledForExample": [
      "Coldbury",
-     "Ravengate",
+     "Ravorn",
      "Wolfmarket",
      "Dunbury"
     ],
@@ -3649,7 +3649,7 @@
     "rarity": 0,
     "school": "common",
     "does": "Gain 7 Guard. Unplayed: you begin next round with 5 Guard.",
-    "flavour": "The Council of Lychbridge has outwaited three kings so far.",
+    "flavour": "The Council of Valosse has outwaited three kings so far.",
     "placeholderMotif": "guard"
    }
   },
@@ -3962,7 +3962,7 @@
     "rarity": 0,
     "school": "The Headsman’s Trade",
     "does": "Deal 13. Next round you draw 1 card fewer.",
-    "flavour": "Thurgar of Ashcroft pulled a plough this way, the year the ox was sold.",
+    "flavour": "Thurgar of Dravar pulled a plough this way, the year the ox was sold.",
     "placeholderMotif": "drain"
    }
   },
@@ -4020,7 +4020,7 @@
     "rarity": 0,
     "school": "The Headsman’s Trade",
     "does": "Next round, your first attack deals 12 more damage.",
-    "flavour": "The pit men at Ashcroft swing like this, for the back rows.",
+    "flavour": "The pit men at Dravar swing like this, for the back rows.",
     "placeholderMotif": "goad"
    }
   },
@@ -4185,7 +4185,7 @@
     "rarity": 3,
     "school": "The Headsman’s Trade",
     "does": "Once in a fight. Next round you have 3 more Effort and draw 1 card fewer.",
-    "flavour": "Taken before the great bell at Stagbridge is rung, and before worse.",
+    "flavour": "Taken before the great bell at Dorvel is rung, and before worse.",
     "placeholderMotif": "grudge"
    }
   },
@@ -4330,7 +4330,7 @@
     "rarity": 1,
     "school": "A Thousand Cuts",
     "does": "Your attacks deal 3 more damage this round.",
-    "flavour": "Yarrowmark has kept one for eleven years, and it is in good repair.",
+    "flavour": "Varsk has kept one for eleven years, and it is in good repair.",
     "placeholderMotif": "grudge"
    }
   },
@@ -4495,7 +4495,7 @@
     "rarity": 3,
     "school": "A Thousand Cuts",
     "does": "Gain 1 Effort. Draw 1 card for each attack you have made this round (up to 5).",
-    "flavour": "Taught by Aelfwyn of Ormbrook, in a loft above the fish market.",
+    "flavour": "Taught by Tesra of Ormbrook, in a loft above the fish market.",
     "placeholderMotif": "grudge"
    }
   },
@@ -4510,7 +4510,7 @@
     "rarity": 3,
     "school": "A Thousand Cuts",
     "does": "Once in a fight. For the rest of the fight, each attack you make in a round deals 2 more damage than your attack before it.",
-    "flavour": "Earl Leofric had thirty wounds at Sable Lea, and none was mortal.",
+    "flavour": "Earl Hargund had thirty wounds at Sable Lea, and none was mortal.",
     "placeholderMotif": "pact"
    }
   },
@@ -4540,7 +4540,7 @@
     "rarity": 0,
     "school": "The Evil Eye",
     "does": "The enemy gains 1 Hex. Draw 1 card.",
-    "flavour": "It costs nothing, which is why Brockmere is so rich in them.",
+    "flavour": "It costs nothing, which is why Hendreth is so rich in them.",
     "placeholderMotif": "fear"
    }
   },
@@ -4584,7 +4584,7 @@
     "rarity": 0,
     "school": "The Evil Eye",
     "does": "Gain 6 Guard. The enemy gains 1 Hex.",
-    "flavour": "In Grimham the children learn it before they learn to count.",
+    "flavour": "In Skalm the children learn it before they learn to count.",
     "placeholderMotif": "parry"
    }
   },
@@ -4835,7 +4835,7 @@
     "rarity": 3,
     "school": "The Evil Eye",
     "does": "Once in a fight. For the rest of the fight, the enemy loses Health to Hex 2 times at the end of every round.",
-    "flavour": "At Grimham a thing said three times after dark is held to have been heard.",
+    "flavour": "At Skalm a thing said three times after dark is held to have been heard.",
     "placeholderMotif": "hex"
    }
   },
@@ -5100,7 +5100,7 @@
     "rarity": 2,
     "school": "The Red Ledger",
     "does": "Once in a fight. Can only be played if you have 8 Health or less. Gain 3 Effort.",
-    "flavour": "With the gates of Sorrowstow barred behind them, the watch fought very well.",
+    "flavour": "With the gates of Meldar barred behind them, the watch fought very well.",
     "placeholderMotif": "smoke"
    }
   },
@@ -5160,7 +5160,7 @@
     "rarity": 3,
     "school": "The Red Ledger",
     "does": "Once in a fight. If you win this fight, heal all the Health your own cards have cost you in this fight.",
-    "flavour": "The book is kept at Lychbridge. Three kings are in it.",
+    "flavour": "The book is kept at Valosse. Three kings are in it.",
     "placeholderMotif": "grudge"
    }
   },
@@ -5190,7 +5190,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "Once in a fight. Heal 3 Health. Litany 1.",
-    "flavour": "Brockmere has sung it for eight years to a bishop who is not listening.",
+    "flavour": "Hendreth has sung it for eight years to a bishop who is not listening.",
     "placeholderMotif": "torch"
    }
   },
@@ -5205,7 +5205,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "Deal 6. Litany 2.",
-    "flavour": "The Bishop gave one to a king, and Brockmere has had no priest since.",
+    "flavour": "The Bishop gave one to a king, and Hendreth has had no priest since.",
     "placeholderMotif": "bleed"
    }
   },
@@ -5249,7 +5249,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "The enemy gains 2 Hex. Litany 1.",
-    "flavour": "In Brockmere it is sung at night, by men no bishop ordained.",
+    "flavour": "In Hendreth it is sung at night, by men no bishop ordained.",
     "placeholderMotif": "hex"
    }
   },
@@ -5278,7 +5278,7 @@
     "rarity": 0,
     "school": "The Penitent",
     "does": "Deal 12. Litany 4.",
-    "flavour": "Short, by Greymouth’s standards: it ends before anyone is burned.",
+    "flavour": "Short, by Thessane’s standards: it ends before anyone is burned.",
     "placeholderMotif": "sunder"
    }
   },
@@ -5293,7 +5293,7 @@
     "rarity": 1,
     "school": "The Penitent",
     "does": "Litany. Lose 2 Health. This card counts as 3 Litany cards played.",
-    "flavour": "Three strokes and count them aloud, which Prior Aldhelm no longer does.",
+    "flavour": "Three strokes and count them aloud, which Prior Thelan no longer does.",
     "placeholderMotif": "feint"
    }
   },
@@ -5323,7 +5323,7 @@
     "rarity": 1,
     "school": "The Penitent",
     "does": "Gain 7 Guard, and 3 more for each Wound in your deck (up to 12 more).",
-    "flavour": "They charge a penny at Widowgate to see the tree Saint Edmund was tied to.",
+    "flavour": "They charge a penny at Ostrel to see the tree Saint Edran was tied to.",
     "placeholderMotif": "oath"
    }
   },
@@ -5398,7 +5398,7 @@
     "rarity": 2,
     "school": "The Penitent",
     "does": "Once in a fight. Heal 6 Health. A Wound in your hand is removed from your deck for the rest of the run.",
-    "flavour": "The Grey Sisters of Greymouth do it daily and call it nursing.",
+    "flavour": "The Grey Sisters of Thessane do it daily and call it nursing.",
     "placeholderMotif": "caltrops"
    }
   },
@@ -5532,7 +5532,7 @@
     "rarity": 0,
     "school": "Cold Nerve",
     "does": "The enemy deals 8 less damage this round. Unplayed: the enemy deals 4 less damage this round.",
-    "flavour": "How an alderman of Lychbridge looks at a king, and then at his collateral.",
+    "flavour": "How an alderman of Valosse looks at a king, and then at his collateral.",
     "placeholderMotif": "rally"
    }
   },
@@ -5649,7 +5649,7 @@
     "rarity": 1,
     "school": "Cold Nerve",
     "does": "Gain 8 Guard. Unplayed: gain 5 Guard.",
-    "flavour": "King Thurstan has said nothing for eight years, and nobody has caught him out.",
+    "flavour": "King Carveth has said nothing for eight years, and nobody has caught him out.",
     "placeholderMotif": "last-stand"
    }
   },
@@ -5796,7 +5796,7 @@
     "rarity": 0,
     "school": "The Wall",
     "does": "Gain 6 Guard. If the enemy attacks this round, deal 7.",
-    "flavour": "Aelfwyn’s pupils learn the answer before the question.",
+    "flavour": "Tesra’s pupils learn the answer before the question.",
     "placeholderMotif": "vein"
    }
   },
@@ -6121,7 +6121,7 @@
     "rarity": 0,
     "school": "The Bleeder",
     "does": "Gain 7 Guard. If the enemy has Bleed, gain 11 instead.",
-    "flavour": "What the guard at Kettlehaven is paid for, from the land side only.",
+    "flavour": "What the guard at Marvane is paid for, from the land side only.",
     "placeholderMotif": "brace"
    }
   },
@@ -6238,7 +6238,7 @@
     "rarity": 1,
     "school": "The Bleeder",
     "does": "Deal 6, and 1 more for each Bleed on the enemy (up to 10 more).",
-    "flavour": "Ulfric has followed worse trails than this across three realms, for less.",
+    "flavour": "Mardrek has followed worse trails than this across three realms, for less.",
     "placeholderMotif": "bloodprice"
    }
   },
@@ -6343,7 +6343,7 @@
     "rarity": 3,
     "school": "The Bleeder",
     "does": "Once in a fight. The enemy gains 5 Bleed. For the rest of the fight, when the enemy attacks, the enemy’s Bleed goes down by 3 at most.",
-    "flavour": "Four hundred from Widowborough alone, as it was read out after Sable Lea.",
+    "flavour": "Four hundred from Morvar alone, as it was read out after Sable Lea.",
     "placeholderMotif": "poison"
    }
   },
@@ -6592,7 +6592,7 @@
     "rarity": 2,
     "school": "The Terror",
     "does": "Deal 18. If your attacks have made the enemy lose Health this round, the enemy gains 8 Fear.",
-    "flavour": "Oswin kept Earl Leofric’s head and sent the rest home, to be understood.",
+    "flavour": "Tavian kept Earl Hargund’s head and sent the rest home, to be understood.",
     "placeholderMotif": "judgement"
    }
   },
@@ -6681,7 +6681,7 @@
     "rarity": 0,
     "school": "The Company",
     "does": "Gain 4 Guard.",
-    "flavour": "She came north with Oswin’s army and saw no reason to go home with it.",
+    "flavour": "She came north with Tavian’s army and saw no reason to go home with it.",
     "placeholderMotif": "pilgrim"
    }
   },
@@ -6902,7 +6902,7 @@
     "rarity": 2,
     "school": "The Company",
     "does": "Draw 1 card. Then, if you have a Companion card in your hand, set one aside until the fight ends and gain 2 Effort.",
-    "flavour": "How King Oswin fought at Sable Lea, and why he is short of men at Marrowall.",
+    "flavour": "How King Tavian fought at Sable Lea, and why he is short of men at Marrowall.",
     "placeholderMotif": "grudge"
    }
   },
@@ -7181,7 +7181,7 @@
     "rarity": 2,
     "school": "The Sworn Sword",
     "does": "Oath. Once in a fight. Can only be played if the enemy is at half Health or less. Gain 1 Nerve. If the enemy can break, the enemy breaks now.",
-    "flavour": "Abbess Mildred buries both sides. It has made Candle Abbey very hard to burn.",
+    "flavour": "Abbess Thalis buries both sides. It has made Candle Abbey very hard to burn.",
     "placeholderMotif": "pact"
    }
   },
@@ -7298,7 +7298,7 @@
     "rarity": 0,
     "school": "The Knife in the Dark",
     "does": "Foul. Held. Deal 5.",
-    "flavour": "Lychbridge fashion. The aldermen call theirs a letter-opener.",
+    "flavour": "Valosse fashion. The aldermen call theirs a letter-opener.",
     "placeholderMotif": "lowblow"
    }
   },
@@ -7492,7 +7492,7 @@
     "rarity": 2,
     "school": "The Knife in the Dark",
     "does": "Foul. Pay 6 coin. The enemy is Stalled this round.",
-    "flavour": "In Sorrowric it is called a fee, and there is a clerk to write the receipt.",
+    "flavour": "In Sevar it is called a fee, and there is a clerk to write the receipt.",
     "placeholderMotif": "pact"
    }
   },
@@ -7507,7 +7507,7 @@
     "rarity": 3,
     "school": "The Knife in the Dark",
     "does": "Foul. Held. Deal 12. This attack ignores Guard and Armour. Open: deal 30 instead.",
-    "flavour": "How a seat comes free on the Council of Lychbridge.",
+    "flavour": "How a seat comes free on the Council of Valosse.",
     "placeholderMotif": "reckoning"
    }
   },
@@ -7802,7 +7802,7 @@
     "rarity": 3,
     "school": "The Reader",
     "does": "Once in a fight. For the rest of the fight, the enemy deals 6 less damage in each round you have Read.",
-    "flavour": "Hunwald said so in the first year of the war, and lent to all three kings.",
+    "flavour": "Jorent said so in the first year of the war, and lent to all three kings.",
     "placeholderMotif": "spoil"
    }
   },
@@ -8109,7 +8109,7 @@
     "rarity": 3,
     "school": "The Fencing Loft",
     "does": "Gain 14 Guard. Stance: the enemy’s first attack this round hits the enemy instead of you.",
-    "flavour": "Aelfwyn of Ormbrook teaches forty. This is the one she keeps.",
+    "flavour": "Tesra of Ormbrook teaches forty. This is the one she keeps.",
     "placeholderMotif": "bide"
    }
   },
@@ -8123,7 +8123,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Cannot be played. When you draw this card, gain 2 Effort and lose 2 Health.",
-    "flavour": "It was a man once, at Saint Cyneburh’s gate, in the famine year.",
+    "flavour": "It was a man once, at Saint Ysmere’s gate, in the famine year.",
     "placeholderMotif": "goad"
    }
   },
@@ -8153,7 +8153,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Once in a fight. For the rest of the fight, Foul cards do not break your Oaths, and you lose 2 Health each time you play a Foul card.",
-    "flavour": "Greymouth keeps a price list, and this was the dearest thing on it.",
+    "flavour": "Thessane keeps a price list, and this was the dearest thing on it.",
     "placeholderMotif": "feint"
    }
   },
@@ -8197,7 +8197,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Once in a fight. Held. Every card of this enemy is Known, and the enemy’s attack with the highest damage is not played this round. While this card is in your deck, every enemy has 4 more Health.",
-    "flavour": "Oslac’s register. All of Tallowstow is in it, and three of them twice.",
+    "flavour": "Oslac’s register. All of Kedrene is in it, and three of them twice.",
     "placeholderMotif": "feint"
    }
   },
@@ -8212,7 +8212,7 @@
     "rarity": 4,
     "school": "mythic",
     "does": "Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that broke in this run counts as 1 fewer.",
-    "flavour": "From the yard at Stagbridge, where they had to turn it over last year.",
+    "flavour": "From the yard at Dorvel, where they had to turn it over last year.",
     "placeholderMotif": "hew"
    }
   },
@@ -11770,7 +11770,7 @@
    "id": "card/t_horn",
    "class": "card",
    "group": "cards-trophies",
-   "name": "Beorn’s Horn",
+   "name": "Thrand’s Horn",
    "facts": {
     "type": "trick",
     "rarity": 3,
@@ -12237,7 +12237,7 @@
     "rarity": 3,
     "school": "Trophies with a name of their own",
     "does": "Once in a fight. Can only be played when the enemy is Open. For the rest of the fight, your attacks deal 3 more damage.",
-    "flavour": "Aelfgar gave it at Sorrowstow, when they asked him for the key.",
+    "flavour": "Valgar gave it at Meldar, when they asked him for the key.",
     "playedBy": [
      "enemy/oathbreaker"
     ],
@@ -12432,7 +12432,7 @@
    "id": "card/t_laylow",
    "class": "card",
    "group": "cards-trophies",
-   "name": "Wystan Gets Up",
+   "name": "Velian Gets Up",
    "facts": {
     "type": "attack",
     "rarity": 3,
@@ -12586,7 +12586,7 @@
    "id": "card/t_bury",
    "class": "card",
    "group": "cards-trophies",
-   "name": "The Cellars of Sorrowstow",
+   "name": "The Cellars of Meldar",
    "facts": {
     "type": "guard",
     "rarity": 3,
@@ -12937,13 +12937,13 @@
    "id": "card/t_tears",
    "class": "card",
    "group": "cards-trophies",
-   "name": "Cyneburh’s Tears",
+   "name": "Ysmere’s Tears",
    "facts": {
     "type": "guard",
     "rarity": 3,
     "school": "Trophies with a name of their own",
     "does": "Gain 8 Guard. This round you cannot lose more than 8 Health.",
-    "flavour": "Sold by the phial at Saint Cyneburh’s.",
+    "flavour": "Sold by the phial at Saint Ysmere’s.",
     "playedBy": [
      "enemy/weepingsaint"
     ],
@@ -16335,8 +16335,8 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Marrowall",
     "general": "site/pass-hold"
    }
@@ -16354,8 +16354,8 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "snow",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at Coldmuster",
     "general": "site/town-hold"
    }
@@ -16373,8 +16373,8 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "snow",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
@@ -16416,10 +16416,10 @@
    }
   },
   {
-   "id": "site/wych-boat",
+   "id": "site/carrow-boat",
    "class": "scene",
    "group": "sites-crossings",
-   "name": "The Wych Boat",
+   "name": "The Carrow Boat",
    "facts": {
     "what": "A ferry: a boat crosses the water here.",
     "land": "the Marrowall March",
@@ -16428,8 +16428,8 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Marrowall",
     "general": "site/ferry-hold"
    }
@@ -16526,20 +16526,20 @@
    }
   },
   {
-   "id": "site/white-toll",
+   "id": "site/volsk-toll",
    "class": "scene",
    "group": "sites-seats",
-   "name": "White Toll",
+   "name": "Volsk Toll",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "the Birch Street",
+    "land": "the Septar Street",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
@@ -16574,17 +16574,17 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "snow",
     "danger": "deadly",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
   {
-   "id": "site/boar-staithe",
+   "id": "site/emene-staithe",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Boar Staithe",
+   "name": "Emene Staithe",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Yew Sound",
@@ -16593,8 +16593,8 @@
     "looks": "A rope, a flat boat, and a man who does not take coin.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lord": "The Ferryman: He has rowed Yew Sound since before there was a bishop, and he remembers every fare.",
     "general": "site/lord-water"
    }
@@ -16606,42 +16606,42 @@
    "name": "Rime Gate",
    "facts": {
     "what": "A pass: the way over the mountains.",
-    "land": "the Ravengate Liberty",
+    "land": "the Ravorn Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Slatehold",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Ysgar",
     "general": "site/pass-town"
    }
   },
   {
-   "id": "site/longhithe",
+   "id": "site/askorn",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Longhithe",
+   "name": "Askorn",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "the Birch Street",
+    "land": "the Septar Street",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at White Toll",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Volsk Toll",
     "general": "site/town-ruin"
    }
   },
   {
-   "id": "site/stone-camp",
+   "id": "site/stenorn-camp",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Stone Camp",
+   "name": "Stenorn Camp",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Sable Lea",
@@ -16650,17 +16650,17 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lord": "The Ashen Host: Sorrowstow burned with its gates barred. They have seen that somebody lives there now.",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lord": "The Ashen Host: Meldar burned with its gates barred. They have seen that somebody lives there now.",
     "general": "site/lord-war"
    }
   },
   {
-   "id": "site/sorrowstow",
+   "id": "site/meldar",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Sorrowstow",
+   "name": "Meldar",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "Sable Lea",
@@ -16669,27 +16669,27 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Stone Camp",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Stenorn Camp",
     "general": "site/town-war"
    }
   },
   {
-   "id": "site/slatehold",
+   "id": "site/ysgar",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Slatehold",
+   "name": "Ysgar",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "the Ravengate Liberty",
+    "land": "the Ravorn Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
@@ -16707,9 +16707,9 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Stone Camp",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Stenorn Camp",
     "general": "site/village-war"
    }
   },
@@ -16726,28 +16726,28 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Reedgarth",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Brevor",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/crosscroft",
+   "id": "site/uldar",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Crosscroft",
+   "name": "Uldar",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Ravengate Liberty",
+    "land": "the Ravorn Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Slatehold",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Ysgar",
     "general": "site/village-town"
    }
   },
@@ -16764,27 +16764,27 @@
     "looks": "A rope, a flat boat, and a man who does not take coin.",
     "ground": "marsh",
     "danger": "deadly",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Heronhithe",
     "general": "site/village-water"
    }
   },
   {
-   "id": "site/lychness",
+   "id": "site/ormel",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Lychness",
+   "name": "Ormel",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Wych Straight",
+    "land": "the Nonar Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at the Boar Mile-fort",
     "general": "site/village-ruin"
    }
@@ -16796,34 +16796,34 @@
    "name": "Oldby",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Ravengate Liberty",
+    "land": "the Ravorn Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Slatehold",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Ysgar",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/withy-crossing",
+   "id": "site/bram-crossing",
    "class": "scene",
    "group": "sites-crossings",
-   "name": "Withy Crossing",
+   "name": "Bram Crossing",
    "facts": {
     "what": "A ferry: a boat crosses the water here.",
-    "land": "Widowborough Hundred",
+    "land": "Morvar Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Tarn Keep",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Tirel Keep",
     "general": "site/ferry-town"
    }
   },
@@ -16840,8 +16840,8 @@
     "looks": "A rope, a flat boat, and a man who does not take coin.",
     "ground": "marsh",
     "danger": "deadly",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Ferryman, The Drowned Man",
     "general": "site/lord-water"
    }
@@ -16853,14 +16853,14 @@
    "name": "Orranstead",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "the Wych Straight",
+    "land": "the Nonar Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at the Boar Mile-fort",
     "general": "site/town-ruin"
    }
@@ -16878,17 +16878,17 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Reedgarth",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Brevor",
     "general": "site/city-town"
    }
   },
   {
-   "id": "site/reedgarth",
+   "id": "site/brevor",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Reedgarth",
+   "name": "Brevor",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Ormbrook Fields",
@@ -16897,8 +16897,8 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
@@ -16916,17 +16916,17 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Marrowall",
     "general": "site/village-hold"
    }
   },
   {
-   "id": "site/mire-ferry",
+   "id": "site/yeld-ferry",
    "class": "scene",
    "group": "sites-crossings",
-   "name": "Mire Ferry",
+   "name": "Yeld Ferry",
    "facts": {
     "what": "A ferry: a boat crosses the water here.",
     "land": "Yew Sound",
@@ -16935,37 +16935,37 @@
     "looks": "A rope, a flat boat, and a man who does not take coin.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Boar Staithe",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Emene Staithe",
     "general": "site/ferry-water"
    }
   },
   {
-   "id": "site/ravengate",
+   "id": "site/ravorn",
    "class": "scene",
    "group": "sites-cities",
-   "name": "Ravengate",
+   "name": "Ravorn",
    "facts": {
     "what": "A city: walls, guilds, and everything for sale.",
-    "land": "the Ravengate Liberty",
+    "land": "the Ravorn Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "capital": true,
-    "lordOfThisLand": "sits at Slatehold",
+    "lordOfThisLand": "sits at Ysgar",
     "general": "site/city-town"
    }
   },
   {
-   "id": "site/alderby",
+   "id": "site/kestrek",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Alderby",
+   "name": "Kestrek",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "Sable Lea",
@@ -16974,28 +16974,28 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Stone Camp",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Stenorn Camp",
     "general": "site/village-war"
    }
   },
   {
-   "id": "site/bitterby",
+   "id": "site/sirmel",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Bitterby",
+   "name": "Sirmel",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Widowborough Hundred",
+    "land": "Morvar Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Tarn Keep",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Tirel Keep",
     "general": "site/village-town"
    }
   },
@@ -17006,14 +17006,14 @@
    "name": "The Boar Mile-fort",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "the Wych Straight",
+    "land": "the Nonar Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
@@ -17025,14 +17025,14 @@
    "name": "Fallowcroft",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Yarrow Delfs",
+    "land": "the Varsk Delfs",
     "kindOfLand": "Mine",
     "family": "under",
     "looks": "The silver ran out. The digging did not.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Stormsump",
     "general": "site/village-under"
    }
@@ -17050,27 +17050,27 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
   {
-   "id": "site/hollowgate",
+   "id": "site/lystrene",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Hollowgate",
+   "name": "Lystrene",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Saint Wystan’s Mile",
+    "land": "Saint Velian’s Mile",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Hazel Priory",
     "general": "site/town-holy"
    }
@@ -17088,8 +17088,8 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at Candle Abbey",
     "general": "site/town-holy"
    }
@@ -17107,8 +17107,8 @@
     "looks": "A rope, a flat boat, and a man who does not take coin.",
     "ground": "marsh",
     "danger": "deadly",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Heronhithe",
     "general": "site/village-water"
    }
@@ -17126,17 +17126,17 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Marrowall",
     "general": "site/town-hold"
    }
   },
   {
-   "id": "site/withercombe",
+   "id": "site/rosvent",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Withercombe",
+   "name": "Rosvent",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Old Oak Road",
@@ -17145,9 +17145,9 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Eaglewatch",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Pelvent",
     "general": "site/village-ruin"
    }
   },
@@ -17164,8 +17164,8 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at Candle Abbey",
     "general": "site/village-holy"
    }
@@ -17183,17 +17183,17 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at the Slate Circle",
     "general": "site/village-uncanny"
    }
   },
   {
-   "id": "site/redwick",
+   "id": "site/nemar",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Redwick",
+   "name": "Nemar",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "Ormbrook Fields",
@@ -17202,9 +17202,9 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Reedgarth",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Brevor",
     "general": "site/village-town"
    }
   },
@@ -17215,23 +17215,23 @@
    "name": "Stormsump",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "the Yarrow Delfs",
+    "land": "the Varsk Delfs",
     "kindOfLand": "Mine",
     "family": "under",
     "looks": "The silver ran out. The digging did not.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Inquisitor’s Mute, The Choir Below",
     "general": "site/lord-under"
    }
   },
   {
-   "id": "site/longwell",
+   "id": "site/lucrane",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Longwell",
+   "name": "Lucrane",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Old Oak Road",
@@ -17240,27 +17240,27 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Eaglewatch",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Pelvent",
     "general": "site/town-ruin"
    }
   },
   {
-   "id": "site/netherport",
+   "id": "site/smyrane",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Netherport",
+   "name": "Smyrane",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Saint Wystan’s Mile",
+    "land": "Saint Velian’s Mile",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Hazel Priory",
     "general": "site/village-holy"
    }
@@ -17278,27 +17278,27 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at the Flint Mile-fort",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/tarn-keep",
+   "id": "site/tirel-keep",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Tarn Keep",
+   "name": "Tirel Keep",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Widowborough Hundred",
+    "land": "Morvar Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
@@ -17310,33 +17310,33 @@
    "name": "Witherden",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Widowborough Hundred",
+    "land": "Morvar Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Tarn Keep",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Tirel Keep",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/yarrowstead",
+   "id": "site/tessel",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Yarrowstead",
+   "name": "Tessel",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Wych Straight",
+    "land": "the Nonar Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at the Boar Mile-fort",
     "general": "site/village-ruin"
    }
@@ -17348,23 +17348,23 @@
    "name": "Hazel Priory",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Saint Wystan’s Mile",
+    "land": "Saint Velian’s Mile",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lord": "The Pale Saint: Two abbeys claim the body of Saint Wystan. He has got up in one of them.",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lord": "The Pale Saint: Two abbeys claim the body of Saint Velian. He has got up in one of them.",
     "general": "site/lord-holy"
    }
   },
   {
-   "id": "site/blackstaithe",
+   "id": "site/durnask",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Blackstaithe",
+   "name": "Durnask",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Hawk Mile",
@@ -17373,8 +17373,8 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at the Flint Mile-fort",
     "general": "site/town-ruin"
    }
@@ -17392,8 +17392,8 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
@@ -17411,8 +17411,8 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lord": "Another lord in every run, one of: The Deacon and His Choir, The Flayed Prior, The Pale Saint, The Weeping Saint, The Witchfinder",
     "general": "site/lord-holy"
    }
@@ -17430,28 +17430,28 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at Candle Abbey",
     "general": "site/village-holy"
    }
   },
   {
-   "id": "site/widowborough",
+   "id": "site/morvar",
    "class": "scene",
    "group": "sites-cities",
-   "name": "Widowborough",
+   "name": "Morvar",
    "facts": {
     "what": "A city: walls, guilds, and everything for sale.",
-    "land": "Widowborough Hundred",
+    "land": "Morvar Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Tarn Keep",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Tirel Keep",
     "general": "site/city-town"
    }
   },
@@ -17462,15 +17462,15 @@
    "name": "Aldrictor",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Widowborough Hundred",
+    "land": "Morvar Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Tarn Keep",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Tirel Keep",
     "general": "site/village-town"
    }
   },
@@ -17481,23 +17481,23 @@
    "name": "Arnbridge",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Grey Heath",
+    "land": "Yarth Heath",
     "kindOfLand": "Heath",
     "family": "wild",
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Red Lodge",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Hostar Lodge",
     "general": "site/town-wild"
    }
   },
   {
-   "id": "site/mourness",
+   "id": "site/lumar",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Mourness",
+   "name": "Lumar",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Marrowall March",
@@ -17506,27 +17506,27 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Marrowall",
     "general": "site/village-hold"
    }
   },
   {
-   "id": "site/wolfwick",
+   "id": "site/ombrine",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Wolfwick",
+   "name": "Ombrine",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Saint Wystan’s Mile",
+    "land": "Saint Velian’s Mile",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Hazel Priory",
     "general": "site/village-holy"
    }
@@ -17538,33 +17538,33 @@
    "name": "Larkham",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Grey Heath",
+    "land": "Yarth Heath",
     "kindOfLand": "Heath",
     "family": "wild",
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Red Lodge",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Hostar Lodge",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/red-lodge",
+   "id": "site/hostar-lodge",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Red Lodge",
+   "name": "Hostar Lodge",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Grey Heath",
+    "land": "Yarth Heath",
     "kindOfLand": "Heath",
     "family": "wild",
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
     "general": "site/lord-wild"
    }
@@ -17582,17 +17582,17 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "The Night Mother: Every village in the Dry Stones has a story about her. They do not agree, and all are true.",
     "general": "site/lord-uncanny"
    }
   },
   {
-   "id": "site/nethercross",
+   "id": "site/dunmar",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Nethercross",
+   "name": "Dunmar",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Dry Stones",
@@ -17601,17 +17601,17 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at the Slate Circle",
     "general": "site/town-uncanny"
    }
   },
   {
-   "id": "site/thistlehithe",
+   "id": "site/cambrosse",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Thistlehithe",
+   "name": "Cambrosse",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Old Oak Road",
@@ -17620,17 +17620,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Eaglewatch",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Pelvent",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/eaglewatch",
+   "id": "site/pelvent",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Eaglewatch",
+   "name": "Pelvent",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Old Oak Road",
@@ -17639,8 +17639,8 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
@@ -17663,29 +17663,29 @@
    }
   },
   {
-   "id": "site/tallowstow",
+   "id": "site/kedrene",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Tallowstow",
+   "name": "Kedrene",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Saint Wystan’s Mile",
+    "land": "Saint Velian’s Mile",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Hazel Priory",
     "general": "site/town-holy"
    }
   },
   {
-   "id": "site/ravenhaven",
+   "id": "site/ephane",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Ravenhaven",
+   "name": "Ephane",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Widow Glebe",
@@ -17694,17 +17694,17 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Stone Abbey",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Clemere Abbey",
     "general": "site/town-holy"
    }
   },
   {
-   "id": "site/blackthorpe",
+   "id": "site/fendrek",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Blackthorpe",
+   "name": "Fendrek",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Way of Saint Orran",
@@ -17713,17 +17713,17 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at Candle Abbey",
     "general": "site/village-holy"
    }
   },
   {
-   "id": "site/hartbrook",
+   "id": "site/torrek",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Hartbrook",
+   "name": "Torrek",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Way of Saint Orran",
@@ -17732,8 +17732,8 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at Candle Abbey",
     "general": "site/town-holy"
    }
@@ -17751,17 +17751,17 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "heath",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Broom Steading",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Orask Steading",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/sorrow-ferry",
+   "id": "site/sevar-ferry",
    "class": "scene",
    "group": "sites-crossings",
-   "name": "Sorrow Ferry",
+   "name": "Sevar Ferry",
    "facts": {
     "what": "A ferry: a boat crosses the water here.",
     "land": "Whin Down",
@@ -17770,17 +17770,17 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "heath",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Broom Steading",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Orask Steading",
     "general": "site/ferry-wild"
    }
   },
   {
-   "id": "site/grimham",
+   "id": "site/skalm",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Grimham",
+   "name": "Skalm",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Dry Stones",
@@ -17789,8 +17789,8 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at the Slate Circle",
     "general": "site/village-uncanny"
    }
@@ -17808,9 +17808,9 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Saint Cyneburh’s",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Saint Ysmere’s",
     "general": "site/village-holy"
    }
   },
@@ -17827,17 +17827,17 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Slate Camp",
     "general": "site/village-war"
    }
   },
   {
-   "id": "site/weircroft",
+   "id": "site/zenore",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Weircroft",
+   "name": "Zenore",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Widow Glebe",
@@ -17846,9 +17846,9 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Stone Abbey",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Clemere Abbey",
     "general": "site/village-holy"
    }
   },
@@ -17865,17 +17865,17 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Stone Abbey",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Clemere Abbey",
     "general": "site/village-holy"
    }
   },
   {
-   "id": "site/brockstead",
+   "id": "site/skerr",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Brockstead",
+   "name": "Skerr",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Hawk Mile",
@@ -17884,8 +17884,8 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at the Flint Mile-fort",
     "general": "site/village-ruin"
    }
@@ -17903,28 +17903,28 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "heath",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
-    "lordOfThisLand": "sits at Broom Steading",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
+    "lordOfThisLand": "sits at Orask Steading",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/lychstead",
+   "id": "site/ardel",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Lychstead",
+   "name": "Ardel",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Widowborough Hundred",
+    "land": "Morvar Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Tarn Keep",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Tirel Keep",
     "general": "site/village-town"
    }
   },
@@ -17935,15 +17935,15 @@
    "name": "Ormby",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Grey Heath",
+    "land": "Yarth Heath",
     "kindOfLand": "Heath",
     "family": "wild",
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Red Lodge",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Hostar Lodge",
     "general": "site/village-wild"
    }
   },
@@ -17954,42 +17954,42 @@
    "name": "Candlestow",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Gorsecross Way",
+    "land": "Calsen Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Kiteminster",
     "general": "site/town-holy"
    }
   },
   {
-   "id": "site/grimby",
+   "id": "site/laodis",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Grimby",
+   "name": "Laodis",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Greymouth Fields",
+    "land": "Thessane Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Eaglegarth",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Patmene",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/broom-steading",
+   "id": "site/orask-steading",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Broom Steading",
+   "name": "Orask Steading",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Whin Down",
@@ -17998,17 +17998,17 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "heath",
     "danger": "quiet",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
     "general": "site/lord-wild"
    }
   },
   {
-   "id": "site/sablewick",
+   "id": "site/murel",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Sablewick",
+   "name": "Murel",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Rust Street",
@@ -18017,9 +18017,9 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "waste",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Kite Toll",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Ulmor Toll",
     "general": "site/town-ruin"
    }
   },
@@ -18030,43 +18030,43 @@
    "name": "Kiteminster",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Gorsecross Way",
+    "land": "Calsen Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "The Deacon and His Choir: He buried the dead of Cross Mead for the Bishop, until he decided they were meant to rise.",
     "general": "site/lord-holy"
    }
   },
   {
-   "id": "site/greymouth",
+   "id": "site/thessane",
    "class": "scene",
    "group": "sites-cities",
-   "name": "Greymouth",
+   "name": "Thessane",
    "facts": {
     "what": "A city: walls, guilds, and everything for sale.",
-    "land": "Greymouth Fields",
+    "land": "Thessane Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "capital": true,
-    "lordOfThisLand": "sits at Eaglegarth",
+    "lordOfThisLand": "sits at Patmene",
     "general": "site/city-town"
    }
   },
   {
-   "id": "site/stone-abbey",
+   "id": "site/clemere-abbey",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Stone Abbey",
+   "name": "Clemere Abbey",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Widow Glebe",
@@ -18075,17 +18075,17 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lord": "Another lord in every run, one of: The Deacon and His Choir, The Flayed Prior, The Pale Saint, The Weeping Saint, The Witchfinder",
     "general": "site/lord-holy"
    }
   },
   {
-   "id": "site/greyham",
+   "id": "site/nordask",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Greyham",
+   "name": "Nordask",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Stoneward Pale",
@@ -18094,17 +18094,17 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at Stoneward",
     "general": "site/town-hold"
    }
   },
   {
-   "id": "site/brockby",
+   "id": "site/urgar",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Brockby",
+   "name": "Urgar",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Hawk Mile",
@@ -18113,8 +18113,8 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at the Flint Mile-fort",
     "general": "site/village-ruin"
    }
@@ -18126,42 +18126,42 @@
    "name": "Sableham",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Gorsecross Way",
+    "land": "Calsen Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Kiteminster",
     "general": "site/village-holy"
    }
   },
   {
-   "id": "site/ashcroft",
+   "id": "site/dravar",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Ashcroft",
+   "name": "Dravar",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Vale of Stagbridge",
+    "land": "the Vale of Dorvel",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Oakgarth",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Bascor",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/storm-steading",
+   "id": "site/narbor-steading",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Storm Steading",
+   "name": "Narbor Steading",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Dry Common",
@@ -18170,17 +18170,17 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "heath",
     "danger": "deadly",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
     "general": "site/lord-wild"
    }
   },
   {
-   "id": "site/saint-cyneburh-s",
+   "id": "site/saint-ysmere-s",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Saint Cyneburh’s",
+   "name": "Saint Ysmere’s",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Red Abbeylands",
@@ -18189,17 +18189,17 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "The Weeping Saint: The abbey sold its grain in the famine year. The statue in the porch has wept since that winter.",
     "general": "site/lord-holy"
    }
   },
   {
-   "id": "site/brackwell",
+   "id": "site/lucor",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Brackwell",
+   "name": "Lucor",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "Red Abbeylands",
@@ -18208,17 +18208,17 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Saint Cyneburh’s",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Saint Ysmere’s",
     "general": "site/town-holy"
    }
   },
   {
-   "id": "site/thistlewick",
+   "id": "site/vauclent",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Thistlewick",
+   "name": "Vauclent",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "Sable Mead",
@@ -18227,9 +18227,9 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Stormfield",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Mauresse",
     "general": "site/village-war"
    }
   },
@@ -18246,55 +18246,55 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Slate Camp",
     "general": "site/village-war"
    }
   },
   {
-   "id": "site/eaglegarth",
+   "id": "site/patmene",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Eaglegarth",
+   "name": "Patmene",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Greymouth Fields",
+    "land": "Thessane Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
   },
   {
-   "id": "site/kettle-bridge",
+   "id": "site/ourn-bridge",
    "class": "scene",
    "group": "sites-crossings",
-   "name": "Kettle Bridge",
+   "name": "Ourn Bridge",
    "facts": {
     "what": "A bridge: the river is crossed here.",
-    "land": "Greymouth Fields",
+    "land": "Thessane Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Eaglegarth",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Patmene",
     "general": "site/bridge-town"
    }
   },
   {
-   "id": "site/fallowby",
+   "id": "site/cyprene",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Fallowby",
+   "name": "Cyprene",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Widow Glebe",
@@ -18303,17 +18303,17 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Stone Abbey",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Clemere Abbey",
     "general": "site/village-holy"
    }
   },
   {
-   "id": "site/harrowcroft",
+   "id": "site/brisane",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Harrowcroft",
+   "name": "Brisane",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Widow Glebe",
@@ -18322,17 +18322,17 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Stone Abbey",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Clemere Abbey",
     "general": "site/village-holy"
    }
   },
   {
-   "id": "site/weirstead",
+   "id": "site/tolmar",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Weirstead",
+   "name": "Tolmar",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Rust Street",
@@ -18341,17 +18341,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "waste",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Kite Toll",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Ulmor Toll",
     "general": "site/town-ruin"
    }
   },
   {
-   "id": "site/kite-toll",
+   "id": "site/ulmor-toll",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Kite Toll",
+   "name": "Ulmor Toll",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Rust Street",
@@ -18360,17 +18360,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "waste",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
   },
   {
-   "id": "site/stormfield",
+   "id": "site/mauresse",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Stormfield",
+   "name": "Mauresse",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Sable Mead",
@@ -18379,8 +18379,8 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Free Company’s Captain, The Ashen Host, The Fallen Paladin, The Hollow King",
     "general": "site/lord-war"
    }
@@ -18398,8 +18398,8 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Slate Camp",
     "general": "site/pass-war"
    }
@@ -18417,28 +18417,28 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Free Company’s Captain, The Ashen Host, The Fallen Paladin, The Hollow King",
     "general": "site/lord-war"
    }
   },
   {
-   "id": "site/thistleham",
+   "id": "site/aurelis",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Thistleham",
+   "name": "Aurelis",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Greymouth Fields",
+    "land": "Thessane Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Eaglegarth",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Patmene",
     "general": "site/village-town"
    }
   },
@@ -18455,17 +18455,17 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
   },
   {
-   "id": "site/brockwick",
+   "id": "site/eskar",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Brockwick",
+   "name": "Eskar",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Stoneward Pale",
@@ -18474,17 +18474,17 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "heath",
     "danger": "dangerous",
-    "realm": "the Yarrowmark March",
-    "ruler": "Countess Aethelflaed",
+    "realm": "the Varsk March",
+    "ruler": "Countess Kelda",
     "lordOfThisLand": "sits at Stoneward",
     "general": "site/village-hold"
    }
   },
   {
-   "id": "site/candlewell",
+   "id": "site/loresse",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Candlewell",
+   "name": "Loresse",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "Sable Mead",
@@ -18493,28 +18493,28 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Stormfield",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Mauresse",
     "general": "site/town-war"
    }
   },
   {
-   "id": "site/stagham",
+   "id": "site/averan",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Stagham",
+   "name": "Averan",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Greymouth Fields",
+    "land": "Thessane Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
-    "lordOfThisLand": "sits at Eaglegarth",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
+    "lordOfThisLand": "sits at Patmene",
     "general": "site/village-town"
    }
   },
@@ -18531,8 +18531,8 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lordOfThisLand": "sits at the Tarn Standard",
     "general": "site/pass-war"
    }
@@ -18550,29 +18550,29 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Scar Lodge",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Pandrel Lodge",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/stagbridge",
+   "id": "site/dorvel",
    "class": "scene",
    "group": "sites-cities",
-   "name": "Stagbridge",
+   "name": "Dorvel",
    "facts": {
     "what": "A city: walls, guilds, and everything for sale.",
-    "land": "the Vale of Stagbridge",
+    "land": "the Vale of Dorvel",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "capital": true,
-    "lordOfThisLand": "sits at Oakgarth",
+    "lordOfThisLand": "sits at Bascor",
     "general": "site/city-town"
    }
   },
@@ -18589,9 +18589,9 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Saint Cyneburh’s",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Saint Ysmere’s",
     "general": "site/village-holy"
    }
   },
@@ -18608,8 +18608,8 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Flintpale",
     "general": "site/village-hold"
    }
@@ -18644,84 +18644,84 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Scar Lodge",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Pandrel Lodge",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/oakgarth",
+   "id": "site/bascor",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Oakgarth",
+   "name": "Bascor",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "the Vale of Stagbridge",
+    "land": "the Vale of Dorvel",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lord": "The Lord’s Champion: He fights for King Oswin’s claim, in any yard, against anybody who doubts it.",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lord": "The Lord’s Champion: He fights for King Tavian’s claim, in any yard, against anybody who doubts it.",
     "general": "site/lord-town"
    }
   },
   {
-   "id": "site/cragcote",
+   "id": "site/rustel",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Cragcote",
+   "name": "Rustel",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Vale of Stagbridge",
+    "land": "the Vale of Dorvel",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Oakgarth",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Bascor",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/greycombe",
+   "id": "site/pontane",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Greycombe",
+   "name": "Pontane",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Lychbridge Shire",
+    "land": "the Valosse Shire",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Storm Keep",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Belesse Keep",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/storm-keep",
+   "id": "site/belesse-keep",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Storm Keep",
+   "name": "Belesse Keep",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "the Lychbridge Shire",
+    "land": "the Valosse Shire",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
@@ -18767,15 +18767,15 @@
    "name": "Larkwell",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Saint Wystan’s Way",
+    "land": "Saint Velian’s Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "heath",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Saint Sigeric’s",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Saint Sidran’s",
     "general": "site/town-holy"
    }
   },
@@ -18786,23 +18786,23 @@
    "name": "Tallowby",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Saint Wystan’s Way",
+    "land": "Saint Velian’s Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "heath",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Saint Sigeric’s",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Saint Sidran’s",
     "general": "site/village-holy"
    }
   },
   {
-   "id": "site/greyhithe",
+   "id": "site/tibar",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Greyhithe",
+   "name": "Tibar",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "Red Abbeylands",
@@ -18811,9 +18811,9 @@
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Saint Cyneburh’s",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Saint Ysmere’s",
     "general": "site/town-holy"
    }
   },
@@ -18830,17 +18830,17 @@
     "looks": "The silver ran out. The digging did not.",
     "ground": "hills",
     "danger": "deadly",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lord": "The Inquisitor’s Mute: The Inquisition’s prisoners go down the Iron Adit in the morning. He works the winch.",
     "general": "site/lord-under"
    }
   },
   {
-   "id": "site/netherstow",
+   "id": "site/galatene",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Netherstow",
+   "name": "Galatene",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Flintpale Watch",
@@ -18849,48 +18849,48 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lordOfThisLand": "sits at Flintpale",
     "general": "site/town-hold"
    }
   },
   {
-   "id": "site/lychbridge",
+   "id": "site/valosse",
    "class": "scene",
    "group": "sites-cities",
-   "name": "Lychbridge",
+   "name": "Valosse",
    "facts": {
     "what": "A city: walls, guilds, and everything for sale.",
-    "land": "the Lychbridge Shire",
+    "land": "the Valosse Shire",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "capital": true,
-    "lordOfThisLand": "sits at Storm Keep",
+    "lordOfThisLand": "sits at Belesse Keep",
     "general": "site/city-town"
    }
   },
   {
-   "id": "site/ashstead",
+   "id": "site/tesent",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Ashstead",
+   "name": "Tesent",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Lychbridge Shire",
+    "land": "the Valosse Shire",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Storm Keep",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Belesse Keep",
     "general": "site/village-town"
    }
   },
@@ -18907,8 +18907,8 @@
     "looks": "A wall of shields is only as brave as its worst man.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the See of Greymouth",
-    "ruler": "Prince-Bishop Wulfhere",
+    "realm": "the See of Thessane",
+    "ruler": "Prince-Bishop Domran",
     "lord": "Another lord in every run, one of: The Free Company’s Captain, The Jarl and His Hearth-Men, Wulfrun of the Low Gate",
     "general": "site/lord-hold"
    }
@@ -18926,8 +18926,8 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Free Company’s Captain, The Ashen Host, The Fallen Paladin, The Hollow King",
     "general": "site/lord-war"
    }
@@ -18945,36 +18945,36 @@
     "looks": "The silver ran out. The digging did not.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lord": "The Choir Below: They dug the silver out from under Saint Hild’s. The abbey sank at matins, which is still sung.",
     "general": "site/lord-under"
    }
   },
   {
-   "id": "site/saint-sigeric-s",
+   "id": "site/saint-sidran-s",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Saint Sigeric’s",
+   "name": "Saint Sidran’s",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Saint Wystan’s Way",
+    "land": "Saint Velian’s Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "heath",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Deacon and His Choir, The Flayed Prior, The Pale Saint, The Weeping Saint, The Witchfinder",
     "general": "site/lord-holy"
    }
   },
   {
-   "id": "site/scar-lodge",
+   "id": "site/pandrel-lodge",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Scar Lodge",
+   "name": "Pandrel Lodge",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Fallow Moor",
@@ -18983,8 +18983,8 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
     "general": "site/lord-wild"
    }
@@ -19002,17 +19002,17 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Scar Lodge",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Pandrel Lodge",
     "general": "site/town-wild"
    }
   },
   {
-   "id": "site/ironden",
+   "id": "site/gildesse",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Ironden",
+   "name": "Gildesse",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Old Fern Road",
@@ -19021,17 +19021,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Hawk Toll",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Durosse Toll",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/tallowton",
+   "id": "site/ludock",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Tallowton",
+   "name": "Ludock",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Field of Weir",
@@ -19040,17 +19040,17 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lordOfThisLand": "sits at the Tarn Standard",
     "general": "site/village-war"
    }
   },
   {
-   "id": "site/eaglefell",
+   "id": "site/menock",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Eaglefell",
+   "name": "Menock",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Hild Seams",
@@ -19059,8 +19059,8 @@
     "looks": "The silver ran out. The digging did not.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lordOfThisLand": "sits at Cragseam",
     "general": "site/village-under"
    }
@@ -19083,10 +19083,10 @@
    }
   },
   {
-   "id": "site/hawk-toll",
+   "id": "site/durosse-toll",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Hawk Toll",
+   "name": "Durosse Toll",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Old Fern Road",
@@ -19095,8 +19095,8 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
@@ -19114,17 +19114,17 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Stagmead",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Porthoss",
     "general": "site/village-war"
    }
   },
   {
-   "id": "site/harton",
+   "id": "site/lannoss",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Harton",
+   "name": "Lannoss",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Fallow Furlongs",
@@ -19133,9 +19133,9 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Stagmead",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Porthoss",
     "general": "site/village-war"
    }
   },
@@ -19186,17 +19186,17 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "plain",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lordOfThisLand": "sits at Scar Lodge",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lordOfThisLand": "sits at Pandrel Lodge",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/fern-tower",
+   "id": "site/stavane-tower",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Fern Tower",
+   "name": "Stavane Tower",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Fern Mile",
@@ -19205,36 +19205,36 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
   },
   {
-   "id": "site/crowton",
+   "id": "site/fontesse",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Crowton",
+   "name": "Fontesse",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Yarrowstow Fields",
+    "land": "Isarne Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Elm Castle",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Juvane Castle",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/blackcross",
+   "id": "site/narvent",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Blackcross",
+   "name": "Narvent",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Old Fern Road",
@@ -19243,17 +19243,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Hawk Toll",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Durosse Toll",
     "general": "site/town-ruin"
    }
   },
   {
-   "id": "site/crossham",
+   "id": "site/quillane",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Crossham",
+   "name": "Quillane",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Old Fern Road",
@@ -19262,9 +19262,9 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Hawk Toll",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Durosse Toll",
     "general": "site/village-ruin"
    }
   },
@@ -19281,17 +19281,17 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Stagmead",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Porthoss",
     "general": "site/village-war"
    }
   },
   {
-   "id": "site/tarndown",
+   "id": "site/lostreth",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Tarndown",
+   "name": "Lostreth",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Field of Weir",
@@ -19300,17 +19300,17 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lordOfThisLand": "sits at the Tarn Standard",
     "general": "site/village-war"
    }
   },
   {
-   "id": "site/aldercombe",
+   "id": "site/dolreth",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Aldercombe",
+   "name": "Dolreth",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Orrangate Shire",
@@ -19319,17 +19319,17 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Longhold",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Meldreck",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/grimcombe",
+   "id": "site/ruthern",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Grimcombe",
+   "name": "Ruthern",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Orrangate Shire",
@@ -19338,9 +19338,9 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Longhold",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Meldreck",
     "general": "site/village-town"
    }
   },
@@ -19357,7 +19357,7 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "hills",
     "danger": "deadly",
-    "lord": "The Hierophant: He was a canon at Greymouth, and had the key to the wrong cupboard.",
+    "lord": "The Hierophant: He was a canon at Thessane, and had the key to the wrong cupboard.",
     "general": "site/lord-uncanny"
    }
   },
@@ -19374,17 +19374,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Fern Tower",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Stavane Tower",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/stagmead",
+   "id": "site/porthoss",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Stagmead",
+   "name": "Porthoss",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Fallow Furlongs",
@@ -19393,17 +19393,17 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Free Company’s Captain, The Ashen Host, The Fallen Paladin, The Hollow King",
     "general": "site/lord-war"
    }
   },
   {
-   "id": "site/longhold",
+   "id": "site/meldreck",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Longhold",
+   "name": "Meldreck",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Orrangate Shire",
@@ -19412,17 +19412,17 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
   },
   {
-   "id": "site/flintcombe",
+   "id": "site/melloss",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Flintcombe",
+   "name": "Melloss",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Lych Mile",
@@ -19431,27 +19431,27 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "hills",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Tarnwatch",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Ulvoss",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/elm-castle",
+   "id": "site/juvane-castle",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Elm Castle",
+   "name": "Juvane Castle",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Yarrowstow Fields",
+    "land": "Isarne Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
@@ -19469,9 +19469,9 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Stagmead",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Porthoss",
     "general": "site/town-war"
    }
   },
@@ -19488,10 +19488,10 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "capital": true,
-    "lordOfThisLand": "sits at Longhold",
+    "lordOfThisLand": "sits at Meldreck",
     "general": "site/city-town"
    }
   },
@@ -19508,36 +19508,36 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "waste",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord",
     "general": "site/lord-uncanny"
    }
   },
   {
-   "id": "site/mournstead",
+   "id": "site/venard",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Mournstead",
+   "name": "Venard",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Saint Edmund’s Way",
+    "land": "Saint Edran’s Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Grim Priory",
     "general": "site/town-holy"
    }
   },
   {
-   "id": "site/mournwade",
+   "id": "site/limane",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Mournwade",
+   "name": "Limane",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Old Fern Road",
@@ -19546,9 +19546,9 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Hawk Toll",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Durosse Toll",
     "general": "site/village-ruin"
    }
   },
@@ -19559,15 +19559,15 @@
    "name": "Arnthorpe",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Kettlehaven Hundred",
+    "land": "Marvane Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "deadly",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Bracken Castle",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Carvosse Castle",
     "general": "site/village-town"
    }
   },
@@ -19584,9 +19584,9 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Withywatch",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Kervoss",
     "general": "site/town-ruin"
    }
   },
@@ -19603,17 +19603,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "hills",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Tarnwatch",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Ulvoss",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/tarnwatch",
+   "id": "site/ulvoss",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Tarnwatch",
+   "name": "Ulvoss",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Lych Mile",
@@ -19622,8 +19622,8 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "hills",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
@@ -19648,21 +19648,21 @@
    }
   },
   {
-   "id": "site/raventhorpe",
+   "id": "site/embresse",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Raventhorpe",
+   "name": "Embresse",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Yarrowstow Fields",
+    "land": "Isarne Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Elm Castle",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Juvane Castle",
     "general": "site/village-town"
    }
   },
@@ -19679,36 +19679,36 @@
     "looks": "Yesterday it was a barley field. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Stagmead",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Porthoss",
     "general": "site/village-war"
    }
   },
   {
-   "id": "site/yarrowstow",
+   "id": "site/isarne",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Yarrowstow",
+   "name": "Isarne",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Yarrowstow Fields",
+    "land": "Isarne Fields",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Elm Castle",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Juvane Castle",
     "general": "site/town-town"
    }
   },
   {
-   "id": "site/witherstaithe",
+   "id": "site/rosmeth",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Witherstaithe",
+   "name": "Rosmeth",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Orrangate Shire",
@@ -19717,9 +19717,9 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Longhold",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Meldreck",
     "general": "site/village-town"
    }
   },
@@ -19736,17 +19736,17 @@
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Longhold",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Meldreck",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/brockton",
+   "id": "site/bosvern",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Brockton",
+   "name": "Bosvern",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "the Lych Mile",
@@ -19755,9 +19755,9 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "hills",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Tarnwatch",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Ulvoss",
     "general": "site/town-ruin"
    }
   },
@@ -19798,10 +19798,10 @@
    }
   },
   {
-   "id": "site/ravenden",
+   "id": "site/keth",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Ravenden",
+   "name": "Keth",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Bleak Sisters",
@@ -19810,8 +19810,8 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "waste",
     "danger": "dangerous",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Chalk Barrow",
     "general": "site/village-uncanny"
    }
@@ -19823,42 +19823,42 @@
    "name": "Orranden",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Saint Edmund’s Way",
+    "land": "Saint Edran’s Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Grim Priory",
     "general": "site/village-holy"
    }
   },
   {
-   "id": "site/bracken-castle",
+   "id": "site/carvosse-castle",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Bracken Castle",
+   "name": "Carvosse Castle",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Kettlehaven Hundred",
+    "land": "Marvane Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "deadly",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
   },
   {
-   "id": "site/crosscombe",
+   "id": "site/cudreth",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Crosscombe",
+   "name": "Cudreth",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "Hale Causeway",
@@ -19867,17 +19867,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Withywatch",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Kervoss",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/withywatch",
+   "id": "site/kervoss",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Withywatch",
+   "name": "Kervoss",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "Hale Causeway",
@@ -19886,8 +19886,8 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
@@ -19905,17 +19905,17 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "hills",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Tarnwatch",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Ulvoss",
     "general": "site/pass-ruin"
    }
   },
   {
-   "id": "site/kettlepool",
+   "id": "site/vindar",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Kettlepool",
+   "name": "Vindar",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "Salt Causeway",
@@ -19931,48 +19931,48 @@
    }
   },
   {
-   "id": "site/netherwick",
+   "id": "site/monosse",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Netherwick",
+   "name": "Monosse",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Kettlehaven Hundred",
+    "land": "Marvane Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "deadly",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Bracken Castle",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Carvosse Castle",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/kettlehaven",
+   "id": "site/marvane",
    "class": "scene",
    "group": "sites-cities",
-   "name": "Kettlehaven",
+   "name": "Marvane",
    "facts": {
     "what": "A city: walls, guilds, and everything for sale.",
-    "land": "Kettlehaven Hundred",
+    "land": "Marvane Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "deadly",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
-    "lordOfThisLand": "sits at Bracken Castle",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
+    "lordOfThisLand": "sits at Carvosse Castle",
     "general": "site/city-town"
    }
   },
   {
-   "id": "site/thornby",
+   "id": "site/bennoch",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Thornby",
+   "name": "Bennoch",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Wych Hursts",
@@ -19981,46 +19981,46 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Elm Tower",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Pendrock Tower",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/fallowick",
+   "id": "site/rinnock",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Fallowick",
+   "name": "Rinnock",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Lychbury Hundred",
+    "land": "Kelvern Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at High Keep",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Halreck Keep",
     "general": "site/village-town"
    }
   },
   {
-   "id": "site/bitterton",
+   "id": "site/malvor",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Bitterton",
+   "name": "Malvor",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Saint Edmund’s Way",
+    "land": "Saint Edran’s Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Grim Priory",
     "general": "site/village-holy"
    }
@@ -20032,42 +20032,42 @@
    "name": "Grim Priory",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Saint Edmund’s Way",
+    "land": "Saint Edran’s Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
-    "lord": "The Flayed Prior: Prior Aldhelm flogged his thirty monks until there were none left, and then he went on.",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
+    "lord": "The Flayed Prior: Prior Thelan flogged his thirty monks until there were none left, and then he went on.",
     "general": "site/lord-holy"
    }
   },
   {
-   "id": "site/widowgate",
+   "id": "site/ostrel",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Widowgate",
+   "name": "Ostrel",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Saint Edmund’s Way",
+    "land": "Saint Edran’s Way",
     "kindOfLand": "Pilgrim road",
     "family": "holy",
     "looks": "Everyone on it will be forgiven. Most are robbed first.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Sorrowric",
-    "ruler": "King Oswin II",
+    "realm": "the Kingdom of Sevar",
+    "ruler": "King Tavian II",
     "lordOfThisLand": "sits at Grim Priory",
     "general": "site/town-holy"
    }
   },
   {
-   "id": "site/elm-tower",
+   "id": "site/pendrock-tower",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Elm Tower",
+   "name": "Pendrock Tower",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Wych Hursts",
@@ -20076,17 +20076,17 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
     "general": "site/lord-wild"
    }
   },
   {
-   "id": "site/crowham",
+   "id": "site/tegreth",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Crowham",
+   "name": "Tegreth",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "Hale Causeway",
@@ -20095,9 +20095,9 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Withywatch",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Kervoss",
     "general": "site/village-ruin"
    }
   },
@@ -20140,10 +20140,10 @@
    }
   },
   {
-   "id": "site/yarrowthorpe",
+   "id": "site/nanreth",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Yarrowthorpe",
+   "name": "Nanreth",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Wych Hursts",
@@ -20152,17 +20152,17 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Elm Tower",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Pendrock Tower",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/grimworth",
+   "id": "site/tolgoss",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Grimworth",
+   "name": "Tolgoss",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "Hale Causeway",
@@ -20171,9 +20171,9 @@
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "plain",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Withywatch",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Kervoss",
     "general": "site/town-ruin"
    }
   },
@@ -20203,7 +20203,7 @@
    "name": "Thistleden",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Hollowbridge Liberty",
+    "land": "the Vesmar Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
@@ -20211,7 +20211,7 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lordOfThisLand": "sits at Gorse Castle",
+    "lordOfThisLand": "sits at Hunfrith Castle",
     "general": "site/village-town"
    }
   },
@@ -20229,35 +20229,35 @@
     "ground": "forest",
     "danger": "dangerous",
     "realm": "the Reaver Coast",
-    "ruler": "Sea-king Osric",
+    "ruler": "Sea-king Tavrel",
     "lordOfThisLand": "sits at the Wych Chain",
     "general": "site/ferry-water"
    }
   },
   {
-   "id": "site/gallowthorpe",
+   "id": "site/esclane",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Gallowthorpe",
+   "name": "Esclane",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Briar Straight",
+    "land": "the Tertane Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lordOfThisLand": "sits at the Yew Mile-fort",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/brackstead",
+   "id": "site/kerrock",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Brackstead",
+   "name": "Kerrock",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Wych Hursts",
@@ -20266,28 +20266,28 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Elm Tower",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Pendrock Tower",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/lychbury",
+   "id": "site/kelvern",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Lychbury",
+   "name": "Kelvern",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Lychbury Hundred",
+    "land": "Kelvern Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at High Keep",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Halreck Keep",
     "general": "site/town-town"
    }
   },
@@ -20298,15 +20298,15 @@
    "name": "Eelden",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Lychbury Hundred",
+    "land": "Kelvern Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at High Keep",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Halreck Keep",
     "general": "site/village-town"
    }
   },
@@ -20330,13 +20330,13 @@
    }
   },
   {
-   "id": "site/hollowbridge",
+   "id": "site/vesmar",
    "class": "scene",
    "group": "sites-cities",
-   "name": "Hollowbridge",
+   "name": "Vesmar",
    "facts": {
     "what": "A city: walls, guilds, and everything for sale.",
-    "land": "the Hollowbridge Liberty",
+    "land": "the Vesmar Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
@@ -20344,7 +20344,7 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lordOfThisLand": "sits at Gorse Castle",
+    "lordOfThisLand": "sits at Hunfrith Castle",
     "general": "site/city-town"
    }
   },
@@ -20355,14 +20355,14 @@
    "name": "Aldricport",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Briar Straight",
+    "land": "the Tertane Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lordOfThisLand": "sits at the Yew Mile-fort",
     "general": "site/village-ruin"
    }
@@ -20380,39 +20380,39 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at Elm Tower",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Pendrock Tower",
     "general": "site/village-wild"
    }
   },
   {
-   "id": "site/high-keep",
+   "id": "site/halreck-keep",
    "class": "scene",
    "group": "sites-seats",
-   "name": "High Keep",
+   "name": "Halreck Keep",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Lychbury Hundred",
+    "land": "Kelvern Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
     "lord": "Another lord in every run, one of: The Reeve’s Champion, The Thief-Taker, The Headsman, The Champion of the Lists, The Lord’s Champion",
     "general": "site/lord-town"
    }
   },
   {
-   "id": "site/gorse-castle",
+   "id": "site/hunfrith-castle",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Gorse Castle",
+   "name": "Hunfrith Castle",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "the Hollowbridge Liberty",
+    "land": "the Vesmar Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
@@ -20438,7 +20438,7 @@
     "ground": "forest",
     "danger": "dangerous",
     "realm": "the Reaver Coast",
-    "ruler": "Sea-king Osric",
+    "ruler": "Sea-king Tavrel",
     "capital": true,
     "lord": "Another lord in every run, one of: The Ferryman, The Drowned Man",
     "general": "site/lord-water"
@@ -20451,14 +20451,14 @@
    "name": "The Yew Mile-fort",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "the Briar Straight",
+    "land": "the Tertane Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Oath-Breaker, The Ashen Host, The Creditor",
     "general": "site/lord-ruin"
    }
@@ -20470,23 +20470,23 @@
    "name": "Raven Stair",
    "facts": {
     "what": "A pass: the way over the mountains.",
-    "land": "Lychbury Hundred",
+    "land": "Kelvern Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at High Keep",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Halreck Keep",
     "general": "site/pass-town"
    }
   },
   {
-   "id": "site/oldwick",
+   "id": "site/garvik",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Oldwick",
+   "name": "Garvik",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "the Briar Shore",
@@ -20496,26 +20496,26 @@
     "ground": "forest",
     "danger": "dangerous",
     "realm": "the Reaver Coast",
-    "ruler": "Sea-king Osric",
+    "ruler": "Sea-king Tavrel",
     "lordOfThisLand": "sits at the Wych Chain",
     "general": "site/village-water"
    }
   },
   {
-   "id": "site/rookmarket",
+   "id": "site/corsane",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Rookmarket",
+   "name": "Corsane",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "the Briar Straight",
+    "land": "the Tertane Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lordOfThisLand": "sits at the Yew Mile-fort",
     "general": "site/town-ruin"
    }
@@ -20527,15 +20527,15 @@
    "name": "Carrowthorpe",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Lychbury Hundred",
+    "land": "Kelvern Hundred",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
     "ground": "forest",
     "danger": "dangerous",
-    "realm": "the Kingdom of Brockmere",
-    "ruler": "King Thurstan the Silent",
-    "lordOfThisLand": "sits at High Keep",
+    "realm": "the Kingdom of Hendreth",
+    "ruler": "King Carveth the Silent",
+    "lordOfThisLand": "sits at Halreck Keep",
     "general": "site/village-town"
    }
   },
@@ -20565,7 +20565,7 @@
    "name": "Blackwick",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Hollowbridge Liberty",
+    "land": "the Vesmar Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
@@ -20573,7 +20573,7 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lordOfThisLand": "sits at Gorse Castle",
+    "lordOfThisLand": "sits at Hunfrith Castle",
     "general": "site/village-town"
    }
   },
@@ -20584,7 +20584,7 @@
    "name": "Elderden",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "the Hollowbridge Liberty",
+    "land": "the Vesmar Liberty",
     "kindOfLand": "Market town",
     "family": "town",
     "looks": "Everything is for sale, and some of it is real.",
@@ -20592,7 +20592,7 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lordOfThisLand": "sits at Gorse Castle",
+    "lordOfThisLand": "sits at Hunfrith Castle",
     "general": "site/village-town"
    }
   },
@@ -20603,15 +20603,15 @@
    "name": "Ormness",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "Elm Frith",
+    "land": "Skeld Frith",
     "kindOfLand": "Heath",
     "family": "wild",
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
     "realm": "the Reaver Coast",
-    "ruler": "Sea-king Osric",
-    "lordOfThisLand": "sits at Fern Lodge",
+    "ruler": "Sea-king Tavrel",
+    "lordOfThisLand": "sits at Brodd Lodge",
     "general": "site/town-wild"
    }
   },
@@ -20673,20 +20673,20 @@
    }
   },
   {
-   "id": "site/fern-lodge",
+   "id": "site/brodd-lodge",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Fern Lodge",
+   "name": "Brodd Lodge",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
-    "land": "Elm Frith",
+    "land": "Skeld Frith",
     "kindOfLand": "Heath",
     "family": "wild",
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
     "realm": "the Reaver Coast",
-    "ruler": "Sea-king Osric",
+    "ruler": "Sea-king Tavrel",
     "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
     "general": "site/lord-wild"
    }
@@ -20712,10 +20712,10 @@
    }
   },
   {
-   "id": "site/rookbury",
+   "id": "site/varenth",
    "class": "scene",
    "group": "sites-towns",
-   "name": "Rookbury",
+   "name": "Varenth",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
     "land": "Saint Cuthred’s Mile",
@@ -20769,21 +20769,21 @@
    }
   },
   {
-   "id": "site/witherstead",
+   "id": "site/skarde",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Witherstead",
+   "name": "Skarde",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Elm Frith",
+    "land": "Skeld Frith",
     "kindOfLand": "Heath",
     "family": "wild",
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
     "realm": "the Reaver Coast",
-    "ruler": "Sea-king Osric",
-    "lordOfThisLand": "sits at Fern Lodge",
+    "ruler": "Sea-king Tavrel",
+    "lordOfThisLand": "sits at Brodd Lodge",
     "general": "site/village-wild"
    }
   },
@@ -20802,7 +20802,7 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lordOfThisLand": "sits at Birch Tower",
+    "lordOfThisLand": "sits at Eadwulf Tower",
     "general": "site/town-ruin"
    }
   },
@@ -20864,21 +20864,21 @@
    }
   },
   {
-   "id": "site/harrowden",
+   "id": "site/kolgrim",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Harrowden",
+   "name": "Kolgrim",
    "facts": {
     "what": "A village: a few roofs and a well.",
-    "land": "Elm Frith",
+    "land": "Skeld Frith",
     "kindOfLand": "Heath",
     "family": "wild",
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
     "realm": "the Reaver Coast",
-    "ruler": "Sea-king Osric",
-    "lordOfThisLand": "sits at Fern Lodge",
+    "ruler": "Sea-king Tavrel",
+    "lordOfThisLand": "sits at Brodd Lodge",
     "general": "site/village-wild"
    }
   },
@@ -20908,23 +20908,23 @@
    "name": "Aldricwell",
    "facts": {
     "what": "A town: a market, an inn, and people who talk.",
-    "land": "the Briar Straight",
+    "land": "the Tertane Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lordOfThisLand": "sits at the Yew Mile-fort",
     "general": "site/town-ruin"
    }
   },
   {
-   "id": "site/birch-tower",
+   "id": "site/eadwulf-tower",
    "class": "scene",
    "group": "sites-seats",
-   "name": "Birch Tower",
+   "name": "Eadwulf Tower",
    "facts": {
     "what": "The seat of a lord: the stronghold of the lord of this land.",
     "land": "the Old Boar Road",
@@ -20954,7 +20954,7 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lordOfThisLand": "sits at Birch Tower",
+    "lordOfThisLand": "sits at Eadwulf Tower",
     "general": "site/village-ruin"
    }
   },
@@ -21016,10 +21016,10 @@
    }
   },
   {
-   "id": "site/hollowcote",
+   "id": "site/ganth",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Hollowcote",
+   "name": "Ganth",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "Hawk Forest",
@@ -21047,25 +21047,25 @@
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lordOfThisLand": "sits at Birch Tower",
+    "lordOfThisLand": "sits at Eadwulf Tower",
     "general": "site/village-ruin"
    }
   },
   {
-   "id": "site/oak-crossing",
+   "id": "site/marrow-crossing",
    "class": "scene",
    "group": "sites-crossings",
-   "name": "Oak Crossing",
+   "name": "Marrow Crossing",
    "facts": {
     "what": "A ferry: a boat crosses the water here.",
-    "land": "the Briar Straight",
+    "land": "the Tertane Straight",
     "kindOfLand": "Old road",
     "family": "ruin",
     "looks": "Built by an empire nobody remembers, and still the straightest thing for miles.",
     "ground": "forest",
     "danger": "quiet",
-    "realm": "the League of Lychbridge",
-    "ruler": "the Council of Lychbridge",
+    "realm": "the League of Valosse",
+    "ruler": "the Council of Valosse",
     "lordOfThisLand": "sits at the Yew Mile-fort",
     "general": "site/ferry-ruin"
    }
@@ -21126,10 +21126,10 @@
    }
   },
   {
-   "id": "site/larkstead",
+   "id": "site/naur",
    "class": "scene",
    "group": "sites-villages",
-   "name": "Larkstead",
+   "name": "Naur",
    "facts": {
     "what": "A village: a few roofs and a well.",
     "land": "Hawk Forest",
@@ -21313,7 +21313,7 @@
      "farmland"
     ],
     "landsForExample": [
-     "Greymouth Fields"
+     "Thessane Fields"
     ],
     "general": "site/bridge"
    }
@@ -21373,12 +21373,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Saint Wystan’s Way",
+     "Saint Velian’s Way",
      "the Way of Saint Orran",
      "Saint Cuthred’s Mile",
      "Red Abbeylands",
      "the Way of Ashes",
-     "Saint Edmund’s Way"
+     "Saint Edran’s Way"
     ],
     "general": "site/cache"
    }
@@ -21408,8 +21408,8 @@
     ],
     "landsForExample": [
      "the Grim Wolds",
-     "the Wych Straight",
-     "the Briar Straight",
+     "the Nonar Straight",
+     "the Tertane Straight",
      "Salt Causeway",
      "the Old Boar Road",
      "the Briar Weald"
@@ -21441,11 +21441,11 @@
     ],
     "landsForExample": [
      "the Orrangate Shire",
-     "the Lychbridge Shire",
-     "the Ravengate Liberty",
-     "Lychbury Hundred",
-     "the Vale of Stagbridge",
-     "Widowborough Hundred"
+     "the Valosse Shire",
+     "the Ravorn Liberty",
+     "Kelvern Hundred",
+     "the Vale of Dorvel",
+     "Morvar Hundred"
     ],
     "general": "site/cache"
    }
@@ -21505,7 +21505,7 @@
      "the Bracken Lows",
      "the Fallow Hills",
      "the Hild Seams",
-     "the Yarrow Delfs"
+     "the Varsk Delfs"
     ],
     "general": "site/cache"
    }
@@ -21595,7 +21595,7 @@
     "landsForExample": [
      "the Wych Hursts",
      "Dry Common",
-     "Grey Heath",
+     "Yarth Heath",
      "Hawk Forest",
      "Fallow Moor",
      "Hazel Chase"
@@ -21619,11 +21619,11 @@
     ],
     "landsForExample": [
      "Ormbrook Fields",
-     "the Ravengate Liberty",
-     "Widowborough Hundred",
-     "Greymouth Fields",
-     "the Vale of Stagbridge",
-     "the Lychbridge Shire"
+     "the Ravorn Liberty",
+     "Morvar Hundred",
+     "Thessane Fields",
+     "the Vale of Dorvel",
+     "the Valosse Shire"
     ],
     "general": "site/city"
    }
@@ -21663,7 +21663,7 @@
      "forest"
     ],
     "landsForExample": [
-     "the Briar Straight"
+     "the Tertane Straight"
     ],
     "general": "site/ferry"
    }
@@ -21683,7 +21683,7 @@
      "marsh"
     ],
     "landsForExample": [
-     "Widowborough Hundred"
+     "Morvar Hundred"
     ],
     "general": "site/ferry"
    }
@@ -21787,8 +21787,8 @@
      "waste"
     ],
     "landsForExample": [
-     "Saint Edmund’s Way",
-     "Saint Wystan’s Way",
+     "Saint Edran’s Way",
+     "Saint Velian’s Way",
      "Saint Cuthred’s Mile",
      "the Way of Saint Orran",
      "Red Abbeylands",
@@ -21822,7 +21822,7 @@
     ],
     "landsForExample": [
      "the Boar Street",
-     "the Briar Straight",
+     "the Tertane Straight",
      "the Grim Wolds",
      "the Fern Mile",
      "the Rust Street",
@@ -21854,12 +21854,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Lychbridge Shire",
+     "the Valosse Shire",
      "Ormbrook Fields",
      "the Orrangate Shire",
-     "Kettlehaven Hundred",
-     "the Vale of Stagbridge",
-     "Widowborough Hundred"
+     "Marvane Hundred",
+     "the Vale of Dorvel",
+     "Morvar Hundred"
     ],
     "general": "site/fight"
    }
@@ -21921,7 +21921,7 @@
      "the Bracken Lows",
      "Cross Fell",
      "the Fallow Hills",
-     "the Yarrow Delfs"
+     "the Varsk Delfs"
     ],
     "general": "site/fight"
    }
@@ -22009,11 +22009,11 @@
      "waste"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "the Wych Hursts",
      "Fallow Moor",
      "Hazel Chase",
-     "Elm Frith",
+     "Skeld Frith",
      "Dry Common"
     ],
     "general": "site/fight"
@@ -22072,11 +22072,11 @@
     ],
     "landsForExample": [
      "Saint Cuthred’s Mile",
-     "Saint Edmund’s Way",
-     "Gorsecross Way",
+     "Saint Edran’s Way",
+     "Calsen Way",
      "the Way of Saint Orran",
      "the Way of Ashes",
-     "Saint Wystan’s Way"
+     "Saint Velian’s Way"
     ],
     "general": "site/healer"
    }
@@ -22107,9 +22107,9 @@
      "the Briar Weald",
      "the Rust Street",
      "Hale Causeway",
-     "the Wych Straight",
+     "the Nonar Straight",
      "the Old Fern Road",
-     "the Briar Straight"
+     "the Tertane Straight"
     ],
     "general": "site/healer"
    }
@@ -22137,10 +22137,10 @@
     "landsForExample": [
      "Ormbrook Fields",
      "the Orrangate Shire",
-     "Widowborough Hundred",
-     "the Hollowbridge Liberty",
-     "Greymouth Fields",
-     "the Vale of Stagbridge"
+     "Morvar Hundred",
+     "the Vesmar Liberty",
+     "Thessane Fields",
+     "the Vale of Dorvel"
     ],
     "general": "site/healer"
    }
@@ -22193,7 +22193,7 @@
      "snow"
     ],
     "landsForExample": [
-     "the Yarrow Delfs",
+     "the Varsk Delfs",
      "the Cold Graves",
      "the Fallow Hills",
      "Cross Fell",
@@ -22284,9 +22284,9 @@
      "plain"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "the Wych Hursts",
-     "Elm Frith",
+     "Skeld Frith",
      "Dry Common",
      "Whin Down",
      "Hawk Forest"
@@ -22341,12 +22341,12 @@
      "plain"
     ],
     "landsForExample": [
-     "Saint Wystan’s Mile",
+     "Saint Velian’s Mile",
      "the Way of Saint Orran",
-     "Gorsecross Way",
+     "Calsen Way",
      "the Widow Glebe",
      "Red Abbeylands",
-     "Saint Wystan’s Way"
+     "Saint Velian’s Way"
     ],
     "general": "site/lord"
    }
@@ -22374,8 +22374,8 @@
     ],
     "landsForExample": [
      "the Boar Street",
-     "the Birch Street",
-     "the Wych Straight",
+     "the Septar Street",
+     "the Nonar Straight",
      "the Hawk Mile",
      "the Old Oak Road",
      "the Briar Weald"
@@ -22402,12 +22402,12 @@
      "marsh"
     ],
     "landsForExample": [
-     "the Ravengate Liberty",
+     "the Ravorn Liberty",
      "Ormbrook Fields",
-     "Widowborough Hundred",
-     "Greymouth Fields",
-     "the Vale of Stagbridge",
-     "the Lychbridge Shire"
+     "Morvar Hundred",
+     "Thessane Fields",
+     "the Vale of Dorvel",
+     "the Valosse Shire"
     ],
     "general": "site/lord"
    }
@@ -22461,7 +22461,7 @@
      "Frost Hollows",
      "the Cold Graves",
      "the Bracken Lows",
-     "the Yarrow Delfs",
+     "the Varsk Delfs",
      "the Fallow Hills",
      "the Hild Seams"
     ],
@@ -22542,12 +22542,12 @@
      "plain"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "Whin Down",
      "Dry Common",
      "Fallow Moor",
      "the Wych Hursts",
-     "Elm Frith"
+     "Skeld Frith"
     ],
     "general": "site/lord"
    }
@@ -22610,8 +22610,8 @@
      "snow"
     ],
     "landsForExample": [
-     "the Ravengate Liberty",
-     "Lychbury Hundred"
+     "the Ravorn Liberty",
+     "Kelvern Hundred"
     ],
     "general": "site/pass"
    }
@@ -22736,8 +22736,8 @@
      "Saint Cuthred’s Mile",
      "Red Abbeylands",
      "the Way of Ashes",
-     "Saint Wystan’s Way",
-     "Saint Wystan’s Mile",
+     "Saint Velian’s Way",
+     "Saint Velian’s Mile",
      "the Widow Glebe"
     ],
     "general": "site/rest"
@@ -22770,7 +22770,7 @@
      "the Briar Weald",
      "the Rust Street",
      "Hale Causeway",
-     "the Wych Straight",
+     "the Nonar Straight",
      "the Old Oak Road",
      "the Old Fern Road"
     ],
@@ -22798,12 +22798,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Widowborough Hundred",
-     "Lychbury Hundred",
+     "Morvar Hundred",
+     "Kelvern Hundred",
      "the Orrangate Shire",
-     "the Lychbridge Shire",
-     "the Vale of Stagbridge",
-     "the Ravengate Liberty"
+     "the Valosse Shire",
+     "the Vale of Dorvel",
+     "the Ravorn Liberty"
     ],
     "general": "site/rest"
    }
@@ -22861,7 +22861,7 @@
      "Frost Hollows",
      "the Hild Seams",
      "the Fallow Hills",
-     "the Yarrow Delfs"
+     "the Varsk Delfs"
     ],
     "general": "site/rest"
    }
@@ -22947,9 +22947,9 @@
      "waste"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "the Wych Hursts",
-     "Elm Frith",
+     "Skeld Frith",
      "Whin Down",
      "Fallow Moor",
      "Hawk Forest"
@@ -23012,9 +23012,9 @@
      "the Way of Saint Orran",
      "the Way of Ashes",
      "the Widow Glebe",
-     "Saint Wystan’s Way",
-     "Saint Edmund’s Way",
-     "Gorsecross Way"
+     "Saint Velian’s Way",
+     "Saint Edran’s Way",
+     "Calsen Way"
     ],
     "general": "site/shrine"
    }
@@ -23045,7 +23045,7 @@
      "the Rust Street",
      "the Fern Mile",
      "Hale Causeway",
-     "the Briar Straight",
+     "the Tertane Straight",
      "the Hawk Mile",
      "the Old Boar Road"
     ],
@@ -23074,11 +23074,11 @@
      "waste"
     ],
     "landsForExample": [
-     "the Ravengate Liberty",
-     "Greymouth Fields",
+     "the Ravorn Liberty",
+     "Thessane Fields",
      "the Orrangate Shire",
-     "the Hollowbridge Liberty",
-     "Kettlehaven Hundred",
+     "the Vesmar Liberty",
+     "Marvane Hundred",
      "the Vale of Brackmouth"
     ],
     "general": "site/shrine"
@@ -23128,7 +23128,7 @@
     ],
     "landsForExample": [
      "the Hild Seams",
-     "the Yarrow Delfs",
+     "the Varsk Delfs",
      "the Fallow Hills"
     ],
     "general": "site/shrine"
@@ -23212,11 +23212,11 @@
      "plain"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "Hawk Forest",
      "Hazel Chase",
      "the Wych Hursts",
-     "Elm Frith",
+     "Skeld Frith",
      "Dry Common"
     ],
     "general": "site/shrine"
@@ -23275,10 +23275,10 @@
     "landsForExample": [
      "Saint Cuthred’s Mile",
      "the Widow Glebe",
-     "Saint Wystan’s Way",
+     "Saint Velian’s Way",
      "the Way of Ashes",
-     "Saint Edmund’s Way",
-     "Gorsecross Way"
+     "Saint Edran’s Way",
+     "Calsen Way"
     ],
     "general": "site/smith"
    }
@@ -23310,8 +23310,8 @@
      "the Old Fern Road",
      "the Hawk Mile",
      "the Rust Street",
-     "the Wych Straight",
-     "the Birch Street",
+     "the Nonar Straight",
+     "the Septar Street",
      "the Lych Mile"
     ],
     "general": "site/smith"
@@ -23338,11 +23338,11 @@
      "waste"
     ],
     "landsForExample": [
-     "Yarrowstow Fields",
-     "the Vale of Stagbridge",
+     "Isarne Fields",
+     "the Vale of Dorvel",
      "the Orrangate Shire",
-     "Greymouth Fields",
-     "the Lychbridge Shire",
+     "Thessane Fields",
+     "the Valosse Shire",
      "the Vale of Brackmouth"
     ],
     "general": "site/smith"
@@ -23392,7 +23392,7 @@
     ],
     "landsForExample": [
      "the Hild Seams",
-     "the Yarrow Delfs",
+     "the Varsk Delfs",
      "the Fallow Hills"
     ],
     "general": "site/smith"
@@ -23476,11 +23476,11 @@
      "plain"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "Hazel Chase",
      "Dry Common",
      "the Wych Hursts",
-     "Elm Frith",
+     "Skeld Frith",
      "Hawk Forest"
     ],
     "general": "site/smith"
@@ -23525,12 +23525,12 @@
      "farmland"
     ],
     "landsForExample": [
-     "Saint Wystan’s Mile",
+     "Saint Velian’s Mile",
      "the Way of Saint Orran",
      "the Widow Glebe",
-     "Gorsecross Way",
+     "Calsen Way",
      "Red Abbeylands",
-     "Saint Wystan’s Way"
+     "Saint Velian’s Way"
     ],
     "general": "site/town"
    }
@@ -23551,8 +23551,8 @@
     ],
     "landsForExample": [
      "the Boar Street",
-     "the Birch Street",
-     "the Wych Straight",
+     "the Septar Street",
+     "the Nonar Straight",
      "the Old Oak Road",
      "the Hawk Mile",
      "the Rust Street"
@@ -23575,8 +23575,8 @@
      "farmland"
     ],
     "landsForExample": [
-     "Yarrowstow Fields",
-     "Lychbury Hundred"
+     "Isarne Fields",
+     "Kelvern Hundred"
     ],
     "general": "site/town"
    }
@@ -23638,9 +23638,9 @@
      "farmland"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "Fallow Moor",
-     "Elm Frith",
+     "Skeld Frith",
      "Hawk Forest"
     ],
     "general": "site/town"
@@ -23695,11 +23695,11 @@
      "plain"
     ],
     "landsForExample": [
-     "Gorsecross Way",
+     "Calsen Way",
      "the Way of Saint Orran",
      "Saint Cuthred’s Mile",
      "Red Abbeylands",
-     "Saint Wystan’s Mile",
+     "Saint Velian’s Mile",
      "the Way of Ashes"
     ],
     "general": "site/trader"
@@ -23729,9 +23729,9 @@
     "landsForExample": [
      "the Fern Mile",
      "Hale Causeway",
-     "the Wych Straight",
+     "the Nonar Straight",
      "the Old Oak Road",
-     "the Briar Straight",
+     "the Tertane Straight",
      "the Lych Mile"
     ],
     "general": "site/trader"
@@ -23759,12 +23759,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Widowborough Hundred",
-     "Greymouth Fields",
-     "Kettlehaven Hundred",
-     "the Vale of Stagbridge",
+     "Morvar Hundred",
+     "Thessane Fields",
+     "Marvane Hundred",
+     "the Vale of Dorvel",
      "the Orrangate Shire",
-     "the Hollowbridge Liberty"
+     "the Vesmar Liberty"
     ],
     "general": "site/trader"
    }
@@ -23816,7 +23816,7 @@
      "Cross Fell",
      "Frost Hollows",
      "the Hild Seams",
-     "the Yarrow Delfs"
+     "the Varsk Delfs"
     ],
     "general": "site/trader"
    }
@@ -23899,7 +23899,7 @@
      "Hawk Forest",
      "Fallow Moor",
      "Hazel Chase",
-     "Elm Frith",
+     "Skeld Frith",
      "Dry Common"
     ],
     "general": "site/trader"
@@ -23958,9 +23958,9 @@
      "the Way of Saint Orran",
      "Saint Cuthred’s Mile",
      "Red Abbeylands",
-     "Saint Wystan’s Mile",
+     "Saint Velian’s Mile",
      "the Way of Ashes",
-     "Gorsecross Way"
+     "Calsen Way"
     ],
     "general": "site/trainer"
    }
@@ -23989,8 +23989,8 @@
      "the Lych Mile",
      "the Old Boar Road",
      "the Old Fern Road",
-     "the Wych Straight",
-     "the Birch Street",
+     "the Nonar Straight",
+     "the Septar Street",
      "the Boar Street"
     ],
     "general": "site/trainer"
@@ -24017,12 +24017,12 @@
      "waste"
     ],
     "landsForExample": [
-     "the Vale of Stagbridge",
-     "the Lychbridge Shire",
-     "the Ravengate Liberty",
+     "the Vale of Dorvel",
+     "the Valosse Shire",
+     "the Ravorn Liberty",
      "the Vale of Brackmouth",
      "Ormbrook Fields",
-     "the Hollowbridge Liberty"
+     "the Vesmar Liberty"
     ],
     "general": "site/trainer"
    }
@@ -24122,12 +24122,12 @@
      "waste"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "Fallow Moor",
      "the Wych Hursts",
      "Whin Down",
      "Hazel Chase",
-     "Elm Frith"
+     "Skeld Frith"
     ],
     "general": "site/trainer"
    }
@@ -24171,11 +24171,11 @@
     ],
     "landsForExample": [
      "the Way of Saint Orran",
-     "Saint Wystan’s Mile",
+     "Saint Velian’s Mile",
      "Red Abbeylands",
      "the Widow Glebe",
-     "Gorsecross Way",
-     "Saint Wystan’s Way"
+     "Calsen Way",
+     "Saint Velian’s Way"
     ],
     "general": "site/village"
    }
@@ -24196,7 +24196,7 @@
      "hills"
     ],
     "landsForExample": [
-     "the Wych Straight",
+     "the Nonar Straight",
      "the Old Oak Road",
      "the Hawk Mile",
      "the Old Fern Road",
@@ -24223,11 +24223,11 @@
     ],
     "landsForExample": [
      "Ormbrook Fields",
-     "the Ravengate Liberty",
-     "Widowborough Hundred",
-     "Greymouth Fields",
-     "the Vale of Stagbridge",
-     "the Lychbridge Shire"
+     "the Ravorn Liberty",
+     "Morvar Hundred",
+     "Thessane Fields",
+     "the Vale of Dorvel",
+     "the Valosse Shire"
     ],
     "general": "site/village"
    }
@@ -24269,7 +24269,7 @@
      "hills"
     ],
     "landsForExample": [
-     "the Yarrow Delfs",
+     "the Varsk Delfs",
      "the Hild Seams"
     ],
     "general": "site/village"
@@ -24337,11 +24337,11 @@
      "farmland"
     ],
     "landsForExample": [
-     "Grey Heath",
+     "Yarth Heath",
      "Whin Down",
      "Fallow Moor",
      "the Wych Hursts",
-     "Elm Frith",
+     "Skeld Frith",
      "Hawk Forest"
     ],
     "general": "site/village"

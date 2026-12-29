@@ -763,7 +763,7 @@ const ERRANDS = { limit: 3,                       // the promises you can hold a
       news: ['riders on the border', 'a fever in the wells', 'a levy that did not muster', 'a bridge the thaw will take', 'a death in the hall', 'a fire in the granary'] },
     hunt: { name: 'Hunt', weight: 3, slack: 1.75, pay: { base: 14, day: 1.5, level: 3 }, keep: 'win', up: 1, target: { fight: true, near: true, moves: [2, 6], days: [2, 9] },
       title: 'A price on {band}', line: '{band} {has} been seen at a site in {land}. Go there and win the fight.', kept: '{band} {is} beaten.',
-      names: ['Wulfric', 'Osric', 'Aldith', 'Hild', 'Godric', 'Leofwin', 'Eadgyth', 'Sigeric', 'Thurstan', 'Cutha', 'Mildrith', 'Brand'],
+      names: ['Wulfric', 'Tavrel', 'Aldith', 'Hild', 'Godric', 'Leofwin', 'Eadgyth', 'Sigeric', 'Carveth', 'Cutha', 'Mildrith', 'Brand'],
       bynames: ['the Lame', 'Red-Hand', 'the Quiet', 'Half-Ear', 'the Tall', 'Blackthumb', 'the Younger', 'No-Coat', 'the Crow'], bands: ['Men', 'Dogs', 'Lot', 'Brothers', 'Crows', 'Kin'] },
     find: { name: 'Find', weight: 2, slack: 1.4, pay: { base: 14, day: 1.5, level: 2 }, keep: 'choose', target: { hidden: ['event', 'cache'], among: 3, near: true, days: [4, 12] },
       title: '{Lost}, lost in {land}', line: '{story} Find {it}.', kept: '{Lost} goes back to {by}.',

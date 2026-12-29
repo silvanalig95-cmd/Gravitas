@@ -129,7 +129,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **Enemies inside.** The Beggar King’s Boys, The Drunk Knight, The Cutpurse and Her Brother, The Road Preacher, The Footpad, The Fair’s Champion.
 
-**Names.** Thornby, Kettlewick, Aldersham, Yarrowden, Longstead, Stonethorpe, Elderwick, Coldham, Marrowby, Quillham.
+**Names.** Bennoch, Kettlewick, Aldersham, Yarrowden, Longstead, Stonethorpe, Elderwick, Coldham, Marrowby, Quillham.
 
 **Leads to.** Hamlet, Market town, Abbey, Keep, King’s forest, Ford, Old road, Battlefield. **Reached from.** Hamlet, Market town, Toll bridge, Keep, Tourney field, Wayside shrine, Abbey, King’s forest, Old road, Gallows hill, Battlefield, Ford, Ferry, Crossroads, Outlaw camp.
 
@@ -173,7 +173,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **Enemies inside.** The Cutpurse and Her Brother, The Beggar King’s Boys, The Knife-Man, The Pit’s Favourite, The Duellist, The Fair’s Champion, The Bailiff’s Men.
 
-**Names.** Coldbury, Ravengate, Wolfmarket, Dunbury, Greygate, Ashbury, Kettlemere, Stonemarket, Rookmarket, Elderbury.
+**Names.** Coldbury, Ravorn, Wolfmarket, Dunbury, Greygate, Ashbury, Kettlemere, Stonemarket, Corsane, Elderbury.
 
 **Leads to.** Village, Walled city, Port, Keep, Toll bridge, Abbey, Fair of thieves, Old road, Pilgrim road. **Reached from.** Hamlet, Village, Walled city, Port, Toll bridge, Keep, Tourney field, Pilgrim road, Abbey, Old road, Gallows hill, Mine, Ferry, Crossroads, Leper house, Fair of thieves.
 
@@ -259,7 +259,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **Enemies inside.** The Cutpurse and Her Brother, The Knife-Man, The Drowned Man, The Reavers, The Pit’s Favourite, The Slaver and His Crew\*.
 
-**Names.** Saltmere, Sallowhaven, Corbiestaithe, Wrackmouth, Blackstaithe, Gullhaven, Tarhaven, Sorrowmouth, Eelhithe, Marrowhithe.
+**Names.** Saltmere, Sallowhaven, Corbiestaithe, Wrackmouth, Durnask, Gullhaven, Tarhaven, Sorrowmouth, Eelhithe, Marrowhithe.
 
 **Leads to.** Wreckers’ coast, Salt marsh, Ferry, Market town, Walled city, Wreck, Fair of thieves, Toll bridge. **Reached from.** Market town, Walled city, Old road, Cistern, Ferry, Wreckers’ coast, Salt marsh, Wreck, Ice road, Crossroads, Fair of thieves, Liberty.
 
@@ -1247,7 +1247,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **Enemies inside.** The Drowned Man, The Fen Lights, The Child on the Road, The Hanged Men.
 
-**Names.** Sunk Netherby, Drowned Thornby, The Village in the Mere, Low Withern, Marrowmere, Bellwater, Under-Ashwick, Lostwick Water, The Nine Roofs.
+**Names.** Sunk Netherby, Drowned Bennoch, The Village in the Mere, Low Withern, Marrowmere, Bellwater, Under-Ashwick, Lostwick Water, The Nine Roofs.
 
 **Leads to.** Fen, Ferry, Ford, Sunk abbey, Salt marsh, Hamlet, Old road, Moor. **Reached from.** Fen, Old road, Sunk abbey, Ford, Ferry, Salt marsh, Crossroads, The house that was not there.
 
@@ -1290,7 +1290,7 @@ Marked as the best of the catalogue: [Old road](#old-road), [Fallen hall](#falle
 
 **Enemies inside.** The Hanged Men, The Barrow-Wight, The Resurrection Men, The Inquisitor’s Mute, The Grave-Bride\*, The Pale Saint.
 
-**Names.** Old Carrow, The Silent City, Wendfall, Aldmere the Empty, The City of Shut Doors, Dun Sorrow, Kingsfall, Hollowgate.
+**Names.** Old Carrow, The Silent City, Wendfall, Aldmere the Empty, The City of Shut Doors, Dun Sorrow, Kingsfall, Lystrene.
 
 **Leads to.** Old capital, Catacomb, Cistern, Old road, Battlefield, The Hollow Court, Sacked town, Barrow field. **Reached from.** Old capital, Old road, Fallen hall, The Hollow Court, Sacked town, Cistern, Catacomb, Ice road, Crossroads, The house that was not there.
 

@@ -69,7 +69,7 @@ for (const [id, f] of foes) { for (const x of ['habit', 'twist', 'plays']) wordi
     const miss = [...t.matchAll(/\{[a-z](\d+)\}|\[(\d+)\]/g)].map(m => +(m[1] || m[2])).filter(n => !have.has(n)); if (miss.length && k.pool !== 'mythic') look('A number in the text that no effect of the card has', [`${k.id}${K === k ? '' : '+'}: ${miss.join(', ')}`]); } }
 
 // ---- 4. the enemies ----
-const LANDS = ['market town', 'pilgrim road', 'old road', 'standing stones', 'heath', 'ferry', 'garrison', 'fallen hall', 'battlefield', 'mine', 'ice road', 'catacomb'], REALMS = ['Sorrowric', 'the League of Lychbridge', 'Yarrowmark', 'Aldricmark', 'Brockmere', 'the See of Greymouth', 'the Barrow Realm', 'the Reaver Coast', 'nobody'];
+const LANDS = ['market town', 'pilgrim road', 'old road', 'standing stones', 'heath', 'ferry', 'garrison', 'fallen hall', 'battlefield', 'mine', 'ice road', 'catacomb'], REALMS = ['Sevar', 'the League of Valosse', 'Varsk', 'Aldricmark', 'Hendreth', 'the See of Thessane', 'the Barrow Realm', 'the Reaver Coast', 'nobody'];
 const card = id => R.cards[id] || M.cards[id] || D.cards[id] || C.CARDS[id];
 for (const [id, f] of foes) { const F = m => fail('Enemy', [`${id}: ${m}`]); for (const x of ['name', 'line', 'body', 'habit', 'twist', 'plays', 'plain', 'schools', 'teaches', 'scaling', 'spoils', 'lands', 'realms', 'signature', 'trophy']) if (f[x] == null) F('lacks ' + x); if (!['ordinary', 'gatekeeper', 'boss'].includes(f.role)) F('role');
   for (const c of [...(f.hand || []), ...(f.deck || []).map(d => d[0]), ...(f.adds || []).map(a => a[1]), f.plain, ...(f.always || []), f.ally && f.ally[0]].filter(Boolean)) if (!card(c)) F('unknown card ' + c); if (!(f.hand || []).length && !(f.deck || []).length) F('no cards');

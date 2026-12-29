@@ -11,7 +11,7 @@
   "setting": "in a clearing of oak forest, with pigs rooting at the wood's edge, under a soft gold evening sky with high thin cloud",
   "mood": "Quiet, fed, and off to market in the morning. Low gold sun through the oak leaves."
  },
- "site/crosscroft": {
+ "site/uldar": {
   "shot": "place",
   "subject": "a tall weathered stone cross standing in a small walled paddock in the middle of a village, with five thatched roofs close round it and a well with a windlass at the paddock gate",
   "setting": "among bare apple trees and woodpiles at the edge of a pine forest, under a cold pale yellow morning sky with frost mist along the ground",
@@ -23,7 +23,7 @@
   "setting": "among elder bushes and miles of pale reeds, with a flat boat tied to a leaning post, under a heavy green-grey sky with rain coming",
   "mood": "The fen takes a field a year, and has begun on the houses. Dull wet light on standing water."
  },
- "site/lychness": {
+ "site/ormel": {
   "shot": "wide",
   "subject": "a small roofed timber gate before a churchyard, with an empty wooden bier with four carrying handles resting on the bench under its roof, and behind it a squat church tower and a huddle of thatched roofs with one lit window",
   "setting": "on a wooded headland where an ancient paved road ends, with a stone well by the last house and grey water showing between the pines, under a dull violet dusk sky with low cloud",
@@ -41,13 +41,13 @@
   "setting": "in bare ploughland, with a long grey wall and a watchtower on the far horizon, under a cold clear pale-green dawn sky",
   "mood": "Fenced against its own garrison. Thin early light, long shadows, and no smoke yet."
  },
- "site/alderby": {
+ "site/kestrek": {
   "shot": "place",
   "subject": "a handful of thatched cottages and a stone well on the bank of a slow stream lined with alders, and before them a long field of low fresh grave mounds with small wooden crosses running down to the water, two spades left standing in the last mound",
   "setting": "in flat open country, with thin smoke from one chimney, under a pale rose and grey dawn sky with long bars of cloud",
   "mood": "Eleven years of burying, and the rows have reached the stream. Soft early light, very still."
  },
- "site/bitterby": {
+ "site/sirmel": {
   "shot": "wide",
   "subject": "a poor village of five cottages along a muddy lane, every second door boarded up, with a stone well in the middle and a thin woman in a grey kerchief and a brown gown carrying two pails on a yoke",
   "setting": "between dark dripping fir woods, with crows on the bare ridge poles, under a low slate-grey sky with fine rain",
@@ -65,7 +65,7 @@
   "setting": "in a wide fen of black pools and pale reeds, under a low grey-green evening sky thick with fog",
   "mood": "Everyone here knows everyone, and still looks twice at a face. Dim, even fog-light."
  },
- "site/withercombe": {
+ "site/rosvent": {
   "shot": "through",
   "subject": "a small village lying in a hollow, a dozen mossy thatched roofs along an ancient paved road, half of them fallen in, with a stone well where the road widens and one thread of smoke",
   "setting": "seen from the dark under great dead oaks at the valley's rim, between two leaning trunks, in late autumn with mist in the hollow, under a low pearl-grey sky",
@@ -83,13 +83,13 @@
   "setting": "on open heather heath at nightfall, with more stones standing along the skyline, under a deep violet evening sky with a ringed moon",
   "mood": "Built round a stone nobody dared move. Cold violet dusk, and a line of yellow light under each door."
  },
- "site/redwick": {
+ "site/nemar": {
   "shot": "wide",
   "subject": "a herd of red cattle standing in the shallows of a slow river under willows, and along the bank a village of red-brown clay cottages with dark thatch, a plank bridge, and a well with a red tiled cap at the lane's end",
   "setting": "at the edge of a beech forest in early autumn, with milk pails on a bench, under a warm amber afternoon sky with soft cloud",
   "mood": "Fat, slow, and sells its cheese dear. Warm low sun on red hides and brown water."
  },
- "site/netherport": {
+ "site/smyrane": {
   "shot": "place",
   "subject": "a small harbour at a river mouth, with two fishing boats and one broad ship with a furled sail lying at a stone quay, a row of steep-roofed houses behind, and a well at the foot of a stone cross where the road begins",
   "setting": "under wooded hills, with nets drying on poles and gulls over the masts, under a rose and grey dawn sky mirrored in still water",
@@ -107,7 +107,7 @@
   "setting": "in a wooded hollow among bare birches, under a cold white-grey sky with the first thin snow falling",
   "mood": "The flock is in early this year, and counted every night. Flat cold light, and breath over the pens."
  },
- "site/yarrowstead": {
+ "site/tessel": {
   "shot": "wide",
   "subject": "three long thatched farmhouses on a low mound, with broken column drums built into their walls, a well cut through old paving before them, white yarrow growing thick over the mound, and a boy in an undyed smock sitting watch on a roof ridge",
   "setting": "beside a dead-straight ancient paved road through oak forest, under a hot hazy noon sky of white and pale gold",
@@ -125,13 +125,13 @@
   "setting": "from the lane below, with dark pines to either side, under a towering blue-black thundercloud sky with one shaft of sun on the rock",
   "mood": "The rock was here first, and the village keeps close under it. Storm light, bright stone against a dark sky."
  },
- "site/mourness": {
+ "site/lumar": {
   "shot": "place",
   "subject": "a village of black tarred plank houses along the shingle of a bare low headland, with boats hauled up keel-uppermost between them, a well ringed with beach stones, and a tall timber beacon with an iron fire-basket standing ready at the point",
   "setting": "above a cold grey sea, with fish drying on racks, under a huge windy sky of fast white and slate-grey cloud",
   "mood": "It watches the sea for the garrison, who watch its fish. Hard bright wind-light."
  },
- "site/wolfwick": {
+ "site/ombrine": {
   "shot": "wide",
   "subject": "a small wooden chapel with a bell hanging on a post beside it, inside a ring fence of woven hazel with six thatched cottages, a well by the gate, and a grey wolf's pelt nailed to the gatepost",
   "setting": "in a clearing of tall dark firs where a pilgrim road passes, with a wayside cross at the gate, under a cold clear turquoise evening sky with a thin moon",
@@ -143,13 +143,13 @@
   "setting": "with small haystacks in rows running off across wide flat grassland, under a high pale blue summer morning sky streaked with thin cloud",
   "mood": "Wide, light, and not much to inherit. Early summer sun, and a great deal of pale sky."
  },
- "site/thistlehithe": {
+ "site/cambrosse": {
   "shot": "place",
   "subject": "an ancient landing stage of huge stone blocks with thistles growing from every joint, and on top of it three fishermen's huts built of driftwood and old carved stones, a boat on rollers, and a well under a stone slab",
   "setting": "at the end of an ancient paved road on a wooded shore, with green water lapping the blocks, under a pale silver overcast sky with one bright rift",
   "mood": "A harbour built for great ships, and used by three small ones. Flat silver light on water and old stone."
  },
- "site/blackthorpe": {
+ "site/fendrek": {
   "shot": "place",
   "subject": "a small black wooden church with a shingled spire, and round it a village of black tarred timber houses with steep snow-covered roofs, a pale stone well before the church door, and one open door showing firelight",
   "setting": "on a white plain after the first snowfall, with the road a dark line through it and bare poplars alongside, under a heavy white-grey snow sky with a low pale sun",
@@ -161,7 +161,7 @@
   "setting": "on open heath among yellow-flowering gorse and grazing sheep, under a wide windy blue sky with tall white clouds",
   "mood": "Four ways out, and no reason to take any of them. Bright spring light and wind."
  },
- "site/grimham": {
+ "site/skalm": {
   "shot": "trace",
   "subject": "the black ashes of a small fire in the middle of a village street, with the charred rim and spokes of a burnt spinning wheel lying in them and a tangle of scorched grey thread",
   "setting": "before a row of shuttered thatched cottages and a stone well, on a heath at first light, under a pale yellow-grey morning sky with ground mist",
@@ -179,7 +179,7 @@
   "setting": "on a green slope above a winding stream, with a line of old trenches crossing the next hill, under a blue-grey sky with long shafts of sun",
   "mood": "Six years on, the ditch keeps the sheep in. Soft light that comes and goes."
  },
- "site/weircroft": {
+ "site/zenore": {
   "shot": "wide",
   "subject": "a low weir of stakes and woven wattle across a slow stream, with wicker fish traps set in its gaps, a woman in a blue kerchief and a grey gown emptying one into a basket, and on the bank three thatched cottages and a well",
   "setting": "in flat green water meadows with pollard willows, under a mild grey-blue sky with soft rain far off",
@@ -191,7 +191,7 @@
   "setting": "seen through the round arch of an old stone gate that stands with no wall left to either side, crows' nests in its broken top, in flat fields of green rye, under a soft white and blue noon sky",
   "mood": "The gate is all that is left of something that mattered once. Mild noon light beyond a dark arch."
  },
- "site/brockstead": {
+ "site/skerr": {
   "shot": "close",
   "subject": "three turf-roofed houses dug half into a wooded bank like a badger's sett, only their plank doors and smoke holes showing in the slope, with a stockade of logs across the front and a stone-lined well at the bottom",
   "setting": "beside an ancient paved road in a dark beech wood, its great slabs heaved up by roots, under a rain-grey evening sky seen through the leaves",
@@ -203,7 +203,7 @@
   "setting": "on a heathery rise above a broad brown river, with a ferry post on the bank below and sheep on the slope, under a clear gold late-afternoon sky",
   "mood": "The oldest roof on the down, and the first one the ferry sees. Low warm sun on thatch."
  },
- "site/lychstead": {
+ "site/ardel": {
   "shot": "wide",
   "subject": "an open-fronted carpenter's shed with a row of new pale wooden coffins standing on end against its wall, a man in a leather apron and a grey cap planing a lid on trestles, and the thatched cottages and the well of a small village behind",
   "setting": "beside a wide muddy road at the edge of an oak wood, with wood shavings blown over the mud, under a low yellow-grey sky",
@@ -215,13 +215,13 @@
   "setting": "in a wide plain of grey-green grass, under a soft pearl and lilac evening sky with a low band of gold",
   "mood": "They say it is only a bank, and they do not plough it. Gentle evening light."
  },
- "site/grimby": {
+ "site/laodis": {
   "shot": "place",
   "subject": "a neat village green with a stone well, a pair of wooden stocks and a tall whipping post standing beside it, well-kept thatched cottages with shut doors all round, and one fat white goose crossing the grass",
   "setting": "in rich flat ploughland, with a church tower over the roofs, under a flat pewter-grey noon sky",
   "mood": "Clean, orderly, and careful what it says. Even grey daylight, and hardly a shadow."
  },
- "site/brockby": {
+ "site/urgar": {
   "shot": "wide",
   "subject": "an ancient stone bridge of one great arch over a dark forest river, with a row of thatched cottages built along its approach, a felled tree trunk laid across the roadway as a bar, and a well in the yard of the old toll-house",
   "setting": "between oak woods, with mist on the water, under a dull red sunset sky behind black trees",
@@ -233,13 +233,13 @@
   "setting": "on black heather heath beside a pilgrim road, under a deep indigo night sky with a low orange moon",
   "mood": "They sing the old hymns half the night, and the words are not the old ones. Yellow windows in a wide dark."
  },
- "site/ashcroft": {
+ "site/dravar": {
   "shot": "place",
   "subject": "a round fighting pit dug into a village green, ringed with steep tiers of plank benches and a pole fence round the sand, quite empty, with the thatched cottages and the well of the village small behind it",
   "setting": "among ash trees in flat ploughland, with a plough lying by the gate and torn pennons on the fence poles, under a clear pale gold morning sky",
   "mood": "A small village with seats for four hundred. Quiet for once, in clean early light."
  },
- "site/thistlewick": {
+ "site/vauclent": {
   "shot": "wide",
   "subject": "a small hillside village of thatched roofs round a well, and in the hay meadow before it a great heap of rusted war gear, broken shields and wheel rims raked together, with two mowers in straw hats and grey smocks resting beside it",
   "setting": "below a beech wood on the hilltop, with thistles standing high along the walls, under a hot blue midsummer sky with white haze",
@@ -251,31 +251,31 @@
   "setting": "at the mouth of a narrow valley between steep green hillsides, under a bruise-violet evening sky with a yellow rim",
   "mood": "Both sides hanged men here, from the same beam. Low sullen light behind the posts."
  },
- "site/fallowby": {
+ "site/cyprene": {
   "shot": "trace",
   "subject": "a long iron chain pegged out taut across a weedy fallow field, running straight through a cottage's cabbage garden and past the stone well of a small thatched village, with a line of new white stakes following it",
   "setting": "in flat open farmland, with an abbey's roofs on rising ground far behind, under a calm pale blue morning sky with high streaks of cloud",
   "mood": "The abbey has been measuring again, and has come out ahead. Clear, cool, very fair light."
  },
- "site/harrowcroft": {
+ "site/brisane": {
   "shot": "wide",
   "subject": "a big thatched inn with a galleried yard at a meeting of roads, a smithy and a row of cottages beside it, a roofed well in the middle of the crossing, and two ox-carts and three pilgrims in grey cloaks passing",
   "setting": "on a low green hill with a harrowed brown field on its side, under a fresh blue and white windy noon sky",
   "mood": "Everybody passes through, and most stop for one cup. Brisk bright daylight."
  },
- "site/thistleham": {
+ "site/aurelis": {
   "shot": "wide",
   "subject": "a hamlet of four thatched cottages and a well at the end of a lane gone to thistles, a donkey eating them, and an old woman in a red shawl and a brown gown sitting at her gate with a basket of eggs",
   "setting": "in flat pasture below low hills, with thistledown drifting across the lane, under a warm peach and blue evening sky",
   "mood": "Poor soil, good eggs, and a fair price if you bargain. Soft gold evening light."
  },
- "site/brockwick": {
+ "site/eskar": {
   "shot": "wide",
   "subject": "a long stone cattle shed and four cottages behind a dry-stone wall, with a well in the yard, a row of quilted coats and grey shirts drying on the wall, and three spears leaning by the shed door",
   "setting": "on rolling brown heather heath, with a stone fort small on a far ridge, under a grey morning sky with low driving cloud",
   "mood": "The garrison's dairy, its laundry, and its nearest quarrel. Raw grey light."
  },
- "site/stagham": {
+ "site/averan": {
   "shot": "place",
   "subject": "a lakeside village of thatched cottages and a stone well along a low shore, a huge pair of stag's antlers fixed over the door of the largest house, and boats lying on water so still that every roof stands in it upside down",
   "setting": "on the flat shore of a wide lake without a ripple, the reeds unmoving, under a windless pale gold morning sky with thin mist",
@@ -305,13 +305,13 @@
   "setting": "on a flat windy moor at the foot of a bare hill, under a sky of racing white and dark grey cloud",
   "mood": "Nobody has come to hang or be hanged for years, so they put it to use. Wind and quick light."
  },
- "site/cragcote": {
+ "site/rustel": {
   "shot": "below",
   "subject": "six stone cottages built one above another up the side of a rocky crag, joined by a zigzag stair cut in the rock, with a goat pen at the top and a well at the foot where the stair begins",
   "setting": "above flat green fields, with swallows round the rock, under a high clear blue summer sky with one white cloud",
   "mood": "Every pail of water is forty steps up, and they would not live anywhere flatter. Bright sun on warm stone."
  },
- "site/greycombe": {
+ "site/pontane": {
   "shot": "place",
   "subject": "three great turf-covered charcoal mounds breathing grey smoke in a wooded valley, with a few soot-dark thatched cottages and a well between them and stacked sacks waiting by the track",
   "setting": "among pale beech trunks fading into blue-grey haze, under a white-grey overcast sky",
@@ -323,25 +323,25 @@
   "setting": "beside a pilgrim road over open heath, under a calm lilac dusk sky with a low gold band",
   "mood": "Every candle on the saint's road is dipped here. Small fire, pale wax, and evening coming."
  },
- "site/ashstead": {
+ "site/tesent": {
   "shot": "wide",
   "subject": "new pale cart wheels leaning in rows against a long thatched workshop, with a saw-pit, a stack of ash planks and a well in the yard, and farm cottages beside a stream behind",
   "setting": "in a grove of tall ash trees, with yellow leaves falling over the yard, under a bright cold blue October sky",
   "mood": "The city's carts all begin as trees here. Sharp autumn sun and yellow leaves."
  },
- "site/ironden": {
+ "site/gildesse": {
   "shot": "place",
   "subject": "three squat clay smelting furnaces glowing red at their mouths in a wooded hollow, with heaps of red ore and black slag before them and low soot-black cottages and a well under the trees behind",
   "setting": "beside an ancient paved road at night, with stacked charcoal under a lean-to, under a smoke-brown night sky with red sparks rising",
   "mood": "Three days from anywhere, and it never lets the fires go out. Red furnace light on black trunks."
  },
- "site/tallowton": {
+ "site/ludock": {
   "shot": "close",
   "subject": "the door of a small stone church with planks and a heavy chain nailed across it, weeds on the path, and one candle burning in a clay jar on the step, with the cottages and the well of a village close beside it",
   "setting": "on a hillside above a valley of rough pasture, under a heavy lead-grey sky with a strip of cold light at the horizon",
   "mood": "Shut for eight years by a bishop's word. Somebody still lights the candle. Grey day, one small flame."
  },
- "site/eaglefell": {
+ "site/menock": {
   "shot": "below",
   "subject": "a terrace of stone miners' cottages on a ledge high on a bare mountainside, with the timbered mouth of a mine tunnel in the slope behind them, a small lamp burning in a shrine niche beside it, and a well at the terrace end",
   "setting": "on steep stony ground with spoil tips spilling below and an eagle turning overhead, under a cold clear blue evening sky going yellow at the rim",
@@ -353,7 +353,7 @@
   "setting": "at the edge of a small thatched village with its well and shut doors, in flat fields of rank barley, under a low yellow-grey morning sky with ground mist",
   "mood": "They walked in from the battlefield and stopped here. The wheel has not turned since. Still, dull light."
  },
- "site/harton": {
+ "site/lannoss": {
   "shot": "place",
   "subject": "a village in a sea of tall thick uncut barley, the grain standing up to the eaves of the thatched cottages, the lane to the well the only gap, and a rusted helmet and a cart wheel showing among the stalks",
   "setting": "on a flat plain, with crows sitting along the roof ridges, under a hot heavy brass-yellow afternoon sky with thunderheads",
@@ -365,13 +365,13 @@
   "setting": "on a bare moor that ends in low cliffs above a dark sea, under a deep blue-green dusk sky with a long orange streak",
   "mood": "The bank is a thousand years old and in use again. One watch fire in a wide dusk."
  },
- "site/crowton": {
+ "site/fontesse": {
   "shot": "wide",
   "subject": "a scarecrow in a ragged red coat set up beside a village well, with crows sitting along its arms, a row of thatched cottages behind it, and over them a stand of tall bare elms black with nests",
   "setting": "in winter ploughland at a forest edge, under a cold pink and grey sunset sky full of homing birds",
   "mood": "The scarecrow gave up long ago. Cold rosy light, and a great noise overhead."
  },
- "site/crossham": {
+ "site/quillane": {
   "shot": "wide",
   "subject": "a heavy chain hung between two great old stone posts across an ancient paved road, where a forest track crosses it, with a chain-keeper's hut beside one post and cottages and a well built into the shell of a ruined waystation",
   "setting": "in dense dark forest, with ferns growing from the old walls, under a narrow strip of white-grey rainy sky above the road",
@@ -383,19 +383,19 @@
   "setting": "on a flat road between fields of standing barley, under a black night sky with a thin moon and long cloud",
   "mood": "No priest may bury here, so the dead travel, quietly. One small yellow light in a great dark."
  },
- "site/tarndown": {
+ "site/lostreth": {
   "shot": "place",
   "subject": "a small black upland lake on a bare green hill, with eight stone cottages close along its shore, a well by the water, and a row of sharpened stakes standing in the shallows like a broken fence",
   "setting": "on high open downs with sheep paths, the water quite still, under a huge white and blue-grey sky of piled cloud",
   "mood": "The lake is said to have no bottom, which was useful after the battle. High clear windy light."
  },
- "site/aldercombe": {
+ "site/dolreth": {
   "shot": "wide",
   "subject": "a washing place of flat stones on a clear stream, where two women in blue and white kerchiefs and grey gowns beat linen, with stepping stones, a little stone bridge, a well, and ochre-plastered cottages on both banks",
   "setting": "in a shallow valley of alder trees, with white linen spread to bleach on the green, under a fresh blue spring sky with small quick clouds",
   "mood": "Washing day, in a kingdom with little else clean. Bright cool spring light."
  },
- "site/grimcombe": {
+ "site/ruthern": {
   "shot": "place",
   "subject": "a village in a hollow brimful of white fog, only its thatched ridges, one chimney's smoke and the tall pole of its well standing out of the fog, with a line of pollard trees fading away",
   "setting": "seen from the sunken lane that drops into it across bright frosted fields, under a clear pale blue winter morning sky",
@@ -407,13 +407,13 @@
   "setting": "seen through the hall's broken gateway, past a worn stone wolf that sits beside it, on a river bank after rain, under a soft green-grey sky",
   "mood": "Nobody knows whose hall it was. The wolf by the gate has been patted smooth. Wet, mild light."
  },
- "site/flintcombe": {
+ "site/melloss": {
   "shot": "place",
   "subject": "a round well-house of dark knapped flint with a cone roof, and round it a village of flint cottages with white chalk corners and thatched roofs, in a dry valley of pale cropped turf",
   "setting": "with the green terrace of an ancient straight road along the far slope and white chalk showing in the banks, under a soft cream and blue afternoon sky",
   "mood": "Dry, pale, and tidy. Nothing has happened here for some time, which is the point. Mild afternoon light."
  },
- "site/mournwade": {
+ "site/limane": {
   "shot": "place",
   "subject": "an ancient paved road running down into a wide dark river and out again on the far side, a line of old stone posts marking the ford, and on the near bank four alder-shaded cottages, a well, and a row of small wooden crosses",
   "setting": "between marshy forest banks with drowned trees, under a low mauve and grey dusk sky with rain on the far shore",
@@ -431,7 +431,7 @@
   "setting": "on a green slope above a stream, beside an old straight road, under a warm hazy summer evening sky of gold and white",
   "mood": "Older than the church, and better attended. Gentle hazy light."
  },
- "site/raventhorpe": {
+ "site/embresse": {
   "shot": "place",
   "subject": "a tall pole with a carved black raven on its top, standing on a low island of firm ground at the edge of a reed marsh, with four reed-thatched cottages and a well beside it and a long plank causeway on posts leading to them",
   "setting": "with forest dark behind and open marsh in front, flights of duck over the reeds, under a clean yellow and turquoise sunrise sky",
@@ -443,7 +443,7 @@
   "setting": "between low thatched cottages with every door open, and far off across the flat barley a row of thin dark figures standing quite still, under a wide ash-pale evening sky with a low red sun",
   "mood": "They left before supper. What they left for is still coming, slowly. Low red light, no wind."
  },
- "site/witherstaithe": {
+ "site/rosmeth": {
   "shot": "wide",
   "subject": "a long timber landing stage on a slow broad river, with two flat barges tied to it, a man in a blue cap and a grey tunic stacking sacks, and a row of tarred storehouses, cottages and a well along the bank",
   "setting": "among flat water meadows with grazing cattle, under a big soft sky of white and dove-grey cloud",
@@ -455,7 +455,7 @@
   "setting": "on a flat shore with the tide out, under a deep blue evening sky with an orange afterglow",
   "mood": "The saint's lamp is kept lit for the boats, bishop or no bishop. One warm light over cold mud."
  },
- "site/ravenden": {
+ "site/keth": {
   "shot": "below",
   "subject": "a row of seven tall thin standing stones on a bare ridge, each with an old shawl tied round it like a woman's shoulders and a raven on its top, and just under them a small grey village of turf-roofed cottages and a well",
   "setting": "on burnt stony waste ground with a few dead trees, under a wide cold dusk sky of pale green with long black cloud",
@@ -467,43 +467,43 @@
   "setting": "in gently rolling fields beside a pilgrim road, under a rain-washed blue spring sky with bright white cloud",
   "mood": "The saint stood here, they say, and so far nothing is charged for a look. Fresh clean light."
  },
- "site/crosscombe": {
+ "site/cudreth": {
   "shot": "place",
   "subject": "a great ancient causeway crossing a shallow flooded valley, with a village strung along its top, cottages at the embankment's edge, a stone cross at the midpoint, and a well sunk into the old roadbed",
   "setting": "with winter flood water shining over the low fields on both sides and pollard willows standing in it, under a pale lemon sunset sky with dark bars of cloud",
   "mood": "The only dry line for miles, and all the village there is room for. Cold bright water-light."
  },
- "site/netherwick": {
+ "site/monosse": {
   "shot": "place",
   "subject": "a short street of thatched cottages where every second door is daubed with a broad stroke of red ochre and nailed shut with a board, a covered well with its bucket taken away, and a dog sitting in the empty road",
   "setting": "among dripping beeches, with a handcart tipped on its side at the lane end, under a low white sky with still fog in the trees",
   "mood": "Counted every week by somebody from the castle, who does not come in. Silent, damp, colourless light."
  },
- "site/thornby": {
+ "site/bennoch": {
   "shot": "through",
   "subject": "a village of thatched roofs with rising smoke, a well just inside the gate, and hens on a green",
   "setting": "seen through the one arched gap in a great blackthorn hedge twice a man's height and white with blossom, in a clearing of elm woods in early spring, under a soft grey-white sky with a silvery sun",
   "mood": "The hedge was planted against something, long ago. Now it flowers. Mild pearly light."
  },
- "site/fallowick": {
+ "site/rinnock": {
   "shot": "wide",
   "subject": "a barn at the edge of a village at night, its doors a hand's breadth open on candlelight, a few villagers in dark cloaks and hoods waiting silently outside it, and a boy in a grey tunic keeping watch in the lane",
   "setting": "with thatched roofs and a well behind and black forest hills beyond, under a deep blue-black night sky with no moon and a few stars",
   "mood": "A priest came over the pass last night. By morning he will be gone, and the dead buried. Candlelight in a dark lane."
  },
- "site/bitterton": {
+ "site/malvor": {
   "shot": "wide",
   "subject": "a long thatched alehouse with a green bush tied to a pole over its door, a trestle table before it where three pilgrims in grey cloaks sit with wooden mugs, a brewing vat steaming in the yard, and the village well beside the road",
   "setting": "on a pale road across flat fields, with cottages strung along it, under a warm gold evening sky with swallows",
   "mood": "The ale is bitter, strong, and the last before the coast. Low gold light on dust."
  },
- "site/crowham": {
+ "site/tegreth": {
   "shot": "wide",
   "subject": "an old man in a long black coat and a grey hood scattering grain from a bowl, with crows crowding round his feet and sitting on every roof ridge and on the beam of the well in a ring of five thatched cottages",
   "setting": "on flat salt grazing near the sea, with the low grey bank of an old causeway behind, under a light windy sky of white and pale blue",
   "mood": "He feeds them every day and will not say why. Brisk sea light."
  },
- "site/yarrowthorpe": {
+ "site/nanreth": {
   "shot": "close",
   "subject": "rows of straw beehives on plank shelves under a little thatched roof along a sunny wall, a woman in a grey gown and a straw hat with a linen veil lifting one, yarrow in flower at her feet, and cottages and a well behind",
   "setting": "in a clearing of elm wood, under a hot blue July sky with a few high clouds",
@@ -515,13 +515,13 @@
   "setting": "in rich flat wheat land at harvest, with a smudge of smoke on the northern horizon, under a broad hot sky of white-gold haze",
   "mood": "Good land, and for that reason worth a ditch this year. Glaring harvest light."
  },
- "site/gallowthorpe": {
+ "site/esclane": {
   "shot": "thing",
   "subject": "an old iron gibbet cage, empty and rusted, hanging from the bough of a huge oak at a lane end, with ivy grown through its bars and a bird's nest in the bottom, and the thatched roofs and the well of a hamlet just beyond",
   "setting": "beside an ancient paved road through sunny oak woods, with foxgloves along the bank, under a soft blue and gold late-afternoon sky",
   "mood": "Nobody remembers who was in it. The wrens have the lease now. Warm dappled light."
  },
- "site/brackstead": {
+ "site/kerrock": {
   "shot": "wide",
   "subject": "two tall rounded ricks of cut russet bracken standing like haystacks beside three low cottages thatched with brown bracken, a stone well between them, and a sow with her piglets rooting at the wood's edge",
   "setting": "on a hill slope of rust-red autumn bracken under grey wych elms, under a cool silver-blue sky with a pale sun",
@@ -551,7 +551,7 @@
   "setting": "on a wooded headland over a quiet grey-green inlet with reeds, under a misty pearl and rose morning sky",
   "mood": "Anybody may land here, and nobody is asked why. Soft, forgiving light."
  },
- "site/oldwick": {
+ "site/garvik": {
   "shot": "wide",
   "subject": "a new long hall of fresh pale timber with crossed carved beams at its gables and round red and black shields along its wall, towering over the old thatched cottages and the well of a village, with a roasting pit smoking at its door",
   "setting": "in a forest clearing with a road going down towards the coast, under a hot hazy blue afternoon sky",
@@ -593,7 +593,7 @@
   "setting": "on a low green coast, with gulls following the plough, under a fresh sky of blue and white with a sea wind",
   "mood": "The crew landed in spring and asked nobody. The furrows are straight. Clean bright sea light."
  },
- "site/witherstead": {
+ "site/skarde": {
   "shot": "wide",
   "subject": "one kept cottage with a mended thatch, a smoking chimney and a small garden, an old man in a patched brown coat and a grey cap sitting at its door beside the well, and round it a village of sagging roofless houses",
   "setting": "in a clearing of tall elms above a marshy shore, with a goat tethered in a roofless house, under a soft grey sky with a white sun behind thin cloud",
@@ -605,7 +605,7 @@
   "setting": "over a grey-green sea with white breakers, under a stormy evening sky of slate and silver",
   "mood": "The lamp on the pole was lit that night. The village has been better built since. Heavy, glinting sea light."
  },
- "site/harrowden": {
+ "site/kolgrim": {
   "shot": "wide",
   "subject": "the bare oak ribs of a half-built long ship standing on log rollers among the thatched cottages of a shore village, two shipwrights in leather aprons and blue caps working at its keel, with a stack of split planks and a well by the saw-pit",
   "setting": "on a wooded inlet with elms down to the water's edge, under a bright white and blue noon sky",
@@ -629,7 +629,7 @@
   "setting": "at high tide in the hour before sunrise, under a deep blue dawn sky with a line of pink",
   "mood": "A long safe water with room for every boat they have. Blue calm, two small lights."
  },
- "site/hollowcote": {
+ "site/ganth": {
   "shot": "close",
   "subject": "a colossal hollow oak fitted with a plank door, a little shuttered window and a smoke hole, thin smoke rising from it, with three bark-roofed huts beside it and a spring-fed well among its roots",
   "setting": "in deep green forest with ferns and shafts of sun, under small patches of bright blue summer sky between the leaves",
@@ -659,7 +659,7 @@
   "setting": "in a clearing of hazel coppice in early morning, with dew and long shadows, under a pale gold dawn sky with mist among the hazels",
   "mood": "The deer are the king's and know it. Soft first light."
  },
- "site/larkstead": {
+ "site/naur": {
   "shot": "place",
   "subject": "three new-built cottages of pale fresh timber with their thatch still yellow, a well with a new rope, and before them a first small field of green wheat cut out of the forest, tree stumps still standing in it and an axe left in one",
   "setting": "at the forest's edge above a pale beach, under a wide rosy dawn sky with larks high up",

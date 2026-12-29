@@ -31,12 +31,12 @@ The mythic is **The Year King’s Crown**: a Black Sky stands as your Rite when 
 
 ## The starting character
 
-**The Stone-Keeper**, from Hildcote in the Dry Stones, Sorrowric. *The Slate Circle has had a keeper longer than Sorrowric has had a king.* Health 22. Might 1, Finesse 2, Wits 1, Will 2, Presence 4, and Presence gives each beast 2 more Health. Schools: The Stone Rite and The Evil Eye, whose cards already come from Grimham in the same land. Deck: 4 Strike, 3 Guard, Black Sky, Boar Out of the Bracken, and the Bound card *The Flint Knife* (Deal 6. If you have loosed a Rite this round, gain 5 Guard). Hard for this character: enemies that attack twice in a round, enemies with Armour, fights too short for a Rite to get Ripe, and Might 1.
+**The Stone-Keeper**, from Hildcote in the Dry Stones, Sevar. *The Slate Circle has had a keeper longer than Sevar has had a king.* Health 22. Might 1, Finesse 2, Wits 1, Will 2, Presence 4, and Presence gives each beast 2 more Health. Schools: The Stone Rite and The Evil Eye, whose cards already come from Skalm in the same land. Deck: 4 Strike, 3 Guard, Black Sky, Boar Out of the Bracken, and the Bound card *The Flint Knife* (Deal 6. If you have loosed a Rite this round, gain 5 Guard). Hard for this character: enemies that attack twice in a round, enemies with Armour, fights too short for a Rite to get Ripe, and Might 1.
 
 ## The enemies
 
 - **The Bull at the Stones** (ordinary, a beast). It paws the ground, which is a Wind-up, and in the next round The Charge deals 17. The quiet round is yours to build in. The next one is the bill.
-- **The Wych Elm of Brackstead** (ordinary from the second stage, the land itself). 2 Armour. Its roots stay and deal 2 more each round, until it loses 9 Health in one round. It asks for one large effect where five small ones fail.
+- **The Wych Elm of Kerrock** (ordinary from the second stage, the land itself). 2 Armour. Its roots stay and deal 2 more each round, until it loses 9 Health in one round. It asks for one large effect where five small ones fail.
 - **Hildeth of the Bleak Sisters** (gatekeeper, a keeper of the old rites). She lays a Rite of her own: Ripe after 2 rounds for 18 damage, broken if she loses 12 Health in one round. The school from the other side.
 - **The Year King** (boss, the Wych Hursts). He plays the year in a fixed order: Seed-Time, High Summer, The Reaping, Dead of the Year. A hart stands in front of him. Kill him inside 8 rounds and the crown is yours.
 
@@ -68,9 +68,9 @@ Files: `nature-cards.js` (the school, the character, the enemies, as data), `eng
 
 The world already has the places. This school gives them something to do in a fight.
 
-- **The Dry Stones**, in Sorrowric, with the Slate Circle as their seat and Nethercross, Hildcote, and Grimham around it. `LORE.md` says of standing stones: “People have begun to go there at night, and to count them.” The villages there blame the Night Mother, and “she was there long before the trouble”. The cards of The Evil Eye already come from Grimham. So the land has its cursing school, and The Stone Rite is the other half: what is done at the stones themselves. The Stone-Keeper is from Hildcote, and the legendary card is the Slate Circle.
-- **The Bleak Sisters**, in Sorrowric towards Aldricmark. “The stones were women once.” Hildeth keeps them, and her line says what she has been asked.
-- **The Wych Hursts**, in Brockmere, under the Bishop’s interdict, with Brackstead and Wendness. Where the Church has shut its doors, an older crowning is back: a king for one year. The Year King and the Wych Elm are from there. The mythic is his crown.
+- **The Dry Stones**, in Sevar, with the Slate Circle as their seat and Dunmar, Hildcote, and Skalm around it. `LORE.md` says of standing stones: “People have begun to go there at night, and to count them.” The villages there blame the Night Mother, and “she was there long before the trouble”. The cards of The Evil Eye already come from Skalm. So the land has its cursing school, and The Stone Rite is the other half: what is done at the stones themselves. The Stone-Keeper is from Hildcote, and the legendary card is the Slate Circle.
+- **The Bleak Sisters**, in Sevar towards Aldricmark. “The stones were women once.” Hildeth keeps them, and her line says what she has been asked.
+- **The Wych Hursts**, in Hendreth, under the Bishop’s interdict, with Kerrock and Wendness. Where the Church has shut its doors, an older crowning is back: a king for one year. The Year King and the Wych Elm are from there. The mythic is his crown.
 - **Hazel Chase** (Edmer the verderer) gives The White Hind and the horn. **Whin Down** gives Fire in the Whin.
 - **The Church.** Witchfinders are paid by the head, and Oslac bills for more heads than there were. The year 600 entry says that the Church came and began to count years, and that the straight roads are older. The flavour lines lean on that and on nothing else. No line says what causes the decline: the rites are older than the trouble and are neither blamed nor praised.
 - **Tone.** Nothing here is bright. A Rite is weather, frost, a root, a ring of blackthorn. Its price is time, and that you must not bleed while it stands. The mythic costs maximum Health for the rest of the run.
@@ -215,7 +215,7 @@ The Crown is won by a deed: kill the Year King before his year is out, which is 
 - *Black Sky:* It came up against the wind. It usually does now.
 - *Blackthorn Ring:* Planted before the Church counted years. Nobody prunes it.
 - *Boar Out of the Bracken:* Nobody called it. Somebody asked.
-- *The Brock:* Brockmere is named for them. They were here first.
+- *The Brock:* Hendreth is named for them. They were here first.
 - *Blood on the Stone:* The stone is not thirsty. It is used to it.
 - *Horn and Hoof:* Edmer’s deer no longer run from the horn.
 - *The Beck Rises:* At Wendness they sleep upstairs.
@@ -228,7 +228,7 @@ The Crown is won by a deed: kill the Year King before his year is out, which is 
 - *The White Hind:* Three verderers have sworn to her. None has loosed at her.
 - *Root and Stone:* The plough stops there. So did the ox.
 - *Nothing Is Wasted:* Leaf to mould, mould to root. Men are slower.
-- *The Slate Circle:* Sorrowric taxes it as a quarry. Nobody has quarried it.
+- *The Slate Circle:* Sevar taxes it as a quarry. Nobody has quarried it.
 - *The Year King’s Crown:* Antler and green holly. It fits whoever is next.
 - *The Flint Knife:* Older than iron. The Church will not touch it to bless it.
 
@@ -236,8 +236,8 @@ The Crown is won by a deed: kill the Year King before his year is out, which is 
 
 | | |
 |---|---|
-| From | Hildcote in the Dry Stones, Sorrowric |
-| Line | The Slate Circle has had a keeper longer than Sorrowric has had a king. |
+| From | Hildcote in the Dry Stones, Sevar |
+| Line | The Slate Circle has had a keeper longer than Sevar has had a king. |
 | Health, coin | 22, 5 |
 | Attributes | Might 1, Finesse 2, Wits 1, Will 2, Presence 4 |
 | Schools | The Stone Rite, The Evil Eye |
@@ -267,9 +267,9 @@ It paws the ground in the first round and in every third round, and charges in t
 
 **Trophy: Head Down** (uncommon attack, 2 Effort). Deal 13. If the enemy does not attack this round, deal 20 instead. Upgraded: 16 and 24. *The rope is still on one horn.*
 
-### The Wych Elm of Brackstead (ordinary, from the second stage)
+### The Wych Elm of Kerrock (ordinary, from the second stage)
 
-*It has dropped a limb on four reeves. Brackstead has stopped appointing them.* Health 44, and 7 more a level. 2 Armour. It does not break. Old road, heath, fallen hall, in Brockmere.
+*It has dropped a limb on four reeves. Kerrock has stopped appointing them.* Health 44, and 7 more a level. 2 Armour. It does not break. Old road, heath, fallen hall, in Hendreth.
 
 | Card | Text |
 |---|---|
@@ -283,7 +283,7 @@ The roots come in the first round, and again in every third round if they are go
 
 ### Hildeth of the Bleak Sisters (gatekeeper)
 
-*The Sisters were women once. She has been asked to make up the number.* Health 36, and 7 more a level. She does not break. Standing stones and heath, in Sorrowric and towards Aldricmark.
+*The Sisters were women once. She has been asked to make up the number.* Health 36, and 7 more a level. She does not break. Standing stones and heath, in Sevar and towards Aldricmark.
 
 | Card | Text |
 |---|---|
@@ -297,7 +297,7 @@ She lays her Rite in the first round, and again after any round in which she los
 
 ### The Year King (boss)
 
-*Crowned at midsummer to be killed at midsummer. He has asked for another year.* Health 60, and 10 more a level. He does not break. Standing stones, heath, fallen hall, in Brockmere.
+*Crowned at midsummer to be killed at midsummer. He has asked for another year.* Health 60, and 10 more a level. He does not break. Standing stones, heath, fallen hall, in Hendreth.
 
 | Card | Text |
 |---|---|
@@ -547,12 +547,12 @@ I may not change `NAMES.md`. These are new, and belong there if the school is ta
 | Hildeth | person, keeper of stones | the Bleak Sisters (land 33) | Has been asked to make up the number. |
 | The Year King | person, an office | the Wych Hursts (land 34) | Crowned for one year. Has asked for another. |
 | The King’s Hart | beast | the Wych Hursts | Stands in front of him. |
-| The Wych Elm of Brackstead | a tree | Brackstead (2015) | Has dropped a limb on four reeves. |
+| The Wych Elm of Kerrock | a tree | Kerrock (2015) | Has dropped a limb on four reeves. |
 | The Bull at the Stones | beast | the Dry Stones | Led up for midsummer and left. |
 | The White Hind | beast | Hazel Chase (land 45) | Three verderers have sworn to her. |
 | The Year King’s Crown | mythic | the Wych Hursts | Antler and green holly. |
 
-Hildeth is from the list of free names. Four flavour lines state small facts the world did not have, and each needs a yes: Brockmere is named for its badgers (The Brock). Wendness floods (The Beck Rises). Whin Down burns in dry years (Fire in the Whin). Sorrowric taxes the Slate Circle as a quarry (The Slate Circle). The Night Mother is at the Slate Circle in the game today. I did not write how she and the keeper stand to each other, and it wants deciding.
+Hildeth is from the list of free names. Four flavour lines state small facts the world did not have, and each needs a yes: Hendreth is named for its badgers (The Brock). Wendness floods (The Beck Rises). Whin Down burns in dry years (Fire in the Whin). Sevar taxes the Slate Circle as a quarry (The Slate Circle). The Night Mother is at the Slate Circle in the game today. I did not write how she and the keeper stand to each other, and it wants deciding.
 
 ## 12. How to run the check
 

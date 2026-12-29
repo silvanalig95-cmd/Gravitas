@@ -443,7 +443,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `resurrection` · stage 1 · ordinary · pace 2 · Health 43 and 2 a level · breaks at 10 · first met at level 0
 
-> The physicians pay by the body, and are not particular about the date.
+> The physicians of Valosse pay by the body and are not particular about the date.
 
 **Habit.** The enemy shortens your next round. 6 of the enemy’s 8 cards can make you Winded or Crowded.
 
@@ -637,7 +637,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `levy` · stage 1 · ordinary · pace 2 · Health 47 and 5 a level · a band of 6 · breaks at 26 · first met at level 0
 
-> Called up, not asked.
+> Called up for forty days, some time last year.
 
 **Habit.** A band of 6 with a shared Health bar. The enemy breaks early, at 26 Health or less.
 
@@ -671,7 +671,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `relic-thief` · stage 1 · ordinary · pace 2 · Health 38 and 5 a level · breaks at 8 · first met at level 0
 
-> He believes in the saint. He believes more in the price.
+> He believes in Saint Velian, and more in what Hazel Priory will pay for a finger of him.
 
 **Habit.** A Step Further Off is a Wind-up for Further Off. The third time the enemy plays Further Off, the enemy is broken and the fight ends.
 
@@ -841,7 +841,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `men-at-arms` · stage 2 · ordinary · pace 2 · Health 37 and 5 a level · a band of 3 · Armour 2 · breaks at 10 · first met at level 3
 
-> Paid, fed, armoured, and bored.
+> Paid, fed, armoured, and bored: there are not many left of whom all four are true.
 
 **Habit.** A band of 3 with Armour 2: each of your attacks deals 2 less damage. Close the Gap deals 3 times as much in a round in which your attacks take Health from the enemy.
 
@@ -1013,7 +1013,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `plaguecart` · stage 2 · ordinary · pace 2 · Health 41 and 4 a level · breaks at 14 · first met at level 0
 
-> Two carters, paid by the load.
+> Two carters, paid by the load, in a town whose council says there is no plague.
 
 **Habit.** The enemy can add The Pox to your deck for the rest of the run: Foul Breath does it if you have no Guard left after its attack, and The Cart Tips always does.
 
@@ -1152,7 +1152,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `tollmen` · stage 1 · gatekeeper · pace 2 · Health 40 and 5 a level · a band of 3 · breaks at 10 · first met at level 0
 
-> A chain, three staves, and a toll that went up this morning.
+> A chain, three staves, and a toll that has been sold on twice since it was last the king’s.
 
 **Habit.** A band of 3 with a shared Health bar. By choice the enemy plays Bristle in every third round, after a round in which you played 5 or more cards, and beside a Wind-up. In every other round the enemy plays Cudgel.
 
@@ -1185,7 +1185,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `bailiffs` · stage 1 · gatekeeper · pace 2 · Health 36 and 7 a level · a band of 3 · breaks at 12 · serves · first met at level 0
 
-> They have a warrant. One of them can nearly read it.
+> They have a warrant from a court that sells them. One of them can nearly read it.
 
 **Habit.** A band of 3 with a shared Health bar. The enemy adds Irons to your deck for this fight and takes coin from you as a fine.
 
@@ -1252,7 +1252,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `pitfighter` · stage 2 · gatekeeper · pace 2 · Health 43 and 4 a level · breaks at 12 · first met at level 0
 
-> When the ox was sold, he pulled his father’s plough himself.
+> In a bad year the ox was sold, and he pulled the plough himself until the pit paid better.
 
 **Habit.** Play to the Crowd rewards one of you. If you gain Guard from your cards that round, the enemy’s attacks deal 1 more damage for the rest of the fight. If you gain none, you have 1 more Effort next round.
 
@@ -1318,7 +1318,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `wight` · stage 2 · gatekeeper · pace 1 · Health 33 and 8 a level · does not break · dead · first met at level 0
 
-> It was a king once. It still expects tribute.
+> One of the eleven kings Aldric beat. It was buried standing, and still expects tribute.
 
 **Habit.** Grave-Cold deals 8 damage and puts 2 Hex on you. While you have Hex, the enemy plays Tighten the Ring, which grows by 1 each round.
 
@@ -1380,7 +1380,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `taxfarmer` · stage 2 · gatekeeper · pace 2 · Health 42 and 11 a level · a band of 4 · breaks at 16 · serves · first met at level 0
 
-> He bought the tolls for four years. This is the fourth, and he is short.
+> He bought four years of the king’s tolls. This is the fourth, and he is short.
 
 **Habit.** A band of 4 with a shared Health bar. Levy a Fine and Counted and Gone take coin from you, and Lien adds a Debt to your deck for this fight.
 
@@ -1415,7 +1415,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `hangedmen` · stage 2 · gatekeeper · pace 2 · Health 39 and 3 a level · a band of 3 · does not break · dead · first met at level 0
 
-> Three on one beam. Nobody cut them down, so they came down.
+> Three sergeants who asked about their pay. Nobody cut them down, so they came down.
 
 **Habit.** A band of 3 with a shared Health bar. Gallows Kick deals 10 damage, and 2 less for each member still standing, so it gets stronger as members go down.
 
@@ -1448,7 +1448,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `greysister` · stage 2 · gatekeeper · pace 2 · Health 30 and 6 a level · breaks at 8 · first met at level 0
 
-> She nursed the dying until she saw how much quicker it could be.
+> She nursed for the Grey Sisters of Thessane until she saw how much quicker it could be.
 
 **Habit.** The enemy heals. Absolve and Knit each give Guard and heal 6 Health. Go for the Throat deals nearly double if you are at half your Health or less.
 
@@ -1482,7 +1482,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `flagellants` · stage 2 · gatekeeper · pace 2, 3 from level 7 · Health 52 and 8 a level · a band of 4 · does not break · first met at level 0
 
-> They have started on themselves and are looking for company.
+> Somebody’s sins spoiled the harvest. They have begun with their own and want company.
 
 **Habit.** A band of 4 with a shared Health bar. The Lash takes 6 Health from the enemy and makes every attack of the enemy deal 2 more damage for the rest of the fight.
 
@@ -1514,7 +1514,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `wreck-crew` · stage 2 · gatekeeper · pace 2 · Health 42 and 6 a level · a band of 5 · does not break · first met at level 3
 
-> Half-drowned, robbed of a ship, and looking at your lamp.
+> The crew of the Good Hope, aground off Arness by a false light, and looking at your lamp.
 
 **How it plays.** A band of 5 with a shared Health bar, playing 2 cards each round. Find Your Feet heals the enemy 8 Health, and healing can bring a fallen member back. 2 of the 9 cards are Stumble, which does nothing. In a round in which the enemy shows nothing else, the enemy also plays Cudgel.
 
@@ -1542,7 +1542,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `townsmen` · stage 2 · gatekeeper · pace 2 · Health 40 and 5 a level · a band of 8 · breaks at 16 · first met at level 3
 
-> Decent people, with torches, doing what decent people do in a crowd.
+> Decent people, with torches, in a year when every town has somebody to blame.
 
 **How it plays.** A band of 8 with a shared Health bar, playing 2 cards each round. Torches deals 1 damage for each member still standing, and 4 more while 5 or more stand. If Hue and Cry is not cancelled, the enemy plays 3 cards each round for the rest of the fight. The enemy breaks at 16 Health or less.
 
@@ -1650,7 +1650,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `hedgeknight` · stage 2 · boss · pace 1 · Health 42 and 11 a level · every attack 3 more · Armour 3 · breaks at 20 · first met at level 0
 
-> Landless, lordless, and still better armed than you.
+> The war took his land and left him a horse, a harness, and no reason to be civil.
 
 **Habit.** Armour 3: each of your attacks deals 3 less damage. Couch the Lance is a Wind-up for The Lance, which deals 25 damage. The enemy breaks early, at about 20 Health.
 
@@ -1690,7 +1690,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `reavers` · stage 2 · boss · pace 2 · Health 48 and 14 a level · a band of 4 · breaks at 12 · first met at level 0
 
-> They came up the river when the garrison stopped being paid.
+> Sea-king Tavrel promised every crew land. These have come to look at theirs.
 
 **Habit.** A band of 4 with a shared Health bar. All Hands deals 3 damage for each member still standing. Gash puts Bleed on you, and War Cry adds 2 damage to every later attack of the enemy.
 
@@ -1727,7 +1727,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `reeves-champion` · stage 2 · boss · pace 1 · Health 42 and 8 a level · Armour 2 · breaks at 8 · first met at level 0
 
-> Paid by the town to lose to nobody from out of it.
+> Trial by combat is still law in all eight realms, and every town keeps a man for it.
 
 **Habit.** Armour 2. Most of the enemy’s cards depend on what you do in the same round: whether you attack, how often you attack, and whether you gain Guard.
 
@@ -1764,7 +1764,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `deacon` · stage 2 · boss · pace 1 · Health 52 and 8 a level · does not break · fearless · first met at level 0
 
-> The old hymns, with new words.
+> He buried the dead of Cross Mead for the Bishop, until he decided they were meant to rise.
 
 **Habit.** Verse is a Wind-up for So Be It, which makes every attack of the enemy deal 3 more damage for the rest of the fight. Brimstone and Chant grow with each counted card the enemy has already played.
 
@@ -1837,7 +1837,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `knocker` · stage 2 · boss · pace 1 · Health 28 and 5 a level · does not break · bodiless · first met at level 0
 
-> It taps before a fall, once for every man who will be under it.
+> At Stormsump and at Scarlode it taps before a fall, once for every man who will be under it.
 
 **Habit.** Bodiless: your attacks deal half damage to the enemy. Above half Health the enemy plays only Wind-ups, so every attack is shown a round early.
 
@@ -1876,7 +1876,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `trialchampion` · stage 2 · boss · pace 1 · Health 48 and 9 a level · Armour 2 · does not break · serves · first met at level 1
 
-> He fights for King Oswin’s claim, in any yard, against anybody who doubts it.
+> He fights for King Tavian’s claim, in any yard, against anybody who doubts it.
 
 **Habit.** You cannot play Foul cards in this fight. Armour 2: each of your attacks deals 2 less damage. The Judgement is a Wind-up for The Judgement Falls, which deals 20 damage and adds a Shame to your deck for this fight if you have no Guard.
 
@@ -1914,7 +1914,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `toll-breaker` · stage 2 · boss · pace 1 · Health 58 and 11 a level · does not break · first met at level 0
 
-> He collects on the far bank, where there is no toll.
+> Penda has the far end of Coldwater Bridge, where there is no toll, and collects it.
 
 **How it plays.** 1 card each round. The Maul deals 10 damage and then 3 more that Guard does not block. No Toll on This Side takes 5 coin, or makes the enemy’s attacks stronger if you have less than 5 coin. At half Health or less, every attack of the enemy deals 3 more damage.
 
@@ -1947,7 +1947,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `verderer` · stage 2 · boss · pace 1 · Health 58 and 10 a level · does not break · first met at level 0
 
-> He knows every deer by sight, and now he knows you.
+> Edmer knows every deer in Hazel Chase by sight, and now he knows you.
 
 **How it plays.** 1 card each round, and the first is Takes Aim, a Wind-up for Aimed Shot. Aimed Shot is a Ranged attack of 18 damage, and damage does not cancel it. Draws His Knife deals 10 damage, and 10 again if your attacks take Health from the enemy that round. At half Health or less, every attack of the enemy deals 2 more damage.
 
@@ -1981,7 +1981,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `outlaw-chief` · stage 2 · boss · pace 1 · Health 54 and 10 a level · does not break · first met at level 0
 
-> He leads because nobody has yet beaten him before the others.
+> Varnek was a captain at Stoneward until he walked out with the gate money and sixty men.
 
 **How it plays.** 1 card each round. In Front of the Men deals 10 damage. If your attacks take no Health from the enemy that round, it also makes every later attack of the enemy deal 1 more damage. Rally the Camp heals the enemy 8 Health. At half Health or less, the enemy plays 2 cards each round.
 
@@ -2016,7 +2016,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `flayedprior` · stage 3 · boss · pace 1 · Health 40 and 9 a level · does not break · fearless · first met at level 0
 
-> Prior Aldhelm flogged his thirty monks until there were none left, and then he went on.
+> Prior Thelan flogged his thirty monks until there were none left, and then he went on.
 
 **Habit.** Shared Penance takes 6 Health from the enemy and 6 Health from you. Guard does not block your loss.
 
@@ -2051,7 +2051,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `cult-hierophant` · stage 3 · boss · pace 1 · Health 72 and 11 a level · does not break · first met at level 0
 
-> He was a canon at Greymouth, and had the key to the wrong cupboard.
+> He was a canon at Thessane, and had the key to the wrong cupboard.
 
 **Habit.** The Ring Turns deals 3 damage for each card you play that round (up to 18). Unname removes all your Guard and puts 2 Hex on you. Blacken deals more for each Hex on you.
 
@@ -2128,7 +2128,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `revenant-knight` · stage 3 · boss · pace 1 · Health 72 and 6 a level · Armour 3 · does not break · dead · first met at level 3
 
-> His lord is two hundred years dead. Nobody has relieved the watch.
+> King Ormund set a knight at each of his three doors, and died without relieving them.
 
 **Habit.** The enemy plays the same 4 cards in the same order, again and again: Salute, Cut, The Sword Raised, and Overhand of the Dead. Armour 3.
 
@@ -2190,7 +2190,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Signature 1: Shield-Storm.** Trophy: **Shield-Storm** (attack, 2 Effort, rare). Gain 8 Guard. Deal 8. If you have a Companion card in your hand, deal 8 again. *Upgraded:* Gain 10 Guard. Deal 10. If you have a Companion card in your hand, deal 10 again. *Fits:* Company decks get all of it. The Wall and heavy decks take the first two thirds gladly: a Guard and a blow for 2 Effort with nothing wasted.
 
-**Signature 2: Horn, then The Horn Is Answered.** Trophy: **Beorn’s Horn** (trick, 1 Effort, legendary). **Once in a fight**. Heal 8 Health. Next round you have 2 more Effort and draw 2 more cards. *Upgraded:* **Once in a fight**. Heal 10 Health. Next round you have 2 more Effort and draw 3 more cards. *Fits:* Every deck has a round it wants to be twice as long. Heavy decks land two great blows in it; quick hands empty a hand of seven.
+**Signature 2: Horn, then The Horn Is Answered.** Trophy: **Thrand’s Horn** (trick, 1 Effort, legendary). **Once in a fight**. Heal 8 Health. Next round you have 2 more Effort and draw 2 more cards. *Upgraded:* **Once in a fight**. Heal 10 Health. Next round you have 2 more Effort and draw 3 more cards. *Fits:* Every deck has a round it wants to be twice as long. Heavy decks land two great blows in it; quick hands empty a hand of seven.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Horn must sound: two men come back, 16 Health and more, and you kill them twice.
 
@@ -2206,7 +2206,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `the-pack` · stage 3 · boss · pace 2, 3 from level 5 · Health 72 and 8 a level · every attack 1 less from level 5 · a band of 5 · breaks at 20 · first met at level 7
 
-> Grey, thin, and in no hurry at all.
+> They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry.
 
 **Habit.** A band of 5 with a shared Health bar. Worry deals 2 damage for each member standing if you gain Guard from your cards that round, and 4 for each if you gain none. Blood Scent deals more for each Wound in your deck.
 
@@ -2243,7 +2243,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `barrowking` · stage 3 · boss · pace 1 · Health 53 and 7 a level · does not break · dead · first met at level 0
 
-> He was buried with his court. They were not asked.
+> Earl Cenric had his household walled in with him in the famine winter. They were not asked.
 
 **Habit.** Tribute takes 6 coin from you. If you have less than 6 coin, it deals 8 damage instead.
 
@@ -2278,7 +2278,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `oathbreaker` · stage 3 · boss · pace 1 · Health 35 and 8 a level · Armour 2 · does not break · first met at level 0
 
-> He kept every oath but one. Nobody remembers the others.
+> Valgar swore to the Earl to keep the gate of Meldar shut, and to the town to open it.
 
 **Habit.** Armour 2. The enemy punishes Guard. Sneer opens the fight: it deals 3 damage, and makes the enemy’s attacks stronger for the rest of the fight if you gain Guard that round. Break Guard removes all your Guard before it attacks.
 
@@ -2431,7 +2431,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `palesaint` · stage 3 · boss · pace 1 · Health 42 and 8 a level · every attack 1 less · does not break · fearless · first met at level 0
 
-> Two abbeys claim the body of Saint Wystan. He has got up in one of them.
+> Two abbeys claim the body of Saint Velian. He has got up in one of them.
 
 **Habit.** Lay Low removes all your Guard if you have 8 Guard or more, and then deals 10 damage. The enemy plays Lay Low in every third round, and heals with Blessing and Prayer.
 
@@ -2454,7 +2454,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Signature 1: Blessing.** Trophy: **Blessing** (guard, 1 Effort, rare). Gain 6 Guard, and 2 more for each **Hex** on the enemy (up to 10 more). *Upgraded:* Gain 8 Guard, and 2 more for each **Hex** on the enemy (up to 12 more). *Fits:* The Evil Eye’s missing guard card. The Penitent takes it with two curses in the deck.
 
-**Signature 2: Lay Low.** Trophy: **Wystan Gets Up** (attack, 1 Effort, legendary). Deal 6, and 1 more for each 2 Guard the enemy has (up to 12 more). *Upgraded:* Deal 8, and 1 more for each 2 Guard the enemy has (up to 16 more). *Fits:* Quick and heavy decks alike: the one attack that is glad to see a shield. Weak against a naked enemy, which keeps it honest.
+**Signature 2: Lay Low.** Trophy: **Velian Gets Up** (attack, 1 Effort, legendary). Deal 6, and 1 more for each 2 Guard the enemy has (up to 12 more). *Upgraded:* Deal 8, and 1 more for each 2 Guard the enemy has (up to 16 more). *Fits:* Quick and heavy decks alike: the one attack that is glad to see a shield. Weak against a naked enemy, which keeps it honest.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Blessing must be shown; Lay Low must find you behind 8 Guard.
 
@@ -2470,7 +2470,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `tourney` · stage 3 · boss · pace 1 · Health 54 and 9 a level · Armour 2 · does not break · first met at level 3
 
-> He has won forty tourneys and lost one, and he blames the horse.
+> Ordgar of Ormbrook has won forty tourneys and lost one, and he blames the horse.
 
 **Habit.** Armour 2: each of your attacks deals 2 less damage. First Lance deals 8 damage and is a Wind-up for Second Lance. Second Lance deals 12 damage and is a Wind-up for Third Lance, which deals 20.
 
@@ -2510,7 +2510,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `nightmother` · stage 3 · boss · pace 2 · Health 56 and 8 a level · does not break · first met at level 0
 
-> Every village has a story about her. The stories do not agree, and all of them are true.
+> Every village in the Dry Stones has a story about her. They do not agree, and all are true.
 
 **Habit.** The enemy works on your deck and your Effort. She Forbids makes you Winded. Brew, Wish You Ill, Shriek, and Sap the Will add Ill-Wished and Dread to your deck for this fight.
 
@@ -2585,7 +2585,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `headsman` · stage 3 · boss · pace 1 · Health 60 and 11 a level · does not break · first met at level 0
 
-> He is paid by the stroke, and the city has asked why it takes him three.
+> He is paid by the stroke, and Dorvel has asked why it takes him three.
 
 **Habit.** Heft the Axe is a Wind-up for The Fall of the Axe, which deals 18 damage. After each Fall of the Axe, every later attack of the enemy deals 2 more damage. You cannot yield to this enemy.
 
@@ -2623,7 +2623,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `finder` · stage 3 · boss · pace 2 · Health 54 and 9 a level · does not break · first met at level 3
 
-> He hanged three at Tallowstow and charged the parish for four.
+> He hanged three at Kedrene and charged the parish for four.
 
 **Habit.** Put to the Question adds a Dread to your deck for this fight, and a second one if you gain no Guard from your cards that round. The Brand deals 7 damage, and 4 more for each Dread in your hand (up to 12 more). You cannot yield to this enemy.
 
@@ -2660,7 +2660,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `slavers` · stage 3 · boss · pace 2 · Health 52 and 10 a level · a band of 4 · does not break · first met at level 3
 
-> He pays for the living, by the head, and never asks whose.
+> Ketil buys the prisoners nobody will ransom, and pays for them on the quay at Ormness.
 
 **How it plays.** A band of 4 with a shared Health bar, playing 2 cards each round. The Slaver’s Net and Clap in Irons add Irons to your deck for this fight. By the Head deals 3 damage for each member still standing, or takes 5 coin instead if you are at half your Health or less. At half Health or less, every attack of the enemy deals 2 more damage.
 
@@ -2693,7 +2693,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `gaoler` · stage 3 · boss · pace 1 · Health 60 and 11 a level · does not break · first met at level 7
 
-> Every key on the ring fits something better left shut.
+> He keeps the cells under Bascor, and every key on his ring fits something better left shut.
 
 **How it plays.** 1 card each round. Turn a Key makes you Crowded. What the Keys Are For deals 8 damage, and 3 more for each Turn a Key the enemy has played in this fight (up to 15 more). At half Health or less, the enemy plays 2 cards each round.
 
@@ -2728,7 +2728,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `inquisitor` · stage 3 · boss · pace 1 · Health 58 and 10 a level · breaks at 1 · first met at level 7
 
-> He only asks questions. The answers are your affair.
+> Canon Ulvan of Thessane only asks questions, and asks each of them twice.
 
 **How it plays.** 1 card each round. Name the Steel deals double if you attack that round, and Name the Caution deals double if you gain Guard from your cards. From round 7 on, He Must Release You ends the fight: the enemy is broken and you win. At half Health or less, the enemy plays 2 cards each round.
 
@@ -2764,7 +2764,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `fallen-paladin` · stage 3 · boss · pace 2 · Health 36 and 6 a level · every attack 3 less · Armour 3 · does not break · first met at level 7
 
-> The light still follows him, and it has stopped approving.
+> Six hundred of the Vigil went to Hoar Field. He walked home, and the light came with him.
 
 **Habit.** Armour 3: each of your attacks deals 3 less damage. The Light Still Follows heals the enemy 1 Health for each 2 Guard you have when it takes effect (up to 8). Smite deals 6 damage, or 11 if you gain Guard from your cards that round.
 
@@ -2801,7 +2801,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `bog-witch` · stage 3 · boss · pace 2 · Health 52 and 9 a level · does not break · first met at level 3
 
-> She does not curse. She puts things where they sink.
+> Tola of Heronhithe does not curse. She puts things where they sink, for one family or another.
 
 **How it plays.** 2 cards each round. Where Things Sink adds a Fen-Water to your deck for this fight and makes you Crowded. Peat Hands heals the enemy and puts Hex on you if you have no Guard left after its attack. At half Health or less, every attack of the enemy deals 2 more damage.
 
@@ -2834,7 +2834,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `grave-bride` · stage 3 · boss · pace 2 · Health 50 and 7 a level · does not break · dead · first met at level 3
 
-> Buried in the dress, a week before it was needed.
+> Eadgyth came to the Winter Minster to marry the earl’s son, and was walled in wearing the dress.
 
 **Habit.** Lifts the Veil deals 5 damage, adds a Dread to your deck for this fight, and makes you Crowded. The Vow is a Wind-up for Till Death, which deals 16 damage and adds a Guilt to your deck for this fight.
 
@@ -2874,7 +2874,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `beggar-king` · stage 3 · boss · pace 2 · Health 50 and 13 a level · a band of 7 · does not break · first met at level 3
 
-> He taxes every bowl in the city and has never held one.
+> Othen the Lame takes a tenth of every bowl in Morvar and has never held one.
 
 **How it plays.** A band of 7 with a shared Health bar, playing 2 cards each round. The attacks are small and count the members still standing. 4 of the 10 cards take coin from you. When the enemy is at 60% Health or less, 2 copies of Great Blow are added to the deck.
 
@@ -2948,7 +2948,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `plague-doctor` · stage 3 · boss · pace 1 · Health 62 and 10 a level · does not break · first met at level 3
 
-> A beak full of herbs, and a rod to keep you at its length.
+> The Council pays Master Aubent by the day to say there is no plague in Marvane.
 
 **How it plays.** 1 card each round. At the Rod’s Length gives the enemy 8 Guard, and deals 10 damage if you gain no Guard from your cards that round. Let a Little Blood puts 3 Bleed on you. Something in the Cup takes 8 Health from you 2 rounds later, and Guard does not block it. At half Health or less, the enemy plays 2 cards each round.
 
@@ -2981,7 +2981,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `assassin` · stage 3 · boss · pace 1 · Health 48 and 9 a level · does not break · first met at level 3
 
-> Somebody paid in advance. She is thorough about earning it.
+> Melisent of Corsane is paid in advance, by aldermen, and has never had a complaint.
 
 **How it plays.** 1 card each round. The Paid Blow deals 22 damage and is in the deck once. The list of the enemy’s cards does not show it until the enemy has played it. She Watches deals 7 damage if you have less than 10 Guard when it takes effect. At half Health or less, the enemy plays 2 cards each round.
 
@@ -3048,7 +3048,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `bone-saint` · stage 4 · boss · pace 1 · Health 45 and 9 a level · does not break · dead · first met at level 7
 
-> Hands still joined. Whatever it prays to has begun to answer.
+> Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself.
 
 **Habit.** Two of the enemy’s cards add a Grave-Rot to your deck for the rest of the run: What Was Kept always, and Grave-Dust if you have no Guard left after its attack.
 
@@ -3088,7 +3088,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `ashenhost` · stage 4 · boss · pace 2, 3 from level 5 · Health 41 and 15 a level · every attack 2 less from level 5 · a band of 5 · does not break · dead · first met at level 0
 
-> Sorrowstow burned with its gates barred. They have seen that somebody lives there now.
+> Meldar burned with its gates barred. They have seen that somebody lives there now.
 
 **Habit.** A band of 5 with a shared Health bar. The first time the enemy is at 30% Health or less at the end of a round, the enemy heals 20 Health.
 
@@ -3111,7 +3111,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Signature 1: March.** Trophy: **March** (attack, 1 Effort, rare). Deal 4, and 2 more for each round gone by (up to 10 more). *Upgraded:* Deal 6, and 2 more for each round gone by (up to 12 more). *Fits:* Slow decks: by the fifth round it is the best one-Effort attack they own. Useless to a deck that wins in three, and fair that way.
 
-**Signature 2: Bury.** Trophy: **The Cellars of Sorrowstow** (guard, 1 Effort, legendary). Gain 0 Guard, and 5 more for each Burden in your hand (up to 25 more). *Upgraded:* Gain 0 Guard, and 7 more for each Burden in your hand (up to 35 more). *Fits:* The Red Ledger and Cold Nerve, which carry Wounds and Dread by choice. Anyone at the end of a long road with a deck full of both.
+**Signature 2: Bury.** Trophy: **The Cellars of Meldar** (guard, 1 Effort, legendary). Gain 0 Guard, and 5 more for each Burden in your hand (up to 25 more). *Upgraded:* Gain 0 Guard, and 7 more for each Burden in your hand (up to 35 more). *Fits:* The Red Ledger and Cold Nerve, which carry Wounds and Dread by choice. Anyone at the end of a long road with a deck full of both.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: None to see March. Bury costs a Dread to see, two late in the fight.
 
@@ -3127,7 +3127,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `hollowking` · stage 4 · boss · pace 2 · Health 60 and 8 a level · every attack 2 less · does not break · dead · first met at level 7
 
-> The crown is still on, and there is nothing under it.
+> Ormund was the last high king. The crown is still on, and there is nothing under it.
 
 **Habit.** Crownfall deals 9 damage, and 2 more for each Burden in your deck (up to 10 more). Burdens that are in your deck for this fight only, such as Dread, do not count. Dread Decree adds a Dread to your deck for this fight and takes 1 Nerve if you attack in that round.
 
@@ -3164,7 +3164,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `famine` · stage 4 · boss · pace 1 · Health 40 and 6 a level · does not break · bodiless, fearless · first met at level 3
 
-> It walks behind the bad harvests, tidying up.
+> It has walked behind every bad harvest since the famine year, tidying up.
 
 **Habit.** Bodiless: your attacks deal half damage to the enemy. Empty Bowl makes you Crowded and heals the enemy. Gnaw and Tighten the Ring grow by 1 each round.
 
@@ -3201,7 +3201,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `fenthing` · stage 4 · boss · pace 1 · Health 64 and 10 a level · Armour 4 · does not break · fearless, mindless · first met at level 3
 
-> The peat keeps everything. It kept this too long.
+> The peat of the Sedge Levels keeps everything, and it has kept this one since before Aldric.
 
 **Habit.** Armour 4: each of your attacks deals 4 less damage. Heave is a Wind-up for The Heave Lands, which deals 24 damage. 4 of the enemy’s 10 cards heal the enemy.
 
@@ -3237,7 +3237,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `lastlord` · stage 4 · boss · pace 2 · Health 56 and 9 a level · every attack 2 less · Armour 2 · breaks at 30 · first met at level 1
 
-> He holds a county of ash, and holds it well.
+> Earl Waltheof holds the Cinder Barrows, a county of ash, and holds it well.
 
 **Habit.** Armour 2: each of your attacks deals 2 less damage. After Command, the first Attack card you play in the next round also costs 1 Nerve. The Standard takes all Fear off the enemy, and every later attack of the enemy deals 1 more damage.
 
@@ -3274,7 +3274,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `choirbelow` · stage 4 · boss · pace 1, 2 from level 6 · Health 62 and 7 a level · every attack 6 less from level 6 · a band of 6 · does not break · fearless · first met at level 3
 
-> The abbey sank. The singing did not stop.
+> They dug the silver out from under Saint Hild’s. The abbey sank at matins, which is still sung.
 
 **Habit.** A band of 6 with a shared Health bar. Drowned Verse, Second Verse, and Third Verse follow one another. Then The Hymn Below deals 6 damage for each member still standing.
 
@@ -3315,7 +3315,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `palerider` · stage 4 · boss · pace 1 · Health 39 and 14 a level · does not break · fearless, mindless · first met at level 0
 
-> Not Death. One of the ones who ride ahead and make the arrangements.
+> Not Death. One of the ones who ride ahead, and he was last seen asking the way to Arnbridge.
 
 **Habit.** The enemy opens with The Appointed Hour: at the end of round 8, you lose 30 Health, and Guard does not block it.
 
@@ -3372,7 +3372,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **With depth.** Health 48, and 9 more a level. Every blow 1 heavier a level.
 
-**Signature 1: Tears.** Trophy: **Cyneburh’s Tears** ◆ (guard, 1 Effort, legendary). Gain 8 Guard. This round you cannot lose more than 8 Health. *Upgraded:* Gain 10 Guard. This round you cannot lose more than 6 Health. *Fits:* The one card that answers a lance, a Hymn or a maul without a hand of Guard. The Red Ledger plays it and then spends Health freely under the ceiling.
+**Signature 1: Tears.** Trophy: **Ysmere’s Tears** ◆ (guard, 1 Effort, legendary). Gain 8 Guard. This round you cannot lose more than 8 Health. *Upgraded:* Gain 10 Guard. This round you cannot lose more than 6 Health. *Fits:* The one card that answers a lance, a Hymn or a maul without a hand of Guard. The Red Ledger plays it and then spends Health freely under the ceiling.
 
 **Signature 2: Stone Hand.** Trophy: **Stone Hand** (attack, 2 Effort, rare). Deal 12, and 1 more for each 2 Health you are missing (up to 10 more). *Upgraded:* Deal 15, and 1 more for each 2 Health you are missing (up to 12 more). *Fits:* The Red Ledger and the Headsman’s Trade. Any deck that is losing, which is when a card is needed most.
 
@@ -3390,7 +3390,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `pilgrimage` · stage 4 · boss · pace 2 · Health 160 and 16 a level · breaks at 60 · first met at level 7
 
-> Ten thousand penitents, walking to a shrine that burned a century ago.
+> Ten thousand penitents on the Way of Ashes, walking to a shrine that burned a century ago.
 
 **Habit.** The enemy’s main attacks grow by 2 each round, without limit. From round 8 on, The Column Passes ends the fight: the enemy is broken and you win.
 
@@ -3429,7 +3429,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 `yourdead` · stage 4 · boss · pace 2 · Health 58 and 9 a level · does not break · dead · first met at level 7
 
-> You know the walk. You know the sword.
+> Whoever walked this road before you was not buried. You know the walk, and the sword.
 
 **Habit.** The enemy plays plain attacks and plain Guard. You Know the Walk heals the enemy 6 Health if you do not attack that round.
 
@@ -3513,7 +3513,7 @@ Every signature beside the card the player can take from it. 138 trophies: 24 un
 | The Knocker | **It Comes**: Deals 8. | **One Knock** `t_knock` | 1 | rare | At the end of next round, the enemy loses 11 Health. Guard and **Armour** do not reduce this loss. | At the end of next round, the enemy loses 14 Health. Guard and **Armour** do not reduce this loss. |
 | The Knocker | **The Roof**: Deals 22. | **Three Knocks** `t_roof` | 2 | rare | At the end of the round 2 rounds after this one, the enemy loses 26 Health. Guard and **Armour** do not reduce this loss. | At the end of the round 2 rounds after this one, the enemy loses 32 Health. Guard and **Armour** do not reduce this loss. |
 | The Jarl and His Hearth-Men | **Shield-Storm**: The enemy gains 2 Guard for each member of the band still standing. Deals 2, and 2 more for each member still standing. | **Shield-Storm** `t_shieldstorm` | 2 | rare | Gain 8 Guard. Deal 8. If you have a Companion card in your hand, deal 8 again. | Gain 10 Guard. Deal 10. If you have a Companion card in your hand, deal 10 again. |
-| The Jarl and His Hearth-Men | **The Horn Is Answered**: The enemy heals 16 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. | **Beorn’s Horn** `t_horn` | 1 | legendary | **Once in a fight**. Heal 8 Health. Next round you have 2 more Effort and draw 2 more cards. | **Once in a fight**. Heal 10 Health. Next round you have 2 more Effort and draw 3 more cards. |
+| The Jarl and His Hearth-Men | **The Horn Is Answered**: The enemy heals 16 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. | **Thrand’s Horn** `t_horn` | 1 | legendary | **Once in a fight**. Heal 8 Health. Next round you have 2 more Effort and draw 2 more cards. | **Once in a fight**. Heal 10 Health. Next round you have 2 more Effort and draw 3 more cards. |
 | The Winter Pack | **Worry**: **Reads you**. If you gain Guard from your cards this round, the enemy deals 0, and 2 more for each member of the band still standing. If you gain none, the enemy deals 0, and 4 more for each member still standing. | **Worry** `t_worry` | 1 | rare | Deal 4 2 times. **Backstab**: deal 4 3 times instead. | Deal 5 2 times. **Backstab**: deal 5 3 times instead. |
 | The Winter Pack | **Blood Scent**: Deals 5, and 3 more for each Wound in your deck (up to 12 more). | **Blood Scent** `t_scent` | 1 | rare | Deal 6, and 3 more for each Wound in your deck (up to 12 more). | Deal 8, and 4 more for each Wound in your deck (up to 16 more). |
 | The Bone-Saint | **What Was Kept**: Deals 10. Guard does not block this attack. A **Grave-Rot** is added to your discard pile and stays in your deck for the rest of the run. | **The Reliquary Opens** `t_reliquary` | 1 | legendary | **Once in a fight**. Gain 6 Guard. This round, if you would die, you stay at 1 Health instead. | **Once in a fight**. Gain 10 Guard. This round, if you would die, you stay at 1 Health instead. |
@@ -3539,13 +3539,13 @@ Every signature beside the card the player can take from it. 138 trophies: 24 un
 | The One Who Wears Your Face | **The Face You Wore**: Deals 14. | **The Face You Wore** `t_yourface` | 1 | mythic | **Once in a fight**. Take 1 attack card, 1 Guard card, and 1 Trick card from your draw pile into your hand. Gain 2 Effort. | **Once in a fight**. Take 1 attack card, 1 Guard card, and 1 Trick card from your draw pile into your hand. Gain 3 Effort. |
 | The One Who Wears Your Face | **Wearing Your Coat**: The enemy gains 8 Guard. | **Wearing Your Coat** ◆ `t_coat` | 1 | legendary | Gain 6 Guard, and 1 more for each Guard the enemy has (up to 20 more). | Gain 9 Guard, and 1 more for each Guard the enemy has (up to 24 more). |
 | The Pale Saint | **Blessing**: The enemy gains 8 Guard. The enemy heals 3 Health. | **Blessing** `t_blessing` | 1 | rare | Gain 6 Guard, and 2 more for each **Hex** on the enemy (up to 10 more). | Gain 8 Guard, and 2 more for each **Hex** on the enemy (up to 12 more). |
-| The Pale Saint | **Lay Low**: **Reads you**. If you have 8 or more Guard when this card takes effect, you lose all your Guard. Then the enemy deals 11. | **Wystan Gets Up** `t_laylow` | 1 | legendary | Deal 6, and 1 more for each 2 Guard the enemy has (up to 12 more). | Deal 8, and 1 more for each 2 Guard the enemy has (up to 16 more). |
+| The Pale Saint | **Lay Low**: **Reads you**. If you have 8 or more Guard when this card takes effect, you lose all your Guard. Then the enemy deals 11. | **Velian Gets Up** `t_laylow` | 1 | legendary | Deal 6, and 1 more for each 2 Guard the enemy has (up to 12 more). | Deal 8, and 1 more for each 2 Guard the enemy has (up to 16 more). |
 | The Champion of the Lists | **First Lance**: **Wind-up**: next round the enemy plays **Second Lance**. Deals 8. | **First Lance** `t_lance1` | 1 | rare | Deal 6. Your first attack next round deals 6 more damage. | Deal 8. Your first attack next round deals 8 more damage. |
 | The Champion of the Lists | **Third Lance**: Deals 20. If you have no Guard left after this attack, you are **Weakened** next round. | **Ordgar’s Third Lance** `t_lance3` | 2 | legendary | Deal 12. From round 3 on, deal 22 instead. | Deal 14. From round 3 on, deal 26 instead. |
 | The Night Mother | **She Forbids**: Deals 3. You are **Winded** (next round you have 1 less Effort). | **She Forbids** `t_forbid` | 1 | legendary | **Once in a fight**. The enemy’s attacks deal no damage to you this round. | **Once in a fight**. The enemy’s attacks deal no damage to you this round. Draw 1 card. |
 | The Night Mother | **Brew**: 2 **Ill-Wished** are added to your discard pile for this fight. | **Brew** `t_brew` | 1 | rare | The enemy gains 2 **Hex** and 3 **Bleed**. | The enemy gains 3 **Hex** and 4 **Bleed**. |
 | The Ashen Host | **March**: Deals 2, and 2 more for each member of the band still standing. | **March** `t_march` | 1 | rare | Deal 4, and 2 more for each round gone by (up to 10 more). | Deal 6, and 2 more for each round gone by (up to 12 more). |
-| The Ashen Host | **Bury**: A **Dread** is added to your discard pile for this fight. If the enemy is at half Health or less, a second **Dread** is added. | **The Cellars of Sorrowstow** `t_bury` | 1 | legendary | Gain 0 Guard, and 5 more for each Burden in your hand (up to 25 more). | Gain 0 Guard, and 7 more for each Burden in your hand (up to 35 more). |
+| The Ashen Host | **Bury**: A **Dread** is added to your discard pile for this fight. If the enemy is at half Health or less, a second **Dread** is added. | **The Cellars of Meldar** `t_bury` | 1 | legendary | Gain 0 Guard, and 5 more for each Burden in your hand (up to 25 more). | Gain 0 Guard, and 7 more for each Burden in your hand (up to 35 more). |
 | The Hollow King | **Crownfall**: Deals 11, and 2 more for each **Burden** in your deck (up to 10 more). A Burden that is in your deck for this fight only does not count. | **Crownfall** `t_crownfall` | 2 | legendary | Deal 12, and 4 more for each Burden in your deck (up to 16 more). | Deal 15, and 4 more for each Burden in your deck (up to 20 more). |
 | The Hollow King | **Dread Decree**: **Reads you**. If you attack this round, a **Dread** is added to your discard pile for this fight, and you lose 1 Nerve. | **Dread Decree** `t_decree` | 1 | rare | The enemy gains 5 **Fear**. If you have a Dread in your hand, the enemy gains 11 **Fear** instead, and 1 Dread in your hand is set aside until the fight ends. | The enemy gains 7 **Fear**. If you have a Dread in your hand, the enemy gains 14 **Fear** instead, and 1 Dread in your hand is set aside until the fight ends. |
 | The Famine | **Gnaw**: Deals 5, and 1 more for each round gone by (up to 10 more). | **Gnaw** `t_gnaw` | 1 | rare | Deal 4. For the rest of the fight, each of the enemy’s attacks deals 1 less damage. | Deal 6. For the rest of the fight, each of the enemy’s attacks deals 1 less damage. |
@@ -3558,7 +3558,7 @@ Every signature beside the card the player can take from it. 138 trophies: 24 un
 | The Choir Below | **Drowned Verse**: **Wind-up**: next round the enemy plays **Second Verse**. Deals 7. This is a counted card, which makes **Brimstone** and **Chant** stronger. | **Drowned Verse** `t_cverse` | 1 | rare | **Litany**. Gain 6 Guard. Next round you draw 1 more card. | **Litany**. Gain 8 Guard. Next round you draw 2 more cards. |
 | The Pale Rider | **The Appointed Hour**: At the end of the round 7 rounds after this one, you lose 30 Health. Guard does not block this loss. | **The Appointed Hour** ◆ `t_hour` | 2 | mythic | **Once in a fight**. At the end of the round 3 rounds after this one, the enemy loses 40 Health. Guard and **Armour** do not reduce this loss. | **Once in a fight**. At the end of the round 3 rounds after this one, the enemy loses 55 Health. Guard and **Armour** do not reduce this loss. |
 | The Pale Rider | **The Sand Runs**: At the end of next round, you lose 10 Health. Guard does not block this loss. | **The Glass** `t_glass` | 1 | legendary | **Once in a fight**. Gain 1 Effort for each round gone by (up to 3). Draw 1 card. | **Once in a fight**. Gain 1 Effort for each round gone by (up to 4). Draw 2 cards. |
-| The Weeping Saint | **Tears**: **Reads you**. An **Ill-Wished** is added to your discard pile for this fight. If your attacks take Health from the enemy this round, the enemy deals 4, and Guard does not block this attack. | **Cyneburh’s Tears** ◆ `t_tears` | 1 | legendary | Gain 8 Guard. This round you cannot lose more than 8 Health. | Gain 10 Guard. This round you cannot lose more than 6 Health. |
+| The Weeping Saint | **Tears**: **Reads you**. An **Ill-Wished** is added to your discard pile for this fight. If your attacks take Health from the enemy this round, the enemy deals 4, and Guard does not block this attack. | **Ysmere’s Tears** ◆ `t_tears` | 1 | legendary | Gain 8 Guard. This round you cannot lose more than 8 Health. | Gain 10 Guard. This round you cannot lose more than 6 Health. |
 | The Weeping Saint | **Stone Hand**: Deals 9, and 1 more for every 2 Health you are missing (up to 6 more). | **Stone Hand** `t_stonehand` | 2 | rare | Deal 12, and 1 more for each 2 Health you are missing (up to 10 more). | Deal 15, and 1 more for each 2 Health you are missing (up to 12 more). |
 | The Black Pilgrimage | **Ten Thousand Feet**: Deals 4, and 2 more for each round gone by. | **Ten Thousand Feet** `t_press` | 1 | rare | Deal 3, and 2 more for each card you have already played this round (up to 10 more). | Deal 4, and 2 more for each card you have already played this round (up to 12 more). |
 | The Black Pilgrimage | **Trample**: Deals 10, and 2 more for each round gone by. | **Trample** `t_trample` | 2 | legendary | Deal 9 2 times. If the enemy has no Guard left after these attacks, deal 9 again. | Deal 11 2 times. If the enemy has no Guard left after these attacks, deal 11 again. |

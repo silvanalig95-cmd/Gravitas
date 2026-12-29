@@ -5,31 +5,31 @@
   "setting": "with square wall towers and crowded red roofs above the market, a striped tourney pavilion on the meadow outside, and dark forest behind, under a fresh blue morning sky with white clouds",
   "mood": "Everything is for sale here, and some of it is real. Bright morning light on wet fish and red tiles."
  },
- "site/ravengate": {
+ "site/ravorn": {
   "shot": "below",
   "subject": "the great north gate of a walled city, a tall gate tower of dark grey stone with a huge stone raven carved above its pointed arch, live ravens sitting along its battlements, a raised portcullis, and a stone bridge leading over a river to it",
   "setting": "with long snow-covered walls running off to either side, steep white roofs and one spire behind, and black pine forest beyond, under a deep blue winter dusk sky with a band of cold green",
   "mood": "Cold, orderly, and short of bread. Blue winter evening, and a few yellow windows above the wall."
  },
- "site/widowborough": {
+ "site/morvar": {
   "shot": "crowd",
   "subject": "a long row of beggars and widows in black and grey cloaks sitting close along the foot of a high city wall beside its gate, each holding out a wooden bowl, and one man on crutches in a patched red cloak standing over them",
   "setting": "with the twin-towered gate half open, wet roofs and a church tower above the wall, and a very wide grey river behind the city, under a low slate-grey sky with steady rain",
   "mood": "Four hundred men short, and the beggars are organised. Grey rain on wet stone and many held-out bowls."
  },
- "site/greymouth": {
+ "site/thessane": {
   "shot": "place",
   "subject": "a walled cathedral city on a flat plain, with an immense grey cathedral of two tall towers and a spire rising far above its walls and roofs, a bishop's palace with a square keep beside it, and before the walls a wide burial ground crowded with stone crosses",
   "setting": "with a stone bridge over a slow river at the gate and ploughed land all round, under a high silver-grey sky with shafts of sun between the clouds",
   "mood": "The church rules here, and sells a grave as readily as a pardon. Silver light on grey stone."
  },
- "site/stagbridge": {
+ "site/dorvel": {
   "shot": "place",
   "subject": "a long stone bridge of many arches leading straight to the shut gate of a great walled city, with a gilded stag standing on the gate tower, and above the walls a king's castle of pale stone and a tall square bell tower with one huge bell hanging in its open top",
   "setting": "on a broad river among harvested fields, with two more bridges farther down and long banners on the castle, under a clear autumn afternoon sky of deep blue with long white cloud",
   "mood": "The king's own city: proud, guarded, and shut to strangers. Strong low sun on pale stone and gold."
  },
- "site/lychbridge": {
+ "site/valosse": {
   "shot": "through",
   "subject": "the great guildhall of a merchant city, a tall building of red brick and pale stone with a long row of high windows, a stepped gable and a slender belfry, standing across a paved square where a few merchants in long furred gowns of black and dark red talk in pairs",
   "setting": "seen from inside the dark vaulted arch of the city gate, with the teeth of its raised portcullis across the top, under a mild pale gold morning sky with thin cloud",
@@ -41,13 +41,13 @@
   "setting": "with ripe wheat growing right up to the city ditch, a stone bridge before the gate, and silent bell towers above the wall, under a hot still summer sky of hard blue with white haze",
   "mood": "The gate that let a saint in, and a city no priest may now serve. Hot bright light, and no bells."
  },
- "site/kettlehaven": {
+ "site/marvane": {
   "shot": "place",
   "subject": "the land gate of a walled port city shut fast and braced with great timbers, a barricade of carts and thorn bushes across the road before it, a red cross daubed on the gate, and columns of black smoke rising from inside the walls",
   "setting": "with the masts and furled sails of ships standing beyond the roofs where the river meets the sea, and dark forest at either side, under a sickly yellow-green evening sky with low brown cloud",
   "mood": "Fever in the port: shut from the land, still open to ships. Sour yellow light and black smoke."
  },
- "site/hollowbridge": {
+ "site/vesmar": {
   "shot": "below",
   "subject": "a high stone bridge of three tall arches lined with crooked half-timbered houses, joining the two halves of a walled city across a cold river, with watch-fires burning in iron baskets on the wall towers at either end",
   "setting": "seen from the river bank beneath, with the masts of a small harbour beyond the arches and a red glow of burning heath far off inland, under a dusk sky of dark blue and smoky orange",

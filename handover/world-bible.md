@@ -26,7 +26,7 @@
 ## 3. The bible in short
 
 1. The land is getting worse in several ways at once, and nobody knows why. Six troubles reach everywhere: hunger, cold, the dead, want of pay and law, sickness, and old things on the roads.
-2. Each realm has its own trouble. Sorrowric has sold its tolls and courts. The League has a fever that it denies and debts that nobody pays. Yarrowmark has the winter, and garrisons whose men are walking away. Aldricmark has a boy king and a burnt county. Brockmere is under interdict and its dead walk. The See fights heresy and sells pardons. The Barrow Realm is ruled by a dead earl who collects rent. The Reaver Coast’s host is coming apart, each captain taking land for himself.
+2. Each realm has its own trouble. Sevar has sold its tolls and courts. The League has a fever that it denies and debts that nobody pays. Varsk has the winter, and garrisons whose men are walking away. Aldricmark has a boy king and a burnt county. Hendreth is under interdict and its dead walk. The See fights heresy and sells pardons. The Barrow Realm is ruled by a dead earl who collects rent. The Reaver Coast’s host is coming apart, each captain taking land for himself.
 3. Each kind of land has its trouble too: old roads where whoever has a chain takes the toll, pilgrim roads where the shrines sell and a saint now and then gets up, battlefields where nobody was buried, mines under water, halls with the roof in.
 4. Nineteen speakers explain the decline (each court, the See, the New Words, the Council, soldiers, farmers, miners, witchfinders, old people, and others). Each explains its own corner, something speaks against each, and several pairs cannot both be true. The book never says who is right.
 5. The world is called *the land* throughout, so that a name can be set in one place. Ten names are on offer in the last section.
@@ -75,7 +75,7 @@ How it was checked: a script took everything the four files export before and af
 - Keep evidence and invention apart. The map’s names were dealt by a generator. The persons and past events were invented for the bible, and are fixed only because cards now refer to them.
 - The catalogue under `design/` is partly stale. The build is the truth.
 - Names in the data use the typographic apostrophe (’). Match with that.
-- Sorrow Ferry (807) is a ferry in the data. Do not call it the ford.
+- Sevar Ferry (807) is a ferry in the data. Do not call it the ford.
 - Never state a distance by hand. Use `World.route(G, a, b).days`.
 - A boss that can be met in several lands needs a line that is true in all of them. Check its seats in `play/game/MAP.md` before naming a place in its line.
 - `check-wording.js` does not read flavour lines. Nothing but a reader catches a bad one.

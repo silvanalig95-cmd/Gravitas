@@ -27,7 +27,7 @@ window.draw = async function (which) {
   const cv = document.createElement('canvas'); cv.width = mw + LEG; cv.height = mh + TOP; document.body.appendChild(cv); const g = cv.getContext('2d');
   g.fillStyle = '#0d1014'; g.fillRect(0, 0, cv.width, cv.height);
   const X = x => (x - x0 + 0.5) * S, Y = y => (y - y0 + 0.5) * S + TOP;
-  const HUE = ['#338ced', '#e24d8b', '#e76624', '#00a888', '#d28e05', '#9887ef', '#0aac23', '#eb6263'];   // Sorrowric, Marrowric, Yarrowmark, Aldricmark, Brockmere, Greymouth, Barrow Realm, Reaver Coast
+  const HUE = ['#338ced', '#e24d8b', '#e76624', '#00a888', '#d28e05', '#9887ef', '#0aac23', '#eb6263'];   // Sevar, Marrowric, Varsk, Aldricmark, Hendreth, Thessane, Barrow Realm, Reaver Coast
   const rgb = hx => [1, 3, 5].map(i => parseInt(hx.slice(i, i + 2), 16));
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
   const DARK = [20, 23, 27], NOBODY = [58, 58, 56], ICEC = [92, 104, 114], LAKE = [26, 40, 54];
