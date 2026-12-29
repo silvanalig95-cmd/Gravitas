@@ -7912,6 +7912,58 @@
       ],
       "saved": "png"
     },
+    "card/f-from-the-trees": {
+      "seed": 4110196375,
+      "prompt": "dark_fantasy_illustration A low view from the ground, looking steeply up at a wiry young woman with a thick brown plait, in a moss-green hood and a patched brown leather jerkin, standing in the fork of an old oak high above us with a short bow at full draw, aiming down past us, among the heavy branches of the oak, with a green-gold evening sky bright through the leaves. It stands high above the eye and rises through the middle of the image. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple. Still and sure: the arrow is already chosen. Low green-gold light through leaves. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a wiry young woman with a thick brown plait, in a moss-green hood and a patched brown leather jerkin, standing in the fork of an old oak high above us with a short bow at full draw, aiming down past us",
+      "setting": "among the heavy branches of the oak, with a green-gold evening sky bright through the leaves",
+      "mood": "Still and sure: the arrow is already chosen. Low green-gold light through leaves.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "below",
+      "for": "card/f-from-the-trees",
+      "painted": "2026-12-29T14:23:03Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/f-go-for-the-eyes": {
       "seed": 2099034740,
       "prompt": "dark_fantasy_illustration A view from the side, out in open country, of a big black raven with a heavy curved beak and shaggy throat feathers flying straight toward us, its wings spread wide and its claws stretched out before it, its beak open, over bare winter fields, under a low storm-grey sky with a yellow break at the horizon. It is seen whole in the middle of the image, at the one instant that matters. It is the sharpest and brightest thing in the image; the country around it is wild and empty, dimmer and simpler. Sudden and spiteful: black wings in the face. Hard storm light behind spread feathers. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
