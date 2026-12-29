@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-curse.json, where that file has one, and take their people, things and places from it.",
+  "card/seencoming": {
+    "shot": "deed",
+    "who": "two",
+    "light": "low sun",
+    "subject": "an old marsh woman, small and bent, in a white linen headcloth and a dark olive wool gown, her crooked blackthorn stick already levelled at arm's length, and six paces before her a big man in a rust-red coat stopped in the middle of a stride, his axe not yet lifted from his shoulder",
+    "setting": "on a dyke road between reed beds, in low golden afternoon sun",
+    "mood": "She had the words ready before he moved. Low golden light, and a man stopped short."
+  },
+  "card/avert": {
+    "shot": "person",
+    "who": "one",
+    "light": "overcast",
+    "subject": "an old village woman in a white linen headcloth tied under her chin and a dark olive wool gown, turned half away with her shoulder up and her chin tucked in, one arm thrust out behind her making the old sign against ill luck with the first and last fingers stretched like horns",
+    "setting": "at a village well, with the dim shape of a tall man in black standing at the end of the lane, under a flat grey sky",
+    "mood": "Quick, old and half believed: it has stopped worse. Flat grey daylight on a white headcloth."
+  },
+  "card/oldacquaintance": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "an old woman's thin brown hand holding up a notched hazel stick, her thumb on the last of a long row of small cuts",
+    "setting": "over a rough table in a dark hut, in the light of one tallow candle",
+    "mood": "She knows its habits, and that is most of a curse. One small flame and a row of notches."
+  },
+  "card/hangingcurse": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "dusk",
+    "subject": "a small black bundle of feathers and twigs bound with red wool cord, hanging quite still on a long thread from the lintel of a low timber house, just above the height of a head",
+    "setting": "over the worn step of a shut door in a village lane, under a dull red dusk sky",
+    "mood": "Said once, and left in the air over him. Dull red dusk and one black thing that does not swing."
+  },
+  "card/passiton": {
+    "shot": "close",
+    "who": "two",
+    "light": "fog",
+    "subject": "a bent old woman in a white linen headcloth and a patched shawl holding out a knotted grey rag bundle at arm's length towards a big man in a rust-red coat, who has already put out his open palm for it without thinking",
+    "setting": "at a crossroads on the heath, in low white mist with a dead thorn tree behind",
+    "mood": "It was never hers to begin with, and now it is his. Low white mist and a grey bundle."
+  },
+  "card/dregs": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "window",
+    "subject": "a wooden cup tipped on its side on a table, empty, with a small black clot of leaves and grit spilled out of it in the rough shape of an eye",
+    "setting": "on a scrubbed plank table under a small window, in thin cold daylight",
+    "mood": "What was left in the cup was always going to be there. Thin cold light on black dregs."
+  },
+  "card/looktoolong": {
+    "shot": "back",
+    "who": "one",
+    "light": "night",
+    "subject": "a crone seen from behind, a small bent old woman in a white linen headcloth and a patched shawl, leaning on her crooked blackthorn stick at the edge of a black marsh pool, and in the still water before her, where her own reflection ought to be, two pale points like eyes",
+    "setting": "among tall reeds, under a night sky with a thin moon",
+    "mood": "It looked back, which the old women said it would. Thin moonlight on black water."
+  },
+  "card/lullaby": {
+    "shot": "close",
+    "who": "two",
+    "light": "fire",
+    "subject": "a very tall gaunt woman in a long black mantle stitched from many dark cloths and a black veil, sitting at a spinning wheel that turns with no thread on it, her head bent as if humming, and before her a big man in a rust-red coat asleep on his feet with his arms hanging",
+    "setting": "in a low dark room, lit by one tallow candle on the floor between them",
+    "mood": "Soft, slow and not to be listened to: nobody spins after dark, and she hums it anyway. One low flame."
+  }
+}

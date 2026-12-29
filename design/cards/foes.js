@@ -54,7 +54,7 @@ w('guard', 'Guard', 'status', 'Your Guard is spent before your Health, blow by b
   'Its Guard stands from the moment the card is shown, so you play into it.', '[\'guard\', n] at the top of an enemy card’s fx is run when the card is shown. Inside an `if` it would come too late.');
 w('armour', 'Armour', 'nature', 'Each of your blows loses its Armour before it lands. Hex, Bleed and anything doomed do not.',
   'Printed on the enemy. You have none: your mail is Guard at the start of the round.', '`armour` on the enemy. No card can raise it for a round.');
-w('counter', 'Counter', 'word', 'While a card showing Counter N is on the table, each card of yours that strikes the enemy costs you N Health, at once. Guard does not stop it.',
+w('counter', 'Counter', 'word', 'While a card showing Counter N is on the table, each hit of yours on the enemy costs you N Health, at once: a card that hits three times costs it three times. Guard does not stop it.',
   'Shown on a guard or stance card. Two Counters add.', '`counter: n` on the card.', { n: { early: 2, mid: 4 } });
 w('weakened', 'Weakened', 'status', 'While you are Weakened, each blow you strike deals 6 less.',
   'A Weakened enemy’s blows each deal 6 less, and more by half your Wits.', '[\'weak\', 2] on an enemy card weakens your next round: the count includes the round it is played in.', { n: { you: 6, foe: 6 }, note: 'Heavy on both sides: by the blow, so three small attacks lose 18 and one great blow loses 6. An enemy’s card that weakens you is worth about a round of your attacks. Use it on one card in a deck, never two.' });

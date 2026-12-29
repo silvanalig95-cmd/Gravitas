@@ -66,6 +66,7 @@ const GLOSSARY = {
   steel: { name: 'Steel', text: 'When you play this card, you may spend 1 Nerve to also get the effect written after the word Steel.' },
   'once in a fight': { name: 'Once in a fight', text: 'After you play this card, it is set aside until the fight ends. It is back in your deck for the next fight.' },
   'used up': { name: 'Used up', text: 'When you play this card, it is removed from your deck for the rest of the run.' },
+  lasting: { name: 'Lasting', icon: 'card', colour: 'bronze', text: 'When you play this card, it stays in play. It does not go to your discard pile. What the card does happens at the start of each round after the round in which you played it, unless the card names another moment. The card says what makes it leave play. A card that leaves play goes to your discard pile, or is set aside until the fight ends if it is Once in a fight. Your cards in play are listed beside your character.' },   // expansion 1
   'begins in hand': { name: 'Begins in hand', text: 'This card is in your first hand of every fight. It takes the place of one card you would have drawn.' },
   bound: { name: 'Bound', text: 'This card is in your deck because of a piece of gear, a follower, or a trait. If you lose that, the card leaves your deck with it.' },
   heavy: { name: 'Heavy', text: 'A card is Heavy if you pay 2 or more Effort for it.' },

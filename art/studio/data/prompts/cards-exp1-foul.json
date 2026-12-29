@@ -1,0 +1,59 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-foul.json, where that file has one, and take their people, things and places from it.",
+  "card/shank": {
+    "shot": "back",
+    "who": "two",
+    "light": "fog",
+    "subject": "a small crouching man in a brown hood seen from behind, bent low with a short knife held close at his side and its point forward, and one pace before him a stout watchman in a grey cloak with both arms lifted in a yawn",
+    "setting": "in a narrow town lane, in thick yellow fog",
+    "mood": "Quick, low, and more often than is polite. Yellow fog in a narrow lane."
+  },
+  "card/spiteye": {
+    "shot": "close",
+    "who": "two",
+    "light": "storm",
+    "subject": "a ragged man in a brown hood with a split lip, his head thrust forward and his cheeks blown out in the act of spitting red, and an arm's length before him a tall man in a grey mail shirt jerking his head aside with one forearm thrown up over his eyes",
+    "setting": "in a wet inn yard, in slanting rain under a storm-grey sky",
+    "mood": "Blood carries further than plain spit. Slanting rain and a storm-grey sky."
+  },
+  "card/slowpoison": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "window",
+    "subject": "a thin hand in a brown sleeve tipping a few grey grains from a twist of cloth into a pewter cup of dark ale, one of a pair on a table",
+    "setting": "on a tavern table by a small window, in a shaft of pale dusty daylight",
+    "mood": "Sold as rat-bane. The rats are not consulted. Pale dusty light on pewter."
+  },
+  "card/hisproblem": {
+    "shot": "deed",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a brisk thin man in a brown hood walking away with nothing in his fists, and three paces behind him a tall knight in grey plate left standing with a heavy dripping sack held out in both arms, looking down at it",
+    "setting": "on a town quay beside coiled ropes and nets, under a flat grey sky",
+    "mood": "Handed over, with thanks, and no longer his. Flat grey light on a wet quay."
+  },
+  "card/takeshield": {
+    "shot": "pair",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a lean thief in a brown hood running off bent low under a big round shield held over his back, and ten paces behind him a broad man in a blue coat standing with his bare left arm still held out before him, staring at it",
+    "setting": "in a market square, in low amber evening sun with long shadows",
+    "mood": "It was only his while he was holding it. Low amber sun and long shadows."
+  },
+  "card/asheruns": {
+    "shot": "back",
+    "who": "two",
+    "light": "dusk",
+    "subject": "a footpad in a brown hood seen from behind with one arm held far back, a short heavy cudgel in his fist ready to throw, and twenty paces down the lane the small back of a man in a pale shirt running away",
+    "setting": "down a town lane between leaning houses, under a deep red dusk sky",
+    "mood": "The back is the largest part of a man. Deep red dusk at the end of a lane."
+  },
+  "card/onemoretrick": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "a tall thin man in a long black coat and a wide-brimmed black hat, smiling with his lips shut, holding up between gloved finger and thumb one small iron key, his other fist hidden behind his back",
+    "setting": "before a gallows post with three empty nooses and a fourth rope coiled ready on the ground, lit by a brazier at one side",
+    "mood": "He hanged three and charged for four, and he is not finished. Brazier light under a black hat."
+  }
+}

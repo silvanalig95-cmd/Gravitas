@@ -185,6 +185,9 @@ function mount(el, S, opts) {
     if (a === 'me') {
       // the count your Litany cards go by: first in the row, whenever your deck holds a Litany card
       if (usesLitany()) { add('litany', '', `Litany cards played: <b>${v.litany == null ? V.litany : v.litany}</b>`, `Litany: <b>${v.litany == null ? V.litany : v.litany}</b>`, { h: 'Litany', i: 'litany', k: `${plural(V.litany, 'Litany card')} played in this fight`, t: [G('litany'), P.litany2 ? 'Each Litany card you play counts twice in this fight.' : null] }); out[out.length - 1].cls = 'gv-lit'; }
+      // expansion 1 (added lines): your cards in play (Lasting), then what a card you played makes hold for this round, the next round or this fight. Early in the row, so that a full row folds other plates first
+      for (const c of F.inPlay || []) add('card', 'good', `In play: <b>${K.esc(X.def(c).name)}</b>`, null, { card: c.id, up: !!c.up, t: c.since ? `In play since round ${c.since}.` : 'In play since this fight began.' });   // the card beside it explains Lasting
+      for (const e of F.standing || []) if (!e.round || e.round >= F.round) add('card', '', `${!e.round ? 'For this fight' : e.round > F.round ? 'Next round' : 'This round'}: <b>${K.esc(X.def(e).name)}</b>`, null, { card: e.id, up: !!e.up, t: !e.round ? 'You played this card. What it says holds until this fight ends.' : e.round > F.round ? 'You played this card. What it says about next round is still to come.' : 'You played this card. What it says holds until this round ends.' });
       // what lies on you
       if (v.hex) add('hex', 'bad', `Hex on you: ${bad(v.hex)}`, null, { h: 'Hex on you', i: 'hex', t: [`You lose ${v.hex} Health when this round ends. Then the Hex on you goes down by 1.`, G('hex')] });
       if (v.bleed) add('bleed', 'bad', `Bleed on you: ${bad(v.bleed)}`, null, { h: 'Bleed on you', i: 'bleed', t: [`The next time you play a card that attacks, you first lose ${v.bleed} Health.`, G('bleed')] });

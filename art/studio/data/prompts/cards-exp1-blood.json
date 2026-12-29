@@ -1,0 +1,59 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-blood.json, where that file has one, and take their people, things and places from it.",
+  "card/tasteofiron": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "a gaunt man in a torn grey linen shirt, seen from the side, wiping his split lip with the back of his wrist and already stepping forward, a short sword coming up in his other fist, red on his teeth",
+    "setting": "in a muddy lane between wattle fences, in hard rain under a storm-black sky",
+    "mood": "His own, mostly, and it has woken him up. Hard rain and one red mouth."
+  },
+  "card/bareteeth": {
+    "shot": "below",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a gaunt barefoot penitent in a coarse brown sackcloth robe standing over us with his back against a stone cross, his forearms wound in bloodstained linen and held up before him, his lips pulled back from his teeth",
+    "setting": "on a churchyard mound, against a deep red dusk sky",
+    "mood": "Little left to guard, and he guards it like a dog. A deep red sky behind a dark cross."
+  },
+  "card/secondeffort": {
+    "shot": "deed",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a big bare-armed man in a brown leather jerkin hauling a heavy sledgehammer back up out of the mud for a second swing, his knuckles split and red, his head down between his shoulders",
+    "setting": "before a splintered oak door in a stone wall, under a flat leaden sky",
+    "mood": "The first swing was strength. This one is spite. Flat leaden light on a broken door."
+  },
+  "card/writeinred": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a bleeding forefinger dragging one long red stroke down a lime-washed wall, beside four older strokes that have dried brown",
+    "setting": "on the wall of a bare cell, in the light of one tallow candle on the floor",
+    "mood": "An older kind of reckoning, kept in the one colour that does not fade. Candlelight on a white wall."
+  },
+  "card/runhot": {
+    "shot": "person",
+    "who": "one",
+    "light": "snow",
+    "subject": "a bare-chested man with a shaved head and old white scars on his ribs, his skin flushed dark red and steam rising off his shoulders into the freezing air, breathing hard through his teeth, a short sword held low in one fist",
+    "setting": "in a snow-covered yard, with a dark timber wall behind him and his white breath hanging",
+    "mood": "Burning himself for fuel: he could stop whenever he liked. Steam and snow, and one hot red shape."
+  },
+  "card/lickwounds": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a hunched man in a coarse brown sackcloth robe pulled down to his waist, sitting by a fire and holding a wet cloth to a long cut on his own forearm, a bowl of red water beside him",
+    "setting": "under a rock overhang at night, with a small fire of sticks before him and darkness beyond",
+    "mood": "Not a cure: only less of it on the outside. A small fire under a dark rock."
+  },
+  "card/bloodforblood": {
+    "shot": "back",
+    "who": "one",
+    "light": "window",
+    "subject": "a tall prior in a black habit seen from behind, the habit dropped to his waist and his bare back ruled with rows of old white scars as even as a tally, a knotted scourge hanging from his fist",
+    "setting": "before a bare stone altar in a cold priory chapel, with rows of empty stalls dim along the walls, in grey daylight from a high narrow window",
+    "mood": "Exact and terrible: what it cost them, he has paid himself, stroke for stroke. Cold grey window light."
+  }
+}

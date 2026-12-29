@@ -1,0 +1,27 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-mythic.json, where that file has one, and take their people, things and places from it.",
+  "card/crownunderhill": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a dead king sitting upright at the head of a long laid table, in a rotted purple mantle, his head bowed under a heavy gold crown that is a little too large and has slipped down to his brow, dust thick on everything but the crown",
+    "setting": "in the low chalk chamber of a barrow, lit by one oil lamp that nobody trimmed",
+    "mood": "Lent to nobody, and worn all the same. One lamp on old gold and white chalk."
+  },
+  "card/marrowstone": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "overcast",
+    "subject": "a mason's broad scarred hand holding out a small squared block of pale stone with a fresh chisel mark on one side, the stone a little too small for any course of the wall behind",
+    "setting": "before a long grey fortress wall built of such blocks, under a flat grey sky",
+    "mood": "Cut early, for somebody who is still walking about. Flat grey light on pale stone."
+  },
+  "card/taxseal": {
+    "shot": "person",
+    "who": "one",
+    "light": "window",
+    "subject": "a stout toll keeper in a fur-trimmed brown gown and a rolled cloth hat, holding out towards us on his open palm a heavy round brass seal stamp with a wooden handle, his eyes on the way out",
+    "setting": "at a counting table strewn with coins in a toll house, in grey daylight from the open door",
+    "mood": "All of the farmer that is here, and he would rather you had it. Grey daylight on brass."
+  }
+}

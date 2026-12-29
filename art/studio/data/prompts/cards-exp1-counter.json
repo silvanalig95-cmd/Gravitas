@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-counter.json, where that file has one, and take their people, things and places from it.",
+  "card/coverup": {
+    "shot": "above",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a crouching man in a grey mail shirt made small under a big round shield held flat over his head and shoulders, only his boots and the hem of his blue coat showing beneath its rim, and a scatter of spent arrows standing in the turf all round him",
+    "setting": "on trampled grass seen from straight overhead, in flat grey daylight",
+    "mood": "Count what is coming, and be smaller than that. Flat grey light on a round shield."
+  },
+  "card/holdthemoff": {
+    "shot": "back",
+    "who": "many",
+    "light": "low sun",
+    "subject": "a hedge of levelled ash spears seen from behind the men who hold them, a row of broad backs in dark red quilted coats shoulder to shoulder, and before the points a line of dim riders reining in short",
+    "setting": "on a stubble field, in low amber evening sun with long shadows",
+    "mood": "Somebody else's spear makes a fine fence. Low amber sun beyond a row of dark backs."
+  },
+  "card/shieldwall": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "fog",
+    "subject": "a line of garrison men in grey mail and dull blue coats standing shoulder to shoulder in a gateway, their tall shields overlapped rim over rim into one unbroken wall, only iron hats and eyes above it",
+    "setting": "under the stone arch of a fort gate, in thick grey fog",
+    "mood": "Shut, like a door: nothing comes through while it holds. Grey fog and one wall of shields."
+  },
+  "card/shieldstogether": {
+    "shot": "close",
+    "who": "two",
+    "light": "snow",
+    "subject": "two men side by side seen from the front, a grey-bearded one in a mail shirt and a young one in a dark red quilted coat, each scowling away from the other, their round shields pressed together with one rim laid over the other",
+    "setting": "in a snow-covered fort yard, with falling snow and a dark palisade behind",
+    "mood": "Rim over rim: nobody has to like his neighbour. Falling snow on painted wood."
+  },
+  "card/standsworn": {
+    "shot": "deed",
+    "who": "one",
+    "light": "night",
+    "subject": "a sworn knight in worn mail and a white surcoat standing upright and square before a shut postern gate, his long shield grounded before him and both gauntlets resting on its top edge",
+    "setting": "under a castle wall at night, in the light of one torch in a bracket, with a thin moon above the battlements",
+    "mood": "The post is the oath, and he is on it. One torch and a thin moon."
+  },
+  "card/turnedge": {
+    "shot": "close",
+    "who": "two",
+    "light": "clear",
+    "subject": "a round shield with a domed iron boss held out firm on a mail-clad arm, and a pace beyond it a big man in a brown coat reeling back and shaking his empty right fist, his sword dropped in the grass",
+    "setting": "on a sunlit village green, under a bright clear blue sky with small clouds",
+    "mood": "He hit the boss of the shield, and his wrist learned something. Bright noon light on iron."
+  },
+  "card/shieldfirst": {
+    "shot": "deed",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a digging man, broad and bearded, in a chain-mail shirt and a brown hood, driving the pointed foot of a tall shield into the turf with his whole weight on its top edge, a spade standing in a fresh bank of earth beside him",
+    "setting": "on a low earth rampart with tents behind, under a cold pink dawn sky",
+    "mood": "Dig first, and decide afterwards what is being defended. Cold pink dawn on fresh earth."
+  },
+  "card/neverfirst": {
+    "shot": "person",
+    "who": "one",
+    "light": "window",
+    "subject": "an old judge in a long black gown and a white coif sitting upright with a sheathed longsword lying on his lap, his open palm resting on the scabbard, looking straight ahead and waiting",
+    "setting": "on a carved oak bench in a bare court hall, in cold daylight from a tall window at one side",
+    "mood": "Patient and exact: he never struck first, and was very rarely second. Cold window light on a black gown."
+  }
+}

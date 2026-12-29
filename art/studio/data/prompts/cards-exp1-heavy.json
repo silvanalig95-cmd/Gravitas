@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-heavy.json, where that file has one, and take their people, things and places from it.",
+  "card/shoulderthrough": {
+    "shot": "back",
+    "who": "many",
+    "light": "window",
+    "subject": "a charging smith seen from behind, a broad man in a brown leather apron with his head down and one shoulder forward, running at a low stone doorway in which two men in grey quilted coats are crowded side by side, both leaning back with their arms thrown up",
+    "setting": "inside a dim guardroom, with pale daylight in the doorway behind the two",
+    "mood": "Blunt and simple: two of them in one doorway, and he aims for the doorway. Pale daylight beyond a dark back."
+  },
+  "card/putback": {
+    "shot": "deed",
+    "who": "one",
+    "light": "storm",
+    "subject": "a straining woodcutter, a big man in a grey-brown wool hood and a sheepskin coat seen from the side at the end of a swing, his long axe with a broad dark iron head carried right round behind him, his body twisted far over his front leg, and a split oak post flying apart before him",
+    "setting": "in a clearing of stumps, in driving rain under a black storm sky",
+    "mood": "All of him in it, and more than is wise: something tears, and he keeps swinging. Rain and black cloud."
+  },
+  "card/raisedaxe": {
+    "shot": "below",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a woodcutter standing quite still, a big man in a grey-brown wool hood and a sheepskin coat, his long axe held straight up over his head at the full stretch of both arms, its broad dark iron head black against the light",
+    "setting": "on a bare rise among tree stumps, against a cold pale yellow dawn sky with one long bar of cloud",
+    "mood": "Held, and held: easier to keep it up there than to lift it twice. A black axe on a yellow dawn."
+  },
+  "card/spitblood": {
+    "shot": "close",
+    "who": "one",
+    "light": "snow",
+    "subject": "a headsman getting up off one knee, a very tall heavy man in a close dark red hood with two eyeholes and a long black leather coat, pushing himself up from the snow with one gloved fist, a small spatter of red on the white before him",
+    "setting": "in a trodden snowy yard before a timber gate, under a low grey winter sky",
+    "mood": "Hurt, and getting up anyway. Red on white snow under a grey sky."
+  },
+  "card/bonebreaker": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "overcast",
+    "subject": "a ring of yard men in grey wool hoods all gone quite still and turned one way, and in the middle of the ring a broad smith in a brown leather apron lowering a long-handled sledgehammer, with a man in a rust-red coat sitting in the mud before him and holding one forearm to his chest",
+    "setting": "in the muddy yard of a fort, under a flat leaden sky",
+    "mood": "Everybody in the yard heard it go. Flat grey light, and nobody moving."
+  },
+  "card/savestrength": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "a big garrison man in a patched grey wool cloak sitting on an upturned bucket with his eyes shut and his arms folded, a long axe leaning against the wall beside him",
+    "setting": "under the stone arch of a fort gate, beside a small brazier of red coals in the blue dark",
+    "mood": "Rationed, like everything else here: not one breath spent that need not be. Red coals in a cold gateway."
+  },
+  "card/stagger": {
+    "shot": "deed",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a beaten knight swaying on wide-set feet, in dented grey plate armour, with his empty gauntlets hanging and his helmeted head sunk forward, and four paces from him a very tall heavy man in a close dark red hood and a long black leather coat, standing easy with a long broad sword resting on his shoulder",
+    "setting": "on a trampled green before a churchyard wall, in low amber evening sun",
+    "mood": "He is still standing. He has not been told yet. Low amber sun, and a long pause."
+  },
+  "card/championspace": {
+    "shot": "pair",
+    "who": "two",
+    "light": "clear",
+    "subject": "a huge knight in plain grey plate armour and a faded blue surcoat walking towards us at an even pace down a lane of trampled grass, a longsword carried upright before him, and far beyond him at the end of the lane a small dark knight standing and waiting",
+    "setting": "between the long wooden rails of a tilting ground hung with faded banners, under a bright clear blue sky",
+    "mood": "Unhurried and certain: he walks to his fights, and they wait for him. Bright noon light on grey steel."
+  }
+}

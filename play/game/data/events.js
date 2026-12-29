@@ -1385,6 +1385,68 @@ const COMPANY_2 = [
 ];
 EVENTS.push(...COMPANY_2);
 
+// =====================================================================================================================
+// EXPANSION 1 (design/cards/expansion-1.md). Events that hand out cards of the expansion by name: the three mythics, which nothing
+// else offers, and two legendary cards that belong to no school. Added lines only: the lists above are as they were.
+// =====================================================================================================================
+const EXP1_EVENTS = [
+  { id: 'the-sleeper-in-the-chalk', group: 'unknown', name: 'The Sleeper in the Chalk', fits: ['ruin', 'under', 'uncanny'], depth: 'late', tier: 4, who: null, art: null,
+    line: 'A barrow door stands open, and a lamp burns inside that nobody trimmed.',
+    hint: 'The King Under the Hill lends gold. Something else lies there that he does not lend.',
+    behind: 'Take the gold: 25 coin and a Debt. Or take the crown: The Crown Under the Hill joins your deck, and a Dread with it. Or leave.',
+    text: 'A barrow door stands open, and a lamp burns inside that nobody trimmed. A table is laid, with a purse on it. The sleeper at its head wears a crown, and has not moved since the chalk was cut.',
+    options: [
+      { label: 'Take the gold he lends', hint: '**Coin** [+25]\n**Debt** in your deck [+1!]', fx: [['coin', 25], ['burden', 'debt', 1]], text: 'The purse is heavy and the coin is old. Somewhere a tally is cut.' },
+      { label: 'Take the crown from his head', hint: '**The Crown Under the Hill** in your deck [+1!]\n**Dread** in your deck [+1!]', fx: [['card', 'crownunderhill'], ['burden', 'dread', 1]], text: 'He does not wake. All the way out you walk as somebody walks who has been seen.' },
+      { label: 'Leave the lamp burning', fx: [], text: 'You pull the door to. It was not shut when you came, and it is not shut now.' },
+    ], from: null },
+
+  { id: 'a-stone-for-the-wall', group: 'unknown', name: 'A Stone for the Wall', fits: ['hold', 'war'], depth: 'mid', tier: 4, who: null, art: null,
+    line: 'Masons on the wall walk, cutting stones for men who are not dead yet.',
+    hint: 'An unpaid garrison counts its dead in stones. One stone is spare.',
+    behind: 'Carry a stone up: lose 3 Health, and The Marrowall Stone joins your deck. Or pay 6 coin for a name to be cut: 1 Guilt is removed. Or walk on.',
+    text: 'Masons on the wall walk, cutting stones for men who are not dead yet. The pay stopped at Marrowall and the wall did not. The foreman looks at you, then at the stone he has just finished.',
+    options: [
+      { label: 'Carry a stone up for him', hint: '**Health** [-3]\n**The Marrowall Stone** in your deck [+1!]', fx: [['body', -3], ['card', 'marrowstone']], text: 'You set it in the course. He hands you back a smaller one, cut early, and does not say whose.' },
+      { label: 'Pay for a name to be cut', hint: '**Coin** [-6]\n**Guilt** in your deck [-1!]', need: { coin: 6, burden: 'guilt' }, fx: [['coin', -6], ['mend', 'guilt', 1]], text: 'He cuts it small and deep. It is a name you had been carrying.' },
+      { label: 'Walk on under the wall', fx: [], text: 'The chisels keep time behind you for a long way.' },
+    ], from: null },
+
+  { id: 'the-keepers-seal', group: 'unknown', name: 'The Keeper’s Seal', fits: ['town', 'water'], depth: 'mid', tier: 4, who: null, art: null,
+    line: 'A toll house with the bar down, and nobody at it but the keeper.',
+    hint: 'A toll keeper would give a great deal to be let go. What he has to give is the seal.',
+    behind: 'Let him go and take the seal: The Tax Farmer’s Seal joins your deck. Or take his strongbox: 14 coin and a Guilt. Or pay the toll of 3 coin.',
+    text: 'A toll house with the bar down, and nobody at it but the keeper. His men went for their pay and did not come back. He puts the seal on the table between you. Flaven farms this road, and the seal is all of Flaven that is here.',
+    options: [
+      { label: 'Take the seal and let him go', hint: '**The Tax Farmer’s Seal** in your deck [+1!]', fx: [['card', 'taxseal']], text: 'He is out of the back door before you have picked it up. The road is yours to tax, and everybody on it knows.' },
+      { label: 'Take the strongbox', hint: '**Coin** [+14]\n**Guilt** in your deck [+1!]', fx: [['coin', 14], ['burden', 'guilt', 1]], text: 'It is mostly clipped pennies. He watches you count them.' },
+      { label: 'Pay the toll and pass', hint: '**Coin** [-3]', need: { coin: 3 }, fx: [['coin', -3]], text: 'He writes it down. He is the last on this road who does.' },
+    ], from: null },
+
+  { id: 'the-ice-standard', group: 'unknown', name: 'The Ice Standard', fits: ['war', 'ruin'], depth: 'mid', tier: 3, who: null, art: null,
+    line: 'A banner stands upright in a field of old dead, stiff with frost.',
+    hint: 'The Vigil’s standard still stands on Hoar Field. A night beside it teaches something, and costs Health.',
+    behind: 'Stand the watch: lose 5 Health, and The Standard Still Stands joins your deck. Or search the dead: 12 coin and a Guilt. Or pass by.',
+    text: 'A banner stands upright in a field of old dead, stiff with frost. Six hundred lie round it where they stood. Nobody has taken it down in nineteen years, and nobody has been asked to.',
+    options: [
+      { label: 'Stand a night’s watch beside it', hint: '**Health** [-5]\n**The Standard Still Stands** in your deck [+1!]', fx: [['body', -5], ['card', 'standardstands']], text: 'Nothing comes. Towards dawn you understand why they did not move.' },
+      { label: 'Search the dead around it', hint: '**Coin** [+12]\n**Guilt** in your deck [+1!]', fx: [['coin', 12], ['burden', 'guilt', 1]], text: 'Rings, a buckle, a purse frozen shut. The banner does not turn to watch you.' },
+      { label: 'Pass by at a distance', fx: [], text: 'You give it the width of the field. So does everybody.' },
+    ], from: null },
+
+  { id: 'the-thief-takers-rope', group: 'unknown', name: 'The Thief-Taker’s Rope', fits: ['town', 'wild'], depth: 'mid', tier: 3, who: null, art: null,
+    line: 'A rider comes on at a walk, and a man on a rope walks ahead of the horse.',
+    hint: 'A thief-taker with a prisoner to deliver. He sells his knot, and the prisoner would pay for a cut rope.',
+    behind: 'Pay 10 coin: The Thief-Taker’s Knot joins your deck. Or cut the rope: 8 coin from the prisoner, and a fight against an enemy 1 level stronger. Or stand aside.',
+    text: 'A rider comes on at a walk, and a man on a rope walks ahead of the horse. Mardrek works for whichever court pays on delivery, and this one pays well. The prisoner looks at you as a drowning man looks at a plank.',
+    options: [
+      { label: 'Pay him to show you the knot', hint: '**Coin** [-10]\n**The Thief-Taker’s Knot** in your deck [+1!]', need: { coin: 10 }, fx: [['coin', -10], ['card', 'thieftakersknot']], text: 'Twice slowly, once fast. He does not show it a fourth time.' },
+      { label: 'Cut the rope', hint: '**Coin** [+8]\nFight an enemy [1] level stronger', fx: [['coin', 8], ['fight', 'local', { lvl: 1 }]], text: 'The prisoner pays you as he runs. Mardrek gets down off the horse without hurrying.' },
+      { label: 'Stand aside for the horse', fx: [], text: 'The rope goes by at the height of your knee. Neither of them looks back.' },
+    ], from: null },
+];
+EVENTS.push(...EXP1_EVENTS);
+
 const api = { EVENTS, TERMS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameEvents = api;
 })(typeof self !== 'undefined' ? self : this);

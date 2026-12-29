@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 1 (design/cards/expansion-1.md): the new cards of this group. They keep the thread that stands at the top of cards-fear.json, where that file has one, and take their people, things and places from it.",
+  "card/takeyourtime": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "the red-hooded headsman, a very tall heavy man in a close dark red hood with two eyeholes and a long black leather coat, holding his long broad sword upright before him and running one gloved thumb slowly along its edge, his head tilted",
+    "setting": "in a tavern doorway, lit from one side by a torch, with a huddle of men dim at a table behind",
+    "mood": "Slow, and meant to be watched: he tests the edge where they can see. Torchlight on a dark red hood."
+  },
+  "card/lethimthink": {
+    "shot": "pair",
+    "who": "two",
+    "light": "fog",
+    "subject": "a motionless headsman in a close dark red hood and a long black leather coat, his gloved fists folded on the pommel of his long broad sword, and fifteen paces off a man in a yellow quilted coat shifting from foot to foot with his own blade forgotten at his side",
+    "setting": "on a muddy road outside a town wall, in thick grey fog",
+    "mood": "Silence does the work. He only has to stand in it. Grey fog and one dark red hood."
+  },
+  "card/nowheretorun": {
+    "shot": "back",
+    "who": "two",
+    "light": "dusk",
+    "subject": "a frightened man in a green quilted coat seen from behind, stopped dead in a walled lane with his arms half raised, and filling the only gate at the end of it the black shape of a very tall heavy man in a dark red hood, a long broad sword resting on his shoulder",
+    "setting": "between high stone walls at the edge of a town, with a dull red dusk sky showing through the gate arch",
+    "mood": "He stands in the gate. That is the whole of it. Dull red dusk beyond a black shape."
+  },
+  "card/unhurried": {
+    "shot": "deed",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a headsman climbing the plank steps of a scaffold at a slow even pace, a very tall heavy man in a close dark red hood and a long black leather coat, his long broad sword carried upright before him in both gloves",
+    "setting": "in a town square with a silent crowd far below him, under a flat grey sky",
+    "mood": "The first rule of the trade: never be seen to hurry. Flat grey light on a dark red hood."
+  },
+  "card/showofforce": {
+    "shot": "below",
+    "who": "many",
+    "light": "storm",
+    "subject": "four big men in dark red quilted coats and wide-brimmed iron hats standing in a row with their arms folded and looking down at us, and in the middle of them, a head taller, a man in a close dark red hood with two eyeholes",
+    "setting": "on the top of a bank beside a road, against a black storm sky with rain beginning",
+    "mood": "One man is a threat. Four are an argument. Black cloud behind a row of dark shapes."
+  },
+  "card/nowayout": {
+    "shot": "close",
+    "who": "one",
+    "light": "window",
+    "subject": "a cornered man in a torn yellow quilted coat backed into the angle of two stone walls, crouched with his teeth bared and a short blade held out in a shaking fist",
+    "setting": "in a cellar, in a shaft of grey daylight from a hatch above, with the long shadow of a tall hooded man lying over the floor towards him",
+    "mood": "A cornered thing fights badly, and it fights to the end. One grey shaft of light in a cellar."
+  },
+  "card/nameprice": {
+    "shot": "deed",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a stout merchant in a blue gown on his knees, holding up a fat purse in both fists as high as he can reach, and before him a very tall heavy man in a close dark red hood and a long black leather coat, looking down with his gloved fists empty at his sides",
+    "setting": "on a road outside a town gate, in low amber evening sun",
+    "mood": "He will pay it. Look at him. Low amber sun on a raised purse."
+  },
+  "card/headsenthome": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "window",
+    "subject": "a round wicker basket with its lid tied down with cord, set in the exact middle of a long bare table, a dark stain spread through the weave at one side, and a folded black and gold surcoat laid beside it",
+    "setting": "in the great hall of a castle with every bench empty, in grey daylight from high windows",
+    "mood": "What came home of him, and what did not. Grey window light on wicker and gold."
+  }
+}
