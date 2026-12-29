@@ -16362,6 +16362,58 @@
       ],
       "saved": "png"
     },
+    "event/grave-with-your-name": {
+      "seed": 1333421380,
+      "prompt": "dark_fantasy_illustration A still view of one object in the place where it was left: one new pale headstone, clean and freshly cut, standing among old leaning mossy ones, with white stone chips on the grass and a mason's mallet left at its foot, in a small country graveyard on a hill, with dark yew trees and a low wall behind, under a cold yellow dawn sky streaked with violet. The object is seen whole from a few steps away and stands in the middle of the image, with the place open to the left and to the right of it. The place is deserted and quiet. The object is the sharpest and brightest thing in the image; the rest is dimmer and simpler, and plainest in the upper corners and along the lower edge. Decent work, done early, for somebody who is expected. Low clear dawn light on new stone. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "one new pale headstone, clean and freshly cut, standing among old leaning mossy ones, with white stone chips on the grass and a mason's mallet left at its foot",
+      "setting": "in a small country graveyard on a hill, with dark yew trees and a low wall behind, under a cold yellow dawn sky streaked with violet",
+      "mood": "Decent work, done early, for somebody who is expected. Low clear dawn light on new stone.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "thing",
+      "for": "event/grave-with-your-name",
+      "painted": "2026-12-29T09:28:29Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
     "event/grinders-wheel": {
       "seed": 3379507480,
       "prompt": "dark_fantasy_illustration A close view of a broad smith with cropped iron-grey hair and burn-scarred forearms, in a scorched leather apron, sitting at a big round grindstone and holding a dark sword up before his eye to squint along it, a wooden bucket at his knee, under a dripping canvas awning in a town yard, with two men in brown hoods waiting their turn in the rain behind him, under a dark blue-grey rain sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Expert and unflattering: he can read how it was used. Wet dim light, and a few orange sparks dying by the wheel. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -16547,6 +16599,58 @@
       "shot": "thing",
       "for": "event/hollow-kings-seat",
       "painted": "2026-12-29T08:51:42Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
+    "event/hollow-wall": {
+      "seed": 2747978026,
+      "prompt": "dark_fantasy_illustration A close view of a patch of newer pale stones and fresh mortar closing up a doorway in an old dark castle wall, with one thin black crack running down through it, in a stone passage, with raking daylight from an arrow slit showing old scratches all over the stones round it. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Walled up in haste, and hollow behind. Thin side light across rough mortar, and blackness in the crack. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a patch of newer pale stones and fresh mortar closing up a doorway in an old dark castle wall, with one thin black crack running down through it",
+      "setting": "in a stone passage, with raking daylight from an arrow slit showing old scratches all over the stones round it",
+      "mood": "Walled up in haste, and hollow behind. Thin side light across rough mortar, and blackness in the crack.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "close",
+      "for": "event/hollow-wall",
+      "painted": "2026-12-29T09:29:27Z",
       "keep": [
         1216,
         832
@@ -17974,6 +18078,58 @@
       ],
       "saved": "png"
     },
+    "event/the-dead-road": {
+      "seed": 440717997,
+      "prompt": "dark_fantasy_illustration A wide view of a quiet place with nobody in it: a narrow grass lane running dead straight between two high black hedges, the hedges leaning away from it on both sides, with a long flat stone beside it for setting coffins down and a small dark church far off where it ends, under a blue-black night sky with a thin moon. The shapes are large and few. The one that matters stands in the middle of the image and is larger, sharper and brighter than the rest; the upper corners and the lower edge are plain. Too straight, and not used by the living. Cold moonlight on pale grass, and no wind. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a narrow grass lane running dead straight between two high black hedges, the hedges leaning away from it on both sides",
+      "setting": "with a long flat stone beside it for setting coffins down and a small dark church far off where it ends, under a blue-black night sky with a thin moon",
+      "mood": "Too straight, and not used by the living. Cold moonlight on pale grass, and no wind.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "place",
+      "for": "event/the-dead-road",
+      "painted": "2026-12-29T09:27:29Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
     "event/the-long-night": {
       "seed": 3775948363,
       "prompt": "dark_fantasy_illustration A distant view of many small figures who together make one shape: villagers in brown cloaks and grey shawls standing close together before a small church with lanterns in their hands, every face lifted to look for the sun, with a bell swinging in the open belfry above them and three cocks on the churchyard wall, thatched roofs behind, under a pitch-black sky. The figures are small, dark and alike, and stand close; together they lie across the middle band of the image, and the outline of the whole mass is sharp and clear. The land and the sky around it are simple. It should have been morning hours ago. Small yellow lanterns, and blackness over all of it. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -18315,6 +18471,58 @@
       "shot": "thing",
       "for": "event/wear-the-chain",
       "painted": "2026-12-29T08:38:33Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
+    "event/weeping-statue": {
+      "seed": 1158206238,
+      "prompt": "dark_fantasy_illustration A view from close behind one person, looking past that person into the scene: a farm woman in a red hood waiting in a queue, and before her a stone saint in a wall niche with wet tracks shining down its cheeks, a friar in an undyed grey habit standing under it and holding out a wooden bowl, in a sunlit church square, with more country people waiting along the pale wall, under a deep blue noon sky. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person spreads wide to the left and to the right, and is lighter. Hopeful, and good for the takings. Strong sun on the pale wall and the wet stone. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a farm woman in a red hood waiting in a queue, and before her a stone saint in a wall niche with wet tracks shining down its cheeks, a friar in an undyed grey habit standing under it and holding out a wooden bowl",
+      "setting": "in a sunlit church square, with more country people waiting along the pale wall, under a deep blue noon sky",
+      "mood": "Hopeful, and good for the takings. Strong sun on the pale wall and the wet stone.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "back",
+      "for": "event/weeping-statue",
+      "painted": "2026-12-29T09:26:31Z",
       "keep": [
         1216,
         832
