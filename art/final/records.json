@@ -15060,6 +15060,57 @@
       ],
       "saved": "png"
     },
+    "figure/bruiser": {
+      "seed": 3546831522,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a bruiser, a huge thick-necked man of thirty-five with a shaved head, a flattened nose and small calm eyes, in a sweat-stained undyed shirt with the sleeves torn off, his great forearms crossed, his knuckles bound in strips of linen, before the plank wall of a fighting pit, with the dim faces of onlookers above it, in dusty light from a roof hatch. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Calm, good-natured, and very hard to move. Dusty gold light from above. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a bruiser, a huge thick-necked man of thirty-five with a shaved head, a flattened nose and small calm eyes, in a sweat-stained undyed shirt with the sleeves torn off, his great forearms crossed, his knuckles bound in strips of linen",
+      "setting": "before the plank wall of a fighting pit, with the dim faces of onlookers above it, in dusty light from a roof hatch",
+      "mood": "Calm, good-natured, and very hard to move. Dusty gold light from above.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/bruiser",
+      "painted": "2026-12-29T08:09:39Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
     "figure/camp-follower": {
       "seed": 2938282236,
       "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a broad woman of fifty with a hard shrewd look, a camp follower, in a grey headcloth knotted at the nape and a stained apron, sleeves rolled above thick forearms, holding out a wooden bowl of steaming broth before her, under the canvas tilt of her cart, with strings of onions and snow-covered tents dim behind her shoulders, under a slate-blue winter sky. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Practical, unsentimental, and open for business. Blue snow-light, with a warm glow from a fire out of view. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -15088,6 +15139,57 @@
       ],
       "for": "figure/camp-follower",
       "painted": "2026-12-29T07:50:47Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/castellan": {
+      "seed": 1955379043,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a castellan, a dry narrow man of sixty with a clipped white beard and a pinched mouth, in a long dark grey gown and a close black cap, hugging a thick shut brown book to his chest, a bunch of keys on a cord round his neck, in a tall stone storeroom, with racks of spears rising into the dark behind him, in a slanting shaft of dusty daylight. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Careful, and sorry to see anything leave. Pale daylight on the beard and the keys. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a castellan, a dry narrow man of sixty with a clipped white beard and a pinched mouth, in a long dark grey gown and a close black cap, hugging a thick shut brown book to his chest, a bunch of keys on a cord round his neck",
+      "setting": "in a tall stone storeroom, with racks of spears rising into the dark behind him, in a slanting shaft of dusty daylight",
+      "mood": "Careful, and sorry to see anything leave. Pale daylight on the beard and the keys.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/castellan",
+      "painted": "2026-12-29T08:10:18Z",
       "keep": [
         624,
         864
@@ -15292,6 +15394,57 @@
       ],
       "for": "figure/deserter",
       "painted": "2026-12-29T07:56:40Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/duelist": {
+      "seed": 2476099993,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a fencing master, a lean upright man of forty with a long pale face, short black hair and an old scar down one cheek, in a tight dark green doublet buttoned to the chin, a blunt practice sword held upright against his shoulder in one gloved hand, his chin raised, in a swept yard, with a rack of wooden swords along a sunlit wall dim behind his shoulders, under a clear deep blue morning sky. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Exact, cool, and never quite satisfied. Clear morning sun from one side, sharp on the scar. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a fencing master, a lean upright man of forty with a long pale face, short black hair and an old scar down one cheek, in a tight dark green doublet buttoned to the chin, a blunt practice sword held upright against his shoulder in one gloved hand, his chin raised",
+      "setting": "in a swept yard, with a rack of wooden swords along a sunlit wall dim behind his shoulders, under a clear deep blue morning sky",
+      "mood": "Exact, cool, and never quite satisfied. Clear morning sun from one side, sharp on the scar.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/duelist",
+      "painted": "2026-12-29T08:08:01Z",
       "keep": [
         624,
         864
@@ -15567,6 +15720,57 @@
         0,
         832,
         1152
+      ],
+      "saved": "png"
+    },
+    "figure/torchbearer": {
+      "seed": 414858846,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a thin boy of twelve, a torchbearer, with cropped dark hair and a grave tired face, in a patched wool tunic too big for him, a bundle of unlit torches hugged under one arm and one burning torch held up close beside his head, close before the rough stones of a low vault, with a stair dim in the dark behind his shoulder. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Watchful, and asking a grown man's price. Warm torchlight on one side of his face. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a thin boy of twelve, a torchbearer, with cropped dark hair and a grave tired face, in a patched wool tunic too big for him, a bundle of unlit torches hugged under one arm and one burning torch held up close beside his head",
+      "setting": "close before the rough stones of a low vault, with a stair dim in the dark behind his shoulder",
+      "mood": "Watchful, and asking a grown man's price. Warm torchlight on one side of his face.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/torchbearer",
+      "painted": "2026-12-29T08:08:41Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 16,
+        "right": 16,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        16,
+        22,
+        800,
+        1108
       ],
       "saved": "png"
     },
@@ -19620,6 +19824,210 @@
       ],
       "saved": "png"
     },
+    "hero/crone": {
+      "seed": 1557812753,
+      "prompt": "dark_fantasy_illustration A full-length view of an old woman, a small bent crone with a brown deeply lined face and one pale clouded eye, a white linen headcloth tied under her chin, in a dark olive wool gown and a patched shawl, a crooked blackthorn stick in her right hand, standing at the low door of a turf-roofed hut at the edge of a marsh, with reeds and still black water dim behind her under a sour pale yellow evening sky with low mist. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Knowing, sour, and patient: she has seen how this ends. Flat yellow light from the left, and one rushlight burning in the dark doorway. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an old woman, a small bent crone with a brown deeply lined face and one pale clouded eye, a white linen headcloth tied under her chin, in a dark olive wool gown and a patched shawl, a crooked blackthorn stick in her right hand",
+      "setting": "standing at the low door of a turf-roofed hut at the edge of a marsh, with reeds and still black water dim behind her under a sour pale yellow evening sky with low mist",
+      "mood": "Knowing, sour, and patient: she has seen how this ends. Flat yellow light from the left, and one rushlight burning in the dark doorway.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "hero/crone",
+      "painted": "2026-12-29T08:05:01Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "hero/deserter": {
+      "seed": 92175712,
+      "prompt": "dark_fantasy_illustration A full-length view of a deserter, a lean man with a shaved head and a scar down one cheek, in a grey soldier's coat with the badge torn off, a bloodstained rag round his left forearm, a short sword held low in his right hand, his head half turned, standing on a rain-soaked road beside a burned field, with crows on a broken fence and smoke on a far ridge dim behind him under a low slate-blue evening sky with driving rain. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Wary, worn, and alive: he left before the end. Thin grey light from above, wet on the scar and on the edge of the blade. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a deserter, a lean man with a shaved head and a scar down one cheek, in a grey soldier's coat with the badge torn off, a bloodstained rag round his left forearm, a short sword held low in his right hand, his head half turned",
+      "setting": "standing on a rain-soaked road beside a burned field, with crows on a broken fence and smoke on a far ridge dim behind him under a low slate-blue evening sky with driving rain",
+      "mood": "Wary, worn, and alive: he left before the end. Thin grey light from above, wet on the scar and on the edge of the blade.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "hero/deserter",
+      "painted": "2026-12-29T08:06:28Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "hero/executioner": {
+      "seed": 3411834903,
+      "prompt": "dark_fantasy_illustration A full-length view of an executioner, a very tall heavy man in a close dark red hood that covers his whole head and shoulders, with two eyeholes, a long black leather coat belted at the waist and thick gloves, one long broad two-handed sword with a square blunt tip resting flat on his right shoulder, standing on a muddy road outside the wall of a town, with a bare gallows post and a closed gate dim behind him under a smouldering orange evening sky with heavy dark cloud. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Still, heavy, and certain: good at one thing. Low orange light from behind, along the flat of the blade and the hood's edge. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an executioner, a very tall heavy man in a close dark red hood that covers his whole head and shoulders, with two eyeholes, a long black leather coat belted at the waist and thick gloves, one long broad two-handed sword with a square blunt tip resting flat on his right shoulder",
+      "setting": "standing on a muddy road outside the wall of a town, with a bare gallows post and a closed gate dim behind him under a smouldering orange evening sky with heavy dark cloud",
+      "mood": "Still, heavy, and certain: good at one thing. Low orange light from behind, along the flat of the blade and the hood's edge.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "hero/executioner",
+      "painted": "2026-12-29T08:04:07Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "hero/huntsman": {
+      "seed": 2778145772,
+      "prompt": "dark_fantasy_illustration A full-length view of a huntsman, a tall spare weathered man with a short grey beard, in a moss-green hooded wool coat and tall soft boots, a short boar spear resting on his right shoulder, a long knife at his belt, and a big rough-coated grey hound with one torn ear sitting at his left knee, standing at the edge of a beech wood in autumn, with bare trunks and a fallen mossy log dim behind him under a pale gold morning sky with drifting mist. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Patient and unhurried, a man who can wait all day. Low soft gold light from the right, on the spear blade and the hound's rough coat. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a huntsman, a tall spare weathered man with a short grey beard, in a moss-green hooded wool coat and tall soft boots, a short boar spear resting on his right shoulder, a long knife at his belt, and a big rough-coated grey hound with one torn ear sitting at his left knee",
+      "setting": "standing at the edge of a beech wood in autumn, with bare trunks and a fallen mossy log dim behind him under a pale gold morning sky with drifting mist",
+      "mood": "Patient and unhurried, a man who can wait all day. Low soft gold light from the right, on the spear blade and the hound's rough coat.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "hero/huntsman",
+      "painted": "2026-12-29T08:03:32Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
     "hero/penitent": {
       "seed": 1727007973,
       "prompt": "dark_fantasy_illustration A full-length view of a penitent, a gaunt barefoot man in a coarse sackcloth robe girded with rope, the deep hood shadowing his face, an iron chain wound round his chest, a knotted scourge hanging from his right fist and his left hand clenched in bloodstained linen wrappings, standing on the worn steps of a wayside shrine in winter, with a stone cross and bare trees dim behind him under a low iron-grey sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Worn down and unbending, a man still paying. Thin cold daylight from above, and one small candle burning at the shrine behind him. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -19697,6 +20105,57 @@
         1152
       ],
       "painted": "2026-12-28T19:00:37Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "hero/sergeant": {
+      "seed": 2362430825,
+      "prompt": "dark_fantasy_illustration A full-length view of a grizzled sergeant of spearmen, a stocky grey-bearded man, bareheaded, in a dark red quilted coat under a dented steel breastplate, a round shield on his left arm, a short heavy sword held low in his right hand, his mouth open, calling an order, standing before a row of patched campaign tents, with stacked spears and a smoking cook-fire dim behind him under a cold pink dawn sky with thin streaks of cloud. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Loud, tired, and in charge: twenty years of other men's wars. Cold early light from the left, on the breastplate and the rim of the shield. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a grizzled sergeant of spearmen, a stocky grey-bearded man, bareheaded, in a dark red quilted coat under a dented steel breastplate, a round shield on his left arm, a short heavy sword held low in his right hand, his mouth open, calling an order",
+      "setting": "standing before a row of patched campaign tents, with stacked spears and a smoking cook-fire dim behind him under a cold pink dawn sky with thin streaks of cloud",
+      "mood": "Loud, tired, and in charge: twenty years of other men's wars. Cold early light from the left, on the breastplate and the rim of the shield.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "hero/sergeant",
+      "painted": "2026-12-29T08:05:39Z",
       "keep": [
         768,
         1152
