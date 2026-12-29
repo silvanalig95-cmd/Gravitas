@@ -15166,6 +15166,58 @@
       ],
       "saved": "png"
     },
+    "event/alms-box": {
+      "seed": 2704789237,
+      "prompt": "dark_fantasy_illustration A low view from the ground, looking steeply up at a heavy oak alms box bound with iron bands, standing on a short stone pillar, and in a niche above it a carved stone saint whose head is turned away to one side, against the bare wall of a deserted chapel, in a slanting shaft of amber light from a high window. It stands high above the eye and rises through the middle of the image, with open space to the left and to the right of it. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple. Still, and very tempting: nobody is looking, not even the saint. One warm shaft of daylight on oak and iron. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a heavy oak alms box bound with iron bands, standing on a short stone pillar, and in a niche above it a carved stone saint whose head is turned away to one side",
+      "setting": "against the bare wall of a deserted chapel, in a slanting shaft of amber light from a high window",
+      "mood": "Still, and very tempting: nobody is looking, not even the saint. One warm shaft of daylight on oak and iron.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "below",
+      "for": "event/alms-box",
+      "painted": "2026-12-29T08:42:39Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
     "event/bet-on-yourself": {
       "seed": 2492734963,
       "prompt": "dark_fantasy_illustration A half-length view of one person, seen from the waist up: an odds-maker, a stout bald man of sixty with small quick eyes, in a mustard-yellow coat with a fur collar, a dark slate held against his belly and a stub of chalk in his raised hand, looking us up and down with his lips pursed, before a torch-lit fighting ring, with a shouting crowd and one bare-chested man waiting in the ring dim behind him, under a smoky black night sky. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The place is seen to the left and to the right of the person. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler. Unimpressed, and doing sums. Hot torchlight from behind, and smoke. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -15790,6 +15842,58 @@
       ],
       "saved": "png"
     },
+    "event/relic-monger": {
+      "seed": 4092221510,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, seen from the waist up: a thin sharp-faced man in a dusty pilgrim's cloak sewn with scallop shells, leaning over a plank stall, his palms spread in blessing above three small parcels of waxed cloth laid in a row, each closed with its own red seal, before the porch of a busy church, with a queue of country people in blue and brown hoods waiting at one side, under a strong blue noon sky with white cloud. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The place is seen to the left and to the right of the person. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler. Devout, false, and doing good trade. Bright noon sun on waxed cloth and red seals. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a thin sharp-faced man in a dusty pilgrim's cloak sewn with scallop shells, leaning over a plank stall, his palms spread in blessing above three small parcels of waxed cloth laid in a row, each closed with its own red seal",
+      "setting": "before the porch of a busy church, with a queue of country people in blue and brown hoods waiting at one side, under a strong blue noon sky with white cloud",
+      "mood": "Devout, false, and doing good trade. Bright noon sun on waxed cloth and red seals.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "person",
+      "for": "event/relic-monger",
+      "painted": "2026-12-29T08:44:15Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
     "event/sing-the-office": {
       "seed": 3336714488,
       "prompt": "dark_fantasy_illustration A wide view, from a few steps away, of one empty place in a long row of dark carved choir stalls, with nuns in black veils and habits standing at both sides of it, each holding a small lit taper before her, in a cold stone choir before daybreak, with a thick bell rope hanging down from the dark and a tall abbess in a white wimple watching from the far end. What is named first lies near the middle of the image and is the sharpest and brightest thing in it; the place around it is seen, and is dimmer and simpler. Cold, patient, and one voice short. Small taper flames in a great blue dark. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -15975,6 +16079,110 @@
       "shot": "close",
       "for": "event/the-bones",
       "painted": "2026-12-29T08:24:52Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
+    "event/unlearning": {
+      "seed": 2530987945,
+      "prompt": "dark_fantasy_illustration A view from the dark, through an opening, onto a hedge-priest, a burly man with a shaggy black beard going grey and the crown of his head shaved bald, in a patched brown habit, sitting cross-legged on bare turf behind a clay water jug and an empty wooden platter, seen from inside the rough mouth of a rock cell high on a bare hill, with folded hills behind him under a rose and gold dawn sky with long thin clouds. The opening is near: its dark, uneven edge stands at both sides of the image and across the top, black and simple. What is seen through it lies in the middle of the image, in the light, and is the sharpest and brightest thing in it. Austere and good-humoured: hunger suits him better than it should. Gold morning light beyond the black rock. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a hedge-priest, a burly man with a shaggy black beard going grey and the crown of his head shaved bald, in a patched brown habit, sitting cross-legged on bare turf behind a clay water jug and an empty wooden platter",
+      "setting": "seen from inside the rough mouth of a rock cell high on a bare hill, with folded hills behind him under a rose and gold dawn sky with long thin clouds",
+      "mood": "Austere and good-humoured: hunger suits him better than it should. Gold morning light beyond the black rock.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "through",
+      "for": "event/unlearning",
+      "painted": "2026-12-29T08:42:00Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
+    "event/vigil-of-arms": {
+      "seed": 1931527329,
+      "prompt": "dark_fantasy_illustration A wide view, from a few steps away, of a longsword lying on the bare stone altar of a dark chapel beside one lit candle, and an old stooped sacristan in a black robe standing before it with a red cushion clasped under his arm, pointing down at the bare floor, with worn flagstones, squat round pillars and deep blue night in the arched window behind the altar. What is named first lies near the middle of the image and is the sharpest and brightest thing in it; the place around it is seen, and is dimmer and simpler. Bare, cold, and going to be long. One candle flame in a great dark, on steel and stone. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a longsword lying on the bare stone altar of a dark chapel beside one lit candle, and an old stooped sacristan in a black robe standing before it with a red cushion clasped under his arm, pointing down at the bare floor",
+      "setting": "with worn flagstones, squat round pillars and deep blue night in the arched window behind the altar",
+      "mood": "Bare, cold, and going to be long. One candle flame in a great dark, on steel and stone.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "shot": "wide",
+      "for": "event/vigil-of-arms",
+      "painted": "2026-12-29T08:43:36Z",
       "keep": [
         1216,
         832
