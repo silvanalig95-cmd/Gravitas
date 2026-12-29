@@ -6,37 +6,37 @@ Every proper name and every hint about the world that the content holds, with wh
 
 Three sources, never mixed:
 
-- **In the game**: `play/game/data/game.js`, what the build plays. 3730 names and lines read (97 enemies, 1042 cards of which 607 have a flavour line, 109 events, 12 kinds of land, 90 pieces of gear, 32 followers, 17 traits, 28 services). Rules text is not read: it says nothing about the world.
+- **In the game**: `play/game/data/game.js`, what the build plays. 3828 names and lines read (101 enemies, 1083 cards of which 640 have a flavour line, 109 events, 12 kinds of land, 91 pieces of gear, 32 followers, 17 traits, 28 services). Rules text is not read: it says nothing about the world.
 - **On the map**: the baked continent of seed 14 (`play/game/data/world-map.js`): 8 realms, 82 lands, 272 named sites, 37 named rivers, 6 lakes. Its names are dealt from tables in `play/game/world.js`; they were not written to mean anything, and the lore gives them their meaning afterwards.
 - **In the catalogue only**: enemies, places, events, rewards and quests under `design/` that the build does not hold (1707 names and lines). They are ideas in store, not facts; names and one-line descriptions only.
 
 ## Contents
 
 - **Faith**
-  - Saints by name (156)
+  - Saints by name (161)
   - The Church’s people and offices (96)
   - What the Church does and keeps (136)
 - **The dead**
   - Dead kings and their courts (32)
-  - The dead that walk, and what is done about them (112)
+  - The dead that walk, and what is done about them (113)
 - **The uncanny**
   - The Night Mother (8)
   - Witches, hexes, and the people who deal in them (28)
-  - Other uncanny things (39)
+  - Other uncanny things (44)
 - **The riders and the great ills**
   - The Pale Rider, the Famine, plague and pox (48)
 - **Crown, law and lords**
-  - Kings, lords and their officers (158)
-  - Law, custom and oaths (83)
+  - Kings, lords and their officers (167)
+  - Law, custom and oaths (84)
 - **War**
   - The war, the levy and the garrisons (109)
   - Free companies, reavers and other armed bands (60)
 - **The old days**
-  - The old empire, and every count of years (77)
+  - The old empire, and every count of years (80)
 - **Money and work**
-  - Coin, debt and trade (83)
+  - Coin, debt and trade (84)
 - **The year**
-  - Named days, seasons and weather (47)
+  - Named days, seasons and weather (51)
 - **Beyond the map**
   - What lies outside the continent (4)
 - **Registers**
@@ -70,6 +70,8 @@ Three sources, never mixed:
 - card The Unbroken Word, flavour: “What eight wardens swore to Aldric held for a hundred and forty years.”
 - card The Oldest Oath, flavour: “Eight wardens swore to Aldric at High Hall. Count who kept it.”
 - card The Hunger, flavour: “It was a man once, at Saint Ysmere’s gate, in the famine year.”
+- card Let It Break, flavour: “The dam at Wendness held forty years. Then somebody leaned on it.”
+- card The Beck Rises, flavour: “At Wendness they sleep upstairs.”
 - enemy card Answer in Kind (The Lost Soldier), flavour: “His last order from old King Sigeric, and nobody has changed it.”
 - enemy card Remembered Drill (The Drunk Knight), flavour: “The drill of old King Sigeric’s household, which he was in until the ford.”
 - enemy card Put It to the Torch (The Reavers), flavour: “What happened to the landings of Saint Cuthred’s Mile, one at a time.”
@@ -77,12 +79,15 @@ Three sources, never mixed:
 - enemy card Blessing (The Pale Saint), flavour: “Two abbeys sell Saint Velian’s blessing. This is the first he has given himself.”
 - enemy card Empty Bowl (The Famine), flavour: “What Saint Ysmere’s handed out at its gate in the famine year.”
 - enemy card Ysmere’s Tears (The Weeping Saint), flavour: “Sold by the phial at Saint Ysmere’s.”
+- enemy card A Place Among the Sisters (Hildeth of the Bleak Sisters), flavour: “They kept a place open. Hildeth was to fill it.”
 - enemy The Relic-Thief, line: “He believes in Saint Velian, and more in what Hazel Priory will pay for a finger of him.”
 - enemy The Pale Saint, line: “Two abbeys claim the body of Saint Velian. He has got up in one of them.”
 - enemy The Pale Saint, when it turns: “The niche is empty for good now.”
 - enemy The Weeping Saint, line: “The abbey sold its grain in the famine year. The statue in the porch has wept since that winter.”
 - enemy The Weeping Saint, when it turns: “It has stopped weeping.”
 - enemy The Lost Soldier, line: “Old King Sigeric set him here to hold the road, and was killed at the ford that day.”
+- enemy Hildeth of the Bleak Sisters, line: “The Sisters were women once. She has been asked to make up the number.”
+- enemy Hildeth of the Bleak Sisters, ending, slain: “Hildeth is dead. The Bleak Sisters are one short, as they were before.”
 - enemy The Barrow-Wight, line: “One of the eleven kings Aldric beat. It was buried standing, and still expects tribute.”
 - enemy The Choir Below, line: “They dug the silver out from under Saint Hild’s. The abbey sank at matins, which is still sung.”
 - enemy The Bone-Saint, line: “Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself.”
@@ -489,6 +494,7 @@ Three sources, never mixed:
 - enemy card Foreclose (The Creditor), flavour: “Sent from Chalk Barrow by the King Under the Hill.”
 - enemy card The Vow (The Grave-Bride), flavour: “Eadgyth’s, to the earl’s son, who had the door walled up himself.”
 - enemy card Corpse-Bread, flavour: “He offers you the crust. It has been on a dead man’s chest.”
+- enemy card Elm Board (The Wych Elm of Kerrock), flavour: “Coffin wood. It has waited for somebody before.”
 - enemy The Revenant Knight, line: “King Ormund set a knight at each of his three doors, and died without relieving them.”
 - enemy The Revenant Knight, when it turns: “He remembers the war.”
 - enemy The Resurrection Men, line: “The physicians of Valosse pay by the body and are not particular about the date.”
@@ -641,6 +647,8 @@ Three sources, never mixed:
 **In the game**
 
 - card The Thirteenth Hour, flavour: “The bell at Candlestow struck it in the Long Night. People got dressed.”
+- card Ravens on the Stones, flavour: “They count the stones too. Their number is higher.”
+- card Stand Inside, flavour: “Count the stones from inside. It comes out one more.”
 - enemy card Throw Down the Gauntlet (The Lord’s Champion), flavour: “It lies on the stones until somebody answers it.”
 - enemy card Hooves, flavour: “It rears, and it is taller than the stones.”
 - enemy The Ferryman, line: “He has rowed Yew Sound since before there was a bishop, and he remembers every fare.”
@@ -648,6 +656,9 @@ Three sources, never mixed:
 - enemy The Child on the Road, line: “Alone, crying, and a long way from any house.”
 - enemy The Fen Lights, line: “Follow me, they say, in the voice of whoever you last buried.”
 - enemy The Fen Lights, ending, slain: “The Fen Lights go out, one after another. The path is where it always was.”
+- enemy The Bull at the Stones, line: “Led up for midsummer and tied to the tallest stone. Nobody came to do the rest.”
+- enemy The Bull at the Stones, ending, slain: “The Bull at the Stones is dead. Midsummer has been kept after all.”
+- enemy The Bull at the Stones, ending, broke: “The Bull at the Stones goes back to the tallest stone and stands there.”
 - enemy The Hierophant, when it turns: “The stones begin to hum.”
 - enemy The One Who Wears Your Face, line: “It came out of the Sedge Levels in your coat, and at Thorness they gave it your room.”
 - enemy The One Who Wears Your Face, when it turns: “It stops copying and starts improving.”
@@ -754,6 +765,7 @@ Three sources, never mixed:
 **In the game**
 
 - character The Sworn, line: “The oath outlived the lord.”
+- character The Stone-Keeper, line: “The Slate Circle has had a keeper longer than Sevar has had a king.”
 - card Overreach, flavour: “Sigeric the Elder reached too far at the ford, and Aldricmark has a boy king.”
 - card Patience, flavour: “The Council of Valosse has outwaited three kings so far.”
 - card Cut and Cover, flavour: “Drilled on every wall the old kingdom paid for, and on a few since.”
@@ -781,6 +793,7 @@ Three sources, never mixed:
 - card An Open Book, flavour: “The boy king at Brackmouth wants High Hall, and it is written all over him.”
 - card Lead the Dance, flavour: “Wynflaed sold the horses. The boy king thinks he chose to stay.”
 - card The Tax Farmer’s Seal, flavour: “Four men collect one toll. The seal is why Flaven collects first.”
+- card The Year King’s Crown, flavour: “Antler and green holly. It fits whoever is next.”
 - card By My Oath, flavour: “The lord is dead. The oath did not notice.”
 - enemy card Answer in Kind (The Lost Soldier), flavour: “His last order from old King Sigeric, and nobody has changed it.”
 - enemy card Nock and Aim (The Poacher), flavour: “The forest is the lord’s. The bow is his.”
@@ -799,6 +812,8 @@ Three sources, never mixed:
 - enemy card The Vow (The Grave-Bride), flavour: “Eadgyth’s, to the earl’s son, who had the door walled up himself.”
 - enemy card Antlers, flavour: “Fourteen points, and none of them shed since the old king’s day.”
 - enemy card Lay the Stone (The Captain of the Wall), flavour: “Marrowall is higher every year. Nobody has paid a mason since the old king.”
+- enemy card The King’s Hart (The Year King), flavour: “Twelve points. Somebody has hung holly on them.”
+- enemy card The Last Sheaf (The Year King), flavour: “Whoever cuts it is king next. Nobody hurries.”
 - enemy The Revenant Knight, line: “King Ormund set a knight at each of his three doors, and died without relieving them.”
 - enemy The Toll-Men, line: “A chain, three staves, and a toll that has been sold on twice since it was last the king’s.”
 - enemy The Bailiff’s Men, line: “They have a warrant from a court that sells them. One of them can nearly read it.”
@@ -819,6 +834,10 @@ Three sources, never mixed:
 - enemy The Oath-Breaker, line: “Valgar swore to the Earl to keep the gate of Meldar shut, and to the town to open it.”
 - enemy The Last Lord, line: “Earl Waltheof holds the Cinder Barrows, a county of ash, and holds it well.”
 - enemy The Last Lord, when it turns: “He sends the household away. This part he does himself.”
+- enemy The Year King, line: “Crowned at midsummer to be killed at midsummer. He has asked for another year.”
+- enemy The Year King, when it turns: “He takes the crown off and puts it on the ground between you.”
+- enemy The Year King, spoils, slain: “Coin, a Rare card, and The Last Sheaf. And the crown, if his year was not out: see The Year King’s Crown.”
+- enemy The Year King, ending, slain: “The Year King is dead, a little late. Somebody will be crowned at midsummer.”
 - enemy The Poacher, line: “The forest is the lord’s. The bow is his.”
 - enemy The Drunk Knight, line: “He lost his lord at the ford and his horse at dice.”
 - enemy The Free Company’s Captain, line: “Three kings hired him to hold Ironwall. He has written to all of them about the money.”
@@ -833,6 +852,7 @@ Three sources, never mixed:
 - enemy The Barrow-King, spoils, slain: “The Pale Crown, if the crown is why you came. Grave silver.”
 - enemy The Rat King, line: “Thirty rats grown together at the tails. It has learned to walk one way.”
 - enemy The Rat King, ending, slain: “The Rat King is dead. It comes apart into thirty that are not.”
+- kind of land Garrison, line: “Some king built the wall, and no king has paid for it in three years.”
 - kind of land Fallen hall, a stop: “The Chapel of the House: His lord’s tomb. A prayer said here: he omits the Salute at the next meeting”
 - event The Debtor’s Stone, choice “Give your word in place of the coin”: “The magistrate takes it. He has seen your kind keep it.”
 - event Drown the Paper, line: “Black water at the bottom of the workings. It has taken wills and bailiffs.”
@@ -933,6 +953,7 @@ Three sources, never mixed:
 - card Vow of the Sword, flavour: “The oldest form of it. It has no clause about shields.”
 - card The Oldest Oath, flavour: “Eight wardens swore to Aldric at High Hall. Count who kept it.”
 - card Bribe, flavour: “In Sevar it is called a fee, and there is a clerk to write the receipt.”
+- card The White Hind, flavour: “Three verderers have sworn to her. None has shot at her.”
 - card By My Oath, flavour: “The lord is dead. The oath did not notice.”
 - enemy card Beg Your Pardon (The Cutpurse and Her Brother), flavour: “He apologises. She is already gone.”
 - enemy card Read the Warrant (The Bailiff’s Men), flavour: “One of them can nearly read it.”
@@ -1068,13 +1089,13 @@ Three sources, never mixed:
 - enemy The Captain Who Ploughs, spoils, slain: “A plough, a sea-chest, and a field with nobody in it. No ransom.”
 - enemy Ceolwulf, spoils, slain: “A harness with the Vigil’s badge filed off. No ransom.”
 - enemy The Captain of the Chain, spoils, slain: “The key of the chain, and the harbour with it. No ransom.”
-- kind of land Garrison, line: “A wall of shields is only as brave as its worst man.”
+- kind of land Garrison, line: “Some king built the wall, and no king has paid for it in three years.”
 - kind of land Garrison, a stop: “The Muster Field: Drill: a guard card, or Might”
 - kind of land Garrison, a stop: “The Engine Park: A catapult to crew: a stone thrown at whatever bars the way out”
 - kind of land Garrison, at parting: “Sharing by lot: The spoil of the breach is shared by lot. Soldiers’ luck.”
 - kind of land Fallen hall, line: “The roof fell in. The watch was never stood down.”
 - kind of land Fallen hall, at parting: “The watch relieved: He is down. He could be given rest, or relieved of his harness.”
-- kind of land Battlefield, line: “Yesterday it was a barley field. The barley lost as well.”
+- kind of land Battlefield, line: “It was a barley field before the war. The barley lost as well.”
 - kind of land Battlefield, a stop: “The Prisoners’ Pen: Men worth a ransom, and one worth more loose”
 - event Drill Until You Drop, line: “The sergeant has buried better men than you. He says so often.”
 - event The Old Wound Teaches, line: “He has carried his since the ford. He shows you how to stand.”
@@ -1207,6 +1228,7 @@ Three sources, never mixed:
 - card The Unbroken Word, flavour: “What eight wardens swore to Aldric held for a hundred and forty years.”
 - card Good Habits, flavour: “Ten years of being hit on the same knuckle.”
 - card The Hunger, flavour: “It was a man once, at Saint Ysmere’s gate, in the famine year.”
+- card Let It Break, flavour: “The dam at Wendness held forty years. Then somebody leaned on it.”
 - enemy card Called Up, Not Asked (The Levy), flavour: “The Coldmuster levy was called for forty days. This is day two hundred.”
 - enemy card Overhand of the Dead (The Revenant Knight), flavour: “Two hundred years at one door, and it has not changed.”
 - enemy card Benediction of Bone (The Bone-Saint), flavour: “Hollowness asked her for a blessing for thirty years, and this is it.”
@@ -1229,6 +1251,8 @@ Three sources, never mixed:
 - kind of land Old road, a stop: “The Signal Post: A fire laid ready, and nobody to light it”
 - kind of land Old road, its way out: “The Last Milestone”
 - kind of land Old road, at parting: “Under the milestone: Travellers leave under the last stone what they are tired of carrying.”
+- kind of land Garrison, line: “Some king built the wall, and no king has paid for it in three years.”
+- kind of land Battlefield, line: “It was a barley field before the war. The barley lost as well.”
 - kind of land Mine, a stop: “The Old Workings: A gallery older than the mine”
 - kind of land Catacomb, line: “Six hundred years of the faithful, shelved, and not all of them resting.”
 - event Company on the Road, line: “Three at a milestone, each with a reason not to walk alone.”
@@ -1298,6 +1322,7 @@ Three sources, never mixed:
 - enemy card By the Head (The Slaver and His Crew), flavour: “Ketil’s price on the quay at Ormness, for anyone nobody has ransomed.”
 - enemy card The Verger’s Rod, flavour: “Oak, with a silver cap. It keeps order in the nave.”
 - enemy card Mattock, flavour: “He bought it with silver that was somebody’s chalice.”
+- enemy card The Debt Is Called (Hildeth of the Bleak Sisters), flavour: “They do not move. Something comes all the same.”
 - enemy The Thief-Taker, line: “He takes thieves for three courts, paid on delivery. The warrants do not say alive.”
 - enemy The Thief-Taker, spoils, broken: “He does not break. He is paid on delivery.”
 - enemy The Resurrection Men, line: “The physicians of Valosse pay by the body and are not particular about the date.”
@@ -1387,6 +1412,10 @@ Three sources, never mixed:
 - enemy card The Count Is Short (The Keeper of the Fingers), flavour: “Hazel Priory counts them every feast. A count can come out right if it must.”
 - enemy The Flagellants, line: “Somebody’s sins spoiled the harvest. They have begun with their own and want company.”
 - enemy The Weeping Saint, line: “The abbey sold its grain in the famine year. The statue in the porch has wept since that winter.”
+- enemy The Bull at the Stones, line: “Led up for midsummer and tied to the tallest stone. Nobody came to do the rest.”
+- enemy The Bull at the Stones, ending, slain: “The Bull at the Stones is dead. Midsummer has been kept after all.”
+- enemy The Year King, line: “Crowned at midsummer to be killed at midsummer. He has asked for another year.”
+- enemy The Year King, ending, slain: “The Year King is dead, a little late. Somebody will be crowned at midsummer.”
 - enemy The Winter Pack, line: “They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry.”
 - enemy The Winter Pack, when it turns: “They have tasted you. The circle closes.”
 - enemy The Winter Pack, spoils, broken: “Two pelts. The rest will find you again before the snow goes.”
@@ -1399,7 +1428,7 @@ Three sources, never mixed:
 - enemy The Ice-Bound, spoils, slain: “What a traveller carried on the Winter Road, frozen into his coat.”
 - enemy The Standard-Bearer, spoils, slain: “The standard of the Vigil, frozen to its pole, and whatever a dead knight carries.”
 - enemy The Keeper of the Fingers, line: “Hazel Priory counts Saint Velian’s fingers every feast. This year the count was wrong, and it was Brother Tatwine’s year.”
-- kind of land Ice road, line: “The lake is the road until spring, and spring has a say.”
+- kind of land Ice road, line: “The water is the road until the thaw, and the thaw is later every year.”
 - kind of land Ice road, a stop: “The Sledge Camp: Furs, a winter cloak, gear from across the water”
 - kind of land Ice road, a stop: “The Ice-Bound Ship: Frozen in since the first frost, with her crew’s winter stores”
 - kind of land Ice road, a stop: “The Frozen Traveller: Sitting up, pack still on, a letter in his hand”
@@ -1456,6 +1485,7 @@ Three sources, never mixed:
 | The Bailiff’s Men | 1 | They have a warrant from a court that sells them. One of them can nearly read it. |
 | The Beggar King’s Boys | 1 | Five of them. None over twelve. |
 | The Boar | 1 | It was rooting for acorns. You are standing on them. |
+| The Bull at the Stones | 1 | Led up for midsummer and tied to the tallest stone. Nobody came to do the rest. |
 | The Carrion Birds | 1 | They have eaten well since Hoar Field, and are not particular about the order of things. |
 | The Charcoal-Burner | 1 | He sits up nine nights with a fire. He can sit up with you. |
 | The Cutpurse and Her Brother | 1 | He apologises for bumping into you. She is already gone. |
@@ -1478,6 +1508,7 @@ Three sources, never mixed:
 | The Toll-Men | 1 | A chain, three staves, and a toll that has been sold on twice since it was last the king’s. |
 | The Wildman | 1 | Somebody’s son once. The wood has him now. |
 | Ceolwulf | 2 | The one knight of the Vigil who walked home. He has not said how. |
+| Hildeth of the Bleak Sisters | 2 | The Sisters were women once. She has been asked to make up the number. |
 | The Acolytes | 2 | Five hoods, five candles. One of them is somebody’s daughter. |
 | The Barrow-Wight | 2 | One of the eleven kings Aldric beat. It was buried standing, and still expects tribute. |
 | The Black Fletcher | 2 | He has never needed to be near anybody to earn his pay. |
@@ -1513,6 +1544,7 @@ Three sources, never mixed:
 | The Sin-Eater | 2 | In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny. |
 | The Summoner | 2 | He writes down what you do to him. The court reads it back. |
 | The Tax Farmer and His Guard | 2 | He bought four years of the king’s tolls. This is the fourth, and he is short. |
+| The Wych Elm of Kerrock | 2 | It has dropped a limb on four reeves. Kerrock has stopped appointing them. |
 | The Barrow-King | 3 | Earl Cenric had his household walled in with him in the famine winter. They were not asked. |
 | The Bell Under the Ice | 3 | A minster went through the ice with its ringers. One of them is still at the rope. |
 | The Captain of the Chain | 3 | Sigrid has told the crew that the island is theirs. The chain across the harbour is how she means to keep it. |
@@ -1541,6 +1573,7 @@ Three sources, never mixed:
 | The Three of Flintpale | 3 | Three sergeants asked about the pay. They are still asking. |
 | The Winter Pack | 3 | They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry. |
 | The Witchfinder | 3 | He hanged three at Kedrene and charged the parish for four. |
+| The Year King | 3 | Crowned at midsummer to be killed at midsummer. He has asked for another year. |
 | Wulfrun of the Low Gate | 3 | Marrowall has never fallen. She has not been asked how. |
 | The Ashen Host | 4 | Meldar burned with its gates barred. They have seen that somebody lives there now. |
 | The Bone-Saint | 4 | Hollowness prayed to her for thirty years to make the earl lie down, and she has got up herself. |
@@ -1654,11 +1687,11 @@ Each kind of land carries ten names in the game data. The map does not use them 
 - **Standing stones** (“Nobody knows who raised them. Everybody knows not to count them.”): The Nine Sisters, The Crone’s Teeth, The Dancers, Harrow Ring, The Thirteen, The Wedding Party, Rookstones, The Hag’s Table, The Counting Stones, The Silent Men. Gate: The Outer Ditch. Way out: The Centre.
 - **Heath** (“Nothing taller than a sheep for a day’s walk in any direction.”): Harrow Heath, Crowdown, The Long Common, Witherdown, Furzeholm, Dun Heath, Gorse Common, Yarrow Down, Rookdown, Bitter Heath. Gate: The Heath Road. Way out: The Far Stone.
 - **Ferry** (“A rope, a flat boat, and a man who does not take coin.”): The Grey Ferry, Widow’s Crossing, The Chain Ferry at Dun, Sorrow Water Ferry, The Last Penny, Eelpool Ferry, The Slow Boat, Black Water Crossing, The Rope Ferry, Mirewater Ferry. Gate: The Near Landing. Way out: The Far Landing.
-- **Garrison** (“A wall of shields is only as brave as its worst man.”): Marchgarth, Coldmuster, Ironpale, The Long Pale, Spearhold, Wardstone, Mustergate, Harrowmarch, Greymuster, Stakewall. Gate: The Picket. Way out: The Breach in the Wall.
+- **Garrison** (“Some king built the wall, and no king has paid for it in three years.”): Marchgarth, Coldmuster, Ironpale, The Long Pale, Spearhold, Wardstone, Mustergate, Harrowmarch, Greymuster, Stakewall. Gate: The Picket. Way out: The Breach in the Wall.
 - **Fallen hall** (“The roof fell in. The watch was never stood down.”): Harrowhall, The Hall at Dun Wend, Roofless Carrow, Greymantle Hall, The Hall of the Last Watch, Thornhall, Aldric’s Seat, Witherhall, The Empty Dais. Gate: The Porch. Way out: The Dais.
-- **Battlefield** (“Yesterday it was a barley field. The barley lost as well.”): Harrowfield, The Red Furlong, Crow’s Table, Sorrowfield, The Field of Rooks, Wend Bridge Field, Ravenmead, The Lost Morning, Bitterfield, Carrion Lea. Gate: The Field’s Edge. Way out: The Hill of the Standard.
+- **Battlefield** (“It was a barley field before the war. The barley lost as well.”): Harrowfield, The Red Furlong, Crow’s Table, Sorrowfield, The Field of Rooks, Wend Bridge Field, Ravenmead, The Lost Morning, Bitterfield, Carrion Lea. Gate: The Field’s Edge. Way out: The Hill of the Standard.
 - **Mine** (“The silver ran out. The digging did not.”): Greyseam, The Widow Lode, Ironsump, Harrow Delf, The King’s Silver, Deep Kettle, Coldlode, The Black Adit, Marrow Delf, Rustgrove. Gate: The Adit. Way out: The Way Up.
-- **Ice road** (“The lake is the road until spring, and spring has a say.”): The Winter Road, The White Crossing, Hild’s Ice, The Frozen Sound, The Long White, Coldwater Road, The Glass Mile, The Grey Ice, Marrowfrost Road, The Silent Crossing. Gate: The Shore Ice. Way out: The Far Shore.
+- **Ice road** (“The water is the road until the thaw, and the thaw is later every year.”): The Winter Road, The White Crossing, Hild’s Ice, The Frozen Sound, The Long White, Coldwater Road, The Glass Mile, The Grey Ice, Marrowfrost Road, The Silent Crossing. Gate: The Shore Ice. Way out: The Far Shore.
 - **Catacomb** (“Six hundred years of the faithful, shelved, and not all of them resting.”): The Long Sleep, Saint Orran’s Undercroft, The Bone Streets, The Low Minster, The Hundred Thousand, Marrowgate Vaults, The Quiet Parish, The Under-Close, Hild’s Galleries. Gate: The Charnel Door. Way out: The Saint’s Chamber.
 
 ### The map: realms, rulers, lands and their named sites
@@ -1846,4 +1879,4 @@ Found while filing. None is fatal; each is a choice the lore has to make.
 
 ---
 
-763 of the 2000 lines of prose in the game are filed under at least one subject above. The other 1237 name nothing and state nothing about the world beyond the moment they describe (run the script with `--unfiled` to print them).
+784 of the 2050 lines of prose in the game are filed under at least one subject above. The other 1266 name nothing and state nothing about the world beyond the moment they describe (run the script with `--unfiled` to print them).

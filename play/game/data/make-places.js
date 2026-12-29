@@ -11,20 +11,20 @@ const SAY = {
     twist: '_If you paid to skip any fight in this land:_ the lord of this land starts the fight with [14] **Guard**\n_If you paid for none:_ the **breaking point** of the lord is [7] **Health** higher, so the lord breaks sooner',
     hint: 'Shops, a trainer, and a place to rest. In this land you can pay coin to skip a fight.' },
   'pilgrim-road': {
-    lawShort: 'Leave **coin**, **Health**, or a card at stations\nBeating the lord of this land repays you',
-    law: '_After every site in this land that is not a fight:_ you pass a station, until the lord of this land is beaten\n_At each station:_ you may leave [8] **coin**, [4] **Health**, or 1 card from your deck, or nothing\n_When you win the fight against the lord of this land:_ you are repaid\n> _For every 8 coin you left:_ **Wound** in your deck [-1!]\n> _For every 4 Health you left:_ **Maximum Health** [+1]\n> _For every card you left:_ you are offered 3 better cards and may add 1 of them to your deck',
-    twist: '_For each station where you left nothing:_ **Health** of the lord of this land [+6!] (up to [36] more)\n_If you left something at every station:_ the lord plays no card in round 1',
-    hint: 'Stations where you can leave coin, Health, or a card. The lord of this land repays what you left.' },
+    lawShort: 'Your attacks deal [+3] damage\nEach attack card you play costs you [1] **Health**',
+    law: '_In every fight in this land:_ damage of each of your **attacks** [+3]\n_Each time you play an attack card in this land:_ you lose [1] **Health**\n> This never takes your last **Health**',
+    twist: '_In the fight against the lord of this land:_ damage of each of the enemy’s **attacks** [+3!]\n_Each time the lord plays an attack card:_ **Health** of the enemy [-3!]',
+    hint: 'A road of penitents. In fights in this land your attacks hit harder, and each attack card you play costs you Health.' },
   'old-road': {
     lawShort: 'Your **draw pile**, **discard pile**, and **Guard** (up to [15]) carry over from fight to fight',
     law: 'Your deck is not reshuffled between fights in this land\n> Your **draw pile** and your **discard pile** stay as they were when the last fight ended\n> A card that was **set aside** in a fight stays set aside in the next fights in this land, and so does each **Once in a fight** card you played\nThe **Guard** you have when a fight ends carries over to the next fight (up to [15])\n_When you leave this land:_ every card is back in your deck, and the **Guard** is lost',
     twist: '_Before the fight against the lord of this land, if any of your cards are **set aside**:_ you may lose [10] **Health** to reshuffle your deck with every card back in it',
     hint: 'A long road with few places to rest. Your deck and your Guard carry over from one fight to the next.' },
   'standing-stones': {
-    lawShort: '_When you enter this land:_ you may swap 2 of your attributes while you are in it',
-    law: '_Each time you enter this land:_ you may choose 2 of your attributes\n> Their values change places for as long as you are in this land\n> _When you leave this land:_ they change back\n> _When the lord of this land is beaten:_ you may keep them exchanged for the rest of the run',
-    twist: '_In the fight against the lord of this land, from round 2 on:_ the values of your attributes move 1 place at the start of every round\n> Might to Finesse, Finesse to Wits, Wits to Will, Will to Presence, and Presence to Might\n> They are back to normal when the fight ends',
-    hint: 'A ring of stones. While you are in this land, 2 of your attributes can change places.' },
+    lawShort: 'Each round 1 card in your hand costs [1] **Effort** less\n1 other card costs [1] **Effort** more',
+    law: '_At the start of every round of a fight in this land:_ 1 card in your hand costs [1] **Effort** less this round\n> 1 other card in your hand costs [1] **Effort** more this round\n> The cards are chosen at random, and a card that costs nothing is not made cheaper',
+    twist: '_In the fight against the lord of this land:_ 2 cards in your hand cost [1] **Effort** more each round, not 1',
+    hint: 'A ring of stones. In fights in this land the costs of the cards in your hand shift every round.' },
   heath: {
     lawShort: 'You know the kind of each site here within 2 moves\nEvery enemy starts with [6] **Guard**',
     law: 'You know the kind of every site of this land that lies within 2 moves of you\nEvery enemy in this land starts each fight with [6] **Guard**',
@@ -65,13 +65,28 @@ const SAY = {
     law: '_For each attack card with a cost of 2 or more Effort that you play in this land:_ **Wake** [+1!]\n> **Wake** is counted at the end of each fight, and it is kept for the whole run\n_For every 3 Wake, every enemy you meet in this land afterwards:_ **Health** of the enemy [+12!]\n> Damage of each of the enemy’s **attacks** [+2!]',
     twist: '_In the fight against the lord of this land, each time you play a curse card:_ **Health** of the enemy [+4!]\n> The **Health** and damage from **Wake** apply in this fight too',
     hint: 'Relics and grave goods among the dead. Playing expensive attack cards in this land makes the later enemies stronger.' } };
+// What each law does inside a fight, in one line for the top of the fight screen (null: nothing), and the same for the clause of the lord of the land.
+// twistFightElse: the lord's clause where the first does not hold (the market town: you paid for no fight).
+const FIGHT = {
+  'market-town': { lawFight: null, twistFight: 'You paid to skip a fight in this land. The lord starts with [14] **Guard**.', twistFightElse: 'You paid to skip no fight in this land. The lord **breaks** sooner.' },
+  'pilgrim-road': { lawFight: 'Your attacks deal [+3] damage. Each attack card you play costs you [1] **Health**.', twistFight: 'The lord’s attacks deal [+3!] damage. Each attack card the lord plays costs the lord [3] **Health**.' },
+  'old-road': { lawFight: 'Your **draw pile**, your **discard pile**, and up to [15] **Guard** carry over from fight to fight.', twistFight: null },
+  'standing-stones': { lawFight: 'Each round, 1 card in your hand costs [1] **Effort** less and 1 costs [1] more.', twistFight: 'Each round, 1 card in your hand costs [1] **Effort** less and 2 cost [1] more.' },
+  heath: { lawFight: 'The enemy starts with [6] **Guard**.', twistFight: 'You see the cards the lord will play in rounds 1 to 3.' },
+  ferry: { lawFight: null, twistFight: 'The lord also plays the cards you paid as fares.' },
+  garrison: { lawFight: 'You play at most [3] cards a round. You gain [5] **Guard** at the start of each round.', twistFight: 'At the end of each round in which you have half your Health or more, the lord loses [4] **Health**.' },
+  'fallen-hall': { lawFight: 'The same knight in every fight. The wounds you deal stay. This fight ends after round [3].', twistFight: 'This fight does not end after round 3. The knight has the **Health** your earlier fights left.' },
+  battlefield: { lawFight: 'The enemy does not **break**. You cannot **yield**.', twistFight: 'At the end of each round, while the lord has more than half Health, the lord heals [5] **Health**.' },
+  mine: { lawFight: null, twistFight: 'Without a light, you do not see the lord’s cards until they are played.' },
+  'ice-road': { lawFight: 'You draw [3] cards a round. Unplayed cards stay in your hand (up to [8]).', twistFight: 'You draw [2] cards a round. You start with the hand your last fight here left.' },
+  catacomb: { lawFight: 'Each attack card costing [2] **Effort** or more that you play adds [1] **Wake**.', twistFight: 'Each curse card you play heals the lord [4] **Health**.' } };
 // The catalogue's way out of a place is the seat of the lord of a land here, and a lord should be an event. The catalogue also names lesser enemies for it, ones met on any road:
 // those stay among the other enemies of the land, and are left out of `wayout` here. (The ferry keeps the Drowned Man: he is who waits when the Ferryman was paid.)
 const NOT_THE_WAY_OUT = { 'market-town': ['pitfighter'], 'old-road': ['reavers'], 'standing-stones': ['changeling'], heath: ['reavers', 'champion'], ferry: ['poacher'], garrison: ['reavers'], battlefield: ['sergeant'], mine: ['knocker', 'wight'], 'ice-road': ['the-pack'] };
 const out = {};
 for (const id of Object.keys(SAY)) { const k = K[id], say = SAY[id]; if (!k) throw new Error('Not in the catalogue: ' + id);
   if (say.lawShort.replace(/\*\*|[[\]_>]/g, '').length > 90) throw new Error('lawShort is longer than 90 characters: ' + id);
-  out[id] = { name: k.name, family: k.family, depth: k.depth, tier: k.tier, danger: k.danger, line: k.line, hint: say.hint, lawName: k.lawName, law: say.law, lawShort: say.lawShort, twist: say.twist, names: k.names,
+  out[id] = { name: k.name, family: k.family, depth: k.depth, tier: k.tier, danger: k.danger, line: k.line, hint: say.hint, lawName: k.lawName, law: say.law, lawShort: say.lawShort, twist: say.twist, ...FIGHT[id], names: k.names,
     locations: k.locations.map(l => ({ name: l.name, step: l.step, holds: l.holds, who: l.who || null })), fightsAt: k.fightsAt || [], gate: k.gate.foes, gateAt: k.gate.at, foes: k.foes, wayout: k.wayout.foes.filter(f => !(NOT_THE_WAY_OUT[id] || []).includes(f)), wayoutAt: k.wayout.at,
     parting: { name: k.parting.name, hint: k.parting.hint } }; }
 const js = `// Generated by make-places.js from design/world/places.js. Change that script, not this file.\n(function (root) { 'use strict';\nconst PLACES = ${JSON.stringify(out, null, 1)};\nif (typeof module !== 'undefined' && module.exports) module.exports = { PLACES }; else root.GamePlaces = { PLACES };\n})(typeof self !== 'undefined' ? self : this);\n`;

@@ -15,5 +15,20 @@ const path = require('path'); const { chromium } = require('playwright');
         await new Promise(r => setTimeout(r, 200)); if (!el.querySelector('.gv')) msg = 'nothing was drawn'; v.destroy(); } catch (e) { msg = (e.stack || e.message).split('\n').slice(0, 3).join(' | '); }
       el.remove(); return msg; }, [id, lvl]);
     if (r || errs.length > before) bad.push(`${id} at level ${lvl}: ${r || errs[errs.length - 1]}`); }
+  // The Stone Rite: a Rite and an Ally on your side of the field, against each enemy of the school. Their plates are drawn, the Rite is shown Ripe
+  // after its rounds, and the Release control (which is no card) releases it.
+  for (const id of ['stonebull', 'wychelm', 'hildeth', 'yearking'].filter(x => ids.includes(x))) { const before = errs.length;
+    const r = await p.evaluate(async id => { if (!Run.D.heroes.stonekeeper) return null; const S = Run.newRun(11, 'stonekeeper'), wait = ms => new Promise(r => setTimeout(r, ms)); S.me.body = S.me.max = 90; let msg = null;
+      const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(el);
+      try { Fight.begin(S, id, 2, {}); const F = S.fight, v = FightView.mount(el, S, { art: () => null, fast: true, you: { name: 'x', fig: null }, place: null, terms: null, onEnd() {} });
+        const lay = cid => { const c = { uid: F.uid++, id: cid }; F.hand.push(c); F.turn.effort = 3; if (!Fight.play(S, c.uid)) throw new Error('could not play ' + cid); };
+        lay('nr_thorn'); lay('nr_boar'); F.ev = []; v.render(); await wait(150);
+        if (!el.querySelector('.gv-rite') || !el.querySelector('.gv-ally')) msg = 'no plate for the Rite or for the Ally'; else if (!el.querySelector('.gv-rite [data-do="release"]')) msg = 'no Release control on the plate of the Rite';
+        for (let i = 0; i < 2 && !F.done; i++) { F.me.guard = 99; Fight.endRound(S); } F.ev = []; v.render(); await wait(150);
+        if (!msg && !F.done) { if (!Fight.field(S).rite || !Fight.field(S).rite.ripe) msg = 'the Rite is not Ripe after 2 rounds'; else if (!el.querySelector('.gv-rite .ripe')) msg = 'the plate does not show that the Rite is Ripe';
+          else { el.querySelector('.gv-rite [data-do="release"]').click(); await wait(500); if (F.rite) msg = 'the Release control did not release the Rite'; else if (el.querySelector('.gv-rite')) msg = 'the plate of a released Rite is still drawn'; } }
+        v.destroy(); } catch (e) { msg = (e.stack || e.message).split('\n').slice(0, 3).join(' | '); }
+      el.remove(); return msg; }, id);
+    if (r || errs.length > before) bad.push(`${id} with a Rite and an Ally on the field: ${r || errs[errs.length - 1]}`); }
   await b.close(); console.log(`${ids.length} enemies at 3 levels: ${ids.length * 3 - bad.length} of ${ids.length * 3} fight screens opened.`);
   if (bad.length) { console.log(bad.slice(0, 12).join('\n')); process.exit(1); } })();

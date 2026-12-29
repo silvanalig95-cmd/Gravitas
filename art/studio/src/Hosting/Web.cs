@@ -145,6 +145,8 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
             "main" => studio.MakeMain(id, number),
             "keep" => studio.KeepThis(id, body.At("fine") == null || body.Flag("fine"), number),
             "whole" => studio.KeepWhole(id, body.Flag("whole"), number),
+            // The part of the original the designer chose, in its pixels: [left, top, width, height].
+            "cut" => studio.CutByHand(id, BoxOf(body.At("box")), number),
             "prompt" => studio.SavePrompt(id, body.Str("subject") ?? "", body.Str("setting") ?? "", body.Str("mood") ?? "", body.Flag("paint"), number, body.Str("shot")),
             "set-aside" => studio.SetAside(id, number, J.AsWhole(body.At("seed")), J.AsWhole(body.At("use"))),
             // From a spare (key), a picture of the game (id, n) or one to choose from (id, seed), to the thing "to".
@@ -162,6 +164,13 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
         };
         if (said == null) await Text(context, "Not found.", 404);
         else await Json(context, Answer(said), said.Ok ? 200 : 400);
+    }
+
+    private static Box BoxOf(JsonNode? node)
+    {
+        if (node is not JsonArray { Count: 4 } a) return default;
+        int At(int i) => (int)Math.Clamp(J.AsWhole(a[i]) ?? 0, -100_000, 100_000);
+        return new Box(At(0), At(1), At(2), At(3));
     }
 
     private static string Answer(Said said)

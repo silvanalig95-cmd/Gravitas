@@ -37,6 +37,10 @@ for (const k of Object.values(C)) { if (!k.kind || k.pic) continue; const by = p
 const people = {}; const meet = (who, where) => { if (who) (people[who] = people[who] || []).push(where); };
 for (const s of Object.values(DATA.services)) meet(s.who, 'keeps ' + s.name); for (const e of Object.values(DATA.events)) meet(e.who, 'in the event "' + e.name + '"');
 for (const [id, at] of Object.entries(people)) add('figure', id, 'person', 'people', id.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()), { met: at });
+// ---- KEEPERS (added block): the keepers of the services and the strangers of a town, each a person of their own (play/game/data/keepers.js, strangers.js).
+// Painted as the people one meets are: from the waist up. `standIn` is the picture the game shows in their place until theirs is painted.
+for (const k of (DATA.keepers || {}).KEEPERS || []) add('figure', k.pic, 'person', 'keepers', 'The ' + k.title, { line: k.line, trade: ((DATA.keepers.TRADES[k.sort] || {}).name) || k.sort, is: k.sex === 'w' ? 'a woman' : 'a man', twist: plain(k.twist), wants: plain(k.wants), standIn: k.stand ? 'figure/' + k.stand : undefined });
+for (const s of (DATA.strangers || {}).STRANGERS || []) add('figure', s.pic, 'person', 'strangers', 'The ' + s.title, { line: s.line, met: ['a stranger in a town, met by luck'], is: s.sex === 'w' ? 'a woman' : 'a man', offers: s.offer.label + ': ' + plain(s.offer.text).replace(/\n/g, ' / '), standIn: s.stand ? 'figure/' + s.stand : undefined });
 // ---- the events ----
 for (const e of Object.values(DATA.events)) add('event', e.id, 'scene', 'events', e.name, { line: e.line, text: e.text, who: e.who ? 'figure/' + e.who : undefined, fits: e.fits, choices: (e.options || []).map(o => o.label) });
 // ---- the kinds of sites on the map (the signs of ui/map-view.js), and the full screens ----

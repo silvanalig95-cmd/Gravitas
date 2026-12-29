@@ -182,6 +182,40 @@ test('"Keep the whole picture" makes the picture again from the uncut original, 
   assert.equal(records()[id].whole, false);
 });
 
+test('"Set the edges by hand": the box is pulled on the original, and the picture is made again from what is inside', async () => {
+  const id = group('followers')[1];
+  await openAsset(id);
+  const cutT = (await row(id)).t, kept = records()[id].kept;
+  await page.locator('[data-act=cutOpen]').click();
+  await page.waitForSelector('#cut .cutbox');
+  assert.equal(await page.locator('#cutYes').isDisabled(), false);
+  // Escape closes the sheet and leaves the picture open and as it was.
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#cut').count(), 0);
+  assert.equal(await page.locator('#vbig').count(), 1);
+  assert.equal((await row(id)).t, cutT);
+  await page.locator('[data-act=cutOpen]').click();
+  const pic = await page.locator('.cutpic').boundingBox(), se = await page.locator('.cutbox .se').boundingBox(), k = records()[id].original[0] / pic.width;
+  await page.mouse.move(se.x + se.width / 2, se.y + se.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(se.x + se.width / 2 - 120, se.y + se.height / 2 - 120, { steps: 6 });
+  await page.mouse.up();
+  await page.keyboard.press('ArrowRight');
+  await shot('edges-box');
+  await page.locator('#cutYes').click();
+  await lib.until(async () => (await row(id)).cut === 'edges set by hand', 'the edges to be set');
+  const r = records()[id];
+  assert.equal(r.hand, true);
+  assert.ok(Math.abs(r.kept[2] - (kept[2] - 120 * k)) <= 3, `the box is smaller by what it was pulled: ${kept} became ${r.kept}`);
+  assert.ok(Math.abs(r.kept[0] - (kept[0] + 1)) <= 1 && Math.abs(r.kept[1] - kept[1]) <= 1, `the corner across stayed, but for one press of an arrow key: ${kept} became ${r.kept}`);
+  await lib.until(async () => await page.locator('#cut').count() === 0, 'the sheet to close');
+  await lib.until(async () => /You set the edges of this picture by hand/.test(await page.locator('#vswitch').innerText()), 'the note under the picture');
+  await shot('edges-set');
+  await page.locator('[data-act=cutBack]').click();
+  await lib.until(async () => (await row(id)).t === cutT, 'the frame to be found again');
+  assert.equal(records()[id].hand, undefined);
+});
+
 test('"Delete and paint again": one click, the old picture is kept aside, the new one takes its place', async () => {
   const id = group('followers')[0];
   await openAsset(id);

@@ -173,6 +173,25 @@
    }
   },
   {
+   "id": "hero/stonekeeper",
+   "class": "figure",
+   "group": "characters",
+   "name": "The Stone-Keeper",
+   "facts": {
+    "line": "The Slate Circle has had a keeper longer than Sevar has had a king.",
+    "schools": [
+     "The Stone Rite",
+     "The Evil Eye"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Black Sky",
+     "Boar Out of the Bracken"
+    ]
+   }
+  },
+  {
    "id": "enemy/revenant-knight",
    "class": "figure",
    "group": "enemies",
@@ -229,7 +248,7 @@
     "band": 3,
     "natures": [],
     "habit": "A band of 3 with a shared Health bar. By choice the enemy plays Bristle in every third round, after a round in which you played 5 or more cards, and beside a Wind-up. In every other round the enemy plays Cudgel.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 4 coin or attacks. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle in every third round, after every round in which you played 5 or more cards, and if the card drawn is a Wind-up. In every other round the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2. Of the 6 cards in the deck, 3 attack: All at Once, which deals 3 damage for each member still standing, a Cudgel, and Stand and Deliver, which takes 6 coin and deals 2 damage, or deals 9 if you have less coin. The others are Jostle, a Wind-up that heals the band, and Last Offer. The first Last Offer makes every attack of the enemy deal 2 more damage. The enemy breaks at 10 Health or less.",
     "where": [
      "at the gate of Market town",
      "at the gate of Old road",
@@ -256,8 +275,8 @@
     "role": "ordinary",
     "several": true,
     "natures": [],
-    "habit": "The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you win.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.",
+    "habit": "The enemy deals little damage. Most of the enemy’s cards take coin from you or make you Crowded. You get the coin back only if you slay the enemy.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Beg Your Pardon and Jostle in turn, and begins with Beg Your Pardon. If the card drawn is a Wind-up, the enemy plays Jostle to cover it, and the turn waits. Only Beg Your Pardon and the 2 copies of Strike deal damage. The enemy breaks at 9 Health or less.",
     "where": [
      "at the gate of Market town",
      "inside Market town",
@@ -316,7 +335,7 @@
      "serves"
     ],
     "habit": "A band of 4 with a shared Health bar. Levy a Fine and Counted and Gone take coin from you, and Lien adds a Debt to your deck for this fight.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Lock Shields if the card drawn is a Wind-up, to cover it. If not, the enemy plays Levy a Fine in every third round. In the other rounds the enemy plays Lock Shields if the card drawn attacks, and Cudgel if not. All at Once and Lock Shields count the members still standing. Each Bark an Order makes every attack of the enemy deal 1 more damage. The enemy breaks at 16 Health or less.",
     "where": [
      "at the gate of Market town"
     ],
@@ -340,7 +359,7 @@
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "A band of 5 with a shared Health bar. The enemy’s attacks are small and count the members still standing. Most cards take coin from you, and you get that coin back only if you win.",
+    "habit": "A band of 5 with a shared Health bar. The enemy’s attacks are small and count the members still standing. Most cards take coin from you, and you get that coin back only if you slay the enemy.",
     "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. While you have coin, the enemy plays Snatch by choice in rounds with an even number, and also if the card drawn does not attack. In every other round the enemy plays Small Hands. Of the 5 cards in the deck, 3 are attacks that count the members still standing, 1 takes coin, and 1 makes you Crowded. The enemy breaks at 12 Health or less.",
     "where": [
      "inside Market town",
@@ -365,7 +384,7 @@
     "several": false,
     "natures": [],
     "habit": "Open You Up and Gash put Bleed on you. While you have Bleed, you lose Health each time you play an attack card.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Dirt in Your Face, which makes you Winded, in every third round and if the card drawn is a Wind-up. In every other round the enemy plays Open You Up. The deck holds small attacks that do more if you have no Guard. Break Away is a Wind-up for Out of Reach, which takes 6 coin from you. The enemy breaks at 10 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Dirt in Your Face, which makes you Winded, in every third round and if the card drawn is a Wind-up. In every other round the enemy plays Open You Up. The deck holds small attacks that do more if you have no Guard. Break Away is a Wind-up for Out of Reach, which takes 9 coin from you. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Market town",
      "inside Pilgrim road",
@@ -434,7 +453,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "The Big One is a Wind-up for The Swing They Paid For, which deals 20 damage and takes 3 coin from you if you have no Guard left after it.",
+    "habit": "The Big One is a Wind-up for The Swing They Paid For, which deals 20 damage and takes 6 coin from you if you have no Guard left after it.",
     "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Wild Swing, The Big One, and Clinch in that order, again and again. The Swing They Paid For is played in the round after The Big One, unless you cancelled it. Clinch gives the enemy 8 Guard and makes you Weakened. The enemy has no deck. The enemy breaks at 10 Health or less.",
     "where": [
      "inside Market town"
@@ -575,8 +594,8 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you win.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Cut and Run if the card drawn attacks. If the card drawn does not attack, the enemy plays Snatch while you have coin, and Cut and Run if you have none. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.",
+    "habit": "Many of the enemy’s cards do more when you have no Guard. Some take coin from you, and you get that coin back only if you slay the enemy.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Snatch in rounds with an even number while you have coin, and Cut and Run in every other round. The deck holds small attacks, a little Guard, and cards that take coin or make you Crowded. The enemy breaks at 6 Health or less.",
     "where": [
      "at the gate of Pilgrim road",
      "inside Pilgrim road",
@@ -708,7 +727,7 @@
     "several": false,
     "natures": [],
     "habit": "The enemy heals. Absolve and Knit each give Guard and heal 6 Health. Go for the Throat deals nearly double if you are at half your Health or less.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Go for the Throat. In a round with an even number the enemy plays Absolve instead, if the enemy lost Health in the round before and you are above half Health. 2 of the 6 cards in the deck heal the enemy. The enemy breaks at 8 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Go for the Throat. In a round with an even number the enemy plays Absolve instead, if the enemy lost Health in the round before, is still below full Health, and you are above half Health. 2 of the 6 cards in the deck heal the enemy. The enemy breaks at 8 Health or less.",
     "where": [
      "inside Pilgrim road",
      "at the gate of Catacomb",
@@ -889,7 +908,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you win.",
+    "habit": "The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you slay the enemy.",
     "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Snatch in rounds with an even number while you have coin, and Starved Flail in every other round. The enemy has no deck. The enemy breaks at 8 Health or less.",
     "where": [
      "at the gate of Old road",
@@ -967,7 +986,7 @@
     "band": 6,
     "natures": [],
     "habit": "A band of 6 with a shared Health bar. The enemy breaks early, at 26 Health or less.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle if you played 5 or more cards in the round before, or if the card drawn is a Wind-up. If not, the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2, so each card you attack with then costs you 2 Health. The deck holds small attacks, Jostle, and the Wind-up Hue and Cry. Called Up, Not Asked attacks while 5 or more members stand. With fewer standing, that card breaks the enemy at once.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Bristle if you played 5 or more cards in the round before, if the card drawn is a Wind-up, and in every third round. If not, the enemy plays Cudgel. Bristle gives 6 Guard and Counter 2, so each card you attack with then costs you 2 Health. The deck holds small attacks, Jostle, and the Wind-up Hue and Cry. Called Up, Not Asked attacks while 5 or more members stand. With fewer standing, that card breaks the enemy at once.",
     "where": [
      "inside Old road",
      "at the gate of Garrison",
@@ -1000,6 +1019,27 @@
      "inside Old road",
      "inside Heath",
      "inside Battlefield"
+    ],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wychelm",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Wych Elm of Kerrock",
+   "facts": {
+    "line": "It has dropped a limb on four reeves. Kerrock has stopped appointing them.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "The enemy has 2 Armour: each attack of yours deals 2 less damage. Roots Under the Road Stays and deals 2 more damage each round, until the enemy loses 9 Health or more in a single round. A Limb Comes Down deals 11 damage in rounds with an even number. Old Bark gives the enemy 9 Guard and heals 4 Health.",
+    "plays": "1 card each round by choice from the cards at hand, and Roots Under the Road as well while it stays. The enemy plays Roots Under the Road in round 1, and again in every third round if it is gone. Otherwise the enemy plays A Limb Comes Down in rounds with an even number and Old Bark in rounds with an odd number. The enemy has no deck. The enemy does not break.",
+    "where": [
+     "inside Old road",
+     "inside Heath"
     ],
     "cards": []
    }
@@ -1086,7 +1126,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 4 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).",
+    "habit": "Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 6 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).",
     "plays": "1 card each round, by choice from the cards at hand. The enemy plays Foreclose in every third round. In the other rounds the enemy plays Lien if the number of the round is even, and Interest if it is odd. At 70% Health or less, the enemy also draws 1 card from the deck each round. The enemy does not break.",
     "where": [
      "holds the way out of Old road"
@@ -1174,6 +1214,25 @@
    }
   },
   {
+   "id": "enemy/hildeth",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Hildeth of the Bleak Sisters",
+   "facts": {
+    "line": "The Sisters were women once. She has been asked to make up the number.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "What the Sisters Are Owed is a Rite of the enemy. It Stays and gives the enemy 6 Guard each round. When it has stayed 2 rounds it is Ripe: it is gone, and in the next round The Debt Is Called deals 20 damage. It ends at once, and nothing follows, if the enemy loses 12 Health or more in a single round. The enemy plays it in round 1, and again after each round in which the enemy lost no Health.",
+    "plays": "1 card each round by choice from the cards at hand, and What the Sisters Are Owed as well while it stays. The enemy plays What the Sisters Are Owed in round 1, and again in any round after one in which the enemy lost no Health, if it is gone. Otherwise the enemy plays The Sickle in rounds with an even number and Red Thread in rounds with an odd number. The Debt Is Called is played in place of the chosen card. The enemy has no deck. The enemy does not break.",
+    "where": [
+     "at the gate of Standing stones",
+     "inside Heath"
+    ],
+    "cards": []
+   }
+  },
+  {
    "id": "enemy/changeling",
    "class": "figure",
    "group": "enemies",
@@ -1212,6 +1271,25 @@
     "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Beckon, then Flare, then Through You, and begins again. Flare deals 9 damage. Through You deals 5 damage that Guard does not block. The enemy has no deck. The enemy does not break.",
     "where": [
      "inside Standing stones"
+    ],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/stonebull",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Bull at the Stones",
+   "facts": {
+    "line": "Led up for midsummer and tied to the tallest stone. Nobody came to do the rest.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Paws the Ground is a Wind-up: the enemy gains 6 Guard, and in the next round The Charge deals 17 damage. The enemy plays Paws the Ground in round 1 and in every third round. In the other rounds Horn Left, Horn Right deals 5 damage 2 times.",
+    "plays": "1 card each round, always by choice from the cards at hand. The enemy plays Paws the Ground in round 1 and in every third round, and The Charge in the round after each. In the other rounds the enemy plays Horn Left, Horn Right. The enemy has no deck. The enemy breaks at 8 Health or less.",
+    "where": [
+     "inside Standing stones",
+     "inside Heath"
     ],
     "cards": []
    }
@@ -1313,6 +1391,25 @@
      "Stiffen",
      "Take Your Measure"
     ]
+   }
+  },
+  {
+   "id": "enemy/yearking",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Year King",
+   "facts": {
+    "line": "Crowned at midsummer to be killed at midsummer. He has asked for another year.",
+    "role": "boss",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy plays the year, always in the same order: Seed-Time, High Summer, The Reaping, Dead of the Year, and then again. The King’s Hart is an Ally of the enemy with Health of its own: your attacks take that Health before the enemy’s, and while the hart stands it deals 3 damage each round.",
+    "plays": "1 card each round by choice from the cards at hand, in a fixed order that begins again after the last: Seed-Time, High Summer, Dead of the Year. High Summer is a Wind-up for The Reaping, which is played in the round after it in place of the chosen card. The King’s Hart is played as well in every round while it stands. At half Health or less, each attack of the enemy deals 2 more damage for the rest of the fight. The enemy has no deck. The enemy does not break.",
+    "where": [
+     "holds the way out of Standing stones",
+     "holds the way out of Heath"
+    ],
+    "cards": []
    }
   },
   {
@@ -1566,7 +1663,7 @@
     "band": 5,
     "natures": [],
     "habit": "A band of 5 with a shared Health bar. Push of Pike deals 3 damage, and 2 more for each member still standing. Stiffen takes 6 Fear off the enemy.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Push of Pike, Set Spears, and Bark an Order in that order, again and again. Set Spears gives Guard that counts the members still standing and Counter 2. Of the 5 cards in the deck, 3 give Guard, 1 is an attack, and 1 is the Wind-up The Pay Chest. At half Health or less, the enemy heals 8 Health and adds 2 copies of Push of Pike to the deck. The enemy breaks at 10 Health or less.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Push of Pike, Set Spears, and Bark an Order in that order, again and again. If the card drawn is a Wind-up, the enemy plays Set Spears to cover it, and the order waits. Set Spears gives Guard that counts the members still standing and Counter 2. Of the 5 cards in the deck, 3 give Guard, 1 is an attack, and 1 is the Wind-up The Pay Chest. At half Health or less, the enemy heals 8 Health and adds 2 copies of Push of Pike to the deck. The enemy breaks at 10 Health or less.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Battlefield"
@@ -1591,7 +1688,7 @@
     "band": 4,
     "natures": [],
     "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield-Storm, Set Spears, and Gash in that order, again and again. Set Spears gives Guard that counts the members still standing and Counter 2. When the enemy is at 40% Health or less, 2 copies of The Jarl’s Axe are added to the deck. Each deals 13 damage and does not count the members.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Shield-Storm, Set Spears, and Gash in that order, again and again. If the card drawn is a Wind-up, the enemy plays Set Spears to cover it, and the order waits. Set Spears gives Guard that counts the members still standing and Counter 2. When the enemy is at 40% Health or less, 2 copies of The Jarl’s Axe are added to the deck. Each deals 13 damage and does not count the members.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Ice road"
@@ -1885,7 +1982,7 @@
      "dead"
     ],
     "habit": "A band of 3 with a shared Health bar. Gallows Kick deals 10 damage, and 2 less for each member still standing, so it gets stronger as members go down.",
-    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Knit if the card drawn does not attack. If it does, the enemy plays The Rope in rounds with an even number and Gallows Kick in rounds with an odd number. Of the 5 cards in the deck, 4 are attacks and 1 is Wish You Ill. The enemy is one of The Dead and does not break.",
+    "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. By choice the enemy plays Knit in every third round if the enemy lost Health in the round before. If not, the enemy plays The Rope in rounds with an even number and Gallows Kick in rounds with an odd number. Of the 5 cards in the deck, 4 are attacks and 1 is Wish You Ill. The enemy is one of The Dead and does not break.",
     "where": [
      "at the gate of Catacomb",
      "inside Catacomb"
@@ -1961,7 +2058,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Tribute takes 6 coin from you. If you have less than 6 coin, it deals 8 damage instead.",
+    "habit": "Tribute takes 10 coin from you and deals 2 damage. If you have less than 10 coin, it deals 9 damage instead of 2.",
     "plays": "1 card each round, by choice from the cards at hand. The enemy plays The Crown’s Weight in round 1. After that the enemy plays Tribute in rounds with an even number and Great Blow in rounds with an odd number. At half Health or less, the enemy also draws 1 card from the deck each round. The enemy is one of The Dead and does not break.",
     "where": [
      "holds the way out of Catacomb"
@@ -2333,7 +2430,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less than 6 coin, The Arrears deals 13 damage.",
+    "habit": "A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less than 6 coin, The Arrears deals 13 damage.",
     "plays": "1 card each round, by choice from the cards at hand. The enemy plays Knit in every third round if the enemy lost Health in the round before, The Arrears in the other rounds with an even number, and Answer the Roll in the rest. At half Health or less, the enemy also draws 1 card from the deck each round. The deck holds Chill Touch, Strike, and Set Spears. The enemy does not break.",
     "where": [],
     "cards": [
@@ -2443,7 +2540,7 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and coin the enemy took comes back when you win.",
+    "habit": "A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and that coin comes back only if you slay the enemy.",
     "plays": "2 cards each round: 1 by choice from the cards at hand, and 1 drawn from the deck. After a round in which you played 5 or more cards, and in every third round, the enemy plays Set Spears by choice. In the other rounds with an even number the enemy plays Snatch while you have coin. In the rest the enemy plays Ship-Toll. The deck holds Strike, Gash, Swarm, Brace, and Stand and Deliver. The enemy breaks at 12 Health or less.",
     "where": [],
     "cards": [
@@ -3882,6 +3979,18 @@
    }
   },
   {
+   "id": "gear/flint-knife",
+   "class": "item",
+   "group": "gear",
+   "name": "Flint Knife",
+   "facts": {
+    "slot": "hand",
+    "rarity": 1,
+    "line": "Knapped, not forged. It has been sharpened away to half its length.",
+    "does": "Adds The Flint Knife to your deck"
+   }
+  },
+  {
    "id": "place/market-town",
    "class": "place",
    "group": "places",
@@ -3943,7 +4052,7 @@
    "facts": {
     "family": "holy",
     "line": "Everyone on it will be forgiven. Most are robbed first.",
-    "hint": "Stations where you can leave coin, Health, or a card. The lord of this land repays what you left.",
+    "hint": "A road of penitents. In fights in this land your attacks hit harder, and each attack card you play costs you Health.",
     "calledForExample": [
      "The Way of Saint Orran",
      "The Barefoot Road",
@@ -3970,7 +4079,7 @@
    "facts": {
     "family": "holy",
     "line": "Everyone on it will be forgiven. Most are robbed first.",
-    "hint": "Stations where you can leave coin, Health, or a card. The lord of this land repays what you left.",
+    "hint": "A road of penitents. In fights in this land your attacks hit harder, and each attack card you play costs you Health.",
     "calledForExample": [
      "The Way of Saint Orran",
      "The Barefoot Road",
@@ -4051,7 +4160,7 @@
    "facts": {
     "family": "uncanny",
     "line": "Nobody knows who raised them. Everybody knows not to count them.",
-    "hint": "A ring of stones. While you are in this land, 2 of your attributes can change places.",
+    "hint": "A ring of stones. In fights in this land the costs of the cards in your hand shift every round.",
     "calledForExample": [
      "The Nine Sisters",
      "The Crone’s Teeth",
@@ -4077,7 +4186,7 @@
    "facts": {
     "family": "uncanny",
     "line": "Nobody knows who raised them. Everybody knows not to count them.",
-    "hint": "A ring of stones. While you are in this land, 2 of your attributes can change places.",
+    "hint": "A ring of stones. In fights in this land the costs of the cards in your hand shift every round.",
     "calledForExample": [
      "The Nine Sisters",
      "The Crone’s Teeth",
@@ -4206,7 +4315,7 @@
    "name": "Garrison",
    "facts": {
     "family": "hold",
-    "line": "A wall of shields is only as brave as its worst man.",
+    "line": "Some king built the wall, and no king has paid for it in three years.",
     "hint": "Armourers, drill, and soldiers. In fights in this land you play at most 3 cards a round and begin each round with Guard.",
     "calledForExample": [
      "Marchgarth",
@@ -4232,7 +4341,7 @@
    "name": "Garrison (the ground of a fight there)",
    "facts": {
     "family": "hold",
-    "line": "A wall of shields is only as brave as its worst man.",
+    "line": "Some king built the wall, and no king has paid for it in three years.",
     "hint": "Armourers, drill, and soldiers. In fights in this land you play at most 3 cards a round and begin each round with Guard.",
     "calledForExample": [
      "Marchgarth",
@@ -4310,7 +4419,7 @@
    "name": "Battlefield",
    "facts": {
     "family": "war",
-    "line": "Yesterday it was a barley field. The barley lost as well.",
+    "line": "It was a barley field before the war. The barley lost as well.",
     "hint": "Gear taken from the fallen. No enemy in this land breaks, and you cannot yield.",
     "calledForExample": [
      "Harrowfield",
@@ -4336,7 +4445,7 @@
    "name": "Battlefield (the ground of a fight there)",
    "facts": {
     "family": "war",
-    "line": "Yesterday it was a barley field. The barley lost as well.",
+    "line": "It was a barley field before the war. The barley lost as well.",
     "hint": "Gear taken from the fallen. No enemy in this land breaks, and you cannot yield.",
     "calledForExample": [
      "Harrowfield",
@@ -4414,7 +4523,7 @@
    "name": "Ice road",
    "facts": {
     "family": "water",
-    "line": "The lake is the road until spring, and spring has a say.",
+    "line": "The water is the road until the thaw, and the thaw is later every year.",
     "hint": "A frozen lake. In fights in this land you draw fewer cards, but the cards you do not play stay in your hand.",
     "calledForExample": [
      "The Winter Road",
@@ -4440,7 +4549,7 @@
    "name": "Ice road (the ground of a fight there)",
    "facts": {
     "family": "water",
-    "line": "The lake is the road until spring, and spring has a say.",
+    "line": "The water is the road until the thaw, and the thaw is later every year.",
     "hint": "A frozen lake. In fights in this land you draw fewer cards, but the cards you do not play stay in your hand.",
     "calledForExample": [
      "The Winter Road",
@@ -5128,7 +5237,7 @@
     "cost": 0,
     "rarity": 1,
     "school": "common",
-    "does": "Take a card of your choice from your discard pile into your hand. It cannot be a Burden.",
+    "does": "Take a card of your choice from your discard pile into your hand. It cannot be a Burden or another Try It Again.",
     "flavour": "It nearly worked. That is a reason of a kind.",
     "placeholderMotif": "spoil"
    }
@@ -7463,7 +7572,7 @@
     "cost": 0,
     "rarity": 2,
     "school": "The Penitent",
-    "does": "Litany. Take a Litany card of your choice from your discard pile into your hand.",
+    "does": "Litany. Take a Litany card of your choice from your discard pile into your hand. It cannot be another Antiphon.",
     "flavour": "One side of the choir asks. The other has heard it before.",
     "placeholderMotif": "wind"
    }
@@ -11432,6 +11541,305 @@
    }
   },
   {
+   "id": "card/nr_sky",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Black Sky",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Each round: deal 2 damage. Released: deal 5 damage. Ripe after 2 rounds: deal 16 damage instead.",
+    "flavour": "It came up against the wind. It usually does now.",
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/nr_thorn",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Blackthorn Ring",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Each round: gain 4 Guard. Released: gain 7 Guard. Ripe after 2 rounds: gain 18 Guard instead.",
+    "flavour": "Planted before the Church counted years. Nobody prunes it.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/nr_boar",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Boar Out of the Bracken",
+   "facts": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Ally with 4 Health. Each round: deal 3 damage. If a Rite of yours stands, deal 5 damage instead.",
+    "flavour": "Nobody called it. Somebody asked.",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/nr_brock",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The Brock",
+   "facts": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Ally with 5 Health. Each round: gain 2 Guard. If a Rite of yours stands, gain 4 Guard instead.",
+    "flavour": "Hendreth is named for them. They were here first.",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/nr_hide",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Hide and Bark",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Gain 6 Guard. If a Rite of yours stands, gain 10 Guard instead.",
+    "flavour": "Boar hide over oak bark. Neither was asked.",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/nr_blood",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Blood on the Stone",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Can only be played if a Rite of yours stands. Lose 1 Health. Your Rite counts 1 more round. Draw 1 card.",
+    "flavour": "The stone is not thirsty. It is used to it.",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/nr_horn",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Horn and Hoof",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Deal 7. Deal 3 more if a Rite of yours stands. Deal 3 more if an Ally of yours stands.",
+    "flavour": "Edmer’s deer no longer run from the horn.",
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/nr_break",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Let It Break",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Stone Rite",
+    "does": "Deal 9. If you have released a Rite this round, deal 9 again.",
+    "flavour": "The dam at Wendness held forty years. Then somebody leaned on it.",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/nr_beck",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The Beck Rises",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Released: deal 8 damage. Ripe after 3 rounds: deal 34 damage instead.",
+    "flavour": "At Wendness they sleep upstairs.",
+    "placeholderMotif": "blight"
+   }
+  },
+  {
+   "id": "card/nr_whin",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Fire in the Whin",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Each round: the enemy loses 3 Health. Released: the enemy loses 5 Health. Ripe after 2 rounds: the enemy loses 12 Health instead.",
+    "flavour": "Whin Down burns every dry year. This year somebody helped.",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/nr_frost",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Hoar Frost",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Each round: the enemy deals 3 less damage this round. Released: the enemy is Weakened this round and next round. Ripe after 2 rounds: the enemy is Weakened this round and the next 2 rounds instead.",
+    "flavour": "White on the hedge at noon. The sun did not move it.",
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/nr_ravens",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Ravens on the Stones",
+   "facts": {
+    "type": "ally",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Ally with 3 Health. Each round: deal 2 damage. While this Ally stands, your Rite counts 2 rounds at the end of each round.",
+    "flavour": "They count the stones too. Their number is higher.",
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/nr_thunder",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Thunder Comes After",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Deal 9, and 5 more for each round your Rite has stood (up to 15 more).",
+    "flavour": "Count from the flash. At the Slate Circle, do not bother.",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/nr_inside",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Stand Inside",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Stone Rite",
+    "does": "Gain 7 Guard. Your Rite cannot be broken this round.",
+    "flavour": "Count the stones from inside. It comes out one more.",
+    "placeholderMotif": "hold"
+   }
+  },
+  {
+   "id": "card/nr_hill",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The Hill Comes Down",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Stone Rite",
+    "does": "Deal 22, and 8 more for each round your Rite has stood (up to 24 more). This attack ignores Armour.",
+    "flavour": "It took the road, the wall, and the man reading the boundary.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/nr_hind",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The White Hind",
+   "facts": {
+    "type": "ally",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Stone Rite",
+    "does": "Ally with 6 Health. Each round: heal 1 Health. While this Ally stands, your Rite cannot be broken.",
+    "flavour": "Three verderers have sworn to her. None has shot at her.",
+    "placeholderMotif": "pilgrim"
+   }
+  },
+  {
+   "id": "card/nr_root",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Root and Stone",
+   "facts": {
+    "type": "rite",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Stone Rite",
+    "does": "Each round: gain 4 Guard. Released: gain 6 Guard. Ripe after 3 rounds: gain 6 Guard instead, and the enemy is Stalled this round.",
+    "flavour": "The plough stops there. So did the ox.",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/nr_wasted",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "Nothing Is Wasted",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Stone Rite",
+    "does": "Once in a fight. For the rest of the fight, each time you release a Rite, draw 1 card and gain 5 Guard. For the rest of the fight, a Rite of yours that is broken does what its card says after Released.",
+    "flavour": "Leaf to mould, mould to root. Men are slower.",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/nr_circle",
+   "class": "card",
+   "group": "cards-rite",
+   "name": "The Slate Circle",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Stone Rite",
+    "does": "Can only be played if a Rite of yours stands. Your Rite does what its card says after Released, or after Ripe if it is Ripe. It stays on the field.",
+    "flavour": "Sevar taxes it as a quarry. Nobody has quarried it.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/nm_crown",
+   "class": "card",
+   "group": "cards-mythic",
+   "name": "The Year King’s Crown",
+   "facts": {
+    "type": "trick",
+    "rarity": 4,
+    "school": "mythic",
+    "does": "Cannot be played. When each fight begins, a Black Sky stands as your Rite. Each fight you win lowers your maximum Health by 1 for the rest of the run.",
+    "flavour": "Antler and green holly. It fits whoever is next.",
+    "placeholderMotif": "oath"
+   }
+  },
+  {
    "id": "card/g-loose",
    "class": "card",
    "group": "cards-bound",
@@ -12651,6 +13059,22 @@
    }
   },
   {
+   "id": "card/tr_flint",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Flint Knife",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 6. This round you can release your Rite even if it is not Ripe and the enemy attacks.",
+    "flavour": "Older than iron. The Church will not touch it to bless it.",
+    "belongsTo": "gear/flint-knife",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
    "id": "card/broken",
    "class": "card",
    "group": "cards-common",
@@ -13132,16 +13556,16 @@
    "group": "cards-foe-common",
    "name": "Snatch",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "The enemy takes 3 coin from you. Backstab: the enemy takes 2 coin more.",
+    "does": "Deals 2. The enemy takes 4 coin from you. If you have no Guard left after this attack, the enemy takes 3 coin more.",
     "playedBy": [
      "enemy/beggars",
      "enemy/footpad",
      "enemy/deserter",
      "enemy/chaincaptain"
     ],
-    "placeholderMotif": "bones"
+    "placeholderMotif": "lunge"
    }
   },
   {
@@ -13150,14 +13574,14 @@
    "group": "cards-foe-common",
    "name": "Lift",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "The enemy takes 2 coin from you. You are Crowded (next round you draw 1 card fewer).",
+    "does": "Deals 2. The enemy takes 3 coin from you. You are Crowded (next round you draw 1 card fewer).",
     "playedBy": [
      "enemy/cutpurses",
      "enemy/beggars"
     ],
-    "placeholderMotif": "spoil"
+    "placeholderMotif": "lunge"
    }
   },
   {
@@ -13166,13 +13590,13 @@
    "group": "cards-foe-ordinary",
    "name": "Rifle the Pack",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Reads you. The enemy takes 3 coin from you. If you gain no Guard from your cards this round, the enemy takes 6 coin instead.",
+    "does": "Reads you. Deals 1. The enemy takes 4 coin from you. If you gain no Guard from your cards this round, the enemy takes 8 coin instead.",
     "playedBy": [
      "enemy/beggars"
     ],
-    "placeholderMotif": "caltrops"
+    "placeholderMotif": "vein"
    }
   },
   {
@@ -13215,15 +13639,15 @@
    "group": "cards-foe-common",
    "name": "Stand and Deliver",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "If you have 4 coin or more, the enemy takes 4 coin from you. If you have less, the enemy deals 9.",
+    "does": "If you have 6 coin or more, the enemy takes 6 coin from you and deals 2. If you have less, the enemy deals 9.",
     "playedBy": [
      "enemy/tollmen",
      "enemy/footpad",
      "enemy/chaincaptain"
     ],
-    "placeholderMotif": "wind"
+    "placeholderMotif": "hew"
    }
   },
   {
@@ -13234,7 +13658,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, an Irons is added to your discard pile for this fight.",
+    "does": "The enemy gains 3 Guard. If you have 7 coin or more, the enemy takes 7 coin from you. If you have less, an Irons is added to your discard pile for this fight.",
     "playedBy": [
      "enemy/bailiffs",
      "enemy/taxfarmer",
@@ -13283,7 +13707,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "The enemy gains 12 Guard. The enemy takes 6 coin from you.",
+    "does": "The enemy gains 12 Guard. The enemy takes 9 coin from you.",
     "playedBy": [
      "enemy/cutpurses",
      "enemy/knifeman"
@@ -13300,7 +13724,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "Reads you. The enemy takes 2 coin from you, and 1 more for each card you play this round.",
+    "does": "Reads you. The enemy takes 3 coin from you, and 1 more for each card you play this round. The enemy heals 3 Health.",
     "playedBy": [
      "enemy/deacon",
      "enemy/creditor"
@@ -13951,7 +14375,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Deals 8. If you have no Guard left after this attack, the enemy takes 2 coin from you.",
+    "does": "Deals 8. The enemy takes 3 coin from you. If you have no Guard left after this attack, the enemy takes 3 coin more.",
     "playedBy": [
      "enemy/footpad"
     ],
@@ -14017,7 +14441,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Reads you. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 5 coin from you and you are Crowded (next round you draw 1 card fewer).",
+    "does": "Reads you. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 7 coin from you and you are Crowded (next round you draw 1 card fewer).",
     "flavour": "He apologises. She is already gone.",
     "playedBy": [
      "enemy/cutpurses"
@@ -15200,15 +15624,15 @@
    "group": "cards-foe-boss",
    "name": "Tribute",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "If you have 6 coin or more, the enemy takes 6 coin from you. If you have less, the enemy deals 8.",
+    "does": "If you have 10 coin or more, the enemy takes 10 coin from you and deals 2. If you have less, the enemy deals 9.",
     "flavour": "He still expects it.",
     "playedBy": [
      "enemy/barrowking"
     ],
     "alsoATrophy": true,
-    "placeholderMotif": "spoil"
+    "placeholderMotif": "twin"
    }
   },
   {
@@ -15315,14 +15739,14 @@
    "group": "cards-foe-gatekeeper",
    "name": "Counted and Gone",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "The enemy takes 6 coin from you.",
+    "does": "Deals 6. The enemy takes 12 coin from you.",
     "playedBy": [
      "enemy/taxfarmer"
     ],
     "comesAfter": "Count the Coin (the round before)",
-    "placeholderMotif": "pact"
+    "placeholderMotif": "lunge"
    }
   },
   {
@@ -16402,7 +16826,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Deals 20. If you have no Guard left after this attack, the enemy takes 3 coin from you.",
+    "does": "Deals 20. If you have no Guard left after this attack, the enemy takes 6 coin from you.",
     "flavour": "The crowd bet on him.",
     "playedBy": [
      "enemy/champion"
@@ -16437,7 +16861,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays Collected. Spoil 12. The enemy takes 4 coin from you.",
+    "does": "Wind-up: next round the enemy plays Collected. Spoil 12. The enemy takes 6 coin from you.",
     "flavour": "The paper was made out before you came.",
     "playedBy": [
      "enemy/creditor"
@@ -16591,7 +17015,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "If you are at half your Health or less, the enemy takes 5 coin from you. If you are above half your Health, the enemy deals 0, and 3 more for each member of the band still standing.",
+    "does": "Deals 0, and 3 more for each member of the band still standing. If you are at half your Health or less, the enemy takes 7 coin from you and deals only 1 for each member instead.",
     "flavour": "You are worth more whole.",
     "playedBy": [
      "enemy/slavers"
@@ -16624,7 +17048,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "If you have 5 coin or more, the enemy takes 5 coin from you. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
+    "does": "If you have 7 coin or more, the enemy takes 7 coin from you and gains 6 Guard. If you have less, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
     "playedBy": [
      "enemy/toll-breaker"
     ],
@@ -16898,14 +17322,14 @@
    "group": "cards-foe-common",
    "name": "Alms for the King",
    "facts": {
-    "type": "trick",
+    "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "If you have 3 coin or more, the enemy takes 3 coin from you. If you have less, the enemy deals 0, and 1 more for each member of the band still standing.",
+    "does": "Deals 0, and 1 more for each member of the band still standing. The enemy takes 5 coin from you.",
     "playedBy": [
      "enemy/beggar-king"
     ],
     "alsoATrophy": true,
-    "placeholderMotif": "bones"
+    "placeholderMotif": "judgement"
    }
   },
   {
@@ -17783,7 +18207,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "The enemy gains 4 Guard. The enemy takes 2 coin from you.",
+    "does": "The enemy gains 4 Guard. The enemy takes 4 coin from you.",
     "flavour": "His hand is in your purse before the blessing is done.",
     "playedBy": [
      "enemy/falsepilgrim"
@@ -18081,7 +18505,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Reads you. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. That coin does not come back when you win. If you attack, or have less coin, the enemy deals 13.",
+    "does": "Reads you. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less coin, the enemy deals 13.",
     "flavour": "Three hands, held out. They have been held out since the pay stopped.",
     "playedBy": [
      "enemy/flintthree"
@@ -18271,6 +18695,335 @@
     ],
     "alsoATrophy": true,
     "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/n_paws",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Paws the Ground",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Wind-up: next round the enemy plays The Charge. Spoil 9. The enemy gains 6 Guard.",
+    "playedBy": [
+     "enemy/stonebull"
+    ],
+    "prepares": "The Charge",
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/sn_charge",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Charge",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 17.",
+    "flavour": "It was led up here to die. It has had the summer to think about that.",
+    "playedBy": [
+     "enemy/stonebull"
+    ],
+    "comesAfter": "Paws the Ground (the round before)",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/n_hook",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Horn Left, Horn Right",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5. Then the enemy deals 5 again.",
+    "playedBy": [
+     "enemy/stonebull"
+    ],
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/tn_charge",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Head Down",
+   "facts": {
+    "type": "attack",
+    "rarity": 1,
+    "school": "Trophies with a name of their own",
+    "does": "Deal 13. If the enemy does not attack this round, deal 20 instead.",
+    "flavour": "The rope is still on one horn.",
+    "playedBy": [
+     "enemy/stonebull"
+    ],
+    "of": "What The Bull at the Stones leaves when beaten",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/sn_roots",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Roots Under the Road",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Stays until the enemy loses 9 Health or more in a single round. Deals 3, and 2 more for each round this card has stayed (up to 10 more).",
+    "flavour": "The road to Kerrock was straight once. The road-makers did not ask the elm.",
+    "playedBy": [
+     "enemy/wychelm"
+    ],
+    "prepares": "Roots Under the Road",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/n_limb",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "A Limb Comes Down",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 11.",
+    "playedBy": [
+     "enemy/wychelm"
+    ],
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/n_bark",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Old Bark",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "The enemy gains 9 Guard. The enemy heals 4 Health.",
+    "playedBy": [
+     "enemy/wychelm"
+    ],
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/tn_roots",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Elm Board",
+   "facts": {
+    "type": "guard",
+    "rarity": 2,
+    "school": "Trophies with a name of their own",
+    "does": "Gain 7 Guard. Your Guard is not removed when the next round begins.",
+    "flavour": "Coffin wood. It has waited for somebody before.",
+    "playedBy": [
+     "enemy/wychelm"
+    ],
+    "of": "What The Wych Elm of Kerrock leaves when beaten",
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/sn_owed",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "What the Sisters Are Owed",
+   "facts": {
+    "type": "rite",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Stays until the enemy loses 12 Health or more in a single round. The enemy gains 6 Guard. Ripe after 2 rounds: this card is gone, and next round the enemy plays The Debt Is Called.",
+    "flavour": "Nine stones, and a gap the width of a woman.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "prepares": "What the Sisters Are Owed",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/sn_called",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Debt Is Called",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 20.",
+    "flavour": "They do not move. Something comes all the same.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/n_sickle",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "The Sickle",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 11.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/n_thread",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Red Thread",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "The enemy gains 8 Guard. Deals 7.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "placeholderMotif": "hold"
+   }
+  },
+  {
+   "id": "card/tn_owed",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "A Place Among the Sisters",
+   "facts": {
+    "type": "rite",
+    "rarity": 2,
+    "school": "Trophies with a name of their own",
+    "does": "Each round: gain 2 Guard. Released: nothing happens. Ripe after 2 rounds: deal 24 damage.",
+    "flavour": "They kept a place open. Hildeth was to fill it.",
+    "playedBy": [
+     "enemy/hildeth"
+    ],
+    "of": "What Hildeth of the Bleak Sisters leaves when beaten",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/n_hart",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The King’s Hart",
+   "facts": {
+    "type": "ally",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Ally of the enemy. This card has Health, and your attacks take that Health before the enemy’s. Stays until that Health is gone. Deals 3.",
+    "flavour": "Twelve points. Somebody has hung holly on them.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "prepares": "The King’s Hart",
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/n_seed",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Seed-Time",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy gains 10 Guard. The enemy heals 4 Health.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/n_summer",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "High Summer",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The Reaping. Deals 8. Then the enemy deals 8 again.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "prepares": "The Reaping",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/sn_reap",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Reaping",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Falters 10. Deals 20.",
+    "flavour": "What is ripe is cut. He agreed to that once.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "comesAfter": "High Summer (the round before)",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/sn_dead",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Dead of the Year",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 6. Next round you draw 2 cards fewer.",
+    "flavour": "Nothing grows. Nothing is owed. It is the only rest he gets.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/tn_reap",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "The Last Sheaf",
+   "facts": {
+    "type": "attack",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Deal 16. If the enemy is at half Health or less, deal 28 instead.",
+    "flavour": "Whoever cuts it is king next. Nobody hurries.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "of": "What The Year King leaves when beaten",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/tn_dead",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Another Year",
+   "facts": {
+    "type": "guard",
+    "rarity": 3,
+    "school": "Trophies with a name of their own",
+    "does": "Gain 8 Guard. Heal 3 Health.",
+    "flavour": "It comes round again. That is all anybody promised.",
+    "playedBy": [
+     "enemy/yearking"
+    ],
+    "of": "What The Year King leaves when beaten",
+    "placeholderMotif": "parry"
    }
   },
   {
@@ -18640,6 +19393,1044 @@
     "met": [
      "in the event \"A Woman at the Next Table\""
     ]
+   }
+  },
+  {
+   "id": "figure/keeper-leech",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Leech",
+   "facts": {
+    "line": "Paid first. He has buried the ones who meant to pay after.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "Good work for coin, and he buys what he sells: your blood, twice a visit, at a better price than anyone.",
+    "wants": "Takes coin.",
+    "standIn": "figure/plague-doctor"
+   }
+  },
+  {
+   "id": "figure/keeper-herbalist",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Herbalist",
+   "facts": {
+    "line": "She takes no coin. Coin does not grow back.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "Never coin. Her strong work costs a trophy out of your deck. Her small work costs a promise.",
+    "wants": "Takes trophies, never coin.",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/keeper-bone-setter",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bone-Setter",
+   "facts": {
+    "line": "He does one thing. You will hear it done.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "Only Wounds, at less than half the price, and each one costs Health now. He sells no Health.",
+    "wants": "Takes coin.",
+    "standIn": "figure/executioner"
+   }
+  },
+  {
+   "id": "figure/keeper-grey-sister",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Grey Sister",
+   "facts": {
+    "line": "She washes your feet first. Then she looks at you.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "Her bed and her infirmary cost nothing while there is no Guilt in your deck. Her best work costs a promise.",
+    "wants": "Free to a deck with no Guilt.",
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/keeper-field-surgeon",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Field Surgeon",
+   "facts": {
+    "line": "He has done this four hundred times, mostly in the dark.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "The more Wounds you carry, the less he asks for each thing. And he has the saw.",
+    "wants": "Takes coin.",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/keeper-quack",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Quack",
+   "facts": {
+    "line": "Half the price of a leech. He would like you to dwell on that.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "Half price. His Health comes after you have won 2 more fights, his pills work half the time, and his tonic is paid for later.",
+    "wants": "Takes coin.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-bath-keeper",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bath-Keeper",
+   "facts": {
+    "line": "Hot water, a hard brush, and everything the town said this week.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "Little Health, but Nerve, and Dread washed off. What the bath-house says costs nothing: fresh news to pay another keeper with, and sites on the map.",
+    "wants": "Takes coin.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/keeper-barber",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Barber",
+   "facts": {
+    "line": "He bleeds, shaves, and draws teeth, with the one hand.",
+    "trade": "A healer",
+    "is": "a man",
+    "twist": "Cheap and rough. He bleeds the Dread out of you for nothing, and a pulled tooth leaves you stronger.",
+    "wants": "Takes coin.",
+    "standIn": "figure/cutpurse"
+   }
+  },
+  {
+   "id": "figure/keeper-midwife",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Midwife",
+   "facts": {
+    "line": "She has seen worse come out of people.",
+    "trade": "A healer",
+    "is": "a woman",
+    "twist": "She takes coin for small things. Her best work is paid with fresh news from another town.",
+    "wants": "Takes fresh News for her best work.",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/keeper-good-house",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Innkeeper",
+   "facts": {
+    "line": "Clean straw, a lock on the door, and a price that says so.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "Dear, and worth it: more Health than any other bed. The rider at the next table knows the road ahead.",
+    "wants": "Takes coin.",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/keeper-thieves-kitchen",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Kitchen-Keeper",
+   "facts": {
+    "line": "Nobody here will rob you while you are awake.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "The cheapest bed there is. You wake 5 coin lighter, and you know what every thief in three lands knows.",
+    "wants": "Takes coin.",
+    "standIn": "figure/cutpurse"
+   }
+  },
+  {
+   "id": "figure/keeper-almoner",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Almoner",
+   "facts": {
+    "line": "A pallet, a blanket, and a look at your hands.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "A night costs nothing while there is no Guilt in your deck. With no coin at all, you can work for your keep and pay in Nerve.",
+    "wants": "Free to a deck with no Guilt.",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/keeper-widow",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Widow",
+   "facts": {
+    "line": "She lets the room her husband died in. She says so at the door.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "Fresh news buys the good room. The other room is free, and you do not sleep in it alone.",
+    "wants": "Takes fresh News for the good room.",
+    "standIn": "figure/grave-bride"
+   }
+  },
+  {
+   "id": "figure/keeper-ostler",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Ostler",
+   "facts": {
+    "line": "He likes the horses better. He has met the riders.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "A cheap bed over the stable, and he sells what the stable holds: a mule, and a dog that needs a master.",
+    "wants": "Takes coin.",
+    "standIn": "figure/hound-keeper"
+   }
+  },
+  {
+   "id": "figure/keeper-brewster",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Brewster",
+   "facts": {
+    "line": "Her ale is thin and her tally is exact.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "She sells on the slate. A bed and a full cup for no coin, and a Debt in your deck.",
+    "wants": "Sells on the slate, for a Debt.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/keeper-guest-master",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Guest-Master",
+   "facts": {
+    "line": "The rule says every guest is received as a saint. He has read the rule.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "No coin for a cell: you leave an attack card at the gate, and it stays there.",
+    "wants": "Takes a card of yours for a cell.",
+    "standIn": "figure/inquisitor"
+   }
+  },
+  {
+   "id": "figure/keeper-mess-sergeant",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Mess Sergeant",
+   "facts": {
+    "line": "He feeds whoever the roll says. He will look for you on the roll.",
+    "trade": "A place to rest",
+    "is": "a man",
+    "twist": "A ration and a bunk cost nothing with Favour +2 or more in this realm. Yesterday’s orders show where the enemy stands.",
+    "wants": "Free with Favour +2 in this realm.",
+    "standIn": "figure/man-at-arms"
+   }
+  },
+  {
+   "id": "figure/keeper-armourer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Armourer",
+   "facts": {
+    "line": "He raps your chest with a knuckle, listens, and names a price.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Guard cards and armour only. His best work upgrades a Guard card and raises your maximum Health.",
+    "wants": "Takes coin.",
+    "standIn": "figure/smith"
+   }
+  },
+  {
+   "id": "figure/keeper-bladesmith",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bladesmith",
+   "facts": {
+    "line": "He has made one good sword. He is still looking at it.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Attack cards and blades for coin. For a trophy he forges it into a weapon: 1 of 2 Rare pieces for the hand.",
+    "wants": "Takes a trophy for his best work.",
+    "standIn": "figure/duelist"
+   }
+  },
+  {
+   "id": "figure/keeper-old-master",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Old Master",
+   "facts": {
+    "line": "His hands shake until he picks up the hammer.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "His journeyman works for coin, dear. The master works on any card, 2 at once, and only for a trophy.",
+    "wants": "Takes trophies for his own work.",
+    "standIn": "figure/hedge-knight"
+   }
+  },
+  {
+   "id": "figure/keeper-deserters-forge",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Army Smith",
+   "facts": {
+    "line": "The king’s stamp is filed off everything, including him.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Army work at half price. The stores he ran with are nearly free, and cost you Favour with this realm.",
+    "wants": "Cheap. His stores cost you Favour.",
+    "standIn": "figure/deserter"
+   }
+  },
+  {
+   "id": "figure/keeper-hedge-smith",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Hedge-Smith",
+   "facts": {
+    "line": "No guild would have him. His prices say so.",
+    "trade": "A smith",
+    "is": "a man",
+    "twist": "Cheap, and it shows. His edge is an upgrade that holds for 6 fights and then is gone.",
+    "wants": "Takes coin.",
+    "standIn": "figure/toll-breaker"
+   }
+  },
+  {
+   "id": "figure/keeper-nailer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Nailer",
+   "facts": {
+    "line": "She buys iron by weight and does not ask what it was.",
+    "trade": "A smith",
+    "is": "a woman",
+    "twist": "She buys cards: an attack card out of your deck for 5 coin, as often as you like.",
+    "wants": "Takes coin.",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/keeper-smiths-widow",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Smith’s Widow",
+   "facts": {
+    "line": "She kept the forge. The guild has not yet said whether she may.",
+    "trade": "A smith",
+    "is": "a woman",
+    "twist": "Fair prices. For a promise she works through the night: 2 upgrades for no coin.",
+    "wants": "Takes a promise for a night’s work.",
+    "standIn": "figure/wildman"
+   }
+  },
+  {
+   "id": "figure/keeper-pawnbroker",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Pawnbroker",
+   "facts": {
+    "line": "Three balls over the door, and a weight for every kind of grief.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "He buys any card out of your deck for 6 coin, and lends 25 coin against a Debt.",
+    "wants": "Buys cards. Lends against a Debt.",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/keeper-relic-monger",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Relic-Monger",
+   "facts": {
+    "line": "Everything on the cloth belonged to a saint. Some saints were very large.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Rare wares, and never for coin: every one costs a trophy out of your deck.",
+    "wants": "Takes trophies, never coin.",
+    "standIn": "figure/heretic-preacher"
+   }
+  },
+  {
+   "id": "figure/keeper-fence",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fence",
+   "facts": {
+    "line": "Half price. She does not say half of what.",
+    "trade": "A trader",
+    "is": "a woman",
+    "twist": "Every ware at half price. 1 in 3 belongs to somebody who will know it: Guilt in your deck. She pays well for a trophy.",
+    "wants": "Takes coin.",
+    "standIn": "figure/assassin"
+   }
+  },
+  {
+   "id": "figure/keeper-bookseller",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bookseller",
+   "facts": {
+    "line": "He will not sell a book. He will part with one, if another comes in.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "No coin. A card of his for a card out of your deck of the same rarity or better.",
+    "wants": "Takes a card for a card.",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/keeper-collector",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Collector",
+   "facts": {
+    "line": "A cabinet with forty drawers. He will show you thirty-nine.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "He buys trophies: 22 coin for any, 48 for a Rare one or better. His curios are for coin.",
+    "wants": "Buys trophies, and pays well.",
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/keeper-chapman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Chapman",
+   "facts": {
+    "line": "A pack, a staff, and the news of nine parishes, some of it true.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Cheap wares, and he buys fresh news from another town: 10 coin, and he shows you the road in return.",
+    "wants": "Pays coin for fresh News.",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/keeper-factor",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Factor",
+   "facts": {
+    "line": "She sells for a house in Valosse and writes down everything, including you.",
+    "trade": "A trader",
+    "is": "a woman",
+    "twist": "Good wares for coin. On the book they cost no coin: a Debt in your deck for each.",
+    "wants": "Sells for coin, or for a Debt.",
+    "standIn": "figure/witchfinder"
+   }
+  },
+  {
+   "id": "figure/keeper-quartermaster",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Storekeeper",
+   "facts": {
+    "line": "Everything is counted. Some of it is counted twice and sold once.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Army stores for coin. With Favour +2 or more in this realm, 1 piece is issued to you for nothing.",
+    "wants": "Issues free with Favour +2.",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/keeper-fencing-master",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fencing Master",
+   "facts": {
+    "line": "He corrects your feet before he asks your name.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "Dear and exact. Only he sells a Rare attack card of your choice.",
+    "wants": "Takes coin.",
+    "standIn": "figure/duelist"
+   }
+  },
+  {
+   "id": "figure/keeper-old-soldier",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Old Soldier",
+   "facts": {
+    "line": "He teaches for his supper, and for somebody to tell it to.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "Fresh news from another town buys a lesson. For coin he teaches one thing nobody else does: how to stand.",
+    "wants": "Takes fresh News for a lesson.",
+    "standIn": "figure/levy-spearman"
+   }
+  },
+  {
+   "id": "figure/keeper-drill-sergeant",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Drill Sergeant",
+   "facts": {
+    "line": "He has never been paid to be liked.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "No coin for anything. Every lesson is paid in Health.",
+    "wants": "Takes no coin. It costs you Health.",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/keeper-hedge-knight",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Poor Knight",
+   "facts": {
+    "line": "A good horse once, a good name once. He still has the seat.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "He drills you for coin. What a knight knows he teaches only to somebody who has taken a trophy.",
+    "wants": "Takes a trophy for a knight’s teaching.",
+    "standIn": "figure/hedge-knight"
+   }
+  },
+  {
+   "id": "figure/keeper-prize-fighter",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Prize-Fighter",
+   "facts": {
+    "line": "She has stood against every man in four parishes. Two of them got up.",
+    "trade": "A trainer",
+    "is": "a woman",
+    "twist": "She teaches for coin. Or stand a round with her: a test of Might, with coin and a lesson if you pass and Health if you fail.",
+    "wants": "Takes coin.",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/keeper-parish-priest",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Parish Priest",
+   "facts": {
+    "line": "He knows what everyone here has done. He marries them anyway.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "The plain work of a church, for coin. Named at his altar, your Nerve is whole again.",
+    "wants": "Takes coin.",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/keeper-anchoress",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Anchoress",
+   "facts": {
+    "line": "Walled in forty years. She hears it all through a hole the size of a hand.",
+    "trade": "A shrine",
+    "is": "a woman",
+    "twist": "No coin passes the hole in her wall. She prays a Burden off you for fresh news, and tells you what she has heard for nothing.",
+    "wants": "Takes fresh News, never coin.",
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/keeper-sacristan",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Sacristan",
+   "facts": {
+    "line": "He has the keys to everything, and a brother-in-law who buys candlesticks.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "Everything cheap, and it weighs on you. He looks away while you leave a card for 5 coin, or while you open the poor box.",
+    "wants": "Takes coin.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-penitent-brother",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Penitent Brother",
+   "facts": {
+    "line": "He will show you his back if you ask. Do not ask.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "No coin. Guilt and Dread are scourged off for Health. Take another’s penance on yourself, and the realm thinks better of you.",
+    "wants": "Takes no coin. It costs you Health.",
+    "standIn": "figure/flagellant"
+   }
+  },
+  {
+   "id": "figure/keeper-hermit",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Hermit",
+   "facts": {
+    "line": "Coin is no use to him. He would like the company to end.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "No coin. He takes a card off you, or shows you how to hold one, and each costs a point of Nerve to sit through.",
+    "wants": "Takes no coin. His talk costs Nerve.",
+    "standIn": "figure/wildman"
+   }
+  },
+  {
+   "id": "figure/stranger-pardoner",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Pardoner",
+   "facts": {
+    "line": "He sells forgiveness by the sheet, and has never run short.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A pardon, sealed: Removes 1 Burden of your choice from your deck",
+    "standIn": "figure/inquisitor"
+   }
+  },
+  {
+   "id": "figure/stranger-sharper",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Sharper",
+   "facts": {
+    "line": "Three cups and a pea. He is very patient with beginners.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Find the pea: _With Wits 3 or more:_ Coin [+16] / _With less:_ nothing",
+    "standIn": "figure/cutpurse"
+   }
+  },
+  {
+   "id": "figure/stranger-recruiting-sergeant",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Recruiting Sergeant",
+   "facts": {
+    "line": "He buys the drink, and then explains what you have agreed to.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Take the king’s coin: A Promise in your deck [+1!] / Coin [+16]",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/stranger-tooth-drawer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Tooth-Drawer",
+   "facts": {
+    "line": "He shows you the last one he drew. It is the size of a thumb.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Have it out: Health [-4] / Maximum Health [+2] / Health [+2]",
+    "standIn": "figure/executioner"
+   }
+  },
+  {
+   "id": "figure/stranger-dog-seller",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Dog-Seller",
+   "facts": {
+    "line": "She has one left. She says it chose you.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "The one that is left: The Stray Hound joins you as a follower",
+    "standIn": "figure/hound-keeper"
+   }
+  },
+  {
+   "id": "figure/stranger-teller",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Teller",
+   "facts": {
+    "line": "He has been everywhere twice, and remembers it differently each time.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Far tidings: 6 unknown sites within 12 moves are shown on the map",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/stranger-relic-pedlar",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Relic-Pedlar",
+   "facts": {
+    "line": "A tray of saints, in pieces. He will not say which pieces.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A finger of Saint Velian: _50 in 100:_ you get Saint’s Finger / > It goes into your Charm slot / _50 in 100:_ nothing",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/stranger-rat-catcher",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Rat-Catcher",
+   "facts": {
+    "line": "He carries his trade on a pole. It has been dead a while.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A night’s ratting with him: Costs no coin / Health [-3] / Coin [+9]",
+    "standIn": "figure/wildman"
+   }
+  },
+  {
+   "id": "figure/stranger-spae-wife",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Spae-Wife",
+   "facts": {
+    "line": "She reads hands. She holds yours a little too long.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "What is coming: _Your next fight:_ the enemy plays no card in round 1",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/stranger-mountebank",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Mountebank",
+   "facts": {
+    "line": "A stage on a cart, a boy with a drum, and a bottle that cures all of it.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The sovereign remedy: _After you win 1 more fight:_ Health [+15]",
+    "standIn": "figure/heretic-preacher"
+   }
+  },
+  {
+   "id": "figure/stranger-ballad-seller",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Ballad-Seller",
+   "facts": {
+    "line": "She sings the news for a farthing. Most of it rhymes.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "The newest one: You carry fresh News / Nerve [+1]",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/stranger-letter-writer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Letter-Writer",
+   "facts": {
+    "line": "A board on his knees and ink to the elbow. He writes what you cannot.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A letter to the reeve: Your Favour with this realm [+1]",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/stranger-landless-knight",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Landless Knight",
+   "facts": {
+    "line": "He would rather fight beside you than beg. He has done both.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Show him what you have killed: The Poor Knight joins you as a follower",
+    "standIn": "figure/hedge-knight"
+   }
+  },
+  {
+   "id": "figure/stranger-horse-coper",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Horse-Coper",
+   "facts": {
+    "line": "Sound in wind and limb, he says, with one hand over a limb.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The grey, as seen: _70 in 100:_ The Destrier joins you as a follower / _30 in 100:_ The Pack Mule joins you as a follower",
+    "standIn": "figure/toll-breaker"
+   }
+  },
+  {
+   "id": "figure/stranger-deserter",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Pressed Man",
+   "facts": {
+    "line": "He wants rid of what the king gave him, before somebody asks where it came from.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The king’s issue, cheap: You may take 1 of 2 pieces of gear / Your Favour with this realm [-1]",
+    "standIn": "figure/deserter"
+   }
+  },
+  {
+   "id": "figure/stranger-palmer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Palmer",
+   "facts": {
+    "line": "Back from the far shrine with a shell in his hat, and nothing else.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Give him your bread: Costs no coin / Health [-4] / Guilt in your deck [-1!] / Dread in your deck [-1!]",
+    "standIn": "figure/pilgrim"
+   }
+  },
+  {
+   "id": "figure/stranger-lenders-man",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Lender’s Man",
+   "facts": {
+    "line": "He lends at the church door, where it is not allowed.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Borrow at the door: Coin [+20] / Debt in your deck [+1!]",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/stranger-leech-gatherer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Leech-Gatherer",
+   "facts": {
+    "line": "She wades for them bare-legged and sells them by the dozen.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Leeches, put on: Health [-3] / Wound in your deck [-1!]",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/stranger-grinder",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Grinder",
+   "facts": {
+    "line": "A wheel on a barrow. He puts an edge on anything, the talk included.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "An edge off the wheel: Upgrade 1 attack card of your choice / > The upgrade holds for 6 fights",
+    "standIn": "figure/smith"
+   }
+  },
+  {
+   "id": "figure/stranger-blind-beggar",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Blind Beggar",
+   "facts": {
+    "line": "He hears a purse at twenty paces. He says so, to be fair.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "A coin in the bowl: You carry fresh News / 2 unknown sites within 5 moves are shown on the map",
+    "standIn": "figure/flagellant"
+   }
+  },
+  {
+   "id": "figure/stranger-hedge-priest",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Unfrocked Priest",
+   "facts": {
+    "line": "No church will have him. He does the same work in a ditch, cheaper.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Shriven in a ditch: Removes every Guilt from your deck",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/stranger-runaway",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Runaway",
+   "facts": {
+    "line": "She asks for the road to the next town, and somebody on it.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Let her walk with you: Costs no coin / The Runaway Novice joins you as a follower / Your Favour with this realm [-1]",
+    "standIn": "figure/grave-bride"
+   }
+  },
+  {
+   "id": "figure/stranger-fowler",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Fowler",
+   "facts": {
+    "line": "The bird talks. He will not say who taught it those words.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The bird that talks: The Raven joins you as a follower",
+    "standIn": "figure/outlaw-chief"
+   }
+  },
+  {
+   "id": "figure/stranger-gravedigger",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Gravedigger",
+   "facts": {
+    "line": "He sells what the dead have stopped using.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Grave goods: You may add 1 of 3 cards to your deck / Guilt in your deck [+1!]",
+    "standIn": "figure/gaoler"
+   }
+  },
+  {
+   "id": "figure/stranger-champion",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Champion",
+   "facts": {
+    "line": "A silver mark to anyone who stands three falls. He still has the mark.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Stand three falls: _With Might 4 or more:_ Coin [+22] / _With less:_ Health [-6]",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/stranger-herald",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Herald",
+   "facts": {
+    "line": "He cries the king’s will at every cross, and sells what he hears between them.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "What he hears between: 2 seats of lords within 14 moves are shown on the map / You are told what they hold",
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/stranger-road-mender",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Road-Mender",
+   "facts": {
+    "line": "He has filled the same hole for eleven years. He knows where the others are.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "The short way: 3 crossings within 10 moves are shown on the map",
+    "standIn": "figure/levy-spearman"
+   }
+  },
+  {
+   "id": "figure/stranger-orphan",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Orphan",
+   "facts": {
+    "line": "She has followed you since the gate. She has not asked for anything yet.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Let her come: Costs no coin / The Hungry Child joins you as a follower",
+    "standIn": "figure/squire"
+   }
+  },
+  {
+   "id": "figure/stranger-chained-man",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Chained Man",
+   "facts": {
+    "line": "He walks in irons he forged himself. He will tell you why, if you let him.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Carry his chain a mile: Costs no coin / Health [-7] / Maximum Health [+3] / Health [+3]",
+    "standIn": "figure/flagellant"
+   }
+  },
+  {
+   "id": "figure/stranger-bee-wife",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Bee-Wife",
+   "facts": {
+    "line": "Honey for the cut, wax for the boot, and a sting for the price.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Honey on the cut: Health [+9]",
+    "standIn": "figure/herbwife"
    }
   },
   {
@@ -21030,7 +22821,7 @@
     "land": "the Stonebourne Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lordOfThisLand": "sits at Winter Holdfast",
@@ -21047,7 +22838,7 @@
     "land": "the Stonebourne Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lordOfThisLand": "sits at Winter Holdfast",
@@ -21064,7 +22855,7 @@
     "land": "Hild’s Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "realm": "the Barrow Realm",
@@ -21083,7 +22874,7 @@
     "land": "the Stonebourne Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lord": "Another lord in every run, one of: The Jarl and His Hearth-Men, The Pale Rider, The Famine",
@@ -21117,7 +22908,7 @@
     "land": "the Glass Mile",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lord": "Another lord in every run, one of: The Jarl and His Hearth-Men, The Pale Rider, The Famine",
@@ -21134,7 +22925,7 @@
     "land": "the Winter Road",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "dangerous",
     "realm": "the Barrow Realm",
@@ -21153,7 +22944,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -21172,7 +22963,7 @@
     "land": "North Wardlands",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "snow",
     "danger": "quiet",
     "realm": "the Varsk March",
@@ -21191,7 +22982,7 @@
     "land": "North Wardlands",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "snow",
     "danger": "quiet",
     "realm": "the Varsk March",
@@ -21210,7 +23001,7 @@
     "land": "the Arn Ice",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lord": "The Jarl and His Hearth-Men: He took eleven ships up the Arn for one summer. That was two winters ago.",
@@ -21246,7 +23037,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -21284,7 +23075,7 @@
     "land": "Hoar Field",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "snow",
     "danger": "dangerous",
     "realm": "the Barrow Realm",
@@ -21306,7 +23097,7 @@
     "looks": "Nobody knows who raised them. Everybody knows not to count them.",
     "ground": "snow",
     "danger": "dangerous",
-    "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord",
+    "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord, The Year King",
     "general": "site/lord-uncanny"
    }
   },
@@ -21320,7 +23111,7 @@
     "land": "the Hoar Floes",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lord": "Another lord in every run, one of: The Jarl and His Hearth-Men, The Pale Rider, The Famine",
@@ -21375,7 +23166,7 @@
     "land": "the Hoar Floes",
     "kindOfLand": "Ice road",
     "family": "water",
-    "looks": "The lake is the road until spring, and spring has a say.",
+    "looks": "The water is the road until the thaw, and the thaw is later every year.",
     "ground": "snow",
     "danger": "deadly",
     "lordOfThisLand": "sits at Snow Watch",
@@ -21392,7 +23183,7 @@
     "land": "the Redward March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "snow",
     "danger": "deadly",
     "realm": "the Varsk March",
@@ -21468,7 +23259,7 @@
     "land": "Sable Lea",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -21487,7 +23278,7 @@
     "land": "Sable Lea",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -21525,7 +23316,7 @@
     "land": "Sable Lea",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -21734,7 +23525,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -21792,7 +23583,7 @@
     "land": "Sable Lea",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -21868,7 +23659,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -21944,7 +23735,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -22324,7 +24115,7 @@
     "land": "the Marrowall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "plain",
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
@@ -22386,7 +24177,7 @@
     "danger": "quiet",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -22645,7 +24436,7 @@
     "land": "Cross Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -22821,7 +24612,7 @@
     "danger": "quiet",
     "realm": "the Varsk March",
     "ruler": "Countess Kelda",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -22912,7 +24703,7 @@
     "land": "the Stoneward Pale",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "heath",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -22993,7 +24784,7 @@
     "danger": "deadly",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -23045,7 +24836,7 @@
     "land": "Sable Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the League of Valosse",
@@ -23064,7 +24855,7 @@
     "land": "Cross Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23197,7 +24988,7 @@
     "land": "Sable Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the League of Valosse",
@@ -23216,7 +25007,7 @@
     "land": "Cross Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23235,7 +25026,7 @@
     "land": "Cross Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23273,7 +25064,7 @@
     "land": "the Stoneward Pale",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "heath",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -23292,7 +25083,7 @@
     "land": "the Stoneward Pale",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "heath",
     "danger": "dangerous",
     "realm": "the Varsk March",
@@ -23311,7 +25102,7 @@
     "land": "Sable Mead",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the League of Valosse",
@@ -23349,7 +25140,7 @@
     "land": "the Field of Weir",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Kingdom of Hendreth",
@@ -23426,7 +25217,7 @@
     "land": "the Flintpale Watch",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23667,7 +25458,7 @@
     "land": "the Flintpale Watch",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23725,7 +25516,7 @@
     "land": "the Flintpale Watch",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the See of Thessane",
@@ -23744,7 +25535,7 @@
     "land": "the Field of Weir",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Kingdom of Hendreth",
@@ -23806,7 +25597,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -23858,7 +25649,7 @@
     "land": "the Field of Weir",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Kingdom of Hendreth",
@@ -23932,7 +25723,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -23951,7 +25742,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24099,7 +25890,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24118,7 +25909,7 @@
     "land": "the Field of Weir",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Kingdom of Hendreth",
@@ -24211,7 +26002,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24287,7 +26078,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24331,7 +26122,7 @@
     "danger": "dangerous",
     "realm": "the Kingdom of Sevar",
     "ruler": "King Tavian II",
-    "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord",
+    "lord": "Another lord in every run, one of: The Hierophant, The One Who Wears Your Face, The Night Mother, The Last Lord, The Year King",
     "general": "site/lord-uncanny"
    }
   },
@@ -24459,7 +26250,7 @@
     "land": "the Cragpale Watch",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
@@ -24497,7 +26288,7 @@
     "land": "the Fallow Furlongs",
     "kindOfLand": "Battlefield",
     "family": "war",
-    "looks": "Yesterday it was a barley field. The barley lost as well.",
+    "looks": "It was a barley field before the war. The barley lost as well.",
     "ground": "plain",
     "danger": "deadly",
     "realm": "the Kingdom of Hendreth",
@@ -24592,7 +26383,7 @@
     "land": "the Ironwall March",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "deadly",
     "lord": "The Free Company’s Captain: Three kings hired him to hold Ironwall. He has written to all of them about the money.",
@@ -24899,7 +26690,7 @@
     "danger": "quiet",
     "realm": "the Kingdom of Hendreth",
     "ruler": "King Carveth the Silent",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "The Year King: Crowned at midsummer to be killed at midsummer. He has asked for another year.",
     "general": "site/lord-wild"
    }
   },
@@ -24932,7 +26723,7 @@
     "land": "the Cross Marches",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
@@ -24951,7 +26742,7 @@
     "land": "the Cross Marches",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
@@ -25141,7 +26932,7 @@
     "land": "the Cross Marches",
     "kindOfLand": "Garrison",
     "family": "hold",
-    "looks": "A wall of shields is only as brave as its worst man.",
+    "looks": "Some king built the wall, and no king has paid for it in three years.",
     "ground": "hills",
     "danger": "dangerous",
     "realm": "the Realm of Aldricmark",
@@ -25508,7 +27299,7 @@
     "danger": "quiet",
     "realm": "the Reaver Coast",
     "ruler": "Sea-king Tavrel",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -25794,7 +27585,7 @@
     "danger": "quiet",
     "realm": "the Realm of Aldricmark",
     "ruler": "King Sigeric the Younger",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -25976,7 +27767,7 @@
     "looks": "Nothing taller than a sheep for a day’s walk in any direction.",
     "ground": "forest",
     "danger": "quiet",
-    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host",
+    "lord": "Another lord in every run, one of: The Hedge Knight, The Drunk Knight, The Host, The Year King",
     "general": "site/lord-wild"
    }
   },
@@ -26148,7 +27939,7 @@
     "what": "A cache: Something was left here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -26340,7 +28131,7 @@
     "what": "A cache: Something was left here.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -26371,7 +28162,7 @@
     "what": "A cache: Something was left here.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
+     "Ice road: The water is the road until the thaw, and the thaw is later every year.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
@@ -26458,7 +28249,7 @@
     "what": "A ferry: A boat crosses the water here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "forest"
@@ -26562,7 +28353,7 @@
     "what": "A site held by enemies: You fight when you arrive.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -26756,7 +28547,7 @@
     "what": "A site held by enemies: You fight when you arrive.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -26788,7 +28579,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -26849,7 +28640,7 @@
     "what": "A healer: Health is restored here, at a price.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -27033,7 +28824,7 @@
     "what": "A healer: Health is restored here, at a price.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -27065,7 +28856,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -27124,7 +28915,7 @@
     "what": "A lord’s seat: The stronghold of the lord of a land.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "hills",
@@ -27298,7 +29089,7 @@
     "what": "A lord’s seat: The stronghold of the lord of a land.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "hills",
@@ -27325,7 +29116,7 @@
     "what": "A lord’s seat: The stronghold of the lord of a land.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
+     "Ice road: The water is the road until the thaw, and the thaw is later every year.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
@@ -27382,7 +29173,7 @@
     "what": "A pass: The way over the mountains.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "snow"
@@ -27469,7 +29260,7 @@
     "what": "A pass: The way over the mountains.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "hills"
@@ -27490,7 +29281,7 @@
     "what": "A pass: The way over the mountains.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "snow"
@@ -27511,7 +29302,7 @@
     "what": "A place to rest: A roof and a fire.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -27696,7 +29487,7 @@
     "what": "A place to rest: A roof and a fire.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -27727,7 +29518,7 @@
     "what": "A place to rest: A roof and a fire.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
+     "Ice road: The water is the road until the thaw, and the thaw is later every year.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
@@ -27787,7 +29578,7 @@
     "what": "A shrine: A holy place by the way.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -27964,7 +29755,7 @@
     "what": "A shrine: A holy place by the way.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -27995,7 +29786,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -28052,7 +29843,7 @@
     "what": "A smith: Gear is made and mended here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -28228,7 +30019,7 @@
     "what": "A smith: Gear is made and mended here.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -28258,7 +30049,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -28316,7 +30107,7 @@
     "what": "A town: A market, an inn, and people who talk.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland"
@@ -28431,7 +30222,7 @@
     "what": "A town: A market, an inn, and people who talk.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland"
@@ -28476,7 +30267,7 @@
     "what": "A trader: Wares are bought and sold here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -28651,7 +30442,7 @@
     "what": "A trader: Wares are bought and sold here.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -28676,7 +30467,7 @@
     "family": "water",
     "kindsOfLand": [
      "Ferry: A rope, a flat boat, and a man who does not take coin.",
-     "Ice road: The lake is the road until spring, and spring has a say."
+     "Ice road: The water is the road until the thaw, and the thaw is later every year."
     ],
     "grounds": [
      "farmland",
@@ -28735,7 +30526,7 @@
     "what": "A trainer: Cards are taught and bettered here.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland",
@@ -28881,7 +30672,7 @@
     "what": "A trainer: Cards are taught and bettered here.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",
@@ -28905,7 +30696,7 @@
     "what": "A trainer: Cards are taught and bettered here.",
     "family": "water",
     "kindsOfLand": [
-     "Ice road: The lake is the road until spring, and spring has a say.",
+     "Ice road: The water is the road until the thaw, and the thaw is later every year.",
      "Ferry: A rope, a flat boat, and a man who does not take coin."
     ],
     "grounds": [
@@ -28962,7 +30753,7 @@
     "what": "A village: A few roofs and a well.",
     "family": "hold",
     "kindsOfLand": [
-     "Garrison: A wall of shields is only as brave as its worst man."
+     "Garrison: Some king built the wall, and no king has paid for it in three years."
     ],
     "grounds": [
      "farmland"
@@ -29105,7 +30896,7 @@
     "what": "A village: A few roofs and a well.",
     "family": "war",
     "kindsOfLand": [
-     "Battlefield: Yesterday it was a barley field. The barley lost as well."
+     "Battlefield: It was a barley field before the war. The barley lost as well."
     ],
     "grounds": [
      "farmland",

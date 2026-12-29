@@ -267,3 +267,22 @@ dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px;
 @media (max-width: 1180px) { .status, main, .vbody { grid-template-columns: minmax(0, 1fr); } .groups { position: static; } .big { height: 62vh; }
   .top { flex-wrap: wrap; gap: 8px 26px; padding: 9px 28px; } .find { order: 3; flex-basis: 100%; max-width: none; }
   .hit { grid-template-columns: 84px minmax(0, 1fr) minmax(0, 1fr); } .hit .hs { grid-column: 2; } .hit .ha { grid-column: 3; } }
+
+/* the edges of a picture, set by hand (cut.js) */
+.byhand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; }
+.cut { position: fixed; inset: 0; z-index: 40; background: rgba(10, 12, 15, .97); display: grid; grid-template-columns: minmax(0, 1fr) 420px; }
+.cutstage { display: grid; place-items: center; padding: 26px; min-height: 0; container-type: size; user-select: none; }
+.cutpic { position: relative; aspect-ratio: var(--w) / var(--h); width: min(100cqw, 100cqh * var(--w) / var(--h)); touch-action: none; }
+.cutpic > img { display: block; width: 100%; height: 100%; }
+.cutpic .off { position: absolute; background: rgba(8, 9, 11, .74); pointer-events: none; }
+.cutbox { position: absolute; cursor: move; box-shadow: 0 0 0 1px #14171c, 0 0 0 3px var(--acc2), 0 0 0 4px #14171c; }
+.cutbox .h { position: absolute; }
+.cutbox .n, .cutbox .s { left: 0; right: 0; height: 18px; cursor: ns-resize; } .cutbox .n { top: -10px; } .cutbox .s { bottom: -10px; }
+.cutbox .w, .cutbox .e { top: 0; bottom: 0; width: 18px; cursor: ew-resize; } .cutbox .w { left: -10px; } .cutbox .e { right: -10px; }
+.cutbox .nw, .cutbox .ne, .cutbox .se, .cutbox .sw { width: 22px; height: 22px; background: var(--acc2); box-shadow: 0 0 0 2px #14171c; }
+.cutbox .nw { left: -11px; top: -11px; cursor: nwse-resize; } .cutbox .se { right: -11px; bottom: -11px; cursor: nwse-resize; }
+.cutbox .ne { right: -11px; top: -11px; cursor: nesw-resize; } .cutbox .sw { left: -11px; bottom: -11px; cursor: nesw-resize; }
+.cutside { background: var(--panel); border-left: 1px solid var(--line); padding: 26px 26px 30px; overflow: auto; } .cutside p { margin: 12px 0 0; }
+.cutside .acts { display: flex; gap: 12px; margin-top: 16px; }
+.cutshow { margin-top: 18px; } .cutshow .field { position: relative; overflow: hidden; max-width: 100%; border: 1px solid var(--line); box-sizing: content-box; }
+.cutshow img { position: absolute; max-width: none; } .cutshow .cap { color: var(--dim); font-size: 14px; margin-top: 5px; }

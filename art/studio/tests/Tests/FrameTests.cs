@@ -194,6 +194,69 @@ public class FrameTests
         Assert.Equal(png, File.ReadAllBytes(repo.Layout.OriginalFile(strike.Id)));
     }
 
+    [Fact]
+    public void Edges_set_by_hand_hold_when_the_picture_is_made_again_and_until_the_program_is_told_to_look()
+    {
+        using var repo = new TestRepo();
+        Asset strike = repo.Asset("card/strike");
+        PictureClass cls = repo.ClassOf(strike.Id);
+        Image<Rgb24> image = Draw.Grain(cls.PaintW, cls.PaintH, 21, low: 20, high: 90);
+        Draw.Fill(image, 0, 0, 16, cls.PaintH, Pale);
+        Draw.Fill(image, cls.PaintW - 16, 0, cls.PaintW, cls.PaintH, Pale);
+        byte[] png = Draw.Png(image);
+        Library library = repo.NewLibrary();
+        library.Arrive(strike, cls, repo.Style.Trim, 11, false, png, Draw.Record(11));
+        long found = library.Of(strike.Id).Final!.T;
+
+        Assert.True(library.CutByHand(strike, cls, new Box(40, 60, 128, 128)));
+        JsonObject record = library.RecordOf(strike.Id)!;
+        Assert.True((bool)record["hand"]!);
+        Assert.False((bool)record["whole"]!);
+        Assert.Equal("[40,60,128,128]", record["kept"]!.ToJsonString());                  // exactly the part that was chosen
+        Assert.Equal("{\"left\":40,\"right\":88,\"top\":60,\"bottom\":68}", record["cut"]!.ToJsonString());
+        Assert.Equal(11, (long)record["seed"]!);
+        long byHand = library.Of(strike.Id).Final!.T;
+        Assert.NotEqual(found, byHand);
+        Assert.Equal(png, File.ReadAllBytes(repo.Layout.OriginalFile(strike.Id)));        // the original stays as it was painted
+
+        // Made again from its original: the same part.
+        Assert.True(library.Remake(strike, cls, repo.Style.Trim));
+        Assert.Equal(byHand, library.Of(strike.Id).Final!.T);
+        Assert.True((bool)library.RecordOf(strike.Id)!["hand"]!);
+
+        // Another picture takes its place, and then it comes back: still the same part. The other one has no such note.
+        library.Arrive(strike, cls, repo.Style.Trim, 12, true, Draw.Painted(cls, 12), Draw.Record(12));
+        library.Use(strike, cls, repo.Style.Trim, 12);
+        Assert.Null(library.RecordOf(strike.Id)!["hand"]);
+        library.Use(strike, cls, repo.Style.Trim, 11);
+        Assert.Equal(byHand, library.Of(strike.Id).Final!.T);
+        Assert.Equal("[40,60,128,128]", library.RecordOf(strike.Id)!["kept"]!.ToJsonString());
+
+        // The program looks for the frame again: the note is gone, and the picture is what it was at first.
+        Assert.True(library.Rebuild(strike, cls, repo.Style.Trim, whole: false));
+        Assert.Null(library.RecordOf(strike.Id)!["hand"]);
+        Assert.Equal(found, library.Of(strike.Id).Final!.T);
+    }
+
+    [Theory]
+    [InlineData(-50, -50, 400, 400, "[0,0,256,256]")]       // past the edges: held to the picture
+    [InlineData(0, 0, 200, 100, "[50,0,100,100]")]          // another shape: brought to the shape of the class, around the middle
+    [InlineData(200, 200, 40, 40, null)]                    // too small
+    [InlineData(230, 10, 100, 100, null)]                   // too little of it lies on the picture
+    public void A_part_chosen_by_hand_is_held_to_the_picture_and_to_the_shape_of_its_class(int x, int y, int w, int h, string? kept)
+    {
+        using var repo = new TestRepo();
+        Asset strike = repo.Asset("card/strike");
+        PictureClass cls = repo.ClassOf(strike.Id);
+        Library library = repo.NewLibrary();
+        library.Arrive(strike, cls, repo.Style.Trim, 11, false, Draw.Painted(cls, 11), Draw.Record(11));
+        long before = library.Of(strike.Id).Final!.T;
+
+        Assert.Equal(kept != null, library.CutByHand(strike, cls, new Box(x, y, w, h)));
+        if (kept != null) Assert.Equal(kept, library.RecordOf(strike.Id)!["kept"]!.ToJsonString());
+        else Assert.Equal(before, library.Of(strike.Id).Final!.T);
+    }
+
     private static bool HasPaleEdge(string jpegFile)
     {
         using Image<Rgb24> image = Image.Load<Rgb24>(jpegFile);

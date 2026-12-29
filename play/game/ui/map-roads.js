@@ -255,7 +255,7 @@ function mount(env) { const W = env.W, P = env.P, N = env.N, R = N.roads, ctx = 
   // Where the page lays something over the top of the map (env.cover: how far right and how far down it reaches), the sign of whose land this is
   // stands under it, and the list of the realms under that
   function place() { const c = env.cover && env.cover(), vw = env.view()[0], low = !!c && c[0] > vw - 92 - (where.offsetWidth || 300) - 12 && c[1] > 16; where.classList.toggle('low', low); where.style.top = low ? Math.round(c[1] + 10) + 'px' : '';
-    key.style.top = low ? Math.round(c[1] + 20 + (where.offsetHeight || 60)) + 'px' : ''; }
+    key.style.top = low ? Math.round(c[1] + 20 + (where.offsetParent ? where.offsetHeight || 60 : -10)) + 'px' : ''; }   // (a page that says elsewhere whose land this is does not show the sign: then the list stands in its place)
   // the realms by name, in realm mode: colour, name, ruler, capital, and what the page says of each (your favour)
   function realmKey() { const K = env.K(), here = W.sites[env.at()].realm;
     key.innerHTML = '<div class="t-label">The realms</div>' + W.realms.map(Rm => { const c = W.sites[Rm.capital], seen = (c && K[c.id] ? c : null) || W.sites.find(s => s.realm === Rm.id && K[s.id]), D = (seen && env.describe && env.describe(seen)) || {}, rows = (D.realmRows || []).map(r => ` · ${esc(r[0])} ${r[1]}`).join('');

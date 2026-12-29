@@ -113,8 +113,28 @@ const HUE = { body: 'blood', max: 'blood', bleed: 'blood', wound: 'blood', count
   's-oath': 'oath', 's-counter': 'counter', 's-quick': 'quick', 's-foul': 'foul', 's-faith': 'faith', 's-blood': 'blood', 's-common': 'common', 's-any': 'common',
   's-heavy': 'bronze', 's-curse': 'violet', 's-bleed': 'blood', 's-fear': 'bone', 's-company': 'sage', 's-nerve': 'ember', 's-tempo': 'steel' };
 HUE['s-loft'] = 'loft';   // the Fencing Loft
+// The Stone Rite: the school's mark (standing stones), a Rite (a trilithon), Ripe (a fruit), Released (a burst) and an Ally (a paw)
+Object.assign(ICONS, { 's-rite': F('M6.1 15L5.2 6.4C5 3.6 6.3 1.4 8 1.4S11 3.6 10.8 6.4L9.9 15Z', 'M1.2 15L1.9 10.2H4.1L4.8 15Z', 'M11.2 15L11.9 10.2H14.1L14.8 15Z'), rite: F('M1.2 2.2H14.8V5.4H1.2Z', 'M2.6 6.4H6.2L6.6 14.8H2.2Z', 'M9.8 6.4H13.4L13.8 14.8H9.4Z'), ripe: F('M8 5.2C11.3 5.2 13.6 7.3 13.6 10.1S11.3 15 8 15 2.4 12.9 2.4 10.1 4.7 5.2 8 5.2Z', 'M8.3 4.6C8.3 2.7 9.5 1.3 11.8 1 11.8 3 10.6 4.4 8.3 4.6Z'), release: F('M5.9 8a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z', 'M7.2 .8H8.8V4.4H7.2Z', 'M7.2 11.6H8.8V15.2H7.2Z', 'M.8 7.2H4.4V8.8H.8Z', 'M11.6 7.2H15.2V8.8H11.6Z', 'M2.3 3.4L3.4 2.3 5.9 4.8 4.8 5.9Z', 'M12.6 2.3L13.7 3.4 11.2 5.9 10.1 4.8Z', 'M4.8 10.1L5.9 11.2 3.4 13.7 2.3 12.6Z', 'M11.2 10.1L13.7 12.6 12.6 13.7 10.1 11.2Z'), ally: F('M8 8.3C10.3 8.3 12.2 10.4 12.2 12.5 12.2 14.1 11 14.9 9.6 14.5 8.6 14.2 7.4 14.2 6.4 14.5 5 14.9 3.8 14.1 3.8 12.5 3.8 10.4 5.7 8.3 8 8.3Z', 'M1.5 7.3a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z', 'M4.3 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z', 'M8.5 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z', 'M11.5 7.3a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z') });
+Object.assign(HUE, { 's-rite': 'rite', rite: 'rite', ripe: 'gold', release: 'rite', ally: 'sage' });
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
+
+// ---- the twelve laws of the land: one symbol for each kind of land, named law-<kind> (Kit.icon('law-ice-road')). They are drawn by the rules of the family above:
+// a solid shape on the field of 16, one idea each, nothing thinner than 1.2. Kit.lawPaths holds the same drawings as plain paths, for the map, which draws on a canvas.
+const LAW_PATHS = {
+  'ice-road': ['M1.5 2H14.5V4.4H13.5L12.2 10.2 10.9 4.4H9.5L8 14.6 6.5 4.4H5.1L3.8 10.2 2.5 4.4H1.5Z'],                                                    // icicles under an edge: cold hands
+  garrison: ['M1.6 2.6H5.2V10.2L3.4 13.4 1.6 10.2Z', 'M6.2 2.6H9.8V10.2L8 13.4 6.2 10.2Z', 'M10.8 2.6H14.4V10.2L12.6 13.4 10.8 10.2Z'],                   // three shields side by side: in the line
+  battlefield: ['M7.2 1.2H8.8V14.8H7.2Z', 'M8.8 5.3C10.6 5.1 12.1 4.1 13.1 2.3C15.5 5.1 15.5 8.7 13.1 11.5C12.1 9.7 10.6 8.7 8.8 8.5Z', 'M7.2 5.3C5.4 5.1 3.9 4.1 2.9 2.3C.5 5.1 .5 8.7 2.9 11.5C3.9 9.7 5.4 8.7 7.2 8.5Z'],   // a war axe with two blades: no quarter
+  heath: ['M3.4 9.4a4.6 4.6 0 0 1 9.2 0Z', 'M1 10.6H15V12.3H1Z', 'M4 13.4H12V14.7H4Z'],                                                                  // a low sun over flat land: open ground
+  'market-town': ['M7.3 1.6H8.7V3H14V4.4H8.7V12.6H11V14.2H5V12.6H7.3V4.4H2V3H7.3Z', 'M1.2 8.2H5.8A2.3 2.3 0 0 1 1.2 8.2Z', 'M10.2 8.2H14.8A2.3 2.3 0 0 1 10.2 8.2Z', 'M2.9 4.4H4.1V8.2H2.9Z', 'M11.9 4.4H13.1V8.2H11.9Z'],   // scales: the peace of the market
+  mine: ['M.8 8.6C2.4 3 13.6 3 15.2 8.6L13.3 8.9C11.8 5.6 4.2 5.6 2.7 8.9Z', 'M7.1 4.6H8.9V14.6H7.1Z'],                                                  // a pick: deeper
+  catacomb: ['M.6 6.6L1.9 5.8C3.7 8.4 5.8 9.6 8 9.6S12.3 8.4 14.1 5.8L15.4 6.6C13.3 9.8 10.8 11.3 8 11.3S2.7 9.8.6 6.6Z', 'M7.3 11.9H8.7V14.6H7.3Z', 'M3.5 10.6L4.8 11.3 3.6 13.6 2.3 12.9Z', 'M12.5 10.6L13.7 12.9 12.4 13.6 11.2 11.3Z'],   // a closed eye: tread softly
+  ferry: ['M1.2 9.2H14.8L12.4 13.8H3.6Z', 'M7.2 1.6H8.6V8.2H7.2Z', 'M9.4 2.2L13.2 4.4 9.4 6.6Z'],                                                        // a boat: the fare
+  'old-road': ['M4.4 14.6V5.6A3.6 3.6 0 0 1 11.6 5.6V14.6ZM6.4 6.6V8H9.6V6.6ZM6.4 9.4V10.8H9.6V9.4Z', 'M2 13.2H14V14.6H2Z'],                              // a milestone: the long march
+  'fallen-hall': ['M3.2 14.4V6.6A4.8 4.8 0 0 1 12.8 6.6V14.4H9.4V11.4H6.6V14.4ZM5 6.4V7.9H11V6.4Z'],                                                     // a helm: the one who is left
+  'pilgrim-road': ['M7.1 1.4H8.9V4.2H11.8V6H8.9V11.4H7.1V6H4.2V4.2H7.1Z', 'M4.6 11.4H11.4V12.9H13V14.6H3V12.9H4.6Z'],                                    // a wayside cross on its steps: the pilgrim road
+  'standing-stones': ['M3.2 7.4H6V14.6H3.2Z', 'M10 6.4H12.8V14.6H10Z', 'M1.8 4.6L13.6 1.6 14.2 3.9 2.4 6.9Z'] };                                         // two stones, and the lintel slipped: nothing where it was
+for (const k of Object.keys(LAW_PATHS)) ICONS['law-' + k] = F(...LAW_PATHS[k]);
 
 // ---------------------------------------------------------------------------------------------------------------- the glossary
 // Every rule word is explained in one place: data/glossary.js. A page teaches the kit those words once, Kit.learn(DATA.glossary), and the
@@ -202,7 +222,7 @@ function helpHtml(spec) { const P = helpParts(spec); if (!P.words.length && !P.c
 // a card shown whole, with its words explained beside it: what opens from a card's name plate (Kit.mini)
 function cardTip(spec) { const F = X(); if (!F) return null; let id = spec.card, up = !!spec.up; if (/\+$/.test(id)) { id = id.slice(0, -1); up = true; }
   if (!F.CARDS[id]) return null; const ref = { id, up }, S = CFG.state(), I = info(ref, S, { side: spec.side }), more = helpHtml({ id, up, side: spec.side });
-  return `<div>${card(ref, S, { side: spec.side, tips: false })}</div><div class="side"><h4>${esc(I.K.name)}</h4><span class="k">${esc(I.kind)}</span>${I.K.flavour ? `<p class="flav">${esc(I.K.flavour)}</p>` : ''}${[].concat(spec.t || []).filter(Boolean).map(t => `<p>${rich(t, { tips: false })}</p>`).join('')}${spec.foot ? `<p class="foot">${esc(spec.foot)}</p>` : ''}</div>${more ? `<div class="kit-help in">${more}</div>` : ''}`; }
+  return `<div>${card(ref, S, { side: spec.side, tips: false })}</div><div class="side"><h4>${esc(I.K.name)}</h4><span class="k">${esc(I.kind)}</span>${I.K.flavour ? `<p class="flav">${esc(I.K.flavour)}</p>` : ''}${I.K.most ? `<p>Your deck can hold no more than ${I.K.most} of this card.</p>` : ''}${[].concat(spec.t || []).filter(Boolean).map(t => `<p>${rich(t, { tips: false })}</p>`).join('')}${spec.foot ? `<p class="foot">${esc(spec.foot)}</p>` : ''}</div>${more ? `<div class="kit-help in">${more}</div>` : ''}`; }
 function showTip(a) { if (TIP.off || !a.isConnected) return; let spec = a.getAttribute('data-tip'); if (!spec) return; if (spec[0] === '{') { try { spec = JSON.parse(spec); } catch (e) { return; } }
   const html = tipHtml(spec, a); if (!html) return; const el = TIP.el = doc.createElement('div'); el.className = 'kit-tip' + (typeof spec === 'object' && spec.card || (typeof spec === 'string' && spec.startsWith('card:')) ? ' withcard' : ''); el.setAttribute('role', 'tooltip'); el.innerHTML = html; doc.body.appendChild(el);
   const r = a.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = root.innerWidth, vh = root.innerHeight, gap = 9;
@@ -298,7 +318,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
   for (const p of x.parts || []) switch (p.from) {
     case 'might': case 'finesse': case 'wits': case 'presence': add(`${p.from[0].toUpperCase() + p.from.slice(1)} ${p.of}`, p.n); break;
     case 'gear': add('Your gear', p.n); break;
-    case 'level': { const m = who === 'foe' && fight && fight.foe.hitMod || 0; if (p.n - m) add('The enemy’s strength in this land', p.n - m); if (m) add('This enemy’s own', m); break; }
+    case 'level': { const m = who === 'foe' && fight && fight.foe.hitMod || 0; if (p.n - m) add('The enemy’s strength in this ' + (S && S.g && !S.map ? 'stretch' : 'land'), p.n - m); if (m) add('This enemy’s own', m); break; }
     case 'weak': add(who === 'foe' ? 'The enemy is Weakened' : 'You are Weakened', p.n); break;
     case 'chain': add(`${some(fight ? fight.turn.attacks : 0, 'attack')} you made this round`, p.n); break;
     case 'edge': if (who === 'foe') add(p.n > 0 ? 'The enemy grew stronger in this fight' : 'Lowered for the rest of this fight', p.n);
@@ -572,15 +592,34 @@ function stone() { if (stoned) return; stoned = true; if (typeof document === 'u
       for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) g.fillRect(x + dx, y + dy, z, z); }
     document.documentElement.style.setProperty('--tx-stone', `url(${c.toDataURL('image/png')})`); } catch (e) {} }
 // The gem sits in a notch of the border: the inner rule lifts into a point over it, and the stone hangs into the channel between the rules.
-// The stone grows with the rarity. A legendary adds two studs on the rule; a mythic is set with three stones.
+// Each rarity has a stone of its own cut, and it grows with the rarity: a common card has a plain iron stud, an uncommon one a stone of four
+// facets, a rare one a table cut into it, a legendary one a star of eight with two studs on the rule, and a mythic one three opals.
 function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
   const stone = (x, h, off, cls) => { const cy = base - h, pk = r2(cy - h - off), f = r2(18.5 - pk);
     return { f, mask: `<path class="s-mask" d="M${r2(x - f + .5)} 19.4V18L${x} ${r2(pk - .3)}L${r2(x + f - .5)} 18V19.4Z"/>`, bez: `<path class="s-bez" d="M${r2(x - f)} 18.5L${x} ${pk}L${r2(x + f)} 18.5"/>`,
-      gem: `<g class="s-gem ${cls || ''}"><path class="g1" d="M${x} ${cy - h}L${x - h} ${cy}H${x}Z"/><path class="g2" d="M${x} ${cy - h}L${x + h} ${cy}H${x}Z"/><path class="g3" d="M${x - h} ${cy}L${x} ${cy + h}V${cy}Z"/><path class="g4" d="M${x + h} ${cy}L${x} ${cy + h}V${cy}Z"/></g>` }; };
+      gem: `<g class="s-gem ${cls || ''}">${cut(x, cy, h, cls)}</g>` }; };
+  const four = (x, cy, h) => `<path class="g1" d="M${x} ${cy - h}L${x - h} ${cy}H${x}Z"/><path class="g2" d="M${x} ${cy - h}L${x + h} ${cy}H${x}Z"/><path class="g3" d="M${x - h} ${cy}L${x} ${cy + h}V${cy}Z"/><path class="g4" d="M${x + h} ${cy}L${x} ${cy + h}V${cy}Z"/>`;
+  const dia = (x, cy, h, c) => `<path class="${c}" d="M${x} ${r2(cy - h)}L${r2(x + h)} ${cy}L${x} ${r2(cy + h)}L${r2(x - h)} ${cy}Z"/>`;
+  const cut = (x, cy, h, cls) => { if (t === 0) return dia(x, cy, h, 'g4') + dia(x, cy, h - 1.1, 'g0') + `<path class="gl" d="M${r2(x - h + 1.9)} ${cy}L${x} ${r2(cy - h + 1.9)}"/>`;
+    if (t === 1 || cls) return four(x, cy, h) + (cls ? '' : `<path class="gl" d="M${r2(x - h + 1.4)} ${cy}L${x} ${r2(cy - h + 1.4)}"/>`);
+    const k = r2(h * .5); if (t === 2) return four(x, cy, h) + dia(x, cy, k, 'gt') + `<path class="gl" d="M${r2(x - k + .6)} ${cy}L${x} ${r2(cy - k + .6)}"/>`;
+    // a star of eight: from the middle, light and dark by turns
+    const o = [[0, -h], [h / 2, -h / 2], [h, 0], [h / 2, h / 2], [0, h], [-h / 2, h / 2], [-h, 0], [-h / 2, -h / 2]].map(([a, b]) => [r2(x + a), r2(cy + b)]), tone = ['g1', 'g3', 'g2', 'g4', 'g3', 'g4', 'g2', 'g1'];
+    return o.map((p, i) => { const q = o[(i + 1) % 8]; return `<path class="${tone[i]}" d="M${x} ${cy}L${p[0]} ${p[1]}L${q[0]} ${q[1]}Z"/>`; }).join('') + dia(x, cy, r2(h * .34), 'gt'); };
   const stud = x => `<path class="s-stud" d="M${r2(x)} 16l2.5 2.5l-2.5 2.5l-2.5 -2.5Z"/>`;
-  const m = stone(cx, [5.5, 5.5, 6.5, 7.5, 8][t], 4.24), parts = [m];
+  const m = stone(cx, [4.6, 5.6, 6.8, 8, 8.4][t], 4.24), parts = [m];
   if (t === 4) { const d = m.f + 11.5; parts.push(stone(r2(cx - d), 4, 3.54, 'side'), stone(r2(cx + d), 4, 3.54, 'side')); }
   return `<svg class="c-set" viewBox="0 -4 64 28" width="64" height="28">${parts.map(p => p.mask).join('')}${parts.map(p => p.bez).join('')}${t === 3 ? stud(cx - m.f - 7) + stud(cx + m.f + 7) : ''}${parts.map(p => p.gem).join('')}</svg>`; }
+
+// The line under a card's name. Cards are shown at any size and place, so a line of one point falls between two rows of screen pixels on some cards and
+// looks thicker there. Once cards have been drawn and stand still, each line is made as high as whole screen pixels and moved by less than one onto them.
+let crispT = 0;
+function crisp() { const px = root.devicePixelRatio || 1, l = [];
+  for (const el of document.querySelectorAll('.fF .c-bar')) { const w = el.offsetWidth, box = el.closest('.cw') || el.closest('.fF'), r = w ? el.getBoundingClientRect() : null, z = r ? r.width / w : 0; if (z > .2) l.push([el, z, box.getBoundingClientRect().top, r.bottom]); }
+  // inside the card a box is painted on whole points (at: where the line is painted); the card's own size and place come on top of that
+  for (const [el, z, from, bottom] of l) { const at = from + Math.round((bottom - from) / z - 3) * z, n = Math.max(1, Math.round(z * px - .25)); el.style.setProperty('--lh', (n / px / z).toFixed(4)); el.style.setProperty('--ly', ((Math.round(at * px) / px - at) / z).toFixed(4) + 'px'); } }
+const crispSoon = () => { if (typeof document === 'undefined' || !document.querySelectorAll) return; clearTimeout(crispT); crispT = setTimeout(() => root.requestAnimationFrame(crisp), 240); };
+if (typeof document !== 'undefined' && root.addEventListener) root.addEventListener('resize', crispSoon);
 
 // everything a card shows, worked out once: used by the card and by what stands beside it
 // The words are the rules' own (Fight.text): numbers as they stand now, marked where they stand higher or lower than usual. Nothing is reckoned here.
@@ -676,7 +715,10 @@ const schoolMark = (K, t) => { const T = K.school && ICONS['s-' + K.school] ? sc
 // A number that something changes opens its reckoning. A number that grows has a line of its own at the foot of the words: "Now 12".
 // With tips, the card as a whole explains itself too: its bold words and the cards it makes stand beside it while the pointer is on it.
 const KIND_WORD = { attack: 'attack', guard: 'guard card', trick: 'trick', curse: 'curse', companion: 'companion', burden: 'burden' };
-function card(ref, S, o) { o = o || {}; stone(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
+// The Stone Rite (design/cards/stone-rite.js): two kinds of card that stand on the field, the words that go with them, and what its numbers count
+Object.assign(TYPE, { rite: ['Rite', 'rite'], ally: ['Ally', 'ally'] }); Object.assign(KIND_WORD, { rite: 'rite', ally: 'ally' }); Object.assign(ALIAS, { rites: 'rite', release: 'released', releasing: 'released', allies: 'ally' });
+Object.assign(COUNTED, { riteRounds: n => some(n, 'round') + ' your Rite has stood', field: n => `${n} of your Rite and your Ally on the field`, foeLost: n => `${n} Health the enemy has lost this round` });
+function card(ref, S, o) { o = o || {}; stone(); crispSoon(); const I = info(ref, S, o), K = I.K, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
   const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + (K.pic || I.c.id) : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
@@ -723,6 +765,7 @@ function fit(box, o) { o = Object.assign({ w: 1600, h: 900 }, o); const mw = o.m
 
 const api = { config, art: (kind, id, tier) => id == null ? null : CFG.art(kind, id, tier), finals, look, final, picture, pic, thing, esc, icon, icons: ICONS, glossary, gloss, learn, tip, term, rich, lines, pix, figure, tile, plate, paint, card, cardInfo: info, cardHelp: helpHtml, cardMakes: makes, numberTip, back, mini, setting, signed, val, bar, pips, gems, shield, lozenge, chip, btn, sheet, fit,
   TYPE, RARITY, TRAIT, get zoom() { return ZOOM; }, get toning() { return { pictures: BAKE.n, ms: +BAKE.ms.toFixed(1), most: +BAKE.most.toFixed(1), waiting: BAKE.wait.size }; } };
+api.lawPaths = LAW_PATHS;   // the symbols of the laws of the land as plain paths (the map draws them on its canvas)
 // ---------------------------------------------------------------------------------------------------------------- the kinds of place
 // One sign for every kind of site and of service, the same on the map and in every list: Kit.kind('healer') beside "A healer" in a town, in the
 // map's panel, in a line that counts kinds. kind: [its drawing, its tone]. A drawing is the name of a symbol above, or the map's own shape on a field

@@ -1,0 +1,152 @@
+{
+ "figure/stranger-pardoner": {
+  "subject": "a pardoner, a sleek smiling man of forty with a round smooth face, lank yellow hair to the shoulders and soft white hands, in a long tawny wool gown and a flat black cap with a pewter badge, holding a fan of folded sheets with dangling red wax seals before his chest",
+  "setting": "on the steps of a market cross, with stalls and a church tower dim behind his shoulders, under a mild hazy blue sky",
+  "mood": "Smooth, sure, and never short of stock. Soft hazy daylight on red wax."
+ },
+ "figure/stranger-sharper": {
+  "subject": "a sharper, a slight quick man of thirty with a foxy freckled face, red stubble and one eyebrow raised, in a patched ochre jerkin and a green hood pushed back, bending over a small board at chest height on which three wooden cups stand upturned, one hand lifting the middle cup",
+  "setting": "at a barrel-head in a market crowd, with backs and elbows dim behind his shoulders, in clear noon daylight",
+  "mood": "Friendly, patient, and far too fast. Clear bright daylight."
+ },
+ "figure/stranger-recruiting-sergeant": {
+  "subject": "a recruiter for the king's levy, a big jovial man of forty-five with a scarred red face and a waxed fair moustache, in a dull blue padded coat with a wide leather belt and a steel cap with a red feather, holding out one silver coin on his open palm",
+  "setting": "at an ale-house bench, with tankards and a furled banner dim behind his shoulders, in warm late-afternoon light through a door",
+  "mood": "Generous, loud, and already counting you. Warm low light, long shadow."
+ },
+ "figure/stranger-tooth-drawer": {
+  "subject": "a tooth-puller, a broad cheerful man of fifty with a bald sunburnt head, a grey fringe and thick hairy wrists, in a leather waistcoat over a yellow-ochre shirt, a string of teeth hung across his chest, holding up a pair of iron pincers with one large tooth in their grip",
+  "setting": "on a fairground, with a striped booth and a gaping crowd dim behind him, under a pale blue summer sky",
+  "mood": "Merry, strong-wristed, and proud of his work. Bright open daylight."
+ },
+ "figure/stranger-dog-seller": {
+  "subject": "a dog-seller, a rangy woman of forty with a wind-reddened bony face, a grey plait over one shoulder and pale watchful eyes, in a brown leather coat and a rust-red scarf, beside a rough grey hound that sits on the tail of a cart, its head level with her shoulder",
+  "setting": "at the edge of a market, with empty wicker cages and a muddy lane dim behind them, under a low grey drizzling sky",
+  "mood": "Plain-spoken, and the dog has already decided. Soft wet grey light."
+ },
+ "figure/stranger-teller": {
+  "subject": "an old man, a wandering teller of tales with a long white beard, a brown creased face and laughing eyes, in a patched cloak of faded blue and russet squares and a wide soft hat, one hand raised as he speaks, the other holding a small skin drum at his chest",
+  "setting": "by an inn fire, with listening faces and a high-backed settle dim behind his shoulders",
+  "mood": "Lively, vague, and worth the price of a drink. Warm firelight from one side."
+ },
+ "figure/stranger-relic-pedlar": {
+  "subject": "a relic-pedlar, a hollow-cheeked man of forty-five with a black beard cut square, red-rimmed eyes and his head bowed a little, in a dusty black wool gown and a grey pilgrim's hood, carrying a shallow wooden tray slung from his neck at chest height, on it small bones and teeth laid on blue cloth",
+  "setting": "in a church porch, with a carved stone arch and beggars dim behind his shoulders, in grey rainy daylight",
+  "mood": "Solemn, vague about the details, and cheap. Grey wet light on small pale bones."
+ },
+ "figure/stranger-rat-catcher": {
+  "subject": "a rat-catcher, a small wiry man of fifty with a sharp whiskered face, a few long teeth and a greasy fur cap, in a coat sewn of many small grey pelts over a brown shirt, holding a small wicker cage against his chest, a brown ferret looking out of the front of his coat",
+  "setting": "in a granary doorway, with heaped sacks and a cat on a beam dim behind him, in dusty yellow evening light",
+  "mood": "Sly, cheerful, and smelling of his trade. Dusty low evening light."
+ },
+ "figure/stranger-spae-wife": {
+  "subject": "an old woman, a fortune-teller with a brown seamed face, one milky eye and grey hair in many thin braids, in a dark red shawl sewn with brass discs over a black gown, holding her own open hand palm up before her breast and tracing its lines with a finger",
+  "setting": "under a ragged awning at a crossroads, with a smoking brazier and a hanging bunch of feathers dim behind her, at grey dusk",
+  "mood": "Knowing, unhurried, and a little too interested in you. Dull red brazier glow in grey dusk."
+ },
+ "figure/stranger-mountebank": {
+  "subject": "a mountebank, a tall gaudy man of forty with a hooked nose, a dyed black beard and a huge practised smile, in a long robe of yellow and crimson stripes and a tall pointed crimson cap, holding a round green glass flask high in one hand, the other hand spread on his chest",
+  "setting": "on the tail of a cart made into a stage, with a boy beating a drum and a row of upturned faces dim behind him, under a clear warm blue afternoon sky",
+  "mood": "Grand, tireless, and selling one cure for everything. Strong afternoon sun, bright colours."
+ },
+ "figure/stranger-ballad-seller": {
+  "subject": "a ballad singer, a sturdy young woman of twenty-five with a long thin freckled face, narrow eyes looking aside and a loose brown plait, in a faded madder-red gown and a grey shawl, her mouth open in song, beating time on a small tambour of stretched skin held at her breast",
+  "setting": "on a market corner, with a knot of listeners and a pie stall dim behind her shoulders, under a breezy pale blue sky with white clouds",
+  "mood": "Bold, tuneful, and first with every rumour. Fresh clear daylight."
+ },
+ "figure/stranger-letter-writer": {
+  "subject": "a public scribe, a round-shouldered man of fifty-five with a bald crown, a grey fringe and tired short-sighted eyes, in a rusty black gown with stained cuffs, a goose quill behind one ear, trimming a second quill with a small knife at his chest",
+  "setting": "on a stool under a market arcade, with a stone pillar and passing townsfolk dim behind his shoulders, in cool shade with bright daylight beyond",
+  "mood": "Discreet, bored, and he has heard every secret in town. Cool arcade shade."
+ },
+ "figure/stranger-landless-knight": {
+  "subject": "a landless knight, a broad-shouldered man of thirty-five with a square unshaven jaw, straight brown hair to the collar and direct hazel eyes, in a dented steel breastplate over a patched black wool coat, a rolled grey cloak across one shoulder, his gauntleted right hand laid flat on his chest",
+  "setting": "at a town gate, with a stone arch and a tethered horse dim behind his shoulders, under a cold clear pale gold early-morning sky",
+  "mood": "Hungry, upright, and too proud to ask twice. Cold clear early light."
+ },
+ "figure/stranger-horse-coper": {
+  "subject": "a horse-dealer, a lean smiling man of forty-five with a brown leathery face, a gold ring in one ear and black hair in a short tail, in a green wool coat with horn buttons and a yellow neckcloth, one hand laid on the neck of a grey horse whose head stands beside his shoulder",
+  "setting": "at a horse fair, with a line of tethered ponies and trampled grass dim behind them, under a wide windy sky of grey and white cloud",
+  "mood": "Easy, charming, and standing in front of the fault. Bright windy daylight."
+ },
+ "figure/stranger-deserter": {
+  "subject": "a man who has run from the king's levy, thin and hunted, twenty-eight, with a long narrow face, cracked lips and eyes that will not rest, in a muddy grey cloak held shut at the throat with one hand, the other arm hugging a bundle wrapped in sacking from which a steel helmet shows",
+  "setting": "behind a barn, with a wet plank wall and a bare black tree dim behind him, under a heavy slate-grey rain sky",
+  "mood": "Frightened, cheap, and gone in a moment. Dull wet daylight."
+ },
+ "figure/stranger-palmer": {
+  "subject": "a palmer, a sun-blackened wasted man of fifty with a white beard, cracked lips and far-off pale eyes, in a ragged grey-brown pilgrim's gown and a broad hat with one scallop shell pinned to its brim, holding out an empty wooden begging bowl in both hands at his chest",
+  "setting": "on a dusty road, with a stone wayside shrine and dry hills dim behind his shoulders, under a hot yellow-white noon sky",
+  "mood": "Emptied out, grateful, and nearer heaven than you. Hard white noon light."
+ },
+ "figure/stranger-lenders-man": {
+  "subject": "a moneylender's man, a thick slab-faced man of forty with a shaved head, small close-set eyes and a soft smile, in a good black wool coat too tight across the shoulders and a silver chain, weighing a fat leather purse in one hand at his chest",
+  "setting": "beside a church door, with iron-studded oak and a stone saint in a niche dim behind him, in the grey shade of the porch",
+  "mood": "Soft-voiced, obliging, and he will find you. Grey shade, cold stone."
+ },
+ "figure/stranger-leech-gatherer": {
+  "subject": "an old woman, a leech-gatherer with a brown wrinkled face, a toothless firm mouth and white hair under a soaked grey kerchief, in a mud-brown wool gown and a sodden sheepskin, holding a wet clay jar against her breast, one black leech on the back of her hand",
+  "setting": "at the edge of a reed pond, with tall rushes and still dark water dim behind her shoulders, under a white misty morning sky",
+  "mood": "Hardy, cheerful, and wet through. Pale misty light, green and brown."
+ },
+ "figure/stranger-grinder": {
+  "subject": "a knife-grinder, a stooped talkative man of fifty with a bristly grey chin, a red wool cap and pitted cheeks, in a leather apron over a dull green tunic, bending to hold a long kitchen knife flat against a round grindstone that turns at the height of his chest",
+  "setting": "beside his barrow in a village street, with a doorway and a waiting woman dim behind his shoulders, under a mild grey afternoon sky",
+  "mood": "Chatty, handy, and good for a while. Soft grey daylight, a spray of orange sparks."
+ },
+ "figure/stranger-blind-beggar": {
+  "subject": "a blind beggar, a thin upright man of sixty with a clean linen cloth bound over his eyes, a neat grey beard and his head tilted to listen, in a patched dun wool cloak with its hood on his shoulders, holding a wooden bowl with a few small coins in it before his chest",
+  "setting": "against a sunlit stone wall at a town gate, with a cart and passers-by dim behind his shoulders, under a clear pale morning sky",
+  "mood": "Dignified, sharp-eared, and honest about it. Clear mild morning sun."
+ },
+ "figure/stranger-hedge-priest": {
+  "subject": "an unfrocked priest, a big shambling man of fifty with a red weathered face, a grey tonsure grown ragged and kind bloodshot eyes, in a muddy black cassock with a rope for a belt, holding a small wooden cross up before his chest in one fist, the other hand raised to bless",
+  "setting": "in a roadside ditch under a thorn hedge, with a grey field and crows dim behind his shoulders, under a low wet lead-grey sky",
+  "mood": "Disgraced, sincere, and cheaper than a church. Flat wet grey light."
+ },
+ "figure/stranger-runaway": {
+  "subject": "a runaway novice, a young woman of nineteen with a long thin pale face, narrow frightened eyes looking aside and cropped fair hair uneven under a slipping white linen veil, in a torn grey novice's habit with a man's brown cloak thrown over it, clutching a small bundle to her breast",
+  "setting": "at a crossroads, with a leaning wayside cross and a dark wood dim behind her shoulders, under a violet evening sky",
+  "mood": "Afraid, resolved, and not going back. Violet dusk, the last light on her face."
+ },
+ "figure/stranger-fowler": {
+  "subject": "a fowler, a lean brown man of forty-five with a hawk nose, a week of black stubble and steady narrow eyes, in a moss-green wool hood and a patched leather jerkin hung with snares of cord, a large black raven perched on his raised wrist at the height of his face, its beak open",
+  "setting": "at the edge of a marsh, with reeds and a line of nets on poles dim behind his shoulders, under a cold yellow dawn sky",
+  "mood": "Close-mouthed, patient, and the bird does the talking. Cold yellow dawn light."
+ },
+ "figure/stranger-gravedigger": {
+  "subject": "a gravedigger, a bent long-armed man of sixty with a grey earth-stained face, a slack lower lip and deep-set dull eyes, in a clay-smeared brown smock and a sack hood, holding a cloth open on his palms at his chest, on it a ring, a comb and a small brass buckle",
+  "setting": "in a churchyard, with leaning wooden grave markers and a heap of fresh earth dim behind him, in grey twilight under a low dark cloud",
+  "mood": "Furtive, matter-of-fact, and sure the dead will not mind. Grey twilight, cold earth colours."
+ },
+ "figure/stranger-champion": {
+  "subject": "a fairground wrestler, a huge slope-shouldered man of thirty-five with a shaved round head, a flattened nose and a bored heavy stare, bare to the waist with a wide red sash, his thick arms folded on his chest, a silver coin on a cord round his neck",
+  "setting": "in a roped ring at a fair, with a shouting crowd and a striped tent dim behind his shoulders, under a hot hazy blue afternoon sky",
+  "mood": "Bored, immovable, and still holding the prize. Hot hazy afternoon light."
+ },
+ "figure/stranger-herald": {
+  "subject": "a herald, a tall stiff man of forty with a long solemn face, a clipped brown beard and his mouth open to cry out, in a short tabard quartered in red and gold over a blue wool coat, holding a long brass trumpet upright against his shoulder, a small square banner hanging from it",
+  "setting": "at a market cross, with gabled housefronts and a gathering crowd dim behind his shoulders, under a cold blue winter sky",
+  "mood": "Pompous, well travelled, and for sale between proclamations. Cold daylight on red and gold."
+ },
+ "figure/stranger-road-mender": {
+  "subject": "a road-mender, a squat patient man of fifty-five with a dust-grey face, a drooping moustache and one shoulder higher than the other, in a hooded sackcloth cape over a faded brown tunic, a long-handled iron shovel resting on his shoulder, both hands on its shaft at his chest",
+  "setting": "beside a muddy highway, with a heap of broken stone and a far line of poplars dim behind him, under a wide pale windy grey sky",
+  "mood": "Slow, dull to look at, and he knows every way through. Even pale daylight."
+ },
+ "figure/stranger-orphan": {
+  "subject": "a hungry child of about ten, a girl with a long thin dirty face, narrow dark eyes looking aside and matted brown hair, in a man's torn grey wool tunic that hangs off one shoulder and a strip of sacking for a shawl, both hands closed round a crust of bread at her chest",
+  "setting": "against a town wall near a gate, with a stone arch and a passing cart dim behind her shoulders, under a cold grey evening sky",
+  "mood": "Silent, watchful, and asking for nothing yet. Cold grey evening light."
+ },
+ "figure/stranger-chained-man": {
+  "subject": "a penitent in irons, a gaunt bearded man of forty-five with burning sunken eyes and a long tangle of dark hair, in a sleeveless ragged shirt of brown sackcloth, a heavy rusted iron chain wound across his chest and over one shoulder, his hands closed on its links",
+  "setting": "on a bare hill road, with a stone cross and a far grey valley dim behind his shoulders, under a huge dark storm-blue sky",
+  "mood": "Terrible, calm, and glad of the weight. Storm light on dull iron."
+ },
+ "figure/stranger-bee-wife": {
+  "subject": "a bee-wife, a broad smiling woman of fifty with a brown freckled face, strong white teeth and a straw hat with a rolled linen veil on its brim, in an undyed linen smock and a yellow-ochre apron, holding a dripping comb of honey on a wooden board at her breast",
+  "setting": "in an orchard, with a row of straw skeps on a bench and blossoming apple boughs dim behind her shoulders, under a warm soft blue May sky",
+  "mood": "Warm, generous, and nobody's fool. Soft warm daylight, gold and green."
+ }
+}

@@ -27,7 +27,8 @@ title says so, and it is cleared when a new run begins.)
   with it (see Errands and favour). Any further diplomacy between realms comes later and must not be blocked by anything built now.
 - **Time.** Every move takes 1 to 4 days. The days follow the road: how long the way is, what class of road it is, the ground it crosses,
   and a ford, ferry or pass on it (see Roads, "Days"). Days matter for the
-  promises held, and for nothing else: no enemy grows stronger because days pass.
+  promises held, for the troubles of the land and for who takes an emptied site (see The living land), and for nothing else: no enemy
+  grows stronger because days pass.
 - **How hard a fight is** depends on the grade of the land and on what the player has done, never on how far they have walked or in which
   direction (see How hard a fight is). It never stops rising, so the run has no end: it is lost when Health reaches 0.
 - **Healing is predictable.** On any site the player has dealt with, except in a town, they may make camp for as many nights as they choose, at a
@@ -308,9 +309,9 @@ hold at most 3.
 
 ## Coming back (run.js: RETURN, returnOf, returnHere)
 
-A place keeps what the player did there. Nothing is used up by leaving, and nothing comes back by leaving and arriving: the only clock is
-the count of fights won (`S.map.won`). Days never bring anything back, because days cost nothing by themselves, and so walking to an inn
-after every fight gains nothing.
+A place keeps what the player did there. Nothing is used up by leaving, and nothing comes back by leaving and arriving. What a place
+offers comes back by the count of fights won (`S.map.won`), never by days, because days cost nothing by themselves, and so walking to an
+inn after every fight gains nothing. One thing alone goes by days: who takes a site the player has emptied (see The living land).
 
 | Kind of site | What a return finds |
 | --- | --- |
@@ -318,7 +319,7 @@ after every fight gains nothing.
 | Healer, place to rest | An offer that restores Health is taken once, and says "Taken. Back after you win N more fights." It is back with the new offers. |
 | Trader, smith, trainer, shrine | A ware is bought once ("Bought."). New wares or offers after 3 won fights. |
 | A service standing alone | The same as a service in a town. |
-| Site held by enemies (fight, stronger enemy) | Slain: cleared for good. Broke and ran: quiet for 6 won fights (`RETURN.quiet`), then the same enemy holds it again, at the level enemies have by then, and never while the player stands on it. Yielded or bought off: the enemy never left. |
+| Site held by enemies (fight, stronger enemy) | Won, by slaying the enemy or by breaking it: the site is emptied, and **the same enemy never holds it again**. After 8 to 14 days someone else may: another enemy, peaceful folk, or nobody (see The living land, "An emptied site"). Nothing comes while the player stands on it. In a land whose law names its one enemy the site stays empty. Yielded or bought off: the enemy never left. |
 | Lord's seat | The lord is beaten once. The seat stays empty. |
 | Cache | Emptied once. Nothing is left. |
 | Crossing | Free to cross for the rest of the run. |
@@ -326,26 +327,104 @@ after every fight gains nothing.
 | Camp | No site: the nights slept at a site are counted (`slept`), as before. |
 
 The run keeps `stock: { [siteId]: period }` (the period of 3 won fights in which a place last dealt its offers; entering it in a later
-period deals them anew) and `fled: { [siteId]: won }` (when the enemy of a site broke and ran). `busy.news` names what is new on this
-visit. A save without the two loads with none.
+period deals them anew). `busy.news` names what is new on this visit. What becomes of an emptied site is kept in `slots` and `ran`
+(see The living land). A save without them loads with none.
 
 `Run.returnOf(S, site)` gives `{ state, text, rule, n }` for a site dealt with, `null` otherwise. `state`: `over` (nothing more happens
-there), `open` (a town or service, as it was left), `new` (new offers or a new board wait), `quiet` (its enemy ran and will be back, in
-`n` won fights), `back` (held again). `text` is the one line a screen shows ("As you left it. A new board and new offers after you win 3
-more fights.", "Cleared. The enemy ran, and is back after you win 5 more fights.", "Held again. The enemy that ran is back."); `rule`
-explains it on hover. `Run.returnHere(S, key?)` is the same for the town, or the one service, the player stands in. The result of a fight
-won by breaking the enemy says so in one line (`ret`).
+there), `open` (a town or service, as it was left), `new` (new offers or a new board wait), `quiet` (emptied: someone else may take it,
+or has and the player has not heard of it), `back` (held again, and the player knows by whom). `text` is the one line a screen shows
+("As you left it. A new board and new offers after you win 3 more fights.", "Empty. After some days someone else may hold this site.",
+"Held again: The Starved Deserter.", "Nobody has taken this site. It stays empty."); `rule` explains it on hover. `Run.returnHere(S, key?)` is the same for the town, or the one service, the player stands in. The result of a fight
+won at a site says in one line what becomes of the site, and where the enemy ran if it broke (`ret`).
 
 On the map a site dealt with shows its state (`state(site)` of the painter): grey with a tick when it is over, grey with three dots when
-it is quiet for now, a bright stud when something new waits or an enemy is back, and its plain sign while a town or service is open.
+it is emptied, a bright stud when something new waits or someone else holds it, and its plain sign while a town or service is open.
+
+## The living land (troubles.js, data/troubles.js, ui/living-view.js)
+
+Step 1 of `design/world/living/LIVING.md` (its section 0 holds the owner's rulings). The land changes with the days of a run, by causes
+of its own. Nothing is kept between runs. Every number below is in `data/troubles.js` (`TUNE`, `SLOTS`).
+
+**Troubles.** Four kinds: war, fever, failed harvest, fair. One is 10 days old when a run begins; the next begins on day 4, and then one
+every 3 days, somewhere on the continent. The kinds are dealt like cards (each comes once before any comes twice). **Where the traveller
+stands is never asked**: two walks on one seed see the same troubles on the same days (`troubles.test.js`). At most 2 wars at a time; a
+town, a land, or a pair of realms is left alone for 40 days after its trouble ends.
+
+| Kind | Where it begins | Stages, in this order (days) | What it does | What may last for the rest of the run |
+| --- | --- | --- | --- | --- |
+| War | A front between two rival realms | Muster 6 to 10 · march 4 to 8 · siege 9 to 15 · then a second town (march, siege) if the first fell · truce | Services in the towns of both realms cost 15% more. In the lands of the march 1 fight in 3 is against the host. A besieged town is shut, and its land is one grade harder. | The town falls: 1 in 2 (the second town: 35 in 100). A fallen town is sacked (in ruins), or its land passes to the realm that took it: 1 in 2 each. A city never falls. |
+| Fever | A town | Fever 6 to 10 · gate shut 8 to 12 · passed. After 5 to 9 days it reaches the nearest town within 6 days of road; at most 6 towns | Services in a town with fever cost 25% more. Then its gate is shut. In its land 1 fight in 3 is against the fever's people. | A village is left empty: 35 in 100. |
+| Failed harvest | Up to 3 neighbouring farming lands of one realm | Bread is dear 11 to 17 · hunger 14 to 22 · flight 8 to 12 · over | Services in their towns and villages cost 20% more. In the hunger the villages shut their doors and 1 fight in 3 is against the hungry. In the flight those lands are one grade harder. | A village is left empty: 1 in 3. |
+| Fair | A town, not one whose land has a trouble | Cried 16 days ahead · open 8 to 12 · over | Services in that town cost 20% less. In its land 1 fight in 3 is against the people of the fair. | Nothing. |
+
+- **The trouble's people** are enemies the game already has (`KINDS[kind].people`, by the role of the site). In a land named by a law as
+  having one enemy, and at a lord's seat, nothing changes.
+- **One grade harder** is the step of the land's grade (Quiet to Dangerous: 2 levels; Dangerous to Deadly: 2 levels; a Deadly land stays
+  as it is), and a fight there pays as the harder grade. A land is never more than one grade harder: where the worst stages of two
+  troubles would meet in one land, the earlier trouble has it. `Run.levelOf` names the step among the parts of an enemy's level.
+- **A shut town** is met at its gate: no services, no board, no tidings, and the town is not dealt with, so the player may come back.
+  **A town in ruins or a village left empty** is dealt with for good, and a camp may be made there. Cities never fall, and an inn or a
+  healer that stands alone is never touched.
+- **Rolled, not laid down whole.** The order of the stages is fixed and shown. How long a stage lasts is a span, and how the last stage
+  ends is a chance; both are rolled from the seed of the run and the number of the trouble (`chronicle(W, seed)`; each trouble has 48
+  numbers of its own, and each roll its own place among them). A saved run keeps no roll and no course.
+- **The hook for later steps:** `Run.Troubles.turn(S, id, { len: { stage: days }, odds: { chance: +/- }, end: { chance: true | false } })`
+  sets the length of a stage, shifts a chance, or decides it, for one trouble. It is kept in `S.map.troubles.turned`. No other trouble
+  moves when one is turned: who is left alone, and for how long, goes by the course each trouble had before anyone turned it. Nothing in
+  the game calls it yet.
+
+**Tidings.** What the player knows of a trouble has three grades.
+
+| Grade | How it is got | What it gives |
+| --- | --- | --- |
+| Rumour | A place tells it from further off | The kind, a rough direction, and whose lands. No place, and no mark on the map. |
+| Report | A place tells it from near by | The place, the stage, how many days old the word is, and what comes next with its numbers. A mark on the map. |
+| Sight | The player stands in a land of the trouble | The same, exact and of today. |
+
+News travels 3 days of road in a day and is no longer told when it is 40 days old. A village or an inn that stands alone gives a report
+from within 10 days of road and a rumour from within 20; a town 18 and 36; a city 28 and 56. Further off nothing is heard: a place tells
+about 3 of the 9 troubles that are abroad at one time. Tidings are told
+in one block on the sheet of the town, the village or the inn (at most 4 lines, the new and the near first), and all of them stand in the
+Journal under Tidings, each with where and on what day it was learned. One symbol stands for each kind wherever it is named: a banner
+(war), a bell (fever), a sickle (failed harvest), a pavilion (fair). The panel of the map says what a known trouble does in the land of
+the chosen site, and the legend names the four symbols.
+
+**An emptied site.** A fight or a stronger enemy's site that the player has won is a slot. **The enemy that held it never holds it
+again**, whether it was slain or ran. After 8 to 14 days, and 2 more for every other emptied site of the same land, the land settles it
+once: while a trouble stands in the land its people take it (80 in 100); else another enemy that belongs to the land takes it (45 in
+100, and 8 less for every other emptied site of the land), or peaceful folk open a place to rest, a healer, a trader or a shrine there
+(20 in 100, and 4 more for each), or nobody comes. Nothing comes to the site the player stands on. The player learns of it by coming
+there, or as a tiding in a town, a village or an inn within 8 days of road. A site that folk have settled is a service from then on. A
+lord's seat is no slot.
+
+**An enemy that broke and ran** goes to ground after 3 to 7 days at another fight site: one of the three nearest in the same land or in a
+neighbouring land that is no harder, never its old site, never a lord's seat. A site nobody has dealt with comes first, and the enemy
+that held it is displaced; else an emptied site nobody has taken. If none is free the enemy is gone. Met again it is the same enemy with
+the same deck and trophy, 1 level above what that site gives; its name says "who ran from you", and it opens the fight with a line of
+its own for that moment (`AGAIN` in `data/troubles.js`; the line stands where every voice line stands). Slain, it is gone for good. It
+may break again, and comes back at most twice in a run. The sheet of the won fight says which way it ran, and toward which land if it
+left this one. A town, a village or an inn within 8 days of road tells where it was seen.
+
+**What the run keeps** (all in `S.map`; a run without them loads with none): `troubles: { turned }` · `heard: { [troubleId]: [grade,
+event, day learned, site where] }` · `slots: { [siteId]: { d: day emptied, n: times emptied, w: wait, was: [enemies that held it],
+by: who took it (absent: not settled yet · 0: nobody · { f: enemy, t: trouble, r: runner } · { s: service }), at: day settled, k: known } }`
+· `ran: [{ f: enemy, from, d, w, to, at, n: returns, x: gone, k: known }]` · `lay: { sites: { [siteId]: service }, lands: { [landId]:
+realm } }`, the changes of the world the player knows of. `Run.world(S)` is the dealt world with `lay` laid over it; `Run.worldDealt(S)`
+is the world as it was dealt.
+
+**Calls** (`Run.Troubles`): `chron(S)` the troubles up to today · `see(S)` · `tell(S, site)` · `rowOf(S, row, from)` and `journal(S)`
+for the screens · `landNews(S, land)` · `gateNews(S, site)` · `marks(S)` for the map · `closed(S, site)` · `price(S, site, n)` ·
+`gradeOf(S, land)` · `tick(S)` · `turn(S, id, change)`. `sim.js` plays whole runs in this world; its bot passes by a town it knows to be
+shut or lost.
 
 ## What the run keeps (run.js)
 
 `S.map = { run, start, at, day, seen: { [siteId]: level }, done: { [siteId]: true }, grown (points of growth), won (fights), slept: { [siteId]: nights } }` with knowledge levels 0 unseen, 1 a site is there,
 2 kind known, 3 contents known, 4 dealt with. Besides these: `errands` (the promises held), `favour` (`{ [realmId]: n }`), and `boards`
-(`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 4` and refers to sites and lands by id, never by name, so a change of
+(`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
-version 4, and an older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` and `fled` are said under “Coming back”. The rules own knowledge; the painter only draws what it is told.
+version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -406,3 +485,38 @@ without the kit.
 ## The company on the map (run.js: “the company”)
 
 Followers and gear of the second round change the map rules at fixed places, each through one small function: the days of a way (`daysOf`: The Destrier on a long way, The Poacher’s Daughter and the Fen Pattens on a path, a ford or a pass, The Pale Horse and The Restless Boots on every way), what is known of the sites ahead (`KNOW.carried`: The Raven, the Road-Book), tolls (`coToll`: the Leper’s Clapper, the Pilgrim’s Weeds), camp (`coNoCamp`: The Restless Boots; `coNight`: The Sexton; `kit.camp`: The Alewife, the Traveller’s Cloak; `kit.lure`: the Strongbox), the first visit to a village, a town or a city (`coTown`: The Gutter Boy, The Red Ledger), doors (`kit.doors`: The Runaway Novice), errands (`coKept`, `coSlack`: The Gleeman, the Courier’s Satchel), and the prices of services (`coPrice`, `coShut`). The fields they read are listed in WORLD.md under “The second company”.
+
+## The law of the land (run.js: LAND, lawNow)
+
+Each of the twelve kinds of land has one law, and its lord one clause that twists it. `data/places.js` holds the words: `lawName`, `law`
+(in full), `lawShort` (for the panel and the list of laws), `twist` (the lord's clause in full), and what each does inside a fight in one
+line: `lawFight`, `twistFight`, `twistFightElse` (null where it does nothing in a fight). `LAND[kind]` in run.js is what plays them.
+
+Two laws were made anew:
+
+- **Answered in kind** (pilgrim road). Each of your attacks deals 3 more damage, and each attack card you play costs you 1 Health (never
+  your last). The lord is under the same law: his attacks deal 3 more, and each attack card he plays costs him 3 Health. Terms of the
+  fight: `edge`, `penance`, `foePenance` (fight.js). `LAND['pilgrim-road']` holds the numbers (`edge`, `cost`, `lordCost`; `once: true`
+  makes only the first attack card of a round cost Health).
+- **Nothing where it was** (standing stones). At the start of every round 1 card in your hand costs 1 Effort less and 1 other costs 1
+  more, for that round. Against the lord 2 cards cost more. Term of the fight: `drift` (fight.js; the card carries `shift`). When the lord
+  is beaten, the ring offers to move 1 point from the attribute where you have least to the one where you have most.
+
+A run saved under the earlier laws still loads: what the stations of the pilgrim road had counted stays in the land's `vars` and is not
+read, and 2 attributes left exchanged by the standing stones (`vars.swap`) change back once, when that land is next entered or left.
+
+`Run.lawNow(S)` says what the law of the land you stand in does at this moment, for the screens: `{ kind, icon, name, land, short, text,
+twist, fight, lord, tally, keys, lordDown, boss }`. `fight` is the law's line for the fight under way (on the map: for every fight of the
+land), `lord` the lord's clause in the fight against him, `tally` the counts the law keeps (`{ label, n, of, unit, now, note, bar }`), and
+`keys` the terms of the fight that the law has set. How the screens show it: ui/README.md, "The law of the land on the map screens".
+
+
+## Keepers, the week, a town's day, strangers (keepers.js)
+
+Added by one marked block at the end of `run.js`, which lays `keepers.js` over `push`, `shopSheet`, `offersOf`, `buy`, `next`, `fits`, `pickCard`, `fightOver` and `sight`. The catalogue and the rules in full: `design/world/living/KEEPERS.md`.
+
+- **A keeper** keeps each service of a town and each lone healer, smith, trader, trainer, shrine and place to rest (`data/keepers.js`: `KEPT` says which services, `KEEPERS` who). The dice are `mix32(mix32(run, site), hash(service))`: the same run and place give the same person, temper, name and menu. `Run.keeperAt(S, site, service)`, `Run.menuOf(S, site, service)`.
+- **The safeguard** (`siteKeepers`): where a place sold Health for coin it still does, and a town that sold an upgrade or a removal for coin still does. `Run.staples(S, site)` gives `{ need, have, keepers }`.
+- **The price** of an offer is worked out in one function, `priceOf`: the keeper's temper, the second visit, what is free, the day of the town, and the state of the land (`landShift`, nothing today). `offersOf` gives an offer `cost: { k, text }` where it is paid with something that is not coin (`pay` on the offer: trophy, card, news, debt, errand), and `usual` where the day moved its price.
+- **The week:** `Run.weekOf(S, site)` gives `{ n, name, holy, market: { n, name, away } }`. The day of a town and a stranger are rolled on arrival from the run, the town and the day, and kept in `S.map.keep.day[site]` and `S.map.keep.str[site]`; a town's sheet carries them as `week`, `day` and `stranger`. `Run.townOffer(S, 'day' | 'stranger')` reads the one choice, `Run.townDo` takes it, `Run.townSet` sets them for a check.
+- **What the run keeps:** `S.map.keep = { paid, menus, later, news, day, str }`, made when first needed. A save without it loads: the places get their keepers at the next visit.

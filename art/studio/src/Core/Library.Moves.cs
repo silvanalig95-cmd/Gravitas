@@ -478,7 +478,7 @@ public sealed partial class Library
         bool whole = record.Flag("whole");
         // The frame that was cut the first time is cut again. A picture to choose from has not been looked at for one yet.
         Cut? same = whole ? default(Cut) : record.At("cut") != null ? Cut.FromJson(record.At("cut")) : null;
-        Pictures.Made made = Pictures.MakeFinal(File.ReadAllBytes(h.Original), cls, whole ? null : data.Style?.Trim, same, fit);
+        Pictures.Made made = Pictures.MakeFinal(File.ReadAllBytes(h.Original), cls, whole ? null : data.Style?.Trim, same, fit, record.Flag("hand"));
         Note(record, made, whole);
         return (made.Png, new FinalInfo(NumberOf(made.Png), made.W, made.H, Jpeg: false, made.Png.Length), record);
     }

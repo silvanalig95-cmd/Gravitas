@@ -138,6 +138,8 @@ const HAND = { 14: {
 HAND[14].lords.push(['vigilbearer', ['the Ice Standard']], ['flintthree', ['Flintpale']], ['wallcaptain', ['Marrowall']], ['ploughcaptain', ['Sableminster']], ['chaincaptain', ['the Wych Chain']]);
 for (const [realm, ids] of Object.entries({ 'the Kingdom of Sevar': ['halberdiers'], 'the League of Valosse': ['fevered'], 'the Varsk March': ['halberdiers'], 'the Kingdom of Hendreth': ['sineater'], 'the See of Thessane': ['canonsman', 'confessor'],
   'the Barrow Realm': ['icebound', 'crows'], 'the Reaver Coast': ['kinsman'] })) HAND[14].people[realm].push(...ids);   // a realm has 7 people at most (world.test.js)
+// The Stone Rite (design/cards/stone-rite.js): the Year King holds the seat of the Wych Hursts, where the Church has shut its doors and the older crowning is back.
+HAND[14].lords.push(['yearking', ['Pendrock Tower']]);
 // HAND written onto a continent the generator made
 const START = { ways: [3, 5], lord: 4, kinds: 3, within: 8 };   // what a start needs: so many ways out, so many moves to the nearest seat of a lord, and so many kinds of land within so many moves
 // The site where a run begins, by its land and the town near it: of the sites that meet START, the one with the shortest way from the town. Of several, the one with nearest to 4 ways out,

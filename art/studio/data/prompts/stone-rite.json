@@ -1,0 +1,370 @@
+{
+ "_thread": {
+  "school": "The Stone Rite: the old rites of the standing stones, of the weather, and of the beasts of the heath. This file also holds the Stone-Keeper, her flint knife and its card, the mythic crown, and the four enemies of the school with their cards and trophies",
+  "people": "the keepers of the stones, in the same words wherever one is seen: a small woman in a long undyed grey wool cloak with its hood up, a cord of red wool round her waist; seen from behind, from the side, or far off, her face hidden in the hood. The Stone-Keeper herself is that woman with her hood down. Those the land turns on are men of the reeve and of the Church: a rust-red coat, a black habit, a brown hood",
+  "things": "the standing stones: tall rough grey stones, leaning, spotted with yellow lichen; at the Slate Circle tall thin slabs of dark slate. The flint knife, in the same words as gear and on its card: a short broad blade of black flint knapped in shallow scallops, bound with dark sinew into a grip of pale antler. The cord of red wool. No iron in a keeper's hand",
+  "beasts": "a wild boar with a ridge of black bristles and curved yellow tusks; an old badger with a broad striped head; big black ravens; a white hind; a red stag. Each is whole, wild, and held by nobody",
+  "places": "the heath of the Dry Stones and of the Wych Hursts: brown bracken, gorse in yellow flower, a blackthorn hedge, a moorland stream, old oaks and wych elms, a ploughed field with a boulder in it, and the rings of stones on their bare hilltops",
+  "light": "weather is half of the school: a black storm front, hoar frost at noon, mist, a gorse fire by night, first light, a thin moon. The pale grey of the stones and of the cloak is what comes back",
+  "views": "Black Sky and Fire in the Whin over the keeper's shoulder; Ravens on the Stones and The Hill Comes Down from the ground; Stand Inside from straight above; The Slate Circle as many small figures; Blood on the Stone and Nothing Is Wasted close on one hand; the Blackthorn Ring and the rising beck as empty places; the boar and the hind as beasts in open country",
+  "enemies": "each of the four in the words of its figure here, shortened to what the view shows, in another pose: the Bull at the tallest stone of its ring, under one heavy yellow evening sky on all three of its cards; the Wych Elm on its heaved road; Hildeth in the gap of the nine Bleak Sisters on their moor; the Year King in the same barley field through the year: ploughed in grey spring, ripe at noon, cut at evening, under snow. A trophy is the thing in the hands of whoever took it: the bull's horns on a running man, the elm board held up in a lane, the last sheaf and the one who cuts it; only the place among the Sisters is empty"
+ },
+ "hero/stonekeeper": {
+  "subject": "a stone-keeper, a small upright woman of fifty with a weathered brown face and a long iron-grey braid, in a long undyed grey wool cloak with its hood down and a cord of red wool round her waist, a short knife of black flint held low in her right hand",
+  "setting": "standing beside a tall thin slab of dark slate, one of a ring of standing stones on a bare hilltop of brown bracken, under a high pale grey morning sky with long bars of cloud",
+  "mood": "Patient, plain, and older than she looks: the circle had a keeper before the kingdom had a king. Cool grey morning light on slate and wool."
+ },
+ "enemy/stonebull": {
+  "subject": "a huge black bull with wide pale horns, a frayed rope knotted round one horn and trailing in the grass, a thick neck and a heavy black shoulder, standing square with its head lowered a little and one forehoof raking the turf",
+  "setting": "before the tallest of a ring of rough grey standing stones on a bare heath, the turf trampled all round the stone, under a heavy dull yellow midsummer evening sky",
+  "mood": "Led up to be killed, and left to think about it. Sullen low light on a black hide and a worn rope."
+ },
+ "enemy/wychelm": {
+  "subject": "a vast old wych elm, its grey trunk split into a hollow as tall as a doorway, with a few huge crooked limbs, one of them cracked and hanging, and thick roots that have heaved up the paving stones of a road all round its foot",
+  "setting": "standing in the middle of an old straight paved road between overgrown hedges, with the broken shaft of a cart dim beside it, under a low slate-grey sky with thin rain",
+  "mood": "It was here before the road, and the road goes round it now. Flat wet light on grey bark."
+ },
+ "enemy/hildeth": {
+  "subject": "a keeper of the old stones, a tall gaunt old woman with long loose white hair, in a long black wool gown with a red wool thread wound many times round her left wrist, a small dark iron sickle held low in her right hand, her deep-set eyes on us",
+  "setting": "standing in the one gap in a row of nine leaning grey standing stones on a bleak moor of dark heather, as if she were the tenth, under a cold white-grey winter sky",
+  "mood": "She keeps the tally, and a place has been kept for her. Flat cold light, grey on stone and white on her hair."
+ },
+ "enemy/yearking": {
+  "subject": "a king for one year, a tall lean man of forty with a long brown beard, in a ragged green wool tunic and a cloak of red deerskin, a crown of stag's antlers and green holly on his head, a long-handled sickle with a wide curved blade resting on his right shoulder",
+  "setting": "standing among tall grey standing stones in a field of ripe barley, with a great red stag dim among the stones behind him, under a heavy gold late-summer evening sky",
+  "mood": "Crowned to be cut down with the corn, and not ready. Low gold light on antler, holly, and a worn curve of iron."
+ },
+ "gear/flint-knife": {
+  "subject": "a flint knife, a short broad leaf-shaped blade of glossy black flint, knapped in shallow scallops and worn narrow by resharpening, bound with dark sinew into a short grip of pale antler",
+  "setting": "lying on a flat grey stone spotted with yellow lichen, beside a coil of red wool cord, in cool even morning light",
+  "mood": "Older than iron and still sharp: a thing nobody blessed. Cool light on black stone as smooth as glass."
+ },
+ "card/nr_sky": {
+  "shot": "back",
+  "who": "one",
+  "light": "storm",
+  "subject": "a small woman in a long undyed grey wool cloak with its hood up, seen from behind, both arms raised towards a towering wall of black cloud that rolls in low across the heath, its underside torn into hanging rags of rain",
+  "setting": "among tall rough grey standing stones on a bare hilltop, with one last strip of pale yellow light along the horizon under the black storm sky",
+  "mood": "It came up against the wind, because she asked. Black cloud over a thin band of yellow light."
+ },
+ "card/nr_thorn": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "a ring of old blackthorn hedge, dense and black and taller than a doorway, in thick white blossom on bare thorny twigs, grown in a full circle round one tall grey standing stone, with a single narrow gap in the ring",
+  "setting": "on a bare brown heath, under a low flat grey spring sky",
+  "mood": "Planted before anyone counted years, and never pruned. Flat grey daylight on white blossom and black thorn."
+ },
+ "card/nr_boar": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "a huge wild boar with a ridge of black bristles along its back and curved yellow tusks, bursting head-on out of tall brown bracken at a run, its head low and clods of earth flying behind it",
+  "setting": "on a rough heath at first light, with a line of grey standing stones dim behind it under a pale yellow dawn sky streaked with thin cloud",
+  "mood": "Nobody called it. It came, and it is not stopping. Cold yellow first light on wet bristles."
+ },
+ "card/nr_brock": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "an old badger with a broad black-and-white striped head and a heavy grey body, standing square in the mouth of its sett and showing its teeth, and five paces behind it a small woman in a long undyed grey wool cloak with its hood up sitting calmly on the bank",
+  "setting": "under the roots of an old hedge bank, with a dull red dusk sky between bare branches",
+  "mood": "It gives no ground and asks for none. Dull red dusk light on a striped head."
+ },
+ "card/nr_hide": {
+  "shot": "person",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a broad weathered man with a short grey beard, wearing a cloak of brown boar hide with the bristles still on, and under it a rough breastplate of thick slabs of grey oak bark laced together with cord, his arms folded across it",
+  "setting": "before the dark trunks of an oak wood, with low gold afternoon sun on one side of him",
+  "mood": "Boar hide over oak bark: nothing made, everything taken. Low gold sun on bristle and bark."
+ },
+ "card/nr_blood": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "an old woman's open hand with a thin fresh cut across its palm, laid flat on the rough face of a grey standing stone, and below it one dark thread of blood running down the stone over yellow lichen",
+  "setting": "lit from one side by a small fire that burns out of view, with the dark of the heath behind the stone",
+  "mood": "The stone is not thirsty. It is used to it. Warm firelight on grey stone and one red line."
+ },
+ "card/nr_horn": {
+  "shot": "deed",
+  "who": "one",
+  "light": "clear",
+  "subject": "a red stag with a wide rack of antlers charging at full gallop with its head lowered, and six paces before it a reeve's man in a rust-red coat and a brown hood running for his life with both arms flung out",
+  "setting": "down a slope of yellow gorse and brown bracken, with a black boar coming over the rise behind them, under a clear pale blue sky with small white clouds",
+  "mood": "The deer no longer run from the horn. Hard clear daylight on antler and yellow gorse."
+ },
+ "card/nr_break": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a keeper of the stones, a small woman in a long undyed grey wool cloak with its hood up, standing on the bank with one open palm held out towards a dam of turf and stakes that is bursting open in the middle, brown water and broken stakes pouring through the gap",
+  "setting": "at the end of a long still pond among bare alders, under a low leaden sky",
+  "mood": "It held for forty years. Then somebody leaned on it. Dull grey light on brown water breaking loose."
+ },
+ "card/nr_beck": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a narrow moorland stream in flood, brown and fast and already over its banks, the water halfway up the door of a low stone cottage and pouring across the lane before it",
+  "setting": "in a steep valley of bare thorn trees, with one lit upstairs window in the cottage, under a dull red dusk sky heavy with cloud",
+  "mood": "At Wendness they sleep upstairs. Dull red dusk light on brown water that is still rising."
+ },
+ "card/nr_whin": {
+  "shot": "back",
+  "who": "one",
+  "light": "fire",
+  "subject": "the dark back of a small woman in a long undyed grey wool cloak with its hood up, black against the glow, watching a long line of fire run uphill through thick gorse bushes, tall yellow flames and sparks going up from every bush",
+  "setting": "on a dark hillside at night, with the roofs of a village small and black far below, under a starless black sky lit orange from beneath",
+  "mood": "Whin Down burns every dry year. This year somebody helped. Orange firelight, and one grey back."
+ },
+ "card/nr_frost": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a reeve's man in a rust-red coat and a wide-brimmed iron hat standing stock-still in the middle of a road, furred white with thick hoar frost from his hat to his boots, his breath a white cloud and his sword arm stiff at his side",
+  "setting": "beside a hedge white with frost, on a road rimed pale, under a hard clear pale blue winter sky at noon",
+  "mood": "White on the hedge at noon, and the sun did not move it. Hard blue winter light on frost."
+ },
+ "card/nr_ravens": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a row of big black ravens perched along the tops of tall rough grey standing stones, one with its wings half spread and its beak open, all of them looking down",
+  "setting": "on a bare hilltop, the stones rising black-edged against a dull red dusk sky with long bars of dark cloud",
+  "mood": "They count the stones too, and their number is higher. Dull red dusk light behind black wings."
+ },
+ "card/nr_thunder": {
+  "shot": "pair",
+  "who": "two",
+  "light": "storm",
+  "subject": "a small woman in an undyed grey wool cloak, its hood up, standing quite still with one arm pointing, and thirty paces off a friar in a black habit thrown backwards off his feet beside a thorn tree that has just been split in half and set alight by lightning",
+  "setting": "on a bare heath in driving rain, under a black storm sky with one white fork of lightning still hanging in it",
+  "mood": "Count from the flash. Here there is no need. White lightning and black rain."
+ },
+ "card/nr_inside": {
+  "shot": "above",
+  "who": "one",
+  "light": "fog",
+  "subject": "a ring of nine rough grey standing stones on dark turf, and one small figure in an undyed grey wool cloak standing in the very middle of the ring, with thick white mist pressing up against the stones from outside and not one wisp of it inside",
+  "setting": "on a bare hilltop of bracken that the white mist has swallowed on every side",
+  "mood": "Count the stones from inside. It comes out one more. Still white mist round a dark clear ring."
+ },
+ "card/nr_hill": {
+  "shot": "below",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a whole hillside coming down, a brown wave of earth, boulders and uprooted trees pouring down a steep slope towards us, and before it a tiny man in a rust-red coat running along a walled road with his arms flung up",
+  "setting": "in a narrow valley, the top of the slope torn open against a low leaden sky",
+  "mood": "It took the road, the wall, and the man reading the boundary. Dull grey light on falling earth."
+ },
+ "card/nr_hind": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a white hind, slender and pale as milk, standing quite still between dark tree trunks with her head turned to look straight at us, her breath a faint cloud",
+  "setting": "in an old oak wood at night, with ferns round her legs and a thin moon behind bare branches in a deep blue-black night sky",
+  "mood": "Three verderers have sworn to her, and none has shot at her. Thin cold moonlight on a white flank."
+ },
+ "card/nr_root": {
+  "shot": "close",
+  "who": "one",
+  "light": "clear",
+  "subject": "a ploughman in a brown hood and a mud-brown tunic leaning his whole weight on the handles of a wooden plough that has stopped dead against a grey boulder wrapped in thick tree roots, his ox standing before it with its head down",
+  "setting": "in a half-ploughed field whose straight dark furrows all end at the boulder, under a clear pale blue morning sky",
+  "mood": "The plough stops there. So did the ox. Clear morning light on turned earth and grey stone."
+ },
+ "card/nr_wasted": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "low sun",
+  "subject": "an old woman's cupped hand lifting a heap of black leaf mould from the forest floor, with a small animal skull half sunk in it and one pale green shoot standing straight up out of the mould",
+  "setting": "among fallen brown leaves and moss, in a slant of low gold morning sun",
+  "mood": "Leaf to mould, mould to root. Men are slower. Low gold light on black earth and one green shoot."
+ },
+ "card/nr_circle": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "night",
+  "subject": "a ring of small figures in long undyed grey wool cloaks with their hoods up, standing shoulder to shoulder inside a wider ring of tall thin slabs of dark slate, every hood turned towards the one empty spot in the middle",
+  "setting": "on a bare round hilltop at night, under a deep blue night sky thick with stars",
+  "mood": "Sevar taxes it as a quarry. Nobody has quarried it. Cold starlight on slate and grey wool."
+ },
+ "card/nm_crown": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a crown made of a stag's old grey antlers bound into a ring with sprigs of fresh green holly and red berries, hung on the top of a tall rough grey standing stone",
+  "setting": "in a stubble field after harvest, with one uncut sheaf of barley standing near, under a heavy dull gold evening sky",
+  "mood": "Antler and green holly. It fits whoever is next. Low gold light on old bone and leaves that should have withered."
+ },
+ "card/tr_flint": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a small quick woman in a long undyed grey wool cloak with its hood up, a cord of red wool round her waist, stepping forward in a low thrust with a short knife of black flint, its blade no longer than her palm, held out at the end of her straight arm",
+  "setting": "between two tall grey standing stones on a bare heath at first light, with a strip of pale yellow dawn sky low behind her",
+  "mood": "Quick, small, and very old: knapped, not forged. Thin yellow dawn light behind a grey hood."
+ },
+ "card/n_paws": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a huge black bull facing us with its head lowered to its knees, wide pale horns, a frayed rope knotted round one of them, one forehoof raking a long scar in the turf and clods flying back under its belly",
+  "setting": "before the tallest of a ring of rough grey standing stones, under a heavy dull yellow evening sky",
+  "mood": "It has had the summer to think. This is it making up its mind. Sullen yellow evening light on a black hide."
+ },
+ "card/sn_charge": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a huge black bull coming straight at us at full gallop with its head down, a frayed rope streaming from one of its wide pale horns, its black chest and its hooves filling the view and torn turf flying",
+  "setting": "with the tallest of the grey standing stones small behind it, under a heavy dull yellow evening sky",
+  "mood": "Led up here to die, and it knows who brought the rope. Sullen yellow evening light behind black bulk."
+ },
+ "card/n_hook": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "a huge black bull with a frayed rope on one horn, seen in the middle of a wide sideways sweep of its head, one long pale horn hooking upward and its hind legs skidding in the turf",
+  "setting": "on trampled ground among rough grey standing stones, under a low flat grey sky with a little rain",
+  "mood": "Left, then right, and no pause between. Flat grey light on pale horn."
+ },
+ "card/tn_charge": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a broad man in a brown wool hood charging head down at a full run, the skull-cap and wide pale horns of a great bull strapped on his head, a frayed length of rope still knotted round one horn and flying behind him",
+  "setting": "across a bare heath past a tall rough grey standing stone, under a pale yellow dawn sky with thin streaks of cloud",
+  "mood": "The rope is still on one horn. Cold first light on pale horn and a brown hood."
+ },
+ "card/sn_roots": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "thick grey roots of a vast old wych elm heaving up out of a paved road towards us in a row of humps, lifting and tipping the paving stones one after another, the split hollow trunk of the elm standing behind them",
+  "setting": "on an old straight road between overgrown hedges, in thin rain under a low slate-grey sky",
+  "mood": "The road was straight once. Nobody asked the elm. Flat wet grey light on heaved stone."
+ },
+ "card/n_limb": {
+  "shot": "below",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "a huge bare crooked limb breaking off high up in a vast old wych elm and tipping down towards us, white splintered wood at the break and a few dead leaves shaken loose",
+  "setting": "against a low pale grey sky crossed by the other black branches of the elm",
+  "mood": "It has dropped one on four reeves already. Pale grey light behind a falling black shape."
+ },
+ "card/n_bark": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "clear",
+  "subject": "the furrowed grey bark of a vast old elm trunk, thick as armour, with the rusted head of a felling axe sunk in it and the bark grown round the iron in a fat closed lip, the broken stump of the haft sticking out",
+  "setting": "close against the trunk, with moss in the furrows, in clear cold daylight from one side",
+  "mood": "Somebody tried. The tree kept the axe. Clear cold light on bark and rust."
+ },
+ "card/tn_roots": {
+  "shot": "back",
+  "who": "one",
+  "light": "fire",
+  "subject": "a broad-shouldered man in a brown wool hood, braced behind a thick board of pale elm wood as tall as himself, cut to the long six-sided shape of a coffin lid, which he holds upright before him by a loop of rope",
+  "setting": "in a dark lane between timber houses, with torchlight coming round the edges of the board from beyond it",
+  "mood": "Coffin wood. It has waited for somebody before. Torchlight round the rim of pale elm."
+ },
+ "card/sn_owed": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a tall gaunt old woman with long loose white hair, in a long black wool gown, standing facing us with her arms at her sides in the one gap in a row of leaning grey standing stones, a gap exactly as wide as she is, a red wool thread wound round her left wrist",
+  "setting": "on a bleak moor of dark heather, with white mist lying between the stones, under a cold white-grey winter sky",
+  "mood": "Nine stones, and a gap the width of a woman. Cold flat light and creeping mist."
+ },
+ "card/sn_called": {
+  "shot": "below",
+  "who": "one",
+  "light": "low sun",
+  "subject": "nine tall leaning grey standing stones in a row, their long black shadows all stretching straight towards us across pale grass, and in the gap between two of them a small gaunt old woman in a black wool gown with one arm raised",
+  "setting": "on a bleak moor, with a low red winter sun directly behind the stones in a hard pale yellow evening sky",
+  "mood": "They do not move. Something comes all the same. Long shadows and a low red sun."
+ },
+ "card/n_sickle": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a tall gaunt old woman striding straight towards us, her long loose white hair flying, in a long black wool gown, a small dark iron sickle raised high in her right hand, a red wool thread wound round her other wrist",
+  "setting": "between two leaning grey standing stones on a bleak moor, under a low flat grey winter sky",
+  "mood": "She has cut more than barley with it. Flat grey light on a raised hook of iron."
+ },
+ "card/n_thread": {
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a tall gaunt old woman in a long black wool gown, her long white hair loose, holding a length of red wool thread stretched taut and level between her raised fists, and looking at us over it",
+  "setting": "before a leaning grey standing stone wound round and round with the same red thread, under a dull red dusk sky",
+  "mood": "Whatever crosses it is counted. Dull red dusk light on white hair and one red line."
+ },
+ "card/tn_owed": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a row of nine tall leaning grey standing stones with one gap in it, and in the gap a tenth stone, shorter and paler than the rest and newly set, the turf round its foot still cut and bare",
+  "setting": "on a bleak moor of dark heather, under a deep blue night sky with a thin moon and a few stars",
+  "mood": "They kept a place open. Something stands in it now. Thin moonlight on one pale stone."
+ },
+ "card/n_hart": {
+  "shot": "close",
+  "who": "nobody",
+  "light": "fog",
+  "subject": "a great red stag with twelve-point antlers hung with sprigs of green holly, standing square across the way and facing us with its head lowered a little, its breath steaming",
+  "setting": "between two tall grey standing stones at the edge of a barley field, in thin white morning mist under a pale gold sky",
+  "mood": "Twelve points, and somebody has hung holly on them. It stands where he should. Pale misty light on antler."
+ },
+ "card/n_seed": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a tall lean man with a long brown beard, in a ragged green wool tunic and a cloak of red deerskin, a crown of stag's antlers and green holly on his head, walking towards us along a furrow and casting seed in a wide arc from a cloth slung at his hip",
+  "setting": "across a bare ploughed field of dark earth with rooks behind him, under a low soft grey spring sky with a little rain",
+  "mood": "He sows as if he would see it cut. Soft grey light on dark earth."
+ },
+ "card/n_summer": {
+  "shot": "below",
+  "who": "one",
+  "light": "clear",
+  "subject": "a tall lean man standing over us in tall ripe barley, with a long brown beard, in a ragged green wool tunic and a cloak of red deerskin, a crown of stag's antlers and green holly on his head, a long-handled sickle drawn far back behind his shoulder",
+  "setting": "against a hard clear deep blue noon sky, with the white sun directly behind his antlers",
+  "mood": "The year at its height, and the arm at the top of its swing. Hard white noon sun on gold barley."
+ },
+ "card/sn_reap": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a tall lean man in a ragged green wool tunic and a cloak of red deerskin, crowned with stag's antlers and green holly, at the end of one huge level sweep of a long-handled sickle, its curved blade coming round towards us and a swathe of cut barley flying from it",
+  "setting": "in a field of tall ripe barley, half of it already lying flat, under a heavy amber evening sky",
+  "mood": "What is ripe is cut. He agreed to that once. Heavy amber light on falling barley."
+ },
+ "card/sn_dead": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a tall lean man sitting hunched on a low grey stone, his long brown beard white with frost, in a ragged green wool tunic and a cloak of red deerskin, his crown of stag's antlers and withered holly in his lap, looking up at us from under his brows",
+  "setting": "in a bare snow-covered field with black stubble showing through, under a low white-grey winter sky",
+  "mood": "Nothing grows and nothing is owed. It is the only rest he gets. Flat white snow light."
+ },
+ "card/tn_reap": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a reaper in a brown hood and an undyed linen shirt, seen from the side, bending towards the one last sheaf of ripe barley left standing in a cut field, a long-handled sickle drawn back in his hand",
+  "setting": "among pale stubble that stretches away to a line of grey standing stones, under a heavy amber evening sky",
+  "mood": "Whoever cuts it is king next. Nobody hurries. Heavy amber light on one gold sheaf."
+ },
+ "card/tn_dead": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "snow",
+  "subject": "an old woman's hand brushing old snow away from one small fresh green shoot of barley, a single drop of meltwater on its tip and a ring of dark thawed earth round its foot",
+  "setting": "at the base of a rough grey standing stone, in thin clear winter sunlight",
+  "mood": "It comes round again. That is all anybody promised. Thin winter sun on snow and one green shoot."
+ }
+}

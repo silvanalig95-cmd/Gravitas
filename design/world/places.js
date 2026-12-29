@@ -451,18 +451,18 @@ k('hermitage', 'Hermitage', 'holy', 'early', 1, 'One cell, one man, and thirty y
   leadsTo: ['wayside-shrine', 'pilgrim-road', 'moor', 'mountain-pass', 'heath', 'cave', 'standing-stones', 'hamlet'],
 });
 k('pilgrim-road', 'Pilgrim road', 'holy', 'any', 0, 'Everyone on it will be forgiven. Most are robbed first.', {
-  hint: 'Stations, relic-sellers, and a shrine at the end that answers what you gave.',
-  lawName: 'Answered in kind', lawKind: 'offerings-answered', lawHolds: 'all', lawTilt: 'both',
-  law: 'At each station on the road you may leave one offering: coin, blood (Health), or a card laid down. Beat what bars the shrine and it answers in kind: for every 8 coin left, a Wound is mended; for every 4 Health, your maximum Health rises by 1; for each card, you choose one of three a tier higher.',
-  lawNote: 'Blood given leaves you weaker for the fights between the stations, so every offering is a wager that you reach the end. Yield at the shrine and the offerings stay where you left them. Burdens cannot be offered as cards. With the Pilgrim among your followers the first answer is doubled.',
-  deepens: 'Early: 5 steps, two stations. Late: 7 steps, three stations, and the shrine answers a fourth kind: a follower left at a station returns with a Rare card of their own.',
+  hint: 'Penitents, relic-sellers, and a shrine at the end. Every blow struck on this road is paid for by the one who strikes it.',
+  lawName: 'Answered in kind', lawKind: 'blows-paid-in-blood', lawHolds: 'all', lawTilt: 'both',
+  law: 'Each of your attacks deals 3 more damage. Each attack card you play costs you 1 Health.',
+  lawNote: 'The cost is for the card, not for each blow of it, and it never takes your last Health. It replaces the stations of the earlier law (coin, blood or a card left along the way, answered at the shrine), which had too many parts and paid too late. Measured in play/game/sim.js: fights on this road are a round shorter and cost more Health each.',
+  deepens: 'The numbers hold at every depth: the Health an enemy takes from you grows, and the price of a blow does not.',
   steps: steps(P7, 'Five steps in early depth, with two stations.'),
   locations: [
     L('The First Cross', 'service', 'An offering box and a monk with a tally', 'price'),
     L('The Hospice', 'service', 'A bed, bread, feet washed', 'price', 'abbess'),
     L('The Relic-Sellers’ Booths', 'door', 'A saint’s finger, probably', 'deal', 'relic-thief'),
     L('The Penitents’ Camp', 'unknown', 'Flagellants, a preacher, somebody who wants company', 'choice', 'flagellant'),
-    L('The Station of the Stone', 'service', 'Carry the stone to the next station: blood given there counts double', 'check'),
+    L('The Station of the Stone', 'service', 'Carry the stone to the next station: it costs Health and raises your maximum Health', 'check'),
     L('The Pilgrims’ Ford', 'unknown', 'Someone who cannot cross alone', 'choice', 'pilgrim'),
     L('The Badge-Maker', 'door', 'A pilgrim’s badge: the doors it opens, the eyes it draws', 'price'),
     L('The Last Mile', 'door', 'On your knees, or on your feet', 'choice'),
@@ -1211,11 +1211,11 @@ k('ice-road', 'Ice road', 'water', 'late', 1, 'The water is the road until the t
 
 // ---------------------------------------------------------------- uncanny
 k('standing-stones', 'Standing stones', 'uncanny', 'any', 1, 'Nobody knows who raised them. Everybody knows not to count them.', {
-  best: true, hint: 'A ring of stones and the people who meet in it. Inside, you are not arranged as you were.',
-  lawName: 'Nothing where it was', lawKind: 'attributes-swap', lawHolds: 'all', lawTilt: 'both',
-  law: 'At the gate, choose 2 of your attributes. They change places for as long as you are inside the ring.',
-  lawNote: 'Everything that reads an attribute reads the new number: what your cards add, every check, the Nerve that Will gives, the followers that Presence holds. A follower your new Presence cannot hold waits outside the ring.',
-  deepens: 'Late: you choose three, and they turn one place round.',
+  best: true, hint: 'A ring of stones and the people who meet in it. Inside, what a thing costs is not where it was.',
+  lawName: 'Nothing where it was', lawKind: 'costs-move', lawHolds: 'all', lawTilt: 'both',
+  law: 'At the start of every round, 1 card in your hand costs 1 Effort less and 1 other card costs 1 Effort more, for that round.',
+  lawNote: 'The cards are chosen at random among those that have a cost. A card that costs nothing is not made cheaper, and a Burden is left alone. It replaces the exchange of 2 attributes of the earlier law, which could not be felt in a fight.',
+  deepens: 'Against the lord of the ring 2 cards cost more.',
   steps: steps(P5),
   locations: [
     L('The Altar Stone', 'door', 'Something left on it, and something expected in return', 'choice'),
@@ -1506,9 +1506,9 @@ close('wayside-shrine', 'He is leaving with the saint’s finger. Each round he 
 close('hermitage', 'What you left at the gate is waiting there, with what the hermit keeps out. For this fight your followers are back beside you, and your Dread, Guilt and Shame are back in your deck.',
   'What did not wait', 'one-burden-stays', 'Not everything you left at the gate is still there.',
   'When you collect what you left, one of the burdens has gone: choose one Dread, Guilt or Shame, and it is out of your deck for good. If you left none there, the hermit breaks thirty years of silence for one sentence: you are shown everything the next place holds.');
-close('pilgrim-road', 'What bars the shrine has watched the stations. For each station where you left nothing, it has 6 more Health. Leave something at every one and it opens with its lightest move.',
+close('pilgrim-road', 'What bars the shrine is under the same law, and pays more for it: each of its attacks deals 3 more damage, and each attack card it plays costs it 3 Health.',
   'The vigil', 'vigil-upgrade', 'A night awake before the bones. No rest in it, and something sharpened by it.',
-  'After the shrine has answered, you may keep the vigil: no healing of any kind reaches you until you have passed the next gate, and one card of your choice is made better (its upgraded form), for good.');
+  'When what bars the shrine is beaten, you may keep the vigil: no healing of any kind reaches you until you have won your next fight, and one card of your choice is made better (its upgraded form), for good.');
 close('abbey', 'One of their own, gone further than the rule allows. The brothers watch and will not help. Break him and they take him back. Slay him, even now, and no abbey opens its infirmary to you again on this road.',
   'Guest-house and tithe', 'rest-then-tithe', 'A night in the guest-house, and in the morning the abbot’s tenth.',
   'You sleep in the guest-house: Health full, and one Wound mended. In the morning the abbot asks his tithe: one thing you gained inside these walls (a card, a piece of gear, a relic), your choice which, or 12 coin in its place.');
@@ -1608,9 +1608,9 @@ close('ice-road', 'Your hands are at their worst on the far shore: you draw 2 a 
   'A fire on the shore', 'card-gains-held', 'By the fire, you find you have learned how to keep hold of something.',
   'Thaw by the fire: heal 6. Then choose one card in your deck: from now on it is Held. Left in your hand at a round’s end it stays there, on any road.');
 // uncanny
-close('standing-stones', 'He turns the ring. Each round your attributes move one place round: Might to Finesse, Finesse to Wits, Wits to Will, Will to Presence, Presence to Might. The same deck is paid by a different number every round.',
-  'Stepping out', 'keep-the-swap', 'The ring would give you back as you were. You need not take it.',
-  'As you step out of the ring your two attributes go back to their places. Or they do not: you may leave them exchanged, for good.');
+close('standing-stones', 'He turns the ring against you. Each round 1 card in your hand still costs 1 Effort less, and 2 cost 1 more.',
+  'Stepping out', 'one-point-moves', 'The ring would move one thing more in you. You need not let it.',
+  'As you step out of the ring it would move one thing more: 1 point from the attribute where you have least to the one where you have most, for good. Or you step out as you came.');
 close('crossroads', 'It came by the road you did not take, and it knows what you asked for. For each thing you asked for and were given, it has 6 more Health. Ask for nothing and it is a tired traveller, 1 level lower.',
   'The fourth road', 'fourth-road', 'Three roads lead on. A fourth can be named, at a price.',
   'Name a family of place. A fourth road is added to the next three, leading to a place of that family. The crossroads keeps your shadow for it: one Dread joins your deck, and it cannot be cast out until that place is behind you.');
@@ -1917,10 +1917,10 @@ idea('followers-earn', 'followers', 'A follower left at work earns 4 coin a step
 idea('hostage', 'followers', 'Leave a follower as surety and every price is waived. Lose or yield at the way out, and they stay.', 'A border hold, a pirate port.');
 idea('relic-wakes', 'followers', 'What sits in your charm slot happens twice here.', 'A place of pilgrimage, a field of standing crosses.');
 used('pain-counted', 'body', 'No healing; Health lost to enemies is counted and paid back in lasting gains at the end.');
-used('offerings-answered', 'body', 'Coin, blood or cards left along the way are answered in kind at the end.');
+used('blows-paid-in-blood', 'body', 'Your attacks deal more, and each attack card you play costs you Health. The lord pays the same price, and more.');
 idea('body-toll', 'body', 'Each step costs 2 Health to the cold, unless you carry fire or a cloak. Every rest heals double.', 'A high moor in winter, a salt desert of the far coast.');
 idea('time-skip', 'body', 'You leave healed to full, with every burden a season older: a Wound is a Scar. Every place after it is 1 level harder.', 'A hill you sleep under; a long sickness in a hospice.');
-used('attributes-swap', 'sheet', 'Two attributes change places for the stay.');
+used('costs-move', 'tempo', 'Each round 1 card in hand costs 1 Effort less and 1 other costs 1 more.');
 used('choose-a-law', 'sheet', 'Choose at the gate which of two laws binds you, or neither at a price.');
 idea('one-attribute', 'sheet', 'Only the attribute named over the gate counts here: every check and every card reads it in place of its own.', 'A scholars’ town (Wits), a wrestling fair (Might).');
 idea('scales-with-rares', 'sheet', 'Every enemy here is 1 level higher for each Rare card in your deck, and pays 5 coin more for each.', 'A place that hates the great: a commune, a rebel shire.');
@@ -2019,6 +2019,13 @@ const DEPTH = {
 
 // how often each tier lies on the roads, out of 100 road cards. A mythic is never dealt by chance alone: it has a condition.
 const ROAD_ODDS = { early: [70, 26, 4, 0, 0], mid: [56, 32, 9, 3, 0], late: [46, 34, 13, 6, 1] };
+
+// ---- The Stone Rite (design/cards/stone-rite.js): where its four enemies stand. Added here, not in the lists above, so that the school can be read in one place ----
+// The Bull is tied at the stones and wanders the heath. The Wych Elm stands on a road and on open ground (not in the fallen hall: the game gives that land to one enemy alone).
+// Hildeth keeps the outer ditch of a ring. The Year King holds the centre of a ring or the far stone of a heath: his own seat is Pendrock Tower in the Wych Hursts (play/game/make-world.js).
+KINDS['standing-stones'].foes.push('stonebull'); KINDS['standing-stones'].gate.foes.push('hildeth'); KINDS['standing-stones'].wayout.foes.push('yearking');
+KINDS.heath.foes.push('stonebull', 'wychelm', 'hildeth'); KINDS.heath.wayout.foes.push('yearking');
+KINDS['old-road'].foes.push('wychelm');
 
 const api = { FAMILIES, DEPTHS, TIERS, TIER_COLOURS, COLUMNS, STEP_KINDS, HOW, HOLDS, LAW_HOLDS, TILT, KINDS, NEW_FOES, STATES,
   LAW_GROUPS, MECHANISMS, PARTING_IDEAS, RECIPE, CHECKLIST, DEPTH, ROAD_ODDS };

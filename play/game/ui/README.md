@@ -56,6 +56,9 @@ name plate that opens the card on hover, `Kit.cardInfo(ref, S, opts)` what a car
 - `Kit.icon(name, cls)`: an inline SVG that takes the colour of its text. Names are the keys of `Kit.icons` (body, guard, effort, nerve,
   coin, hex, bleed, fear, weak, armour, counter, wound, fight, trick, companion, burden, pile, law, hourglass, and more). Add to
   `Kit.icons` to have more.
+- The twelve laws of the land have a symbol each, named `law-<kind of land>` (`Kit.icon('law-ice-road')`): icicles, three shields, a war
+  axe, a low sun, scales, a pick, a closed eye, a boat, a milestone, a helm, a wayside cross, two stones with the lintel slipped.
+  `Kit.lawPaths[kind]` holds the same drawings as plain paths on a field of 16, for the map, which draws them on its canvas.
 - `Kit.kind(name, cls)`: the sign of a kind of place or service (healer, rest, trader, smith, trainer, shrine, fight, elite, lord, cache,
   event, door, village, town, city, bridge, ford, ferry, pass, board, camp), in the tone the map gives that kind. `Kit.kinds` is the one
   table of these signs: the map draws from it, and the run screens set the sign beside the label of a service (“A healer”), into the
@@ -144,7 +147,8 @@ const view = FightView.mount(element, S, {
   art: (kind, id) => address or null,      // as for Kit.config
   you: { name, fig },                      // your name and figure id
   place: { name, art, src, w, h, dusk },   // the place and its background picture: a picture id for art('place', id), or an address
-  terms: { name, rule },                   // the law of the place in words; without it the screen words S.fight.terms itself
+  terms: { name, rule },                   // a condition on this fight in words; without it the screen words S.fight.terms itself
+  law: () => Run.lawNow(S),                // the law of the land in this fight (see below); left out, the screen asks the run itself
   fast: false                              // no animation
 });
 ```
@@ -161,8 +165,22 @@ card, `E` or the space bar ends the round, `N` steels yourself, `Esc` closes a s
 
 Things that give way when there is no room, so that nothing lies across anything else:
 
-- The law of the place stands in full where there is room above your figure; otherwise only its name stands there and the text opens
-  from it.
+- The law of the land stands in the top bar, in the middle, in words that need no hovering: the symbol of the law (`Kit.icon('law-<kind>')`),
+  its name, one line on what it does in this fight (`lawFight` in `data/places.js`), and the count the law keeps (Wake and its next step, the
+  level of the mine, the round of three against the Revenant Knight, the Guard brought in on the old road, the Health paid on the pilgrim
+  road). In the fight against the lord of the land the lord's clause stands under it in the same way (`twistFight`). Where the clause
+  changes the law itself (the ice road, the standing stones, the fallen hall) only the clause stands there. A law that does nothing in
+  the fight shows nothing. The data is `Run.lawNow(S)`: `{ icon, name, land, fight, lord, tally: [{ label, n, of, note }], keys, boss }`.
+  The name of the place then stands at the left, after the round (a long name in 2 lines; in a narrow window the left end keeps the room
+  the name needs and the law stands a little right of the middle), and the right end of the bar stays free: a voice line may stand there
+  (one that would lie across the law is set in one line to the right of the law, or else across the foot of the enemy's picture). A fight that the run did not open (no
+  `S.ctx`, as on the trial page) shows no law unless `o.law` gives one. The bar is 50 high with a law in it and never reaches the enemy's cards:
+  in a low window, where those stand higher, two rows are set closer (`.gv-law.tight`). The bar carries the class `lawtop` (not `law`,
+  which is the kit's framed block).
+- Under "Answered in kind" each attack card in your hand carries the Health it costs you (a red plate with a heart on its upper edge):
+  the top bar gets the class `pen1` to `pen3` from `terms.penance`, and fight-view.css draws the plate on `.card.t-attack`.
+- The block beside your figure (`.gv-terms`) now holds only what the law does not say: a condition of the site ("The chosen ground"), or
+  terms that no land has set. The terms the law has set (`lawNow().keys`) are left out of it.
 - The forecast (what the round would cost you) is shown in full where it stays clear of the hand. Otherwise the coming rounds become
   one underlined line that opens the list, and after that the words say only what the numbers do not.
 - A name longer than its place is set smaller.
@@ -195,6 +213,23 @@ The words of a card: a text of several mechanics that does not stand as lines of
 one mechanic each (`blocksOf` and `cardWords` in `kit.js`, the class `blk`). A new block begins at a sentence that begins with a keyword, and
 at a sentence that does not refer back to the one before ("Then ...", "If not, ...", "... instead", "This attack ..." refer back). Where a
 card's text keeps a mechanic apart from its explanation, change the order of the sentences in the card's source.
+
+**A Rite and an Ally on your side** (The Stone Rite; the rules are the block "RITES AND ALLIES" in `fight.js`, and `Fight.field(S)` is what
+the screen reads). Each has a plate of its own in a column right of your figure, from the top line of the enemy's cards down to above the
+round's sum (`.gv-plates`; the enemy's row gives way to the right, as it does for a long row). The plate of a Rite reads without a pointer: whose it
+is, its name, stones for the rounds it has counted with "Ripe in 2 rounds" or RIPE, what it does each round, what releasing it does now, what
+it will do when Ripe, one line that says what this round does to it (stands and counts, is Ripe when the round ends, or **breaks**: that line
+is red and comes from the forecast, `Fight.preview(S).field`), and the Release control. The control is a button, not a card: a click or the
+key `R`; it is gold when the Rite is Ripe, plain when it can be released early, and dimmed with the reason under it when the Rite is not Ripe
+and the enemy attacks this round. Hovering over it shows on the enemy's bar what releasing would do. The plate of an Ally has its name, its
+Health as a number and a bar with what this round takes from it ("−2", "falls"), and what it does each round. When the Rite would break, the
+round's sum also carries the chip "Your Rite breaks"; the Guard that a Rite or an Ally gives when the round ends stands on your Guard token
+as "+4", as the Guard of a Stance does, so that the row adds up. Where the column is short, the plates are set closer (`tight`), then lose
+their last lines (`tiny`), and the law of the place, if it would stand in their way, is set in its short form.
+On the enemy's side nothing new is placed: an enemy's Ally is a card that Stays, with its Health on the card's tag ("Ally · 6 / 8") and no
+second card under "Played next round"; an enemy's Rite is a card that Stays, with "Ripe in 2 rounds" on its tag, and in its last round the
+card it turns into stands under "Played next round" with the usual meter ("Take 12 Health from the enemy this round and this card is not
+played. 0 of 12.").
 
 ## The trial page
 
@@ -229,3 +264,62 @@ On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswa
 - **A follower who left** stands in the list of what happened with the mark “Left you”.
 - **Days of a way.** The map panel and the map show the days a way takes this character (`mapView.days = e => Run.daysOf(S, e)`), so a mount or a guide is seen before the way is chosen.
 - **A service with six offers** draws its rows closer (`.rv-sheet.shop:has(.offers > .offer:nth-child(6))`), so the sheet fits a 1920x1080 window; at 1600x900 it scrolls, as a service with five offers and a choice of cards already did.
+
+## The law of the land on the map screens (map-view.js, run-view.js)
+
+- **On the map.** The symbol of its law stands before the name of every land (map-view.js, the block "the laws of the lands", which lies
+  over `letter()` and `names()`). "Laws" beside "Realms" (key L, `view.laws(on)`, `view.lawMode`) marks every land the player knows of
+  with the symbol of its law in a disc, also far out where no land is named, and lists the laws at the right: symbol, name, kind of
+  land, one line. The list shows the law you stand under, and in a window under 1000 high it is set closer so that all twelve stand in it
+  without scrolling (the scale of a day's journey gives way to it). Laws and Realms are not on at the same time. The words come from
+  `o.lawWords` or `view.lawWords` (`{ kind: { name, lawName, lawShort } }`), else from `Run.D.places`.
+- **On a way.** In the panel's list of ways, a way into a land under another law carries that law's symbol and "Law changes: <name>".
+- **On arrival.** When the land you enter has another law than the land you left, the block of the law in the panel is framed in gold and
+  says "A different law holds here", and the law in the strip is set in gold, for as long as you stand at the site where you entered
+  (run-view.js, `lawFresh`). No sheet opens.
+- **Counts.** The block of the law in the panel holds what the law counts (`Run.lawNow(S).tally`): Wake with what it does now and when
+  the next step comes, the Health the Revenant Knight has left as a bar and the fights so far, the deepest level of the mine, the price
+  to skip the next fight in a market town, the Guard and the piles kept on the old road, the cards paid as fares.
+- **Where you stand.** The strip has one block for it: "You stand in", the land, its law with its symbol (the whole law opens from it),
+  and the realm with its colour, its ruler, and your Favour. Side by side where the strip has room beside the panel; one under the other
+  (land, law, realm and Favour; the ruler opens from the name of the realm) where it has not. The map's own "You stand in" box
+  (`.mv-where`, map-roads.js) is not shown in the game (`.rv-map .mv-where` in run-view.css); the crossing of a border is still said
+  for a moment in the middle of the map.
+
+
+## The living land on the screens (living-view.js, living-view.css)
+
+The rules are in `../troubles.js`, the numbers and words in `../data/troubles.js`, and `../MAP.md` ("The living land") says what they do. `living-view.js` draws all of it. `run-view.js` and `map-view.js` call into it from one marked block each; nothing here opens a sheet of its own.
+
+- **One symbol for each kind of trouble**, wherever it is named: a banner (war), a bell (fever), a sickle (failed harvest), a pavilion (fair). They are icons of the Kit (`t-war`, `t-fever`, `t-harvest`, `t-fair`; also `t-word` for tidings, `t-gate` for a shut gate, `t-site` for news of a site), drawn filled, in the colour of their kind (`--t-war`, `--t-fever`, `--t-dearth`, `--t-good`).
+- **Tidings on a sheet** (`LivingView.sheet`). A town, a village and an inn that stands alone carry one block, “Tidings heard here”, above their services: at most 4 lines (`Run.Troubles.lines`), the new and the near first, each with how far and how old. A rumour stands in italics and names no place. What comes next is not on the sheet: it is in the hover text of the line and in the Journal.
+- **The Journal** (`LivingView.journal`) has a section “Tidings” above “Favour”: every tiding, marked Rumour, Report or Seen, with where and on what day it was learned, and for a report or a sighting what comes next with its numbers.
+- **A shut town** is a sheet of the usual kind (“What happened”) with the symbol of its trouble over the title. So is a town in ruins and a village left empty.
+- **The panel of the map** (`LivingView.describe`) adds one note for each trouble the player knows of in the land of the chosen site: its stage, what it does there, and what comes next. A land known to be one grade harder shows that grade, and “usually …” under it (`mapView.landNow`).
+- **Ink on the map** (`LivingView.ink`, called by the map after its own overlay as `view.ink(env)`): for every trouble known by report or by sight, a ring at each place it holds (spiked: a siege · dotted outer ring: a gate shut · dashed: fever, a fair · a cross: in ruins or empty · a banner: taken), a dashed road with an arrow for a host on the march, and one label with the symbol, the stage and how old the word is. Far out the label is the symbol alone. A rumour draws nothing.
+- **The legend** gains the four symbols (`view.legendMore`).
+- **A world laid over another.** When the player learns that folk have settled a site or that a land has changed hands, `Run.world(S)` is another object and the map is mounted again. `prepare()` in `map-view.js` takes what was prepared for the same ground, so this is quick when only sites changed; when a land changed hands the borders are prepared anew.
+
+## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
+
+One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.
+
+- **A town's sheet** shows its board, its services, the choice of its day and a stranger as rectangles side by side (`.tshops > .tshop`): three to a row, two where there are two or four, the last row centred, everything on the rectangle's middle axis. The sheet is 1120px wide (900px with two to a row). Head and foot stay while the rectangles scroll; where more rectangles wait below, "More below" stands beside Leave (CSS only, `animation-timeline: scroll()`). A sheet of a run without keepers (an older save) keeps the rows it had.
+- **What a rectangle lists** comes from `HAS` (one line per thing a service sells: its symbol and the keyword in bold) and, where a keeper takes something that is not coin, one line from the keeper's `wants` with the symbol from `WANT`.
+- **A keeper's sheet** is the service sheet with the keeper's name, the picture `figure/keeper-<id>` once it is painted (until then the figure in `stand`), and one line: the temper (a term with its explanation), the want with its symbol, and "Knows you."
+- **A price that is not coin** stands where the coin stands: `offer.cost = { k, text }`, with the symbol of `WANT[k]` (trophy, card, news, debt, promise, health, nerve, free).
+- **The week:** the weekday stands after "Day N." on the map (`.rvm-wd`) and at the head of a town's sheet (`.tday`), each with the explanation of the week; what the map says of a known town has the row "Market day".
+- New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.
+## Strokes over the fighters' pictures (fight-fx.js)
+
+What a card does to a fighter is drawn over that fighter's picture: a cut, a thrust, a bolt that sticks, claws, a bite, fire, storm, a falling
+stone, a sign of Hex, plates of steel for Guard, and so on (`FightFx.make(...).styles` lists them). `FightFx.styleOf(card)` chooses the stroke of
+an attack from its name, its school, and its data; `BY_ID` in fight-fx.js holds the exceptions. `fight-view.js` calls `stroke(style, who, q)` from
+`step()`, one line for each kind of event.
+
+- A stroke never holds up the game: nothing waits for it, and it goes on while the next card is played. The streak of a blow ends at the picture,
+  not at the Guard in the middle.
+- Only transform and opacity move. No filter, no blur. At most eight strokes at once.
+- Rarity: a rare card adds a frame of light, a legendary one rays, a mythic one an echo in violet. An enemy's Signature card counts as rare, that
+  of a boss as legendary.
+- Where the system asks for reduced motion there are no strokes.

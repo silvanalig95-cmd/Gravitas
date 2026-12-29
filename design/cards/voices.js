@@ -532,4 +532,7 @@ const HEROES = {
     dies: ['Set me on the boundary. Either parish may deny me.', 'So this is where it ends. I had it further on.'] },
 };
 
+// ---- The Stone Rite (design/cards/stone-rite.js): the lines of its four enemies and of The Stone-Keeper are added here, from a file of their own ----
+require('./stone-rite.js').voices({ FOES, HEROES });
+
 module.exports = { OCCASIONS, HERO_OCCASIONS, POOLS, FOES, HEROES };

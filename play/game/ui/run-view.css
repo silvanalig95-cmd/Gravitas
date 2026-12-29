@@ -332,4 +332,78 @@
 /* In a run: the personal name, and what the character is after it in small letters. */
 .t-name .what { font: italic 400 .82em/1.1 'Spectral', serif; letter-spacing: .01em; text-transform: none; color: var(--muted); }
 .rv-side .who .what { display: block; margin-top: 3px; font-size: 14px; }
+/* Where you stand, in the strip: the land and its law, and the realm with its colour, its ruler, and your favour (run-view.js, "where you stand").
+   The map's own box for it is not shown in the game. */
+.rv-map .mv-where { display: none; }
+.rv-strip .swhere { display: grid; grid-auto-flow: column; align-items: center; gap: 16px; padding: 0 2px 0 14px; border-left: 1px solid var(--line); min-width: 0; }
+.rv-strip .swhere > div { display: grid; align-content: center; gap: 5px; min-width: 0; } .rv-strip .sw-land { max-width: 224px; } .rv-strip .sw-realm { max-width: 250px; padding-left: 16px; border-left: 1px solid var(--line); align-self: stretch; }
+.rv-strip .swhere .t-label { color: var(--acc); }
+.rv-strip .sw-name { display: flex; align-items: center; gap: 8px; font: 600 14.5px/1.2 'Cinzel', serif; letter-spacing: .03em; color: var(--title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rv-strip .sw-name > span { overflow: hidden; text-overflow: ellipsis; }
+.rv-strip .sw-name .chip { flex: none; width: 10px; height: 16px; box-shadow: inset 0 0 0 1px rgba(7, 9, 12, .7), 0 0 0 1px var(--accd); } .rv-strip .sw-name .chip.none { background: repeating-linear-gradient(135deg, #2a2f38 0 3px, #14171c 3px 6px); }
+.rv-strip .sw-law { display: inline-flex; align-items: center; gap: 7px; justify-self: start; max-width: 100%; font: 600 14px/1.25 'Spectral', serif; color: var(--text); white-space: nowrap; border-bottom: 1px dotted var(--accd); cursor: help; } .rv-strip .sw-law .ic { font-size: 17px; color: var(--acc2); flex: none; }
+.rv-strip .sw-law.new { padding: 1px 8px 1px 6px; margin-left: -6px; color: #14171c; background: var(--acc2); border-bottom-color: transparent; } .rv-strip .sw-law.new .ic { color: #14171c; }
+.rv-strip .sw-ruler { display: flex; gap: 6px; font: italic 400 13.5px/1.25 'Spectral', serif; color: var(--muted); white-space: nowrap; overflow: hidden; } .rv-strip .sw-ruler i { overflow: hidden; text-overflow: ellipsis; } .rv-strip .sw-ruler em { flex: none; font-style: normal; color: var(--text); } .rv-strip .sw-ruler i:not(:empty) + em::before { content: '· '; color: var(--dim); }
+.rv-strip .swhere.stack { grid-auto-flow: row; gap: 5px; align-content: center; width: 252px; } .rv-strip .swhere.stack > div { max-width: none; }
+.rv-strip .swhere.stack .sw-realm { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; align-self: auto; } .rv-strip .swhere.stack .sw-realm .t-label, .rv-strip .swhere.stack .sw-ruler i { display: none; } .rv-strip .swhere.stack .sw-realm .sw-name { font-size: 12px; letter-spacing: .05em; } .rv-strip .swhere.stack .sw-ruler { flex: none; }
+.rv-strip .sw-name .term { border-bottom: 0; cursor: help; }
+/* the counts a law keeps, in the block of the law in the panel; and a law that is new to you */
+.rv-tally { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); display: grid; gap: 7px; }
+.rv-tally .tl { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; align-items: baseline; } .rv-tally .tl > span { color: var(--muted); font-size: 14px; } .rv-tally .tl > b { font: 600 17px/1 var(--numf, 'Cinzel', serif); color: var(--title); } .rv-tally .tl > b i { font: 400 13px 'Spectral', serif; font-style: normal; color: var(--muted); }
+.rv-tally .tl > u { grid-column: 1 / -1; display: block; height: 7px; margin-top: 5px; background: #0b0d10; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; } .rv-tally .tl > u s { display: block; height: 100%; background: linear-gradient(#b5463c, #7c2a25); }
+.rv-tally .tl > p { grid-column: 1 / -1; margin: 3px 0 0; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
+.rv-lawnew { margin: 7px 0 2px; padding: 4px 9px 3px; font: 600 10.5px/1.2 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: #14171c; background: var(--acc2); justify-self: start; display: inline-block; }
+.mv-law:has(.rv-lawnew) { border-color: var(--acc2); border-left-width: 3px; box-shadow: 0 0 0 1px rgba(214, 178, 110, .25), 0 0 22px rgba(214, 178, 110, .16); }
 
+/* ==== CHOICES SIDE BY SIDE ====
+   The choices of an event stand next to each other as rectangles that share the sheet's width, not as rows below each other. Up to four
+   stand in one row; five and six stand three to a row, the last row centred. Where a choice would stand taller than 420px in its column,
+   two stand in a row (class deep, set by sideFit() in run-view.js). The sheet is wider the more choices it holds, and never wider than
+   the play area (1196px). */
+.rv-sheet.event:has(.opts.side[data-n="3"]) { width: 1040px; } .rv-sheet.event:has(.opts.side[data-n="4"]), .rv-sheet.event:has(.opts.side[data-n="5"]), .rv-sheet.event:has(.opts.side[data-n="6"]), .rv-sheet.event:has(.opts.side.deep) { width: 1196px; }
+.opts.side { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 10px; }
+.opts.side > .opt { flex: 0 0 calc((100% - (var(--n) - 1) * 10px) / var(--n)); min-width: 0; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; min-height: 178px; padding: 17px 16px 15px; text-align: center; border-left: 1px solid var(--line); border-top: 2px solid var(--accd); }
+.opts.side > .opt .otext { flex: none; justify-items: center; gap: 8px; } .opts.side > .opt .otext > b { font-size: 13.5px; line-height: 1.3; }
+/* Everything in a rectangle stands on its middle axis: the name, the markers, the lines of the hint, and the tiles. A hint's lines lose their plain dots, and a line with a symbol keeps it before its words. */
+.opts.side > .opt .hint { text-align: center; } .opts.side > .opt .hint ul.fx { display: grid; gap: 3px; justify-items: center; margin: 0; padding: 0; } .opts.side > .opt .hint ul.fx li { display: flex; justify-content: center; align-items: baseline; gap: 6px; text-align: center; }
+.opts.side > .opt .hint ul.fx .fx-i:has(> i) { display: none; } .opts.side > .opt .otext .asks { justify-content: center; } .opts.side > .opt .otext > em { text-align: center; }
+.opts.side > .opt .gives { flex: none; margin-top: auto; max-width: none; justify-content: center; }
+.opts.side > .opt .gives.none { color: var(--dim); font-size: 14.5px; font-style: italic; }
+.opts.side > .opt.foul { border-left-color: var(--line); border-top-color: var(--badd); } .opts.side > .opt:hover:not(.off) { border-color: var(--acc); border-top-color: var(--acc); }
+
+
+/* ====================================================================================================================================================
+   KEEPERS (added block): a town's services, its board, the choice of its day and a stranger as rectangles side by side; the sheet of a keeper; the week.
+   (ui/run-view.js, the block KEEPERS.) A rectangle looks as a choice of an event does: one ground, one line around it, a top line in the accent.
+   ==================================================================================================================================================== */
+/* The sheet scrolls as before: its head (the town's name and its day) and its foot (the way out) stay, and what lies between them moves. */
+.rv-sheet.town.kt { width: 1120px; } .rv-sheet.town.kt.two { width: 900px; }
+.rv-sheet.town.kt .tshops { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; flex: none; }
+.rv-sheet.town.kt .tshop { position: relative; flex: 0 0 calc((100% - 20px) / 3); width: auto; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 0; padding: 17px 16px 15px; text-align: center; background: #181b21; border: 1px solid var(--line); border-top: 2px solid var(--accd); }
+.rv-sheet.town.kt.two .tshop { flex-basis: calc((100% - 10px) / 2); }
+.rv-sheet.town.kt .tshop:hover, .rv-sheet.town.kt .tshop:focus-visible, .rv-sheet.town.kt .tshop.tdo:hover { border-color: var(--acc); background: #181b21; }
+.rv-sheet.town.kt .tshop.board { border-left: 1px solid var(--line); } .rv-sheet.town.kt .tshop.board:hover { border-color: var(--acc); }
+.rv-sheet.town.kt .tshop.tdo { cursor: default; } .rv-sheet.town.kt .tshop.foul { border-top-color: var(--badd); } .rv-sheet.town.kt .tshop.taken .thas, .rv-sheet.town.kt .tshop.taken .tbody { opacity: .55; }
+.rv-sheet.town.kt .tshop .tbody { flex: none; display: grid; gap: 5px; justify-items: center; width: 100%; }
+.rv-sheet.town.kt .tshop .tbody .t-label { color: var(--acc); } .rv-sheet.town.kt .tshop .tbody .t-label .ic.kind { vertical-align: .02em; margin: -4px 6px -3px 0; }
+.rv-sheet.town.kt .tshop .tbody b { font: 600 13.5px/1.3 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--title); }
+.rv-sheet.town.kt .tshop .tbody i { color: var(--muted); font-size: 14.5px; line-height: 1.35; max-width: 34ch; }
+.rv-sheet.town.kt .tshop .thas { display: grid; gap: 4px; justify-items: center; width: 100%; margin: 11px 0 14px; padding-top: 11px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.3; color: var(--text); }
+.rv-sheet.town.kt .tshop .thas:empty { border-top: 0; padding-top: 0; margin: 4px 0 10px; }
+.rv-sheet.town.kt .tshop .thas b { font-weight: 600; color: var(--title); } .rv-sheet.town.kt .tshop .thas .ic { font-size: 15px; margin: -3px 6px -3px 0; vertical-align: -.01em; color: var(--acc2); }
+.rv-sheet.town.kt .tshop .thas .twant { color: var(--acc2); } .rv-sheet.town.kt .tshop .thas .tlabel b { font: 600 12.5px/1.3 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; }
+.rv-sheet.town.kt .tshop .thas .tfoul { color: #e58378; } .rv-sheet.town.kt .tshop .thas .tfoul .ic { color: #e58378; }
+.rv-sheet.town.kt .tshop .tgo { margin-top: auto; }
+.rv-sheet.town.kt .tshop .tbuy { margin-top: auto; display: grid; gap: 7px; justify-items: center; width: 100%; } .rv-sheet.town.kt .tshop .tbuy .price { font-size: 15px; color: var(--text); } .rv-sheet.town.kt .tshop .tbuy .btn { width: auto; min-width: 150px; } .rv-sheet.town.kt .tshop .tbuy em { color: var(--bad); font-size: 13.5px; font-style: normal; line-height: 1.25; }
+.rv-sheet.town.kt .tshop .tnew { position: absolute; top: 8px; right: 8px; }
+.rv-sheet.town .tday { margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: var(--text); } .rv-sheet.town .tday > .ic { font-size: 15px; margin-right: 7px; vertical-align: -.16em; color: var(--acc); } .rv-sheet.town .tday b { color: var(--title); font-weight: 600; } .rv-sheet.town .tday .tmk { color: var(--muted); }
+.rv-sheet.town.kt > .foot { margin-top: 6px; }
+/* the sheet of a keeper: the temper in a word, and what the keeper takes */
+.rv-sheet.shop .kline { margin: 7px 0 0; font-size: 16px; line-height: 1.4; color: var(--text); } .rv-sheet.shop .kline b { color: var(--title); font-weight: 600; } .rv-sheet.shop .kline .ic { font-size: 15px; margin: 0 6px 0 4px; vertical-align: -.16em; color: var(--acc2); } .rv-sheet.shop .kline .kknown { color: var(--good); }
+.rv .price.kcost { color: var(--acc2); } .rv .price.kcost .ic { font-size: 15px; margin-right: 6px; vertical-align: -.16em; }
+/* the day of the week, beside the day */
+.rvm-day .rvm-wd { color: var(--title); font-weight: 600; }
+/* a town's sheet that goes on below says so beside Leave, until its end is in view (run-view.js sets `more`) */
+.rv-sheet.town.kt > .foot::after { content: '\25BE\00A0 More below'; position: absolute; right: 30px; bottom: 39px; font: 600 11px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.rv-sheet.town.kt.more > .foot::after { opacity: 1; }
+.rv-sheet.town.kt .tknows { margin: 14px 0 4px; flex: none; }
+/* ============================================================================ end of KEEPERS ============================================================================ */

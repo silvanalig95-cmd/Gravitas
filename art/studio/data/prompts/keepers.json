@@ -1,0 +1,212 @@
+{
+ "figure/keeper-leech": {
+  "subject": "a town leech, a heavy man of sixty with a clean-shaven grey face, drooping eyelids and a pursed mouth, in a rust-red wool gown and a black felt cap with ear flaps, holding a shallow pewter bleeding bowl against his chest with one thick hand, looking us over as if pricing us",
+  "setting": "in a narrow shop, with rows of glazed jars on shelves dim behind his shoulders, lit by one small window of grey daylight",
+  "mood": "Careful, unhurried, and paid before he begins. Cool grey window light on pewter and a red sleeve."
+ },
+ "figure/keeper-herbalist": {
+  "subject": "an old woman, a herbalist with a brown weathered face, a hooked nose and two long white plaits, in a moss-green wool kerchief and an undyed linen smock, holding a bunch of yarrow and a small horn-handled knife at her breast, looking past us at something growing",
+  "setting": "under the low eaves of a turf-roofed hut, with bundles of drying herbs hanging dim behind her head, under a pale overcast sky",
+  "mood": "Dry, patient, and not for sale. Soft grey daylight, green and brown."
+ },
+ "figure/keeper-bone-setter": {
+  "subject": "a bone-setter, a huge quiet man of forty-five with a shaved head, a broken nose and thick bare forearms, in a sleeveless brown leather jerkin over an undyed shirt, slowly winding a long strip of grey linen round one fist, looking straight out with no expression at all",
+  "setting": "in a low barn, with wooden splints and coils of rope hanging dim on the plank wall behind him, lit from one side by cold daylight through the door",
+  "mood": "Calm, strong, and about to hurt you for your own good. Cold side light, deep shadow behind."
+ },
+ "figure/keeper-grey-sister": {
+  "subject": "a nursing sister of fifty, a broad calm woman with a round plain face and raw red hands, in a grey wool habit, a white linen wimple and a grey veil, holding a wooden basin with a folded linen cloth over its rim before her, her eyes steady on ours",
+  "setting": "in a long whitewashed infirmary, with a row of narrow beds and one small high window dim behind her, in pale morning light",
+  "mood": "Kind without softness: she has already seen what you did. Pale cool light on grey wool and white linen."
+ },
+ "figure/keeper-field-surgeon": {
+  "subject": "an army surgeon, a gaunt unshaven man of fifty with deep-set tired eyes and cropped grey hair, in a blood-browned leather apron over a faded blue wool coat with the sleeves cut off at the elbow, holding a short bone saw flat against his chest, his head a little on one side",
+  "setting": "under a patched canvas awning, with a lantern on a pole and the dark shapes of tents dim behind his shoulders, under a night sky with a thin moon",
+  "mood": "Worn out, quick, and past pity. Yellow lantern light from one side, blue night behind."
+ },
+ "figure/keeper-quack": {
+  "subject": "a quack, a plump smiling man of forty with oiled black curls, a waxed pointed beard and small bright eyes, in a patched scarlet velvet coat too fine for him and a yellow silk scarf, holding up a small blue glass bottle between finger and thumb beside his cheek",
+  "setting": "before the striped tilt of a cart, with rows of little bottles on a shelf dim behind him, under a mild pale blue afternoon sky",
+  "mood": "Warm, plausible, and gone by morning. Clear afternoon sun on blue glass and red velvet."
+ },
+ "figure/keeper-bath-keeper": {
+  "subject": "a bath-keeper, a stout red-faced woman of forty-five with wet fair hair pinned up and strong bare forearms, in a damp white linen shift with the sleeves tied back and a brown apron, holding a stiff bristle brush and a folded linen towel at her breast, her mouth half open to speak",
+  "setting": "in a stone bath-house full of steam, with round wooden tubs and the glowing mouth of a stove dim in the vapour behind her",
+  "mood": "Loud, friendly, and full of other people's business. Warm fire glow through white steam."
+ },
+ "figure/keeper-barber": {
+  "subject": "a barber, a thin quick man of thirty-five with a long neck, a sharp chin and sandy hair cut in a bowl, in a striped brown and cream linen apron over a green wool tunic, an open razor upright in one hand and a pewter basin in the other, smiling with closed lips",
+  "setting": "in a cramped shop, with a pole wound in red and white cloth and a string of pulled teeth dim on the wall behind him, in daylight from an open shutter",
+  "mood": "Cheerful, quick-handed, and not gentle. Daylight from one side, brown shadow behind."
+ },
+ "figure/keeper-midwife": {
+  "subject": "an old woman, a midwife with a broad lined face, a firm mouth and heavy grey brows, in a dark blue wool gown, a white linen coif and a clean apron, holding a bundle of linen and a pair of iron shears at her breast, looking at us as at a patient",
+  "setting": "in a low kitchen, with a kettle over a red hearth and a wooden cradle dim behind her shoulders",
+  "mood": "Blunt, capable, and impossible to shock. Warm hearth light from one side."
+ },
+ "figure/keeper-good-house": {
+  "subject": "an innkeeper, a tall well-fed man of fifty with a smooth pink face, thin fair hair and a careful smile, in a dark red wool doublet with pewter buttons and a white linen apron, a lit brass candlestick in one hand and a ring of iron keys in the other",
+  "setting": "in a panelled common room, with pewter plates on a dresser and a bright hearth dim behind his shoulders",
+  "mood": "Polite, exact, and expensive. Steady warm firelight on clean linen and pewter."
+ },
+ "figure/keeper-thieves-kitchen": {
+  "subject": "the keeper of a thieves' kitchen, a wiry woman of forty with a pocked narrow face, black hair under a greasy yellow kerchief and one gold tooth showing, in a rust-brown wool bodice and a dark shawl, holding a long iron ladle upright at her shoulder, watching us sideways",
+  "setting": "in a low cellar kitchen, with a black cauldron over a smoky fire and hunched shapes on benches dim behind her",
+  "mood": "Sharp, amused, and counting your purse. Smoky red firelight from below."
+ },
+ "figure/keeper-almoner": {
+  "subject": "an almoner, a small mild monk of sixty with a shaved crown, a white stubbled chin and pale short-sighted eyes, in a patched brown wool habit with a rope belt, holding a round loaf of dark bread in both hands at his chest, peering closely at us",
+  "setting": "at the hatch of an abbey gatehouse, with a stone arch and a row of straw pallets dim behind him, in grey early light",
+  "mood": "Gentle, poor, and harder to fool than he looks. Grey dawn light, cool and even."
+ },
+ "figure/keeper-widow": {
+  "subject": "a widow of forty, a thin upright woman with a long pale face, dark-ringed eyes and a tight mouth, in a black wool gown and a black linen veil over a white band at the brow, holding a single lit tallow candle in an iron holder before her breast",
+  "setting": "in a narrow doorway, with a steep dark stair and one shut door dim behind her",
+  "mood": "Honest, cold, and not yet used to it. One candle flame from below, deep shadow all round."
+ },
+ "figure/keeper-ostler": {
+  "subject": "an ostler, a bow-shouldered man of fifty-five with a brown creased face, a grey moustache and straw in his hair, in a dun leather jerkin over a faded green wool shirt, a coiled rope halter over one shoulder and a wooden curry comb in his hand, looking at us without interest",
+  "setting": "in a stable, with the long head of a bay horse over a stall door dim beside his shoulder, and a hanging lantern behind",
+  "mood": "Gruff, slow, and fonder of the horses. Dusty amber lantern light."
+ },
+ "figure/keeper-brewster": {
+  "subject": "a brewster, a big-armed woman of fifty with a red square face, small shrewd eyes and grey hair under a white linen cap, in a brown wool gown with the sleeves pushed up and a stained apron, holding a foaming wooden tankard in one hand and a notched tally stick in the other",
+  "setting": "in an ale-house, with great oak casks on trestles and a bush of green leaves on a pole dim behind her, in dull daylight from the door",
+  "mood": "Friendly while you pay, and she always knows the count. Dull daylight, brown and warm."
+ },
+ "figure/keeper-guest-master": {
+  "subject": "a guest-master, a tall lean monk of forty-five with a long severe face, hollow cheeks and a thin-lipped smile, in a black wool habit with the cowl back, his hands tucked into his wide sleeves before his chest, a heavy iron key hanging from a cord at his neck",
+  "setting": "in a bare stone corridor, with a row of low cell doors and one high barred window dim behind him, in thin cold daylight",
+  "mood": "Correct, courteous, and without any warmth at all. Thin cold light from high up."
+ },
+ "figure/keeper-mess-sergeant": {
+  "subject": "a garrison cook, a thick-necked man of fifty with a shaved grey head, a flat nose and one ear missing, in a stained undyed linen apron over a padded dull blue jack, holding a long wooden ladle across his chest and a bundle of tally sticks under his arm, squinting at us",
+  "setting": "at a field kitchen, with an iron cauldron on a tripod and a rack of spears dim behind his shoulders, under a low smoke-grey evening sky",
+  "mood": "Fair by the roll and by nothing else. Low red cook-fire light, grey smoke behind."
+ },
+ "figure/keeper-armourer": {
+  "subject": "an armourer, a short barrel-chested man of forty-five with a black spade beard, a bald brown head and small bright eyes, in a scorched leather apron over a grey wool shirt, holding a steel breastplate against his chest and rapping it with his knuckles, his head cocked to listen",
+  "setting": "in a crowded workshop, with helmets and mail shirts on wooden stands dim behind him, lit by a forge glow from one side",
+  "mood": "Exact, proud, and slow to praise. Red forge light on one side, cool shadow on the other."
+ },
+ "figure/keeper-bladesmith": {
+  "subject": "a bladesmith, a lean pale man of thirty-five with long black hair tied back, a thin nose and dark tired eyes, in a soot-grey linen shirt open at the neck and a leather apron, holding one long plain sword flat across both open palms at chest height and looking down at it",
+  "setting": "beside a quenching trough in a narrow smithy, with tongs and unfinished blades hanging dim on the wall behind him, in the red light of the coals",
+  "mood": "Absorbed, vain, and hard to interrupt. Low red coal light, dark behind."
+ },
+ "figure/keeper-old-master": {
+  "subject": "an old man, a master smith of seventy-five with a great white beard, a bald spotted head and thick wrists, in a heavy scorched leather apron over a dark red wool shirt, both knotted hands closed round the haft of a short hammer held upright before his chest, his pale eyes fixed on ours",
+  "setting": "in a great old forge, with a hooded hearth and a young man at the bellows dim behind his shoulders",
+  "mood": "Frail until the work begins, then nothing is. Deep orange hearth light on white hair."
+ },
+ "figure/keeper-deserters-forge": {
+  "subject": "a runaway army smith, a wary rawboned man of thirty with a cropped red beard and a brand scar on one cheek, in a dull blue padded jack with the badge torn off and a sooty leather apron, holding a file and a dented steel helmet at his chest, looking at us sidelong",
+  "setting": "under a lean-to of branches in a wood, with a small field forge and a heap of spearheads dim behind him, under a wet grey morning sky",
+  "mood": "Skilled, cheap, and ready to run again. Wet grey daylight, a low red glow at one side."
+ },
+ "figure/keeper-hedge-smith": {
+  "subject": "a hedge-smith, a grinning gap-toothed man of forty with a sunburnt face, a greasy leather cap and a squint, in a patched mud-brown wool tunic and a burnt apron of sacking, holding a bent horseshoe in a pair of long tongs before his chest",
+  "setting": "at a roadside, with a small anvil on a tree stump and a handcart of scrap iron dim behind him, under a pale yellow evening sky",
+  "mood": "Cheerful, shameless, and no craftsman. Soft low evening sun."
+ },
+ "figure/keeper-nailer": {
+  "subject": "a nailer, a stocky woman of forty-five with a soot-streaked square face, short grey-brown hair under a red headcloth and burn-marked forearms, in a sleeveless leather apron over a rust-brown wool gown, holding a fistful of long iron nails in one hand and a small hammer in the other at her breast",
+  "setting": "in a low shed, with a heap of scrap iron and a small glowing hearth dim behind her shoulders",
+  "mood": "Hard-working, incurious, and fair by the pound. Small red hearth glow in a dark shed."
+ },
+ "figure/keeper-smiths-widow": {
+  "subject": "a smith's widow, a tall strong woman of thirty-five with a tired handsome face, dark hair bound in a black kerchief and her jaw set, in a man's scorched leather apron over a black wool gown with the sleeves rolled, a heavy hammer held in both hands across her chest",
+  "setting": "in the door of a forge, with a cold anvil and a great bellows dim behind her, under a dull grey noon sky",
+  "mood": "Stubborn, capable, and waiting to be told she may not. Flat grey daylight on her, a red ember glow behind."
+ },
+ "figure/keeper-pawnbroker": {
+  "subject": "a pawnbroker, a narrow stooped man of sixty with a long sallow face, a thin grey beard and heavy eyelids, in a long black wool gown trimmed with worn brown fur and a close black cap, holding a small pair of brass scales up at the height of his chin",
+  "setting": "behind a barred counter, with pledged cloaks, a lute and pewter cups on shelves dim behind his shoulders, lit by one hanging oil lamp",
+  "mood": "Soft-spoken, exact, and never out of pocket. One yellow lamp, deep brown shadow."
+ },
+ "figure/keeper-relic-monger": {
+  "subject": "a relic-monger, a broad beaming man of fifty with a tonsure grown out, a greasy grey beard and wide wet eyes, in a threadbare violet wool cope over a brown habit, holding up one long yellowed bone in both hands before his chest as if it were holy",
+  "setting": "behind a trestle spread with a red cloth, with small bones and scraps of old cloth laid out dim before a church wall, under a white overcast sky",
+  "mood": "Devout in voice, and a liar to the marrow. Flat pale daylight on bone and red cloth."
+ },
+ "figure/keeper-fence": {
+  "subject": "a receiver of stolen goods, a neat small woman of thirty-five with a smooth closed face and grey eyes, in a dark green hood and a dark grey wool cloak, lifting one edge of the cloak to show a silver cup and a string of beads held against her breast",
+  "setting": "in the mouth of a dark alley, with a wet stone wall and one far lit window dim behind her, at blue dusk",
+  "mood": "Quiet, quick, and she has never seen you before. Blue dusk, one warm point of light far behind."
+ },
+ "figure/keeper-bookseller": {
+  "subject": "a bookseller, a bent thin man of sixty-five with a long nose, wispy white hair and watering eyes, in a moth-eaten black scholar's gown and a faded green skullcap, clutching one thick leather-bound book with brass clasps to his chest with both arms",
+  "setting": "in a tiny shop, with leaning stacks of bound books on every side dim behind him, in dusty light from a small round window",
+  "mood": "Learned, jealous, and loath to part with any of it. Dusty gold light in a brown room."
+ },
+ "figure/keeper-collector": {
+  "subject": "a collector, a pale fine-boned man of fifty with a high forehead, a trimmed grey beard and a small cold smile, in a dark green velvet doublet with a narrow white collar, holding a single long black feather upright between finger and thumb before his chest and studying us over it",
+  "setting": "in a panelled room, with a tall chest of many small drawers and a stuffed owl dim behind his shoulders, lit by a tall window of grey daylight",
+  "mood": "Courteous, greedy, and interested only in what you carry. Cool window light, dark wood."
+ },
+ "figure/keeper-chapman": {
+  "subject": "a chapman, a wiry weather-beaten man of forty with a peeling red nose, a three-day beard and merry eyes, in a faded blue wool hood and a mud-brown coat, the leather straps of a great pack over both shoulders, holding out a handful of bright ribbons and a wooden comb",
+  "setting": "on a village green, with thatched roofs and a well dim behind his shoulders, under a windy pale grey sky with torn clouds",
+  "mood": "Talkative, footsore, and half reliable. Bright windy daylight."
+ },
+ "figure/keeper-factor": {
+  "subject": "a merchant's factor, a straight-backed woman of forty with a long fine face and a thin mouth, in a starched white linen headdress and a dark blue wool gown with a grey fur collar, holding a tally of knotted cords and a small leather purse at her breast, her eyes measuring us",
+  "setting": "in a stone warehouse, with bales of cloth and stacked chests dim behind her, in daylight from a high loading door",
+  "mood": "Polished, patient, and she forgets nothing owed. Even cool daylight on blue wool and white linen."
+ },
+ "figure/keeper-quartermaster": {
+  "subject": "a quartermaster, a heavy slow man of fifty with a jowled red face, a clipped grey moustache and one sleepy eye, in a buff leather coat with a dull blue sash and a flat grey wool cap, a bundle of notched tally sticks in one fist and a ring of keys in the other",
+  "setting": "at the door of a storehouse, with stacked shields, sacks and bundled spears dim behind his shoulders, in cool shade under a clear cold blue morning sky",
+  "mood": "Unhurried, by the count, and open to an understanding. Cool shade, a bright cold day beyond."
+ },
+ "figure/keeper-fencing-master": {
+  "subject": "a master of arms, a small trim man of fifty-five with a shaved head, a neat white moustache and very straight shoulders, in a quilted black jacket and a single grey leather glove, holding a slim wooden wand level before his chest, his eyes lowered to judge our stance",
+  "setting": "in a long bare hall, with a row of wooden swords on pegs dim behind him, in cold light from tall windows",
+  "mood": "Precise, dry, and paid by the correction. Cold even light."
+ },
+ "figure/keeper-old-soldier": {
+  "subject": "an old man, a campaigner of seventy with a white stubbled jaw, a sunken scarred cheek and clear blue eyes, in a rust-brown padded jack and a grey wool cap, a wooden bowl of pottage in one hand, pointing at us with a horn spoon in the other, smiling a little",
+  "setting": "on a bench against a sunlit cottage wall, with a spear and a dented helmet hanging dim beside the door behind him, under a mild amber late-afternoon sky",
+  "mood": "Glad of company, and every story ends in a lesson. Low amber sun."
+ },
+ "figure/keeper-drill-sergeant": {
+  "subject": "a drill master, a hard square man of forty-five with a cropped black beard, a broken nose and his mouth open to shout, in a boiled leather jerkin over a dull red wool shirt, a short knotted cane held across his chest in both fists",
+  "setting": "on a trampled yard, with a line of recruits holding poles dim behind his shoulders, under a hot white-blue noon sky with dust in the air",
+  "mood": "Loud, tireless, and without malice. Hard overhead sun, short shadows."
+ },
+ "figure/keeper-hedge-knight": {
+  "subject": "a poor knight of fifty, a long-boned man with a grey forked beard, a weathered noble face and sad steady eyes, in a mended mail shirt under a faded surcoat quartered in green and white, holding a battered steel helm in the crook of one arm at his chest",
+  "setting": "beside a hedge on a wet lane, with the head of a thin old horse dim behind his shoulder, under a low rain-grey sky",
+  "mood": "Proud, shabby, and courteous to the end. Soft wet grey light."
+ },
+ "figure/keeper-prize-fighter": {
+  "subject": "a prize wrestler, a big rawboned woman of thirty with a flattened nose, a split brow, cropped yellow hair and a wide calm stare, in a sleeveless undyed linen shirt with strips of grey cloth wound round her knuckles, her fists raised loosely before her chest",
+  "setting": "in a ring of trodden straw, with a crowd of faces and a hanging lantern dim behind her shoulders, at night",
+  "mood": "Patient, unimpressed, and never yet beaten fairly. Yellow lantern light from above."
+ },
+ "figure/keeper-parish-priest": {
+  "subject": "a parish priest, a stout worn man of fifty-five with a tired kindly face, heavy grey brows and a wine-red nose, in a white linen alb with a faded green stole over the shoulders, holding a small pewter cup in both hands at his breast and looking at us as one who knows",
+  "setting": "before a small stone altar, with two candles and a rough wooden rood dim behind him, in the dusk of a village church",
+  "mood": "Weary, forgiving, and well informed. Candlelight from behind, brown shadow."
+ },
+ "figure/keeper-anchoress": {
+  "subject": "an old woman, an anchoress with a face as pale as wax, sunken cheeks and very bright dark eyes, in a coarse undyed wool veil and a grey gown, seen through a small square opening in a thick stone wall, one thin hand resting on its sill and the other a little raised",
+  "setting": "inside a dark cell, with a single rush light and a bare wooden cross dim behind her head",
+  "mood": "Shut in, alert, and hungry for news. A faint warm rush light inside, cold grey stone outside."
+ },
+ "figure/keeper-sacristan": {
+  "subject": "a sacristan, a soft sly man of forty-five with a round shiny face, a thin brown fringe and quick sideways eyes, in a black wool cassock gone green at the seams, hugging a tall brass candlestick and a great ring of iron keys to his chest",
+  "setting": "in a vestry, with an open iron-bound chest and folded vestments dim behind his shoulders, in the light of one fat candle",
+  "mood": "Obliging, nervous, and for sale. Close yellow candlelight, black shadow."
+ },
+ "figure/keeper-penitent-brother": {
+  "subject": "a penitent brother, a gaunt hollow-eyed man of thirty-five with a shaved head, a patchy beard and a fixed mild gaze, in a sleeveless shirt of grey sackcloth tied with rope, holding a short scourge of knotted cords laid across his open palms at his chest",
+  "setting": "on the bare stone steps of a chapel, with a shut door and a guttering torch dim behind him, under a dark red dusk sky",
+  "mood": "Gentle, burning, and beyond all bargaining. Red dusk and one torch."
+ },
+ "figure/keeper-hermit": {
+  "subject": "an old man, a hermit with a wild grey beard to his chest, a brown bald head and sour narrowed eyes, in a ragged garment of undyed wool and a goatskin over one shoulder, holding a wooden bowl and a hunk of dark bread close against his chest as if we might take it",
+  "setting": "at the mouth of a low cave, with a bed of bracken and a small smoky fire dim behind him, under a cold pale morning sky",
+  "mood": "Unwelcoming, honest, and wishing you gone. Cold pale daylight, a little smoke."
+ }
+}

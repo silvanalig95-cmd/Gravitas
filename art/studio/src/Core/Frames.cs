@@ -157,6 +157,12 @@ public static class Frames
         }
     }
 
+    /// <summary>The least width and height, in pixels of the original, of a part the designer sets by hand.</summary>
+    public const int LeastByHand = 64;
+
+    /// <summary>What a tile says of a picture whose edges the designer set.</summary>
+    public const string ByHand = "edges set by hand";
+
     /// <summary>More than this share of the width or of the height gone is worth a look by the designer.</summary>
     public const double MuchShare = 0.12;
 

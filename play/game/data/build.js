@@ -14,6 +14,8 @@ const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', mak
   sergeant: { trait: 'drilled', make: { name: 'Drilled', kind: 'calling', line: 'Twenty years of the same six orders.', text: 'Adds **The Front Rank** to your deck' } }, deserter: { trait: 'scarred', make: { name: 'Scarred', kind: 'calling', line: 'This? This is not the worst one.', text: 'Adds **Seen Worse** to your deck' } } };
 // the ninth starting character: the Bounds-Walker, with the school of Stance (the first playtest of design/cards/next)
 HEROES.push('boundswalker'); OWN.boundswalker = { gear: 'marking-staff', make: { name: 'Marking Staff', slot: 'hand', tier: 1, price: 20, line: 'A notch for every parish he has walked.', text: 'Adds **The Marking Staff** to your deck' } };
+// the tenth: The Stone-Keeper, with The Stone Rite (design/cards/stone-rite.js)
+HEROES.push('stonekeeper'); OWN.stonekeeper = { gear: 'flint-knife', make: { name: 'Flint Knife', slot: 'hand', tier: 1, price: 20, line: 'Knapped, not forged. It has been sharpened away to half its length.', text: 'Adds **The Flint Knife** to your deck' } };
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 
@@ -40,6 +42,12 @@ const walk = fx => { for (const e of fx || []) { if (!Array.isArray(e)) continue
     else if (k === 'fight') { if (a !== 'local') named.fight.add(a); if (b && b.win) walk(b.win); } else if (k === 'chance') { walk(b); walk(c); } else if (k === 'test') { walk(c); walk(d); } else if (k === 'pick') for (const o of a) walk(o.fx); } };
 for (const e of events) for (const o of e.options || []) walk(o.fx); for (const t of terms) walk(t.win); for (const s of Object.values(services)) for (const o of s.offers || []) walk(o.fx);
 for (const id of ['wound', 'dread', 'debt', 'guilt', 'weariness', 'broken']) named.card.add(id);   // the ones the rules themselves hand out
+// ---- KEEPERS (added block): the keepers, the days of a town and the strangers (data/keepers.js, data/days.js, data/strangers.js). What their offers name is brought in like the rest ----
+const KEEP = { keepers: require('./keepers.js'), days: require('./days.js'), strangers: require('./strangers.js') };
+{ const all = fx => { walk(fx); for (const e of fx || []) if (Array.isArray(e) && e[0] === 'law' && e[2] && e[2].fx) walk(e[2].fx); }, offer = o => { if (o && !o.ware) all(o.fx); if (o && o.risk) all(o.risk); };
+  for (const t of Object.values(KEEP.keepers.TRADES)) Object.values(t.offers).forEach(offer); for (const k of KEEP.keepers.KEEPERS) (k.menu || []).concat([k.own]).forEach(offer);
+  for (const d of KEEP.days.DAYS) offer(d.offer); for (const x of KEEP.strangers.STRANGERS) offer(x.offer); }
+// ---- end of KEEPERS ----
 
 // ---- enemies ----
 const wantFoes = new Set(['revenant-knight', 'ferryman']); for (const p of Object.values(places)) for (const f of p.gate.concat(p.foes, p.wayout)) wantFoes.add(f); for (const f of named.fight) wantFoes.add(f);
@@ -109,11 +117,25 @@ const VO = require('../../../design/cards/voices.js');
   for (const id of Object.keys(VO.FOES)) if (!foes[id]) notes.push(`voices.js: “${id}” is no enemy of this build.`);
   for (const h of HEROES) { const v = VO.HEROES[h]; if (!v) { broken.push(`voices.js: no lines for the character “${h}”.`); continue; } set(h, v, VO.HERO_OCCASIONS); for (const k of VO.HERO_OCCASIONS) if (!(v[k] || []).length) broken.push(`voices.js, ${h}: no line for “${k}”.`); } }
 
+// ---- THE LIVING LAND, step 1 (data/troubles.js, written by hand and loaded as it is): its enemies and its lines are checked against this build ----
+// Checked here: the people of a trouble are enemies of the role their site asks for; an enemy with a line of its own for meeting again can break and run; such a line keeps the rules of every voice line.
+{ const TD = require('./troubles.js'), NUMBER = /\d|\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand)\b/i, ROLE = { fight: 'ordinary', elite: 'gatekeeper' };
+  for (const [k, K] of Object.entries(TD.KINDS)) for (const [role, l] of Object.entries(K.people)) for (const id of l) { if (!foes[id]) broken.push(`data/troubles.js, ${k}: “${id}” is no enemy of this build.`); else if (foes[id].role !== ROLE[role]) broken.push(`data/troubles.js, ${k}: “${id}” is ${foes[id].role}, and stands among the enemies of a ${role} site.`); }
+  const line = (who, t) => { const at = `data/troubles.js, met again, ${who}: “${t}”`; if (typeof t !== 'string' || !t.trim()) return broken.push(`${at} is not a line.`); const n = t.replace(/[*.,!?…:]/g, ' ').trim().split(/\s+/).length;
+    if (n > 14) broken.push(`${at} has ${n} words (12 or so at most).`); if (NUMBER.test(t)) broken.push(`${at} states a number.`); if (t.includes('*') && !/^\*[^*]+\*$/.test(t)) broken.push(`${at}: a described sound is the whole line between two stars.`); if (/['"]/.test(t)) broken.push(`${at} has a straight quote mark.`); };
+  for (const t of TD.AGAIN.pool) line('any enemy', t); for (const t of TD.AGAIN.beast) line('a beast', t);
+  for (const [id, l] of Object.entries(TD.AGAIN.own)) { if (!foes[id]) broken.push(`data/troubles.js, met again: “${id}” is no enemy of this build.`); else if (!foes[id].breakAt) notes.push(`data/troubles.js, met again: “${id}” never breaks, so its line is never said.`); for (const t of l) line(id, t); }
+  for (const sub of TD.SLOTS.folk) if (!(require('../land.js').sorts || {})[sub]) broken.push(`data/troubles.js: peaceful folk open “${sub}”, which is no sort of service (land.js).`); }
+
 // ---- write ----
 const data = { made: null, heroes, schools, cards, foes, places, events, terms, gear, followers, traits, services, prices: SH.PRICES, keywords, glossary };
 data.voices = { pools: VO.POOLS, heroes: Object.fromEntries(HEROES.map(h => [h, VO.HEROES[h] || {}])) };   // given to the fight rules by install()
+Object.assign(data, KEEP);   // KEEPERS (added line): handed to the run by the lines added after game.js is written
 const js = `// Generated by build.js from the catalogues. Do not edit: change the catalogue or build.js and run it again.\n(function (root) { 'use strict';\nconst DATA = ${JSON.stringify(data)};\nfunction install(Fight, Run) { Fight.use({ cards: DATA.cards, foes: DATA.foes, voices: DATA.voices }); Run.use({ heroes: DATA.heroes, schools: DATA.schools, places: DATA.places, events: DATA.events, terms: DATA.terms, gear: DATA.gear, followers: DATA.followers, traits: DATA.traits, services: DATA.services, prices: DATA.prices }); return DATA; }\nconst api = { DATA, install };\nif (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameData = api;\n})(typeof self !== 'undefined' ? self : this);\n`;
 fs.writeFileSync(path.join(__dirname, 'game.js'), js);
+// ---- KEEPERS (added block): the data of the keepers is installed after the rest, so that the line above stays as it is ----
+fs.appendFileSync(path.join(__dirname, 'game.js'), `// The keepers, the days of a town and the strangers (build.js, the block KEEPERS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ keepers: DATA.keepers, days: DATA.days, strangers: DATA.strangers }); return DATA; };\n})(typeof self !== 'undefined' ? self : this);\n`);
+// ---- end of KEEPERS ----
 fs.writeFileSync(path.join(__dirname, 'index.js'), `// The game's data, installed into the rules. For node: the checks and the simulator.\n'use strict';\nconst data = require('./game.js').install(require('../fight.js'), require('../run.js'));\nmodule.exports = { data, heroes: Object.keys(data.heroes) };\n`);
 const count = (f) => Object.values(cards).filter(f).length;
 console.log(`game.js (${Math.round(js.length / 1024)} KB): ${HEROES.length} starting characters, ${SCHOOLS.length} schools (${SCHOOLS.join(', ')})`);
