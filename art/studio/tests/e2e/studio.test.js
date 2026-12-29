@@ -29,6 +29,8 @@ const pngSize = file => { const b = fs.readFileSync(file); assert.equal(b.subarr
 const manifest = () => JSON.parse(fs.readFileSync(path.join(repo, 'art', 'final', 'manifest.js'), 'utf8').replace(/^window\.GRAVITAS_FINAL = /, '').replace(/;\s*$/, ''));
 const records = () => JSON.parse(fs.readFileSync(path.join(repo, 'art', 'final', 'records.json'), 'utf8')).pictures;
 const group = id => assets.filter(a => a.group === id).map(a => a.id);
+// How many followers the game has: the group these tests paint. The number grows with the game, so nothing here names it.
+const nF = () => group('followers').length;
 const row = async id => (await studio.state()).assets[id];
 const finished = async () => Object.entries((await studio.state()).assets).filter(([, r]) => r.s === 'finished').map(([id]) => id).sort();
 const idle = () => lib.until(async () => { const l = (await studio.state()).line; return l.waiting === 0 && l.handed.length === 0; }, 'the waiting line to be empty', 90);
@@ -81,8 +83,10 @@ test('the overview shows ComfyUI, the groups and their counts', async () => {
   // A picture whose prompt is not written yet is counted apart, and "Paint everything that is missing" leaves it out.
   const unwritten = Object.values((await studio.state()).assets).filter(r => r.s === 'noprompt').length, missing = assets.length - unwritten;
   assert.match(await page.locator('#work .counts').innerText(), new RegExp(`^${assets.length} pictures: 0 finished, ${missing} missing${unwritten ? `, ${unwritten} with no prompt yet` : ''}\\.`));
-  assert.match(await page.locator('.gcard[data-id="followers"]').innerText(), /0 of 10[\s\S]*0\s*finished\s*10\s*missing\s*0\s*waiting\s*0\s*no prompt yet/i);
+  assert.match(await page.locator('.gcard[data-id="followers"]').innerText(), new RegExp(`0 of ${nF()}[\\s\\S]*0\\s*finished\\s*${nF()}\\s*missing\\s*0\\s*waiting\\s*0\\s*no prompt yet`, 'i'));
   assert.match(await page.locator('[data-act="paintAll"]').innerText(), new RegExp(`Paint everything that is missing \\(${missing}\\)`, 'i'));
+  assert.match(await page.locator('[data-act="paintAllMixed"]').innerText(), /Paint the missing ones in random order/i);
+  assert.equal(await page.locator('[data-act="paintAllMixed"]').isDisabled(), false);
   assert.equal(await page.locator('[data-act="stop"]').isDisabled(), true);
   assert.equal(fs.existsSync(path.join(repo, 'art', 'final')), false, 'nothing is written before anything is painted');
 });
@@ -92,15 +96,15 @@ test('painting a group fills its tiles, and the files are named for the game', a
   await fake.set({ frame: 'pale', frameFor: followers[1], frameShare: 0.04 });
   await page.locator('.gcard[data-id="followers"]').click();
   await page.locator('#grid .tile').first().waitFor();
-  assert.equal(await page.locator('#grid .tile').count(), 10);
-  assert.equal(await page.locator('#grid .tile.s-missing').count(), 10);
+  assert.equal(await page.locator('#grid .tile').count(), nF());
+  assert.equal(await page.locator('#grid .tile.s-missing').count(), nF());
   assert.match(await page.locator('#grid .tile').first().innerText(), /missing/i);
 
   await page.locator('[data-act="paintGroup"]').click();
-  await answer(/^10 pictures were added to the waiting line\.$/);
+  await answer(new RegExp(`^${nF()} pictures were added to the waiting line\\.$`));
   await page.locator('#grid .tile.s-waiting, #grid .tile.s-painting').first().waitFor();       // they wait, then they fill
   await page.locator('#paint .dot.busy').waitFor();
-  await lib.until(async () => await page.locator('#grid .tile.s-finished').count() === 10, 'the ten tiles to fill', 60);
+  await lib.until(async () => await page.locator('#grid .tile.s-finished').count() === nF(), 'the tiles to fill', 120);
   await idle();
 
   const keep = style().classes.follower.keep;
@@ -112,12 +116,12 @@ test('painting a group fills its tiles, and the files are named for the game', a
   assert.equal(records()[followers[0]].saved, 'png');
   assert.equal(records()[followers[0]].for, followers[0]);
   assert.deepEqual(lib.filesUnder(path.join(repo, 'art', 'final')).filter(f => f.endsWith('.jpg')), [], 'no picture is saved with loss');
-  assert.equal(await page.locator('#grid .tile img').count(), 10);
-  assert.equal(await page.locator('#grid .tile .badge').count(), 10, 'each new picture is marked as new');
+  assert.equal(await page.locator('#grid .tile img').count(), nF());
+  assert.equal(await page.locator('#grid .tile .badge').count(), nF(), 'each new picture is marked as new');
   assert.ok(await page.locator('#grid .tile img').first().evaluate(i => i.complete && i.naturalWidth > 0), 'the picture of a tile loads');
   assert.match(await page.locator(`#grid .tile[data-id="${followers[1]}"]`).innerText(), /frame cut: 4% left and right/);
-  assert.match(await page.locator('#ghead .counts').innerText(), /^10 pictures: 10 finished, 0 missing\. A thing of this group may have up to 6 pictures in the game\.$/);
-  assert.match(await page.locator('#paint .total').innerText(), new RegExp(`10 of ${assets.length} pictures are finished`));
+  assert.match(await page.locator('#ghead .counts').innerText(), new RegExp(`^${nF()} pictures: ${nF()} finished, 0 missing\\. A thing of this group may have up to 6 pictures in the game\\.$`));
+  assert.match(await page.locator('#paint .total').innerText(), new RegExp(`${nF()} of ${assets.length} pictures are finished`));
   assert.match(await page.locator('#disk').innerText(), /^Their files take [\d.]+ (KB|MB) in art\/final\.$/);
   assert.equal(await page.locator('[data-act="paintGroup"]').isDisabled(), true);
   await fake.set({ frame: '' });
@@ -130,7 +134,7 @@ test('a tile opens the picture: large, as the game shows it, with its prompt; th
   await page.locator('#vacts .btn').first().waitFor();
   const detail = await studio.asset(followers[0]);
   assert.equal(await page.locator('#vtop h2').innerText(), detail.name);
-  assert.match(await page.locator('#vtop .pos').innerText(), /^1 of 10$/);
+  assert.match(await page.locator('#vtop .pos').innerText(), new RegExp(`^1 of ${nF()}$`));
   await lib.until(() => page.locator('#vbig img').evaluate(i => i.complete && i.naturalWidth > 0), 'the large picture to load');
   assert.deepEqual(await page.locator('#vbig img').evaluate(i => [i.naturalWidth, i.naturalHeight]), detail.paint, 'the large picture is the painted original');
   assert.deepEqual(await page.locator('#vshows .field').evaluate(f => [f.offsetWidth, f.offsetHeight]), [96, 96], 'a follower as the game shows it');
@@ -147,17 +151,17 @@ test('a tile opens the picture: large, as the game shows it, with its prompt; th
   await shot('asset');
 
   await page.keyboard.press('ArrowRight');
-  await lib.until(async () => await page.locator('#vtop .pos').innerText() === '2 of 10', 'the next picture');
+  await lib.until(async () => await page.locator('#vtop .pos').innerText() === `2 of ${nF()}`, 'the next picture');
   assert.equal(await page.locator('#vtop h2').innerText(), (await studio.asset(followers[1])).name);
   assert.match(await page.locator('#vmeta').innerText(), /Frame cut: 4% left and right\. The shaded part is not in the game's picture\./);
   assert.equal(await page.locator('#vbig .off').count(), 4);
   await page.keyboard.press('ArrowRight');
-  await lib.until(async () => await page.locator('#vtop .pos').innerText() === '3 of 10', 'the one after');
+  await lib.until(async () => await page.locator('#vtop .pos').innerText() === `3 of ${nF()}`, 'the one after');
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('ArrowLeft');
-  await lib.until(async () => await page.locator('#vtop .pos').innerText() === '1 of 10', 'back at the first');
+  await lib.until(async () => await page.locator('#vtop .pos').innerText() === `1 of ${nF()}`, 'back at the first');
   await page.keyboard.press('ArrowLeft');                                                     // at the first one it stays
-  assert.equal(await page.locator('#vtop .pos').innerText(), '1 of 10');
+  assert.equal(await page.locator('#vtop .pos').innerText(), `1 of ${nF()}`);
 });
 
 test('"Keep the whole picture" makes the picture again from the uncut original, and back', async () => {
@@ -413,38 +417,38 @@ test('the most a thing may have, the marks in a group, the filter "with one pict
 
   // the group: things are counted, not pictures; a tile with more than one picture carries a small mark
   await openGroup('followers');
-  assert.match(await page.locator('#ghead .counts').innerText(), /^10 pictures: 10 finished, 0 missing\./);
+  assert.match(await page.locator('#ghead .counts').innerText(), new RegExp(`^${nF()} pictures: ${nF()} finished, 0 missing\\.`));
   const marks = await page.locator('#grid .tile').evaluateAll(l => Object.fromEntries(l.map(t => [t.dataset.id, (t.querySelector('.badge.low') || {}).textContent || ''])));
   assert.equal(marks[full], '6 pictures');
   assert.equal(marks[followers[0]], '3 pictures');
-  assert.deepEqual(Object.values(marks).filter(m => m === '').length, 8, 'a thing with one picture has no mark');
+  assert.deepEqual(Object.values(marks).filter(m => m === '').length, nF() - 2, 'a thing with one picture has no mark');
   await lib.until(() => page.locator('#grid .tile img').evaluateAll(list => list.every(i => i.complete && i.naturalWidth > 0)), 'the tiles to load');
   await shot('v2-group-marks');
 
   await page.locator('.filters [data-id="one"]').click();
-  assert.equal(await page.locator('#grid .tile').count(), 8);
+  assert.equal(await page.locator('#grid .tile').count(), nF() - 2);
   assert.equal(await page.locator(`#grid .tile[data-id="${full}"]`).count(), 0);
   await page.locator('.filters [data-id="all"]').click();
 
-  // "Paint one more picture of each (9)": the count and the time are said before anything starts
+  // "Paint one more picture of each (n)": the count and the time are said before anything starts
   const more = page.locator('[data-act="askMore"]');
-  assert.match(await more.innerText(), /^Paint one more picture of each \(9\)$/i);
+  assert.match(await more.innerText(), new RegExp(`^Paint one more picture of each \\(${nF() - 1}\\)$`, 'i'));
   await more.click();
   await page.locator('#ask:not([hidden])').waitFor();
-  assert.match(await page.locator('#askBody').innerText(), /^9 things of this group have a picture and can get a further one\. Each of them gets one more picture, with a new seed\. The pictures there are already are kept\.\s+9 pictures at a second each take about a minute\. "Stop painting" ends it at any time\.$/);
-  assert.equal(await page.locator('#askYes').innerText().then(x => x.toLowerCase()), 'paint 9 pictures');
+  assert.match(await page.locator('#askBody').innerText(), new RegExp(`^${nF() - 1} things of this group have a picture and can get a further one\\. Each of them gets one more picture, with a new seed\\. The pictures there are already are kept\\.\\s+${nF() - 1} pictures at a second each take about a minute\\. "Stop painting" ends it at any time\\.$`));
+  assert.equal(await page.locator('#askYes').innerText().then(x => x.toLowerCase()), `paint ${nF() - 1} pictures`);
   await page.locator('[data-act="askNo"]').click();                                           // "Not now": nothing happens
   await page.locator('#ask').waitFor({ state: 'hidden' });
   assert.equal((await studio.state()).line.waiting + (await studio.state()).line.handed.length, 0);
   await more.click();
   await page.locator('#askYes').click();
-  await answer(/^9 pictures were added to the waiting line, one for each thing\. The pictures there are already are kept\.$/);
+  await answer(new RegExp(`^${nF() - 1} pictures were added to the waiting line, one for each thing\\. The pictures there are already are kept\\.$`));
   await idle();
   assert.equal((await row(followers[0])).k, 4);
   assert.equal((await row(full)).k, 6, 'the thing that is full got none');
   for (const id of followers.slice(2)) assert.equal((await row(id)).k, 2);
-  assert.match(await page.locator('#ghead .counts').innerText(), /^10 pictures: 10 finished, 0 missing\./);
-  assert.match(await page.locator('#paint .total').innerText(), new RegExp(`10 of ${assets.length} pictures are finished`), 'the count at the top counts things too');
+  assert.match(await page.locator('#ghead .counts').innerText(), new RegExp(`^${nF()} pictures: ${nF()} finished, 0 missing\\.`));
+  assert.match(await page.locator('#paint .total').innerText(), new RegExp(`${nF()} of ${assets.length} pictures are finished`), 'the count at the top counts things too');
   for (const id of followers.slice(2)) assert.deepEqual(manifest().pictures[id].more.map(m => m.file), [id + '.2.png']);
 });
 
@@ -698,6 +702,11 @@ test('"Stop painting" takes effect at once and touches no job that is not the pr
   await lib.until(async () => /ComfyUI is painting: /.test(await page.locator('#paint').innerText()), 'the page to say what is being painted');
   assert.match(await page.locator('#paint').innerText(), /\d+ pictures wait behind it\./);
   assert.match(await page.locator('#paint').innerText(), /Time left: about /);
+  // "Paint the missing ones in random order" adds nothing here, since all of them wait already: it mixes the line.
+  const waitingBefore = (await studio.state()).line.waiting;
+  await page.locator('[data-act="paintAllMixed"]').click();
+  await answer(/^Nothing was added to the waiting line\. The \d+ pictures that wait are now in random order\./);
+  assert.equal((await studio.state()).line.waiting, waitingBefore, 'mixing the line neither adds nor loses a picture');
   await fetch(fake.address + '/test/foreign', { method: 'POST', body: '{"ms":300}' });
   const mine = (await fake.jobs()).filter(j => !j.foreign && j.state === 'pending').map(j => j.id);
   assert.equal(mine.length, 1, 'ComfyUI holds two of the program\'s jobs at most: one it paints, one that waits');

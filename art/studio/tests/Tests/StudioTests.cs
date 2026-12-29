@@ -108,6 +108,69 @@ public class StudioTests
         Assert.StartsWith("Nothing was added", run.Studio.PaintMissing(null).Message);
     }
 
+    /// <summary>The things ComfyUI was asked to paint, in the order it was asked.</summary>
+    private static string[] Asked(Run run) => run.Comfy.Snapshot().Where(j => !j.Foreign)
+        .Select(j => j.Prefix["Gravitas/studio/".Length..j.Prefix.LastIndexOf("__", StringComparison.Ordinal)]).ToArray();
+
+    [Fact]
+    public async Task Paints_the_missing_ones_in_random_order_when_asked_to()
+    {
+        // The order without the button, to compare with.
+        string[] plain;
+        await using (var first = new Run())
+        {
+            await first.UntilReady();
+            first.Studio.PaintMissing(null);
+            await first.UntilIdle();
+            plain = Asked(first);
+            Assert.Equal(AllWithPrompt, plain.Order());
+        }
+
+        await using var run = new Run();
+        await run.UntilReady();
+        run.Studio.Chance = _ => 0;                                       // a fixed "chance": the first of the line goes to its end
+        Said said = run.Studio.PaintMissing(null, mixed: true);
+        Assert.True(said.Ok);
+        Assert.Equal("5 pictures were added to the waiting line. The 5 pictures that wait are now in random order. 1 missing picture has no prompt yet and was left out.", said.Message);
+        await run.UntilIdle();
+
+        Assert.Equal(AllWithPrompt, run.Finished().Order());              // the same pictures are painted,
+        Assert.Equal([.. plain[1..], plain[0]], Asked(run));              // in another order
+        Assert.Equal(5, run.Comfy.Received.Count);
+    }
+
+    [Fact]
+    public async Task Random_order_mixes_what_waits_already_and_leaves_what_ComfyUI_has()
+    {
+        string[] plain;
+        await using (var first = new Run())
+        {
+            await first.UntilReady();
+            first.Studio.PaintMissing(null);
+            await first.UntilIdle();
+            plain = Asked(first);
+        }
+
+        await using var run = new Run();
+        await run.UntilReady();
+        run.Comfy.Hold = true;
+        run.Studio.PaintMissing(null);
+        await run.Until(() => run.Comfy.Snapshot().Count(j => !j.Foreign && j.State is "running" or "pending") == 2, "two jobs inside ComfyUI");
+        Assert.Equal(3, (int)run.Line()["waiting"]!);
+
+        // Everything missing is in the line already, so nothing is added: the three that only wait are mixed.
+        run.Studio.Chance = _ => 0;
+        Said said = run.Studio.PaintMissing(null, mixed: true);
+        Assert.Equal("Nothing was added to the waiting line. The 3 pictures that wait are now in random order. 1 missing picture has no prompt yet and was left out.", said.Message);
+        Assert.Equal(3, (int)run.Line()["waiting"]!);
+
+        run.Comfy.Hold = false;
+        await run.UntilIdle();
+        Assert.Equal(AllWithPrompt, run.Finished().Order());
+        Assert.Equal([plain[0], plain[1], plain[3], plain[4], plain[2]], Asked(run));
+        Assert.Equal(5, run.Comfy.Received.Count);                        // no picture was asked for twice
+    }
+
     [Fact]
     public async Task Stop_empties_the_line_and_withdraws_only_its_own_waiting_jobs()
     {

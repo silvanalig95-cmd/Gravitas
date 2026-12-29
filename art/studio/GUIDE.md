@@ -52,6 +52,11 @@ If you start the file a second time while the program runs, it only opens the pa
 3. When you have seen that it works, press **Paint everything that is missing** at the top. The program gives ComfyUI
    one picture after the other. You can go on looking at pictures in the meantime.
 
+**Paint the missing ones in random order** does the same, and then puts everything that waits into random order: a
+card, a place, an enemy, a piece of gear, as chance has it. So every group fills up bit by bit, and you need not wait
+for one group to be finished before the next begins. If pictures wait already, the button mixes those as well. A
+picture you asked for with a button of its own (on its tile or its page) keeps its place at the front.
+
 **Stop painting** empties the waiting line at once. ComfyUI finishes the one picture it has begun, and that picture is
 kept. Work in ComfyUI that did not come from this program is never touched.
 

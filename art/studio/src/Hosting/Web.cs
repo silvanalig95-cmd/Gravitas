@@ -127,7 +127,7 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
         }
         Said? said = name switch
         {
-            "paint-missing" => studio.PaintMissing(body.Str("group")),
+            "paint-missing" => studio.PaintMissing(body.Str("group"), body.Flag("mixed")),
             "paint-more" => studio.PaintMore(body.Str("group")),
             "paint-changed" => studio.PaintChanged(body.Str("group"), body.Flag("shapes"), body.Flag("beside")),
             "paint-each" => studio.PaintEach(body.Str("group")),

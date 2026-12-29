@@ -513,8 +513,11 @@ public sealed partial class Studio : IAsyncDisposable
 
     // ------------------------------------------------------------------ the buttons
 
-    /// <summary>"Paint everything that is missing", for all pictures or for one group.</summary>
-    public Said PaintMissing(string? group)
+    /// <summary>
+    /// "Paint everything that is missing", for all pictures or for one group. With <paramref name="mixed"/> everything
+    /// that waits is put into a random order afterwards, so all groups fill up side by side.
+    /// </summary>
+    public Said PaintMissing(string? group, bool mixed = false)
     {
         lock (gate)
         {
@@ -529,10 +532,40 @@ public sealed partial class Studio : IAsyncDisposable
                 errors.Remove(asset.Id);
                 added++;
             }
+            int mixedNow = mixed ? Mix() : 0;
             BeginAnew();
             string without = noPrompt == 0 ? "" : noPrompt == 1 ? " 1 missing picture has no prompt yet and was left out." : $" {noPrompt} missing pictures have no prompt yet and were left out.";
-            return new Said(true, (added == 0 ? "Nothing was added to the waiting line." : added == 1 ? "1 picture was added to the waiting line." : $"{added} pictures were added to the waiting line.") + without);
+            string order = mixedNow > 1 ? $" The {mixedNow} pictures that wait are now in random order." : "";
+            return new Said(true, (added == 0 ? "Nothing was added to the waiting line." : added == 1 ? "1 picture was added to the waiting line." : $"{added} pictures were added to the waiting line.") + order + without);
         }
+    }
+
+    /// <summary>Where the random order comes from: a number from 0 up to, and not including, the one given. The tests put a fixed one here.</summary>
+    internal Func<int, int> Chance { get; set; } = Random.Shared.Next;
+
+    /// <summary>
+    /// Puts everything that only waits into a random order. What ComfyUI has already, and what a button on one picture
+    /// put first, keeps its place. Several waiting pictures of one thing keep their order among themselves.
+    /// Returns how many jobs were mixed.
+    /// </summary>
+    private int Mix()
+    {
+        List<int> places = [];
+        for (int i = 0; i < line.Count; i++) if (!line[i].Handed && !line[i].First) places.Add(i);
+        List<Job> before = places.Select(i => line[i]).ToList(), jobs = [.. before];
+        for (int i = jobs.Count - 1; i > 0; i--)
+        {
+            int j = Chance(i + 1);
+            (jobs[i], jobs[j]) = (jobs[j], jobs[i]);
+        }
+        foreach (IGrouping<string, Job> same in before.GroupBy(j => j.AssetId).Where(g => g.Count() > 1))
+        {
+            List<int> theirs = Enumerable.Range(0, jobs.Count).Where(k => jobs[k].AssetId == same.Key).ToList();
+            int n = 0;
+            foreach (Job job in same) jobs[theirs[n++]] = job;
+        }
+        for (int k = 0; k < places.Count; k++) line[places[k]] = jobs[k];
+        return jobs.Count;
     }
 
     /// <summary>
