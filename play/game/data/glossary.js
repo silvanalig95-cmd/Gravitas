@@ -30,7 +30,7 @@ const GLOSSARY = {
   fear: { name: 'Fear', icon: 'fear', colour: 'bone', text: 'Each Fear on an enemy raises its breaking point by 1 Health, up to half the Health the enemy started with. Fear stays for the whole fight. Every 2 points of Presence add 1 to the Fear your cards apply. An enemy that cannot break fights on whatever its Fear, but cards of yours that count Fear still count it.' },
   weakened: { name: 'Weakened', icon: 'weak', colour: 'violet', text: 'Each attack of a Weakened fighter deals 6 less damage. It lasts for the number of rounds shown. Every 2 points of Wits make the Weakened you apply 1 stronger.' },
   armour: { name: 'Armour', icon: 'armour', colour: 'steel', text: 'Each of your attacks deals that much less damage to an enemy with Armour. Hex, Bleed, and Fear are not reduced.' },
-  counter: { name: 'Counter', icon: 'counter', colour: 'blood', text: 'In a round in which the enemy shows a card with Counter, you lose that much Health each time you play a card that attacks. A card that hits several times counts once.' },
+  counter: { name: 'Counter', icon: 'counter', colour: 'blood', text: 'In a round in which the enemy shows a card with Counter, you lose that much Health for each hit you make, whether the enemy’s Guard blocks the hit or not. A card that hits three times costs you that Health three times. Your Guard does not block it.' },
   crowded: { name: 'Crowded', text: 'Next round you draw 1 card fewer.' },
   winded: { name: 'Winded', text: 'Next round you have 1 less Effort.' },
   stalled: { name: 'Stalled', icon: 'hourglass', colour: 'ash', text: 'The enemy’s cards do nothing this round. Next round the enemy plays the card it was showing.' },
