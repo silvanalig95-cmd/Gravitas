@@ -9,6 +9,9 @@ Every picture is compared with its PNG point by point on the finished sheet befo
 of the pictures (art/final/manifest.js) then names, for each picture, its sheet (`file`), how far down it begins (`y`) and a mark of
 the sheet's content (`st`); ui/kit.js draws the part (see load() there). art/final in the repository is not touched. Needs Pillow.
 
+The playable on the web no longer uses this: its pictures passed 256 MiB, the most one version of a page may hold, and live in
+the page's picture store now (pack-store.py). This way is kept for a place that has no such store.
+
 Which sheet a picture lies on depends on its name alone (a hash), not on its neighbours: a new or changed picture changes one sheet,
 and only that sheet has to be sent again. SHEETS says how many sheets a kind of picture is spread over; at the numbers of pictures
 planned (about 650 cards, 300 sites) that is two to four pictures a sheet, and about 460 picture files at most. Do not change a number
