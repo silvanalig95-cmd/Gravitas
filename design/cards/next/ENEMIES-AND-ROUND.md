@@ -17,8 +17,23 @@ game draws from a deck any more, in the Journey and in the Gauntlet alike. Each 
 
 ## On trial: a round played card by card
 
-You play a card, the enemy plays a card, and so on, with the cards as they are. The rules can do it (`terms.exchange` in `fight.js`); the fight screen does not show it yet. It is to be a switch
-to try, off unless you turn it on.
+Built as a switch, off by default: *Menu*, then *Rounds*. It holds from the next fight on, in the Journey and in the Gauntlet.
+
+- You play a card, then the enemy plays its next one, from left to right. When you end the round, the enemy plays what it has left. The next card of the enemy is marked *Next*, and what it has played is dimmed.
+- The enemy gains Guard only when it plays the card that gives it, not when the round begins.
+- Nerve spent and a Rite released are no cards, and the enemy does not answer them.
+
+What the bot's fights say (`tune-foes.js --look --exchange`, every enemy, 5 decks each; the share of your maximum Health a fight costs at levels 0, 3, 6):
+
+| | you, then the enemy | card by card, the same numbers | card by card, as built |
+|---|---|---|---|
+| ordinary | 9, 22, 26% | 24, 40, 41% | 16, 30, 41% |
+| gatekeeper | 20, 38, 49% | 32, 44, 45% | 21, 31, 45% |
+| boss | 32, 49, 60% | 37, 58, 57% | 26, 44, 57% |
+
+With the same numbers it is much harder early on: one card of Guard is all you have when the first blow comes. So the enemy's attacks deal 2 less up to level 3 and 1 less at levels 4 and 5 (`RULES.exchangeHit`).
+Fights are about half a round to a round shorter, as the enemy's Guard comes later. The order of your cards matters more, and what matters less is a long turn: from the third or fourth card on the enemy has nothing
+left to answer with. If the trial is kept, that is the next thing to settle (for example, the enemy's cards spread over your turn, or one more card for a long turn).
 
 # Ideas from before the plans
 

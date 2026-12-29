@@ -539,7 +539,7 @@ function start(el, opts) {
     return K.sheet({ title: 'Your fight deck', sub: plural(l.length, 'card'), body: `<div class="kit-grid">${l.map(c => K.card(c, S)).join('')}</div>` }); }
   function faultSheet() { return K.sheet({ title: 'The fight would not open', sub: 'A fault in the game, not in your play', close: false, body: `<div class="menu wide"><p>Your run is saved, with this fight still to be fought. The fault, for the report: <b>${esc(ui.fault)}</b></p>${K.btn('Try again', { attrs: 'data-do="retry"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
   // voice lines: what the people of a fight say, in a box beside them. The fight screen keeps the choice (FightView.voices) and leaves them out when it is off.
-  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) : ''; };
+  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) + K.btn(`Rounds: ${root.FightView.byCard.on ? 'card by card (trial)' : 'you, then the enemy'}`, { quiet: true, attrs: `data-do="bycard"${K.tip({ h: 'Rounds card by card', k: 'On trial', t: ['When this is on, the enemy plays its next card after each card you play. When you end the round, the enemy plays the cards it has left.', 'The enemy gains Guard only when it plays the card that gives it.', 'It holds from your next fight on.'] })}` }) : ''; };
   function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${voicesBtn()}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
 
   // ------------------------------------------------------------------------------------------------ the full screens before their pictures
@@ -659,6 +659,7 @@ function start(el, opts) {
       case 'title': S = null; ui.sheet = null; return render();
       case 'retry': ui.fault = null; return settle();
       case 'abandon': store.clear(); S = null; ui.sheet = null; ui.fault = null; return render();
+      case 'bycard': { const b = root.FightView && root.FightView.byCard; if (b) b.set(!b.on); return render(); }
       case 'voices': { const v = voices(); if (v) v.set(!v.on); return render(); }
       case 'deck': case 'menu': ui.sheet = k; return render();
       case 'character': character(); return;

@@ -20,6 +20,7 @@ says how work is done here, what is built, what is open, and in which order it i
 |---|---|---|---|---|
 | The fight | `fight.js` | `design/cards/*.js` | `ui/fight-view.js`, `ui/fight-fx.js` (attacks and effects on the battlefield; a blow runs a little way onto the picture it strikes) | `EFFECTS.md`, `ui/README.md` |
 | What every enemy does, round by round | `fight.js` (THE PLAN OF AN ENEMY) | `design/cards/foe-scripts.js` (the plans, by hand), `design/cards/foe-hits.json` (written by `design/cards/tune-foes.js`) | `ui/fight-view.js` | `design/cards/next/ENEMIES-AND-ROUND.md` |
+| A round played card by card (on trial, off by default) | `fight.js` (TRIAL 2, `terms.exchange`, `RULES.exchange`, `RULES.exchangeHit`) | the same plans; measure with `tune-foes.js --look --exchange` | `ui/fight-view.js` (`foeActs`, `byCard`), the switch in the menu (`ui/run-view.js`) | `design/cards/next/ENEMIES-AND-ROUND.md` |
 | The run, towns, errands, camp, laws | `run.js` | `data/sheet.js`, `data/events.js`, `data/places.js` | `ui/run-view.js` | `MAP.md` |
 | The map | `world.js`, `roads.js`, `land.js`, `make-world.js` | `data/world-map.js` | `ui/map-view.js`, `ui/map-roads.js` | `MAP.md`, `ROADS-NOTES.md` |
 | The living land: wars, fevers, failed harvests, fairs, tidings, who takes an emptied site, the enemy that ran | `troubles.js` | `data/troubles.js` | `ui/living-view.js` | `MAP.md`, `design/world/living/LIVING.md` |
