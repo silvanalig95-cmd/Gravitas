@@ -1,0 +1,129 @@
+# The Gauntlet: what comes next (a proposal, nothing of it is built)
+
+How to make a run more varied, more exciting, and harder to foresee. It rests on two rounds of reading (about 30 games) and on a count of the game's own cards. Pictures of the main ideas, drawn with the game's own styles, lie in `next/`. `GAUNTLET.md` describes the mode as it is today.
+
+## 1. What is missing today
+
+The Gauntlet varies its **content** well: enemies, conditions, jobs, keepers. It hardly varies its **structure**.
+
+- Every stretch has the same curve: a fight first, a camp before the lord, the lord last.
+- You never choose between two fights.
+- Nothing outside your character lasts from one stretch to the next, and no event has a sequel.
+- A beaten lord changes numbers, not rules.
+- Cards come one way: 1 of 3, from your two schools and the common cards. That is about 150 of the 615 cards.
+
+Other games have been told the same by their players. Hearthstone's Dungeon Run had new bosses and new decks on one unchanging order of steps, and its players called [the format stale](https://us.forums.blizzard.com/en/hearthstone/t/the-dungeon-run-format-is-stale-at-this-point/24458).
+
+## 2. The draft
+
+### 2.1 Cards of every school can come
+
+The third school that opened after the third lord goes. In its place, every card offer may hold cards of any school.
+
+| Place in an offer | Comes from |
+|---|---|
+| about half | your own two schools |
+| about 1 in 7 | the common cards |
+| the rest, about a third | any school |
+
+- **The offers follow what you take.** Each card you take from a school makes that school come up more often. After about three, it comes up as often as your own. So a deck finds its direction through what you pick, without a page on which you choose one.
+- **A card that needs a partner does not come alone.** Many cards only work where something else is there: *Follow the Blood* needs Bleed, *Flank* needs Companion cards, *Flint Edge* needs a Rite. Such a card of another school is offered alone only if your deck already holds 3 or more cards that bring what it needs. Otherwise it comes as part of a set (2.2).
+- **Oath and Foul stay apart.** One Foul card played turns every Oath card into a Burden. Today a Sworn Sword is offered the Foul school in 470 of 2,000 choices of a third school, which is a trap and not a choice. This should be mended in the campaign too.
+- **You can still be unlucky.** An offer may hold nothing for you. What the rules above prevent is an offer that looks useful and is not.
+
+`node design/gauntlet/kinship.js` counts from the card data which school brings what and which asks for it. For the ten characters at the start of a run:
+
+| | Cards |
+|---|---|
+| can be offered today | 147 to 155 |
+| could be offered one at a time with every school open | 425 to 459 |
+| only as part of a set, until the deck brings what they need | 133 to 159 |
+| never (Foul for a deck of Oaths, and the reverse) | 32 or 33, for three characters |
+
+What the same count says about the schools:
+
+- **The Wall** goes with nearly everything, because Guard is the one thing most schools bring.
+- **The Knife in the Dark** goes with The Terror, A Thousand Cuts, and The Reader. **The Headsman's Trade** goes with The Fencing Loft and The Red Ledger.
+- **The Penitent, The Evil Eye, and The Stone Rite** mostly feed themselves (Litany, Hex, Rites). They have to come as sets.
+
+The count reads the data by its words and is rough. When this is built, every card gets its need written down and checked by hand.
+
+### 2.2 More ways to win a card
+
+No more cards than today, but not always in the same way. The strip shows which way it will be only shortly before.
+
+| Way | What happens | Taken from |
+|---|---|---|
+| **One of three** | As today. It stays the most common way. | |
+| **Three sets** (`next/sets.jpg`) | Three sets of 2 cards that belong together, one that brings something and one that uses it. You take a whole set or nothing. | Hearthstone's [Dungeon Run](https://hearthstone.wiki.gg/wiki/Dungeon_Run) offers 3 sets of 3 cards after each win; its [Arena](https://blizzardwatch.com/2025/05/30/hearthstone-revamps-arena/) opens with a legendary card and 3 that work with it |
+| **Three piles** | Three piles lie face down, 1 card in each. Look at the first: take it all, or leave it, and 1 card is added to it. Then the second, then the third. Leave all three and you get the top card of the deck unseen. The piles you left are still there next time, and larger. | the [Winston draft](https://magic.wizards.com/en/news/feature/winston-draft-2005-03-25), which Richard Garfield made for two players of Magic |
+| **Six on the table** (`next/share.jpg`) | You take 1 card, then the lord of the stretch takes 1, until each has 2. He plays his against you. Do you take what helps you, or what would hurt you? | the open Rochester draft of Magic ([described here](https://draftsim.com/mtg-draft-variants/)) |
+| **The dear card** | One card, a grade rarer than you could expect, with a price you see: a Burden, some maximum Health, or 2 cards of your own. Take it or leave it. | |
+| **What he showed you** | After some fights you may take one of the cards the enemy played in that fight. | |
+
+Two more, for later:
+
+- **The beginning.** Before the first fight you choose 1 of 3 beginnings. Each replaces 3 cards of your starting deck with 3 of one theme, some of them from another school. One character then begins in many ways.
+- **The unfinished card.** A weak card that becomes a strong one after you have played it a number of times.
+
+**A warning from others.** In 2017 Hearthstone made the first two Arena picks come from a small pool of cards that were meant to work together. Players disliked being pushed into a plan, and [it was dropped](https://www.pcgamer.com/hearthstone-to-drop-restrictive-arena-synergy-picks-system). So the offers here lean, and never force. Legends of Runeterra does it that way: its [Expeditions](https://outof.games/news/494-legends-of-runeterra-expeditions-review/) mix picks that follow your deck with wild picks that do not.
+
+## 3. The road
+
+### 3.1 Kinds of stretch (`next/kinds.jpg`)
+
+About half of all stretches stay as they are, always including the first. The others have a shape of their own, named on the strip from the start: **The Hunt** (the lord meets you early, leaves after 3 rounds, and keeps his wounds), **The Siege** (fight after fight, no camp before the lord), **The Night March** (no camp; short rests that make the lord readier), **Two Lords** (you choose one, the other returns in a later stretch), **The Empty Land** (only stronger enemies and much road). The Hunt follows Hearthstone's [Tombs of Terror](https://hearthstone.wiki.gg/wiki/Tombs_of_Terror), where a boss keeps the damage you did to it.
+
+### 3.2 Two ways on (`next/two-ways.jpg`)
+
+About twice in a stretch you choose which of two fights comes next, and you see what each pays. The one you leave comes back later, 1 level higher, and pays twice as much. It is always a fight against a fight, never a fight against a rest. [Hades](https://www.quartertothree.com/fp/?p=51083) shows the prize on the door in the same way.
+
+### 3.3 Raise the stake (`next/stake.jpg`)
+
+Before some fights you may accept a hardship for a named prize. Take it in several fights in a row and the prizes get better; decline once and the row starts anew. The hardships are things like 1 card less a round, no healing after the fight, or an enemy that starts with Guard. At least one is chosen against your own deck, because otherwise you always take the one your deck does not feel. It follows [Ultimatum](https://www.pathofexile.com/ultimatum) in Path of Exile and the trials of [Monster Train](https://www.bluestacks.com/blog/game-guides/monster-train/mstn-beginners-guide-en.html).
+
+### 3.4 The lord makes ready (`next/stake.jpg`, upper half)
+
+You see what the lord prepares while you are on the road: Guard at the start, more Health, one card more in round 1. Some of it you can undo by a job or by beating the right enemy.
+
+## 4. The run
+
+- **Those you let go return.** The escape rework gives three ends to a fight. The one who got away comes back stronger; the one you let go may repay it.
+- **One rival for the whole run**, the approved gatekeeper: met two or three times, and he builds a deck as you do. He can also sit across from you at *Six on the table*. [PokéRogue](https://wiki.pokerogue.net/trainers:rival) does this with one rival who grows along with you.
+- **The Year.** One rule for the whole run, known from the start (a hungry year, a year of war), which turns into another after the third lord. [Battle Brothers](https://battlebrothersgame.com/dev-blog-92-late-game-crises/) has late crises of this kind.
+- **Things to carry.** A card that does nothing in a fight but pays when you bring it to the lord. [Slay the Spire 2](https://slaythespire.wiki.gg/wiki/Slay_the_Spire_2:Spoils_Map) calls them quest cards.
+- **A bargain after the lord.** Something strong at a price that falls on you later in the run.
+- **Late hardships.** From the fifth stretch on, each brings a lasting hardship that a deed can lift.
+- **The one who came before.** Your last character, with the deck that character died with, as an enemy. [NetHack](https://nethackwiki.com/wiki/Bones) has left the graves of dead characters for the next one to find for decades.
+
+## 5. The order of building
+
+| Round | What | Why then |
+|---|---|---|
+| **1** | cards of every school; Three sets; Three piles; Kinds of stretch; Two ways on; Raise the stake | changes every run from the first stretch, and needs little that is new |
+| **2** | Six on the table; The dear card; What he showed you; The lord makes ready; those you let go return; the rival; The Year; The beginning | needs the escape rework, and enemy wording for more cards: 40 of the 615 have it today |
+| **3** | Things to carry; the bargain; late hardships; the unfinished card; the one who came before | matters in long runs. In the bots' runs the middle one ends around the third stretch, so most runs would not reach these yet |
+
+Rules for all of it:
+
+- **At most one new thing at a time.** One rule for the run, one for the stretch, one for the step. In Teamfight Tactics several such systems at once [paid out too much together](https://teamfighttactics.leagueoflegends.com/en-us/news/dev/dev-tft-inkborn-fables-learnings/), and surprises nobody could plan for were disliked.
+- **Nothing is added on top.** Each new step takes the place of an old one, and the number of cards, upgrades, and removals in a stretch stays where the scarcity round put it. The bots measure it. The kinds of stretch are measured one by one: a stretch without a camp may be deadly for the weak characters.
+- **How to tell whether it works.** Bots that prefer different things play each character. Counted are the mechanics their decks rest on at the end of the third stretch, and how far each kind of deck gets. If one kind of deck wins everywhere, the draft is wide only on paper.
+
+## 6. How a run could go
+
+A Sworn Sword. The first stretch is a Common Road. After the second fight three sets lie there: shields, spearmen, Bleed. You take Bleed. Now single Bleed cards come more often, and at the next offer *Blood on the Floor* turns up, which turns the enemy's Bleed into your Guard. Two ways on: the Hedge Knight now, or the Crossbowmen for gear. You take the knight, and the Crossbowmen will be back.
+
+The second stretch is a Hunt. The lord stands before you at the third step, you give him wounds and Bleed for 3 rounds, and he is gone. Three piles by the road: the first you leave, the second you leave, in the third lies a card you do not want, and you draw blind. At the lord's gate you have raised the stake twice. The third prize would remove 2 cards. The hardship is 1 card less a round. You are at 11 Health.
+
+## 7. Left out, and why
+
+- **Enemies that secretly ease off when you do badly.** It rewards playing badly, and the same run would no longer unfold the same way twice.
+- **Going straight to the lord to skip fights.** Fights are not optional here.
+- **Laying out the whole road yourself.** It takes away what you do not know.
+
+## 8. What was not checked
+
+- Slay the Spire 2 is in Early Access, so its details may have changed.
+- Pages of Griftlands and Inscryption could not be opened. *The unfinished card* and *What he showed you* therefore stand without a source.
+- The shares in 2.1 are a first setting. They have not been played.
