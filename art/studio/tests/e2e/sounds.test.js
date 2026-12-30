@@ -23,71 +23,95 @@ async function thePage() {
   await page.click('.tab:has-text("Sounds")');
   await page.waitForSelector('.snd');
   await page.waitForFunction(() => document.querySelector('#comfy').innerText.includes('ready to make sounds'));
-  const list = JSON.parse(fs.readFileSync(path.join(repo, 'sound', 'sounds.json'), 'utf8')).sounds, trial = list.filter(s => s.trial), want = trial.reduce((n, s) => n + s.takes, 0);
+  const list = JSON.parse(fs.readFileSync(path.join(repo, 'sound', 'sounds.json'), 'utf8')).sounds, trial = list.filter(s => s.trial), want = trial.reduce((n, s) => n + s.takes * s.ways.length, 0);
+  const of = async id => (await sounds(studio)).sounds.find(x => x.id === id), way = (x, id) => x.ways.find(w => w.id === id), numbers = w => w.made.map(m => m.n).join();
+  const read = f => fs.readFileSync(path.join(repo, 'sound', f)), there = f => fs.existsSync(path.join(repo, 'sound', f)), json = f => JSON.parse(read(f)), told = id => ((manifest(repo) || {})[id] || { files: [] }).files.map(f => f.file).join();
   say(await page.locator('.snd').count() === trial.length, `the page opens on the trial: ${trial.length} sounds`);
   await shot('sounds-1-empty');
 
   await page.click('button:has-text("Make the trial")');
   await page.waitForFunction(() => /is making|about to begin/.test(document.querySelector('#making').innerText));
-  await T.until(async () => (await sounds(studio)).sounds.some(s => s.made.length), 'the first take');
+  await T.until(async () => (await sounds(studio)).sounds.some(s => s.made), 'the first take');
   await shot('sounds-2-making');
   let s = await idle(studio, 'the trial to be made');
-  say(trial.every(t => s.sounds.find(x => x.id === t.id).made.length === t.takes), `the trial: ${want} takes`, s.sounds.filter(x => x.trial).map(x => x.id + ' ' + x.made.length).join(', '));
-  const sent = (await fake.received()).filter(j => Object.values(j.prompt).some(b => b.class_type === 'SaveAudio')).map(j => j.prompt);
-  const files = sent.map(g => g[1].inputs.ckpt_name), turn = files.findIndex(f => f.includes('medium'));
-  say(sent.length === want && turn > 0 && files.slice(turn).every(f => f.includes('medium')), 'each take is sent once, and each model is loaded once', { sent: sent.length, turn });
-  const g = sent[0], first = trial.find(t => g[3].inputs.text === t.prompt);
-  say(first && g[2].inputs.type === 'stable_audio' && g[5].inputs.seconds === first.seconds && g[6].inputs.steps === 8 && g[6].inputs.cfg === 1 && g[6].inputs.sampler_name === 'lcm' && g[1].inputs.ckpt_name === 'audio\\stable_audio_3_small_sfx.safetensors', 'the workflow has the words, the length, and the settings of the list', g);
+  say(trial.every(t => s.sounds.find(x => x.id === t.id).ways.every(w => w.made.length === t.takes && !w.lacks)), `the trial: ${want} takes, as many of each direction as the list asks for`, s.sounds.filter(x => x.trial).map(x => x.id + ' ' + x.made).join(', '));
+  const sent = (await fake.received()).map(j => j.prompt).filter(g => Object.values(g).some(b => /^SaveAudio/.test(b.class_type))), files = sent.map(g => g[1].inputs.ckpt_name);
+  say(sent.length === want && files.filter((f, i) => i && f !== files[i - 1]).length === 2, 'each take is sent once, and each of the three models is loaded once', { sent: sent.length, files: [...new Set(files)] });
+  const sword0 = list.find(x => x.id === 'sword'), g = sent.find(x => x[3].inputs.text === sword0.ways[0].prompt);
+  say(g && g[2].inputs.type === 'stable_audio' && g[5].inputs.seconds === sword0.seconds && g[6].inputs.steps === 8 && g[6].inputs.cfg === 1 && g[6].inputs.sampler_name === 'lcm' && g[8].class_type === 'SaveAudio' && g[1].inputs.ckpt_name === 'audio\\stable_audio_3_small_sfx.safetensors', 'the workflow of an effect has the words, the length, and the settings of the list', g);
+  // a sung piece: another workflow, with the lines that are sung
+  const town = list.find(x => x.id === 'mus-town'), sung = town.ways.find(w => w.lyrics), v = sent.find(x => x[3].inputs.caption === sung.prompt);
+  say(v && v[3].class_type === 'TextEncodeAceMusicFlash' && v[3].inputs.lyrics === sung.lyrics && v[3].inputs.duration === sung.seconds && v[3].inputs['plan_mode.plan'].includes(`bpm: ${sung.plan.bpm}\ncaption: ${JSON.stringify(sung.prompt)}\nduration: 0\nkeyscale: ${sung.plan.key}\nlanguage: la\ntimesignature: ${sung.plan.time}`)
+    && v[5].class_type === 'EmptyAceMusicFlashLatentAudio' && v[5].inputs.seconds.join() === '3,1' && v[6].inputs.sampler_name === 'ab3' && v[6].inputs.steps === 15 && v[8].class_type === 'SaveAudioOpus' && v[8].inputs.quality === '192k', 'a sung piece has its lines, its key, its metre, and the workflow of the singing model', v);
+  say(there('incoming/mus-town__1.opus') && there('incoming/sword__1.flac') && !there('incoming/mus-town__1.flac'), 'what goes on for minutes is kept in a small file, an effect in a lossless one');
 
-  // choose the second take of the sword
-  const sword = page.locator('.snd[data-id="sword"]');
-  await sword.locator('[data-act="pick"][data-n="2"]').click();
-  await page.waitForSelector('.snd[data-id="sword"] .take.pick');
-  const read = f => fs.readFileSync(path.join(repo, 'sound', f));
-  say(read('picked/sword.flac').equals(read('incoming/sword__2.flac')) && Object.keys(manifest(repo)).join() === 'sword' && manifest(repo).sword.take === 2, 'the chosen take is the sound of the game, and the game is told', manifest(repo));
-  say(JSON.parse(read('picks.json')).sword.take === 2 && JSON.parse(read('picks.json')).sword.prompt === list.find(x => x.id === 'sword').prompt, 'what it was made with is on record');
+  // two takes of the sword: of the first direction, and of the second
+  const sword = page.locator('.snd[data-id="sword"]'), take = (n, act) => sword.locator(`[data-act="${act}"][data-n="${n}"]`);
+  await page.waitForSelector('.snd[data-id="sword"] [data-act="pick"][data-n="3"]');
+  await take(2, 'pick').click(); await T.until(async () => (await of('sword')).used === 1, 'the first take in use');
+  await take(3, 'pick').click(); await T.until(async () => (await of('sword')).used === 2, 'the second take in use');
+  await page.waitForFunction(() => document.querySelectorAll('.snd[data-id="sword"] .take.pick').length === 2);
+  say(read('picked/sword__2.flac').equals(read('incoming/sword__2.flac')) && read('picked/sword__3.flac').equals(read('incoming/sword__3.flac')) && Object.keys(manifest(repo)).join() === 'sword' && told('sword') === 'sword__2.flac,sword__3.flac', 'both takes are sounds of the game, and the game is told', manifest(repo));
+  say(json('picks.json').sword.map(r => r.take + r.way).join() === '2a,3b' && json('picks.json').sword[0].prompt === sword0.ways[0].prompt && (await sword.locator('.use').innerText()) === '2 takes in the game, by turns', 'what they were made with is on record, and the page says that they take turns', json('picks.json'));
   // listening
-  await sword.locator('.play').nth(1).click();
+  const listen = sword.locator('.play').nth(1);
+  await listen.click();
   if (tone) { await page.waitForFunction(() => document.querySelector('.snd[data-id="sword"] .play.on')); say(true, 'a take plays'); }
   await shot('sounds-3-picked');
-  if (tone) { await sword.locator('.play').nth(1).click(); await page.waitForFunction(() => !document.querySelector('.play.on')); say(true, 'and stops'); }
+  if (tone) { await listen.click(); await page.waitForFunction(() => !document.querySelector('.play.on')); say(true, 'and stops'); }
   // the search for what is still to choose
   await page.click('.filters button:has-text("To choose")');
   say(await page.locator('.snd').count() === trial.length - 1, 'the filter "To choose" leaves the chosen sound out');
   await page.click('.filters button:has-text("All")');
+  if (process.env.SHOTS) { await page.click('.grp:has-text("Music")'); await page.waitForTimeout(300); await shot('sounds-5-music'); await page.click('.grp:has-text("The trial")'); }
 
-  // other words, and takes with them
-  await sword.locator('[data-act="edit"]').click();
+  // other words for one direction, and takes with them
+  await sword.locator('[data-act="edit"][data-way="a"]').click();
   await page.fill('#wIn', 'A rusty blade drawn over bone');
   await page.waitForTimeout(3000);
   say(await page.inputValue('#wIn') === 'A rusty blade drawn over bone', 'a text goes on being typed while the page is brought up to date');
   await page.fill('#sIn', '4');
   await shot('sounds-4-words');
   await page.click('[data-act="wordsMake"]');
-  s = await T.until(async () => { const n = await sounds(studio), x = n.sounds.find(y => y.id === 'sword'); return x.made.length === 6 && n; }, 'three takes with the new words');
-  const now = s.sounds.find(x => x.id === 'sword'), last = (await fake.received()).at(-1).prompt;
-  say(now.changed && now.made.filter(m => m.before).length === 3 && last[3].inputs.text === 'A rusty blade drawn over bone' && last[5].inputs.seconds === 4, 'takes with the new words, and the earlier ones are marked', now);
-  say(new Set((await fake.received()).map(j => j.prompt).filter(p => p[8] && p[8].inputs.filename_prefix.includes('/sword__')).map(p => p[6].inputs.seed)).size === 6, 'every take has a seed of its own');
-  say(JSON.stringify(JSON.parse(read('words.json'))) === JSON.stringify({ sword: { prompt: 'A rusty blade drawn over bone', seconds: 4 } }), 'the new words are kept beside the list, which is not changed');
+  const before = sword0.takes, all = before * sword0.ways.length;
+  await T.until(async () => way(await of('sword'), 'a').made.length === before * 2, 'takes with the new words');
+  let now = await of('sword'); const last = (await fake.received()).at(-1).prompt;
+  say(way(now, 'a').changed && way(now, 'a').made.filter(m => m.before).length === before && way(now, 'b').made.every(m => !m.before) && last[3].inputs.text === 'A rusty blade drawn over bone' && last[5].inputs.seconds === 4, 'takes with the new words, and the earlier ones of this direction are marked', now);
+  say(new Set((await fake.received()).map(j => j.prompt).filter(p => p[8] && (p[8].inputs.filename_prefix || '').includes('/sword__')).map(p => p[6].inputs.seed)).size === all + before, 'every take has a seed of its own');
+  say(JSON.stringify(json('words.json')) === JSON.stringify({ 'sword/a': { prompt: 'A rusty blade drawn over bone', seconds: 4 } }), 'the new words are kept beside the list, which is not changed', json('words.json'));
 
-  // deleting: the file is moved, and its number is not given again
-  await page.waitForSelector('.snd[data-id="sword"] [data-act="remove"][data-n="6"]');
-  await sword.locator('[data-act="remove"][data-n="6"]').click();
-  await T.until(async () => (await sounds(studio)).sounds.find(x => x.id === 'sword').made.length === 5, 'the take to go');
-  say(fs.existsSync(path.join(repo, 'sound', 'incoming', 'removed', 'sword__6.flac')), 'a deleted take is moved aside, not erased');
-  await studio.press('sound-more', { id: 'sword', count: 1 });
-  s = await idle(studio, 'one more take');
-  say(s.sounds.find(x => x.id === 'sword').made.map(m => m.n).join() === '1,2,3,4,5,7', 'its number is not used again', s.sounds.find(x => x.id === 'sword').made);
-  await studio.press('sound-words', { id: 'sword', prompt: '' });
-  s = await sounds(studio);
-  say(!s.sounds.find(x => x.id === 'sword').changed, 'back to the first words');
-  await studio.press('sound-unpick', { id: 'sword' });
-  say(!fs.existsSync(path.join(repo, 'sound', 'picked', 'sword.flac')) && Object.keys(manifest(repo)).length === 0 && fs.existsSync(path.join(repo, 'sound', 'incoming', 'sword__2.flac')), 'a sound can be taken out of the game, and its take stays');
-  // a pick made by the script, without a record
-  fs.copyFileSync(path.join(repo, 'sound', 'incoming', 'hammer__3.flac'), path.join(repo, 'sound', 'picked', 'hammer.flac'));
-  const same = tone ? 1 : 3;   // with a tone every take is the same file, and the first of them is it
-  s = await sounds(studio);
-  say(s.sounds.find(x => x.id === 'hammer').pick === same && manifest(repo).hammer.take === same, 'a take that was picked with the script is recognised', s.sounds.find(x => x.id === 'hammer'));
+  // deleting: the file is moved, its number is not given again, and it is not missing
+  const top = all + before;
+  await page.waitForSelector(`.snd[data-id="sword"] [data-act="remove"][data-n="${top}"]`);
+  await take(top, 'remove').click();
+  await T.until(async () => way(await of('sword'), 'a').made.length === before * 2 - 1, 'the take to go');
+  say(there(`incoming/removed/sword__${top}.flac`), 'a deleted take is moved aside, not erased');
+  say((await of('sword')).lacks === 0 && /Nothing is missing/.test((await studio.press('sound-make', { id: 'sword' })).message), 'and it is not made again as missing');
+  await studio.press('sound-more', { id: 'sword', way: 'a', count: 1 });
+  await idle(studio, 'one more take');
+  say(numbers(way(await of('sword'), 'a')).endsWith(',' + (top + 1)), 'its number is not used again', way(await of('sword'), 'a').made);
+  await studio.press('sound-words', { id: 'sword', way: 'a', prompt: '' });
+  say(!way(await of('sword'), 'a').changed, 'back to the first words');
+
+  // a direction of one's own
+  await sword.locator('[data-act="edit"][data-way="new"]').click();
+  await page.fill('#nIn', 'Rust'); await page.fill('#wIn', 'An old saw through wet rope'); await page.selectOption('#mIn', 'medium');
+  say(await page.locator('#lIn').isHidden(), 'the lines to be sung are asked for only where a model sings');
+  await shot('sounds-6-own');
+  await page.click('[data-act="wordsMake"]');
+  await T.until(async () => { const w = way(await of('sword'), 'own1'); return w && w.made.length === before; }, 'takes of the own direction');
+  now = way(await of('sword'), 'own1');
+  say(now.name === 'Rust' && now.own && now.model === 'medium' && (await fake.received()).at(-1).prompt[1].inputs.ckpt_name === 'stable_audio_3_medium.safetensors', 'a direction of one\'s own has a name, words, and a model', now);
+  await studio.press('sound-words', { id: 'sword', way: 'own1', prompt: '' }); now = await of('sword');
+  say(!way(now, 'own1') && now.old.length === before && now.old.every(m => m.before === 'An old saw through wet rope'), 'it can be taken away, and its takes stay as earlier ones', now.old);
+
+  // out of the game again, one after the other
+  await studio.press('sound-unpick', { id: 'sword', n: 2 });
+  say(!there('picked/sword__2.flac') && there('incoming/sword__2.flac') && told('sword') === 'sword__3.flac', 'one take is taken out of the game: the other stays in it, and the take itself is kept', manifest(repo));
+  fs.unlinkSync(path.join(repo, 'sound', 'incoming', 'sword__3.flac'));
+  say(way(await of('sword'), 'b').made.some(m => m.n === 3 && m.use) && (await fetch(studio.address + '/sound?id=sword&n=3')).status === 200, 'a take that only the game still has is shown and heard');
+  await studio.press('sound-unpick', { id: 'sword', n: 3 });
+  say(Object.keys(manifest(repo)).length === 0 && there('incoming/removed/sword__3.flac'), 'and when it is taken out, it is kept with the deleted ones');
 
   // names from outside
   const status = async u => (await fetch(studio.address + u)).status;
@@ -95,11 +119,35 @@ async function thePage() {
   // nothing hides behind anything, on two window sizes
   for (const [w, h] of [[1534, 862], [1180, 760]]) {
     await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(150);
-    const over = await page.evaluate(() => [...document.querySelectorAll('.take, .snd .sh, #making .row, .panel')].filter(e => e.scrollWidth > e.clientWidth + 1).length + (document.documentElement.scrollWidth > innerWidth ? 100 : 0));
-    say(over === 0, `everything fits at ${w} by ${h}`, String(over));
+    const over = await page.evaluate(() => [...document.querySelectorAll('.take, .snd .sh, .wh, .wa, #making .row, .panel')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.className + ' ' + e.innerText.slice(0, 40)).concat(document.documentElement.scrollWidth > innerWidth ? ['the page itself'] : []));
+    say(!over.length, `everything fits at ${w} by ${h}`, over.slice(0, 4));
   }
   say(!faults.length, 'the page has no faults', faults);
   await browser.close(); await T.stop(studio.child); await T.stop(fake.child);
+}
+
+// What was made and chosen with the Studio before it knew directions: nothing of it may be lost.
+async function before() {
+  const repo = T.makeRepo('sounds-before'), at = f => path.join(repo, 'sound', f), put = (f, t) => { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); fs.writeFileSync(at(f), t); }, flac = t => Buffer.concat([Buffer.from('fLaC'), Buffer.from(t), Buffer.alloc(100)]);
+  for (const n of [1, 2, 3]) put(`incoming/sword__${n}.flac`, flac('sword ' + n));
+  for (const n of [1, 2]) put(`incoming/hammer__${n}.flac`, flac('hammer ' + n));
+  put('incoming/mus-title__1.flac', flac('title'));
+  put('incoming/takes.json', JSON.stringify({ sword__1: { prompt: 'old words', seconds: 3 }, sword__2: { prompt: 'old words', seconds: 3 }, sword__3: { prompt: 'mine', seconds: 3 }, 'mus-title__1': { prompt: 'an old title', seconds: 60 } }));
+  put('words.json', JSON.stringify({ sword: { prompt: 'mine', seconds: 5 } }));
+  put('picked/sword.flac', flac('sword 2')); put('picks.json', JSON.stringify({ sword: { take: 2, prompt: 'old words', seconds: 3 } }));   // chosen on the page
+  put('picked/hammer.flac', flac('hammer 2'));   // chosen without a record
+  put('picked/arrow.flac', flac('from elsewhere'));   // a sound no take is known of
+  const fake = await T.startFake('ok', 40), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-b'), fake.address);
+  const s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found'), of = id => s.sounds.find(x => x.id === id);
+  const told = Object.fromEntries(Object.entries(manifest(repo)).map(([k, v]) => [k, v.files.map(f => f.file).join()]));
+  say(JSON.stringify(told) === JSON.stringify({ sword: 'sword__2.flac', hammer: 'hammer__2.flac', arrow: 'arrow__0.flac' }) && !fs.existsSync(at('picked/sword.flac')), 'the sounds the game had are still its sounds', told);
+  say(of('sword').old.length === 3 && of('sword').old.find(m => m.n === 2).use && of('hammer').old.length === 2 && of('mus-title').old.length === 1 && of('arrow').old[0].use, 'the earlier takes are there, below the new directions', [of('sword').old, of('hammer').old, of('arrow').old]);
+  const own = of('sword').ways.find(w => w.own);
+  say(own && own.prompt === 'mine' && own.seconds === 5 && of('sword').ways[0].prompt !== 'mine' && of('sword').lacks > 0, 'the words written then are a direction of their own, and the new directions are to be made', own);
+  await studio.press('sound-make', { id: 'sword' }); await idle(studio, 'the new directions');
+  const n = (await sounds(studio)).sounds.find(x => x.id === 'sword');
+  say(n.lacks === 0 && n.old.length === 3 && Math.min(...n.ways.flatMap(w => w.made.map(m => m.n))) === 4, 'new takes count on from the earlier ones', n);
+  await T.stop(studio.child); await T.stop(fake.child);
 }
 
 async function pictures() {
@@ -107,28 +155,29 @@ async function pictures() {
   await T.until(async () => (await studio.state()).comfy.state === 'ready' && (await sounds(studio)).comfy.state === 'ready', 'both to be ready');
   await studio.press('paint-missing', { group: 'characters' });
   await T.until(async () => (await fake.received()).length >= 2, 'pictures to be handed over');
-  await studio.press('sound-more', { id: 'axe', count: 4 });
+  await studio.press('sound-more', { id: 'axe', way: 'a', count: 4 });
   await T.until(async () => (await studio.state()).line.now === 'sounds', 'the page of the pictures to say why they wait');
   say(true, 'the page of the pictures says that sounds are being made');
   await idle(studio, 'the four takes');
-  const order = (await fake.received()).map(j => Object.values(j.prompt).some(b => b.class_type === 'SaveAudio') ? 's' : 'p').join('');
+  const order = (await fake.received()).map(j => Object.values(j.prompt).some(b => /^SaveAudio/.test(b.class_type)) ? 's' : 'p').join('');
   say(/^p{1,4}s{4}p*$/.test(order), 'the pictures wait until the sounds are made, and then go on', order);
-  await T.until(async () => (await fake.received()).filter(j => !Object.values(j.prompt).some(b => b.class_type === 'SaveAudio')).length > (order.match(/^p+/) || [''])[0].length, 'the pictures to go on');
+  await T.until(async () => (await fake.received()).filter(j => !Object.values(j.prompt).some(b => /^SaveAudio/.test(b.class_type))).length > (order.match(/^p+/) || [''])[0].length, 'the pictures to go on');
   say(true, 'the pictures go on by themselves');
   await T.stop(studio.child); await T.stop(fake.child);
 }
 
 async function missing() {
   const repo = T.makeRepo('sounds-missing');
-  process.env.SOUND = 'sfx,text'; const fake = await T.startFake('ok', 40); delete process.env.SOUND;
+  process.env.SOUND = 'sfx,text,voice'; const fake = await T.startFake('ok', 40); delete process.env.SOUND;
   const studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-m'), fake.address);
   let s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found');
-  say(s.comfy.missing.length === 1 && s.comfy.missing[0].file === 'stable_audio_3_medium.safetensors' && s.comfy.missing[0].url.startsWith('https://huggingface.co/Comfy-Org/stable-audio-3/'), 'the missing model is named, with its address', s.comfy);
+  const lack = Object.fromEntries(s.comfy.missing.map(m => [m.file, m]));
+  say(s.comfy.missing.length === 2 && lack['stable_audio_3_medium.safetensors'].url.startsWith('https://huggingface.co/Comfy-Org/stable-audio-3/') && /0\.49/.test(lack['ace_music_v1_flash_int8_convrot.safetensors'].update) && !lack['ace_music_v1_flash_int8_convrot.safetensors'].url, 'the missing model is named, with its address, and that singing needs a newer ComfyUI', s.comfy);
   const a = await studio.press('sound-make', { trial: true });
-  say(a.ok && /5 sounds were left out/.test(a.message), 'the effects are made without it, and what is left out is said', a);
+  say(a.ok && /large model or the singing model was left out/.test(a.message), 'the effects are made without them, and what is left out is said', a);
   s = await idle(studio, 'the effects of the trial');
-  say(s.sounds.filter(x => x.trial && x.model === 'medium').every(x => !x.made.length) && s.sounds.filter(x => x.trial && x.model === 'sfx').every(x => x.made.length === 3), 'the effects are there');
-  const b = await studio.press('sound-more', { id: 'mus-title' });
+  say(s.sounds.filter(x => x.trial).every(x => x.ways.every(w => w.made.length === (w.model === 'sfx' ? x.takes : 0))), 'the effects are there');
+  const b = await studio.press('sound-more', { id: 'mus-title', way: 'a' });
   say(!b.ok && b.message.includes('stable_audio_3_medium.safetensors'), 'a piece of music says which file it needs', b);
   // three faults in a row stop the line, and the reason is told
   await fake.set({ mode: 'execerror' });
@@ -144,7 +193,7 @@ async function missing() {
 }
 
 (async () => {
-  const only = process.argv[2], all = { thePage, pictures, missing };
+  const only = process.argv[2], all = { thePage, before, pictures, missing };
   try { for (const k of Object.keys(all)) if (!only || only === k) await all[k](); }
   catch (e) { say(false, 'the test ran to its end', e.stack); }
   await T.cleanUp();

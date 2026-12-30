@@ -1,6 +1,6 @@
 // What the game lets you hear. It plays the takes the designer picked in the Art Studio (page "Sounds"): window.GRAVITAS_SOUNDS, written
-// by the Studio to sound/picked/manifest.js, names them. Nothing here is needed to play: a sound nobody picked yet is silence, or the
-// sound of its next of kin (KIN), and a file that cannot be read is silence.
+// by the Studio to sound/picked/manifest.js, names them. A sound may have several takes: they are heard by turns (turn). Nothing here is
+// needed to play: a sound nobody picked yet is silence, or the sound of its next of kin (KIN), and a file that cannot be read is silence.
 //
 //   GameSound.play(id, { after, gain, vary })     one sound, `after` milliseconds from now
 //   GameSound.fight(e, { style, card, foe })      one event of a fight (ui/fight-view.js: step)
@@ -10,9 +10,11 @@
 //                                                 it knows what happened (coin, gear, a card upgraded, a road walked), and what is heard around you.
 //
 // Rules this file keeps:
+// - Playing a card makes no sound. What the card does is heard: the blow, the Guard, the hex. The harder a blow, the louder and the deeper.
 // - A sound means one thing. The same thing never sounds twice at once (GAP), and nothing waits for a sound.
 // - Every file is made as loud as its kind should be (LEVEL), and the silence before it is cut off, so a take needs no work by hand.
-// - Ambience is always there and quiet. Music is rare on the road: a piece, then a long rest. In a fight it goes on.
+// - Ambience is always there and quiet. Music is rare on the road: a piece, then a long rest. In a fight it goes on. Both change to another take
+//   of theirs when one has ended, if there is one.
 (function (root) {
   'use strict';
   const doc = root.document, LIST = () => (root.GRAVITAS_SOUNDS && root.GRAVITAS_SOUNDS.sounds) || {}, BASE = root.GRAVITAS_SOUND_BASE || '../../sound/picked/', any = () => Object.keys(LIST()).length > 0;
@@ -20,10 +22,13 @@
   // ---- which sound stands for what -------------------------------------------------------------------------------------------------------
   // Next of kin: while a sound has no take yet, the nearest that has one is heard. Only true relatives are named; the rest is silence.
   const KIN = { axe: ['sword'], spear: ['dagger', 'sword'], dagger: ['sword'], 'shield-bash': ['hammer'], bolt: ['arrow'], 'thrown-knife': ['arrow'], stone: ['hammer'], struck: ['fist'], ward: ['guard-up'], armour: ['guard-up'], bark: ['guard-up'],
-    'card-draw': ['card-play'], 'coin-out': ['coin-in'], 'foe-breaks': [], won: [], gate: ['bell'], 'amb-forest': ['amb-heath'], 'amb-mountain': ['amb-heath'], 'amb-battlefield': ['amb-heath'], 'amb-ice': ['amb-mountain', 'amb-heath'],
+    'coin-out': ['coin-in'], 'foe-breaks': [], won: [], gate: ['bell'], 'amb-forest': ['amb-heath'], 'amb-mountain': ['amb-heath'], 'amb-battlefield': ['amb-heath'], 'amb-ice': ['amb-mountain', 'amb-heath'],
     'amb-camp': ['amb-heath'], 'amb-village': ['amb-town'], 'amb-tavern': ['amb-town'], 'amb-siege': ['amb-battlefield'], 'amb-hall': ['amb-catacomb'], 'amb-mine': ['amb-catacomb'],
     'mus-lord': ['mus-fight'], 'mus-gauntlet': ['mus-map'], 'mus-camp': ['mus-town'] };
-  const has = id => !!LIST()[id], find = id => has(id) ? id : (KIN[id] || []).find(has) || null;
+  const takes = id => { const e = LIST()[id]; return !e ? [] : e.files || [e]; }, has = id => takes(id).length > 0, find = id => has(id) ? id : (KIN[id] || []).find(has) || null;
+  // Whose turn it is among the takes of a sound: all of them once in a mixed order, then again, and never the same twice in a row.
+  const bag = {}, last = {};
+  function turn(id) { const all = takes(id); if (all.length < 2) return all[0]; let b = bag[id]; if (!b || !b.length || b.of !== all) { b = bag[id] = all.slice(); b.of = all; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } if (b[b.length - 1].file === last[id]) b.unshift(b.pop()); } const f = b.pop(); last[id] = f.file; return f; }
   // the strokes of ui/fight-fx.js. A stroke that has the name of a sound needs no line here.
   const STROKE = { cut: 'sword', flurry: 'sword', heavy: 'axe', crush: 'hammer', thrust: 'spear', shot: 'arrow', charge: 'hooves', claw: 'claws', gore: 'blood', storm: 'lightning', coin: 'snatch' };
   const LOSS = { hex: 'hex', bleed: 'bleed', counter: 'parry', doom: 'dread' };
@@ -34,7 +39,7 @@
 
   // ---- loudness, in decibels below the loudest a computer can play: the loudest moment of an effect, the mean of ambience and of music
   const LEVEL = { sfx: -15, amb: -31, mus: -25 }, GAP = 90, SOFT = new Set(['card-draw', 'button', 'guard-up', 'weaken', 'stronger', 'hex', 'bleed', 'rally', 'coin-in', 'coin-out', 'heal', 'dread', 'sheet']);
-  const PLAIN = { button: .35, 'card-draw': .4, 'card-play': .6, sheet: .5, steps: .6, shuffle: .55, 'coin-out': .7, door: .7 }, STEADY = new Set(['bell', 'heal', 'horn', 'you-die', 'foe-dies', 'won', 'fight-begins', 'upgrade', 'low-health']);
+  const PLAIN = { button: .35, 'card-draw': .4, sheet: .5, steps: .6, shuffle: .55, 'coin-out': .7, door: .7 }, STEADY = new Set(['bell', 'heal', 'horn', 'you-die', 'foe-dies', 'won', 'fight-begins', 'upgrade', 'low-health']);
   const kindOf = id => id.startsWith('amb-') ? 'amb' : id.startsWith('mus-') ? 'mus' : 'sfx', db = v => Math.pow(10, v / 20);
 
   // ---- the player's own levels ------------------------------------------------------------------------------------------------------------
@@ -53,48 +58,55 @@
 
   // A file is read once: where its sound begins and ends, and how loud it is. Of the long ones only the last few are kept.
   const LONG = 5;
-  function load(id) { if (files.has(id)) { const f = files.get(id); if (kindOf(id) !== 'sfx') { files.delete(id); files.set(id, f); } return f; }
-    const e = LIST()[id], p = root.fetch(BASE + encodeURIComponent(e.file) + '?s=' + (e.size || 0) + '-' + (e.take || 0)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => measure(b, kindOf(id))).catch(() => null);
-    files.set(id, p); const long = [...files.keys()].filter(k => kindOf(k) !== 'sfx'); if (long.length > LONG) files.delete(long[0]); return p; }
-  function measure(buf, kind) { const ch = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)), n = buf.length, rate = buf.sampleRate, win = Math.max(1, Math.round(rate * .02)), hop = kind === 'sfx' ? 1 : 7, W = Math.ceil(n / win), rms = new Float32Array(W); let peak = 0, sum = 0, most = 0;
-    for (let w = 0; w < W; w++) { let s = 0, m = 0; const end = Math.min(n, (w + 1) * win); for (const c of ch) for (let i = w * win; i < end; i += hop) { const v = c[i]; s += v * v; m++; const a = v < 0 ? -v : v; if (a > peak) peak = a; } const q = m ? s / m : 0; sum += q; rms[w] = Math.sqrt(q); if (rms[w] > most) most = rms[w]; }
+  function load(e, kind) { const id = e.file; if (files.has(id)) { const f = files.get(id); if (kind !== 'sfx') { files.delete(id); files.set(id, f); } return f.sound; }
+    const sound = root.fetch(BASE + encodeURIComponent(id) + '?s=' + (e.size || 0) + '-' + (e.take || 0)).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).then(b => measure(b, kind)).catch(() => null);
+    files.set(id, { sound, kind }); const long = [...files.keys()].filter(k => files.get(k).kind !== 'sfx'); if (long.length > LONG) files.delete(long[0]); return sound; }
+  // How loud an effect is to the ear: deep sound counts less than its strength says (ITU-R BS.1770, the first two filters), or a heavy blow would come out weak.
+  function heard(c, rate) { const f = (x, b0, b1, b2, a1, a2) => { const y = new Float32Array(x.length); let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let i = 0; i < x.length; i++) { const v = x[i], o = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = v; y2 = y1; y1 = o; y[i] = o; } return y; };
+    let K = Math.tan(Math.PI * 1681.97 / rate), Q = .7072, V = 1.5849, B = 1.2587, a = 1 + K / Q + K * K; const y = f(c, (V + B * K / Q + K * K) / a, 2 * (K * K - V) / a, (V - B * K / Q + K * K) / a, 2 * (K * K - 1) / a, (1 - K / Q + K * K) / a);
+    K = Math.tan(Math.PI * 38.1355 / rate); Q = .5003; a = 1 + K / Q + K * K; return f(y, 1, -2, 1, 2 * (K * K - 1) / a, (1 - K / Q + K * K) / a); }
+  function measure(buf, kind) { const raw = [...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)), ch = kind === 'sfx' ? raw.map(c => heard(c, buf.sampleRate)) : raw, n = buf.length, rate = buf.sampleRate, win = Math.max(1, Math.round(rate * .02)), hop = kind === 'sfx' ? 1 : 7, W = Math.ceil(n / win), rms = new Float32Array(W); let peak = 0, sum = 0, most = 0;
+    for (let w = 0; w < W; w++) { let s = 0, m = 0; const end = Math.min(n, (w + 1) * win); for (const c of ch) for (let i = w * win; i < end; i += hop) { const v = c[i]; s += v * v; m++; const r = raw[ch.indexOf(c)][i], a = r < 0 ? -r : r; if (a > peak) peak = a; } const q = m ? s / m : 0; sum += q; rms[w] = Math.sqrt(q); if (rms[w] > most) most = rms[w]; }
     if (peak < 1e-4) return null;   // an empty take
     let a = 0, z = W - 1; while (a < z && rms[a] < most * .03) a++; while (z > a && rms[z] < most * .006) z--;
+    if (most < 1e-5) return null;
     const from = Math.max(0, (a * win) / rate - .008), to = Math.min(n / rate, ((z + 1) * win) / rate + .04), loud = kind === 'sfx' ? most : Math.sqrt(sum / W);
     return { buf, from, len: Math.max(.03, to - from), gain: Math.min(db(LEVEL[kind]) / loud, .95 / peak * (kind === 'sfx' ? 1.3 : 1)) }; }
 
   function play(id, q) { q = q || {}; id = find(id); if (!id || !ctx || set.off || !set.sfx || ctx.state !== 'running') return false; const now = root.performance.now() + (q.after || 0), gap = SOFT.has(id) ? 320 : GAP;
     if (lastAt[id] != null && Math.abs(now - lastAt[id]) < gap) return false; lastAt[id] = now; const due = ctx.currentTime + (q.after || 0) / 1000;
-    load(id).then(f => { if (!f || ctx.currentTime > due + .25) return;   // a sound that comes too late is worse than none
-      const s = ctx.createBufferSource(), g = ctx.createGain(), at = Math.max(ctx.currentTime, due); s.buffer = f.buf; s.playbackRate.value = STEADY.has(id) ? 1 : 1 + (Math.random() - .5) * .09; const v = f.gain * (PLAIN[id] || 1) * (q.gain || 1), end = at + f.len / s.playbackRate.value;
+    load(turn(id), 'sfx').then(f => { if (!f || ctx.currentTime > due + .25) return;   // a sound that comes too late is worse than none
+      const s = ctx.createBufferSource(), g = ctx.createGain(), at = Math.max(ctx.currentTime, due); s.buffer = f.buf; s.playbackRate.value = (STEADY.has(id) ? 1 : 1 + (Math.random() - .5) * .09) * (q.rate || 1); const v = f.gain * (PLAIN[id] || 1) * (q.gain || 1), end = at + f.len / s.playbackRate.value;
       g.gain.setValueAtTime(v, at); g.gain.setValueAtTime(v, Math.max(at, end - .04)); g.gain.linearRampToValueAtTime(0, end); s.connect(g); g.connect(bus.sfx); s.start(at, f.from, f.len + .1); }); return true; }
 
   // ---- what goes on: ambience and music. Two of a kind never play at once, but for the few seconds in which one gives way to the other
   const line = { amb: { id: null, voice: null }, mus: { id: null, voice: null } }, want = { amb: null, mus: null, hold: false, soft: 1 }, FADE = { amb: 2.6, mus: 3.2 }, REST = [70, 130], CALM = { 'mus-map': 20, 'mus-gauntlet': 20 };   // CALM: so long you walk before the music of the road begins, or it would begin anew after every fight
   function hush(L, secs) { const v = L.voice; L.voice = null; L.id = null; clearTimeout(L.next); if (!v || !ctx) return; v.dead = true; const t = ctx.currentTime; for (const p of v.parts) { p.g.gain.cancelScheduledValues(t); p.g.gain.setTargetAtTime(0, t, secs / 3); try { p.s.stop(t + secs * 1.6); } catch (e) { /* it has ended */ } } }
   function run(kind, id) { const L = line[kind]; if (L.id === id) return; hush(L, FADE[kind]); if (!id) return; L.id = id; const v = L.voice = { parts: [], dead: false };
-    load(id).then(f => { if (!f || v.dead) return; const over = Math.min(4, f.len / 4), once = kind === 'mus' && !want.hold; let n = 0;
-      // the end of one round lies over the beginning of the next, so a take need not be made to go round
-      const round = at => { if (v.dead) return; const s = ctx.createBufferSource(), g = ctx.createGain(), end = at + f.len; s.buffer = f.buf; s.connect(g); g.connect(bus[kind]); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(f.gain, at + (n ? over : FADE[kind])); g.gain.setValueAtTime(f.gain, Math.max(at + over, end - over)); g.gain.linearRampToValueAtTime(0, end); s.start(at, f.from, f.len);
-        n++; const part = { s, g }; v.parts.push(part); s.onended = () => { v.parts = v.parts.filter(p => p !== part); };
-        const wait = Math.max(0, (end - over - ctx.currentTime - 1) * 1000); clearTimeout(L.next);
-        // timers stand still with the page out of sight: the time of the sound itself says when the next round is due
-        const again = () => { if (v.dead) return; const left = end - over - ctx.currentTime; if (left > 1.5) { L.next = setTimeout(again, (left - 1) * 1000); return; }
-          if (kind === 'mus' && !want.hold && once) { L.next = setTimeout(() => { if (!v.dead) round(ctx.currentTime + .05); }, (over + REST[0] + Math.random() * (REST[1] - REST[0])) * 1000); return; } round(Math.max(ctx.currentTime + .02, end - over)); };
-        L.next = setTimeout(again, wait); };
-      if (once && CALM[id]) L.next = setTimeout(() => { if (!v.dead) round(ctx.currentTime + .05); }, CALM[id] * 1000); else round(ctx.currentTime + .05); }); }
+    const once = kind === 'mus' && !want.hold; let n = 0;
+    // The end of one round lies over the beginning of the next, so a take need not be made to go round. The next round is the next take.
+    const round = (f, at) => { if (v.dead) return; const over = Math.min(4, f.len / 4), s = ctx.createBufferSource(), g = ctx.createGain(), end = at + f.len, next = turn(id); s.buffer = f.buf; s.connect(g); g.connect(bus[kind]); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(f.gain, at + (n ? over : Math.min(FADE[kind], f.len / 3))); g.gain.setValueAtTime(f.gain, Math.max(at + over, end - over)); g.gain.linearRampToValueAtTime(0, end); s.start(at, f.from, f.len);
+      n++; const part = { s, g }; v.parts.push(part); v.file = f.file; s.onended = () => { v.parts = v.parts.filter(p => p !== part); };
+      // timers stand still with the page out of sight: the time of the sound itself says when the next round is due. The next take is read some seconds before.
+      const again = () => { if (v.dead) return; const left = end - over - ctx.currentTime; if (left > 13) { L.next = setTimeout(again, (left - 12) * 1000); return; }
+        read(next, h => { const go = () => { if (v.dead) return; const left = end - over - ctx.currentTime; if (left > 1.5) { L.next = setTimeout(go, (left - 1) * 1000); return; }
+          if (once) { L.next = setTimeout(() => round(h, ctx.currentTime + .05), (Math.max(0, left) + over + REST[0] + Math.random() * (REST[1] - REST[0])) * 1000); return; } round(h, Math.max(ctx.currentTime + .02, end - over)); }; go(); }, f); };
+      clearTimeout(L.next); L.next = setTimeout(again, Math.max(0, (end - over - ctx.currentTime - 12) * 1000)); };
+    // a take that cannot be read gives way to the one before it
+    const read = (e, then, else_) => load(e, kind).then(f => { if (v.dead) return; if (f) { f.file = e.file; then(f); } else if (else_) then(else_); });
+    const first = turn(id); if (once && CALM[id]) { load(first, kind); L.next = setTimeout(() => read(first, f => round(f, ctx.currentTime + .05)), CALM[id] * 1000); } else read(first, f => round(f, ctx.currentTime + .05)); }
   function stage() { if (!ctx || ctx.state !== 'running') return; run('amb', set.amb ? want.amb : null); run('mus', set.mus ? want.mus : null); }
 
   // ---- a fight ------------------------------------------------------------------------------------------------------------------------------
   const blow = s => STROKE[s] || (LIST()[s] || KIN[s] ? s : 'sword');
-  function fight(e, q) { if (!ctx) return; q = q || {}; const mine = e.who === 'me', rare = q.tier >= 3 ? 1.25 : 1;
+  function fight(e, q) { if (!ctx) return; q = q || {}; const mine = e.who === 'me', rare = q.tier >= 3 ? 1.2 : 1, hard = Math.min(1, Math.max(0, ((e.guard || 0) + (e.body || 0) + (e.t === 'lose' ? e.n || 0 : 0) - 4) / 20)), how = { gain: (.85 + .45 * hard) * rare, rate: 1.03 - .13 * hard };
     switch (e.t) {
-      case 'hit': { const land = q.ms || 110; play(blow(q.style), { gain: rare }); if (e.guard && e.body) play('guard-breaks', { after: land }); else if (e.guard) play('guard-holds', { after: land }); else if (e.body && e.who === 'foe') play('struck', { after: land }); break; }
+      case 'hit': { const land = q.ms || 110; play(blow(q.style), how); if (e.guard && e.body) play('guard-breaks', { after: land, gain: how.gain, rate: how.rate }); else if (e.guard) play('guard-holds', { after: land, gain: how.gain, rate: how.rate }); else if (e.body && e.who === 'foe') play('struck', { after: land, gain: how.gain, rate: how.rate }); break; }
       case 'lose': play(LOSS[e.why] || (mine ? 'struck' : 'blood')); break;
       case 'guard': play(q.style && has(q.style) && !STROKE[q.style] ? q.style : 'guard-up'); break;
       case 'broken': play('guard-breaks'); break; case 'heal': if (e.n) play('heal'); break; case 'hex': play('hex'); break; case 'bleed': play('bleed'); break; case 'fear': case 'doom': play('dread'); break;
       case 'weak': case 'cut': play('weaken'); break; case 'stronger': play('stronger'); break; case 'effort': case 'nerve': if (e.n > 0) play('rally'); break; case 'coin': play(e.n < 0 ? 'snatch' : 'coin-in'); break;
-      case 'draw': case 'discarded': play('card-draw'); break; case 'shuffle': play('shuffle'); break; case 'play': case 'foeplay': play('card-play', { gain: e.t === 'foeplay' ? .8 : 1 }); break;
+      case 'draw': case 'discarded': play('card-draw'); break; case 'shuffle': play('shuffle'); break;
       case 'low': play('low-health'); break; default: break; } }
   const fall = how => { play(how === 'slain' ? 'foe-dies' : how === 'dead' ? 'you-die' : 'foe-breaks'); };
 
@@ -129,7 +141,7 @@
     p.id = 'sndp'; p.hidden = true; p.innerHTML = [['sfx', 'Effects'], ['amb', 'Ambience'], ['mus', 'Music']].map(([k, n]) => `<label>${n}<input type="range" min="0" max="100" step="5" data-lv="${k}" value="${Math.round(set[k] * 100)}"></label>`).join('') + '<button type="button"></button>';
     const show = () => { b.classList.toggle('off', set.off); p.lastElementChild.textContent = set.off ? 'Turn the sound on' : 'Turn the sound off'; }, open = v => { p.hidden = !v; b.classList.toggle('open', v); };
     b.addEventListener('click', e => { e.stopPropagation(); open(p.hidden); b.blur(); }); p.addEventListener('click', e => { e.stopPropagation(); if (e.target === p.lastElementChild) { set.off = !set.off; keep(); show(); level(); e.target.blur(); } });
-    p.addEventListener('input', e => { const k = e.target.dataset.lv; if (!k) return; set[k] = +e.target.value / 100; keep(); level(); stage(); }); p.addEventListener('change', e => { if (e.target.dataset.lv === 'sfx') play('card-play'); e.target.blur(); });
+    p.addEventListener('input', e => { const k = e.target.dataset.lv; if (!k) return; set[k] = +e.target.value / 100; keep(); level(); stage(); }); p.addEventListener('change', e => { if (e.target.dataset.lv === 'sfx') play(['guard-holds', 'sword', 'coin-in', ...Object.keys(LIST())].find(has)); e.target.blur(); });
     doc.addEventListener('pointerdown', e => { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) open(false); }, true); doc.addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { open(false); e.stopImmediatePropagation(); } }, true);
     doc.body.append(b, p); show(); }
 
@@ -138,5 +150,5 @@
     doc.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('button, [role="button"]'); if (b && !b.disabled) play('button'); }, true);
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', panel); else panel(); }
 
-  root.GameSound = { play, fight, fall, look, road, measure, wake, set, find, blow, KIN, STROKE, get state() { return { on: !!ctx && ctx.state, amb: line.amb.id, mus: line.mus.id, want: Object.assign({}, want), played: Object.assign({}, lastAt) }; } };
+  root.GameSound = { play, fight, fall, look, road, measure, wake, set, find, blow, turn, KIN, STROKE, get state() { return { on: !!ctx && ctx.state, amb: line.amb.id, mus: line.mus.id, files: { amb: line.amb.voice && line.amb.voice.file, mus: line.mus.voice && line.mus.voice.file }, want: Object.assign({}, want), played: Object.assign({}, lastAt) }; } };
 })(typeof window !== 'undefined' ? window : globalThis);

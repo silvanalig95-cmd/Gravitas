@@ -259,22 +259,25 @@ To compare two strengths on a few cards before you paint a whole group:
 ## The sounds
 
 **Sounds**, at the top beside **Pictures**, is the page for everything the game lets you hear: the fight, cards and
-sheets, the road, ambience, and music. ComfyUI makes them with Stable Audio 3.
+sheets, the road, ambience, and music. ComfyUI makes them with Stable Audio 3, and what is sung with ACE Music.
 
-**Once, before the first sound:** update ComfyUI (0.22 or newer), and put three files into its folders. The box
-**ComfyUI** on the page lists each file that is missing, with its link and its folder. Then restart ComfyUI and press
-**Look again**. No account is needed. The effects need only the small model (2.3 GB) and the text encoder (1.2 GB);
-ambience and music need the medium model as well (9.2 GB).
+**Once, before the first sound:** update ComfyUI (0.22 or newer, for singing 0.49 or newer), and put the files into its
+folders. The box **ComfyUI** on the page lists each file that is missing, with its size, its link, and its folder. Then
+restart ComfyUI and press **Look again**. No account is needed. The effects need only the small model (2.3 GB) and the text
+encoder (1.2 GB); ambience and music need the large model as well (9.2 GB), and the sung pieces the singing model (6.9 GB).
 
-1. Press **Make the trial**: 17 sounds of every kind, with two or three takes of each.
-2. Listen, and press **Use this** at the take you like. That take is the sound of the game from then on. **Take out**
-   undoes it. **Repeat** plays a sound round and round, to hear whether ambience and music can run on.
-3. If no take is good, press **Two more takes**, or **Change the words** and say it in another way: short and concrete,
-   what makes the sound, how close it is, and "no music" for an effect.
-4. **Delete** moves a take to `sound/incoming/removed`. Nothing is erased.
+Every sound has two or more **directions**: different ideas of the same sound, each with its own words and takes.
+
+1. Press **Make the trial**: 20 sounds of every kind, in all their directions.
+2. Listen, and press **Use this** at every take you like, as many as you like. The game plays them by turns, never the same
+   one twice in a row. **Take out** undoes it. **Repeat** plays a take round and round.
+3. If nothing in a direction is good, press **Two more takes** or **Change the words**, or write **A direction of your
+   own**: what makes the sound, what is struck, how heavy or soft it is. For a sung one the lines stand in a field of
+   their own; a line in brackets such as `[Verse 1 - Low Male Choir, Slow Unison]` says who sings and how.
+4. **Delete** moves a take to `sound/incoming/removed`. Nothing is erased, and it is not made again as missing.
 
 While sounds are made, pictures that wait go on waiting, and then go on by themselves: ComfyUI would otherwise load the
-two models by turns. The sounds in use (`sound/picked`) are sent with the sync; the other takes stay on this computer.
+models by turns. The takes in use (`sound/picked`) are sent with the sync; the others stay on this computer.
 
 ## Frames the painter adds
 

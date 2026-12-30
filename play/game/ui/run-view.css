@@ -149,11 +149,20 @@
 .pick, .rv-sheet .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 22px; margin-top: 22px; padding: 12px 4px 6px; } .rv-sheet .grid { gap: 26px 14px; }
 .cardpick { background: none; border: 0; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 12px; transition: transform .14s; } .cardpick:hover { transform: translateY(-8px); } .cardpick:hover .cw { box-shadow: 0 0 1.5px .5px #f3d595, 0 0 9px 1px rgba(243, 213, 149, .65); }
 .cardpick .t-label { color: var(--acc); max-width: 216px; line-height: 1.4; }
-/* a result with its choice of cards in one sheet: what happened at the top, a headed rule, the cards under it */
+/* a result with the choices that follow it in one sheet: what happened at the top, then a headed rule and what is offered; cards and gear stand side by side */
 .rv-sheet.result.joined { width: auto; min-width: 880px; max-width: 1196px; }
 .rv-sheet.joined .jhead { display: flex; align-items: center; gap: 18px; margin: 22px 0 8px; } .rv-sheet.joined .jhead::before, .rv-sheet.joined .jhead::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .rv-sheet.joined .jhead h4 { margin: 0; font: 600 17px/1 'Cinzel', serif; letter-spacing: .14em; text-transform: uppercase; color: var(--title); }
-.rv-sheet.joined .rv-ret.mid { margin: 16px 0 0; padding: 0; border: 0; } .rv-sheet.joined .jsub { text-align: center; } .rv-sheet.joined .pick { margin-top: 8px; } .rv-sheet.joined > .foot { margin-top: 2px; }
+.rv-sheet.joined .rv-ret.mid { margin: 16px 0 0; padding: 0; border: 0; } .rv-sheet.joined .jsub { text-align: center; } .rv-sheet.joined .pick { margin-top: 8px; } .rv-sheet.joined > .foot { margin-top: 2px; } .rv-sheet.joined.two > .foot { margin-top: 0; padding: 12px 30px 14px; }
+.rv-sheet.joined .of-gear .gears { width: 820px; max-width: 100%; margin: 14px auto 0; } .rv-sheet.joined .jpart > .text { text-align: center; } .rv-sheet.joined .jpart > .gives.outs { justify-content: center; }
+/* cards and gear on one sheet: the cards in one row, the pieces side by side under them */
+.rv-sheet.joined.two { width: 1196px; } .rv-sheet.two > .ehead .kit-plate { zoom: .8; } .rv-sheet.two .jhead { margin: 14px 0 6px; }
+.rv-sheet.two > .ehead > div:first-of-type { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; } .rv-sheet.two > .ehead > div:first-of-type > * { grid-column: 1; } .rv-sheet.two > .ehead .gives.outs { grid-column: 2; grid-row: 1 / span 9; margin: 0; align-self: start; justify-content: flex-end; max-width: 520px; }
+.rv-sheet.two .cardpick .t-label { max-width: none; } .rv-sheet.two .cardpick { gap: 9px; align-content: start; }
+ .rv-sheet.two .pick { flex-wrap: nowrap; gap: 14px; padding-top: 10px; }
+.rv-sheet.two .of-gear .gears { width: auto; margin-top: 10px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; } .rv-sheet.two .gear { gap: 14px; padding: 10px 14px; } .rv-sheet.two .gear > .k-tile, .rv-sheet.two .gear > :first-child { zoom: .8; }
+.rv-sheet.two .gear .fl { display: none; } .rv-sheet.two .gear .btnrow .btn { width: 104px; padding-inline: 10px; }
+.rv-sheet.two .gears.n3 .gear { flex-wrap: wrap; align-items: flex-start; align-content: space-between; row-gap: 8px; } .rv-sheet.two .gears.n3 .gbody { flex: 1 1 180px; } .rv-sheet.two .gears.n3 .btnrow { margin-left: auto; } .rv-sheet.two .gears.n3 .btnrow .btn { padding-block: 8px; }
 /* The foot of a sheet (leave, go back, go on, take none) is always in sight: the sheet scrolls under it. On the sheet of a service and of a town the head stays
    as well (it holds your coin and Health), so the wheel moves the offers only. What a service just gave stands in its foot, beside the way out. */
 .rv-sheet { padding-bottom: 0; } .rv-sheet > :last-child:not(.foot) { margin-bottom: 26px; } .rv-sheet.doors > :last-child:not(.foot) { margin-bottom: 0; }

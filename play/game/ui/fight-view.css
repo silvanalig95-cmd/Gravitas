@@ -90,6 +90,8 @@
    hangs on does not hold. The pointer on a plate names the card it comes from and lights that card. */
 .gv .gv-sum .fxs { position: absolute; top: 0; min-height: 70px; display: flex; flex-wrap: wrap; align-content: center; align-items: center; gap: 5px 6px; } .gv .gv-sum .fxs.mine { justify-content: flex-end; } .gv .gv-sum .fxs.theirs { justify-content: flex-start; } .gv .gv-sum .fxs.under { justify-content: center; min-height: 0; } .gv .gv-sum .fxs.under.mine { justify-content: flex-end; } .gv .gv-sum .fxs.under.theirs { justify-content: flex-start; }
 .gv .fxc { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px 0 7px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid #5d4d2f; box-shadow: 0 0 0 1px var(--edge); font: 600 10.5px/1 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); white-space: nowrap; cursor: help; }
+/* four plates and more under one another are drawn lower, so that they end above the row of your Effort */
+.gv .gv-sum .fxs.under .fxc:first-child:nth-last-child(n+4), .gv .gv-sum .fxs.under .fxc:first-child:nth-last-child(n+4) ~ .fxc { height: 22px; margin: -1px 0; }
 .gv .fxc .ic { font-size: 15px; flex: none; } .gv .fxc b { font: 800 19px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .01em; }
 .gv .fxc.bad, .gv .fxc.foe { border-left-color: #b5463d; } .gv .fxc.bad b, .gv .fxc.foe b { color: var(--bad); } .gv .fxc.good { border-left-color: #6f9c74; } .gv .fxc.good b { color: var(--good); }
 .gv .fxc.hollow { background: #0d0f13b0; border-style: dashed; border-left-style: dashed; color: var(--muted); } .gv .fxc.hollow .ic, .gv .fxc.hollow b { color: var(--muted); opacity: .8; }

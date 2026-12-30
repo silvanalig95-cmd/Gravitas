@@ -149,7 +149,7 @@ function attach(E) {
 
   // ---- what an offer costs: the keeper's own price logic, in one place ----
   const pct = (p, n) => p <= 0 || !n ? p : n <= -100 ? 0 : Math.max(1, Math.round(p * (100 + n) / 100));
-  const freeNow = (S, why, site) => why === 'job' ? !!(S.g && (S.g.jobs || []).length) : why === 'guiltless' ? !S.me.deck.some(c => c.id === 'guilt') : why === 'favour' ? (() => { const R = E.realmAt(world(S), site); return !!R && E.favourNow(S, R.id) >= E.FAVOUR.good; })() : false;
+  const freeNow = (S, why, site) => why === 'job' ? !!(S.g && (S.g.jobs || []).length) : why === 'guiltless' ? !S.me.deck.some(c => c.id === 'guilt') : why === 'favour' ? (() => { const R = E.realmAt(world(S), site); return !!R && (E.favourDoes || E.favourNow)(S, R.id) >= E.FAVOUR.good; })() : false;   // favourDoes: THE DEATHS (added): 0 where the books were burned
   // whose offer it is: the one keeper of the sheet, or, at a market of the Gauntlet, the one at whose stand it lies (o.kp)
   const seller = (X, o) => X.keeper || (X.stands && o && o.kp != null && X.stands[o.kp] ? X.stands[o.kp].keeper : null), keyOf = (X, kp) => X.key || (kp ? 'r:' + kp.id : null);
   const sortAt = X => X.keeper ? X.keeper.sort : D.land ? D.land.sortOf(D, X.service) : null;

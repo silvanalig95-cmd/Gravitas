@@ -18,7 +18,7 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/spare?key=        one spare picture in full, with what it could fit
 /// GET  /api/give?...          what a picture may be given to: a spare (key=), a picture of the game (id=, n=) or one to choose from (id=, seed=)
 /// GET  /api/sounds            the sounds, their takes, and the line of takes to make
-/// GET  /sound?id=&amp;n=           a take of a sound, or with n=0 the one the game uses
+/// GET  /sound?id=&amp;n=           a take of a sound
 /// POST /api/&lt;button&gt;          a button of the page, with its details as JSON
 /// GET  /picture?kind=&amp;id=     a picture file: final, original (with n= for a further picture) or candidate (with seed=);
 ///                             with key= instead of id=: spare, or spare-original
@@ -35,7 +35,7 @@ public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopy
         [".map"] = "application/json; charset=utf-8", [".txt"] = "text/plain; charset=utf-8", [".md"] = "text/plain; charset=utf-8",
         [".csv"] = "text/plain; charset=utf-8", [".svg"] = "image/svg+xml", [".png"] = "image/png", [".jpg"] = "image/jpeg", [".jpeg"] = "image/jpeg",
         [".webp"] = "image/webp", [".gif"] = "image/gif", [".ico"] = "image/x-icon", [".woff2"] = "font/woff2", [".woff"] = "font/woff",
-        [".ttf"] = "font/ttf", [".otf"] = "font/otf", [".mp3"] = "audio/mpeg", [".ogg"] = "audio/ogg", [".wav"] = "audio/wav", [".flac"] = "audio/flac", [".wasm"] = "application/wasm",
+        [".ttf"] = "font/ttf", [".otf"] = "font/otf", [".mp3"] = "audio/mpeg", [".ogg"] = "audio/ogg", [".opus"] = "audio/ogg", [".wav"] = "audio/wav", [".flac"] = "audio/flac", [".wasm"] = "application/wasm",
     };
 
     public async Task Handle(HttpContext context)
@@ -164,13 +164,13 @@ public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopy
             "comfy" => studio.NameComfy(body.Str("address") ?? ""),
             "check" => studio.CheckAgain(),
             "clear" => studio.ClearFailures(),
-            "sound-make" => sounds.Make(body.Str("group"), body.Flag("trial")),
-            "sound-more" => sounds.More(id, (int)Math.Clamp(J.AsWhole(body.At("count")) ?? 2, 1, 12)),
+            "sound-make" => sounds.Make(body.Str("group"), body.Flag("trial"), id),
+            "sound-more" => sounds.More(id, body.Str("way") ?? "", (int)Math.Clamp(J.AsWhole(body.At("count")) ?? 2, 1, 12)),
             "sound-stop" => sounds.Stop(),
             "sound-pick" => sounds.Pick(id, number),
-            "sound-unpick" => sounds.Unpick(id),
+            "sound-unpick" => sounds.Unpick(id, number),
             "sound-remove" => sounds.Remove(id, number),
-            "sound-words" => sounds.Words(id, body.Str("prompt") ?? "", J.AsNumber(body.At("seconds")), body.Flag("make")),
+            "sound-words" => sounds.Words(id, body.Str("way") ?? "", body.Str("prompt") ?? "", body.Str("lyrics"), J.AsNumber(body.At("seconds")), body.Str("name"), body.Str("model"), body.Flag("make")),
             "sound-check" => sounds.CheckAgain(),
             _ => null,
         };

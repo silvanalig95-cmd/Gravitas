@@ -277,7 +277,7 @@ public sealed class Comfy(HttpClient http)
         return (answer.Ok, answer.Status == 0);
     }
 
-    /// <summary>Looks whether a job has finished and fetches its picture, or with <paramref name="sound"/> its sound (a FLAC file).</summary>
+    /// <summary>Looks whether a job has finished and fetches its picture, or with <paramref name="sound"/> its sound (a FLAC or Opus file).</summary>
     public async Task<Outcome> Collect(string address, string id, double seconds = 15, bool sound = false)
     {
         Answer answer = await Get(address + "/history/" + Uri.EscapeDataString(id), seconds);
@@ -316,7 +316,7 @@ public sealed class Comfy(HttpClient http)
         (int code, byte[] bytes) = await GetBytes(url, 120);
         if (code == 0) return new Outcome(null, null, NoAnswer: true);
         if (code is < 200 or >= 300) return new Outcome(null, null, false, Again: $"ComfyUI painted the picture, and it could not be fetched from ComfyUI (answer {code}).");
-        if (sound) return bytes.AsSpan().StartsWith("fLaC"u8) ? new Outcome(bytes, null, false) : new Outcome(null, "What ComfyUI sent is not a FLAC file.", false);
+        if (sound) return bytes.AsSpan().StartsWith("fLaC"u8) || bytes.AsSpan().StartsWith("OggS"u8) ? new Outcome(bytes, null, false) : new Outcome(null, "What ComfyUI sent is not a sound file.", false);
         return Pictures.IsWholePng(bytes)
             ? new Outcome(bytes, null, false)
             : new Outcome(null, null, false, Again: "ComfyUI painted the picture, and what it sent is not a whole PNG picture.");

@@ -31,7 +31,7 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
   // ---- one form for each measure: how near a land is to peace, and how strong a realm is ----
   const marks = (n, need) => `<span class="rl-pips" aria-hidden="true">${Array.from({ length: need }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
   const T = () => R.D.realms.TUNE;
-  const peaceTip = V => K.tip({ h: 'Peace', i: 'r-peace', k: V.peace != null ? `At peace since day ${V.peace}` : `${V.n} of ${V.need} in ${V.name}`, t: V.peace != null ? [V.peaceLines.join('\n')] : [`${V.lord ? `Its lord is beaten: ${T().peace.lord} of ${V.need}` : `Beat its lord. This counts ${T().peace.lord}`}\nEmpty ${V.of} camps or holds. Each counts 1, and you have ${V.camps}\nOne that is held again, or that another emptied, does not count`, `At peace:\n${V.peaceLines.join('\n')}`] });
+  const peaceTip = V => K.tip({ h: 'Peace', i: 'r-peace', k: V.peace != null ? `At peace since day ${V.peace}` : `${V.n} of ${V.need} in ${V.name}`, t: V.peace != null ? [V.peaceLines.join('\n')] : [`${V.lord ? `Its lord is ${V.lordDead ? 'dead' : 'beaten'}: ${T().peace.lord} of ${V.need}` : `Beat its lord. This counts ${T().peace.lord}`}\nEmpty ${V.of} camps or holds. Each counts 1, and you have ${V.camps}\nOne that is held again, or that another emptied, does not count`, `At peace:\n${V.peaceLines.join('\n')}`] });
   const toward = (V, cls) => `<span class="rl-to term${cls ? ' ' + cls : ''}"${peaceTip(V)}>${marks(V.n, V.need)}<b>${V.n}</b> of <b>${V.need}</b></span>`;
   const strengthTip = X => K.tip({ h: `${cap(X.short)}: ${X.word.toLowerCase()}`, i: 'r-crown', k: `Strength ${X.n} of 6, as far as you know`, t: [X.parts.map(p => `[${p.n < 0 ? '' : '+'}${p.n}${p.n < 0 ? '!' : ''}] ${p.why}`).join('\n'), X.does] });
   const strength = X => `<span class="rl-str term"${strengthTip(X)}>${marks(X.n, 6)}<em>${esc(X.word)}</em></span>`;
@@ -105,7 +105,7 @@ function make(env) { const { R, esc, plural } = env, S = () => env.S(), ic = (n,
     for (const a of X.acts) { const r = act(a); if (r) l.push(ev(r.icon, r.hue, rich(r.lead), `${a.how === 3 ? 'Seen' : 'Told'} on day ${a.told}${a.kind === 'leave' ? '' : `, until day ${a.to}`}`)); }
     return `<div class="rl-leaf"><div class="rl-lh">${h3('How strong it is', 'as far as you know')}<div class="rl-lr">${marks(X.n, 6)}<b>${esc(X.word)}</b><span>${X.parts.map(p => `<span><em class="${p.n < 0 ? 'ill' : ''}">${p.n < 0 ? '−' : '+'}${Math.abs(p.n)}</em> ${esc(cap(p.why))}</span>`).join('')}</span></div><p class="rl-does">${esc(X.does)}</p></div>${l.length ? h3('What it does') + l.join('') : ''}</div>`; }
   api.leaf = leaf;
-  return { seat, post, band, town, strip, describe, ink, legend, landMark, toward, strength, stand }; }
+  return { seat, post, band, town, strip, describe, ink, legend, landMark, toward, strength, stand, badge /* THE DEATHS (added) */ }; }
 
 const api = { SYM, HUE, make };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RealmsView = api;

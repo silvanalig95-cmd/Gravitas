@@ -68,7 +68,7 @@ out('');
 const M = D.MODEL;
 out('## How an enemy fights', '', '**A plan and no deck.** An enemy draws nothing. It has a plan written by hand in `foe-scripts.js`: a row of 2 or 3 cards for each round, one row after the other, and then again from the first. Many have other rows from half Health down. Some rows ask what happened in the round before.', '',
   '**A round.** Most rows hold an attack and something else: Guard, a curse, or a Wind-up. Three attacks in one round are a fault. What a Wind-up prepared takes the place of the first attack of the next row.', '',
-  '**More cards.** From level 5 on, and in the later stretches of the Gauntlet, each round holds more cards, taken from the last row of the plan. No round holds more than 5.', '',
+  '**More cards.** From level 5 on each round holds 1 more card, taken from the last row of the plan, and from level 8 on (lords), 9 (stronger enemies), or 10 (all others) 1 more again. By its level alone an enemy comes to 4 cards at most, a lord to 5. In the later stretches of the Gauntlet, and in a long fight, there can be more. No round holds more than 5.', '',
   '**What you see.** The cards of this round, and what a Wind-up prepares. The plan is never explained: the sheet with the enemy’s cards shows only those it has played.', '',
   `**Level.** ${M.level}`, '', `**Stage.** ${M.stage}`, '', `**Roles.** ${M.roles}`, '', `**Guardians.** ${M.guardian}`, '', `**What is known.** ${M.known}`, '', `**Trophies.** ${M.trophy}`, '', `**Blanks.** ${M.blank}`, '', `**Numbers in a text.** ${M.text.replace(/\{/g, '`{').replace(/\}/g, '}`').replace(/\[7\]/g, '`[7]`')}`, '');
 
@@ -114,10 +114,12 @@ out('', `**Shared cards.** Enemy decks also hold these cards of the player’s, 
 const natureWords = f => (f.natures || []).length ? f.natures.join(', ') : null;
 // the plan of an enemy (foe-scripts.js) in words, and the numbers set by tune-foes.js
 const ASKS = { lostLast: 'the enemy lost Health in the round before', youLostLast: 'you lost Health in the round before', youHurt: 'you are at half Health or less', youHexed: 'you have Hex', youNerve: 'you have Nerve', youCoin: 'you have coin', youLong: 'you played 5 or more cards in the round before' };
-const asks = q => q[0] === '!' ? `not (${ASKS[q.slice(1)] || q.slice(1)})` : ASKS[q] || q, entryWords = x => typeof x === 'string' ? name(x) : Array.isArray(x) ? x.map(name).join(' or ') : `${name(x.then)} if ${asks(x.if)}${x.else ? `, else ${name(x.else)}` : ''}`;
+const asks = q => q[0] === '!' ? `not (${ASKS[q.slice(1)] || q.slice(1)})` : ASKS[q] || q, TIMES = ['', 'the second time round', 'the third time round', 'the fourth time round'], entryWords = x => typeof x === 'string' ? name(x) : x.grow ? growWords(x.grow) : Array.isArray(x) ? x.map(name).join(' or ') : `${name(x.then)} if ${asks(x.if)}${x.else ? `, else ${name(x.else)}` : ''}`;
+function growWords(l) { return l.map((x, i) => x && i ? `${entryWords(x)} from ${TIMES[i] || i + 1 + ' times round'} on` : x ? entryWords(x) : null).filter(Boolean).join(', then '); }
 const byLevelWords = v => Array.isArray(v) ? v.map(([l, n]) => `${n} from level ${l}`).join(', ') : `${v}`;
 function planWords(id) { const P = X.planOf(id); if (!P) return; const rows = l => l.forEach((r, i) => out(`${i + 1}. ${r.map(entryWords).join(' + ')}`));
   if (P.open) { out('**The first rounds, once.**', ''); rows(P.open); out(''); } out('**Its rounds, again and again.**', ''); rows(P.turn); out(''); if (P.hurt) { out(`**From ${Math.round(((D.foes[id] || {}).turnAt || .5) * 100)}% of its Health down, again and again.**`, ''); rows(P.hurt); out(''); }
+  if (P.late) { out(`**From round ${P.late.from} of the fight on, while it is above that Health, again and again.**`, ''); rows(P.late.rows); out(''); } if (P.rise) out(`**A longer fight.** The enemy plays 1 card more each round from round ${P.rise.join(', and 1 more from round ')} on.`, '');
   out(`**Where it plays more cards.** ${(P.more || []).map(entryWords).join(', ')}. **Its attacks** deal more or less by: ${byLevelWords(P.hit == null ? 0 : P.hit)}.${P.tough ? ` **Its Health** counts times ${byLevelWords(P.tough)}.` : ''}`, ''); }
 function entry(id, f) {
   const facts = [`stage ${f.stage}`, f.role, (([a, b]) => `${a === b ? a : `${a} to ${b}`} cards a round`)(X.cardsAt(id, 0, 0)), `Health ${f.body[0]} and ${f.body[1]} a level`, 

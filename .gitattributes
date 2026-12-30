@@ -8,4 +8,5 @@ art/studio/app/** -text
 # Sounds are binary.
 *.flac binary
 *.ogg binary
+*.opus binary
 *.mp3 binary

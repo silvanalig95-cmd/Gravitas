@@ -56,7 +56,7 @@ function makeRepo(name, options = {}) {
   // the list of the sounds, and the (empty) list of those the game plays
   fs.mkdirSync(path.join(repo, 'sound', 'picked'), { recursive: true });
   fs.copyFileSync(path.join(repoRoot, 'sound', 'sounds.json'), path.join(repo, 'sound', 'sounds.json'));
-  fs.writeFileSync(path.join(repo, 'sound', 'picked', 'manifest.js'), 'window.GRAVITAS_SOUNDS = {"v":1,"sounds":{}};\n');
+  fs.writeFileSync(path.join(repo, 'sound', 'picked', 'manifest.js'), 'window.GRAVITAS_SOUNDS = {"v":2,"sounds":{}};\n');
   return repo;
 }
 

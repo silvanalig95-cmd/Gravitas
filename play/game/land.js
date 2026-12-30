@@ -301,7 +301,7 @@ function cache(c) { const r = draw(c.seed, 'cache'), G = PRIZE[c.prize], tier = 
   if (what === 'gear') { const ids = gearIds(c, { n: 1, tier }, r), g = ids.length && c.DATA.gear[ids[0]];
     if (g) return { title: 'A cache of gear', holds: `A cache with 1 piece of gear: ${g.name} (${RARITY[g.tier]}).`, cache: { what, tier, ids, fx: [['gears', { n: 1, tier, ids, title: 'A cache of gear' }]] } }; }
   if (what === 'card') return { title: 'A cache of cards', holds: `A cache of cards. You are offered 3 cards (${span(tier)}) and may add 1 of them to your deck.`, cache: { what, tier, n: 3, fx: [['cards', { n: 3, tier, title: 'A cache of cards' }]] } };
-  const coin = G.coin + 3 * c.level + Math.floor(r() * 5); return { title: 'A cache of coin', holds: `A cache of ${coin} coin.`, cache: { what: 'coin', coin, fx: [['coin', coin]] } }; }
+  const coin = Math.round(.85 * (G.coin + 3 * c.level)) + Math.floor(r() * 5); return { title: 'A cache of coin', holds: `A cache of ${coin} coin.`, cache: { what: 'coin', coin, fx: [['coin', coin]] } }; }
 // A bridge, a ferry, and a pass ask a toll, and whoever takes the toll can be fought. A ford has nobody to pay: what waits there is fought.
 function crossing(c) { const sub = CROSSING_NAME[c.site.sub] ? c.site.sub : 'bridge', r = draw(c.seed, 'crossing'), K = c.K, pool = K.one ? [K.one] : c.T.guards[sub].length ? c.T.guards[sub] : K.elite.length ? K.elite : K.fight;
   const foe = pick(r, here(c, pool)), E = c.DATA.foes[foe], toll = K.one || sub === 'ford' ? null : { coin: TOLL.base + TOLL.level * c.level + TOLL.danger * c.danger };
