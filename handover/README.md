@@ -36,7 +36,7 @@ says how work is done here, what is built, what is open, and in which order it i
 | One sheet after a fight: the cards and the gear that wait behind a result are chosen on the result itself (`Run.choices(S)` lists them, `Run.answer(S, q, j)` takes one or none) | `run.js` | none | `ui/run-view.js` (the sheet `result`) | `ui/README.md` |
 | Coin: what fights and errands pay is set by one pair of factors, `PURSE` in `run.js` (caches in `land.js`, jobs in `gauntlet.js`); prices are not touched by it | `run.js` | none | none | `MAP.md` |
 | The Gauntlet: fights and drafting without the map | `gauntlet.js` | as the run | `ui/gauntlet-view.js` | `design/gauntlet/GAUNTLET.md` |
-| What is heard: effects, ambience, music | none | `sound/picked/manifest.js` and the takes beside it (written by the Studio's page **Sounds**); the list of sounds: `sound/sounds.json` | `ui/sound.js` (told by `hear()` in `ui/fight-view.js` and `ui/run-view.js`) | `sound/README.md` |
+| What is heard: effects only (ambience and music are set aside, see `aside` in the list) | none | `sound/picked/manifest.js` and the takes beside it (written by the Studio's page **Sounds**); the list of sounds: `sound/sounds.json` | `ui/sound.js` (told by `hear()` in `ui/fight-view.js` and `ui/run-view.js`) | `sound/README.md` |
 
 Data is built: `node play/game/data/make-places.js`, then `node play/game/data/build.js` (writes `data/game.js`). The map: `node play/game/make-world.js`.
 The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalogue of enemies: `node design/cards/make-foes.js` (writes `foes.md`).

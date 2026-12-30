@@ -15,6 +15,8 @@
 // - Every file is made as loud as its kind should be (LEVEL), and the silence before it is cut off, so a take needs no work by hand.
 // - Ambience is always there and quiet. Music is rare on the road: a piece, then a long rest. In a fight it goes on. Both change to another take
 //   of theirs when one has ended, if there is one.
+// - Ambience and music are set aside since 30 December: the list of sounds says so (sound/sounds.json, "aside"), so the Studio names none of them to
+//   the game, none is heard, and the panel has one level only. What stands here for them wakes when the list has them again.
 (function (root) {
   'use strict';
   const doc = root.document, LIST = () => (root.GRAVITAS_SOUNDS && root.GRAVITAS_SOUNDS.sounds) || {}, BASE = root.GRAVITAS_SOUND_BASE || '../../sound/picked/', any = () => Object.keys(LIST()).length > 0;
@@ -144,7 +146,8 @@
 #sndp label { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px; } #sndp input { width: 100%; height: 18px; margin: 0; accent-color: #c8a05a; cursor: pointer; }
 #sndp button { justify-self: center; margin-top: 3px; padding: 5px 16px; background: none; border: 1px solid var(--accd); color: var(--acc2); font: 600 14px Cinzel, Georgia, serif; letter-spacing: .05em; cursor: pointer; } #sndp button:hover { border-color: var(--acc); }`; doc.head.appendChild(st);
     const b = doc.createElement('button'), p = doc.createElement('div'); b.id = 'snd'; b.type = 'button'; b.title = 'Sound'; b.setAttribute('aria-label', 'Sound'); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="yes" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="no" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></svg>';
-    p.id = 'sndp'; p.hidden = true; p.innerHTML = [['sfx', 'Effects'], ['amb', 'Ambience'], ['mus', 'Music']].map(([k, n]) => `<label>${n}<input type="range" min="0" max="100" step="5" data-lv="${k}" value="${Math.round(set[k] * 100)}"></label>`).join('') + '<button type="button"></button>';
+    const kinds = new Set(Object.keys(LIST()).map(kindOf)), levels = [['sfx', 'Effects'], ['amb', 'Ambience'], ['mus', 'Music']].filter(([k]) => k === 'sfx' || kinds.has(k)); if (levels.length === 1) levels[0][1] = 'Volume';
+    p.id = 'sndp'; p.hidden = true; p.innerHTML = levels.map(([k, n]) => `<label>${n}<input type="range" min="0" max="100" step="5" data-lv="${k}" value="${Math.round(set[k] * 100)}"></label>`).join('') + '<button type="button"></button>';
     const show = () => { b.classList.toggle('off', set.off); p.lastElementChild.textContent = set.off ? 'Turn the sound on' : 'Turn the sound off'; }, open = v => { p.hidden = !v; b.classList.toggle('open', v); };
     b.addEventListener('click', e => { e.stopPropagation(); open(p.hidden); b.blur(); }); p.addEventListener('click', e => { e.stopPropagation(); if (e.target === p.lastElementChild) { set.off = !set.off; keep(); show(); level(); e.target.blur(); } });
     p.addEventListener('input', e => { const k = e.target.dataset.lv; if (!k) return; set[k] = +e.target.value / 100; keep(); level(); stage(); }); p.addEventListener('change', e => { if (e.target.dataset.lv === 'sfx') play(['guard-holds', 'sword', 'coin-in', ...Object.keys(LIST())].find(has)); e.target.blur(); });
