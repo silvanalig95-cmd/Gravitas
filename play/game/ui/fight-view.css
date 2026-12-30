@@ -40,12 +40,8 @@
 /* A blow: the picture jolts in its frame, by more the more Health it costs (--amp). */
 .gv .gv-fig.hurt { animation: gv-shake .28s; }
 @keyframes gv-shake { 20% { translate: calc(var(--amp, 7px) * -1) 0; } 45% { translate: calc(var(--amp, 7px) * .85) 0; } 70% { translate: calc(var(--amp, 7px) * -.45) 0; } }
-/* what an enemy's card sends to where it lands, as a small token with its sign (a blow is drawn by fight-fx.js); the colour of its kind passes over a card that acts */
-.gv .shot { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; z-index: 95; display: grid; place-items: center; pointer-events: none; background: #14171c; color: var(--acc2); box-shadow: 0 0 0 1px #050608, inset 0 0 0 1.5px currentColor, 0 3px 6px rgba(0, 0, 0, .6); font-size: 15px; will-change: transform, opacity; }
-.gv .shot.grd { color: var(--sym-steel); } .gv .shot.hexc, .gv .shot.weakc { color: var(--sym-violet); } .gv .shot.bleedc { color: var(--sym-blood); } .gv .shot.heal { color: var(--good); }
-.gv .gv-field { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; } .gv .gv-fx > .pop, .gv .gv-fx > .ring, .gv .gv-fx > .gv-say { z-index: 2; }   /* the battlefield's animations (fight-fx.js): over the cards, also the one that was just played, with both pictures cut out; the numbers stand above them */
+.gv .gv-field { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; } .gv .gv-fx > .gv-say { z-index: 2; }   /* the battlefield's animations (fight-fx.js): over the cards, also the one that was just played, with both pictures cut out */
 .gv .fc-flash { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; } .gv .fc.gone { pointer-events: none; } .gv .gv-fdeck.bump .kit-back { animation: gv-bump .28s; }
-.gv .pop.word.blk { color: #9dbdea; }
 .gv .gv-side { z-index: 5; } .gv .gv-side .namerow { display: flex; align-items: center; gap: 10px; height: 20px; position: relative; top: -4px; } .gv .gv-side .t-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; } .gv .gv-side .t-name span { cursor: help; } .gv .gv-side .t-name span[data-do] { cursor: pointer; } .gv .gv-side .t-name span[data-do]:hover { color: var(--acc2); } .gv .gv-foe .t-name { text-align: right; }
 .gv .gv-side .bar u, .gv .gv-side .lose { transition: opacity .2s; } .gv.busy .gv-side .bar u, .gv.busy .gv-side .lose { opacity: 0; }
 .gv .gv-side .bar { height: 14px; margin: 8px 4px 5px; } .gv .gv-side .barnum { line-height: 19px; } .gv .gv-side .barnum .bnum { font-size: 20px; line-height: 19px; } .gv .gv-foe .barnum { justify-content: flex-end; } .gv .gv-foe .barnum small { margin: 0 4px 0 0; }
@@ -123,7 +119,7 @@
 /* a Wind-up card has the card it prepares at its right: smaller, marked with when it comes, and under it how far the Spoil has come */
 .gv .prep { position: absolute; top: 0; --ps: .68; } .gv .prep .plab { position: absolute; left: 0; top: -31px; text-align: left; font-size: 11.5px; white-space: nowrap; color: var(--acc2); letter-spacing: .2em; cursor: help; }
 .gv .prep::before { content: ''; position: absolute; left: -21px; top: -22px; height: calc(304px * var(--ps) + 22px); border-left: 1px solid #5d4d2f; box-shadow: 1px 0 0 var(--edge); }
-.gv .prep.off .plab { color: var(--muted); }
+.gv .prep.off .plab { color: var(--muted); } .gv .prep ~ .prep::before { display: none; }   /* one line between this round and the next, not one for each card */
 /* the cards of next round, where you can see them: small, right of the row, behind a thin line; the pointer on one shows it whole (Kit.tip) */
 .gv .ahead { position: absolute; top: 0; } .gv .ahead::before { content: ''; position: absolute; left: -16px; top: -5px; height: calc(100% + 5px); border-left: 1px solid #5d4d2f; box-shadow: 1px 0 0 var(--edge); }
 .gv .ahead .plab { position: absolute; left: 0; top: -31px; font-size: 11.5px; line-height: 15px; white-space: nowrap; color: var(--acc2); letter-spacing: .2em; cursor: help; } .gv .ahead .plab .term { text-transform: none; letter-spacing: .04em; font: italic 13px/1px 'Spectral', serif; color: var(--muted); }
@@ -131,7 +127,7 @@
 .gv .prep .pc { position: relative; } .gv .prep .pc > .cw { position: absolute; left: 0; top: 0; transform: scale(var(--ps)); transform-origin: 0 0; opacity: .7; transition: transform .13s ease-out, opacity .13s; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .prep.on .pc > .cw { opacity: 1; }
 .gv:not(.busy):not(.dragging) .prep .pc:hover { z-index: 61; } .gv:not(.busy):not(.dragging) .prep .pc:hover > .cw { transform: scale(1); opacity: 1; }
 .gv .spoil { display: block; position: absolute; left: 0; right: 0; top: calc(304px * var(--ps) + 8px); padding: 7px 9px 7px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid var(--acc); box-shadow: 0 0 0 1px var(--edge); cursor: help; text-align: left; }
-.gv .spoil > b { display: block; font: 600 9.5px/1.25 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); } .gv .spoil b .nm { font: 800 15px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; } .gv .spoil .sl { display: block; font: 400 13px/1.3 'Spectral', serif; color: var(--text); } .gv .spoil .sl b { display: inline; font-weight: 600; color: var(--acc2); white-space: nowrap; } .gv .spoil .sl .nm { font-size: 1.2em; }
+.gv .spoil > b { display: block; font: 600 9.5px/1.25 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--acc2); } .gv .spoil b .nm { font: 800 15px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; } .gv .spoil .sl { display: block; text-wrap: balance; font: 400 13px/1.3 'Spectral', serif; color: var(--text); } .gv .spoil .sl b { display: inline; font-weight: 600; color: var(--acc2); white-space: nowrap; } .gv .spoil .sl .nm { font-size: 1.2em; }
 .gv .spoil .meter { display: block; height: 6px; margin: 0 1px 7px; background: #07080a; box-shadow: 0 0 0 1px #5d4d2f; } .gv .spoil .meter i { display: block; height: 100%; background: var(--acc2); transition: width .25s ease-out; }
 .gv .spoil.done { border-left-color: var(--goodd); } .gv .spoil.done b, .gv .spoil.done .sl { color: var(--good); } .gv .spoil.done .meter i { background: var(--goodd); }
 .gv .gv-fdeck { position: absolute; z-index: 5; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 9px; } .gv .gv-fdeck .t-label { display: block; text-align: right; line-height: 1.2; white-space: nowrap; margin-bottom: 2px; } .gv .gv-fdeck .t-label b { display: block; font: 800 22px/1 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .02em; color: var(--title); }
@@ -168,16 +164,9 @@
 
 .gv .tc { position: absolute; --ts: .6; } .gv .tc > .cw { position: absolute; left: 0; top: 0; transform: scale(var(--ts)); transform-origin: 0 0; transition: transform .13s ease-out; box-shadow: -5px 4px 7px rgba(0, 0, 0, .6); } .gv:not(.busy):not(.dragging) .tc:hover { z-index: 60 !important; } .gv:not(.busy):not(.dragging) .tc:hover > .cw { transform: translateY(calc((var(--ts) - 1) * 304px)) scale(1); }
 
-/* what flies: numbers off a figure, marks off a shield, cards between the piles and the table */
-.gv .pop { position: absolute; white-space: nowrap; display: flex; align-items: center; gap: 6px; font: 600 30px/1 'Cinzel', serif; color: var(--title); -webkit-text-stroke: 5px #0b0c0f; paint-order: stroke fill; text-shadow: 0 0 12px #000, 0 0 4px #000; translate: -50% -50%; font-family: var(--numc); font-weight: 800; font-feature-settings: 'lnum' 1; }
-.gv .pop.l { translate: 0 -50%; } .gv .pop.r { translate: -100% -50%; }   /* beside a picture: from its edge towards the middle */
-.gv .pop .ic { font-size: .78em; }
 /* a symbol that stands on the picture itself has a dark line around it, as the numbers have (drawn with the shape: no filter) */
-.gv .pop .ic g, .gv .gv-top .ic g, .gv .gv-side .barnum .ic g, .gv .gv-sum .warn .ic g { stroke: #0b0c0f; stroke-width: 2px; paint-order: stroke; stroke-linejoin: round; }
-.gv .pop.body { color: #ff9c8f; font-size: 46px; } .gv .pop.grd { color: #bcd0ee; font-size: 31px; } .gv .pop.heal { color: var(--good); font-size: 37px; } .gv .pop.hexc { color: #c9a0f2; font-size: 30px; } .gv .pop.bleedc { color: #ea8176; font-size: 30px; } .gv .pop.gold { color: var(--acc2); font-size: 28px; }
-.gv .pop small { font: 600 .45em 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke-width: 4px; } .gv .pop.word { font: 600 14px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke-width: 4px; } .gv .pop.word.bad { color: var(--bad); } .gv .pop.word.fine { color: var(--good); }
-.gv .pop.round { font: 400 34px 'Cinzel', serif; letter-spacing: .3em; color: var(--acc2); text-transform: uppercase; }
-.gv .ring { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; border: 3px solid #8fa6c8; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge); }
+.gv .gv-top .ic g, .gv .gv-side .barnum .ic g, .gv .gv-sum .warn .ic g { stroke: #0b0c0f; stroke-width: 2px; paint-order: stroke; stroke-linejoin: round; }
+/* what flies: cards between the piles and the table */
 .gv .fly { position: absolute; left: 0; top: 0; } .gv .fly > .cw, .gv .fly > .kit-back { position: absolute; left: 0; top: 0; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .fly .tag.why { display: none; }
 .gv .gv-say { position: absolute; max-width: 300px; padding: 9px 14px 10px; background: #17131af5; border: 1px solid #6e2f29; border-left: 3px solid #d2685d; font-style: italic; font-size: 16px; line-height: 1.35; color: var(--title); box-shadow: 0 8px 24px #000a; }
 
@@ -200,10 +189,8 @@
    It is hidden while an action plays out, and it lies above the veil of the sheet that ends the fight or asks whether the enemy may go. ---- */
 .gv .gv-vox { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 151; pointer-events: none; } .gv.busy .gv-vox { visibility: hidden; } .gv .gv-vox.top { z-index: 210; }
 .gv .gv-voice { position: absolute; box-sizing: border-box; width: max-content; padding: 10px 15px 11px; background: #15181df5; border: 1px solid #4a4233; box-shadow: 0 0 0 1px var(--edge), 0 10px 22px #000b; font: 16px/1.34 'Spectral', Georgia, serif; color: var(--title); text-wrap: balance; animation: gv-voice-in .24s ease-out both; }
-.gv .gv-voice.foe { border-right: 3px solid var(--rule); } .gv .gv-voice.me { border-left: 3px solid var(--rule); } .gv .gv-voice.snd { font-style: italic; color: #c3bfb4; }
+.gv .gv-voice.gone { opacity: 0; transition: opacity .6s ease-out; } .gv .gv-voice.foe { border-right: 3px solid var(--rule); } .gv .gv-voice.me { border-left: 3px solid var(--rule); } .gv .gv-voice.snd { font-style: italic; color: #c3bfb4; }
 .gv .gv-voice::after { content: ''; position: absolute; top: 15px; width: 9px; height: 9px; background: var(--rule); box-shadow: 0 0 0 1px var(--edge); transform: rotate(45deg); } .gv .gv-voice.foe::after { right: -8px; } .gv .gv-voice.me::after { left: -8px; }
-.gv .gv-voice.cap { width: auto; text-align: center; font-size: 15px; line-height: 1.3; padding: 8px 10px 9px; background: #101216f2; border: 1px solid #4a4233; border-top: 3px solid var(--rule); } .gv .gv-voice.cap::after { top: -7px; left: 50%; right: auto; margin-left: -5px; }
-.gv .gv-voice.cap.above { border-top: 1px solid #4a4233; border-bottom: 3px solid var(--rule); padding: 7px 10px 8px; } .gv .gv-voice.cap.above::after { top: auto; bottom: -7px; }
 @keyframes gv-voice-in { from { opacity: 0; transform: translateY(5px); } }
 /* what is seen when a lord changes now stands in the lord's voice box until your next action. The older box for it (say() in fight-view.js) was
    placed from the right edge of a layer without width, so it lay outside the window and was never seen; it stays away so the line is not shown twice. */
@@ -223,7 +210,6 @@
 .gv .fxc.stance.lit { border-color: #f59c2f; border-left-color: #f59c2f; box-shadow: 0 0 0 1px var(--edge), 0 0 11px 2px rgba(255, 128, 24, .55); color: #ffe6c4; } .gv .fxc.stance.lit b { color: #ffb14f; } .gv .fxc.stance.bad { border-left-color: #b5463d; }
 .gv .gv-sum .tk.grd { position: relative; } .gv .gv-sum .tk.grd .stp { position: absolute; top: 5px; right: 7px; font: 800 19px/1 var(--numc); font-feature-settings: 'lnum' 1; font-style: normal; color: #ffa63f; text-shadow: 0 0 8px rgba(255, 128, 24, .5); }
 .gv .gv-played .mini.last > span:first-of-type::before { content: 'Last · '; color: var(--muted); } .gv .gv-played .mini.last.lit { border-color: #f59c2f; box-shadow: 0 0 0 1px var(--edge), 0 0 9px 1px rgba(255, 128, 24, .55); } .gv .gv-played .mini.last.lit > span:first-of-type::before { color: #ffb14f; }
-.gv .pop.word.stance { color: #ffb14f; font-size: 17px; }
 .gv .cw .tag.fal { background: #86bf92; box-shadow: inset 0 0 0 1px #c3e6ca; }   /* an attack that has faltered */
 /* the rule between this round's cards and the card of next round stays below the two headings, so that it does not run through them where the row is one card wide */
 .gv .prep::before { top: -5px; height: calc(304px * var(--ps) + 5px); }
