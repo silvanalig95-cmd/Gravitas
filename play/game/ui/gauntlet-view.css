@@ -52,3 +52,32 @@
 .rv.gaunt .gstand .offer.ware { padding: 0 0 10px; } .gstand .offer.ware .buy { padding: 0 12px 0 15px; }
 .gstand .offer.ware .gear { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 0 12px; align-items: start; min-width: 0; padding: 11px 12px 2px; } .gstand .gear .gbody { display: contents; } .gstand .gear > :first-child { grid-row: 1 / span 2; zoom: .62; }
 .gstand .gear .t-label { align-self: end; font-size: 9px; letter-spacing: .14em; } .gstand .gear h4 { align-self: start; font-size: 15px; line-height: 1.2; } .gstand .gear .gbody > :not(.t-label):not(h4) { grid-column: 1 / -1; } .gstand .gear .gbody > :is(p, ul) { margin-top: 7px; } .gstand .gear .brings { min-width: 0; }
+
+/* ---------- the shape of a stretch, on the strip ---------- */
+.gstrip .gshape { color: var(--acc2); cursor: help; } .gs.rest { width: 24px; border-style: dashed; } .gs.rest .ic { font-size: 14px; } .gs.rest.s-now { width: 34px; } .gs.rest.s-now .ic { font-size: 20px; } .gs.ways { width: 50px; grid-auto-flow: column; gap: 1px; } .gs.ways .ic { font-size: 17px; }
+
+/* ---------- a stake to raise ---------- */
+.gterm.shape { border-left-color: var(--acc2); } .gterm.shape .t-label { color: var(--acc2); }
+.gsh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; } .graise { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .graise > div { padding: 11px 14px 12px; background: var(--well); border: 1px solid var(--line); } .graise p { margin: 5px 0 0; font-size: 16.5px; line-height: 1.36; }
+.graise .hard { border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); } .graise .hard .t-label { color: var(--bad); } .graise .prize { border-color: color-mix(in srgb, var(--good) 50%, var(--line)); } .graise .prize .t-label { color: var(--good); }
+.mpips { display: flex; gap: 6px; align-items: center; cursor: help; } .mpips .t-label { margin-right: 6px; } .mpips > i { width: 10px; height: 10px; border: 1px solid var(--acc); transform: rotate(45deg); margin: 0 2px; } .mpips > i.on { background: var(--acc2); }
+.gsay > .foot.two { gap: 12px; } .gsay > .foot.two .btn { min-width: 210px; }
+
+/* ---------- two enemies side by side ---------- */
+.rv-sheet.event.gfight.gpair { width: 1190px; flex-direction: column; gap: 16px; padding: 24px 28px 26px; } .gph { margin: 0; text-align: left; } .gph h3 { margin: 0; font-size: 26px; } .gph p { margin: 6px 0 0; font-size: 17px; line-height: 1.4; } .gph .t-label { display: block; color: var(--acc); margin-bottom: 7px; }
+.gtwo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .gway { display: flex; gap: 22px; padding: 18px; background: rgba(14, 17, 21, .55); border: 1px solid var(--line); min-width: 0; } .gway .gface { flex: none; } .gway .gsay { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; min-height: 340px; } .gway .gsay h3 { font-size: 22px; line-height: 1.15; } .gway .gsay .fl { font-size: 16px; margin-top: -4px !important; }
+.gway .gpays > div { flex-direction: column; } .gway .foot .btn { width: 100%; min-width: 0; }
+.glords .gway .gsay { min-height: 262px; }
+
+/* ---------- the draft: three sets, three piles ---------- */
+.rv-sheet.event.gfight.gdraft { width: 1196px; flex-direction: column; gap: 14px; padding: 20px 22px 16px; text-align: left; } .rv-sheet.gdraft > * { margin: 0; }
+.gdh { display: flex; gap: 18px; align-items: center; min-height: 84px; padding-bottom: 14px; border-bottom: 1px solid var(--line); } .gdh .gdt { flex: 1; min-width: 0; } .gdt .t-label { color: var(--acc); } .gdt h3 { margin: 5px 0 4px; font-size: 22px; } .gdt p { margin: 0; font-size: 16.5px; line-height: 1.35; } .gdo { flex: 0 1 auto; max-width: 560px; } .gdo .gives { margin: 0; justify-content: flex-start; }
+.gdr { display: flex; align-items: baseline; gap: 16px; } .gdr h4 { margin: 0; flex: none; font: 600 19px/1.2 'Cinzel', serif; letter-spacing: .06em; text-transform: uppercase; color: var(--title); } .gdr p { margin: 0; font-size: 16.5px; line-height: 1.35; }
+.gsets { display: flex; gap: 14px; align-items: stretch; } .gset, .gpile { display: flex; flex-direction: column; gap: 11px; padding: 14px 12px 13px; background: rgba(14, 17, 21, .55); border: 1px solid var(--line); min-width: 0; } .gset { flex: 1 1 0; } .gset.gtr { flex: 0 0 auto; width: 171px; } .gdraft.beside .gset { padding: 13px 9px 12px; } .gdraft.beside .gsets { gap: 10px; } .gdraft.beside .gset .gduo { gap: 7px; } .gdraft.beside .gset h4 { font-size: 16px; gap: 7px; } .gdraft.beside .gset p { font-size: 15.5px; }
+.gst h4 { margin: 0 0 7px; display: flex; align-items: center; gap: 9px; font: 600 17px/1.2 'Cinzel', serif; letter-spacing: .04em; color: var(--title); } .gst h4 .ic { font-size: 20px; color: var(--acc); flex: none; } .gst .t-label { display: block; min-height: 11px; color: var(--muted); } .gst .t-label .own { color: var(--acc2); } .gst p { margin: 7px 0 0; font-size: 16px; line-height: 1.34; min-height: 2.68em; }
+.gduo { display: flex; gap: 10px; justify-content: flex-start; align-items: flex-start; } .gset .gduo { margin-top: auto; } .gc { display: block; zoom: var(--z); } .gset > .btn, .gset > .gmark { width: 100%; }
+.gmark { display: flex; align-items: center; box-sizing: border-box; min-height: 43px; font: 600 12px/1 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--good); } .gone .gmark { color: var(--muted); } .gset.took, .gpile.took { border-color: var(--good); } .gset.gone, .gpile.gone { opacity: .42; }
+.gpile.shut { flex: 0 0 172px; } .gpile.shut .gst h4 { font-size: 15px; letter-spacing: 0; white-space: nowrap; } .gpile.open { flex: 1 1 auto; border-color: var(--accd); } .gpile .gbtns { display: flex; gap: 10px; margin-top: auto; } .gpile .gbtns .btn { min-width: 170px; } .gknown { display: flex; flex-direction: column; gap: 4px; align-items: stretch; min-width: 0; } .gknown > * { max-width: 100%; box-sizing: border-box; min-width: 0; white-space: normal; letter-spacing: .04em; } .gknown .t-label { margin-bottom: 2px; }
+.rv-sheet.gdraft > .foot { display: flex; justify-content: flex-end; position: static; margin: 0; padding: 0; background: none; }
+/* the cards of a set stand small: under the mouse one is large enough to read */
+.gduo .gc { transition: transform .14s; position: relative; } .gset:not(.gone) .gduo .gc:hover { transform: scale(1.24); z-index: 6; } .gdraft .gset .cardpick { display: flex; gap: 10px; } .gdraft.beside .gset .cardpick { gap: 7px; } .gdraft .gset .cardpick:hover { transform: none; }

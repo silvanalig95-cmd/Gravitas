@@ -298,6 +298,16 @@ What a win brings stands on one sheet: coin and the rest at the top, then the ca
 - A choice with a price, more than 5 cards, or more than 3 pieces of gear keeps its own sheet.
 - It must fit without scrolling at 1366x768 (`sheets.test.js` measures it at 1534x862 and 1366x768).
 
+## The Gauntlet's own sheets (gauntlet-view.js, gauntlet-view.css)
+
+- **Two enemies side by side** (`waysSheet`, and `startSheet` with two lords; `.gtwo`, `.gway`): the picture, the level, the name, the condition, what a win pays, and one button for each. A job stands under both. No key chooses for you
+  on a sheet with two buttons.
+- **The stake** (`stakeBox`; `.graise`): the hardship in red and the prize in green, side by side under what the fight pays, with four marks for the stakes won in a row. "Fight as it is" is the quiet button.
+- **Three sets and three piles** (`draftSheet`; `.gdraft`): what the fight brought stands in one line at the top, the cards under it, a trophy as a last column beside them. One sheet for all of it, and its height stays the same: what you took is marked "In your deck" where it lay, the rest
+  is dimmed, and the sheet closes with the last choice (`S.modal.took` keeps what is needed to draw it). Under the mouse a card of a set is a quarter larger. After a pile of unseen cards the card is shown before the road goes on (`ui.gheld`).
+- `run-view.js` draws the result of every other fight (`.joined`). `modal()` here takes over only where the sheet holds sets or piles.
+- The strip names the shape of the stretch beside its number, with its rule on hover. A short rest is a smaller, dashed mark; a choice of two enemies is a double mark.
+
 ## The law of the land on the map screens (map-view.js, run-view.js)
 
 - **On the map.** The symbol of its law stands before the name of every land (map-view.js, the block "the laws of the lands", which lies

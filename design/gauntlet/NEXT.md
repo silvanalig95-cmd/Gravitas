@@ -1,16 +1,18 @@
-# The Gauntlet: what comes next (a proposal, nothing of it is built)
+# The Gauntlet: what comes next
+
+**Round 1 is built** (30 December): cards of every school, three sets, three piles, kinds of stretch, two ways on, and raise the stake. How each of them works now stands in `GAUNTLET.md`; where it differs from the text below, `GAUNTLET.md` is right. Rounds 2 and 3 (part 5) and the further decisions (part 9) are proposals.
 
 How to make a run more varied, more exciting, and harder to foresee. It rests on two rounds of reading (about 30 games) and on a count of the game's own cards. Pictures of the main ideas, drawn with the game's own styles, lie in `next/`. `GAUNTLET.md` describes the mode as it is today.
 
-## 1. What is missing today
+## 1. What was missing before round 1
 
-The Gauntlet varies its **content** well: enemies, conditions, jobs, keepers. It hardly varies its **structure**.
+The Gauntlet varied its **content** well: enemies, conditions, jobs, keepers. It hardly varied its **structure**.
 
-- Every stretch has the same curve: a fight first, a camp before the lord, the lord last.
-- You never choose between two fights.
-- Nothing outside your character lasts from one stretch to the next, and no event has a sequel.
-- A beaten lord changes numbers, not rules.
-- Cards come one way: 1 of 3, from your two schools and the common cards. That is about 150 of the 615 cards.
+- Every stretch had the same curve: a fight first, a camp before the lord, the lord last.
+- You never chose between two fights.
+- Nothing outside your character lasts from one stretch to the next, and no event has a sequel (still so).
+- A beaten lord changes numbers, not rules (still so).
+- Cards came one way: 1 of 3, from your two schools and the common cards. That is about 150 of the 615 cards.
 
 Other games have been told the same by their players. Hearthstone's Dungeon Run had new bosses and new decks on one unchanging order of steps, and its players called [the format stale](https://us.forums.blizzard.com/en/hearthstone/t/the-dungeon-run-format-is-stale-at-this-point/24458).
 
@@ -31,7 +33,7 @@ The third school that opened after the third lord goes. In its place, every card
 - **Oath and Foul stay apart.** One Foul card played turns every Oath card into a Burden. Today a Sworn Sword is offered the Foul school in 470 of 2,000 choices of a third school, which is a trap and not a choice. This should be mended in the campaign too.
 - **You can still be unlucky.** An offer may hold nothing for you. What the rules above prevent is an offer that looks useful and is not.
 
-`node design/gauntlet/kinship.js` counts from the card data which school brings what and which asks for it. For the ten characters at the start of a run:
+Before it was built, `node design/gauntlet/kinship.js` counted from the card data which school brings what and which asks for it. For the ten characters at the start of a run:
 
 | | Cards |
 |---|---|
@@ -46,7 +48,7 @@ What the same count says about the schools:
 - **The Knife in the Dark** goes with The Terror, A Thousand Cuts, and The Reader. **The Headsman's Trade** goes with The Fencing Loft and The Red Ledger.
 - **The Penitent, The Evil Eye, and The Stone Rite** mostly feed themselves (Litany, Hex, Rites). They have to come as sets.
 
-The count reads the data by its words and is rough. When this is built, every card gets its need written down and checked by hand.
+The count reads the data by its words and is rough. What each card brings and needs is now written down by hand in `play/game/data/kin.js`.
 
 ### 2.2 More ways to win a card
 
@@ -100,7 +102,7 @@ You see what the lord prepares while you are on the road: Guard at the start, mo
 
 | Round | What | Why then |
 |---|---|---|
-| **1** | cards of every school; Three sets; Three piles; Kinds of stretch; Two ways on; Raise the stake | changes every run from the first stretch, and needs little that is new |
+| **1** (built) | cards of every school; Three sets; Three piles; Kinds of stretch; Two ways on; Raise the stake | changes every run from the first stretch, and needs little that is new |
 | **2** | Six on the table; The dear card; What he showed you; The lord makes ready; those you let go return; the rival; The Year; The beginning | needs the escape rework, and enemy wording for more cards: 40 of the 615 have it today |
 | **3** | Things to carry; the bargain; late hardships; the unfinished card; the one who came before | matters in long runs. In the bots' runs the middle one ends around the third stretch, so most runs would not reach these yet |
 
@@ -126,4 +128,39 @@ The second stretch is a Hunt. The lord stands before you at the third step, you 
 
 - Slay the Spire 2 is in Early Access, so its details may have changed.
 - Pages of Griftlands and Inscryption could not be opened. *The unfinished card* and *What he showed you* therefore stand without a source.
-- The shares in 2.1 are a first setting. They have not been played.
+- The shares in 2.1 were a first setting. The ones in use stand in `RULES` of `play/game/draft.js`.
+
+## 9. More decisions with a few choices each
+
+The next step still comes by itself. What the designer likes is a choice of two or three once it is there (30 December): each choice understood at a glance, each with a price, none of them right every time. So every idea here names its choices, what they cost, and what it takes the place of. None of them is built.
+
+**Around a fight**
+
+| Decision | The choices | Takes the place of |
+|---|---|---|
+| **What you take from the dead** | A stronger enemy is slain, and there is time for one thing: the trophy · the gear · the purse, with the coin of two fights | the fixed pay of that enemy |
+| **How you begin** | *Call the enemy out*: the enemy starts with Guard, and pays more coin · *From behind*: the enemy plays 1 card less in round 1, and leaves no trophy · *Walk up*: as always | the sheet before some fights |
+| **Where you stand** | Two grounds, and each holds for both sides. The bridge: nobody plays more than 3 cards a round. The slope: attacks for 2 Effort or more deal 4 more. The reeds: no attack hits in round 1 | a condition on the fight, which you now choose yourself |
+| **Who goes first** | Two enemies stand there and you fight both, one after the other without a rest between them. You say who is first. The second one watches, and starts with Guard | two ordinary fights |
+
+**On the road**
+
+| Decision | The choices | Takes the place of |
+|---|---|---|
+| **One stand stays open** | It rains on the market, and only one of them waits for you: the healer · the smith · the trader | a market |
+| **The guide** | *The short way*: one step fewer, and the next enemy is a stronger one · *The long way*: one more thing by the road, and the lord has more Guard · *Alone*: as it is | a job |
+| **I divide, you choose** | Somebody helped you and wants a share. Cards, coin, and a salve lie in two heaps. You take one, and that person leaves with the other. In later stretches you divide and the other one chooses | three doors |
+| **The wounded man** | *Give him your salve*: you lose Health, and he stands beside you in the fight against the lord · *Take his purse*: coin, and Guilt in your deck · *Walk on* | an event |
+
+**For longer**
+
+| Decision | The choices | Takes the place of |
+|---|---|---|
+| **Which land** | Two stretches to choose from, each with its lord and its shape. The other one is gone | the sheet that begins a stretch, once or twice a run |
+| **What they call you** | After every second lord one of two names, each a small rule for the rest of the run. *The Patient*: a card you keep in your hand costs 1 less the next round, once a round. *The Butcher*: slaying an enemy heals 3, and a broken one pays nothing | a part of the lord's pay |
+| **What you leave behind** | At the gate of a stretch somebody wants a toll: a card of your choice · 4 maximum Health · all your coin. Whoever pays nothing fights the gatekeeper | the first fight of a late stretch |
+| **The bet with the rival** | Before the lord: who gets there with more Health, with fewer Burdens, or with more slain? You name what is counted, and the rival names the stake | a job, once the rival is built (round 2) |
+
+**What to build first.** *What you take from the dead*, *One stand stays open*, and *How you begin*. They need no new kind of screen (the side by side of "Two ways on" carries them), they give nothing on top of what a stretch pays today, and each of them can be read in a few seconds. *Where you stand* is the most interesting one in a fight, and needs the most testing. 
+
+**Limits.** At most one of these in a stretch, beside "Two ways on" and the stake. No choice is offered whose better side is plain from your deck: a healer against a smith is a question at half Health, and none at full Health, so the game looks at your state before it asks.

@@ -56,9 +56,13 @@ function drawN(S, list, n, w) { const out = [], left = list.slice(); while (out.
 const inSchool = (S, K, school) => K.token ? false : K.schools ? K.schools.every(s => S.me.schools.includes(s)) && (!school || school === 'open' || school === 'any' || K.schools.includes(school)) : school === 'any' ? !['bound', 'burden', 'trophy', 'enemy'].includes(K.school) : school && school !== 'open' ? K.school === school : K.school === 'common' || S.me.schools.includes(K.school);
 // `most` on a card: how many copies of it your deck may hold. A card you hold that many of is no longer offered, and a shop that still has one does not sell it to you.
 const fullOf = (S, id) => { const K = Fight.CARDS[id]; return !!K && K.most != null && S.me.deck.filter(c => c.id === id).length >= K.most; };
+// Oath and Foul undo each other: one Foul card played breaks every Oath card. Whichever of the two you have first, by a school of yours or by a card in your deck, keeps the other out of what you are offered.
+const RIVAL = { oath: 'foul', foul: 'oath' }, holds = (S, t) => S.me.schools.includes(t) || S.me.deck.some(c => (Fight.def(c).traits || []).includes(t));
+const undoes = (S, t) => !!RIVAL[t] && !holds(S, t) && holds(S, RIVAL[t]), clashes = (S, K) => (K.traits || []).some(t => undoes(S, t)), openSchools = S => Object.keys(D.schools).filter(id => !S.me.schools.includes(id) && !D.schools[id].closed && !undoes(S, id));
 const PAIR = 3;   // how much more often a card of both your schools comes up: there are few of each pair, and most runs should see one
-function drawCards(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], C = Fight.CARDS, odds = ODDS[band(S)], lift = o.lift || 0;
-  const ids = Object.keys(C).filter(id => { const K = C[id]; return K.type !== 'burden' && !K.bound && !K.enemy && K.tier >= lo && K.tier <= hi && inSchool(S, K, o.school) && (!o.type || K.type === o.type) && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)) && !fullOf(S, id); });
+function drawCards(S, o) { o = o || {}; if (S.g && ALSO.draw) { const l = ALSO.draw(S, o); if (l) return l; }   // the Gauntlet has a draft of its own (draft.js)
+  const [lo, hi] = o.tier || [0, 2], C = Fight.CARDS, odds = ODDS[band(S)], lift = o.lift || 0;
+  const ids = Object.keys(C).filter(id => { const K = C[id]; return K.type !== 'burden' && !K.bound && !K.enemy && K.tier >= lo && K.tier <= hi && inSchool(S, K, o.school) && !clashes(S, K) && (!o.type || K.type === o.type) && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)) && !fullOf(S, id); });
   return drawN(S, ids, o.n || 3, id => Math.max(.5, odds[Math.min(4, C[id].tier + lift)] || 0) * (C[id].schools ? PAIR : C[id].school === 'common' ? .6 : 1)).map(id => ({ id })); }
 function drawGear(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], odds = ODDS[band(S)], worn = Object.values(S.me.gear);
   if (S.g) worn.push(...(D.mapOnly || []));   // gauntlet: gear that does something only on the map is not offered in a run without one
@@ -72,7 +76,8 @@ function heal(S, n, out) { const m = S.me; if (S.carry.noHeal) { out.push({ say:
 function equip(S, id, out) { const m = S.me, G = D.gear[id]; if (!G) return; const old = stow(S, G); m.gear[G.slot] = id; refresh(S); out.push({ k: 'gear', id }); if (old && old !== id) out.push({ k: 'dropped', id: old }); swapped(S, id, old, out); return old; }
 function mend(S, id, n, out) { const m = S.me; let left = n === 'all' ? 99 : n || 1, done = 0; for (let i = m.deck.length - 1; i >= 0 && left > 0; i--) { const c = m.deck[i]; if (Fight.def(c).type === 'burden' && !c.bound && !c.errand && (id === 'any' || c.id === id)) { out.push({ k: 'mended', id: c.id }); m.deck.splice(i, 1); left--; done++; } } return done; }
 // A mode of its own (gauntlet.js) adds here what only it knows: effects by their word, and what it does when a fight is over
-const ALSO = { fx: {}, after: [], spare: [] };
+// draw: which cards are offered · ways { [way]: (S, pays, trophy) lays the card reward of a fight in another way } · sheets { [kind]: (S, j) answers a sheet of its own that can stand under a result }
+const ALSO = { fx: {}, after: [], spare: [], draw: null, ways: {}, sheets: {} };
 function apply(S, fx, out) { const m = S.me; out = out || [];
   for (const e of fx || []) { if (S.over) return out; const [k, a, b, c, d] = e;
     switch (k) {
@@ -97,7 +102,7 @@ function apply(S, fx, out) { const m = S.me; out = out || [];
       case 'unfollow': if (!coLeaves(S, a, out)) break; m.followers = m.followers.filter(f => f !== a); refresh(S); out.push({ k: 'left', id: a }); break;
       case 'trait': if (D.traits[a] && !m.traits.includes(a)) { m.traits.push(a); refresh(S); out.push({ k: 'trait', id: a }); } break;
       case 'untrait': if (m.traits.includes(a)) { m.traits = m.traits.filter(t => t !== a); refresh(S); out.push({ k: 'untrait', id: a }); } break;
-      case 'school': { const ids = shuffle(S, Object.keys(D.schools).filter(id => !m.schools.includes(id) && !D.schools[id].closed)).slice(0, 3); if (ids.length) push(S, { kind: 'event', title: 'A new school', text: 'Choose 1 school. From now on its cards are among the cards you are offered.', options: ids.map(id => ({ label: D.schools[id].name, hint: D.schools[id].line, fx: [['open', id]] })) }); break; }
+      case 'school': { const ids = shuffle(S, openSchools(S)).slice(0, 3); if (ids.length) push(S, { kind: 'event', title: 'A new school', text: S.g ? 'Choose 1 school. From now on you are offered its cards as often as those of your own schools.' : 'Choose 1 school. From now on its cards are among the cards you are offered.', options: ids.map(id => ({ label: D.schools[id].name, hint: D.schools[id].line, fx: [['open', id]] })) }); break; }
       case 'open': if (!m.schools.includes(a)) { m.schools.push(a); out.push({ k: 'school', id: a }); } break;
       case 'fight': { const { of, ...o } = b || {}, l = a === 'local' && of ? of.filter(f => Fight.FOES[f]) : []; S.pending = { foe: l.length ? pick(S, l) : a, o }; break; }   // `of`: who can come, where the event says so
       case 'chance': apply(S, rand(S) < a ? b : c, out); break;
@@ -150,7 +155,7 @@ function settle(S, fx, flat, again, note) { const out = [];
     else if (k === 'test') out.push([k, a, b, settle(S, c, flat, again, note), settle(S, d, flat, again, note)]);
     else if (k === 'pick' && flat) { const o = a[choice(S, a)]; if (!o) continue; if (o.foul && note) note.foul = true; if (o.text) out.push(['say', o.text]); out.push(...settle(S, o.fx, flat, again, note)); }
     else if (k === 'pick') out.push([k, a.map(o => Object.assign({}, o, { fx: settle(S, o.fx, flat, again, note) }))].concat(b ? [b] : []));
-    else if (k === 'school' && flat) { const ids = Object.keys(D.schools).filter(id => !S.me.schools.includes(id) && !D.schools[id].closed); if (ids.length) out.push(['open', pick(S, ids)]); }
+    else if (k === 'school' && flat) { const ids = openSchools(S); if (ids.length) out.push(['open', pick(S, ids)]); }
     else out.push(e); }
   return out; }
 // A further choice that is open in name only: every option of it that asks for something asks for what the character lacks.
@@ -197,10 +202,11 @@ function tidy(S) { if (!S || S.over) return S; if (S.map) errandKeys(S); doorsOf
 //   unknown   { id }                                                  an effect this function does not know. There must be none: run.test.js checks
 // With veil (what is behind a closed door) the kinds and the sizes are told and the names are not: a card keeps its rarity (tier) and loses its id,
 // a choice of cards is { n, tiers }, gear likewise, a follower and a trait are not named, and a fight does not name the enemy or its rules.
+const SCHOOLED = S => S.g ? 'From now on you are offered its cards as often as those of your own schools.' : 'From now on its cards are among the cards you are offered.';
 const TERM_WORDS = { allyHits: n => `While you have half your Health or more, an ally deals ${n} damage to the enemy at the end of each round.`, extraHit: n => `Each attack of the enemy deals ${n} more damage.`, extraBody: n => `The enemy has ${n} more Health.`,
   foresee: n => `You see the cards the enemy will play in the next ${plural(n, 'round')}.`, hidden: () => 'You do not see the enemy’s cards until they are played.', noYield: () => 'You cannot yield.', noBreak: () => 'The enemy does not break.',
   hex: n => `The enemy starts the fight with ${n} Hex.`, fear: n => `The enemy starts the fight with ${n} Fear.`, guard: n => `You start the fight with ${n} Guard.`, foeGuard: n => `The enemy starts the fight with ${n} Guard.`, foeHeal: n => `While the enemy has more than half its Health, the enemy heals ${n} Health each round.`,
-  maxPlays: n => `You may play no more than ${plural(n, 'card')} a round.`, roundGuard: n => `You begin every round with ${n} Guard.`, hand: n => `You draw ${plural(n, 'card')} a round.`, idle: n => `The enemy plays no card in the first ${plural(n, 'round')}.`, leaveAfter: n => `The enemy withdraws after round ${n}.`, breakMore: n => `The enemy’s breaking point is ${n} Health higher.`, curseHeals: n => `Each curse card you play heals the enemy ${n} Health.` };
+  maxPlays: n => `You may play no more than ${plural(n, 'card')} a round.`, roundGuard: n => `You begin every round with ${n} Guard.`, hand: n => `You draw ${plural(n, 'card')} a round.`, idle: n => `The enemy plays no card in the first ${plural(n, 'round')}.`, leaveAfter: n => `The enemy withdraws after round ${n}.`, wounds: n => `The enemy starts the fight with ${n} less Health.`, breakMore: n => `The enemy’s breaking point is ${n} Health higher.`, curseHeals: n => `Each curse card you play heals the enemy ${n} Health.` };
 // something that holds later in the run, by the name an effect ['carry', id] gives it
 const CARRY = { noGate: 'The next enemy that bars your way lets you pass.', gateIdle: 'The enemy in your next fight plays no card in round 1.', noHeal: 'You cannot be healed until you have won your next fight.', noDread: 'No Dread is added to your deck until you have left the next land you enter.' };
 const carryWords = (S, id) => CARRY[id];
@@ -238,8 +244,8 @@ function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id 
         case 'unfollow': l.push(it(k, `${(D.followers[a] || { name: a }).name} leaves you for good.`, { id: a, bad: true })); break;
         case 'trait': { const G = D.traits[a]; if (G) l.push(veil ? it(k, 'You gain a trait.') : it(k, `You gain the trait ${G.name}.`, { id: a })); break; }
         case 'untrait': l.push(it(k, `You lose the trait ${(D.traits[a] || { name: a }).name}.`, { id: a })); break;
-        case 'school': l.push(it('schools', 'Choose 1 of 3 schools. From now on its cards are among the cards you are offered.')); break;
-        case 'open': l.push(veil ? it('school', 'A new school opens to you. From now on its cards are among the cards you are offered.') : it('school', `The school ${(D.schools[a] || { name: a }).name} opens to you. From now on its cards are among the cards you are offered.`, { id: a })); break;
+        case 'school': l.push(it('schools', 'Choose 1 of 3 schools. ' + SCHOOLED(S))); break;
+        case 'open': l.push(veil ? it('school', 'A new school opens to you. ' + SCHOOLED(S)) : it('school', `The school ${(D.schools[a] || { name: a }).name} opens to you. ${SCHOOLED(S)}`, { id: a })); break;
         case 'fight': { const L = law(S), o2 = b || {}, lvl = o2.lvl || 0; let foe = a === 'local' ? null : a; if (L.foe) foe = L.foe(S, { type: 'fight' }, foe); if (foe && !Fight.FOES[foe]) foe = null;
           const up = lvl > 0 ? ` The enemy is ${plural(lvl, 'level')} stronger than the others here.` : '', rules = Object.keys(o2.terms || {}).map(t => TERM_WORDS[t] && o2.terms[t] != null && o2.terms[t] !== false ? TERM_WORDS[t](o2.terms[t]) : null).filter(Boolean);
           if (!foe && L.empty) l.push(it(k, 'Nobody is left here to fight.', { foe: null, none: true, lvl: 0, rules: [], win: [] }));
@@ -312,17 +318,18 @@ function pickCard(S, i) { const X = S.modal, m = S.me; if (!X || X.kind !== 'dec
   const c = m.deck[i]; if (!c || !eligible(S, c)) return false;
   if (X.why === 'upgrade') { c.up = true; out.push({ k: 'upgraded', id: c.id }); } else if (X.why === 'hold') { c.hold = true; out.push({ k: 'held', id: c.id }); } else { m.deck.splice(i, 1); out.push({ k: 'lost', id: c.id, up: !!c.up }); }
   S.picked = { id: c.id, up: !!c.up }; X.n--; S.note = out; S.last = { sheet: 'deck', why: X.why, id: c.id }; if (X.n > 0 && m.deck.some(c => eligible(S, c))) return true; if (X.then) apply(S, X.then, out); if (!S.over) advance(S); return true; }
-function takeCard(S, j) { const X = S.modal; if (!X || X.kind !== 'cards') return false; S.last = { sheet: 'cards', id: j != null && X.cards[j] ? X.cards[j].id : null }; if (j != null) { const c = X.cards[j]; if (!c) return false; if (X.price && S.me.coin < X.price) return false; S.me.deck.push({ id: c.id, up: c.up || undefined }); S.stats.cards++; S.note = [{ k: 'card', id: c.id, up: !!c.up }]; if (X.then) apply(S, X.then, S.note); } advance(S); return true; }
+function takeCard(S, j) { const X = S.modal; if (!X || X.kind !== 'cards') return false; S.last = { sheet: 'cards', id: j != null && X.cards[j] ? X.cards[j].id : null }; if (j != null) { const c = X.cards[j]; if (!c) return false; if (X.price && S.me.coin < X.price) return false; S.me.deck.push({ id: c.id, up: c.up || undefined }); S.stats.cards++; S.note = [{ k: 'card', id: c.id, up: !!c.up }]; if (X.then) apply(S, X.then, S.note);
+    if (X.left > 1) { X.left--; X.cards.splice(j, 1); X.cards = X.cards.filter(k => !fullOf(S, k.id) && !clashes(S, Fight.CARDS[k.id])); if (X.cards.length) return true; } } advance(S); return true; }   // `left`: how many of them you may take
 function takeGear(S, j) { const X = S.modal; if (!X || X.kind !== 'gear') return false; S.last = { sheet: 'gear', id: j != null && X.ids[j] ? X.ids[j] : null }; if (j != null) { if (!X.ids[j]) return false; S.note = []; equip(S, X.ids[j], S.note); X.ids.splice(j, 1); X.left = (X.left || 1) - 1; if (X.left > 0 && X.ids.length) return true; } advance(S); return true; }
 
 // ---- a result, and the choices that follow it at once ----
 // Run.choices(S): the choices of cards and of gear that stand under the result shown now, on the same sheet: the next one of each kind in the
 // queue (past a card to pick or a second result, but not past a place or an event). Run.answer(S, q, j) takes the j-th thing of the q-th of them (j null: nothing of it). What you take is added to what the result
 // says, and the sheet stays until every choice on it is answered. In the rules they remain sheets of their own, so a run can be saved in between.
-const underResult = N => !!N && ((N.kind === 'cards' && !N.price && N.cards.length > 0 && N.cards.length <= 5) || (N.kind === 'gear' && N.ids.length > 0 && N.ids.length <= 3));
+const underResult = N => !!N && ((N.kind === 'cards' && !N.price && N.cards.length > 0 && N.cards.length <= 5) || (N.kind === 'gear' && N.ids.length > 0 && N.ids.length <= 3) || !!ALSO.sheets[N.kind]);
 function choices(S) { const M = S && S.modal, out = []; if (!M || M.kind !== 'result' || S.pending || S.over) return out; for (const N of S.queue) { if (underResult(N)) { if (!out.some(x => x.kind === N.kind)) out.push(N); } else if (N.kind !== 'deck' && N.kind !== 'result') break; } return out; }
 function answer(S, q, j) { const N = choices(S)[q], M = S && S.modal; if (!N) return false; const at = S.queue.indexOf(N);
-  S.queue.splice(at, 1); S.queue.unshift(M); S.modal = N; if (j != null) S.note = []; const ok = (N.kind === 'cards' ? takeCard : takeGear)(S, j);
+  S.queue.splice(at, 1); S.queue.unshift(M); S.modal = N; if (j != null) S.note = []; const ok = (N.kind === 'cards' ? takeCard : N.kind === 'gear' ? takeGear : ALSO.sheets[N.kind])(S, j);
   if (S.modal === N) { S.queue.shift(); S.modal = M; S.queue.splice(at, 0, N); if (!ok) return false; }   // refused, or more may be taken from it
   if (j != null) M.out = (M.out || []).concat(S.note || []);
   for (const X of S.queue) if (X.kind === 'cards' && underResult(X)) X.cards = X.cards.filter(c => !fullOf(S, c.id)); S.queue = S.queue.filter(X => X.kind !== 'cards' || X.cards.length);   // the card just taken may have been offered again
@@ -378,11 +385,11 @@ function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; cons
     // Coin the enemy took comes back only from a slain enemy.
     const back = how === 'slain' ? f.took || 0 : 0; if (f.took) out.push({ say: back ? `You take back the ${f.took} coin the enemy took from you.` : `The enemy keeps the ${f.took} coin it took from you.` });
     if (pay + back) apply(S, [['coin', pay + back]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
-    if ((L.pays !== false || boss) && c.kind !== 'camp' && (!spared || SPARE.cards)) { const P = c.pays || null, cards = P && !P.cards ? [] : drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && st.trophy.shown && st.trophy.leaves ? [{ id: K.trophy, trophy: true }] : [];
+    if ((L.pays !== false || boss) && c.kind !== 'camp' && (!spared || SPARE.cards)) { const P = c.pays || null, way = P && P.cards && P.way ? ALSO.ways[P.way] : null, cards = way || (P && !P.cards) ? [] : drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && st.trophy.shown && st.trophy.leaves ? [{ id: K.trophy, trophy: true }] : [];
       if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run
-      if (cards.length + tr.length) push(S, { kind: 'cards', title: boss ? 'What the lord leaves' : 'Spoils', cards: cards.concat(tr) }); }
-    if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays && c.pays.gear ? c.pays.gear : { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0)) apply(S, [['school']], out); if (S.map) lordFalls(S); }
-    else if (c.pays && c.pays.gear) push(S, { kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays.gear) }); }
+      if (way) way(S, P); if (cards.length + tr.length) push(S, Object.assign({ kind: 'cards', title: way ? 'A trophy' : boss ? 'What the lord leaves' : 'Spoils', cards: cards.concat(tr) }, !way && P && P.cards && P.cards.take > 1 ? { left: P.cards.take } : null)); }
+    if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays && c.pays.gear ? c.pays.gear : { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (!S.g && (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0))) apply(S, [['school']], out); if (S.map) lordFalls(S); }
+    else if (c.pays && c.pays.gear) push(S, Object.assign({ kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays.gear) }, c.pays.gear.take > 1 ? { left: c.pays.gear.take } : null)); }
   if (c.errand != null && S.map) { if (won(how)) keepErrand(S, c.errand); else breakErrand(S, c.errand, how === 'yield' ? 'yield' : 'left', out); }   // a hunt: kept by a win, broken by any other end
   if (L.after) L.after(S, F, how, c, out); coAfter(S, F, how, c, out); for (const f of ALSO.after) f(S, F, how, c, out); if (S.over) return true;
   const first = Object.assign({ kind: 'result', title, text, how, who: K.fig || null, foe: f.id, out }, c.spared ? { spared: true } : null); if (S.modal) { S.queue.unshift(S.modal); S.modal = first; } else S.modal = first; return true; }
@@ -1160,7 +1167,7 @@ function companyNote(S, id) { const G = D.followers[id] || D.gear[id], me = ((S.
   return l.filter(Boolean).join('\n'); }
 const company = { ROUGH, MULE, things, note: companyNote, shift: priceShift, loseGear };
 
-const api = { choices, answer, PURSE, SPARE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
+const api = { choices, answer, clashes, fullOf, ODDS, weighted, push, PURSE, SPARE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
   // the run on the map
   GROWTH, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campPlan, campOff, visit, visitOff, shop, know, sight, strength, levelOf, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), lordsKnown, dealt: (S, id) => dealt(S, worldOf(S).sites[id]), growth, lawWords, carryWords, jump,
   // errands and favour
