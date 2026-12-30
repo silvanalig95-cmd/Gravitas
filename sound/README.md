@@ -14,7 +14,7 @@ The sounds are made on your own computer: ComfyUI makes them, and you choose the
 |---|---|---|---|
 | [stable_audio_3_medium.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_medium.safetensors?download=true) | 9.2 GB | effects, ambience, music | `ComfyUI\models\checkpoints` |
 | [t5gemma_b_b_ul2.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/text_encoders/t5gemma_b_b_ul2.safetensors?download=true) | 1.2 GB | effects, ambience, music | `ComfyUI\models\text_encoders` |
-| [ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors?download=true) | 6.9 GB | what is sung | `ComfyUI\models\checkpoints` |
+| [ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors?download=true) | 6.9 GB | what is sung, and some pieces without voices | `ComfyUI\models\checkpoints` |
 
 3. **Start ComfyUI** and wait until its page is open. No workflow has to be loaded there.
 
@@ -24,13 +24,25 @@ sound effects in [its makers' report](https://arxiv.org/html/2605.17991). Takes 
 
 ## Making and choosing
 
-- Every sound has two or more **directions**: different ideas of the same sound, each with words of its own. A piece of music has three to six, some of them
-  sung.
+- Every sound has two or more **directions**: different ideas of the same sound, each with words of its own. A piece of music has five to nine:
+  some are sung, and two of each (**Played: …**) are made without voices by the model that sings, to be compared with those of Stable Audio.
 - **Make the trial** makes 20 sounds of every kind in all their directions. Nothing is made twice, and the Studio can be closed at any time.
 - Listen, and press **Use this** at every take you like, in as many directions as you like. The game plays them by turns, in a mixed order and never
   the same one twice in a row. Ambience and music go over into another of their takes when one ends.
 - **Two more takes** of a direction, **Change the words**, or **A direction of your own**, when none is good.
 - Sync with GitHub Desktop. Only the takes in use are uploaded (`sound\picked`), not the others (`sound\incoming`).
+
+## Listening on another computer
+
+A remote desktop squeezes the sound, so a take cannot be judged through it. The takes are plain files. To hear and choose them elsewhere:
+
+1. On the computer that makes them, copy the whole folder `sound\incoming` (TeamViewer: **Files & Extras**, **Open file transfer**).
+2. Put it into the folder `sound` of the synced repository on the other computer.
+3. Start the Studio there and open **Sounds**. ComfyUI is not needed for listening and choosing.
+4. Press **Use this** at what you like, and push with GitHub Desktop. Sync the first computer, and it knows the choice.
+
+Make sounds on one computer only: the numbers of the takes are given there. For more takes copy the folder again and let it replace the files.
+Without the repository the files can be played by themselves; `sword__3.flac` is take 3 of the sound `sword`.
 
 ## What makes a sound heavy
 
