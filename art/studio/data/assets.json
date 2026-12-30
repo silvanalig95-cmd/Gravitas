@@ -1996,52 +1996,48 @@
    }
   },
   {
-   "id": "enemy/boar",
+   "id": "enemy/kinsman",
    "class": "figure",
    "group": "enemies",
-   "name": "The Boar",
+   "name": "The Kinsman",
    "facts": {
-    "line": "It was rooting for acorns. You are standing on them.",
+    "line": "You would not know the face. He knows yours.",
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Above half Health the enemy is slow: Tusk deals 6 damage, and Hackles Up gives 5 Guard and deals 3. At half Health or less the enemy plays The Wounded Charge in every round, which deals 13 damage.",
+    "habit": "For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy you let go after it broke counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.",
     "where": [],
     "cards": []
    }
   },
   {
-   "id": "enemy/crows",
+   "id": "enemy/lampreys",
    "class": "figure",
    "group": "enemies",
-   "name": "The Carrion Birds",
+   "name": "The Lampreys",
    "facts": {
-    "line": "They have eaten well since Hoar Field, and are not particular about the order of things.",
+    "line": "Blind, and as long as your arm. The flooded levels are full of them.",
     "role": "ordinary",
     "several": true,
     "natures": [],
-    "habit": "Peck deals 2 damage, and 1 more for each 3 Health you are missing. While you are near full Health the enemy can hardly hurt you. After a round in which you lost Health, the enemy plays Eyes First.",
+    "habit": "Latch On gives you 2 Bleed. Each attack card you play costs you Health equal to your Bleed, and then your Bleed is halved. Drink deals 2 more damage for each Bleed still on you.",
     "where": [],
-    "cards": [
-     "Peck",
-     "Rise in a Cloud",
-     "Eyes First"
-    ]
+    "cards": []
    }
   },
   {
-   "id": "enemy/icebound",
+   "id": "enemy/weirthing",
    "class": "figure",
    "group": "enemies",
-   "name": "The Ice-Bound",
+   "name": "The Thing in the Weir",
    "facts": {
-    "line": "He sat down to rest on the Winter Road. He has had his rest.",
-    "role": "ordinary",
+    "line": "The eel-men stopped clearing that weir the year the baskets came up full of hair.",
+    "role": "gatekeeper",
     "several": false,
     "natures": [
-     "dead"
+     "fearless"
     ],
-    "habit": "The Cold Gets In takes 2 Health from you for each card still in your hand when the round ends, up to 6, and Guard does not block that loss. Frozen Grip makes you Winded, so that you can play less in the round of The Cold Gets In.",
+    "habit": "It Drinks deals 14 damage. If that attack takes any Health from you, the enemy heals 6 Health. If that attack takes none, the enemy loses 4 Health. Coils gives the enemy 8 Guard and adds a Fen-Water to your deck for this fight.",
     "where": [],
     "cards": []
    }
@@ -2062,58 +2058,6 @@
    }
   },
   {
-   "id": "enemy/sineater",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Sin-Eater",
-   "facts": {
-    "line": "In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [],
-    "habit": "I Take It on Me deals 3 more damage for each Burden in your hand when the round ends, and heals the enemy 2 Health for each. A Wound counts. He Names Your Dead and Corpse-Bread add Dread to your deck for this fight.",
-    "where": [],
-    "cards": [
-     "Corpse-Bread",
-     "Strike",
-     "Brace",
-     "He Names Your Dead"
-    ]
-   }
-  },
-  {
-   "id": "enemy/kinsman",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Kinsman",
-   "facts": {
-    "line": "You would not know the face. He knows yours.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [],
-    "habit": "For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy you let go after it broke counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.",
-    "where": [],
-    "cards": []
-   }
-  },
-  {
-   "id": "enemy/canonsman",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Canon’s Man",
-   "facts": {
-    "line": "Canon Ulvan asks everything twice. So does the man he sends.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [
-     "serves"
-    ],
-    "habit": "The enemy asks in pairs of rounds. Asked Once is a Wind-up for Asked Again. Asked Again deals 7 damage. If you attack in 1 of those 2 rounds and not in the other, Asked Again deals 14 and adds a Doubt to your deck for this fight.",
-    "where": [],
-    "cards": []
-   }
-  },
-  {
    "id": "enemy/summoner",
    "class": "figure",
    "group": "enemies",
@@ -2128,77 +2072,6 @@
     "habit": "Entered Against You deals 1 more damage for each Hex and Fear on the enemy, up to 10 more. Hex on an enemy stays for the whole fight, so that number only grows.",
     "where": [],
     "cards": []
-   }
-  },
-  {
-   "id": "enemy/leper",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Leper",
-   "facts": {
-    "line": "He rings the bell so that you can keep away. Most do.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [],
-    "habit": "While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy is broken and you win the fight. After a round in which the enemy lost Health, the enemy plays The Touch.",
-    "where": [],
-    "cards": []
-   }
-  },
-  {
-   "id": "enemy/ratking",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Rat King",
-   "facts": {
-    "line": "Thirty rats grown together at the tails. It has learned to walk one way.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [
-     "fearless"
-    ],
-    "habit": "The fight gets worse the longer it lasts. Again and again the enemy plays More Come Up: the first time, the enemy plays 1 more card each round for the rest of the fight, and each later time every attack of the enemy deals 1 more damage.",
-    "where": [],
-    "cards": [
-     "A Hundred Teeth",
-     "Over Your Boots",
-     "The Squeal"
-    ]
-   }
-  },
-  {
-   "id": "enemy/lampreys",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Lampreys",
-   "facts": {
-    "line": "Blind, and as long as your arm. The flooded levels are full of them.",
-    "role": "ordinary",
-    "several": true,
-    "natures": [],
-    "habit": "Latch On gives you 2 Bleed. Each attack card you play costs you Health equal to your Bleed, and then your Bleed is halved. Drink deals 2 more damage for each Bleed still on you.",
-    "where": [],
-    "cards": []
-   }
-  },
-  {
-   "id": "enemy/falsepilgrim",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The False Pilgrim",
-   "facts": {
-    "line": "The cockle shell is real. He took it off a pilgrim.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [],
-    "habit": "The enemy begs and takes a little coin, and most of the enemy’s cards are weak. One card is not on the list of the enemy’s cards until the enemy has played it: The Knife Under the Cloak deals 10 damage, and 16 if you have no Guard.",
-    "where": [],
-    "cards": [
-     "The Knife Under the Cloak",
-     "Brace",
-     "Pilgrim’s Staff",
-     "Jostle"
-    ]
    }
   },
   {
@@ -2266,20 +2139,147 @@
    }
   },
   {
-   "id": "enemy/weirthing",
+   "id": "enemy/boar",
    "class": "figure",
    "group": "enemies",
-   "name": "The Thing in the Weir",
+   "name": "The Boar",
    "facts": {
-    "line": "The eel-men stopped clearing that weir the year the baskets came up full of hair.",
-    "role": "gatekeeper",
+    "line": "It was rooting for acorns. You are standing on them.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Above half Health the enemy is slow: Tusk deals 6 damage, and Hackles Up gives 5 Guard and deals 3. At half Health or less the enemy plays The Wounded Charge in every round, which deals 13 damage.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/crows",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Carrion Birds",
+   "facts": {
+    "line": "They have eaten well since Hoar Field, and are not particular about the order of things.",
+    "role": "ordinary",
+    "several": true,
+    "natures": [],
+    "habit": "Peck deals 2 damage, and 1 more for each 3 Health you are missing. While you are near full Health the enemy can hardly hurt you. After a round in which you lost Health, the enemy plays Eyes First.",
+    "where": [],
+    "cards": [
+     "Peck",
+     "Rise in a Cloud",
+     "Eyes First"
+    ]
+   }
+  },
+  {
+   "id": "enemy/icebound",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Ice-Bound",
+   "facts": {
+    "line": "He sat down to rest on the Winter Road. He has had his rest.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "dead"
+    ],
+    "habit": "The Cold Gets In takes 2 Health from you for each card still in your hand when the round ends, up to 6, and Guard does not block that loss. Frozen Grip makes you Winded, so that you can play less in the round of The Cold Gets In.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/sineater",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Sin-Eater",
+   "facts": {
+    "line": "In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "I Take It on Me deals 3 more damage for each Burden in your hand when the round ends, and heals the enemy 2 Health for each. A Wound counts. He Names Your Dead and Corpse-Bread add Dread to your deck for this fight.",
+    "where": [],
+    "cards": [
+     "Corpse-Bread",
+     "Strike",
+     "Brace",
+     "He Names Your Dead"
+    ]
+   }
+  },
+  {
+   "id": "enemy/canonsman",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Canon’s Man",
+   "facts": {
+    "line": "Canon Ulvan asks everything twice. So does the man he sends.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "serves"
+    ],
+    "habit": "The enemy asks in pairs of rounds. Asked Once is a Wind-up for Asked Again. Asked Again deals 7 damage. If you attack in 1 of those 2 rounds and not in the other, Asked Again deals 14 and adds a Doubt to your deck for this fight.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/leper",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Leper",
+   "facts": {
+    "line": "He rings the bell so that you can keep away. Most do.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy is broken and you win the fight. After a round in which the enemy lost Health, the enemy plays The Touch.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/ratking",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Rat King",
+   "facts": {
+    "line": "Thirty rats grown together at the tails. It has learned to walk one way.",
+    "role": "ordinary",
     "several": false,
     "natures": [
      "fearless"
     ],
-    "habit": "It Drinks deals 14 damage. If that attack takes any Health from you, the enemy heals 6 Health. If that attack takes none, the enemy loses 4 Health. Coils gives the enemy 8 Guard and adds a Fen-Water to your deck for this fight.",
+    "habit": "The fight gets worse the longer it lasts. Again and again the enemy plays More Come Up: the first time, the enemy plays 1 more card each round for the rest of the fight, and each later time every attack of the enemy deals 1 more damage.",
     "where": [],
-    "cards": []
+    "cards": [
+     "A Hundred Teeth",
+     "Over Your Boots",
+     "The Squeal"
+    ]
+   }
+  },
+  {
+   "id": "enemy/falsepilgrim",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The False Pilgrim",
+   "facts": {
+    "line": "The cockle shell is real. He took it off a pilgrim.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy begs and takes a little coin, and most of the enemy’s cards are weak. One card is not on the list of the enemy’s cards until the enemy has played it: The Knife Under the Cloak deals 10 damage, and 16 if you have no Guard.",
+    "where": [],
+    "cards": [
+     "The Knife Under the Cloak",
+     "Brace",
+     "Pilgrim’s Staff",
+     "Jostle"
+    ]
    }
   },
   {
@@ -20463,6 +20463,34 @@
    }
   },
   {
+   "id": "figure/keeper-barrow-digger",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Barrow-Digger",
+   "facts": {
+    "line": "He is always the first to a field, once it is quiet.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Cheap, and tied shut: his bundles hold gear of any rarity up to Rare, and now and then what clings to it. He takes a Dread off you for coin, since he sleeps well.",
+    "wants": "Takes coin.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-packwoman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Packwoman",
+   "facts": {
+    "line": "She has nothing with her worth having. She can get it.",
+    "trade": "A trader",
+    "is": "a woman",
+    "twist": "You pay now, and it finds you later: better wares than the place could have, 2 or 3 won fights from now.",
+    "wants": "Takes coin.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
    "id": "figure/keeper-fencing-master",
    "class": "person",
    "group": "keepers",
@@ -20529,6 +20557,34 @@
     "is": "a woman",
     "twist": "She teaches for coin. Or stand a round with her: a test of Might, with coin and a lesson if you pass and Health if you fail.",
     "wants": "Takes coin.",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/keeper-juggler",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Juggler",
+   "facts": {
+    "line": "She has your purse in her hand while she explains how it is done.",
+    "trade": "A trainer",
+    "is": "a woman",
+    "twist": "She deals in tricks: a trick card of hers for any card of yours. For coin she teaches you to watch the other hand.",
+    "wants": "Takes a card for a trick.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-headsman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Old Headsman",
+   "facts": {
+    "line": "Thirty years, and never a second stroke. He would rather have been a cooper.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "He teaches the one stroke. Attack cards are upgraded for Nerve or for a Dread in your deck. A cooper’s work he does for coin.",
+    "wants": "He teaches for Nerve, not for coin.",
     "standIn": "figure/bruiser"
    }
   },
@@ -20600,6 +20656,240 @@
     "twist": "No coin. He takes a card off you, or shows you how to hold one, and each costs a point of Nerve to sit through.",
     "wants": "Takes no coin. His talk costs Nerve.",
     "standIn": "figure/wildman"
+   }
+  },
+  {
+   "id": "figure/keeper-well-keeper",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Well-Keeper",
+   "facts": {
+    "line": "Throw it in. The water has never minded, and it has never promised.",
+    "trade": "A shrine",
+    "is": "a woman",
+    "twist": "Everything for a third of the price, and it works half of the time. You may try as often as you have coin.",
+    "wants": "Takes coin.",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/keeper-fossor",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fossor",
+   "facts": {
+    "line": "He digs them ahead of time now. It saves waiting.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "What he buries stays down: 2 cards at once for less than two graves. Or he digs yours ahead, and you live a little differently afterwards.",
+    "wants": "Takes coin.",
+    "standIn": "figure/charcoal-burner"
+   }
+  },
+  {
+   "id": "figure/keeper-stone-wife",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Stone-Wife",
+   "facts": {
+    "line": "She feeds the stone. She does not say what it eats when nobody comes.",
+    "trade": "A shrine",
+    "is": "a woman",
+    "twist": "No coin. A card goes into the ground and an older one comes out: cards of the Stone Rite, better the more you give.",
+    "wants": "The stone takes a card, never coin.",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/asker-carter",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Carter",
+   "facts": {
+    "line": "He had a brother until Tuesday. He is not asking for money back.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/levy-spearman"
+   }
+  },
+  {
+   "id": "figure/asker-steward",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Steward",
+   "facts": {
+    "line": "He writes down what you promise, and the hour you promised it.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/asker-dicer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Dicer",
+   "facts": {
+    "line": "A purse in each hand. She asks which of them you are.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/cutpurse"
+   }
+  },
+  {
+   "id": "figure/asker-lender",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Lender",
+   "facts": {
+    "line": "He is not worried about the money. He knows where you are going.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/asker-carrier",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Carrier",
+   "facts": {
+    "line": "The lid is nailed down. He would rather you did not put your ear to it.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/ferryman"
+   }
+  },
+  {
+   "id": "figure/asker-goatherd",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Goatherd",
+   "facts": {
+    "line": "Her son took the lord’s coat in the spring. She wants the boy. They can keep the coat.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/asker-friar",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Friar",
+   "facts": {
+    "line": "He does not ask what you have done. He asks how much of it you can carry.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/asker-captain",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Captain",
+   "facts": {
+    "line": "He needs the road open by morning, and has eleven men left to open it with.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/asker-fencer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fencing-Mistress",
+   "facts": {
+    "line": "She watches your feet the whole time you talk.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/duelist"
+   }
+  },
+  {
+   "id": "figure/asker-anatomist",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Anatomist",
+   "facts": {
+    "line": "He pays for them whole. He is particular about the hands.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/plague-doctor"
+   }
+  },
+  {
+   "id": "figure/asker-singer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Singer",
+   "facts": {
+    "line": "She needs an ending, and she has seen how the others went.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/asker-envoy",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Envoy",
+   "facts": {
+    "line": "A seal, a clean collar, and nobody with him who can fight.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/asker-snarer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Snarer",
+   "facts": {
+    "line": "She can show you where to stand. What you do there is your own affair.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/asker-bannerman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bannerman",
+   "facts": {
+    "line": "He has carried one flag for thirty years, and can no longer make it out.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/man-at-arms"
+   }
+  },
+  {
+   "id": "figure/asker-hangman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Hangman",
+   "facts": {
+    "line": "He is paid by the head as well. He would rather you did this one.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/asker-bell-ringer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bell-Ringer",
+   "facts": {
+    "line": "When she rings, they come. She means to ring once more and go home.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/abbess"
    }
   },
   {

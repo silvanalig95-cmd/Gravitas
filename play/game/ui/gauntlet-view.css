@@ -39,3 +39,17 @@
 .gcamp .opts.side > .opt { min-height: 210px; } .gsign { display: grid; place-items: center; font-size: 34px; color: var(--acc); }
 .rv.gaunt .gmore .svc { flex: 1; min-width: 0; } .rv.gaunt .gmore .ask { white-space: normal; text-align: left; } .rv.gaunt .gmore .asks { max-width: 100%; }
 .gcards { display: flex; align-items: center; gap: 9px; font-size: 17px; color: var(--text); } .gcards .ic { font-size: 18px; color: var(--acc); } .gcards b { color: var(--title); font-weight: 600; } .gcards .kn { font-size: 22px; line-height: .8; } .gcards .up { color: var(--bad); }
+
+/* ---------- a market: who stands there, side by side, each with a few offers ---------- */
+.rv.gaunt .gmarket { width: 1240px; } .gstands { display: flex; gap: 16px; align-items: stretch; margin-top: 10px; }
+.gstand { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 14px; background: rgba(14, 17, 21, .55); border: 1px solid var(--line); } .gstand.c1 { flex-grow: 1.75; } .gstand.c2 { flex-grow: 2.3; }
+.gstand > header { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 11px; border-bottom: 1px solid var(--line); } .gstand > header > div { flex: 1; min-width: 0; } .gstand h4 { margin: 0; font: 600 17px/1.2 'Cinzel', serif; letter-spacing: .05em; color: var(--title); }
+.gstand > header .fl { margin: 4px 0 0; font-size: 15px; line-height: 1.3; } .rv-sheet.shop .gstand .kline { font-size: 15px; margin-top: 5px; } .gsort .ic { font-size: 34px !important; } .gsort { width: 76px; height: 98px; display: grid; place-items: center; background: var(--well); border: 1px solid var(--accd); flex: none; }
+.goods { display: flex; gap: 14px; align-items: flex-start; } .goods .offers { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.gstand .wcards { gap: 12px; } .gstand .wcard { gap: 8px; } .gstand .wcard .cw { zoom: .92; } .gstand .wcard .buy { width: 199px; }
+/* an offer in a stand: what it is above, the price and the button in one row beneath. The text says what the tiles say, so the tiles stay away */
+.rv.gaunt .gstand .offer { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; } .gstand .offer > .gives { display: none; }
+.gstand .offer .buy { width: auto; grid-template-columns: 1fr 112px; align-items: center; gap: 4px 10px; text-align: left; } .gstand .offer .buy .btn { padding-left: 6px; padding-right: 6px; } .gstand .offer .buy em { grid-column: 1 / -1; }
+.rv.gaunt .gstand .offer.ware { padding: 0 0 10px; } .gstand .offer.ware .buy { padding: 0 12px 0 15px; }
+.gstand .offer.ware .gear { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 0 12px; align-items: start; min-width: 0; padding: 11px 12px 2px; } .gstand .gear .gbody { display: contents; } .gstand .gear > :first-child { grid-row: 1 / span 2; zoom: .62; }
+.gstand .gear .t-label { align-self: end; font-size: 9px; letter-spacing: .14em; } .gstand .gear h4 { align-self: start; font-size: 15px; line-height: 1.2; } .gstand .gear .gbody > :not(.t-label):not(h4) { grid-column: 1 / -1; } .gstand .gear .gbody > :is(p, ul) { margin-top: 7px; } .gstand .gear .brings { min-width: 0; }
