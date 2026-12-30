@@ -1223,6 +1223,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
     pass = r.pass; travel = r.travel; meet = r.meet; next = r.next; openFight = r.openFight; termsFor = r.termsFor; fightOver = r.fightOver; breakErrand = r.breakErrand; nightRisk = r.nightRisk; returnOf = r.returnOf;
     Object.assign(api, { travel, next, returnOf }, r.api); } }
 // =====================================================================================================================================================
+// TRAVEL ORDERS (added block). A place further along the roads, walked to stop by stop. The rules are in orders.js: nothing on the way is skipped, every leg is one travel().
+// =====================================================================================================================================================
+{ const OR = typeof module !== 'undefined' && module.exports ? require('./orders.js') : root.Orders;
+  if (OR) { const o = OR.attach({ worldOf, daysOf: (S, e) => daysOf(S, e), know: (S, id) => know(S, id), idleNow, heldSeat, travel }, api); travel = o.travel; Object.assign(api, { travel }, o.api); } }
+// =====================================================================================================================================================
 // THE LEDGER (added block). What the traveller learned, where and when: S.map.log, and the six leaves that are read from it.
 // The rules are in ledger.js, what anybody knows at the start in data/ledger.js. Here the run hands over what those rules read, and lets them write down what
 // came of each step. Nothing in the game reads the log: without ledger.js the game plays as it did.

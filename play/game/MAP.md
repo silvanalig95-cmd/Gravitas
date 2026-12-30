@@ -602,6 +602,19 @@ same place walks like any rival; whoever comes late can take it back from them. 
 **What the run keeps:** `S.map.ways`, made when first needed (the fields are named at the head of `ways.js`), about half a kB, at most a little over 1 kB. A save without it loads with none, and the
 save version stays 5. The Gauntlet has none of it, and no pool deals a pursuer as an enemy.
 
+## Travel orders (orders.js, ui/orders-view.js)
+
+A place further along the roads than the next one can be chosen on the map, or from a promise in the ledger, and walked to stop by stop. Asked for on 30 December, with two conditions: it is not
+instantly there, and no event is skipped.
+
+- **An order is one place kept in the run** (`S.map.order = { to, calm }`). Every leg is one ordinary `travel()` to a neighbouring site, and the player sets out on each themselves: *Space*, or *Go on* on the plate at
+  the foot of the map. So it costs the days, the risks, the fights, and the events of the same way by hand. `orders.test.js` walks each order twice, by order and by hand, and compares the whole run after every leg.
+- **The way** is the one with the fewest days for this character. Where the player knows of held places on it, and another way has fewer of them, a second button offers that one. It never leads through the seat of a
+  lord who holds it. It is reckoned anew at every stop, so it follows a player who is thrown back.
+- **It ends** at the place, whatever is met there, and by a step by hand to a site that is not on the way. *Stop here* takes it back.
+- **A sheet with one button** that asks nothing is closed by *Space* or *Enter* too, but not in its first third of a second, so that a key meant for the last sheet does not close the next one unread.
+- What the panel says of held places is what the player knows. `LIVING.held()` writes down that they know as it answers, so neither the orders nor the panel of `ways.js` ask it before the arrival (`seemsHeld`).
+
 ## A land at peace, the empty seat, and what realms do (realms.js, data/realms.js, ui/realms-view.js)
 
 Step 6 of `design/world/living/LIVING.md` (section 11, systems A and D). Every number, the reasons, and what was measured: `design/world/living/REALMS.md`. Added by one marked block at the
