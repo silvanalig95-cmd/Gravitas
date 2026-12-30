@@ -1,0 +1,29 @@
+/* Gravitas: people on the road and rivals on the screens (ui/wanderers-view.js): the sheet of a meeting, who is in a town, the road among the tidings, the strip and the panel of the map */
+.h-gold { --hue: #e6c275; } .h-dim { --hue: #c4bcab; } .h-foul { --hue: #e58378; } .h-rival { --hue: #8fb8ea; }
+
+/* the meeting: the picture stands at the left and passes into the sheet; everything that is said of them stands beside it, in one line from the top down */
+.rv-sheet.town.kt.wv-meet { position: relative; width: 1120px; padding-top: 26px; border-top-color: var(--hue); }
+.rv-sheet.town.kt.wv-meet.four { width: 1240px; } .rv-sheet.town.kt.wv-meet.two { width: 960px; } .rv-sheet.town.kt.wv-meet.one { width: 820px; } .rv-sheet.town.kt.wv-meet.one .tshop { flex-basis: 420px; }
+.wv-pic { position: absolute; left: 0; top: 0; width: 336px; height: 430px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, #000 38%, rgba(0, 0, 0, .55) 68%, transparent 97%), linear-gradient(#000 42%, rgba(0, 0, 0, .5) 58%, transparent 74%); mask-image: linear-gradient(90deg, #000 38%, rgba(0, 0, 0, .55) 68%, transparent 97%), linear-gradient(#000 42%, rgba(0, 0, 0, .5) 58%, transparent 74%); -webkit-mask-composite: source-in; mask-composite: intersect; clip-path: inset(0 4px 4px 0); }
+.wv-pic .kit-pix { position: absolute; left: 0; top: 0; transform: scale(1.06); transform-origin: 60% 30%; } .wv-pic.px { display: grid; place-items: center; height: 300px; }
+.wv-meet.dead .wv-pic { filter: grayscale(.85) brightness(.7); }
+.wv-head { position: relative; min-height: 236px; padding-left: 318px; } .wv-head .purse { float: right; margin-left: 24px; }
+.wv-head .t-label { display: inline-flex; } .rv-sheet .wv-head h3 { margin: 6px 0 0; } .rv-sheet .wv-head h3.term { display: table; } .rv-sheet .wv-head .text { margin: 8px 0 0; max-width: 62ch; }
+.rv-sheet .wv-voice { margin: 12px 0 0; font: italic 400 18px/1.4 'Spectral', serif; color: var(--title); }
+.wv-facts { display: flex; flex-wrap: wrap; gap: 7px 24px; margin-top: 14px; } .wv-f { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.3; color: var(--text); } .wv-f .ic { width: 17px; height: 17px; flex: none; color: var(--hue); } .wv-f.bad { color: #e58378; } .wv-f.bad .ic { color: #e58378; } .wv-f.good, .wv-f.good .ic { color: #9fd3a4; }
+.wv-head .gives { margin-top: 12px; }
+.wv-meet .tshops { position: relative; } .rv-sheet.town.kt.wv-meet .tshop .dv-k { min-height: 0; } .rv-sheet.wv-meet .tshop .dv-k .ic.lv-sym { width: 24px; height: 24px; margin: 0; }
+.rv-sheet.wv-meet .foot { position: sticky; } .wv-one { margin-right: auto; align-self: center; font: italic 400 14.5px/1.3 'Spectral', serif; color: var(--dim); }
+
+/* somebody in a town: a rectangle among the others, with what could be done with them */
+.rv-sheet.town.kt .tshop.wv-here { border-top-color: var(--hue); } .rv-sheet.town.kt .tshop.wv-here:hover, .rv-sheet.town.kt .tshop.wv-here:focus-visible { border-color: var(--hue); } .rv-sheet.town.kt .tshop.wv-here .thas .off { color: var(--dim); } .rv-sheet.town.kt .tshop.wv-here .thas .off .ic { color: var(--dim); } .rv-sheet.town.kt .tshop.wv-here .thas .wv-stay { margin-top: 5px; font-style: italic; color: var(--muted); }
+
+/* the road among the tidings */
+.wv-tid { display: flex; align-items: baseline; margin-top: 3px; padding: 9px 0 3px; border-top: 1px solid var(--line); } .wv-tid .t-label { color: #d9d3c2; } .wv-row { grid-template-columns: 8px 20px minmax(0, 1fr) 380px 104px; } .wv-tid + .wv-row { border-top: 0; }
+
+/* the strip: who stands here, who goes with you, a wager */
+.wv-chips { position: absolute; left: -1px; top: calc(100% + 9px); display: flex; gap: 8px; } .rv-strip:has(.wv-chips) ~ .rv-said { top: 182px; } .wv-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 10px; font: 400 15px/1.2 'Spectral', serif; color: var(--text); background: #181b21; border: 1px solid var(--line); border-left: 2px solid var(--hue); cursor: help; } .wv-chip .ic.lv-sym { width: 17px; height: 17px; color: var(--hue); } .wv-chip b { font: 600 11.5px/1.2 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); } .wv-chip i { font-style: normal; color: var(--muted); } .wv-chip.go { cursor: pointer; } .wv-chip.go:hover, .wv-chip.go:focus-visible { border-color: var(--hue); outline: none; }
+.mv-row .wv-in { color: var(--title); } .wv-in .ic.lv-sym { width: 15px; height: 15px; margin: -3px 7px -3px 0; color: var(--hue); vertical-align: -.02em; }
+
+/* the ledger: a rumour has a sign, and no face */
+.lg-arms .win.wv-sign { display: grid; place-items: center; color: var(--hue); } .lg-arms .win.wv-sign .ic { width: 44%; height: 44%; opacity: .7; }

@@ -155,6 +155,9 @@ const cards = {
   t_shiptoll: 'Deals {a5}, and [1] more for each 4 coin you carry (up to [10] more).',
   tn_dead: 'The enemy gains {g8} Guard. The enemy heals [3] Health.',
 };
+// ---- The rivals (design/cards/rivals.js): the plans of the nine, and what your cards say when a rival holds them, from a file of their own ----
+require('./rivals.js').scripts({ s, cards });
+
 // a row as the game reads it: a card is its id, 'a|b' a list, 'a?q:b' an object
 const row = r => r.trim().split(/\s+/).filter(Boolean).map(x => { if (x.includes('|')) return x.split('|'); const m = /^(\w[\w-]*)\?(!?\w+)(?::([\w-]+))?$/.exec(x); return m ? Object.assign({ if: m[2], then: m[1] }, m[3] ? { else: m[3] } : {}) : x; });
 module.exports = { scripts: S, cards, row };

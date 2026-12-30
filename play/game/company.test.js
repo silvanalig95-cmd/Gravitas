@@ -23,7 +23,7 @@ let checks = 0; const ok = (v, msg) => { checks++; assert(v, msg); }, eq = (a, b
 // ---- a run to try things in ----
 const possible = S => S.modal.options.map((o, i) => i).filter(i => !S.modal.options[i].off && !R.lack(S, S.modal.options[i]));
 // every sheet is answered the quiet way: nothing taken, the last option that can be taken. `stop(M)` leaves a sheet standing
-function clear(S, stop) { for (let n = 0; S.modal && n < 60; n++) { const M = S.modal; if (stop && stop(M)) return M; if (M.kind === 'result' || M.kind === 'shop' || M.kind === 'town' || M.kind === 'board') R.next(S); else if (M.kind === 'cards') R.takeCard(S, null); else if (M.kind === 'gear') R.takeGear(S, null);
+function clear(S, stop) { for (let n = 0; S.modal && n < 60; n++) { const M = S.modal; if (stop && stop(M)) return M; if (M.kind === 'result' || M.kind === 'shop' || M.kind === 'town' || M.kind === 'board' || M.kind === 'road') R.next(S); else if (M.kind === 'cards') R.takeCard(S, null); else if (M.kind === 'gear') R.takeGear(S, null);
     else if (M.kind === 'deck') { const can = S.me.deck.map((c, i) => i).filter(i => R.eligible(S, S.me.deck[i])); R.pickCard(S, M.must && can.length ? can[0] : null); } else if (M.kind === 'doors') R.door(S, null); else { const can = possible(S); R.choose(S, can[can.length - 1]); } } return null; }
 function fresh(seed, hero) { const S = R.newRun(seed || 1, hero || 'sergeant'); S.me.coin = 200; S.me.body = S.me.max; clear(S); S.me.followers = []; S.me.gear = {}; S.me.deck = S.me.deck.filter(c => !c.bound); R.refresh(S); S.me.attr.presence = 6; R.refresh(S); return S; }
 const quiet = S => { S.fight = null; S.ctx = null; S.modal = null; S.queue = []; S.map.busy = null; S.pending = null; };

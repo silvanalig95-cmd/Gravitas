@@ -535,4 +535,7 @@ const HEROES = {
 // ---- The Stone Rite (design/cards/stone-rite.js): the lines of its four enemies and of The Stone-Keeper are added here, from a file of their own ----
 require('./stone-rite.js').voices({ FOES, HEROES });
 
+// ---- The rivals (design/cards/rivals.js): what the nine say in a fight, from a file of their own ----
+require('./rivals.js').voices({ FOES });
+
 module.exports = { OCCASIONS, HERO_OCCASIONS, POOLS, FOES, HEROES };

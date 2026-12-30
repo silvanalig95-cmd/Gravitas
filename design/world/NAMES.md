@@ -262,6 +262,48 @@ In the game as `called`. Where more than one man of a kind can be met in a run, 
 | Leofwine, Aethelwin, Wulfstan | drunk knights | Ashstow (1947) for Leofwine | All three served Sigeric the Elder. Only Leofwine has a story. |
 | Mardrek, Cuthbert, Eadwig | thief-takers | three courts | Paid on delivery. Only Mardrek has a story. |
 
+### People on the road
+
+They have a round of their own on the map (`play/game/wanderers.js`, step 4 of the living map), in every run. Where they begin is dealt with the run.
+
+| Name | What | Where | Known for | From |
+|---|---|---|---|---|
+| Pertel | person, tax-farmer | a circuit of towns in one realm | Bought the taxes of a country for one year. It is a dry year. | new |
+| Quirene | person, abbess with a relic | from shrine to shrine | Carries the jaw of Saint Velian, who lies whole in two graves already. | new |
+| Roquesse | person, captain of a free company | wherever a war is | Ninety lances out of the League, paid to the end of the month. | new |
+| Idumene | person, physician | wherever a fever is | Walks toward what others run from, and takes notes. | new |
+| Aldace | person, judge | a circuit of towns | A doctor of both laws out of Valosse. Nobody’s cousin. | new |
+| Drusk | person, hangman | a town behind the judge | Eats alone. | new |
+| Minvel | person, pedlar | the next fair, else the markets | Has one thing under the ribbons that he does not call out. | new |
+| Navesse | person, leader of a band of players | the next fair | One cart, five players, and eleven kings’ deaths by heart. | new |
+| Hereswith | person, widow | from town to town | Her man marched to Hoar Field, and is not among the stones there. | new |
+| Jorda | person, courier | between the cities and the latest news | Cannot read. That is why they trust her. | new |
+| Borlock | person, drover | wherever bread is dear | Sixty head of red cattle, and a dog that does the work. | new |
+| Oska | person, crow-wife | behind the wars | Shuts their eyes first. It is only manners. | new |
+| Wihtred | person, pretender to a throne | from lord to lord | A dead king’s son, he says. The nose is right. | new |
+| Colern | person, harper | from inn to inn | Knows how each lord fights. They made him sing it. | new |
+| Godgifu | person, leads refugees | from a lost place to the nearest open gate | Forty people, nine carts, and a church bell. | new |
+| Trenoss | person, master of hounds | wild country | Follows one beast. | new |
+| Calixene | person, witchfinder’s clerk | wherever people sicken or starve | Paid by the page. | new |
+| Vaul | person, builder of bridges | from crossing to crossing | Let a ferry go down once, with people in it. Nine bridges since. | new |
+| Dudda | person, dead | a place some days from where Hereswith begins | Her man. Big, and he limped. | new |
+
+### Rival wanderers
+
+They live as the player does. Four or five of the nine are met in a run (`design/cards/rivals.js`).
+
+| Name | What | Known for | From |
+|---|---|---|---|
+| Ingeld | person, landless knight | Had four farms and a mill in Aldricmark. Has the sword still. | new |
+| Yrsa | person, robber | Gutted eels at nine on the Reaver Coast. Eel-Knife is a byname. | new |
+| Faucane | person, duellist | Struck from the fencing guild at Valosse for being right. | new |
+| Gwinoss | person, hedge-witch | Read at the college in Hendreth until they found out what. Black-Thread is a byname. | new |
+| Basilene | person, nun without a house | Her house at Thessane burned. She did not wait for it to be built again. | new |
+| Torga | person, hunter | Walked out of Varsk in midwinter. Snow-Foot is a byname. | new |
+| Pravel | person, sergeant | Of Sevar, with three men left of sixty. | new |
+| Hask | person, came out of a barrow | The Old Folk put him in. He came out on the third day, and not better. | new |
+| Lamidor | person, everybody’s friend | Knows a shorter way, a better inn, and what you owe him for it. | new |
+
 ### Small facts that a card stated first
 
 Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is struck, the fact goes with it.
@@ -288,7 +330,7 @@ Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is st
 | The old blood price for a free man: forty shillings. | everywhere |
 | The abbess in exile was of Saint Hild’s, and was away the morning it fell. | Cragseam (1384) |
 
-**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thold, Uthe, Vaul, Thesk, Mosk, Hask, Drusk. *The road-makers, east:* Halvel, Ulden, Pravel, Lamidor, Pertel, Minvel. *The road-makers, west:* Mesane, Ultane, Bastane, Navesse, Hartesse, Tervesse, Brisosse, Roquesse, Faucane, Aldace. *The book tongue:* Ilara, Calixene, Basilene, Quirene, Beroene, Philene, Magdene, Samarene, Idumene. *The north:* Yngva, Oska, Torga, Jarna, Harka, Jorda. *The hills:* Carrannon, Lannack, Borlock, Polrethan, Gwinoss, Colern, Madoss, Trenoss. *The sea:* Hrald, Styrr, Skeggi, Skorvald, Brannulf, Kjorn, Hrodir, Lagvar, Oskvar, Thurvek, Vestulf, Yrsa, Halvard. *The high tongue, men:* Wihtred, Cynewulf, Tatwine, Heahbert, Dudda, Ingeld, Frithuwald, Raedwulf. *The high tongue, women:* Leofrun, Hereswith, Godgifu, Wulfrun, Tette, Aelfthryth, Edburga, Hildeth. *Reavers, from over the water:* Thorgar, Sweyn, Ulf, Sigrid, Gunnhild, Asa. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
+**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thold, Uthe, Thesk, Mosk. *The road-makers, east:* Halvel, Ulden. *The road-makers, west:* Mesane, Ultane, Bastane, Hartesse, Tervesse, Brisosse. *The book tongue:* Ilara, Beroene, Philene, Magdene, Samarene. *The north:* Yngva, Jarna, Harka. *The hills:* Carrannon, Lannack, Polrethan, Madoss. *The sea:* Hrald, Styrr, Skeggi, Skorvald, Brannulf, Kjorn, Hrodir, Lagvar, Oskvar, Thurvek, Vestulf, Halvard. *The high tongue, men:* Cynewulf, Tatwine, Heahbert, Frithuwald, Raedwulf. *The high tongue, women:* Leofrun, Wulfrun, Tette, Aelfthryth, Edburga, Hildeth. *Reavers, from over the water:* Thorgar, Sweyn, Ulf, Sigrid, Gunnhild, Asa. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
 
 ## 2. Bosses with a fixed seat
 

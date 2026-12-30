@@ -466,7 +466,7 @@ without one gets it in `Run.tidy(S)`. **What is new in the game and may be learn
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
 version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
-has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”. The rules own knowledge; the painter only draws what it is told.
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -552,6 +552,32 @@ twist, fight, lord, tally, keys, lordDown, boss }`. `fight` is the law's line fo
 land), `lord` the lord's clause in the fight against him, `tally` the counts the law keeps (`{ label, n, of, unit, now, note, bar }`), and
 `keys` the terms of the fight that the law has set. How the screens show it: ui/README.md, "The law of the land on the map screens".
 
+
+## People on the road, and rival wanderers (wanderers.js, data/wanderers.js, ui/wanderers-view.js)
+
+Step 4 of `design/world/living/LIVING.md` (systems B and C). The catalogue with every person, rival, choice, and number, and what was measured:
+`design/world/living/WANDERERS.md`. The rivals as enemies are in `design/cards/rivals.js`. Added by one marked block at the end of `run.js` (THE ROAD, between THE
+HAND and THE LEDGER), which lays `wanderers.js` over `travel`, `pass`, `next`, `openFight`, `fightOver`, `meet`, `offerOff`, `errandView`, `breakErrand`, `favourPrice`, and the terms of a fight.
+
+**People are reckoned, not kept.** Where each of the 18 is on a day follows from the seed, the chronicle of the troubles, and the rule of their round (`GO`: circuit,
+fever, war, fair, bread, …). Only the seat they begin from is dealt near the start of the run; after that nothing asks where the player stands. `Run.roadWhere(S, id, day)`.
+
+**Rivals are kept, because they are played.** `tick` lets each of the 4 or 5 live each day that passes: choose a piece of work, walk there, do it with dice of
+their own, be hurt, rest, die. What they do is real: an emptied site is empty (and then waits like any emptied site: SLOTS in `troubles.js`), an errand off a board
+is off it, the pedlar's rare thing is sold, a grave stays a grave.
+
+**What you know** is one row for each of them (`k`: seen, report, or rumour; when, where, learned where, bound for). You learn it by standing before them, in a town
+(`tells`: up to 2, 3, or 4 lines by its size, at a rider's pace), or from the rider. `Run.roadKnown(S)` gives the ledger its rows, `Run.roadMarks(S)` the map its signs.
+
+**A meeting** is the sheet `road`. It opens by itself only where the place asks nothing else of you, and never in a town: there a rectangle says who is here, and on
+the map a sign below the strip. `Run.roadHere(S)`, `Run.roadOpen(S, id)`, `Run.roadMeeting(S, id)`, `Run.roadOptions(S, id)` (at most 4, in the form of the deeds),
+`Run.roadDo(S, choice)`. One thing for each meeting; `Run.next(S)` walks on, always free. `Run.roadWait(S, id)` waits in a town for somebody who is expected there.
+
+**An errand somebody else has done** (`another`): the Promise leaves the deck, nothing counts as broken, no Favour is lost. The pay is gone; at the place itself a
+third of the coin is left. The same holds if you give it up or run out of days after it was done.
+
+**What the run keeps:** `S.map.road`, made when first needed (the fields are named at the head of `wanderers.js`), 1.5 to 2.5 kB after 40 to 60 days. A save without it loads with
+none, and the save version stays 5. The Gauntlet has none of it, and no pool deals a rival as an enemy (`rival: true`).
 
 ## Keepers, the week, a town's day, strangers (keepers.js)
 

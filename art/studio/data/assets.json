@@ -2452,6 +2452,142 @@
    }
   },
   {
+   "id": "enemy/r-ingeld",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Ingeld Landless",
+   "facts": {
+    "line": "He had four farms and a mill in Aldricmark. He has the sword still.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy fights with heavy attacks: at most 1 large one each round, with Guard beside it. Paid by the Head deals about twice its damage once you have half your Health or less.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/r-yrsa",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Yrsa Eel-Knife",
+   "facts": {
+    "line": "Gutted eels at nine on the Reaver Coast. Found that the wrist is the same.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy makes you bleed, and her other cards count the Bleed. Purse or Skin takes 8 coin from you. If you carry less than 8, it deals damage and makes you bleed.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/r-faucane",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Faucane the Courteous",
+   "facts": {
+    "line": "Struck from the fencing guild at Valosse for being right.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "Every second round asks how often you attack. After You answers 2 or more attacks with a heavy one. If you do not attack in that round, your next first attack is 6 stronger.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/r-gwinoss",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Gwinoss Black-Thread",
+   "facts": {
+    "line": "Read at the college in Hendreth until they found out what.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy lays Hex on you, and other cards count it. Every Knot lays 1 Hex, and 1 more for each 2 cards you play in that round.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/r-basilene",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Sister Basilene",
+   "facts": {
+    "line": "Her house at Thessane burned. She did not wait for it to be built again.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy gains Guard, heals, and attacks with a staff. Put It Down is her hardest attack. If you have half your Health or less, it deals no damage: you lose 1 Nerve and she heals.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/r-torga",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Torga Snow-Foot",
+   "facts": {
+    "line": "Walked out of Varsk in midwinter. The four sent after her did not walk back.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy attacks with several small attacks and keeps out of reach. When You Are at Ease deals more than twice its damage if you lost no Health in the round before.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/r-pravel",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Pravel and His Three",
+   "facts": {
+    "line": "A sergeant of Sevar with three men left of sixty. He has not disbanded them.",
+    "role": "gatekeeper",
+    "several": true,
+    "band": 4,
+    "natures": [],
+    "habit": "A band of 4 with a shared Health bar. An Even Trade costs the band 5 Health and deals 3 damage for each member still standing. Their Guard counts the members as well.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/r-hask",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Hask the Unburied",
+   "facts": {
+    "line": "The Old Folk put him in a barrow. He came out on the third day, and not better.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy spends his own Health to attack. Owed to the Ground costs him 5 Health above half. At half Health or less it costs him nothing and deals much more.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/r-lamidor",
+   "class": "figure",
+   "group": "rivals",
+   "name": "Lamidor the Helpful",
+   "facts": {
+    "line": "Knows a shorter way, a better inn, and what you owe him for it.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy gives you things. Let Me Help gives you 1 more Effort in the next round, and takes 9 Health at the end of it. The other cards crowd you, poison you, and lay caltrops in your deck.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
    "id": "follower/hired-blade",
    "class": "follower",
    "group": "followers",
@@ -18008,15 +18144,16 @@
   {
    "id": "card/e_rod",
    "class": "card",
-   "group": "cards-foe-ordinary",
+   "group": "cards-foe-common",
    "name": "The Verger’s Rod",
    "facts": {
     "type": "attack",
-    "school": "Enemies, signatures of the ordinary",
+    "school": "Enemies, the common stock",
     "does": "Deals 10.",
     "flavour": "Oak, with a silver cap. It keeps order in the nave.",
     "playedBy": [
-     "enemy/canonsman"
+     "enemy/canonsman",
+     "enemy/r-basilene"
     ],
     "placeholderMotif": "twin"
    }
@@ -19027,6 +19164,159 @@
     ],
     "of": "What The Year King leaves when beaten",
     "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/s_bythehead",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "Paid by the Head",
+   "facts": {
+    "type": "attack",
+    "school": "Rivals, their signatures",
+    "does": "Deals 8. If you have half your Health or less, the enemy deals 17 instead.",
+    "flavour": "The reeve pays for the head. The rest he may leave where it is.",
+    "playedBy": [
+     "enemy/r-ingeld"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/s_purseorskin",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "Purse or Skin",
+   "facts": {
+    "type": "attack",
+    "school": "Rivals, their signatures",
+    "does": "If you carry 8 coin or more, you lose 8 coin and the enemy gains 8 Guard. If you carry less, the enemy deals 7 and you gain 4 Bleed.",
+    "flavour": "She asks once. It saves on whetting.",
+    "playedBy": [
+     "enemy/r-yrsa"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/s_afteryou",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "After You",
+   "facts": {
+    "type": "guard",
+    "school": "Rivals, their signatures",
+    "does": "Reads you. The enemy gains 7 Guard. If you do not attack this round, your first attack next round deals 6 more damage. If you attack 2 or more times this round, the enemy deals 13.",
+    "flavour": "He holds the door with one hand.",
+    "playedBy": [
+     "enemy/r-faucane"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/s_everyknot",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "Every Knot",
+   "facts": {
+    "type": "curse",
+    "school": "Rivals, their signatures",
+    "does": "Reads you. You gain 1 Hex, and 1 more for each 2 cards you play this round (up to 4 more).",
+    "flavour": "She ties while you are busy. Be less busy.",
+    "playedBy": [
+     "enemy/r-gwinoss"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/s_putitdown",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "Put It Down",
+   "facts": {
+    "type": "attack",
+    "school": "Rivals, their signatures",
+    "does": "Deals 14. If you have half your Health or less, the enemy deals nothing with this card. You lose 1 Nerve instead, and the enemy heals 5 Health.",
+    "flavour": "She would rather you did. She has carried enough of them.",
+    "playedBy": [
+     "enemy/r-basilene"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_atease",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "When You Are at Ease",
+   "facts": {
+    "type": "attack",
+    "school": "Rivals, their signatures",
+    "does": "Deals 6. If you lost no Health last round, the enemy deals 14 instead.",
+    "flavour": "She lets a quiet hour pass first. Then a second one.",
+    "playedBy": [
+     "enemy/r-torga"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/s_eventrade",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "An Even Trade",
+   "facts": {
+    "type": "attack",
+    "school": "Rivals, their signatures",
+    "does": "The enemy loses 5 Health. Deals 4, and 3 more for each member of the band still standing.",
+    "flavour": "He knows what each man cost him. He has it written down.",
+    "playedBy": [
+     "enemy/r-pravel"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/s_owedground",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "Owed to the Ground",
+   "facts": {
+    "type": "attack",
+    "school": "Rivals, their signatures",
+    "does": "If the enemy has more than half its Health, the enemy loses 5 Health and deals 9. If it has half its Health or less, the enemy deals 16.",
+    "flavour": "They dug it for him and he climbed out. He pays it back by the hour.",
+    "playedBy": [
+     "enemy/r-hask"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/s_letmehelp",
+   "class": "card",
+   "group": "cards-rivals",
+   "name": "Let Me Help",
+   "facts": {
+    "type": "trick",
+    "school": "Rivals, their signatures",
+    "does": "Next round you have 1 more Effort. At the end of next round, you lose 9 Health. Guard does not block this loss.",
+    "flavour": "He uncorks it for you. He is always so quick with the cork.",
+    "playedBy": [
+     "enemy/r-lamidor"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "feint"
    }
   },
   {
@@ -20555,6 +20845,372 @@
      "Promised every crew land. Some have stopped waiting for it."
     ],
     "standIn": "figure/reaver-chief"
+   }
+  },
+  {
+   "id": "figure/road-toll",
+   "class": "person",
+   "group": "road",
+   "name": "Pertel, tax-farmer on his circuit",
+   "facts": {
+    "line": "He bought the taxes of this country for one year. It is a dry year.",
+    "goes": "He goes from town to town of his circuit, and longest to the towns with money.",
+    "says": [
+     "I do not make the tax. I only make it larger.",
+     "Everybody weeps. I bring my own cloth."
+    ],
+    "offers": [
+     "Pay your share: He writes the sum down before you have said it.",
+     "Ride guard on the chest: A mule, a chest, two clerks, and nobody who likes them.",
+     "Take the chest: His men are paid from it. They will want to keep it."
+    ],
+    "standIn": "enemy/taxfarmer"
+   }
+  },
+  {
+   "id": "figure/road-relic",
+   "class": "person",
+   "group": "road",
+   "name": "Quirene, keeper of a relic on its way",
+   "facts": {
+    "line": "The jaw of Saint Velian, on two poles. He lies whole in two graves already.",
+    "goes": "She carries the relic from shrine to shrine, and to a town with fever before any other.",
+    "says": [
+     "It has healed some. I count the others too.",
+     "Kneel or do not. But get off the road."
+    ],
+    "offers": [
+     "Kneel, and give alms: The box is held over you a little longer than is decent.",
+     "Take a pole: They need a fourth shoulder. The third has a cough.",
+     "Take the jaw: The lock is for show. The show has worked for sixty years."
+    ],
+    "standIn": "follower/abbess-of-saint-hilds"
+   }
+  },
+  {
+   "id": "figure/road-company",
+   "class": "person",
+   "group": "road",
+   "name": "Roquesse, captain of a free company",
+   "facts": {
+    "line": "Ninety lances out of the League, paid to the end of the month.",
+    "goes": "The company goes where a war is. Without one it lies in quarters, and the town hopes for a war.",
+    "says": [
+     "We are for whoever paid last. It keeps things clear.",
+     "War is dear. Peace is worse, nobody pays for it."
+    ],
+    "offers": [
+     "Hire two of his men: He sends the two he can spare. You can see why.",
+     "Buy their next month: It is only a sum. He says it without shame.",
+     "Stand a day in their line: The sergeant hits you with a stick wherever you are open.",
+     "March with them: Nobody bars the road to ninety lances."
+    ],
+    "standIn": "enemy/captain"
+   }
+  },
+  {
+   "id": "figure/road-physic",
+   "class": "person",
+   "group": "road",
+   "name": "Idumene, physician who follows the fever",
+   "facts": {
+    "line": "She walks toward what others run from. She takes notes.",
+    "goes": "She goes where a fever is. Without one she goes from healer to healer, and tells them what they do wrong.",
+    "says": [
+     "Show me the tongue. No, I have seen worse. He died.",
+     "I am not brave. I have had it already."
+    ],
+    "offers": [
+     "Let her look at you: Cold hands, a clean knife, and no comfort at all.",
+     "Drink the bitter one: It has cured some, and it has made the others sure.",
+     "Pay for her next house: Straw, vinegar, and men who will carry. None of it is free.",
+     "Carry her bag: It is heavier than it looks, and it clinks."
+    ],
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/road-judge",
+   "class": "person",
+   "group": "road",
+   "name": "Aldace, judge on circuit",
+   "facts": {
+    "line": "A doctor of both laws out of Valosse. The towns hire him because he is nobody’s cousin.",
+    "goes": "He sits some days in a town of his circuit, and goes on. The hangman comes after him.",
+    "says": [
+     "I have heard both sides. I preferred the quiet one.",
+     "The law is slow. The rope is not. Speak up."
+    ],
+    "offers": [
+     "Lay a charge: A name, a coin for the clerk, and your hand on a book.",
+     "Have your name read clean: It takes an hour. Most of it is Latin of a kind.",
+     "Take a warrant: Sealed, dated, and with somebody else’s name on it.",
+     "Go with the court: Six riders, two clerks, and a box of law."
+    ],
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/road-hangman",
+   "class": "person",
+   "group": "road",
+   "name": "Drusk, hangman, a town behind the judge",
+   "facts": {
+    "line": "He comes when the judge has gone. He eats alone, at a table that is his for the evening.",
+    "goes": "He goes where the judge has sat, a few days after him.",
+    "says": [
+     "It is all in the knot. The rest they do themselves.",
+     "You are heavier than you look. It is only a habit."
+    ],
+    "offers": [
+     "Buy a hand of the rope: Used once. That is what makes it worth something.",
+     "Do his work for a day: He has a bad shoulder and three on the list.",
+     "Pay for the one on the cart: The cart stands behind the inn. Somebody in it is singing."
+    ],
+    "standIn": "enemy/headsman"
+   }
+  },
+  {
+   "id": "figure/road-pedlar",
+   "class": "person",
+   "group": "road",
+   "name": "Minvel, pedlar with one rare thing",
+   "facts": {
+    "line": "Needles, ribbons, and one thing under the ribbons that he does not call out.",
+    "goes": "He goes to a fair if one is cried, and from market to market if none is. Others want what he has.",
+    "says": [
+     "It came to me honestly. I asked no questions, and got no lies.",
+     "Look all you like. Looking has made many men poor."
+    ],
+    "offers": [
+     "Buy the rare thing: He looks behind you before he unwraps it.",
+     "Have him keep it for you: He ties a thread round it. Your colour.",
+     "Buy off the pack: Tricks, prayers and holds, sold by the piece.",
+     "Leave something with him: He takes what people no longer want to know."
+    ],
+    "standIn": "follower/pedlar"
+   }
+  },
+  {
+   "id": "figure/road-players",
+   "class": "person",
+   "group": "road",
+   "name": "Navesse, mistress of a band of players",
+   "facts": {
+    "line": "One cart, five players, and eleven kings’ deaths by heart.",
+    "goes": "The band goes to the next fair, and plays the larger towns between two fairs.",
+    "says": [
+     "We do the hanging last. People go home warm.",
+     "You would play yourself badly. Everybody does."
+    ],
+    "offers": [
+     "Stay for the play: The king dies in the third act. He dies well, and at length.",
+     "Give them your story: They will need a horse in it, and a better ending.",
+     "Ride in the cart: You sit between the crown and the gallows."
+    ],
+    "standIn": "follower/camp-follower"
+   }
+  },
+  {
+   "id": "figure/road-widow",
+   "class": "person",
+   "group": "road",
+   "name": "Hereswith, widow, looking for a name on a grave",
+   "facts": {
+    "line": "Her man marched to Hoar Field and was not among the stones there. She has read every one.",
+    "goes": "She goes from town to town and asks for one name. Nobody there has it.",
+    "says": [
+     "Dudda. A big man, and he limped. You would know him.",
+     "I do not hope. I only want to know where to put the flowers."
+    ],
+    "offers": [
+     "Ask which way he went: She has the last letter with her. Somebody else wrote it for him.",
+     "Tell her where he lies: You found the place. It has his belt on it, and no name.",
+     "Tell her that he lives: She has saved a purse for whoever brings that news.",
+     "Walk with her: She walks fast, and does not mind silence."
+    ],
+    "standIn": "follower/runaway-novice"
+   }
+  },
+  {
+   "id": "figure/road-rider",
+   "class": "person",
+   "group": "road",
+   "name": "Jorda, rider with letters",
+   "facts": {
+    "line": "A Varsk woman on her third horse this week. She rides for whoever seals the letter.",
+    "goes": "She rides between the cities and whatever has happened last. She goes 2 days of road in a day.",
+    "says": [
+     "Read it? I cannot read. That is why they trust me.",
+     "Say it quickly. The horse is getting cold."
+    ],
+    "offers": [
+     "Buy her a meal: She eats with one hand and points with the other.",
+     "Take a letter off her: Two letters, one horse, and they are not for the same place.",
+     "Go through the bag: She sleeps like the dead. The bag is under her head."
+    ],
+    "standIn": "follower/squire"
+   }
+  },
+  {
+   "id": "figure/road-drover",
+   "class": "person",
+   "group": "road",
+   "name": "Borlock, drover with a herd",
+   "facts": {
+    "line": "Sixty head of red cattle out of the hills, and a dog that does the work.",
+    "goes": "He drives his herd to where bread is dear, and to the markets when it is not.",
+    "says": [
+     "They know where they are going. They do not hold it against me.",
+     "Hungry people pay well. I do not enjoy it."
+    ],
+    "offers": [
+     "Buy an ox and roast it: Half the street turns up. Nobody was asked.",
+     "Buy the old mule: She has carried better than you, and says so.",
+     "Drive the herd with him: It is slow, it is loud, and nothing on the road wants to be in its way."
+    ],
+    "standIn": "figure/levy-spearman"
+   }
+  },
+  {
+   "id": "figure/road-crow",
+   "class": "person",
+   "group": "road",
+   "name": "Oska, crow-wife",
+   "facts": {
+    "line": "She comes when the shouting is over, with a sack and a small knife.",
+    "goes": "She goes where a town has been besieged or sacked, and else where men are likely to die soon.",
+    "says": [
+     "They do not need boots. You do. Look at you.",
+     "I shut their eyes first. It is only manners."
+    ],
+    "offers": [
+     "Take your pick of the pile: It has been washed. Mostly.",
+     "Ask what she has seen: She walks behind armies. She knows who is still out there.",
+     "Drive her off the field: She is old, and the sack is full."
+    ],
+    "standIn": "follower/quiet-woman"
+   }
+  },
+  {
+   "id": "figure/road-crown",
+   "class": "person",
+   "group": "road",
+   "name": "Wihtred, says that he is a king",
+   "facts": {
+    "line": "A dead king’s son, he says. The nose is right.",
+    "goes": "He goes from lord to lord and asks each for men. He has more of them every week, or nobody sees him again.",
+    "says": [
+     "Do not kneel. Not until there is somebody to see it.",
+     "I shall remember this. It is most of what a king does."
+    ],
+    "offers": [
+     "Lend him coin: He writes you a note with a crown on it. He drew the crown himself.",
+     "Sit at his table: It is a good table. None of it is paid for.",
+     "Sell him to the crown: There is a price on that nose."
+    ],
+    "standIn": "follower/poor-knight"
+   }
+  },
+  {
+   "id": "figure/road-harper",
+   "class": "person",
+   "group": "road",
+   "name": "Colern, harper",
+   "facts": {
+    "line": "He has sung at the table of every lord in this country, and been thrown out of half.",
+    "goes": "He goes from inn to inn, and stays as long as somebody pays the wine.",
+    "says": [
+     "I know how each of them fights. They made me sing it.",
+     "Sad or bawdy? I have no others."
+    ],
+    "offers": [
+     "Ask for the song of a lord: Forty verses. Somewhere in them is how he holds his shield.",
+     "Learn the low verse: Not for the hall. He looks round before he starts.",
+     "Sit up with him: He plays for nobody after midnight, and better."
+    ],
+    "standIn": "follower/gleeman"
+   }
+  },
+  {
+   "id": "figure/road-fled",
+   "class": "person",
+   "group": "road",
+   "name": "Godgifu, leads the people of a lost town",
+   "facts": {
+    "line": "Forty people, nine carts, and a church bell that nobody would leave.",
+    "goes": "They are on the way to the nearest town that will open to them.",
+    "says": [
+     "We had a street each. Now we have a side of the road each.",
+     "We are not beggars. We are asking."
+    ],
+    "offers": [
+     "Give them bread: It goes to the children first, and it does not go further.",
+     "See them to the gate: They go at the pace of the oldest.",
+     "Take one of the children: She has nobody in the forty. She has been looking at your knife.",
+     "Take what they saved: It is all in the third cart."
+    ],
+    "standIn": "follower/cunning-woman"
+   }
+  },
+  {
+   "id": "figure/road-hunt",
+   "class": "person",
+   "group": "road",
+   "name": "Trenoss, huntmaster",
+   "facts": {
+    "line": "Eleven hounds, two boys, and a slot in the mud as long as a hand.",
+    "goes": "He follows one beast through wild country, and comes to an inn only for bread.",
+    "says": [
+     "It was here before the lords. It will not be here after me.",
+     "Quiet. No, quieter than that."
+    ],
+    "offers": [
+     "Join the hunt: He gives you the side where it breaks out.",
+     "Buy a hound: Not the best one. She only looks at you as if she were.",
+     "Learn to read the ground: He lies down in the mud and tells you to do the same."
+    ],
+    "standIn": "follower/hound-keeper"
+   }
+  },
+  {
+   "id": "figure/road-clerk",
+   "class": "person",
+   "group": "road",
+   "name": "Calixene, clerk to a witchfinder",
+   "facts": {
+    "line": "She writes the names down. Her master is paid for each. She is paid by the page.",
+    "goes": "She goes where people sicken or starve, because there they want to know whose fault it is.",
+    "says": [
+     "Nobody is accused. I only ask who was last at the well.",
+     "Spell it for me. It matters, later."
+    ],
+    "offers": [
+     "Give her a name: She has a clean page, and she has turned it toward you.",
+     "Answer her questions: There are thirty, and nine of them are the same one.",
+     "Burn the book: Her guard sits between you and the stove."
+    ],
+    "standIn": "enemy/finder"
+   }
+  },
+  {
+   "id": "figure/road-bridge",
+   "class": "person",
+   "group": "road",
+   "name": "Vaul, builder of bridges, under a vow",
+   "facts": {
+    "line": "He let a ferry go down once, with people in it. He has built nine bridges since.",
+    "goes": "He goes from crossing to crossing and mends them, and begs for stone in the towns between.",
+    "says": [
+     "Water does not hate you. It only does not stop.",
+     "Hold this. No, with both hands."
+    ],
+    "offers": [
+     "Carry stone for a day: Up from the river, and down for more.",
+     "Give to the bridge: There is a box. It has a hole in it, and it still fills.",
+     "Ask for the dry way: He knows every ford by what it has taken."
+    ],
+    "standIn": "figure/smith"
    }
   },
   {

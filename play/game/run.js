@@ -1186,6 +1186,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
     push = h.push; next = h.next; fits = h.fits; fightOver = h.fightOver; openFight = h.openFight; termsFor = h.termsFor; pass = h.pass;
     Object.assign(api, { fits, next }, h.api); } }
 // =====================================================================================================================================================
+// THE ROAD (added block). People who go about the land on their own errands, and rivals who live as the traveller does (step 4 of the living map).
+// The rules are in wanderers.js, the words and the numbers in data/wanderers.js, the rivals as enemies in design/cards/rivals.js. Here the run hands over what those
+// rules read, and takes back the functions they wrap. Without wanderers.js, or without its data, the game plays as it did.
+// =====================================================================================================================================================
+{ const RD = typeof module !== 'undefined' && module.exports ? require('./wanderers.js') : root.Wanderers;
+  if (RD && LIVING) { const w = RD.attach({ D, Fight, api, LIVING, ERRANDS, law, worldOf, realmAt, oathbound, favourNow, favourKept, moveFavour, levelNow, room, won, fits, know, learn, look, move, coMoved, reveal, wayBetween, reckon, dealOffer, takeErrand, errandWords, errandsArrive, dealt, period, dice, idleNow, push,
+      apply: (S, fx, out) => apply(S, fx, out), advance: S => advance(S), pass, travel, next, openFight, termsFor, fightOver, meet, offerOff, errandView, breakErrand, favourPrice });
+    pass = w.pass; travel = w.travel; next = w.next; openFight = w.openFight; termsFor = w.termsFor; fightOver = w.fightOver; meet = w.meet; offerOff = w.offerOff; errandView = w.errandView; breakErrand = w.breakErrand; favourPrice = w.favourPrice;
+    Object.assign(api, { travel, next }, w.api); } }
+// =====================================================================================================================================================
 // THE LEDGER (added block). What the traveller learned, where and when: S.map.log, and the six leaves that are read from it.
 // The rules are in ledger.js, what anybody knows at the start in data/ledger.js. Here the run hands over what those rules read, and lets them write down what
 // came of each step. Nothing in the game reads the log: without ledger.js the game plays as it did.

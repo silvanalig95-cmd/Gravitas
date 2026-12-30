@@ -194,7 +194,7 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
 // ---- 8. a saved run from before there were keepers ----
 { const data = { keepers: R.D.keepers, days: R.D.days, strangers: R.D.strangers }; let saves = [], err = null;
   R.use({ keepers: null, days: null, strangers: null });
-  try { for (const seed of [41, 42, 43]) { const S = R.newRun(seed, HERO, {}); let r = seed; const rn = () => { r = (r * 1103515245 + 12345) & 0x7fffffff; return r / 0x7fffffff; }; let town = null, shop = null;
+  try { for (const seed of [41, 42, 43, 44, 45]) { const S = R.newRun(seed, HERO, {}); let r = seed; const rn = () => { r = (r * 1103515245 + 12345) & 0x7fffffff; return r / 0x7fffffff; }; let town = null, shop = null;
       for (let i = 0; i < 4000 && !S.over && !(town && shop); i++) { sim.runStep(S, rn, 'plain'); if (!S.fight && S.modal && S.modal.kind === 'town' && !town) town = JSON.stringify(S); if (!S.fight && S.modal && S.modal.kind === 'shop' && !shop) shop = JSON.stringify(S); }
       saves.push(town, shop, S.over ? null : JSON.stringify(S)); } } finally { R.use(data); }
   saves = saves.filter(Boolean); say(saves.length >= 6 && saves.every(s => !JSON.parse(s).map.keep && !/"keeper"|"week"/.test(s)), `runs were saved without keepers: at a town’s sheet, at a service’s sheet, and on the road (${saves.length})`);

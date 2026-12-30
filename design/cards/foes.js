@@ -3998,6 +3998,9 @@ const DOUBTS = [
 // ---- The Stone Rite (design/cards/stone-rite.js): its four enemies, their cards and their trophies are added here, from a file of their own ----
 { const SR = typeof require === 'function' ? require('./stone-rite.js') : root.StoneRite; if (SR) SR.foes({ cards, foes }); }
 
+// ---- The rivals (design/cards/rivals.js): nine wanderers who live as you do, their cards and their trophies are added here, from a file of their own ----
+{ const RV = typeof require === 'function' ? require('./rivals.js') : root.Rivals; if (RV) RV.foes({ cards, foes }); }
+
 const api = { MODEL, TWO_SIDES, BURDENS, BURDEN_CAP, CANNOT, cards, SHARED, STANDINS, foes, BUDGET, PROCESS, IDEAS, DOUBTS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Foes = api;
 })(typeof self !== 'undefined' ? self : this);

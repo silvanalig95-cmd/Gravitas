@@ -76,6 +76,7 @@ function step(S, r) { const one = l => l[Math.floor(r() * l.length)];
       assert(ok && (S.over || (S.modal && S.modal.kind === 'result' && S.modal.title === name)), 'a door did not show its one result'); return ok; }
     if (M.kind === 'event') { const ok = M.options.map((o, i) => i).filter(i => !M.options[i].off && !R.lack(S, M.options[i])); assert(ok.length, 'no option possible in ' + M.title); return R.choose(S, one(ok)); }
     if (M.kind === 'town') { const i = Math.floor(r() * M.shops.length); return M.shops.length && r() < .5 ? R.shop(S, i) : r() < .2 ? R.board(S) : R.next(S); }
+    if (M.kind === 'road') { const ok = R.roadOptions(S, M.who).filter(o => !o.off); return ok.length && r() < .6 ? R.roadDo(S, one(ok).id) : R.next(S); }   // somebody on the road (wanderers.js)
     if (M.kind === 'result' || M.kind === 'board') return R.next(S); if (M.kind === 'shop') { const ok = R.offersOf(S).map((o, i) => i).filter(i => !R.offersOf(S)[i].off); return ok.length && r() < .6 ? R.buy(S, one(ok)) : R.next(S); }
     if (M.kind === 'cards') return R.takeCard(S, r() < .8 ? Math.floor(r() * M.cards.length) : null); if (M.kind === 'gear') return R.takeGear(S, r() < .8 ? Math.floor(r() * M.ids.length) : null);
     if (M.kind === 'deck') { const ok = S.me.deck.map((c, i) => i).filter(i => R.eligible(S, S.me.deck[i])); return R.pickCard(S, ok.length && (M.must || r() < .85) ? one(ok) : null); } throw new Error('Unknown modal ' + M.kind); }

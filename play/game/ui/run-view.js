@@ -807,6 +807,25 @@ function start(el, opts) {
   // end of THE HAND
   // ==================================================================================================================================================
   // ==================================================================================================================================================
+  // THE ROAD (added block). People on the road and rivals (play/game/wanderers.js; design/world/living/WANDERERS.md). What they look like is in ui/wanderers-view.js.
+  // Laid over townSheet(), modal(), strip(), describe(), showMap() and act(), whose own lines stay as they are. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.WanderersView && root.DeedsView && R.roadMeeting) { const RV = root.WanderersView.make({ R, S: () => S, esc, plural, sheet, outTiles: o => outTiles(o), deeds: root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }) }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? RV.town(M, town0(M)) : town0(M); }
+    { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'road') return RV.meeting(M); const foe = M.foe, own = M.kind === 'result' && M.road && foe && !K.final('enemy/' + foe) && /^r-/.test(foe); if (own) M.foe = null; let h; try { h = modal0(); } finally { if (own) M.foe = foe; } return !h ? h : M.kind === 'result' && M.road ? RV.outcome(M, h) : M.road && (M.kind === 'town' || M.kind === 'shop') ? RV.tidings(M, h) : h; }; }
+    { const strip0 = strip; strip = () => here() ? RV.strip(strip0()) : strip0(); }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? RV.describe(s, out) : out; }; }
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.roadInk) { const ink0 = mapView.ink, legend0 = mapView.legendMore; mapView.roadInk = true; mapView.ink = env => { ink0(env); RV.ink(env); }; mapView.legendMore = () => (legend0 ? legend0() : '') + RV.legend(); mapView.refresh(); } }; }
+    { const act0 = act, does = { road: a => R.roadDo(S, a), meet: a => R.roadOpen(S, a), await: a => R.roadWait(S, a) };
+      act = d => { const i = String(d).indexOf(':'), f = i > 0 && does[String(d).slice(0, i)]; if (!f || !S || !S.map) return act0(d); K.tip.hide(); if (!f(String(d).slice(i + 1))) return; ui.said = null; heard(); settle(); }; }
+    // Escape leaves a meeting, as it leaves the board of a town
+    root.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.repeat || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || !S.modal || S.modal.kind !== 'road') return; e.stopImmediatePropagation(); e.preventDefault(); act('next'); }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE ROAD
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
   // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.
   // The first leaf is the Journal as it was: ui.sheet stays 'journal', and the promises, their keys and the way on the map are those above. The other five are ui.sheet 'ledger'.
   // Laid over planList(), planItem(), layPlan(), dropMap(), strip(), side(), over(), render() and act(), whose own lines stay as they are. A run without a map has none of it.

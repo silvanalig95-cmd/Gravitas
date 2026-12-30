@@ -57,6 +57,10 @@ if (DATA.keepers) { const K = DATA.keepers, texts = l => o => l(o).filter(Boolea
 // ---- THE HAND (added block): what a load does in a fight, and what a tie holds you to (data/deeds.js). The lines of the deeds are built by the rules: deeds.test.js reads them as they are shown ----
 if (DATA.deeds) { each('deeds', Object.entries(DATA.deeds.LOADS), ['fight']); each('deeds', Object.entries(DATA.deeds.TIES), ['holds']); }
 // ---- end of THE HAND ----
+// ---- THE ROAD (added block): the people on the road and the rivals (data/wanderers.js). The lines of effects are built by the rules: wanderers.test.js reads them as they are shown ----
+if (DATA.wanderers) { const W = DATA.wanderers, asks = l => o => Object.entries(l(o)).flatMap(([k, a]) => [[k + '.line', a.line], [k + '.did', a.did]]).filter(x => x[1]);
+  each('road', W.PEOPLE.map(p => [p.id, p]), ['line', 'way', asks(p => p.asks)]); each('road', W.RIVALS.map(r => [r.id, r]), ['line']); each('road', [['deals', W.DEALS]], [asks(d => d)]); each('road', [['did', W.DID]], Object.keys(W.DID)); }
+// ---- end of THE ROAD ----
 // ---- THE LEDGER (added block): what anybody knows, and the words the ledger is written in (data/ledger.js) ----
 { const L = require('./ledger.js'), know = o => (o.know || []).map((k, i) => ['know[' + i + ']', k[1]]);
   each('ledger', L.REALMS.map(r => [r.name, r]), ['say']); each('ledger', L.REALMS.flatMap(r => [r.ruler, ...r.folk]).map(p => [p.name, p]), ['what', 'line', know]); each('ledger', L.QUARRELS.map(q => [q.over, q]), ['line']);

@@ -327,6 +327,20 @@ The rules are in `../ledger.js`; the design is `design/world/living/LEDGER.md`. 
   Ground is drawn, cut to the lands you have been in (`maskOf`, soft at its edge), then the roads you know, your road, signs, names (none on another), and the frame.
 - **Portraits:** `portrait(o)`. A person without a picture has the arms of the realm.
 
+## People on the road and rivals on the screens (wanderers-view.js, wanderers-view.css)
+
+The rules are in `../wanderers.js`; the design is `design/world/living/WANDERERS.md`. `run-view.js` calls into it from one marked block (THE ROAD).
+
+- **A meeting** (`.wv-meet`): the picture at the left, running softly into the head; the kind with its sign, the name (its tip says what their round is), one line, what
+  they say, and what can be seen of them (Health, how they stand to you, how long they stay, where they go). Below, at most four rectangles in the form of the deeds.
+  "Walk on" is always there and always free, and Escape does the same.
+- **A town** has a rectangle for each of at most two people who are here (`.wv-here`), with the signs of what can be done, and one small button to wait for somebody
+  who is expected. The block of tidings has the part "On the road".
+- **The map** (`ink`): a sign beside the place where somebody was when you last had word, paler with the days and gone after 18; the panel of a place says who, when,
+  and where they were bound. Below the strip stand small signs (`.wv-chips`): who is here, who goes with you, a wager that is open.
+- **Pictures:** `figure/road-<id>`, for a rival `enemy/r-<id>`; until one is painted, the picture that stands in (`look`), and then the drawn figure (`stand`).
+- **Signs:** 18 for the kinds of people (`w-toll`, `w-relic`, …) and one for every rival (`w-rival`).
+
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 
 One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.

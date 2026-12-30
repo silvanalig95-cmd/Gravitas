@@ -1,0 +1,213 @@
+{
+ "_thread": {
+  "people": "figure/road-...: the eighteen people one meets on the road (play/game/data/wanderers.js). From the waist up, each with the one thing they are known by. They are on their way: nobody of them is at home",
+  "rivals": "enemy/r-...: the nine wanderers who live as the player does. Whole standing figures, worn by the road, no two in the same light. The signature card of each shows the same person in the same clothes, in the moment the card is named after"
+ },
+ "figure/road-toll": {
+  "subject": "a tax-farmer, a stout clean-shaven man of fifty with small calm eyes and a double chin, in a dark plum wool gown edged with grey fur and a black felt cap, holding a small iron-bound money chest against his belly with both arms, looking us over as if we were a field",
+  "setting": "in a market square on a dull afternoon, with two hired guards in grey hoods and a laden mule dim behind his shoulders under a low slate-grey sky",
+  "mood": "Patient, well fed, and entirely within his rights. Flat grey daylight on fur and iron."
+ },
+ "figure/road-relic": {
+  "subject": "a tall abbess of sixty with a long pale face and tired steady eyes, in a black wool habit and a white linen veil, one hand laid flat on the lid of a small silver casket with a pointed roof that rests on two poles before her breast",
+  "setting": "on a pilgrim road at dusk, with hooded brothers and their tall thin candles dim behind her under a violet evening sky",
+  "mood": "Grave and worn out, and still walking. Small warm candle flames against a cold violet dusk."
+ },
+ "figure/road-company": {
+  "subject": "the captain of a free company, a lean man of forty with cropped iron-grey hair, a broken nose and a deep crease beside his mouth, in a blackened breastplate over a red quilted coat, weighing a leather purse in his open palm",
+  "setting": "before a row of planted lances and a red and white banner, dim behind him under a windy grey sky with torn cloud",
+  "mood": "Open for business, and in no hurry about it. Cool windy daylight on dark steel."
+ },
+ "figure/road-physic": {
+  "subject": "a woman physician of forty-five with a narrow sallow face marked by old pocks, sharp grey eyes and brown hair bound under a tight linen coif, in a waxed black coat closed to the throat, holding a small glass flask of yellow liquid up before her face",
+  "setting": "at the bedside end of a long low barn, with rows of straw beds dim behind her shoulders, lit from one side by a grey dawn window",
+  "mood": "Curious, tireless, and not kind. Grey window light through yellow glass."
+ },
+ "figure/road-judge": {
+  "subject": "a judge, a gaunt old man with hollow cheeks, a thin straight mouth and white hair cut level at the ears, in a long scarlet gown with a black hood over his shoulders, one lean hand raised with the palm toward us to stop a speech",
+  "setting": "in a high-backed oak chair in a bare town hall, with a barred window of cold morning light behind his shoulder",
+  "mood": "Dry, exact, and long past being moved. Cold white morning light on scarlet wool."
+ },
+ "figure/road-hangman": {
+  "subject": "a hangman, a broad quiet man of fifty with a shaved head, heavy eyelids and thick sloping shoulders, in a brown leather hood pushed back on his neck and a sleeveless leather jerkin, slowly coiling a new hemp rope round one forearm",
+  "setting": "at the corner table of an inn that has emptied round him, with bare benches dim behind him, lit by one tallow candle",
+  "mood": "Gentle, thorough, and always given a table to himself. Low yellow candlelight on hemp."
+ },
+ "figure/road-pedlar": {
+  "subject": "a pedlar, a small wiry man of sixty with a brown creased face, a grey goatee and one eye half shut, in a patched green cloak and a brown felt hood, bent under a tall wicker pack hung with ribbons, holding something small wrapped in red cloth close to his chest",
+  "setting": "beside a hedge on a country road, with the dim tents of a fair far behind him under a pale gold evening sky",
+  "mood": "Friendly, and watching the road behind us. Low gold light on ribbons and red cloth."
+ },
+ "figure/road-players": {
+  "subject": "the leader of a band of players, a big handsome woman of forty with black curls, thick white paint half wiped from her face and a wide tired smile, in a threadbare purple velvet mantle, a crooked gilt wooden crown set askew on her hair",
+  "setting": "before the open back of a painted wagon hung with ragged costumes, by the light of two smoking torches at night",
+  "mood": "Loud, hungry, and ready to die again tomorrow at noon. Red torchlight on worn velvet and cheap gilt."
+ },
+ "figure/road-widow": {
+  "subject": "a widow of thirty-five with a plain broad face burned by the wind, pale eyebrows and set lips, in a dark grey wool shawl drawn over her head, holding a small bunch of dried blue flowers against her breast with both hands",
+  "setting": "on a wide bare heath with rough standing stones dim behind her in the mist, under a low ash-grey morning sky",
+  "mood": "She has stopped weeping, and has not stopped looking. Pale misty light, and one small touch of blue."
+ },
+ "figure/road-rider": {
+  "subject": "a woman courier of thirty with a hard narrow wind-reddened face and a thick fair plait, in a short sheepskin coat and a red wool hood pushed back, a flat leather bag buckled tight across her chest, glancing back over her shoulder",
+  "setting": "at the gate of an inn yard before dawn, with the steaming head of a dun horse dim beside her, under a cold blue dawn sky",
+  "mood": "Half gone already. Cold blue first light, and breath in the air."
+ },
+ "figure/road-drover": {
+  "subject": "a drover, a huge slow man of fifty with a red beard gone grey, a sunburnt neck and small patient blue eyes, in a rough brown wool cloak pinned with a thorn, a short hazel switch held loosely against his shoulder",
+  "setting": "in a narrow green valley, with the backs and wide horns of red hill cattle close behind him under a rainy silver sky",
+  "mood": "Slow, wet, and at peace with it. Soft silver rain light on red hides."
+ },
+ "figure/road-crow": {
+  "subject": "an old woman who strips the dead, thin and upright, with a beaked nose, sunken cheeks and a black kerchief tied under her chin, three belts buckled over her ragged black gown, holding a pair of fine riding gloves out before her",
+  "setting": "on a trampled field at evening, with broken carts and circling crows dim behind her under a dull red dusk",
+  "mood": "Brisk, and without shame. Dull red dusk behind a black kerchief."
+ },
+ "figure/road-crown": {
+  "subject": "a pretender to a throne, a man of twenty-eight with a long proud face, a high curved nose and reddish hair to his shoulders, in a faded blue surcoat over good old mail, a plain gold ring on his thumb, his chin lifted as if a crown were already there",
+  "setting": "at the head of a long table in a borrowed hall, with candles and the dim shapes of drinking captains behind him, warm in the dark",
+  "mood": "Splendid, and behind with the rent. Warm candlelight on blue cloth and old mail."
+ },
+ "figure/road-harper": {
+  "subject": "a harper, a lean man of fifty-five with a grey stubbled face, a wine-red nose and clever sad eyes, in a moss-green tunic with one torn sleeve, a small dark wooden harp held upright against his shoulder, his fingers resting on the strings",
+  "setting": "on a bench beside a tavern hearth, with sleepers wrapped in cloaks dim behind him, lit from below by dying embers",
+  "mood": "He plays better when nobody listens. Low red ember light along a harp and a cheekbone."
+ },
+ "figure/road-fled": {
+  "subject": "a woman who leads refugees, forty years old, with a square soot-stained face, cracked lips and grey-streaked brown hair coming loose from a kerchief, in a torn ochre gown, holding a sleeping small child against her shoulder",
+  "setting": "on a muddy road, with handcarts and bowed people in blankets dim behind her and smoke far off, under a leaden winter sky",
+  "mood": "Too tired for anger, and still at the front. Flat winter light, and a smear of smoke."
+ },
+ "figure/road-hunt": {
+  "subject": "a master of hounds, a dark weathered man of forty-five with a short black beard and a scar through one eyebrow, in a green wool hood and a stained leather hunting coat, a curved cow horn hanging at his chest, one hand lifted for silence",
+  "setting": "in a birch wood in autumn, with the lean shapes of grey hounds dim between the pale trunks behind him in cold morning mist",
+  "mood": "Everything in him is listening. Cold white mist, brown leaves, and no sound."
+ },
+ "figure/road-clerk": {
+  "subject": "a witchfinder's clerk, a neat pale woman of thirty with smooth yellow hair hidden under a stiff white cap, very light eyes and a small polite mouth, in a high-necked black gown, holding a thick shut book bound in pale skin against her breast",
+  "setting": "in a narrow whitewashed room, with a guard in a dark hood dim beside a barred door behind her, lit by hard daylight from one side",
+  "mood": "Courteous, precise, and the worst thing in the village. Hard white daylight on black cloth."
+ },
+ "figure/road-bridge": {
+  "subject": "a bridge-builder, a stooped grey man of sixty-five with a long white-flecked beard, stone dust in the lines of his face and big scarred knuckles, in a rope-belted undyed habit, holding a mason's iron hammer across his chest",
+  "setting": "under the first arch of an unfinished stone bridge, with wooden scaffolding and brown river water dim behind him under a clear pale evening sky",
+  "mood": "Ten arches of penance, and he is not done. Mild evening light off moving water."
+ },
+ "enemy/r-ingeld": {
+  "subject": "a landless knight, a big fair-bearded man of thirty-five in a dented steel breastplate over a torn blue surcoat from which the arms have been cut out, a mended cloak on one shoulder, a long two-handed sword resting on his other shoulder",
+  "setting": "standing before the burnt rafters of a farmhouse on a ploughed hill, dim behind him under a yellow storm sky",
+  "mood": "Proud, hungry, and paid by the head. Yellow storm light on a dented breastplate."
+ },
+ "enemy/r-yrsa": {
+  "subject": "a woman robber off a cold coast, small and sinewy, with sun-bleached hair hacked short, a sealskin coat belted with cord, bare forearms marked with old thin scars, a short curved gutting knife held low in one hand and the other hand held out open",
+  "setting": "standing on wet black shingle between upturned boats, with grey surf dim behind her under a cold white overcast sky",
+  "mood": "Polite, quick, and used to things that wriggle. Cold white sea light on a small curved knife."
+ },
+ "enemy/r-faucane": {
+  "subject": "a duellist of the southern cities, a slender man of forty with a trimmed dark moustache, in a fitted black and wine-red doublet with one short cape, a slim straight sword held upright before his face in salute, his other hand behind his back",
+  "setting": "standing in an empty paved courtyard with a dry fountain, tall shuttered houses dim behind him under a warm rose evening sky",
+  "mood": "Exquisite manners, and a longer reach than one thinks. Warm rose light along a slim blade."
+ },
+ "enemy/r-gwinoss": {
+  "subject": "a tall gaunt woman of fifty with a long grey-black braid and blue-black fingertips, in a layered gown of dusty black wool hung with small knotted cords, a loop of black thread stretched between her raised hands",
+  "setting": "standing among leaning alder trunks at the edge of a bog, with pale reeds and still water dim behind her under a green-grey twilight",
+  "mood": "Learned, thrown out for it, and still learning. Green-grey twilight, and one black thread."
+ },
+ "enemy/r-basilene": {
+  "subject": "a warrior nun, a strong square-shouldered woman of forty-five with a scorched scar down one cheek, in a singed white habit and a grey wool cloak girded for walking, a plain heavy iron-shod staff held level in both hands",
+  "setting": "standing in the roofless nave of a burnt church, with charred beams and a pale broken window dim behind her in cold clear morning light",
+  "mood": "Merciful, tired, and in the way. Clear morning light on scorched white wool."
+ },
+ "enemy/r-torga": {
+  "subject": "a woman hunter of the far north, long-limbed and still, with a pale freckled face, frost in her red-brown hair, in a white reindeer-hide coat and soft hide boots bound with thongs, a short spear held loosely low at her side",
+  "setting": "standing knee-deep in fresh snow between black pines, with a line of single footprints behind her under a blue winter dusk",
+  "mood": "In no hurry at all. Blue snow light, black trees, and one set of tracks."
+ },
+ "enemy/r-pravel": {
+  "subject": "a grey-moustached sergeant of sixty in a battered iron hat and a patched red and white livery coat over mail, a heavy falchion resting on his shoulder, with three ragged spearmen in the same faded livery standing close behind him",
+  "setting": "on a rutted road beside a leaning wayside cross, with a flat plain dim behind them under a wide leaden autumn sky",
+  "mood": "What is left of sixty men, and still in step. Dull autumn light on worn livery."
+ },
+ "enemy/r-hask": {
+  "subject": "a man who climbed out of his own grave, huge and grey-skinned, with earth in his beard and hair, deep-sunk burning eyes, in the rags of a burial shroud wound over old scale mail, a notched bearded axe hanging from one fist",
+  "setting": "standing before the black open mouth of a grass-grown barrow, with fresh turned earth round it under a moonlit night sky with thin cloud",
+  "mood": "He owes the ground a body, and is not particular whose. Hard blue moonlight on grey skin."
+ },
+ "enemy/r-lamidor": {
+  "subject": "a pleasant round-faced man of thirty-five with soft brown curls and a warm open smile, in a good tawny travelling cloak and a clean white shirt, holding out a small uncorked clay bottle to us in one hand, a thin dagger half hidden behind his back in the other",
+  "setting": "at a sunny crossroads with a big old oak, a cheerful inn dim behind him under a clear bright spring sky",
+  "mood": "Everybody's friend. Bright kindly daylight, and one thing that does not fit."
+ },
+ "card/s_bythehead": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a big fair-bearded knight in a dented steel breastplate over a torn blue surcoat, seen from the ground, both arms raised high with a long two-handed sword held up behind his head, his mouth open in a shout",
+  "setting": "on a ploughed hill, with the burnt rafters of a farmhouse far behind him under a yellow storm sky",
+  "mood": "The weight is counted out in coin, and he needs the coin. Yellow storm light behind a dark raised shape."
+ },
+ "card/s_purseorskin": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a small sinewy woman with hacked sun-bleached hair in a belted sealskin coat, leaning towards us with one open palm held out, a short curved gutting knife held upright beside her cheek, her eyebrows raised in question",
+  "setting": "on wet black shingle, with the dark hull of an upturned boat behind her under a cold white overcast sky",
+  "mood": "A civil question with two answers. Cold flat sea light on a small curve of steel."
+ },
+ "card/s_afteryou": {
+  "shot": "deed",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a slender man with a trimmed dark moustache in a fitted black and wine-red doublet, bowing slightly beside an open door, one arm swept wide to show the way through, a slim straight sword held low and ready in his other hand",
+  "setting": "in an empty paved courtyard with tall shuttered houses, the doorway black beside him, under a warm rose evening sky",
+  "mood": "After you, he says, and means it. Low rose sun, and a very dark doorway."
+ },
+ "card/s_everyknot": {
+  "shot": "person",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a tall gaunt woman with a long grey-black braid in a layered gown of dusty black wool, holding a long black cord up at the height of her eyes with a row of small tight knots along it, her eyes lowered to the last knot",
+  "setting": "among leaning alder trunks, with pale reeds and still bog water dim behind her in a green-grey dusk",
+  "mood": "Each knot is something that was just done. Green-grey dusk, and a quiet that counts."
+ },
+ "card/s_putitdown": {
+  "shot": "deed",
+  "who": "two",
+  "light": "dawn",
+  "subject": "a strong square-shouldered nun in a singed white habit standing with a plain wooden staff held out level before her, and three paces from her a man in a brown jack sunk to his knees in the ash, looking up at her with his arms hanging",
+  "setting": "in the roofless nave of a burnt church, with charred beams and a broken window behind them against a pale gold dawn",
+  "mood": "She could, and she would rather not. Pale gold dawn on ash and scorched white wool."
+ },
+ "card/s_atease": {
+  "shot": "back",
+  "who": "two",
+  "light": "snow",
+  "subject": "a long-limbed woman in a white reindeer-hide coat, seen from behind, crouched among snowy pine branches with a short spear in her hand, looking down at a traveller in a brown cloak who sits resting by a tiny fire far below her",
+  "setting": "on a snowbound wooded slope in the far north, blue shadows between the black pines, under a clear frozen evening sky",
+  "mood": "He has just taken off his gloves. Blue snow light, and one small warm point far down."
+ },
+ "card/s_eventrade": {
+  "shot": "deed",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a grey-moustached sergeant in a battered iron hat and a patched red and white livery coat, striding straight towards us with his mouth set, and close behind his shoulders three ragged men in the same faded livery, all of them limping, none of them slower than he is",
+  "setting": "on a rutted road across a flat plain, with a leaning wayside cross far behind them under a leaden overcast sky",
+  "mood": "He knows to the man what this will cost, and he comes. Dull even light on worn livery."
+ },
+ "card/s_owedground": {
+  "shot": "below",
+  "who": "one",
+  "light": "night",
+  "subject": "a huge grey-skinned man with earth in his beard and the rags of a burial shroud wound over old scale mail, seen from the ground, climbing up out of a dark pit with both arms spread wide on the grass at its edge, his sunken eyes fixed on us",
+  "setting": "before the black mouth of a grass-grown barrow, with clods of fresh earth round him under a moonlit night sky with thin cloud",
+  "mood": "He was put there once already, and it did not hold. Hard blue moonlight on earth and grey skin."
+ },
+ "card/s_letmehelp": {
+  "shot": "person",
+  "who": "one",
+  "light": "clear",
+  "subject": "a pleasant round-faced man with soft brown curls and a warm open smile, in a tawny travelling cloak and a clean white shirt, holding a small clay bottle out to us with its cork already drawn, his head tilted kindly to one side",
+  "setting": "under the green branches of a big old oak at a crossroads, with a white inn small behind him under a clear bright spring sky",
+  "mood": "So very kind, and so quick with the cork. Bright friendly daylight, a little too bright."
+ }
+}

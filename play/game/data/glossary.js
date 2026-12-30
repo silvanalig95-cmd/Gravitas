@@ -134,6 +134,12 @@ Object.assign(GLOSSARY, {
   tie: { name: 'Tie', icon: 'tie', text: 'Something you have bound yourself to. It lies in your deck as a card that you can play in every fight, and it holds you to something on the map. No service removes it. You can have 3 ties at most, one of each kind.' },
 });
 // ---- end of THE HAND ----
+// ---- THE ROAD (added block): people on the road and rivals (play/game/wanderers.js) ----
+Object.assign(GLOSSARY, {
+  'on the road': { name: 'On the road', icon: 'w-rider', text: 'Somebody with a round of their own. They go where their own business takes them, whether you are there or not. You meet them where they are. A town tells you where they were last seen, and where they were bound.' },
+  wanderer: { name: 'A wanderer like you', icon: 'w-rival', text: 'Four or five others live as you do in a run. They empty camps, do errands, claim bounties, buy the rare thing, and get hurt. A place they have emptied is empty. If one of them does your errand, nothing is broken. If one of them dies, that is the end of them for this run.' },
+});
+// ---- end of THE ROAD ----
 // ---- The Stone Rite (design/cards/stone-rite.js): what stands on the field. Two kinds of card, and the two words of a Rite ----
 Object.assign(GLOSSARY, {
   rite: { name: 'Rite', icon: 'rite', colour: 'rite', kind: 'Kind of card', text: 'A Rite card stays on the field beside you when you play it. Each time you end the round, before the enemy’s cards take effect, the Rite does what its card says after “Each round”, and it counts the round. You can have 1 Rite at a time: a Rite card cannot be played while a Rite of yours stands. If an attack of the enemy takes Health from you, your Rite is broken when the round ends: it goes to your discard pile and does nothing. Health your Ally loses, Hex, and Health you pay yourself do not break it. Your attributes add nothing to what a Rite deals, and Armour does not reduce it. What a Rite deals is no attack of yours: Counter does not answer it.',

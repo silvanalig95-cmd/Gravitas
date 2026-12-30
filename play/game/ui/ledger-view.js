@@ -148,6 +148,8 @@ function make(env) {
   // ---------------------------------------------------------------------------------------------------------------- 3. people
   const painted = p => p.kind === 'figure' && !K.final('figure/' + p.id) && p.fig ? p.fig : p.id;
   function portrait(o, w, h) { const p = o.pic || {}, st = o.group === 'ruler' && p.kind === 'figure' ? (L.DATA.REALMS[o.realm].ruler.stand) : p.fig, dead = o.mark === 'dead' ? 'dead' : '';
+    if (p.kind === 'sign') return `<span class="kit-plate lg-arms" style="width:${w}px;height:${h}px"><span class="win wv-sign h-${p.hue}">${ic(p.id)}</span></span>`;   // THE ROAD (added line): a rumour has a sign, and no face
+    if (p.look && !K.final(p.kind + '/' + p.id)) { const i = p.look.indexOf('/'), k = p.look.slice(0, i); return K.plate(k === 'enemy' ? 'foe' : k, p.look.slice(i + 1), w, h, { cls: dead }); }   // THE ROAD (added line): the picture that stands in, as on the sheet of a meeting
     if (p.kind === 'enemy') return K.plate('foe', p.id, w, h, { cls: dead }); if (p.kind === 'follower') return K.plate('follower', p.id, w, h, { cls: dead });
     const id = o.group === 'ruler' && !st && !K.final('figure/' + p.id) ? null : painted({ kind: 'figure', id: p.id, fig: st }); if (o.group === 'folk' || (o.group === 'ruler' && !id)) return `<span class="kit-plate lg-arms" style="width:${w}px;height:${h}px"><span class="win">${shield(tintOf(o.realm))}</span></span>`; return K.plate('figure', id, w, h, { cls: dead }); }
   function peopleLeaf() { const l = L.people(S()), on = l.find(p => p.id === ui.lgP) || l[0], o = L.person(S(), on.id);

@@ -249,9 +249,24 @@ const isLoad = c => !!(X.CARDS[c.id] || {}).load, LOAD_WORTH = S => S.me.body < 
       for (let i = 0; i < q.length && best == null; i++) { const id = q[i]; if (steps[id] > 7) break; if (id !== at && W.sites[id].kind === 'town' && !(avoid && avoid(id)) && R.deedsAt(S, id).length && !((WHEN.get(S) || {})[id] > S.map.day - 12)) { if (R.Troubles.closed(S, id)) { best = id; break; } if (near == null) near = id; } for (const k of W.sites[id].edges) { const e = W.edges[k], nb = e.a === id ? e.b : e.a; if (!from.has(nb)) { from.set(nb, id); steps[nb] = steps[id] + 1; q.push(nb); } } }
       if (best == null) best = near; if (best != null) { let x = best; while (from.get(x) !== at) x = from.get(x); return x; } } return toward1(S, avoid); }; }
 // ---- end of THE HAND ----
+// ---- THE ROAD (added block): the bot and the people on the road, and rivals (wanderers.js) ----
+// The plainest way once more: it speaks to whoever stands in a town half the time, and does one of the things it is shown half the time where it can (a foul one one time in four).
+// A fight it takes only while it is not hurt. It never walks to anybody and never waits. ROAD_TALLY() gives who was met, what was taken, and what the rivals did.
+// `roads(false)`: a bot that passes by all of it. `follow(true)`: a bot that walks to whoever it knows of within 6 moves, for measuring the player who goes after them.
+const ROAD_SEEN = {}; if ('roadHook' in R) R.roadHook = (k, id, n) => { const t = ROAD_SEEN[k] = ROAD_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0, by: {} }; x.n++; if (typeof n === 'number') x.sum += n; else if (n) x.by[n] = (x.by[n] || 0) + 1; };
+const ROAD_TALLY = () => ROAD_SEEN; let ROADS = true, FOLLOW = false; const roads = on => { ROADS = !!on; }, follow = on => { FOLLOW = !!on; };
+{ const runStep3 = runStep, toward2 = toward, SPOKE = new WeakMap(), WENT = new WeakMap(), spoke = S => { let l = SPOKE.get(S); if (!l || l.at !== S.map.at || l.day !== S.map.day) SPOKE.set(S, l = { at: S.map.at, day: S.map.day, ids: new Set() }); return l.ids; };
+  runStep = function (S, r, bot) { const M = S.modal; if (S.fight || !M || !R.roadHere) return runStep3(S, r, bot); if (M.kind === 'road' && !ROADS) return R.next(S);
+    const m = S.me, hurt = m.body < m.max * .55; if (M.kind === 'town' && ROADS) { const ids = spoke(S); for (const id of R.roadHere(S)) { if (ids.has(id)) continue; ids.add(id); if (r() < .5) return R.roadOpen(S, id); } }
+    if (M.kind !== 'road') return runStep3(S, r, bot);
+    const ok = R.roadOptions(S, M.who).filter(o => !o.off && !(o.price > m.coin - 5) && !(o.foe && hurt)); if (!ok.length || r() < .5) return R.next(S); const o = ok[Math.floor(r() * ok.length)]; return r() < (o.foul ? .25 : 1) ? R.roadDo(S, o.id) : R.next(S); };
+  toward = function (S, avoid) { if (FOLLOW && S.map && R.roadMarks) { const l = R.roadMarks(S).map(x => ({ id: x.id, to: x.bound != null && x.eta > S.map.day ? x.bound : x.site })).filter(x => x.to !== S.map.at && !((WENT.get(S) || {})[x.id] > S.map.day - 10)).map(x => ({ x, w: R.wayTo(S, x.to) })).filter(q => q.w && q.w.moves && q.w.moves <= 6 && !(avoid && avoid(q.w.sites[1])) && !R.Troubles.closed(S, q.x.to)).sort((a, b) => a.w.days - b.w.days);
+      if (l.length) { const q = l[0]; if (q.w.moves === 1) { if (!WENT.has(S)) WENT.set(S, {}); WENT.get(S)[q.x.id] = S.map.day; } return q.w.sites[1]; } } return toward2(S, avoid); }; }
+// ---- end of THE ROAD ----
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
 Object.assign(module.exports, { HAND_TALLY, seek, hands });   // THE HAND (added line)
+Object.assign(module.exports, { ROAD_TALLY, roads, follow });   // THE ROAD (added line)
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();
