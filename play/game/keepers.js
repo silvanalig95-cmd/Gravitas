@@ -221,7 +221,7 @@ function attach(E) {
     if (o.pay && (o.pay.k === 'trophy' || o.pay.k === 'card')) { payDeck(S, X, o.pay, o, payTitle(o.pay), (o.fx || []).concat([['law', 'ktook', what]])); return true; }
     S.me.coin -= o.price; keep(S); t.st.taken = true; if (o.pay && o.pay.k === 'news') spendNews(S); if (o.pay && o.pay.k === 'load' && api.landHook) api.landHook.pay.take(S, o.pay.type);
     E.apply(S, o.fx || [], out); S.note = out; S.last = { sheet: 'town', site: X.site, took: what, id: t.st.id, label: o.label }; note('take', what + ':' + t.st.id); if (S.over) return true;
-    if (S.queue.length) { S.queue.push(X); S.modal = S.queue.shift(); } return true; }
+    if (S.pending) { S.queue.push(X); E.advance(S); } else if (S.queue.length) { S.queue.push(X); S.modal = S.queue.shift(); } return true; }
   E.DEEDS.ktook = (S, out, what) => { const X = S.queue.find(m => m && m.kind === 'town'), t = X && townThing(S, X, what); if (!t) return; t.st.taken = true; S.last = { sheet: 'town', site: X.site, took: what, id: t.st.id }; behind(S, X); note('take', what + ':' + t.st.id); };
   // leaving a town: the stranger is gone, and you carry the town's news
   function next(S) { const X = S && S.modal, town = X && X.kind === 'town' && on(S) ? X : null; if (!next0(S)) return false;

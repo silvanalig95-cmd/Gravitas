@@ -30,7 +30,8 @@ function step(S) { const M = S.modal; if (S.fight) return sim.runStep(S, rnd, 'p
 const until = (S, there, most) => { for (let i = 0; i < (most || 300) && !S.over && !there(S); i++) step(S); return !S.over && there(S); };
 const atSheet = S => !S.fight && !!S.modal && (S.modal.kind === 'town' || S.modal.kind === 'shop');
 function toSheet(S, id) { clear(S); R.jump(S, id, true); if (!S.modal && !S.fight) R.visit(S);   // a place one has been to before is entered again
-  until(S, atSheet, 60); return atSheet(S) ? S.modal : null; }
+  for (let i = 0; i < 200 && !S.over && !atSheet(S); i++) { if (S.fight && !S.fight.done) S.me.body = S.me.max; step(S); }   // a choice on the way may set off a fight, which is fought before the town opens; this traveller lives through it
+  return atSheet(S) ? S.modal : null; }
 // a town on a day like any other, with nobody passing through: the sheet is laid again without them
 function plainDay(S, day, stranger) { const X = S.modal; if (!X || X.kind !== 'town') return X; R.next(S); until(S, T => !T.fight && !T.modal, 60); R.townSet(S, X.site, day || null, stranger || null); R.visit(S); until(S, atSheet, 60); return S.modal; }
 function toKeeper(S, site, sid) { let M = toSheet(S, site); if (!M) return null; if (M.kind === 'town') { M = plainDay(S); if (!M || M.kind !== 'town') return null; R.shop(S, M.shops.findIndex(x => x.id === sid)); } return S.modal && S.modal.keeper ? S.modal : null; }
@@ -202,5 +203,20 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
     try { if (S.modal && S.modal.kind === 'shop') { R.offersOf(S).forEach(o => R.gives(S, o)); } if (S.modal && S.modal.kind === 'town') { R.townOffer(S, 'day'); R.townOffer(S, 'stranger'); }
       for (let i = 0; i < 1500 && !S.over; i++) { sim.runStep(S, rn, 'plain'); moved++; if (S.modal && S.modal.kind === 'town' && S.modal.week) towns++; } } catch (e) { err = e.message + ' ' + String(e.stack).split('\n')[1]; break; } }
   say(!err && moved > 1500 && towns > 0, 'each loads, plays on, and finds the week and the keepers at its next town', err || `${moved} steps, ${towns} town sheets`); }
+
+// 9. A choice that sets off a fight: the fight comes at once, before the town, the shop, or whoever else was waiting, and these come back after the spoils.
+{ const evs = Object.values(R.D.events).filter(e => (e.options || []).some(o => (o.fx || []).some(f => f[0] === 'fight'))), PLACE = ['town', 'shop', 'board', 'road']; let tried = 0; const wrong = [];
+  for (const e of evs) for (let j = 0; j < e.options.length; j++) { if (!(e.options[j].fx || []).some(f => f[0] === 'fight')) continue; const S = R.newRun(31 + tried, HERO); if (!until(S, S => S.modal && S.modal.kind === 'town' && !S.pending, 900)) { const W = R.world ? R.world(S) : null; void W; }
+    const town = S.modal && S.modal.kind === 'town' ? S.modal : { kind: 'town', site: S.map ? S.map.at : 0, services: [] }; S.me.coin = 200; S.me.body = S.me.max; S.queue = [town]; S.modal = null; S.pending = null; S.fight = null; const real = R.lack; void real;
+    R.open(S, { event: e.id }); const ev = [S.modal].concat(S.queue).find(m => m && m.kind === 'event'); if (!ev) continue; S.queue = [town]; S.modal = ev; ev.options[j] = Object.assign({}, ev.options[j], { need: undefined, off: undefined }); if (!R.choose(S, j)) continue; tried++;
+    let early = null; for (let i = 0; i < 30 && !S.fight && !S.over && S.pending; i++) { if (S.modal && PLACE.includes(S.modal.kind)) { early = S.modal.kind; break; } step(S); } if (early) { wrong.push(`${e.id} ${j}: ${early} before the fight`); continue; }
+    if (S.over || !S.fight) { if (!S.over && ![S.modal].concat(S.queue).some(m => m === town)) wrong.push(`${e.id} ${j}: no fight, and the town is gone`); continue; }
+    if ([S.modal].concat(S.queue).includes(town)) wrong.push(`${e.id} ${j}: the town waits in the queue of the fight`); S.fight.done = 'slain'; R.fightOver(S); if (S.over) continue; const l = [S.modal].concat(S.queue).filter(Boolean);
+    if (l[0].kind !== 'result' || l[l.length - 1] !== town || S.after) wrong.push(`${e.id} ${j}: after the fight ${l.map(m => m.kind).join(', ')}`); }
+  say(tried >= 25 && !wrong.length, `a choice that sets off a fight: ${tried} of them, the fight comes first and the town after its spoils`, wrong.slice(0, 6).join(' · ') || `${tried} tried`);
+  // and in runs played by the rules, no place is ever on the table while a fight waits
+  let looked = 0, held = 0; const bad9 = []; for (let w = 0; w < 24; w++) { const S = R.newRun(900 + w, Object.keys(R.D.heroes)[w % 10]), rn = (n => () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; })(77 + w);
+    for (let i = 0; i < 700 && !S.over; i++) { sim.runStep(S, rn, 'plain'); looked++; if (S.after) held++; if (S.pending && S.modal && ['town', 'shop', 'board'].includes(S.modal.kind)) { bad9.push(`${S.modal.kind} in world ${900 + w}`); break; } if (!S.over && !S.pending && !S.fight && S.after) { bad9.push(`put by and forgotten in world ${900 + w}`); break; } } }
+  say(!bad9.length && held > 0, `in ${looked} steps of 24 runs no place stands before a fight that waits (${held} steps with a place put by)`, bad9.slice(0, 4).join(' · ') || 'nothing was ever put by'); }
 
 console.log(bad ? `keepers.test: ${bad} of ${done} checks FAILED.` : `keepers.test: all ${done} checks passed.`); process.exit(bad ? 1 : 0);

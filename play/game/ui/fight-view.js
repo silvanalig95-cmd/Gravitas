@@ -172,7 +172,7 @@ function mount(el, S, opts) {
       if (x) for (const r of K.numberTip(x, S, 'foe', c, true, true).rows) rows.push([r[0], r[1], 'sub']);
       for (const r of b.why) rows.push([r[0], r[1], 'sub']);
       if (b.n.length > 1) rows.push([b.n.every(n => n === b.n[0]) ? `${b.n.length} blows of ${b.n[0]}` : `Blows of ${b.n.join(', ')}`, String(total), 'sub']); }
-    return { h: 'The enemy deals', i: 'fight', k: 'This round, before your Guard', rows: rows.length ? rows : null, sum: rows.length ? ['The enemy’s attacks, in all', String(P.incoming)] : null, t: rows.length ? null : 'The enemy does not attack you this round.' }; }
+    return { h: 'The enemy deals', i: 'fight', k: 'This round, before your Guard', rows: rows.length ? rows : null, sum: rows.length ? ['The enemy’s attacks, in all', String(P.incoming)] : null, t: ((l) => l.length ? whyUnlanded(l) : rows.length ? null : 'The enemy does not attack you this round.')(unlanded()) }; }
   // where a fighter's Guard came from this round (the rules keep the list), and what is left of it
   function guardTip(a) { const F = S.fight, who = a === 'me' ? F.me : F.foe, g = Math.max(0, who.guard), list = who.guardFrom || [], got = list.reduce((s, x) => s + x.n, 0), rows = list.map(x => [x.from, K.signed(x.n)]);
     if (got > g) rows.push([a === 'me' ? 'Used up by the enemy’s attacks' : 'Used up by your attacks, or removed', K.signed(g - got)]); else if (got < g) rows.push(['From before this round', K.signed(g - got)]);
@@ -397,7 +397,7 @@ function mount(el, S, opts) {
         case 'heal': if ((got('heal') || n) > 0) add('body', `The enemy +${got('heal') || n} Health`, 'foe'); break;
         case 'bonus': if (e[1] > 0) add('fight', `The enemy’s attacks +${e[1]}`, 'foe', { note: 'For the rest of the fight.' }); break;
         case 'rage': if (e[1] > 0) add('nerve', `The enemy +${e[1]} Rage`, 'foe', { word: 'rage' }); break;
-        case 'pace': if (e[1] > 0) add('card', `The enemy plays ${plural(e[1], 'more card')} a round`, 'foe'); break; } };
+        case 'pace': if (e[1] > 0) add('card', `The enemy +${plural(e[1], 'card')} a round`, 'foe'); break; } };
     const walk = (fx, c, cond, live) => { for (const e of fx || []) { if (!Array.isArray(e)) continue;
         if (e[0] === 'if') { let ok = false; try { ok = !!X.test(C, e[1], 'foe'); } catch (x) { /* a condition the copy cannot ask: shown as not holding */ } walk(e[2], c, { q: e[1], holds: live && ok }, live && ok); walk(e[3], c, { q: e[1], holds: live && !ok, not: true }, live && !ok); }
         else if (e[0] === 'chance') { walk(e[2], c, { chance: e[1], holds: false }, false); walk(e[3], c, { chance: 1 - e[1], holds: false }, false); }
@@ -441,26 +441,33 @@ function mount(el, S, opts) {
   function falterTag(c, Kd) { const lost = Math.max(0, V.foe.lostNow || 0), on = lost >= Kd.falter; let full = 0, half = 0; try { const p = X.parts(c, S, 'foe').find(x => x.k === 'a'), fp = p && p.parts.find(x => x.from === 'falter'); full = p ? p.value - (fp ? fp.n : 0) : 0; half = Math.floor(full / 2); } catch (e) { full = half = 0; }
     const tip = { h: `Falters ${Kd.falter}`, i: 'fight', k: on ? 'Faltered: deals half' : `${lost} of ${Kd.falter} Health taken this round`, t: [on ? `The enemy has lost ${lost} Health this round. This attack deals half: ${half} instead of ${full}.` : `The enemy has lost ${lost} Health this round. ${Kd.falter - lost} more, and this attack deals half: ${half} instead of ${full}.`, G('falters')] };
     return `<span class="flt${on ? ' on' : ''}"${K.tip(tip)}>${on ? 'Faltered · deals half' : `Falters ${Kd.falter} · ${lost} taken`}</span>`; }
+  // The attacks the enemy shows and never gets to: the enemy breaks or falls at the end of the round before it comes to them. The screen says so twice, on the
+  // card and beside the numbers, for otherwise a card that deals 11 stands above "the enemy deals 0" and nothing tells you why.
+  const unlanded = () => { const P = st.P, f = S.fight.foe; if (!P || !(P.end === 'broke' || P.end === 'slain') || f.stalled || hidden()) return []; const hit = new Set((P.hits || []).map(h => h.uid)); return f.shown.filter(c => !c.gone && !hit.has(c.uid) && X.strikes(S, c)); };
+  function whyUnlanded(l) { const P = st.P, f = S.fight.foe, own = f.shown.filter(c => !c.gone && (X.def(c).fx || []).some(e => e[0] === 'pay')), n = Math.max(0, P.foeLoses || 0), ends = P.end === 'slain' ? 'is slain' : 'breaks', it = l.length === 1 ? (P.incoming ? `${X.def(l[0]).name} lands` : 'its attack lands') : 'its attacks land';
+    return n && own.length === 1 ? `${X.def(own[0]).name} costs the enemy ${n} Health first. The enemy ${ends} before ${it}.` : n ? `The enemy loses ${n} Health first, and ${ends} before ${it}.` : `The enemy ${ends} before ${it}.`; }
   // The exchange of the round. Tokens of one build (a symbol, the number, its name under it): your Guard on your side, what the
   // enemy deals on the enemy's side, and between them the answer, what you lose, with the stronger rule. Past a thin rule, at the enemy's
   // end, stands the enemy's Guard: Guard is shown here and nowhere else. The two Guards stay in sight while the enemy's turn plays. The marks on either side point
   // at the answer. What Guard does not block (Hex, Doom, a blow that goes past it) is a token of its own beside what the enemy deals.
   // What else the enemy's cards do this round stands as plates at the end it lands on: at your end what falls on you, at the enemy's end
   // what the enemy gains (hollow while its condition does not hold). Every number opens what it is made of.
-  function sumHtml() { const F = S.fight, P = F.done ? null : st.P, hid = hidden(), g = Math.max(0, V.me.guard), mine = [], theirs = [], chips = [];
-    const note = (ic, cls, html) => `<div class="warn${cls ? ' ' + cls : ''}">${K.icon(ic)}<span>${html}</span></div>`, to = '<i class="to fade"></i>';
+  function sumHtml() { const F = S.fight, P = F.done ? null : st.P, hid = hidden(), g = Math.max(0, V.me.guard), mine = [], theirs = [], chips = [], miss = unlanded(), why = miss.length ? whyUnlanded(miss) : '';
+    const note = (ic, cls, label, tip) => chipHtml({ ic, cls, label, tip: { h: label, i: ic, t: tip } }),   // what the round comes to is a plate like every other, at the end it is about
+       to = '<i class="to fade"></i>';
     const tok = (cls, ic, n, cap, tip) => `<span class="tk ${cls}"${K.tip(tip)}><b>${K.icon(ic)}<span class="n">${n}</span></b><small>${cap}</small></span>`; let a = tok('atk fade quiet', 'fight', '–', 'the enemy deals', null), r = tok('res fade quiet', 'body', '–', 'you lose', null), more = '';
-    if (P && hid) { a = tok('atk fade', 'fight', '?', 'the enemy deals', { h: 'The enemy deals', i: 'fight', t: 'You do not see the enemy’s cards until the enemy plays them.' }); r = tok('res fade quiet', 'body', '?', 'you lose', null); mine.push(note('hidden', 'quiet', 'You do not see what the enemy plays.')); }
+    if (P && hid) { a = tok('atk fade', 'fight', '?', 'the enemy deals', { h: 'The enemy deals', i: 'fight', t: 'You do not see the enemy’s cards until the enemy plays them.' }); r = tok('res fade quiet', 'body', '?', 'you lose', null); theirs.push(note('hidden', 'quiet', 'The enemy’s cards are hidden', 'You do not see the enemy’s cards until the enemy plays them.')); }
     else if (P) { const past = (P.hits || []).reduce((s, h) => s + h.health, 0), rest = P.taken - past, hex = F.me.hex, doom = F.doom.filter(d => d.on === 'me' && d.at <= F.round).reduce((s, d) => s + d.n, 0), scar = F.pw.scar || X.RULES.woundAt;
       a = tok('atk fade' + (P.incoming ? '' : ' quiet'), 'fight', P.incoming, 'the enemy deals', attackTip()); r = tok('res fade ' + (P.taken ? 'bad' : 'fine'), 'body', P.taken, 'you lose', lossTip());
       // what Guard does not block is a token of its own, between what you lose and what the enemy deals
       if (rest > 0) more = tok('oth fade', rest === hex ? 'hex' : rest === doom ? 'skull' : 'body', rest, rest === hex ? 'and Hex on you' : rest === doom ? 'and Doom' : 'and not blocked', lossTip()) + to;
       chips.push(...effects());
-      if (P.end === 'dead') mine.push(note('skull', '', 'This round would kill you.'));
-      else if (P.taken) { if (P.wound) chips.push({ ic: 'wound', label: '1 Wound into your deck', cls: 'bad', tip: { h: '1 Wound into your deck', i: 'wound', k: 'From the Health you lose this round', t: [`You lose ${scar} or more Health in this round.`], words: ['wound'] } }); if (rest < 0) mine.push(note('body', 'fine', 'A limit holds what you lose this round.')); }
-      else if (P.incoming) mine.push(note('guard', 'fine', 'Your Guard blocks all of it.'));
-      else mine.push(note('none', 'quiet', 'The enemy does not attack you this round.'));
-      if (P.end === 'slain' || P.end === 'broke') theirs.push(note('tick', 'fine', P.end === 'slain' ? 'The enemy is slain when the round ends.' : X.wavers && X.wavers(S) ? 'The enemy breaks when you end the round. You can still play cards.' : 'The enemy breaks when the round ends.')); }
+      if (P.end === 'dead') mine.push(note('skull', 'bad', 'This round would kill you', 'If you end the round now, you lose your last Health and the run is over.'));
+      else if (P.taken) { if (P.wound) chips.push({ ic: 'wound', label: '1 Wound into your deck', cls: 'bad', tip: { h: '1 Wound into your deck', i: 'wound', k: 'From the Health you lose this round', t: [`You lose ${scar} or more Health in this round.`], words: ['wound'] } }); if (rest < 0) mine.push(note('body', 'good', 'Your loss is limited', 'A limit holds what you lose this round. Point at the number to see it.')); }
+      else if (P.incoming) mine.push(note('guard', 'good', 'Your Guard blocks all of it', 'The enemy’s attacks take no Health from you this round.'));
+      else if (!why) theirs.push(note('none', 'quiet', 'No attack this round', 'The enemy does not attack you this round.'));
+      const wav = !!(X.wavers && X.wavers(S)), ends = P.end === 'slain' ? 'is slain' : 'breaks';
+      if (P.end === 'slain' || P.end === 'broke') theirs.push(note('tick', 'good', why ? `The enemy ${ends} first` : `The enemy ${ends} this round`, [why || `The enemy ${ends} when the round ends.`, wav ? 'This happens when you end the round. You can still play cards.' : null].filter(Boolean))); }
     if (F.terms && F.terms.pace) { const by = new Map(), rx = /^(\D*)(\d+)(.*)$/; for (const c of chips.splice(0)) { const m = rx.exec(c.label || ''), k = m && [m[1], m[3], c.cls, c.ic].join('|'), o = k && by.get(k); if (!o) { const d = Object.assign({}, c); if (k) by.set(k, d); chips.push(d); continue; } const n = +rx.exec(o.label)[2] + +m[2], T = o.tip || {}, U = c.tip || {}; o.label = m[1] + n + m[3]; o.tip = Object.assign({}, T, { h: o.label, t: [...new Set([].concat(T.t || [], U.t || []))] }); } }   // gauntlet: 4 or 5 cards of the enemy have many effects: those of one kind are added up in one plate
     { const sc = stanceChip(); if (sc) chips.unshift(sc); }   // the Stance stands first among the plates on your side
     const grd = tok('grd' + (g || stanceGuard() ? '' : ' quiet'), 'guard', g + stancePlus(), 'your Guard', stanceGuardTip(guardTip('me'))), cm = chips.filter(x => x.cls !== 'foe').map(chipHtml).join('') + mine.join(''), cf = chips.filter(x => x.cls === 'foe').map(chipHtml).join('') + theirs.join('');
@@ -468,9 +475,9 @@ function mount(el, S, opts) {
     // The row is centred on what you lose: that token stands on the middle of the screen, your Guard to its left, what the enemy deals to its
     // right. The enemy's Guard stands right under what you lose, so the two numbers a round turns on are read in one glance. (A token is 112
     // wide, a mark between two tokens 19; only where the right end has no room does the row move left, and the enemy's Guard moves with it.)
-    const tw = more ? 505 : 374, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - 56 - 131, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = (L.sum.y + 68 < L.nameY ? L.sum.ur0 : zr) - (x + tw + 14), left = !!cf && rw < 190 && lw >= 260, under = !left && ((cm && lw < 190) || (cf && rw < 190)), uy = L.tight ? 72 : 80, fx = x + 131, fy = (L.tight ? 62 : 70) + 8;
+    const tw = more ? 505 : 374, zl = L.zone.l, zr = L.sum.r, x = Math.round(clamp(L.XC - 56 - 131, zl, Math.max(zl, zr - tw))), lw = x - 14 - zl, rw = (L.sum.y + 68 < L.nameY ? L.sum.ur0 : zr) - (x + tw + 14), under = !!((cm && lw < 190) || (cf && rw < 190)), uy = L.tight ? 72 : 80, fx = x + 131, fy = (L.tight ? 62 : 70) + 8;
     // where the ends have no room, the plates stand in one row under the tokens: yours first, then the enemy's
-    const ur = L.sum.ur, half = Math.min(L.XC - zl, ur - L.XC), wide = 2 * half >= 560, ux0 = wide ? L.XC - half : zl, ux1 = wide ? L.XC + half : ur, ends = under ? (cm ? `<div class="fxs fade under l" style="left:${ux0}px;width:${Math.max(60, fx - 10 - ux0)}px;top:${uy}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade under r" style="left:${fx + 122}px;width:${Math.max(60, ux1 - fx - 122)}px;top:${uy}px">${cf}</div>` : '') : left ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}${cf}</div>` : (cm ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade theirs" style="left:${x + tw + 14}px;width:${rw}px">${cf}</div>` : '');
+    const ur = L.sum.ur, half = Math.min(L.XC - zl, ur - L.XC), wide = 2 * half >= 560, ux0 = wide ? L.XC - half : zl, ux1 = wide ? L.XC + half : ur, ends = under ? (cm ? `<div class="fxs fade under l" style="left:${ux0}px;width:${Math.max(60, fx - 10 - ux0)}px;top:${uy}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade under r" style="left:${fx + 122}px;width:${Math.max(60, ux1 - fx - 122)}px;top:${uy}px">${cf}</div>` : '')  : (cm ? `<div class="fxs fade mine" style="left:${zl}px;width:${lw}px">${cm}</div>` : '') + (cf ? `<div class="fxs fade theirs" style="left:${x + tw + 14}px;width:${rw}px">${cf}</div>` : '');
     return `<div class="gv-sum${L.tight ? ' tight' : ''}" style="top:${L.sum.y}px"><div class="terms" style="left:${x}px;width:${tw}px">${grd}<i class="to r fade"></i>${r}${to}${more}${a}</div>${fgrd.replace('<span class="tk fgrd', `<span style="left:${fx}px;top:${fy}px" class="tk fgrd`)}${ends}</div>`; }
   // The Effort you have left: a row of diamonds on the upper rule of the hand, in the middle, gold while they are left, hollow when spent. The
   // word stands small beside them and no count (the count is said when the pointer is on the row); only beyond twelve points, which the
@@ -527,6 +534,7 @@ function mount(el, S, opts) {
   function foeTags(c, Kd) { const f = S.fight.foe, t = (word, spec) => `<span${K.tip(spec)}>${word}</span>`, p = []; let cls = '';
     if (f.stalled) return [{ html: t('Stalled', 'stalled'), cls: 'grey' }];
     if (c.gone) return [{ html: st.spoiled[c.uid] ? t(Kd.until ? 'Stopped' : 'Spoiled', Kd.until ? 'foe:stays' : 'foe:spoil') : c.late ? 'Played next round' : 'Not played this round', cls: 'grey' }];
+    { const l = unlanded(); if (l.includes(c)) { p.push(t('Does not land', { h: 'Does not land', i: 'tick', t: whyUnlanded(l) })); cls = 'fal'; } }
     if (Kd.until) p.push(t('Stays', 'foe:stays')); else if (Kd.wind) p.push(t('Wind-up', 'foe:wind-up'));
     if (Kd.falter) { p.push(falterTag(c, Kd)); if ((V.foe.lostNow || 0) >= Kd.falter) cls = 'fal'; }
     if (Kd.counter) { p.push(t(`Counter ${Kd.counter}`, 'foe:counter')); if (!Kd.wind) cls = 'red'; }

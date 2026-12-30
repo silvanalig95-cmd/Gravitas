@@ -93,7 +93,7 @@
 .gv .fxc .ic { font-size: 15px; flex: none; } .gv .fxc b { font: 800 19px/0 var(--numc); font-feature-settings: 'lnum' 1; letter-spacing: .01em; }
 .gv .fxc.bad, .gv .fxc.foe { border-left-color: #b5463d; } .gv .fxc.bad b, .gv .fxc.foe b { color: var(--bad); } .gv .fxc.good { border-left-color: #6f9c74; } .gv .fxc.good b { color: var(--good); }
 .gv .fxc.hollow { background: #0d0f13b0; border-style: dashed; border-left-style: dashed; color: var(--muted); } .gv .fxc.hollow .ic, .gv .fxc.hollow b { color: var(--muted); opacity: .8; }
-.gv .gv-sum .fxs .warn { height: 28px; align-items: center; padding: 0 4px; }
+.gv .fxc.quiet { color: var(--muted); } .gv .fxc.quiet .ic { color: var(--muted); }
 .gv .warn { font-size: 13.5px; line-height: 1.3; color: var(--bad); display: flex; gap: 7px; align-items: flex-start; } .gv .warn .ic { flex: none; font-size: 16px; margin-top: 1px; } .gv .warn.quiet { color: var(--muted); } .gv .warn.fine { color: var(--good); } .gv .warn + .warn { margin-top: 4px; }
 .gv .warn .shrt { display: none; white-space: nowrap; } .gv .gv-sum.narrow .warn .long { display: none; } .gv .gv-sum.narrow .warn .shrt { display: inline; }
 /* The Effort you have left: a row of diamonds on the upper rule of the hand, in the middle: gold for a point you have, hollow for a point
