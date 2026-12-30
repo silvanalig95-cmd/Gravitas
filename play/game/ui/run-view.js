@@ -224,7 +224,7 @@ function start(el, opts) {
   const sayNote = lead => { const out = (S.note || []).filter(Boolean), html = outTiles(out); ui.said = lead || html ? { lead: lead || '', html } : null; };
   // The player goes to a neighbouring site. The rules settle it at once; the marker walks the way first, and then the sheet or the fight opens.
   function onTravel(site) { if (!mapFree() || !site) return; const id = site.id; if (!R.travel(S, id)) return; K.tip.hide(); ui.said = null; if ((S.note || []).some(o => o && o.say)) sayNote(''); store.save(S); heard();
-    ui.moving = true; ui.target = S.map.at; mapSig = sigOf(); const there = () => { ui.moving = false; ui.target = null; settle(); };
+    if (root.GameSound && !opts.fast) root.GameSound.road(site.sub); ui.moving = true; ui.target = S.map.at; mapSig = sigOf(); const there = () => { ui.moving = false; ui.target = null; settle(); };
     mapView.set({ at: S.map.at, instant: !!opts.fast }).then(there, there); }
   // The camp: one sheet to choose how many nights, with what each choice gives and risks. What came of it is told on one sheet of the rules (a result).
   const risk = c => `${Math.round(c * 10) / 10}%`, LONG = 7;
@@ -608,8 +608,12 @@ function start(el, opts) {
   { const titled = title, drawn = render, acted = act;
     title = () => frontOn() ? front() : choice();
     act = d => { if (d === 'roads') { ui.front = false; K.tip.hide(); return render(); } if (d === 'resume' || d === 'begin') ui.front = false; return acted(d); };
-    render = () => { drawn(); if (!fight) dress(rv); if (fight || rv.classList.contains('onmap')) return; rv.classList.toggle('choosing', choosing()); rv.classList.toggle('ended', !!(S && S.over)); const name = ui.wait ? 'screen/title' : !S ? (frontOn() ? 'screen/title' : 'screen/heroes') : S.over ? 'screen/death' : '', b = name && backdrop(name, frontOn() || ui.wait ? 'full' : '');
+    render = () => { drawn(); if (!fight) { dress(rv); hear(); } if (fight || rv.classList.contains('onmap')) return; rv.classList.toggle('choosing', choosing()); rv.classList.toggle('ended', !!(S && S.over)); const name = ui.wait ? 'screen/title' : !S ? (frontOn() ? 'screen/title' : 'screen/heroes') : S.over ? 'screen/death' : '', b = name && backdrop(name, frontOn() || ui.wait ? 'full' : '');
       if (b) { rv.insertAdjacentHTML('afterbegin', b); rv.classList.add('backed'); if (frontOn()) rv.classList.add('front'); K.paint(rv.firstElementChild); } }; }
+
+  // What is heard here: sound.js is told where you stand and what lies open, and works out the rest from what has changed.
+  function hear() { const Q = root.GameSound; if (!Q || (S && ui.moving)) return; let v = { fight: !!fight, lord: !!(fight && S && S.ctx && S.ctx.kind === 'boss'), camp: ui.sheet === 'camp' };
+    try { const st = S && S.map ? R.standing(S) : null; if (st) { const c = R.scene && st.kind === 'town' ? R.scene(S, st.site) : null, T = c && (c.siege ? 'siege' : c.fever ? 'fever' : null); v = Object.assign(v, { kind: st.kind, sub: st.sub, land: st.land && st.land.kind, ground: R.world(S).sites[st.site].biome, trouble: T }); } else if (S && S.g) v.land = S.g.kind; Q.look(S, v); } catch (e) { if (root.console) root.console.warn(e); } }
 
   // ------------------------------------------------------------------------------------------------ drawing and doing
   function render() { if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
@@ -640,7 +644,7 @@ function start(el, opts) {
   const dropFloat = () => { if (over0) { over0.remove(); over0 = null; pauseFight(false); } };
   function openFight() { const st = S.map ? R.standing(S) : null, L = st && st.land, pl = L ? { name: L.name, kind: L.kind } : null, P = pl && D.places[pl.kind], T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none'; mapEl.style.visibility = 'hidden'; if (ui.sheet === 'character') ui.sheet = null;
     // a fault in the fight screen must never leave the player before a blank page: say so, keep the run, offer another try
-    try { mountFight(pl, P, T); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
+    try { mountFight(pl, P, T); hear(); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
   function mountFight(pl, P, T) {
     fight = root.FightView.mount(el, S, { art: opts.art, fast: !!opts.fast, you: { name: S.me.given || S.me.name, fig: S.me.fig }, place: pl ? { name: pl.name, src: A('place', pl.kind) } : null,
       terms: T ? { name: T.name, rule: T.rule || T.line, what: 'condition on this fight' } : P && P.lawName ? { name: P.lawName, rule: P.law, what: 'law of this land' } : null, onEnd: closeFight, onCharacter: () => character(true) }); }

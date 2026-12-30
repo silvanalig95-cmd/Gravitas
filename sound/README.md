@@ -2,6 +2,9 @@
 
 The sounds are made on your own computer: ComfyUI makes them with Stable Audio 3, and you choose the takes the game uses.
 
+**The place for this is the Studio:** start `Start Gravitas Art Studio.cmd` and open **Sounds** at the top of its page. It does all that is described
+under "Making sounds" below, without the black window. `Make Sounds.cmd` does the same without the Studio, and each finds the takes the other made.
+
 ## Once: get ComfyUI ready
 
 1. **Update ComfyUI.** Stable Audio 3 needs version 0.22 or newer.
@@ -28,6 +31,13 @@ You can begin with the first and the last file. Ambience and music are left out 
 5. Sync with GitHub Desktop. Only the sounds you picked are uploaded (`sound\picked`), not all the takes (`sound\incoming`).
 
 **If a sound is bad,** choose 5 for more takes of it, or say what is wrong with it: then its words are changed in `sounds.json`.
+
+## In the game
+
+A take is heard in the game as soon as it is picked and the page of the game is loaded again. Nothing has to be cut or made louder: the game cuts off
+the silence before a sound and brings every take to the loudness of its kind. A sound that has no take yet is silent, or its nearest relative is
+heard (an axe sounds like the sword). The button with the loudspeaker, at the top right beside the one for the full screen, has a level each for
+effects, ambience, and music, and turns the sound off. It is there from the first picked sound on.
 
 ## For whoever works on this
 

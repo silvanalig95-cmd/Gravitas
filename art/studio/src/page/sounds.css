@@ -1,0 +1,23 @@
+/* The page of the sounds. Colours, buttons, panels and the list on the left are those of app.css. */
+a.brand { text-decoration: none; } .far { margin-left: auto; }
+.files { list-style: none; padding: 0 !important; } .files li { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.files code, .files .to { font: 14px ui-monospace, Consolas, monospace; color: var(--muted); }
+.snd { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 13px 18px 15px; margin-bottom: 12px; }
+.snd.has { border-left: 3px solid var(--acc); padding-left: 16px; }
+.snd .sh { margin: 0; padding: 0; border: 0; display: flex; align-items: baseline; gap: 14px; }
+.snd .nm { font-size: 20px; color: var(--title); } .snd .len { color: var(--dim); font-size: 15px; white-space: nowrap; } .snd .acts { margin: 0 0 0 auto; padding: 0; border: 0; display: flex; gap: 18px; white-space: nowrap; }
+.snd .ws { color: var(--muted); font-size: 15.5px; line-height: 1.35; margin: 2px 0 0; max-width: 1000px; }
+.snd .er { color: var(--bad); font-size: 15.5px; margin-top: 6px; } .snd .wt { color: var(--acc2); font-size: 15.5px; }
+.takes { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; margin-top: 11px; }
+.take { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; background: var(--well); border: 1px solid #2f3641; border-radius: 5px; padding: 9px 12px 9px 10px; }
+.take.pick { border-color: var(--acc); background: #29261f; }
+.play { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--accd); background: var(--panel2); cursor: pointer; padding: 0; display: grid; place-items: center; }
+.play:hover { border-color: var(--acc2); } .play svg { width: 16px; height: 16px; fill: var(--acc2); display: block; }
+.play.on { background: var(--accd); } .play.on svg { fill: #fff6e0; }
+.take .tn { white-space: nowrap; color: var(--text); font-size: 16px; line-height: 1.2; } .take.pick .tn { color: var(--title); font-weight: 600; } .take .tn .old { color: var(--dim); font-size: 14px; font-style: italic; font-weight: 400; }
+.take .tb { display: flex; gap: 14px; font-size: 15px; justify-self: end; } .take .tb .linkbtn.rm { color: var(--dim); } .take .tb .linkbtn.rm:hover { color: var(--bad); }
+.seek { grid-column: 2 / 4; height: 13px; display: flex; align-items: center; cursor: pointer; } .seek span { display: block; width: 100%; height: 4px; border-radius: 2px; background: #2b313b; overflow: hidden; } .seek i { display: block; height: 100%; width: 0; background: var(--acc); }
+.edit { margin-top: 10px; display: grid; gap: 10px; max-width: 1000px; }
+.edit textarea { width: 100%; min-height: 78px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; line-height: 1.4; resize: vertical; }
+.edit input { width: 76px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; text-align: right; } .edit label { display: flex; align-items: center; gap: 9px; color: var(--muted); }
+.edit textarea:focus, .edit input:focus { border-color: var(--accd); outline: none; box-shadow: 0 0 0 1px var(--accd); }

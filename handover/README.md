@@ -32,13 +32,14 @@ says how work is done here, what is built, what is open, and in which order it i
 | Travel orders: a place further along the roads, walked to stop by stop with Space | `orders.js` (`S.map.order`) | none | `ui/orders-view.js`, block TRAVEL ORDERS in `ui/run-view.js` | `MAP.md` |
 | A land at peace, the empty seat of a beaten lord, and what realms do (bounties, wardens, coin for a rival's post, borders given up, a price on you) | `realms.js` (`S.map.realms`) | `data/realms.js` | `ui/realms-view.js`, block THE REALMS in `ui/run-view.js` | `MAP.md`, `design/world/living/REALMS.md` |
 | The Gauntlet: fights and drafting without the map | `gauntlet.js` | as the run | `ui/gauntlet-view.js` | `design/gauntlet/GAUNTLET.md` |
+| What is heard: effects, ambience, music | none | `sound/picked/manifest.js` and the takes beside it (written by the Studio's page **Sounds**); the list of sounds: `sound/sounds.json` | `ui/sound.js` (told by `hear()` in `ui/fight-view.js` and `ui/run-view.js`) | `sound/README.md` |
 
 Data is built: `node play/game/data/make-places.js`, then `node play/game/data/build.js` (writes `data/game.js`). The map: `node play/game/make-world.js`.
 The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalogue of enemies: `node design/cards/make-foes.js` (writes `foes.md`).
 A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute), then `data/build.js` again.
 
 **Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
-`gauntlet`, `ledger`, `wanderers`, `ways`, `realms`, `orders` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, and `orders` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two
+`gauntlet`, `ledger`, `wanderers`, `ways`, `realms`, `orders` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, and `orders` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`; and `sound` (with test tones, no folder). `voices` and `input`
 fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sounds: Gravitas Art Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314171c'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)' fill='%23c9a467'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="sounds.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/" title="To the pictures">
+    <span class="gem"></span>
+    <span class="brandname">Gravitas Art Studio</span>
+    <span class="brandsub">for the game</span>
+  </a>
+  <div class="tabs"><a class="tab" href="/">Pictures</a><a class="tab on" href="/sounds.html">Sounds</a></div>
+  <nav class="far"><a class="toplink" href="/repo/play/game/index.html" target="_blank" rel="noopener">Play the game</a></nav>
+</header>
+
+<div class="band bad" id="offline" hidden>
+  The program does not answer. It was closed, or it is still starting. Start it with the file
+  "Start Gravitas Art Studio.cmd" in the repository's folder. This page then goes on by itself.
+</div>
+
+<section class="status">
+  <div class="panel" id="comfy"></div>
+  <div class="panel" id="making"></div>
+</section>
+<div id="bands"></div>
+
+<main>
+  <aside class="groups" id="groups"></aside>
+  <section class="work"><div id="head"></div><div id="rows"></div></section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+<script src="sounds.js"></script>
+</body>
+</html>
