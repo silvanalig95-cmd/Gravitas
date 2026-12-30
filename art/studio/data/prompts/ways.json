@@ -1,0 +1,277 @@
+{
+ "_thread": {
+  "pursuers": "enemy/h-...: the nine who come after you for something you did (play/game/data/ways.js, design/cards/hunters.js). Whole standing figures who have walked or ridden a long way, no two in the same light. The signature card of each shows the same person in the same clothes, in the moment the card is named after",
+  "tellers": "figure/lead-...: whoever knows more of a place that is on no chart (play/game/data/leads.js). From the waist up, at home in the place where they are asked",
+  "places": "place/lead-...: the places themselves, wide and empty, each with the one thing it is known by large in the middle. No road leads to them"
+ },
+ "enemy/h-harka": {
+  "subject": "a gaunt northern woman of thirty-five with red-rimmed sleepless eyes and long ash-blond hair tied back with a cord, in a grey wolfskin cloak over a worn brown wool dress and leggings, a long-hafted axe held upright in one hand, standing with her weight on both feet as if she had never sat down",
+  "setting": "in the middle of an empty frozen track, with bare birches and a faint red line of dawn behind her under a cold violet morning sky",
+  "mood": "She has not slept since, and she is in no hurry. Cold first light on a face that does not blink."
+ },
+ "enemy/h-madoss": {
+  "subject": "a broad weathered man of fifty in a greased leather coat and a shapeless brown felt hat, a coil of rope over his shoulder and a short heavy boar spear in his hand, with three lean grey hounds standing close before his knees, all of them looking our way",
+  "setting": "on the muddy bank of a shallow stream, with reeds and a line of bare alders dim behind him under a low rain-grey sky",
+  "mood": "The dogs have decided already, and he only holds the rope. Wet grey daylight on leather and dog fur."
+ },
+ "enemy/h-bastane": {
+  "subject": "a neat dark-haired man of forty with a trimmed beard and a patient face, in a well-brushed dark green riding coat over a mail shirt, a slim arming sword resting on his shoulder and a pair of iron wrist shackles hanging open from his belt",
+  "setting": "before the door of a roadside inn at dusk, with a saddled horse and a second horse with an empty saddle dim behind him under a deep blue evening sky",
+  "mood": "Nothing personal, and he means it. Warm lantern light from the doorway on one side of a calm face."
+ },
+ "enemy/h-raedwulf": {
+  "subject": "an upright grey-bearded marshal of sixty in polished old plate and a blue and white surcoat with a torn black mourning band round the arm, an open-faced helmet under one arm and a long cavalry sword held point down along his leg",
+  "setting": "beside the shoulder of a tall black warhorse on a paved road, with a dark empty castle far behind him under a heavy slate evening sky",
+  "mood": "Nobody has told him to stop. Hard low light on plate that is still polished every night."
+ },
+ "enemy/h-tervesse": {
+  "subject": "a slender woman of forty with sharp amused eyes and dark hair pinned under a small grey hat, in a long travelling cloak of dove-grey wool over a black dress, a thin dagger held flat against her skirt in one hand and a pewter cup raised in the other",
+  "setting": "in the smoky passage of a crowded tavern, with a low doorway and faint faces dim behind her, lit by one hanging lantern",
+  "mood": "Friendly, and she remembers everything. Warm lantern light, and cool eyes in it."
+ },
+ "enemy/h-household": {
+  "subject": "an old steward in a black wool gown with a silver chain, holding a long bread knife before him, and close behind his shoulders a stout cook in a stained apron with a kitchen axe and a thin stable groom with a pitchfork, all three in the same faded crimson livery",
+  "setting": "on a rutted road beside a small handcart with one iron pot, with the bare fields of late autumn dim behind them under a dull brown evening sky",
+  "mood": "They ate at his table for eleven years. Sullen low light on worn crimson wool."
+ },
+ "enemy/h-ulden": {
+  "subject": "a tall thin clean-shaven man of fifty-five in a long black notary's gown with a white linen collar, a small iron-bound strongbox carried under one arm and a heavy brass-headed cudgel in the other hand, looking us over with his head a little to one side",
+  "setting": "in the arched gateway of a stone town hall, with a wet empty square dim behind him under a flat pewter-grey sky",
+  "mood": "He is never early and never late. Even grey daylight on black wool and brass."
+ },
+ "enemy/h-uthe": {
+  "subject": "a dead chieftain of the old folk, dried and leathery, with sunken eyes and a long earth-matted beard, in a rotted cloak pinned with a green bronze brooch over rings of corroded mail, one long-nailed hand held out open before him and a pitted bronze sword trailing from the other",
+  "setting": "on a heath path at night before the black doorway of an opened burial mound, with low ground fog and a thin moon in a clear dark sky",
+  "mood": "He was at rest, and he wants it back. Cold moonlight on old bronze and older skin."
+ },
+ "enemy/h-cynewulf": {
+  "subject": "a big barefoot friar of forty-five with a shaved crown and a broken nose, in a coarse undyed wool habit tied with a knotted rope, both large scarred hands open at his sides, his bare feet grey with the dust of the road",
+  "setting": "on a stony pilgrim path between low thorn hedges, with a wayside cross dim behind him under a pale gold morning sky",
+  "mood": "He has forgiven you already, and he is coming all the same. Soft early light on rough wool and broad hands."
+ },
+ "card/s_nosleep": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a gaunt woman in a grey wolfskin cloak, walking straight toward us with a long-hafted axe held upright in both fists before her, her red-rimmed eyes wide open and fixed on us",
+  "setting": "on a frozen track through bare birch trees, with the first red light of dawn low behind her shoulders and hoarfrost on every twig",
+  "mood": "She has walked since, without a stop. Thin red dawn light behind a dark tired shape."
+ },
+ "card/s_giventongue": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "fog",
+  "subject": "a pack of lean grey hounds bursting out of tall reeds side by side, heads thrown up and mouths open, and behind them a broad man in a brown felt hat holding back on a long taut rope",
+  "setting": "at the edge of a marsh at grey morning, with black water between the tufts and white fog behind the running dogs",
+  "mood": "One of them has found it, and now all of them say so. Pale fog light on wet fur."
+ },
+ "card/s_worthalive": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a neat bearded man in a dark green riding coat, leaning in a doorway and holding up a pair of open iron shackles by their chain, his eyebrows raised as if he were offering them for sale",
+  "setting": "in the doorway of a roadside inn at night, with the firelit room behind him and a brown tabby cat asleep on the bench beside the door",
+  "mood": "Dead is eighty, and breathing is a hundred and ten. Warm firelight behind a reasonable man."
+ },
+ "card/s_secondpass": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a grey-bearded rider in old plate and a blue and white surcoat, seen from the ground as he turns a rearing black warhorse on the spot, a long sword raised high behind him",
+  "setting": "on a wet paved road between dark hedges, under a torn yellow storm sky with rain on the wind",
+  "mood": "The first pass was to see how we stand. Yellow storm light on wet plate and a black horse."
+ },
+ "card/s_nameknown": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a slender dark-haired woman in a dove-grey travelling cloak, leaning across a tavern table toward us with a small knowing smile, her chin on one hand and a pewter cup pushed toward us with the other",
+  "setting": "at a corner table by a small tavern window, with cold daylight from one side and the dim room behind her",
+  "mood": "She has asked about us, and got answers. Cool window light on a friendly smile."
+ },
+ "card/s_ateathistable": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "dusk",
+  "subject": "a steward in a black gown with a silver chain, a stout cook in a stained apron, a thin groom, and a young boy, all sitting along one side of a long table and looking up at us, bread in their hands, the tall carved chair in the middle of them empty",
+  "setting": "in a cold castle hall at dusk, with tall narrow windows full of dull red evening sky behind their heads",
+  "mood": "They ate his bread for eleven years, and we broke the table. The last red light on an empty chair."
+ },
+ "card/s_keptback": {
+  "shot": "above",
+  "who": "two",
+  "light": "overcast",
+  "subject": "a tall thin man in a black gown with a white linen collar, seen from a high window, standing over an open iron-bound box in a wet courtyard and pointing at the bulging coat of a hooded traveller in brown who stands before him with his hands behind his back",
+  "setting": "in a narrow paved courtyard between grey stone walls, wet and shining under a flat overcast sky",
+  "mood": "He says aloud what was not declared. Flat grey light, and nowhere to look but down."
+ },
+ "card/s_leftitopen": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "night",
+  "subject": "the black square doorway of an old burial mound with its great flat stone dragged aside, long scratches in the earth before it, and one line of deep footprints leading out of the dark toward us",
+  "setting": "on a bare heath at night, with ground fog in the hollows and a thin moon in a clear dark sky",
+  "mood": "The draught comes from where the stone was. Cold moonlight, and a darkness that is only a doorway."
+ },
+ "card/s_bothcheeks": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a big friar with a shaved crown and a broken nose in a coarse undyed wool habit, his head turned aside to hold out one cheek to us, his eyes closed and his mouth quite calm",
+  "setting": "on a stony path between low thorn hedges, in the long amber light of a late afternoon",
+  "mood": "He holds it out to us, and that is the whole of the trick. Warm low sun on a scarred cheek."
+ },
+ "card/footsore": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a weary traveller in a muddy brown wool cloak, sitting on a low stone wall with one foot drawn up on the other knee, unwinding a long stained linen strip from it and biting his lip",
+  "setting": "beside an empty road over a wide moor, with the last grey-violet light of dusk behind his bent back",
+  "mood": "It is not the last mile that does it. Fading violet dusk on wet wool and tired hands."
+ },
+ "gear/drowned-clapper": {
+  "subject": "the iron clapper of a church bell, a straight thick bar as long as a forearm that ends in one round heavy ball, green and black from long years under water, with a worn leather thong tied through the ring at its upper end",
+  "setting": "lying on a wet flat stone among dark water weed, in the cold grey light of a misty morning from one side",
+  "mood": "It has been silent for a long time, and it is listening. Cold wet light on black iron."
+ },
+ "figure/lead-bell": {
+  "subject": "a ferryman's widow of sixty with a brown wind-worn face and grey hair under a black wool kerchief, in a tarred canvas apron over a dark blue dress, one wet finger pointing at a clay cup that she holds before her",
+  "setting": "in the open door of a boathouse, with an upturned rowing boat and still grey water dim behind her under a pale misty sky",
+  "mood": "She has his boat still, and she does not use it. Soft wet morning light from the water."
+ },
+ "figure/lead-paymaster": {
+  "subject": "an old quartermaster of seventy with one good eye and a leather patch over the other, a short white beard and a worn red coat with tarnished buttons of horn, holding a bundle of notched wooden tally sticks close against his chest",
+  "setting": "in a corner of a dim stone storehouse, with empty shelves and one barred window behind his shoulders, in thin dusty daylight",
+  "mood": "He has kept the reckoning for thirty years, and it is exact. Dusty light on one hard eye."
+ },
+ "figure/lead-hermit": {
+  "subject": "a stocky lay brother of fifty with a cropped grey beard and a shaved crown, in a patched brown wool habit, holding one big round dark loaf wrapped in a linen cloth in both hands before him",
+  "setting": "at a small wooden gate behind a hillside chapel, with a steep path and grey rocks dim behind him under a clear cold morning sky",
+  "mood": "Eleven years of loaves, and he has never seen the face. Clean cold morning light on bread and wool."
+ },
+ "figure/lead-wreck": {
+  "subject": "a big sunburnt sailor of forty-five with a knotted beard and faded blue eyes, in a salt-bleached canvas shirt, standing and holding on to the edge of a tall counter with one hand, a clay cup in the other",
+  "setting": "in a low smoky taproom at night, with barrels and one hanging lantern dim behind his shoulders",
+  "mood": "He was the only one who swam. Swaying yellow lantern light on a face that is somewhere else."
+ },
+ "figure/lead-college": {
+  "subject": "a hollow-cheeked man of forty with stained black fingers and long unwashed black hair, in the torn remains of a black scholar's gown over bare shoulders, one open hand held out to us and the other pressed to his chest as if he were about to recite",
+  "setting": "against the soot-stained wall of a narrow lane, with wet steps and a church buttress dim behind him under a dull ochre evening sky",
+  "mood": "He begs in three languages, and two of them are dead. Dull ochre light on a clever ruined face."
+ },
+ "figure/lead-barrow": {
+  "subject": "a sheepwife of fifty with a square weathered face and pale watchful eyes, in a hooded sheepskin over a grey wool dress, a small black lamb held under one arm, her lips moving as she counts",
+  "setting": "on an open hillside at dusk, with the dim backs of a flock behind her and a long low hill dark against a green-gold evening sky",
+  "mood": "She counts under her breath the whole time. The last clear light on wool, and she wants to be home before it goes."
+ },
+ "figure/lead-patrol": {
+  "subject": "a woman of thirty-eight with a straight back and tired brown eyes, dark hair in a plain braid, in a dark red wool dress and a man's old grey cloak that is too large for her, holding up one long striped feather between finger and thumb",
+  "setting": "beside a church door, with three small burning candles in a stone niche behind her shoulder, under a cold blue twilight",
+  "mood": "She says wife, and never widow. Three small flames against a cold blue evening."
+ },
+ "figure/lead-spring": {
+  "subject": "a white-haired woman of sixty with very clear wide grey eyes in a soft lined face, in a cream wool gown and a loose white veil, one hand lifted to shade her eyes as she looks at us for a little too long",
+  "setting": "in a cottage doorway hung with drying herbs, with a sunlit green garden dim behind her and a bright mild morning sky",
+  "mood": "She looks at everything as if it were new. Clear morning sun on a face that had to wait for it."
+ },
+ "figure/lead-smith": {
+  "subject": "a broad young smith of thirty with a short brown beard and burn-scarred forearms, in a scorched leather apron over a rolled-up linen shirt, holding a half-finished blade behind his back with one hand and rubbing his neck with the other",
+  "setting": "in his forge at dusk, with a bed of orange coals and a rack of tongs dim behind his shoulders",
+  "mood": "A master now, and still afraid of being asked. Orange forge light from behind on an embarrassed face."
+ },
+ "figure/lead-stair": {
+  "subject": "a lean drover of forty-five with one empty sleeve pinned up at the shoulder, a sun-browned sly face and a gold ring in one ear, in a dusty ox-hide coat, leaning over a table and pointing down at its underside with a small bone-handled knife",
+  "setting": "in the back corner of a country inn at night, with stacked benches dim behind him and one candle on the table before him",
+  "mood": "He knows every toll in four realms, and has paid none of them. Low candlelight and a careful grin."
+ },
+ "figure/lead-sisters": {
+  "subject": "a round-faced man of thirty-five with thinning fair hair, in a clean pale yellow tunic, both hands spread open before him in the middle of a long sentence, his eyes bright with the pleasure of talking",
+  "setting": "at the lychgate of a small shrine, with a bed of white flowers and a whitewashed wall dim behind him in warm noon light under a soft blue sky",
+  "mood": "He tells everybody, several times. Warm open daylight on a happy man."
+ },
+ "figure/lead-mare": {
+  "subject": "a ploughman of forty-five with a wide sunburnt grin and a missing tooth, in a mud-stained smock and a straw hat, holding up one bandaged hand before his face, the other hand resting on a worn leather bridle over his shoulder",
+  "setting": "at the edge of a ploughed field, with a pair of oxen dim behind him under a wide windy sky with torn white cloud",
+  "mood": "Bitten, and proud of it. Windy daylight on brown earth and a white bandage."
+ },
+ "figure/lead-stone": {
+  "subject": "a stout bell-ringer of sixty with big red ears and a bristling grey moustache, in a brown wool jerkin, one hand cupped behind his ear and his mouth wide open in a shout",
+  "setting": "in the ringing room of a church tower, with thick bell ropes hanging dim behind his shoulders and one round window of pale daylight",
+  "mood": "Half deaf, and he shouts the secret. Pale dusty daylight between the ropes."
+ },
+ "figure/lead-letter": {
+  "subject": "a very old priest with white clouded eyes and a thin long face, in a black cassock and a narrow violet stole, his head turned aside as if he were listening, one bony finger laid across his closed lips",
+  "setting": "in a dark wooden confessional with its curtain drawn back, lit from one side by a single tall candle",
+  "mood": "He may not say what he was told. One candle on blind eyes and a violet stole."
+ },
+ "place/lead-bell": {
+  "subject": "a wide shallow mere at misty morning, with the ridge of a drowned church roof just under the still surface and its square stone bell tower standing out of the water to half its height, a dark arched opening at the top with the shape of a bell in it",
+  "setting": "with reeds at the shore, and an old rowing boat drawn up on the mud, under a pale silver sky with thin mist",
+  "mood": "Quiet, and full of something held back. Cold silver light on flat water and one black tower."
+ },
+ "place/lead-paymaster": {
+  "subject": "a long low cairn of grey stones on a bare heath, far too long for a single grave, with a rusted helmet on a stake at its head, a few of the stones fallen aside from a dark gap",
+  "setting": "with purple heather all round it, and round hills behind, under a heavy slate evening sky with one band of yellow light",
+  "mood": "Nine hundred men are owed what lies here. Low yellow light under slate cloud."
+ },
+ "place/lead-hermit": {
+  "subject": "a tall lonely pillar of grey rock standing up from a forest slope, with a tiny hut of planks on its flat top, a long rope hanging down its face with a wicker basket at the end",
+  "setting": "with worn grass at its foot, under a cold clear morning sky with rags of cloud",
+  "mood": "Nineteen years of weather, and the rope is in good repair. Clean cold light on bare rock."
+ },
+ "place/lead-wreck": {
+  "subject": "the great black ribs of an old ship standing out of pale sand dunes, with a high carved stern half buried and leaning, a small closed cabin door in it, torn ropes and dry grass moving in the wind",
+  "setting": "with flat empty land to the horizon, under a hot ochre sky full of blown sand",
+  "mood": "A long way from any water that could have carried it. Dry ochre light, and deep shade between the ribs."
+ },
+ "place/lead-college": {
+  "subject": "the four tall roofless walls of a burnt college in a wood, with empty pointed windows and black soot above them, ivy climbing inside, fallen beams grown with moss, and in the middle of the floor a square stair that goes down into the dark",
+  "setting": "under a dim green evening sky between the trees",
+  "mood": "The fire did not go all the way down. Dim green light, and one black stair."
+ },
+ "place/lead-barrow": {
+  "subject": "a long grassy burial mound on an open down at dusk, with a great upright stone closing a low doorway in its side, the stone tilted a little so that a black gap shows beside it, a wide ring of cropped bare grass round the whole mound",
+  "setting": "with a few pale sheep far off, under a deep red dusk sky",
+  "mood": "The sheep keep their distance. Red dusk behind a black hill with a door in it."
+ },
+ "place/lead-patrol": {
+  "subject": "a small tidy camp in a snowy pine wood, with one low fire, three patched grey tents in a straight line, three spears stacked upright together, a row of nine wooden markers in the snow of which six lean",
+  "setting": "with blue shadows between the trunks, under a white winter evening sky",
+  "mood": "Nobody has told them that it is over. A small warm fire in a great deal of blue snow."
+ },
+ "place/lead-spring": {
+  "subject": "a round basin of clear still water in a mossy rock, with hundreds of small faded rags tied to the bushes and to an iron ring round it, worn stone steps leading down into it, old ferns",
+  "setting": "with birch trees with fresh green leaves behind, under a mild bright morning sky",
+  "mood": "The water is so still that it seems to wait. Soft green morning light, and one patch of sun on the basin."
+ },
+ "place/lead-smith": {
+  "subject": "a wide cave in a wooded hillside with a glowing forge inside it, an anvil on a tree stump at its mouth, blades and tools hanging in neat rows from the rock, heaps of charcoal beside the entrance",
+  "setting": "with thin smoke rising between dark firs, under a deep blue evening sky with a first star",
+  "mood": "Somebody is working here, slowly, as if thinking. Orange forge glow out of dark blue woods."
+ },
+ "place/lead-stair": {
+  "subject": "a narrow gully between two steep cliffs, with old steps cut into the rock and worn hollow in the middle, winding up out of sight, small notches and stacked stones at each turn",
+  "setting": "with ferns and dripping water on the walls, and a strip of cloudy grey sky far above",
+  "mood": "No road goes near it, and yet the steps are worn. Thin grey light from high above."
+ },
+ "place/lead-sisters": {
+  "subject": "a small white house with a thatched roof in a walled garden, with bean poles, white roses and beehives, a long table under an apple tree with bowls on it, and a low open gate",
+  "setting": "in a quiet green valley under a warm golden afternoon sky",
+  "mood": "So quiet that one hears the bees. Warm golden light, and no reason to be afraid."
+ },
+ "place/lead-mare": {
+  "subject": "a wide windy grassland with one tall grey mare standing far off in the middle of it, her head up and her long mane blowing, an old broken bridle hanging from her neck, a small round pool beside her",
+  "setting": "with low hills behind, under a huge sky of racing white and grey cloud",
+  "mood": "She lets us come to forty paces. Running cloud light over silver grass."
+ },
+ "place/lead-stone": {
+  "subject": "a tall rough standing stone on a bare green rise, with one round hole through its middle as wide as a hand, the edge of the hole worn smooth and dark, a hollow in the turf before it where many have knelt",
+  "setting": "with a wide valley behind, under a clear cold dawn sky of pale gold",
+  "mood": "The oldest witness there is. Dawn light coming straight through the hole in the stone."
+ },
+ "place/lead-letter": {
+  "subject": "a tiny old stone chapel hardly larger than a cupboard, built against a wet cliff, seen through its open door: a narrow altar with two dead candles, a small cross, and behind it a wall of grey bricks in which one brick stands out from the others",
+  "setting": "with moss on the sill, under a dark rainy evening sky",
+  "mood": "A very small place for what is walled in here. Weak wet evening light on one loose brick."
+ }
+}

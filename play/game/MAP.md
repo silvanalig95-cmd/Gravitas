@@ -346,16 +346,16 @@ Step 1 of `design/world/living/LIVING.md` (its section 0 holds the owner's rulin
 of its own. Nothing is kept between runs. Every number below is in `data/troubles.js` (`TUNE`, `SLOTS`).
 
 **Troubles.** Four kinds: war, fever, failed harvest, fair. One is 10 days old when a run begins; the next begins on day 4, and then one
-every 3 days, somewhere on the continent. The kinds are dealt like cards (each comes once before any comes twice). **Where the traveller
+every 2 days, somewhere on the continent. The kinds are dealt like cards from a bag of seven: one fever, one failed harvest, two wars, three fairs. **Where the traveller
 stands is never asked**: two walks on one seed see the same troubles on the same days (`troubles.test.js`). At most 2 wars at a time; a
 town, a land, or a pair of realms is left alone for 40 days after its trouble ends.
 
 | Kind | Where it begins | Stages, in this order (days) | What it does | What may last for the rest of the run |
 | --- | --- | --- | --- | --- |
-| War | A front between two rival realms | Muster 6 to 10 · march 4 to 8 · siege 9 to 15 · then a second town (march, siege) if the first fell · truce | Services in the towns of both realms cost 15% more. In the lands of the march 1 fight in 3 is against the host. A besieged town is shut, and its land is one grade harder. | The town falls: 1 in 2 (the second town: 35 in 100). A fallen town is sacked (in ruins), or its land passes to the realm that took it: 1 in 2 each. A city never falls. |
+| War | A front between two rival realms | Muster 6 to 10 · march 4 to 8 · siege 11 to 18 · then a second town (march, siege) if the first fell · truce | Services in the towns of both realms cost 15% more. In the lands of the march 1 fight in 3 is against the host. A besieged town is shut, and its land is one grade harder. | The town falls: 1 in 2 (the second town: 35 in 100). A fallen town is sacked (in ruins), or its land passes to the realm that took it: 1 in 2 each. A city never falls. |
 | Fever | A town | Fever 6 to 10 · gate shut 8 to 12 · passed. After 5 to 9 days it reaches the nearest town within 6 days of road; at most 6 towns | Services in a town with fever cost 25% more. Then its gate is shut. In its land 1 fight in 3 is against the fever's people. | A village is left empty: 35 in 100. |
 | Failed harvest | Up to 3 neighbouring farming lands of one realm | Bread is dear 11 to 17 · hunger 14 to 22 · flight 8 to 12 · over | Services in their towns and villages cost 20% more. In the hunger the villages shut their doors and 1 fight in 3 is against the hungry. In the flight those lands are one grade harder. | A village is left empty: 1 in 3. |
-| Fair | A town, not one whose land has a trouble | Cried 16 days ahead · open 8 to 12 · over | Services in that town cost 20% less. In its land 1 fight in 3 is against the people of the fair. | Nothing. |
+| Fair | A town, not one whose land has a trouble | Cried 16 days ahead · open 16 to 24 · over | Services in that town cost 20% less. In its land 1 fight in 3 is against the people of the fair. | Nothing. |
 
 - **The trouble's people** are enemies the game already has (`KINDS[kind].people`, by the role of the site). In a land named by a law as
   having one enemy, and at a lord's seat, nothing changes.
@@ -367,11 +367,12 @@ town, a land, or a pair of realms is left alone for 40 days after its trouble en
   healer that stands alone is never touched.
 - **Rolled, not laid down whole.** The order of the stages is fixed and shown. How long a stage lasts is a span, and how the last stage
   ends is a chance; both are rolled from the seed of the run and the number of the trouble (`chronicle(W, seed)`; each trouble has 48
-  numbers of its own, and each roll its own place among them). A saved run keeps no roll and no course.
+  numbers of its own, and each roll its own place among them). A saved run keeps no roll and no course. It does keep which set of numbers
+  it began with (`S.map.tune`; `BEGUN` in `data/troubles.js`), so that a change of the pace or the lengths moves no war of a run that is under way.
 - **The hook for later steps:** `Run.Troubles.turn(S, id, { len: { stage: days }, odds: { chance: +/- }, end: { chance: true | false } })`
   sets the length of a stage, shifts a chance, or decides it, for one trouble. It is kept in `S.map.troubles.turned`. No other trouble
-  moves when one is turned: who is left alone, and for how long, goes by the course each trouble had before anyone turned it. Nothing in
-  the game calls it yet.
+  moves when one is turned: who is left alone, and for how long, goes by the course each trouble had before anyone turned it. The deeds
+  of the player call it (see “Your hand in a trouble”).
 
 **Tidings.** What the player knows of a trouble has three grades.
 
@@ -385,7 +386,7 @@ News travels 3 days of road in a day and is no longer told when it is 40 days ol
 from within 10 days of road and a rumour from within 20; a town 18 and 36; a city 28 and 56. Further off nothing is heard: a place tells
 about 3 of the 9 troubles that are abroad at one time. Tidings are told
 in one block on the sheet of the town, the village or the inn (at most 4 lines, the new and the near first), and all of them stand in the
-Journal under Tidings, each with where and on what day it was learned. One symbol stands for each kind wherever it is named: a banner
+ledger under Tidings, each with where and on what day it was learned. One symbol stands for each kind wherever it is named: a banner
 (war), a bell (fever), a sickle (failed harvest), a pavilion (fair). The panel of the map says what a known trouble does in the land of
 the chosen site, and the legend names the four symbols.
 
@@ -417,6 +418,47 @@ for the screens · `landNews(S, land)` · `gateNews(S, site)` · `marks(S)` for 
 `gradeOf(S, land)` · `tick(S)` · `turn(S, id, change)`. `sim.js` plays whole runs in this world; its bot passes by a town it knows to be
 shut or lost.
 
+## Your hand in a trouble (deeds.js, data/deeds.js, ui/deeds-view.js)
+
+Step 2 of `design/world/living/LIVING.md`. The catalogue with every deed, load, tie and use of Renown, its numbers, and why it is a
+decision: `design/world/living/DEEDS.md`. The cards are in `design/cards/hand.js`. Added by one marked block at the end of `run.js` (THE HAND),
+which lays `deeds.js` over `next`, `fits`, `push`, `fightOver`, `openFight`, the terms of a fight and `pass`.
+
+**Deeds.** What can be done stands on the sheet of the place: a town, or a gate that is shut. `Run.deeds(S)` gives the offers of the open
+sheet: `{ id, kind, icon, hue, label, name, line, text: [lines], moves: [{ what, was, now, good }], price, cost, gate, foe, foul, off }`. `moves` is the trouble
+before and after. `Run.deed(S, id)` pays, lets the days pass, opens the fight if there is one, and turns the trouble; then a sheet
+(`kind: 'result'` with `deed`) says what came of it, and the place is met again as it now stands. `Run.deedsAt(S, site)` names what could be
+done at a place the player has only heard of, for the panel of the map. A deed is done once for a trouble at a place.
+
+**How a deed turns a trouble** (`Run.Troubles.turn`). Besides `len`, `odds` and `end` a change may hold `add: { stage: +/- days }`, `min: { stage:
+days }` (the days that have passed already: a stage is never cut below them), `stop: day` (a fever strikes no further town after it), and
+`over: day` (the whole trouble ends on that day). What the player is told of a stage or a chance (`nextOf`) goes by the turned numbers.
+
+**Gates.** An attribute with at most one lender (`LENDERS`: followers and gear, 1 point). `Run.gateOf(S, { presence: 4 })` gives the rows and
+the text “Presence 4: you 3, the Poor Knight 1”. A soft gate asks another price of who does not pass it.
+
+**Loads.** `Run.openMarket(S)` opens the market of the town, `Run.market(S)` its three rows (buy, sell, the reasons for the price, what is
+known of other towns and how old the word is), `Run.trade(S, good, sell)` buys or sells one. `Run.loadPrice` and `Run.loadPays` give the
+price of any place on any day. `Run.loadLimit(S)` gives the limit with its reasons. A load is a card with `load: 'grain' | 'physic' | 'arms'` and the trait **Used up**.
+
+**Ties.** A card with `tie: 'banner' | 'writ' | 'colours'`. `Run.ties(S)` says what each holds you to. A tie whose card is gone is gone.
+
+**Renown.** `Run.renown(S)` is the sum of what is told of you; `Run.heard(S, site)` is what a place has heard: each deed is kept with its day
+and its place, and word of it goes 3 days of road in a day. `Run.renownView(S)` is the hover. `Run.fame(S, n, what, out)` adds to it.
+
+**What the run keeps:** `S.map.hand = { ties, done, fame, seen, sold, pass, wait, told, joined, chall, shun }`, made when first needed. A save without it
+loads with none, and the save version stays 5.
+
+## The ledger (ledger.js, data/ledger.js, ui/ledger-view.js)
+
+What the player has learned, in six leaves; the design is `design/world/living/LEDGER.md`. Added by one marked block at the end of `run.js` (THE
+LEDGER), which lays `ledger.js` over the functions that change a run and writes down after each what is new. It decides nothing in the game.
+
+`Run.ledger`: `tidings(S)`, `realms(S)`, `people(S)`, `person(S, id)`, `places(S)`, `place(S, id)`, `near(S, id)`, `chart(S)`, `chronicle(S)`,
+`counts(S)`. Each returns plain data with its sentences made, and reads only: `ledger.test.js` holds every line against what the run truly
+knows. `sync(S)` writes the log. The log is `S.map.log`, a list of `[day, kind, ids]`; the kinds are listed at the head of `ledger.js`. A run saved
+without one gets it in `Run.tidy(S)`. **What is new in the game and may be learned belongs in the log only if nothing kept says it already.**
+
 ## What the run keeps (run.js)
 
 `S.map = { run, start, at, day, seen: { [siteId]: level }, done: { [siteId]: true }, grown (points of growth), won (fights), slept: { [siteId]: nights } }` with knowledge levels 0 unseen, 1 a site is there,
@@ -424,7 +466,7 @@ shut or lost.
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
 version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
-has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”. The rules own knowledge; the painter only draws what it is told.
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”; `realms` under “A land at peace”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -511,12 +553,87 @@ land), `lord` the lord's clause in the fight against him, `tally` the counts the
 `keys` the terms of the fight that the law has set. How the screens show it: ui/README.md, "The law of the land on the map screens".
 
 
+## People on the road, and rival wanderers (wanderers.js, data/wanderers.js, ui/wanderers-view.js)
+
+Step 4 of `design/world/living/LIVING.md` (systems B and C). The catalogue with every person, rival, choice, and number, and what was measured:
+`design/world/living/WANDERERS.md`. The rivals as enemies are in `design/cards/rivals.js`. Added by one marked block at the end of `run.js` (THE ROAD, between THE
+HAND and THE LEDGER), which lays `wanderers.js` over `travel`, `pass`, `next`, `openFight`, `fightOver`, `meet`, `offerOff`, `errandView`, `breakErrand`, `favourPrice`, and the terms of a fight.
+
+**People are reckoned, not kept.** Where each of the 18 is on a day follows from the seed, the chronicle of the troubles, and the rule of their round (`GO`: circuit,
+fever, war, fair, bread, …). Only the seat they begin from is dealt near the start of the run; after that nothing asks where the player stands. `Run.roadWhere(S, id, day)`.
+
+**Rivals are kept, because they are played.** `tick` lets each of the 4 or 5 live each day that passes: choose a piece of work, walk there, do it with dice of
+their own, be hurt, rest, die. What they do is real: an emptied site is empty (and then waits like any emptied site: SLOTS in `troubles.js`), an errand off a board
+is off it, the pedlar's rare thing is sold, a grave stays a grave.
+
+**What you know** is one row for each of them (`k`: seen, report, or rumour; when, where, learned where, bound for). You learn it by standing before them, in a town
+(`tells`: up to 2, 3, or 4 lines by its size, at a rider's pace), or from the rider. `Run.roadKnown(S)` gives the ledger its rows, `Run.roadMarks(S)` the map its signs.
+
+**A meeting** is the sheet `road`. It opens by itself only where the place asks nothing else of you, and never in a town: there a rectangle says who is here, and on
+the map a sign below the strip. `Run.roadHere(S)`, `Run.roadOpen(S, id)`, `Run.roadMeeting(S, id)`, `Run.roadOptions(S, id)` (at most 4, in the form of the deeds),
+`Run.roadDo(S, choice)`. One thing for each meeting; `Run.next(S)` walks on, always free. `Run.roadWait(S, id)` waits in a town for somebody who is expected there.
+
+**An errand somebody else has done** (`another`): the Promise leaves the deck, nothing counts as broken, no Favour is lost. The pay is gone; at the place itself a
+third of the coin is left. The same holds if you give it up or run out of days after it was done.
+
+**What the run keeps:** `S.map.road`, made when first needed (the fields are named at the head of `wanderers.js`), 1.5 to 2.5 kB after 40 to 60 days. A save without it loads with
+none, and the save version stays 5. The Gauntlet has none of it, and no pool deals a rival as an enemy (`rival: true`).
+
+## How you travel, the leads, and who is after you (ways.js, data/ways.js, data/leads.js, ui/ways-view.js)
+
+Step 5 of `design/world/living/LIVING.md` (section 12, ideas H, J, and I). The catalogue with every number, and what was measured: `design/world/living/WAYS.md`. The pursuers
+as enemies are in `design/cards/hunters.js`. Added by one marked block at the end of `run.js` (THE WAYS, between THE ROAD and THE LEDGER), which lays `ways.js` over `travel`, `ways`,
+`daysOf`, `meet`, `advance`, `next`, `openFight`, `termsFor`, `fightOver`, `breakErrand`, `camp`, `choose`, `deed`, and `roadDo`.
+
+**A manner** is set for one place, holds for the next way there, and is then forgotten: `Run.manners(S, site)` gives those that make sense, the march first, each with
+`{ id, days, cost: [lines], gain: [lines], price, apart, off }`; `Run.setManner(S, site, id)`; then `Run.travel` as ever. Whoever sets none marches, and nothing is different from before.
+`apart` says how many days behind you a pursuer will then be. A place that no way leads to has the one manner `off` where the open country lets you go round the site between.
+
+**Who is after you.** `cause(S, key, words)` is called where a deed ends (a fight that was won, a Foul choice, a broken promise, the end of a lead). The pursuer is kept as so many days of
+road behind you (`h.g`), on your own trail: a march leaves the distance, a day you stay is a day they gain, a day you save is a day you gain. What each of them does beside
+that is a few fields in `HUNTERS` (`gain`, `road`, `water`, `path`, `camp`, `night`, `inn`, `quiet`, `border`, `paid`, `never`, `steady`, `scent`). They are brought up to date only when your days pass. You know nothing
+of them before the word comes: `Run.hunter(S)` is null until then. The sheet is `hunt` (`Run.huntOpen`, `Run.huntAnswers(S)`, `Run.huntDo(S, id)`); once they stand before you it cannot be
+closed. Waiting for them ends in a fight on the ground of the place where you waited (`GROUNDS`, `Run.ground(S, site)`), whose terms are said before.
+
+**A lead** is told on the sheet of a place (a line, nothing to answer), names somebody who knows more, and that one marks the place. The place lies beside a site of the wild that exists
+(`spot`); standing there, you can leave the road for it, for a day. Which leads a run may tell, in which order, and how many (2 to 4) follow from the seed. A rival who is after the
+same place walks like any rival; whoever comes late can take it back from them. `Run.leads(S)`, `Run.leadOpen(S, id)`, `Run.leadSheet(S, id)`, `Run.leadDo(S, option)`.
+
+**What the run keeps:** `S.map.ways`, made when first needed (the fields are named at the head of `ways.js`), about half a kB, at most a little over 1 kB. A save without it loads with none, and the
+save version stays 5. The Gauntlet has none of it, and no pool deals a pursuer as an enemy.
+
+## A land at peace, the empty seat, and what realms do (realms.js, data/realms.js, ui/realms-view.js)
+
+Step 6 of `design/world/living/LIVING.md` (section 11, systems A and D). Every number, the reasons, and what was measured: `design/world/living/REALMS.md`. Added by one marked block at the
+end of `run.js` (THE REALMS, between THE WAYS and THE LEDGER), which lays `realms.js` over `pass`, `travel`, `meet`, `next`, `openFight`, `termsFor`, `fightOver`, `breakErrand`, `nightRisk`,
+`returnOf`, `levelOf`, and `campPlan` (and `nightly` asks `Run.nightHeal`), and over `deal`, `up`, `price`, `priceWhy`, `tell`, `rowOf`, and `journal` of the living land.
+
+**Who holds a land.** `Run.landHolder(S, land, day)` is the truth: the realm of the map, then in the order of the days what wars (`TROUBLES.heldAt`), realms, and you have changed; −1 is nobody.
+The map, the fights, tolls, and Favour go by what you know: `known()` writes the change into `S.map.lay.lands`, as a war does, on the day you stand there or are told. The borders are drawn from that.
+
+**Peace.** `Run.landPeace(S, land)` gives what the page shows: `{ n, need, lord, camps, of, peace, broken, given, rule, ruleName, lines, peaceLines, then, acts, wild }`. It takes its lord (2) and `of` = 3 camps (1 each). A camp counts once you emptied it (not a rival, `S.map.road.m`), until
+you know that somebody holds it again. `Run.landForce(S, land)` gives what holds there: `{ peace, a, pct, safe, half, camp, pays, cut, heal, night }`. Peace is reached in `fightOver` or by an answer over the
+seat, holds for the run, and rests while a trouble makes the land harder.
+
+**The empty seat.** `siteStep` asks `Run.seatAsk(S)` when a lord has fallen. The sheet `seat` cannot be closed: `Run.seatView(S)`, `Run.seatAnswers(S, land)` (`{ id, now, from, all, then, moves, favour, coin }`),
+`Run.seatDo(S, 'crown' | 'rival' | 'folk' | 'none')`. To hold a land yourself (holdings) would be a fifth `id` in `SEAT` and `RULES`, and a branch in `force`, `rule`, and `due`.
+
+**What a realm does** is worked out from the seed, the day, and its strength on that day (`Run.realmStrength(S, realm, day)`), never from where you are: `Run.realmsNow(S, land)` for bounties and
+wardens, `Run.realmsLeaves(S)` for borders given up. Nothing of it is kept until you are told or see it (`learn`). `Run.realmActs(S)` lists what you know of. Wardens are met on the
+sheet `post`: `Run.postView(S)`, `Run.postAnswers(S)`, `Run.postDo(S, 'pay' | 'known' | 'ride' | 'fight' | 'back')`. Their site is no camp: to break them counts nothing for peace.
+
+**A price on you.** `moveFavour` tells `Run.realmsFavour` when your Favour falls. At −2 the deed is kept, and in the lands of that realm somebody comes for it through `Run.waysCause(S, 'price', …)`: one
+at a time, like every pursuer. `Run.realmFine(S)` and `Run.payFine(S)` in its towns.
+
+**What the run keeps:** `S.map.realms`, made when first needed (the fields are named at the head of `realms.js`), 0.2 kB on average, under 1 kB at most. A save without it loads with none, and the save version stays 5.
+The Gauntlet has none of it.
+
 ## Keepers, the week, a town's day, strangers (keepers.js)
 
 Added by one marked block at the end of `run.js`, which lays `keepers.js` over `push`, `shopSheet`, `offersOf`, `buy`, `next`, `fits`, `pickCard`, `fightOver` and `sight`. The catalogue and the rules in full: `design/world/living/KEEPERS.md`.
 
 - **A keeper** keeps each service of a town and each lone healer, smith, trader, trainer, shrine and place to rest (`data/keepers.js`: `KEPT` says which services, `KEEPERS` who). The dice are `mix32(mix32(run, site), hash(service))`: the same run and place give the same person, temper, name and menu. `Run.keeperAt(S, site, service)`, `Run.menuOf(S, site, service)`.
 - **The safeguard** (`siteKeepers`): where a place sold Health for coin it still does, and a town that sold an upgrade or a removal for coin still does. `Run.staples(S, site)` gives `{ need, have, keepers }`.
-- **The price** of an offer is worked out in one function, `priceOf`: the keeper's temper, the second visit, what is free, the day of the town, and the state of the land (`landShift`, nothing today). `offersOf` gives an offer `cost: { k, text }` where it is paid with something that is not coin (`pay` on the offer: trophy, card, news, debt, errand), and `usual` where the day moved its price.
+- **The price** of an offer is worked out in one function, `priceOf`: the keeper's temper, the second visit, what is free, the day of the town, and the state of the land (`landShift`: today what your name does to the cost of a follower, `deeds.js`). `offersOf` gives an offer `cost: { k, text }` where it is paid with something that is not coin (`pay` on the offer: trophy, card, news, debt, errand, load), and `usual` where the day moved its price.
 - **The week:** `Run.weekOf(S, site)` gives `{ n, name, holy, market: { n, name, away } }`. The day of a town and a stranger are rolled on arrival from the run, the town and the day, and kept in `S.map.keep.day[site]` and `S.map.keep.str[site]`; a town's sheet carries them as `week`, `day` and `stranger`. `Run.townOffer(S, 'day' | 'stranger')` reads the one choice, `Run.townDo` takes it, `Run.townSet` sets them for a check.
 - **What the run keeps:** `S.map.keep = { paid, menus, later, news, day, str }`, made when first needed. A save without it loads: the places get their keepers at the next visit.

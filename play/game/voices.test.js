@@ -26,7 +26,7 @@ let bad = 0; const say = (ok, what, more) => { if (!ok) bad++; console.log(ok ? 
           const now = line(); if (now && now !== last) { v.render(); await new Promise(r => setTimeout(r, 0)); look('round ' + S.fight.round + (S.fight.done ? ', ' + S.fight.done : Fight.flees(S) ? ', the decision' : '')); } last = now; }
         v.destroy(); el.remove(); return out; }, [id, lvl]);
       boxes += r.seen; caps += r.caps; above += r.above || 0; if (r.feet) feet.push(`${id} at level ${lvl}: ${r.feet.join(', ')}`); if (r.quiet) quiet++; if (r.hit.length) over.push(`${id} at level ${lvl}: ${r.hit.slice(0, 3).join(', ')}`); }
-    say(!over.length, `${w}x${h}: a voice line lies across nothing and takes no clicks`, `${boxes} times a line stood (${above} above the enemy's picture, ${caps} across a picture's foot), ${quiet} fights begin in silence` + (feet.length ? '\n     across a foot: ' + feet.slice(0, 8).join('; ') : '') + (over.length ? '\n     ' + over.slice(0, 12).join('\n     ') : ''));
+    say(!over.length && !caps, `${w}x${h}: a voice line lies across nothing, no picture either, and takes no clicks`, `${boxes} times a line stood (${above} above the enemy's picture, ${caps} across a picture's foot), ${quiet} fights begin in silence` + (feet.length ? '\n     across a foot: ' + feet.slice(0, 8).join('; ') : '') + (over.length ? '\n     ' + over.slice(0, 12).join('\n     ') : ''));
     await p.close(); }
   // ---- 2. the decision, and 3. the switch ----
   const p = await b.newPage({ viewport: { width: 1600, height: 900 } }); p.on('pageerror', e => errs.push(e.message));

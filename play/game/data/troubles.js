@@ -8,14 +8,14 @@ const TUNE = {
   // when troubles begin. They begin anywhere on the continent, by their own causes: where the traveller stands is never asked.
   opening: 10,        // one trouble is already this many days old when a run begins
   first: 4,           // the day the next one begins
-  gap: 3,             // days between one beginning and the next
+  gap: 2,             // days between one beginning and the next
   least: 2,           // never fewer days than this between two
   shrink: 1,          // the gap is multiplied by this after each trouble
-  bag: ['fever', 'harvest', 'war', 'fair'],   // the kinds, dealt like cards: each comes once before any comes twice
+  bag: ['fever', 'harvest', 'war', 'war', 'fair', 'fair', 'fair'],   // the kinds, dealt like cards: all of them come before the bag is filled again
   again: 40,          // a town, a land or two realms are left alone for this many days after their trouble ends
-  wars: 2,            // at most this many wars on the continent at one time
+  wars: 3,            // at most this many wars on the continent at one time
   // war: a front between two rival realms
-  muster: [6, 10], march: [4, 8], siege: [9, 15],
+  muster: [6, 10], march: [4, 8], siege: [11, 18],
   falls: [.5, .35],   // the chance that the first besieged town falls, and the second
   sacked: .5,         // a town that falls is sacked (in ruins for the rest of the run); else its land passes to the realm that took it
   after: 14,          // the lands of a war stay marked this many days after its end
@@ -27,7 +27,7 @@ const TUNE = {
   dearth: [11, 17], hunger: [14, 22], flight: [8, 12], lands: 3,
   leaves: 1 / 3,      // the chance that a village is left empty when the hungry take to the roads
   // fair
-  ahead: 16, lasts: [8, 12],
+  ahead: 16, lasts: [16, 24],
   // what a trouble does
   people: 1 / 3,      // the share of fights in a marked land that are against the trouble's people
   up: 1,              // grades a land is harder at the worst stage of a trouble (a Deadly land stays Deadly)
@@ -38,6 +38,10 @@ const TUNE = {
   hear: { village: [10, 20], town: [18, 36], city: [28, 56], inn: [10, 20] },   // days of road: [a report from within, a rumour from within]
   lines: 4            // a sheet shows at most this many tidings; the Journal holds them all
 };
+
+// A run keeps the troubles it began with. They are worked out anew from its seed each time, so a run begun before the numbers changed (no S.map.tune) goes on by the old ones.
+// Whoever changes a number that says when or how long a trouble is: raise `now`, and put the old numbers here.
+const BEGUN = { now: 2, 1: { gap: 3, bag: ['fever', 'harvest', 'war', 'fair'], wars: 2, siege: [9, 15], lasts: [8, 12] } };
 
 // ---- an emptied site (a slot), and an enemy that broke and ran ----
 const SLOTS = {
@@ -124,6 +128,6 @@ const AGAIN = {
     'the-pack': ['*They have followed you for days. Fewer than before, and hungrier.*'] }
 };
 
-const api = { TUNE, SLOTS, KINDS, STAGES, RUMOUR, AGAIN };
+const api = { TUNE, BEGUN, SLOTS, KINDS, STAGES, RUMOUR, AGAIN };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TroublesData = api;
 })(typeof self !== 'undefined' ? self : this);

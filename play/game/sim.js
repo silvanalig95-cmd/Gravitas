@@ -100,7 +100,7 @@ function threatens(S, c, fx) { const F = S.fight; return (fx || []).some(e => { 
   if (k === 'chance') return threatens(S, c, e[2]) || threatens(S, c, e[3]); if (k === 'if') return branches(S, e).some(b => threatens(S, c, b)); return false; }); }
 { const threatens0 = threatens; threatens = (S, c, fx) => threatens0(S, c, fx) || (fx || []).some(e => e[0] === 'lose'); }   // Health taken past your Guard is a threat too
 const COUNTS = {};   // enemy → does any card it can play count the counted cards (so that a counted card is a set-up)?
-function countsRage(id) { if (id in COUNTS) return COUNTS[id]; const D = X.FOES[id] || {}, ids = new Set([].concat(D.hand || [], (D.deck || []).map(d => d[0]), (D.adds || []).map(a => a[1]), (D.turnFx || []).filter(e => e[0] === 'addCard').map(e => e[1])));
+function countsRage(id) { if (id in COUNTS) return COUNTS[id]; const D = X.FOES[id] || {}, ids = X.planOf(id) ? new Set(X.planCards(id, 9, 2)) : new Set([].concat(D.hand || [], (D.deck || []).map(d => d[0]), (D.adds || []).map(a => a[1]), (D.turnFx || []).filter(e => e[0] === 'addCard').map(e => e[1])));
   for (const c of [...ids]) { let w = (X.CARDS[c] || {}).wind, n = 0; while (w && !ids.has(w) && n++ < 6) { ids.add(w); w = (X.CARDS[w] || {}).wind; } }
   return COUNTS[id] = [...ids].some(c => { const s = JSON.stringify((X.CARDS[c] || {}).fx || []); return /\["hit",\[-?\d+,"rage"/.test(s) || /\{"rage":/.test(s.replace(/\["if",\{"rage":1\},\[\]/g, '')); }); }
 function setsUp(S, c, fx) { const F = S.fight, f = F.foe, D = X.FOES[f.id] || {}; return (fx || []).some(e => { const k = e[0];
@@ -129,7 +129,7 @@ function roundKind(S) { const F = S.fight, L = F.foe.shown.filter(c => !c.gone);
 function grow(S, lvl) { const m = S.me, up = lvl >= 7 ? 1 : lvl >= 5 ? .5 : 0, a = lvl >= 7 ? 6 : lvl >= 5 ? 5 : lvl >= 3 ? 4 : 0; m.max += Math.round(1.75 * Math.min(8, lvl)); m.body = m.max; m.attr.might += a; m.attr.finesse += a; if (lvl >= 5) m.attr.wits += 2;
   let n = 0; for (const c of m.deck) if (X.CARDS[c.id].up && (n++ % 2 === 0 ? up > 0 : up >= 1)) c.up = true; return S; }
 // One character against one enemy, n fights, every round logged. opts: { grown, bot, log(S, kind) }
-function profile(hero, foe, lvl, n, opts) { opts = opts || {}; const r = { n, won: 0, dead: 0, lost: 0, rounds: 0, shown: 0, worst: 0, kinds: { attack: 0, other: 0, guard: 0, nothing: 0 }, strikes: 0, unchosen: 0, played: 0 }, hand = ((X.FOES[foe] || {}).hand || []).length > 0, T = tallyNew();
+function profile(hero, foe, lvl, n, opts) { opts = opts || {}; const r = { n, won: 0, dead: 0, lost: 0, rounds: 0, shown: 0, worst: 0, kinds: { attack: 0, other: 0, guard: 0, nothing: 0 }, strikes: 0, unchosen: 0, played: 0 }, hand = !X.planOf(foe) && ((X.FOES[foe] || {}).hand || []).length > 0, T = tallyNew();
   for (let i = 0; i < n; i++) { const S = R.newRun(1000 + i * 31 + lvl, hero); if (opts.grown) grow(S, lvl); if (opts.build) opts.build(S, lvl); const b = S.me.body; X.begin(S, foe, lvl, {}); const F = S.fight; let seen = 0, steps = 0, prepared = [], stalled = false;
     while (!F.done && steps++ < 600) { if (F.round !== seen) { seen = F.round; const k = roundKind(S), feel = note(T, S); r.kinds[k]++; r.rounds++; if (X.foeStrikes(S)) r.strikes++; const inc = X.preview(S).incoming; r.shown += inc; r.worst = Math.max(r.worst, inc);
         if (hand && !F.foe.shown.some(c => c.chosen) && !(F.foe.shown[0] && F.foe.shown[0].forced && (stalled || prepared.includes(F.foe.shown[0].id)))) r.unchosen++;
@@ -148,7 +148,7 @@ const CYCLER = ['quick', 'sleight', 'bitedown', 'headbutt', 'response', 'respons
 function cycler(S, lvl) { for (const id of CYCLER) if (X.CARDS[id]) S.me.deck.push({ id }); S.me.max += 6 + Math.round(1.75 * Math.min(8, lvl || 0)); S.me.body = S.me.max; return S; }
 // Every enemy against two players: the deck above played in long turns, and an ordinary grown deck held to 3 cards a round. The two are not equally strong,
 // so each one's Health lost is set against its own mean over the enemies shown; `answer` is how much more an enemy costs the long turn than the short one, on that scale.
-const answersTurn = id => ((X.FOES[id] || {}).hand || []).filter(c => { const K = X.CARDS[c] || {}; return K.counter || /"played"|"attacks"/.test(JSON.stringify(K.fx || [])); });
+const answersTurn = id => (X.planOf(id) ? X.planCards(id, 9, 0) : (X.FOES[id] || {}).hand || []).filter(c => { const K = X.CARDS[c] || {}; return K.counter || /"played"|"attacks"/.test(JSON.stringify(K.fx || [])); });
 function turns(foes, n, levels) { const rows = []; for (const foe of foes) for (const lvl of levels) rows.push({ foe, lvl, long: profile('penitent', foe, lvl, n, { bot: 'long', build: cycler }), three: profile('penitent', foe, lvl, n, { bot: 'three', grown: true }), reads: answersTurn(foe) });
   for (const lvl of levels) { const L = rows.filter(r => r.lvl === lvl), m = k => L.reduce((t, r) => t + r[k].lost, 0) / L.length, ml = m('long'), mt = m('three'); for (const r of L) { r.relLong = r.long.lost / ml; r.relThree = r.three.lost / mt; r.answer = r.relLong - r.relThree; } } return rows; }
 
@@ -221,8 +221,103 @@ const KEEP_TALLY = () => KEEP_SEEN;
     if (!M.keeper) return runStep1(S, r, bot);
     const off = R.offersOf(S), ok = off.map((o, i) => i).filter(i => !off[i].off && !off[i].fare && !blind(M.offers[i]) && !bleeds(S, M.offers[i])), heal = ok.find(i => hurt && (off[i].fx || []).some(e => e[0] === 'heal')); if (heal != null) return R.buy(S, heal);
     return ok.length && r() < .5 ? R.buy(S, ok[Math.floor(r() * ok.length)]) : R.next(S); }; }
+// ---- THE HAND (added block): the bot and deeds, loads, ties and Renown (deeds.js) ----
+// The plainest way again. It looks at each deed once a visit and does it half the time where it can (a foul one one time in four). A fight it takes only while it is not hurt, the head of
+// a trouble and a last assault only while it is hale and has grown. It buys a load where it is no dearer than usual and it has coin to spare, always where it knows of a town that pays more
+// than it costs, and it sells where it gets more than it gave. In a fight it plays a load only when it needs it: a load has a price, and the bot counts it (LOAD_WORTH).
+// HAND_TALLY() gives what was met, done and earned. `seek(true)`: a bot that walks to the places within 7 moves where it knows something can be done, to a shut gate before
+// any other, for measuring the deeds that the plain bot, who keeps away from shut gates, hardly meets.
+// `hands(false)`: a bot that passes by all of it, and so turns no trouble (troubles.test.js walks with it).
+const HAND_SEEN = {}; if ('handHook' in R) R.handHook = (k, id, n) => { const t = HAND_SEEN[k] = HAND_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0 }; x.n++; if (typeof n === 'number') x.sum += n; };
+const HAND_TALLY = () => HAND_SEEN; let SEEK = false, HANDS = true; const seek = on => { SEEK = !!on; }, hands = on => { HANDS = !!on; };
+const isLoad = c => !!(X.CARDS[c.id] || {}).load, LOAD_WORTH = S => S.me.body < S.me.max * .4 || (X.FOES[S.fight.foe.id] || {}).role === 'boss' ? 12 : 40;
+{ const value2 = value; value = (S, was) => { const v = value2(S, was); if (!S.map || S.fight.done === 'dead') return v; let n = 0; for (const c of S.me.deck) if (isLoad(c)) n++; return n ? v + n * LOAD_WORTH(S) : v; }; }
+{ const runStep2 = runStep, toward1 = toward, LOOKED = new WeakMap(), WHEN = new WeakMap();   // WHEN: the day it last looked at a town, so that it does not walk to and fro between two
+  // what it has looked at on this visit: a deed is weighed once, not again each time the sheet comes back
+  const looked = S => { let l = LOOKED.get(S); if (!l || l.at !== S.map.at || l.day !== S.map.day) { LOOKED.set(S, l = { at: S.map.at, day: S.map.day, ids: new Set() }); if (!WHEN.has(S)) WHEN.set(S, {}); WHEN.get(S)[S.map.at] = S.map.day; } return l.ids; };
+  const market = (S, r, ids) => { const V = R.market(S), m = S.me; for (const x of V.rows) { if (!x.offSell) { const c = m.deck.filter(c => c.id === x.card).sort((a, b) => (a.paid || 0) - (b.paid || 0))[0], base = c.paid || Math.round(R.D.deeds.LOADS[x.good].price * .7); if (x.sell > base || (m.coin < 8 && x.sell > 6)) return R.trade(S, x.good, true); } }
+    for (const x of V.rows) { if (x.offBuy || ids.has('buy:' + x.good)) continue; ids.add('buy:' + x.good); const usual = R.D.deeds.LOADS[x.good].price, known = x.far.some(f => f.n > x.buy + 3 && f.dist < 14); if (known ? m.coin > x.buy + 5 : x.buy <= usual && m.coin > x.buy + 25 && r() < .35) return R.trade(S, x.good, false); }
+    return R.next(S); };
+  runStep = function (S, r, bot) { const M = S.modal; if (!HANDS || S.fight || !M || !R.deeds) return runStep2(S, r, bot); if (M.kind === 'market') return market(S, r, looked(S));
+    if (M.kind !== 'town' && !(M.kind === 'result' && M.living && M.living.shut)) return runStep2(S, r, bot);
+    const m = S.me, hurt = m.body < m.max * .55, ids = looked(S); if (M.kind === 'result' && !ids.has('gate')) { ids.add('gate'); R.handHook('gate', M.living.shut); for (const o of R.deeds(S)) R.handHook('meet', o.id, o.off ? 0 : 1); }
+    for (const o of R.deeds(S)) { if (o.off || ids.has(o.id)) continue; ids.add(o.id); if (o.price > m.coin - 5) continue; const big = o.head || o.id === 'hold'; if (o.foe && (hurt || (big && !(hale(S) && R.growth(S) >= WARY)))) continue; if (r() < (o.foul || o.id === 'back' ? .25 : .5)) return R.deed(S, o.id); }
+    if (M.kind === 'town') { if (!ids.has('market')) { ids.add('market'); if (R.market(S).rows.some(x => !x.offSell || !x.offBuy)) return R.openMarket(S); }
+      const T = R.tidings(S); if (T && !ids.has('tidings')) { ids.add('tidings'); if (!T.sell.off) return R.tellTidings(S, 'sell'); if (!T.buy.off && (!T.buy.price || (m.coin > 30 && r() < .25))) return R.tellTidings(S, 'buy'); } }
+    return runStep2(S, r, bot); };
+  toward = function (S, avoid) { if (SEEK && S.map && R.deedsAt) { const W = R.world(S), at = S.map.at, from = new Map([[at, null]]), q = [at], steps = { [at]: 0 }; let best = null, near = null;
+      for (let i = 0; i < q.length && best == null; i++) { const id = q[i]; if (steps[id] > 7) break; if (id !== at && W.sites[id].kind === 'town' && !(avoid && avoid(id)) && R.deedsAt(S, id).length && !((WHEN.get(S) || {})[id] > S.map.day - 12)) { if (R.Troubles.closed(S, id)) { best = id; break; } if (near == null) near = id; } for (const k of W.sites[id].edges) { const e = W.edges[k], nb = e.a === id ? e.b : e.a; if (!from.has(nb)) { from.set(nb, id); steps[nb] = steps[id] + 1; q.push(nb); } } }
+      if (best == null) best = near; if (best != null) { let x = best; while (from.get(x) !== at) x = from.get(x); return x; } } return toward1(S, avoid); }; }
+// ---- end of THE HAND ----
+// ---- THE ROAD (added block): the bot and the people on the road, and rivals (wanderers.js) ----
+// The plainest way once more: it speaks to whoever stands in a town half the time, and does one of the things it is shown half the time where it can (a foul one one time in four).
+// A fight it takes only while it is not hurt. It never walks to anybody and never waits. ROAD_TALLY() gives who was met, what was taken, and what the rivals did.
+// `roads(false)`: a bot that passes by all of it. `follow(true)`: a bot that walks to whoever it knows of within 6 moves, for measuring the player who goes after them.
+const ROAD_SEEN = {}; if ('roadHook' in R) R.roadHook = (k, id, n) => { const t = ROAD_SEEN[k] = ROAD_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0, by: {} }; x.n++; if (typeof n === 'number') x.sum += n; else if (n) x.by[n] = (x.by[n] || 0) + 1; };
+const ROAD_TALLY = () => ROAD_SEEN; let ROADS = true, FOLLOW = false; const roads = on => { ROADS = !!on; }, follow = on => { FOLLOW = !!on; };
+{ const runStep3 = runStep, toward2 = toward, SPOKE = new WeakMap(), WENT = new WeakMap(), spoke = S => { let l = SPOKE.get(S); if (!l || l.at !== S.map.at || l.day !== S.map.day) SPOKE.set(S, l = { at: S.map.at, day: S.map.day, ids: new Set() }); return l.ids; };
+  runStep = function (S, r, bot) { const M = S.modal; if (S.fight || !M || !R.roadHere) return runStep3(S, r, bot); if (M.kind === 'road' && !ROADS) return R.next(S);
+    const m = S.me, hurt = m.body < m.max * .55; if (M.kind === 'town' && ROADS) { const ids = spoke(S); for (const id of R.roadHere(S)) { if (ids.has(id)) continue; ids.add(id); if (r() < .5) return R.roadOpen(S, id); } }
+    if (M.kind !== 'road') return runStep3(S, r, bot);
+    const ok = R.roadOptions(S, M.who).filter(o => !o.off && !(o.price > m.coin - 5) && !(o.foe && hurt)); if (!ok.length || r() < .5) return R.next(S); const o = ok[Math.floor(r() * ok.length)]; return r() < (o.foul ? .25 : 1) ? R.roadDo(S, o.id) : R.next(S); };
+  toward = function (S, avoid) { if (FOLLOW && S.map && R.roadMarks) { const l = R.roadMarks(S).map(x => ({ id: x.id, to: x.bound != null && x.eta > S.map.day ? x.bound : x.site })).filter(x => x.to !== S.map.at && !((WENT.get(S) || {})[x.id] > S.map.day - 10)).map(x => ({ x, w: R.wayTo(S, x.to) })).filter(q => q.w && q.w.moves && q.w.moves <= 6 && !(avoid && avoid(q.w.sites[1])) && !R.Troubles.closed(S, q.x.to)).sort((a, b) => a.w.days - b.w.days);
+      if (l.length) { const q = l[0]; if (q.w.moves === 1) { if (!WENT.has(S)) WENT.set(S, {}); WENT.get(S)[q.x.id] = S.map.day; } return q.w.sites[1]; } } return toward2(S, avoid); }; }
+// ---- end of THE ROAD ----
+// ---- THE WAYS (added block): the bot and how it travels, the leads, and who is after it (ways.js) ----
+// It walks to a lead it knows of within LEAD_MOVES moves, asks where it can, and takes one of the things it finds at random (a foul one one time in four, a fight only while it is not hurt).
+// A manner other than the march it takes only for a reason: a forced march to be there on an errand's last day or to stay ahead; by night past a held place while it is hurt, and to shake off somebody the
+// night shakes; a caravan while it is hurt, has coin, and nobody comes near; off the road when it is hurt and the way between is held, or to shake off somebody close.
+// Who is after it: hale, it waits for them on ground that helps, or pays where that is cheap; hurt, it pays, hides or keeps ahead. WAYS_TALLY() gives all of it.
+// `ways(false)`: a bot that passes by all of it. `leads(false)`: one that does not walk to a lead. `drift(true)`: one that never uses a manner and never does anything about a pursuer.
+const WAYS_SEEN = {}; if ('waysHook' in R) R.waysHook = (k, id, n) => { const t = WAYS_SEEN[k] = WAYS_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0, by: {} }; x.n++; if (typeof n === 'number') x.sum += n; else if (n) x.by[n] = (x.by[n] || 0) + 1; };
+const WAYS_TALLY = () => WAYS_SEEN; let WAYSON = true, LEADSON = true, DRIFT = false; const waysOn = on => { WAYSON = !!on; }, leadsOn = on => { LEADSON = !!on; }, drift = on => { DRIFT = !!on; }, LEAD_MOVES = 9;
+{ const runStep4 = runStep, toward3 = toward, hurtNow = S => S.me.body < S.me.max * .55, tellHook = (k, id, n) => { if (R.waysHook) R.waysHook(k, id, n); };
+  // the manner for the way to a place, and why: null for the march
+  const manner = (S, to) => { const l = R.manners(S, to), at = id => l.find(m => m.id === id && !m.off), m0 = at('march'), h = R.hunter(S), hurt = hurtNow(S), s = R.world(S).sites[to], f = at('forced'), n = at('night'), c = at('cart'); if (!m0) return at('off') ? ['off', 'far'] : null;
+    const E = R.errands(S), day = S.map.day, due = E && E.held.some(e => e.to === to && e.last != null && day + m0.days === e.last + 1); if (due && f) return ['forced', 'errand'];
+    const close = h && m0.apart && m0.apart.now <= 1 && !(hale(S) && h.weaker >= 10); if (close) { if (n && n.apart.now > m0.apart.now && S.me.nerve > 1) return ['night', 'hunter']; if (f) return ['forced', 'hunter']; }
+    if (hurt && n && (n.seen != null ? n.seen < 45 : R.know(S, to) < 2 && s.kind !== 'town') && S.me.nerve > 1) return ['night', n.seen != null ? 'held' : 'unknown']; if (c && S.me.body < S.me.max * .75 && S.me.coin > c.price + 15 && !(c.apart && c.apart.now <= 1)) return ['cart', 'hurt']; return null; };
+  const aim = S => { const l = LEADSON && R.leads ? R.leads(S).filter(x => x.open && !x.here && asked(S, x.id) < 2 && !(x.rival && x.rival.by < S.map.day)).map(x => ({ x, w: R.wayTo(S, x.site) })).filter(q => q.w && q.w.moves && q.w.moves <= LEAD_MOVES && !R.Troubles.closed(S, q.x.site) && !hard(S, q.x.site)).sort((a, b) => a.w.days - b.w.days) : []; return l.length ? l[0].w.sites[1] : null; };
+  toward = function (S, avoid) { if (!WAYSON || !S.map || !R.leads) return toward3(S, avoid); const a = aim(S); let to = a != null && !(avoid && avoid(a)) ? a : toward3(S, avoid); if (to == null) return to;
+    if (!DRIFT) { const k = R.world(S).sites[to], held = R.know(S, to) >= 2 && ['fight', 'elite'].includes(k.kind) && !S.map.done[to]; if (held && (hurtNow(S) || R.hunter(S))) for (const e of k.edges) { const x = R.world(S).edges[e], o = x.a === to ? x.b : x.a, r = R.manners(S, o).find(m => m.id === 'off'); if (r && !r.off && !S.map.done[o] && r.days <= 3) { tellHook('why', 'off', 'held'); R.setManner(S, o, 'off'); return o; } }
+      const m = manner(S, to); if (m && R.setManner(S, to, m[0])) tellHook('why', m[0], m[1]); } return to; };
+  const TRIED = new WeakMap(), tried = (S, k) => { let l = TRIED.get(S); if (!l || l.at !== S.map.at || l.day !== S.map.day) TRIED.set(S, l = { at: S.map.at, day: S.map.day, ids: new Set() }); const had = l.ids.has(k); l.ids.add(k); return had; };
+  const ASKED = new WeakMap(), asked = (S, id, more) => { let l = ASKED.get(S); if (!l) ASKED.set(S, l = {}); if (more) l[id] = (l[id] || 0) + 1; return l[id] || 0; };
+  const answer = (S, near, r) => { const l = R.huntAnswers(S, near).filter(o => !o.off), at = id => l.find(o => o.id === id), m = S.me, h = R.hunter(S), hurt = hurtNow(S), pay = at('pay') || at('rest'), rich = pay && m.coin >= pay.price * 1.6; if (DRIFT) return near ? 'fight' : null;
+    if (near) { if (hurt && pay) return pay.id; if (hurt && at('kneel')) return 'kneel'; return rich && r() < .3 ? pay.id : 'fight'; }
+    const w = at('wait'), g = R.ground(S, S.map.at), fit = m.body + (w ? Math.min(w.days * Math.ceil(m.max / 5), m.max - m.body) : 0) > m.max * .85; if (w && !g.none && fit && w.days <= 6) return 'wait'; if (rich && (hurt || r() < .5)) return pay.id; if (hurt && at('hide') && at('hide').price < m.coin * .8) return 'hide'; if (hurt && at('kneel')) return 'kneel'; return null; };
+  runStep = function (S, r, bot) { const M = S.modal; if (!WAYSON || S.fight || !S.map || !R.hunter) { if (M && !S.fight && (M.kind === 'hunt' || M.kind === 'lead')) return M.near ? R.huntDo(S, 'fight') : R.next(S); return runStep4(S, r, bot); }
+    if (M && M.kind === 'hunt') { const k = answer(S, M.near, r); return k ? R.huntDo(S, k) : R.next(S); }
+    if (M && M.kind === 'lead') { const V = R.leadSheet(S, M.id), hurt = hurtNow(S), ok = V.opts.filter(o => !o.off && !(o.foe && hurt) && !(o.price && o.price > S.me.coin - 3) && !(o.foul && r() < .75)); if (!ok.length) return R.next(S); return R.leadDo(S, ok[Math.floor(r() * ok.length)].id); }
+    if ((M && (M.kind === 'town' || (M.kind === 'shop' && !M.town))) || !M) { for (const id of R.leadsHere(S)) if (!tried(S, id) && asked(S, id) < 2 && !(R.leads(S).find(x => x.id === id).step === 1 && hurtNow(S))) if (asked(S, id, true), R.leadOpen(S, id)) return true; if (!M && R.hunter(S) && !tried(S, 'hunt') && answer(S, false, r)) return R.huntOpen(S); }
+    return runStep4(S, r, bot); }; }
+// ---- end of THE WAYS ----
+// ---- THE REALMS (added block): the bot and a land at peace, an empty seat, and what realms do (realms.js) ----
+// It goes for a bounty it knows of within BOUNTY_MOVES moves while it is not hurt. When a land lacks no more than 2 camps for its peace, it empties them before it moves on, and then goes for its lord once it is hale.
+// Wardens: it says its name where it can, rides with them while it is hale, pays while it has twice the toll, fights them half the time while it is not hurt, and else turns back.
+// An empty seat: its own folk where peace is no more than 2 camps away and it is not hurt; its rival where the bot is short of coin and has no name to lose with the realm; nobody where it is hale and
+// has grown; else the realm. One time in three it takes any of them, so that all are seen. A fine it pays with twice the coin. REALMS_TALLY() gives what was met, done, and given.
+// `realms(false)`: a bot that passes by all of it. `mind(true)`: a bot that sets its mind on the land it stands in after its third site, and does not leave it before it is at peace. `seat('rival')`: one answer always.
+const REALMS_SEEN = {}; if ('realmsHook' in R) R.realmsHook = (k, id, n) => { const t = REALMS_SEEN[k] = REALMS_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0 }; x.n++; if (typeof n === 'number') x.sum += n; };
+const REALMS_TALLY = () => REALMS_SEEN; let REALMSON = true, MIND = false, SEATS = null; const realmsOn = on => { REALMSON = !!on; }, mind = on => { MIND = !!on; }, seat = id => { SEATS = id || null; }, BOUNTY_MOVES = 5;
+{ const runStep5 = runStep, toward4 = toward, hurtNow = S => S.me.body < S.me.max * .55, SET = new WeakMap();
+  const nearest = (S, ok, most, avoid) => { const W = R.world(S), at = S.map.at, from = new Map([[at, null]]), q = [at], steps = { [at]: 0 }; for (let i = 0; i < q.length; i++) { const id = q[i]; if (steps[id] > most) break; if (id !== at && ok(id) && !(avoid && avoid(id))) { let x = id; while (from.get(x) !== at) x = from.get(x); return avoid && avoid(x) ? null : x; } for (const k of W.sites[id].edges) { const e = W.edges[k], nb = e.a === id ? e.b : e.a; if (!from.has(nb)) { from.set(nb, id); steps[nb] = steps[id] + 1; q.push(nb); } } } return null; };
+  const camp = (S, id, land) => { const s = R.world(S).sites[id]; return s.land === land && ['fight', 'elite'].includes(s.kind) && !S.map.done[id]; };
+  const goal = (S, avoid) => { if (hurtNow(S)) return null; const b = new Set(R.realmActs(S).filter(a => a.kind === 'bounty').map(a => a.site)); if (b.size) { const x = nearest(S, id => b.has(id), BOUNTY_MOVES, avoid); if (x != null) return x; }
+    const W = R.world(S), l = W.sites[S.map.at].land; let L = l; if (MIND) { if (!SET.has(S) && S.map.won >= 3) SET.set(S, l); if (SET.has(S)) L = SET.get(S); } const V = R.landPeace(S, L); if (!V || V.none || V.peace != null || V.wild) return null; const set = MIND && SET.has(S), left = V.of - V.camps; if (!set && left > 2) return null; if (left > 0) return nearest(S, id => camp(S, id, L), set ? 14 : 4, avoid); return V.lord || !hale(S) ? null : nearest(S, id => id === W.lands[L].seat && R.know(S, id) >= 1, set ? 14 : 6, avoid); };
+  toward = function (S, avoid) { if (!REALMSON || !S.map || !R.realmActs) return toward4(S, avoid); const g = goal(S, avoid); return g != null ? g : toward4(S, avoid); };
+  const answer = (S, r) => { const V = R.seatView(S), l = V.answers, at = id => l.find(o => o.id === id), hurt = hurtNow(S); if (SEATS && at(SEATS)) return SEATS; if (!REALMSON) return l[0].id; if (r() < 1 / 3) return l[Math.floor(r() * l.length)].id; const f = V.owner >= 0 ? (S.map.favour || {})[V.owner] || 0 : 0;
+    if (at('folk') && !hurt && (V.peace || V.need - V.n <= 2)) return 'folk'; if (at('rival') && S.me.coin < 40 && f <= 0) return 'rival'; if (at('none') && S.me.body > S.me.max * .8 && R.growth(S) >= WARY) return 'none'; return at('crown') ? 'crown' : l[0].id; };
+  runStep = function (S, r, bot) { const M = S.modal; if (S.fight || !M || !S.map || !R.seatView) return runStep5(S, r, bot); if (M.kind === 'seat') return R.seatDo(S, answer(S, r));
+    if (M.kind === 'post') { const l = R.postAnswers(S), at = id => l.find(o => o.id === id && !o.off), hurt = hurtNow(S), pay = at('pay'); if (!REALMSON) return R.postDo(S, pay ? 'pay' : 'back'); const raid = R.realmActs(S).some(a => a.kind === 'raid' && a.site === M.site); if (raid && at('fight') && !hurt) return R.postDo(S, 'fight'); if (at('known')) return R.postDo(S, 'known'); if (at('ride') && hale(S)) return R.postDo(S, 'ride'); if (pay && S.me.coin >= pay.price * 2) return R.postDo(S, 'pay'); if (!hurt && r() < .5) return R.postDo(S, 'fight'); return R.postDo(S, pay ? 'pay' : 'back'); }
+    if (M.kind === 'town' && REALMSON) { const F = R.realmFine(S); if (F && !F.off && S.me.coin >= F.price * 2) return R.payFine(S); } return runStep5(S, r, bot); }; }
+// ---- end of THE REALMS ----
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
+Object.assign(module.exports, { HAND_TALLY, seek, hands });   // THE HAND (added line)
+Object.assign(module.exports, { ROAD_TALLY, roads, follow });   // THE ROAD (added line)
+Object.assign(module.exports, { WAYS_TALLY, ways: waysOn, leads: leadsOn, drift });   // THE WAYS (added line)
+Object.assign(module.exports, { REALMS_TALLY, realms: realmsOn, mind, seat });   // THE REALMS (added line)
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();

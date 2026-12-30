@@ -35,7 +35,8 @@ function toSheet(S, id) { clear(S); R.jump(S, id, true); if (!S.modal && !S.figh
 function plainDay(S, day, stranger) { const X = S.modal; if (!X || X.kind !== 'town') return X; R.next(S); until(S, T => !T.fight && !T.modal, 60); R.townSet(S, X.site, day || null, stranger || null); R.visit(S); until(S, atSheet, 60); return S.modal; }
 function toKeeper(S, site, sid) { let M = toSheet(S, site); if (!M) return null; if (M.kind === 'town') { M = plainDay(S); if (!M || M.kind !== 'town') return null; R.shop(S, M.shops.findIndex(x => x.id === sid)); } return S.modal && S.modal.keeper ? S.modal : null; }
 // a traveller who can pay anything: `hale` for what costs Health or Nerve or asks for Guilt, and hurt for what heals
-function ready(S, hale) { const m = S.me; m.coin = 400; m.max = Math.max(m.max, 40); m.body = hale ? m.max - 4 : 6; m.nerveMax = Math.max(m.nerveMax, 3); m.nerve = hale ? m.nerveMax : 0; m.deck = m.deck.filter(c => c.id !== 'guilt');
+function ready(S, hale) { const m = S.me; for (const id of ['load_grain', 'load_physic', 'load_arms']) if (!m.deck.some(c => c.id === id)) m.deck.push({ id });   // a keeper may ask a load (deeds.js)
+  m.coin = 400; m.max = Math.max(m.max, 40); m.body = hale ? m.max - 4 : 6; m.nerveMax = Math.max(m.nerveMax, 3); m.nerve = hale ? m.nerveMax : 0; m.deck = m.deck.filter(c => c.id !== 'guilt');
   for (const l of TROPHY) m.deck.push({ id: l[0] }, { id: l[1] }); m.deck.push({ id: 'wound' }, { id: 'wound' }, { id: 'dread' }, { id: 'doubt' }); if (hale) m.deck.push({ id: 'guilt' }, { id: 'debt' });
   R.townSet(S, S.map.at, null, null); S.map.keep.news = { from: null, day: S.map.day }; S.map.errands = []; return S; }
 const copy = S => JSON.parse(JSON.stringify(S)), lab = o => o.label || o.ware + ':' + (o.pay ? o.pay.k : '') + (o.cut || '');
@@ -123,6 +124,7 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
         paid++; want[kid].delete(L); const k = raw.pay && raw.pay.k, gone = was.ids.slice(); for (const c of T.me.deck) { const i = gone.indexOf(c.id); if (i >= 0) gone.splice(i, 1); }
         if (k === 'trophy') { if (count(T, isTrophy) !== was.trophies - 1 || T.me.coin < was.coin) wrong.push(`${who}: a trophy was not what it cost`); else prove('a trophy'); }
         if (k === 'card') { if (gone.length < 1 || T.me.coin < was.coin) wrong.push(`${who}: a card was not what it cost`); else prove('a card of your deck'); }
+        if (k === 'load') { if (count(T, c => X.CARDS[c.id].load) !== 2 || T.me.coin < was.coin) wrong.push(`${who}: a load was not what it cost`); else prove('a load'); }
         if (k === 'news') { if (T.map.keep.news && !lawOf(raw, 'knews')) wrong.push(`${who}: the news was not spent`); else prove('fresh news'); }
         if (k === 'debt') { if (has(T, 'debt') !== was.debt + 1) wrong.push(`${who}: no Debt was taken on`); else prove('a Debt taken on'); }
         if (k === 'errand') { if (T.map.errands.length !== was.errands + 1 || has(T, 'promise') !== was.promise + 1) wrong.push(`${who}: no promise was taken on`); else prove('a promise'); }
@@ -173,7 +175,8 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
       if (!M || M.kind !== 'town' || !M.day || M.day.id !== d.id || !M.day.line || !M.day.name) { wrong.push(`${who}: the day is not on the town’s sheet`); continue; }
       if (!M.stranger || M.stranger.id !== st.id) { if (st.offer.pay && st.offer.pay.k === 'errand' && !M.stranger) { /* a promise could not be dealt here: nobody stands there */ } else { wrong.push(`${who}: the stranger is not on the town’s sheet`); continue; } }
       shown++; if (S.queue.some(m => m && (m.day || m.stranger) && m !== M)) wrong.push(`${who}: a second sheet was laid`);
-      for (const what of ['day', 'stranger']) { const o = R.townOffer(S, what); if (what === 'day' ? !!d.offer !== !!o : !!M.stranger !== !!o) { wrong.push(`${who}: the ${what} has ${o ? 'a' : 'no'} choice`); continue; } if (!o) continue;
+      for (const what of ['day', 'stranger']) { if (what === 'stranger' && i >= n) for (const id of ['dread', 'guilt', 'wound']) if (!has(S, id)) S.me.deck.push({ id });   // the day may have taken the last one
+        const o = R.townOffer(S, what); if (what === 'day' ? !!d.offer !== !!o : !!M.stranger !== !!o) { wrong.push(`${who}: the ${what} has ${o ? 'a' : 'no'} choice`); continue; } if (!o) continue;
         if (!o.label || !o.text || !readable(o.items)) { wrong.push(`${who}: the choice of the ${what} cannot be read`); continue; } if (o.off) { if (i >= n) wrong.push(`${who}: the choice of the ${what} cannot be taken (${o.off})`); continue; }
         if (!R.townDo(S, what)) { wrong.push(`${who}: the choice of the ${what} was refused`); continue; } if (!until(S, T => !T.fight && T.modal && T.modal.kind === 'town', 400)) { wrong.push(`${who}: after the ${what}, ${S.over ? 'the run ended' : 'the sheet is stuck at ' + (S.modal && S.modal.kind)}`); break; }
         took++; const again = R.townOffer(S, what); if (!again || !again.taken || !again.off || R.townDo(S, what)) wrong.push(`${who}: the choice of the ${what} can be taken twice`); }
@@ -191,7 +194,7 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
 // ---- 8. a saved run from before there were keepers ----
 { const data = { keepers: R.D.keepers, days: R.D.days, strangers: R.D.strangers }; let saves = [], err = null;
   R.use({ keepers: null, days: null, strangers: null });
-  try { for (const seed of [41, 42, 43]) { const S = R.newRun(seed, HERO, {}); let r = seed; const rn = () => { r = (r * 1103515245 + 12345) & 0x7fffffff; return r / 0x7fffffff; }; let town = null, shop = null;
+  try { for (const seed of [41, 42, 43, 44, 45]) { const S = R.newRun(seed, HERO, {}); let r = seed; const rn = () => { r = (r * 1103515245 + 12345) & 0x7fffffff; return r / 0x7fffffff; }; let town = null, shop = null;
       for (let i = 0; i < 4000 && !S.over && !(town && shop); i++) { sim.runStep(S, rn, 'plain'); if (!S.fight && S.modal && S.modal.kind === 'town' && !town) town = JSON.stringify(S); if (!S.fight && S.modal && S.modal.kind === 'shop' && !shop) shop = JSON.stringify(S); }
       saves.push(town, shop, S.over ? null : JSON.stringify(S)); } } finally { R.use(data); }
   saves = saves.filter(Boolean); say(saves.length >= 6 && saves.every(s => !JSON.parse(s).map.keep && !/"keeper"|"week"/.test(s)), `runs were saved without keepers: at a town’s sheet, at a service’s sheet, and on the road (${saves.length})`);

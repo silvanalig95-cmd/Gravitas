@@ -173,7 +173,7 @@ Things that give way when there is no room, so that nothing lies across anything
   the fight shows nothing. The data is `Run.lawNow(S)`: `{ icon, name, land, fight, lord, tally: [{ label, n, of, note }], keys, boss }`.
   The name of the place then stands at the left, after the round (a long name in 2 lines; in a narrow window the left end keeps the room
   the name needs and the law stands a little right of the middle), and the right end of the bar stays free: a voice line may stand there
-  (one that would lie across the law is set in one line to the right of the law, or else across the foot of the enemy's picture). A fight that the run did not open (no
+  (one that would lie across the law is set in one line to the right of the law, or else left out). A fight that the run did not open (no
   `S.ctx`, as on the trial page) shows no law unless `o.law` gives one. The bar is 50 high with a law in it and never reaches the enemy's cards:
   in a low window, where those stand higher, two rows are set closer (`.gv-law.tight`). The bar carries the class `lawtop` (not `law`,
   which is the kit's framed block).
@@ -185,7 +185,7 @@ Things that give way when there is no room, so that nothing lies across anything
   one underlined line that opens the list, and after that the words say only what the numbers do not.
 - A name longer than its place is set smaller.
 - A voice line stands in a box between the speaker's picture and the enemy's row. Where that room is under 190 points (a long row, a card
-  prepared for the next round, a small window) it stands across the foot of the speaker's own picture instead.
+  prepared for the next round, a small window) it is left out: nothing is written across a picture.
 
 **Voice lines.** The rules choose what is said (`S.fight.voice.now`, see `fight.js` and `design/cards/voices.js`); the screen only shows it:
 speech in quotation marks, a described sound or moment in italics (a boss's `turnLine` comes this way; the older box for it lay outside
@@ -292,13 +292,84 @@ On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswa
 The rules are in `../troubles.js`, the numbers and words in `../data/troubles.js`, and `../MAP.md` ("The living land") says what they do. `living-view.js` draws all of it. `run-view.js` and `map-view.js` call into it from one marked block each; nothing here opens a sheet of its own.
 
 - **One symbol for each kind of trouble**, wherever it is named: a banner (war), a bell (fever), a sickle (failed harvest), a pavilion (fair). They are icons of the Kit (`t-war`, `t-fever`, `t-harvest`, `t-fair`; also `t-word` for tidings, `t-gate` for a shut gate, `t-site` for news of a site), drawn filled, in the colour of their kind (`--t-war`, `--t-fever`, `--t-dearth`, `--t-good`).
-- **Tidings on a sheet** (`LivingView.sheet`). A town, a village and an inn that stands alone carry one block, “Tidings heard here”, above their services: at most 4 lines (`Run.Troubles.lines`), the new and the near first, each with how far and how old. A rumour stands in italics and names no place. What comes next is not on the sheet: it is in the hover text of the line and in the Journal.
-- **The Journal** (`LivingView.journal`) has a section “Tidings” above “Favour”: every tiding, marked Rumour, Report or Seen, with where and on what day it was learned, and for a report or a sighting what comes next with its numbers.
+- **Tidings on a sheet** (`LivingView.sheet`). A town, a village and an inn that stands alone carry one block, “Tidings heard here”, above their services: at most 4 lines (`Run.Troubles.lines`), the new and the near first, each with how far and how old. A rumour stands in italics and names no place. What comes next is not on the sheet: it is in the hover text of the line and in the ledger.
+- **The Journal** (`LivingView.journal`; the leaf Tidings of the ledger has taken its place, see below) has a section “Tidings” above “Favour”: every tiding, marked Rumour, Report or Seen, with where and on what day it was learned, and for a report or a sighting what comes next with its numbers.
 - **A shut town** is a sheet of the usual kind (“What happened”) with the symbol of its trouble over the title. So is a town in ruins and a village left empty.
 - **The panel of the map** (`LivingView.describe`) adds one note for each trouble the player knows of in the land of the chosen site: its stage, what it does there, and what comes next. A land known to be one grade harder shows that grade, and “usually …” under it (`mapView.landNow`).
 - **Ink on the map** (`LivingView.ink`, called by the map after its own overlay as `view.ink(env)`): for every trouble known by report or by sight, a ring at each place it holds (spiked: a siege · dotted outer ring: a gate shut · dashed: fever, a fair · a cross: in ruins or empty · a banner: taken), a dashed road with an arrow for a host on the march, and one label with the symbol, the stage and how old the word is. Far out the label is the symbol alone. A rumour draws nothing.
 - **The legend** gains the four symbols (`view.legendMore`).
 - **A world laid over another.** When the player learns that folk have settled a site or that a land has changed hands, `Run.world(S)` is another object and the map is mounted again. `prepare()` in `map-view.js` takes what was prepared for the same ground, so this is quick when only sites changed; when a land changed hands the borders are prepared anew.
+
+## Your hand in a trouble on the screens (deeds-view.js, deeds-view.css)
+
+The rules are in `../deeds.js`, the words and numbers in `../data/deeds.js`. `deeds-view.js` draws all of it; `run-view.js` calls into it from one marked block (THE HAND). Every rectangle is the `.tshop` of a town's sheet, so the deeds stand among the services in the same form.
+
+- **A deed** (`.tshop.dv`): the kind with the sign of its trouble, the name, one line of flavour, what it does one thing to a line, a box with the trouble **before and after** (`.dv-m`: the old value struck through, the new one green or red), the gate with a tick or a bar, the price, the button with its verb, and under a button that cannot be pressed the reason. Deeds stand before the services. With 7 rectangles or more a town has four to a row (`.kt.four`, 1240px wide).
+- **A shut gate** keeps its sheet (“What happened”) and gains its deeds as rectangles; the button beneath says “Turn back”.
+- **The outcome** is the usual result sheet with the sign of the deed over the title and the same box of before and after.
+- **The market** is one rectangle in the town (what is for sale, what is paid for the loads you carry) and one sheet behind it: a column for each good, with its card, the price to buy, the price paid, and the best known prices elsewhere with their distance and age. A price carries its reasons in the hover.
+- **Tidings** are bought and sold with two small buttons at the foot of the block of tidings.
+- **Renown** stands beside coin, deck and Burdens on the strip, in the side panel, and on the character sheet (`.dv-four`), with the wreath as its sign. The hover (`renown()`) says what is told of you, what this place has heard, what that does, and what the next step up would do (`next`).
+- **Ties and loads** have their own sections on the character sheet; the ties also stand in the Journal.
+- **The map's panel** adds “What you could do there” for a town where a known trouble stands, and what a town paid for the loads you carry.
+- New symbols (`DeedsView.SYM`): `renown`, `load`, `tie`, `ld-grain`, `ld-physic`, `ld-arms`.
+
+## The ledger on the screens (ledger-view.js, ledger-view.css)
+
+The rules are in `../ledger.js`; the design is `design/world/living/LEDGER.md`. `run-view.js` calls into it from one marked block (THE LEDGER).
+
+- **Two sheets, one book.** The leaf Tidings is the Journal's own sheet (`ui.sheet = 'journal'`) in a new dress: the live map stands in the middle, held in
+  the book by the margins of the plan mode and marked `.mv-booked`. The other five are `ui.sheet = 'ledger'` with `ui.leaf`. Actions: `leaf:<name>`, `ledger:shut`,
+  `ledger:chronicle` (from the end of a run), `lgt:` a tiding, `lgr:` a realm, `lgp:` a person, `lgs:` a place, `lgv:whole|realm|land` the chart.
+- **Every leaf** has the same head (title, tabs, the way out) and one alignment to a field. A list has its rows in `[data-row]`: Up and Down go through them.
+  A day stands in a column of its own, the number in `--numf`; your own deeds are gold, a rumour is in italics.
+- **The chart** is one canvas (`.lg-cv`). The two pictures of `img/chart/` are unpacked in idle time after a run is shown, so that the first opening is quick.
+  Ground is drawn, cut to the lands you have been in (`maskOf`, soft at its edge), then the roads you know, your road, signs, names (none on another), and the frame.
+- **Portraits:** `portrait(o)`. A person without a picture has the arms of the realm.
+
+## People on the road and rivals on the screens (wanderers-view.js, wanderers-view.css)
+
+The rules are in `../wanderers.js`; the design is `design/world/living/WANDERERS.md`. `run-view.js` calls into it from one marked block (THE ROAD).
+
+- **A meeting** (`.wv-meet`): the picture at the left, running softly into the head; the kind with its sign, the name (its tip says what their round is), one line, what
+  they say, and what can be seen of them (Health, how they stand to you, how long they stay, where they go). Below, at most four rectangles in the form of the deeds.
+  "Walk on" is always there and always free, and Escape does the same.
+- **A town** has a rectangle for each of at most two people who are here (`.wv-here`), with the signs of what can be done, and one small button to wait for somebody
+  who is expected. The block of tidings has the part "On the road".
+- **The map** (`ink`): a sign beside the place where somebody was when you last had word, paler with the days and gone after 18; the panel of a place says who, when,
+  and where they were bound. Below the strip stand small signs (`.wv-chips`): who is here, who goes with you, a wager that is open.
+- **Pictures:** `figure/road-<id>`, for a rival `enemy/r-<id>`; until one is painted, the picture that stands in (`look`), and then the drawn figure (`stand`).
+- **Signs:** 18 for the kinds of people (`w-toll`, `w-relic`, …) and one for every rival (`w-rival`).
+
+## How you travel, the leads, and who is after you on the screens (ways-view.js, ways-view.css)
+
+The rules are in `../ways.js`; the design is `design/world/living/WAYS.md`. `run-view.js` calls into it from one marked block (THE WAYS).
+
+- **The row of manners** (`.wy-how`) stands above the button that travels, in the panel of the chosen way: one sign for each manner that makes sense there, with its days. The march is lit. A
+  click, or the key M, lights another; below stand its price (red) and its gain (green), one line each. Enter and a second click on the site travel as before. With somebody behind you
+  the last line says how far behind they will then be.
+- **Off the road:** a site that no way leads to, but that can be reached over the open country, has the row with this one sign, and a button of its own (Enter).
+- **Who is after you** (`.wy-hunt`) has the frame of a meeting on the road: picture, what they are, your deed with its day, how they follow, and at most four rectangles. On the map a line in
+  their colour runs along your own trail to where they are, with the days beside it; below the strip a small sign opens the sheet again.
+- **A lead** (`.wy-lead`): whoever knows more stands at the left like a meeting; the place itself lies wide across the head of the sheet and passes softly into it. What was told stands on the sheet
+  where you heard it (`.wy-told`), with nothing to answer. On the map the sign of a lead stands beside whoever knows more, and later at the place itself, tied to its site by a dotted line.
+- **Pictures:** `enemy/h-<id>`, `figure/lead-<id>`, `place/lead-<id>`; until one is painted, the picture that stands in (`look`, `stand`, `art`), and then the drawn figure.
+- **Signs:** `m-march`, `m-forced`, `m-night`, `m-cart`, `m-off`; `g-narrow`, `g-holy`, `g-hold`, `g-cover`, `g-height`, `g-open` for the ground; `lead` and `hunter`.
+
+## A land at peace, the empty seat, and what realms do on the screens (realms-view.js, realms-view.css)
+
+The rules are in `../realms.js`; the design is `design/world/living/REALMS.md`. `run-view.js` calls into it from one marked block (THE REALMS), `map-view.js` for the sign of a land (`view.landMark`),
+`ledger-view.js` for the page of a realm (`RealmsView.leaf`).
+
+- **The empty seat** (`.rl-seat`) has the frame of the end of a lead: the seat lies wide across the head and passes softly into it. Three or four rectangles, each in the same three parts: *At once*,
+  *From now on* (the whole rule on the pointer), *Ahead*, and below them how the strength of the realms moves. It cannot be closed. On a low screen (860 pixels) the head gives way.
+- **Wardens** (`.rl-post`) stand at the left like a meeting on the road, with four rectangles, and *Turn back* (Escape).
+- **A band** (`.rl-band`) on the sheet of a fight or of an answer says what it did for the land: so many of five, or the rule that holds from now on. There is no sheet of its own for it.
+- **One measure** for peace, for strength, and nowhere else: lozenges, so many of so many (`marks`).
+- **The panel** has a row for Strength, for Peace, for whoever holds the land by your answer, and for each act at the place you look at. Below the strip a sign says what holds where you stand.
+- **On the map** the olive branch beside the name of a land says that it is at peace; a sign beside a site is an act you know of, with its coin or its last day. The whole continent shows lands only.
+- **Signs:** `r-peace` (peace), `r-crown`, `r-rival`, `r-folk`, `r-wild` (who holds a land), `r-lord` (the seat), `r-bounty`, `r-post`, `r-raid`, `r-leave`, `r-price` (the acts).
+- **Pictures:** `place/empty-seat`, `figure/wardens-<realm>`; until they are painted, the seat of that land and the soldier who stands in front.
 
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 
@@ -310,16 +381,21 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - **A price that is not coin** stands where the coin stands: `offer.cost = { k, text }`, with the symbol of `WANT[k]` (trophy, card, news, debt, promise, health, nerve, free).
 - **The week:** the weekday stands after "Day N." on the map (`.rvm-wd`) and at the head of a town's sheet (`.tday`), each with the explanation of the week; what the map says of a known town has the row "Market day".
 - New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.
-## Strokes over the fighters' pictures (fight-fx.js)
+## Attacks and effects on the battlefield (fight-fx.js)
 
-What a card does to a fighter is drawn over that fighter's picture: a cut, a thrust, a bolt that sticks, claws, a bite, fire, storm, a falling
-stone, a sign of Hex, plates of steel for Guard, and so on (`FightFx.make(...).styles` lists them). `FightFx.styleOf(card)` chooses the stroke of
-an attack from its name, its school, and its data; `BY_ID` in fight-fx.js holds the exceptions. `fight-view.js` calls `stroke(style, who, q)` from
-`step()`, one line for each kind of event.
+What a card does is played out on the battlefield, from the card to the frame of the one it is meant for: a blade's path, an arrow, claws, fire, a
+bolt out of the dark above the table, stones, smoke, threads of a curse. What is not a blow (Guard, healing, Fear, Hex, a Doom) shows around the
+outside of the frame. `FightFx.field(...).styles` lists the kinds. `FightFx.styleOf(card)` chooses the kind of an attack from its name, its school,
+and its data; `BY_ID` in fight-fx.js holds the exceptions. `fight-view.js` calls `stroke(style, who, q)` from `step()`, one line for each event.
 
-- A stroke never holds up the game: nothing waits for it, and it goes on while the next card is played. The streak of a blow ends at the picture,
-  not at the Guard in the middle.
-- Only transform and opacity move. No filter, no blur. At most eight strokes at once.
-- Rarity: a rare card adds a frame of light, a legendary one rays, a mythic one an echo in violet. An enemy's Signature card counts as rare, that
-  of a boss as legendary.
-- Where the system asks for reduced motion there are no strokes.
+- **The picture stays the picture.** A blow lands a little way inside the picture it strikes, over the edge that faces the battlefield (`INTO`, a share of
+  the picture's width), and fades out before it reaches the figure (`REACH`). Light, threads, and flames around a frame (everything wrapped in `outside()`)
+  never show within it. `frame()` draws the blows, takes them off the pictures again but for that strip, and then draws the rest with both pictures cut out,
+  so no kind can break the rule. Numbers and words (`pop`) stand beside the picture on the side of the battlefield, a fallen fighter's picture only fades in
+  its frame, and a voice line that finds no room beside its speaker is left out.
+- An effect never holds up the game. The number shows when the blow lands (about a tenth of a second after it leaves the card); what comes after
+  that goes on while the next card is played. Several blows of one card follow each other faster than the first.
+- One canvas over the cards, drawn only while something moves. No filter, no blur, no shadow; soft light is a small picture made once and copied.
+- Rarity: a rare card lights up in gold when it strikes, a legendary one sends waves and embers over the ground, a mythic one adds three more
+  blades and rings around the frame. An enemy's Signature card counts as rare, that of a boss as legendary.
+- Where the system asks for reduced motion there are none of these.

@@ -245,7 +245,7 @@ function start(el, opts) {
 
   const SORT = { healer: 'A healer', rest: 'A place to rest', smith: 'A smith', trader: 'A trader', trainer: 'A trainer', shrine: 'A shrine' };
   const inl = html => html ? `<span class="rv rv-in">${html}</span>` : '';      // tiles of these screens inside the painter's panel
-  const foeName = (id, called) => { const f = D.foes[id]; return f ? `<span class="thing"${K.tip({ rvFoe: id, t: [f.habit, f.plays].filter(Boolean) })}>${esc(called || f.name)}</span>` : 'An enemy'; };
+  const foeName = (id, called) => { const f = D.foes[id]; return f ? `<span class="thing"${K.tip({ rvFoe: id, t: S.met && S.met[id] ? [f.habit].filter(Boolean) : [] })}>${esc(called || f.name)}</span>` : 'An enemy'; };
   const range = (t, word) => !t ? '' : t[0] === t[1] ? `${K.RARITY[t[0]]} ${word}` : `${K.RARITY[t[0]]} to ${K.RARITY[t[1]]} ${word}`;
   // what a fight pays, in words: coin by the enemy's level, cards to choose from, gear, a trophy
   function paysWords(p, lvl) { if (!p) return ''; const bits = [`${ic('coin', 'k-coin')} <b>${p.coin[0] + p.coin[1] * lvl}</b> coin`];
@@ -354,7 +354,7 @@ function start(el, opts) {
       if (now) out.law.html = (lawFresh() ? '<div class="rv-lawnew">A different law holds here</div>' : '') + out.law.html + tallyHtml(now); return out; };
     landState = st => st.land && st.land.lordDown ? '<p class="rvm-state">The lord of this land is beaten.</p>' : '';
     strip = () => { const h = stripped(); if (!S || !S.map) return h; const W = R.world(S), s = W.sites[S.map.at], st = R.standing(S), L = st && st.land, P = L && D.places[L.kind], law = L && L.law && L.law.name ? L.law : null, Rm = s.realm >= 0 ? W.realms[s.realm] : null, d = describe(s), T = (root.MapView && root.MapView.TINT) || [];
-      const tint = Rm ? (T[Rm.tint & 7] || [150, 150, 150]).map(v => Math.round(v + (255 - v) * .14)).join(',') : '', fav = (d.realmRows || []).map(r => `${esc(r[0])} ${r[1]}`).join(' · '), up = t => String(t || '').replace(/^./, c => c.toUpperCase());
+      const tint = Rm ? (T[Rm.tint & 7] || [150, 150, 150]).map(v => Math.round(v + (255 - v) * .14)).join(',') : '', fav = (d.realmRows || []).filter(r => r[2] !== 'panel').map(r => `${esc(r[0])} ${r[1]}`).join(' · '), up = t => String(t || '').replace(/^./, c => c.toUpperCase());
       const land = L ? `<div class="sw-land"><span class="t-label">You stand in</span><b class="sw-name">${esc(up(L.name))}</b>${law ? `<span class="sw-law term${lawFresh() ? ' new' : ''}"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${K.icon('law-' + L.kind)}${esc(law.name)}</span>` : ''}</div>` : '';
       const realm = `<div class="sw-realm"><span class="t-label">Realm</span>${Rm ? `<b class="sw-name"><i class="chip" style="background:rgb(${tint})"></i><span class="term"${d.realmTip || K.tip({ h: up(Rm.name), k: 'Realm', t: Rm.ruler ? `${up(Rm.ruler)} holds this realm.` : 'A realm.' })}>${esc(up(d.realm || Rm.name))}</span></b><span class="sw-ruler"><i>${esc(Rm.ruler || '')}</i>${fav ? `<em>${fav}</em>` : ''}</span>` : '<b class="sw-name"><i class="chip none"></i>No lord’s land</b><span class="sw-ruler"><i>No realm holds this ground.</i></span>'}</div>`;
       return h.replace(/<div class="slaw">[\s\S]*?<\/div>(?=\s*<div class="sbtn">)/, '').replace('<div class="sbtn">', () => `<div class="swhere${roomy() ? '' : ' stack'}">${land}${realm}</div><div class="sbtn">`); };
@@ -400,7 +400,7 @@ function start(el, opts) {
     return `<aside class="rv-plan item"><div class="pscroll"><div class="ptop"><span class="eic">${ic('e-' + v.kind)}</span><div><div class="t-label">${x.offer ? esc(v.name) : 'You have promised this'}</div><h3>${esc(v.title)}</h3></div></div><p class="eline">${esc(v.line)}</p>
       ${facts([['Goal', goal], v.foe ? ['Enemy', `${foeName(v.foe)}<i>level ${v.level}</i>`] : null])}
       <div class="etime${y.late ? ' late' : ''}"><div class="ebar"><i style="width:${days == null ? 0 : clampN(days / Math.max(1, v.left), 0, 1) * 100}%"></i></div><p><span>${val(days == null ? 'No way there' : `${plural(days, 'day')} on foot`, { h: 'The shortest way', t: [y.way, R.errands(S).way] })}</span><span>${val(x.offer ? `${plural(v.left, 'day')} to do it` : v.left > 0 ? `${plural(v.left, 'day')} left` : 'Today is the last day', { h: 'The last day', t: [y.day].concat(y.late || []) }, y.late ? 'bad' : '')}</span></p></div>
-      <section class="ekeep"><div class="t-label">When you keep it</div><ul>${v.pays ? `<li>${ic('coin', 'k-coin')}<span><b class="nm">${v.coin}</b> coin</span></li><li>${ic('card')}<span>${val(`1 of 3 ${esc(v.rarity)} cards`, { h: `1 of 3 ${v.rarity} cards`, t: y.reward }, 'thing r' + v.tier)}</span></li>` : `<li>${ic('none')}<span>${val('No coin and no card', { h: 'An errand without pay', t: y.reward })}</span></li>`}${fav}</ul></section>
+      <section class="ekeep"><div class="t-label">When you keep it</div><ul>${v.pays ? `<li>${ic('coin', 'k-coin')}<span><b class="nm">${v.coin}</b> coin</span></li><li>${ic('card')}<span>${val(`1 of 3 ${esc(v.rarity)} cards`, { h: `1 of 3 ${v.rarity} cards`, t: y.reward }, 'thing r' + v.tier)}</span></li>` : `<li>${ic('none')}<span>${val('No coin and no card', { h: 'An errand without pay', t: y.reward })}</span></li>`}${fav}${v.tells ? `<li>${ic('renown')}<span><b class="fav up">${K.signed(v.tells)}</b> ${val('Renown', { h: 'Renown', k: 'What is told of you', t: gl('renown') ? gl('renown').text : '' })}</span></li>` : ''}</ul></section>
       <section class="ebreak"><div class="t-label">When you break it</div><ul><li>${ic('burden')}<span>${val('A Broken Oath', { card: R.ERRANDS.broken, t: y.broken })} in your deck</span></li>${v.realm ? `<li>${ic('favour')}<span><b class="fav down">${K.signed(-1)}</b> Favour with ${esc(v.realm.name)}</span></li>` : ''}</ul></section></div>
       <div class="pfoot">${x.offer ? `<p>${v.off ? `<span class="bad">${esc(v.off)}</span>` : `Until then ${promiseCard()} lies in your deck.`}</p>${K.btn('Promise it', { off: !!no, attrs: `data-do="take:${v.j}"` })}` : ask ? `<p class="bad">The promise is broken then, at once.</p><div class="two">${K.btn('Give it up', { quiet: true, cls: 'bad', attrs: `data-do="giveup:${esc(v.id)}"` })}${K.btn('Keep it', { quiet: true, attrs: 'data-do="giving:none"' })}</div>` : mode === 'board' ? '<p>You can give it up in the journal, on the road.</p>' : `${no ? `<p>${esc(no)}</p>` : ''}${K.btn('Give it up', { quiet: true, off: !!no, attrs: `data-do="giving:${esc(v.id)}"` })}`}</div></aside>`; }
   const clampN = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -539,7 +539,7 @@ function start(el, opts) {
     return K.sheet({ title: 'Your fight deck', sub: plural(l.length, 'card'), body: `<div class="kit-grid">${l.map(c => K.card(c, S)).join('')}</div>` }); }
   function faultSheet() { return K.sheet({ title: 'The fight would not open', sub: 'A fault in the game, not in your play', close: false, body: `<div class="menu wide"><p>Your run is saved, with this fight still to be fought. The fault, for the report: <b>${esc(ui.fault)}</b></p>${K.btn('Try again', { attrs: 'data-do="retry"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
   // voice lines: what the people of a fight say, in a box beside them. The fight screen keeps the choice (FightView.voices) and leaves them out when it is off.
-  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) : ''; };
+  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) + K.btn(`Rounds: ${root.FightView.byCard.on ? 'card by card (trial)' : 'you, then the enemy'}`, { quiet: true, attrs: `data-do="bycard"${K.tip({ h: 'Rounds card by card', k: 'On trial', t: ['When this is on, the enemy plays its next card after each card you play. When you end the round, the enemy plays the cards it has left.', 'The enemy gains Guard only when it plays the card that gives it.', 'It holds from your next fight on.'] })}` }) : ''; };
   function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${voicesBtn()}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
 
   // ------------------------------------------------------------------------------------------------ the full screens before their pictures
@@ -659,6 +659,7 @@ function start(el, opts) {
       case 'title': S = null; ui.sheet = null; return render();
       case 'retry': ui.fault = null; return settle();
       case 'abandon': store.clear(); S = null; ui.sheet = null; ui.fault = null; return render();
+      case 'bycard': { const b = root.FightView && root.FightView.byCard; if (b) b.set(!b.on); return render(); }
       case 'voices': { const v = voices(); if (v) v.set(!v.on); return render(); }
       case 'deck': case 'menu': ui.sheet = k; return render();
       case 'character': character(); return;
@@ -731,7 +732,7 @@ function start(el, opts) {
       hold: ['held', 'Make a card **Held**'], gear: ['hand', 'Get **gear**'], card: ['card', 'Get **cards**'], attr: ['might', 'Raise an **attribute**'], max: ['max', 'Raise maximum **Health**'], follower: ['companion', 'Take on a **follower**'],
       coin: ['coin', 'Get **coin**'], sites: ['sight', 'Learn of **sites**'] };
     // what a keeper takes that is not coin, and what an offer costs that is not coin: one symbol each
-    const WANT = { trophy: 'name', card: 'card', health: 'body', nerve: 'nerve', debt: 'burden', promise: 'promise', news: 'rumor', favour: 'favour', free: 'tick', coin: 'coin' };
+    const WANT = { trophy: 'name', card: 'card', health: 'body', nerve: 'nerve', debt: 'burden', promise: 'promise', news: 'rumor', favour: 'favour', free: 'tick', coin: 'coin', load: 'load' };
     const bold = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'), line = (sym, t, cls) => `<span${cls ? ` class="${cls}"` : ''}>${ic(sym)}${bold(t)}</span>`;
     const hasList = s => (s.has || []).map(k => HAS[k] ? line(HAS[k][0], HAS[k][1]) : '').join('') + (s.keeper && s.want && s.want !== 'coin' && s.wants ? line(WANT[s.want] || 'coin', s.wants, 'twant') : '');
     const costHtml = c => `<span class="price kcost">${ic(WANT[c.k] || 'coin')}${esc(c.text)}</span>`;
@@ -781,6 +782,119 @@ function start(el, opts) {
   }
   // ==================================================================================================================================================
   // end of KEEPERS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE HAND (added block). Deeds, loads, ties and Renown (play/game/deeds.js; design/world/living/DEEDS.md). What they look like is in ui/deeds-view.js.
+  // Laid over modal(), outTiles(), strip(), characterSheet(), planList(), describe() and act(), whose own lines stay as they are.
+  // ==================================================================================================================================================
+  if (root.DeedsView && R.deeds) { const DV = root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? DV.town(M, town0(M)) : town0(M); }   // before the tidings are laid in
+    { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'market') return DV.market(M); const h = modal0(); if (!h) return h;
+        return M.kind === 'town' ? DV.dealings(M, h) : M.kind === 'result' && M.living && M.living.shut ? DV.shut(M, h) : M.kind === 'result' && M.deed ? DV.outcome(M, h) : h; }; }
+    // Renown gained or lost stands among what you got, as coin and Favour do
+    /* Renown from two causes at once is one tile, and its explanation names both */
+    { const out0 = outTiles; outTiles = out => { const h = out0(out), rn = (out || []).filter(o => o.k === 'law' && o.id === 'renown' && o.n), one1 = rn.length > 1 ? [{ n: rn.reduce((n, o) => n + o.n, 0), text: rn.map(o => o.text).filter(Boolean).join('\n') }].map(o => Object.assign(o, { bad: o.n < 0 })).filter(o => o.n) : rn, t = one1.map(o => box(`v k-attr${o.bad ? ' bad' : ''}`, `${ic('renown')}<b>${K.signed(o.n)}</b>`, 'Renown', { h: 'Renown', t: o.text, words: gl('renown') ? ['renown'] : undefined })).join(''); if (!t) return h;
+        return h.startsWith('<div class="gives outs">') ? h.replace('<div class="gives outs">', all => all + t) : `<div class="gives outs">${t}</div>` + h; }; }
+    { const strip0 = strip; strip = () => here() ? DV.intoStats(strip0(), 'sstats') : strip0(); }
+    { const side0 = side; side = () => here() ? DV.intoStats(side0(), 'stats') : side0(); }
+    { const sheet0 = characterSheet; characterSheet = still => here() ? DV.character(sheet0(still)) : sheet0(still); }
+    { const list0 = planList; planList = (mode, P) => { const h = list0(mode, P); return mode === 'board' || !here() ? h : DV.journal(h); }; }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? DV.describe(s, out) : out; }; }
+    { const act0 = act, does = { deed: a => R.deed(S, a), market: () => R.openMarket(S), buy: a => S.modal.kind === 'market' && R.trade(S, a, false), sell: a => S.modal.kind === 'market' && R.trade(S, a, true), tell: a => R.tellTidings(S, a) };
+      act = d => { const [k, a] = String(d).split(':'), f = does[k]; if (!f || !S || !S.modal || (k === 'buy' && S.modal.kind !== 'market')) return act0(d); K.tip.hide(); if (!f(a)) return; heard(); settle(); }; }
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE HAND
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE ROAD (added block). People on the road and rivals (play/game/wanderers.js; design/world/living/WANDERERS.md). What they look like is in ui/wanderers-view.js.
+  // Laid over townSheet(), modal(), strip(), describe(), showMap() and act(), whose own lines stay as they are. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.WanderersView && root.DeedsView && R.roadMeeting) { const RV = root.WanderersView.make({ R, S: () => S, esc, plural, sheet, outTiles: o => outTiles(o), deeds: root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }) }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? RV.town(M, town0(M)) : town0(M); }
+    { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'road') return RV.meeting(M); const foe = M.foe, own = M.kind === 'result' && M.road && foe && !K.final('enemy/' + foe) && /^r-/.test(foe); if (own) M.foe = null; let h; try { h = modal0(); } finally { if (own) M.foe = foe; } return !h ? h : M.kind === 'result' && M.road ? RV.outcome(M, h) : M.road && (M.kind === 'town' || M.kind === 'shop') ? RV.tidings(M, h) : h; }; }
+    { const strip0 = strip; strip = () => here() ? RV.strip(strip0()) : strip0(); }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? RV.describe(s, out) : out; }; }
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.roadInk) { const ink0 = mapView.ink, legend0 = mapView.legendMore; mapView.roadInk = true; mapView.ink = env => { ink0(env); RV.ink(env); }; mapView.legendMore = () => (legend0 ? legend0() : '') + RV.legend(); mapView.refresh(); } }; }
+    { const act0 = act, does = { road: a => R.roadDo(S, a), meet: a => R.roadOpen(S, a), await: a => R.roadWait(S, a) };
+      act = d => { const i = String(d).indexOf(':'), f = i > 0 && does[String(d).slice(0, i)]; if (!f || !S || !S.map) return act0(d); K.tip.hide(); if (!f(String(d).slice(i + 1))) return; ui.said = null; heard(); settle(); }; }
+    // Escape leaves a meeting, as it leaves the board of a town
+    root.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.repeat || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || !S.modal || S.modal.kind !== 'road') return; e.stopImmediatePropagation(); e.preventDefault(); act('next'); }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE ROAD
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE WAYS (added block). How you travel, the leads, and who is after you (play/game/ways.js; design/world/living/WAYS.md). What they look like is in ui/ways-view.js.
+  // Laid over townSheet(), modal(), strip(), describe(), dressPanel (through the map), campSheet(), showMap() and act(), whose own lines stay as they are. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.WaysView && root.DeedsView && R.manners) { const WV = root.WaysView.make({ R, S: () => S, esc, plural, sheet, outTiles: o => outTiles(o), deeds: root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }) }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? WV.town(M, town0(M)) : town0(M); }
+    { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'hunt') return WV.hunt(M); if (M.kind === 'lead') return WV.lead(M); const h = modal0(); return !h ? h : M.kind === 'result' && (M.hunt || M.lead) ? WV.sheetOf(M, WV.outcome(M, h)) : ['town', 'shop'].includes(M.kind) ? WV.sheetOf(M, h) : h; }; }
+    { const strip0 = strip; strip = () => here() ? WV.strip(strip0()) : strip0(); }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? WV.describe(s, out) : out; }; }
+    { const camp0 = campSheet; campSheet = () => WV.camp(camp0()); }
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.waysInk) { const ink0 = mapView.ink, legend0 = mapView.legendMore, dress0 = mapView.dress; mapView.waysInk = true; mapView.ink = env => { ink0(env); WV.ink(env); }; mapView.legendMore = () => (legend0 ? legend0() : '') + WV.legend(); mapView.dress = (side, s) => { dress0(side, s); if (here()) WV.dress(side, s, !!(mapView && mapView.selected && mapView.selected.id === s.id)); }; mapView.refresh(); } }; }
+    const how = (id, m) => { if (R.setManner(S, id, m)) { K.tip.hide(); store.save(S); mapView.refresh(); } };
+    { const act0 = act, does = { hunt: a => R.huntDo(S, a), hunter: () => R.huntOpen(S), lead: a => R.leadOpen(S, a), leaddo: a => R.leadDo(S, a) };
+      act = d => { const [k, a, b] = String(d).split(':'); if (!S || !S.map) return act0(d); if (k === 'how') return mapFree() ? how(+b, a === R.manner(S, +b) ? 'march' : a) : undefined; if (k === 'offroad') return R.setManner(S, +a, 'off') ? onTravel(R.world(S).sites[+a]) : undefined;
+        const f = does[k]; if (!f) return act0(d); K.tip.hide(); if (k === 'hunter') ui.sheet = null; if (!f(a)) return; ui.said = null; if (!S.modal && (S.note || []).some(o => o && o.say)) sayNote(''); heard(); settle(); }; }
+    // M takes the next manner that can be taken, for the way that is chosen. Enter leaves the road where that is the only way there. Escape leaves the two sheets
+    root.addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return; const done = () => { e.stopImmediatePropagation(); e.preventDefault(); }, X = S.modal;
+      if (X) { if (e.key === 'Escape' && !X.near && (X.kind === 'hunt' || X.kind === 'lead')) { done(); act('next'); } return; } const s = mapFree() && mapView && mapView.selected; if (!s) return;
+      if (e.key === 'm' || e.key === 'M') { const l = R.manners(S, s.id).filter(x => !x.off), i = l.findIndex(x => x.id === (R.manner(S, s.id) || 'off')); if (l.length > 1) { done(); how(s.id, l[(i + 1) % l.length].id); } } else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { const l = R.manners(S, s.id); if (l.length && l[0].id === 'off' && !l[0].off) { done(); act('offroad:' + s.id); } } }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE WAYS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE REALMS (added block). A land at peace, the empty seat, and what realms do (play/game/realms.js; design/world/living/REALMS.md). What they look like is in ui/realms-view.js.
+  // Laid over townSheet(), modal(), strip(), describe(), showMap() and act(), whose own lines stay as they are. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.RealmsView && root.DeedsView && R.seatView) { const DVW = root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }), RL = root.RealmsView.make({ R, S: () => S, esc, plural, sheet, placePic, outTiles: o => outTiles(o), deeds: DVW }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? RL.town(M, town0(M)) : town0(M); }
+    { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'seat') return RL.seat(M); if (M.kind === 'post') return RL.post(M); const h = modal0(); return h && (M.peace || M.seat || M.toward) ? RL.band(M, h) : h; }; }
+    { const strip0 = strip; strip = () => here() ? RL.strip(strip0()) : strip0(); }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? RL.describe(s, out) : out; }; }
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.realmsInk) { const ink0 = mapView.ink, legend0 = mapView.legendMore; mapView.realmsInk = true; mapView.ink = env => { ink0(env); RL.ink(env); }; mapView.legendMore = () => (legend0 ? legend0() : '') + RL.legend(); mapView.landMark = id => RL.landMark(id); mapView.refresh(); } }; }
+    { const act0 = act, does = { seat: a => R.seatDo(S, a), post: a => R.postDo(S, a), fine: () => R.payFine(S) };
+      act = d => { const [k, a] = String(d).split(':'), f = does[k]; if (!f || !S || !S.map) return act0(d); K.tip.hide(); if (!f(a)) return; ui.said = null; if (!S.modal && (S.note || []).length) sayNote(''); heard(); settle(); }; }
+    // Escape turns back from wardens. From an empty seat nobody turns away: to leave it is one of the answers
+    root.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.repeat || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || !S.modal || S.modal.kind !== 'post') return; e.stopImmediatePropagation(); e.preventDefault(); act('next'); }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE REALMS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.
+  // The first leaf is the Journal as it was: ui.sheet stays 'journal', and the promises, their keys and the way on the map are those above. The other five are ui.sheet 'ledger'.
+  // Laid over planList(), planItem(), layPlan(), dropMap(), strip(), side(), over(), render() and act(), whose own lines stay as they are. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.LedgerView && R.ledger && root.MapView) { const LG = root.LedgerView.make({ R, S: () => S, ui, rv, esc, plural, favourVal, placePic }), here = () => LG.here() && !!R.world(S), fitted = () => K.fit(el, DESIGN);
+    { const list0 = planList; planList = (mode, P) => { const h = list0(mode, P); return mode === 'journal' && here() ? LG.list(h, P) : h; }; }
+    { const item0 = planItem; planItem = (x, mode) => item0(x, mode).replace('You can give it up in the journal, on the road.', 'You can give it up in the ledger, on the road.'); }
+    // the live map stands in the frame of the book, between the two panels, and shows at once where you are and what is chosen
+    { const lay0 = layPlan, drop0 = dropMap; dropMap = () => { drop0(); mapEl.classList.remove('mv-booked'); mapEl.style.top = mapEl.style.bottom = ''; };
+      layPlan = (mode, z) => { if (mode !== 'journal' || !here() || !mapView) { if (mapEl.style.top) { mapEl.classList.remove('mv-booked'); mapEl.style.top = mapEl.style.bottom = ''; } return lay0(mode, z); } const f = fitted(), B = LG.box(f, planRows(mode)); if (planKept && planKept.key === B.key) return;
+        const was = planKept, before = was ? was.before : { x: mapView.centre.x, y: mapView.centre.y, level: mapView.level }, W = R.world(S), pts = [S.map.at, ...B.sites].map(i => W.sites[i]), xs = pts.map(p => p.x), ys = pts.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+        mapEl.classList.add('planned', 'mv-booked'); for (const [k, v] of [['left', B.l], ['right', B.r], ['top', B.t], ['bottom', B.b]]) mapEl.style[k] = v * f.z + 'px'; mapView.fit(); planKept = { key: B.key, before }; const m = mapEl.querySelector('.mv-map'), Z = mapView.levels; let lv = 0;
+        while (lv < Z.length - 1 && ((x1 - x0) * Z[lv] > m.clientWidth - 190 * f.z || (y1 - y0) * Z[lv] > m.clientHeight - 170 * f.z)) lv++; mapView.look((x0 + x1) / 2, (y0 + y1) / 2, lv); }; }
+    { const named = h => h.replace(/(data-do="journal"[^>]*>)Journal/, '$1Ledger'), strip0 = strip, side0 = side, over0 = over; strip = () => named(strip0()); side = () => named(side0()); over = () => here() ? LG.over(over0()) : over0(); }
+    { const plain = render; render = () => { if (fight) return plain(); const leaf = here() && ui.sheet === 'ledger' && !ui.fault, first = here() && planMode() === 'journal', was = rv.dataset.leaf || '', now = leaf ? LG.leafNow() : first ? 'tidings' : ''; if (leaf || first) LG.keep(); rv.dataset.leaf = now; rv.classList.toggle('ledgered', !!now);
+        if (leaf) { const f = fitted(); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`; if (S.over) plain(); else rv.className = 'rv onmap ledgered'; const h = LG.html(); if (S.over) { rv.insertAdjacentHTML('beforeend', h); rv.classList.add('ledgered'); } else rv.innerHTML = h; K.paint(rv); LG.after(was !== now); return; }
+        plain(); if (first) { const l = rv.querySelector('.rv-plan.list'), i = rv.querySelector('.rv-plan.item'); if (l) { const P = planRows('journal'), a = l.outerHTML, b = i ? i.outerHTML : ''; l.remove(); if (i) i.remove(); rv.insertAdjacentHTML('afterbegin', LG.tidings(P, a, b)); rv.classList.add('ledgered'); K.paint(rv); LG.after(was !== now); } } }; }
+    { const act0 = act; act = d => { if (!here() || fight || ui.moving || ui.fault) return act0(d); const r = LG.act(d === 'journal' && S.over ? 'ledger:chronicle' : d); if (!r) return act0(d); K.tip.hide(); if (r === 'map') { const id = +String(d).split(':')[1], s = R.world(S).sites[id]; ui.sheet = null; render(); if (mapView && s) mapView.look(s.x, s.y, Math.min(1, mapView.levels.length - 1)); return; } render(); }; }
+    // a key is heard here before the page hears it: the leaves are turned, and the lists gone through, on every leaf
+    root.addEventListener('keydown', e => { if (!rv.isConnected || fight || !here() || ui.fault || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) return; const d = LG.key(e); if (!d) return; e.stopImmediatePropagation(); e.preventDefault(); if (d !== 'none') act(d); }, true);
+    if (root.requestIdleCallback) root.requestIdleCallback(LG.load); else setTimeout(LG.load, 400);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE LEDGER
   // ==================================================================================================================================================
   return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }

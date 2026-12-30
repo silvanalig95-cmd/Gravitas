@@ -10,13 +10,15 @@ bot in `play/game/gauntlet.test.js`.
 ## The stretch
 
 - A run is an endless chain of **stretches**. A stretch is set in one kind of place, which gives its picture, its enemies, its lord, and the
-  events that fit it. It has 8 or 9 steps and ends with the fight against its lord. The first stretch always has 8.
+  events that fit it. It has 8 or 9 steps and ends with the fight against its lord.
 - Step 1 is a fight, the last step is the lord, and the step before the lord is a camp. Between them stand 3 or 4 more fights, exactly one of
-  them against a stronger enemy (not before step 3), 1 market (not before step 4, because there is no coin to spend earlier), and 1 or 2 steps
-  of what the road brings.
-- Never three fights in a row, and never two steps in a row without a fight; only the camp may follow one. 42 orders keep these rules. One is
+  them against a stronger enemy (not before step 3), and 2 or 3 steps of what the road brings.
+- Never three fights in a row, and never two steps in a row without a fight; only the camp may follow one. 31 orders keep these rules. One is
   drawn for each stretch, never the same twice in a row.
-- You see the whole stretch from its start: the kind of every step, the enemy of the next fight, and the lord by name.
+- **What the road brings stays hidden** until you get there: the strip shows a question mark. It is a market, one keeper by the road, three doors,
+  an event, or a job. You cannot count on a market, on an upgrade, or on the removal of a card. Only after two stretches without any
+  seller does the next one hold one.
+- You see from the start: which steps are fights, the enemy of the next fight, and the lord by name.
 - **Places.** Stretches 1 and 2: heath and ferry, and the places that fit at any time (market town, pilgrim road, old road, standing stones).
   Stretches 3 and 4: garrison, fallen hall, battlefield and mine, and those that fit at any time. From stretch 5: ice road, catacomb, and all but
   the early ones. A place that belongs to the time is twice as likely. Never the same place twice in a row, nor one of the last two where there is a choice.
@@ -34,40 +36,51 @@ bot in `play/game/gauntlet.test.js`.
 
 ### More cards each round
 
-The enemy plays more cards each round as the run goes on, so that its side grows in what it does and not only in Health.
+Every enemy has a plan written by hand (`design/cards/foe-scripts.js`): 2 or 3 cards each round, from level 5 on one more. In the later stretches the
+Gauntlet adds to it:
 
 | Stretch | 1 | 2 | 3 | 4 | 5 | 6 | 7 and later |
 |---|---|---|---|---|---|---|---|
-| An enemy | 0 | 0 | 1 | 1 | 2 | 2 | 3 |
-| A stronger enemy | 0 | 1 | 1 | 2 | 2 | 3 | 3 |
-| A lord | 0 | 1 | 2 | 2 | 3 | 3 | 4 |
+| An enemy | 0 | 0 | 0 | 1 | 1 | 1 | 2 |
+| A stronger enemy | 0 | 0 | 1 | 1 | 1 | 2 | 2 |
+| A lord | 0 | 0 | 1 | 1 | 2 | 2 | 2 |
 
-- These are cards more than the enemy plays elsewhere, drawn from its deck beside the card it chooses. A round holds 5 at most.
-- Each attack of the enemy deals less damage for it: 2, 3, 3, 4 less for 1, 2, 3, 4 cards more; 3, 4, 5, 5 less for an enemy that plays 1 card elsewhere.
-- No card is shown three times in one round. A deck too small to vary the rounds is lent a second copy of its own cards, never of the Signature card or of a Wind-up.
-- An enemy without a deck draws from its cards at hand, one of each, without its Signature card, its Wind-ups, and the cards that make it
-  stronger for the rest of the fight. Most of these enemies play 2 or 3 cards and never more.
-- The Revenant Knight and the Mute play one fixed chain of Wind-ups. They get no more cards.
-- The sheet that announces a fight says how many cards the enemy plays each round.
+- What is added comes from the last row of the enemy's plan, and turns a round into a better one: a round of blows gets Guard or a curse first, a round without a blow gets a blow.
+- A round holds 5 cards at most. Each attack deals 1 less damage for 1 card more, and 2 less for 2 cards more.
+- The sheet that announces a fight says how many cards the enemy plays each round ("2 to 3 cards"). It does not say how the enemy fights, unless you
+  have met this enemy before.
 
 ## What a fight pays
 
-As on the map (`Land.pays`): coin and 1 of 3 cards for a fight; more coin, better cards and a choice of gear for a stronger enemy; for a lord coin,
-better cards, a trophy, and gear. The pay is that of a Quiet land in stretches 1 and 2, of a Dangerous one in 3 and 4, and of a Deadly one from 5
-on, and the prize rises by 1 every 2 stretches (to 3). The third lord opens a new school, and then every sixth lord does (6, 12, and so on), as on the map.
+Coin always, and then one of these, drawn for each fight when the stretch is dealt and shown on the sheet before the fight:
+
+| | Cards (1 of 3) | A full purse | Gear (1 of 2) | A lesson (a random card is upgraded) | A salve (a quarter of your Health) |
+|---|---|---|---|---|---|
+| A fight, of 11.1 | 4 | 2.5 | .8 | 1.4 | 1.4 |
+
+- A stronger enemy pays cards (3.5), gear (4), or both (1.2). A lord pays cards, gear, coin, and a trophy.
+- Two fights in a row may go without a card, a third may not.
+- Coin is 38% of what the map pays for an ordinary enemy, 50% for a stronger one, 60% for a lord.
+- A trophy comes with 30% of the ordinary fights and 60% of the stronger ones.
+- The third lord opens a new school, and then every sixth lord does (6, 12, and so on), as on the map.
 
 ## Between the fights
 
 Health does not come back by itself.
 
 - **After a lord** you heal a quarter of your maximum Health and regain all your Nerve. The sheet that begins the next stretch shows it.
-- **The camp**, the night before the lord, is one of three things. Rest: heal 30% of your maximum Health and regain 1 Nerve. Hone: upgrade 1 card. Shed: remove 1
-  card or 1 Burden. If you do not choose a card after all, the night is still yours. What followers and gear do for a night counts for Rest.
-- **The market** is one sheet with 6 to 8 offers, put together from three services: one that trades, one that heals, one that works on your deck.
-  It always holds gear (1 or 2), cards (2), a heal, an upgrade and the removal of a card, and with a Burden in your deck a way to be rid of it. What else the services have
-  fills it up. No service stands at two markets in a row. Prices rise by a fifth with each stretch, to double at most. Coin that a follower or gear brings in a town comes here too.
-- **What the road brings** is either three doors, of which you open one or none, or one event. The two take turns. The events fit the place, and none
-  comes twice in a run. A fight an event leads to follows the level and the cards of the stretch.
+- **The camp**, the night before the lord. Rest is always there: heal 30% of your maximum Health and regain 1 Nerve. Beside it stand 2 of 7 other things, drawn
+  for each stretch: upgrade a card, remove a card or a Burden, upgrade two random cards for a fifth of your Health,
+  trade a card for 1 of 3 others, sell a card, throw dice for coin, or eat well (2 more maximum Health). So
+  neither an upgrade nor a removal is certain. If you do not choose a card after all, the night is still yours.
+- **The market** has 4 to 7 offers from 2 or 3 services. A trader stands there in 85% of all markets, a healer in 60%, and one who works on your deck in 70%.
+- **A keeper by the road** is one service alone, with what it has: a healer, a smith, a place to rest, and so on.
+- **Prices** rise by a fifth with each stretch, to double at most. In a fifth of all places they are a quarter lower, and in a third of them a third higher; the sheet says so.
+  Every upgrade and every removal you buy makes the next of its kind cost 9 coin more, for the whole run.
+- **Three doors** and **events** as on the map. An event fits the place, and none comes twice in a run.
+- **A job** is an offer of two, and you may walk on. Ten kinds: win the next fight in few rounds, or without losing much Health, or with coin at stake; slay the enemy, or let it
+  live; fight one that is 2 levels higher, or that plays 1 card more; carry a sealed box with a Doubt in it to the lord; take money now and pay back more; beat the lord in few rounds.
+  They pay coin, an upgrade, cards of a better rarity, or gear. What you have promised stands in the strip at the top and on the sheet of the fight it is about.
 - Gear that does something only on the map is not offered (`Run.D.mapOnly`, 8 pieces). The laws of the lands do not hold here: a stretch has conditions in their place.
 
 ## The end
@@ -79,61 +92,45 @@ The run is saved after every step in a slot of its own, so a Journey and a Gaunt
 
 ## What was tuned, and why
 
-Measured with the plain bot of `sim.js` (`node play/game/gauntlet.test.js --runs 30 --jobs 3`; `--no-extra` leaves out the cards enemies play more).
+Played by hand, the first version was too streamlined and too easy: too many cards and upgrades, too much coin, all of it at fixed places, and from the third stretch on
+a deck that crushed everything. So the round of changes above does four things.
 
-- With one level for 12 points, a lord 1 level up and fixed prices, 95% got past stretch 1, 21% came further than stretch 4, and more than half of all coin was never spent. **Prices** now rise with the stretches.
-- The **cards more each round** alone made stretch 2 a wall: 28% got past it. A slower growth alone did not pay for them, because the damage of a round is what kills. So each
-  attack is lighter, and a level takes **20 points and not 12**. A lord stays 1 level up (2 was tried before the cards came in).
-- An enemy without a deck was at first lent any plain card at hand. The Oath-Breaker then grew stronger every round and killed a fifth of all runs. Cards that make an enemy stronger for the rest of the fight are no longer lent.
-- Healing (a quarter, 30%, 1 Nerve) stayed as it began.
+- **Fewer cards, less coin.** Measured with a bot that buys (12 runs for each character):
 
-The rules as they stand, 30 runs for each character, with the Stone Rite, the stronger coin thieves, and the limit on cards that draw for free:
+| After stretch | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Cards in the deck, before | 16.4 | 23.0 | 28.1 | 31.6 | 34.4 | 37.3 |
+| Cards in the deck, now | 15.2 | 19.7 | 23.4 | 25.9 | 27.8 | 30.4 |
+| Coin earned in the stretch, before | 87 | 112 | 146 | 163 | 229 | 206 |
+| Coin earned in the stretch, now | 58 | 72 | 92 | 100 | 129 | 148 |
 
-```
-character     stretch: median  middle half  furthest  past 1st  past 2nd  past 4th  before lords  deck  level  fights  score
-sworn         3                2 to 4       5         100%      63%       13%       86%           26    2.2    15.4    149
-sellsword     3                3 to 4       5         93%       87%       20%       85%           28    2.5    16.6    163
-penitent      2                2 to 3       4         97%       40%       0%        80%           22    1.5    11.9    108
-huntsman      3                2 to 4       6         97%       67%       13%       82%           25    2.2    15.1    146
-executioner   4                3 to 4       7         100%      93%       17%       85%           29    2.9    18.2    185
-crone         3                2 to 3       6         93%       57%       13%       82%           24    1.9    13.3    127
-sergeant      4                3 to 5       7         100%      87%       27%       85%           29    3.0    19.2    194
-deserter      3                2 to 4       6         100%      73%       7%        84%           26    2.2    15.1    143
-boundswalker  4                3 to 5       6         100%      83%       40%       84%           28    3.0    19.0    193
-stonekeeper   3                2 to 3       5         97%       67%       3%        85%           25    1.9    13.7    128
-all           3                2 to 4       7         98%       72%       15%       84%           26    2.3    15.7    154
-Runs that end in stretch: 1: 7, 2: 78, 3: 101, 4: 68, 5: 34, 6: 10, 7: 2
-Health before the lord of stretch 1: 88% of the maximum on average, a quarter of the runs below 82% (296 runs)
-Health before the lord of stretch 2: 84% of the maximum on average, a quarter of the runs below 75% (264 runs)
-Health before the lord of stretch 3: 80% of the maximum on average, a quarter of the runs below 71% (162 runs)
-Health before the lord of stretch 4: 79% of the maximum on average, a quarter of the runs below 72% (66 runs)
-Where they die: lord 129, elite 91, fight 79, doors 1
-Who kills: hedgeknight 31, oathbreaker 29, halberdiers 21, reavers 13, headsman 11, levy 8, trialchampion 8, thieftaker 8, ceolwulf 6, champion 6, pitfighter 6, siege-wright 6, charcoal-burner 6, preacher 6
-At the camp: Hone 449, Rest 311, Shed 51
-At the markets of a run: a removal 3.5, an upgrade 2.3, a gear 2.0, healing 1.8, a card 0.9, a follower 0.5, other 0.2; 210 coin spent of 383 earned, 159 left at death
-```
+- **Nothing certain.** Markets, upgrades, and removals come when they come, prices differ, and what you buy often grows dearer.
+- **Enemies with a plan.** See `design/cards/next/ENEMIES-AND-ROUND.md`. An enemy without a deck once stayed at 2 cards for ever; now everyone grows.
+- **More to decide.** Jobs, keepers by the road, and seven nights.
 
-The same without the cards that enemies play more (`--no-extra`; the slower growth is kept):
+The plain bot of `sim.js` (`node play/game/gauntlet.test.js --runs 16`), which plays each round sensibly and builds its deck without a plan. Before this round 98% of its runs got past
+stretch 1, 72% past stretch 2, and 15% past stretch 4.
 
 ```
 character     stretch: median  middle half  furthest  past 1st  past 2nd  past 4th  before lords  deck  level  fights  score
-sworn         5                3 to 7       9         100%      93%       57%       85%           32    4.1    24.5    265
-sellsword     5                4 to 6       9         97%       93%       57%       85%           33    4.1    24.5    264
-penitent      3                3 to 4       10        100%      77%       17%       82%           27    2.6    16.5    168
-huntsman      5                4 to 6       8         93%       93%       60%       85%           31    4.0    23.6    254
-executioner   5                4 to 6       7         100%      100%      53%       84%           33    4.0    23.7    257
-crone         3                2 to 5       6         90%       63%       27%       82%           26    2.3    15.4    154
-sergeant      6                5 to 7       8         100%      100%      80%       87%           36    5.0    29.5    327
-deserter      4                4 to 6       8         100%      90%       47%       85%           31    3.8    22.2    239
-boundswalker  6                5 to 7       10        100%      97%       83%       84%           33    5.0    28.9    320
-all           5                3 to 6       10        98%       90%       53%       85%           31    3.9    23.2    250
-Runs that end in stretch: 1: 6, 2: 22, 3: 40, 4: 58, 5: 56, 6: 37, 7: 30, 8: 16, 9: 3, 10: 2
-Health before the lord of stretch 1: 87% of the maximum on average, a quarter of the runs below 81% (265 runs)
-Health before the lord of stretch 2: 86% of the maximum on average, a quarter of the runs below 80% (247 runs)
-Health before the lord of stretch 3: 85% of the maximum on average, a quarter of the runs below 78% (211 runs)
-Health before the lord of stretch 4: 84% of the maximum on average, a quarter of the runs below 75% (162 runs)
-Where they die: fight 111, elite 97, lord 58, doors 3, event 1
-Who kills: reavers 16, confessor 11, revenant-knight 11, ratking 11, levy 9, halberdiers 8, madhermit 8, resurrection 8, pitfighter 8, crossbowmen 8, crows 7, knifeman 7, ceolwulf 7, charcoal-burner 6
-At the camp: Hone 617, Rest 420, Shed 40
-At the markets of a run: a removal 5.5, an upgrade 3.6, healing 2.6, a gear 2.1, a card 0.9, a follower 0.8, other 0.2; 333 coin spent of 669 earned, 331 left at death
+sworn         2                1 to 4       7         69%       50%       13%       77%           23    1.8    12.5    106
+sellsword     3                3 to 4       5         94%       75%       6%        80%           24    2.2    15.1    129
+penitent      1                1 to 3       4         50%       38%       0%        64%           18    0.9    8.3     62
+huntsman      2                1 to 3       5         69%       50%       6%        78%           21    1.5    11.9    96
+executioner   3                3 to 5       6         94%       94%       31%       83%           27    2.8    18.1    164
+crone         2                2 to 3       4         75%       38%       0%        75%           21    1.4    10.1    82
+sergeant      3                3 to 4       5         100%      81%       6%        76%           25    2.3    15.8    136
+deserter      2                2 to 4       5         81%       38%       13%       74%           22    1.6    12.3    101
+boundswalker  3                2 to 4       6         94%       69%       13%       77%           24    2.3    15.3    131
+stonekeeper   3                2 to 3       4         75%       56%       0%        81%           21    1.5    11.1    91
+all           3                2 to 3       7         80%       59%       9%        77%           23    1.8    13.1    110
+Runs that end in stretch: 1: 32, 2: 34, 3: 55, 4: 25, 5: 11, 6: 2, 7: 1
+Health before the lord of stretch 1: 79% of the maximum on average, a quarter of the runs below 70% (143 runs)
+Health before the lord of stretch 2: 80% of the maximum on average, a quarter of the runs below 72% (111 runs)
+Health before the lord of stretch 3: 71% of the maximum on average, a quarter of the runs below 54% (60 runs)
+Health before the lord of stretch 4: 73% of the maximum on average, a quarter of the runs below 55% (22 runs)
+Where they die: lord 63, fight 49, elite 48
+Who kills: sergeant 11, revenant-knight 10, oathbreaker 9, drunkknight 8, siege-wright 7, preacher 5, reavers 5, captain 5, hedgeknight 5, crossbowmen 4, crows 4, resurrection 4, pitfighter 4, plaguecart 4
+At the camp: Rest 198, Shed 60, Hone 35
+At the markets of a run: healing 1.0, a follower 0.8, a removal 0.8, a gear 0.7, an upgrade 0.4, other 0.2, a card 0.2; 79 coin spent of 185 earned, 97 left at death
 ```

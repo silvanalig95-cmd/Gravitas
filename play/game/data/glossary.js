@@ -124,6 +124,31 @@ const GLOSSARY = {
   curse: { name: 'Curse', icon: 'hex', colour: 'violet', kind: 'Kind of card', text: 'Harms the enemy without an attack, mostly with Hex, Fear, or Weakened. Every 2 points of Wits add 1 to Hex.' },
   companion: { name: 'Companion', icon: 'companion', colour: 'sage', kind: 'Kind of card', text: 'A follower or an animal that acts for you. Every 2 points of Presence add 1 to the numbers on a Companion card.' },
 };
+// ---- THE HAND (added block): deeds, loads, ties, Renown (play/game/deeds.js) ----
+Object.assign(GLOSSARY, {
+  renown: { name: 'Renown', icon: 'renown', colour: 'gold', text: 'What is told of you, from −5 to +10. Deeds that others saw, errands you kept, and lords you beat raise it. Foul deeds lower it. Word travels 3 days of road in a day: a town that has not heard of you treats you as nobody.' },
+  load: { name: 'Load', icon: 'load', text: 'Goods you carry: grain, physic, or arms. You buy a load on the market of a town and sell it in another, where it is dear. It lies in your deck as a card. If you play the card in a fight, the load is used up.' },
+  grain: { name: 'Grain', icon: 'ld-grain', text: 'A load. It is dear where a harvest has failed. Played in a fight, it heals you.' },
+  physic: { name: 'Physic', icon: 'ld-physic', text: 'A load. It is dear in a town that has the fever. Played in a fight, it removes your Bleed, Hex, and Weakened, and a Wound from your deck.' },
+  arms: { name: 'Arms', icon: 'ld-arms', text: 'A load. It is dear in the realms of a war, and dearest where the war stands. Played in a fight, your attacks deal more damage for a round.' },
+  tie: { name: 'Tie', icon: 'tie', text: 'Something you have bound yourself to. It lies in your deck as a card that you can play in every fight, and it holds you to something on the map. No service removes it. You can have 3 ties at most, one of each kind.' },
+});
+// ---- end of THE HAND ----
+// ---- THE ROAD (added block): people on the road and rivals (play/game/wanderers.js) ----
+Object.assign(GLOSSARY, {
+  'on the road': { name: 'On the road', icon: 'w-rider', text: 'Somebody with a round of their own. They go where their own business takes them, whether you are there or not. You meet them where they are. A town tells you where they were last seen, and where they were bound.' },
+  wanderer: { name: 'A wanderer like you', icon: 'w-rival', text: 'Four or five others live as you do in a run. They empty camps, do errands, claim bounties, buy the rare thing, and get hurt. A place they have emptied is empty. If one of them does your errand, nothing is broken. If one of them dies, that is the end of them for this run.' },
+});
+// ---- end of THE ROAD ----
+// ---- THE WAYS (added block): how you travel, the leads, and who is after you (play/game/ways.js) ----
+Object.assign(GLOSSARY, {
+  footsore: { name: 'Footsore', icon: 'feet', text: 'A Burden that a forced march leaves in your deck. When you draw it, you have 1 less Effort that round, and it is set aside until the fight ends. Each night in camp removes 1, and so does each day on a cart. With 3 of them you cannot make a forced march.' },
+  'forced march': { name: 'Forced march', icon: 'm-forced', text: 'A way takes you 1 day less. A Footsore is added to your deck for it.' },
+  'off the road': { name: 'Off the road', icon: 'm-off', text: 'You go straight over open country to a place 2 ways off, round the place between. It takes 1 day more than the road, and Wits 3 or a guide. No water, ice, or mountains may lie on the line. Most who are after you lose 2 days by it.' },
+  lead: { name: 'Lead', icon: 'lead', text: 'A rumour of a place that is on no chart. You are told who knows more. That one puts the place on your map, beside a site in the wild, a day off the road. What you find there is sold in no shop. Another wanderer may be there first.' },
+  'after you': { name: 'Somebody is after you', icon: 'hunter', text: 'Somebody has set out after you because of something you did. They follow your own trail, so many days behind. If you march, the distance stays as it is. A day you stay is a day they gain. When they reach you on the way, they have the better of it. If you wait for them on ground you chose, you have. One comes at a time.' },
+});
+// ---- end of THE WAYS ----
 // ---- The Stone Rite (design/cards/stone-rite.js): what stands on the field. Two kinds of card, and the two words of a Rite ----
 Object.assign(GLOSSARY, {
   rite: { name: 'Rite', icon: 'rite', colour: 'rite', kind: 'Kind of card', text: 'A Rite card stays on the field beside you when you play it. Each time you end the round, before the enemy’s cards take effect, the Rite does what its card says after “Each round”, and it counts the round. You can have 1 Rite at a time: a Rite card cannot be played while a Rite of yours stands. If an attack of the enemy takes Health from you, your Rite is broken when the round ends: it goes to your discard pile and does nothing. Health your Ally loses, Hex, and Health you pay yourself do not break it. Your attributes add nothing to what a Rite deals, and Armour does not reduce it. What a Rite deals is no attack of yours: Counter does not answer it.',

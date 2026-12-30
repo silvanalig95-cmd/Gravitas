@@ -11,6 +11,11 @@ fs.rmSync(out, { recursive: true, force: true });
 for (const f of ['fight.js', 'data/troubles.js', 'troubles.js', 'ui/living-view.js', 'ui/living-view.css', 'run.js', 'data/game.js', 'ui/kit.js', 'ui/kit.css', 'ui/fight-fx.js', 'ui/fight-view.js', 'ui/fight-view.css', 'ui/run-view.js', 'ui/run-view.css']) copy(path.join(here, f), f);
 for (const f of ['gauntlet.js', 'ui/gauntlet-view.js', 'ui/gauntlet-view.css']) copy(path.join(here, f), f);   // gauntlet: the mode without a map
 copy(path.join(here, 'keepers.js'), 'keepers.js');   // KEEPERS (added line): the rules of keepers, days and strangers, which run.js reads when it loads
+for (const f of ['deeds.js', 'ui/deeds-view.js', 'ui/deeds-view.css']) copy(path.join(here, f), f);   // THE HAND (added line): deeds, loads, ties and Renown (its data is in data/game.js)
+for (const f of ['wanderers.js', 'ui/wanderers-view.js', 'ui/wanderers-view.css']) copy(path.join(here, f), f);   // THE ROAD (added line): people on the road and rivals (their data is in data/game.js)
+for (const f of ['ways.js', 'ui/ways-view.js', 'ui/ways-view.css']) copy(path.join(here, f), f);   // THE WAYS (added line): how you travel, the leads and who is after you (their data is in data/game.js)
+for (const f of ['realms.js', 'ui/realms-view.js', 'ui/realms-view.css']) copy(path.join(here, f), f);   // THE REALMS (added line): a land at peace, the empty seat, and what realms do (their data is in data/game.js)
+for (const f of ['ledger.js', 'data/ledger.js', 'ui/ledger-view.js', 'ui/ledger-view.css', 'img/chart/chart-ground.webp', 'img/chart/chart-marks.webp']) copy(path.join(here, f), f);   // THE LEDGER (added line): the book, and the two pictures of its chart
 // the map: the generator's dealer, what each site holds, the baked continent, and the painter
 const noMap = []; for (const f of ['world.js', 'land.js', 'data/world-map.js', 'ui/map-roads.js', 'ui/map-view.js', 'ui/map-view.css']) { if (fs.existsSync(path.join(here, f))) copy(path.join(here, f), f); else noMap.push(f); }
 if (noMap.length) throw new Error('Not there, and the game needs it: ' + noMap.join(', ') + (noMap.includes('data/world-map.js') ? '. Bake the map with node play/game/make-world.js <seed>.' : '.'));
@@ -40,6 +45,8 @@ for (const f of Object.values(G.foes)) add('figure', f.fig);
 for (const e of G.events) add('figure', e.who);
 for (const s of Object.values(G.services)) add('figure', s.who);
 for (const k of ((G.keepers || {}).KEEPERS || []).concat((G.strangers || {}).STRANGERS || [])) add('figure', k.stand);   // KEEPERS (added line): the figure that stands in for a keeper or a stranger until their own picture is painted
+for (const k of ((G.wanderers || {}).PEOPLE || []).concat((G.wanderers || {}).RIVALS || [])) add('figure', k.stand);   // THE ROAD (added line): the figure that stands in for somebody until their own picture is painted
+for (const h of (G.ways || {}).HUNTERS || []) add('figure', h.stand); for (const l of (G.leads || {}).LEADS || []) { add('event', l.art.replace('event/', '')); add('place', 'lead-' + l.id); for (const s of l.steps) { add('figure', s.stand); add('figure', 'lead-' + l.id); } }   // THE WAYS (added line): the same for a pursuer, and for whoever knows more of a lead and the place itself
 for (const f of Object.values(G.followers)) add('figure', f.who);
 for (const p of Object.values(G.places)) for (const l of p.locations || []) add('figure', l.who);
 for (const g of Object.values(G.gear)) add('item', g.art, g.tier);

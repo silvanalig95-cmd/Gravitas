@@ -1,0 +1,37 @@
+{
+ "figure/ruler-tavian": {
+  "subject": "an ageing king, a tall stooped man of fifty-eight with a long sallow face, a thin grey beard and heavy-lidded eyes, in a faded blood-red velvet gown with a worn fur collar and a plain gold circlet, one ringed hand closed round a small patched leather purse, looking aside as if listening for a step",
+  "setting": "in a high stone hall, with a tall empty chair and one narrow window of evening light dim behind his shoulders",
+  "mood": "Proud, tired, and without an heir. Low amber light from one side on worn velvet, deep shadow behind."
+ },
+ "figure/ruler-council": {
+  "subject": "three aldermen of a port side by side, the middle one stout, sixty and clean-shaven under a black velvet cap, a gaunt grey-bearded man at his left and a pale younger one at his right, all in dark blue gowns with squirrel fur at the neck, the middle one holding a large iron key against his chest",
+  "setting": "before an iron-bound door with many locks, dim behind their shoulders, lit by a hanging lamp",
+  "mood": "Polite, patient, and exact to the penny. Warm lamplight from above on fur and iron, cold blue dark at the edges."
+ },
+ "figure/ruler-kelda": {
+  "subject": "a countess of the far north, a gaunt upright woman of forty with a wind-burned face, pale grey eyes and dark hair bound under a plain linen veil, in a mended dark green wool gown and a heavy wolf-fur cloak, a short sword in a worn scabbard held upright in both hands before her",
+  "setting": "on the walk of a high stone wall, with a watch fire in an iron basket and falling snow in a grey-blue sky dim behind her shoulders",
+  "mood": "Stern, sleepless, and still at her post. Grey snow light on her face, a little firelight on the fur."
+ },
+ "figure/ruler-sigeric": {
+  "subject": "a king of fourteen, a thin fair boy with a smooth pale face, cropped straw-coloured hair and a stubborn mouth, in a mail shirt too wide at the shoulders and a yellow ochre surcoat, a gold circlet on his head, both hands resting on the pommel of an old sword that has been cut short",
+  "setting": "in a timbered hall hung with old shields, dim behind his shoulders, with morning light falling from a high window",
+  "mood": "Proud, unready, and in a hurry. Clear gold morning light on the boy, brown dark behind him."
+ },
+ "figure/ruler-carveth": {
+  "subject": "a silent king, a broad grim man of fifty with a cropped black beard going grey, sunken dark eyes and his lips pressed shut, bareheaded, in a plain grey wool mantle over dull mail, a cold unlit candle held upright in one gloved fist, looking straight out",
+  "setting": "in a stripped chapel, with a bare altar and a bricked-up doorway dim behind his shoulders, under thin violet dusk from a broken window",
+  "mood": "Heavy, shut, and unforgiven. Cold violet light on one side of the face, black on the other."
+ },
+ "figure/ruler-domran": {
+  "subject": "a prince of the Church, a big smooth-shaven man of fifty-five with a full pale face, small steady eyes and grey tonsured hair, in a deep teal cope stiff with gold thread, a steel breastplate showing under it, two thick fingers raised as if to bless, looking down at us",
+  "setting": "in a vaulted chancel, with tall candles burning dim behind his shoulders",
+  "mood": "Certain, well fed, and never in doubt of the price. Warm candlelight on gold thread, cold stone beyond."
+ },
+ "figure/ruler-tavrel": {
+  "subject": "a sea-king, a lean weathered man of forty-five with a long sallow face, a braided grey-brown beard and salt-cracked lips, in a sealskin coat over rusted mail with a rose-coloured scarf at the neck, one hand gripping the carved stem of a ship beside him, half smiling at us",
+  "setting": "on the bow of a longship, with a slate-grey sea and a low storm sky dim behind his shoulders",
+  "mood": "Easy, bitter, and owed a kingdom. Hard silver sea light from one side, wet dark wood."
+ }
+}

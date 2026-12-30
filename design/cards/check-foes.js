@@ -1,4 +1,5 @@
-// Gravitas — checks the enemies' hands and rounds. An enemy may hold cards at hand (`hand`) and choose one of them each round by a rule (`mind`);
+// Gravitas — checks the enemies' rounds by playing them. Every enemy of the game has a plan (design/cards/foe-scripts.js), whose cards and rows are checked by play/game/plans.test.js;
+// what is played here holds for it as for the older way, which an enemy without a plan still has: it may hold cards at hand (`hand`) and choose one of them each round by a rule (`mind`);
 // the rest of its round is drawn from its deck (play/game/fight.js, "the enemy's chosen card"). This reads design/cards/foes.js for the data and
 // plays the built game (play/game/data/game.js) for the rounds, so run `node play/game/data/build.js` first.
 //   node design/cards/check-foes.js [--only a,b] [--levels 0,3,6] [--rounds 300] [--jobs 4] [--quiet]
@@ -30,6 +31,7 @@ const hits = id => { const go = l => (l || []).some(e => e[0] === 'hit' || ((e[0
 const conds = q => Array.isArray(q) ? q.flatMap(conds) : [q.replace(/^!/, '')];
 function still(id) { const f = FO.foes[id], F = [], W = [], H = f.hand || [], pace = f.pace || 1, deck = (f.deck || []).map(d => d[0]), later = (f.adds || []).map(a => a[1]).concat((f.turnFx || []).filter(e => e[0] === 'addCard').map(e => e[1]));
   const lifts = (f.turnFx || []).some(e => e[0] === 'pace') || !!f.paceAt;
+  if (X.planOf(id)) return { F, W };   // its plan is checked by play/game/plans.test.js
   if (!H.length) { if (f.mind) F.push('a rule (`mind`) without a hand'); return { F, W }; }
   if (H.length < 2 || H.length > 3) F.push(`a hand of ${H.length}: it should hold 2 or 3 cards`);
   if (new Set(H).size !== H.length) F.push('the same card twice in the hand');
@@ -58,7 +60,7 @@ function still(id) { const f = FO.foes[id], F = [], W = [], H = f.hand || [], pa
 const RECORDS_PLAYED = (() => { const S = R.newRun(7, heroes[0]); S.phase = 'place'; X.begin(S, built[0], 0, {}); const c = S.fight.hand.find(c => !X.refusal(S, c)); if (c) X.play(S, c.uid); const n = S.fight.turn ? S.fight.turn.played : 0; if (S.fight.ask || S.fight.done) return typeof S.fight.was.played === 'number'; X.endRound(S); return S.fight.was.played === n; })();
 
 // ---- the rounds ----
-function played(id, lvl) { const hand = ((X.FOES[id] || {}).hand || []).length > 0, o = { rounds: 0, attack: 0, other: 0, guard: 0, nothing: 0, unchosen: 0, twoWinds: 0, dead: 0, deadRun: 0, deadTwice: 0, picks: {}, examples: [] }; let row = 0;
+function played(id, lvl) { const hand = !!X.planOf(id) || ((X.FOES[id] || {}).hand || []).length > 0, o = { rounds: 0, attack: 0, other: 0, guard: 0, nothing: 0, unchosen: 0, twoWinds: 0, dead: 0, deadRun: 0, deadTwice: 0, picks: {}, examples: [] }; let row = 0;
   const note = (S, what) => { if (o.examples.length < 3) o.examples.push(`${what} in round ${S.fight.round}: ${S.fight.foe.shown.map(c => name(c.id)).join(' + ') || 'no card'}`); };
   const log = (S, kind, feel) => { const f = S.fight.foe, L = f.shown.filter(c => !c.gone); o.rounds++; o[kind]++; if (kind === 'nothing') note(S, 'nothing'); if (kind === 'guard' && hand) note(S, 'only Guard');
     if (S.fight.round === 1) row = 0; if (feel === 'dead') { o.dead++; row++; if (row === 2) { o.deadTwice++; note(S, 'second dead round'); } else if (o.examples.filter(e => e.startsWith('dead')).length < 1) note(S, 'dead'); o.deadRun = Math.max(o.deadRun, row); } else if (feel) row = 0;
@@ -66,7 +68,7 @@ function played(id, lvl) { const hand = ((X.FOES[id] || {}).hand || []).length >
   let n = 8; for (let pass = 0; pass < 6 && o.rounds < ROUNDS; pass++) { o.rounds = o.attack = o.other = o.guard = o.nothing = o.unchosen = o.twoWinds = o.dead = o.deadRun = o.deadTwice = 0; o.picks = {}; o.examples = []; row = 0;
     for (const h of heroes) o.unchosen += Sim.profile(h, id, lvl, n, { log }).unchosen; n = Math.ceil(n * Math.max(1.5, ROUNDS / Math.max(1, o.rounds)) * 1.15); }
   return o; }
-function check(id) { const f = FO.foes[id], out = { id, hand: !!(f.hand || []).length, by: {}, F: [], W: [] }, s = still(id); out.F.push(...s.F); out.W.push(...s.W);
+function check(id) { const f = FO.foes[id], out = { id, plan: !!X.planOf(id), hand: !!X.planOf(id) || !!(f.hand || []).length, by: {}, F: [], W: [] }, s = still(id); out.F.push(...s.F); out.W.push(...s.W);
   if (out.F.some(x => /does not exist|not in the built game/.test(x))) return out;
   for (const lvl of LEVELS) { const o = out.by[lvl] = played(id, lvl), at = `level ${lvl}`;
     if (o.nothing) out.F.push(`${at}: ${o.nothing} of ${o.rounds} rounds do nothing (${o.examples[0] || ''})`);
@@ -75,19 +77,19 @@ function check(id) { const f = FO.foes[id], out = { id, hand: !!(f.hand || []).l
     if (o.twoWinds) out.W.push(`${at}: ${o.twoWinds} rounds show the chosen Wind-up beside another Wind-up (${o.examples.find(e => e.startsWith('two')) || ''})`);
     if (o.deadTwice) (out.hand ? out.F : out.W).push(`${at}: ${o.deadTwice} times 2 dead rounds in a row, longest run ${o.deadRun} (${o.examples.find(e => e.startsWith('second')) || ''})`);
     if (o.dead > o.rounds * .105) (out.hand ? out.F : out.W).push(`${at}: ${o.dead} of ${o.rounds} rounds are dead, more than 1 in 10 (${o.examples.find(e => e.startsWith('dead')) || ''})`);
-    if (out.hand) for (const c of f.hand) if (!o.picks[c] && lvl === LEVELS[0]) out.W.push(`${at}: ${name(c)} was never chosen in ${o.rounds} rounds`); }
+    if (out.hand && !out.plan) for (const c of f.hand) if (!o.picks[c] && lvl === LEVELS[0]) out.W.push(`${at}: ${name(c)} was never chosen in ${o.rounds} rounds`); }
   return out; }
 
 // ---- the report ----
 const pct = x => String(Math.round(x * 100)).padStart(3) + '%';
-function rule(id) { const f = FO.foes[id], m = f.mind || 'gap'; if (!(f.hand || []).length) return 'no hand: draws every card'; return `${f.hand.map(name).join(', ')} | ${typeof m === 'string' ? m : m.map(r => r === 'cycle' ? 'then in order' : typeof r === 'string' ? name(r) : `${[].concat(r[0]).join('+')}: ${name(r[1])}`).join('; ')}`; }
+function rule(id) { const P = X.planOf(id), f = FO.foes[id], m = f.mind || 'gap'; if (P) return `a plan of ${P.turn.length} rounds${P.open ? `, ${P.open.length} before them` : ''}${P.hurt ? `, ${P.hurt.length} from half Health down` : ''}`; if (!(f.hand || []).length) return 'no hand: draws every card'; return `${f.hand.map(name).join(', ')} | ${typeof m === 'string' ? m : m.map(r => r === 'cycle' ? 'then in order' : typeof r === 'string' ? name(r) : `${[].concat(r[0]).join('+')}: ${name(r[1])}`).join('; ')}`; }
 function report(list) { let faults = 0, warns = 0; const T = { rounds: 0, quiet: 0, guard: 0, nothing: 0, dead: 0 };
   console.log('enemy              cards  no attack at level ' + LEVELS.join(' / ') + ' | dead rounds at level ' + LEVELS.join(' / ') + ', longest run | hand | rule');
   for (const o of list) { const f = FO.foes[o.id], q = LEVELS.map(l => o.by[l] ? pct(1 - o.by[l].attack / Math.max(1, o.by[l].rounds)) : '   ?').join(' ') + ' | ' + LEVELS.map(l => o.by[l] ? pct(o.by[l].dead / Math.max(1, o.by[l].rounds)) : '   ?').join(' ') + ', ' + Math.max(0, ...LEVELS.map(l => o.by[l] ? o.by[l].deadRun : 0)) + ' |';
     for (const l of LEVELS) if (o.by[l]) { T.rounds += o.by[l].rounds; T.quiet += o.by[l].rounds - o.by[l].attack; T.guard += o.by[l].guard; T.nothing += o.by[l].nothing; T.dead += o.by[l].dead; }
-    console.log(`${o.id.padEnd(18)} ${String(f.pace || 1) + (f.paceAt ? '→' + ((f.pace || 1) + 1) + '@' + f.paceAt : '') + ((f.turnFx || []).some(e => e[0] === 'pace') ? '+1' : '')}`.padEnd(26) + q.padEnd(38) + ' ' + rule(o.id));
+    console.log(`${o.id.padEnd(18)} ${o.plan ? X.cardsAt(o.id, LEVELS[0], 0).join('-') + '→' + X.cardsAt(o.id, LEVELS[LEVELS.length - 1], 0).join('-') : String(f.pace || 1) + (f.paceAt ? '→' + ((f.pace || 1) + 1) + '@' + f.paceAt : '') + ((f.turnFx || []).some(e => e[0] === 'pace') ? '+1' : '')}`.padEnd(26) + q.padEnd(38) + ' ' + rule(o.id));
     for (const x of o.F) { faults++; console.log('  FAULT  ' + x); } if (!QUIET) for (const x of o.W) { warns++; console.log('  look   ' + x); } }
-  console.log(`\n${list.length} enemies, ${list.filter(o => o.hand).length} with a hand. Rounds without an attack: ${pct(T.quiet / Math.max(1, T.rounds))} of ${T.rounds} (only Guard ${pct(T.guard / Math.max(1, T.rounds))}, nothing ${pct(T.nothing / Math.max(1, T.rounds))}). Dead rounds: ${pct(T.dead / Math.max(1, T.rounds))}.`);
+  console.log(`\n${list.length} enemies, ${list.filter(o => o.plan).length} with a plan. Rounds without an attack: ${pct(T.quiet / Math.max(1, T.rounds))} of ${T.rounds} (only Guard ${pct(T.guard / Math.max(1, T.rounds))}, nothing ${pct(T.nothing / Math.max(1, T.rounds))}). Dead rounds: ${pct(T.dead / Math.max(1, T.rounds))}.`);
   console.log(`${faults} faults, ${warns} to look at.`); process.exit(faults ? 1 : 0); }
 
 const ids = only.filter(id => { if (!FO.foes[id]) { console.log(`No enemy "${id}".`); return false; } if (!X.FOES[id]) { console.log(`${id} is not in the built game.`); return false; } return true; });

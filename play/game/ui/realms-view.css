@@ -1,0 +1,35 @@
+/* Gravitas: a land at peace, the empty seat, and what realms do, on the screens (ui/realms-view.js) */
+.h-calm { --hue: #b9c4d6; }
+
+/* one form for a measure: so many marks of so many */
+.rl-pips { display: inline-flex; gap: 4px; margin: 0 9px 0 0; vertical-align: 1px; } .rl-pips i { width: 8px; height: 8px; transform: rotate(45deg); border: 1px solid #7d745f; background: transparent; } .rl-pips i.on { border-color: var(--hue, #8fd0c4); background: var(--hue, #8fd0c4); }
+.rl-to { --hue: #8fd0c4; white-space: nowrap; } .rl-to b { font: 700 1.16em/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; color: var(--title); } .rl-to .ic { width: 16px; height: 16px; margin: -3px 7px -3px 0; color: var(--hue); } .rl-to.on { color: #a9ddd3; } .rl-to.off { color: var(--muted); }
+.rl-str { --hue: #d6b26e; white-space: nowrap; } .rl-str > em { font-style: normal; } .rl-bad { color: #f0a08a; }
+
+/* the empty seat: the frame of the end of a lead (ways-view.css), and four rectangles in groups */
+.rv-sheet.town.kt.wv-meet.rl-seat { border-top-color: #e6c275; } .rv-sheet.wy-lead.end.rl-seat .wv-head { min-height: 262px; } .rv-sheet .rl-ask { margin: 12px 0 0; font: 400 20px/1.3 'Spectral', serif; color: var(--title); }
+.rl-mark { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 3px; color: var(--hue); } .rl-mark .ic { width: 32px; height: 32px; }
+.rl-g { display: grid; gap: 3px; justify-items: center; width: 100%; margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--line); font: 400 14.5px/1.32 'Spectral', serif; color: var(--text); } .rl-g > em { font: 400 10px/1.4 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.rl-ans .dv-ms { margin-top: 11px; margin-bottom: 12px; } .rl-ans .tbuy { margin-top: auto; }
+
+/* wardens on the road */
+.rv-sheet .wv-head .text.rl-free { margin-top: 4px; color: var(--muted); } .rl-post .wv-head { min-height: 226px; } .rl-post .tbuy .rl-foe { font-weight: 500; color: var(--title); }
+
+/* what a fight, or an answer, did for a land: a band on the sheet that is open anyway */
+.rl-band { display: grid; grid-template-columns: 30px minmax(150px, max-content) minmax(0, 1fr); gap: 0 16px; align-items: center; margin: 14px 0 2px; padding: 11px 16px; border-left: 2px solid var(--hue); background: linear-gradient(90deg, rgba(143, 208, 196, .07), transparent 75%); } .rl-band > .ic.lv-sym { width: 26px; height: 26px; }
+.rl-band > div:first-of-type b { font: 600 13px/1.3 'Cinzel', serif; letter-spacing: .08em; text-transform: uppercase; color: var(--title); } .rl-band i { display: block; font: 400 15px/1.3 'Spectral', serif; color: var(--hue); } .rl-rows { display: grid; gap: 3px; font: 400 15px/1.35 'Spectral', serif; color: var(--text); }
+.rl-band.thin { padding: 8px 16px; } .rl-near { display: flex; align-items: center; gap: 10px; font: 400 16px/1.3 'Spectral', serif; color: var(--text); } .rl-near i { display: inline; color: var(--muted); }
+
+/* the strip */
+.rl-chip i em { font: 700 18px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; color: var(--title); }
+.mv-row .ic.lv-sym.rl-in { width: 16px; height: 16px; margin: -3px 7px -3px 0; vertical-align: -.02em; } .mv-row .rl-n { font: 700 1.16em/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
+.wv-f .rl-pips { margin-left: 7px; } .rl-g > em.term { border-bottom: 1px dotted var(--dim); }
+/* the page of a realm in the ledger */
+.rl-lr { --hue: #d6b26e; display: grid; grid-template-columns: max-content 1fr; align-items: center; gap: 6px 12px; margin-top: 2px; } .rl-lr > b { font: 500 17px/1.2 'Spectral', serif; color: var(--title); } .rl-lr .rl-pips { margin-left: 3px; } .rl-lr .rl-pips i { width: 10px; height: 10px; } .rl-lr > span:last-child { grid-column: 1 / -1; display: grid; gap: 2px; font: 400 15px/1.35 'Spectral', serif; color: var(--text); } .rl-lr em { display: inline-block; width: 24px; font: 700 18px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; color: #9fd3a4; } .rl-lr em.ill { color: #e58378; }
+.rl-does { margin: 7px 0 0; font: italic 400 15px/1.4 'Spectral', serif; color: var(--muted); }
+/* a low screen: the head of the empty seat gives way, so that all four answers and their buttons are in sight */
+@media (max-height: 860px) { .rl-seat .wy-scene { height: 232px; } .rl-seat .wy-scene img, .rl-seat .wy-scene canvas { object-fit: cover; object-position: 50% 45%; } .rv-sheet.wy-lead.end.rl-seat .wv-head { min-height: 178px; } .rl-seat .rl-ask { margin-top: 7px; } .rl-seat .wv-facts { margin-top: 8px; } .rl-mark { width: 28px; height: 28px; margin: -4px 0 0; } .rl-mark .ic { width: 25px; height: 25px; } .rl-ans .tbody > i { display: none; } .rl-g { margin-top: 8px; padding-top: 6px; gap: 2px; } .rl-ans .dv-ms { margin-top: 8px; margin-bottom: 9px; } .rl-ans .dv-ms { gap: 3px; padding: 5px 8px; } .rl-ans .dv-m { font-size: 13.5px; } }
+/* the signs of the map open below the row of what holds where you stand */
+body:has(.wv-chips) .mv-legend { max-height: calc(100% - 244px); }
+/* the list of the realms on the map: how strong each one is that you know of */
+.mv-realmkey > div:has(.rl-key) > i { grid-row: span 3; } .rl-key { grid-column: 2; margin-top: 4px; font-style: normal !important; } .rl-key .rl-pips { margin-left: 2px; } .rl-key .rl-pips i { width: 7px; height: 7px; }

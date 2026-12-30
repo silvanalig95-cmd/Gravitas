@@ -1,0 +1,33 @@
+/* Gravitas — your hand in a trouble on the screens (ui/deeds-view.js): deeds among the rectangles of a town and at a shut gate, the market, Renown, ties and loads */
+.h-renown, .h-acc { --hue: var(--acc2); }
+.dv-k { display: inline-flex; align-items: center; gap: 7px; color: var(--hue, var(--acc)) !important; } .dv-k .ic.lv-sym { width: 16px; height: 16px; margin: -3px 0; color: var(--hue, var(--acc)); }
+.k-renown { color: var(--acc2); stroke: none; }
+
+/* a deed as a rectangle: the colour of its trouble stands along the top, as the kind stands above the name */
+.rv-sheet.town.kt .tshop.dv { border-top-color: var(--hue); } .rv-sheet.town.kt .tshop.dv:hover { border-color: var(--hue); }
+.rv-sheet.town.kt .tshop.dv .thas { margin-bottom: 10px; }
+.dv-ms { display: grid; gap: 7px; width: 100%; margin: 0 0 13px; padding: 8px 10px 9px; background: var(--well); border: 1px solid var(--line); }
+.dv-m { display: grid; justify-items: center; gap: 1px; font-size: 14px; line-height: 1.3; } .dv-m em { font-style: normal; color: var(--muted); } .dv-m > span { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0 7px; } .dv-m s { color: var(--dim); text-decoration-thickness: 1px; } .dv-m i { color: var(--dim); font-size: 13px; }
+.rv .dv-m b { font: 600 14.5px/1.3 'Spectral', serif; letter-spacing: 0; text-transform: none; color: #9fd3a4; } .rv .dv-m.ill b { color: #e58378; }
+.dv-ms.out { display: inline-grid; width: auto; min-width: 300px; margin: 6px 0 12px; justify-items: start; } .dv-ms.out .dv-m { justify-items: start; font-size: 15.5px; } .rv .dv-ms.out .dv-m b { font-size: 16px; }
+.dv-gate { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.3; color: var(--muted); cursor: help; } .dv-gate > span { display: grid; } .dv-gate > span > span { justify-self: center; border-bottom: 1px dotted var(--dim); } .rv .dv-gate b { font: inherit; font-weight: 600; letter-spacing: 0; text-transform: none; color: inherit; } .dv-gate .rvmark { width: 13px; height: 13px; flex: none; } .dv-gate.ok { color: #9fd3a4; } .dv-gate.no { color: var(--bad); } .dv-gate.soft .rvmark { color: var(--dim); }
+
+/* a town with many rectangles: four to a row where the screen is wide enough for them */
+.rv-sheet.town.kt.four { width: 1240px; } .rv-sheet.town.kt.four .tshop { padding-left: 11px; padding-right: 11px; } .rv-sheet.town.kt.four .tshop { flex-basis: calc((100% - 30px) / 4); }
+.rv-sheet.town.kt.dv-shut { width: 1120px; } .rv-sheet.town.kt.dv-shut.four { width: 1240px; } .rv-sheet.town.kt.dv-shut.two { width: 900px; } .rv-sheet.town.kt.dv-shut.one { width: 760px; } .rv-sheet.town.kt.dv-shut.one .tshop { flex-basis: 420px; }
+
+/* tidings, bought and sold */
+.dv-tid { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 2px 0 9px; padding-top: 9px; border-top: 1px solid var(--line); } .dv-t { display: inline-flex; align-items: center; gap: 11px; font-size: 14.5px; color: var(--text); } .dv-t .no { color: var(--dim); } .rv .dv-t .btn { width: auto; padding: 7px 13px; font-size: 10.5px; }
+
+/* the market */
+.rv-sheet.town.kt.dv-market { width: 1120px; } .dv-lim { margin: 12px 0 0; font-size: 15.5px; color: var(--text); text-align: center; } .dv-lim .ic { width: 17px; height: 17px; margin: -3px 5px -3px 0; color: var(--acc2); } .dv-lim b { color: var(--title); }
+.dv-good .tbody b .ic { width: 18px; height: 18px; margin: -4px 5px -4px 0; color: var(--acc2); } .dv-good.held { border-color: var(--accd) !important; }
+.dv-good .dv-card { margin: 12px 0 0; } .dv-good .thas > span i { display: block; color: var(--dim); font-size: 13.5px; } .dv-good .thas .nil { color: var(--dim); font-size: 14px; }
+.rv-sheet.town.kt .tshop .tbuy.dv-deal { grid-template-columns: 1fr 1fr; gap: 7px 10px; } .dv-deal .side { display: grid; justify-items: center; gap: 7px; } .rv-sheet.town.kt .tshop .tbuy.dv-deal .btn { min-width: 0; width: 100%; } .dv-deal em { grid-column: 1 / -1; }
+
+/* Renown beside coin, deck and Burdens */
+.rv-strip .sstats.dv-four { grid-template-columns: repeat(4, 70px); } .rv .stats.dv-four { grid-template-columns: repeat(4, 1fr); }
+/* ties and loads on the sheet of the character and in the Journal */
+.dv-ties { display: grid; gap: 8px; } .jsec .dv-ties { margin-top: 10px; } .dv-tie { padding: 8px 12px 9px; background: var(--well); border: 1px solid var(--line); } .dv-tie .ic { width: 16px; height: 16px; margin: -3px 6px -3px 0; color: var(--acc2); stroke: none; } .dv-tie b { color: var(--title); font-weight: 600; } .dv-tie i { margin-left: 9px; color: var(--muted); font-size: 14.5px; } .dv-tie p, .jsec .dv-tie p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
+.dv-lds { display: flex; flex-wrap: wrap; gap: 8px; } .dv-lds > i { color: var(--dim); } .dv-ld { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; background: var(--well); border: 1px solid var(--line); cursor: help; } .dv-ld .ic { width: 17px; height: 17px; color: var(--acc2); stroke: none; } .dv-ld b { font-weight: 600; color: var(--title); }
+.mv-note .dv-note p { display: flex; align-items: center; gap: 8px; margin-top: 5px; } .mv-note .dv-note p + p { margin-top: 3px; } .mv-note .dv-note .ic { width: 15px; height: 15px; flex: none; color: var(--hue, var(--acc2)); stroke: none; } .mv-note .dv-note b { font-weight: 600; color: var(--title); } .mv-note .dv-note i { color: var(--dim); font-size: 13.5px; }
