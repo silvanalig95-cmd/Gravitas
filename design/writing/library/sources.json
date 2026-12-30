@@ -986,5 +986,557 @@
 "by": "translated by G. W. Dasent, 1866",
 "url": "https://www.sagadb.org/gisla_saga_surssonar.en",
 "rights": "Public domain (Icelandic Saga Database)"
+},
+{
+"id": "72262",
+"short": "Domestic Annals of Scotland 3",
+"title": "Domestic Annals of Scotland, from the Revolution to the Rebellion of 1745",
+"by": "Robert Chambers, 1861",
+"url": "https://www.gutenberg.org/ebooks/72262",
+"text": "https://gutenberg.pglaf.org/cache/epub/72262/pg72262.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "73694",
+"short": "Domestic Annals of Scotland 1",
+"title": "Domestic Annals of Scotland, from the Reformation to the Revolution, volume 1",
+"by": "Robert Chambers, 1858",
+"url": "https://www.gutenberg.org/ebooks/73694",
+"text": "https://gutenberg.pglaf.org/cache/epub/73694/pg73694.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "73695",
+"short": "Domestic Annals of Scotland 2",
+"title": "Domestic Annals of Scotland, from the Reformation to the Revolution, volume 2",
+"by": "Robert Chambers, 1858",
+"url": "https://www.gutenberg.org/ebooks/73695",
+"text": "https://gutenberg.pglaf.org/cache/epub/73695/pg73695.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "33891",
+"short": "Sastrow",
+"title": "Memoirs of a German Burgomaster",
+"by": "Bartholomäus Sastrow, translated by Albert D. Vandam, 1905",
+"url": "https://www.gutenberg.org/ebooks/33891",
+"text": "https://gutenberg.pglaf.org/cache/epub/33891/pg33891.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "61264",
+"short": "The King's Mirror",
+"title": "The King's Mirror (Speculum regale, Konungs skuggsjá)",
+"by": "translated by Laurence M. Larson, 1917",
+"url": "https://www.gutenberg.org/ebooks/61264",
+"text": "https://gutenberg.pglaf.org/cache/epub/61264/pg61264.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "26150",
+"short": "Proverbs of Scotland",
+"title": "The Proverbs of Scotland",
+"by": "Alexander Hislop, 1862",
+"url": "https://www.gutenberg.org/ebooks/26150",
+"text": "https://gutenberg.pglaf.org/cache/epub/26150/pg26150.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "31672",
+"short": "Triads of Ireland",
+"title": "The Triads of Ireland",
+"by": "translated by Kuno Meyer, 1906",
+"url": "https://www.gutenberg.org/ebooks/31672",
+"text": "https://gutenberg.pglaf.org/cache/epub/31672/pg31672.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "coroners-selden",
+"short": "Select Cases from the Coroners' Rolls",
+"title": "Select Cases from the Coroners' Rolls, A.D. 1265-1413 (Selden Society 9)",
+"by": "clerks of the English county coroners, translated by Charles Gross, 1896",
+"url": "https://archive.org/details/selectcasesfromc00seldrich",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Gross 1909"
+},
+{
+"id": "coroners-london",
+"short": "Calendar of Coroners Rolls of the City of London",
+"title": "Calendar of Coroners Rolls of the City of London, A.D. 1300-1378",
+"by": "coroners of London, translated by Reginald R. Sharpe, 1913",
+"url": "https://archive.org/details/calendarofcorone00shariala",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Sharpe 1925"
+},
+{
+"id": "court-baron",
+"short": "The Court Baron",
+"title": "The Court Baron: Precedents for use in Seignorial and other Local Courts (Selden Society 4)",
+"by": "anonymous law writers, 13th-14th c., translated by F. W. Maitland and W. P. Baildon, 1891",
+"url": "https://archive.org/details/courtbaronbeingp00bail",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Maitland 1906; Baildon 1924"
+},
+{
+"id": "novgorod",
+"short": "The Chronicle of Novgorod",
+"title": "The Chronicle of Novgorod, 1016-1471 (Camden Third Series 25)",
+"by": "monks and priests of Novgorod, translated by Robert Michell and Nevill Forbes, 1914",
+"url": "https://archive.org/details/chronicleofnovgo00michrich",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Forbes 1929; Michell not found"
+},
+{
+"id": "lanercost",
+"short": "The Chronicle of Lanercost",
+"title": "The Chronicle of Lanercost, 1272-1346",
+"by": "friars and canons of the Scottish border, translated by Sir Herbert Maxwell, 1913",
+"url": "https://archive.org/details/chronicleoflaner00maxwuoft",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Maxwell 1937"
+},
+{
+"id": "york-depositions",
+"short": "Depositions from the Castle of York",
+"title": "Depositions from the Castle of York, relating to offences committed in the Northern Counties in the seventeenth century (Surtees Society 40)",
+"by": "witnesses before the magistrates; ed. James Raine, 1861",
+"url": "https://archive.org/details/depositionsfromc00grearich",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Raine 1896"
+},
+{
+"id": "parish-registers",
+"short": "The Parish Registers of England",
+"title": "The Parish Registers of England",
+"by": "parish clerks and priests 1538-1812, collected by J. Charles Cox, 1910",
+"url": "https://archive.org/details/parishregisterso00coxjuoft",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Cox 1919"
+},
+{
+"id": "joan-trial",
+"short": "Jeanne d'Arc",
+"title": "Jeanne d'Arc, Maid of Orleans, Deliverer of France: being the story of her life, her achievements and her death, as attested on oath",
+"by": "court records of 1431 and 1450-56; ed. T. Douglas Murray, translated by T. Douglas Murray (editor), 1902",
+"url": "https://archive.org/details/jeannedarcmaidof028754mbp",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "not found"
+},
+{
+"id": "burr-witch-trials",
+"short": "The Witch Persecutions",
+"title": "The Witch Persecutions (Translations and Reprints vol. III no. 4): Bamberg, Würzburg, Bonn",
+"by": "court minutes and letters, 1628-29; ed. George L. Burr, translated by George L. Burr, 1896",
+"url": "https://history.hanover.edu/texts/bamberg.html (and the pages for Würzburg and Bonn in the same folder); whole booklet as a scan: https://archive.org/details/burr-the-witch-persecutions",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Burr 1938"
+},
+{
+"id": "tna-witch-papers",
+"short": "Early modern witch trials",
+"title": "Early modern witch trials: transcripts of state papers",
+"by": "petitioners, bishops, clerks, accused women, 1586-1672, transcribed by The National Archives (UK)",
+"url": "https://www.nationalarchives.gov.uk/education/resources/early-modern-witch-trials/",
+"text": "",
+"rights": "Open Government Licence v3.0 (UK government licence, not the Dungeons & Dragons OGL)",
+"died": "not found"
+},
+{
+"id": "walter-map",
+"short": "De Nugis Curialium",
+"title": "De Nugis Curialium (Courtiers' Trifles) (Cymmrodorion Record Series 9)",
+"by": "Walter Map, c. 1190, translated by M. R. James, notes by J. E. Lloyd and E. S. Hartland, 1923",
+"url": "https://archive.org/details/denugiscurialiummrjames",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "James 1936"
+},
+{
+"id": "landnamabok",
+"short": "The Book of the Settlement of Iceland",
+"title": "The Book of the Settlement of Iceland",
+"by": "unknown Icelanders, 12th-13th c. (Ari the Learned and others), translated by T. Ellwood, 1898",
+"url": "https://archive.org/details/the-book-of-the-settlement-of-iceland-1898",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Ellwood 1911"
+},
+{
+"id": "saga-gisli",
+"short": "The Saga of Gisli the Outlaw",
+"title": "The Saga of Gisli the Outlaw",
+"by": "unknown Icelander, 13th-14th c., translated by George Webbe Dasent, 1866",
+"url": "https://sagadb.org/gisla_saga_surssonar.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Dasent 1896"
+},
+{
+"id": "saga-eyrbyggja",
+"short": "The Saga of the Ere-Dwellers",
+"title": "The Saga of the Ere-Dwellers (Eyrbyggja)",
+"by": "unknown Icelander, 13th-14th c., translated by William Morris and Eiríkr Magnússon, 1892",
+"url": "https://sagadb.org/eyrbyggja_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Morris 1896; Magnússon 1913"
+},
+{
+"id": "saga-faroe",
+"short": "The Tale of Thrond of Gate",
+"title": "The Tale of Thrond of Gate, commonly called Faereyinga Saga",
+"by": "unknown Icelander, 13th-14th c., translated by F. York Powell, 1896",
+"url": "https://sagadb.org/faereyinga_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Powell 1904"
+},
+{
+"id": "saga-hrafnkel",
+"short": "The Story of Hrafnkell",
+"title": "The Story of Hrafnkell, Frey's Priest",
+"by": "unknown Icelander, 13th-14th c., translated by John Coles, 1882",
+"url": "https://sagadb.org/hrafnkels_saga_freysgoda.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "not found"
+},
+{
+"id": "ancient-books-of-wales",
+"short": "The Four Ancient Books of Wales",
+"title": "The Four Ancient Books of Wales, vol. I (translations)",
+"by": "Welsh poets, 9th-14th c. (Llywarch Hen, Stanzas of the Graves, and others), translated by D. Silvan Evans and Robert Williams, ed. W. F. Skene, 1868",
+"url": "https://archive.org/details/fourancientbooks01skenuoft",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Skene 1892"
+},
+{
+"id": "corpus-poeticum-boreale-1",
+"short": "Corpus Poeticum Boreale",
+"title": "Corpus Poeticum Boreale, vol. I: The Eddic Poems (prose translations)",
+"by": "old northern poets, translated by Gudbrand Vigfusson and F. York Powell, 1883",
+"url": "https://archive.org/details/corpuspoeticumbo01guuoft",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Vigfusson 1889; Powell 1904"
+},
+{
+"id": "saga-egil",
+"short": "The Story of Egil Skallagrimsson",
+"title": "The Story of Egil Skallagrimsson",
+"by": "unknown Icelander, 13th-14th c., translated by W. C. Green, 1893",
+"url": "https://sagadb.org/egils_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Green 1914"
+},
+{
+"id": "saga-laxdaela",
+"short": "The Laxdaela Saga",
+"title": "The Laxdaela Saga",
+"by": "unknown Icelander, 13th-14th c., translated by Muriel Press, 1880 according to sagadb, 1899 according to others",
+"url": "https://sagadb.org/laxdaela_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "not found"
+},
+{
+"id": "saga-viga-glum",
+"short": "Viga-Glum's Saga",
+"title": "Viga-Glum's Saga",
+"by": "unknown Icelander, 13th-14th c., translated by Sir Edmund Head, 1866",
+"url": "https://sagadb.org/viga-glums_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Head 1868"
+},
+{
+"id": "saga-kormak",
+"short": "The Life and Death of Cormac the Skald",
+"title": "The Life and Death of Cormac the Skald",
+"by": "unknown Icelander, 13th-14th c., translated by W. G. Collingwood and Jón Stefánsson, 1901",
+"url": "https://sagadb.org/kormaks_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Collingwood 1932; Stefánsson not found"
+},
+{
+"id": "saga-thord",
+"short": "The Story of Thórðr Hreða",
+"title": "The Story of Thórðr Hreða (the Terror)",
+"by": "unknown Icelander, 13th-14th c., translated by John Coles, 1882",
+"url": "https://sagadb.org/thordar_saga_hredu.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "not found"
+},
+{
+"id": "saga-havard",
+"short": "The Story of Howard the Halt",
+"title": "The Story of Howard the Halt",
+"by": "unknown Icelander, 13th-14th c., translated by William Morris and Eiríkr Magnússon, 1891",
+"url": "https://sagadb.org/havardar_saga_isfirdings.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Morris 1896; Magnússon 1913"
+},
+{
+"id": "saga-heath-slayings",
+"short": "The Story of the Heath-Slayings",
+"title": "The Story of the Heath-Slayings",
+"by": "unknown Icelander, 13th-14th c., translated by William Morris and Eiríkr Magnússon, 1892",
+"url": "https://sagadb.org/heidarviga_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Morris 1896; Magnússon 1913"
+},
+{
+"id": "saga-banded-men",
+"short": "The Story of the Banded Men",
+"title": "The Story of the Banded Men",
+"by": "unknown Icelander, 13th-14th c., translated by William Morris and Eiríkr Magnússon, 1891",
+"url": "https://sagadb.org/bandamanna_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Morris 1896; Magnússon 1913"
+},
+{
+"id": "saga-hen-thorir",
+"short": "The Story of Hen Thorir",
+"title": "The Story of Hen Thorir",
+"by": "unknown Icelander, 13th-14th c., translated by William Morris and Eiríkr Magnússon, 1891",
+"url": "https://sagadb.org/haensna-thoris_saga.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Morris 1896; Magnússon 1913"
+},
+{
+"id": "newburgh",
+"short": "The History of William of Newburgh",
+"title": "The History of William of Newburgh (Church Historians of England IV, 2)",
+"by": "William of Newburgh, c. 1198, translated by Joseph Stevenson, 1856",
+"url": "https://archive.org/details/churchhistorians42stev",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Stevenson 1895"
+},
+{
+"id": "manor-pleas",
+"short": "Select Pleas in Manorial and other Seignorial Courts",
+"title": "Select Pleas in Manorial and other Seignorial Courts, vol. I (Selden Society 2)",
+"by": "manor court clerks, 13th c., translated by F. W. Maitland, 1889",
+"url": "https://archive.org/details/selectpleasinman00maitrich",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Maitland 1906"
+},
+{
+"id": "borough-customs",
+"short": "Borough Customs",
+"title": "Borough Customs, vol. I (Selden Society 18)",
+"by": "English and Welsh towns, 11th-17th c., translated by Mary Bateson, 1904",
+"url": "https://archive.org/details/boroughcustomsvolume1",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Bateson 1906"
+},
+{
+"id": "memorials-london",
+"short": "Memorials of London and London Life",
+"title": "Memorials of London and London Life, 1276-1419",
+"by": "clerks of the City of London, translated by Henry Thomas Riley, 1868",
+"url": "https://archive.org/details/memorialsoflondo0000henr",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Riley 1878"
+},
+{
+"id": "goodman-of-paris",
+"short": "The Goodman of Paris",
+"title": "The Goodman of Paris (Le Ménagier de Paris)",
+"by": "a citizen of Paris, c. 1393, translated by Eileen Power, 1928",
+"url": "https://archive.org/details/goodmanofparis0000epow",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Power 1940"
+},
+{
+"id": "sanctuaries",
+"short": "The Sanctuaries and Sanctuary Seekers of Mediaeval England",
+"title": "The Sanctuaries and Sanctuary Seekers of Mediaeval England",
+"by": "court rolls retold by J. Charles Cox, 1911",
+"url": "https://archive.org/details/cu31924030330777",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Cox 1919"
+},
+{
+"id": "testamenta-vetusta",
+"short": "Testamenta Vetusta",
+"title": "Testamenta Vetusta: illustrations from wills, vol. I",
+"by": "testators 12th-16th c.; ed. N. H. Nicolas, 1826",
+"url": "https://archive.org/details/testamentavetust01nico",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Nicolas 1848"
+},
+{
+"id": "middlesex-records",
+"short": "Middlesex County Records",
+"title": "Middlesex County Records, Old Series",
+"by": "clerks of the peace; ed. J. C. Jeaffreson, translated by J. C. Jeaffreson, 1886",
+"url": "https://archive.org/details/middlesexcountyr03midd",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Jeaffreson 1901"
+},
+{
+"id": "norwich-leet",
+"short": "Leet Jurisdiction in the City of Norwich",
+"title": "Leet Jurisdiction in the City of Norwich (Selden Society 5)",
+"by": "Norwich court clerks, translated by William Hudson, 1892",
+"url": "https://archive.org/details/leetjurisdiction00norwrich",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Hudson 1931"
+},
+{
+"id": "exeter-book-thorpe",
+"short": "Codex Exoniensis",
+"title": "Codex Exoniensis: a collection of Anglo-Saxon poetry",
+"by": "Old English poets, translated by Benjamin Thorpe, 1842",
+"url": "https://archive.org/details/codexexoniensisc00sociuoft",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Thorpe 1870"
+},
+{
+"id": "carmina-gadelica-2",
+"short": "Carmina Gadelica",
+"title": "Carmina Gadelica: hymns and incantations, vol. II",
+"by": "people of the Scottish islands, collected by Alexander Carmichael, translated by Alexander Carmichael, 1900 (scan: edition of 1928)",
+"url": "https://archive.org/details/carminagadelicah02carm",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Carmichael 1912"
+},
+{
+"id": "leechdoms",
+"short": "Leechdoms",
+"title": "Leechdoms, Wortcunning and Starcraft of Early England, vols. II-III",
+"by": "Old English healers, translated by T. O. Cockayne, 1865-66",
+"url": "https://archive.org/details/leechdomswortcun02cock (vol. 3: https://archive.org/details/leechdomswortcun03cock)",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Cockayne 1873"
+},
+{
+"id": "icelandic-legends",
+"short": "Icelandic Legends",
+"title": "Icelandic Legends, 2 vols.",
+"by": "told by Icelanders, collected by Jón Árnason, translated by G. E. J. Powell and Eiríkur Magnússon, 1864-66",
+"url": "https://archive.org/details/icelandiclegend00powegoog (vol. 2: bub_gb_bJ_7jDsJPQUC)",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Árnason 1888; Magnússon 1913; Powell not found"
+},
+{
+"id": "origines-islandicae",
+"short": "Origines Islandicae",
+"title": "Origines Islandicae, 2 vols.",
+"by": "old Icelandic writers, translated by Gudbrand Vigfusson and F. York Powell, 1905",
+"url": "https://archive.org/details/originesislandic01gudb (vol. 2: 02gudb)",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Vigfusson 1889; Powell 1904"
+},
+{
+"id": "cloud-of-witnesses",
+"short": "A Cloud of Witnesses",
+"title": "A Cloud of Witnesses, for the royal prerogatives of Jesus Christ",
+"by": "last speeches of the Covenanters, 1680s; first printed 1714; ed. John H. Thomson, 1871",
+"url": "https://archive.org/details/cloudofwitnesses00thom",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Thomson 1901"
+},
+{
+"id": "wendover-2",
+"short": "Roger of Wendover's Flowers of History",
+"title": "Roger of Wendover's Flowers of History, vol. II",
+"by": "Roger of Wendover, d. 1236, translated by J. A. Giles, 1849",
+"url": "https://archive.org/details/rogerofwendovers02roge",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Giles 1884"
+},
+{
+"id": "matthew-paris-1",
+"short": "Matthew Paris's English History",
+"title": "Matthew Paris's English History, vol. I",
+"by": "Matthew Paris, 13th c., translated by J. A. Giles, 1852",
+"url": "https://archive.org/details/matthewparisseng01pari",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Giles 1884"
+},
+{
+"id": "clonmacnoise",
+"short": "The Annals of Clonmacnoise",
+"title": "The Annals of Clonmacnoise",
+"by": "Irish monks, translated by Conell Mageoghagan (1627), ed. Denis Murphy, 1896",
+"url": "https://archive.org/details/annalsofclonmacn00royauoft",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Murphy 1896"
+},
+{
+"id": "loch-ce-1",
+"short": "The Annals of Loch Cé",
+"title": "The Annals of Loch Cé, vol. I",
+"by": "Irish annalists, 1014-1384, translated by W. M. Hennessy, 1871",
+"url": "https://archive.org/details/annalsoflochcc01hennuoft",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Hennessy 1889"
+},
+{
+"id": "robinson-readings-1",
+"short": "Readings in European History",
+"title": "Readings in European History, vol. I",
+"by": "many medieval writers, translated by J. H. Robinson and others, 1904",
+"url": "https://archive.org/details/readingsineurope01robi",
+"text": "",
+"rights": "Public domain in the USA: published before 1931",
+"died": "Robinson 1936"
+},
+{
+"id": "tna-great-plague",
+"short": "The Great Plague 1665-6",
+"title": "The Great Plague 1665-6: transcripts of state papers",
+"by": "letters and orders of 1665-66, transcribed by The National Archives (UK)",
+"url": "https://www.nationalarchives.gov.uk/education/resources/great-plague/",
+"text": "",
+"rights": "Open Government Licence v3.0; same sentence, same required line and same limits as tna-witch-papers.",
+"died": "not found"
+},
+{
+"id": "saga-gunnlaug",
+"short": "Gunnlaug",
+"title": "The Story of Gunnlaug the Worm-Tongue",
+"by": "unknown Icelander, 13th-14th c., translated by William Morris and Eiríkr Magnússon, 1901",
+"url": "https://sagadb.org/gunnlaugs_saga_ormstungu.en",
+"text": "",
+"rights": "Public domain in the USA: published before 1931"
 }
 ]

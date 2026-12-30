@@ -4,7 +4,7 @@ the original stands in its work word for word, the line in the game stays close 
   python3 -I check.py [file.json ...] [--quiet]      exits 1 if something is wrong"""
 import difflib, glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); quiet = '--quiet' in sys.argv; files = [f for f in sys.argv[1:] if not f.startswith('--')] or sorted(glob.glob(os.path.join(HERE, '..', 'lines', '*.json')))
-RAW = [d for d in (os.environ.get('GRAVITAS_LIBRARY'), os.path.join(HERE, 'raw'), '/tmp/claude-0/s/798157045424/scratchpad/texts/lib', '/tmp/claude-0/s/798157045424/scratchpad/texts/more') if d and os.path.isdir(d)]
+RAW = [d for d in (os.environ.get('GRAVITAS_LIBRARY'), os.path.join(HERE, 'raw')) if d and os.path.isdir(d)]
 NOW = {'thou': 'you', 'thee': 'you', 'ye': 'you', 'thy': 'your', 'thine': 'yours', 'hath': 'has', 'doth': 'does', 'hast': 'have', 'dost': 'do', 'art': 'are', 'wert': 'were', 'wast': 'were', 'shalt': 'shall', 'wilt': 'will', 'canst': 'can', 'mayest': 'may', 'nay': 'no', 'yea': 'yes', 'aye': 'yes', 'unto': 'to', 'ere': 'before', 'oft': 'often', 'naught': 'nothing', 'nought': 'nothing', 'aught': 'anything', 'whence': 'where', 'whither': 'where', 'hither': 'here', 'thither': 'there', 'yonder': 'there', 'upon': 'on', 'spake': 'spoke', 'bade': 'told', 'slew': 'killed', 'slay': 'kill', 'slain': 'killed', 'maketh': 'makes', 'saith': 'says', 'quoth': 'said', 'betwixt': 'between', 'mine': 'my', 'tis': 'is', 'twas': 'was'}
 flat = lambda t: re.sub(r'\s+', ' ', re.sub(r'[_“”"„«»]', '', t.replace('’', "'").replace('‘', "'").replace('—', '-').replace('--', '-'))).strip().lower()
 bag = lambda t: [NOW.get(w, w) for w in re.findall(r"[a-zà-ÿæøðþ]+", flat(t).replace("'s", '').replace("'", ''))]

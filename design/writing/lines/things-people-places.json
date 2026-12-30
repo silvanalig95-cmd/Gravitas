@@ -1,0 +1,1424 @@
+[
+{
+"at": "strangers/STRANGERS/palmer/line",
+"text": "They wear shells and other tokens in their hats, which they sell to each other.",
+"original": "These are beggars who wear signs in their hats, especially Roman veronicas, shells, and other tokens, which they sell to each other",
+"source": "46287"
+},
+{
+"at": "strangers/STRANGERS/blind-beggar/line",
+"text": "When he comes into a town he hides his hat, and says it was stolen. He often collects ten, and then sells them.",
+"original": "when they come into a town they hide their round hats, and say to the people they have been stolen from them, … and one of them often collects ten or xx caps, and then sells them.",
+"source": "46287"
+},
+{
+"at": "strangers/STRANGERS/chained-man/line",
+"text": "Perhaps they bought the chains. Perhaps they had them made. Perhaps they stole them from the church.",
+"original": "They have perchance bought (KÜMMERT) the chains; perchance they had them made (VETZEN); perchance stolen (GEJENFT) them from the church",
+"source": "46287"
+},
+{
+"at": "services/tinker/line",
+"text": "If you give them nothing, one of them will break a hole in your kettle, to give work to the others.",
+"original": "if thou givest them nothing, one of them mayhap will break a hole in thy kettle with a stick or a knife to give work to a multitude of others.",
+"source": "46287"
+},
+{
+"at": "gear/lepers-clapper/line",
+"text": "There are beggars who carry rattles as though they were real lepers, and yet they are not.",
+"original": "These are beggars who carry rattles as though they were real lepers, and yet they are not.",
+"source": "46287"
+},
+{
+"at": "strangers/STRANGERS/landless-knight/line",
+"text": "They say they are of noble birth, and have suffered by war, fire, or captivity, and lost all they had.",
+"original": "These are vagrants or beggars who say they are of noble birth, and that they have suffered by war, fire, or captivity, or have been driven away and lost all they had.",
+"source": "46287"
+},
+{
+"at": "strangers/STRANGERS/sharper/line",
+"text": "They never pay the landlord what they owe him, but when they leave, something sticks to them and departs with them.",
+"original": "they never pay the landlord what they owe him, but when they leave there “sticks” mostly something to them which commonly departs with them.",
+"source": "46287"
+},
+{
+"at": "strangers/STRANGERS/pardoner/line",
+"text": "Poor men, they say, have no souls.",
+"original": "Poor men (they say) have no souls.",
+"source": "7018"
+},
+{
+"at": "keepers/KEEPERS/field-surgeon/line",
+"text": "Better the finger off than aching.",
+"original": "Better finger off, nor ay warking.",
+"source": "7018"
+},
+{
+"at": "gear/great-helm/line",
+"text": "The blind horse is hardiest.",
+"original": "The blind Horse is hardiest.",
+"source": "7018"
+},
+{
+"at": "days/DAYS/hanging/line",
+"text": "He rises too early that is hanged before noon.",
+"original": "He rises over early that is hangit ere noon.",
+"source": "7018"
+},
+{
+"at": "strangers/STRANGERS/ballad-seller/line",
+"text": "He was short of news who told that his father was hanged.",
+"original": "He was scant of news, that told his father was hang'd.",
+"source": "7018"
+},
+{
+"at": "gear/hobnailed-boots/line",
+"text": "He should wear iron shoes who waits for his neighbour’s death.",
+"original": "He should wear iron shone, that bides his neighbours deed.",
+"source": "7018"
+},
+{
+"at": "gear/heralds-tabard/line",
+"text": "Messengers should be neither beheaded nor hanged.",
+"original": "Messengers should neither be headed nor hanged.",
+"source": "7018"
+},
+{
+"at": "days/DAYS/bear-loose/line",
+"text": "Kings and bears often worry their keepers.",
+"original": "Kings and Bears oft worries their Keepers.",
+"source": "7018"
+},
+{
+"at": "traits/vow-of-silence/line",
+"text": "The dumb cannot lie.",
+"original": "Dummie cannot lie.",
+"source": "7018"
+},
+{
+"at": "places/battlefield/line",
+"text": "It is a fair field where all are struck down.",
+"original": "It is a fair feild where all are dung down.",
+"source": "7018"
+},
+{
+"at": "wanderers/PEOPLE/drover/line",
+"text": "He never lost a cow, he that wept for a needle.",
+"original": "He tint never a Cow, that grat for a needle.",
+"source": "7018"
+},
+{
+"at": "gear/the-headsmans-axe/line",
+"text": "It is no time to stoop when the head is off.",
+"original": "It is na time to stoup when the head is off.",
+"source": "7018"
+},
+{
+"at": "strangers/STRANGERS/grinder/line",
+"text": "Spit on the stone, and it will be wet at last.",
+"original": "Spit on the Stane, and it will be wet at the last.",
+"source": "7018"
+},
+{
+"at": "followers/poor-knight/line",
+"text": "Shod in the cradle, barefoot in the stubble.",
+"original": "Shod in the cradle, bair-foot in the Stubble.",
+"source": "7018"
+},
+{
+"at": "services/shrine/line",
+"text": "They will know by a halfpenny whether a priest will take an offering.",
+"original": "They will know by an half-penny if a Preist will take offering.",
+"source": "7018"
+},
+{
+"at": "places/heath/line",
+"text": "It is a bare moor that he goes over without getting a cow.",
+"original": "It is a bare Moor that he goes over, and gets not a Cow.",
+"source": "7018"
+},
+{
+"at": "wanderers/PEOPLE/crown/line",
+"text": "Be the same thing that you would be called.",
+"original": "Be the same thing that thou wald be cald.",
+"source": "7018"
+},
+{
+"at": "keepers/KEEPERS/sacristan/line",
+"text": "Steal the goose, and give the giblets in alms.",
+"original": "Steal the goose, and give the giblets in alms.",
+"source": "39281"
+},
+{
+"at": "wanderers/PEOPLE/harper/line",
+"text": "Do not bring a bagpipe to a man in trouble.",
+"original": "Bring not a bagpipe to a man in trouble.",
+"source": "39281"
+},
+{
+"at": "wanderers/PEOPLE/clerk/line",
+"text": "It is the clerk that makes the judge.",
+"original": "'Tis the clerk makes the justice.",
+"source": "39281"
+},
+{
+"at": "wanderers/PEOPLE/toll/line",
+"text": "Where every hand fleeces, the sheep go naked.",
+"original": "Where every hand fleeceth, the sheep go naked.",
+"source": "39281"
+},
+{
+"at": "traits/oathbound/line",
+"text": "He tied a knot with his tongue that he could not undo with his teeth.",
+"original": "He tied a knot with his tongue he couldn't undo with his teeth.",
+"source": "39281"
+},
+{
+"at": "strangers/STRANGERS/leech-gatherer/line",
+"text": "The empty leech sucks sore.",
+"original": "The empty leech sucks sore.",
+"source": "39281"
+},
+{
+"at": "followers/gleeman/line",
+"text": "When a musician has forgotten his note, he makes as though a crumb stuck in his throat.",
+"original": "When a musician hath forgot his note, he makes as though a crumb stuck in his throat.",
+"source": "39281"
+},
+{
+"at": "gear/brace-of-javelins/line",
+"text": "Every man will shoot at the enemy, but few will go to fetch the shaft.",
+"original": "Every man will shoot at the enemy, but few will go to fetch the shaft.",
+"source": "39281"
+},
+{
+"at": "keepers/KEEPERS/old-soldier/line",
+"text": "Soldiers in peace are like chimneys in summer.",
+"original": "Soldiers in peace are like chimneys in summer.",
+"source": "39281"
+},
+{
+"at": "keepers/KEEPERS/widow/line",
+"text": "A fat sorrow is better than a lean one.",
+"original": "A fat sorrow is better than a lean one.",
+"source": "39281"
+},
+{
+"at": "followers/destrier/line",
+"text": "The horse thinks one thing, and he who rides him another.",
+"original": "The horse thinks one thing, and he that rides him another.",
+"source": "39281"
+},
+{
+"at": "traits/branded/line",
+"text": "Every man who sees him chases him away and cries after him.",
+"original": "every man that seeth him chaseth him away and crieth after him",
+"source": "43452"
+},
+{
+"at": "days/DAYS/drove/line",
+"text": "When the cattle come down from the hills, the wolves come down also to get their livelihood.",
+"original": "When the cattle come down from the hills the wolves come down also to get their livelihood.",
+"source": "43452"
+},
+{
+"at": "followers/raven/line",
+"text": "They follow after men of arms, for the dead horses or other things.",
+"original": "They follow commonly after men of arms for the carrion of the beasts or dead horses or other things.",
+"source": "43452"
+},
+{
+"at": "services/farrier/line",
+"text": "If a child who has never worn shoes is first shod with the skin of the badger, that child will heal a horse.",
+"original": "if a child that hath never worn shoes is first shod with those made of the skin of the grey that child will heal a horse",
+"source": "43452"
+},
+{
+"at": "services/sledge-camp/line",
+"text": "The wolf’s skin is warm to make cuffs, but the fur of it is not fair, and it stinks.",
+"original": "The wolf's skin is warm to make cuffs or pilches (pelisses), but the fur thereof is not fair, and also it stinketh ever",
+"source": "43452"
+},
+{
+"at": "ways/GROUNDS/cover/line",
+"text": "If he can only find a briar to cover himself with, he will cover himself with that.",
+"original": "if he can only find a briar to cover himself with, he will cover himself with that.",
+"source": "43452"
+},
+{
+"at": "services/rest/line",
+"text": "He lives more by sleeping than by any other thing.",
+"original": "He liveth more by sleeping than by any other thing.",
+"source": "43452"
+},
+{
+"at": "followers/hound/line",
+"text": "The greatest fault of hounds is that they do not live long enough.",
+"original": "The greatest fault of hounds is that they live not long enough",
+"source": "43452"
+},
+{
+"at": "followers/hound-keeper/line",
+"text": "By night and by day some child should lie in the kennel with the hounds, to keep them from fighting.",
+"original": "always by night and by day I would that some child lie or be in the kennel with the hounds to keep them from fighting.",
+"source": "43452"
+},
+{
+"at": "gear/outriders-boots/line",
+"text": "If you find that the spider has made her web in the middle of the tracks, they are of the day before.",
+"original": "if ye find that the spider hath made her web in the middle of them, it is a token that it is of no good time or at the least it is of the middle (of the noon) of the day before.",
+"source": "43452"
+},
+{
+"at": "keepers/KEEPERS/well-keeper/line",
+"text": "Some go to the sea, and make nine waves pass over him who is bitten. That is only a little help.",
+"original": "Some goeth to the sea, and that is but a little help, and maketh nine waves of the sea pass over him that is so bitten.",
+"source": "43452"
+},
+{
+"at": "wanderers/PEOPLE/hangman/line",
+"text": "When he goes to an execution in a country town, he takes his rod and basket, and gets half a day’s fishing before or after it.",
+"original": "when going to an execution in a country town he takes his rod and basket, and gets a half-day's fishing before or after the execution.",
+"source": "46579"
+},
+{
+"at": "heroes/executioner/line",
+"text": "“He looks a nice fellow for a job like that.” “But he has a wicked eye.”",
+"original": "\"He looks a nice fellow for a job like that;\" another says, \"But he has a wicked eye,\"",
+"source": "46579"
+},
+{
+"at": "days/DAYS/watch-doubled/line",
+"text": "Take heed at your gates, nights and days, for thieves, for they ride in great fellowship like lords.",
+"original": "remember well to tak heed at your gatis on nyghtis and dayes, for theves, for thei ride in divers contres with gret felaship like lordis",
+"source": "41081"
+},
+{
+"at": "wanderers/PEOPLE/fled/line",
+"text": "They ransacked every man’s house in the town five or six times.",
+"original": "ransackyd every mans hous in the towne v. or vj. tymys.",
+"source": "41081"
+},
+{
+"at": "days/DAYS/unpaid/line",
+"text": "Your soldiers are of such a disposition that they will take what they may get.",
+"original": "yowr sowdioris be of sweche disposicion that they wyll take that they may gete",
+"source": "41081"
+},
+{
+"at": "followers/poor-knight/line",
+"text": "He is neither horsed nor harnessed, for his great horse is likely to die.",
+"original": "he is nowther horsyd nor harneysyd, for his grett hors is lykly to dye",
+"source": "41081"
+},
+{
+"at": "gear/belt-dagger/line",
+"text": "The same dagger he killed him with was found in a privy, and taken up all bent, for he could not break it.",
+"original": "the same dager he slewe hym with, he kest it in a sege … whiche is founden and taken up al to-bowyd … for he cowde not breke it",
+"source": "41081"
+},
+{
+"at": "followers/plague-doctor/line",
+"text": "Be wary what medicines you take of any physicians. I shall never trust them, because of your father and my uncle.",
+"original": "be war what medesyns ye take of any fysissyans of London; I schal never trust to hem be cause of your fadr and myn onkyl",
+"source": "41081"
+},
+{
+"at": "gear/deserters-boots/line",
+"text": "If I am taken, I may have no remedy but straight to prison. I would rather go as far as my feet may bear me.",
+"original": "if I be take I may no other remedy havyn but streyth to prison. … I have levir to go as far as my fet may ber me.",
+"source": "41081"
+},
+{
+"at": "days/DAYS/fire/line",
+"text": "I would that some men were sent to see how it is before any snow comes, or it will not be seen so plainly as now.",
+"original": "I wold som men of wyrshop myght be send from the Kyng to see how it ys both ther and at the logge, or than any snowys … com, that they may make report of the troth, ellys it shall not mo be seyn so playnly as it may now.",
+"source": "41081"
+},
+{
+"at": "gear/travellers-cloak/line",
+"text": "We must wear them every day for the most part, and one gown without change will soon be done.",
+"original": "we must were hem every day for the mor part, and one gowne withowt change wyll sone be done.",
+"source": "41081"
+},
+{
+"at": "road/ASKERS/hangman/line",
+"text": "The hangman asked me to forgive him, and I did so. But I eat my dinner none the worse for that.",
+"original": "I shaked hands with the hangs man and he ast me to forgive him and I did so. But I eat my dinner none the worse for that.",
+"source": "46579"
+},
+{
+"at": "realms/SEAT/line",
+"text": "Before he was dead, everything was snatched away by his servants, except the stools and the tables, which could not be carried away.",
+"original": "Ere he was dead, everything was snatched away by his servants, so that nothing at all remained in the abbot's house except the stools and the tables, which could not be carried away.",
+"source": "37780"
+},
+{
+"at": "services/leech/line",
+"text": "The physicians came about him, and sorely tormented him, but they did not heal him.",
+"original": "The physicians came about him, and sorely tormented him, but they healed him not.",
+"source": "37780"
+},
+{
+"at": "places/fallen-hall/line",
+"text": "An old hall, an unroofed house, round which hover kites and crows.",
+"original": "those old halls and unroofed houses round which hovered kites and crows.",
+"source": "37780"
+},
+{
+"at": "gear/the-lenders-coin/line",
+"text": "My heart will never rest until I know the extent of my debts.",
+"original": "My heart will never rest until I know the extent of my debts.",
+"source": "37780"
+},
+{
+"at": "gear/hair-shirt/line",
+"text": "He began to use a horsehair shirt, and to abstain from meat. Nevertheless, he desired that meats should be placed before him at table.",
+"original": "he began to use under garments of horsehair and a horsehair shirt, and to abstain from flesh and flesh meats. Nevertheless, he desired that meats should be placed before him at table",
+"source": "37780"
+},
+{
+"at": "gear/brass-signet/line",
+"text": "He ordered that every one who had a seal of his own should give it up, and there were found three-and-thirty seals.",
+"original": "he made an order in chapter, that every one who had a seal of his own should give it up to him, and so it was accordingly done, and there were found three-and-thirty seals.",
+"source": "37780"
+},
+{
+"at": "keepers/KEEPERS/guest-master/line",
+"text": "All guests, of whatever condition, are to be received, up to thirteen horses.",
+"original": "all guests of whatsoever condition are to be received by the cellarer up to thirteen horses.",
+"source": "37780"
+},
+{
+"at": "days/DAYS/tax/line",
+"text": "He was one to flay the poor alive. But now he is afraid of the new lord, and treats the men gently.",
+"original": "he was a devil incarnate, an enemy of God, and one to flay the poor alive; but now, she added, he is afraid of the new abbot of St. Edmund, whom he believes to be prudent and vigilant, and therefore he treats the men gently.",
+"source": "37780"
+},
+{
+"at": "days/DAYS/muster/line",
+"text": "The knights, being summoned, alleged their poverty and manifold grievances.",
+"original": "The knights, being summoned, alleged their poverty and manifold grievances",
+"source": "37780"
+},
+{
+"at": "days/DAYS/levy/line",
+"text": "The king said that he did not want silver or gold, but that he instantly required four knights.",
+"original": "the King said that he did not want either silver or gold, but that he instantly required four knights",
+"source": "37780"
+},
+{
+"at": "road/ASKERS/bannerman/line",
+"text": "It was his office to carry the standard in battle, and for that cause five shillings were due to him.",
+"original": "it was his office to carry the standard of St. Edmund in battle, and for that cause the five shillings were due to him.",
+"source": "37780"
+},
+{
+"at": "wanderers/DEALS/peace/line",
+"text": "He granted food and clothing, all the days of his life, to the very man who put the fetters on him.",
+"original": "He granted to a certain servant of his predecessor food and clothing all the days of his life, he being the very man who put the fetters upon him",
+"source": "37780"
+},
+{
+"at": "strangers/STRANGERS/fowler/line",
+"text": "The fowler spends much and has nothing to spend from, and roves about by night.",
+"original": "the fowler spends much and has nothing to spend from and roves about by night",
+"source": "norwich-leet"
+},
+{
+"at": "keepers/KEEPERS/fence/line",
+"text": "Goods stolen in one town are brought to another to sell, and sometimes he says that the goods are feathers.",
+"original": "is wont to receive goods stolen at Yarmouth and to bring them into Norwich to sell, and sometimes he says that the goods are feathers",
+"source": "norwich-leet"
+},
+{
+"at": "keepers/KEEPERS/good-house/line",
+"text": "They say that all the cooks and pasty-makers warm up pasties and meat on the second and third day.",
+"original": "They say that all the cooks and pasty-makers warm up pasties and meat on the second and third day.",
+"source": "norwich-leet"
+},
+{
+"at": "days/DAYS/market/line",
+"text": "They say that he bought eight drowned sheep, and sold them for good meat.",
+"original": "bought from Alan de Catton eight drowned sheep and sold them for good meat",
+"source": "norwich-leet"
+},
+{
+"at": "followers/gutter-boy/line",
+"text": "He clothes himself well, and nobody knows what from.",
+"original": "clothes himself well and nobody knows what from",
+"source": "norwich-leet"
+},
+{
+"at": "keepers/KEEPERS/anchoress/line",
+"text": "They say also that the anchorite has stopped up the stream, so that no one can pass by there.",
+"original": "They say also that the anchorite of All Saints has stopped up the Cockey so that no one can pass by there.",
+"source": "norwich-leet"
+},
+{
+"at": "keepers/KEEPERS/factor/line",
+"text": "He buys by a greater weight, and sells by a less.",
+"original": "he buys by a greater weight and sells by a less",
+"source": "norwich-leet"
+},
+{
+"at": "days/DAYS/stocks/line",
+"text": "They should be put upon the pillory, with a certain quantity of such dough hung from their necks.",
+"original": "should be put upon the pillory, with a certain quantity of such dough hung from their necks",
+"source": "memorials-london"
+},
+{
+"at": "road/ROAD/bath-keeper/line",
+"text": "They say that he hit her with the leg of a bath, and she died eight days afterwards.",
+"original": "They say that William Chaplain hit Cecily Sabarn with the leg of a bath, and she died eight days afterwards.",
+"source": "coroners-selden"
+},
+{
+"at": "strangers/STRANGERS/tooth-drawer/line",
+"text": "In a word, there was enough to make up a mouthful of teeth, yet ill distributed.",
+"original": "In a word, there was enough to make up a mouthful of teeth, yet ill distributed.",
+"source": "33858"
+},
+{
+"at": "keepers/KEEPERS/grey-sister/line",
+"text": "After that she made him a tub-bath, and cleansed his wounds, which were both many and great.",
+"original": "After that she made him a tub-bath, and cleansed his wounds, which were both many and great.",
+"source": "saga-thord"
+},
+{
+"at": "gear/arming-sword/line",
+"text": "The sword is worth twelve pence, and it is delivered to the village.",
+"original": "The sword is worth twelve pence, and it is delivered to the township",
+"source": "coroners-selden"
+},
+{
+"at": "gear/regicides-dirk/line",
+"text": "The servant killed his master in the master’s own warren, with a knife worth a penny.",
+"original": "William Scriven, Drogo' s servant, feloniously killed and murdered his master Drogo, in a certain warren belonging to the latter, [by striking him] on the head with a staff worth a halfpenny and with a knife worth a penny",
+"source": "coroners-selden"
+},
+{
+"at": "work/CAMP/watch/line",
+"text": "He stood leaning against a willow tree, and while sleeping in this position, he fell into the stream.",
+"original": "stood leaning against a willow tree, and while sleeping in this position, he fell into the said rivulet",
+"source": "coroners-selden"
+},
+{
+"at": "strangers/STRANGERS/hedge-priest/line",
+"text": "The rector of the church was present at the quarrel, and struck another, who was also present, on the head.",
+"original": "the then rector of the church of Achurch, was present at the quarrel and struck William of Swinford (who was also present) on the head",
+"source": "coroners-selden"
+},
+{
+"at": "services/dew-pond/line",
+"text": "He knelt down to drink of the water because he was ill with fever, but his hands failed to hold.",
+"original": "knelt down to drink of the said water because … was ill and suffering from fever, but his hands failed to maintain their hold",
+"source": "coroners-selden"
+},
+{
+"at": "days/DAYS/wedding/line",
+"text": "Wedded early in the morning, the smith and his bride. She was wedded to him in her smock and bareheaded.",
+"original": "Here was wedded early in the morning Thomas Munslow, smith, and Alice Nycols, which wedded to him in her smock and bareheaded.",
+"source": "parish-registers"
+},
+{
+"at": "keepers/KEEPERS/parish-priest/line",
+"text": "The black cloth upon the hearse belongs by right to the vicar, but I bestowed it upon the poor clerk.",
+"original": "there was a blacke cloath upon the hearse of Richard Joanes buried this yeare, which of right appertaines to the vicar, but I bestowed it upon the poore clerke",
+"source": "parish-registers"
+},
+{
+"at": "days/DAYS/no-bell/line",
+"text": "Buried at night, but by whom it is unknown.",
+"original": "buried … at night but by whome it is unknone",
+"source": "parish-registers"
+},
+{
+"at": "days/DAYS/marked-door/line",
+"text": "It was in every corner of the parish. There were not two houses together free from it.",
+"original": "it was dispersed in every corner of this whole parishe, there was not two houses together free from it",
+"source": "parish-registers"
+},
+{
+"at": "days/DAYS/bedding-burns/line",
+"text": "So the whole household died in the visitation at this time, and so the plague ceased.",
+"original": "So all the hole household dyed in the vicitacion at this time, and so ye plague ceased.",
+"source": "parish-registers"
+},
+{
+"at": "keepers/KEEPERS/midwife/line",
+"text": "A travelling woman, brought to bed in the street. Hard-hearted people.",
+"original": "a travellinge woman brought a bedd in the streete. Hard harted people.",
+"source": "parish-registers"
+},
+{
+"at": "followers/levy-spearman/line",
+"text": "A poor soldier, begging his bread, fell sick of a fever and died in a bakehouse.",
+"original": "a poor soldier beging his bread fell sick of a feaver and died in a Bakehouse",
+"source": "parish-registers"
+},
+{
+"at": "work/CAMP/brew/line",
+"text": "Take an onion and fill it full of pepper. Roast it, put it to the liquor, and drink it in the morning.",
+"original": "Then take an onion, and fill it full of pepper … roast it ; … put it to ye liquor and strain and drink it in ye morning",
+"source": "parish-registers"
+},
+{
+"at": "days/DAYS/burying/line",
+"text": "The late churchwarden, who died before he had given up his accounts.",
+"original": "late churchwarden … who died before he had given up his accounts",
+"source": "parish-registers"
+},
+{
+"at": "gear/widows-ring/line",
+"text": "To my wife, all the goods which she brought, so that she ask no more but that.",
+"original": "my wife, all the goods which she brought, so that she ask no more but that",
+"source": "testamenta-vetusta"
+},
+{
+"at": "followers/hound/line",
+"text": "I saw an old dog that lay upon the pit wherein his master had been buried, and day and night left it not.",
+"original": "I saw an old dog, that lay upon the pit wherein his master had been buried, … day and night left not the pit",
+"source": "goodman-of-paris"
+},
+{
+"at": "days/DAYS/hiring/line",
+"text": "They are commonly tiresome, rough, and prone to answer back, and haughty, save on pay day.",
+"original": "these be commonly tiresome, rough and prone to answer back, arrogant, haughty (save on pay day)",
+"source": "goodman-of-paris"
+},
+{
+"at": "strangers/STRANGERS/road-mender/line",
+"text": "“Sir, there was more to do than I thought. There was this and that to do, and here and there to go.”",
+"original": "“ Sir, there was more to do than I thought; there was this and that to do, and here and there to go”",
+"source": "goodman-of-paris"
+},
+{
+"at": "services/smith/line",
+"text": "“It is nothing, there is no need. You will pay me well, and I shall be content with what you think fit.”",
+"original": "“ Milord, it is naught—there is no need ; you will pay me well, and I shall be content with what you think fit”",
+"source": "goodman-of-paris"
+},
+{
+"at": "road/ASKERS/steward/line",
+"text": "If they answer, “It shall be done early tomorrow morning,” consider it to be forgotten.",
+"original": "your servants answer: “There is plenty of time”, “It shall be done soon”, or “It shall be done early to-morrow … consider it to be forgot",
+"source": "goodman-of-paris"
+},
+{
+"at": "keepers/KEEPERS/ostler/line",
+"text": "Take a rough cloth and spread it over your bed, and all the fleas that hop on it will be caught.",
+"original": "take a rough cloth and spread it about your room and over your bed, and all the fleas that shall hop thereon will be caught",
+"source": "goodman-of-paris"
+},
+{
+"at": "followers/cunning-woman/line",
+"text": "She confessed that she could witch a little, but said that the others were the witches.",
+"original": "then confessed that shee could witch a litle, but said that Elizabeth … Sarah her daughter, and Mary Kitchinge were witches",
+"source": "york-depositions"
+},
+{
+"at": "keepers/KEEPERS/hedge-knight/line",
+"text": "Though he himself was lame, yet if he was on horseback he could beat five such men.",
+"original": "though he himself was lame, yet if hee was on horsebacke hee could beate five such Roundheads",
+"source": "york-depositions"
+},
+{
+"at": "wanderers/PEOPLE/judge/line",
+"text": "He said he wondered that the judge was not set upon by cutters, considering he had hanged so many men.",
+"original": "he said he wondred the Judge was nott sett upon by cutters, considering he had hanged so many men",
+"source": "york-depositions"
+},
+{
+"at": "days/DAYS/trial/line",
+"text": "His neighbours stand in awe of him in respect of lawsuits, and he has now a dozen suits on foot.",
+"original": "his neighbors stand in awe of him in respect of suites, and he hath nowe a dosen suites on foot",
+"source": "york-depositions"
+},
+{
+"at": "heroes/crone/line",
+"text": "She told her to take a little salt and old iron, and lay it under the cow.",
+"original": "shee wished her to take a litle salte and old yron, lay it under the cow",
+"source": "york-depositions"
+},
+{
+"at": "gear/night-mothers-tooth/line",
+"text": "If a man’s teeth seem to drop out, one of his relatives will die.",
+"original": "If a mans teeth seem to drop out, one of his relatives will die.",
+"source": "leechdoms"
+},
+{
+"at": "gear/drowned-clapper/line",
+"text": "A drink for a man sick with a fiend, to be drunk out of a church bell.",
+"original": "A drink for a fiend sick man, to be drunk out of a church bell",
+"source": "leechdoms"
+},
+{
+"at": "gear/great-sword-of-war/line",
+"text": "“The sword you have is longer than lawful.”",
+"original": "\"The sword ye have, Bersi, is longer than lawful.\"",
+"source": "saga-kormak"
+},
+{
+"at": "gear/linden-shield/line",
+"text": "Each of them cut up and spoiled three shields of the other’s.",
+"original": "Each of them cut up and spoilt three shields of the other's.",
+"source": "saga-kormak"
+},
+{
+"at": "gear/sword-of-the-order/line",
+"text": "“Sun must not shine on the pommel of the hilt.”",
+"original": "Sun must not shine on the pommel of the hilt.",
+"source": "saga-kormak"
+},
+{
+"at": "gear/great-helm/line",
+"text": "“Do not betray me if I bring you water in my helm.”",
+"original": "Betray me not if I bring thee water in my helm.",
+"source": "saga-gunnlaug"
+},
+{
+"at": "wanderers/PEOPLE/widow/line",
+"text": "Her chief joy was to pluck at the threads of that cloak, his gift, and she would be ever gazing at it.",
+"original": "Helga's chief joy was to pluck at the threads of that cloak, Gunnlaug's-gift, and she would be ever gazing at it.",
+"source": "saga-gunnlaug"
+},
+{
+"at": "gear/the-restless-boots/line",
+"text": "They tore the skin off their heels, and when they came home their shoes were full of blood.",
+"original": "they tore the skin off their heels, and when they came home their shoes were full of blood",
+"source": "saga-havard"
+},
+{
+"at": "gear/faceless-barbute/line",
+"text": "They had their coats of mail under their cloaks, and their hats over their helmets.",
+"original": "They were equipped with their coats-of-mail under their cloaks, and their hats over their helmets.",
+"source": "598"
+},
+{
+"at": "gear/torc-of-the-ring-giver/line",
+"text": "“Take the ring if you can get it. I have lost that which is worth more.”",
+"original": "\"Take the ring if thou canst get it: I have lost that which is more worth.\"",
+"source": "598"
+},
+{
+"at": "gear/plate-of-proof/line",
+"text": "He was all over in armour, so that nothing was bare about him except one eye.",
+"original": "Huge the Brave was all over in armour, so that nothing was bare about him excepting one eye",
+"source": "598"
+},
+{
+"at": "gear/the-raven-banner/line",
+"text": "“Don’t bear the banner, for all they who bear it get their death.”",
+"original": "“Don’t bear the banner, for all they who bear it get their death.”",
+"source": "57723"
+},
+{
+"at": "days/DAYS/pay-day/line",
+"text": "He took the helm off his head and put the silver in it as they weighed it out.",
+"original": "Carl took the helm off his head and put the silver in it as they weighed it out.",
+"source": "saga-faroe"
+},
+{
+"at": "traits/the-sight/line",
+"text": "She was foresighted, but then very old, and they called her an old dotard when she talked so much.",
+"original": "She was wise in many things, and foresighted; but she was then very old, and Njal's sons called her an old dotard, when she talked so much",
+"source": "597"
+},
+{
+"at": "days/DAYS/dead-mens-kit/line",
+"text": "He finds a knife and belt, and thinks he knows both of them.",
+"original": "He finds a knife and belt, and thinks he knows both of them.",
+"source": "597"
+},
+{
+"at": "gear/brigandine/line",
+"text": "“Smitten, indeed,” he said, “but yet no more than you thought, for no wound have I from it.”",
+"original": "\"Smitten forsooth,\" said Freystein, \"but yet no more than thou didst deem, for no wound have I therefrom.\"",
+"source": "saga-eyrbyggja"
+},
+{
+"at": "followers/hired-blade/line",
+"text": "“I choose three things on which I most rely. The first is my purse, the second is my axe, and the third is my larder.”",
+"original": "I choose three things on which I most rely; the first is my purse, the second is my axe, and the third is my larder.",
+"source": "saga-viga-glum"
+},
+{
+"at": "road/ASKERS/envoy/line",
+"text": "“Either go bear my errand to him, or have my sword-hilt on the nose of you.”",
+"original": "\"either go bear my errand doughtily to Gunnar, or have my sword-hilt on the nose of thee.\"",
+"source": "saga-hen-thorir"
+},
+{
+"at": "traits/long-point/line",
+"text": "He knocked out the rivet which fastened the head, so that the other could not return the spear upon him.",
+"original": "He sat down and knocked out the rivet which fastened the head in order to prevent Thorbjorn from returning the spear upon him.",
+"source": "347"
+},
+{
+"at": "strangers/STRANGERS/mountebank/line",
+"text": "A straw beneath his foot would be of just as much avail for fevers as this charm of his was.",
+"original": "a … straw beneath his foot would be of just as much avail for fevers, as this said charm of his was",
+"source": "memorials-london"
+},
+{
+"at": "keepers/KEEPERS/bladesmith/line",
+"text": "All the neighbours are much in dread of the sparks.",
+"original": "all the neighbours are … much in dread of the sparks",
+"source": "memorials-london"
+},
+{
+"at": "keepers/KEEPERS/smiths-widow/line",
+"text": "“No man can work so neatly by night as by day.”",
+"original": "no man can work so neatly by night as by day",
+"source": "memorials-london"
+},
+{
+"at": "days/DAYS/witchfinder/line",
+"text": "He took a loaf, and fixed in the top of it a round peg of wood, and four knives at the four sides.",
+"original": "he took a loaf, and fixed in the top of it a round peg of wood, and four knives at the four sides of the same, in form like a cross; and then did soothsaying and the art magic over them; which done, he alleged that the said Johanna had stolen the cup",
+"source": "memorials-london"
+},
+{
+"at": "keepers/KEEPERS/armourer/line",
+"text": "Old helmets, battered and patched up, but recently covered by persons who know nothing of the trade.",
+"original": "old bacinets, battered and vamped-up, but recently covered by persons who know nothing of the trade",
+"source": "memorials-london"
+},
+{
+"at": "services/armourer/line",
+"text": "They do not know their trade. By reason of this many great men have been slain through their default.",
+"original": "they do not know their trade ; by … reason whereof, many great men and others of the realm have been … slain through their default",
+"source": "memorials-london"
+},
+{
+"at": "keepers/KEEPERS/hedge-smith/line",
+"text": "No one shall cause a sword that has been broken to be made up again, to the deceiving of the people.",
+"original": "no one shall cause a sword that has been broken … to be repaired or made up again, … to the … deceiving of the people",
+"source": "memorials-london"
+},
+{
+"at": "gear/travel-bread/line",
+"text": "It was found to be of bad dough within, and good dough without.",
+"original": "found to be of bad dough within, and good dough without",
+"source": "memorials-london"
+},
+{
+"at": "road/ASKERS/dicer/line",
+"text": "She is wont to entice men to a tavern, and to make them play at dice there against their will.",
+"original": "he is wont to entice men to a tavern, and to make them play at dice there against their will",
+"source": "memorials-london"
+},
+{
+"at": "gear/bailiffs-tipstaff/line",
+"text": "They were bringing bread to the city with their carts. He arrested the carts until they had paid him a fine.",
+"original": "who were bringing bread to the City with their carts, for sale, he arrested the carts of the said Richolda and Mabel, until they had paid him a fine",
+"source": "memorials-london"
+},
+{
+"at": "keepers/KEEPERS/relic-monger/line",
+"text": "A vessel of crystal with a silver foot, and a ring with a saint’s tooth, as it is said.",
+"original": "a vessel of crystal with a silver foot, and a ring with a tooth of St. … Richard, as it is said",
+"source": "memorials-london"
+},
+{
+"at": "keepers/KEEPERS/herbalist/line",
+"text": "An acquaintance of his, by common smelling to it, had a scorpion bred in his brain.",
+"original": "an acquaintance of his, by common smelling to it, had a scorpion bred in his brain",
+"source": "49513"
+},
+{
+"at": "followers/herb-wife/line",
+"text": "Take heed you do not distil the deadly kind instead of the common. If you do, you may make mad work.",
+"original": "Take heed you distil not the deadly Nightshade instead of the common, if you do, you may make mad work.",
+"source": "49513"
+},
+{
+"at": "days/DAYS/new-ale/line",
+"text": "Such as give themselves much to drinking are troubled with strange sights in the night time, and some with voices.",
+"original": "such as give themselves much to drinking are troubled with strange fancies, strange sights in the night time, and some with voices",
+"source": "49513"
+},
+{
+"at": "keepers/KEEPERS/bookseller/line",
+"text": "Mix a little wormwood with your ink, and neither rats nor mice touch the paper written with it.",
+"original": "mix a little Wormwood, an herb of Mars, with your ink, neither rats nor mice touch the paper written with it",
+"source": "49513"
+},
+{
+"at": "wanderers/DEALS/help/line",
+"text": "“Do not see your poor neighbours go with wounded limbs, when a halfpenny cost will heal them.”",
+"original": "do not (you that have any ingenuity in you) see your poor neighbours go with wounded limbs when an halfpenny cost will heal them",
+"source": "49513"
+},
+{
+"at": "wanderers/PEOPLE/physic/line",
+"text": "“She will recover them again. But whether with this herb or not, I do not know.”",
+"original": "she will recover them again; but whether with this herb or not, I know not",
+"source": "49513"
+},
+{
+"at": "wanderers/RIVALS/pravel/line",
+"text": "The company, although fully staffed with officers, counted no more than seven privates that could stand sentry.",
+"original": "which company, although with me 'twas in respect of officers fully staffed, yet counted no more than seven privates that could stand sentry",
+"source": "33858"
+},
+{
+"at": "strangers/STRANGERS/recruiting-sergeant/line",
+"text": "“If you will abide with me, you can earn more ducats than you have lice now.”",
+"original": "if thou wilt abide with me thou canst earn more ducats than thou hast lice now",
+"source": "33858"
+},
+{
+"at": "gear/sergeants-halberd/line",
+"text": "Many a sergeant grows grey with his spear who deserved to have a company before many others.",
+"original": "how many a sergeant grows grey with his spontoon that deserved to have a company before many others",
+"source": "33858"
+},
+{
+"at": "keepers/KEEPERS/mess-sergeant/line",
+"text": "Our bread was commonly black and stale, our drink a thin, sour beer which well-nigh burst my belly.",
+"original": "Our bread was commonly black and stale, our drink a thin, sour beer which wellnigh burst my belly",
+"source": "33858"
+},
+{
+"at": "road/ASKERS/captain/line",
+"text": "One could often see great fleas walk upon his clothes. He was not ashamed at all, but would laugh if anyone picked one out.",
+"original": "one could often see great fleas or lice walk upon his clothes, of which he was not ashamed at all, but would laugh if any one pocked one out",
+"source": "33858"
+},
+{
+"at": "followers/camp-follower/line",
+"text": "Here again goes a pack of them pilfering alongside the line of march.",
+"original": "Here again goes a pack of them pilfering alongside the line of march",
+"source": "33858"
+},
+{
+"at": "heroes/deserter/line",
+"text": "They keep no watch, they dig no trenches, and they will never fight in line of battle, yet they are well nourished and fed.",
+"original": "They keep no watch, they dig no trenches, they serve on no forlorn hope, and they will never fight in line of battle, yet they be well nourished and fed.",
+"source": "33858"
+},
+{
+"at": "traits/rope-scarred/line",
+"text": "Tie a halter about your head with which one has been hanged.",
+"original": "Tie a halter about your head, wherewith one hath beene hanged.",
+"source": "60766"
+},
+{
+"at": "gear/hag-stone/line",
+"text": "Hang a stone over the bed which has naturally such a hole in it that a string may be put through.",
+"original": "hang a stone over the afflicted persons bed, which stone hath naturallie such a hole in it, as wherein a string may be put through it",
+"source": "60766"
+},
+{
+"at": "followers/pack-mule/line",
+"text": "Say to an ass secretly, as it were whispering in its ear: “I am bitten by a scorpion.”",
+"original": "Saie to an asse secretlie, and as it were whispering in his eare; I am bitten with a Scorpion.",
+"source": "60766"
+},
+{
+"at": "traits/witch-named/line",
+"text": "Gather as many pebbles as you suspect persons, throw them into the fire, and bury them under the threshold.",
+"original": "gather as manie pebles as you suspect persons for that matter; carrie them home, and throwe them into the fier, and burie them under the threshhold",
+"source": "60766"
+},
+{
+"at": "keepers/KEEPERS/juggler/line",
+"text": "Using many words, look him in the face. As soon as he looks in yours, take away your thumb, and close his hand.",
+"original": "using many words looke him in the face, & as soone as you perceive him to looke in your face, or frō your hand, suddenlie take awaie your thombe, & close his hand",
+"source": "60766"
+},
+{
+"at": "gear/tooth-charm/line",
+"text": "Scratch the gums with the tooth of one that has been slain.",
+"original": "Scarifie the gums in the greefe, with the tooth of one that hath beene slaine.",
+"source": "60766"
+},
+{
+"at": "days/DAYS/players/line",
+"text": "To thrust a knife through your arm: a pitiful sight, without hurt or danger.",
+"original": "To thrust a bodkin through your toong, and a knife through your arme: a pittiful sight, without hurt or danger.",
+"source": "60766"
+},
+{
+"at": "keepers/KEEPERS/chapman/line",
+"text": "A great merchant, cracking walnuts and selling the shells by retail.",
+"original": "a great merchant, cracking walnuts and selling the shells by retail",
+"source": "23700"
+},
+{
+"at": "keepers/KEEPERS/pawnbroker/line",
+"text": "“He has my doublet in pawn for thirty-eight shillings. I am certain that he will give it up for thirty-five, money down.”",
+"original": "who hath my doublet in pawn for eight-and-thirty shillings; and I am certain that he will render it up for five-and-thirty, money down",
+"source": "23700"
+},
+{
+"at": "keepers/KEEPERS/leech/line",
+"text": "“I have the finest books and gowns of any physician in the city.”",
+"original": "I have the finest books and gowns of any physician in Florence.",
+"source": "23700"
+},
+{
+"at": "wanderers/RIVALS/yrsa/line",
+"text": "They left him on foot and in his shirt, and said, “Go see if your saint will give you a good lodging this night.”",
+"original": "leaving him afoot and in his shirt, they departed, saying, 'Go see if thy St. Julian will give thee a good lodging this night",
+"source": "23700"
+},
+{
+"at": "road/ASKERS/anatomist/line",
+"text": "He laid hold of the feet and drew him out of the tomb. Then, hoisting him on his shoulders, he made off.",
+"original": "laid hold of Alessandro's feet and drew him forth of the tomb; then, hoisting him on his shoulders, he made off",
+"source": "23700"
+},
+{
+"at": "traits/grey-mare/line",
+"text": "If he drinks sitting on horseback, he pours out part of it upon the neck of his horse before he drinks himself.",
+"original": "If he drinketh sitting on horse backe, hee powreth out part thereof vpon the necke or maine of his horse before hee himselfe drinketh.",
+"source": "7466"
+},
+{
+"at": "places/ferry/line",
+"text": "They tie their boat to a horse’s tail, and a man swims before to guide the horse over.",
+"original": "This their boate they tye vnto an horse tayle, causing a man to swimme before, and to guide ouer the horse",
+"source": "7466"
+},
+{
+"at": "wanderers/RIVALS/ingeld/line",
+"text": "When there is any dearth the knights are very poor, and then they sell both their horse and their harness.",
+"original": "when it is any dearth, the knights be right poor, and then they sell both their horse and their harness",
+"source": "782"
+},
+{
+"at": "places/ice-road/line",
+"text": "No man may pass that way but in time of winter, for the perilous waters.",
+"original": "no man may pass by that way goodly, but in time of winter, for the perilous waters",
+"source": "782"
+},
+{
+"at": "wanderers/RIVALS/gwinoss/line",
+"text": "Our eyes ache with reading, our fingers with turning.",
+"original": "our eyes ache with reading, our fingers with turning",
+"source": "10800"
+},
+{
+"at": "gear/hag-fork/line",
+"text": "He flung a pitchfork at me. It stuck into a bath made of oak, and they had much trouble to get it out.",
+"original": "He caught up a pitchfork and flung it at me. … the pitchfork stuck into a bath made of oak, and they had much trouble to get it out.",
+"source": "33891"
+},
+{
+"at": "followers/torchbearer/line",
+"text": "I had to brush his shoes, make his bed, keep his room heated, and carry his lantern in winter.",
+"original": "I had to brush his shoeleather, make his bed, keep his room heated, … and to carry his lantern in winter.",
+"source": "33891"
+},
+{
+"at": "strangers/STRANGERS/deserter/line",
+"text": "I sold the silver tip of my sword sheath, and after it one of my two shirts, for what it would fetch.",
+"original": "I sold the silver tip of my sword sheath, … I subsequently disposed of one of my two shirts for what it would fetch",
+"source": "33891"
+},
+{
+"at": "days/DAYS/holy/line",
+"text": "In default of a church, he had the service performed in a tavern, where he had put up a seat for the ministers.",
+"original": "In default of a church, the Elector of Saxony had religious service performed in a tavern where he had put up a seat for the ministers.",
+"source": "33891"
+},
+{
+"at": "gear/arbalest/line",
+"text": "“Is it your will that I should slay him with this arrow which I have ready? He would not spare you in a like case.”",
+"original": "Is it your will, my lord, that I should slay the king, our bloody enemy, with this arrow which I have ready?' … ' He would not spare you in a like case.'",
+"source": "wendover-2"
+},
+{
+"at": "days/DAYS/wounded/line",
+"text": "So many were wounded themselves, or else engaged in carrying the wounded, or laden with the heavy arms of those so occupied.",
+"original": "so many were hors de combat, being either on the list of wounded themselves, or else engaged in carrying the wounded, or laden with the heavy arms of those so occupied",
+"source": "1170"
+},
+{
+"at": "gear/shield-of-the-hearth-men/line",
+"text": "“We were always best off when we stood shoulder to shoulder. Do not let us change now.”",
+"original": "we were always best off when we stood shoulder to shoulder, Do not let us change now",
+"source": "saga-gisli"
+},
+{
+"at": "gear/hand-of-glory/line",
+"text": "If you see yourself take something at the hand of a dead man, it shows money is coming to you from some quarter.",
+"original": "If you see yourself take somewhat at the hand of a dead man, it shews money is coming to you from some quarter.",
+"source": "leechdoms"
+},
+{
+"at": "gear/field-surgeons-roll/line",
+"text": "Cut with a knife the false edges of the lip, sew fast with silk, then smear with the salve, before the silk rots.",
+"original": "cut with a knife the false edges of the lip, sew fast with silk, then smear without and within with the salve, ere the silk rot",
+"source": "leechdoms"
+},
+{
+"at": "gear/sextons-shovel/line",
+"text": "He thrust a spear through him, but the other dealt him his death blow with a spade.",
+"original": "thrust a spear through him ; but Beorn dealt him his death blow with a spade",
+"source": "origines-islandicae"
+},
+{
+"at": "gear/grapnel/line",
+"text": "The fluke fell inside the hold, and went out through one of the planks, and in rushed the sea.",
+"original": "the fluke fell inside the hold, and went out through one of the planks and in rushed the coal-blue sea",
+"source": "597"
+},
+{
+"at": "followers/alewife/line",
+"text": "She has sold bad beer ever since the autumn, and this at three farthings for the gallon.",
+"original": "hath sold bad beer … ever since Michaelmas, and this at three farthings for the gallon",
+"source": "court-baron"
+},
+{
+"at": "days/DAYS/dead-guest/line",
+"text": "Of the stranger they know nothing, and he has no goods.",
+"original": "Of the stranger they know nothing and he has no chattels.",
+"source": "coroners-london"
+},
+{
+"at": "gear/fowlers-net/line",
+"text": "He wished to catch fish in front of the net, and thereby lost many and caught but few.",
+"original": "wished to catch fish in front of the net, and thereby lost many and caught but few",
+"source": "lanercost"
+},
+{
+"at": "gear/winding-sheet/line",
+"text": "Who burns rags will want a winding sheet.",
+"original": "Wha burns rags will want a winding-sheet.",
+"source": "26150"
+},
+{
+"at": "gear/arming-doublet/line",
+"text": "As strong as a weaver’s doublet, that every day takes a thief by the neck.",
+"original": "As wight as a wabster's doublet, that ilka day taks a thief by the neck.",
+"source": "26150"
+},
+{
+"at": "strangers/STRANGERS/runaway/line",
+"text": "They saw her enter within the door, and her kirtle was all torn with thorns in the forest. Her feet were bleeding, for she was unshod.",
+"original": "They look and see her enter within the door, and her kirtle was all torn with thorns and briars in the forest. Her feet were all bleeding for that she was unshod.",
+"source": "750"
+},
+{
+"at": "gear/thorn-jack/line",
+"text": "“You should be set nine miles deep in earth, with the thorns growing from your breast.”",
+"original": "Thou shouldst be set nine miles deep in earth, with the thorns growing from thy breast.",
+"source": "corpus-poeticum-boreale-1"
+},
+{
+"at": "days/DAYS/boat-over/line",
+"text": "“He told me not to ferry over any poachers or horse thieves, but only good men and such as I knew well.”",
+"original": "He told me not to ferry over any poachers or horse-thieves, but only good men and such as I knew well.",
+"source": "corpus-poeticum-boreale-1"
+},
+{
+"at": "keepers/KEEPERS/prize-fighter/line",
+"text": "There came to the house a woman with scars on her feet, sunburnt arms, and a broken nose.",
+"original": "There came to the house Toddle-shankie, with scars on her feet, sunburnt arms, and a broken nose",
+"source": "corpus-poeticum-boreale-1"
+},
+{
+"at": "gear/road-book/line",
+"text": "Do not think that I will tell you all the towns that men shall go by, for then I should make too long a tale.",
+"original": "But troweth not that I will tell you all the towns, and cities and castles that men shall go by; for then should I make too long a tale",
+"source": "782"
+},
+{
+"at": "ways/MANNERS/off/line",
+"text": "It is a good country to sow thistle and briars and broom and thorns in, and for no other thing is it good.",
+"original": "It were a good country to sow in thistle and briars and broom and thorns and briars; and for no other thing is it not good.",
+"source": "782"
+},
+{
+"at": "gear/locking-gauntlet/line",
+"text": "They thrust their hands into gauntlets, and tie them with kerchiefs to their throats, and say that they have a saint’s penance.",
+"original": "they who thrust their hands into gauntlets, and tie them with kerchiefs to their throats, and say they have Saint Anthony’s penance, or that of any other Saint",
+"source": "46287"
+},
+{
+"at": "wanderers/PEOPLE/pedlar/line",
+"text": "Beware of the pedlars who seek you at home, for you will buy nothing good of them.",
+"original": "beware of the pedlers who seek thee at home, for thou wilt buy nothing good of them",
+"source": "46287"
+},
+{
+"at": "gear/straw-crown/line",
+"text": "They put a crown of straw upon my head, and hung about my neck the black tablet of shame.",
+"original": "put a crown of straw upon my head, and hung about my neck the black tablet of shame",
+"source": "38602"
+},
+{
+"at": "gear/copper-torc/line",
+"text": "She ordered the ring to be broken into pieces, and it was found to be copper inside.",
+"original": "she ordered the ring to be broken into pieces, and it was found to be copper inside",
+"source": "598"
+},
+{
+"at": "gear/drowned-mans-mail/line",
+"text": "Most of the king’s men went overboard and sank under their weapons, thinking they were fighting on plain ground.",
+"original": "the most of Olaf's men went overboard and sank under their weapons, thinking they were fighting on plain ground",
+"source": "598"
+},
+{
+"at": "gear/the-thirteenth-key/line",
+"text": "She assigned him a separate cell, dark and strongly built, and hung the key of it at her own girdle.",
+"original": "She assigned him a separate cell, dark and strongly built, and hung the key of it at her own girdle.",
+"source": "walter-map"
+},
+{
+"at": "followers/runaway-novice/line",
+"text": "For the basest cares, such as milking and so on, they employ no one but their own novices.",
+"original": "For the basest and most menial cares, or for women’s work, such as milking and so on, they employ no one but their own novices.",
+"source": "walter-map"
+},
+{
+"at": "days/DAYS/ransom-day/line",
+"text": "Those who were ransomed did not gain their freedom. They were handed over to soldiers in lieu of pay.",
+"original": "Not that those who were ransomed gained their freedom ; no, they were handed over to soldiers in lieu of pay",
+"source": "walter-map"
+},
+{
+"at": "gear/mantlet/line",
+"text": "He was so frightened that he forgot that he had his shield at his shoulder, until it stuck fast in the door.",
+"original": "He was so frightened that he forgot that he had his shield at his shoulder until it stuck fast in the door.",
+"source": "57723"
+},
+{
+"at": "followers/abbess-of-saint-hilds/line",
+"text": "Down came the prioress, with a pair of blood-irons in her hands, all wrapped in silk.",
+"original": "down then came dame prioress, Down she came in that ilk, With a pair of blood-irons in her hands, Were wrappëd all in silk.",
+"source": "28744"
+},
+{
+"at": "gear/poppy-milk/line",
+"text": "It is a usual fashion for nurses, when they have heated their milk by strong liquor, to run for syrup of poppies.",
+"original": "It is an usual fashion for nurses when they have heated their milk by … strong liquor … then run for Syrup of Poppies",
+"source": "49513"
+},
+{
+"at": "followers/sexton/line",
+"text": "Not affrighted, the sexton drew out a knife and slit one of his bare toes, for they had stripped him before they hanged him.",
+"original": "Not affrighted, the sexton drew out a knife and slit one of Michael's bare toes, for they had stripped him before they hanged him.",
+"source": "1631"
+},
+{
+"at": "gear/misericord/line",
+"text": "“I would this dagger were in their bellies, and before long it shall be in some of their bellies.”",
+"original": "I would this dagger weere in their bellies, and ere long it shalbe in some of their bellies.",
+"source": "york-depositions"
+},
+{
+"at": "gear/crowbar/line",
+"text": "On their going away they left behind them one iron crowbar, one staff, and a wooden wedge.",
+"original": "on their goeing away they left behind them one iron gavelocke, one staff, and a wood wedge",
+"source": "york-depositions"
+},
+{
+"at": "days/DAYS/preacher/line",
+"text": "When the sermon began, he further said that he was a hireling, and preached for wages.",
+"original": "when the sermon begun, he further said he was an hyrelinge and preached for wages",
+"source": "york-depositions"
+},
+{
+"at": "strangers/STRANGERS/horse-coper/line",
+"text": "He is verily persuaded that the said horse was bewitched.",
+"original": "he is verily perswaded that the saide horse was bewitched",
+"source": "york-depositions"
+},
+{
+"at": "followers/catchpole/line",
+"text": "He knows of thieves and cutpurses, and receives gifts from them to save them from being taken.",
+"original": "knows of thieves and cutpurses, and receives gifts from them to save them from being taken",
+"source": "norwich-leet"
+},
+{
+"at": "followers/moneylenders-bruiser/line",
+"text": "A bandog is a bailiff, or his followers. Also a fierce mastiff.",
+"original": "Bandog, a bailiff, or his followers; a sergeant, or his yeomen; also a fierce mastiff.",
+"source": "27210"
+},
+{
+"at": "traits/leechcraft/line",
+"text": "Who teaches the stork to purge himself, the pelican to let himself blood, and the bear to get himself scarified by bees?",
+"original": "Who teacheth the stork to purge himself, the pelican to let himself blood and the bear to get himself scarified by bees?",
+"source": "33858"
+},
+{
+"at": "followers/hedge-priest/line",
+"text": "Whether a minister may tap ale, beer, or wine, and keep an open tavern?",
+"original": "Whether a minister or reader may tap ale, beer, or wine, and keep an open tavern?",
+"source": "73694"
+},
+{
+"at": "days/DAYS/ice-fair/line",
+"text": "The sea froze so far as it ebbed, and some went into ships upon the ice and played a mile within the sea-mark.",
+"original": "The sea froze so far as it ebbed, and sundry went into ships upon ice and played at the chamiare a mile within the sea-mark.",
+"source": "73694"
+},
+{
+"at": "keepers/KEEPERS/headsman/line",
+"text": "He came with four men, and by chance craved food at the hangman’s house.",
+"original": "he came with four men to Strathbogie, and by chance craved food at the hangman’s house",
+"source": "73695"
+},
+{
+"at": "wanderers/PEOPLE/hangman/line",
+"text": "Nine the hangman hung. The tenth he left alive, by hangman’s right.",
+"original": "Nine the hangman hung ; the tenth he left alive, by hangman's right",
+"source": "robinson-readings-1"
+},
+{
+"at": "days/DAYS/fever-bell/line",
+"text": "“Very well, child. Call as you go by at the church, and bid them ring the bell.” He went up again, and died the same day.",
+"original": "‘Very well, child,’ … ‘call as you go by at Cripplegate Church, and bid them ring the bell’; … and went up again, and died the same day",
+"source": "376"
+},
+{
+"at": "days/DAYS/press-gang/line",
+"text": "For the unlawful taking of forty shillings from a tanner, to discharge him of the king’s service, he being impressed for a soldier.",
+"original": "for the unlawfull exactinge and takinge of fortie shillinges of money of Ralph Ostliffe of Ratcliffe tanner, for to discharge him of his Majesty's service, hee beinge impressed for a souldier",
+"source": "middlesex-records"
+},
+{
+"at": "days/DAYS/cockfight/line",
+"text": "Going from a cockfight, and being drunk, he fell into water above the bridge and was drowned.",
+"original": "going from a Cockfight at Duffield and being drunk fell into water above Duffield bridge and was drowned",
+"source": "parish-registers"
+},
+{
+"at": "gear/saints-finger/line",
+"text": "Raising the left arm, he touched the fingers, and placed his own fingers between the fingers of the saint.",
+"original": "raising the left arm, he touched the fingers, and placed his own fingers between the fingers of the saint",
+"source": "37780"
+},
+{
+"at": "traits/the-hood/line",
+"text": "He was anxious to see such an awful man as the executioner, and asked me if I should know him if I saw him.",
+"original": "The old gentleman seemed anxious to see such an awful man as the executioner, and asked me if I should know him if I saw him.",
+"source": "46579"
+},
+{
+"at": "wanderers/PEOPLE/hunt/line",
+"text": "He drew the black bloody head of the wolf from under his arm. “There it is for you,” said he, and tossed it on the grass.",
+"original": "drew the black bloody head of the wolf from under his arm—“Sin e dhùibh”—“There it is for you!” said he, and tossed it on the grass",
+"source": "72262"
+},
+{
+"at": "days/DAYS/salt/line",
+"text": "Seeing a meal-sieve flying about the house, he took hold of it, when the skin was immediately torn out.",
+"original": "Seeing a meal-sieve flying about the house, Mackie took hold of it, when the skin was immediately torn out.",
+"source": "72262"
+},
+{
+"at": "keepers/KEEPERS/almoner/line",
+"text": "At daybreak a great multitude of poor people were assembled at the gate seeking alms, and whilst entering the gate many were fatally crushed.",
+"original": "at daybreak of that day a great multitude of poor people were assembled at the gate … seeking alms. … whilst entering the gate were fatally crushed",
+"source": "coroners-london"
+},
+{
+"at": "wanderers/PEOPLE/crow/line",
+"text": "After the dead, dying, and wounded were carried away, there was a cart-load of shoes, hats, and petticoats picked up.",
+"original": "After the dead, dying, and wounded, were carried away, there was a cart-load of shoes, hats, petticoats, and other articles of wearing apparel, picked up.",
+"source": "46585"
+},
+{
+"at": "keepers/KEEPERS/fossor/line",
+"text": "He saw his grave, ready dug, in a corner, and heaved a sob.",
+"original": "He saw his grave, ready dug, in a corner, and heaved a sob",
+"source": "46579"
+},
+{
+"at": "followers/hungry-child/line",
+"text": "“O father, hunger will kill.”",
+"original": "\"O father, hunger will kill.",
+"source": "13060"
+},
+{
+"at": "keepers/KEEPERS/hermit/line",
+"text": "The king sent for him and said, “Put up a good prayer for me.” He prayed: “O god, take from him his life.”",
+"original": "sent for him and said: \"Put up a good prayer for me.\" He prayed, \"O God! take from him his life!\"",
+"source": "13060"
+},
+{
+"at": "strangers/STRANGERS/bee-wife/line",
+"text": "We set our hives on the warmest side of the house, that they may stand dry and without danger of the mouse and the moth.",
+"original": "set our hives somewhere on the warmest side of the house, providing that they may stand dry and without danger both of the mouse and the moth",
+"source": "13674"
+},
+{
+"at": "keepers/KEEPERS/stone-wife/line",
+"text": "If a man believes in a stone for the healing of his cattle, he shall pay a fine.",
+"original": "If a man believe in a stone for his healing or the healing of his cattle, he … pay a life-ring-garth fine.",
+"source": "origines-islandicae"
+},
+{
+"at": "followers/pale-horse/line",
+"text": "The grey horse hangs drooping over his lord lying dead.",
+"original": "the grey horse hangs drooping O'er his lord lying dead",
+"source": "1152"
+},
+{
+"at": "strangers/STRANGERS/letter-writer/line",
+"text": "Then he took her hand with the pen, and caused her to make some sort of signature. What, I cannot remember.",
+"original": "Then Laurence Calot took her hand with the pen and caused her to make some sort of signature, what, I cannot remember.",
+"source": "joan-trial"
+},
+{
+"at": "strangers/STRANGERS/spae-wife/line",
+"text": "“Very well, but in the meantime tell my fortune by my hand.” “Sir, that art is uncertain and deceiving.”",
+"original": "\"Very well,\" says the lieutenant, \"but in the meantime let your honour tell my fortune by my hand.\" \"Sir,\" said old Herzbruder, \"that art is uncertain and deceiving",
+"source": "33858"
+},
+{
+"at": "wanderers/PEOPLE/relic/line",
+"text": "The body was carried away, the street put in order again as it had been before, and the shrine carried on according to custom.",
+"original": "The body was carried away, the street put in order again as it had been before, and the shrine carried on according to custom.",
+"source": "598"
+},
+{
+"at": "strangers/STRANGERS/champion/line",
+"text": "When they wrestled he took no heed to stint his strength, and the others often came home blue and bleeding.",
+"original": "When they wrestled Asmund took no heed to stint his strength, and the sons of Thord often came home blue and bleeding.",
+"source": "saga-kormak"
+},
+{
+"at": "strangers/STRANGERS/herald/line",
+"text": "He told the servants he must speak with her. They answered that she was in bed. He said that he had been sent by the king.",
+"original": "told the servants there that he must speak with her ; to which they made answer that she was than in bed, so that he could not speak with her: whereupon, this William Pykemyle said that he had been sent to her by our Lord the K",
+"source": "memorials-london"
+},
+{
+"at": "gear/lantern/line",
+"text": "“I will sell a good lantern at ten shillings, though it be made of brass.”",
+"original": "I will sell a good lantern at ten shillings [Scots], though it be made of brass",
+"source": "72262"
+},
+{
+"at": "gear/the-standing-wall/line",
+"text": "Then he egged on his men to break the shield wall that was shut round the other, and they did so.",
+"original": "Then he egged on his men to break the shield wall that was shut round Beorn, and they did so.",
+"source": "saga-faroe"
+},
+{
+"at": "days/DAYS/bark-bread/line",
+"text": "Some fed on moss, snails, pine bark, lime bark, elm leaves, and whatever each could think of.",
+"original": "Some fed on moss, snails, pine-bark, lime-bark, lime and elm-tree leaves, and whatever each could think of.",
+"source": "novgorod"
+},
+{
+"at": "gear/hemlock-vial/line",
+"text": "A stoup of poisoned ale was prepared and set aside, but was nearly all lost by a leak in the vessel.",
+"original": "A stoup of poisoned ale was prepared and set aside, but was nearly all lost by a leak in the vessel",
+"source": "73694"
+},
+{
+"at": "keepers/KEEPERS/quack/line",
+"text": "For colic, a live duck, frog, or sucking dog applied to the part draws all the evil to itself, and dies.",
+"original": "for colic a live duck, frog, or sucking-dog applied to the part, ‘draweth all the evil to itself, and dieth.’",
+"source": "72262"
+}
+]

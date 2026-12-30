@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Loads the works of sources.json as plain text into raw/ (about 65 MB; not in the repository). Works from Project Gutenberg come from its mirror for programs.
+A work without a text address is a scan that was cut to its English half by hand (`url` leads to it): it is not loaded here. What a line takes from it stands beside the line as `original`.
   python3 -I fetch.py"""
 import json, os, subprocess, time
 H = os.path.dirname(os.path.abspath(__file__)); os.makedirs(os.path.join(H, 'raw'), exist_ok=True); got = miss = 0

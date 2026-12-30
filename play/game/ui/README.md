@@ -121,6 +121,17 @@ thing one would come for is open at once, and a click, the arrow keys, or a numb
 - **`signs.js`** draws the signs: gilt figures on dark enamel, for sizes from 40 pixels up. `Signs.html(kind, size)`. In a line of text the plain symbols of the kit stay (`Kit.icon`).
 - Tidings are the first thing shown and lie behind the button at the foot. The drafts and the choices: `design/place/`.
 
+#### What happens on the road: the panel at the right (run-view.js, `beside`)
+
+An event on the map, and what comes of a choice, stand in the panel at the right, exactly over the map's own (`.rv.onmap.beside`). The map and the strip stay in sight. No sheet lies over the map.
+
+- From the top: the picture as wide as the panel, with the title over its foot; two or three sentences; the choices under one another. Then, in the same panel, what came of the choice, with **Go on** at the foot.
+- What a choice asks and gives is written in lines there: the symbol, how much, of what. A chance (`65 in 100`), a test, and `If you win` stand before what they bring. Only a card you are handed, a piece, or a person keeps its picture. Cards you will choose from are named, not shown as backs. A requirement stands once, as its badge: the line `Needs …` of the hint is left out.
+- Cards or gear to choose from (`.rv-veil.spread`) lie on the map beside the panel, and the panel does not move.
+- `artFit` makes room where the window is low: first a lower picture (`low`), then tighter lines (`slim`), then no picture (`none`). All 109 events fit without scrolling down to 1366 x 768.
+- A won fight with its spoils, the end of a lord, doors, and everything in the Gauntlet keep their sheet.
+- The menu names the works our borrowed lines are from: **Whose words these are** (`worksSheet`, from `DATA.works`, which `data/build.js` fills from the lines in use).
+
 #### Pictures of places, people and screens (run-view.js)
 
 A painted picture is shown where one exists (`Kit.final(name, key)`), and nothing is put in its place where none does: no empty box, and

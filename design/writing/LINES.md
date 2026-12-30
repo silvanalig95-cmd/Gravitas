@@ -25,8 +25,18 @@ records, letters, chronicles, manuals, and sagas before you look in poetry.
 | `library/find.py` | Finds sentences, talk, or whole passages by a word, over all works or some |
 | `library/places.js` | Lists every text in the game with its place, what the thing does, and our own line |
 | `lines/*.json` | The further lines: `at` (the place), `text`, `original`, `source`. `…` in an original marks words left out |
+| `library/credits.json` | A plainer title and name for some works, as the game's menu shows them (“Whose words these are”). Volumes of one work stand once |
 | `library/check.py` | Proves each line: the original stands in the work, the line is close to it, and it is short enough |
 | `play/game/lines.js` | Deals one line of all for each thing, by the seed of the run |
+
+**Where it stands (30 December):** 1042 lines from 128 works stand in the game: 334 on the player's cards, 242 on enemies and their cards, 237 on gear, people, and places, 229 in events and leads. Each was read
+against the thing it stands on. The library holds 166 works. Left out for good: works whose rights are clear only through a modern translation, and every modern rule book.
+
+**What was struck in the reading, so that it is not proposed again**
+- A line in the place of something the player must know (what a place holds, what a school does, what somebody owes).
+- A scene without the thing a choice speaks of, or with a thing that cannot be there (a window in an open field).
+- One passage in two places. The thing it fits best keeps it.
+- Proverbs that need a second reading, and lines that sound like a promised effect.
 
 **Sources of the first selection** (old works and old translations; Project Gutenberg and the Saga Database offer them as public domain. Checked for the USA only)
 

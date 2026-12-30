@@ -945,8 +945,10 @@ function mount(el, S, opts) {
   function lift() { const d = st.drag, m = /matrix\(([^)]+)\)/.exec(root.getComputedStyle(d.cw).transform || ''), p = m ? m[1].split(',').map(Number) : [1, 0, 0, 1, 0, 0]; d.s = p[0] || 1; d.tx = p[4] || 0; d.ty = p[5] || 0; d.on = true; d.b = gv.getBoundingClientRect();
     K.tip.off = true; gv.classList.add('dragging'); d.slot.classList.add('drag'); d.cw.style.transition = 'none'; d.cw.style.transform = `translate(${d.tx}px, ${d.ty}px) scale(${d.s})`; drop.classList.toggle('cant', !d.can); drop.classList.remove('over');
     drop.children[0].textContent = `Let go here to play ${d.name}`; drop.children[1].textContent = `${d.name} cannot be played now`; }
+  // Let go here, the card is played. x, y: the place on the screen's own scale; dy: how far it was carried, up is less than 0
+  const onField = (x, y, dy) => y < L.htop + 24 && y > 0 && x > 0 && x < L.W && dy < -44;
   function moveDrag() { const d = st.drag; if (!d) return; d.raf = 0; const dx = (d.x - d.x0) / L.z, dy = (d.y - d.y0) / L.z; d.cw.style.transform = `translate(${d.tx + dx}px, ${d.ty + dy}px) scale(${d.s})`;
-    const y = (d.y - d.b.top) / L.z, x = (d.x - d.b.left) / L.z, over = y < L.htop + 24 && y > 0 && x > 0 && x < L.W && dy < -44; if (over !== d.over) { d.over = over; drop.classList.toggle('over', over); } }
+    const y = (d.y - d.b.top) / L.z, x = (d.x - d.b.left) / L.z, over = onField(x, y, dy); if (over !== d.over) { d.over = over; drop.classList.toggle('over', over); } }
   const onMove = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; d.x = e.clientX; d.y = e.clientY; if (!d.on) { if (Math.hypot(d.x - d.x0, d.y - d.y0) < 7) return; lift(); } e.preventDefault(); if (!d.raf) d.raf = root.requestAnimationFrame(moveDrag); };
   const onUp = e => { const d = st.drag; if (!d || e.pointerId !== d.id) return; if (d.on) { if (d.raf) { root.cancelAnimationFrame(d.raf); moveDrag(); } st.dragged = now(); } endDrag(d.on && d.over); if (d.tap && !d.on) { st.swallow = now(); playCard(d.uid); } };
   const onCancel = e => { const d = st.drag; if (d && e.pointerId === d.id) endDrag(false); };
@@ -963,8 +965,9 @@ function mount(el, S, opts) {
   // ends. While the enemy plays it only skips, so that no round ends by accident. The click that belongs to the press does nothing else. The
   // second press of a double click only skips as well: the card beside the one just played has slid under the pointer by then.
   const own = () => !gv.classList.contains('turning') && !S.fight.done;
+  // A quick hand has let go again before the flight was over: that was a click, or a card thrown onto the field, and both play the card.
   function press(e, uid) { let up = null; const seen = v => { if (v.pointerId === e.pointerId) { up = v; root.removeEventListener('pointerup', seen, true); } }; root.addEventListener('pointerup', seen, true);
-    st.next = () => { root.removeEventListener('pointerup', seen, true); if (up) { if (Math.hypot(up.clientX - e.clientX, up.clientY - e.clientY) < 12) playCard(uid); return; } const s = slotOf(uid); if (s) { startDrag(e, s); if (st.drag) st.drag.tap = true; } }; }
+    st.next = () => { root.removeEventListener('pointerup', seen, true); if (up) { const b = gv.getBoundingClientRect(); if (Math.hypot(up.clientX - e.clientX, up.clientY - e.clientY) < 12 || onField((up.clientX - b.left) / L.z, (up.clientY - b.top) / L.z, (up.clientY - e.clientY) / L.z)) playCard(uid); return; } const s = slotOf(uid); if (s) { startDrag(e, s); if (st.drag) st.drag.tap = true; } }; }
   const onDown = e => { if (st.paused) return; const was = st.down, twice = was && now() - was.t < 320 && Math.hypot(e.clientX - was.x, e.clientY - was.y) < 10; st.down = { t: now(), x: e.clientX, y: e.clientY };
     if (st.busy && st.run) { st.swallow = now(); st.next = null; if (own() && !twice && e.button === 0) { const s = e.target.closest('.slot'), d = e.target.closest('[data-do]'), what = d && !d.disabled && d.dataset.do; if (s) press(e, +s.dataset.uid); else if (what) st.next = () => act(what); }
       st.run.stop(); e.preventDefault(); e.stopPropagation(); return; } st.swallow = 0;

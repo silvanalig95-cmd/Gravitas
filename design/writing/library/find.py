@@ -11,7 +11,7 @@ Every hit is printed as [work:place], so that the original can be looked up agai
 """
 import argparse, glob, json, os, random, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW = [d for d in (os.environ.get('GRAVITAS_LIBRARY'), os.path.join(HERE, 'raw'), '/tmp/claude-0/s/798157045424/scratchpad/texts/lib', '/tmp/claude-0/s/798157045424/scratchpad/texts/more') if d and os.path.isdir(d)]
+RAW = [d for d in (os.environ.get('GRAVITAS_LIBRARY'), os.path.join(HERE, 'raw')) if d and os.path.isdir(d)]
 a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 a.add_argument('word', nargs='?'); a.add_argument('--work'); a.add_argument('--talk', action='store_true'); a.add_argument('--min', type=int, default=4); a.add_argument('--max', type=int, default=22)
 a.add_argument('--n', type=int, default=30); a.add_argument('--seed', type=int, default=1); a.add_argument('--passage', type=int); a.add_argument('--at'); a.add_argument('--and', dest='also')
