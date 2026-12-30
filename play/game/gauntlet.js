@@ -223,7 +223,8 @@ function atMarket(S) { const out = []; for (const T of Run.company.things(S)) if
 
 // ---- what the road brings ----
 // a fight an event leads to: 'local' is an enemy of the place, and the enemy plays as many cards more as any other in this stretch
-const fought = (e, foe, S) => { const id = e[1] === 'local' ? foe : e[1], o = e[2] || {}, x = Fight.FOES[id] ? extra(S, id, 'fight') : null; return ['fight', id, x ? Object.assign({}, o, { terms: withTerms(x, o.terms) }) : e[2]]; };
+const comes = (S, of, foe) => { const n = S.g.n, l = (of || []).filter(id => Fight.FOES[id] && stands(id, S.g.grade)), easy = l.filter(id => stage(id) <= (n > 1 ? 4 : 2)); return l.length ? pick(dice(S.g.seed, `of ${n} ${l.join()}`), easy.length ? easy : l) : foe; };   // `of`: who can come, where the event says so
+const fought = (e, foe, S) => { const { of, ...o } = e[2] || {}, id = e[1] === 'local' ? comes(S, of, foe) : e[1], x = Fight.FOES[id] ? extra(S, id, 'fight') : null; return ['fight', id, x ? Object.assign({}, o, { terms: withTerms(x, o.terms) }) : e[2] ? o : e[2]]; };
 const named = (fx, foe, S) => (fx || []).map(e => e[0] === 'fight' ? fought(e, foe, S) : e[0] === 'chance' ? [e[0], e[1], named(e[2], foe, S), named(e[3], foe, S)] : e[0] === 'test' ? [e[0], e[1], e[2], named(e[3], foe, S), named(e[4], foe, S)] : e[0] === 'pick' ? [e[0], e[1].map(o => Object.assign({}, o, { fx: named(o.fx, foe, S) }))].concat(e.slice(2)) : e);
 function roadSheet(S, s) { const evs = s.ids.map(id => D.events.find(e => e.id === id)).filter(Boolean); if (!evs.length) return false;
   if (s.k === 'doors') return Run.open(S, { doors: evs.map(e => Run.dealDoor(S, e)).filter(Boolean).map(d => Object.assign(d, { fx: named(d.fx, s.local, S) })), title: S.g.name, leave: true, reveal: !!(S.me.kit || {}).doors });
@@ -258,6 +259,6 @@ function strip(S) { const G = S.g, next = G.steps.findIndex((s, i) => i >= Math.
   return { n: G.n, kind: G.kind, place: D.places[G.kind].name, name: G.name, at: G.at, level: level(S), jobs: (G.jobs || []).map(jobWords), steps: G.steps.map((s, i) => { const veil = s.road && i > G.at, w = STEP_WORDS[veil ? 'road' : s.k], known = isFight(s) && (s.k === 'lord' || i === next || i <= G.at), E = known ? Fight.FOES[s.foe] : null;
     return { k: veil ? 'road' : s.k, sort: !veil && s.k === 'stall' ? sortOf(s.services[0]) : null, state: i < G.at ? 'done' : i === G.at ? 'now' : 'next', what: w[0], title: E ? s.called || E.name : w[0], text: known && s.k === 'fight' ? null : w[1], foe: E ? s.foe : null, lvl: E && i >= G.at ? grown(S) + RULES.up[s.k] : null, cards: E && i >= G.at ? cardsText(cardsOf(S, s.foe, s.k)) : null }; }) }; }
 
-const api = { RULES, ORDERS, KIN, newRun, step, strip, level, points, idle, pools, foesOfEvent, isFight, dealStretch, extra, cardsOf, cardsText, JOBS, NIGHTS, makeJob, paysOf };
+const api = { named, RULES, ORDERS, KIN, newRun, step, strip, level, points, idle, pools, foesOfEvent, isFight, dealStretch, extra, cardsOf, cardsText, JOBS, NIGHTS, makeJob, paysOf };
 if (node) module.exports = api; else root.Gauntlet = api;
 })(typeof self !== 'undefined' ? self : this);

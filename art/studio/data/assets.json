@@ -2056,7 +2056,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Each time the enemy plays Fever’s Strength the enemy loses Health without your doing: 2, and 2 more for each round gone by. The Fever Passes On gives you The Pox for this fight if your attacks take Health from the enemy in that round.",
+    "habit": "Each time the enemy plays Fever’s Strength the enemy loses Health without your doing: 2, and 2 more for each round gone by. The fever alone never breaks or kills the enemy. The Fever Passes On gives you The Pox for this fight if your attacks take Health from the enemy in that round.",
     "where": [],
     "cards": []
    }
@@ -18170,7 +18170,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "The enemy loses 2 Health, and 2 more for each round gone by. Deals 10.",
+    "does": "Deals 10. The enemy loses 2 Health, and 2 more for each round gone by.",
     "flavour": "He is stronger than he has ever been. It will not last the week.",
     "playedBy": [
      "enemy/fevered"

@@ -949,7 +949,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 > Marvane shut its gate on the land side. He was on the wrong side of it.
 
-**Habit.** Each time the enemy plays Fever’s Strength the enemy loses Health without your doing: 2, and 2 more for each round gone by. The Fever Passes On gives you The Pox for this fight if your attacks take Health from the enemy in that round.
+**Habit.** Each time the enemy plays Fever’s Strength the enemy loses Health without your doing: 2, and 2 more for each round gone by. The fever alone never breaks or kills the enemy. The Fever Passes On gives you The Pox for this fight if your attacks take Health from the enemy in that round.
 
 **Twist.** You can leave part of the work to the fever. Attack in the rounds of Fever’s Strength and hold back in the rounds of The Fever Passes On, or take The Pox and end the fight sooner.
 
@@ -963,7 +963,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Cudgel, Brace. **Its attacks** deal more or less by: 0 from level 0, 1 from level 2, -4 from level 5.
 
-- **Fever’s Strength** (attack): The enemy loses 2 Health, and 2 more for each round gone by. Deals 10.
+- **Fever’s Strength** (attack): Deals 10. The enemy loses 2 Health, and 2 more for each round gone by.
 
 **Signature: Fever’s Strength.** Trophy: **Fever’s Strength** (attack, 1 Effort, uncommon). Lose 3 Health. Deal 14. *Upgraded:* Lose 3 Health. Deal 18. *Fits:* The Penitent, and anyone else who pays in blood and is paid for it.
 
@@ -5098,7 +5098,7 @@ Every signature beside the card the player can take from it. 185 trophies: 30 un
 | The Boar | **The Wounded Charge**: Deals 13. | **The Wounded Charge** `t_woundedcharge` | 1 | uncommon | Deal 7. If you are at half your Health or less, deal 13 instead. | Deal 9. If you are at half your Health or less, deal 16 instead. |
 | The Carrion Birds | **Eyes First**: Deals 4. If you have no Guard left after this attack, you are **Crowded** (next round you draw 1 card fewer). | **Eyes First** `t_eyes` | 1 | uncommon | Deal 4. The enemy is Weakened this round. | Deal 6. The enemy is Weakened this round and next round. |
 | The Ice-Bound | **The Cold Gets In**: **Reads you**. Deals 2. You lose 2 Health for each card still in your hand at the end of the round (up to 6). Guard does not block this loss. | **The Cold Gets In** `t_coldgetsin` | 1 | rare | Deal 3, and 2 more for each other card in your hand (up to 10 more). | Deal 4, and 3 more for each other card in your hand (up to 12 more). |
-| The Fevered Man | **Fever’s Strength**: The enemy loses 2 Health, and 2 more for each round gone by. Deals 10. | **Fever’s Strength** `t_feverstrength` | 1 | uncommon | Lose 3 Health. Deal 14. | Lose 3 Health. Deal 18. |
+| The Fevered Man | **Fever’s Strength**: Deals 10. The enemy loses 2 Health, and 2 more for each round gone by. | **Fever’s Strength** `t_feverstrength` | 1 | uncommon | Lose 3 Health. Deal 14. | Lose 3 Health. Deal 18. |
 | The Sin-Eater | **I Take It on Me**: **Reads you**. Deals 5, and 3 more for each **Burden** in your hand at the end of the round (up to 9 more). The enemy heals 2 Health for each of those Burdens (up to 6). | **I Take It on Me** `t_takeiton` | 1 | rare | Deal 5, and 4 more for each Burden in your hand (up to 12 more). | Deal 7, and 5 more for each Burden in your hand (up to 15 more). |
 | The Kinsman | **For My Brother**: Deals 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that broke in this run counts as 1 fewer. | **For My Brother** `t_formybrother` | 1 | rare | Deal 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that broke in this run counts as 1 fewer. | Deal 8, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that broke in this run counts as 1 fewer. |
 | The Canon’s Man | **Asked Again**: **Reads you**. Deals 7. If you attack in this round or in the round before, but not in both, the enemy deals 14 instead and a **Doubt** is added to your discard pile for this fight. | **Asked Again** `t_askedagain` | 1 | uncommon | Deal 6. If you have already attacked this round, deal 11 instead. | Deal 8. If you have already attacked this round, deal 14 instead. |

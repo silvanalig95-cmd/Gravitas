@@ -28,7 +28,7 @@ const has = (K, t) => (K.traits || []).includes(t);
 // Card text carries its own numbers: {a7} is an attack's 7 and shows what it is worth now. a attack, g guard, h hex, c companion, f fear.
 // A card has two voices. `text` is written for the one who plays it ("Deal {a7}."); a card an enemy can play as well carries `foeText`,
 // written from the player's seat ("Deals {a7}."). An enemy's own card has only `text`, and that is already written from the player's seat.
-const NUMBER = /\{([aghcf])(\d+)\}/g, PRINTS = { hit: 'a', guard: 'g', guardNext: 'g', hex: 'h', fear: 'f', heal: 'c', cut: 'n', edge: 'n', once: 'n', bleed: 'n', draw: 'n', lose: 'n' };   // n: a plain number, to which the character adds nothing
+const NUMBER = /\{([aghcf])(\d+)\}/g, PRINTS = { hit: 'a', guard: 'g', guardNext: 'g', hex: 'h', fear: 'f', heal: 'c', cut: 'n', edge: 'n', once: 'n', bleed: 'n', draw: 'n', lose: 'n', pay: 'n' };   // n: a plain number, to which the character adds nothing
 const voice = (K, who) => (who === 'foe' && K.foeText) || K.text || '';
 const FORKS = new Set(['if', 'chance', 'steel']);   // effects with two halves: what happens, and what happens otherwise
 // the numbers of a card that grow, found by the number printed for them: {g6} on a card whose Guard is [6, 'litany', 2] stands for that growing number
@@ -48,7 +48,8 @@ function worth(S, who, c, K, k, n, g) { const F = S && S.fight && S.fight.turn ?
 function parts(card, S, who) { who = who || 'me'; const c = typeof card === 'string' ? { id: card } : card, K = def(c), G = grows(K), out = [];
   voice(K, who).replace(NUMBER, (_, k, n) => { out.push(worth(S, who, c, K, k, +n, G[k + n])); return ''; }); return out; }
 function now(card, S, who) { who = who || 'me'; const c = typeof card === 'string' ? { id: card } : card, K = def(c), G = grows(K); if (!(S && S.fight && S.fight.turn)) return [];
-  return Object.keys(G).map(key => worth(S, who, c, K, key[0], +key.slice(1), G[key])); }
+  const paid = (K.fx || []).filter(e => e[0] === 'pay' && Array.isArray(e[1])).map(e => 'n' + e[1][0]);   // Health the card costs whoever plays it
+  return Object.keys(G).map(key => Object.assign(worth(S, who, c, K, key[0], +key.slice(1), G[key]), paid.includes(key) ? { price: true } : null)).map(x => { const most = x.price && who === 'foe' ? canPay(S.fight.foe) : null; if (most == null || x.value <= most) return x; x.parts = (x.parts || []).concat([{ from: 'spares', n: most - x.value }]); x.value = most; return x; }); }
 // The words of a card with its numbers as they stand now. [9+] is higher and [5-] lower than the mark: for your card the number printed on it,
 // for an enemy's card what it usually deals at its level (so that only what changed in this fight is marked).
 // A number that grows by a count stays in the words as the rule states it, and the card ends with what it comes to at this moment: "Now: [10+]."
@@ -130,7 +131,9 @@ const OPS = {
   cutFight(S, a, c, n) { S.fight.foe.bonus -= num(S, n, a, c); say(S, 'cut', { n: num(S, n, a, c) }); },
   edge(S, a, c, n) { S.fight.turn.edge += num(S, n, a, c); }, once(S, a, c, n) { S.fight.turn.once += num(S, n, a, c); }, onceNext(S, a, c, n) { S.fight.nx.once += num(S, n, a, c); }, guardOnce(S, a, c, n) { S.fight.turn.guardOnce += num(S, n, a, c); },
   heal(S, a, c, n) { const x = num(S, n, a, c) + (a === 'me' && def(c).type === 'companion' ? mods(S.me).c : 0); if (a === 'me') { const was = S.me.body; S.me.body = Math.min(S.me.max, S.me.body + x); say(S, 'heal', { who: a, n: S.me.body - was }); } else { const f = S.fight.foe, was = f.body; if (S.fight.turn.noHeal) return; f.body = Math.min(f.max, f.body + x); say(S, 'heal', { who: a, n: f.body - was }); } },
-  pay(S, a, c, n) { const got = lose(S, a, num(S, n, a, c), 'price'); if (a === 'me') S.fight.paid = (S.fight.paid || 0) + (got || 0); check(S); },
+  // What an enemy pays in Health for a card of its own never breaks or kills it: it stops 1 above its breaking point (canPay). A loss that your play has decided (a card
+  // that reads you) stands behind a condition in its data and is no price: that one can finish the enemy.
+  pay(S, a, c, n) { let x = num(S, n, a, c); if (a === 'foe' && (def(c).fx || []).some(e => e[0] === 'pay')) x = Math.min(x, canPay(S.fight.foe)); const got = lose(S, a, x, 'price'); if (a === 'me') S.fight.paid = (S.fight.paid || 0) + (got || 0); check(S); },
   draw(S, a, c, n) { draw(S, num(S, n, a, c)); }, effort(S, a, c, n) { S.fight.turn.effort = Math.max(0, S.fight.turn.effort + num(S, n, a, c)); say(S, 'effort', { n: num(S, n, a, c) }); },
   effortNext(S, a, c, n) { S.fight.nx.effort += n; }, drawNext(S, a, c, n) { S.fight.nx.draw += n; }, guardNext(S, a, c, n) { const M = mods(S.me); S.fight.nx.guard += num(S, n, a, c) + (def(c).type === 'companion' ? M.c : M.g); },
   breakGuard(S, a, c, n) { const T = side(S, other(a)), x = Math.min(T.guard, n == null ? T.guard : n); T.guard -= x; say(S, 'broken', { who: other(a), n: x }); },
@@ -215,6 +218,7 @@ function putBack(f) { f.discard.push(...f.shown.filter(c => !c.forced).map(c => 
 // ---- the ends of a fight ----
 // An enemy that can break gives up when it stands at its breaking point or below: its own number and your Fear on it, never more than half of what it began with.
 // At 0 it is slain. So an enemy that breaks is slain only by a loss that takes it from above the breaking point to 0 at once.
+const canPay = f => Math.max(0, f.body - breaksAt(f) - 1);   // the most Health an enemy pays for a card of its own
 function breaksAt(f) { return f.breakAt > 0 && !f.stands ? Math.floor(Math.min(f.max / 2, f.breakAt + f.fear)) : 0; }
 function fallen(f) { if (f.body <= 0) return 'slain'; return f.body <= breaksAt(f) ? 'broke' : null; }
 // An enemy at or below its breaking point breaks when the round is ended, and not before: while it is your turn you may go on playing cards, and an

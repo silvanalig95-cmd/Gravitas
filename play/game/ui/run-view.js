@@ -207,7 +207,7 @@ function start(el, opts) {
   let mapView = null, mapW = null, mapSig = '';
   const onMap = () => !!(S && !S.over && S.map && root.MapView && R.world(S));
   const mapFree = sheet => onMap() && !fight && !ui.moving && (sheet || !ui.sheet) && !ui.fault && !S.modal && !S.pending && !S.fight && !S.map.busy;
-  const sigOf = () => { const M = S.map, m = S.me; let k = 0; for (const id in M.seen) k += M.seen[id]; return [M.at, M.day, k, M.dealt, Object.keys(M.done).length, M.lords, m.body, m.max, m.nerve, m.coin, S.carry.noHeal ? 1 : 0, S.modal ? 1 : 0, (M.errands || []).map(e => e.id + (e.found ? '+' : '')).join('/'), JSON.stringify(M.favour || {}), ui.promise, planMode(), ui.pick, ui.peek].join(); };
+  const sigOf = () => { const M = S.map, m = S.me; let k = 0; for (const id in M.seen) k += M.seen[id]; return [M.at, M.day, k, M.dealt, Object.keys(M.done).length, M.lords, m.body, m.max, m.nerve, m.coin, S.carry.noHeal ? 1 : 0, S.modal ? 1 : 0, (M.errands || []).map(e => e.id + (e.found ? '+' : '')).join('/'), JSON.stringify(M.favour || {}), M.order ? M.order.to + (M.order.calm ? 'c' : '') : '', ui.promise, planMode(), ui.pick, ui.peek].join(); };
   function showMap() { const W = R.world(S), fast = !!opts.fast;
     if (!mapView || mapW !== W) { dropMap(); mapW = W; mapEl.style.display = ''; const A2 = W.fake && root.MapFake ? root.MapFake : root.World || {};
       mapView = root.MapView.mount(mapEl, { W, at: S.map.at, biomes: A2.BIOMES, sea: A2.SEA, grades: R.D.land.GRADE_TEXT.map(t => t.replace(/^\w+ land\. /, '')), know: s => S && S.map ? R.know(S, s.id) : 0, describe, status, errands: marks, cover: () => { const b = rv.querySelector('.rv-strip'), m = mapEl.getBoundingClientRect(), c = b && b.getBoundingClientRect(); return c ? [c.right - m.left, c.bottom - m.top] : null; }, onTravel, pick: planPick, onCamp: () => { if (mapFree() && !R.campOff(S)) act('camp'); } }); mapSig = sigOf(); }
@@ -844,7 +844,7 @@ function start(el, opts) {
     // M takes the next manner that can be taken, for the way that is chosen. Enter leaves the road where that is the only way there. Escape leaves the two sheets
     root.addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return; const done = () => { e.stopImmediatePropagation(); e.preventDefault(); }, X = S.modal;
       if (X) { if (e.key === 'Escape' && !X.near && (X.kind === 'hunt' || X.kind === 'lead')) { done(); act('next'); } return; } const s = mapFree() && mapView && mapView.selected; if (!s) return;
-      if (e.key === 'm' || e.key === 'M') { const l = R.manners(S, s.id).filter(x => !x.off), i = l.findIndex(x => x.id === (R.manner(S, s.id) || 'off')); if (l.length > 1) { done(); how(s.id, l[(i + 1) % l.length].id); } } else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { const l = R.manners(S, s.id); if (l.length && l[0].id === 'off' && !l[0].off) { done(); act('offroad:' + s.id); } } }, true);
+      if (e.key === 'm' || e.key === 'M') { const l = R.manners(S, s.id).filter(x => !x.off), i = l.findIndex(x => x.id === (R.manner(S, s.id) || 'off')); if (l.length > 1) { done(); how(s.id, l[(i + 1) % l.length].id); } } else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { const l = R.manners(S, s.id); if (l.length && l[0].id === 'off' && !l[0].off && !(R.roads && (R.roads(S, s.id) || {}).quick)) { done(); act('offroad:' + s.id); } } }, true);
     render();
   }
   // ==================================================================================================================================================
@@ -868,6 +868,29 @@ function start(el, opts) {
   }
   // ==================================================================================================================================================
   // end of THE REALMS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // TRAVEL ORDERS (added block). A place further along the roads: chosen on the map, walked to stop by stop (play/game/orders.js). What they look like is in ui/orders-view.js.
+  // Laid over the dress of the panel, the ink of the map, showMap() and act(). Every leg is one onTravel(), so what waits at a stop is laid before the player as ever. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.OrdersView && R.roads) { const OV = root.OrdersView.make({ R, S: () => S, esc, kindOf: s => { const d = describe(s) || {}; return d.title || d.kind || 'A place'; } }), here = () => !!(S && S.map && onMap()), busyKey = e => e.repeat || e.ctrlKey || e.metaKey || e.altKey || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '');
+    const lay = () => { const m = mapEl.querySelector('.mv-map'); if (!m) return; let d = m.querySelector('.or-hold'); if (!d) { d = doc.createElement('div'); d.className = 'or-hold'; m.appendChild(d); } const h = here() && !S.modal && !S.pending && !S.map.busy ? OV.plate() : ''; if (d.dataset.h !== h) { d.dataset.h = h; d.innerHTML = h; } };
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.ordersInk) { const ink0 = mapView.ink, dress0 = mapView.dress; mapView.ordersInk = true; mapView.ink = env => { ink0(env); if (here() && !planMode()) OV.ink(env, mapView.selected); }; mapView.dress = (side, s) => { dress0(side, s); if (here()) OV.dress(side, s, !!(mapView.selected && mapView.selected.id === s.id)); }; mapView.onFar = s => { if (mapFree()) act('order:' + s.id); }; mapView.refresh(); } lay(); }; }
+    { const act0 = act; act = d => { const [k, a, b] = String(d).split(':'); if (k !== 'order') return act0(d); if (!here() || !mapFree(true)) return; ui.sheet = null; K.tip.hide(); if (a === 'end') { if (R.dropOrder(S)) { store.save(S); mapView.refresh(); lay(); } return; }
+        if (a !== 'on' && !R.setOrder(S, +a, b === 'calm')) return; const o = R.order(S); if (o && o.next) onTravel(R.world(S).sites[o.next.site]); }; }
+    // a promise in the ledger, where its goal is a place on the map: the way there is one button
+    { const item0 = planItem; planItem = (x, mode) => { const h = item0(x, mode), v = x && x.v; if (!h || mode !== 'journal' || x.offer || !here() || v.shown == null || v.shown === S.map.at || ui.giving === v.id || !mapFree(true)) return h; const o = R.order(S), r = R.roads(S, v.shown), w = r && r.quick; if (!w) return h; return h.replace('<div class="pfoot">', () => `<div class="pfoot">${K.btn(`${o && o.to === v.shown ? 'Go on' : 'Go there'} · ${plural(w.days, 'day')}`, { attrs: `data-do="order:${o && o.to === v.shown ? 'on' : v.shown}"` })}`); }; }
+    // Space goes on while an order stands, and Enter sets out for a far place that is chosen. On a sheet that has one button and asks nothing, both press it: so a walk is one key after the other,
+    // and nothing is walked past. A sheet that has only just come does not hear them yet, so that a key pressed for the last one does not close it unread
+    let since = { M: null, t: 0 }; { const plain = render; render = () => { plain(); const M = S && S.modal; if (M !== since.M) since = { M, t: root.performance.now() }; }; }
+    root.addEventListener('keydown', e => { if ((e.key !== ' ' && e.key !== 'Enter') || busyKey(e)) return; const done = () => { e.stopImmediatePropagation(); e.preventDefault(); if (doc.activeElement && doc.activeElement !== doc.body) doc.activeElement.blur(); };
+      if (S.modal) { const l = [...rv.querySelectorAll('.rv-sheet [data-do]')].filter(b => b.tagName === 'BUTTON' && !b.disabled); if (l.length !== 1 || l[0].dataset.do !== 'next' || S.g) return; done(); if (root.performance.now() - since.t > (opts.fast ? 0 : 350)) act('next'); return; }
+      if (!mapFree()) return; if (e.key === ' ') { if (R.order(S)) { done(); act('order:on'); } return; }
+      const s = mapView && mapView.selected; if (s && !(e.target && e.target.closest && e.target.closest('button')) && !R.ways(S).some(w => w.site === s.id) && (R.roads(S, s.id) || {}).quick) { done(); act('order:' + s.id); } }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of TRAVEL ORDERS
   // ==================================================================================================================================================
   // ==================================================================================================================================================
   // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.
