@@ -69,6 +69,73 @@
         "for": "card/cleanstroke"
       }
     },
+    "figure/hero/boundswalker__3867628905": {
+      "file": "figure/hero/boundswalker__3867628905.png",
+      "for": "hero/boundswalker",
+      "name": "The Bounds-Walker",
+      "class": "figure",
+      "size": [
+        768,
+        1152
+      ],
+      "setAside": "2026-12-30T09:34:23Z",
+      "from": "hero/boundswalker",
+      "note": "",
+      "makeCard": false,
+      "makeCardNote": "",
+      "suggestions": [],
+      "record": {
+        "seed": 3867628905,
+        "prompt": "dark_fantasy_illustration A full-length view of a bounds-walker, a spare weathered grey-bearded man, bareheaded, in a long mud-brown wool coat and a short dark green cape, a sheathed longsword at his left hip, a straight ash staff as tall as himself upright in his right hand, its upper half cut with rows of small notches, on a bare ridge beside a rough standing stone where two overgrown hedges meet, with strip fields and a small church tower dim far below under a high pale blue-grey morning sky with long streaks of white cloud. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Dry, exact, and hard to argue with: he knows where every parish ends. Cool clear morning light from the left, on the notched staff. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+        "subject": "a bounds-walker, a spare weathered grey-bearded man, bareheaded, in a long mud-brown wool coat and a short dark green cape, a sheathed longsword at his left hip, a straight ash staff as tall as himself upright in his right hand, its upper half cut with rows of small notches",
+        "setting": "on a bare ridge beside a rough standing stone where two overgrown hedges meet, with strip fields and a small church tower dim far below under a high pale blue-grey morning sky with long streaks of white cloud",
+        "mood": "Dry, exact, and hard to argue with: he knows where every parish ends. Cool clear morning light from the left, on the notched staff.",
+        "model": "flux1-dev",
+        "files": {
+          "unet_name": "flux1-dev.safetensors",
+          "clip_name1": "t5xxl_fp16.safetensors",
+          "clip_name2": "clip_l.safetensors",
+          "vae_name": "ae.safetensors"
+        },
+        "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+        "loraStrength": 0.9,
+        "settings": {
+          "steps": 28,
+          "cfg": 1,
+          "guidance": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple"
+        },
+        "paint": [
+          768,
+          1152
+        ],
+        "for": "hero/boundswalker",
+        "painted": "2026-12-29T12:40:02Z",
+        "keep": [
+          768,
+          1152
+        ],
+        "original": [
+          768,
+          1152
+        ],
+        "whole": false,
+        "cut": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "kept": [
+          0,
+          0,
+          768,
+          1152
+        ],
+        "saved": "png"
+      }
+    },
     "figure/hero/crone__1557812753": {
       "file": "figure/hero/crone__1557812753.png",
       "for": "hero/crone",
@@ -136,6 +203,73 @@
         "saved": "png"
       }
     },
+    "figure/hero/crone__1557812754": {
+      "file": "figure/hero/crone__1557812754.png",
+      "for": "hero/crone",
+      "name": "The Crone",
+      "class": "figure",
+      "size": [
+        768,
+        1152
+      ],
+      "setAside": "2026-12-30T09:34:42Z",
+      "from": "hero/crone",
+      "note": "",
+      "makeCard": false,
+      "makeCardNote": "",
+      "suggestions": [],
+      "record": {
+        "seed": 1557812754,
+        "prompt": "dark_fantasy_illustration A full-length view of an old woman, a small bent crone with a brown deeply lined face and one pale clouded eye, a white linen headcloth tied under her chin, in a dark olive wool gown and a patched shawl, a crooked blackthorn stick in her right hand, standing at the low door of a turf-roofed hut at the edge of a marsh, with reeds and still black water dim behind her under a sour pale yellow evening sky with low mist. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Knowing, sour, and patient: she has seen how this ends. Flat yellow light from the left, and one rushlight burning in the dark doorway. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+        "subject": "an old woman, a small bent crone with a brown deeply lined face and one pale clouded eye, a white linen headcloth tied under her chin, in a dark olive wool gown and a patched shawl, a crooked blackthorn stick in her right hand",
+        "setting": "standing at the low door of a turf-roofed hut at the edge of a marsh, with reeds and still black water dim behind her under a sour pale yellow evening sky with low mist",
+        "mood": "Knowing, sour, and patient: she has seen how this ends. Flat yellow light from the left, and one rushlight burning in the dark doorway.",
+        "model": "flux1-dev",
+        "files": {
+          "unet_name": "flux1-dev.safetensors",
+          "clip_name1": "t5xxl_fp16.safetensors",
+          "clip_name2": "clip_l.safetensors",
+          "vae_name": "ae.safetensors"
+        },
+        "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+        "loraStrength": 0.9,
+        "settings": {
+          "steps": 28,
+          "cfg": 1,
+          "guidance": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple"
+        },
+        "paint": [
+          768,
+          1152
+        ],
+        "for": "hero/crone",
+        "painted": "2026-12-29T08:58:13Z",
+        "keep": [
+          768,
+          1152
+        ],
+        "original": [
+          768,
+          1152
+        ],
+        "whole": false,
+        "cut": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "kept": [
+          0,
+          0,
+          768,
+          1152
+        ],
+        "saved": "png"
+      }
+    },
     "figure/hero/sergeant__2362430825": {
       "file": "figure/hero/sergeant__2362430825.png",
       "for": "hero/sergeant",
@@ -179,6 +313,73 @@
         ],
         "for": "hero/sergeant",
         "painted": "2026-12-29T08:05:39Z",
+        "keep": [
+          768,
+          1152
+        ],
+        "original": [
+          768,
+          1152
+        ],
+        "whole": false,
+        "cut": {
+          "left": 0,
+          "right": 0,
+          "top": 0,
+          "bottom": 0
+        },
+        "kept": [
+          0,
+          0,
+          768,
+          1152
+        ],
+        "saved": "png"
+      }
+    },
+    "figure/hero/stonekeeper__2755885161": {
+      "file": "figure/hero/stonekeeper__2755885161.png",
+      "for": "hero/stonekeeper",
+      "name": "The Stone-Keeper",
+      "class": "figure",
+      "size": [
+        768,
+        1152
+      ],
+      "setAside": "2026-12-30T09:34:57Z",
+      "from": "hero/stonekeeper",
+      "note": "",
+      "makeCard": false,
+      "makeCardNote": "",
+      "suggestions": [],
+      "record": {
+        "seed": 2755885161,
+        "prompt": "dark_fantasy_illustration A full-length view of a stone-keeper, a small upright woman of fifty with a weathered brown face and a long iron-grey braid, in a long undyed grey wool cloak with its hood down and a cord of red wool round her waist, a short knife of black flint held low in her right hand, standing beside a tall thin slab of dark slate, one of a ring of standing stones on a bare hilltop of brown bracken, under a high pale grey morning sky with long bars of cloud. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Patient, plain, and older than she looks: the circle had a keeper before the kingdom had a king. Cool grey morning light on slate and wool. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+        "subject": "a stone-keeper, a small upright woman of fifty with a weathered brown face and a long iron-grey braid, in a long undyed grey wool cloak with its hood down and a cord of red wool round her waist, a short knife of black flint held low in her right hand",
+        "setting": "standing beside a tall thin slab of dark slate, one of a ring of standing stones on a bare hilltop of brown bracken, under a high pale grey morning sky with long bars of cloud",
+        "mood": "Patient, plain, and older than she looks: the circle had a keeper before the kingdom had a king. Cool grey morning light on slate and wool.",
+        "model": "flux1-dev",
+        "files": {
+          "unet_name": "flux1-dev.safetensors",
+          "clip_name1": "t5xxl_fp16.safetensors",
+          "clip_name2": "clip_l.safetensors",
+          "vae_name": "ae.safetensors"
+        },
+        "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+        "loraStrength": 0.9,
+        "settings": {
+          "steps": 28,
+          "cfg": 1,
+          "guidance": 3.5,
+          "sampler_name": "euler",
+          "scheduler": "simple"
+        },
+        "paint": [
+          768,
+          1152
+        ],
+        "for": "hero/stonekeeper",
+        "painted": "2026-12-30T05:41:16Z",
         "keep": [
           768,
           1152
