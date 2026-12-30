@@ -1,193 +1,513 @@
-# Drives: what your character cannot let go of
+# Stories: what your character lives through
 
-> Second version of the proposal in `MISSIONS.md`, after your answer to its pictures. Nothing here is built. *New* marks lore that does not exist yet; every past and every truth of a drive is new as well.
+> Third version. Nothing here is built. In the game a story is called an **Ordeal** ("Your Ordeal", "The next Ordeal"); this file says "story". How it is shown is worked out in `ordeal/`. *New* marks lore that does not exist yet. All numbers are first guesses.
 
-## The idea
+**Short of time?** Sections 1, 2, and 4 are the heart of it.
 
-1. A run is about **one thing that has already happened to your character**. Nobody asks you for anything.
-2. It is there in the first minute, and it **takes something away** that you feel in the rules: a name, a card, a person.
-3. There is **something about it that you do not know**. The answer is drawn anew in each run, out of three, and stands from the first minute. What you find out is always true, and rules answers out.
-4. It has **four chapters**. Each ends in a turn that changes what you believed, not in a payment.
-5. **Somebody with a face wants the opposite.** They walk on the map, meet you more than once, and remember.
-6. It gets worse through **what you do**, never through days gone by. You see it get worse.
-7. It cannot fail. It can end badly, and the story goes on from there.
-8. The end **changes your character for good**.
-9. The next drive grows out of **what happened in this run**, and so on until you die.
-10. To choose a character is to choose the drive. The start screen shows the first sentence of it.
+**Contents:** 1 How a run is built up · 2 The model: one opening, written out · 3 The form for writers · 4 All openings · 5 The pool · 6 Three pool stories in full · 7 The ten voices · 8 What it does to you · 9 What to build first · 10 Risks · 11 Open questions
 
-## The pictures
+---
 
-| | |
+## 1. How a run is built up
+
+**An opening, and then story after story until you die.** There is always exactly one, and it decides where you go and how you play.
+
+| | Opening | Story from the pool |
+|---|---|---|
+| Whose | Belongs to one character. Each has two or three, and you do not know which one you get | Any character, told in their own voice |
+| Length | 2 chapters, 10 to 15 moves on the map | 2 or 3 chapters, 12 to 18 moves |
+| In a run | 1 | 2 in a middling run, about 5 in a very good one |
+
+**What every story has**
+
+1. **It changes your rules at once,** and until it is over. Some stories take something from you, others tempt you with something. Either way, putting it off costs you.
+2. **One question that you cannot answer yet.** The answer is drawn at the beginning, out of three. Everything you find out is true.
+3. **One thing that you can watch getting better or worse.** It changes through what you do, never because days go by.
+4. **Somebody with a face who wants the opposite.**
+5. **A turn** that changes what you believed.
+6. **An end that leaves a mark on you.** A story cannot be failed. It can end badly, and the run goes on from there.
+
+**How the next one comes.** After an end there are two to four quiet moves, to heal and to shop. Then one of three things happens, and never the same one twice in a row:
+
+| | When |
 |---|---|
-| ![](drives/1-how-it-begins.jpg) | ![](drives/5-another-beginning.jpg) |
-| **How a run begins.** One painting, two lines, what was taken, one way in | **Another character, another beginning** |
-| ![](drives/2-on-the-map.jpg) | ![](drives/3-a-turn.jpg) |
-| **On the map.** Who it is about, what is ruled out, and who is ahead of you | **A turn in the middle of a run** |
-| ![](drives/4-in-a-fight.jpg) | |
-| **In a fight.** Two cards have lost their words, and the enemy knows why you came | |
+| **You choose** from two beginnings | After an end that you decided yourself. Always after the opening |
+| **It happens to you** | Always for an inner crisis, because nobody chooses one. Also when war, hunger, or fever reaches the land you are in |
+| **It grows out of the last one** | When somebody was left over who still wants something from you |
+
+**What is drawn:** never two of a kind in a row, and none that came up in your last three runs. A story only comes if this run can fill its parts. Later stories are harder and take more.
+
+**A pair of scales under every story?** I would not do it. "Good deeds left, bad deeds right" would make a girl, six sacks of grain, and a dying brother feel like the same thing. Each story shows its *own* thing instead, in one of four forms (section 3). What I would take over everywhere is the best part of the idea: **every change has a name** ("Annik saw Low Blow, at the bridge"), and you can read the list at any time. The scales themselves are used where a story really has two sides: the wedding in 6.1 and the crisis in 6.3.
 
 ---
 
-## Three drives in full
+## 2. The model: "Who paid?"
 
-### 1. The Deserter: *He said he was you.*
+*An opening for the Sellsword. Quoted text is story. Everything else is what the player is told in plain words.*
 
-*They came at night for the man who ran from the ford. That is you. Your brother got up first.*
+### The beginning
 
-**The tension:** somebody is used up in your place, and you watch.
+> You were paid to kill a man in his sleep, and you did. On your way out you saw a light in the kitchen. His daughter was sitting at the table with her coat on and a packed bag at her feet. She is twelve, and her name is Annik.
+>
+> "You're late," she said. "My father told me that somebody would come and take me to my aunt."
+>
+> You could have explained. You picked up the bag instead.
 
-- **Taken from you: your name.** Your brother Ossan has 20 Health. Each time you gain Renown, somebody asks who he is then, and he loses 2. So this run is played unseen: you leave great deeds undone, or do them and pay with him.
-- **The question: why did he say it?**
-  - *He is dying, and wanted to be of use.*
-  - *He has done worse than you, under his own name.*
-  - *There is no rope on him. You are being led.*
-- **Against you: Mardrek the Thief-Taker.** He is paid for one man, and does not mind which.
-- **Clues.** Wherever they stopped, you may do one thing: ask why (rules an answer out), or send bread after him (he heals 4). Never both.
+**What to do:** Take Annik to her aunt in {Dorvel}, 6 days away.
 
-| Chapter | What happens | The turn |
+**While this story lasts**
+- Annik walks with you. She needs no place among your followers, and nothing can harm her.
+- The first **Foul** card that you play in a fight, Annik learns.
+- Once in each fight, you may let her play one of the cards she has learned. It costs no Effort.
+- If she has learned **3** cards or more at the end, she will not stay with her aunt.
+
+**The question:** Who paid for the murder? *Her father paid for it himself. Her aunt paid. It was the wrong house.* If you know the answer before you arrive, you draw 2 more cards at the start of the last fight.
+
+**Against you:** Yrsa Eel-Knife.
+
+### On the road
+
+*The first and the last of these always come. Two of the three in the middle are drawn.*
+
+**The first night** (when you first rest)
+
+> Annik is not asleep. She wants to know how far it is, whether you have children of your own, and when her father will follow.
+
+| You say | What it does | What follows |
 |---|---|---|
-| The empty cell | A gaol, some days ahead. He was moved last night | The register is signed with your name, in his hand. Below it stand three things you never did |
-| The cart | You catch the cart, and fight for it | Under the sack is a stranger in your brother's coat. *Cut him loose:* he knows the road, and Mardrek knows that you live. *Leave him:* he hangs as you. Your Renown is safe again, and *Guilt* is in your deck |
-| Stranger at your fire | Mardrek sits down and does not draw | *"One man. Pick."* Go in irons yourself, tell him what your brother did, or draw |
-| The block at Dorvel | The Headsman | The answer, below |
+| "He will follow soon." | You recover 3 more Health tonight | "Good," says Annik. She does not ask how soon. |
+| "He is dead." | You learn something about who paid. Annik plays no card in your next 2 fights | *Father:* "He said good night to me twice," says Annik after a while. <br>*Aunt:* "Then the house belongs to me," says Annik after a while. "My aunt will not like that. She always said that it should be hers." <br>*Wrong house:* "But he makes barrels," says Annik after a while. "Who would pay for that?" |
 
-**The end.** *Dying:* he asks you to leave him there. Fight for him, with him as your Ally and the Health he has left, or let it be worth something. *Worse:* he sold the ford, and the crowd is right. Take him anyway, or stand there. *Led:* the block is empty. Ossan stands beside Mardrek, untied, and fights you with the cards you started with.
+*What her answer rules out:* the wrong house, if her father or her aunt paid. Her father, if it was the wrong house.
 
-**What stays.** If he dies as you, you are dead in every register: nobody is sent after you again, and you never gain Renown again. If you get him back, he is a follower with exactly the Health that was left. It never heals.
+**She has your eyes** (when you eat or sleep in a town)
 
-**Badly, and still good:** he dies on the way. Mardrek still has to deliver somebody.
+> The innkeeper will not take any money for the girl's supper. "She has your eyes," the woman says, and she means it kindly. Annik goes on eating and waits to hear what you will say.
 
-### 2. The Sergeant: *One of the three.*
-
-*Ninety slept behind a locked gate. Somebody unlocked it. Four are left, and you are one.*
-
-**The tension:** you do not know who sleeps beside you.
-
-- **Taken from you: trust.** The Straggler, the Camp Follower, and the Levy Spearman are with you from the first minute, with their three cards. It is the strongest start in the game, your Orders live on them, and one of them sold you.
-- **The question: which of the three?** Each has a reason of their own. The Straggler did it for coin. The Spearman did it to go home, and believed that nobody would be hurt. The Camp Follower did it because of an order of yours that shut her man outside.
-- **Against you: Pravel and His Three.** His sixty died behind the same gate (*new*). He wants all three hanged, to be certain. He is not a bad man, and his way is easier.
-- **Clues cost you people.** Each night you say who keeps watch. When the one who did it has the watch, something is wrong in the morning, but not every time. You may search a pack: that is certain. If it was the wrong one, the numbers on their card are 2 lower for good.
-
-| Chapter | What happens | The turn |
+| You | What it does | What follows |
 |---|---|---|
-| The first night | You choose the watch | In the morning the gate key lies in your own pack |
-| The roll | Pravel reads out sixty names at your fire, and asks for three more | He has a witness, and the witness clears one of them. It is the one you suspected |
-| All three came | You hide where the second half of the price is buried, to see who comes | All three do. You may accuse, once. **If you are wrong, nobody tells you** |
-| Ironwall | Dravent's Free Company went in through that gate, unpaid | If the one who did it still walks with you, their card becomes *Turncoat* in round 3 |
+| Thank the innkeeper | You recover 8 Health | "You lie well," Annik tells you on the stairs. She means it kindly too. |
+| Say that she is not yours | Pay 3 coin. Gain 2 Nerve | The innkeeper looks at Annik, then at you, and takes the money after all. |
 
-**The end.** You learn it in the last fight or never. If you hanged the wrong one, you hear it from Dravent, who thought you knew.
+**The fence post** (in a camp, once Annik has learned a card)
 
-**What stays.** *Alone:* one place less for followers, and each who stays is worth more. *Kept:* you knew, and kept them. Their card is the best in your deck, and nobody else will keep watch with them.
+> In the morning your second knife is gone. Annik is behind the barn, practising on a fence post. She holds the knife the way you do. She has even copied the mistake that you make with your thumb.
 
-**Badly, and still good:** you give all three to Pravel in the second chapter. You sleep well. He walks with you now, and he reads your ninety names every morning.
-
-### 3. The Bounds-Walker: *There is no Durth.*
-
-*Eleven houses, a well, your mother. You walked home for the winter. This is where it stood. Nobody you ask has heard the name.* (Durth is *new*.)
-
-**The tension:** you lose yourself, and nobody believes you.
-
-- **Taken from you: Durth, and a little more each night.** When you rest, one card in your deck loses its words. It still does what it did. **You, the player, have to remember what that was.** Each trace of Durth gives the words back to one card. After a chapter, a card without words may be gone.
-- **The question: where did it go?**
-  - *It was pledged.* The King Under the Hill called in a debt, and took all of it, the name too.
-  - *You moved the stone.* Forty coin, one boundary, one night. What lies outside every parish is nowhere. Your staff has a notch more than you have walked.
-  - *It was never yours.* The Ferryman took a memory from you as his fare, and gave you another man's.
-- **Against you: Lamidor the Helpful.** He has found you another village. It is a nice one, and they are expecting you. Each time you let him help, all your cards have words again, some of them better than before, and one clue is gone for good. He means it kindly.
-
-| Chapter | What happens | The turn |
+| You | What it does | What follows |
 |---|---|---|
-| The next door | You ask, and are laughed at | One old woman remembers Durth, every house of it. She does not remember you |
-| A nicer one | Lamidor brings you to a door with your name on it. There is supper | You know the room. *Stay the night* or go |
-| The stone | You find the last boundary of Durth | There are marks of your staff in it. You have stood here before |
-| Home | Chalk Barrow, the stone, or Yew Sound | The answer, below |
+| Show her how it is done | Choose a Foul card in your deck. Annik learns it | She listens to every word. By the next morning she no longer makes the mistake. You still do. |
+| Take the knife away | Annik forgets one card. You choose which | She hands it over at once. In the evening you notice that she has kept the sheath. |
 
-**The end.** *Pledged:* it comes back for something of equal worth, such as another village, one you have slept in. *Moved:* put the stone back. Another village lies there now. *Never yours:* the man it belongs to is alive, and has been looking for it for years.
+**The first half of the money** (in a town with a market)
 
-**What stays.** Durth is on the map for the rest of the run: a bed that costs nothing, among people who do not know you. Or you keep the village in your head: no card of yours can be taken from you again, by anybody.
+> You were given half of your pay before the murder and promised the rest afterwards. You never asked who was paying. The money-changer in the market could tell you where these coins have been.
 
-**Badly, and still good:** you accept the nicer one. The run goes on with a better deck, a house, a wife, and one card that never gets its words back.
+| You | What it does | What follows |
+|---|---|---|
+| Show her the coins | Pay 4 coin. You learn something about who paid | *Father:* "This is small change," says the money-changer. "Somebody has been putting it aside for years." <br>*Aunt:* "These are new," says the money-changer. "They were struck in {Dorvel}, not a month ago." <br>*Wrong house:* "A clerk has counted these," says the money-changer. "Every tenth coin is marked. Only merchants do that." |
+| Put them away again | Nothing | |
+
+*What the coins rule out:* her aunt, if her father paid or if it was the wrong house. Her father, if her aunt paid.
+
+**The bridge** (halfway)
+
+> Yrsa Eel-Knife is sitting on the rail of the bridge, eating an apple. "Somebody offers thirty coin for that girl," she says. "I would sooner share it with you than fight you for it." Annik is looking at Yrsa's knives.
+
+| You | What it does | What follows |
+|---|---|---|
+| Refuse | Fight Yrsa Eel-Knife | |
+| Ask her who hired you | Pay 10 coin. You learn who paid. The last fight is 1 level harder | "They asked me first," says Yrsa, "but I was too expensive." Then she tells you who it was. You can hear her laughing until you are over the hill. |
+| Hand Annik over | Gain 15 coin. The story ends: *The money is correct* | |
+
+### The turn, at her aunt's house
+
+**If her father paid**
+
+> Annik's aunt cuts open the lining of the girl's coat and takes out a letter. It is addressed to whoever brings her.
+>
+> Annik's father was in debt, it says, and when a man dies, his children owe what he owed. Only if he is murdered does the debt die with him. So he saved up and hired you for himself. Would you please tell a judge that you did it? "I am sorry about the stairs," he adds. "They creak."
+>
+> Annik has been reading over her aunt's arm. "They do," she says.
+
+- **Tell the judge.** Go to {Vindar}, 3 days away, and win the fight at the court. Annik owes nothing. From then on you are hunted for murder.
+- **Pay what he owed.** Pay 40 coin. Annik owes nothing, and nobody learns what you did.
+- **Hand Annik over to the lender.** Gain 30 coin. The story ends: *The money is correct*.
+
+**If her aunt paid**
+
+> Annik's aunt opens the door and kisses the girl on the forehead. Then she fetches a purse and holds it out to you. "The other half, as agreed," she says. "You did not have to bring the child."
+>
+> So it was her. Half of the money before the murder, the other half afterwards: that was the agreement, and you never asked with whom. Annik looks at the purse, and then at you.
+>
+> "How much was it?" she asks.
+
+- **Take Annik away from here.** Win the fight against her aunt's guards. Then bring Annik to the sisters at {Candle Abbey}, 3 days away.
+- **Give the first half back.** Pay 25 coin. The guards let you go. Then bring Annik to the sisters at {Candle Abbey}, 3 days away.
+- **Take the other half.** Gain 30 coin. The story ends: *The money is correct*.
+
+**If it was the wrong house**
+
+> Annik's aunt is not at home, so you wait in the tavern across the street. A merchant sits down at your table and wants his money back. He paid you to kill the man in the yellow house, he says, and this morning that man wished him a good day.
+>
+> You remember a yellow house. You also remember that the sun was going down. Annik has stopped eating.
+>
+> "Ours is white," she says.
+
+- **Refuse.** Win the fight against the merchant's guards.
+- **Give the money back.** Pay 25 coin. The merchant leaves.
+- **Kill the right man this time.** Go to the yellow house, 3 days away, and win the fight there. Gain 30 coin. Annik learns 2 Foul cards of your choice.
+
+### The last fight
+
+*If Annik has learned 3 cards or more, she may play 2 in this fight.*
+
+| Where | Against | What the enemy says at the start |
+|---|---|---|
+| The court | The Lord's Champion | "I am told that you are innocent. I am here to prove it." |
+| Her aunt's hall | The Men-at-Arms | "Not on the carpet, please. She was very clear about the carpet." |
+| The tavern | The Halberdiers | "He paid for one dead man. By now he will take any." |
+| The yellow house | The Duellist | "You are the second one this month. The first went to the wrong house." |
+
+Before the fight at the court:
+
+> You tell the judge that you murdered Annik's father. The lender's notary stands up and says that you are lying to help the girl. When two people contradict each other in this court, the law lets them fight it out. You will have to win, or nobody will believe that you are a murderer.
+
+### How it ends
+
+**A closed door** (Annik has learned fewer than 3 cards)
+
+> Annik walks with you as far as the gate. "I was awake that night," she says. "I heard you come up the stairs, and I heard you go down again. I thought that if I went with you, I would find out why."
+>
+> She waits, in case you want to say something.
+>
+> "It was not a good reason," she says then, and goes back inside.
+
+*What it changes:* You lose the trait **For Hire** and its card *Earn It*. You get *Owed Nothing* instead: deal 9 damage, or 17 if you have less than 10 coin.
+
+**You're late** (Annik has learned 3 cards or more)
+
+> You leave before it is light, so that nobody has to say goodbye. Annik is sitting on the wall outside the last house. She has her coat on and a packed bag at her feet.
+>
+> "You're late," she says.
+
+*What it changes:* Annik is your follower and takes one of your places. In each fight you may let her play 2 of her cards for no Effort. She goes on learning.
+
+**The money is correct** (you handed her over)
+
+> The money is correct. You count it twice, because that gives you something to look at. Annik does not cry, and she does not call after you. She stands at the door and watches how you walk, as if she wanted to be sure of knowing it again.
+
+*What it changes:* *Earn It* now deals up to 12 more damage for your coin instead of 6. **Guilt** goes into your deck, and nothing removes it. Annik keeps every card that she has learned, and **she comes back in this run, as an enemy who plays them.**
+
+### Why this one works
+
+The strongest cards of the Sellsword are the ones that ruin the girl. Nobody has to say so, because the player notices it in the third fight, with a hand full of them.
 
 ---
 
-## The seven others
+## 3. The form for writers
 
-**The Sellsword: *Who paid?*** *He asked you to wait until the child was asleep. She is awake now, and she walks with you.* She learns: each Foul card you play in front of her becomes hers as well, and she plays it in your fights. Does she know what you did? Truths: she does not; she has known since the first night; **she was the one who paid**. Against you: Yrsa Eel-Knife, who wants to raise her properly, as a thief. *The strongest of the seven, and the next one I would build.*
+One file for each story, `play/game/data/stories/<id>.js`, so that several people can write side by side. A test reads every file and rejects what breaks the form.
 
-**The Sworn: *You swore to kill whoever did it.*** *The man who raised you has written. It was him. He will be at home all winter, and the door is open.* The oath is a card in your deck. It deals 1 more damage for each fight you win. Once it reaches 12, you can no longer spare him. Truths: he had reason; he is covering for the lord's child; your lord asked him to. Against you: Valgar the Oath-Breaker, who tells you how easy it is.
+| Part | What it holds | Limit |
+|---|---|---|
+| `begin` | Painting, story passage, one instruction, the rules while it lasts | 90 words, 4 rules |
+| `truth` | One question and three answers | Each answer 8 words |
+| `measure` | The one thing you watch: **a person** with Health, **a store** that shrinks (sacks), **a collection** that grows (Annik's cards), or **scales** (two sides) | One |
+| `against` | Who wants the opposite. A rival or pursuer of the game, or somebody from this run | One |
+| `road` | 5 small scenes. Two always come, two of the other three are drawn | 40 words, 2 or 3 options |
+| `turn` | One scene for each answer, with its own options: one that costs a journey and a fight, one that costs something you own, one that costs you your conscience | 90 words, 3 options |
+| `last` | Enemy, its first line, its level | 15 words a line |
+| `ends` | 3 ends. What you did on the way decides which, not a menu at the end | 90 words |
+| `marks` | What each end changes for good, and one line for the character's life | 3 lines |
+| `own` | Pool stories only: for each of the ten characters a passage at the beginning, at the turn, and at the end, and one option of their own where the theme touches them | 40 words each |
 
-**The Huntsman: *It has your daughter's voice.*** *Something calls from the wood at night. The dog will not go to it.* Follow the voice, and it warns you truly of what lies ahead, but the hound stays behind for that fight. Truths: it is her, changed; it is what killed her, and it has grown fond of you; she is alive in a town and tells people that you are dead, and the thing learned her voice from you, because you call her in your sleep. Against you: Torga Snow-Foot, who wants the pelt.
+```js
+{ id: 'who-paid', kind: 'opening', hero: 'sellsword', title: 'Who paid?',
+  cast:    { aunt: { town: [5, 7] }, court: { town: [2, 4] }, abbey: { abbey: [2, 5] } },     // days from where you stand
+  truth:   { ask: 'Who paid for the murder?', of: { father: '…', aunt: '…', wrong: '…' } },
+  measure: { form: 'collection', name: 'Annik has learned', turns: 3 },
+  against: 'yrsa',
+  begin:   { art: 'who-paid-1', text: '…', go: 'aunt', do: 'Take Annik to her aunt in {aunt}, {aunt.days} days away.', rules: ['annik-walks', 'annik-learns', 'annik-plays'] },
+  road:    [{ id: 'first-night', when: 'rest', always: true, art: '…', text: '…', options: [
+              { say: '“He is dead.”', does: 'You learn something about who paid. Annik plays no card in your next 2 fights.',
+                fx: [['clue'], ['annik-rests', 2]], text: { father: '…', aunt: '…', wrong: '…' }, out: { father: 'wrong', aunt: 'wrong', wrong: 'father' } }] }],
+  turn:    { father: { art: '…', text: '…', options: [] }, aunt: {}, wrong: {} },
+  last:    [{ id: 'court', foe: 'trialchampion', line: '…' }],
+  ends:    { closed: { when: 'collection<3', text: '…', fx: [['untrait', 'for-hire'], ['card', 'owednothing']], life: 'Brought Annik to her aunt. She closed the door.' } } }
+```
 
-**The Penitent: *Nine hundred strokes.*** *They are on the wall of your cell, in your hand. You do not know what for.* Every place offers you a crime that would fit. Take it, and get its strong card, and a Guilt. Truths: you held the bar of Meldar's gate, beside Valgar, while it burned (*new*); you did nothing, and a lord bought his penance and had it done by you; you have not done it yet. Against you: Cynewulf the Barefoot, who knows, and thinks that you should not ask.
+**How to write the story passages**
+1. Somebody who has never heard of this world knows at first reading who is there, where, and what has just happened.
+2. Name the person or the thing before you write "he", "it", or "that".
+3. The wit lies in the situation or in what somebody says. At most one dry line in a passage, and never in the grammar.
+4. Mix long and short sentences. No row of fragments, no sentence that only sounds deep.
+5. End on something a person does or says, not on a remark about life.
+6. Read it aloud. Rewrite whatever makes you stumble.
 
-**The Stone-Keeper: *She would like her knife back.*** *The keeper before you has walked in at the door. You buried her yourself.* She takes the Flint Knife, and each Rite you lay is hers for the next fight. Truths: you buried her too early; the stones need one keeper on each side; **it was you who was buried**, and the thirteenth stone has your name on it. Against you: she is.
+**How to write everything else:** one plain sentence for each effect, with its number. No picture, no joke, no hint. "You lose 6 Health."
 
-**The Crone: *Your own knot.*** *A curse lies on your step. You tied it forty years ago, for somebody else.* It is a card in your deck, and each Hex you lay falls on you too. You can pass it on to anybody you meet, for good. Truths: who sent it back: the one it was meant for, the child who had to carry it, or the pupil you put out. Against you: Gwinoss Black-Thread.
-
-**The Executioner: *He asks how your mother is.*** *A letter has come from a man whose head you took.* Everybody you slay from now on writes too, and what they write is true and useful. Truths: you never look under the hood, and it was the wrong man; he is dead, and writes; your mother writes them, so that you come home. Against you: the Headsman of Dorvel, to whom nobody ever wrote.
-
-**The weakest:** the Executioner (close to a joke, and nothing is lost at first) and the Crone (the person behind it stays far away). Both need a better loss before anybody builds them. The first idea for the Stone-Keeper, a new stone alone, failed: nobody wants to talk to a stone.
+**Before a story is accepted:** it asks the player to *do* something that no other story asks. Each end leaves a mark. Each clue rules out one wrong answer. New names pass `NAMES.md`.
 
 ---
 
-## The next drive grows out of the run
+## 4. All openings
 
-What a run already keeps is in `S.map.log` and beside it. The next one is chosen from what has happened, and the strongest fact wins.
+21 in all: two for each character, and a third for the Deserter. The pictures are from the second version and show three of them; the presentation is being worked out anew in `ordeal/`.
 
-| What the game knows | *The drive that grows from it* |
+| ![](drives/1-how-it-begins.jpg) | ![](drives/5-another-beginning.jpg) | ![](drives/4-in-a-fight.jpg) |
+|---|---|---|
+| *He said he was you* | *There is no Durth* | *There is no Durth*, in a fight: two cards have lost their words |
+
+| Story | What you want, and what happens | What only this story asks of you | How it can end |
+|---|---|---|---|
+| **The Sworn** | | | |
+| *Bring him home* | You swore to bury your lord in his own soil. He owed money in every town on the way | **Haul a coffin.** It lies in your deck as a card that cannot be played. Each town wants something before you may pass | Buried at home; buried under a stranger's name; or somebody opens the coffin, and it is not him |
+| *Twelve of us swore* | Twelve knights swore to kill the man who betrayed your lord. Eleven are dead | **Decide how angry to arrive.** Your oath is a card that grows with each fight you win. Once it reaches 12, you can no longer spare him | You kill him; you spare him and lose the oath; or he explains, and you wish you had arrived with 11 |
+| **The Sellsword** | | | |
+| *Who paid?* | Section 2 | **Travel with somebody who copies you** | Section 2 |
+| *Both sides* | You sold your sword to both armies of the same battle. Both have paid | **Serve two masters.** Each favour for one is seen by the other. In the battle you face whatever you left standing | You choose a side; you are found out; or you talk both into going home, and they are very angry when they notice |
+| **The Penitent** | | | |
+| *Three doors* | You wronged three people. You want each of them to hit back | **Lose three fights on purpose,** and live. Each winner takes something that they choose | Two forgive you. The third wants you to live a long time. Or one never knew you, and somebody else did it |
+| *Other people's sins* | People on the road ask you to carry their guilt for them. It is easier than carrying your own | **Take burdens for power.** Each sin is a strong card and a Guilt. You decide how many you can bear | Judged for all of them; you give them back, in public; or you keep them, and nobody dares to touch you |
+| **The Huntsman** | | | |
+| *The dog knows the way* | Your daughter has been gone for three days. The dog has her scent | **Follow without knowing where.** You see only the next place, and the dog chooses it | You find what took her; you find her, and she is no longer quite herself; or she is well, has another name, and ran from you |
+| *The white one* | There is one animal you have never brought down. Torga Snow-Foot wants it too | **One fight in five parts.** You both keep your wounds. When you rest, so does it | You kill it; Torga does; or you had it, and lowered the spear |
+| **The Executioner** | | | |
+| *He would not die* | You hanged a man on Monday. On Wednesday he stands at your door and asks you to do it properly | **Use a man who cannot die as your shield.** He takes any blow you give him, and each one makes him stranger | You find out why, and he may go; he stays; or he has taken too much, and you are the last one he can still be angry with |
+| *The baker* | Your daughter is having her child named. You are invited, if you tell people that you are a baker | **Do without your best cards.** Each Fear card you play makes somebody recognise you | You sit at the table for one evening; somebody knows you; or they need the executioner that night, and you go and fetch the hood |
+| **The Crone** | | | |
+| *Returned to sender* | A curse that you laid forty years ago has come back to you. It has grown | **Pass it on.** It is a card that harms whoever holds it. Somebody has to take it, and you choose who | On somebody who deserved it; on somebody who asked for it; or you keep it, and it learns to obey |
+| *What the midwife buried* | You know which child of three great houses was swapped at birth. All three have found out that you know | **Sell one secret, once.** Every offer you turn down makes the next one higher, and makes an enemy | A new lord by your word; the child learns it first; or you take it to the grave, and they help you there |
+| **The Sergeant** | | | |
+| *One of the three* | Ninety slept behind a locked gate, and somebody unlocked it. Three survived with you | **Find the traitor among your own followers.** You choose who keeps watch, and what you find in the morning | The right one hangs; the wrong one does; or you know, and keep them |
+| *The miller, the monk, and the drunk* | You need your old company for one last battle. They have been happy without you | **Gather people who should be left alone.** Each one you persuade fights beside you, and gives something up for good | They win and go home; they win and cannot; or you go alone, and somebody is already waiting there |
+| **The Deserter** | | | |
+| *He said he was you* | They came at night to arrest you. Your brother got up first and gave your name | **Stay unknown.** Your brother has 20 Health, and loses 2 each time you gain Renown | He hangs as you; you get him back with the Health he has left; or there is no rope on him, and never was |
+| *Eleven letters* | You ran, and eleven friends stayed. You have their letters | **Bring bad news.** At each door you choose between the truth and something kinder, and the doors talk to each other | They thank you; they find out; or the eleventh is alive |
+| *They salute* | You took a dead captain's coat because it was cold. In the next town the garrison salutes | **Be somebody else.** You fight with his three best cards, and command people who believe in you. The enemy is already on the road | You hold the wall; you run again; or they have known for a week, and stayed anyway |
+| **The Bounds-Walker** | | | |
+| *There is no Durth* | You walk home for the winter. Your village (*new*) is gone, and nobody has ever heard of it | **Remember your own cards.** Each time you rest, one of them loses its words | You bring Durth back among people who do not know you; you accept a nicer village; or it was never yours |
+| *The line* | Two lords pay you to walk the border between them. Where you set your mark, the border runs | **Walk a ring on the map** without crossing your own path. Every village inside it changes hands | One lord wins; the other does; or you draw it around land that belongs to neither, and move in |
+| **The Stone-Keeper** | | | |
+| *Nobody leaves the ring* | The woman who kept the stones before you has got up again. She comes at night, and there are three nights | **Stay in one place.** The enemies come to you. Between the fights you choose which stone to save | She lies down; she takes over, and you may go; or you ask what she wanted, and it was only her knife |
+| *Grave goods* | Five barrows were robbed. You find the five treasures, and they are magnificent | **Give away what makes you strong.** Each piece is excellent gear for as long as you do not return it | All five go back; you keep one, and its owner walks behind you; or you keep them all |
+
+---
+
+## 5. The pool
+
+Nineteen stories to begin with. ★ marks the three that I would write first; they stand in full in section 6.
+
+**What this run has left behind** (the strongest kind, because it could only happen here)
+
+| | Needs | What you do |
+|---|---|---|
+| ★ *An invitation* | An enemy who got away | He is getting married, and wants you there. You may bring five cards |
+| *Her father's stroke* | A trophy card | A girl at the inn knows this stroke: it was her father's. She wants to see it once more. Win a fight with it as the last blow |
+| *They say you opened the gate* | A town that fell while you were near | Every gate is shut to you until you find one person who saw what really happened. All three who did want something |
+| *Forty behind you* | A broken promise | The village did not starve. It packed up and walks behind you: forty people, and they are polite. Feed them until you find them a place, and the map has a new village |
+| *In the song you weep* | A fight in which you yielded | A singer has made it famous. Fight the same enemy again before an audience, and either follow the song or ruin it |
+
+**The world in decline** (it would happen without you)
+
+| | What you do |
 |---|---|
-| An enemy you let run, with its name | *He has a house now, eleven men, and your way of fighting. He has asked you to the wedding.* |
-| A trophy card in your deck | *A girl at the inn knows the stroke. It was her father's. She wants to see the rest of it.* |
-| A follower who left, or was held and not fetched | *They have told everything about you. The next enemy knows your deck.* |
-| A promise you broke | *The village did not starve. It packed up, and walks behind you. Forty people, and they are polite.* |
-| A rival who thinks well of you, and dies | *Basilene left you her bag. Three letters are in it. One is for you.* |
-| A ruler who died, and whom you had dealings with | *You stand in the will. So does everybody who wants you out of it.* |
-| A fight in which you yielded | *They tell it at every inn. In their story you wept.* |
-| A town that fell while you were near | *Somebody opened the gate, and they say it was you. This time it was not.* |
+| ★ *Six sacks* | Six sacks of grain, and three villages that need three each |
+| *It travels with you* | Every town in which you sleep falls ill. Sleep outside, and find out which of you carries it |
+| *No morning* | The sun does not come up, and rest heals nobody. Light fires on three of five hills. The land around the other two stays dark |
+| *They are getting up* | The dead rise where they fell, and in this run you have left a good many. Go back to three of your own fights and win them again |
+| *Every third* | The army takes every third person, and counts through your company. Hide the one they name, pay for them, or go in their place and fight a battle with a soldier's deck |
+
+**Somebody comes back, or needs you**
+
+| | What you do |
+|---|---|
+| *Basilene's bag* | A rival who liked you has died and left you three last wishes in three letters. The third is about you |
+| *They know your deck* | Somebody who used to travel with you has told your enemies everything. They are ready for the five cards you play most, so fight without those until you find him |
+| *On the wrong side of the rope* | One of your followers is wanted for something real. You are asked what kind of person they are, under oath, and you were there |
+| *My brother, he says* | A man claims to be your family. He knows things, he is good company, and he borrows. The more you give him, the more useful he gets |
+
+**Inner crises** (they happen to you, and change how you play)
+
+| | What it does to your play |
+|---|---|
+| ★ *Back already?* | Somebody is living your life, with your deck. Meet yourself |
+| *The roll* | The dead ask you for their names. "Whom did you kill at Meldar?" *You, the player,* have to remember your own run. Everyone you forget stands beside the last enemy |
+| *One more* | With each fight you win, all your attacks deal 1 more damage, and each rest takes a card from your deck. You have to stop while it still feels wonderful: refuse three fights that you could win |
+| *A vow* | You prayed, and something answered. Choose one of three vows and live by it: kill nobody, own no more than 10 coin, or never refuse a fight |
+| *Your hand will not close* | Fear. The card that you play most can no longer be played. Learn to do without it, or pick a fight that frightens you more |
 
 ---
 
-## What stays from the first version, and what goes
+## 6. Three pool stories in full
 
-**Stays:** one goal at a time; no errands on boards in towns; the gold way on the map, the ringed place, and the marks of whoever is against you; distances; no countdown.
-**Goes:** the choice between three contracts, "Your lot", pay, terms in columns, and strangers who need something.
+### 6.1 From this run: *An invitation*
 
-You still go to places, because the map is the game. But you go because he was there last night.
+> A boy catches up with you on the road and hands you a letter. It is from {the enemy who got away from you}. He is getting married in {village}, he writes, and it would be an honour to have you there. He has never forgotten what you did for him. You try to remember what that was. You had broken his arm, and then he ran.
 
-## What is new in the rules, and how large it is
+**What to do:** Go to the wedding in {village}, 4 days away. **While this story lasts:** weapons stay outside. In {village} you fight with only 5 cards, and you choose them at the door. You may bring one gift: a card, a piece of gear, or a follower who stays there.
+**The question:** Why does he want you there? *It is a trap. Nobody else would come. The bride does not want to marry him.*
+**What you watch:** the guests (scales: who at the table is for you, who against). Each seat is filled from this run.
+
+**The same story in two runs**
+
+| | The Executioner, day 40 | The Sworn, day 55 |
+|---|---|---|
+| The groom | A reaver captain who got away at round 5 | A hedge knight you let go for 12 coin |
+| At the table | Yrsa Eel-Knife, whom you once robbed of a kill, and two of his crew | Sister Basilene, who likes you, and nobody at all on his side |
+| On the road | Another guest warns you, for a price. You believe her or not | You are asked what he is like. What you say decides whether her family comes |
+| The answer | **A trap** | **Nobody else would come.** He has no friends, and the law asks for two witnesses |
+| **What you do** | The food is excellent, and heals you fully. Then the doors close: **fight three enemies with 5 cards.** With a follower, you smuggled in 2 more | Her brothers come to stop it. **Hold the door for 5 rounds** while the priest reads. You do not have to beat them. The groom fights *beside* you, with the cards you still know from fighting him |
+| The end | He dies in his good coat. His village makes you a very careful offer | He is married. *He* owes *you* now: once in this run he turns up in a fight, without being asked |
+| Their own words | The boy asks whether you will come as a guest or for work. | You ask whether he means to keep this vow longer than the last one. |
+
+*Third answer:* the bride asks you during the dance to take her along. You then have to get out **without** a fight: three doors, and each costs one of your five cards.
+
+### 6.2 The world: *Six sacks*
+
+> A cart is standing across the road with six sacks of grain on it. The driver sits on the box with the reins in his hands, and he has been dead since this morning. In his pocket is a list of three villages. The harvest has failed in all of them, and each was promised three sacks.
+>
+> On the back of the list the driver has done the sum. He needed nine sacks, and he had six. He has worked it out four times.
+
+**What to do:** Bring grain to the three villages on your map. A village needs 3 sacks to last the winter. A village that gets fewer is abandoned.
+**While this story lasts:** each road takes 1 day more. When you camp in the open, 1 sack is stolen, unless a follower keeps watch. When you yield in a fight, you lose 2 sacks.
+**What you watch:** the sacks, as six small signs. **Against you:** Bastane the Reasonable. He buys for the garrison at the pass, pays 8 coin a sack, and his argument is good: soldiers who do not eat go home, and they go home through the villages.
+**The question:** What is wrong with the grain? *(clues: feed the horse a handful; read the mark on the sacks; ask the miller)*
+
+| The answer | The turn, in the first village |
+|---|---|
+| **Nothing** | The priest looks into the dead man's mouth. "He starved," she says. All six sacks are still sewn shut. The village elder looks at them for a while. Then he says that his village will manage with two. |
+| **It is blighted** | In the morning the miller's hens are dead. They got into the flour at night. You have delivered three sacks, and the village has been baking since dawn. |
+| **It was stolen** | The mark on the sacks belongs to a fourth village, which is not on the list. Its people arrive in the evening, on foot. They do not shout. They have brought their own empty sacks. |
+
+**What you decide:** *Nothing:* two sacks may be enough where the people agree to it, and each elder wants something else for that. *Blighted:* tell them and leave them with nothing, find clean grain (go to Bastane's store and win the fight there), or sell him the rest. *Stolen:* four villages now, and still six sacks.
+**The last fight:** the Famine itself, at the village that got the least. If all three were fed, it is alone, and says: "I can wait."
+**How it ends:** the map changes for good. In each village you fed, you rest and eat for nothing. An abandoned village disappears, and its people become the enemies on that road. **The mark, *Ate last*:** maximum Health −3, and one more place for a follower. People stay with somebody who eats last. **Sold it all:** 48 coin, and no village in this land opens to you again.
+
+### 6.3 The inner crisis: *Back already?*
+
+> It is raining, and you knock at the inn in {Thorness}. The innkeeper opens the door, looks at you, and then looks up the stairs. "But you went to bed an hour ago," she says. "You paid for the whole week."
+
+**What to do:** Find out who is living your life, and meet them where your run began.
+**While this story lasts:**
+- The other one has the deck that you had when you knocked.
+- Every card that you remove from your deck or turn into another card, the other one keeps.
+- You cannot die in the last fight. **If you lose it, the other one goes on, and you play on as them.**
+
+**What you watch: scales.** On one side what makes you *you*, on the other side what makes the other one you. Each weight has a name:
+
+| On your side | On the other side |
+|---|---|
+| Each new card, piece of gear, or follower that you take on from now on. *The other one is who you were. What you become is yours alone* | Each card that you give up |
+| Each time somebody asks you something only you can know, and you answer right ("What did you do for me at {Kedrene}?" The answer is in your own run) | Each wrong answer |
+| Each deed of the other one that you deny, although it was a good one | Each one that you claim. You get the thanks for it, or the blame |
+
+**The question:** What is it?
+
+| The answer | What that means in the last fight |
+|---|---|
+| **Something out of the Sedge Levels that wants to be somebody** | It never yields. You may offer it a name of its own instead: then it leaves, and takes one of your two schools with it |
+| **You.** It got up again at the place where you had the least Health in this run. You did not | It cannot be killed. At 0 Health the heavier side of the scales stands up |
+| **Somebody you let go,** in a coat like yours. Your life looked better than theirs | They break like any person. You can let them go again, in your coat |
+
+**Three chapters.** *The inn:* go up at once and fight early, or leave. *Your good name:* in the next two towns the other one has been before you, and was kinder than you, or paid your debts, or took your follower to supper. **The turn:** the follower who has been with you longest asks you to prove that you are the real one. *The road back:* it waits at the place where you began.
+
+**The fight** (the enemy *The One Who Wears Your Face* is in the game already). It has your picture, your name, and your Health. Each round it plays 2 or 3 cards out of *your* deck. It does not draw them blindly: it takes those that fit best, so each card you gave it makes it cleverer. When it plays one of those, it says so: "You threw this one away."
+
+![](drives/7-against-yourself.jpg)
+
+| | Your side is heavier | The other side is heavier |
+|---|---|---|
+| **You win** | You go on. Take back one card that you gave up, upgraded. Mark ***One of a kind*:** nothing can copy, steal, or curse your cards any more | You go on, but the people who were fond of you were fond of the other one. Your followers leave |
+| **You lose** | The other one goes on: the old deck, half Health. You keep 5 cards of your choice from the deck you had | The other one goes on, with nothing of yours. *The character sheet has a new first line: "Woke up in Thorness."* |
+
+---
+
+## 7. The ten voices
+
+A pool story is written once, in neutral words. At its beginning, turn, and end each character has a passage of their own, and where the theme touches them an option that nobody else has.
+
+| | How they speak | What they notice first |
+|---|---|---|
+| **Sworn** | Formal, complete sentences. Never says "maybe". Is embarrassed by jokes and makes them by accident | Who promised what to whom |
+| **Sellsword** | Quick and friendly, always bargaining. Goes silent when something matters | What it costs, and who is paying |
+| **Penitent** | Quiet, no complaint, no "I" if it can be avoided. Agrees with insults | Who has been hurt, and whose fault that could be |
+| **Huntsman** | Few words, long pauses. Talks more to the dog than to people | Tracks, wind, and what is missing |
+| **Executioner** | Polite and exact, like a craftsman visiting a customer. People do the shuddering for him | Necks, knots, and whether something was done properly |
+| **Crone** | Says the rude thing calmly. Calls lords by their childhood names. Is never surprised | What a family would rather not talk about |
+| **Sergeant** | Short orders and dry reports. Counts people whenever they enter a room | Exits, boots, and who has not eaten |
+| **Deserter** | Talks fast, then apologises. Honest at the wrong moment | The way out, and who else is looking for it |
+| **Bounds-Walker** | Precise about places, vague about everything else. Corrects maps | What has been moved since last time |
+| **Stone-Keeper** | Speaks slowly, and of the dead as neighbours | What lies under the floor, and whether it was asked |
+
+**The same moment twice** (*Back already?*, after the innkeeper's words):
+
+![](drives/6-two-voices.jpg)
+
+**Your own option, some examples:** the Executioner may ask to see the knot (*Six sacks*, *On the wrong side of the rope*). The Penitent has a fourth vow (*A vow*). The Stone-Keeper remembers one name for free (*The roll*). The Sergeant sets a watch without a follower (*Six sacks*). The Crone knew the groom's mother (*An invitation*).
+
+**The amount of writing**
+
+| | Story text | Plain text | Together |
+|---|---|---|---|
+| An opening | 900 words | 500 | 21 openings: about 29,000 words |
+| A pool story | 800, and 1,200 in the ten voices | 500 | 19 stories: about 47,000 words |
+
+---
+
+## 8. What it does to you
+
+A mark is a rule, not a sentence. A character carries every mark until death, and the sheet lists them in order, as a life.
+
+| Mark | From | Rule |
+|---|---|---|
+| **Dead in every register** | *He said he was you*: your brother hanged under your name | Nobody is ever sent after you again. You can never gain Renown again |
+| **Alone** | *One of the three*: you hanged the wrong one | One place less for followers. Those you have: numbers on their cards +2 |
+| **Woke up in Thorness** | *Back already?* lost | You are the other one: the old deck, no followers, and nobody holds anything against you |
+| **Another faith** | *A vow*, broken for a good reason | Exchange one of your two schools for another. You keep your old cards, but are offered no more of them |
+| **Three fingers** | *Your hand will not close*, beaten by force | You draw 1 card less each round. At the end of each round you may keep 1 card in your hand |
+| **The stroke is yours now** | *Her father's stroke* | The trophy card becomes a card of your own, with your name on it, and one line stronger |
+| **By another name** | *They salute*, *My brother, he says* | You take a dead person's name. Every town forgets what it thought of you, good and bad |
+
+---
+
+## 9. What to build first
+
+Small enough to find out early whether two runs really feel different: **the frame, one opening, three pool stories of different kinds.**
 
 | Part | Size |
 |---|---|
-| The frame: a drawn answer, clues, chapters, turns, what is saved, a full-screen scene | Large, once. All drives use it |
-| Somebody against you who moves and remembers | Small to middle: rivals and pursuers already move and remember |
-| A person with Health outside of fights (Ossan) | Small |
-| Watch, search, accuse (Sergeant) | Middle. The watch exists as work in camp |
-| Cards without words (Bounds-Walker) | Middle: in fights, deck lists, and offers |
-| Each drive: about 12 scenes, 6 to 9 clues, 3 last fights, lines for enemies and places | Middle, each time |
-| New paintings: 5 to 8 for each drive, large and wide | On your side, in the Studio |
-| Drives that grow out of the run | Middle, after the first three |
+| **The frame:** draw the answer, fill the parts from the run, chapters, clues, one measure in four forms, marks, saving, the test for the form | Large, once |
+| **How the next one comes:** choose, happen, grow | Small |
+| ***Who paid?*,** complete, for the Sellsword. The other nine start with a pool story until theirs are written | Middle. New: a companion with cards of her own |
+| ***An invitation*** | Middle. New: bring 5 cards; a fight in which you only have to last 5 rounds; an Ally from a former enemy |
+| ***Six sacks*** | Middle. New: a store on the map; villages that disappear or feed you |
+| ***Back already?*** | Large. New: an enemy that plays the player's cards; losing without dying |
+| **Ten voices** for these three stories | About 3,600 words |
+| **Paintings:** 4 to 6 wide ones for each story | In the Studio |
+| **Errands on boards in towns** go when this is in. Leads and loads stay | Small |
 
-**In every part of a run:** some enemies say a line that belongs to it; each place on the way has one trace; one follower takes a side; one card belongs to it; the last fight depends on the answer.
+**Order:** frame and *Who paid?* first, and play it. Then *Six sacks*, *An invitation*, and *Back already?*. The other twenty openings can be written in parallel as soon as the form has survived the first one.
 
-## Risks
+**The test:** five runs in a row. If you can say afterwards what happened in each of them without mixing them up, it works.
 
-- **The third playing.** Three answers wear out. What helps: clues, places, and the middle turns change as well, and a second drive for each character later.
-- **Writing.** This has more story than anything so far. Rule: at most three lines on a screen, and every screen changes something you can play with.
-- **Looking up a card without words.** Somebody can make a note. That is fine: it is a rule for people who like to be tested, and Durth is one character of ten.
-- **Being wrong without being told** (Sergeant) can feel unfair. The certain clue, the search, must always be there, and cost something.
-- **Numbers.** All of them here are first guesses and have not been played.
+---
 
-## Open questions
+## 10. Risks
 
-1. **One fixed drive for each character, or a choice?** *I would fix it:* the character is the story. A second one for each can follow.
-2. **Which first?** *The Deserter alone, complete, to play.* It needs the frame and the fewest special rules. Then the Bounds-Walker, then the Sergeant.
-3. **May a character end changed so much that they play differently** (no Renown ever again, one place less for followers)? *Yes.* Otherwise the end is only a payment again.
-4. **May the game leave you in doubt whether you were right?** *Yes, in the Sergeant's story only,* and always with a way to be certain.
-5. **What do we do with the errands in towns?** *Take them off when the first drive is in,* and keep the loads and the leads.
+- **A middling run sees three stories.** Variety therefore depends on the openings more than on the pool. That is why all openings come before pool story number eight.
+- **The third time.** Three answers wear out, even with other scenes and other places. The second opening, the parts filled from the run, and the rule about your last three runs help. They do not remove it.
+- **Memory tasks** (*The roll*, *There is no Durth*) can be beaten with a pencil. I would allow it.
+- **The other you** could be a way out of a bad deck: lose on purpose and get the old one back. It costs your followers and half your Health. If that turns out to be too cheap, maximum Health goes as well.
+- **Five cards at a wedding** can be hopeless for some decks. The simulator has to play it with all ten characters before anybody else does.
+- **Two rules at once.** A story adds up to four rules to a land with a law of its own. In lands with a hard law, a story has to show both side by side.
+
+## 11. Open questions
+
+1. **May a run go on after you lose to yourself?** *I recommend yes, in this one story only.* It is the strongest moment in the document, and it only works because every other defeat is final.
+2. **Annik is twelve and learns to stab people. Is that right for the game?** *I recommend yes.* Nothing is ever done to her, and nothing is shown. If it is too much, she can be seventeen, and the story still works, but it is weaker.
+3. **May a story take something you love, such as a follower or your best card?** *I recommend yes, if the rule stood on the screen before you decided.* Never as a surprise.
 
 ## Where the ideas come from
 
-- [Blade Runner (1997)](https://en.wikipedia.org/wiki/Blade_Runner_(1997_video_game)): which of the people are not human is drawn anew each time you start.
-- [Clue, the film](https://en.wikipedia.org/wiki/Clue_(film)): one story, three true endings, and each cinema showed another.
-- [Sunless Sea](https://en.wikipedia.org/wiki/Sunless_Sea): your captain starts with an ambition of their own, and it is how you win.
-- [Shadow of Mordor](https://en.wikipedia.org/wiki/Middle-earth:_Shadow_of_Mordor): an enemy who survived you is remembered, and rises.
-- [Wildermyth](https://en.wikipedia.org/wiki/Wildermyth): chapters written by hand, and events that grow out of who the character is.
+[Blade Runner (1997)](https://en.wikipedia.org/wiki/Blade_Runner_(1997_video_game)) (who is guilty is drawn anew each time) · [Clue, the film](https://en.wikipedia.org/wiki/Clue_(film)) (one story, three true endings) · [Sunless Sea](https://en.wikipedia.org/wiki/Sunless_Sea) (an ambition of your own from the first minute) · [Shadow of Mordor](https://en.wikipedia.org/wiki/Middle-earth:_Shadow_of_Mordor) (an enemy who survived you is remembered) · [Wildermyth](https://en.wikipedia.org/wiki/Wildermyth) (chapters written by hand, with parts filled from your own people)
