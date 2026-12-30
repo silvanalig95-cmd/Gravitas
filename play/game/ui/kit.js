@@ -368,8 +368,13 @@ function finals(list, base) { FIN.pics = (list && list.pictures) || {}; if (base
 function look(seed) { const v = seed == null || seed === '' ? null : String(seed); if (v === LOOK) return api; LOOK = v; if (doc && FIN.n) doc.querySelectorAll('canvas.kit-pix').forEach(draw); return api; }
 const mixed = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0; h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; return (h ^ (h >>> 16)) >>> 0; };
 const OTHER_NAME = { enemy: 'foe', foe: 'enemy' };
+// A rival or a pursuer whose own picture is not painted yet has a painted stand-in, the same one on a sheet, in the ledger, and in the fight (data/wanderers.js, data/ways.js: look, stand).
+// The order is the one of looks() in ui/wanderers-view.js and of faceOf() in ui/ways-view.js. The name of the first that is painted, or null
+function standFor(id) { const D = (root.Run && root.Run.D) || {}, r = ((D.wanderers || {}).RIVALS || []).find(x => x.foe === id), h = r ? null : ((D.ways || {}).HUNTERS || []).find(x => x.id === id), x = r || h; if (!x) return null;
+  return (r ? ['figure/road-' + r.id, r.look, 'figure/' + r.stand, 'follower/' + r.stand, 'hero/' + r.stand, 'enemy/' + r.stand] : [h.look, 'figure/' + h.stand, 'enemy/' + h.stand, 'hero/' + h.stand]).filter(Boolean).find(n => final(n)) || null; }
 // name: 'enemy/tollmen' ('foe/tollmen' is the same thing). key: a caller's own key in place of the run's seed (see above).
 function final(name, key) { if (!FIN.n || !name) return null; const i = name.indexOf('/'), k0 = name.slice(0, i), kind = k0 === 'foe' ? 'enemy' : k0, own = kind + name.slice(i); let p = FIN.pics[name]; if (!p && OTHER_NAME[k0]) p = FIN.pics[OTHER_NAME[k0] + name.slice(i)];
+  if ((!p || !p.file) && kind === 'enemy') { const n = standFor(name.slice(i + 1)), f = n && final(n, key); return f ? Object.assign({}, f, { name: own, kind }) : null; }
   if (!p || !p.file) return null; let nth = 0; const by = key != null && key !== '' ? String(key) : LOOK;
   if (kind !== 'card' && by != null && Array.isArray(p.more) && p.more.length) { const all = [p].concat(p.more.filter(m => m && m.file)); nth = mixed(by + '|' + own) % all.length; p = all[nth]; }
   return { name: own, kind, nth, src: (p.file[0] === '/' ? '' : FIN.base) + p.file + (p.y != null ? (p.st != null ? '?t=' + p.st : '') + '#' + [p.y, p.w, p.h].join(',') : p.t != null ? '?t=' + p.t : ''), w: p.w, h: p.h }; }
