@@ -38,6 +38,14 @@ More rulings, which section 8 did not ask about:
   kind, and he may come back stronger. Built with step 1.
 - **Keepers with a character** (section 12) are built as their own job, beside step 1.
 
+**Rulings of 30 December 2026,** after steps 1 to 6 were built. The owner had not yet played them, so a verdict from play may still change these.
+
+- **Every lord you kill sends somebody after you.** It stays as built (`WAYS.md`).
+- **To sell a beaten lord's land to the rival may stay the best-paid answer** (`REALMS.md`). It costs 2 Favour, and a price on you may follow.
+- **Rulers and lords may die without you:** rarely, by a cause that can be seen, and with consequences that can be seen.
+- **Rivals race you for hunts only,** not for letters and loads: a letter taken by another reads as a theft (`WANDERERS.md`).
+- **Rivals may stand in the Gauntlet,** but later (`design/gauntlet/GAUNTLET.md`).
+
 **Order of the rest**, each after the one before it is merged: step 2 (Renown, loads, ties, the deeds); the ledger; people on the
 road and rival wanderers; how you travel, leads, and who is after you; then a land at peace, realms that act, followers with work,
 work in camp, and holdings.

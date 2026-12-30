@@ -42,8 +42,8 @@ fail when the machine is busy: run them with little beside them. Checks: `data/c
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 
 **To play.** The designer plays from the synced repository with `Play Gravitas.cmd`, and paints with `Start Gravitas Art Studio.cmd` (`art/studio/app`,
-written only by `python3 art/studio/tools/publish.py`). The playable on the web is far behind the repository; it is to be brought up to date after the
-merges.
+written only by `python3 art/studio/tools/publish.py`). The playable on the web is given up (the designer, 30 December: only the
+synced copy is played). Do not bring it up to date.
 
 ## Open, in this order
 
@@ -53,7 +53,9 @@ merges.
 2. **Waiting for the designer's verdict after play:** the enemies' plans, the Gauntlet's scarcity, the round played card by card (a switch in the menu), and the deeds,
    loads, ties, and Renown of the living map (`DEEDS.md`; its open questions: fairs and sieges are rare, *Take their coin* is offered in nearly every war town, high Renown is seldom reached),
    the people on the road and the rivals (`WANDERERS.md`), the manners of travel, the leads, and the pursuers (`WAYS.md`), and the empty seat, peace, and the acts of realms (`REALMS.md`): the open questions stand at their ends.
-3. **The playable on the web,** and the leftovers of the lore.
+3. **Approved on 30 December** (`LIVING.md`, section 0): rulers and lords may die without the player, rarely and with visible consequences; rivals in the
+   Gauntlet, later, once the designer has judged the Gauntlet as it is.
+4. **The leftovers of the lore.**
 
 Set aside by the designer: the name of the world. Not wanted for now: further schools (more cards for the schools there are, and playtesting, come first).
 
