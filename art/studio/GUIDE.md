@@ -274,12 +274,12 @@ Every sound has two **directions**: different ideas of the same sound, each with
    one twice in a row. **Take out** undoes it.
 3. If nothing in a direction is good, press **Two more takes** or **Change the words**, or write **A direction of your
    own**: what makes the sound, what is struck, how heavy or soft it is.
-4. **Delete** moves a take to `sound/incoming/removed`. Nothing is erased, and it is not made again as missing.
+4. **Delete** moves a take to `sound/takes/removed`. Nothing is erased, and it is not made again as missing.
 
 While sounds are made, pictures that wait go on waiting, and then go on by themselves: ComfyUI would otherwise load the
 models by turns.
 
-Only the takes in use are sent with the sync. All others stay on the computer that made them, in `sound/incoming`, so
+Only the takes in use are sent with the sync. All others stay on the computer that made them, in `sound/takes`, so
 listen and choose there.
 
 ## Frames the painter adds

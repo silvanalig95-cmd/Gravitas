@@ -48,7 +48,7 @@ async function thePage() {
   await take(2, 'pick').click(); await T.until(async () => (await of('sword')).used === 1, 'the first take in use');
   await take(3, 'pick').click(); await T.until(async () => (await of('sword')).used === 2, 'the second take in use');
   await page.waitForFunction(() => document.querySelectorAll('.snd[data-id="sword"] .take.pick').length === 2);
-  say(read('picked/sword__2.flac').equals(read('incoming/sword__2.flac')) && read('picked/sword__3.flac').equals(read('incoming/sword__3.flac')) && Object.keys(manifest(repo)).join() === 'sword' && told('sword') === 'sword__2.flac,sword__3.flac', 'both takes are sounds of the game, and the game is told', manifest(repo));
+  say(read('picked/sword__2.flac').equals(read('takes/sword__2.flac')) && read('picked/sword__3.flac').equals(read('takes/sword__3.flac')) && Object.keys(manifest(repo)).join() === 'sword' && told('sword') === 'sword__2.flac,sword__3.flac', 'both takes are sounds of the game, and the game is told', manifest(repo));
   say(json('picks.json').sword.map(r => r.take + r.way).join() === '2a,3b' && json('picks.json').sword[0].prompt === sword0.ways[0].prompt && (await sword.locator('.use').innerText()) === '2 takes in the game, by turns', 'what they were made with is on record, and the page says that they take turns', json('picks.json'));
   // listening
   const listen = sword.locator('.play').nth(1);
@@ -81,7 +81,7 @@ async function thePage() {
   await page.waitForSelector(`.snd[data-id="sword"] [data-act="remove"][data-n="${top}"]`);
   await take(top, 'remove').click();
   await T.until(async () => way(await of('sword'), 'a').made.length === before * 2 - 1, 'the take to go');
-  say(there(`incoming/removed/sword__${top}.flac`), 'a deleted take is moved aside, not erased');
+  say(there(`takes/removed/sword__${top}.flac`), 'a deleted take is moved aside, not erased');
   say((await of('sword')).lacks === 0 && /Nothing is missing/.test((await studio.press('sound-make', { id: 'sword' })).message), 'and it is not made again as missing');
   await studio.press('sound-more', { id: 'sword', way: 'a', count: 1 });
   await idle(studio, 'one more take');
@@ -103,11 +103,11 @@ async function thePage() {
 
   // out of the game again, one after the other
   await studio.press('sound-unpick', { id: 'sword', n: 2 });
-  say(!there('picked/sword__2.flac') && there('incoming/sword__2.flac') && told('sword') === 'sword__3.flac', 'one take is taken out of the game: the other stays in it, and the take itself is kept', manifest(repo));
-  fs.unlinkSync(path.join(repo, 'sound', 'incoming', 'sword__3.flac'));
+  say(!there('picked/sword__2.flac') && there('takes/sword__2.flac') && told('sword') === 'sword__3.flac', 'one take is taken out of the game: the other stays in it, and the take itself is kept', manifest(repo));
+  fs.unlinkSync(path.join(repo, 'sound', 'takes', 'sword__3.flac'));
   say(way(await of('sword'), 'b').made.some(m => m.n === 3 && m.use) && (await fetch(studio.address + '/sound?id=sword&n=3')).status === 200, 'a take that only the game still has is shown and heard');
   await studio.press('sound-unpick', { id: 'sword', n: 3 });
-  say(Object.keys(manifest(repo)).length === 0 && there('incoming/removed/sword__3.flac'), 'and when it is taken out, it is kept with the deleted ones');
+  say(Object.keys(manifest(repo)).length === 0 && there('takes/removed/sword__3.flac'), 'and when it is taken out, it is kept with the deleted ones');
 
   // names from outside
   const status = async u => (await fetch(studio.address + u)).status;
@@ -153,7 +153,7 @@ async function music() {
   say(p && p[3].class_type === 'TextEncodeAceMusicFlash' && p[3].inputs.lyrics === played.lyrics && /^(\[[^\]]+\]\s*)+$/.test(played.lyrics) && /^Instrumental, no voices\./.test(played.prompt) && p[3].inputs['plan_mode.plan'].includes('language: zxx'), 'a piece without voices has its sections and no line to sing', p);
   say(v && v[3].class_type === 'TextEncodeAceMusicFlash' && v[3].inputs.lyrics === sung.lyrics && v[3].inputs.duration === sung.seconds && v[3].inputs['plan_mode.plan'].includes(`bpm: ${sung.plan.bpm}\ncaption: ${JSON.stringify(sung.prompt)}\nduration: 0\nkeyscale: ${sung.plan.key}\nlanguage: la\ntimesignature: ${sung.plan.time}`)
     && v[5].class_type === 'EmptyAceMusicFlashLatentAudio' && v[5].inputs.seconds.join() === '3,1' && v[6].inputs.sampler_name === 'ab3' && v[6].inputs.steps === 15 && v[8].class_type === 'SaveAudioOpus' && v[8].inputs.quality === '192k', 'a sung piece has its lines, its key, its metre, and the workflow of the music model', v);
-  say(there('incoming/mus-town__1.opus') && there('incoming/sword__1.flac') && !there('incoming/mus-town__1.flac'), 'what goes on for minutes is kept in a small file, an effect in a lossless one');
+  say(there('takes/mus-town__1.opus') && there('takes/sword__1.flac') && !there('takes/mus-town__1.flac'), 'what goes on for minutes is kept in a small file, an effect in a lossless one');
 
   await T.stop(studio.child); await T.stop(fake.child);
 }
@@ -181,13 +181,40 @@ async function sync() {
   say(await of(b) === '3!,4', 'a take made there does not get the number of the chosen one', await of(b));
   await b.press('sound-unpick', { id: 'sword', n: 3 }); send(other, 'taken out'); get(maker);
   say(await of(a) === '1,2,3' && Object.keys(manifest(maker)).length === 0, 'what is taken out there is out here, and the take itself is still here', await of(a));
-  say(await of(b) === '4' && (await w0(b)).lacks === Math.max(0, takes - 2) && fs.existsSync(path.join(other, 'sound', 'incoming', 'removed', 'sword__3.flac')), 'and there it lies with the deleted ones and is not made again as missing', await w0(b));
+  say(await of(b) === '4' && (await w0(b)).lacks === Math.max(0, takes - 2) && fs.existsSync(path.join(other, 'sound', 'takes', 'removed', 'sword__3.flac')), 'and there it lies with the deleted ones and is not made again as missing', await w0(b));
   // the takes are gone from this computer: what is in the game stays, and new ones go on from its number
-  await a.press('sound-pick', { id: 'sword', n: 2 }); fs.rmSync(path.join(maker, 'sound', 'incoming'), { recursive: true });
+  await a.press('sound-pick', { id: 'sword', n: 2 }); fs.rmSync(path.join(maker, 'sound', 'takes'), { recursive: true });
   say(await of(a) === '2!', 'without the folder of the takes the chosen ones are still there', await of(a));
   await a.press('sound-more', { id: 'sword', way, count: 1 }); await idle(a, 'one more');
   say(await of(a) === '2!,3', 'and new ones go on from their number', await of(a));
   await T.stop(a.child); await T.stop(b.child); await T.stop(fake.child);
+}
+
+// The takes lay in sound/incoming once, and there they were synced. The Studio moves them to a folder of their own at its start: they leave the
+// repository with the next commit, and stay on the computer that made them. A list for the game that a sync left broken is written anew.
+async function moved() {
+  const { execFileSync } = require('child_process');
+  const git = (where, ...what) => execFileSync('git', ['-C', where, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'core.hooksPath=/dev/null', ...what], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const repo = T.makeRepo('sounds-moved'), at = f => path.join(repo, 'sound', f), put = (f, t) => { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); fs.writeFileSync(at(f), t); }, flac = t => Buffer.concat([Buffer.from('fLaC'), Buffer.from(t), Buffer.alloc(100)]);
+  const [a, b] = inUse(repo).find(x => x.id === 'sword').ways, rec = w => ({ way: w.id, prompt: w.prompt, seconds: 2, model: 'stable_audio_3_medium.safetensors' });
+  for (const n of [1, 2, 3]) put(`incoming/sword__${n}.flac`, flac('sword ' + n));
+  put('incoming/removed/sword__4.flac', flac('sword 4')); put('incoming/mus-map__1.opus', Buffer.concat([Buffer.from('OggS'), Buffer.alloc(100)]));
+  put('incoming/takes.json', JSON.stringify({ sword__1: rec(a), sword__2: rec(a), sword__3: rec(b), sword__4: rec(b), 'mus-map__1': { way: 'a', prompt: 'a road' } }));
+  put('picked/sword__2.flac', flac('sword 2')); put('picks.json', JSON.stringify({ sword: [{ ...rec(a), take: 2 }] }));
+  put('picked/manifest.js', '<<<<<<< HEAD\nwindow.GRAVITAS_SOUNDS = {"v":2,"sounds":{}};\n=======\nwindow.GRAVITAS_SOUNDS = {"v":2,"sounds":{"axe":{}}};\n>>>>>>> 1234\n');
+  // here already: the same first take, another second one, and one that was deleted here
+  put('takes/sword__1.flac', flac('sword 1')); put('takes/sword__3.flac', flac('another third')); put('takes/takes.json', JSON.stringify({ sword__1: rec(a), sword__3: rec(a) }));
+  for (const f of ['.gitattributes', '.gitignore', 'sound/.gitignore']) fs.copyFileSync(path.join(T.repoRoot, f), path.join(repo, f));
+  git(repo, 'init', '-q', '-b', 'main'); git(repo, 'add', '-A'); git(repo, 'add', '-f', 'sound/incoming'); git(repo, 'commit', '-q', '-m', 'as it was');
+  const studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-v'), 'http://127.0.0.1:9');
+  say(!fs.existsSync(at('incoming')) && fs.readFileSync(at('takes/sword__2.flac')).equals(flac('sword 2')) && fs.existsSync(at('takes/removed/sword__4.flac')) && fs.existsSync(at('takes/mus-map__1.opus')), 'the takes have moved, the deleted ones and those of the music too', fs.readdirSync(path.join(repo, 'sound')));
+  say(fs.readFileSync(at('takes/sword__3.flac')).equals(flac('another third')) && fs.readFileSync(at('takes/sword__5.flac')).equals(flac('sword 3')) && fs.readdirSync(at('takes')).filter(f => f.startsWith('sword')).length === 4, 'the same take is kept once, and another one under the same number has a number of its own', fs.readdirSync(at('takes')));
+  const records = JSON.parse(fs.readFileSync(at('takes/takes.json'), 'utf8')); say(records.sword__5.way === b.id && records.sword__3.way === a.id && records.sword__4.way === b.id && records['mus-map__1'].prompt === 'a road', 'their records went with them', records);
+  say(Object.keys(manifest(repo)).join() === 'sword' && !/<<<|>>>/.test(fs.readFileSync(at('picked/manifest.js'), 'utf8')), 'a list for the game that a sync left broken is right again after the start', fs.readFileSync(at('picked/manifest.js'), 'utf8'));
+  const sword = (await sounds(studio)).sounds.find(x => x.id === 'sword'); say(sword.ways[0].made.map(m => m.n + (m.use ? '!' : '')).join() === '1,2!,3' && sword.ways[1].made.map(m => m.n).join() === '5', 'the page has them under their directions', sword);
+  git(repo, 'add', '-A'); git(repo, 'commit', '-q', '-m', 'the takes are out');
+  say(git(repo, 'ls-files', 'sound').trim().split('\n').map(f => f.slice(6)).sort().join() === '.gitignore,picked/manifest.js,picked/sword__2.flac,picks.json,sounds.json' && git(repo, 'status', '--short') === '' && fs.existsSync(at('takes/sword__1.flac')), 'with the next commit they are out of the repository, and still here', git(repo, 'ls-files', 'sound'));
+  await T.stop(studio.child);
 }
 
 // What was made and chosen with the Studio before it knew directions: nothing of it may be lost.
@@ -273,7 +300,7 @@ async function missing() {
 }
 
 (async () => {
-  const only = process.argv[2], all = { thePage, aside, music, before, sync, other, pictures, missing };
+  const only = process.argv[2], all = { thePage, aside, music, moved, before, sync, other, pictures, missing };
   try { for (const k of Object.keys(all)) if (!only || only === k) await all[k](); }
   catch (e) { say(false, 'the test ran to its end', e.stack); }
   await T.cleanUp();

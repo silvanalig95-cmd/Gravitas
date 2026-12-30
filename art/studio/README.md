@@ -383,15 +383,17 @@ the pictures and nothing else.
 - `sound/sounds.json` is only read: sounds, and for each its directions (`ways`), an idea with words, a length, and a model of its
   own. What the designer changes on the page goes to `sound/words.json`, by `sound/direction`; their own directions
   (`own1`, `own2`) stand there as well.
-- A take is `sound/incoming/<id>__<take>`, `.flac` for effects and `.opus` (192 kbit/s) for ambience and music, which would
+- A take is `sound/takes/<id>__<take>`, `.flac` for effects and `.opus` (192 kbit/s) for ambience and music, which would
   be large otherwise. The folder is not synced, only `sound/picked` is. `takes.json` says of which direction a take is. Its seed is the seed of the list plus its
   number, and the number of a deleted take is not used again. Takes of a direction that is gone are shown as earlier takes.
 - `aside` in `sounds.json` sets whole groups aside (ambience and music, since 30 December): they are neither shown nor made, the
   models only they need are not asked for, and `manifest.js` does not name them. What was chosen of them stays in `picked` and `picks.json`.
-- A take in use that was made on another computer has no file and no record in `incoming`: its record is read from `picks.json`,
+- A take in use that was made on another computer has no file and no record in `takes`: its record is read from `picks.json`,
   it counts as made, and new takes go on from its number.
 - A sound may use several takes: copies in `sound/picked` under the same names, recorded in `sound/picks.json`;
-  `sound/picked/manifest.js` (`v: 2`) tells the game, which plays them by turns. What was chosen before there were
+  `sound/picked/manifest.js` (`v: 2`) tells the game, which plays them by turns. It has a line for each sound, so that git can join two
+  computers' choices, and is written anew at every start if it is not right (a sync once left conflict markers in it).
+- Until 0.6.3 the takes lay in `sound/incoming`, which was synced for a while. `TakeOver` moves them to `sound/takes` at the start. What was chosen before there were
   directions (`picked/<id>.flac`) is taken over at the first reading.
 - While takes that can be made wait, `Studio.HeldBack` keeps the pictures in the program's own line.
 - Two workflows: that of ComfyUI's template for Stable Audio 3 (8 steps, cfg 1, `lcm`, `simple`), and for a direction with a

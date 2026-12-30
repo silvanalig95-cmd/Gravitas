@@ -12,11 +12,11 @@ namespace Gravitas.ArtStudio;
 /// <code>
 /// sound/sounds.json                       every sound and its directions, and the models (committed; only read)
 /// sound/words.json                        words and lengths the designer changed, and directions of their own (committed)
-/// sound/incoming/&lt;id&gt;__&lt;take&gt;.flac|.opus   the takes (they stay on this computer)
-/// sound/incoming/takes.json               of which direction each take is, and with which words it was made (stays on this computer)
-/// sound/incoming/removed/                 takes that were deleted: moved here, never erased (stay on this computer)
+/// sound/takes/&lt;id&gt;__&lt;take&gt;.flac|.opus      the takes (they stay on this computer)
+/// sound/takes/takes.json                  of which direction each take is, and with which words it was made (stays on this computer)
+/// sound/takes/removed/                    takes that were deleted: moved here, never erased (stay on this computer)
 /// sound/picked/&lt;id&gt;__&lt;take&gt;.flac|.opus     the takes the game uses (committed)
-/// sound/picked/manifest.js                which sounds there are, for the game (committed)
+/// sound/picked/manifest.js                which sounds there are, for the game (committed; written anew at every start where it is not right)
 /// sound/picks.json                        of which direction each of them is, and its words (committed)
 /// </code>
 /// The list can set whole groups aside ("aside"): they are neither shown nor made, their models are not asked for, and the game is not told
@@ -99,7 +99,13 @@ public sealed partial class Sounds : IAsyncDisposable
         this.own = own;
         this.tuning = tuning;
         comfy = new Comfy(http ?? new HttpClient { Timeout = Timeout.InfiniteTimeSpan });
-        lock (gate) Refresh();
+        lock (gate)
+        {
+            TakeOver();
+            Refresh();
+            // A sync that ended in a conflict can leave a list the game cannot read. The files in picked/ say what is right.
+            if (list.Count > 0) WriteManifest();
+        }
     }
 
     /// <summary>Takes are being made or wait, and ComfyUI can make them: the pictures wait until they are done. A take whose model is missing holds nothing up.</summary>
@@ -114,11 +120,11 @@ public sealed partial class Sounds : IAsyncDisposable
 
     private string ListFile => Path.Combine(folder, "sounds.json");
     private string WordsFile => Path.Combine(folder, "words.json");
-    private string TakesFile => Path.Combine(folder, "incoming", "takes.json");
+    private string TakesFile => Path.Combine(Incoming, "takes.json");
     private string PicksFile => Path.Combine(folder, "picks.json");
     private string ManifestFile => Path.Combine(folder, "picked", "manifest.js");
-    private string Incoming => Path.Combine(folder, "incoming");
-    private string Removed => Path.Combine(folder, "incoming", "removed");
+    private string Incoming => Path.Combine(folder, "takes");
+    private string Removed => Path.Combine(Incoming, "removed");
     private string Picked => Path.Combine(folder, "picked");
     private static bool There(string file) => new FileInfo(file) is { Exists: true, Length: > 0 };
 
@@ -138,6 +144,57 @@ public sealed partial class Sounds : IAsyncDisposable
         read = now;
         return true;
     }
+
+    /// <summary>
+    /// Until version 0.6.3 the takes lay in sound/incoming, which was synced for a while. A sync that brings their removal from the repository
+    /// would delete them on the computer that made them. So they move to a folder that was never synced, and for git they are gone. What lies
+    /// there already stays: the same sound is not kept twice, and another sound under the same number gets a number of its own.
+    /// </summary>
+    private void TakeOver()
+    {
+        string old = Path.Combine(folder, "incoming"), oldRecords = Path.Combine(old, "takes.json");
+        if (!Directory.Exists(old)) return;
+        var before = new Dictionary<string, JsonObject>(StringComparer.Ordinal);
+        ReadRecords(oldRecords, before);
+        ReadRecords(TakesFile, takes);
+        int moved = 0, left = 0;
+        foreach ((string from, string to) in new[] { (old, Incoming), (Path.Combine(old, "removed"), Removed) })
+        {
+            if (!Directory.Exists(from)) continue;
+            foreach (string file in Directory.GetFiles(from).Where(f => Path.GetExtension(f) is ".flac" or ".opus").ToList())
+            {
+                string name = Path.GetFileNameWithoutExtension(file), key = name;
+                try
+                {
+                    List<string> here = new[] { Incoming, Removed }.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, name + ".*")).ToList();
+                    if (here.Any(f => Same(f, file))) { File.Delete(file); continue; }
+                    if (here.Count > 0 && TakeShape().Match(name) is { Success: true } m) key = $"{m.Groups[1].Value}__{Highest(m.Groups[1].Value, old, Path.Combine(old, "removed")) + 1}";
+                    else if (here.Count > 0) key = $"{name}-{Guid.NewGuid().ToString("N")[..6]}";
+                    Directory.CreateDirectory(to);
+                    File.Move(file, Path.Combine(to, key + Path.GetExtension(file)));
+                    if (before.TryGetValue(name, out JsonObject? r)) takes.TryAdd(key, r);
+                    moved++;
+                }
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException) { left++; }
+            }
+        }
+        if (moved > 0) SaveTakes();
+        if (moved + left > 0) own.Log($"The takes moved from sound/incoming to sound/takes: {moved}. Still there, because they could not be moved: {left}.");
+        try
+        {
+            if (left == 0) File.Delete(oldRecords);
+            foreach (string d in new[] { Path.Combine(old, "removed"), old })
+                if (Directory.Exists(d) && !Directory.EnumerateFileSystemEntries(d).Any()) Directory.Delete(d);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { own.Log("The folder sound/incoming could not be cleared: " + e.Message); }
+    }
+
+    private static bool Same(string a, string b) => new FileInfo(a).Length == new FileInfo(b).Length && File.ReadAllBytes(a).AsSpan().SequenceEqual(File.ReadAllBytes(b));
+
+    /// <summary>The highest number a take of this sound has, whether the sound is in the list or not.</summary>
+    private int Highest(string id, params string[] besides) => new[] { Incoming, Removed, Picked }.Concat(besides).Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, id + "__*"))
+        .Select(f => TakeShape().Match(Path.GetFileNameWithoutExtension(f))).Where(m => m.Success && m.Groups[1].Value == id)
+        .Select(m => int.Parse(m.Groups[2].ValueSpan, CultureInfo.InvariantCulture)).DefaultIfEmpty(0).Max();
 
     /// <summary>Reads the lists again where they changed: a sync may have brought new words.</summary>
     private void Refresh()
@@ -347,21 +404,25 @@ public sealed partial class Sounds : IAsyncDisposable
         WriteManifest();
     }
 
+    private static string Plain(string list) => list.ReplaceLineEndings("").Replace(",}};", "}};");
+
     private void WriteManifest()
     {
         Dictionary<string, SortedDictionary<int, long>> used = TakesThere(Picked);
-        var there = new JsonObject();
+        // Each sound has a line of its own, so that two computers can choose for different sounds and git can join it.
+        var lines = new List<string>();
         foreach (Sound s in list)
         {
             if (!used.TryGetValue(s.Id, out SortedDictionary<int, long>? of)) continue;
             var files = new JsonArray();
             foreach (int take in of.Keys)
                 if (FileIn(Picked, s.Id, take) is { } file) files.Put(new JsonObject { ["file"] = Path.GetFileName(file), ["size"] = new FileInfo(file).Length, ["take"] = take });
-            there[s.Id] = new JsonObject { ["group"] = s.Group, ["files"] = files };
+            lines.Add($"\"{s.Id}\":{J.Text(new JsonObject { ["group"] = s.Group, ["files"] = files })}");
         }
-        string text = "window.GRAVITAS_SOUNDS = " + J.Text(new JsonObject { ["v"] = 2, ["sounds"] = there }) + ";\n";
+        string text = "window.GRAVITAS_SOUNDS = {\"v\":2,\"sounds\":{\n" + string.Concat(lines.Select(l => l + ",\n")) + "}};\n";
         bool was = File.Exists(ManifestFile);
-        if (was ? File.ReadAllText(ManifestFile).ReplaceLineEndings("\n") == text : there.Count == 0) return;
+        // A file that says the same in other lines is left alone: a change nobody made would stand in the way of the next sync.
+        if (was ? Plain(File.ReadAllText(ManifestFile)) == Plain(text) : lines.Count == 0) return;
         J.WriteFile(ManifestFile, text);
     }
 
@@ -577,7 +638,7 @@ public sealed partial class Sounds : IAsyncDisposable
         {
             if (!byId.TryGetValue(id, out Sound? s) || take is < 1 or > MostTakes || FileIn(Incoming, id, take) is not { } file) return new Said(false, "That take is no longer there.");
             Aside(file);
-            return new Said(true, $"Take {take} of “{s.Name}” was deleted. It lies in sound/incoming/removed.");
+            return new Said(true, $"Take {take} of “{s.Name}” was deleted. It lies in sound/takes/removed.");
         }
     }
 

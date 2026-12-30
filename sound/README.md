@@ -28,12 +28,12 @@ sound effects in [its makers' report](https://arxiv.org/html/2605.17991). Takes 
 - Listen, and press **Use this** at every take you like, in as many directions as you like. The game plays them by turns, in a mixed order and never
   the same one twice in a row.
 - **Two more takes** of a direction, **Change the words**, or **A direction of your own**, when none is good.
-- Sync with GitHub Desktop. Only the takes in use are uploaded (`sound\picked`). All other takes stay on the computer that made them (`sound\incoming`).
+- Sync with GitHub Desktop. Only the takes in use are uploaded (`sound\picked`). All other takes stay on the computer that made them (`sound\takes`).
 
 ## Listening through a remote desktop
 
 A remote desktop squeezes the sound, so a take cannot be judged through it. Listen and choose at the computer that makes the sounds, or copy its folder
-`sound\incoming` to the same place on another computer: the Studio there shows the takes, and ComfyUI is not needed for listening and choosing.
+`sound\takes` to the same place on another computer: the Studio there shows the takes, and ComfyUI is not needed for listening and choosing.
 
 ## What makes a sound heavy
 
@@ -76,5 +76,6 @@ sound off. It is there from the first take in use on.
   is a passage without singing; answering voices stand in parentheses. The lines are invented Latin. The model does not list Latin among its languages, so
   several takes are needed; Italian (`it`) is the nearest one it lists.
 - Tested against a stand-in for ComfyUI, and the wording of the effects with the real small model. The medium model, which now makes them, and the music model were not run here.
-- The takes were synced for a few hours on 30 December (9e7d501) and then no longer: they made the repository 225 MB larger, and remain in its history.
+- The takes were synced for some hours on 30 December (9e7d501) and then no longer: they made the repository more than 500 MB larger, and remain in its history.
+  They lay in `sound/incoming` then; the Studio moves them to `sound/takes` when it starts.
   Sounds that had takes by then got new seeds, so that new takes are not the old ones over again.
