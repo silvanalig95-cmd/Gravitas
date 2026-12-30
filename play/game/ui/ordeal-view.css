@@ -8,7 +8,7 @@
 .od-w, .od-m { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 15.5px; } .od-w > .ic, .od-m > .ic { flex: none; font-size: 15px; color: var(--accd); } .od-w b { font-weight: 500; color: var(--text); } .od-m > .ic.k-body { color: var(--sym-blood); }
 .od-m .num, .od-l .num { font: 700 1.16em/1 'Cormorant Garamond', serif; font-feature-settings: 'lnum' 1; color: var(--title); } .od-m i { display: inline-block; width: 1px; height: 11px; margin: 0 9px; background: var(--line); }
 .od-you { margin-top: 2px; font: 600 11px/1.3 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
-.od-plate.asks { box-shadow: inset 0 0 0 1px var(--acc), 0 10px 26px rgba(0, 0, 0, .5); }
+.od-plate.od-asks { box-shadow: inset 0 0 0 1px var(--acc), 0 10px 26px rgba(0, 0, 0, .5); }
 /* what else hangs under the strip: first what your character says, then who is here, then the Ordeal; what you were just given stands beside it */
 .rv-strip:has(> .rv-line) > .od-plate { top: calc(100% + 38px); } .rv-strip:has(> .wv-chips) > .od-plate { top: calc(100% + 53px); } .rv-strip:has(> .rv-line):has(> .wv-chips) > .od-plate { top: calc(100% + 81px); }
 .rv-strip:has(> .od-plate) ~ .rv-said { left: 434px; top: 140px; max-width: 560px; } .rv-strip:has(> .rv-line):has(> .od-plate) ~ .rv-said { top: 169px; } .rv-strip:has(> .wv-chips):has(> .od-plate) ~ .rv-said { top: 184px; } .rv-strip:has(> .rv-line):has(> .wv-chips):has(> .od-plate) ~ .rv-said { top: 212px; }
@@ -22,3 +22,5 @@
 @media (max-width: 1480px) { .od-plate { width: 372px; } }
 /* lower screens: the beginning, which says the most, stands closer together */
 @media (max-height: 960px) { .rv.beside .rv-sheet.ordeal:first-child > .od-pass { margin-top: 10px; } .od-pass p { font-size: 16.5px; line-height: 1.36; margin-bottom: 4px; } .rv.beside .rv-sheet.ordeal > .od-do { margin-top: 9px; font-size: 16.5px; line-height: 1.36; } .od-l { margin-top: 12px; padding-top: 9px; gap: 4px; } .od-l p, .od-l li { font-size: 15px; line-height: 1.32; } .od-l ul { gap: 1px; } }
+/* the panel would run past the lower edge (run-view.js, artFit): the head stands higher, the passage closer */
+.rv.beside .rv-sheet.ordeal.slim:is(.none, :not(.painted)):first-child > .ehead { padding-top: 46px; } .rv-sheet.ordeal.slim .od-pass p { font-size: 16px; line-height: 1.32; } .rv.beside .rv-sheet.ordeal.slim:first-child > .od-pass { margin-top: 7px; } .rv.beside .rv-sheet.ordeal.slim > .od-do { margin-top: 7px; }

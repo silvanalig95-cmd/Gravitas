@@ -30,14 +30,14 @@ function make({ R, S, K, esc, ui, sheet, evArt, told, pickRow }) {
 
   // ---- the plate ----
   function plate() { const n = N; if (!n || !n.id && !n.choices.length) return ''; const asks = n.choices.length > 0, art = n.art && artOf(n.art, 128);
-    return `<button type="button" class="od-plate${asks ? ' asks' : ''}${n.over ? ' over' : ''}" data-do="ordeal:open"><span class="od-pic"><i>${art || `<span class="od-sign">${ic('trait')}</span>`}</i></span>
+    return `<button type="button" class="od-plate${asks ? ' od-asks' : ''}${n.over ? ' over' : ''}" data-do="ordeal:open"><span class="od-pic"><i>${art || `<span class="od-sign">${ic('trait')}</span>`}</i></span>
       <span class="od-t"><span class="t-label">Your Ordeal${n.over ? ' is over' : ''}</span><b class="od-name">${esc(n.over ? n.goal : n.title)}</b>${n.over ? '' : `<span class="od-goal">${rich(n.goal || n.ask)}</span>`}${n.over ? '' : where(n.where.slice(0, 3))}${n.over ? '' : measure(n.measure)}${asks && !n.over ? '<span class="od-you">You have to choose</span>' : ''}</span></button>`; }
   // a picture of the events: the first of those named that has been painted
   const artOf = (id, w) => { for (const x of String(id).split('|')) { const h = evArt(x, w); if (h) return h; } return ''; };
 
   // ---- the panel ----
   const list = (label, l, cls) => l.length ? `<div class="od-l${cls ? ' ' + cls : ''}"><div class="t-label">${label}</div>${l.map(t => `<p>${rich(t)}</p>`).join('')}</div>` : '';
-  const passage = p => p ? `<div class="od-pass">${String(p.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join('')}</div>` : '';
+  const passage = p => p ? `<div class="od-pass">${String(p.text).split(/\n+/).map(t => `<p>${esc(t)}</p>`).join('')}${p.source && root.Sources ? root.Sources.below(p.source, p.text, p.original) : ''}</div>` : '';
   function panel() { const n = N; if (!n || !ui.od || busy()) return ''; const whole = ui.od === 'whole' && !n.over, cards = n.choices.length && n.choices.every(c => c.card), art = n.art ? artOf(n.art, 400) : '';
     const head = (label, title, text) => `${art}<div class="ehead"><div><div class="t-label">${label}</div><h3>${esc(title)}</h3>${text}</div></div>`, foot = (t, quiet) => `<div class="foot">${K.btn(t, { quiet, attrs: 'data-do="ordeal:close"' })}</div>`, cls = 'event ordeal' + (art ? ' painted' : '');
     const line = n.line ? `<p class="od-line">${esc(n.line)}</p>` : '', open = !whole || n.choices.length > 0;

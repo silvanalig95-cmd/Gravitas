@@ -224,7 +224,7 @@ function putBack(f) { f.discard.push(...f.shown.filter(c => !c.forced).map(c => 
 // An enemy that can break gives up when it stands at its breaking point or below: its own number and your Fear on it, never more than half of what it began with.
 // At 0 it is slain. So an enemy that breaks is slain only by a loss that takes it from above the breaking point to 0 at once.
 const canPay = f => Math.max(0, f.body - (f.body <= breaksAt(f) ? 0 : breaksAt(f)) - 1);   // the most Health an enemy pays for a card of its own: it neither breaks nor kills itself
-// brokeAt: the Health at which a card broke it. Fear raises the point by 1 each, up to two thirds of the Health the enemy started with (RULES.fearUpTo). breakAt of the data is the point at level 0: it grows with the enemy's Health (begin)
+// brokeAt: the Health at which a card broke it. Fear raises the point by 1 each, up to 60% of the Health the enemy started with (RULES.fearUpTo). breakAt of the data is the point at level 0: it grows with the enemy's Health (begin)
 function breaksAt(f) { return f.breakAt > 0 && !f.stands ? Math.max(f.brokeAt || 0, Math.min(f.breakAt, f.max), Math.min(Math.floor(f.max * RULES.fearUpTo), f.breakAt + f.fear)) : 0; }
 function fallen(f) { if (f.body <= 0) return 'slain'; return f.body <= breaksAt(f) ? 'broke' : null; }
 // The enemy breaks at the moment it stands at its breaking point or below, also in the middle of your round, and the fight goes on (see A BROKEN ENEMY).
@@ -514,7 +514,7 @@ function yieldNow(S) { const F = S.fight; if (!F || F.done || !FOES[F.foe.id].yi
 // The ends: 'slain' · 'broke' with F.escaped { chance, round } (it got away; own: by a card of its own) · 'broke' with F.spared (you let it go).
 const TEMPERS = ['coward', 'order', 'bolts', 'bargains', 'stand'];
 // The chance in 100 that it gets away, by temper, and what moves it. rise: for every round in which it has tried. least and most: the chance is never less or more, unless a card says that it cannot get away
-RULES.fearUpTo = 2 / 3;
+RULES.fearUpTo = .6;
 RULES.flight = { base: { coward: 75, order: 55, bolts: 85, bargains: 40 }, rise: { coward: 15, order: 25, bolts: 15, bargains: 15 }, fear: 2, fearMost: 20, lost: 1, bleed: 2, bleedMost: 16, stalled: 25, block: 20, cost: 1, least: 5, most: 95 };
 // Which numbers of a broken enemy are halved: 'all' is the rule. 'damage' (its attacks alone) and 'none' are here for the simulator's comparisons
 RULES.dull = 'all';

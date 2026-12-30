@@ -124,7 +124,7 @@ function planWords(id) { const P = X.planOf(id); if (!P) return; const rows = l 
 const TEMPER = { coward: 'it goes behind its Guard and soon gets away', order: 'it falls back in good order, and gets away more easily with every round', bolts: 'it bolts, without Guard', bargains: 'it would come to terms: weak cards, a low chance to get away', stand: 'a last stand: it never gets away, nothing of it is halved, and its cards give no Guard' }, SPARE = { lead: 'sites near you shown', favour: 'Favour with its realm', gear: 'a piece of gear', tale: 'Renown', rest: 'Health and Nerve' };
 function entry(id, f) { const B = (GAME.foes[id] || {}).broken;
   const facts = [`stage ${f.stage}`, f.role, (([a, b]) => `${a === b ? a : `${a} to ${b}`} cards a round`)(X.cardsAt(id, 0, 0)), `Health ${f.body[0]} and ${f.body[1]} a level`, 
-    f.band ? `a band of ${f.band}` : null, f.armour ? `Armour ${f.armour}` : null, f.breakAt ? `breaks at ${f.breakAt} (${Math.round(100 * f.breakAt / f.body[0])}% of its Health, at every level)` : 'does not break', natureWords(f), `first met at level ${f.from}`].filter(Boolean);
+    f.band ? `a band of ${f.band}` : null, f.armour ? `Armour ${f.armour}` : null, f.breakAt ? (n => `breaks at ${n} (${Math.round(100 * n / f.body[0])}% of its Health, at every level)`)((GAME.foes[id] || f).breakAt) : 'does not break', natureWords(f), `first met at level ${f.from}`].filter(Boolean);
   out(`### ${f.name}${mark(f)}${f.wants ? ' †' : ''}`, '', `\`${id}\` · ${facts.join(' · ')}`, '', `> ${f.line}`, '');
   if (f.habit) out(`**Habit.** ${show(f.habit)}`, '');
   if (f.twist) out(`**Twist.** ${show(f.twist)}`, '');

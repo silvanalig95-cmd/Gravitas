@@ -199,6 +199,7 @@ function tipHtml(spec, a) {
   if (spec.no) h += `<p class="no">${esc(spec.no)}</p>`;
   if (spec.words) h += spec.words.map(w => wordHtml(w, spec.foe)).join('');
   if (spec.foot) h += `<p class="foot">${esc(spec.foot)}</p>`;
+  if (spec.src) h += `<div class="w"><b>${esc(spec.src[0])}</b>${spec.src[1] ? `<span class="orig">${esc(spec.src[1])}</span>` : ''}</div>`;   // the words of a real work as they were first written (sources.js)
   return h || null;
 }
 // A card's name, wherever it is written, finds the card.
@@ -228,7 +229,7 @@ function cardTip(spec) { const F = X(); if (!F) return null; let id = spec.card,
   if (!F.CARDS[id]) return null; const ref = { id, up }, S = spec.ahead && CFG.ahead ? CFG.ahead(id) : CFG.state(), I = info(ref, S, { side: spec.side }), more = helpHtml({ id, up, side: spec.side });
   return `<div>${card(ref, S, { side: spec.side, tips: false })}</div><div class="side"><h4>${esc(I.K.name)}</h4><span class="k">${esc(I.kind)}</span>${I.K.flavour ? `<p class="flav">${esc(I.K.flavour)}</p>` : ''}${I.K.most ? `<p>Your deck can hold no more than ${I.K.most} of this card.</p>` : ''}${[].concat(spec.t || []).filter(Boolean).map(t => `<p>${rich(t, { tips: false })}</p>`).join('')}${spec.foot ? `<p class="foot">${esc(spec.foot)}</p>` : ''}</div>${more ? `<div class="kit-help in">${more}</div>` : ''}`; }
 function showTip(a) { if (TIP.off || !a.isConnected) return; let spec = a.getAttribute('data-tip'); if (!spec) return; if (spec[0] === '{') { try { spec = JSON.parse(spec); } catch (e) { return; } }
-  const html = tipHtml(spec, a); if (!html) return; const el = TIP.el = doc.createElement('div'); el.className = 'kit-tip' + (typeof spec === 'object' && spec.card || (typeof spec === 'string' && spec.startsWith('card:')) ? ' withcard' : ''); el.setAttribute('role', 'tooltip'); el.innerHTML = html; doc.body.appendChild(el);
+  const html = tipHtml(spec, a); if (!html) return; const el = TIP.el = doc.createElement('div'); el.className = 'kit-tip' + (typeof spec === 'object' && spec.card || (typeof spec === 'string' && spec.startsWith('card:')) ? ' withcard' : ''); el.setAttribute('role', 'tooltip'); el.innerHTML = html; if (root.Sources) root.Sources.mark(el); doc.body.appendChild(el);   // Sources: whose words these are (sources.js)
   const r = a.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = root.innerWidth, vh = root.innerHeight, gap = 9;
   let x = r.left + Math.min(0, (r.width - Math.min(w, 60)) / 2), y = r.bottom + gap; if (y + h > vh - 6) y = vh - h - 3 >= r.bottom + 2 ? vh - h - 3 : r.top - gap - h >= 6 ? r.top - gap - h : Math.max(6, vh - h - 6);
   if (y < r.bottom && y + h > r.top) x = r.right + gap + w <= vw - 6 ? r.right + gap : r.left - gap - w;   // no room above or below: stand beside it
@@ -557,18 +558,18 @@ function figure(id, mul, o) { o = o || {}; mul = mul || 2; const w = o.w || 96, 
   return `<span class="kit-fig${src || fin ? '' : ' noart'}${fin ? ' final' : ''}${base ? ' named' : ''}${o.cls ? ' ' + o.cls : ''}" style="width:${bw}px;height:${bh}px">${base ? `<span class="kf-base">${base}</span>` : ''}${src || fin ? (fin ? '' : '<canvas class="kit-halo" width="1" height="1" aria-hidden="true"></canvas>') + pix(src, w, h, mul, '', '', o.of, o.look).replace('<canvas ', fin && o.flip ? '<canvas data-flip="1" ' : '<canvas ') : ''}</span>`; }
 
 // ---- tiles and plates
-// The stones of a rarity, as the card's foot has them: a stone between two studs (legendary), a black opal between two purple stones (mythic).
-const RARE = ['#a3a9b3', '#6fa8f2', '#f2c44e', '#f06a2a', '#9a62ea'], n2 = v => +(+v).toFixed(2);
-function facet(t, cx, cy, h, flank) { const mix = (a, b, p) => `color-mix(in srgb, ${a} ${Math.round(p * 100)}%, ${b})`, g = flank ? ['#c9a6fb', '#9a62ea', '#6a3fc0', '#41247e'] : t === 4 ? ['#86ead6', '#a678f6', '#3a2a96', '#f0884a'] : [mix(RARE[t], '#fff', .55), RARE[t], mix(RARE[t], '#000', .76), mix(RARE[t], '#000', .5)], o = h + 1.3;
+// The stones of a rarity, as the card's foot has them: a stone between two studs (legendary), a stone in the four mythic colours between two small ones (mythic). side: 'l' or 'r', the small stone of that side.
+const RARE = ['#a3a9b3', '#6fa8f2', '#f2c44e', '#f06a2a', '#a8a03c'], n2 = v => +(+v).toFixed(2);
+function facet(t, cx, cy, h, side) { const mix = (a, b, p) => `color-mix(in srgb, ${a} ${Math.round(p * 100)}%, ${b})`, mc = side === 'l' ? 'var(--m1)' : 'var(--m4)', g = side ? [mix(mc, '#fff', .6), mix(mc, '#fff', .8), mix(mc, '#000', .7), mix(mc, '#000', .5)] : t === 4 ? [mix('var(--m1)', '#fff', .72), 'var(--m2)', 'var(--m3)', 'var(--m4)'] : [mix(RARE[t], '#fff', .55), RARE[t], mix(RARE[t], '#000', .76), mix(RARE[t], '#000', .5)], o = h + 1.3;
   return `<path d="M${cx} ${n2(cy - o)}L${n2(cx + o)} ${cy}L${cx} ${n2(cy + o)}L${n2(cx - o)} ${cy}Z" fill="#06070a"/><path d="M${cx} ${n2(cy - h)}L${n2(cx - h)} ${cy}H${cx}Z" fill="${g[0]}"/><path d="M${cx} ${n2(cy - h)}L${n2(cx + h)} ${cy}H${cx}Z" fill="${g[1]}"/><path d="M${n2(cx - h)} ${cy}L${cx} ${n2(cy + h)}V${cy}Z" fill="${g[2]}"/><path d="M${n2(cx + h)} ${cy}L${cx} ${n2(cy + h)}V${cy}Z" fill="${g[3]}"/>`; }
 function stones(t) { const h = t === 4 ? 7 : 6.5; let x = '';
   if (t === 3) x += [-1, 1].map(d => `<path class="stud" d="M${n2(d * (h + 8))} -2.7l2.7 2.7l-2.7 2.7l-2.7-2.7Z"/>`).join('');
-  if (t === 4) x += `<path d="M${n2(-h - 16)} 0L0 ${n2(-h - 3.4)}L${n2(h + 16)} 0L0 ${n2(h + 3.4)}Z" fill="#2b1658" stroke="#9a62ea" stroke-width=".7"/>` + facet(4, n2(-h - 8.6), 0, 3.2, true) + facet(4, n2(h + 8.6), 0, 3.2, true);
+  if (t === 4) x += `<path d="M${n2(-h - 16)} 0L0 ${n2(-h - 3.4)}L${n2(h + 16)} 0L0 ${n2(h + 3.4)}Z" fill="#14110d" stroke="#8a7a3a" stroke-width=".7"/>` + facet(4, n2(-h - 8.6), 0, 3.2, 'l') + facet(4, n2(h + 8.6), 0, 3.2, 'r');
   return x + facet(t, 0, 0, h); }
 // A thing as a square tile, and always an element: its finished picture where there is one (a person cut to head and shoulders), else
 // its placeholder, else a plain tile: gear with the sign of its slot, a follower with the sign of one, anything else with its first letter. The tile is ruled in the colour of its rarity: one struck rule,
 // a black line outside, a dark line against the picture; a legendary has a boss at each corner and its stone between two studs in the
-// lower rule, a mythic a royal-purple rule, a second line of opal, corner stones and the black opal.
+// lower rule, a mythic a tarnished rule, a second line in the mythic colours, corner stones and its long stone.
 // kind: 'gear' | 'follower' | 'hero' | 'enemy' | 'place'. o.size: the side in points (96; under 70 the small cut). o.tier: the rarity (read from
 // the data for gear and followers). o.name: the name, where the data does not hold the thing. o.look: see Kit.final. o.cls, o.attrs: for the element.
 const SLOT_SIGN = { hand: 'hand', off: 'guard', body: 'mail', feet: 'feet', charm: 'charm', pack: 'pack' };   // gear without a picture shows the sign of its slot
@@ -578,7 +579,7 @@ function tile(kind, id, o) { o = o || {}; const D = (root.Run && root.Run.D) || 
     : src && person ? `<span class="tp" style="left:${n2(-21 * w / 54)}px;top:${n2(-8 * w / 54)}px">${pix(src, 96, 128, n2(w / 54), '', '', false)}</span>`
     : src ? pix(src, k === 'place' ? 364 : 96, k === 'place' ? 150 : 96, n2(k === 'place' ? w / 150 : w / 96), k === 'place' ? 'tpl' : '', '', false) : k === 'gear' && SLOT_SIGN[R.slot] || k === 'follower' ? `<b class="tl-sign">${icon(k === 'gear' ? SLOT_SIGN[R.slot] : id === 'hound' ? 'hound' : 'companion')}</b>` : `<b class="tl-letter">${esc((String(name).replace(/^(the|a|an)\s+/i, '')[0] || '?').toUpperCase())}</b>`;
   const C = ['a', 'b', 'c', 'd'], more = t === 3 ? C.map(c => `<i class="cb ${c}"></i>`).join('') + `<svg class="st" width="44" height="16" viewBox="-22 -8 44 16"><path class="bed" d="M-20 0L-13.5-6.5H13.5L20 0L13.5 6.5H-13.5Z"/>${stones(3)}</svg>`
-    : t === 4 ? '<i class="opal"></i>' + C.map(c => `<svg class="cs ${c}" width="10" height="10" viewBox="0 0 10 10">${facet(4, 5, 5, 3.3, true)}</svg>`).join('') + `<svg class="st" width="56" height="22" viewBox="-28 -11 56 22">${stones(4)}</svg>` : '';
+    : t === 4 ? '<i class="opal"></i>' + C.map(c => `<svg class="cs ${c}" width="10" height="10" viewBox="0 0 10 10">${facet(4, 5, 5, 3.3, c === 'a' || c === 'c' ? 'l' : 'r')}</svg>`).join('') + `<svg class="st" width="56" height="22" viewBox="-28 -11 56 22">${stones(4)}</svg>` : '';
   return `<span class="kit-tile r${t} k-${k}${sm ? ' z-s' : ''}${fin || src ? '' : ' none'}${o.cls ? ' ' + o.cls : ''}" style="--s:${s}px"${o.attrs ? ' ' + o.attrs : ''}><span class="win">${pic}<i class="ov"></i></span>${more}</span>`; }
 // A place in the Plate frame: its picture (finished, else the placeholder) w × h points large, in a bronze bar with a dark line against
 // the picture. o.name: true (the place's own name) or a name: the frame then stands on a base that carries it. o.cls, o.attrs.
@@ -596,6 +597,12 @@ const RARITY = ['Common', 'Uncommon', 'Rare', 'Legendary', 'Mythic'];
 const TRAIT = { held: 'Held', once: 'Once in a fight', used: 'Used up', oath: 'Oath', foul: 'Foul', litany: 'Litany', opening: 'Begins in hand' };
 // The card's gilded line, in the card's measure (216 by 304): it stands in .c-frame, above the painting and the plate, and steps in at each corner.
 const FRAME = (d => `<svg viewBox="0 0 216 304" width="216" height="304"><path class="f-hi" transform="translate(.9 .9)" d="${d}"/><path class="f-cut" d="${d}"/><path class="f-au" d="${d}"/></svg>`)('M11.5 5.5H204.5V11.5H210.5V292.5H204.5V298.5H11.5V292.5H5.5V11.5H11.5Z');
+// The corner stones of a mythic card: a small square stone, cut like the ones in the middle, in the step that the border makes at each lower corner.
+const CORNERS = (() => { const sq = (x, y, h, c) => { const t = h * .46, m = (p, q) => `color-mix(in srgb, ${c} ${p}%, ${q})`, P = (l, f) => `<path fill="${f}" d="M${l.map(q => q.map(n2).join(' ')).join('L')}Z"/>`,
+    A = [x - h, y - h], B = [x + h, y - h], C = [x + h, y + h], D = [x - h, y + h], a = [x - t, y - t], b = [x + t, y - t], d = [x + t, y + t], e = [x - t, y + t];
+    return `<path fill="#08090b" d="M${n2(x - h - 1.1)} ${n2(y - h - 1.1)}H${n2(x + h + 1.1)}V${n2(y + h + 1.1)}H${n2(x - h - 1.1)}Z"/>` + P([A, B, b, a], m(62, '#fff')) + P([A, a, e, D], m(88, '#fff')) + P([B, C, d, b], m(78, '#000')) + P([D, e, d, C], m(52, '#000')) + P([a, b, d, e], c)
+      + `<path d="M${n2(x - t + .3)} ${n2(y - t + .5)}H${n2(x + t * .4)}" stroke="#fff" stroke-opacity=".55" stroke-width=".7"/>`; };
+  return `<svg class="c-corner" viewBox="0 0 216 304" width="216" height="304">${sq(5.9, 298.1, 2.9, 'var(--m1)')}${sq(210.1, 298.1, 2.9, 'var(--m4)')}</svg>`; })();
 // The stone of the slab: a small tile of specks, drawn once into a canvas and used as a background image (--tx-stone). Nothing is filtered.
 let stoned = false;
 function stone() { if (stoned) return; stoned = true; if (typeof document === 'undefined') return;
@@ -608,7 +615,7 @@ function stone() { if (stoned) return; stoned = true; if (typeof document === 'u
 // Each rarity has a stone of its own cut, and it grows with the rarity: a common card has a plain iron stud, an uncommon one a stone of four
 // facets and a small one at each side of it, a rare one a table cut into it and two small ones at each side. From there on a setting grows to the sides and not upwards, so that it stays clear of the words above it
 // (no setting rises higher than the one of an uncommon card): a legendary card has a long stone and a row of small ones at each side, and a mythic
-// one a long opal between two shorter ones, with a row of small stones beyond them.
+// one a long stone in four colours between two shorter ones, with a row of small stones beyond them, in the first colour at the left and the last at the right.
 function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
   const stone = (x, h, off, cls) => { const cy = base - h, pk = r2(cy - h - off), f = r2(18.5 - pk);
     return { f, mask: `<path class="s-mask" d="M${r2(x - f + .5)} 19.4V18L${x} ${r2(pk - .3)}L${r2(x + f - .5)} 18V19.4Z"/>`, bez: `<path class="s-bez" d="M${r2(x - f)} 18.5L${x} ${pk}L${r2(x + f)} 18.5"/>`,
@@ -627,10 +634,10 @@ function setting(t) { const cx = 32, base = 20, r2 = n => +n.toFixed(2);
     const face = o.map((q, k) => `<path class="${tones[k]}" d="${P([q, o[(k + 1) % 6], i[(k + 1) % 6], i[k]])}"/>`).join(''), third = r2((w - h * 1.4) / 3), tb = table.length > 1
       ? table.map((c, k) => { const y0 = r2(cy - h * .46), y1 = r2(cy + h * .46), n = table.length, at = (e, d) => r2(clampX(x - third * 1.9 + e * (third * 3.8 / n) + d)), clampX = v => Math.max(i[1][0], Math.min(i[2][0], v)); return `<path class="${c}" d="${P([[k ? at(k, 1.6) : i[1][0], y0], [k < n - 1 ? at(k + 1, 1.6) : i[2][0], y0], ...(k < n - 1 ? [[at(k + 1, -1.6), y1]] : [i[3], i[4]]), ...(k ? [[at(k, -1.6), y1]] : [i[5], i[0]])])}"/>`; }).join('') : `<path class="${table[0]}" d="${P(i)}"/>`;
     return { f, mask: `<path class="s-mask" d="M${r2(x - f + .5)} 19.4V18L${r2(x - g)} ${r2(pk - .3)}H${r2(x + g)}L${r2(x + f - .5)} 18V19.4Z"/>`, bez: `<path class="s-bez" d="M${r2(x - f)} 18.5L${r2(x - g)} ${pk}H${r2(x + g)}L${r2(x + f)} 18.5"/>`,
-      gem: `<g class="s-gem">${face}${tb}<path class="gl" d="M${r2(o[1][0] + 1)} ${r2(cy - h + 1.1)}H${r2(x + w * .1)}"/></g>` }; };
+      gem: `<g class="s-gem${x < cx ? ' lft' : x > cx ? ' rgt' : ''}">${face}${tb}<path class="gl" d="M${r2(o[1][0] + 1)} ${r2(cy - h + 1.1)}H${r2(x + w * .1)}"/></g>` }; };
   // a low step of the rule at both sides of the stones: from a to b (from the middle), with small stones in the channel under it
   const step = (a, b, xs) => [-1, 1].map(d => { const X = v => r2(cx + d * v); return { mask: `<path class="s-mask" d="M${X(a)} 19.4V15.4H${X(b - 3.4)}L${X(b)} 18.8V19.4Z"/>`, bez: `<path class="s-bez" d="M${X(a)} 14.6H${X(b - 3.9)}L${X(b)} 18.5"/>`,
-    gem: xs.map(([v, h]) => `<g class="s-gem side">${four(X(v), 19.6, h)}</g>`).join('') }; });
+    gem: xs.map(([v, h]) => `<g class="s-gem side ${d < 0 ? 'lft' : 'rgt'}">${four(X(v), 19.6, h)}</g>`).join('') }; });
   if (t < 3) { const m = stone(cx, t === 1 ? 5.6 : 6.6, 4.24), S = t === 1 ? step(m.f - 3.9, 29, [[20.5, 2.6]]) : step(m.f - 3.9, 43, [[23.5, 3], [33.5, 2.4]]);   // the small stones beside an uncommon and a rare one
     return svg(S.map(p => p.mask).join(''), S.map(p => p.bez).join(''), m.mask, m.bez, m.gem, S.map(p => p.gem).join('')); }
   const L = t === 3 ? [long(cx, 15, 4.7, ['g1', 'g1', 'g2', 'g4', 'g4', 'g3'], ['gt'])] : [long(cx, 17, 4.7, ['g1', 'g2', 'g1', 'g4', 'g3', 'g3'], ['o1', 'o2', 'o3', 'o4']), long(cx - 38, 7.4, 3.4, ['g2', 'g1', 'g2', 'g3', 'g3', 'g3'], ['gt']), long(cx + 38, 7.4, 3.4, ['g2', 'g1', 'g2', 'g3', 'g3', 'g3'], ['gt'])];
@@ -759,7 +766,7 @@ function card(ref, S, o) { o = o || {}; stone(); crispSoon(); const I = info(ref
     <div class="c-panel"><div class="c-bar"><div class="c-name${nl > 19 ? ' xlong' : nl > 14 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div></div>
       <div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${W.html}</div>${nowLine}</div>
       <div class="c-type">${schoolMark(K, t)}<span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div></div></div>
-    ${I.tier != null ? setting(I.tier) : ''}<i class="c-frame">${FRAME}</i><div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
+    ${I.tier != null ? setting(I.tier) : ''}<i class="c-frame">${FRAME}</i>${I.tier === 4 ? CORNERS : ''}<div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
   </div></div>`; }
 // a card face down, at any size; with n it is a pile: empty at 0, stacked from 2
 function back(o) { o = o || {}; const s = o.scale || 1, one = `<span class="cback" style="transform:scale(${s})"><span><b>G</b></span></span>`, n = o.n;

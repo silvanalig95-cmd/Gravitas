@@ -484,6 +484,18 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - `node play/game/ordeal-view.test.js <game folder> [1534x862]` walks the stories with the mouse on three screen sizes and measures every decision: nothing over anything, nothing cut off, every click does what it says.
   It ends fights behind the page's back; therefore it calls `GAME.closeFight()` after that.
 
+## Whose words a line is (sources.js, sources.css)
+
+The designer (30 December) wants to see where a borrowed line comes from, and to know what is written for the game and what is not.
+
+- **Where there is room** (an event, the head of an open place, a passage of an Ordeal) the work is written below the text. **Elsewhere** a small open book stands behind the line; the pointer on it opens a box with the work, its author,
+  and the words of the original, or "Word for word as in the original". In the box of a card or a piece of gear the work is written, because nothing in a box can be pointed at. **A line without any of this was written for the game.**
+- No screen has to do anything for it. `data/build.js` writes `from` (the words → the number of the work, the original where it differs, the verse), and `sources.js` finds these words on the page after a screen is drawn and before it is measured.
+- The enemy's or your own speech stays as long as the pointer rests on its mark.
+- The menu's sheet "Whose words these are" links every work.
+- How a title and an author are shown stands in `design/writing/library/credits.json`, where the library's own wording is too long.
+- `node play/game/sources.test.js <game folder> [1534x862]`: every borrowed line has its mark once, none of ours has one, and the box names the work and stays on the screen.
+
 ## Attacks and effects on the battlefield (data/strokes.js, fight-shapes.js, fight-fx.js)
 
 What a card does is played out on the battlefield, between the card and the frame of the one it is meant for, and it is played as what the card is: a sword

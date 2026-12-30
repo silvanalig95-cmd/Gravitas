@@ -1,20 +1,222 @@
 {
   "_what": "The pictures of the Ordeals (play/game/data/stories/), of the cards their ends give, and of the one who may come along.",
-  "event/ordeal-who-paid": {"shot": "wide", "subject": "a farm kitchen table with one bowl and a packed canvas bag on it, and a girl of twelve in a buttoned dark blue wool coat sitting upright behind it, her brown hair plaited, looking towards the open door", "setting": "in a low whitewashed farm kitchen at night, with a banked hearth, a wooden stair going up in the dark behind her, and one tallow candle on the table", "mood": "She has been waiting for somebody, and is ready to go. One candle in a dark, tidy kitchen."},
-  "event/ordeal-six-sacks": {"shot": "wide", "subject": "a two-wheeled wooden farm cart standing crosswise on a muddy road, loaded with six full grain sacks tied with cord, one thin brown horse in the shafts with its head low", "setting": "among bare brown fields with a small village of thatched roofs far off, under a low grey-yellow evening sky with torn cloud", "mood": "Quiet and wrong: nobody holds the reins. The last flat yellow light lies on the sacks."},
-  "card/tr_owednothing": {"shot": "pair", "subject": "a lean mercenary in a worn dark leather coat lunging forward with a short sword, an empty purse hanging open at his belt, and three paces before him a man in a grey cloak staggering back", "setting": "in a narrow lane between timbered houses at night, wet cobbles underfoot, a dim lantern far behind", "who": "two", "light": "night", "mood": "Fast and without any bargaining. Cold lantern light on wet stone."},
-  "card/tr_countittwice": {"shot": "detail", "subject": "a mercenary's gloved hand laying silver coins in two even rows beside a bare dagger with a dark stained blade", "setting": "on a scarred tavern table, close to the stub of a burning tallow candle", "who": "a hand", "light": "fire", "mood": "The sum is right, and it is counted again. Low yellow candlelight on silver."},
-  "follower/annik": {"subject": "a girl of twelve with a long narrow face, narrow watchful grey eyes and brown plaited hair, in a buttoned dark blue wool coat too large for her, a packed canvas bag held at her chest with both arms, looking aside", "setting": "before the grey stone wall of a last house at dawn, with a bare hedge dim behind her shoulder", "mood": "Patient and unimpressed: she was here first. Pale early light from the left."},
-  "event/ordeal-the-outlaw": {"shot": "wide", "subject": "a man soaked to the skin in a coarse dark cloak, standing knee deep in black water with a smoking wooden fire barrel on his shoulder, looking back over the channel at a timber house that burns from door to roof", "setting": "on a snowy winter shore at night, the fire reflected in a long red streak on the water, bare rocks and drifting snow around him", "mood": "He has what he came for, and only now sees the price. One great fire in a cold black night."},
-  "event/ordeal-the-cursed-gold": {"shot": "wide", "subject": "an open hide sack spilling old gold rings, cups and coins on wet stones beside a dark pool, and the long arm of a dwarf reaching out of a crack in the rock towards one single ring that lies apart", "setting": "at the foot of a narrow waterfall between black rocks, with ferns and dripping moss", "mood": "Rich and poisonous. The gold is the only warm colour in a cold green gorge."},
-  "event/ordeal-the-burning": {"shot": "wide", "subject": "a long timber hall on fire with its roof fallen in, and one man with a smouldering cloak and singed hair creeping away low along the ground under the smoke, while dark armed figures stand with their backs to him before the door", "setting": "in a flat bare valley before dawn, a small stream in the foreground, thick smoke blowing over it", "mood": "Nobody has counted who got out. Red fire behind, blue darkness ahead."},
-  "event/ordeal-the-poisoned-lord": {"shot": "wide", "subject": "a pale young nobleman in a fine green hunting coat bent over the neck of his horse with one hand on his stomach, and two dead hounds stretched out on the road behind him", "setting": "on a forest road at the edge of a dark green wood, at dusk, with a far tower on a hill", "mood": "He still thinks he will be home tonight. Sickly yellow evening light under dark trees."},
-  "card/tr_hotiron": {"shot": "detail", "subject": "two bare scarred hands closing around a short bar of glowing red iron, smoke rising between the fingers", "setting": "in front of a stone altar in a cold church, early light falling through one narrow window", "who": "a hand", "light": "dawn", "mood": "The hands do not shake. Red iron against pale dawn light on grey stone."},
-  "card/tr_bareback": {"shot": "pair", "subject": "a lone man in a torn dark cloak swinging a short sword around behind himself at full stretch, and a hooded man in a brown leather jerkin struck in the side at his back, his arms thrown wide", "setting": "on an open snowy heath with nothing behind either of them", "who": "two", "light": "overcast", "mood": "Nobody else was going to turn around for him. Hard grey winter light."},
-  "card/tr_openhand": {"shot": "detail", "subject": "an open empty palm held out flat towards the viewer, with a pale ring mark around one finger, and an empty leather purse hanging turned out from the wrist", "setting": "before a dark moor under a low sky", "who": "a hand", "light": "overcast", "mood": "There is nothing to take. Plain grey daylight."},
-  "card/tr_lastring": {"shot": "detail", "subject": "a clenched fist striking forward, one heavy old gold ring on a finger that has turned black to the knuckle", "setting": "in a dark rock hollow with a thin fall of water behind", "who": "a hand", "light": "night", "mood": "The gold shines and the hand is dying. One warm glint in cold darkness."},
-  "card/tr_fromtheroof": {"shot": "pair", "subject": "a man in a scorched red wool tunic with burning sleeves leaping down from a roof beam with a sword held in both hands, and a bearded man in a grey cloak below him looking up too late", "setting": "beside a burning timber hall at night, with sparks and thick smoke in the air", "who": "two", "light": "fire", "mood": "Out of the smoke and straight down. Hot orange firelight from behind."},
-  "card/tr_smokeineyes": {"shot": "pair", "subject": "a man in a soot-black leather coat crouching behind a scorched round shield in thick grey smoke, and before the shield a man in a yellow tunic with his arm over his eyes, stumbling", "setting": "in the ruin of a burned hall with black posts still standing", "who": "two", "light": "fog", "mood": "Only one of them is used to the smoke. Dull embers under grey."},
-  "card/tr_smallsip": {"shot": "detail", "subject": "a gloved hand holding a small pewter cup close to a pair of cautious lips, a thin green shimmer on the wine", "setting": "at the end of a long dark dining table with one candle", "who": "a hand", "light": "fire", "mood": "Everybody at the table is waiting. One candle and much darkness."},
-  "card/tr_whatheleft": {"shot": "pair", "subject": "a grim man striking downward with a fine hunting sword that is too rich for his patched coat, and a man in a dark doublet falling back with his arm raised", "setting": "in a dim bedchamber with an empty made bed behind them", "who": "two", "light": "fire", "mood": "The sword was a gift from the dead. Low candlelight on a white sheet."}
+  "event/ordeal-who-paid": {
+    "shot": "wide",
+    "subject": "a farm kitchen table with one bowl and a packed canvas bag on it, and a girl of twelve in a buttoned dark blue wool coat sitting upright behind it, her brown hair plaited, looking towards the open door",
+    "setting": "in a low whitewashed farm kitchen at night, with a banked hearth, a wooden stair going up in the dark behind her, and one tallow candle on the table",
+    "mood": "She has been waiting for somebody, and is ready to go. One candle in a dark, tidy kitchen."
+  },
+  "event/ordeal-six-sacks": {
+    "shot": "wide",
+    "subject": "a two-wheeled wooden farm cart standing crosswise on a muddy road, loaded with six full grain sacks tied with cord, one thin brown horse in the shafts with its head low",
+    "setting": "among bare brown fields with a small village of thatched roofs far off, under a low grey-yellow evening sky with torn cloud",
+    "mood": "Quiet and wrong: nobody holds the reins. The last flat yellow light lies on the sacks."
+  },
+  "card/tr_owednothing": {
+    "shot": "pair",
+    "subject": "a lean mercenary in a worn dark leather coat lunging forward with a short sword, an empty purse hanging open at his belt, and three paces before him a man in a grey cloak staggering back",
+    "setting": "in a narrow lane between timbered houses at night, wet cobbles underfoot, a dim lantern far behind",
+    "who": "two",
+    "light": "night",
+    "mood": "Fast and without any bargaining. Cold lantern light on wet stone."
+  },
+  "card/tr_countittwice": {
+    "shot": "detail",
+    "subject": "a mercenary's gloved hand laying silver coins in two even rows beside a bare dagger with a dark stained blade",
+    "setting": "on a scarred tavern table, close to the stub of a burning tallow candle",
+    "who": "a hand",
+    "light": "fire",
+    "mood": "The sum is right, and it is counted again. Low yellow candlelight on silver."
+  },
+  "follower/annik": {
+    "subject": "a girl of twelve with a long narrow face, narrow watchful grey eyes and brown plaited hair, in a buttoned dark blue wool coat too large for her, a packed canvas bag held at her chest with both arms, looking aside",
+    "setting": "before the grey stone wall of a last house at dawn, with a bare hedge dim behind her shoulder",
+    "mood": "Patient and unimpressed: she was here first. Pale early light from the left."
+  },
+  "event/ordeal-the-outlaw": {
+    "shot": "wide",
+    "subject": "a man soaked to the skin in a coarse dark cloak, standing knee deep in black water with a smoking wooden fire barrel on his shoulder, looking back over the channel at a timber house that burns from door to roof",
+    "setting": "on a snowy winter shore at night, the fire reflected in a long red streak on the water, bare rocks and drifting snow around him",
+    "mood": "He has what he came for, and only now sees the price. One great fire in a cold black night."
+  },
+  "event/ordeal-the-cursed-gold": {
+    "shot": "wide",
+    "subject": "an open hide sack spilling old gold rings, cups and coins on wet stones beside a dark pool, and the long arm of a dwarf reaching out of a crack in the rock towards one single ring that lies apart",
+    "setting": "at the foot of a narrow waterfall between black rocks, with ferns and dripping moss",
+    "mood": "Rich and poisonous. The gold is the only warm colour in a cold green gorge."
+  },
+  "event/ordeal-the-burning": {
+    "shot": "wide",
+    "subject": "a long timber hall on fire with its roof fallen in, and one man with a smouldering cloak and singed hair creeping away low along the ground under the smoke, while dark armed figures stand with their backs to him before the door",
+    "setting": "in a flat bare valley before dawn, a small stream in the foreground, thick smoke blowing over it",
+    "mood": "Nobody has counted who got out. Red fire behind, blue darkness ahead."
+  },
+  "event/ordeal-the-poisoned-lord": {
+    "shot": "wide",
+    "subject": "a pale young nobleman in a fine green hunting coat bent over the neck of his horse with one hand on his stomach, and two dead hounds stretched out on the road behind him",
+    "setting": "on a forest road at the edge of a dark green wood, at dusk, with a far tower on a hill",
+    "mood": "He still thinks he will be home tonight. Sickly yellow evening light under dark trees."
+  },
+  "card/tr_hotiron": {
+    "shot": "detail",
+    "subject": "two bare scarred hands closing around a short bar of glowing red iron, smoke rising between the fingers",
+    "setting": "in front of a stone altar in a cold church, early light falling through one narrow window",
+    "who": "a hand",
+    "light": "dawn",
+    "mood": "The hands do not shake. Red iron against pale dawn light on grey stone."
+  },
+  "card/tr_bareback": {
+    "shot": "pair",
+    "subject": "a lone man in a torn dark cloak swinging a short sword around behind himself at full stretch, and a hooded man in a brown leather jerkin struck in the side at his back, his arms thrown wide",
+    "setting": "on an open snowy heath with nothing behind either of them",
+    "who": "two",
+    "light": "overcast",
+    "mood": "Nobody else was going to turn around for him. Hard grey winter light."
+  },
+  "card/tr_openhand": {
+    "shot": "detail",
+    "subject": "an open empty palm held out flat towards the viewer, with a pale ring mark around one finger, and an empty leather purse hanging turned out from the wrist",
+    "setting": "before a dark moor under a low sky",
+    "who": "a hand",
+    "light": "overcast",
+    "mood": "There is nothing to take. Plain grey daylight."
+  },
+  "card/tr_lastring": {
+    "shot": "detail",
+    "subject": "a clenched fist striking forward, one heavy old gold ring on a finger that has turned black to the knuckle",
+    "setting": "in a dark rock hollow with a thin fall of water behind",
+    "who": "a hand",
+    "light": "night",
+    "mood": "The gold shines and the hand is dying. One warm glint in cold darkness."
+  },
+  "card/tr_fromtheroof": {
+    "shot": "pair",
+    "subject": "a man in a scorched red wool tunic with burning sleeves leaping down from a roof beam with a sword held in both hands, and a bearded man in a grey cloak below him looking up too late",
+    "setting": "beside a burning timber hall at night, with sparks and thick smoke in the air",
+    "who": "two",
+    "light": "fire",
+    "mood": "Out of the smoke and straight down. Hot orange firelight from behind."
+  },
+  "card/tr_smokeineyes": {
+    "shot": "pair",
+    "subject": "a man in a soot-black leather coat crouching behind a scorched round shield in thick grey smoke, and before the shield a man in a yellow tunic with his arm over his eyes, stumbling",
+    "setting": "in the ruin of a burned hall with black posts still standing",
+    "who": "two",
+    "light": "fog",
+    "mood": "Only one of them is used to the smoke. Dull embers under grey."
+  },
+  "card/tr_smallsip": {
+    "shot": "detail",
+    "subject": "a gloved hand holding a small pewter cup close to a pair of cautious lips, a thin green shimmer on the wine",
+    "setting": "at the end of a long dark dining table with one candle",
+    "who": "a hand",
+    "light": "fire",
+    "mood": "Everybody at the table is waiting. One candle and much darkness."
+  },
+  "card/tr_whatheleft": {
+    "shot": "pair",
+    "subject": "a grim man striking downward with a fine hunting sword that is too rich for his patched coat, and a man in a dark doublet falling back with his arm raised",
+    "setting": "in a dim bedchamber with an empty made bed behind them",
+    "who": "two",
+    "light": "fire",
+    "mood": "The sword was a gift from the dead. Low candlelight on a white sheet."
+  },
+  "event/ordeal-he-would-not-hang": {
+    "shot": "wide",
+    "subject": "a gaunt bareheaded prisoner in a grey smock standing upright and calm on a wooden trapdoor with a rope round his neck, the trapdoor firmly shut under his feet, and a man in a black coat pulling with both hands at an iron lever beside him",
+    "setting": "on a plain timber scaffold inside a stone prison yard at grey morning, a few men in dark cloaks standing back along the wall, thin snow on the boards",
+    "mood": "The lever is down and nothing has happened. Cold flat morning light."
+  },
+  "event/ordeal-the-man-in-your-house": {
+    "shot": "wide",
+    "subject": "a bearded man in a clean brown wool tunic standing in the open doorway of a farmhouse with one hand on the doorpost, looking calmly out at a ragged soldier with a pack who stands in the yard with his back to us",
+    "setting": "before a low stone farmhouse with a straw roof, firelight and a set table behind the man in the door, bare fruit trees, dusk",
+    "mood": "Two men, and only one of them can be the master here. Warm light inside, blue cold outside."
+  },
+  "event/ordeal-three-nights": {
+    "shot": "wide",
+    "subject": "a grey stone coffin standing open on the floor of a church, bound with three heavy iron chains, two of them broken, and a tall dark hooded figure bending over it with one hand on the third chain",
+    "setting": "in the choir of a dark round-arched stone church at night, tall candles burning low on both sides, the great door behind broken inwards",
+    "mood": "It has come for what belongs to it. Small yellow candle flames against deep blue dark."
+  },
+  "event/ordeal-a-stroke-for-a-stroke": {
+    "shot": "wide",
+    "subject": "a huge knight in green armour with a green beard standing in the snow, leaning on a long broad axe, and before him a man in a dark cloak kneeling with his head bowed and his neck bare",
+    "setting": "at an old grassy mound beside a rushing stream in a steep narrow valley, snow on the rocks, bare thorn trees",
+    "mood": "He has kept his appointment. Hard white winter light, and green the only strong colour."
+  },
+  "event/ordeal-it-travels-with-you": {
+    "shot": "wide",
+    "subject": "a lone traveller with a pack and a staff walking away along a village street, looking back over the shoulder, while behind the traveller a door is marked with a painted red cross and a covered body lies on a handcart",
+    "setting": "in a narrow muddy village street between closed shutters at evening, thin smoke of small fires on the corners",
+    "mood": "Everybody else has shut the door. Dull yellow evening smoke."
+  },
+  "event/ordeal-forty-in-the-snow": {
+    "shot": "wide",
+    "subject": "a long line of ragged soldiers with spears and round shields wading in single file through deep snow, one of them sitting down beside the track with his head on his knees, and a man in a torn red cloak bending down to pull him up by the arm",
+    "setting": "on a wide mountain pass in driving snow, dark rock faces on both sides, the head of the line already dim in the white",
+    "mood": "Whoever sits down stays there. White wind, grey steel, one torn red cloak."
+  },
+  "event/ordeal-until-the-dog-jumps-down": {
+    "shot": "wide",
+    "subject": "a rider on a tired horse holding a small brown and white hound in one arm, looking down at an old shepherd who stares up with his hat in his hands, and behind the rider six more horsemen, one of whom is falling to dust beside his saddle",
+    "setting": "on an open green hillside in clear early sunlight, sheep far below, a dark cave mouth in the hill behind them",
+    "mood": "A bright morning, two hundred years too late."
+  },
+  "card/tr_likeastatue": {
+    "shot": "deed",
+    "subject": "a broad-shouldered man in a brown quilted coat and iron cap standing perfectly still with feet together, a heavy round shield before the body, while an axe head glances off the shield rim in a spray of sparks",
+    "setting": "on a bare wooden platform in a stone yard, thin snow falling",
+    "who": "one",
+    "light": "snow",
+    "mood": "Nothing moves but the snow. Grey light, one bright scar of sparks on the shield."
+  },
+  "card/tr_yourownname": {
+    "shot": "pair",
+    "subject": "a bearded man with a scar on the brow driving a long knife forward, his mouth open in a shout, into the raised arm of another man with the same beard and the same brown tunic",
+    "setting": "in the doorway of a farmhouse, a fallen stool and a set table behind them",
+    "who": "two",
+    "light": "fire",
+    "mood": "Two men with one face, and one of them means it. Hearth light from behind."
+  },
+  "card/tr_threechains": {
+    "shot": "detail",
+    "subject": "three thick rusted iron chains drawn tight across a stone coffin lid, one link glowing dull red and beginning to bend",
+    "setting": "in a dark church, the edge of a candle flame at the side",
+    "who": "nobody",
+    "light": "fire",
+    "mood": "They hold for now. Dark iron, one point of red."
+  },
+  "card/tr_bendtheneck": {
+    "shot": "pair",
+    "subject": "a man in a faded green cloak kneeling with bowed bare neck, both hands flat in the snow, while a giant in green armour raises an axe over him",
+    "setting": "beside a frozen stream among dark rocks",
+    "who": "two",
+    "light": "snow",
+    "mood": "Patience with an end to it. White snow, one long blue shadow."
+  },
+  "card/tr_breatheonthem": {
+    "shot": "pair",
+    "subject": "a sick wanderer in a torn grey blanket with dark spots on the neck and forearms leaning close to a guard in a rust-red coat and breathing a pale cloud into his face, the guard turning his head away",
+    "setting": "in a narrow street with closed shutters at dusk, a small smoking fire behind them",
+    "who": "two",
+    "light": "dusk",
+    "mood": "He did not need a weapon. Yellow smoke, grey skin."
+  },
+  "card/tr_onyourfeet": {
+    "shot": "pair",
+    "subject": "a man in a snow-covered brown cloak hauling a sitting comrade in a ragged red coat up by the shoulder strap with one hand and holding a round shield over both of them with the other",
+    "setting": "in deep snow on a mountain track, more dim figures walking on behind",
+    "who": "two",
+    "light": "snow",
+    "mood": "He would have been warmer sitting. White wind and dark wool."
+  },
+  "card/tr_littlehound": {
+    "shot": "deed",
+    "subject": "a small brown and white hound with one torn ear jumping down from the crook of an arm, front paws stretched towards the ground, eyes wide open",
+    "setting": "beside a horse's flank and a worn leather saddle, short green grass below",
+    "who": "one",
+    "light": "clear",
+    "mood": "The moment before it touches the ground. Clear early sun."
+  }
 }

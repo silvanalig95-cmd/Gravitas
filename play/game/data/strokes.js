@@ -23,7 +23,7 @@
 
   const TABLE = {
     // ---- blades
-    cut: `tr_bareback tr_fromtheroof tr_whatheleft strike cutcover finishit cleanstroke latecut giveandtake outlast travellight backhand thirdcut secondpass redhand tasteofiron countercut answer gash hamstring openhim deepcut cutstraps firstblow fairstroke
+    cut: `tr_yourownname tr_bareback tr_fromtheroof tr_whatheleft strike cutcover finishit cleanstroke latecut giveandtake outlast travellight backhand thirdcut secondpass redhand tasteofiron countercut answer gash hamstring openhim deepcut cutstraps firstblow fairstroke
       tr_owednothing
       unstained lo_blind lo_quarrel f-hired-blade g-the-sword-remembers g-what-is-left tr_forhire t_cutandrun s_answerkind t_answerkind s_drill s_rkcut s_sneer o_givenback s_namesteel s_formybrother
       e_blindwithit t_formybrother e_thirdman s_hoarfield t_hoarfield bloodprice
@@ -105,7 +105,7 @@
     light: `rebuke sermon judgement castout requiem blessblade layhands invocation holyday newwords f-shrive t-last-rites s_verse2 s_hymn t_hymn s_reliquary t_reliquary s_benediction t_benediction s_absolve t_absolve
       s_blessing s_light t_light s_smite t_smite o_release
       layahand benison`,
-    hex: `murmur illwish pins sourlook layiton hex eye wither spite hollow nameit overlook saidthrice seencoming oldacquaintance hangingcurse passiton foretold badtiming illwished g-the-distaff g-through-the-hole
+    hex: `tr_breatheonthem murmur illwish pins sourlook layiton hex eye wither spite hollow nameit overlook saidthrice seencoming oldacquaintance hangingcurse passiton foretold badtiming illwished g-the-distaff g-through-the-hole
       e_wishill s_unname t_unname t_interest
       nothingedged namething insidestones colernverse`,
     dread: `looktoolong stare cowhim sayname kneesgo falter wearopenly offerterms longshadow lettell nowheretorun unhurried showofforce nowayout nameprice headsenthome witnesses doubt dread shame turncoat g-faceless
@@ -124,7 +124,7 @@
     poison: `sourwell blight dregs coat slowpoison pox rot f-herb-wife g-hemlock e_foulbreath e_blacken e_slowpoison s_brew t_brew e_feverpasses s_touch t_touch s_letmehelp t_letmehelp
       murrain`,
     // ---- defences
-    guard: `guard breath shieldarm braceforit deflect matchhim staybehind wearhim lowernothing breakonit coverup exactlyenough standsworn turnedge shieldfirst campfollower coverme vowshield shieldweak oath keepword
+    guard: `tr_threechains tr_bendtheneck tr_onyourfeet guard breath shieldarm braceforit deflect matchhim staybehind wearhim lowernothing breakonit coverup exactlyenough standsworn turnedge shieldfirst campfollower coverme vowshield shieldweak oath keepword
       notamark takeshield g-let-it-split e_shieldwait g-boss-and-spike o_chaff veteran e_measure
       givehimtime fieldkept lethimbegin twofronts`,
     shields: `strengthnumbers shieldwall shieldstogether closeranks standbehind holdline unbroken g-stand-together e_closeranks e_dressranks t_closegap t_ateathistable
@@ -133,7 +133,7 @@
       openwall x_points`,
     wall: `bulwark digin wallremembers marrowstone g-behind-the-boards g-plant-the-wall t_bury t_keptback t_laystone tn_roots s_pavise o_mantlet s_laystone
       closequarters`,
-    stand: `tr_hotiron tr_openhand brace hold patience unshaken shoulderit narrowground bide setfeet clench backwall pastcaring oldscars bareteeth stillness steady keepcounsel ironwill lookdeath deadweight setjaw unblinking nottoday saynothing
+    stand: `tr_likeastatue tr_hotiron tr_openhand brace hold patience unshaken shoulderit narrowground bide setfeet clench backwall pastcaring oldscars bareteeth stillness steady keepcounsel ironwill lookdeath deadweight setjaw unblinking nottoday saynothing
       standsquare neverfirst lethimcome bloodfloor loom holdeye lethimthink diefor nostepback vigil nr_brock tr_scarred e_lastoffer e_regroup e_stiffen e_clinch e_falter s_yourwalk t_yourwalk n_paws s_countshort
       t_countshort t_findfeet t_putitdown t_bothcheeks e_hackles e_offthisfield t_drill
       waitthrough deadatnoon`,
@@ -182,7 +182,7 @@
     gauntlet: `challenge glove t_gauntlet`,
     candles: `miserere holdlight response penance amen wholeoffice confession plainsong offerup antiphon guilt f-say-the-words s_candles t_candles s_verse t_verse s_vow
       hollownesscandle threenights`,
-    cards: `sleight quick takestock downtolast thinkahead onemoretrick f-something-in-the-pack t_whatworked t_yourface t_key
+    cards: `tr_littlehound sleight quick takestock downtolast thinkahead onemoretrick f-something-in-the-pack t_whatworked t_yourface t_key
       callcard turnoutpack putby twoofakind oneofeach`,
     dice: `bones throwitin keepback sidebet evilluck`,
     pay: `buymoment doublepay bribe taxseal s_fare t_fare s_doublepay s_doublepay2 t_doublepay s_countcoin t_countcoin t_farbank t_alms t_arrears

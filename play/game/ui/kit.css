@@ -23,6 +23,7 @@
      ground (--k-…: readable, and never brighter than a card's name) and a deep tone for what is filled or ruled (--kd-…).
      Wherever a kind is shown (a card, a name plate, a symbol, the sum of a round) it is these and no other. */
   --k-attack: var(--sym-blood); --k-guard: var(--sym-steel); --k-trick: var(--sym-bronze); --k-curse: var(--sym-violet); --k-companion: var(--sym-sage); --k-burden: var(--sym-ash);
+  --m1: #939c2c; --m2: #a0561c; --m3: #7c1a1a; --m4: #56245f; --mname: #cbd06a, #cf8a3e 36%, #c04a3a 66%, #a05aa8;   /* mythic: bile, rust, dried blood, bruise; and the same four, lighter, for a name that has to be read */
   --kd-attack: #74261f; --kd-guard: #2b4568; --kd-trick: #5e4b2a; --kd-curse: #45316c; --kd-companion: #2a513a; --kd-burden: #3d4047;
   --edge: #050608; --rule: #a98a52; --ruled: #6b5632;
   /* The colours of the symbols. Each has one meaning, learned once: the body and what harms it, what stands between you and an attack, what is
@@ -101,7 +102,7 @@ img.pix { image-rendering: pixelated; display: block; }
    a dark line against the picture. Box shadows and one small drawing for the stones: nothing is filtered. */
 .kit-tile { position: relative; display: inline-block; vertical-align: top; flex: none; width: var(--s); height: var(--s); --rc: #a3a9b3; --rl: color-mix(in srgb, var(--rc) 70%, #fff); --rd: color-mix(in srgb, var(--rc) 62%, #000); --in: 3px; background: #0c0e12;
   box-shadow: 0 0 0 1px #050608, inset 0 0 0 3px var(--rc), inset 0 1px 0 0 var(--rl), inset 0 -1px 0 0 var(--rd), 0 5px 10px rgba(0, 0, 0, .55); }
-.kit-tile.r1 { --rc: #6fa8f2; } .kit-tile.r2 { --rc: #f2c44e; } .kit-tile.r3 { --rc: #f06a2a; } .kit-tile.r4 { --rc: #6f43c8; --rl: #a987f2; --rd: #3a2180; }
+.kit-tile.r1 { --rc: #6fa8f2; } .kit-tile.r2 { --rc: #f2c44e; } .kit-tile.r3 { --rc: #f06a2a; } .kit-tile.r4 { --rc: #7d7430; --rl: #b4b256; --rd: #38310f; }
 .kit-tile.z-s { --in: 2px; box-shadow: 0 0 0 1px #050608, inset 0 0 0 2px var(--rc), inset 0 1px 0 0 var(--rl), 0 3px 7px rgba(0, 0, 0, .55); }
 .kit-tile > .win { position: absolute; inset: var(--in); overflow: hidden; background: #0c0e12; } .kit-tile > .win > .kit-pix { display: block; } .kit-tile > .win > .tp { position: absolute; display: block; } .kit-tile > .win > .kit-pix.tpl { margin-left: calc((var(--s) - 2 * var(--in)) * -.71); }
 .kit-tile > .win > .ov { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px rgba(8, 9, 12, .92), inset 0 0 12px 2px rgba(8, 9, 12, .5); } .kit-tile.z-s > .win > .ov { box-shadow: inset 0 0 0 1.5px rgba(8, 9, 12, .92), inset 0 0 8px 1px rgba(8, 9, 12, .5); }
@@ -111,8 +112,8 @@ img.pix { image-rendering: pixelated; display: block; }
 .kit-tile .cb.a { left: -1px; top: -1px; } .kit-tile .cb.b { right: -1px; top: -1px; } .kit-tile .cb.c { left: -1px; bottom: -1px; } .kit-tile .cb.d { right: -1px; bottom: -1px; }
 .kit-tile svg.st { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); z-index: 3; overflow: visible; } .kit-tile.z-s svg.st { bottom: -6px; transform: translateX(-50%) scale(.78); transform-origin: 50% 100%; }
 .kit-tile svg.st .stud { fill: var(--rl); stroke: #050608; stroke-width: .7; } .kit-tile svg.st .bed { fill: #0c0e12; stroke: var(--rc); stroke-width: 1; }
-/* mythic: the rule is royal purple, a second line of opal runs inside it, a small stone sits on each corner */
-.kit-tile .opal { position: absolute; inset: calc(var(--in) + 1px); z-index: 2; border: 1.5px solid; border-image: linear-gradient(120deg, #86ead6, #d2b6fd 38%, #9a72ec 62%, #f0884a) 1; pointer-events: none; } .kit-tile.z-s .opal { border-width: 1px; inset: var(--in); }
+/* mythic: the rule is tarnished, a second line in the four mythic colours runs inside it, a small stone sits on each corner */
+.kit-tile .opal { position: absolute; inset: calc(var(--in) + 1px); z-index: 2; border: 1.5px solid; border-image: linear-gradient(160deg, var(--m1), var(--m2) 34%, var(--m3) 66%, var(--m4)) 1; pointer-events: none; } .kit-tile.z-s .opal { border-width: 1px; inset: var(--in); }
 .kit-tile svg.cs { position: absolute; z-index: 3; overflow: visible; } .kit-tile svg.cs.a { left: -5px; top: -5px; } .kit-tile svg.cs.b { right: -5px; top: -5px; } .kit-tile svg.cs.c { left: -5px; bottom: -5px; } .kit-tile svg.cs.d { right: -5px; bottom: -5px; }
 /* no picture: an empty niche with a still shape in it */
 .kit-fig.noart { border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0; background: #14171c; box-shadow: inset 0 0 0 1px var(--edge), inset 0 0 0 3px #8d7242, inset 0 0 0 5px #0c0e12, inset 0 0 0 6px #a08350, inset 0 0 0 7px var(--edge), 0 0 0 1px var(--edge), 0 10px 18px rgba(0, 0, 0, .7); overflow: hidden; }
@@ -124,7 +125,7 @@ img.pix { image-rendering: pixelated; display: block; }
 .card { position: absolute; inset: 0; font: 13.5px/1.28 'Spectral', Georgia, serif; color: var(--text); --k: var(--k-trick); --kd: var(--kd-trick); --r: #9aa0aa; }
 .card.t-attack { --k: var(--k-attack); --kd: var(--kd-attack); } .card.t-guard { --k: var(--k-guard); --kd: var(--kd-guard); } .card.t-trick { --k: var(--k-trick); --kd: var(--kd-trick); }
 .card.t-curse { --k: var(--k-curse); --kd: var(--kd-curse); } .card.t-companion { --k: var(--k-companion); --kd: var(--kd-companion); } .card.t-burden { --k: var(--k-burden); --kd: var(--kd-burden); }
-.card.r0 { --r: #a3a9b3; } .card.r1 { --r: #6fa8f2; } .card.r2 { --r: #f2c44e; } .card.r3 { --r: #f06a2a; } .card.r4 { --r: #9a62ea; } .card.rn { --r: #8d7d78; }
+.card.r0 { --r: #a3a9b3; } .card.r1 { --r: #6fa8f2; } .card.r2 { --r: #f2c44e; } .card.r3 { --r: #f06a2a; } .card.r4 { --r: #a8a03c; } .card.rn { --r: #8d7d78; }
 .card > * { position: absolute; }
 .c-cost { display: grid; place-items: center; z-index: 2; } .c-cost b { position: relative; font: 800 25px/1 var(--numf); font-feature-settings: 'lnum' 1; }
 .c-name { font: 600 13.5px/1.1 'Cinzel', serif; letter-spacing: .04em; color: var(--title); white-space: nowrap; }
@@ -158,7 +159,7 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
    landscape painting its subject stands. */
 .fF { --un: 96px; --up: 28%; --cbg: #0b0d11; --stone: #1a1e24; --gold: #cfae6a; border-radius: 2px; background: var(--tx-stone, none) 0 0 / 128px 128px, var(--stone);
   box-shadow: 0 0 0 1px #050608, inset 1.5px 1.5px 0 rgba(255, 255, 255, .1), inset -1.5px -1.5px 0 rgba(0, 0, 0, .6); }
-.fF.r3 { --stone: #1f1814; } .fF.r4 { --stone: #171326; } .cw.lit .fF { --gold: #ff9a2a; }
+.fF.r3 { --stone: #1f1814; } .fF.r4 { --stone: #0b0b0d; --gold: color-mix(in srgb, var(--m2) 45%, #8f8468); } .cw.lit .fF { --gold: #ff9a2a; }
 .fF .c-in { inset: 6px; display: flex; flex-direction: column; background: var(--cbg); }
 .fF .c-art { position: relative; flex: 1 1 0; min-height: 0; margin-bottom: calc(-1 * var(--un)); overflow: hidden; } .fF .c-win { position: absolute; inset: 0; overflow: hidden; background: #0c0e12; }
 .fF .c-win .kit-pix.final { width: 100% !important; height: 100% !important; margin: 0 !important; object-position: var(--at, 50%) var(--up); }
@@ -176,7 +177,7 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
 .fF .c-name { position: relative; font-size: 15px; line-height: 1.05; white-space: normal; text-wrap: balance; text-align: center; padding-bottom: 1px; color: color-mix(in srgb, var(--r) 84%, #fff); text-shadow: 0 1px 0 #000, 0 0 6px #000, 0 0 12px rgba(0, 0, 0, .9); }
 .fF.r0 .c-name { color: #cdd1d8; } .fF.rn .c-name { color: #b9aca3; } .fF.r3 .c-name { color: #ff9a5c; } .fF .c-name em { font-style: normal; color: var(--good); margin-left: 1px; }
 .fF .c-name.long { font-size: 12.8px; } .fF .c-name.xlong { font-size: 12px; line-height: 1.03; letter-spacing: .02em; }
-.fF.r4 .c-name { text-shadow: none; filter: drop-shadow(0 0 4px #000) drop-shadow(0 1px 0 #000); } .fF.r4 .c-name span { background: linear-gradient(90deg, #a67cf7, #c9b0ff 30%, #86ead6 52%, #b592fa 74%, #f2a56e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fF.r4 .c-name { text-shadow: none; filter: drop-shadow(0 0 4px #000) drop-shadow(0 1px 0 #000); } .fF.r4 .c-name span { background: linear-gradient(90deg, var(--mname)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 /* under the name a line in the colour of the kind */
 .fF .c-bar::after { content: ''; position: absolute; left: 26px; right: 26px; bottom: 2px; height: 1px; transform-origin: 0 0; transform: translateY(var(--ly, 0)) scaleY(var(--lh, 1)); background: color-mix(in srgb, var(--k) 82%, #0c0e12); }   /* crisp() in kit.js sets both, so that the line is one row of screen pixels on every card, wherever the card falls and however large it is shown */
 .fF .c-cost { left: 3px; top: 3px; width: 36px; height: 36px; z-index: 5; background: linear-gradient(135deg, #f0dba6, var(--acc) 55%, #9c7c43); box-shadow: inset 0 0 0 1px rgba(255, 240, 200, .45), 0 0 0 2px #08090b, 1px 1px 0 2.5px rgba(255, 255, 255, .1); }
@@ -204,16 +205,18 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
 .fF .c-frame { inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(var(--stone), var(--stone)) 6px 6px / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) right 6px top 6px / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) 6px calc(100% - 6px) / 6px 6px no-repeat, linear-gradient(var(--stone), var(--stone)) right 6px bottom 6px / 6px 6px no-repeat; }
 .fF .c-frame svg { position: absolute; left: 0; top: 0; display: block; overflow: visible; } .fF .c-frame path { fill: none; }
 .fF .f-hi { stroke: rgba(255, 255, 255, .11); stroke-width: .8; } .fF .f-cut { stroke: #040506; stroke-width: 3; } .fF .f-au { stroke: var(--gold); stroke-width: 1.4; }
-/* The stone at the foot, one cut for each rarity (setting() in kit.js). Common: an iron stud. Uncommon: four facets. Rare: a table cut into them, and it glows. Legendary: a star of eight in ember, with two studs on the line and a thin second line. Mythic: black opal, three stones. */
+/* The stone at the foot, one cut for each rarity (setting() in kit.js). Common: an iron stud. Uncommon: four facets. Rare: a table cut into them, and it glows. Legendary: a star of eight in ember, with two studs on the line and a thin second line. Mythic: a long stone in four colours between two shorter ones, and a small square stone in the step of the border at each lower corner (CORNERS in kit.js). */
 .fF .c-set { left: 76px; bottom: 0; width: 64px; height: 28px; overflow: visible; z-index: 5; }
 .fF .s-mask { fill: #0b0d11; stroke: #0b0d11; stroke-width: 1.8; } .fF .s-bez { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: square; }
 .fF .g1 { fill: color-mix(in srgb, var(--r) 55%, #fff); } .fF .g2 { fill: var(--r); } .fF .g3 { fill: color-mix(in srgb, var(--r) 76%, #000); } .fF .g4 { fill: color-mix(in srgb, var(--r) 50%, #000); }
 .fF .g0 { fill: color-mix(in srgb, var(--r) 58%, #15171b); } .fF .gt { fill: color-mix(in srgb, var(--r) 72%, #fff); } .fF .gl { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: .9; stroke-linecap: round; }
-.fF.r2 .s-gem { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--r) 70%, transparent)); } .fF.r3 .s-gem { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--r) 80%, transparent)); } .fF.r4 .s-gem { filter: drop-shadow(0 0 4px rgba(170, 120, 250, .9)); }
+.fF.r2 .s-gem { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--r) 70%, transparent)); } .fF.r3 .s-gem { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--r) 80%, transparent)); } .fF.r4 .s-gem { filter: drop-shadow(0 0 2px rgba(0, 0, 0, .9)); }
 .fF .s-stud { fill: var(--r); stroke: var(--stone); stroke-width: 1.6; paint-order: stroke; }
-.fF .o1 { fill: #9ff0de; } .fF .o2 { fill: #d9c6ff; } .fF .o3 { fill: #f7b27c; } .fF .o4 { fill: #8d6cf0; } .fF.r3 .gt { fill: #ffd19a; } .fF.r4 .gt { fill: #f3ecff; } .fF.r4 .g1 { fill: #86ead6; } .fF.r4 .g2 { fill: #a678f6; } .fF.r4 .g3 { fill: #3a2a96; } .fF.r4 .g4 { fill: #f0884a; }
-.fF.r4 .side .g1 { fill: #c9a6fb; } .fF.r4 .side .g2 { fill: #9a62ea; } .fF.r4 .side .g3 { fill: #6a3fc0; } .fF.r4 .side .g4 { fill: #41247e; }
+.fF .o1 { fill: var(--m1); } .fF .o2 { fill: color-mix(in srgb, var(--m2) 85%, #fff); } .fF .o3 { fill: var(--m3); } .fF .o4 { fill: color-mix(in srgb, var(--m4) 80%, #fff); } .fF.r3 .gt { fill: #ffd19a; } .fF.r4 .g1 { fill: color-mix(in srgb, var(--m1) 72%, #fff); } .fF.r4 .g2 { fill: var(--m2); } .fF.r4 .g3 { fill: var(--m3); } .fF.r4 .g4 { fill: var(--m4); }
+.fF .lft { --mc: var(--m1); } .fF .rgt { --mc: var(--m4); } .fF.r4 :is(.lft, .rgt) :is(.g1, .g2) { fill: color-mix(in srgb, var(--mc) 70%, #fff); } .fF.r4 :is(.lft, .rgt) :is(.g3, .g4) { fill: color-mix(in srgb, var(--mc) 55%, #000); } .fF.r4 :is(.lft, .rgt) .gt { fill: var(--mc); }
+.fF .c-corner { left: 0; top: 0; width: 216px; height: 304px; z-index: 6; overflow: visible; pointer-events: none; }
 .fF:is(.r3, .r4) .c-in::after { content: ''; position: absolute; inset: 2px; z-index: 2; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--r) 60%, #000); }
+.fF.r4 .c-in::after { inset: 1px; box-shadow: none; border: 2px solid; border-image: linear-gradient(160deg, var(--m1), var(--m2) 34%, var(--m3) 66%, var(--m4)) 1; }
 /* ---------- what a card can look like ---------- */
 .cw { border-radius: 2px; } .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px var(--rim, #75808e), 0 0 0 3.5px var(--edge); }
 /* A card whose condition holds right now is lit: a bright warm frame round its own, brighter than "can be played", and apart from it (a lit card
@@ -222,6 +225,7 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
 @keyframes kit-lit { from { opacity: .74; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cw.lit::before { animation: none; } }
 .cw.dim :is(.c-art, .c-name, .c-tico, .c-box, .c-type, .c-set, .c-frame) { filter: saturate(.6) brightness(.56); } .cw.costly .fF .c-cost b { color: #a3160d; }
+.cw.dim:has(> .card.t-burden) :is(.c-art, .c-name, .c-tico, .c-box, .c-type, .c-set, .c-frame) { filter: saturate(.85) brightness(.8); }   /* a Burden can never be played, but it shall be noticed: it is dimmed less */
 .cw.struck .card > * { filter: saturate(.12) brightness(.5); }
 .cw.struck::after { content: ''; position: absolute; left: calc(50% - 178px); top: calc(50% - 1px); width: 356px; height: 2px; background: #d2685d; box-shadow: 0 0 0 1px #0c0e12, 0 0 8px #000; transform: rotate(-54.6deg); pointer-events: none; }
 .cw .tag { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); z-index: 5; font: 600 9px/1 'Cinzel', serif; letter-spacing: .18em; text-transform: uppercase; color: #14171c; background: var(--acc); padding: 5px 10px 4px; border: 1px solid var(--edge); box-shadow: inset 0 0 0 1px #e9cf94; white-space: nowrap; }

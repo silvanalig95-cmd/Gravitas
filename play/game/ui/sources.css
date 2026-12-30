@@ -1,0 +1,10 @@
+/* Whose words these are (sources.js): the small open book behind a line from a real work, and the name of the work written below a longer text. */
+.srcm { display: inline-block; position: relative; width: .86em; height: .72em; margin-left: .38em; color: #a58c5f; opacity: .62; vertical-align: .02em; pointer-events: auto; cursor: help; }
+.srcm::after { content: ''; position: absolute; inset: -.5em -.45em; } .srcm:hover { color: var(--title, #e9dec4); opacity: 1; }
+.srcm svg, .srcb svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.srcb { display: block; width: fit-content; max-width: 100%; margin-top: .5em; font: 500 13.5px/1.3 'Spectral', Georgia, serif; letter-spacing: 0; text-transform: none; text-align: left; color: #a99873; }
+.srcb svg { display: inline-block; width: 13px; height: 11px; margin-right: 7px; vertical-align: -1px; opacity: .8; } .srcb i { margin-left: .5em; font-style: normal; font-weight: 400; color: var(--dim, #7f7a6d); }
+.srcb[data-tip] { cursor: help; } .srcb[data-tip]:hover { color: var(--title, #e9dec4); }
+.kit-tip .srcb { margin-top: .55em; font-size: .86em; } .od-pass .srcb { margin: 2px 0 10px; }
+.rv .works .srcm { opacity: 1; margin: 0 .2em; cursor: default; } .rv .works li a { color: inherit; text-decoration: none; border-bottom: 1px solid #6d5f43; } .rv .works li a:hover { color: #fff; border-color: currentColor; }
+.kit-tip .orig { display: block; font-style: italic; color: #cfc7b4; line-height: 1.38; }

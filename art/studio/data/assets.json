@@ -14492,6 +14492,118 @@
    }
   },
   {
+   "id": "card/tr_likeastatue",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Like a Statue",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 9 Guard. If you have played no attack this round, gain 16 instead.",
+    "flavour": "“He stood like a statue upon the drop.”",
+    "belongsTo": "the trait \"Like a Statue\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_yourownname",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Your Own Name",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 10. In the first round of a fight, deal 18 instead.",
+    "flavour": "Say it once, and say it first.",
+    "belongsTo": "the trait \"Twelve Holes\"",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/tr_threechains",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Three Chains",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 7 Guard. You begin next round with 7 Guard.",
+    "flavour": "“I cannot,” she said, “on account of the chains.”",
+    "belongsTo": "the trait \"Three Chains\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_bendtheneck",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Bend the Neck",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 4 Guard. Your first attack next round deals 12 more damage.",
+    "flavour": "“Deal me my destiny, and do it out of hand.”",
+    "belongsTo": "the trait \"Still as a Stone\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_breatheonthem",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Breathe on Them",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "You lose 2 Health. The enemy gains 7 Hex.",
+    "flavour": "“These breathed death in every place.”",
+    "belongsTo": "the trait \"The Tokens\"",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/tr_onyourfeet",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "On Your Feet",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 5 Guard, and 3 more for each card you have already played this round.",
+    "flavour": "“Not one step farther would they stir.”",
+    "belongsTo": "the trait \"Kept in Motion\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_littlehound",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Little Hound",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Draw 1 card. Gain 4 Guard.",
+    "flavour": "It has jumped down. Now it wants to be picked up again.",
+    "belongsTo": "the trait \"Two Hundred Years\"",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
    "id": "card/g-loose",
    "class": "card",
    "group": "cards-bound",
@@ -27315,6 +27427,46 @@
    }
   },
   {
+   "id": "event/ordeal-a-stroke-for-a-stroke",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "A stroke for a stroke",
+   "facts": {
+    "asks": "You struck off a man’s head. Now go and let him strike at yours.",
+    "first": "Go to {castle}, and sleep there before the last day."
+   }
+  },
+  {
+   "id": "event/ordeal-forty-in-the-snow",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "Forty in the snow",
+   "facts": {
+    "asks": "The war is lost. Bring forty men home through the winter.",
+    "first": "Bring your men to {village}, where there are houses."
+   }
+  },
+  {
+   "id": "event/ordeal-he-would-not-hang",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "He would not hang",
+   "facts": {
+    "asks": "Take a man who could not be hanged to be judged again.",
+    "first": "Take the prisoner to the judge in {court}."
+   }
+  },
+  {
+   "id": "event/ordeal-it-travels-with-you",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "It travels with you",
+   "facts": {
+    "asks": "Wherever you go, people fall ill. Find out what carries the sickness.",
+    "first": "Go to the healer in {healer}. Enter as few towns and villages as you can on the way."
+   }
+  },
+  {
    "id": "event/ordeal-six-sacks",
    "class": "scene",
    "group": "ordeals",
@@ -27345,6 +27497,16 @@
    }
   },
   {
+   "id": "event/ordeal-the-man-in-your-house",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "The man in your house",
+   "facts": {
+    "asks": "Somebody lives at home under your name. Take your name back.",
+    "first": "Go home to {home}."
+   }
+  },
+  {
    "id": "event/ordeal-the-outlaw",
    "class": "scene",
    "group": "ordeals",
@@ -27362,6 +27524,26 @@
    "facts": {
     "asks": "Bring a poisoned man home to his mother.",
     "first": "Bring Randal home to his mother in {home}."
+   }
+  },
+  {
+   "id": "event/ordeal-three-nights",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "Three nights",
+   "facts": {
+    "asks": "Guard a dead woman’s coffin in a church for three nights.",
+    "first": "Bring the coffin to the church in {church}."
+   }
+  },
+  {
+   "id": "event/ordeal-until-the-dog-jumps-down",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "Until the dog jumps down",
+   "facts": {
+    "asks": "You may not get off your horse before the dog in your arms jumps down.",
+    "first": "Ride to {town}, where you once lived, and ask who remembers you."
    }
   },
   {

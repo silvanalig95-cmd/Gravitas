@@ -112,7 +112,7 @@ How this file grows. A new mechanic is a new school of about twenty cards, so th
 | **Hex** | The Evil Eye | A number on the enemy. At the end of every round it loses that much Health. Guard does not stop it. Hex does not fade. Wits adds to the Hex your cards give. |
 | **Weakened** | everyone | Each attack of a Weakened enemy loses 6, and more with Wits. The Mindless cannot be Weakened. |
 | **Bleed** | The Bleeder | A number on the enemy. Each time it plays an attack card it first loses Health equal to its Bleed, and its Bleed is then halved, rounding down. If that fells it, the blow never lands. Guard does not stop it. The Dead do not bleed. |
-| **Fear** | The Terror | A number on the enemy. It breaks at 1 more Health for each Fear on it, never above two thirds of its maximum Health. Fear does not fade. Presence adds to the Fear your cards give. The Dead and the Fearless take none. |
+| **Fear** | The Terror | A number on the enemy. It breaks at 1 more Health for each Fear on it, never above 60% of its maximum Health. Fear does not fade. Presence adds to the Fear your cards give. The Dead and the Fearless take none. |
 | **Spoil** | The Headsman’s Trade | A wind-up card shows a number. Take that much from the enemy’s Health in the round it winds up, and the card it was preparing is never played. |
 | **Goad** | The Reader | One card the enemy shows that does not attack gives way to the next attack card in the enemy’s deck, or to an attack card the enemy has at hand if the deck holds none. A drawn card gives way first, then the chosen card. The Mindless cannot be goaded. |
 | **Backstab** | everyone | A Backstab effect happens only if the target has no Guard just before the attack. On the enemy’s cards the target is you. |
@@ -820,7 +820,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 *Cards that put Fear on the enemy, so that the enemy breaks at higher Health.* Leans on Presence. Its word: **Fear**. Id `fear`.
 
-**How it plays.** Each Fear on an enemy raises the breaking point of that enemy by 1 Health, up to two thirds of the Health the enemy started with. From that point on the enemy does everything by half and tries to get away, and Fear raises the chance that it does. Fear stays for the whole fight. Other cards of this school count the Fear on the enemy to deal more damage or to lower the damage of the enemy. Presence raises the Fear your cards apply. Some cards use up the Fear on the enemy for a large effect. The breaking point of the enemy goes back down then, so you choose between breaking the enemy and using the Fear.
+**How it plays.** Each Fear on an enemy raises the breaking point of that enemy by 1 Health, up to 60% of the Health the enemy started with. From that point on the enemy does everything by half and tries to get away, and Fear raises the chance that it does. Fear stays for the whole fight. Other cards of this school count the Fear on the enemy to deal more damage or to lower the damage of the enemy. Presence raises the Fear your cards apply. Some cards use up the Fear on the enemy for a large effect. The breaking point of the enemy goes back down then, so you choose between breaking the enemy and using the Fear.
 
 **What beats it.** Weak against: the Dead and Fearless enemies, who take no Fear. Enemies that cannot break: Fear does not weaken those enemies, and only the cards that count Fear still help. The school deals little damage of its own.
 

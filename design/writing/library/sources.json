@@ -1547,5 +1547,23 @@
 "url": "https://www.gutenberg.org/ebooks/19361",
 "text": "https://www.gutenberg.org/cache/epub/19361/pg19361.txt",
 "rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "2760",
+"short": "Celebrated Crimes",
+"title": "Celebrated Crimes",
+"by": "Alexandre Dumas",
+"url": "https://www.gutenberg.org/ebooks/2760",
+"text": "https://gutenberg.pglaf.org/cache/epub/2760/pg2760.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "50778",
+"short": "William of Malmesbury’s Chronicle",
+"title": "William of Malmesbury’s Chronicle of the Kings of England",
+"by": "translated by John Sharpe and J. A. Giles, 1847",
+"url": "https://www.gutenberg.org/ebooks/50778",
+"text": "https://gutenberg.pglaf.org/cache/epub/50778/pg50778.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
 }
 ]
