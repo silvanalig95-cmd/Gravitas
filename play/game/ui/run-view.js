@@ -792,7 +792,8 @@ function start(el, opts) {
     { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'market') return DV.market(M); const h = modal0(); if (!h) return h;
         return M.kind === 'town' ? DV.dealings(M, h) : M.kind === 'result' && M.living && M.living.shut ? DV.shut(M, h) : M.kind === 'result' && M.deed ? DV.outcome(M, h) : h; }; }
     // Renown gained or lost stands among what you got, as coin and Favour do
-    { const out0 = outTiles; outTiles = out => { const h = out0(out), t = (out || []).filter(o => o.k === 'law' && o.id === 'renown' && o.n).map(o => box(`v k-attr${o.bad ? ' bad' : ''}`, `${ic('renown')}<b>${K.signed(o.n)}</b>`, 'Renown', { h: 'Renown', t: o.text, words: gl('renown') ? ['renown'] : undefined })).join(''); if (!t) return h;
+    /* Renown from two causes at once is one tile, and its explanation names both */
+    { const out0 = outTiles; outTiles = out => { const h = out0(out), rn = (out || []).filter(o => o.k === 'law' && o.id === 'renown' && o.n), one1 = rn.length > 1 ? [{ n: rn.reduce((n, o) => n + o.n, 0), text: rn.map(o => o.text).filter(Boolean).join('\n') }].map(o => Object.assign(o, { bad: o.n < 0 })).filter(o => o.n) : rn, t = one1.map(o => box(`v k-attr${o.bad ? ' bad' : ''}`, `${ic('renown')}<b>${K.signed(o.n)}</b>`, 'Renown', { h: 'Renown', t: o.text, words: gl('renown') ? ['renown'] : undefined })).join(''); if (!t) return h;
         return h.startsWith('<div class="gives outs">') ? h.replace('<div class="gives outs">', all => all + t) : `<div class="gives outs">${t}</div>` + h; }; }
     { const strip0 = strip; strip = () => here() ? DV.intoStats(strip0(), 'sstats') : strip0(); }
     { const side0 = side; side = () => here() ? DV.intoStats(side0(), 'stats') : side0(); }
