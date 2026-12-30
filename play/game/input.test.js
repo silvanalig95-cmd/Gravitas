@@ -18,9 +18,11 @@ async function main() {
   await p.keyboard.press('Space'); await p.waitForTimeout(500); t = await st(); say(t.round === 2, 'Space during the enemy\'s turn only skips', 'round ' + t.round);
   await p.waitForTimeout(1500); await start(); s = await st();
   await p.mouse.dblclick(...await mid(s.hand[1])); await p.waitForTimeout(900); t = await st(); say(t.played === 1, 'a double click plays one card', t.played);
+  // both cards have been played: seen as soon as it is so, and given time on a busy machine
+  const twice = async () => { const t0 = Date.now(); for (;;) { const v = await st(); if (v.played >= 2 || Date.now() - t0 > 5000) return v; await p.waitForTimeout(50); } };
   await start(); s = await st(); await p.mouse.click(...await mid(s.hand[0])); await p.waitForTimeout(80);
-  const [x, y] = await mid(s.hand[3]); await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(60); for (let i = 1; i <= 8; i++) { await p.mouse.move(x, y - i * 40); await p.waitForTimeout(16); } await p.mouse.up(); await p.waitForTimeout(700); t = await st(); say(t.played === 2 && !t.hand.includes(s.hand[3]), 'a drag begun while a card flies plays the card', t.played);
-  await start(); s = await st(); await p.mouse.click(...await mid(s.hand[0])); await p.waitForTimeout(80); await p.keyboard.press('1'); await p.waitForTimeout(700); t = await st(); say(t.played === 2, 'a number key counts while a card flies', t.played);
+  const [x, y] = await mid(s.hand[3]); await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(60); for (let i = 1; i <= 8; i++) { await p.mouse.move(x, y - i * 40); await p.waitForTimeout(16); } await p.mouse.up(); t = await twice(); say(t.played === 2 && !t.hand.includes(s.hand[3]), 'a drag begun while a card flies plays the card', t.played);
+  await start(); s = await st(); await p.mouse.click(...await mid(s.hand[0])); await p.waitForTimeout(80); await p.keyboard.press('1'); t = await twice(); say(t.played === 2, 'a number key counts while a card flies', t.played);
   await start(); s = await st(); await p.mouse.click(...await mid(s.hand[0])); await p.waitForTimeout(80); await press(p, /^END THE ROUND/i); await p.waitForTimeout(200); t = await st(); say(t.round === 2, 'the button ends the round while a card flies', 'round ' + t.round);
   await p.waitForTimeout(3000); s = await st(); const r0 = s.round; await p.mouse.click(...await mid(s.hand[0])); await p.waitForTimeout(1200); t = await st(); say(t.played === 1 && t.round === r0, 'a plain click still plays one card', t.played);
   say(!errs.length, 'no errors in the browser', errs[0]); await b.close(); console.log(bad ? bad + ' bad' : 'all good'); process.exit(bad ? 1 : 0);

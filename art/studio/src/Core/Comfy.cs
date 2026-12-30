@@ -277,8 +277,8 @@ public sealed class Comfy(HttpClient http)
         return (answer.Ok, answer.Status == 0);
     }
 
-    /// <summary>Looks whether a job has finished and fetches its picture.</summary>
-    public async Task<Outcome> Collect(string address, string id, double seconds = 15)
+    /// <summary>Looks whether a job has finished and fetches its picture, or with <paramref name="sound"/> its sound (a FLAC file).</summary>
+    public async Task<Outcome> Collect(string address, string id, double seconds = 15, bool sound = false)
     {
         Answer answer = await Get(address + "/history/" + Uri.EscapeDataString(id), seconds);
         if (answer.Status == 0) return new Outcome(null, null, NoAnswer: true);
@@ -287,18 +287,18 @@ public sealed class Comfy(HttpClient http)
         JsonNode? status = entry.At("status");
         if (status.Str("status_str") == "error")
         {
-            string why = "ComfyUI reported an error while it painted the picture.";
+            string why = sound ? "ComfyUI reported an error while it made the sound." : "ComfyUI reported an error while it painted the picture.";
             if (status.At("messages") is JsonArray messages)
                 foreach (JsonNode? message in messages)
                     if (message is JsonArray { Count: > 1 } m && J.AsText(m[0]) == "execution_error")
-                        why = $"ComfyUI could not paint the picture: its box '{m[1].Str("node_type")}' failed with: {(m[1].Str("exception_message") ?? "").Trim()}";
+                        why = $"ComfyUI could not {(sound ? "make the sound" : "paint the picture")}: its box '{m[1].Str("node_type")}' failed with: {(m[1].Str("exception_message") ?? "").Trim()}";
             return new Outcome(null, why, false);
         }
 
         JsonNode? image = null;
         if (entry.At("outputs") is JsonObject outputs)
             foreach ((_, JsonNode? output) in outputs)
-                if (output.At("images") is JsonArray images)
+                if (output.At(sound ? "audio" : "images") is JsonArray images)
                     foreach (JsonNode? candidate in images)
                     {
                         if (string.IsNullOrEmpty(candidate.Str("filename"))) continue;
@@ -306,7 +306,7 @@ public sealed class Comfy(HttpClient http)
                     }
         if (image == null)
             return status.Flag("completed")
-                ? new Outcome(null, "ComfyUI finished the job and saved no picture.", false)
+                ? new Outcome(null, $"ComfyUI finished the job and saved no {(sound ? "sound" : "picture")}.", false)
                 : Outcome.NotYet;
 
         // The picture is there. If it cannot be fetched this time, that is no failure of the picture: ComfyUI may be
@@ -316,6 +316,7 @@ public sealed class Comfy(HttpClient http)
         (int code, byte[] bytes) = await GetBytes(url, 120);
         if (code == 0) return new Outcome(null, null, NoAnswer: true);
         if (code is < 200 or >= 300) return new Outcome(null, null, false, Again: $"ComfyUI painted the picture, and it could not be fetched from ComfyUI (answer {code}).");
+        if (sound) return bytes.AsSpan().StartsWith("fLaC"u8) ? new Outcome(bytes, null, false) : new Outcome(null, "What ComfyUI sent is not a FLAC file.", false);
         return Pictures.IsWholePng(bytes)
             ? new Outcome(bytes, null, false)
             : new Outcome(null, null, false, Again: "ComfyUI painted the picture, and what it sent is not a whole PNG picture.");

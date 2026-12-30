@@ -47,7 +47,7 @@ function newRun(seed, hero, o) { const H = D.heroes[hero]; if (!H) throw new Err
     stats: { fights: 0, slain: 0, broke: 0, bosses: 0, coin: 0, cards: 0 },
     me: { hero, name: fullName(given, H.name), given: given || null, what: H.name, fig: H.fig || null, body: H.body, max: H.body, max0: H.body, nerve: 9, nerveMax: 2, nerve0: 0, coin: H.coin || 0, attr: Object.assign({ might: 0, finesse: 0, wits: 0, will: 0, presence: 0 }, H.attr), gear: {}, followers: (H.followers || []).slice(), traits: (H.traits || []).slice(), schools: (H.schools || []).slice(), deck: H.deck.map(id => ({ id })), kit: {} } };
   for (const g of H.gear || []) if (D.gear[g]) S.me.gear[D.gear[g].slot] = g; refresh(S); S.me.nerve = S.me.nerveMax; return D.world ? setOut(S, o && o.start) : S; }   // with a world handed in, the run begins on the map
-function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { cause, stats: Object.assign({}, st), score: st.bosses * 15 + st.fights * 2 + Math.floor(st.coin / 10) }; if (S.map) Object.assign(S.over, tally(S)); S.phase = 'over'; S.modal = null; S.queue = []; S.pending = null; S.fight = null; }
+function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { cause, stats: Object.assign({}, st), score: st.bosses * 15 + st.fights * 2 + Math.floor(st.coin / 10) }; if (S.map) Object.assign(S.over, tally(S)); S.phase = 'over'; S.modal = null; S.queue = []; S.pending = null; S.fight = null; delete S.after; }
 
 // ---- what things cost and what is offered ----
 function weighted(S, list, w) { let t = 0; for (const x of list) t += w(x); let r = rand(S) * t; for (const x of list) { r -= w(x); if (r < 0) return x; } return list[list.length - 1]; }
@@ -97,14 +97,14 @@ function apply(S, fx, out) { const m = S.me; out = out || [];
       case 'untrait': if (m.traits.includes(a)) { m.traits = m.traits.filter(t => t !== a); refresh(S); out.push({ k: 'untrait', id: a }); } break;
       case 'school': { const ids = shuffle(S, Object.keys(D.schools).filter(id => !m.schools.includes(id) && !D.schools[id].closed)).slice(0, 3); if (ids.length) push(S, { kind: 'event', title: 'A new school', text: 'Choose 1 school. From now on its cards are among the cards you are offered.', options: ids.map(id => ({ label: D.schools[id].name, hint: D.schools[id].line, fx: [['open', id]] })) }); break; }
       case 'open': if (!m.schools.includes(a)) { m.schools.push(a); out.push({ k: 'school', id: a }); } break;
-      case 'fight': S.pending = { foe: a, o: b || {} }; break;
+      case 'fight': { const { of, ...o } = b || {}, l = a === 'local' && of ? of.filter(f => Fight.FOES[f]) : []; S.pending = { foe: l.length ? pick(S, l) : a, o }; break; }   // `of`: who can come, where the event says so
       case 'chance': apply(S, rand(S) < a ? b : c, out); break;
       case 'test': apply(S, (m.attr[a] || 0) >= b ? c : d, out); break;
       case 'pick': push(S, { kind: 'event', title: (b && b.title) || 'A choice', text: (b && b.text) || '', options: a }); break;
       case 'say': out.push({ say: a }); break;
       case 'var': { const v = S.map ? landVars(S) : (S.vars = S.vars || {}); v[a] = (v[a] || 0) + (b == null ? 1 : b); break; }
       case 'carry': S.carry[a] = b == null ? true : b; break;
-      case 'law': { const f = (law(S).do && law(S).do[a]) || (S.map && DEEDS[a]); if (f) f(S, out, b, c); break; }
+      case 'law': { const f = (law(S).do && law(S).do[a]) || (DEEDS[a] && (S.map || DEEDS[a].road) ? DEEDS[a] : null); if (f) f(S, out, b, c); break; }   // most of these deeds need the map; those marked `road` hold in the Gauntlet too
       case 'reveal': { const ids = reveal(S, a); if (ids) out.push({ say: ids.length ? `${plural(ids.length, 'site')} ${ids.length === 1 ? 'is' : 'are'} now shown on the map.` : 'No unknown site lies near enough to be shown.' }); break; }
       case 'errand': if (S.map) { if (a === 'keep') keepErrand(S, b, out); else if (a === 'break') breakErrand(S, b, c || 'chosen', out); else if (a === 'take') takeErrand(S, b, out); } break;   // a promise kept, broken, or made (see “errands and favour”)
       default: if (!ALSO.fx[k]) throw new Error('Unknown effect: ' + k); ALSO.fx[k](S, e, out);
@@ -264,10 +264,14 @@ const eventModal = (e, from) => ({ kind: 'event', id: e.id, title: e.name, text:
 // If every door is shut to you, any choice (or none: j null) walks on past them.
 function door(S, j) { const X = S.modal; if (!X || X.kind !== 'doors') return false; const ds = doorsOf(S); if (!ds.some(d => !doorLack(S, d))) { S.last = { sheet: 'door', id: null, option: null, door: null, label: null }; walkOn(S, X); advance(S); return true; }
   if (j == null && X.leave) { S.last = { sheet: 'door', id: null, option: null, door: null, label: null }; walkOn(S, X); advance(S); return true; }
-  const d = j == null ? null : ds[j], o = d && doorOption(S, d); if (!o || lack(S, o)) return false; const e = o.event, out = apply(S, o.fx, []); if (S.over) return true;
+  const d = j == null ? null : ds[j], o = d && doorOption(S, d); if (!o || lack(S, o)) return false; const e = o.event, out = setsOff(S, () => apply(S, o.fx, [])); if (S.over) return true;
   S.last = { sheet: 'door', id: d.id, option: d.opt, door: j, label: o.label || null };
   S.modal = { kind: 'result', title: e.name, text: o.text || '', who: e.who || null, from: X.title, did: o.label || null, door: true, out }; return true; }
-function choose(S, j) { const X = S.modal; if (!X || X.kind !== 'event') return false; const o = X.options[j]; if (!o || o.off || lack(S, o)) return false; const out = apply(S, o.fx, []); S.last = { sheet: 'event', id: X.id || null, title: X.title, option: j, label: o.label || null }; if (S.over) return true;
+// A choice that sets off a fight: the fight comes next. What already waited before the choice (the town you have just entered, a shop, somebody on the
+// road) is put by in S.after, and comes back once the fight and all it brought are over. What the choice itself asks of you still comes before the fight.
+const PLACES = new Set(['town', 'shop', 'board']), putBy = (S, f) => { const l = S.queue.filter(f); if (l.length) { S.queue = S.queue.filter(m => !l.includes(m)); S.after = (S.after || []).concat(l); } }, takeUp = S => { if (S.after) { S.queue.push(...S.after); delete S.after; } };
+function setsOff(S, f) { const had = !!S.pending, was = S.queue.slice(), out = f(); if (!S.over && !had && S.pending) putBy(S, m => was.includes(m)); return out; }
+function choose(S, j) { const X = S.modal; if (!X || X.kind !== 'event') return false; const o = X.options[j]; if (!o || o.off || lack(S, o)) return false; const out = setsOff(S, () => apply(S, o.fx, [])); S.last = { sheet: 'event', id: X.id || null, title: X.title, option: j, label: o.label || null }; if (S.over) return true;
   if (o.text || out.length) S.modal = { kind: 'result', title: X.title, text: o.text || '', who: X.who || null, from: X.from || null, did: o.label || null, out }; else advance(S); return true; }
 function next(S) { const X = S.modal; if (!X || (X.kind !== 'result' && X.kind !== 'shop' && X.kind !== 'town' && X.kind !== 'board')) return false;
   if (X.kind === 'board') { S.last = { sheet: 'board', site: X.site, left: true }; if (X.town) S.queue.unshift(X.town); }
@@ -291,7 +295,7 @@ function buy(S, j) { const X = S.modal, o = offersOf(S)[j]; if (!o || o.off) ret
   if (L.fare) { S.modal = { kind: 'deck', why: 'fare', n: 1, tier: L.fare(S, o.price).tier, title: 'The fare', then: fx.concat([['law', 'paid', j]]), must: false }; S.queue.unshift(X); return true; }
   S.me.coin -= o.price; if (o.once || o.ware) raw.used = true; else { if (o.perVisit) raw.taken = true; raw.fx = settle(S, raw.fx, false, true); }   // what can be bought again is dealt afresh
   apply(S, fx, out); S.note = out; S.last = { sheet: 'service', service: X.service || null, offer: j, label: o.label || null, ware: o.ware || null, id: o.id || null, price: o.price }; if (S.over) return true;
-  if (S.queue.length) { S.queue.push(X); S.modal = S.queue.shift(); } return true; }
+  if (S.pending) { S.queue.push(X); advance(S); } else if (S.queue.length) { S.queue.push(X); S.modal = S.queue.shift(); } return true; }
 
 // choosing from the deck: to remove, to upgrade, to hold, to pay with
 // A card that comes with gear, a follower or a trait can be upgraded or made Held (it stays so while its source is carried). It cannot be removed or paid with.
@@ -308,6 +312,19 @@ function pickCard(S, i) { const X = S.modal, m = S.me; if (!X || X.kind !== 'dec
 function takeCard(S, j) { const X = S.modal; if (!X || X.kind !== 'cards') return false; S.last = { sheet: 'cards', id: j != null && X.cards[j] ? X.cards[j].id : null }; if (j != null) { const c = X.cards[j]; if (!c) return false; if (X.price && S.me.coin < X.price) return false; S.me.deck.push({ id: c.id, up: c.up || undefined }); S.stats.cards++; S.note = [{ k: 'card', id: c.id, up: !!c.up }]; if (X.then) apply(S, X.then, S.note); } advance(S); return true; }
 function takeGear(S, j) { const X = S.modal; if (!X || X.kind !== 'gear') return false; S.last = { sheet: 'gear', id: j != null && X.ids[j] ? X.ids[j] : null }; if (j != null) { if (!X.ids[j]) return false; S.note = []; equip(S, X.ids[j], S.note); X.ids.splice(j, 1); X.left = (X.left || 1) - 1; if (X.left > 0 && X.ids.length) return true; } advance(S); return true; }
 
+// ---- a result, and the choices that follow it at once ----
+// Run.choices(S): the choices of cards and of gear that stand under the result shown now, on the same sheet: the next one of each kind in the
+// queue (past a card to pick or a second result, but not past a place or an event). Run.answer(S, q, j) takes the j-th thing of the q-th of them (j null: nothing of it). What you take is added to what the result
+// says, and the sheet stays until every choice on it is answered. In the rules they remain sheets of their own, so a run can be saved in between.
+const underResult = N => !!N && ((N.kind === 'cards' && !N.price && N.cards.length > 0 && N.cards.length <= 5) || (N.kind === 'gear' && N.ids.length > 0 && N.ids.length <= 3));
+function choices(S) { const M = S && S.modal, out = []; if (!M || M.kind !== 'result' || S.pending || S.over) return out; for (const N of S.queue) { if (underResult(N)) { if (!out.some(x => x.kind === N.kind)) out.push(N); } else if (N.kind !== 'deck' && N.kind !== 'result') break; } return out; }
+function answer(S, q, j) { const N = choices(S)[q], M = S && S.modal; if (!N) return false; const at = S.queue.indexOf(N);
+  S.queue.splice(at, 1); S.queue.unshift(M); S.modal = N; if (j != null) S.note = []; const ok = (N.kind === 'cards' ? takeCard : takeGear)(S, j);
+  if (S.modal === N) { S.queue.shift(); S.modal = M; S.queue.splice(at, 0, N); if (!ok) return false; }   // refused, or more may be taken from it
+  if (j != null) M.out = (M.out || []).concat(S.note || []);
+  for (const X of S.queue) if (X.kind === 'cards' && underResult(X)) X.cards = X.cards.filter(c => !fullOf(S, c.id)); S.queue = S.queue.filter(X => X.kind !== 'cards' || X.cards.length);   // the card just taken may have been offered again
+  if (S.modal === M && !choices(S).length) advance(S); return true; }
+
 // ---- fights ----
 function termsFor(S, n, extra, foe) { const T = n.term ? D.terms.find(t => t.id === n.term) : null, t = Object.assign({}, T && T.terms, extra), L = law(S); if (n.type === 'boss') t.noYield = true;
   t.chase = true;   // in a run, an enemy that would leave waits on the player: let it go, or go after it (fight.js, "the enemy would leave")
@@ -318,8 +335,10 @@ function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.ma
   const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { n }; push(S, ask); return true; }
   S.ctx = Object.assign({ kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }, n.site != null ? { site: n.site, role: n.role || null, pays: n.pays || null } : n.pays ? { pays: n.pays } : null, n.errand != null ? { errand: n.errand } : null);   // of a site: what land.js says the fight pays
   Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms, foe)); if (S.fight) { if (n.name) S.fight.foe.name = n.name; if (n.called) S.fight.foe.called = n.called; } return true; }
+// How full the purses are: every fight pays this part of what the tables say (land.js, gauntlet.js), and an errand that of its own.
+const PURSE = { fight: .8, errand: .85 };
 // What the fight under way pays, by how it ends: coin for a win, the ransom a broken enemy adds, and whether a trophy can be taken from it slain.
-function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : 11 + 2 * f.lvl;
+function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : Math.round(PURSE.fight * (c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : 11 + 2 * f.lvl));
   const T = K.trophy && Fight.CARDS[K.trophy]; return { breaksAt: Fight.breaksAt(f), coin, ransom: c.kind !== 'camp' && K.ransom || Math.ceil(coin / 2), yields: !!K.yields, trophy: !!(T && c.kind !== 'camp' && !S.me.deck.some(x => x.id === K.trophy) && !(T.tier === 4 && (S.trophies || {})[K.trophy])) }; }
 const FLEETING = id => /removed from your deck when (this|the) fight ends/.test((Fight.CARDS[id] || {}).text || '');
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
@@ -374,12 +393,13 @@ function open(S, what) { if (!S || S.over || !what) return false; const w = what
 function fight(S, foe, o) { o = o || {}; if (!S || S.over || S.fight || !Fight.FOES[foe]) return false; return openFight(S, { type: o.kind || 'fight', foe, lvl: o.lvl != null ? o.lvl : levelNow(S), terms: o.terms, win: o.win, deep: o.deep || 0, asked: true }); }
 
 // ---- moving on ----
-function advance(S) { for (let guard = 0; guard < 40; guard++) { if (S.over) return;
+function advance(S) { for (let guard = 0; guard < 40; guard++) { if (S.over) return; if (S.pending) putBy(S, m => m && PLACES.has(m.kind));   // a fight that was set off is fought before a place goes on
     S.modal = S.queue.shift() || null; if (S.modal) { if (S.modal.kind === 'cards' && S.modal.cards.some(c => fullOf(S, c.id))) { S.modal.cards = S.modal.cards.filter(c => !fullOf(S, c.id)); if (!S.modal.cards.length) continue; }   // two rewards in a row may have offered the same card
       if ((S.modal.kind === 'gear' && !S.modal.ids.length) || (S.modal.kind === 'deck' && !S.me.deck.some(c => eligible(S, c)))) continue; return; }
     const p = S.pending; if (!p) { if (S.map && S.map.busy) { siteStep(S); if (S.fight || S.modal) return; if (S.pending || S.map.busy) continue; } return; }   // the site you stand on goes on to its next step
     S.pending = null; if (p.n) openFight(S, p.n);   // the fight a law asked something about first
     else openFight(S, { type: (p.o && p.o.kind) || 'fight', foe: p.foe, lvl: levelNow(S), up: p.o.lvl || 0, terms: p.o.terms, win: p.o.win, deep: p.o.deep || 0, asked: true });   // the fight an option set off
+    if (!S.fight && !S.pending) takeUp(S);   // nobody came to that fight
     if (S.fight || S.modal) return; } }
 
 const opt = (label, hint, fx, text, more) => Object.assign({ label, hint, fx, text }, more);
@@ -541,7 +561,7 @@ function pass(S, n, told) { const M = S.map; M.day += n; for (const e of (M.erra
 const tally = S => { const M = S.map, l = landAt(S), kept = S.stats.kept || 0, broken = S.stats.unkept || 0; return { days: M.day, sites: M.dealt, lords: M.lords, moves: M.moves, camps: M.camps, kept, broken, land: l ? l.name : null, score: M.dealt * 3 + M.lords * 25 + kept * 10 + Math.floor(S.stats.coin / 10) }; };
 
 // ---- setting out, moving, making camp ----
-function setOut(S, start) { S.phase = 'map'; const M = S.map = { run: S.seed, tune: 2, start: start != null ? start : null, at: null, from: null, day: 0, moves: 0, seen: {}, done: {}, lands: {}, shops: {}, told: {}, busy: null, dealt: 0, won: 0, lords: 0, grown: 0, camps: 0, slept: {}, errands: [], favour: {}, boards: {} }, W = worldOf(S);
+function setOut(S, start) { S.phase = 'map'; const M = S.map = { run: S.seed, tune: 2, folk: 2, start: start != null ? start : null, at: null, from: null, day: 0, moves: 0, seen: {}, done: {}, lands: {}, shops: {}, told: {}, busy: null, dealt: 0, won: 0, lords: 0, grown: 0, camps: 0, slept: {}, errands: [], favour: {}, boards: {} }, W = worldOf(S);
   if (!W || !W.sites || !D.land) throw new Error('A run on the map needs a world and land.js: Run.use({ world, land }).');
   M.at = W.start != null && typeof W.start === 'object' ? W.start.id : W.start; if (M.start == null) { M.start = M.at; if (typeof D.world === 'function') WORLDS.set(M.run + ':' + M.start, W); } M.done[M.at] = true; M.seen[M.at] = 4; enterLand(S, W.sites[M.at].land); look(S); return S; }
 function enterLand(S, id) { const M = S.map, land = landOf(worldOf(S), id); if (!land) return; const L = LAND[land.kind] || {}; let l = M.lands[id]; if (!l) { l = M.lands[id] = { vars: {}, entered: 0, lordDown: false }; if (L.init) L.init(S, l.vars, land); } l.entered++; if (L.enter) L.enter(S, l.vars, land); }
@@ -929,7 +949,7 @@ function dealOffer(S, town, kind, r, X, offers, far) { const W = worldOf(S), M =
     if (o.at == null) return null; }
   else return null;
   const t = W.sites[o.to != null ? o.to : o.at]; if (o.land == null) o.land = t.land; o.lvl = (t.level || 0) + growth(S); o.days = errandDays(S, o, town);
-  o.coin = Math.round(K.pay.base + K.pay.day * o.days + K.pay.level * o.lvl); o.tier = o.days >= ERRANDS.long ? 2 : 1; return o; }
+  o.coin = Math.round(PURSE.errand * (K.pay.base + K.pay.day * o.days + K.pay.level * o.lvl)); o.tier = o.days >= ERRANDS.long ? 2 : 1; return o; }
 function dealBoard(S, town) { const W = worldOf(S), M = S.map, s = W.sites[town], n = (ERRANDS.board[s.sub] || ERRANDS.board.village) + FAVOUR.more, p = period(S), r = dice(mix32(mix32(M.run, town), p)), X = reckon(S, town), kinds = Object.keys(ERRANDS.kinds), offers = [];
   for (let i = 0; i < n; i++) { const left = kinds.slice(), order = []; while (left.length) { let t = 0; for (const k of left) t += ERRANDS.kinds[k].weight || 1; let x = r() * t, j = 0; for (; j < left.length - 1; j++) { x -= ERRANDS.kinds[left[j]].weight || 1; if (x < 0) break; } order.push(left.splice(j, 1)[0]); }
     const had = k => offers.filter(o => o.kind === k).length; order.sort((a, b) => had(a) - had(b)); const far = r() < ERRANDS.far.chance;   // a kind the board does not hold yet comes first
@@ -1123,7 +1143,7 @@ function companyNote(S, id) { const G = D.followers[id] || D.gear[id], me = ((S.
   return l.filter(Boolean).join('\n'); }
 const company = { ROUGH, MULE, things, note: companyNote, shift: priceShift, loseGear };
 
-const api = { ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
+const api = { choices, answer, PURSE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
   // the run on the map
   GROWTH, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campPlan, campOff, visit, visitOff, shop, know, sight, strength, levelOf, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), lordsKnown, dealt: (S, id) => dealt(S, worldOf(S).sites[id]), growth, lawWords, carryWords, jump,
   // errands and favour
@@ -1178,8 +1198,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 // Without keepers.js, or without the data, the game plays as it did.
 // =====================================================================================================================================================
 { const KP = typeof module !== 'undefined' && module.exports ? require('./keepers.js') : root.Keepers;
-  if (KP) { const k = KP.attach({ D, Fight, api, mix32, dice, DEEDS, ERRANDS, FAVOUR, worldOf, realmAt, landOf, dealt, period, favourNow, favourDoes, moveFavour, reckon, dealOffer, apply, lack, idle, law, won, gives, heals, errandView,
-      push, shopSheet, serviceOffers, offersOf, buy, next, fits, pickCard, fightOver, sight: api.sight });
+  if (KP) { const k = KP.attach({ D, Fight, api, mix32, dice, DEEDS, ERRANDS, FAVOUR, worldOf, realmAt, landOf, dealt, dealtBase: (S, site) => D.land.deal(worldOf(S), site, landData()), period, favourNow, favourDoes, moveFavour, reckon, dealOffer, apply, lack, idle, law, won, gives, heals, errandView,
+      push, shopSheet, serviceOffers, offersOf, buy, next, fits, pickCard, fightOver, advance: S => advance(S), sight: api.sight });
     push = k.push; shopSheet = k.shopSheet; offersOf = k.offersOf; buy = k.buy; next = k.next; fits = k.fits; pickCard = k.pickCard; fightOver = k.fightOver;
     Object.assign(api, { fits, buy, next, pickCard, sight: k.sight }, k.api); } }
 // =====================================================================================================================================================
@@ -1224,11 +1244,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 // THE DEATHS (added block). Rulers and lords may die without you, by a cause that can be seen, and somebody follows them (step 7 of the living map).
 // The rules are in deaths.js, the words and the numbers in data/deaths.js. Here the run hands over what those rules read, and takes back the functions they wrap; the
 // few lines above that are marked THE DEATHS ask those rules where nothing could be laid over. Without deaths.js, or without its data, the game plays as it did.
-// =====================================================================================================================================================
-{ const DT = typeof module !== 'undefined' && module.exports ? require('./deaths.js') : root.Deaths;
+// =============================================================================================================================================={ const DT = typeof module !== 'undefined' && module.exports ? require('./deaths.js') : root.Deaths;
   if (DT && LIVING) { const x = DT.attach({ D, Fight, LIVING, TROUBLES, worldOf, growth, won, learn, push, landData, openErrands, favourKept, moveFavour, apply: (S, fx, out) => apply(S, fx, out), travel, meet, fightOver, returnOf, lordsKnown, levelOf: api.levelOf, landPeace: api.landPeace }, api);
     travel = x.travel; meet = x.meet; fightOver = x.fightOver; returnOf = x.returnOf;
     Object.assign(api, { travel, returnOf }, x.api); } }
+=======
+// TRAVEL ORDERS (added block). A place further along the roads, walked to stop by stop. The rules are in orders.js: nothing on the way is skipped, every leg is one travel().
+// =====================================================================================================================================================
+{ const OR = typeof module !== 'undefined' && module.exports ? require('./orders.js') : root.Orders;
+  if (OR) { const o = OR.attach({ worldOf, daysOf: (S, e) => daysOf(S, e), know: (S, id) => know(S, id), idleNow, heldSeat, travel }, api); travel = o.travel; Object.assign(api, { travel }, o.api); } }
 // =====================================================================================================================================================
 // THE LEDGER (added block). What the traveller learned, where and when: S.map.log, and the six leaves that are read from it.
 // The rules are in ledger.js, what anybody knows at the start in data/ledger.js. Here the run hands over what those rules read, and lets them write down what
@@ -1236,4 +1260,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 // =====================================================================================================================================================
 { const LG = typeof module !== 'undefined' && module.exports ? require('./ledger.js') : root.Ledger;
   if (LG && LIVING) { const l = LG.attach({ D, Fight, api, LIVING, TROUBLES: api.TROUBLES, worldOf, errandWords, errandById, keepErrand, breakErrand }); keepErrand = l.keepErrand; breakErrand = l.breakErrand; Object.assign(api, l.api); } }
+
+// What was put by for a fight that a choice set off (setsOff, above) is taken up again when the fight and all it brought have been told. This stands last, outside
+// every other rule of a fight's end.
+{ const over = api.fightOver; api.fightOver = S => { const ok = over(S); if (ok && S && !S.over && !S.fight && !S.pending) takeUp(S); return ok; }; }
 })(typeof self !== 'undefined' ? self : this);

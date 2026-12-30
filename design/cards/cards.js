@@ -565,7 +565,7 @@ c('nerve', 'coldblood', 'Cold Blood', 'attack', 0, 1, 'Deal {a8}. If you have sp
 c('nerve', 'steeled', 'Steeled Blow', 'attack', 1, 1, 'Deal {a8}. Steel: deal {a20} instead.', [['steel', 1, [['hit', 20]], [['hit', 8]]]], ['Deal {a10}. Steel: deal {a24} instead.', [['steel', 1, [['hit', 24]], [['hit', 10]]]]],
   { f: 'Decide first. Then swing.', best: true,
     note: 'Twelve more for a Nerve. The Nerve was also your second look at a bad hand and your way past a hazard, so the price is different every time.' });
-c('nerve', 'secondlook', 'Second Look', 'trick', 1, 0, 'Draw [3] cards. Then discard [2] cards.', [['draw', 3], ['discard', 2]], ['Draw [3] cards. Then discard [1] card.', [['draw', 3], ['discard', 1]]], { f: 'The first look is what he wants you to see.', most: 2 });
+c('nerve', 'secondlook', 'Second Look', 'trick', 1, 0, 'Draw [3] cards. Then discard [2] cards.', [['draw', 3], ['discard', 2]], ['Draw [4] cards. Then discard [2] cards.', [['draw', 4], ['discard', 2]]], { f: 'The first look is what he wants you to see.', most: 2 });
 c('nerve', 'fold', 'Know When to Fold', 'guard', 1, 0, 'Gain {g4} Guard. Thrown: the enemy deals [6] less damage this round.', [['guard', 4]],
   ['Gain {g5} Guard. Thrown: the enemy deals [8] less damage this round.', [['guard', 5]], { thrown: [['cut', 8]] }], { f: 'Wynflaed gave up Cragpale without a fight, and still has an army.', thrown: [['cut', 6]] });
 c('nerve', 'bones', 'Knucklebones', 'trick', 1, 0, 'An even chance: gain [2] Effort. If not, lose [2] Health.', [['chance', 0.5, [['effort', 2]], [['pay', 2]]]],
@@ -1210,8 +1210,8 @@ c('bound', 'tr_hood', 'The Hood', 'trick', 1, 0, 'The enemy gains {f4} Fear. You
   ['The enemy gains {f4} Fear. Your next attack this round deals [4] more damage. Draw [1] card.', [['fear', 4], ['once', 4], ['draw', 1]]], { bound: { trait: 'The Hood' }, f: 'Nobody has ever asked him to take it off.' });
 c('bound', 'tr_drill', 'The Front Rank', 'companion', 1, 0, 'Gain {c3} Guard. Your next attack this round deals [3] more damage.', [['guard', 3], ['once', 3]],
   ['Gain {c4} Guard. Your next attack this round deals [5] more damage.', [['guard', 4], ['once', 5]]], { bound: { trait: 'Drilled' }, f: 'Six men who do what they are told. Rarer than it sounds.' });
-c('bound', 'tr_markstaff', 'The Marking Staff', 'attack', 1, 1, 'Deal {a7}. Stance: the enemy deals [5] less damage this round.', [['hit', 7]], ['Deal {a9}. Stance: the enemy deals [7] less damage this round.', [['hit', 9]], { stance: [['cut', 7]] }],
-  { stance: [['cut', 5]], cond: true, bound: { gear: 'Marking Staff' }, f: 'A notch for every parish. Three for every argument.' });
+c('bound', 'tr_markstaff', 'The Marking Staff', 'attack', 1, 1, 'Deal {a8}. Stance: the enemy deals [6] less damage this round.', [['hit', 8]], ['Deal {a10}. Stance: the enemy deals [8] less damage this round.', [['hit', 10]], { stance: [['cut', 8]] }],
+  { stance: [['cut', 6]], cond: true, bound: { gear: 'Marking Staff' }, f: 'A notch for every parish. Three for every argument.' });
 
 // =====================================================================================================================
 // BURDENS: no rarity, no upgrade. Each takes a place in the hand. `how` says what lifts it.

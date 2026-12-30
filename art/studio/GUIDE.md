@@ -256,6 +256,26 @@ To compare two strengths on a few cards before you paint a whole group:
    one you like, and **Remove** clears the others. A seed is never used twice for the same card, so judge the two
    strengths over several pictures rather than by one pair.
 
+## The sounds
+
+**Sounds**, at the top beside **Pictures**, is the page for everything the game lets you hear: the fight, cards and
+sheets, the road, ambience, and music. ComfyUI makes them with Stable Audio 3.
+
+**Once, before the first sound:** update ComfyUI (0.22 or newer), and put three files into its folders. The box
+**ComfyUI** on the page lists each file that is missing, with its link and its folder. Then restart ComfyUI and press
+**Look again**. No account is needed. The effects need only the small model (2.3 GB) and the text encoder (1.2 GB);
+ambience and music need the medium model as well (9.2 GB).
+
+1. Press **Make the trial**: 17 sounds of every kind, with two or three takes of each.
+2. Listen, and press **Use this** at the take you like. That take is the sound of the game from then on. **Take out**
+   undoes it. **Repeat** plays a sound round and round, to hear whether ambience and music can run on.
+3. If no take is good, press **Two more takes**, or **Change the words** and say it in another way: short and concrete,
+   what makes the sound, how close it is, and "no music" for an effect.
+4. **Delete** moves a take to `sound/incoming/removed`. Nothing is erased.
+
+While sounds are made, pictures that wait go on waiting, and then go on by themselves: ComfyUI would otherwise load the
+two models by turns. The sounds in use (`sound/picked`) are sent with the sync; the other takes stay on this computer.
+
 ## Frames the painter adds
 
 The model sometimes paints a frame or an empty margin around a picture. When a picture arrives, the program looks for

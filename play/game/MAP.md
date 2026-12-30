@@ -129,7 +129,7 @@ Rules the generator keeps (world.test.js checks them over many seeds):
 - The player sees the number in three places: the line of the day in the panel ("All enemies are 2 levels stronger than at the start."), the tooltip
   of an enemy's level, which adds up the parts, and the journal, with the points and the rule. `Run.strength(S)` and `Run.levelOf(S, id)` give them.
 - **Harder lands pay better.** `prize` of a site rises with the grade; `pays` in land.js turns it into coin, the rarity of the cards, and the gear. A lord
-  pays by the grade alone (`LORD_PAYS`): 22, 28, or 34 coin and 4 for each level, better cards, and in a Deadly land 4 cards and 3 pieces of gear to choose
+  pays by the grade alone (`LORD_PAYS`): 22, 28, or 34 coin and 4 for each level (every fight pays eight tenths of what the tables say: `PURSE` in `run.js`), better cards, and in a Deadly land 4 cards and 3 pieces of gear to choose
   from. `GRADE_TEXT` in land.js is the one place where the grades are explained; the panel, the legend, and the journal use it.
 - What is met goes by the grade as well: `lateOnly` bosses and events of the late band only in Deadly lands, `notEarly` ones in all but the Quiet.
 
@@ -170,7 +170,7 @@ days, and the chance of an attack over all those nights. One choice, one result 
   nights of each site (`S.map.slept`), so coming back does not start anew. It is never more than 90%.
 - Who keeps watch lowers it, each night: the Stray Hound and the Hound-Keeper by 5%, the Torchbearer and the Hooded Lantern by 3% (`kit.watch` in `data/sheet.js`).
 - An attack ends the camp in the night it comes. You keep what the nights before healed, and fight an ordinary enemy of the land or its realm (`Land.raiders`) at the level of
-  the land. A win pays 4 coin and 1 for each level, no card, no gear, no trophy, and no ransom, and adds no growth. Yielding costs half your coin, as in any fight.
+  the land. A win pays 4 coin and 1 for each level (eight tenths of it: `PURSE`), no card, no gear, no trophy, and no ransom, and adds no growth. Yielding costs half your coin, as in any fight.
 - No camp in a town: the inn is there for that. No camp with full Health and Nerve, and none while a sheet or a fight is open.
 - The page warns in the row of a night if the last day of a promise would pass in it.
 - The numbers were set with bots (150 runs each) that never camp, or camp below 40, 60, 80, or 100% of their Health. Mean score, Sworn: 119, 160, 150, 125, 145. Sellsword: 98, 113, 123, 118, 125.
@@ -601,6 +601,19 @@ same place walks like any rival; whoever comes late can take it back from them. 
 
 **What the run keeps:** `S.map.ways`, made when first needed (the fields are named at the head of `ways.js`), about half a kB, at most a little over 1 kB. A save without it loads with none, and the
 save version stays 5. The Gauntlet has none of it, and no pool deals a pursuer as an enemy.
+
+## Travel orders (orders.js, ui/orders-view.js)
+
+A place further along the roads than the next one can be chosen on the map, or from a promise in the ledger, and walked to stop by stop. Asked for on 30 December, with two conditions: it is not
+instantly there, and no event is skipped.
+
+- **An order is one place kept in the run** (`S.map.order = { to, calm }`). Every leg is one ordinary `travel()` to a neighbouring site, and the player sets out on each themselves: *Space*, or *Go on* on the plate at
+  the foot of the map. So it costs the days, the risks, the fights, and the events of the same way by hand. `orders.test.js` walks each order twice, by order and by hand, and compares the whole run after every leg.
+- **The way** is the one with the fewest days for this character. Where the player knows of held places on it, and another way has fewer of them, a second button offers that one. It never leads through the seat of a
+  lord who holds it. It is reckoned anew at every stop, so it follows a player who is thrown back.
+- **It ends** at the place, whatever is met there, and by a step by hand to a site that is not on the way. *Stop here* takes it back.
+- **A sheet with one button** that asks nothing is closed by *Space* or *Enter* too, but not in its first third of a second, so that a key meant for the last sheet does not close the next one unread.
+- What the panel says of held places is what the player knows. `LIVING.held()` writes down that they know as it answers, so neither the orders nor the panel of `ways.js` ask it before the arrival (`seemsHeld`).
 
 ## A land at peace, the empty seat, and what realms do (realms.js, data/realms.js, ui/realms-view.js)
 

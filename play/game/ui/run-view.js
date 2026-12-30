@@ -207,7 +207,7 @@ function start(el, opts) {
   let mapView = null, mapW = null, mapSig = '';
   const onMap = () => !!(S && !S.over && S.map && root.MapView && R.world(S));
   const mapFree = sheet => onMap() && !fight && !ui.moving && (sheet || !ui.sheet) && !ui.fault && !S.modal && !S.pending && !S.fight && !S.map.busy;
-  const sigOf = () => { const M = S.map, m = S.me; let k = 0; for (const id in M.seen) k += M.seen[id]; return [M.at, M.day, k, M.dealt, Object.keys(M.done).length, M.lords, m.body, m.max, m.nerve, m.coin, S.carry.noHeal ? 1 : 0, S.modal ? 1 : 0, (M.errands || []).map(e => e.id + (e.found ? '+' : '')).join('/'), JSON.stringify(M.favour || {}), ui.promise, planMode(), ui.pick, ui.peek].join(); };
+  const sigOf = () => { const M = S.map, m = S.me; let k = 0; for (const id in M.seen) k += M.seen[id]; return [M.at, M.day, k, M.dealt, Object.keys(M.done).length, M.lords, m.body, m.max, m.nerve, m.coin, S.carry.noHeal ? 1 : 0, S.modal ? 1 : 0, (M.errands || []).map(e => e.id + (e.found ? '+' : '')).join('/'), JSON.stringify(M.favour || {}), M.order ? M.order.to + (M.order.calm ? 'c' : '') : '', ui.promise, planMode(), ui.pick, ui.peek].join(); };
   function showMap() { const W = R.world(S), fast = !!opts.fast;
     if (!mapView || mapW !== W) { dropMap(); mapW = W; mapEl.style.display = ''; const A2 = W.fake && root.MapFake ? root.MapFake : root.World || {};
       mapView = root.MapView.mount(mapEl, { W, at: S.map.at, biomes: A2.BIOMES, sea: A2.SEA, grades: R.D.land.GRADE_TEXT.map(t => t.replace(/^\w+ land\. /, '')), know: s => S && S.map ? R.know(S, s.id) : 0, describe, status, errands: marks, cover: () => { const b = rv.querySelector('.rv-strip'), m = mapEl.getBoundingClientRect(), c = b && b.getBoundingClientRect(); return c ? [c.right - m.left, c.bottom - m.top] : null; }, onTravel, pick: planPick, onCamp: () => { if (mapFree() && !R.campOff(S)) act('camp'); } }); mapSig = sigOf(); }
@@ -224,7 +224,7 @@ function start(el, opts) {
   const sayNote = lead => { const out = (S.note || []).filter(Boolean), html = outTiles(out); ui.said = lead || html ? { lead: lead || '', html } : null; };
   // The player goes to a neighbouring site. The rules settle it at once; the marker walks the way first, and then the sheet or the fight opens.
   function onTravel(site) { if (!mapFree() || !site) return; const id = site.id; if (!R.travel(S, id)) return; K.tip.hide(); ui.said = null; if ((S.note || []).some(o => o && o.say)) sayNote(''); store.save(S); heard();
-    ui.moving = true; ui.target = S.map.at; mapSig = sigOf(); const there = () => { ui.moving = false; ui.target = null; settle(); };
+    if (root.GameSound && !opts.fast) root.GameSound.road(site.sub); ui.moving = true; ui.target = S.map.at; mapSig = sigOf(); const there = () => { ui.moving = false; ui.target = null; settle(); };
     mapView.set({ at: S.map.at, instant: !!opts.fast }).then(there, there); }
   // The camp: one sheet to choose how many nights, with what each choice gives and risks. What came of it is told on one sheet of the rules (a result).
   const risk = c => `${Math.round(c * 10) / 10}%`, LONG = 7;
@@ -464,18 +464,19 @@ function start(el, opts) {
       <div class="opts side" style="--n:${M.options.length > 4 ? 3 : M.options.length}" data-n="${M.options.length}">${M.options.map((o, j) => { const no = o.off || R.lack(S, o), G = givesOf(o), hint = o.hint && (!M.id || !G.tiles);   // an event of the data says in its hint what the tiles now show
         return `<button type="button" class="opt${o.foul ? ' foul' : ''}${no ? ' off' : ''}"${no ? ' aria-disabled="true"' : ` data-do="choose:${j}"`}><span class="otext"><b>${esc(o.label)}</b>${G.asks}${hint ? `<span class="hint">${told(o.hint, { tips: false })}</span>` : ''}${no && !/class="ask unmet/.test(G.asks) ? `<em>${esc(no === true ? 'You cannot choose this.' : no)}</em>` : ''}</span>${G.tiles ? `<span class="gives">${G.tiles}</span>` : !hint && !G.asks && !no ? '<span class="gives none">You gain nothing and lose nothing.</span>' : ''}</button>`; }).join('')}</div>`);
     if (M.kind === 'result') { const how = M.broke != null || M.kept != null ? 'Your errand' : M.camp ? 'Your camp' : M.how ? ({ slain: 'The enemy is slain', broke: 'The enemy broke', yield: 'You yielded', left: 'The enemy withdrew' }[M.how] || '') : M.did ? `${M.from ? esc(M.from) + ' · ' : ''}${M.door ? 'Behind the door you opened' : 'You chose'}: ${esc(M.did)}` : 'What happened';
-      const head = `<div class="ehead">${whoFig(M.who, M.foe)}<div><div class="t-label">${how}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outTiles(M.out)}</div></div>`, N = joined();
-      // One sheet in place of two: a choice of cards that follows at once (the spoils of a fight, what an event teaches) stands under what happened.
-      // A card taken, or none, answers both; the rules still hold two sheets (S.modal and the first of S.queue), and act('jcard') closes the one and answers the other.
-      if (N) return sheet('result joined', `${head}<div class="jhead"><h4>${esc(N.title)}</h4></div><div class="t-label jsub">${cardsLabel(N)}</div>${pickRow(N, 'jcard')}
-        <div class="foot">${K.btn(N.cards.length > 1 ? 'Take none' : 'Leave it', { quiet: true, attrs: 'data-do="jcard:none"' })}</div>`);
+      const head = `<div class="ehead">${whoFig(M.who, M.foe)}<div><div class="t-label">${how}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outTiles(M.out)}</div></div>`, L = R.choices(S);
+      // One sheet in place of two or three: the choices that follow at once (the spoils of a fight, what an event teaches, a piece of gear) stand under
+      // what happened, cards and gear side by side. What you take joins what the result says; the sheet closes with the last answer (Run.answer).
+      if (L.length) { const one = N => N.kind === 'cards' ? N.cards.length === 1 : N.ids.length === 1, part = (N, q) => `<section class="jpart of-${N.kind}"><div class="jhead"><h4>${esc(N.title)}</h4></div>${N.text ? `<p class="text">${esc(N.text)}</p>` : ''}${N.out && N.out.length ? outTiles(N.out) : ''}<div class="t-label jsub">${N.kind === 'cards' ? cardsLabel(N) : gearLabel(N)}</div>${N.kind === 'cards' ? pickRow(N, `answer:${q}`, L.length > 1) : gearRow(N, `answer:${q}`)}</section>`;
+        const none = L.length > 1 ? 'Take none of it' : one(L[0]) ? 'Leave it' : L[0].kind === 'cards' ? 'Take none' : 'Leave them';
+        return sheet(`result joined${L.length > 1 ? ' two' : ''}`, `${head}<div class="jparts">${L.map(part).join('')}</div><div class="foot">${K.btn(none, { quiet: true, attrs: 'data-do="answer:none"' })}</div>`); }
       return sheet('result', `${head}
         <div class="foot">${K.btn(S.pending && !S.queue.length ? 'To the fight' : 'Go on', { attrs: 'data-do="next"' })}</div>`); }
     if (M.kind === 'cards') return sheet('cards', `<div class="t-label">${cardsLabel(M)}</div><h3>${esc(M.title)}</h3>${M.text ? `<p class="text">${esc(M.text)}</p>` : ''}${M.kept != null ? outTiles(M.out) : ''}
       ${pickRow(M, 'card')}
       <div class="foot">${K.btn('Take none', { quiet: true, attrs: 'data-do="card:none"' })}</div>`);
-    if (M.kind === 'gear') return sheet('gearpick', `<div class="t-label">${M.left > 1 ? `Take up to ${M.left} of these pieces` : M.ids.length > 1 ? 'Take 1 of these pieces, or none' : 'Take this piece, or leave it'}</div><h3>${esc(M.title)}</h3>
-      <div class="gears">${M.ids.map((id, j) => gearCard(id, `<span class="btnrow">${K.btn('Take it', { quiet: true, attrs: `data-do="gear:${j}"` })}</span>`)).join('')}</div><div class="foot">${K.btn(M.ids.length > 1 ? 'Leave them' : 'Leave it', { quiet: true, attrs: 'data-do="gear:none"' })}</div>`);
+    if (M.kind === 'gear') return sheet('gearpick', `<div class="t-label">${gearLabel(M)}</div><h3>${esc(M.title)}</h3>
+      ${gearRow(M, 'gear')}<div class="foot">${K.btn(M.ids.length > 1 ? 'Leave them' : 'Leave it', { quiet: true, attrs: 'data-do="gear:none"' })}</div>`);
     if (M.kind === 'deck') { const why = { upgrade: ['Upgrade 1 card', 'Choose 1 card. It is upgraded for the rest of the run.'], remove: ['Remove 1 card', 'Choose 1 card. It is removed from your deck for the rest of the run.'], hold: ['Make 1 card Held', 'Choose 1 card. A Held card stays in your hand until you play it.'], fare: ['The fare', 'Choose 1 card. The ferryman keeps it for the rest of the run.'], leave: ['Leave 1 card behind', 'Choose 1 card. It stays here for the rest of the run.'] }[M.why] || ['Choose a card', ''];
       const list = S.me.deck.map((c, i) => [c, i]).filter(([c]) => R.eligible(S, c));
       return sheet('deckpick', `<div class="t-label">${esc(why[1])}</div><h3>${esc(M.title || why[0])}</h3><div class="grid">${list.map(([c, i]) => `<button type="button" class="cardpick" data-do="deckpick:${i}">${K.card(M.why === 'upgrade' ? { id: c.id, up: true } : c, S)}</button>`).join('')}</div>
@@ -489,9 +490,10 @@ function start(el, opts) {
   const sheet = (cls, body) => `<div class="rv-veil"><div class="rv-sheet ${cls}">${body}</div></div>`;
   // the cards of a choice in a row, and the line that says what the choice is
   const cardsLabel = M => M.kept != null ? esc(M.label) : M.price ? `For ${M.price} coin` : M.cards.length > 1 ? 'Add 1 of these cards to your deck, or none' : 'Add this card to your deck, or leave it';
-  const pickRow = (M, verb) => `<div class="pick">${M.cards.map((c, j) => `<button type="button" class="cardpick${c.trophy ? ' trophy' : ''}" data-do="${verb}:${j}">${K.card(c, S)}${c.trophy ? '<span class="t-label">A trophy: a card of the enemy, made yours</span>' : ''}</button>`).join('')}</div>`;
-  // the choice of cards that follows a result at once and asks nothing else (no price, no errand kept, no words of its own): it is drawn inside the result
-  const joined = () => { const M = S && S.modal, N = S && S.queue && S.queue[0]; return M && M.kind === 'result' && !S.pending && N && N.kind === 'cards' && !N.price && N.kept == null && !N.text && N.cards.length <= 4 ? N : null; };
+  const pickRow = (M, verb, under) => `<div class="pick">${M.cards.map((c, j) => `<button type="button" class="cardpick${c.trophy ? ' trophy' : ''}" data-do="${verb}:${j}">${K.card(c, S)}${c.trophy ? `<span class="t-label"${K.tip({ h: 'A trophy', t: 'A card of the enemy, made yours. Only a slain enemy leaves one.' })}>${under ? 'A trophy' : 'A trophy: a card of the enemy, made yours'}</span>` : ''}</button>`).join('')}</div>`;
+  // the same for gear
+  const gearLabel = M => M.left > 1 ? `Take up to ${M.left} of these pieces` : M.ids.length > 1 ? 'Take 1 of these pieces, or none' : 'Take this piece, or leave it';
+  const gearRow = (M, verb) => `<div class="gears n${M.ids.length}">${M.ids.map((id, j) => gearCard(id, `<span class="btnrow">${K.btn('Take it', { quiet: true, attrs: `data-do="${verb}:${j}"` })}</span>`)).join('')}</div>`;
   // ---- the sheet of a town or a service you stand in: the picture of the place, and one line on what a return finds (laid over modal(), whose own lines stay as they are) ----
   const NEW_TAG = '<em class="tnew">New</em>', siteNow = () => R.world(S).sites[S.map.at];
   function townKept(h, M) { const here = R.returnHere(S), pic = placePlate(placePic(siteNow(), true), 146, 99, 'eplace'); if (pic) h = h.replace('<div class="ehead">', () => '<div class="ehead">' + pic);
@@ -520,6 +522,7 @@ function start(el, opts) {
       ${c ? `<div class="brings">${K.mini({ id: c })}</div>` : ''}${M ? `<p class="swap"><span class="thing r${M.tier || 0}"${K.tip(gearSpec(w.moved))}>${esc(M.name)}</span> goes to the Mule${O ? `, and <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> is left behind` : ''}.</p>` : O ? `<p class="swap">It replaces <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> in your ${esc(R.SLOTS[G.slot] || G.slot)} slot.</p>` : ''}</div>${foot || ''}</div>`; }
   // where your favour changes the price, the usual price stands struck through beside it
   const favourPrice = o => { const f = S.map && R.favourOf(S, S.modal && S.modal.town ? S.modal.town.site : S.map.at); return `<b class="term${o.price > o.usual ? ' bad' : ' good'}"${o.why ? K.tip({ h: 'This price', k: 'Price', t: o.why.split('\n').concat(f && (f.good || f.bad) ? [f.now] : []) }) : f ? K.tip(favourTip(f)) : ''}>${o.price}</b>`; };
+  let keeperLine = () => '';   // what a keeper is like and what they take: the block KEEPERS below
   function offer(o, j) { const price = o.fare ? esc(o.fare) : o.price ? `${ic('coin', 'k-coin')} ${o.usual ? `<s>${o.usual}</s> ${favourPrice(o)}` : `<b>${o.price}</b>`} coin` : 'No cost', buy = label => `<div class="buy"><span class="price">${price}</span>${K.btn(label, { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em>${esc(o.off)}</em>` : ''}</div>`;
     if (o.ware === 'card') return `<div class="wcard${o.off ? ' off' : ''}">${K.card({ id: o.id, up: o.up }, S)}${buy('Buy')}</div>`;
     if (o.ware === 'gear') return `<div class="offer ware${o.off ? ' off' : ''}">${gearCard(o.id, '')}${buy('Buy')}</div>`;
@@ -607,8 +610,12 @@ function start(el, opts) {
   { const titled = title, drawn = render, acted = act;
     title = () => frontOn() ? front() : choice();
     act = d => { if (d === 'roads') { ui.front = false; K.tip.hide(); return render(); } if (d === 'resume' || d === 'begin') ui.front = false; return acted(d); };
-    render = () => { drawn(); if (!fight) dress(rv); if (fight || rv.classList.contains('onmap')) return; rv.classList.toggle('choosing', choosing()); rv.classList.toggle('ended', !!(S && S.over)); const name = ui.wait ? 'screen/title' : !S ? (frontOn() ? 'screen/title' : 'screen/heroes') : S.over ? 'screen/death' : '', b = name && backdrop(name, frontOn() || ui.wait ? 'full' : '');
+    render = () => { drawn(); if (!fight) { dress(rv); hear(); } if (fight || rv.classList.contains('onmap')) return; rv.classList.toggle('choosing', choosing()); rv.classList.toggle('ended', !!(S && S.over)); const name = ui.wait ? 'screen/title' : !S ? (frontOn() ? 'screen/title' : 'screen/heroes') : S.over ? 'screen/death' : '', b = name && backdrop(name, frontOn() || ui.wait ? 'full' : '');
       if (b) { rv.insertAdjacentHTML('afterbegin', b); rv.classList.add('backed'); if (frontOn()) rv.classList.add('front'); K.paint(rv.firstElementChild); } }; }
+
+  // What is heard here: sound.js is told where you stand and what lies open, and works out the rest from what has changed.
+  function hear() { const Q = root.GameSound; if (!Q || (S && ui.moving)) return; let v = { fight: !!fight, lord: !!(fight && S && S.ctx && S.ctx.kind === 'boss'), camp: ui.sheet === 'camp' };
+    try { const st = S && S.map ? R.standing(S) : null; if (st) { const c = R.scene && st.kind === 'town' ? R.scene(S, st.site) : null, T = c && (c.siege ? 'siege' : c.fever ? 'fever' : null); v = Object.assign(v, { kind: st.kind, sub: st.sub, land: st.land && st.land.kind, ground: R.world(S).sites[st.site].biome, trouble: T }); } else if (S && S.g) v.land = S.g.kind; Q.look(S, v); } catch (e) { if (root.console) root.console.warn(e); } }
 
   // ------------------------------------------------------------------------------------------------ drawing and doing
   function render() { if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
@@ -639,7 +646,7 @@ function start(el, opts) {
   const dropFloat = () => { if (over0) { over0.remove(); over0 = null; pauseFight(false); } };
   function openFight() { const st = S.map ? R.standing(S) : null, L = st && st.land, pl = L ? { name: L.name, kind: L.kind } : null, P = pl && D.places[pl.kind], T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none'; mapEl.style.visibility = 'hidden'; if (ui.sheet === 'character') ui.sheet = null;
     // a fault in the fight screen must never leave the player before a blank page: say so, keep the run, offer another try
-    try { mountFight(pl, P, T); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
+    try { mountFight(pl, P, T); hear(); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
   function mountFight(pl, P, T) {
     fight = root.FightView.mount(el, S, { art: opts.art, fast: !!opts.fast, you: { name: S.me.given || S.me.name, fig: S.me.fig }, place: pl ? { name: pl.name, src: A('place', pl.kind) } : null,
       terms: T ? { name: T.name, rule: T.rule || T.line, what: 'condition on this fight' } : P && P.lawName ? { name: P.lawName, rule: P.law, what: 'law of this land' } : null, onEnd: closeFight, onCharacter: () => character(true) }); }
@@ -675,7 +682,7 @@ function start(el, opts) {
       case 'choose': R.choose(S, i); break;
       case 'next': R.next(S); break;
       case 'card': R.takeCard(S, i); break;
-      case 'jcard': if (joined() && R.next(S)) R.takeCard(S, i); break;   // the choice of cards drawn inside a result: close the result, then answer the choice
+      case 'answer': { const [q, j] = String(a).split(':'); if (q === 'none') { for (let n = R.choices(S).length; n; n--) R.answer(S, 0, null); } else R.answer(S, +q, +j); break; }   // a choice that stands under a result
       case 'gear': R.takeGear(S, i); break;
       case 'deckpick': R.pickCard(S, i); break;   // not 'pick': that word is the errand board's, above, and a second case of one name is never reached
       case 'buy': R.buy(S, i); break;
@@ -714,7 +721,7 @@ function start(el, opts) {
       describe = s => { const out = told(s); return S && S.map && onMap() ? LV.describe(R, S, s, out) : out; };
       showMap = () => { shown(); if (mapView && !mapView.ink) { mapView.ink = env => { if (S && S.map) LV.ink(R, S, env); }; mapView.legendMore = () => LV.legend(); mapView.landNow = s => { const v = S && S.map && R.know(S, s.id) >= 1 ? R.sight(S, s.id) : null; return v && v.land && v.land.usual ? { grade: v.land.grade, usual: v.land.usual } : null; }; mapView.refresh(); } }; } }
   // gauntlet: the mode without a map lays its own screens and steps over these functions (ui/gauntlet-view.js). A run on the map is left as it is
-  if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
+  if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, offer: (o, j) => offer(o, j), whoFig: id => whoFig(id), keeperLine: kp => keeperLine(kp), act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
     ({ front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } = root.GauntletView.lay(g)); }   // gauntlet:
   render();
   // ==================================================================================================================================================
@@ -732,13 +739,13 @@ function start(el, opts) {
       hold: ['held', 'Make a card **Held**'], gear: ['hand', 'Get **gear**'], card: ['card', 'Get **cards**'], attr: ['might', 'Raise an **attribute**'], max: ['max', 'Raise maximum **Health**'], follower: ['companion', 'Take on a **follower**'],
       coin: ['coin', 'Get **coin**'], sites: ['sight', 'Learn of **sites**'] };
     // what a keeper takes that is not coin, and what an offer costs that is not coin: one symbol each
-    const WANT = { trophy: 'name', card: 'card', health: 'body', nerve: 'nerve', debt: 'burden', promise: 'promise', news: 'rumor', favour: 'favour', free: 'tick', coin: 'coin', load: 'load' };
+    const WANT = { job: 'promise', trophy: 'name', card: 'card', health: 'body', nerve: 'nerve', debt: 'burden', promise: 'promise', news: 'rumor', favour: 'favour', free: 'tick', coin: 'coin', load: 'load' };
     const bold = t => esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'), line = (sym, t, cls) => `<span${cls ? ` class="${cls}"` : ''}>${ic(sym)}${bold(t)}</span>`;
     const hasList = s => (s.has || []).map(k => HAS[k] ? line(HAS[k][0], HAS[k][1]) : '').join('') + (s.keeper && s.want && s.want !== 'coin' && s.wants ? line(WANT[s.want] || 'coin', s.wants, 'twant') : '');
     const costHtml = c => `<span class="price kcost">${ic(WANT[c.k] || 'coin')}${esc(c.text)}</span>`;
     const painted = x => x && x.pic && K.final('figure/' + x.pic) ? x.pic : x ? x.stand : null;   // a keeper's own picture once it is painted, and until then the figure that stands in
     // ---- what the rules of keepers.js give: later, favour, news, an upgrade that wears off ----
-    const LAW = { klater: it => ['hourglass', plural(it.n, 'fight') + ' later'], knews: () => ['rumor', 'News'], kwear: it => ['upgrade', 'For ' + plural(it.n, 'fight')] };
+    const LAW = { klater: it => ['hourglass', plural(it.n, 'fight') + ' later'], knews: () => ['rumor', 'News'], kwear: it => ['upgrade', 'For ' + plural(it.n, 'fight')], kroad: it => [it.lord ? 'sight' : 'road', it.lord ? 'How the lord fights' : 'The road ahead'] };
     { const tile0 = tile; tile = it => { if (!it || it.k !== 'law' || !it.text) return tile0(it);
         if (it.id === 'kfavour') return box(`v k-attr${it.bad ? ' bad' : ''}`, `${ic('favour')}<b>${K.signed(it.n)}</b>`, 'Favour', { h: 'Favour', t: it.text, words: gl('favour') ? ['favour'] : undefined });
         const w = LAW[it.id] && LAW[it.id](it); if (!w) return tile0(it); const inner = it.id === 'klater' ? tiles(R.gives(S, { fx: it.fx })) : '';
@@ -767,9 +774,11 @@ function start(el, opts) {
         return h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + weekLine(M)); }; }
     // ---- the sheet of a keeper: who, of which temper, and what they take. The picture is the keeper's own once it is painted ----
     { const modal0 = modal; modal = () => { const M = S && S.modal, kp = M && M.kind === 'shop' ? M.keeper : null; if (!kp) return modal0(); const who = M.who; M.who = painted(kp) || who; let h; try { h = modal0(); } finally { M.who = who; } if (!h) return h;
-        const T = `<b class="term"${K.tip({ h: kp.temperName, k: 'Temper', t: [kp.temperText, kp.known ? 'This keeper knows you, and asks 10% less coin than at your first visit.' : ''].filter(Boolean), words: gl('temper') ? ['temper'] : undefined })}>${esc(kp.temperName)}.</b>`;
-        const line2 = `<p class="kline">${T} ${R.law(S).fare ? `${ic('card')}In this land every service takes 1 card of yours instead.` : ic(WANT[kp.want] || 'coin') + bold(kp.wants || '')}${kp.known ? ' <span class="kknown">Knows you.</span>' : ''}</p>`;
+        const line2 = keeperLine(kp);
         return h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + line2); }; }
+    keeperLine = kp => { if (!kp) return '';
+        const T = `<b class="term"${K.tip({ h: kp.temperName, k: 'Temper', t: [kp.temperText, kp.known ? 'This keeper knows you, and asks 10% less coin than at your first visit.' : ''].filter(Boolean), words: gl('temper') ? ['temper'] : undefined })}>${esc(kp.temperName)}.</b>`;
+        return `<p class="kline">${T} ${R.law(S).fare ? `${ic('card')}In this land every service takes 1 card of yours instead.` : ic(WANT[kp.want] || 'coin') + bold(kp.wants || '')}${kp.known ? ' <span class="kknown">Knows you.</span>' : ''}</p>`; };
     // ---- the day of the week beside the day, and the market day of a town in what the map says of it ----
     { const status0 = status; status = () => { const h = status0(), w = S && S.map && R.weekOf ? R.weekOf(S) : null; return w ? h.replace(/<b>Day (\d+)\.<\/b>/, (all, n) => `<b>Day ${n}.</b> <b class="term rvm-wd"${K.tip({ h: 'The week', t: [w.text, `Today is ${w.name}.${w.holy ? ' It is the holy day.' : ''}`], words: gl('week') ? ['week'] : undefined })}>${esc(w.name)}.</b>`) : h; }; }
     { const told0 = describe; describe = s => { const out = told0(s), v = S && S.map && s && s.kind === 'town' && R.weekOf && R.know(S, s.id) >= 2 ? R.weekOf(S, s.id) : null;
@@ -844,7 +853,7 @@ function start(el, opts) {
     // M takes the next manner that can be taken, for the way that is chosen. Enter leaves the road where that is the only way there. Escape leaves the two sheets
     root.addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return; const done = () => { e.stopImmediatePropagation(); e.preventDefault(); }, X = S.modal;
       if (X) { if (e.key === 'Escape' && !X.near && (X.kind === 'hunt' || X.kind === 'lead')) { done(); act('next'); } return; } const s = mapFree() && mapView && mapView.selected; if (!s) return;
-      if (e.key === 'm' || e.key === 'M') { const l = R.manners(S, s.id).filter(x => !x.off), i = l.findIndex(x => x.id === (R.manner(S, s.id) || 'off')); if (l.length > 1) { done(); how(s.id, l[(i + 1) % l.length].id); } } else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { const l = R.manners(S, s.id); if (l.length && l[0].id === 'off' && !l[0].off) { done(); act('offroad:' + s.id); } } }, true);
+      if (e.key === 'm' || e.key === 'M') { const l = R.manners(S, s.id).filter(x => !x.off), i = l.findIndex(x => x.id === (R.manner(S, s.id) || 'off')); if (l.length > 1) { done(); how(s.id, l[(i + 1) % l.length].id); } } else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { const l = R.manners(S, s.id); if (l.length && l[0].id === 'off' && !l[0].off && !(R.roads && (R.roads(S, s.id) || {}).quick)) { done(); act('offroad:' + s.id); } } }, true);
     render();
   }
   // ==================================================================================================================================================
@@ -881,6 +890,29 @@ function start(el, opts) {
     render();
   }
   // end of THE DEATHS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // TRAVEL ORDERS (added block). A place further along the roads: chosen on the map, walked to stop by stop (play/game/orders.js). What they look like is in ui/orders-view.js.
+  // Laid over the dress of the panel, the ink of the map, showMap() and act(). Every leg is one onTravel(), so what waits at a stop is laid before the player as ever. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.OrdersView && R.roads) { const OV = root.OrdersView.make({ R, S: () => S, esc, kindOf: s => { const d = describe(s) || {}; return d.title || d.kind || 'A place'; } }), here = () => !!(S && S.map && onMap()), busyKey = e => e.repeat || e.ctrlKey || e.metaKey || e.altKey || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '');
+    const lay = () => { const m = mapEl.querySelector('.mv-map'); if (!m) return; let d = m.querySelector('.or-hold'); if (!d) { d = doc.createElement('div'); d.className = 'or-hold'; m.appendChild(d); } const h = here() && !S.modal && !S.pending && !S.map.busy ? OV.plate() : ''; if (d.dataset.h !== h) { d.dataset.h = h; d.innerHTML = h; } };
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.ordersInk) { const ink0 = mapView.ink, dress0 = mapView.dress; mapView.ordersInk = true; mapView.ink = env => { ink0(env); if (here() && !planMode()) OV.ink(env, mapView.selected); }; mapView.dress = (side, s) => { dress0(side, s); if (here()) OV.dress(side, s, !!(mapView.selected && mapView.selected.id === s.id)); }; mapView.onFar = s => { if (mapFree()) act('order:' + s.id); }; mapView.refresh(); } lay(); }; }
+    { const act0 = act; act = d => { const [k, a, b] = String(d).split(':'); if (k !== 'order') return act0(d); if (!here() || !mapFree(true)) return; ui.sheet = null; K.tip.hide(); if (a === 'end') { if (R.dropOrder(S)) { store.save(S); mapView.refresh(); lay(); } return; }
+        if (a !== 'on' && !R.setOrder(S, +a, b === 'calm')) return; const o = R.order(S); if (o && o.next) onTravel(R.world(S).sites[o.next.site]); }; }
+    // a promise in the ledger, where its goal is a place on the map: the way there is one button
+    { const item0 = planItem; planItem = (x, mode) => { const h = item0(x, mode), v = x && x.v; if (!h || mode !== 'journal' || x.offer || !here() || v.shown == null || v.shown === S.map.at || ui.giving === v.id || !mapFree(true)) return h; const o = R.order(S), r = R.roads(S, v.shown), w = r && r.quick; if (!w) return h; return h.replace('<div class="pfoot">', () => `<div class="pfoot">${K.btn(`${o && o.to === v.shown ? 'Go on' : 'Go there'} · ${plural(w.days, 'day')}`, { attrs: `data-do="order:${o && o.to === v.shown ? 'on' : v.shown}"` })}`); }; }
+    // Space goes on while an order stands, and Enter sets out for a far place that is chosen. On a sheet that has one button and asks nothing, both press it: so a walk is one key after the other,
+    // and nothing is walked past. A sheet that has only just come does not hear them yet, so that a key pressed for the last one does not close it unread
+    let since = { M: null, t: 0 }; { const plain = render; render = () => { plain(); const M = S && S.modal; if (M !== since.M) since = { M, t: root.performance.now() }; }; }
+    root.addEventListener('keydown', e => { if ((e.key !== ' ' && e.key !== 'Enter') || busyKey(e)) return; const done = () => { e.stopImmediatePropagation(); e.preventDefault(); if (doc.activeElement && doc.activeElement !== doc.body) doc.activeElement.blur(); };
+      if (S.modal) { const l = [...rv.querySelectorAll('.rv-sheet [data-do]')].filter(b => b.tagName === 'BUTTON' && !b.disabled); if (l.length !== 1 || l[0].dataset.do !== 'next' || S.g) return; done(); if (root.performance.now() - since.t > (opts.fast ? 0 : 350)) act('next'); return; }
+      if (!mapFree()) return; if (e.key === ' ') { if (R.order(S)) { done(); act('order:on'); } return; }
+      const s = mapView && mapView.selected; if (s && !(e.target && e.target.closest && e.target.closest('button')) && !R.ways(S).some(w => w.site === s.id) && (R.roads(S, s.id) || {}).quick) { done(); act('order:' + s.id); } }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of TRAVEL ORDERS
   // ==================================================================================================================================================
   // ==================================================================================================================================================
   // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.

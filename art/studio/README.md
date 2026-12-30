@@ -374,6 +374,21 @@ it is handed to ComfyUI. Three pictures of one seed would overwrite each other. 
 (`Job`, `line.json`, `/api/more`), and the strength as a second part of the name wherever the seed is one now (file,
 record key, prefix, picture address, the candidate buttons, removed and spare names), with the old names still read.
 
+## The sounds
+
+`Core/Sounds.cs` holds the sounds of the game: a list, takes, picks, and a line of its own; its header names every file
+under `sound/`. The page is `page/sounds.html` with `sounds.js` and `sounds.css`. It shares the ComfyUI calls (`Comfy`) with
+the pictures and nothing else.
+
+- `sound/sounds.json` is only read. What the designer changes on the page goes to `sound/words.json`.
+- A take is `sound/incoming/<id>__<take>.flac`; its seed is the seed of the list plus its number, and the number of a
+  deleted take is not used again. `sound/Make-Sounds.ps1` uses the same names, so both can be used by turns.
+- A pick is a copy in `sound/picked`, recorded in `sound/picks.json`; `sound/picked/manifest.js` tells the game.
+- While takes that can be made wait, `Studio.HeldBack` keeps the pictures in the program's own line.
+- The workflow is that of ComfyUI's template for Stable Audio 3 Medium (8 steps, cfg 1, `lcm`, `simple`), saved with
+  `SaveAudio` as FLAC. It was tested against the stand-in only.
+- The test is `tests/e2e/sounds.test.js`.
+
 ## Local only
 
 The server listens on `127.0.0.1` alone. `Hosting/LocalOnly.cs` refuses every request whose `Host` is not that

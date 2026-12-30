@@ -52,7 +52,7 @@ each('keywords', Object.entries(G), ['text', 'foe']);
 // ---- KEEPERS (added block): the offers of the keepers, of a town's day, and of the strangers (data/keepers.js, data/days.js, data/strangers.js) ----
 if (DATA.keepers) { const K = DATA.keepers, texts = l => o => l(o).filter(Boolean).map((x, i) => [(x.label || 'offer ' + i) + '.text', x.text]);
   each('keepers', Object.entries(K.TRADES), [texts(t => Object.values(t.offers))]); each('keepers', K.KEEPERS.map(k => [k.id, k]), [texts(k => (k.menu || []).concat([k.own]))]); each('keepers', Object.entries(K.TEMPERS), ['text']);
-  each('days', DATA.days.DAYS.map(d => [d.id, d]), ['does', texts(d => [d.offer])]); each('days', [['week', DATA.days.WEEK]], ['text']); each('strangers', DATA.strangers.STRANGERS.map(x => [x.id, x]), [texts(x => [x.offer])]); }
+  each('days', DATA.days.DAYS.map(d => [d.id, d]), ['does', texts(d => [d.offer])]); each('days', [['week', DATA.days.WEEK]], ['text']); each('strangers', DATA.strangers.STRANGERS.map(x => [x.id, x]), [texts(x => [x.offer])]); each('road', Object.entries(DATA.road.ROAD), ['wants', texts(w => (w.menu || []).concat(w.own || []))]); }
 // ---- end of KEEPERS ----
 // ---- THE HAND (added block): what a load does in a fight, and what a tie holds you to (data/deeds.js). The lines of the deeds are built by the rules: deeds.test.js reads them as they are shown ----
 if (DATA.deeds) { each('deeds', Object.entries(DATA.deeds.LOADS), ['fight']); each('deeds', Object.entries(DATA.deeds.TIES), ['holds']); }

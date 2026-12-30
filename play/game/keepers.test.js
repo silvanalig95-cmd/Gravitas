@@ -9,6 +9,7 @@
 //  6. The week: seven days, one holy day all share, a market day for every town that is never the holy day, and prices that follow both.
 //  7. Every day and every stranger opens on the town's own sheet and closes: its choice can be read and taken once, and the way out stays.
 //  8. A saved run from before there were keepers loads and plays on.
+//  9. Two places next to each other seldom have the same person for the same trade; and a run begun before that rule (no S.map.folk) keeps the people it had.
 'use strict';
 const assert = require('assert'), X = require('./fight.js'), R = require('./run.js'); require('./data/index.js'); const sim = require('./sim.js'); sim.onMap();
 const WORLDS = +process.argv[2] || +process.env.WORLDS || 40, HERO = 'sergeant', K = R.D.keepers, DAYS = R.D.days, STR = R.D.strangers;
@@ -30,7 +31,8 @@ function step(S) { const M = S.modal; if (S.fight) return sim.runStep(S, rnd, 'p
 const until = (S, there, most) => { for (let i = 0; i < (most || 300) && !S.over && !there(S); i++) step(S); return !S.over && there(S); };
 const atSheet = S => !S.fight && !!S.modal && (S.modal.kind === 'town' || S.modal.kind === 'shop');
 function toSheet(S, id) { clear(S); R.jump(S, id, true); if (!S.modal && !S.fight) R.visit(S);   // a place one has been to before is entered again
-  until(S, atSheet, 60); return atSheet(S) ? S.modal : null; }
+  for (let i = 0; i < 200 && !S.over && !atSheet(S); i++) { if (S.fight && !S.fight.done) S.me.body = S.me.max; step(S); }   // a choice on the way may set off a fight, which is fought before the town opens; this traveller lives through it
+  return atSheet(S) ? S.modal : null; }
 // a town on a day like any other, with nobody passing through: the sheet is laid again without them
 function plainDay(S, day, stranger) { const X = S.modal; if (!X || X.kind !== 'town') return X; R.next(S); until(S, T => !T.fight && !T.modal, 60); R.townSet(S, X.site, day || null, stranger || null); R.visit(S); until(S, atSheet, 60); return S.modal; }
 function toKeeper(S, site, sid) { let M = toSheet(S, site); if (!M) return null; if (M.kind === 'town') { M = plainDay(S); if (!M || M.kind !== 'town') return null; R.shop(S, M.shops.findIndex(x => x.id === sid)); } return S.modal && S.modal.keeper ? S.modal : null; }
@@ -139,7 +141,7 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
   say(!left.length && paid >= total, `every offer of every keeper was paid at least once: ${total} offers of ${K.KEEPERS.length} keepers`, left.slice(0, 8).join('; '));
   // the risk of a ware at a cut, over many of them
   for (let seed = 1; seed <= 12 && risk.guilt + risk.none < 60; seed++) { const S0 = R.newRun(seed, HERO, {}); for (const s of sitesOf(S0)) for (const [sid, kid] of Object.entries(R.staples(S0, s.id).keepers)) { if (risk.guilt + risk.none >= 60 || !R.menuOf(S0, s.id, sid).some(o => o.risk)) continue;
-      const S = whenOpen(R.newRun(seed, HERO, {}), s.id), M = toKeeper(S, s.id, sid); if (!M || R.law(S).fare) continue; ready(S, false); M.offers.forEach((raw, j) => { if (!raw.risk) return; const T = copy(S), g = has(T, 'guilt'), o = R.offersOf(T)[j]; if (o.off || !R.buy(T, j)) return; until(T, U => !U.fight && U.modal && U.modal.kind === 'shop', 100); risk[has(T, 'guilt') > g ? 'guilt' : 'none']++; }); } }
+      const S = whenOpen(R.newRun(seed, HERO, {}), s.id), M = toKeeper(S, s.id, sid); if (!M || R.law(S).fare) continue; ready(S, false); M.offers.forEach((raw, j) => { if (!raw.risk) return; const T = copy(S), g = has(T, 'guilt'), o = R.offersOf(T)[j]; T.seed = (T.seed + 7919 * (s.id * 7 + j + 1)) | 0; if (o.off || !R.buy(T, j)) return; until(T, U => !U.fight && U.modal && U.modal.kind === 'shop', 100); risk[has(T, 'guilt') > g ? 'guilt' : 'none']++; }); } }
   say(risk.guilt > 5 && risk.none > risk.guilt, 'a ware at a cut leaves Guilt about one time in three', JSON.stringify(risk)); if (risk.guilt && risk.none) prove('the risk of a cut ware');
   for (const k of ['a trophy', 'a card of your deck', 'fresh news', 'a Debt taken on', 'a promise', 'free to the favoured', 'free to the guiltless', 'a price that follows your Wounds', 'a ware at a cut', 'the risk of a cut ware', 'what comes after fights', 'an upgrade that wears off', 'Favour moved', 'news given', 'no coin beside another price', 'Health or Nerve as the price', 'temper', 'known'])
     say(PROVED[k] > 0, `a new kind of price holds: ${k} (${PROVED[k] || 0} times)`); }
@@ -202,5 +204,29 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
     try { if (S.modal && S.modal.kind === 'shop') { R.offersOf(S).forEach(o => R.gives(S, o)); } if (S.modal && S.modal.kind === 'town') { R.townOffer(S, 'day'); R.townOffer(S, 'stranger'); }
       for (let i = 0; i < 1500 && !S.over; i++) { sim.runStep(S, rn, 'plain'); moved++; if (S.modal && S.modal.kind === 'town' && S.modal.week) towns++; } } catch (e) { err = e.message + ' ' + String(e.stack).split('\n')[1]; break; } }
   say(!err && moved > 1500 && towns > 0, 'each loads, plays on, and finds the week and the keepers at its next town', err || `${moved} steps, ${towns} town sheets`); }
+
+// 9. A choice that sets off a fight: the fight comes at once, before the town, the shop, or whoever else was waiting, and these come back after the spoils.
+{ const evs = Object.values(R.D.events).filter(e => (e.options || []).some(o => (o.fx || []).some(f => f[0] === 'fight'))), PLACE = ['town', 'shop', 'board', 'road']; let tried = 0; const wrong = [];
+  for (const e of evs) for (let j = 0; j < e.options.length; j++) { if (!(e.options[j].fx || []).some(f => f[0] === 'fight')) continue; const S = R.newRun(31 + tried, HERO); if (!until(S, S => S.modal && S.modal.kind === 'town' && !S.pending, 900)) { const W = R.world ? R.world(S) : null; void W; }
+    const town = S.modal && S.modal.kind === 'town' ? S.modal : { kind: 'town', site: S.map ? S.map.at : 0, services: [] }; S.me.coin = 200; S.me.body = S.me.max; S.queue = [town]; S.modal = null; S.pending = null; S.fight = null; const real = R.lack; void real;
+    R.open(S, { event: e.id }); const ev = [S.modal].concat(S.queue).find(m => m && m.kind === 'event'); if (!ev) continue; S.queue = [town]; S.modal = ev; ev.options[j] = Object.assign({}, ev.options[j], { need: undefined, off: undefined }); if (!R.choose(S, j)) continue; tried++;
+    let early = null; for (let i = 0; i < 30 && !S.fight && !S.over && S.pending; i++) { if (S.modal && PLACE.includes(S.modal.kind)) { early = S.modal.kind; break; } step(S); } if (early) { wrong.push(`${e.id} ${j}: ${early} before the fight`); continue; }
+    if (S.over || !S.fight) { if (!S.over && ![S.modal].concat(S.queue).some(m => m === town)) wrong.push(`${e.id} ${j}: no fight, and the town is gone`); continue; }
+    if ([S.modal].concat(S.queue).includes(town)) wrong.push(`${e.id} ${j}: the town waits in the queue of the fight`); S.fight.done = 'slain'; R.fightOver(S); if (S.over) continue; const l = [S.modal].concat(S.queue).filter(Boolean);
+    if (l[0].kind !== 'result' || l[l.length - 1] !== town || S.after) wrong.push(`${e.id} ${j}: after the fight ${l.map(m => m.kind).join(', ')}`); }
+  say(tried >= 25 && !wrong.length, `a choice that sets off a fight: ${tried} of them, the fight comes first and the town after its spoils`, wrong.slice(0, 6).join(' · ') || `${tried} tried`);
+  // and in runs played by the rules, no place is ever on the table while a fight waits
+  let looked = 0, held = 0; const bad9 = []; for (let w = 0; w < 24; w++) { const S = R.newRun(900 + w, Object.keys(R.D.heroes)[w % 10]), rn = (n => () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; })(77 + w);
+    for (let i = 0; i < 700 && !S.over; i++) { sim.runStep(S, rn, 'plain'); looked++; if (S.after) held++; if (S.pending && S.modal && ['town', 'shop', 'board'].includes(S.modal.kind)) { bad9.push(`${S.modal.kind} in world ${900 + w}`); break; } if (!S.over && !S.pending && !S.fight && S.after) { bad9.push(`put by and forgotten in world ${900 + w}`); break; } } }
+  say(!bad9.length && held > 0, `in ${looked} steps of 24 runs no place stands before a fight that waits (${held} steps with a place put by)`, bad9.slice(0, 4).join(' · ') || 'nothing was ever put by'); }
+
+// ---- 9. neighbours ----
+{ let pairs = 0, same = 0; const late = new Set(K.KEEPERS.filter(k => k.since).map(k => k.id)), old = new Set(), now = new Set(), sortOf = Object.fromEntries(K.KEEPERS.map(k => [k.id, k.sort]));
+  for (let seed = 1; seed <= 8; seed++) { const S = R.newRun(seed, HERO), W = R.world(S), adj = W.sites.map(() => []); W.edges.forEach(e => { adj[e.a].push(e.b); adj[e.b].push(e.a); });
+    const of = (S, i) => Object.values((R.staples(S, i) || {}).keepers || {}), was = JSON.parse(JSON.stringify(S)); delete was.map.folk; delete was.map.keep;
+    W.sites.forEach((_, i) => { const mine = of(S, i); mine.forEach(id => now.add(id)); of(was, i).forEach(id => old.add(id));
+      for (const j of adj[i]) if (j > i) for (const a of mine) for (const b of of(S, j)) if (sortOf[a] === sortOf[b]) { pairs++; if (a === b) same++; } }); }
+  say(pairs > 200 && same / pairs < .06, `next to each other, 2 places have the same person for a trade in ${(100 * same / pairs).toFixed(1)} of 100 cases (${pairs} pairs)`);
+  say([...late].every(id => now.has(id)) && ![...late].some(id => old.has(id)), `the ${late.size} people who came later stand in new runs, and in no run begun before them`); }
 
 console.log(bad ? `keepers.test: ${bad} of ${done} checks FAILED.` : `keepers.test: all ${done} checks passed.`); process.exit(bad ? 1 : 0);

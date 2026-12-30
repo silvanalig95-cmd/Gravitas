@@ -16,6 +16,7 @@
 //   own               the one offer nobody else has
 //   second            true: this person never sells the plain thing of the trade for coin, and so is never the only door. Where a site would be left
 //                     without a plain way to buy Health (or, in a town, without a plain upgrade or removal), another keeper is dealt in their place
+//   since             2: came into the game later. Runs begun before that (no S.map.folk) keep the people they had
 //   more, never       where this person is met 3 times as often, and where never: a sound of a realm (east, west, north, high, hill, church, sea),
 //                     a kind of land (garrison, mine, …), or a place (lone, village, town, city)
 // An offer is written as in data/sheet.js (label, text, price, need, fx, once, some, ware), with these additions, which keepers.js reads:
@@ -209,7 +210,7 @@ const KEEPERS = [
     own: { label: 'Reforged', text: 'You may take 1 of 2 Rare or Legendary pieces of gear for the Hand slot', price: 0, pay: { k: 'trophy' }, fx: [['gears', { n: 2, tier: [2, 3], slot: 'hand' }]], once: true } }),
   K('old-master', 'smith', 'Old Master', 'm', 'His hands shake until he picks up the hammer.', { stand: 'hedge-knight', want: 'trophy', wants: 'Takes **trophies** for his own work.', tempers: ['fair'], more: ['hill', 'high', 'village', 'lone'],
     twist: 'His journeyman works for coin, dear. The master works on any card, 2 at once, and only for a trophy.', always: [], from: ['hand', 'off'], n: 1,
-    menu: [upgrade('The journeyman’s heat', 24, null), { label: 'His own hand', text: '**Upgrade** 1 card of your choice', price: 0, pay: { k: 'trophy' }, fx: [['upgrade', { n: 1 }]], once: true }],
+    menu: [upgrade('The journeyman’s heat', 24, null), { label: 'He keeps the good of it', text: '**Upgrade** 1 card of your choice\n**Coin** [+20]', price: 0, pay: { k: 'trophy' }, fx: [['coin', 20], ['upgrade', { n: 1 }]], once: true }],
     own: { label: 'Two heats, one day', text: '**Upgrade** 2 cards of your choice', price: 0, pay: { k: 'trophy' }, fx: [['upgrade', { n: 2 }]], once: true } }),
   K('deserters-forge', 'smith', 'Army Smith', 'm', 'The king’s stamp is filed off everything, including him.', { stand: 'deserter', want: 'favour', wants: 'Cheap. His stores cost you **Favour**.', tempers: ['fair', 'open'], more: ['garrison', 'battlefield', 'north', 'lone'], never: ['city'],
     twist: 'Army work at half price. The stores he ran with are nearly free, and cost you Favour with this realm.', always: [], from: ['iron', 'off'], n: 1,
@@ -258,6 +259,15 @@ const KEEPERS = [
     twist: 'Army stores for coin. With Favour +2 or more in this realm, 1 piece is issued to you for nothing.', always: [], from: ['pie', 'mule'], n: 1,
     menu: [gear([0, 2], 'body'), gear([0, 2], 'off')],
     own: { label: 'Issued, not sold', text: 'You may take 1 of 2 pieces of gear', price: 30, free: 'favour', fx: [['gears', { n: 2, tier: [1, 2] }]], once: true } }),
+  K('barrow-digger', 'trader', 'Barrow-Digger', 'm', 'He is always the first to a field, once it is quiet.', { since: 2, stand: 'relic-thief', tempers: ['fair', 'open'], more: ['lone', 'battlefield', 'catacomb', 'heath', 'fallen-hall', 'village'], never: ['city'],
+    twist: 'Cheap, and tied shut: his bundles hold gear of any rarity up to Rare, and now and then what clings to it. He takes a Dread off you for coin, since he sleeps well.', always: ['gearLow'], from: ['pack', 'charm'], n: 1,
+    menu: [{ label: 'A bundle, tied shut', text: '_70 in 100:_ you may take 1 piece of gear, Uncommon or Rare\n_30 in 100:_ **Dread** in your deck [+1!]', price: 13, fx: [['chance', .7, [['gears', { n: 1, tier: [1, 2] }]], [['burden', 'dread', 1]]]] },
+      lift('He sleeps well, and says how', 'dread', 'Dread', 7)],
+    own: { label: 'Dig with him, one night', text: '**Dread** in your deck [+1!]\nYou may take 1 of 3 Rare pieces of gear', price: 12, fx: [['burden', 'dread', 1], ['gears', { n: 3, tier: [2, 2] }]], once: true } }),
+  K('packwoman', 'trader', 'Packwoman', 'w', 'She has nothing with her worth having. She can get it.', { since: 2, stand: 'camp-follower', tempers: ['fair', 'grasping'], more: ['lone', 'village', 'old-road', 'ferry', 'north', 'sea'],
+    twist: 'You pay now, and it finds you later: better wares than the place could have, 2 or 3 won fights from now.', always: ['cardLow'], from: ['pack', 'gearLow'], n: 1,
+    menu: [Object.assign({ label: 'Ordered from the next town', text: '_After you win 2 more fights:_ you may add 1 of 3 cards to your deck, Uncommon or Rare', price: 15, once: true }, later(2, [['cards', { n: 3, tier: [1, 2] }]]))],
+    own: Object.assign({ label: 'Ordered from the coast', text: '_After you win 3 more fights:_ you may take 1 of 3 Rare pieces of gear', price: 30, once: true }, later(3, [['gears', { n: 3, tier: [2, 2] }]])) }),
 
   // ---------------------------------------------------------------- trainers
   K('fencing-master', 'trainer', 'Fencing Master', 'm', 'He corrects your feet before he asks your name.', { stand: 'duelist', tempers: ['grasping', 'fair'], more: ['city', 'west', 'east'],
@@ -279,6 +289,14 @@ const KEEPERS = [
   K('prize-fighter', 'trainer', 'Prize-Fighter', 'w', 'She has stood against every man in four parishes. Two of them got up.', { stand: 'bruiser', tempers: ['fair', 'open'], more: ['market-town', 'town', 'village', 'sea'],
     twist: 'She teaches for coin. Or stand a round with her: a test of Might, with coin and a lesson if you pass and Health if you fail.', always: ['lesson'], from: ['habit', 'drill', 'ward'], n: 2,
     own: { label: 'A round in the ring', text: '_With Might 3 or more:_ **Coin** [+10], and **Upgrade** 1 card of your choice\n_With less:_ **Health** [-7]', price: 4, need: { body: 7 }, fx: [['test', 'might', 3, [['coin', 10], ['upgrade', { n: 1 }]], [['body', -7]]]], once: true } }),
+  K('juggler', 'trainer', 'Juggler', 'w', 'She has your purse in her hand while she explains how it is done.', { since: 2, stand: 'relic-thief', want: 'card', wants: 'Takes a **card** for a trick.', tempers: ['fair', 'open'], more: ['market-town', 'village', 'town', 'west', 'sea', 'ferry'],
+    twist: 'She deals in tricks: a trick card of hers for any card of yours. For coin she teaches you to watch the other hand.', always: ['lesson'], from: ['wait', 'habit'], n: 1,
+    menu: [{ label: 'A trick for a card', text: 'You may add 1 of 3 **trick** cards to your deck', price: 0, pay: { k: 'card' }, fx: [['cards', { n: 3, tier: [0, 1], type: 'trick' }]] }],
+    own: { label: 'Watch the other hand', text: '**Wits** [+1]', price: 30, fx: [['attr', 'wits', 1]], once: true } }),
+  K('headsman', 'trainer', 'Old Headsman', 'm', 'Thirty years, and never a second stroke. He would rather have been a cooper.', { since: 2, stand: 'bruiser', want: 'nerve', wants: 'He teaches for **Nerve**, not for coin.', tempers: ['fair'], more: ['garrison', 'town', 'city', 'church', 'east', 'lone'],
+    twist: 'He teaches the one stroke. Attack cards are upgraded for Nerve or for a Dread in your deck. A cooper’s work he does for coin.', always: ['habit'], from: ['lesson'], n: 1,
+    menu: [{ label: 'How to stand to it', text: 'Costs no **coin**\n**Nerve** [-1]\n**Upgrade** 1 **attack** card of your choice', price: 0, need: { nerve: 1 }, fx: [['nerve', -1], ['upgrade', { n: 1, type: 'attack' }]], once: true }],
+    own: { label: 'What he sees at night', text: '**Dread** in your deck [+1!]\n**Upgrade** 2 **attack** cards of your choice', price: 0, fx: [['burden', 'dread', 1], ['upgrade', { n: 2, type: 'attack' }]], once: true } }),
 
   // ---------------------------------------------------------------- shrines
   K('parish-priest', 'shrine', 'Parish Priest', 'm', 'He knows what everyone here has done. He marries them anyway.', { stand: 'hedge-priest', tempers: ['fair', 'open', 'grasping'], more: ['village', 'town', 'lone'],
@@ -303,6 +321,21 @@ const KEEPERS = [
     menu: [{ label: 'Leave it with him', text: 'Costs no **coin**\n**Nerve** [-1]\nRemoves 1 card of your choice from your deck for the rest of the run\n> Not a **Burden**', price: 0, need: { nerve: 1 }, fx: [['nerve', -1], ['remove', { n: 1, burden: false }]], once: true },
       { label: 'How he bears it', text: 'Costs no **coin**\n**Nerve** [-1]\n1 card of your choice is **Held** from now on', price: 0, need: { nerve: 1 }, fx: [['nerve', -1], ['hold']], once: true }],
     own: { label: 'A winter with nobody', text: 'Costs no **coin**\n**Health** [-8]\nMaximum **Nerve** [+1]\n**Nerve** [+1]', price: 0, need: { body: 8 }, fx: [['body', -8], ['nerveMax', 1]], once: true } }),
+  K('well-keeper', 'shrine', 'Well-Keeper', 'w', 'Throw it in. The water has never minded, and it has never promised.', { since: 2, stand: 'herbwife', tempers: ['fair', 'open'], more: ['lone', 'village', 'heath', 'pilgrim-road', 'hill', 'east'], never: ['city'],
+    twist: 'Everything for a third of the price, and it works half of the time. You may try as often as you have coin.', always: [], from: ['vigil', 'water'], n: 1,
+    menu: [{ label: 'A coin for a card', text: '_50 in 100:_ removes 1 card of your choice from your deck for the rest of the run\n_50 in 100:_ nothing', price: 6, fx: [['chance', .5, [['remove', { n: 1, burden: false }]], [['say', 'The water closes over the coin, and that is all it does.']]]] },
+      { label: 'A coin for what you carry', text: '_50 in 100:_ removes 1 **Burden** of your choice from your deck\n_50 in 100:_ nothing', price: 4, need: { burden: 'any' }, fx: [['chance', .5, [['remove', { n: 1, burden: 'only' }]], [['say', 'The water closes over the coin, and that is all it does.']]]] },
+      remove('She sinks it for you', 18)],
+    own: { label: 'The deep end', text: '_1 in 3:_ your maximum **Nerve** [+1], and **Nerve** [+1]\n_2 in 3:_ nothing', price: 9, fx: [['chance', 1 / 3, [['nerveMax', 1]], [['say', 'You listen for it to reach the bottom. It does not.']]]] } }),
+  K('fossor', 'shrine', 'Fossor', 'm', 'He digs them ahead of time now. It saves waiting.', { since: 2, stand: 'charcoal-burner', tempers: ['fair', 'grasping'], more: ['lone', 'village', 'catacomb', 'battlefield', 'church', 'north'],
+    twist: 'What he buries stays down: 2 cards at once for less than two graves. Or he digs yours ahead, and you live a little differently afterwards.', always: ['confess'], from: ['candle', 'sexton'], n: 1,
+    menu: [remove('A shallow one', 14), { label: 'Two in one hole', text: 'Removes 2 cards of your choice from your deck for the rest of the run\n> Not a **Burden**', price: 25, fx: [['remove', { n: 2, burden: false }]], once: true }],
+    own: { label: 'Yours, dug ahead', text: 'Maximum **Health** [+4]\n**Health** [+4]\n**Dread** in your deck [+1!]', price: 10, fx: [['max', 4], ['burden', 'dread', 1]], once: true } }),
+  K('stone-wife', 'shrine', 'Stone-Wife', 'w', 'She feeds the stone. She does not say what it eats when nobody comes.', { since: 2, second: true, stand: 'bog-witch', want: 'card', wants: 'The stone takes a **card**, never coin.', tempers: ['fair'], more: ['standing-stones', 'heath', 'hill', 'north', 'lone', 'ice-road'], never: ['city', 'town'],
+    twist: 'No coin. A card goes into the ground and an older one comes out: cards of the Stone Rite, better the more you give.', always: [], from: ['vigil'], n: 1,
+    menu: [{ label: 'Whatever you can spare', text: '**Nerve** [+1]\n**Health** [+4]', price: 0, pay: { k: 'card' }, fx: [['nerve', 1], ['heal', 4]], once: true },
+      { label: 'Something you would miss', text: 'You may add 1 of 3 Stone Rite cards to your deck, Uncommon or Rare', price: 0, pay: { k: 'card', tier: 1 }, fx: [['cards', { n: 3, tier: [1, 2], school: 'rite' }]], once: true }],
+    own: { label: 'Something you will not get back', text: 'You may add 1 of 3 Stone Rite cards to your deck, Rare or better', price: 0, pay: { k: 'card', tier: 2 }, fx: [['cards', { n: 3, tier: [2, 3], school: 'rite', lift: 1 }]], once: true } }),
 ];
 
 // Which of the game's services are kept by a person, and of which trade. A service written for one location (a dew pond, a landing stage) stays as it is.

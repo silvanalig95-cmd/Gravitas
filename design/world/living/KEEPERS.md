@@ -10,7 +10,7 @@ The content is in three data files, `play/game/data/keepers.js`, `days.js` and `
 ## How it works
 
 **A keeper is a person dealt for the run.** Each service of a town, and each lone healer, smith, trader, trainer, shrine or place to rest on the map,
-is kept by one of 42 people. Who it is follows from the run's seed and the place, so a second visit and a saved run find the same person. A keeper has:
+is kept by one of 49 people. Who it is follows from the run's seed and the place, so a second visit and a saved run find the same person. A keeper has:
 
 - **a name and a line.** The given name is drawn from the names of the realm the place lies in ("Tulva the Herbalist", "Yrsek the Leech"). Two keepers
   of one town never share a given name.
@@ -52,6 +52,14 @@ plain work (marked ² below) is not dealt where that would close the only door f
 lacks the plain offer, the plain offer the service had is put on that keeper's menu at its old price, untouched by the temper. The check walks
 every place of 40 worlds for this.
 
+**Neighbours differ.** All keepers of a run are dealt at once, and a person who already keeps the same trade at a near place is far less likely to be
+dealt again: the nearest places count most, and the rule fades out at six places away (`APART` in `keepers.js`). Of the last three people you met in a
+trade, the next one is the same in about 10 cases of 100 (before: 21 to 37, by trade), and in 5 for smiths and 3 for trainers. It holds for runs begun after
+the rule came in (`S.map.folk`); older runs keep the people they had, and do not meet the seven who came later (`since: 2`).
+
+**The Gauntlet has the same people.** Without a map there is no news, no Favour and no errand, so `data/road.js` says for each keeper what stands in their
+place there: another payment, another offer, or nothing to change. See `design/gauntlet/GAUNTLET.md`.
+
 **The week.** A week has 7 days, and the day of the week stands beside the day on the map and on a town's sheet. **Sunday is the holy day
 everywhere:** shrines ask 50% less, smiths and traders 25% more. **Every town has its market day,** one other day of the week and always the same:
 traders ask 20% less, places to rest 20% more. Both are known ahead: the map's panel says when a known town's market is.
@@ -70,7 +78,7 @@ to a row (two where there are two or four), everything in a rectangle on its mid
 one thing to a line with its symbol, what the keeper takes where it is not coin, and the way in at the foot. A keeper's sheet shows the keeper's
 name and picture, the line, the temper, the want, and at most five offers.
 
-## The keepers (42)
+## The keepers (49)
 
 ² marks a keeper who never sells the plain work of the trade for coin. Such a keeper is never the only door for Health anywhere, nor for an
 upgrade or a removal in a village, town or city. A lone shrine or a lone trainer may be kept by one: about half of the lone shrines take coin.
@@ -115,7 +123,7 @@ upgrade or a removal in a village, town or city. A lone shrine or a lone trainer
 | **The Nailer** | She buys iron by weight and does not ask what it was. | grasping or fair | Takes coin. | She buys cards: an attack card out of your deck for 5 coin, as often as you like. | *Sold for nails* (no coin): Removes 1 attack card of your choice from your deck for the rest of the run; Coin +5 | more often: mine, hill, town |
 | **The Smith’s Widow** | She kept the forge. The guild has not yet said whether she may. | fair or open-handed | Takes a promise for a night’s work. | Fair prices. For a promise she works through the night: 2 upgrades for no coin. | *She works through the night* (a promise): A Promise in your deck +1; Upgrade 2 cards of your choice | more often: town, west, east. never: lone |
 
-### Traders (8)
+### Traders (10)
 
 | Keeper | Line | Temper | Takes | The twist | The offer nobody else has | Where |
 |---|---|---|---|---|---|---|
@@ -127,8 +135,10 @@ upgrade or a removal in a village, town or city. A lone shrine or a lone trainer
 | **The Chapman** | A pack, a staff, and the news of nine parishes, some of it true. | fair or open-handed | Pays coin for fresh News. | Cheap wares, and he buys fresh news from another town: 10 coin, and he shows you the road in return. | *He pays for the road’s talk* (fresh news): Coin +10; 2 unknown sites within 6 moves are shown on the map | more often: lone, village, old-road, heath |
 | **The Factor** | She sells for a house in Valosse and writes down everything, including you. | grasping or fair | Sells for coin, or for a Debt. | Good wares for coin. On the book they cost no coin: a Debt in your deck for each. | *A letter of credit* (no coin): Coin +40; Debt in your deck +2 | more often: west, city, market-town, ferry. never: lone |
 | **The Storekeeper** | Everything is counted. Some of it is counted twice and sold once. | grasping or fair | Issues free with Favour +2. | Army stores for coin. With Favour +2 or more in this realm, 1 piece is issued to you for nothing. | *Issued, not sold* (30 coin): You may take 1 of 2 pieces of gear | more often: garrison, battlefield, north, high. never: village |
+| **The Barrow-Digger** | He is always the first to a field, once it is quiet. | fair or open-handed | Takes coin. | Cheap, and tied shut: his bundles hold gear of any rarity up to Rare, and now and then what clings to it. He takes a Dread off you for coin, since he sleeps well. | *Dig with him, one night* (12 coin): Dread in your deck +1; You may take 1 of 3 Rare pieces of gear | more often: lone, battlefield, catacomb, heath, fallen-hall, village. never: city |
+| **The Packwoman** | She has nothing with her worth having. She can get it. | fair or grasping | Takes coin. | You pay now, and it finds you later: better wares than the place could have, 2 or 3 won fights from now. | *Ordered from the coast* (30 coin): After you win 3 more fights: you may take 1 of 3 Rare pieces of gear | more often: lone, village, old-road, ferry, north, sea |
 
-### Trainers (5)
+### Trainers (7)
 
 | Keeper | Line | Temper | Takes | The twist | The offer nobody else has | Where |
 |---|---|---|---|---|---|---|
@@ -137,8 +147,10 @@ upgrade or a removal in a village, town or city. A lone shrine or a lone trainer
 | **The Drill Sergeant** ² | He has never been paid to be liked. | fair | Takes no coin. It costs you Health. | No coin for anything. Every lesson is paid in Health. | *Until you drop* (no coin): Costs no coin; Health -12; Might +1 | more often: garrison, battlefield, north |
 | **The Poor Knight** | A good horse once, a good name once. He still has the seat. | fair | Takes a trophy for a knight’s teaching. | He drills you for coin. What a knight knows he teaches only to somebody who has taken a trophy. | *How to be looked at* (a trophy): Presence +1 | more often: high, east, old-road, lone |
 | **The Prize-Fighter** | She has stood against every man in four parishes. Two of them got up. | fair or open-handed | Takes coin. | She teaches for coin. Or stand a round with her: a test of Might, with coin and a lesson if you pass and Health if you fail. | *A round in the ring* (4 coin): With Might 3 or more: Coin +10, and Upgrade 1 attack card of your choice; With less: Health -7 | more often: market-town, town, village, sea |
+| **The Juggler** | She has your purse in her hand while she explains how it is done. | fair or open-handed | Takes a card for a trick. | She deals in tricks: a trick card of hers for any card of yours. For coin she teaches you to watch the other hand. | *Watch the other hand* (30 coin): Wits +1 | more often: market-town, village, town, west, sea, ferry |
+| **The Old Headsman** | Thirty years, and never a second stroke. He would rather have been a cooper. | fair | He teaches for Nerve, not for coin. | He teaches the one stroke. Attack cards are upgraded for Nerve or for a Dread in your deck. A cooper’s work he does for coin. | *What he sees at night* (no coin): Dread in your deck +1; Upgrade 2 attack cards of your choice | more often: garrison, town, city, church, east, lone |
 
-### Shrines (5)
+### Shrines (8)
 
 | Keeper | Line | Temper | Takes | The twist | The offer nobody else has | Where |
 |---|---|---|---|---|---|---|
@@ -147,6 +159,9 @@ upgrade or a removal in a village, town or city. A lone shrine or a lone trainer
 | **The Sacristan** | He has the keys to everything, and a brother-in-law who buys candlesticks. | fair | Takes coin. | Everything cheap, and it weighs on you. He looks away while you leave a card for 5 coin, or while you open the poor box. | *The poor box, unlocked* (no coin): Coin +18; Guilt in your deck +1 | more often: town, city, west. never: lone |
 | **The Penitent Brother** ² | He will show you his back if you ask. Do not ask. | fair | Takes no coin. It costs you Health. | No coin. Guilt and Dread are scourged off for Health. Take another’s penance on yourself, and the realm thinks better of you. | *Take another’s penance* (no coin): Costs no coin; Guilt in your deck +1; Your Favour with this realm +1 | more often: church, hill, pilgrim-road |
 | **The Hermit** ² | Coin is no use to him. He would like the company to end. | fair | Takes no coin. His talk costs Nerve. | No coin. He takes a card off you, or shows you how to hold one, and each costs a point of Nerve to sit through. | *A winter with nobody* (no coin): Costs no coin; Health -8; Maximum Nerve +1; Nerve +1 | more often: heath, standing-stones, ice-road. never: city, town |
+| **The Well-Keeper** | Throw it in. The water has never minded, and it has never promised. | fair or open-handed | Takes coin. | Everything for a third of the price, and it works half of the time. You may try as often as you have coin. | *The deep end* (9 coin): 1 in 3: your maximum Nerve +1, and Nerve +1; 2 in 3: nothing | more often: lone, village, heath, pilgrim-road, hill, east. never: city |
+| **The Fossor** | He digs them ahead of time now. It saves waiting. | fair or grasping | Takes coin. | What he buries stays down: 2 cards at once for less than two graves. Or he digs yours ahead, and you live a little differently afterwards. | *Yours, dug ahead* (10 coin): Maximum Health +4; Health +4; Dread in your deck +1 | more often: lone, village, catacomb, battlefield, church, north |
+| **The Stone-Wife** ² | She feeds the stone. She does not say what it eats when nobody comes. | fair | The stone takes a card, never coin. | No coin. A card goes into the ground and an older one comes out: cards of the Stone Rite, better the more you give. | *Something you will not get back* (a card): You may add 1 of 3 Stone Rite cards to your deck, Rare or better | more often: standing-stones, heath, hill, north, lone, ice-road. never: city, town |
 
 ## The days of a town (42)
 
@@ -234,12 +249,12 @@ upgrade or a removal in a village, town or city. A lone shrine or a lone trainer
 
 | File | What it holds |
 |---|---|
-| `play/game/data/keepers.js` | The tempers, the offers of each trade, and the 42 keepers. |
+| `play/game/data/keepers.js` | The tempers, the offers of each trade, and the 49 keepers. |
 | `play/game/data/days.js` | The week, and the days of a town: the 42 below, and 9 that follow a trouble (`DEEDS.md`). |
 | `play/game/data/strangers.js` | The 30 strangers. |
 | `play/game/keepers.js` | The rules: who keeps what, the safeguard, the prices, the new kinds of payment, later and wears off, the week, the day, strangers. It is laid over `run.js` by one marked block at the end of that file. |
 | `play/game/keepers.test.js` | The check: the same seed gives the same keeper, the safeguard over 40 worlds, every offer read and paid, each kind of price, the week, every day and stranger, an older save. |
-| `art/studio/data/prompts/keepers.json`, `strangers.json` | A prompt for the picture of every keeper and stranger (72). |
+| `art/studio/data/prompts/keepers.json`, `strangers.json` | A prompt for the picture of every keeper, every stranger, and the 16 people who hand out jobs in the Gauntlet (95). |
 
 One function works out what a keeper asks: `priceOf` in `keepers.js`. One function there says what the state of the land is (`landState`, with
 `landShift` for prices): both answer "nothing" today, and are where war, hunger or a fair in the land are to be read from.

@@ -61,7 +61,7 @@ const DOORS_ANY = [
     options: [
       { label: 'Take the purse and let him be', hint: '_65 in 100:_ **Coin** [+14]\n_Otherwise:_ **Coin** [+4] and **Health** [-3]', fx: [['chance', 0.65, [['coin', 14]], [['coin', 4], ['body', -3], ['say', 'Mostly washers. The boy had a knife, and a brother.']]]], text: 'You count it in the road.' },
       { label: 'Send the boy back with your answer', hint: 'Needs **Presence** [2]\n**Coin** [-10]\nThe Hired Blade joins you', need: { attr: ['presence', 2], coin: 10, room: true }, fx: [['coin', -10], ['follower', 'hired-blade']], text: 'He comes over by dusk, for a first wage and no questions.' },
-      { label: 'Follow the boy', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ **Coin** [+12] more, and you choose 1 of 3 cards', fx: [['fight', 'local', { lvl: 1, win: [['coin', 12], ['cards', { n: 3, tier: [0, 2] }]] }]], text: 'He ran to somebody. You meet them both.' },
+      { label: 'Follow the boy', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ **Coin** [+12] more, and you choose 1 of 3 cards', fx: [['fight', 'local', { of: ['deserter', 'footpad', 'cutpurses', 'reavers', 'beggars'], lvl: 1, win: [['coin', 12], ['cards', { n: 3, tier: [0, 2] }]] }]], text: 'He ran to somebody. You meet them both.' },
       { label: 'Send the boy home', fx: [], text: 'He runs the whole way.' },
     ], from: 'terms-from-the-one-who-ran' },
 
@@ -73,7 +73,7 @@ const DOORS_ANY = [
     options: [
       { label: 'Sleep by it, and leave something on the stone', hint: '**Coin** [-3]\n**Health** [+8]', need: { coin: 3 }, fx: [['coin', -3], ['heal', 8]], text: 'Nobody wakes you. The coin is gone in the morning.' },
       { label: 'Sit up with the whetstone', hint: '**Nerve** [-1]\n**Upgrade** 1 random card', need: { nerve: 1 }, fx: [['nerve', -1], ['upgrade', { n: 1, random: true }]], text: 'By first light something you carry is better than it was. You are not.' },
-      { label: 'Wait for whoever lit it', hint: '_50 in 100:_ choose 1 of 3 cards\n_Otherwise:_ a fight\n> _If you win:_ **Coin** [+8] more', fx: [['chance', 0.5, [['say', 'A pedlar, glad of company. He unrolls his pack.'], ['cards', { n: 3, tier: [0, 1] }]], [['say', 'He comes back with his hand on a hilt.'], ['fight', 'local', { lvl: 0, win: [['coin', 8]] }]]]], text: 'Footsteps, after dark, in no hurry.' },
+      { label: 'Wait for whoever lit it', hint: '_50 in 100:_ choose 1 of 3 cards\n_Otherwise:_ a fight\n> _If you win:_ **Coin** [+8] more', fx: [['chance', 0.5, [['say', 'A pedlar, glad of company. He unrolls his pack.'], ['cards', { n: 3, tier: [0, 1] }]], [['say', 'He comes back with his hand on a hilt.'], ['fight', 'local', { of: ['poacher', 'footpad', 'deserter', 'charcoal-burner', 'lostsoldier', 'wildman', 'madhermit'], lvl: 0, win: [['coin', 8]] }]]]], text: 'Footsteps, after dark, in no hurry.' },
       { label: 'Walk on', fx: [], text: 'You leave it as you found it.' },
     ], from: null },
 
@@ -85,7 +85,7 @@ const DOORS_ANY = [
     options: [
       { label: 'Throw against him', hint: '**Coin** [-8]\n_50 in 100:_ **Coin** [+18]', need: { coin: 8 }, fx: [['coin', -8], ['chance', 0.5, [['coin', 18]], [['say', 'His bones fall the way he tells them to.']]]], text: 'The bones go down on the stone.' },
       { label: 'Watch his hand first, then throw', hint: 'Needs **Wits** [2]\n**Coin** [-8]\n_75 in 100:_ **Coin** [+18]', need: { attr: ['wits', 2], coin: 8 }, fx: [['coin', -8], ['chance', 0.75, [['coin', 18]], [['say', 'You saw how he does it. He does it anyway.']]]], text: 'He favours the left bone. You throw when it is out of the cup.' },
-      { label: 'Palm one of his', hint: '**Foul**\nNeeds **Finesse** [3]\n**Coin** [-8]\n_75 in 100:_ **Coin** [+24]\n_Otherwise:_ a fight', need: { attr: ['finesse', 3], coin: 8 }, foul: true, fx: [['coin', -8], ['chance', 0.75, [['coin', 24]], [['say', 'He catches your wrist.'], ['fight', 'local', { lvl: 0 }]]]], text: 'Your thumb finds the weighted one.' },
+      { label: 'Palm one of his', hint: '**Foul**\nNeeds **Finesse** [3]\n**Coin** [-8]\n_75 in 100:_ **Coin** [+24]\n_Otherwise:_ a fight', need: { attr: ['finesse', 3], coin: 8 }, foul: true, fx: [['coin', -8], ['chance', 0.75, [['coin', 24]], [['say', 'He catches your wrist.'], ['fight', 'local', { of: ['cutpurses', 'knifeman', 'footpad', 'beggars'], lvl: 0 }]]]], text: 'Your thumb finds the weighted one.' },
       { label: 'Leave him to it', fx: [], text: 'He does not look up.' },
     ], from: null },
 
@@ -107,7 +107,7 @@ const DOORS_ANY = [
     behind: 'Fight now: while you have half your Health or more, an ally deals 5 damage to the enemy each round. Winning pays 10 coin more. With Presence 2: gain 8 coin. Or test Wits 2: pass to gain 6 coin, fail and lose 3 Health.',
     text: 'The one who is losing the argument sees you first.',
     options: [
-      { label: 'Stand with him', hint: 'A fight with an ally who deals [5] damage a round\n> _If you win:_ **Coin** [+10] more', fx: [['fight', 'local', { lvl: 0, terms: { allyHits: 5 }, win: [['coin', 10]] }]], text: 'He is not good. He is one more blade, and it is pointed the right way.' },
+      { label: 'Stand with him', hint: 'A fight with an ally who deals [5] damage a round\n> _If you win:_ **Coin** [+10] more', fx: [['fight', 'local', { of: ['footpad', 'knifeman', 'levy', 'kinsman', 'men-at-arms'], lvl: 0, terms: { allyHits: 5 }, win: [['coin', 10]] }]], text: 'He is not good. He is one more blade, and it is pointed the right way.' },
       { label: 'Talk them both down', hint: 'Needs **Presence** [2]\n**Coin** [+8]', need: { attr: ['presence', 2] }, fx: [['coin', 8]], text: 'Each pays you a little to be told he won.' },
       { label: 'Hold the coats and lay a bet', hint: 'Tests **Wits** [2]\n> _Pass:_ **Coin** [+6]\n> _Fail:_ **Health** [-3]', fx: [['test', 'wits', 2, [['coin', 6], ['say', 'You backed the right man.']], [['body', -3], ['say', 'It spreads. It always spreads.']]]], text: 'A carter takes your wager without being asked.' },
       { label: 'Leave them to it', fx: [], text: 'You hear how it ends from a hundred paces off.' },
@@ -162,8 +162,8 @@ const DOORS_TOWN_HOLD = [
     behind: 'Fight now against an enemy whose attacks deal 2 more damage. If you win, upgrade 1 attack card of your choice. Oathbound: the upgrade comes first, and winning pays 6 coin more. Or pay 14 coin for the upgrade without a fight.',
     text: 'The boy was taken for a debt that was not his. The men who took him are still in the yard.',
     options: [
-      { label: 'Take the errand', hint: 'A fight\n> Damage of each of the enemy’s **attacks** [+2!]\n> _If you win:_ **upgrade** 1 card', fx: [['fight', 'local', { lvl: 0, terms: { extraHit: 2 }, win: [['upgrade', { n: 1 }]] }]], text: 'He is banking the fire for when you come back.' },
-      { label: 'Give your word the boy comes home', hint: '**Upgrade** 1 card first\nThen the same fight\n> _If you win:_ **Coin** [+6] more', need: { trait: 'oathbound' }, fx: [['upgrade', { n: 1 }], ['fight', 'local', { lvl: 0, terms: { extraHit: 2 }, win: [['coin', 6]] }]], text: 'He takes your word as payment and does the work first.' },
+      { label: 'Take the errand', hint: 'A fight\n> Damage of each of the enemy’s **attacks** [+2!]\n> _If you win:_ **upgrade** 1 card', fx: [['fight', 'local', { of: ['bailiffs', 'men-at-arms', 'levy'], lvl: 0, terms: { extraHit: 2 }, win: [['upgrade', { n: 1 }]] }]], text: 'He is banking the fire for when you come back.' },
+      { label: 'Give your word the boy comes home', hint: '**Upgrade** 1 card first\nThen the same fight\n> _If you win:_ **Coin** [+6] more', need: { trait: 'oathbound' }, fx: [['upgrade', { n: 1 }], ['fight', 'local', { of: ['bailiffs', 'men-at-arms', 'levy'], lvl: 0, terms: { extraHit: 2 }, win: [['coin', 6]] }]], text: 'He takes your word as payment and does the work first.' },
       { label: 'Pay him and skip the errand', hint: '**Coin** [-14]\n**Upgrade** 1 card of your choice', need: { coin: 14 }, fx: [['coin', -14], ['upgrade', { n: 1 }]], text: 'He works. He does not look at you while he does it.' },
       { label: 'Leave him to his forge', fx: [], text: 'The hammer starts again before you reach the street.' },
     ], from: 'smith-who-is-owed' },
@@ -210,9 +210,9 @@ const DOORS_TOWN_HOLD = [
     behind: 'Stake 10 coin and fight now. If you win, gain 24 coin, or 32 coin if you have a Wound. Or stake 15 coin and fight an enemy 1 level stronger. If you win, gain 42 coin.',
     text: 'He has a slate, a boy to run the bets, and a man waiting in the ring already.',
     options: [
-      { label: 'Back yourself', hint: '**Coin** [-10]\nA fight\n> _If you win:_ **Coin** [+24] more', need: { coin: 10 }, fx: [['coin', -10], ['fight', 'local', { lvl: 0, win: [['coin', 24]] }]], text: 'He chalks your odds where you can see them. They are not flattering.' },
-      { label: 'Let him see the Wound first', hint: 'Needs a **Wound**\n**Coin** [-10]\nA fight\n> _If you win:_ **Coin** [+32] more', need: { burden: 'wound', coin: 10 }, fx: [['coin', -10], ['fight', 'local', { lvl: 0, win: [['coin', 32]] }]], text: 'He sees you favour that side. So does the crowd. The odds lengthen.' },
-      { label: 'Ask for his best man', hint: '**Coin** [-15]\nFight an enemy [1] level stronger\n> _If you win:_ **Coin** [+42] more', need: { coin: 15 }, fx: [['coin', -15], ['fight', 'local', { lvl: 1, win: [['coin', 42]] }]], text: 'The boy runs to fetch somebody. The crowd gets louder while he is gone.' },
+      { label: 'Back yourself', hint: '**Coin** [-10]\nA fight\n> _If you win:_ **Coin** [+24] more', need: { coin: 10 }, fx: [['coin', -10], ['fight', 'local', { of: ['champion', 'pitfighter', 'footpad'], lvl: 0, win: [['coin', 24]] }]], text: 'He chalks your odds where you can see them. They are not flattering.' },
+      { label: 'Let him see the Wound first', hint: 'Needs a **Wound**\n**Coin** [-10]\nA fight\n> _If you win:_ **Coin** [+32] more', need: { burden: 'wound', coin: 10 }, fx: [['coin', -10], ['fight', 'local', { of: ['champion', 'pitfighter', 'footpad'], lvl: 0, win: [['coin', 32]] }]], text: 'He sees you favour that side. So does the crowd. The odds lengthen.' },
+      { label: 'Ask for his best man', hint: '**Coin** [-15]\nFight an enemy [1] level stronger\n> _If you win:_ **Coin** [+42] more', need: { coin: 15 }, fx: [['coin', -15], ['fight', 'local', { of: ['pitfighter', 'duellist'], lvl: 1, win: [['coin', 42]] }]], text: 'The boy runs to fetch somebody. The crowd gets louder while he is gone.' },
       { label: 'Keep your coin', fx: [], text: 'He rubs your name off the slate with his thumb.' },
     ], from: 'bet-on-yourself' },
 
@@ -223,7 +223,7 @@ const DOORS_TOWN_HOLD = [
     text: 'Racks to the rafters, and a ledger chained to the desk as if it were the valuable thing.',
     options: [
       { label: 'Sign for it', hint: 'Choose 1 of 3 Uncommon or Rare pieces of gear\n**Debt** in your deck [+1!]', fx: [['gears', { n: 3, tier: [1, 2] }], ['burden', 'debt', 1]], text: 'He blots the page and reads your mark back to you.' },
-      { label: 'Take it on your oath', hint: 'Oathbound only\nChoose 1 of 3 Uncommon or Rare pieces of gear\nThen a fight', need: { trait: 'oathbound' }, fx: [['gears', { n: 3, tier: [1, 2] }], ['fight', 'local', { lvl: 0 }]], text: 'He writes “sworn” where the price should go, and points at the wall you are to stand on.' },
+      { label: 'Take it on your oath', hint: 'Oathbound only\nChoose 1 of 3 Uncommon or Rare pieces of gear\nThen a fight', need: { trait: 'oathbound' }, fx: [['gears', { n: 3, tier: [1, 2] }], ['fight', 'local', { of: ['levy', 'reavers', 'men-at-arms', 'crossbowmen', 'deserter'], lvl: 0 }]], text: 'He writes “sworn” where the price should go, and points at the wall you are to stand on.' },
       { label: 'Carry stores for the quartermaster', hint: '**Health** [-4]\nChoose 1 of 2 pieces of gear', fx: [['body', -4], ['gears', { n: 2, tier: [0, 1] }]], text: 'Forty sacks up a ladder. You pick from the pile nobody signs for.' },
       { label: 'Leave the book shut', fx: [], text: 'He looks relieved. It is one line fewer to chase.' },
     ], from: 'draw-from-the-armoury' },
@@ -458,9 +458,9 @@ const DOORS_RUIN_UNDER = [
     behind: 'Fight an enemy 1 level stronger for 1 of 3 Rare cards and 1 of 2 Uncommon or Rare pieces of gear. Spend 1 Nerve first to see the enemy’s cards for rounds 1 to 3. With Will 3: regain 1 Nerve and remove 1 Dread, no fight.',
     text: 'The lead is newer than the door. The scratches are newer than the lead.',
     options: [
-      { label: 'Break it', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ a Rare card and a piece of gear', fx: [['fight', 'local', { lvl: 1, win: [['cards', { n: 3, tier: [2, 2] }], ['gears', { n: 2, tier: [1, 2] }]] }]], text: 'The lead tears like cloth. What is inside has been standing ready for some time.' },
+      { label: 'Break it', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ a Rare card and a piece of gear', fx: [['fight', 'local', { of: ['wight', 'hangedmen', 'grave-bride'], lvl: 1, win: [['cards', { n: 3, tier: [2, 2] }], ['gears', { n: 2, tier: [1, 2] }]] }]], text: 'The lead tears like cloth. What is inside has been standing ready for some time.' },
       { label: 'Listen at it first', hint: '**Nerve** [-1]\nThen choose to fight or to leave', need: { nerve: 1 }, fx: [['nerve', -1], ['pick', [
-        { label: 'Break it, knowing', hint: 'The same fight. You see the cards the enemy will play in rounds 1 to 3.', fx: [['fight', 'local', { lvl: 1, terms: { foresee: 3 }, win: [['cards', { n: 3, tier: [2, 2] }], ['gears', { n: 2, tier: [1, 2] }]] }]], text: 'You know how it will begin. It does not know that you know.' },
+        { label: 'Break it, knowing', hint: 'The same fight. You see the cards the enemy will play in rounds 1 to 3.', fx: [['fight', 'local', { of: ['wight', 'hangedmen', 'grave-bride'], lvl: 1, terms: { foresee: 3 }, win: [['cards', { n: 3, tier: [2, 2] }], ['gears', { n: 2, tier: [1, 2] }]] }]], text: 'You know how it will begin. It does not know that you know.' },
         { label: 'Leave it sealed', fx: [], text: 'You take your ear from the door. It goes on counting.' }], { title: 'At the sealed door', text: 'It has not stopped counting.' }]], text: 'Something inside is counting, slowly, in a voice with no breath in it.' },
       { label: 'Add your own seal', hint: 'Needs **Will** [3]\n**Nerve** [+1]\n**Dread** in your deck [-1!]', need: { attr: ['will', 3] }, fx: [['nerve', 1], ['mend', 'dread', 1]], text: 'You scratch the name once more, under the others. It holds a little better.' },
       { label: 'Leave it', fx: [], text: 'Whoever sealed it had reasons, and may have been right.' },
@@ -473,7 +473,7 @@ const DOORS_RUIN_UNDER = [
     text: 'Black stone, worn hollow where a back has rested. The crown lies on the seat like a thing left to keep a place.',
     options: [
       { label: 'Sit', hint: '**Will** [+1]\nRemoves every **Dread** from your deck\n**Presence** [-1]\n**Maximum Health** [-4]', fx: [['attr', 'will', 1], ['mend', 'dread', 'all'], ['attr', 'presence', -1], ['max', -4]], text: 'It is cold, and it fits. From now on the living see it on you.' },
-      { label: 'Stand before it and give your name', hint: 'Fight an enemy [2] levels stronger\n> You cannot **yield**\n> _If you win:_ a Rare card and gear', fx: [['fight', 'local', { lvl: 2, terms: { noYield: true }, win: [['cards', { n: 3, tier: [2, 3] }], ['gears', { n: 2, tier: [2, 3] }]] }]], text: 'The heir before you gets up to hear it.' },
+      { label: 'Stand before it and give your name', hint: 'Fight an enemy [2] levels stronger\n> You cannot **yield**\n> _If you win:_ a Rare card and gear', fx: [['fight', 'local', { of: ['wight', 'grave-bride'], lvl: 2, terms: { noYield: true }, win: [['cards', { n: 3, tier: [2, 3] }], ['gears', { n: 2, tier: [2, 3] }]] }]], text: 'The heir before you gets up to hear it.' },
       { label: 'Back out the way you came', fx: [], text: 'You do not turn your back on it until the stair.' },
     ], from: 'hollow-kings-seat', later: 'The trait Heir to Ash: the Dead do nothing in round 1 against you, every Dread becomes a card that gives Hex, and every price among the living is half as much again.' },
 
@@ -497,7 +497,7 @@ const DOORS_RUIN_UNDER = [
     options: [
       { label: 'Leave them something', hint: '**Coin** [-3]\n**Nerve** [+1]\n**Health** [+4]', need: { coin: 3 }, fx: [['coin', -3], ['nerve', 1], ['heal', 4]], text: 'In the morning the crust is gone and your boots have been set straight.' },
       { label: 'Knock back, in their count', hint: 'Needs **Wits** [2]\n**Health** [-3]\n**Coin** [+14]', need: { attr: ['wits', 2] }, fx: [['body', -3], ['coin', 14]], text: 'Three, then three. They answer from the left wall, and the left wall is silver.' },
-      { label: 'Leave nothing, and say so', hint: '**Nerve** [+1]\nA fight with hidden enemy cards\n> _If you win:_ **Coin** [+10] more', fx: [['nerve', 1], ['fight', 'local', { lvl: 0, terms: { hidden: true }, win: [['coin', 10]] }]], text: 'You say it aloud. The flame leans over and goes out.' },
+      { label: 'Leave nothing, and say so', hint: '**Nerve** [+1]\nA fight with hidden enemy cards\n> _If you win:_ **Coin** [+10] more', fx: [['nerve', 1], ['fight', 'local', { of: ['knocker'], lvl: 0, terms: { hidden: true }, win: [['coin', 10]] }]], text: 'You say it aloud. The flame leans over and goes out.' },
       { label: 'Step over the crusts', fx: [], text: 'You touch nothing. Nothing touches you.' },
     ], from: 'knockers-share' },
 
@@ -521,7 +521,7 @@ const DOORS_RUIN_UNDER = [
     behind: 'With a Debt: remove every Debt, then 50 in 100 for a fight against an enemy 1 level stronger. With Finesse 3 there is no fight. Or pay 3 coin to regain 1 Nerve.',
     text: 'No ripple, no far side. A stone dropped in makes no sound you can wait for.',
     options: [
-      { label: 'Drown it', hint: 'Needs a **Debt**\nRemoves every **Debt** from your deck\n_50 in 100:_ fight an enemy [1] level stronger', need: { burden: 'debt' }, fx: [['mend', 'debt', 'all'], ['chance', 0.5, [['say', 'Nobody saw. Paper does not float.']], [['say', 'A man with a tally stick is waiting at the top.'], ['fight', 'local', { lvl: 1 }]]]], text: 'It goes down white and is gone.' },
+      { label: 'Drown it', hint: 'Needs a **Debt**\nRemoves every **Debt** from your deck\n_50 in 100:_ fight an enemy [1] level stronger', need: { burden: 'debt' }, fx: [['mend', 'debt', 'all'], ['chance', 0.5, [['say', 'Nobody saw. Paper does not float.']], [['say', 'A man with a tally stick is waiting at the top.'], ['fight', 'local', { of: ['drowned', 'lampreys', 'weirthing'], lvl: 1 }]]]], text: 'It goes down white and is gone.' },
       { label: 'Drown it, and go out by the old adit', hint: 'Needs **Finesse** [3]\nNeeds a **Debt**\nRemoves every **Debt** from your deck', need: { burden: 'debt', attr: ['finesse', 3] }, fx: [['mend', 'debt', 'all']], text: 'Nobody sees you go in. Nobody sees you come out.' },
       { label: 'Throw in a coin for whoever is down there', hint: '**Coin** [-3]\n**Nerve** [+1]', need: { coin: 3 }, fx: [['coin', -3], ['nerve', 1]], text: 'You do not hear it land. You feel better anyway.' },
       { label: 'Step back from the edge', fx: [], text: 'The water does not mind either way.' },
@@ -538,7 +538,7 @@ const DOORS_WILD_WATER_UNCANNY = [
     behind: 'Remove 1 curse card of your choice from your deck and fight now. The enemy starts the fight with 12 Hex, and winning pays 12 coin more. Or pay 8 coin and choose 1 of 3 curse cards.',
     text: 'She has the bottle ready. She had it ready before you knocked.',
     options: [
-      { label: 'Fill the bottle and call him out', hint: 'Removes 1 **curse** card\nFight an enemy with [12] **Hex**\n> _If you win:_ **Coin** [+12] more', need: { card: { type: 'curse' } }, fx: [['remove', { n: 1, burden: false, type: 'curse' }], ['fight', 'local', { lvl: 0, terms: { hex: 12 }, win: [['coin', 12]] }]], text: 'She buries it under the threshold. What comes through the door is already sick.' },
+      { label: 'Fill the bottle and call him out', hint: 'Removes 1 **curse** card\nFight an enemy with [12] **Hex**\n> _If you win:_ **Coin** [+12] more', need: { card: { type: 'curse' } }, fx: [['remove', { n: 1, burden: false, type: 'curse' }], ['fight', 'local', { of: ['hedgewitch', 'fevered', 'cult-acolytes', 'summoner'], lvl: 0, terms: { hex: 12 }, win: [['coin', 12]] }]], text: 'She buries it under the threshold. What comes through the door is already sick.' },
       { label: 'Buy the word and not the bottle', hint: '**Coin** [-8]\nChoose 1 of 3 **curse** cards', need: { coin: 8 }, fx: [['coin', -8], ['cards', { n: 3, tier: [0, 2], type: 'curse', school: 'any' }]], text: 'She teaches it the way you would teach a dog. It works.' },
       { label: 'Thank her and go', fx: [], text: 'She corks the bottle. It will keep.' },
     ], from: 'witch-bottle', later: 'The bottle laid on the fight at the way out, not on a fight now: that enemy begins with the card played on it three times.' },
@@ -665,7 +665,7 @@ const DOORS_WILD_WATER_UNCANNY = [
     text: 'Men on the shingle with hooks and sacks, looking out at a sail.',
     options: [
       { label: 'Take a turn at the pole', hint: '**Foul**\n**Coin** [+22]\n**Guilt** in your deck [+1!]\n_34 in 100:_ **Dread** in your deck [+1!] as well', foul: true, fx: [['coin', 22], ['burden', 'guilt', 1], ['chance', 0.34, [['burden', 'dread', 1], ['say', 'One of the drowned comes in with the casks, and looks at you.']], [['say', 'Casks, bolt cloth, a sea-chest. No faces.']]]], text: 'She strikes a little before midnight.' },
-      { label: 'Put the light out', hint: 'A fight\n> _If you win:_ **Coin** [+12] more and **Nerve** [+1]', fx: [['fight', 'local', { lvl: 0, win: [['coin', 12], ['nerve', 1]] }]], text: 'You kick the pole down. The men round it had been counting on that ship.' },
+      { label: 'Put the light out', hint: 'A fight\n> _If you win:_ **Coin** [+12] more and **Nerve** [+1]', fx: [['fight', 'local', { of: ['reavers', 'footpad', 'cutpurses'], lvl: 0, win: [['coin', 12], ['nerve', 1]] }]], text: 'You kick the pole down. The men round it had been counting on that ship.' },
       { label: 'Walk the other way', fx: [], text: 'You hear it strike, later, from a long way inland.' },
     ], from: 'false-beacon' },
 ];
@@ -683,8 +683,8 @@ const UNKNOWNS_ANY = [
       { label: 'Lie in a ditch until they pass', hint: '**Nerve** [-1]\nNo fight', need: { nerve: 1 }, fx: [['nerve', -1]], text: 'Hooves, a pause, hooves again. You count to five hundred before you breathe.' },
       { label: 'Outrun them', hint: '**Health** [-4]\nNo fight', fx: [['body', -4]], text: 'You lose them by dark, and most of the skin off your heels.' },
       { label: 'Pay a shepherd to point the wrong way', hint: '**Coin** [-5]\nNo fight', need: { coin: 5 }, fx: [['coin', -5]], text: 'He does. He would have done it for 2.' },
-      { label: 'Choose your ground and wait', hint: 'A fight\n> You start with [8] **Guard**\n> _If you win:_ **Coin** [+12] more', fx: [['fight', 'local', { lvl: 0, terms: { guard: 8 }, win: [['coin', 12]] }]], text: 'They come up the hill into the sun. Their horses sell well.' },
-      { label: 'Walk on and let them come up', hint: 'A fight\n> The enemy starts with [6] **Guard**', fx: [['fight', 'local', { lvl: 0, terms: { foeGuard: 6 } }]], text: 'They ride round you once before anybody speaks.' },
+      { label: 'Choose your ground and wait', hint: 'A fight\n> You start with [8] **Guard**\n> _If you win:_ **Coin** [+12] more', fx: [['fight', 'local', { of: ['reavers', 'men-at-arms', 'crossbowmen', 'levy'], lvl: 0, terms: { guard: 8 }, win: [['coin', 12]] }]], text: 'They come up the hill into the sun. Their horses sell well.' },
+      { label: 'Walk on and let them come up', hint: 'A fight\n> The enemy starts with [6] **Guard**', fx: [['fight', 'local', { of: ['reavers', 'men-at-arms', 'crossbowmen', 'levy'], lvl: 0, terms: { foeGuard: 6 } }]], text: 'They ride round you once before anybody speaks.' },
     ], from: 'riders-behind' },
 
   { id: 'they-have-heard-of-you', group: 'unknown', name: 'They Have Heard of You', fits: ['any'], depth: 'mid', tier: 1, who: 'duelist', art: null,
@@ -693,7 +693,7 @@ const UNKNOWNS_ANY = [
     behind: 'Fight now. If you win, gain 8 coin more and regain 1 Nerve. With Presence 2: pay 4 coin and The Squire joins you. With a Wound: regain 1 Nerve, no fight. Or walk past: nothing happens.',
     text: 'A young man with a new sword has been waiting for your name. He has practised what he is going to say. He says it badly.',
     options: [
-      { label: 'Give him his fight', hint: 'A fight\n> _If you win:_ **Coin** [+8] more and **Nerve** [+1]', fx: [['fight', 'local', { lvl: 0, win: [['coin', 8], ['nerve', 1]] }]], text: 'He salutes. Somebody taught him that much.' },
+      { label: 'Give him his fight', hint: 'A fight\n> _If you win:_ **Coin** [+8] more and **Nerve** [+1]', fx: [['fight', 'local', { of: ['duellist', 'champion', 'kinsman'], lvl: 0, win: [['coin', 8], ['nerve', 1]] }]], text: 'He salutes. Somebody taught him that much.' },
       { label: 'Talk him out of it', hint: 'Needs **Presence** [2]\n**Coin** [-4]\nThe Squire joins you', need: { attr: ['presence', 2], coin: 4, room: true }, fx: [['coin', -4], ['follower', 'squire']], text: 'He follows you instead. He carries your shield and counts your yields.' },
       { label: 'Show him the Wound, and what it cost', hint: 'Needs a **Wound**\n**Nerve** [+1]\nNo fight', need: { burden: 'wound' }, fx: [['nerve', 1]], text: 'He looks at it for some time. He goes home alive.' },
       { label: 'Walk past him', fx: [], text: 'He tells it his way. In his telling you were taller, and afraid.' },
@@ -728,7 +728,7 @@ const UNKNOWNS_ANY = [
     behind: 'Fight now: you do not see the enemy’s cards, and enemy attacks deal 1 more damage. If you win, choose 1 of 3 Rare or Legendary cards. Or lose 3 maximum Health. With Presence 3: pay 10 coin, regain 2 Nerve, and 2 followers join you.',
     text: 'The sun does not come up. Old people say it has happened before. Cocks crow at nothing. Somebody is ringing a church bell and has been for hours.',
     options: [
-      { label: 'Walk on in it', hint: 'A fight with hidden enemy cards and stronger **attacks**\n> _If you win:_ a Rare card', fx: [['fight', 'local', { lvl: 0, terms: { hidden: true, extraHit: 1 }, win: [['cards', { n: 3, tier: [2, 3] }]] }]], text: 'Something else is walking in it. You meet in the middle of the road.' },
+      { label: 'Walk on in it', hint: 'A fight with hidden enemy cards and stronger **attacks**\n> _If you win:_ a Rare card', fx: [['fight', 'local', { of: ['wight', 'hangedmen', 'fenlights', 'changeling', 'grave-bride', 'hart'], lvl: 0, terms: { hidden: true, extraHit: 1 }, win: [['cards', { n: 3, tier: [2, 3] }]] }]], text: 'Something else is walking in it. You meet in the middle of the road.' },
       { label: 'Wait for morning', hint: '**Maximum Health** [-3]', fx: [['max', -3]], text: 'It comes, after what the priests later agree was nine days.' },
       { label: 'Keep a fire, and let people come to it', hint: '**Coin** [-10]\n**Nerve** [+2]\nThe Pilgrim and The Hired Blade join you', need: { attr: ['presence', 3], coin: 10 }, fx: [['coin', -10], ['nerve', 2], ['follower', 'pilgrim'], ['follower', 'hired-blade']], text: 'They come. When the sun rises, two of them do not go home.' },
     ], from: 'the-long-night' },
@@ -831,8 +831,8 @@ const UNKNOWNS_WILD_WATER = [
     behind: 'With Might 3, or for 6 coin: 66 in 100 to gain 16 coin, otherwise a fight that pays 8 coin more. With Wits 2: gain 8 coin with no risk.',
     text: 'Six men on a rope, and whatever it is does not want to come. They offer a share to anyone who will haul. One of them offers to sell his now, unseen, and laughs.',
     options: [
-      { label: 'Haul', hint: 'Needs **Might** [3]\n_66 in 100:_ **Coin** [+16]\n_Otherwise:_ a fight\n> _If you win:_ **Coin** [+8] more', need: { attr: ['might', 3] }, fx: [['chance', 0.66, [['coin', 16], ['say', 'A chest off a wreck, green with weed.']], [['say', 'It has hands. It uses them on the net.'], ['fight', 'local', { lvl: 0, win: [['coin', 8]] }]]]], text: 'It comes up, a foot at a time.' },
-      { label: 'Buy a share unseen', hint: '**Coin** [-6]\n_66 in 100:_ **Coin** [+16]\n_Otherwise:_ a fight\n> _If you win:_ **Coin** [+8] more', need: { coin: 6 }, fx: [['coin', -6], ['chance', 0.66, [['coin', 16], ['say', 'A chest off a wreck, green with weed.']], [['say', 'It has hands. It uses them on the net.'], ['fight', 'local', { lvl: 0, win: [['coin', 8]] }]]]], text: 'A share is yours, whatever it is a share of.' },
+      { label: 'Haul', hint: 'Needs **Might** [3]\n_66 in 100:_ **Coin** [+16]\n_Otherwise:_ a fight\n> _If you win:_ **Coin** [+8] more', need: { attr: ['might', 3] }, fx: [['chance', 0.66, [['coin', 16], ['say', 'A chest off a wreck, green with weed.']], [['say', 'It has hands. It uses them on the net.'], ['fight', 'local', { of: ['drowned', 'lampreys', 'weirthing'], lvl: 0, win: [['coin', 8]] }]]]], text: 'It comes up, a foot at a time.' },
+      { label: 'Buy a share unseen', hint: '**Coin** [-6]\n_66 in 100:_ **Coin** [+16]\n_Otherwise:_ a fight\n> _If you win:_ **Coin** [+8] more', need: { coin: 6 }, fx: [['coin', -6], ['chance', 0.66, [['coin', 16], ['say', 'A chest off a wreck, green with weed.']], [['say', 'It has hands. It uses them on the net.'], ['fight', 'local', { of: ['drowned', 'lampreys', 'weirthing'], lvl: 0, win: [['coin', 8]] }]]]], text: 'A share is yours, whatever it is a share of.' },
       { label: 'Watch how the rope hangs, then buy', hint: 'Needs **Wits** [2]\n**Coin** [+8]', need: { attr: ['wits', 2] }, fx: [['coin', 8]], text: 'It hangs like a chest and not like a body. You buy two shares cheap from men who cannot tell.' },
       { label: 'Walk on', fx: [], text: 'They get it up by evening. You hear about it, at length, at the next inn.' },
     ], from: 'something-heavy-in-the-net' },
@@ -873,10 +873,10 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
     text: 'A man-at-arms looks at your weapon the way a man looks at a face. He asks where you got it. He already knows where his brother went.',
     options: [
       { label: 'Pay the blood-price', hint: '**Coin** [-10]\nNo fight', need: { coin: 10 }, fx: [['coin', -10]], text: 'It is yours in law now, here and anywhere.' },
-      { label: 'Offer to settle it', hint: 'A fight\n> _If you win:_ **Coin** [+16] more', fx: [['fight', 'local', { lvl: 0, win: [['coin', 16]] }]], text: 'A ring is cleared. He lays 16 coin on the ground against the blade.' },
+      { label: 'Offer to settle it', hint: 'A fight\n> _If you win:_ **Coin** [+16] more', fx: [['fight', 'local', { of: ['kinsman', 'men-at-arms', 'levy'], lvl: 0, win: [['coin', 16]] }]], text: 'A ring is cleared. He lays 16 coin on the ground against the blade.' },
       { label: 'Say you bought it fairly', hint: 'Needs **Wits** [2]\nNo fight, and nothing else happens', need: { attr: ['wits', 2] }, fx: [], text: 'He half believes it. Half is enough to get you to the door.' },
       { label: 'Swear that you came by it clean', hint: 'Oathbound only\n**Nerve** [+1]\nNo fight', need: { trait: 'oathbound' }, fx: [['nerve', 1]], text: 'He takes an oath for what an oath is worth. From you, that is everything.' },
-      { label: 'Deny it and walk on', hint: 'Fight an enemy [1] level stronger', fx: [['fight', 'local', { lvl: 1 }]], text: 'He and two friends are waiting where the lane narrows.' },
+      { label: 'Deny it and walk on', hint: 'Fight an enemy [1] level stronger', fx: [['fight', 'local', { of: ['kinsman', 'men-at-arms', 'levy'], lvl: 1 }]], text: 'He and two friends are waiting where the lane narrows.' },
     ], from: 'brothers-sword' },
 
   { id: 'nobody-in-particular', group: 'unknown', name: 'Nobody in Particular', fits: ['town', 'hold'], depth: 'early', tier: 1, who: null, art: null,
@@ -897,7 +897,7 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
     behind: 'Fight now. Winning pays 15 coin more. Or pay 6 coin: no fight. With a follower: 75 in 100 to gain 10 coin, no fight. Or apologise: nothing happens.',
     text: 'Your elbow, his wine, his sleeve. He is already taking off a glove. The room has gone quiet in the way rooms do.',
     options: [
-      { label: 'Meet him', hint: 'A fight\n> _If you win:_ **Coin** [+15] more', fx: [['fight', 'local', { lvl: 0, win: [['coin', 15]] }]], text: 'Outside, in the yard, with the whole room at the windows.' },
+      { label: 'Meet him', hint: 'A fight\n> _If you win:_ **Coin** [+15] more', fx: [['fight', 'local', { of: ['duellist', 'champion', 'kinsman'], lvl: 0, win: [['coin', 15]] }]], text: 'Outside, in the yard, with the whole room at the windows.' },
       { label: 'Pay for the wine and the sleeve', hint: '**Coin** [-6]\nNo fight', need: { coin: 6 }, fx: [['coin', -6]], text: 'He is content. It was not his best sleeve.' },
       { label: 'Send your second', hint: 'Needs a **follower**\n_75 in 100:_ **Coin** [+10]\nNo fight either way', need: { follower: true }, fx: [['chance', 0.75, [['coin', 10], ['say', 'Your second wins, and hands you the stake.']], [['say', 'Your second loses, politely, and limps for a week.']]]], text: 'They meet him for you.' },
       { label: 'Apologise', fx: [], text: 'The room breathes out. He lets you hear what he thinks of you, at length.' },
@@ -926,7 +926,7 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
       { label: 'Tell him who you are', hint: 'Needs **Presence** [2]\nNo fight, and nothing else happens', need: { attr: ['presence', 2] }, fx: [], text: 'He salutes, and asks you to say nothing of it. You say nothing.' },
       { label: 'Give them one of yours', hint: '**Foul**\nNeeds a **follower**\n1 **follower** of your choice leaves for good\n**Coin** [+4]', need: { follower: true }, foul: true, fx: [['dismiss'], ['coin', 4]], text: 'The quota is met. You are paid the bounty for a recruit.' },
       { label: 'Serve the day', hint: '**Health** [-4]\n**Coin** [+4]\nNo fight', fx: [['body', -4], ['coin', 4]], text: 'A day’s digging and a day’s pay.' },
-      { label: 'Refuse', hint: 'A fight\n> **Health** of the enemy [+8!]', fx: [['fight', 'local', { lvl: 0, terms: { extraBody: 8 } }]], text: 'He sighs, and whistles up the rest of the file.' },
+      { label: 'Refuse', hint: 'A fight\n> **Health** of the enemy [+8!]', fx: [['fight', 'local', { of: ['levy', 'men-at-arms', 'sergeant', 'halberdiers'], lvl: 0, terms: { extraBody: 8 } }]], text: 'He sighs, and whistles up the rest of the file.' },
     ], from: 'press-gang' },
 
   { id: 'an-army-passes', group: 'unknown', name: 'An Army Passes', fits: ['war', 'town'], depth: 'any', tier: 0, who: 'levy-spearman', art: null,
@@ -937,7 +937,7 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
     options: [
       { label: 'Fall in at the rear', hint: '_Your next fight:_ the enemy plays no card in round 1\nNo healing until you win a fight', fx: [['carry', 'gateIdle', true], ['carry', 'noHeal', true]], text: 'They went through first. They took everything first, too.' },
       { label: 'Count it', hint: 'Needs **Wits** [2]\n**Coin** [+9]', need: { attr: ['wits', 2] }, fx: [['coin', 9]], text: 'Somebody always pays to know.' },
-      { label: 'Pick up what it drops', hint: 'Choose 1 of 2 pieces of gear\n_34 in 100:_ a fight', fx: [['gears', { n: 2, tier: [0, 0] }], ['chance', 0.66, [['say', 'Nobody looks back.']], [['say', 'A straggler does look back.'], ['fight', 'local', { lvl: 0 }]]]], text: 'A strap, a helm with a dent, a boot with no fellow.' },
+      { label: 'Pick up what it drops', hint: 'Choose 1 of 2 pieces of gear\n_34 in 100:_ a fight', fx: [['gears', { n: 2, tier: [0, 0] }], ['chance', 0.66, [['say', 'Nobody looks back.']], [['say', 'A straggler does look back.'], ['fight', 'local', { of: ['deserter', 'lostsoldier', 'levy'], lvl: 0 }]]]], text: 'A strap, a helm with a dent, a boot with no fellow.' },
       { label: 'Stay in the ditch', fx: [], text: 'The dust takes an hour to settle.' },
     ], from: 'an-army-passes' },
 
@@ -963,7 +963,7 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
       { label: 'Stare him down', hint: 'Needs **Presence** [3]\n**Nerve** [+1]', need: { attr: ['presence', 3] }, fx: [['nerve', 1]], text: 'He calls the dog off, and remembers you.' },
       { label: 'Say a word to the dog', hint: 'Needs a **curse** card in your deck\n**Nerve** [+1]', need: { card: { type: 'curse' } }, fx: [['nerve', 1]], text: 'The dog lies down. The man looks at the dog, then at you, and recalls an errand.' },
       { label: 'Submit to the needle', hint: '**Health** [-5]\n**Coin** [+10]', fx: [['body', -5], ['coin', 10]], text: 'He finds nothing he can use, and pays for his error.' },
-      { label: 'Run', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ **Coin** [+10] more', fx: [['fight', 'local', { lvl: 1, win: [['coin', 10]] }]], text: 'He is paid by the head. He comes after yours.' },
+      { label: 'Run', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ **Coin** [+10] more', fx: [['fight', 'local', { of: ['bailiffs', 'men-at-arms', 'confessor'], lvl: 1, win: [['coin', 10]] }]], text: 'He is paid by the head. He sends his men after yours.' },
     ], from: 'dog-that-growls' },
 
   { id: 'weeping-statue', group: 'unknown', name: 'The Weeping Saint in the Niche', fits: ['holy', 'town'], depth: 'any', tier: 0, who: null, art: null,
@@ -1000,7 +1000,7 @@ const UNKNOWNS_TOWN_HOLD_WAR_HOLY = [
     options: [
       { label: 'Dig', hint: '**Health** [-5]\nChoose 1 of 2 Uncommon or Rare pieces of gear', fx: [['body', -5], ['gears', { n: 2, tier: [1, 2] }]], text: 'Empty of you. Not empty.' },
       { label: 'Leave something on it', hint: 'Removes 1 card or **Burden** of your choice\n**Maximum Health** [-2]', fx: [['remove', { n: 1, burden: true }], ['max', -2]], text: 'You set it on the stone. A little of you stays to keep it company.' },
-      { label: 'Read the rest of the stone', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ **Coin** [+20] more, and a card', need: { attr: ['wits', 2] }, fx: [['fight', 'local', { lvl: 1, win: [['coin', 20], ['cards', { n: 3, tier: [1, 2] }]] }]], text: 'It says what kills you. It is standing behind the stone.' },
+      { label: 'Read the rest of the stone', hint: 'Fight an enemy [1] level stronger\n> _If you win:_ **Coin** [+20] more, and a card', need: { attr: ['wits', 2] }, fx: [['fight', 'local', { of: ['resurrection', 'wight', 'hangedmen', 'grave-bride'], lvl: 1, win: [['coin', 20], ['cards', { n: 3, tier: [1, 2] }]] }]], text: 'It says what kills you. It is standing behind the stone.' },
       { label: 'Walk on', fx: [], text: 'You do not look at the date. It is still blank when you do not look.' },
     ], from: 'grave-with-your-name' },
 ];
@@ -1090,7 +1090,7 @@ const UNKNOWNS_RUIN_UNDER_UNCANNY = [
           { label: 'Take its cunning', hint: 'Gain 1 Wits.', fx: [['attr', 'wits', 1]], text: 'You see how the trade was made. Too late to change it.' },
           { label: 'Take its stubbornness', hint: 'Gain 1 Will.', fx: [['attr', 'will', 1]], text: 'Something in you sets, like a bone.' },
           { label: 'Take its bearing', hint: 'Gain 1 Presence.', fx: [['attr', 'presence', 1]], text: 'You rise from the pool the way it would have.' }], { title: 'What it gives', text: 'Something comes back up your arm in exchange.' }]], text: 'Its hand closes on yours. It is exactly as cold as the water.' },
-      { label: 'Ask what it wants', hint: 'Needs **Will** [3]\nFight an enemy [1] level stronger\n> _If you win:_ **upgrade** 2 cards', need: { attr: ['will', 3] }, fx: [['fight', 'local', { lvl: 1, win: [['upgrade', { n: 2 }]] }]], text: 'Out. It comes up through the surface wearing your face, and something else comes with it.' },
+      { label: 'Ask what it wants', hint: 'Needs **Will** [3]\nFight an enemy [1] level stronger\n> _If you win:_ **upgrade** 2 cards', need: { attr: ['will', 3] }, fx: [['fight', 'local', { of: ['drowned', 'fenlights', 'changeling', 'weirthing'], lvl: 1, win: [['upgrade', { n: 2 }]] }]], text: 'Out. It comes up through the surface wearing your face, and something else comes with it.' },
       { label: 'Step back from the water', fx: [], text: 'It steps back a moment later. It looks disappointed.' },
     ], from: 'your-reflection-is-late' },
 
@@ -1355,7 +1355,7 @@ const COMPANY_2 = [
     text: 'Four men are arguing over a boy in good boots, who is tied to a cart. The boy is the calmest of the five. He tells you whose son he is before anybody can stop him.',
     options: [
       { label: 'Buy him from them', hint: '**Coin** [-12]\nThe Hostage joins you\n> **Favour** with this realm falls by 1', need: { coin: 12, room: true }, fx: [['coin', -12], ['follower', 'hostage']], text: 'They take the coin and the cart, and are glad to be rid of the arguing.' },
-      { label: 'Take him from them', hint: 'A fight\n> _If you win:_ The Hostage joins you', need: { room: true }, fx: [['fight', 'local', { lvl: 0, win: [['follower', 'hostage']] }]], text: 'The boy sits down on the cart to watch.' },
+      { label: 'Take him from them', hint: 'A fight\n> _If you win:_ The Hostage joins you', need: { room: true }, fx: [['fight', 'local', { of: ['footpad', 'deserter', 'reavers', 'men-at-arms'], lvl: 0, win: [['follower', 'hostage']] }]], text: 'The boy sits down on the cart to watch.' },
       { label: 'Take a share for seeing nothing', hint: '**Foul**\n**Coin** [+10]\n**Guilt** in your deck [+1!]', foul: true, fx: [['coin', 10], ['burden', 'guilt', 1]], text: 'They pay you out of what his boots will fetch. He watches the coin change hands, and learns your face.' },
       { label: 'It is not your quarrel', fx: [], text: 'The boy watches you go, and does not seem to hold it against you.' },
     ], from: null },
@@ -1441,7 +1441,7 @@ const EXP1_EVENTS = [
     text: 'A rider comes on at a walk, and a man on a rope walks ahead of the horse. Mardrek works for whichever court pays on delivery, and this one pays well. The prisoner looks at you as a drowning man looks at a plank.',
     options: [
       { label: 'Pay him to show you the knot', hint: '**Coin** [-10]\n**The Thief-Taker’s Knot** in your deck [+1!]', need: { coin: 10 }, fx: [['coin', -10], ['card', 'thieftakersknot']], text: 'Twice slowly, once fast. He does not show it a fourth time.' },
-      { label: 'Cut the rope', hint: '**Coin** [+8]\nFight an enemy [1] level stronger', fx: [['coin', 8], ['fight', 'local', { lvl: 1 }]], text: 'The prisoner pays you as he runs. Mardrek gets down off the horse without hurrying.' },
+      { label: 'Cut the rope', hint: '**Coin** [+8]\nFight an enemy [1] level stronger', fx: [['coin', 8], ['fight', 'local', { of: ['bailiffs', 'men-at-arms', 'crossbowmen'], lvl: 1 }]], text: 'The prisoner pays you as he runs. Mardrek stays on the horse. His men do not.' },
       { label: 'Stand aside for the horse', fx: [], text: 'The rope goes by at the height of your knee. Neither of them looks back.' },
     ], from: null },
 ];
