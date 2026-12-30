@@ -171,6 +171,6 @@ Weak points:
 Questions:
 
 1. You learn of an emptied site about 1.4 times in ten moves. Is that right, or should rivals be rarer and each loss larger?
-2. May rivals ever stand in the Gauntlet? They are left out, though as enemies they would fit there as gatekeepers.
-3. Should rivals also race you for letters and loads? Now only for hunts, because a letter taken by another reads as a theft from you.
+2. Settled on 30 December: rivals may stand in the Gauntlet, but later.
+3. Settled on 30 December: rivals race you for hunts only, because a letter taken by another reads as a theft from you.
 4. Hask dies in about half his runs. Is that the joke at his cost you want, or should he last longer?

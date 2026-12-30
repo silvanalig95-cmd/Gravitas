@@ -154,7 +154,7 @@ Weak points:
 Questions:
 
 1. Settled: peace needs the lord beaten and 3 camps emptied (it was 5 of anything).
-2. The strongest answer in coin is to sell the land to the rival. Is that the tone you want, or should betrayal cost more than 2 Favour?
+2. Settled on 30 December: to sell the land to the rival may stay the best-paid answer, at 2 Favour.
 3. A land left to nobody gets another lord after 15 to 25 days. May the new lord be somebody who ran from you?
 4. Musters stay with the wars of `troubles.js`. Should a weak realm be attacked more often there?
 5. When a realm has lost its capital: does the ruler go somewhere else, and is that a story?

@@ -197,7 +197,7 @@ Weak points:
 
 Questions:
 
-1. Should the lord of a land always send somebody, or only every second one? By reckoning, not measured, that would bring pursuers from half of the runs to about four in ten.
+1. Settled on 30 December: the lord of a land always sends somebody.
 2. Whoever is after you comes once and is then gone for good, dead or not. Should one you only broke or outran come back once, stronger?
 3. May the ends that give a rule for the rest of the run (*True Edge*, *Old Paths*, *The Grey Mare*) stand beside gear as they do, or should each take a place among the traits you can lose?
 4. Leads are always true. Should one in a run be a lie, told for coin?

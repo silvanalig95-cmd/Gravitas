@@ -83,6 +83,11 @@ Health does not come back by itself.
   They pay coin, an upgrade, cards of a better rarity, or gear. What you have promised stands in the strip at the top and on the sheet of the fight it is about.
 - Gear that does something only on the map is not offered (`Run.D.mapOnly`, 8 pieces). The laws of the lands do not hold here: a stretch has conditions in their place.
 
+## Not built yet
+
+The nine rivals of the map (`design/world/living/WANDERERS.md`) may stand here as gatekeepers. Approved on 30 December, to be built once the designer has
+judged the mode as it is, so that one thing changes at a time.
+
 ## The end
 
 There is no end but death. The last screen says how many stretches you reached, how many lords you beat, and how many fights you won. The reckoning:

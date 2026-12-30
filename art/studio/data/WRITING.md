@@ -73,7 +73,9 @@ of the class. `check-prompts.js --changed` prints the list.
     anything modern: no. The uncanny is physical and quiet (bones, fog, candle flames, eyes in the dark), not beams and sparkles.
     Some words of the period are painted as things of ours: "a low rope barrier" became the brass posts of a museum (The Lord's Champion),
     barrels became steel drums (Bulwark), a crossbow with a "walnut stock" a rifle (Quarrel), a straight road with ruts a railway (Kept at
-    Last), "a tall flat-crowned hat" a top hat (The Witchfinder). Describe the shape, or choose another thing.
+    Last), "a tall flat-crowned hat" a top hat (The Witchfinder), carts standing without a beast small lorries (Cragmarch, Chalk Barrow), a plough
+    left in the field a tractor (Harrowness), "a dead-straight main street" with a chain across it rails (the town in the ruins), "a tall timber
+    beacon" a lattice mast of steel (Lumar). Describe the shape, or choose another thing: pack mules or yoked oxen for carts, one thick mast for a beacon.
 11. **Light and dark both.** The world is dark, but not every picture is: healing, shelter, loyalty, and faith are warm and may be in daylight
     or firelight. Let the mood follow what the thing is.
 12. **Never write** the words picture, image, print, poster, border, frame, card, illustration, drawing, painting, or any word for the style
