@@ -1,0 +1,66 @@
+{
+  "foe-dies": [
+    {
+      "way": "a",
+      "name": "Falls",
+      "prompt": "TrackType: SFX, a big man in heavy armour crashing to the ground, deep thud, long last breath, iron settling, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
+      "seconds": 3,
+      "seed": 69208,
+      "model": "stable_audio_3_medium.safetensors",
+      "steps": 8,
+      "cfg": 1,
+      "made": "2026-12-30T10:28:49Z",
+      "take": 8
+    },
+    {
+      "way": "a",
+      "name": "Falls",
+      "prompt": "TrackType: SFX, a big man in heavy armour crashing to the ground, deep thud, long last breath, iron settling, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
+      "seconds": 3,
+      "seed": 69209,
+      "model": "stable_audio_3_medium.safetensors",
+      "steps": 8,
+      "cfg": 1,
+      "made": "2026-12-30T10:28:51Z",
+      "take": 9
+    },
+    {
+      "way": "b",
+      "name": "Last blow",
+      "prompt": "TrackType: SFX, a final crushing blow, a choked cry, a heavy body dropping into mud, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
+      "seconds": 3,
+      "seed": 69210,
+      "model": "stable_audio_3_medium.safetensors",
+      "steps": 8,
+      "cfg": 1,
+      "made": "2026-12-30T10:28:53Z",
+      "take": 10
+    },
+    {
+      "way": "b",
+      "name": "Last blow",
+      "prompt": "TrackType: SFX, a final crushing blow, a choked cry, a heavy body dropping into mud, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
+      "seconds": 3,
+      "seed": 69211,
+      "model": "stable_audio_3_medium.safetensors",
+      "steps": 8,
+      "cfg": 1,
+      "made": "2026-12-30T10:28:54Z",
+      "take": 11
+    }
+  ],
+  "mus-town": [
+    {
+      "way": "d",
+      "name": "Slow evening",
+      "prompt": "TrackType: Music, quiet medieval town at evening, solo lute playing a slow pavane, soft viola joining in the second verse, a recorder in the third, intimate and a little sad, live acoustic players in a stone hall, natural and unpolished. BPM: 66",
+      "seconds": 180,
+      "seed": 77805,
+      "model": "stable_audio_3_medium.safetensors",
+      "steps": 8,
+      "cfg": 1,
+      "made": "2026-12-30T10:30:59Z",
+      "take": 5
+    }
+  ]
+}
