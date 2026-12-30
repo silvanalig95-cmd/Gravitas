@@ -1,0 +1,1 @@
+Further lines from works that people wrote, one JSON list per kind: `at` (the place in the game's data), `text`, `original`, `source` (the id in `../library/sources.json`), and `instead` where the line takes the place of a longer text of ours. The rule stands in `../LINES.md`. Prove them with `python3 -I design/writing/library/check.py`, then run `node play/game/data/build.js`.

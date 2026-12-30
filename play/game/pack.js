@@ -10,6 +10,7 @@ let n = 0; const missing = [];
 fs.rmSync(out, { recursive: true, force: true });
 for (const f of ['fight.js', 'data/troubles.js', 'troubles.js', 'ui/living-view.js', 'ui/living-view.css', 'run.js', 'data/game.js', 'ui/kit.js', 'ui/kit.css', 'ui/sound.js', 'data/strokes.js', 'ui/fight-shapes.js', 'ui/fight-fx.js', 'ui/fight-view.js', 'ui/fight-view.css', 'ui/run-view.js', 'ui/run-view.css']) copy(path.join(here, f), f);
 for (const f of ['data/kin.js', 'draft.js', 'gauntlet.js', 'ui/gauntlet-view.js', 'ui/gauntlet-view.css']) copy(path.join(here, f), f);   // gauntlet: the mode without a map
+copy(path.join(here, 'lines.js'), 'lines.js');   // further lines for one thing, dealt by the run
 copy(path.join(here, 'keepers.js'), 'keepers.js');   // KEEPERS (added line): the rules of keepers, days and strangers, which run.js reads when it loads
 for (const f of ['deeds.js', 'ui/deeds-view.js', 'ui/deeds-view.css']) copy(path.join(here, f), f);   // THE HAND (added line): deeds, loads, ties and Renown (its data is in data/game.js)
 for (const f of ['wanderers.js', 'ui/wanderers-view.js', 'ui/wanderers-view.css']) copy(path.join(here, f), f);   // THE ROAD (added line): people on the road and rivals (their data is in data/game.js)

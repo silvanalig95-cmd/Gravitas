@@ -1,0 +1,8 @@
+// The further lines (lines.js, design/writing/lines): dealt by the run, the same all through a run, and put back whole. node lines.test.js
+'use strict';
+const { data } = require('./data/index.js'), L = require('./lines.js'), F = require('./fight.js'), R = require('./run.js'); let bad = 0; const say = (ok, t, x) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'BAD '} ${t}${ok || !x ? '' : '  → ' + x}`); };
+const top = Object.assign({}, R.D, { cards: F.CARDS, foes: F.FOES }), lines = data.lines || {}, all = Object.keys(lines), own = {}; for (const at of all) { const f = L.find(top, at); own[at] = f ? f[0][f[1]] : null; }
+say(all.every(at => own[at]), 'every line has a place that the game shows', all.filter(at => !own[at]).slice(0, 5).join(' ')); say(all.every(at => lines[at].every(t => t !== own[at])), 'no further line only repeats our own');
+const see = () => all.map(at => { const f = L.find(top, at); return f[0][f[1]]; }); const seen = all.map(() => new Set()); let same = true; for (let seed = 1; seed <= 60; seed++) { L.deal(top, lines, seed); const a = see(); a.forEach((t, i) => seen[i].add(t)); L.deal(top, lines, seed); same = same && see().every((t, i) => t === a[i]); }
+say(same, 'one run says the same thing all through'); say(all.every((at, i) => seen[i].size === lines[at].length + 1), 'over many runs each thing says each of its lines, our own among them', all.filter((at, i) => seen[i].size !== lines[at].length + 1).slice(0, 5).join(' '));
+L.deal(top, lines, null); say(see().every((t, i) => t === own[all[i]]), 'our own lines come back'); const n = all.reduce((s, at) => s + lines[at].length, 0); console.log(`${n} further lines for ${all.length} things`); process.exit(bad ? 1 : 0);

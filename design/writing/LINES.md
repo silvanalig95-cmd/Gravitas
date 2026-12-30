@@ -1,15 +1,34 @@
 # Lines written by people
 
-Our own story texts read awkwardly. So the game takes its flavour from texts that people wrote, and that are free to use.
+**What the designer decided (30 December):**
+- Our own short lines, one to three sentences, stay. Many of them are good.
+- Beside them stand lines from works that people wrote, so that one thing says something else in another run.
+- Anything longer, and anything that tells a story, is taken from a real work and kept close to it. We do not write story prose of our own.
 
 **The rule for a line**
 1. Take a real line. Keep its thought, its order, and its plainness.
-2. Change only what stands in the way today: thou, hath, methinks, names of people and places.
+2. Change only what stands in the way today: thou, hath, methinks, names of people and places, old spelling.
 3. Keep the original and its source beside it, so that anybody can check how far it has moved.
-4. No line for an occasion is better than a weak one. A line in a fight has at most 12 words.
-5. What a choice does is never told by such a line. It stands beside it, in plain words.
+4. It has to fit the thing it stands on: a stranger who sees the name, the picture, and the line must see why. A fine line in the wrong place is a wrong line.
+5. No line is better than a weak one. A line in a fight has at most 12 words, a line on a card or a person at most about 20, a scene at most 70, a passage of an Ordeal at most 90.
+6. What a choice does is never told by such a line. It stands beside it, in plain words.
+7. Leave out what everybody knows by heart. A famous verse pulls the player out of this world.
 
-**Sources** (old works and old translations; Project Gutenberg and the Saga Database offer them as public domain. Checked for the USA only)
+**What makes a good find:** somebody who was there and says one exact thing. A hangman praises a rope. A chronicler counts. A man in a siege asks for salt. Look in
+records, letters, chronicles, manuals, and sagas before you look in poetry.
+
+**How it works**
+
+| File | What it does |
+|---|---|
+| `library/sources.json` | The works, with links. `library/fetch.py` loads them as plain text into `library/raw/` (not in the repository) |
+| `library/find.py` | Finds sentences, talk, or whole passages by a word, over all works or some |
+| `library/places.js` | Lists every text in the game with its place, what the thing does, and our own line |
+| `lines/*.json` | The further lines: `at` (the place), `text`, `original`, `source`. `…` in an original marks words left out |
+| `library/check.py` | Proves each line: the original stands in the work, the line is close to it, and it is short enough |
+| `play/game/lines.js` | Deals one line of all for each thing, by the seed of the run |
+
+**Sources of the first selection** (old works and old translations; Project Gutenberg and the Saga Database offer them as public domain. Checked for the USA only)
 
 | Short | Work | From |
 |---|---|---|

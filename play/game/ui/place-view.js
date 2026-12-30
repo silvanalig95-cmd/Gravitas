@@ -39,10 +39,10 @@ function make(env) { const { R, esc, ui } = env, S = () => env.S(), ic = (n, c) 
 
   // ---- the right side ----
   const MORE = '<i class="pl-more"></i>', scrolls = '.pl-list, .pl-main, .pl-open.self';
-  // A picture is flavour here: it never takes a column of its own. It stands in the corner of the head, without a frame, and runs out into the sheet, so
-  // what is offered below has the whole width. `of`: the painting's name, `W` its width on the screen; what is seen of it is cut by the box around it.
-  const soft = (cls, of, key, W, wide) => of ? `<div class="pl-soft ${cls}" aria-hidden="true"><div style="width:${W}px;height:${Math.round(W * (wide ? 2 / 3 : 3 / 2))}px">${K.pix('', W, Math.round(W * (wide ? 2 / 3 : 3 / 2)), 1, '', '', of, key)}</div></div>` : '';
-  const face = html => { const c = html && parse(html).querySelector('[data-of]'), of = c && c.dataset.of; return !of || of === '-' ? '' : /^(site|place)\//.test(of) ? soft('at wide', of, c.dataset.look, 400, true) : soft('at', of, c.dataset.look, 330); };
+  // A picture is flavour here: it never takes a column of its own. A person's stands whole in the corner at the top right, above the first offer, and
+  // nothing lies over it or under it; the place's runs out behind its name. `of`: the painting's name, `W` its width on the screen; what is seen of it is cut by the box around it.
+  const soft = (cls, of, key, W, H) => of ? `<div class="pl-soft ${cls}" aria-hidden="true"><div style="width:${W}px;height:${H}px">${K.pix('', W, H, 1, '', '', of, key)}</div></div>` : '';
+  const face = html => { const c = html && parse(html).querySelector('[data-of]'), of = c && c.dataset.of; return !of || of === '-' ? '' : /^(site|place)\//.test(of) ? soft('at wide', of, c.dataset.look, 236, 161) : soft('at', of, c.dataset.look, 140, 194); };   // the whole painting, never a part of it blown up
   const head = (sign, title, who, lines) => `<div class="pl-hd">${signOf(sign, 104)}<div><h3>${title}</h3>${who ? `<div class="pl-who">${who}</div>` : ''}${lines || ''}</div></div>`;
   const panel = (cls, top, body, pic) => { const f = face(pic); return `<div class="pl-open ${cls}${f ? ' pic' : ''}"><div class="pl-main">${f}${top}<div class="pl-of">${body}</div>${MORE}</div></div>`; };
   // the town itself: what is told in it (its picture stands behind its name, at the head of the list)
@@ -70,7 +70,7 @@ function make(env) { const { R, esc, ui } = env, S = () => env.S(), ic = (n, c) 
     const eh = town.querySelector('.ehead'), size = words(eh.querySelector('.t-label')), facts = [out(eh.querySelector('.rv-ret')), out(eh.querySelector('.tday')), ...all(town, ':scope > .favline').map(out)].filter(Boolean).join('');
     const open = M === T ? x ? seen(x, T) : self(town, T) : M.kind === 'shop' ? service(sheet, M, T) : M.kind === 'market' ? market(sheet) : meeting(sheet, M);
     const pic = env.placePic(env.site(), true), tell = K.btn('Tidings', { quiet: true, attrs: now ? `data-do="${M === T ? 'place:home' : 'next'}"` : 'data-on="1" aria-pressed="true"' });
-    return env.sheet(`place${main.length * 73 + (few.length ? 26 + few.length * 57 : 0) > 470 ? ' many' : ''}`, `<div class="pl-two"><div class="pl-side">${pic ? soft('town', pic.name, pic.key, 452, true) : ''}<div class="pl-name"><div class="t-label">${esc(size)}</div><h3>${esc(T.title)}</h3></div>
+    return env.sheet(`place${main.length * 73 + (few.length ? 26 + few.length * 57 : 0) > 470 ? ' many' : ''}`, `<div class="pl-two"><div class="pl-side">${pic ? soft('town', pic.name, pic.key, 452, 301) : ''}<div class="pl-name"><div class="t-label">${esc(size)}</div><h3>${esc(T.title)}</h3></div>
       <div class="pl-list">${list(main) || (few.length ? '' : '<p class="nil">Nobody here offers anything.</p>')}${few.length ? `<div class="pl-hdl">Here today</div>${list(few)}` : ''}${MORE}</div>${got ? `<div class="pl-got">${got}</div>` : facts ? `<div class="pl-facts">${facts}</div>` : ''}
       <div class="foot">${K.btn('Leave ' + esc(T.title), { attrs: `data-do="${M === T ? 'next' : 'place:leave'}"` })}${tell}</div></div>${open}</div>`); }
   // ---- what is pressed ----

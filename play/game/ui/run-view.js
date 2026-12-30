@@ -1002,7 +1002,7 @@ function start(el, opts) {
   }
   // end of THE PLACE
   // ==================================================================================================================================================
-  return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
+  return { get state() { return S; }, set state(s) { if (root.Lines) root.Lines.run(s ? s.seed : null); S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }
 
 root.RunView = { start };
