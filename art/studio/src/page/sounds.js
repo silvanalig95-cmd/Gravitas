@@ -107,12 +107,12 @@ function takeHtml(s, m) {
     <span class="tn">${m.n ? 'Take ' + m.n : 'In the game'}${m.before ? ` <span class="old" title="${esc(m.before)}">earlier words</span>` : ''}${m.by ? ` <span class="old" title="Made with the ${esc(m.by.toLowerCase())}. You can use it all the same.">${esc(m.by.split(' ')[0].toLowerCase())} model</span>` : ''}</span><span class="tb">${m.use ? `<button class="linkbtn" data-act="unpick" data-id="${s.id}" data-n="${m.n}">Take out</button>`
       : `<button class="linkbtn" data-act="pick" data-id="${s.id}" data-n="${m.n}">Use this</button><button class="linkbtn rm" data-act="remove" data-id="${s.id}" data-n="${m.n}">Delete</button>`}</span><div class="seek" data-act="seek" data-key="${key}"><span><i></i></span></div></div>`;
 }
-// The form for a direction: its words, for a sung one the lines that are sung, its length; for one of your own its name and its model as well.
+// The form for a direction: its words, for music its sections and the lines that are sung, its length; for one of your own its name and its model as well.
 function editHtml(s, w) {
   const fresh = !w, own = fresh || w.own, model = fresh ? s.model : w.model, sung = S.models[model].sung;
   return `<div class="edit">${own ? `<div class="row"><label>Name <input id="nIn" class="wide" maxlength="60" value="${esc(fresh ? '' : w.name)}" placeholder="Your own words"></label><label>Made with <select id="mIn">${Object.entries(S.models).map(([id, m]) => `<option value="${id}" ${id === model ? 'selected' : ''}>${esc(m.name)}${m.there || S.comfy.state !== 'ready' ? '' : ' (missing)'}</option>`).join('')}</select></label></div>` : ''}
     <textarea id="wIn" maxlength="1000" spellcheck="false" aria-label="The words for this sound" placeholder="What is heard: what makes the sound, how it goes, how heavy or soft it is">${esc(fresh ? '' : w.prompt)}</textarea>
-    <textarea id="lIn" maxlength="3000" spellcheck="false" aria-label="The lines that are sung" placeholder="[Verse 1 - Low Male Choir, Slow Unison]&#10;The lines that are sung" ${sung ? '' : 'hidden'}>${esc(fresh ? '' : w.lyrics || '')}</textarea>
+    <textarea id="lIn" maxlength="3000" spellcheck="false" aria-label="The sections of the piece, and what is sung" title="The sections in their order. A line without brackets is sung." placeholder="[Intro - Low Strings]&#10;[Verse 1 - Low Male Choir, Slow Unison]&#10;A line without brackets is sung" ${sung ? '' : 'hidden'}>${esc(fresh ? '' : w.lyrics || '')}</textarea>
     <div class="row"><label>Length <input id="sIn" type="number" min="1" max="${S.models[model].most}" step="1" value="${fresh ? s.seconds : w.seconds}"> seconds</label><span class="grow"></span>
     ${fresh ? '' : own ? `<button class="linkbtn small rm" data-act="wordsBack" data-id="${s.id}" data-way="${w.id}">Take this direction away</button>` : w.changed ? `<button class="linkbtn small" data-act="wordsBack" data-id="${s.id}" data-way="${w.id}">Back to the first words</button>` : ''}
     <button class="btn small" data-act="wordsNo">Cancel</button><button class="btn small" data-act="words" data-id="${s.id}" data-way="${fresh ? 'new' : w.id}">Save</button><button class="btn small main" data-act="wordsMake" data-id="${s.id}" data-way="${fresh ? 'new' : w.id}">Save and make ${many(s.takes, 'take', 'takes')}</button></div></div>`;
@@ -121,7 +121,7 @@ function editHtml(s, w) {
 const plain = t => { const p = t.replace(/^TrackType: [^,]*, */, ''); return p.charAt(0).toUpperCase() + p.slice(1); };
 function wayHtml(s, w) {
   const state = w.now ? 'being made' : w.waiting ? many(w.waiting, 'take waits', 'takes wait') : '', m = S.models[w.model], open = editing === s.id + '/' + w.id;
-  return `<div class="way${open ? ' open' : ''}"><div class="wt"><div class="wh"><span class="wn">${esc(w.name)}</span><span class="len">${length(w.seconds)}${w.model !== s.model || m.sung ? ', ' + esc(m.name.toLowerCase()) : ''}</span>${state ? `<span class="wait">${state}</span>` : ''}</div>
+  return `<div class="way${open ? ' open' : ''}"><div class="wt"><div class="wh"><span class="wn">${esc(w.name)}</span><span class="len">${length(w.seconds)}${w.model !== s.model ? ', ' + esc(m.name.toLowerCase()) : ''}</span>${state ? `<span class="wait">${state}</span>` : ''}</div>
     ${open ? editHtml(s, w) : `<p class="ws" title="${esc(w.prompt + (w.lyrics ? '\n\n' + w.lyrics : ''))}">${esc(plain(w.prompt))}</p>
     <div class="wa"><button class="linkbtn small" data-act="more" data-id="${s.id}" data-way="${w.id}" data-n="${w.made.length ? 2 : s.takes}">${w.made.length ? 'Two more takes' : 'Make it'}</button><button class="linkbtn small" data-act="edit" data-id="${s.id}" data-way="${w.id}">Change the words</button></div>`}
     ${w.error ? `<div class="er">${esc(w.error)}</div>` : ''}</div>${w.made.length ? `<div class="takes">${w.made.map(x => takeHtml(s, x)).join('')}</div>` : open ? '' : '<div class="takes none">No take yet.</div>'}</div>`;
@@ -176,7 +176,7 @@ async function send(button, body = {}) {
 let hide = 0;
 function toast(text, bad) { const t = $('#toast'); t.textContent = text; t.classList.toggle('bad', !!bad); t.hidden = false; clearTimeout(hide); hide = setTimeout(() => { t.hidden = true; }, bad ? 7000 : 3500); }
 
-// the lines that are sung are asked for only where a singing model makes the sound
+// sections and sung lines are asked for only where the music model makes the sound
 function sung() { const m = $('#mIn'), l = $('#lIn'); if (m && l) { l.hidden = !S.models[m.value].sung; $('#sIn').max = S.models[m.value].most; } }
 async function saveWords(id, way, make) {
   const l = $('#lIn');

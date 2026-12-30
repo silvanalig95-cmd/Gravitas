@@ -6,15 +6,15 @@ namespace Gravitas.ArtStudio;
 
 /// <summary>
 /// The sounds of the game: which there are, their directions, their takes, which takes the game uses, and the line of takes to make.
-/// ComfyUI makes them: Stable Audio 3 the effects, the ambience and the music, ACE Music V1 Flash what is sung. A direction (way) is one
+/// ComfyUI makes them: Stable Audio 3 the effects and the ambience, ACE Music V1 Flash the music, with voices and without. A direction (way) is one
 /// idea of a sound with words of its own. The game may use several takes of a sound; it plays them by turns.
 /// The files are the truth here as well:
 /// <code>
 /// sound/sounds.json                       every sound and its directions, and the models (committed; only read)
 /// sound/words.json                        words and lengths the designer changed, and directions of their own (committed)
-/// sound/incoming/&lt;id&gt;__&lt;take&gt;.flac|.opus   the takes (they stay on this computer)
-/// sound/incoming/takes.json               of which direction each take is, and with which words it was made (stays on this computer)
-/// sound/incoming/removed/                 takes that were deleted: moved here, never erased
+/// sound/incoming/&lt;id&gt;__&lt;take&gt;.flac|.opus   the takes (committed, so that they can be heard on another computer)
+/// sound/incoming/takes.json               of which direction each take is, and with which words it was made (committed)
+/// sound/incoming/removed/                 takes that were deleted: moved here, never erased (committed: the other computer must know)
 /// sound/picked/&lt;id&gt;__&lt;take&gt;.flac|.opus     the takes the game uses (committed)
 /// sound/picked/manifest.js                which sounds there are, for the game (committed)
 /// sound/picks.json                        of which direction each of them is, and its words (committed)
@@ -34,7 +34,7 @@ public sealed partial class Sounds : IAsyncDisposable
         ["ace"] = ["TextEncodeAceMusicFlash", "EmptyAceMusicFlashLatentAudio", "ConditioningZeroOut"],
     };
 
-    /// <summary>What a sung piece is told besides its words: beats a minute, key, metre, language, and whether the model writes a score first.</summary>
+    /// <summary>What a piece of music is told besides its words: beats a minute, key, metre, language ("zxx" where nothing is sung), and whether the model writes a score first.</summary>
     private sealed record Plan(int Bpm, string Key, string Time, string Language, bool Score);
     private sealed record Way(string Id, string Name, string Model, double Seconds, string Prompt, string Lyrics, Plan? Plan, bool Own = false);
     private sealed record Sound(string Id, string Group, string Name, string Model, double Seconds, int Takes, bool Trial, long Seed, IReadOnlyList<Way> Ways);
@@ -211,7 +211,7 @@ public sealed partial class Sounds : IAsyncDisposable
             return;
         }
         JsonNode? text = all.At("text_encoder");
-        encoder = text.Str("file") is { } name ? new Missing(name, text.Str("url") ?? "", @"ComfyUI\models\text_encoders", "All but the sung pieces", text.Num("gb", 0), null) : null;
+        encoder = text.Str("file") is { } name ? new Missing(name, text.Str("url") ?? "", @"ComfyUI\models\text_encoders", "Effects and ambience", text.Num("gb", 0), null) : null;
         if (all.At("models") is JsonObject models)
             foreach ((string id, JsonNode? m) in models)
                 if (BoxesOf.ContainsKey(m.Str("kind") ?? ""))

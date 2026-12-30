@@ -5,16 +5,16 @@ The sounds are made on your own computer: ComfyUI makes them, and you choose the
 
 ## Once: get ComfyUI ready
 
-1. **Update ComfyUI.** Effects, ambience, and music need version 0.22 or newer, singing needs 0.49 or newer.
+1. **Update ComfyUI.** Effects and ambience need version 0.22 or newer, music needs 0.49 or newer.
    - The desktop program: menu, then Help, then Check for Updates.
    - The portable version: close it and double-click `update\update_comfyui.bat` in its folder.
 2. **Load the files** and put them where the table says. No account is needed. The page lists the ones that are missing.
 
 | File | Size | For | Folder |
 |---|---|---|---|
-| [stable_audio_3_medium.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_medium.safetensors?download=true) | 9.2 GB | effects, ambience, music | `ComfyUI\models\checkpoints` |
-| [t5gemma_b_b_ul2.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/text_encoders/t5gemma_b_b_ul2.safetensors?download=true) | 1.2 GB | effects, ambience, music | `ComfyUI\models\text_encoders` |
-| [ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors?download=true) | 6.9 GB | what is sung, and some pieces without voices | `ComfyUI\models\checkpoints` |
+| [stable_audio_3_medium.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_medium.safetensors?download=true) | 9.2 GB | effects, ambience | `ComfyUI\models\checkpoints` |
+| [t5gemma_b_b_ul2.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/text_encoders/t5gemma_b_b_ul2.safetensors?download=true) | 1.2 GB | effects, ambience | `ComfyUI\models\text_encoders` |
+| [ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors?download=true) | 6.9 GB | all the music, with voices and without | `ComfyUI\models\checkpoints` |
 
 3. **Start ComfyUI** and wait until its page is open. No workflow has to be loaded there.
 
@@ -24,25 +24,24 @@ sound effects in [its makers' report](https://arxiv.org/html/2605.17991). Takes 
 
 ## Making and choosing
 
-- Every sound has two or more **directions**: different ideas of the same sound, each with words of its own. A piece of music has five to nine:
-  some are sung, and two of each (**Played: …**) are made without voices by the model that sings, to be compared with those of Stable Audio.
+- Every sound has two or more **directions**: different ideas of the same sound, each with words of its own. A piece of music has five to eight,
+  some of them sung (**Sung: …**), some with humming or a choir without words, most without voices.
 - **Make the trial** makes 20 sounds of every kind in all their directions. Nothing is made twice, and the Studio can be closed at any time.
 - Listen, and press **Use this** at every take you like, in as many directions as you like. The game plays them by turns, in a mixed order and never
   the same one twice in a row. Ambience and music go over into another of their takes when one ends.
 - **Two more takes** of a direction, **Change the words**, or **A direction of your own**, when none is good.
-- Sync with GitHub Desktop. Only the takes in use are uploaded (`sound\picked`), not the others (`sound\incoming`).
+- Sync with GitHub Desktop. The takes in use lie in `sound\picked`, all takes in `sound\incoming`; both are uploaded.
 
 ## Listening on another computer
 
-A remote desktop squeezes the sound, so a take cannot be judged through it. The takes are plain files. To hear and choose them elsewhere:
+A remote desktop squeezes the sound, so a take cannot be judged through it. All takes are synced, so they can be heard and chosen anywhere:
 
-1. On the computer that makes them, copy the whole folder `sound\incoming` (TeamViewer: **Files & Extras**, **Open file transfer**).
-2. Put it into the folder `sound` of the synced repository on the other computer.
-3. Start the Studio there and open **Sounds**. ComfyUI is not needed for listening and choosing.
-4. Press **Use this** at what you like, and push with GitHub Desktop. Sync the first computer, and it knows the choice.
+1. On the computer that makes them: commit and push with GitHub Desktop when the Studio is done.
+2. On the other computer: pull, start the Studio, open **Sounds**. ComfyUI is not needed for listening and choosing.
+3. Press **Use this** at what you like and **Delete** at what you do not, then commit and push. Pull on the first computer before you go on there.
 
-Make sounds on one computer only: the numbers of the takes are given there. For more takes copy the folder again and let it replace the files.
-Without the repository the files can be played by themselves; `sword__3.flac` is take 3 of the sound `sword`.
+Make sounds on one computer only (the numbers of the takes are given there), and choose on one at a time: two different choices made without a sync
+between them clash. One round of everything is about 400 MB, the trial about 160 MB. What was uploaded once stays in the history of the repository.
 
 ## What makes a sound heavy
 
@@ -71,10 +70,13 @@ sound off. It is there from the first take in use on.
 
 ## For whoever works on this
 
-- `sounds.json`: every sound (95), with its directions (222), their words, length, and model, the number of takes to make of each, and the seed. `trial`
+- `sounds.json`: every sound (95), with its directions (229), their words, length, and model, the number of takes to make of each, and the seed. `trial`
   marks the trial.
 - What the Studio writes, and the workflows it sends, stand in `art/studio/README.md` under "The sounds".
-- Sung pieces: section tags with a note (`[Verse 1 - Low Male Choir, Slow Unison]`) are the strongest control the singing model has; a tag without lines
+- All the music is made with ACE Music V1 Flash since 30 December. The directions written for Stable Audio 3 stand in the history of `sounds.json` (186c8c4); a sound or a
+  single direction goes back with `"model": "medium"` and its old words. Their takes stay in the Studio and can still be used.
+- Pieces without voices say so at the start of their words, have section tags without lines, and the language `zxx`.
+- Section tags with a note (`[Verse 1 - Low Male Choir, Slow Unison]`) are the strongest control the music model has; a tag without lines
   is a passage without singing; answering voices stand in parentheses. The lines are invented Latin. The model does not list Latin among its languages, so
   several takes are needed; Italian (`it`) is the nearest one it lists.
-- Tested against a stand-in for ComfyUI, and the wording of the effects with the real small model. The medium model, which now makes them, and the singing model were not run here.
+- Tested against a stand-in for ComfyUI, and the wording of the effects with the real small model. The medium model, which now makes them, and the music model were not run here.

@@ -39,10 +39,12 @@ async function thePage() {
   say(sent.length === want && files.filter((f, i) => i && f !== files[i - 1]).length === 1, 'each take is sent once, and each of the two models is loaded once', { sent: sent.length, files: [...new Set(files)] });
   const sword0 = list.find(x => x.id === 'sword'), g = sent.find(x => x[3].inputs.text === sword0.ways[0].prompt);
   say(g && g[2].inputs.type === 'stable_audio' && g[5].inputs.seconds === sword0.seconds && g[6].inputs.steps === 8 && g[6].inputs.cfg === 1 && g[6].inputs.sampler_name === 'lcm' && g[8].class_type === 'SaveAudio' && g[1].inputs.ckpt_name === 'stable_audio_3_medium.safetensors', 'the workflow of an effect has the words, the length, and the settings of the list', g);
-  // a sung piece: another workflow, with the lines that are sung
-  const town = list.find(x => x.id === 'mus-town'), sung = town.ways.find(w => w.lyrics), v = sent.find(x => x[3].inputs.caption === sung.prompt);
+  // music: another workflow, with the sections and what is sung; a piece without voices names no language
+  const town = list.find(x => x.id === 'mus-town'), sung = town.ways.find(w => w.plan.language === 'la' && /^Sung/.test(w.name)), v = sent.find(x => x[3].inputs.caption === sung.prompt);
+  const played = town.ways.find(w => w.plan.language === 'zxx'), p = sent.find(x => x[3].inputs.caption === played.prompt);
+  say(p && p[3].class_type === 'TextEncodeAceMusicFlash' && p[3].inputs.lyrics === played.lyrics && /^(\[[^\]]+\]\s*)+$/.test(played.lyrics) && /^Instrumental, no voices\./.test(played.prompt) && p[3].inputs['plan_mode.plan'].includes('language: zxx'), 'a piece without voices has its sections and no line to sing', p);
   say(v && v[3].class_type === 'TextEncodeAceMusicFlash' && v[3].inputs.lyrics === sung.lyrics && v[3].inputs.duration === sung.seconds && v[3].inputs['plan_mode.plan'].includes(`bpm: ${sung.plan.bpm}\ncaption: ${JSON.stringify(sung.prompt)}\nduration: 0\nkeyscale: ${sung.plan.key}\nlanguage: la\ntimesignature: ${sung.plan.time}`)
-    && v[5].class_type === 'EmptyAceMusicFlashLatentAudio' && v[5].inputs.seconds.join() === '3,1' && v[6].inputs.sampler_name === 'ab3' && v[6].inputs.steps === 15 && v[8].class_type === 'SaveAudioOpus' && v[8].inputs.quality === '192k', 'a sung piece has its lines, its key, its metre, and the workflow of the singing model', v);
+    && v[5].class_type === 'EmptyAceMusicFlashLatentAudio' && v[5].inputs.seconds.join() === '3,1' && v[6].inputs.sampler_name === 'ab3' && v[6].inputs.steps === 15 && v[8].class_type === 'SaveAudioOpus' && v[8].inputs.quality === '192k', 'a sung piece has its lines, its key, its metre, and the workflow of the music model', v);
   say(there('incoming/mus-town__1.opus') && there('incoming/sword__1.flac') && !there('incoming/mus-town__1.flac'), 'what goes on for minutes is kept in a small file, an effect in a lossless one');
 
   // two takes of the sword: of the first direction, and of the second
@@ -96,7 +98,7 @@ async function thePage() {
   // a direction of one's own
   await sword.locator('[data-act="edit"][data-way="new"]').click();
   await page.fill('#nIn', 'Rust'); await page.fill('#wIn', 'An old saw through wet rope'); await page.selectOption('#mIn', 'sfx');
-  say(await page.locator('#lIn').isHidden(), 'the lines to be sung are asked for only where a model sings');
+  say(await page.locator('#lIn').isHidden(), 'sections and lines to be sung are asked for only for music');
   await shot('sounds-6-own');
   await page.click('[data-act="wordsMake"]');
   await T.until(async () => { const w = way(await of('sword'), 'own1'); return w && w.made.length === before; }, 'takes of the own direction');
@@ -124,6 +126,34 @@ async function thePage() {
   }
   say(!faults.length, 'the page has no faults', faults);
   await browser.close(); await T.stop(studio.child); await T.stop(fake.child);
+}
+
+// Two computers with one repository: one makes the takes, the other only listens and chooses, and git carries everything between them.
+async function sync() {
+  const { execFileSync } = require('child_process');
+  const git = (where, ...what) => execFileSync('git', ['-C', where, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'core.hooksPath=/dev/null', ...what], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const maker = T.makeRepo('sounds-maker'), hub = path.join(T.work, 'sounds-hub.git'), ear = path.join(T.work, 'sounds-ear');
+  for (const f of ['.gitattributes', '.gitignore', 'sound/.gitignore']) fs.copyFileSync(path.join(T.repoRoot, f), path.join(maker, f));
+  git(maker, 'init', '-q', '-b', 'main'); git(maker, 'add', '-A'); git(maker, 'commit', '-q', '-m', 'start');
+  git(T.work, 'clone', '-q', '--bare', maker, hub); git(maker, 'remote', 'add', 'origin', hub); git(T.work, 'clone', '-q', hub, ear);
+  const send = (where, what) => { git(where, 'add', '-A'); git(where, 'commit', '-q', '-m', what); git(where, 'pull', '-q', '--no-rebase', '--no-edit', 'origin', 'main'); git(where, 'push', '-q', 'origin', 'main'); };
+  const fake = await T.startFake('ok', 40), a = await T.startStudio(maker, path.join(T.work, 'own-sounds-1'), fake.address), b = await T.startStudio(ear, path.join(T.work, 'own-sounds-2'), 'http://127.0.0.1:9');
+  await T.until(async () => (await sounds(a)).comfy.state === 'ready', 'ComfyUI to be found');
+  const way = (await sounds(a)).sounds.find(x => x.id === 'sword').ways[0].id, of = async studio => (await sounds(studio)).sounds.find(x => x.id === 'sword').ways[0].made.map(m => m.n + (m.use ? '!' : '')).join();
+  for (let i = 0; i < 2; i++) { await a.press('sound-more', { id: 'sword', way, count: 2 }); await idle(a, 'the sword'); }
+  const made = await of(a), first = +made.split(',')[0], second = +made.split(',')[1];
+  send(maker, 'takes'); git(ear, 'pull', '-q', 'origin', 'main');
+  say(made.split(',').length >= 3 && await of(b) === made && (await fetch(b.address + `/sound?id=sword&n=${first}`)).status === 200, 'what one computer made is heard on the other after a sync, under the same directions, while the Studio is open and without ComfyUI', [made, await of(b)]);
+  await b.press('sound-pick', { id: 'sword', n: first }); await b.press('sound-remove', { id: 'sword', n: second });
+  await a.press('sound-more', { id: 'hammer', way: (await sounds(a)).sounds.find(x => x.id === 'hammer').ways[0].id, count: 1 }); await idle(a, 'the hammer');   // meanwhile
+  send(ear, 'choice'); send(maker, 'more takes');
+  const want = made.split(',').filter(n => +n !== second).map(n => +n === first ? n + '!' : n).join();
+  say(await of(a) === want && await of(b) === want && Object.keys(manifest(maker)).join() === 'sword', 'what was chosen and deleted there is so here, without a clash with what was made meanwhile', [want, await of(a), await of(b)]);
+  await a.press('sound-more', { id: 'sword', way, count: 1 }); await idle(a, 'one more');
+  const now = (await of(a)).replace('!', '').split(',').map(Number);
+  say(!now.includes(second) && Math.max(...now) > Math.max(...made.split(',').map(Number)), 'a take that was deleted there does not come back, nor does its number', now);
+  say(!git(maker, 'ls-files').split('\n').some(f => f.endsWith('.writing')), 'half-written files are not sent');
+  await T.stop(a.child); await T.stop(b.child); await T.stop(fake.child);
 }
 
 // What was made and chosen with the Studio before it knew directions: nothing of it may be lost.
@@ -188,9 +218,9 @@ async function missing() {
   const studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-m'), fake.address);
   let s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found');
   const lack = Object.fromEntries(s.comfy.missing.map(m => [m.file, m]));
-  say(s.comfy.missing.length === 1 && /0\.49/.test(lack['ace_music_v1_flash_int8_convrot.safetensors'].update) && !lack['ace_music_v1_flash_int8_convrot.safetensors'].url, 'that singing needs a newer ComfyUI is said, and the small model, which nothing in the list needs, is not asked for', s.comfy);
+  say(s.comfy.missing.length === 1 && /0\.49/.test(lack['ace_music_v1_flash_int8_convrot.safetensors'].update) && !lack['ace_music_v1_flash_int8_convrot.safetensors'].url, 'that music needs a newer ComfyUI is said, and the small model, which nothing in the list needs, is not asked for', s.comfy);
   const a = await studio.press('sound-make', { trial: true });
-  say(a.ok && /needs the singing model was left out/.test(a.message), 'the effects are made without them, and what is left out is said', a);
+  say(a.ok && /needs the music model was left out/.test(a.message), 'the effects are made without them, and what is left out is said', a);
   s = await idle(studio, 'the effects of the trial');
   say(s.sounds.filter(x => x.trial).every(x => x.ways.every(w => w.made.length === (w.model === 'medium' ? x.takes : 0))), 'the effects are there');
   const b = await studio.press('sound-more', { id: 'mus-title', way: s.sounds.find(x => x.id === 'mus-title').ways.find(w => w.lyrics).id });
@@ -209,7 +239,7 @@ async function missing() {
 }
 
 (async () => {
-  const only = process.argv[2], all = { thePage, before, other, pictures, missing };
+  const only = process.argv[2], all = { thePage, before, sync, other, pictures, missing };
   try { for (const k of Object.keys(all)) if (!only || only === k) await all[k](); }
   catch (e) { say(false, 'the test ran to its end', e.stack); }
   await T.cleanUp();
