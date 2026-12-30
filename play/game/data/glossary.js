@@ -172,7 +172,7 @@ Object.assign(GLOSSARY, {
   kept: { name: 'Kept', icon: 'promise', colour: 'steel', text: 'What a Pledge gives you if you keep it. It happens when you end the round the Pledge was about, before the enemy’s cards take effect.' },
 });
 for (const [w, mine] of [['wind-up', 'On a card of yours, a Wind-up prepares what the card says after the word. It happens at the start of next round, after the enemy has shown its cards and you have drawn yours. An attack it makes counts as an attack you have made in that round. What you have prepared is listed beside your character. On an enemy’s card: '], ['spoil', 'On a Wind-up card of yours, Spoil with a number: if you lose that much Health or more in the round in which you play the card, what it prepares does not happen. On an enemy’s card: ']]) {
-  GLOSSARY[w].foe = GLOSSARY[w].text; GLOSSARY[w].text = mine + GLOSSARY[w].text.replace(/^This card prepares/, 'it prepares').replace(/^Spoil with a number: /, ''); }
+  GLOSSARY[w].foe = GLOSSARY[w].text + (w === 'spoil' ? ' The number is [1] higher for every [2] levels of the enemy.' : ''); GLOSSARY[w].text = mine + GLOSSARY[w].text.replace(/^This card prepares/, 'it prepares').replace(/^Spoil with a number: /, ''); }
 // ---- KEEPERS (added block): the words the keepers, the week and the strangers add (play/game/keepers.js) ----
 Object.assign(GLOSSARY, {
   news: { name: 'News', icon: 'rumor', text: 'You carry fresh News for 7 days after you leave a village, a town, or a city. It is not news in the place it comes from. Some keepers take fresh News in payment. When you pay with it, you carry none until you leave another town.' },

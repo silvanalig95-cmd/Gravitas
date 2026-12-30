@@ -7,7 +7,7 @@
 (function (root) {
 'use strict';
 
-const RULES = { plans: true, exchange: false, exchangeHit: [[0, -2], [4, -1], [6, 0]], moreAt: { ordinary: [5, 10], gatekeeper: [5, 9], boss: [5, 8] }, stepCards: { ordinary: 4, gatekeeper: 4, boss: 5 }, foeCards: 5, effort: 3, hand: 5, woundAt: 7, weak: 6, wearyAt: 9, longTurn: 5, spoilsKept: true };
+const RULES = { spoilEvery: 2, plans: true, exchange: false, exchangeHit: [[0, -2], [4, -1], [6, 0]], moreAt: { ordinary: [5, 10], gatekeeper: [5, 9], boss: [5, 8] }, stepCards: { ordinary: 4, gatekeeper: 4, boss: 5 }, foeCards: 5, effort: 3, hand: 5, woundAt: 7, weak: 6, wearyAt: 9, longTurn: 5, spoilsKept: true };
 let CARDS = {}, FOES = {};
 function use(c) { if (c.cards) CARDS = Object.assign({}, CARDS, c.cards); if (c.foes) FOES = Object.assign({}, FOES, c.foes); api.CARDS = CARDS; api.FOES = FOES; }
 
@@ -55,6 +55,7 @@ function now(card, S, who) { who = who || 'me'; const c = typeof card === 'strin
 // A number that grows by a count stays in the words as the rule states it, and the card ends with what it comes to at this moment: "Now: [10+]."
 function text(card, S, who) { who = who || 'me'; const P = parts(card, S, who), show = (v, mark) => `[${v}${v > mark ? '+' : v < mark ? '-' : ''}]`; let i = 0;
   const words = voice(def(card), who).replace(NUMBER, () => { const x = P[i++], v = Math.max(0, x.value - x.grown); return show(v, who === 'foe' ? x.usual : x.base); });
+  if (who === 'foe' && def(card).spoil && S && S.fight) return words.replace(/(\*\*Spoil\*\*) \[\d+\]/, `$1 [${spoilAt(S, card)}]`);
   const N = now(card, S, who); return N.length ? `${words} Now: ${N.map(x => show(x.value, Math.max(0, x.value - x.grown))).join(' and ')}.` : words; }
 
 // ---- counting and asking ----
@@ -267,7 +268,9 @@ const prepare = (f, id) => setNext(f, prepared(f).concat(id));
 function unprepare(f, id) { const l = prepared(f), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); setNext(f, l); }
 const stays = id => (CARDS[id] || {}).wind === id;   // a card that prepares itself again
 function spoil(S, k) { const F = S.fight; if (k.gone) return; k.gone = true; unprepare(F.foe, def(k).wind); say(S, 'spoiled', { id: k.id }); }
-function spoilCheck(S) { const F = S.fight; for (const k of F.foe.shown) { const K = def(k); if (K.wind && K.spoil && !k.gone && F.foe.lostNow >= K.spoil) spoil(S, k); } }
+// the Health an enemy must lose in one round for its Wind-up to be cancelled: what its card says, and 1 more for every RULES.spoilEvery levels it has
+function spoilAt(S, c) { const K = def(c), f = S && S.fight && S.fight.foe; return K.spoil ? K.spoil + (f ? Math.floor((f.lvl || 0) / RULES.spoilEvery) : 0) : 0; }
+function spoilCheck(S) { const F = S.fight; for (const k of F.foe.shown) { const K = def(k); if (K.wind && K.spoil && !k.gone && F.foe.lostNow >= spoilAt(S, k)) spoil(S, k); } }
 // ---- Stance, Falters, Stays: the first three rules of design/cards/next ----
 // Stance. A card of yours may carry `stance`: effects that happen when you end the round, before the enemy's cards, if that card is the last card you played in the round.
 // F.line is what you played this round: { round, cards: [{ uid, id, up }] in the order played, attacks, guards: how many of them were attack cards and Guard cards }.
@@ -922,7 +925,7 @@ const x2Quarter = S => xIn(S).find(c => (def(c).lasts || {}).every);
 { const finish0 = finish; finish = function (S, how) { const T = S.fight.turn; finish0(S, how); if (how === 'slain' && T && T.refund) { S.me.coin += T.refund; say(S, 'coin', { n: T.refund }); T.refund = 0; } }; }
 // ==== end of EXPANSION 2 ====
 
-const api = { planOf, RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, defends, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, planOf, planCards, cardsAt, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
+const api = { planOf, spoilAt, RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, defends, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, planOf, planCards, cardsAt, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
 // ---- the entrances: what the screen, the bots and the tests call. Each is the function above with two things added: a fight that waits on
 // your decision (the enemy would leave) takes no other step, and after a step the words are chosen (voice lines). Inside this file the plain
 // functions are used, so a look ahead on a copy (preview) says nothing and decides nothing.

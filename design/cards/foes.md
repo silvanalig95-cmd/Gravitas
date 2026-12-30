@@ -136,7 +136,7 @@ Every status and word an enemy’s card can put on you or use itself. “New” 
 | **Foul** (new) | Proposed: once an enemy has played a Foul card, Foul cards you play in this fight break no Oaths. | An enemy loses nothing by playing one. A dirty fighter licenses a dirty answer. | Not in the engine. |
 | **A burden in its deck** (new) | A blank. It fills one of the round’s places and does nothing: a Wound, a Stumble. | How an enemy is tired, drunk, starved or hurt: its deck says so. Drink Deep adds one. | A card with no fx. ['addCard', id, n] puts more in. If every card shown in a round is a blank, the enemy also plays its `plain` card. |
 | **Wind-up** (new) | An enemy’s wind-up card is shown a round early, and prints “Wind-up”, never Held. Its Guard stands and its small effects happen now; the card it names comes next round, in one of that round’s places. A wind-up that names itself comes again every round, as well as the chosen card, until its Spoil number is reached (a grip, a knot, a curse laid on the ground). | The enemy’s only way to keep a card. It costs it a place in two rounds, so what lands is heavy. | `wind: id` names the card that is shown next round. A chain of them makes a fixed order; a card whose `wind` is its own id comes again each round. |
-| **Spoil** | A wind-up shows a Spoil number. Take that much from the enemy’s Health in the round it is shown, through its Guard, and it is thrown away: what it does this round does not happen either, and nothing comes next round. | Counted over everything its Health lost that round while you were playing cards. | `spoil: n` beside `wind`. A wind-up with no Spoil cannot be stopped that way. |
+| **Spoil** | A wind-up shows a Spoil number. Take that much from the enemy’s Health in the round it is shown, through its Guard, and it is thrown away: what it does this round does not happen either, and nothing comes next round. | Counted over everything its Health lost that round while you were playing cards. | `spoil: n` beside `wind`: the number at level 0. It is 1 higher for every 2 levels of the enemy (RULES.spoilEvery in play/game/fight.js), and the card shows what it is now. A wind-up with no Spoil cannot be stopped that way. |
 | **Stays** (new) | A card that Stays is played again every round, beside the chosen card, until you do what the card names within a single round: play so many attack cards, or so many Guard cards. The word means this and nothing else: a wind-up that names itself is a Wind-up with a Spoil. | A ram at the gate, a fire of green wood. It asks for one round played the enemy’s way, and you choose which round. | `wind` is the card’s own id and `until` what stops it: { attackCards: n } or { guardCards: n }. The counter `stayed` is the number of rounds the card has stayed. |
 | **Falters** (new) | An attack that Falters shows a number. If the enemy has lost that much Health or more in the round when the attack is made, the attack deals half, rounded down. | A great swing that a hurt man cannot finish. It makes your attack a defence: you choose between blocking all of it and hurting the enemy enough to block half. | `falter: n` on the card. Counted over everything the enemy’s Health lost that round. The halving comes before what your cards take off. |
 | **An even chance** | The card shows two things and does one of them. | The uncertainty is the enemy’s, not your hand’s: Nerve does not help. | ['chance', .5, [one], [other]]. The outcome comes from the state’s seed, so `preview` knows it: a page must not show the preview of such a card. |
@@ -250,7 +250,7 @@ The 125 cards written for enemies only. Each is held by more than one of them. N
 | **Cudgel** `e_cudgel` | attack | Deals 6. | 1 to 2 | The Toll-Men, The Resurrection Men, The Bailiff’s Men, The Road Preacher, The Levy, The Deacon and His Choir, The Plague Cart, The Tax Farmer and His Guard, The Headsman, The Flagellants, The Thresher, The Charcoal-Burner, The Siege-Wright, The Fevered Man, The Canon’s Man, The Leper, The Halberdiers, The Captain of the Wall, The Bull at the Stones, Madoss and His Hounds, The Dead Lord’s Household |
 | **Shiv** `e_shiv` | attack | Deals 4. **Backstab**: the enemy deals 8 instead. | 1 to 2 | The Footpad, The Cutpurse and Her Brother, The Relic-Thief, The Crossbowmen, The Knife-Man, The Grey Sister, The False Pilgrim, Lamidor the Helpful, Tervesse of the Questions |
 | **Wild Swing** `e_wildswing` | attack | Deals 11. Your first attack next round deals 5 more damage. | 1 to 3 | The Fair’s Champion |
-| **Overhead** `e_overhead` | attack | **Wind-up**: next round the enemy plays **The Blow Falls**. **Spoil** 8. *Then* **The Blow Falls**: Deals 18. | 1 to 3 | The Resurrection Men, The Wildman, The Siege-Wright, Wulfrun of the Low Gate |
+| **Overhead** `e_overhead` | attack | **Wind-up**: next round the enemy plays **The Blow Falls**. **Spoil** 10. *Then* **The Blow Falls**: Deals 18. | 1 to 3 | The Resurrection Men, The Wildman, The Siege-Wright, Wulfrun of the Low Gate |
 | **Great Blow** `e_greatblow` | attack | Deals 15. | 1 to 4 | The Drunk Knight, The Reeve’s Champion, The Free Company’s Captain, The Barrow-King, The Thief-Taker, The Pale Saint, The Ashen Host, The Last Lord, The Pale Rider, The Host, The Standard-Bearer |
 | **Rush** `e_rush` | attack | **Reads you**. Deals 7. If you do not attack this round, the enemy deals 12 instead. | 1 to 3 | The Wildman, The Champion of the Lists, The Boar |
 | **Jostle** `e_jostle` | trick | The enemy gains 3 Guard. You are **Crowded** (next round you draw 1 card fewer). | 1 to 2 | The Footpad, The Starved Deserter, The Toll-Men, The Cutpurse and Her Brother, The Bailiff’s Men, The Beggar King’s Boys, The Levy, The Mad Hermit, The Drunk Knight, The Reavers, The Winter Pack, The Tax Farmer and His Guard, The Knife-Man, The Flagellants, The Boar, The Carrion Birds, The False Pilgrim, The Halberdiers, The Keeper of the Fingers, Pravel and His Three, Harka Dry-Eye, Marshal Raedwulf, The Dead Lord’s Household |
@@ -264,8 +264,8 @@ The 125 cards written for enemies only. Each is held by more than one of them. N
 | **Cornered** `e_cornered` | attack | Deals 6. If the enemy is at half Health or less, the enemy deals 12 instead. | 1 to 3 | The Starved Deserter, The Knife-Man, Yrsa Eel-Knife, Lamidor the Helpful |
 | **Worry the Wound** `e_worry` | attack | Deals 4, and 3 more for each Wound in your deck (up to 12 more). | 1 to 4 | The Resurrection Men, Madoss and His Hounds |
 | **Snap Shot** `e_snapshot` | attack | **Ranged**. Deals 8. | 1 to 3 | The Poacher, The Crossbowmen, The Black Fletcher, Wulfrun of the Low Gate, Torga Snow-Foot |
-| **Span and Loose** `e_span` | attack | **Wind-up**: next round the enemy plays **The Bolt**. **Spoil** 8. *Then* **The Bolt**: **Ranged**. Deals 15. | 1 to 3 | The Crossbowmen |
-| **Great Arbalest** `e_handgonne` | attack | **Wind-up**: next round the enemy plays **The Heavy Bolt**. **Spoil** 10. The enemy gains 3 Guard. *Then* **The Heavy Bolt**: **Ranged**. Deals 10. Then the enemy deals 10 again, and Guard does not block the second attack. | 2 to 4 | The Tax Farmer and His Guard |
+| **Span and Loose** `e_span` | attack | **Wind-up**: next round the enemy plays **The Bolt**. **Spoil** 10. *Then* **The Bolt**: **Ranged**. Deals 15. | 1 to 3 | The Crossbowmen |
+| **Great Arbalest** `e_handgonne` | attack | **Wind-up**: next round the enemy plays **The Heavy Bolt**. **Spoil** 13. The enemy gains 3 Guard. *Then* **The Heavy Bolt**: **Ranged**. Deals 10. Then the enemy deals 10 again, and Guard does not block the second attack. | 2 to 4 | The Tax Farmer and His Guard |
 | **Bristle** `e_bristle` | guard | The enemy gains 6 Guard. **Counter** 2. | 1 to 2 | The Toll-Men, The Bailiff’s Men, The Lost Soldier, The Levy, The Oath-Breaker, The Thief-Taker, The Inquisitor’s Mute, Wulfrun of the Low Gate, The Captain of the Wall, The Captain Who Ploughs, Ceolwulf |
 | **Shield and Wait** ◆ `e_shieldwait` | guard | The enemy gains 12 Guard. **Counter** 3. | 2 to 4 | The Sergeant-at-Arms, Marshal Raedwulf |
 | **Visor Down** `e_visor` | guard | **Reads you**. The enemy gains 10 Guard. If you do not attack this round, the enemy heals 4 Health. | 2 to 4 | The Hedge Knight |
@@ -280,7 +280,7 @@ The 125 cards written for enemies only. Each is held by more than one of them. N
 | **Stand and Deliver** ◆ `e_standdeliver` | attack | If you have 6 coin or more, the enemy takes 6 coin from you and deals 2. If you have less, the enemy deals 9. † *Later: You choose: the enemy takes 4 coin from you, or the enemy deals 9. Needs: A choice put to the player by an enemy’s card.* | 1 to 2 | The Footpad, The Toll-Men, The Captain of the Chain |
 | **Levy a Fine** `e_fine` | trick | The enemy gains 3 Guard. If you have 7 coin or more, the enemy takes 7 coin from you. If you have less, an **Irons** is added to your discard pile for this fight. | 1 to 3 | The Bailiff’s Men, The Tax Farmer and His Guard, The Creditor, The Summoner, Ulden the Exact |
 | **Last Offer** ◆ `e_lastoffer` | guard | The enemy gains 6 Guard. The first time the enemy plays this card in a fight, each of the enemy’s attacks deals 2 more damage for the rest of the fight. | 1 to 3 | The Toll-Men |
-| **Break Away** `e_breakaway` | trick | **Wind-up**: next round the enemy plays **Out of Reach**. **Spoil** 6. *Then* **Out of Reach**: The enemy gains 12 Guard. The enemy takes 9 coin from you. † *Later: Next round the enemy is gone, and the fight ends without spoils. Needs: An ending where the enemy escapes with what it took.* | 1 to 2 | The Cutpurse and Her Brother |
+| **Break Away** `e_breakaway` | trick | **Wind-up**: next round the enemy plays **Out of Reach**. **Spoil** 8. *Then* **Out of Reach**: The enemy gains 12 Guard. The enemy takes 9 coin from you. † *Later: Next round the enemy is gone, and the fight ends without spoils. Needs: An ending where the enemy escapes with what it took.* | 1 to 2 | The Cutpurse and Her Brother |
 | **The Plate Goes Round** `e_plate` | trick | **Reads you**. The enemy takes 3 coin from you, and 1 more for each card you play this round. The enemy heals 3 Health. | 1 to 3 | The Deacon and His Choir, The Creditor |
 | **Wish You Ill** `e_wishill` | curse | An **Ill-Wished** is added to your discard pile for this fight. | 1 to 4 | The Hedge-Witch, The Drowned Man, The Road Preacher, The Acolytes, The Child on the Road, The Barrow-Wight, The Deacon and His Choir, The Flayed Prior, The Hierophant, The Knocker, The Bone-Saint, The Barrow-King, The Hanged Men, The Fen Lights, The Grey Sister, The Pale Saint, The Night Mother, The Ashen Host, The Hollow King, The Famine, The Choir Below, The Weeping Saint, The Headsman, The Flagellants, The Fallen Paladin, The Grave-Bride, The Sin-Eater, The Canon’s Man, The Bell Under the Ice, The Wych Elm of Kerrock, Hildeth of the Bleak Sisters, Gwinoss Black-Thread, Sister Basilene, Tervesse of the Questions, Uthe Cold-Hand |
 | **Chill Touch** `e_chill` | attack | Deals 5. If you have no Guard left after this attack, a **Dread** is added to your discard pile for this fight. | 1 to 3 | The Drowned Man, The Barrow-Wight, The Revenant Knight, The Knocker, The Bone-Saint, The Barrow-King, The Hanged Men, The Pale Saint, The Ashen Host, The Hollow King, The Grave-Bride, The Ice-Bound, The Bell Under the Ice, The Standard-Bearer, The Three of Flintpale, Uthe Cold-Hand |
@@ -303,15 +303,15 @@ The 125 cards written for enemies only. Each is held by more than one of them. N
 | **Not This Time** `e_notyet` | trick | This card is set aside when the enemy first draws it. The first time the enemy would be slain, the enemy stays at 10 Health instead, unless the damage came from a Litany card. † *Not run yet. Needs: A card set aside when drawn, and a second life at a Health the card names.* | 2 to 4 |  |
 | **Through You** `e_through` | attack | Deals 5. Guard does not block this attack. | 2 to 4 | The Relic-Thief, The Hierophant, The Knocker, The Bone-Saint, The Barrow-King, The Fen Lights, The Pale Saint, The Hollow King, The Famine, The Choir Below, The Pale Rider, The Weeping Saint, The Fallen Paladin, The Grave-Bride, The Host, The Confessor |
 | **Bite** `e_bite` | attack | Deals 6. If you have no Guard left after this attack, the enemy heals 4 Health. | 1 to 4 | The Child on the Road, The Winter Pack, Madoss and His Hounds |
-| **Grip** ◆ `e_grip` | attack | **Wind-up**: next round the enemy plays **Grip** again. **Spoil** 8. Reaching the **Spoil** number also cancels this round’s attack. Deals 4. | 1 to 4 | The Drowned Man, Uthe Cold-Hand |
+| **Grip** ◆ `e_grip` | attack | **Wind-up**: next round the enemy plays **Grip** again. **Spoil** 10. Reaching the **Spoil** number also cancels this round’s attack. Deals 4. | 1 to 4 | The Drowned Man, Uthe Cold-Hand |
 | **Call the Court** `e_court` | guard | The enemy gains 8 Guard, and 2 more for each round gone by (up to 10 more). | 3 to 4 | The Revenant Knight, The Bone-Saint, The Barrow-King, The Pale Saint, The Hollow King, The Choir Below, The Pale Rider, The Weeping Saint, The Creditor, The Grave-Bride, The Standard-Bearer |
 | **All at Once** `e_allatonce` | attack | Deals 0, and 3 more for each member of the band still standing. | 1 to 4 | The Toll-Men, The Bailiff’s Men, The Men-at-Arms, The Free Company’s Captain, The Tax Farmer and His Guard, The Halberdiers, Pravel and His Three, The Dead Lord’s Household |
 | **Swarm** `e_swarm` | attack | Deals 0, and 2 more for each member of the band still standing. | 1 to 4 | The Beggar King’s Boys, The Levy, The Men-at-Arms, The Acolytes, The Winter Pack, The Flagellants, The Rat King, The Captain of the Chain |
 | **Lock Shields** `e_closeranks` | guard | The enemy gains 3 Guard for each member of the band still standing. | 1 to 4 | The Toll-Men, The Bailiff’s Men, The Beggar King’s Boys, The Levy, The Men-at-Arms, The Crossbowmen, The Reavers, The Free Company’s Captain, The Jarl and His Hearth-Men, The Winter Pack, The Tax Farmer and His Guard, The Ashen Host, The Flagellants, The Halberdiers, The Three of Flintpale, The Captain of the Wall, The Captain of the Chain, Pravel and His Three, Madoss and His Hounds, The Dead Lord’s Household |
 | **Set Spears** `e_setspears` | guard | The enemy gains 2 Guard for each member of the band still standing. **Counter** 2. | 2 to 4 | The Levy, The Men-at-Arms, The Free Company’s Captain, The Jarl and His Hearth-Men, The Tax Farmer and His Guard, The Siege-Wright, The Halberdiers, The Three of Flintpale, The Captain of the Wall, The Captain of the Chain, Pravel and His Three, The Dead Lord’s Household |
 | **Bark an Order** `e_order` | trick | The enemy gains 5 Guard. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. | 2 to 4 | The Sergeant-at-Arms, The Men-at-Arms, The Free Company’s Captain, The Tax Farmer and His Guard, The Last Lord, The Headsman, The Siege-Wright, The Captain Who Ploughs, Pravel and His Three |
-| **Regroup** `e_regroup` | trick | **Wind-up**: next round the enemy plays **Back on His Feet**. **Spoil** 8. *Then* **Back on His Feet**: The enemy heals 10 Health. | 1 to 4 | The Reavers |
-| **Hue and Cry** ◆ `e_hueandcry` | trick | **Wind-up**: next round the enemy plays **Help Comes**. **Spoil** 8. *Then* **Help Comes**: The first time the enemy plays this card in a fight, the enemy plays 1 more card each round for the rest of the fight. Each later time, the enemy gains 6 Guard at the end of the round, and that Guard is removed when the next round begins. | 1 to 3 | The Levy |
+| **Regroup** `e_regroup` | trick | **Wind-up**: next round the enemy plays **Back on His Feet**. **Spoil** 10. *Then* **Back on His Feet**: The enemy heals 10 Health. | 1 to 4 | The Reavers |
+| **Hue and Cry** ◆ `e_hueandcry` | trick | **Wind-up**: next round the enemy plays **Help Comes**. **Spoil** 10. *Then* **Help Comes**: The first time the enemy plays this card in a fight, the enemy plays 1 more card each round for the rest of the fight. Each later time, the enemy gains 6 Guard at the end of the round, and that Guard is removed when the next round begins. | 1 to 3 | The Levy |
 | **Stiffen** `e_stiffen` | guard | The enemy gains 6 Guard. The Fear on the enemy goes down by 6. | 2 to 4 | The Hedge Knight, The Free Company’s Captain, The Inquisitor’s Mute |
 | **Dress the Ranks** `e_dressranks` | guard | The enemy gains 2 Guard for each member of the band still standing. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. | 2 to 4 | The Men-at-Arms, The Free Company’s Captain, The Tax Farmer and His Guard, The Halberdiers, Pravel and His Three |
 | **Hemmed In** `e_hemmed` | trick | You are **Crowded** (next round you draw 1 card fewer). You are **Winded** (next round you have 1 less Effort). | 2 to 4 | The Thief-Taker, The Keeper of the Fingers, Bastane the Reasonable |
@@ -346,8 +346,8 @@ The 125 cards written for enemies only. Each is held by more than one of them. N
 | **Pilgrim’s Staff** `e_pilgrimstaff` | attack | Deals 5. | 1 to 2 | The False Pilgrim, Cynewulf the Barefoot |
 | **Antlers** `e_antlers` | attack | Deals 7. | 3 to 4 | The Hart |
 | **Hooves** `e_hooves` | attack | Deals 4 2 times. | 3 to 4 | The Hart, Marshal Raedwulf |
-| **By the Count: One** `s_count1` | guard | **Wind-up**: next round the enemy plays **By the Count: Two**. **Spoil** 10. The enemy gains 8 Guard. Deals 4. | 2 to 3 | The Halberdiers |
-| **By the Count: Two** `s_count2` | attack | **Wind-up**: next round the enemy plays **By the Count: Three**. **Spoil** 12. Deals 10. | 2 to 3 | The Halberdiers |
+| **By the Count: One** `s_count1` | guard | **Wind-up**: next round the enemy plays **By the Count: Two**. **Spoil** 13. The enemy gains 8 Guard. Deals 4. | 2 to 3 | The Halberdiers |
+| **By the Count: Two** `s_count2` | attack | **Wind-up**: next round the enemy plays **By the Count: Three**. **Spoil** 15. Deals 10. | 2 to 3 | The Halberdiers |
 | **The Hook** `e_hook` | attack | Deals 5. If you have no Guard left after this attack, you are **Crowded** (next round you draw 1 card fewer). | 2 to 3 | The Ferryman, The Halberdiers |
 | **Go in Peace** `e_goinpeace` | attack | Deals 4. The enemy gains 5 Guard. | 2 to 3 | The Confessor |
 | **Coils** `e_coils` | trick | The enemy gains 8 Guard. A **Fen-Water** is added to your discard pile for this fight. | 3 to 4 | The Thing in the Weir |
@@ -547,7 +547,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Coated Edge, Guard, Fade. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 2, -5 from level 3, -8 from level 5, -12 from level 10. **Its Health** counts times 0.7 from level 0, 0.63 from level 10.
 
-- **Knot in the Hair** ◆ (curse): **Wind-up**: next round the enemy plays **Knot in the Hair** again. **Spoil** 8. Reaching the **Spoil** number also cancels this round’s effect. An **Ill-Wished** is added to your discard pile for this fight.
+- **Knot in the Hair** ◆ (curse): **Wind-up**: next round the enemy plays **Knot in the Hair** again. **Spoil** 10. Reaching the **Spoil** number also cancels this round’s effect. An **Ill-Wished** is added to your discard pile for this fight.
 
 **Signature: Knot in the Hair, then Knot in the Hair.** Trophy: **Knot in the Hair** ◆ (curse, 1 Effort, rare). **Held**. The enemy gains 3 **Hex**. **Unplayed**: the enemy gains 1 **Hex**. *Upgraded:* **Held**. The enemy gains 4 **Hex**. **Unplayed**: the enemy gains 2 **Hex**. *Fits:* Curses, plainly. Also any deck that does not get hit: an Oath wall or a counter-fighter gains a way to win that asks only for time and a place in the hand.
 
@@ -674,7 +674,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Snap Shot, Brace. **Its attacks** deal more or less by: 0 from level 0, -1 from level 2, -7 from level 5, -11 from level 10.
 
-- **Nock and Aim** (attack): **Wind-up**: next round the enemy plays **Loose**. **Spoil** 10. The enemy gains 4 Guard.
+- **Nock and Aim** (attack): **Wind-up**: next round the enemy plays **Loose**. **Spoil** 13. The enemy gains 4 Guard.
 - **Loose** (attack): **Ranged**. Deals 17, and 4 more for each time the enemy has already played **Loose** in this fight (up to 12 more).
 - **Quick Shot** (attack): **Ranged**. Deals 12.
 
@@ -743,7 +743,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Shiv, Brace. **Its attacks** deal more or less by: 2 from level 0, 3 from level 2, 2 from level 5, 1 from level 9, -3 from level 10.
 
-- **A Step Further Off** (trick): **Wind-up**: next round the enemy plays **Further Off**. **Spoil** 8.
+- **A Step Further Off** (trick): **Wind-up**: next round the enemy plays **Further Off**. **Spoil** 10.
 - **Further Off** (trick): The enemy gains 4 Guard. The third time the enemy plays this card in a fight, the enemy is **broken** and you win the fight.
 
 **Signature: A Step Further Off, then Further Off.** Trophy: **A Step Further Off** (guard, 1 Effort, uncommon). Gain 6 Guard. If you lost no Health last round, gain 10 instead. *Upgraded:* Gain 8 Guard. If you lost no Health last round, gain 13 instead. *Fits:* The Wall and counter-fighting: the better you already defend, the more it gives. Always at its best in the first round. A deck that trades blows gets a plain Guard.
@@ -814,7 +814,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Knee, Brace. **Its attacks** deal more or less by: -1 from level 0, -2 from level 1, -3 from level 3, -7 from level 5, -11 from level 10.
 
-- **The Big One** (attack): **Wind-up**: next round the enemy plays **The Swing They Paid For**. **Spoil** 10. The enemy gains 4 Guard.
+- **The Big One** (attack): **Wind-up**: next round the enemy plays **The Swing They Paid For**. **Spoil** 13. The enemy gains 4 Guard.
 - **The Swing They Paid For** (attack): Deals 20. If you have no Guard left after this attack, the enemy takes 6 coin from you.
 
 **Signature: The Big One, then The Swing They Paid For.** Trophy: **The Swing They Paid For** (attack, 2 Effort, uncommon). Deal 15. If the enemy is at half Health or less, deal 22 instead and gain 3 coin. *Upgraded:* Deal 18. If the enemy is at half Health or less, deal 26 instead and gain 4 coin. *Fits:* A fair heavy blow for any deck with two Effort to spare, and it pays: over a run it buys a card.
@@ -1144,7 +1144,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Snap Shot, Brace, Strew Caltrops. **Its attacks** deal more or less by: 4 from level 0, 3 from level 1, 2 from level 3, -5 from level 5, -9 from level 10.
 
-- **Span the Bow** (trick): **Wind-up**: next round the enemy plays **Loose the Bolt**. **Spoil** 12. The enemy gains 3 Guard.
+- **Span the Bow** (trick): **Wind-up**: next round the enemy plays **Loose the Bolt**. **Spoil** 15. The enemy gains 3 Guard.
 - **Loose the Bolt** (attack): **Ranged**. Deals 12.
 - **The Bolt** (attack): **Ranged**. Deals 15.
 
@@ -1288,7 +1288,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Cudgel, Brace. **Its attacks** deal more or less by: 4 from level 0, -1 from level 5, -6 from level 10. **Its Health** counts times 1 from level 0, 0.9 from level 10.
 
-- **Bring Out Your Dead** (trick): **Wind-up**: next round the enemy plays **The Cart Tips**. **Spoil** 8.
+- **Bring Out Your Dead** (trick): **Wind-up**: next round the enemy plays **The Cart Tips**. **Spoil** 10.
 - **The Cart Tips** (attack): Deals 6. **The Pox** is added to your discard pile and stays in your deck for the rest of the run.
 - **Quicklime** (attack): Deals 3. You are **Crowded** (next round you draw 1 card fewer).
 
@@ -1395,7 +1395,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Snap Shot, Brace, Strew Caltrops. **Its attacks** deal more or less by: 0 from level 0, -2 from level 5, -7 from level 10.
 
 - **Behind the Pavise** (guard): **Wind-up**: next round the enemy plays **Steps Out to Span**. The enemy gains 12 Guard. Deals 3.
-- **Steps Out to Span** (trick): **Wind-up**: next round the enemy plays **The Black Bolt**. **Spoil** 12.
+- **Steps Out to Span** (trick): **Wind-up**: next round the enemy plays **The Black Bolt**. **Spoil** 15.
 - **The Black Bolt** (attack): **Ranged**. Deals 16.
 
 **Signature: The Black Bolt.** Trophy: **The Black Bolt** (attack, 2 Effort, rare). Deal 12. This attack ignores **Armour**. If the enemy shows a **Wind-up** card, the prepared card is cancelled. *Upgraded:* Deal 15. This attack ignores **Armour**. If the enemy shows a **Wind-up** card, the prepared card is cancelled. *Fits:* Any deck that cannot count on 10 damage in the right round: the Wall, the Evil Eye. Everyone, against knights.
@@ -1673,7 +1673,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Cudgel, Brace, Jostle. **Its attacks** deal more or less by: 0 from level 0, 1 from level 1, 0 from level 4, -3 from level 5, -6 from level 9.
 
-- **Whistle for Another** (trick): **Wind-up**: next round the enemy plays **A Fourth Man**. **Spoil** 8.
+- **Whistle for Another** (trick): **Wind-up**: next round the enemy plays **A Fourth Man**. **Spoil** 10.
 - **A Fourth Man** (trick): The enemy heals 12 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.
 
 **Signature: Whistle for Another, then A Fourth Man.** Trophy: **Whistle for Another** (trick, 0 Effort, uncommon). If you lost no Health last round, next round you have 1 more Effort and draw 1 more card. *Upgraded:* Gain 4 Guard. If you lost no Health last round, next round you have 1 more Effort and draw 1 more card. *Fits:* Decks that can promise a clean round: the Wall, counter-fighting, anything behind kept Guard. Spoil, turned on you: take a blow and nobody comes.
@@ -1706,7 +1706,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Cudgel, Lock Shields, Jostle. **Its attacks** deal more or less by: 0 from level 0, 1 from level 2, -5 from level 5, -8 from level 9.
 
-- **Read the Warrant** (trick): **Wind-up**: next round the enemy plays **In the King’s Name**. **Spoil** 9. The enemy gains 9 Guard.
+- **Read the Warrant** (trick): **Wind-up**: next round the enemy plays **In the King’s Name**. **Spoil** 11. The enemy gains 9 Guard.
 - **In the King’s Name** (attack): Deals 16. If you have no Guard left after this attack, an **Irons** is added to your discard pile for this fight.
 
 **Signature: Read the Warrant, then In the King’s Name.** Trophy: **Read the Warrant** (trick, 1 Effort, uncommon). Gain 5 Guard. Your first attack next round deals 6 more damage. *Upgraded:* Gain 8 Guard. Your first attack next round deals 8 more damage. *Fits:* Heavy blows, as a set-up that is not wasted on a shield round. Counter-fighting takes it for the Guard and keeps it for the opening.
@@ -1928,7 +1928,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Cudgel, Lock Shields, Jostle. **Its attacks** deal more or less by: 0 from level 0, -1 from level 1, -2 from level 3, -8 from level 5, -11 from level 9.
 
-- **Count the Coin** (trick): **Wind-up**: next round the enemy plays **Counted and Gone**. **Spoil** 10.
+- **Count the Coin** (trick): **Wind-up**: next round the enemy plays **Counted and Gone**. **Spoil** 13.
 - **Counted and Gone** (attack): Deals 6. The enemy takes 12 coin from you.
 - **The Heavy Bolt** (attack): **Ranged**. Deals 10. Then the enemy deals 10 again, and Guard does not block the second attack.
 
@@ -3115,7 +3115,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** In and Out, Brace, Dirt in Your Face. **Its attacks** deal more or less by: 2 from level 0, -6 from level 5, -10 from level 8.
 
 - **Remembered Drill** (attack): The enemy gains 9 Guard. Deals 9.
-- **Great Swing** (attack): **Wind-up**: next round the enemy plays **The Swing**. **Spoil** 12.
+- **Great Swing** (attack): **Wind-up**: next round the enemy plays **The Swing**. **Spoil** 15.
 - **The Swing** (attack): Deals 20.
 
 **The change.** At 50% of its Health: it plays one card more a round; Remembered Drill joins its deck. *The drink goes out of him all at once. He remembers which end of the sword is which.*
@@ -3162,7 +3162,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Strike, Parry, Stiffen. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 3, -8 from level 5, -12 from level 8. **Its Health** counts times 0.7 from level 0, 0.8 from level 1, 0.9 from level 2, 1 from level 3, 0.7 from level 5.
 
-- **Couch the Lance** (attack): **Wind-up**: next round the enemy plays **The Lance**. **Spoil** 10. The enemy gains 4 Guard.
+- **Couch the Lance** (attack): **Wind-up**: next round the enemy plays **The Lance**. **Spoil** 13. The enemy gains 4 Guard.
 - **The Lance** ◆ (attack): Deals 22.
 - **Ride Him Down** (attack): **Backstab**: the enemy deals 16. If you have Guard, you lose all your Guard instead, and then the enemy deals 8.
 
@@ -3207,7 +3207,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Lock Shields, Jostle, Strike. **Its attacks** deal more or less by: -1 from level 0, -2 from level 1, -3 from level 3, -8 from level 5, -11 from level 9. **Its Health** counts times 1 from level 0, 0.9 from level 9.
 
-- **Put It to the Torch** (attack): **Wind-up**: next round the enemy plays **Fire**. **Spoil** 10.
+- **Put It to the Torch** (attack): **Wind-up**: next round the enemy plays **Fire**. **Spoil** 13.
 - **Fire** (attack): Deals 8. Guard does not block this attack. You are **Crowded** (next round you draw 1 card fewer).
 - **All Hands** (attack): Deals 0, and 3 more for each member of the band still standing.
 - **Back on His Feet** (trick): The enemy heals 10 Health.
@@ -3294,7 +3294,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Cudgel, Chant, Wish You Ill. **Its attacks** deal more or less by: 0 from level 0, -1 from level 2, -2 from level 4, -6 from level 5, -9 from level 8, -10 from level 11, -11 from level 12. **Its Health** counts times 1 from level 0, 1.1 from level 1, 1.2 from level 2, 1.3 from level 3, 1 from level 5.
 
-- **Verse** (trick): **Wind-up**: next round the enemy plays **So Be It**. **Spoil** 10. The enemy gains 5 Guard.
+- **Verse** (trick): **Wind-up**: next round the enemy plays **So Be It**. **Spoil** 13. The enemy gains 5 Guard.
 - **So Be It** (attack): Deals 6. Then, for the rest of the fight, each of the enemy’s attacks deals 3 more damage. This is a counted card, which makes **Brimstone** and **Chant** stronger.
 - **Hymn** (attack): Deals 10. This is a counted card, which makes **Brimstone** and **Chant** stronger.
 
@@ -3382,7 +3382,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 - **One Knock** (trick): **Wind-up**: next round the enemy plays **It Comes**.
 - **It Comes** (attack): Deals 8.
-- **Three Knocks** (trick): **Wind-up**: next round the enemy plays **The Roof**. **Spoil** 12.
+- **Three Knocks** (trick): **Wind-up**: next round the enemy plays **The Roof**. **Spoil** 15.
 - **The Roof** (attack): Deals 22.
 
 **The change.** At 50% of its Health: it plays one card more a round. *It stops knocking and comes through the wall.*
@@ -3395,7 +3395,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Spoils.** *Slain:* It is quiet. The seam it guarded is yours to work.
 
-*In its place:* Bodiless. One knock: a light blow next round (8). Three knocks: the roof (a wind-up, Spoil 12, then 22). Without light you cannot count the knocks: in the dark its moves are hidden.
+*In its place:* Bodiless. One knock: a light blow next round (8). Three knocks: the roof (a wind-up, Spoil 15, then 22). Without light you cannot count the knocks: in the dark its moves are hidden.
 
 **Schools.** Draws on fear. Punishes fear, bleed and heavy. **Teaches:** Bodiless, and blows you can see coming and still cannot stop at the source.
 
@@ -3426,7 +3426,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Strike, Parry, Dirt in Your Face. **Its attacks** deal more or less by: -2 from level 0, -3 from level 2, -7 from level 5, -9 from level 8. **Its Health** counts times 0.7 from level 0, 0.8 from level 1, 0.9 from level 2, 1 from level 3.
 
-- **The Judgement** (attack): **Wind-up**: next round the enemy plays **The Judgement Falls**. **Spoil** 16. The enemy gains 4 Guard.
+- **The Judgement** (attack): **Wind-up**: next round the enemy plays **The Judgement Falls**. **Spoil** 20. The enemy gains 4 Guard.
 - **The Judgement Falls** (attack): Deals 20. **Backstab**: a **Shame** is added to your discard pile for this fight.
 - **Throw Down the Gauntlet** (attack): **Reads you**. Deals 8. If you do not attack this round, each of the enemy’s attacks deals 2 more damage for the rest of the fight.
 
@@ -3604,7 +3604,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Dirt in Your Face, Lock Shields, Strike. **Its attacks** deal more or less by: 4 from level 0, 3 from level 1, 2 from level 2, 1 from level 3, 0 from level 4, -4 from level 5, -3 from level 6, -4 from level 7, -7 from level 8, -8 from level 11, -9 from level 12. **Its Health** counts times 1.15 from level 0, 1.1 from level 1, 1.05 from level 2, 1 from level 3, 1.3 from level 5.
 
 - **Push of Pike** (attack): Deals 3, and 2 more for each member of the band still standing.
-- **The Pay Chest** (trick): **Wind-up**: next round the enemy plays **The Chest Is Opened**. **Spoil** 12.
+- **The Pay Chest** (trick): **Wind-up**: next round the enemy plays **The Chest Is Opened**. **Spoil** 15.
 - **The Chest Is Opened** (trick): For the rest of the fight, each of the enemy’s attacks deals 3 more damage.
 - **Push of Pike** (attack): Deal 7 2 times. Gain 5 Guard.
 
@@ -3656,7 +3656,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 - **Salute** (guard): **Wind-up**: next round the enemy plays **Cut**. The enemy gains 10 Guard.
 - **Cut** (attack): **Wind-up**: next round the enemy plays **The Sword Raised**. Deals 14.
-- **The Sword Raised** (attack): **Wind-up**: next round the enemy plays **Overhand of the Dead**. **Spoil** 10.
+- **The Sword Raised** (attack): **Wind-up**: next round the enemy plays **Overhand of the Dead**. **Spoil** 13.
 - **Overhand of the Dead** ◆ (attack): Deals 24.
 
 **The change.** At 50% of its Health: its attacks deal 3 more damage. *He remembers the war.*
@@ -3669,7 +3669,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Spoils.** *Slain:* He pays for every meeting at once: his sword, and what the hall held.
 
-*In its place:* The Dead, Armour 3. Three moves in an order that never changes: Salute (10 Guard, no attack), Cut (14), Overhand (a wind-up, Spoil 10, then 24). Learn it in the first fight and it is true in the last.
+*In its place:* The Dead, Armour 3. Three moves in an order that never changes: Salute (10 Guard, no attack), Cut (14), Overhand (a wind-up, Spoil 13, then 24). Learn it in the first fight and it is true in the last.
 
 **Schools.** Draws on oath and heavy. Punishes fear, bleed and quick. **Teaches:** A fight with no unknowns in it is still a fight.
 
@@ -3704,7 +3704,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Lock Shields, Strike, Dirt in Your Face. **Its attacks** deal more or less by: 4 from level 0, 3 from level 1, 2 from level 2, 1 from level 3, 0 from level 4, -3 from level 5, -4 from level 7, -7 from level 8, -8 from level 11, -9 from level 12. **Its Health** counts times 1 from level 0, 1.15 from level 5, 1.265 from level 8.
 
 - **Shield-Storm** (attack): The enemy gains 2 Guard for each member of the band still standing. Deals 2, and 2 more for each member still standing.
-- **Horn** (trick): **Wind-up**: next round the enemy plays **The Horn Is Answered**. **Spoil** 12.
+- **Horn** (trick): **Wind-up**: next round the enemy plays **The Horn Is Answered**. **Spoil** 15.
 - **The Horn Is Answered** (trick): The enemy heals 16 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.
 - **The Jarl’s Axe** (attack): Deals 13.
 
@@ -3792,7 +3792,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 - **The Crown’s Weight** (curse): 2 **Dread** are added to your discard pile for this fight.
 - **Tribute** (attack): If you have 10 coin or more, the enemy takes 10 coin from you and deals 2. If you have less, the enemy deals 9.
-- **The King Stirs** (trick): **Wind-up**: next round the enemy plays **The King Wakes**. **Spoil** 12.
+- **The King Stirs** (trick): **Wind-up**: next round the enemy plays **The King Wakes**. **Spoil** 15.
 - **The King Wakes** (trick): The first time the enemy plays this card in a fight, the enemy plays 1 more card each round for the rest of the fight. Each later time, each of the enemy’s attacks deals 2 more damage for the rest of the fight.
 - **Stone Hand** (attack): Deal 12, and 1 more for each 2 Health you are missing (up to 10 more).
 
@@ -3887,7 +3887,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Clap in Irons, Parry, Strew Caltrops. **Its attacks** deal more or less by: 1 from level 0, 2 from level 1, 3 from level 3, 2 from level 4, -3 from level 5, -4 from level 8, -5 from level 9, -4 from level 10, -5 from level 11, -6 from level 12. **Its Health** counts times 1 from level 0, 1.05 from level 1, 1.1 from level 2, 1.15 from level 3, 1 from level 5.
 
 - **Soften the Goods** (attack): Deals 8. You are **Weakened** next round.
-- **Close the Trap** (trick): **Wind-up**: next round the enemy plays **Take Alive**. **Spoil** 14. The enemy gains 5 Guard.
+- **Close the Trap** (trick): **Wind-up**: next round the enemy plays **Take Alive**. **Spoil** 18. The enemy gains 5 Guard.
 - **Take Alive** (attack): Deals 10. An **Irons** is added to your discard pile for this fight.
 
 **The change.** At 50% of its Health: its attacks deal 3 more damage. *He stops trying to keep you whole.*
@@ -3935,7 +3935,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Guard, Bristle, Strike. **Its attacks** deal more or less by: -1 from level 0, -2 from level 1, -4 from level 2, -5 from level 3, -13 from level 5, -20 from level 8. **Its Health** counts times 0.85 from level 0, 0.9 from level 1, 0.95 from level 2, 1 from level 3, 0.9 from level 8.
 
 - **Raise** (attack): **Wind-up**: next round the enemy plays **Higher**. Deals 2.
-- **Higher** (attack): **Wind-up**: next round the enemy plays **The Fall**. **Spoil** 16. Reaching the **Spoil** number also cancels this round’s attack. The enemy gains 3 Guard. Deals 2.
+- **Higher** (attack): **Wind-up**: next round the enemy plays **The Fall**. **Spoil** 20. Reaching the **Spoil** number also cancels this round’s attack. The enemy gains 3 Guard. Deals 2.
 - **The Fall** (attack): **Wind-up**: next round the enemy plays **Drag It Free**. Deals 26.
 - **Drag It Free** (trick): Your first attack next round deals 6 more damage. For the rest of the fight, each of the enemy’s attacks deals 2 more damage.
 
@@ -4074,7 +4074,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Strike, Parry, Dirt in Your Face. **Its attacks** deal more or less by: -2 from level 0, -1 from level 2, -7 from level 5, -9 from level 8. **Its Health** counts times 0.85 from level 0, 0.9 from level 1, 0.95 from level 2, 1 from level 3.
 
 - **First Lance** (attack): **Wind-up**: next round the enemy plays **Second Lance**. Deals 8.
-- **Second Lance** (attack): **Wind-up**: next round the enemy plays **Third Lance**. **Spoil** 10. The enemy gains 4 Guard. Deals 12.
+- **Second Lance** (attack): **Wind-up**: next round the enemy plays **Third Lance**. **Spoil** 13. The enemy gains 4 Guard. Deals 12.
 - **Third Lance** (attack): Deals 20. If you have no Guard left after this attack, you are **Weakened** next round.
 
 **The change.** At 50% of its Health: it plays one card more a round. *He throws the broken lance down and draws his sword.*
@@ -4178,7 +4178,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Lien, The Plate Goes Round, Call the Court. **Its attacks** deal more or less by: 2 from level 0, 1 from level 2, 0 from level 4, -4 from level 5, -11 from level 8.
 
 - **Interest** (attack): Deals 10, and 1 more for each round gone by.
-- **Foreclose** (trick): **Wind-up**: next round the enemy plays **Collected**. **Spoil** 12. The enemy takes 6 coin from you.
+- **Foreclose** (trick): **Wind-up**: next round the enemy plays **Collected**. **Spoil** 15. The enemy takes 6 coin from you.
 - **Collected** (attack): **Reads you**. Deals 8, and 6 more for each **Burden** in your hand (up to 18 more).
 - **Foreclose** (attack): Deal 10, and 1 more for each 4 coin you have (up to 16 more).
 
@@ -4225,7 +4225,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Cudgel, Parry, Dirt in Your Face. **Its attacks** deal more or less by: 0 from level 0, 1 from level 1, 2 from level 2, 3 from level 3, -6 from level 5, -7 from level 7, -8 from level 8, -9 from level 9, -8 from level 10, -9 from level 11, -10 from level 12.
 
-- **Heft the Axe** (guard): **Wind-up**: next round the enemy plays **The Fall of the Axe**. **Spoil** 14. The enemy gains 4 Guard.
+- **Heft the Axe** (guard): **Wind-up**: next round the enemy plays **The Fall of the Axe**. **Spoil** 18. The enemy gains 4 Guard.
 - **The Fall of the Axe** (attack): Deals 18. Then, for the rest of the fight, each of the enemy’s attacks deals 2 more damage.
 - **Wrench Free** (attack): Deals 8. Your first attack next round deals 5 more damage.
 - **Stone Hand** (attack): Deal 12, and 1 more for each 2 Health you are missing (up to 10 more).
@@ -4362,7 +4362,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Chill Touch, Knit, Wish You Ill. **Its attacks** deal more or less by: -2 from level 0, -1 from level 2, -5 from level 5, -9 from level 9.
 
 - **Lifts the Veil** (curse): Deals 5. A **Dread** is added to your discard pile for this fight. You are **Crowded** (next round you draw 1 card fewer).
-- **The Vow** (trick): **Wind-up**: next round the enemy plays **Till Death**. **Spoil** 14.
+- **The Vow** (trick): **Wind-up**: next round the enemy plays **Till Death**. **Spoil** 18.
 - **Till Death** (attack): Deals 16. A **Guilt** is added to your discard pile for this fight.
 
 **The change.** At 50% of its Health: Chill Touch joins its deck. *She has waited a week longer than anyone should.*
@@ -4724,7 +4724,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Through You, Call the Court, Wish You Ill. **Its attacks** deal more or less by: -2 from level 0, -3 from level 1, -4 from level 2, -5 from level 3, -8 from level 5, -11 from level 8. **Its Health** counts times 0.7 from level 0, 0.8 from level 1, 0.9 from level 2, 1 from level 3, 0.7 from level 5.
 
-- **The Reliquary Opens** (trick): **Wind-up**: next round the enemy plays **What Was Kept**. **Spoil** 14. The enemy gains 6 Guard.
+- **The Reliquary Opens** (trick): **Wind-up**: next round the enemy plays **What Was Kept**. **Spoil** 18. The enemy gains 6 Guard.
 - **What Was Kept** (attack): Deals 10. Guard does not block this attack. A **Grave-Rot** is added to your discard pile and stays in your deck for the rest of the run.
 - **Benediction of Bone** (curse): The enemy gains 8 Guard. The enemy heals 4 Health. You gain 1 **Hex**.
 - **Another Year** (guard): Gain 8 Guard. Heal 3 Health.
@@ -4966,7 +4966,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 - **Drowned Verse** (trick): **Wind-up**: next round the enemy plays **Second Verse**. Deals 7. This is a counted card, which makes **Brimstone** and **Chant** stronger.
 - **Second Verse** (trick): **Wind-up**: next round the enemy plays **Third Verse**. Deals 7. This is a counted card, which makes **Brimstone** and **Chant** stronger.
-- **Third Verse** (trick): **Wind-up**: next round the enemy plays **The Hymn Below**. **Spoil** 18. This is a counted card, which makes **Brimstone** and **Chant** stronger.
+- **Third Verse** (trick): **Wind-up**: next round the enemy plays **The Hymn Below**. **Spoil** 23. This is a counted card, which makes **Brimstone** and **Chant** stronger.
 - **The Hymn Below** ◆ (attack): Deals 0, and 6 more for each member of the band still standing.
 - **Another Year** (guard): Gain 8 Guard. Heal 3 Health.
 - **Unname** (curse): The enemy loses all Guard. The enemy gains 2 **Hex**.
@@ -5024,7 +5024,7 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Fade, Sap the Will, Call the Court. **Its attacks** deal more or less by: 1 from level 0, -1 from level 1, -2 from level 2, -4 from level 3, -8 from level 5, -11 from level 8.
 
 - **The Appointed Hour** ◆ (curse): At the end of the round 7 rounds after this one, you lose 30 Health. Guard does not block this loss.
-- **The Glass** (trick): **Wind-up**: next round the enemy plays **The Sand Runs**. **Spoil** 15. The enemy gains 6 Guard.
+- **The Glass** (trick): **Wind-up**: next round the enemy plays **The Sand Runs**. **Spoil** 19. The enemy gains 6 Guard.
 - **The Sand Runs** (curse): At the end of next round, you lose 10 Health. Guard does not block this loss.
 - **The Toll** (curse): At the end of the round 2 rounds after this one, the enemy loses 14 Health. Guard does not block this loss.
 
@@ -5120,7 +5120,7 @@ Every signature beside the card the player can take from it. 185 trophies: 30 un
 | The Toll-Men | **A Fourth Man**: The enemy heals 12 Health. For the rest of the fight, each of the enemy’s attacks deals 1 more damage. | **Whistle for Another** `t_whistle` | 0 | uncommon | If you lost no Health last round, next round you have 1 more Effort and draw 1 more card. | Gain 4 Guard. If you lost no Health last round, next round you have 1 more Effort and draw 1 more card. |
 | The Cutpurse and Her Brother | **Beg Your Pardon**: **Reads you**. Deals 3. If any card is still in your hand at the end of the round, the enemy takes 7 coin from you and you are **Crowded** (next round you draw 1 card fewer). | **Beg Your Pardon** `t_pardon` | 0 | rare | **Foul**. **Once in a fight**. Gain 4 coin. **Open**: gain 8 coin instead. Draw 1 card. | **Foul**. **Once in a fight**. Gain 6 coin. **Open**: gain 10 coin instead. Draw 2 cards. |
 | The Resurrection Men | **Sack and Rope**: The enemy gains 5 Guard. Deals 5. If you have no Guard left after this attack, you are **Winded** (next round you have 1 less Effort). | **Sack and Rope** `t_sackrope` | 2 | rare | **Once in a fight**. The enemy is **Stalled** this round. | **Once in a fight**. The enemy is **Stalled** this round. |
-| The Hedge-Witch | **Knot in the Hair**: **Wind-up**: next round the enemy plays **Knot in the Hair** again. **Spoil** 8. Reaching the **Spoil** number also cancels this round’s effect. An **Ill-Wished** is added to your discard pile for this fight. | **Knot in the Hair** ◆ `t_knot` | 1 | rare | **Held**. The enemy gains 3 **Hex**. **Unplayed**: the enemy gains 1 **Hex**. | **Held**. The enemy gains 4 **Hex**. **Unplayed**: the enemy gains 2 **Hex**. |
+| The Hedge-Witch | **Knot in the Hair**: **Wind-up**: next round the enemy plays **Knot in the Hair** again. **Spoil** 10. Reaching the **Spoil** number also cancels this round’s effect. An **Ill-Wished** is added to your discard pile for this fight. | **Knot in the Hair** ◆ `t_knot` | 1 | rare | **Held**. The enemy gains 3 **Hex**. **Unplayed**: the enemy gains 1 **Hex**. | **Held**. The enemy gains 4 **Hex**. **Unplayed**: the enemy gains 2 **Hex**. |
 | The Bailiff’s Men | **In the King’s Name**: Deals 16. If you have no Guard left after this attack, an **Irons** is added to your discard pile for this fight. | **Read the Warrant** `t_warrant` | 1 | uncommon | Gain 5 Guard. Your first attack next round deals 6 more damage. | Gain 8 Guard. Your first attack next round deals 8 more damage. |
 | The Lost Soldier | **Answer in Kind**: **Reads you**. Deals 5, and 2 more for each attack you make this round (up to 8 more). | **Answer in Kind** `t_answerkind` | 1 | uncommon | Deal 6. If the enemy shows an attack that deals 10 or more, deal 13 instead. | Deal 8. If the enemy shows an attack that deals 10 or more, deal 17 instead. |
 | The Drowned Man | **Hold You Under**: Deals 9. If you have no Guard left after this attack, you are **Winded** (next round you have 1 less Effort). | **Hold You Under** `t_holdunder` | 2 | uncommon | Deal 12. If your attacks have made the enemy lose Health this round, the enemy deals 6 less damage next round. | Deal 15. If your attacks have made the enemy lose Health this round, the enemy deals 8 less damage next round. |
@@ -5211,7 +5211,7 @@ Every signature beside the card the player can take from it. 185 trophies: 30 un
 | The Creditor | **Interest**: Deals 10, and 1 more for each round gone by. | **Interest** `t_interest` | 1 | rare | The enemy gains 1 **Hex**, and 1 more for each round gone by (up to 5 more). | The enemy gains 2 **Hex**, and 1 more for each round gone by (up to 6 more). |
 | The Creditor | **Collected**: **Reads you**. Deals 8, and 6 more for each **Burden** in your hand (up to 18 more). | **Foreclose** `t_foreclose` | 2 | legendary | Deal 10, and 1 more for each 4 coin you have (up to 16 more). | Deal 13, and 1 more for each 4 coin you have (up to 20 more). |
 | The Headsman | **The Fall of the Axe**: Deals 18. Then, for the rest of the fight, each of the enemy’s attacks deals 2 more damage. | **The Fall of the Axe** `t_hfall` | 3 | legendary | Deal 24. For the rest of the fight, your attacks deal 2 more damage. | Deal 30. For the rest of the fight, your attacks deal 2 more damage. |
-| The Headsman | **Heft the Axe**: **Wind-up**: next round the enemy plays **The Fall of the Axe**. **Spoil** 14. The enemy gains 4 Guard. | **Heft the Axe** `t_heft` | 1 | rare | Your next attack this round deals 8 more damage. Gain 4 Guard. | Your next attack this round deals 11 more damage. Gain 5 Guard. |
+| The Headsman | **Heft the Axe**: **Wind-up**: next round the enemy plays **The Fall of the Axe**. **Spoil** 18. The enemy gains 4 Guard. | **Heft the Axe** `t_heft` | 1 | rare | Your next attack this round deals 8 more damage. Gain 4 Guard. | Your next attack this round deals 11 more damage. Gain 5 Guard. |
 | The Witchfinder | **The Brand**: **Reads you**. Deals 7, and 4 more for each **Dread** in your hand (up to 12 more). | **Oslac’s Iron** `t_brand` | 1 | legendary | Deal 6. The enemy gains 2 **Hex** and 4 **Fear**. | Deal 8. The enemy gains 3 **Hex** and 5 **Fear**. |
 | The Witchfinder | **Put to the Question**: **Reads you**. A **Dread** is added to your discard pile for this fight. If you gain no Guard from your cards this round, a second **Dread** is added. | **Put to the Question** `t_question` | 1 | rare | The enemy gains 5 **Fear**. **Open**: the enemy gains another 5 **Fear**. | The enemy gains 7 **Fear**. **Open**: the enemy gains another 7 **Fear**. |
 | The Flagellants | **The Lash**: The enemy loses 6 Health. For the rest of the fight, each of the enemy’s attacks deals 2 more damage. | **The Lash** `t_lash` | 0 | rare | Lose 3 Health. Your attacks deal 3 more damage this round. | Lose 3 Health. Your attacks deal 4 more damage this round. |

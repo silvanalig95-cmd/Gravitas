@@ -139,7 +139,7 @@ function start(el, opts) {
   // then two stand in a row, on the widest sheet. That is measured once the sheet is drawn.
   const sideFit = rv => { const side = rv.querySelector('.opts.side'); if (side && !side.classList.contains('deep') && [...side.children].some(o => o.offsetHeight > 420)) { side.classList.add('deep'); side.style.setProperty('--n', Math.min(2, side.children.length)); } artFit(rv); };
   // Where what an event asks and gives needs the height, its painting gives way: first to a low band, then altogether.
-  const artFit = rv => { const s = rv.querySelector('.rv-sheet.painted, .rv-sheet.doors'), v = s && s.closest('.rv-veil'); if (!s) return; const c = getComputedStyle(v), room = v.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
+  const artFit = rv => { const j = rv.querySelector('.rv-sheet.joined.two'); if (j) { if (j.scrollHeight > j.clientHeight + 1) j.classList.add('tight'); if (j.scrollHeight > j.clientHeight + 1) j.classList.add('tighter'); if (j.classList.contains('still') && ui.join) j.scrollTop = ui.join.top || 0; } const s = rv.querySelector('.rv-sheet.painted, .rv-sheet.doors'), v = s && s.closest('.rv-veil'); if (!s) return; const c = getComputedStyle(v), room = v.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
     for (const k of ['low', 'none', 'none slim']) { if (Math.max(s.scrollHeight, s.offsetHeight) <= room + 1) return; s.classList.remove('low'); s.classList.add(...k.split(' ')); } };
   // what happened, as the rules report it (the `out` of a result), drawn with the same tiles
   function outTiles(out) { const worded = fx => tile(R.gives(S, { fx: [fx] })[0] || {}), l = (out || []).map(o => { const name = id => (X.CARDS[id] || { name: id }).name;
@@ -463,6 +463,11 @@ function start(el, opts) {
     return `<div class="door${art ? ' painted' : ''}${no ? ' shut' : ''}${o.foul ? ' foul' : ''}">${art}<div class="top">${art ? '' : e.who && A('figure', e.who) ? person(e.who, 84, 110) : '<span class="unk">?</span>'}<div><h4>${esc(e.name)}</h4><p class="fl">${esc(e.line || '')}</p></div></div>
       <div class="hold"><div class="t-label">Behind this door</div>${o.label ? `<div class="does">${esc(o.label)}</div>` : ''}${G.asks}${G.tiles ? `<div class="gives">${G.tiles}</div>` : told(o.hint || 'You gain nothing and lose nothing here.', { tips: false, cls: 'nil' })}</div>
       ${no ? `<p class="lack">${esc(no)}</p>` : ''}${K.btn('Open this door', { quiet: true, off: !!no, attrs: `data-do="door:${j}"` })}</div>`; }
+  // a part of the joined sheet that is answered: the same cards or pieces in the same places, no longer to be pressed
+  function settled(p) { const t = doc.createElement('template'); t.innerHTML = p.html; const put = (e, i) => e.classList.add(i === p.took ? 'took' : 'gone');
+    t.content.querySelectorAll('.cardpick').forEach((e, i) => { put(e, i); e.removeAttribute('data-do'); e.disabled = true; let l = e.querySelector('.t-label'); if (i === p.took) { if (!l) { l = doc.createElement('span'); l.className = 't-label'; e.append(l); } l.textContent = 'Taken'; } });
+    t.content.querySelectorAll('.gear').forEach((e, i) => { put(e, i); const b = e.querySelector('.btnrow button'); if (b) { b.removeAttribute('data-do'); b.disabled = true; b.classList.add('jtook'); if (i === p.took) b.textContent = 'Taken'; } });
+    const sub = t.content.querySelector('.jsub'); if (sub) sub.textContent = p.kind === 'cards' ? 'In your deck' : 'You carry it'; return t.innerHTML; }
   function modal() { const M = S.modal; if (!M) return '';
     if (M.kind === 'doors') { const ds = R.doorsOf(S), shut = !ds.some(d => !R.doorLack(S, d)), n = ds.length;
       return sheet('doors', `<div class="dhead"><div class="t-label">${esc(M.title)}</div><h3>${n === 3 ? 'Three doors' : n === 1 ? 'A door' : plural(n, 'door')}</h3><p class="text">${shut ? (n > 1 ? 'You cannot open any of these doors. You walk on.' : 'You cannot open this door. You walk on.') : n > 1 ? `You open 1 door, and what is behind it happens at once. The other ${n === 2 ? 'door stays' : `${n - 1} doors stay`} shut.` : 'If you open the door, what is behind it happens at once.'}${M.reveal ? (n > 1 ? ' You know what is behind each door.' : ' You know what is behind this door.') : ''}</p></div>
@@ -475,9 +480,14 @@ function start(el, opts) {
       const head = `<div class="ehead">${whoFig(art && !(R.choices(S).length > 1) ? null : M.who, M.foe)}<div><div class="t-label">${how}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outTiles(M.out)}</div></div>`, L = R.choices(S);
       // One sheet in place of two or three: the choices that follow at once (the spoils of a fight, what an event teaches, a piece of gear) stand under
       // what happened, cards and gear side by side. What you take joins what the result says; the sheet closes with the last answer (Run.answer).
-      if (L.length) { const one = N => N.kind === 'cards' ? N.cards.length === 1 : N.ids.length === 1, part = (N, q) => `<section class="jpart of-${N.kind}"><div class="jhead"><h4>${esc(N.title)}</h4></div>${N.text ? `<p class="text">${esc(N.text)}</p>` : ''}${N.out && N.out.length ? outTiles(N.out) : ''}<div class="t-label jsub">${N.kind === 'cards' ? cardsLabel(N) : gearLabel(N)}</div>${N.kind === 'cards' ? pickRow(N, `answer:${q}`, L.length > 1) : gearRow(N, `answer:${q}`)}</section>`;
+      // Where cards and gear stand on one sheet, it keeps its shape until both are answered: what you took is marked, what you did not take is dimmed (ui.join
+      // holds what was drawn, for as long as the sheet stands).
+      if (L.length) { const one = N => N.kind === 'cards' ? N.cards.length === 1 : N.ids.length === 1, part = (N, q, two) => `<section class="jpart of-${N.kind}"><div class="jhead"><h4>${esc(N.title)}</h4></div>${N.text ? `<p class="text">${esc(N.text)}</p>` : ''}${N.out && N.out.length ? outTiles(N.out) : ''}<div class="t-label jsub">${N.kind === 'cards' ? cardsLabel(N) : gearLabel(N)}</div>${N.kind === 'cards' ? pickRow(N, `answer:${q}`, L.length > 1 || two) : gearRow(N, `answer:${q}`)}</section>`;
+        const mark = [S.seed, S.stats && S.stats.fights, M.title, M.did || M.how || ''].join('|'); if (L.length > 1) ui.join = { mark, out: M.out, parts: L.map((N, q) => ({ kind: N.kind, html: part(N, q), took: null })) };
+        const J = L.length === 1 && ui.join && ui.join.mark === mark && ui.join.parts.some(p => p.kind === L[0].kind) ? ui.join : null;
+        if (J) return sheet('result joined two still', `<div class="ehead">${whoFig(M.who, M.foe)}<div><div class="t-label">${how}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outTiles(J.out)}</div></div><div class="jparts">${J.parts.map(p => p.kind === L[0].kind ? part(L[0], 0, true) : settled(p)).join('')}</div><div class="foot">${K.btn(L[0].kind === 'cards' ? 'Take no card' : one(L[0]) ? 'Leave the piece' : 'Leave the gear', { quiet: true, attrs: 'data-do="answer:none"' })}</div>`);
         const none = L.length > 1 ? 'Take none of it' : one(L[0]) ? 'Leave it' : L[0].kind === 'cards' ? 'Take none' : 'Leave them';
-        const one1 = art && L.length === 1; return sheet(`result joined${L.length > 1 ? ' two' : ''}${one1 ? ' painted' : ''}`, `${one1 ? art : ''}${head}<div class="jparts">${L.map(part).join('')}</div><div class="foot">${K.btn(none, { quiet: true, attrs: 'data-do="answer:none"' })}</div>`); }
+        const one1 = art && L.length === 1; return sheet(`result joined${L.length > 1 ? ' two' : ''}${one1 ? ' painted' : ''}`, `${one1 ? art : ''}${head}<div class="jparts">${L.map((N, q) => part(N, q)).join('')}</div><div class="foot">${K.btn(none, { quiet: true, attrs: 'data-do="answer:none"' })}</div>`); }
       return sheet('result' + (art ? ' painted' : ''), `${art}${head}
         <div class="foot">${K.btn(S.pending && !S.queue.length ? 'To the fight' : 'Go on', { attrs: 'data-do="next"' })}</div>`); }
     if (M.kind === 'cards') return sheet('cards', `<div class="t-label">${cardsLabel(M)}</div><h3>${esc(M.title)}</h3>${M.text ? `<p class="text">${esc(M.text)}</p>` : ''}${M.kept != null ? outTiles(M.out) : ''}
@@ -692,7 +702,7 @@ function start(el, opts) {
       case 'choose': R.choose(S, i); break;
       case 'next': R.next(S); break;
       case 'card': R.takeCard(S, i); break;
-      case 'answer': { const [q, j] = String(a).split(':'); if (q === 'none') { for (let n = R.choices(S).length; n; n--) R.answer(S, 0, null); } else R.answer(S, +q, +j); break; }   // a choice that stands under a result
+      case 'answer': { const [q, j] = String(a).split(':'); if (q === 'none') { for (let n = R.choices(S).length; n; n--) R.answer(S, 0, null); } else { const N = R.choices(S)[+q], kind = N && N.kind, sh = rv.querySelector('.rv-sheet.joined'); R.answer(S, +q, +j); const p = ui.join && kind && !R.choices(S).some(X => X.kind === kind) && ui.join.parts.find(p => p.kind === kind); if (p) { p.took = +j; ui.join.top = sh ? sh.scrollTop : 0; } } break; }   // a choice that stands under a result
       case 'gear': R.takeGear(S, i); break;
       case 'deckpick': R.pickCard(S, i); break;   // not 'pick': that word is the errand board's, above, and a second case of one name is never reached
       case 'buy': R.buy(S, i); break;

@@ -24,7 +24,7 @@ strike: { name: 'Strike', type: 'attack', cost: 1, tier: 0, school: 'common', te
 | `['guard', n]` `['keep']` `['guardNext', n]` | Guard now; Guard stays for the next round; Guard next round |
 | `['hex', n]` `['hexTimes', k]` `['hexNow']` | Hex ticks every round through Guard |
 | `['bleed', n]` `['bleedTimes', k]` `['bleedNow']` | Bleed is lost when the bleeder attacks, then halves |
-| `['fear', n]` `['weak', rounds]` `['stall']` `['spoil']` | Fear raises the point where it breaks; Weakened attacks lose 6; Stall skips its round; Spoil stops a wind-up |
+| `['fear', n]` `['weak', rounds]` `['stall']` `['spoil']` | Fear raises the point where it breaks; Weakened attacks lose 6; Stall skips its round; Spoil stops a wind-up. An enemy card's own number (`spoil: n`) is the one at level 0; it is 1 higher for every 2 levels of the enemy (`RULES.spoilEvery`, `Fight.spoilAt`) |
 | `['cut', n]` `['cutNext', n]` `['cutFight', n]` | The enemy's attacks lose n: this round, next round, for the fight |
 | `['edge', n]` `['once', n]` `['onceNext', n]` `['guardOnce', n]` | All your attacks this round +n; your next attack +n; first attack next round +n; next guard card +n |
 | `['heal', n]` `['pay', n]` `['coin', n]` `['nerve', n]` | Heal; lose Body; coin; Nerve |
