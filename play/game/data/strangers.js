@@ -76,6 +76,8 @@ const STRANGERS = [
     O('Let her come', 'Costs no **coin**\nThe Hungry Child joins you as a **follower**', 0, { need: { room: true }, fx: [['follower', 'hungry-child']] })),
   X('chained-man', 'Chained Man', 'm', 'flagellant', 'He walks in irons he forged himself. He will tell you why, if you let him.',
     O('Carry his chain a mile', 'Costs no **coin**\n**Health** [-7]\n**Maximum Health** [+3]\n**Health** [+3]', 0, { need: { body: 7 }, fx: [['body', -7], ['max', 3]] })),
+  X('limner', 'Limner', 'w', 'herbwife', 'She paints over what other hands have painted, and signs neither.',
+    O('A card, painted over', '1 card of your choice becomes a **special edition**\n> It plays the same', 7, { fx: [['edition', { n: 1 }]] })),
   X('bee-wife', 'Bee-Wife', 'w', 'herbwife', 'Honey for the cut, wax for the boot, and a sting for the price.',
     O('Honey on the cut', '**Health** [+9]', 4, { fx: [['heal', 9]] }), { w: 1.5 }),
 ];

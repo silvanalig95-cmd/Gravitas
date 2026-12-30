@@ -24115,6 +24115,21 @@
    }
   },
   {
+   "id": "figure/stranger-limner",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Limner",
+   "facts": {
+    "line": "She paints over what other hands have painted, and signs neither.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "A card, painted over: 1 card of your choice becomes a special edition / > It plays the same",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
    "id": "figure/stranger-bee-wife",
    "class": "person",
    "group": "strangers",

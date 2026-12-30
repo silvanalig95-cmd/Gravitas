@@ -63,8 +63,8 @@ function start(el, opts) {
   const pic = (cls, kind, id, cap, tip, tag) => `<span class="tl p ${cls}"${K.tip(tip)}><span class="kt">${K.tile(kind, id, { size: 54 })}${tag ? `<i class="tg">${tag}</i>` : ''}</span><span class="cap">${esc(cap)}</span></span>`;
   const box = (cls, inner, cap, tip, tag) => `<span class="tl ${cls}"${K.tip(tip)}><span class="sq">${inner}${tag ? `<i class="tg">${tag}</i>` : ''}</span>${cap ? `<span class="cap">${cap}</span>` : ''}</span>`;
   const gearSpec = id => { const G = D.gear[id] || {}, c = cardsOf(G)[0]; return Object.assign({ rvGear: id }, c ? { card: c } : null); };
-  const cardTile = (id, up, o) => { o = o || {}; if (!X.CARDS[id]) return ''; const ref = { id, up: !!up }, C = X.def(ref);
-    return `<span class="tl c${o.bad ? ' bad' : ''}${o.dim ? ' dim' : ''}"${K.tip({ card: id, up: !!up, t: o.t })}><span class="cd">${K.card(ref, S, { tips: false })}${o.n > 1 ? `<i class="tg n">×${o.n}</i>` : ''}${o.tag ? `<i class="tg">${o.tag}</i>` : ''}</span><span class="cap">${esc(C.name)}</span></span>`; };
+  const cardTile = (id, up, o) => { o = o || {}; if (!X.CARDS[id]) return ''; const ref = { id, up: !!up, ed: o.ed || undefined }, C = X.def(ref);
+    return `<span class="tl c${o.bad ? ' bad' : ''}${o.dim ? ' dim' : ''}"${K.tip({ card: id, up: !!up, ed: o.ed || undefined, t: o.t })}><span class="cd">${K.card(ref, S, { tips: false })}${o.n > 1 ? `<i class="tg n">×${o.n}</i>` : ''}${o.tag ? `<i class="tg">${o.tag}</i>` : ''}</span><span class="cap">${esc(C.name)}</span></span>`; };
   // a card face down: its rarity is told by its colour, its name is not
   const backTile = (tier, cap, text) => `<span class="tl c back r${tier == null ? 'x' : tier}"${K.tip({ h: cap, k: 'Not shown until you take it', t: text })}><span class="cd">${K.back({ scale: .25 })}</span><span class="cap">${esc(cap)}</span></span>`;
   const gearTile = (id, o) => { o = o || {}; const G = D.gear[id]; return G ? pic(`g r${G.tier || 0}${o.dim ? ' dim' : ''}`, 'gear', id, G.name, gearSpec(id), o.tag) : ''; };
@@ -85,7 +85,7 @@ function start(el, opts) {
       case 'nerve': return val('nerve', 'k-nerve', it.full ? 'All' : sg(n), 'Nerve', 'nerve');
       case 'nerveMax': return val('nerve', 'k-nerve', sg(n), 'Maximum Nerve', 'nerve');
       case 'attr': return val(it.id, 'k-attr', sg(n), esc(attrName(it.id)), it.id);
-      case 'card': return it.id ? cardTile(it.id, it.up) : backTile(it.tier, `${K.RARITY[it.tier || 0]} card`, it.text);
+      case 'card': return it.id ? cardTile(it.id, it.up, { ed: it.ed }) : backTile(it.tier, `${K.RARITY[it.tier || 0]} card`, it.text);
       case 'burden': return it.id ? cardTile(it.id, false, { n, bad: true }) : box('i bad', ic('burden'), esc(plural(n, 'Burden')), { h: plural(n, 'Burden'), t: it.text, words: gl('burden') ? ['burden'] : undefined });
       case 'cards': { const body = it.ids ? it.ids.map((id, j) => cardTile(id, it.ups && it.ups[j])).join('') : it.tiers ? it.tiers.map(t => backTile(t, `${K.RARITY[t]} card`, it.text)).join('') : Array.from({ length: n }, () => backTile(null, it.type ? `${it.type} card` : 'A card', it.text)).join('');
         return group(n > 1 ? `Choose 1 of ${n} cards` : 'A card on offer', body, 'pickof', { h: n > 1 ? `Choose 1 of ${n} cards` : 'A card on offer', t: it.text }); }
@@ -98,8 +98,9 @@ function start(el, opts) {
       case 'trait': return it.id ? traitTile(it.id) : sign('trait', 'A trait');
       case 'untrait': return traitTile(it.id, { tag: 'Lost', dim: true, t: it.text });
       case 'remove': return sign('remove', `Remove ${it.burden === 'only' ? plural(n, 'Burden') : plural(n, 'card')}`, 'good');
-      case 'upgrade': return sign('upgrade', `Upgrade ${plural(n, 'card')}`, 'good');
+      case 'upgrade': return sign('upgrade', `Upgrade ${plural(n, 'card')}`, 'good') + (it.ed ? sign('card', `Special edition: ${root.Editions.LIST[it.ed].name}`, 'good') : '');
       case 'hold': return sign('held', 'Make 1 card Held', 'good');
+      case 'edition': return sign('card', 'A special edition', 'good');
       case 'mend': { const name = it.id === 'any' ? 'Burden' : (X.CARDS[it.id] || { name: it.id }).name; return sign('mend', n === 'all' ? `Every ${name}` : `${n} ${name}${n === 1 ? '' : 's'}`, 'good', 'Removed'); }
       case 'schools': return sign('s-any', 'A new school');
       case 'school': return it.id ? schoolTile(it.id, it.text) : sign('s-any', 'A new school');
@@ -146,11 +147,12 @@ function start(el, opts) {
       switch (o.k) {
         case 'coin': case 'body': case 'max': case 'nerve': case 'nerveMax': return o.n ? worded([o.k, o.n]) : '';
         case 'attr': return o.n ? worded(['attr', o.id, o.n]) : '';
-        case 'card': return cardTile(o.id, o.up, { tag: 'Added' });
+        case 'card': return cardTile(o.id, o.up, { tag: 'Added', ed: o.ed });
         case 'burden': return cardTile(o.id, false, { n: o.n, bad: true, tag: 'Added' });
         case 'mended': case 'lost': return cardTile(o.id, o.up, { tag: 'Removed', dim: true, t: `${name(o.id)} is removed from your deck.` });
         case 'left': return D.followers[o.id] ? followerTile(o.id, { tag: 'Left you', dim: true }) : cardTile(o.id, o.up, { tag: 'Left here', dim: true, t: `${name(o.id)} is no longer in your deck.` });
-        case 'upgraded': return cardTile(o.id, true, { tag: 'Upgraded' });
+        case 'upgraded': return cardTile(o.id, true, { tag: 'Upgraded', ed: o.ed });
+        case 'edition': { const E = root.Editions.LIST[o.ed]; return cardTile(o.id, o.up, { tag: 'Special', ed: o.ed, t: `${o.blow ? `${name(o.id)} dealt the last blow. It` : name(o.id)} is a special edition from now on (${E.name}). It plays the same.` }); }
         case 'held': return cardTile(o.id, o.up, { tag: 'Held', t: `${name(o.id)} is Held from now on.` });
         case 'gear': return gearTile(o.id);
         case 'dropped': return gearTile(o.id, { tag: 'Put down', dim: true });
@@ -504,9 +506,9 @@ function start(el, opts) {
       <div class="foot">${K.btn('Take none', { quiet: true, attrs: 'data-do="card:none"' })}</div>`);
     if (M.kind === 'gear') return sheet('gearpick', `<div class="t-label">${gearLabel(M)}</div><h3>${esc(M.title)}</h3>
       ${gearRow(M, 'gear')}<div class="foot">${K.btn(M.ids.length > 1 ? 'Leave them' : 'Leave it', { quiet: true, attrs: 'data-do="gear:none"' })}</div>`);
-    if (M.kind === 'deck') { const why = { upgrade: ['Upgrade 1 card', 'Choose 1 card. It is upgraded for the rest of the run.'], remove: ['Remove 1 card', 'Choose 1 card. It is removed from your deck for the rest of the run.'], hold: ['Make 1 card Held', 'Choose 1 card. A Held card stays in your hand until you play it.'], fare: ['The fare', 'Choose 1 card. The ferryman keeps it for the rest of the run.'], leave: ['Leave 1 card behind', 'Choose 1 card. It stays here for the rest of the run.'] }[M.why] || ['Choose a card', ''];
+    if (M.kind === 'deck') { const why = { upgrade: ['Upgrade 1 card', 'Choose 1 card. It is upgraded for the rest of the run.'], remove: ['Remove 1 card', 'Choose 1 card. It is removed from your deck for the rest of the run.'], hold: ['Make 1 card Held', 'Choose 1 card. A Held card stays in your hand until you play it.'], fare: ['The fare', 'Choose 1 card. The ferryman keeps it for the rest of the run.'], leave: ['Leave 1 card behind', 'Choose 1 card. It stays here for the rest of the run.'], edition: ['A special edition', 'Choose 1 card. It looks like this for the rest of the run, and plays the same.'] }[M.why] || ['Choose a card', ''];
       const list = S.me.deck.map((c, i) => [c, i]).filter(([c]) => R.eligible(S, c));
-      return sheet('deckpick', `<div class="t-label">${esc(why[1])}</div><h3>${esc(M.title || why[0])}</h3><div class="grid">${list.map(([c, i]) => `<button type="button" class="cardpick" data-do="deckpick:${i}">${K.card(M.why === 'upgrade' ? { id: c.id, up: true } : c, S)}</button>`).join('')}</div>
+      return sheet('deckpick', `<div class="t-label">${esc(why[1])}</div><h3>${esc(M.title || why[0])}</h3><div class="grid">${list.map(([c, i]) => `<button type="button" class="cardpick" data-do="deckpick:${i}">${K.card(M.why === 'upgrade' ? { id: c.id, up: true, ed: M.ed || c.ed } : M.why === 'edition' ? { id: c.id, up: c.up, ed: root.Editions.own(S, c, i) } : c, S)}</button>`).join('')}</div>
         <div class="foot">${M.must ? '' : K.btn('None of them', { quiet: true, attrs: 'data-do="deckpick:none"' })}</div>`); }
     if (M.kind === 'town') return townSheet(M);
     if (M.kind === 'shop') { const off = R.offersOf(S);
@@ -551,7 +553,7 @@ function start(el, opts) {
   const favourPrice = o => { const f = S.map && R.favourOf(S, S.modal && S.modal.town ? S.modal.town.site : S.map.at); return `<b class="term${o.price > o.usual ? ' bad' : ' good'}"${o.why ? K.tip({ h: 'This price', k: 'Price', t: o.why.split('\n').concat(f && (f.good || f.bad) ? [f.now] : []) }) : f ? K.tip(favourTip(f)) : ''}>${o.price}</b>`; };
   let keeperLine = () => '';   // what a keeper is like and what they take: the block KEEPERS below
   function offer(o, j) { const price = o.fare ? esc(o.fare) : o.price ? `${ic('coin', 'k-coin')} ${o.usual ? `<s>${o.usual}</s> ${favourPrice(o)}` : `<b>${o.price}</b>`} coin` : 'No cost', buy = label => `<div class="buy"><span class="price">${price}</span>${K.btn(label, { quiet: true, off: !!o.off, attrs: `data-do="buy:${j}"` })}${o.off ? `<em>${esc(o.off)}</em>` : ''}</div>`;
-    if (o.ware === 'card') return `<div class="wcard${o.off ? ' off' : ''}">${K.card({ id: o.id, up: o.up }, S)}${buy('Buy')}</div>`;
+    if (o.ware === 'card') return `<div class="wcard${o.off ? ' off' : ''}">${K.card({ id: o.id, up: o.up, ed: o.ed }, S)}${buy('Buy')}</div>`;
     if (o.ware === 'gear') return `<div class="offer ware${o.off ? ' off' : ''}">${gearCard(o.id, '')}${buy('Buy')}</div>`;
     const G = givesOf(o);
     const once = o.perVisit && !o.taken ? `<span class="once"${K.tip({ h: 'Once per visit', t: 'You can take this offer once on each visit.' })}>Once per visit</span>` : '';

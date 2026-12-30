@@ -199,7 +199,7 @@ function attach(E) {
       if (!o.off) o.off = (pay && pay.off) || (promised(r) ? promiseFull(S) : null) || wearIdle(S, r);
       return o; }); }
   function buy(S, j) { const X = S.modal; if (!X || X.kind !== 'shop' || !open(S)) return buy0(S, j); const o = offersOf(S)[j], raw = X.offers[j]; if (!o || o.off) return false; const kp = seller(X, raw), pay = raw.pay && !E.law(S).fare ? raw.pay : null, who = kp ? kp.id : X.service;
-    if (pay && (pay.k === 'trophy' || pay.k === 'card')) { const fx = o.ware === 'card' ? [['card', o.id]] : o.ware === 'gear' ? [['gear', o.id]] : o.fx || []; payDeck(S, X, pay, o, payTitle(pay), fx.concat(raw.risk || [], [['law', 'kpaid', j]])); return true; }
+    if (pay && (pay.k === 'trophy' || pay.k === 'card')) { const fx = o.ware === 'card' ? [['card', o.id, o.ed ? { ed: o.ed } : undefined]] : o.ware === 'gear' ? [['gear', o.id]] : o.fx || []; payDeck(S, X, pay, o, payTitle(pay), fx.concat(raw.risk || [], [['law', 'kpaid', j]])); return true; }
     if (!buy0(S, j)) return false; if (S.over) return true;
     if (pay && pay.k === 'news') spendNews(S); if (pay && pay.k === 'debt') E.apply(S, [['burden', 'debt', 1]], S.note); if (pay && pay.k === 'load' && api.landHook) api.landHook.pay.take(S, pay.type); if (raw.risk) E.apply(S, raw.risk, S.note);
     if (kp && o.price > 0 && kept(S).paid[keyOf(X, kp)] == null) keep(S).paid[keyOf(X, kp)] = today(S);

@@ -660,7 +660,7 @@ function mount(el, S, opts) {
     return `<div class="gv-ask" style="left:${Math.round(L.W / 2 - 190)}px;top:${L.htop - 102}px"><b>Choose ${plural(A.n, 'card')} to discard</b><span class="t-label">${k} of ${A.n}</span>${K.btn('Discard', { attrs: 'data-do="choose"', off: k !== A.n })}</div>`; }
 
   // ------------------------------------------------------------------------------------------------ sheets over the fight
-  const grouped = list => { const m = new Map(); for (const c of list) { const k = c.id + (c.up ? '+' : ''); if (!m.has(k)) m.set(k, { c: { id: c.id, up: c.up }, n: 0 }); m.get(k).n++; }
+  const grouped = list => { const m = new Map(); for (const c of list) { const k = c.id + (c.up ? '+' : '') + (c.ed || ''); if (!m.has(k)) m.set(k, { c: { id: c.id, up: c.up, ed: c.ed }, n: 0 }); m.get(k).n++; }
     return [...m.values()].sort((a, b) => ORDER.indexOf(X.def(a.c).type) - ORDER.indexOf(X.def(b.c).type) || X.def(a.c).name.localeCompare(X.def(b.c).name)); };
   const grid = (list, side) => list.length ? `<div class="kit-grid">${grouped(list).map(g => K.card(g.c, S, { side, tag: g.n > 1 ? { html: '×' + g.n, cls: 'count' } : null })).join('')}</div>` : '<div class="empty">No cards here.</div>';
   function overHtml() { const F = S.fight, f = F.foe, D = X.FOES[f.id] || {}, w = `width:${Math.min(L.W - 120, 6 * CW + 5 * 14 + 70)}px`;
@@ -863,7 +863,7 @@ function mount(el, S, opts) {
     if (F.ask) { if (pal) return; if (!mayPick(uid)) return; const i = st.sel.indexOf(uid); if (i >= 0) st.sel.splice(i, 1); else { if (st.sel.length >= F.ask.n) st.sel.shift(); st.sel.push(uid); } qa('.slot').forEach(n => n.classList.toggle('sel', st.sel.includes(+n.dataset.uid))); swap('.gv-ask', askHtml()); return; }
     const slot = pal ? pal.slot : slotOf(uid); if (!pal && X.refusal(S, c)) return refuse(uid);
     const Kd = X.def(c), cost = pal ? 0 : X.cost(S, c), cw = slot && slot.firstElementChild, r0 = cw ? rect(cw) : null, V0 = snap(), cut0 = F.turn.cut || 0, ncut0 = F.nx.cut || 0, shown0 = foeNow(), hid = hidden();
-    wouldOff(); if (pal) X.friendPlay(S, pal.i); else X.play(S, uid); const ev = S.fight.ev.slice(), lit = S.fight.litany; st.played.push({ id: c.id, up: c.up }); note(ev);
+    wouldOff(); if (pal) X.friendPlay(S, pal.i); else X.play(S, uid); const ev = S.fight.ev.slice(), lit = S.fight.litany; st.played.push({ id: c.id, up: c.up, ed: c.ed }); note(ev);
     if (!S.fight.done) { const T = S.fight.turn, N = S.fight.nx; if ((T.cut || 0) > cut0) st.cuts.push({ name: Kd.name, n: T.cut - cut0 }); if ((N.cut || 0) > ncut0) st.cutsNext.push({ name: Kd.name, n: N.cut - ncut0 }); }
     if (st.fast || !cw) return render();
     hear({ t: 'play' }); flow(async R => { V = V0; V.me.effort = Math.max(0, V.me.effort - cost); V.hand = V.hand.filter(u => u !== uid); swap('.gv-effort', effortHtml());

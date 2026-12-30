@@ -7,6 +7,7 @@
 'use strict';
 const Fight = typeof module !== 'undefined' && module.exports ? require('./fight.js') : root.Fight;
 const { rand, pick, shuffle } = Fight;
+const Editions = typeof module !== 'undefined' && module.exports ? require('./editions.js') : root.Editions;   // EDITIONS (added line): the rare look of a card. It changes nothing about how a card plays
 
 const ATTRS = { might: 'Might', finesse: 'Finesse', wits: 'Wits', will: 'Will', presence: 'Presence' };
 const SLOTS = { hand: 'Hand', off: 'Off hand', body: 'Worn', feet: 'Feet', charm: 'Charm', pack: 'Pack' };   // the key `body` is the slot for what is worn; nothing to do with Health
@@ -60,7 +61,8 @@ const fullOf = (S, id) => { const K = Fight.CARDS[id]; return !!K && K.most != n
 const RIVAL = { oath: 'foul', foul: 'oath' }, holds = (S, t) => S.me.schools.includes(t) || S.me.deck.some(c => (Fight.def(c).traits || []).includes(t));
 const undoes = (S, t) => !!RIVAL[t] && !holds(S, t) && holds(S, RIVAL[t]), clashes = (S, K) => (K.traits || []).some(t => undoes(S, t)), openSchools = S => Object.keys(D.schools).filter(id => !S.me.schools.includes(id) && !D.schools[id].closed && !undoes(S, id));
 const PAIR = 3;   // how much more often a card of both your schools comes up: there are few of each pair, and most runs should see one
-function drawCards(S, o) { o = o || {}; if (S.g && ALSO.draw) { const l = ALSO.draw(S, o); if (l) return l; }   // the Gauntlet has a draft of its own (draft.js)
+function drawCards(S, o) { return Editions.dress(S, drawPlain(S, o)); }
+function drawPlain(S, o) { o = o || {}; if (S.g && ALSO.draw) { const l = ALSO.draw(S, o); if (l) return l; }   // the Gauntlet has a draft of its own (draft.js)
   const [lo, hi] = o.tier || [0, 2], C = Fight.CARDS, odds = ODDS[band(S)], lift = o.lift || 0;
   const ids = Object.keys(C).filter(id => { const K = C[id]; return K.type !== 'burden' && !K.bound && !K.enemy && K.tier >= lo && K.tier <= hi && inSchool(S, K, o.school) && !clashes(S, K) && (!o.type || K.type === o.type) && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)) && !fullOf(S, id); });
   return drawN(S, ids, o.n || 3, id => Math.max(.5, odds[Math.min(4, C[id].tier + lift)] || 0) * (C[id].schools ? PAIR : C[id].school === 'common' ? .6 : 1)).map(id => ({ id })); }
@@ -88,10 +90,11 @@ function apply(S, fx, out) { const m = S.me; out = out || [];
       case 'nerve': { const was = m.nerve; m.nerve = Math.max(0, Math.min(m.nerveMax, m.nerve + a)); out.push({ k: 'nerve', n: m.nerve - was }); break; }
       case 'nerveMax': m.nerve0 += a; refresh(S); if (a > 0) m.nerve = Math.min(m.nerveMax, m.nerve + a); out.push({ k: 'nerveMax', n: a }); break;
       case 'attr': m.attr[a] = Math.max(0, (m.attr[a] || 0) + b); refresh(S); out.push({ k: 'attr', id: a, n: b }); if (b < 0) coRoom(S, out); break;   // less Presence is less room for followers
-      case 'card': if (Fight.CARDS[a]) { m.deck.push(b && b.up ? { id: a, up: true } : { id: a }); S.stats.cards++; out.push({ k: 'card', id: a, up: !!(b && b.up) }); } break;
-      case 'cards': { const cards = a && a.ids ? a.ids.filter(id => Fight.CARDS[id]).map(id => ({ id })) : drawCards(S, a); if (cards.length) push(S, { kind: 'cards', title: (a && a.title) || 'Something learned', cards }); break; }
+      case 'card': if (Fight.CARDS[a]) { m.deck.push(Object.assign({ id: a }, b && b.up ? { up: true } : null, b && b.ed ? { ed: b.ed } : null)); S.stats.cards++; out.push(Object.assign({ k: 'card', id: a, up: !!(b && b.up) }, b && b.ed ? { ed: b.ed } : null)); } break;
+      case 'cards': { const cards = a && a.ids ? Editions.dress(S, a.ids.filter(id => Fight.CARDS[id]).map(id => ({ id }))) : drawCards(S, a); if (cards.length) push(S, { kind: 'cards', title: (a && a.title) || 'Something learned', cards }); break; }
       case 'remove': push(S, { kind: 'deck', why: 'remove', n: (a && a.n) || 1, burden: a ? a.burden || false : false, type: a && a.type, then: (a && a.then) || undefined }); break;
-      case 'upgrade': if (a && a.random) { for (const c of shuffle(S, m.deck.filter(c => upgradable(c) && (!a.type || Fight.def(c).type === a.type))).slice(0, a.n || 1)) { c.up = true; out.push({ k: 'upgraded', id: c.id }); } } else push(S, { kind: 'deck', why: 'upgrade', n: (a && a.n) || 1, type: a && a.type }); break;
+      case 'upgrade': if (a && a.random) { for (const c of shuffle(S, m.deck.filter(c => upgradable(c) && (!a.type || Fight.def(c).type === a.type))).slice(0, a.n || 1)) { c.up = true; if (a.ed) c.ed = a.ed; out.push(Object.assign({ k: 'upgraded', id: c.id }, c.ed ? { ed: c.ed } : null)); } } else push(S, Object.assign({ kind: 'deck', why: 'upgrade', n: (a && a.n) || 1, type: a && a.type }, a && a.ed ? { ed: a.ed } : null)); break;   // `ed`: the upgraded card becomes this edition
+      case 'edition': push(S, { kind: 'deck', why: 'edition', n: (a && a.n) || 1 }); break;   // a special edition for a card of your choice
       case 'hold': push(S, { kind: 'deck', why: 'hold', n: 1 }); break;
       case 'burden': if (Fight.CARDS[a]) { if (a === 'dread' && (S.carry.noDread || coNoDread(S))) break; for (let i = 0; i < (b || 1); i++) m.deck.push({ id: a }); out.push({ k: 'burden', id: a, n: b || 1 }); coBurden(S, a, out); } break;
       case 'mend': mend(S, a, b, out); break;
@@ -212,7 +215,7 @@ const CARRY = { noGate: 'The next enemy that bars your way lets you pass.', gate
 const carryWords = (S, id) => CARRY[id];
 function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id => (Fight.CARDS[id] || { name: id }).name, An = w => (/^[aeiou]/i.test(w) ? 'An ' : 'A ') + w, an = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w, rar = t => RARITY[Math.max(0, Math.min(4, t || 0))];
   const span = t => !t ? 'Common to Rare' : t[0] === t[1] ? rar(t[0]) : `${rar(t[0])} to ${rar(t[1])}`, it = (k, text, more) => Object.assign({ k, text }, more);
-  if (!o) return []; if (o.ware === 'card') return [it('card', `${cn(o.id)} joins your deck.`, { id: o.id, up: !!o.up })]; if (o.ware === 'gear') return read([['gear', o.id]]);
+  if (!o) return []; if (o.ware === 'card') return [it('card', `${cn(o.id)} joins your deck.`, { id: o.id, up: !!o.up, ed: o.ed })]; if (o.ware === 'gear') return read([['gear', o.id]]);
   function read(fx) { const l = [];
     for (const e of fx || []) { const [k, a, b, c, d] = e;
       switch (k) {
@@ -222,13 +225,14 @@ function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id 
         case 'nerve': if (a) l.push(a >= 9 ? it(k, 'All your Nerve is restored.', { n: a, full: true }) : a > 0 ? it(k, `You regain ${a} Nerve.`, { n: a }) : it(k, `You lose ${-a} Nerve.`, { n: a, bad: true })); break;
         case 'nerveMax': if (a) l.push(a > 0 ? it(k, `Your maximum Nerve rises by ${a}.`, { n: a }) : it(k, `Your maximum Nerve falls by ${-a}.`, { n: a, bad: true })); break;
         case 'attr': if (b) l.push(it(k, `Your ${ATTRS[a] || a} ${b > 0 ? 'rises' : 'falls'} by ${Math.abs(b)}.`, Object.assign({ id: a, n: b }, b < 0 ? { bad: true } : null))); break;
-        case 'card': { const K = Fight.CARDS[a]; if (K) l.push(veil ? it(k, `${An(rar(K.tier))} card joins your deck.`, { tier: K.tier || 0 }) : it(k, `${K.name} joins your deck.`, { id: a, up: !!(b && b.up) })); break; }
+        case 'card': { const K = Fight.CARDS[a]; if (K) l.push(veil ? it(k, `${An(rar(K.tier))} card joins your deck.`, { tier: K.tier || 0 }) : it(k, `${K.name} joins your deck.`, { id: a, up: !!(b && b.up), ed: b && b.ed })); break; }
         case 'cards': { const ids = a && a.ids ? a.ids.filter(id => Fight.CARDS[id]) : null, n = ids ? ids.length : (a && a.n) || 3, type = a && a.type ? a.type + ' ' : ''; if (!n) break;
           if (ids && veil) l.push(it(k, n > 1 ? `You are offered ${n} cards. You may add 1 of them to your deck.` : 'You are offered 1 card. You may add it to your deck.', { n, tiers: ids.map(id => Fight.CARDS[id].tier || 0) }));
           else if (ids) l.push(it(k, n > 1 ? `You may add 1 of these ${n} cards to your deck.` : 'You may add this card to your deck.', { n, ids }));
           else l.push(it(k, n > 1 ? `You are offered ${n} ${type}cards (${span(a && a.tier)}). You may add 1 of them to your deck.` : `You are offered 1 ${type}card (${span(a && a.tier)}). You may add it to your deck.`, { n, tier: (a && a.tier) || [0, 2], type: (a && a.type) || null })); break; }
         case 'remove': { const n = (a && a.n) || 1, what = a && a.burden === 'only' ? plural(n, 'Burden') : `${n} ${a && a.type ? a.type + ' ' : ''}card${n === 1 ? '' : 's'}`; l.push(it(k, `Choose ${what} in your deck. ${n === 1 ? 'It is' : 'They are'} removed for the rest of the run.`, { n, burden: a ? a.burden || false : false, type: (a && a.type) || null })); break; }
-        case 'upgrade': { const n = (a && a.n) || 1, type = a && a.type ? a.type + ' ' : ''; l.push(it(k, a && a.random ? `${n} of your ${type}cards, chosen at random, ${n === 1 ? 'is' : 'are'} upgraded.` : `Choose ${n} of your ${type}cards. ${n === 1 ? 'It is' : 'They are'} upgraded.`, { n, type: (a && a.type) || null, random: !!(a && a.random) })); break; }
+        case 'upgrade': { const n = (a && a.n) || 1, type = a && a.type ? a.type + ' ' : ''; l.push(it(k, a && a.random ? `${n} of your ${type}cards, chosen at random, ${n === 1 ? 'is' : 'are'} upgraded.` : `Choose ${n} of your ${type}cards. ${n === 1 ? 'It is' : 'They are'} upgraded${a && a.ed ? `, and ${n === 1 ? 'becomes a special edition' : 'become special editions'}: ${Editions.LIST[a.ed].name}. ${n === 1 ? 'It plays' : 'They play'} the same as without that look` : ''}.`, { n, type: (a && a.type) || null, random: !!(a && a.random), ed: a && a.ed })); break; }
+        case 'edition': l.push(it(k, 'Choose 1 of your cards. It becomes a special edition: it looks different and plays the same.', { n: (a && a.n) || 1 })); break;
         case 'hold': l.push(it(k, 'Choose 1 of your cards. It is Held from now on.')); break;
         case 'burden': { const K = Fight.CARDS[a], n = b || 1; if (K) l.push(veil ? it(k, `${plural(n, 'Burden')} ${n === 1 ? 'is' : 'are'} added to your deck.`, { n, bad: true }) : it(k, `${n} ${K.name} ${n === 1 ? 'card is' : 'cards are'} added to your deck.`, { id: a, n, bad: true })); break; }
         case 'mend': { const what = a === 'any' ? 'Burden' : cn(a); l.push(it(k, b === 'all' ? `Every ${what} is removed from your deck.` : `${b || 1} ${what}${(b || 1) === 1 ? ' is' : 's are'} removed from your deck.`, { id: a, n: b || 1 })); break; }
@@ -267,7 +271,7 @@ function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id 
 // ---- sheets: an event, doors, a service ----
 function serviceOffers(S, id) { const V = D.services[id]; return V.offers.filter(o => coHere(S, o)).map(o => { if (!o.ware) return Object.assign({}, o, { fx: settle(S, o.fx) });
     if (o.ware === 'gear') { const g = drawGear(S, { n: 1, tier: o.tier, slot: o.slot })[0]; return g ? { ware: 'gear', id: g, price: gearPrice(g), once: true } : null; }
-    const c = drawCards(S, { n: 1, tier: o.tier, type: o.type, school: o.school })[0]; return c ? { ware: 'card', id: c.id, price: cardPrice(c), once: true } : null; }).filter(Boolean).filter((o, i, all) => !o.ware || all.findIndex(x => x.ware === o.ware && x.id === o.id) === i); }
+    const c = drawCards(S, { n: 1, tier: o.tier, type: o.type, school: o.school })[0]; return c ? Object.assign({ ware: 'card', id: c.id, price: cardPrice(c), once: true }, c.ed ? { ed: c.ed } : null) : null; }).filter(Boolean).filter((o, i, all) => !o.ware || all.findIndex(x => x.ware === o.ware && x.id === o.id) === i); }
 const eventModal = (e, from) => ({ kind: 'event', id: e.id, title: e.name, text: e.text || e.line, who: e.who || null, art: e.art || null, options: e.options, from: from || null });
 // Opening a door does the one thing behind it at once, and the result is shown. A door whose price you cannot pay stays shut.
 // If every door is shut to you, any choice (or none: j null) walks on past them.
@@ -298,9 +302,9 @@ function offersOf(S) { const X = S.modal; if (!X || X.kind !== 'shop') return []
 // an offer that would do nothing: no card to upgrade, to remove or to hold, no burden to lift
 function idle(S, fx) { const any = X => S.me.deck.some(c => fits(S, c, X)); for (const e of fx || []) { const a = e[1] || {};
     if (e[0] === 'upgrade' && !a.random && !any({ why: 'upgrade', type: a.type })) return 'No card of yours can be upgraded.'; if (e[0] === 'remove' && !any({ why: 'remove', burden: a.burden || false, type: a.type })) return a.burden === 'only' ? 'You have no Burden that can be removed.' : 'You have no card that can be removed.';
-    if (e[0] === 'hold' && !any({ why: 'hold' })) return 'No card of yours can be Held.'; if (e[0] === 'mend' && !mendable(S, a).length) return a === 'any' ? 'You have no Burden in your deck.' : `You have no ${Fight.CARDS[a] ? Fight.CARDS[a].name : a} in your deck.`; } return null; }
+    if (e[0] === 'hold' && !any({ why: 'hold' })) return 'No card of yours can be Held.'; if (e[0] === 'edition' && !any({ why: 'edition' })) return 'Every card of yours is a special edition already.'; if (e[0] === 'mend' && !mendable(S, a).length) return a === 'any' ? 'You have no Burden in your deck.' : `You have no ${Fight.CARDS[a] ? Fight.CARDS[a].name : a} in your deck.`; } return null; }
 function buy(S, j) { const X = S.modal, o = offersOf(S)[j]; if (!o || o.off) return false; const raw = X.offers[j], L = law(S), out = [];
-  const fx = o.ware === 'card' ? [['card', o.id]] : o.ware === 'gear' ? [['gear', o.id]] : o.fx || [];
+  const fx = o.ware === 'card' ? [['card', o.id, o.ed ? { ed: o.ed } : undefined]] : o.ware === 'gear' ? [['gear', o.id]] : o.fx || [];
   if (L.fare) { S.modal = { kind: 'deck', why: 'fare', n: 1, tier: L.fare(S, o.price).tier, title: 'The fare', then: fx.concat([['law', 'paid', j]]), must: false }; S.queue.unshift(X); return true; }
   S.me.coin -= o.price; if (o.once || o.ware) raw.used = true; else { if (o.perVisit) raw.taken = true; raw.fx = settle(S, raw.fx, false, true); }   // what can be bought again is dealt afresh
   apply(S, fx, out); S.note = out; S.last = { sheet: 'service', service: X.service || null, offer: j, label: o.label || null, ware: o.ware || null, id: o.id || null, price: o.price }; if (S.over) return true;
@@ -310,15 +314,16 @@ function buy(S, j) { const X = S.modal, o = offersOf(S)[j]; if (!o || o.off) ret
 // A card that comes with gear, a follower or a trait can be upgraded or made Held (it stays so while its source is carried). It cannot be removed or paid with.
 function fits(S, c, X) { const K = Fight.def(c), burden = K.type === 'burden';
   if (X.why === 'upgrade') return upgradable(c) && (!X.type || K.type === X.type); if (X.why === 'hold') return !burden && !c.hold && !(K.traits || []).includes('held') && K.cost != null;
+  if (X.why === 'edition') return Editions.may(c);
   if (c.bound || c.errand) return false;
   if (X.why === 'remove') return (X.burden === 'only' ? burden : X.burden ? true : !burden) && (!X.type || K.type === X.type); return !burden && (X.tier == null || K.tier >= X.tier) && (!X.type || K.type === X.type); }
 function eligible(S, c) { const X = S.modal; return !!X && X.kind === 'deck' && fits(S, c, X); }
 function pickCard(S, i) { const X = S.modal, m = S.me; if (!X || X.kind !== 'deck') return false; const out = [];
   if (i == null) { if (X.must && m.deck.some(c => eligible(S, c))) return false; S.last = { sheet: 'deck', why: X.why, id: null }; advance(S); return true; }
   const c = m.deck[i]; if (!c || !eligible(S, c)) return false;
-  if (X.why === 'upgrade') { c.up = true; out.push({ k: 'upgraded', id: c.id }); } else if (X.why === 'hold') { c.hold = true; out.push({ k: 'held', id: c.id }); } else { m.deck.splice(i, 1); out.push({ k: 'lost', id: c.id, up: !!c.up }); }
+  if (X.why === 'upgrade') { c.up = true; if (X.ed) c.ed = X.ed; out.push(Object.assign({ k: 'upgraded', id: c.id }, c.ed ? { ed: c.ed } : null)); } else if (X.why === 'edition') { c.ed = Editions.own(S, c, i); out.push({ k: 'edition', id: c.id, up: !!c.up, ed: c.ed }); } else if (X.why === 'hold') { c.hold = true; out.push({ k: 'held', id: c.id }); } else { m.deck.splice(i, 1); out.push({ k: 'lost', id: c.id, up: !!c.up }); }
   S.picked = { id: c.id, up: !!c.up }; X.n--; S.note = out; S.last = { sheet: 'deck', why: X.why, id: c.id }; if (X.n > 0 && m.deck.some(c => eligible(S, c))) return true; if (X.then) apply(S, X.then, out); if (!S.over) advance(S); return true; }
-function takeCard(S, j) { const X = S.modal; if (!X || X.kind !== 'cards') return false; S.last = { sheet: 'cards', id: j != null && X.cards[j] ? X.cards[j].id : null }; if (j != null) { const c = X.cards[j]; if (!c) return false; if (X.price && S.me.coin < X.price) return false; S.me.deck.push({ id: c.id, up: c.up || undefined }); S.stats.cards++; S.note = [{ k: 'card', id: c.id, up: !!c.up }]; if (X.then) apply(S, X.then, S.note);
+function takeCard(S, j) { const X = S.modal; if (!X || X.kind !== 'cards') return false; S.last = { sheet: 'cards', id: j != null && X.cards[j] ? X.cards[j].id : null }; if (j != null) { const c = X.cards[j]; if (!c) return false; if (X.price && S.me.coin < X.price) return false; S.me.deck.push(Object.assign({ id: c.id, up: c.up || undefined }, c.ed ? { ed: c.ed } : null)); S.stats.cards++; S.note = [Object.assign({ k: 'card', id: c.id, up: !!c.up }, c.ed ? { ed: c.ed } : null)]; if (X.then) apply(S, X.then, S.note);
     if (X.left > 1) { X.left--; X.cards.splice(j, 1); X.cards = X.cards.filter(k => !fullOf(S, k.id) && !clashes(S, Fight.CARDS[k.id])); if (X.cards.length) return true; } } advance(S); return true; }   // `left`: how many of them you may take
 function takeGear(S, j) { const X = S.modal; if (!X || X.kind !== 'gear') return false; S.last = { sheet: 'gear', id: j != null && X.ids[j] ? X.ids[j] : null }; if (j != null) { if (!X.ids[j]) return false; S.note = []; equip(S, X.ids[j], S.note); X.ids.splice(j, 1); X.left = (X.left || 1) - 1; if (X.left > 0 && X.ids.length) return true; } advance(S); return true; }
 
@@ -343,7 +348,7 @@ function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.ma
   if (!foe || !Fight.FOES[foe]) { push(S, { kind: 'result', title: 'Nobody bars the way', text: (L.empty && L.empty(S, n)) || 'Nobody bars the way. There is no fight here.', out: [] }); return true; }
   const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { n }; push(S, ask); return true; }
   S.ctx = Object.assign({ kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }, n.site != null ? { site: n.site, role: n.role || null, pays: n.pays || null } : n.pays ? { pays: n.pays } : null, n.errand != null ? { errand: n.errand } : null);   // of a site: what land.js says the fight pays
-  Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms, foe)); if (S.fight) { if (n.name) S.fight.foe.name = n.name; if (n.called) S.fight.foe.called = n.called; } return true; }
+  Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms, foe)); if (S.fight) { if (n.name) S.fight.foe.name = n.name; if (n.called) S.fight.foe.called = n.called; const ed = Editions.foe(S, foe, n.type === 'boss'); if (ed) S.fight.foe.ed = ed; } return true; }
 // How full the purses are: every fight pays this part of what the tables say (land.js, gauntlet.js), and an errand that of its own.
 const PURSE = { fight: .8, errand: .85 };
 // ---- what an enemy you let go gives you (fight.js, A BROKEN ENEMY) ----
@@ -384,8 +389,8 @@ function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; cons
     else if (how === 'broke') out.push({ say: `An enemy that gets away leaves ${pay ? 'half the coin and ' : ''}no trophy.` });
     // Coin the enemy took comes back only from a slain enemy.
     const back = how === 'slain' ? f.took || 0 : 0; if (f.took) out.push({ say: back ? `You take back the ${f.took} coin the enemy took from you.` : `The enemy keeps the ${f.took} coin it took from you.` });
-    if (pay + back) apply(S, [['coin', pay + back]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
-    if ((L.pays !== false || boss) && c.kind !== 'camp' && (!spared || SPARE.cards)) { const P = c.pays || null, way = P && P.cards && P.way ? ALSO.ways[P.way] : null, cards = way || (P && !P.cards) ? [] : drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && st.trophy.shown && st.trophy.leaves ? [{ id: K.trophy, trophy: true }] : [];
+    if (pay + back) apply(S, [['coin', pay + back]], out); const lit = Editions.blow(S, F, c); if (lit) out.push({ say: `${Fight.CARDS[lit.id].name} dealt the last blow. It is a special edition from now on: ${Editions.LIST[lit.ed].name}.` }, { k: 'edition', id: lit.id, up: !!lit.up, ed: lit.ed, blow: true }); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
+    if ((L.pays !== false || boss) && c.kind !== 'camp' && (!spared || SPARE.cards)) { const P = c.pays || null, way = P && P.cards && P.way ? ALSO.ways[P.way] : null, cards = way || (P && !P.cards) ? [] : drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && st.trophy.shown && st.trophy.leaves ? [Object.assign({ id: K.trophy, trophy: true }, f.ed ? { ed: f.ed } : null)] : [];   // the edition its Signature card carried
       if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run
       if (way) way(S, P); if (cards.length + tr.length) push(S, Object.assign({ kind: 'cards', title: way ? 'A trophy' : boss ? 'What the lord leaves' : 'Spoils', cards: cards.concat(tr) }, !way && P && P.cards && P.cards.take > 1 ? { left: P.cards.take } : null)); }
     if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays && c.pays.gear ? c.pays.gear : { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (!S.g && (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0))) apply(S, [['school']], out); if (S.map) lordFalls(S); }

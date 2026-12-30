@@ -484,6 +484,25 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - `node play/game/ordeal-view.test.js <game folder> [1534x862]` walks the stories with the mouse on three screen sizes and measures every decision: nothing over anything, nothing cut off, every click does what it says.
   It ends fights behind the page's back; therefore it calls `GAME.closeFight()` after that.
 
+## Editions of cards (editions.js, ui/editions.js, ui/editions.css)
+
+Now and then a card has a rare look, as other card games print golden and shiny cards. It changes nothing about how the card plays. In the game it is called a **special edition**.
+
+The designer's rules (30 December): they come every now and then, never so often that a hand looks like a rainbow; most are earned in special moments and not found by luck; and every chance stays the same for the whole run, whatever you own already.
+
+- Which card has one is a rule (`editions.js`, no page; the numbers stand in `RULES`):
+  - **By luck**: one in 60 cards offered (rewards, shops, spoils). One in 25 enemies and one in 6 lords carry one on their Signature card, and the trophy keeps it.
+  - **By the last blow**: your card that kills the enemy in the last fight of an Ordeal always becomes one, and a card that kills a lord does in 1 of 3 cases (`F.blow` in `fight.js`, `Editions.blow`). An enemy that dies of Bleed at the end of a round, or by a companion's card, leaves none.
+  - **By events**: an upgrade may carry a look (`['upgrade', { n: 1, ed: 'blood' }]`), and so may a card that is given (`['card', id, { ed: 'gilded' }]`). The option names the look. Today: the Quenching Trough, the Bone-Fire, the Vigil of Arms, the Sleeper in the Chalk, the Ice Standard, and the Thief-Taker's Rope.
+  - **By a stranger**: the Limner in a town paints over a card of your choice (`['edition', { n: 1 }]`; each card is shown in the look it would get).
+  A run of about 30 fights ends with one to three of them in a deck of 20 to 28 cards.
+  In 7 of 10 cases it is one that fits the card, by its school or its words (`suits`). The dice are read from the run's seed and never move it: a run deals the same cards with or without editions.
+- The mark is on the one card you hold: `{ id, up, ed: 'gilded' }`. It is kept through the upgrade, the shop, the fight, and the save. Whoever copies a card must copy `ed`. A Burden has none.
+- The looks: Gilded, Moonlit, Blood print, Woodcut, Oil sheen, Full painting, Drowned, Negative print, Gold dust, Shattered. The painting is changed once, when it is drawn (`EditionLook.paint`, blend modes alone: no reading of points, no filters);
+  the border and the words get their colours from `.fF.ed-<id>`; the moving light lies in two layers over the painting (`.ed-a` goes by itself, `.ed-b` crosses once when the pointer comes).
+- The movement is slow and rests most of the time. Only `transform` and `opacity` move. A card drawn anew goes on where it was (`--et`). The menu can turn it off ("Special cards shimmer"), and it stands still where the system asks for little movement.
+- A new edition: a line in `LIST` (`editions.js`), a painting in `P` (`ui/editions.js`), its colours in `ui/editions.css`. `node editions.test.js <game folder>` checks how often they come, that the words stand where they stand on a plain card, and that all of them stop when turned off.
+
 ## Whose words a line is (sources.js, sources.css)
 
 The designer (30 December) wants to see where a borrowed line comes from, and to know what is written for the game and what is not.

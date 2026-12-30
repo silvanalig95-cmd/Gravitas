@@ -271,7 +271,7 @@ const DOORS_TOWN_HOLD = [
     behind: 'Lose 5 Health to upgrade 1 card of your choice. With a Wound: lose 6 Health, upgrade 1 card of your choice, remove 1 Wound, and lose 1 maximum Health.',
     text: 'A stone trough black at the rim. The smith holds out the knife handle first.',
     options: [
-      { label: 'Quench it in your own', hint: '**Health** [-5]\n**Upgrade** 1 card of your choice', fx: [['body', -5], ['upgrade', { n: 1 }]], text: 'It hisses. The smith nods as if water had never been an option.' },
+      { label: 'Quench it in your own', hint: '**Health** [-5]\n**Upgrade** 1 card of your choice\n> It becomes a **special edition**: Blood print', fx: [['body', -5], ['upgrade', { n: 1, ed: 'blood' }]], text: 'It hisses. The smith nods as if water had never been an option.' },
       { label: 'Open the Wound over it', hint: '**Health** [-6]\n**Maximum Health** [-1]\n**Upgrade** 1 card you choose\n**Wound** in your deck [-1!]', need: { burden: 'wound' }, fx: [['body', -6], ['upgrade', { n: 1 }], ['mend', 'wound', 1], ['max', -1]], text: 'The steel takes it in. What is left on you is a scar, and scars hold.' },
       { label: 'Use water', fx: [], text: 'The smith watches. It is only water.' },
     ], from: 'quenching-trough' },
@@ -348,7 +348,7 @@ const DOORS_HOLY_WAR = [
     text: 'One candle. The sacristan shows you where to kneel and takes the cushion away.',
     options: [
       { label: 'Keep the vigil', hint: '**Upgrade** 1 card of your choice\nNo healing until you win a fight', need: { gear: 'hand' }, fx: [['upgrade', { n: 1 }], ['carry', 'noHeal', true]], text: 'At dawn the candle is still lit. So, more or less, are you.' },
-      { label: 'Keep it as one sworn', hint: 'Oathbound only\nAs “Keep the vigil”\n> **Nerve** [+1] as well', need: { trait: 'oathbound', gear: 'hand' }, fx: [['upgrade', { n: 1 }], ['nerve', 1], ['carry', 'noHeal', true]], text: 'You have done this before. The night is shorter the second time.' },
+      { label: 'Keep it as one sworn', hint: 'Oathbound only\nAs “Keep the vigil”\n> **Nerve** [+1] as well\n> The card becomes a **special edition**: Moonlit', need: { trait: 'oathbound', gear: 'hand' }, fx: [['upgrade', { n: 1, ed: 'moonlit' }], ['nerve', 1], ['carry', 'noHeal', true]], text: 'You have done this before. The night is shorter the second time.' },
       { label: 'Sleep in the porch', fx: [], text: 'The blade is the same blade in the morning.' },
     ], from: 'vigil-of-arms' },
 
@@ -566,7 +566,7 @@ const DOORS_WILD_WATER_UNCANNY = [
     behind: 'Lose 5 Health: remove 1 card of your choice and upgrade 1 card of your choice. Or lose 9 Health: remove 2 cards and upgrade 2 cards. With a Burden: lose 4 Health to remove 1 Burden of your choice.',
     text: 'A fire on a hill, taller than a man. People come up, throw something in, and go down without speaking.',
     options: [
-      { label: 'Give it one card', hint: '**Health** [-5]\nRemoves 1 card of your choice\n**Upgrade** 1 card of your choice', fx: [['body', -5], ['remove', { n: 1, burden: false }], ['upgrade', { n: 1 }]], text: 'It burns green. Something else you carry burns a little brighter.' },
+      { label: 'Give it one card', hint: '**Health** [-5]\nRemoves 1 card of your choice\n**Upgrade** 1 card of your choice\n> It becomes a **special edition**: Gold dust', fx: [['body', -5], ['remove', { n: 1, burden: false }], ['upgrade', { n: 1, ed: 'dust' }]], text: 'It burns green. Something else you carry burns a little brighter.' },
       { label: 'Give it two', hint: '**Health** [-9]\nRemoves 2 cards of your choice\n**Upgrade** 2 cards of your choice', fx: [['body', -9], ['remove', { n: 2, burden: false }], ['upgrade', { n: 2 }]], text: 'You go down the hill with less, and it is worth more.' },
       { label: 'Give it a burden', hint: 'Needs a **Burden**\n**Health** [-4]\nRemoves 1 **Burden** of your choice from your deck', need: { burden: 'any' }, fx: [['body', -4], ['remove', { n: 1, burden: 'only' }]], text: 'The fire spits. It does not like the taste, and takes it out on you.' },
       { label: 'Warm your hands', fx: [], text: 'Nobody minds. Nobody makes room either.' },
@@ -1397,7 +1397,7 @@ const EXP1_EVENTS = [
     text: 'A barrow door stands open, and a lamp burns inside that nobody trimmed. A table is laid, with a purse on it. The sleeper at its head wears a crown, and has not moved since the chalk was cut.',
     options: [
       { label: 'Take the gold he lends', hint: '**Coin** [+25]\n**Debt** in your deck [+1!]', fx: [['coin', 25], ['burden', 'debt', 1]], text: 'The purse is heavy and the coin is old. Somewhere a tally is cut.' },
-      { label: 'Take the crown from his head', hint: '**The Crown Under the Hill** in your deck [+1!]\n**Dread** in your deck [+1!]', fx: [['card', 'crownunderhill'], ['burden', 'dread', 1]], text: 'He does not wake. All the way out you walk as somebody walks who has been seen.' },
+      { label: 'Take the crown from his head', hint: '**The Crown Under the Hill** in your deck [+1!]\n> It is a **special edition**: Gilded\n**Dread** in your deck [+1!]', fx: [['card', 'crownunderhill', { ed: 'gilded' }], ['burden', 'dread', 1]], text: 'He does not wake. All the way out you walk as somebody walks who has been seen.' },
       { label: 'Leave the lamp burning', fx: [], text: 'You pull the door to. It was not shut when you came, and it is not shut now.' },
     ], from: null },
 
@@ -1429,7 +1429,7 @@ const EXP1_EVENTS = [
     behind: 'Stand the watch: lose 5 Health, and The Standard Still Stands joins your deck. Or search the dead: 12 coin and a Guilt. Or pass by.',
     text: 'A banner stands upright in a field of old dead, stiff with frost. Six hundred lie round it where they stood. Nobody has taken it down in nineteen years, and nobody has been asked to.',
     options: [
-      { label: 'Stand a night’s watch beside it', hint: '**Health** [-5]\n**The Standard Still Stands** in your deck [+1!]', fx: [['body', -5], ['card', 'standardstands']], text: 'Nothing comes. Towards dawn you understand why they did not move.' },
+      { label: 'Stand a night’s watch beside it', hint: '**Health** [-5]\n**The Standard Still Stands** in your deck [+1!]\n> It is a **special edition**: Moonlit', fx: [['body', -5], ['card', 'standardstands', { ed: 'moonlit' }]], text: 'Nothing comes. Towards dawn you understand why they did not move.' },
       { label: 'Search the dead around it', hint: '**Coin** [+12]\n**Guilt** in your deck [+1!]', fx: [['coin', 12], ['burden', 'guilt', 1]], text: 'Rings, a buckle, a purse frozen shut. The banner does not turn to watch you.' },
       { label: 'Pass by at a distance', fx: [], text: 'You give it the width of the field. So does everybody.' },
     ], from: null },
@@ -1440,7 +1440,7 @@ const EXP1_EVENTS = [
     behind: 'Pay 10 coin: The Thief-Taker’s Knot joins your deck. Or cut the rope: 8 coin from the prisoner, and a fight against an enemy 1 level stronger. Or stand aside.',
     text: 'A rider comes on at a walk, and a man on a rope walks ahead of the horse. Mardrek works for whichever court pays on delivery, and this one pays well. The prisoner looks at you as a drowning man looks at a plank.',
     options: [
-      { label: 'Pay him to show you the knot', hint: '**Coin** [-10]\n**The Thief-Taker’s Knot** in your deck [+1!]', need: { coin: 10 }, fx: [['coin', -10], ['card', 'thieftakersknot']], text: 'Twice slowly, once fast. He does not show it a fourth time.' },
+      { label: 'Pay him to show you the knot', hint: '**Coin** [-10]\n**The Thief-Taker’s Knot** in your deck [+1!]\n> It is a **special edition**: Woodcut', need: { coin: 10 }, fx: [['coin', -10], ['card', 'thieftakersknot', { ed: 'woodcut' }]], text: 'Twice slowly, once fast. He does not show it a fourth time.' },
       { label: 'Cut the rope', hint: '**Coin** [+8]\nFight an enemy [1] level stronger', fx: [['coin', 8], ['fight', 'local', { of: ['bailiffs', 'men-at-arms', 'crossbowmen'], lvl: 1 }]], text: 'The prisoner pays you as he runs. Mardrek stays on the horse. His men do not.' },
       { label: 'Stand aside for the horse', fx: [], text: 'The rope goes by at the height of your knee. Neither of them looks back.' },
     ], from: null },

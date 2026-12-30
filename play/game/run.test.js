@@ -10,7 +10,7 @@ const REAL = process.argv.includes('--world') && process.argv[process.argv.index
 const WORLD = require(REAL || MAP ? './data/index.js' : './test-world.js');
 
 // ---- what gives() may return ----
-const KINDS = ['need', 'coin', 'body', 'max', 'nerve', 'nerveMax', 'attr', 'card', 'cards', 'remove', 'upgrade', 'hold', 'burden', 'mend', 'gear', 'gears', 'follower', 'dismiss', 'unfollow', 'trait', 'untrait', 'schools', 'school', 'fight', 'chance', 'test', 'pick', 'carry', 'law', 'reveal', 'errand'];
+const KINDS = ['need', 'coin', 'body', 'max', 'nerve', 'nerveMax', 'attr', 'card', 'cards', 'remove', 'upgrade', 'edition', 'hold', 'burden', 'mend', 'gear', 'gears', 'follower', 'dismiss', 'unfollow', 'trait', 'untrait', 'schools', 'school', 'fight', 'chance', 'test', 'pick', 'carry', 'law', 'reveal', 'errand'];
 let read = 0;
 function checkItems(list, where, veil) { assert(Array.isArray(list), `${where}: gives() did not return a list`);
   for (const it of list) { read++; assert(it && it.k !== 'unknown', `${where}: an effect gives() does not know: ${it && it.id}`); assert(KINDS.includes(it.k), `${where}: unknown kind of thing: ${it.k}`);
@@ -48,7 +48,7 @@ function readAll() { let doors = 0, opts = 0, offers = 0, shut = 0;
   const src = fs.readFileSync(path.join(__dirname, 'run.js'), 'utf8'), body = src.slice(src.indexOf('function apply('), src.indexOf('const upgradable')), names = [...new Set([...body.matchAll(/case '(\w+)'/g)].map(m => m[1]))];
   assert(names.length > 25, 'the effects of apply() could not be read from run.js');
   const card = Object.keys(X.CARDS).find(id => X.CARDS[id].type !== 'burden' && !X.CARDS[id].enemy), gear = Object.keys(R.D.gear)[0], fol = Object.keys(R.D.followers)[0], trait = Object.keys(R.D.traits)[0], school = Object.keys(R.D.schools)[0];
-  const ARGS = { coin: [5], body: [-3], heal: [3], max: [2], nerve: [1], nerveMax: [1], attr: ['might', 1], card: [card], cards: [{ n: 3 }], remove: [{ n: 1 }], upgrade: [{ n: 1 }], hold: [], burden: ['wound', 1], mend: ['wound', 1], gear: [gear], gears: [{ n: 2 }], follower: [fol], dismiss: [], unfollow: [fol], trait: [trait], untrait: [trait],
+  const ARGS = { coin: [5], body: [-3], heal: [3], max: [2], nerve: [1], nerveMax: [1], attr: ['might', 1], card: [card], cards: [{ n: 3 }], remove: [{ n: 1 }], upgrade: [{ n: 1 }], edition: [{ n: 1 }], hold: [], burden: ['wound', 1], mend: ['wound', 1], gear: [gear], gears: [{ n: 2 }], follower: [fol], dismiss: [], unfollow: [fol], trait: [trait], untrait: [trait],
     school: [], open: [school], fight: ['local', { lvl: 1, terms: { extraHit: 2 }, win: [['coin', 3]] }], chance: [.5, [['coin', 1]], [['coin', 2]]], test: ['wits', 2, [['coin', 1]], [['coin', 2]]], pick: [[{ label: 'A', fx: [['coin', 1]] }, { label: 'B', fx: [] }]], say: ['x'], var: ['x', 1], carry: ['noGate', true], law: ['x'], reveal: [{ n: 2, within: 4 }], errand: ['keep', 'x'] };
   const T = stand(7); T.me.followers = [fol]; for (const k of names) { assert(ARGS[k], `apply() runs an effect this test has no example of: ${k}. Give it one, and give it words in gives().`); const l = R.gives(T, { fx: [[k].concat(ARGS[k])] }); checkItems(l, `effect ${k}`); assert(l.length || ['say', 'var'].includes(k), `effect ${k}: gives() says nothing`); }
   assert.strictEqual(R.gives(T, { fx: [['no-such-effect', 1]] })[0].k, 'unknown', 'an effect nobody knows must be reported as unknown');
