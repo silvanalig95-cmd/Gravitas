@@ -39,15 +39,18 @@ function make(env) { const { R, esc, ui } = env, S = () => env.S(), ic = (n, c) 
 
   // ---- the right side ----
   const MORE = '<i class="pl-more"></i>', scrolls = '.pl-list, .pl-main, .pl-open.self';
-  const face = html => html ? `<div class="pl-face">${html}</div>` : '';
+  // A picture is flavour here: it never takes a column of its own. It stands in the corner of the head, without a frame, and runs out into the sheet, so
+  // what is offered below has the whole width. `of`: the painting's name, `W` its width on the screen; what is seen of it is cut by the box around it.
+  const soft = (cls, of, key, W, wide) => of ? `<div class="pl-soft ${cls}" aria-hidden="true"><div style="width:${W}px;height:${Math.round(W * (wide ? 2 / 3 : 3 / 2))}px">${K.pix('', W, Math.round(W * (wide ? 2 / 3 : 3 / 2)), 1, '', '', of, key)}</div></div>` : '';
+  const face = html => { const c = html && parse(html).querySelector('[data-of]'), of = c && c.dataset.of; return !of || of === '-' ? '' : /^(site|place)\//.test(of) ? soft('at wide', of, c.dataset.look, 400, true) : soft('at', of, c.dataset.look, 330); };
   const head = (sign, title, who, lines) => `<div class="pl-hd">${signOf(sign, 104)}<div><h3>${title}</h3>${who ? `<div class="pl-who">${who}</div>` : ''}${lines || ''}</div></div>`;
-  const panel = (cls, top, body, pic) => `<div class="pl-open ${cls}${pic ? ' pic' : ''}"><div class="pl-main">${top}<div class="pl-of">${body}</div>${MORE}</div>${face(pic)}</div>`;
-  // the town itself: its picture, and what is told in it
-  function self(sheet, T) { const pic = env.placePlate(env.placePic(env.site(), true), 776, 274, 'pl-scene'), rest = [...sheet.children].filter(e => !e.matches('.ehead, .favline, .tshops, .foot'));
-    return `<div class="pl-open self">${pic || `<p class="text">${esc(T.line || '')}</p>`}<div class="pl-tell">${rest.map(out).join('')}</div>${MORE}</div>`; }
+  const panel = (cls, top, body, pic) => { const f = face(pic); return `<div class="pl-open ${cls}${f ? ' pic' : ''}"><div class="pl-main">${f}${top}<div class="pl-of">${body}</div>${MORE}</div></div>`; };
+  // the town itself: what is told in it (its picture stands behind its name, at the head of the list)
+  function self(sheet, T) { const rest = [...sheet.children].filter(e => !e.matches('.ehead, .favline, .tshops, .foot')), line = T.line && !/^An? .* with (\d+|no|one) services?\b/i.test(T.line) ? `<p class="fl">${esc(T.line)}</p>` : '';   // a line that only counts the services says what the list says
+    return `<div class="pl-open self"><div class="pl-tell">${line}${rest.map(out).join('')}</div>${MORE}</div>`; }
   // a rectangle that is no service: a deed, the choice of the day, a stranger
   function seen(x, T) { const e = x.e, b = e.querySelector('.tbody'), line = words(e.querySelector('.tbody > i')), name = b && b.querySelector(':scope > b'), tip = name && name.dataset.tip, lab = b && b.querySelector('.t-label'); const box = e.cloneNode(true); const bb = box.querySelector('.tbody'); if (bb) bb.remove();
-    const who = x.key === 'see:ktake:stranger' ? env.portrait(T.stranger, 216, 300) : env.placePlate(env.placePic(env.site(), true), 216, 300); if (name) { name.removeAttribute('class'); name.className = tip ? 'term' : ''; }
+    const who = x.key === 'see:ktake:stranger' ? env.portrait(T.stranger, 216, 300) : ''; if (name) { name.removeAttribute('class'); name.className = tip ? 'term' : ''; }
     return panel('see', head(x.sign, name ? `<span${tip ? ` class="term" data-tip="${esc(tip)}"` : ''}>${name.innerHTML}</span>` : esc(x.name), lab ? `<span class="${lab.className}">${lab.innerHTML}</span>` : '', line ? `<p class="fl">${esc(line)}</p>` : ''), out(box), who); }
   function service(sheet, M, T) { const sort = sortOf(T, M.service), h = sheet.querySelector('.ehead'), kept = !!M.keeper, own = TITLE[sort] || esc(M.title), line = words(h.querySelector('.text')), k = h.querySelector('.kline'), ret = h.querySelector('.rv-ret');
     const between = [...sheet.children].filter(e => !e.matches('.ehead, .shopbody, .foot')).map(out).join(''), pic = env.portrait(M.keeper || { stand: M.who }, 216, 300) || (T ? '' : env.placePlate(env.placePic(env.site(), true), 216, 300));
@@ -66,9 +69,10 @@ function make(env) { const { R, esc, ui } = env, S = () => env.S(), ic = (n, c) 
     const main = l.filter(y => !y.small), few = l.filter(y => y.small), list = p => p.map(y => row(y, y.key === now, M === T)).join('');
     const eh = town.querySelector('.ehead'), size = words(eh.querySelector('.t-label')), facts = [out(eh.querySelector('.rv-ret')), out(eh.querySelector('.tday')), ...all(town, ':scope > .favline').map(out)].filter(Boolean).join('');
     const open = M === T ? x ? seen(x, T) : self(town, T) : M.kind === 'shop' ? service(sheet, M, T) : M.kind === 'market' ? market(sheet) : meeting(sheet, M);
-    return env.sheet(`place${l.length > 9 ? ' many' : ''}`, `<div class="pl-top"><div class="pl-name"><div class="t-label">${esc(size)}</div><h3>${esc(T.title)}</h3></div><div class="pl-facts">${facts}</div></div>
-      <div class="pl-two"><div class="pl-list">${list(main) || (few.length ? '' : '<p class="nil">Nobody here offers anything.</p>')}${few.length ? `<div class="pl-hdl">Here today</div>${list(few)}` : ''}${MORE}</div>${open}</div>
-      <div class="foot">${K.btn('Leave ' + esc(T.title), { attrs: `data-do="${M === T ? 'next' : 'place:leave'}"` })}${now ? K.btn('Tidings', { quiet: true, attrs: `data-do="${M === T ? 'place:home' : 'next'}"` }) : ''}${got}</div>`); }
+    const pic = env.placePic(env.site(), true), tell = K.btn('Tidings', { quiet: true, attrs: now ? `data-do="${M === T ? 'place:home' : 'next'}"` : 'data-on="1" aria-pressed="true"' });
+    return env.sheet(`place${main.length * 73 + (few.length ? 26 + few.length * 57 : 0) > 470 ? ' many' : ''}`, `<div class="pl-two"><div class="pl-side">${pic ? soft('town', pic.name, pic.key, 452, true) : ''}<div class="pl-name"><div class="t-label">${esc(size)}</div><h3>${esc(T.title)}</h3></div>
+      <div class="pl-list">${list(main) || (few.length ? '' : '<p class="nil">Nobody here offers anything.</p>')}${few.length ? `<div class="pl-hdl">Here today</div>${list(few)}` : ''}${MORE}</div>${got ? `<div class="pl-got">${got}</div>` : facts ? `<div class="pl-facts">${facts}</div>` : ''}
+      <div class="foot">${K.btn('Leave ' + esc(T.title), { attrs: `data-do="${M === T ? 'next' : 'place:leave'}"` })}${tell}</div></div>${open}</div>`); }
   // ---- what is pressed ----
   function act(d) { const key = String(d).slice(6), s = S(); if (!s || !s.modal) return; const T = townOf(s.modal); if (!T) return; if (s.modal !== T) env.back(); if (!S().modal || S().modal.kind !== 'town') return env.act('settle');
     ui.place = null; if (key === 'home') return env.render(); if (key === 'leave') return env.act('next'); if (key.startsWith('see:')) { ui.place = { at: T.site, key }; return env.render(); } env.act(key); }

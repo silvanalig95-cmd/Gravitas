@@ -11,3 +11,12 @@ Asked for: everything in a field left-bound, a large sign for each kind of place
 In all four: the whole field is the button, "In this city" stands apart from "Only today", coin and Health are no longer repeated in the head (the character panel shows them), tidings move behind a button at the foot.
 
 **Chosen: D** (30 December 2026), with two changes the user asked for: the signs in the style of the interface and not of the paintings (gilt on dark enamel, `play/game/ui/signs.js`), and a picture of whoever it is at the right of the open place. Built: `play/game/ui/place-view.js`; how it works stands in `play/game/ui/README.md`, The place screen.
+
+## Second round, 30 December: the picture costs no room
+
+After playing the built screen the designer found the portrait and the town's painting too large and in the way of the offers, the facts above the panels out of
+line, and the frames uneven. Three layouts, photographed on the real page:
+
+- `round2-a-small-framed.jpg`: a small framed picture in the top right corner of the open thing.
+- `round2-b-strip-on-top.jpg`: the town as a low strip across the top, people running out into the sheet.
+- `round2-c-*.jpg`: the town's painting behind its name, people running out into the sheet, the facts at the end of the left column. **Built.**

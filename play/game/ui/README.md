@@ -113,9 +113,12 @@ A town, a village, a gate, and a lone service open as one sheet with a list on t
 `run-view.js`). Each row of the list has a large sign, one for each kind of place, and one short line; "In this town" stands apart from "Only today". The first
 thing one would come for is open at once, and a click, the arrow keys, or a number opens another.
 - What is a trade shows its offers at once, cards for sale first. **What is a unique meeting shows only its line**: its choices come with the click.
-- The painting of whoever it is stands at the right of the open thing, in the middle of its height, and stays there while the words scroll (`.pl-main`). It is flavour: nothing is recognized by it.
+- **A painting is flavour here and never takes room from what is offered** (the designer's rule). Whoever it is stands small in the top right corner of the open
+  thing, beside the name and the lines, without a frame, and runs out into the sheet (`soft()`, `.pl-soft`); what is offered begins below at full width. The town's
+  own painting stands behind its name, at the head of the left column. Every person and every service, in a town or on the road, is drawn this one way.
+- Everything lies in one of the two columns: at the end of the left one stand the facts about the town (new offers, the weekday, Favour), or what you just got, and the way out.
 - **`signs.js`** draws the signs: gilt figures on dark enamel, for sizes from 40 pixels up. `Signs.html(kind, size)`. In a line of text the plain symbols of the kit stay (`Kit.icon`).
-- Tidings lie behind the button at the foot. The drafts and the choice: `design/place/`.
+- Tidings are the first thing shown and lie behind the button at the foot. The drafts and the choices: `design/place/`.
 
 #### Pictures of places, people and screens (run-view.js)
 
