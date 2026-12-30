@@ -565,7 +565,7 @@ function start(el, opts) {
     return K.sheet({ title: 'Your fight deck', sub: plural(l.length, 'card'), body: `<div class="kit-grid">${l.map(c => K.card(c, S)).join('')}</div>` }); }
   function faultSheet() { return K.sheet({ title: 'The fight would not open', sub: 'A fault in the game, not in your play', close: false, body: `<div class="menu wide"><p>Your run is saved, with this fight still to be fought. The fault, for the report: <b>${esc(ui.fault)}</b></p>${K.btn('Try again', { attrs: 'data-do="retry"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
   // voice lines: what the people of a fight say, in a box beside them. The fight screen keeps the choice (FightView.voices) and leaves them out when it is off.
-  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? (root.Anims ? K.btn('Animations in a fight', { quiet: true, attrs: 'data-do="anims"' }) : '') + K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) + K.btn(`Rounds: ${root.FightView.byCard.on ? 'card by card (trial)' : 'you, then the enemy'}`, { quiet: true, attrs: `data-do="bycard"${K.tip({ h: 'Rounds card by card', k: 'On trial', t: ['When this is on, the enemy plays its next card after each card you play. When you end the round, the enemy plays the cards it has left.', 'The enemy gains Guard only when it plays the card that gives it.', 'It holds from your next fight on.'] })}` }) : ''; };
+  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? (root.Anims ? K.btn('Animations in a fight', { quiet: true, attrs: 'data-do="anims"' }) : '') + K.btn(`Voice lines: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) + K.btn(`Rounds: ${root.FightView.byCard.on ? 'card by card (trial)' : 'you, then the enemy'}`, { quiet: true, attrs: `data-do="bycard"${K.tip({ h: 'Rounds card by card', k: 'On trial', t: ['When this is on, the enemy plays its next card after each card you play. When you end the round, the enemy plays the cards it has left.', 'The enemy gains Guard only when it plays the card that gives it.', 'It holds from your next fight on.'] })}` }) : ''; };
   function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${voicesBtn()}${worksList().length ? K.btn('Whose words these are', { quiet: true, attrs: 'data-do="works"' }) : ''}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
   // the works that lines of the game are taken from (D.works, made by data/build.js from the lines in use)
   function worksList() { return (root.GameData && root.GameData.DATA.works) || []; }
@@ -1009,6 +1009,18 @@ function start(el, opts) {
     render();
   }
   // end of THE PLACE
+  // ==== EXPANSION 3V begin: one quiet line outside of fights (../voice-road.js chooses it), beside your character's picture: in the panel at the right of a sheet, or under the strip of the map ====
+  // It takes the place of the word "Schools" and never lies over a picture or a number. The switch for voice lines in the menu covers it.
+  if (root.VoiceRoad) { const VR = root.VoiceRoad.make({ Run: R, Fight: X, Land: root.Land, data: D }), on = () => { const v = voices(); return !v || v.on; }; let last = null;
+    const line = () => { const n = S && !S.over && on() ? VR.now(S) : null; if (!n) return ''; const sound = /^\*.*\*$/.test(n.text), F = n.who !== 'me' && D.followers[n.who], fresh = last !== n.text; last = n.text;
+      return `<p class="rv-line${sound ? ' snd' : ''}${fresh ? ' new' : ''}">${F ? `<b>${esc(F.name.replace(/^The /, ''))}</b>` : ''}${esc(sound ? n.text.slice(1, -1) : `“${n.text}”`)}</p>`; };
+    { const settle0 = settle; settle = () => { if (S && !S.over && !(S.fight && !S.fight.done)) { try { VR.look(S); } catch (e) { if (root.console) root.console.warn(e); } } settle0(); }; }
+    { const side0 = side; side = () => { const h = side0(), l = line(); return l ? h.replace(/<div class="meinfo">([\s\S]*?)<div class="t-label">Schools<\/div>/, (all, name) => `<div class="meinfo says">${name}${l}`) : h; }; }
+    { const strip0 = strip; strip = () => { const h = strip0(), l = line(); return l ? h.replace('<div class="rv-strip">', () => `<div class="rv-strip">${l}`) : h; }; }
+    { const visit = Math.floor(Math.random() * 720), choice0 = choice; choice = () => { const h = choice0(), V = (X.VOICES.more || {}).heroes || {}, P = (V[ui.hero] || {}).pick || [], l = on() && P.length ? P[visit % P.length] : null; return l ? h.replace(/(<p class="hline">[^<]*)(<\/p>)/, (all, a, z) => `${a}<span class="hsay">“${esc(l)}”</span>${z}`) : h; }; }
+    render();
+  }
+  // ==== EXPANSION 3V end ====
   // ==================================================================================================================================================
   return { get state() { return S; }, set state(s) { if (root.Lines) root.Lines.run(s ? s.seed : null); S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }

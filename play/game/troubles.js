@@ -371,7 +371,10 @@ function living(E) {
   function begun(S, n) { const M = S && S.map, F = S && S.fight, c = S && S.ctx; if (!M || !F || !c || n.site == null) return; const site = E.base(S).sites[n.site]; c.foe = F.foe.id; if (!site || !isSlot(site.kind) || n.errand != null) return;
     const d = deal(S, site, E.plain(S, site)); if (d.trouble != null && d.foe === F.foe.id) bump(S, 'host'); if (M.done[n.site]) bump(S, 'retaken');
     if (d.ran == null || d.foe !== F.foe.id) return; const r = M.ran[d.ran], D0 = FOES()[r.f] || {}, V = F.voice; c.ran = d.ran; r.k = 1; bump(S, 'again');
-    const lines = AGAIN.own[r.f] || ((D0.voice || {}).nature === 'beast' ? AGAIN.beast : (D0.voice || {}).silent ? [] : AGAIN.pool), text = lines.length ? lines[mix(M.run, d.ran * 8 + (r.n || 0)) % lines.length] : null;
+    const lines = AGAIN.own[r.f] || ((D0.voice || {}).nature === 'beast' ? AGAIN.beast : (D0.voice || {}).silent ? [] : AGAIN.pool);
+    // ==== EXPANSION 3V begin: lines out of old books beside ours (design/cards/voices-books.js, occasion `again`), half and half; none that was said a short while ago ====
+    const X = E.Fight, more = X.voiceSaid && lines.length && lines !== AGAIN.beast ? ((D0.voice || {}).again || []).concat(((X.VOICES.pools || {})[(D0.voice || {}).nature] || {}).again || []).filter(t => !X.voxOf(S).said.includes(X.voiceKey(t))) : [], lot = mix(M.run, d.ran * 8 + (r.n || 0)), from = more.length && (lot >>> 9) % 2 ? more : lines, text = from.length ? from[lot % from.length] : null; if (more.includes(text)) X.voiceSaid(S, text);
+    // ==== EXPANSION 3V end ====
     if (V && text) { const e = F.ev.filter(x => x.t === 'voice').pop(), now = { who: 'foe', text, why: 'again' }; V.now = now; V.used.push(text); V.last.foe = F.round; if (e) Object.assign(e, now); else F.ev.push(Object.assign({ t: 'voice' }, now)); } }
   // you arrive at a site you have dealt with, and somebody holds it: the fight begins as at any site held by enemies
   const held = (S, id) => { const M = S && S.map, s = M && (M.slots || {})[id]; if (s && s.by && s.by.f && FOES()[s.by.f]) { s.k = 1; return true; } return false; };

@@ -1,0 +1,15 @@
+/* EXPANSION 3V: the one line that is said outside of a fight (run-view.js, the block EXPANSION 3V). It is quiet: no box, nothing opens, and it stands beside the picture, never on it. */
+.rv-line { margin: 0; font: italic 400 14px/1.22 'Spectral', serif; color: var(--title); text-wrap: pretty; }
+.rv-line.new { animation: rv-line-in .5s ease-out; } @keyframes rv-line-in { from { opacity: 0; } }
+.rv-line b { display: block; font: 600 9.5px/1.3 'Cinzel', serif; letter-spacing: .1em; text-transform: uppercase; font-style: normal; color: var(--muted); }
+.rv-line.snd { color: var(--muted); }
+/* in the panel beside a sheet: it takes the place of the word "Schools", and the signs of the schools are as small as in the strip of the map */
+.rv-side .meinfo.says { align-self: stretch; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; padding: 1px 0 2px; } .rv-side .meinfo.says .who { margin: 0; }
+.rv-side .meinfo.says .rv-line { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-right: -4px; }
+.rv-side .meinfo.says .schools { gap: 5px; } .rv-side .meinfo.says .sbadge { width: 24px; height: 24px; box-shadow: inset 0 0 0 1px var(--sc, var(--accd)); } .rv-side .meinfo.says .sbadge .ic { font-size: 15px; }
+/* on the map: one row under the strip, from the picture on. What else hangs there moves down by that row */
+.rv-strip > .rv-line { position: absolute; left: 10px; top: calc(100% + 7px); white-space: nowrap; font-size: 16px; line-height: 22px; text-shadow: 0 1px 3px #000, 0 0 10px #000, 0 0 2px #000; }
+.rv-strip > .rv-line b { display: inline; margin-right: 9px; font-size: 10.5px; }
+.rv-strip:has(> .rv-line) .wv-chips { top: calc(100% + 37px); } .rv-strip:has(> .rv-line) ~ .rv-said { top: 160px; } .rv-strip:has(> .rv-line):has(.wv-chips) ~ .rv-said { top: 212px; }
+/* where a character is chosen: under what is said of them, what they say themselves */
+.rv-choice .chead .hsay { display: block; font-size: 16px; color: var(--muted); }

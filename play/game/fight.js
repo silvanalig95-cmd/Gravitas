@@ -565,31 +565,60 @@ function letGo(S) { const F = S && S.fight; if (!F || F.done || F.ask || !broken
 //   now { who: 'me' | 'foe', text, why } or null (the line that stands now: until your next step, or until the next line).
 // Who speaks when: one line as the fight begins and one as it ends; in between a side speaks at most every second round, and of several
 // occasions in one step the weightiest is taken. The enemy has the first word; your character speaks when the enemy cannot or may not.
-const VOICES = { pools: {}, heroes: {} };
+// ==== EXPANSION 3V begin ====
+// More occasions (design/cards/voices-heroes.js lists them), and silence where no line was chosen. What the rules of picking are:
+//   The more particular goes before the more general: to this one enemy, then a rival or a pursuer by name, then a lord or a keeper of the way, then the nature of the enemy, then anybody.
+//   No line twice in a fight, and none again in a run before 60 others have been said (S.vox.said, which the lines outside of a fight share: voice-road.js). With nothing fresh left, nobody speaks.
+//   Some lines answer: the enemy opened with a word, told you in the middle of the fight that you are done, or begs. The answer comes with your next step, and never to a sound (*…*).
+//   Small occasions (a blocked attack, a Burden in the hand, a rare card, an Ally that falls) come once a fight at most, and not where somebody spoke this round or the last.
+// What a run keeps is S.vox: { said: [the last 60 lines], let: { enemy id: 1 } (kinds of which you let one go) }. It is made when it is first needed, so an older saved run stays valid.
+const VOICES = { pools: {}, heroes: {}, more: {} }, VOICE_REST = 60, voiceKey = t => { let h = 7; for (let i = 0; i < t.length; i++) h = (Math.imul(h, 31) + t.charCodeAt(i)) >>> 0; return h; };
 const voiceMix = (a, b) => { let h = ((a >>> 0) ^ Math.imul((b | 0) + 0x9e3779b9, 0x85ebca6b)) >>> 0; h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d) >>> 0; h = Math.imul(h ^ (h >>> 12), 0x297a2d39) >>> 0; return (h ^ (h >>> 15)) >>> 0; };
 const voiceOwn = D => D.role === 'boss' || D.role === 'gatekeeper';   // these never borrow from a pool
-// the lines one side has left for an occasion: its own first, then (for an ordinary enemy) the pool of its nature
-function voiceLines(S, who, occ) { const F = S.fight, V = F.voice, free = l => (l || []).filter(t => !V.used.includes(t)); if (who === 'me') return free((VOICES.heroes[S.me.hero] || {})[occ]);
-  const D = FOES[F.foe.id] || {}, v = D.voice; if (!v || v.silent) return []; const own = free(v[occ]); if (own.length || v.pool === false || voiceOwn(D)) return own; return free((VOICES.pools[v.nature] || {})[occ]); }
-function speak(S, who, occ) { const F = S.fight, V = F.voice, L = voiceLines(S, who, occ); if (!L.length) return false; const text = L[voiceMix(V.seed, V.n * 16 + OCCASIONS.indexOf(occ) * 2 + (who === 'me' ? 1 : 0)) % L.length];
-  V.n++; V.used.push(text); V.last[who] = F.round; V.now = { who, text, why: occ }; say(S, 'voice', { who, text, why: occ }); return true; }
-const OCCASIONS = ['start', 'hurt', 'blow', 'low', 'breaks', 'dies', 'wins'];
-const voiceFirst = (S, tries) => tries.some(([who, occ]) => speak(S, who, occ));
-const voiceBefore = S => { const F = S && S.fight; return F && F.voice ? { me: S.me.body, lost: F.foe.lostNow || 0, round: F.round, broke: F.foe.broke || 0 } : null; };
-function voiceStart(S) { const F = S.fight, f = F.foe, D = FOES[f.id] || {}; F.voice = { seed: voiceMix(f.seed || 0, f.lvl || 0), n: 0, used: [], last: { me: -9, foe: -9 }, now: null };
-  voiceFirst(S, voiceOwn(D) || voiceMix(F.voice.seed, 101) % 4 ? [['foe', 'start'], ['me', 'start']] : [['me', 'start'], ['foe', 'start']]); for (const who of ['me', 'foe']) if (F.voice.last[who] < 0) F.voice.last[who] = F.round - 1; }   // whoever did not open may speak from the second round on
+const voxOf = S => S.vox || (S.vox = { said: [] }), spoken = t => /^\*/.test(t) ? false : !!t;   // spoken: words, and not a described sound
+function voiceSaid(S, raw) { const l = voxOf(S).said, k = voiceKey(raw), i = l.indexOf(k); if (i >= 0) l.splice(i, 1); l.push(k); while (l.length > VOICE_REST) l.shift(); }
+// a line as it stands: {name} is what a rival or a pursuer is called; a line that begins with {he} is not said of a woman or a crowd, and one that begins with {hound} wants that follower with you. Null: it cannot be said here
+function voiceFill(S, t, foe) { const m = /^\{([\w-]+)\} /.exec(t); if (m && m[1] === 'he') { if (((VOICES.more || {}).notHe || []).includes(foe)) return null; t = t.slice(m[0].length); } else if (m && m[1] !== 'name') { if (!(S.me.followers || []).includes(m[1])) return null; t = t.slice(m[0].length); } if (!t.includes('{name}')) return t; const n = ((VOICES.more || {}).names || {})[foe]; return n ? t.replace(/\{name\}/g, n) : null; }
+const heroLines = (S, occ, foe) => { const M = ((VOICES.more || {}).heroes || {})[S.me.hero] || {}; return occ === 'to' ? (M.to || {})[foe] || [] : ((VOICES.heroes[S.me.hero] || {})[occ] || []).concat((M.fight || {})[occ] || []); };
+// the lines one side has left for an occasion, as [as written, as said]: its own first, then (for an ordinary enemy) the pool of its nature
+function voiceLines(S, who, occ) { const F = S.fight, V = F.voice, id = F.foe.id, late = S.vox ? S.vox.said : [], free = l => (l || []).filter(t => !late.includes(voiceKey(t))).map(t => [t, voiceFill(S, t, id)]).filter(x => x[1] && !V.used.includes(x[1])); if (who === 'me') return free(heroLines(S, occ, id));
+  const D = FOES[id] || {}, v = D.voice; if (!v || v.silent) return []; const own = free(v[occ]); return own.length || v.pool === false || voiceOwn(D) ? own : free((VOICES.pools[v.nature] || {})[occ]); }
+// one of the lines L ([as written, as said]), n: a number of its own. Lines out of old books and our own take turns: whichever kind was said less in this run (S.vox.k) goes first, where both have one
+function voicePick(S, L, n) { const X = voxOf(S), B = VOICES.more && VOICES.more.books || [], old = L.filter(x => B.includes(voiceKey(x[0]))), k = X.k || 0, side = old.length && old.length < L.length ? (k > 0 || (!k && n % 2) ? L.filter(x => !old.includes(x)) : old) : L, x = side[(n >>> 3) % side.length]; if (B.length) X.k = Math.max(-3, Math.min(3, k + (old.includes(x) ? 1 : -1))); return x; }
+function speak(S, who, occ) { const F = S.fight, V = F.voice, L = voiceLines(S, who, occ); if (!L.length) return false; const [raw, text] = voicePick(S, L, voiceMix(V.seed, V.n * 16 + OCCASIONS.indexOf(occ) * 2 + (who === 'me' ? 1 : 0)));
+  V.n++; V.used.push(text); voiceSaid(S, raw); V.last[who] = F.round; V.now = { who, text, why: occ }; say(S, 'voice', { who, text, why: occ }); return true; }
+const OCCASIONS = ['start', 'hurt', 'blow', 'low', 'breaks', 'dies', 'wins', 'to', 'rival', 'hunted', 'again', 'lord', 'gate', 'dead', 'beast', 'uncanny', 'answer', 'retort', 'blocked', 'burden', 'great', 'ally', 'fled', 'letgo', 'yield', 'known', 'spared'];
+const voiceFirst = (S, tries) => tries.some(([who, occ]) => speak(S, who, occ)), named = id => id.startsWith('r-') ? 'rival' : id.startsWith('h-') ? 'hunted' : null;
+const isBurden = c => def(c).type === 'burden', isGreat = c => { const D = def(c); return !D.enemy && ((D.tier || 0) >= 3 || D.kind === 'signature') && D.type !== 'burden'; };
+// the occasions of your first word to this enemy, the most particular first. A nature your character has lines for is not passed over: with none of them fresh, nothing is said
+function heroLadder(S) { const id = S.fight.foe.id, D = FOES[id] || {}, nat = (D.voice || {}).nature, l = ['to'], alive = !nat || nat === 'living'; if (named(id)) l.push(named(id)); if (alive) { if (voiceOwn(D)) l.push(D.role === 'boss' ? 'lord' : 'gate'); return l.concat('start'); } l.push(nat); return heroLines(S, nat, id).length ? l : l.concat('start'); }
+const voiceBefore = S => { const F = S && S.fight; return F && F.voice ? { me: S.me.body, lost: F.foe.lostNow || 0, round: F.round, broke: F.foe.broke || 0, now: F.voice.now, held: (F.hand || []).filter(isBurden).length } : null; };
+function voiceStart(S) { const F = S.fight, f = F.foe, D = FOES[f.id] || {}, me = heroLadder(S).map(o => ['me', o]), foe = [['foe', 'start']], X = S.vox || {}; F.voice = { seed: voiceMix(f.seed || 0, f.lvl || 0), n: 0, used: [], last: { me: -9, foe: -9 }, now: null };
+  if (named(f.id) && (S.met || {})[f.id] && !(S.slain || {})[f.id]) foe.unshift(['foe', 'known']); else if ((X.let || {})[f.id]) foe.unshift(['foe', 'spared']);
+  voiceFirst(S, voiceOwn(D) || voiceMix(F.voice.seed, 101) % 4 ? foe.concat(me) : me.concat(foe)); if (F.voice.now && F.voice.now.why === 'spared') delete X.let[f.id]; for (const who of ['me', 'foe']) if (F.voice.last[who] < 0) F.voice.last[who] = F.round - 1; }   // whoever did not open may speak from the second round on
+// what you say to what the enemy has just said. n: the line that stood before this step
+function voiceReply(S, n) { const V = S.fight.voice, D = FOES[S.fight.foe.id] || {}, nat = (D.voice || {}).nature, words = spoken(n.text); if (n.who !== 'foe') return false;
+  if (n.why === 'start' || n.why === 'again' || n.why === 'known' || n.why === 'spared') { if (n.why === 'again' && speak(S, 'me', 'again')) return true; if (heroLadder(S).filter(o => o !== 'start').some(o => speak(S, 'me', o))) return true; return words && nat === 'living' && voiceMix(V.seed, 307) % 5 < 2 && speak(S, 'me', 'answer'); }
+  return words && nat === 'living' && (n.why === 'low' || n.why === 'blow') && voiceMix(V.seed, 311 + V.n) % 3 === 0 && speak(S, 'me', 'retort'); }
 // after a step of yours. b: what stood before it (voiceBefore).
-function voiceAfter(S, b) { const F = S.fight, V = F && F.voice; if (!V || !b) return; const D = FOES[F.foe.id] || {}, f = F.foe, m = S.me, mine = !voiceOwn(D) && voiceMix(V.seed, 211 + V.n) % 4 === 0;
-  if (F.done) { V.now = null; const T = { slain: [['foe', 'dies'], ['me', 'wins']], broke: F.escaped ? [['foe', 'breaks']] : [['foe', 'breaks'], ['me', 'wins']], dead: [['foe', 'wins'], ['me', 'dies']], yield: [['foe', 'wins']] }[F.done]; if (T) voiceFirst(S, mine ? T.slice().reverse() : T); return; }
-  if (f.broke && !b.broke) { V.now = null; if (speak(S, 'foe', 'breaks')) return; }                 // it has just broken: the enemy's word goes before any other
+function voiceAfter(S, b) { const F = S.fight, V = F && F.voice; if (!V || !b) return; const D = FOES[F.foe.id] || {}, f = F.foe, m = S.me, mine = !voiceOwn(D) && voiceMix(V.seed, 211 + V.n) % 4 === 0, begs = (D.voice || {}).nature === 'living';
+  if (F.done) { V.now = null; if (F.spared) { const X = voxOf(S); (X.let = X.let || {})[f.id] = 1; }
+    const T = { slain: [['foe', 'dies'], ['me', 'wins']], broke: F.escaped ? [['foe', 'breaks'], ['me', 'fled']] : F.spared && heroLines(S, 'letgo', f.id).length ? [['me', 'letgo'], ['foe', 'breaks']] : [['foe', 'breaks'], ['me', 'wins']], dead: [['foe', 'wins'], ['me', 'dies']], yield: [['foe', 'wins'], ['me', 'yield']] }[F.done]; if (T) voiceFirst(S, mine ? T.slice().reverse() : T); return; }
+  if (f.broke && !b.broke) { V.now = null; if (speak(S, 'foe', 'breaks') || (begs && speak(S, 'me', 'breaks'))) return; }                 // it has just broken: the enemy's word goes before any other
   // a lord that changes: what is seen of it stands in its box as a described moment (between two stars), and counts as its word
   V.now = null; const turn = F.ev.find(e => e.t === 'turned' && e.line); if (turn) { V.last.foe = F.round; V.now = { who: 'foe', text: '*' + turn.line + '*', why: 'turn' }; say(S, 'voice', V.now); return; }
   // the occasions of this step, the weightiest first: you fall low; the enemy's loss this round has grown large; the enemy has landed a heavy blow
   // (the enemy's loss is counted over the round, so a round of many small attacks weighs as much as one great blow; a round that has just ended is in lostLast)
   const lost = (F.round === b.round ? f.lostNow : f.lostLast) || 0, large = f.max * .2, took = Math.max(0, b.me - m.body), third = m.max / 3, C = [];
-  if (m.body <= third && b.me > third) C.push(['foe', 'low', 3]); if (lost >= large && b.lost < large) C.push(['foe', 'hurt', 1 + lost / f.max], ['me', 'blow', .9 + lost / f.max]);
+  if (m.body <= third && b.me > third) C.push(['foe', 'low', 3]); if (m.body <= m.max / 5 && b.me > m.max / 5) C.push(['me', 'low', 2.9]); if (lost >= large && b.lost < large) C.push(['foe', 'hurt', 1 + lost / f.max], ['me', 'blow', .9 + lost / f.max]);
   if (took >= Math.max(3, m.max * .2)) C.push(['foe', 'blow', 1 + took / m.max], ['me', 'hurt', .9 + took / m.max]);
-  C.sort((x, y) => y[2] - x[2]); for (const [who, occ] of C) if (F.round - V.last[who] >= 2 && speak(S, who, occ)) break; }
+  C.sort((x, y) => y[2] - x[2]); for (const [who, occ] of C) if (F.round - V.last[who] >= 2 && speak(S, who, occ)) return;
+  if (b.now && b.now.why === 'breaks' && b.now.who === 'foe' && begs && spoken(b.now.text) && speak(S, 'me', 'breaks')) return; if (b.now && voiceReply(S, b.now)) return;
+  // the small occasions, once a fight each, and only into a silence: nobody spoke this round or the last
+  if (F.round - Math.max(V.last.me, V.last.foe) < 2) return; const did = V.did || {}, once = occ => { if (did[occ] || !speak(S, 'me', occ)) return false; (V.did = did)[occ] = 1; return true; }, half = voiceMix(V.seed, 401 + F.round) % 2 === 0;
+  if (F.ev.some(e => e.t === 'allyfell' && e.who === 'me') && once('ally')) return; if (F.ev.some(e => e.t === 'play' && isGreat({ id: e.id })) && once('great')) return;
+  if (F.round > b.round && !took && F.ev.filter(e => e.t === 'hit' && e.who === 'foe' && !e.body && !e.ally).some(e => (e.guard || 0) >= m.max * .2) && half && once('blocked')) return; if ((F.hand || []).filter(isBurden).length > b.held && half) once('burden'); }
+// ==== EXPANSION 3V end ====
 
 // ==== EXPANSION 1 (design/cards/expansion-1.md, play/game/EFFECTS.md "Expansion 1") ====
 // Everything the expansion's cards need is in this one block. It adds to OPS, ASK and COUNT and wraps a few of the functions above; no line above is changed.
@@ -980,6 +1009,7 @@ const api = { planOf, spoilAt, RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, p
   api.use = function (c) { if (c && c.voices) Object.assign(VOICES, c.voices); return use.apply(null, arguments); };
   Object.assign(api, { VOICES, flight, blocks, brokenNow, temperOf, dulled, halfUp, foeFx, DULL, counterNow, TEMPERS }); }   // a broken enemy
 Object.assign(api, { standing, stand, stance, falters, until, faltered });   // Stance, Falters, Stays
+Object.assign(api, { voiceMix, voiceKey, voiceSaid, voiceFill, voicePick, voxOf });   // EXPANSION 3V (added line): for the lines outside of a fight (voice-road.js)
 Object.assign(api, { field, releasable, previewRelease, isRipe, ripeAt, allyOf, fieldDeeds });   // Rites and allies (release is among the entrances)
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Fight = api;
 })(typeof self !== 'undefined' ? self : this);

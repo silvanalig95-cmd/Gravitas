@@ -222,6 +222,13 @@ the window and is retired). The box takes no clicks, is hidden while an action p
 seconds, or with the player's next action or the next line. Over the sheet that ends the fight it lies above the veil so that the last word can be read. `FightView.voices.on` says whether lines are shown and `FightView.voices.set(true | false)` changes it (kept in the
 browser under `gravitas.voices`); the game's menu has the switch.
 
+<!-- EXPANSION 3V begin -->
+**A line outside of a fight** (run-view.js, the block EXPANSION 3V; `voice-road.css`; chosen by `../voice-road.js`). One line in one fixed place, without a box: in the panel at the
+right, beside your character's picture, where the word "Schools" stands otherwise, and on the map under the strip with your name. It lies over no picture and no number, takes no clicks,
+and goes after you have moved on twice. A follower's line has the follower's name before it. It has room for 66 letters. On the screen where you choose a character, one line stands after
+that character's description. The switch "Voice lines" in the menu covers all of them.
+<!-- EXPANSION 3V end -->
+
 **A broken enemy** (`design/escape/ESCAPE.md`). No window opens. All of it stands where such things stand already:
 
 - The mark on the enemy's Health bar stays, and the words under it change from "Breaks at N" to "Broken". Its explanation lists the three ends
