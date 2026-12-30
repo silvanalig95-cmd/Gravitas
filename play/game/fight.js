@@ -231,7 +231,7 @@ function finish(S, how) { const F = S.fight; F.done = how; say(S, 'end', { how }
 
 // ---- your cards ----
 function give(S, id, lasting) { const F = S.fight; if (lasting) S.me.deck.push({ id }); F.discard.push({ uid: F.uid++, id }); say(S, 'burden', { id, lasting: !!lasting }); }
-function take(S, c) { const F = S.fight; F.hand.push(c); say(S, 'draw', { uid: c.uid }); const K = def(c); if (K.onDraw) run(S, 'me', c, K.onDraw); }
+function take(S, c) { const F = S.fight; c.held = 0; F.hand.push(c); say(S, 'draw', { uid: c.uid }); const K = def(c); if (K.onDraw) run(S, 'me', c, K.onDraw); }
 // When the draw pile is empty the discard pile is shuffled into it, except for the cards played this round: free cards that draw could otherwise go round without end.
 function draw(S, n) { const F = S.fight; for (let i = 0; i < n; i++) { if (!F.draw.length) { const back = F.discard.filter(c => c.playedIn !== F.round); if (!back.length) break; F.discard = F.discard.filter(c => c.playedIn === F.round); F.draw = shuffle(S, back); say(S, 'shuffle', {}); } take(S, F.draw.pop()); }
   // cards thrown away by what was drawn go once the draw is done, so that the order of the draw does not matter; a burden is never the one to go
