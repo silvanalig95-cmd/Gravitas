@@ -36,9 +36,9 @@ async function thePage() {
   let s = await idle(studio, 'the trial to be made');
   say(trial.every(t => s.sounds.find(x => x.id === t.id).ways.every(w => w.made.length === t.takes && !w.lacks)), `the trial: ${want} takes, as many of each direction as the list asks for`, s.sounds.filter(x => x.trial).map(x => x.id + ' ' + x.made).join(', '));
   const sent = (await fake.received()).map(j => j.prompt).filter(g => Object.values(g).some(b => /^SaveAudio/.test(b.class_type))), files = sent.map(g => g[1].inputs.ckpt_name);
-  say(sent.length === want && files.filter((f, i) => i && f !== files[i - 1]).length === 2, 'each take is sent once, and each of the three models is loaded once', { sent: sent.length, files: [...new Set(files)] });
+  say(sent.length === want && files.filter((f, i) => i && f !== files[i - 1]).length === 1, 'each take is sent once, and each of the two models is loaded once', { sent: sent.length, files: [...new Set(files)] });
   const sword0 = list.find(x => x.id === 'sword'), g = sent.find(x => x[3].inputs.text === sword0.ways[0].prompt);
-  say(g && g[2].inputs.type === 'stable_audio' && g[5].inputs.seconds === sword0.seconds && g[6].inputs.steps === 8 && g[6].inputs.cfg === 1 && g[6].inputs.sampler_name === 'lcm' && g[8].class_type === 'SaveAudio' && g[1].inputs.ckpt_name === 'audio\\stable_audio_3_small_sfx.safetensors', 'the workflow of an effect has the words, the length, and the settings of the list', g);
+  say(g && g[2].inputs.type === 'stable_audio' && g[5].inputs.seconds === sword0.seconds && g[6].inputs.steps === 8 && g[6].inputs.cfg === 1 && g[6].inputs.sampler_name === 'lcm' && g[8].class_type === 'SaveAudio' && g[1].inputs.ckpt_name === 'stable_audio_3_medium.safetensors', 'the workflow of an effect has the words, the length, and the settings of the list', g);
   // a sung piece: another workflow, with the lines that are sung
   const town = list.find(x => x.id === 'mus-town'), sung = town.ways.find(w => w.lyrics), v = sent.find(x => x[3].inputs.caption === sung.prompt);
   say(v && v[3].class_type === 'TextEncodeAceMusicFlash' && v[3].inputs.lyrics === sung.lyrics && v[3].inputs.duration === sung.seconds && v[3].inputs['plan_mode.plan'].includes(`bpm: ${sung.plan.bpm}\ncaption: ${JSON.stringify(sung.prompt)}\nduration: 0\nkeyscale: ${sung.plan.key}\nlanguage: la\ntimesignature: ${sung.plan.time}`)
@@ -95,13 +95,13 @@ async function thePage() {
 
   // a direction of one's own
   await sword.locator('[data-act="edit"][data-way="new"]').click();
-  await page.fill('#nIn', 'Rust'); await page.fill('#wIn', 'An old saw through wet rope'); await page.selectOption('#mIn', 'medium');
+  await page.fill('#nIn', 'Rust'); await page.fill('#wIn', 'An old saw through wet rope'); await page.selectOption('#mIn', 'sfx');
   say(await page.locator('#lIn').isHidden(), 'the lines to be sung are asked for only where a model sings');
   await shot('sounds-6-own');
   await page.click('[data-act="wordsMake"]');
   await T.until(async () => { const w = way(await of('sword'), 'own1'); return w && w.made.length === before; }, 'takes of the own direction');
   now = way(await of('sword'), 'own1');
-  say(now.name === 'Rust' && now.own && now.model === 'medium' && (await fake.received()).at(-1).prompt[1].inputs.ckpt_name === 'stable_audio_3_medium.safetensors', 'a direction of one\'s own has a name, words, and a model', now);
+  say(now.name === 'Rust' && now.own && now.model === 'sfx' && (await fake.received()).at(-1).prompt[1].inputs.ckpt_name === 'audio\\stable_audio_3_small_sfx.safetensors', 'a direction of one\'s own has a name, words, and a model', now);
   await studio.press('sound-words', { id: 'sword', way: 'own1', prompt: '' }); now = await of('sword');
   say(!way(now, 'own1') && now.old.length === before && now.old.every(m => m.before === 'An old saw through wet rope'), 'it can be taken away, and its takes stay as earlier ones', now.old);
 
@@ -150,6 +150,22 @@ async function before() {
   await T.stop(studio.child); await T.stop(fake.child);
 }
 
+// The model of a direction was changed in the list: what the earlier one made stays, says so, and the direction is made anew.
+async function other() {
+  const repo = T.makeRepo('sounds-other'), at = f => path.join(repo, 'sound', f), put = (f, t) => { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); fs.writeFileSync(at(f), t); };
+  const axe = JSON.parse(fs.readFileSync(at('sounds.json'), 'utf8')).sounds.find(x => x.id === 'axe'), rec = w => ({ way: w.id, prompt: w.prompt, seconds: 2, model: 'stable_audio_3_small_sfx.safetensors' });
+  for (const n of [1, 2]) put(`incoming/axe__${n}.flac`, Buffer.concat([Buffer.from('fLaC'), Buffer.from('axe ' + n), Buffer.alloc(100)]));
+  put('incoming/takes.json', JSON.stringify({ axe__1: rec(axe.ways[0]), axe__2: rec(axe.ways[0]) }));
+  const fake = await T.startFake('ok', 40), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-o'), fake.address);
+  await T.until(async () => (await sounds(studio)).comfy.state === 'ready', 'ComfyUI to be found');
+  const first = async () => (await sounds(studio)).sounds.find(x => x.id === 'axe').ways[0]; let w = await first();
+  say(w.made.length === 2 && w.made.every(m => /small/i.test(m.by) && !m.before) && w.lacks === axe.takes, 'takes of another model stay with their direction and say which model made them, and the direction still lacks its own', w);
+  await studio.press('sound-make', { id: 'axe' }); await idle(studio, 'the axe with the model of the list'); w = await first();
+  say(w.lacks === 0 && w.made.length === 2 + axe.takes && w.made.filter(m => m.by).length === 2, 'the direction is made with the model of the list, and nothing earlier is lost', w);
+  say((await studio.press('sound-pick', { id: 'axe', n: 1 })).ok && manifest(repo).axe.files.length === 1, 'an earlier one can be used all the same');
+  await T.stop(studio.child); await T.stop(fake.child);
+}
+
 async function pictures() {
   const repo = T.makeRepo('sounds-pictures'), fake = await T.startFake('ok', 250), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-p'), fake.address);
   await T.until(async () => (await studio.state()).comfy.state === 'ready' && (await sounds(studio)).comfy.state === 'ready', 'both to be ready');
@@ -168,17 +184,17 @@ async function pictures() {
 
 async function missing() {
   const repo = T.makeRepo('sounds-missing');
-  process.env.SOUND = 'sfx,text,voice'; const fake = await T.startFake('ok', 40); delete process.env.SOUND;
+  process.env.SOUND = 'medium,text,voice'; const fake = await T.startFake('ok', 40); delete process.env.SOUND;
   const studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-m'), fake.address);
   let s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found');
   const lack = Object.fromEntries(s.comfy.missing.map(m => [m.file, m]));
-  say(s.comfy.missing.length === 2 && lack['stable_audio_3_medium.safetensors'].url.startsWith('https://huggingface.co/Comfy-Org/stable-audio-3/') && /0\.49/.test(lack['ace_music_v1_flash_int8_convrot.safetensors'].update) && !lack['ace_music_v1_flash_int8_convrot.safetensors'].url, 'the missing model is named, with its address, and that singing needs a newer ComfyUI', s.comfy);
+  say(s.comfy.missing.length === 1 && /0\.49/.test(lack['ace_music_v1_flash_int8_convrot.safetensors'].update) && !lack['ace_music_v1_flash_int8_convrot.safetensors'].url, 'that singing needs a newer ComfyUI is said, and the small model, which nothing in the list needs, is not asked for', s.comfy);
   const a = await studio.press('sound-make', { trial: true });
-  say(a.ok && /large model or the singing model was left out/.test(a.message), 'the effects are made without them, and what is left out is said', a);
+  say(a.ok && /needs the singing model was left out/.test(a.message), 'the effects are made without them, and what is left out is said', a);
   s = await idle(studio, 'the effects of the trial');
-  say(s.sounds.filter(x => x.trial).every(x => x.ways.every(w => w.made.length === (w.model === 'sfx' ? x.takes : 0))), 'the effects are there');
-  const b = await studio.press('sound-more', { id: 'mus-title', way: 'a' });
-  say(!b.ok && b.message.includes('stable_audio_3_medium.safetensors'), 'a piece of music says which file it needs', b);
+  say(s.sounds.filter(x => x.trial).every(x => x.ways.every(w => w.made.length === (w.model === 'medium' ? x.takes : 0))), 'the effects are there');
+  const b = await studio.press('sound-more', { id: 'mus-title', way: s.sounds.find(x => x.id === 'mus-title').ways.find(w => w.lyrics).id });
+  say(!b.ok && b.message.includes('ace_music_v1_flash_int8_convrot.safetensors'), 'a piece of music says which file it needs', b);
   // three faults in a row stop the line, and the reason is told
   await fake.set({ mode: 'execerror' });
   await studio.press('sound-make', { group: 'table' });
@@ -193,7 +209,7 @@ async function missing() {
 }
 
 (async () => {
-  const only = process.argv[2], all = { thePage, before, pictures, missing };
+  const only = process.argv[2], all = { thePage, before, other, pictures, missing };
   try { for (const k of Object.keys(all)) if (!only || only === k) await all[k](); }
   catch (e) { say(false, 'the test ran to its end', e.stack); }
   await T.cleanUp();

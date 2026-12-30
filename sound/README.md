@@ -12,14 +12,15 @@ The sounds are made on your own computer: ComfyUI makes them, and you choose the
 
 | File | Size | For | Folder |
 |---|---|---|---|
-| [stable_audio_3_small_sfx.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_small_sfx.safetensors?download=true) | 2.3 GB | effects | `ComfyUI\models\checkpoints` |
-| [stable_audio_3_medium.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_medium.safetensors?download=true) | 9.2 GB | ambience, music, some heavy blows | `ComfyUI\models\checkpoints` |
-| [t5gemma_b_b_ul2.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/text_encoders/t5gemma_b_b_ul2.safetensors?download=true) | 1.2 GB | needed by both | `ComfyUI\models\text_encoders` |
+| [stable_audio_3_medium.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_medium.safetensors?download=true) | 9.2 GB | effects, ambience, music | `ComfyUI\models\checkpoints` |
+| [t5gemma_b_b_ul2.safetensors](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/text_encoders/t5gemma_b_b_ul2.safetensors?download=true) | 1.2 GB | effects, ambience, music | `ComfyUI\models\text_encoders` |
 | [ace_music_v1_flash_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/ACE-Music-V1-Flash/resolve/main/checkpoints/ace_music_v1_flash_int8_convrot.safetensors?download=true) | 6.9 GB | what is sung | `ComfyUI\models\checkpoints` |
 
 3. **Start ComfyUI** and wait until its page is open. No workflow has to be loaded there.
 
-What needs a file you do not have is left out; the rest can be made.
+What needs a file you do not have is left out; the rest can be made. All effects are made with the medium model of Stable Audio 3. Its small model for
+effects ([2.3 GB](https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/checkpoints/stable_audio_3_small_sfx.safetensors?download=true)) is no longer needed: the medium one scores better on
+sound effects in [its makers' report](https://arxiv.org/html/2605.17991). Takes of the small one stay and can be used. It can still be chosen for a direction of your own.
 
 ## Making and choosing
 
@@ -34,7 +35,7 @@ What needs a file you do not have is left out; the rest can be made.
 ## What makes a sound heavy
 
 The first words ("close perspective, dry recording") gave effects that were thin or boxy and very short. It was the wording, not a setting: the model and
-its settings are those of ComfyUI's own template. Measured on the small model, two to four takes of each, as shares of the strength:
+its settings are those of ComfyUI's own template. Measured on the small model, which made the effects before, two to four takes of each, as shares of the strength:
 
 | | below 120 Hz | 120 to 400 Hz | 400 to 2000 Hz | above 2000 Hz | length |
 |---|---|---|---|---|---|
@@ -64,4 +65,4 @@ sound off. It is there from the first take in use on.
 - Sung pieces: section tags with a note (`[Verse 1 - Low Male Choir, Slow Unison]`) are the strongest control the singing model has; a tag without lines
   is a passage without singing; answering voices stand in parentheses. The lines are invented Latin. The model does not list Latin among its languages, so
   several takes are needed; Italian (`it`) is the nearest one it lists.
-- Tested against a stand-in for ComfyUI, and the wording of the effects with the real small model. The large model and the singing model were not run here.
+- Tested against a stand-in for ComfyUI, and the wording of the effects with the real small model. The medium model, which now makes them, and the singing model were not run here.

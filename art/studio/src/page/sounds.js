@@ -104,7 +104,7 @@ function drawHead() {
 function takeHtml(s, m) {
   const key = `${s.id} ${m.n}`;
   return `<div class="take ${m.use ? 'pick' : ''}"><button class="play" data-act="play" data-key="${key}" data-url="/sound?id=${s.id}&amp;n=${m.n}&amp;t=${m.t}" title="Play">${PLAY}</button>
-    <span class="tn">${m.n ? 'Take ' + m.n : 'In the game'}${m.before ? ` <span class="old" title="${esc(m.before)}">earlier words</span>` : ''}</span><span class="tb">${m.use ? `<button class="linkbtn" data-act="unpick" data-id="${s.id}" data-n="${m.n}">Take out</button>`
+    <span class="tn">${m.n ? 'Take ' + m.n : 'In the game'}${m.before ? ` <span class="old" title="${esc(m.before)}">earlier words</span>` : ''}${m.by ? ` <span class="old" title="Made with the ${esc(m.by.toLowerCase())}. You can use it all the same.">${esc(m.by.split(' ')[0].toLowerCase())} model</span>` : ''}</span><span class="tb">${m.use ? `<button class="linkbtn" data-act="unpick" data-id="${s.id}" data-n="${m.n}">Take out</button>`
       : `<button class="linkbtn" data-act="pick" data-id="${s.id}" data-n="${m.n}">Use this</button><button class="linkbtn rm" data-act="remove" data-id="${s.id}" data-n="${m.n}">Delete</button>`}</span><div class="seek" data-act="seek" data-key="${key}"><span><i></i></span></div></div>`;
 }
 // The form for a direction: its words, for a sung one the lines that are sung, its length; for one of your own its name and its model as well.
@@ -121,7 +121,7 @@ function editHtml(s, w) {
 const plain = t => { const p = t.replace(/^TrackType: [^,]*, */, ''); return p.charAt(0).toUpperCase() + p.slice(1); };
 function wayHtml(s, w) {
   const state = w.now ? 'being made' : w.waiting ? many(w.waiting, 'take waits', 'takes wait') : '', m = S.models[w.model], open = editing === s.id + '/' + w.id;
-  return `<div class="way${open ? ' open' : ''}"><div class="wt"><div class="wh"><span class="wn">${esc(w.name)}</span><span class="len">${length(w.seconds)}${w.model !== 'sfx' && s.group !== 'ambience' && s.group !== 'music' || m.sung ? ', ' + esc(m.name.toLowerCase()) : ''}</span>${state ? `<span class="wait">${state}</span>` : ''}</div>
+  return `<div class="way${open ? ' open' : ''}"><div class="wt"><div class="wh"><span class="wn">${esc(w.name)}</span><span class="len">${length(w.seconds)}${w.model !== s.model || m.sung ? ', ' + esc(m.name.toLowerCase()) : ''}</span>${state ? `<span class="wait">${state}</span>` : ''}</div>
     ${open ? editHtml(s, w) : `<p class="ws" title="${esc(w.prompt + (w.lyrics ? '\n\n' + w.lyrics : ''))}">${esc(plain(w.prompt))}</p>
     <div class="wa"><button class="linkbtn small" data-act="more" data-id="${s.id}" data-way="${w.id}" data-n="${w.made.length ? 2 : s.takes}">${w.made.length ? 'Two more takes' : 'Make it'}</button><button class="linkbtn small" data-act="edit" data-id="${s.id}" data-way="${w.id}">Change the words</button></div>`}
     ${w.error ? `<div class="er">${esc(w.error)}</div>` : ''}</div>${w.made.length ? `<div class="takes">${w.made.map(x => takeHtml(s, x)).join('')}</div>` : open ? '' : '<div class="takes none">No take yet.</div>'}</div>`;

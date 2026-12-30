@@ -263,8 +263,9 @@ sheets, the road, ambience, and music. ComfyUI makes them with Stable Audio 3, a
 
 **Once, before the first sound:** update ComfyUI (0.22 or newer, for singing 0.49 or newer), and put the files into its
 folders. The box **ComfyUI** on the page lists each file that is missing, with its size, its link, and its folder. Then
-restart ComfyUI and press **Look again**. No account is needed. The effects need only the small model (2.3 GB) and the text
-encoder (1.2 GB); ambience and music need the large model as well (9.2 GB), and the sung pieces the singing model (6.9 GB).
+restart ComfyUI and press **Look again**. No account is needed. Effects, ambience, and music need the main model
+(9.2 GB) and the text encoder (1.2 GB), the sung pieces the singing model (6.9 GB). A take marked **small model** was made
+with the smaller model that made the effects before; it can be used all the same.
 
 Every sound has two or more **directions**: different ideas of the same sound, each with its own words and takes.
 

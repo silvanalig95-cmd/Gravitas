@@ -38,7 +38,7 @@ public sealed partial class Sounds : IAsyncDisposable
     private sealed record Plan(int Bpm, string Key, string Time, string Language, bool Score);
     private sealed record Way(string Id, string Name, string Model, double Seconds, string Prompt, string Lyrics, Plan? Plan, bool Own = false);
     private sealed record Sound(string Id, string Group, string Name, string Model, double Seconds, int Takes, bool Trial, long Seed, IReadOnlyList<Way> Ways);
-    private sealed record Voice(string Id, string Name, string For, string Kind, string File, string Url, double Gigabytes, int Steps, double Cfg, double Most, string Needs);
+    private sealed record Voice(string Id, string Name, string For, string Kind, string File, string Url, double Gigabytes, int Steps, double Cfg, double Most, string Needs, bool Optional);
     private sealed record Missing(string What, string Url, string Folder, string For, double Gigabytes, string? Update);
 
     private sealed class Job
@@ -215,7 +215,7 @@ public sealed partial class Sounds : IAsyncDisposable
         if (all.At("models") is JsonObject models)
             foreach ((string id, JsonNode? m) in models)
                 if (BoxesOf.ContainsKey(m.Str("kind") ?? ""))
-                    voices[id] = new Voice(id, m.Str("name") ?? id, m.Str("for") ?? "", m.Str("kind")!, m.Str("file") ?? "", m.Str("url") ?? "", m.Num("gb", 0), (int)m.Num("steps", 8), m.Num("cfg", 1), m.Num("most", 120), m.Str("needs") ?? "");
+                    voices[id] = new Voice(id, m.Str("name") ?? id, m.Str("for") ?? "", m.Str("kind")!, m.Str("file") ?? "", m.Str("url") ?? "", m.Num("gb", 0), (int)m.Num("steps", 8), m.Num("cfg", 1), m.Num("most", 120), m.Str("needs") ?? "", m.Flag("optional"));
         if (all.At("sounds") is not JsonArray sounds) return;
         foreach (JsonNode? s in sounds)
         {
@@ -291,9 +291,12 @@ public sealed partial class Sounds : IAsyncDisposable
         return r;
     }
 
-    /// <summary>How many takes of a direction were ever made, the deleted ones among them: one that was no good is not missing.</summary>
-    private int Made(string id, string way, params Dictionary<string, SortedDictionary<int, long>>[] where) =>
-        where.SelectMany(w => w.GetValueOrDefault(id)?.Keys ?? Enumerable.Empty<int>()).Distinct().Count(n => takes.TryGetValue($"{id}__{n}", out JsonObject? r) && r.Str("way") == way) + line.Count(j => j.Id == id && j.Way == way);
+    /// <summary>The model that made a take, where it is another one than the direction asks for now; otherwise null.</summary>
+    private Voice? OtherVoice(JsonObject? r, Way w) => r.Str("model") is { Length: > 0 } file && file != voices[w.Model].File ? voices.Values.FirstOrDefault(v => v.File == file) : null;
+
+    /// <summary>How many takes of a direction were ever made with its model, the deleted ones among them: one that was no good is not missing.</summary>
+    private int Made(string id, Way way, params Dictionary<string, SortedDictionary<int, long>>[] where) =>
+        where.SelectMany(w => w.GetValueOrDefault(id)?.Keys ?? Enumerable.Empty<int>()).Distinct().Count(n => takes.TryGetValue($"{id}__{n}", out JsonObject? r) && r.Str("way") == way.Id && OtherVoice(r, way) == null) + line.Count(j => j.Id == id && j.Way == way.Id);
 
     private void SaveRecords(string file, IEnumerable<KeyValuePair<string, JsonObject>> records, ref DateTime read)
     {
@@ -376,14 +379,14 @@ public sealed partial class Sounds : IAsyncDisposable
                     bool other = with != null && (way == null || with != way.Prompt || (r.Str("lyrics") ?? "") != way.Lyrics);
                     (way == null ? old : made[way.Id]).Put(new JsonObject
                     {
-                        ["n"] = take, ["t"] = t.ToString(CultureInfo.InvariantCulture), ["use"] = inUse?.ContainsKey(take) == true, ["before"] = other ? with : null,
+                        ["n"] = take, ["t"] = t.ToString(CultureInfo.InvariantCulture), ["use"] = inUse?.ContainsKey(take) == true, ["before"] = other ? with : null, ["by"] = way == null ? null : OtherVoice(r, way)?.Name,
                     });
                 }
                 int lacking = 0;
                 foreach (Way w in directions)
                 {
                     Way? listed = s.Ways.FirstOrDefault(x => x.Id == w.Id);
-                    int lacks = Math.Max(0, s.Takes - Made(s.Id, w.Id, there, gone));
+                    int lacks = Math.Max(0, s.Takes - Made(s.Id, w, there, gone));
                     lacking += lacks;
                     ways.Put(new JsonObject
                     {
@@ -451,7 +454,7 @@ public sealed partial class Sounds : IAsyncDisposable
             foreach ((Sound s, Way w) in list.Where(s => trial ? s.Trial : !string.IsNullOrEmpty(id) ? s.Id == id : string.IsNullOrEmpty(group) || s.Group == group)
                 .SelectMany(s => WaysOf(s).Select(w => (s, w))).OrderBy(x => order.IndexOf(x.w.Model)).ToList())
             {
-                int lacks = s.Takes - Made(s.Id, w.Id, there, gone);
+                int lacks = s.Takes - Made(s.Id, w, there, gone);
                 if (lacks <= 0) continue;
                 if (comfyNow.State == "ready" && !comfyNow.Files.ContainsKey(w.Model)) { left.Add(voices[w.Model].Name); continue; }
                 added += Add(s, w.Id, lacks, there, gone);
@@ -901,7 +904,7 @@ public sealed partial class Sounds : IAsyncDisposable
                     bool knows = Common.Concat(BoxesOf[v.Kind]).All(b => info[b] != null);
                     if (file != null && knows && (v.Kind != "stable" || text != null)) files[v.Id] = file;
                     string? update = knows || v.Needs.Length == 0 ? null : $"needs ComfyUI {v.Needs} or newer: update it first";
-                    if (file == null || update != null) missing.Add(new Missing(v.File, file == null ? v.Url + "?download=true" : "", @"ComfyUI\models\checkpoints", v.For, v.Gigabytes, update));
+                    if ((file == null || update != null) && !v.Optional) missing.Add(new Missing(v.File, file == null ? v.Url + "?download=true" : "", @"ComfyUI\models\checkpoints", v.For, v.Gigabytes, update));
                 }
                 if (text == null && words != null) missing.Insert(0, words with { Url = words.Url + "?download=true" });
                 bool ready = problems.Count == 0 && files.Count > 0;
