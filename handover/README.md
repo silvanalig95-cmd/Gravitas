@@ -39,8 +39,8 @@ The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalo
 A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute), then `data/build.js` again.
 
 **Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
-`gauntlet`, `ledger`, `wanderers`, `ways`, `realms`, `orders` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, and `orders` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`; and `sound` (with test tones, no folder). `voices` and `input`
-fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-wording.js`, `design/cards/check-foes.js`
+`gauntlet`, `ledger`, `wanderers`, `ways`, `realms`, `orders` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, and `orders` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`; and `sound` (with test tones, no folder). `voices` can be run in three parts side by side
+(`1600`, `1366`, `decide` after the folder). `voices` and `input` fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-rarity.js` (no rarer card plainly worse than a commoner one, no name twice), `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 
 **To play.** The designer plays from the synced repository with `Play Gravitas.cmd`, and paints with `Start Gravitas Art Studio.cmd` (`art/studio/app`,

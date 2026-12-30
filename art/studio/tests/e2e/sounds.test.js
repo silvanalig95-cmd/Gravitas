@@ -8,18 +8,12 @@ const T = require('./lib.js');
 let bad = 0;
 const say = (ok, what, more = '') => { console.log((ok ? 'ok   ' : 'BAD  ') + what + (ok ? '' : ' ' + (typeof more === 'string' ? more : JSON.stringify(more)))); if (!ok) bad++; };
 
-function withSounds(name) {
-  const repo = T.makeRepo(name), to = path.join(repo, 'sound');
-  fs.mkdirSync(to, { recursive: true });
-  fs.copyFileSync(path.join(T.repoRoot, 'sound', 'sounds.json'), path.join(to, 'sounds.json'));
-  return repo;
-}
 const sounds = studio => T.getJson(studio.address + '/api/sounds');
 const idle = (studio, what) => T.until(async () => { const s = await sounds(studio); return s.line.count === 0 && s; }, what, 60);
 const manifest = repo => { const box = { window: {} }; const f = path.join(repo, 'sound', 'picked', 'manifest.js'); if (!fs.existsSync(f)) return null; vm.runInNewContext(fs.readFileSync(f, 'utf8'), box); return box.window.GRAVITAS_SOUNDS.sounds; };
 
 async function thePage() {
-  const repo = withSounds('sounds'), fake = await T.startFake('ok', 60), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds'), fake.address);
+  const repo = T.makeRepo('sounds'), fake = await T.startFake('ok', 60), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds'), fake.address);
   const tone = process.env.TONE; if (tone) await fake.set({ tone });
   const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1534, height: 862 }, deviceScaleFactor: process.env.SHOTS ? 2 : 1 }), faults = [];
   page.on('pageerror', e => faults.push(e.message));
@@ -109,7 +103,7 @@ async function thePage() {
 }
 
 async function pictures() {
-  const repo = withSounds('sounds-pictures'), fake = await T.startFake('ok', 250), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-p'), fake.address);
+  const repo = T.makeRepo('sounds-pictures'), fake = await T.startFake('ok', 250), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-p'), fake.address);
   await T.until(async () => (await studio.state()).comfy.state === 'ready' && (await sounds(studio)).comfy.state === 'ready', 'both to be ready');
   await studio.press('paint-missing', { group: 'characters' });
   await T.until(async () => (await fake.received()).length >= 2, 'pictures to be handed over');
@@ -125,7 +119,7 @@ async function pictures() {
 }
 
 async function missing() {
-  const repo = withSounds('sounds-missing');
+  const repo = T.makeRepo('sounds-missing');
   process.env.SOUND = 'sfx,text'; const fake = await T.startFake('ok', 40); delete process.env.SOUND;
   const studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-m'), fake.address);
   let s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found');

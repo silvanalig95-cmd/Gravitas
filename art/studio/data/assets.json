@@ -12809,14 +12809,14 @@
    "id": "card/t-long-point",
    "class": "card",
    "group": "cards-bound",
-   "name": "Long Point",
+   "name": "Stop Thrust",
    "facts": {
     "type": "attack",
     "cost": 1,
     "rarity": 1,
     "school": "bound",
     "does": "Deal 8. If the enemy attacks this round, deal 13 instead.",
-    "belongsTo": "the trait \"Long Point\"",
+    "belongsTo": "the trait \"Stop Thrust\"",
     "placeholderMotif": "lunge"
    }
   },
@@ -13360,7 +13360,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Deal 7. Stance: the enemy deals 5 less damage this round.",
+    "does": "Deal 8. Stance: the enemy deals 6 less damage this round.",
     "flavour": "A notch for every parish. Three for every argument.",
     "belongsTo": "gear/marking-staff",
     "placeholderMotif": "vein"

@@ -47,7 +47,7 @@ Gauntlet adds to it:
 
 - What is added comes from the last row of the enemy's plan, and turns a round into a better one: a round of blows gets Guard or a curse first, a round without a blow gets a blow.
 - A round holds 5 cards at most. Each attack deals 1 less damage for 1 card more, and 2 less for 2 cards more.
-- The sheet that announces a fight says how many cards the enemy plays each round ("2 to 3 cards"). It does not say how the enemy fights, unless you
+- Nothing says in advance how many cards an enemy plays each round (the designer, 30 December). The sheet that announces a fight does not say how the enemy fights, unless you
   have met this enemy before.
 
 ## What a fight pays

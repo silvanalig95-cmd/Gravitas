@@ -8,7 +8,8 @@ async function press(p, re) { for (const x of await p.$$('button')) if (re.test(
 let bad = 0; const say = (ok, what, more) => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', what, more == null ? '' : more); };
 (async () => { const page = 'file://' + path.resolve(process.argv[2] || __dirname, 'index.html'); const b = await chromium.launch(); const errs = [];
   // ---- 1. where the box lies ----
-  for (const [w, h] of [[1600, 900], [1366, 768]]) { const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => errs.push(e.message));
+  const part = process.argv[3], done = async () => { say(!errs.length, 'no errors in the browser', errs[0]); await b.close(); console.log(bad ? bad + ' bad' : 'all good'); process.exit(bad ? 1 : 0); };   // a part: 1600, 1366, or decide; without one all three
+  for (const [w, h] of [[1600, 900], [1366, 768]]) { if (part && part !== String(w)) continue; const p = await b.newPage({ viewport: { width: w, height: h } }); p.on('pageerror', e => errs.push(e.message));
     await p.goto(page + '?fast=1'); await p.waitForTimeout(500); const ids = (await p.evaluate(() => Object.keys(Fight.FOES))); const over = []; let boxes = 0, caps = 0, above = 0, quiet = 0; const feet = [];
     for (const id of ids) for (const lvl of [0, 4, 8]) { const r = await p.evaluate(async ([id, lvl]) => { const heroes = Object.keys(Run.D.heroes), S = Run.newRun(7 + lvl, heroes[(id.length + lvl) % heroes.length]); S.me.body = S.me.max = 60 + lvl * 20;
         const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(el); Fight.begin(S, id, lvl, { chase: true });
@@ -28,6 +29,7 @@ let bad = 0; const say = (ok, what, more) => { if (!ok) bad++; console.log(ok ? 
       boxes += r.seen; caps += r.caps; above += r.above || 0; if (r.feet) feet.push(`${id} at level ${lvl}: ${r.feet.join(', ')}`); if (r.quiet) quiet++; if (r.hit.length) over.push(`${id} at level ${lvl}: ${r.hit.slice(0, 3).join(', ')}`); }
     say(!over.length && !caps, `${w}x${h}: a voice line lies across nothing, no picture either, and takes no clicks`, `${boxes} times a line stood (${above} above the enemy's picture, ${caps} across a picture's foot), ${quiet} fights begin in silence` + (feet.length ? '\n     across a foot: ' + feet.slice(0, 8).join('; ') : '') + (over.length ? '\n     ' + over.slice(0, 12).join('\n     ') : ''));
     await p.close(); }
+  if (part && part !== 'decide') return done();
   // ---- 2. the decision, and 3. the switch ----
   const p = await b.newPage({ viewport: { width: 1600, height: 900 } }); p.on('pageerror', e => errs.push(e.message));
   const start = async (doom) => { await p.goto(page); await p.waitForTimeout(500); if (await press(p, /^TAKE THE ROAD$/i)) await p.waitForTimeout(250); await press(p, /^THE SELLSWORD/i); await p.waitForTimeout(250); await press(p, /TAKE THE ROAD/i); await p.waitForFunction(() => GAME.state && GAME.state.me, null, { timeout: 30000 }); await p.waitForTimeout(700);
@@ -52,5 +54,5 @@ let bad = 0; const say = (ok, what, more) => { if (!ok) bad++; console.log(ok ? 
   say(/shown/i.test(l0) && /off/i.test(l1), 'the menu has the switch, and it says how it stands', `${l0.trim()} -> ${l1.trim()}`); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   await p.evaluate(() => { const S = GAME.state; S.modal = null; S.queue = []; Fight.begin(S, 'tollmen', 2, { chase: true }); GAME.state = S; }); await p.waitForTimeout(1500); s = await st();
   say(!s.voice && s.now === 'start', 'lines turned off: the rules still choose a line, the screen shows none', s.now);
-  await p.evaluate(() => { FightView.voices.set(true); GAME.fight.render(); }); await p.waitForTimeout(200); s = await st(); say(s.voice, 'turned on again: the standing line is shown');
-  say(!errs.length, 'no errors in the browser', errs[0]); await b.close(); console.log(bad ? bad + ' bad' : 'all good'); process.exit(bad ? 1 : 0); })();
+  await p.evaluate(() => { FightView.voices.set(true); GAME.fight.render(); }); await p.waitForSelector('.gv-voice', { state: 'attached', timeout: 8000 }).catch(() => {}); s = await st(); say(s.voice, 'turned on again: the standing line is shown');
+  await done(); })();

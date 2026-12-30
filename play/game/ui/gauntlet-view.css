@@ -38,7 +38,6 @@
 .gjobs { flex: none; padding-left: 22px; border-left: 1px solid var(--line); } .gjobs b { margin-right: 8px; cursor: help; } .gjobs b .ic { font-size: 21px; }
 .gcamp .opts.side > .opt { min-height: 210px; } .gsign { display: grid; place-items: center; font-size: 34px; color: var(--acc); }
 .rv.gaunt .gmore .svc { flex: 1; min-width: 0; } .rv.gaunt .gmore .ask { white-space: normal; text-align: left; } .rv.gaunt .gmore .asks { max-width: 100%; }
-.gcards { display: flex; align-items: center; gap: 9px; font-size: 17px; color: var(--text); } .gcards .ic { font-size: 18px; color: var(--acc); } .gcards b { color: var(--title); font-weight: 600; } .gcards .kn { font-size: 22px; line-height: .8; } .gcards .up { color: var(--bad); }
 
 /* ---------- a market: who stands there, side by side, each with a few offers ---------- */
 .rv.gaunt .gmarket { width: 1240px; } .gstands { display: flex; gap: 16px; align-items: stretch; margin-top: 10px; }
