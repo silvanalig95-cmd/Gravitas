@@ -59096,6 +59096,57 @@
       ],
       "saved": "png"
     },
+    "enemy/crossbowmen.2": {
+      "seed": 4292932985,
+      "prompt": "dark_fantasy_illustration A full-length view of two crossbowmen behind tall wooden pavise shields, in padded jacks and round steel caps, the nearer one aiming a heavy crossbow over the top of his shield, the other bent double beside him, one foot in the stirrup of his bow to span it, on trampled grass at the edge of a war camp, with a sheaf of bolts stuck in the ground and tent rows dim behind them under a low white-grey overcast sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Methodical and safe behind their boards: one is always loaded. Even grey daylight, a dull gleam on the bolt head. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "two crossbowmen behind tall wooden pavise shields, in padded jacks and round steel caps, the nearer one aiming a heavy crossbow over the top of his shield, the other bent double beside him, one foot in the stirrup of his bow to span it",
+      "setting": "on trampled grass at the edge of a war camp, with a sheaf of bolts stuck in the ground and tent rows dim behind them under a low white-grey overcast sky",
+      "mood": "Methodical and safe behind their boards: one is always loaded. Even grey daylight, a dull gleam on the bolt head.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "enemy/crossbowmen",
+      "painted": "2026-12-30T15:47:35Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
     "enemy/crows": {
       "seed": 3724850720,
       "prompt": "dark_fantasy_illustration A full-length view of three large carrion crows standing close together on a broken shield half sunk in mud, black and heavy, the one in front with its wings half spread and its thick beak open, the others with heads cocked and one pale eye each turned towards us, on a churned field of old mud strewn with rusted helmets, with a leaning banner pole far behind them under a low ash-grey sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Well fed and unhurried, waiting to see which way it goes. Flat grey daylight, a dull sheen on black feathers. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -63048,6 +63099,57 @@
       ],
       "saved": "png"
     },
+    "enemy/men-at-arms.2": {
+      "seed": 2929344335,
+      "prompt": "dark_fantasy_illustration A full-length view of three men-at-arms in polished half-armour and open sallet helms over matching red and white livery, standing in a line with their tall shields locked edge to edge and spears upright, the middle one leaning on his spear with a bored heavy-lidded stare, before the timber palisade of a garrison, with a row of sharpened stakes and worn canvas tents dim behind them under a cold pale yellow morning sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Professional, well fed, and bored. Clear cold morning light, glinting on breastplates and spearheads. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "three men-at-arms in polished half-armour and open sallet helms over matching red and white livery, standing in a line with their tall shields locked edge to edge and spears upright, the middle one leaning on his spear with a bored heavy-lidded stare",
+      "setting": "before the timber palisade of a garrison, with a row of sharpened stakes and worn canvas tents dim behind them under a cold pale yellow morning sky",
+      "mood": "Professional, well fed, and bored. Clear cold morning light, glinting on breastplates and spearheads.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "enemy/men-at-arms",
+      "painted": "2026-12-30T15:46:59Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
     "enemy/mirror": {
       "seed": 2603777775,
       "prompt": "dark_fantasy_illustration A full-length view of a thing wearing a traveller's stolen coat, a man-shaped figure dripping fen water and weed, the hood up over a smooth pale face like wet clay with shallow dents for eyes and mouth, its hands too long, a sword held in its left hand, standing at the edge of a ring of standing stones, with black fen pools and a trail of wet footmarks dim behind it under a low green-grey sky with fog. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Familiar and utterly wrong: almost a person. Dim foggy light from behind, with a wet shine on the coat and the clay face. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -65100,6 +65202,57 @@
         1152
       ],
       "painted": "2026-12-28T20:29:05Z",
+      "keep": [
+        768,
+        1152
+      ],
+      "original": [
+        768,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        768,
+        1152
+      ],
+      "saved": "png"
+    },
+    "enemy/sergeant.2": {
+      "seed": 2505622316,
+      "prompt": "dark_fantasy_illustration A full-length view of a sergeant-at-arms, a thickset man with a grey moustache, in a kettle hat, a mail shirt and a faded red and white livery coat, a big iron-rimmed shield planted before him, a flanged mace in his right fist, mouth open barking an order, standing at the open gate of a timber palisade, with a rack of spears and a watchtower dim behind him under a cold clear pale morning sky. The whole figure is seen from head to foot, turned a little towards the left, and fills most of the height of the image. Hard, loud, and unimpressed. Bright cold morning light from the left, sharp on the shield rim. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a sergeant-at-arms, a thickset man with a grey moustache, in a kettle hat, a mail shirt and a faded red and white livery coat, a big iron-rimmed shield planted before him, a flanged mace in his right fist, mouth open barking an order",
+      "setting": "standing at the open gate of a timber palisade, with a rack of spears and a watchtower dim behind him under a cold clear pale morning sky",
+      "mood": "Hard, loud, and unimpressed. Bright cold morning light from the left, sharp on the shield rim.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        768,
+        1152
+      ],
+      "for": "enemy/sergeant",
+      "painted": "2026-12-30T15:46:02Z",
       "keep": [
         768,
         1152
