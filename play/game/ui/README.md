@@ -184,13 +184,17 @@ Things that give way when there is no room, so that nothing lies across anything
 - The forecast (what the round would cost you) is shown in full where it stays clear of the hand. Otherwise the coming rounds become
   one underlined line that opens the list, and after that the words say only what the numbers do not.
 - A name longer than its place is set smaller.
-- A voice line stands in a box between the speaker's picture and the enemy's row. Where that room is under 190 points (a long row, a card
-  prepared for the next round, a small window) it is left out: nothing is written across a picture.
+- **The enemy's row always fits, and no card lies on another** (`foeRow`, constants in `ROW`). The row may use all the ground from your picture (or the
+  plates of your Rite and Ally) to the enemy's picture. It leaves the middle first. Only then are cards drawn smaller: those of next round before those of
+  this one, and their columns narrower. Room beside the enemy's picture is kept free for what it says, as long as that costs the cards next to nothing.
+- A voice line always stands in a box beside the speaker's picture (`voiceBox`): in the first free spot from the picture's head down, never above the
+  picture or across it. In a round without a free spot it lies on the enemy's pile or on the small cards of next round. It goes by itself after 4 to 8.5
+  seconds, longer for longer lines (`SAY`), and does not come back.
 
 **Voice lines.** The rules choose what is said (`S.fight.voice.now`, see `fight.js` and `design/cards/voices.js`); the screen only shows it:
 speech in quotation marks, a described sound or moment in italics (a boss's `turnLine` comes this way; the older box for it lay outside
-the window and is retired). The box takes no clicks, is hidden while an action plays out, and stands until the
-player's next action or the next line. Over the sheet that ends the fight, and over the decision below, it lies above the veil so that the
+the window and is retired). The box takes no clicks, is hidden while an action plays out, and goes after a few
+seconds, or with the player's next action or the next line. Over the sheet that ends the fight, and over the decision below, it lies above the veil so that the
 last word can be read. `FightView.voices.on` says whether lines are shown and `FightView.voices.set(true | false)` changes it (kept in the
 browser under `gravitas.voices`); the game's menu has the switch.
 
@@ -201,7 +205,7 @@ fight ends with the answer, and the end sheet says which way it went.
 The stage is a dark one. A background picture that is bright is brought down to dusk, each part by how bright the picture is around it:
 a dark picture stays as it is and keeps its lights. `place.dusk: false` leaves a picture untouched.
 
-The card an enemy plays next round stands apart at the far end of the row, smaller, under the heading "Played next round": every Wind-up has one,
+The card an enemy plays next round stands apart at the far end of the row, smaller, under the heading "Next round": every Wind-up has one,
 and so has a card that prepares itself again (a Wind-up whose `wind` is its own id, and a card that **Stays**). What ends such a card has one
 place for all of them, under that card: a meter and one plain sentence (`spoilHtml`), for a Spoil number ("Deal 8 damage this round and this
 card is not played. 0 of 8.") and for a card that Stays ("Play 3 attack cards this round and ... 1 of 3."). Where reaching the number also
@@ -227,9 +231,9 @@ round's sum also carries the chip "Your Rite breaks"; the Guard that a Rite or a
 as "+4", as the Guard of a Stance does, so that the row adds up. Where the column is short, the plates are set closer (`tight`), then lose
 their last lines (`tiny`), and the law of the place, if it would stand in their way, is set in its short form.
 On the enemy's side nothing new is placed: an enemy's Ally is a card that Stays, with its Health on the card's tag ("Ally · 6 / 8") and no
-second card under "Played next round"; an enemy's Rite is a card that Stays, with "Ripe in 2 rounds" on its tag, and in its last round the
-card it turns into stands under "Played next round" with the usual meter ("Take 12 Health from the enemy this round and this card is not
-played. 0 of 12.").
+second card under "Next round"; an enemy's Rite is a card that Stays, with "Ripe in 2 rounds" on its tag, and in its last round the
+card it turns into stands under "Next round" with the usual meter ("0 of 12 damage stops it"; the pointer on it says the rest: this card is then not
+played).
 
 ## The trial page
 
@@ -432,13 +436,15 @@ swings, an axe stays in the wood, an arrow sticks, a shield is raised, a book is
   paintings. The same holds for blood (thin dark drops), cuts (a thin line), and the air behind a swing (a soft sweep, no drawn lines of speed).
 - **`node play/game/data/check-strokes.js`** fails when a card has no line, when a line names no card or no stroke, when a card can hit and has no blow, and when a stroke lasts longer than
   its limit. It prints the number of cards of each stroke; with `list`, their names too.
-- **When it plays** (`fight-view.js`). `showOwn()` plays the stroke of the card once, before its first effect, unless the card strikes: then `step()` plays it with each hit. A Guard card of the
-  enemy shows its defence when the round begins, as that is when its Guard is raised. Other effects of the card then show as states, but not one that would say the same again.
+- **When it plays** (`fight-view.js`). `showOwn()` plays the stroke of the card once, before its first effect, unless the card strikes: then `step()` plays it with each hit. A card that
+  only defends shows none. An effect with a stroke of its own (Hex, Bleed, Fear, healing) shows it only if the card has shown nothing yet.
 - **The picture stays the picture.** A blow lands a little way inside the picture it strikes, over the edge that faces the battlefield (`INTO`, a share of
   the picture's width), and fades out before it reaches the figure (`REACH`). Light, threads, and flames around a frame (everything wrapped in `outside()`)
   never show within it. `frame()` draws the blows, takes them off the pictures again but for that strip, and then draws the rest with both pictures cut out,
-  so no stroke can break the rule. Numbers and words (`pop`) stand beside the picture on the side of the battlefield, a fallen fighter's picture only fades in
-  its frame, and a voice line that finds no room beside its speaker is left out.
+  so no stroke can break the rule. A fallen fighter's picture only fades in its frame.
+- **Calm** (the user's rule, 30 December). Attacks keep their strokes; everything else holds back. A card plays one stroke at most. Guard gained shows none on
+  either side: its number counts up. No words or numbers pop up over the table: what changed is read where it stands (the bars, the sum, the plates).
+  Health lost to Bleed or Hex at the end of a round shows on the bar only.
 - An effect never holds up the game. The number shows when the blow lands (about a tenth of a second after it leaves the card); what comes after
   that goes on while the next card is played. Several blows of one card follow each other faster than the first. `LONGEST` limits how long a stroke may last, by rarity:
   700, 800, 900, 1050, and 1200 ms; `play()` cuts what would be longer.
