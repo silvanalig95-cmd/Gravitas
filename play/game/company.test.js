@@ -194,7 +194,7 @@ const termsOf = (S, o) => { quiet(S); assert(R.fight(S, (o && o.foe) || FOE, Obj
   const T = fresh(29); carry(T, 'road-book'); ok(far.every(id => R.know(T, id) >= 2), 'the Road-Book: within 3 moves'); }
 { // camp
   const S = fresh(30), P0 = R.campPlan(S), a0 = P0.nights.length ? P0.nights[0].body : null, r0 = P0.nights.length ? P0.nights[0].risk : null; S.me.body = 5; const plan = S2 => { S2.me.body = 5; return R.campPlan(S2); };
-  const base = plan(fresh(30)), cloak = (() => { const T = fresh(30); carry(T, 'travellers-cloak'); join(T, 'alewife'); return plan(T); })(); if (base.nights.length && cloak.nights.length) eq(cloak.nights[0].body - base.nights[0].body, 5, 'the Traveller’s Cloak and The Alewife: 5 Health more each night');
+  const base = plan(fresh(30)), cloak = (() => { const T = fresh(30); carry(T, 'travellers-cloak'); join(T, 'alewife'); return plan(T); })(); if (base.nights.length && cloak.nights.length) eq(cloak.nights[0].body - base.nights[0].body - (cloak.byWork ? cloak.byWork.forage : 0), 5, 'the Traveller’s Cloak and The Alewife: 5 Health more each night');   // THE WORK (changed): beside what she forages that night (work.js)
   const box = (() => { const T = fresh(30); carry(T, 'strongbox'); return plan(T); })(), clap = (() => { const T = fresh(30); carry(T, 'lepers-clapper'); return plan(T); })();
   if (base.nights.length && base.nights[0].risk > 10 && base.nights[0].risk < 90) { eq(box.nights[0].risk, base.nights[0].risk + 5, 'the Strongbox: 5 in 100 more risk'); eq(clap.nights[0].risk, base.nights[0].risk - 10, 'the Leper’s Clapper: 10 in 100 less'); } }
 { // a night with The Sexton

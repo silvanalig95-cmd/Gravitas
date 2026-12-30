@@ -381,6 +381,21 @@ The rules are in `../deaths.js`; the design is `design/world/living/DEATHS.md`. 
 - **Signs:** `d-crown` (a ruler is dead), `d-ill`, `d-lord` (a lord is dead), `d-knife` (not obeyed), and one for each of the seven rules: `d-books`, `d-letters`, `d-norope`, `d-plough`, `d-candle`, `d-seal`, `d-ships`.
 - **Pictures:** `figure/heir-<id>`; until they are painted, the figure named by `stand` in `data/deaths.js`.
 
+## Followers with work, and work in camp, on the screens (work-view.js, work-view.css)
+
+The rules are in `../work.js`; the design is `design/world/living/WORK.md`. `run-view.js` calls into it from one marked block (THE WORK). Nothing of it opens by itself: both sheets are the page's own (`ui.sheet`
+`send` and `held`), and opening them changes nothing in the run.
+
+- **Send a follower** (`.wk`, key F, the button in the panel of a chosen place, and *Send one away* on the character sheet). Above, whoever is with you, each with the six signs of work in the same order: gold for
+  what they are good at, plain for what they can do, faint for what they do not. Below, side by side, what the chosen one can do now: what it gives, what they bring of their own, the day, *Taken* and *Late* with
+  what makes them on the pointer. The place that was chosen comes first.
+- **Somebody is held** (`.wk-held`): pay, go there and fight, or leave them. It opens from the red sign in the strip and nowhere else.
+- **The strip** has one sign for whoever is away, with the day, and one for what the last camp left for the next fight.
+- **On the map** the sign of the work stands where they are by now, with the day (the name is in the strip: only one is ever away).
+- **Among the followers** (panel and character sheet) whoever is away is dimmed, with the sign of their work.
+- **In camp** (`.wk-eve`, above the nights): one row for each follower with a button for each thing they can do. What is lit is done tonight, and the numbers of the nights below follow it at once.
+- **Signs:** `k-scout`, `k-carry`, `k-word`, `k-delay`, `k-ahead`, `k-in`, `k-keep` (prepared); `c-forage`, `c-watch`, `c-mend`, `c-train`, `c-whet`, `c-strap`, `c-song`, `c-snare`, `c-pray`, `c-brew`, `c-stalk` in camp.
+
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 
 One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.

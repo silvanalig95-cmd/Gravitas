@@ -466,7 +466,7 @@ without one gets it in `Run.tidy(S)`. **What is new in the game and may be learn
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
 version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
-has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”; `realms` under “A land at peace”; `deaths` under “Rulers and lords who die without you”. The rules own knowledge; the painter only draws what it is told.
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”; `realms` under “A land at peace”; `work` under “Followers with work”; `deaths` under “Rulers and lords who die without you”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -659,6 +659,25 @@ of the seed and the key. A trouble that a deed ends makes its risks void, and `t
 
 **What the run keeps:** `S.map.deaths`, made when the first days pass (the fields are named at the head of `deaths.js`), 0.6 kB on average, under 1.6 kB in runs of up to 120 days. A run saved before counts from the day it is loaded: what was over by then harmed nobody. The save
 version stays 5. The Gauntlet has none of it.
+
+## Followers with work, and work in camp (work.js, data/work.js, ui/work-view.js)
+
+Step 7 of `design/world/living/LIVING.md` (section 11, system G, and section 12, K). Every number, the reasons, and what was measured: `design/world/living/WORK.md`. Added by one marked block at the
+end of `run.js` (THE WORK, between THE REALMS and THE LEDGER), which lays `work.js` over `pass`, `travel`, `openFight`, `termsFor`, `fightOver`, `nightRisk`, `camp`, and `favourPrice`, and over
+`Run.campPlan` and `Run.nightHeal`. `room` counts whoever is away, `apply` and `needs` do not let them join a second time (`Run.workNo`), and `ways.js` has `Run.leadAsk` for a lead that somebody else asks after.
+
+**Away from you.** `Run.workHands(S)` lists who could be sent and what each is good for. `Run.workOffers(S, who, site)` gives a tile for each thing there is to do now, with a place chosen on the map or
+without: `{ key, k, title, text, days, back, from, until, risk, parts, late, lateParts, own, learns, off }`. `Run.sendWork(S, who, key, site)` sends them. `Run.awayOf(S)` says how they stand
+(`out`, `there`, `back`, `held`), until which day, and where on the way they are by now. Six kinds: `scout`, `carry`, `word`, `delay`, `ahead`, `in`. A seventh, `keep` (to keep a holding), stands in the data
+with its symbol and `later: true`, and no rule offers it: it needs a branch in `targets`, `offer`, and `gains`.
+
+**What becomes of them** is one throw from the seed, the day they left, who, and what: under the first chance they are taken, under both together they come 1 to 3 days late. It is looked at when a day passes. News of
+them is laid on the sheet that is open anyway, else into the strip. Whoever is taken is held for 10 days: `Run.workCall(S)`, `Run.workAnswer(S, 'pay' | 'leave')`, or a won fight at the site where they are held.
+
+**In camp.** `Run.campPlan(S)` has `work`, one row for each follower, and `byWork`, what it adds up to. `Run.campSet(S, who, id)` changes what one of them does; what was chosen last stays. What a night leaves for the
+next fight (a card that counts as upgraded, damage, Guard, Hex, Fear) is kept until that fight: `Run.workNext(S)`. In a fight it is the term `trained`, beside the terms there were.
+
+**What the run keeps:** `S.map.work`, made when first needed (the fields are named at the head of `work.js`), under 1 kB. A save without it loads with none, and the save version stays 5. The Gauntlet has none of it.
 
 ## Keepers, the week, a town's day, strangers (keepers.js)
 

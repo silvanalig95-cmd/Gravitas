@@ -75,6 +75,10 @@ if (DATA.realms) { const Q = DATA.realms, all = (o, l) => Object.entries(o).filt
 if (DATA.deaths) { const Q = DATA.deaths, deep = (o, p) => Object.entries(o).flatMap(([k, v]) => typeof v === 'string' ? (/^(id|pic|stand|icon|hue|key)$/.test(k) ? [] : [[p + k, v]]) : v && typeof v === 'object' ? deep(v, p + k + '.') : []);
   each('deaths', Object.entries(Q.RULERS).map(([k, o]) => [o.who, o]), [o => deep(o, '')]); for (const k of ['BY', 'ROWS', 'RISK', 'SAID', 'SEAT', 'PARDON']) each('deaths', [[k, Q[k]]], [o => deep(o, '')]); }
 // ---- end of THE DEATHS ----
+// ---- THE WORK (added block): followers with work, and work in camp (data/work.js). The lines of gains are built by the rules: work.test.js reads them as they are shown ----
+if (DATA.work) { const Q = DATA.work, deep = (o, p) => Object.entries(o).flatMap(([k, v]) => typeof v === 'string' ? (['icon', 'hue'].includes(k) ? [] : [[p + k, v]]) : v && typeof v === 'object' ? deep(v, p + k + '.') : []);
+  each('work', Object.entries(Q.KINDS), ['name', 'short', 'line', 'did', 'out']); each('work', Object.entries(Q.CAMP), ['name', 'line']); each('work', Object.entries(Q.WHO), ['no']); each('work', [['said', Q.SAID], ['ask', Q.ASK], ['call', Q.CALL]], [o => deep(o, '')]); }
+// ---- end of THE WORK ----
 // ---- THE LEDGER (added block): what anybody knows, and the words the ledger is written in (data/ledger.js) ----
 { const L = require('./ledger.js'), know = o => (o.know || []).map((k, i) => ['know[' + i + ']', k[1]]);
   each('ledger', L.REALMS.map(r => [r.name, r]), ['say']); each('ledger', L.REALMS.flatMap(r => [r.ruler, ...r.folk]).map(p => [p.name, p]), ['what', 'line', know]); each('ledger', L.QUARRELS.map(q => [q.over, q]), ['line']);

@@ -17,6 +17,7 @@ for (const f of ['ways.js', 'ui/ways-view.js', 'ui/ways-view.css']) copy(path.jo
 for (const f of ['orders.js', 'ui/orders-view.js', 'ui/orders-view.css']) copy(path.join(here, f), f);   // TRAVEL ORDERS (added line)
 for (const f of ['realms.js', 'ui/realms-view.js', 'ui/realms-view.css']) copy(path.join(here, f), f);   // THE REALMS (added line): a land at peace, the empty seat, and what realms do (their data is in data/game.js)
 for (const f of ['deaths.js', 'ui/deaths-view.js', 'ui/deaths-view.css']) copy(path.join(here, f), f);   // THE DEATHS (added line): rulers and lords who die without you (their data is in data/game.js)
+for (const f of ['work.js', 'ui/work-view.js', 'ui/work-view.css']) copy(path.join(here, f), f);   // THE WORK (added line): followers with work, and work in camp (their data is in data/game.js)
 for (const f of ['ledger.js', 'data/ledger.js', 'ui/ledger-view.js', 'ui/ledger-view.css', 'img/chart/chart-ground.webp', 'img/chart/chart-marks.webp']) copy(path.join(here, f), f);   // THE LEDGER (added line): the book, and the two pictures of its chart
 // the map: the generator's dealer, what each site holds, the baked continent, and the painter
 const noMap = []; for (const f of ['world.js', 'land.js', 'data/world-map.js', 'ui/map-roads.js', 'ui/map-view.js', 'ui/map-view.css']) { if (fs.existsSync(path.join(here, f))) copy(path.join(here, f), f); else noMap.push(f); }

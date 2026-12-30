@@ -618,9 +618,10 @@ function start(el, opts) {
     try { const st = S && S.map ? R.standing(S) : null; if (st) { const c = R.scene && st.kind === 'town' ? R.scene(S, st.site) : null, T = c && (c.siege ? 'siege' : c.fever ? 'fever' : null); v = Object.assign(v, { kind: st.kind, sub: st.sub, land: st.land && st.land.kind, ground: R.world(S).sites[st.site].biome, trouble: T }); } else if (S && S.g) v.land = S.g.kind; Q.look(S, v); } catch (e) { if (root.console) root.console.warn(e); } }
 
   // ------------------------------------------------------------------------------------------------ drawing and doing
+  const workSheets = {};   // THE WORK (added line): the sheets the player opens for a follower: 'send' and 'held' (work-view.js)
   function render() { if (fight) return; const f = K.fit(el, DESIGN); rv.style.width = f.w + 'px'; rv.style.height = f.h + 'px'; rv.style.transform = `scale(${f.z})`;
     // a sheet lies over whatever screen there is: the map, or, for a character with no map under it, an empty room (.rv-board)
-    const map = onMap(), top = () => ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'camp' && onMap() ? campSheet() : ui.sheet === 'menu' ? menuSheet() : '';
+    const map = onMap(), top = () => ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'camp' && onMap() ? campSheet() : workSheets[ui.sheet] && onMap() ? workSheets[ui.sheet]() : ui.sheet === 'menu' ? menuSheet() : '';
     // On the map these screens are clear: the map shows through, with the strip of the character over it, or a sheet and the whole panel.
     if (map) { const mode = planMode(); showMap(); layPlan(mode, f.z); const M = !ui.moving && S.modal && !mode ? modal() : ''; rv.className = 'rv onmap' + (M ? ' sheeted' : ''); let plan = ''; if (mode) { const P = planRows(mode); plan = planList(mode, P) + planItem(P.on, mode); }
       rv.innerHTML = (mode ? plan : M ? `<div class="rv-main">${M}</div>${side()}` : strip()) + top(); K.paint(rv); sideFit(rv); return; }
@@ -913,6 +914,31 @@ function start(el, opts) {
   }
   // ==================================================================================================================================================
   // end of TRAVEL ORDERS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE WORK (added block). Followers with work, and work in camp (play/game/work.js; design/world/living/WORK.md). What they look like is in ui/work-view.js.
+  // Two sheets that only the player opens (ui.sheet 'send' and 'held'). Laid over strip(), side(), characterSheet(), campSheet(), describe(), showMap() and act(), whose own lines stay as they are.
+  // ==================================================================================================================================================
+  if (root.WorkView && R.workOffers) { const WK = root.WorkView.make({ R, S: () => S, esc, plural, ui }), here = () => !!(S && S.map && onMap()); workSheets.send = () => WK.send(); workSheets.held = () => WK.held();
+    { const strip0 = strip; strip = () => here() ? WK.strip(strip0()) : strip0(); }
+    { const side0 = side; side = () => here() ? WK.side(side0()) : side0(); }
+    { const sheet0 = characterSheet; characterSheet = still => here() ? WK.character(sheet0(still), still) : sheet0(still); }
+    { const camp0 = campSheet; campSheet = () => WK.camp(camp0()); }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? WK.describe(s, out) : out; }; }
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.workInk) { const ink0 = mapView.ink, legend0 = mapView.legendMore, dress0 = mapView.dress; mapView.workInk = true; mapView.ink = env => { ink0(env); WK.ink(env); }; mapView.legendMore = () => (legend0 ? legend0() : '') + WK.legend(); mapView.dress = (box, s) => { dress0(box, s); if (here()) WK.dress(box, s); }; mapView.refresh(); } }; }
+    const openSend = (site, who) => { if (!onMap() || fight || ui.moving || ui.fault || S.modal || R.workWhy(S) || !S.me.followers.length) return false; ui.sendTo = site; if (who) ui.sendWho = who; ui.sheet = 'send'; K.tip.hide(); render(); return true; };
+    { const act0 = act; act = d => { const i = String(d).indexOf(':'), k = i < 0 ? String(d) : String(d).slice(0, i), a = i < 0 ? '' : String(d).slice(i + 1); if (!S || !S.map) return act0(d);
+        if (k === 'sendto') return openSend(+a); if (k === 'send' && !a) return openSend(null); if (k === 'who') { ui.sendWho = a; K.tip.hide(); return render(); } if (k === 'held') { if (!mapFree()) return; ui.sheet = 'held'; K.tip.hide(); return render(); }
+        if (k === 'eve') { const [who, id] = a.split('/'); if (ui.sheet !== 'camp' || !R.campSet(S, who, id)) return; K.tip.hide(); store.save(S); return render(); }
+        if (k === 'workmap') { ui.sheet = null; K.tip.hide(); render(); const s = R.world(S).sites[+a]; if (mapView && mapView.look) mapView.look(s.x, s.y); return; }
+        if (k !== 'send' && k !== 'call') return act0(d); K.tip.hide(); if (k === 'send' ? !R.sendWork(S, ui.sendWho, a, ui.sendTo) : !R.workAnswer(S, a)) return; ui.sheet = null; ui.said = null; if ((S.note || []).length) sayNote(''); heard(); settle(); }; }
+    // F opens the sheet, for the place that is chosen on the map if there is one, and closes it again
+    root.addEventListener('keydown', e => { if ((e.key !== 'f' && e.key !== 'F') || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !rv.isConnected || fight || !here() || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;
+      if (ui.sheet === 'send') { ui.sheet = null; render(); } else { const s = mapFree() && mapView && mapView.selected; if (!mapFree() || !openSend(s && s.id !== S.map.at && R.know(S, s.id) >= 1 ? s.id : null)) return; } e.stopImmediatePropagation(); e.preventDefault(); }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE WORK
   // ==================================================================================================================================================
   // ==================================================================================================================================================
   // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.
