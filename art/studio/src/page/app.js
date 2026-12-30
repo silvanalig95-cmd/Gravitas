@@ -458,6 +458,7 @@ function openAsset(id, list) {
   dirty = false;
   detailRow = '';
   pick = 0;
+  if ($('#viewer').hidden) $('#viewer').replaceChildren();   // or the picture that was open last would stand there until this one has been read
   $('#viewer').hidden = false;
   $('#viewer').scrollTop = 0;
   document.body.style.overflow = 'hidden';

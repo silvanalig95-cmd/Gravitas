@@ -5,39 +5,46 @@ using System.Text.RegularExpressions;
 namespace Gravitas.ArtStudio;
 
 /// <summary>
-/// The sounds of the game: which there are, their takes, which take the game uses, and the line of takes to make.
-/// ComfyUI makes them with Stable Audio 3. The files are the truth here as well:
+/// The sounds of the game: which there are, their directions, their takes, which takes the game uses, and the line of takes to make.
+/// ComfyUI makes them: Stable Audio 3 the effects, the ambience and the music, ACE Music V1 Flash what is sung. A direction (way) is one
+/// idea of a sound with words of its own. The game may use several takes of a sound; it plays them by turns.
+/// The files are the truth here as well:
 /// <code>
-/// sound/sounds.json                     every sound: model, length, number of takes, words, seed (committed; only read)
-/// sound/words.json                      words and lengths the designer changed on the page (committed)
-/// sound/incoming/&lt;id&gt;__&lt;take&gt;.flac      the takes (they stay on this computer)
-/// sound/incoming/takes.json             with which words each take was made (stays on this computer)
-/// sound/incoming/removed/               takes that were deleted: moved here, never erased
-/// sound/picked/&lt;id&gt;.flac                the take the game uses (committed)
-/// sound/picked/manifest.js              which sounds there are, for the game (committed)
-/// sound/picks.json                      which take each of them is, and its words (committed)
+/// sound/sounds.json                       every sound and its directions, and the models (committed; only read)
+/// sound/words.json                        words and lengths the designer changed, and directions of their own (committed)
+/// sound/incoming/&lt;id&gt;__&lt;take&gt;.flac|.opus   the takes (they stay on this computer)
+/// sound/incoming/takes.json               of which direction each take is, and with which words it was made (stays on this computer)
+/// sound/incoming/removed/                 takes that were deleted: moved here, never erased
+/// sound/picked/&lt;id&gt;__&lt;take&gt;.flac|.opus     the takes the game uses (committed)
+/// sound/picked/manifest.js                which sounds there are, for the game (committed)
+/// sound/picks.json                        of which direction each of them is, and its words (committed)
 /// </code>
-/// The takes carry the same names as those of sound/Make-Sounds.ps1, so each finds what the other made.
 /// ComfyUI does one thing at a time. While takes wait here the pictures are held back (see <see cref="Busy"/>), so
 /// that ComfyUI does not load the picture model and the sound model by turns.
 /// </summary>
 public sealed partial class Sounds : IAsyncDisposable
 {
-    private const int AtOnce = 2, FailuresToStop = 3, MostTakes = 99, MostAtATime = 12;
+    private const int AtOnce = 2, FailuresToStop = 3, MostTakes = 999, MostAtATime = 12, MostLetters = 3000;
 
-    /// <summary>Where ComfyUI's own copy of the three files lies. No account is needed there.</summary>
-    private const string Source = "https://huggingface.co/Comfy-Org/stable-audio-3/resolve/main/";
+    /// <summary>The boxes of ComfyUI every sound is saved with, and those each kind of model needs besides.</summary>
+    private static readonly string[] Common = ["CheckpointLoaderSimple", "KSampler", "VAEDecodeAudio", "SaveAudio", "SaveAudioOpus"];
+    private static readonly Dictionary<string, string[]> BoxesOf = new(StringComparer.Ordinal)
+    {
+        ["stable"] = ["CLIPLoader", "CLIPTextEncode", "EmptyLatentAudio"],
+        ["ace"] = ["TextEncodeAceMusicFlash", "EmptyAceMusicFlashLatentAudio", "ConditioningZeroOut"],
+    };
 
-    /// <summary>The boxes of ComfyUI a sound is made with.</summary>
-    private static readonly string[] Boxes = ["CheckpointLoaderSimple", "CLIPLoader", "CLIPTextEncode", "EmptyLatentAudio", "KSampler", "VAEDecodeAudio", "SaveAudio"];
-
-    private sealed record Sound(string Id, string Group, string Name, string Model, double Seconds, int Takes, bool Trial, string Prompt, long Seed);
-    private sealed record Voice(string Id, string File, int Steps, double Cfg);
-    private sealed record Missing(string What, string Url, string Folder);
+    /// <summary>What a sung piece is told besides its words: beats a minute, key, metre, language, and whether the model writes a score first.</summary>
+    private sealed record Plan(int Bpm, string Key, string Time, string Language, bool Score);
+    private sealed record Way(string Id, string Name, string Model, double Seconds, string Prompt, string Lyrics, Plan? Plan, bool Own = false);
+    private sealed record Sound(string Id, string Group, string Name, string Model, double Seconds, int Takes, bool Trial, long Seed, IReadOnlyList<Way> Ways);
+    private sealed record Voice(string Id, string Name, string For, string Kind, string File, string Url, double Gigabytes, int Steps, double Cfg, double Most, string Needs);
+    private sealed record Missing(string What, string Url, string Folder, string For, double Gigabytes, string? Update);
 
     private sealed class Job
     {
         public required string Id { get; init; }
+        public required string Way { get; init; }
         public required int Take { get; init; }
         public string? PromptId { get; set; }
         public DateTime? RunningSince { get; set; }
@@ -50,6 +57,7 @@ public sealed partial class Sounds : IAsyncDisposable
 
     private sealed record ComfyNow(string State, string Address = "", string Version = "", string Device = "", string? Encoder = null, bool Old = false)
     {
+        /// <summary>The models that can be used now, and the names of their files.</summary>
         public IReadOnlyDictionary<string, string> Files { get; init; } = new Dictionary<string, string>();
         public IReadOnlyList<Missing> Missing { get; init; } = [];
         public IReadOnlyList<string> Problems { get; init; } = [];
@@ -64,14 +72,15 @@ public sealed partial class Sounds : IAsyncDisposable
     private readonly List<Sound> list = [];
     private readonly Dictionary<string, Sound> byId = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Voice> voices = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, (string? Prompt, double? Seconds)> words = new(StringComparer.Ordinal);
+    /// <summary>By "sound/direction": what the designer changed, and the directions they wrote themselves.</summary>
+    private readonly SortedDictionary<string, JsonObject> words = new(StringComparer.Ordinal);
     private readonly Dictionary<string, JsonObject> takes = new(StringComparer.Ordinal), picks = new(StringComparer.Ordinal);
     private readonly List<Job> line = [];
     private readonly Dictionary<string, string> errors = new(StringComparer.Ordinal);
     private readonly Dictionary<string, (double Seconds, int Count)> took = new(StringComparer.Ordinal);
     private readonly SemaphoreSlim wake = new(0, 1);
     private readonly string clientId = Guid.NewGuid().ToString("N");
-    private string encoderFile = "";
+    private Missing? encoder;
     private string? notice, listFault;
     private DateTime listRead, wordsRead, takesRead, picksRead, asked = DateTime.MinValue, looked = DateTime.MinValue, lastArrival;
     private ComfyNow comfyNow = new("looking");
@@ -90,9 +99,9 @@ public sealed partial class Sounds : IAsyncDisposable
     }
 
     /// <summary>Takes are being made or wait, and ComfyUI can make them: the pictures wait until they are done. A take whose model is missing holds nothing up.</summary>
-    public bool Busy { get { lock (gate) return comfyNow.State == "ready" && line.Any(j => j.PromptId != null || Can(j.Id)); } }
+    public bool Busy { get { lock (gate) return comfyNow.State == "ready" && line.Any(j => j.PromptId != null || Can(j.Id, j.Way)); } }
 
-    private bool Can(string id) => byId.TryGetValue(id, out Sound? s) && comfyNow.Files.ContainsKey(s.Model);
+    private bool Can(string id, string way) => byId.TryGetValue(id, out Sound? s) && WayOf(s, way) is { } w && comfyNow.Files.ContainsKey(w.Model);
 
     /// <summary>The number of takes that are still to come.</summary>
     public int Waiting { get { lock (gate) return line.Count; } }
@@ -104,11 +113,15 @@ public sealed partial class Sounds : IAsyncDisposable
     private string TakesFile => Path.Combine(folder, "incoming", "takes.json");
     private string PicksFile => Path.Combine(folder, "picks.json");
     private string ManifestFile => Path.Combine(folder, "picked", "manifest.js");
-    private string TakeFile(string id, int take) => Path.Combine(folder, "incoming", $"{id}__{take}.flac");
-    private string PickedFile(string id) => Path.Combine(folder, "picked", id + ".flac");
+    private string Incoming => Path.Combine(folder, "incoming");
+    private string Removed => Path.Combine(folder, "incoming", "removed");
+    private string Picked => Path.Combine(folder, "picked");
     private static bool There(string file) => new FileInfo(file) is { Exists: true, Length: > 0 };
 
-    [GeneratedRegex(@"^([a-z0-9]+(?:-[a-z0-9]+)*)__([1-9][0-9]?)\z")]
+    /// <summary>What goes on for minutes is kept in a small file (Opus at 192 kbit/s), an effect in a lossless one.</summary>
+    private static bool Small(Sound s) => s.Group is "ambience" or "music";
+
+    [GeneratedRegex(@"^([a-z0-9]+(?:-[a-z0-9]+)*)__(0|[1-9][0-9]{0,2})\z")]
     private static partial Regex TakeShape();
 
     [GeneratedRegex(@"^[a-z0-9]+(?:-[a-z0-9]+)*\z")]
@@ -130,10 +143,52 @@ public sealed partial class Sounds : IAsyncDisposable
         {
             words.Clear();
             if (J.ReadFile(WordsFile) is JsonObject all)
-                foreach ((string id, JsonNode? w) in all) words[id] = (w.Str("prompt"), J.AsNumber(w.At("seconds")));
+                foreach ((string key, JsonNode? w) in all)
+                    if (w is JsonObject o)
+                        // Before there were directions, a sound had one set of words. What the designer wrote then is a direction of theirs now.
+                        words[key.Contains('/') ? key : key + "/own1"] = (JsonObject)o.DeepClone();
         }
         if (Changed(TakesFile, ref takesRead)) ReadRecords(TakesFile, takes);
-        if (Changed(PicksFile, ref picksRead)) ReadRecords(PicksFile, picks);
+        if (Changed(PicksFile, ref picksRead)) ReadPicks();
+        Adopt();
+    }
+
+    /// <summary>The records of the takes in use, by "sound__take". Earlier each sound had one, by its own name.</summary>
+    private void ReadPicks()
+    {
+        picks.Clear();
+        if (J.ReadFile(PicksFile) is not JsonObject all) return;
+        foreach ((string id, JsonNode? r) in all)
+            foreach (JsonNode? one in r is JsonArray many ? many : (IEnumerable<JsonNode?>)[r])
+                if (one is JsonObject o) picks[$"{id}__{J.AsWhole(o.At("take")) ?? 0}"] = (JsonObject)o.DeepClone();
+    }
+
+    /// <summary>
+    /// A sound the game used before it could use several lies in picked/&lt;id&gt;.flac. It gets the number of its take: the record says it, or
+    /// the take with the same content is it. 0: no take is known to be it.
+    /// </summary>
+    private void Adopt()
+    {
+        if (!Directory.Exists(Picked)) return;
+        bool any = false;
+        foreach (Sound s in list)
+        {
+            string old = Path.Combine(Picked, s.Id + ".flac");
+            if (!There(old)) continue;
+            string head = s.Id + "__";
+            int take = picks.Keys.Where(k => k.StartsWith(head, StringComparison.Ordinal)).Select(k => int.Parse(k[head.Length..], CultureInfo.InvariantCulture)).FirstOrDefault(-1);
+            if (take < 0)
+            {
+                byte[] sound = File.ReadAllBytes(old);
+                take = 0;
+                foreach (int n in TakesOf(s.Id).Keys)
+                    if (FileOf(s.Id, n) is { } file && new FileInfo(file).Length == sound.Length && File.ReadAllBytes(file).AsSpan().SequenceEqual(sound)) { take = n; break; }
+                picks[head + take] = RecordOf(s.Id, take);
+            }
+            File.Move(old, Path.Combine(Picked, $"{head}{take}.flac"), overwrite: true);
+            any = true;
+        }
+        if (any) SavePicks();
     }
 
     private static void ReadRecords(string file, Dictionary<string, JsonObject> into)
@@ -155,59 +210,78 @@ public sealed partial class Sounds : IAsyncDisposable
             listFault = "The list of sounds (sound/sounds.json) is not there or could not be read. Sync the repository again.";
             return;
         }
-        encoderFile = all.Str("text_encoder") ?? "";
+        JsonNode? text = all.At("text_encoder");
+        encoder = text.Str("file") is { } name ? new Missing(name, text.Str("url") ?? "", @"ComfyUI\models\text_encoders", "All but the sung pieces", text.Num("gb", 0), null) : null;
         if (all.At("models") is JsonObject models)
-            foreach ((string id, JsonNode? m) in models) voices[id] = new Voice(id, m.Str("file") ?? "", (int)m.Num("steps", 8), m.Num("cfg", 1));
+            foreach ((string id, JsonNode? m) in models)
+                if (BoxesOf.ContainsKey(m.Str("kind") ?? ""))
+                    voices[id] = new Voice(id, m.Str("name") ?? id, m.Str("for") ?? "", m.Str("kind")!, m.Str("file") ?? "", m.Str("url") ?? "", m.Num("gb", 0), (int)m.Num("steps", 8), m.Num("cfg", 1), m.Num("most", 120), m.Str("needs") ?? "");
         if (all.At("sounds") is not JsonArray sounds) return;
         foreach (JsonNode? s in sounds)
         {
             string id = s.Str("id") ?? "";
             if (!IdShape().IsMatch(id) || byId.ContainsKey(id) || !voices.ContainsKey(s.Str("model") ?? "")) continue;
+            var ways = new List<Way>();
+            foreach (JsonNode? w in s.At("ways") as JsonArray ?? [])
+            {
+                string model = w.Str("model") ?? s.Str("model")!, way = w.Str("id") ?? "";
+                if (!IdShape().IsMatch(way) || !voices.ContainsKey(model) || ways.Any(x => x.Id == way)) continue;
+                JsonNode? plan = w.At("plan");
+                ways.Add(new Way(way, w.Str("name") ?? way, model, w.Num("seconds", s.Num("seconds", 3)), w.Str("prompt") ?? "", w.Str("lyrics") ?? "",
+                    plan is JsonObject ? new Plan((int)plan.Num("bpm", 80), plan.Str("key") ?? "D minor", plan.Str("time") ?? "4", plan.Str("language") ?? "la", plan.Flag("score")) : null));
+            }
+            if (ways.Count == 0) continue;
             var sound = new Sound(id, s.Str("group") ?? "", s.Str("name") ?? id, s.Str("model")!, s.Num("seconds", 3), (int)Math.Clamp(s.Num("takes", 2), 1, MostAtATime),
-                s.Flag("trial"), s.Str("prompt") ?? "", J.AsWhole(s.At("seed")) ?? 1);
+                s.Flag("trial"), J.AsWhole(s.At("seed")) ?? 1, ways);
             list.Add(sound);
             byId[id] = sound;
         }
     }
 
-    private (string Prompt, double Seconds) WordsOf(Sound s) =>
-        words.TryGetValue(s.Id, out (string? Prompt, double? Seconds) w) ? (w.Prompt ?? s.Prompt, w.Seconds ?? s.Seconds) : (s.Prompt, s.Seconds);
+    /// <summary>The directions of a sound as they are now: those of the list with what the designer changed, then the designer's own.</summary>
+    private List<Way> WaysOf(Sound s)
+    {
+        var all = new List<Way>();
+        foreach (Way w in s.Ways)
+            all.Add(words.TryGetValue($"{s.Id}/{w.Id}", out JsonObject? c)
+                ? w with { Prompt = c.Str("prompt") ?? w.Prompt, Lyrics = c.Str("lyrics") ?? w.Lyrics, Seconds = J.AsNumber(c.At("seconds")) ?? w.Seconds } : w);
+        string head = s.Id + "/";
+        foreach ((string key, JsonObject c) in words)
+        {
+            if (!key.StartsWith(head, StringComparison.Ordinal) || !IdShape().IsMatch(key[head.Length..]) || all.Any(w => w.Id == key[head.Length..])) continue;
+            string model = c.Str("model") is { } m && voices.ContainsKey(m) ? m : s.Model;
+            all.Add(new Way(key[head.Length..], c.Str("name") ?? "Your own words", model, J.AsNumber(c.At("seconds")) ?? s.Seconds, c.Str("prompt") ?? s.Ways[0].Prompt, c.Str("lyrics") ?? "",
+                voices[model].Kind == "ace" ? s.Ways.FirstOrDefault(w => w.Plan != null)?.Plan ?? new Plan(80, "D minor", "4", "la", false) : null, Own: true));
+        }
+        return all;
+    }
 
-    /// <summary>The takes there are, by sound.</summary>
-    private Dictionary<string, SortedDictionary<int, long>> TakesThere(string under = "incoming")
+    private Way? WayOf(Sound s, string way) => WaysOf(s).Find(w => w.Id == way);
+
+    /// <summary>The takes there are, by sound: their numbers, and when each was made.</summary>
+    private Dictionary<string, SortedDictionary<int, long>> TakesThere(string? under = null)
     {
         var found = new Dictionary<string, SortedDictionary<int, long>>(StringComparer.Ordinal);
-        var where = new DirectoryInfo(Path.Combine(folder, under));
+        var where = new DirectoryInfo(under ?? Incoming);
         if (!where.Exists) return found;
-        foreach (FileInfo file in where.EnumerateFiles("*.flac"))
+        foreach (FileInfo file in where.EnumerateFiles())
         {
+            if (file.Extension is not (".flac" or ".opus") || file.Length == 0) continue;
             Match m = TakeShape().Match(Path.GetFileNameWithoutExtension(file.Name));
-            if (!m.Success || file.Length == 0 || !byId.ContainsKey(m.Groups[1].Value)) continue;
+            if (!m.Success || !byId.ContainsKey(m.Groups[1].Value)) continue;
             if (!found.TryGetValue(m.Groups[1].Value, out SortedDictionary<int, long>? of)) found[m.Groups[1].Value] = of = [];
             of[int.Parse(m.Groups[2].ValueSpan, CultureInfo.InvariantCulture)] = file.LastWriteTimeUtc.Ticks;
         }
         return found;
     }
 
-    /// <summary>
-    /// Which take the game uses. The record says it. Where a sound was picked without one (by the script), the take
-    /// with the same content is it. 0: a sound is there, and no take is known to be it.
-    /// </summary>
-    private int? PickOf(string id, SortedDictionary<int, long>? there)
+    private SortedDictionary<int, long> TakesOf(string id, string? under = null) => TakesThere(under).GetValueOrDefault(id) ?? [];
+
+    private static string? FileIn(string where, string id, int take)
     {
-        string picked = PickedFile(id);
-        if (!There(picked)) return null;
-        if (picks.TryGetValue(id, out JsonObject? r)) return (int)(J.AsWhole(r.At("take")) ?? 0);
-        if (there == null) return 0;
-        long size = new FileInfo(picked).Length;
-        foreach (int take in there.Keys)
-            if (new FileInfo(TakeFile(id, take)).Length == size && File.ReadAllBytes(TakeFile(id, take)).AsSpan().SequenceEqual(File.ReadAllBytes(picked)))
-            {
-                picks[id] = RecordOf(id, take);
-                SavePicks();
-                return take;
-            }
-        return 0;
+        foreach (string kind in new[] { ".flac", ".opus" })
+            if (Path.Combine(where, $"{id}__{take}{kind}") is var file && There(file)) return file;
+        return null;
     }
 
     private JsonObject RecordOf(string id, int take)
@@ -216,6 +290,10 @@ public sealed partial class Sounds : IAsyncDisposable
         r["take"] = take;
         return r;
     }
+
+    /// <summary>How many takes of a direction were ever made, the deleted ones among them: one that was no good is not missing.</summary>
+    private int Made(string id, string way, params Dictionary<string, SortedDictionary<int, long>>[] where) =>
+        where.SelectMany(w => w.GetValueOrDefault(id)?.Keys ?? Enumerable.Empty<int>()).Distinct().Count(n => takes.TryGetValue($"{id}__{n}", out JsonObject? r) && r.Str("way") == way) + line.Count(j => j.Id == id && j.Way == way);
 
     private void SaveRecords(string file, IEnumerable<KeyValuePair<string, JsonObject>> records, ref DateTime read)
     {
@@ -227,34 +305,45 @@ public sealed partial class Sounds : IAsyncDisposable
 
     private void SaveTakes() => SaveRecords(TakesFile, takes.OrderBy(p => p.Key, StringComparer.Ordinal), ref takesRead);
 
-    /// <summary>Notes the picks, and tells the game which sounds there are.</summary>
+    /// <summary>Notes the takes in use, and tells the game which sounds there are.</summary>
     private void SavePicks()
     {
-        SaveRecords(PicksFile, list.Where(s => picks.ContainsKey(s.Id)).Select(s => KeyValuePair.Create(s.Id, picks[s.Id])), ref picksRead);
+        Dictionary<string, SortedDictionary<int, long>> used = TakesThere(Picked);
+        var all = new JsonObject();
+        foreach (Sound s in list)
+        {
+            if (!used.TryGetValue(s.Id, out SortedDictionary<int, long>? of)) continue;
+            var many = new JsonArray();
+            foreach (int take in of.Keys) many.Put(picks.TryGetValue($"{s.Id}__{take}", out JsonObject? r) ? r.DeepClone() : RecordOf(s.Id, take));
+            all[s.Id] = many;
+        }
+        J.WriteFile(PicksFile, J.Text(all, indented: true) + "\n");
+        picksRead = File.GetLastWriteTimeUtc(PicksFile);
         WriteManifest();
     }
 
     private void WriteManifest()
     {
+        Dictionary<string, SortedDictionary<int, long>> used = TakesThere(Picked);
         var there = new JsonObject();
         foreach (Sound s in list)
-            if (new FileInfo(PickedFile(s.Id)) is { Exists: true, Length: > 0 } file)
-                there[s.Id] = new JsonObject { ["file"] = s.Id + ".flac", ["group"] = s.Group, ["size"] = file.Length, ["take"] = picks.TryGetValue(s.Id, out JsonObject? r) ? J.AsWhole(r.At("take")) ?? 0 : 0 };
-        string text = "window.GRAVITAS_SOUNDS = " + J.Text(new JsonObject { ["v"] = 1, ["sounds"] = there }) + ";\n";
+        {
+            if (!used.TryGetValue(s.Id, out SortedDictionary<int, long>? of)) continue;
+            var files = new JsonArray();
+            foreach (int take in of.Keys)
+                if (FileIn(Picked, s.Id, take) is { } file) files.Put(new JsonObject { ["file"] = Path.GetFileName(file), ["size"] = new FileInfo(file).Length, ["take"] = take });
+            there[s.Id] = new JsonObject { ["group"] = s.Group, ["files"] = files };
+        }
+        string text = "window.GRAVITAS_SOUNDS = " + J.Text(new JsonObject { ["v"] = 2, ["sounds"] = there }) + ";\n";
         bool was = File.Exists(ManifestFile);
         if (was ? File.ReadAllText(ManifestFile).ReplaceLineEndings("\n") == text : there.Count == 0) return;
         J.WriteFile(ManifestFile, text);
     }
 
-    /// <summary>The file of a take, or with take 0 the sound the game uses. Null when there is none.</summary>
+    /// <summary>The file of a take. One that is gone from the takes and still used by the game is found there. Null when there is none.</summary>
     public string? FileOf(string id, int take)
     {
-        lock (gate)
-        {
-            if (!byId.ContainsKey(id) || take is < 0 or > MostTakes) return null;
-            string file = take == 0 ? PickedFile(id) : TakeFile(id, take);
-            return There(file) ? file : null;
-        }
+        lock (gate) return !byId.ContainsKey(id) || take is < 0 or > MostTakes ? null : FileIn(Incoming, id, take) ?? FileIn(Picked, id, take);
     }
 
     // ------------------------------------------------------------------ what the page shows
@@ -267,40 +356,59 @@ public sealed partial class Sounds : IAsyncDisposable
             if (asked - looked > TimeSpan.FromSeconds(tuning.StatusSeconds)) Wake();
             Refresh();
             WriteManifest();
-            Dictionary<string, SortedDictionary<int, long>> there = TakesThere();
+            Dictionary<string, SortedDictionary<int, long>> there = TakesThere(), used = TakesThere(Picked), gone = TakesThere(Removed);
             var sounds = new JsonArray();
             foreach (Sound s in list)
             {
-                (string prompt, double seconds) = WordsOf(s);
                 there.TryGetValue(s.Id, out SortedDictionary<int, long>? of);
-                var made = new JsonArray();
-                foreach ((int take, long t) in of ?? [])
+                used.TryGetValue(s.Id, out SortedDictionary<int, long>? inUse);
+                var all = new SortedDictionary<int, long>(of ?? []);
+                foreach ((int take, long t) in inUse ?? []) all.TryAdd(take, t);
+                List<Way> directions = WaysOf(s);
+                var ways = new JsonArray();
+                var made = directions.ToDictionary(w => w.Id, _ => new JsonArray(), StringComparer.Ordinal);
+                var old = new JsonArray();
+                foreach ((int take, long t) in all)
                 {
-                    string? with = takes.TryGetValue($"{s.Id}__{take}", out JsonObject? r) ? r.Str("prompt") : null;
-                    made.Put(new JsonObject { ["n"] = take, ["t"] = t.ToString(CultureInfo.InvariantCulture), ["before"] = with != null && with != prompt ? with : null });
+                    JsonObject? r = takes.GetValueOrDefault($"{s.Id}__{take}") ?? picks.GetValueOrDefault($"{s.Id}__{take}");
+                    Way? way = directions.Find(w => w.Id == r.Str("way"));
+                    string? with = r.Str("prompt");
+                    bool other = with != null && (way == null || with != way.Prompt || (r.Str("lyrics") ?? "") != way.Lyrics);
+                    (way == null ? old : made[way.Id]).Put(new JsonObject
+                    {
+                        ["n"] = take, ["t"] = t.ToString(CultureInfo.InvariantCulture), ["use"] = inUse?.ContainsKey(take) == true, ["before"] = other ? with : null,
+                    });
                 }
-                var o = new JsonObject
+                int lacking = 0;
+                foreach (Way w in directions)
                 {
-                    ["id"] = s.Id, ["group"] = s.Group, ["name"] = s.Name, ["model"] = s.Model, ["trial"] = s.Trial, ["takes"] = s.Takes,
-                    ["prompt"] = prompt, ["seconds"] = seconds, ["changed"] = prompt != s.Prompt || seconds != s.Seconds, ["made"] = made, ["waiting"] = line.Count(j => j.Id == s.Id),
-                    ["now"] = line.Any(j => j.Id == s.Id && j.RunningSince != null), ["error"] = errors.GetValueOrDefault(s.Id),
-                };
-                if (PickOf(s.Id, of) is { } pick)
-                {
-                    o["pick"] = pick;
-                    o["pickT"] = File.GetLastWriteTimeUtc(PickedFile(s.Id)).Ticks.ToString(CultureInfo.InvariantCulture);
+                    Way? listed = s.Ways.FirstOrDefault(x => x.Id == w.Id);
+                    int lacks = Math.Max(0, s.Takes - Made(s.Id, w.Id, there, gone));
+                    lacking += lacks;
+                    ways.Put(new JsonObject
+                    {
+                        ["id"] = w.Id, ["name"] = w.Name, ["model"] = w.Model, ["prompt"] = w.Prompt, ["lyrics"] = w.Plan != null ? w.Lyrics : null, ["seconds"] = w.Seconds, ["own"] = w.Own,
+                        ["changed"] = listed != null && listed != w, ["made"] = made[w.Id], ["lacks"] = lacks, ["waiting"] = line.Count(j => j.Id == s.Id && j.Way == w.Id),
+                        ["now"] = line.Any(j => j.Id == s.Id && j.Way == w.Id && j.RunningSince != null), ["error"] = errors.GetValueOrDefault($"{s.Id}/{w.Id}"),
+                    });
                 }
-                sounds.Put(o);
+                sounds.Put(new JsonObject
+                {
+                    ["id"] = s.Id, ["group"] = s.Group, ["name"] = s.Name, ["model"] = s.Model, ["trial"] = s.Trial, ["takes"] = s.Takes, ["seconds"] = s.Seconds,
+                    ["used"] = inUse?.Count ?? 0, ["made"] = all.Count, ["lacks"] = lacking, ["ways"] = ways, ["old"] = old,
+                });
             }
+            var models = new JsonObject();
+            foreach (Voice v in voices.Values) models[v.Id] = new JsonObject { ["name"] = v.Name, ["sung"] = v.Kind == "ace", ["most"] = v.Most, ["there"] = comfyNow.Files.ContainsKey(v.Id) };
             var missing = new JsonArray();
-            foreach (Missing m in comfyNow.Missing) missing.Put(new JsonObject { ["file"] = m.What, ["url"] = m.Url, ["folder"] = m.Folder });
+            foreach (Missing m in comfyNow.Missing) missing.Put(new JsonObject { ["file"] = m.What, ["url"] = m.Url, ["folder"] = m.Folder, ["for"] = m.For, ["gb"] = m.Gigabytes, ["update"] = m.Update });
             var problems = new JsonArray();
             foreach (string p in comfyNow.Problems) problems.Put(p);
             Job? now = line.FirstOrDefault(j => j.RunningSince != null);
             double left = 0;
             bool known = line.Count > 0;
             foreach (Job j in line)
-                if (byId.TryGetValue(j.Id, out Sound? s) && took.TryGetValue(s.Model, out (double Seconds, int Count) t)) left += t.Seconds / t.Count;
+                if (byId.TryGetValue(j.Id, out Sound? s) && WayOf(s, j.Way) is { } w && took.TryGetValue(w.Model, out (double Seconds, int Count) t)) left += t.Seconds / t.Count;
                 else known = false;
             return J.Text(new JsonObject
             {
@@ -312,10 +420,11 @@ public sealed partial class Sounds : IAsyncDisposable
                 },
                 ["line"] = new JsonObject
                 {
-                    ["count"] = line.Count, ["now"] = now == null ? null : byId.GetValueOrDefault(now.Id)?.Name, ["take"] = now?.Take ?? 0,
+                    ["count"] = line.Count, ["now"] = now == null || !byId.TryGetValue(now.Id, out Sound? being) ? null : $"{being.Name} ({WayOf(being, now.Way)?.Name})", ["take"] = now?.Take ?? 0,
                     ["since"] = now?.RunningSince is { } began ? Math.Round((DateTime.UtcNow - began).TotalSeconds) : 0,
                     ["left"] = known ? Math.Round(left) : null, ["painting"] = painting && now == null, ["notice"] = notice,
                 },
+                ["models"] = models,
                 ["sounds"] = sounds,
             });
         }
@@ -325,55 +434,61 @@ public sealed partial class Sounds : IAsyncDisposable
 
     private static string Count(int n) => n == 1 ? "1 take" : $"{n} takes";
 
-    /// <summary>Puts takes into the line until each sound of the choice has as many as the list asks for. A sound that is picked needs no more.</summary>
-    public Said Make(string? group, bool trial)
+    /// <summary>
+    /// Puts takes into the line until each direction of the choice (the trial, a group, a sound, or all) has as many as the list asks for.
+    /// Takes that were deleted count: they are not made again by this button.
+    /// </summary>
+    public Said Make(string? group, bool trial, string? id = null)
     {
         lock (gate)
         {
             Refresh();
-            Dictionary<string, SortedDictionary<int, long>> there = TakesThere();
-            int added = 0, left = 0;
-            // The effects first, then the large model: ComfyUI loads each model once.
-            foreach (Sound s in list.Where(s => trial ? s.Trial : string.IsNullOrEmpty(group) || s.Group == group).OrderBy(s => s.Model == "sfx" ? 0 : 1))
+            Dictionary<string, SortedDictionary<int, long>> there = TakesThere(), gone = TakesThere(Removed);
+            int added = 0;
+            var left = new SortedSet<string>(StringComparer.Ordinal);
+            List<string> order = [.. voices.Keys];
+            // One model after the other: ComfyUI loads each of them once.
+            foreach ((Sound s, Way w) in list.Where(s => trial ? s.Trial : !string.IsNullOrEmpty(id) ? s.Id == id : string.IsNullOrEmpty(group) || s.Group == group)
+                .SelectMany(s => WaysOf(s).Select(w => (s, w))).OrderBy(x => order.IndexOf(x.w.Model)).ToList())
             {
-                if (There(PickedFile(s.Id))) continue;
-                if (comfyNow.State == "ready" && !Can(s.Id)) { left++; continue; }
-                int have = (there.TryGetValue(s.Id, out SortedDictionary<int, long>? of) ? of.Count : 0) + line.Count(j => j.Id == s.Id);
-                added += Add(s, s.Takes - have, there);
+                int lacks = s.Takes - Made(s.Id, w.Id, there, gone);
+                if (lacks <= 0) continue;
+                if (comfyNow.State == "ready" && !comfyNow.Files.ContainsKey(w.Model)) { left.Add(voices[w.Model].Name); continue; }
+                added += Add(s, w.Id, lacks, there, gone);
             }
-            string rest = left == 0 ? "" : $" {left} {(left == 1 ? "sound was" : "sounds were")} left out, because the model for {(left == 1 ? "it" : "them")} is missing.";
-            if (added == 0 && left > 0) return new Said(false, "Nothing was put into the line." + rest);
-            if (added == 0) return new Said(true, line.Count > 0 ? "These takes wait in the line already." : "Nothing is missing here: every sound has its takes, or is picked.");
+            string rest = left.Count == 0 ? "" : $" What needs the {string.Join(" or the ", left.Select(n => n.ToLowerInvariant()))} was left out, because that file is missing.";
+            if (added == 0 && left.Count > 0) return new Said(false, "Nothing was put into the line." + rest);
+            if (added == 0) return new Said(true, line.Count > 0 ? "These takes wait in the line already." : "Nothing is missing here: every direction has its takes.");
             Begin();
             return new Said(true, Count(added) + (added == 1 ? " was" : " were") + " put into the line." + rest);
         }
     }
 
-    public Said More(string id, int count)
+    public Said More(string id, string way, int count)
     {
         lock (gate)
         {
             Refresh();
-            if (!byId.TryGetValue(id, out Sound? s)) return new Said(false, "This sound is not in the list.");
-            if (comfyNow.State == "ready" && !Can(id)) return new Said(false, $"The model for “{s.Name}” is missing: {voices[s.Model].File}. The box about ComfyUI says where to get it.");
-            int added = Add(s, Math.Clamp(count, 1, MostAtATime), TakesThere(), first: true);
+            if (!byId.TryGetValue(id, out Sound? s) || WayOf(s, way) is not { } w) return new Said(false, "This direction is not in the list.");
+            if (comfyNow.State == "ready" && !comfyNow.Files.ContainsKey(w.Model)) return new Said(false, $"The model for this is missing: {voices[w.Model].File}. The box about ComfyUI says where to get it.");
+            int added = Add(s, w.Id, Math.Clamp(count, 1, MostAtATime), TakesThere(), TakesThere(Removed), first: true);
             if (added == 0) return new Said(false, $"“{s.Name}” has {MostTakes} takes. Delete some of them first.");
             Begin();
-            return new Said(true, $"{Count(added)} of “{s.Name}” {(added == 1 ? "comes" : "come")} next.");
+            return new Said(true, $"{Count(added)} of “{s.Name}” ({w.Name}) {(added == 1 ? "comes" : "come")} next.");
         }
     }
 
     /// <summary>The numbers of deleted takes are not used again: their seed would give the same sound again.</summary>
-    private int Add(Sound s, int count, Dictionary<string, SortedDictionary<int, long>> there, bool first = false)
+    private int Add(Sound s, string way, int count, Dictionary<string, SortedDictionary<int, long>> there, Dictionary<string, SortedDictionary<int, long>> gone, bool first = false)
     {
         if (count <= 0) return 0;
         int top = 0;
-        if (there.TryGetValue(s.Id, out SortedDictionary<int, long>? of) && of.Count > 0) top = of.Keys.Last();
-        if (TakesThere(Path.Combine("incoming", "removed")).TryGetValue(s.Id, out SortedDictionary<int, long>? gone) && gone.Count > 0) top = Math.Max(top, gone.Keys.Last());
+        foreach (Dictionary<string, SortedDictionary<int, long>> where in new[] { there, gone, TakesThere(Picked) })
+            if (where.TryGetValue(s.Id, out SortedDictionary<int, long>? of) && of.Count > 0) top = Math.Max(top, of.Keys.Last());
         foreach (Job j in line.Where(j => j.Id == s.Id)) top = Math.Max(top, j.Take);
         int at = first ? line.FindLastIndex(j => j.PromptId != null) + 1 : line.Count, added = 0;
-        while (added < count && top < MostTakes) line.Insert(at + added++, new Job { Id = s.Id, Take = ++top });
-        if (added > 0) errors.Remove(s.Id);
+        while (added < count && top < MostTakes) line.Insert(at + added++, new Job { Id = s.Id, Way = way, Take = ++top });
+        if (added > 0) errors.Remove($"{s.Id}/{way}");
         return added;
     }
 
@@ -395,31 +510,34 @@ public sealed partial class Sounds : IAsyncDisposable
         }
     }
 
-    /// <summary>The game uses this take from now on. The file is copied, so the take stays where it is.</summary>
+    /// <summary>The game uses this take as well from now on, by turns with the others in use. The file is copied, so the take stays where it is.</summary>
     public Said Pick(string id, int take)
     {
         lock (gate)
         {
-            if (!byId.TryGetValue(id, out Sound? s) || take < 1 || FileOf(id, take) is not { } file) return new Said(false, "That take is no longer there.");
-            J.WriteFile(PickedFile(id), File.ReadAllBytes(file));
-            picks[id] = RecordOf(id, take);
+            Refresh();
+            if (!byId.TryGetValue(id, out Sound? s) || take is < 1 or > MostTakes || FileIn(Incoming, id, take) is not { } file) return new Said(false, "That take is no longer there.");
+            J.WriteFile(Path.Combine(Picked, Path.GetFileName(file)), File.ReadAllBytes(file));
+            picks[$"{id}__{take}"] = RecordOf(id, take);
             SavePicks();
-            return new Said(true, $"The game now uses take {take} of “{s.Name}”.");
+            int n = TakesOf(id, Picked).Count;
+            return new Said(true, n == 1 ? $"The game now uses take {take} of “{s.Name}”." : $"The game now plays {n} takes of “{s.Name}” by turns.");
         }
     }
 
-    public Said Unpick(string id)
+    public Said Unpick(string id, int take)
     {
         lock (gate)
         {
-            if (!byId.TryGetValue(id, out Sound? s) || !There(PickedFile(id))) return new Said(false, "The game has no sound here.");
-            // When no take holds the same sound, it is kept with the deleted takes.
-            int take = PickOf(id, TakesThere().GetValueOrDefault(id)) ?? 0;
-            if (take > 0 && There(TakeFile(id, take))) File.Delete(PickedFile(id));
-            else Aside(PickedFile(id), id, take);
-            picks.Remove(id);
+            Refresh();
+            if (!byId.TryGetValue(id, out Sound? s) || take is < 0 or > MostTakes || FileIn(Picked, id, take) is not { } file) return new Said(false, "The game does not use that take.");
+            // When the take itself is gone, its sound is kept with the deleted ones.
+            if (FileIn(Incoming, id, take) != null) File.Delete(file);
+            else Aside(file);
+            picks.Remove($"{id}__{take}");
             SavePicks();
-            return new Said(true, $"The game no longer has a sound for “{s.Name}”.");
+            int n = TakesOf(id, Picked).Count;
+            return new Said(true, n == 0 ? $"The game no longer has a sound for “{s.Name}”." : $"Taken out. The game uses {(n == 1 ? "1 other take" : $"{n} other takes")} of “{s.Name}”.");
         }
     }
 
@@ -427,52 +545,78 @@ public sealed partial class Sounds : IAsyncDisposable
     {
         lock (gate)
         {
-            if (!byId.TryGetValue(id, out Sound? s) || take < 1 || FileOf(id, take) is not { } file) return new Said(false, "That take is no longer there.");
-            Aside(file, id, take);
+            if (!byId.TryGetValue(id, out Sound? s) || take is < 1 or > MostTakes || FileIn(Incoming, id, take) is not { } file) return new Said(false, "That take is no longer there.");
+            Aside(file);
             return new Said(true, $"Take {take} of “{s.Name}” was deleted. It lies in sound/incoming/removed.");
         }
     }
 
-    private void Aside(string file, string id, int take)
+    private void Aside(string file)
     {
-        string removed = Path.Combine(folder, "incoming", "removed"), to = Path.Combine(removed, take > 0 ? $"{id}__{take}.flac" : $"{id}__picked.flac");
-        Directory.CreateDirectory(removed);
-        for (int i = 2; File.Exists(to); i++) to = Path.Combine(removed, $"{id}__{take}-{i}.flac");
+        string name = Path.GetFileNameWithoutExtension(file), kind = Path.GetExtension(file), to = Path.Combine(Removed, name + kind);
+        Directory.CreateDirectory(Removed);
+        for (int i = 2; File.Exists(to); i++) to = Path.Combine(Removed, $"{name}-{i}{kind}");
         File.Move(file, to);
     }
 
-    /// <summary>Other words or another length for a sound. Empty words bring back those of the list.</summary>
-    public Said Words(string id, string prompt, double? seconds, bool make)
+    /// <summary>
+    /// Other words or another length for a direction. Empty words bring back those of the list, and take away a direction of the designer's
+    /// own. The direction "new" is one more of the designer's own.
+    /// </summary>
+    public Said Words(string id, string way, string prompt, string? lyrics, double? seconds, string? name, string? model, bool make)
     {
+        string said;
         lock (gate)
         {
             Refresh();
             if (!byId.TryGetValue(id, out Sound? s)) return new Said(false, "This sound is not in the list.");
             prompt = prompt.ReplaceLineEndings(" ").Trim();
-            if (prompt.Length > 1000) return new Said(false, "That is too long. A few short phrases work best.");
-            double most = s.Model == "sfx" ? 120 : 360;
-            double length = Math.Round(Math.Clamp(seconds ?? s.Seconds, 1, most), 1);
-            if (prompt.Length == 0) { prompt = s.Prompt; length = s.Seconds; }
-            if (prompt == s.Prompt && length == s.Seconds) words.Remove(id);
-            else words[id] = (prompt == s.Prompt ? null : prompt, length == s.Seconds ? null : length);
-            var all = new JsonObject();
-            foreach (Sound one in list)
-                if (words.TryGetValue(one.Id, out (string? Prompt, double? Seconds) w))
+            lyrics = lyrics?.ReplaceLineEndings("\n").Trim();
+            if (prompt.Length > 1000 || lyrics?.Length > MostLetters) return new Said(false, "That is too long. A few short phrases work best.");
+            Way? listed = s.Ways.FirstOrDefault(w => w.Id == way), was = way == "new" ? null : WayOf(s, way);
+            if (way == "new")
+            {
+                if (prompt.Length == 0) return new Said(false, "Write the words for the new direction first.");
+                int n = 1;
+                while (words.ContainsKey($"{id}/own{n}") || takes.Values.Any(r => r.Str("way") == $"own{n}")) n++;
+                way = $"own{n}";
+            }
+            else if (was == null) return new Said(false, "This direction is no longer there.");
+            string with = listed != null ? listed.Model : model != null && voices.ContainsKey(model) ? model : was?.Model ?? s.Model;
+            double length = Math.Round(Math.Clamp(seconds ?? was?.Seconds ?? s.Seconds, 1, voices[with].Most), 1);
+            var o = new JsonObject();
+            if (listed != null)
+            {
+                if (prompt.Length > 0)
                 {
-                    var o = new JsonObject();
-                    if (w.Prompt != null) o["prompt"] = w.Prompt;
-                    if (w.Seconds != null) o["seconds"] = w.Seconds;
-                    all[one.Id] = o;
+                    if (prompt != listed.Prompt) o["prompt"] = prompt;
+                    if (lyrics != null && lyrics != listed.Lyrics) o["lyrics"] = lyrics;
+                    if (length != listed.Seconds) o["seconds"] = length;
                 }
+            }
+            else if (prompt.Length > 0)
+            {
+                name = name?.ReplaceLineEndings(" ").Trim();
+                o["name"] = name is { Length: > 0 and <= 60 } ? name : was?.Name ?? "Your own words";
+                o["model"] = with;
+                o["prompt"] = prompt;
+                if (voices[with].Kind == "ace") o["lyrics"] = lyrics ?? was?.Lyrics ?? "";
+                o["seconds"] = length;
+            }
+            if (o.Count > 0) words[$"{id}/{way}"] = o; else words.Remove($"{id}/{way}");
+            var all = new JsonObject();
+            foreach ((string key, JsonObject w) in words) all[key] = w.DeepClone();
             if (all.Count > 0 || File.Exists(WordsFile))
             {
                 J.WriteFile(WordsFile, J.Text(all, indented: true) + "\n");
                 wordsRead = File.GetLastWriteTimeUtc(WordsFile);
             }
-            if (!make) return new Said(true, $"The words of “{s.Name}” are saved.");
+            if (WayOf(s, way) == null) return new Said(true, "The direction was taken away. Its takes are kept below as earlier ones.");
+            said = was == null ? $"“{s.Name}” has one more direction." : "The words are saved.";
+            if (!make) return new Said(true, said);
         }
-        Said more = More(id, byId[id].Takes);
-        return more with { Message = "The words are saved. " + more.Message };
+        Said more = More(id, way, byId[id].Takes);
+        return more with { Message = said + " " + more.Message };
     }
 
     public Said CheckAgain()
@@ -583,17 +727,18 @@ public sealed partial class Sounds : IAsyncDisposable
             DateTime now = DateTime.UtcNow;
             line.Remove(job);
             failuresInRow = 0;
-            errors.Remove(job.Id);
+            errors.Remove($"{job.Id}/{job.Way}");
             if (!byId.TryGetValue(job.Id, out Sound? s)) return;
-            J.WriteFile(TakeFile(job.Id, job.Take), flac);
+            J.WriteFile(Path.Combine(Incoming, $"{job.Id}__{job.Take}{(flac.AsSpan().StartsWith("OggS"u8) ? ".opus" : ".flac")}"), flac);
             takes[$"{job.Id}__{job.Take}"] = job.Record;
             SaveTakes();
             // The first take after a model is loaded takes far longer, so the time is counted from the second on.
             if (now - lastArrival < TimeSpan.FromMinutes(5) && job.RunningSince is { } began)
             {
-                (double seconds, int count) = took.GetValueOrDefault(s.Model);
+                string model = WayOf(s, job.Way)?.Model ?? s.Model;
+                (double seconds, int count) = took.GetValueOrDefault(model);
                 double one = Math.Max(0.2, (now - (began > lastArrival ? began : lastArrival)).TotalSeconds);
-                took[s.Model] = count >= 20 ? (seconds * 0.95 + one, count) : (seconds + one, count + 1);
+                took[model] = count >= 20 ? (seconds * 0.95 + one, count) : (seconds + one, count + 1);
             }
             lastArrival = now;
         }
@@ -602,7 +747,7 @@ public sealed partial class Sounds : IAsyncDisposable
     private void Fail(Job job, string why)
     {
         line.Remove(job);
-        errors[job.Id] = why;
+        errors[$"{job.Id}/{job.Way}"] = why;
         own.Log($"Sound {job.Id}, take {job.Take}, could not be made: {why}");
         if (++failuresInRow < FailuresToStop || line.Count == 0) return;
         int waited = line.RemoveAll(j => j.PromptId == null);
@@ -619,18 +764,22 @@ public sealed partial class Sounds : IAsyncDisposable
         {
             if (line.Count(j => j.PromptId != null) >= AtOnce) return false;
             // What a missing model would be needed for stays in the line and does not hold up the rest.
-            job = line.FirstOrDefault(j => j.PromptId == null && (!byId.TryGetValue(j.Id, out Sound? x) || c.Files.ContainsKey(x.Model)));
+            job = line.FirstOrDefault(j => j.PromptId == null && (!byId.TryGetValue(j.Id, out Sound? x) || WayOf(x, j.Way) is not { } y || c.Files.ContainsKey(y.Model)));
             if (job == null) return false;
-            if (!byId.TryGetValue(job.Id, out Sound? s) || c.Encoder == null) { line.Remove(job); return true; }
-            Voice voice = voices[s.Model];
-            (string prompt, double seconds) = WordsOf(s);
+            if (!byId.TryGetValue(job.Id, out Sound? s) || WayOf(s, job.Way) is not { } w) { line.Remove(job); return true; }
+            Voice voice = voices[w.Model];
             long seed = s.Seed + job.Take;
-            graph = Graph(c.Files[s.Model], c.Encoder, voice, prompt, seconds, seed, job.Prefix);
+            graph = Graph(c.Files[w.Model], c.Encoder ?? "", voice, w, seed, job.Prefix, Small(s));
             job.Record = new JsonObject
             {
-                ["prompt"] = prompt, ["seconds"] = seconds, ["seed"] = seed, ["model"] = voice.File, ["steps"] = voice.Steps, ["cfg"] = voice.Cfg,
+                ["way"] = w.Id, ["name"] = w.Name, ["prompt"] = w.Prompt, ["seconds"] = w.Seconds, ["seed"] = seed, ["model"] = voice.File, ["steps"] = voice.Steps, ["cfg"] = voice.Cfg,
                 ["made"] = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture),
             };
+            if (w.Plan is { } p)
+            {
+                job.Record["lyrics"] = w.Lyrics;
+                job.Record["plan"] = new JsonObject { ["bpm"] = p.Bpm, ["key"] = p.Key, ["time"] = p.Time, ["language"] = p.Language, ["score"] = p.Score };
+            }
             unanswered = job.Unanswered;
         }
         if (unanswered)
@@ -658,28 +807,47 @@ public sealed partial class Sounds : IAsyncDisposable
     }
 
     /// <summary>
-    /// The workflow of a sound, box by box, as ComfyUI's own template for Stable Audio 3 has it. At cfg 1 words that say
+    /// The workflow of a sound, box by box, as ComfyUI's own templates for Stable Audio 3 and ACE Music V1 Flash have it. At cfg 1 words that say
     /// what is not wanted have no effect, so there are none.
     /// </summary>
-    private static JsonObject Graph(string checkpoint, string encoder, Voice voice, string prompt, double seconds, long seed, string prefix)
+    private static JsonObject Graph(string checkpoint, string encoder, Voice voice, Way w, long seed, string prefix, bool small)
     {
         static JsonArray From(string box, int output) => new(box, output);
         static JsonObject Box(string kind, JsonObject inputs) => new() { ["class_type"] = kind, ["inputs"] = inputs };
-        return new JsonObject
+        var graph = new JsonObject { ["1"] = Box("CheckpointLoaderSimple", new JsonObject { ["ckpt_name"] = checkpoint }) };
+        if (voice.Kind == "ace")
         {
-            ["1"] = Box("CheckpointLoaderSimple", new JsonObject { ["ckpt_name"] = checkpoint }),
-            ["2"] = Box("CLIPLoader", new JsonObject { ["clip_name"] = encoder, ["type"] = "stable_audio", ["device"] = "default" }),
-            ["3"] = Box("CLIPTextEncode", new JsonObject { ["clip"] = From("2", 0), ["text"] = prompt }),
-            ["4"] = Box("CLIPTextEncode", new JsonObject { ["clip"] = From("2", 0), ["text"] = "" }),
-            ["5"] = Box("EmptyLatentAudio", new JsonObject { ["seconds"] = seconds, ["batch_size"] = 1 }),
-            ["6"] = Box("KSampler", new JsonObject
+            Plan p = w.Plan ?? new Plan(80, "D minor", "4", "la", false);
+            graph["3"] = Box("TextEncodeAceMusicFlash", new JsonObject
             {
-                ["model"] = From("1", 0), ["positive"] = From("3", 0), ["negative"] = From("4", 0), ["latent_image"] = From("5", 0),
-                ["seed"] = seed, ["steps"] = voice.Steps, ["cfg"] = voice.Cfg, ["sampler_name"] = "lcm", ["scheduler"] = "simple", ["denoise"] = 1.0,
-            }),
-            ["7"] = Box("VAEDecodeAudio", new JsonObject { ["samples"] = From("6", 0), ["vae"] = From("1", 2) }),
-            ["8"] = Box("SaveAudio", new JsonObject { ["audio"] = From("7", 0), ["filename_prefix"] = prefix }),
-        };
+                ["clip"] = From("1", 1), ["caption"] = w.Prompt, ["lyrics"] = w.Lyrics, ["duration"] = w.Seconds, ["seed"] = seed, ["use_abc"] = p.Score,
+                ["plan_mode"] = "use supplied plan",
+                // YAML. A quoted text of JSON is one of YAML as well. The length is put in by ComfyUI.
+                ["plan_mode.plan"] = $"bpm: {p.Bpm}\ncaption: {J.Quote(w.Prompt)}\nduration: 0\nkeyscale: {p.Key}\nlanguage: {p.Language}\ntimesignature: {p.Time}",
+                ["abc"] = "", ["loop_depth"] = 2,
+                ["music_temperature"] = 1.0, ["music_top_k"] = 100, ["music_top_p"] = 0.95, ["music_repetition_penalty"] = 1.2, ["music_penalty_window"] = 50,
+                ["abc_temperature"] = 0.7, ["abc_top_k"] = 30, ["abc_top_p"] = 0.9, ["abc_repetition_penalty"] = 1.005, ["abc_penalty_window"] = 100,
+            });
+            graph["4"] = Box("ConditioningZeroOut", new JsonObject { ["conditioning"] = From("3", 0) });
+            graph["5"] = Box("EmptyAceMusicFlashLatentAudio", new JsonObject { ["seconds"] = From("3", 1), ["batch_size"] = 1 });
+        }
+        else
+        {
+            graph["2"] = Box("CLIPLoader", new JsonObject { ["clip_name"] = encoder, ["type"] = "stable_audio", ["device"] = "default" });
+            graph["3"] = Box("CLIPTextEncode", new JsonObject { ["clip"] = From("2", 0), ["text"] = w.Prompt });
+            graph["4"] = Box("CLIPTextEncode", new JsonObject { ["clip"] = From("2", 0), ["text"] = "" });
+            graph["5"] = Box("EmptyLatentAudio", new JsonObject { ["seconds"] = w.Seconds, ["batch_size"] = 1 });
+        }
+        graph["6"] = Box("KSampler", new JsonObject
+        {
+            ["model"] = From("1", 0), ["positive"] = From("3", 0), ["negative"] = From("4", 0), ["latent_image"] = From("5", 0),
+            ["seed"] = seed, ["steps"] = voice.Steps, ["cfg"] = voice.Cfg, ["sampler_name"] = voice.Kind == "ace" ? "ab3" : "lcm", ["scheduler"] = "simple", ["denoise"] = 1.0,
+        });
+        graph["7"] = Box("VAEDecodeAudio", new JsonObject { ["samples"] = From("6", 0), ["vae"] = From("1", 2) });
+        var save = new JsonObject { ["audio"] = From("7", 0), ["filename_prefix"] = prefix };
+        if (small) save["quality"] = "192k";
+        graph["8"] = Box(small ? "SaveAudioOpus" : "SaveAudio", save);
+        return graph;
     }
 
     // ------------------------------------------------------------------ ComfyUI: is it there, and does it have what the sounds need
@@ -709,7 +877,7 @@ public sealed partial class Sounds : IAsyncDisposable
             string version = stats.At("system").Str("comfyui_version") ?? "";
             var info = new Dictionary<string, JsonNode?>(StringComparer.Ordinal);
             bool silent = false;
-            foreach (string box in Boxes)
+            foreach (string box in Common.Concat(BoxesOf.Values.SelectMany(b => b)))
             {
                 (info[box], bool none) = await comfy.NodeInfo(found, box);
                 if (none) { silent = true; break; }
@@ -718,20 +886,25 @@ public sealed partial class Sounds : IAsyncDisposable
             else
             {
                 List<Voice> all;
-                string encoder;
-                lock (gate) { all = [.. voices.Values]; encoder = encoderFile; }
+                Missing? words;
+                lock (gate) { all = [.. voices.Values]; words = encoder; }
                 var problems = new List<string>();
                 var missing = new List<Missing>();
                 var files = new Dictionary<string, string>(StringComparer.Ordinal);
-                List<string> boxes = Boxes.Where(b => info[b] == null).ToList();
+                List<string> boxes = Common.Concat(BoxesOf["stable"]).Where(b => info[b] == null).ToList();
                 if (boxes.Count > 0) problems.Add($"This ComfyUI has no box named {string.Join(", ", boxes)}. Update ComfyUI.");
                 else if (Comfy.Choices(info["CLIPLoader"], "type") is { } types && !types.Contains("stable_audio")) problems.Add("This ComfyUI does not know Stable Audio. Update ComfyUI.");
+                string? text = words == null ? null : Comfy.FindChoice(Comfy.Choices(info["CLIPLoader"], "clip_name"), words.What);
                 foreach (Voice v in all)
-                    if (Comfy.FindChoice(Comfy.Choices(info["CheckpointLoaderSimple"], "ckpt_name"), v.File) is { } file) files[v.Id] = file;
-                    else missing.Add(new Missing(v.File, Source + "checkpoints/" + v.File + "?download=true", @"ComfyUI\models\checkpoints"));
-                string? text = Comfy.FindChoice(Comfy.Choices(info["CLIPLoader"], "clip_name"), encoder);
-                if (text == null) missing.Add(new Missing(encoder, Source + "text_encoders/" + encoder + "?download=true", @"ComfyUI\models\text_encoders"));
-                bool ready = problems.Count == 0 && text != null && files.Count > 0;
+                {
+                    string? file = Comfy.FindChoice(Comfy.Choices(info["CheckpointLoaderSimple"], "ckpt_name"), v.File);
+                    bool knows = Common.Concat(BoxesOf[v.Kind]).All(b => info[b] != null);
+                    if (file != null && knows && (v.Kind != "stable" || text != null)) files[v.Id] = file;
+                    string? update = knows || v.Needs.Length == 0 ? null : $"needs ComfyUI {v.Needs} or newer: update it first";
+                    if (file == null || update != null) missing.Add(new Missing(v.File, file == null ? v.Url + "?download=true" : "", @"ComfyUI\models\checkpoints", v.For, v.Gigabytes, update));
+                }
+                if (text == null && words != null) missing.Insert(0, words with { Url = words.Url + "?download=true" });
+                bool ready = problems.Count == 0 && files.Count > 0;
                 next = new ComfyNow(ready ? "ready" : "notready", found, version, device, text, IsOld(version)) { Files = files, Missing = missing, Problems = problems };
             }
         }

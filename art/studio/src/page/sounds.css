@@ -6,18 +6,22 @@ a.brand { text-decoration: none; } .far { margin-left: auto; }
 .snd.has { border-left: 3px solid var(--acc); padding-left: 16px; }
 .snd .sh { margin: 0; padding: 0; border: 0; display: flex; align-items: baseline; gap: 14px; }
 .snd .nm { font-size: 20px; color: var(--title); } .snd .len { color: var(--dim); font-size: 15px; white-space: nowrap; } .snd .acts { margin: 0 0 0 auto; padding: 0; border: 0; display: flex; gap: 18px; white-space: nowrap; }
-.snd .ws { color: var(--muted); font-size: 15.5px; line-height: 1.35; margin: 2px 0 0; max-width: 1000px; }
-.snd .er { color: var(--bad); font-size: 15.5px; margin-top: 6px; } .snd .wt { color: var(--acc2); font-size: 15.5px; }
-.takes { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px; margin-top: 11px; }
+.snd .use { color: var(--acc2); font-size: 15.5px; } .snd .er { color: var(--bad); font-size: 15.5px; margin-top: 6px; }
+/* a direction: its words on the left, its takes on the right, all in the same two columns */
+.way { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6px 26px; align-items: start; border-top: 1px solid #2f3641; margin-top: 11px; padding-top: 11px; }
+.way.open { grid-template-columns: minmax(0, 1fr); } .way .wh { display: flex; align-items: baseline; gap: 12px; } .way .wn { color: var(--text); font-weight: 600; font-size: 17px; } .way .wait { color: var(--acc2); font-size: 15px; margin-left: auto; white-space: nowrap; }
+.way .ws { color: var(--muted); font-size: 15px; line-height: 1.35; margin: 2px 0 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .way .wa { display: flex; gap: 20px; }
+.takes { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 9px; } .takes.none { color: var(--dim); font-size: 15px; font-style: italic; padding-top: 3px; }
 .take { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; background: var(--well); border: 1px solid #2f3641; border-radius: 5px; padding: 9px 12px 9px 10px; }
 .take.pick { border-color: var(--acc); background: #29261f; }
 .play { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--accd); background: var(--panel2); cursor: pointer; padding: 0; display: grid; place-items: center; }
 .play:hover { border-color: var(--acc2); } .play svg { width: 16px; height: 16px; fill: var(--acc2); display: block; }
 .play.on { background: var(--accd); } .play.on svg { fill: #fff6e0; }
 .take .tn { white-space: nowrap; color: var(--text); font-size: 16px; line-height: 1.2; } .take.pick .tn { color: var(--title); font-weight: 600; } .take .tn .old { color: var(--dim); font-size: 14px; font-style: italic; font-weight: 400; }
-.take .tb { display: flex; gap: 14px; font-size: 15px; justify-self: end; } .take .tb .linkbtn.rm { color: var(--dim); } .take .tb .linkbtn.rm:hover { color: var(--bad); }
+.take .tb { display: flex; gap: 13px; font-size: 15px; justify-self: end; } .take .tb .linkbtn.rm { color: var(--dim); } .take .tb .linkbtn.rm:hover { color: var(--bad); }
 .seek { grid-column: 2 / 4; height: 13px; display: flex; align-items: center; cursor: pointer; } .seek span { display: block; width: 100%; height: 4px; border-radius: 2px; background: #2b313b; overflow: hidden; } .seek i { display: block; height: 100%; width: 0; background: var(--acc); }
-.edit { margin-top: 10px; display: grid; gap: 10px; max-width: 1000px; }
-.edit textarea { width: 100%; min-height: 78px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; line-height: 1.4; resize: vertical; }
-.edit input { width: 76px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; text-align: right; } .edit label { display: flex; align-items: center; gap: 9px; color: var(--muted); }
-.edit textarea:focus, .edit input:focus { border-color: var(--accd); outline: none; box-shadow: 0 0 0 1px var(--accd); }
+.edit { margin-top: 8px; display: grid; gap: 10px; }
+.edit textarea { width: 100%; min-height: 78px; background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; line-height: 1.4; resize: vertical; } .edit #lIn { min-height: 190px; } .edit [hidden] { display: none; }
+.edit input, .edit select { background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 5px 9px; color: var(--text); font: inherit; } .edit input[type=number] { width: 76px; text-align: right; } .edit .wide { width: 260px; } .edit label { display: flex; align-items: center; gap: 9px; color: var(--muted); }
+.edit textarea:focus, .edit input:focus, .edit select:focus { border-color: var(--accd); outline: none; box-shadow: 0 0 0 1px var(--accd); }
+@media (max-width: 1080px) { .way { grid-template-columns: minmax(0, 1fr); } }
