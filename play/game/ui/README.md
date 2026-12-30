@@ -107,6 +107,16 @@ multiple, the next whole multiple is drawn and fitted. `Kit.pix(src, w, h, mul, 
 standing figure of 96 × 128 points. Pictures added to the page are painted by themselves; call `Kit.paint(element)` after changing sizes
 by hand.
 
+#### The place screen (place-view.js, place-view.css, signs.js)
+
+A town, a village, a gate, and a lone service open as one sheet with a list on the left and the open thing beside it (`PlaceView.make(env)`; block THE PLACE in
+`run-view.js`). Each row of the list has a large sign, one for each kind of place, and one short line; "In this town" stands apart from "Only today". The first
+thing one would come for is open at once, and a click, the arrow keys, or a number opens another.
+- What is a trade shows its offers at once, cards for sale first. **What is a unique meeting shows only its line**: its choices come with the click.
+- The painting of whoever it is stands at the right of the open thing, in the middle of its height, and stays there while the words scroll (`.pl-main`). It is flavour: nothing is recognized by it.
+- **`signs.js`** draws the signs: gilt figures on dark enamel, for sizes from 40 pixels up. `Signs.html(kind, size)`. In a line of text the plain symbols of the kit stay (`Kit.icon`).
+- Tidings lie behind the button at the foot. The drafts and the choice: `design/place/`.
+
 #### Pictures of places, people and screens (run-view.js)
 
 A painted picture is shown where one exists (`Kit.final(name, key)`), and nothing is put in its place where none does: no empty box, and
@@ -194,13 +204,21 @@ Things that give way when there is no room, so that nothing lies across anything
 **Voice lines.** The rules choose what is said (`S.fight.voice.now`, see `fight.js` and `design/cards/voices.js`); the screen only shows it:
 speech in quotation marks, a described sound or moment in italics (a boss's `turnLine` comes this way; the older box for it lay outside
 the window and is retired). The box takes no clicks, is hidden while an action plays out, and goes after a few
-seconds, or with the player's next action or the next line. Over the sheet that ends the fight, and over the decision below, it lies above the veil so that the
-last word can be read. `FightView.voices.on` says whether lines are shown and `FightView.voices.set(true | false)` changes it (kept in the
+seconds, or with the player's next action or the next line. Over the sheet that ends the fight it lies above the veil so that the last word can be read. `FightView.voices.on` says whether lines are shown and `FightView.voices.set(true | false)` changes it (kept in the
 browser under `gravitas.voices`); the game's menu has the switch.
 
-**The enemy would leave.** When `Fight.flees(S)` answers, a sheet opens by itself, as the choice of a card does, and cannot be closed: *Let the
-enemy go* (`Fight.letGo`) or *Go after the enemy* (`Fight.pursue`), each with what it pays and, for the second, the chance as a number. The
-fight ends with the answer, and the end sheet says which way it went.
+**A broken enemy** (`design/escape/ESCAPE.md`). No window opens. All of it stands where such things stand already:
+
+- The mark on the enemy's Health bar stays, and the words under it change from "Breaks at N" to "Broken". Its explanation lists the three ends
+  with what each brings (`breakTip`, `endRows`).
+- Two plates come first among the enemy's plates (`flightMarks`). The first: *Broken: does all by half* in the round in which it breaks, *Gets
+  away: 45%* from the next round on, with the parts of the chance on hover (`flightRows`, from `Fight.flight`), or *Last stand*. The second:
+  *Trophy*, with the card itself on hover, or *No trophy* with the reason. Where the row has no room the short words stand.
+- Halved numbers are shown as every other changed number is: in green on the card, in "The enemy deals", in "You lose", and on the plates of the
+  round. On hover the reckoning has the line "Broken: half".
+- Two actions stand at the right under *Steel yourself* (`brokenActs`): *Block the way* (key B; only while the enemy can get away) and *Let the enemy
+  go*, with what it brings written on the button and in full on hover. The buttons then stand closer together (`.gv-acts.low`).
+- The explanation of the trophy never covers a character's picture: `clear` in a `data-tip` names what must stay free.
 
 The stage is a dark one. A background picture that is bright is brought down to dusk, each part by how bright the picture is around it:
 a dark picture stays as it is and keeps its lights. `place.dusk: false` leaves a picture untouched.
@@ -228,7 +246,9 @@ key `R`; it is gold when the Rite is Ripe, plain when it can be released early, 
 and the enemy attacks this round. Hovering over it shows on the enemy's bar what releasing would do. The plate of an Ally has its name, its
 Health as a number and a bar with what this round takes from it ("−2", "falls"), and what it does each round. When the Rite would break, the
 round's sum also carries the chip "Your Rite breaks"; the Guard that a Rite or an Ally gives when the round ends stands on your Guard token
-as "+4", as the Guard of a Stance does, so that the row adds up. Where the column is short, the plates are set closer (`tight`), then lose
+as "+4", as the Guard of a Stance does, so that the row adds up. Both plates carry the card's painting as large as the room allows (`fieldPics`): an Ally alone over the
+whole width of its plate, else small beside its words; a Rite beside its name and rows. The picture is the first thing to go where the room is short, and there is none
+where the card is not painted yet. When what your Guard leaves falls on your Ally, the round's sum says "Your Ally takes the rest". Where the column is short, the plates are set closer (`tight`), then lose
 their last lines (`tiny`), and the law of the place, if it would stand in their way, is set in its short form.
 On the enemy's side nothing new is placed: an enemy's Ally is a card that Stays, with its Health on the card's tag ("Ally · 6 / 8") and no
 second card under "Next round"; an enemy's Rite is a card that Stays, with "Ripe in 2 rounds" on its tag, and in its last round the
@@ -445,6 +465,11 @@ swings, an axe stays in the wood, an arrow sticks, a shield is raised, a book is
 - **Calm** (the user's rule, 30 December). Attacks keep their strokes; everything else holds back. A card plays one stroke at most. Guard gained shows none on
   either side: its number counts up. No words or numbers pop up over the table: what changed is read where it stands (the bars, the sum, the plates).
   Health lost to Bleed or Hex at the end of a round shows on the bar only.
+- **The player decides** (`anims.js`, `anims.css`). “Animations in a fight” in the menu, the crossed swords in the corner of a fight, or the key `A` open a list of all of
+  them, in groups, each with a switch, the number of its cards, and a small table that plays it when the pointer is on it. On top stands what was shown last in this fight. Whole groups
+  and everything can be turned on or off, and “Copy the list” gives the choice as text. `Anims.on(id)` is asked before anything plays: the strokes by their name in `strokes.js`, and nine
+  things the pictures and cards do (`MOVES`: shake, push, flash, stop, edge, rich, pulse, glow, fly). Kept in the browser as `gravitas.anims`, only what differs from how it is delivered: the
+  strokes of defences are off (`OFF`). **A new stroke needs a name in `NAMES`** (`check-strokes.js` fails without one).
 - An effect never holds up the game. The number shows when the blow lands (about a tenth of a second after it leaves the card); what comes after
   that goes on while the next card is played. Several blows of one card follow each other faster than the first. `LONGEST` limits how long a stroke may last, by rarity:
   700, 800, 900, 1050, and 1200 ms; `play()` cuts what would be longer.

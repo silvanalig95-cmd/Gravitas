@@ -13,6 +13,8 @@ game draws from a deck any more, in the Journey and in the Gauntlet alike. Each 
 - **Nothing is explained before the fight.** The sheet with the enemy's cards shows only what it has played. How it fights is told once you have met it.
 - **Balanced by play.** `tune-foes.js` plays each enemy against real decks of four moments of a run and sets how much its attacks deal and how much Health it has. The aim is the share of
   your maximum Health a fight costs: an ordinary enemy 10%, 20%, 34% at levels 0, 3, 6; a gatekeeper 18%, 31%, 48%; a boss 26%, 41%, 58%. Level 10 has aims of its own (see below).
+- **A broken enemy leaves its plan.** Once its Health is at its breaking point an enemy plays the rounds of its temper instead: one to three short rows of its own cards, no Wind-ups, written in `design/cards/tempers.js`.
+  What it does is halved, and it tries to get away (`design/escape/ESCAPE.md`). Healed above the point, it goes back to its plan.
 - A plan is checked by `play/game/plans.test.js`: the number of cards, the mix of a round, that each card exists and does something, that what grows is said, and that no round takes too much at once.
 
 ## Built: the second round of plans, in which a fight grows

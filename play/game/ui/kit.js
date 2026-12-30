@@ -147,10 +147,10 @@ for (const k of Object.keys(LAW_PATHS)) ICONS['law-' + k] = F(...LAW_PATHS[k]);
 //   icon and colour: the symbol the word carries wherever it is printed, and the colour of the palette (kit.css, --sym-…) it stands in. An entry
 //   with an icon and no colour shows the symbol over its explanation only.
 const glossary = {};
-const SYMBOL = { might: 'might', finesse: 'finesse', wits: 'wits', will: 'will', presence: 'presence', band: 'man', trophy: 'name', signature: 'name', ransom: 'coin', slain: 'skull' };
+const SYMBOL = { might: 'might', finesse: 'finesse', wits: 'wits', will: 'will', presence: 'presence', band: 'man', trophy: 'name', signature: 'name', slain: 'skull' };
 const ALIAS = { traps: 'trap', pledges: 'pledge', spoiled: 'spoil', body: 'health', weak: 'weakened', armor: 'armour', once: 'once in a fight', used: 'used up', opening: 'begins in hand', 'the dead': 'dead', stall: 'stalled', followup: 'follow-up', windup: 'wind-up', 'wind up': 'wind-up',
   broken: 'breaks', 'break': 'breaks', breaking: 'breaks', wounds: 'wound', oaths: 'oath', burdens: 'burden', loosed: 'ranged', 'guard-card': 'guard card', trophies: 'trophy', companions: 'companion',
-  attacks: 'attack', 'guard cards': 'guard card', 'breaking point': 'breaks', followers: 'follower' };
+  attacks: 'attack', 'guard cards': 'guard card', 'breaking point': 'breaks', followers: 'follower', 'gets away': 'get away', 'got away': 'get away' };
 const norm = s => String(s).toLowerCase().replace(/[:.,;]+$/, '').trim();
 // a word on an enemy's card may be another word of the glossary than on yours
 const FOEWORD = { held: 'wind-up' }, side = (w, foe) => foe && FOEWORD[w] ? FOEWORD[w] : w;
@@ -230,12 +230,14 @@ function cardTip(spec) { const F = X(); if (!F) return null; let id = spec.card,
 function showTip(a) { if (TIP.off || !a.isConnected) return; let spec = a.getAttribute('data-tip'); if (!spec) return; if (spec[0] === '{') { try { spec = JSON.parse(spec); } catch (e) { return; } }
   const html = tipHtml(spec, a); if (!html) return; const el = TIP.el = doc.createElement('div'); el.className = 'kit-tip' + (typeof spec === 'object' && spec.card || (typeof spec === 'string' && spec.startsWith('card:')) ? ' withcard' : ''); el.setAttribute('role', 'tooltip'); el.innerHTML = html; doc.body.appendChild(el);
   const r = a.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = root.innerWidth, vh = root.innerHeight, gap = 9;
-  let x = r.left + Math.min(0, (r.width - Math.min(w, 60)) / 2), y = r.bottom + gap; if (y + h > vh - 6) y = r.top - gap - h >= 6 ? r.top - gap - h : Math.max(6, vh - h - 6);
+  let x = r.left + Math.min(0, (r.width - Math.min(w, 60)) / 2), y = r.bottom + gap; if (y + h > vh - 6) y = vh - h - 3 >= r.bottom + 2 ? vh - h - 3 : r.top - gap - h >= 6 ? r.top - gap - h : Math.max(6, vh - h - 6);
   if (y < r.bottom && y + h > r.top) x = r.right + gap + w <= vw - 6 ? r.right + gap : r.left - gap - w;   // no room above or below: stand beside it
   const host = a.closest('.cw');
   if (host) { const c = host.getBoundingClientRect(), note = host.querySelector('.tag.why'), nr = note && note.offsetParent ? note.getBoundingClientRect() : null, top = nr ? Math.min(c.top, nr.top) : c.top;   // opened from a card: above the card, or below it
     x = Math.max(Math.min(c.left, c.right - w), Math.min(r.left + r.width / 2 - w / 2, Math.max(c.left, c.right - w))); y = top - gap - h >= 6 ? top - gap - h : c.bottom + gap + h <= vh - 6 ? c.bottom + gap : Math.max(6, vh - h - 6); }
-  el.style.left = Math.round(Math.max(6, Math.min(x, vw - w - 6))) + 'px'; el.style.top = Math.round(y) + 'px'; }
+  // clear: what this explanation must not cover (a character's picture). Where it would, it stands to the left of it
+  x = Math.max(6, Math.min(x, vw - w - 6)); const keep = spec && spec.clear && doc.querySelector(spec.clear), kr = keep && keep.getBoundingClientRect(); if (kr && y < kr.bottom && y + h > kr.top && x + w > kr.left && x < kr.right && kr.left - gap - w >= 6) x = kr.left - gap - w;
+  el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; }
 function showHelp(cw) { if (TIP.off || !cw.isConnected) return; let spec; try { spec = JSON.parse(cw.getAttribute('data-help')); } catch (e) { return; }
   const html = helpHtml(spec); if (!html) return; const el = TIP.help = doc.createElement('div'); el.className = 'kit-help'; el.innerHTML = html; doc.body.appendChild(el);
   const c = cw.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = root.innerWidth, vh = root.innerHeight, gap = 12, side = cw.closest('[data-help-side]'), left = !!side && side.getAttribute('data-help-side') === 'left' && c.left - gap - w >= 6, right = !left && (c.right + gap + w <= vw - 6 || c.left - gap - w < 6);   // data-help-side="left" on the card or around it: the explanation opens to the left where it has room
@@ -330,6 +332,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
     case 'grow': if (whole) { let n = null; try { n = F.COUNT[p.key](S, who, c); } catch (e) { n = null; } add(n != null && COUNTED[p.key] ? COUNTED[p.key](n, who) : 'What it has grown by', p.n); } break;
     case 'spares': add('The enemy never breaks or dies by its own price', p.n); break;
     case 'falter': add('The attack has faltered: half, rounded down', p.n); break;
+    case 'broken': add('Broken: half', p.n); break;
     default: add('Something else', p.n); }
   const v = whole ? x.value : Math.max(0, x.value - (x.grown || 0)), raw = rows.reduce((t, r, i) => t + (i ? +String(r[1]).replace('\u2212', '-') : +r[1]), 0); if (raw < 0) rows.push(['It is never less than 0', '']);
   if (x.grows && !whole) notes.push('This number grows. “Now” at the foot of the card shows what it comes to.');
@@ -657,7 +660,9 @@ function info(ref, S, o) { o = o || {}; const F = X(), c = typeof ref === 'strin
   text = once(text);
   // each number in the words, in order, with its reckoning where the rules give one and something changes it
   if (own) { const P = F.parts(c, S, who); let i = 0; ((foe && K.foeText) || K.text || '').replace(TOKEN, t => { const x = t[0] === '{' ? P[i++] : null, s = x ? numberTip(x, S, who, c, false) : null; nums.push(s && (s.rows.length > 1 || s.t.length) ? s : null); return t; });
-    if ((text.match(BRACKET) || []).length !== nums.length) nums = []; }
+    if ((text.match(BRACKET) || []).length !== nums.length) nums = [];
+    // a broken enemy: the plain numbers of its card that are halved say so (Fight.text has halved them)
+    else if (foe && fight && F.dulled && F.dulled(S)) { const raw = (K.foeText || K.text || '').replace(NOW, '').match(TOKEN) || [], shown = text.match(BRACKET) || []; shown.forEach((t, j) => { const a = /^\[(-?\d+)/.exec(raw[j] || ''), b = /^\[(-?\d+)-\]/.exec(t); if (!nums[j] && a && b && +a[1] !== +b[1]) nums[j] = { h: 'The enemy is broken', i: 'flag', rows: [['Printed on the card', a[1]], ['Broken: half', signed(+b[1] - +a[1])]], sum: ['Now', b[1]], t: [] }; }); } }
   let kinds = (((foe && K.foeText) || K.text || '').match(TOKEN) || []).map(t => t[0] === '{' ? t[1] : ''); if ((text.match(BRACKET) || []).length !== kinds.length) kinds = [];   // what each number counts
   if (K.upgraded && own && !foe) { const b = F.text({ id: c.id }, S), m = NOW.exec(b); text = changed(once(m ? b.slice(0, m.index) : b), text); }
   // An enemy's card on the table (o.blows: { n: [what each of its blows will deal, by the rules' forecast], why: [[what took something off, how much]] }).
@@ -678,7 +683,7 @@ function info(ref, S, o) { o = o || {}; const F = X(), c = typeof ref === 'strin
     else if (hits && fight) { const n = F.foeHit(S, c), times = h && h[2] && h[2].times ? F.num(S, h[2].times, 'foe', c) : 1, P = F.parts(c, S, 'foe').find(x => x.k === 'a' && x.value === n), s = P ? numberTip(P, S, 'foe', c, false) : null; cost.n = n + (times > 1 ? '×' + times : ''); if (times > 1) cost.cls = 'wide';
       cost.tip = Object.assign({ h: 'The enemy’s attack', i: 'fight', t: [`The damage this card would deal now${times > 1 ? `, ${times} times` : ''}, before your Guard.`].concat(s ? s.t : []) }, s && s.rows.length > 1 ? { rows: s.rows, sum: s.sum } : null); }
     else if (hits) { cost.n = h && typeof h[1] === 'number' ? h[1] : '?'; cost.tip = { h: 'The enemy’s attack', i: 'fight', t: 'The damage this card deals, before your Guard.' }; }
-    else if (g.length) { cost.n = g.reduce((s, e) => s + (fight ? F.num(S, e[1], 'foe', c) : typeof e[1] === 'number' ? e[1] : 0), 0); cost.cls = 'grd'; cost.tip = { h: 'The enemy’s Guard', i: 'guard', t: 'The Guard this card gives the enemy. It is in place as soon as the card is shown.' }; }
+    else if (g.length) { cost.n = g.reduce((s, e) => s + (fight ? F.num(S, (F.foeFx ? F.foeFx(S, c, e) : e)[1], 'foe', c) : typeof e[1] === 'number' ? e[1] : 0), 0); cost.cls = 'grd'; cost.tip = { h: 'The enemy’s Guard', i: 'guard', t: 'The Guard this card gives the enemy. It is in place as soon as the card is shown.' }; }
     else cost.cls = 'none'; }
   else { const base = K.cost; cost.n = o.cost !== undefined ? o.cost : fight && !bare ? F.cost(S, c) : base; const first = !bare && K.upgraded ? F.CARDS[c.id].cost : base;
     if (cost.n == null) { cost.cls = 'none'; cost.tip = { h: 'No cost', t: 'This card cannot be played.' }; }

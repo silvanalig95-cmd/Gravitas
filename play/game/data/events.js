@@ -21,7 +21,7 @@ const TERMS = [
   { id: 'the-breach', name: 'The Breach', fits: ['war', 'ruin'], line: 'A gap in the wall one man wide, and a queue.',
     rule: '**Guard** at the start of every round [+3]\n_At the end of each round, while the enemy has more than half Health:_ **Health** of the enemy [+4!]\n_If you win:_ **Coin** [+9] more', terms: { roundGuard: 3, foeHeal: 4 }, win: [['coin', 9]], from: 'the-breach' },
   { id: 'hold-the-line', name: 'Hold the Line', fits: ['war', 'hold', 'water', 'under'], line: 'You are not asked to win. You are asked to still be standing.',
-    rule: 'The enemy withdraws after round [5], and the fight then pays nothing\n> _If you slay or break the enemy before that:_ **Coin** [+14] more\nYou cannot **yield**\nDamage of each of the enemy’s **attacks** [+2!]', terms: { leaveAfter: 5, noYield: true, extraHit: 2 }, win: [['coin', 14]], from: 'hold-the-line',
+    rule: 'The enemy withdraws after round [5], and the fight then pays nothing\n> _If you win before that:_ **Coin** [+14] more\nYou cannot **yield**\nDamage of each of the enemy’s **attacks** [+2!]', terms: { leaveAfter: 5, noYield: true, extraHit: 2 }, win: [['coin', 14]], from: 'hold-the-line',
     later: 'Standing at the end of round 5 is the win, and is paid as one.' },
   { id: 'beside-someone', name: 'Beside Someone', fits: ['any'], line: 'Somebody else’s quarrel, with your arm in it.',
     rule: '_At the end of each round, while you have half your Health or more:_ an ally deals [5] damage to the enemy\n**Health** of the enemy [+18!]\n_If you win:_ **Coin** [+6] more', terms: { allyHits: 5, extraBody: 18 }, win: [['coin', 6]], from: 'beside-someone' },

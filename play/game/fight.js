@@ -7,7 +7,7 @@
 (function (root) {
 'use strict';
 
-const RULES = { plans: true, exchange: false, exchangeHit: [[0, -2], [4, -1], [6, 0]], moreAt: { ordinary: [5, 10], gatekeeper: [5, 9], boss: [5, 8] }, stepCards: { ordinary: 4, gatekeeper: 4, boss: 5 }, foeCards: 5, effort: 3, hand: 5, woundAt: 7, weak: 6, wearyAt: 9, longTurn: 5, spoilsKept: true };
+const RULES = { spoilEvery: 2, plans: true, exchange: false, exchangeHit: [[0, -2], [4, -1], [6, 0]], moreAt: { ordinary: [5, 10], gatekeeper: [5, 9], boss: [5, 8] }, stepCards: { ordinary: 4, gatekeeper: 4, boss: 5 }, foeCards: 5, effort: 3, hand: 5, woundAt: 7, weak: 6, wearyAt: 9, longTurn: 5, spoilsKept: true };
 let CARDS = {}, FOES = {};
 function use(c) { if (c.cards) CARDS = Object.assign({}, CARDS, c.cards); if (c.foes) FOES = Object.assign({}, FOES, c.foes); api.CARDS = CARDS; api.FOES = FOES; }
 
@@ -34,28 +34,30 @@ const FORKS = new Set(['if', 'chance', 'steel']);   // effects with two halves: 
 // the numbers of a card that grow, found by the number printed for them: {g6} on a card whose Guard is [6, 'litany', 2] stands for that growing number
 function grows(K) { const m = {}; (function go(l) { for (const e of l || []) { if (!Array.isArray(e)) continue; const k = PRINTS[e[0]]; if (k && Array.isArray(e[1]) && !m[k + e[1][0]]) m[k + e[1][0]] = e[1]; if (FORKS.has(e[0])) { go(e[2]); go(e[3]); } } })(K.fx); return m; }
 // Every number a card prints, as it stands now, with what changes it: [{ k, base, value, usual, grows, parts: [{ from, n, key?, of? }] }].
-// from: might finesse wits presence (2 points give 1; `of` is the attribute), gear, edge (this round and this fight), chain, weak, level (an enemy's strength), grow (`key` says what is counted).
+// from: might finesse wits presence (2 points give 1; `of` is the attribute), gear, edge (this round and this fight), chain, weak, level (an enemy's strength), grow (`key` says what is counted), falter, broken (half of an enemy's number).
 // `usual` is what the number is without anything that came and will go in this fight: a page marks a number that differs from it.
 // A number that grows by a count (`grows`: the count's name) is listed even where the words print it plainly; `now` lists just those.
-function worth(S, who, c, K, k, n, g) { const F = S && S.fight && S.fight.turn ? S.fight : null, p = [], add = (from, x, more) => { if (x) p.push(Object.assign({ from, n: x }, more)); }; let usual = n;
+function worth(S, who, c, K, k, n, g, whole) { const F = S && S.fight && S.fight.turn ? S.fight : null, p = [], add = (from, x, more) => { if (x) p.push(Object.assign({ from, n: x }, more)); }; let usual = n;
   if (who === 'foe') { const f = F && F.foe, D = f && FOES[f.id]; if (k === 'a' && f) { const lvl = (D && D.grow != null ? D.grow : 1) * (f.lvl || 0) + ((F.terms && F.terms.extraHit) || 0), own = lvl + (f.hitMod || 0); add('level', own); usual += own; add('edge', f.bonus - lvl); add('weak', -(f.weak > 0 && !f.natures.includes('mindless') ? f.weakBy : 0)); } }
   else { const me = (S && S.me) || {}, at = me.attr || {}, kit = me.kit || {}, attr = (id, more) => { add(id, half(at[id]), { of: at[id] || 0 }); add('gear', more || 0); usual += half(at[id]) + (more || 0); };
     if (K.type === 'companion' && !'hfn'.includes(k)) attr('presence', kit.comp); else if (k === 'a') attr('might', kit.atk); else if (k === 'g') attr('finesse', kit.grd); else if (k === 'h') attr('wits', kit.hex); else if (k === 'f' || (k === 'c' && !g)) attr('presence', k === 'c' ? kit.comp : 0);
     if (k === 'a' && F) { add('edge', F.turn.edge + F.pw.edge); add('chain', (F.pw.chain || 0) * F.turn.attacks); add('weak', -(F.me.weak > 0 ? F.me.weakBy : 0)); } }
   const grown = g && F ? num(S, g, who, c) - g[0] : 0; add('grow', grown, { key: g && g[1] });
   if (who === 'foe' && k === 'a' && F && faltered(S, c)) { const t = Math.max(0, n + p.reduce((t, x) => t + x.n, 0)); add('falter', Math.floor(t / 2) - t); }   // Falters: half of the whole number
+  if (who === 'foe' && F && !whole && dulled(S, k === 'a') && !(k === 'g' && c.stood)) { const t = Math.max(0, n + p.reduce((t, x) => t + x.n, 0)); add('broken', halfUp(t) - t); }   // a broken enemy: half of the whole number, rounded up
   const value = Math.max(0, n + p.reduce((t, x) => t + x.n, 0)); return { k, base: n, value, usual, grows: g ? g[1] : null, grown, parts: p }; }
 function parts(card, S, who) { who = who || 'me'; const c = typeof card === 'string' ? { id: card } : card, K = def(c), G = grows(K), out = [];
   voice(K, who).replace(NUMBER, (_, k, n) => { out.push(worth(S, who, c, K, k, +n, G[k + n])); return ''; }); return out; }
 function now(card, S, who) { who = who || 'me'; const c = typeof card === 'string' ? { id: card } : card, K = def(c), G = grows(K); if (!(S && S.fight && S.fight.turn)) return [];
   const paid = (K.fx || []).filter(e => e[0] === 'pay' && Array.isArray(e[1])).map(e => 'n' + e[1][0]);   // Health the card costs whoever plays it
-  return Object.keys(G).map(key => Object.assign(worth(S, who, c, K, key[0], +key.slice(1), G[key]), paid.includes(key) ? { price: true } : null)).map(x => { const most = x.price && who === 'foe' ? canPay(S.fight.foe) : null; if (most == null || x.value <= most) return x; x.parts = (x.parts || []).concat([{ from: 'spares', n: most - x.value }]); x.value = most; return x; }); }
+  return Object.keys(G).map(key => Object.assign(worth(S, who, c, K, key[0], +key.slice(1), G[key], paid.includes(key)), paid.includes(key) ? { price: true } : null)).map(x => { const most = x.price && who === 'foe' ? canPay(S.fight.foe) : null; if (most == null || x.value <= most) return x; x.parts = (x.parts || []).concat([{ from: 'spares', n: most - x.value }]); x.value = most; return x; }); }
 // The words of a card with its numbers as they stand now. [9+] is higher and [5-] lower than the mark: for your card the number printed on it,
 // for an enemy's card what it usually deals at its level (so that only what changed in this fight is marked).
 // A number that grows by a count stays in the words as the rule states it, and the card ends with what it comes to at this moment: "Now: [10+]."
 function text(card, S, who) { who = who || 'me'; const P = parts(card, S, who), show = (v, mark) => `[${v}${v > mark ? '+' : v < mark ? '-' : ''}]`; let i = 0;
-  const words = voice(def(card), who).replace(NUMBER, () => { const x = P[i++], v = Math.max(0, x.value - x.grown); return show(v, who === 'foe' ? x.usual : x.base); });
-  const N = now(card, S, who); return N.length ? `${words} Now: ${N.map(x => show(x.value, Math.max(0, x.value - x.grown))).join(' and ')}.` : words; }
+  const plain = who === 'foe' && dulled(S) ? dullText(def(card), card.stood) : voice(def(card), who), words = plain.replace(NUMBER, () => { const x = P[i++], cut = x.grows ? x.parts.filter(p => p.from === 'broken').reduce((t, p) => t + p.n, 0) : 0, v = Math.max(0, x.value - cut - x.grown); return show(v, who === 'foe' ? x.usual : x.base); });
+  if (who === 'foe' && def(card).spoil && S && S.fight) return words.replace(/(\*\*Spoil\*\*) \[\d+\]/, `$1 [${spoilAt(S, card)}]`);
+  const N = now(card, S, who); return N.length ? `${words} Now: ${N.map(x => { const cut = x.parts.filter(p => p.from === 'broken').reduce((t, p) => t + p.n, 0); return cut ? show(x.value, x.value + 1) : show(x.value, Math.max(0, x.value - x.grown)); }).join(' and ')}.` : words; }
 
 // ---- counting and asking ----
 const inHand = (S, f) => S.fight.hand.filter(c => f(def(c), c)).length;
@@ -85,7 +87,7 @@ const ASK = {
   attacked: S => S.fight.turn.attacks > 0, guarded: (S, a) => side(S, a).guard > 0, reached: S => S.fight.turn.reached > 0, lostLast: S => S.fight.was.lost > 0, tookNoneLast: S => S.fight.was.attacked && !S.fight.was.lost,
   nerveSpent: S => S.fight.turn.nerve > 0, firstRound: S => S.fight.round === 1, lastCard: S => S.fight.hand.length === 0, woundHand: S => COUNT.woundsHand(S) > 0, dreadHand: S => COUNT.dreadHand(S) > 0,
   companionPlayed: S => S.fight.turn.companions > 0, companionHand: S => COUNT.companionsHand(S) > 0, heavyPlayed: S => S.fight.turn.heavy > 0, noAttack: S => S.fight.turn.attacks === 0, onlyLitany: S => S.fight.turn.played === S.fight.turn.litany, dead: S => S.fight.foe.natures.includes('dead'),
-  read: S => !!S.fight.pw.openBook || S.fight.foe.shown.some(c => (S.fight.knew || []).includes(c.id)), foeCanBreak: S => S.fight.foe.breakAt > 0 && !S.fight.foe.stands,
+  read: S => !!S.fight.pw.openBook || S.fight.foe.shown.some(c => (S.fight.knew || []).includes(c.id)), foeCanBreak: S => S.fight.foe.breakAt > 0 && !S.fight.foe.stands, foeSteady: S => !brokenNow(S.fight.foe),
   // from the enemy's side
   youGuard: S => S.fight.guardPlayed > 0, youHurt: S => S.me.body <= S.me.max / 2, foeHurt: S => S.fight.foe.body <= S.fight.foe.max / 2, youNoGuard: S => S.fight.me.guard <= 0 };
 function test(S, q, a) { if (Array.isArray(q)) return q.every(x => test(S, x, a)); if (typeof q === 'string') return q[0] === '!' ? !test(S, q.slice(1), a) : ASK[q](S, a);
@@ -101,7 +103,7 @@ function say(S, t, o) { S.fight.ev.push(Object.assign({ t }, o)); }
 function lose(S, a, n, why) { if (n <= 0) return 0; const F = S.fight; if (a === 'me') { if (F.turn.cap != null) n = Math.min(n, Math.max(0, F.turn.cap - F.turn.lost)); S.me.body -= n; F.turn.lost += n; if (S.me.body <= 0 && F.turn.spared) { S.me.body = 1; F.turn.spared = false; say(S, 'spared', {}); } else if (S.me.body <= 0 && !F.borrowed) { const k = S.me.deck.find(k => def(k).spares); if (k) { F.borrowed = true; S.me.body = 1; OPS.maxHealth(S, a, k, -def(k).spares); say(S, 'spared', {}); } } }
   else { F.foe.body -= n; F.foe.lostNow += n; } say(S, 'lose', { who: a, n, why }); return n; }
 // what an enemy's card would deal, for its first hit, before your Guard
-function foeHit(S, c) { const e = (function go(l) { for (const x of l || []) { if (x[0] === 'hit') return x; if (x[0] === 'if') { const r = go(test(S, x[1], 'foe') ? x[2] : x[3]); if (r) return r; } } return null; })(def(c).fx); return e ? falterOf(S, c, num(S, e[1], 'foe', c) + atkBonus(S, 'foe', c)) : 0; }
+function foeHit(S, c) { const e = (function go(l) { for (const x of l || []) { if (x[0] === 'hit') return x; if (x[0] === 'if') { const r = go(test(S, x[1], 'foe') ? x[2] : x[3]); if (r) return r; } } return null; })(def(c).fx); return e ? foeBlow(S, c, num(S, e[1], 'foe', c) + atkBonus(S, 'foe', c)) : 0; }
 function atkBonus(S, a, c) { const F = S.fight, K = def(c); if (a === 'foe') return F.foe.bonus + (F.foe.hitMod || 0) - (F.foe.weak > 0 && !F.foe.natures.includes('mindless') ? F.foe.weakBy : 0);
   const M = mods(S.me); return (K.type === 'companion' ? M.c : M.a) + F.turn.edge + F.pw.edge + (F.pw.chain || 0) * F.turn.attacks - (F.me.weak > 0 ? F.me.weakBy : 0); }
 
@@ -109,9 +111,9 @@ const OPS = {
   hit(S, a, c, n, o) { const F = S.fight, t = other(a), T = side(S, t); o = o || {}; const times = o.times ? num(S, o.times, a, c) : 1;
     for (let i = 0; i < times && !F.done; i++) { let x = num(S, n, a, c) + atkBonus(S, a, c);
       if (a === 'me') { x += F.turn.once; F.turn.once = 0; if (T.armour && !o.pierce && !F.turn.pierce) x -= T.armour; if (T.natures.includes('bodiless') && !o.holy && !F.turn.blessed) x = Math.floor(x / 2); if (o.dead2 && (T.natures.includes('dead') || T.natures.includes('bodiless'))) x *= 2; }
-      else { x = falterOf(S, c, x); const cut = Math.min(Math.max(0, x), F.foe.natures.includes('mindless') ? 0 : F.turn.cut); F.turn.cut -= cut; x -= cut; if (F.turn.untouched) x = 0; x = stanceMeets(S, c, x); if (x == null) continue; }
+      else { x = foeBlow(S, c, x); const cut = Math.min(Math.max(0, x), F.foe.natures.includes('mindless') ? 0 : F.turn.cut); F.turn.cut -= cut; x -= cut; if (F.turn.untouched) x = 0; x = stanceMeets(S, c, x); if (x == null) continue; }
       x = Math.max(0, x); const g = o.through ? 0 : Math.min(T.guard, x); T.guard -= g; const al = shield(S, t, x - g); say(S, 'hit', { who: a, n: x, guard: g, ally: al, body: x - g - al, card: c ? def(c).name : null, uid: c ? c.uid : null }); if (al) shielded(S, t, al); const got = lose(S, t, x - g - al, 'blow');
-      if (a === 'me') { F.turn.attacks++; F.turn.reached += got; if (got && F.pw.bleedOnHit) OPS.bleed(S, a, c, F.pw.bleedOnHit); if (got && F.turn.hexOnHit) T.hex += F.turn.hexOnHit; if (F.foe.counter && !F.turn.noCounter) lose(S, 'me', F.foe.counter, 'counter'); }   // Counter answers every hit: a card that hits three times is answered three times
+      if (a === 'me') { F.turn.attacks++; F.turn.reached += got; if (got && F.pw.bleedOnHit) OPS.bleed(S, a, c, F.pw.bleedOnHit); if (got && F.turn.hexOnHit) T.hex += F.turn.hexOnHit; if (F.foe.counter && !F.turn.noCounter) lose(S, 'me', counterNow(S), 'counter'); }   // Counter answers every hit: a card that hits three times is answered three times
       else F.foe.landed += got; check(S); } },
   guard(S, a, c, n) { const F = S.fight, M = mods(S.me); let x = num(S, n, a, c); if (a === 'me') { if (F.pw.noGuard) return; x += (def(c).type === 'companion' ? M.c : M.g) + F.turn.guardOnce; F.turn.guardOnce = 0; F.guardPlayed += x; } side(S, a).guard += x; guardCame(S, a, def(c).name, x); say(S, 'guard', { who: a, n: x }); },
   keep(S) { S.fight.me.keep = true; },
@@ -119,18 +121,18 @@ const OPS = {
   hexTimes(S, a, c, k) { const T = side(S, other(a)); T.hex *= k; say(S, 'hex', { who: other(a), n: T.hex }); },
   // Health lost without an attack, a number that may grow by what lies on the one who loses it
   lose(S, a, c, n) { lose(S, other(a), num(S, n, a, c), { theirHex: 'hex', theirBleed: 'bleed' }[n[1]] || 'price'); check(S); },
-  hexNow(S, a) { lose(S, other(a), side(S, other(a)).hex, 'hex'); check(S); },
+  hexNow(S, a) { lose(S, other(a), dull(S, a, side(S, other(a)).hex), 'hex'); check(S); },
   bleed(S, a, c, n) { const T = side(S, other(a)); if (T.natures && T.natures.includes('dead')) return say(S, 'immune', { what: 'bleed' }); T.bleed += num(S, n, a, c); say(S, 'bleed', { who: other(a), n: T.bleed }); },
   bleedTimes(S, a, c, k) { const T = side(S, other(a)); T.bleed *= k; say(S, 'bleed', { who: other(a), n: T.bleed }); },
-  bleedNow(S, a) { lose(S, other(a), side(S, other(a)).bleed, 'bleed'); check(S); },
+  bleedNow(S, a) { lose(S, other(a), dull(S, a, side(S, other(a)).bleed), 'bleed'); check(S); },
   fear(S, a, c, n) { const f = S.fight.foe; if (!S.fight.pw.fearAll && (f.natures.includes('dead') || f.natures.includes('fearless'))) return say(S, 'immune', { what: 'fear' }); const x = num(S, n, a, c) + mods(S.me).f; f.fear += x; say(S, 'fear', { who: 'foe', n: x }); check(S); },
-  calm(S, a, c, n) { const f = S.fight.foe, x = Math.min(Math.max(0, f.fear), n == null ? Infinity : num(S, n, a, c)); if (x) { f.fear -= x; say(S, 'fear', { who: 'foe', n: -x }); } },   // Fear taken off the enemy: `n`, or all of it
+  calm(S, a, c, n) { const f = S.fight.foe, x = Math.min(Math.max(0, f.fear), n == null ? Infinity : num(S, n, a, c)); if (x) { f.fear -= x; say(S, 'fear', { who: 'foe', n: -x }); check(S); } },   // Fear taken off the enemy: `n`, or all of it
   toll(S, a, c, n) { const N = S.fight.nx; N.toll = Math.max(N.toll || 0, n); },   // a price in Nerve on your first attack card of the next round
   weak(S, a, c, n) { const T = side(S, other(a)); if (T.natures && T.natures.includes('mindless')) return say(S, 'immune', { what: 'weak' }); T.weak = Math.max(T.weak, n); T.weakBy = RULES.weak + (a === 'me' ? mods(S.me).h : 0); say(S, 'weak', { who: other(a), n }); },
   cut(S, a, c, n) { S.fight.turn.cut += num(S, n, a, c); say(S, 'cut', { n: num(S, n, a, c) }); }, cutNext(S, a, c, n) { S.fight.nx.cut += num(S, n, a, c); },
   cutFight(S, a, c, n) { S.fight.foe.bonus -= num(S, n, a, c); say(S, 'cut', { n: num(S, n, a, c) }); },
   edge(S, a, c, n) { S.fight.turn.edge += num(S, n, a, c); }, once(S, a, c, n) { S.fight.turn.once += num(S, n, a, c); }, onceNext(S, a, c, n) { S.fight.nx.once += num(S, n, a, c); }, guardOnce(S, a, c, n) { S.fight.turn.guardOnce += num(S, n, a, c); },
-  heal(S, a, c, n) { const x = num(S, n, a, c) + (a === 'me' && def(c).type === 'companion' ? mods(S.me).c : 0); if (a === 'me') { const was = S.me.body; S.me.body = Math.min(S.me.max, S.me.body + x); say(S, 'heal', { who: a, n: S.me.body - was }); } else { const f = S.fight.foe, was = f.body; if (S.fight.turn.noHeal) return; f.body = Math.min(f.max, f.body + x); say(S, 'heal', { who: a, n: f.body - was }); } },
+  heal(S, a, c, n) { const x = num(S, n, a, c) + (a === 'me' && def(c).type === 'companion' ? mods(S.me).c : 0); if (a === 'me') { const was = S.me.body; S.me.body = Math.min(S.me.max, S.me.body + x); say(S, 'heal', { who: a, n: S.me.body - was }); } else { const f = S.fight.foe, was = f.body; if (S.fight.turn.noHeal) return; f.body = Math.min(f.max, f.body + x); say(S, 'heal', { who: a, n: f.body - was }); check(S); } },
   // What an enemy pays in Health for a card of its own never breaks or kills it: it stops 1 above its breaking point (canPay). A loss that your play has decided (a card
   // that reads you) stands behind a condition in its data and is no price: that one can finish the enemy.
   pay(S, a, c, n) { let x = num(S, n, a, c); if (a === 'foe' && (def(c).fx || []).some(e => e[0] === 'pay')) x = Math.min(x, canPay(S.fight.foe)); const got = lose(S, a, x, 'price'); if (a === 'me') S.fight.paid = (S.fight.paid || 0) + (got || 0); check(S); },
@@ -171,7 +173,10 @@ const OPS = {
     f.shown[i] = atk; if (!back.forced) f.draw.push({ uid: back.uid, id: back.id }); if (def(back).wind) unprepare(f, def(back).wind); if (def(back).counter) f.counter = Math.max(0, f.counter - def(back).counter); show(S, atk); say(S, 'goad', { id: atk.id, back: back.id }); },
   // a Broken Oath made whole: the deck remembers what each one was
   mendOath(S, a, c, n) { const F = S.fight; let left = n === 'all' ? 99 : n || 1; for (const d of S.me.deck) { if (left <= 0) break; if (!isBroken(d) || !d.was) continue; const was = d.was; d.id = was; delete d.was; left--; for (const l of [F.hand, F.draw, F.discard]) { const k = l.find(k => isBroken(k) && k.was === was); if (k) { k.id = was; delete k.was; break; } } say(S, 'oathmended', { id: was }); } },
-  doom(S, a, c, r, n) { S.fight.doom.push({ at: S.fight.round + r, n, on: other(a) }); say(S, 'doom', { n }); }, breakNow(S) { const f = S.fight.foe; if (f.breakAt > 0) finish(S, 'broke'); },
+  doom(S, a, c, r, n) { S.fight.doom.push(Object.assign({ at: S.fight.round + r, n, on: other(a) }, a === 'foe' && dulled(S) ? { half: true } : null)); say(S, 'doom', { n }); },
+  // breakNow: the enemy breaks at the Health it has. leaves: the enemy goes by its own card, and you win: it gets away, or (peace) it goes as one you let go. Where it cannot get away, it stays
+  breakNow(S) { const f = S.fight.foe; if (!(f.breakAt > 0) || f.stands || f.body <= 0) return; f.brokeAt = Math.max(f.brokeAt || 0, f.body); check(S); },
+  leaves(S, a, c, peace) { const F = S.fight; if (!(F.foe.breakAt > 0) || F.foe.stands) return; if (peace) F.spared = { own: true }; else if (held(S)) return say(S, 'held', {}); else F.escaped = { own: true }; finish(S, 'broke'); },
   rage(S, a, c, n) { S.fight.foe.rage += n; }, bonus(S, a, c, n) { S.fight.foe.bonus += n; say(S, 'stronger', { n }); }, pace(S, a, c, n) { S.fight.foe.pace += n; S.fight.foe.risen = (S.fight.foe.risen || 0) + n; }, addCard(S, a, c, id, n) { if (planOf(S.fight.foe.id)) { const f = S.fight.foe; for (let i = 0; i < (n || 1); i++) (f.joins = f.joins || []).push(id); return; } for (let i = 0; i < (n || 1); i++) S.fight.foe.discard.push({ uid: S.fight.uid++, id }); },
   // cards of one type out of the draw pile. or: 'draw', where there is none a card is drawn in its place
   fetch(S, a, c, type, n, or) { const F = S.fight; for (let i = 0; i < (n || 1); i++) { const j = F.draw.findIndex(k => def(k).type === type); if (j < 0) return or === 'draw' ? draw(S, 1) : undefined; take(S, F.draw.splice(j, 1)[0]); } },
@@ -180,7 +185,7 @@ const OPS = {
   chance(S, a, c, p, x, y) { const won = rand(S) < p; say(S, 'chance', { won }); run(S, a, c, won ? x : y); }, if(S, a, c, q, x, y) { run(S, a, c, test(S, q, a) ? x : y); } };
 // A question with named answers: { do: 'pick', say, button, card, opts: [{ uid, label | id, up | hand, fx }] }. One is chosen by its uid and its effects happen. A question with one answer is not asked.
 function ask(S, c, words, opts, button) { if (!opts.length) return; if (opts.length === 1) return run(S, 'me', c, opts[0].fx); S.fight.ask = { do: 'pick', n: 1, say: words, button: button || null, card: { uid: c.uid, id: c.id, up: c.up, held: c.held }, opts }; }
-function run(S, a, c, fx) { for (const e of fx || []) { if (S.fight.done) return; const f = OPS[e[0]]; if (!f) throw new Error(`Unknown effect ${e[0]} on ${c.id}`); f(S, a, c, ...e.slice(1)); } }
+function run(S, a, c, fx) { for (const e0 of fx || []) { if (S.fight.done) return; const e = a === 'foe' && dulled(S) ? dullFx(S, c, e0) : e0, f = OPS[e[0]]; if (!f) throw new Error(`Unknown effect ${e[0]} on ${c.id}`); f(S, a, c, ...e.slice(1)); } }
 
 // ---- terms: what the law of the place changes about one fight. Every field is optional. ----
 // hand, keepHand (nothing is thrown down, 8 at most), startHand [ids], maxPlays, roundGuard, guard (yours at the start), allyHits (while you are at half Body or more), piles (the deck as the last fight left it),
@@ -218,15 +223,15 @@ function putBack(f) { f.discard.push(...f.shown.filter(c => !c.forced).map(c => 
 // ---- the ends of a fight ----
 // An enemy that can break gives up when it stands at its breaking point or below: its own number and your Fear on it, never more than half of what it began with.
 // At 0 it is slain. So an enemy that breaks is slain only by a loss that takes it from above the breaking point to 0 at once.
-const canPay = f => Math.max(0, f.body - breaksAt(f) - 1);   // the most Health an enemy pays for a card of its own
-function breaksAt(f) { return f.breakAt > 0 && !f.stands ? Math.floor(Math.min(f.max / 2, f.breakAt + f.fear)) : 0; }
+const canPay = f => Math.max(0, f.body - (f.body <= breaksAt(f) ? 0 : breaksAt(f)) - 1);   // the most Health an enemy pays for a card of its own: it neither breaks nor kills itself
+// brokeAt: the Health at which a card broke it. Fear raises the point by 1 each, up to two thirds of the Health the enemy started with (RULES.fearUpTo). breakAt of the data is the point at level 0: it grows with the enemy's Health (begin)
+function breaksAt(f) { return f.breakAt > 0 && !f.stands ? Math.max(f.brokeAt || 0, Math.min(f.breakAt, f.max), Math.min(Math.floor(f.max * RULES.fearUpTo), f.breakAt + f.fear)) : 0; }
 function fallen(f) { if (f.body <= 0) return 'slain'; return f.body <= breaksAt(f) ? 'broke' : null; }
-// An enemy at or below its breaking point breaks when the round is ended, and not before: while it is your turn you may go on playing cards, and an
-// enemy brought to 0 Health is slain. F.closing is set from the moment you end the round until the next round begins, so a loss of Health in the
-// enemy's own turn (Bleed, Hex, a blow thrown back) breaks the enemy at once. `wavers` says that the enemy would break if the round ended now.
-function check(S) { const F = S.fight; if (F.done) return; if (S.me.body <= 0) return finish(S, 'dead'); const how = fallen(F.foe); if (how === 'broke' && !F.closing) return; if (how === 'broke' && term(S, 'chase')) return waver(S); if (how) finish(S, how); }
-const wavers = S => { const F = S && S.fight; return !!(F && !F.done && !F.flee && fallen(F.foe) === 'broke'); };
-function close(S) { const F = S.fight; F.closing = true; check(S); if (!F.done) settle(S); }
+// The enemy breaks at the moment it stands at its breaking point or below, also in the middle of your round, and the fight goes on (see A BROKEN ENEMY).
+// check is asked after everything that moves Health or Fear. foe.broke is the round in which the enemy broke; healed above the point it is 0 again.
+function check(S) { const F = S.fight, f = F.foe; if (F.done) return; if (S.me.body <= 0) return finish(S, 'dead'); if (f.body <= 0) return finish(S, 'slain'); const low = fallen(f) === 'broke';
+  if (low && !f.broke) { f.broke = F.round; f.brokeOnce = f.brokeOnce || F.round; if (temperOf(f) !== 'stand') setNext(f, []); say(S, 'breaks', { temper: temperOf(f) }); } else if (!low && f.broke) { f.broke = 0; f.brokeAt = 0; say(S, 'steady', {}); } }
+function close(S) { const F = S.fight; F.closing = true; F.turn.odds = (flight(S) || {}).chance || 0; check(S); if (!F.done) settle(S); }
 function finish(S, how) { const F = S.fight; F.done = how; say(S, 'end', { how }); if ((how === 'slain' || how === 'broke') && F.pw.ledger && F.paid) { const n = Math.min(F.paid, S.me.max - S.me.body); S.me.body += n; say(S, 'heal', { who: 'me', n }); } if (F.attr0) S.me.attr = F.attr0; if (how === 'slain') (S.slain = S.slain || {})[F.foe.id] = true; else if (how === 'broke') S.letgo = (S.letgo || 0) + 1; if (how === 'broke' && F.pw.tell) S.tale = Math.floor(F.foe.fear * F.pw.tell); if (how !== 'dead' && how !== 'left') { S.met = S.met || {}; S.met[F.foe.id] = true; } }
 
 // ---- your cards ----
@@ -250,7 +255,7 @@ function refusal(S, c) { const F = S.fight, K = def(c); if (!F || F.done) return
   if (K.needs && !test(S, K.needs, 'me')) return K.needsText || 'Not now.'; const x = cost(S, c); return x > F.turn.effort ? `${K.name} costs ${x} Effort.` : null; }
 function play(S, uid) { const F = S.fight; if (!F || F.done) return false; const i = F.hand.findIndex(c => c.uid === uid); if (i < 0 || refusal(S, F.hand[i])) return false; const c = F.hand[i], K = def(c), x = cost(S, c);
   F.ev = []; F.turn.effort -= x; F.hand.splice(i, 1); say(S, 'play', { uid, id: c.id }); const T = F.turn, toll = tollOn(S, K); if (toll) { S.me.nerve -= toll; T.toll = 0; say(S, 'nerve', { n: -toll }); } if (K.type === 'attack' && F.me.bleed) { lose(S, 'me', F.me.bleed, 'bleed'); F.me.bleed = half(F.me.bleed); check(S); }
-  c.paid = x; run(S, 'me', c, K.fx); if (K.type === 'companion') { if (T.twice && !F.done) { T.twice--; run(S, 'me', c, K.fx); } if (F.pw.colours) run(S, 'me', c, [['hit', F.pw.colours], ['guard', F.pw.colours]]); } delete c.paid; T.played++; if (K.type === 'companion') T.companions++; if (x >= 2) T.heavy++; if (K.type === 'attack' && K.cost >= 2) F.heavies++; if (K.type === 'curse' && term(S, 'curseHeals') && !F.done) { const f = F.foe; f.body = Math.min(f.max, f.body + term(S, 'curseHeals')); say(S, 'heal', { who: 'foe', n: term(S, 'curseHeals') }); } if (has(K, 'litany')) { F.litany += F.pw.litany2 ? 2 : 1; T.litany++; }
+  c.paid = x; run(S, 'me', c, K.fx); if (K.type === 'companion') { if (T.twice && !F.done) { T.twice--; run(S, 'me', c, K.fx); } if (F.pw.colours) run(S, 'me', c, [['hit', F.pw.colours], ['guard', F.pw.colours]]); } delete c.paid; T.played++; if (K.type === 'companion') T.companions++; if (x >= 2) T.heavy++; if (K.type === 'attack' && K.cost >= 2) F.heavies++; if (K.type === 'curse' && term(S, 'curseHeals') && !F.done) { const f = F.foe; f.body = Math.min(f.max, f.body + term(S, 'curseHeals')); say(S, 'heal', { who: 'foe', n: term(S, 'curseHeals') }); check(S); } if (has(K, 'litany')) { F.litany += F.pw.litany2 ? 2 : 1; T.litany++; }
   if (has(K, 'foul') && F.pw.absolved) lose(S, 'me', F.pw.absolved, 'price'); else if (has(K, 'foul')) S.me.deck.forEach(k => { if (has(def(k), 'oath')) { k.was = k.id; k.id = 'broken'; delete k.up; } }), [F.hand, F.draw, F.discard].forEach(l => l.forEach(k => { if (has(def(k), 'oath')) { k.was = k.id; k.id = 'broken'; delete k.up; say(S, 'oathbroken', {}); } }));
   if (has(K, 'used')) { const j = S.me.deck.findIndex(k => k.id === c.id); if (j >= 0) S.me.deck.splice(j, 1); } else { c.playedIn = F.round; (has(K, 'once') ? F.spent : F.discard).push(c); } noteCard(S, c); spoilCheck(S); check(S); lookAgain(S); return true; }
 const lookAgain = S => { const F = S.fight; if (F.ahead && F.ahead.length && !F.done) F.ahead = look(S, F.ahead.length); };   // what you did may have changed the enemy's next rounds
@@ -267,7 +272,9 @@ const prepare = (f, id) => setNext(f, prepared(f).concat(id));
 function unprepare(f, id) { const l = prepared(f), i = l.indexOf(id); if (i >= 0) l.splice(i, 1); setNext(f, l); }
 const stays = id => (CARDS[id] || {}).wind === id;   // a card that prepares itself again
 function spoil(S, k) { const F = S.fight; if (k.gone) return; k.gone = true; unprepare(F.foe, def(k).wind); say(S, 'spoiled', { id: k.id }); }
-function spoilCheck(S) { const F = S.fight; for (const k of F.foe.shown) { const K = def(k); if (K.wind && K.spoil && !k.gone && F.foe.lostNow >= K.spoil) spoil(S, k); } }
+// the Health an enemy must lose in one round for its Wind-up to be cancelled: what its card says, and 1 more for every RULES.spoilEvery levels it has
+function spoilAt(S, c) { const K = def(c), f = S && S.fight && S.fight.foe; return K.spoil ? K.spoil + (f ? Math.floor((f.lvl || 0) / RULES.spoilEvery) : 0) : 0; }
+function spoilCheck(S) { const F = S.fight; for (const k of F.foe.shown) { const K = def(k); if (K.wind && K.spoil && !k.gone && F.foe.lostNow >= spoilAt(S, k)) spoil(S, k); } }
 // ---- Stance, Falters, Stays: the first three rules of design/cards/next ----
 // Stance. A card of yours may carry `stance`: effects that happen when you end the round, before the enemy's cards, if that card is the last card you played in the round.
 // F.line is what you played this round: { round, cards: [{ uid, id, up }] in the order played, attacks, guards: how many of them were attack cards and Guard cards }.
@@ -309,7 +316,7 @@ function falters(S, c) { const K = def(c); return K.falter ? { need: K.falter, l
 function until(S, c) { const K = def(c); if (!K.until) return null; const k = Object.keys(K.until)[0]; return { what: k === 'guardCards' ? 'guard' : 'attack', need: K.until[k], have: Math.min(K.until[k], COUNT[k](S, 'me')), stayed: COUNT.stayed(S, 'foe', c) }; }
 // a card of the enemy is laid down: you know it from now on, its Guard and its Counter stand at once, and what it winds up is prepared
 function show(S, c) { const F = S.fight, f = F.foe, K = def(c), learn = (o, id) => { const l = o[f.id] = o[f.id] || []; if (!l.includes(id)) l.push(id); }; learn(S.seen = S.seen || {}, c.id); if (c.chosen) learn(S.seenHand = S.seenHand || {}, c.id); if (!f.showed.includes(c.id)) f.showed.push(c.id);
-  if (K.wind) prepare(f, K.wind); if (term(S, 'exchange')) return; if (K.counter) f.counter += K.counter; run(S, 'foe', c, (K.fx || []).filter(e => e[0] === 'guard')); }
+  if (K.wind) prepare(f, K.wind); if (term(S, 'exchange')) return; if (K.counter) f.counter += K.counter; const G = (K.fx || []).filter(e => e[0] === 'guard'); if (G.length && !dulled(S)) c.stood = true; run(S, 'foe', c, G); }   // stood: its Guard stands whole, also if the enemy breaks later in the round
 function foeDraw(S) { const f = S.fight.foe; if (!f.draw.length) { f.draw = shuffle(f, f.discard); f.discard = []; } return f.draw.pop(); }
 // ---- the enemy's chosen card ----
 // An enemy may hold a few cards at hand (FOES[id].hand). Each round it plays exactly one of them by a rule the player can learn, and draws the rest of its `pace` cards from its deck.
@@ -390,7 +397,8 @@ function begin(S, id, lvl, terms) { if (RULES.exchange) terms = Object.assign({}
   const T = terms || {}; if (T.extraBody && T.body == null) T.max = T.body = b + T.extraBody; if (T.deck) list.push(...T.deck);
   const F = S.fight = { heavies: 0, me: { guard: T.guard || 0, keep: false, hex: 0, bleed: 0, weak: 0, weakBy: RULES.weak }, round: 0, turn: null, nx: { effort: 0, draw: 0, guard: 0, once: 0, cut: 0, toll: 0 }, pw: { edge: 0 }, was: { lost: 0, attacked: false, played: 0 }, doom: [], litany: 0, guardPlayed: 0,
     draw: [], hand: [], discard: [], spent: [], ev: [], done: null, ask: null, uid: 1, terms: terms || null,
-    foe: { id, lvl, name: D.name, body: T.body != null ? T.body : b, max: T.max || b, guard: 0, hex: T.hex || 0, bleed: 0, fear: (T.fear || 0) + told, weak: 0, weakBy: RULES.weak, armour: D.armour || 0, natures: D.natures || [], band: D.band ? Math.ceil(b / D.band) : 0, plural: !!(D.plural || D.band), breakAt: T.noBreak ? 0 : (D.breakAt || 0) + (D.breakAt || T.breakMore ? T.breakMore || 0 : 0), pace: plan ? planMore(id, lvl, (terms || {}).pace) : (D.pace || 1) + (D.paceAt && lvl >= D.paceAt ? 1 : 0), bonus: (D.grow == null ? 1 : D.grow) * lvl + (T.extraHit || 0), hitMod: (plan ? byLevel(plan.hit, planLevel(id, lvl, (terms || {}).pace), 0) : hitModAt(D, lvl)) + (T.exchange ? byLevel(RULES.exchangeHit, lvl, 0) : 0), rage: 0, counter: 0, stalled: false, lostNow: 0, lostLast: 0, turnOf: 0, landed: 0, next: null, also: [], shown: [], showed: [], list, draw: [], discard: [], seed: Math.floor(rand(S) * 2147483647) } };
+    foe: { id, lvl, name: D.name, body: T.body != null ? T.body : b, max: T.max || b, guard: 0, hex: T.hex || 0, bleed: 0, fear: (T.fear || 0) + told, weak: 0, weakBy: RULES.weak, armour: D.armour || 0, natures: D.natures || [], band: D.band ? Math.ceil(b / D.band) : 0, plural: !!(D.plural || D.band), breakAt: T.noBreak ? 0 : Math.round((D.breakAt || 0) * b / Math.max(1, D.body[0])) + (D.breakAt || T.breakMore ? T.breakMore || 0 : 0), pace: plan ? planMore(id, lvl, (terms || {}).pace) : (D.pace || 1) + (D.paceAt && lvl >= D.paceAt ? 1 : 0), bonus: (D.grow == null ? 1 : D.grow) * lvl + (T.extraHit || 0), hitMod: (plan ? byLevel(plan.hit, planLevel(id, lvl, (terms || {}).pace), 0) : hitModAt(D, lvl)) + (T.exchange ? byLevel(RULES.exchangeHit, lvl, 0) : 0), rage: 0, counter: 0, stalled: false, lostNow: 0, lostLast: 0, turnOf: 0, landed: 0, next: null, also: [], shown: [], showed: [], list, draw: [], discard: [], seed: Math.floor(rand(S) * 2147483647) } };
+  F.luck = (Math.imul(F.foe.seed ^ 0x5bd1e995, 0x2c1b3c6d) >>> 0) / 4294967296;   // the lot of this fight, from 0 to 1: whether the enemy carries its trophy (run.js, trophyOf). Cast as the fight begins, so that the screen can say it
   F.foe.draw = shuffle(F.foe, list.map(c => ({ uid: F.uid++, id: c }))); if (D.opens) { const i = F.foe.draw.findIndex(c => c.id === D.opens); if (i >= 0) F.foe.draw.push(F.foe.draw.splice(i, 1)[0]); }
   if (T.piles) Object.assign(F, lay(S, T.piles)); else { F.draw = shuffle(S, S.me.deck.map(c => ({ uid: F.uid++, id: c.id, up: c.up, hold: c.hold }))); for (const c of F.draw.filter(c => has(def(c), 'opening'))) { F.draw.splice(F.draw.indexOf(c), 1); F.hand.push(c); } }
   for (const id of T.startHand || []) { const i = F.draw.findIndex(c => c.id === id); if (i >= 0) F.hand.push(F.draw.splice(i, 1)[0]); }
@@ -446,20 +454,24 @@ function planCards(id, lvl, pace) { const P = planOf(id), out = [], add = c => {
 function cardsAt(id, lvl, pace) { const P = planOf(id), D = FOES[id] || {}; if (!P) { const n = (D.pace || 1) + (D.paceAt && lvl >= D.paceAt ? 1 : 0) + (pace || 0); return [n, n]; } const step = planStep(id, lvl), n = step + (pace || 0), up = planUp(id);
   const some = (l, pass, least) => l.map(x => planNow(x, pass)).filter(x => x && (!least || !x.then || x.else)).map(x => planIds(x)[0]), size = (r, pass, least) => planFill(some(r, pass, least), some(P.more || [], 0, least), n + (least ? 0 : up), id, step).length, l = planRows(P); return [Math.max(1, Math.min(...l.map(r => size(r, 0, true)))), Math.max(...l.flatMap(r => [0, 1, 2].map(k => size(r, k))))]; }
 { const shows = reveal; reveal = function (S) { const F = S.fight, f = F.foe, P = planOf(f.id); if (!P) return shows(S); const came = prepared(f), open = P.open || [], lent = term(S, 'deck') || []; f.shown = []; setNext(f, []); f.discard = []; const grew = {};
+    const T = brokenNow(f) && f.broke && f.broke < F.round ? ((FOES[f.id] || {}).broken || {}).rows : null; let ids;   // broken: it plays by its temper
+    if (T) { const at = f.ranAt || 0, own = T.flat().flatMap(planIds); f.ranAt = at + 1; f.grew = null; ids = T[at % T.length].map(x => planPick(S, x)).filter(Boolean); for (let k = 0; k < Math.floor(f.pace / 2) && ids.length < RULES.foeCards && temperOf(f) !== 'stand'; k++) { const id = own.find(id => !ids.includes(id)); if (!id) break; ids.push(id); } if (f.pace < 0 && ids.length > 1) ids.splice(Math.max(1, ids.length + f.pace)); }
+    else {
     if (P.hurt && !f.hurtAt && f.body <= f.max * ((FOES[f.id] || {}).turnAt || .5)) { f.hurtAt = F.round; f.at = 0; }
     if (P.late && !f.hurtAt && !f.lateAt && F.round >= P.late.from) { f.lateAt = F.round; f.at = 0; grew.late = true; }
     if ((P.rise || []).includes(F.round)) { f.pace++; f.risen = (f.risen || 0) + 1; grew.pace = true; }
     const L = f.hurtAt ? P.hurt : f.lateAt ? P.late.rows : P.turn, opens = !f.hurtAt && F.round <= open.length, at = opens ? 0 : f.at || 0, pass = Math.floor(at / L.length), row = opens ? open[F.round - 1] : L[at % L.length]; if (!opens) f.at = at + 1;
     if (pass && at % L.length === 0 && L.some(r => r.some(x => x.grow && x.grow.length > pass))) grew.cards = true;   // the circle begins again, and holds more than the time before
     f.grew = Object.keys(grew).length ? Object.assign({ round: F.round }, grew) : null; if (f.grew) say(S, 'grew', Object.assign({}, f.grew));
-    let ids = row.map(x => planNow(x, pass)).filter(Boolean).map(x => planPick(S, x)).filter(Boolean);
+    ids = row.map(x => planNow(x, pass)).filter(Boolean).map(x => planPick(S, x)).filter(Boolean);
     { const runs = ids.filter(id => CARDS[id] && !stays(id) && chainOf(id).some(x => came.includes(x))); if (runs.length) { ids = ids.filter(id => !runs.includes(id)); planFill(ids, (P.more || []).map(x => planPick(S, x)).filter(Boolean), runs.length); } }   // a chain of Wind-ups is not begun again while it runs: another card stands there this round
     for (const id of came) if (stays(id) && !ids.includes(id)) ids.push(id);   // what lies there already counts as a card of the round before any is added
     planFill(ids, (P.more || []).map(x => planPick(S, x)).filter(Boolean), f.pace, f.id, planStep(f.id, f.lvl)); if (f.pace < 0 && ids.length > 1) ids.splice(Math.max(1, ids.length + f.pace));
     if (lent.length && F.round % 3 === 0 && ids.length < RULES.foeCards) ids.push(lent[(F.round / 3 - 1) % lent.length]);
+    }
     let room = Math.max(ids.length, came.length); for (const id of came) { if (stays(id)) { if (!ids.includes(id)) { ids.push(id); room++; } continue; } const i = ids.findIndex(x => hits(x) && !came.includes(x)); if (i >= 0) ids[i] = id; else ids.unshift(id); }
     while (ids.length > Math.min(room, RULES.foeCards)) { const i = ids.findLastIndex(x => !came.includes(x)); ids.splice(i >= 0 ? i : ids.length - 1, 1); }   // a prepared card comes in place of one of the row, never on top of it
-    if ((f.joins || []).length) { const i = ids.findLastIndex(x => !came.includes(x) && !hits(x)), at = i >= 0 ? i : ids.length - 1; ids[at] = f.joins.shift(); }
+    if (!T && (f.joins || []).length) { const i = ids.findLastIndex(x => !came.includes(x) && !hits(x)), at = i >= 0 ? i : ids.length - 1; ids[at] = f.joins.shift(); }
     for (const id of ids) if (CARDS[id]) f.shown.push({ uid: F.uid++, id, forced: came.includes(id) });
     f.draw = shuffle(f, f.list.filter(id => hits(id) && !CARDS[id].wind && !ids.includes(id) && !f.list.some(w => CARDS[w].wind === id)).map(id => ({ uid: F.uid++, id })));   // what Goad brings out: an attack of the enemy it does not play this round
     layDown(S); }; }
@@ -472,12 +484,12 @@ function settle(S) { const F = S.fight, f = F.foe; stand(S); if (F.done) return;
   if (!f.stalled) for (const c of f.shown) { if (F.done) return; if (!c.gone && !c.acted) foeCard(S, c); } const attacked = !!F.turn.struck;
   if (F.done) return; if (F.turn.lost >= (F.pw.scar || RULES.woundAt) && !F.turn.noWound) give(S, 'wound', true);
   for (let i = 0; f.hex && i < (F.pw.hexTwice ? 2 : 1); i++) { lose(S, 'foe', f.hex, 'hex'); check(S); if (F.done) return; } if (F.me.hex) { lose(S, 'me', F.me.hex, 'hex'); F.me.hex = Math.max(0, F.me.hex - 1); check(S); if (F.done) return; }
-  for (const d of F.doom.filter(d => d.at <= F.round)) { lose(S, d.on, d.n, 'doom'); check(S); if (F.done) return; } F.doom = F.doom.filter(d => d.at > F.round);
+  for (const d of F.doom.filter(d => d.at <= F.round)) { lose(S, d.on, d.on === 'me' && !d.half ? dull(S, 'foe', d.n) : d.n, 'doom'); check(S); if (F.done) return; } F.doom = F.doom.filter(d => d.at > F.round);
   if (F.pw.punish && attacked && !F.turn.lost) { lose(S, 'foe', F.pw.punish, 'punish'); if (F.pw.punishWeak) { f.weak = Math.max(f.weak, 2); f.weakBy = RULES.weak + mods(S.me).h; } check(S); if (F.done) return; }
-  if (term(S, 'allyHits') && S.me.body >= S.me.max / 2) { lose(S, 'foe', term(S, 'allyHits'), 'line'); check(S); if (F.done) return; } if (term(S, 'foeHeal') && f.body > f.max / 2) f.body = Math.min(f.max, f.body + term(S, 'foeHeal')); F.was = { lost: F.turn.lost, attacked, played: F.turn.played }; }
-function endRound(S) { const F = S.fight; if (!F || F.done || F.ask) return false; F.ev = []; close(S); if (F.done) return true; if (F.round >= term(S, 'leaveAfter', 999)) { finish(S, 'left'); return true; } const f = F.foe; if (f.weak) f.weak--; if (F.me.weak) F.me.weak--;
+  if (term(S, 'allyHits') && S.me.body >= S.me.max / 2) { lose(S, 'foe', term(S, 'allyHits'), 'line'); check(S); if (F.done) return; } if (term(S, 'foeHeal') && f.body > f.max / 2) { f.body = Math.min(f.max, f.body + term(S, 'foeHeal')); check(S); } F.was = { lost: F.turn.lost, attacked, played: F.turn.played }; }
+function endRound(S) { const F = S.fight; if (!F || F.done || F.ask) return false; F.ev = []; close(S); if (F.done) return true; if (runs(S)) return true; if (F.round >= term(S, 'leaveAfter', 999)) { finish(S, 'left'); return true; } const f = F.foe; if (f.weak) f.weak--; if (F.me.weak) F.me.weak--;
   putBack(f);
-  const D = FOES[f.id]; if (D.turnAt && !f.turned && f.body <= f.max * D.turnAt) { f.turned = true; say(S, 'turned', { line: D.turnLine }); run(S, 'foe', { id: f.list[0], uid: 0 }, planOf(f.id) ? (D.turnFx || []).filter(e => e[0] !== 'pace' && e[0] !== 'addCard') : D.turnFx); }
+  const D = FOES[f.id]; if (D.turnAt && !f.turned && f.body <= f.max * D.turnAt && !(f.broke && temperOf(f) !== 'stand')) { f.turned = true; say(S, 'turned', { line: D.turnLine }); run(S, 'foe', { id: f.list[0], uid: 0 }, planOf(f.id) ? (D.turnFx || []).filter(e => e[0] !== 'pace' && e[0] !== 'addCard') : D.turnFx); }
   const keep = [], gone = [], all = term(S, 'keepHand'); for (const c of F.hand) if (all || c.hold || has(def(c), 'held')) { c.held = (c.held || 0) + 1; keep.push(c); } else gone.push(c); F.discard.push(...gone); F.hand = keep; F.closing = false; nextRound(S); return true; }
 const clone = S => JSON.parse(JSON.stringify(S));
 // the round as it would end now, played out on a copy: the same rules, so it cannot disagree with what happens
@@ -485,24 +497,63 @@ const clone = S => JSON.parse(JSON.stringify(S));
 // cannot be played now. `ask` says that the card would first ask for a choice, so what is shown is only what happens before it.
 function previewPlay(S, uid) { const F0 = S.fight; if (!F0 || F0.done || F0.ask) return null; const C = clone(S); C.fight.ev = []; if (term(S, 'exchange') && term(S, 'hidden')) C.fight.terms = Object.assign({}, C.fight.terms, { exchange: false }); if (!play(C, uid)) return null; const f0 = F0.foe, f1 = C.fight.foe;
   // me: your own Health before and after the card (a card's price in Health, and what Counter takes from you for each hit)
-  return { guard: [Math.max(0, f0.guard || 0), Math.max(0, f1.guard || 0)], body: [Math.max(0, f0.body), Math.max(0, f1.body)], ally: [f0.ally ? f0.ally.body : 0, f1.ally ? f1.ally.body : 0], me: [Math.max(0, S.me.body), Math.max(0, C.me.body)], counter: C.fight.ev.filter(e => e.t === 'lose' && e.who === 'me' && e.why === 'counter').reduce((n, e) => n + e.n, 0), ask: !!C.fight.ask, done: C.fight.done || null, wavers: wavers(C) }; }
+  return { guard: [Math.max(0, f0.guard || 0), Math.max(0, f1.guard || 0)], body: [Math.max(0, f0.body), Math.max(0, f1.body)], ally: [f0.ally ? f0.ally.body : 0, f1.ally ? f1.ally.body : 0], me: [Math.max(0, S.me.body), Math.max(0, C.me.body)], counter: C.fight.ev.filter(e => e.t === 'lose' && e.who === 'me' && e.why === 'counter').reduce((n, e) => n + e.n, 0), ask: !!C.fight.ask, done: C.fight.done || null, breaks: brokenNow(f1) && !brokenNow(f0) }; }   // breaks: the enemy would break by it
 function preview(S) { const C = clone(S), F = C.fight; if (F.done) return null; F.ev = []; const b = C.me.body, fb = F.foe.body; close(C); let shown = 0; for (const e of F.ev) if (e.t === 'hit' && e.who === 'foe') shown += e.n; return { incoming: shown, hits: F.ev.filter(e => e.t === 'hit' && e.who === 'foe').map(e => ({ card: e.card, uid: e.uid, n: e.n, guard: e.guard, ally: e.ally || 0, health: e.body })), taken: b - C.me.body, foeLoses: fb - F.foe.body, wound: F.ev.some(e => e.t === 'burden' && e.id === 'wound'), end: F.done, field: fieldFate(S, C) }; }
 function yieldNow(S) { const F = S.fight; if (!F || F.done || !FOES[F.foe.id].yields || F.pw.noYield || term(S, 'noYield')) return false; F.ev = []; finish(S, 'yield'); return true; }
 
-// ==== THE ENEMY WOULD LEAVE: you decide ====
-// In a fight whose terms say `chase` (every fight of a run), an enemy whose Health is at or below its breaking point when the round is ended
-// (see check) does not leave at once. The fight stops and waits: S.fight.flee = { mark, body, chance }, and no other step is taken until letGo(S) or pursue(S).
-//   letGo    the fight ends 'broke', exactly as it always did: you win, and the enemy pays its ransom.
-//   pursue   you give up the ransom. At `chance` in 100 the enemy is slain ('slain'); otherwise it gets away ('broke', with F.escaped).
-// The chance is 50 at the breaking point and rises evenly to 100 at 0 Health, so every point an attack takes past the point counts for you.
-// A card that ends the fight by its own words (breakNow) asks nothing: that enemy leaves, as before. So does every fight without the term.
-// While the engine is still inside a step, the stop is F.done === 'flee', which every "is the fight over?" in this file already obeys;
-// the entrances at the foot of the file turn it into F.flee before anybody outside sees it. F.chased = { chance, won } says a chase was tried.
-const chaseOdds = f => { const mark = breaksAt(f); return mark > 0 ? Math.min(100, 50 + Math.round(50 * (mark - Math.max(0, f.body)) / mark)) : 100; };
-function waver(S) { const F = S.fight, f = F.foe; F.done = 'flee'; F.flee = { mark: breaksAt(f), body: f.body, chance: chaseOdds(f) }; say(S, 'flee', { chance: F.flee.chance }); }
-const flees = S => (S && S.fight && !S.fight.done && S.fight.flee) || null;
-function letGo(S) { const F = S.fight; if (!flees(S)) return false; F.ev = []; F.flee = null; finish(S, 'broke'); return true; }
-function pursue(S) { const F = S.fight; if (!flees(S)) return false; const chance = F.flee.chance, won = rand(S) * 100 < chance; F.ev = []; F.flee = null; F.chased = { chance, won }; if (won) F.foe.body = 0; else F.escaped = true; say(S, 'chase', { won, chance }); finish(S, won ? 'slain' : 'broke'); return true; }
+// ==== A BROKEN ENEMY ==== (the rule with its reasons and its measurements: design/escape/ESCAPE.md)
+// An enemy breaks at the moment its Health is at its breaking point or below (check, above), also in the middle of your round. The fight goes on.
+//   1. Broken, it does everything by half, rounded up: see THE HALF.          2. In the round in which it breaks it cannot get away. From the next round on it may, when the round ends: runs.
+//   3. From the next round on it plays by its temper, not by its plan: FOES[id].broken = { temper, rows, spare }, written in design/cards/tempers.js (rows as in a plan; reveal reads them).
+//      coward   behind its Guard        order   an attack and a Guard card        bolts   no Guard        bargains   weak cards, and a better price for being let go
+//      stand    a last stand: it never gets away, nothing of it is halved, and its cards give no Guard
+//   4. Healed above the point it is steady again, and its plan goes on. Broken once more, the round of warning is owed once more.
+// What is kept: foe.broke (the round in which it broke, 0 while it is steady) · foe.tries (the rounds in which it tried to get away and did not) · foe.brokeAt (the Health at which a card broke it) · foe.ranAt (which row of its temper comes next)
+//   turn.blocked (you have blocked its way this round) · turn.odds (the chance as it stood when you ended the round: that is what is thrown)
+// The ends: 'slain' · 'broke' with F.escaped { chance, round } (it got away; own: by a card of its own) · 'broke' with F.spared (you let it go).
+const TEMPERS = ['coward', 'order', 'bolts', 'bargains', 'stand'];
+// The chance in 100 that it gets away, by temper, and what moves it. rise: for every round in which it has tried. least and most: the chance is never less or more, unless a card says that it cannot get away
+RULES.fearUpTo = 2 / 3;
+RULES.flight = { base: { coward: 75, order: 55, bolts: 85, bargains: 40 }, rise: { coward: 15, order: 25, bolts: 15, bargains: 15 }, fear: 2, fearMost: 20, lost: 1, bleed: 2, bleedMost: 16, stalled: 25, block: 20, cost: 1, least: 5, most: 95 };
+// Which numbers of a broken enemy are halved: 'all' is the rule. 'damage' (its attacks alone) and 'none' are here for the simulator's comparisons
+RULES.dull = 'all';
+const temperOf = f => { const B = (FOES[f.id] || {}).broken; return B ? B.temper : 'bolts'; };   // an enemy that breaks only through a card of yours (Fear on the Dead) has no temper written for it: it runs
+const brokenNow = f => !!f && f.body > 0 && f.body <= breaksAt(f);
+// ---- the half ----
+// One place for all of it. Every effect of an enemy's card passes through run, and there its amount is halved (dullFx); an attack is halved when all that is added to it is counted (foeBlow).
+// A number that grows is halved once, as a whole. An effect of 1 stays 1. DULL names the effects with an amount and where in the effect it stands. What is not in it is not halved:
+// what the enemy pays itself (pay), rounds and conditions, how often an attack strikes, Burdens, Weakened, Stalled. Guard it has when it breaks stays whole; Counter and a Doom of earlier rounds are halved when they strike.
+const DULL = { guard: 1, foeGuard: 1, fieldGuard: 1, guardNext: 1, hex: 1, hexFlat: 1, bleed: 1, lose: 1, fieldHit: 1, heal: 1, coin: 1, bonus: 1, calm: 1, quail: 1, onceNext: 1, effortNext: 1, drawNext: 1, nerve: 1, toll: 1, breakGuard: 1, doom: 2 };
+const halfUp = n => n < 0 ? -Math.ceil(-n / 2) : Math.ceil(n / 2);
+const dulled = (S, blow) => !!(S && S.fight) && RULES.dull !== 'none' && (blow || RULES.dull === 'all') && brokenNow(S.fight.foe) && temperOf(S.fight.foe) !== 'stand';
+const dull = (S, a, n, blow) => a === 'foe' && dulled(S, blow) ? halfUp(n) : n;
+const foeBlow = (S, c, x) => dull(S, 'foe', falterOf(S, c, x), true);
+function dullFx(S, c, e) { const i = DULL[e[0]]; if (!i || typeof e[i] === 'string' || e[i] == null) return e; const out = e.slice(), n = halfUp(num(S, e[i], 'foe', c)); out[i] = Array.isArray(e[i]) ? [n, e[i][1], 0] : n; return out; }
+// what an effect on an enemy's card comes to as the enemy stands: itself, or halved. Guard that was laid down before the enemy broke stays whole (c.stood). For the screen, which plays the cards out on a copy
+const foeFx = (S, c, e) => dulled(S) && !(e[0] === 'guard' && c.stood) ? dullFx(S, c, e) : e;
+const counterNow = S => dull(S, 'foe', S.fight.foe.counter);   // what one hit of yours costs you
+// The amounts that a card's words print plainly, [6], halved like the others: [3-]. A number that says when, how often, or up to what stays, and so does the price the enemy pays itself.
+const PLAIN = /((?:gains?|heals|takes|you lose|goes down by|deals|\*\*Counter\*\*|you have|you draw|also costs) )\[(\d+)\](?! times| or more| coin or more| \*\*Nerve\*\* or more|[^.]*\bfor each\b)/gi;
+const dullText = (K, stood) => voice(K, 'foe').replace(PLAIN, (m, w, n, at, all) => stood && /^ Guard/.test(all.slice(at + m.length)) ? m : `${w}[${halfUp(+n)}${halfUp(+n) < +n ? '-' : ''}]`);
+// ---- getting away ----
+const held = S => !!(S.fight.turn.noEscape || S.fight.pw.noEscape);   // a card says that it cannot get away
+// The state of a broken enemy, or null: { temper, stand, since (the round it broke), now (it can get away when this round ends), chance (at the end of this round), next (the chance the next round begins with), held, parts: [{ from, n }] }
+// from: temper · rounds · fear · lost (Health taken from it this round) · bleed · stalled · block · card (Nowhere to Run) · trail (Run It Down) · hold (gear and followers) · least, most (the limits) · held (a card: it cannot get away)
+function flight(S) { const F = S && S.fight, f = F && F.foe; if (!F || F.done || !F.turn || !brokenNow(f)) return null; const R = RULES.flight, t = temperOf(f), since = f.broke || F.round, stand = t === 'stand', out = { temper: t, stand, since, now: !stand && since < F.round, chance: 0, next: 0, held: !stand && held(S), parts: [] }; if (stand) return out;
+  const p = out.parts, add = (from, n, more) => { if (n) p.push(Object.assign({ from, n }, more)); }, sum = () => p.reduce((t, x) => t + x.n, 0), within = n => Math.max(R.least, Math.min(R.most, n));
+  add('temper', R.base[t]); add('rounds', R.rise[t] * (f.tries || 0), { k: f.tries || 0 }); add('fear', Math.min(R.fearMost, R.fear * Math.max(0, f.fear)), { k: f.fear });
+  add('bleed', -Math.min(R.bleedMost, R.bleed * f.bleed), { k: f.bleed }); add('card', -(F.pw.chase || 0)); add('trail', -(F.pw.hobble || 0) * f.bleed); add('hold', -((S.me.kit || {}).hold || 0)); out.next = F.pw.noEscape ? 0 : within(sum()); if (!out.now) return out;
+  add('lost', -R.lost * Math.max(0, f.lostNow), { k: f.lostNow }); add('stalled', f.stalled ? -R.stalled : 0); add('block', F.turn.blocked ? -R.block : 0);
+  const n = sum(), x = within(n); if (out.held) p.push({ from: 'held', n: -n }); else if (x !== n) p.push({ from: x > n ? 'least' : 'most', n: x - n }); out.chance = out.held ? 0 : x; return out; }
+// The round has ended, and the enemy's cards have taken effect: the dice are thrown. Only endRound does it. preview() plays no more than close(), so no forecast can know how they fall.
+// F.blind (set by the bots on the copies they try things on) leaves the throw out as well; F.maybe is the chance that was thrown for last.
+function runs(S) { const F = S.fight, f = F.foe; if (!brokenNow(f) || !f.broke || f.broke >= F.round || temperOf(f) === 'stand') return false; const chance = F.turn.odds || 0;
+  F.maybe = chance; if (!F.blind && chance > 0 && rand(S) * 100 < chance) { F.escaped = { chance, round: F.round }; say(S, 'away', { chance }); finish(S, 'broke'); return true; } f.tries = (f.tries || 0) + 1; say(S, 'stays', { chance }); return false; }
+// Block the way: open to everybody, once a round, for 1 Effort, while the enemy can get away. blocks(S): why not, or null.
+function blocks(S) { const F = S && S.fight, Q = flight(S); if (!F || F.done) return 'No fight is under way.'; if (F.ask) return 'Choose first.'; if (!Q || !Q.now) return 'The enemy cannot get away this round.'; if (Q.held) return 'The enemy cannot get away.'; if (F.turn.blocked) return 'You have blocked the way this round.'; return F.turn.effort < RULES.flight.cost ? `Costs ${RULES.flight.cost} Effort.` : null; }
+function block(S) { if (blocks(S)) return false; const F = S.fight; F.ev = []; F.turn.effort -= RULES.flight.cost; F.turn.blocked = true; say(S, 'effort', { n: -RULES.flight.cost }); say(S, 'block', { n: RULES.flight.block }); return true; }
+// You let a broken enemy go: the fight ends at once, before its cards take effect. What it gives you for that is the business of the run (run.js, spareOf).
+function letGo(S) { const F = S && S.fight; if (!F || F.done || F.ask || !brokenNow(F.foe)) return false; F.ev = []; F.spared = { round: F.round }; finish(S, 'broke'); return true; }
 
 // ==== VOICE LINES: what is said in a fight ====
 // Nothing here changes a fight. It only chooses words, and it never draws from the fight's dice: the choice comes from a seed of its own, taken
@@ -523,14 +574,13 @@ function speak(S, who, occ) { const F = S.fight, V = F.voice, L = voiceLines(S, 
   V.n++; V.used.push(text); V.last[who] = F.round; V.now = { who, text, why: occ }; say(S, 'voice', { who, text, why: occ }); return true; }
 const OCCASIONS = ['start', 'hurt', 'blow', 'low', 'breaks', 'dies', 'wins'];
 const voiceFirst = (S, tries) => tries.some(([who, occ]) => speak(S, who, occ));
-const voiceBefore = S => { const F = S && S.fight; return F && F.voice ? { me: S.me.body, lost: F.foe.lostNow || 0, round: F.round, flee: !!F.flee } : null; };
+const voiceBefore = S => { const F = S && S.fight; return F && F.voice ? { me: S.me.body, lost: F.foe.lostNow || 0, round: F.round, broke: F.foe.broke || 0 } : null; };
 function voiceStart(S) { const F = S.fight, f = F.foe, D = FOES[f.id] || {}; F.voice = { seed: voiceMix(f.seed || 0, f.lvl || 0), n: 0, used: [], last: { me: -9, foe: -9 }, now: null };
   voiceFirst(S, voiceOwn(D) || voiceMix(F.voice.seed, 101) % 4 ? [['foe', 'start'], ['me', 'start']] : [['me', 'start'], ['foe', 'start']]); for (const who of ['me', 'foe']) if (F.voice.last[who] < 0) F.voice.last[who] = F.round - 1; }   // whoever did not open may speak from the second round on
 // after a step of yours. b: what stood before it (voiceBefore).
 function voiceAfter(S, b) { const F = S.fight, V = F && F.voice; if (!V || !b) return; const D = FOES[F.foe.id] || {}, f = F.foe, m = S.me, mine = !voiceOwn(D) && voiceMix(V.seed, 211 + V.n) % 4 === 0;
-  if (flees(S)) { V.now = null; voiceFirst(S, [['foe', 'breaks']]); return; }                       // it would leave: its word stands beside your decision
-  if (F.done) { if (F.done === 'broke' && b.flee) return;                                           // let go, or got away: what it said as it broke still stands
-    V.now = null; const T = { slain: [['foe', 'dies'], ['me', 'wins']], broke: [['foe', 'breaks'], ['me', 'wins']], dead: [['foe', 'wins'], ['me', 'dies']], yield: [['foe', 'wins']] }[F.done]; if (T) voiceFirst(S, mine ? T.slice().reverse() : T); return; }
+  if (F.done) { V.now = null; const T = { slain: [['foe', 'dies'], ['me', 'wins']], broke: F.escaped ? [['foe', 'breaks']] : [['foe', 'breaks'], ['me', 'wins']], dead: [['foe', 'wins'], ['me', 'dies']], yield: [['foe', 'wins']] }[F.done]; if (T) voiceFirst(S, mine ? T.slice().reverse() : T); return; }
+  if (f.broke && !b.broke) { V.now = null; if (speak(S, 'foe', 'breaks')) return; }                 // it has just broken: the enemy's word goes before any other
   // a lord that changes: what is seen of it stands in its box as a described moment (between two stars), and counts as its word
   V.now = null; const turn = F.ev.find(e => e.t === 'turned' && e.line); if (turn) { V.last.foe = F.round; V.now = { who: 'foe', text: '*' + turn.line + '*', why: 'turn' }; say(S, 'voice', V.now); return; }
   // the occasions of this step, the weightiest first: you fall low; the enemy's loss this round has grown large; the enemy has landed a heavy blow
@@ -638,11 +688,9 @@ const xNames = (S, l) => { const seen = {}; return l.filter(k => !seen[k.id + !!
     if (!F.done && xIn(S).length) { spoilCheck(S); check(S); } }; }
 // a growing number in what a card in play does each round is printed like any other, with what it comes to now
 { const grows0 = grows; grows = function (K) { const m = grows0(K), L = K.lasts; if (L) for (const l of [L.each, L.after]) { const g = grows0({ fx: l }); for (const k in g) if (!m[k]) m[k] = g[k]; } return m; }; }
-// the enemy would leave: cards that raise your chance to slay it, and one that makes it certain
-{ const waver0 = waver; waver = function (S) { waver0(S); const F = S.fight, Q = F.flee; if (!Q) return; Q.chance = F.turn.noEscape || F.pw.noEscape ? 100 : Math.min(100, Q.chance + (F.pw.chase || 0) + (F.pw.hobble || 0) * (F.foe.bleed || 0)); const e = F.ev.filter(e => e.t === 'flee').pop(); if (e) e.chance = Q.chance; }; }
 // the fight ends: coin and Nerve that cards promised for an enemy let go, and a bet on the fight
 { const finish0 = finish; finish = function (S, how) { const F = S.fight; finish0(S, how); const gain = n => { if (n > 0) { S.me.coin += n; say(S, 'coin', { n }); } };
-    if (how === 'broke' && !F.chased) { gain((F.pw.ransom || 0) + Math.min(F.pw.ransomCap || 0, Math.floor((F.pw.ransomFear || 0) * (F.foe.fear || 0)))); if (F.pw.parole) { S.me.nerve = Math.min(S.me.nerveMax, S.me.nerve + 1); say(S, 'nerve', { n: 1 }); } }
+    if (how === 'broke' && F.spared) { gain((F.pw.ransom || 0) + Math.min(F.pw.ransomCap || 0, Math.floor((F.pw.ransomFear || 0) * (F.foe.fear || 0)))); if (F.pw.parole) { S.me.nerve = Math.min(S.me.nerveMax, S.me.nerve + 1); say(S, 'nerve', { n: 1 }); } }
     if (how === 'slain' || how === 'broke') gain(F.pw.wager || 0); }; }
 // The Marrowall Stone: no Wound joins the deck in a fight; the maximum Health pays for each
 { const give0 = give; give = function (S, id, lasting) { if (lasting && id === 'wound' && S.me.deck.some(k => def(k).noWound)) { OPS.maxHealth(S, 'me', null, -def(S.me.deck.find(k => def(k).noWound)).noWound); return say(S, 'stone', {}); } return give0(S, id, lasting); }; }
@@ -922,17 +970,14 @@ const x2Quarter = S => xIn(S).find(c => (def(c).lasts || {}).every);
 { const finish0 = finish; finish = function (S, how) { const T = S.fight.turn; finish0(S, how); if (how === 'slain' && T && T.refund) { S.me.coin += T.refund; say(S, 'coin', { n: T.refund }); T.refund = 0; } }; }
 // ==== end of EXPANSION 2 ====
 
-const api = { planOf, RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, defends, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, planOf, planCards, cardsAt, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
-// ---- the entrances: what the screen, the bots and the tests call. Each is the function above with two things added: a fight that waits on
-// your decision (the enemy would leave) takes no other step, and after a step the words are chosen (voice lines). Inside this file the plain
-// functions are used, so a look ahead on a copy (preview) says nothing and decides nothing.
-{ const steps = { play, choose, nerve, endRound, yieldNow, letGo, pursue, release }, waits = S => !!flees(S), parked = S => { if (S && S.fight && S.fight.done === 'flee') S.fight.done = null; };
-  for (const k of Object.keys(steps)) api[k] = function (S) { if (waits(S) && k !== 'letGo' && k !== 'pursue') return false; const b = voiceBefore(S), r = steps[k].apply(null, arguments); parked(S); if (r) voiceAfter(S, b); return r; };
-  api.begin = function (S) { const F = begin.apply(null, arguments); parked(S); voiceStart(S); return F; };
-  api.refusal = function (S) { return waits(S) ? 'Decide first: let the enemy go, or go after it.' : refusal.apply(null, arguments); };
-  api.preview = function (S) { const P = preview.apply(null, arguments); if (P && P.end === 'flee') P.end = 'broke'; return P; };
+const api = { planOf, spoilAt, RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, defends, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, planOf, planCards, cardsAt, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
+// ---- the entrances: what the screen, the bots and the tests call. Each is the function above, and after a step the words are chosen (voice
+// lines). Inside this file the plain functions are used, so a look ahead on a copy (preview) says nothing.
+{ const steps = { play, choose, nerve, endRound, yieldNow, letGo, block, release };
+  for (const k of Object.keys(steps)) api[k] = function (S) { const b = voiceBefore(S), r = steps[k].apply(null, arguments); if (r) voiceAfter(S, b); return r; };
+  api.begin = function (S) { const F = begin.apply(null, arguments); voiceStart(S); return F; };
   api.use = function (c) { if (c && c.voices) Object.assign(VOICES, c.voices); return use.apply(null, arguments); };
-  Object.assign(api, { VOICES, flees, chaseOdds, wavers }); }
+  Object.assign(api, { VOICES, flight, blocks, brokenNow, temperOf, dulled, halfUp, foeFx, DULL, counterNow, TEMPERS }); }   // a broken enemy
 Object.assign(api, { standing, stand, stance, falters, until, faltered });   // Stance, Falters, Stays
 Object.assign(api, { field, releasable, previewRelease, isRipe, ripeAt, allyOf, fieldDeeds });   // Rites and allies (release is among the entrances)
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Fight = api;

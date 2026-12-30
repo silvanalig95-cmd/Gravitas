@@ -114,9 +114,10 @@
       case 'weak': case 'cut': play('weaken'); break; case 'stronger': play('stronger'); break; case 'effort': case 'nerve': if (e.n > 0) play('rally'); break; case 'coin': play(e.n < 0 ? 'snatch' : 'coin-in'); break;
       case 'prepared': play('sharpen'); break; case 'windspoiled': case 'pledgebroken': play('guard-breaks'); break; case 'pledge': case 'pledgekept': play('rally'); break; case 'blessed': play('light', { gain: .6 }); break;
       case 'forbid': play('hex'); break; case 'trap': play('snatch'); break; case 'return': play('card-draw'); break;
-      case 'draw': case 'discarded': play('card-draw'); break; case 'shuffle': play('shuffle'); break;
+      case 'breaks': play('foe-breaks'); break; case 'block': case 'held': play('guard-up'); break; case 'draw': case 'discarded': play('card-draw'); break; case 'shuffle': play('shuffle'); break;
       case 'low': play('low-health'); break; default: break; } }
-  const fall = how => { play(how === 'slain' ? 'foe-dies' : how === 'dead' ? 'you-die' : 'foe-breaks'); };
+  // gone: a broken enemy gets away, or you let it go. That it broke was heard when it broke.
+  const fall = (how, gone) => { play(how === 'slain' ? 'foe-dies' : how === 'dead' ? 'you-die' : gone ? 'steps' : 'foe-breaks'); };
 
   // ---- the run: what changed since the last look, and what is heard around you ---------------------------------------------------------------
   // (S.seed is no name for a run: it is the dice, and changes with each roll.)

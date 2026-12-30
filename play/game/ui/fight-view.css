@@ -160,6 +160,8 @@
 .gv.dragging { cursor: grabbing; } .gv.dragging .slot > .cw, .gv.dragging .fc, .gv.dragging .gv-main button { pointer-events: none; }
 .gv .slot.drag { z-index: 90 !important; } .gv .slot.back { z-index: 80 !important; } .gv .slot.drag > .cw { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px #e9cf94, 0 0 0 3.5px var(--edge), 0 20px 30px rgba(0, 0, 0, .7); }
 .gv .gv-acts { z-index: 5; display: flex; flex-direction: column; gap: 9px; } .gv .gv-acts .btn .key { display: block; margin-top: 5px; font: 600 8.5px/1 'Cinzel', serif; letter-spacing: .2em; opacity: .6; } .gv .gv-acts .t-label { text-align: center; } .gv .gv-acts .gv-nerve { display: flex; justify-content: center; margin-top: -2px; } .gv .gv-acts .gv-nerve.bump { animation: gv-bump .28s; }
+/* while the enemy is broken two more buttons stand here (block the way, let the enemy go): all of them are set closer, and what Nerve does is left to its hover */
+.gv .gv-acts.low { gap: 7px; } .gv .gv-acts.low .btn.quiet { padding: 8px 6px 7px; font-size: 10.5px; letter-spacing: .09em; width: 100%; } .gv .gv-acts.low .btn.quiet .key { margin-top: 4px; letter-spacing: .1em; white-space: nowrap; opacity: .72; } .gv .gv-acts.low > .t-label { display: none; } .gv .gv-acts.low .gv-nerve { margin: 0; } .gv .gv-acts .tipw { display: block; }
 .gv .gv-ask { z-index: 40; display: flex; align-items: center; gap: 14px; padding: 8px 10px 8px 16px; background: #13161bf7; border: 2px solid #8d7242; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge), 0 8px 24px #000a; white-space: nowrap; } .gv .gv-ask b { font: 600 13px 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--title); } .gv .gv-ask .btn { width: auto; padding: 9px 16px !important; font-size: 11px !important; }
 
 .gv .tc { position: absolute; --ts: .6; } .gv .tc > .cw { position: absolute; left: 0; top: 0; transform: scale(var(--ts)); transform-origin: 0 0; transition: transform .13s ease-out; box-shadow: -5px 4px 7px rgba(0, 0, 0, .6); } .gv:not(.busy):not(.dragging) .tc:hover { z-index: 60 !important; } .gv:not(.busy):not(.dragging) .tc:hover > .cw { transform: translateY(calc((var(--ts) - 1) * 304px)) scale(1); }
@@ -180,6 +182,7 @@
 .gv .gv-over .smc { position: relative; width: 147px; height: 207px; } .gv .gv-over .smc > .cw { position: absolute; left: 0; top: 0; transform: scale(.68); transform-origin: 0 0; transition: transform .12s ease-out; } .gv .gv-over .smc:hover { z-index: 5; } .gv .gv-over .smc:hover > .cw { transform: translate(-34px, -30px) scale(1); }
 .gv .gv-over .smc .smt { position: absolute; left: 50%; top: -11px; transform: translateX(-50%); z-index: 6; font: 600 9px/1 'Cinzel', serif; letter-spacing: .16em; text-transform: uppercase; color: #14171c; background: var(--acc); border: 1px solid var(--edge); padding: 4px 8px 3px; white-space: nowrap; } .gv .gv-over .smc:hover .smt { opacity: 0; }
 .gv .gv-over h4.part { font: 400 10px 'Cinzel', serif; letter-spacing: .24em; text-transform: uppercase; color: var(--acc); margin: 26px 0 16px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.gv.no-pulse .gv-plates .act, .gv.no-pulse .gv-plates .no, .gv.no-pulse .cw.blessing { animation: none; } .gv.no-glow .cw.lit::before, .gv.no-glow .wav, .gv.no-glow .bar > b.would { animation: none !important; }   /* turned off in the list of animations (ui/anims.js) */
 .gv.fast *, .gv.fast *::before, .gv.fast *::after { transition: none !important; animation: none !important; }
 
 /* Words that stand on the picture itself keep a dark ground of their own: a place may be bright. Over a dark picture this is not seen. */
@@ -197,10 +200,6 @@
 .gv .gv-say { display: none; }
 
 /* ---- the enemy would leave: let the enemy go, or go after the enemy ---- */
-.gv .fleep { text-align: center; padding: 6px 10px 0; width: 540px; max-width: 100%; } .gv .fleep .t-label { color: var(--acc); } .gv .fleep h3 { font: 400 27px/1.15 'Cinzel', serif; letter-spacing: .12em; text-transform: uppercase; color: var(--acc2); margin: 10px 0 10px; text-wrap: balance; }
-.gv .fleep p { margin: 0 auto; max-width: 52ch; color: var(--muted); font-size: 16px; line-height: 1.4; } .gv .fleep p .nm { color: var(--title); } .gv .fleep p.why { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--dim); }
-.gv .fleep .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; align-items: start; } .gv .fleep .way p { margin-top: 11px; font-size: 15px; line-height: 1.38; text-align: left; color: var(--text); }
-.gv .fleep .way .stake { margin-top: 12px; font-size: 16px; color: var(--title); text-align: left; } .gv .fleep .way .stake .val b { font-size: 1.5em; color: var(--acc2); } .gv .fleep .way .stake + p { margin-top: 6px; color: var(--muted); }
 
 /* ---- Stance, Falters, Stays ----
    The plate of the Stance beside the sum of the round: it may run over two lines, and it takes the orange of a condition that holds (kit.css,
@@ -223,7 +222,7 @@
 .gv .gv-sum .tk.fgrd.would { box-shadow: 0 0 0 1px #f2d9a0, 0 0 14px rgba(242, 217, 160, .35); } .gv .gv-sum .tk.fgrd.would .n { color: #f2d9a0; }
 @media (prefers-reduced-motion: reduce) { .gv .gv-side .bar > b.would { animation: none; } }
 
-/* the enemy is at or below its breaking point and it is still your turn: the words under the mark say when it breaks */
+/* a broken enemy: the word under the mark on its Health bar */
 .gv .gv-foe .bar em .lab .wav { color: var(--sym-gold, #e3bd62); text-shadow: 0 0 8px rgba(227, 189, 98, .45); animation: gv-wav 1.6s ease-in-out infinite; }
 @keyframes gv-wav { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
 @media (prefers-reduced-motion: reduce) { .gv .gv-foe .bar em .lab .wav { animation: none; } }
@@ -246,7 +245,9 @@
 /* ---- Rites and Allies on the field (The Stone Rite): the plates beside your figure, level with the enemy's cards ---- */
 .gv .gv-plates { position: absolute; z-index: 6; display: flex; flex-direction: column; gap: 8px; }
 .gv .gv-rite, .gv .gv-ally { position: relative; padding: 10px 12px 12px 11px; border-left: 3px solid var(--sym-rite); }
-.gv .gv-ally { border-left-color: var(--sym-sage); }
+.gv .gv-ally { border-left-color: var(--sym-sage); } .gv .gv-plates .pic { display: none; } .gv .gv-plates .over > .pic { display: block; margin: -3px 0 9px -4px; line-height: 0; }
+.gv .gv-plates .gv-ally.side, .gv .gv-plates.tight .gv-ally.side { padding-left: 96px; min-height: 108px; box-sizing: border-box; } .gv .gv-plates .gv-ally.side > .pic { display: block; position: absolute; left: 7px; top: 5px; line-height: 0; } .gv .gv-plates .gv-ally.side .row .k { width: auto; } .gv .gv-plates .gv-ally.side .t-name { margin: 6px 0 4px; }
+.gv .gv-plates .gv-rite.side > .pic { display: block; float: left; margin: 6px 11px 0 0; line-height: 0; } .gv .gv-plates .gv-rite.side .row, .gv .gv-plates.tight .gv-rite.side .row { font-size: 14px; } .gv .gv-plates .gv-rite.side .row .k, .gv .gv-plates.tight .gv-rite.side .row .k { width: 70px; letter-spacing: .03em; white-space: nowrap; } .gv .gv-plates .gv-rite.side :is(.fate, .btn.rel) { clear: left; }
 .gv .gv-plates .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 16px; }
 .gv .gv-plates .head .what { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--sym-rite); letter-spacing: .16em; white-space: nowrap; cursor: help; } .gv .gv-ally .head .what { color: var(--sym-sage); }
 .gv .gv-plates .head .what .ic { font-size: 16px; }

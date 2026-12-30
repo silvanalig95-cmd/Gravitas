@@ -112,7 +112,7 @@ How this file grows. A new mechanic is a new school of about twenty cards, so th
 | **Hex** | The Evil Eye | A number on the enemy. At the end of every round it loses that much Health. Guard does not stop it. Hex does not fade. Wits adds to the Hex your cards give. |
 | **Weakened** | everyone | Each attack of a Weakened enemy loses 6, and more with Wits. The Mindless cannot be Weakened. |
 | **Bleed** | The Bleeder | A number on the enemy. Each time it plays an attack card it first loses Health equal to its Bleed, and its Bleed is then halved, rounding down. If that fells it, the blow never lands. Guard does not stop it. The Dead do not bleed. |
-| **Fear** | The Terror | A number on the enemy. It breaks at 1 more Health for each Fear on it, never above half its maximum Health. Fear does not fade. Presence adds to the Fear your cards give. The Dead and the Fearless take none. |
+| **Fear** | The Terror | A number on the enemy. It breaks at 1 more Health for each Fear on it, never above two thirds of its maximum Health. Fear does not fade. Presence adds to the Fear your cards give. The Dead and the Fearless take none. |
 | **Spoil** | The Headsman’s Trade | A wind-up card shows a number. Take that much from the enemy’s Health in the round it winds up, and the card it was preparing is never played. |
 | **Goad** | The Reader | One card the enemy shows that does not attack gives way to the next attack card in the enemy’s deck, or to an attack card the enemy has at hand if the deck holds none. A drawn card gives way first, then the chosen card. The Mindless cannot be goaded. |
 | **Backstab** | everyone | A Backstab effect happens only if the target has no Guard just before the attack. On the enemy’s cards the target is you. |
@@ -797,7 +797,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Butcher’s Eye | trick | 1 | **Once in a fight**. For the rest of the fight, each of your attacks that makes the enemy lose Health gives the enemy 2 **Bleed**. *A carcass has seams. So does a man.* | Costs 0 in place of 1. |
 | White as Tallow | trick | 1 | The enemy loses 6 Health, and 1 more for each **Bleed** on the enemy (up to 20 more). The **Bleed** stays. *The colour goes first. Then the opinions.* | Costs 0 in place of 1. |
 | Meet the Charge | guard | 2 | Gain 16 Guard. If the enemy attacks this round, the enemy gains 8 **Bleed**. *Done properly once, at Sable Lea, against the king’s horse.* | Gain 16 Guard. The enemy gains 8 **Bleed**. |
-| Run It Down | trick | 1 | **Once in a fight**. The enemy gains 4 **Bleed**. For the rest of the fight, if the enemy breaks and you go after the enemy, your chance to slay the enemy is 3% higher for each **Bleed** on the enemy. *Nothing that leaves a trail gets far in the Hawk Forest.* | **Once in a fight**. The enemy gains 6 **Bleed**. For the rest of the fight, if the enemy breaks and you go after the enemy, your chance to slay the enemy is 4% higher for each **Bleed** on the enemy. |
+| Run It Down | trick | 1 | **Once in a fight**. The enemy gains 4 **Bleed**. For the rest of the fight, the enemy’s chance to get away is 3% lower for each **Bleed** on the enemy. *Nothing that leaves a trail gets far in the Hawk Forest.* | **Once in a fight**. The enemy gains 6 **Bleed**. For the rest of the fight, the enemy’s chance to get away is 4% lower for each **Bleed** on the enemy. |
 | Cut the Straps | attack | 1 | Deal 5. If the enemy has **Armour**, the enemy loses 1 **Armour** for the rest of the fight. If the enemy has none, the enemy gains 4 **Bleed**. *Plate is only as good as the leather that holds it on.* | Deal 7. If the enemy has **Armour**, the enemy loses 2 **Armour** for the rest of the fight. If the enemy has none, the enemy gains 5 **Bleed**. |
 | **The Deadfall** ◆ | trick | 1 | **Trap**: when the enemy plays an attack card, that card does nothing, and the enemy gains 3 **Bleed**. *One log, one stick, and a man with something else on his mind.* | **Trap**: when the enemy plays an attack card, that card does nothing, and the enemy gains 3 **Bleed**. This card then goes back into your hand. |
 | **Steady the Hand** ◆ | attack | 1 | Deal 7. The enemy gains 3 **Bleed**. **Steel**: the **Bleed** on the enemy is then doubled. *The cut was already made. She only made sure of it.* | Deal 7. The enemy gains 6 **Bleed**. **Steel**: the **Bleed** on the enemy is then doubled. |
@@ -818,11 +818,11 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 ### The Terror
 
-*Cards that put Fear on the enemy, so that the enemy gives up at higher Health.* Leans on Presence. Its word: **Fear**. Id `fear`.
+*Cards that put Fear on the enemy, so that the enemy breaks at higher Health.* Leans on Presence. Its word: **Fear**. Id `fear`.
 
-**How it plays.** Each Fear on an enemy raises the breaking point of that enemy by 1 Health, up to half the Health the enemy started with. The enemy gives up at the breaking point, and you win the fight. Fear stays for the whole fight. Other cards of this school count the Fear on the enemy to deal more damage or to lower the damage of the enemy. Presence raises the Fear your cards apply. Some cards use up the Fear on the enemy for a large effect. The breaking point of the enemy goes back down then, so you choose between breaking the enemy and using the Fear.
+**How it plays.** Each Fear on an enemy raises the breaking point of that enemy by 1 Health, up to two thirds of the Health the enemy started with. From that point on the enemy does everything by half and tries to get away, and Fear raises the chance that it does. Fear stays for the whole fight. Other cards of this school count the Fear on the enemy to deal more damage or to lower the damage of the enemy. Presence raises the Fear your cards apply. Some cards use up the Fear on the enemy for a large effect. The breaking point of the enemy goes back down then, so you choose between breaking the enemy and using the Fear.
 
-**What beats it.** Weak against: the Dead and Fearless enemies, who take no Fear. Enemies that cannot break: Fear does not end those fights, and only the cards that count Fear still help. The school deals little damage of its own.
+**What beats it.** Weak against: the Dead and Fearless enemies, who take no Fear. Enemies that cannot break: Fear does not weaken those enemies, and only the cards that count Fear still help. The school deals little damage of its own.
 
 **Goes well with** The Company: Presence feeds both, and a line of spears behind you is most of an argument. And The Sworn Sword: Before Witnesses is Fear and an Oath at once, and Give Quarter ends what the Fear began.
 
@@ -857,7 +857,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Falter | trick | 1 | **Once in a fight**. The enemy is **Weakened** this round. If the enemy has 10 **Fear** or more, the enemy is **Stalled** this round instead. *One step back. He did not mean to take it.* | **Once in a fight**. The enemy is **Weakened** this round. If the enemy has 6 **Fear** or more, the enemy is **Stalled** this round instead. |
 | Make It Plain | attack | 1 | Deal 8. If the enemy is at half Health or less, the enemy gains 6 **Fear**. *He has seen his own blood. Now he believes.* | Deal 8. If the enemy is at half Health or less, the enemy gains 6 **Fear** and is **Weakened** this round. |
 | Wear It Openly | trick | 1 | The enemy gains 5 **Fear**, and 2 more for each Burden in your hand (up to 6 more). The enemy deals 4 less damage this round. *The brand, the scars, the thing that follows you.* | The enemy gains 5 **Fear**, and 3 more for each Burden in your hand (up to 9 more). The enemy deals 6 less damage this round. |
-| Nowhere to Run | trick | 1 | The enemy gains 6 **Fear**. For the rest of the fight, if the enemy breaks and you go after the enemy, your chance to slay the enemy is 20% higher. *You stand in the gate. That is the whole of it.* | The enemy gains 7 **Fear**. For the rest of the fight, if the enemy breaks and you go after the enemy, your chance to slay the enemy is 30% higher. |
+| Nowhere to Run | trick | 1 | The enemy gains 6 **Fear**. For the rest of the fight, the enemy’s chance to get away is 20% lower. *You stand in the gate. That is the whole of it.* | The enemy gains 7 **Fear**. For the rest of the fight, the enemy’s chance to get away is 30% lower. |
 | Unhurried | trick | 1 | **Lasting**. The enemy gains 2 **Fear**. At the start of each round, the enemy gains 2 **Fear**. Leaves play at the end of a round in which you lost 5 Health or more. *The first rule of the trade: never be seen to hurry.* | Costs 0 in place of 1. |
 | Show of Force | trick | 1 | The enemy gains 6 **Fear**, and 2 more for each Companion card you have played this round (up to 6 more). *One man is a threat. Four are an argument.* | The enemy gains 7 **Fear**, and 2 more for each Companion card you have played this round (up to 8 more). |
 | Stand There | trick | 0 | The enemy loses 3 **Fear**. The last card the enemy shows is not played. Draw 1 card. *The headsman does not raise his voice. He points at a place.* | The enemy loses 3 **Fear**. The attack of the enemy that would deal the most this round is not played. Draw 1 card. |
@@ -867,12 +867,12 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
-| Offer Terms | trick | 1 | If the enemy is at half Health or less and can break, the enemy breaks now. Otherwise the enemy gains 7 **Fear** and is **Weakened** this round. *Walk away, and I will let you.* | Costs 0 in place of 1. |
+| Offer Terms | trick | 1 | If the enemy is at half Health or less, can break, and is not broken yet, the enemy breaks now. Otherwise the enemy gains 7 **Fear** and is **Weakened** this round. *Walk away, and I will let you.* | Costs 0 in place of 1. |
 | No Quarter | trick | 1 | Your attacks deal 3 more damage this round. For each 2 **Fear** on the enemy, they deal 1 more (up to 8). *Not offered at the Fallow Furlongs, by either side, on a holy day.* | Costs 0 in place of 1. |
 | Make an Example | attack | 2 | Deal 18. If your attacks have made the enemy lose Health this round, the enemy gains 8 **Fear**. *Tavian kept Earl Hargund’s head and sent the rest home, to be understood.* | Deal 18. The enemy gains 8 **Fear**. |
 | What the Dead Remember | trick | 1 | **Once in a fight**. For the rest of the fight, Dead and Fearless enemies take **Fear** too, and break by it. The enemy gains 7 **Fear**. *They were afraid once. It can be brought back.* | Costs 0 in place of 1. |
 | No Way Out | trick | 1 | **Lasting**. The enemy cannot break in this fight. At the start of each round, your attacks deal 1 more damage this round for each 3 **Fear** on the enemy (up to 5 more). *A cornered thing fights badly. It also fights to the end.* | Costs 0 in place of 1. |
-| Name Your Price | trick | 1 | **Once in a fight**. The enemy gains 6 **Fear**. If the enemy breaks in this fight and you let the enemy go, you gain 1 coin for each 2 **Fear** on the enemy (up to 10 coin). *He will pay it. Look at him.* | Costs 0 in place of 1. |
+| Name Your Price | trick | 1 | **Once in a fight**. The enemy gains 6 **Fear**. If you let the enemy go in this fight, you gain 1 coin for each 2 **Fear** on the enemy (up to 10 coin). *He will pay it. Look at him.* | Costs 0 in place of 1. |
 | Broken Already | attack | 2 | Deal 20, and 2 more for each **Fear** on the enemy (up to 24 more). Then the enemy loses all **Fear**. *The axe only told him what he knew.* | Deal 20, and 2 more for each **Fear** on the enemy (up to 24 more). Then the enemy loses half of all **Fear**. |
 
 **Legendary** (4)
@@ -880,7 +880,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | **The Long Shadow** ◆ | attack | 1 | Deal 5, and 1 more for each **Fear** on the enemy (up to 20 more). This attack ignores Guard. The enemy gains 6 **Fear**. *Seen on the ice below Redward, the evening before the garrison left.* | Costs 0 in place of 1. |
-| Let One Go to Tell It | trick | 1 | **Once in a fight**. The enemy gains 9 **Fear** and is **Weakened** this round. If the enemy breaks in this fight, the next enemy you meet begins with half the **Fear** this enemy had. *The reavers leave one man alive in each village, to spare themselves the next.* | **Once in a fight**. The enemy gains 9 **Fear** and is **Weakened** this round. If the enemy breaks in this fight, the next enemy you meet begins with all the **Fear** this enemy had. |
+| Let One Go to Tell It | trick | 1 | **Once in a fight**. The enemy gains 9 **Fear** and is **Weakened** this round. If the enemy gets away in this fight or you let the enemy go, the next enemy you meet begins with half the **Fear** this enemy had. *The reavers leave one man alive in each village, to spare themselves the next.* | **Once in a fight**. The enemy gains 9 **Fear** and is **Weakened** this round. If the enemy gets away in this fight or you let the enemy go, the next enemy you meet begins with all the **Fear** this enemy had. |
 | The Head Sent Home | trick | 1 | **Lasting**. At the start of each round, if the enemy has 10 **Fear** or more and shows 2 or more cards, the last card the enemy shows is not played this round. *Earl Hargund came home from Sable Lea without it.* | **Lasting**. At the start of each round, if the enemy has 6 **Fear** or more and shows 2 or more cards, the last card the enemy shows is not played this round. |
 | The Fourth Rope at Kedrene | trick | 1 | **Once in a fight**. For the rest of the fight, each time a card of yours gives the enemy **Fear**, the enemy also loses that much Health. This happens to the Dead and the Fearless too. *He hanged three and charged the parish for four.* | **Once in a fight**. For the rest of the fight, each time a card of yours gives the enemy **Fear**, the enemy also loses that much Health. This happens to the Dead and the Fearless too. The enemy gains 5 **Fear**. |
 
@@ -1017,7 +1017,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Give Quarter | trick | 0 | **Oath**. **Once in a fight**. Can only be played if the enemy is at half Health or less. Gain 1 Nerve. If the enemy can break, the enemy breaks now. *Abbess Thalis buries both sides. It has made Candle Abbey very hard to burn.* | **Oath**. **Once in a fight**. Can only be played if the enemy is at half Health or less. Gain 1 Nerve and heal 4 Health. If the enemy can break, the enemy breaks now. |
 | Unbroken | guard | 2 | **Oath**. Gain 14 Guard, and 2 more for each **Oath** in your deck (up to 16 more). *Each word kept holds up the next.* | **Oath**. Gain 18 Guard, and 2 more for each **Oath** in your deck (up to 20 more). |
 | Throw Down the Glove | trick | 1 | **Oath**. **Once in a fight**. For the rest of the fight, your attacks deal 4 more damage, each of the enemy’s attacks deals 2 more damage, and you cannot yield. *Some still pick it up. Most kick it back.* | Costs 0 in place of 1. |
-| His Parole | trick | 1 | **Oath**. **Once in a fight**. Gain 6 Guard. If the enemy breaks in this fight and you let the enemy go, you gain 1 Nerve and 6 coin. *He gives his word. You find out what yours is worth.* | Costs 0 in place of 1. |
+| His Parole | trick | 1 | **Oath**. **Once in a fight**. Gain 6 Guard. If you let the enemy go in this fight, you gain 1 Nerve and 6 coin. *He gives his word. You find out what yours is worth.* | Costs 0 in place of 1. |
 | **Three Nights’ Fast** ◆ | trick | 0 | **Oath**. Gain 2 Effort. **Pledge**: play no more than 2 cards next round. **Kept**: draw 2 more cards the round after. *On the fourth morning he got up and moved the stone.* | **Oath**. Gain 2 Effort. **Pledge**: play no more than 2 cards next round. **Kept**: the round after, you have 1 more Effort and draw 2 more cards. |
 | **Let Him Begin** ◆ | guard | 1 | **Oath**. Gain 11 Guard. **Pledge**: play no attack card next round. **Kept**: every attack the enemy makes that round hits the enemy instead of you. *I will not lift a hand, he said, and stood very straight.* | **Oath**. **Held**. Gain 11 Guard. **Pledge**: play no attack card next round. **Kept**: every attack the enemy makes that round hits the enemy instead of you. |
 
@@ -1087,7 +1087,7 @@ Strike and Guard, the starting cards, are worth 7. They are in starting decks on
 | Cut-Throat | attack | 2 | **Foul**. Deal 26. This attack ignores Guard. **Open**: deal 38 instead. *No trumpet, no challenge, no second cut.* | **Foul**. Deal 30. This attack ignores Guard. **Open**: deal 44 instead. |
 | **Bribe** ◆ | trick | 0 | **Foul**. Pay 6 coin. The enemy is **Stalled** this round. *In Sevar it is called a fee, and there is a clerk to write the receipt.* | **Foul**. Pay 4 coin. The enemy is **Stalled** this round. |
 | Take His Shield | trick | 1 | **Foul**. Gain 4 Guard. The enemy loses up to 10 Guard. You gain as much Guard as the enemy lost. *It was only his while he was holding it.* | Costs 0 in place of 1. |
-| As He Runs | attack | 1 | **Foul**. Deal 10. If the enemy breaks this round and you go after the enemy, the enemy does not get away. *The back is the largest part of a man.* | **Foul**. Deal 13. If the enemy breaks this round and you go after the enemy, the enemy does not get away. |
+| As He Runs | attack | 1 | **Foul**. Deal 10. The enemy cannot get away this round. *The back is the largest part of a man.* | **Foul**. Deal 13. The enemy cannot get away this round. |
 | **His Own Knife** ◆ | trick | 1 | **Foul**. The last card the enemy shows is not played. If it is an attack card, deal as much damage as it would have dealt (up to 16). *Good steel. He had kept it very sharp.* | **Foul**. The last card the enemy shows is not played. If it is an attack card, deal as much damage as it would have dealt (up to 30). |
 
 **Legendary** (4)
@@ -1411,7 +1411,7 @@ The common pool: glue, answers and honest staples that any character can be offe
 | Card | Type | Cost | Text | Upgraded |
 |---|---|---|---|---|
 | Walk It Off | trick | 1 | **Lasting**. At the start of each round, if you have a Burden in your hand, 1 Burden in your hand is set aside until the fight ends and you draw 1 card. *Saint Orran came on foot, and left the rest by the road.* | Costs 0 in place of 1. |
-| The Thief-Taker’s Knot | trick | 0 | **Once in a fight**. Draw 1 card. For the rest of the fight, if the enemy breaks and you go after the enemy, the enemy does not get away. If the enemy breaks and you let the enemy go, you gain 5 coin. *Mardrek works for whichever court pays. The knot is his own.* | **Once in a fight**. Draw 1 card. For the rest of the fight, if the enemy breaks and you go after the enemy, the enemy does not get away. If the enemy breaks and you let the enemy go, you gain 8 coin. |
+| The Thief-Taker’s Knot | trick | 0 | **Once in a fight**. Draw 1 card. For the rest of the fight, the enemy cannot get away. If you let the enemy go, you gain 5 coin. *Mardrek works for whichever court pays. The knot is his own.* | **Once in a fight**. Draw 1 card. For the rest of the fight, the enemy cannot get away. If you let the enemy go, you gain 8 coin. |
 | **The Standard Still Stands** ◆ | trick | 1 | **Lasting**. While this card is in play, your other cards in play do not leave play. At the start of each round, gain 2 Guard. Leaves play at the end of a round in which you lost 8 Health or more. *The Vigil’s banner still stands on Hoar Field, frozen upright.* | Costs 0 in place of 1. |
 | Quarter Day at Hollowness | trick | 1 | **Lasting**. Every 4th card you play while this card is in play costs 0 Effort. Leaves play when the fight ends. *The rent is due four times a year. Once in a while the clerk is late.* | **Lasting**. Every 3rd card you play while this card is in play costs 0 Effort. Leaves play when the fight ends. |
 | The Tertane Straight | trick | 1 | **Lasting**. Shuffle your discard pile into your draw pile. Each time your discard pile is shuffled into your draw pile while this card is in play, this time too, gain 2 Effort and draw 2 cards. Leaves play when the fight ends. *The road goes into the sea there, and comes up again further on.* | **Lasting**. Shuffle your discard pile into your draw pile. Each time your discard pile is shuffled into your draw pile while this card is in play, this time too, gain 3 Effort and draw 3 cards. Leaves play when the fight ends. |
@@ -1511,9 +1511,9 @@ Cannot be played. **Once in a fight**, wherever this card is, a loss that would 
 
 **The Notched Block** · attack · cost 1
 
-Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that broke in this run counts as 1 fewer. *From the yard at Dorvel, where they had to turn it over last year.*
+Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that got away or that you let go in this run counts as 1 fewer. *From the yard at Dorvel, where they had to turn it over last year.*
 
-- Upgraded: Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that broke in this run counts as 1 fewer. This attack ignores Guard and **Armour**.
+- Upgraded: Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that got away or that you let go in this run counts as 1 fewer. This attack ignores Guard and **Armour**.
 - Where it comes from: A deed: slay three bosses in a row and spare nothing in their places. The headsman’s block is waiting at the third.
 - It grows only by killing, in a game that pays you to let men yield.
 
@@ -1530,7 +1530,7 @@ Spend any amount of coin. For each coin, deal 2 or gain 2 Guard. While this card
 
 - Upgraded: **Lasting**. This card begins every fight in play. At the start of each round, gain 1 Effort and draw 1 card. While this card is in your deck, no enemy breaks and you cannot yield.
 - Where it comes from: A deed: take the crown from the sleeper’s head in a barrow, when its last boss has offered gold to leave the crown where it lies.
-- Four Effort in every round of every fight. The price is that every fight is to the death, the enemy’s or yours: no ransom, no trophy lost to a broken enemy, no way out.
+- Four Effort in every round of every fight. The price is that every fight is to the death, the enemy’s or yours: no enemy let go, no trophy that gets away, no way out.
 
 **The Marrowall Stone** · trick · cost —
 
@@ -1767,7 +1767,7 @@ Shares are for each card shown, in a hundred. Each offer that shows no rare adds
 | The lists, a tourney field | Heavy cards. | A pass ridden and won. Lost, it costs a Wound. |
 | A hermitage, a night’s watch, any rest | Cards of Cold Nerve; at a camp, any one common. | The rest itself: you upgrade in place of healing. |
 | A veteran, a muster, a free company’s captain | The Company’s orders and hands. | Coin, or a round of drink and a night lost. |
-| A gallows field, a battlefield | Fear cards. | A deed: three enemies broken and not slain since you last came by. |
+| A gallows field, a battlefield | Fear cards. | A deed: three enemies let go or got away since you last came by. |
 | A hunter’s lodge, a shambles | Bleed cards. | Coin, or game brought in. |
 | A gaming house, a scriptorium | Cards of the Reader. | A game won, or a thing told that the house did not know. |
 | A follower | That follower’s own Bound card. | Their demand, met. It cannot be bought. |

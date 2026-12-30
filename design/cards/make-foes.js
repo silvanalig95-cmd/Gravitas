@@ -121,9 +121,10 @@ function planWords(id) { const P = X.planOf(id); if (!P) return; const rows = l 
   if (P.open) { out('**The first rounds, once.**', ''); rows(P.open); out(''); } out('**Its rounds, again and again.**', ''); rows(P.turn); out(''); if (P.hurt) { out(`**From ${Math.round(((D.foes[id] || {}).turnAt || .5) * 100)}% of its Health down, again and again.**`, ''); rows(P.hurt); out(''); }
   if (P.late) { out(`**From round ${P.late.from} of the fight on, while it is above that Health, again and again.**`, ''); rows(P.late.rows); out(''); } if (P.rise) out(`**A longer fight.** The enemy plays 1 card more each round from round ${P.rise.join(', and 1 more from round ')} on.`, '');
   out(`**Where it plays more cards.** ${(P.more || []).map(entryWords).join(', ')}. **Its attacks** deal more or less by: ${byLevelWords(P.hit == null ? 0 : P.hit)}.${P.tough ? ` **Its Health** counts times ${byLevelWords(P.tough)}.` : ''}`, ''); }
-function entry(id, f) {
+const TEMPER = { coward: 'it goes behind its Guard and soon gets away', order: 'it falls back in good order, and gets away more easily with every round', bolts: 'it bolts, without Guard', bargains: 'it would come to terms: weak cards, a low chance to get away', stand: 'a last stand: it never gets away, nothing of it is halved, and its cards give no Guard' }, SPARE = { lead: 'sites near you shown', favour: 'Favour with its realm', gear: 'a piece of gear', tale: 'Renown', rest: 'Health and Nerve' };
+function entry(id, f) { const B = (GAME.foes[id] || {}).broken;
   const facts = [`stage ${f.stage}`, f.role, (([a, b]) => `${a === b ? a : `${a} to ${b}`} cards a round`)(X.cardsAt(id, 0, 0)), `Health ${f.body[0]} and ${f.body[1]} a level`, 
-    f.band ? `a band of ${f.band}` : null, f.armour ? `Armour ${f.armour}` : null, f.breakAt ? `breaks at ${f.breakAt}` : 'does not break', natureWords(f), `first met at level ${f.from}`].filter(Boolean);
+    f.band ? `a band of ${f.band}` : null, f.armour ? `Armour ${f.armour}` : null, f.breakAt ? `breaks at ${f.breakAt} (${Math.round(100 * f.breakAt / f.body[0])}% of its Health, at every level)` : 'does not break', natureWords(f), `first met at level ${f.from}`].filter(Boolean);
   out(`### ${f.name}${mark(f)}${f.wants ? ' †' : ''}`, '', `\`${id}\` · ${facts.join(' · ')}`, '', `> ${f.line}`, '');
   if (f.habit) out(`**Habit.** ${show(f.habit)}`, '');
   if (f.twist) out(`**Twist.** ${show(f.twist)}`, '');
@@ -142,9 +143,9 @@ function entry(id, f) {
     out(`**Signature${f.signatures.length > 1 ? ' ' + (i + 1) : ''}: ${src ? src.name + ', then ' : ''}${a.name}.** Trophy: **${b.name}**${mark(b)} (${b.type}, ${b.cost == null ? 'no cost' : b.cost + ' Effort'}, ${TIER[b.tier]}). ${show(b.text)} *Upgraded:* ${show(b.up && b.up.text)} *Fits:* ${show(b.fits || '')}`, '');
   });
   out(`**The offer.** ${f.offer.chance >= 1 ? 'Always' : `${Math.round(f.offer.chance * 100)} in 100`}, if the signature was shown. What seeing it costs: ${show(f.offer.risk)}`, '');
-  const sp = f.spoils || {}, ends = [['slain', 'Slain'], ['broken', 'Broken'], ['ransomed', 'Ransomed'], ['yielded', 'Yielded to']].filter(([k]) => sp[k]).map(([k, w]) => `*${w}:* ${show(sp[k])}`);
+  const sp = f.spoils || {}, ends = [['slain', 'Slain'], ['broken', 'Let go'], ['yielded', 'Yielded to']].filter(([k]) => sp[k]).map(([k, w]) => `*${w}:* ${show(sp[k])}`);
   out(`**Spoils.** ${ends.join(' ')}${f.end ? ' ' + show(typeof f.end === 'string' ? f.end : Object.values(f.end).join(' ')) : ''}`, '');
-  const more = [f.yields ? `*Yield:* ${show(f.yields)}` : null, f.ransomText ? `*Ransom:* ${show(f.ransomText)}` : f.ransom ? `*Ransom:* ${f.ransom} coin.` : null,
+  const more = [f.yields ? `*Yield:* ${show(f.yields)}` : null, B ? `*Once broken:* ${TEMPER[B.temper]}. Its rounds then: ${B.rows.map(r => r.map(name).join(' + ')).join(' / ')}. *Let go, it gives:* ${SPARE[B.spare]}${B.temper === 'bargains' ? ', and more than others give' : ''}.` : null,
     f.terms ? `*Terms:* ${show(typeof f.terms === 'string' ? f.terms : JSON.stringify(f.terms))}` : null, f.law ? `*In its place:* ${show(f.law)}` : null].filter(Boolean);
   if (more.length) out(more.join(' '), '');
   out(`**Schools.** Draws on ${list(f.schools.draws) || 'none'}. Punishes ${list(f.schools.punishes) || 'none in particular'}. **Teaches:** ${show(f.teaches)}`, '');

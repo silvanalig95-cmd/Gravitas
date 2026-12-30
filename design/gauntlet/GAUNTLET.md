@@ -68,6 +68,20 @@ Coin always, and then one of these, drawn for each fight when the stretch is dea
 - A trophy comes with 30% of the ordinary fights and 60% of the stronger ones.
 - The third lord opens a new school, and then every sixth lord does (6, 12, and so on), as on the map.
 
+### An enemy you let go
+
+An enemy that has broken can be let go, as on the map (`design/escape/ESCAPE.md`). It then pays no coin and leaves no trophy, and gives one of these, by who it is. The button says which.
+
+| On the map | Here |
+|---|---|
+| Sites near you are shown | The hidden steps of the stretch are shown, and how its lord fights. One that bargains also shows the next stretch |
+| Favour with its realm | The same as sites; where nothing is hidden, a rest |
+| A piece of gear (one that bargains: 1 of 2) | The same |
+| 1 Renown | A random card of your deck is upgraded |
+| A rest: a fifth of your maximum Health, and 1 Nerve | The same |
+
+The job *Nobody Walks Away* is kept only by slaying the enemy. *Alive, If You Can* is kept if the enemy gets away or you let it go.
+
 ## Between the fights
 
 Health does not come back by itself.

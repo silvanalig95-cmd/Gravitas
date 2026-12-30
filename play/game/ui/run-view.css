@@ -416,3 +416,29 @@
 .rv-sheet.town.kt.more > .foot::after { opacity: 1; }
 .rv-sheet.town.kt .tknows { margin: 14px 0 4px; flex: none; }
 /* ============================================================================ end of KEEPERS ============================================================================ */
+/* the lettered sites of an errand that names none: the same letters stand on the map */
+.rv-plan .espots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; } .rv-plan .espots > span { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border: 1px solid var(--line); background: #15181e; font-size: 15px; color: var(--text); cursor: default; } .rv-plan .espots b { display: grid; place-items: center; width: 22px; height: 22px; background: var(--acc2); color: #17130a; font: 600 12px/1 'Cinzel', serif; } .rv-plan .espots > span:hover { border-color: var(--acc); } .rv-plan .espots.held b { background: #a9c8e8; color: #10202f; } .rv-plan .espots.held > span:hover { border-color: #a9c8e8; }
+
+/* ==== THE PAINTING OF AN EVENT ====
+   Over a door it fills the upper part and runs out softly behind the name. On the sheet of an event, and of what came of it, it stands at the
+   right of the head and fades into the panel towards the text and downwards; it takes no room from the choices. */
+.evart { position: absolute; pointer-events: none; overflow: hidden; } .evart .kit-pix { display: block; }
+.door.painted { position: relative; min-height: 548px; padding-top: 196px; } .door.painted .evart { left: 1px; right: 1px; top: 1px; height: 250px; -webkit-mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .5) 70%, transparent 96%); mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .5) 70%, transparent 96%); }
+.door.painted > :not(.evart) { position: relative; } .door.painted .top { min-height: 104px; } .door.painted h4 { font-size: 21px; margin-top: 0; text-shadow: 0 1px 2px #0c0e12, 0 0 12px #14171c, 0 0 22px #14171c; } .door.painted .fl { text-shadow: 0 0 8px #14171c, 0 0 14px #14171c; } .door.painted .hold { margin-top: 8px; } .door.painted.shut .evart { opacity: .45; filter: saturate(.35); }
+.rv-sheet.painted { position: relative; } .rv-sheet.painted > .evart { right: 0; top: 0; width: 500px; height: 342px; -webkit-mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 98%), linear-gradient(#000 46%, rgba(0, 0, 0, .45) 66%, transparent 88%); mask-image: linear-gradient(270deg, #000 46%, rgba(0, 0, 0, .5) 74%, transparent 98%), linear-gradient(#000 46%, rgba(0, 0, 0, .45) 66%, transparent 88%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.rv-sheet.painted > :not(.evart) { position: relative; } .rv-sheet.painted > .foot { position: sticky; } .rv-sheet.painted > .ehead { min-height: 236px; padding-right: 410px; }
+.rv-sheet.painted.low > .ehead { min-height: 150px; } .rv-sheet.painted.low > .evart { width: 330px; height: 226px; } .rv-sheet.painted.low > .evart .kit-pix { width: 330px !important; height: 226px !important; } .rv-sheet.painted.low > .ehead { padding-right: 290px; }
+.rv-sheet.painted.none > .evart { display: none; } .rv-sheet.painted.none > .ehead { min-height: 0; padding-right: 0; }
+.rv-sheet.doors.low .door.painted { min-height: 0; padding-top: 104px; } .rv-sheet.doors.low .door.painted .evart { height: 158px; } .rv-sheet.doors.low .door.painted .evart .kit-pix { width: 100% !important; height: 158px !important; margin: 0 !important; transform: none !important; object-position: 50% 32%; }
+.rv-sheet.doors.none .door.painted { min-height: 0; padding-top: 20px; } .rv-sheet.doors.none .door.painted .evart { display: none; }
+.rv-sheet.doors.slim .dhead .text { display: none; } .rv-sheet.doors.slim .dhead { padding-top: 7px; padding-bottom: 3px; } .rv-sheet.doors.slim > .doors { margin-top: 12px; } .rv-sheet.doors.slim .door, .rv-sheet.doors.slim .door.painted { padding-top: 14px; padding-bottom: 14px; } .rv-sheet.doors.slim .door .top { min-height: 0; } .rv-sheet.doors.slim .door .hold { margin: 8px 0 10px; padding-top: 8px; gap: 6px; } .rv-sheet.doors.slim .door > .btn { padding: 10px 18px; } .rv-sheet.doors.slim > .foot { margin-top: 12px; }
+
+/* The joined sheet of a fight after the first of its two answers: nothing moves. What you took is lit and marked, the rest is dimmed. */
+.rv-sheet.still, .rv-veil:has(.rv-sheet.still) { animation: none; }
+.rv-sheet.joined .gone { opacity: .3; } .rv-sheet.joined .cardpick:disabled { cursor: default; color: inherit; } .rv-sheet.joined .cardpick:disabled:hover { transform: none; } .rv-sheet.joined .cardpick.gone:hover .cw { box-shadow: none; }
+.rv-sheet.joined .cardpick.took .cw { box-shadow: 0 0 1.5px .5px #f3d595, 0 0 9px 1px rgba(243, 213, 149, .65); } .rv-sheet.joined .cardpick.took .t-label, .rv-sheet.joined .jtook { color: var(--acc2); } .rv-sheet.joined .gear.took { box-shadow: inset 0 0 0 1px var(--acc); }
+.rv-sheet.joined .btn.jtook { background: none; border-color: transparent; box-shadow: none; opacity: 1; cursor: default; } .rv-sheet.joined .gone .btn.jtook { visibility: hidden; }
+/* its head is low, so that cards and gear stand on one screen without scrolling */
+.rv-sheet.two > .ehead .kit-plate { zoom: .62; } .rv-sheet.joined.two { padding-top: 18px; } .rv-sheet.two .jhead { margin: 10px 0 5px; }
+.rv-sheet.two.tight .cardpick .cw { zoom: .9; } .rv-sheet.two.tight .jhead { margin: 6px 0 3px; } .rv-sheet.two.tight .pick { padding-top: 6px; margin-top: 4px; } .rv-sheet.two.tight .cardpick { gap: 6px; } .rv-sheet.two.tight .of-gear .gears { margin-top: 6px; } .rv-sheet.two.tight > .foot { padding: 8px 30px 10px; }
+.rv-sheet.two.tighter .cardpick .cw { zoom: .76; } .rv-sheet.two.tighter .gear { padding-block: 7px; }

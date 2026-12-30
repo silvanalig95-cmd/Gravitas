@@ -19,6 +19,8 @@ named(Object.keys(B.BY_ID), 'TABLE'); named(Object.keys(B.HIT_BY_ID), 'HITS'); n
 for (const k of Object.keys(B.TABLE).concat(Object.keys(B.HITS))) if (!B.KINDS[k] || !drawn.has(k)) faults.push(`"${k}" is no stroke`);
 for (const k in B.KINDS) if (!drawn.has(k)) faults.push(`the stroke "${k}" is not drawn in ui/fight-fx.js`);
 for (const k of drawn) if (!B.KINDS[k]) faults.push(`the stroke "${k}" of ui/fight-fx.js has no kind in data/strokes.js`);
+// the list the player turns them on and off in (ui/anims.js) knows every one by a name of its own
+const AN = require(path.join(G, 'ui', 'anims.js')); for (const k in B.KINDS) if (!AN.NAMES[k]) faults.push(`the stroke "${k}" has no name in ui/anims.js`); for (const k in AN.NAMES) if (!B.KINDS[k]) faults.push(`ui/anims.js names "${k}", which is no stroke`); { const l = Object.values(AN.NAMES).concat(Object.values(AN.MOVES).map(m => m[0])); if (new Set(l).size !== l.length) faults.push('two animations have the same name in ui/anims.js'); }
 for (const t in B.WITH) { if (!SHAPES.names.includes(t)) faults.push(`"${t}" in WITH is no shape of ui/fight-shapes.js`); }
 for (const id of ids) { const D = C[id]; if (B.BY_ID[id] && B.hits(D) && !B.strikes(B.of(D)) && !B.HIT_BY_ID[id]) say(id, `can hit, but "${B.of(D)}" is no blow, and HITS does not name it`); }
 for (const id of ids) { const k = B.rule(Object.assign({}, C[id], { id: 'new' })); if (!B.KINDS[k] || !drawn.has(k)) say(id, `the rule for cards without an entry gives "${k}", which is no stroke`); }

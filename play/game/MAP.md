@@ -170,7 +170,7 @@ days, and the chance of an attack over all those nights. One choice, one result 
   nights of each site (`S.map.slept`), so coming back does not start anew. It is never more than 90%.
 - Who keeps watch lowers it, each night: the Stray Hound and the Hound-Keeper by 5%, the Torchbearer and the Hooded Lantern by 3% (`kit.watch` in `data/sheet.js`).
 - An attack ends the camp in the night it comes. You keep what the nights before healed, and fight an ordinary enemy of the land or its realm (`Land.raiders`) at the level of
-  the land. A win pays 4 coin and 1 for each level (eight tenths of it: `PURSE`), no card, no gear, no trophy, and no ransom, and adds no growth. Yielding costs half your coin, as in any fight.
+  the land. A win pays 4 coin and 1 for each level (eight tenths of it: `PURSE`), no card, no gear, and no trophy, and adds no growth. An enemy you let go still gives what it gives (`spareOf` in run.js). Yielding costs half your coin, as in any fight.
 - No camp in a town: the inn is there for that. No camp with full Health and Nerve, and none while a sheet or a fight is open.
 - The page warns in the row of a night if the last day of a promise would pass in it.
 - The numbers were set with bots (150 runs each) that never camp, or camp below 40, 60, 80, or 100% of their Health. Mean score, Sworn: 119, 160, 150, 125, 145. Sellsword: 98, 113, 123, 118, 125.
@@ -304,8 +304,10 @@ hold at most 3.
 - The numbers were set with bots: `node play/game/run.test.js --map --bots 400`. A careful bot that takes only what lies on its way should
   come out 10 to 25% ahead in coin and cards of the same bot without errands, and one that takes everything should do worse than the careful one. `TUNE='{…}'`
   tries other numbers.
-- The page: the board from the town's sheet, the journal (key J), flags with the days left, the 3 sites of a Find and its land outlined, and
-  the way of the chosen promise drawn on the map. `Run.boardOf`, `Run.errands`, `Run.favourOf`, `Run.wayTo` give the page every number and sentence.
+- The page: the board from the town's sheet, the journal (key J), flags with the days left, the 3 sites of a Find ringed, and
+  the way of the chosen promise drawn on the map as a firm line. No land is outlined: an outline reads as a way. While an errand is being chosen (the board, the ledger) the map shows
+  that one alone, as near as it fits: the rest is dimmed, the sites of a Find carry letters with the days to each (the same letters stand in the text beside the map, and the pointer
+  on one draws the way to it), and every other errand shows only its number. `Run.boardOf`, `Run.errands`, `Run.favourOf`, `Run.wayTo` give the page every number and sentence.
 
 ## Coming back (run.js: RETURN, returnOf, returnHere)
 
@@ -319,7 +321,7 @@ inn after every fight gains nothing. One thing alone goes by days: who takes a s
 | Healer, place to rest | An offer that restores Health is taken once, and says "Taken. Back after you win N more fights." It is back with the new offers. |
 | Trader, smith, trainer, shrine | A ware is bought once ("Bought."). New wares or offers after 3 won fights. |
 | A service standing alone | The same as a service in a town. |
-| Site held by enemies (fight, stronger enemy) | Won, by slaying the enemy or by breaking it: the site is emptied, and **the same enemy never holds it again**. After 8 to 14 days someone else may: another enemy, peaceful folk, or nobody (see The living land, "An emptied site"). Nothing comes while the player stands on it. In a land whose law names its one enemy the site stays empty. Yielded or bought off: the enemy never left. |
+| Site held by enemies (fight, stronger enemy) | Won: the enemy is slain, got away, or was let go. The site is emptied, and **the same enemy never holds it again**. After 8 to 14 days someone else may: another enemy, peaceful folk, or nobody (see The living land, "An emptied site"). Nothing comes while the player stands on it. In a land whose law names its one enemy the site stays empty. Yielded or bought off: the enemy never left. |
 | Lord's seat | The lord is beaten once. The seat stays empty. |
 | Cache | Emptied once. Nothing is left. |
 | Crossing | Free to cross for the rest of the run. |
@@ -335,7 +337,7 @@ there), `open` (a town or service, as it was left), `new` (new offers or a new b
 or has and the player has not heard of it), `back` (held again, and the player knows by whom). `text` is the one line a screen shows
 ("As you left it. A new board and new offers after you win 3 more fights.", "Empty. After some days someone else may hold this site.",
 "Held again: The Starved Deserter.", "Nobody has taken this site. It stays empty."); `rule` explains it on hover. `Run.returnHere(S, key?)` is the same for the town, or the one service, the player stands in. The result of a fight
-won at a site says in one line what becomes of the site, and where the enemy ran if it broke (`ret`).
+won at a site says in one line what becomes of the site, and where the enemy ran if it got away (`ret`).
 
 On the map a site dealt with shows its state (`state(site)` of the painter): grey with a tick when it is over, grey with three dots when
 it is emptied, a bright stud when something new waits or someone else holds it, and its plain sign while a town or service is open.
@@ -398,12 +400,12 @@ once: while a trouble stands in the land its people take it (80 in 100); else an
 there, or as a tiding in a town, a village or an inn within 8 days of road. A site that folk have settled is a service from then on. A
 lord's seat is no slot.
 
-**An enemy that broke and ran** goes to ground after 3 to 7 days at another fight site: one of the three nearest in the same land or in a
+**An enemy that got away** goes to ground after 3 to 7 days at another fight site: one of the three nearest in the same land or in a
 neighbouring land that is no harder, never its old site, never a lord's seat. A site nobody has dealt with comes first, and the enemy
 that held it is displaced; else an emptied site nobody has taken. If none is free the enemy is gone. Met again it is the same enemy with
 the same deck and trophy, 1 level above what that site gives; its name says "who ran from you", and it opens the fight with a line of
 its own for that moment (`AGAIN` in `data/troubles.js`; the line stands where every voice line stands). Slain, it is gone for good. It
-may break again, and comes back at most twice in a run. The sheet of the won fight says which way it ran, and toward which land if it
+may get away again, and comes back at most twice in a run. An enemy you let go never comes back, and one that makes a last stand never gets away. The sheet of the won fight says which way it ran, and toward which land if it
 left this one. A town, a village or an inn within 8 days of road tells where it was seen.
 
 **What the run keeps** (all in `S.map`; a run without them loads with none): `troubles: { turned }` · `heard: { [troubleId]: [grade,

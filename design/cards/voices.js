@@ -6,7 +6,7 @@
 //   hurt     it has lost a large part of its Health at one go
 //   blow     it has landed a heavy blow on you
 //   low      you stand low
-//   breaks   it gives up the fight and leaves (only an enemy that can break needs these)
+//   breaks   it has just broken: from here on it wants to get away, or it makes a last stand. The fight goes on, so no line gives it up (only an enemy that can break needs these)
 //   dies     it is slain
 //   wins     you are dead, or you yielded
 // The occasions of a playable character: start, hurt (badly hurt), blow (a heavy blow landed), wins, dies.
@@ -32,7 +32,7 @@ const POOLS = {
     hurt: ['God’s bones, that went deep.', 'You will have that back in kind.', 'That one I felt.', 'Is that my blood? It is.', 'Luck. Do not lean on it.'],
     blow: ['There is more where that came from.', 'Not so tall now.', 'That is how it is done.', 'Stay down.', 'Did that reach you? Good.'],
     low: ['You are finished. You only lack the news.', 'Still standing? Not for long.', 'Look at you. Go on, fall.', 'Pray, if you have somebody.', 'I have seen the dead look better.'],
-    breaks: ['Enough! Enough, I yield!', 'No more. Take it, take it all.', 'Mercy! I am done.', 'This is not worth dying for.', 'Let me go. You will not see me again.'],
+    breaks: ['Enough! Enough, let me by!', 'No more. Take it, take it all.', 'Mercy! I am done.', 'This is not worth dying for.', 'Let me go. You will not see me again.'],
     dies: ['Not like this.', 'I thought it would be later.', 'Cold. Already.', 'Curse you. Curse all of you.', 'A priest. Fetch a priest…'],
     wins: ['Nothing against you.', 'You should have turned round.', 'One less on the road.', 'Somebody else can bury you.', 'I did tell you.'],
   },
@@ -86,7 +86,7 @@ const FOES = {
     hurt: ['Good. They will say I earned the wage today.', 'From out of town, and you hit like that?'],
     blow: ['That one was for the reeve.', 'I have your measure now.'],
     low: ['Go home. Wherever that is.', 'Stay down. Nobody here will think less of you.'],
-    breaks: ['Enough. The town does not pay me to die.', 'I yield. Tell the reeve it was close.'],
+    breaks: ['Enough. The town does not pay me to die.', 'Let me by. Tell the reeve it was close.'],
     dies: ['They will hire another by market day.', 'Paid to lose to nobody. Well.'],
     wins: ['Nobody from out of town. As agreed.', 'Carry this one out beyond the wall.'] },
   thieftaker: { nature: 'living',
@@ -157,7 +157,7 @@ const FOES = {
     hurt: ['Mind the mail. It is all my estate.', 'Well struck. Wasted on the roads, as I am.'],
     blow: ['That is what a horse is for.', 'Knighthood has its uses yet.'],
     low: ['Yield. I ransom fair, for a robber.', 'Do not make me dull the edge on you.'],
-    breaks: ['Enough. I have no lord to die for.', 'I yield. A hedge is no hill to die on.'],
+    breaks: ['Enough. I have no lord to die for.', 'Let me by. A hedge is no hill to die on.'],
     dies: ['Bury me as a knight. Lie, if you must.', 'Landless. Even now, landless.'],
     wins: ['Nothing against you. Winter is coming.', 'I will drink to you. With your coin.'] },
   oathbreaker: { nature: 'living',
@@ -207,7 +207,7 @@ const FOES = {
     hurt: ['The county has taken worse. So have I.', 'Stand back, all of you. This one is mine.'],
     blow: ['That is the lord’s justice. High and low.', 'My father taught me that. On me.'],
     low: ['Kneel and I will call it fealty.', 'You bleed on my land. There is a fine.'],
-    breaks: ['Enough. A lord may know when he is beaten.', 'Take your ransom. Leave me the ash.'],
+    breaks: ['So it comes to that. I do not leave the Barrows.', 'It is my ash. Come and take it from me.'],
     dies: ['The last. Then let the county go to seed.', 'Who holds it now? Nobody. Good.'],
     wins: ['Bury this one with the rest. Inside the wall.', 'The county stands.'] },
   drunkknight: { nature: 'living',
@@ -215,7 +215,7 @@ const FOES = {
     hurt: ['That sobered me. You will wish it had not.', 'You spilled the cup. That was the last of it.'],
     blow: ['The drill remembers, if I do not.', 'Ha. The sword knows the way.'],
     low: ['You fight the way I feel.', 'Lie down. I do it most nights.'],
-    breaks: ['Peace. I have not the stomach for it.', 'I yield. Stand me a cup and we are friends.'],
+    breaks: ['Peace. I have not the stomach for it.', 'Let be. Stand me a cup and we are friends.'],
     dies: ['The ford. I should have stayed at the ford.', 'At last. A dry bed.'],
     wins: ['To your health. Too late, I know.', 'I will not remember this. A mercy.'] },
   'the-host': { nature: 'uncanny',
@@ -321,7 +321,7 @@ const FOES = {
     hurt: ['Good. The crowd likes it when I bleed.', 'I pulled a plough. That was heavier.'],
     blow: ['Hear them? That one was for them.', 'Stay close. It hurts less. No, it does not.'],
     low: ['Stay down. I will tell them you were good.', 'Do not get up. I must finish you if you do.'],
-    breaks: ['Enough. I have a farm to buy back.', 'I am done. Let them jeer.'],
+    breaks: ['I have a farm to buy back. Come on, then.', 'The gate is shut behind me. It always is.'],
     dies: ['Tell my father about the ox. Never mind.', 'They will have a new favourite by Sunday.'],
     wins: ['Listen to them. They would cheer a hanging.', 'Sorry. It is the work.'] },
   duellist: { nature: 'living',
@@ -430,7 +430,7 @@ const FOES = {
   fletcher: { nature: 'living', start: ['Close enough. I work better from here.', 'Somebody paid for you. I did not ask who.'], blow: ['The black ones are the dear ones. Be honoured.'], breaks: ['Too near. I do not work near.'], wins: ['From over there it would have been kinder.'] },
   wildman: { nature: 'living', pool: false, start: ['*He bares his teeth. There was a word in it, once.*', 'Mine. Wood. Mine.'], hurt: ['*A howl with half a name in it.*'], dies: ['Mother.'] },
   // ---- the four enemies of the playtest of Stance, Falters and Stays ----
-  thresher: { nature: 'living', start: ['The barn is empty. The flail is not.', 'No corn this year. You will do.'], hurt: ['That put me off my swing.'], blow: ['Same as barley. It only wants the rhythm.'], breaks: ['Enough. There is no bread in you either.'], dies: ['Leave the flail by the door.'], wins: ['Chaff.'] },
+  thresher: { nature: 'living', start: ['The barn is empty. The flail is not.', 'No corn this year. You will do.'], hurt: ['That put me off my swing.'], blow: ['Same as barley. It only wants the rhythm.'], breaks: ['No bread in you either. One more swing, then.'], dies: ['Leave the flail by the door.'], wins: ['Chaff.'] },
   'charcoal-burner': { nature: 'living', start: ['Mind the smoke. It minds nobody.', 'I sit up with a fire for a living. I am not tired.'], hurt: ['The fire has done worse to me.'], blow: ['Slow does it. Slow does everything.'], low: ['Breathe it in. It is quicker than I am.'], dies: ['Somebody rake the stack over. It must not flare.'], wins: ['You will burn poorly. Too wet.'] },
   'siege-wright': { nature: 'living',
     start: ['Walls or men, I am paid the same.', 'Stand there. I have the range of there.'],
@@ -450,9 +450,9 @@ const FOES = {
   boar: { nature: 'beast', start: ['*It stops rooting and looks up. Small eyes, and no fear in them.*', '*A grunt, and the brambles shake.*'], hurt: ['*It squeals, and comes on harder for it.*'], low: ['*It paws the ground. It has your measure.*'], dies: ['*It runs a last few yards on legs already dead.*'] },
   crows: { nature: 'beast', pool: false, start: ['*The birds lift off the dead and settle again, closer.*', '*Black heads turn, all at once, to look at you.*'], hurt: ['*A burst of feathers. The rest hardly stir.*'], blow: ['*A beak finds the soft place under your eye.*'], low: ['*They hop nearer. They have stopped being careful.*'], dies: ['*The flock lifts, wheels, and is gone over the field.*'], wins: ['*They settle. They begin with the eyes.*'] },
   icebound: { nature: 'dead', start: ['*Ice cracks as he stands. He has sat there a long while.*', 'Sit. Rest. It does not hurt after a while.'], blow: ['*The cold goes up your arm and stays.*'], low: ['Sit down. There is room on the stone.'], dies: ['*He sits down again, and the snow begins to cover him.*'] },
-  fevered: { nature: 'living', pool: false, start: ['Keep back. No. Come here. Come here!', 'They shut the gate. I only wanted water.'], hurt: ['I do not feel it. I do not feel anything.'], blow: ['Hot. You see? You have it too, now.'], low: ['You are shaking. I know that shaking.'], breaks: ['*He sits down in the road, shivering, and waves you past.*'], dies: ['Water. Somebody. Water.'], wins: ['Lie there. I will lie here. We can wait together.'] },
+  fevered: { nature: 'living', pool: false, start: ['Keep back. No. Come here. Come here!', 'They shut the gate. I only wanted water.'], hurt: ['I do not feel it. I do not feel anything.'], blow: ['Hot. You see? You have it too, now.'], low: ['You are shaking. I know that shaking.'], breaks: ['*He shivers, and comes on. The gate behind him is shut.*'], dies: ['Water. Somebody. Water.'], wins: ['Lie there. I will lie here. We can wait together.'] },
   sineater: { nature: 'living', start: ['Somebody has to eat it. I am not dear.', 'You carry a deal for one so thin. Let me see it.'], hurt: ['I have swallowed worse than that.'], blow: ['There. Lighter now, are you?'], low: ['Shall I say the words over you now? It is cheaper living.'], breaks: ['Keep your sins, then. I am full.'], dies: ['And who eats mine?'], wins: ['Bread and salt. I will see you clean.'] },
-  kinsman: { nature: 'living', pool: false, start: ['You do not know me. You knew my brother a short while.', 'I have your face by heart. Draw.'], hurt: ['He bled the same. I washed him.'], blow: ['That is his. The next is mine.'], low: ['Say his name. You never asked it, did you?'], breaks: ['There are more of us. I will tell them where.'], dies: ['Mother has other sons. Not many now.'], wins: ['It is done. It does not feel like anything.'] },
+  kinsman: { nature: 'living', pool: false, start: ['You do not know me. You knew my brother a short while.', 'I have your face by heart. Draw.'], hurt: ['He bled the same. I washed him.'], blow: ['That is his. The next is mine.'], low: ['Say his name. You never asked it, did you?'], breaks: ['My brother did not run either.'], dies: ['Mother has other sons. Not many now.'], wins: ['It is done. It does not feel like anything.'] },
   canonsman: { nature: 'living', start: ['The Canon has questions. I am to ask each one twice.', 'Answer plainly. I shall ask again, to be sure.'], hurt: ['Noted. And the hour.'], blow: ['That is not what you said before.'], low: ['Once more, from the beginning.'], breaks: ['The Canon will have my report. It will not flatter you.'], dies: ['He will only send another. With the same questions.'], wins: ['Entered. Signed. Twice.'] },
   summoner: { nature: 'living', start: ['You are cited to appear. This is the appearance.', 'I have your name here. Spelt badly, but it is yours.'], hurt: ['Assault on an officer of the court. Item.'], blow: ['Costs. They fall on the party cited.'], low: ['Do you confess? It shortens the roll.'], breaks: ['The court rises. You will be cited again.'], dies: ['The roll. Do not burn the roll…'], wins: ['Judgement by default. Next.'] },
   leper: { nature: 'living', pool: false, start: ['Unclean. Keep to the far side of the road.', '*A bell, rung slowly, and a voice behind a cloth.*'], hurt: ['I rang. You heard me ring.'], blow: ['Now you will want a bell of your own.'], low: ['Sit by me. Nobody else will.'], breaks: ['*He rings the bell and goes on down the road.*'], dies: ['Leave the bell. Somebody will need it.'], wins: ['I did ring.'] },
@@ -466,9 +466,9 @@ const FOES = {
   icebell: { nature: 'uncanny', start: ['*A bell, far down under the ice. You feel it in your feet.*', '*The ice is black here, and something swings beneath it.*'], hurt: ['*The ice cracks white. The bell goes on.*', '*A note goes wrong, and rights itself.*'], blow: ['*The ice opens under your foot and shuts on your shin.*', '*The toll comes up through your teeth.*'], low: ['*It rings slower now. It is counting you out.*'], dies: ['*A last stroke, and the rope goes slack in the dark water.*'], wins: ['*The bell rings on over you. Then the ice closes.*'] },
   vigilbearer: { nature: 'dead', start: ['The Vigil holds this field. Who relieves me?', 'Stand where they stood. Yes. There.'], hurt: ['That was done to me at dusk. The same wound.', 'Again. They always try that, about now.'], blow: ['So the first one fell.', 'I know this stroke. I have made it every night.'], low: ['You are the third tonight. You are always the third.', 'Lie where he lay. I shall know where to look.'], dies: ['Relieved. At last. Who has the standard?', 'Tell them the Vigil held. Tell them I did.'], wins: ['Held. Tomorrow night, again.', 'The standard stands. Report it to nobody.'] },
   flintthree: { nature: 'dead', start: ['We asked about the pay. That is all we did.', 'Are you from the See? Have you brought it?'], hurt: ['Stop that out of his wages. He has none.', 'They hanged us for less than this.'], blow: ['On account.', 'That is owed too.'], low: ['Pardons. They paid us in pardons. Have one.', 'You may sign for it when you are dead.'], dies: ['Written off. All of it.', 'Tell the gate it can stop asking.'], wins: ['Entered as paid.', 'Another on the roll. He can ask with us.'] },
-  wallcaptain: { nature: 'living', start: ['Nobody has come up this road in years. Not even pay.', 'This wall is higher every winter. I will show you why.'], hurt: ['Another stone. I know where it goes.', 'Close up. There are few enough of us.'], blow: ['That is how we hold a wall with no men.', 'Carry that back down the road.'], low: ['You will go in the wall yourself. Low down, for the damp.', 'I have laid better men than you. With my hands.'], breaks: ['Enough. I kept a chest back. It is yours.', 'Take the coin. Leave me the wall.'], dies: ['Lay me on the north side. The others are there.', 'Unpaid. Put that on the stone.'], wins: ['Fetch the mortar.', 'One more course. It never ends, a wall.'] },
-  ploughcaptain: { nature: 'living', start: ['Mind the furrow. I have only just got it straight.', 'This is my field. I took it fairly, with an axe.'], hurt: ['I had forgotten this. How easy it comes back.', 'You will have me at the old work again. Do not.'], blow: ['That one I learned at sea.', 'All my life I did that for a living.'], low: ['Go down the road. I have barley to get in.', 'I would sooner feed you than bury you. Barely.'], breaks: ['Bread. Here. Sit, and stop this.', 'Take the silver. The crew sails. I am too old.'], dies: ['Somebody cut the barley. It is nearly ready.', 'A farmer. I very nearly was.'], wins: ['Bury him at the headland. It is good for the soil.', 'Back to the plough. The light is going.'] },
-  chaincaptain: { nature: 'living', start: ['The harbour is shut. So is the island. It is ours.', 'You rode in heavy. You will ride out light.'], hurt: ['Hold the rail! I promised you this rock, did I not?', 'Blood on my deck. Mine. That is new.'], blow: ['Dues. Everybody pays them.', 'Weigh that against your purse.'], low: ['What is left in the purse? Turn it out.', 'The chain comes down for coin. Not for breath.'], breaks: ['Let down the chain. Let this one out.', 'A season of dues. Take it and go.'], dies: ['The island. I told them it was theirs.', 'Who holds the chain now? Not you. Nobody.'], wins: ['Over the side. Keep the purse.', 'Raise the chain. The island is ours.'] },
+  wallcaptain: { nature: 'living', start: ['Nobody has come up this road in years. Not even pay.', 'This wall is higher every winter. I will show you why.'], hurt: ['Another stone. I know where it goes.', 'Close up. There are few enough of us.'], blow: ['That is how we hold a wall with no men.', 'Carry that back down the road.'], low: ['You will go in the wall yourself. Low down, for the damp.', 'I have laid better men than you. With my hands.'], breaks: ['Enough. I kept a chest back. It is yours.', 'Take what you like. Leave me the wall.'], dies: ['Lay me on the north side. The others are there.', 'Unpaid. Put that on the stone.'], wins: ['Fetch the mortar.', 'One more course. It never ends, a wall.'] },
+  ploughcaptain: { nature: 'living', start: ['Mind the furrow. I have only just got it straight.', 'This is my field. I took it fairly, with an axe.'], hurt: ['I had forgotten this. How easy it comes back.', 'You will have me at the old work again. Do not.'], blow: ['That one I learned at sea.', 'All my life I did that for a living.'], low: ['Go down the road. I have barley to get in.', 'I would sooner feed you than bury you. Barely.'], breaks: ['Bread. Here. Sit, and stop this.', 'Enough. The crew sails tonight. I am too old.'], dies: ['Somebody cut the barley. It is nearly ready.', 'A farmer. I very nearly was.'], wins: ['Bury him at the headland. It is good for the soil.', 'Back to the plough. The light is going.'] },
+  chaincaptain: { nature: 'living', start: ['The harbour is shut. So is the island. It is ours.', 'You rode in heavy. You will ride out light.'], hurt: ['Hold the rail! I promised you this rock, did I not?', 'Blood on my deck. Mine. That is new.'], blow: ['Dues. Everybody pays them.', 'Weigh that against your purse.'], low: ['What is left in the purse? Turn it out.', 'The chain comes down for coin. Not for breath.'], breaks: ['Let down the chain. Let this one out.', 'A season of dues, if you let me by.'], dies: ['The island. I told them it was theirs.', 'Who holds the chain now? Not you. Nobody.'], wins: ['Over the side. Keep the purse.', 'Raise the chain. The island is ours.'] },
   fingerkeeper: { nature: 'living', start: ['Show me your hands. Both. I am counting.', 'Somebody has a finger of the saint. Is it you?'], hurt: ['The saint lost more than that and kept quiet.', 'Strike a monk at his own altar. Go on.'], blow: ['Latten. Blessed, and heavy.', 'That is for the saint. The next is for the prior.'], low: ['Turn out your scrip before you fall. Spare me the search.'], breaks: ['Take the box. I shall say the count was right.', 'Stop. I will make the number come out. I can.'], dies: ['The feast. They count them at the feast…'], wins: ['Now. Let us see what is in the scrip.'] },
   ceolwulf: { nature: 'living', start: ['I do not want this. I have not wanted it in years.', 'Go round me. There is road enough.'], hurt: ['Like that. It was like that, all afternoon.', 'I can hear them again. Stop it.'], blow: ['My hands remember. I wish they did not.', 'I was good at this. They all were.'], low: ['Lie down and be still. That is how I lived.'], breaks: ['No. Not again. I am going home.', 'Keep the field. I left the last one too.'], dies: ['So. I am with them after all.', 'Late. Tell them I was only late.'], wins: ['I walked away once. I should have, this time.'] },
   // ==== the third lot of enemies (design/cards/more-foes.md), one enemy per line: end ====

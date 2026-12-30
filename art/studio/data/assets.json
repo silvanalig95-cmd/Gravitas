@@ -681,7 +681,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "A Step Further Off is a Wind-up for Further Off. The third time the enemy plays Further Off, the enemy is broken and the fight ends.",
+    "habit": "A Step Further Off is a Wind-up for Further Off. The third time the enemy plays Further Off, the enemy gets away.",
     "where": [
      "inside Pilgrim road",
      "at the gate of Catacomb",
@@ -2005,7 +2005,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy you let go after it broke counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.",
+    "habit": "For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy that got away or that you let go counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.",
     "where": [],
     "cards": []
    }
@@ -2236,7 +2236,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy is broken and you win the fight. After a round in which the enemy lost Health, the enemy plays The Touch.",
+    "habit": "While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy gets away. After a round in which the enemy lost Health, the enemy plays The Touch.",
     "where": [],
     "cards": []
    }
@@ -2398,7 +2398,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Now and then the enemy offers Break Bread, and more often at half Health or less. If you do not attack in that round, the enemy is broken and you win the fight. Break Bread is also a Wind-up for The Old Trade, which deals 19 damage in the round after.",
+    "habit": "Now and then the enemy offers Break Bread, and more often at half Health or less. If you do not attack in that round, the fight ends as if you had let the enemy go. Break Bread is also a Wind-up for The Old Trade, which deals 19 damage in the round after.",
     "where": [],
     "cards": [
      "Strike",
@@ -3020,7 +3020,7 @@
    "name": "The Catchpole",
    "facts": {
     "line": "Paid on delivery. He has never asked what happens after delivery.",
-    "does": "_Every enemy that can break:_ its breaking point is 4 Health higher, so it breaks sooner\n_When an enemy breaks and pays a Ransom:_ Coin [+6] more\n_After every 3rd fight you win:_ pay a wage of 5 coin, or he leaves you\n_When he joins you:_ The Straggler leaves you, and you get 12 coin"
+    "does": "_Every enemy that can break:_ its breaking point is 4 Health higher, so it breaks sooner\nThe chance of a broken enemy to get away [-15]%\n_After every 3rd fight you win:_ pay a wage of 5 coin, or he leaves you\n_When he joins you:_ The Straggler leaves you, and you get 12 coin"
    }
   },
   {
@@ -3961,7 +3961,7 @@
     "slot": "feet",
     "rarity": 1,
     "line": "Knighthood, by the pair, from a man who asked no questions.",
-    "does": "_Every enemy that can break:_ its breaking point is 3 Health higher, so it breaks sooner\nEvery price at a service [+10!]%"
+    "does": "The chance of a broken enemy to get away [-10]%\nEvery price at a service [+10!]%"
    }
   },
   {
@@ -5652,7 +5652,7 @@
     "cost": 0,
     "rarity": 3,
     "school": "common",
-    "does": "Once in a fight. Draw 1 card. For the rest of the fight, if the enemy breaks and you go after the enemy, the enemy does not get away. If the enemy breaks and you let the enemy go, you gain 5 coin.",
+    "does": "Once in a fight. Draw 1 card. For the rest of the fight, the enemy cannot get away. If you let the enemy go, you gain 5 coin.",
     "flavour": "Mardrek works for whichever court pays. The knot is his own.",
     "placeholderMotif": "prayer"
    }
@@ -8977,7 +8977,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Bleeder",
-    "does": "Once in a fight. The enemy gains 4 Bleed. For the rest of the fight, if the enemy breaks and you go after the enemy, your chance to slay the enemy is 3% higher for each Bleed on the enemy.",
+    "does": "Once in a fight. The enemy gains 4 Bleed. For the rest of the fight, the enemy’s chance to get away is 3% lower for each Bleed on the enemy.",
     "flavour": "Nothing that leaves a trail gets far in the Hawk Forest.",
     "placeholderMotif": "feint"
    }
@@ -9226,7 +9226,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Terror",
-    "does": "If the enemy is at half Health or less and can break, the enemy breaks now. Otherwise the enemy gains 7 Fear and is Weakened this round.",
+    "does": "If the enemy is at half Health or less, can break, and is not broken yet, the enemy breaks now. Otherwise the enemy gains 7 Fear and is Weakened this round.",
     "flavour": "Walk away, and I will let you.",
     "placeholderMotif": "quick"
    }
@@ -9301,7 +9301,7 @@
     "cost": 1,
     "rarity": 3,
     "school": "The Terror",
-    "does": "Once in a fight. The enemy gains 9 Fear and is Weakened this round. If the enemy breaks in this fight, the next enemy you meet begins with half the Fear this enemy had.",
+    "does": "Once in a fight. The enemy gains 9 Fear and is Weakened this round. If the enemy gets away in this fight or you let the enemy go, the next enemy you meet begins with half the Fear this enemy had.",
     "flavour": "The reavers leave one man alive in each village, to spare themselves the next.",
     "placeholderMotif": "pact"
    }
@@ -9346,7 +9346,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "The Terror",
-    "does": "The enemy gains 6 Fear. For the rest of the fight, if the enemy breaks and you go after the enemy, your chance to slay the enemy is 20% higher.",
+    "does": "The enemy gains 6 Fear. For the rest of the fight, the enemy’s chance to get away is 20% lower.",
     "flavour": "You stand in the gate. That is the whole of it.",
     "placeholderMotif": "feint"
    }
@@ -9406,7 +9406,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Terror",
-    "does": "Once in a fight. The enemy gains 6 Fear. If the enemy breaks in this fight and you let the enemy go, you gain 1 coin for each 2 Fear on the enemy (up to 10 coin).",
+    "does": "Once in a fight. The enemy gains 6 Fear. If you let the enemy go in this fight, you gain 1 coin for each 2 Fear on the enemy (up to 10 coin).",
     "flavour": "He will pay it. Look at him.",
     "placeholderMotif": "caltrops"
    }
@@ -10205,7 +10205,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Sworn Sword",
-    "does": "Oath. Once in a fight. Gain 6 Guard. If the enemy breaks in this fight and you let the enemy go, you gain 1 Nerve and 6 coin.",
+    "does": "Oath. Once in a fight. Gain 6 Guard. If you let the enemy go in this fight, you gain 1 Nerve and 6 coin.",
     "flavour": "He gives his word. You find out what yours is worth.",
     "placeholderMotif": "poison"
    }
@@ -10606,7 +10606,7 @@
     "cost": 1,
     "rarity": 2,
     "school": "The Knife in the Dark",
-    "does": "Foul. Deal 10. If the enemy breaks this round and you go after the enemy, the enemy does not get away.",
+    "does": "Foul. Deal 10. The enemy cannot get away this round.",
     "flavour": "The back is the largest part of a man.",
     "placeholderMotif": "strike"
    }
@@ -11431,7 +11431,7 @@
     "cost": 1,
     "rarity": 4,
     "school": "mythic",
-    "does": "Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that broke in this run counts as 1 fewer.",
+    "does": "Deal 6, and 2 more for each different enemy you have slain in this run (up to 30 more). Each enemy that got away or that you let go in this run counts as 1 fewer.",
     "flavour": "From the yard at Dorvel, where they had to turn it over last year.",
     "placeholderMotif": "hew"
    }
@@ -15632,7 +15632,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "Wind-up: next round the enemy plays The Blow Falls. Spoil 8.",
+    "does": "Wind-up: next round the enemy plays The Blow Falls. Spoil 10.",
     "playedBy": [
      "enemy/resurrection",
      "enemy/wildman"
@@ -15887,7 +15887,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays The Bolt. Spoil 8.",
+    "does": "Wind-up: next round the enemy plays The Bolt. Spoil 10.",
     "playedBy": [
      "enemy/fletcher"
     ],
@@ -15919,7 +15919,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "Wind-up: next round the enemy plays The Heavy Bolt. Spoil 10. The enemy gains 3 Guard.",
+    "does": "Wind-up: next round the enemy plays The Heavy Bolt. Spoil 13. The enemy gains 3 Guard.",
     "flavour": "It takes two men to span it. It takes one to stand in front of it.",
     "playedBy": [
      "enemy/taxfarmer",
@@ -16174,7 +16174,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "Wind-up: next round the enemy plays Out of Reach. Spoil 6.",
+    "does": "Wind-up: next round the enemy plays Out of Reach. Spoil 8.",
     "playedBy": [
      "enemy/cutpurses",
      "enemy/knifeman"
@@ -16547,7 +16547,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "Wind-up: next round the enemy plays Grip again. Spoil 8. Reaching the Spoil number also cancels this round’s attack. Deals 4.",
+    "does": "Wind-up: next round the enemy plays Grip again. Spoil 10. Reaching the Spoil number also cancels this round’s attack. Deals 4.",
     "playedBy": [],
     "prepares": "Grip",
     "placeholderMotif": "sunder"
@@ -16656,7 +16656,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays Back on His Feet. Spoil 8.",
+    "does": "Wind-up: next round the enemy plays Back on His Feet. Spoil 10.",
     "playedBy": [
      "enemy/reavers"
     ],
@@ -16688,7 +16688,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "Wind-up: next round the enemy plays Help Comes. Spoil 8.",
+    "does": "Wind-up: next round the enemy plays Help Comes. Spoil 10.",
     "playedBy": [
      "enemy/bailiffs",
      "enemy/levy",
@@ -16932,12 +16932,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays A Fourth Man. Spoil 8.",
+    "does": "Wind-up: next round the enemy plays A Fourth Man. Spoil 10.",
     "playedBy": [
      "enemy/tollmen"
     ],
     "prepares": "A Fourth Man",
-    "alsoATrophy": true,
     "placeholderMotif": "prayer"
    }
   },
@@ -16954,6 +16953,7 @@
      "enemy/tollmen"
     ],
     "comesAfter": "Whistle for Another (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "grudge"
    }
   },
@@ -16998,7 +16998,7 @@
    "facts": {
     "type": "curse",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays Knot in the Hair again. Spoil 8. Reaching the Spoil number also cancels this round’s effect. An Ill-Wished is added to your discard pile for this fight.",
+    "does": "Wind-up: next round the enemy plays Knot in the Hair again. Spoil 10. Reaching the Spoil number also cancels this round’s effect. An Ill-Wished is added to your discard pile for this fight.",
     "playedBy": [
      "enemy/hedgewitch"
     ],
@@ -17015,13 +17015,12 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays In the King’s Name. Spoil 9. The enemy gains 9 Guard.",
+    "does": "Wind-up: next round the enemy plays In the King’s Name. Spoil 11. The enemy gains 9 Guard.",
     "flavour": "One of them can nearly read it.",
     "playedBy": [
      "enemy/bailiffs"
     ],
     "prepares": "In the King’s Name",
-    "alsoATrophy": true,
     "placeholderMotif": "goad"
    }
   },
@@ -17038,6 +17037,7 @@
      "enemy/bailiffs"
     ],
     "comesAfter": "Read the Warrant (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "sunder"
    }
   },
@@ -17114,13 +17114,12 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays Loose. Spoil 10. The enemy gains 4 Guard.",
+    "does": "Wind-up: next round the enemy plays Loose. Spoil 13. The enemy gains 4 Guard.",
     "flavour": "The forest is the lord’s. The bow is his.",
     "playedBy": [
      "enemy/poacher"
     ],
     "prepares": "Loose",
-    "alsoATrophy": true,
     "placeholderMotif": "volley"
    }
   },
@@ -17147,7 +17146,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "If 5 or more members of the band are still standing, the enemy deals 0, and 2 more for each member still standing. If fewer are standing, the enemy is broken and you win the fight.",
+    "does": "If 5 or more members of the band are still standing, the enemy deals 0, and 2 more for each member still standing. If fewer are standing, the enemy breaks.",
     "flavour": "Whoever is next gets sent.",
     "playedBy": [
      "enemy/levy"
@@ -17164,12 +17163,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays Further Off. Spoil 8.",
+    "does": "Wind-up: next round the enemy plays Further Off. Spoil 10.",
     "playedBy": [
      "enemy/relic-thief"
     ],
     "prepares": "Further Off",
-    "alsoATrophy": true,
     "placeholderMotif": "pact"
    }
   },
@@ -17181,11 +17179,12 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "The enemy gains 4 Guard. The third time the enemy plays this card in a fight, the enemy is broken and you win the fight.",
+    "does": "The enemy gains 4 Guard. The third time the enemy plays this card in a fight, the enemy gets away.",
     "playedBy": [
      "enemy/relic-thief"
     ],
     "comesAfter": "A Step Further Off (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "held"
    }
   },
@@ -17263,7 +17262,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays Loose the Bolt. Spoil 12. The enemy gains 3 Guard.",
+    "does": "Wind-up: next round the enemy plays Loose the Bolt. Spoil 15. The enemy gains 3 Guard.",
     "playedBy": [
      "enemy/crossbowmen"
     ],
@@ -17442,13 +17441,12 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Swing. Spoil 12.",
+    "does": "Wind-up: next round the enemy plays The Swing. Spoil 15.",
     "flavour": "He sways.",
     "playedBy": [
      "enemy/drunkknight"
     ],
     "prepares": "The Swing",
-    "alsoATrophy": true,
     "placeholderMotif": "vein"
    }
   },
@@ -17466,6 +17464,7 @@
      "enemy/drunkknight"
     ],
     "comesAfter": "Great Swing (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "hew"
    }
   },
@@ -17494,12 +17493,11 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Lance. Spoil 10. The enemy gains 4 Guard.",
+    "does": "Wind-up: next round the enemy plays The Lance. Spoil 13. The enemy gains 4 Guard.",
     "playedBy": [
      "enemy/hedgeknight"
     ],
     "prepares": "The Lance",
-    "alsoATrophy": true,
     "placeholderMotif": "twin"
    }
   },
@@ -17516,6 +17514,7 @@
      "enemy/hedgeknight"
     ],
     "comesAfter": "Couch the Lance (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "twin"
    }
   },
@@ -17559,12 +17558,11 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays Fire. Spoil 10.",
+    "does": "Wind-up: next round the enemy plays Fire. Spoil 13.",
     "playedBy": [
      "enemy/reavers"
     ],
     "prepares": "Fire",
-    "alsoATrophy": true,
     "placeholderMotif": "lunge"
    }
   },
@@ -17581,6 +17579,7 @@
      "enemy/reavers"
     ],
     "comesAfter": "Put It to the Torch (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "judgement"
    }
   },
@@ -17639,12 +17638,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays So Be It. Spoil 10. The enemy gains 5 Guard.",
+    "does": "Wind-up: next round the enemy plays So Be It. Spoil 13. The enemy gains 5 Guard.",
     "playedBy": [
      "enemy/deacon"
     ],
     "prepares": "So Be It",
-    "alsoATrophy": true,
     "placeholderMotif": "quick"
    }
   },
@@ -17661,6 +17659,7 @@
      "enemy/deacon"
     ],
     "comesAfter": "Verse (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "cleave"
    }
   },
@@ -17819,7 +17818,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Chest Is Opened. Spoil 12.",
+    "does": "Wind-up: next round the enemy plays The Chest Is Opened. Spoil 15.",
     "playedBy": [
      "enemy/captain"
     ],
@@ -17840,6 +17839,7 @@
      "enemy/captain"
     ],
     "comesAfter": "The Pay Chest (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "poison"
    }
   },
@@ -17851,7 +17851,7 @@
    "facts": {
     "type": "trick",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Once in a fight. Pay 6 coin. For the rest of the fight, your attacks deal 3 more damage and you begin each round with 3 Guard.",
     "flavour": "Three kings owe the Free Company. The captain still pays.",
     "playedBy": [
@@ -17903,7 +17903,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays Overhand of the Dead. Spoil 10.",
+    "does": "Wind-up: next round the enemy plays Overhand of the Dead. Spoil 13.",
     "playedBy": [
      "enemy/revenant-knight"
     ],
@@ -17942,7 +17942,6 @@
      "enemy/knocker"
     ],
     "prepares": "It Comes",
-    "alsoATrophy": true,
     "placeholderMotif": "feint"
    }
   },
@@ -17959,6 +17958,7 @@
      "enemy/knocker"
     ],
     "comesAfter": "One Knock (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "cleave"
    }
   },
@@ -17970,12 +17970,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays The Roof. Spoil 12.",
+    "does": "Wind-up: next round the enemy plays The Roof. Spoil 15.",
     "playedBy": [
      "enemy/knocker"
     ],
     "prepares": "The Roof",
-    "alsoATrophy": true,
     "placeholderMotif": "goad"
    }
   },
@@ -17992,6 +17991,7 @@
      "enemy/knocker"
     ],
     "comesAfter": "Three Knocks (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "drain"
    }
   },
@@ -18020,7 +18020,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Horn Is Answered. Spoil 12.",
+    "does": "Wind-up: next round the enemy plays The Horn Is Answered. Spoil 15.",
     "playedBy": [
      "enemy/jarl"
     ],
@@ -18041,6 +18041,7 @@
      "enemy/jarl"
     ],
     "comesAfter": "Horn (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "spoil"
    }
   },
@@ -18067,7 +18068,7 @@
    "facts": {
     "type": "trick",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Once in a fight. Heal 8 Health. Next round you have 2 more Effort and draw 2 more cards.",
     "flavour": "Eleven ships answered it on the river Arn.",
     "playedBy": [
@@ -18117,12 +18118,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays What Was Kept. Spoil 14. The enemy gains 6 Guard.",
+    "does": "Wind-up: next round the enemy plays What Was Kept. Spoil 18. The enemy gains 6 Guard.",
     "playedBy": [
      "enemy/bone-saint"
     ],
     "prepares": "What Was Kept",
-    "alsoATrophy": true,
     "placeholderMotif": "feint"
    }
   },
@@ -18139,6 +18139,7 @@
      "enemy/bone-saint"
     ],
     "comesAfter": "The Reliquary Opens (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "cleave"
    }
   },
@@ -18199,7 +18200,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The King Wakes. Spoil 12.",
+    "does": "Wind-up: next round the enemy plays The King Wakes. Spoil 15.",
     "flavour": "Dust runs off the arms of the chair.",
     "playedBy": [
      "enemy/barrowking"
@@ -18232,7 +18233,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays The Cart Tips. Spoil 8.",
+    "does": "Wind-up: next round the enemy plays The Cart Tips. Spoil 10.",
     "playedBy": [
      "enemy/plaguecart"
     ],
@@ -18297,12 +18298,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays Counted and Gone. Spoil 10.",
+    "does": "Wind-up: next round the enemy plays Counted and Gone. Spoil 13.",
     "playedBy": [
      "enemy/taxfarmer"
     ],
     "prepares": "Counted and Gone",
-    "alsoATrophy": true,
     "placeholderMotif": "held"
    }
   },
@@ -18319,6 +18319,7 @@
      "enemy/taxfarmer"
     ],
     "comesAfter": "Count the Coin (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "lunge"
    }
   },
@@ -18394,13 +18395,12 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Judgement Falls. Spoil 16. The enemy gains 4 Guard.",
+    "does": "Wind-up: next round the enemy plays The Judgement Falls. Spoil 20. The enemy gains 4 Guard.",
     "flavour": "The rules were read out twice, for the benefit of whoever loses.",
     "playedBy": [
      "enemy/trialchampion"
     ],
     "prepares": "The Judgement Falls",
-    "alsoATrophy": true,
     "placeholderMotif": "judgement"
    }
   },
@@ -18417,6 +18417,7 @@
      "enemy/trialchampion"
     ],
     "comesAfter": "The Judgement (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "cleave"
    }
   },
@@ -18478,7 +18479,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays The Black Bolt. Spoil 12.",
+    "does": "Wind-up: next round the enemy plays The Black Bolt. Spoil 15.",
     "flavour": "He needs both hands and one foot for it.",
     "playedBy": [
      "enemy/fletcher"
@@ -18550,6 +18551,7 @@
     "playedBy": [
      "enemy/oathbreaker"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "judgement"
    }
   },
@@ -18561,7 +18563,7 @@
    "facts": {
     "type": "trick",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Once in a fight. Can only be played when the enemy is Open. For the rest of the fight, your attacks deal 3 more damage.",
     "flavour": "Valgar gave it at Meldar, when they asked him for the key.",
     "playedBy": [
@@ -18595,12 +18597,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays Take Alive. Spoil 14. The enemy gains 5 Guard.",
+    "does": "Wind-up: next round the enemy plays Take Alive. Spoil 18. The enemy gains 5 Guard.",
     "playedBy": [
      "enemy/thieftaker"
     ],
     "prepares": "Take Alive",
-    "alsoATrophy": true,
     "placeholderMotif": "quick"
    }
   },
@@ -18617,6 +18618,7 @@
      "enemy/thieftaker"
     ],
     "comesAfter": "Close the Trap (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "strike"
    }
   },
@@ -18645,7 +18647,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Fall. Spoil 16. Reaching the Spoil number also cancels this round’s attack. The enemy gains 3 Guard. Deals 2.",
+    "does": "Wind-up: next round the enemy plays The Fall. Spoil 20. Reaching the Spoil number also cancels this round’s attack. The enemy gains 3 Guard. Deals 2.",
     "playedBy": [
      "enemy/mute"
     ],
@@ -18767,6 +18769,7 @@
     "playedBy": [
      "enemy/palesaint"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "reckoning"
    }
   },
@@ -18778,7 +18781,7 @@
    "facts": {
     "type": "attack",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Deal 6, and 1 more for each 2 Guard the enemy has (up to 12 more).",
     "flavour": "Two abbeys had his body. He got up in one of them.",
     "playedBy": [
@@ -18814,7 +18817,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays Third Lance. Spoil 10. The enemy gains 4 Guard. Deals 12.",
+    "does": "Wind-up: next round the enemy plays Third Lance. Spoil 13. The enemy gains 4 Guard. Deals 12.",
     "flavour": "He has the distance now.",
     "playedBy": [
      "enemy/tourney"
@@ -18838,6 +18841,7 @@
      "enemy/tourney"
     ],
     "comesAfter": "Second Lance (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "hew"
    }
   },
@@ -18849,7 +18853,7 @@
    "facts": {
     "type": "attack",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Deal 12. From round 3 on, deal 22 instead.",
     "flavour": "Ordgar of Ormbrook has unhorsed forty men with his third lance.",
     "playedBy": [
@@ -18921,6 +18925,7 @@
     "playedBy": [
      "enemy/ashenhost"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "hex"
    }
   },
@@ -18948,7 +18953,7 @@
    "facts": {
     "type": "guard",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Gain 0 Guard, and 5 more for each Burden in your hand (up to 25 more).",
     "flavour": "Three hundred went down there from the fire.",
     "playedBy": [
@@ -19048,7 +19053,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, the common stock",
-    "does": "Wind-up: next round the enemy plays The Heave Lands. Spoil 18.",
+    "does": "Wind-up: next round the enemy plays The Heave Lands. Spoil 23.",
     "playedBy": [
      "enemy/fenthing"
     ],
@@ -19086,6 +19091,7 @@
     "playedBy": [
      "enemy/lastlord"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "cleave"
    }
   },
@@ -19102,6 +19108,7 @@
     "playedBy": [
      "enemy/lastlord"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "wind"
    }
   },
@@ -19113,7 +19120,7 @@
    "facts": {
     "type": "trick",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Needs 1 Nerve. Lose 1 Nerve and gain 2 Effort. The enemy deals 5 less damage this round.",
     "flavour": "Earl Waltheof has nine men and a county of ash, and they still salute.",
     "playedBy": [
@@ -19131,7 +19138,7 @@
    "facts": {
     "type": "trick",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Once in a fight. For the rest of the fight, the first attack card you play each round costs 1 Effort less.",
     "flavour": "Nobody had carried it for thirty years, until it went up at Iron Ring in the spring.",
     "playedBy": [
@@ -19183,7 +19190,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Hymn Below. Spoil 18. This is a counted card, which makes Brimstone and Chant stronger.",
+    "does": "Wind-up: next round the enemy plays The Hymn Below. Spoil 23. This is a counted card, which makes Brimstone and Chant stronger.",
     "playedBy": [
      "enemy/choirbelow"
     ],
@@ -19234,12 +19241,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Sand Runs. Spoil 15. The enemy gains 6 Guard.",
+    "does": "Wind-up: next round the enemy plays The Sand Runs. Spoil 19. The enemy gains 6 Guard.",
     "playedBy": [
      "enemy/palerider"
     ],
     "prepares": "The Sand Runs",
-    "alsoATrophy": true,
     "placeholderMotif": "snare"
    }
   },
@@ -19256,6 +19262,7 @@
      "enemy/palerider"
     ],
     "comesAfter": "The Glass (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "curse"
    }
   },
@@ -19271,6 +19278,7 @@
     "playedBy": [
      "enemy/weepingsaint"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "eye"
    }
   },
@@ -19299,7 +19307,7 @@
    "facts": {
     "type": "guard",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Gain 8 Guard. This round you cannot lose more than 8 Health.",
     "flavour": "Sold by the phial at Saint Ysmere’s.",
     "playedBy": [
@@ -19367,7 +19375,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "From round 8 on, the enemy is broken when this card takes effect, and you win the fight. Before round 8, this card does nothing.",
+    "does": "From round 8 on, the enemy gets away when this card takes effect. Before round 8, this card does nothing.",
     "flavour": "They have gone by.",
     "playedBy": [
      "enemy/pilgrimage"
@@ -19415,7 +19423,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Wind-up: next round the enemy plays The Swing They Paid For. Spoil 10. The enemy gains 4 Guard.",
+    "does": "Wind-up: next round the enemy plays The Swing They Paid For. Spoil 13. The enemy gains 4 Guard.",
     "playedBy": [
      "enemy/champion"
     ],
@@ -19466,13 +19474,12 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays Collected. Spoil 12. The enemy takes 6 coin from you.",
+    "does": "Wind-up: next round the enemy plays Collected. Spoil 15. The enemy takes 6 coin from you.",
     "flavour": "The paper was made out before you came.",
     "playedBy": [
      "enemy/creditor"
     ],
     "prepares": "Collected",
-    "alsoATrophy": true,
     "placeholderMotif": "snare"
    }
   },
@@ -19490,6 +19497,7 @@
      "enemy/creditor"
     ],
     "comesAfter": "Foreclose (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "cleave"
    }
   },
@@ -19501,7 +19509,7 @@
    "facts": {
     "type": "guard",
     "school": "Enemies, signatures of the bosses",
-    "does": "Wind-up: next round the enemy plays The Fall of the Axe. Spoil 14. The enemy gains 4 Guard.",
+    "does": "Wind-up: next round the enemy plays The Fall of the Axe. Spoil 18. The enemy gains 4 Guard.",
     "flavour": "He takes his time over it.",
     "playedBy": [
      "enemy/headsman"
@@ -19575,6 +19583,7 @@
     "playedBy": [
      "enemy/finder"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "vein"
    }
   },
@@ -19586,7 +19595,7 @@
    "facts": {
     "type": "attack",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Deal 6. The enemy gains 2 Hex and 4 Fear.",
     "flavour": "Oslac carries his own iron, and the parish pays for the coals.",
     "playedBy": [
@@ -19750,7 +19759,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, the common stock",
-    "does": "From round 7 on, the enemy is broken when this card takes effect, and you win the fight. Before round 7, this card does nothing.",
+    "does": "From round 7 on, the enemy gets away when this card takes effect. Before round 7, this card does nothing.",
     "playedBy": [
      "enemy/inquisitor"
     ],
@@ -19896,12 +19905,11 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays Till Death. Spoil 14.",
+    "does": "Wind-up: next round the enemy plays Till Death. Spoil 18.",
     "playedBy": [
      "enemy/grave-bride"
     ],
     "prepares": "Till Death",
-    "alsoATrophy": true,
     "placeholderMotif": "torch"
    }
   },
@@ -19918,6 +19926,7 @@
      "enemy/grave-bride"
     ],
     "comesAfter": "The Vow (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "bleed"
    }
   },
@@ -20274,6 +20283,7 @@
     "playedBy": [
      "enemy/wulfrun"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "sunder"
    }
   },
@@ -20316,7 +20326,7 @@
    "facts": {
     "type": "attack",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Deal 18, and 4 more for each round gone by (up to 24 more).",
     "flavour": "The wall takes one for every man. This one was yours.",
     "playedBy": [
@@ -20547,7 +20557,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Deals 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that broke in this run counts as 1 fewer.",
+    "does": "Deals 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that got away or that you let go in this run counts as 1 fewer.",
     "flavour": "He has said the name every night since.",
     "playedBy": [
      "enemy/kinsman"
@@ -20649,7 +20659,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "The enemy gains 6 Guard. The third time the enemy plays this card in a fight, the enemy is broken and you win the fight.",
+    "does": "The enemy gains 6 Guard. The third time the enemy plays this card in a fight, the enemy gets away.",
     "flavour": "Unclean. He says it for your sake.",
     "playedBy": [
      "enemy/leper"
@@ -20896,7 +20906,7 @@
    "facts": {
     "type": "guard",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays By the Count: Two. Spoil 10. The enemy gains 8 Guard. Deals 4.",
+    "does": "Wind-up: next round the enemy plays By the Count: Two. Spoil 13. The enemy gains 8 Guard. Deals 4.",
     "flavour": "Halberds up. Nobody looks at you yet.",
     "playedBy": [
      "enemy/halberdiers"
@@ -20913,7 +20923,7 @@
    "facts": {
     "type": "attack",
     "school": "Enemies, signatures of the gatekeepers",
-    "does": "Wind-up: next round the enemy plays By the Count: Three. Spoil 12. Deals 10.",
+    "does": "Wind-up: next round the enemy plays By the Count: Three. Spoil 15. Deals 10.",
     "flavour": "The hooks come down together, and pull.",
     "playedBy": [
      "enemy/halberdiers"
@@ -21227,7 +21237,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
-    "does": "Reads you. Wind-up: next round the enemy plays The Old Trade. The enemy gains 6 Guard. If you do not attack this round, the enemy is broken and you win the fight.",
+    "does": "Reads you. Wind-up: next round the enemy plays The Old Trade. The enemy gains 6 Guard. If you do not attack this round, the fight ends as if you had let the enemy go.",
     "flavour": "His own barley, the first of it. He holds it out with the wrong hand.",
     "playedBy": [
      "enemy/ploughcaptain"
@@ -21351,6 +21361,7 @@
      "enemy/stonebull"
     ],
     "comesAfter": "Paws the Ground (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "vein"
    }
   },
@@ -21377,7 +21388,7 @@
    "facts": {
     "type": "attack",
     "rarity": 1,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Deal 13. If the enemy does not attack this round, deal 20 instead.",
     "flavour": "The rope is still on one horn.",
     "playedBy": [
@@ -21401,6 +21412,7 @@
      "enemy/wychelm"
     ],
     "prepares": "Roots Under the Road",
+    "alsoATrophy": true,
     "placeholderMotif": "cleave"
    }
   },
@@ -21442,7 +21454,7 @@
    "facts": {
     "type": "guard",
     "rarity": 2,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Gain 7 Guard. Your Guard is not removed when the next round begins.",
     "flavour": "Coffin wood. It has waited for somebody before.",
     "playedBy": [
@@ -21466,6 +21478,7 @@
      "enemy/hildeth"
     ],
     "prepares": "What the Sisters Are Owed",
+    "alsoATrophy": true,
     "placeholderMotif": "bones"
    }
   },
@@ -21523,7 +21536,7 @@
    "facts": {
     "type": "rite",
     "rarity": 2,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Each round: gain 2 Guard. Released: nothing happens. Ripe after 2 rounds: deal 24 damage.",
     "flavour": "They kept a place open. Hildeth was to fill it.",
     "playedBy": [
@@ -21595,6 +21608,7 @@
      "enemy/yearking"
     ],
     "comesAfter": "High Summer (the round before)",
+    "alsoATrophy": true,
     "placeholderMotif": "vein"
    }
   },
@@ -21611,6 +21625,7 @@
     "playedBy": [
      "enemy/yearking"
     ],
+    "alsoATrophy": true,
     "placeholderMotif": "eye"
    }
   },
@@ -21622,7 +21637,7 @@
    "facts": {
     "type": "attack",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Deal 16. If the enemy is at half Health or less, deal 28 instead.",
     "flavour": "Whoever cuts it is king next. Nobody hurries.",
     "playedBy": [
@@ -21640,7 +21655,7 @@
    "facts": {
     "type": "guard",
     "rarity": 3,
-    "school": "Trophies with a name of their own",
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
     "does": "Gain 8 Guard. Heal 3 Health.",
     "flavour": "It comes round again. That is all anybody promised.",
     "playedBy": [

@@ -19,6 +19,8 @@ for (const f of ['realms.js', 'ui/realms-view.js', 'ui/realms-view.css']) copy(p
 for (const f of ['deaths.js', 'ui/deaths-view.js', 'ui/deaths-view.css']) copy(path.join(here, f), f);   // THE DEATHS (added line): rulers and lords who die without you (their data is in data/game.js)
 for (const f of ['work.js', 'ui/work-view.js', 'ui/work-view.css']) copy(path.join(here, f), f);   // THE WORK (added line): followers with work, and work in camp (their data is in data/game.js)
 for (const f of ['ledger.js', 'data/ledger.js', 'ui/ledger-view.js', 'ui/ledger-view.css', 'img/chart/chart-ground.webp', 'img/chart/chart-marks.webp']) copy(path.join(here, f), f);   // THE LEDGER (added line): the book, and the two pictures of its chart
+for (const f of ['ui/anims.js', 'ui/anims.css']) copy(path.join(here, f), f);   // ANIMATIONS (added line): the list of all fight animations
+for (const f of ['ui/signs.js', 'ui/place-view.js', 'ui/place-view.css']) copy(path.join(here, f), f);   // THE PLACE (added line): the screen of a place and its large signs
 // the map: the generator's dealer, what each site holds, the baked continent, and the painter
 const noMap = []; for (const f of ['world.js', 'land.js', 'data/world-map.js', 'ui/map-roads.js', 'ui/map-view.js', 'ui/map-view.css']) { if (fs.existsSync(path.join(here, f))) copy(path.join(here, f), f); else noMap.push(f); }
 if (noMap.length) throw new Error('Not there, and the game needs it: ' + noMap.join(', ') + (noMap.includes('data/world-map.js') ? '. Bake the map with node play/game/make-world.js <seed>.' : '.'));

@@ -71,22 +71,22 @@ function foes(api) { const { cards, foes } = api;
     habit: 'A band of 4 with a shared Health bar. The bites give you Bleed, and Giving Tongue strikes twice as often if you have any.',
     twist: 'Bleed that you got in one round is gone after a few if nothing adds to it. Keep Guard up in the round before Giving Tongue.',
     plays: 'The enemies play 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemies go over to a harder order. The enemies break at 9 Health or less.',
-    body: [42, 7], breakAt: 9, yields: YIELD, schools: { draws: ['bleed'], punishes: ['quick'] }, teaches: 'What Bleed is for, from the wrong end of it.',
+    body: [46, 8], breakAt: 20, yields: YIELD, schools: { draws: ['bleed'], punishes: ['quick'] }, teaches: 'What Bleed is for, from the wrong end of it.',
     scaling: 'Health 42, and 7 more a level. Every bite 1 stronger a level.', spoils: { slain: 'His pay, half of it already spent on meat.', broken: 'He calls the dogs off, and pays to keep them.' },
     end: { slain: 'Madoss is dead. The dogs lie down beside him and will not be moved.', broke: 'Madoss whistles. The dogs go with him, and look back once.' } });
   hunter('h-bastane', 'worthalive', { name: 'Bastane the Reasonable', fig: 'duelist', plain: 'lunge',
     line: 'He has brought in forty, and quarrelled with none of them.',
     habit: 'The enemy fights with a long blade and a net. While you have more than half your Health, Worth More Alive is his heaviest attack. Below that, it adds 2 Irons to your deck in its place.',
     twist: 'Below half your Health the blows grow lighter, and your own attacks grow weaker with every Irons. Win the fight before you get there, or play the Irons away.',
-    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. The enemy breaks at 9 Health or less.',
-    body: [40, 6], breakAt: 9, yields: YIELD, schools: { draws: ['counter'], punishes: ['heavy'] }, teaches: 'That somebody may want you alive, and that it is no comfort.',
+    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. Once broken, the enemy plays weak cards, seldom gets away, and gives you more if you let it go.',
+    body: [44, 7], breakAt: 19, yields: YIELD, schools: { draws: ['counter'], punishes: ['heavy'] }, teaches: 'That somebody may want you alive, and that it is no comfort.',
     scaling: 'Health 40, and 6 more a level. Every blow 1 heavier a level.', spoils: { slain: 'What he was paid in advance.', broken: 'He pays you what you would have been worth, less costs.' },
     end: { slain: 'Bastane is dead. The warrant in his coat has your nose right and nothing else.', broke: 'Bastane puts up his blade. There are easier people, he says.' } });
   hunter('h-raedwulf', 'secondpass', { name: 'Marshal Raedwulf', stage: 3, fig: 'castellan', plain: 'strike',
     line: 'Marshal to a lord who is dead. Nobody has told him to stop.',
     habit: 'The enemy fights from the saddle. The Second Pass strikes twice if none of your cards gave you Guard in that round.',
     twist: 'In a round with The Second Pass, play at least 1 card that gives Guard. The smallest one is enough.',
-    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. The enemy breaks at 7 Health or less.',
+    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. Once broken, the enemy makes a last stand and never gets away.',
     body: [44, 7], breakAt: 7, yields: YIELD, schools: { draws: ['heavy'], punishes: ['quick'] }, teaches: 'To set your feet before you swing.',
     scaling: 'Health 44, and 7 more a level. Every blow 1 heavier a level.', spoils: { slain: 'His lord’s last pay, never counted.', broken: 'He gives you the purse his lord gave him.' },
     end: { slain: 'Marshal Raedwulf is dead. The horse stands where he fell off it.', broke: 'Raedwulf salutes the empty air beside you, and rides home.' } });
@@ -94,8 +94,8 @@ function foes(api) { const { cards, foes } = api;
     line: 'She buys a cup at every inn, and lets people talk. They always do.',
     habit: 'The enemy takes your Nerve with I Asked About You. Once you have none left, the same card deals a heavy blow.',
     twist: 'Your Nerve is your shield here. Do not spend the last of it, or spend it all at once and end the fight.',
-    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. The enemy breaks at 8 Health or less.',
-    body: [40, 6], breakAt: 8, yields: YIELD, schools: { draws: ['foul'], punishes: ['nerve'] }, teaches: 'What it costs to have been seen.',
+    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. Once broken, the enemy plays weak cards, seldom gets away, and gives you more if you let it go.',
+    body: [44, 7], breakAt: 19, yields: YIELD, schools: { draws: ['foul'], punishes: ['nerve'] }, teaches: 'What it costs to have been seen.',
     scaling: 'Health 40, and 6 more a level. Every blow 1 heavier a level.', spoils: { slain: 'A purse of small coin, all of it meant for barkeepers.', broken: 'She pays you to forget her face. You had not seen it.' },
     end: { slain: 'Tervesse is dead. The notebook has eleven pages on you. They are fair.', broke: 'Tervesse shuts the notebook and is gone among the people.' } });
   hunter('h-household', 'ateathistable', { name: 'The Dead Lord’s Household', plural: true, stage: 3, fig: 'man-at-arms', plain: 'e_allatonce', band: 5,
@@ -110,8 +110,8 @@ function foes(api) { const { cards, foes } = api;
     line: 'He has your word here, in writing, with the date.',
     habit: 'The enemy counts what you hold back. What You Kept Back deals 3 more damage for each card left in your hand when the round ends. He also takes coin, and adds Debts to your deck for this fight.',
     twist: 'In a round with What You Kept Back, play your hand empty, cheap cards first. Hold cards in another round.',
-    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. The enemy breaks at 9 Health or less.',
-    body: [42, 7], breakAt: 9, yields: YIELD, schools: { draws: ['tempo'], punishes: ['nerve'] }, teaches: 'To empty your hand.',
+    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. Once broken, the enemy plays weak cards, seldom gets away, and gives you more if you let it go.',
+    body: [46, 8], breakAt: 20, yields: YIELD, schools: { draws: ['tempo'], punishes: ['nerve'] }, teaches: 'To empty your hand.',
     scaling: 'Health 42, and 7 more a level. Every blow 1 heavier a level.', spoils: { slain: 'The strongbox. It holds other people’s promises, and a little coin.', broken: 'He writes the debt off, and initials it.' },
     end: { slain: 'Ulden is dead. The page with your name on it is blotted now.', broke: 'Ulden strikes a line through your name, very straight, and goes.' } });
   hunter('h-uthe', 'leftitopen', { name: 'Uthe Cold-Hand', stage: 3, fig: 'barrow-wight', plain: 'e_chill', natures: ['dead'],
@@ -126,7 +126,7 @@ function foes(api) { const { cards, foes } = api;
     line: 'He has walked after eleven sinners. Nine came back with him.',
     habit: 'The enemy heals himself with Prayer, and holds out The Other Cheek. If you attack in that round, he strikes through your Guard. If you do not, he loses 6 Health.',
     twist: 'In a round with The Other Cheek, do not attack. Gain Guard, draw cards, or lay a curse, and he pays for it himself.',
-    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. The enemy breaks at 8 Health or less.',
+    plays: 'The enemy plays 2 cards each round, and 3 in some. The rounds come in a fixed order. At half Health or less the enemy goes over to a harder order. Once broken, the enemy makes a last stand and never gets away.',
     body: [48, 8], breakAt: 8, yields: YIELD, schools: { draws: ['faith'], punishes: ['quick'] }, teaches: 'To do nothing, once, on purpose.',
     scaling: 'Health 48, and 8 more a level. Every blow 1 heavier a level.', spoils: { slain: 'A begging bowl with four coins in it. And a hard look from the next priest.', broken: 'He empties the alms bowl into your hands, and blesses you for it.' },
     end: { slain: 'Cynewulf the Barefoot is dead. His feet are the cleanest thing about him.', broke: 'Cynewulf kneels, gets up, and walks back the way he came.' } });
@@ -161,7 +161,7 @@ function voices(api) { const { FOES } = api, L = (id, o) => { FOES[id] = Object.
     dies: ['It was a good price, too. Round.', 'I was going to stop after you. One always says that.'], wins: ['Gently with that one. That one is money.', 'Put a blanket on it. It is a long road.'] });
   L('h-raedwulf', { start: ['You killed my lord. I have the honour to return it.', 'Set your feet. I shall only say it once.'],
     hurt: ['Steady. Steady, girl.', 'He taught me that parry. He was slow with it too.'], blow: ['And round again.', 'That is for the hall.'],
-    low: ['Ask for a priest. There is time for that.', 'Get up. I do not ride down the kneeling.'], breaks: ['My lord is dead. I see it now.'],
+    low: ['Ask for a priest. There is time for that.', 'Get up. I do not ride down the kneeling.'], breaks: ['My lord is dead. Then there is nowhere to ride to.'],
     dies: ['Open the gate. I bring word.', 'See that the horse is walked.'], wins: ['Reported and done, my lord.', 'Nobody will hear of it. There is nobody left to tell.'] });
   L('h-tervesse', { start: ['You drink with your left hand. Everybody remembered that.', 'Do sit down. No? They said you would not.'],
     hurt: ['Nobody mentioned that you could do that.', 'I shall have to write that in.'], blow: ['You always step back. The girl at the inn told me.', 'Under the scar. It never did close well.'],
@@ -181,7 +181,7 @@ function voices(api) { const { FOES } = api, L = (id, o) => { FOES[id] = Object.
     dies: ['Close it.', '*He folds his hands himself.*'], wins: ['*He takes you by the ankle, and walks back.*', 'Warm. For a while.'] });
   L('h-cynewulf', { start: ['Peace. I have walked a long way to say that.', 'Put it back, or put it down. I am in no hurry.'],
     hurt: ['Yes. I had that coming, and so had you.', 'Again, if it helps you.'], blow: ['That was not anger. I gave that up.', 'It weighs more than it looks, a sin.'],
-    low: ['Kneel now. You are halfway there.', 'I will walk slowly. We have the whole way back.'], breaks: ['Then carry it yourself. I shall pray for your back.'],
+    low: ['Kneel now. You are halfway there.', 'I will walk slowly. We have the whole way back.'], breaks: ['I have walked far enough. Here, then.'],
     dies: ['Mind the thorns, going home.', 'Oh. It is not far at all.'], wins: ['Up. Lean on me. There is a door they will open.', 'Buried where it happened. Barefoot, as is fitting.'] });
 }
 

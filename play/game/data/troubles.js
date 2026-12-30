@@ -117,8 +117,6 @@ const AGAIN = {
     sergeant: ['I do not forget a face that saw my back.'],
     tollmen: ['The toll has gone up. You know why.'],
     reavers: ['The sea gave us back. It does that with what it cannot keep down.'],
-    pitfighter: ['Nobody paid to see me run. They will pay for this.'],
-    thresher: ['The field is still not cut. Neither are you.'],
     champion: ['The crowd saw me leave. I have not eaten well since.'],
     fletcher: ['I kept one shaft back for you. I have been fletching it since.'],
     plaguecart: ['The cart is fuller now. There is still room.'],
