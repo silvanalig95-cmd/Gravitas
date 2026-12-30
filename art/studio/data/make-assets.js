@@ -57,6 +57,9 @@ if (DATA.realms) { const R6 = DATA.realms, RL = require('../../../play/game/data
 for (const [r, x] of Object.entries((DATA.deaths || {}).RULERS || {})) { const RL = require('../../../play/game/data/ledger.js').REALMS.find(q => q.id === +r); for (const N of [x.next, x.other].filter(Boolean)) add('figure', N.pic, 'person', 'deaths', N.name, { line: N.line, realm: RL.name, is: N.what, follows: x.who, rule: x.rule.name, standIn: 'figure/' + N.stand }); }
 // ---- the events ----
 for (const e of Object.values(DATA.events)) add('event', e.id, 'scene', 'events', e.name, { line: e.line, text: e.text, who: e.who ? 'figure/' + e.who : undefined, fits: e.fits, choices: (e.options || []).map(o => o.label) });
+// ==== EXPANSION 3O begin: a picture for each Ordeal (play/game/data/stories/). The panel shows it small, or does without ====
+for (const X of Object.values(DATA.stories || {})) if (X.art) add('event', X.art.split('|')[0], 'scene', 'ordeals', X.title, { asks: X.asks, first: X.steps[X.first].goal });
+// ==== EXPANSION 3O end ====
 // ---- the kinds of sites on the map (the signs of ui/map-view.js), and the full screens ----
 const SITES = { village: ['A village', 'A few roofs and a well.'], town: ['A town', 'A market, an inn, and people who talk.'], city: ['A city', 'Walls, guilds, and everything for sale.'], healer: ['A healer', 'Health is restored here, at a price.'], rest: ['A place to rest', 'A roof and a fire.'],
   smith: ['A smith', 'Gear is made and mended here.'], trader: ['A trader', 'Wares are bought and sold here.'], trainer: ['A trainer', 'Cards are taught and bettered here.'], shrine: ['A shrine', 'A holy place by the way.'], cache: ['A cache', 'Something was left here.'], bridge: ['A bridge', 'The river is crossed here by a bridge.'],

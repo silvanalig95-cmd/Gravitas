@@ -1287,6 +1287,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 // =====================================================================================================================================================
 { const OR = typeof module !== 'undefined' && module.exports ? require('./orders.js') : root.Orders;
   if (OR) { const o = OR.attach({ worldOf, daysOf: (S, e) => daysOf(S, e), know: (S, id) => know(S, id), idleNow, heldSeat, travel }, api); travel = o.travel; Object.assign(api, { travel }, o.api); } }
+// ==== EXPANSION 3O begin ====
+// THE ORDEAL. What a character lives through: one story at a time, from the first day of a run until death (design/world/living/DRIVES.md).
+// The rules are in ordeal.js, the stories in data/stories/, one file for each. Here the run hands over what those rules read, and takes back the functions they wrap.
+// A run without S.map.ordeal (Run.ordealOn makes it) plays as it did, and so does the game without ordeal.js or without a story.
+{ const OD = typeof module !== 'undefined' && module.exports ? require('./ordeal.js') : root.Ordeal;
+  if (OD) { const o = OD.attach({ D, Fight, LIVING, worldOf, wayBetween, reckon, levelNow, room, lack, learn, refresh, push, won, idleNow, apply: (S, fx, out) => apply(S, fx, out), advance, travel, daysOf, camp, meet, next, openFight, termsFor, fightOver, sight: api.sight }, api);
+    advance = o.advance; travel = o.travel; daysOf = o.daysOf; camp = o.camp; meet = o.meet; next = o.next; openFight = o.openFight; termsFor = o.termsFor; fightOver = o.fightOver;
+    const new0 = newRun; newRun = function (seed, hero, q) { const S = new0(seed, hero, q); if (q && q.ordeal) api.ordealOn(S, q.ordeal === true ? {} : q.ordeal); return S; };
+    Object.assign(api, { newRun, advance, travel, daysOf, camp, next, sight: o.sight }, o.api); } }   // the end of a fight stays fightDone (above), which calls the one that is laid over here
+// ==== EXPANSION 3O end ====
 // =====================================================================================================================================================
 // THE LEDGER (added block). What the traveller learned, where and when: S.map.log, and the six leaves that are read from it.
 // The rules are in ledger.js, what anybody knows at the start in data/ledger.js. Here the run hands over what those rules read, and lets them write down what

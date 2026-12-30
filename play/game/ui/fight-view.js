@@ -761,7 +761,7 @@ function mount(el, S, opts) {
   const SAY = { widths: [300, 250, 210, 176, 148], step: 8, least: 4000, each: 60, most: 8500 };   // ms a line stands: `each` for a letter
   function voiceBox() { const F = S.fight, n = VOICE.on && F.voice && F.voice.now, top = st.over === 'end'; if (!n || !L || st.vgone === n) { if (st.vox) { vox.innerHTML = ''; st.vox = ''; } return; }
     // over a sheet the last word stands as long as the sheet does; else it goes by itself, counted from the moment it can be read
-    if (!top && !st.busy && st.vfor !== n) { st.vfor = n; clearTimeout(st.vtime); st.vtime = setTimeout(() => { const d = vox.firstChild; st.vgone = n; if (d && d.classList) d.classList.add('gone'); setTimeout(() => { if (st.vgone === n && S.fight.voice && S.fight.voice.now === n) { vox.innerHTML = ''; st.vox = ''; } }, 700); }, clamp(1500 + SAY.each * n.text.length, SAY.least, SAY.most)); }
+    if (!top && !st.busy && st.vfor !== n) { st.vfor = n; clearTimeout(st.vtime); st.vtime = setTimeout(() => { const d = vox.firstChild; st.vgone = n; if (d && d.classList) d.classList.add('gone'); setTimeout(() => { if (st.vgone === n && S.fight && S.fight.voice && S.fight.voice.now === n) { vox.innerHTML = ''; st.vox = ''; } }, 700); }, clamp(1500 + SAY.each * n.text.length, SAY.least, SAY.most)); }
     const me = n.who === 'me', fig = L[n.who], none = !!(V && V.noFoe), R = foeRow(none), Ah = none ? null : foreGeo(R), sheet = top ? over.querySelector('.kit-sheet') : null, plates = me ? q('.gv-plates') : null;
     const key = [n.who, n.text, top, L.W, L.H, R.left, R.right, R.tail, R.fs, Ah && Ah.x, Ah && Ah.w, plates && plates.childElementCount, main.querySelectorAll('.gv-sum *').length].join('|'); vox.classList.toggle('top', top); if (key === st.vox) return; st.vox = key;
     const sound = /^\*.*\*$/.test(n.text), text = sound ? n.text.slice(1, -1) : '“' + n.text + '”', put = w => { vox.innerHTML = `<div class="gv-voice ${n.who}${sound ? ' snd' : ''}" style="max-width:${w}px">${K.esc(text)}</div>`; return vox.firstChild; };
@@ -858,11 +858,12 @@ function mount(el, S, opts) {
   function refuse(uid) { const slot = slotOf(uid); if (!slot || !slot.querySelector('.tag.why')) return; slot.classList.remove('no'); void slot.offsetWidth; slot.classList.add('no'); st.timers.push(setTimeout(() => { if (slot.isConnected) slot.classList.remove('no'); }, 2300)); }
   function landSpot() { const R = foeRow(V.noFoe), s = L.fs; if (L.lay === 'c') { const n = Math.max(1, st.played.length), T = tableGeo(n); return { x: T.xs[n - 1], y: L.cards.top + T.y + 20, s: T.s, table: true }; }
     return { x: Math.round(clamp(R.left - CW * s - 36, L.zone.l, L.XC - CW * s / 2)), y: L.cards.top + 14, s }; }
-  function playCard(uid) { const F = S.fight; if (st.busy || F.done || st.over || st.paused) return; const c = F.hand.find(k => k.uid === uid); if (!c) return;
-    if (F.ask) { if (!mayPick(uid)) return; const i = st.sel.indexOf(uid); if (i >= 0) st.sel.splice(i, 1); else { if (st.sel.length >= F.ask.n) st.sel.shift(); st.sel.push(uid); } qa('.slot').forEach(n => n.classList.toggle('sel', st.sel.includes(+n.dataset.uid))); swap('.gv-ask', askHtml()); return; }
-    const slot = slotOf(uid); if (X.refusal(S, c)) return refuse(uid);
-    const Kd = X.def(c), cost = X.cost(S, c), cw = slot && slot.firstElementChild, r0 = cw ? rect(cw) : null, V0 = snap(), cut0 = F.turn.cut || 0, ncut0 = F.nx.cut || 0, shown0 = foeNow(), hid = hidden();
-    wouldOff(); X.play(S, uid); const ev = S.fight.ev.slice(), lit = S.fight.litany; st.played.push({ id: c.id, up: c.up }); note(ev);
+  // pal: { i, c, slot }, a card of the one who walks with you (F.friend): it begins at their plate, costs no Effort, and goes back to them
+  function playCard(uid, pal) { const F = S.fight; if (st.busy || F.done || st.over || st.paused) return; const c = pal ? pal.c : F.hand.find(k => k.uid === uid); if (!c) return;
+    if (F.ask) { if (pal) return; if (!mayPick(uid)) return; const i = st.sel.indexOf(uid); if (i >= 0) st.sel.splice(i, 1); else { if (st.sel.length >= F.ask.n) st.sel.shift(); st.sel.push(uid); } qa('.slot').forEach(n => n.classList.toggle('sel', st.sel.includes(+n.dataset.uid))); swap('.gv-ask', askHtml()); return; }
+    const slot = pal ? pal.slot : slotOf(uid); if (!pal && X.refusal(S, c)) return refuse(uid);
+    const Kd = X.def(c), cost = pal ? 0 : X.cost(S, c), cw = slot && slot.firstElementChild, r0 = cw ? rect(cw) : null, V0 = snap(), cut0 = F.turn.cut || 0, ncut0 = F.nx.cut || 0, shown0 = foeNow(), hid = hidden();
+    wouldOff(); if (pal) X.friendPlay(S, pal.i); else X.play(S, uid); const ev = S.fight.ev.slice(), lit = S.fight.litany; st.played.push({ id: c.id, up: c.up }); note(ev);
     if (!S.fight.done) { const T = S.fight.turn, N = S.fight.nx; if ((T.cut || 0) > cut0) st.cuts.push({ name: Kd.name, n: T.cut - cut0 }); if ((N.cut || 0) > ncut0) st.cutsNext.push({ name: Kd.name, n: N.cut - ncut0 }); }
     if (st.fast || !cw) return render();
     hear({ t: 'play' }); flow(async R => { V = V0; V.me.effort = Math.max(0, V.me.effort - cost); V.hand = V.hand.filter(u => u !== uid); swap('.gv-effort', effortHtml());
@@ -877,7 +878,7 @@ function mount(el, S, opts) {
       for (const e of mine) { if (e.t === 'play') continue; if (e.t === 'end') { ended = e.how; break; } await step(e, c2); }
       updSide('me'); updSide('foe'); await R.wait(c2.drew ? 100 : 50);
       // and it goes: to the discard pile, or out of the fight
-      const out = X.has(Kd, 'once') || X.has(Kd, 'used');
+      const out = pal || X.has(Kd, 'once') || X.has(Kd, 'used'); if (pal) swapPlates(false);
       if (out) { await R.run(g, [{ transform: tf(land), opacity: 1 }, { transform: tf({ x: land.x, y: land.y - 34, s: land.s }), opacity: 0 }], { duration: 210, easing: 'ease-in' }); }
       else if (ended || R.skip) g.remove();
       else if (land.table) { g.remove(); swap('.gv-foecards', foeCardsHtml(V.noFoe)); }   // on the table the card stays where it landed, until the round ends
@@ -1016,7 +1017,7 @@ function mount(el, S, opts) {
   const fieldOf = () => { try { return X.field ? X.field(S) : null; } catch (e) { return null; } };
   const sayFx = t => K.rich(String(t || ''), { tips: false }), fieldDef = k => X.def({ id: k.id, up: k.up });
   const plateGeo = Lg => { const x = Math.round(Math.max(Lg.me.x + Lg.me.w, Lg.me.field.x + Lg.me.field.w)) + 14, w = Lg.W < 1700 ? 262 : 286; return { x, y: Lg.cards.top, w, h: Lg.sum.y - 12 - Lg.cards.top }; };
-  { const layout0 = layout; layout = function () { const Lg = layout0(), Fd = fieldOf(); Lg.plates = null; if (Fd && (Fd.rite || Fd.ally)) { Lg.plates = plateGeo(Lg); Lg.cards.limit = Math.max(Lg.cards.limit, Lg.plates.x + Lg.plates.w + 14); } return Lg; }; }
+  { const layout0 = layout; layout = function () { const Lg = layout0(), Fd = fieldOf(); Lg.plates = null; if (Fd && (Fd.rite || Fd.ally || S.fight.friend)) { Lg.plates = plateGeo(Lg); Lg.cards.limit = Math.max(Lg.cards.limit, Lg.plates.x + Lg.plates.w + 14); } return Lg; }; }
   const plateRow = (k, t, cls) => t ? `<div class="row${cls ? ' ' + cls : ''}"><span class="t-label k">${k}</span><span class="v">${sayFx(t)}</span></div>` : '';
   // live: the plates stand as the round stands, with what the round would do to them. While something plays they are drawn without that.
   function ritePlate(Fd, live) { const F = S.fight, R = Fd.rite, Kd = fieldDef(R), says = Kd.says || {}, P = live && !hidden() ? st.P : null, fate = P && P.field ? P.field.rite : null, idle = !!F.done || !!F.ask;
@@ -1034,7 +1035,12 @@ function mount(el, S, opts) {
     const hp = `<span class="hp"${K.tip({ h: 'Your Ally’s Health', i: 'body', k: `${A.body} of ${A.max}`, t: ['Damage of the enemy’s attacks that your Guard does not block is taken from this Health before yours.', lose ? (falls ? 'If the round ended now, your Ally would fall.' : `If the round ended now, your Ally would lose ${lose} Health.`) : null] })}>${K.icon('body')}<span class="bnum">${A.body} / ${A.max}</span>${lose ? `<small class="lose">${falls ? 'falls' : num('−' + lose)}</small>` : ''}</span>`;
     return `<div class="gv-ally law${falls ? ' breaking' : ''}"><i class="pic" data-of="${A.id}"></i><div class="head"><span class="t-label what"${K.tip('ally')}>${K.icon('ally')}Your Ally</span>${hp}</div>
       <div class="t-name${Kd.name.length > 18 ? ' long' : ''}"${K.tip({ card: A.id, up: !!A.up })}>${K.esc(Kd.name)}</div>${K.bar(A.body, A.max, { me: 1, lose })}${plateRow('Each round', Fd.rite && says.eachRite ? says.eachRite : says.each)}${says.also ? `<div class="row also"><span class="v">${sayFx(says.also)}.</span></div>` : ''}</div>`; }
-  const platesHtml = live => { const Fd = fieldOf(); if (!Fd || !(Fd.rite || Fd.ally) || !L) return ''; const P = L.plates = L.plates || plateGeo(L); return `<div class="gv-plates${P.w < 280 ? ' narrow' : ''}" style="left:${P.x}px;top:${P.y}px;width:${P.w}px">${Fd.rite ? ritePlate(Fd, live) : ''}${Fd.ally ? allyPlate(Fd, live) : ''}</div>`; };
+  // Somebody who walks with you and has cards of their own (S.fight.friend, an Ordeal): their cards stand on their plate, each a button. Under the pointer a card is shown whole.
+  function friendPlate(f) { const F = S.fight, left = Math.max(0, f.plays - f.used), done = !!F.done, row = (k, i) => { const Kd = X.def({ id: k.id, up: k.up }), no = X.friendNo(S, i), first = K.lines(String(X.text ? X.text({ id: k.id, up: k.up, uid: -1 }, S) : Kd.text || '').split('\n')[0], { tips: false });
+      return `<button type="button" class="palc${no ? ' off' : ''}${k.out ? ' out' : ''}" data-do="friend:${i}"${no || done ? ' aria-disabled="true"' : ''}${K.tip({ card: k.id, up: !!k.up })}><b>${K.esc(Kd.name)}</b>${k.out ? '<i>played</i>' : first ? `<span>${first}</span>` : ''}</button>`; };
+    const say = f.rest ? 'plays no card in this fight' : !f.l.length ? null : left ? `may play ${num(left)} ${left === 1 ? 'card' : 'cards'}` : 'has played';
+    return `<div class="gv-friend law${left && f.l.length && !f.rest ? '' : ' spent'}"><div class="head"><span class="t-label what">${K.icon('companion')}${K.esc(f.name)}</span>${say ? `<span class="t-label state">${say}</span>` : ''}</div>${f.l.length ? `<div class="palcs">${f.l.map(row).join('')}</div>` : `<div class="row"><span class="v">${K.esc(f.name)} has learned no card yet.</span></div>`}${f.learns ? `<div class="row also"><span class="v">${f.got ? `Learned in this fight: ${K.esc(X.def(f.got).name)}.` : `${K.esc(f.name)} learns the first new ${sayFx('**' + f.of.charAt(0).toUpperCase() + f.of.slice(1) + '**')} card you play.`}</span></div>` : ''}</div>`; }
+  const platesHtml = live => { const Fd = fieldOf(); if (!Fd || !(Fd.rite || Fd.ally || S.fight.friend) || !L) return ''; const P = L.plates = L.plates || plateGeo(L); return `<div class="gv-plates${P.w < 280 ? ' narrow' : ''}" style="left:${P.x}px;top:${P.y}px;width:${P.w}px">${Fd.rite ? ritePlate(Fd, live) : ''}${Fd.ally ? allyPlate(Fd, live) : ''}${S.fight.friend ? friendPlate(S.fight.friend) : ''}</div>`; };
   // where the plates are taller than the room above the round's sum, they are set closer, and then smaller
   // The plates keep clear of what stands at the head of your column (the law of the land): where that reaches down beside them it is set in its short form, and if it still does, they stand to its right.
   // Returns whether the enemy's row has to make room for them anew.
@@ -1047,7 +1053,7 @@ function mount(el, S, opts) {
     const put = (cls, W, H) => { A.classList.add(cls); at.innerHTML = K.plate('card', id, W, H); if (at.querySelector('.kit-plate.none') || box.offsetHeight > P.h + 1) { A.classList.remove(cls); at.innerHTML = ''; return false; } K.paint(at); return true; };
     if (A.classList.contains('gv-rite')) { const F = A.querySelector('.fate, .btn.rel'), h = Math.max(74, Math.min(94, F.offsetTop - at.nextElementSibling.offsetTop - 2)); if (!box.classList.contains('tiny')) put('side', Math.round(h * .8), h); }   // under its head, beside its name and what it does
     else if (!(free >= 104 && put('over', w, Math.min(free, Math.round(w * .92)))) && !box.classList.contains('tiny')) put('side', 78, 98); } }
-  { const render0 = render; render = function (pre) { render0(pre); if (swapPlates(!st.busy)) swap('.gv-foecards', foeCardsHtml(V.noFoe)); voiceBox(); }; }
+  { const render0 = render; render = function (pre) { if (!S.fight) return; render0(pre); if (swapPlates(!st.busy)) swap('.gv-foecards', foeCardsHtml(V.noFoe)); voiceBox(); }; }
   // with an Ally at your side, an attack that takes none of your Health may still have taken the Ally's: the round's sum says so
   // The Guard that your Rite and your Ally give when the round ends stands on your Guard token as "+n", as the Guard of a Stance does: without it the
   // row would not add up (the enemy deals 25, your Guard 0, you lose 21). Counted on a copy of the fight, once for each forecast.
@@ -1096,6 +1102,8 @@ function mount(el, S, opts) {
         case 'riteecho': c.hint = deedOf(e, 'stone'); c.plate = '.gv-rite'; flashPlate('.gv-rite'); await wait(110); return;
         case 'ritecount': case 'ripen': swapPlates(false); if (e.ripe) flashPlate('.gv-rite'); await wait(e.ripe ? 220 : 60); return;
         case 'ritebroken': flashPlate('.gv-rite', 'no'); await wait(320); swapPlates(false); return;
+        case 'friend': return;
+        case 'friendlearns': swapPlates(false); flashPlate('.gv-friend'); await wait(140); return;
         case 'release': c.hint = deedOf(e, 'stone'); c.plate = '.gv-rite'; flashPlate('.gv-rite'); await wait(170); swapPlates(false); return;
         case 'allyhit': if (e.who === 'me') { swapPlates(false); flashPlate('.gv-ally', 'no'); }
           else { V.foeAlly = e.left; swap('.gv-foecards', foeCardsHtml(false)); } await wait(140); return;
@@ -1132,7 +1140,10 @@ function mount(el, S, opts) {
   function releaseRite() { const F = S.fight; if (st.busy || F.done || F.ask || st.over || st.paused || !F.rite) return; if (X.releasable(S)) return flashPlate('.gv-rite', 'no');
     const V0 = snap(); wouldOff(); X.release(S); const ev = S.fight.ev.slice(); note(ev); if (st.fast) return render();
     flow(async R => { V = V0; const c = { R, actor: 'me', card: null }; let ended = null; for (const e of ev) { if (e.t === 'end') { ended = e.how; break; } await step(e, c); } updSide('me'); updSide('foe'); await R.wait(c.drew ? 100 : 50); if (ended) await fall(R, ended); }); }
-  { const act0 = act; act = function (what) { return what === 'release' ? releaseRite() : act0(what); }; }
+  function friendCard(i) { const F = S.fight, f = F && F.friend, k = f && f.l[i], n = q('.gv-friend'); if (!k || !n || st.busy || F.done || F.ask || st.over || st.paused) return; if (X.friendNo(S, i)) return flashPlate('.gv-friend', 'no');
+    const b = n.querySelectorAll('.palc')[i], r = rect(b || n), s = Math.min(.42, r.w / CW), slot = doc.createElement('div'); K.tip.hide(); slot.className = 'palslot'; slot.style.cssText = `position:absolute;left:${r.x + r.w / 2 - CW * s / 2}px;top:${r.y - 20}px;width:${CW}px;height:${CH}px;transform:scale(${s});transform-origin:0 0;z-index:7;pointer-events:none`;
+    slot.innerHTML = `<div class="cw">${K.card({ id: k.id, up: k.up }, S)}</div>`; main.appendChild(slot); playCard(-1, { i, c: { uid: -1, id: k.id, up: k.up, friend: true }, slot }); if (slot.isConnected) slot.remove(); }
+  { const act0 = act; act = function (what) { return what === 'release' ? releaseRite() : /^friend:/.test(what) ? friendCard(+what.slice(7)) : act0(what); }; }
   const onRiteKey = e => { if (!gv.isConnected || covered() || e.ctrlKey || e.metaKey || e.altKey || e.repeat || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName || '')) return; if ((e.key === 'r' || e.key === 'R') && !st.busy && !st.over && S.fight.rite) { e.preventDefault(); releaseRite(); } };
   doc.addEventListener('keydown', onRiteKey);
   { const destroy0 = destroy; destroy = function () { doc.removeEventListener('keydown', onRiteKey); destroy0(); }; }

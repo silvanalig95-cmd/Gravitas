@@ -681,6 +681,27 @@ next fight (a card that counts as upgraded, damage, Guard, Hex, Fear) is kept un
 
 **What the run keeps:** `S.map.work`, made when first needed (the fields are named at the head of `work.js`), under 1 kB. A save without it loads with none, and the save version stays 5. The Gauntlet has none of it.
 
+## The Ordeal (ordeal.js, data/stories/)
+
+A run may have an Ordeal: one story at a time, from the first day until death. The concept is `design/world/living/DRIVES.md`, the form of a story `data/stories/README.md`. `newRun(seed, hero, { ordeal: true })`, or
+`{ ordeal: { recent: [ids] } }` with the stories of the last three runs, begins one; without that, nothing of this happens. The block EXPANSION 3O at the end of `run.js` lays the rules over `advance`, `travel`, `daysOf`, `camp`, `meet`, `next`, `openFight`, `termsFor`, `fightOver`, and `sight`.
+
+**For the player.** A story asks one thing at a time: a goal at a place, which is on the map from the start. It never runs out. At the goal, and now and then on the way, up to three choices stand open, each with
+everything it costs and does. While the story lasts, its rules hold. It has one question with three possible answers: one is drawn when the story begins, clues on the road rule out the others, and whoever knows it
+before arriving begins the last fight with 2 more cards. One measure shows how it stands, and every change to it has a name. An end leaves a mark for the rest of the run. After it come 2 to 4 quiet moves. Then you
+choose between two stories (always after an opening, and after an end that you decided yourself), or one happens to you, or one grows out of the last. No story comes twice in a run, until everything has been told: then one with `again` may (a famine), with other places and another answer. An opening with `later` may come to anybody later in a run. Two of a kind never come in a row and none of the last
+three runs comes again, as long as the pool has another.
+
+**For the page.** Nothing opens by itself. `ordealNow(S)` says what to show: `{ id, title, goal, where, facts, choices, ask, holds, over, art, line, passage }` (`passage`: `{ text, original, source }`, up to 90 words from a real work, or null), with `rules`, `truth`, `measure`, and `log` for a hover; `ordealDo(S, i)` takes choice `i`;
+`ordealOff(S)` says why nothing can be taken now. Where `holds` is true, `travel` and `camp` answer false until the player has chosen. `ordealMarks(S)` lists the marks for the character's sheet, `ordealIds(S)` the stories of this run, and
+`ordealOn(S, { late: true, recent })` begins the Ordeals of a run that was saved before there were any. What the page gets never differs with an answer that is still hidden (`ordeal.test.js` plays every answer against the others).
+
+**A companion** (`terms.friend` in `fight.js`) has cards of their own beside your deck. `Fight.friendPlay(S, i)` plays one for no Effort, `Fight.friendNo(S, i)` says why not, `fight.friend` holds their cards; events `friend` and `friendlearns`.
+Rules of an enemy that forbid you a kind of card do not hold for them.
+
+**What the run keeps:** `S.map.ordeal` (the fields are named at the head of `ordeal.js`), about 1 kB. A save without it loads with none, and the save version stays 5. A saved run whose story has been
+changed or taken out since lets that story go, and the next one comes. The Gauntlet has none.
+
 ## Keepers, the week, a town's day, strangers (keepers.js)
 
 Added by one marked block at the end of `run.js`, which lays `keepers.js` over `push`, `shopSheet`, `offersOf`, `buy`, `next`, `fits`, `pickCard`, `fightOver` and `sight`. The catalogue and the rules in full: `design/world/living/KEEPERS.md`.

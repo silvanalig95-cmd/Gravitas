@@ -23,7 +23,8 @@
 
   const TABLE = {
     // ---- blades
-    cut: `strike cutcover finishit cleanstroke latecut giveandtake outlast travellight backhand thirdcut secondpass redhand tasteofiron countercut answer gash hamstring openhim deepcut cutstraps firstblow fairstroke
+    cut: `tr_bareback tr_fromtheroof tr_whatheleft strike cutcover finishit cleanstroke latecut giveandtake outlast travellight backhand thirdcut secondpass redhand tasteofiron countercut answer gash hamstring openhim deepcut cutstraps firstblow fairstroke
+      tr_owednothing
       unstained lo_blind lo_quarrel f-hired-blade g-the-sword-remembers g-what-is-left tr_forhire t_cutandrun s_answerkind t_answerkind s_drill s_rkcut s_sneer o_givenback s_namesteel s_formybrother
       e_blindwithit t_formybrother e_thirdman s_hoarfield t_hoarfield bloodprice
       flick oiledblade singlestroke swornstrike onthebeat cutrecover wornedge x_nobodythere x_longmemory`,
@@ -36,6 +37,7 @@
       s_firstblood t_firstblood
       inagain samedoor firstintent tapstep frombelow faucane passingstep`,
     dagger: `needlework vein coiled coldblood coldfury oldwounds nick twist letitrun deadonfeet pickmoment kidney bootknife hisback cutthroat knifedark shank g-mercy-stroke g-dagger-hand g-the-quiet-thrust
+      tr_countittwice
       f-the-lancet f-the-quiet-knife tr_flint e_shiv e_finish e_worry e_coated s_slash t_slash s_drawknife t_drawknife s_courtesy t_courtesy s_bleedyou s_paidblow t_paidblow s_knifecloak t_knifecloak
       s_purseorskin t_purseorskin
       biteback hisownknife flintedge cutandgone steadyhand`,
@@ -59,7 +61,7 @@
     lance: `f-lance-couched s_lance t_lance s_lance1 s_lance2 s_lance3 t_lance1 t_lance3 t_secondpass
       ninetylances`,
     // ---- the body, the shield, the crowd
-    fist: `shove pommel leftright leadhand headbutt lowblow knee gouge bootin f-last-orders f-what-is-owed e_punish s_embrace t_embrace s_kick t_kick s_gauntlet s_feverstrength t_feverstrength e_goinpeace
+    fist: `tr_lastring shove pommel leftright leadhand headbutt lowblow knee gouge bootin f-last-orders f-what-is-owed e_punish s_embrace t_embrace s_kick t_kick s_gauntlet s_feverstrength t_feverstrength e_goinpeace
       s_bothcheeks
       elbowknee kickstool x_kickstones`,
     bash: `shieldrim dropshield giveback s_shieldrush t_shieldrush s_closegap s_shieldstorm t_shieldstorm s_namecaution
@@ -78,7 +80,7 @@
     stone: `nr_hill s_knock2 s_roof t_knock t_roof s_bringout2 s_crownfall t_crownfall s_stonehand t_stonehand s_everyman o_portcullis t_marrowall n_limb sn_called tn_owed s_owedground
       t_owedground
       redwardhinges bleaksisters allholding deadfall`,
-    dust: `sand salt s_knock e_dirt e_gravedust s_quicklime t_quicklime s_bury s_threeknocks
+    dust: `tr_smokeineyes sand salt s_knock e_dirt e_gravedust s_quicklime t_quicklime s_bury s_threeknocks
       longdrought`,
     // ---- beasts
     claws: `o_turn`,
@@ -131,7 +133,7 @@
       openwall x_points`,
     wall: `bulwark digin wallremembers marrowstone g-behind-the-boards g-plant-the-wall t_bury t_keptback t_laystone tn_roots s_pavise o_mantlet s_laystone
       closequarters`,
-    stand: `brace hold patience unshaken shoulderit narrowground bide setfeet clench backwall pastcaring oldscars bareteeth stillness steady keepcounsel ironwill lookdeath deadweight setjaw unblinking nottoday saynothing
+    stand: `tr_hotiron tr_openhand brace hold patience unshaken shoulderit narrowground bide setfeet clench backwall pastcaring oldscars bareteeth stillness steady keepcounsel ironwill lookdeath deadweight setjaw unblinking nottoday saynothing
       standsquare neverfirst lethimcome bloodfloor loom holdeye lethimthink diefor nostepback vigil nr_brock tr_scarred e_lastoffer e_regroup e_stiffen e_clinch e_falter s_yourwalk t_yourwalk n_paws s_countshort
       t_countshort t_findfeet t_putitdown t_bothcheeks e_hackles e_offthisfield t_drill
       waitthrough deadatnoon`,
@@ -164,7 +166,7 @@
       secondintent onetoomany lookover ononeknee`,
     measure: `findbeat coldeye secondlook sizeup takeopening tell watchfeet callit byheart howitends openbook studyhim whilerecovers tr_sight t_nameknown
       valossefloor`,
-    drink: `feed load_physic g-poppy-milk f-pilgrim e_drink s_delighted t_delighted
+    drink: `tr_smallsip feed load_physic g-poppy-milk f-pilgrim e_drink s_delighted t_delighted
       breadwater`,
     mend: `dresscut lickwounds footsore load_grain g-probe-and-needle f-bind-it-up t-leechcraft e_knit
       closewound crossmead`,

@@ -194,10 +194,13 @@ function start(el, opts) {
   function characterSheet(still) { const m = S.me, b = R.burdens(S).length, cap = m.followers.length + Math.max(0, R.room(S));
     const school = s => { const C = D.schools[s] || { name: s }; return `<div class="sch">${schoolBadge(s)}<div><b>${esc(C.name)}</b><span>${esc(C.line || '')}</span></div></div>`; };
     const trait = t => { const G = D.traits[t] || { name: t }, c = cardsOf(G)[0]; return `<div class="ctrait"><span class="trait"${K.tip(Object.assign({ rvTrait: t }, c ? { card: c } : null))}>${ic('trait')}${esc(G.name)}</span>${K.lines(G.text || '', { tips: false })}</div>`; };
+    // the Ordeals that are over: the story, the day it ended, and what became of you; the rule only where no trait above says it already
+    const ended = S.map && R.ordealMarks ? R.ordealMarks(S) : [], ordeal = o => `<div class="ctrait"><span class="trait">${ic('name')}${esc(o.title)}</span><div><p>${esc(o.life)} <i>Day ${o.day}</i></p>${m.traits.some(t => (D.traits[t] || {}).name === o.name) ? '' : K.lines(o.rule || '', { tips: false })}</div></div>`;
     return K.sheet({ title: esc(m.name), sub: 'Your character', style: 'width:1080px', body: `<div class="rv-char"><div class="cleft">${fig(m.fig, 2, { of: 'hero/' + m.hero })}${healthRow(m)}${nerveRow(m)}${statsRow(m, b, !still)}</div>
       <div class="cright"><h3>Schools</h3><div class="cschools">${m.schools.map(school).join('')}</div>
         <h3>Attributes</h3><div class="attrs">${Object.keys(R.ATTRS).map(a => `<span class="attr"${K.tip(attrTip(a))}>${ic(a)}<i>${esc(attrName(a))}</i><b>${m.attr[a] || 0}</b></span>`).join('')}</div>
         ${m.traits.length ? `<h3>Traits</h3><div class="ctraits">${m.traits.map(trait).join('')}</div>` : ''}
+        ${ended.length ? `<h3>Ordeals</h3><div class="ctraits cords">${ended.map(ordeal).join('')}</div>` : ''}
         <h3>Gear</h3><div class="cinv${R.slotsOf(S).length > 6 ? ' seven' : ''}">${R.slotsOf(S).map((s, i, l) => gearSlot(s, l.length > 6 ? 88 : 104, true)).join('')}</div>
         <h3>Followers<span>${m.followers.length} of ${cap}</span></h3><div class="cfols">${Array.from({ length: Math.max(cap, 1) }, (_, i) => followerSlot(m.followers[i], 104, true)).join('')}</div></div></div>` }); }
 
@@ -208,8 +211,8 @@ function start(el, opts) {
   // the player stands (status); it tells them when the player travels or makes camp.
   let mapView = null, mapW = null, mapSig = '';
   const onMap = () => !!(S && !S.over && S.map && root.MapView && R.world(S));
-  const mapFree = sheet => onMap() && !fight && !ui.moving && (sheet || !ui.sheet) && !ui.fault && !S.modal && !S.pending && !S.fight && !S.map.busy;
-  const sigOf = () => { const M = S.map, m = S.me; let k = 0; for (const id in M.seen) k += M.seen[id]; return [M.at, M.day, k, M.dealt, Object.keys(M.done).length, M.lords, m.body, m.max, m.nerve, m.coin, S.carry.noHeal ? 1 : 0, S.modal ? 1 : 0, (M.errands || []).map(e => e.id + (e.found ? '+' : '')).join('/'), JSON.stringify(M.favour || {}), M.order ? M.order.to + (M.order.calm ? 'c' : '') : '', ui.promise, planMode(), ui.pick, ui.peek, ui.spot].join(); };
+  const mapFree = sheet => onMap() && !fight && !ui.moving && (sheet || !ui.sheet) && !ui.fault && !ui.od && !S.modal && !S.pending && !S.fight && !S.map.busy;
+  let sigOf = () => { const M = S.map, m = S.me; let k = 0; for (const id in M.seen) k += M.seen[id]; return [M.at, M.day, k, M.dealt, Object.keys(M.done).length, M.lords, m.body, m.max, m.nerve, m.coin, S.carry.noHeal ? 1 : 0, S.modal ? 1 : 0, (M.errands || []).map(e => e.id + (e.found ? '+' : '')).join('/'), JSON.stringify(M.favour || {}), M.order ? M.order.to + (M.order.calm ? 'c' : '') : '', ui.promise, planMode(), ui.pick, ui.peek, ui.spot].join(); };
   function showMap() { const W = R.world(S), fast = !!opts.fast;
     if (!mapView || mapW !== W) { dropMap(); mapW = W; mapEl.style.display = ''; const A2 = W.fake && root.MapFake ? root.MapFake : root.World || {};
       mapView = root.MapView.mount(mapEl, { W, at: S.map.at, biomes: A2.BIOMES, sea: A2.SEA, grades: R.D.land.GRADE_TEXT.map(t => t.replace(/^\w+ land\. /, '')), know: s => S && S.map ? R.know(S, s.id) : 0, describe, status, errands: marks, cover: () => { const b = rv.querySelector('.rv-strip'), m = mapEl.getBoundingClientRect(), c = b && b.getBoundingClientRect(); return c ? [c.right - m.left, c.bottom - m.top] : null; }, onTravel, pick: planPick, onCamp: () => { if (mapFree() && !R.campOff(S)) act('camp'); } }); mapSig = sigOf(); }
@@ -472,6 +475,7 @@ function start(el, opts) {
   // sentences, the choices under one another, and then what came of the choice, in the same panel. A choice of cards or gear that follows lies on the map beside it.
   // Only a won fight with its spoils, and a lord's end, still take a sheet of their own. In the Gauntlet there is no panel: there it is a sheet as before.
   const beside = M => !!M && !!S.map && onMap() && !(S.map.busy && S.map.busy.lord && !M.gate) && (M.kind === 'event' || (M.kind === 'result' && !(M.how && R.choices(S).length) && R.choices(S).length < 2));
+  let aside = () => '';   // what else may stand in that panel while no sheet of the rules is open: the Ordeal (ui/ordeal-view.js)
   function modal() { const M = S.modal; if (!M) return ''; const by = beside(M);
     if (M.kind === 'doors') { const ds = R.doorsOf(S), shut = !ds.some(d => !R.doorLack(S, d)), n = ds.length;
       return sheet('doors', `<div class="dhead"><div class="t-label">${esc(M.title)}</div><h3>${n === 3 ? 'Three doors' : n === 1 ? 'A door' : plural(n, 'door')}</h3><p class="text">${shut ? (n > 1 ? 'You cannot open any of these doors. You walk on.' : 'You cannot open this door. You walk on.') : n > 1 ? `You open 1 door, and what is behind it happens at once. The other ${n === 2 ? 'door stays' : `${n - 1} doors stay`} shut.` : 'If you open the door, what is behind it happens at once.'}${M.reveal ? (n > 1 ? ' You know what is behind each door.' : ' You know what is behind this door.') : ''}</p></div>
@@ -649,7 +653,7 @@ function start(el, opts) {
     // a sheet lies over whatever screen there is: the map, or, for a character with no map under it, an empty room (.rv-board)
     const map = onMap(), top = () => ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'camp' && onMap() ? campSheet() : workSheets[ui.sheet] && onMap() ? workSheets[ui.sheet]() : ui.sheet === 'menu' ? menuSheet() : ui.sheet === 'works' ? worksSheet() : '';
     // On the map these screens are clear: the map shows through, with the strip of the character over it, or a sheet and the whole panel.
-    if (map) { const mode = planMode(); showMap(); layPlan(mode, f.z); const M = !ui.moving && S.modal && !mode ? modal() : ''; const by = M && beside(S.modal); rv.className = 'rv onmap' + (M ? by ? ' beside' : ' sheeted' : ''); let plan = ''; if (by) { const w = root.innerWidth <= 1280 ? 360 : 400; rv.style.setProperty('--bw', w + 'px'); rv.style.setProperty('--bz', 1 / f.z); rv.style.setProperty('--bs', w / f.z + 'px'); } if (mode) { const P = planRows(mode); plan = planList(mode, P) + planItem(P.on, mode); }
+    if (map) { const mode = planMode(); showMap(); layPlan(mode, f.z); const M = !ui.moving && !mode ? S.modal ? modal() : aside() : ''; const by = M && (!S.modal || beside(S.modal)); rv.className = 'rv onmap' + (M ? by ? ' beside' : ' sheeted' : ''); let plan = ''; if (by) { const w = root.innerWidth <= 1280 ? 360 : 400; rv.style.setProperty('--bw', w + 'px'); rv.style.setProperty('--bz', 1 / f.z); rv.style.setProperty('--bs', w / f.z + 'px'); } if (mode) { const P = planRows(mode); plan = planList(mode, P) + planItem(P.on, mode); }
       rv.innerHTML = (mode ? plan : by ? `${strip()}<div class="rv-main">${M}</div>` : M ? `<div class="rv-main">${M}</div>${side()}` : strip()) + top(); K.paint(rv); sideFit(rv); return; }
     dropMap(); const main = ui.wait ? '<div class="rv-wait"><h1>GRAVITAS</h1><p>The map is being unrolled.</p></div>' : !S ? title() : S.over ? over() : '<div class="rv-board"></div>';
     rv.className = 'rv' + (!S || ui.wait ? ' bare' : ''); rv.innerHTML = `<div class="rv-main">${main}${S && !S.over && !ui.wait ? modal() : ''}</div>${S && !ui.wait ? side() : ''}${top()}`; K.paint(rv); sideFit(rv); }
@@ -687,7 +691,7 @@ function start(el, opts) {
       case 'hero': ui.hero = a; return render();
       case 'start': ui.start = i; return render();
       case 'rename': { const n = (D.heroes[ui.hero].names || []).filter(x => x !== ui.given[ui.hero]); if (n.length) ui.given[ui.hero] = n[Math.floor(Math.random() * n.length)]; return render(); }
-      case 'begin': return unroll(() => { old1.clear(); S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero, { start: ui.start, given: givenOf(ui.hero) }); ui.offers = null; settle(); });   // a run of an earlier version cannot be continued, and makes way
+      case 'begin': return unroll(() => { old1.clear(); S = R.newRun(Math.floor(Math.random() * 2147483647), ui.hero, { start: ui.start, given: givenOf(ui.hero), ordeal: { recent: root.OrdealView ? root.OrdealView.recent() : [] } }); ui.offers = null; settle(); });   // a run of an earlier version cannot be continued, and makes way
       case 'camp': if (at < 0) { if (!mapFree() || R.campOff(S)) return; ui.sheet = 'camp'; return render(); } if (ui.sheet !== 'camp' || !mapFree(true) || !R.camp(S, i)) return; ui.sheet = null; ui.said = null; break;
       case 'resume': return unroll(() => { S = tidy(store.load()); settle(); });
       case 'title': S = null; ui.sheet = null; return render();
@@ -1021,6 +1025,17 @@ function start(el, opts) {
     render();
   }
   // ==== EXPANSION 3V end ====
+  // ==== THE ORDEAL begin (ui/ordeal-view.js): the plate under your character on the map, the panel at the right, and the flags. Laid over strip(), marks(), act(), settle(), and the panel's own aside() ====
+  if (root.OrdealView && R.ordealNow) { const OV = root.OrdealView.make({ R, S: () => S, K, esc, ui, sheet, evArt, told, pickRow }), here = () => !!(S && S.map && onMap());
+    aside = () => here() ? OV.panel() : '';
+    { const settle0 = settle; settle = () => { if (S && S.map && !S.over && !(S.fight && !S.fight.done)) { if (!S.map.ordeal && R.ordealOn && !S.gauntlet) R.ordealOn(S, { recent: root.OrdealView.recent(), late: true }); if (S.modal || S.pending) { OV.read(); ui.od = null; } else OV.look(); if (R.ordealIds) root.OrdealView.keep(S.seed, R.ordealIds(S)); } settle0(); }; }
+    { const strip0 = strip; strip = () => { const h = strip0(), p = here() && !ui.moving ? OV.plate() : ''; return p ? h.replace('<div class="rv-strip">', () => `<div class="rv-strip">${p}`) : h; }; }
+    { const marks0 = marks; marks = () => { const l = marks0(); return here() && !planMode() ? OV.marks(l) : l; }; }
+    { const sig0 = sigOf; sigOf = () => sig0() + '|' + OV.sig(); }
+    { const act0 = act; act = d => { if (String(d).indexOf('ordeal:') !== 0) return act0(d); K.tip.hide(); if (!here()) return; const did = OV.act(String(d).slice(7)); if (!did) return; if (did === 'draw') return render(); ui.said = null; if (!S.modal && (S.note || []).length) sayNote(''); heard(); settle(); }; }
+    doc.addEventListener('keydown', e => { if (e.key !== 'Escape' || !ui.od || ui.sheet || fight || !here()) return; act('ordeal:close'); });
+    render(); }
+  // ==== THE ORDEAL end ====
   // ==================================================================================================================================================
   return { get state() { return S; }, set state(s) { if (root.Lines) root.Lines.run(s ? s.seed : null); S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }

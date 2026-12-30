@@ -246,6 +246,12 @@ The cards of `design/cards/expansion-2.js` (why each exists: `design/cards/next/
 
 The enemy's cards use `['shakeOff']` (half of the Hex and the Bleed on the enemy goes), `['strip']` (the card of yours that has been in play longest goes to the discard pile), `['setBack', n]` (your Rite counts n rounds less), `['taxNext', n]` (your first card next round costs n more), `['blankNext']` (your first attack next round deals no damage), `['banYou', n]` (each attack card you play next round costs you n Health), `['grab']` (the leftmost card in your hand is set aside when the round ends).
 
+<!-- EXPANSION 3O begin -->
+### Added for the Ordeals
+
+Questions `poor`: you have less than 10 coin; `alone`: nobody follows you (a companion of an Ordeal does not count as a follower). Fight terms: `openDraw` (so many more cards in your hand when the fight begins), `friend` (somebody at your side with cards of their own: `{ id, name, of, l, plays, learns, rest }`; see `MAP.md`, "The Ordeal").
+<!-- EXPANSION 3O end -->
+
 ### What the page is told
 
 Events: `prepared`, `windspoiled`, `forbid`, `forbidden` (the enemy pays: a `lose` follows), `blessed`, `pledge`, `pledgekept`, `pledgebroken`, `trap` (with `by`, the enemy's card), `return`, `lent`, `called`. State the page shows beside the numbers: `fight.prep`, `fight.pledges`, `fight.ban`, `fight.later`, `fight.debt`, `turn.banned`, `turn.blank`.

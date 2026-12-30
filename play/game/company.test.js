@@ -49,7 +49,7 @@ const siteOf = (S, test) => R.world(S).sites.find(s => s && test(s, R.dealt(S, s
 // =====================================================================================================================
 { for (const id of FOLLOWERS) { const G = D.followers[id]; ok(G && G.name && G.text && G.line && G.tier >= 0 && G.tier <= 4, `follower ${id} is not whole`); ok(!/[—–]/.test(G.text + G.line) && !/'/.test(G.text + G.line + G.name), `follower ${id}: a dash or a straight apostrophe`); ok(G.line.split(/[.?!] /).length <= 4 && !/\n/.test(G.line), `follower ${id}: the line of flavour is one line`); }
   for (const id of GEAR) { const G = D.gear[id]; ok(G && G.name && G.text && G.line && R.SLOTS[G.slot] && G.slot !== R.company.MULE && G.tier >= 0 && G.tier <= 4, `gear ${id} is not whole`); ok(!/[—–]/.test(G.text + G.line) && !/'/.test(G.text + G.line + G.name), `gear ${id}: a dash or a straight apostrophe`); }
-  eq(FOLLOWERS.length, 22, '22 new followers'); eq(GEAR.length, 30, '30 new pieces'); eq(Object.keys(D.followers).length, 32, '32 followers in the game');
+  eq(FOLLOWERS.length, 22, '22 new followers'); eq(GEAR.length, 30, '30 new pieces'); eq(Object.values(D.followers).filter(f => !f.ordeal).length, 32, '32 followers in the game');
   const all = FOLLOWERS.map(id => D.followers[id]).concat(GEAR.map(id => D.gear[id]));
   for (const G of all) { const cards = [].concat(G.card || [], G.cards || []);
     for (const c of cards) { const K = X.CARDS[c]; ok(K && K.name && K.text, `${G.id}: its card ${c} is not in the game`); ok(G.text.includes(`**${K.name}**`), `${G.id}: the text does not name its card ${K.name}`); }

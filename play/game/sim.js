@@ -369,6 +369,20 @@ const WORK_TALLY = () => WORK_SEEN; let WORKSON = true, SENDS = null; const work
   toward = function (S, avoid) { const g = WORKSON && S.map && R.awayOf ? goal(S, avoid) : null; return g != null ? g : toward5(S, avoid); };
   runStep = function (S, r, bot) { if (!WORKSON || S.fight || !S.map || S.modal || S.pending || !R.workHands) return runStep6(S, r, bot); if (S.me.followers.length || R.awayOf(S)) { const A = R.awayOf(S); if (A && A.state === 'held') { const V = R.workCall(S); if (S.me.coin >= V.price * 1.5 && R.workAnswer(S, 'pay')) return true; } if (!A && SENDS !== 'never' && once(S) && send(S, r)) return true; if (S.me.body < S.me.max * CAMPS.below && !R.campOff(S)) evening(S); } return runStep6(S, r, bot); }; }
 // ---- end of THE WORK ----
+// ==== EXPANSION 3O begin: the bot and its Ordeal (ordeal.js) ====
+// `ordeals(true)`: every run begins with an Ordeal (without it, runs are as they were). The bot walks to the nearest goal, answers every beat with one of the choices it can take, a fight only while it is
+// not hurt, and lets somebody who walks with it play the first card that can be played. `ordealAs(f)`: f(S, now, open) picks the choice in its place (f gets ordealNow, and the indices that can be taken).
+// ORDEAL_TALLY() gives what was begun, met, chosen, learned and ended.
+const ORDEAL_SEEN = {}; if ('ordealHook' in R) R.ordealHook = (k, id, n) => { const t = ORDEAL_SEEN[k] = ORDEAL_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0, by: {} }; x.n++; if (typeof n === 'number') x.sum += n; else if (n != null) x.by[n] = (x.by[n] || 0) + 1; };
+const ORDEAL_TALLY = () => ORDEAL_SEEN; let ORDEALS = false, ORDEAL_AS = null; const ordeals = on => { ORDEALS = !!on; }, ordealAs = f => { ORDEAL_AS = f || null; };
+{ const runStep7 = runStep, toward7 = toward, fights = (V, i) => (V.choices[i].does || []).some(t => /^You fight /.test(t));
+  runStep = function (S, r, bot) { if (!ORDEALS || !R.ordealNow || !S.map) return runStep7(S, r, bot); if (!S.map.ordeal && !S.map.moves && !S.fight && !S.modal) R.ordealOn(S, {});
+    if (S.fight) { const F = S.fight; if (!F.done && F.friend && !F.wait) for (let i = 0; i < F.friend.l.length; i++) if (!X.friendNo(S, i) && X.friendPlay(S, i)) return true; return runStep7(S, r, bot); }
+    if (S.modal || R.ordealOff(S)) return runStep7(S, r, bot); const V = R.ordealNow(S), open = V ? V.choices.map((c, i) => i).filter(i => !V.choices[i].off) : [];
+    if (open.length) { const hurt = S.me.body < S.me.max * .55, l = V.holds ? open : open.filter(i => !(hurt && fights(V, i))), i = ORDEAL_AS ? ORDEAL_AS(S, V, l) : l[Math.floor(r() * l.length)]; if (i != null) return R.ordealDo(S, i); }
+    return runStep7(S, r, bot); };
+  toward = function (S, avoid) { const V = ORDEALS && S.map && R.ordealNow ? R.ordealNow(S) : null, g = V && V.where.find(g => g.site !== S.map.at), w = g && R.wayTo(S, g.site); return w && w.moves ? w.sites[1] : toward7(S, avoid); }; }
+// ==== EXPANSION 3O end ====
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
 Object.assign(module.exports, { HAND_TALLY, seek, hands });   // THE HAND (added line)
@@ -377,6 +391,7 @@ Object.assign(module.exports, { WAYS_TALLY, ways: waysOn, leads: leadsOn, drift 
 Object.assign(module.exports, { REALMS_TALLY, realms: realmsOn, mind, seat });   // THE REALMS (added line)
 Object.assign(module.exports, { DEATHS_TALLY, deaths: deathsOn });   // THE DEATHS (added line)
 Object.assign(module.exports, { WORK_TALLY, works: worksOn, sends });   // THE WORK (added line)
+Object.assign(module.exports, { ORDEAL_TALLY, ordeals, ordealAs });   // EXPANSION 3O (added line)
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();

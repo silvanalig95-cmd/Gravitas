@@ -471,6 +471,19 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - **A price that is not coin** stands where the coin stands: `offer.cost = { k, text }`, with the symbol of `WANT[k]` (trophy, card, news, debt, promise, health, nerve, free).
 - **The week:** the weekday stands after "Day N." on the map (`.rvm-wd`) and at the head of a town's sheet (`.tday`), each with the explanation of the week; what the map says of a known town has the row "Market day".
 - New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.
+## The Ordeal on the screens (ordeal-view.js, ordeal-view.css, the block ORDEAL in run-view.js)
+
+- **No sheet lies over the map** (the designer, 30 December: fewer and smaller windows). What a story says stands in two places: the **plate** under the character at the left (name, what to do, how far,
+  the one thing you watch), and the **panel** at the right, where the map says what a place is.
+- The panel opens by itself where something is asked of you, where a passage comes with a new step, and where an Ordeal begins or ends. Otherwise only the plate changes. A click on the plate opens the whole
+  panel: what you know, the rules, the question with the answers that are left, and what happened. Escape and the button close it, except where `holds` says that you must choose first.
+- **On the map** a gold flag with the days stands at each place to go to, and the way to the nearest is drawn. Marks of errands stay, but only one way is lit.
+- **On the character's sheet** the section "Ordeals" lists what is over, with its end and the day. The rule of an end stands there only where no trait of that name says it already.
+- **A companion** in a fight has a plate of their own (`.gv-friend`), with their cards. A click plays one, for no Effort.
+- `art` may name several pictures (`ordeal-the-burning|the-bone-fire`): the first that is painted is shown, whole, in the corner. The Studio lists only the first name.
+- `node play/game/ordeal-view.test.js <game folder> [1534x862]` walks the stories with the mouse on three screen sizes and measures every decision: nothing over anything, nothing cut off, every click does what it says.
+  It ends fights behind the page's back; therefore it calls `GAME.closeFight()` after that.
+
 ## Attacks and effects on the battlefield (data/strokes.js, fight-shapes.js, fight-fx.js)
 
 What a card does is played out on the battlefield, between the card and the frame of the one it is meant for, and it is played as what the card is: a sword

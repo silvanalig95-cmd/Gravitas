@@ -1000,14 +1000,34 @@ const x2Quarter = S => xIn(S).find(c => (def(c).lasts || {}).every);
 { const finish0 = finish; finish = function (S, how) { const T = S.fight.turn; finish0(S, how); if (how === 'slain' && T && T.refund) { S.me.coin += T.refund; say(S, 'coin', { n: T.refund }); T.refund = 0; } }; }
 // ==== end of EXPANSION 2 ====
 
+// ==== EXPANSION 3O begin: somebody who walks with you and has cards of their own (terms.friend), and terms.openDraw ====
+// terms.friend = { id, name, of: the trait of the cards they learn, l: [{ id, up }], plays: how many they may play in this fight, learns, rest: they play none }
+// F.friend     = the same, and used: how many they have played, l[i].out: this one is played, got: the card they learned in this fight
+// friendNo(S, i) says why they cannot play that card now, or null. friendPlay(S, i) plays it: it costs no Effort, it is yours for as long as it happens, and it goes back to them afterwards.
+// A rule of the enemy that forbids a kind of card is meant for you, and does not hold for them. terms.openDraw: so many cards more in your hand when the fight begins
+ASK.poor = S => S.me.coin < 10;   // you have less than 10 coin (Owed Nothing)
+ASK.alone = S => !S.me.followers.length;   // nobody follows you (Bare Is Your Back)
+const friendLearns = (F, c) => { const f = F.friend, K = def(c); return !!f && f.learns && !f.got && !c.friend && has(K, f.of) && !has(K, 'used') && K.type !== 'burden' && K.cost != null && !K.enemy && !f.l.some(k => k.id === c.id); };
+const friendAway = F => { for (const k of ['hand', 'draw', 'discard', 'spent']) if (F[k].some(c => c.friend)) F[k] = F[k].filter(c => !c.friend); };
+function friendNo(S, i) { const F = S.fight, f = F && F.friend, k = f && f.l[i]; if (!k || F.done) return 'No fight is under way.'; if (f.rest) return `${f.name} plays no card in this fight.`; if (f.used >= f.plays) return `${f.name} has played ${f.plays === 1 ? 'a card' : `${f.plays} cards`} in this fight.`; if (k.out) return `${f.name} has played this card in this fight.`; return refusal(S, { uid: -1, id: k.id, up: k.up, friend: true }); }
+function friendPlay(S, i) { if (friendNo(S, i)) return false; const F = S.fight, f = F.friend, k = f.l[i], c = { uid: F.uid++, id: k.id, friend: true }; if (k.up) c.up = true; F.hand.push(c); if (!play(S, c.uid)) { F.hand = F.hand.filter(x => x !== c); return false; } k.out = true; f.used++; F.ev.splice(1, 0, { t: 'friend', id: k.id, name: f.name }); friendAway(F); return true; }
+{ const begin0 = begin, next0 = nextRound, refusal0 = refusal, cost0 = cost, play0 = play;
+  begin = function (S, id, lvl, terms) { const F = begin0(S, id, lvl, terms), T = terms && terms.friend, n = term(S, 'openDraw', 0); if (T) F.friend = Object.assign({ used: 0, got: null }, T, { l: T.l.map(k => Object.assign({}, k)) }); if (n && !F.done) draw(S, n); return F; };
+  nextRound = function (S) { if (S.fight.friend) friendAway(S.fight); next0(S); };
+  cost = function (S, c) { const x = cost0(S, c); return c.friend && x != null ? 0 : x; };
+  refusal = function (S, c) { if (!c.friend) return refusal0(S, c); const E = FOES[S.fight.foe.id] || {}, was = E.forbids; E.forbids = null; try { return refusal0(S, c); } finally { if (was === undefined) delete E.forbids; else E.forbids = was; } };
+  play = function (S, uid) { const F = S.fight, c = F && !F.done && F.friend ? F.hand.find(c => c.uid === uid) : null, learns = c && friendLearns(F, c), ok = play0(S, uid); if (ok && learns) { F.friend.got = c.up ? { id: c.id, up: true } : { id: c.id }; F.ev.push({ t: 'friendlearns', id: c.id, name: F.friend.name }); } return ok; }; }
+// ==== EXPANSION 3O end ====
+
 const api = { planOf, spoilAt, RULES, CARDS, FOES, OPS, ASK, COUNT, use, rand, pick, shuffle, def, mods, text, parts, now, grows, breaksAt, ranged, strikes, defends, foeStrikes, cost, num, test, hits, foeHit, foeAttacks, known, atHand, mind, planOf, planCards, cardsAt, MIND, prepared, lit, begin, play, choose, nerve, refusal, preview, previewPlay, endRound, yieldNow, foresee, clone, has };
 // ---- the entrances: what the screen, the bots and the tests call. Each is the function above, and after a step the words are chosen (voice
 // lines). Inside this file the plain functions are used, so a look ahead on a copy (preview) says nothing.
-{ const steps = { play, choose, nerve, endRound, yieldNow, letGo, block, release };
+{ const steps = { play, choose, nerve, endRound, yieldNow, letGo, block, release, friendPlay };
   for (const k of Object.keys(steps)) api[k] = function (S) { const b = voiceBefore(S), r = steps[k].apply(null, arguments); if (r) voiceAfter(S, b); return r; };
   api.begin = function (S) { const F = begin.apply(null, arguments); voiceStart(S); return F; };
   api.use = function (c) { if (c && c.voices) Object.assign(VOICES, c.voices); return use.apply(null, arguments); };
   Object.assign(api, { VOICES, flight, blocks, brokenNow, temperOf, dulled, halfUp, foeFx, DULL, counterNow, TEMPERS }); }   // a broken enemy
+Object.assign(api, { friendNo });   // EXPANSION 3O (added line)
 Object.assign(api, { standing, stand, stance, falters, until, faltered });   // Stance, Falters, Stays
 Object.assign(api, { voiceMix, voiceKey, voiceSaid, voiceFill, voicePick, voxOf });   // EXPANSION 3V (added line): for the lines outside of a fight (voice-road.js)
 Object.assign(api, { field, releasable, previewRelease, isRipe, ripeAt, allyOf, fieldDeeds });   // Rites and allies (release is among the entrances)

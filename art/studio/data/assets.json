@@ -3077,6 +3077,16 @@
    }
   },
   {
+   "id": "follower/annik",
+   "class": "follower",
+   "group": "followers",
+   "name": "Annik",
+   "facts": {
+    "line": "She has her coat on and a packed bag at her feet.",
+    "does": "In each fight you may let her play 2 of the cards she has learned. They cost no Effort\nIn each fight she learns the first Foul card you play that she does not know yet"
+   }
+  },
+  {
    "id": "gear/arming-sword",
    "class": "item",
    "group": "gear",
@@ -14320,6 +14330,165 @@
     "does": "Cannot be played. When you draw this card, you have 1 less Effort this round, and this card is set aside until the fight ends.",
     "flavour": "It is not the last mile that does it. It is the one before breakfast.",
     "placeholderMotif": "weariness"
+   }
+  },
+  {
+   "id": "card/tr_owednothing",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Owed Nothing",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 9. If you have less than 10 coin, deal 17 instead.",
+    "flavour": "Nobody paid for this one. That is how you can tell.",
+    "belongsTo": "the trait \"Owed Nothing\"",
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/tr_countittwice",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Count It Twice",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 9, and 1 more for each 5 coin you have (up to 12 more).",
+    "flavour": "It was correct the first time as well.",
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/tr_hotiron",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Hot Iron",
+   "facts": {
+    "type": "guard",
+    "cost": 0,
+    "rarity": 2,
+    "school": "bound",
+    "does": "You lose 2 Health. Gain 12 Guard.",
+    "flavour": "Nine steps, and do not let go before the ninth.",
+    "belongsTo": "the trait \"Carried the Iron\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_bareback",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Bare Is Your Back",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 9. If nobody follows you, deal 17 instead.",
+    "flavour": "“Bare is his back who has no brother.”",
+    "belongsTo": "the trait \"Outlaw\"",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/tr_openhand",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Open Hand",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 9 Guard. If you have less than 10 coin, gain 16 instead.",
+    "flavour": "There is nothing in it. Look.",
+    "belongsTo": "the trait \"Empty Hands\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_lastring",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Last Ring",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Pay 2 coin. Deal 13.",
+    "flavour": "It shall be the death of everyone who owns it.",
+    "belongsTo": "the trait \"Marked by Gold\"",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/tr_fromtheroof",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "From the Roof",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 11. If you lost Health in the last round, deal 19 instead.",
+    "flavour": "“Was that a man who jumped from the roof?”",
+    "belongsTo": "the trait \"Last of the House\"",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/tr_smokeineyes",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Smoke in the Eyes",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 8 Guard. The enemy deals 4 less damage this round.",
+    "flavour": "“It is true that the smoke makes the eyes smart.”",
+    "belongsTo": "the trait \"Smouldering\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_smallsip",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "A Small Sip",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Once in a fight. You lose 1 Health. Draw 2 cards.",
+    "flavour": "If you can still count to a hundred, he may eat.",
+    "belongsTo": "the trait \"Taster\"",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/tr_whatheleft",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "What He Left You",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 8, and 1 more for each 2 Health you are missing (up to 12 more).",
+    "flavour": "To his brother the houses, to his sister the silver.",
+    "belongsTo": "the trait \"In His Will\"",
+    "placeholderMotif": "cleave"
    }
   },
   {
@@ -27143,6 +27312,66 @@
      "Cut the rope",
      "Stand aside for the horse"
     ]
+   }
+  },
+  {
+   "id": "event/ordeal-six-sacks",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "Six sacks",
+   "facts": {
+    "asks": "Bring grain to three villages where the harvest failed.",
+    "first": "Bring the grain to {a}, {b}, or {c}."
+   }
+  },
+  {
+   "id": "event/ordeal-the-burning",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "The burning",
+   "facts": {
+    "asks": "Find the men who burned your house with everyone in it.",
+    "first": "Go to the assembly in {court} and accuse the men who burned your house."
+   }
+  },
+  {
+   "id": "event/ordeal-the-cursed-gold",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "The cursed gold",
+   "facts": {
+    "asks": "Get rid of a hoard that kills everyone who owns it.",
+    "first": "Go to the shrine in {seer} and ask what ends the curse."
+   }
+  },
+  {
+   "id": "event/ordeal-the-outlaw",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "The outlaw",
+   "facts": {
+    "asks": "Clear your name: a house burned in the night, and everyone in it died.",
+    "first": "Go to the court in {court} and answer for the fire."
+   }
+  },
+  {
+   "id": "event/ordeal-the-poisoned-lord",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "The poisoned lord",
+   "facts": {
+    "asks": "Bring a poisoned man home to his mother.",
+    "first": "Bring Randal home to his mother in {home}."
+   }
+  },
+  {
+   "id": "event/ordeal-who-paid",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "Who paid?",
+   "facts": {
+    "asks": "Take Annik, whose father you killed, to her aunt.",
+    "first": "Take Annik to her aunt in {aunt}."
    }
   },
   {
