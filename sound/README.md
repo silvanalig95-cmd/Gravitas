@@ -34,17 +34,18 @@ What needs a file you do not have is left out; the rest can be made.
 ## What makes a sound heavy
 
 The first words ("close perspective, dry recording") gave effects that were thin or boxy and very short. It was the wording, not a setting: the model and
-its settings are those of ComfyUI's own template. Measured on the small model, four takes of each, as shares of the strength:
+its settings are those of ComfyUI's own template. Measured on the small model, two to four takes of each, as shares of the strength:
 
 | | below 120 Hz | 120 to 400 Hz | 400 to 2000 Hz | above 2000 Hz | length |
 |---|---|---|---|---|---|
 | Sword, first words | 0% | 0% | 2% | 98% | 0.20 s |
 | Sword, now | 28% | 45% | 18% | 8% | 0.30 s |
 | Hammer, first words | 21% | 63% | 12% | 5% | 0.26 s |
+| Hammer, now | 31% | 58% | 7% | 4% | 0.69 s |
 
 - Say what is struck and what gives way, then the kind of weight: "hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film
   sound design".
-- "Deep sub-bass boom" alone gives a dull thud without an edge. "Crisp" or "bright" alone gives an edge without weight.
+- "Deep sub-bass boom" alone gives a dull thud without an edge: fire made with "deep roaring whoosh with a bass thump" had nothing above 400 Hz. "Crisp" or "bright" alone gives an edge without weight.
 - Things that are bright by nature (coins, small bells) stay bright, whatever the words say.
 
 ## In the game
