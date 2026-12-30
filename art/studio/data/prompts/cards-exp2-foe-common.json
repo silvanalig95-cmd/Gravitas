@@ -1,0 +1,99 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-foe-common.json, where that file has one, and take their people, things and places from it. Very different enemies play each of them, so they show the act, done by somebody ordinary, each in another colour, or by nobody.",
+  "card/x_teardown": {
+    "shot": "below",
+    "who": "one",
+    "light": "storm",
+    "subject": "a broad bearded man in a yellow and black coat and a round iron cap, facing us, hauling a blue banner down by its cloth with his whole weight hanging on it, the tall ash pole bending over him and about to snap",
+    "setting": "on the crest of an earth bank, against a wind-torn black storm sky",
+    "mood": "Everything that stood for something, in one armful. Hard grey storm light on wet blue cloth."
+  },
+  "card/x_points": {
+    "shot": "close",
+    "who": "many",
+    "light": "overcast",
+    "subject": "a hedge of long iron pike heads levelled straight at us from close by, row above row and filling the whole width, and over them the narrowed eyes of men in round iron caps and ochre coats pressed shoulder to shoulder",
+    "setting": "on a muddy field, with the upright shafts of more pikes as thick as a wood behind them, under a flat grey overcast sky",
+    "mood": "For each one that is put aside there is another behind it. Flat grey light on dull iron."
+  },
+  "card/x_shakeoff": {
+    "shot": "sign",
+    "who": "nobody",
+    "light": "dusk",
+    "subject": "a huge rough-coated black hound standing braced at the edge of a mere and shaking itself, its wet hide twisting and black water flying off it in a great wheel of drops, its lips drawn back from its teeth",
+    "setting": "on a shore of dead reeds, under a dull copper dusk sky",
+    "mood": "Whatever was on it is off it now. Dull copper light through flying water."
+  },
+  "card/x_kickstones": {
+    "shot": "deed",
+    "who": "one",
+    "light": "clear",
+    "subject": "a heavy man in a grey steel breastplate over a black habit and tall iron-plated boots, one leg swung out straight after a kick, and the small cairn of flat stones before him bursting apart and flying towards us",
+    "setting": "on a bare green hilltop beside a leaning standing stone, under a clear cold blue sky",
+    "mood": "He had been told what they were, and he is not from here. Cold clear sunlight on grey stones."
+  },
+  "card/x_mirefoot": {
+    "shot": "trace",
+    "who": "nobody",
+    "light": "fog",
+    "subject": "one leather boot standing upright to its ankle strap in black shining mud, torn off and left behind, and leading up to it a line of deep round holes, each already filling with brown water",
+    "setting": "between tussocks of yellow-green moss at the edge of a fen, in thick yellow-grey fog",
+    "mood": "The ground here takes hold, and it does not give things back. Dull yellow fog over black mud."
+  },
+  "card/x_nobodythere": {
+    "shot": "close",
+    "who": "one",
+    "light": "night",
+    "subject": "an empty black cloak falling in on itself in the air before us, its hood hanging open with nobody inside, and a step behind it, half hidden at the corner of a wall, a lean figure in a tight grey coat watching us with a short knife held low",
+    "setting": "in a narrow paved yard at night, with a white moon over the roofs in a deep blue sky",
+    "mood": "The cloak was hit very well. Cold moonlight on empty cloth."
+  },
+  "card/x_cutpurse": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a thin quick hand in a ragged green sleeve pulling a dagger by its round pommel out of the sheath on a broad brown belt, the blade already half clear",
+    "setting": "against the folds of a russet coat in the press of a night market, in the yellow light of a lantern",
+    "mood": "Its owner was not using it. Yellow lantern light on a little grey steel."
+  },
+  "card/x_longmemory": {
+    "shot": "person",
+    "who": "one",
+    "light": "snow",
+    "subject": "a tall scarred woman of fifty with cropped white hair, in a black sheepskin over mail, touching a fresh red cut on her cheek with the tips of her gloved fingers and looking straight at us, her other arm already drawn far back with a short axe",
+    "setting": "in falling snow before a row of black firs, under a pale grey winter sky",
+    "mood": "She is counting, and she means to give it back in the same coin. Red on white in cold snow light."
+  },
+  "card/x_warmingup": {
+    "shot": "close",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a huge man with a shaved head, in a sleeveless brown ox-hide jerkin, standing over a heap of split shields and rolling one great bare shoulder, a heavy iron-headed hammer hanging loose from his fist, his head tilted and his eyes on us",
+    "setting": "on a trampled field, with a low amber evening sun behind him and dust hanging in the air",
+    "mood": "That was only for the stiffness, and the next one is in earnest. Low amber light through dust."
+  },
+  "card/x_byorder": {
+    "shot": "deed",
+    "who": "one",
+    "light": "overcast",
+    "subject": "an officer in a long black coat, a flat red cap and mail gauntlets, a hammer swung back to drive the last nail into a plank door through a pale sheet hung with one heavy red seal, his head turned to look at us over his shoulder",
+    "setting": "before a shut stone house in a village street, under a dull grey sky",
+    "mood": "It is on the door, and nobody can say that he did not see it. Dull grey daylight and one red seal."
+  },
+  "card/x_secondrank": {
+    "shot": "below",
+    "who": "many",
+    "light": "dawn",
+    "subject": "a wall of shields in two ranks rising over us, the front row tall and dark green and standing on the ground, the second row round and bone-white and held slanting above it rim over rim, and in the thin black gap between the rows the watching eyes of men in grey mail",
+    "setting": "across the whole mouth of a narrow valley, under a cold yellow dawn sky",
+    "mood": "Behind each man there is another man. Cold yellow light along two rows of rims."
+  },
+  "card/x_oldscore": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "window",
+    "subject": "the dark ash handle of an axe held upright close before us, two deep notches cut in it one above the other, the lower old and black, the upper fresh and pale, and a thick scarred thumb resting on the fresh one",
+    "setting": "before the dim grey fur of a wolfskin coat, in a slant of cold daylight from a hut door",
+    "mood": "The first was for last time, and he has been patient until now. Cold daylight on pale new wood."
+  }
+}

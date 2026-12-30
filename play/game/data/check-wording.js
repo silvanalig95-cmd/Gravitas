@@ -8,8 +8,8 @@ const { DATA } = require('./game.js'), G = DATA.glossary, args = process.argv.sl
 const C = DATA.cards, names = new Set([].concat(Object.values(C).map(k => k.name), Object.values(DATA.foes).map(f => f.name), Object.values(DATA.gear).map(g => g.name), Object.values(DATA.followers).map(f => f.name), Object.values(DATA.traits).map(t => t.name)).map(n => n.toLowerCase()));
 const words = new Set(Object.keys(G).concat(Object.values(G).map(e => e.name.toLowerCase())));
 const ALIAS = { oaths: 'oath', wounds: 'wound', burdens: 'burden', 'the dead': 'dead', broken: 'breaks', breaks: 'breaks', once: 'once in a fight', known: 'known', hexed: 'hex', bleeding: 'bleed', stall: 'stalled', goaded: 'goad', 'broken oath': 'oath', attacks: 'attack', 'guard cards': 'guard card', break: 'breaks', 'breaking point': 'breaks' };
-Object.assign(ALIAS, { release: 'released', rites: 'rite', allies: 'ally' });   // The Stone Rite
-const known = w => { w = w.toLowerCase().replace(/[:.,]+$/, '').trim(); return words.has(w) || words.has(ALIAS[w]) || names.has(w) || names.has(w.replace(/^the /, '')); };
+Object.assign(ALIAS, { release: 'released', rites: 'rite', allies: 'ally', traps: 'trap', pledges: 'pledge', recruits: 'recruit', spoiled: 'spoil' });   // The Stone Rite, and the second expansion
+const known = w => { w = w.toLowerCase().replace(/[:.,]+$/, '').trim(); return words.has(w) || words.has(ALIAS[w]) || names.has(w) || names.has(ALIAS[w]) || names.has(w.replace(/^the /, '')); };
 const out = {}, add = (group, where, kind, msg) => { (out[group] = out[group] || []).push({ where, kind, msg }); };
 // ---- rules every rules text keeps ----
 function rules(group, where, t) { if (!t) return; const fault = m => add(group, where, 'fault', m + ' — “' + t + '”'), warn = m => add(group, where, 'warn', m + ' — “' + t + '”');

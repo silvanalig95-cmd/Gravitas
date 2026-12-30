@@ -156,7 +156,7 @@ A card that leaves play goes to the discard pile, or is set aside for the fight 
 | `['holdOne']` | Choose a card of the hand. It counts as Held this round |
 | `['stow']` | Choose a card of the hand. It goes on top of the draw pile |
 | `['shed']` `['shed1']` | Every Burden in the hand is set aside for the fight, and a card is drawn for each (1 where there was none); one Burden is set aside |
-| `['unburden']` | Choose a Burden of the hand. It leaves the deck for the rest of the run. A Promise cannot be chosen |
+| `['unburden']` | Choose a Burden in the hand, the draw pile, or the discard pile. It leaves the deck for the rest of the run. A Promise cannot be chosen |
 | `['mulligan', more]` | The hand goes to the discard pile and as many cards are drawn, plus `more`. Nothing is Thrown |
 | `['fetchBound', n]` | Take a Bound card from the draw pile; where there is none, draw n |
 | `['slow', n, most]` | The enemy shows n cards fewer each round (at least 1) and the player plays no more than `most` cards a round, for the fight |
@@ -183,3 +183,57 @@ A card that leaves play goes to the discard pile, or is set aside for the fight 
 - `give`: with a `noWound` card in the deck, a lasting Wound is not added.
 - `cost`, `refusal`, `lit`, `if`: these set the card that a question is asked about, so that `leftmost`, `rightmost` and `kept` can answer for one card.
 - `choose`: a choice of one card that is answered with no card at all takes the first card offered. A choice among cards that are not in the hand (`recall`) can come up when the hand is empty, and an answer made of cards of the hand is then empty.
+
+## Expansion 2
+
+The cards of `design/cards/expansion-2.js` (why each exists: `design/cards/next/EXPANSION-2.md`). The rules live in one block of `fight.js` headed `EXPANSION 2`, which adds to the tables and wraps `cost`, `play`, `hit`, `lose`, `settle`, `nextRound`, and the playing of the enemy's cards. `cards-exp2.test.js` plays every card and tries every rule as its sentence tells it.
+
+### Words and fields of a card
+
+| Word, field | Does |
+|---|---|
+| Wind-up of yours: `['windup', fx]` with `spoil: n` | `fx` happens when next round begins (`fight.prep`). If you lose n Health or more in the round in which you prepared it, whatever took it, it is Spoiled. `['windup', fx, { again: true }]` stays prepared and happens every round; `spoiled: 'hand'` brings the card back when it is Spoiled |
+| Return: `returns: n` | When n more cards have been played this round, the card goes from the discard pile into the hand and costs 1 Effort less until the round ends. Once each round |
+| Forbidden: `['forbid', kind, n, rounds, from]` | Each time the enemy plays a card of the kind (`attack`, `guard`, `other`, `all`), the enemy first loses n Health; Guard does not block it. `rounds`: 1 this round, 2 this and next, 99 the fight; `from: 1` begins next round (`fight.ban`). `['forbidOne', n, rounds]` lets you choose the kind |
+| Blessed: `['bless', what, n]` | `what`: `choose`, `this`, `left` (the leftmost card), `hand`, `handGuard`. An attack card deals 3 more with its first attack for each blessing, any other card gives 3 Guard when played (`RULES.blessed`). It stays on that copy until the fight ends (`c.blest`) |
+| Trap: `trap: { on, fx, back }` | The card stays in play until the enemy plays what it waits for, and `fx` happens before that card takes effect. `on`: `attack`, `notAttack`, `second` (the second card of the round), `{ hits: n }` (an attack of n or more). `back`: it returns to the hand and does not go to the discard pile |
+| Pledge: `['pledge', what, n, fx]` | A promise about next round: `noAttack`, `noGuard`, `maxCards` (n). Kept: `fx` happens when you end that round. A card that breaks it costs 3 Health at once (`RULES.pledge`), and the Pledge is gone. The Oath is not broken by it |
+| `schools: [a, b]` | A card of two schools: offered only to a character who has both open, with weight 3 |
+| `token: true` | Never offered, only made by other cards (the Recruit) |
+| `onRite: fx` | On an Ally: happens when your Rite leaves the field |
+| `firm: true` | On a Rite: it is not broken by the Health you lose |
+| `hush: n` | While the card is in the deck: each card costs 1 Effort less, and no more than n cards can be played a round (Carveth's Silence) |
+| `bristle: n` | On an enemy's Guard card: n more Guard for each attack card you play this round |
+
+### Effects
+
+| Effect | Does |
+|---|---|
+| `['fallNow']` | What you have prepared with a Wind-up happens now |
+| `['winBack', n]` | Heals up to n Health, but only Health lost this round or last round |
+| `['dropGuard', n]` | You lose n Guard (`'all'`, `'half'`). The counter `spentGuard` says how much it was |
+| `['purse', most, back]` | You pay up to `most` coin; the counter `paidCoin` says how much. `back`: it comes back if you slay the enemy this round |
+| `['price', blood, coin, fx]` | You choose what you pay: Health or coin |
+| `['lastly', question, fx]` | `fx` when you end the round, if the question then holds |
+| `['credit', min, fx]` | `fx` when you end the round, if your attacks took `min` Health or more in it |
+| `['later', r, fx]` | `fx` when the r-th round from now begins (`fight.later`) |
+| `['outOfTurn']` `['sameAgain']` `['unlearn']` | The enemy's cards of this round and next round change places; next round the enemy plays the same cards; a card you choose is not played again in this fight. The first two do nothing against the Mindless |
+| `['steal', most]` | The last card the enemy shows is not played; if it is an attack, you make it instead, up to `most` damage |
+| `['bareNext']` | The enemy begins next round without Guard |
+| `['cancelIt']` | Within a Trap: the card that sprang it does nothing |
+| `['conjure', id, n]` `['muster', n, up]` | n cards that last until the fight ends go into your hand; `muster` makes Recruits |
+| `['hone', all]` `['twin', n]` | A card in your hand (or all) is upgraded for this fight; a card in your hand is copied for this fight, and the copy costs 1 less once |
+| `['sift', n]` `['callTop', keep]` `['putBy']` | Look at the top n cards of the draw pile and take one, the others are discarded; name the kind of the top card; a card stays in the hand for next round and costs 1 less |
+| `['setAside', fx]` `['throwAll', shed]` | Set aside a card of the hand; discard the whole hand (`shed`: Burdens are set aside) |
+| `['fare', free, fx]` | A card of your hand leaves your deck for the rest of the run |
+| `['shut', n]` | You can play n more cards this round |
+| `['echo']` | The next attack or Guard card you play for 1 Effort or less happens twice |
+| `['stanceNow']` `['firstFree']` `['backNext']` | The Stance of the last card you played happens now; the first card of next round costs nothing; this card comes back next round |
+| `['giveUp', fx]` | Your Rite is broken, or your Ally falls, and `fx` happens |
+| `['either', [[label, fx], …]]` | You choose one of several effects |
+
+The enemy's cards use `['shakeOff']` (half of the Hex and the Bleed on the enemy goes), `['strip']` (the card of yours that has been in play longest goes to the discard pile), `['setBack', n]` (your Rite counts n rounds less), `['taxNext', n]` (your first card next round costs n more), `['blankNext']` (your first attack next round deals no damage), `['banYou', n]` (each attack card you play next round costs you n Health), `['grab']` (the leftmost card in your hand is set aside when the round ends).
+
+### What the page is told
+
+Events: `prepared`, `windspoiled`, `forbid`, `forbidden` (the enemy pays: a `lose` follows), `blessed`, `pledge`, `pledgekept`, `pledgebroken`, `trap` (with `by`, the enemy's card), `return`, `lent`, `called`. State the page shows beside the numbers: `fight.prep`, `fight.pledges`, `fight.ban`, `fight.later`, `fight.debt`, `turn.banned`, `turn.blank`.

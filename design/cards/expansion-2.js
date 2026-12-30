@@ -1,15 +1,26 @@
-// Gravitas — the cards of the second expansion, as data. The design is design/cards/next/EXPANSION-2.md, the rules are engine-exp2.js, the check and the playtest check-exp2.js.
-//   const E2 = require('./cards-exp2.js');   E2.CARDS, E2.ORDER   your cards, each in the shape design/cards/cards.js gives a card
-//                                             E2.FOE_CARDS         cards for enemies, in the shape of design/cards/foes.js; E2.HOLDERS says who might hold them
-//                                             E2.PIC               for each card one line on what its picture shows
-//                                             E2.cards(api)        the same cards through the constructor of cards.js (api: { c, ENGINE, KEYWORDS }), to build them into the game as stone-rite.js is
-// c(where, id, name, type, tier, cost, text, fx, up, o) is the constructor of design/cards/cards.js. New in o: pic (the picture line), schools [a, b] (a card of two schools; where names the first),
-// and the fields of engine-exp2.js (returns, spoil, trap, onRite, firm, token, hush).
-'use strict';
-const { KEYWORDS: NEW, FIELDS } = require('./engine-exp2.js');
+// Gravitas — the second expansion: 145 cards of yours (every school, the common cards, cards of two schools, mythics) and 12 cards for enemies, with five new words.
+// What it is for, card by card, with its playtest: design/cards/next/EXPANSION-2.md. The rules are in play/game/fight.js under "EXPANSION 2", the effects in play/game/EFFECTS.md.
+// It is one file so that it can be read whole. The catalogues take their part with one line each:
+//   design/cards/cards.js    require('./expansion-2.js').cards(...)    the keywords and the cards
+//   design/cards/foes.js     require('./expansion-2.js').foes(...)     the enemies' cards; HOLDERS says what each is good against and for whom
+//   PIC                      for each card one line on what its picture shows
+// New in the last argument of a card: pic; schools [a, b] (a card of two schools: offered only to who has both open; the first is where it is filed);
+// returns, spoil, trap, onRite, firm, token, hush, bristle (what each does: EFFECTS.md, "Expansion 2").
+(function (root) { 'use strict';
+const FIELDS = ['returns', 'spoil', 'trap', 'onRite', 'firm', 'schools', 'token', 'hush', 'bristle', 'lasts', 'lights', 'stands'], PIC = {};
+// shown beside your character while it holds: the powers of a whole fight by themselves, and these for this round or the next
+const STANDS = {}; for (const id of 'oncredit eyeforeye openwall waitthrough notuntil singlestroke lookover ononeknee oncemore closequarters deadatnoon toomanyplans holdbreath'.split(' ')) STANDS[id] = 'round'; STANDS.nogoodchoice = 'next';
+const WORDS = {
+  return: { name: 'Return', home: 'quick', re: '\\bReturn(?:ed|s)?\\b', rule: 'Return with a number: when you have played that many more cards this round, this card goes from your discard pile back into your hand, and costs 1 Effort less until the round ends. It does so once each round.' },
+  forbidden: { name: 'Forbidden', home: 'curse', re: '\\bForbidden\\b', rule: 'Forbidden with a number: each time the enemy plays a card of the kind that is Forbidden, the enemy first loses that much Health. Guard does not block it.' },
+  blessed: { name: 'Blessed', home: 'faith', re: '\\bBlessed\\b', rule: 'A Blessed card that attacks deals 3 more damage with its first attack. Any other Blessed card also gives you 3 Guard when you play it. A card can be Blessed more than once, and it stays Blessed until the fight ends.' },
+  trap: { name: 'Trap', home: 'bleed', re: '\\bTraps?\\b', rule: 'A Trap stays in play until what it waits for happens. Then it does what it says, before that card of the enemy takes effect, and goes to your discard pile. Guard the enemy has already gained stays.' },
+  pledge: { name: 'Pledge', home: 'oath', re: '\\bPledges?\\b', rule: 'A Pledge is a promise about next round. If you have kept it when you end that round, the effect after “Kept” happens. If you break it, you lose 3 Health at once and the effect does not happen.' },
+  kept: { name: 'Kept', home: 'oath', re: '\\bKept\\b', rule: 'What a Pledge gives you if you keep it. It happens when you end the round the Pledge was about, before the enemy’s cards take effect.' },
+};
 
-function cards(api) { const { c } = api, PIC = api.PIC = api.PIC || {}; for (const k of FIELDS) if (!api.ENGINE.includes(k)) api.ENGINE.push(k);
-  const n = (where, id, name, type, tier, cost, text, fx, up, o) => { if (!o || !o.pic || !(o.f || o.token)) throw new Error(id + ' has no flavour or no picture'); if (o.trap && !o.lasts) o.lasts = {}; PIC[id] = o.pic; c(where, id, name, type, tier, cost, text, fx, up, o); };
+function cards(api) { const { c, KEYWORDS } = api; Object.assign(KEYWORDS, WORDS); for (const k of FIELDS) if (!api.ENGINE.includes(k)) api.ENGINE.push(k);
+  const n = (where, id, name, type, tier, cost, text, fx, up, o) => { if (!o || !o.pic || !(o.f || o.token)) throw new Error(id + ' has no flavour or no picture'); if (o.trap && !o.lasts) o.lasts = {}; if (o.needs != null && o.lights == null) o.lights = o.needs; if (!o.stands && (STANDS[id] || /\["power"/.test(JSON.stringify(fx)))) o.stands = STANDS[id] || 'fight'; PIC[id] = o.pic; c(where, id, name, type, tier, cost, text, fx, up, o); };
   const pair = (a, b) => (id, name, type, tier, cost, text, fx, up, o) => n(a, id, name, type, tier, cost, text, fx, up, Object.assign({ schools: [a, b] }, o));
   const ONCE = 'Once in a fight. ', FIGHT = ONCE + 'For the rest of the fight, ';
 
@@ -130,7 +141,7 @@ function cards(api) { const { c } = api, PIC = api.PIC = api.PIC || {}; for (con
   n('company', 'recruitdrum', 'The Recruiting Drum', 'trick', 2, 1, 'Lasting. A Recruit is added to your hand now and at the start of each round. Leaves play at the end of a round in which you lost [10] Health or more.', [['muster', 1]], ['Lasting. An upgraded Recruit is added to your hand now and at the start of each round. Leaves play at the end of a round in which you lost [10] Health or more.', [['muster', 1, true]], { lasts: { each: [['muster', 1, true]], until: { lostNow: 10 } } }],
     { lasts: { each: [['muster', 1]], until: { lostNow: 10 } }, f: 'It can be heard in three villages, and four mothers hate it.', pic: 'A drummer at a crossroads at dawn, figures coming toward him over the fields one by one.' });
   n('company', 'ninetylances', 'Roquesse’s Ninety Lances', 'companion', 3, 2, 'Deal {c12}, and [4] more for each Companion card you have played in this fight (up to [40] more).', [['hit', [12, 'companionsAll', 4, 40]]], ['Deal {c16}, and [5] more for each Companion card you have played in this fight (up to [50] more).', [['hit', [16, 'companionsAll', 5, 50]]]],
-    { f: 'Ninety rode out. She counted them back in herself.', pic: 'A long line of lancers coming over a ridge at a trot, a woman at their head with her visor up.' });
+    { f: 'Ninety rode out. He counted them back in himself.', pic: 'A long line of lancers coming over a ridge at a trot, a man at their head with his visor down.' });
 
   // ==== OATH: Pledges ====
   n('oath', 'swornstand', 'Sworn to Stand', 'guard', 0, 1, 'Oath. Gain {g9} Guard. Pledge: play no attack card next round. Kept: the enemy loses [13] Health.', [['guard', 9], ['pledge', 'noAttack', 0, [['lose', 13]]]], ['Oath. Gain {g9} Guard. Pledge: play no attack card next round. Kept: the enemy loses [20] Health.', [['guard', 9], ['pledge', 'noAttack', 0, [['lose', 20]]]]],
@@ -196,7 +207,7 @@ function cards(api) { const { c } = api, PIC = api.PIC = api.PIC || {}; for (con
   rite(own, 'longdrought', 'The Long Drought', 2, 1, { each: ['the enemy’s attacks deal [1] less damage for the rest of the fight', [['cutFight', 1]]], released: ['deal [8] damage', [['fieldHit', 8]]], ripe: ['the enemy loses [26] Health', [['lose', 26]]], at: 3 }, { released: ['the enemy loses [12] Health', [['lose', 12]]], ripe: ['the enemy loses [34] Health', [['lose', 34]]] },
     { best: true, f: 'First the ditch, then the well, then the talking.', pic: 'Cracked ground to the horizon, one soldier on his knees over a dry well.' });
   rite(own, 'bleaksisters', 'The Bleak Sisters', 3, 2, { each: ['deal [3] damage and gain [4] Guard', [['fieldHit', 3], ['fieldGuard', 4]]], firm: true, released: ['deal [10] damage', [['fieldHit', 10]]], ripe: ['deal [32] damage', [['fieldHit', 32]]], at: 3 }, { each: ['deal [5] damage and gain [6] Guard', [['fieldHit', 5], ['fieldGuard', 6]]] },
-    { f: 'Three stones at Keth. In some lights there are four.', pic: 'Three tall leaning stones on a moor in low light, their shadows not quite matching them.' });
+    { f: 'Nine stones at Keth. In some lights there are ten.', pic: 'Nine tall leaning stones on a moor in low light, their shadows not quite matching them.' });
 
   // ==== TWO SCHOOLS ====
   { const p = pair('oath', 'counter');   // The Sworn
@@ -271,8 +282,8 @@ function cards(api) { const { c } = api, PIC = api.PIC = api.PIC || {}; for (con
 }
 
 // ---- cards for enemies ----
-const FOE = {}, HOLDERS = {}, FOE_PIC = {};
-const e = (id, name, type, text, fx, o) => { FOE[id] = Object.assign({ id, name, type, kind: 'enemy', school: 'enemy', enemy: true, cost: null, tier: null, text, fx, up: null, flavour: o.f }, o.more); HOLDERS[id] = o.who; FOE_PIC[id] = o.pic; };
+const FOE = {}, HOLDERS = {};
+const e = (id, name, type, text, fx, o) => { FOE[id] = Object.assign({ id, name, type, kind: 'enemy', school: 'enemy', enemy: true, cost: null, tier: null, text, fx, up: null, flavour: o.f }, o.more); HOLDERS[id] = o.who; PIC[id] = o.pic; };
 e('x_teardown', 'Tear It Down', 'trick', 'The enemy gains {g5} Guard. The card of yours that has been in play the longest goes to your discard pile.', [['guard', 5], ['strip']], { f: 'Everything you had set up was in one place. That was convenient.', who: 'Reavers, besiegers, the Justiciar’s men: against Lasting cards and Traps. For a stage 2 plan in the third row, not before.', pic: 'A soldier pulling a standard down by its cloth.' });
 e('x_points', 'Hedge of Points', 'guard', '**Reads you**. The enemy gains {g6} Guard, and [3] more each time you play an attack card this round.', [['guard', 6]], { more: { bristle: 3 }, f: 'Each one you put in, it grew a new one.', who: 'The Brock, pikemen, hedge knights: against many small attack cards.', pic: 'A block of pikes tightening as a sword reaches in.' });
 e('x_shakeoff', 'Shake It Off', 'trick', 'The enemy gains {g6} Guard. The enemy loses half of the enemy’s **Hex** and half of the enemy’s **Bleed**.', [['guard', 6], ['shakeOff']], { f: 'A wet dog, a large one.', who: 'Champions and beasts of stage 3: a second answer to slow decks, once every fourth round at the most.', pic: 'A great hound shaking black water from its coat.' });
@@ -286,17 +297,26 @@ e('x_byorder', 'By Order', 'trick', 'The enemy gains {g4} Guard. Next round, eac
 e('x_secondrank', 'Second Rank', 'guard', 'The enemy gains {g4} Guard, and [3] more for each other card the enemy shows (up to [12] more).', [['guard', [4, 'theirOthers', 3, 12]]], { f: 'Behind each man was a man.', who: 'Bands and strong enemies that play 4 or 5 cards a round: the Guard that belongs into a wide row in the place of another attack.', pic: 'Two rows of shields, the second above the first.' });
 e('x_oldscore', 'Old Score', 'attack', 'Deals {a6}. From round [6] on, the enemy deals {a6} [2] times instead.', [['if', { round: 6 }, [['hit', 6, { times: 2 }]], [['hit', 6]]]], { f: 'He had been patient until now.', who: 'Any enemy of stage 3 and 4 with a plan of 4 rows: it tells you when the fight turns.', pic: 'Two notches cut into an axe handle, a thumb on the second.' });
 
-// ---- the constructor of design/cards/cards.js, for reading this file alone ----
-const ENGINE = ['traits', 'unplayed', 'onDraw', 'thrown', 'cheaper', 'costAll', 'spares', 'foeHealth', 'needs', 'needsText', 'forbids', 'wants', 'stance', 'most', 'each', 'released', 'ripe', 'ripeAt', 'broken', 'deed', 'falls', 'wardsRite', 'ripens', 'says', 'lasts', 'lights', 'from'];
-const BOLD = /Once in a fight|Used up|Follow-up|Unplayed|\bHeld\b|\bHex\b|Weakened|\bBleed\b|\bFear\b|\bSpoil(?:ed)?\b|\bBackstab\b|\bUnmarked\b|\bOaths?\b|\bFoul\b|\bOpen\b|\bLitany\b|\bBlood(?= \[)|\bBlood(?=,)|\bSteel(?=:)|\bKnown\b|\bRead(?=:)|Wind-up|\bStance\b|\bReturn(?= \[)|\bForbidden\b|\bBlessed\b|\bTraps?\b(?!\*)|\bPledges?\b|\bKept(?=:)|\bRecruits?\b|\bLasting(?=\.)|Wire at the Ankle|(?<=and a )Pitfall/g;
-const TRAITS = { held: /(^|[.:] )Held\./, once: /Once in a fight\./, oath: /^Oath\./, foul: /^Foul\./, litany: /Litany( \[\d+\])?\./ };
-const traitsOf = t => Object.keys(TRAITS).filter(k => TRAITS[k].test(t)), bold = t => t.trim().replace(BOLD, m => '**' + m + '**');
-function build() { const CARDS = {}, ORDER = [], api = { CARDS, ORDER, ENGINE: ENGINE.slice(), KEYWORDS: Object.assign({}, NEW), PIC: {} };
-  api.c = (where, id, name, type, tier, cost, text, fx, up, o) => { o = o || {}; if (CARDS[id]) throw new Error('card id used twice: ' + id); const card = { id, name, type, tier, cost, school: where }; if (where === 'common' || where === 'mythic') card.pool = where;
-    const upText = Array.isArray(up) ? up[0] : null; card.text = bold(text); card.fx = fx; const tr = traitsOf(text); if (tr.length) card.traits = tr; for (const k of api.ENGINE) if (o[k] != null) card[k] = o[k];
-    card.keywords = Object.keys(NEW).filter(k => new RegExp(NEW[k].re).test(text + ' ' + (upText || ''))); card.flavour = o.f || null; card.conditional = !!o.cond; if (o.needs != null && o.lights == null) card.lights = o.needs;
-    const u = {}; if (up[0] != null && up[0] !== text) { u.text = bold(up[0]); const t2 = traitsOf(up[0]); if (t2.join() !== tr.join()) u.traits = t2; } if (up[1]) u.fx = up[1]; Object.assign(u, up[2] || {}); card.up = u; card.best = !!o.best; CARDS[id] = card; ORDER.push(id); };
-  cards(api); return api; }
-const B = build();
-module.exports = { cards, CARDS: B.CARDS, ORDER: B.ORDER, PIC: Object.assign({}, B.PIC, FOE_PIC), FOE_CARDS: FOE, HOLDERS, KEYWORDS: NEW };
-if (require.main === module) { const by = {}; for (const id of B.ORDER) { const k = B.CARDS[id], s = k.schools ? k.schools.join('+') : k.school; (by[s] = by[s] || []).push(k); } let t = 0; for (const s in by) { t += by[s].length; console.log(`${s.padEnd(16)} ${String(by[s].length).padStart(2)}   ${by[s].map(k => 'curLM'[k.tier] + ' ' + k.name).join(', ')}`); } console.log(`${t} cards of yours, ${Object.keys(FOE).length} for enemies`); }
+// ================================================================ the second direction of each school, for its page ================================================================
+const SECOND = {
+  heavy: 'Some cards of this school are Wind-ups of your own: they happen when next round begins, unless you lose too much Health this round. So a round in which you prepare one needs Guard.',
+  quick: 'A card with Return comes back into your hand after you have played that many other cards, and it costs 1 Effort less then. So the order in which you play your cards matters.',
+  curse: 'Forbidden cards cost the enemy Health each time the enemy plays them. They work from the first round, and most against an enemy that plays many cards.',
+  blood: 'Some cards win back Health you have lost this round or last round, so a wound can be paid back if you strike hard enough at once.',
+  faith: 'A Blessed card is stronger for the rest of the fight, and a card can be Blessed several times.',
+  nerve: 'Some cards ask you to hold back: 1 attack in a round, Effort kept for next round, or cards kept in your hand.',
+  counter: 'Some cards let you lose Guard to deal damage, gain Effort, or draw cards.',
+  bleed: 'A Trap stays in play until the enemy does what it waits for, such as playing an attack card.',
+  fear: 'Some cards use up the Fear on the enemy for a large effect. The breaking point of the enemy goes back down then, so you choose between breaking the enemy and using the Fear.',
+  company: 'A Recruit is a small Companion card that costs nothing and lasts until the fight ends. Other cards give you Recruits, count them, or use them up.',
+  oath: 'With a Pledge you promise what you will not do in a round, and you are paid when that round ends if you kept to it. If you break the Pledge, you lose Health.',
+  foul: 'Some cards let you spend coin in the fight, or use the enemy’s own cards against the enemy.',
+  tempo: 'Some cards change the enemy’s rounds: two rounds change places, a round is played again, or a card is not played again in this fight.',
+  loft: 'Some cards are stronger if they are the first card you play in a round. So a round has a first card, a last card, and the cards between them.',
+  rite: 'Some Rites give the most when they are broken, and some beasts when they fall.',
+};
+const schools = S => { for (const id in SECOND) if (S[id]) S[id].plays += ' ' + SECOND[id]; };
+
+const api = { cards, schools, foes: a => { for (const id in FOE) { if (a.cards[id]) throw new Error('card id used twice: ' + id); a.cards[id] = Object.assign({}, FOE[id]); } }, PIC, HOLDERS, WORDS, FOE, SECOND };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Expansion2 = api;
+})(typeof self !== 'undefined' ? self : this);

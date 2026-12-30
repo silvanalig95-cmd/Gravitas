@@ -42,7 +42,7 @@ Data is built: `node play/game/data/make-places.js`, then `node play/game/data/b
 The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalogue of enemies: `node design/cards/make-foes.js` (writes `foes.md`).
 A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute; without `--look` it writes), then `data/build.js` again, then `plans.test.js`, which also refuses a round that takes too much at once (`design/cards/burst.js`; `tune-foes.js --guard` lowers the attacks until every enemy holds to it).
 
-**Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
+**Tests.** In `play/game/`: `fight`, `cards-exp1`, `cards-exp2`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
 `gauntlet`, `ledger`, `wanderers`, `ways`, `realms`, `orders`, `deaths`, `work` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, `orders`, `deaths`, and `work` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`; and `sound` (with test tones, no folder). `voices` can be run in three parts side by side
 (`1600`, `1366`, `decide` after the folder). `voices` and `input` fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-rarity.js` (no rarer card plainly worse than a commoner one, no name twice), `data/check-strokes.js` (every card has its animation on the battlefield), `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
@@ -62,11 +62,14 @@ synced copy is played). Do not bring it up to date.
 3. **Approved on 30 December** (`LIVING.md`, section 0): rivals in the
    Gauntlet, later, once the designer has judged the Gauntlet as it is.
 4. **The leftovers of the lore.**
+5. **The animations**: `dread` (about 46 cards) and `stand` (about 53 cards) come most often; a second form of each would help.
 
 Set aside by the designer: the name of the world. Not wanted for now: further schools (more cards for the schools there are, and playtesting, come first).
 
 ## Known and not yet dealt with
 
+- Expansion 2 (`design/cards/expansion-2.js`, `design/cards/next/EXPANSION-2.md`, `EFFECTS.md`) is built in: 145 cards, 12 enemy cards in 34 plans, six old cards rewritten. Its doubts stand at the end of its page: Hex that grows
+  with the enemy's cards, a second Rite in the hand, and the three cards that change a boss's plan. Six more words exist since: Return, Forbidden, Blessed, Trap, Pledge, Kept.
 - `ui/run-view.js`: the old `title()` body is dead code. `fight.js`: the term `ring` is unused.
 - `design/world/make-places.js`, `make-rewards.js`, `make-cards.js`, and `data/check-sheet.js` print old complaints and are not looked after.
 - The test bot can walk for hundreds of days without dying in about 1 run of 100, because a day costs nothing by itself.

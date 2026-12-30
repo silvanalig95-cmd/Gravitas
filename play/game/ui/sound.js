@@ -110,6 +110,8 @@
       case 'guard': play(q.style && has(q.style) && !STROKE[q.style] ? q.style : 'guard-up'); break;
       case 'broken': play('guard-breaks'); break; case 'heal': if (e.n) play('heal'); break; case 'hex': play('hex'); break; case 'bleed': play('bleed'); break; case 'fear': case 'doom': play('dread'); break;
       case 'weak': case 'cut': play('weaken'); break; case 'stronger': play('stronger'); break; case 'effort': case 'nerve': if (e.n > 0) play('rally'); break; case 'coin': play(e.n < 0 ? 'snatch' : 'coin-in'); break;
+      case 'prepared': play('sharpen'); break; case 'windspoiled': case 'pledgebroken': play('guard-breaks'); break; case 'pledge': case 'pledgekept': play('rally'); break; case 'blessed': play('light', { gain: .6 }); break;
+      case 'forbid': play('hex'); break; case 'trap': play('snatch'); break; case 'return': play('card-draw'); break;
       case 'draw': case 'discarded': play('card-draw'); break; case 'shuffle': play('shuffle'); break;
       case 'low': play('low-health'); break; default: break; } }
   const fall = how => { play(how === 'slain' ? 'foe-dies' : how === 'dead' ? 'you-die' : 'foe-breaks'); };

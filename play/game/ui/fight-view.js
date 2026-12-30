@@ -195,8 +195,21 @@ function mount(el, S, opts) {
       // the count your Litany cards go by: first in the row, whenever your deck holds a Litany card
       if (usesLitany()) { add('litany', '', `Litany cards played: <b>${v.litany == null ? V.litany : v.litany}</b>`, `Litany: <b>${v.litany == null ? V.litany : v.litany}</b>`, { h: 'Litany', i: 'litany', k: `${plural(V.litany, 'Litany card')} played in this fight`, t: [G('litany'), P.litany2 ? 'Each Litany card you play counts twice in this fight.' : null] }); out[out.length - 1].cls = 'gv-lit'; }
       // expansion 1 (added lines): your cards in play (Lasting), then what a card you played makes hold for this round, the next round or this fight. Early in the row, so that a full row folds other plates first
-      for (const c of F.inPlay || []) add('card', 'good', `In play: <b>${K.esc(X.def(c).name)}</b>`, null, { card: c.id, up: !!c.up, t: c.since ? `In play since round ${c.since}.` : 'In play since this fight began.' });   // the card beside it explains Lasting
-      for (const e of F.standing || []) if (!e.round || e.round >= F.round) add('card', '', `${!e.round ? 'For this fight' : e.round > F.round ? 'Next round' : 'This round'}: <b>${K.esc(X.def(e).name)}</b>`, null, { card: e.id, up: !!e.up, t: !e.round ? 'You played this card. What it says holds until this fight ends.' : e.round > F.round ? 'You played this card. What it says about next round is still to come.' : 'You played this card. What it says holds until this round ends.' });
+      for (const c of F.inPlay || []) add(X.def(c).trap ? 'trap' : 'card', 'good', `${X.def(c).trap ? 'Trap' : 'In play'}: <i class="nw">${K.esc(X.def(c).name)}</i>`, null, { card: c.id, up: !!c.up, t: c.since ? `In play since round ${c.since}.` : 'In play since this fight began.' });   // the card beside it explains Lasting
+      for (const e of F.standing || []) if (!e.round || e.round >= F.round) add('card', '', `${!e.round ? 'For this fight' : e.round > F.round ? 'Next round' : 'This round'}: <i class="nw">${K.esc(X.def(e).name)}</i>`, null, { card: e.id, up: !!e.up, t: !e.round ? 'You played this card. What it says holds until this fight ends.' : e.round > F.round ? 'You played this card. What it says about next round is still to come.' : 'You played this card. What it says holds until this round ends.' });
+      // expansion 2: what you have prepared, with what would Spoil it; what you have pledged; what is put off
+      { const P1 = st.P, lost = (T.lost || 0) + (P1 && !F.done ? P1.taken || 0 : 0), nm = p => `<i class="nw">${K.esc(X.def(p).name)}</i>`;
+        for (const p of F.prep || []) { const safe = p.spoil == null || T.firm, off = !safe && lost >= p.spoil; add('s-heavy', off ? 'bad' : 'good', `Wind-up, next round: ${nm(p)}${safe ? '' : ` (Spoil: ${(off ? bad : good)(`${T.lost || 0} of ${p.spoil}`)})`}`, `Wind-up: ${nm(p)}${safe ? '' : `, Spoil ${(off ? bad : good)(`${T.lost || 0}/${p.spoil}`)}`}`,
+          { card: p.id, up: !!p.up, t: [safe ? 'It happens when next round begins. Nothing can Spoil it this round.' : `It happens when next round begins, unless you lose ${p.spoil} Health or more this round. You have lost ${T.lost || 0}.`, off ? `If the round ended now, you would have lost ${lost}, and it would be Spoiled.` : null].filter(Boolean) }); }
+        for (const p of F.pledges || []) { const now1 = p.at === F.round, what = p.what === 'noAttack' ? 'no attack card' : p.what === 'noGuard' ? 'no Guard card' : `no more than ${plural(p.n, 'card')}`; add('s-oath', now1 ? 'good' : '', `Pledge, ${now1 ? 'this' : 'next'} round: play ${what}${now1 && p.what === 'maxCards' ? ` (${T.played} played)` : ''}`, `Pledge${now1 ? '' : ', next round'}: ${what}`,
+          { card: p.id, up: !!p.up, t: [`You promise to play ${what} ${now1 ? 'this' : 'next'} round. If you keep it, what stands after “Kept” happens when you end that round.`, `If you break it, you lose ${X.RULES.pledge} Health at once.`] }); }
+        for (const p of (F.later || []).filter(p => p.at > F.round && !(F.standing || []).some(e => e.id === p.c.id && e.round >= F.round))) add('hourglass', 'good', `In round ${p.at}: ${nm(p.c)}`, null, { card: p.c.id, up: !!p.c.up, t: `You played this card. What it says happens when round ${p.at} begins.` });
+        if (F.debt) add('body', 'bad', `You lose ${bad(F.debt)} Health when ${F.debtAt > F.round ? 'next' : 'this'} round ends`, `Put off: ${bad(F.debt)} Health`, { h: 'Health put off', i: 'body', t: 'Health that attacks would have taken from you. You lose it when that round ends. If the fight ends before that, you do not lose it.' });
+        if (T.banned) add('forbid', 'bad', `Each attack card you play costs you ${bad(T.banned)} Health`, `Your attack cards: ${bad(sg(-T.banned))} Health each`, { h: 'Your attack cards', i: 'forbid', t: `Each time you play an attack card this round, you lose ${T.banned} Health.` });
+        if (T.blank) add('fight', 'bad', 'The first attack you make this round deals no damage', 'Your first attack: no damage', { h: 'Your first attack', i: 'fight', t: 'The first attack you make this round deals no damage. The numbers on your cards do not count it.' });
+        if (F.banYou) add('forbid', 'bad', `Next round, each attack card you play costs you ${bad(F.banYou)} Health`, `Next round, your attack cards: ${bad(sg(-F.banYou))} Health each`, { h: 'Your attack cards, next round', i: 'forbid', t: `Each time you play an attack card next round, you lose ${F.banYou} Health.` });
+        if (F.taxNext) add('effort', 'bad', `Next round, the first card you play costs ${bad(F.taxNext)} more Effort`, `Next round, first card: ${bad(sg(F.taxNext))} Effort`, { h: 'Your first card next round', i: 'effort', t: `The first card you play next round costs ${F.taxNext} more Effort.` });
+        if (F.blankNext) add('fight', 'bad', 'Next round, the first attack you make deals no damage', 'Next round, first attack: no damage', { h: 'Your first attack next round', i: 'fight', t: 'The first attack you make next round deals no damage.' }); }
       // what lies on you
       if (v.hex) add('hex', 'bad', `Hex on you: ${bad(v.hex)}`, null, { h: 'Hex on you', i: 'hex', t: [`You lose ${v.hex} Health when this round ends. Then the Hex on you goes down by 1.`, G('hex')] });
       if (v.bleed) add('bleed', 'bad', `Bleed on you: ${bad(v.bleed)}`, null, { h: 'Bleed on you', i: 'bleed', t: [`The next time you play a card that attacks, you first lose ${v.bleed} Health.`, G('bleed')] });
@@ -257,6 +270,12 @@ function mount(el, S, opts) {
     } else {
       for (const n of f.natures || []) { const g = K.gloss(n); out.push({ tag: g ? g.name : n, tip: g ? n : null }); }
       if (v.stalled) add('hourglass', 'good', 'The enemy is Stalled this round', null, { h: 'The enemy is Stalled', i: 'hourglass', t: G('stalled') });
+      // expansion 2: what is Forbidden to the enemy, by kind and by how long
+      { const KINDS2 = { attack: 'attack cards', guard: 'Guard cards', other: 'all other cards', all: 'every card' }, groups = {}; for (const b of F.ban || []) if (b.to >= F.round) { const now1 = b.at <= F.round, k = b.kind + (now1 ? '' : '>'); const g = groups[k] = groups[k] || { kind: b.kind, now: now1, n: 0, to: b.to }; g.n += b.n; g.to = Math.min(g.to, b.to); }
+        for (const g of Object.values(groups)) { const w = KINDS2[g.kind], till = !g.now ? 'next round' : g.to - F.round > 40 ? 'this fight' : g.to > F.round ? `until round ${g.to} ends` : 'this round'; add('forbid', 'good', `Forbidden to the enemy, ${till}: ${w} (${good(sg(-g.n))} Health each)`, `Forbidden: ${w} ${good(sg(-g.n))}`, { h: 'Forbidden', i: 'forbid', t: [`Each time the enemy plays ${g.kind === 'all' ? 'a card' : g.kind === 'attack' ? 'an attack card' : g.kind === 'guard' ? 'a Guard card' : 'a card that is neither an attack card nor a Guard card'}, the enemy first loses ${g.n} Health.`, G('forbidden')] }); }
+        if (f.sameNext) add('card', 'good', 'Next round the enemy plays the same cards again', 'Next round: the same cards', { h: 'The enemy’s next round', i: 'card', t: 'Next round the enemy plays the cards it shows this round.' });
+        if (f.bareNext) add('guard', 'good', 'The enemy begins next round without Guard', 'Next round: no Guard', { h: 'The enemy’s Guard, next round', i: 'guard', t: 'Guard that the enemy’s cards of next round give is taken away when that round begins.' });
+        for (const id of f.unlearned || []) add('none', 'good', `Not played again in this fight: <i class="nw">${K.esc(X.CARDS[id].name)}</i>`, null, { card: id, side: 'foe', t: 'The enemy does not play this card again in this fight.' }); }
       // what lies on the enemy
       if (f.armour) add('armour', 'bad', `The enemy’s Armour: ${bad(f.armour)}`, null, { h: 'The enemy’s Armour', i: 'armour', t: [`Each of your attacks deals ${f.armour} less damage to this enemy. The numbers on your cards do not count it.`, G('armour')] });
       if (v.hex) add('hex', 'good', `Hex on the enemy: ${good(v.hex)}`, null, { h: 'Hex on the enemy', i: 'hex', t: [P.hexTwice ? `The enemy loses ${v.hex} Health 2 times when each round ends.` : `The enemy loses ${v.hex} Health when each round ends.`, G('hex')] });
@@ -608,7 +627,8 @@ function mount(el, S, opts) {
     if (cost != null && cost > T.effort && /costs/.test(w)) { const tax = !T.played && T.tax ? T.tax : 0; return `Costs ${cost} Effort${tax ? ` (${tax} more for your first card this round)` : ''}. You have ${T.effort}.`; }
     return w; }   // what is left is the card's own condition, in the card's words
   function slotHtml(c, i, H) { const F = S.fight, asking = !!F.ask, why = whyNot(c), cost = X.cost(S, c), costly = why && cost != null && cost > F.turn.effort, tags = [];
-    if (c.held) tags.push({ html: `<span${K.tip('held')}>Held</span> for ${plural(c.held, 'round')}` }); if (why && why.trim() && !asking) tags.push({ html: K.esc(why), cls: 'why' });
+    if (c.held) tags.push({ html: `<span${K.tip('held')}>Held</span> for ${plural(c.held, 'round')}` }); if (c.blest) tags.push({ html: `<span${K.tip('blessed')}>Blessed</span>${c.blest > 1 ? ` ${c.blest} times` : ''}`, cls: 'blest' }); if (c.hold1 && !c.held) tags.push({ html: 'Stays for next round' });
+    if (why && why.trim() && !asking) tags.push({ html: K.esc(why), cls: 'why' });
     // a card whose condition holds right now is lit, whether or not you can pay for it
     let lit = false; try { lit = !F.done && !!X.lit && X.lit(c, S); } catch (e) { lit = false; }
     return `<div class="slot${st.sel.includes(c.uid) ? ' sel' : ''}" data-uid="${c.uid}" style="left:${H.xs[i]}px;top:${L.hand.y}px;z-index:${i + 1}">${K.card(c, S, { cls: (asking ? mayPick(c.uid) ? '' : 'dim' : why ? 'dim' + (costly ? ' costly' : '') : 'playable') + (lit ? ' lit' : '') + (st.fresh[c.uid] ? ' offered' : ''), tag: tags })}</div>`; }
@@ -1086,6 +1106,31 @@ function mount(el, S, opts) {
           else { V.foeAlly = 0; pop('The Ally falls', 'word fine', foeAllyAt(), { rise: 40 }); swap('.gv-foecards', foeCardsHtml(false)); await wait(200); } return;
         case 'allyheal': swapPlates(false); if (e.n) pop(`${K.icon('body')}${K.signed(e.n)}`, 'heal', plateAt('.gv-ally')); await wait(110); return;
         case 'foeripe': pop(`${K.icon('ripe')}Ripe`, 'word bad', at.cards(), { rise: 40 }); await wait(220); return; }
+      return step0(e, c); }; }
+  // what the second expansion's cards do, while it plays out
+  const X2EV = new Set('prepared windspoiled forbid blessed pledge pledgekept pledgebroken trap return'.split(' '));
+  { const step0 = step, cardAt = id => { const k = S.fight.foe.shown.find(x => x.id === id && !x.gone), n = k && q(`.fc[data-fuid="${k.uid}"]`); return n ? Object.assign({ k: 'x2' + k.uid }, midOf(n)) : at.cards(); };
+    // a card goes into your hand from your discard pile
+    const back = (R, uid) => { const F = S.fight, i = F.hand.findIndex(k => k.uid === uid), box = q('.gv-hand'); if (i < 0 || !box || q(`.slot[data-uid="${uid}"]`)) return; if (!V.hand.includes(uid)) V.hand.push(uid); V.discard = Math.max(0, V.discard - 1); const H = layHand(), tmp = doc.createElement('div'); tmp.innerHTML = slotHtml(F.hand[i], i, H);
+      const slot = tmp.firstElementChild, next = qa('.slot').find(n => F.hand.findIndex(k => k.uid === +n.dataset.uid) > i), from = pileSpot('.gv-disc', .25); box.insertBefore(slot, next || null); updPiles();
+      R.anim(slot.firstElementChild, [{ transform: `translate(${from.x + CW * .125 - (H.xs[i] + H.w / 2)}px, ${from.y + CH * .25 - (L.hand.y + CH)}px) scale(.25)`, opacity: .2 }, { transform: `translate(0, 0) scale(${H.s})`, opacity: 1 }], { duration: 270, fill: 'none' }); };
+    step = async function (e, c) { const R = c.R, wait = ms => R.wait(ms * (c.q || 1)), name = id => K.esc(X.CARDS[id] ? X.CARDS[id].name : '');
+      // the enemy pays for playing a card that is Forbidden: the number that rises says so
+      if (e.t === 'lose' && e.why === 'price' && c.forbid) { c.forbid = false; const was = LOSS.price; LOSS.price = 'Forbidden'; const p = step0(e, c); LOSS.price = was; return p; }
+      if (X2EV.has(e.t)) hear(e, { tier: rank(c), actor: c.actor });
+      switch (e.t) {
+        case 'prepared': updSide('me'); pop(`${K.icon('s-heavy')}Prepared<small>${name(e.id)}</small>`, 'word fine', at.fig('me'), { rise: 44 }); await wait(130); return;
+        case 'windspoiled': pop(`Spoiled<small>${name(e.id)}</small>`, 'word bad', at.fig('me'), { rise: 44 }); updSide('me'); await wait(220); return;
+        case 'forbid': updSide('foe'); pop(`${K.icon('forbid')}Forbidden`, 'word fine', at.fig('foe'), { rise: 44 }); await wait(120); return;
+        case 'forbidden': c.forbid = true; return;
+        case 'blessed': { const n = q(`.slot[data-uid="${e.uid}"] .cw`); if (n && !st.fast) { n.classList.remove('blessing'); void n.offsetWidth; n.classList.add('blessing'); } if (!c.blest) { c.blest = true; pop(`${K.icon('bless')}Blessed`, 'gold', at.hand(), { rise: 36 }); } await wait(60); return; }
+        case 'pledge': updSide('me'); pop(`${K.icon('s-oath')}Pledge`, 'word', at.fig('me'), { rise: 44 }); await wait(110); return;
+        case 'pledgekept': updSide('me'); stroke('oath', 'me', { soft: true }); pop(`${K.icon('s-oath')}Pledge kept`, 'word fine', at.fig('me'), { rise: 44 }); await wait(240); return;
+        case 'pledgebroken': updSide('me'); stroke('shatter', 'me'); pop('Pledge broken', 'word bad', at.fig('me'), { rise: 44 }); await wait(200); return;
+        case 'trap': { const D = X.CARDS[e.id], k = D && KINDS ? KINDS.of(D) : 'rope', n = cardAt(e.by); updSide('me'); stroke(KINDS && KINDS.own(D) ? 'strew' : k, 'foe', { tier: D ? D.tier || 0 : 0 }); c.hint = D && KINDS && KINDS.HIT_BY_ID[D.id] || k; pop(`${K.icon('trap')}${name(e.id)}`, 'word fine', n, { rise: 44 }); await wait(260); return; }
+        case 'return': back(R, e.uid); pop(`${K.icon('return')}Returns`, 'word fine', at.hand(), { rise: 36 }); await wait(130); return;
+        case 'lent': updSide('me'); pop(`${K.icon('hourglass')}${e.n}<small>put off</small>`, 'word', at.fig('me'), { rise: 44 }); await wait(130); return;
+        case 'called': pop(e.won ? 'Right' : 'Wrong', e.won ? 'word fine' : 'word bad', at.mid(), { rise: 40 }); await wait(200); return; }
       return step0(e, c); }; }
   { const snap0 = snap; snap = function () { const v = snap0(), A = S.fight.foe.ally; v.foeAlly = A ? A.body : null; return v; }; }
   // releasing the Rite: by the button on its plate, or with R

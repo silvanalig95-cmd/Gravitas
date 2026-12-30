@@ -1,0 +1,91 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of loft-and-low-gate.json, where that file has one, and take their people, things and places from it. The duellist before the masters is the enemy/r-faucane of road.json, in the same clothes and in another view.",
+  "card/firstintent": {
+    "shot": "deed",
+    "who": "two",
+    "light": "dawn",
+    "subject": "a long-legged fencer in a pale padded linen coat at the full stretch of a lunge, front knee bent deep, a grey longsword running out in one straight line from both gloved hands, and just beyond its point a startled man in a dark blue coat whose own blade is still half in its scabbard",
+    "setting": "on the wet planks of a river bridge, with pollard willows dim behind them, under a cold pink dawn sky",
+    "mood": "The other was open, and there was nothing to think about. Cold pink light on wet planks."
+  },
+  "card/cometoguard": {
+    "shot": "close",
+    "who": "one",
+    "light": "snow",
+    "subject": "an old grey-haired woman in a pale padded linen coat and thick leather gloves settling into guard, seen from the side, heels set wide and back straight, a grey longsword rising before her breast in both hands, its point at the height of a man's eyes",
+    "setting": "in a small walled yard swept half clear of snow, before a wall of dark wet timber, with more flakes coming down from a low grey winter sky",
+    "mood": "Heels, hips, hands: in that order for forty years. Soft snow light on pale linen."
+  },
+  "card/tapstep": {
+    "shot": "deed",
+    "who": "two",
+    "light": "storm",
+    "subject": "a light-footed fencer in a black hood and a pale padded linen coat skipping sideways with a grey longsword held low and out of the way, and two paces off a heavy man in a rust-red coat who stares along his own blade, which has been knocked a hand's breadth out of its line",
+    "setting": "on the wet grass of an old orchard, between two rows of bare trees, in thin slanting rain under a rain-dark sky",
+    "mood": "One tap to see whether he is awake, and gone before he answers. Grey rain-light on wet grass."
+  },
+  "card/secondintent": {
+    "shot": "close",
+    "who": "two",
+    "light": "fire",
+    "subject": "a crouching fencer in a pale padded linen coat, down low over one bent leg, a grey longsword sliding forward at hip height in both gloved hands, and before its point a tall man in a brown coat holding a thick staff up crosswise over his head against a blow that never came",
+    "setting": "in a vaulted gateway at night, lit from one side by a torch in an iron bracket",
+    "mood": "The first one was offered so that the second had room. Torchlight on pale linen."
+  },
+  "card/frombelow": {
+    "shot": "below",
+    "who": "two",
+    "light": "dusk",
+    "subject": "a fencer in a pale padded linen coat coming up out of a deep crouch with a grey longsword swinging upwards in both gloved hands, its point already higher than the fencer's black hood, and beyond it a big man in a rust-red coat leaning back behind a round shield that he holds much too high",
+    "setting": "on the stone steps of a water mill, against a dull violet dusk sky with one red bar of cloud",
+    "mood": "Nobody looks at the ground, and that is where it comes from. Dull violet light behind one rising blade."
+  },
+  "card/crookedguard": {
+    "shot": "person",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a quiet dark-haired woman in a pale padded linen coat, her wrists crossed before her breast in thick leather gloves, a grey longsword hanging slantwise before her from them with its point down beside her hip, her chin lifted and her eyes half shut",
+    "setting": "in a walled herb garden, with an old man in a long black coat dim behind her, his back turned, under a flat white-grey overcast sky",
+    "mood": "Every master forbids it, and every master uses it. Even grey light, and no hurry at all."
+  },
+  "card/bothfeet": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "window",
+    "subject": "a pair of worn flat-soled leather boots, each closed by one strap, planted wide on the edge of a chalked wooden floor, the near heel just lifting with white dust falling from it, the other sole pressed flat and heavy",
+    "setting": "seen from the stair at the height of the floorboards, with dark timber beneath them and a tall window full of dusty daylight behind",
+    "mood": "One to push with, and one to be somewhere else. Dusty daylight along bare boards."
+  },
+  "card/faucane": {
+    "shot": "back",
+    "who": "many",
+    "light": "window",
+    "subject": "a slender duellist seen from behind in a fitted black and wine-red doublet with one short cape, at the end of a finished lunge, a slim straight sword held out level, and before him behind a wooden rail a row of old men in long black gowns, all seated but one, who is slowly standing up",
+    "setting": "in a great fencing hall, on a dark floor chalked with circles, with tall windows full of pale daylight behind the row",
+    "mood": "They had forbidden it, and now they have seen it. Pale daylight and a long silence."
+  },
+  "card/cutrecover": {
+    "shot": "deed",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a tall red-haired woman in a pale padded linen coat standing upright with her grey longsword already back beside her shoulder in both gloved hands, the skirts of her coat still swinging from the turn, and two paces before her a straw-stuffed post whose cut top half is just beginning to slide off",
+    "setting": "in a practice yard behind a town hall, before a sunlit lime-washed wall, in low gold evening sun with long shadows",
+    "mood": "Out, across, and home, before the straw has noticed. Low gold light on a pale wall."
+  },
+  "card/passingstep": {
+    "shot": "pair",
+    "who": "two",
+    "light": "fog",
+    "subject": "a slim fencer in a black hood and a pale padded linen coat walking lightly towards us with a grey longsword laid back over one shoulder, and eight paces behind, on the same narrow way, a broad man in a brown coat still leaning forward with his arm thrust out at nobody",
+    "setting": "on a long narrow stone bridge in white morning fog, its low walls fading away behind them",
+    "mood": "One has gone by, and the other is still waiting for him. White fog, and two dark shapes that have changed places."
+  },
+  "card/valossefloor": {
+    "shot": "above",
+    "who": "nobody",
+    "light": "window",
+    "subject": "the dark oak floor of a great empty fencing hall, wide circles one inside another worn pale and hollow into its boards by many years of feet, and one single line of fresh dusty footprints going straight over all of them from side to side",
+    "setting": "in long bars of pale daylight that fall over the boards from a row of tall windows",
+    "mood": "Four hundred years went round here, and somebody went straight on. Pale still daylight on worn wood."
+  }
+}

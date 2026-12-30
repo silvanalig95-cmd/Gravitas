@@ -294,3 +294,8 @@
 /* on the enemy's side: the tag of an Ally of the enemy carries its Health */
 .gv .cw .tag.ally.would { background: #e7b0a6; box-shadow: inset 0 0 0 1px #ffe1da, 0 0 10px rgba(226, 96, 78, .55); }
 .gv .cw .tag.ally { background: #8fbf9c; box-shadow: inset 0 0 0 1px #c9e6d0; display: inline-flex; align-items: center; gap: 4px; } .gv .cw .tag.ally .ic { font-size: 11px; color: #7a231c; }
+/* the second expansion: a card that is Blessed carries a small tag, and is lit for a moment when it becomes so */
+.gv .cw .tag.blest { color: #f0dcae; border-color: #b89a5a; background: #241f16; }
+.gv .cw.blessing { animation: gv-bless .62s ease-out; } @keyframes gv-bless { 0%, 100% { box-shadow: 0 0 0 0 rgba(222, 184, 104, 0); } 30% { box-shadow: 0 0 0 3px rgba(222, 184, 104, .95), 0 0 26px 6px rgba(222, 184, 104, .55); } }
+@media (prefers-reduced-motion: reduce) { .gv .cw.blessing { animation: none; } }
+.gv .mk .nw { font-style: normal; color: var(--title); }   /* the name of a card in a marker */

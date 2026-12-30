@@ -87,7 +87,7 @@ function step(S, r) { const one = l => l[Math.floor(r() * l.length)];
 
 // ---- sheets by name: an event, doors, a service, a reward, cards, gear and a fight, with no map under them. Each says what was chosen. ----
 function byName() { let laid = 0, fights = 0; const rnd = seed => { let a = seed * 7919 + 1; return () => { a = (a * 1103515245 + 12345) & 0x7fffffff; return a / 0x7fffffff; }; };
-  const bare = seed => { const S = R.newRun(seed, WORLD.heroes[seed % WORLD.heroes.length]); S.me.body = S.me.max = S.me.max0 = 300; S.me.coin = 80; return S; };
+  const bare = seed => { const S = R.newRun(seed, WORLD.heroes[seed % WORLD.heroes.length]); S.me.body = S.me.max = S.me.max0 = 900; S.me.coin = 80; return S; };
   const still = (S, where) => { assert(!S.map, `${where}: a map appeared`); assert.strictEqual(S.phase, 'bare', `${where}: the phase was changed`); };
   // whatever is open is played to its end by the player with no plan; the game is saved and loaded on the way
   const close = (S, r, where) => { for (let n = 0; n < 5000; n++) { if (S.over || (!S.modal && !S.pending && !S.fight)) return S; assert(S.modal || S.fight, `${where}: a fight is owed and nothing is open`); if (S.fight) fights++; checkScreen(S, where);

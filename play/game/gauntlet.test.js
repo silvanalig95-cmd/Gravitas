@@ -85,7 +85,9 @@ for (let seed = 1; seed <= 14; seed++) { let S = G.newRun(seed, heroes[seed % he
     if (id !== was) { if (was) closed[was.split('.')[2]] = 1; was = id; opened[k] = 1; for (const x of (s && s.s === 1 && s.ids) || []) { const w = used.get(x), here = S.g.n + '.' + S.g.at; ok(!w || w === here, 'an event was laid twice: ' + x); used.set(x, here); }
       if ((loaded[k] || 0) < 3) { loaded[k] = (loaded[k] || 0) + 1; const A = JSON.parse(JSON.stringify(S)), B = JSON.parse(JSON.stringify(S)), ra = dice(n + 1), rb = dice(n + 1); ok(JSON.stringify(A) === JSON.stringify(S), 'the run is not plain data at ' + k); G.step(A); ok(JSON.stringify(A) === JSON.stringify(B), 'loading moved the run on at ' + k);
         for (let j = 0; j < 40 && !A.over; j++) { one(A, ra); if (j % 7 === 3) A.reloaded = 1; const C = JSON.parse(JSON.stringify(A)); delete A.reloaded; delete C.reloaded; one(B, rb); Object.assign(A, C); } ok(JSON.stringify(A) === JSON.stringify(B), `a run saved and loaded at ${k} went on differently (seed ${seed})`); } }
-    ok(S.over || S.modal || S.fight, 'nothing is open at ' + k); one(S, r); S.me.body = Math.max(S.me.body, 200); } ok(S.g.n >= 4 || S.over, `seed ${seed}: the run stood still in stretch ${S.g.n} at step ${S.g.at}`); }
+    ok(S.over || S.modal || S.fight, 'nothing is open at ' + k); one(S, r); S.me.body = Math.max(S.me.body, 200);
+    // somebody who cannot die and plays at random may end with a deck of Wounds: a fight of more than 60 rounds is ended for them
+    if (S.fight && !S.fight.done && !S.fight.ask && S.fight.round > 60) { S.fight.foe.body = 0; X.endRound(S); } } ok(S.g.n >= 4 || S.over, `seed ${seed}: the run stood still in stretch ${S.g.n} at step ${S.g.at}`); }
 for (const k of ['start', 'fight', 'elite', 'market', 'stall', 'job', 'doors', 'event', 'camp', 'lord', 'a fight of fight', 'a fight of elite', 'a fight of lord']) { ok(opened[k], k + ' was never opened'); ok(closed[k], k + ' was never closed'); ok(loaded[k], k + ' was never loaded'); }
 
 // ---- 3. the camp, the market, the heal after a lord, the level, the end ----

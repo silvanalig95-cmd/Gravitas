@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-blood.json, where that file has one, and take their people, things and places from it.",
+  "card/biteback": {
+    "shot": "sign",
+    "who": "nobody",
+    "light": "snow",
+    "subject": "a gaunt grey wolf with the broken shaft of an arrow in its haunch, turned right round on its hind legs to snap, its jaws wide open and red to the gums, a few red drops on the snow round it",
+    "setting": "on a white hillside before a line of black firs, under a cold blue winter sky",
+    "mood": "Hurt, and closer than they thought. Red teeth on white snow."
+  },
+  "card/oncredit": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "dusk",
+    "subject": "a man's hand with a fresh cut across the palm, holding out one half of a split hazel tally stick, the red running from the cut along the row of small notches and filling them one by one",
+    "setting": "over a rough plank counter by an open hatch, with the last red light of dusk falling on the wood",
+    "mood": "The body lends at once, and it will want it back. Deep red evening light on wet notches."
+  },
+  "card/closewound": {
+    "shot": "close",
+    "who": "two",
+    "light": "storm",
+    "subject": "a stout woman in a grey kerchief and a brown wool gown sewing up the shoulder of a man in a torn white shirt, who sits leaning back against her knee with a strap between his teeth, her arm raised and the long thread drawn tight",
+    "setting": "in the lee of a tall shield propped up against the wind, in driving rain under a dark blue storm sky",
+    "mood": "Thread, spit, and somebody else's knee to lie on. Cold rain light on one small careful piece of work."
+  },
+  "card/eyeforeye": {
+    "shot": "deed",
+    "who": "two",
+    "light": "clear",
+    "subject": "two big men of one height standing four paces apart and facing each other, one in a torn red coat and the other in a torn blue one, each with a bloodstained linen bandage bound slantwise over the same eye, and each with his fists hanging",
+    "setting": "on a trampled green beneath a great bare oak, under a bright clear blue sky",
+    "mood": "The judge has weighed both, and called it even. Hard bright daylight, and neither of them looking away."
+  },
+  "card/crossmead": {
+    "shot": "back",
+    "who": "many",
+    "light": "window",
+    "subject": "a lean barber seen from behind, in a long linen apron stained dark red, his sleeves rolled up and a small razor held down at his side, and before him two long rows of bandaged men sitting along both walls of a great barn, all looking up at him",
+    "setting": "with pewter basins standing in a line down the middle of the straw, in one broad shaft of daylight from the open barn door",
+    "mood": "The ninth day of it, and his hand has not shaken yet. One shaft of pale daylight over straw and linen."
+  },
+  "card/bloodineyes": {
+    "shot": "close",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a ragged man in a brown hood at the end of a wide underhand throw, his own forearm cut and his whole sleeve soaked red, and three paces before him a big man in a pale yellow coat reeling back with both palms pressed over his eyes, a long splash of red over the yellow",
+    "setting": "in a stubble field, in low orange evening sun that throws both shadows far over the straw",
+    "mood": "His own blood, as it happens, and he had some to spare. Low orange light and one long red splash."
+  },
+  "card/ononeknee": {
+    "shot": "back",
+    "who": "two",
+    "light": "fog",
+    "subject": "a kneeling man seen from behind, broad in a torn grey linen shirt with a red stain down one side, his head bowed and a short knife held flat against the small of his back, and four paces before him a knight in dented plate armour walking up to him with empty hands",
+    "setting": "on a beaten field with one broken fence, in thick pale fog",
+    "mood": "It looks like the end, and it is meant to. White fog round a man who is waiting."
+  },
+  "card/gatemoney": {
+    "shot": "below",
+    "who": "one",
+    "light": "night",
+    "subject": "a man in a black hood sitting astride the top of a high gatehouse wall, hauling up a fat leather bag on a long rope hand over hand, and under him the great oak gate of the town standing wide open on the dark",
+    "setting": "outside a walled town at night, with a red glow of torches on the underside of the arch, under torn cloud and a thin moon",
+    "mood": "Paid to open it, and gone before anybody asks for change. Cold moonlight on the wall, red light under it."
+  }
+}

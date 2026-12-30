@@ -1,0 +1,75 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-bleed.json, where that file has one, and take their people, things and places from it. The forester of Edmer's Snares is the Verderer (his words stand in the _thread of cards-foe-common.json), and the woman of Torga's Long Watch is enemy/r-torga, both in the same words, shortened.",
+  "card/anklewire": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "dawn",
+    "subject": "a thin dark wire drawn tight between two birch saplings and hung with drops of dew, and a hand's breadth behind it the leg of a big man, in mud-stained grey hose and a soft leather boot tied with thongs, just swinging forward",
+    "setting": "over a forest path in wet green grass, in pale first light at dawn",
+    "mood": "Set for a man who is looking at your eyes. Cold first light on a wire as thin as a hair."
+  },
+  "card/pitfall": {
+    "shot": "close",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a heavy man in a grey mail shirt and a red hood dropping straight down through a floor of snapping branches, already sunk to the waist in the earth, both arms flung up over his head and his mouth open, dead leaves bursting up all round him",
+    "setting": "on a path in an old beech wood deep in yellow leaves, in low golden afternoon sun between the trunks",
+    "mood": "It was dug for boar, and the boar went round. Gold light and flying leaves."
+  },
+  "card/waitwater": {
+    "shot": "pair",
+    "who": "two",
+    "light": "dusk",
+    "subject": "a big man kneeling at the edge of a still black pool, in a rust-red coat, his cupped palms at his mouth, and far behind him on the other bank a hooded huntsman in a moss-green wool coat standing quite still among the tall reeds, watching",
+    "setting": "by a marsh pool that mirrors them both, under a clear green and orange dusk sky",
+    "mood": "Everything drinks, sooner or later. Last orange light on black water."
+  },
+  "card/drivequarry": {
+    "shot": "above",
+    "who": "two",
+    "light": "snow",
+    "subject": "a running man in a rust-red coat seen from straight above between two long wattle fences that draw closer and closer together, and ten paces behind him a huntsman in a moss-green hooded wool coat walking after him with a short boar spear held level",
+    "setting": "on untouched white snow, the fences closing towards a dark gap in a fir wood",
+    "mood": "Not towards the dogs: towards the quiet part of the wood. Flat white snow light, and only one way to go."
+  },
+  "card/deadfall": {
+    "shot": "below",
+    "who": "nobody",
+    "light": "clear",
+    "subject": "an enormous rough oak log hanging slantwise over the path, its raised end propped on one thin notched stick, a cord tied to the stick and running away out of sight among the ferns",
+    "setting": "in a green summer wood, with hot clear sunlight and scraps of blue sky breaking through the leaves above",
+    "mood": "One log, one stick, and somebody with other things on his mind. Bright green light, and a great weight in it."
+  },
+  "card/edmersnares": {
+    "shot": "person",
+    "who": "one",
+    "light": "window",
+    "subject": "a lean grey-bearded forester in a dark green hooded coat, a silver-bound horn at his belt, holding a small loop of thin wire up to the light in a maimed hand that has kept only its thumb, and dozens more such loops hanging in rows from the beams behind him",
+    "setting": "in a low log hut, in grey daylight from one small window",
+    "mood": "It cost him most of a hand to learn, and nothing since. Thin window light on a hundred loops of wire."
+  },
+  "card/lieinwait": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "a hidden huntsman sunk to the shoulders in a bank of dead brown bracken, only the top of his moss-green wool hood, his dark eyes and the broad grey point of a short boar spear showing among the wet fronds",
+    "setting": "at the edge of a wood in heavy rain, under a low slate-blue storm sky",
+    "mood": "Three hours without moving, and then one small movement. Dim rain light on wet leaves."
+  },
+  "card/steadyhand": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a woman's lean hand in a moss-green wool cuff holding a thin skinning knife out level, her other palm closed under the wrist to steady it, and one red drop hanging from the point without falling",
+    "setting": "beside a small camp fire, with the pale linen shirt of a wounded man dim beyond the blade",
+    "mood": "The cut is already made, and she is only making sure of it. Small warm firelight on one still drop."
+  },
+  "card/longwatch": {
+    "shot": "close",
+    "who": "two",
+    "light": "night",
+    "subject": "a woman hunter sitting quite still on a high ledge, seen from the side, in a white reindeer-hide coat, frost in her red-brown hair and snow drifted up to her elbows, and far off behind her, small on the white floor of the pass, one dark traveller in a brown cloak coming with a lantern",
+    "setting": "between two steep white mountainsides, under a deep blue night sky full of stars",
+    "mood": "Eleven nights, and on the twelfth somebody comes. Blue starlight on snow, and one yellow spark."
+  }
+}

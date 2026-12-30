@@ -1,12 +1,12 @@
 # Expansion 2: a second direction for every school, cards of two schools, and cards for everybody
 
-A proposal with a playtest. Nothing of it is in the game: `play/game/fight.js`, `design/cards/cards.js`, and the plans of the enemies are untouched.
+Built into the game on 30 December 2026. This page says why each card exists, what was measured, and what stayed doubtful.
 
-| File | Holds |
+| Where | What |
 |---|---|
-| `cards-exp2.js` | the 145 cards of yours and 12 for enemies as data, in the shape of `design/cards/cards.js`, each with upgrade, flavour, and one line on its picture. `node design/cards/next/cards-exp2.js` prints the list |
-| `engine-exp2.js` | the rules they need, as one block that is laid over `fight.js`, the six glossary entries, and the change to how cards are offered |
-| `check-exp2.js` | plays every card plain and upgraded, holds each text against its effect, tries every rule as its sentence tells it, and lets bots draft and fight with and without the new cards |
+| `design/cards/expansion-2.js` | the 145 cards of yours and 12 for enemies, each with upgrade, flavour, and one line on its picture; the words; the sentence for each school's page |
+| `play/game/fight.js`, block "EXPANSION 2" | the rules; `play/game/EFFECTS.md`, section "Expansion 2", explains each effect and field |
+| `play/game/cards-exp2.test.js` | plays every card plain and upgraded, holds each text against its effect, tries every rule as its sentence tells it. With `--cards`, `--offers`, `--foes`, `--alone`, `--fuzz` it repeats the measurements below |
 
 The tables of cards below are printed from the data, so they cannot disagree with it. Numbers are the printed numbers, before the character's attributes.
 
@@ -239,7 +239,7 @@ Open at the start to the Sergeant. 27 cards: 9 companions, 10 trick, 4 attack, 4
 | **Open the Muster** | uncommon, trick, 1 | [3] **Recruits** are added to your hand. | [3] upgraded **Recruits** are added to your hand. | Three free Companion cards at once, for everything that counts Companion cards. Poor when played alone. | +1.4 (89); long: +0.3 (52) | A gate opening on a yard full of half-armed men turning their heads at once. |
 | **Fill the Gap** | uncommon, trick, 0 | Choose a Companion card in your hand. It is set aside until the fight ends. Gain {g12} Guard. | Choose a Companion card in your hand. It is set aside until the fight ends. Gain {g12} Guard and draw [1] card. | Somebody steps forward and does not come back. A Recruit is the cheapest answer, a named companion the dearest. | −0.4 (26); long: −5.8 (4) | A break in a line of shields, a hand on a boy’s back pushing him into it. |
 | **The Recruiting Drum** | rare, trick, 1 | **Lasting**. A **Recruit** is added to your hand now and at the start of each round. Leaves play at the end of a round in which you lost [10] Health or more. | **Lasting**. An upgraded **Recruit** is added to your hand now and at the start of each round. Leaves play at the end of a round in which you lost [10] Health or more. | A Recruit each round for as long as you do not lose too much Health in one. | +0.3 (59); long: +1.3 (63) | A drummer at a crossroads at dawn, figures coming toward him over the fields one by one. |
-| **Roquesse’s Ninety Lances** | legendary, companion, 2 | Deal {c12}, and [4] more for each Companion card you have played in this fight (up to [40] more). | Deal {c16}, and [5] more for each Companion card you have played in this fight (up to [50] more). | The end of a long fight played with people. Every Recruit was one lance. | −1.5 (4); long: +3.9 (89) | A long line of lancers coming over a ridge at a trot, a woman at their head with her visor up. |
+| **Roquesse’s Ninety Lances** | legendary, companion, 2 | Deal {c12}, and [4] more for each Companion card you have played in this fight (up to [40] more). | Deal {c16}, and [5] more for each Companion card you have played in this fight (up to [50] more). | The end of a long fight played with people. Every Recruit was one lance. | −1.5 (4); long: +3.9 (89) | A long line of lancers coming over a ridge at a trot, a man at their head with his visor down. |
 
 ## Oath
 
@@ -331,7 +331,7 @@ Open at the start to the Stone-Keeper. 19 cards: 6 Rites, 4 beasts, 4 attack, 3 
 | **Give It to the Stones** | uncommon, trick, 0 | Choose: your **Rite** is broken, or your **Ally** falls. Draw [2] cards and gain [1] Effort. | Choose: your **Rite** is broken, or your **Ally** falls. Draw [3] cards and gain [1] Effort. | Gives up the Rite or the beast for cards, and does what breaking or falling does. | +2.8 (89); long: −1.7 (42) | A garland and a knife laid in the hollow of a standing stone, the hollow dark and wet. |
 | **Set Them On** | uncommon, attack, 1 | Deal {a10}. Your **Ally** does at once what it does each round. | Deal {a10}. Your **Ally** does at once, [2] times, what it does each round. | An attack for the round in which your beast is healthy. | −0.0 (53); long: −3.1 (26) | A staff pointing forward, a beast leaving the ground beside it. |
 | **The Long Drought** | rare, rite, 1 | Each round: the enemy’s attacks deal [1] less damage for the rest of the fight. **Released**: deal [8] damage. **Ripe** after [3] rounds: the enemy loses [26] Health instead. | Each round: the enemy’s attacks deal [1] less damage for the rest of the fight. **Released**: the enemy loses [12] Health. **Ripe** after [3] rounds: the enemy loses [34] Health instead. | Makes the enemy weaker for good, one a round. Released early it is only a little damage. | +0.1 (58); long: +1.1 (53) | Cracked ground to the horizon, one soldier on his knees over a dry well. |
-| **The Bleak Sisters** | legendary, rite, 2 | Each round: deal [3] damage and gain [4] Guard. This **Rite** cannot be broken. **Released**: deal [10] damage. **Ripe** after [3] rounds: deal [32] damage instead. | Each round: deal [5] damage and gain [6] Guard. This **Rite** cannot be broken. **Released**: deal [10] damage. **Ripe** after [3] rounds: deal [32] damage instead. | A Rite that cannot be broken. Three rounds of a little, then all of it, if you let them stand. | +4.5 (95); long: +8.7 (95) | Three tall leaning stones on a moor in low light, their shadows not quite matching them. |
+| **The Bleak Sisters** | legendary, rite, 2 | Each round: deal [3] damage and gain [4] Guard. This **Rite** cannot be broken. **Released**: deal [10] damage. **Ripe** after [3] rounds: deal [32] damage instead. | Each round: deal [5] damage and gain [6] Guard. This **Rite** cannot be broken. **Released**: deal [10] damage. **Ripe** after [3] rounds: deal [32] damage instead. | A Rite that cannot be broken. Three rounds of a little, then all of it, if you let them stand. | +4.5 (95); long: +8.7 (95) | Nine tall leaning stones on a moor in low light, their shadows not quite matching them. |
 
 # Cards of two schools
 
@@ -531,7 +531,7 @@ An answer belongs in one row of a plan, and never in every row: a deck should be
 
 # The playtest
 
-About 127,000 fights, all with `check-exp2.js`. It uses the real fight engine with the block of rules laid over it, the real enemies with their written plans, and the game’s own bot, taught to value what the new rules make (a Trap that lies in wait, a Pledge, a blessing, Effort next round). The same bot plays the old cards.
+About 127,000 fights, all with what is now `play/game/cards-exp2.test.js`. It uses the real fight engine with the block of rules laid over it, the real enemies with their written plans, and the game’s own bot, taught to value what the new rules make (a Trap that lies in wait, a Pledge, a blessing, Effort next round). The same bot plays the old cards.
 
 1. **Every card among its own** (`--cards <hero> <school>`): decks with 4 new and 4 old cards of a school drawn at random, 700 to 1,500 fights at level 5, then a regression: what does one copy save? Three rounds of it, with changes after each. Fights last about three rounds here, and the bot wins 99 of 100. The error is about 1 point.
 2. **The same in long fights** (`… 9 <file> hard`): level 9, the enemies of the last two parts of the world and all bosses, 400 to 700 fights for a school, 3 to 7 rounds each, 74 to 99 of 100 won. The error is about 2 points.
@@ -590,22 +590,15 @@ The changes to school cards stand with each school. The others:
 - Cards of two schools for pairs that no character begins with. The rule for the offer is ready for them.
 - Eight more enemy cards that were only larger numbers.
 
-# How to merge it
+# How it was merged
 
-1. `engine-exp2.js` → `ADD` goes into `play/game/fight.js` before `const api = {`. It wraps `cost`, `play`, `hit`, `lose`, `endRound`, `nextRound`, and the playing of the enemy’s cards. The wrappers can later be folded into the functions they wrap. The other job has changed `fight.js` since this worktree was made (plans that grow with the rounds). The block was laid over that newer state as well, as it stood in the main checkout at the end of this job: all checks pass, and 238 fights against every enemy ran without a fault. The measurements are from the older state, in which enemies play fewer cards late in a fight. Forbidden and all that counts the enemy’s cards will be a little stronger in the newer one.
-2. New fields for the list `ENGINE` in `design/cards/cards.js`: `FIELDS` in engine-exp2.js (`returns`, `spoil`, `trap`, `onRite`, `firm`, `schools`, `token`, `hush`, `bristle`).
-3. The glossary: `KEYWORDS` (Return, Forbidden, Blessed, Trap, Pledge, Kept), and the longer lines for Wind-up and Spoil in `ALSO`.
-4. The offer: `twoSchools()` in engine-exp2.js shows the two places in `run.js` (`inSchool` and the weight in `drawCards`). `gauntlet.js`, the shops, and the collection must be looked through for a bare `K.school ===`.
-5. The face: `schoolMark` in `play/game/ui/kit.js` draws one symbol from `K.school`. For `K.schools` it draws two: rename the function to `schoolMark1` and add `const schoolMark = (K, t) => K.schools ? K.schools.map(s => schoolMark1(Object.assign({}, K, { school: s }), t)).join('') : schoolMark1(K, t);`. Tried, it is all that is needed.
-6. The fight page needs a place for: Traps (with the Lasting cards), your own Wind-up with the Spoil number beside your Health, what is Forbidden this round (on the enemy’s side, on the card of that kind), a mark for blessings on a card, and open Pledges with their end. Engine events: `trap`, `return`, `forbidden`, `power` with `k: 'later'`, and the lists `F.prep`, `F.ban`, `F.pledges`, `c.blest`.
-7. Enemy cards go into the pools and plans by hand, one row at a time, and then `tune-foes.js`.
-8. The words "you begin with", tours, and the school pages (`plays`, `with`) need a sentence each for the second direction.
-9. The pictures: one line for each card is in the tables and in `PIC` in cards-exp2.js.
+- **The enemy cards** went into 34 plans by hand (`foe-scripts.js`, `hunters.js`), each in the place of a card of its own kind, and the numbers of those enemies were set again with `tune-foes.js`.
+- **The six old cards that were almost never played** no longer ask for a card you may not hold. Shoulder It, Offer It Up, His Problem Now, Use the Pain, and Back to the Wall do something plain and do more when their condition is met; Lay It Down finds a Burden in the hand, the draw pile, and the discard pile.
+- **The fight page** shows a Trap and a card in play, your own Wind-up with its Spoil number, a Pledge with its round, and what is put off as plates beside your Health; what is Forbidden stands on the enemy's side; a Blessed card carries a tag.
+- **Decided as built:** a Pledge you break costs 3 Health and does not break the Oath. Return makes the card 1 Effort cheaper. Cards of two schools have weight 3. The two mythic prices stand.
 
 # Found on the way
 
-- A Held card that has been held keeps its count after it was played: `c.held` is never set back. Drawn again later in the same fight, Held Blow, Witch-Knot, Vigil, Wait for the Opening, and Pick Your Moment begin with the rounds of last time. If this is not intended, it is one line in `play`.
-- Six cards of today are played in fewer than 10 of 100 cases: Offer It Up, His Problem Now, Use the Pain, Lay It Down, Back to the Wall, Shoulder It. Five of them ask for a Burden in the hand. They should lose the condition or be cut.
 - Black Sky and other Rites are dead cards while a Rite stands (43 to 52 of 100 hands). Give It to the Stones helps. A better cure would be to let a new Rite release the one that stands.
 - Caltrops (Foul) does what Forbidden does and could use the word.
 
@@ -619,12 +612,8 @@ The changes to school cards stand with each school. The others:
 - **Loft** got the smallest second direction on purpose. It is the strongest school already.
 - **Text length.** Out of Turn, Call the Card, and Both Feet are long. If a card has to go for its text, these are first.
 
-# What the designer should decide
+# Left open
 
-1. **A Pledge you break** costs 3 Health and nothing more. Should it break the Oath as well? That would fit the word better and make every Pledge a danger to the deck. I think it would make people avoid them.
-2. **Return costs 1 less.** Without it the word is weak, with it Quick gets free second attacks. It is one number in one place.
-3. **Two-school cards at weight 3**: most runs see one or two. More would make the pair the main thing about a character.
-4. **Carveth’s Silence** (four cards a round, for the whole run) and **The Ferryman’s Fare** (a card leaves the run). Are these prices you want in the game?
-5. **The unwanted old cards** named above, about 20. This expansion does not touch them. I would rewrite the six that are never played before adding the new ones.
-6. **Which enemies get the 12 cards**, and from which stage. The table proposes holders; the plans belong to the other job.
-7. **Third school.** Should the page on which a third school is opened say which pairs it brings?
+- About 14 other old cards that few would choose are named under their schools ("What nobody wants"). They are untouched.
+- Should the page on which a third school is opened say which pairs it brings?
+- Should a new Rite release the one that stands? A second Rite in the hand is a dead card in 43 to 52 of 100 hands.

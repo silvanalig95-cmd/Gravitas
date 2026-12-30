@@ -1,0 +1,75 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-heavy.json, where that file has one, and take their people, things and places from it. The hangman of Drusk Eats Alone is figure/road-hangman, in the same words, shortened.",
+  "card/drawback": {
+    "shot": "deed",
+    "who": "many",
+    "light": "clear",
+    "subject": "a woodcutter twisted right round on his back foot, a big man in a grey-brown wool hood and a sheepskin coat, his long axe drawn far back behind his shoulder at the full length of his arms, and well away from him three yard men in brown coats edging back along the wall",
+    "setting": "in a farmyard of pale trodden dust before a long lime-washed barn, in hard noon sun under a clear deep blue sky",
+    "mood": "Everybody in the yard sees it coming, and that is the point. Hard bright noon on a white wall."
+  },
+  "card/planthaft": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "a kneeling woodcutter leaning hard into his long axe, a big man in a grey-brown wool hood and a sheepskin coat, the haft driven butt first into the mud and held upright before him in both fists like a gatepost, its broad dark iron head standing above his hood",
+    "setting": "on a ploughed slope with the rain lashing straight at him, under a black storm sky split by one pale yellow rent",
+    "mood": "The butt in soft ground, his weight behind it, and let it come. Pale storm light on wet iron."
+  },
+  "card/knockaside": {
+    "shot": "back",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a broad smith seen from behind, the straps of a brown leather apron crossed over his bare back, his long-handled sledgehammer swept right out to one side, and three paces before him a man in a rust-red coat dragged sideways off his feet after his own long spear, which spins away over the water",
+    "setting": "in the shallows of a wide ford with spray hanging in the air, in low orange evening sun on the water",
+    "mood": "He was about to do something clever, and now nobody will know what. Orange light on flying water."
+  },
+  "card/letfall": {
+    "shot": "below",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a broad smith leaning far out over the top of a high stone wall, bare-armed in a brown leather apron, both arms stretched out before him with the palms wide open, and just below them a great square block of grey stone beginning to drop",
+    "setting": "with the rough face of the wall rising at one side, under a low slate-grey sky with one long tear of yellow light",
+    "mood": "He does not throw it. He only stops holding it up. Flat grey light on a falling stone."
+  },
+  "card/fellingstroke": {
+    "shot": "pair",
+    "who": "two",
+    "light": "fog",
+    "subject": "a big woodcutter standing side-on with his feet set wide, in a grey-brown wool hood and a sheepskin coat, his long axe lifted high over his shoulder and held there, and ten paces beyond him a tall knight in dark plate armour standing stock-still among the pine trunks, as straight as they are",
+    "setting": "in a wood of tall bare pines, in pale blue-green fog with the trunks fading away one behind another",
+    "mood": "One stroke, and a moment first to think about it. Cold pale fog between black trunks."
+  },
+  "card/dorvelbell": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "dusk",
+    "subject": "a huge old bronze bell swung far out over the town, a long black crack running up its side from the rim, its iron clapper flung hard over, and crows bursting away all round it",
+    "setting": "in the open arch at the top of a square stone tower, with dark crowded roofs far below and a gallows on the bare hill beyond, under a smouldering red dusk sky",
+    "mood": "Cracked, enormous, and not going to stop: it is rung for hangings, and the town eats by it. Deep red light on old bronze."
+  },
+  "card/allcansee": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "snow",
+    "subject": "a town square packed to its walls with townsfolk in brown and grey hoods, every head lifted towards the bare plank platform in their middle, where a very tall heavy man in a close dark red hood and a long black leather coat holds one long broad sword straight up over his head",
+    "setting": "between steep white roofs, with trodden snow round the feet of the platform, under a heavy blue-grey winter sky",
+    "mood": "A field would do as well, but a field has no witnesses. Snow light, and one dark red hood above them all."
+  },
+  "card/axeonblock": {
+    "shot": "close",
+    "who": "many",
+    "light": "dawn",
+    "subject": "a long axe with a broad dark iron head, set down on a low oak block stained nearly black, its edge resting in the wood and its haft slanting up, and far behind it, small, a man in a white shirt climbing the last steps between two men in grey cloaks",
+    "setting": "on the bare boards of a scaffold strewn with straw, under a hard yellow dawn sky with one bar of black cloud",
+    "mood": "Set down gently, so that he has time to look at it. Hard yellow first light on a dark edge."
+  },
+  "card/druskalone": {
+    "shot": "through",
+    "who": "many",
+    "light": "fire",
+    "subject": "a broad quiet man of fifty with a shaved head and thick sloping shoulders, in a brown leather hood pushed back on his neck and a sleeveless leather jerkin, eating at a table laid for one, a coil of new rope beside his bowl, and far behind him the other guests crowded against the wall",
+    "setting": "seen from a dark cellar stair through its low round arch, in an inn room of long empty benches, by the light of one tallow candle on his table",
+    "mood": "Every inn keeps him the same table, and nobody ever asks to share it. One candle among empty benches."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-foul.json, where that file has one, and take their people, things and places from it. Brown hoods, town lanes, taverns and toll bars, by day as well as by night.",
+  "card/elbowknee": {
+    "shot": "deed",
+    "who": "two",
+    "light": "snow",
+    "subject": "a broad woman in a blue kerchief and a brown gown kilted to the knee, one bent elbow flung up as high as her chin and one knee already rising before her, and a step beyond her a toll-man in a rust-red coat tottering backwards with one hand clapped to his mouth",
+    "setting": "in the trampled snow of a cattle market, between wattle pens, under a low pale winter sky",
+    "mood": "Taught nowhere and known everywhere, and quick. Flat white snow light."
+  },
+  "card/somebodypays": {
+    "shot": "close",
+    "who": "many",
+    "light": "window",
+    "subject": "a stout innkeeper in a stained yellow apron and a thin man in a black hood sitting quite still at the corner of a tavern table, the thin one pushing a few silver coins over the boards with one fingertip, and behind them the whole dim room on its feet, men in brown coats swinging stools",
+    "setting": "in a low smoky tavern, in grey daylight from a small window beside the table",
+    "mood": "The brawl has its price, and this is where it changes owners. Cold window light on silver."
+  },
+  "card/nothisturn": {
+    "shot": "pair",
+    "who": "two",
+    "light": "dawn",
+    "subject": "a small thief in a brown hood slipping along a wall towards us with a whole sword belt bundled against his chest, the heavy scabbard hanging from it and its cut end trailing, and ten paces behind him a tall man in a red cloak feeling with one hand at his bare hip",
+    "setting": "in a walled inn yard, both of them dark against a pale yellow dawn sky over the open gate",
+    "mood": "He is reaching for something, and it has already left. Thin yellow light and quiet steps."
+  },
+  "card/hisownknife": {
+    "shot": "close",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a slight woman in a patched brown hood holding a long fine dagger out level before her, its hilt bound in silver wire, and beyond its point, backed flat against a timber wall with both palms raised, a heavy man in a red velvet coat, an empty silver-bound sheath hanging at his belt",
+    "setting": "at the end of a narrow lane, in a bar of low amber evening sun that falls between the houses",
+    "mood": "Good steel, and he had kept it very sharp. Low amber light on a small blade."
+  },
+  "card/fencrossing": {
+    "shot": "below",
+    "who": "one",
+    "light": "clear",
+    "subject": "a thickset man in a brown hood leaning far back at the height of a huge swing, both fists on a thick iron chain, and at the end of the chain, high and large over us, a small oak money box bound with iron bands, its lid sprung and silver coins streaming out of it",
+    "setting": "on the plank stage of a ferry among green reeds, against a hard bright blue sky with small fast clouds",
+    "mood": "It takes two men to lift it, or one who is angry enough. Hard clear sunlight on flying silver."
+  }
+}

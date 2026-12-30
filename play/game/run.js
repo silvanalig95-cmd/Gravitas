@@ -52,12 +52,14 @@ function die(S, cause) { if (S.over) return; const st = S.stats; S.over = { caus
 // ---- what things cost and what is offered ----
 function weighted(S, list, w) { let t = 0; for (const x of list) t += w(x); let r = rand(S) * t; for (const x of list) { r -= w(x); if (r < 0) return x; } return list[list.length - 1]; }
 function drawN(S, list, n, w) { const out = [], left = list.slice(); while (out.length < n && left.length) { const x = weighted(S, left, w); out.push(x); left.splice(left.indexOf(x), 1); } return out; }
-const inSchool = (S, K, school) => school === 'any' ? !['bound', 'burden', 'trophy', 'enemy'].includes(K.school) : school && school !== 'open' ? K.school === school : K.school === 'common' || S.me.schools.includes(K.school);
+// A card of two schools (`schools`) is offered only to who has both open, and then in either of them. A token (a Recruit, a Pitfall) is made by other cards and never offered.
+const inSchool = (S, K, school) => K.token ? false : K.schools ? K.schools.every(s => S.me.schools.includes(s)) && (!school || school === 'open' || school === 'any' || K.schools.includes(school)) : school === 'any' ? !['bound', 'burden', 'trophy', 'enemy'].includes(K.school) : school && school !== 'open' ? K.school === school : K.school === 'common' || S.me.schools.includes(K.school);
 // `most` on a card: how many copies of it your deck may hold. A card you hold that many of is no longer offered, and a shop that still has one does not sell it to you.
 const fullOf = (S, id) => { const K = Fight.CARDS[id]; return !!K && K.most != null && S.me.deck.filter(c => c.id === id).length >= K.most; };
+const PAIR = 3;   // how much more often a card of both your schools comes up: there are few of each pair, and most runs should see one
 function drawCards(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], C = Fight.CARDS, odds = ODDS[band(S)], lift = o.lift || 0;
   const ids = Object.keys(C).filter(id => { const K = C[id]; return K.type !== 'burden' && !K.bound && !K.enemy && K.tier >= lo && K.tier <= hi && inSchool(S, K, o.school) && (!o.type || K.type === o.type) && !(K.tier >= 3 && S.me.deck.some(c => c.id === id)) && !fullOf(S, id); });
-  return drawN(S, ids, o.n || 3, id => Math.max(.5, odds[Math.min(4, C[id].tier + lift)] || 0) * (C[id].school === 'common' ? .6 : 1)).map(id => ({ id })); }
+  return drawN(S, ids, o.n || 3, id => Math.max(.5, odds[Math.min(4, C[id].tier + lift)] || 0) * (C[id].schools ? PAIR : C[id].school === 'common' ? .6 : 1)).map(id => ({ id })); }
 function drawGear(S, o) { o = o || {}; const [lo, hi] = o.tier || [0, 2], odds = ODDS[band(S)], worn = Object.values(S.me.gear);
   if (S.g) worn.push(...(D.mapOnly || []));   // gauntlet: gear that does something only on the map is not offered in a run without one
   const ids = Object.keys(D.gear).filter(id => { const G = D.gear[id]; return G.tier >= lo && G.tier <= hi && (!o.slot || G.slot === o.slot) && !worn.includes(id) && !G.wants && !G.unique; }); return drawN(S, ids, o.n || 2, id => Math.max(.5, odds[D.gear[id].tier] || 0)); }

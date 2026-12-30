@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-quick.json, where that file has one, and take their people, things and places from it. The woman of Yrsa's Eel-Knife is enemy/r-yrsa, in the same words, shortened; the knife is the card's own.",
+  "card/inagain": {
+    "shot": "deed",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a lean man in a short yellow cloak gliding forward on bent knees, his slim sword carried low, a trail of his own wet footprints running in and out and in again behind him, and four paces before him a heavy man in a black quilted coat only now turning towards him",
+    "setting": "on a wide wet sand flat at low tide, with a thin line of surf far off, under a ribbed silver-grey sky",
+    "mood": "Out of reach is where he starts, and never where he stays. Flat silver light on wet sand."
+  },
+  "card/flick": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a wiry woman in a dark blue wool gown with her sleeves rolled up and a white linen cloth bound round her hair, seen from the side, her arm stretched out and her slim sword just flicked past a row of three tall candles, the first two out and trailing smoke, the third still burning",
+    "setting": "at a long oak table in a dark hall, lit by that last flame",
+    "mood": "A turn of the wrist and no more, and she has one left to do. One small flame and two threads of smoke."
+  },
+  "card/duckunder": {
+    "shot": "deed",
+    "who": "two",
+    "light": "snow",
+    "subject": "a slight man in a green hood dropped low on his haunches, one palm on the snow and his head tucked down, and a pace behind him a huge man in a shaggy brown bearskin carried half round by his own level swing, a great wooden club flying past high in the empty air",
+    "setting": "on a frozen mill pond with snow-laden willows behind, under a heavy violet-grey winter sky",
+    "mood": "It worked the first time, so it will work again. White snow, and a great deal of air where his head was."
+  },
+  "card/samedoor": {
+    "shot": "back",
+    "who": "two",
+    "light": "night",
+    "subject": "a lean housebreaker seen from behind, in a short black hooded cloak, a short knife in his lowered fist, easing open a low plank door whose iron lock hangs torn from the wood, and beyond him in the lit room a big man in a grey mail shirt at his supper, his back turned",
+    "setting": "in a narrow yard at night, with cold blue moonlight on the wall and warm lamplight in the widening gap",
+    "mood": "The lock was only strong the first night, and this is the third. Blue dark, and one bar of warm light."
+  },
+  "card/carrowboat": {
+    "shot": "above",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a flat square ferry boat seen from straight above in the middle of a broad brown river, hanging on one thick rope stretched from bank to bank, an old ferryman in a grey hood hauling on the rope, and a long smooth wake lying across the water behind",
+    "setting": "between two landing stages of black timber worn into the reedy banks, in low amber evening sun that turns the river to copper",
+    "mood": "It has crossed so often that the river waits for it. Copper light on slow water, and one long rope."
+  },
+  "card/cutandgone": {
+    "shot": "through",
+    "who": "two",
+    "light": "clear",
+    "subject": "a thin quick woman in a grey hood and a brown gown running towards us with a short knife held low, and ten paces behind her in the bright street a stout man in an ochre coat turning round the wrong way, one hand clapped to the back of his thigh",
+    "setting": "seen from the dark of a crooked alley through the ragged gap between two leaning timber houses, with a sun-white street behind them under a clear blue sky",
+    "mood": "By the time he has turned round, there are two cuts and nobody there. Hot white daylight beyond a dark gap."
+  },
+  "card/lookover": {
+    "shot": "close",
+    "who": "two",
+    "light": "dawn",
+    "subject": "a lean man in a patched ochre hood flinging one arm out to point over the heath, his mouth open in alarm, a short sword held back behind his hip in the other fist, and two paces before him a big man in a red quilted coat who has turned right round to look",
+    "setting": "on an empty heath with nothing on it but one far thorn bush, under a pink and pale green dawn sky",
+    "mood": "The oldest trick there is, and it is old because it works. Clean early light on an empty heath."
+  },
+  "card/eelknife": {
+    "shot": "person",
+    "who": "one",
+    "light": "storm",
+    "subject": "a small sinewy woman with sun-bleached hair hacked short, in a dark sealskin coat belted with cord, her bare forearms marked with thin old scars, holding a long narrow gutting knife upright before her breast, its grey blade worn as thin as a reed",
+    "setting": "before a drying rack hung with split eels on a shingle shore, with white surf behind it under a black storm sky",
+    "mood": "Thin, old and very quick, and nobody else has ever held it. Cold storm light on grey steel."
+  }
+}
