@@ -9,7 +9,7 @@ Our own story texts read awkwardly. So the game takes its flavour from texts tha
 4. No line for an occasion is better than a weak one. A line in a fight has at most 12 words.
 5. What a choice does is never told by such a line. It stands beside it, in plain words.
 
-**Sources** (all in the public domain; translators died more than 70 years ago)
+**Sources** (old works and old translations; Project Gutenberg and the Saga Database offer them as public domain. Checked for the USA only)
 
 | Short | Work | From |
 |---|---|---|
