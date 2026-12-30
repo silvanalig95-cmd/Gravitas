@@ -335,7 +335,7 @@ period deals them anew). `busy.news` names what is new on this visit. What becom
 `Run.returnOf(S, site)` gives `{ state, text, rule, n }` for a site dealt with, `null` otherwise. `state`: `over` (nothing more happens
 there), `open` (a town or service, as it was left), `new` (new offers or a new board wait), `quiet` (emptied: someone else may take it,
 or has and the player has not heard of it), `back` (held again, and the player knows by whom). `text` is the one line a screen shows
-("As you left it. A new board and new offers after you win 3 more fights.", "Empty. After some days someone else may hold this site.",
+("New errands and offers after you win 3 more fights.", "Empty. After some days someone else may hold this site.",
 "Held again: The Starved Deserter.", "Nobody has taken this site. It stays empty."); `rule` explains it on hover. `Run.returnHere(S, key?)` is the same for the town, or the one service, the player stands in. The result of a fight
 won at a site says in one line what becomes of the site, and where the enemy ran if it got away (`ret`).
 

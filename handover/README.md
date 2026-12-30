@@ -36,7 +36,7 @@ says how work is done here, what is built, what is open, and in which order it i
 | Followers with work (scout, carry goods or word, hold up a pursuer, go ahead, get in first), and what each does in camp | `work.js` (`S.map.work`) | `data/work.js` | `ui/work-view.js`, block THE WORK in `ui/run-view.js` | `MAP.md`, `design/world/living/WORK.md` |
 | One sheet after a fight: the cards and the gear that wait behind a result are chosen on the result itself (`Run.choices(S)` lists them, `Run.answer(S, q, j)` takes one or none) | `run.js` | none | `ui/run-view.js` (the sheet `result`) | `ui/README.md` |
 | Coin: what fights and errands pay is set by one pair of factors, `PURSE` in `run.js` (caches in `land.js`, jobs in `gauntlet.js`); prices are not touched by it | `run.js` | none | none | `MAP.md` |
-| The Gauntlet: fights and drafting without the map | `gauntlet.js` | as the run | `ui/gauntlet-view.js` | `design/gauntlet/GAUNTLET.md` |
+| The Gauntlet: fights and drafting without the map | `gauntlet.js`, `draft.js` (which cards are offered, three sets, three piles) | as the run; `data/kin.js` (what a card brings and needs: every new card is added there) | `ui/gauntlet-view.js` | `design/gauntlet/GAUNTLET.md`, `NEXT.md` |
 | What is heard: effects only (ambience and music are set aside, see `aside` in the list) | none | `sound/picked/manifest.js` and the takes beside it (written by the Studio's page **Sounds**); the list of sounds: `sound/sounds.json` | `ui/sound.js` (told by `hear()` in `ui/fight-view.js` and `ui/run-view.js`) | `sound/README.md` |
 
 Data is built: `node play/game/data/make-places.js`, then `node play/game/data/build.js` (writes `data/game.js`). The map: `node play/game/make-world.js`.
@@ -45,7 +45,7 @@ A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` set
 
 **Tests.** In `play/game/`: `fight`, `cards-exp1`, `cards-exp2`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
 `gauntlet`, `escape` (the three ends of a fight and what each brings), `ledger`, `wanderers`, `ways`, `realms`, `orders`, `deaths`, `work` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, `orders`, `deaths`, and `work` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`; and `sound` (with test tones, no folder). `voices` can be run in three parts side by side
-(`1600`, `1366`, `decide` after the folder). `voices` and `input` fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-rarity.js` (no rarer card plainly worse than a commoner one, no name twice), `data/check-strokes.js` (every card has its animation on the battlefield), `data/check-wording.js`, `design/cards/check-foes.js`
+(`1600`, `1366`, `decide` after the folder). `voices` and `input` fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-rarity.js` (no rarer card plainly worse than a commoner one, no name twice), `data/check-strokes.js` (every card has its animation on the battlefield), `data/check-kin.js` (every card a player can own has been looked at in `data/kin.js`), `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 
 **To play.** The designer plays from the synced repository with `Play Gravitas.cmd`, and paints with `Start Gravitas Art Studio.cmd` (`art/studio/app`,
@@ -57,7 +57,7 @@ synced copy is played). Do not bring it up to date.
 1. **The living map, holdings** (approved; `keep` in `data/work.js` is the prepared place for a follower who keeps one). Not to be built: a year
    of seasons, and anything kept between runs. The ledger (step 3), the people on the road with the rival wanderers (step 4), how you travel, the leads,
    and who is after you (step 5), a land at peace with realms that act (step 6), followers with work and work in camp, and rulers and lords who die without the player (step 7) are built: `LEDGER.md`, `WANDERERS.md`, `WAYS.md`, `REALMS.md`, `WORK.md`, `DEATHS.md`.
-2. **Waiting for the designer's verdict after play:** the enemies' plans, the Gauntlet's scarcity, the round played card by card (a switch in the menu), and the deeds,
+2. **Waiting for the designer's verdict after play:** the enemies' plans, the Gauntlet's scarcity and its round 1 (`design/gauntlet/NEXT.md`: kinds of stretch, two ways on, the stake, cards of every school), the round played card by card (a switch in the menu), and the deeds,
    loads, ties, and Renown of the living map (`DEEDS.md`; its open questions: fairs and sieges are rare, *Take their coin* is offered in nearly every war town, high Renown is seldom reached),
    the people on the road and the rivals (`WANDERERS.md`), the manners of travel, the leads, and the pursuers (`WAYS.md`), the empty seat, peace, and the acts of realms (`REALMS.md`), followers with work (`WORK.md`), and the deaths of rulers and lords (`DEATHS.md`): the open questions stand at their ends.
 3. **Approved on 30 December** (`LIVING.md`, section 0): rivals in the
