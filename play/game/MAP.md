@@ -304,8 +304,10 @@ hold at most 3.
 - The numbers were set with bots: `node play/game/run.test.js --map --bots 400`. A careful bot that takes only what lies on its way should
   come out 10 to 25% ahead in coin and cards of the same bot without errands, and one that takes everything should do worse than the careful one. `TUNE='{…}'`
   tries other numbers.
-- The page: the board from the town's sheet, the journal (key J), flags with the days left, the 3 sites of a Find and its land outlined, and
-  the way of the chosen promise drawn on the map. `Run.boardOf`, `Run.errands`, `Run.favourOf`, `Run.wayTo` give the page every number and sentence.
+- The page: the board from the town's sheet, the journal (key J), flags with the days left, the 3 sites of a Find ringed, and
+  the way of the chosen promise drawn on the map as a firm line. No land is outlined: an outline reads as a way. While an errand is being chosen (the board, the ledger) the map shows
+  that one alone, as near as it fits: the rest is dimmed, the sites of a Find carry letters with the days to each (the same letters stand in the text beside the map, and the pointer
+  on one draws the way to it), and every other errand shows only its number. `Run.boardOf`, `Run.errands`, `Run.favourOf`, `Run.wayTo` give the page every number and sentence.
 
 ## Coming back (run.js: RETURN, returnOf, returnHere)
 

@@ -125,8 +125,8 @@ function make(env) {
       <section class="lg-sec"><div class="t-label">Where and when you learned it</div>${(r.words && r.words.length ? r.words.map(w => `<div class="lg-kv"><span>${esc(w.text)}</span><em>${w.day == null ? 'before' : `day <b>${w.day}</b>`}</em></div>`).join('') : `<div class="lg-kv"><span>${esc(r.learned)}</span></div>`)}${r.where && r.grade !== 'rumour' ? `<div class="lg-kv"><span>From where you stand</span><em>${esc(r.where)}</em></div>` : ''}</section></div>
       ${r.kind === 'hunter' ? `<div class="pfoot">${K.btn('What you can do', { quiet: true, attrs: 'data-do="hunter"' })}</div>` : where != null ? `<div class="pfoot">${K.btn(`${esc(R.world(S()).sites[where].name)}, in the Places`, { quiet: true, attrs: `data-do="lgs:${where}"` })}</div>` : ''}</aside>`; }
   // where the live map stands on this leaf: { l, t, r, b } from the edges of the screen, and the sites it shows at once
-  function box(f, P) { const F = frame(f), T = chosen(P), W = R.world(S()), item = T || P.rows.length; return { l: F.x + LIST, t: F.y + HEAD, r: f.w - F.x - F.w + (item ? ITEM : 0), b: f.h - F.y - F.h, key: [T ? T.key : '', P.rows.map(x => x.k).join('/'), S().map.at, f.w, f.h].join(),
-    sites: T ? (T.site != null && R.know(S(), T.site) >= 1 ? [T.site] : []) : P.rows.flatMap(x => x.v.shown != null ? [x.v.shown] : x.v.maybe || []) }; }
+  function box(f, P) { const F = frame(f), T = chosen(P), W = R.world(S()), item = T || P.rows.length; return { l: F.x + LIST, t: F.y + HEAD, r: f.w - F.x - F.w + (item ? ITEM : 0), b: f.h - F.y - F.h, key: [T ? T.key : '', P.rows.map(x => x.k).join('/'), P.on ? P.on.k : '', S().map.at, f.w, f.h].join(),
+    sites: T ? (T.site != null && R.know(S(), T.site) >= 1 ? [T.site] : []) : (P.on ? [P.on] : []).flatMap(x => x.v.shown != null ? [x.v.shown] : x.v.maybe || []) }; }
 
   // ---------------------------------------------------------------------------------------------------------------- 2. realms
   const POS = [[77.9, 45], [11.9, 71], [49.6, 25.4], [62, 89.2], [45.3, 77.2], [26.5, 44], [13.3, 7.4], [88.9, 78.6]], MID = { '0-7': .4, '0-3': .54 };

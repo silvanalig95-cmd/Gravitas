@@ -416,3 +416,5 @@
 .rv-sheet.town.kt.more > .foot::after { opacity: 1; }
 .rv-sheet.town.kt .tknows { margin: 14px 0 4px; flex: none; }
 /* ============================================================================ end of KEEPERS ============================================================================ */
+/* the lettered sites of an errand that names none: the same letters stand on the map */
+.rv-plan .espots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; } .rv-plan .espots > span { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border: 1px solid var(--line); background: #15181e; font-size: 15px; color: var(--text); cursor: default; } .rv-plan .espots b { display: grid; place-items: center; width: 22px; height: 22px; background: var(--acc2); color: #17130a; font: 600 12px/1 'Cinzel', serif; } .rv-plan .espots > span:hover { border-color: var(--acc); } .rv-plan .espots.held b { background: #a9c8e8; color: #10202f; } .rv-plan .espots.held > span:hover { border-color: #a9c8e8; }
