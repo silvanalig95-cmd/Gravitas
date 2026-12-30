@@ -1,4 +1,6 @@
 # The takes stay on the computer that made them. Only those chosen for the game (picked/) are synced.
+takes/
+# Where they lay until the Studio 0.6.3; it moves them to takes/ when it starts.
 incoming/
 # A file the Studio is still writing.
 *.writing

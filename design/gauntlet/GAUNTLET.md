@@ -1,5 +1,7 @@
 # Gravitas — the Gauntlet
 
+What could come next, as a proposal: `NEXT.md`.
+
 The second way to play. Fight after fight, with things between them, and no map: the next thing happens by itself. You build your deck and your
 character while you fight, it gets harder until you die, and a longer run scores more. The way to play with the map is called the Journey.
 
