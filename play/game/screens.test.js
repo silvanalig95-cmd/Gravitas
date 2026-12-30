@@ -30,5 +30,17 @@ const path = require('path'); const { chromium } = require('playwright');
         v.destroy(); } catch (e) { msg = (e.stack || e.message).split('\n').slice(0, 3).join(' | '); }
       el.remove(); return msg; }, id);
     if (r || errs.length > before) bad.push(`${id} with a Rite and an Ally on the field: ${r || errs[errs.length - 1]}`); }
-  await b.close(); console.log(`${ids.length} enemies at 3 levels: ${ids.length * 3 - bad.length} of ${ids.length * 3} fight screens opened.`);
+  // Where you can see the enemy's next round, its cards stand small beside the row, each of them once, clear of the row and of the enemy's picture.
+  await p.setViewportSize({ width: 1920, height: 1080 }); let seen = 0;
+  for (const id of ids) { const before = errs.length;
+    const r = await p.evaluate(id => { const S = Run.newRun(13, 'crone'); S.me.body = S.me.max = 99; let msg = null; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(el);
+      try { Fight.begin(S, id, 2, {}); const F = S.fight; F.pw.foresee = 1; Fight.endRound(S); if (!F.done && !F.ask && F.ahead && F.ahead[0].length) { const v = FightView.mount(el, S, { art: () => null, fast: true, you: { name: 'x', fig: null }, place: null, terms: null, onEnd() {} });
+          const all = s => [...el.querySelectorAll(s)].map(n => n.getBoundingClientRect()), small = all('.ahead .pc'), preps = el.querySelectorAll('.prep:not(.off)').length, want = F.ahead[0].length - preps;
+          if (small.length !== want) msg = `${small.length} small cards for ${want} cards of the next round`;
+          for (const a of [...small, ...all('.ahead .plab')]) for (const o of [...all('.fc'), ...all('.prep .pc'), ...all('.gv-fig-foe'), ...all('.gv-sum .tk')]) if (a.left < o.right - 1 && o.left < a.right - 1 && a.top < o.bottom - 1 && o.top < a.bottom - 1) msg = msg || 'a small card of the next round lies over something else';
+          v.destroy(); if (!msg) msg = 1; } } catch (e) { msg = (e.stack || e.message).split('\n').slice(0, 3).join(' | '); }
+      el.remove(); return msg; }, id);
+    if (r === 1 && errs.length === before) seen++; else if (r || errs.length > before) bad.push(`${id}, next round in sight: ${r || errs[errs.length - 1]}`); }
+  if (seen < ids.length * .8) bad.push(`the next round was looked at for only ${seen} of ${ids.length} enemies`);
+  await b.close(); console.log(`The next round in sight: ${seen} enemies.`); console.log(`${ids.length} enemies at 3 levels: ${ids.length * 3 - bad.length} of ${ids.length * 3} fight screens opened.`);
   if (bad.length) { console.log(bad.slice(0, 12).join('\n')); process.exit(1); } })();

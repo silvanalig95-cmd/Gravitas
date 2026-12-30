@@ -122,6 +122,10 @@
 .gv .prep { position: absolute; top: 0; --ps: .68; } .gv .prep .plab { position: absolute; left: 0; top: -31px; text-align: left; font-size: 11.5px; white-space: nowrap; color: var(--acc2); letter-spacing: .2em; cursor: help; }
 .gv .prep::before { content: ''; position: absolute; left: -21px; top: -22px; height: calc(304px * var(--ps) + 22px); border-left: 1px solid #5d4d2f; box-shadow: 1px 0 0 var(--edge); }
 .gv .prep.off .plab { color: var(--muted); }
+/* the cards of next round, where you can see them: small, right of the row, behind a thin line; the pointer on one shows it whole (Kit.tip) */
+.gv .ahead { position: absolute; top: 0; } .gv .ahead::before { content: ''; position: absolute; left: -16px; top: -5px; height: calc(100% + 5px); border-left: 1px solid #5d4d2f; box-shadow: 1px 0 0 var(--edge); }
+.gv .ahead .plab { position: absolute; left: 0; top: -31px; font-size: 11.5px; line-height: 15px; white-space: nowrap; color: var(--acc2); letter-spacing: .2em; cursor: help; } .gv .ahead .plab .term { text-transform: none; letter-spacing: .04em; font: italic 13px/1px 'Spectral', serif; color: var(--muted); }
+.gv .ahead .pc { position: absolute; cursor: help; } .gv .ahead .pc:hover { z-index: 2; } .gv .ahead .pc > .cw { position: absolute; left: 0; top: 0; transform: scale(var(--ps)); transform-origin: 0 0; opacity: .82; pointer-events: none; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); transition: opacity .13s; } .gv .ahead .pc:hover > .cw { opacity: 1; }
 .gv .prep .pc { position: relative; } .gv .prep .pc > .cw { position: absolute; left: 0; top: 0; transform: scale(var(--ps)); transform-origin: 0 0; opacity: .7; transition: transform .13s ease-out, opacity .13s; box-shadow: -7px 5px 9px rgba(0, 0, 0, .6); } .gv .prep.on .pc > .cw { opacity: 1; }
 .gv:not(.busy):not(.dragging) .prep .pc:hover { z-index: 61; } .gv:not(.busy):not(.dragging) .prep .pc:hover > .cw { transform: scale(1); opacity: 1; }
 .gv .spoil { display: block; position: absolute; left: 0; right: 0; top: calc(304px * var(--ps) + 8px); padding: 7px 9px 7px; background: #111318f2; border: 1px solid #5d4d2f; border-left: 3px solid var(--acc); box-shadow: 0 0 0 1px var(--edge); cursor: help; text-align: left; }
@@ -188,7 +192,7 @@
 .gv.fast *, .gv.fast *::before, .gv.fast *::after { transition: none !important; animation: none !important; }
 
 /* Words that stand on the picture itself keep a dark ground of their own: a place may be bright. Over a dark picture this is not seen. */
-.gv .gv-top > span, .gv .gv-foecards > .t-label, .gv .gv-fdeck .t-label, .gv .gv-side .t-name, .gv .gv-side .barnum, .gv .gv-side .bar em .lab, .gv .gv-sum .warn, .gv .prep .plab, .gv .gv-band .cnt, .gv .gv-band .nxt, .gv .gv-effort .t-label, .gv .gv-effort .num, .gv .gv-effort .plays b { text-shadow: 0 0 2px #0b0c0f, 0 0 4px #0b0c0f, 0 0 8px #0b0c0f, 0 0 14px #0b0c0fd9; }
+.gv .gv-top > span, .gv .gv-foecards > .t-label, .gv .gv-fdeck .t-label, .gv .gv-side .t-name, .gv .gv-side .barnum, .gv .gv-side .bar em .lab, .gv .gv-sum .warn, .gv .prep .plab, .gv .ahead .plab, .gv .gv-band .cnt, .gv .gv-band .nxt, .gv .gv-effort .t-label, .gv .gv-effort .num, .gv .gv-effort .plays b { text-shadow: 0 0 2px #0b0c0f, 0 0 4px #0b0c0f, 0 0 8px #0b0c0f, 0 0 14px #0b0c0fd9; }
 
 /* ---- voice lines: what the one beside it says. The box takes no clicks and lies over nothing that is read or pressed (fight-view.js places it).
    It is hidden while an action plays out, and it lies above the veil of the sheet that ends the fight or asks whether the enemy may go. ---- */
