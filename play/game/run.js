@@ -25,7 +25,7 @@ function refresh(S) { const m = S.me, k = {}, want = []; const add = o => { for 
   m.kit = k; m.deck = m.deck.filter(c => { if (!c.bound) return true; const i = want.findIndex(w => w[0] === c.bound && w[1] === c.id); if (i < 0) return false; want.splice(i, 1); return true; });
   for (const [src, id] of want) if (Fight.CARDS[id]) m.deck.push({ id, bound: src });
   m.nerveMax = Math.max(1, 2 + Math.floor((m.attr.will || 0) / 2) + (k.nerve || 0) + (m.nerve0 || 0)); m.nerve = Math.min(m.nerve, m.nerveMax); m.max = Math.max(1, m.max0 + (k.max || 0)); m.body = Math.min(m.body, m.max); }
-const room = S => 1 + Math.floor((S.me.attr.presence || 0) / 2) + ((S.me.kit || {}).room || 0) - S.me.followers.length;
+const room = S => 1 + Math.floor((S.me.attr.presence || 0) / 2) + ((S.me.kit || {}).room || 0) - S.me.followers.length - (api.workAway ? api.workAway(S) : 0);   // THE WORK (added words): whoever is away keeps their place
 const hasTrait = (S, t) => S.me.traits.includes(t);
 const oathbound = S => S.me.traits.some(t => D.traits[t] && D.traits[t].oathbound);
 const burdens = (S, id) => S.me.deck.filter(c => !c.bound && Fight.def(c).type === 'burden' && (!id || id === 'any' || c.id === id));
@@ -90,7 +90,7 @@ function apply(S, fx, out) { const m = S.me; out = out || [];
       case 'mend': mend(S, a, b, out); break;
       case 'gear': equip(S, a, out); break;
       case 'gears': { const ids = a && a.ids ? a.ids.filter(id => D.gear[id] && !Object.values(m.gear).includes(id)) : drawGear(S, a); if (ids.length) push(S, { kind: 'gear', title: (a && a.title) || 'Something to carry', ids }); break; }
-      case 'follower': if (D.followers[a] && !m.followers.includes(a)) { if (room(S) > 0) { m.followers.push(a); refresh(S); out.push({ k: 'follower', id: a }); coJoined(S, a, out); } else out.push({ say: `${D.followers[a].name} cannot join you. You have no room for another follower.` }); } break;
+      case 'follower': if (D.followers[a] && !m.followers.includes(a) && !(api.workIs && api.workIs(S, a))) { if (room(S) > 0) { m.followers.push(a); refresh(S); out.push({ k: 'follower', id: a }); coJoined(S, a, out); } else out.push({ say: `${D.followers[a].name} cannot join you. You have no room for another follower.` }); } break;   // THE WORK (added words): not whoever is away
       case 'dismiss': if (m.followers.length === 1) apply(S, [['unfollow', m.followers[0]]], out); else if (m.followers.length) push(S, { kind: 'event', title: 'One follower leaves', text: 'Choose 1 of your followers. That follower leaves you for good.', options: m.followers.filter(f => !D.followers[f].stays).map(f => ({ label: D.followers[f].name, fx: [['unfollow', f]] })) }); break;
       case 'unfollow': if (!coLeaves(S, a, out)) break; m.followers = m.followers.filter(f => f !== a); refresh(S); out.push({ k: 'left', id: a }); break;
       case 'trait': if (D.traits[a] && !m.traits.includes(a)) { m.traits.push(a); refresh(S); out.push({ k: 'trait', id: a }); } break;
@@ -124,6 +124,7 @@ function needs(S, o) { const m = S.me, n = o.need || {}, l = [], ask = (what, me
   if (n.burden) ask('burden', mendable(S, n.burden).length, n.burden === 'any' ? 'Needs a Burden in your deck.' : `Needs ${an(Fight.CARDS[n.burden] ? Fight.CARDS[n.burden].name : n.burden)} in your deck.`, { id: n.burden });
   if (n.follower) ask('follower', n.follower === true ? m.followers.length : m.followers.includes(n.follower), n.follower === true ? 'Needs a follower.' : `Needs ${(D.followers[n.follower] || { name: n.follower }).name} as a follower.`);
   if (n.room) ask('room', room(S) >= 1, 'Needs room for 1 more follower.');
+  if (api.workNo) for (const e of o.fx || []) if (e[0] === 'follower' && api.workNo(S, e[1])) ask('away', false, api.workNo(S, e[1]));   // THE WORK (added line): whoever is away, and who does not travel with them
   if (n.gear) ask('gear', m.gear[n.gear] || Object.values(m.gear).includes(n.gear), SLOTS[n.gear] ? `Needs a piece of gear in your ${SLOTS[n.gear]} slot.` : `Needs ${(D.gear[n.gear] || { name: n.gear }).name}.`);
   if (n.coin != null) ask('coin', m.coin >= n.coin, `Needs ${n.coin} coin.`, { n: n.coin });
   if (n.body != null) ask('body', m.body > n.body, `Needs more than ${n.body} Health.`, { n: n.body });
@@ -1217,6 +1218,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
   if (RL && LIVING) { const r = RL.attach({ D, Fight, api: Object.assign({}, api), LIVING, TROUBLES, worldOf, realmAt, favourNow, moveFavour, growth, levelNow, won, know, learn, look, move, idleNow, push, landData, openErrands, breakErrand, dealt: (S, site) => dealt(S, site), apply: (S, fx, out) => apply(S, fx, out), advance, pass, travel, next, openFight, termsFor, fightOver, meet, nightRisk, returnOf, levelOf: api.levelOf, campPlan: api.campPlan }, api);
     pass = r.pass; travel = r.travel; meet = r.meet; next = r.next; openFight = r.openFight; termsFor = r.termsFor; fightOver = r.fightOver; breakErrand = r.breakErrand; nightRisk = r.nightRisk; returnOf = r.returnOf;
     Object.assign(api, { travel, next, returnOf }, r.api); } }
+// =====================================================================================================================================================
+// THE WORK (added block). Followers with work: one is sent away and comes back, or does not; and each does something in camp (step 7 of the living map).
+// The rules are in work.js, the words and the numbers in data/work.js. Here the run hands over what those rules read, and takes back the functions they wrap; the few lines above
+// that are marked THE WORK keep the place of whoever is away. Without work.js, or without its data, the game plays as it did.
+// =====================================================================================================================================================
+{ const WK = typeof module !== 'undefined' && module.exports ? require('./work.js') : root.Work;
+  if (WK && LIVING) { const w = WK.attach({ D, Fight, api: Object.assign({}, api), LIVING, TROUBLES, ERRANDS, worldOf, realmAt, moveFavour, won, know, learn, wayBetween, openErrands, errandView, mendable, upgradable, refresh, idleNow, dealt: (S, site) => dealt(S, site), keepErrand: (S, id) => keepErrand(S, id), apply: (S, fx, out) => apply(S, fx, out), pass, travel, openFight, termsFor, fightOver, nightRisk, camp, favourPrice, campPlan: api.campPlan }, api);
+    pass = w.pass; travel = w.travel; openFight = w.openFight; termsFor = w.termsFor; fightOver = w.fightOver; nightRisk = w.nightRisk; camp = w.camp; favourPrice = w.favourPrice;
+    Object.assign(api, { travel, camp }, w.api); } }
 // =====================================================================================================================================================
 // THE LEDGER (added block). What the traveller learned, where and when: S.map.log, and the six leaves that are read from it.
 // The rules are in ledger.js, what anybody knows at the start in data/ledger.js. Here the run hands over what those rules read, and lets them write down what

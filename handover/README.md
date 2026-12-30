@@ -30,6 +30,7 @@ says how work is done here, what is built, what is open, and in which order it i
 | People on the road, and rival wanderers: who is where on which day, meetings, what a rival does and does to your errands | `wanderers.js` (`S.map.road`) | `data/wanderers.js`; the rivals as enemies, with their cards, plans, and voices: `design/cards/rivals.js` | `ui/wanderers-view.js`, block THE ROAD in `ui/run-view.js` | `MAP.md`, `design/world/living/WANDERERS.md` |
 | How you travel (march, forced, by night, caravan, off the road), the leads to places on no chart, and who is after you | `ways.js` (`S.map.ways`) | `data/ways.js`, `data/leads.js`; the nine pursuers as enemies, with their cards, plans, and voices, and the Burden Footsore: `design/cards/hunters.js` | `ui/ways-view.js`, block THE WAYS in `ui/run-view.js` | `MAP.md`, `design/world/living/WAYS.md` |
 | A land at peace, the empty seat of a beaten lord, and what realms do (bounties, wardens, coin for a rival's post, borders given up, a price on you) | `realms.js` (`S.map.realms`) | `data/realms.js` | `ui/realms-view.js`, block THE REALMS in `ui/run-view.js` | `MAP.md`, `design/world/living/REALMS.md` |
+| Followers with work (scout, carry goods or word, hold up a pursuer, go ahead, get in first), and what each does in camp | `work.js` (`S.map.work`) | `data/work.js` | `ui/work-view.js`, block THE WORK in `ui/run-view.js` | `MAP.md`, `design/world/living/WORK.md` |
 | The Gauntlet: fights and drafting without the map | `gauntlet.js` | as the run | `ui/gauntlet-view.js` | `design/gauntlet/GAUNTLET.md` |
 
 Data is built: `node play/game/data/make-places.js`, then `node play/game/data/build.js` (writes `data/game.js`). The map: `node play/game/make-world.js`.
@@ -37,7 +38,7 @@ The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalo
 A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute), then `data/build.js` again.
 
 **Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
-`gauntlet`, `ledger`, `wanderers`, `ways`, `realms` (each `.test.js`; `ledger`, `wanderers`, `ways`, and `realms` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two
+`gauntlet`, `ledger`, `wanderers`, `ways`, `realms`, `work` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, and `work` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two
 fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 
@@ -47,12 +48,12 @@ merges.
 
 ## Open, in this order
 
-1. **The living map, step 7 and later** (approved): followers with work, work in camp, holdings. Not to be built: a year
+1. **The living map, holdings** (approved; `keep` in `data/work.js` is the prepared place for a follower who keeps one). Not to be built: a year
    of seasons, and anything kept between runs. The ledger (step 3), the people on the road with the rival wanderers (step 4), how you travel, the leads,
-   and who is after you (step 5), and a land at peace with realms that act (step 6) are built: `LEDGER.md`, `WANDERERS.md`, `WAYS.md`, `REALMS.md`.
+   and who is after you (step 5), a land at peace with realms that act (step 6), and followers with work and work in camp (step 7) are built: `LEDGER.md`, `WANDERERS.md`, `WAYS.md`, `REALMS.md`, `WORK.md`.
 2. **Waiting for the designer's verdict after play:** the enemies' plans, the Gauntlet's scarcity, the round played card by card (a switch in the menu), and the deeds,
    loads, ties, and Renown of the living map (`DEEDS.md`; its open questions: fairs and sieges are rare, *Take their coin* is offered in nearly every war town, high Renown is seldom reached),
-   the people on the road and the rivals (`WANDERERS.md`), the manners of travel, the leads, and the pursuers (`WAYS.md`), and the empty seat, peace, and the acts of realms (`REALMS.md`): the open questions stand at their ends.
+   the people on the road and the rivals (`WANDERERS.md`), the manners of travel, the leads, and the pursuers (`WAYS.md`), the empty seat, peace, and the acts of realms (`REALMS.md`), and followers with work (`WORK.md`): the open questions stand at their ends.
 3. **The playable on the web,** and the leftovers of the lore.
 
 Set aside by the designer: the name of the world. Not wanted for now: further schools (more cards for the schools there are, and playtesting, come first).

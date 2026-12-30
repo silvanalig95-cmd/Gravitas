@@ -26,7 +26,7 @@ has no map and no ledger: J does nothing there.
 ## What a saved run keeps
 
 `S.map.log`, a list of small lists `[day, kind, ids]`, written as things happen: where you came, what you learned of and from where, word of
-a trouble, how a fight ended, whom you met, who joined or left, promises made, kept, and broken, which way an enemy ran, who came after you, the leads, and what became of a land or of a realm and you. The kinds are listed
+a trouble, how a fight ended, whom you met, who joined or left, promises made, kept, and broken, which way an enemy ran, who came after you, the leads, what became of a land or of a realm and you, and what your followers did for you (kind `i`, `WORK.md`). The kinds are listed
 at the head of `ledger.js`. After 40 to 60 days it is 2 to 3.5 KB of a save of 12 to 18 KB. All the rest is derived from it and from what
 the run kept already.
 
