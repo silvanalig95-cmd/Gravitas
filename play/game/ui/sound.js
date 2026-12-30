@@ -15,6 +15,8 @@
 // - Every file is made as loud as its kind should be (LEVEL), and the silence before it is cut off, so a take needs no work by hand.
 // - Ambience is always there and quiet. Music is rare on the road: a piece, then a long rest. In a fight it goes on. Both change to another take
 //   of theirs when one has ended, if there is one.
+// - Ambience and music are set aside since 30 December: the list of sounds says so (sound/sounds.json, "aside"), so the Studio names none of them to
+//   the game, none is heard, and the panel has one level only. What stands here for them wakes when the list has them again.
 (function (root) {
   'use strict';
   const doc = root.document, LIST = () => (root.GRAVITAS_SOUNDS && root.GRAVITAS_SOUNDS.sounds) || {}, BASE = root.GRAVITAS_SOUND_BASE || '../../sound/picked/', any = () => Object.keys(LIST()).length > 0;
@@ -22,6 +24,7 @@
   // ---- which sound stands for what -------------------------------------------------------------------------------------------------------
   // Next of kin: while a sound has no take yet, the nearest that has one is heard. Only true relatives are named; the rest is silence.
   const KIN = { axe: ['sword'], spear: ['dagger', 'sword'], dagger: ['sword'], 'shield-bash': ['hammer'], bolt: ['arrow'], 'thrown-knife': ['arrow'], stone: ['hammer'], struck: ['fist'], ward: ['guard-up'], armour: ['guard-up'], bark: ['guard-up'],
+    parry: ['guard-up'], swarm: ['bite'], sharpen: ['armour'], drink: ['heal'], horn: ['rally'], quill: ['sheet'], snatch: ['coin-in'],
     'coin-out': ['coin-in'], 'foe-breaks': [], won: [], gate: ['bell'], 'amb-forest': ['amb-heath'], 'amb-mountain': ['amb-heath'], 'amb-battlefield': ['amb-heath'], 'amb-ice': ['amb-mountain', 'amb-heath'],
     'amb-camp': ['amb-heath'], 'amb-village': ['amb-town'], 'amb-tavern': ['amb-town'], 'amb-siege': ['amb-battlefield'], 'amb-hall': ['amb-catacomb'], 'amb-mine': ['amb-catacomb'],
     'mus-lord': ['mus-fight'], 'mus-gauntlet': ['mus-map'], 'mus-camp': ['mus-town'] };
@@ -30,7 +33,10 @@
   const bag = {}, last = {};
   function turn(id) { const all = takes(id); if (all.length < 2) return all[0]; let b = bag[id]; if (!b || !b.length || b.of !== all) { b = bag[id] = all.slice(); b.of = all; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } if (b[b.length - 1].file === last[id]) b.unshift(b.pop()); } const f = b.pop(); last[id] = f.file; return f; }
   // the strokes of ui/fight-fx.js. A stroke that has the name of a sound needs no line here.
-  const STROKE = { cut: 'sword', flurry: 'sword', heavy: 'axe', crush: 'hammer', thrust: 'spear', shot: 'arrow', charge: 'hooves', claw: 'claws', gore: 'blood', storm: 'lightning', coin: 'snatch' };
+  const STROKE = { cut: 'sword', cuts: 'sword', heavy: 'sword', reap: 'axe', club: 'hammer', lunge: 'spear', pikes: 'spear', lance: 'hooves', charge: 'hooves', bash: 'shield-bash', knife: 'thrown-knife', sling: 'stone', mob: 'fist', rope: 'whip', irons: 'armour', dust: 'dodge', shout: 'rally',
+    guard: 'guard-up', shields: 'guard-up', hedge: 'guard-up', wall: 'guard-up', stand: 'guard-up',
+    ready: 'sharpen', aim: 'sharpen', feint: 'dodge', measure: 'sheet', mend: 'heal', breath: 'dodge', net: 'whip', strew: 'armour', read: 'quill', oath: 'rally', gauntlet: 'armour', candles: 'light', cards: 'card-draw', dice: 'coin-out', pay: 'coin-out', sands: 'dread',
+    shatter: 'guard-breaks', curse: 'hex', fear: 'dread', doom: 'dread' };
   const LOSS = { hex: 'hex', bleed: 'bleed', counter: 'parry', doom: 'dread' };
   // the lands of the map and the places of the Gauntlet, by their kind; then by the ground
   const LAND = { 'market-town': 'amb-heath', 'pilgrim-road': 'amb-forest', 'old-road': 'amb-forest', 'standing-stones': 'amb-heath', heath: 'amb-heath', ferry: 'amb-marsh', garrison: 'amb-battlefield', 'fallen-hall': 'amb-hall', battlefield: 'amb-battlefield', mine: 'amb-mine', 'ice-road': 'amb-ice', catacomb: 'amb-catacomb' };
@@ -106,6 +112,8 @@
       case 'guard': play(q.style && has(q.style) && !STROKE[q.style] ? q.style : 'guard-up'); break;
       case 'broken': play('guard-breaks'); break; case 'heal': if (e.n) play('heal'); break; case 'hex': play('hex'); break; case 'bleed': play('bleed'); break; case 'fear': case 'doom': play('dread'); break;
       case 'weak': case 'cut': play('weaken'); break; case 'stronger': play('stronger'); break; case 'effort': case 'nerve': if (e.n > 0) play('rally'); break; case 'coin': play(e.n < 0 ? 'snatch' : 'coin-in'); break;
+      case 'prepared': play('sharpen'); break; case 'windspoiled': case 'pledgebroken': play('guard-breaks'); break; case 'pledge': case 'pledgekept': play('rally'); break; case 'blessed': play('light', { gain: .6 }); break;
+      case 'forbid': play('hex'); break; case 'trap': play('snatch'); break; case 'return': play('card-draw'); break;
       case 'draw': case 'discarded': play('card-draw'); break; case 'shuffle': play('shuffle'); break;
       case 'low': play('low-health'); break; default: break; } }
   const fall = how => { play(how === 'slain' ? 'foe-dies' : how === 'dead' ? 'you-die' : 'foe-breaks'); };
@@ -138,7 +146,8 @@
 #sndp label { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 12px; } #sndp input { width: 100%; height: 18px; margin: 0; accent-color: #c8a05a; cursor: pointer; }
 #sndp button { justify-self: center; margin-top: 3px; padding: 5px 16px; background: none; border: 1px solid var(--accd); color: var(--acc2); font: 600 14px Cinzel, Georgia, serif; letter-spacing: .05em; cursor: pointer; } #sndp button:hover { border-color: var(--acc); }`; doc.head.appendChild(st);
     const b = doc.createElement('button'), p = doc.createElement('div'); b.id = 'snd'; b.type = 'button'; b.title = 'Sound'; b.setAttribute('aria-label', 'Sound'); b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="yes" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="no" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/></svg>';
-    p.id = 'sndp'; p.hidden = true; p.innerHTML = [['sfx', 'Effects'], ['amb', 'Ambience'], ['mus', 'Music']].map(([k, n]) => `<label>${n}<input type="range" min="0" max="100" step="5" data-lv="${k}" value="${Math.round(set[k] * 100)}"></label>`).join('') + '<button type="button"></button>';
+    const kinds = new Set(Object.keys(LIST()).map(kindOf)), levels = [['sfx', 'Effects'], ['amb', 'Ambience'], ['mus', 'Music']].filter(([k]) => k === 'sfx' || kinds.has(k)); if (levels.length === 1) levels[0][1] = 'Volume';
+    p.id = 'sndp'; p.hidden = true; p.innerHTML = levels.map(([k, n]) => `<label>${n}<input type="range" min="0" max="100" step="5" data-lv="${k}" value="${Math.round(set[k] * 100)}"></label>`).join('') + '<button type="button"></button>';
     const show = () => { b.classList.toggle('off', set.off); p.lastElementChild.textContent = set.off ? 'Turn the sound on' : 'Turn the sound off'; }, open = v => { p.hidden = !v; b.classList.toggle('open', v); };
     b.addEventListener('click', e => { e.stopPropagation(); open(p.hidden); b.blur(); }); p.addEventListener('click', e => { e.stopPropagation(); if (e.target === p.lastElementChild) { set.off = !set.off; keep(); show(); level(); e.target.blur(); } });
     p.addEventListener('input', e => { const k = e.target.dataset.lv; if (!k) return; set[k] = +e.target.value / 100; keep(); level(); stage(); }); p.addEventListener('change', e => { if (e.target.dataset.lv === 'sfx') play(['guard-holds', 'sword', 'coin-in', ...Object.keys(LIST())].find(has)); e.target.blur(); });

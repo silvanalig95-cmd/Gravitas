@@ -1,0 +1,91 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of stone-rite.json, where that file has one, and take their people, things and places from it. The basin is the place/lead-spring of ways.json, seen inside its stones.",
+  "card/strawking": {
+    "shot": "below",
+    "who": "one",
+    "light": "clear",
+    "subject": "a man-high king of plaited yellow straw on a tall pole, broad in the shoulders and without a face, a crown of black thorn twigs on his head, and a small woman in a long undyed grey wool cloak with its hood up reaching up beside him to press the crown down",
+    "setting": "in a young green barley field, against a hard clear blue spring sky",
+    "mood": "Made in spring, so that something else can die in autumn. Hard clear light on yellow straw."
+  },
+  "card/blackewe": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "one black ewe standing square across a muddy sheep track, wet wool hanging in heavy locks, narrow head raised and yellow eyes looking straight at us, and behind her an old shepherd in a grey sheepskin and a brown hood who has stopped and leans on his staff",
+    "setting": "on an open heath in steady rain, with a low grey standing stone beside the track, under a dark storm sky",
+    "mood": "She is never sold and never counted, and she seems to know what for. Cold rain-light on black wool."
+  },
+  "card/flintedge": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "overcast",
+    "subject": "a short broad blade of glossy black flint, knapped in shallow scallops, bound with dark sinew into a grip of pale antler and held upright in a brown weathered fist, one thin scratch of blood along its edge",
+    "setting": "before the dim folds of an undyed grey wool cloak and a cord of red wool, in cool grey overcast light",
+    "mood": "It was sharp before there was iron, and it is sharp now. Cool grey light on black stone."
+  },
+  "card/edgewolf": {
+    "shot": "sign",
+    "who": "nobody",
+    "light": "fire",
+    "subject": "a gaunt grey wolf standing half out of the dark between two tall rough standing stones, its head low and its ears forward, its eyes two points of yellow, one forepaw set down just where the light of a fire ends",
+    "setting": "on a bare heath at night, with a small camp fire burning down to embers before it and starless black behind",
+    "mood": "It comes no closer than the light, as long as there is light. Low red embers in cold eyes."
+  },
+  "card/givestones": {
+    "shot": "close",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a stooped old woman in a long undyed grey wool cloak with its hood up laying a garland of withered hawthorn in the deep hollow of a tall grey standing stone, the hollow dark and wet inside, a lamb's small leather collar already lying in it",
+    "setting": "at the edge of a ring of leaning stones spotted with yellow lichen, under a dull red dusk sky",
+    "mood": "They take what is given, and they have never asked. Dull red evening light on wet stone."
+  },
+  "card/setthemon": {
+    "shot": "deed",
+    "who": "one",
+    "light": "snow",
+    "subject": "a keeper of the stones in a long undyed grey wool cloak, its hood up, a cord of red wool round her waist, pointing straight ahead with a long ash staff, and before her a huge rough black hound already off the ground in its first long leap, snow flying up behind it",
+    "setting": "on a white hillside below a ring of grey standing stones, under a pale iron-grey winter sky",
+    "mood": "One word, and it had been waiting for it since morning. One black shape over white snow."
+  },
+  "card/longdrought": {
+    "shot": "deed",
+    "who": "one",
+    "light": "clear",
+    "subject": "a parched reeve's man in a rust-red coat and a wide-brimmed iron hat kneeling at the low stone rim of a well and tipping a wooden bucket over his open palm, nothing but pale dust running out of it",
+    "setting": "on a plain of cracked grey mud that runs to the horizon without one green thing, under a hard clear pale blue noon sky",
+    "mood": "First the ditch, then the well, then the talking. Hard clear sunlight and no shade anywhere."
+  },
+  "card/bleaksisters": {
+    "shot": "place",
+    "who": "nobody",
+    "light": "low sun",
+    "subject": "nine tall grey standing stones leaning close together in a crooked row like mourners at a graveside, narrow and weathered, and behind them, thrown up the pale slope of the hill by a low sun, their long black shadows side by side",
+    "setting": "at the foot of a bare hill of bleached grass on a bleak moor of dark heather, in hard red evening light under a violet-grey sky",
+    "mood": "Nine stones, and one shadow more than there should be. Low hard light, and no wind."
+  },
+  "card/murrain": {
+    "shot": "back",
+    "who": "one",
+    "light": "fog",
+    "subject": "a cowherd in a mud-brown hood seen from behind, leaning on the top rail of a wattle fence with his grey-skinned hands hanging over it, and before him a whole pasture of red cattle lying on the wet grass, not one of them lifting its head",
+    "setting": "in yellow-grey morning fog, with one bare thorn tree dim beyond the herd",
+    "mood": "First the cattle lie down, and then the men who kept them. Sick yellow fog over a silent field."
+  },
+  "card/insidestones": {
+    "shot": "close",
+    "who": "one",
+    "light": "night",
+    "subject": "a reeve's man in a dark green coat and an iron cap standing rigid between tall grey standing stones and holding his sword as far from himself as his arm will reach, the whole blade glowing a dull forge red, smoke rising from his glove, his head turned away from the heat",
+    "setting": "in the middle of a ring of stones on a bare hilltop, under a deep blue-black night sky with a few stars",
+    "mood": "He may stand here. He may not stand here with that. A dull red blade in cold starlight."
+  },
+  "card/samarenebasin": {
+    "shot": "above",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a round basin of black still water cut in a mossy rock, the calm pale features of an old woman in a white veil looking up out of the water, while the rim round it is empty on every side",
+    "setting": "inside a small ring of rough grey standing stones, with old ferns and small faded rags round its edge, in flat grey overcast light",
+    "mood": "The water is older than any saint, and it remembers somebody. Flat grey light on black water."
+  }
+}

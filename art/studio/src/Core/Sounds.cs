@@ -12,13 +12,15 @@ namespace Gravitas.ArtStudio;
 /// <code>
 /// sound/sounds.json                       every sound and its directions, and the models (committed; only read)
 /// sound/words.json                        words and lengths the designer changed, and directions of their own (committed)
-/// sound/incoming/&lt;id&gt;__&lt;take&gt;.flac|.opus   the takes (committed, so that they can be heard on another computer)
-/// sound/incoming/takes.json               of which direction each take is, and with which words it was made (committed)
-/// sound/incoming/removed/                 takes that were deleted: moved here, never erased (committed: the other computer must know)
+/// sound/incoming/&lt;id&gt;__&lt;take&gt;.flac|.opus   the takes (they stay on this computer)
+/// sound/incoming/takes.json               of which direction each take is, and with which words it was made (stays on this computer)
+/// sound/incoming/removed/                 takes that were deleted: moved here, never erased (stay on this computer)
 /// sound/picked/&lt;id&gt;__&lt;take&gt;.flac|.opus     the takes the game uses (committed)
 /// sound/picked/manifest.js                which sounds there are, for the game (committed)
 /// sound/picks.json                        of which direction each of them is, and its words (committed)
 /// </code>
+/// The list can set whole groups aside ("aside"): they are neither shown nor made, their models are not asked for, and the game is not told
+/// of them. What was chosen of them, and its records, stay where they are.
 /// ComfyUI does one thing at a time. While takes wait here the pictures are held back (see <see cref="Busy"/>), so
 /// that ComfyUI does not load the picture model and the sound model by turns.
 /// </summary>
@@ -71,6 +73,8 @@ public sealed partial class Sounds : IAsyncDisposable
     private readonly Comfy comfy;
     private readonly List<Sound> list = [];
     private readonly Dictionary<string, Sound> byId = new(StringComparer.Ordinal);
+    /// <summary>The sounds of groups that are set aside.</summary>
+    private readonly HashSet<string> aside = new(StringComparer.Ordinal);
     private readonly Dictionary<string, Voice> voices = new(StringComparer.Ordinal);
     /// <summary>By "sound/direction": what the designer changed, and the directions they wrote themselves.</summary>
     private readonly SortedDictionary<string, JsonObject> words = new(StringComparer.Ordinal);
@@ -202,6 +206,7 @@ public sealed partial class Sounds : IAsyncDisposable
     {
         list.Clear();
         byId.Clear();
+        aside.Clear();
         voices.Clear();
         listFault = null;
         JsonNode? all = J.ReadFile(ListFile);
@@ -211,15 +216,17 @@ public sealed partial class Sounds : IAsyncDisposable
             return;
         }
         JsonNode? text = all.At("text_encoder");
-        encoder = text.Str("file") is { } name ? new Missing(name, text.Str("url") ?? "", @"ComfyUI\models\text_encoders", "Effects and ambience", text.Num("gb", 0), null) : null;
+        encoder = text.Str("file") is { } name ? new Missing(name, text.Str("url") ?? "", @"ComfyUI\models\text_encoders", text.Str("for") ?? "All effects", text.Num("gb", 0), null) : null;
         if (all.At("models") is JsonObject models)
             foreach ((string id, JsonNode? m) in models)
                 if (BoxesOf.ContainsKey(m.Str("kind") ?? ""))
                     voices[id] = new Voice(id, m.Str("name") ?? id, m.Str("for") ?? "", m.Str("kind")!, m.Str("file") ?? "", m.Str("url") ?? "", m.Num("gb", 0), (int)m.Num("steps", 8), m.Num("cfg", 1), m.Num("most", 120), m.Str("needs") ?? "", m.Flag("optional"));
         if (all.At("sounds") is not JsonArray sounds) return;
+        HashSet<string> away = (all.At("aside") as JsonArray ?? []).Select(g => g?.ToString() ?? "").ToHashSet(StringComparer.Ordinal);
         foreach (JsonNode? s in sounds)
         {
             string id = s.Str("id") ?? "";
+            if (away.Contains(s.Str("group") ?? "")) { aside.Add(id); continue; }
             if (!IdShape().IsMatch(id) || byId.ContainsKey(id) || !voices.ContainsKey(s.Str("model") ?? "")) continue;
             var ways = new List<Way>();
             foreach (JsonNode? w in s.At("ways") as JsonArray ?? [])
@@ -236,6 +243,8 @@ public sealed partial class Sounds : IAsyncDisposable
             list.Add(sound);
             byId[id] = sound;
         }
+        // A model that nothing in the list is made with is not asked for, unless the list offers it for directions of the designer's own.
+        foreach (string id in voices.Values.Where(v => !v.Optional && !list.Any(s => s.Ways.Any(w => w.Model == v.Id))).Select(v => v.Id).ToList()) voices.Remove(id);
     }
 
     /// <summary>The directions of a sound as they are now: those of the list with what the designer changed, then the designer's own.</summary>
@@ -294,9 +303,15 @@ public sealed partial class Sounds : IAsyncDisposable
     /// <summary>The model that made a take, where it is another one than the direction asks for now; otherwise null.</summary>
     private Voice? OtherVoice(JsonObject? r, Way w) => r.Str("model") is { Length: > 0 } file && file != voices[w.Model].File ? voices.Values.FirstOrDefault(v => v.File == file) : null;
 
-    /// <summary>How many takes of a direction were ever made with its model, the deleted ones among them: one that was no good is not missing.</summary>
+    /// <summary>With what a take was made. Of one that was made on another computer only the record of the choice is here.</summary>
+    private JsonObject? Record(string key) => takes.GetValueOrDefault(key) ?? picks.GetValueOrDefault(key);
+
+    /// <summary>
+    /// How many takes of a direction were ever made with its model. The deleted ones count, because one that was no good is not missing, and so
+    /// do those in use that were made on another computer.
+    /// </summary>
     private int Made(string id, Way way, params Dictionary<string, SortedDictionary<int, long>>[] where) =>
-        where.SelectMany(w => w.GetValueOrDefault(id)?.Keys ?? Enumerable.Empty<int>()).Distinct().Count(n => takes.TryGetValue($"{id}__{n}", out JsonObject? r) && r.Str("way") == way.Id && OtherVoice(r, way) == null) + line.Count(j => j.Id == id && j.Way == way.Id);
+        where.SelectMany(w => w.GetValueOrDefault(id)?.Keys ?? Enumerable.Empty<int>()).Distinct().Count(n => Record($"{id}__{n}") is { } r && r.Str("way") == way.Id && OtherVoice(r, way) == null) + line.Count(j => j.Id == id && j.Way == way.Id);
 
     private void SaveRecords(string file, IEnumerable<KeyValuePair<string, JsonObject>> records, ref DateTime read)
     {
@@ -319,6 +334,13 @@ public sealed partial class Sounds : IAsyncDisposable
             var many = new JsonArray();
             foreach (int take in of.Keys) many.Put(picks.TryGetValue($"{s.Id}__{take}", out JsonObject? r) ? r.DeepClone() : RecordOf(s.Id, take));
             all[s.Id] = many;
+        }
+        // what was chosen of a sound that is set aside stays on record
+        foreach (IGrouping<string, KeyValuePair<string, JsonObject>> of in picks.GroupBy(p => p.Key[..p.Key.LastIndexOf("__", StringComparison.Ordinal)]).Where(g => aside.Contains(g.Key)))
+        {
+            var many = new JsonArray();
+            foreach ((_, JsonObject r) in of) many.Put(r.DeepClone());
+            all[of.Key] = many;
         }
         J.WriteFile(PicksFile, J.Text(all, indented: true) + "\n");
         picksRead = File.GetLastWriteTimeUtc(PicksFile);
@@ -373,7 +395,7 @@ public sealed partial class Sounds : IAsyncDisposable
                 var old = new JsonArray();
                 foreach ((int take, long t) in all)
                 {
-                    JsonObject? r = takes.GetValueOrDefault($"{s.Id}__{take}") ?? picks.GetValueOrDefault($"{s.Id}__{take}");
+                    JsonObject? r = Record($"{s.Id}__{take}");
                     Way? way = directions.Find(w => w.Id == r.Str("way"));
                     string? with = r.Str("prompt");
                     bool other = with != null && (way == null || with != way.Prompt || (r.Str("lyrics") ?? "") != way.Lyrics);
@@ -386,7 +408,7 @@ public sealed partial class Sounds : IAsyncDisposable
                 foreach (Way w in directions)
                 {
                     Way? listed = s.Ways.FirstOrDefault(x => x.Id == w.Id);
-                    int lacks = Math.Max(0, s.Takes - Made(s.Id, w, there, gone));
+                    int lacks = Math.Max(0, s.Takes - Made(s.Id, w, there, gone, used));
                     lacking += lacks;
                     ways.Put(new JsonObject
                     {
@@ -446,7 +468,7 @@ public sealed partial class Sounds : IAsyncDisposable
         lock (gate)
         {
             Refresh();
-            Dictionary<string, SortedDictionary<int, long>> there = TakesThere(), gone = TakesThere(Removed);
+            Dictionary<string, SortedDictionary<int, long>> there = TakesThere(), gone = TakesThere(Removed), used = TakesThere(Picked);
             int added = 0;
             var left = new SortedSet<string>(StringComparer.Ordinal);
             List<string> order = [.. voices.Keys];
@@ -454,7 +476,7 @@ public sealed partial class Sounds : IAsyncDisposable
             foreach ((Sound s, Way w) in list.Where(s => trial ? s.Trial : !string.IsNullOrEmpty(id) ? s.Id == id : string.IsNullOrEmpty(group) || s.Group == group)
                 .SelectMany(s => WaysOf(s).Select(w => (s, w))).OrderBy(x => order.IndexOf(x.w.Model)).ToList())
             {
-                int lacks = s.Takes - Made(s.Id, w, there, gone);
+                int lacks = s.Takes - Made(s.Id, w, there, gone, used);
                 if (lacks <= 0) continue;
                 if (comfyNow.State == "ready" && !comfyNow.Files.ContainsKey(w.Model)) { left.Add(voices[w.Model].Name); continue; }
                 added += Add(s, w.Id, lacks, there, gone);
@@ -534,10 +556,15 @@ public sealed partial class Sounds : IAsyncDisposable
         {
             Refresh();
             if (!byId.TryGetValue(id, out Sound? s) || take is < 0 or > MostTakes || FileIn(Picked, id, take) is not { } file) return new Said(false, "The game does not use that take.");
-            // When the take itself is gone, its sound is kept with the deleted ones.
+            string key = $"{id}__{take}";
+            // When the take itself is not here, its sound is kept with the deleted ones, and with it what it was made with.
             if (FileIn(Incoming, id, take) != null) File.Delete(file);
-            else Aside(file);
-            picks.Remove($"{id}__{take}");
+            else
+            {
+                Aside(file);
+                if (picks.TryGetValue(key, out JsonObject? r) && takes.TryAdd(key, r)) SaveTakes();
+            }
+            picks.Remove(key);
             SavePicks();
             int n = TakesOf(id, Picked).Count;
             return new Said(true, n == 0 ? $"The game no longer has a sound for “{s.Name}”." : $"Taken out. The game uses {(n == 1 ? "1 other take" : $"{n} other takes")} of “{s.Name}”.");
@@ -581,7 +608,7 @@ public sealed partial class Sounds : IAsyncDisposable
             {
                 if (prompt.Length == 0) return new Said(false, "Write the words for the new direction first.");
                 int n = 1;
-                while (words.ContainsKey($"{id}/own{n}") || takes.Values.Any(r => r.Str("way") == $"own{n}")) n++;
+                while (words.ContainsKey($"{id}/own{n}") || takes.Values.Concat(picks.Values).Any(r => r.Str("way") == $"own{n}")) n++;
                 way = $"own{n}";
             }
             else if (was == null) return new Said(false, "This direction is no longer there.");

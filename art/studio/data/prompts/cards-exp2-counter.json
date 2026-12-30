@@ -1,0 +1,43 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-counter.json, where that file has one, and take their people, things and places from it.",
+  "card/shoulderin": {
+    "shot": "close",
+    "who": "one",
+    "light": "window",
+    "subject": "a broad bearded man coming straight at us through a plank door, in a chain-mail shirt and a brown hood, his whole weight packed in behind a round iron-rimmed shield, boards and splinters flying out before him",
+    "setting": "into a dark guardroom, with hard white daylight bursting in round him through the broken doorway",
+    "mood": "The door was shut, and then there was no door. Hard daylight and flying splinters."
+  },
+  "card/shielddown": {
+    "shot": "deed",
+    "who": "two",
+    "light": "storm",
+    "subject": "a big grey-bearded man in a mail shirt and a brown leather coat taking his sword in both fists and lifting it over his shoulder, his round red shield just let go and tilting in the mud beside him, and four paces before him a man in a yellow coat who stops short",
+    "setting": "on a churned track in heavy rain, under a dark green-black storm sky",
+    "mood": "Both fists on the hilt: it is the last thing the other man learns. Cold rain light on wet mail."
+  },
+  "card/openwall": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "clear",
+    "subject": "a long wall of tall overlapped shields standing rim to rim over a field, swung open in its middle like the two leaves of a gate, and out of the gap a tight wedge of garrison men in grey mail and dull blue coats pouring forward at a run",
+    "setting": "on pale yellow stubble, under a bright clear blue sky with one high white cloud",
+    "mood": "What the wall did not need, it gives back. Bright noon light, and a gap that was not there before."
+  },
+  "card/leaveshield": {
+    "shot": "above",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a tall oak shield seen from straight above, lying flat on the ground with its leather straps open and empty, and three strides beyond it a man in a brown hood and a mail shirt running on with both arms swinging free, his long shadow flung out beside him",
+    "setting": "on dry yellow grass beaten flat by many feet, in low orange evening sun",
+    "mood": "Forty pounds of oak, and the arm under it is suddenly light. Long orange light and one long shadow."
+  },
+  "card/redwardhinges": {
+    "shot": "below",
+    "who": "many",
+    "light": "dusk",
+    "subject": "a huge iron-bound oak gate tipping slowly outwards in one piece from its stone arch, leaning far over us, dust and mortar pouring from the posts where its hinges are gone, and under it men in grey hoods scattering with their arms thrown up",
+    "setting": "in the wall of a great northern fortress, against a blood-red dusk sky",
+    "mood": "It stood until somebody knocked. Red light behind a black gate that is coming down."
+  }
+}

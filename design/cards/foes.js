@@ -4012,6 +4012,8 @@ const DOUBTS = [
 
 // ---- The pursuers (design/cards/hunters.js): nine who come after you for something you did, their cards and their trophies are added here, from a file of their own ----
 { const HN = typeof require === 'function' ? require('./hunters.js') : root.Hunters; if (HN) HN.foes({ cards, foes }); }
+// ---- the second expansion's cards for enemies (design/cards/expansion-2.js) ----
+{ const X2 = typeof require === 'function' ? require('./expansion-2.js') : root.Expansion2; if (X2) X2.foes({ cards }); }
 
 const api = { MODEL, TWO_SIDES, BURDENS, BURDEN_CAP, CANNOT, cards, SHARED, STANDINS, foes, BUDGET, PROCESS, IDEAS, DOUBTS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Foes = api;

@@ -1,0 +1,75 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-oath.json, where that file has one, and take their people, things and places from it. Its knights wear white surcoats. The knight in the gate is the enemy/oathbreaker of figures.json and the marshal on the wall the enemy/h-raedwulf of ways.json, in the same clothes and in another view.",
+  "card/swornstand": {
+    "shot": "below",
+    "who": "one",
+    "light": "storm",
+    "subject": "a knight in a closed helmet and a white surcoat standing over us as still as a post, both gauntlets folded on the crossguard of a longsword that stands upright before him with its point in the earth, and a dozen grey-feathered shafts sticking at every slant in the turf round him",
+    "setting": "on a bare hilltop in driving rain, against a black storm sky split by one band of pale light",
+    "mood": "He said that he would not move. Hard pale light on wet white cloth."
+  },
+  "card/swornstrike": {
+    "shot": "close",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a white-painted war shield hanging by its strap from the low bough of a bare oak, large and near, and beyond it the knight who hung it there, in a white surcoat, walking away from it over the grass with his sleeves rolled to the elbow and a longsword in his fist",
+    "setting": "at the edge of a trampled meadow, with a dim line of waiting men far off, in low gold evening sun under an amber sky",
+    "mood": "He has made it simple for himself: he is not coming back for it. Low gold light on a white shield."
+  },
+  "card/breadwater": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "window",
+    "subject": "a heel of dark bread and a small wooden cup of clear water side by side on a bare oak board, and close beside them a big scarred fist in a frayed grey wool sleeve, shut tight and not reaching for either",
+    "setting": "in a lime-washed cell, in one cold shaft of morning daylight from a high window",
+    "mood": "By the third day even this has a taste. Cold clear daylight on bare wood."
+  },
+  "card/wordforword": {
+    "shot": "deed",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a bareheaded knight in plate armour and a white surcoat, his mouth open in the middle of a word, bringing his longsword round in one long level stroke, and four paces behind him an old clerk in a black gown and cap, walking after him with one finger raised, his lips moving on the same word",
+    "setting": "on the beaten earth of a judgement field, with a low stone cross dim behind them, under a high grey overcast sky",
+    "mood": "He says the whole of it aloud, and strikes on the last word. Even silver-grey daylight."
+  },
+  "card/threenights": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "a gaunt bareheaded knight with hollow cheeks and a grey stubbled jaw, in a long undyed linen shirt, kneeling upright with his hands folded before a full bowl and a whole loaf that stand untouched on a stone ledge, and beside them three thick candles, two burnt out and the last one burning low",
+    "setting": "in a bare stone chapel before daybreak, with the dark of the nave behind his shoulders",
+    "mood": "Three nights, and the bread has gone hard. One low candle flame in a great deal of dark."
+  },
+  "card/valgaroaths": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a big grey-haired knight with a scarred jaw, bareheaded, in blackened plate and a black cloak, standing squarely in the middle of a great town gateway, one tall oak leaf of the gate shut and barred at one side of him, the other leaf flung wide open at his other side",
+    "setting": "in a huge old town wall, with the red glare of burning roofs filling the open half behind him and smoke rolling out over his head",
+    "mood": "One oath to keep it shut and one to open it, and he is keeping both. Red firelight on black steel."
+  },
+  "card/fieldkept": {
+    "shot": "above",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a knight in a white surcoat with an unmarked white shield on his arm, standing quite still at the centre of a wide ring of dropped helmets, split round shields and broken poles, with not one thing fallen inside the ring",
+    "setting": "on a field of trampled grey-green grass, his long black shadow lying right over it in the first light of dawn",
+    "mood": "He swore to be found here, and he is found here. Cold pale dawn light and one long shadow."
+  },
+  "card/lethimbegin": {
+    "shot": "deed",
+    "who": "two",
+    "light": "clear",
+    "subject": "a tall woman in grey plate armour and a white surcoat, a long fair braid over one shoulder, standing quite upright with her empty gauntlets open at her sides, and three paces before her a huge man in a brown bearskin thrown back on his heels, his own axe flying up out of his grip",
+    "setting": "on the pale sand of a tilting ground, with a low wooden rail behind them, under a clear bright blue noon sky",
+    "mood": "She has not lifted a hand, and she will not need to. Bright noon sun on pale sand."
+  },
+  "card/raedwulforders": {
+    "shot": "back",
+    "who": "one",
+    "light": "snow",
+    "subject": "an upright old marshal seen from behind, grey-haired and bareheaded, in polished old plate and a blue and white surcoat with a torn black mourning band round the arm, holding a long cavalry sword upright before him in salute to an empty road that runs away from the wall",
+    "setting": "on the battlements of a dark deserted castle, with old hoof tracks on the road far below fading under fresh snow, under a heavy white-grey winter sky",
+    "mood": "Nobody ever told him to stop. Snow light on old polished steel, and nothing on the road."
+  }
+}

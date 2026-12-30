@@ -18,7 +18,7 @@ says how work is done here, what is built, what is open, and in which order it i
 
 | Part | Rules | Data | Screens | Read |
 |---|---|---|---|---|
-| The fight | `fight.js` | `design/cards/*.js` | `ui/fight-view.js`, `ui/fight-fx.js` (attacks and effects on the battlefield; a blow runs a little way onto the picture it strikes) | `EFFECTS.md`, `ui/README.md` |
+| The fight | `fight.js` | `design/cards/*.js` | `ui/fight-view.js`, `ui/fight-fx.js` (what a card does, played out on the battlefield; a blow runs a little way onto the picture it strikes), `ui/fight-shapes.js` (the things seen in it), `data/strokes.js` (which card has which animation: every new card needs a line) | `EFFECTS.md`, `ui/README.md` |
 | What every enemy does, round by round, and how it grows in a long fight | `fight.js` (THE PLAN OF AN ENEMY; cards a round by level: `RULES.moreAt`, `RULES.stepCards`) | `design/cards/foe-scripts.js` (the plans, by hand, with their grammar at the top), `design/cards/foe-hits.json` (written by `design/cards/tune-foes.js`) | `ui/fight-view.js` (`grownPlates`: what has just grown) | `design/cards/next/ENEMIES-AND-ROUND.md`, `design/cards/foes.md` (every plan in words) |
 | A round played card by card (on trial, off by default) | `fight.js` (TRIAL 2, `terms.exchange`, `RULES.exchange`, `RULES.exchangeHit`) | the same plans; measure with `tune-foes.js --look --exchange` | `ui/fight-view.js` (`foeActs`, `byCard`), the switch in the menu (`ui/run-view.js`) | `design/cards/next/ENEMIES-AND-ROUND.md` |
 | The run, towns, errands, camp, laws | `run.js` | `data/sheet.js`, `data/events.js`, `data/places.js` | `ui/run-view.js` | `MAP.md` |
@@ -36,15 +36,15 @@ says how work is done here, what is built, what is open, and in which order it i
 | One sheet after a fight: the cards and the gear that wait behind a result are chosen on the result itself (`Run.choices(S)` lists them, `Run.answer(S, q, j)` takes one or none) | `run.js` | none | `ui/run-view.js` (the sheet `result`) | `ui/README.md` |
 | Coin: what fights and errands pay is set by one pair of factors, `PURSE` in `run.js` (caches in `land.js`, jobs in `gauntlet.js`); prices are not touched by it | `run.js` | none | none | `MAP.md` |
 | The Gauntlet: fights and drafting without the map | `gauntlet.js` | as the run | `ui/gauntlet-view.js` | `design/gauntlet/GAUNTLET.md` |
-| What is heard: effects, ambience, music | none | `sound/picked/manifest.js` and the takes beside it (written by the Studio's page **Sounds**); the list of sounds: `sound/sounds.json` | `ui/sound.js` (told by `hear()` in `ui/fight-view.js` and `ui/run-view.js`) | `sound/README.md` |
+| What is heard: effects only (ambience and music are set aside, see `aside` in the list) | none | `sound/picked/manifest.js` and the takes beside it (written by the Studio's page **Sounds**); the list of sounds: `sound/sounds.json` | `ui/sound.js` (told by `hear()` in `ui/fight-view.js` and `ui/run-view.js`) | `sound/README.md` |
 
 Data is built: `node play/game/data/make-places.js`, then `node play/game/data/build.js` (writes `data/game.js`). The map: `node play/game/make-world.js`.
 The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalogue of enemies: `node design/cards/make-foes.js` (writes `foes.md`).
 A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute; without `--look` it writes), then `data/build.js` again, then `plans.test.js`, which also refuses a round that takes too much at once (`design/cards/burst.js`; `tune-foes.js --guard` lowers the attacks until every enemy holds to it).
 
-**Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
+**Tests.** In `play/game/`: `fight`, `cards-exp1`, `cards-exp2`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
 `gauntlet`, `ledger`, `wanderers`, `ways`, `realms`, `orders`, `deaths`, `work` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, `orders`, `deaths`, and `work` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`; and `sound` (with test tones, no folder). `voices` can be run in three parts side by side
-(`1600`, `1366`, `decide` after the folder). `voices` and `input` fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-rarity.js` (no rarer card plainly worse than a commoner one, no name twice), `data/check-wording.js`, `design/cards/check-foes.js`
+(`1600`, `1366`, `decide` after the folder). `voices` and `input` fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-rarity.js` (no rarer card plainly worse than a commoner one, no name twice), `data/check-strokes.js` (every card has its animation on the battlefield), `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 
 **To play.** The designer plays from the synced repository with `Play Gravitas.cmd`, and paints with `Start Gravitas Art Studio.cmd` (`art/studio/app`,
@@ -62,11 +62,14 @@ synced copy is played). Do not bring it up to date.
 3. **Approved on 30 December** (`LIVING.md`, section 0): rivals in the
    Gauntlet, later, once the designer has judged the Gauntlet as it is.
 4. **The leftovers of the lore.**
+5. **The animations**: `dread` (about 46 cards) and `stand` (about 53 cards) come most often; a second form of each would help.
 
 Set aside by the designer: the name of the world. Not wanted for now: further schools (more cards for the schools there are, and playtesting, come first).
 
 ## Known and not yet dealt with
 
+- Expansion 2 (`design/cards/expansion-2.js`, `design/cards/next/EXPANSION-2.md`, `EFFECTS.md`) is built in: 145 cards, 12 enemy cards in 34 plans, six old cards rewritten. Its doubts stand at the end of its page: Hex that grows
+  with the enemy's cards, a second Rite in the hand, and the three cards that change a boss's plan. Six more words exist since: Return, Forbidden, Blessed, Trap, Pledge, Kept.
 - `ui/run-view.js`: the old `title()` body is dead code. `fight.js`: the term `ring` is unused.
 - `design/world/make-places.js`, `make-rewards.js`, `make-cards.js`, and `data/check-sheet.js` print old complaints and are not looked after.
 - The test bot can walk for hundreds of days without dying in about 1 run of 100, because a day costs nothing by itself.

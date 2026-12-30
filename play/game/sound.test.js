@@ -5,7 +5,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..', '..'), MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json' };
 let bad = 0; const say = (ok, what, more = '') => { console.log((ok ? 'ok   ' : 'BAD  ') + what + (ok ? '' : ' ' + JSON.stringify(more))); if (!ok) bad++; };
-const ALL = JSON.parse(fs.readFileSync(path.join(root, 'sound', 'sounds.json'), 'utf8')).sounds;
+const ALL = JSON.parse(fs.readFileSync(path.join(root, 'sound', 'sounds.json'), 'utf8')).sounds, AWAY = JSON.parse(fs.readFileSync(path.join(root, 'sound', 'sounds.json'), 'utf8')).aside || [];
 // a tone with .3 s of silence before it, as loud as asked: what the player has to cut off and to level
 const wav = (secs, amp, hz) => { const rate = 22050, n = Math.round(secs * rate), b = Buffer.alloc(44 + n * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 2, 40);
   for (let i = Math.round(.3 * rate); i < n; i++) b.writeInt16LE(Math.round(Math.sin(i / rate * hz * 6.283) * amp * 32000), 44 + i * 2); return b; };
@@ -62,6 +62,14 @@ const entry = (ids, n = 1) => Object.fromEntries(ids.map(id => [id, { group: 'x'
     // the ear: a deep blow and a bright one come out alike to it, so the deep one is given more strength
     parts.deep = async () => { const { p } = await page(entry(['sword'])); const g = await p.evaluate(() => { const c = new OfflineAudioContext(1, 1, 44100), f = hz => { const n = 44100, b = c.createBuffer(1, n, 44100), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.sin(i / 44100 * hz * 6.283) * .1; return 20 * Math.log10(GameSound.measure(b, 'sfx').gain); }; return [f(50) - f(1000), f(4000) - f(1000)]; });
       say(g[0] > 2.5 && g[0] < 7 && g[1] < -2.5 && g[1] > -4.5, 'a deep sound is given more strength than a bright one, as the ear needs it', g); await p.close(); };
+    // effects only, as it is now: ambience and music are set aside, and the committed list names none of them
+    parts.effects = async () => { const { p, errs, asked } = await page(entry(ALL.filter(s => !AWAY.includes(s.group)).map(s => s.id))); await p.mouse.click(20, 850); await p.evaluate(() => { GAME.state = Run.newRun(5, 'sergeant'); });
+      await p.click('#snd'); await p.waitForSelector('#sndp:not([hidden])'); if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT.replace(/(\.\w+)$/, '-effects$1') });
+      const rows = await p.locator('#sndp label').allInnerTexts(); say(rows.length === 1 && rows[0].trim() === 'Volume', 'effects only: the panel has one level', rows);
+      await p.evaluate(() => { GAME.state.me.coin += 7; GAME.state = GAME.state; }); say(await until(async () => (await played(p)).includes('coin-in')), 'the effects are heard', await played(p)); await p.waitForTimeout(400);
+      const s = await state(p); say(!s.amb && !s.mus && !s.want.amb && !s.want.mus && !asked.some(f => /^(amb|mus)-/.test(f)) && !errs.length, 'and no ambience and no music', [s.want, asked, errs]); await p.close(); };
+    { const box = {}; new Function('window', fs.readFileSync(path.join(root, 'sound', 'picked', 'manifest.js'), 'utf8'))(box); const told = Object.entries(box.GRAVITAS_SOUNDS.sounds);
+      say(told.every(([id, e]) => ALL.some(s => s.id === id && !AWAY.includes(s.group)) && e.files.every(f => fs.statSync(path.join(root, 'sound', 'picked', f.file)).size === f.size)), 'the committed list names only sounds that are in use, with their files', told.map(x => x[0])); }
     await Promise.all(Object.values(parts).map(f => f()));
   } catch (e) { say(false, 'the test ran to its end', e.stack.slice(0, 600)); }
   await b.close(); servers.forEach(x => x.close()); console.log(bad ? bad + ' bad' : 'all good'); process.exit(bad ? 1 : 0); })();

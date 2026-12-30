@@ -415,21 +415,36 @@ One marked block at the end of `start()` in `run-view.js` and one at the end of 
 - **A price that is not coin** stands where the coin stands: `offer.cost = { k, text }`, with the symbol of `WANT[k]` (trophy, card, news, debt, promise, health, nerve, free).
 - **The week:** the weekday stands after "Day N." on the map (`.rvm-wd`) and at the head of a town's sheet (`.tday`), each with the explanation of the week; what the map says of a known town has the row "Market day".
 - New symbols: `K.kinds.today` (the hourglass) and `K.kinds.stranger`. New display items of the kind `law`: `klater`, `kfavour`, `knews`, `kwear`.
-## Attacks and effects on the battlefield (fight-fx.js)
+## Attacks and effects on the battlefield (data/strokes.js, fight-shapes.js, fight-fx.js)
 
-What a card does is played out on the battlefield, from the card to the frame of the one it is meant for: a blade's path, an arrow, claws, fire, a
-bolt out of the dark above the table, stones, smoke, threads of a curse. What is not a blow (Guard, healing, Fear, Hex, a Doom) shows around the
-outside of the frame. `FightFx.field(...).styles` lists the kinds. `FightFx.styleOf(card)` chooses the kind of an attack from its name, its school,
-and its data; `BY_ID` in fight-fx.js holds the exceptions. `fight-view.js` calls `stroke(style, who, q)` from `step()`, one line for each event.
+What a card does is played out on the battlefield, between the card and the frame of the one it is meant for, and it is played as what the card is: a sword
+swings, an axe stays in the wood, an arrow sticks, a shield is raised, a book is opened, a pack of rats climbs the frame. One such animation is a *stroke*.
 
+- **Which card has which stroke** is in `play/game/data/strokes.js`: one line for each stroke with the ids of its cards, written by hand from the card's name,
+  text, type, and picture. The main thing the card does decides. `HITS` names the blow of a card that can hit although its own stroke is no blow (a Guard card that
+  strikes back); `AT_SELF` and `AT_OTHER` name the cards whose stroke shows on the other side than is usual for its kind; `WITH` names the thing that is seen where a stroke knows several
+  (a raised axe or a raised lance, a fist or a boot, a man, a boar, a stag, or a ram that charges). A card without a line gets a stroke by `rule()`, from its name, type, and data.
+- **The kinds.** Blows: weapons, the body, beasts. They leave steel, splinters, dust, and blood, and they do not glow. Spells: fire, lightning, light, hex, dread, cold, roots, water,
+  spirits, poison, blood. They may glow. Defences, skills, and states (Hex, Bleed, Fear, a Guard that breaks, and so on, which belong to an effect and not to a card).
+- **A new card:** add its id to a line of `TABLE`. **A new stroke:** a function in `S` of `fight-fx.js`, its name in `SORT` of `strokes.js`, and, where no sound has the same name, a
+  line in `STROKE` of `sound.js`. Things that are seen (a sword, a bell, a wolf's head) are painted once in `fight-shapes.js` and then only copied.
+  `tone()` there turns every one of them into worn, nearly black metal, wood, or hide; bright, clean colours and hard outlines look comic beside the
+  paintings. The same holds for blood (thin dark drops), cuts (a thin line), and the air behind a swing (a soft sweep, no drawn lines of speed).
+- **`node play/game/data/check-strokes.js`** fails when a card has no line, when a line names no card or no stroke, when a card can hit and has no blow, and when a stroke lasts longer than
+  its limit. It prints the number of cards of each stroke; with `list`, their names too.
+- **When it plays** (`fight-view.js`). `showOwn()` plays the stroke of the card once, before its first effect, unless the card strikes: then `step()` plays it with each hit. A Guard card of the
+  enemy shows its defence when the round begins, as that is when its Guard is raised. Other effects of the card then show as states, but not one that would say the same again.
 - **The picture stays the picture.** A blow lands a little way inside the picture it strikes, over the edge that faces the battlefield (`INTO`, a share of
   the picture's width), and fades out before it reaches the figure (`REACH`). Light, threads, and flames around a frame (everything wrapped in `outside()`)
   never show within it. `frame()` draws the blows, takes them off the pictures again but for that strip, and then draws the rest with both pictures cut out,
-  so no kind can break the rule. Numbers and words (`pop`) stand beside the picture on the side of the battlefield, a fallen fighter's picture only fades in
+  so no stroke can break the rule. Numbers and words (`pop`) stand beside the picture on the side of the battlefield, a fallen fighter's picture only fades in
   its frame, and a voice line that finds no room beside its speaker is left out.
 - An effect never holds up the game. The number shows when the blow lands (about a tenth of a second after it leaves the card); what comes after
-  that goes on while the next card is played. Several blows of one card follow each other faster than the first.
-- One canvas over the cards, drawn only while something moves. No filter, no blur, no shadow; soft light is a small picture made once and copied.
-- Rarity: a rare card lights up in gold when it strikes, a legendary one sends waves and embers over the ground, a mythic one adds three more
-  blades and rings around the frame. An enemy's Signature card counts as rare, that of a boss as legendary.
+  that goes on while the next card is played. Several blows of one card follow each other faster than the first. `LONGEST` limits how long a stroke may last, by rarity:
+  700, 800, 900, 1050, and 1200 ms; `play()` cuts what would be longer.
+- One canvas, over the cards and also over the card that was just played, under the numbers. It is drawn only while something moves. No filter, no blur, no shadow; soft light, smoke, and every
+  thing that is seen are small pictures made once and copied.
+- Rarity: the rarer the card, the larger the stroke and the more there is of it (arrows, spears, spirits, dust). From rare on the card lights up in the colour of its rarity; a legendary
+  blow comes again as an echo and breaks the ground, and a legendary spell sends waves over it; a mythic card adds earth and stones that are thrown up, or rings around the frame.
+  An enemy's Signature card counts as rare, that of a boss as legendary.
 - Where the system asks for reduced motion there are none of these.

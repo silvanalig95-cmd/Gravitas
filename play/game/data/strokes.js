@@ -1,0 +1,251 @@
+// Which animation of the battlefield belongs to which card. ui/fight-fx.js draws them; this file only says who gets which.
+//
+//   Strokes.of(card)            the kind of stroke of a card: from the table below, by its id; a card that is not in it goes by rule()
+//   Strokes.blow(card)          the same, for a hit: a card whose own stroke is no blow gets the one HITS names, else one its name and school suggest
+//   Strokes.own(card)           true: it shows at the frame of the one who plays the card, false: at the frame of the other
+//   Strokes.tool(card, stroke)  what is seen in a stroke that knows several things (WITH: a boot instead of a fist), or null
+//   Strokes.KINDS[name]         { sort: 'blow' | 'spell' | 'defence' | 'skill' | 'state', own }
+//
+// The table was written by hand: each card was judged by its name, its words, its type, and what its picture shows. What decides is the main thing
+// the card does. A card that can hit has a blow (a blow or a spell); a Guard card has a defence; a trick has what is done in it.
+// A new card: add its id to a line. Without a line rule() chooses by name, type, and data, and data/check-strokes.js names it.
+(function (root) {
+  'use strict';
+  // ---- the kinds. blow: a weapon, a body, or a beast, drawn as steel, wood, dust, and blood, without a glow. spell: it may glow.
+  const SORT = {
+    blow: 'cut cuts heavy axe hammer club lunge spear pikes lance dagger fist bash whip arrow bolt knife sling stone charge hooves mob reap claws bite birds swarm snatch shout dust rope irons',
+    spell: 'blood fire lightning light hex dread cold roots water spirits poison',
+    defence: 'guard shields hedge wall stand parry dodge ward armour bark',
+    skill: 'rally horn bell sharpen ready aim feint measure drink mend breath net strew read oath gauntlet candles cards dice pay sands',
+    state: 'shatter heal bleed curse fear weaken stronger doom' };
+  const FOE = new Set('bell feint measure net strew gauntlet sands shatter bleed curse fear weaken doom'.split(' '));   // of the defences, skills, and states these are meant for the other side; so are all blows and spells
+  const KINDS = {}; for (const s in SORT) for (const k of SORT[s].split(' ')) KINDS[k] = { sort: s, own: s === 'blow' || s === 'spell' ? false : !FOE.has(k) };
+
+  const TABLE = {
+    // ---- blades
+    cut: `strike cutcover finishit cleanstroke latecut giveandtake outlast travellight backhand thirdcut secondpass redhand tasteofiron countercut answer gash hamstring openhim deepcut cutstraps firstblow fairstroke
+      unstained lo_blind lo_quarrel f-hired-blade g-the-sword-remembers g-what-is-left tr_forhire t_cutandrun s_answerkind t_answerkind s_drill s_rkcut s_sneer o_givenback s_namesteel s_formybrother
+      e_blindwithit t_formybrother e_thirdman s_hoarfield t_hoarfield bloodprice
+      flick oiledblade singlestroke swornstrike onthebeat cutrecover wornedge x_nobodythere x_longmemory`,
+    cuts: `twin flurry whirl papercuts lo_return s_knives t_knives t_namecaution
+      eelknife`,
+    heavy: `overreach hew cleave heldblow cutshort everything bleedfor reckoning nothingleft stepforward makeplain example swornstroke vengeance unbrokenword g-great-stroke g-the-answer s_greatswing2 t_greatswing
+      s_rkfall t_rkfall s_judgement2 t_judgement s_breakguard t_breakguard s_yoursword t_yoursword s_firstman t_firstman o_allthree e_secondman s_bythehead t_bythehead
+      notuntil wordforword lastofit overcommit druskalone`,
+    lunge: `lunge inandout halfsword mastershand jab additup worry riposte stopthrust straight gapinpattern lo_point lo_low lo_stand lo_change lo_allout lo_slow t-long-point e_getinside e_stophit
+      s_firstblood t_firstblood
+      inagain samedoor firstintent tapstep frombelow faucane passingstep`,
+    dagger: `needlework vein coiled coldblood coldfury oldwounds nick twist letitrun deadonfeet pickmoment kidney bootknife hisback cutthroat knifedark shank g-mercy-stroke g-dagger-hand g-the-quiet-thrust
+      f-the-lancet f-the-quiet-knife tr_flint e_shiv e_finish e_worry e_coated s_slash t_slash s_drawknife t_drawknife s_courtesy t_courtesy s_bleedyou s_paidblow t_paidblow s_knifecloak t_knifecloak
+      s_purseorskin t_purseorskin
+      biteback hisownknife flintedge cutandgone steadyhand`,
+    knife: `emptyhand`,
+    reap: `n_sickle n_summer sn_reap tn_reap`,
+    // ---- axes, hammers, wood
+    axe: `overhand sunder followthrough breaker backswing fell putback notchedblock g-butchers-work g-hook-the-leg g-no-second-stroke e_greatblow o_chiefaxe o_jarlaxe s_hfall t_hfall s_wrench s_infront t_infront
+      e_hook e_mattock s_oldtrade t_oldtrade s_nosleep t_nosleep
+      brokenalready allcansee asgood x_oldscore`,
+    hammer: `weight maul ringbell bonebreaker stagger e_hammer s_raise s_mfall t_mfall s_maul t_maul o_mallet
+      knockaside`,
+    club: `tally asheruns seenbefore stepinside measure g-flat-of-the-spade g-pry tr_markstaff e_cudgel e_wildswing e_overhead2 e_harder s_flail t_flail s_warrant2 s_whatworked o_staffhowl s_pole s_soften t_soften
+      s_laylow t_laylow s_bigone2 t_bigone s_fullswing o_shortswing t_fullswing o_rake s_askedagain t_askedagain e_rod s_entered t_entered e_pilgrimstaff e_candlestick s_putitdown
+      fencrossing altarblood slowbruise x_warmingup`,
+    whip: `sig_scourge s_scourging t_scourging s_lash t_lash bloodforblood`,
+    // ---- points on a shaft
+    spear: `press holdfield waitopening steeled readypoint followblood hiredspear flank thatone manatback g-javelin f-old-drill e_cornered s_atease t_atease
+      drivequarry recruit pravelthree`,
+    pikes: `levy together pushofpike rollcall s_calledup s_pushpike t_pushpike s_count2 s_count3 t_count3 e_wallpikes
+      withothers`,
+    lance: `f-lance-couched s_lance t_lance s_lance1 s_lance2 s_lance3 t_lance1 t_lance3 t_secondpass
+      ninetylances`,
+    // ---- the body, the shield, the crowd
+    fist: `shove pommel leftright leadhand headbutt lowblow knee gouge bootin f-last-orders f-what-is-owed e_punish s_embrace t_embrace s_kick t_kick s_gauntlet s_feverstrength t_feverstrength e_goinpeace
+      s_bothcheeks
+      elbowknee kickstool x_kickstones`,
+    bash: `shieldrim dropshield giveback s_shieldrush t_shieldrush s_closegap s_shieldstorm t_shieldstorm s_namecaution
+      shoulderin`,
+    charge: `bullthrough shoulderthrough rout nr_boar e_rush s_ram t_ram e_tusk s_woundedcharge t_woundedcharge e_antlers sn_charge n_hook tn_charge n_hart`,
+    hooves: `nr_horn f-under-the-hooves s_ridedown t_ridedown e_hooves s_secondpass
+      baggagetrain`,
+    mob: `crowd e_jostle e_closein e_allatonce e_swarm e_hemmed s_allhands t_allhands s_march t_march s_press t_press s_trample s_trample2 t_trample o_passes s_headcount t_headcount s_bowls t_bowls
+      e_answerroll s_eventrade t_eventrade`,
+    shout: `bellow laugh goad e_shriek e_warcry s_crowd s_command f-a-verse-about-you
+      intohisface`,
+    // ---- what is shot or thrown
+    arrow: `g-loose f-from-the-trees o_quickshot s_nock2 t_nock s_aimed2 t_aimed`,
+    bolt: `crossbowman g-quarrel e_snapshot e_span2 e_handgonne2 s_bolt t_bolt s_fbolt t_fbolt`,
+    sling: `s_stone t_stone`,
+    stone: `nr_hill s_knock2 s_roof t_knock t_roof s_bringout2 s_crownfall t_crownfall s_stonehand t_stonehand s_everyman o_portcullis t_marrowall n_limb sn_called tn_owed s_owedground
+      t_owedground
+      redwardhinges bleaksisters allholding deadfall`,
+    dust: `sand salt s_knock e_dirt e_gravedust s_quicklime t_quicklime s_bury s_threeknocks
+      longdrought`,
+    // ---- beasts
+    claws: `o_turn`,
+    bite: `f-hound f-loose-the-dogs e_bite s_worry t_worry s_scent t_scent s_gnaw t_gnaw e_hundredteeth e_latch s_itdrinks s_giventongue t_giventongue
+      edgewolf setthemon`,
+    birds: `nr_ravens f-go-for-the-eyes e_peck e_rise s_eyes t_eyes`,
+    swarm: `s_reliquary2 s_morecomeup t_morecomeup e_overboots e_squeal`,
+    // ---- a purse, a rope, a chain
+    snatch: `cuthispurse f-quick-fingers e_snatch e_lift e_rifle e_standdeliver e_fine e_breakaway2 e_plate e_lien s_cutandrun s_pardon t_pardon s_smallhands t_smallhands s_tribute s_countcoin2 s_farbank s_interest
+      s_foreclose s_foreclose2 t_foreclose s_alms e_alms s_arrears s_shiptoll t_shiptoll s_keptback
+      nothisturn x_cutpurse`,
+    rope: `thieftakersknot knot promise t-rope-scar s_sackrope t_sackrope s_knot t_knot o_rope s_everyknot t_everyknot
+      skalmwheel anklewire edmersnares fourthrope`,
+    irons: `irons e_clapirons s_closetrap2 s_key s_keysfor t_keysfor s_worthalive t_worthalive`,
+    // ---- blood, the elements, and what is cast
+    blood: `spitblood bitedown tithe drain usepain scab pact redmist sharewound writeinred waitforit slowhim white butchersbill stalk bloodtrail runitdown walkitdown showblood spiteye wound deepwound scar bleeding
+      nr_blood t-old-arrow e_scab s_penance t_penance t_bleedyou s_drink t_drink t_itdrinks mortify
+      oncredit eyeforeye reopenedhands bloodineyes givestones`,
+    fire: `cauterise torchbearer nr_whin f-hold-the-light e_sermon s_torch s_torch2 t_torch o_flare s_brand t_brand s_torches t_torches s_greenwood t_greenwood o_embers o_hotsand
+      burnstraw`,
+    lightning: `nr_sky nr_thunder`,
+    light: `rebuke sermon judgement castout requiem blessblade layhands invocation holyday newwords f-shrive t-last-rites s_verse2 s_hymn t_hymn s_reliquary t_reliquary s_benediction t_benediction s_absolve t_absolve
+      s_blessing s_light t_light s_smite t_smite o_release
+      layahand benison`,
+    hex: `murmur illwish pins sourlook layiton hex eye wither spite hollow nameit overlook saidthrice seencoming oldacquaintance hangingcurse passiton foretold badtiming illwished g-the-distaff g-through-the-hole
+      e_wishill s_unname t_unname t_interest
+      nothingedged namething insidestones colernverse`,
+    dread: `looktoolong stare cowhim sayname kneesgo falter wearopenly offerterms longshadow lettell nowheretorun unhurried showofforce nowayout nameprice headsenthome witnesses doubt dread shame turncoat g-faceless
+      t-show-the-brand tr_hood e_hardquestion s_ring t_ring s_crown t_crown o_stirs o_wakes s_yourface s_forbid s_decree t_decree s_question t_question s_takeiton t_takeiton e_nameyourdead e_askedonce
+      s_whatyoufear t_whatyoufear s_nameknown
+      standthere nogoodchoice`,
+    cold: `nr_frost e_chill s_gravecold t_gravecold e_frozengrip s_coldgetsin t_coldgetsin e_icegives sn_dead
+      arnice longwatch`,
+    roots: `nr_thorn nr_root nr_wasted nm_crown g-blackthorn sn_roots n_seed tn_dead
+      strawking autumnsown`,
+    water: `stillwater cleanhands fenwater nr_break nr_beck e_dragdown e_grip s_holdunder t_holdunder o_riverrises s_heave s_heave2 t_heave s_swallow t_swallow s_cverse s_cverse2 s_cverse3 s_chymn t_chymn t_cverse
+      s_tears t_tears s_sink t_sink s_peat t_peat e_coils
+      carrowboat waitwater ysmeretears samarenebasin holdbreath tertane x_mirefoot`,
+    spirits: `jar lullaby dirge olddead hunger crownunderhill nr_hind g-light-the-hand f-the-pale-horse e_dirge e_sap e_through e_court s_weep s_weep2 s_weep3 t_weep s_beckon t_beckon t_tribute
+      o_riseagain s_emptybowl t_emptybowl s_veil t_veil s_vow2 e_corpsebread s_leftitopen t_leftitopen`,
+    poison: `sourwell blight dregs coat slowpoison pox rot f-herb-wife g-hemlock e_foulbreath e_blacken e_slowpoison s_brew t_brew e_feverpasses s_touch t_touch s_letmehelp t_letmehelp
+      murrain`,
+    // ---- defences
+    guard: `guard breath shieldarm braceforit deflect matchhim staybehind wearhim lowernothing breakonit coverup exactlyenough standsworn turnedge shieldfirst campfollower coverme vowshield shieldweak oath keepword
+      notamark takeshield g-let-it-split e_shieldwait g-boss-and-spike o_chaff veteran e_measure
+      givehimtime fieldkept lethimbegin twofronts`,
+    shields: `strengthnumbers shieldwall shieldstogether closeranks standbehind holdline unbroken g-stand-together e_closeranks e_dressranks t_closegap t_ateathistable
+      fillgap shieldbearer x_secondrank`,
+    hedge: `keepdistance holdthemoff meetcharge tr_drill e_bristle e_setspears f-set-spears s_count1
+      openwall x_points`,
+    wall: `bulwark digin wallremembers marrowstone g-behind-the-boards g-plant-the-wall t_bury t_keptback t_laystone tn_roots s_pavise o_mantlet s_laystone
+      closequarters`,
+    stand: `brace hold patience unshaken shoulderit narrowground bide setfeet clench backwall pastcaring oldscars bareteeth stillness steady keepcounsel ironwill lookdeath deadweight setjaw unblinking nottoday saynothing
+      standsquare neverfirst lethimcome bloodfloor loom holdeye lethimthink diefor nostepback vigil nr_brock tr_scarred e_lastoffer e_regroup e_stiffen e_clinch e_falter s_yourwalk t_yourwalk n_paws s_countshort
+      t_countshort t_findfeet t_putitdown t_bothcheeks e_hackles e_offthisfield t_drill
+      waitthrough deadatnoon`,
+    parry: `parry turnblade bind bracehaft longguard catch feelout lo_high lo_plough lo_recover lo_door lo_stay lo_forty t_salute t_pole t_namesteel t_rod s_afteryou s_salute s_riposte t_riposte s_rod
+      planthaft cometoguard crookedguard sameagain`,
+    dodge: `giveground slip backoff stepin closein keepmoving springback doubleback quicken nevertwice momentum fold rollwith somebodyelse hisproblem anticipate bait halfstep threemoves stepahead lo_half lo_nothing
+      g-on-your-toes g-show-your-heels e_fade e_slip e_breakaway s_stepfurther s_stepfurther2 t_stepfurther s_watch t_watch t_afteryou e_thrash
+      duckunder bothfeet`,
+    ward: `wardsign avert psalm martyr compline sanctuary notyet nr_inside nr_circle g-fork-the-curse g-thumb-the-tooth g-a-knot-tied g-the-eleventh-finger f-her-rule e_prayer e_chant t_blessing t_forbid sn_owed n_thread
+      gracebefore`,
+    armour: `tightenstraps wellwornkit givenothing weightword g-laced-tight g-visor-down e_visor s_coat t_coat g-nothing-inside`,
+    bark: `scartissue nr_hide n_bark
+      blackewe x_shakeoff`,
+    // ---- skills and tricks
+    rally: `rally standardstands onmyword sergeant knowwork spendthem colours standingorders standsto tie_banner tie_colours e_order e_regroup2 e_hueandcry2 s_whistle2 t_calledup t_crowd s_horn2 s_standard t_standard
+      t_command s_rally t_rally s_ateathistable
+      callup recruitdrum raedwulforders steppedout`,
+    horn: `whistle callback g-the-long-note s_whistle t_whistle s_horn t_horn
+      openmuster`,
+    bell: `bell thirteenth g-call-them-in e_hueandcry s_bringout e_bell s_toll t_toll
+      dorvelbell`,
+    sharpen: `grudge thousand deadcalm butcher
+      whetedge`,
+    ready: `toolstrade tryagain knowtools heft windup raisedaxe championspace rhythm insidereach norest secondeffort noquarter takeyourtime lo_talk lo_habit lo_two load_arms f-squire e_overhead s_greatswing s_couch
+      s_rksalute s_rkraise t_rksalute s_judgement s_higher s_dragfree t_dragfree s_bigone s_heft t_heft
+      drawback letfall fellingstroke axeonblock shielddown makeupmind oncemore`,
+    aim: `e_span e_handgonne s_nock s_span s_fspan s_aimed
+      lieinwait`,
+    feint: `feint drawhimon playdead falseyield nothingbeneath wrongfoot leaddance
+      secondintent onetoomany lookover ononeknee`,
+    measure: `findbeat coldeye secondlook sizeup takeopening tell watchfeet callit byheart howitends openbook studyhim whilerecovers tr_sight t_nameknown
+      valossefloor`,
+    drink: `feed load_physic g-poppy-milk f-pilgrim e_drink s_delighted t_delighted
+      breadwater`,
+    mend: `dresscut lickwounds footsore load_grain g-probe-and-needle f-bind-it-up t-leechcraft e_knit
+      closewound crossmead`,
+    breath: `wind gatheryourself layitdown walkitoff drawbreath longbreath savestrength grit runhot bidetime stillhand resolve talking beg weariness s_findfeet s_getsup t_getsup s_breakbread
+      leaveshield lighterbyone carvethsilence`,
+    net: `g-throw-the-net e_net s_closetrap t_closetrap s_slavenet t_slavenet`,
+    strew: `caltrops caltrop e_strew
+      pitfall`,
+    read: `redledger lesson blackledger absolution bookofnames debt tie_writ f-the-psalter s_warrant t_warrant
+      readout outofturn namedbefore calixenepage toomanyplans x_byorder`,
+    oath: `givenword herestand quarter keptatlast vowsword parole oldestoath brokenoath broken tr_oathbound t_vow t_sneer
+      swornstand valgaroaths`,
+    gauntlet: `challenge glove t_gauntlet`,
+    candles: `miserere holdlight response penance amen wholeoffice confession plainsong offerup antiphon guilt f-say-the-words s_candles t_candles s_verse t_verse s_vow
+      hollownesscandle threenights`,
+    cards: `sleight quick takestock downtolast thinkahead onemoretrick f-something-in-the-pack t_whatworked t_yourface t_key
+      callcard turnoutpack putby twoofakind oneofeach`,
+    dice: `bones throwitin keepback sidebet evilluck`,
+    pay: `buymoment doublepay bribe taxseal s_fare t_fare s_doublepay s_doublepay2 t_doublepay s_countcoin t_countcoin t_farbank t_alms t_arrears
+      somebodypays gatemoney quarterday ferryfare`,
+    sands: `borrowedtime g-borrowed-time s_hour s_glass s_glass2 t_hour t_glass e_outlast
+      hourbehind`,
+    doom: `doom`,
+    shatter: `nodoorshut x_teardown`,
+    weaken: `backdown` };
+
+  // The stroke of these shows at the frame of the one who plays the card, though its kind is meant for the other side: your own blood, a blessing, thorns around you, the scourge.
+  const AT_SELF = new Set(`oncredit reopenedhands givestones layahand benison arnice autumnsown carrowboat ysmeretears holdbreath tertane closequarters spitblood bitedown usepain pact redmist bloodforblood wound deepwound scar bleeding nr_blood t-old-arrow e_scab t_bleedyou mortify cauterise torchbearer f-hold-the-light blessblade layhands
+    invocation holyday newwords f-shrive t-last-rites s_reliquary t_reliquary s_benediction t_benediction s_absolve t_absolve s_blessing s_light t_light nr_thorn nr_root nr_wasted nm_crown g-blackthorn n_seed tn_dead
+    stillwater cleanhands fenwater s_swallow t_swallow t_cverse t_tears e_coils hunger crownunderhill nr_hind e_court o_riseagain t_weep coat pox rot doubt dread shame turncoat illwished caltrop
+    irons promise t-rope-scar thieftakersknot thirteenth g-call-them-in e_hueandcry s_scourging t_scourging s_lash t_lash e_rise e_squeal borrowedtime g-borrowed-time t_glass s_glass`.split(/\s+/));
+  // and the other way round: words spoken to the other, coins laid in the other's hand
+  const AT_OTHER = new Set('readout outofturn namedbefore calixenepage x_byorder talking beg s_breakbread bribe buymoment'.split(' '));
+
+  // Cards whose own stroke is no blow, and that can hit all the same: what is seen when they do.
+  const HITS = { lunge: 'e_measure s_salute s_riposte t_riposte e_slip s_afteryou', cut: 't_drill g-boss-and-spike makeupmind', pikes: 'f-set-spears s_count1 openwall', charge: 'e_hackles s_getsup', fist: 'e_offthisfield', dust: 'o_chaff', bite: 'e_thrash',
+    club: 's_rod', rope: 'n_thread', stone: 's_laystone pitfall', spear: 'veteran', bash: 's_pavise o_mantlet', dagger: 'e_fade s_watch', hammer: 's_higher dorvelbell', axe: 'drawback fellingstroke axeonblock' };
+
+  // With what: which shape of ui/fight-shapes.js is seen in the strokes that can show more than one (without an entry: a sword, a fist, a bow, a man in his own dust).
+  const WITH = { axe: 'drawback letfall fellingstroke axeonblock heft raisedaxe windup championspace norest s_heft t_heft', hammer: 's_higher s_dragfree t_dragfree', club: 'planthaft e_overhead s_bigone s_rod t_rod t_pole', lance: 's_couch', bolt: 'e_span e_handgonne s_span s_fspan',
+    sword: 'makeupmind shielddown oncemore s_rksalute t_rksalute s_rkraise lo_talk lo_habit lo_two load_arms f-squire toolstrade knowtools insidereach rhythm tryagain', boot: 'kickstool x_kickstones knee bootin s_kick t_kick',
+    boar: 'nr_boar e_tusk e_hackles s_woundedcharge t_woundedcharge', stag: 'e_antlers n_hart n_hook sn_charge tn_charge', ram: 's_ram t_ram' };
+
+  const BY_ID = {}, TWICE = [], HIT_BY_ID = {}; for (const k in HITS) for (const id of HITS[k].split(' ')) HIT_BY_ID[id] = k; const TOOL = {}; for (const k in WITH) for (const id of WITH[k].trim().split(/\s+/)) TOOL[id] = k; for (const k in TABLE) for (const id of TABLE[k].trim().split(/\s+/)) { if (BY_ID[id]) TWICE.push(id); BY_ID[id] = k; }
+
+  // ---- a card that is not in the table: by its name, then by its school and its data -------------------------------------------------------------
+  const w = s => new RegExp('\\b(?:' + s + ')\\b', 'i');
+  const HIT = [['bolt', w('bolt|quarrel|crossbow|arbalest')], ['arrow', w('arrows?|shot|loose|bow|nock|aimed')], ['knife', w('thrown? knife|knives thrown')], ['sling', w('sling|slingstone')], ['net', null],
+    ['lightning', w('thunder|lightning|storm|black sky')], ['fire', w('fire|torch(?:es)?|embers?|flare|flames?|brimstone|burn(?:s|ing)?|hot iron|scorch')], ['cold', w('cold|chill|frost|frozen|ice|winter|rime')],
+    ['water', w('river|beck|drown(?:ed)?|flood|wave|tide|water|peat|fen')], ['roots', w('roots?|thorns?|briar|bramble|vine')], ['birds', w('ravens?|crows?|peck|talons?|wings?|birds?')], ['swarm', w('swarm|rats?|flies|wasps|bees|locusts')],
+    ['bite', w('bite|gnaw|teeth|fangs?|maw|jaws?|hounds?|dogs?|wolf|wolves|snap')], ['claws', w('claws?|rake|scratch|maul(?:ed|s) by|rend')], ['hooves', w('hoo(?:f|ves)|horse|trample|ride')], ['lance', w('lances?|joust|tilt')],
+    ['pikes', w('pikes?|spears|hedge of')], ['spear', w('spear|javelin|boar-?spear|pole-?arm')], ['axe', w('axe|hatchet|hew|chop|cleaver|mattock|halberd|bill')], ['hammer', w('hammer|maul|mallet|mace|sledge')],
+    ['whip', w('whip|lash|scourge|flay|chain')], ['club', w('club|cudgel|staff|stick|rod|crozier|flail|spade|shovel|pole|haft')], ['bash', w('shield|buckler|boss|pavise')], ['reap', w('scythe|sickle|reap(?:er|ing)?|sheaf')],
+    ['fist', w('fists?|boot|kick|knee|punch|shove|elbow|headbutt|slap|pommel|gauntlet')], ['charge', w('charge|rush|ram|shoulder|horns?|antlers|tusks?|gore')], ['stone', w('stones?|rocks?|roof|hill|boulder|avalanche|portcullis')],
+    ['dagger', w('dagger|knife|shiv|shank|dirk|needle|stab|jab|throat|kidney|lancet')], ['lunge', w('lunge|thrust|point|riposte|stop-hit|pierce')], ['cuts', w('cuts|flurry|twin|twice|whirl|again and again')],
+    ['heavy', w('great|cleave|judgement|full|everything|overhand|fall|execution|sunder')], ['light', w('sermon|psalm|hymn|smite|blessing|saint|holy|requiem')], ['spirits', w('ghosts?|spirits?|dead|grave|haunt|wail')],
+    ['poison', w('poison|venom|pox|plague|foul|rot|hemlock')], ['snatch', w('purse|snatch|steal|toll|tribute|coins?|pay')], ['mob', w('together|crowd|all hands|every man|mob|ranks')], ['shout', w('shout|roar|scream|shriek|howl|cry')], ['cut', w('cut|slash|stroke|sword|blade|edge')]].filter(x => x[1]);
+  const TRICK = [['bell', w('bell|toll')], ['horn', w('horn|whistle|call')], ['rally', w('banner|colours|standard|rally|company|orders?')], ['net', w('net|snare|trap|lime')], ['strew', w('caltrops?|spikes')], ['dust', w('sand|dirt|dust|ash|lime|salt|smoke')],
+    ['rope', w('rope|knot|noose|cord|bind')], ['irons', w('irons|chains?|shackles?|fetters?|key')], ['sharpen', w('whet|whetstone|sharpen|edge|grind')], ['drink', w('drink|draught|flask|cup|ale|wine|milk|broth|physic')], ['mend', w('bandage|dress|mend|stitch|salve|bind up|leech(?:craft)?|heal(?:er|ing)?')],
+    ['read', w('book|ledger|page|letter|writ|warrant|read|verse|charter|deed')], ['oath', w('oath|vow|word|promise|sworn|swear')], ['candles', w('candles?|prayer|pray|litany|psalm|hymn|amen|vigil|office')], ['dice', w('dice|bones|wager|bet|luck|gamble')], ['sands', w('hour|glass|time')], ['pay', w('pay|coins?|purse|bribe|price|toll|debt')],
+    ['breath', w('breath|wind|rest|calm|strength')], ['ready', w('raise|raised|ready|heft|wind up|draws?|hold')], ['aim', w('aim|span|nock')], ['measure', w('watch|look|eye|study|measure|learn|know|see|size')], ['feint', w('feint|trick|bait|lure|false|goad')], ['dodge', w('step|slip|dodge|run|heels|toes|quick|away')], ['stand', w('stand|hold|steady|grit')]];
+  const WARD = [['shields', w('shields|ranks|together|line')], ['wall', w('wall|bulwark|barricade|boards|pavise|gate|stone|palisade|mantlet')], ['hedge', w('spears|pikes|stakes|bristle|hedge')], ['armour', w('armour|mail|plate|visor|helm|straps?|coat|gauntlets?')], ['bark', w('bark|hide|skin|scar')],
+    ['roots', w('thorns?|roots?|briar|blackthorn')], ['ward', w('ward|sign|psalm|prayer|blessing|sanctuary|saint|chant|charm|circle')], ['parry', w('parry|blade|riposte|guard house|bind|point|sword|plough|high guard')], ['dodge', w('step|back|slip|dodge|sway|fade|roll|toes|ground|aside|away')], ['guard', w('shield|buckler|cover|guard')], ['stand', w('stand|brace|hold|steady|still|fast')]];
+  const CURSE = [['poison', w('poison|blight|rot|pox|plague|brew|well|hemlock|venom')], ['spirits', w('dead|ghosts?|spirits?|grave|dirge|wail|lullaby|weep')], ['dread', w('fear|dread|dark|shadow|name|stare')], ['bell', w('bell|toll')], ['sands', w('hour|glass|sand')], ['rope', w('knots?|cord|thread')], ['cold', w('cold|frost|winter')]];
+  const SCHOOL = { heavy: 'heavy', quick: 'cuts', curse: 'hex', faith: 'light', blood: 'blood', bleed: 'dagger', loft: 'lunge', fear: 'dread', company: 'spear', foul: 'dagger', rite: 'roots', nerve: 'spear', counter: 'lunge' };
+  const says = D => JSON.stringify([D.fx, D.stance, D.unplayed, D.thrown, D.deed, D.each, D.released, D.ripe, D.onDraw, D.falls]), hits = D => /\["(?:hit|fieldHit)"/.test(says(D));
+  const named = (l, n) => { for (const [k, re] of l) if (re.test(n)) return k; return null; };
+  function rule(D) { const n = String(D.name || ''), f = says(D), has = op => f.includes('["' + op + '"'); if (D.ranged) return named(HIT.slice(0, 4), n) || 'arrow';
+    if (hits(D) || D.type === 'attack') return named(HIT, n) || (has('hex') ? 'hex' : has('bleed') ? 'dagger' : SCHOOL[D.school] || 'cut');
+    if (D.type === 'guard') return named(WARD, n) || (D.school === 'faith' || D.school === 'curse' ? 'ward' : D.school === 'loft' ? 'parry' : D.school === 'quick' ? 'dodge' : D.school === 'nerve' ? 'stand' : D.school === 'rite' ? 'bark' : 'guard');
+    if (D.type === 'curse') return named(CURSE, n) || (has('fear') && !has('hex') ? 'dread' : 'hex');
+    if (D.type === 'burden') return named(CURSE, n) || 'dread'; if (D.type === 'rite') return named(HIT, n) || 'roots';
+    return named(TRICK, n) || (has('fear') ? 'dread' : has('hex') ? 'hex' : has('bleed') ? 'blood' : has('heal') ? 'mend' : D.school === 'faith' ? 'candles' : has('coin') ? 'pay' : D.type === 'companion' ? 'rally' : has('rage') || has('bonus') || has('edge') ? 'ready' : has('draw') || has('fetch') ? 'cards' : has('guard') ? 'guard' : 'breath'); }
+
+  const of = D => !D ? 'cut' : BY_ID[D.id] || rule(D), strikes = k => !!KINDS[k] && (KINDS[k].sort === 'blow' || KINDS[k].sort === 'spell');
+  function blow(D) { const k = of(D); if (strikes(k)) return k; if (D && HIT_BY_ID[D.id]) return HIT_BY_ID[D.id]; const n = D && named(HIT, String(D.name || '')); return n || (D && SCHOOL[D.school]) || 'cut'; }
+  function own(D) { if (!D) return false; if (AT_SELF.has(D.id)) return true; if (AT_OTHER.has(D.id)) return false; const k = of(D); if (BY_ID[D.id]) return KINDS[k].own; return KINDS[k].own || (strikes(k) && !hits(D) && /^(?:guard|companion|burden|rite)$/.test(D.type)); }
+
+  const TOOLS = { ready: [['axe', w('axe|heft')], ['hammer', w('hammer|maul|mallet')], ['club', w('club|cudgel|staff')], ['lance', w('lance|couch')]], aim: [['bolt', w('span|bolt|crossbow|arbalest|quarrel')]], fist: [['boot', w('boot|kick|knee|stamp')]], parry: [['club', w('staff|pole|rod')]],
+    charge: [['boar', w('tusks?|boar|gore')], ['stag', w('antlers|horns?|stag|hart')], ['ram', w('the ram|battering')]] };
+  const tool = (D, k) => D ? TOOL[D.id] || (TOOLS[k || of(D)] && named(TOOLS[k || of(D)], String(D.name || ''))) || null : null;
+  root.Strokes = { tool, WITH, TOOL, of, blow, own, rule, hits, strikes, KINDS, TABLE, HITS, BY_ID, HIT_BY_ID, TWICE, AT_SELF, AT_OTHER };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.Strokes;
+})(typeof window !== 'undefined' ? window : globalThis);

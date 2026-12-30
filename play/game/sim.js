@@ -57,6 +57,20 @@ const IN_PLAY = { runhot: S => S.me.body > 18 ? 9 : -12, nowayout: S => (S.fight
 { const answer0 = answer; answer = function (S) { const F = S.fight, A = F.ask; if (!A || A.do !== 'pick' || !A.opts.length || !A.opts.every(o => o.hand) || /Burden/.test(A.say || '')) return answer0(S);
     const worth = o => { const c = F.hand.find(k => k.uid === o.uid), K = c && X.def(c); if (!K) return -99; if (K.type === 'burden' || K.cost == null) return -50; return (X.cost(S, c) > F.turn.effort ? 10 : 0) + (K.tier || 0) * 2 + K.cost; };
     X.choose(S, [A.opts.slice().sort((a, b) => worth(b) - worth(a))[0].uid]); }; }
+// What the bot must know to play the second expansion (Wind-up, Blessed, Forbidden, Traps, Pledges, what lasts for the fight), and how it answers what those cards ask.
+{ const RATE = { attack: 1.3, guard: .7, other: .6, all: 2.4 }, POWER = { rope: 12, wheel: 14, boat: 10, cold: 12, barber: 8, snares: 6, twoOaths: 22, tears: 8, longWatch: 12, page: 12, floor: 8, ring: 12, straw: 18, unmarkedOath: 8, handMore: 9 };
+  const fw = fx => (fx || []).reduce((t, e) => t + (e[0] === 'effortNext' || e[0] === 'effort' ? 6 * e[1] : e[0] === 'drawNext' ? 3 * e[1] : e[0] === 'bleed' ? 1.2 * (Array.isArray(e[1]) ? e[1][0] + 3 : e[1]) : e[0] === 'cancelIt' ? 9 : e[0] === 'turn' && e[1] === 'reflectAll' ? 24 : 0), fxWorth(fx));
+  const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight; if (F.done || F.flee || !F.turn) return v; const long = Math.min(1, F.foe.body / 40); let x = 0; if (!F.turn.played) x += (F.turn.effort - 3) * 6 + (F.hand.length - 5) * 2.5;
+    for (const l of [F.hand, F.draw, F.discard]) for (const c of l) { if (c.blest) x += 3 * c.blest * long; if (c.less) x += 4; if (c.id === 'recruit') x += 2.5 * long; }
+    for (const b of F.ban || []) x += b.n * (RATE[b.kind] || 1) * Math.min(4, b.to - Math.max(F.round, b.at) + 1) * long; for (const p of F.pledges || []) x += .6 * fw(p.fx); for (const p of F.prep || []) x += (p.again ? 28 : 0) * long; for (const p of F.later || []) x += .7 * fw(p.fx);
+    for (const c of F.inPlay || []) if (X.def(c).trap) x += .75 * fw(X.def(c).trap.fx) - 6 - 3 * (X.def(c).tier || 0) * long; if (F.debt) x -= 1.6 * F.debt; for (const d of F.doom || []) if (d.on === 'foe') x += .9 * d.n; for (const k in POWER) if (F.pw[k]) x += POWER[k] * long; x += (F.foe.unlearned || []).length * 14 * long; if (F.foe.sameNext) x += 2; return v + x; };
+  const answer0 = answer; answer = S => { const F = S.fight, A = F.ask; if (!A || A.do !== 'pick' || !A.opts.length) return answer0(S); const go = f => X.choose(S, [A.opts.slice().sort((a, b) => f(b) - f(a))[0].uid]), hand = o => F.hand.find(k => k.uid === o.uid), pay = c => X.cost(S, c) != null && X.cost(S, c) <= F.turn.effort;
+    if (/^Say what lies/.test(A.say)) { const n = { attack: 0, guard: 0, other: 0 }; for (const c of F.draw) { const t = X.def(c).type; n[t === 'attack' || t === 'guard' ? t : 'other']++; } return go(o => n[o.fx[0][1]]); }
+    if (/to bless$/.test(A.say)) return go(o => { const c = hand(o), K = X.def(c); return (pay(c) ? 4 : 0) + (K.type === 'attack' ? 2 : 1) - (X.cost(S, c) || 0) + ((K.traits || []).includes('once') ? -5 : 0); });
+    if (/to upgrade$/.test(A.say)) return go(o => (pay(hand(o)) ? 4 : 0) + (X.def(hand(o)).tier || 0)); if (/to copy$/.test(A.say)) return go(o => (pay(hand(o)) ? 3 : 0) + 2 * (X.def(hand(o)).tier || 0) + X.cost(S, hand(o)));
+    if (/^Choose a card to set aside|that is taken$/.test(A.say)) return go(o => { const K = X.def(hand(o)); return K.type === 'burden' ? 9 : -(K.tier || 0) * 2 - (pay(hand(o)) ? 1 : 0) + (['strike', 'guard'].includes(K.id) ? 1 : 0); });
+    if (/take into your hand$/.test(A.say) && A.opts.every(o => o.id)) return go(o => { const K = X.def(o); return (K.tier || 0) * 2 + (K.cost != null && K.cost <= F.turn.effort ? 3 : 0) + (K.cost || 0); }); return answer0(S); }; }
+
 plan = withRelease(plan);
 const BOTS = {
   // looks ahead within the round
@@ -197,7 +211,7 @@ const deckFacts = S => { const m = S.me, D = m.deck.map(c => X.def(c)), n = f =>
     ups: m.deck.filter(c => c.up).length, heavy: n(K => K.cost >= 2), guards: n(K => K.type === 'guard'), attacks: n(K => K.type === 'attack'), order: n(K => /\*\*Order\*\*/.test(txt(K))), oaths: n(K => /"oaths"/.test(JSON.stringify(K.fx || []))), blood: n(K => /\*\*Blood\*\*/.test(txt(K))),
     once: n(K => /Once in a fight/.test(txt(K))), lasting: n(K => K.lasts), fear: n(K => /\*\*Fear\*\*|Fear/.test(txt(K))) }; };
 const NEEDS = { knowtools: d => d.bound >= 4, wellwornkit: d => d.gear >= 3, tightenstraps: d => d.gear >= 2, strengthnumbers: d => d.followers >= 1, rollcall: d => d.followers >= 1, shieldstogether: d => d.companions >= 2, showofforce: d => d.companions >= 2,
-  holdthemoff: d => d.companions >= 1, standingorders: d => d.order >= 3, shoulderit: d => d.burdens >= 2, layitdown: d => d.burdens >= 3, walkitoff: d => d.burdens >= 2, hisproblem: d => d.burdens >= 2, offerup: d => d.wounds >= 1,
+  holdthemoff: d => d.companions >= 1, standingorders: d => d.order >= 3, layitdown: d => d.burdens >= 1, walkitoff: d => d.burdens >= 2,
   mastershand: d => d.ups >= 3, travellight: d => d.n <= 16, secondeffort: d => d.heavy >= 3, vowsword: d => d.guards * 3 <= d.n, momentum: d => d.attacks * 2 >= d.n, norest: d => d.attacks * 2 >= d.n, oldestoath: d => d.oaths >= 3, bloodforblood: d => d.blood >= 4,
   onemoretrick: d => d.once >= 2, holdfield: d => d.lasting >= 2, nowayout: d => d.fear >= 5, runhot: d => d.blood >= 4, spitblood: () => false, narrowground: () => false };
 // Spit Blood: the bot cannot weigh Health now against Effort next round (nor can it for Bide), so it leaves the card. Narrow Ground answers enemies that play two cards a round, and the bot cannot know whom it will meet.

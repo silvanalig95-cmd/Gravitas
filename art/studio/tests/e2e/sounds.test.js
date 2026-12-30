@@ -10,6 +10,9 @@ const say = (ok, what, more = '') => { console.log((ok ? 'ok   ' : 'BAD  ') + wh
 
 const sounds = studio => T.getJson(studio.address + '/api/sounds');
 const idle = (studio, what) => T.until(async () => { const s = await sounds(studio); return s.line.count === 0 && s; }, what, 60);
+// the list as the Studio reads it: groups that are set aside are not in it. withAll: the same list with nothing set aside
+const inUse = repo => { const all = JSON.parse(fs.readFileSync(path.join(repo, 'sound', 'sounds.json'), 'utf8')); return all.sounds.filter(s => !all.aside.includes(s.group)); };
+const withAll = repo => { const f = path.join(repo, 'sound', 'sounds.json'), all = JSON.parse(fs.readFileSync(f, 'utf8')); all.aside = []; fs.writeFileSync(f, JSON.stringify(all, null, 1) + '\n'); return repo; };
 const manifest = repo => { const box = { window: {} }; const f = path.join(repo, 'sound', 'picked', 'manifest.js'); if (!fs.existsSync(f)) return null; vm.runInNewContext(fs.readFileSync(f, 'utf8'), box); return box.window.GRAVITAS_SOUNDS.sounds; };
 
 async function thePage() {
@@ -23,7 +26,7 @@ async function thePage() {
   await page.click('.tab:has-text("Sounds")');
   await page.waitForSelector('.snd');
   await page.waitForFunction(() => document.querySelector('#comfy').innerText.includes('ready to make sounds'));
-  const list = JSON.parse(fs.readFileSync(path.join(repo, 'sound', 'sounds.json'), 'utf8')).sounds, trial = list.filter(s => s.trial), want = trial.reduce((n, s) => n + s.takes * s.ways.length, 0);
+  const list = inUse(repo), trial = list.filter(s => s.trial), want = trial.reduce((n, s) => n + s.takes * s.ways.length, 0);
   const of = async id => (await sounds(studio)).sounds.find(x => x.id === id), way = (x, id) => x.ways.find(w => w.id === id), numbers = w => w.made.map(m => m.n).join();
   const read = f => fs.readFileSync(path.join(repo, 'sound', f)), there = f => fs.existsSync(path.join(repo, 'sound', f)), json = f => JSON.parse(read(f)), told = id => ((manifest(repo) || {})[id] || { files: [] }).files.map(f => f.file).join();
   say(await page.locator('.snd').count() === trial.length, `the page opens on the trial: ${trial.length} sounds`);
@@ -36,17 +39,9 @@ async function thePage() {
   let s = await idle(studio, 'the trial to be made');
   say(trial.every(t => s.sounds.find(x => x.id === t.id).ways.every(w => w.made.length === t.takes && !w.lacks)), `the trial: ${want} takes, as many of each direction as the list asks for`, s.sounds.filter(x => x.trial).map(x => x.id + ' ' + x.made).join(', '));
   const sent = (await fake.received()).map(j => j.prompt).filter(g => Object.values(g).some(b => /^SaveAudio/.test(b.class_type))), files = sent.map(g => g[1].inputs.ckpt_name);
-  say(sent.length === want && files.filter((f, i) => i && f !== files[i - 1]).length === 1, 'each take is sent once, and each of the two models is loaded once', { sent: sent.length, files: [...new Set(files)] });
+  say(sent.length === want && new Set(files).size === 1, 'each take is sent once, and all of them are made with one model', { sent: sent.length, files: [...new Set(files)] });
   const sword0 = list.find(x => x.id === 'sword'), g = sent.find(x => x[3].inputs.text === sword0.ways[0].prompt);
   say(g && g[2].inputs.type === 'stable_audio' && g[5].inputs.seconds === sword0.seconds && g[6].inputs.steps === 8 && g[6].inputs.cfg === 1 && g[6].inputs.sampler_name === 'lcm' && g[8].class_type === 'SaveAudio' && g[1].inputs.ckpt_name === 'stable_audio_3_medium.safetensors', 'the workflow of an effect has the words, the length, and the settings of the list', g);
-  // music: another workflow, with the sections and what is sung; a piece without voices names no language
-  const town = list.find(x => x.id === 'mus-town'), sung = town.ways.find(w => w.plan.language === 'la' && /^Sung/.test(w.name)), v = sent.find(x => x[3].inputs.caption === sung.prompt);
-  const played = town.ways.find(w => w.plan.language === 'zxx'), p = sent.find(x => x[3].inputs.caption === played.prompt);
-  say(p && p[3].class_type === 'TextEncodeAceMusicFlash' && p[3].inputs.lyrics === played.lyrics && /^(\[[^\]]+\]\s*)+$/.test(played.lyrics) && /^Instrumental, no voices\./.test(played.prompt) && p[3].inputs['plan_mode.plan'].includes('language: zxx'), 'a piece without voices has its sections and no line to sing', p);
-  say(v && v[3].class_type === 'TextEncodeAceMusicFlash' && v[3].inputs.lyrics === sung.lyrics && v[3].inputs.duration === sung.seconds && v[3].inputs['plan_mode.plan'].includes(`bpm: ${sung.plan.bpm}\ncaption: ${JSON.stringify(sung.prompt)}\nduration: 0\nkeyscale: ${sung.plan.key}\nlanguage: la\ntimesignature: ${sung.plan.time}`)
-    && v[5].class_type === 'EmptyAceMusicFlashLatentAudio' && v[5].inputs.seconds.join() === '3,1' && v[6].inputs.sampler_name === 'ab3' && v[6].inputs.steps === 15 && v[8].class_type === 'SaveAudioOpus' && v[8].inputs.quality === '192k', 'a sung piece has its lines, its key, its metre, and the workflow of the music model', v);
-  say(there('incoming/mus-town__1.opus') && there('incoming/sword__1.flac') && !there('incoming/mus-town__1.flac'), 'what goes on for minutes is kept in a small file, an effect in a lossless one');
-
   // two takes of the sword: of the first direction, and of the second
   const sword = page.locator('.snd[data-id="sword"]'), take = (n, act) => sword.locator(`[data-act="${act}"][data-n="${n}"]`);
   await page.waitForSelector('.snd[data-id="sword"] [data-act="pick"][data-n="3"]');
@@ -65,7 +60,6 @@ async function thePage() {
   await page.click('.filters button:has-text("To choose")');
   say(await page.locator('.snd').count() === trial.length - 1, 'the filter "To choose" leaves the chosen sound out');
   await page.click('.filters button:has-text("All")');
-  if (process.env.SHOTS) { await page.click('.grp:has-text("Music")'); await page.waitForTimeout(300); await shot('sounds-5-music'); await page.click('.grp:has-text("The trial")'); }
 
   // other words for one direction, and takes with them
   await sword.locator('[data-act="edit"][data-way="a"]').click();
@@ -128,31 +122,71 @@ async function thePage() {
   await browser.close(); await T.stop(studio.child); await T.stop(fake.child);
 }
 
-// Two computers with one repository: one makes the takes, the other only listens and chooses, and git carries everything between them.
+// Ambience and music are set aside in the list: not shown, not made, no model asked for, not told to the game. What was chosen of them stays.
+async function aside() {
+  const repo = T.makeRepo('sounds-aside'), at = f => path.join(repo, 'sound', f), piece = Buffer.concat([Buffer.from('OggS'), Buffer.from('a town'), Buffer.alloc(100)]);
+  fs.writeFileSync(at('picked/mus-town__5.opus'), piece); fs.writeFileSync(at('picks.json'), JSON.stringify({ 'mus-town': [{ take: 5, way: 'c', prompt: 'a town' }] }));
+  process.env.SOUND = 'medium,text'; const fake = await T.startFake('ok', 40); delete process.env.SOUND;
+  const studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-a'), fake.address), s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found');
+  say(s.sounds.length === inUse(repo).length && !s.sounds.some(x => /^(amb|mus)-/.test(x.id)) && s.comfy.missing.length === 0 && Object.keys(s.models).join() === 'sfx,medium', 'what is set aside is not in the list, and its model is not asked for', [s.comfy.missing, Object.keys(s.models)]);
+  const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1534, height: 862 } });
+  await page.addInitScript(() => localStorage.setItem('gravitas-sounds-group', 'music')); await page.goto(studio.address + '/sounds.html'); await page.waitForSelector('.snd');
+  const names = await page.locator('.grp .gl').allInnerTexts();
+  say(names.join() === 'The trial,The fight,Cards and sheets,The road' && await page.locator('.grp.on').innerText().then(t => t.startsWith('The trial')) && await page.locator('[data-act="repeat"]').count() === 0, 'nor on the page, also when it was left on the music', names);
+  await browser.close();
+  say(!(await studio.press('sound-more', { id: 'mus-town', way: 'c', count: 1 })).ok, 'nor can it be made');
+  await studio.press('sound-more', { id: 'sword', way: 'a', count: 1 }); await idle(studio, 'a sword'); await studio.press('sound-pick', { id: 'sword', n: 1 });
+  const picks = JSON.parse(fs.readFileSync(at('picks.json'), 'utf8'));
+  say(Object.keys(manifest(repo)).join() === 'sword' && picks.sword.length === 1 && picks['mus-town'][0].take === 5 && fs.readFileSync(at('picked/mus-town__5.opus')).equals(piece), 'the game is not told of it, and what was chosen of it is kept, with its record', [manifest(repo), picks]);
+  await T.stop(studio.child); await T.stop(fake.child);
+}
+
+// The same list with nothing set aside: music has a workflow and a kind of file of its own.
+async function music() {
+  const repo = withAll(T.makeRepo('sounds-music')), fake = await T.startFake('ok', 40), studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-mu'), fake.address), list = inUse(repo), there = f => fs.existsSync(path.join(repo, 'sound', f));
+  await T.until(async () => (await sounds(studio)).comfy.state === 'ready', 'ComfyUI to be found');
+  await studio.press('sound-make', { trial: true }); await idle(studio, 'the trial with ambience and music');
+  const sent = (await fake.received()).map(j => j.prompt), files = sent.map(g => g[1].inputs.ckpt_name);
+  say(files.filter((f, i) => i && f !== files[i - 1]).length === 1, 'with music in the list there are two models, and each is loaded once', [...new Set(files)]);
+  const town = list.find(x => x.id === 'mus-town'), sung = town.ways.find(w => w.plan.language === 'la' && /^Sung/.test(w.name)), v = sent.find(x => x[3].inputs.caption === sung.prompt);
+  const played = town.ways.find(w => w.plan.language === 'zxx'), p = sent.find(x => x[3].inputs.caption === played.prompt);
+  say(p && p[3].class_type === 'TextEncodeAceMusicFlash' && p[3].inputs.lyrics === played.lyrics && /^(\[[^\]]+\]\s*)+$/.test(played.lyrics) && /^Instrumental, no voices\./.test(played.prompt) && p[3].inputs['plan_mode.plan'].includes('language: zxx'), 'a piece without voices has its sections and no line to sing', p);
+  say(v && v[3].class_type === 'TextEncodeAceMusicFlash' && v[3].inputs.lyrics === sung.lyrics && v[3].inputs.duration === sung.seconds && v[3].inputs['plan_mode.plan'].includes(`bpm: ${sung.plan.bpm}\ncaption: ${JSON.stringify(sung.prompt)}\nduration: 0\nkeyscale: ${sung.plan.key}\nlanguage: la\ntimesignature: ${sung.plan.time}`)
+    && v[5].class_type === 'EmptyAceMusicFlashLatentAudio' && v[5].inputs.seconds.join() === '3,1' && v[6].inputs.sampler_name === 'ab3' && v[6].inputs.steps === 15 && v[8].class_type === 'SaveAudioOpus' && v[8].inputs.quality === '192k', 'a sung piece has its lines, its key, its metre, and the workflow of the music model', v);
+  say(there('incoming/mus-town__1.opus') && there('incoming/sword__1.flac') && !there('incoming/mus-town__1.flac'), 'what goes on for minutes is kept in a small file, an effect in a lossless one');
+
+  await T.stop(studio.child); await T.stop(fake.child);
+}
+
+// Two computers with one repository: the takes stay on the computer that made them, and what was chosen is on both.
 async function sync() {
   const { execFileSync } = require('child_process');
   const git = (where, ...what) => execFileSync('git', ['-C', where, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'core.hooksPath=/dev/null', ...what], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-  const maker = T.makeRepo('sounds-maker'), hub = path.join(T.work, 'sounds-hub.git'), ear = path.join(T.work, 'sounds-ear');
+  const maker = T.makeRepo('sounds-maker'), hub = path.join(T.work, 'sounds-hub.git'), other = path.join(T.work, 'sounds-other-computer');
   for (const f of ['.gitattributes', '.gitignore', 'sound/.gitignore']) fs.copyFileSync(path.join(T.repoRoot, f), path.join(maker, f));
   git(maker, 'init', '-q', '-b', 'main'); git(maker, 'add', '-A'); git(maker, 'commit', '-q', '-m', 'start');
-  git(T.work, 'clone', '-q', '--bare', maker, hub); git(maker, 'remote', 'add', 'origin', hub); git(T.work, 'clone', '-q', hub, ear);
-  const send = (where, what) => { git(where, 'add', '-A'); git(where, 'commit', '-q', '-m', what); git(where, 'pull', '-q', '--no-rebase', '--no-edit', 'origin', 'main'); git(where, 'push', '-q', 'origin', 'main'); };
-  const fake = await T.startFake('ok', 40), a = await T.startStudio(maker, path.join(T.work, 'own-sounds-1'), fake.address), b = await T.startStudio(ear, path.join(T.work, 'own-sounds-2'), 'http://127.0.0.1:9');
-  await T.until(async () => (await sounds(a)).comfy.state === 'ready', 'ComfyUI to be found');
-  const way = (await sounds(a)).sounds.find(x => x.id === 'sword').ways[0].id, of = async studio => (await sounds(studio)).sounds.find(x => x.id === 'sword').ways[0].made.map(m => m.n + (m.use ? '!' : '')).join();
-  for (let i = 0; i < 2; i++) { await a.press('sound-more', { id: 'sword', way, count: 2 }); await idle(a, 'the sword'); }
-  const made = await of(a), first = +made.split(',')[0], second = +made.split(',')[1];
-  send(maker, 'takes'); git(ear, 'pull', '-q', 'origin', 'main');
-  say(made.split(',').length >= 3 && await of(b) === made && (await fetch(b.address + `/sound?id=sword&n=${first}`)).status === 200, 'what one computer made is heard on the other after a sync, under the same directions, while the Studio is open and without ComfyUI', [made, await of(b)]);
-  await b.press('sound-pick', { id: 'sword', n: first }); await b.press('sound-remove', { id: 'sword', n: second });
-  await a.press('sound-more', { id: 'hammer', way: (await sounds(a)).sounds.find(x => x.id === 'hammer').ways[0].id, count: 1 }); await idle(a, 'the hammer');   // meanwhile
-  send(ear, 'choice'); send(maker, 'more takes');
-  const want = made.split(',').filter(n => +n !== second).map(n => +n === first ? n + '!' : n).join();
-  say(await of(a) === want && await of(b) === want && Object.keys(manifest(maker)).join() === 'sword', 'what was chosen and deleted there is so here, without a clash with what was made meanwhile', [want, await of(a), await of(b)]);
+  git(T.work, 'clone', '-q', '--bare', maker, hub); git(maker, 'remote', 'add', 'origin', hub); git(T.work, 'clone', '-q', hub, other);
+  const send = (where, what) => { git(where, 'add', '-A'); git(where, 'commit', '-q', '-m', what); git(where, 'pull', '-q', '--no-rebase', '--no-edit', 'origin', 'main'); git(where, 'push', '-q', 'origin', 'main'); }, get = where => git(where, 'pull', '-q', 'origin', 'main');
+  const fake = await T.startFake('ok', 40), a = await T.startStudio(maker, path.join(T.work, 'own-sounds-1'), fake.address), b = await T.startStudio(other, path.join(T.work, 'own-sounds-2'), fake.address);
+  for (const x of [a, b]) await T.until(async () => (await sounds(x)).comfy.state === 'ready', 'ComfyUI to be found');
+  const w0 = async studio => (await sounds(studio)).sounds.find(x => x.id === 'sword').ways[0], of = async studio => (await w0(studio)).made.map(m => m.n + (m.use ? '!' : '')).join(), way = (await w0(a)).id, takes = inUse(maker).find(x => x.id === 'sword').takes;
+  await a.press('sound-more', { id: 'sword', way, count: 4 }); await idle(a, 'the sword');
+  await a.press('sound-pick', { id: 'sword', n: 3 }); await a.press('sound-remove', { id: 'sword', n: 4 });
+  send(maker, 'the sword'); get(other);
+  const sent = git(maker, 'ls-files', 'sound').trim().split('\n').map(f => f.slice(6)).sort();
+  say(sent.join() === '.gitignore,picked/manifest.js,picked/sword__3.flac,picks.json,sounds.json' && await of(a) === '1,2,3!', 'of what was made only what was chosen is synced', [sent, await of(a)]);
+  say(await of(b) === '3!' && (await fetch(b.address + '/sound?id=sword&n=3')).status === 200 && Object.keys(manifest(other)).join() === 'sword', 'on the other computer the chosen one is there, under its direction', await of(b));
+  say((await w0(b)).lacks === takes - 1, 'and it counts as made there', await w0(b));
+  await b.press('sound-more', { id: 'sword', way, count: 1 }); await idle(b, 'one more there');
+  say(await of(b) === '3!,4', 'a take made there does not get the number of the chosen one', await of(b));
+  await b.press('sound-unpick', { id: 'sword', n: 3 }); send(other, 'taken out'); get(maker);
+  say(await of(a) === '1,2,3' && Object.keys(manifest(maker)).length === 0, 'what is taken out there is out here, and the take itself is still here', await of(a));
+  say(await of(b) === '4' && (await w0(b)).lacks === Math.max(0, takes - 2) && fs.existsSync(path.join(other, 'sound', 'incoming', 'removed', 'sword__3.flac')), 'and there it lies with the deleted ones and is not made again as missing', await w0(b));
+  // the takes are gone from this computer: what is in the game stays, and new ones go on from its number
+  await a.press('sound-pick', { id: 'sword', n: 2 }); fs.rmSync(path.join(maker, 'sound', 'incoming'), { recursive: true });
+  say(await of(a) === '2!', 'without the folder of the takes the chosen ones are still there', await of(a));
   await a.press('sound-more', { id: 'sword', way, count: 1 }); await idle(a, 'one more');
-  const now = (await of(a)).replace('!', '').split(',').map(Number);
-  say(!now.includes(second) && Math.max(...now) > Math.max(...made.split(',').map(Number)), 'a take that was deleted there does not come back, nor does its number', now);
-  say(!git(maker, 'ls-files').split('\n').some(f => f.endsWith('.writing')), 'half-written files are not sent');
+  say(await of(a) === '2!,3', 'and new ones go on from their number', await of(a));
   await T.stop(a.child); await T.stop(b.child); await T.stop(fake.child);
 }
 
@@ -161,8 +195,8 @@ async function before() {
   const repo = T.makeRepo('sounds-before'), at = f => path.join(repo, 'sound', f), put = (f, t) => { fs.mkdirSync(path.dirname(at(f)), { recursive: true }); fs.writeFileSync(at(f), t); }, flac = t => Buffer.concat([Buffer.from('fLaC'), Buffer.from(t), Buffer.alloc(100)]);
   for (const n of [1, 2, 3]) put(`incoming/sword__${n}.flac`, flac('sword ' + n));
   for (const n of [1, 2]) put(`incoming/hammer__${n}.flac`, flac('hammer ' + n));
-  put('incoming/mus-title__1.flac', flac('title'));
-  put('incoming/takes.json', JSON.stringify({ sword__1: { prompt: 'old words', seconds: 3 }, sword__2: { prompt: 'old words', seconds: 3 }, sword__3: { prompt: 'mine', seconds: 3 }, 'mus-title__1': { prompt: 'an old title', seconds: 60 } }));
+  put('incoming/bell__1.flac', flac('bell'));
+  put('incoming/takes.json', JSON.stringify({ sword__1: { prompt: 'old words', seconds: 3 }, sword__2: { prompt: 'old words', seconds: 3 }, sword__3: { prompt: 'mine', seconds: 3 }, bell__1: { prompt: 'an old bell', seconds: 6 } }));
   put('words.json', JSON.stringify({ sword: { prompt: 'mine', seconds: 5 } }));
   put('picked/sword.flac', flac('sword 2')); put('picks.json', JSON.stringify({ sword: { take: 2, prompt: 'old words', seconds: 3 } }));   // chosen on the page
   put('picked/hammer.flac', flac('hammer 2'));   // chosen without a record
@@ -171,7 +205,7 @@ async function before() {
   const s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found'), of = id => s.sounds.find(x => x.id === id);
   const told = Object.fromEntries(Object.entries(manifest(repo)).map(([k, v]) => [k, v.files.map(f => f.file).join()]));
   say(JSON.stringify(told) === JSON.stringify({ sword: 'sword__2.flac', hammer: 'hammer__2.flac', arrow: 'arrow__0.flac' }) && !fs.existsSync(at('picked/sword.flac')), 'the sounds the game had are still its sounds', told);
-  say(of('sword').old.length === 3 && of('sword').old.find(m => m.n === 2).use && of('hammer').old.length === 2 && of('mus-title').old.length === 1 && of('arrow').old[0].use, 'the earlier takes are there, below the new directions', [of('sword').old, of('hammer').old, of('arrow').old]);
+  say(of('sword').old.length === 3 && of('sword').old.find(m => m.n === 2).use && of('hammer').old.length === 2 && of('bell').old.length === 1 && of('arrow').old[0].use, 'the earlier takes are there, below the new directions', [of('sword').old, of('hammer').old, of('arrow').old]);
   const own = of('sword').ways.find(w => w.own);
   say(own && own.prompt === 'mine' && own.seconds === 5 && of('sword').ways[0].prompt !== 'mine' && of('sword').lacks > 0, 'the words written then are a direction of their own, and the new directions are to be made', own);
   await studio.press('sound-make', { id: 'sword' }); await idle(studio, 'the new directions');
@@ -213,7 +247,7 @@ async function pictures() {
 }
 
 async function missing() {
-  const repo = T.makeRepo('sounds-missing');
+  const repo = withAll(T.makeRepo('sounds-missing'));
   process.env.SOUND = 'medium,text,voice'; const fake = await T.startFake('ok', 40); delete process.env.SOUND;
   const studio = await T.startStudio(repo, path.join(T.work, 'own-sounds-m'), fake.address);
   let s = await T.until(async () => { const n = await sounds(studio); return n.comfy.state === 'ready' && n; }, 'ComfyUI to be found');
@@ -239,7 +273,7 @@ async function missing() {
 }
 
 (async () => {
-  const only = process.argv[2], all = { thePage, before, sync, other, pictures, missing };
+  const only = process.argv[2], all = { thePage, aside, music, before, sync, other, pictures, missing };
   try { for (const k of Object.keys(all)) if (!only || only === k) await all[k](); }
   catch (e) { say(false, 'the test ran to its end', e.stack); }
   await T.cleanUp();

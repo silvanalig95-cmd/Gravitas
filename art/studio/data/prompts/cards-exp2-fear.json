@@ -1,0 +1,51 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-fear.json, where that file has one, and take their people, things and places from it.",
+  "card/backdown": {
+    "shot": "person",
+    "who": "one",
+    "light": "clear",
+    "subject": "a big bearded man in a blue quilted coat and an iron cap, letting his raised sword sink with the blow not struck, his shoulders dropping and his eyes fixed upwards on somebody much taller, and the shadow of a great hooded shape lying over his chest",
+    "setting": "in front of a sunlit lime-washed wall, in hard bright daylight under a strip of clear blue sky",
+    "mood": "He had it up already, and then he saw who it was. Hard daylight and one long shadow."
+  },
+  "card/intohisface": {
+    "shot": "close",
+    "who": "two",
+    "light": "storm",
+    "subject": "a very tall heavy man in a close dark red hood with two eyeholes and a long black leather coat, leaning down until the hood is a hand's breadth from the wide eyes of a stocky man in an iron cap and a grey mail shirt, who bends away backwards with his arms spread",
+    "setting": "on the road outside a town wall, with rain streaming down over both of them under a black storm sky",
+    "mood": "Close enough to be remembered. Cold rain light on dark red cloth."
+  },
+  "card/standthere": {
+    "shot": "deed",
+    "who": "two",
+    "light": "snow",
+    "subject": "a headsman pointing down at the ground with one arm stretched out, a very tall heavy man in a close dark red hood and a long black leather coat, and five paces from him a man in a green quilted coat standing exactly there, stiff and upright, his arms pressed to his sides",
+    "setting": "in an empty churchyard under fresh snow, with only their own footprints in it, under a heavy grey winter sky",
+    "mood": "He does not raise his voice. He points at a place, and the place is taken. Flat white snow light."
+  },
+  "card/nogoodchoice": {
+    "shot": "back",
+    "who": "one",
+    "light": "fire",
+    "subject": "a man in a yellow quilted coat seen from behind, stopped in the middle of a dark hall before two open doorways side by side, each one glowing with firelight, and out of each the same long black shadow of a tall hooded shape reaching over the floor towards him",
+    "setting": "in a great stone house after dark, with bare walls and a high black roof",
+    "mood": "There are two doors, and the same thing is behind both. Orange firelight, and two black shadows."
+  },
+  "card/brokenalready": {
+    "shot": "pair",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a man in a torn grey shirt already down on his knees, his head bowed and his empty hands open, and far behind him over the stubble a very tall heavy man in a close dark red hood and a long black leather coat only now setting out, his long broad sword still on his shoulder",
+    "setting": "on a wide empty field, in low red evening sun with long shadows",
+    "mood": "There is nothing left for the sword to do but tell him. Low red light on pale straw."
+  },
+  "card/fourthrope": {
+    "shot": "place",
+    "who": "nobody",
+    "light": "fog",
+    "subject": "a long black gallows beam on two tall posts, with four ropes hanging from it in a row, three of them drawn tight and straight and going down out of sight behind a churchyard wall, the fourth hanging slack with an open empty noose",
+    "setting": "on a low hill above a village church, in thick yellow-grey fog, with one crow sitting on the beam",
+    "mood": "Three were hanged, and four were paid for. Dull yellow fog behind black wood."
+  }
+}

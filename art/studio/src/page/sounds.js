@@ -8,6 +8,8 @@ const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const put = (el, html) => { if (el.__html !== html) { el.innerHTML = html; el.__html = html; } };
 const many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
 const GROUPS = [['fight', 'The fight'], ['table', 'Cards and sheets'], ['road', 'The road'], ['ambience', 'Ambience'], ['music', 'Music']];
+// the groups there are: the list (sound/sounds.json) may have set some aside
+const groups = () => GROUPS.filter(([id]) => S.sounds.some(s => s.group === id)), goesOn = () => S.sounds.some(s => s.group === 'ambience' || s.group === 'music');
 const FILTERS = [['all', 'All'], ['choose', 'To choose'], ['none', 'Nothing made yet'], ['picked', 'In the game']];
 const PLAY = '<svg viewBox="0 0 16 16"><path d="M3.5 1.5v13l11-6.5z"/></svg>', PAUSE = '<svg viewBox="0 0 16 16"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg>';
 
@@ -89,14 +91,14 @@ function drawGroups() {
     return `<button class="grp ${id === group ? 'on' : ''}" data-act="group" data-id="${id}" title="${done} in the game, ${choose} to choose, ${l.length - done - choose} without a take">
       <span class="gl">${label}</span><span class="gc">${done} of ${l.length}</span><span class="bar"><i class="f" style="width:${100 * done / (l.length || 1)}%"></i><i class="w" style="width:${100 * choose / (l.length || 1)}%"></i></span></button>`;
   };
-  put($('#groups'), row(['trial', 'The trial']) + '<div class="gsep">All sounds</div>' + GROUPS.map(row).join(''));
+  put($('#groups'), row(['trial', 'The trial']) + '<div class="gsep">All sounds</div>' + groups().map(row).join(''));
 }
 
 function drawHead() {
   const l = S.sounds.filter(s => inGroup(s, group)), name = group === 'trial' ? 'The trial' : (GROUPS.find(g => g[0] === group) || GROUPS[0])[1];
   const n = f => { const was = filter; filter = f; const c = l.filter(passes).length; filter = was; return c; };
   put($('#head'), `<div class="head"><div><h2>${name}</h2><div class="counts">${n('picked')} of ${l.length} in the game, ${n('choose')} to choose</div></div>
-    <div class="row"><button class="btn small" data-act="repeat" title="A sound begins again when it ends: so one hears whether ambience and music can run on">${repeat ? 'Repeat: on' : 'Repeat: off'}</button>
+    <div class="row">${goesOn() ? `<button class="btn small" data-act="repeat" title="A sound begins again when it ends: so one hears whether ambience and music can run on">${repeat ? 'Repeat: on' : 'Repeat: off'}</button>` : ''}
     <div class="filters">${FILTERS.map(([id, t]) => `<button class="${filter === id ? 'on' : ''}" data-act="filter" data-id="${id}">${t} (${n(id)})</button>`).join('')}</div></div></div>
     ${group === 'trial' ? '' : `<div class="tools"><button class="btn small" data-act="make" ${l.some(s => s.lacks) ? '' : 'disabled'}>Make the missing ones of this group</button></div>`}`);
 }
@@ -156,7 +158,7 @@ function drawRows() {
   for (const el of have.values()) el.remove();
   for (const el of [...box.children]) if (!el.dataset.id) el.remove();
 }
-function draw() { if (!S) return; drawComfy(); drawMaking(); drawGroups(); drawHead(); drawRows(); marks(); }
+function draw() { if (!S) return; if (group !== 'trial' && S.sounds.length && !groups().some(g => g[0] === group)) group = 'trial'; drawComfy(); drawMaking(); drawGroups(); drawHead(); drawRows(); marks(); }
 
 // ---------------------------------------------------------------- the program
 async function read() {

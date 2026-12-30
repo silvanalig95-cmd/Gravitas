@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-faith.json, where that file has one, and take their people, things and places from it. The statue of The Tears of Saint Ysmere is the one in the porch of site/saint-ysmere-s: pale limestone, veiled, in red sandstone.",
+  "card/layahand": {
+    "shot": "deed",
+    "who": "many",
+    "light": "overcast",
+    "subject": "an old friar laying his open palm on the flat of a plain sword, in an undyed grey habit, the sword held out to him level by a kneeling farm man in a rust-red hood, and behind that man a long line of others in grey and brown coats waiting their turn",
+    "setting": "on the wet green grass before a small stone church, under a pale grey sky with long bars of cloud",
+    "mood": "A thumb of oil, three words, and the next man in the line. Even grey daylight."
+  },
+  "card/oiledblade": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "an old hand in a white linen sleeve tipping a small clay flask over the flat of a plain grey sword, a slow thick thread of golden oil running out along the steel and over its edge",
+    "setting": "on the stone step of an altar, in the warm light of a hanging oil lamp",
+    "mood": "The oil is paid for, and the words are free. Warm lamplight on slow gold oil."
+  },
+  "card/gracebefore": {
+    "shot": "above",
+    "who": "many",
+    "light": "low sun",
+    "subject": "a ring of kneeling men seen from straight above, in rust-red, grey and brown wool hoods with their heads bowed, close round three big round shields laid together for a table, on which lie broken loaves and a wooden cup",
+    "setting": "on trampled yellow stubble at the end of a day's march, in low amber evening sun with long shadows",
+    "mood": "Said over whatever lies in front of you, while there is still bread in front of you. Warm low light on loaves and scarred wood."
+  },
+  "card/benison": {
+    "shot": "person",
+    "who": "one",
+    "light": "clear",
+    "subject": "an old abbess in a white linen veil and a black habit, one open palm raised high over the people before her and the other laid on her breast, her eyes half shut",
+    "setting": "in the open doorway of a church, with a sunlit courtyard of white stone and a clear blue sky behind her",
+    "mood": "It falls on everybody in the room, on the thieves as well. Bright noon light round a black habit."
+  },
+  "card/hollownesscandle": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "fire",
+    "subject": "one tall thick wax candle burning on an iron spike in the middle of a bare stone floor, its flame blown flat to one side as if somebody had just walked past it, old wax run down and heaped round its foot like roots",
+    "setting": "in a small dark chapel with its door ajar, a little snow drifted in over the flagstones",
+    "mood": "It has gone out twice, and both years are remembered. One bent yellow flame in a great deal of dark."
+  },
+  "card/altarblood": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "a barefoot penitent in a torn grey robe with his hood thrown back, seen from the side, holding one bare cut forearm out over a stone altar so that the red runs down the white stone, a short iron-headed flail hanging from his other fist",
+    "setting": "in a roofless ruined chapel with broken arches, in driving rain under a black storm sky",
+    "mood": "Nobody asked him for it, and nobody has ever sent it back. Pale storm light on red and white stone."
+  },
+  "card/reopenedhands": {
+    "shot": "person",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a gaunt woman in a coarse grey penitent's robe and a white linen headcloth, holding up both open palms before her breast, a small round fresh wound in the middle of each and a thin red line running from it to the wrist, her eyes lifted",
+    "setting": "in an orchard in white spring blossom, under a pale gold dawn sky",
+    "mood": "Every spring, on the same morning, in the same place. Soft gold light on red and white."
+  },
+  "card/ysmeretears": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "snow",
+    "subject": "a life-size pale limestone statue of a veiled saint, her head a little bowed, dark red tears running from one carved eye down the stone cheek and dripping into a shallow stone bowl that she holds against her breast, half full",
+    "setting": "in a niche of a red sandstone wall, with fresh snow lying on her veil and shoulders, in cold winter daylight",
+    "mood": "One eye weeps, and the other one watches. White snow, pale stone, and a dark red line."
+  }
+}

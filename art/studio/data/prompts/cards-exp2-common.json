@@ -1,0 +1,203 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-common.json, where that file has one, and take their people, things and places from it.",
+  "card/makeupmind": {
+    "shot": "person",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a levy woman of thirty with cropped brown hair, in a quilted linen coat with its rust-red hood pushed back, her plain arming sword half raised in one fist and her rust-red wooden shield half raised on the other arm, leaning neither forward nor back, her narrowed eyes on something straight ahead",
+    "setting": "before the sharpened logs of a timber fort, under a pale yellow dawn sky with thin cloud",
+    "mood": "Both are right, and only one of them now. Thin yellow first light, and no more time."
+  },
+  "card/lastofit": {
+    "shot": "close",
+    "who": "one",
+    "light": "snow",
+    "subject": "a spent levy man in a torn quilted linen coat, bareheaded, swaying on spread legs with both arms wrapped round the grip of a plain arming sword and heaving it up over his shoulder once more, his mouth open and his breath a white cloud",
+    "setting": "in trodden red-stained snow before a broken palisade, with snow still falling from a low grey winter sky",
+    "mood": "There is always one more, and nobody can say where it was kept. Cold white light on a man with nothing left."
+  },
+  "card/holdbreath": {
+    "shot": "below",
+    "who": "many",
+    "light": "clear",
+    "subject": "a man in a brown hood hanging quite still under the surface of a green river, his eyes open and his lips shut, a thin thread of bubbles going up from him, and above him in the light the dark wading legs of three men and the long poles that they search with",
+    "setting": "seen from the river bed among weed, with bright sunlight coming down in slanting bars through the green water",
+    "mood": "It is quiet down here, and he counts. Green sunlit water, and black shapes overhead."
+  },
+  "card/turnoutpack": {
+    "shot": "above",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "the whole contents of a wayfarer's pack turned out on a spread brown cloak, a heel of bread, a coil of rope, a wooden spoon, a candle end, a small tin lamp, each a little apart from the next, and a weathered hand in a rust-red sleeve closing on the coil of rope",
+    "setting": "on trampled ground beside a camp fire, in its warm unsteady light",
+    "mood": "It is in there. Everything is in there. Warm firelight on small worn things."
+  },
+  "card/wornedge": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "low sun",
+    "subject": "the grip of an old arming sword, its dark leather worn into deep smooth hollows the shape of a fist, and a broad brown hand in a frayed linen cuff just about to close over it and fit them exactly",
+    "setting": "against a rough log wall where the sword hangs from a nail, in low amber evening sun",
+    "mood": "It has taken thirty years, and it fits nobody else. Low amber light on dark leather."
+  },
+  "card/whetedge": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "an old woman with a deeply lined brown face and white hair tied back under a grey kerchief, in a brown leather apron, pulling a wet whetstone slowly along the edge of a plain arming sword that rests on a block before her, water running off it in a thin thread",
+    "setting": "at a bench in a dark smithy, by the light of one small oil lamp",
+    "mood": "The stone does the work, and she only has to be there. Small warm lamplight on wet grey steel."
+  },
+  "card/slowbruise": {
+    "shot": "back",
+    "who": "two",
+    "light": "clear",
+    "subject": "a stocky levy man seen from behind in a rust-red hood, a short wooden club hanging at his side, and twelve paces on along the road a big man in a blue coat walking off with his head high, his steps going crooked and one hand just creeping to his ribs",
+    "setting": "on a white summer road between dusty hedges, under a clear bright blue sky with small clouds",
+    "mood": "He laughed at it, and walked on, and any moment now he will sit down. Bright hard sunlight on white dust."
+  },
+  "card/oncemore": {
+    "shot": "deed",
+    "who": "two",
+    "light": "dusk",
+    "subject": "a sweating levy lad in a quilted linen coat hauling a wooden practice sword up over his shoulder before a hacked and splintered post, and two paces behind him a hard square drill master in a boiled leather jerkin and a dull red wool shirt, one short cane lifted",
+    "setting": "in the empty yard of a timber fort, long after the others have gone in, under a deep orange dusk sky",
+    "mood": "The same cut, the same post, the same two words. Last orange light on bare trodden earth."
+  },
+  "card/allholding": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a cornered barefoot man in a torn white shirt heaving a heavy oak stool up over his head with both arms, his mouth open in a shout, a smashed jug, a broken bowl and an iron pot already scattered over the floor before him",
+    "setting": "against the end wall of a low tavern room, lit from below by the burning oil of a lamp that has gone the same way",
+    "mood": "The pot, the jug, the lamp, and now the stool. Leaping firelight up a bare wall."
+  },
+  "card/kickstool": {
+    "shot": "deed",
+    "who": "two",
+    "light": "window",
+    "subject": "a wiry levy man in a rust-red hood with one leg still swung out high before him after a kick, a three-legged stool tumbling away from his boot, and two paces off a stout man in a blue coat falling stiffly backwards with his arms flung up, his round shield sailing off behind him",
+    "setting": "in a bare guardroom, in cold daylight from one high window",
+    "mood": "He had been standing on it so comfortably. Cold plain daylight, and a short way down."
+  },
+  "card/putby": {
+    "shot": "close",
+    "who": "one",
+    "light": "night",
+    "subject": "a widow in a black shawl and a grey gown kneeling beside a gap in the floor where one board has been lifted out, lowering a long bundle wrapped in pale linen down into it with both arms",
+    "setting": "in an empty upstairs room at night, in a square of blue moonlight from an unshuttered window",
+    "mood": "Not now, but she knows where it is. Cold blue moonlight on old boards."
+  },
+  "card/toomanyplans": {
+    "shot": "through",
+    "who": "many",
+    "light": "overcast",
+    "subject": "a weary grey-haired captain in a brown leather coat sitting behind a table heaped with pebbles and wooden pegs, his head propped on one fist, while three officers in red, yellow and dark blue coats lean in over him, each with an arm flung out towards a different place",
+    "setting": "seen from inside a dark tent through its torn flap, with the table standing outside in the camp under a dull grey overcast sky",
+    "mood": "Each of the plans is good, and that is the difficulty. Dull grey daylight and too many voices."
+  },
+  "card/closequarters": {
+    "shot": "above",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a narrow lane like a crack between two steep thatched roofs, and deep down in it two men a step apart, one in a rust-red hood and one in a yellow coat, their long spears wedged crosswise from wall to wall over their heads, each of them reaching out with a bare fist",
+    "setting": "in the middle of a crowded old town, the thatch dark with rain, in flat grey overcast daylight",
+    "mood": "No room to swing, and that suits one of them. Flat grey light at the bottom of a crack."
+  },
+  "card/burnstraw": {
+    "shot": "deed",
+    "who": "two",
+    "light": "fire",
+    "subject": "two men with raised swords facing each other four paces apart over a line of burning straw that runs along the floor between them, the one in a quilted linen coat and a rust-red hood, the other bigger, in a grey mail shirt, neither giving ground, flames already climbing the posts at both sides",
+    "setting": "inside a great timber barn at night, with smoke rolling under its roof beams",
+    "mood": "Both of them had meant to sleep on it. Roaring orange firelight, and neither looks at it."
+  },
+  "card/twofronts": {
+    "shot": "deed",
+    "who": "many",
+    "light": "snow",
+    "subject": "a broad-shouldered woman in a rust-red hood and a quilted linen coat standing braced between two men, her rust-red wooden shield thrust out towards the one in a black sheepskin, her arming sword held out at full length towards the one in a brown coat, her head turned to the nearer",
+    "setting": "in a snow-filled farmyard with a log wall close behind her back, under a low white winter sky",
+    "mood": "One on each side, and only a wall behind her. Flat white snow light."
+  },
+  "card/baggagetrain": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "dawn",
+    "subject": "an endless baggage train of pack mules and high-loaded ox carts winding down out of a mountain pass in one long dark line, bend below bend, with drivers in brown hoods walking beside it, so long that its tail is still up among the clouds",
+    "setting": "on a pale road cut into a bare grey mountainside, under a cold yellow dawn sky",
+    "mood": "It has been passing for an hour, and there is more of it. Cold yellow light on a long slow weight."
+  },
+  "card/twoofakind": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "low sun",
+    "subject": "a pair of plain arming swords lying side by side on a faded red cloth, alike to the last nick in the edge and the last turn of cord on the grip, the one throwing a long sharp shadow and the other throwing none at all",
+    "setting": "on an armourer's bench beside an open shutter, in low amber evening sun",
+    "mood": "They are said to have been made in different years. Low amber light, and one shadow too few."
+  },
+  "card/asgood": {
+    "shot": "deed",
+    "who": "two",
+    "light": "storm",
+    "subject": "a slight small woman in a rust-red hood and a quilted linen coat and a giant of a man in a grey wolfskin, four paces apart and turned to each other, both leaning back at the top of the very same blow, each with the same long axe lifted high overhead",
+    "setting": "on a bare rain-beaten hilltop, under a torn black storm sky with one pale band behind them",
+    "mood": "Whatever he gives, she gives back, and no smaller. Hard pale light between two raised axes."
+  },
+  "card/autumnsown": {
+    "shot": "back",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a sower in a brown hood and a grey wool smock seen from behind, walking away up the dark furrows with a linen seed bag at his hip, one arm flung out wide and a fan of pale grain leaving his hand",
+    "setting": "on a great bare ploughed field, with the smoke of a burning town standing far off on the horizon, under a low rust-red dusk sky",
+    "mood": "You put it into the ground, and then you have to believe it. Low red light on dark earth."
+  },
+  "card/lighterbyone": {
+    "shot": "close",
+    "who": "one",
+    "light": "fog",
+    "subject": "a great iron-bound wooden pack-chest with rope shoulder loops lying on its side in the middle of a muddy track, large and near, and far beyond it the man who carried it, small and bareheaded in a white shirt, running upright and easy with his arms free",
+    "setting": "on a winding way over a brown moor, in thin white morning fog",
+    "mood": "The heaviest thing he had, and the one he had carried furthest. Soft white fog, and light footsteps going."
+  },
+  "card/oneofeach": {
+    "shot": "above",
+    "who": "nobody",
+    "light": "snow",
+    "subject": "a plain arming sword, a rust-red wooden shield and a small pewter cup laid out in a row on a grey wool blanket, evenly spaced and exactly straight",
+    "setting": "on fresh untrodden snow, in flat pale winter daylight",
+    "mood": "A quartermaster approves of very little, and he would approve of this. Even white light and perfect order."
+  },
+  "card/overcommit": {
+    "shot": "below",
+    "who": "one",
+    "light": "low sun",
+    "subject": "a heavy knight in dented grey plate armour carried clean off his feet by his own stroke, hanging in the air over us with his arms and his longsword swung out before him and both boots clear of the ground, a torn yellow surcoat streaming up behind him",
+    "setting": "above the trampled crest of a field bank, against a blazing orange evening sky",
+    "mood": "If it lands, nobody will ask about the rest. Low orange sun behind a great falling weight."
+  },
+  "card/deadatnoon": {
+    "shot": "deed",
+    "who": "one",
+    "light": "clear",
+    "subject": "a broad levy man in a quilted linen coat and a wide-brimmed iron hat striding steadily on with his arming sword over his shoulder and his eyes straight ahead, three grey-feathered shafts standing out of his back and side, a dark stain spreading down the pale linen",
+    "setting": "over a field of pale stubble, with only a small black shadow at his feet, under a hard clear blue noon sky",
+    "mood": "He was dead at noon, and went on until supper. Hard sunlight from straight above."
+  },
+  "card/quarterday": {
+    "shot": "close",
+    "who": "many",
+    "light": "dusk",
+    "subject": "an old rent clerk in a black gown and a fur cap sitting at a trestle table, one palm lifted to wave a thin woman in a brown shawl past, his other hand resting on the shut lid of an iron-bound chest, and behind her a line of tenants in grey wool with purses held ready",
+    "setting": "on the great slabs of an old northern market place, with the first thin snow falling and a candle in a window far behind, under a blue-black dusk sky with a band of cold green",
+    "mood": "Four times a year they come, and once in a while he does not look up. Cold green evening light."
+  },
+  "card/tertane": {
+    "shot": "place",
+    "who": "nobody",
+    "light": "clear",
+    "subject": "an ancient paved road running straight down a grey shore and into the sea, its great slabs showing pale under the clear green water, a line of old stone pillars standing out of the waves where it goes, and far off on the other side the same road climbing out again up a green headland",
+    "setting": "with gulls over the water and no boat anywhere, under a clear bright blue morning sky with small clouds",
+    "mood": "The road is older than the sea, and it has not turned aside for it. Clear bright morning light on green water."
+  }
+}

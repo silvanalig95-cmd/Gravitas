@@ -1,0 +1,51 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-tempo.json, where that file has one, and take their people, things and places from it. The harper of The Verse Colern Left Out is figure/road-harper, in the same words, shortened.",
+  "card/onthebeat": {
+    "shot": "deed",
+    "who": "two",
+    "light": "clear",
+    "subject": "a small bent old woman in a white linen headcloth and a dark olive wool gown, her crooked blackthorn stick just brought down in one short sharp rap, and two paces before her a huge man in a red leather coat shaking his wrist, his sword dropping away out of his opened fingers",
+    "setting": "in a village street of pale dust, with thatched houses behind, in bright clear noon light under a blue sky",
+    "mood": "Everybody has a beat, and most people do not know their own. Bright noon light and a falling sword."
+  },
+  "card/givehimtime": {
+    "shot": "pair",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a bent old woman sitting on an upturned boat, seen from behind in a white linen headcloth and a patched shawl, both palms folded on the top of her crooked blackthorn stick, and eight paces before her a huge man in a grey sheepskin jerkin straining to heave a great wooden maul over his head",
+    "setting": "on the bank of a marsh lake, under a sour pale yellow evening sky with low mist",
+    "mood": "Let him finish; he has worked so hard on it. Sour yellow light on still water."
+  },
+  "card/onetoomany": {
+    "shot": "close",
+    "who": "two",
+    "light": "window",
+    "subject": "a big man in an ochre coat hauling at his sword, its blade sunk deep in the last of three thick oak posts, a deep fresh gash in each of the other two, and two paces beyond them a small bent old woman in a white linen headcloth and a dark olive wool gown",
+    "setting": "inside a great tithe barn, in a broad shaft of daylight from the open door",
+    "mood": "The first two were good, and he should have stopped there. One shaft of light on yellow straw and pale cut wood."
+  },
+  "card/outofturn": {
+    "shot": "deed",
+    "who": "many",
+    "light": "fog",
+    "subject": "an old woman barring the end of a narrow plank bridge with her crooked blackthorn stick, small and bent in a white linen headcloth and a dark olive wool gown, a big man in a rust-red coat stopped before it, and a thin man in a blue hood slipping past him out of the waiting line",
+    "setting": "over black marsh water, with a row of dim hooded shapes waiting on the planks in white fog",
+    "mood": "The last one comes first today, because she says so. Soft white fog light."
+  },
+  "card/sameagain": {
+    "shot": "back",
+    "who": "many",
+    "light": "dawn",
+    "subject": "an old woman seen from behind, leaning on a crooked blackthorn stick in a white linen headcloth and a patched shawl, and before her two men exactly alike, one behind the other in the same black coat and iron cap, the same sword raised for the same downward cut, the farther one pale as mist",
+    "setting": "on a marsh meadow with low white mist, under a lemon-yellow dawn sky",
+    "mood": "It worked for him once, so here it comes again. Thin yellow first light."
+  },
+  "card/colernverse": {
+    "shot": "close",
+    "who": "many",
+    "light": "fire",
+    "subject": "a lean harper of fifty-five in a moss-green tunic with one torn sleeve, grey stubble on his jaw, sitting with his palm laid flat on the strings of a small dark wooden harp and his lips shut, and behind him a whole hall of men in brown hoods turned to look at him",
+    "setting": "on a stool in a long timbered hall, by the light of a low hearth fire",
+    "mood": "He stops there every time, and nobody has ever asked him why. Low red firelight, and no sound at all."
+  }
+}

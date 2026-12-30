@@ -1,0 +1,67 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-curse.json, where that file has one, and take their people, things and places from it. The clerk of Calixene, Paid by the Page is figure/road-clerk, in the same words, shortened.",
+  "card/nothingedged": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "window",
+    "subject": "a big man's hand in a rust-red wool cuff holding a drawn knife out over a doorsill, the blade eaten with fresh orange rust and the fingers round the hilt turned black to the knuckles",
+    "setting": "where a thick white chalk line runs across a worn stone threshold, in grey daylight from the open door",
+    "mood": "The knife came in all the same, and now it is sorry. Cold door light on rust and black fingers."
+  },
+  "card/nodoorshut": {
+    "shot": "place",
+    "who": "nobody",
+    "light": "snow",
+    "subject": "a long low farmhouse with its door, its shutters and its barn gates all standing wide open on the dark inside, snow blown in over every sill, and two empty iron brackets beside the door where the bar used to lie",
+    "setting": "in the middle of a white field at the edge of a marsh, under a heavy yellow-grey snow sky",
+    "mood": "Somebody has taken the bar away and buried it, and nothing here will stay shut again. Dull snow light round black open doors."
+  },
+  "card/namething": {
+    "shot": "above",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "three things laid in a row on a black cloth, a short knife, an iron belt buckle and a silver coin, and an old woman's thin brown hand in a frayed olive wool cuff reaching over them, one fingertip set down on the buckle",
+    "setting": "on a rough plank table, in the small warm ring of light from a tallow candle at its edge",
+    "mood": "She has all evening to choose, and he has not. One candle, and three small things."
+  },
+  "card/readout": {
+    "shot": "back",
+    "who": "many",
+    "light": "overcast",
+    "subject": "a town crier seen from behind, a thin man in a long black gown and a red hood, holding up a roll of pale sheepskin that runs down over his arm and away down the steps, and below him a packed crowd in brown hoods drawn back from one big man in a rust-red coat",
+    "setting": "on the steps of a stone market cross, with tall grey house fronts round the square under a flat leaden sky",
+    "mood": "The list is long, he takes his time, and somebody down there has just heard his own name. Flat grey light."
+  },
+  "card/skalmwheel": {
+    "shot": "below",
+    "who": "nobody",
+    "light": "dusk",
+    "subject": "a heavy wooden cartwheel fixed flat on the top of a tall black post, the frayed ends of cords hanging from its rim and swung outwards as if it were turning, though nothing touches it",
+    "setting": "on a bare hilltop with a few crows high above it, against a wide violet and orange dusk sky",
+    "mood": "Nobody has been tied to it for years, and it is turning again. Last violet light behind black spokes."
+  },
+  "card/namedbefore": {
+    "shot": "close",
+    "who": "two",
+    "light": "window",
+    "subject": "an old woman sitting at a table in a white linen headcloth and a dark olive wool gown, setting a little straw man down on its knees beside a gate of twigs, and through the open window behind her, far off, a big man in a rust-red coat on his knees beside his own gate",
+    "setting": "in a low turf-roofed hut, in pale daylight from the window",
+    "mood": "She set it down on Monday, and it happens on Tuesday. Quiet window light on straw and twigs."
+  },
+  "card/hourbehind": {
+    "shot": "pair",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a big man bringing a longsword down with all his strength on an empty patch of road, in a rust-red coat and a leather cap, and far off along the road beyond him a small bent old woman in a white linen headcloth and a patched shawl walking away, long past him",
+    "setting": "on a bare white chalk road over the heath, in low golden evening sun with every shadow long",
+    "mood": "It was a good blow, an hour ago. Low gold light on an empty road."
+  },
+  "card/calixenepage": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "a neat pale woman of thirty in a stiff white cap and a high-necked black gown, seen from the side with her head bent over a sloping desk, a goose quill in her black-stained fingers, and tall leaning stacks of loose yellowish paper rising all round her",
+    "setting": "in a low whitewashed room after dark, by the light of two candles",
+    "mood": "Paid by the page, she leaves wide margins and never looks up. Two steady flames among towers of paper."
+  }
+}

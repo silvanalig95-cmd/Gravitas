@@ -101,6 +101,10 @@ const ICONS = {
   'e-word': F('M4 1.2H14.4V4H12.6V12H5.4V4H4C2.6 4 1.6 3.6 1.6 2.6S2.6 1.2 4 1.2ZM7 5V6.2H11V5ZM7 7.6V8.8H11V7.6Z', 'M1.8 13H12.6C12.6 11.8 14.4 11.8 14.4 13.2S13.4 15 12.2 15H3.4C2.4 15 1.8 14.2 1.8 13Z'),
   'e-hunt': F(['M4.8 1C11.6 3.8 11.6 12.2 4.8 15', 2.2], ['M4.4 1.4V14.6', 0.9], 'M.4 7.1H10.6V4.9L15.8 8 10.6 11.1V8.9H.4Z'),
   'e-find': F('M6.4 .8H9.6V2.4H6.4Z', 'M4 3.2H12L13 5.4H3Z', 'M3.8 6.4H12.2V12H3.8ZM8 7.2C7.2 8.4 6.4 9 6.4 9.9A1.6 1.6 0 0 0 9.6 9.9C9.6 9 8.8 8.4 8 7.2Z', 'M3 13H13V15H3Z'),
+  return: F('M8 2.4V.4L12.2 3.6 8 6.8V4.6A3.7 3.7 0 1 0 11.7 8.3H13.9A5.9 5.9 0 1 1 8 2.4Z'),
+  forbid: F('M8 1.4A6.6 6.6 0 1 0 8 14.6 6.6 6.6 0 1 0 8 1.4ZM8 3.5A4.5 4.5 0 0 1 10.6 4.3L4.3 10.6A4.5 4.5 0 0 1 8 3.5ZM11.7 5.4A4.5 4.5 0 0 1 5.4 11.7Z'),
+  bless: F('M8 .8L9.5 6.5 15.2 8 9.5 9.5 8 15.2 6.5 9.5 .8 8 6.5 6.5Z'),
+  trap: F('M1.4 10H14.6V12.6H1.4ZM1.8 9.2L3.1 4.6 4.5 9.2ZM5 9.2L6.4 3 7.8 9.2ZM8.2 9.2L9.6 3 11 9.2ZM11.5 9.2L12.9 4.6 14.2 9.2Z'),
   promise: F('M2.2 .8H4V15.2H2.2Z', 'M5 1.6H14V12.6L9.5 9 5 12.6Z'),
   favour: F('M8 .6C9.9 2.7 10.7 4.6 10.4 6.4 10.1 7.8 9.4 8.8 9 9.8H7C6.6 8.8 5.9 7.8 5.6 6.4 5.3 4.6 6.1 2.7 8 .6Z', 'M5.9 9.8C5.8 7.2 4.8 5.2 3 5.2 1.6 5.2 .8 6.3 .8 7.5 .8 8.8 1.8 9.6 2.9 9.4 2.9 8.7 3.2 8.3 3.6 8.3 4.2 8.3 4.5 9 4.6 9.8Z', 'M10.1 9.8C10.2 7.2 11.2 5.2 13 5.2 14.4 5.2 15.2 6.3 15.2 7.5 15.2 8.8 14.2 9.6 13.1 9.4 13.1 8.7 12.8 8.3 12.4 8.3 11.8 8.3 11.5 9 11.4 9.8Z', 'M3.8 10.6H12.2V12.2H3.8Z', 'M7 13H9L10.2 15 8 16 5.8 15Z'),
 };
@@ -144,7 +148,7 @@ for (const k of Object.keys(LAW_PATHS)) ICONS['law-' + k] = F(...LAW_PATHS[k]);
 //   with an icon and no colour shows the symbol over its explanation only.
 const glossary = {};
 const SYMBOL = { might: 'might', finesse: 'finesse', wits: 'wits', will: 'will', presence: 'presence', band: 'man', trophy: 'name', signature: 'name', ransom: 'coin', slain: 'skull' };
-const ALIAS = { body: 'health', weak: 'weakened', armor: 'armour', once: 'once in a fight', used: 'used up', opening: 'begins in hand', 'the dead': 'dead', stall: 'stalled', followup: 'follow-up', windup: 'wind-up', 'wind up': 'wind-up',
+const ALIAS = { traps: 'trap', pledges: 'pledge', spoiled: 'spoil', body: 'health', weak: 'weakened', armor: 'armour', once: 'once in a fight', used: 'used up', opening: 'begins in hand', 'the dead': 'dead', stall: 'stalled', followup: 'follow-up', windup: 'wind-up', 'wind up': 'wind-up',
   broken: 'breaks', 'break': 'breaks', breaking: 'breaks', wounds: 'wound', oaths: 'oath', burdens: 'burden', loosed: 'ranged', 'guard-card': 'guard card', trophies: 'trophy', companions: 'companion',
   attacks: 'attack', 'guard cards': 'guard card', 'breaking point': 'breaks', followers: 'follower' };
 const norm = s => String(s).toLowerCase().replace(/[:.,;]+$/, '').trim();
@@ -201,7 +205,7 @@ function tipHtml(spec, a) {
 let NAMES = null, NAMES_OF = null;
 const unesc = s => String(s).replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 function byName(w, foe) { const F = X(); if (!F) return null; if (NAMES_OF !== F.CARDS) { NAMES_OF = F.CARDS; NAMES = {}; for (const id of Object.keys(F.CARDS)) { const n = norm(F.CARDS[id].name || ''); if (n) (NAMES[n] = NAMES[n] || []).push(id); } }
-  const l = NAMES[norm(unesc(w))]; return !l ? null : l.find(id => !!F.CARDS[id].enemy === !!foe) || l[0]; }
+  const l = NAMES[norm(unesc(w))] || NAMES[norm(unesc(w)).replace(/s$/, '')]; return !l ? null : l.find(id => !!F.CARDS[id].enemy === !!foe) || l[0]; }
 // The cards a card makes or prepares, each with what becomes of it: [{ id, side, label }]. Read from what the card does, not from its words;
 // a card its words name in bold is added, so that a card named is always a card shown.
 function makes(K, id, foe) { const F = X(), out = [], seen = {}, add = (cid, side, label) => { if (!cid || cid === id || seen[cid] || !F.CARDS[cid]) return; seen[cid] = 1; out.push({ id: cid, side, label }); };
@@ -725,7 +729,8 @@ function cardWords(I, o) { const S = joinBare(sentences(I.text)), B = blocksOf(S
 // The mark of a card's school stands at its foot, before the word for its kind; its name and what the school does open from it. A card of no school has none.
 const ATTR_NAME = k => (gloss(k) || { name: '' }).name;
 function schoolTip(id) { const G = ((root.Run && root.Run.D) || {}).schools, H = G && G[id]; return H ? { h: H.name, i: 's-' + id, k: 'School' + (H.attr && ATTR_NAME(H.attr) ? ' · ' + ATTR_NAME(H.attr) : ''), t: H.line } : null; }
-const schoolMark = (K, t) => { const T = K.school && ICONS['s-' + K.school] ? schoolTip(K.school) : null; return T ? `<span class="c-school"${t(T)}>${icon('s-' + K.school)}</span>` : ''; };
+const schoolMark = (K, t) => K.schools ? K.schools.map(s => schoolMark(Object.assign({}, K, { school: s, schools: null }), t)).join('') : schoolMark1(K, t);   // a card of two schools shows both
+const schoolMark1 = (K, t) => { const T = K.school && ICONS['s-' + K.school] ? schoolTip(K.school) : null; return T ? `<span class="c-school"${t(T)}>${icon('s-' + K.school)}</span>` : ''; };
 
 // The card. ref: a card id, { id, up } as it lies in a deck, or a bare definition. S: the game, so that numbers show what they are worth now.
 // opts: cls ('playable', 'lit' (its condition holds now), 'dim', 'costly', 'offered', 'struck'), side: 'foe', tag and foot (plates on the top and bottom edge), traits (more words for the

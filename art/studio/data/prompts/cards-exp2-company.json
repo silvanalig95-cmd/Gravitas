@@ -1,0 +1,83 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-company.json, where that file has one, and take their people, things and places from it. The captain of the ninety lances and the sergeant with his three men are the figure/road-company and the enemy/r-pravel of road.json, in the same clothes and in another view.",
+  "card/recruit": {
+    "shot": "person",
+    "who": "one",
+    "light": "storm",
+    "subject": "a raw recruit, a thin lad of sixteen with a long narrow face and narrow eyes looking aside, in a rusted wide-brimmed iron hat that sits far too low on his brow and a dark red quilted coat with the sleeves turned back, holding an ash spear upright before him in both fists",
+    "setting": "in a rank of other men in dark red coats who stand dim behind his shoulders, in thin cold rain under a low rain-grey sky",
+    "mood": "Told to stand where the others stand, and standing there. Grey rain running off the brim of the hat."
+  },
+  "card/callup": {
+    "shot": "deed",
+    "who": "many",
+    "light": "overcast",
+    "subject": "a sergeant behind a trestle table, stocky, bareheaded and grey-haired, in a dark red quilted coat under a dented steel breastplate, holding out a wide-brimmed iron hat, and before the table a line of thin farm lads in undyed brown wool, the first already stretching out both arms for the hat",
+    "setting": "in the muddy street of a village, with an open chest of iron hats beside the table and women watching from the doorways, under a flat pale grey sky",
+    "mood": "Quick and practical: a hat, a coin, and the next one. Flat grey daylight on wet mud."
+  },
+  "card/withothers": {
+    "shot": "close",
+    "who": "many",
+    "light": "fog",
+    "subject": "a wedge of company men in dark red quilted coats and wide-brimmed iron hats coming on at a slant towards us in one long step, every left knee lifted at the same instant, their ash spears levelled side by side, and at the point of the wedge a stocky bareheaded grey-haired man leaning into it",
+    "setting": "out of thick white morning fog on a trampled meadow, with more iron hats dim behind them",
+    "mood": "One step and many boots: what is murder for one man is drill for thirty. White fog and dark red wool."
+  },
+  "card/openmuster": {
+    "shot": "through",
+    "who": "many",
+    "light": "clear",
+    "subject": "a crowded fort yard full of half-armed men in undyed shirts and dark red quilted coats, one with a single sleeve on, one buckling a breastplate, one with his iron hat in his hand, every head turned at the same instant towards the gate that has just swung open",
+    "setting": "seen from the black shade under a round stone gate arch, with hard clear sunlight on the pale dust of the yard and a cold blue sky above it",
+    "mood": "More of them than anybody had counted on, and none of them ready. Hard clear sunlight beyond a dark arch."
+  },
+  "card/fillgap": {
+    "shot": "back",
+    "who": "many",
+    "light": "dusk",
+    "subject": "a grey-haired sergeant seen from behind in a dark red quilted coat, one arm stretched out before him with the palm open, and beyond his hand a thin lad in the same dark red stumbling forward to the one gap in a wall of tall wooden shields, the red evening sky showing through it",
+    "setting": "on a field of trampled stubble, with the backs of the men who hold the wall at either side of the gap, under a deep red dusk sky",
+    "mood": "Somebody has to stand there, and he was nearest. Deep red light through one narrow gap."
+  },
+  "card/recruitdrum": {
+    "shot": "above",
+    "who": "many",
+    "light": "dawn",
+    "subject": "a drummer in a dark red quilted coat standing at the meeting of four pale dirt roads, the white skin of his great round drum the brightest thing there, both sticks raised over it, and along every road small dark figures with bundles walking in towards him, one behind another",
+    "setting": "among wide dark ploughed fields with frost in the furrows, the low first light of dawn throwing long thin shadows from them all",
+    "mood": "It can be heard in three villages, and they come. Cold first light and long shadows."
+  },
+  "card/ninetylances": {
+    "shot": "below",
+    "who": "many",
+    "light": "low sun",
+    "subject": "a lean captain in a shut iron helmet and a blackened breastplate over a red quilted coat, riding a heavy grey horse over the crest of a hill towards us with one arm raised, and close behind, along the whole crest, a dark row of riders with upright lances",
+    "setting": "against a wide amber evening sky with torn cloud, the small red pennons on the lances lit from behind",
+    "mood": "They do not hurry, and nothing stops them. Low amber sun behind a wall of lances."
+  },
+  "card/shieldbearer": {
+    "shot": "close",
+    "who": "two",
+    "light": "snow",
+    "subject": "a huge broad-shouldered man in a dark red quilted coat holding one great round wooden shield high and slanting before him like a roof, a few arrows standing in its boards, and close in its shelter a slight grey-haired woman in a faded green quilted coat, both of them looking out past its rim",
+    "setting": "on a snow-covered slope, with their white breath hanging in the cold and black pines dim behind, under a low white-grey winter sky",
+    "mood": "He carries it for somebody else, and he has been asked not to die. Pale snow light under a dark rim."
+  },
+  "card/steppedout": {
+    "shot": "crowd",
+    "who": "many",
+    "light": "overcast",
+    "subject": "a long line of men in dark red quilted coats and wide-brimmed iron hats breaking into a run all together, their ash spears levelled before them, already ten paces out from the place where they stood",
+    "setting": "on a wide field of pale stubble, with the row of tall wooden shields that they have left behind still standing upright in the ground, under a heavy slate-grey overcast sky",
+    "mood": "A wall that walks forward is no longer a wall. Flat grey light on pale stubble."
+  },
+  "card/pravelthree": {
+    "shot": "deed",
+    "who": "many",
+    "light": "dusk",
+    "subject": "a grey-moustached sergeant of sixty in a battered iron hat and a patched red and white livery coat over mail, walking with a heavy falchion resting on his shoulder, and close behind him in single file three ragged scarred spearmen in the same faded livery, all of them in step",
+    "setting": "along the top of a low stone causeway through empty flooded fields, black against a wide dull red dusk sky that is mirrored in the water",
+    "mood": "Sixty went out by this road. Nobody who meets them asks about the others. Dull red light on still water."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-mythic.json, where that file has one, and take their people, things and places from it. One uncanny trait each: the rings on the ferryman's pole, and the hollows in the door.",
+  "card/ferryfare": {
+    "shot": "close",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a ferryman, tall and thin in a long grey hooded cloak, the inside of the hood quite dark, standing at the prow of a flat boat and holding one long bony hand out open and empty towards us, his upright pole strung from its top down to his grip with small gold wedding rings, one above another",
+    "setting": "on a wide still river without a far bank, under a deep violet dusk sky",
+    "mood": "He does not take coin. Last violet light on water that does not move."
+  },
+  "card/carvethsilence": {
+    "shot": "close",
+    "who": "one",
+    "light": "window",
+    "subject": "a grey-haired woman in a brown pilgrim's cloak leaning her head against the shut oak door of a cell, her eyes closed and her lips parted, listening, her ear resting in one of a row of shallow hollows that other heads have worn pale and smooth into the black boards",
+    "setting": "in a bare stone passage, with thin cold daylight from a slit window falling along the door",
+    "mood": "Thirty years without a word from inside, and still they come to hear it. Thin cold daylight, and no sound at all."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "_thread": "Expansion 2 (design/cards/next/EXPANSION-2.md): the new cards of this group. They keep the thread that stands at the top of cards-nerve.json, where that file has one, and take their people, things and places from it.",
+  "card/singlestroke": {
+    "shot": "back",
+    "who": "two",
+    "light": "dusk",
+    "subject": "a tall spare man seen from behind, in a moss-green hooded wool coat, standing quite still with a long knife already lowered at his side, and six paces before him a big man in a grey cloak sinking straight down on his knees, his arms hanging and his hands empty",
+    "setting": "on a frozen track between bare beeches, under a deep violet dusk sky with one yellow streak",
+    "mood": "One was enough; he could have had more, and he knows it. Last yellow light between black trunks."
+  },
+  "card/waitthrough": {
+    "shot": "close",
+    "who": "one",
+    "light": "clear",
+    "subject": "a spare man sitting still with his back against the inside of a tall wooden shield, in a moss-green hooded wool coat, his eyes shut and his arms folded, and all over the boards above his hood the points of a dozen arrows sticking through",
+    "setting": "on a bare hillside of dry yellow grass, in hard noon sun under a clear blue sky",
+    "mood": "There is a kind of sitting still that costs more than running. Hard bright daylight and splintered wood."
+  },
+  "card/callcard": {
+    "shot": "close",
+    "who": "two",
+    "light": "fire",
+    "subject": "a bearded man in a brown hood holding one small stiff leaf of pasteboard upright before his chest, its red chequered back turned to us, and across the table from him a spare man in a moss-green hooded wool coat, leaning forward and looking straight into the eyes of the other",
+    "setting": "over a rough plank table in a dark alehouse, by the light of one candle between them",
+    "mood": "He does not look at the thing in the man's hand. He looks at the man. One candle, and nobody blinking."
+  },
+  "card/notuntil": {
+    "shot": "deed",
+    "who": "many",
+    "light": "snow",
+    "subject": "a tall woman in a moss-green hooded wool coat standing with one arm raised straight up and her palm open, her breath a white cloud, and behind her a line of archers in grey cloaks with their longbows fully bent and every arrow still on the string",
+    "setting": "along the edge of a snow-covered field before a dark fir wood, under a cold pale blue winter sky",
+    "mood": "The whole line hears her breathe in. Cold blue snow light, and nothing moving."
+  },
+  "card/arnice": {
+    "shot": "place",
+    "who": "nobody",
+    "light": "dawn",
+    "subject": "a row of long northern ships locked in the ice of a wide frozen river, the nearest one large and leaning, its tall carved prow and its rows of oars furred thick with snow, and one thin line of footprints leading away from it over the white",
+    "setting": "between low white banks, under a cold rose and yellow dawn sky",
+    "mood": "The ships are still there, and the crews walked home. Cold rose light on ice."
+  }
+}

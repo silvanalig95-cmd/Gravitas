@@ -1,3 +1,5 @@
-# The takes in incoming/ are synced as well, so that they can be heard and chosen on another computer.
+# The takes stay on the computer that made them. Only those chosen for the game (picked/) are synced.
+incoming/
+# A file the Studio is still writing.
 *.writing
 listen.html
