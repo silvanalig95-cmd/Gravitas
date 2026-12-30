@@ -265,6 +265,15 @@ On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswa
 - **Days of a way.** The map panel and the map show the days a way takes this character (`mapView.days = e => Run.daysOf(S, e)`), so a mount or a guide is seen before the way is chosen.
 - **A service with six offers** draws its rows closer (`.rv-sheet.shop:has(.offers > .offer:nth-child(6))`), so the sheet fits a 1920x1080 window; at 1600x900 it scrolls, as a service with five offers and a choice of cards already did.
 
+## One sheet after a fight (run-view.js, the sheet `result`; run-view.css, `.joined`)
+
+What a win brings stands on one sheet: coin and the rest at the top, then the cards to choose from, then the gear. Both choices are made there, in any order, and the last answer closes the sheet.
+
+- `Run.choices(S)` gives the choices that wait behind the result (at most one of cards without a price and one of gear). `Run.answer(S, q, j)` takes the j-th thing of the q-th choice, or none of it with `null`.
+  What was taken is listed at the top at once.
+- A choice with a price, more than 5 cards, or more than 3 pieces of gear keeps its own sheet.
+- It must fit without scrolling at 1366x768 (`sheets.test.js` measures it at 1534x862 and 1366x768).
+
 ## The law of the land on the map screens (map-view.js, run-view.js)
 
 - **On the map.** The symbol of its law stands before the name of every land (map-view.js, the block "the laws of the lands", which lies
