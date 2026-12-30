@@ -1,0 +1,73 @@
+{
+  "_thread": "Seven pairs: two pieces that belonged to the same dead person. The two of a pair share one metal, one cloth, and one small mark, so that a player sees that they belong together.",
+  "gear/hargunds-axe": {
+    "subject": "a broad single-bitted battle axe laid flat, its dark steel head inlaid along the back with a thin silver band of running wolves, its ash haft bound with blue leather thong and dark with old handling",
+    "setting": "on a folded dark blue wool cloak, in the warm light of a candle that stands out of view",
+    "mood": "An earl's axe, used. Warm candlelight on dark steel and silver."
+  },
+  "gear/hargunds-shield": {
+    "subject": "one round wooden shield seen from the front, painted dark blue and badly hacked, a thin silver band of running wolves round its iron boss, an iron rim bent in two places",
+    "setting": "leaning against a rough stone wall, in low firelight from one side",
+    "mood": "It came home and he did not. Warm low light on blue paint and silver."
+  },
+  "gear/saint-hilds-lamp": {
+    "subject": "a small round miner's lamp of beaten brass with a flat bottom and one short spout, a steady little flame at the spout, a plain cross of five dots pricked into its side, a leather loop for the hand",
+    "setting": "standing on a ledge of black rock wet with drops",
+    "mood": "Small, old, and never quite out. A steady yellow flame on wet rock."
+  },
+  "gear/saint-hilds-shoes": {
+    "subject": "a pair of low flat brown leather shoes worn soft and creased, each closed with one strap and a brass button, a plain cross of five dots pricked into the leather over the toes, one sole patched with newer hide",
+    "setting": "standing side by side on a wooden stool, in the light of a brass lamp",
+    "mood": "She walked everywhere in them. Quiet yellow light on worn leather."
+  },
+  "gear/herewards-cloak": {
+    "subject": "a heavy green wool cloak with a broad collar of grey wolf fur, its hem frayed and stained by weather, closed at the throat with a round bronze brooch shaped like a watching eye",
+    "setting": "hanging from a wooden peg on a timber wall, in dim daylight from one side",
+    "mood": "A watchman's cloak, made for long nights. Cool light on wool and bronze."
+  },
+  "gear/herewards-horn": {
+    "subject": "a curved ox horn with a wide mouth rimmed in bronze, a bronze band in the middle shaped like a watching eye, a green wool cord tied to both ends",
+    "setting": "lying on a rough wooden sill with frost along its edge, in cold morning light",
+    "mood": "He blew it, and nobody came. Pale cold light on horn and bronze."
+  },
+  "gear/sigerics-sword": {
+    "subject": "a long straight sword laid flat, its blade blotched brown with river rust, a gilded crossguard with turned-down ends, a grip bound in red leather, a small gilded crown set on the pommel",
+    "setting": "on wet river stones and green weed, in soft grey daylight",
+    "mood": "A king dropped it in the ford. Grey light on gold and rust."
+  },
+  "gear/sigerics-spurs": {
+    "subject": "a pair of gilded spurs laid side by side, each one a plain curved band with one short point behind, red leather straps with small gilded buckles, a little dried mud still on them",
+    "setting": "on a red cloth over a dark wooden table, in candlelight",
+    "mood": "He did not wait for his horse. Warm light on gold and red leather."
+  },
+  "gear/eadgyths-veil": {
+    "subject": "a long thin white linen veil embroidered along its edge with tiny black thorns, draped over a short wooden stand, grey mortar dust in its folds and one corner torn away",
+    "setting": "on a stand before a wall of rough new brick, in the light of one low candle",
+    "mood": "She was walled in with it on. Dim candlelight through thin cloth."
+  },
+  "gear/eadgyths-ring": {
+    "subject": "one thin gold ring seen very close, its band shaped like a twig of tiny black thorns that meet round a small dark red stone, a crumb of grey mortar still stuck inside",
+    "setting": "lying in a fold of white linen, in the light of a low candle",
+    "mood": "Made for a wedding that did not happen. One red point in the candlelight."
+  },
+  "gear/saint-edrans-staff": {
+    "subject": "a pilgrim's staff seen close at its upper end, one straight thick stick of pale oak with a natural fork at the top, worn smooth and dark where a hand has held it, a strip of undyed brown cloth knotted just under the fork",
+    "setting": "leaning against the bark of an old oak, in warm evening light",
+    "mood": "It carried him as far as the tree. Low gold light on worn wood."
+  },
+  "gear/saint-edrans-scrip": {
+    "subject": "a small square shoulder bag of undyed brown cloth with a flap, patched at both corners, one oak leaf pressed under its wooden toggle, the end of a round brown loaf showing at the opening",
+    "setting": "lying on a flat mossy stone, in warm evening light",
+    "mood": "He carried bread in it for other people. Soft gold light on rough cloth."
+  },
+  "gear/brihtnoths-helm": {
+    "subject": "a heavy dark iron helm with a rounded crown, cheek plates and a straight nose guard, a narrow band of black slate set round the brow, dust lying thick on its top",
+    "setting": "standing on a ledge of split slate, in cold blue light from one side",
+    "mood": "It stood on a door guard's head for a hundred years. Cold blue light on black iron."
+  },
+  "gear/brihtnoths-gauntlet": {
+    "subject": "one single armoured gauntlet of dark iron plates for the left hand, a narrow band of black slate set across the knuckles, the leather inside gone, its fingers half closed as if round a door bar",
+    "setting": "lying on a slab of split slate, in cold blue light",
+    "mood": "The other one is still on his hand. Cold blue light on black iron."
+  }
+}

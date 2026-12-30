@@ -648,7 +648,13 @@ hires('charcoal-sled', hire('The bird that follows the sled', 'raven', 'The Rave
 hires('tally-man', hire('A loan, and a man to mind it', 'moneylenders-bruiser', 'The Moneylender’s Bruiser', 0));
 hires('station-of-the-stone', someOf(2, hire('An abbess without a house', 'abbess-of-saint-hilds', 'The Abbess of Saint Hild’s', 55)), { label: 'Grey weeds from the chest', text: 'You get Pilgrim’s Weeds\n> They go into your Worn slot', price: 8, fx: [['gear', 'pilgrims-weeds']], once: true });
 hires('sighting-stone', { label: 'A coin from under the hill', text: 'You get The Lender’s Coin\n> It goes into your Charm slot\n**Coin** [+20]\n**Debt** in your deck [+1!]', price: 0, fx: [['gear', 'the-lenders-coin'], ['coin', 20], ['burden', 'debt', 1]], once: true });
+// EXPANSION 3A begin: the gear, the followers and their cards of The Long Winter (x3a.js), and a service that hires one of them
+{ const X3 = typeof require === 'function' ? require('./x3a.js') : root.X3aData; for (const x of X3.GEAR) GEAR[x.id] = x; for (const x of X3.FOLLOWERS) FOLLOWERS[x.id] = x; for (const x of X3.CARDS) CARDS[x.id] = x; hires('sledge-camp', someOf(2, hire('A driver who is looking for work', 'sled-driver', 'The Sled Driver', 18))); }
+// EXPANSION 3A end
 
+// ==== EXPANSION 3C begin ====
+{ const X3 = typeof require === 'function' ? require('./x3c.js') : root.X3c; if (X3) { add(GEAR, 'Gear', X3.GEAR); add(FOLLOWERS, 'Follower', X3.FOLLOWERS); add(CARDS, 'Card', X3.CARDS.map(card)); } }   // The Old Things: seven pairs of gear and three followers
+// ==== EXPANSION 3C end ====
 const api = { GEAR, FOLLOWERS, TRAITS, CARDS, SERVICES, PLACE_SERVICES, PRICES };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameSheet = api;
 })(typeof self !== 'undefined' ? self : this);

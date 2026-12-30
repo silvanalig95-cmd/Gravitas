@@ -2027,6 +2027,12 @@ KINDS['standing-stones'].foes.push('stonebull'); KINDS['standing-stones'].gate.f
 KINDS.heath.foes.push('stonebull', 'wychelm', 'hildeth'); KINDS.heath.wayout.foes.push('yearking');
 KINDS['old-road'].foes.push('wychelm');
 
+// ==== EXPANSION 3C begin ====
+// ---- The Old Things (design/cards/expansion-3c.js): where its eight enemies stand. The Name-Lender’s own seat is Carvosse Castle in the League of Valosse (play/game/make-world.js) ----
+for (const [kind, foes, gate, lord] of [['market-town', ['welldrinker', 'tallowmaker'], ['nightmill'], ['namelender']], ['old-road', ['welldrinker', 'crossbride', 'secondshadow'], [], []], ['heath', ['countedstone', 'welldrinker'], ['fielddoor'], []],
+  ['standing-stones', ['countedstone', 'secondshadow'], ['fielddoor'], []], ['ferry', ['welldrinker'], ['nightmill'], []], ['battlefield', ['tallowmaker', 'crossbride'], ['fielddoor'], []], ['pilgrim-road', ['crossbride', 'tallowmaker'], [], []], ['mine', ['secondshadow'], [], []], ['catacomb', ['secondshadow'], [], []]]) {
+  const K = KINDS[kind]; if (foes.length) K.foes.push(...foes); if (gate.length) K.gate.foes.push(...gate); if (lord.length) K.wayout.foes.push(...lord); }
+// ==== EXPANSION 3C end ====
 const api = { FAMILIES, DEPTHS, TIERS, TIER_COLOURS, COLUMNS, STEP_KINDS, HOW, HOLDS, LAW_HOLDS, TILT, KINDS, NEW_FOES, STATES,
   LAW_GROUPS, MECHANISMS, PARTING_IDEAS, RECIPE, CHECKLIST, DEPTH, ROAD_ODDS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Places = api;

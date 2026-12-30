@@ -76,6 +76,8 @@ const ASKERS = [
   A('bell-ringer', 'Bell-Ringer', 'w', 'abbess', ['hold', 'whole', 'crowd'], ['heal', 'remove'], 'When she rings, they come. She means to ring once more and go home.', ['pilgrim-road', 'mine']),
 ];
 
+// ---- EXPANSION 3K (added line): what is different on the road about the people of data/x3k.js ----
+{ const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) Object.assign(ROAD, X3.ROAD); }
 const api = { ROAD, ASKERS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.RoadData = api;
 })(typeof self !== 'undefined' ? self : this);

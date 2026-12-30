@@ -15,6 +15,7 @@ const begin = (S, foe, o) => { quiet(S); assert(R.fight(S, foe, Object.assign({ 
 const slay = S => { const F = S.fight; F.foe.body = 1; F.foe.guard = 0; F.hand.push({ uid: 991, id: 'strike' }); F.turn.effort = 3; F.foe.counter = 0; assert(X.play(S, 991)); assert.strictEqual(F.done, 'slain', F.foe.id); return S; };
 const away = S => { const F = S.fight; for (let i = 0; i < 80 && !F.done; i++) { S.me.body = S.me.max; F.foe.body = Math.max(1, Math.min(F.foe.body, X.breaksAt(F.foe))); X.endRound(S); } assert.strictEqual(F.done, 'broke'); assert(F.escaped, F.foe.id); return S; };
 
+R.LAWS.second = 'none';   // EXPANSION 3R: coin and terms are counted here under the first laws. The second ones are played in x3r.test.js
 // ---- 1. every enemy that can break, by each of its ends ----
 { let trophies = 0, none = 0; const end = { slain: 0, away: 0, go: 0 }; for (let k = 0; k < CAN.length * 2; k++) { const foe = CAN[k % CAN.length], S = fresh(k + 1); if (!begin(S, foe)) continue; const F = S.fight, st = R.stakes(S), T = st.trophy;
     ok(st.spare && st.spare.short && st.spare.text && !/undefined|NaN/.test(st.spare.short + st.spare.text), foe + ' gives nothing if you let it go'); eq(st.half, Math.ceil(st.coin / 2)); F.foe.took = 9;
@@ -47,6 +48,7 @@ const spared = (S, foe) => { begin(S, foe); const G0 = R.stakes(S).spare; ok(X.l
   for (const [id, end, kept] of [['slay', slay, true], ['slay', away, false], ['slay', S => X.letGo(S), false], ['spare', slay, false], ['spare', away, true], ['spare', S => X.letGo(S), true]]) { const S = at(7, 'sergeant'), J = G.makeJob(S, id, null, 'coin'); S.g.jobs = [Object.assign({ body: S.me.body }, J)]; end(S); R.fightOver(S); const t = JSON.stringify([S.modal, S.queue, S.note]); ok(!S.g.jobs.length); eq(/You have done the job|pays you for the job/.test(t), kept, `${id}: ${kept ? 'kept' : 'lost'}, and it says ${t.slice(0, 300)}`); }
   part('let go, in the Gauntlet: the hidden steps and the ways of the lord, a card upgraded, gear, or a rest; the jobs Nobody Walks Away and Alive, If You Can go by the end of the fight'); }
 
+R.LAWS.second = 'half';
 // ---- 4. what is worth it depends on the fight: with a trophy to take the bot goes on more often than without ----
 { const share = shown => { let go = 0, all = 0; for (let k = 0; k < RUNS.length * 2; k++) { const S = fresh(400 + k, Object.keys(R.D.heroes)[k % 10]); S.me.body = S.me.max = S.me.max0 = 40; if (!begin(S, RUNS[k % RUNS.length])) continue; const F = S.fight; if (!shown) F.foe.showed = []; else F.luck = 0; F.knows = null; for (let i = 0; i < 200 && !F.done; i++) Sim.BOTS.plain(S); if (F.done === 'left' || !F.done) continue; all++; if (F.spared) go++; } return go / all; }, a = share(true), b = share(false); ok(a < b, `with a trophy in sight ${a.toFixed(2)} are let go, without ${b.toFixed(2)}`); ok(b > .1 && b < .9, `${b}`); part(`the choice: the bot lets ${Math.round(a * 100)} in 100 go where a trophy is in sight, and ${Math.round(b * 100)} in 100 where there is none`); }
 console.log(n + ' checks passed');

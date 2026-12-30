@@ -52,7 +52,7 @@ function attach(E, api) {
   function risks(S) { const M = S.map, tw = (M.troubles || {}).turned, sig = [day(S), chron(S).list.length, JSON.stringify((M.realms || {}).g || 0)].join(), m = MEMO.get(M); if (m && m.sig === sig && m.tw === tw) return m.l; const l = []; riskOfTroubles(S, l); riskOfLand(S, l); riskOfTime(S, l); MEMO.set(M, { sig, tw, l }); return l; }
 
   // ---- lords: whom it may happen to at all, and to whom it does not happen today ----
-  const FIT = new WeakMap(), first = (S, l) => D.land.deal(base(S), base(S).sites[seatOf(S, l)], E.landData()).foe, alone = (S, l) => { const K = D.land.kind(E.landData(), base(S).lands[l].kind); return !K || !!K.one; };
+  const FIT = new WeakMap(), first = (S, l) => D.land.deal(base(S), base(S).sites[seatOf(S, l)], E.landData()).foe, alone = (S, l) => { const K = D.land.kind(E.landData(), api.lawKey(S, base(S).lands[l])); return !K || !!K.one; };
   const kindOf = id => [].concat((FOE(id) || {}).nature || []), unfit = id => !FOE(id) || kindOf(id).some(n => H().UNFIT.includes(n));
   // a lord who can be killed by a war or by those under them: not whoever is dead already
   function fit(S, l) { const W = base(S); let m = FIT.get(W); if (!m) FIT.set(W, m = new Map()); if (!m.has(l)) m.set(l, seatOf(S, l) != null && !alone(S, l) && !capsOf(W).has(seatOf(S, l)) && seatOf(S, l) !== W.realms[6].capital && !unfit(first(S, l))); return m.get(l); }
@@ -73,9 +73,9 @@ function attach(E, api) {
     k.l[l] = { d, c, b: by, w: who, f, u, n, r: R }; note('lord', l, c); return true; }
   const strong = (S, l) => { const g = D.land.gradeOf(base(S).lands[l]); return id => FOE(id) && (FOE(id).lateOnly ? g === 3 : !FOE(id).notEarly || g > 1); };
   // who sits down in the seat for now: somebody of this land who is no boss
-  function lesser(S, l, was) { const ok = strong(S, l), K = D.land.kind(E.landData(), base(S).lands[l].kind) || {}, no = H().NOSEAT, all = (K.elite || []).filter(id => ok(id) && FOE(id).role === 'gatekeeper' && !no.includes(id)), l2 = all.length ? all : H().SPARE.filter(id => FOE(id) && id !== was); return l2.length ? one(rng(mix(mix(S.map.run, 83700), l)), l2) : null; }
+  function lesser(S, l, was) { const ok = strong(S, l), K = D.land.kind(E.landData(), api.lawKey(S, base(S).lands[l])) || {}, no = H().NOSEAT, all = (K.elite || []).filter(id => ok(id) && FOE(id).role === 'gatekeeper' && !no.includes(id)), l2 = all.length ? all : H().SPARE.filter(id => FOE(id) && id !== was); return l2.length ? one(rng(mix(mix(S.map.run, 83700), l)), l2) : null; }
   // and who comes after: a boss of such a land, whom you have not killed, and who has no seat of their own
-  function heir(S, l, not) { const ok0 = strong(S, l), F = Fight.FOES, dead = S.map.fallen || {}, bound = Object.values(base(S).lords || {}), ok = id => ok0(id) && F[id].role === 'boss' && !dead[id] && !not.includes(id) && !bound.includes(id), K = D.land.kind(E.landData(), base(S).lands[l].kind) || {}, own = (K.lord || []).filter(ok), all = own.length ? own : Object.keys(F).filter(ok).sort(); return all.length ? one(rng(mix(mix(S.map.run, 83800), l)), all) : null; }
+  function heir(S, l, not) { const ok0 = strong(S, l), F = Fight.FOES, dead = S.map.fallen || {}, bound = Object.values(base(S).lords || {}), ok = id => ok0(id) && F[id].role === 'boss' && !dead[id] && !not.includes(id) && !bound.includes(id), K = D.land.kind(E.landData(), api.lawKey(S, base(S).lands[l])) || {}, own = (K.lord || []).filter(ok), all = own.length ? own : Object.keys(F).filter(ok).sort(); return all.length ? one(rng(mix(mix(S.map.run, 83800), l)), all) : null; }
   // a strong rival has reached the lord of a land (wanderers.js asks, before its own dice count): true, if the lord falls to them
   function rival(S, i, d, site) { if (!on(S) || !S.map.deaths) return false; const l = base(S).sites[site].land; if (settled(S, l) || promised(S, l)) return false; if (rng(mix(mix(S.map.run, 84000 + d), l))() >= TU().lord.rival) return false; return falls(S, l, d, 'rival', i); }
   // a quarrel that ended with a ruler: a war between the two ends, and one that begins later ends at once

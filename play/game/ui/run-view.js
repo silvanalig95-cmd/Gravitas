@@ -95,6 +95,7 @@ function start(el, opts) {
       case 'follower': return it.id ? followerTile(it.id) : sign('companion', 'A follower');
       case 'unfollow': return followerTile(it.id, { tag: 'Leaves', bad: true, t: it.text });
       case 'dismiss': return sign('leave', '1 follower leaves');
+      case 'uncursed': return it.id ? gearTile(it.id, { tag: 'Taken off', dim: true }) : sign('curse', 'Free of a Cursed piece', 'good');   // EXPANSION 3B
       case 'trait': return it.id ? traitTile(it.id) : sign('trait', 'A trait');
       case 'untrait': return traitTile(it.id, { tag: 'Lost', dim: true, t: it.text });
       case 'remove': return sign('remove', `Remove ${it.burden === 'only' ? plural(n, 'Burden') : plural(n, 'card')}`, 'good');
@@ -265,7 +266,7 @@ function start(el, opts) {
   const strongTip = () => { const T = R.strength(S); return { h: 'How strong enemies are', k: T.text, t: [T.rule] }; };
   // What the panel of the map says of a site. An unknown site: only that something is there. A known kind: what kind. Known contents:
   // what land.js deals there. Always the land and its law, and (by the painter) the way there and its days.
-  function describe(s) { if (!S || !S.map) return {}; const v = R.sight(S, s.id); if (!v) return {}; const L = v.land, P = L && D.places[L.kind], d = v.holds, out = { rows: [], notes: [] };
+  function describe(s) { if (!S || !S.map) return {}; const v = R.sight(S, s.id); if (!v) return {}; const L = v.land, P = L && R.lawPlace(L), d = v.holds, out = { rows: [], notes: [] };
     out.ret = v.ret || null; if (v.ret && v.ret.state === 'back') v.done = false;   // what a return finds (MAP.md, "Coming back"). A site whose enemy is back is told as any site held by enemies
     if (L) { const up = v.kind === 'elite' ? 'a stronger enemy' : v.kind === 'lord' ? 'the lord of the land' : '', T = R.strength(S), about = R.D.land.GRADE_TEXT[L.grade]; out.land = { name: L.name, kind: P ? P.name : '', tip: K.tip({ h: `A ${GRADES()[L.grade]} land`, t: [about.replace(/^\S+ land\. /, ''), 'A land is as hard as this in every run.'] }) };
       out.dangerTip = K.tip({ h: 'Danger', t: [about].concat(up ? `This is ${up}, 1 level above the others.` : [], T.text) }); if (L.law && L.law.name) out.law = { name: L.law.name, html: K.lines(L.law.short), tip: K.tip({ h: L.law.name, k: `The law of ${L.name}`, t: [L.law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) }) }; }
@@ -339,7 +340,7 @@ function start(el, opts) {
     const again = st && st.again && mapFree() ? `<button type="button" class="btn quiet rvm-again" data-rv="visit">${st.again === 'door' ? 'Go to the door' : st.again === 'town' ? `Enter ${esc(st.name || 'the town')}` : 'Enter again'}</button>` : '';
     return `<p class="rvm-day"><b>Day ${S.map.day}.</b> <span class="term"${K.tip(strongTip())}>${esc(T.text)}</span></p>${L ? `<p class="rvm-land">You stand in <b>${esc(L.name)}</b>.</p>${landState(st)}` : ''}${again}`; }
   // The character while the map is open: a strip in the corner of the map. The whole sheet opens with C, or from the portrait.
-  function strip() { const m = S.me, b = R.burdens(S).length, st = R.standing(S), L = st && st.land, law = L && L.law, P = L && D.places[L.kind];
+  function strip() { const m = S.me, b = R.burdens(S).length, st = R.standing(S), L = st && st.land, law = L && L.law, P = L && R.lawPlace(L);
     return `<div class="rv-strip"><button type="button" class="sface" data-do="character"${K.tip({ h: m.name, k: 'Your character', t: 'Select this, or press C, to see your attributes, your gear, and your followers.' })}>${fig(m.fig, .5, { of: 'hero/' + m.hero })}</button>
       <div class="swho"><div class="sname"><span class="t-name">${nameOf(m)}</span><span class="schools">${m.schools.map(schoolBadge).join('')}</span></div>${healthRow(m)}${nerveRow(m)}</div>
       <div class="sstats">${stat('coin', 'k-coin', m.coin, 'Coin', gl('coin'))}${stat('card', '', m.deck.length, 'Fight deck', { h: 'Your fight deck', t: `${plural(m.deck.length, 'card')}. Select this to see every card.` }, 'deck')}${stat('burden', 'k-wound', b, b === 1 ? 'Burden' : 'Burdens', gl('burden'))}</div>
@@ -351,7 +352,7 @@ function start(el, opts) {
   // In the panel the block of the law holds the counts the law keeps (Run.lawNow: Wake, the Health the Revenant Knight has left, the level of the mine, the price of
   // the market), and a law that is new to you is marked once. These lie over describe(), landState() and strip(), whose own lines stay as they are. ----
   // A law is new to you when the land you entered has another law than the land you left: it is marked while you stand at the site where you entered.
-  const lawFresh = () => { if (!S || !S.map) return false; const W = R.world(S), s = W.sites[S.map.at], land = W.lands[s.land], k = land ? land.kind : null, m = ui.lawMark || (ui.lawMark = { run: null });
+  const lawFresh = () => { if (!S || !S.map) return false; const W = R.world(S), s = W.sites[S.map.at], land = W.lands[s.land], k = land ? R.lawKey(S, land) : null, m = ui.lawMark || (ui.lawMark = { run: null });
     if (m.run !== S) { Object.assign(m, { run: S, land: s.land, kind: k, at: null }); return false; }
     if (m.land !== s.land) { m.at = k && k !== m.kind ? S.map.at : null; m.land = s.land; m.kind = k; } else if (m.at != null && m.at !== S.map.at) m.at = null;
     return m.at === S.map.at; };
@@ -360,9 +361,9 @@ function start(el, opts) {
     describe = s => { const out = told(s); if (!out.law || !S || !S.map) return out; const W = R.world(S), mine = W.sites[S.map.at].land === s.land, now = mine ? R.lawNow(S) : null;
       if (now) out.law.html = (lawFresh() ? '<div class="rv-lawnew">A different law holds here</div>' : '') + out.law.html + tallyHtml(now); return out; };
     landState = st => st.land && st.land.lordDown ? '<p class="rvm-state">The lord of this land is beaten.</p>' : '';
-    strip = () => { const h = stripped(); if (!S || !S.map) return h; const W = R.world(S), s = W.sites[S.map.at], st = R.standing(S), L = st && st.land, P = L && D.places[L.kind], law = L && L.law && L.law.name ? L.law : null, Rm = s.realm >= 0 ? W.realms[s.realm] : null, d = describe(s), T = (root.MapView && root.MapView.TINT) || [];
+    strip = () => { const h = stripped(); if (!S || !S.map) return h; const W = R.world(S), s = W.sites[S.map.at], st = R.standing(S), L = st && st.land, P = L && R.lawPlace(L), law = L && L.law && L.law.name ? L.law : null, Rm = s.realm >= 0 ? W.realms[s.realm] : null, d = describe(s), T = (root.MapView && root.MapView.TINT) || [];
       const tint = Rm ? (T[Rm.tint & 7] || [150, 150, 150]).map(v => Math.round(v + (255 - v) * .14)).join(',') : '', fav = (d.realmRows || []).filter(r => r[2] !== 'panel').map(r => `${esc(r[0])} ${r[1]}`).join(' · '), up = t => String(t || '').replace(/^./, c => c.toUpperCase());
-      const land = L ? `<div class="sw-land"><span class="t-label">You stand in</span><b class="sw-name">${esc(up(L.name))}</b>${law ? `<span class="sw-law term${lawFresh() ? ' new' : ''}"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${K.icon('law-' + L.kind)}${esc(law.name)}</span>` : ''}</div>` : '';
+      const land = L ? `<div class="sw-land"><span class="t-label">You stand in</span><b class="sw-name">${esc(up(L.name))}</b>${law ? `<span class="sw-law term${lawFresh() ? ' new' : ''}"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${K.icon('law-' + L.kind + (L.second ? '-2' : ''))}${esc(law.name)}</span>` : ''}</div>` : '';
       const realm = `<div class="sw-realm"><span class="t-label">Realm</span>${Rm ? `<b class="sw-name"><i class="chip" style="background:rgb(${tint})"></i><span class="term"${d.realmTip || K.tip({ h: up(Rm.name), k: 'Realm', t: Rm.ruler ? `${up(Rm.ruler)} holds this realm.` : 'A realm.' })}>${esc(up(d.realm || Rm.name))}</span></b><span class="sw-ruler"><i>${esc(Rm.ruler || '')}</i>${fav ? `<em>${fav}</em>` : ''}</span>` : '<b class="sw-name"><i class="chip none"></i>No lord’s land</b><span class="sw-ruler"><i>No realm holds this ground.</i></span>'}</div>`;
       return h.replace(/<div class="slaw">[\s\S]*?<\/div>(?=\s*<div class="sbtn">)/, '').replace('<div class="sbtn">', () => `<div class="swhere${roomy() ? '' : ' stack'}">${land}${realm}</div><div class="sbtn">`); };
     // Side by side where the strip has room beside the panel of the map (it is as wide as 1340 then, at most); else one under the other.
@@ -522,7 +523,7 @@ function start(el, opts) {
   const pickRow = (M, verb, under) => `<div class="pick">${M.cards.map((c, j) => `<button type="button" class="cardpick${c.trophy ? ' trophy' : ''}" data-do="${verb}:${j}">${K.card(c, S)}${c.trophy ? `<span class="t-label"${K.tip({ h: 'A trophy', t: 'A card of the enemy, made yours. Only a slain enemy leaves one.' })}>${under ? 'A trophy' : 'A trophy: a card of the enemy, made yours'}</span>` : ''}</button>`).join('')}</div>`;
   // the same for gear
   const gearLabel = M => M.left > 1 ? `Take up to ${M.left} of these pieces` : M.ids.length > 1 ? 'Take 1 of these pieces, or none' : 'Take this piece, or leave it';
-  const gearRow = (M, verb) => `<div class="gears n${M.ids.length}">${M.ids.map((id, j) => gearCard(id, `<span class="btnrow">${K.btn('Take it', { quiet: true, attrs: `data-do="${verb}:${j}"` })}</span>`)).join('')}</div>`;
+  const gearRow = (M, verb) => `<div class="gears n${M.ids.length}">${M.ids.map((id, j) => gearCard(id, `<span class="btnrow">${K.btn('Take it', { quiet: true, off: !!(R.equipOff && R.equipOff(S, id)), attrs: `data-do="${verb}:${j}"` })}</span>`)).join('')}</div>`;
   // ---- the sheet of a town or a service you stand in: the picture of the place, and one line on what a return finds (laid over modal(), whose own lines stay as they are) ----
   const NEW_TAG = '<em class="tnew">New</em>', siteNow = () => R.world(S).sites[S.map.at];
   function townKept(h, M) { const here = R.returnHere(S), pic = placePlate(placePic(siteNow(), true), 146, 99, 'eplace'); if (pic) h = h.replace('<div class="ehead">', () => '<div class="ehead">' + pic);
@@ -548,7 +549,10 @@ function start(el, opts) {
   // a piece of gear laid out in full: where it is taken or bought
   function gearCard(id, foot) { const G = D.gear[id], w = R.swapOf(S, id), old = w.old, c = cardsOf(G)[0], O = old && old !== id ? D.gear[old] : null, M = w.moved ? D.gear[w.moved] : null;
     return `<div class="gear r${G.tier}">${K.tile('gear', id, { size: 96 })}<div class="gbody"><div class="t-label">${esc(K.RARITY[G.tier] || '')} · ${esc(R.SLOTS[G.slot] || G.slot)} slot</div><h4>${esc(G.name)}</h4>${K.lines(G.text || '')}${G.line ? `<p class="fl">${esc(G.line)}</p>` : ''}
-      ${c ? `<div class="brings">${K.mini({ id: c })}</div>` : ''}${M ? `<p class="swap"><span class="thing r${M.tier || 0}"${K.tip(gearSpec(w.moved))}>${esc(M.name)}</span> goes to the Mule${O ? `, and <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> is left behind` : ''}.</p>` : O ? `<p class="swap">It replaces <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> in your ${esc(R.SLOTS[G.slot] || G.slot)} slot.</p>` : ''}</div>${foot || ''}</div>`; }
+      ${c ? `<div class="brings">${K.mini({ id: c })}</div>` : ''}${w.bound ? `<p class="swap">${esc(R.equipOff(S, id))}</p>` : M ? `<p class="swap"><span class="thing r${M.tier || 0}"${K.tip(gearSpec(w.moved))}>${esc(M.name)}</span> goes to the Mule${O ? `, and <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> is left behind` : ''}.</p>` : O ? `<p class="swap">It replaces <span class="thing r${O.tier || 0}"${K.tip(gearSpec(old))}>${esc(O.name)}</span> in your ${esc(R.SLOTS[G.slot] || G.slot)} slot.</p>` : ''}</div>${foot || ''}</div>`; }
+  // ==== EXPANSION 3C begin: a piece of a Pair says so where you already wear the other one ====
+  { const laid = gearCard; gearCard = (id, foot) => { const P = S && S.me && R.pairOf ? R.pairOf(S, id) : null, h = laid(id, foot); return P && P.worn ? h.replace('<p class="fl">', () => `<p style="color:var(--good)">You wear ${esc(P.name)}, so the Pair is whole.</p><p class="fl">`) : h; }; }
+  // ==== EXPANSION 3C end ====
   // where your favour changes the price, the usual price stands struck through beside it
   const favourPrice = o => { const f = S.map && R.favourOf(S, S.modal && S.modal.town ? S.modal.town.site : S.map.at); return `<b class="term${o.price > o.usual ? ' bad' : ' good'}"${o.why ? K.tip({ h: 'This price', k: 'Price', t: o.why.split('\n').concat(f && (f.good || f.bad) ? [f.now] : []) }) : f ? K.tip(favourTip(f)) : ''}>${o.price}</b>`; };
   let keeperLine = () => '';   // what a keeper is like and what they take: the block KEEPERS below
@@ -677,7 +681,7 @@ function start(el, opts) {
   // the journal over the map, or over the sheet that is open there. Not in a fight
   function journal(on) { if (!onMap() || fight || ui.moving || ui.fault) return false; const now = ui.sheet === 'journal'; if (on == null) on = !now; ui.sheet = on ? 'journal' : null; ui.giving = null; ui.pick = ui.peek = null; K.tip.hide(); render(); return on; }
   const dropFloat = () => { if (over0) { over0.remove(); over0 = null; pauseFight(false); } };
-  function openFight() { const st = S.map ? R.standing(S) : null, L = st && st.land, pl = L ? { name: L.name, kind: L.kind } : null, P = pl && D.places[pl.kind], T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none'; mapEl.style.visibility = 'hidden'; if (ui.sheet === 'character') ui.sheet = null;
+  function openFight() { const st = S.map ? R.standing(S) : null, L = st && st.land, pl = L ? { name: L.name, kind: L.kind } : null, P = pl && R.lawPlace(L), T = S.ctx && S.ctx.term && D.terms.find(t => t.id === S.ctx.term); K.tip.hide(); rv.style.display = 'none'; mapEl.style.visibility = 'hidden'; if (ui.sheet === 'character') ui.sheet = null;
     // a fault in the fight screen must never leave the player before a blank page: say so, keep the run, offer another try
     try { mountFight(pl, P, T); hear(); } catch (e) { fight = null; dropFloat(); [...el.children].forEach(c => { if (c !== rv && c !== mapEl) c.remove(); }); rv.style.display = ''; K.config({ art: opts.art, state: () => S }); ui.fault = String(e && e.message || e); if (root.console) root.console.error(e); render(); } }
   function mountFight(pl, P, T) {
@@ -788,6 +792,12 @@ function start(el, opts) {
         return box(`i${it.bad ? ' bad' : ''}`, ic(w[0]), esc(w[1]), { h: w[1], t: it.text, words: it.id === 'knews' && gl('news') ? ['news'] : undefined }) + inner; }; }
     // ---- an offer: what is asked in place of coin stands where the coin stands ----
     { const offer0 = offer; offer = (o, j) => { const h = offer0(o, j); return o.cost ? h.replace('<span class="price">No cost</span>', () => costHtml(o.cost)) : h; }; }
+    // ---- EXPANSION 3K begin ---- the second way to pay that a temper gives (one small button under the usual one), what a cheat has put on a thing, and the signs of what the new people give
+    { const offer1 = offer; offer = (o, j) => { let h = offer1(o, j); if (o.mark) h = h.replace(/(<div class="buy"><span class="price.*?<\/span>)(?=<button)/, (all, a) => `${a}<span class="kmark">${ic('burden')}Brings a Debt</span>`); const w = o.way; if (!w || (o.off && w.off)) return h;   // where coin is what is missing, the second way stands below the reason
+        const i = o.off && h.lastIndexOf('</em>') > h.lastIndexOf('</button>') ? h.lastIndexOf('</em>') + 5 : h.lastIndexOf('</button>') + 9, tip = K.tip({ h: w.name.replace(/^or (.)/, (all, c) => c.toUpperCase()), k: 'Another way to pay', t: w.tip.concat(w.off ? '> ' + w.off : []) }), b = `<span class="kwrap"${tip}>${K.btn(w.name, { quiet: true, cls: 'kway', off: !!w.off, attrs: `data-do="kway:${j}"` })}</span>`; return h.slice(0, i) + b + h.slice(i); };
+      const tile1 = tile; tile = it => it && it.k === 'law' && it.sym ? box(`i${it.bad ? ' bad' : ''}`, ic(it.sym), esc(it.tag), { h: it.tag, t: it.text }, it.n > 1 && it.id === 'kprep' ? `${it.n} fights` : undefined) : tile1(it);
+      const act1 = act; act = d => { if (String(d).indexOf('kway:') !== 0) return act1(d); K.tip.hide(); if (!R.keepWay || !R.keepWay(S, +d.slice(5))) return; heard(); settle(); }; }
+    // ---- EXPANSION 3K end ----
     // ---- the sheet of a town ----
     const weekLine = M => { const w = M.week, d = M.day; if (!w) return ''; const tip = K.tip({ h: 'The week', t: [w.text, w.market ? `The market here is held on ${w.market.name}.` : ''].filter(Boolean), words: gl('week') ? ['week'] : undefined });
       const market = w.market && !(d && d.id === 'market') ? ` <span class="tmk">Market here on ${esc(w.market.name)}${w.market.away === 1 ? ', tomorrow' : ''}.</span>` : '';
@@ -812,9 +822,11 @@ function start(el, opts) {
     { const modal0 = modal; modal = () => { const M = S && S.modal, kp = M && M.kind === 'shop' ? M.keeper : null; if (!kp) return modal0(); const who = M.who; M.who = painted(kp) || who; let h; try { h = modal0(); } finally { M.who = who; } if (!h) return h;
         const line2 = keeperLine(kp);
         return h.replace(/(<div class="ehead">.*?<p class="text">[^<]*<\/p>)/, all => all + line2); }; }
+    // EXPANSION 3K (added line): the rule of the temper, and what it does to you now
+    const temperLine = kp => { if (R.law(S).fare) return ''; const n = R.temperNow ? R.temperNow(S, kp) : null; return ` ${K.rich(kp.temperText, { sym: false })}${n ? ` <span class="know${n.pct < 0 ? ' good' : n.pct > 0 ? ' bad' : ''}">${K.rich(n.text, { sym: false })}</span>` : ''}`; };
     keeperLine = kp => { if (!kp) return '';
-        const T = `<b class="term"${K.tip({ h: kp.temperName, k: 'Temper', t: [kp.temperText, kp.known ? 'This keeper knows you, and asks 10% less coin than at your first visit.' : ''].filter(Boolean), words: gl('temper') ? ['temper'] : undefined })}>${esc(kp.temperName)}.</b>`;
-        return `<p class="kline">${T} ${R.law(S).fare ? `${ic('card')}In this land every service takes 1 card of yours instead.` : ic(WANT[kp.want] || 'coin') + bold(kp.wants || '')}${kp.known ? ' <span class="kknown">Knows you.</span>' : ''}</p>`; };
+        const T = `<b class="term"${K.tip({ h: kp.temperName, k: 'Temper', t: [kp.temperText, kp.known ? 'This keeper knows you, and asks 10% less coin than at your first visit.' : ''].filter(Boolean), words: gl('temper') ? ['temper'] : undefined })}>${esc(kp.temperName)}.</b>${temperLine(kp)}`;
+        return `<p class="kline">${T} ${R.law(S).fare ? `${ic('card')}In this land every service takes 1 card of yours instead.` : kp.wants === 'Takes coin.' ? '' : `<span class="kwant">${ic(WANT[kp.want] || 'coin')}${bold(kp.wants || '')}</span>`}${kp.known ? ' <span class="kknown">Knows you.</span>' : ''}</p>`; };
     // ---- the day of the week beside the day, and the market day of a town in what the map says of it ----
     { const status0 = status; status = () => { const h = status0(), w = S && S.map && R.weekOf ? R.weekOf(S) : null; return w ? h.replace(/<b>Day (\d+)\.<\/b>/, (all, n) => `<b>Day ${n}.</b> <b class="term rvm-wd"${K.tip({ h: 'The week', t: [w.text, `Today is ${w.name}.${w.holy ? ' It is the holy day.' : ''}`], words: gl('week') ? ['week'] : undefined })}>${esc(w.name)}.</b>`) : h; }; }
     { const told0 = describe; describe = s => { const out = told0(s), v = S && S.map && s && s.kind === 'town' && R.weekOf && R.know(S, s.id) >= 2 ? R.weekOf(S, s.id) : null;

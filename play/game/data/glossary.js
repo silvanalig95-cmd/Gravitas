@@ -176,13 +176,26 @@ Object.assign(GLOSSARY, {
 });
 for (const [w, mine] of [['wind-up', 'On a card of yours, a Wind-up prepares what the card says after the word. It happens at the start of next round, after the enemy has shown its cards and you have drawn yours. An attack it makes counts as an attack you have made in that round. What you have prepared is listed beside your character. On an enemy’s card: '], ['spoil', 'On a Wind-up card of yours, Spoil with a number: if you lose that much Health or more in the round in which you play the card, what it prepares does not happen. On an enemy’s card: ']]) {
   GLOSSARY[w].foe = GLOSSARY[w].text + (w === 'spoil' ? ' The number is [1] higher for every [2] levels of the enemy.' : ''); GLOSSARY[w].text = mine + GLOSSARY[w].text.replace(/^This card prepares/, 'it prepares').replace(/^Spoil with a number: /, ''); }
+// EXPANSION 3A begin: the one new word of The Long Winter (design/cards/expansion-3a.js)
+Object.assign(GLOSSARY, { frozen: { name: 'Frozen', icon: 'effort', colour: 'steel', text: 'A Frozen card costs 1 Effort more until you play it. It stays Frozen in your hand and in every pile until you play it or the fight ends. A card that is Frozen already does not become more expensive.' } });
+// EXPANSION 3A end
 // ---- KEEPERS (added block): the words the keepers, the week and the strangers add (play/game/keepers.js) ----
 Object.assign(GLOSSARY, {
   news: { name: 'News', icon: 'rumor', text: 'You carry fresh News for 7 days after you leave a village, a town, or a city. It is not news in the place it comes from. Some keepers take fresh News in payment. When you pay with it, you carry none until you leave another town.' },
   keeper: { name: 'Keeper', icon: 'man', text: 'The person who keeps a service at a place. A keeper has offers of their own, takes a payment of their own, and has a temper. The same keeper stays at that place for the whole run.' },
-  temper: { name: 'Temper', icon: 'coin', text: 'How a keeper sets prices. A Grasping keeper asks 20% more coin than others of the trade. A Fair keeper asks the usual price. An Open-handed keeper asks 15% less. A keeper you have paid on an earlier day asks 10% less coin from then on, unless that keeper is Grasping.' },
+  temper: { name: 'Temper', icon: 'coin', text: 'How a keeper deals with you. The line beside the word says what it does, and what it does to you now. A keeper you have paid on an earlier day asks 10% less coin from then on, unless that keeper is Grasping.' },
   week: { name: 'Week', icon: 'hourglass', text: 'The week has 7 days. Sunday is the holy day everywhere. Every town holds its market on one other day of the week, always the same one.' },
 });
 // ---- end of KEEPERS ----
+// ==== EXPANSION 3C begin ====
+Object.assign(GLOSSARY, {
+  pair: { name: 'Pair', icon: 'charm', colour: 'bronze', text: 'Two pieces of gear that belonged to the same dead person. Each works alone. While you wear both, they also do what both name after the word Pair. While you wear one, the other is 3 times as likely wherever gear is drawn for you.' },
+});
+// ==== EXPANSION 3C end ====
+// ---- EXPANSION 3B (added block): the word of the gear with a curse (play/game/data/x3b.js) ----
+Object.assign(GLOSSARY, {
+  cursed: { name: 'Cursed', icon: 'curse', colour: 'violet', text: 'A cursed piece of gear cannot be taken off, sold, or replaced once you wear it. No other gear goes into its slot. Every shrine frees you of it for 12 coin: you lose the piece, and the slot is empty again.' },
+});
+// ---- EXPANSION 3B end ----
 if (typeof module !== 'undefined' && module.exports) module.exports = { GLOSSARY }; else root.GravitasGlossary = { GLOSSARY };
 })(typeof self !== 'undefined' ? self : this);

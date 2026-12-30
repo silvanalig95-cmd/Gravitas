@@ -2,7 +2,7 @@
 // The form is told in README.md beside this file.
 const MAP = 'De Nugis Curialium, Courtiers’ Trifles by Walter Map, translated by M. R. James, 1923, distinction I, chapter 11, “Of King Herla”';
 module.exports = {
-  id: 'until-the-dog-jumps-down', kind: 'opening', later: 'inner', hero: ['boundswalker', 'crone'], title: 'Until the dog jumps down', asks: 'You may not get off your horse before the dog in your arms jumps down.', art: 'ordeal-until-the-dog-jumps-down|a-horse-nobody-rides',
+  id: 'until-the-dog-jumps-down', kind: 'opening', later: 'inner', hero: ['boundswalker', 'crone', 'drover'], title: 'Until the dog jumps down', asks: 'You may not get off your horse before the dog in your arms jumps down.', art: 'ordeal-until-the-dog-jumps-down|a-horse-nobody-rides',
   cast: {
     town: { place: 'town', days: [4, 6] },
     cliff: { place: 'crossing', days: [2, 4], from: 'town' },

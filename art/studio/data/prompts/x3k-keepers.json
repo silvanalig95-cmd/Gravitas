@@ -1,0 +1,72 @@
+{
+ "figure/keeper-apothecary": {
+  "subject": "an apothecary, a small neat man of fifty-five with a yellowish shaven face, thin lips and tired pale eyes, in a dark violet wool gown with brown stains on the cuffs and a close white linen cap, holding a small stoppered clay flask up before his chest between two fingers",
+  "setting": "behind the counter of a narrow shop, with tall glazed jars and hanging bundles of dried poppy heads dim behind his shoulders, lit by a low lamp at one side",
+  "mood": "Exact, dry, and on nobody's side. Low amber lamplight on glaze and dark violet."
+ },
+ "figure/keeper-infirmarer": {
+  "subject": "an old monk who tends the sick, a tall stooped man of sixty-five with a tonsured white head, heavy eyebrows and a long kind face, in a black wool habit with the sleeves rolled up over a stained linen apron, wringing out a wet cloth over a wooden bowl at his chest",
+  "setting": "in a long vaulted ward, with a row of low beds under grey blankets dim behind his shoulders, in pale morning light from high windows",
+  "mood": "Kind, short of sleep, and short of hands. Pale morning light on white linen."
+ },
+ "figure/keeper-baker": {
+  "subject": "a baker, a strong broad woman of forty with a round red face, flour on her brow and eyelashes and dark hair bound up in a grey cloth, in a sleeveless undyed smock and a floury brown apron, holding a round dark loaf against her breast with both arms",
+  "setting": "before the mouth of a brick bread oven, with glowing embers and long-handled wooden shovels dim behind her shoulders, lit from one side by the fire",
+  "mood": "Warm, wide awake since midnight, and proud of it. Warm orange oven light."
+ },
+ "figure/keeper-cockpit-keeper": {
+  "subject": "a man who keeps fighting cocks, a lean grinning man of forty-five with a scarred cheek, a gold tooth and oiled black hair, in a mustard-yellow jerkin over a dirty shirt, holding a red-brown fighting cock firmly under one arm at his chest",
+  "setting": "beside a round wooden pit under the beams of a barn, with shouting faces dim behind his shoulders, lit by hanging lanterns in smoky air",
+  "mood": "Cheerful, loud, and betting on everything. Smoky yellow lantern light."
+ },
+ "figure/keeper-goldsmith": {
+  "subject": "a goldsmith, a stout careful man of sixty with a bald spotted head, a short white beard and one eye screwed half shut, in a fine dark green gown with a worn leather apron over it, holding a small pair of brass scales with a gold ring in one pan before his chest",
+  "setting": "at a workbench by a barred window, with small hammers and a little furnace dim behind his shoulders, in cool clear daylight",
+  "mood": "Patient, exact, and a little sorry for you. Cool window light with one glint of gold."
+ },
+ "figure/keeper-bell-founder": {
+  "subject": "a bell-founder, a huge old man of sixty with a broad burnt face, singed grey eyebrows and a thick grey moustache, in a scorched leather coat and a leather hood pushed back, both hands resting on the rim of a dull bronze bell that stands before his chest",
+  "setting": "in a foundry hall, with a glowing furnace mouth and hanging chains dim behind his shoulders, in red firelight and drifting steam",
+  "mood": "Slow, half deaf, and sure of his work. Deep red firelight on dull bronze."
+ },
+ "figure/keeper-copyist": {
+  "subject": "a copyist, a thin woman of thirty with a long pale face, reddened eyes and light brown hair under a black veil, in a plain grey-blue wool gown with a fur collar, a goose quill behind her ear, holding a closed leather-bound book open-handed against her breast",
+  "setting": "at a high slanted desk, with shelves of thick bound books dim behind her shoulders, lit by two candles close at her side",
+  "mood": "Quiet, stubborn, and never finished. Close candlelight, deep brown shadow."
+ },
+ "figure/keeper-chart-maker": {
+  "subject": "a woman who draws charts, a weathered woman of fifty with a square sunburnt face, short grey hair and one milky eye, in a salt-stained dark blue seaman's coat with horn buttons, holding a rolled sheet of vellum under one arm and an iron pair of compasses in the other hand at her chest",
+  "setting": "in an upper room above a harbour, with masts and a wide grey sea dim behind her shoulders through an open shutter, under a bright windy sky with torn clouds",
+  "mood": "Curt, far-travelled, and hiding something. Bright windy sea light."
+ },
+ "figure/keeper-auctioneer": {
+  "subject": "an auctioneer, a tall man of fifty with a large mouth, a hooked nose and a carefully curled brown beard, in a wine-red gown with brass clasps and a soft black hat, one arm raised with a small wooden hammer beside his head, looking straight at us",
+  "setting": "on the steps of a market hall, with chests and piled carpets dim behind his shoulders and the heads of a crowd below, in low golden evening sun",
+  "mood": "Quick, flattering, and already counting. Low golden evening light."
+ },
+ "figure/keeper-dancing-master": {
+  "subject": "a dancing-master, a slender upright man of fifty with a powdered pointed face, dyed black hair and a small pointed beard, in a tight faded rose-coloured doublet with slashed sleeves, one hand raised with the fingers spread as if holding another hand, his chin high",
+  "setting": "in an empty hall of a great house, with tall dusty windows and a covered harp dim behind his shoulders, in silvery afternoon light",
+  "mood": "Vain, precise, and once very good. Silvery light and dust."
+ },
+ "figure/keeper-chess-player": {
+  "subject": "a woman who plays chess for money, a pale woman of thirty-five with a narrow unmoving face, very light eyes and black hair combed tight back, in a high-necked black wool gown with white cuffs, holding one carved bone chess piece before her chin and looking straight at us",
+  "setting": "at a table by a tall stove, with a board of bone and dark wood pieces before her at the lower edge and two silent men dim behind her shoulders, lit by a single candle",
+  "mood": "Still, polite, and three steps ahead. One candle, cold black and white."
+ },
+ "figure/keeper-sin-eater": {
+  "subject": "an old woman, a sin-eater with a very broad heavy body, a doughy grey face and small dark sorrowful eyes, in layers of black rags and a black headcloth, holding a wooden plate with bread and a heap of salt before her breast, chewing slowly",
+  "setting": "in the low doorway of a farmhouse, with black-clad mourners and two candles dim behind her shoulders, under a leaden dusk sky over the hills",
+  "mood": "Heavy, humble, and full of other people's nights. Leaden dusk with two small candle flames."
+ },
+ "figure/keeper-sanctuary-keeper": {
+  "subject": "the keeper of a church door, a bony man of fifty-five with a long crooked nose, a grey stubble beard and a sly half smile, in a rusty black cassock, holding a great iron key before his chest in both hands",
+  "setting": "before a nail-studded oak church door with a bronze ring, with worn stone saints dim behind his shoulders, under a cold violet dusk sky",
+  "mood": "Sly, unhurried, and hard to get past. Cold violet dusk on iron and stone."
+ },
+ "figure/keeper-letter-cutter": {
+  "subject": "a man who cuts gravestones, a stocky man of forty with stone dust in his short beard, a flattened nose and grave grey eyes, in a coarse linen shirt and a leather apron white with dust, holding a small mallet and a narrow chisel crossed before his chest",
+  "setting": "in an open shed beside a churchyard, with half-finished rough slabs and bare elm trees dim behind his shoulders, under a high white winter sky",
+  "mood": "Sober, exact, and used to weeping customers. Flat white winter light and stone dust."
+ }
+}

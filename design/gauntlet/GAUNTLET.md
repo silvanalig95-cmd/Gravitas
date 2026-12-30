@@ -143,6 +143,8 @@ Health does not come back by itself.
 - **Everybody you pay is a person.** The 49 keepers of the map (`design/world/living/KEEPERS.md`) stand here too, each with their own offers, temper and payment. What
   belongs to the map (news, Favour, errands) is replaced for each of them in `data/road.js`. Where the map's keeper asks for fresh news, the
   same person asks for Nerve here. The Mess Sergeant tells you how the lord of the stretch fights; the Chapman and the Bath-Keeper show you its hidden steps. Nobody comes again within five meetings, and who knows you asks 10% less.
+  <!-- EXPANSION 3K (added lines) --> Of the 24 newer tempers, 18 are met here: those that need a map, a realm, Renown or somebody after you are not dealt, a Crooked keeper stands only by the road alone, and
+  whoever has to sell Health never has a temper that could keep you from it.
 - **The market** has 2 or 3 stands side by side, each with its keeper and 2 to 4 offers. A trader stands there in 85% of all markets, a healer in 60%, and one who
   works on your deck in 70%.
 - **A keeper by the road** is one person alone, with the whole of their menu.
@@ -249,6 +251,7 @@ sergeant      3                3 to 5       8         93%       83%       25%   
 deserter      3                2 to 4       6         85%       70%       8%        80%           24    2.0    13.9    110
 boundswalker  3                3 to 4       6         95%       85%       13%       81%           26    2.5    16.6    137
 stonekeeper   1                1 to 3       4         50%       35%       0%        79%           19    0.9    8.8     61
+reliccarver   2                1 to 3       8         68%       38%       5%        77%           20    1.4    10.8    82
 all           3                2 to 4       10        81%       65%       9%        80%           23    2.0    13.7    109
 Runs that end in stretch: 1: 77, 2: 64, 3: 151, 4: 72, 5: 17, 6: 10, 7: 5, 8: 2, 9: 1, 10: 1
 Health before the lord of stretch 1: 84% of the maximum on average, a quarter of the runs below 75% (365 runs)
@@ -267,3 +270,5 @@ empty  49 stretches    ended here 69%   those who came through: Health 81%, card
 The stake: offered 2.8 times a run, raised 1.5 times
 At the markets of a run: healing 0.6, a removal 0.5, an upgrade 0.4, a gear 0.4, a follower 0.3, a card 0.2, other 0.1; 37 coin spent of 113 earned, 64 left at death
 ```
+
+The row of The Relic-Carver was measured later than the others, with the enemies, cards, and gear of The Unburied in the game (40 runs, `--hero reliccarver`). He is not in the row "all".

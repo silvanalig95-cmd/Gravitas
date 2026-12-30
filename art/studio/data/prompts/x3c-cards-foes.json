@@ -1,0 +1,418 @@
+{
+  "card/so_leave": {
+    "shot": "close",
+    "who": "one",
+    "light": "night",
+    "subject": "a tall thin wet creature with grey-white skin and arms far too long for it, lank black hair hanging over its wide open mouth, bent forward over the stone rim of a well and drinking from a wooden bucket, the water in it going down",
+    "setting": "in a deserted village yard at night, a thin moon over dark roofs",
+    "mood": "Whatever you leave standing, it drinks. Cold moonlight on wet skin."
+  },
+  "card/o_brim": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "dusk",
+    "subject": "an old round stone well filled to the very top, black water standing a finger above the stone rim without running over, the last light lying flat on it",
+    "setting": "in a weedy village yard, under a dull red dusk sky",
+    "mood": "One more drop, and it will come over. Red evening light on black water."
+  },
+  "card/o_swallow": {
+    "shot": "above",
+    "who": "nobody",
+    "light": "storm",
+    "subject": "the open shaft of a well seen from straight above, rain and leaves and a broken bucket turning in a spiral down into a huge round pale throat at the bottom",
+    "setting": "between wet cobbles in heavy rain, in dark storm light",
+    "mood": "It is wider than it looked from above. Grey rain light, and black below."
+  },
+  "card/o_silt": {
+    "shot": "deed",
+    "who": "one",
+    "light": "overcast",
+    "subject": "thick grey mud pouring in a broad sheet over the stone ring of a well, and in front of it a farm man in a blue smock and a straw hat stuck to the shins and pulling at one leg",
+    "setting": "in a village yard, under a flat overcast sky",
+    "mood": "It moves slowly, and so will he. Flat silver daylight on wet mud."
+  },
+  "card/o_rises": {
+    "shot": "below",
+    "who": "one",
+    "light": "night",
+    "subject": "a tall thin wet creature with grey-white skin and arms far too long for it, lank black hair hanging over its wide open mouth, climbing up a round stone shaft towards us with its long arms braced against both walls",
+    "setting": "inside a deep well, a small round piece of moonlit sky far above behind us shining on the wet stones",
+    "mood": "It takes its time. Weak moonlight on wet stone."
+  },
+  "card/o_lip": {
+    "shot": "close",
+    "who": "one",
+    "light": "fog",
+    "subject": "a tall thin wet creature with grey-white skin and arms far too long for it, lank black hair hanging over its wide open mouth, coming over the stone rim of a well at us with both long arms thrown forward and water streaming off them",
+    "setting": "in a village yard white with fog in the early morning",
+    "mood": "It has reached the edge. Pale light in thick fog."
+  },
+  "card/so_render": {
+    "shot": "person",
+    "who": "one",
+    "light": "fire",
+    "subject": "a huge fat man with a shaved pink head, in a leather apron black with grease over a dirty yellow shirt, leaning towards us across the rim of a steaming iron vat with one big open hand held out, smiling and nodding",
+    "setting": "in a dark shed hung with bundles of pale candles, a red fire under the vat",
+    "mood": "Give it here, it will be gone for good. Red firelight on grease."
+  },
+  "card/o_scald": {
+    "shot": "deed",
+    "who": "one",
+    "light": "fire",
+    "subject": "a huge fat man with a shaved pink head, in a leather apron black with grease over a dirty yellow shirt, at the end of a wide swing with a flat iron pan, a long sheet of smoking yellow fat flying out of it towards us",
+    "setting": "in a dark yard, with a big open fire behind him",
+    "mood": "It burns longer than fire. Orange light through flying fat."
+  },
+  "card/o_ladle": {
+    "shot": "below",
+    "who": "one",
+    "light": "window",
+    "subject": "a huge fat man with a shaved pink head, in a leather apron black with grease over a dirty yellow shirt, standing over us with a long iron ladle raised high above his shoulder, thick yellow drops flying from it",
+    "setting": "under the black beams of a shed, daylight from one small window behind him",
+    "mood": "He hits twice, once for each side. Smoky daylight."
+  },
+  "card/o_lid": {
+    "shot": "close",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a huge fat man with a shaved pink head, in a leather apron black with grease over a dirty yellow shirt, holding the big round iron lid of a vat before him in both hands, only his small friendly eyes showing over its dented rim",
+    "setting": "in a yard with stacked barrels of tallow, steam all round him, under a pale dawn sky",
+    "mood": "It has stopped worse than you. Pale first light through steam."
+  },
+  "card/o_boil": {
+    "shot": "place",
+    "who": "nobody",
+    "light": "fire",
+    "subject": "a huge black iron vat hanging on a chain over a roaring fire, thick yellow fat rolling in it and something large turning slowly over in the middle",
+    "setting": "in a dark shed, candles hung in pale bundles from every beam",
+    "mood": "Another minute, and it is ready. Fierce red light from below."
+  },
+  "card/o_tips": {
+    "shot": "deed",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a huge fat man with a shaved pink head, in a leather apron black with grease over a dirty yellow shirt, heaving with his shoulder at a huge black vat that is going over on its chain, a wave of smoking yellow fat running out across the yard towards us",
+    "setting": "in a cobbled yard, under a dark violet dusk sky",
+    "mood": "There is a great deal of it. Violet dusk and yellow fat."
+  },
+  "card/so_did": {
+    "shot": "pair",
+    "who": "two",
+    "light": "low sun",
+    "subject": "a man made only of flat black shadow, faceless, his edges ragged like torn cloth, near and large, in the last moment of a sword stroke, and ten paces behind him a small figure in a rust-red coat standing in the very same stroke",
+    "setting": "on a bare white chalk road, under an amber evening sky",
+    "mood": "It does what you did. Low amber sun behind a black shape."
+  },
+  "card/o_heel": {
+    "shot": "close",
+    "who": "one",
+    "light": "clear",
+    "subject": "a man made only of flat black shadow, faceless, his edges ragged like torn cloth, rising from the ground close behind the shoes of a walking man in a brown cloak and reaching up after him",
+    "setting": "on a white dusty road in bright noon sun, under a clear blue sky",
+    "mood": "It should fall the other way. Hard white sun."
+  },
+  "card/o_thin": {
+    "shot": "deed",
+    "who": "one",
+    "light": "clear",
+    "subject": "a man in a rust-red coat hacking down with a sword at a thin dark line on the bare ground, a black shadow as narrow as a rope that runs away from the blade",
+    "setting": "on a cracked white field, under a hard clear noon sky",
+    "mood": "At noon there is nothing to hit. Hard white light from straight above."
+  },
+  "card/o_length": {
+    "shot": "place",
+    "who": "nobody",
+    "light": "low sun",
+    "subject": "five haystacks on a mown field, each with a short soft shadow, and between them one long black shadow of a man with nobody there to cast it, stretching across the whole field towards us",
+    "setting": "under a huge orange evening sky",
+    "mood": "It is the longest one, and it is still growing. Low orange sun."
+  },
+  "card/o_twice": {
+    "shot": "below",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a man made only of flat black shadow, faceless, his edges ragged like torn cloth, twice the height of a house, standing up off the ground above us with a huge black sword drawn back over his shoulder",
+    "setting": "over the roofs of a small village, under a blood-red dusk sky",
+    "mood": "It learned the stroke from you, and made it larger. Red sky behind black."
+  },
+  "card/so_lean": {
+    "shot": "below",
+    "who": "nobody",
+    "light": "overcast",
+    "subject": "a tall grey standing stone spotted with orange lichen, three deep cuts in a row on its face, leaning far out over us, the turf tearing open at its foot",
+    "setting": "on a moor, under a flat pale overcast sky",
+    "mood": "It leans a little further each time you look. Flat silver daylight."
+  },
+  "card/o_drops": {
+    "shot": "close",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a man in a blue wool coat turning his face away as grey splinters burst from a tall lichen-spotted stone where his axe has bitten into it",
+    "setting": "in a ring of upright stones, under a flat grey overcast sky",
+    "mood": "Every cut comes back. Flat grey light and flying chips."
+  },
+  "card/o_recount": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "snow",
+    "subject": "one gloved finger in worn black leather going along a row of short cuts on a grey stone face and stopping at the first one again, snow lying in the lower cuts",
+    "setting": "on a rough lichen-spotted stone, in pale winter daylight",
+    "mood": "Somewhere it went wrong, so it begins again. White snow light."
+  },
+  "card/o_moss": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "dawn",
+    "subject": "the face of an old standing stone seen near, three fresh pale cuts in it, thick wet green moss closing over them from both sides",
+    "setting": "with dew on it, under a pale yellow dawn sky",
+    "mood": "By noon nobody will know that you were here. Soft first light on wet green."
+  },
+  "card/o_rocks": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "storm",
+    "subject": "a tall grey standing stone rocking in its socket of dark earth, white storm light showing in a gap under one edge, small stones and roots jumping from the hole",
+    "setting": "on a black moor in driving rain, under a storm sky",
+    "mood": "It is loose, and it wants to be. Harsh storm light under the stone."
+  },
+  "card/o_topple": {
+    "shot": "deed",
+    "who": "one",
+    "light": "fog",
+    "subject": "a tall grey standing stone falling forward full length, and a man in a rust-red hood leaping aside at the last moment with his arms spread",
+    "setting": "on a pale moor in drifting fog",
+    "mood": "It falls slowly and lands all at once. Dim white light in fog."
+  },
+  "card/so_ring": {
+    "shot": "person",
+    "who": "one",
+    "light": "night",
+    "subject": "a dead young woman in a heavy white wedding dress grey with mud and a long torn grey veil, holding out one grey open hand towards us with a thin gold ring lying on its palm",
+    "setting": "where four muddy roads meet, a low moon in a green-black night sky",
+    "mood": "It fits everybody. Cold moonlight on gold."
+  },
+  "card/o_wreath": {
+    "shot": "deed",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a dead young woman in a heavy white wedding dress grey with mud and a long torn grey veil, swinging a big wreath of brown dead flowers and long thorns round at us like a hook at the end of her outstretched arm",
+    "setting": "at a crossroads with a wooden wayside cross, under a dark red dusk sky",
+    "mood": "The flowers are dead, the thorns are not. Dark red evening light."
+  },
+  "card/o_cup": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "fire",
+    "subject": "a grey hand in a wet lace cuff holding out a two-handled silver cup, dark red wine running down its side in a thin line",
+    "setting": "beside a single wayside candle at night, the rest in darkness",
+    "mood": "You drink first, and then she does. One candle on silver."
+  },
+  "card/o_dance": {
+    "shot": "deed",
+    "who": "two",
+    "light": "night",
+    "subject": "a dead young woman in a heavy white wedding dress grey with mud and a long torn grey veil, turning on one spot with her veil flying out in a wide ring, and at the end of her stretched arm a frightened man in a green coat with one shoe already lost",
+    "setting": "in the mud where four roads meet, under a full moon in a black night sky",
+    "mood": "He would like to stop now. Bright cold moonlight and flying mud."
+  },
+  "card/o_dowry": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "overcast",
+    "subject": "a small painted wooden chest standing open on a flat stone by the road, full of folded yellowed linen with a heap of black grave soil lying in the middle of it",
+    "setting": "at a crossroads, under a flat grey overcast sky",
+    "mood": "It was packed with care, a long time ago. Flat grey light on old linen."
+  },
+  "card/o_veil": {
+    "shot": "close",
+    "who": "one",
+    "light": "storm",
+    "subject": "a long torn grey veil blowing straight across a crossroads in the wind, and dim behind it the outline of a woman in a white wedding dress",
+    "setting": "beside a wooden wayside cross in blowing rain, under a black storm sky",
+    "mood": "You see her where she is not. Grey storm light through thin cloth."
+  },
+  "card/o_train": {
+    "shot": "above",
+    "who": "two",
+    "light": "overcast",
+    "subject": "a dead young woman in a heavy white wedding dress grey with mud and a long torn grey veil, walking on without looking back, the long heavy muddy train of her dress sweeping round behind her, and on it a man in a brown coat losing his footing with his arms thrown up",
+    "setting": "on a wet crossroads full of puddles, in flat grey daylight",
+    "mood": "It is heavier than it looks. Flat grey light on mud and linen."
+  },
+  "card/so_draught": {
+    "shot": "close",
+    "who": "nobody",
+    "light": "clear",
+    "subject": "a tall plain oak door in its own door posts standing in a mown field with no house round it, a hand's breadth open, straw and dead leaves blowing out of the black gap straight at us",
+    "setting": "in wide yellow stubble, under a clear pale noon sky",
+    "mood": "It is much colder in there. Hard noon light, and black in the gap."
+  },
+  "card/o_edge": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "low sun",
+    "subject": "four very long white fingers curled round the edge of a dark oak door from the inside, black dirt under their nails, scratches in the wood where they have been before",
+    "setting": "low evening sun on the outside of the door, and darkness behind it",
+    "mood": "It only wants one thing from you. Gold light on old wood."
+  },
+  "card/o_knock": {
+    "shot": "deed",
+    "who": "one",
+    "light": "overcast",
+    "subject": "a tall oak door in its own posts shaking in the middle of a field, dust jumping from its boards, and a farm man in a blue smock and a straw hat backing away from it with both arms spread",
+    "setting": "in yellow stubble, under a flat grey overcast sky",
+    "mood": "Somebody on the other side is not patient. Flat grey daylight."
+  },
+  "card/o_hinge": {
+    "shot": "thing",
+    "who": "nobody",
+    "light": "dawn",
+    "subject": "two heavy black iron hinges as long as an arm hanging in the empty air with nothing behind them, fixed only to the edge of a thick oak door",
+    "setting": "over a misty stubble field, under a pale pink dawn sky",
+    "mood": "They hold, and nobody can say to what. Pale first light on black iron."
+  },
+  "card/o_behind": {
+    "shot": "through",
+    "who": "one",
+    "light": "night",
+    "subject": "the narrow gap of a half-open door seen near, and in the dark behind it something much larger and darker with two dull points for eyes",
+    "setting": "in a field at night, a little moonlight on the edge of the door",
+    "mood": "It has come close to the gap. Thin moonlight on old wood."
+  },
+  "card/o_comes": {
+    "shot": "below",
+    "who": "one",
+    "light": "storm",
+    "subject": "a tall oak door flung wide open in the middle of a field, and out of it a huge shapeless black thing with many long white arms coming down on us",
+    "setting": "over dark furrows, under a black storm sky split by lightning",
+    "mood": "The door was never locked. White lightning behind black."
+  },
+  "card/so_runner": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a huge upright millstone turning by itself between black timbers and rolling towards us, yellow sparks flying from its edge, and a man in a rust-red hood leaping out of its way",
+    "setting": "inside a dark mill, lit by one hanging lantern",
+    "mood": "It was made to go round, and you are in the way. Lantern light and sparks."
+  },
+  "card/o_sacks": {
+    "shot": "close",
+    "who": "one",
+    "light": "night",
+    "subject": "five fat grey sacks standing in a row under a wooden chute, the last one swelling as something dark and heavy pours into it, and a boy in a patched yellow smock backing away from them",
+    "setting": "in a mill loft at night, moonlight falling through a gap in the roof",
+    "mood": "Nobody has asked what is in them. Pale moonlight and dust."
+  },
+  "card/o_flour": {
+    "shot": "deed",
+    "who": "one",
+    "light": "fire",
+    "subject": "black dust pouring from a wooden chute and hanging in the air in a thick cloud, and in the middle of it a man in a white smock with a cloth pressed over his mouth",
+    "setting": "in a low mill room, one lantern glowing dull orange through the dust",
+    "mood": "It gets into everything. Dull orange light in black dust."
+  },
+  "card/o_still": {
+    "shot": "close",
+    "who": "one",
+    "light": "dawn",
+    "subject": "a huge mossy black mill wheel standing quite still over a dry stony stream bed, and small before it a farm woman in a blue kerchief and a grey wool cloak looking up",
+    "setting": "before an old timber mill in a wooded valley, under a pale grey dawn sky",
+    "mood": "For a moment nothing moves. Quiet first light."
+  },
+  "card/o_grind": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "window",
+    "subject": "two thick round millstones turning one on the other, white splinters, a bent spoon and a broken comb squeezed out between them",
+    "setting": "in a mill room, one hard shaft of daylight falling across the stones",
+    "mood": "It grinds whatever it gets. A hard shaft of light in the dust."
+  },
+  "card/o_race": {
+    "shot": "below",
+    "who": "nobody",
+    "light": "night",
+    "subject": "black water rushing down a long wooden channel straight over our heads onto the turning blades of a mossy wheel",
+    "setting": "at an old timber mill, under a black night sky with a small white moon",
+    "mood": "An hour ago the stream was dry. Cold moonlight on black water."
+  },
+  "card/o_hopper": {
+    "shot": "below",
+    "who": "one",
+    "light": "window",
+    "subject": "a wide wooden hopper under the roof beams tipping forward above us, a load of round grey stones falling out of it, and a man in a white smock below it with both arms over his head",
+    "setting": "in the top of an old mill, daylight from a small high window behind it",
+    "mood": "It is not grain. Dusty daylight and falling stones."
+  },
+  "card/o_axle": {
+    "shot": "close",
+    "who": "one",
+    "light": "dusk",
+    "subject": "an oak axle as thick as a man bending under its load and shedding dust from its bearings, and small beside it a man in a red hood holding up a lantern and listening",
+    "setting": "in the cellar of a mill, red dusk light through the cracks of the wall",
+    "mood": "That is the sound it makes before. Red light through cracks, and dust."
+  },
+  "card/o_beam": {
+    "shot": "deed",
+    "who": "two",
+    "light": "fire",
+    "subject": "a great wooden beam sweeping round a mill floor at the height of a man's chest, a man in a yellow coat flung backwards off his feet by it, another in a grey hood leaping aside",
+    "setting": "on a round floor of worn boards, lit by one swinging lantern",
+    "mood": "It comes round again. Swinging lantern light and long shadows."
+  },
+  "card/so_price": {
+    "shot": "close",
+    "who": "one",
+    "light": "fire",
+    "subject": "a slim man with a smooth pale face and neat black hair, in a long black velvet coat with a white collar and grey gloves, sitting behind a dark table and pushing a tall stack of gold coin towards us with one finger, an open sheet before him",
+    "setting": "in an empty hall, one candle on the table",
+    "mood": "He says a number, and it is a good one. One candle and gold."
+  },
+  "card/so_signs": {
+    "shot": "detail",
+    "who": "nobody",
+    "light": "window",
+    "subject": "a black quill standing upright by itself on a long pale sheet and moving, the line behind it cutting right through the sheet into the table",
+    "setting": "on a dark polished table, in cold daylight from a tall window",
+    "mood": "It is your hand, and you are not using it. Cold daylight on black feather."
+  },
+  "card/o_another": {
+    "shot": "person",
+    "who": "one",
+    "light": "night",
+    "subject": "a slim man with a smooth pale face and neat black hair, in a long black velvet coat with a white collar and grey gloves, lifting a smooth pale wax mask before his own turned-away head",
+    "setting": "in a dark gallery at night, moonlight through tall windows",
+    "mood": "He has a great many of them. Cold moonlight on pale wax."
+  },
+  "card/o_nobody": {
+    "shot": "deed",
+    "who": "two",
+    "light": "snow",
+    "subject": "a servant in a black coat and white gloves shutting a tall black door and shaking his head, and before him on the steps a man in a torn blue cloak with his empty hands spread",
+    "setting": "at the front of a rich house, snow falling, under a pale winter sky",
+    "mood": "They have known him for twenty years. White snow light on a black door."
+  },
+  "card/o_pen": {
+    "shot": "close",
+    "who": "one",
+    "light": "dusk",
+    "subject": "a slim man with a smooth pale face and neat black hair, in a long black velvet coat with a white collar and grey gloves, wetting the tip of a black quill with a long thin tongue and watching us over it with small patient eyes",
+    "setting": "beside a tall window with a dark red dusk sky behind it",
+    "mood": "He is nearly ready to write. Dark red evening light."
+  },
+  "card/o_deed": {
+    "shot": "back",
+    "who": "two",
+    "light": "window",
+    "subject": "a slim man with a smooth pale face and neat black hair, in a long black velvet coat with a white collar and grey gloves, seen from behind, holding a very long sheet out before him that runs down to the floor, and at its other end a big man in a red coat sinking to his knees",
+    "setting": "in a tall hall, hard daylight through high windows",
+    "mood": "Every word of it is true. Hard daylight across a stone floor."
+  },
+  "card/o_term": {
+    "shot": "detail",
+    "who": "a hand",
+    "light": "overcast",
+    "subject": "a slim hand in a grey glove ringing a small silver bell by its black handle over a table covered with little folded papers, half of them turned to ash",
+    "setting": "in a bare room, flat grey daylight on the table",
+    "mood": "It is time to give it back. Flat grey light on silver."
+  }
+}

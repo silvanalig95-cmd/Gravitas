@@ -1,0 +1,62 @@
+{
+ "figure/stranger-oath-helper": {
+  "subject": "a man who swears oaths for pay, a thickset man of forty-five with an honest open face, a cleft chin and small quick eyes, in a respectable brown wool coat that is too tight and a pewter chain, his right hand raised flat beside his head, his left hand on his heart",
+  "setting": "on the steps of a stone court house, with a row of men who look much like him dim behind his shoulders, under a flat pale grey sky",
+  "mood": "Honest to look at. Flat grey daylight, brown wool."
+ },
+ "figure/stranger-surgeons-pupil": {
+  "subject": "a surgeon's pupil, a very thin youth of twenty with a waxen face, wide feverish eyes and uncombed fair hair, in a black student's gown far too large for him, holding a stick of charcoal and a folded sheet at his chest, staring at a point just below our eyes",
+  "setting": "in a cold cellar room, with a covered table and a hanging skeleton dim behind his shoulders, lit by one lantern on a hook",
+  "mood": "Eager, sickened, and unable to look away. One lantern, cold blue shadow."
+ },
+ "figure/stranger-town-gossip": {
+  "subject": "a town gossip, a plump woman of fifty-five with bright round eyes, a double chin and grey curls escaping from a striped green kerchief, in a brown bodice with a yellow shawl, leaning toward us with one hand held up beside her mouth",
+  "setting": "at a street well, with two women bent over their buckets and crooked house fronts dim behind her shoulders, in fresh clear morning sun",
+  "mood": "Merry, quick, and better informed than the bailiff. Fresh morning sun."
+ },
+ "figure/stranger-young-heir": {
+  "subject": "a young heir, a handsome slack-faced youth of nineteen with wine-stained lips, heavy eyelids and tangled chestnut curls, in an open black velvet mourning coat over a costly white shirt, tossing a gold coin above his palm at chest height",
+  "setting": "in the hall of an old house, with covered furniture and a tall dead hearth dim behind his shoulders, in grey dawn light through one opened shutter",
+  "mood": "Reckless, tired, and suddenly rich. Grey dawn on black velvet and one gold coin."
+ },
+ "figure/stranger-sword-swallower": {
+  "subject": "a sword-swallower, a sinewy woman of forty with a long bare neck, a shaved head and painted black brows, in a sleeveless scarlet leather bodice with brass rings, holding a straight narrow blade upright in both hands before her face, her head tilted slightly back",
+  "setting": "on a plank stage in a market square, with a striped awning and upturned faces dim behind her shoulders, under a deep blue evening sky with torches lit",
+  "mood": "Calm, dry-mouthed, and a professional. Torchlight against deep evening blue."
+ },
+ "figure/stranger-wandering-scholar": {
+  "subject": "a wandering scholar, a gaunt laughing man of thirty with a broken front tooth, a thin black beard and long unwashed hair, in a threadbare bright yellow robe with patched elbows, a rapier hilt showing at his shoulder, one finger raised beside his face as if to make a point",
+  "setting": "in the yard of an inn, with a wooden gallery and hanging lanterns dim behind his shoulders, in warm dusk light under a plum-coloured sky",
+  "mood": "Clever, hungry, and in debt. Warm dusk light on worn yellow cloth."
+ },
+ "figure/stranger-marriage-broker": {
+  "subject": "a marriage-broker, a stately woman of sixty with a powdered face, a small painted mouth and sharp black eyes, in a stiff dark red gown and a wide white starched headdress, holding a small oval likeness of a young man on a ribbon out toward us at chest height",
+  "setting": "in a panelled parlour, with a nervous family on a bench dim behind her shoulders, in soft light from a window of small round panes",
+  "mood": "Gracious, tireless, and paid by both sides. Soft window light on starched linen."
+ },
+ "figure/stranger-poppy-seller": {
+  "subject": "a woman who sells poppy syrup, a drowsy beautiful woman of forty with dark rings under half-closed eyes and loose black hair, in a faded crimson shawl over a grey shift, holding a small dark bottle and two dry poppy heads against her breast",
+  "setting": "under an arch of a town bridge, with sleepers wrapped in blankets dim behind her shoulders, in blue evening mist with one small fire",
+  "mood": "Gentle, slow, and never quite awake. Blue mist and one small fire."
+ },
+ "figure/stranger-crimp": {
+  "subject": "a man who sells rowers to the galleys, a wide-shouldered man of fifty with a flat friendly face, a tarred black pigtail and a missing ear, in an oiled leather coat with a blue neckcloth, a coil of thin rope over one shoulder, counting on his fingers before his chest",
+  "setting": "at the door of a harbour tavern, with moored galleys and masts dim behind his shoulders, under a dark green stormy evening sky",
+  "mood": "Friendly, thirsty, and always short of men. Stormy green evening, one warm doorway."
+ },
+ "figure/stranger-twice-struck-man": {
+  "subject": "a man whom lightning has struck, a tall gaunt man of fifty with one white eye, half his beard burnt away and pale branching scars running up his neck, in a charred grey cloak, holding out one open scarred hand toward us at chest height",
+  "setting": "on a bare hilltop, with a split and blackened oak dim behind his shoulders, under a huge purple thundercloud with a pale yellow edge",
+  "mood": "Gentle, absent, and listening for thunder. Storm light, purple and pale yellow."
+ },
+ "figure/stranger-mask-maker": {
+  "subject": "a mask-maker, a small woman of seventy with a finely wrinkled face, white paint on her fingers and thin white hair in a net, in a dark blue smock spotted with colour, holding up a pale carved wooden mask of a screaming man beside her own calm face",
+  "setting": "in a dim workshop, with rows of hanging masks with empty eyes behind her shoulders, lit by one low lamp",
+  "mood": "Calm, exact, and remembering somebody. Low lamplight on pale carved wood."
+ },
+ "figure/stranger-exile": {
+  "subject": "a banished nobleman, a worn proud man of fifty-five with a grey pointed beard, sunken cheeks and wet eyes, in a once fine sea-green cloak with torn fur at the collar, turning a heavy signet ring on his finger before his chest, looking at us as if we came from his house",
+  "setting": "on a bench under an inn sign, with a muddy road and far snowy mountains dim behind his shoulders, in thin cold sunlight under a pale blue sky",
+  "mood": "Proud, homesick, and pretending otherwise. Thin cold sunlight."
+ }
+}

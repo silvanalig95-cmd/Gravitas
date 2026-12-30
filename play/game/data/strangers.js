@@ -82,6 +82,8 @@ const STRANGERS = [
     O('Honey on the cut', '**Health** [+9]', 4, { fx: [['heal', 9]] }), { w: 1.5 }),
 ];
 
+// ---- EXPANSION 3K (added line): 12 more, from data/x3k.js ----
+{ const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) STRANGERS.push(...X3.STRANGERS); }
 const api = { ODDS, STRANGERS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StrangerData = api;
 })(typeof self !== 'undefined' ? self : this);

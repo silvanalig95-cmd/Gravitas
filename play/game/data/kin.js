@@ -46,6 +46,11 @@ const THINGS = {
   once: { name: 'Once in a fight', title: 'Once More', sign: 'foul', fed: 2, line: 'A strong card for one use in a fight, and a way to use it again.', brings: K => /Once in a fight/.test(K.text || ''), needs: l('onemoretrick'), more: [] },
   lasting: { name: 'Lasting cards', title: 'What Stays', sign: 'lasting', fed: 2, line: 'A card that stays in play, and a card that keeps it there.', brings: K => !!K.lasts && !K.trap, needs: l('standardstands'), more: l('holdfield') },
 };
+// EXPANSION 3A begin: The Long Winter (design/cards/expansion-3a.js)
+{ const put = (k, needs, more) => { THINGS[k].needs.push(...l(needs || '').filter(Boolean)); THINGS[k].more.push(...l(more || '').filter(Boolean)); };
+  put('bleed', 'bothsides', 'hazelhound redsnow beatersinthewood tothebone'); put('hex', '', 'weightofsnow'); put('fear', '', 'howlsatthedoor'); put('company', 'winterquarters bothsides', 'beatersinthewood'); put('litany', 'ninthcandle', ''); put('oaths', '', 'standingatdawn');
+  put('heavy', '', 'sametracks furandgrease bankedfire lastofthewood coalinthehorn'); put('health', '', 'stillwarm'); put('guard', 'paidbackinfull', 'theiceholds'); put('many', 'blowonfingers', 'acrosstheice'); put('open', 'smokehole', ''); put('known', 'timetheswing', ''); put('held', '', 'handsbehind sititout'); put('allies', '', 'hazelhound'); }
+// EXPANSION 3A end
 // Looked at, and as good in one deck as in another, though their words sound as if they asked for something.
 const FINE = l(`nameit judgement lethimcome waitforit meetcharge stalk pickmoment bloodtrail cutstraps drawhimon laugh makeplain offerterms lethimthink nogoodchoice example showblood saidthrice
   coiled coldblood coldfury ironwill nottoday lookdeath deadcalm waitopening readypoint steady keepcounsel singlestroke takeyourtime notuntil callcard waitthrough bidetime
@@ -57,8 +62,29 @@ const FINE = l(`nameit judgement lethimcome waitforit meetcharge stalk pickmomen
   firstintent cometoguard crookedguard faucane lo_high lo_point lo_low lo_door lo_blind doubleback insidereach leadhand secondpass samedoor carrowboat flick duckunder emptyhand
   press finishit backoff downtolast latecut shieldarm buymoment sidebet outlast travellight lastofit braceforit twofronts asgood burnstraw oneofeach narrowground kickstool allholding tightenstraps strengthnumbers rollcall wellwornkit knowtools mastershand baggagetrain wornedge
   gatheryourself nameprice veteran playdead lo_nothing lo_forty notchedblock arnice fencrossing hourbehind shieldbearer pravelthree ononeknee cutrecover oncemore`);
+FINE.push(...l('fellit midwinterfire fasterthanfear shortestday stepinthesnow intothegap finishearly behindtheshield thinice snowedin ninedaysrations'));   // EXPANSION 3A
+// ==== EXPANSION 3C begin ====
+// The Old Things (design/cards/expansion-3c.js)
+{ const more = { company: ['hendrethdogs', 'roundfire'], hex: ['skalmmidwife', ''], oaths: ['', 'swornpsalter'], litany: ['', 'swornpsalter vowatrail'], rites: ['', 'droversalt nobodycrosses'], fear: ['', 'stonescry'], known: ['', 'samebook halfabeat'], many: ['', 'ateverycut'], health: ['', 'ormbrookfair'], burdens: ['', 'edranload'] };
+  for (const k in more) { THINGS[k].needs.push(...l(more[k][0]).filter(Boolean)); THINGS[k].more.push(...l(more[k][1]).filter(Boolean)); }
+  FINE.push(...l('swungfirst thrandpurse makeitquick elmboard wendnessdam nohalfmeasures shieldsdown letthemcome onethatcounts keepitwarm firstblood waitbell thirdtime changeplaces cutshield handtomouth dryround orrantruce notricks')); }
+// ==== EXPANSION 3C end ====
+// ==== EXPANSION 3B: The Unburied (design/cards/expansion-3b.js) begin ====
+{ const T = THINGS, add = (k, needs, more) => { if (needs) T[k].needs.push(...l(needs)); if (more) T[k].more.push(...l(more)); }, fear0 = T.fear.brings, hex0 = T.hex.brings;
+  T.fear.brings = K => fear0(K) || has(K, 'fearFlat'); T.hex.brings = K => hex0(K) || K.id === 'nothingstays' || K.id === 'tetheredgoat' || K.id === 'strawchild';
+  add('allies', 'burnwithrest workoftwo', 'onyourfeet'); add('company', 'fourtocarry sworetogether', 'pavisebearer carryhome'); add('litany', 'officedead goodasfirst', 'swornonbone singingboy burialparty'); add('oaths', null, 'sworetogether');
+  add('fear', 'headlessdrummer ninenights', 'untilhedrops'); add('hex', null, 'knowsyourhouse'); add('bleed', null, 'lookdown untilhedrops'); add('burdens', null, 'laysister gravegoods burialparty newgravedirt'); add('heavy', null, 'earthonlid digwithhands barrownight');
+  T.discard = { name: 'The discard pile', title: 'What Was Put Down', sign: 'card', fed: 5, line: 'Both make use of the cards in your discard pile.', brings: K => l('shallowgrave gravegoods barrownight sameplace nothingstays walksbehind officedead digwithhands earthonlid withinreach swornonbone carryhome').includes(K.id), needs: [], more: l('shallowgrave gravegoods barrownight earthonlid withinreach digwithhands sameplace walksbehind nothingstays') };
+  T.foul = { name: 'Foul cards', title: 'No Clean Way', sign: 'foul', fed: 4, line: 'Foul cards, and a card that gains from each of them.', brings: K => trait(K, 'foul'), needs: l('everyblade'), more: [] };
+  FINE.push('osmer', 'fifer', 'oldsoldiers', 'stillstanding'); }
+// ==== EXPANSION 3B end ====
 // two of these in one deck undo each other: one Foul card played breaks every Oath card
 const CLASH = [['oath', 'foul']];
+// ---- EXPANSION 3R begin: where the repaired cards stand now (design/cards/expansion-3r.js) ----
+{ const move = (id, from, to) => { if (from) { const [t, k] = from.split('.'), L = THINGS[t][k], i = L.indexOf(id); if (i >= 0) L.splice(i, 1); } if (to === 'fine') { if (!FINE.includes(id)) FINE.push(id); } else if (to) { const [t, k] = to.split('.'); if (!THINGS[t][k].includes(id)) THINGS[t][k].push(id); } };
+  move('secondeffort', 'heavy.needs', 'fine'); move('showofforce', null, 'heavy.more'); move('headsenthome', 'fear.needs', 'fear.more'); move('standsto', 'company.needs', 'company.more'); move('walkitdown', 'bleed.needs', 'bleed.more'); move('openhim', null, 'bleed.more');
+  move('hisback', 'open.needs', 'open.more'); move('layiton', null, 'hex.more'); move('nr_wasted', 'rites.needs', 'rites.more'); for (const id of l('savestrength nostepback nr_beck nr_whin nr_sky butcher leaddance unhurried')) move(id, null, 'fine'); }
+// ---- EXPANSION 3R end ----
 const api = { THINGS, FINE, CLASH };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KIN = api;
 })(typeof self !== 'undefined' ? self : this);

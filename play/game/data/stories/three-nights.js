@@ -14,7 +14,7 @@ const last = (goal, foe, name, per) => ({ goal, at: 'church', passage: DOOR, cho
   Object.assign({ say: 'Step aside' }, TAKEN),
 ] });
 module.exports = {
-  id: 'three-nights', kind: 'opening', later: 'return', hero: ['crone', 'penitent', 'stonekeeper'], title: 'Three nights', asks: 'Guard a dead woman’s coffin in a church for three nights.', art: 'ordeal-three-nights|the-long-night',
+  id: 'three-nights', kind: 'opening', later: 'return', hero: ['crone', 'penitent', 'stonekeeper', 'reliccarver'], title: 'Three nights', asks: 'Guard a dead woman’s coffin in a church for three nights.', art: 'ordeal-three-nights|the-long-night',
   cast: {
     church: { place: 'shrine', days: [4, 6] },
   },

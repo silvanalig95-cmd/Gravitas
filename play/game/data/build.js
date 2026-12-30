@@ -3,6 +3,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const C = require('../../../design/cards/cards.js'), FO = require('../../../design/cards/foes.js'), SH = require('./sheet.js'), PL = require('./places.js').PLACES, EV = require('./events.js');
+require('./x3b.js').add({ SH, EV });   // EXPANSION 3B (added line): the gear, followers and events of The Unburied
 
 // ---- what the first build holds ----
 // personal names a player may give a character (design/world/character-names.json); none if the file is missing
@@ -16,6 +17,11 @@ const OWN = { sworn: { trait: 'oathbound' }, sellsword: { trait: 'for-hire', mak
 HEROES.push('boundswalker'); OWN.boundswalker = { gear: 'marking-staff', make: { name: 'Marking Staff', slot: 'hand', tier: 1, price: 20, line: 'A notch for every parish he has walked.', text: 'Adds **The Marking Staff** to your deck' } };
 // the tenth: The Stone-Keeper, with The Stone Rite (design/cards/stone-rite.js)
 HEROES.push('stonekeeper'); OWN.stonekeeper = { gear: 'flint-knife', make: { name: 'Flint Knife', slot: 'hand', tier: 1, price: 20, line: 'Knapped, not forged. It has been sharpened away to half its length.', text: 'Adds **The Flint Knife** to your deck' } };
+// ==== EXPANSION 3C begin ====
+HEROES.push('drover'); OWN.drover = { trait: 'the-same-road', make: { name: 'The Same Road', kind: 'calling', line: 'He has walked it for longer than he can explain.', text: 'Adds **The Same Herd** to your deck' } };   // The Drover, with The Stone Rite and The Company (design/cards/expansion-3c.js)
+// ==== EXPANSION 3C end ====
+// EXPANSION 3B: the eleventh, The Relic-Carver (design/cards/expansion-3b.js)
+HEROES.push('reliccarver'); OWN.reliccarver = { gear: 'the-bone-box', make: { name: 'The Bone Box', slot: 'pack', tier: 1, price: 20, line: 'Knives, wax, and nine sheep bones.', text: 'Adds **One More Finger** to your deck' } };
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 
@@ -78,6 +84,12 @@ for (const f of ['boar', 'crows', 'icebound', 'fevered', 'sineater', 'kinsman', 
 for (const f of require('../../../design/cards/rivals.js').IDS) wantFoes.add(f);
 // THE WAYS (added line): the nine pursuers (design/cards/hunters.js), who come only after a deed of yours
 for (const f of require('../../../design/cards/hunters.js').IDS) wantFoes.add(f);
+for (const f of require('../../../design/cards/expansion-3a.js').IDS) wantFoes.add(f);   // EXPANSION 3A: The Long Winter, met through the pools of land.js
+// ==== EXPANSION 3C begin ====
+for (const f of require('../../../design/cards/expansion-3c.js').IDS) wantFoes.add(f);   // The Old Things: also where no place names them
+// ==== EXPANSION 3C end ====
+// EXPANSION 3B (added line): the eight enemies of The Unburied, met through the pools of land.js and the seats of make-world.js
+for (const f of require('../../../design/cards/expansion-3b.js').IDS) wantFoes.add(f);
 const foes = {};
 // placeholder pictures: enemies that are a crowd or a thing have no figure of their own yet, and most cards no picture
 const STAND_IN = { beggars: 'camp-follower', resurrection: 'plague-doctor', weepingsaint: 'abbess', plaguecart: 'plague-doctor', ashenhost: 'fallen-paladin', mirror: 'lantern-ghost', choirbelow: 'cult-hierophant', 'the-pack': 'hound-keeper', palerider: 'hollow-king', famine: 'drowned-man', hangedmen: 'barrow-wight', 'the-host': 'castellan' };
@@ -96,6 +108,12 @@ SEVERAL.push('crows', 'lampreys'); NOT_EARLY.push('ratking', 'hart', 'weirthing'
 // A boss is an enemy that holds some place's way out. One the catalogue calls a boss that holds none here is a gatekeeper.
 const holdsWayOut = new Set(Object.values(places).flatMap(p => p.wayout));
 for (const f of ['vigilbearer', 'flintthree', 'wallcaptain', 'ploughcaptain', 'chaincaptain']) holdsWayOut.add(f);   // of the third lot: lords with a seat of their own on the map (make-world.js, HAND.lords), who hold that land's way out
+holdsWayOut.add('ninthnight'); NOT_EARLY.push(...require('../../../design/cards/expansion-3a.js').IDS);   // EXPANSION 3A: none of the eight stands in a Quiet land
+// ==== EXPANSION 3C begin ====
+holdsWayOut.add('namelender'); NOT_EARLY.push('nightmill', 'namelender');   // The Old Things: a lord with a seat of his own (make-world.js), and two that are kept out of the Quiet lands
+// ==== EXPANSION 3C end ====
+holdsWayOut.add('barrowsteward');   // EXPANSION 3B (added line): a lord with a seat of its own
+NOT_EARLY.push('unabsolved', 'shroudweaver', 'twiceburied', 'emptychoir');   // EXPANSION 3B (added line): kept out of the Quiet lands
 for (const [id, f] of Object.entries(foes)) { const more = {}; if (f.band || SEVERAL.includes(id)) more.plural = true; if (LATE_ONLY.includes(id)) more.lateOnly = true; if (NOT_EARLY.includes(id)) more.notEarly = true; if (f.role === 'boss' && !holdsWayOut.has(id)) more.role = 'gatekeeper'; if (Object.keys(more).length) foes[id] = Object.assign({}, f, more); }
 // the plan of every enemy, written by hand (design/cards/foe-scripts.js), and what its attacks deal more or less, set by design/cards/tune-foes.js
 const SC = require('../../../design/cards/foe-scripts.js'), HITS = require('../../../design/cards/foe-hits.json');
@@ -121,6 +139,7 @@ if (waiting) notes.push(`${waiting} cards of these schools wait on rules and are
 for (const k of Object.values(HC.CARDS)) put(k);                                             // THE HAND (added line): loads, ties, and the Burden of a broken tie
 for (const k of Object.values(require('../../../design/cards/hunters.js').CARDS)) put(k);      // THE WAYS (added line): the Burden of a forced march
 for (const k of Object.values(X3O.CARDS)) put(k);   // EXPANSION 3O (added line): the cards that an end of a story gives
+for (const k of Object.values(require('../../../design/cards/expansion-3b.js').CARDS)) put(k);  // EXPANSION 3B (added line): the Burden and the gift that only a fight hands out
 for (const k of Object.values(SH.CARDS)) put(k);                                             // what gear, followers and traits bring
 for (const h of HEROES) { const k = OWN[h].follower ? SH.CARDS[followers[OWN[h].follower].card] : C.CARDS[C.ORIGINS[h].own]; if (!k || k.wants) broken.push(`${h}: own card ${C.ORIGINS[h].own} does not run.`); else put(Object.assign({}, k, { school: 'bound', bound: true })); for (const id of heroes[h].deck) { const d = all(id); if (!d) broken.push(`${h}: no card "${id}".`); else put(d); } }
 for (const k of Object.values(FO.cards || {})) if (!k.wants) put(k);                           // enemy cards, signatures and trophies

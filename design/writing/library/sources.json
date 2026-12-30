@@ -1565,5 +1565,14 @@
 "url": "https://www.gutenberg.org/ebooks/50778",
 "text": "https://gutenberg.pglaf.org/cache/epub/50778/pg50778.txt",
 "rights": "Public domain in the USA (Project Gutenberg)"
+},
+{
+"id": "2048",
+"short": "Irving",
+"title": "The Sketch-Book of Geoffrey Crayon",
+"by": "Irving, Washington, 1783-1859",
+"url": "https://www.gutenberg.org/ebooks/2048",
+"text": "https://gutenberg.pglaf.org/cache/epub/2048/pg2048.txt",
+"rights": "Public domain in the USA (Project Gutenberg)"
 }
 ]

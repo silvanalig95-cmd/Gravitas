@@ -12,14 +12,14 @@
 'use strict';
 const { SOURCES } = require('./voices-sources.js');
 const LINES = [], from = src => (use, text, original, at) => LINES.push({ text, original: original || text, source: src, at: at || null, use });
-const grettir = from('grettir'), njal = from('njal'), gisli = from('gisli'), egil = from('egil'), volsungs = from('volsungs'), edda = from('edda'), malfi = from('malfi'), plague = from('plague'), ballads = from('ballads'), malory = from('malory'), grimm = from('grimm'),
+const canterbury = from('canterbury'), rip = from('rip'), grettir = from('grettir'), njal = from('njal'), gisli = from('gisli'), egil = from('egil'), volsungs = from('volsungs'), edda = from('edda'), malfi = from('malfi'), plague = from('plague'), ballads = from('ballads'), malory = from('malory'), grimm = from('grimm'),
   amber = from('amber'), berry = from('berry'), everyman = from('everyman'), faustus = from('faustus'), graal = from('graal'), hunting = from('hunting'), jocelin = from('jocelin'), kings = from('kings'), monk = from('monk'), norse = from('norse'), proverbs = from('proverbs'), riders = from('riders'), russian = from('russian'), simplic = from('simplic'), spanish = from('spanish'), timon = from('timon'), trials = from('trials'), warkind = from('warkind'), whitedevil = from('whitedevil'), worm = from('worm'),
   gudrun = from('gudrun'), mabin = from('mabin'), macbeth = from('macbeth'), mariner = from('mariner'), orkney = from('orkney'), richard = from('richard'), tambur = from('tambur'), gawain = from('gawain');
 const bible = (at, use, text, original) => LINES.push({ text, original: original || text, source: 'bible', at, use });
 
 // ================================================================ The Saga of Grettir the Strong ================================================================
 grettir('to.halberdiers sworn sergeant; to.levy sellsword; to.men-at-arms sellsword', 'They use broad spears these days.', 'They use broad spear-blades nowadays.');
-grettir('blow executioner; low f:greysister f:confessor f:h-tervesse', 'I do not think you will suffer long with this wound.', 'I do not think that you will suffer very long with this wound.');
+grettir('blow executioner; low f:greysister f:confessor f:h-tervesse reliccarver', 'I do not think you will suffer long with this wound.', 'I do not think that you will suffer very long with this wound.');
 grettir('start f:duellist f:champion f:pitfighter', 'I want to fight with you.');
 grettir('dead sergeant boundswalker; uncanny sellsword', 'I am not afraid of ghosts. It will be less dull.', 'I am not afraid of ghosts. It will be the less dull.');
 grettir('start sergeant; uncanny sergeant; road.city sergeant', 'I want my food and no foolery.');
@@ -35,12 +35,12 @@ grettir('wins executioner', 'Impetuosity always leads to evil.');
 grettir('start sergeant; start f:bailiffs f:thieftaker', 'You had better choose quickly, one thing or the other.', 'You had better choose quickly: either one thing or the other.');
 grettir('answer sergeant sworn huntsman; retort executioner', 'That will be seen when it is tried.');
 grettir('hurt boundswalker; dies *living', 'No man shapes his own fortune.', 'is the saying that no man shapes his own fortune.');
-grettir('again sellsword; again *living; hunted executioner; again f:sergeant', 'We did not get on with our bargain.');
+grettir('again sellsword reliccarver; again *living; hunted executioner reliccarver; again f:sergeant', 'We did not get on with our bargain.');
 grettir('again sworn sergeant boundswalker; known f:@known', 'You want to begin again, provoking me to attack you.', 'You want to begin again provoking me to attack you,');
 grettir('road.lands.battlefield deserter; road.lands.garrison deserter', 'I am not going there of my own free will.');
 grettir('yield sellsword boundswalker', 'You must have your way now.');
 grettir('lord crone sergeant; to.palesaint stonekeeper', 'The over-praised are the worst deceivers.', 'True is the ancient saying: The over-praised are the worst deceivers.');
-grettir('answer boundswalker executioner; road.trader boundswalker', 'One man’s tale is but half a tale.', 'But One man\'s tale is but half a tale.');
+grettir('answer boundswalker executioner reliccarver; road.trader boundswalker', 'One man’s tale is but half a tale.', 'But One man\'s tale is but half a tale.');
 grettir('lord sellsword huntsman; gate sellsword', '{he} He seems to think something of himself.', 'Well, he seems to think something of himself,');
 grettir('fled huntsman', '{he} This day I will follow his steps to the end.', 'This day I will follow his steps to the end.');
 grettir('fled sergeant executioner', '{he} I mean to catch him.', 'But I mean to catch him.');
@@ -48,7 +48,7 @@ grettir('start sellsword; to.ferryman sellsword; to.tollmen sellsword; to.taxfar
 grettir('wins sellsword', 'It seems to most people that I get what I want.', 'And yet it seems to most people that I get what I want.');
 grettir('answer sellsword; to.tollmen sergeant boundswalker; to.footpad all; to.cutpurses all', 'Why should I give you what belongs to me?');
 grettir('to.taxfarmer sellsword sergeant; to.creditor sellsword', 'I am not going to give my property away for nothing.');
-grettir('start deserter huntsman; letgo boundswalker crone; breaks *living', 'Let us each go our own way.');
+grettir('start deserter huntsman; letgo boundswalker crone drover; breaks *living drover', 'Let us each go our own way.');
 grettir('answer sergeant; start f:@gates; known f:@known', 'We shall not part as quickly as that.', 'We shall not part so quickly as that,');
 grettir('gate sellsword; to.footpad sellsword; to.taxfarmer deserter', 'Go your own way. You will get nothing from me.', 'Go your own way, … you will get nothing from me as long as I am able to hold it.');
 grettir('answer sworn; start f:@gates', 'That shall now be tried.', 'That shall now be tried,');
@@ -97,7 +97,7 @@ grettir('to.drunkknight sworn executioner', 'You seem to be in high spirits.', '
 grettir('to.wychelm huntsman stonekeeper', 'An ill tree, and ill sent.', 'An ill tree and ill sent.');
 grettir('dies boundswalker', 'He who meant me evil has prevailed.', 'He who meant me evil has prevailed; it will not end with this.');
 grettir('blow sergeant; low f:sergeant f:duellist', 'A third mistake will be the death of you.', 'A third mistake will be the death of you and of us all.');
-grettir('burden sworn sergeant; hurt f:finder; uncanny sworn sergeant', 'There is witchcraft in it.', 'This illness of mine is not for nothing; there is witchcraft in it.');
+grettir('burden sworn sergeant; hurt f:finder; uncanny sworn sergeant reliccarver', 'There is witchcraft in it.', 'This illness of mine is not for nothing; there is witchcraft in it.');
 grettir('yield stonekeeper; dies penitent', 'It will be all the same in the end.', 'It will be all the same in the end,');
 grettir('road.camp sergeant; road.hunger sergeant', 'Now we must be on the watch.', 'Now we must be on the watch;');
 grettir('road.joins sergeant', 'If you betray us, your end will be a short one.', 'If you betray us your end will be a short one.');
@@ -119,7 +119,7 @@ grettir('to.flagellants executioner sellsword', 'What have you done, that they s
 grettir('road.joins sellsword', 'I think you are worth paying for.', 'I think you are more worth paying for than he is.');
 grettir('start f:wallcaptain f:@grave f:creditor', 'What are you coming here for with all this uproar?');
 grettir('start f:the-host f:h-household', 'Are there robbers after you?');
-grettir('answer huntsman; to.mute sellsword huntsman; retort huntsman', 'No man is a fool if he keeps silence.', 'No man is a fool if he keeps silence,');
+grettir('answer huntsman; to.mute sellsword huntsman; retort huntsman reliccarver', 'No man is a fool if he keeps silence.', 'No man is a fool if he keeps silence,');
 grettir('start f:leper f:madhermit f:fevered f:wildman; low huntsman', 'Leave me in peace and do not push me about.', 'Only leave me in peace and do not push me about.');
 grettir('road.crossing crone', 'If you drop me, it shall be your worst journey ever.', 'If you drop me here, … it shall be the worst journey that you ever made.');
 grettir('start crone; start f:flayedprior f:reeves-champion f:thresher', 'It would only be right that you should have a good beating.', 'It would only be right that you should have a good beating,');
@@ -133,7 +133,7 @@ grettir('answer boundswalker', 'Everyone is master of his own words.', 'Every on
 grettir('start f:the-host', 'Come home with me. I will give you what entertainment I can.', 'If you will come home with me I will give you what entertainment I can.');
 grettir('start f:the-host f:wallcaptain f:r-pravel f:palesaint', 'We have had little company till now.', 'It is fortunate for us, for we have had little company till now.');
 grettir('to.reavers sworn sergeant', 'They are not decent men, but arrant robbers.', 'I don\'t call them bondis, nor are they decent men, but arrant robbers and malefactors.');
-grettir('retort executioner; answer stonekeeper', 'You will have plenty of time for that.');
+grettir('retort executioner drover; answer stonekeeper', 'You will have plenty of time for that.');
 grettir('start f:the-host f:drunkknight f:h-household f:r-lamidor', 'You had better sit down at the table and have some drink.', 'I think now you had better sit down at the table and have some drink.');
 grettir('road.kept sworn executioner', 'I do not expect any reward for my services at present.', 'I don\'t expect any reward for my services at present.');
 grettir('start f:duellist f:jarl f:tourney f:reavers', 'Here is rather good sport to be had.');
@@ -145,11 +145,11 @@ grettir('wins deserter; road.kept penitent boundswalker', 'It has ended well.', 
 grettir('start f:confessor f:h-tervesse; road.known crone sellsword', 'Let us sit down, and you shall tell me everything.', 'Let us sit down and you shall tell me everything.');
 grettir('start f:tourney f:champion; to.tourney sellsword huntsman', 'Now we shall see how the game will go.', 'Now we shall see, … how the game will go with me and my namesake.');
 grettir('hurt f:drunkknight f:madhermit', 'Who has been playing tricks on me?');
-grettir('uncanny executioner; hurt sergeant; answer executioner; burden executioner', 'Things of that sort do not trouble me much.', 'Things of that sort do not trouble me much,');
+grettir('uncanny executioner drover; hurt sergeant; answer executioner drover; burden executioner', 'Things of that sort do not trouble me much.', 'Things of that sort do not trouble me much,');
 grettir('start deserter; gate deserter', 'There is no need to suppose that I will run away.', 'There is no need to suppose that Grettir will run away from his cloak.');
 grettir('retort sergeant huntsman deserter', 'I suppose you think that your taunts hurt me.');
 grettir('great sergeant sellsword huntsman; hurt f:jarl f:men-at-arms f:captain', 'I never saw iron bite like that.', 'I never saw iron bite like that in your hands.');
-grettir('rival sworn sergeant boundswalker; again sworn; known f:@known', 'Now we can continue our former quarrel.', 'It is well that we meet here, for now we can continue our former quarrel.');
+grettir('rival sworn sergeant boundswalker; again sworn drover; known f:@known', 'Now we can continue our former quarrel.', 'It is well that we meet here, for now we can continue our former quarrel.');
 grettir('start f:duellist f:jarl f:r-faucane', 'I should like to try which of us is the better man.');
 grettir('road.hundred deserter sergeant; road.low sergeant', 'I bear the marks of it.', 'I bear the marks of it,');
 grettir('start f:@gates f:charcoal-burner f:poacher', 'What do you want here?', 'But what do you want here?');
@@ -182,7 +182,7 @@ grettir('road.lands.mine sergeant sellsword deserter', 'That is wretched work, o
 grettir('road.hundred stonekeeper; road.trainer stonekeeper', 'He knows most who has tried most.', 'He knoweth most who most hath tried.');
 grettir('road.lost deserter; low deserter', 'But what am I to do now?');
 grettir('blow crone; low f:sergeant f:flayedprior', 'You are fit for nothing at all.', 'You are fit for nothing at all,');
-grettir('road.city crone; lord crone', 'Many seem wise who are lacking in wit.');
+grettir('road.city crone; lord crone drover', 'Many seem wise who are lacking in wit.');
 grettir('wins sellsword; road.gear deserter; road.card deserter', 'The likely may happen. Also the unlikely.', 'The likely may happen--also the unlikely,');
 grettir('start executioner; low f:@lords', 'Now there shall be an end to it.', 'Now there shall be an end to it,');
 grettir('start sellsword deserter; road.lands.fallen-hall sellsword; road.crossing boundswalker', 'That does not look very promising.', 'That does not look very promising, kinsman!');
@@ -225,7 +225,7 @@ njal('start sworn sergeant; start f:@gates', 'His hands are clean who warns anot
 njal('to.beggars crone sergeant; to.cutpurses crone; to.levy crone; to.reavers crone', 'They think themselves men at any rate.', 'they think themselves men at any rate.');
 njal('to.men-at-arms sergeant; to.halberdiers sergeant; to.levy sergeant', 'Tall men, but as yet they are all untried.', 'Tall men they are in growth, … but as yet they are all untried;');
 njal('to.men-at-arms sellsword; to.levy deserter; to.cult-acolytes huntsman', 'They must be bent on some great deed.', 'They must be bent on some great deed,');
-njal('hurt crone boundswalker; retort executioner', 'What good was there in doing that?');
+njal('hurt crone boundswalker; retort executioner reliccarver', 'What good was there in doing that?');
 njal('start f:tourney; lord sworn', 'I seek such as you in a fight.', 'Such as these I seek in fight;');
 njal('to.footpad sworn; to.reavers deserter; to.cutpurses sworn', 'I will have no hand in any robbery.', 'I will have no hand in any robbery,');
 njal('to.relic-thief sellsword deserter; to.thieftaker sellsword deserter executioner', 'I have been bad, but never have I been a thief.', 'Bad have I been, … but never have I been a thief.');
@@ -243,8 +243,8 @@ njal('low sworn sergeant', 'They shall not have that to jeer about.', 'They shal
 njal('hurt sellsword huntsman executioner', 'I pay for being bare of my shield.');
 njal('blow executioner; wins sergeant', 'You need not look at it. The leg is off.', 'Thou needest not to look at it, … \'tis even as thou seest, the leg is off.');
 njal('breaks f:levy f:reavers f:tollmen f:beggars', 'Let us fly now. We are not dealing with men.', 'Let us fly now. … We have not to do with men!');
-njal('answer sellsword sergeant; retort deserter sellsword huntsman', 'Threatened men live long.');
-njal('answer sergeant; retort boundswalker', 'Easier said than done.', 'Easier said than done,');
+njal('answer sellsword sergeant; retort deserter sellsword huntsman drover', 'Threatened men live long.');
+njal('answer sergeant; retort boundswalker reliccarver', 'Easier said than done.', 'Easier said than done,');
 njal('dies stonekeeper; low stonekeeper; road.fever stonekeeper', 'Death will come to me when it will come.', 'Death will come to me when it will come,');
 njal('road.war sworn', 'They have broken the peace, not we.', 'They have broken the peace, not we,');
 njal('to.cult-acolytes sellsword deserter; to.levy sellsword; to.hangedmen deserter', 'What can these men want?');
@@ -318,7 +318,7 @@ gisli('blow crone', 'Take that, I say, and shame and blame go with it.');
 gisli('to.kinsman crone stonekeeper; to.h-household crone; road.leaves crone', 'There are no foes like those of one’s own house.', 'There are no foes like those of one\'s own house.');
 gisli('start sergeant; low sergeant sworn; hunted deserter', 'Come on like men. I am not going any farther away.', 'Come on like men, … for I am not going to fare farther away.');
 gisli('to.fingerkeeper all; to.tourney sergeant; to.taxfarmer huntsman', 'Come and take them, then.', 'Come and take them then like a man,');
-gisli('great sworn', 'Such a deed would long be borne in mind.', 'Such a deed of derring-do would long be borne in mind.');
+gisli('great sworn drover', 'Such a deed would long be borne in mind.', 'Such a deed of derring-do would long be borne in mind.');
 gisli('to.h-uthe all; to.grave-bride penitent; dead crone executioner', 'Why is your hand so cold?', 'Why is thy hand so cold, Thorgrim?');
 
 // ================================================================ Egil’s Saga ================================================================
@@ -352,7 +352,7 @@ edda('pick boundswalker; road.first boundswalker', 'He who wanders wide must hav
 edda('hurt f:drunkknight; dies f:drunkknight; breaks f:drunkknight', 'I was drunk. I was dead drunk.', 'Drunk I was, I was dead-drunk,');
 edda('road.rest sworn', 'Do not shun the mead, but drink in measure.', 'Shun not the mead, but drink in measure;');
 edda('road.camp crone', 'The witless man is awake all night, thinking of many things.');
-edda('rival sworn boundswalker; road.lands.old-road sworn', 'Crooked and far is the road to a foe.', 'Crooked and far is the road to a foe,');
+edda('rival sworn boundswalker drover; road.lands.old-road sworn; hunted drover', 'Crooked and far is the road to a foe.', 'Crooked and far is the road to a foe,');
 edda('road.known boundswalker sworn', 'Wide and straight is the way to a friend.', 'But wide and straight is the way to a friend,');
 edda('road.rest sellsword', 'Love becomes loathing if one sits long at another’s hearth.', 'Love becomes loathing if long one sits By the hearth in another\'s home.');
 edda('road.village sworn sergeant deserter', 'Better a house, though it is only a hut.', 'Better a house, though a hut it be,');
@@ -360,7 +360,7 @@ edda('road.village boundswalker sellsword', 'A pair of goats and a patched-up ro
 edda('road.smith huntsman', 'You never know when the need for a spear shall arise.', 'For never he knows when the need for a spear Shall arise on the distant road.');
 edda('road.coin crone boundswalker', 'Often he saves for a foe what he plans for a friend.', 'Oft he saves for a foe what he plans for a friend,');
 edda('road.joins boundswalker penitent; road.back sellsword', 'I felt rich when I found a comrade.', 'Rich did I feel when a comrade I found,');
-edda('to.men-at-arms crone; to.levy huntsman; lord huntsman', 'They seemed heroes when they had clothes.', 'Heroes they seemed when clothes they had,');
+edda('to.men-at-arms crone; to.levy huntsman; lord huntsman reliccarver', 'They seemed heroes when they had clothes.', 'Heroes they seemed when clothes they had,');
 edda('low f:captain f:@known', 'Why should your life be long?', 'Why should his life be long?');
 edda('road.joins sergeant huntsman', 'With half a loaf and half a cup I made a friend.', 'With half a loaf and a half-filled cup A friend full fast I made.');
 edda('road.city stonekeeper; road.war stonekeeper', 'Small are the minds of men.', 'And small are the minds of men;');
@@ -371,10 +371,10 @@ edda('road.city sergeant deserter; to.h-cynewulf sergeant', 'Let no one be asham
 edda('to.confessor crone sellsword; road.camp boundswalker; road.trainer huntsman', 'Tell one man your thoughts, but beware of two.', 'Tell one thy thoughts, but beware of two,—');
 edda('road.rest sellsword deserter; road.hundred sellsword', 'The beer was all drunk, or not yet brewed.', 'The beer was all drunk, or not yet brewed;');
 edda('road.camp stonekeeper', 'Fire is the fairest gift for men, and to see the sun.', 'Fire for men is the fairest gift, And power to see the sun;');
-edda('dead sergeant crone; to.plaguecart sergeant; road.lands.battlefield crone', 'No good can come of a corpse.');
-edda('letgo deserter; fled deserter; yield deserter', 'It is better to live than to lie a corpse.', 'It is better to live than to lie a corpse,');
+edda('dead sergeant crone drover; to.plaguecart sergeant; road.lands.battlefield crone', 'No good can come of a corpse.');
+edda('letgo deserter; fled deserter; yield deserter reliccarver', 'It is better to live than to lie a corpse.', 'It is better to live than to lie a corpse,');
 edda('retort executioner; answer executioner', 'The tongue slays the head.', 'Two make a battle, the tongue slays the head;');
-edda('start huntsman sergeant; gate huntsman; road.trader sergeant', 'In every fur coat I look for a fist.', 'In each furry coat a fist I look for.');
+edda('start huntsman sergeant; gate huntsman reliccarver; road.trader sergeant', 'In every fur coat I look for a fist.', 'In each furry coat a fist I look for.');
 edda('road.lands.heath huntsman; road.camp huntsman', 'The weather changes often in a week, and more in a month.', 'Full oft does the weather change in a week, And more in a month\'s time.');
 edda('road.coin sellsword stonekeeper', 'Wealth is as swift as a winking eye.', 'Wealth is as swift as a winking eye,');
 edda('wins stonekeeper; road.lost stonekeeper; wins f:wight', 'Cattle die, and kinsmen die, and so do you.', 'Cattle die, and kinsmen die, And so one dies one\'s self;');
@@ -811,7 +811,7 @@ proverbs('blow f:icebound; road.lands.ice-road stonekeeper; blocked stonekeeper;
 proverbs('blow f:ferryman f:@gates; blocked boundswalker; low f:drowned', 'You strive against the stream.', 'Ye strive against the stream.');
 proverbs('to.deacon crone stonekeeper; to.confessor sergeant; to.falsepilgrim crone executioner; to.canonsman all', 'You have a face to God, and another to the devil.', 'Ye have a face to God, and another to the Devil.');
 proverbs('to.preacher sergeant penitent; to.finder huntsman; to.flagellants crone', 'You would do little for God if the devil were dead.', 'Ye would doe little for God, and the Devil were dead.');
-proverbs('blocked executioner stonekeeper; start stonekeeper', 'Fool’s haste is no speed.', 'Fool hast is no speed.');
+proverbs('blocked executioner stonekeeper drover; start stonekeeper', 'Fool’s haste is no speed.', 'Fool hast is no speed.');
 proverbs('wins sworn penitent; low f:trialchampion', 'He that slays shall be slain.', 'He that slayes, shall be slain.');
 proverbs('road.war boundswalker huntsman', 'Do not put your hand between the bark and the tree.', 'Put not your hand betwixt the rind and the Tree.');
 proverbs('road.lands.mine deserter; road.rest deserter; road.lands.catacomb deserter; low deserter', 'She is a sorry mouse that has but one hole.', 'She is a sairy mouse, that hes but one Hole.');
@@ -825,7 +825,7 @@ proverbs('road.lordfell crone executioner sellsword', 'Death at one door, and th
 proverbs('to.hedgeknight huntsman sergeant sellsword; to.drunkknight sellsword; to.lastlord sellsword', 'Where stands your great horse?', 'Quhair stands your great horse?');
 proverbs('road.lands.ice-road sworn penitent; road.lands.heath sworn', 'God sends men cold according to their clothes.', 'God sends men cold, as they have clothes to.');
 proverbs('road.coin sworn crone; road.lands.market-town sworn', 'If I may not keep geese, I shall keep goslings.', 'If I may not keep geese, I shall keep gesline.');
-proverbs('burden crone boundswalker sellsword; road.burden crone boundswalker', 'I know where my own shoe pinches me.', 'I wat where my own shoe binds me.');
+proverbs('burden crone boundswalker sellsword drover; road.burden crone boundswalker', 'I know where my own shoe pinches me.', 'I wat where my own shoe binds me.');
 proverbs('road.gear crone; to.tollmen huntsman; road.unkept crone', 'Never give the wolf the sheep to keep.', 'Give never the Wolf the Wedder to keep.');
 proverbs('road.lost crone; road.lands.battlefield stonekeeper crone', 'The lamb’s skin comes to market as soon as the old sheep’s.', 'As soon comes the Lamb-skin to the market as the old Sheeps.');
 proverbs('low penitent boundswalker; road.low penitent boundswalker', 'He that endures, overcomes.', 'He that tholes, overcomes.');
@@ -836,7 +836,7 @@ proverbs('retort sellsword stonekeeper; road.town stonekeeper; to.confessor cron
 proverbs('road.crossing deserter boundswalker; to.falsepilgrim deserter; road.lands.pilgrim-road deserter', 'Many a man asks the way he knows full well.', 'Many man speirs the gate he kens full well.');
 proverbs('road.trader executioner stonekeeper; road.lands.market-town sellsword crone', 'You cannot make a silk purse of a sow’s ear.', 'Ye cannot make a silk purse of a sows lug.');
 proverbs('road.smith sergeant crone boundswalker', 'He is not the best wright that hews the most chips.', 'He is not the best Wright that hews the maniest speals.');
-proverbs('to.thieftaker penitent; road.trader executioner; dies f:cutpurses', 'There is no thief without a receiver.', 'There is na thief without a Resetter.');
+proverbs('to.thieftaker penitent; road.trader executioner; dies f:cutpurses reliccarver', 'There is no thief without a receiver.', 'There is na thief without a Resetter.');
 proverbs('road.joins stonekeeper boundswalker; road.known stonekeeper', 'He that is welcome fares well.');
 proverbs('fled sergeant boundswalker; road.leaves huntsman', 'He that will not when he may, shall not when he would.', 'He that will not when he may, shalt not when he wald.');
 
@@ -852,8 +852,8 @@ russian('low f:changeling f:nightmother; start f:nightmother; hurt f:nightmother
 russian('low f:icebound; blow f:icebound; start f:icebound', 'Are you warm, my darling?', 'Art thou warm, my darling?');
 russian('low f:icebound; wins f:icebound; to.icebound sellsword crone', 'Do you know, you have turned quite blue!', 'Do you know, you\'ve turned quite blue!');
 russian('uncanny crone sergeant; answer sergeant crone; to.nightmother all', 'You won’t frighten me in a hurry.', 'You won\'t frighten me in a hurry.');
-russian('yield deserter penitent; road.burden penitent; low penitent', 'It is fated I must, it seems.', 'It\'s fated I must, it seems!');
-russian('fled sellsword sergeant; hunted sellsword; low f:@known', 'There’s no use in wearing out your legs.', 'there\'s no use in wearing out your legs.');
+russian('yield deserter penitent drover; road.burden penitent; low penitent', 'It is fated I must, it seems.', 'It\'s fated I must, it seems!');
+russian('fled sellsword sergeant drover; hunted sellsword drover; low f:@known', 'There’s no use in wearing out your legs.', 'there\'s no use in wearing out your legs.');
 russian('yield crone huntsman; breaks *living; road.lands.fallen-hall deserter', 'It is time for me to go home.', 'It\'s time for me to go home,');
 russian('blocked sworn stonekeeper; start f:jarl f:champion', 'Now then, how strong do you feel?');
 russian('road.lands.mine sellsword; road.cache crone; to.barrowking crone; to.wight sellsword', 'You buried pots of money, but you could not hide them.', 'Pots of money didst thou bury but thou couldst not hide them.');
@@ -891,7 +891,7 @@ norse('hurt f:madhermit f:fevered; road.fever sergeant', 'I’m not quite right 
 norse('road.lands.mine crone; to.finder deserter; road.lands.market-town crone', 'Old women fetch a fine price at market today.', 'Old women fetch a fine price at market to-day.');
 
 // ================================================================ Webster, Shakespeare, Kyd, Marlowe, the old plays ================================================================
-whitedevil('hunted deserter penitent sellsword', 'Must I be hunted out?');
+whitedevil('hunted deserter penitent sellsword reliccarver', 'Must I be hunted out?');
 whitedevil('to.men-at-arms penitent boundswalker; to.lostsoldier sellsword huntsman; to.captain penitent; to.sergeant sergeant penitent', 'I have been a soldier too.');
 whitedevil('to.lostsoldier crone; to.captain crone; to.drunkknight huntsman', 'Oh, that I had seen some of your iron days!', 'Oh, that I had seen Some of your iron days!');
 whitedevil('hurt deserter sworn; hurt f:duellist', 'I am not wounded.');
@@ -917,11 +917,11 @@ whitedevil('road.lands.ferry boundswalker; road.war sellsword boundswalker; hunt
 whitedevil('hurt f:@gates; hurt f:@known', 'Search my wound deeper.', 'Search my wound deeper;');
 whitedevil('start f:trialchampion f:captain; to.bailiffs sergeant', 'By what authority have you committed this massacre?', 'By what authority have you committed This massacre?');
 timon('retort sworn sellsword crone; low f:taxfarmer; answer sellsword', 'You are too bad to curse.', 'Thou art too bad to curse.');
-timon('answer huntsman boundswalker; start f:madhermit f:wildman; retort huntsman', 'I had rather be alone.');
+timon('answer huntsman boundswalker; start f:madhermit f:wildman; retort huntsman drover', 'I had rather be alone.');
 timon('blow sergeant crone; answer sergeant crone', 'Away, dog, or I’ll kick you from here.', 'Away, unpeaceable dog, or I’ll spurn thee hence.');
 timon('to.beggars sellsword; start f:reavers; to.mirror sellsword', 'I’ll teach you thievery.', 'I’ll example you with thievery.');
 timon('to.creditor sergeant; to.taxfarmer sergeant boundswalker; road.trader boundswalker crone', 'You came for gold, you slaves.', 'You came for gold, ye slaves.');
-timon('blocked sellsword executioner; low f:@lords', 'You breathe in vain.');
+timon('blocked sellsword executioner reliccarver; low f:@lords', 'You breathe in vain.');
 timon('road.town sworn; road.leaves boundswalker; road.city huntsman', 'I have forgotten all men.', 'I have forgot all men.');
 timon('to.canonsman sellsword crone; to.deacon huntsman; to.lastlord sergeant', 'Rich men sin, and I eat roots.', 'Rich men sin, and I eat root.');
 timon('start f:choirbelow f:fenlights; hunted stonekeeper; dies boundswalker', 'Why, I was writing my epitaph.', 'Why, I was writing of my epitaph;');
@@ -953,10 +953,10 @@ worm('dies f:@gates; dies f:@known', 'Kill me then, and let me go.');
 riders('start f:r-lamidor f:mirror; low f:mirror; answer boundswalker', 'Yes, I have a thousand tongues, and nine and ninety-nine lie.', 'Yes, I have a thousand tongues, And nine and ninety-nine lie.');
 riders('road.lost boundswalker; road.lands.battlefield sworn; dies boundswalker', 'And ultimately he died thus, alone.', 'And ultimately he died thus, alone;');
 riders('road.leaves boundswalker; road.lands.heath boundswalker; hunted boundswalker', 'I saw a man pursuing the horizon.', 'I saw a man pursuing the horizon;');
-riders('retort boundswalker penitent; to.deacon boundswalker', 'You say you are holy.');
+riders('retort boundswalker penitent reliccarver; to.deacon boundswalker', 'You say you are holy.');
 riders('dies f:mirror f:changeling; low f:mirror; to.mirror stonekeeper', 'This one is a devil, and this one is me.', 'Now this one is a devil, "And this one is me.');
 riders('to.palesaint all; road.shrine executioner', 'It is not fine for gods to menace fools.', 'And it is not fine for gods to menace fools.');
-warkind('road.crossing boundswalker; road.unkept boundswalker; fled boundswalker; letgo boundswalker', 'Doubtless there are other roads.', '"Doubtless there are other roads.');
+warkind('road.crossing boundswalker; road.unkept boundswalker; fled boundswalker reliccarver; letgo boundswalker reliccarver', 'Doubtless there are other roads.', '"Doubtless there are other roads.');
 warkind('road.shrine sergeant deserter; road.lands.battlefield penitent; to.palesaint crone', 'Is this God? Where, then, is hell?', 'Is this God? Where, then is hell?');
 
 // ================================================================ Chronicles, the hangman, the hunting book, and others ================================================================
@@ -1028,7 +1028,7 @@ mariner('start f:hangedmen f:drowned f:the-host', '*They groaned, they stirred, 
 mariner('hurt f:icebell; hurt f:icebound; hurt f:knocker', '*It cracked and growled, and roared and howled.*', 'It cracked and growled, and roared and howled,');
 mariner('great crone; start f:preacher f:cult-hierophant; road.town crone', 'I have strange power of speech.', 'I have strange power of speech;');
 mariner('road.lands.ferry crone executioner sworn; to.ferryman crone', 'The devil knows how to row.', 'The Devil knows how to row.');
-mariner('breaks f:palesaint; road.shrine deserter; road.kept penitent', 'The self same moment I could pray.', 'The self same moment I could pray;');
+mariner('breaks f:palesaint reliccarver; road.shrine deserter; road.kept penitent', 'The self same moment I could pray.', 'The self same moment I could pray;');
 russian('dies *uncanny; dies f:choirbelow f:nightmother', '*The fiend disappears howling.*', 'The fiend disappears howling, and leaves his arm behind.');
 russian('dies *uncanny *dead', '*Suddenly the cocks began to crow.*', 'Suddenly the cocks began to crow.');
 russian('breaks *beast', '*It howled, squealed, yelped, and fled away.*', 'The witch howled, squealed, yelped like a dog, and fled away.');
@@ -1039,12 +1039,12 @@ hunting('blow f:stonebull f:boar f:hart', '*He has great strength in the head an
 hunting('wins *beast; start f:ratking f:lampreys f:crows', '*He lives on all vermin and all carrion.*', 'He liveth on all vermin and all carrion and on foul worms.');
 hunting('breaks *beast; hurt f:hart', '*He runs wondrous fast.*', 'He runneth wondrous fast,');
 orkney('again *living', 'Now I have to pay for having given you quarter.', 'but now I have to pay for having given you quarter;');
-orkney('again *living; known f:@known; rival boundswalker', 'It was in your power to have killed me like the others.', 'it was in your power to have killed me like the others.');
+orkney('again *living; known f:@known; rival boundswalker reliccarver', 'It was in your power to have killed me like the others.', 'it was in your power to have killed me like the others.');
 orkney('rival crone; hunted crone; letgo deserter', 'I have not the heart to kill you.');
 orkney('road.camp boundswalker crone; road.rest sergeant; road.hundred crone', 'We shall be old enough when these fires are burnt out.', 'We shall be old enough when these fires are burnt out,');
 orkney('rival executioner sergeant; hurt f:@known; retort sworn', 'You sometimes speak differently from what you think.', 'It is said that you sometimes speak differently from what you think.');
 orkney('road.unkept sergeant; road.town stonekeeper; low f:@known', 'Is it not so that your friends are now failing you?');
-gudrun('wins sellsword executioner; dead sellsword; road.unkept executioner', 'This one is not worth much now.', 'But now this one is not worth much.');
+gudrun('wins sellsword executioner; dead sellsword reliccarver; road.unkept executioner', 'This one is not worth much now.', 'But now this one is not worth much.');
 gudrun('known f:@known; road.known crone', 'Why do you not ask me anything?', 'But why do you not ask me anything?');
 gudrun('road.lost crone sworn; dies f:@known', 'I was worst to him whom I loved best.', 'To him I was worst whom I loved best.');
 gudrun('gate huntsman; retort sellsword huntsman; yield sellsword', 'I will be forced under no one’s thumb.', 'I will be forced under no one\'s thumb,');
@@ -1061,7 +1061,7 @@ richard('start f:@lords; hurt f:@lords; answer crone', 'Unmannered dog, stand wh
 richard('dies f:@lords; dies f:@known', 'As it is won with blood, lost be it so.');
 richard('hurt f:@lords; dies f:hedgeknight f:drunkknight f:captain', 'Give me another horse!');
 richard('dies f:@lords; again penitent; dies penitent; burden penitent', 'Is there a murderer here? No. Yes, I am.', 'Is there a murderer here? No. Yes, I am:');
-richard('burden sergeant; low penitent; road.burden sergeant; breaks f:deserter', 'O coward conscience, how you afflict me!', 'O coward conscience, how dost thou afflict me!');
+richard('burden sergeant reliccarver; low penitent; road.burden sergeant; breaks f:deserter', 'O coward conscience, how you afflict me!', 'O coward conscience, how dost thou afflict me!');
 richard('wins sworn sergeant sellsword; wins f:@known', 'The day is ours. The bloody dog is dead.', 'The day is ours, the bloody dog is dead.');
 richard('to.preacher executioner boundswalker; to.finder crone; answer crone; to.cult-hierophant sergeant', 'Oh wonderful, when devils tell the truth!', 'O wonderful, when devils tell the truth!');
 richard('dies f:@lords f:hollowking', 'I to my grave, where peace and rest lie with me.');
@@ -1098,7 +1098,7 @@ macbeth('road.lordfell stonekeeper; rival sworn; to.jarl crone', 'I fear you pla
 macbeth('hurt f:@known; hurt f:jarl; rival stonekeeper; retort sworn', 'Such a one am I to fear, or none.', 'Such a one Am I to fear, or none.');
 macbeth('dies f:@lords; road.hundred executioner; dies f:hollowking', 'I have lived long enough.', 'I have liv’d long enough:');
 tambur('low f:@lords; low f:captain', 'Do you not see death in my wrathful looks?', 'See\'st thou not death within my wrathful looks?');
-tambur('answer sergeant; low sergeant sworn; hurt f:jarl f:captain', 'Sickness or death can never conquer me.');
+tambur('answer sergeant drover; low sergeant sworn; hurt f:jarl f:captain', 'Sickness or death can never conquer me.');
 tambur('wins executioner; road.lands.battlefield executioner; lord executioner; pick executioner', 'I know what it is to kill a man.', 'I know, sir, what it is to kill a man;');
 tambur('road.lordfell deserter; great sellsword; lord sellsword', 'Shall I be made a king for my labour?', 'shall I be made a king for my labour?');
 tambur('dies f:@lords', 'And shall I die, and this unconquered?');
@@ -1247,4 +1247,33 @@ bible('Matthew 11:17', 'blow f:choirbelow; low f:choirbelow', 'We have piped to 
 bible('Isaiah 55:12', 'wins f:wychelm; blow f:wychelm', '*All the trees of the field shall clap their hands.*', 'and all the trees of the field shall clap their hands.');
 bible('Psalm 55:21', 'to.r-lamidor all; to.h-bastane all', 'His words were softer than oil, yet they were drawn swords.', 'his words were softer than oil, yet were they drawn swords.');
 bible('Revelation 6:8', 'start f:palerider', '*A pale horse, and his name that sat on him was Death.*', 'and behold a pale horse: and his name that sat on him was Death');
+
+// ==== EXPANSION 3 begin: the Drover speaks as the old man whom Death will not have, and as Rip Van Winkle, who came home after twenty years; the Relic-Carver as the Pardoner ====
+canterbury('retort drover; low drover', 'Death will not have my life.', 'And Death, alas! he will not have my life.');
+canterbury('road.hundred drover; road.low drover', 'So I walk, like a restless wretch.', 'Thus walk I like a resteless caitife');
+canterbury('road.camp drover; road.lands.catacomb drover', 'I knock on the ground with my staff, early and late.', 'And on the ground, which is my mother’s gate, I knocke with my staff, early and late');
+canterbury('dies drover', 'Dear mother, let me in.', 'And say to her, ‘Leve* mother, let me in.');
+canterbury('dies drover; road.rest drover', 'When shall my bones be at rest?', 'Alas! when shall my bones be at rest?');
+canterbury('start drover; hurt drover', 'Do no harm now to an old man.', 'Ne do unto an old man no harm now');
+rip('road.city drover; road.back drover', 'Everything is changed, and I am changed.', 'and everything’s changed, and I’m changed');
+rip('low drover; to.namelender drover', 'I cannot tell what my name is, or who I am.', 'and I can’t tell what’s my name, or who I am!');
+rip('road.town drover', 'Strange names over the doors, strange faces at the windows.', 'Strange names were over the doors--strange faces at the windows--everything was strange.');
+rip('road.rest drover', 'These mountain beds do not agree with me.', 'These mountain beds do not agree with me');
+rip('gate drover; answer drover', 'I am a poor, quiet man.', 'I am a poor, quiet man, a native of the place');
+canterbury('start reliccarver; road.village reliccarver', 'Good people, take heed of my words.', '“Good men,” say I, “take of my wordes keep;');
+canterbury('answer reliccarver; road.trader reliccarver', 'My theme is always one, and it ever was.', 'My theme is always one, and ever was;');
+canterbury('road.shrine reliccarver', 'I know by rote everything that I tell them.', 'For I know all by rote that I tell.');
+canterbury('road.city reliccarver', 'I speak a few words in Latin, to season my sermon.', 'And in Latin I speak a wordes few, To savour with my predication,');
+canterbury('hurt reliccarver; road.gear reliccarver', 'Relics they are, each one.', 'Relics they be, as weene they* each one.');
+canterbury('blow reliccarver', 'It is joy to see my business.', 'That it is joy to see my business.');
+canterbury('wins reliccarver', 'My intent is only to win, and nothing for correction of sin.', 'For mine intent is not but for to win, And nothing for correction of sin.');
+canterbury('blow reliccarver; great reliccarver', 'So I spit out my venom, and seem holy and true.', 'Thus spit I out my venom, under hue Of holiness, to seem holy and true.');
+canterbury('road.shrine reliccarver', 'I can preach against the same vice that I use.', 'Thus can I preach against the same vice Which that I use, and that is avarice.');
+canterbury('road.village reliccarver', 'Unlearned people love old tales.', 'For lewed* people love tales old;');
+canterbury('road.first reliccarver', 'I will preach and beg in many lands.', 'For I will preach and beg in sundry lands;');
+canterbury('road.cache reliccarver; start reliccarver', 'I will have money, wool, cheese, and wheat.', 'I will have money, wool, and cheese, and wheat,');
+canterbury('road.camp reliccarver; answer reliccarver', 'Though I am a vicious man, I can tell a moral tale.', 'For though myself be a full vicious man, A moral tale yet I you telle can,');
+canterbury('great reliccarver', 'Now hold your peace. I will begin.', 'Now hold your peace, my tale I will begin.');
+// ==== EXPANSION 3 end ====
+
 module.exports = { LINES };

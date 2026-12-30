@@ -1446,7 +1446,11 @@ const EXP1_EVENTS = [
     ], from: null },
 ];
 EVENTS.push(...EXP1_EVENTS);
+EVENTS.push(...(typeof require === 'function' ? require('./x3a.js') : root.X3aData).EVENTS);   // EXPANSION 3A: The Long Winter
 
+// ==== EXPANSION 3C begin ====
+{ const X3 = typeof require === 'function' ? require('./x3c.js') : root.X3c; if (X3) EVENTS.push(...X3.EVENTS); }   // The Old Things: ten events
+// ==== EXPANSION 3C end ====
 const api = { EVENTS, TERMS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameEvents = api;
 })(typeof self !== 'undefined' ? self : this);

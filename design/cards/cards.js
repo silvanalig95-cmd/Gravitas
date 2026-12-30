@@ -1480,7 +1480,15 @@ const DOUBTS = [
 { const SR = typeof require === 'function' ? require('./stone-rite.js') : root.StoneRite; if (SR) SR.cards({ c, school, KEYWORDS, ORIGINS, ENGINE }); }
 // ---- The second expansion (design/cards/expansion-2.js): its keywords and 145 cards, from a file of their own ----
 { const X2 = typeof require === 'function' ? require('./expansion-2.js') : root.Expansion2; if (X2) { X2.cards({ c, KEYWORDS, ENGINE }); X2.schools(SCHOOLS); } }
+// ---- The third expansion, the repairs (design/cards/expansion-3r.js): cards nobody wanted, written anew in their old places ----
+{ const X3R = typeof require === 'function' ? require('./expansion-3r.js') : root.Expansion3R; if (X3R) X3R.cards({ c, CARDS, ORDER }); }
+{ const X3 = typeof require === 'function' ? require('./expansion-3a.js') : root.Expansion3a; if (X3) X3.cards({ c, KEYWORDS, ENGINE }); }   // EXPANSION 3A: The Long Winter
+// ---- The third expansion, part 2: The Unburied (design/cards/expansion-3b.js): 35 cards and The Relic-Carver, from a file of their own ----
+{ const X3 = typeof require === 'function' ? require('./expansion-3b.js') : root.Expansion3b; if (X3) X3.cards({ c, ORIGINS, ENGINE }); }
 
+// ==== EXPANSION 3C begin ====
+{ const X3 = typeof require === 'function' ? require('./expansion-3c.js') : root.Expansion3c; if (X3) X3.cards({ c, ORIGINS, ENGINE }); }   // The Old Things (design/cards/expansion-3c.js): 35 cards and The Drover
+// ==== EXPANSION 3C end ====
 const api = { KEYWORDS, WORDING, RATES, SCHOOLS, CARDS, ORDER, MYTHIC_RULES, REMOVED, ALIASES, ORIGINS, REWARDS, PROCESS, DOUBTS };
 api.EXP1 = x.all;   // expansion 1: for each new card, what it meets and what it is for
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Cards = api;

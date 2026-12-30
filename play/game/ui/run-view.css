@@ -410,6 +410,11 @@
 /* the sheet of a keeper: the temper in a word, and what the keeper takes */
 .rv-sheet.shop .kline { margin: 7px 0 0; font-size: 16px; line-height: 1.4; color: var(--text); } .rv-sheet.shop .kline b { color: var(--title); font-weight: 600; } .rv-sheet.shop .kline .ic { font-size: 15px; margin: 0 6px 0 4px; vertical-align: -.16em; color: var(--acc2); } .rv-sheet.shop .kline .kknown { color: var(--good); }
 .rv .price.kcost { color: var(--acc2); } .rv .price.kcost .ic { font-size: 15px; margin-right: 6px; vertical-align: -.16em; }
+/* EXPANSION 3K begin: what a temper does to you now, the second way to pay, and the mark on a cheat's bad thing */
+.rv .kline .know { color: var(--title); } .rv .kline .know.good, .rv .kline .know.good b { color: var(--good); } .rv .kline .know.bad, .rv .kline .know.bad b { color: var(--bad); }
+.rv .kline .kwant { display: inline-block; } .rv-sheet .kline .kwant > .ic:first-child { margin-left: 0; } .rv .buy .kwrap { display: grid; } .rv .buy .btn.kway:disabled { pointer-events: none; } .rv .buy .btn.kway { font-size: 10px; letter-spacing: .03em; padding: 6px 4px 5px; line-height: 1.25; border-color: #3b4350; box-shadow: none; color: var(--text); } .rv .buy .btn.kway:hover:not(:disabled) { border-color: var(--accd); } .rv .buy .kmark { font-size: 14px; line-height: 1.25; color: var(--bad); } .rv .buy .kmark .ic { font-size: 14px; margin-right: 5px; vertical-align: -.14em; }
+.rv .gstand .offer .buy .kwrap { grid-column: 1 / -1; justify-self: end; min-width: 112px; } .rv .gstand .offer .buy .btn.kway { padding: 6px 8px 5px; } .rv .gstand .offer .buy .kmark { grid-column: 1 / -1; order: 3; }
+/* EXPANSION 3K end */
 /* the day of the week, beside the day */
 .rvm-day .rvm-wd { color: var(--title); font-weight: 600; }
 /* a town's sheet that goes on below says so beside Leave, until its end is in view (run-view.js sets `more`) */

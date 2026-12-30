@@ -138,6 +138,21 @@ const LAW_PATHS = {
   'fallen-hall': ['M3.2 14.4V6.6A4.8 4.8 0 0 1 12.8 6.6V14.4H9.4V11.4H6.6V14.4ZM5 6.4V7.9H11V6.4Z'],                                                     // a helm: the one who is left
   'pilgrim-road': ['M7.1 1.4H8.9V4.2H11.8V6H8.9V11.4H7.1V6H4.2V4.2H7.1Z', 'M4.6 11.4H11.4V12.9H13V14.6H3V12.9H4.6Z'],                                    // a wayside cross on its steps: the pilgrim road
   'standing-stones': ['M3.2 7.4H6V14.6H3.2Z', 'M10 6.4H12.8V14.6H10Z', 'M1.8 4.6L13.6 1.6 14.2 3.9 2.4 6.9Z'] };                                         // two stones, and the lintel slipped: nothing where it was
+// EXPANSION 3R begin: the second laws, named law-<kind>-2, by the same rules
+Object.assign(LAW_PATHS, {
+  'market-town-2': ['M8 .9A3.1 3.1 0 1 0 8 7.1A3.1 3.1 0 1 0 8 .9ZM8 2.6A1.4 1.4 0 1 1 8 5.4A1.4 1.4 0 1 1 8 2.6Z', 'M2.9 8.3A1.5 1.5 0 1 0 2.9 11.3A1.5 1.5 0 1 0 2.9 8.3Z', 'M8 8.3A1.5 1.5 0 1 0 8 11.3A1.5 1.5 0 1 0 8 8.3Z', 'M13.1 8.3A1.5 1.5 0 1 0 13.1 11.3A1.5 1.5 0 1 0 13.1 8.3Z', 'M.7 14.8A2.2 2.6 0 0 1 5.1 14.8Z', 'M5.8 14.8A2.2 2.6 0 0 1 10.2 14.8Z', 'M10.9 14.8A2.2 2.6 0 0 1 15.3 14.8Z'],   // a coin over three heads: paid by the crowd
+  'pilgrim-road-2': ['M7.2 .8H8.8V2.2C11.2 2.6 12 4.6 12 7.2C12 9.6 12.7 10.7 14 11.9H2C3.3 10.7 4 9.6 4 7.2C4 4.6 4.8 2.6 7.2 2.2Z', 'M6.2 12.9H9.8A1.8 1.9 0 0 1 6.2 12.9Z'],   // a bell: the hours are rung
+  'old-road-2': ['M.9 9.4H15.1V14.6H.9Z', 'M3.9 8.4A4.1 5.2 0 0 1 12.1 8.4ZM5.4 6.1V7.5H7.3V6.1ZM8.7 6.1V7.5H10.6V6.1Z'],                                      // two eyes over a wall: lying in wait
+  'standing-stones-2': ['M1.6 3.4L4.4 2.4V14.6H1.6Z', 'M14.4 3.4L11.6 2.4V14.6H14.4Z', 'M5.6 5H7.1L8.4 8 7.1 11H5.6L6.9 8Z', 'M8.2 5H9.7L11 8 9.7 11H8.2L9.5 8Z'],   // two stones, and a sound that comes back: the stones answer
+  'heath-2': ['M2.4 1.6H13.6V7.6C13.6 11.2 11.2 13.6 8 14.8C4.8 13.6 2.4 11.2 2.4 7.6ZM8 3.6L5 7.4H7V11.6H9V7.4H11Z'],                                          // a shield with the head of an arrow through it: no cover
+  'ferry-2': ['M.8 4.6C2.6 2.6 4.6 2.6 6.4 4S10.2 5.4 11.9 4 14.4 2.9 15.2 3.3V5.7C13.8 5.2 12.8 5.6 11.6 6.6S8 7.8 6.2 6.4 2.6 5.4.8 7.2Z', 'M.8 10.2C2.6 8.2 4.6 8.2 6.4 9.6S10.2 11 11.9 9.6 14.4 8.5 15.2 8.9V14.6H.8Z'],   // the river over its bank: high water
+  'garrison-2': ['M4.6 .9L6.7 5.2H5.4V14.9H3.8V5.2H2.5Z', 'M11.4 .9L13.5 5.2H12.2V14.9H10.6V5.2H9.3Z', 'M6.4 8.6H9.6V10.2H6.4Z'],                              // two spears side by side: double watch
+  'fallen-hall-2': ['M.9 12.7H15.1V14.6H.9Z', 'M4.6 11.8V7.2L3.1 5.6 4.2 4.6 5.6 5.9V2.4H7V6.4H7.5V1.4H8.9V6.4H9.4V2.2H10.8V7H11.3V3.8H12.6V8.6C12.6 10 12.2 11 11.4 11.8Z'],   // a hand out of the ground: nobody stays down
+  'battlefield-2': ['M1 2H6.6V5.2H1Z', 'M7.8 2H15V5.2H7.8Z', 'M1 6.4H3.8V9.6H1Z', 'M5 6.4H11V9.6H5Z', 'M12.2 6.4H15V9.6H12.2Z', 'M1 10.8H6.6V14H1Z', 'M7.8 10.8H15V14H7.8Z'],   // a wall: backs to the wall
+  'mine-2': ['M6 9H10V14.8H6Z', 'M8 5.4C9.2 6.6 9.4 7.1 9.4 7.5A1.4 1.2 0 0 1 6.6 7.5C6.6 7.1 6.8 6.6 8 5.4Z', 'M4.4 1.2C6.4 2.4 3.4 3.6 5.2 5.4L4 6.2C1.6 4 4 2.8 3.2 2Z', 'M11.6 1.2C13.6 2.4 10.6 3.6 12.4 5.4L11.2 6.2C8.8 4 11.2 2.8 10.4 2Z'],   // a candle that burns low in bad air
+  'ice-road-2': ['M8 1A7 7 0 1 0 8 15A7 7 0 1 0 8 1ZM8.9 1.6L6.9 6.2 9.6 8.4 6.6 14.4 8.2 14.4 11.6 8 8.9 5.8 10.6 1.6Z'],                                     // the ice with a crack across it: the fifth crack
+  'catacomb-2': ['M8 .9C10.3 3.9 11.1 5.2 11.1 6.6A3.1 3 0 0 1 4.9 6.6C4.9 5.2 5.7 3.9 8 .9Z', 'M1.4 9.8H14.6C14.2 12.9 11.8 14.8 8 14.8S1.8 12.9 1.4 9.8Z'] });   // a drop over a bowl: the old hunger
+// EXPANSION 3R end
 for (const k of Object.keys(LAW_PATHS)) ICONS['law-' + k] = F(...LAW_PATHS[k]);
 
 // ---------------------------------------------------------------------------------------------------------------- the glossary
@@ -334,6 +349,7 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
     case 'spares': add('The enemy never breaks or dies by its own price', p.n); break;
     case 'falter': add('The attack has faltered: half, rounded down', p.n); break;
     case 'broken': add('Broken: half', p.n); break;
+    case 'midwife': add('Hex on the enemy (The Midwife of Skalm)', p.n); break; case 'guardMore': add('Raised for this fight', p.n); break; case 'floor': add('No attack deals less this round', p.n); break;   // EXPANSION 3C (added line)
     default: add('Something else', p.n); }
   const v = whole ? x.value : Math.max(0, x.value - (x.grown || 0)), raw = rows.reduce((t, r, i) => t + (i ? +String(r[1]).replace('\u2212', '-') : +r[1]), 0); if (raw < 0) rows.push(['It is never less than 0', '']);
   if (x.grows && !whole) notes.push('This number grows. “Now” at the foot of the card shows what it comes to.');
@@ -754,6 +770,11 @@ const KIND_WORD = { attack: 'attack', guard: 'guard card', trick: 'trick', curse
 // The Stone Rite (design/cards/stone-rite.js): two kinds of card that stand on the field, the words that go with them, and what its numbers count
 Object.assign(TYPE, { rite: ['Rite', 'rite'], ally: ['Ally', 'ally'] }); Object.assign(KIND_WORD, { rite: 'rite', ally: 'ally' }); Object.assign(ALIAS, { rites: 'rite', release: 'released', releasing: 'released', allies: 'ally' });
 Object.assign(COUNTED, { riteRounds: n => some(n, 'round') + ' your Rite has stood', field: n => `${n} of your Rite and your Ally on the field`, foeLost: n => `${n} Health the enemy has lost this round` });
+// ==== EXPANSION 3C begin: what the numbers of The Old Things count ====
+Object.assign(COUNTED, { unspent: n => `${n} Effort you have not spent`, mirror: n => `${n} damage dealt by your last card this round`, tally: n => `The count stands at ${n}`, ajar: n => `The door stands ${some(n, 'step')} open`, wheeled: n => `The wheel has gone all the way round ${some(n, 'time')}`,
+  rendered: n => some(n, 'Burden') + ' the enemy has taken', sold: n => some(n, 'sale') + ' to this enemy', sworn: n => some(n, 'card') + ' counted: Oath cards in your deck and Litany cards played', tallyAll: n => some(n, 'card') + ' you played in this fight', bestAttr: n => `Your highest attribute ${n}`,
+  paidThird: n => `${some(n, 'time')} 3 coin paid`, theirOdd: n => some(n, 'card') + ' of the enemy this round that is no attack and no Guard card', laidDown: n => some(n, 'Burden') + ' set aside' });
+// ==== EXPANSION 3C end ====
 // How far the painting runs on under the words, and which part of it stands above them, by the lines of the text: a long text leaves the painting little room of its own, so there it runs further and is moved up (kit.css, .c-art)
 const reach = n => { const t = Math.max(0, Math.min(1, (n - 3.5) / 3.5)); return `--un:${Math.round(96 + 36 * t)}px;--up:${Math.round(28 + 72 * t)}%`; };
 // EDITIONS (ui/editions.js): the rare look of this one card, or null. A Burden has none.

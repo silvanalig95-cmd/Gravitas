@@ -91,6 +91,9 @@ const PARDON = { label: 'A pardon', name: 'Buy a pardon', line: ['The clerk has 
 const UNFIT = ['dead', 'mindless', 'bodiless'];
 // who does not sit down in the seat of a lord, though the land knows them: beasts, spirits, and whoever only walks
 const NOSEAT = ['hart', 'the-pack', 'weirthing', 'icebell', 'knocker', 'hangedmen', 'wight', 'grave-bride', 'lostsoldier', 'fingerkeeper', 'greysister'];
+// ==== EXPANSION 3C begin ====
+NOSEAT.push('fielddoor', 'nightmill', 'crossbride', 'secondshadow', 'countedstone', 'welldrinker');   // The Old Things
+// ==== EXPANSION 3C end ====
 const SPARE = ['sergeant', 'halberdiers', 'bailiffs'];        // where nobody else is left
 
 const api = { TUNE, RULERS, BY, ROWS, RISK, SAID, SEAT, PARDON, UNFIT, NOSEAT, SPARE };

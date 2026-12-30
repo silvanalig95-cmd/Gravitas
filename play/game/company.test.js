@@ -49,7 +49,7 @@ const siteOf = (S, test) => R.world(S).sites.find(s => s && test(s, R.dealt(S, s
 // =====================================================================================================================
 { for (const id of FOLLOWERS) { const G = D.followers[id]; ok(G && G.name && G.text && G.line && G.tier >= 0 && G.tier <= 4, `follower ${id} is not whole`); ok(!/[—–]/.test(G.text + G.line) && !/'/.test(G.text + G.line + G.name), `follower ${id}: a dash or a straight apostrophe`); ok(G.line.split(/[.?!] /).length <= 4 && !/\n/.test(G.line), `follower ${id}: the line of flavour is one line`); }
   for (const id of GEAR) { const G = D.gear[id]; ok(G && G.name && G.text && G.line && R.SLOTS[G.slot] && G.slot !== R.company.MULE && G.tier >= 0 && G.tier <= 4, `gear ${id} is not whole`); ok(!/[—–]/.test(G.text + G.line) && !/'/.test(G.text + G.line + G.name), `gear ${id}: a dash or a straight apostrophe`); }
-  eq(FOLLOWERS.length, 22, '22 new followers'); eq(GEAR.length, 30, '30 new pieces'); eq(Object.values(D.followers).filter(f => !f.ordeal).length, 32, '32 followers in the game');
+  eq(FOLLOWERS.length, 22, '22 new followers'); eq(GEAR.length, 30, '30 new pieces'); ok(Object.keys(D.followers).length >= 32, '32 followers in the game, and those of the later expansions');   // EXPANSION 3A: was exactly 32
   const all = FOLLOWERS.map(id => D.followers[id]).concat(GEAR.map(id => D.gear[id]));
   for (const G of all) { const cards = [].concat(G.card || [], G.cards || []);
     for (const c of cards) { const K = X.CARDS[c]; ok(K && K.name && K.text, `${G.id}: its card ${c} is not in the game`); ok(G.text.includes(`**${K.name}**`), `${G.id}: the text does not name its card ${K.name}`); }
@@ -124,6 +124,7 @@ const usualOf = id => Object.fromEntries(D.services[id].offers.filter(o => o.lab
   const S = fresh(9); quiet(S); R.open(S, { service: 'armourer' }); const raw = S.modal.offers, j = R.offersOf(S).findIndex(o => o.ware === 'gear'), k = R.offersOf(S).findIndex(o => !o.ware && o.price); ok(j >= 0 && k >= 0, 'an armourer sells gear and something else'); const p = R.offersOf(S)[j].price, q = R.offersOf(S)[k].price; quiet(S); join(S, 'pedlar'); R.open(S, { service: 'armourer', offers: raw }); eq(R.offersOf(S)[j].price, Math.ceil(p * .8), 'gear costs 20 in 100 less with The Pedlar'); eq(R.offersOf(S)[k].price, q, 'and nothing else does');
   quiet(S); join(S, 'pedlar'); carry(S, 'fen-pattens'); const c = S.me.coin, out = carry(S, 'gilt-spurs'); eq(S.me.coin, c + Math.floor(R.gearPrice('fen-pattens') / 2), 'he pays half the price of the old piece'); ok(/buys Fen Pattens from you/.test(words(out)), 'and it is said'); }
 
+R.LAWS.second = 'none';   // EXPANSION 3R: what followers and gear add is counted here under the first laws. The second ones are played in x3r.test.js
 // ---- the terms of a fight ----
 const termsOf = (S, o) => { quiet(S); assert(R.fight(S, (o && o.foe) || FOE, Object.assign({ lvl: 0 }, o)), 'no fight'); const t = S.fight.terms || {}, f = S.fight.foe; return { t, f, F: S.fight }; };
 { const S = fresh(10), base = termsOf(S).f; quiet(S); join(S, 'cunning-woman'); const a = termsOf(S); eq(a.f.hex, (base.hex || 0) + 4, 'The Cunning Woman: every enemy starts with 4 Hex'); }
@@ -181,6 +182,7 @@ const termsOf = (S, o) => { quiet(S); assert(R.fight(S, (o && o.foe) || FOE, Obj
     duel(S, 'slain', { foe, kind: 'boss' }); const M = sheet(S, M => M.kind === 'gear' && M.ids.length === 1 && M.ids[0] === id); ok(M && /^Only /.test(M.title), `${id} is left by ${foe}, slain`); upTo(S, X => X === M); R.takeGear(S, 0); clear(S); ok(has(S, id), 'and can be taken'); duel(S, 'slain', { foe, kind: 'boss' }); ok(!sheet(S, M => M.kind === 'gear' && M.ids.includes(id)), 'once in a run'); }
   const S = fresh(26); duel(S, 'slain', { foe: 'palerider', kind: 'boss' }); const M = upTo(S, M => M.kind === 'event' && M.title === 'The Pale Horse'); ok(M && /may join you as a follower/.test(M.text), 'The Pale Horse stays where the Pale Rider fell'); R.choose(S, 0); clear(S); ok(has(S, 'pale-horse'), 'and joins'); }
 
+R.LAWS.second = 'half';
 // ---- the road ----
 { const S = fresh(27), way = (kind, days) => ({ kind, days }); eq([R.daysOf(S, way('road', 3)), R.daysOf(S, way('path', 3))], [3, 3], 'the days of a way as they are');
   carry(S, 'fen-pattens'); eq([R.daysOf(S, way('path', 3)), R.daysOf(S, way('ford', 2)), R.daysOf(S, way('pass', 2)), R.daysOf(S, way('road', 3)), R.daysOf(S, way('ferry', 3)), R.daysOf(S, way('path', 1))], [2, 1, 1, 3, 3, 1], 'Fen Pattens: a path, a ford or a pass of 2 days or more is 1 day shorter');

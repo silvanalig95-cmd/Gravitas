@@ -352,12 +352,12 @@ function atMarket(S) { const out = []; for (const T of Run.company.things(S)) if
 
 // ---- what the road brings ----
 // a fight an event leads to: 'local' is an enemy of the place, and the enemy plays as many cards more as any other in this stretch
-const comes = (S, of, foe) => { const n = S.g.n, l = (of || []).filter(id => Fight.FOES[id] && stands(id, S.g.grade)), easy = l.filter(id => stage(id) <= (n > 1 ? 4 : 2)); return l.length ? pick(dice(S.g.seed, `of ${n} ${l.join()}`), easy.length ? easy : l) : foe; };   // `of`: who can come, where the event says so
+const comes = (S, of, foe) => { const n = S.g.n, l = (of || []).filter(id => Fight.FOES[id] && stands(id, S.g.grade)), easy = l.filter(id => stage(id) <= (n > 1 ? 4 : 2)); return l.length ? pick(dice(S.g.seed, `of ${n} ${l.join()}`), easy.length ? easy : l) : (of || []).find(id => Fight.FOES[id]) /* EXPANSION 3A: the enemy the event names, also where it stands only later */ || foe; };   // `of`: who can come, where the event says so
 const fought = (e, foe, S) => { const { of, ...o } = e[2] || {}, id = e[1] === 'local' ? comes(S, of, foe) : e[1], x = Fight.FOES[id] ? extra(S, id, 'fight') : null; return ['fight', id, x ? Object.assign({}, o, { terms: withTerms(x, o.terms) }) : e[2] ? o : e[2]]; };
 const named = (fx, foe, S) => (fx || []).map(e => e[0] === 'fight' ? fought(e, foe, S) : e[0] === 'chance' ? [e[0], e[1], named(e[2], foe, S), named(e[3], foe, S)] : e[0] === 'test' ? [e[0], e[1], e[2], named(e[3], foe, S), named(e[4], foe, S)] : e[0] === 'pick' ? [e[0], e[1].map(o => Object.assign({}, o, { fx: named(o.fx, foe, S) }))].concat(e.slice(2)) : e);
 function roadSheet(S, s) { const evs = s.ids.map(id => D.events.find(e => e.id === id)).filter(Boolean); if (!evs.length) return false;
   if (s.k === 'doors') return Run.open(S, { doors: evs.map(e => Run.dealDoor(S, e)).filter(Boolean).map(d => Object.assign(d, { fx: named(d.fx, s.local, S) })), title: S.g.name, leave: true, reveal: !!(S.me.kit || {}).doors });
-  const e = evs[0]; return Run.open(S, { event: Object.assign({}, e, { options: e.options.map(o => Object.assign({}, o, { fx: named(o.fx, s.local, S) })) }), from: S.g.name }); }
+  const e = evs[0]; return Run.open(S, { event: Object.assign({}, e, { options: e.options.map(o => Object.assign({}, o, { fx: named(o.fx, s.local, S) })) }, e.recalls ? { recalls: e.recalls.map(r => Object.assign({}, r, { options: r.options.map(o => Object.assign({}, o, { fx: named(o.fx, s.local, S) })) })) } : null /* EXPANSION 3A */), from: S.g.name }); }
 
 // ---- going on ----
 const idle = S => !S.over && !S.modal && !S.fight && !S.pending;
