@@ -23,13 +23,13 @@ public static class StudioHost
     private const int PortsTried = 20;
 
     /// <summary>Builds the server, not yet started. Port 0 lets the computer choose a free one (the tests do).</summary>
-    public static WebApplication Build(Options options, Studio studio, OwnFolder own, RunningCopyHolder holder)
+    public static WebApplication Build(Options options, Studio studio, Sounds sounds, OwnFolder own, RunningCopyHolder holder)
     {
         WebApplicationBuilder builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.ConfigureKestrel(kestrel => kestrel.Listen(IPAddress.Loopback, options.Port));
         builder.Logging.ClearProviders();
         WebApplication app = builder.Build();
-        var web = new Web(studio, own, holder, app.Services.GetRequiredService<IHostApplicationLifetime>());
+        var web = new Web(studio, sounds, own, holder, app.Services.GetRequiredService<IHostApplicationLifetime>());
         app.Run(web.Handle);
         return app;
     }
@@ -70,14 +70,17 @@ public static class StudioHost
         if (port < 0) return Leave($"The ports {options.Port} to {options.Port + PortsTried - 1} are all taken by other programs. Start the program with --port <number> to choose another.", 1);
 
         await using var studio = new Studio(repo, own, options.Tuning, AppInfo.Build);
+        await using var sounds = new Sounds(repo, own, options.Tuning);
+        studio.HeldBack = () => sounds.Busy;
         var holder = new RunningCopyHolder();
-        await using WebApplication app = Build(options with { Port = port }, studio, own, holder);
+        await using WebApplication app = Build(options with { Port = port }, studio, sounds, own, holder);
         await app.StartAsync();
         string address = AddressOf(app);
         var me = new RunningCopy(new Uri(address).Port, Environment.ProcessId, Convert.ToHexString(RandomNumberGenerator.GetBytes(16)), AppInfo.Build);
         holder.Copy = me;
         me.Write(own.RunningFile);
         studio.Start();
+        sounds.Start();
 
         own.Log($"{AppInfo.Name} {AppInfo.Build} started at {address}. Repository: {studio.Layout.Repo}. Its own folder: {own.Folder}.");
         Console.WriteLine($"{AppInfo.Name} {AppInfo.Version} is running.");

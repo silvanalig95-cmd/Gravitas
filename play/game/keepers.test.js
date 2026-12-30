@@ -9,6 +9,7 @@
 //  6. The week: seven days, one holy day all share, a market day for every town that is never the holy day, and prices that follow both.
 //  7. Every day and every stranger opens on the town's own sheet and closes: its choice can be read and taken once, and the way out stays.
 //  8. A saved run from before there were keepers loads and plays on.
+//  9. Two places next to each other seldom have the same person for the same trade; and a run begun before that rule (no S.map.folk) keeps the people it had.
 'use strict';
 const assert = require('assert'), X = require('./fight.js'), R = require('./run.js'); require('./data/index.js'); const sim = require('./sim.js'); sim.onMap();
 const WORLDS = +process.argv[2] || +process.env.WORLDS || 40, HERO = 'sergeant', K = R.D.keepers, DAYS = R.D.days, STR = R.D.strangers;
@@ -140,7 +141,7 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
   say(!left.length && paid >= total, `every offer of every keeper was paid at least once: ${total} offers of ${K.KEEPERS.length} keepers`, left.slice(0, 8).join('; '));
   // the risk of a ware at a cut, over many of them
   for (let seed = 1; seed <= 12 && risk.guilt + risk.none < 60; seed++) { const S0 = R.newRun(seed, HERO, {}); for (const s of sitesOf(S0)) for (const [sid, kid] of Object.entries(R.staples(S0, s.id).keepers)) { if (risk.guilt + risk.none >= 60 || !R.menuOf(S0, s.id, sid).some(o => o.risk)) continue;
-      const S = whenOpen(R.newRun(seed, HERO, {}), s.id), M = toKeeper(S, s.id, sid); if (!M || R.law(S).fare) continue; ready(S, false); M.offers.forEach((raw, j) => { if (!raw.risk) return; const T = copy(S), g = has(T, 'guilt'), o = R.offersOf(T)[j]; if (o.off || !R.buy(T, j)) return; until(T, U => !U.fight && U.modal && U.modal.kind === 'shop', 100); risk[has(T, 'guilt') > g ? 'guilt' : 'none']++; }); } }
+      const S = whenOpen(R.newRun(seed, HERO, {}), s.id), M = toKeeper(S, s.id, sid); if (!M || R.law(S).fare) continue; ready(S, false); M.offers.forEach((raw, j) => { if (!raw.risk) return; const T = copy(S), g = has(T, 'guilt'), o = R.offersOf(T)[j]; T.seed = (T.seed + 7919 * (s.id * 7 + j + 1)) | 0; if (o.off || !R.buy(T, j)) return; until(T, U => !U.fight && U.modal && U.modal.kind === 'shop', 100); risk[has(T, 'guilt') > g ? 'guilt' : 'none']++; }); } }
   say(risk.guilt > 5 && risk.none > risk.guilt, 'a ware at a cut leaves Guilt about one time in three', JSON.stringify(risk)); if (risk.guilt && risk.none) prove('the risk of a cut ware');
   for (const k of ['a trophy', 'a card of your deck', 'fresh news', 'a Debt taken on', 'a promise', 'free to the favoured', 'free to the guiltless', 'a price that follows your Wounds', 'a ware at a cut', 'the risk of a cut ware', 'what comes after fights', 'an upgrade that wears off', 'Favour moved', 'news given', 'no coin beside another price', 'Health or Nerve as the price', 'temper', 'known'])
     say(PROVED[k] > 0, `a new kind of price holds: ${k} (${PROVED[k] || 0} times)`); }
@@ -218,5 +219,14 @@ const PROVED = {}, prove = k => { PROVED[k] = (PROVED[k] || 0) + 1; };
   let looked = 0, held = 0; const bad9 = []; for (let w = 0; w < 24; w++) { const S = R.newRun(900 + w, Object.keys(R.D.heroes)[w % 10]), rn = (n => () => { n = (n * 1103515245 + 12345) & 0x7fffffff; return n / 0x7fffffff; })(77 + w);
     for (let i = 0; i < 700 && !S.over; i++) { sim.runStep(S, rn, 'plain'); looked++; if (S.after) held++; if (S.pending && S.modal && ['town', 'shop', 'board'].includes(S.modal.kind)) { bad9.push(`${S.modal.kind} in world ${900 + w}`); break; } if (!S.over && !S.pending && !S.fight && S.after) { bad9.push(`put by and forgotten in world ${900 + w}`); break; } } }
   say(!bad9.length && held > 0, `in ${looked} steps of 24 runs no place stands before a fight that waits (${held} steps with a place put by)`, bad9.slice(0, 4).join(' · ') || 'nothing was ever put by'); }
+
+// ---- 9. neighbours ----
+{ let pairs = 0, same = 0; const late = new Set(K.KEEPERS.filter(k => k.since).map(k => k.id)), old = new Set(), now = new Set(), sortOf = Object.fromEntries(K.KEEPERS.map(k => [k.id, k.sort]));
+  for (let seed = 1; seed <= 8; seed++) { const S = R.newRun(seed, HERO), W = R.world(S), adj = W.sites.map(() => []); W.edges.forEach(e => { adj[e.a].push(e.b); adj[e.b].push(e.a); });
+    const of = (S, i) => Object.values((R.staples(S, i) || {}).keepers || {}), was = JSON.parse(JSON.stringify(S)); delete was.map.folk; delete was.map.keep;
+    W.sites.forEach((_, i) => { const mine = of(S, i); mine.forEach(id => now.add(id)); of(was, i).forEach(id => old.add(id));
+      for (const j of adj[i]) if (j > i) for (const a of mine) for (const b of of(S, j)) if (sortOf[a] === sortOf[b]) { pairs++; if (a === b) same++; } }); }
+  say(pairs > 200 && same / pairs < .06, `next to each other, 2 places have the same person for a trade in ${(100 * same / pairs).toFixed(1)} of 100 cases (${pairs} pairs)`);
+  say([...late].every(id => now.has(id)) && ![...late].some(id => old.has(id)), `the ${late.size} people who came later stand in new runs, and in no run begun before them`); }
 
 console.log(bad ? `keepers.test: ${bad} of ${done} checks FAILED.` : `keepers.test: all ${done} checks passed.`); process.exit(bad ? 1 : 0);

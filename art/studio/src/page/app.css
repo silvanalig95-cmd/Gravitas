@@ -47,6 +47,9 @@ button, textarea, input { font: inherit; color: inherit; }
 .gem { width: 15px; height: 15px; transform: rotate(45deg); background: linear-gradient(135deg, var(--acc2), var(--acc)); box-shadow: 0 0 0 2px var(--stage), 0 0 0 3px var(--accd); align-self: center; margin: 0 4px; }
 .brandname { font: 600 21px 'Cinzel', Georgia, serif; letter-spacing: .12em; color: var(--title); text-transform: uppercase; }
 .brandsub { color: var(--dim); font-style: italic; }
+.tabs { display: flex; align-self: stretch; gap: 4px; }
+.tab { display: flex; align-items: center; padding: 3px 16px 0; color: var(--muted); text-decoration: none; font: 600 14px 'Cinzel', Georgia, serif; letter-spacing: .1em; border-bottom: 3px solid transparent; }
+.tab:hover { color: var(--title); } .tab.on { color: var(--title); border-bottom-color: var(--acc); background: linear-gradient(transparent, rgba(201, 164, 103, .1)); }
 .top nav { display: flex; gap: 26px; white-space: nowrap; }
 /* the search: one field, in reach wherever the page is scrolled to */
 .find { flex: 1; max-width: 520px; position: relative; display: flex; align-items: center; }

@@ -56,10 +56,14 @@ function attach(E) {
   const put = (S, e) => { S.map.log.push(e); return e; };
   // Written down after everything the player does: the log is held against what the run knows now, and what is new is added. It costs next to nothing.
   function sync(S) { if (!on(S)) return S; const M = S.map; if (!M.log) { M.log = []; if (M.day > 0 || M.moves > 0) { put(S, [M.day, 'o']); write(S); put(S, [M.day, 'e']); return S; } } write(S); return S; }
+  // The tidings since the last time, by day. Those heard on the way (before today) stand before whatever is written down today: the log runs by day
+  const news = S => { const M = S.map, I = index(S), l = []; for (const id in M.heard || {}) { const h = M.heard[id], t = I.t[id], z = t && t[t.length - 1]; if (!z || h[0] > z.g || h[1] > z.n) l.push([h[2], 't', +id, h[0], h[1], h[3]]); } return l.sort((a, b) => a[0] - b[0]); };
+  const early = S => { for (const e of news(S)) if (e[0] < S.map.day) put(S, e); };
   function write(S) { const M = S.map, I = index(S), d = M.day, at = M.at;
+    early(S);
     if (at != null && I.at !== at) put(S, [d, 'a', at]);
     { const s = [], h = []; for (const id in M.seen) { const l = M.seen[id]; if (l < 2) continue; if (!I.sites[id]) s.push(+id); if (l >= 3 && !I.holds[id] && +id !== at) h.push(+id); } if (s.length) put(S, [d, 's', at, ...s]); if (h.length) put(S, [d, 'h', at, ...h]); }
-    for (const id in M.heard || {}) { const h = M.heard[id], l = I.t[id], z = l && l[l.length - 1]; if (!z || h[0] > z.g || h[1] > z.n) put(S, [h[2], 't', +id, h[0], h[1], h[3]]); }
+    for (const e of news(S)) put(S, e);
     for (const id in M.slots || {}) if (M.slots[id].k && I.slots[id] == null) put(S, [d, 'w', +id]);
     (M.ran || []).forEach((r, i) => { if (r.k && !r.x && r.at != null && (!I.ran[i] || I.ran[i].site !== r.at)) put(S, [d, 'g', i, r.at, at]); });
     const K = M.keep || {}; for (const k in K.menus || {}) if (!I.keepers[k]) { const i = k.indexOf(':'); put(S, [d, 'm', +k.slice(0, i), k.slice(i + 1)]); }
@@ -73,9 +77,9 @@ function attach(E) {
   const HOW = { slain: 's', broke: 'b', yield: 'y', left: 'l', dead: 'd' };
 
   // ---- the functions of the run that are laid over: what they do stays as it is, and what came of it is written down ----
-  const came = S => { if (S.map.at != null && index(S).at !== S.map.at) put(S, [S.map.day, 'a', S.map.at]); };   // a promise kept on arrival stands after the arrival
+  const came = S => { early(S); if (S.map.at != null && index(S).at !== S.map.at) put(S, [S.map.day, 'a', S.map.at]); };   // a promise kept on arrival stands after the arrival
   function keepErrand(S, id) { const e = E.errandById(S, id), t = e && E.errandWords(S, e).title; if (!E.keepErrand(S, id)) return false; if (on(S) && S.map.log) came(S), put(S, [S.map.day, 'k', id].concat(index(S).promises[id] ? [] : [t])); return true; }
-  function breakErrand(S, id, why, out) { const e = E.errandById(S, id), t = e && E.errandWords(S, e).title; if (!E.breakErrand(S, id, why, out)) return false; if (api.roadEnded && api.roadEnded(id)) return true; if (on(S) && S.map.log) put(S, [S.map.day, 'b', id, why || 'chosen'].concat(index(S).promises[id] ? [] : [t])); return true; }
+  function breakErrand(S, id, why, out) { const e = E.errandById(S, id), t = e && E.errandWords(S, e).title; if (!E.breakErrand(S, id, why, out)) return false; if (api.roadEnded && api.roadEnded(id)) return true; if (on(S) && S.map.log) early(S), put(S, [S.map.day, 'b', id, why || 'chosen'].concat(index(S).promises[id] ? [] : [t])); return true; }
   const fightDone = api.fightOver;
   function fightOver(S) { const F = S && S.fight; if (F && F.done && on(S)) { sync(S); const c = S.ctx || {}, f = F.foe, K = FOE(f.id) || {}, site = c.site != null ? c.site : S.map.at, ran = (S.map.ran || []).findIndex(r => r.f === f.id && r.at === site && !r.x), name = String(f.called || '').replace(/, who ran from you$/, ''), own = name && name !== K.name ? name : null, e = [S.map.day, 'f', f.id, HOW[F.done] || 'l', site];
       const more = [c.kind === 'camp' ? 1 : 0, ran + 1, own || 0]; while (more.length && !more[more.length - 1]) more.pop(); put(S, e.concat(more)); }

@@ -5,3 +5,7 @@ art/studio/app/** -text
 *.png binary
 *.jpg binary
 *.woff2 binary
+# Sounds are binary.
+*.flac binary
+*.ogg binary
+*.mp3 binary
