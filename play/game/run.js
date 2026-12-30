@@ -97,7 +97,7 @@ function apply(S, fx, out) { const m = S.me; out = out || [];
       case 'untrait': if (m.traits.includes(a)) { m.traits = m.traits.filter(t => t !== a); refresh(S); out.push({ k: 'untrait', id: a }); } break;
       case 'school': { const ids = shuffle(S, Object.keys(D.schools).filter(id => !m.schools.includes(id) && !D.schools[id].closed)).slice(0, 3); if (ids.length) push(S, { kind: 'event', title: 'A new school', text: 'Choose 1 school. From now on its cards are among the cards you are offered.', options: ids.map(id => ({ label: D.schools[id].name, hint: D.schools[id].line, fx: [['open', id]] })) }); break; }
       case 'open': if (!m.schools.includes(a)) { m.schools.push(a); out.push({ k: 'school', id: a }); } break;
-      case 'fight': S.pending = { foe: a, o: b || {} }; break;
+      case 'fight': { const { of, ...o } = b || {}, l = a === 'local' && of ? of.filter(f => Fight.FOES[f]) : []; S.pending = { foe: l.length ? pick(S, l) : a, o }; break; }   // `of`: who can come, where the event says so
       case 'chance': apply(S, rand(S) < a ? b : c, out); break;
       case 'test': apply(S, (m.attr[a] || 0) >= b ? c : d, out); break;
       case 'pick': push(S, { kind: 'event', title: (b && b.title) || 'A choice', text: (b && b.text) || '', options: a }); break;

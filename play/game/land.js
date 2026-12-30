@@ -205,12 +205,16 @@ function gearIds(c, o, r) { o = o || {}; const lo = o.tier ? o.tier[0] : 0, hi =
 function settle(c, fx, r, foe) { const out = [];
   for (const e of fx || []) { const k = e[0], a = e[1], b = e[2];
     if (k === 'gears') out.push(a && a.ids ? e : ['gears', Object.assign({}, a, { ids: gearIds(c, a, r) })]);
-    else if (k === 'fight') out.push(['fight', a === 'local' ? foe : a].concat(b ? [b.win ? Object.assign({}, b, { win: settle(c, b.win, r, foe) }) : b] : []));
+    else if (k === 'fight') { const { of, ...o } = b || {}; out.push(['fight', a === 'local' ? comes(c, of, foe) : a].concat(b ? [b.win ? Object.assign(o, { win: settle(c, b.win, r, foe) }) : o] : [])); }
     else if (k === 'chance') out.push([k, a, settle(c, b, r, foe), settle(c, e[3], r, foe)]);
     else if (k === 'test') out.push([k, a, b, settle(c, e[3], r, foe), settle(c, e[4], r, foe)]);
     else if (k === 'pick') out.push([k, a.map(o => Object.assign({}, o, { fx: settle(c, o.fx, r, foe) }))].concat(b ? [b] : []));
     else out.push(e); }
   return out; }
+// the first enemy that settled effects lead to, or null
+const foeIn = fx => (fx || []).reduce((f, e) => f || (e[0] === 'fight' ? e[1] : e[0] === 'chance' ? foeIn(e[2]) || foeIn(e[3]) : e[0] === 'test' ? foeIn(e[3]) || foeIn(e[4]) : e[0] === 'pick' ? e[1].reduce((g, o) => g || foeIn(o.fx), null) : null), null);
+// Who comes, where an event says who can (`of`: a press sergeant brings soldiers). One and the same for all options of the event that name the same, of those that stand in a land of this grade
+const comes = (c, of, foe) => { const l = c.K.one ? [] : (of || []).filter(id => c.DATA.foes[id]); return l.length ? pick(draw(c.seed, 'of ' + l.join()), here(c, l)) : foe; };
 const fights = fx => (fx || []).some(e => e[0] === 'fight' || (e[0] === 'chance' && (fights(e[2]) || fights(e[3]))) || (e[0] === 'test' && (fights(e[3]) || fights(e[4]))) || (e[0] === 'pick' && e[1].some(o => fights(o.fx))));
 
 // ---- fights ----
@@ -273,8 +277,8 @@ function eventOf(c) { const X = world(c.W), mine = X.lands.get(c.site.land) || [
 // what an event adds to a result: the event, the enemy its fights mean, and for a door its one option, settled
 function eventParts(c, got) { const e = c.DATA.events.find(x => x.id === got.id), r = draw(c.seed, 'settle'), foe = pick(draw(c.seed, 'local'), here(c, c.K.fight.length ? c.K.fight : c.K.elite.length ? c.K.elite : c.K.lord));
   const any = e.options.some(o => fights(o.fx)), base = { event: e.id, eventName: e.name, line: e.line || null, who: e.who || null, foe: any ? foe : null };
-  if (got.opt == null) return Object.assign(base, { option: null, options: e.options.map(o => Object.assign({}, o, { fx: settle(c, o.fx, r, foe) })) });
-  const o = e.options[got.opt], fx = settle(c, o.fx, r, foe); return Object.assign(base, { foe: fights(o.fx) ? foe : null, option: got.opt, label: o.label || null, hint: o.hint || null, need: o.need || null, door: Object.assign({ id: e.id, opt: got.opt, fx }, o.foul ? { foul: true } : null) }); }
+  if (got.opt == null) { const options = e.options.map(o => Object.assign({}, o, { fx: settle(c, o.fx, r, foe) })); return Object.assign(base, { foe: options.reduce((f, o) => f || foeIn(o.fx), null), option: null, options }); }
+  const o = e.options[got.opt], fx = settle(c, o.fx, r, foe); return Object.assign(base, { foe: foeIn(fx), option: got.opt, label: o.label || null, hint: o.hint || null, need: o.need || null, door: Object.assign({ id: e.id, opt: got.opt, fx }, o.foul ? { foul: true } : null) }); }
 
 // ---- services and towns ----
 // one service of a sort for this land: one of the land's own, or the common one of the sort

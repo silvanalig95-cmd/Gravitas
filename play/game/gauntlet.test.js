@@ -71,6 +71,11 @@ for (let seed = 1; seed <= SEEDS; seed++) { const S = G.newRun(seed, heroes[seed
 ok(kinds.size === 9 && placesSeen.size === Object.keys(D.places).length, 'not every kind of step, or not every place, was dealt: ' + [...placesSeen]); ok(ordersSeen.size > 24, 'too few orders: ' + ordersSeen.size);
 for (const [o, l, least] of [[roads, ['market', 'stall', 'doors', 'event', 'job'], .12], [moods, ['cheap', 'dear', 'as ever'], .12], [spoils, ['fight cards', 'fight coin', 'fight gear', 'fight lesson', 'fight salve', 'elite cards', 'elite gear', 'elite both'], .02]]) { const all = Object.values(o).reduce((a, b) => a + b); for (const k of l) ok((o[k] || 0) / all >= least, `${k} is dealt too seldom: ${o[k]} of ${all}`); }
 
+// ---- 1b. who comes in a fight that an event sets off: one of those the event names, and the same one when it is asked again ----
+{ let seen = 0; const fightsOf = fx => (fx || []).flatMap(e => e[0] === 'fight' ? [e] : e[0] === 'chance' ? fightsOf(e[2]).concat(fightsOf(e[3])) : e[0] === 'test' ? fightsOf(e[3]).concat(fightsOf(e[4])) : e[0] === 'pick' ? e[1].flatMap(o => fightsOf(o.fx)) : []);
+  for (let seed = 1; seed <= 6; seed++) { const S = G.newRun(seed, heroes[seed % heroes.length]); for (const e of D.events) for (const o of e.options || []) { const raw = fightsOf(o.fx), a = fightsOf(G.named(o.fx, 'footpad', S)), b = fightsOf(G.named(o.fx, 'footpad', S)); ok(raw.length === a.length && JSON.stringify(a) === JSON.stringify(b), e.id + ': another enemy when asked again');
+    raw.forEach((x, i) => { ok(X.FOES[a[i][1]] && !(a[i][2] || {}).of, `${e.id}: ${a[i][1]}`); if (x[2] && x[2].of) { seen++; ok(x[2].of.includes(a[i][1]), `${e.id} brings ${a[i][1]}`); } else ok(x[1] !== 'local' || a[i][1] === 'footpad', e.id); }); } } ok(seen >= 6 * 30, 'too few such fights: ' + seen); }
+
 // ---- 2. every kind of step opens and closes; a run that was saved and loaded there goes on in the same way ----
 function one(S, r) { const M = S.modal; if (S.fight) { if (S.fight.done) R.fightOver(S); else Sim.BOTS.plain(S); } else if (M && M.g === 'camp') R.choose(S, camp(S, r, 'random')); else if (M && M.kind === 'shop') { const i = market(S); if (i < 0) R.next(S); else R.buy(S, i); } else Sim.runStep(S, r, 'plain'); G.step(S); }
 const opened = {}, closed = {}, loaded = {};

@@ -39,6 +39,7 @@ const drawnAt = (e, band) => e.depth === 'any' || e.depth === band || (band === 
 
 function optional(file) { try { return require(file); } catch (e) { return null; } }
 const catalogue = optional(path.join(__dirname, '../../../design/world/events.js'));
+const FOE_IDS = Object.keys((optional(path.join(__dirname, 'game.js')) || { DATA: {} }).DATA.foes || {});
 const manifest = optional(path.join(__dirname, '../../../art/manifest.json'));
 const CAT = catalogue ? new Set(catalogue.ENTRIES.map(e => e.id)) : null;
 const ART = manifest ? new Set(manifest.pictures.map(p => p.id)) : null;
@@ -103,7 +104,7 @@ function checkFx(where, fx, found) {
     if (op === 'chance') { if (!(typeof a === 'number' && a > 0 && a < 1)) bad('needs odds between 0 and 1'); checkFx(where, b, found); checkFx(where, c, found); }
     if (op === 'test') { if (!(ATTR.includes(a) && isInt(b) && b >= 1 && b <= 5)) bad('needs an attribute and 1 to 5'); checkFx(where, c, found); checkFx(where, d, found); found.sheet = true; }
     if (op === 'fight') { if (a !== 'local') bad('the enemy must be "local" for now'); const o = b || {}, w = {};
-      if (!onlyKeys(o, ['lvl', 'terms', 'win'])) bad('unknown key');
+      if (!onlyKeys(o, ['lvl', 'terms', 'win', 'of'])) bad('unknown key'); if (o.of != null && !(Array.isArray(o.of) && o.of.length && o.of.every((f, i) => FOE_IDS.includes(f) && o.of.indexOf(f) === i))) bad('of must be a list of enemies the game has');
       if (o.lvl != null && !(isInt(o.lvl) && o.lvl >= -1 && o.lvl <= 3)) bad('lvl must be -1 to 3');
       checkTerms(where, o.terms || {}, true); if (o.win) { checkFx(where + ' (win)', o.win, w); if (w.pays || w.nerves || w.bleeds) err(where, 'a win takes something away'); for (const k of ['upgrade', 'remove']) if (w[k]) found[k] = (found[k] || 0) + w[k]; } }
     if (op === 'pick') { if (!Array.isArray(a) || a.length < 2) bad('needs two options or more'); else { const inner = a.map((o, i) => checkOption(`${where} > pick ${i + 1}`, o)); if (!inner.some(x => x.always)) err(where, 'pick has no option that is always possible'); if (inner.some(x => x.sheet)) found.sheet = true; for (const x of inner) for (const k of ['upgrade', 'remove', 'fight']) if (x.found[k]) found[k] = (found[k] || 0) + x.found[k]; }
