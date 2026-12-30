@@ -22,6 +22,7 @@
   // ---- which sound stands for what -------------------------------------------------------------------------------------------------------
   // Next of kin: while a sound has no take yet, the nearest that has one is heard. Only true relatives are named; the rest is silence.
   const KIN = { axe: ['sword'], spear: ['dagger', 'sword'], dagger: ['sword'], 'shield-bash': ['hammer'], bolt: ['arrow'], 'thrown-knife': ['arrow'], stone: ['hammer'], struck: ['fist'], ward: ['guard-up'], armour: ['guard-up'], bark: ['guard-up'],
+    parry: ['guard-up'], swarm: ['bite'], sharpen: ['armour'], drink: ['heal'], horn: ['rally'], quill: ['sheet'], snatch: ['coin-in'],
     'coin-out': ['coin-in'], 'foe-breaks': [], won: [], gate: ['bell'], 'amb-forest': ['amb-heath'], 'amb-mountain': ['amb-heath'], 'amb-battlefield': ['amb-heath'], 'amb-ice': ['amb-mountain', 'amb-heath'],
     'amb-camp': ['amb-heath'], 'amb-village': ['amb-town'], 'amb-tavern': ['amb-town'], 'amb-siege': ['amb-battlefield'], 'amb-hall': ['amb-catacomb'], 'amb-mine': ['amb-catacomb'],
     'mus-lord': ['mus-fight'], 'mus-gauntlet': ['mus-map'], 'mus-camp': ['mus-town'] };
@@ -30,7 +31,10 @@
   const bag = {}, last = {};
   function turn(id) { const all = takes(id); if (all.length < 2) return all[0]; let b = bag[id]; if (!b || !b.length || b.of !== all) { b = bag[id] = all.slice(); b.of = all; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } if (b[b.length - 1].file === last[id]) b.unshift(b.pop()); } const f = b.pop(); last[id] = f.file; return f; }
   // the strokes of ui/fight-fx.js. A stroke that has the name of a sound needs no line here.
-  const STROKE = { cut: 'sword', flurry: 'sword', heavy: 'axe', crush: 'hammer', thrust: 'spear', shot: 'arrow', charge: 'hooves', claw: 'claws', gore: 'blood', storm: 'lightning', coin: 'snatch' };
+  const STROKE = { cut: 'sword', cuts: 'sword', heavy: 'sword', reap: 'axe', club: 'hammer', lunge: 'spear', pikes: 'spear', lance: 'hooves', charge: 'hooves', bash: 'shield-bash', knife: 'thrown-knife', sling: 'stone', mob: 'fist', rope: 'whip', irons: 'armour', dust: 'dodge', shout: 'rally',
+    guard: 'guard-up', shields: 'guard-up', hedge: 'guard-up', wall: 'guard-up', stand: 'guard-up',
+    ready: 'sharpen', aim: 'sharpen', feint: 'dodge', measure: 'sheet', mend: 'heal', breath: 'dodge', net: 'whip', strew: 'armour', read: 'quill', oath: 'rally', gauntlet: 'armour', candles: 'light', cards: 'card-draw', dice: 'coin-out', pay: 'coin-out', sands: 'dread',
+    shatter: 'guard-breaks', curse: 'hex', fear: 'dread', doom: 'dread' };
   const LOSS = { hex: 'hex', bleed: 'bleed', counter: 'parry', doom: 'dread' };
   // the lands of the map and the places of the Gauntlet, by their kind; then by the ground
   const LAND = { 'market-town': 'amb-heath', 'pilgrim-road': 'amb-forest', 'old-road': 'amb-forest', 'standing-stones': 'amb-heath', heath: 'amb-heath', ferry: 'amb-marsh', garrison: 'amb-battlefield', 'fallen-hall': 'amb-hall', battlefield: 'amb-battlefield', mine: 'amb-mine', 'ice-road': 'amb-ice', catacomb: 'amb-catacomb' };

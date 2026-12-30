@@ -18,7 +18,7 @@ says how work is done here, what is built, what is open, and in which order it i
 
 | Part | Rules | Data | Screens | Read |
 |---|---|---|---|---|
-| The fight | `fight.js` | `design/cards/*.js` | `ui/fight-view.js`, `ui/fight-fx.js` (attacks and effects on the battlefield; a blow runs a little way onto the picture it strikes) | `EFFECTS.md`, `ui/README.md` |
+| The fight | `fight.js` | `design/cards/*.js` | `ui/fight-view.js`, `ui/fight-fx.js` (what a card does, played out on the battlefield; a blow runs a little way onto the picture it strikes), `ui/fight-shapes.js` (the things seen in it), `data/strokes.js` (which card has which animation: every new card needs a line) | `EFFECTS.md`, `ui/README.md` |
 | What every enemy does, round by round, and how it grows in a long fight | `fight.js` (THE PLAN OF AN ENEMY; cards a round by level: `RULES.moreAt`, `RULES.stepCards`) | `design/cards/foe-scripts.js` (the plans, by hand, with their grammar at the top), `design/cards/foe-hits.json` (written by `design/cards/tune-foes.js`) | `ui/fight-view.js` (`grownPlates`: what has just grown) | `design/cards/next/ENEMIES-AND-ROUND.md`, `design/cards/foes.md` (every plan in words) |
 | A round played card by card (on trial, off by default) | `fight.js` (TRIAL 2, `terms.exchange`, `RULES.exchange`, `RULES.exchangeHit`) | the same plans; measure with `tune-foes.js --look --exchange` | `ui/fight-view.js` (`foeActs`, `byCard`), the switch in the menu (`ui/run-view.js`) | `design/cards/next/ENEMIES-AND-ROUND.md` |
 | The run, towns, errands, camp, laws | `run.js` | `data/sheet.js`, `data/events.js`, `data/places.js` | `ui/run-view.js` | `MAP.md` |
@@ -44,7 +44,7 @@ A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` set
 
 **Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
 `gauntlet`, `ledger`, `wanderers`, `ways`, `realms`, `orders`, `deaths`, `work` (each `.test.js`; `ledger`, `wanderers`, `ways`, `realms`, `orders`, `deaths`, and `work` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`; and `sound` (with test tones, no folder). `voices` can be run in three parts side by side
-(`1600`, `1366`, `decide` after the folder). `voices` and `input` fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-rarity.js` (no rarer card plainly worse than a commoner one, no name twice), `data/check-wording.js`, `design/cards/check-foes.js`
+(`1600`, `1366`, `decide` after the folder). `voices` and `input` fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-rarity.js` (no rarer card plainly worse than a commoner one, no name twice), `data/check-strokes.js` (every card has its animation on the battlefield), `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 
 **To play.** The designer plays from the synced repository with `Play Gravitas.cmd`, and paints with `Start Gravitas Art Studio.cmd` (`art/studio/app`,
