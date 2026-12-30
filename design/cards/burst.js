@@ -1,0 +1,15 @@
+// The burst guard: how much the worst round of an enemy takes from a character at full Health through a hand's worth of Guard. Used by tune-foes.js (it never takes a number for the attacks that breaks the guard) and by play/game/plans.test.js.
+// HEALTH is that of the frailest character at the start of a run (the Crone, 20; the others have 22 to 28). HAND is the Guard an ordinary hand gives: 12 at the start of a run, 15 from enemy level 6, 18 from level 10 (measured with the decks of the simulator).
+// The first ten rounds are looked at, of an enemy left alone, one brought below half its Health, and one that lost Health in the round before. A blow that was prepared before your eyes (a Wind-up) may take more, up to ANNOUNCED: you had a round to stop it or to save up for it.
+'use strict';
+const HEALTH = 20, ANNOUNCED = 32, HEAVY = 10, HAND = lvl => lvl >= 10 ? 18 : lvl >= 6 ? 15 : 12;
+const BLOW = { id: 'zz_blow', name: 'Blow', type: 'attack', school: 'common', cost: 0, text: '', fx: [['lose', 12]] };
+function bursts(X, id, lvl) { let plain = { n: 0 }, wind = { n: 0 }, heavy = { n: 0 }; const row = f => f.foe.shown.map(c => c.id).join(' '); const had = X.CARDS.zz_blow; X.CARDS.zz_blow = BLOW;
+  try { for (const hurt of [false, true]) for (const mood of ['guards', 'attacks']) { const S = { seed: 7, me: { body: HEALTH, max: HEALTH, nerve: 2, nerveMax: 3, coin: 20, attr: {}, kit: {}, deck: Array.from({ length: 10 }, () => ({ id: 'guard' })) } }; X.begin(S, id, lvl, { noBreak: true, noYield: true }); const f = S.fight;
+    for (let r = 1; r <= (mood === 'attacks' ? 10 : 6) && !f.done; r++) { const T = X.clone(S), t = T.fight; t.doom = []; t.me.hex = Math.min(4, t.me.hex); t.me.bleed = Math.min(4, t.me.bleed); T.me.body = HEALTH; t.me.guard = HAND(lvl); t.guardPlayed = mood === 'guards' ? 2 : 1; t.turn.played = mood === 'guards' ? 2 : 3; t.turn.attacks = mood === 'attacks' ? 1 : 0;
+      const n = X.preview(T).taken, came = t.foe.shown.some(c => c.forced && X.hits(c) && X.def(c).wind !== c.id), at = { n, says: `${id} at ${lvl}, round ${r}: ${n} of ${HEALTH} Health (${row(t)})` }, big = t.foe.shown.filter(c => !c.forced && X.strikes(T, c) && X.foeHit(T, c) >= HEAVY).length;
+      if (came) { if (n > wind.n) wind = at; } else if (n > plain.n) plain = at; if (big > heavy.n) heavy = { n: big, says: `${id} at ${lvl}, round ${r}: ${big} attacks of ${HEAVY} or more (${row(t)})` };
+      S.me.body = HEALTH; f.me.guard = 99; f.turn.lost = 0; f.me.hex = 0; f.me.bleed = Math.min(4, f.me.bleed); f.doom = []; if (hurt && r === 2) f.foe.body = Math.floor(f.foe.max * .3); else if (mood === 'attacks') { const b = f.foe.body, u = f.uid++; f.foe.guard = 0; f.turn.reached = 12; f.turn.effort = 9; f.hand.push({ uid: u, id: 'zz_blow' }); X.play(S, u); f.foe.body = b; } if (f.done) break; X.endRound(S); } } }
+  finally { if (had) X.CARDS.zz_blow = had; else delete X.CARDS.zz_blow; } return { plain, wind, heavy }; }
+const holds = b => b.plain.n < HEALTH && b.wind.n < ANNOUNCED && b.heavy.n <= 2;
+module.exports = { bursts, holds, HEALTH, ANNOUNCED };

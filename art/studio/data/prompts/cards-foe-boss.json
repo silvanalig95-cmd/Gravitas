@@ -692,5 +692,53 @@
   "subject": "a stout smiling silver-haired host standing with his arms opened wide in welcome at the far end of a long table laid with white linen, silver and burning candles, in a long wine-red velvet gown trimmed with dark fur, a gold chain on his breast, one empty chair drawn out at the near end",
   "setting": "in a great dark hall where every other chair is empty",
   "mood": "He has laid a place for you, and he knew the day. Golden candlelight, and no other guest."
+ },
+ "card/o_stirs": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "the large bony hand of a dead king closing slowly round the carved arm of a stone throne, dust and small crumbs of mortar running down between the bones, the edge of a rotted purple sleeve above the wrist",
+  "setting": "in a great burial vault, with one guttering torch dim behind it",
+  "mood": "He has not moved in four hundred years. Low torchlight on bone and falling dust."
+ },
+ "card/o_wakes": {
+  "shot": "below",
+  "who": "many",
+  "light": "fire",
+  "subject": "a tall broad skeleton in a corroded scale hauberk and a rotted purple mantle standing up from a stone throne, a pale crown on the bare skull, both arms spread wide, and at both sides of him the seated skeletons of his court lifting their heads",
+  "setting": "at the head of a great burial vault, with two torches flaring up high at the pillars behind him",
+  "mood": "The court wakes because the king has. High red torchlight on pale bone."
+ },
+ "card/o_givenback": {
+  "shot": "pair",
+  "who": "two",
+  "light": "fog",
+  "subject": "a man-shaped thing in a traveller's stolen brown coat, near and large, its hood up over a smooth pale face like wet clay, a sword held out level in its left hand, and ten paces before it a man in a grey cloak standing in the very same pose, his sword in his right hand",
+  "setting": "at the edge of a still black fen pool with tall dead reeds, in low green-grey fog",
+  "mood": "It watched how that was done, and it does it better. Dim green light on wet clay."
+ },
+ "card/o_riseagain": {
+  "shot": "deed",
+  "who": "many",
+  "light": "fire",
+  "subject": "four burned townspeople in a few black rags, charred black and cracked grey like burnt logs, getting up on their knees out of deep grey ash, one behind the other, the ash pouring from their shoulders",
+  "setting": "on an ancient paved road before the black shell of a town gate, with red embers glowing under the ash and drifting smoke behind them",
+  "mood": "Falling was nothing new to them. A dull red glow from below through smoke."
+ },
+ "card/o_riverrises": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a gaunt stooped old ferryman standing quite still in the stern of his flat boat, in a deep hood and a long patched brown coat, a small iron lantern raised beside his face, while black river water pours in over the low side of the boat and covers the planks",
+  "setting": "on a wide river at night, with the thick guide rope dim above him under a starless dark green sky",
+  "mood": "He has seen it come in before, and he knows how high. One small yellow flame on black water."
+ },
+ "card/o_allthree": {
+  "shot": "crowd",
+  "who": "many",
+  "light": "snow",
+  "subject": "three frozen dead men coming on side by side through deep snow, the first with a long axe, the second in a torn green cloak with both arms held out, the third a small man in a white fur, and behind them, taller than all, a dead knight in rusted plate armour with a great ragged banner",
+  "setting": "on a snow-covered battlefield with broken shafts standing out of the drifts, under a black sky full of pale stars",
+  "mood": "The same three as ever, and all at once. Cold starlight on frost and rust."
  }
 }

@@ -1202,7 +1202,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "The enemy opens with Weep, Weep On, and Weep Still in rounds 1 to 3. Weep On and Weep Still also deal 4 damage. In each of those rounds, if your attacks take Health from the enemy, a Guilt is added to your deck for the rest of the run. If not, the enemy’s attacks deal 4 more damage for the rest of the fight.",
+    "habit": "The enemy opens with Weep, Weep On, and Weep Still in rounds 1 to 3. Weep On and Weep Still also deal 4 damage. In each of those rounds, if your attacks take Health from the enemy, a Guilt is added to your deck for the rest of the run. If not, the enemy’s attacks deal 3 more damage for the rest of the fight.",
     "where": [
      "inside Standing stones",
      "inside Mine",
@@ -14558,6 +14558,45 @@
    }
   },
   {
+   "id": "card/e_dressranks",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Dress the Ranks",
+   "facts": {
+    "type": "guard",
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 2 Guard for each member of the band still standing. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.",
+    "playedBy": [],
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/e_hemmed",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Hemmed In",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, the common stock",
+    "does": "You are Crowded (next round you draw 1 card fewer). You are Winded (next round you have 1 less Effort).",
+    "playedBy": [],
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/e_outlast",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Worn Down",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, the common stock",
+    "does": "You lose 1 Health for each 2 rounds gone by (up to 6). Guard does not block this loss.",
+    "playedBy": [],
+    "placeholderMotif": "curse"
+   }
+  },
+  {
    "id": "card/e_warcry",
    "class": "card",
    "group": "cards-foe-common",
@@ -15145,7 +15184,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Reads you. Wind-up: next round the enemy plays Weep On. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 4 more damage for the rest of the fight.",
+    "does": "Reads you. Wind-up: next round the enemy plays Weep On. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 3 more damage for the rest of the fight.",
     "flavour": "Alone, crying, and a long way from any house.",
     "playedBy": [
      "enemy/changeling"
@@ -15163,7 +15202,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Reads you. Wind-up: next round the enemy plays Weep Still. Deals 4. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 4 more damage for the rest of the fight.",
+    "does": "Reads you. Wind-up: next round the enemy plays Weep Still. Deals 4. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 3 more damage for the rest of the fight.",
     "playedBy": [
      "enemy/changeling"
     ],
@@ -15180,7 +15219,7 @@
    "facts": {
     "type": "trick",
     "school": "Enemies, signatures of the ordinary",
-    "does": "Reads you. Deals 4. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 4 more damage for the rest of the fight.",
+    "does": "Reads you. Deals 4. If your attacks take Health from the enemy this round, a Guilt is added to your deck for the rest of the run. If not, each of the enemy’s attacks deals 3 more damage for the rest of the fight.",
     "playedBy": [
      "enemy/changeling"
     ],
@@ -15563,6 +15602,22 @@
     ],
     "alsoATrophy": true,
     "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/o_riverrises",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The River Comes In",
+   "facts": {
+    "type": "curse",
+    "school": "Enemies, signatures of the bosses",
+    "does": "You lose 2 Health, and 2 more for each time the enemy has already played this card in this fight (up to 6 more). Guard does not block this loss.",
+    "flavour": "He is standing on the dry end.",
+    "playedBy": [
+     "enemy/ferryman"
+    ],
+    "placeholderMotif": "blight"
    }
   },
   {
@@ -15959,6 +16014,39 @@
     ],
     "alsoATrophy": true,
     "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/o_stirs",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The King Stirs",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Wind-up: next round the enemy plays The King Wakes. Spoil 12.",
+    "flavour": "Dust runs off the arms of the chair.",
+    "playedBy": [
+     "enemy/barrowking"
+    ],
+    "prepares": "The King Wakes",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/o_wakes",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The King Wakes",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The first time the enemy plays this card in a fight, the enemy plays 1 more card each round for the rest of the fight. Each later time, each of the enemy’s attacks deals 2 more damage for the rest of the fight.",
+    "playedBy": [
+     "enemy/barrowking"
+    ],
+    "comesAfter": "The King Stirs (the round before)",
+    "placeholderMotif": "smoke"
    }
   },
   {
@@ -16444,6 +16532,22 @@
    }
   },
   {
+   "id": "card/o_givenback",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "Given Back",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 4, and 1 more for each Health the enemy lost last round (up to 12 more).",
+    "flavour": "It was watching how you did that.",
+    "playedBy": [
+     "enemy/mirror"
+    ],
+    "placeholderMotif": "volley"
+   }
+  },
+  {
    "id": "card/s_coat",
    "class": "card",
    "group": "cards-foe-boss",
@@ -16643,6 +16747,22 @@
      "enemy/ashenhost"
     ],
     "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/o_riseagain",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "They Get Up Again",
+   "facts": {
+    "type": "trick",
+    "school": "Enemies, signatures of the bosses",
+    "does": "The enemy heals 3 Health for each member of the band that has fallen (up to 12).",
+    "flavour": "Lying down has not helped them so far.",
+    "playedBy": [
+     "enemy/ashenhost"
+    ],
+    "placeholderMotif": "wind"
    }
   },
   {
@@ -18776,6 +18896,22 @@
     ],
     "alsoATrophy": true,
     "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/o_allthree",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "The Three of Them",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Reads you. Deals 5. If you attack this round, the enemy deals 5 again. If you gain no Guard from your cards this round, the enemy deals 5 again. If you play fewer than 3 cards this round, the enemy deals 5 again.",
+    "flavour": "He kills them all at once now. It is late, and there is so much of the night left.",
+    "playedBy": [
+     "enemy/vigilbearer"
+    ],
+    "placeholderMotif": "strike"
    }
   },
   {

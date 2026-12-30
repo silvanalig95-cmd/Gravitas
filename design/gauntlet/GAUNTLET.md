@@ -36,8 +36,8 @@ bot in `play/game/gauntlet.test.js`.
 
 ### More cards each round
 
-Every enemy has a plan written by hand (`design/cards/foe-scripts.js`): 2 or 3 cards each round, from level 5 on one more. In the later stretches the
-Gauntlet adds to it:
+Every enemy has a plan written by hand (`design/cards/foe-scripts.js`): 2 or 3 cards each round, from level 5 on one more, and a second one from level 8
+(a lord), 9 (a stronger enemy), or 10 (the others). In the later stretches the Gauntlet adds to it:
 
 | Stretch | 1 | 2 | 3 | 4 | 5 | 6 | 7 and later |
 |---|---|---|---|---|---|---|---|
@@ -47,6 +47,8 @@ Gauntlet adds to it:
 
 - What is added comes from the last row of the enemy's plan, and turns a round into a better one: a round of blows gets Guard or a curse first, a round without a blow gets a blow.
 - A round holds 5 cards at most. Each attack deals 1 less damage for 1 card more, and 2 less for 2 cards more.
+- The two scales do not pile up. The second step by level does not come before stretch 7, where the stretch already adds 2 cards and a round is full. There it adds nothing, so it
+  takes nothing off the attacks either (`planLevel` in `play/game/fight.js`).
 - The sheet that announces a fight says how many cards the enemy plays each round ("2 to 3 cards"). It does not say how the enemy fights, unless you
   have met this enemy before.
 

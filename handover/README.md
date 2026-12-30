@@ -19,7 +19,7 @@ says how work is done here, what is built, what is open, and in which order it i
 | Part | Rules | Data | Screens | Read |
 |---|---|---|---|---|
 | The fight | `fight.js` | `design/cards/*.js` | `ui/fight-view.js`, `ui/fight-fx.js` (attacks and effects on the battlefield; a blow runs a little way onto the picture it strikes) | `EFFECTS.md`, `ui/README.md` |
-| What every enemy does, round by round | `fight.js` (THE PLAN OF AN ENEMY) | `design/cards/foe-scripts.js` (the plans, by hand), `design/cards/foe-hits.json` (written by `design/cards/tune-foes.js`) | `ui/fight-view.js` | `design/cards/next/ENEMIES-AND-ROUND.md` |
+| What every enemy does, round by round, and how it grows in a long fight | `fight.js` (THE PLAN OF AN ENEMY; cards a round by level: `RULES.moreAt`, `RULES.stepCards`) | `design/cards/foe-scripts.js` (the plans, by hand, with their grammar at the top), `design/cards/foe-hits.json` (written by `design/cards/tune-foes.js`) | `ui/fight-view.js` (`grownPlates`: what has just grown) | `design/cards/next/ENEMIES-AND-ROUND.md`, `design/cards/foes.md` (every plan in words) |
 | A round played card by card (on trial, off by default) | `fight.js` (TRIAL 2, `terms.exchange`, `RULES.exchange`, `RULES.exchangeHit`) | the same plans; measure with `tune-foes.js --look --exchange` | `ui/fight-view.js` (`foeActs`, `byCard`), the switch in the menu (`ui/run-view.js`) | `design/cards/next/ENEMIES-AND-ROUND.md` |
 | The run, towns, errands, camp, laws | `run.js` | `data/sheet.js`, `data/events.js`, `data/places.js` | `ui/run-view.js` | `MAP.md` |
 | The map | `world.js`, `roads.js`, `land.js`, `make-world.js` | `data/world-map.js` | `ui/map-view.js`, `ui/map-roads.js` | `MAP.md`, `ROADS-NOTES.md` |
@@ -34,7 +34,7 @@ says how work is done here, what is built, what is open, and in which order it i
 
 Data is built: `node play/game/data/make-places.js`, then `node play/game/data/build.js` (writes `data/game.js`). The map: `node play/game/make-world.js`.
 The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalogue of enemies: `node design/cards/make-foes.js` (writes `foes.md`).
-A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute), then `data/build.js` again.
+A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute; without `--look` it writes), then `data/build.js` again, then `plans.test.js`, which also refuses a round that takes too much at once (`design/cards/burst.js`; `tune-foes.js --guard` lowers the attacks until every enemy holds to it).
 
 **Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
 `gauntlet`, `ledger`, `wanderers`, `ways`, `realms` (each `.test.js`; `ledger`, `wanderers`, `ways`, and `realms` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two

@@ -773,5 +773,29 @@
   "subject": "a quiet slight woman in a close-fitting dark grey coat, a grey scarf over her nose and mouth, sitting motionless between two weathered stone saints on the high ledge of a church front and looking down at the viewer",
   "setting": "above a town square, with a dark pointed window behind her, under a flat dove-grey overcast sky",
   "mood": "She was there before the first bell, and nobody looked up. Even grey daylight on grey stone."
+ },
+ "card/e_dressranks": {
+  "shot": "back",
+  "who": "many",
+  "light": "overcast",
+  "subject": "a broad woman in a dark green hood and a mail collar seen from behind, one arm stretched out level to the side, and before her a line of nine men in brown wool coats and iron hats stepping shoulder to shoulder into one straight row",
+  "setting": "on a wide stubble field, with bare poplars far behind the row under a high pale overcast sky",
+  "mood": "They stood about as they pleased until she raised the arm. Flat silver daylight on yellow straw."
+ },
+ "card/e_hemmed": {
+  "shot": "above",
+  "who": "many",
+  "light": "snow",
+  "subject": "a ring of seven men in long grey and brown coats with staves in their hands, closing in from every side on one small dark hooded figure in the middle, their footprints in the snow all leading inwards",
+  "setting": "in a walled farmyard under fresh snow, with a covered well and a cart at the edge",
+  "mood": "No hurry now: there is nowhere left to step. White snow and long blue shadows."
+ },
+ "card/e_outlast": {
+  "shot": "person",
+  "who": "one",
+  "light": "dawn",
+  "subject": "an old lean man in a patched ochre cloak sitting upright on a low boundary stone and looking steadily at the viewer, both hands folded on the top of a tall staff, his grey beard stiff with frost",
+  "setting": "beside an empty moorland road, with a burnt-out campfire behind him under a cold rose and yellow dawn sky",
+  "mood": "He has waited for hours, and he can wait longer. Thin rose light on frost."
  }
 }
