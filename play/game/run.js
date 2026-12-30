@@ -72,7 +72,7 @@ function heal(S, n, out) { const m = S.me; if (S.carry.noHeal) { out.push({ say:
 function equip(S, id, out) { const m = S.me, G = D.gear[id]; if (!G) return; const old = stow(S, G); m.gear[G.slot] = id; refresh(S); out.push({ k: 'gear', id }); if (old && old !== id) out.push({ k: 'dropped', id: old }); swapped(S, id, old, out); return old; }
 function mend(S, id, n, out) { const m = S.me; let left = n === 'all' ? 99 : n || 1, done = 0; for (let i = m.deck.length - 1; i >= 0 && left > 0; i--) { const c = m.deck[i]; if (Fight.def(c).type === 'burden' && !c.bound && !c.errand && (id === 'any' || c.id === id)) { out.push({ k: 'mended', id: c.id }); m.deck.splice(i, 1); left--; done++; } } return done; }
 // A mode of its own (gauntlet.js) adds here what only it knows: effects by their word, and what it does when a fight is over
-const ALSO = { fx: {}, after: [] };
+const ALSO = { fx: {}, after: [], spare: [] };
 function apply(S, fx, out) { const m = S.me; out = out || [];
   for (const e of fx || []) { if (S.over) return out; const [k, a, b, c, d] = e;
     switch (k) {
@@ -330,7 +330,6 @@ function answer(S, q, j) { const N = choices(S)[q], M = S && S.modal; if (!N) re
 
 // ---- fights ----
 function termsFor(S, n, extra, foe) { const T = n.term ? D.terms.find(t => t.id === n.term) : null, t = Object.assign({}, T && T.terms, extra), L = law(S); if (n.type === 'boss') t.noYield = true;
-  t.chase = true;   // in a run, an enemy that would leave waits on the player: let it go, or go after it (fight.js, "the enemy would leave")
   if (S.carry.gateIdle) { t.idle = Math.max(t.idle || 0, 1); delete S.carry.gateIdle; } if (L.terms) L.terms(S, n, t); coTerms(S, n, t, foe); return t; }
 function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.map ? localFoe(S) : null) : n.foe; if (L.foe) foe = L.foe(S, n, foe);
   if (n.type === 'gate' && S.carry.noGate) { delete S.carry.noGate; foe = null; }
@@ -340,9 +339,26 @@ function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.ma
   Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms, foe)); if (S.fight) { if (n.name) S.fight.foe.name = n.name; if (n.called) S.fight.foe.called = n.called; } return true; }
 // How full the purses are: every fight pays this part of what the tables say (land.js, gauntlet.js), and an errand that of its own.
 const PURSE = { fight: .8, errand: .85 };
-// What the fight under way pays, by how it ends: coin for a win, the ransom a broken enemy adds, and whether a trophy can be taken from it slain.
+// ---- what an enemy you let go gives you (fight.js, A BROKEN ENEMY) ----
+// It leaves at once, pays no coin, leaves no trophy, and never comes back. What it gives goes by who it is (foe.broken.spare, written in design/cards/tempers.js), and one that bargains gives more.
+// lead: sites near you shown with what they hold · favour: with the realm you stand in · gear: a piece it leaves (one that bargains: 1 of 2) · tale: Renown · rest: Health and Nerve, because the fight is over
+const SPARE = { cards: true, lead: { n: 2, more: 3, within: 8, level: 3 }, favour: 1, tale: 1, gear: { n: 1, more: 2 }, rest: { heal: .2, nerve: 1 } };
+// Each of them answers { kind, icon, short (for the button), text (for its hover), give(S, out) }, or null where it would bring nothing: then a lead stands in for it, and then a rest.
+const SPARES = {
+  lead(S, F, good) { const M = S.map, W = worldOf(S); if (!M || !W || M.at == null) return null; const L = SPARE.lead, dark = [...within(W, M.at, L.within).keys()].filter(id => know(S, id) < L.level).length, n = Math.min(dark, good ? L.more : L.n); return n ? { icon: 'sight', short: `${plural(n, 'site')} shown`, text: `The enemy tells you what lies ahead: ${plural(n, 'site')} near you ${n === 1 ? 'is' : 'are'} shown on the map, with what ${n === 1 ? 'it holds' : 'they hold'}`, give: (S, out) => apply(S, [['reveal', { n, within: L.within, level: L.level }]], out) } : null; },
+  favour(S) { const M = S.map, W = worldOf(S), R = M && W && M.at != null ? realmAt(W, M.at) : null; if (!R || favourNow(S, R.id) >= FAVOUR.max) return null; const [own, ...them] = favourKept(S, R), falls = them.filter(x => x.n < 0); return { icon: 'favour', short: `Favour [+${own.n}]`, text: `${R.name.replace(/^the /, 'The ')} hears of it: your **Favour** there [+${own.n}]${falls.length ? `, and with ${listOf(falls.map(x => x.name))} [-${FAVOUR.rival}]` : ''}`, give: (S, out) => moveFavour(S, R.id, SPARE.favour, out) }; },
+  gear(S, F, good) { const f = F.foe, boss = (S.ctx || {}).kind === 'boss', n = good ? SPARE.gear.more : SPARE.gear.n, o = { n, tier: boss ? [1, band(S) === 'early' ? 2 : 3] : [1, band(S) === 'early' ? 1 : 2], title: `Left by ${(f.called || f.name).replace(/^The /, 'the ')}` }; return { icon: 'hand', short: n > 1 ? `1 of ${n} pieces of gear` : '1 piece of gear', text: n > 1 ? `The enemy leaves ${n} pieces of gear, and you may take 1 of them` : 'The enemy leaves a piece of gear, and you may take it', give: (S, out) => apply(S, [['gears', o]], out) }; },
+  tale(S, F) { if (!api.fame || !S.map || S.map.at == null) return null; const f = F.foe, n = SPARE.tale; return { icon: 'renown', short: `Renown [+${n}]`, text: `The tale goes ahead of you: your Renown [+${n}]`, give: (S, out) => api.fame(S, n, `${f.called || f.name}, let go`, out) }; },
+  rest(S) { const m = S.me, n = Math.min(m.max - m.body, Math.ceil(m.max * SPARE.rest.heal)), v = Math.min(SPARE.rest.nerve, m.nerveMax - m.nerve), l = [n > 0 && !S.carry.noHeal ? `**Health** [+${n}]` : null, v > 0 ? `**Nerve** [+${v}]` : null].filter(Boolean); return { icon: 'rest', short: l.join(', ') || 'Nothing', text: l.length ? `You catch your breath: ${l.join(' and ')}` : 'Your Health and Nerve are full, so you gain nothing more', give: (S, out) => apply(S, [].concat(n > 0 ? [['heal', n]] : [], v > 0 ? [['nerve', v]] : []), out) }; } };
+function spareOf(S, F) { F = F || S.fight; if (!F) return null; const B = (Fight.FOES[F.foe.id] || {}).broken || { temper: 'bolts', spare: 'rest' }, good = B.temper === 'bargains'; for (const f of ALSO.spare) { const x = f(S, F, B.spare, good); if (x) return x; }
+  for (const kind of [B.spare, 'lead', 'rest']) { const x = SPARES[kind](S, F, good); if (x) return Object.assign({ kind }, x); } return null; }
+// The trophy that can be taken from the enemy under way, slain: { id, shown (it has shown its Signature card, without which there is none), leaves (whether this one has it to leave) }. Null where there is none to take.
+// `leaves` was cast as the fight began (F.luck), so the screen can say before the last blow what the last blow brings.
+function trophyOf(S, F, c) { const K = Fight.FOES[F.foe.id], T = K.trophy && Fight.CARDS[K.trophy], boss = c.kind === 'boss'; if (!T || c.kind === 'camp' || (law(S).pays === false && !boss) || S.me.deck.some(x => x.id === K.trophy) || (T.tier === 4 && (S.trophies || {})[K.trophy])) return null;
+  const odds = c.pays ? c.pays.trophy : boss ? 1 : .5; return { id: K.trophy, shown: F.foe.showed.includes(K.signature), leaves: odds >= 1 || (F.luck || 0) < odds }; }
+// What the fight under way pays, by how it ends: coin for a slain enemy, half of it for one that got away, what one that you let go gives, and the trophy that can be taken from it slain.
 function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : Math.round(PURSE.fight * (c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : 11 + 2 * f.lvl));
-  const T = K.trophy && Fight.CARDS[K.trophy]; return { breaksAt: Fight.breaksAt(f), coin, ransom: c.kind !== 'camp' && K.ransom || Math.ceil(coin / 2), yields: !!K.yields, trophy: !!(T && c.kind !== 'camp' && !S.me.deck.some(x => x.id === K.trophy) && !(T.tier === 4 && (S.trophies || {})[K.trophy])) }; }
+  return { breaksAt: Fight.breaksAt(f), coin, half: Math.ceil(coin / 2), yields: !!K.yields, trophy: trophyOf(S, F, c), spare: f.breakAt > 0 ? spareOf(S, F) : null }; }
 const FLEETING = id => /removed from your deck when (this|the) fight ends/.test((Fight.CARDS[id] || {}).text || '');
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
   // A burden that says it is removed when the fight ends is removed from the deck of the run too, drawn or not: one that a site gave you
@@ -353,24 +369,23 @@ function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; cons
   if (how === 'yield') { const n = Math.ceil(m.coin / 2); m.coin -= n; text = K.yields || 'You yield.'; out.push({ say: 'You yielded. The enemy takes half your coin.' }, { k: 'coin', n: -n });
     if (S.map && c.site != null && S.map.busy) { S.map.busy.back = true; out.push({ say: 'You go back to the site you came from. The enemy stays at this site.' }); } }
   else if (how === 'left') text = `${f.name} ${K.plural ? 'withdraw' : 'withdraws'}. Nobody has won this fight, and it pays nothing.`;
-  else { how === 'slain' ? S.stats.slain++ : S.stats.broke++; text = (c.errand == null && K.end && K.end[how]) || (how === 'slain' ? `${f.name} ${K.plural ? 'are' : 'is'} dead.` : `${f.name} ${K.plural ? 'break and run' : 'breaks and runs'}.`);
-    // Slain or broken: a broken enemy buys its way out (the ransom), and only a slain one leaves its trophy.
-    const boss = c.kind === 'boss', st = stakes(S, F, c), ransom = how === 'broke' && !F.escaped ? st.ransom : 0, pay = st.coin ? st.coin + Math.floor(rand(S) * 5) + ransom : ransom;
-    if (how === 'broke') out.push({ say: `The enemy broke and was not slain.${ransom ? ` The enemy pays a ransom of ${ransom} coin.` : ''}${K.trophy ? ' A broken enemy leaves no trophy.' : ''}` });
-    // The player went after an enemy that would leave (fight.js): it was slain, or it got away, and either way it paid no ransom.
-    if (F.escaped) { text = `${f.name} ${K.plural ? 'get' : 'gets'} away from you.`; out[out.length - 1] = { say: `You went after the enemy, and the enemy got away. The enemy pays no ransom${K.trophy ? ' and leaves no trophy' : ''}.` }; }
-    else if (F.chased && how === 'slain') out.push({ say: 'You went after the enemy, and the enemy is slain. A slain enemy pays no ransom.' });
-    // Coin the enemy took comes back only from a slain enemy. An enemy that breaks and leaves keeps it.
+  else { const spared = how === 'broke' && !!F.spared; how === 'slain' ? S.stats.slain++ : S.stats.broke++; if (spared) { S.stats.spared = (S.stats.spared || 0) + 1; c.spared = true; }
+    text = how === 'broke' && !spared ? `${f.name} ${K.plural ? 'get' : 'gets'} away.` : (c.errand == null && K.end && K.end[how]) || (how === 'slain' ? `${f.name} ${K.plural ? 'are' : 'is'} dead.` : `You let ${f.name.replace(/^The /, 'the ')} go.`);
+    // Slain: all the coin, and the trophy. Got away: half the coin, and no trophy. Let go: what it gives you for that (spareOf), no coin, and no trophy.
+    const boss = c.kind === 'boss', st = stakes(S, F, c), full = st.coin ? st.coin + Math.floor(rand(S) * 5) : 0, pay = spared ? 0 : how === 'broke' ? Math.ceil(full / 2) : full;
+    if (spared) { out.push({ say: `The enemy pays no coin${S.map ? ', leaves no trophy, and never comes back' : ' and leaves no trophy'}.` }); const G = st.spare; if (G) G.give(S, out); }
+    else if (how === 'broke') out.push({ say: `An enemy that gets away leaves ${pay ? 'half the coin and ' : ''}no trophy.` });
+    // Coin the enemy took comes back only from a slain enemy.
     const back = how === 'slain' ? f.took || 0 : 0; if (f.took) out.push({ say: back ? `You take back the ${f.took} coin the enemy took from you.` : `The enemy keeps the ${f.took} coin it took from you.` });
     if (pay + back) apply(S, [['coin', pay + back]], out); const T = c.term && D.terms.find(t => t.id === c.term); if (T && T.win) apply(S, T.win, out); if (c.win) apply(S, c.win, out);
-    if ((L.pays !== false || boss) && c.kind !== 'camp') { const P = c.pays || null, cards = P && !P.cards ? [] : drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && f.showed.includes(K.signature) && (P ? P.trophy >= 1 || rand(S) < P.trophy : boss || rand(S) < .5) ? [{ id: K.trophy, trophy: true }] : [];
+    if ((L.pays !== false || boss) && c.kind !== 'camp' && (!spared || SPARE.cards)) { const P = c.pays || null, cards = P && !P.cards ? [] : drawCards(S, P ? { n: P.cards.n, tier: P.cards.tier, lift: P.cards.lift || 0 } : boss ? { tier: [1, 3], lift: 1 } : {}), tr = how === 'slain' && st.trophy && st.trophy.shown && st.trophy.leaves ? [{ id: K.trophy, trophy: true }] : [];
       if (tr.length && Fight.CARDS[K.trophy].tier === 4) (S.trophies = S.trophies || {})[K.trophy] = true;   // a mythic trophy is offered once in a run
       if (cards.length + tr.length) push(S, { kind: 'cards', title: boss ? 'What the lord leaves' : 'Spoils', cards: cards.concat(tr) }); }
     if (boss) { S.stats.bosses++; push(S, { kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays && c.pays.gear ? c.pays.gear : { n: 2, tier: [1, band(S) === 'early' ? 2 : 3] }) }); if (S.stats.bosses === 3 || (S.stats.bosses > 3 && S.stats.bosses % 6 === 0)) apply(S, [['school']], out); if (S.map) lordFalls(S); }
     else if (c.pays && c.pays.gear) push(S, { kind: 'gear', title: `Taken from ${(f.called || f.name).replace(/^The /, 'the ')}`, ids: drawGear(S, c.pays.gear) }); }
   if (c.errand != null && S.map) { if (won(how)) keepErrand(S, c.errand); else breakErrand(S, c.errand, how === 'yield' ? 'yield' : 'left', out); }   // a hunt: kept by a win, broken by any other end
   if (L.after) L.after(S, F, how, c, out); coAfter(S, F, how, c, out); for (const f of ALSO.after) f(S, F, how, c, out); if (S.over) return true;
-  const first = { kind: 'result', title, text, how, who: K.fig || null, foe: f.id, out }; if (S.modal) { S.queue.unshift(S.modal); S.modal = first; } else S.modal = first; return true; }
+  const first = Object.assign({ kind: 'result', title, text, how, who: K.fig || null, foe: f.id, out }, c.spared ? { spared: true } : null); if (S.modal) { S.queue.unshift(S.modal); S.modal = first; } else S.modal = first; return true; }
 
 // ---- sheets by name: what a map, a camp or any other screen lays before the player ----
 // Run.open(S, what) lays one sheet over whatever is shown. It asks for no map. It returns true if a sheet was laid.
@@ -1094,7 +1109,6 @@ function coWon(S, F, how, c, out) { const m = S.me, f = F.foe, lord = c.kind ===
   if (Fight.FOES[f.id].yields && !(F.terms && F.terms.noYield) && !(F.pw && F.pw.noYield) && mendable(S, 'shame').length) mend(S, 'shame', 'all', out);   // Shame: “removed when you next win a fight in which you could have yielded”
   for (const G of things(S)) { if (!withYou(S, G)) continue; const id = G.id, me = co(S, id), k = G.kit || {}; me.won = (me.won || 0) + 1; const nth = n => me.won % n === 0;
     if (k.spoils) { out.push({ say: `${G.name} takes ${-k.spoils} coin.` }); apply(S, [['coin', k.spoils]], out); }
-    if (k.ransom && how === 'broke' && !F.escaped) { out.push({ say: `${G.name} brings the enemy in. The ransom is ${k.ransom} coin higher.` }); apply(S, [['coin', k.ransom]], out); }
     if (G.mends && mendable(S, G.mends).length) mend(S, G.mends, 1, out);
     if (G.grows && !me.grown && ((G.grows.by === 'lord' && lord) || (G.grows.by === 'won' && me.won >= G.grows.n))) coGrow(S, G, out);
     if (G.gifts && nth(G.gifts.every) && m.followers.length) { out.push({ say: `${G.name}: you give ${G.gifts.coin} coin to each follower with you.` }); apply(S, [['coin', -G.gifts.coin * m.followers.length]], out); }
@@ -1146,7 +1160,7 @@ function companyNote(S, id) { const G = D.followers[id] || D.gear[id], me = ((S.
   return l.filter(Boolean).join('\n'); }
 const company = { ROUGH, MULE, things, note: companyNote, shift: priceShift, loseGear };
 
-const api = { choices, answer, PURSE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
+const api = { choices, answer, PURSE, SPARE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
   // the run on the map
   GROWTH, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campPlan, campOff, visit, visitOff, shop, know, sight, strength, levelOf, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), lordsKnown, dealt: (S, id) => dealt(S, worldOf(S).sites[id]), growth, lawWords, carryWords, jump,
   // errands and favour

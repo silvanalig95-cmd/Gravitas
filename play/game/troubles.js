@@ -208,7 +208,7 @@ function living(E) {
   const FOES = () => E.Fight.FOES, LAND = () => E.D.land, slotsOf = M => M.slots || (M.slots = {}), ranOf = M => M.ran || (M.ran = []), heardOf = M => M.heard || (M.heard = {}), turnedOf = M => (M.troubles && M.troubles.turned) || {};
   const chron = S => { const M = S.map; asBegun(M.tune); const C = chronicle(E.base(S), M.run); C.turn(M.troubles ? M.troubles.turned : null); return C.reach(M.day); };
   const isSlot = k => k === 'fight' || k === 'elite', bump = (S, k) => { S.stats[k] = (S.stats[k] || 0) + 1; };
-  const SLOT_RULE = `The enemy you beat here never holds this site again.\nAfter ${SLOTS.wait[0]} to ${SLOTS.wait[1]} days someone else may take it: the people of a trouble that stands in this land, another enemy of this land, peaceful folk, or nobody. In a land with more emptied sites this takes longer, and peaceful folk come more often.\nAn enemy that broke and ran goes to ground at another site, in this land or the next. Met again it is ${plural(SLOTS.ran.up, 'level')} stronger. It comes back at most ${plural(SLOTS.ran.times, 'time')}.`;
+  const SLOT_RULE = `The enemy you beat here never holds this site again.\nAfter ${SLOTS.wait[0]} to ${SLOTS.wait[1]} days someone else may take it: the people of a trouble that stands in this land, another enemy of this land, peaceful folk, or nobody. In a land with more emptied sites this takes longer, and peaceful folk come more often.\nAn enemy that got away goes to ground at another site, in this land or the next. Met again it is ${plural(SLOTS.ran.up, 'level')} stronger. It comes back at most ${plural(SLOTS.ran.times, 'time')}.`;
 
   // ---- the world as the traveller knows it has changed: a settled site is a service, a land that was taken is of the realm that took it ----
   // The cells of a world in which lands have changed hands: the same cells with the realm of those lands changed, so that the map draws the border where it now runs.
@@ -230,7 +230,7 @@ function living(E) {
   const stands = (id, grade) => { const e = FOES()[id]; return !!e && (e.lateOnly ? grade === 3 : !e.notEarly || grade > 1); };
   const asFoe = (d, site, id, more) => { const e = FOES()[id], cards = E.Fight.CARDS || {}; return Object.assign({}, d, { foe: id, title: site.name || e.name, called: null, who: e.fig || null, line: null, trophy: e.trophy && cards[e.trophy] ? e.trophy : null, holds: `A fight against ${e.name}.` }, more); };
   const againName = r => AGAIN.name.replace('{name}', (FOES()[r.f] || {}).name || 'The enemy');
-  const again = (d, site, r, i) => asFoe(d, site, r.f, { called: againName(r), level: (d.level || 0) + SLOTS.ran.up, ran: i, term: null, holds: `A fight against ${FOES()[r.f].name}, who broke and ran from you before. The enemy is ${plural(SLOTS.ran.up, 'level')} stronger for it.` });
+  const again = (d, site, r, i) => asFoe(d, site, r.f, { called: againName(r), level: (d.level || 0) + SLOTS.ran.up, ran: i, term: null, holds: `A fight against ${FOES()[r.f].name}, who got away from you before. The enemy is ${plural(SLOTS.ran.up, 'level')} stronger for it.` });
   const STEP = new WeakMap(), stepOf = (W, g) => { let t = STEP.get(W); if (!t) { t = [0, 0, 2, 4]; for (const l of W.lands) if (l && l.level != null) t[LAND().gradeOf(l)] = l.level; STEP.set(W, t); } return g < 3 ? t[g + 1] - t[g] : 0; };
   function deal(S, site, d) { const M = S && S.map; if (!M || !d || !site || site.id == null || M.run == null) return d; const base = E.base(S).sites[site.id], k = base ? base.kind : site.kind; if (k !== 'fight' && k !== 'elite' && k !== 'lord') return d; if (site.kind === 'service') return d;
     const C = chron(S), W = C.W, land = W.lands[site.land], grade = land ? LAND().gradeOf(land) : 1; let out = d;
@@ -350,7 +350,7 @@ function living(E) {
   // days have passed, or you have arrived: the waits that are over are settled. Nothing comes to the site you stand on.
   function tick(S) { const M = S && S.map; if (!M || M.run == null || M.at == null) return; for (const id in M.slots || {}) { const s = M.slots[id]; if (s.by === undefined && M.day >= (E.due ? E.due(S, +id, s) : s.d + s.w) && +id !== M.at) fill(S, +id, s); }
     (M.ran || []).forEach((r, i) => { if (!r.x && r.at == null && r.to != null && M.day >= r.d + r.w) ground(S, r, i); }); }
-  // A fight at a site is won. The site is emptied: the enemy never holds it again, and after a wait somebody else may. An enemy that broke goes to ground elsewhere.
+  // A fight at a site is won. The site is emptied: the enemy never holds it again, and after a wait somebody else may. An enemy that got away goes to ground elsewhere. One that you let go (c.spared) does not.
   // Returns the words for the sheet of the won fight, or null where nothing is said.
   function ended(S, c, how) { const M = S && S.map; if (!M || !c || c.site == null || (how !== 'slain' && how !== 'broke') || !isSlot(c.role)) return null; if (c.living !== undefined) return c.living;
     const W = E.base(S), id = c.site, site = W.sites[id], land = W.lands[site.land], after = (E.quiet && E.quiet(S, id)) ? ' ' + E.quiet(S, id) : ' After some days someone else may hold this site again.'; let words;   // THE REALMS: E.quiet, what holds in the whole land (realms.js)
@@ -359,6 +359,7 @@ function living(E) {
       sl[id] = { d: M.day, n, w: SLOTS.wait[0] + Math.floor(r() * (SLOTS.wait[1] - SLOTS.wait[0] + 1)) + SLOTS.slower * others, was: [...new Set((old ? old.was : []).concat(foe || [], plain && plain.foe ? plain.foe : []))] };
       let R = c.ran != null ? ran[c.ran] : null;
       if (how === 'slain') { if (R) { R.x = 1; R.at = null; } words = 'The enemy is slain.' + after; }
+      else if (c.spared) { if (R) { R.x = 1; R.at = null; } words = 'The enemy goes its way.' + after; }   // let go (run.js, spareOf): it never comes back
       else if (c.errand != null || !foe) words = 'The enemy ran.' + after;
       else { if (!R) { R = { f: foe, from: id, n: 0 }; ran.push(R); } R.at = null; delete R.k;
         if (R.n >= SLOTS.ran.times) { R.x = 1; words = 'The enemy ran for the last time, and is gone.' + after; }

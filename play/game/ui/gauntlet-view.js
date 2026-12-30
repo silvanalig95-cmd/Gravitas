@@ -81,7 +81,7 @@ function lay(v) { const G = root.Gauntlet, K = root.Kit, R = root.Run, { ui, sto
   function over() { if (!on()) return was.over(); const S = v.S, O = S.over, st = O.stats || {}, g = O.g || {}, cell = ([a, b]) => `<div><span>${a}</span><b>${b || 0}</b></div>`;
     return `<div class="rv-over"><div class="t-label">The Gauntlet ends here, in ${esc(S.g.name)}</div><h2 class="big">${esc(S.me.name)} is dead</h2><p class="fl">${esc(O.cause || '')}</p>
       <div class="tally three">${[['Stretch reached', g.stretch], ['Lords beaten', g.lords], ['Fights won', g.won]].map(cell).join('')}</div>
-      <div class="tally">${[['Died at step', `${g.step} of ${g.of}`], ['Level of enemies', g.level], ['Cards in your deck', S.me.deck.length], ['Enemies slain', st.slain], ['Enemies broken', st.broke], ['Coin earned', st.coin], ['Cards taken', st.cards]].map(cell).join('')}<div class="score"><span>Reckoning</span><b>${O.score || 0}</b></div></div>
+      <div class="tally">${[['Died at step', `${g.step} of ${g.of}`], ['Level of enemies', g.level], ['Cards in your deck', S.me.deck.length], ['Enemies slain', st.slain], ['Enemies that got away', st.broke - (st.spared || 0)], ['Enemies you let go', st.spared || 0], ['Coin earned', st.coin], ['Cards taken', st.cards]].map(cell).join('')}<div class="score"><span>Reckoning</span><b>${O.score || 0}</b></div></div>
       <div class="go">${K.btn('Another enters', { attrs: 'data-do="gauntlet"' })}${K.btn('Back to the title', { quiet: true, attrs: 'data-do="gtitle"' })}${K.btn('See the deck', { quiet: true, attrs: 'data-do="deck"' })}</div></div>`; }
   const menuSheet = () => on() ? was.menuSheet().replace('Back to the map', 'Back to the run') : was.menuSheet();
 

@@ -204,13 +204,21 @@ Things that give way when there is no room, so that nothing lies across anything
 **Voice lines.** The rules choose what is said (`S.fight.voice.now`, see `fight.js` and `design/cards/voices.js`); the screen only shows it:
 speech in quotation marks, a described sound or moment in italics (a boss's `turnLine` comes this way; the older box for it lay outside
 the window and is retired). The box takes no clicks, is hidden while an action plays out, and goes after a few
-seconds, or with the player's next action or the next line. Over the sheet that ends the fight, and over the decision below, it lies above the veil so that the
-last word can be read. `FightView.voices.on` says whether lines are shown and `FightView.voices.set(true | false)` changes it (kept in the
+seconds, or with the player's next action or the next line. Over the sheet that ends the fight it lies above the veil so that the last word can be read. `FightView.voices.on` says whether lines are shown and `FightView.voices.set(true | false)` changes it (kept in the
 browser under `gravitas.voices`); the game's menu has the switch.
 
-**The enemy would leave.** When `Fight.flees(S)` answers, a sheet opens by itself, as the choice of a card does, and cannot be closed: *Let the
-enemy go* (`Fight.letGo`) or *Go after the enemy* (`Fight.pursue`), each with what it pays and, for the second, the chance as a number. The
-fight ends with the answer, and the end sheet says which way it went.
+**A broken enemy** (`design/escape/ESCAPE.md`). No window opens. All of it stands where such things stand already:
+
+- The mark on the enemy's Health bar stays, and the words under it change from "Breaks at N" to "Broken". Its explanation lists the three ends
+  with what each brings (`breakTip`, `endRows`).
+- Two plates come first among the enemy's plates (`flightMarks`). The first: *Broken: does all by half* in the round in which it breaks, *Gets
+  away: 45%* from the next round on, with the parts of the chance on hover (`flightRows`, from `Fight.flight`), or *Last stand*. The second:
+  *Trophy*, with the card itself on hover, or *No trophy* with the reason. Where the row has no room the short words stand.
+- Halved numbers are shown as every other changed number is: in green on the card, in "The enemy deals", in "You lose", and on the plates of the
+  round. On hover the reckoning has the line "Broken: half".
+- Two actions stand at the right under *Steel yourself* (`brokenActs`): *Block the way* (key B; only while the enemy can get away) and *Let the enemy
+  go*, with what it brings written on the button and in full on hover. The buttons then stand closer together (`.gv-acts.low`).
+- The explanation of the trophy never covers a character's picture: `clear` in a `data-tip` names what must stay free.
 
 The stage is a dark one. A background picture that is bright is brought down to dusk, each part by how bright the picture is around it:
 a dark picture stays as it is and keeps its lights. `place.dusk: false` leaves a picture untouched.

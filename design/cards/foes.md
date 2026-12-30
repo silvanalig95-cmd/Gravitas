@@ -154,7 +154,7 @@ Every status and word an enemy’s card can put on you or use itself. “New” 
 | **Goaded** (new) | Proposed: when an enemy goads you, the first card you play this round must be an attack card, if you hold one you can pay for. | Your Goad on it: one card it shows that does not attack gives way to the next attack card in its deck, or, where the deck has none, to an attack it has at hand. A drawn card gives way first, then the chosen card. A Mindless enemy cannot be goaded. `plain` is the card an enemy also plays when it shows nothing but blanks. | Your Goad is in the engine: ['goad']. An enemy goading you is not. |
 | **Lifted** | A card is taken from your hand until the fight ends. If the enemy gets away with it, it is gone for good. | The text says which card: at random, the dearest left in your hand, or one you choose. | Not in the engine. Thieves take coin and cards from next round’s draw until it is. |
 | **Forbidden** | Cards of the named type cost you 1 more this round. | Shown with the card that forbids, so it is known before you play. | Not in the engine. |
-| **Gets away** | The fight ends and the enemy keeps what it took. No spoils. | Only in the decks of things that would rather run than win. | Not in the engine: ['breakNow'] ends the fight as broken. The run rules would have to tell the two apart. |
+| **Gets away** | The fight ends. The enemy keeps what it took and leaves no trophy, and you get half the coin. | Every broken enemy may get away at the end of a round. On a card, only for things that would rather run than win. | ['leaves']: the enemy gets away by its own card. ['leaves', true]: the fight ends as if you had let the enemy go. |
 
 ### Burdens
 
@@ -336,7 +336,7 @@ The 125 cards written for enemies only. Each is held by more than one of them. N
 | **Blind With It** `e_blindwithit` | attack | Deals 9. Your first attack next round deals 4 more damage. | 2 to 3 | The Kinsman |
 | **Asked Once** `e_askedonce` | curse | **Reads you**. **Wind-up**: next round the enemy plays **Asked Again**. Deals 6. Whether you attack this round decides what **Asked Again** does. | 2 to 3 | The Canon’s Man |
 | **The Verger’s Rod** `e_rod` | attack | Deals 10. | 2 to 3 | The Canon’s Man, Sister Basilene, Cynewulf the Barefoot |
-| **The Bell** `e_bell` | trick | The enemy gains 6 Guard. The third time the enemy plays this card in a fight, the enemy is **broken** and you win the fight. | 1 to 2 | The Leper |
+| **The Bell** `e_bell` | trick | The enemy gains 6 Guard. The third time the enemy plays this card in a fight, the enemy gets away. | 1 to 2 | The Leper |
 | **A Hundred Teeth** `e_hundredteeth` | attack | Deals 3 2 times. | 3 to 4 | The Rat King |
 | **Over Your Boots** `e_overboots` | attack | Deals 2. You are **Crowded** (next round you draw 1 card fewer). | 3 to 4 | The Rat King |
 | **The Squeal** `e_squeal` | guard | The enemy gains 5 Guard. | 3 to 4 | The Rat King |
@@ -358,7 +358,7 @@ The 125 cards written for enemies only. Each is held by more than one of them. N
 | **Pikes on the Wall-Walk** `e_wallpikes` | attack | Deals 2, and 3 more for each member of the band still standing. | 3 to 4 | The Captain of the Wall |
 | **Mattock** `e_mattock` | attack | Deals 12. | 2 to 3 | The Captain Who Ploughs |
 | **Off This Field** `e_offthisfield` | guard | The enemy gains 8 Guard. Deals 8. | 2 to 3 | The Captain Who Ploughs |
-| **Break Bread** `s_breakbread` | trick | **Reads you**. **Wind-up**: next round the enemy plays **The Old Trade**. The enemy gains 6 Guard. If you do not attack this round, the enemy is **broken** and you win the fight. | 2 to 3 | The Captain Who Ploughs |
+| **Break Bread** `s_breakbread` | trick | **Reads you**. **Wind-up**: next round the enemy plays **The Old Trade**. The enemy gains 6 Guard. If you do not attack this round, the fight ends as if you had let the enemy go. | 2 to 3 | The Captain Who Ploughs |
 | **Altar Candlestick** `e_candlestick` | attack | Deals 8. | 2 to 3 | The Keeper of the Fingers |
 | **Tear It Down** `x_teardown` | trick | The enemy gains 5 Guard. The card of yours that has been in play the longest goes to your discard pile. |  | The Reavers, The Headsman, The Siege-Wright |
 | **Hedge of Points** `x_points` | guard | **Reads you**. The enemy gains 6 Guard, and 3 more each time you play an attack card this round. |  | The Men-at-Arms, The Halberdiers, The Captain of the Wall |
@@ -383,7 +383,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Footpad
 
-`footpad` · stage 1 · ordinary · 2 cards a round · Health 33 and 4 a level · breaks at 6 · first met at level 0
+`footpad` · stage 1 · ordinary · 2 cards a round · Health 36 and 4 a level · breaks at 15 (42% of its Health, at every level) · first met at level 0
 
 > A knife and an apology.
 
@@ -407,9 +407,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is his commonest card.
 
-**Spoils.** *Slain:* Coin, and a Common card. What he took comes back. *Broken:* Coin. He will tell it differently. *Yielded to:* He takes half your purse. The Footpad is dead in the ditch. The Footpad runs, and will tell it differently. The Footpad takes half your purse and wishes you a safe road.
+**Spoils.** *Slain:* Coin, and a Common card. What he took comes back. *Let go:* Coin. He will tell it differently. *Yielded to:* He takes half your purse. The Footpad is dead in the ditch. The Footpad runs, and will tell it differently. The Footpad takes half your purse and wishes you a safe road.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it bolts, without Guard. Its rounds then: Shiv + Snatch / Cut and Run + Shiv. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on foul and quick. Punishes none in particular. **Teaches:** Reading two cards at once, and that a little Guard is worth more than none.
 
@@ -417,7 +417,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Starved Deserter ◆
 
-`deserter` · stage 1 · ordinary · 2 cards a round · Health 42 and 6 a level · breaks at 8 · first met at level 0
+`deserter` · stage 1 · ordinary · 2 cards a round · Health 46 and 7 a level · breaks at 20 (43% of its Health, at every level) · first met at level 0
 
 > He ran from the war, and then from the war’s rations.
 
@@ -449,15 +449,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Almost none: three cards in seven. The price is the round you gave him to play it, and what he snatched in it.
 
-**Spoils.** *Slain:* What he took, and a little coin. *Broken:* What he took. He may follow you for his keep. *Yielded to:* He takes your food and a third of your purse.
+**Spoils.** *Slain:* What he took, and a little coin. *Let go:* What he took. He may follow you for his keep. *Yielded to:* He takes your food and a third of your purse.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it bolts, without Guard. Its rounds then: Strike + Snatch / Starved Flail + Snatch. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on common. Punishes none in particular. **Teaches:** A fight can be won by waiting, and waiting has a price.
 
 ### The Cutpurse and Her Brother
 
-`cutpurses` · stage 1 · ordinary · 2 cards a round · Health 38 and 4 a level · breaks at 9 · first met at level 0
+`cutpurses` · stage 1 · ordinary · 2 cards a round · Health 42 and 4 a level · breaks at 19 (45% of its Health, at every level) · first met at level 0
 
 > He apologises for bumping into you. She is already gone.
 
@@ -482,9 +482,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: She only takes from a hand that still holds something. To see it done you must end a round with a card unplayed, and pay for it.
 
-**Spoils.** *Slain:* Your coin back, a little more, and what they had lifted from someone else: a Common card. *Broken:* They drop it all and run. *Yielded to:* They take the whole purse. The Cutpurse and Her Brother are dead. The coin in the mud is yours, and some of it always was. The Cutpurse and Her Brother drop everything and run, in two directions.
+**Spoils.** *Slain:* Your coin back, a little more, and what they had lifted from someone else: a Common card. *Let go:* They drop it all and run. *Yielded to:* They take the whole purse. The Cutpurse and Her Brother are dead. The coin in the mud is yours, and some of it always was. The Cutpurse and Her Brother drop everything and run, in two directions.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it bolts, without Guard. Its rounds then: Lift + Strike / Snatch + Shiv. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on foul. Punishes nerve and heavy. **Teaches:** What is left in the hand is not safe. Held and Unplayed cards have a predator.
 
@@ -494,7 +494,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Resurrection Men
 
-`resurrection` · stage 1 · ordinary · 2 cards a round · Health 43 and 2 a level · breaks at 10 · first met at level 0
+`resurrection` · stage 1 · ordinary · 2 cards a round · Health 47 and 2 a level · breaks at 21 (45% of its Health, at every level) · first met at level 0
 
 > The physicians of Valosse pay by the body and are not particular about the date.
 
@@ -519,9 +519,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Take it on an open guard once, and fight the next round an Effort short.
 
-**Spoils.** *Slain:* Coin, and something off the cart. *Broken:* They leave the cart. *Yielded to:* They take half your purse, and look at you as if measuring. The Resurrection Men are dead. The physicians will take delivery all the same. The Resurrection Men leave the cart and run.
+**Spoils.** *Slain:* Coin, and something off the cart. *Let go:* They leave the cart. *Yielded to:* They take half your purse, and look at you as if measuring. The Resurrection Men are dead. The physicians will take delivery all the same. The Resurrection Men leave the cart and run.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Brace + Cast the Net / Dirt in Your Face + Cast the Net / Brace + Cudgel. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on foul. Punishes heavy and tempo. **Teaches:** Effort is a thing an enemy can take. Cheap cards are the hedge.
 
@@ -553,7 +553,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The knot must be tied, and every round it stays tied is an Ill-Wished in your deck. Undo it the round after and you have still seen it.
 
-**Spoils.** *Slain:* A curse card to choose. *Broken:* Only if frightened: she leaves a curse card on the stile and is gone. *Yielded to:* She takes a card from your deck, for good. Her choice.
+**Spoils.** *Slain:* A curse card to choose. *Let go:* Only if frightened: she leaves a curse card on the stile and is gone. *Yielded to:* She takes a card from your deck, for good. Her choice.
 
 *Yield:* You lose half your coin, rounded up.
 
@@ -592,7 +592,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Beggar King’s Boys
 
-`beggars` · stage 1 · ordinary · 2 cards a round · Health 40 and 5 a level · a band of 5 · breaks at 12 · first met at level 0
+`beggars` · stage 1 · ordinary · 2 cards a round · Health 44 and 6 a level · a band of 5 · breaks at 21 (48% of its Health, at every level) · first met at level 0
 
 > Five of them. None over twelve.
 
@@ -616,9 +616,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None to your Health. It costs a coin a boy each time, and the temptation to end it harder than you should.
 
-**Spoils.** *Slain:* Your own coin back, nothing more, and a Guilt joins your deck for good. *Broken:* Your own coin back, and a little more. *Yielded to:* They take 6 coin and the smallest thing in your pack. The Beggar King’s Boys are dead. Somebody will have to tell the Beggar King. The Beggar King’s Boys scatter. It is very quiet afterwards.
+**Spoils.** *Slain:* Your own coin back, nothing more, and a Guilt joins your deck for good. *Let go:* Your own coin back, and a little more. *Yielded to:* They take 6 coin and the smallest thing in your pack. The Beggar King’s Boys are dead. Somebody will have to tell the Beggar King. The Beggar King’s Boys scatter. It is very quiet afterwards.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it bolts, without Guard. Its rounds then: Snatch + Swarm / Rifle the Pack + Small Hands. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on foul. Punishes heavy. **Teaches:** Breaking is not slaying. Fear is the clean way to end this.
 
@@ -656,7 +656,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Poacher
 
-`poacher` · stage 1 · ordinary · 2 cards a round · Health 44 and 7 a level · breaks at 8 · first met at level 0
+`poacher` · stage 1 · ordinary · 2 cards a round · Health 48 and 8 a level · breaks at 20 (42% of its Health, at every level) · first met at level 0
 
 > The forest is the lord’s. The bow is his.
 
@@ -682,15 +682,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Let him aim and let it fly: 17 from a bow, and 4 more each time you let him do it again.
 
-**Spoils.** *Slain:* Coin and a Common card. He had brothers. *Broken:* Coin and a Common card. He throws down the bow. *Yielded to:* He takes half your purse. The Poacher is dead. Somewhere there are brothers. The Poacher throws down the bow. The Poacher takes half your purse and your pride.
+**Spoils.** *Slain:* Coin and a Common card. He had brothers. *Let go:* Coin and a Common card. He throws down the bow. *Yielded to:* He takes half your purse. The Poacher is dead. Somewhere there are brothers. The Poacher throws down the bow. The Poacher takes half your purse and your pride.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it bolts, without Guard. Its rounds then: Snap Shot + Strew Caltrops / Quick Shot + Strew Caltrops. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on none. Punishes counter. **Teaches:** Spoil as a bid, and Loosed.
 
 ### The Levy
 
-`levy` · stage 1 · ordinary · 2 to 3 cards a round · Health 47 and 5 a level · a band of 6 · breaks at 26 · first met at level 0
+`levy` · stage 1 · ordinary · 2 to 3 cards a round · Health 52 and 6 a level · a band of 6 · breaks at 26 (50% of its Health, at every level) · first met at level 0
 
 > Called up for forty days, some time last year.
 
@@ -708,16 +708,16 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Cudgel, Lock Shields. **Its attacks** deal more or less by: 0 from level 0, 1 from level 1, 2 from level 3, -6 from level 5, -11 from level 10.
 
-- **Called Up, Not Asked** (attack): If 5 or more members of the band are still standing, the enemy deals 0, and 2 more for each member still standing. If fewer are standing, the enemy is **broken** and you win the fight.
+- **Called Up, Not Asked** (attack): If 5 or more members of the band are still standing, the enemy deals 0, and 2 more for each member still standing. If fewer are standing, the enemy breaks.
 - **Help Comes** (trick): The first time the enemy plays this card in a fight, the enemy plays 1 more card each round for the rest of the fight. Each later time, the enemy gains 6 Guard at the end of the round, and that Guard is removed when the next round begins.
 
 **Signature: Called Up, Not Asked.** Trophy: **Called Up, Not Asked** (trick, 0 Effort, uncommon). Draw 2 cards. Next round you draw 1 card fewer. *Upgraded:* Draw 3 cards. Next round you draw 1 card fewer. *Fits:* Heavy decks looking for the one blow, burdened decks digging past a bad hand, quick hands that empty the hand anyway. Whoever is next gets sent.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None by itself. But the fight has to last long enough to draw it, and Hue and Cry is in the same deck.
 
-**Spoils.** *Slain:* Coin, and a spear nobody wants. Their village hears of it. *Broken:* Coin, and a Common card from what they dropped. The Levy are dead. A village will hear of it. The Levy throw down their spears and go home.
+**Spoils.** *Slain:* Coin, and a spear nobody wants. Their village hears of it. *Let go:* Coin, and a Common card from what they dropped. The Levy are dead. A village will hear of it. The Levy throw down their spears and go home.
 
-*In its place:* Band of 6, 7 Health each. They break when two are down, unless a sergeant is in the same place: then they do not break at all, and he is the one you should have hit.
+*Once broken:* it bolts, without Guard. Its rounds then: Swarm + Cudgel. *Let go, it gives:* Favour with its realm. *In its place:* Band of 6, 7 Health each. They break when two are down, unless a sergeant is in the same place: then they do not break at all, and he is the one you should have hit.
 
 **Schools.** Draws on common. Punishes none in particular. **Teaches:** The wind-up that must be spoiled.
 
@@ -725,13 +725,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Relic-Thief
 
-`relic-thief` · stage 1 · ordinary · 2 cards a round · Health 38 and 5 a level · breaks at 8 · first met at level 0
+`relic-thief` · stage 1 · ordinary · 2 cards a round · Health 42 and 6 a level · breaks at 18 (43% of its Health, at every level) · first met at level 0
 
 > He believes in Saint Velian, and more in what Hazel Priory will pay for a finger of him.
 
-**Habit.** A Step Further Off is a Wind-up for Further Off. The third time the enemy plays Further Off, the enemy is broken and the fight ends.
+**Habit.** A Step Further Off is a Wind-up for Further Off. The third time the enemy plays Further Off, the enemy gets away.
 
-**Twist.** A broken enemy pays a ransom and leaves no trophy. To slay the enemy instead, cancel each A Step Further Off by making the enemy lose 8 Health in that round.
+**Twist.** An enemy that gets away leaves no trophy. To slay the enemy, cancel each A Step Further Off by making the enemy lose 8 Health in that round.
 
 **Its rounds, again and again.**
 
@@ -744,15 +744,15 @@ By role, then by stage. Numbers on cards are at level 0.
 **Where it plays more cards.** Shiv, Brace. **Its attacks** deal more or less by: 2 from level 0, 3 from level 2, 2 from level 5, 1 from level 9, -3 from level 10.
 
 - **A Step Further Off** (trick): **Wind-up**: next round the enemy plays **Further Off**. **Spoil** 10.
-- **Further Off** (trick): The enemy gains 4 Guard. The third time the enemy plays this card in a fight, the enemy is **broken** and you win the fight.
+- **Further Off** (trick): The enemy gains 4 Guard. The third time the enemy plays this card in a fight, the enemy gets away.
 
 **Signature: A Step Further Off, then Further Off.** Trophy: **A Step Further Off** (guard, 1 Effort, uncommon). Gain 6 Guard. If you lost no Health last round, gain 10 instead. *Upgraded:* Gain 8 Guard. If you lost no Health last round, gain 13 instead. *Fits:* The Wall and counter-fighting: the better you already defend, the more it gives. Always at its best in the first round. A deck that trades blows gets a plain Guard.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: A step must be taken: let one wind-up land, with two more in the deck.
 
-**Spoils.** *Slain:* The relic, to keep or to carry back, and coin. *Broken:* The relic, and he swears it was for a sick child.
+**Spoils.** *Slain:* The relic, to keep or to carry back, and coin. *Let go:* The relic, and he swears it was for a sick child.
 
-*In its place:* He runs. Each round he does not lose 8 Health he is a step further off; at three steps he is gone, with the spoils. Break him and the relic is yours, to keep or to carry back.
+*Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Brace + Sway Aside / Fade + Dirt in Your Face / Sway Aside + Lift. *Let go, it gives:* sites near you shown. *In its place:* He runs. Each round he does not lose 8 Health he is a step further off; at three steps he is gone, with the spoils. Break him and the relic is yours, to keep or to carry back.
 
 **Schools.** Draws on foul. Punishes curse and oath. **Teaches:** Tempo: a fight you can win and still lose the prize.
 
@@ -786,7 +786,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: One of his blows must first get through, or the card is only 5. Then you take it again, heavier.
 
-**Spoils.** *Slain:* A tooth charm, and whatever he had kept from the last traveller. *Broken:* Nothing from him.
+**Spoils.** *Slain:* A tooth charm, and whatever he had kept from the last traveller. *Let go:* Nothing from him.
 
 *In its place:* Health 30. He learns as an animal learns: any move that reached your Health he makes again next round; any that did not, he never makes twice.
 
@@ -796,7 +796,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Fair’s Champion
 
-`champion` · stage 1 · ordinary · 2 cards a round · Health 44 and 6 a level · breaks at 10 · first met at level 0
+`champion` · stage 1 · ordinary · 2 cards a round · Health 48 and 7 a level · breaks at 21 (44% of its Health, at every level) · first met at level 0
 
 > Undefeated, the banner says. The banner is new.
 
@@ -821,15 +821,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The swing must land once: 20, when 10 Health in a round stops it.
 
-**Spoils.** *Slain:* The purse, and the banner if you want it. *Broken:* He sits down. The crowd pays you anyway, less. *Yielded to:* The crowd takes its share of your purse for the show. The Fair’s Champion does not get up. The crowd goes quiet, then louder. The Fair’s Champion taps the boards. The banner will need changing. You tap the boards. Nobody remembers who came second.
+**Spoils.** *Slain:* The purse, and the banner if you want it. *Let go:* He sits down. The crowd pays you anyway, less. *Yielded to:* The crowd takes its share of your purse for the show. The Fair’s Champion does not get up. The crowd goes quiet, then louder. The Fair’s Champion taps the boards. The banner will need changing. You tap the boards. Nobody remembers who came second.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Brace + Knee / Clinch + Dirt in Your Face / Brace + Wild Swing. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on heavy. Punishes counter and curse. **Teaches:** The wind-up and the Spoil, at their plainest.
 
 ### The Thresher
 
-`thresher` · stage 1 · ordinary · 2 cards a round · Health 42 and 6 a level · breaks at 9 · first met at level 0
+`thresher` · stage 1 · ordinary · 2 cards a round · Health 42 and 6 a level · breaks at 9 (21% of its Health, at every level) · first met at level 0
 
 > There is nothing left to thresh. He has kept his hand in.
 
@@ -855,9 +855,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Full Swing must be shown: 17 damage in round 2, or 8 if you hurt him first.
 
-**Spoils.** *Slain:* Coin and a card, Common or Uncommon. *Broken:* Coin. He goes back to the barn and sits in it. *Yielded to:* Half your coin.
+**Spoils.** *Slain:* Coin and a card, Common or Uncommon. *Let go:* Coin. He goes back to the barn and sits in it. *Yielded to:* Half your coin.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* a last stand: it never gets away, nothing of it is halved, and its cards give no Guard. Its rounds then: Short Swing + Cudgel / Full Swing. *Let go, it gives:* Health and Nerve.
 
 **Schools.** Draws on heavy. Punishes nerve and counter. **Teaches:** Falters: an attack can be a defence.
 
@@ -889,7 +889,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Green Wood is shown in round 1. The price is what it takes while you look at it.
 
-**Spoils.** *Slain:* Coin and a card, Common or Uncommon. The fire goes on by itself. *Broken:* He does not break.
+**Spoils.** *Slain:* Coin and a card, Common or Uncommon. The fire goes on by itself. *Let go:* He does not break.
 
 **Schools.** Draws on common. Punishes heavy, counter and nerve. **Teaches:** Stays: a poor round now against a worse one later.
 
@@ -961,7 +961,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Fevered Man
 
-`fevered` · stage 1 · ordinary · 2 cards a round · Health 36 and 6 a level · breaks at 6 · first met at level 0
+`fevered` · stage 1 · ordinary · 2 cards a round · Health 36 and 6 a level · breaks at 6 (17% of its Health, at every level) · first met at level 0
 
 > Marvane shut its gate on the land side. He was on the wrong side of it.
 
@@ -985,19 +985,19 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. Fever’s Strength is the first card of the fight.
 
-**Spoils.** *Slain:* His purse. Wash the coin. *Broken:* The ransom: 2 coin, all he has. The Fevered Man is dead. Burn what you touched him with. The Fevered Man sits down in the road and waves you past.
+**Spoils.** *Slain:* His purse. Wash the coin. *Let go:* Nothing. He sits down in the road. The Fevered Man is dead. Burn what you touched him with. The Fevered Man sits down in the road and waves you past.
 
-*Ransom:* 2 coin.
+*Once broken:* a last stand: it never gets away, nothing of it is halved, and its cards give no Guard. Its rounds then: Fever’s Strength / Harder Each Time + The Fever Passes On. *Let go, it gives:* Health and Nerve.
 
 **Schools.** Draws on blood. Punishes quick. **Teaches:** That some fights are won by waiting, and that hurting an enemy can have a price.
 
 ### The Leper
 
-`leper` · stage 1 · ordinary · 1 to 2 cards a round · Health 36 and 5 a level · breaks at 5 · first met at level 0
+`leper` · stage 1 · ordinary · 1 to 2 cards a round · Health 40 and 6 a level · breaks at 16 (40% of its Health, at every level) · first met at level 0
 
 > He rings the bell so that you can keep away. Most do.
 
-**Habit.** While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy is broken and you win the fight. After a round in which the enemy lost Health, the enemy plays The Touch.
+**Habit.** While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy gets away. After a round in which the enemy lost Health, the enemy plays The Touch.
 
 **Twist.** You can win this fight without an attack: let The Bell be played 3 times. If you attack, The Touch deals 11 damage and gives you The Pox for this fight unless you have Guard left after it.
 
@@ -1016,15 +1016,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The Touch is shown only after a round in which you hurt him.
 
-**Spoils.** *Slain:* A bell, a bowl, and whatever you caught. *Broken:* The ransom: 1 coin, from the bowl. The Leper is dead. The bell lies in the road, and nobody will pick it up. The Leper goes on down the road, ringing.
+**Spoils.** *Slain:* A bell, a bowl, and whatever you caught. *Let go:* Nothing. He goes on down the road. The Leper is dead. The bell lies in the road, and nobody will pick it up. The Leper goes on down the road, ringing.
 
-*Ransom:* 1 coin.
+*Once broken:* it bolts, without Guard. Its rounds then: Cudgel + Quicklime / The Touch + Quicklime. *Let go, it gives:* Health and Nerve.
 
 **Schools.** Draws on curse. Punishes quick. **Teaches:** That not every enemy has to be fought.
 
 ### The False Pilgrim
 
-`falsepilgrim` · stage 1 · ordinary · 2 cards a round · Health 34 and 5 a level · breaks at 8 · first met at level 0
+`falsepilgrim` · stage 1 · ordinary · 2 cards a round · Health 37 and 6 a level · breaks at 16 (43% of its Health, at every level) · first met at level 0
 
 > The cockle shell is real. He took it off a pilgrim.
 
@@ -1053,15 +1053,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The knife must be played, and it is in the deck once among 5 cards.
 
-**Spoils.** *Slain:* A cockle shell, a staff, and other people’s alms. *Broken:* Coin. He swears he is going to Thessane to confess it. *Yielded to:* He takes half your purse and blesses you for it. The False Pilgrim is dead. The shell goes back on the road. The False Pilgrim drops the staff and runs, faster than a penitent should. The False Pilgrim takes half your purse and gives you his blessing.
+**Spoils.** *Slain:* A cockle shell, a staff, and other people’s alms. *Let go:* Coin. He swears he is going to Thessane to confess it. *Yielded to:* He takes half your purse and blesses you for it. The False Pilgrim is dead. The shell goes back on the road. The False Pilgrim drops the staff and runs, faster than a penitent should. The False Pilgrim takes half your purse and gives you his blessing.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Alms for the Road + Pilgrim’s Staff / Guard + Jostle / Brace + Shiv. *Let go, it gives:* sites near you shown, and more than others give.
 
 **Schools.** Draws on foul. Punishes heavy. **Teaches:** Holding a little Guard against a card you have not seen.
 
 ### The Bull at the Stones
 
-`stonebull` · stage 1 · ordinary · 2 cards a round · Health 40 and 6 a level · breaks at 8 · first met at level 0
+`stonebull` · stage 1 · ordinary · 2 cards a round · Health 40 and 6 a level · breaks at 8 (20% of its Health, at every level) · first met at level 0
 
 > Led up for midsummer and tied to the tallest stone. Nobody came to do the rest.
 
@@ -1086,13 +1086,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. The Charge comes in round 2 unless you spoil it.
 
-**Spoils.** *Slain:* A Common card, and meat. Nobody at the stones will eat it. *Broken:* Nothing. It goes back to the tallest stone and stands there. The Bull at the Stones is dead. Midsummer has been kept after all. The Bull at the Stones goes back to the tallest stone and stands there.
+**Spoils.** *Slain:* A Common card, and meat. Nobody at the stones will eat it. *Let go:* Nothing. It goes back to the tallest stone and stands there. The Bull at the Stones is dead. Midsummer has been kept after all. The Bull at the Stones goes back to the tallest stone and stands there.
+
+*Once broken:* a last stand: it never gets away, nothing of it is halved, and its cards give no Guard. Its rounds then: Horn Left, Horn Right + Tusk / Horn Left, Horn Right + Cudgel. *Let go, it gives:* Health and Nerve.
 
 **Schools.** Draws on rite, counter and heavy. Punishes quick and blood. **Teaches:** A round with no attack is a round to build in, and the next one is the bill.
 
 ### The Men-at-Arms †
 
-`men-at-arms` · stage 2 · ordinary · 2 to 3 cards a round · Health 37 and 5 a level · a band of 3 · Armour 2 · breaks at 10 · first met at level 3
+`men-at-arms` · stage 2 · ordinary · 2 to 3 cards a round · Health 41 and 6 a level · a band of 3 · Armour 2 · breaks at 19 (46% of its Health, at every level) · first met at level 3
 
 > Paid, fed, armoured, and bored: there are not many left of whom all four are true.
 
@@ -1116,9 +1118,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Break through their Guard in the round it is shown, and take 3 a man for it.
 
-**Spoils.** *Slain:* Coin, and a piece of harness. *Broken:* Coin. They withdraw in order. The Men-at-Arms are dead. The harness is dented, and worth something. The Men-at-Arms withdraw in good order. Nobody paid them for this.
+**Spoils.** *Slain:* Coin, and a piece of harness. *Let go:* Coin. They withdraw in order. The Men-at-Arms are dead. The harness is dented, and worth something. The Men-at-Arms withdraw in good order. Nobody paid them for this.
 
-*In its place:* Band of 3 with Armour 2, 16 Health each. The hurt man steps back: they cannot lose more than one man’s worth of Health in a round.
+*Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Lock Shields + Strike / Lock Shields + Close the Gap / Dress the Ranks + Swarm. *Let go, it gives:* Favour with its realm. *In its place:* Band of 3 with Armour 2, 16 Health each. The hurt man steps back: they cannot lose more than one man’s worth of Health in a round.
 
 **Schools.** Draws on common and company. Punishes quick and bleed. **Teaches:** Armour and Guard together: the case for one heavy blow.
 
@@ -1126,7 +1128,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Crossbowmen
 
-`crossbowmen` · stage 2 · ordinary · 2 to 3 cards a round · Health 38 and 6 a level · a band of 4 · breaks at 10 · first met at level 0
+`crossbowmen` · stage 2 · ordinary · 2 to 3 cards a round · Health 42 and 7 a level · a band of 4 · breaks at 19 (45% of its Health, at every level) · first met at level 0
 
 > Two of them, spanning in turn. One is always loaded.
 
@@ -1152,9 +1154,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: A bolt must be loosed: 12, from out of reach.
 
-**Spoils.** *Slain:* Coin, and a crossbow nobody has spanned. *Broken:* Coin. They leave the pavises. The Crossbowmen are dead. One bow is still spanned. The Crossbowmen leave the pavises and run.
+**Spoils.** *Slain:* Coin, and a crossbow nobody has spanned. *Let go:* Coin. They leave the pavises. The Crossbowmen are dead. One bow is still spanned. The Crossbowmen leave the pavises and run.
 
-*In its place:* A bolt every round (9), with no wind-up to spoil. They need room: after any round in which you deal 12 or more, they miss a round finding it.
+*Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Parry + Strew Caltrops / Lock Shields + Snap Shot / Parry + Dirt in Your Face. *Let go, it gives:* sites near you shown. *In its place:* A bolt every round (9), with no wind-up to spoil. They need room: after any round in which you deal 12 or more, they miss a round finding it.
 
 **Schools.** Draws on none. Punishes counter and oath. **Teaches:** Spoil as the whole fight, and Loosed.
 
@@ -1186,7 +1188,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Three candles must still burn when it is shown: 1 Hex each time, and it is shown often.
 
-**Spoils.** *Slain:* Candle ends, coin, and a curse card to choose. *Broken:* Coin. Two of them will be back at the stones. The Acolytes are dead. One candle is still burning.
+**Spoils.** *Slain:* Candle ends, coin, and a curse card to choose. *Let go:* Coin. Two of them will be back at the stones. The Acolytes are dead. One candle is still burning.
 
 *In its place:* Band of 5, 7 Health each, a candle to each. While three or more candles burn, your curses do nothing to them. Put two out and they are frightened children.
 
@@ -1271,7 +1273,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Plague Cart
 
-`plaguecart` · stage 2 · ordinary · 2 to 3 cards a round · Health 41 and 4 a level · breaks at 14 · first met at level 0
+`plaguecart` · stage 2 · ordinary · 2 to 3 cards a round · Health 45 and 4 a level · breaks at 22 (49% of its Health, at every level) · first met at level 0
 
 > Two carters, paid by the load, in a town whose council says there is no plague.
 
@@ -1296,9 +1298,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Quicklime is in every other hand. The price is the round you stay near the cart to see it.
 
-**Spoils.** *Slain:* Coin, and a bundle nobody should open. *Broken:* They leave the cart. You may search it, at a price in Pox. *Yielded to:* They let you pass. It costs nothing but the road.
+**Spoils.** *Slain:* Coin, and a bundle nobody should open. *Let go:* They leave the cart. You may search it, at a price in Pox. *Yielded to:* They let you pass. It costs nothing but the road.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Guard + Cudgel / Brace + Foul Breath / Guard + Quicklime. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on foul. Punishes counter and curse. **Teaches:** That some fights are paid for afterwards, so a fast win is worth more than a clean one.
 
@@ -1330,7 +1332,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Beckon is most of its deck. It costs up to 6 Health each time you cannot play three cards.
 
-**Spoils.** *Slain:* Nothing you can carry. A clear path, and one Dread lifted. *Broken:* It does not break. The Fen Lights go out, one after another. The path is where it always was.
+**Spoils.** *Slain:* Nothing you can carry. A clear path, and one Dread lifted. *Let go:* It does not break. The Fen Lights go out, one after another. The path is where it always was.
 
 **Schools.** Draws on curse. Punishes nerve, heavy and blood. **Teaches:** Emptying the hand: cheap cards and zero-cost cards are worth Health here.
 
@@ -1338,7 +1340,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Knife-Man
 
-`knifeman` · stage 2 · ordinary · 2 to 4 cards a round · Health 34 and 5 a level · breaks at 10 · first met at level 0
+`knifeman` · stage 2 · ordinary · 2 to 4 cards a round · Health 37 and 6 a level · breaks at 17 (46% of its Health, at every level) · first met at level 0
 
 > Small, quiet, and standing closer than he was.
 
@@ -1369,15 +1371,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Open You Up has to find you without Guard for the Bleed. It is shown either way.
 
-**Spoils.** *Slain:* Coin, and a good knife. *Broken:* He is gone between two blinks. Coin only. *Yielded to:* He takes whatever you were carrying out.
+**Spoils.** *Slain:* Coin, and a good knife. *Let go:* He is gone between two blinks. Coin only. *Yielded to:* He takes whatever you were carrying out.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it bolts, without Guard. Its rounds then: Nick + Shiv / Gash + Shiv. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on bleed and foul. Punishes quick. **Teaches:** What Bleed is, from the wrong side: guard first, attack in fewer cards.
 
 ### The Black Fletcher
 
-`fletcher` · stage 2 · ordinary · 2 to 3 cards a round · Health 32 and 5 a level · breaks at 10 · first met at level 0
+`fletcher` · stage 2 · ordinary · 2 to 3 cards a round · Health 35 and 6 a level · breaks at 17 (49% of its Health, at every level) · first met at level 0
 
 > He has never needed to be near anybody to earn his pay.
 
@@ -1402,9 +1404,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The Black Bolt has to fly: 16, when 12 Health in the round he spans would have stopped it.
 
-**Spoils.** *Slain:* Coin, and a sheaf of black bolts. *Broken:* He leaves the pavise. It is worth carrying. *Yielded to:* He takes half your purse, from a distance.
+**Spoils.** *Slain:* Coin, and a sheaf of black bolts. *Let go:* He leaves the pavise. It is worth carrying. *Yielded to:* He takes half your purse, from a distance.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Parry + Strew Caltrops / Guard + Snap Shot / Parry + Coated Edge. *Let go, it gives:* a piece of gear.
 
 **Schools.** Draws on tempo and heavy. Punishes quick and bleed. **Teaches:** Carrying strength across rounds: Held cards, and attacks that grow when kept.
 
@@ -1441,7 +1443,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Sin-Eater
 
-`sineater` · stage 2 · ordinary · 2 to 3 cards a round · Health 34 and 5 a level · breaks at 8 · first met at level 0
+`sineater` · stage 2 · ordinary · 2 to 3 cards a round · Health 37 and 6 a level · breaks at 16 (43% of its Health, at every level) · first met at level 0
 
 > In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.
 
@@ -1464,19 +1466,19 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None by itself. It is worth more to him the more Burdens you hold.
 
-**Spoils.** *Slain:* A bag of pennies, each one taken off a corpse. *Broken:* He goes on to the next house. They are waiting for him. *Yielded to:* He takes half your purse, and says it is lighter now. The Sin-Eater is dead. Nobody will eat for him. The Sin-Eater takes up his bag and goes on to the next house. The Sin-Eater takes half your purse and tells you it weighs less now.
+**Spoils.** *Slain:* A bag of pennies, each one taken off a corpse. *Let go:* He goes on to the next house. They are waiting for him. *Yielded to:* He takes half your purse, and says it is lighter now. The Sin-Eater is dead. Nobody will eat for him. The Sin-Eater takes up his bag and goes on to the next house. The Sin-Eater takes half your purse and tells you it weighs less now.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Guard + Corpse-Bread / He Names Your Dead + Brace / Guard + Wish You Ill. *Let go, it gives:* Health and Nerve, and more than others give.
 
 **Schools.** Draws on curse and faith. Punishes blood and oath. **Teaches:** That the Burdens in your hand are counted by somebody.
 
 ### The Kinsman
 
-`kinsman` · stage 2 · ordinary · 2 to 3 cards a round · Health 38 and 6 a level · breaks at 6 · first met at level 0
+`kinsman` · stage 2 · ordinary · 2 to 3 cards a round · Health 38 and 6 a level · breaks at 6 (16% of its Health, at every level) · first met at level 0
 
 > You would not know the face. He knows yours.
 
-**Habit.** For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy you let go after it broke counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.
+**Habit.** For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy that got away or that you let go counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.
 
 **Twist.** The fewer you have slain, the weaker the enemy is. Use the round after Blind With It for your strongest attack.
 
@@ -1489,19 +1491,21 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **Where it plays more cards.** Strike, Brace. **Its attacks** deal more or less by: 0 from level 0, -2 from level 1, -3 from level 2, -5 from level 3, -8 from level 5, -12 from level 10.
 
-- **For My Brother** (attack): Deals 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that broke in this run counts as 1 fewer.
+- **For My Brother** (attack): Deals 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that got away or that you let go in this run counts as 1 fewer.
 
-**Signature: For My Brother.** Trophy: **For My Brother** (attack, 1 Effort, rare). Deal 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that broke in this run counts as 1 fewer. *Upgraded:* Deal 8, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that broke in this run counts as 1 fewer. *Fits:* The Headsman’s Trade, and anyone who has stopped letting them go.
+**Signature: For My Brother.** Trophy: **For My Brother** (attack, 1 Effort, rare). Deal 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that got away or that you let go in this run counts as 1 fewer. *Upgraded:* Deal 8, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that got away or that you let go in this run counts as 1 fewer. *Fits:* The Headsman’s Trade, and anyone who has stopped letting them go.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* A knife with a name scratched on it. Not yours. *Broken:* Coin. There are other brothers, and he will tell them. The Kinsman is dead. That family is one shorter again. The Kinsman runs. There are other brothers.
+**Spoils.** *Slain:* A knife with a name scratched on it. Not yours. *Let go:* Coin. There are other brothers, and he will tell them. The Kinsman is dead. That family is one shorter again. The Kinsman puts up his knife. He will tell his brothers that it is finished.
+
+*Once broken:* a last stand: it never gets away, nothing of it is halved, and its cards give no Guard. Its rounds then: For My Brother + Strike / Blind With It + Strike. *Let go, it gives:* Renown.
 
 **Schools.** Draws on heavy. Punishes none in particular. **Teaches:** That the dead you leave on the road have families.
 
 ### The Canon’s Man
 
-`canonsman` · stage 2 · ordinary · 2 to 3 cards a round · Health 42 and 6 a level · breaks at 8 · serves · first met at level 0
+`canonsman` · stage 2 · ordinary · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 20 (43% of its Health, at every level) · serves · first met at level 0
 
 > Canon Ulvan asks everything twice. So does the man he sends.
 
@@ -1525,15 +1529,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. Asked Again follows Asked Once whatever you do.
 
-**Spoils.** *Slain:* His writing case. Your name is in it, twice. *Broken:* Coin, and the page with your answers. *Yielded to:* He takes half your purse, for the Canon. The Canon’s Man is dead. The Canon will ask about it, twice. The Canon’s Man gathers his papers and goes to report. The Canon’s Man takes half your purse and writes down that you gave it freely.
+**Spoils.** *Slain:* His writing case. Your name is in it, twice. *Let go:* Coin, and the page with your answers. *Yielded to:* He takes half your purse, for the Canon. The Canon’s Man is dead. The Canon will ask about it, twice. The Canon’s Man gathers his papers and goes to report. The Canon’s Man takes half your purse and writes down that you gave it freely.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Guard + The Verger’s Rod / Hard Question + The Verger’s Rod / Brace + The Verger’s Rod. *Let go, it gives:* Favour with its realm.
 
 **Schools.** Draws on faith. Punishes quick and tempo. **Teaches:** Planning two rounds as one.
 
 ### The Summoner
 
-`summoner` · stage 2 · ordinary · 2 to 3 cards a round · Health 42 and 6 a level · breaks at 8 · serves · first met at level 0
+`summoner` · stage 2 · ordinary · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 20 (43% of its Health, at every level) · serves · first met at level 0
 
 > He writes down what you do to him. The court reads it back.
 
@@ -1556,9 +1560,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is weak against a deck that lays nothing on him.
 
-**Spoils.** *Slain:* The roll of the court, with a good many names on it. *Broken:* Coin. Your name stays on the roll. *Yielded to:* He takes half your purse as the fine. The Summoner is dead. The roll is yours to burn. The Summoner rolls up his parchment and goes. Your name is still on it. The Summoner takes half your purse as the fine, and gives you a receipt.
+**Spoils.** *Slain:* The roll of the court, with a good many names on it. *Let go:* Coin. Your name stays on the roll. *Yielded to:* He takes half your purse as the fine. The Summoner is dead. The roll is yours to burn. The Summoner rolls up his parchment and goes. Your name is still on it. The Summoner takes half your purse as the fine, and gives you a receipt.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Guard + Levy a Fine / Hard Question + Strike / Guard + Clap in Irons. *Let go, it gives:* sites near you shown, and more than others give.
 
 **Schools.** Draws on faith. Punishes curse, bleed and fear. **Teaches:** That what you lay on an enemy can be counted against you.
 
@@ -1618,7 +1622,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. Roots Under the Road is the first card the enemy plays.
 
-**Spoils.** *Slain:* A Common card and firewood. It burns badly. *Broken:* It does not break. The Wych Elm of Kerrock is down. The road can be mended now, if anyone is left to mend it.
+**Spoils.** *Slain:* A Common card and firewood. It burns badly. *Let go:* It does not break. The Wych Elm of Kerrock is down. The road can be mended now, if anyone is left to mend it.
 
 **Schools.** Draws on heavy, rite and curse. Punishes quick and bleed. **Teaches:** One large effect in one round, where five small ones fail.
 
@@ -1655,7 +1659,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Toll-Men
 
-`tollmen` · stage 1 · gatekeeper · 3 cards a round · Health 40 and 5 a level · a band of 3 · breaks at 10 · first met at level 0
+`tollmen` · stage 1 · gatekeeper · 3 cards a round · Health 44 and 6 a level · a band of 3 · breaks at 20 (45% of its Health, at every level) · first met at level 0
 
 > A chain, three staves, and a toll that has been sold on twice since it was last the king’s.
 
@@ -1680,15 +1684,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Leave the whistle unspoiled. You fight four men to learn how three call a fourth.
 
-**Spoils.** *Slain:* The toll box, and a Common card. Somebody will be sent to ask about them. *Broken:* The toll box, and a Common card. *Yielded to:* You pay the toll: 5 coin. The Toll-Men are dead. The chain lies in the road. The Toll-Men drop the box and run. The road is free today.
+**Spoils.** *Slain:* The toll box, and a Common card. Somebody will be sent to ask about them. *Let go:* The toll box, and a Common card. *Yielded to:* You pay the toll: 5 coin. The Toll-Men are dead. The chain lies in the road. The Toll-Men drop the box and run. The road is free today.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Guard + Jostle / Lock Shields + Cudgel / Bristle + Jostle. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on common. Punishes none in particular. **Teaches:** Bands: damage dealt is Guard gained. And Spoil.
 
 ### The Bailiff’s Men
 
-`bailiffs` · stage 1 · gatekeeper · 2 to 3 cards a round · Health 36 and 7 a level · a band of 3 · breaks at 12 · serves · first met at level 0
+`bailiffs` · stage 1 · gatekeeper · 2 to 3 cards a round · Health 40 and 8 a level · a band of 3 · breaks at 19 (48% of its Health, at every level) · serves · first met at level 0
 
 > They have a warrant from a court that sells them. One of them can nearly read it.
 
@@ -1713,9 +1717,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The warrant must be read to the end. Leave it unspoiled behind its 9 Guard, then take or stop the 16 that follows.
 
-**Spoils.** *Slain:* Coin. A price on your head, and the Thief-Taker sets out. *Broken:* Coin, and a report of resisting that follows you to the next town. *Yielded to:* A fine of 8 coin. If you cannot pay, the Brand. The Bailiff’s Men are dead. The warrant is still good. The Bailiff’s Men run. The report will say there were ten of you.
+**Spoils.** *Slain:* Coin. A price on your head, and the Thief-Taker sets out. *Let go:* Coin, and a report of resisting that follows you to the next town. *Yielded to:* A fine of 8 coin. If you cannot pay, the Brand. The Bailiff’s Men are dead. The warrant is still good. The Bailiff’s Men run. The report will say there were ten of you.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Parry + Clap in Irons / Lock Shields + Levy a Fine / Parry + Cudgel. *Let go, it gives:* Favour with its realm.
 
 **Schools.** Draws on common. Punishes quick. **Teaches:** Burdens with a price, and coin as a way through a fight.
 
@@ -1746,7 +1750,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: It is shown before you act, and it is 2 heavier for every blow you strike that round. To see it you need only let it come.
 
-**Spoils.** *Slain:* His shield, or coin. *Broken:* Only if frightened: he asks who won, and gives up the shield when you tell him.
+**Spoils.** *Slain:* His shield, or coin. *Let go:* Only if frightened: he asks who won, and gives up the shield when you tell him.
 
 **Schools.** Draws on counter. Punishes quick. **Teaches:** Counter-fighting, from the wrong side of it.
 
@@ -1754,7 +1758,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Pit’s Favourite
 
-`pitfighter` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 43 and 4 a level · breaks at 12 · first met at level 0
+`pitfighter` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 43 and 4 a level · breaks at 12 (28% of its Health, at every level) · first met at level 0
 
 > In a bad year the ox was sold, and he pulled the plough himself until the pit paid better.
 
@@ -1785,9 +1789,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: It is shown often. What it costs depends on you: guard that round and every later blow of his is 1 heavier.
 
-**Spoils.** *Slain:* The purse. The crowd remembers how. *Broken:* The purse, and a name in this town. *Yielded to:* You lose your stake.
+**Spoils.** *Slain:* The purse. The crowd remembers how. *Let go:* The purse, and a name in this town. *Yielded to:* You lose your stake.
 
-*Yield:* You lose half your coin, rounded up. *Terms:* The crowd. Deal 12 or more in a round and they are yours: 1 more Effort next round. Gain more Guard than you deal damage in a round and they are his: his attacks deal 3 more for the rest of the fight. A Foul card counts as 12 dealt.
+*Yield:* You lose half your coin, rounded up. *Once broken:* a last stand: it never gets away, nothing of it is halved, and its cards give no Guard. Its rounds then: Go for the Throat + Knee / Harder Each Time + Knee / Go for the Throat + Press the Hurt. *Let go, it gives:* Renown. *Terms:* The crowd. Deal 12 or more in a round and they are yours: 1 more Effort next round. Gain more Guard than you deal damage in a round and they are his: his attacks deal 3 more for the rest of the fight. A Foul card counts as 12 dealt.
 
 **Schools.** Draws on foul and heavy. Punishes counter and oath. **Teaches:** A third party scores the fight. Turtling is punished for good.
 
@@ -1795,7 +1799,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Sergeant-at-Arms
 
-`sergeant` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 31 and 6 a level · breaks at 10 · serves · first met at level 0
+`sergeant` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 34 and 7 a level · breaks at 16 (47% of its Health, at every level) · serves · first met at level 0
 
 > Twenty years of other men’s mistakes, the first of them at Hoar Field.
 
@@ -1824,9 +1828,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Leave Guard on him when the Rush is shown: it deals what you did not break.
 
-**Spoils.** *Slain:* Coin and a card, Common or Uncommon. His lord hears of it. *Broken:* Coin and a card, Common or Uncommon. *Yielded to:* A fine of 10 coin.
+**Spoils.** *Slain:* Coin and a card, Common or Uncommon. His lord hears of it. *Let go:* Coin and a card, Common or Uncommon. *Yielded to:* A fine of 10 coin.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Guard + Strike / Parry + Shield Rush / Brace + Strike. *Let go, it gives:* Favour with its realm.
 
 **Schools.** Draws on counter and common. Punishes quick and bleed. **Teaches:** Counter: rounds when attacking is simply wrong, and Guard as a weapon.
 
@@ -1896,7 +1900,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Parry and Answer must be shown, and it is shown on the rounds you would rather be attacking.
 
-**Spoils.** *Slain:* Coin, and a rare card of steel. *Broken:* She salutes, and tells the door you may pass.
+**Spoils.** *Slain:* Coin, and a rare card of steel. *Let go:* She salutes, and tells the door you may pass.
 
 *Terms:* To first blood. Whoever loses 10 or more Health in one round has lost. Nobody dies.
 
@@ -1904,7 +1908,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Tax Farmer and His Guard †
 
-`taxfarmer` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 11 a level · a band of 4 · breaks at 16 · serves · first met at level 0
+`taxfarmer` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 12 a level · a band of 4 · breaks at 23 (50% of its Health, at every level) · serves · first met at level 0
 
 > He bought four years of the king’s tolls. This is the fourth, and he is short.
 
@@ -1936,9 +1940,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The count must finish once: 6 coin gone.
 
-**Spoils.** *Slain:* The strongbox, less whatever was counted out of it. *Broken:* He pays you to stop: the strongbox, less what was counted, and no card. *Yielded to:* You pay the tax: 10 coin, at any moment in the fight. The Tax Farmer and His Guard are dead. The strongbox is open. The guard is gone, and the Tax Farmer pays you to stop.
+**Spoils.** *Slain:* The strongbox, less whatever was counted out of it. *Let go:* He pays you to stop: the strongbox, less what was counted, and no card. *Yielded to:* You pay the tax: 10 coin, at any moment in the fight. The Tax Farmer and His Guard are dead. The strongbox is open. The guard is gone, and the Tax Farmer gives you what he wears to make you stop.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Levy a Fine + Cudgel / Lock Shields + Lien / Rifle the Pack + Levy a Fine. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on company and counter. Punishes curse and counter. **Teaches:** Spoiling a wind-up that costs coin, not Health.
 
@@ -1978,13 +1982,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None to see it. The risk is the one kicked by the last of them.
 
-**Spoils.** *Slain:* The rope, which someone will pay for, and what was in their pockets. *Broken:* They do not break. The Hanged Men lie still, and this time on the ground.
+**Spoils.** *Slain:* The rope, which someone will pay for, and what was in their pockets. *Let go:* They do not break. The Hanged Men lie still, and this time on the ground.
 
 **Schools.** Draws on fear. Punishes bleed and curse. **Teaches:** That a band is not always weaker for being smaller: sometimes the whole Health has to go in two rounds.
 
 ### The Grey Sister †
 
-`greysister` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 30 and 6 a level · breaks at 8 · first met at level 0
+`greysister` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 33 and 7 a level · breaks at 15 (45% of its Health, at every level) · first met at level 0
 
 > She nursed for the Grey Sisters of Thessane until she saw how much quicker it could be.
 
@@ -2013,9 +2017,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Absolve must be shown. It heals her 6 each time, and takes off what you laid on her.
 
-**Spoils.** *Slain:* Her satchel: salve, and something stronger. *Broken:* She goes back to her rounds. A pot of salve. *Yielded to:* She takes a pot of salve, or 5 coin.
+**Spoils.** *Slain:* Her satchel: salve, and something stronger. *Let go:* She goes back to her rounds. A pot of salve. *Yielded to:* She takes a pot of salve, or 5 coin.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Guard + Dirt in Your Face / Brace + Knit / Guard + Coated Edge. *Let go, it gives:* Health and Nerve.
 
 **Schools.** Draws on faith and foul. Punishes curse, bleed and fear. **Teaches:** Spending a slow build before it is wiped, and staying above half Health.
 
@@ -2046,7 +2050,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None to see it. Each lash makes every later blow 2 heavier.
 
-**Spoils.** *Slain:* Nothing they owned. A scourge, if you want one. *Broken:* They never break. The Flagellants are dead, and look no different for it.
+**Spoils.** *Slain:* Nothing they owned. A scourge, if you want one. *Let go:* They never break. The Flagellants are dead, and look no different for it.
 
 *In its place:* Band of 4, 12 Health each. Each round every man standing loses 2 Health and their blows grow by 2. They never break. Left alone behind Guard for five rounds, they fall down by themselves.
 
@@ -2086,13 +2090,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The Ram is shown in round 1. The price is every round you let it stay.
 
-**Spoils.** *Slain:* Coin and a card, Common or Uncommon. *Broken:* He does not break. He is on a contract.
+**Spoils.** *Slain:* Coin and a card, Common or Uncommon. *Let go:* He does not break. He is on a contract.
 
 **Schools.** Draws on heavy and common. Punishes counter and curse. **Teaches:** A threat that grows, and a price that does not.
 
 ### The Halberdiers
 
-`halberdiers` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 8 a level · a band of 3 · breaks at 10 · serves · first met at level 0
+`halberdiers` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 9 a level · a band of 3 · breaks at 20 (43% of its Health, at every level) · serves · first met at level 0
 
 > They know three movements. Nobody has needed the fourth.
 
@@ -2115,15 +2119,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: Three must be played: let the count run through One and Two without cancelling either.
 
-**Spoils.** *Slain:* Three halberds, and the drill book. *Broken:* Coin. They march off in step. *Yielded to:* They take half your purse, by the count. The Halberdiers are dead, in a row. The Halberdiers ground their halberds and step back, in step. The Halberdiers take half your purse and form up again.
+**Spoils.** *Slain:* Three halberds, and the drill book. *Let go:* Coin. They march off in step. *Yielded to:* They take half your purse, by the count. The Halberdiers are dead, in a row. The Halberdiers ground their halberds and step back, in step. The Halberdiers take half your purse and form up again.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Lock Shields + Strike / Lock Shields + All at Once / Set Spears + The Hook. *Let go, it gives:* Favour with its realm.
 
 **Schools.** Draws on counter and tempo. Punishes curse and oath. **Teaches:** Breaking a rhythm, and what it costs to let it run.
 
 ### The Confessor
 
-`confessor` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 35 and 6 a level · breaks at 8 · serves · first met at level 0
+`confessor` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 39 and 7 a level · breaks at 17 (44% of its Health, at every level) · serves · first met at level 0
 
 > He will hear what you are afraid of. Then it is his.
 
@@ -2152,21 +2156,21 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: What You Fear is shown only while you have Nerve.
 
-**Spoils.** *Slain:* His stole, and a great many secrets nobody can use now. *Broken:* Coin. What he heard, he keeps. *Yielded to:* He takes half your purse as penance. The Confessor is dead. What he knew of you died with him. The Confessor draws back. He keeps what he heard. The Confessor takes half your purse as penance, and absolves you.
+**Spoils.** *Slain:* His stole, and a great many secrets nobody can use now. *Let go:* Coin. What he heard, he keeps. *Yielded to:* He takes half your purse as penance. The Confessor is dead. What he knew of you died with him. The Confessor draws back. He keeps what he heard. The Confessor takes half your purse as penance, and absolves you.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Guard + Go in Peace / Hard Question + Strike / Guard + Sap the Will. *Let go, it gives:* sites near you shown, and more than others give.
 
 **Schools.** Draws on faith and fear. Punishes oath. **Teaches:** That Nerve kept is not always Nerve saved.
 
 ### The Keeper of the Fingers
 
-`fingerkeeper` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 36 and 6 a level · breaks at 8 · serves · first met at level 0
+`fingerkeeper` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 40 and 7 a level · breaks at 18 (45% of its Health, at every level) · serves · first met at level 0
 
 > Hazel Priory counts Saint Velian’s fingers every feast. This year the count was wrong, and it was Brother Tatwine’s year.
 
 **Habit.** When the enemy plays The Count Is Short, the enemy gains 7 Guard, and in the next round the first Attack card you play also costs 1 Nerve. If you have no Nerve in that round, you cannot play an Attack card.
 
-**Twist.** Keep 1 Nerve for the rounds after The Count Is Short, or plan those rounds without an Attack card. The enemy breaks at 8 Health and pays a ransom of 10 coin.
+**Twist.** Keep 1 Nerve for the rounds after The Count Is Short, or plan those rounds without an Attack card.
 
 **Its rounds, again and again.**
 
@@ -2189,21 +2193,21 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: The Count Is Short comes in round 3. It only has to be shown.
 
-**Spoils.** *Slain:* The key of the reliquary. Count what is in it before you tell anybody. *Broken:* The ransom: 10 coin, from the offering box. *Yielded to:* He takes half your purse for the saint. The Keeper of the Fingers is dead. The count is his successor’s trouble. The Keeper of the Fingers opens the offering box. He will tell the prior the count was right. The Keeper of the Fingers takes half your purse for the saint, and counts it twice.
+**Spoils.** *Slain:* The key of the reliquary. Count what is in it before you tell anybody. *Let go:* Something out of the offering box. *Yielded to:* He takes half your purse for the saint. The Keeper of the Fingers is dead. The count is his successor’s trouble. The Keeper of the Fingers opens the offering box. He will tell the prior the count was right. The Keeper of the Fingers takes half your purse for the saint, and counts it twice.
 
-*Yield:* You lose half your coin, rounded up. *Ransom:* Broken: 10 coin, from the offering box. Slain: no ransom.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Guard + Jostle / The Count Is Short + In and Out / Guard + Hard Question. *Let go, it gives:* a piece of gear.
 
 **Schools.** Draws on faith. Punishes quick and heavy. **Teaches:** What a Nerve is worth when an attack costs one.
 
 ### Ceolwulf
 
-`ceolwulf` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 38 and 7 a level · Armour 2 · breaks at 6 · first met at level 0
+`ceolwulf` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 8 a level · Armour 2 · breaks at 17 (40% of its Health, at every level) · first met at level 0
 
 > The one knight of the Vigil who walked home. He has not said how.
 
 **Habit.** Armour 2: each of your attacks deals 2 less damage. In every round in which your attacks take Health from the enemy, Hoar Field gives the enemy 4 Fear, and Fear raises the breaking point. In every round in which they take none, 4 of that Fear goes away.
 
-**Twist.** Take Health from the enemy in every round, even a little, and the enemy breaks at up to half Health. A broken enemy pays a ransom of 20 coin and leaves no trophy. Many small attacks lose most of their damage to Armour.
+**Twist.** Take Health from the enemy in every round, even a little, and the enemy breaks at up to half Health. A broken enemy does everything by half and tries to get away. Many small attacks lose most of their damage to Armour.
 
 **Its rounds, again and again.**
 
@@ -2222,13 +2226,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 - **Hoar Field** (attack): **Reads you**. Deals 6. If your attacks take Health from the enemy this round, the enemy gains 4 **Fear**. If not, the Fear on the enemy goes down by 4.
 
-**Signature: Hoar Field.** Trophy: **Hoar Field** (attack, 1 Effort, rare). Deal 6. If your attacks have made the enemy lose Health this round, the enemy gains 4 **Fear**. *Upgraded:* Deal 8. If your attacks have made the enemy lose Health this round, the enemy gains 6 **Fear**. *Fits:* The Terror, and anyone who would rather be paid a ransom than take a head.
+**Signature: Hoar Field.** Trophy: **Hoar Field** (attack, 1 Effort, rare). Deal 6. If your attacks have made the enemy lose Health this round, the enemy gains 4 **Fear**. *Upgraded:* Deal 8. If your attacks have made the enemy lose Health this round, the enemy gains 6 **Fear**. *Fits:* The Terror, and anyone who would rather see a back than take a head.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. Hoar Field is the first card of the fight.
 
-**Spoils.** *Slain:* A harness with the Vigil’s badge filed off. No ransom. *Broken:* The ransom: 20 coin. He walks home again. *Yielded to:* He takes half your purse and does not look at you. Ceolwulf is dead. Now none of the Vigil came home. Ceolwulf lowers his sword and walks away, as he did once before. Ceolwulf takes half your purse and does not look at you.
+**Spoils.** *Slain:* A harness with the Vigil’s badge filed off. *Let go:* Nothing. He walks home again, and tells it. *Yielded to:* He takes half your purse and does not look at you. Ceolwulf is dead. Now none of the Vigil came home. Ceolwulf lowers his sword and walks away, as he did once before. Ceolwulf takes half your purse and does not look at you.
 
-*Yield:* You lose half your coin, rounded up. *Ransom:* Broken: 20 coin. Slain: his harness, and no ransom.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it goes behind its Guard and soon gets away. Its rounds then: Parry + Fade / Shield-Arm + Strike / Bristle + In and Out. *Let go, it gives:* Renown.
 
 **Schools.** Draws on oath and heavy. Punishes quick. **Teaches:** That steady pressure breaks a man whom one great blow does not.
 
@@ -2266,13 +2270,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: None. But the Sisters still keep a place.
 
-**Spoils.** *Slain:* An Uncommon card. Oslac would pay for the head, and bill the parish for two. *Broken:* She does not break. Hildeth is dead. The Bleak Sisters are one short, as they were before.
+**Spoils.** *Slain:* An Uncommon card. Oslac would pay for the head, and bill the parish for two. *Let go:* She does not break. Hildeth is dead. The Bleak Sisters are one short, as they were before.
 
 **Schools.** Draws on heavy, curse and tempo. Punishes counter and rite. **Teaches:** The Rite from the other side: it ripens where you can see it, and it is ended by Health taken in one round.
 
 ### Ingeld Landless
 
-`r-ingeld` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 39 and 7 a level · breaks at 6 · first met at level 0
+`r-ingeld` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 43 and 8 a level · breaks at 18 (42% of its Health, at every level) · first met at level 0
 
 > He had four farms and a mill in Aldricmark. He has the sword still.
 
@@ -2303,15 +2307,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The coin that he carried. *Broken:* He pays for his life, as he would have made you pay. Ingeld Landless is dead. Nobody will ask for the farms now. Ingeld lowers the point, bows, and goes.
+**Spoils.** *Slain:* The coin that he carried. *Let go:* He pays for his life, as he would have made you pay. Ingeld Landless is dead. Nobody will ask for the farms now. Ingeld lowers the point, bows, and goes.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Guard + Strike / Brace + Paid by the Head / Shield-Arm + Strike. *Let go, it gives:* a piece of gear.
 
 **Schools.** Draws on heavy. Punishes blood. **Teaches:** That half your Health is a line somebody else can see.
 
 ### Yrsa Eel-Knife
 
-`r-yrsa` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 41 and 6 a level · breaks at 8 · first met at level 0
+`r-yrsa` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 45 and 7 a level · breaks at 19 (42% of its Health, at every level) · first met at level 0
 
 > Gutted eels at nine on the Reaver Coast. Found that the wrist is the same.
 
@@ -2341,15 +2345,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The coin that she carried. Some of it may have been yours. *Broken:* She throws the purse one way and runs the other. Yrsa Eel-Knife is dead. The knife is cleaner than she was. Yrsa throws you the purse and is over the wall.
+**Spoils.** *Slain:* The coin that she carried. Some of it may have been yours. *Let go:* She throws a thing one way and runs the other. Yrsa Eel-Knife is dead. The knife is cleaner than she was. Yrsa throws you what she was holding and is over the wall.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Brace + Nick / Sway Aside + Gash / Brace + Cornered. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on bleed. Punishes blood. **Teaches:** What a full purse is good for.
 
 ### Faucane the Courteous
 
-`r-faucane` · stage 2 · gatekeeper · 2 cards a round · Health 33 and 6 a level · breaks at 7 · first met at level 0
+`r-faucane` · stage 2 · gatekeeper · 2 cards a round · Health 36 and 7 a level · breaks at 16 (44% of its Health, at every level) · first met at level 0
 
 > Struck from the fencing guild at Valosse for being right.
 
@@ -2380,15 +2384,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The coin that he carried, sorted by size. *Broken:* He concedes the bout, pays, and thanks you for it. Faucane the Courteous is dead. He said “after you”, and was wrong. Faucane salutes with the blade, and concedes.
+**Spoils.** *Slain:* The coin that he carried, sorted by size. *Let go:* He concedes the bout, pays, and thanks you for it. Faucane the Courteous is dead. He said “after you”, and was wrong. Faucane salutes with the blade, and concedes.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Parry + Lunge / Brace + In and Out / Guard + Get Inside. *Let go, it gives:* Renown.
 
 **Schools.** Draws on counter and heavy. Punishes quick. **Teaches:** That a round without an attack can be worth 6 damage.
 
 ### Gwinoss Black-Thread
 
-`r-gwinoss` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 6 a level · breaks at 7 · first met at level 0
+`r-gwinoss` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 7 a level · breaks at 19 (41% of its Health, at every level) · first met at level 0
 
 > Read at the college in Hendreth until they found out what.
 
@@ -2419,15 +2423,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The coin that she carried, in a knotted cloth. *Broken:* She cuts one knot, drops the purse, and is gone. Gwinoss Black-Thread is dead. One of the knots comes undone by itself. Gwinoss cuts the thread and backs away.
+**Spoils.** *Slain:* The coin that she carried, in a knotted cloth. *Let go:* She cuts one knot, drops the purse, and is gone. Gwinoss Black-Thread is dead. One of the knots comes undone by itself. Gwinoss cuts the thread and backs away.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Ward Sign + Open Vein / Brace + Tally / Ward Sign + Wish You Ill. *Let go, it gives:* sites near you shown, and more than others give.
 
 **Schools.** Draws on curse. Punishes quick and nerve. **Teaches:** That a card played is not always a card gained.
 
 ### Sister Basilene
 
-`r-basilene` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 38 and 7 a level · breaks at 9 · first met at level 0
+`r-basilene` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 8 a level · breaks at 19 (45% of its Health, at every level) · first met at level 0
 
 > Her house at Thessane burned. She did not wait for it to be built again.
 
@@ -2457,15 +2461,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The alms that she carried. They were meant for somebody. *Broken:* She gives you the alms bag without a word. Sister Basilene is dead. Somebody on the road will wait for her. Sister Basilene puts her own staff down. “Enough, then.”
+**Spoils.** *Slain:* The alms that she carried. They were meant for somebody. *Let go:* She gives you the alms bag without a word. Sister Basilene is dead. Somebody on the road will wait for her. Sister Basilene puts her own staff down. “Enough, then.”
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Guard + Strike / Brace + The Verger’s Rod / Prayer + Strike. *Let go, it gives:* Health and Nerve.
 
 **Schools.** Draws on faith. Punishes fear and nerve. **Teaches:** That mercy is also a way to win a fight.
 
 ### Torga Snow-Foot
 
-`r-torga` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 38 and 6 a level · breaks at 7 · first met at level 0
+`r-torga` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 7 a level · breaks at 18 (43% of its Health, at every level) · first met at level 0
 
 > Walked out of Varsk in midwinter. The four sent after her did not walk back.
 
@@ -2496,15 +2500,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The coin that she carried, and hardly any. *Broken:* She leaves the purse on a stone and is gone in the trees. Torga Snow-Foot is dead. Snow would have covered her. Torga is gone between the trees. The purse lies on a stone.
+**Spoils.** *Slain:* The coin that she carried, and hardly any. *Let go:* She leaves a mark on a stone and is gone in the trees. Torga Snow-Foot is dead. Snow would have covered her. Torga is gone between the trees. She has left you a mark on a stone, and it points somewhere.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it bolts, without Guard. Its rounds then: Left, Right + Snap Shot / Needlework + Strew Caltrops. *Let go, it gives:* sites near you shown.
 
 **Schools.** Draws on quick and counter. Punishes counter. **Teaches:** That perfect defence can be a mistake.
 
 ### Pravel and His Three
 
-`r-pravel` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · a band of 4 · breaks at 9 · first met at level 0
+`r-pravel` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 48 and 8 a level · a band of 4 · breaks at 21 (44% of its Health, at every level) · first met at level 0
 
 > A sergeant of Sevar with three men left of sixty. He has not disbanded them.
 
@@ -2535,9 +2539,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The pay chest. It was three weeks behind. *Broken:* He counts the men he has left, and gives you the pay chest. Pravel is dead, and his three with him. The company is dissolved. Pravel calls them off. “That is enough. Fall in.”
+**Spoils.** *Slain:* The pay chest. It was three weeks behind. *Let go:* He counts the men he has left, and gives you the pay chest. Pravel is dead, and his three with him. The company is dissolved. Pravel calls them off. “That is enough. Fall in.”
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Lock Shields + Hired Spear / Guard + All at Once / Set Spears + Hired Spear. *Let go, it gives:* Favour with its realm.
 
 **Schools.** Draws on company. Punishes curse. **Teaches:** Bands: damage dealt early is damage saved later.
 
@@ -2581,7 +2585,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Lamidor the Helpful
 
-`r-lamidor` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 40 and 6 a level · breaks at 9 · first met at level 0
+`r-lamidor` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 19 (43% of its Health, at every level) · first met at level 0
 
 > Knows a shorter way, a better inn, and what you owe him for it.
 
@@ -2612,9 +2616,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The coin that he carried, from many purses. *Broken:* He turns out his pockets, and is so very sorry. Lamidor is dead. Several people will be glad, and a few will look for their money. Lamidor turns out his pockets, talking, and runs.
+**Spoils.** *Slain:* The coin that he carried, from many purses. *Let go:* He turns out his pockets, and is so very sorry. Lamidor is dead. Several people will be glad, and a few will look for their money. Lamidor turns out his pockets, talking, and runs.
 
-*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. Coin the enemy took from you during the fight is not returned. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: In and Out + Strew Caltrops / Behind Somebody Else + Knee / Sway Aside + Dirt in Your Face. *Let go, it gives:* sites near you shown, and more than others give.
 
 **Schools.** Draws on foul and curse. Punishes faith. **Teaches:** To read what a gift costs.
 
@@ -2656,13 +2660,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* Nothing. She sold it all on the way. *Broken:* She does not break. Harka Dry-Eye is dead. You close her eyes. It takes two tries.
+**Spoils.** *Slain:* Nothing. She sold it all on the way. *Let go:* She does not break. Harka Dry-Eye is dead. You close her eyes. It takes two tries.
 
 **Schools.** Draws on heavy. Punishes blood. **Teaches:** That a forced march is paid for twice.
 
 ### Madoss and His Hounds
 
-`h-madoss` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 7 a level · a band of 4 · breaks at 9 · first met at level 0
+`h-madoss` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 8 a level · a band of 4 · breaks at 20 (43% of its Health, at every level) · first met at level 0
 
 > Three dogs and a man on one rope. The dogs decide where it goes.
 
@@ -2692,15 +2696,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* His pay, half of it already spent on meat. *Broken:* He calls the dogs off, and pays to keep them. Madoss is dead. The dogs lie down beside him and will not be moved. Madoss whistles. The dogs go with him, and look back once.
+**Spoils.** *Slain:* His pay, half of it already spent on meat. *Let go:* He calls the dogs off, and pays to keep them. Madoss is dead. The dogs lie down beside him and will not be moved. Madoss whistles. The dogs go with him, and look back once.
 
-*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Lock Shields + Latch On / Brace + Bite / Hackles Up + Cudgel. *Let go, it gives:* Favour with its realm.
 
 **Schools.** Draws on bleed. Punishes quick. **Teaches:** What Bleed is for, from the wrong end of it.
 
 ### Bastane the Reasonable
 
-`h-bastane` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 40 and 6 a level · breaks at 9 · first met at level 0
+`h-bastane` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 19 (43% of its Health, at every level) · first met at level 0
 
 > He has brought in forty, and quarrelled with none of them.
 
@@ -2736,15 +2740,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* What he was paid in advance. *Broken:* He pays you what you would have been worth, less costs. Bastane is dead. The warrant in his coat has your nose right and nothing else. Bastane puts up his blade. There are easier people, he says.
+**Spoils.** *Slain:* What he was paid in advance. *Let go:* He pays you what you would have been worth, less costs. Bastane is dead. The warrant in his coat has your nose right and nothing else. Bastane puts up his blade. There are easier people, he says.
 
-*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Brace + Strike / Cast the Net + Clap in Irons / Parry + Hemmed In. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on counter. Punishes heavy. **Teaches:** That somebody may want you alive, and that it is no comfort.
 
 ### Tervesse of the Questions
 
-`h-tervesse` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 40 and 6 a level · breaks at 8 · first met at level 0
+`h-tervesse` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 19 (43% of its Health, at every level) · first met at level 0
 
 > She buys a cup at every inn, and lets people talk. They always do.
 
@@ -2774,15 +2778,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* A purse of small coin, all of it meant for barkeepers. *Broken:* She pays you to forget her face. You had not seen it. Tervesse is dead. The notebook has eleven pages on you. They are fair. Tervesse shuts the notebook and is gone among the people.
+**Spoils.** *Slain:* A purse of small coin, all of it meant for barkeepers. *Let go:* She pays you to forget her face. You had not seen it. Tervesse is dead. The notebook has eleven pages on you. They are fair. Tervesse shuts the notebook and is gone among the people.
 
-*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Fade + Wish You Ill / Brace + Coated Edge / Hard Question + Shiv. *Let go, it gives:* sites near you shown, and more than others give.
 
 **Schools.** Draws on foul. Punishes nerve. **Teaches:** What it costs to have been seen.
 
 ### Ulden the Exact
 
-`h-ulden` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 42 and 7 a level · breaks at 9 · first met at level 0
+`h-ulden` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 46 and 8 a level · breaks at 20 (43% of its Health, at every level) · first met at level 0
 
 > He has your word here, in writing, with the date.
 
@@ -2812,15 +2816,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* The strongbox. It holds other people’s promises, and a little coin. *Broken:* He writes the debt off, and initials it. Ulden is dead. The page with your name on it is blotted now. Ulden strikes a line through your name, very straight, and goes.
+**Spoils.** *Slain:* The strongbox. It holds other people’s promises, and a little coin. *Let go:* He writes the debt off, and initials it. Ulden is dead. The page with your name on it is blotted now. Ulden strikes a line through your name, very straight, and goes.
 
-*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Levy a Fine + Strike / Guard + Lien / Hard Question + Brace. *Let go, it gives:* Favour with its realm, and more than others give.
 
 **Schools.** Draws on tempo. Punishes nerve. **Teaches:** To empty your hand.
 
 ### Cynewulf the Barefoot
 
-`h-cynewulf` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 48 and 8 a level · breaks at 8 · fearless · first met at level 0
+`h-cynewulf` · stage 2 · gatekeeper · 2 to 3 cards a round · Health 48 and 8 a level · breaks at 8 (17% of its Health, at every level) · fearless · first met at level 0
 
 > He has walked after eleven sinners. Nine came back with him.
 
@@ -2850,9 +2854,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* A begging bowl with four coins in it. And a hard look from the next priest. *Broken:* He empties the alms bowl into your hands, and blesses you for it. Cynewulf the Barefoot is dead. His feet are the cleanest thing about him. Cynewulf kneels, gets up, and walks back the way he came.
+**Spoils.** *Slain:* A begging bowl with four coins in it. And a hard look from the next priest. *Let go:* He empties the alms bowl into your hands, and blesses you for it. Cynewulf the Barefoot is dead. His feet are the cleanest thing about him. Cynewulf kneels, gets up, and walks back the way he came.
 
-*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned. *Once broken:* a last stand: it never gets away, nothing of it is halved, and its cards give no Guard. Its rounds then: The Other Cheek + The Verger’s Rod / Brimstone + Pilgrim’s Staff / The Verger’s Rod + Pilgrim’s Staff. *Let go, it gives:* Renown.
 
 **Schools.** Draws on faith. Punishes quick. **Teaches:** To do nothing, once, on purpose.
 
@@ -2967,7 +2971,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### Marshal Raedwulf
 
-`h-raedwulf` · stage 3 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 7 · first met at level 0
+`h-raedwulf` · stage 3 · gatekeeper · 2 to 3 cards a round · Health 44 and 7 a level · breaks at 7 (16% of its Health, at every level) · first met at level 0
 
 > Marshal to a lord who is dead. Nobody has told him to stop.
 
@@ -2997,9 +3001,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* His lord’s last pay, never counted. *Broken:* He gives you the purse his lord gave him. Marshal Raedwulf is dead. The horse stands where he fell off it. Raedwulf salutes the empty air beside you, and rides home.
+**Spoils.** *Slain:* His lord’s last pay, never counted. *Let go:* He gives you the purse his lord gave him. Marshal Raedwulf is dead. The horse stands where he fell off it. Raedwulf salutes the empty air beside you, and rides home.
 
-*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned.
+*Yield:* You lose half your coin, rounded up. The enemy takes it as settled and goes home. Coin the enemy took from you during the fight is not returned. *Once broken:* a last stand: it never gets away, nothing of it is halved, and its cards give no Guard. Its rounds then: The Second Pass + Strike / Lunge + Hooves / Hew. *Let go, it gives:* Renown.
 
 **Schools.** Draws on heavy. Punishes quick. **Teaches:** To set your feet before you swing.
 
@@ -3041,7 +3045,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* What they had saved between them. *Broken:* They do not break. The household is dead. The boy ran. Somebody has to tell it.
+**Spoils.** *Slain:* What they had saved between them. *Let go:* They do not break. The household is dead. The boy ran. Somebody has to tell it.
 
 **Schools.** Draws on company. Punishes fear. **Teaches:** That a lord is also what he fed.
 
@@ -3083,7 +3087,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** 50 in 100, if the signature was shown. What seeing it costs: None. It is the first card of the fight.
 
-**Spoils.** *Slain:* What was put into the grave with him. *Broken:* He does not break. Uthe lies down again. This time you put the stone back.
+**Spoils.** *Slain:* What was put into the grave with him. *Let go:* He does not break. Uthe lies down again. This time you put the stone back.
 
 **Schools.** Draws on faith. Punishes curse. **Teaches:** To put the stone back.
 
@@ -3091,7 +3095,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Drunk Knight †
 
-`drunkknight` · stage 1 · boss · 2 cards a round · Health 44 and 9 a level · Armour 3 · breaks at 12 · first met at level 0
+`drunkknight` · stage 1 · boss · 2 cards a round · Health 48 and 10 a level · Armour 3 · breaks at 22 (46% of its Health, at every level) · first met at level 0
 
 > He lost his lord at the ford and his horse at dice.
 
@@ -3126,9 +3130,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Do not spoil the sway: the swing must come, and you must be standing after it. He shows the Drill more once he is sober, at half Health.
 
-**Spoils.** *Slain:* A Mail Shirt, dented. No ransom. *Broken:* The ransom: 12 coin from his family, eventually. No mail. *Yielded to:* He takes half your purse and tells you about his wars.
+**Spoils.** *Slain:* A Mail Shirt, dented. *Let go:* Something of his that he will not miss before noon. *Yielded to:* He takes half your purse and tells you about his wars.
 
-*Yield:* You lose half your coin, rounded up. *Ransom:* Broken: 12 coin from his family, eventually. Slain: a Mail Shirt, dented.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Dirt in Your Face + In and Out / Brace + Jostle / Brace + Harder Each Time. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on heavy. Punishes quick. **Teaches:** Armour, and Spoil with a reason to refuse it.
 
@@ -3138,13 +3142,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Hedge Knight ◆
 
-`hedgeknight` · stage 2 · boss · 2 to 3 cards a round · Health 42 and 11 a level · Armour 3 · breaks at 20 · first met at level 0
+`hedgeknight` · stage 2 · boss · 2 to 3 cards a round · Health 46 and 12 a level · Armour 3 · breaks at 23 (50% of its Health, at every level) · first met at level 0
 
 > The war took his land and left him a horse, a harness, and no reason to be civil.
 
 **Habit.** Armour 3: each of your attacks deals 3 less damage. Couch the Lance is a Wind-up for The Lance, which deals 25 damage. The enemy breaks early, at about 20 Health.
 
-**Twist.** A broken enemy pays a ransom of 20 coin and leaves no trophy. A slain enemy can leave a trophy and pays no ransom. Against Couch the Lance, 1 strong attack reaches the Spoil number through Armour, and many small ones do not.
+**Twist.** The enemy breaks early, and then only half of each lance reaches you. Against Couch the Lance, 1 strong attack reaches the Spoil number through Armour, and many small ones do not.
 
 **Its rounds, again and again.**
 
@@ -3174,9 +3178,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Lance must land: 25, after a round in which you chose not to take 10 from a man in Armour 3.
 
-**Spoils.** *Slain:* His harness, and no ransom. *Broken:* The ransom: 20 coin. *Yielded to:* He takes your purse and the thing in your hand.
+**Spoils.** *Slain:* His harness. *Let go:* A piece of the harness, unbuckled and handed over. *Yielded to:* He takes your purse and the thing in your hand.
 
-*Yield:* You lose half your coin, rounded up. *Ransom:* Broken: 20 coin. Slain: his harness, and no ransom.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Parry + Strike / Visor Down + Dirt in Your Face / Brace + In and Out. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on heavy and oath. Punishes quick and bleed. **Teaches:** Spoil through Armour: seven Strikes will not do it and one Hew will.
 
@@ -3184,7 +3188,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Reavers
 
-`reavers` · stage 2 · boss · 2 to 3 cards a round · Health 48 and 14 a level · a band of 4 · breaks at 12 · first met at level 0
+`reavers` · stage 2 · boss · 2 to 3 cards a round · Health 53 and 15 a level · a band of 4 · breaks at 24 (45% of its Health, at every level) · first met at level 0
 
 > Sea-king Tavrel promised every crew land. These have come to look at theirs.
 
@@ -3221,13 +3225,15 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: All Hands is shown early and often: it is worst in the first round, when all four stand.
 
-**Spoils.** *Slain:* Their take: coin, a Reaver’s Falchion. *Broken:* Coin. The river is full of boats going the other way. The Reavers are dead to the last man. What is left of the crew runs for the river.
+**Spoils.** *Slain:* Their take: coin, a Reaver’s Falchion. *Let go:* Coin. The river is full of boats going the other way. The Reavers are dead to the last man. What is left of the crew runs for the river.
+
+*Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Lock Shields + Strike / Brace + Gash / Lock Shields + All Hands. *Let go, it gives:* a piece of gear.
 
 **Schools.** Draws on bleed and company. Punishes counter and curse. **Teaches:** A band with a second act.
 
 ### The Reeve’s Champion
 
-`reeves-champion` · stage 2 · boss · 2 to 4 cards a round · Health 42 and 8 a level · Armour 2 · breaks at 8 · first met at level 0
+`reeves-champion` · stage 2 · boss · 2 to 4 cards a round · Health 46 and 9 a level · Armour 2 · breaks at 20 (43% of its Health, at every level) · first met at level 0
 
 > Trial by combat is still law in all eight realms, and every town keeps a man for it.
 
@@ -3263,9 +3269,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: He opens with the Salute. To First Blood must draw it: 11 on an open guard, and every later blow 2 heavier.
 
-**Spoils.** *Slain:* His fee, and the town’s long memory. *Broken:* His fee, and his respect, which is worth more here. *Yielded to:* He takes his fee from your purse.
+**Spoils.** *Slain:* His fee, and the town’s long memory. *Let go:* His fee, and his respect, which is worth more here. *Yielded to:* He takes his fee from your purse.
 
-*Yield:* You lose half your coin, rounded up. *In its place:* Armour 2. He keeps the town’s peace: if you bought off a fight inside, he opens with 14 Guard and a sneer. If you bought none, he salutes, and breaks at 15 Health, not 8.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Parry + Strike / Brace + Lunge / Parry + Stop-Hit. *Let go, it gives:* Favour with its realm. *In its place:* Armour 2. He keeps the town’s peace: if you bought off a fight inside, he opens with 14 Guard and a sneer. If you bought none, he salutes, and his breaking point is 7 Health higher.
 
 **Schools.** Draws on counter and oath. Punishes quick. **Teaches:** Reading cards that read you.
 
@@ -3349,7 +3355,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Both are his own cards and come round quickly, more quickly the less you paid him.
 
-**Spoils.** *Slain:* The boat is yours to the far bank, and his chest: the cards you paid, to take back one. *Broken:* He lands you, and gives back one card you paid.
+**Spoils.** *Slain:* The boat is yours to the far bank, and his chest: the cards you paid, to take back one. *Let go:* He lands you, and gives back one card you paid.
 
 *In its place:* Health 44. He fights only with what you paid him: the cards you gave up on the boat, played back at you in the order you paid them, 2 a round. Paid nothing, he does not bar the way out, and whoever waited on the far bank does.
 
@@ -3438,7 +3444,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Judgement must fall once: 20, on a round you could have spoiled.
 
-**Spoils.** *Slain:* The verdict, a purse from the court, and a rare card. *Broken:* He does not break. The court would notice.
+**Spoils.** *Slain:* The verdict, a purse from the court, and a rare card. *Let go:* He does not break. The court would notice.
 
 **Schools.** Draws on heavy and oath. Punishes foul and counter. **Teaches:** Saving a round’s strength for the round of the wind-up.
 
@@ -3446,13 +3452,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Captain Who Ploughs
 
-`ploughcaptain` · stage 2 · boss · 2 to 3 cards a round · Health 54 and 8 a level · breaks at 10 · first met at level 0
+`ploughcaptain` · stage 2 · boss · 2 to 3 cards a round · Health 59 and 9 a level · breaks at 25 (42% of its Health, at every level) · first met at level 0
 
 > He landed with forty men and a plough. The field belongs to somebody.
 
-**Habit.** Now and then the enemy offers Break Bread, and more often at half Health or less. If you do not attack in that round, the enemy is broken and you win the fight. Break Bread is also a Wind-up for The Old Trade, which deals 19 damage in the round after.
+**Habit.** Now and then the enemy offers Break Bread, and more often at half Health or less. If you do not attack in that round, the fight ends as if you had let the enemy go. Break Bread is also a Wind-up for The Old Trade, which deals 19 damage in the round after.
 
-**Twist.** A broken enemy pays a ransom of 15 coin and leaves no trophy. If you want the trophy, attack through the offer and have Guard for The Old Trade in the next round.
+**Twist.** An enemy you let go leaves no trophy. If you want the trophy, attack through the offer and have Guard for The Old Trade in the next round.
 
 **Its rounds, again and again.**
 
@@ -3475,13 +3481,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The change.** At 50% of its Health: it plays one card more a round. *He looks at the furrow, and then at you. His crew come up out of the barley.*
 
-**Signature: The Old Trade.** Trophy: **The Old Trade** (attack, 2 Effort, rare). Deal 14. If the enemy can break, the enemy gains 4 **Fear**. *Upgraded:* Deal 17. If the enemy can break, the enemy gains 6 **Fear**. *Fits:* Heavy decks that would rather take a ransom than a head, and the Terror as a blow that carries Fear.
+**Signature: The Old Trade.** Trophy: **The Old Trade** (attack, 2 Effort, rare). Deal 14. If the enemy can break, the enemy gains 4 **Fear**. *Upgraded:* Deal 17. If the enemy can break, the enemy gains 6 **Fear**. *Fits:* Heavy decks, and the Terror as a blow that carries Fear.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Old Trade must land: 19, in the round after you refused the bread.
 
-**Spoils.** *Slain:* A plough, a sea-chest, and a field with nobody in it. No ransom. *Broken:* The ransom: 15 coin. The crew put to sea before dark. The Captain Who Ploughs is dead in his own furrow. The Captain Who Ploughs breaks the loaf in two and gives you the larger half. By dark the ship is gone.
+**Spoils.** *Slain:* A plough, a sea-chest, and a field with nobody in it. *Let go:* Something out of the sea-chest. The crew put to sea before dark. The Captain Who Ploughs is dead in his own furrow. The Captain Who Ploughs breaks the loaf in two and gives you the larger half. By dark the ship is gone.
 
-*Ransom:* Broken: 15 coin, and the field goes back to whoever it belongs to. Slain: no ransom.
+*Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Brace + Strike / Bristle + Dirt in Your Face / Brace + Gash. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on heavy and company. Punishes curse. **Teaches:** That an enemy can offer terms, and what refusing them costs.
 
@@ -3577,7 +3583,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Free Company’s Captain †
 
-`captain` · stage 3 · boss · 2 to 4 cards a round · Health 38 and 5 a level · a band of 5 · breaks at 10 · first met at level 3
+`captain` · stage 3 · boss · 2 to 4 cards a round · Health 42 and 6 a level · a band of 5 · breaks at 19 (45% of its Health, at every level) · first met at level 3
 
 > Three kings hired him to hold Ironwall. He has written to all of them about the money.
 
@@ -3616,9 +3622,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The chest must be opened: every blow of theirs 3 heavier until the end.
 
-**Spoils.** *Slain:* The pay chest. *Broken:* The pay chest. One of them will follow you, for wages. *Yielded to:* You pay them off: 15 coin, at any moment in the fight. The Captain and the company are dead. The pay chest is yours. The company lays down its pikes. A trade is a trade.
+**Spoils.** *Slain:* The pay chest. *Let go:* The pay chest. One of them will follow you, for wages. *Yielded to:* You pay them off: 15 coin, at any moment in the fight. The Captain and the company are dead. The pay chest is yours. The company lays down its pikes. A trade is a trade.
 
-*Yield:* You lose half your coin, rounded up.
+*Yield:* You lose half your coin, rounded up. *Once broken:* it falls back in good order, and gets away more easily with every round. Its rounds then: Lock Shields + Strike / Stiffen + Strike / Set Spears + Push of Pike. *Let go, it gives:* Favour with its realm.
 
 **Schools.** Draws on company and common. Punishes fear and quick. **Teaches:** A band that is led: the cards that keep men standing are the ones to stop.
 
@@ -3724,7 +3730,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Winter Pack
 
-`the-pack` · stage 3 · boss · 2 to 3 cards a round · Health 72 and 8 a level · a band of 5 · breaks at 20 · first met at level 7
+`the-pack` · stage 3 · boss · 2 to 3 cards a round · Health 79 and 9 a level · a band of 5 · breaks at 36 (46% of its Health, at every level) · first met at level 7
 
 > They came south through Snow Gap the winter the fires at Redward went out, and are in no hurry.
 
@@ -3758,9 +3764,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Both are common in their deck. Worry is 2 a wolf behind a guard card and 4 a wolf without one.
 
-**Spoils.** *Slain:* Five pelts, and a quiet wood. *Broken:* Two pelts. The rest will find you again before the snow goes. The Winter Pack is dead. The wood is quiet. What is left of the Winter Pack goes back into the trees.
+**Spoils.** *Slain:* Five pelts, and a quiet wood. *Let go:* Two pelts. The rest will find you again before the snow goes. The Winter Pack is dead. The wood is quiet. What is left of the Winter Pack goes back into the trees.
 
-*In its place:* Band of 5, 9 Health each. A worry (4 a wolf) while you hold Guard; a rush (7 a wolf) on any round after one you ended with none. The bite is 2 heavier for each Wound in your deck. They break when two are left, and come back.
+*Once broken:* it bolts, without Guard. Its rounds then: Swarm + Bite / Blood Scent + Press the Hurt. *Let go, it gives:* Health and Nerve. *In its place:* Band of 5, 9 Health each. A worry (4 a wolf) while you hold Guard; a rush (7 a wolf) on any round after one you ended with none. The bite is 2 heavier for each Wound in your deck. They break when two are left, and come back.
 
 **Schools.** Draws on bleed. Punishes blood and heavy. **Teaches:** Guard every round, a little: the opposite lesson to the Toll-Breaker.
 
@@ -3848,7 +3854,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Break Guard must land on Guard to be worth seeing; Sneer must be answered wrongly once.
 
-**Spoils.** *Slain:* His sword, which has a name he no longer uses. *Broken:* He does not break. He has done that already.
+**Spoils.** *Slain:* His sword, which has a name he no longer uses. *Let go:* He does not break. He has done that already.
 
 **Schools.** Draws on oath, foul and heavy. Punishes counter. **Teaches:** That Guard has a price, and how to win a fight with less of it.
 
@@ -3898,7 +3904,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Take Alive must land. Today that is 10 Health; under the rule he wants, it is the fight.
 
-**Spoils.** *Slain:* His warrants. One of them is yours, and one is worth money. *Broken:* He does not break. He is paid on delivery. *Yielded to:* He takes you in: all your coin, and the thing in your hand.
+**Spoils.** *Slain:* His warrants. One of them is yours, and one is worth money. *Let go:* He does not break. He is paid on delivery. *Yielded to:* He takes you in: all your coin, and the thing in your hand.
 
 *Yield:* You lose half your coin, rounded up.
 
@@ -3947,7 +3953,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Fall must land once: 26 and twice the level, shown two rounds ahead.
 
-**Spoils.** *Slain:* The maul, if you can lift it. A rare heavy card. *Broken:* He does not break.
+**Spoils.** *Slain:* The maul, if you can lift it. A rare heavy card. *Let go:* He does not break.
 
 **Schools.** Draws on heavy. Punishes counter, fear and tempo. **Teaches:** Counting. Sixteen Health in the right round, or a whole hand of Guard in the next.
 
@@ -3993,7 +3999,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: It has to play your best card at you.
 
-**Spoils.** *Slain:* Your coat back, and a mythic card that is the best thing it learned from you. *Broken:* It does not break.
+**Spoils.** *Slain:* Your coat back, and a mythic card that is the best thing it learned from you. *Let go:* It does not break.
 
 **Schools.** Draws on none. Punishes none in particular. **Teaches:** What your own deck is like to stand in front of.
 
@@ -4039,7 +4045,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Blessing must be shown; Lay Low must find you behind 8 Guard.
 
-**Spoils.** *Slain:* A finger-bone that three buyers want. *Broken:* It does not break.
+**Spoils.** *Slain:* A finger-bone that three buyers want. *Let go:* It does not break.
 
 **Schools.** Draws on faith. Punishes curse and counter. **Teaches:** Striking before the Blessing, and that a big Guard of your own draws its worst card.
 
@@ -4085,7 +4091,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Third Lance must be ridden: 20, unless 10 Health in the round of the second stops it.
 
-**Spoils.** *Slain:* His harness and his horse’s, by the custom of the lists. *Broken:* He does not break.
+**Spoils.** *Slain:* His harness and his horse’s, by the custom of the lists. *Let go:* He does not break.
 
 *Terms:* Three passes. The fight lasts three rounds, all three shown from the start. Whoever has lost less Health wins. Nobody dies: a blow that would kill leaves you at 1 Health, beaten, with a Wound.
 
@@ -4139,7 +4145,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Both are shown early. The price is fighting on with what they leave in your deck.
 
-**Spoils.** *Slain:* What she kept in the jar. A legendary curse, or the lifting of every curse you carry. *Broken:* She does not break.
+**Spoils.** *Slain:* What she kept in the jar. A legendary curse, or the lifting of every curse you carry. *Let go:* She does not break.
 
 **Schools.** Draws on curse and fear. Punishes heavy and nerve. **Teaches:** Why a deck wants more than one kind of card.
 
@@ -4190,7 +4196,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Collected must land: 8, and 6 more for every burden in your hand.
 
-**Spoils.** *Slain:* Your name struck from the book, and everyone else’s to sell. *Broken:* It does not break. The ledger closes, and nobody is left holding it. For a while, the page with your name is blank.
+**Spoils.** *Slain:* Your name struck from the book, and everyone else’s to sell. *Let go:* It does not break. The ledger closes, and nobody is left holding it. For a while, the page with your name is blank.
 
 **Schools.** Draws on curse. Punishes counter and blood. **Teaches:** Racing an enemy that compounds.
 
@@ -4238,7 +4244,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The axe must fall once: 18, and every blow after it 2 heavier.
 
-**Spoils.** *Slain:* The axe, and the fee he was owed for you. *Broken:* He does not break. The Headsman is down. Somebody will have to tell the heir.
+**Spoils.** *Slain:* The axe, and the fee he was owed for you. *Let go:* He does not break. The Headsman is down. Somebody will have to tell the heir.
 
 **Schools.** Draws on heavy. Punishes counter and curse. **Teaches:** That a spoiled blow is worth more each time, because the next one would have been bigger.
 
@@ -4285,7 +4291,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Brand must land: 7, and 4 more for every Dread in your hand.
 
-**Spoils.** *Slain:* His book. Your name is in it, and can now be taken out. *Broken:* He does not break. He takes no confession but the last. The Witchfinder lies in the road. The book is still open.
+**Spoils.** *Slain:* His book. Your name is in it, and can now be taken out. *Let go:* He does not break. He takes no confession but the last. The Witchfinder lies in the road. The book is still open.
 
 **Schools.** Draws on faith and fear. Punishes blood, nerve and curse. **Teaches:** Throwing burdens out of a fight, and guarding the round of a question.
 
@@ -4329,7 +4335,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Light must find you behind Guard once: he heals half of it, up to 8.
 
-**Spoils.** *Slain:* His sword, which is still blessed and does not care by whom. *Broken:* He kneels. Whether you let him get up is your affair.
+**Spoils.** *Slain:* His sword, which is still blessed and does not care by whom. *Let go:* He kneels. Whether you let him get up is your affair.
 
 *In its place:* Armour 3. Your Guard heals him while the light is on him. Take the blow, and he bleeds like anyone.
 
@@ -4373,7 +4379,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Vow must be kept once: 16, and a Guilt for the fight.
 
-**Spoils.** *Slain:* The ring, and every card she held. *Broken:* She does not break.
+**Spoils.** *Slain:* The ring, and every card she held. *Let go:* She does not break.
 
 *In its place:* The Dead, Health 60. Each round she takes 1 card from your hand and holds it; they come back when she falls. Let her take a companion’s card and she takes nothing else for two rounds.
 
@@ -4425,7 +4431,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Returned with Thanks must return something: strike him on its round.
 
-**Spoils.** *Slain:* The house is gone in the morning. What you took from the table is not. *Broken:* He does not break.
+**Spoils.** *Slain:* The house is gone in the morning. What you took from the table is not. *Let go:* He does not break.
 
 *In its place:* He never strikes first. He returns, in one blow, the Health your attacks took from him that round, and a little more. Hex does not offend him.
 
@@ -4472,7 +4478,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: A Stone for Every Man must be shown, and it is heavier every round you take to see it.
 
-**Spoils.** *Slain:* Coin, a Rare card, and an open gate. *Broken:* She does not break. Wulfrun of the Low Gate is dead. The gate is only a gate now.
+**Spoils.** *Slain:* Coin, a Rare card, and an open gate. *Let go:* She does not break. Wulfrun of the Low Gate is dead. The gate is only a gate now.
 
 **Schools.** Draws on heavy and counter. Punishes quick and bleed. **Teaches:** Two prices in one fight: Health from the enemy for one card, Guard cards for the other.
 
@@ -4558,13 +4564,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Captain of the Wall
 
-`wallcaptain` · stage 3 · boss · 2 to 4 cards a round · Health 50 and 9 a level · a band of 5 · breaks at 12 · first met at level 2
+`wallcaptain` · stage 3 · boss · 2 to 4 cards a round · Health 55 and 10 a level · a band of 5 · breaks at 25 (45% of its Health, at every level) · first met at level 2
 
 > Unpaid three years. The wall gets a stone for every man killed on it, and he lays them himself.
 
 **Habit.** A band of 5 with a shared Health bar. After every round in which the enemy lost Health, the enemy as a rule plays Lay the Stone, which gives 4 Guard for each member who is down: none while all 5 stand, 16 when 1 is left. Pikes on the Wall-Walk deals 3 damage for each member still standing, and 2 more.
 
-**Twist.** The enemy’s attack grows weaker as members fall, and the enemy’s Guard grows thicker. Do your heaviest work late, in few rounds, or with attacks that ignore Guard. The enemy breaks at 12 Health and pays a ransom of 25 coin.
+**Twist.** The enemy’s attack grows weaker as members fall, and the enemy’s Guard grows thicker. Do your heaviest work late, in few rounds, or with attacks that ignore Guard.
 
 **Its rounds, again and again.**
 
@@ -4589,19 +4595,19 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The change.** At 50% of its Health: it plays one card more a round. *He stops counting the stones aloud.*
 
-**Signature: Lay the Stone.** Trophy: **Lay the Stone** (guard, 1 Effort, rare). Gain 5 Guard, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that broke in this run counts as 1 fewer. *Upgraded:* Gain 7 Guard, and 2 more for each different enemy you have slain in this run (up to 12 more). Each enemy that broke in this run counts as 1 fewer. *Fits:* The Headsman’s Trade and the Wall. It is thin at the start of a run and thick at the end of a bloody one.
+**Signature: Lay the Stone.** Trophy: **Lay the Stone** (guard, 1 Effort, rare). Gain 5 Guard, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that got away or that you let go in this run counts as 1 fewer. *Upgraded:* Gain 7 Guard, and 2 more for each different enemy you have slain in this run (up to 12 more). Each enemy that got away or that you let go in this run counts as 1 fewer. *Fits:* The Headsman’s Trade and the Wall. It is thin at the start of a run and thick at the end of a bloody one.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Lay the Stone is shown after the first round in which you hurt them.
 
-**Spoils.** *Slain:* The muster roll of Marrowall, most of it crossed through. No ransom. *Broken:* The ransom: 25 coin, out of the chest he kept back. The Captain of the Wall is dead. Somebody else will have to lay his stone. The Captain of the Wall opens the chest he kept back, and counts out your share.
+**Spoils.** *Slain:* The muster roll of Marrowall, most of it crossed through. *Let go:* One thing out of the chest he kept back. The Captain of the Wall is dead. Somebody else will have to lay his stone. The Captain of the Wall opens the chest he kept back, and lets you take one thing out of it.
 
-*Ransom:* Broken: 25 coin, out of the chest he kept back. Slain: no ransom.
+*Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Lock Shields + Cudgel / Brace + Strike / Set Spears + Dirt in Your Face. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on counter and company. Punishes quick and curse. **Teaches:** That the last part of a fight can be the hardest to break into.
 
 ### The Captain of the Chain
 
-`chaincaptain` · stage 3 · boss · 2 to 4 cards a round · Health 52 and 8 a level · a band of 4 · breaks at 12 · first met at level 2
+`chaincaptain` · stage 3 · boss · 2 to 4 cards a round · Health 57 and 9 a level · a band of 4 · breaks at 25 (44% of its Health, at every level) · first met at level 2
 
 > Sigrid has told the crew that the island is theirs. The chain across the harbour is how she means to keep it.
 
@@ -4636,9 +4642,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: None. Ship-Toll is the first card of the fight.
 
-**Spoils.** *Slain:* The key of the chain, and the harbour with it. No ransom. *Broken:* The ransom: 30 coin, a season of harbour dues. The Captain of the Chain is dead. The island is nobody’s again. The Captain of the Chain has the chain let down, and pays you to go out under it.
+**Spoils.** *Slain:* The key of the chain, and the harbour with it. *Let go:* Something out of a season of harbour dues. The Captain of the Chain is dead. The island is nobody’s again. The Captain of the Chain has the chain let down, and gives you something so that you go out under it.
 
-*Ransom:* Broken: 30 coin, a season of harbour dues. Slain: no ransom.
+*Once broken:* it would come to terms: weak cards, a low chance to get away. Its rounds then: Lock Shields + Snatch / Brace + Strike / Cast the Net + Swarm. *Let go, it gives:* a piece of gear, and more than others give.
 
 **Schools.** Draws on company and foul. Punishes curse and oath. **Teaches:** That what you carry into a fight is part of it.
 
@@ -4692,7 +4698,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: None. The Reaping comes in round 3 of every year.
 
-**Spoils.** *Slain:* Coin, a Rare card, and The Last Sheaf. And the crown, if his year was not out: see The Year King’s Crown. *Broken:* He does not break. That was never the arrangement. The Year King is dead, a little late. Somebody will be crowned at midsummer.
+**Spoils.** *Slain:* Coin, a Rare card, and The Last Sheaf. And the crown, if his year was not out: see The Year King’s Crown. *Let go:* He does not break. That was never the arrangement. The Year King is dead, a little late. Somebody will be crowned at midsummer.
 
 **Schools.** Draws on rite, heavy and curse. Punishes quick and nerve. **Teaches:** A whole plan you can read ahead, and the one round in it that is yours.
 
@@ -4788,7 +4794,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: None to see March. Bury costs a Dread to see, two late in the fight.
 
-**Spoils.** *Slain:* Ash, and the keys of the gate they were barred behind. *Broken:* They do not break. The Ashen Host fall as ash. The gate stands open.
+**Spoils.** *Slain:* Ash, and the keys of the gate they were barred behind. *Let go:* They do not break. The Ashen Host fall as ash. The gate stands open.
 
 **Schools.** Draws on company and fear. Punishes heavy and bleed. **Teaches:** Keeping something in hand for the second half of a fight.
 
@@ -4835,7 +4841,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Crownfall must land: 9, and 2 more for every lasting burden you carry.
 
-**Spoils.** *Slain:* The crown. It fits nobody, and buys a county. *Broken:* He does not break.
+**Spoils.** *Slain:* The crown. It fits nobody, and buys a county. *Let go:* He does not break.
 
 **Schools.** Draws on fear and curse. Punishes blood and nerve. **Teaches:** Arriving clean: the infirmary before the throne room.
 
@@ -4883,7 +4889,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: None to see them. The price is every round after.
 
-**Spoils.** *Slain:* Nothing. The next place has grain again, and prices fall. *Broken:* It does not break.
+**Spoils.** *Slain:* Nothing. The next place has grain again, and prices fall. *Let go:* It does not break.
 
 **Schools.** Draws on none. Punishes quick, company and nerve. **Teaches:** Fighting from three cards: the worth of each single card, and of Held ones.
 
@@ -4891,13 +4897,13 @@ By role, then by stage. Numbers on cards are at level 0.
 
 ### The Last Lord
 
-`lastlord` · stage 4 · boss · 2 to 5 cards a round · Health 56 and 9 a level · Armour 2 · breaks at 30 · first met at level 1
+`lastlord` · stage 4 · boss · 2 to 5 cards a round · Health 56 and 9 a level · Armour 2 · breaks at 30 (54% of its Health, at every level) · first met at level 1
 
 > Earl Waltheof holds the Cinder Barrows, a county of ash, and holds it well.
 
 **Habit.** Armour 2: each of your attacks deals 2 less damage. After Command, the first Attack card you play in the next round also costs 1 Nerve. The Standard takes all Fear off the enemy, and every later attack of the enemy deals 1 more damage.
 
-**Twist.** The enemy breaks at 30 Health or less and then pays a ransom of 60 coin, but only a slain enemy leaves a trophy. Fear raises that point, until The Standard comes in every third round. In a round after Command, either spend the Nerve or play Guard cards only.
+**Twist.** Broken, the enemy makes a last stand: it no longer gains Guard, and its attacks are not weaker. Fear raises the breaking point, until The Standard comes in every third round. In a round after Command, either spend the Nerve or play Guard cards only.
 
 **Its rounds, again and again.**
 
@@ -4928,9 +4934,9 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Command puts a price of 1 Nerve on your next attack, every other round or so.
 
-**Spoils.** *Slain:* A county of ash, on paper. His seal opens every gate that is left. *Broken:* He yields the field and keeps his name: coin, and safe conduct. *Yielded to:* He takes your oath, if you have one to give, and the thing in your hand if you do not.
+**Spoils.** *Slain:* A county of ash, on paper. His seal opens every gate that is left. *Let go:* He yields the field and keeps his name. It is told of you in every keep. *Yielded to:* He takes your oath, if you have one to give, and the thing in your hand if you do not.
 
-*Yield:* You lose half your coin, rounded up. *Ransom:* Broken: 60 coin. Slain: his sword, and every keep hears of it.
+*Yield:* You lose half your coin, rounded up. *Once broken:* a last stand: it never gets away, nothing of it is halved, and its cards give no Guard. Its rounds then: Great Blow + Strike / Command + Hew / Hammer the Guard + Strike. *Let go, it gives:* Renown.
 
 **Schools.** Draws on company and oath. Punishes fear and nerve. **Teaches:** Spending Nerve as a resource the enemy can reach.
 
@@ -4979,7 +4985,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Hymn must be sung: 6 for each singer you have left standing.
 
-**Spoils.** *Slain:* Silence. And the abbey plate, which is under a great deal of water. *Broken:* They do not break. The Choir Below falls silent. The water closes over the abbey.
+**Spoils.** *Slain:* Silence. And the abbey plate, which is under a great deal of water. *Let go:* They do not break. The Choir Below falls silent. The water closes over the abbey.
 
 **Schools.** Draws on faith. Punishes counter and curse. **Teaches:** Racing a clock by killing what powers it.
 
@@ -5036,7 +5042,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: The Appointed Hour opens the fight. To be offered it, you have only to outlast what it sets.
 
-**Spoils.** *Slain:* The glass, stopped. A mythic card, and nothing else: he carried nothing. *Broken:* He does not break.
+**Spoils.** *Slain:* The glass, stopped. A mythic card, and nothing else: he carried nothing. *Let go:* He does not break.
 
 *Terms:* The Appointed Hour. At the end of round 8, you lose 30 Health, and Guard does not block it.
 
@@ -5083,7 +5089,7 @@ By role, then by stage. Numbers on cards are at level 0.
 
 **The offer.** Always, if the signature was shown. What seeing it costs: Tears must be shown while you strike it: 4 Health no Guard stops.
 
-**Spoils.** *Slain:* The tears, in a phial. They mend every Wound you carry. *Broken:* It does not break.
+**Spoils.** *Slain:* The tears, in a phial. They mend every Wound you carry. *Let go:* It does not break.
 
 **Schools.** Draws on faith and curse. Punishes heavy and quick. **Teaches:** Measured harm: Hex and Bleed, and attacking on the rounds it does not weep.
 
@@ -5127,8 +5133,8 @@ Every signature beside the card the player can take from it. 185 trophies: 30 un
 | The Beggar King’s Boys | **Small Hands**: Deals 0, and 1 more for each member of the band still standing. The enemy takes 1 coin from you for each member still standing. | **Small Hands** `t_smallhands` | 0 | uncommon | **Foul**. Deal 2 3 times. If your attacks have made the enemy lose Health this round, gain 2 coin. | **Foul**. Deal 2 4 times. If your attacks have made the enemy lose Health this round, gain 3 coin. |
 | The Road Preacher | **The Scourging**: The enemy loses 4 Health. For the rest of the fight, each of the enemy’s attacks deals 3 more damage. This is a counted card, which makes **Brimstone** and **Chant** stronger. | **The Scourging** `t_scourging` | 0 | rare | **Litany**. Lose 4 Health. For the rest of the fight, your attacks deal 2 more damage. | **Litany**. Lose 3 Health. For the rest of the fight, your attacks deal 2 more damage. |
 | The Poacher | **Loose**: **Ranged**. Deals 17, and 4 more for each time the enemy has already played **Loose** in this fight (up to 12 more). | **Nock and Aim** `t_nock` | 1 | uncommon | **Held**. Deal 6, and 6 more for each round this card has been held (up to 12 more). | **Held**. Deal 8, and 7 more for each round this card has been held (up to 14 more). |
-| The Levy | **Called Up, Not Asked**: If 5 or more members of the band are still standing, the enemy deals 0, and 2 more for each member still standing. If fewer are standing, the enemy is **broken** and you win the fight. | **Called Up, Not Asked** `t_calledup` | 0 | uncommon | Draw 2 cards. Next round you draw 1 card fewer. | Draw 3 cards. Next round you draw 1 card fewer. |
-| The Relic-Thief | **Further Off**: The enemy gains 4 Guard. The third time the enemy plays this card in a fight, the enemy is **broken** and you win the fight. | **A Step Further Off** `t_stepfurther` | 1 | uncommon | Gain 6 Guard. If you lost no Health last round, gain 10 instead. | Gain 8 Guard. If you lost no Health last round, gain 13 instead. |
+| The Levy | **Called Up, Not Asked**: If 5 or more members of the band are still standing, the enemy deals 0, and 2 more for each member still standing. If fewer are standing, the enemy breaks. | **Called Up, Not Asked** `t_calledup` | 0 | uncommon | Draw 2 cards. Next round you draw 1 card fewer. | Draw 3 cards. Next round you draw 1 card fewer. |
+| The Relic-Thief | **Further Off**: The enemy gains 4 Guard. The third time the enemy plays this card in a fight, the enemy gets away. | **A Step Further Off** `t_stepfurther` | 1 | uncommon | Gain 6 Guard. If you lost no Health last round, gain 10 instead. | Gain 8 Guard. If you lost no Health last round, gain 13 instead. |
 | The Wildman | **What Worked**: **Reads you**. Deals 5. If you lost Health last round, the enemy deals 12 instead. | **What Worked** `t_whatworked` | 0 | rare | Put the attack card that has been in your discard pile the longest on top of your draw pile. Draw 1 card. | Put the attack card that has been in your discard pile the longest on top of your draw pile. Draw 2 cards. |
 | The Pit’s Favourite | **Play to the Crowd**: **Reads you**. The enemy gains 6 Guard. If you gain Guard from your cards this round, each of the enemy’s attacks deals 1 more damage for the rest of the fight. If you gain none, you have 1 more Effort next round. | **Play to the Crowd** `t_crowd` | 1 | rare | **Once in a fight**. For the rest of the fight, your attacks deal 2 more damage. If your attacks have made the enemy lose Health this round, your attacks deal 3 more instead. | **Once in a fight**. For the rest of the fight, your attacks deal 3 more damage. If your attacks have made the enemy lose Health this round, your attacks deal 4 more instead. |
 | The Sergeant-at-Arms | **Shield Rush**: Deals 3, and 1 more for each Guard the enemy still has when this attack is made (up to 10 more). | **Shield Rush** `t_shieldrush` | 1 | uncommon | Deal 3, and 1 more for each Guard you have (up to 12 more). | Deal 4, and 1 more for each Guard you have (up to 16 more). |
@@ -5230,7 +5236,7 @@ Every signature beside the card the player can take from it. 185 trophies: 30 un
 | The Ice-Bound | **The Cold Gets In**: **Reads you**. Deals 2. You lose 2 Health for each card still in your hand at the end of the round (up to 6). Guard does not block this loss. | **The Cold Gets In** `t_coldgetsin` | 1 | rare | Deal 3, and 2 more for each other card in your hand (up to 10 more). | Deal 4, and 3 more for each other card in your hand (up to 12 more). |
 | The Fevered Man | **Fever’s Strength**: Deals 10. The enemy loses 2 Health, and 2 more for each round gone by. | **Fever’s Strength** `t_feverstrength` | 1 | uncommon | Lose 3 Health. Deal 14. | Lose 3 Health. Deal 18. |
 | The Sin-Eater | **I Take It on Me**: **Reads you**. Deals 5, and 3 more for each **Burden** in your hand at the end of the round (up to 9 more). The enemy heals 2 Health for each of those Burdens (up to 6). | **I Take It on Me** `t_takeiton` | 1 | rare | Deal 5, and 4 more for each Burden in your hand (up to 12 more). | Deal 7, and 5 more for each Burden in your hand (up to 15 more). |
-| The Kinsman | **For My Brother**: Deals 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that broke in this run counts as 1 fewer. | **For My Brother** `t_formybrother` | 1 | rare | Deal 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that broke in this run counts as 1 fewer. | Deal 8, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that broke in this run counts as 1 fewer. |
+| The Kinsman | **For My Brother**: Deals 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that got away or that you let go in this run counts as 1 fewer. | **For My Brother** `t_formybrother` | 1 | rare | Deal 6, and 2 more for each different enemy you have slain in this run (up to 8 more). Each enemy that got away or that you let go in this run counts as 1 fewer. | Deal 8, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that got away or that you let go in this run counts as 1 fewer. |
 | The Canon’s Man | **Asked Again**: **Reads you**. Deals 7. If you attack in this round or in the round before, but not in both, the enemy deals 14 instead and a **Doubt** is added to your discard pile for this fight. | **Asked Again** `t_askedagain` | 1 | uncommon | Deal 6. If you have already attacked this round, deal 11 instead. | Deal 8. If you have already attacked this round, deal 14 instead. |
 | The Summoner | **Entered Against You**: Deals 5, and 1 more for each **Hex** and **Fear** on the enemy (up to 10 more). | **Entered Against You** `t_entered` | 1 | rare | Deal 5, and 1 more for each Hex, Bleed and Fear on the enemy (up to 12 more). | Deal 7, and 1 more for each Hex, Bleed and Fear on the enemy (up to 16 more). |
 | The Leper | **The Touch**: Deals 11. If you have no Guard left after this attack, **The Pox** is added to your discard pile for this fight. | **The Touch** `t_touch` | 1 | uncommon | Deal 4. The enemy gains 3 **Hex**. | Deal 5. The enemy gains 4 **Hex**. |
@@ -5244,7 +5250,7 @@ Every signature beside the card the player can take from it. 185 trophies: 30 un
 | The Bell Under the Ice | **The Toll**: The enemy gains 7 Guard. At the end of the round 2 rounds after this one, you lose 5 Health. Guard does not block this loss. | **The Toll** `t_toll` | 1 | rare | At the end of the round 2 rounds after this one, the enemy loses 14 Health. Guard does not block this loss. | At the end of the round 2 rounds after this one, the enemy loses 19 Health. Guard does not block this loss. |
 | The Standard-Bearer | **The First Man**: **Reads you**. Deals 7. If you attack this round, the enemy deals 14 instead. | **The First Man** `t_firstman` | 1 | rare | Deal 7. If the enemy attacks this round, deal 12 instead. | Deal 9. If the enemy attacks this round, deal 15 instead. |
 | The Three of Flintpale | **The Arrears**: **Reads you**. If you do not attack this round and have 6 coin or more, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less coin, the enemy deals 13. | **The Arrears** `t_arrears` | 1 | rare | Gain 6 Guard, and 1 more for each 4 coin you carry (up to 8 more). | Gain 8 Guard, and 1 more for each 4 coin you carry (up to 10 more). |
-| The Captain of the Wall | **Lay the Stone**: The enemy gains 20 Guard, and 4 less for each member of the band still standing. Deals 8. | **Lay the Stone** `t_laystone` | 1 | rare | Gain 5 Guard, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that broke in this run counts as 1 fewer. | Gain 7 Guard, and 2 more for each different enemy you have slain in this run (up to 12 more). Each enemy that broke in this run counts as 1 fewer. |
+| The Captain of the Wall | **Lay the Stone**: The enemy gains 20 Guard, and 4 less for each member of the band still standing. Deals 8. | **Lay the Stone** `t_laystone` | 1 | rare | Gain 5 Guard, and 2 more for each different enemy you have slain in this run (up to 10 more). Each enemy that got away or that you let go in this run counts as 1 fewer. | Gain 7 Guard, and 2 more for each different enemy you have slain in this run (up to 12 more). Each enemy that got away or that you let go in this run counts as 1 fewer. |
 | The Captain Who Ploughs | **The Old Trade**: Deals 19. | **The Old Trade** `t_oldtrade` | 2 | rare | Deal 14. If the enemy can break, the enemy gains 4 **Fear**. | Deal 17. If the enemy can break, the enemy gains 6 **Fear**. |
 | The Captain of the Chain | **Ship-Toll**: Deals 5, and 1 more for each 5 coin you carry (up to 8 more). | **Ship-Toll** `t_shiptoll` | 1 | rare | Deal 5, and 1 more for each 4 coin you carry (up to 10 more). | Deal 7, and 1 more for each 4 coin you carry (up to 12 more). |
 | The Keeper of the Fingers | **The Count Is Short**: The enemy gains 7 Guard. Next round, the first Attack card you play also costs 1 Nerve. | **The Count Is Short** `t_countshort` | 1 | rare | Gain 7 Guard. If you have no Nerve, gain 1 Nerve. | Gain 10 Guard. If you have no Nerve, gain 1 Nerve. |

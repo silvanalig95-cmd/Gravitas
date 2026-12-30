@@ -97,6 +97,13 @@ const SC = require('../../../design/cards/foe-scripts.js'), HITS = require('../.
 // what a long fight brings, added to what you know of an enemy once you have met it (`habit`)
 const longFight = o => [(o.rise || []).length ? `From round ${o.rise[0]} of the fight on${o.rise[1] ? `, and again from round ${o.rise[1]} on` : ''}, the enemy plays 1 more card each round.` : null, o.late ? `From round ${o.late.from} of the fight on, the enemy plays other cards than before.` : null].filter(Boolean);
 for (const id of Object.keys(foes)) { const p = SC.scripts[id]; if (!p) { broken.push(`foe-scripts.js: no plan for the enemy “${id}”.`); continue; } const o = SC.read(p); if (HITS[id] == null) notes.push(`foe-hits.json: no number for the enemy “${id}” (run design/cards/tune-foes.js).`); else Object.assign(o, HITS[id]); foes[id] = Object.assign({}, foes[id], { script: o }, foes[id].habit ? { habit: [foes[id].habit].concat(longFight(o)).join(' ') } : {}); delete foes[id].plays; }   // `plays` tells of the order it had before it had a plan
+// what each does once it is broken, and what it gives for being let go (design/cards/tempers.js): every enemy that can break has an entry, and the rows hold cards of its own plan
+const TE = require('../../../design/cards/tempers.js');
+for (const [id, x] of Object.entries(TE.tempers)) { const f = foes[id]; if (!f) { broken.push(`tempers.js: no enemy “${id}”.`); continue; } if (!(f.breakAt > 0)) broken.push(`tempers.js: “${id}” never breaks.`); if (!TE.TEMPERS.includes(x.temper) || !TE.SPARES.includes(x.spare)) broken.push(`tempers.js, ${id}: “${x.temper}”, “${x.spare}”.`);
+  const own = new Set(JSON.stringify(f.script).match(/[\w-]+/g)), rows = x.rows.map(SC.row), kOf = c => (FO.cards || {})[c] || C.CARDS[c] || {}, gives = c => (kOf(c).fx || []).some(e => e[0] === 'guard' || e[0] === 'foeGuard');
+  for (const c of rows.flat()) { if (typeof c !== 'string' || !own.has(c)) broken.push(`tempers.js, ${id}: “${c}” is no card of its plan.`); if (kOf(c).wind) broken.push(`tempers.js, ${id}: “${c}” is a Wind-up.`); if (['bolts', 'stand'].includes(x.temper) && gives(c)) broken.push(`tempers.js, ${id}: “${c}” gives Guard, and this temper has none.`); }
+  foes[id] = Object.assign({}, f, { broken: { temper: x.temper, spare: x.spare, rows } }); }
+for (const [id, f] of Object.entries(foes)) if (f.breakAt > 0 && !TE.tempers[id]) broken.push(`tempers.js: no temper for “${id}”, who can break.`);
 notes.push(`${Object.values(foes).filter(f => f.role === 'boss').length} bosses hold a way out; ${Object.values(foes).filter(f => f.plural).length} enemies are several.`);
 
 // ---- cards ----
