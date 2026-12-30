@@ -312,12 +312,24 @@ const REALMS_TALLY = () => REALMS_SEEN; let REALMSON = true, MIND = false, SEATS
     if (M.kind === 'post') { const l = R.postAnswers(S), at = id => l.find(o => o.id === id && !o.off), hurt = hurtNow(S), pay = at('pay'); if (!REALMSON) return R.postDo(S, pay ? 'pay' : 'back'); const raid = R.realmActs(S).some(a => a.kind === 'raid' && a.site === M.site); if (raid && at('fight') && !hurt) return R.postDo(S, 'fight'); if (at('known')) return R.postDo(S, 'known'); if (at('ride') && hale(S)) return R.postDo(S, 'ride'); if (pay && S.me.coin >= pay.price * 2) return R.postDo(S, 'pay'); if (!hurt && r() < .5) return R.postDo(S, 'fight'); return R.postDo(S, pay ? 'pay' : 'back'); }
     if (M.kind === 'town' && REALMSON) { const F = R.realmFine(S); if (F && !F.off && S.me.coin >= F.price * 2) return R.payFine(S); } return runStep5(S, r, bot); }; }
 // ---- end of THE REALMS ----
+// ---- THE DEATHS (added block): the bot, and rulers and lords who die without it (deaths.js) ----
+// While it is hale it goes for a seat that somebody weaker holds, if it knows of one within DEAD_MOVES moves. A pardon it buys now and then, with four times the coin. DEATHS_TALLY() gives what happened and what was told.
+// `deaths(false)`: a bot that passes by all of it.
+const DEATHS_SEEN = {}; if ('deathsHook' in R) R.deathsHook = (what, a, b) => { const k = typeof b === 'string' ? `${what} ${b}` : what === 'told' ? `told ${a[0]}` : what; DEATHS_SEEN[k] = (DEATHS_SEEN[k] || 0) + 1; };
+const DEATHS_TALLY = () => DEATHS_SEEN; let DEATHSON = true; const deathsOn = on => { DEATHSON = !!on; }, DEAD_MOVES = 6;
+{ const toward5 = toward, runStep6 = runStep;
+  const seatNear = (S, avoid) => { const l = new Set(R.deathMarks(S).filter(m => m.as === 'lord').map(m => R.lordDead(S, m.land)).filter(V => V.first && V.until > S.map.day + 1).map(V => V.site)); if (!l.size) return null; const W = R.world(S), at = S.map.at, from = new Map([[at, null]]), steps = { [at]: 0 }, q = [at];
+    for (let i = 0; i < q.length; i++) { const id = q[i]; if (steps[id] > DEAD_MOVES) return null; if (id !== at && l.has(id)) { let x = id; while (from.get(x) !== at) x = from.get(x); return avoid && (avoid(id) || avoid(x)) ? null : x; } for (const k of W.sites[id].edges) { const e = W.edges[k], nb = e.a === id ? e.b : e.a; if (!from.has(nb)) { from.set(nb, id); steps[nb] = steps[id] + 1; q.push(nb); } } } return null; };
+  toward = function (S, avoid) { if (DEATHSON && S.map && R.deathMarks && hale(S)) { const x = seatNear(S, avoid); if (x != null) return x; } return toward5(S, avoid); };
+  runStep = function (S, r, bot) { const M = S.modal; if (DEATHSON && M && M.kind === 'town' && !S.fight && R.pardon) { const P = R.pardon(S); if (P && !P.off && S.me.coin >= P.price * 4 && r() < .3) return R.buyPardon(S); } return runStep6(S, r, bot); }; }
+// ---- end of THE DEATHS ----
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
 Object.assign(module.exports, { HAND_TALLY, seek, hands });   // THE HAND (added line)
 Object.assign(module.exports, { ROAD_TALLY, roads, follow });   // THE ROAD (added line)
 Object.assign(module.exports, { WAYS_TALLY, ways: waysOn, leads: leadsOn, drift });   // THE WAYS (added line)
 Object.assign(module.exports, { REALMS_TALLY, realms: realmsOn, mind, seat });   // THE REALMS (added line)
+Object.assign(module.exports, { DEATHS_TALLY, deaths: deathsOn });   // THE DEATHS (added line)
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();

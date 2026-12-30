@@ -22052,6 +22052,118 @@
    }
   },
   {
+   "id": "figure/heir-tavrel",
+   "class": "person",
+   "group": "deaths",
+   "name": "King Tavrel",
+   "facts": {
+    "line": "He has his brother’s books burned in the yard, unread.",
+    "realm": "the Kingdom of Sevar",
+    "is": "The dead king’s brother. By law, his heir.",
+    "follows": "King Tavian II",
+    "rule": "The books are burned",
+    "standIn": "figure/reaver-chief"
+   }
+  },
+  {
+   "id": "figure/heir-tavra",
+   "class": "person",
+   "group": "deaths",
+   "name": "Queen Tavra",
+   "facts": {
+    "line": "She has her brother’s books burned, and does not ask what was in them.",
+    "realm": "the Kingdom of Sevar",
+    "is": "The dead king’s sister. She was an abbess.",
+    "follows": "King Tavian II",
+    "rule": "The books are burned",
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/heir-jorent",
+   "class": "person",
+   "group": "deaths",
+   "name": "Jorent",
+   "facts": {
+    "line": "He has twelve keys, three kings’ letters, and nobody to count in front of.",
+    "realm": "the League of Valosse",
+    "is": "The last alderman of Valosse.",
+    "follows": "The Council of Valosse",
+    "rule": "The letters go out",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/heir-odrek",
+   "class": "person",
+   "group": "deaths",
+   "name": "Earl Odrek",
+   "facts": {
+    "line": "Their earl is twelve, and eats at another man’s table.",
+    "realm": "the Varsk March",
+    "is": "Her son. Twelve years old, a hostage at Dorvel.",
+    "follows": "Countess Kelda",
+    "rule": "Nobody sends wardens",
+    "standIn": "figure/squire"
+   }
+  },
+  {
+   "id": "figure/heir-wynflaed",
+   "class": "person",
+   "group": "deaths",
+   "name": "Queen Wynflaed",
+   "facts": {
+    "line": "She signs with her own name now, in the same hand.",
+    "realm": "the Realm of Aldricmark",
+    "is": "His mother, who signed for him.",
+    "follows": "King Sigeric the Younger",
+    "rule": "Ten quiet years",
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/heir-talek",
+   "class": "person",
+   "group": "deaths",
+   "name": "Talek",
+   "facts": {
+    "line": "The king has asked for forgiveness, he says, and the king does not deny it.",
+    "realm": "the Kingdom of Hendreth",
+    "is": "The steward. He still says what the king means.",
+    "follows": "King Carveth the Silent",
+    "rule": "The ban is lifted",
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/heir-ulvan",
+   "class": "person",
+   "group": "deaths",
+   "name": "Prince-Bishop Ulvan",
+   "facts": {
+    "line": "He asked the price twice, and wrote it down.",
+    "realm": "the See of Thessane",
+    "is": "A canon who bought the chair, and must pay for it.",
+    "follows": "Prince-Bishop Domran",
+    "rule": "Pardons at a fixed price",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/heir-captains",
+   "class": "person",
+   "group": "deaths",
+   "name": "Tavrel’s captains",
+   "facts": {
+    "line": "They divided the ships by lot, and then again by knife.",
+    "realm": "the Reaver Coast",
+    "is": "Nine captains with a ship each, and no king.",
+    "follows": "Sea-king Tavrel",
+    "rule": "Every captain pays for himself",
+    "standIn": "figure/reaver-chief"
+   }
+  },
+  {
    "id": "event/terms-from-the-one-who-ran",
    "class": "scene",
    "group": "events",

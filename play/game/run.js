@@ -853,15 +853,16 @@ function moveFavour(S, realm, n, out) { const W = worldOf(S), R = realmById(W, r
   for (const x of others) { favourSet(S, x.realm, x.now); out.push({ k: 'favour', realm: x.realm, name: x.name, n: x.n, now: x.now, rival: realm, bad: true, text: `Your favour with ${x.name} falls by ${-x.n}, because it is a rival of ${R.name}. It is now ${signed(x.now)}.` }); }
   if (api.realmsFavour) api.realmsFavour(S, realm, n); }   // THE REALMS (added line): at Favour −2 there is a price on you (realms.js)
 // what a service in a town costs you, by your favour with the town's realm
-function favourPrice(S, site, price) { const R = realmAt(worldOf(S), site), n = R ? favourNow(S, R.id) : 0; if (!price) return price; return n >= FAVOUR.good ? Math.ceil(price * (100 - FAVOUR.cheaper) / 100) : n <= FAVOUR.bad ? Math.ceil(price * (100 + FAVOUR.dearer) / 100) : price; }
+const favourDoes = (S, realm) => api.favourStruck && api.favourStruck(S, realm) ? 0 : favourNow(S, realm);   // THE DEATHS (added line): where a new ruler had the books burned, Favour changes no price and no board (deaths.js)
+function favourPrice(S, site, price) { const R = realmAt(worldOf(S), site), n = R ? favourDoes(S, R.id) : 0; if (!price) return price; return n >= FAVOUR.good ? Math.ceil(price * (100 - FAVOUR.cheaper) / 100) : n <= FAVOUR.bad ? Math.ceil(price * (100 + FAVOUR.dearer) / 100) : price; }
 const FAVOUR_WORDS = { rule: `Favour is how a realm regards you, from ${signed(FAVOUR.min)} to ${signed(FAVOUR.max)}. It begins at 0. It rises by 1 when you keep a promise made in a town of that realm, and falls by 1 when you break one.`,
   rivals: l => `${l.length > 1 ? 'Its rivals are' : 'Its rival is'} ${listOf(l.map(x => x.name))}. When your favour with this realm rises, your favour with ${l.length > 1 ? 'each rival' : 'its rival'} falls by ${FAVOUR.rival}. When your favour with ${l.length > 1 ? 'one of them' : 'its rival'} rises, your favour with this realm falls by ${FAVOUR.rival}. This never takes your favour below ${signed(FAVOUR.floor)}.`,
   good: `At ${signed(FAVOUR.good)} or more, services in the towns of that realm cost you ${FAVOUR.cheaper}% less, and the boards of those towns hold ${FAVOUR.more} more errand.`,
   bad: `At ${signed(FAVOUR.bad)} or less, services in the towns of that realm cost you ${FAVOUR.dearer}% more, and the boards of those towns hold only 1 errand for you. It pays no coin and no card.` };
 // Your favour with the realm a site lies in, for the page: null in a land of no realm.
-function favourOf(S, site) { const W = worldOf(S), M = S && S.map; if (!W || !M) return null; const R = realmAt(W, site != null ? site : M.at); if (!R) return null; const n = favourNow(S, R.id), good = n >= FAVOUR.good, bad = n <= FAVOUR.bad, rivals = rivalsOf(W, R);
+function favourOf(S, site) { const W = worldOf(S), M = S && S.map; if (!W || !M) return null; const R = realmAt(W, site != null ? site : M.at); if (!R) return null; const n = favourNow(S, R.id), does = favourDoes(S, R.id), good = does >= FAVOUR.good, bad = does <= FAVOUR.bad, rivals = rivalsOf(W, R);
   return { realm: R.id, name: R.name, ruler: R.ruler || null, n, mark: signed(n), good, bad, rivals: rivals.map(x => ({ realm: x.id, name: x.name, n: favourNow(S, x.id), mark: signed(favourNow(S, x.id)) })), line: `Favour with ${R.name}: ${signed(n)}`,
-    now: good ? `Now: services in the towns of this realm cost you ${FAVOUR.cheaper}% less, and the boards of those towns hold ${FAVOUR.more} more errand.` : bad ? `Now: services in the towns of this realm cost you ${FAVOUR.dearer}% more, and the boards of those towns hold only 1 errand for you. It pays no coin and no card.` : 'Now: it changes nothing.',
+    now: good ? `Now: services in the towns of this realm cost you ${FAVOUR.cheaper}% less, and the boards of those towns hold ${FAVOUR.more} more errand.` : bad ? `Now: services in the towns of this realm cost you ${FAVOUR.dearer}% more, and the boards of those towns hold only 1 errand for you. It pays no coin and no card.` : does !== n ? 'Now: it changes no price and no board here, and nobody pays for your head. The books are burned.' : 'Now: it changes nothing.',   // THE DEATHS (added): `does`
     rules: [FAVOUR_WORDS.rule].concat(rivals.length ? [FAVOUR_WORDS.rivals(rivals)] : [], FAVOUR_WORDS.good, FAVOUR_WORDS.bad) }; }
 
 // ---- the shortest way: the fewest days, as World.route reckons them, but never through the seat of a lord who still holds it ----
@@ -938,7 +939,9 @@ function dealBoard(S, town) { const W = worldOf(S), M = S.map, s = W.sites[town]
 function dealAmends(S, town, p) { const r = dice(mix32(mix32(S.map.run, town), p + 5077)), X = reckon(S, town), kinds = ERRANDS.amends.slice(); if (r() < .5) kinds.reverse(); for (const k of kinds.concat(Object.keys(ERRANDS.kinds).filter(k => !kinds.includes(k) && ERRANDS.kinds[k].keep !== 'choose'))) { const o = dealOffer(S, town, k, r, X, []); if (o) return Object.assign(o, { id: `${town}.${p}.a`, coin: 0, tier: null }); } return null; }
 // the offers of a board as they are laid now, in the order they are shown: the 1 errand of low favour, or as many of those dealt as the town asks
 function laidOn(S, s) { const M = S.map, p = period(S), f = favourOf(S, s.id); let B = M.boards[s.id]; if (!B || B.p !== p) B = M.boards[s.id] = { p, offers: dealBoard(S, s.id) };
-  if (f && f.bad) { if (B.amends === undefined) B.amends = dealAmends(S, s.id, p); return B.amends ? [B.amends] : []; } return B.offers.slice(0, (ERRANDS.board[s.sub] || ERRANDS.board.village) + (f && f.good ? FAVOUR.more : 0)); }
+  if (f && f.bad) { if (B.amends === undefined) B.amends = dealAmends(S, s.id, p); return B.amends ? [B.amends] : []; }
+  if (api.deathsBoard) api.deathsBoard(S, s, B);   // THE DEATHS (added line): what a board of the League pays, once Jorent sits alone (deaths.js)
+  return B.offers.slice(0, (ERRANDS.board[s.sub] || ERRANDS.board.village) + (f && f.good ? FAVOUR.more : 0)); }
 // why an offer cannot be taken now, in a sentence, or null
 function offerOff(S, o) { const M = S.map; if (o.taken) return errandById(S, o.id) ? 'You have promised this.' : 'This errand is no longer offered.'; if ((o.to != null && ERRANDS.kinds[o.kind].keep === 'win' && M.done[o.to]) || (o.at != null && M.done[o.at])) return 'This errand is no longer offered.';
   if (openErrands(S).length >= ERRANDS.limit) return `You hold ${plural(ERRANDS.limit, 'promise')}. You cannot hold more at a time.`; return null; }
@@ -1175,7 +1178,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
 // Without keepers.js, or without the data, the game plays as it did.
 // =====================================================================================================================================================
 { const KP = typeof module !== 'undefined' && module.exports ? require('./keepers.js') : root.Keepers;
-  if (KP) { const k = KP.attach({ D, Fight, api, mix32, dice, DEEDS, ERRANDS, FAVOUR, worldOf, realmAt, landOf, dealt, period, favourNow, moveFavour, reckon, dealOffer, apply, lack, idle, law, won, gives, heals, errandView,
+  if (KP) { const k = KP.attach({ D, Fight, api, mix32, dice, DEEDS, ERRANDS, FAVOUR, worldOf, realmAt, landOf, dealt, period, favourNow, favourDoes, moveFavour, reckon, dealOffer, apply, lack, idle, law, won, gives, heals, errandView,
       push, shopSheet, serviceOffers, offersOf, buy, next, fits, pickCard, fightOver, sight: api.sight });
     push = k.push; shopSheet = k.shopSheet; offersOf = k.offersOf; buy = k.buy; next = k.next; fits = k.fits; pickCard = k.pickCard; fightOver = k.fightOver;
     Object.assign(api, { fits, buy, next, pickCard, sight: k.sight }, k.api); } }
@@ -1217,6 +1220,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
   if (RL && LIVING) { const r = RL.attach({ D, Fight, api: Object.assign({}, api), LIVING, TROUBLES, worldOf, realmAt, favourNow, moveFavour, growth, levelNow, won, know, learn, look, move, idleNow, push, landData, openErrands, breakErrand, dealt: (S, site) => dealt(S, site), apply: (S, fx, out) => apply(S, fx, out), advance, pass, travel, next, openFight, termsFor, fightOver, meet, nightRisk, returnOf, levelOf: api.levelOf, campPlan: api.campPlan }, api);
     pass = r.pass; travel = r.travel; meet = r.meet; next = r.next; openFight = r.openFight; termsFor = r.termsFor; fightOver = r.fightOver; breakErrand = r.breakErrand; nightRisk = r.nightRisk; returnOf = r.returnOf;
     Object.assign(api, { travel, next, returnOf }, r.api); } }
+// =====================================================================================================================================================
+// THE DEATHS (added block). Rulers and lords may die without you, by a cause that can be seen, and somebody follows them (step 7 of the living map).
+// The rules are in deaths.js, the words and the numbers in data/deaths.js. Here the run hands over what those rules read, and takes back the functions they wrap; the
+// few lines above that are marked THE DEATHS ask those rules where nothing could be laid over. Without deaths.js, or without its data, the game plays as it did.
+// =====================================================================================================================================================
+{ const DT = typeof module !== 'undefined' && module.exports ? require('./deaths.js') : root.Deaths;
+  if (DT && LIVING) { const x = DT.attach({ D, Fight, LIVING, TROUBLES, worldOf, growth, won, learn, push, landData, openErrands, favourKept, moveFavour, apply: (S, fx, out) => apply(S, fx, out), travel, meet, fightOver, returnOf, lordsKnown, levelOf: api.levelOf, landPeace: api.landPeace }, api);
+    travel = x.travel; meet = x.meet; fightOver = x.fightOver; returnOf = x.returnOf;
+    Object.assign(api, { travel, returnOf }, x.api); } }
 // =====================================================================================================================================================
 // THE LEDGER (added block). What the traveller learned, where and when: S.map.log, and the six leaves that are read from it.
 // The rules are in ledger.js, what anybody knows at the start in data/ledger.js. Here the run hands over what those rules read, and lets them write down what

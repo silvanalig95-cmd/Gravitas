@@ -48,7 +48,8 @@ the chart begins on that day. Nothing is kept between runs.
 ## Left out, and why
 
 - **The table of earlier lives, and a chart bought or handed on** (both in the sketches): nothing is kept between runs.
-- **Deaths by other hands**, such as a ruler dead of the fever: the game has none yet. The page has room for them (`end`).
+- **Deaths by other hands** were left out here and came with step 7 (`DEATHS.md`): the dead stay among the people with their day, whoever follows a ruler stands after them with the rule that changed, and a quarrel
+  that ended with a ruler is drawn as over. All of it once you were told or saw it. In the log they are the kind `i`.
 - **The list of signs on the chart:** the signs are those of the map, and only what you know has one.
 - **What every person thinks of you:** the game counts Favour by realm, not by person.
 - **The chronicle on the end screen itself:** that screen is full. It has a button instead.

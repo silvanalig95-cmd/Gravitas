@@ -1,0 +1,43 @@
+{
+  "_thread": "Step 7 of the living map: whoever follows a dead ruler. Each is the same person the ledger knew before, now in the place of the dead one: the same hall, cloth or chair as in the picture of that ruler (rulers.json), and one thing that says what is different now.",
+  "figure/heir-tavrel": {
+    "subject": "a new king, a lean weathered man of forty-five with a long sallow face, a braided grey-brown beard and salt-cracked lips, in a sealskin coat with a faded blood-red velvet mantle over one shoulder and a plain gold circlet set crooked on his wet hair, one hand resting on a stack of thick leather books",
+    "setting": "in the inner yard of a high stone castle, with a fire of burning books and drifting grey ash dim behind his shoulders under a low evening sky",
+    "mood": "Bitter, patient, and paid at last. Orange firelight from below on one side of the face, cold blue dusk on the other."
+  },
+  "figure/heir-tavra": {
+    "subject": "a new queen, a tall spare woman of fifty with a long sallow face and heavy-lidded eyes under a white linen coif, in a plain black habit with a worn fur collar laid over it, a thin gold circlet held in both hands before her like a borrowed dish",
+    "setting": "in a high stone hall, with a tall empty chair and one narrow window of pale morning light dim behind her shoulders",
+    "mood": "Calm, unwilling, and not to be moved. Cool morning light from one side on white linen and black wool."
+  },
+  "figure/heir-jorent": {
+    "subject": "the last alderman of a port, a stout clean-shaven man of sixty under a black velvet cap, in a dark blue gown with squirrel fur at the neck, a heavy ring of twelve iron keys hanging from his belt, three folded packets with broken red wax seals fanned in one hand",
+    "setting": "at the middle of a long council table with eleven empty chairs, dim behind his shoulders, lit by a single hanging lamp",
+    "mood": "Tidy, patient, and in no hurry. Warm lamplight from above on wax and iron, cold blue dark over the empty chairs."
+  },
+  "figure/heir-odrek": {
+    "subject": "an earl of twelve, a thin dark-haired boy with a pale guarded face and pale grey eyes, in a fine borrowed blood-red tunic too large for him, with a wolf-fur cloak folded over one arm, standing very straight with his hands at his sides",
+    "setting": "in a rich strange hall, with one tall guard's spear and a shut oak door dim behind his shoulders",
+    "mood": "Polite, watchful, and a long way from home. Low amber candlelight on the boy, heavy brown shadow behind him."
+  },
+  "figure/heir-wynflaed": {
+    "subject": "a queen in her own name, a fair broad-faced woman of forty with straw-coloured braids pinned under a white veil and tired blue eyes, in a plain ochre wool gown with a black mourning band round the sleeve, a goose quill in her right hand and a stick of red sealing wax in her left",
+    "setting": "at a table in a timbered hall hung with old shields, with an empty saddle on a wooden stand dim behind her shoulders",
+    "mood": "Grieving, practical, and finished with war. Clear grey morning light from a high window on her face and hands."
+  },
+  "figure/heir-talek": {
+    "subject": "a steward, a narrow stooped man of fifty with a smooth grey face, thinning black hair and mild wet eyes, in a dull violet wool gown with a silver chain of office, bending forward with one hand cupped behind his ear, the other raised to ask for silence",
+    "setting": "beside a high-backed chair whose sitter is only a dark shape under a grey mantle, in a cold stone hall under thin violet dusk",
+    "mood": "Soft-voiced, obedient, and in charge. Cold violet light on his cheek, the chair beside him left in black shadow."
+  },
+  "figure/heir-ulvan": {
+    "subject": "a new prince of the Church, a thin sharp-nosed man of fifty with a shaved chin, long thin fingers and small dark eyes, in a deep teal cope stiff with gold thread that was cut for a bigger man, a string of green wax seals hanging from one hand",
+    "setting": "in a vaulted chancel, with an iron money chest and tall candles burning dim behind his shoulders",
+    "mood": "Exact, indebted, and open for business. Warm candlelight on gold thread and wax, cold stone beyond."
+  },
+  "figure/heir-captains": {
+    "subject": "three sea captains side by side, the middle one a scarred woman of forty with a shaved head, a huge red-bearded man at her left and a lean old man with one white eye at her right, all in sealskin, each with one hand on a knife and the other on the same sea chest",
+    "setting": "on a shingle beach, with three drawn-up longships and a slate-grey sea dim behind their shoulders under a storm sky",
+    "mood": "Suspicious, equal, and not for long. Hard silver sea light from one side on wet fur and iron."
+  }
+}

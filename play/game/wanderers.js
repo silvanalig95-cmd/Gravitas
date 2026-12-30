@@ -135,7 +135,7 @@ function attach(E) {
     else if (j.k === 'war') { R.c += 22; R.h = Math.max(8, Math.round(R.h - (8 + u() * 26) * V.tough)); rest = 6; did(S, R, d, 'war', C.byId.get(j.t) ? C.byId.get(j.t).plan.towns[0] : site.id); }
     else if (j.k === 'fair') { R.c += V.robs ? 20 : 8; rest = 2; did(S, R, d, 'fair', site.id); if (V.robs && R.o == null && u() < .6) { R.o = d; did(S, R, d, 'out', site.id); } }
     else if (j.k === 'ware') { const q = where(S, 'pedlar', d), p = seen(S, 'pedlar'); if (q && q.s === R.s && p.sold == null && !((p.hold ?? -1) >= d)) { const n = priceOf(S, d); if (R.c >= n) { R.c -= n; pOf(S, 'pedlar').sold = [d, R.i]; did(S, R, d, 'ware', site.id); } } }
-    else if (j.k === 'lord') { if (S.map.done[site.id]) rest = 1; else if (u() < .7) return dies(S, R, d, 'lord', site.id); else { R.h = 7; did(S, R, d, 'fled', site.id); } }
+    else if (j.k === 'lord') { const x = S.map.done[site.id] ? 0 : u(); if (S.map.done[site.id]) rest = 1; else if (api.deathsRival && api.deathsRival(S, R.i, d, site.id)) { R.h = 14; R.c += 30; did(S, R, d, 'felled', site.id); } /* THE DEATHS (added): a strong rival may win (deaths.js) */ else if (x < .7) return dies(S, R, d, 'lord', site.id); else { R.h = 7; did(S, R, d, 'fled', site.id); } }
     else if (j.k === 'head') { const w = o.r.find(x => x.i === j.of); if (w && !w.x && w.s === R.s && w.t == null) duel(S, R, w, d, u); if (R.x) return; }
     R.c = Math.min(R.c, TU().purse[0] + Math.floor(d / TU().purse[1])); R.u = d + rest; }   // what is over goes on bread, beds and a better blade
   // two of them at one place, and one of the two is worth coin

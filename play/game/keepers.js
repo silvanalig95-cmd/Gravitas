@@ -140,7 +140,7 @@ function attach(E) {
 
   // ---- what an offer costs: the keeper's own price logic, in one place ----
   const pct = (p, n) => p <= 0 || !n ? p : n <= -100 ? 0 : Math.max(1, Math.round(p * (100 + n) / 100));
-  const freeNow = (S, why, site) => why === 'guiltless' ? !S.me.deck.some(c => c.id === 'guilt') : why === 'favour' ? (() => { const R = E.realmAt(world(S), site); return !!R && E.favourNow(S, R.id) >= E.FAVOUR.good; })() : false;
+  const freeNow = (S, why, site) => why === 'guiltless' ? !S.me.deck.some(c => c.id === 'guilt') : why === 'favour' ? (() => { const R = E.realmAt(world(S), site); return !!R && (E.favourDoes || E.favourNow)(S, R.id) >= E.FAVOUR.good; })() : false;   // favourDoes: THE DEATHS (added): 0 where the books were burned
   const sortAt = X => X.keeper ? X.keeper.sort : D.land ? D.land.sortOf(D, X.service) : null;
   const hires = o => !o.ware && (o.fx || []).some(e => e[0] === 'follower');
   function dayShift(S, X, o) { const d = X.town && X.town.day && dayDef(X.town.day.id), sort = sortAt(X); if (!d || !d.prices || !sort) return null; let n = 0; for (const x of d.prices) if (x.sorts.includes(sort) && (!x.hire || hires(o))) n += x.pct; return n ? { pct: n, name: d.name } : null; }

@@ -466,7 +466,7 @@ without one gets it in `Run.tidy(S)`. **What is new in the game and may be learn
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
 version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
-has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”; `realms` under “A land at peace”. The rules own knowledge; the painter only draws what it is told.
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”; `realms` under “A land at peace”; `deaths` under “Rulers and lords who die without you”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -627,6 +627,25 @@ at a time, like every pursuer. `Run.realmFine(S)` and `Run.payFine(S)` in its to
 
 **What the run keeps:** `S.map.realms`, made when first needed (the fields are named at the head of `realms.js`), 0.2 kB on average, under 1 kB at most. A save without it loads with none, and the save version stays 5.
 The Gauntlet has none of it.
+
+## Rulers and lords who die without you (deaths.js, data/deaths.js, ui/deaths-view.js)
+
+Step 7 of `design/world/living/LIVING.md`. Every number, the seven successions, the reasons, and what was measured: `design/world/living/DEATHS.md`. Added by one marked block at the end of `run.js` (THE DEATHS, between
+THE REALMS and THE LEDGER), which lays `deaths.js` over `travel`, `meet`, `fightOver`, `returnOf`, `levelOf`, `lordsKnown`, and `landPeace`, and over `deal`, `world`, `tell`, `rowOf`, `journal`, `landNews`, and `gate` of the living land.
+
+**A risk** (`Run.deathRisks(S)`) is `{ key, of: 'ruler' | 'lord', cause, from, to, p, void }`, worked out from the troubles, from who holds the land of a capital, and from the seed. `pass` settles what is due (`deathsSettle`), once, by dice
+of the seed and the key. A trouble that a deed ends makes its risks void, and `turned.add` (physic, a letter through the lines) halves the odds.
+
+**What you know** and how it is are two things here too. `S.map.deaths.r` and `.l` say who is dead, `.k` what you were told or saw. `Run.rulerNow(S, realm)`, `Run.lordDead(S, land)`, `Run.deathMarks(S)`, and the world of the run
+(`realms[i].ruler`, `.rivals`) give only what is known. Read those from a page or from the ledger, never `.r` or `.l`.
+
+**The seven rules** are each asked for in one place: `favourStruck` (run.js: `favourDoes`, read by `favourOf`, `favourPrice`, and the keepers who serve friends of the realm for nothing), `deathsBoard` (run.js, `laidOn`), `deathsOdds` (realms.js, wardens and bounties), `deathsCamps` (realms.js, peace), `rivals` of the known world
+(quarrels), `pardon` and `buyPardon` (a tile in a town), `deathsNoPrice` (realms.js, a price on you). While nobody rules, `deathsParts` takes 2 from the strength of the realm.
+
+**The seat of a dead lord** is dealt by `deal`: until day `u` a stand-in (`f`), then another lord (`n`) or wardens (`n: 0`, the site counts as done). `Run.landPeace` counts a dead lord as beaten.
+
+**What the run keeps:** `S.map.deaths`, made when the first days pass (the fields are named at the head of `deaths.js`), 0.6 kB on average, under 1.6 kB in runs of up to 120 days. A run saved before counts from the day it is loaded: what was over by then harmed nobody. The save
+version stays 5. The Gauntlet has none of it.
 
 ## Keepers, the week, a town's day, strangers (keepers.js)
 

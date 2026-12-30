@@ -71,6 +71,10 @@ if (DATA.realms) { const Q = DATA.realms, all = (o, l) => Object.entries(o).filt
   each('realms', Object.entries(Q.RULES), [o => o.lines.map((t, i) => ['lines[' + i + ']', t]), o => (o.brief || []).map((t, i) => ['brief[' + i + ']', t])]); each('realms', [['quiet', Q.QUIET]], Object.keys(Q.QUIET)); each('realms', all(Q.ACTS, ['lead', 'name']), [o => ['lead', 'next'].flatMap(k => typeof o[k] === 'string' ? [[k, o[k]]] : Object.entries(o[k] || {}).map(e => [k + '.' + e[0], e[1]])), 'rule', 'done']);
   each('realms', [['post', Q.POST]], ['title', 'free', o => o.line.map((t, i) => ['line[' + i + ']', t]), o => Object.entries(o.said).map(e => ['said.' + e[0], e[1]]), o => ['pay', 'known', 'ride', 'fight'].map(k => [k + '.line', o[k].line])]); const deep = (o, p) => Object.entries(o).flatMap(([k, v]) => typeof v === 'string' ? [[p + k, v]] : deep(v, p + k + '.')); each('realms', [['ledger', Q.SAID]], [o => deep(o, '')]); each('realms', [['strength', Q.STRENGTH.does]], Object.keys(Q.STRENGTH.does)); }
 // ---- end of THE REALMS ----
+// ---- THE DEATHS (added block): rulers and lords who die without you, and who follows (data/deaths.js). With their numbers filled in, deaths.test.js reads them as they are shown ----
+if (DATA.deaths) { const Q = DATA.deaths, deep = (o, p) => Object.entries(o).flatMap(([k, v]) => typeof v === 'string' ? (/^(id|pic|stand|icon|hue|key)$/.test(k) ? [] : [[p + k, v]]) : v && typeof v === 'object' ? deep(v, p + k + '.') : []);
+  each('deaths', Object.entries(Q.RULERS).map(([k, o]) => [o.who, o]), [o => deep(o, '')]); for (const k of ['BY', 'ROWS', 'RISK', 'SAID', 'SEAT', 'PARDON']) each('deaths', [[k, Q[k]]], [o => deep(o, '')]); }
+// ---- end of THE DEATHS ----
 // ---- THE LEDGER (added block): what anybody knows, and the words the ledger is written in (data/ledger.js) ----
 { const L = require('./ledger.js'), know = o => (o.know || []).map((k, i) => ['know[' + i + ']', k[1]]);
   each('ledger', L.REALMS.map(r => [r.name, r]), ['say']); each('ledger', L.REALMS.flatMap(r => [r.ruler, ...r.folk]).map(p => [p.name, p]), ['what', 'line', know]); each('ledger', L.QUARRELS.map(q => [q.over, q]), ['line']);

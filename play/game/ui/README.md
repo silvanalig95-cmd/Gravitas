@@ -371,6 +371,16 @@ The rules are in `../realms.js`; the design is `design/world/living/REALMS.md`. 
 - **Signs:** `r-peace` (peace), `r-crown`, `r-rival`, `r-folk`, `r-wild` (who holds a land), `r-lord` (the seat), `r-bounty`, `r-post`, `r-raid`, `r-leave`, `r-price` (the acts).
 - **Pictures:** `place/empty-seat`, `figure/wardens-<realm>`; until they are painted, the seat of that land and the soldier who stands in front.
 
+## Rulers and lords who die without you on the screens (deaths-view.js, deaths-view.css)
+
+The rules are in `../deaths.js`; the design is `design/world/living/DEATHS.md`. `run-view.js` calls into it from one marked block (THE DEATHS), `ledger-view.js` for the page of a realm (`DeathsView.leaf`). No sheet of its own.
+
+- **A line** (`.dl-line`) on the sheet of each town of a realm whose ruler died: who, on which day, who rules now, and the sign of the rule with the rule on the pointer.
+- **The pardon** is a tile among the others of a town (`pardon:buy`), left out where Favour is full.
+- **On the map** a round sign with a small plate stands at the lower left of a capital or a seat. Under the strip a chip says that the lord of the land you stand in is dead.
+- **Signs:** `d-crown` (a ruler is dead), `d-ill`, `d-lord` (a lord is dead), `d-knife` (not obeyed), and one for each of the seven rules: `d-books`, `d-letters`, `d-norope`, `d-plough`, `d-candle`, `d-seal`, `d-ships`.
+- **Pictures:** `figure/heir-<id>`; until they are painted, the figure named by `stand` in `data/deaths.js`.
+
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 
 One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.

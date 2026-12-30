@@ -364,7 +364,7 @@ function start(el, opts) {
   // a town: its services, each of which opens its own sheet, and what the town has told
   const favourLine = f => `<p class="favline">${ic('favour')}<span>Favour with <b>${esc(f.name)}</b>:</span> ${favourVal(f)}</p>`;
   // the lords every town of a realm knows: who, where, how strong now, and how far. The kind of site and its way are on the map from then on
-  function lordRows(M) { const l = S.map ? R.lordsKnown(S, M.site) : []; if (!l.length) return ''; const say = x => `<span class="tlord${x.down ? ' down' : ''}"><b>${x.down ? esc(x.title) : foeName(x.foe, x.title)}</b><span>${esc(x.name)}, in ${esc(x.land)}</span>${x.down ? '<i>Beaten</i>' : `<i>level ${x.level}</i>`}<i>${x.days == null ? 'No way' : x.past.length ? `<span class="term"${K.tip({ h: plural(x.days, 'day'), t: `Every way to ${x.name} leads through the seat of another lord. The shortest way leads through ${x.past.join(' and ')}.` })}>${plural(x.days, 'day')}</span>` : plural(x.days, 'day')}</i></span>`;
+  function lordRows(M) { const l = S.map ? R.lordsKnown(S, M.site) : []; if (!l.length) return ''; const say = x => `<span class="tlord${x.down ? ' down' : ''}"><b>${x.down ? esc(x.title) : foeName(x.foe, x.title)}</b><span>${esc(x.name)}, in ${esc(x.land)}${root.DeathsView ? root.DeathsView.lordRow(x) : '' /* THE DEATHS (added) */}</span>${x.down ? '<i>Beaten</i>' : `<i>level ${x.level}</i>`}<i>${x.days == null ? 'No way' : x.past.length ? `<span class="term"${K.tip({ h: plural(x.days, 'day'), t: `Every way to ${x.name} leads through the seat of another lord. The shortest way leads through ${x.past.join(' and ')}.` })}>${plural(x.days, 'day')}</span>` : plural(x.days, 'day')}</i></span>`;
     return `<div class="tlords"><span class="t-label term"${K.tip({ h: 'Lords known here', t: [R.KNOW.lords.text, 'The level is the level of the lord now. The days are the shortest way from this town.'] })}>Lords known here</span>${l.map(say).join('')}</div>`; }
   function townSheet(M) { const B = S.map ? R.boardOf(S, M.site) : null, size = { village: 'A village', town: 'A town', city: 'A city' }[M.size] || 'A town', m = S.me;
     return sheet('town', `<div class="ehead"><div><div class="t-label">${size}</div><h3>${esc(M.title)}</h3><p class="text">${esc(M.line || '')}</p></div><div class="purse">${K.val('coin', m.coin, { tip: gl('coin'), label: 'coin' })}${K.val('body', `${m.body} / ${m.max}`, { tip: gl('health'), label: 'Health' })}</div></div>
@@ -868,6 +868,19 @@ function start(el, opts) {
   }
   // ==================================================================================================================================================
   // end of THE REALMS
+  // ==================================================================================================================================================
+  // THE DEATHS (added block). Rulers and lords who die without you (play/game/deaths.js; design/world/living/DEATHS.md). What they look like is in ui/deaths-view.js.
+  // Laid over townSheet(), strip(), describe(), showMap() and act(), after THE REALMS. No sheet of its own, and nothing that opens by itself. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.DeathsView && root.RealmsView && root.DeedsView && R.rulerNow) { const DVW = root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }), RV2 = root.RealmsView.make({ R, S: () => S, esc, plural, sheet, placePic, outTiles: o => outTiles(o), deeds: DVW }), DL = root.DeathsView.make({ R, S: () => S, plural, deeds: DVW, badge: RV2.badge }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? DL.town(M, town0(M)) : town0(M); }
+    { const strip0 = strip; strip = () => here() ? DL.strip(strip0()) : strip0(); }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? DL.describe(s, out) : out; }; }
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.deathsInk) { const ink0 = mapView.ink, legend0 = mapView.legendMore; mapView.deathsInk = true; mapView.ink = env => { ink0(env); DL.ink(env); }; mapView.legendMore = () => (legend0 ? legend0() : '') + DL.legend(); mapView.refresh(); } }; }
+    { const act0 = act; act = d => { if (d !== 'pardon:buy' || !S || !S.map) return act0(d); K.tip.hide(); if (!R.buyPardon(S)) return; ui.said = null; heard(); settle(); }; }
+    render();
+  }
+  // end of THE DEATHS
   // ==================================================================================================================================================
   // ==================================================================================================================================================
   // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.
