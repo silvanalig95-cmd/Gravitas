@@ -5,6 +5,7 @@
 //   node fake-comfy.js <port> [ok|refuse|execerror|drop|slow|stall]
 //   env LORAS=name1|name2   the LoRA files it says it has (besides testlora.safetensors)
 //   env HAVE=flux,zimage    the model families it says it has (default flux)
+//   env SOUND=sfx,medium,text  the files of Stable Audio 3 it says it has (default: all three; empty: none)
 //   env MS=150              how long a picture takes, in milliseconds
 //
 // For the tests only (ComfyUI has none of these):
@@ -21,7 +22,14 @@
 const http = require('http'), zlib = require('zlib');
 
 const port = +process.argv[2] || 8188;
-const set = { mode: process.argv[3] || 'ok', ms: +process.env.MS || 150, frame: '', frameFor: '', frameShare: 0.04, failFor: '', lateMs: +process.env.LATE_MS || 0, firstMs: +process.env.FIRST_MS || 0, silent: false };
+const set = { mode: process.argv[3] || 'ok', tone: '', ms: +process.env.MS || 150, frame: '', frameFor: '', frameShare: 0.04, failFor: '', lateMs: +process.env.LATE_MS || 0, firstMs: +process.env.FIRST_MS || 0, silent: false };
+const soundHas = (process.env.SOUND ?? 'sfx,medium,text').split(',').filter(Boolean);
+// A sound is a FLAC file's first bytes and the words it was made with: nothing here is ever heard.
+const flac = j => Buffer.concat([Buffer.from('fLaC'), Buffer.from(JSON.stringify([j.prefix, j.graph && j.graph['3'] ? j.graph['3'].inputs.text : ''])), Buffer.alloc(600)]);
+const soundInfo = () => ({
+  CheckpointLoaderSimple: { required: { ckpt_name: [['old-model.safetensors', ...(soundHas.includes('sfx') ? ['audio\\stable_audio_3_small_sfx.safetensors'] : []), ...(soundHas.includes('medium') ? ['stable_audio_3_medium.safetensors'] : [])], {}] } },
+  EmptyLatentAudio: { required: {} }, VAEDecodeAudio: { required: {} }, SaveAudio: { required: {} },
+});
 const have = (process.env.HAVE || 'flux').split(',');
 
 // ---------------------------------------------------------------- a PNG
@@ -63,7 +71,7 @@ const samplers = ['euler', 'res_multistep', 'dpmpp_2m'], schedulers = ['simple',
 const info = () => ({
   UNETLoader: { required: { unet_name: [unets, {}], weight_dtype: [['default', 'fp8_e4m3fn'], {}] } },
   DualCLIPLoader: { required: { clip_name1: [clips, {}], clip_name2: [clips, {}], type: ['COMBO', { options: ['sdxl', 'sd3', 'flux'] }] } },
-  CLIPLoader: { required: { clip_name: [clips, {}], type: [['stable_diffusion', 'lumina2', 'flux2'], {}] }, optional: { device: [['default', 'cpu'], {}] } },
+  CLIPLoader: { required: { clip_name: [soundHas.includes('text') ? [...clips, 't5gemma_b_b_ul2.safetensors'] : clips, {}], type: [['stable_diffusion', 'stable_audio', 'lumina2', 'flux2'], {}] }, optional: { device: [['default', 'cpu'], {}] } },
   VAELoader: { required: { vae_name: [vaes, {}] } },
   CLIPTextEncode: { required: { text: ['STRING', { multiline: true }], clip: ['CLIP'] } },
   FluxGuidance: { required: { conditioning: ['CONDITIONING'], guidance: ['FLOAT', { default: 3.5 }] } },
@@ -130,7 +138,7 @@ function answer(req, res, url, body) {
     }
 
     if (p === '/system_stats') return send(res, 200, { system: { comfyui_version: '0.50.0-fake' }, devices: [{ name: 'cuda:0 FAKE CARD', vram_total: 16 * 1024 ** 3, vram_free: 14 * 1024 ** 3 }] });
-    if (p.startsWith('/object_info/')) { const c = decodeURIComponent(p.slice(13)), all = info(); return send(res, 200, all[c] ? { [c]: { input: all[c], name: c } } : {}); }
+    if (p.startsWith('/object_info/')) { const c = decodeURIComponent(p.slice(13)), all = { ...soundInfo(), ...info() }; return send(res, 200, all[c] ? { [c]: { input: all[c], name: c } } : {}); }
     if (p === '/prompt' && req.method === 'POST') {
       const j = JSON.parse(body); received.push(j);
       if (set.mode === 'refuse') return send(res, 400, { error: { type: 'prompt_outputs_failed_validation', message: 'Prompt outputs failed validation', details: '' }, node_errors: { 1: { class_type: 'UNETLoader', errors: [{ message: 'Value not in list', details: "unet_name: 'x.safetensors' not in []" }] } } });
@@ -150,11 +158,13 @@ function answer(req, res, url, body) {
       const id = p.slice(9), j = jobs.find(x => x.id === id);
       if (!j || j.state !== 'done') return send(res, 200, {});
       if (j.bad) return send(res, 200, { [id]: { status: { status_str: 'error', completed: false, messages: [['execution_start', {}], ['execution_error', { node_type: 'KSampler', exception_message: 'CUDA out of memory (fake)\n' }]] }, outputs: {} } });
-      const parts = j.prefix.split('/'), file = parts.pop() + '_00001_.png';
+      const parts = j.prefix.split('/'), sound = j.graph && Object.values(j.graph).some(b => b.class_type === 'SaveAudio'), file = parts.pop() + (sound ? '_00001_.flac' : '_00001_.png');
+      if (sound) return send(res, 200, { [id]: { status: { status_str: 'success', completed: true, messages: [] }, outputs: { 8: { audio: [{ filename: file, subfolder: parts.join('/'), type: 'output' }] } } } });
       return send(res, 200, { [id]: { status: { status_str: 'success', completed: true, messages: [] }, outputs: { 10: { images: [{ filename: file, subfolder: parts.join('/'), type: 'output' }] } } } });
     }
     if (p === '/view') {
       const f = url.searchParams.get('filename') || '', sub = url.searchParams.get('subfolder') || '';
+      if (f.endsWith('.flac')) { const s = jobs.find(x => x.state === 'done' && sub + '/' + f === x.prefix + '_00001_.flac'); return s ? send(res, 200, set.tone ? require('fs').readFileSync(set.tone) : flac(s)) : send(res, 404, {}); }
       const j = jobs.find(x => x.state === 'done' && (sub ? sub + '/' : '') + f === x.prefix + '_00001_.png') || jobs.find(x => x.state === 'done' && f.startsWith(x.prefix.split('/').pop()));
       return j ? send(res, 200, paint(j.w, j.h, j.prefix, j.frame, j.share)) : send(res, 404, {});
     }

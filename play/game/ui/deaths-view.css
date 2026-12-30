@@ -1,0 +1,9 @@
+/* Gravitas: rulers and lords who die without you, on the screens (ui/deaths-view.js) */
+.dl-line { flex-wrap: wrap; row-gap: 4px; } .dl-line b { color: var(--title); } .dl-line > .ic.lv-sym { color: var(--hue); }
+.dl-rule { color: var(--hue); white-space: nowrap; } .dl-rule .ic.lv-sym { width: 17px; height: 17px; margin: -3px 7px -3px 0; }
+.tlord .dl-row { color: #f0a08a; font-style: normal; }
+/* the page of a realm in the ledger */
+.dl-leaf .lg-ev .lg-link { text-align: left; } .dl-rules { display: grid; gap: 3px; margin: 8px 0 4px; padding: 9px 14px; border-left: 2px solid #d6b26e; background: linear-gradient(90deg, rgba(214, 178, 110, .08), transparent 80%); font: 400 15.5px/1.38 'Spectral', serif; color: var(--text); }
+.lg-gone { color: var(--muted); }
+/* a quarrel that ended with a ruler */
+.lg-dia line.ended { stroke-dasharray: 1 13; } .lg-lab.ended { border-style: dotted; }

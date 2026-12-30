@@ -26,7 +26,7 @@ has no map and no ledger: J does nothing there.
 ## What a saved run keeps
 
 `S.map.log`, a list of small lists `[day, kind, ids]`, written as things happen: where you came, what you learned of and from where, word of
-a trouble, how a fight ended, whom you met, who joined or left, promises made, kept, and broken, which way an enemy ran, who came after you, the leads, and what became of a land or of a realm and you. The kinds are listed
+a trouble, how a fight ended, whom you met, who joined or left, promises made, kept, and broken, which way an enemy ran, who came after you, the leads, what became of a land or of a realm and you, and what your followers did for you (kind `i`, `WORK.md`). The kinds are listed
 at the head of `ledger.js`. After 40 to 60 days it is 2 to 3.5 KB of a save of 12 to 18 KB. All the rest is derived from it and from what
 the run kept already.
 
@@ -48,7 +48,8 @@ the chart begins on that day. Nothing is kept between runs.
 ## Left out, and why
 
 - **The table of earlier lives, and a chart bought or handed on** (both in the sketches): nothing is kept between runs.
-- **Deaths by other hands**, such as a ruler dead of the fever: the game has none yet. The page has room for them (`end`).
+- **Deaths by other hands** were left out here and came with step 7 (`DEATHS.md`): the dead stay among the people with their day, whoever follows a ruler stands after them with the rule that changed, and a quarrel
+  that ended with a ruler is drawn as over. All of it once you were told or saw it. In the log they are the kind `i`.
 - **The list of signs on the chart:** the signs are those of the map, and only what you know has one.
 - **What every person thinks of you:** the game counts Favour by realm, not by person.
 - **The chronicle on the end screen itself:** that screen is full. It has a button instead.

@@ -135,7 +135,7 @@ together come once in about a hundred moves.
 - **Patrols that walk.** Wardens stand. A patrol that comes to you would be aimed at you, or would look like it.
 - **A number for how a land drifts.** A second count beside "3 of 5" would be bookkeeping. A land left alone is seen in its sites, and in a border given up.
 - **Taxes, tribute, a share of a land's coin.** That belongs to holdings.
-- **Rulers who die.** Not decided.
+- **Rulers who die.** Built afterwards as a step of its own: `DEATHS.md`.
 - **A sheet when a land comes to peace.** It is a band on the sheet of the fight or of the answer. The question over a seat is the only new sheet that opens by itself, with the wardens you walk into.
 - **Acts in a land whose seat you gave.** Your answer is the rule there, and a toll beside it would contradict it.
 
@@ -148,7 +148,7 @@ Weak points:
 - **Wardens are met in about one run in three.** They stand where the dice of the realm put them, and that is mostly somewhere else.
 - **A price on you is rare for the bot,** because it never makes an enemy of a realm on purpose. The rule is tested, how it feels for a person is not known.
 - **The bot hardly ever leaves a land to nobody.** That another lord comes was played 3 times in 420 runs, and otherwise only by the test.
-- **A ruler whose capital stands in a land you sold** still rules, and nobody says from where. The ledger only says who holds the capital.
+- **A ruler whose capital stands in a land you sold** rules on for 12 days, and then lives or dies of it, 1 in 2 (`DEATHS.md`). Whoever lives goes on ruling, and nobody says from where.
 - **A border given up** is mostly read about: 37 were told in 420 runs, and seldom could anything be done about it in time.
 
 Questions:
@@ -157,4 +157,4 @@ Questions:
 2. Settled on 30 December: to sell the land to the rival may stay the best-paid answer, at 2 Favour.
 3. A land left to nobody gets another lord after 15 to 25 days. May the new lord be somebody who ran from you?
 4. Musters stay with the wars of `troubles.js`. Should a weak realm be attacked more often there?
-5. When a realm has lost its capital: does the ruler go somewhere else, and is that a story?
+5. Answered in part by `DEATHS.md`: 12 days after a realm has lost the land of its capital its ruler dies of it, 1 in 2, and the answers over the seat say so beforehand. The other half stays open: a ruler who lives has no new seat yet.

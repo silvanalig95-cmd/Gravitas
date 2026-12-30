@@ -53,6 +53,10 @@ function makeRepo(name, options = {}) {
     const file = path.join(data, 'style.json'), style = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!style.classes.card.shots) { style.classes.card.shots = sampleShots; fs.writeFileSync(file, JSON.stringify(style, null, 2) + '\n'); }
   }
+  // the list of the sounds, and the (empty) list of those the game plays
+  fs.mkdirSync(path.join(repo, 'sound', 'picked'), { recursive: true });
+  fs.copyFileSync(path.join(repoRoot, 'sound', 'sounds.json'), path.join(repo, 'sound', 'sounds.json'));
+  fs.writeFileSync(path.join(repo, 'sound', 'picked', 'manifest.js'), 'window.GRAVITAS_SOUNDS = {"v":1,"sounds":{}};\n');
   return repo;
 }
 

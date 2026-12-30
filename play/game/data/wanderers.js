@@ -185,7 +185,7 @@ const DEALS = {
 };
 // what the towns say a rival has done. {p} is the place, {o} another name
 const DID = {
-  camp: 'emptied {p}', kept: 'kept an errand at {p}', beaten: 'was beaten at {p}, and got away', dead: 'went in at {p}, and did not come out', lord: 'went in to the lord at {p}, and did not come out', fled: 'went in to the lord at {p}, and ran',
+  camp: 'emptied {p}', kept: 'kept an errand at {p}', beaten: 'was beaten at {p}, and got away', dead: 'went in at {p}, and did not come out', lord: 'went in to the lord at {p}, and did not come out', fled: 'went in to the lord at {p}, and ran', felled: 'killed the lord at {p}',
   ware: 'bought the rare thing off Minvel at {p}', war: 'took war pay before {p}', fair: 'was at the fair of {p}', out: 'was outlawed at {p}', hanged: 'was hanged at {p}', slew: 'killed {o} at {p}', slain: 'was killed by {o} at {p}', you: 'fell to you at {p}', late: 'came to {p}, and you had been there first' };
 
 const api = { TUNE, PEOPLE, RIVALS, DEALS, DID };

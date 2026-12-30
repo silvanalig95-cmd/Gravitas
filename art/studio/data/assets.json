@@ -203,7 +203,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "The enemy’s sword takes the same 4 steps in the same order, again and again: Salute, Cut, The Sword Raised, and Overhand of the Dead. Armour 3.",
+    "habit": "The enemy’s sword takes the same 4 steps in the same order, again and again: Salute, Cut, The Sword Raised, and Overhand of the Dead. Armour 3. From round 10 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "at the gate of Fallen hall",
      "inside Fallen hall",
@@ -224,7 +224,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Every card you paid as a fare at the ferry is played against you: one of them in every third round, beside the enemy’s own cards.",
+    "habit": "Every card you paid as a fare at the ferry is played against you: one of them in every third round, beside the enemy’s own cards. The River Comes In takes 2 Health from you, and 2 more for each time it was played before (up to 6 more). Guard does not block that loss.",
     "where": [
      "holds the way out of Ferry"
     ],
@@ -329,7 +329,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "A band of 4 with a shared Health bar. Levy a Fine and Counted and Gone take coin from you, and Lien adds a Debt to your deck for this fight.",
+    "habit": "A band of 4 with a shared Health bar. Levy a Fine and Counted and Gone take coin from you, and Lien adds a Debt to your deck for this fight. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "at the gate of Market town"
     ],
@@ -426,7 +426,7 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "Every card of the enemy depends on what you do in the same round. Parry and Answer has Counter 4 and attacks only if your attacks take no Health from the enemy.",
+    "habit": "Every card of the enemy depends on what you do in the same round. Parry and Answer has Counter 4 and attacks only if your attacks take no Health from the enemy. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "inside Market town"
     ],
@@ -460,7 +460,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Armour 2. Most of the enemy’s cards depend on what you do in the same round: whether you attack, how often you attack, and whether you gain Guard.",
+    "habit": "Armour 2. Most of the enemy’s cards depend on what you do in the same round: whether you attack, how often you attack, and whether you gain Guard. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -485,7 +485,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "The enemy adds Caltrops Underfoot and Irons to your deck for this fight, and makes you Crowded and Weakened.",
+    "habit": "The enemy adds Caltrops Underfoot and Irons to your deck for this fight, and makes you Crowded and Weakened. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -508,7 +508,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Heft the Axe is a Wind-up for The Fall of the Axe, which deals 18 damage. After each Fall of the Axe, every later attack of the enemy deals 2 more damage. You cannot yield to this enemy.",
+    "habit": "Heft the Axe is a Wind-up for The Fall of the Axe, which deals 18 damage. After each Fall of the Axe, every later attack of the enemy deals 2 more damage. You cannot yield to this enemy. From round 9 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -530,7 +530,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Armour 2: each of your attacks deals 2 less damage. First Lance deals 8 damage and is a Wind-up for Second Lance. Second Lance deals 12 damage and is a Wind-up for Third Lance, which deals 20.",
+    "habit": "Armour 2: each of your attacks deals 2 less damage. First Lance deals 8 damage and is a Wind-up for Second Lance. Second Lance deals 12 damage and is a Wind-up for Third Lance, which deals 20. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -555,7 +555,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "You cannot play Foul cards in this fight. Armour 2: each of your attacks deals 2 less damage. The Judgement is a Wind-up for The Judgement Falls, which deals 20 damage and adds a Shame to your deck for this fight if you have no Guard.",
+    "habit": "You cannot play Foul cards in this fight. Armour 2: each of your attacks deals 2 less damage. The Judgement is a Wind-up for The Judgement Falls, which deals 20 damage and adds a Shame to your deck for this fight if you have no Guard. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Market town"
     ],
@@ -705,7 +705,7 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "The enemy heals. Absolve and Knit each give Guard and heal 6 Health. Go for the Throat deals nearly double if you are at half your Health or less.",
+    "habit": "The enemy heals. Absolve and Knit each give Guard and heal 6 Health. Go for the Throat deals nearly double if you are at half your Health or less. From round 8 of the fight on, the enemy plays other cards than before.",
     "where": [
      "inside Pilgrim road",
      "at the gate of Catacomb",
@@ -809,7 +809,7 @@
      "fearless",
      "mindless"
     ],
-    "habit": "Tears adds an Ill-Wished to your deck for this fight. If your attacks take Health from the enemy in that round, Tears also deals 4 damage that Guard does not block.",
+    "habit": "Tears adds an Ill-Wished to your deck for this fight. If your attacks take Health from the enemy in that round, Tears also deals 4 damage that Guard does not block. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Pilgrim road",
      "holds the way out of Catacomb"
@@ -833,7 +833,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Put to the Question adds a Dread to your deck for this fight, and a second one if you gain no Guard from your cards that round. The Brand deals 7 damage, and 4 more for each Dread in your hand (up to 12 more). You cannot yield to this enemy.",
+    "habit": "Put to the Question adds a Dread to your deck for this fight, and a second one if you gain no Guard from your cards that round. The Brand deals 7 damage, and 4 more for each Dread in your hand (up to 12 more). You cannot yield to this enemy. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
@@ -1044,7 +1044,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Armour 2. The enemy punishes Guard. Sneer opens the fight: it deals 3 damage, and makes the enemy’s attacks stronger for the rest of the fight if you gain Guard that round. Break Guard removes all your Guard before it attacks.",
+    "habit": "Armour 2. The enemy punishes Guard. Sneer opens the fight: it deals 3 damage, and makes the enemy’s attacks stronger for the rest of the fight if you gain Guard that round. Break Guard removes all your Guard before it attacks. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Old road",
      "holds the way out of Battlefield"
@@ -1065,7 +1065,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "A band of 5 with a shared Health bar. The first time the enemy is at 30% Health or less at the end of a round, the enemy heals 20 Health.",
+    "habit": "A band of 5 with a shared Health bar. The first time the enemy is at 30% Health or less at the end of a round, the enemy heals 20 Health. They Get Up Again heals the enemy 3 Health for each member who is down (up to 12). From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Old road",
      "holds the way out of Battlefield"
@@ -1089,7 +1089,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 6 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more).",
+    "habit": "Interest deals 10 damage, and 1 more for each round gone by. Lien adds a Debt to your deck for this fight. Foreclose takes 6 coin and is a Wind-up for Collected, which deals 8 damage, and 6 more for each Burden in your hand (up to 18 more). From round 9 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Old road"
     ],
@@ -1182,7 +1182,7 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "What the Sisters Are Owed is a Rite of the enemy. It Stays and gives the enemy 6 Guard each round. When it has stayed 2 rounds it is Ripe: it is gone, and in the next round The Debt Is Called deals 20 damage. It ends at once, and nothing follows, if the enemy loses 12 Health or more in a single round. The enemy plays it in round 1. Later the enemy can play it again only after a round in which the enemy lost no Health.",
+    "habit": "What the Sisters Are Owed is a Rite of the enemy. It Stays and gives the enemy 6 Guard each round. When it has stayed 2 rounds it is Ripe: it is gone, and in the next round The Debt Is Called deals 20 damage. It ends at once, and nothing follows, if the enemy loses 12 Health or more in a single round. The enemy plays it in round 1. Later the enemy can play it again only after a round in which the enemy lost no Health. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "at the gate of Standing stones",
      "inside Heath"
@@ -1259,7 +1259,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "The Ring Turns deals 3 damage for each card you play that round (up to 18). Unname removes all your Guard and puts 2 Hex on you. Blacken deals more for each Hex on you.",
+    "habit": "The Ring Turns deals 3 damage for each card you play that round (up to 18). Unname removes all your Guard and puts 2 Hex on you. Blacken deals more for each Hex on you. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1285,7 +1285,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "The enemy plays plain attacks and plain Guard, as you do. After a round in which you played 5 or more cards, the enemy plays Take Your Measure, which deals 2 damage for each card you play that round.",
+    "habit": "The enemy fights with the cards of your schools, and with stronger ones each time it has played all its rounds. Given Back deals 4 damage, and 1 more for each Health the enemy lost in the round before (up to 12 more). Take Your Measure deals 2 damage for each card you play that round.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1308,7 +1308,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "The enemy works on your deck and your Effort. She Forbids makes you Winded. Brew, Wish You Ill, Shriek, and Sap the Will add Ill-Wished and Dread to your deck for this fight.",
+    "habit": "The enemy works on your deck and your Effort. She Forbids makes you Winded. Brew, Wish You Ill, Shriek, and Sap the Will add Ill-Wished and Dread to your deck for this fight. From round 8 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1331,7 +1331,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Armour 2: each of your attacks deals 2 less damage. After Command, the first Attack card you play in the next round also costs 1 Nerve. The Standard takes all Fear off the enemy, and every later attack of the enemy deals 1 more damage.",
+    "habit": "Armour 2: each of your attacks deals 2 less damage. After Command, the first Attack card you play in the next round also costs 1 Nerve. The Standard takes all Fear off the enemy, and every later attack of the enemy deals 1 more damage. From round 6 of the fight on, and again from round 10 on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1354,7 +1354,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "The enemy plays the year, always in the same order: Seed-Time, High Summer, The Reaping, Dead of the Year, and then again. The King’s Hart is an Ally of the enemy with Health of its own: your attacks take that Health before the enemy’s, and while the hart stands it deals 3 damage each round.",
+    "habit": "The enemy plays the year, always in the same order: Seed-Time, High Summer, The Reaping, Dead of the Year, and then again. The King’s Hart is an Ally of the enemy with Health of its own: your attacks take that Health before the enemy’s, and while the hart stands it deals 3 damage each round. From round 6 of the fight on, and again from round 10 on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Standing stones",
      "holds the way out of Heath"
@@ -1434,7 +1434,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Returned with Thanks deals 4 damage, and 1 more for each Health your attacks took from the enemy that round. Something in the Cup takes 8 Health from you 2 rounds later, and Guard does not block it. Delighted You Could Come adds a Doubt to your deck for this fight if you do not attack that round.",
+    "habit": "Returned with Thanks deals 4 damage, and 1 more for each Health your attacks took from the enemy that round. Something in the Cup takes 8 Health from you 2 rounds later, and Guard does not block it. Delighted You Could Come adds a Doubt to your deck for this fight if you do not attack that round. From round 8 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Heath"
     ],
@@ -1480,7 +1480,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "Shield and Wait gives the enemy 12 Guard and Counter 3: in that round you lose 3 Health each time you play a card that attacks. Shield Rush deals more damage for each Guard the enemy still has.",
+    "habit": "Shield and Wait gives the enemy 12 Guard and Counter 3: in that round you lose 3 Health each time you play a card that attacks. Shield Rush deals more damage for each Guard the enemy still has. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "at the gate of Garrison",
      "inside Garrison",
@@ -1577,7 +1577,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "The Ram Stays: the enemy plays it again every round, beside its other cards, and it deals 2 more damage for each round it has stayed. It stops when you play 3 attack cards in a single round. The Mallet Falters: it deals half if the enemy has lost 9 Health or more in that round.",
+    "habit": "The Ram Stays: the enemy plays it again every round, beside its other cards, and it deals 2 more damage for each round it has stayed. It stops when you play 3 attack cards in a single round. The Mallet Falters: it deals half if the enemy has lost 9 Health or more in that round. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "inside Garrison",
      "inside Battlefield",
@@ -1602,7 +1602,7 @@
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "A band of 5 with a shared Health bar. Push of Pike deals 3 damage, and 2 more for each member still standing. Stiffen takes 6 Fear off the enemy.",
+    "habit": "A band of 5 with a shared Health bar. Push of Pike deals 3 damage, and 2 more for each member still standing. Stiffen takes 6 Fear off the enemy. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Battlefield"
@@ -1626,7 +1626,7 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing.",
+    "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Ice road"
@@ -1650,7 +1650,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Portcullis deals 14 damage and Falters: it deals half if the enemy has lost 11 Health or more in that round. Hot Sand Stays: each round it takes 3 Health from you that Guard does not block, until you play 2 Guard cards in a single round. A Stone for Every Man deals 1 more damage for each round gone by.",
+    "habit": "Portcullis deals 14 damage and Falters: it deals half if the enemy has lost 11 Health or more in that round. Hot Sand Stays: each round it takes 3 Health from you that Guard does not block, until you play 2 Guard cards in a single round. A Stone for Every Man deals 1 more damage for each round gone by. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Garrison"
     ],
@@ -1672,7 +1672,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Armour 3: each of your attacks deals 3 less damage. The Light Still Follows heals the enemy 1 Health for each 2 Guard you have when it takes effect (up to 8). Smite deals 6 damage, or 11 if you gain Guard from your cards that round.",
+    "habit": "Armour 3: each of your attacks deals 3 less damage. The Light Still Follows heals the enemy 1 Health for each 2 Guard you have when it takes effect (up to 8). Smite deals 6 damage, or 11 if you gain Guard from your cards that round. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Battlefield"
     ],
@@ -1697,7 +1697,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Crownfall deals 9 damage, and 2 more for each Burden in your deck (up to 10 more). Burdens that are in your deck for this fight only, such as Dread, do not count. Dread Decree adds a Dread to your deck for this fight and takes 1 Nerve if you attack in that round.",
+    "habit": "Crownfall deals 9 damage, and 2 more for each Burden in your deck (up to 10 more). Burdens that are in your deck for this fight only, such as Dread, do not count. Dread Decree adds a Dread to your deck for this fight and takes 1 Nerve if you attack in that round. From round 7 of the fight on, and again from round 11 on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Battlefield"
     ],
@@ -1747,7 +1747,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Grave-Cold deals 8 damage and puts 2 Hex on you. While you have Hex, the enemy also plays Tighten the Ring, which grows by 1 each round.",
+    "habit": "Grave-Cold deals 8 damage and puts 2 Hex on you. While you have Hex, the enemy also plays Tighten the Ring, which grows by 1 each round. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "inside Mine",
      "inside Catacomb"
@@ -1768,7 +1768,7 @@
      "fearless",
      "mindless"
     ],
-    "habit": "The maul takes the same 4 steps in the same order, again and again: Raise, Higher, The Fall, and Drag It Free. The Fall deals 26 damage.",
+    "habit": "The maul takes the same 4 steps in the same order, again and again: Raise, Higher, The Fall, and Drag It Free. The Fall deals 26 damage. From round 9 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Mine",
      "inside Catacomb"
@@ -1791,7 +1791,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "A band of 6 with a shared Health bar. Drowned Verse, Second Verse, and Third Verse follow one another. Then The Hymn Below deals 6 damage for each member still standing.",
+    "habit": "A band of 6 with a shared Health bar. Drowned Verse, Second Verse, and Third Verse follow one another. Then The Hymn Below deals 6 damage for each member still standing. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Mine",
      "holds the way out of Catacomb"
@@ -1859,7 +1859,7 @@
      "fearless",
      "mindless"
     ],
-    "habit": "The enemy opens with The Appointed Hour: at the end of round 8, you lose 30 Health, and Guard does not block it.",
+    "habit": "The enemy opens with The Appointed Hour: at the end of round 8, you lose 30 Health, and Guard does not block it. From round 9 of the fight on, the enemy plays other cards than before.",
     "where": [
      "holds the way out of Ice road"
     ],
@@ -1884,7 +1884,7 @@
      "bodiless",
      "fearless"
     ],
-    "habit": "Bodiless: your attacks deal half damage to the enemy. Empty Bowl makes you Crowded and heals the enemy. Gnaw and Tighten the Ring grow by 1 each round.",
+    "habit": "Bodiless: your attacks deal half damage to the enemy. Empty Bowl makes you Crowded and heals the enemy. Gnaw and Tighten the Ring grow by 1 each round. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Ice road"
     ],
@@ -1908,7 +1908,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "A band of 3 with a shared Health bar. Gallows Kick deals 10 damage, and 2 less for each member still standing, so it gets stronger as members go down.",
+    "habit": "A band of 3 with a shared Health bar. Gallows Kick deals 10 damage, and 2 less for each member still standing, so it gets stronger as members go down. From round 8 of the fight on, the enemy plays other cards than before.",
     "where": [
      "at the gate of Catacomb",
      "inside Catacomb"
@@ -1933,7 +1933,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Lifts the Veil deals 5 damage, adds a Dread to your deck for this fight, and makes you Crowded. The Vow is a Wind-up for Till Death, which deals 16 damage and adds a Guilt to your deck for this fight.",
+    "habit": "Lifts the Veil deals 5 damage, adds a Dread to your deck for this fight, and makes you Crowded. The Vow is a Wind-up for Till Death, which deals 16 damage and adds a Guilt to your deck for this fight. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [
      "inside Catacomb"
     ],
@@ -1958,7 +1958,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Two of the enemy’s cards add a Grave-Rot to your deck for the rest of the run: What Was Kept always, and Grave-Dust if you have no Guard left after its attack.",
+    "habit": "Two of the enemy’s cards add a Grave-Rot to your deck for the rest of the run: What Was Kept always, and Grave-Dust if you have no Guard left after its attack. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Catacomb"
     ],
@@ -1982,7 +1982,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Tribute takes 10 coin from you and deals 2 damage. If you have less than 10 coin, it deals 9 damage instead of 2.",
+    "habit": "Tribute takes 10 coin from you and deals 2 damage. If you have less than 10 coin, it deals 9 damage instead of 2. The King Stirs is a Wind-up for The King Wakes: from then on the enemy plays 1 more card each round. If the enemy loses 12 Health or more in the round of The King Stirs, the Wind-up is cancelled.",
     "where": [
      "holds the way out of Catacomb"
     ],
@@ -1996,52 +1996,48 @@
    }
   },
   {
-   "id": "enemy/boar",
+   "id": "enemy/kinsman",
    "class": "figure",
    "group": "enemies",
-   "name": "The Boar",
+   "name": "The Kinsman",
    "facts": {
-    "line": "It was rooting for acorns. You are standing on them.",
+    "line": "You would not know the face. He knows yours.",
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Above half Health the enemy is slow: Tusk deals 6 damage, and Hackles Up gives 5 Guard and deals 3. At half Health or less the enemy plays The Wounded Charge in every round, which deals 13 damage.",
+    "habit": "For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy you let go after it broke counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.",
     "where": [],
     "cards": []
    }
   },
   {
-   "id": "enemy/crows",
+   "id": "enemy/lampreys",
    "class": "figure",
    "group": "enemies",
-   "name": "The Carrion Birds",
+   "name": "The Lampreys",
    "facts": {
-    "line": "They have eaten well since Hoar Field, and are not particular about the order of things.",
+    "line": "Blind, and as long as your arm. The flooded levels are full of them.",
     "role": "ordinary",
     "several": true,
     "natures": [],
-    "habit": "Peck deals 2 damage, and 1 more for each 3 Health you are missing. While you are near full Health the enemy can hardly hurt you. After a round in which you lost Health, the enemy plays Eyes First.",
+    "habit": "Latch On gives you 2 Bleed. Each attack card you play costs you Health equal to your Bleed, and then your Bleed is halved. Drink deals 2 more damage for each Bleed still on you.",
     "where": [],
-    "cards": [
-     "Peck",
-     "Rise in a Cloud",
-     "Eyes First"
-    ]
+    "cards": []
    }
   },
   {
-   "id": "enemy/icebound",
+   "id": "enemy/weirthing",
    "class": "figure",
    "group": "enemies",
-   "name": "The Ice-Bound",
+   "name": "The Thing in the Weir",
    "facts": {
-    "line": "He sat down to rest on the Winter Road. He has had his rest.",
-    "role": "ordinary",
+    "line": "The eel-men stopped clearing that weir the year the baskets came up full of hair.",
+    "role": "gatekeeper",
     "several": false,
     "natures": [
-     "dead"
+     "fearless"
     ],
-    "habit": "The Cold Gets In takes 2 Health from you for each card still in your hand when the round ends, up to 6, and Guard does not block that loss. Frozen Grip makes you Winded, so that you can play less in the round of The Cold Gets In.",
+    "habit": "It Drinks deals 14 damage. If that attack takes any Health from you, the enemy heals 6 Health. If that attack takes none, the enemy loses 4 Health. Coils gives the enemy 8 Guard and adds a Fen-Water to your deck for this fight. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": []
    }
@@ -2062,58 +2058,6 @@
    }
   },
   {
-   "id": "enemy/sineater",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Sin-Eater",
-   "facts": {
-    "line": "In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [],
-    "habit": "I Take It on Me deals 3 more damage for each Burden in your hand when the round ends, and heals the enemy 2 Health for each. A Wound counts. He Names Your Dead and Corpse-Bread add Dread to your deck for this fight.",
-    "where": [],
-    "cards": [
-     "Corpse-Bread",
-     "Strike",
-     "Brace",
-     "He Names Your Dead"
-    ]
-   }
-  },
-  {
-   "id": "enemy/kinsman",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Kinsman",
-   "facts": {
-    "line": "You would not know the face. He knows yours.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [],
-    "habit": "For My Brother deals 2 more damage for each different enemy you have slain in this run, up to 8 more. Each enemy you let go after it broke counts against that number. Blind With It deals 9 damage and makes your first attack of the next round 4 stronger.",
-    "where": [],
-    "cards": []
-   }
-  },
-  {
-   "id": "enemy/canonsman",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Canon’s Man",
-   "facts": {
-    "line": "Canon Ulvan asks everything twice. So does the man he sends.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [
-     "serves"
-    ],
-    "habit": "The enemy asks in pairs of rounds. Asked Once is a Wind-up for Asked Again. Asked Again deals 7 damage. If you attack in 1 of those 2 rounds and not in the other, Asked Again deals 14 and adds a Doubt to your deck for this fight.",
-    "where": [],
-    "cards": []
-   }
-  },
-  {
    "id": "enemy/summoner",
    "class": "figure",
    "group": "enemies",
@@ -2128,77 +2072,6 @@
     "habit": "Entered Against You deals 1 more damage for each Hex and Fear on the enemy, up to 10 more. Hex on an enemy stays for the whole fight, so that number only grows.",
     "where": [],
     "cards": []
-   }
-  },
-  {
-   "id": "enemy/leper",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Leper",
-   "facts": {
-    "line": "He rings the bell so that you can keep away. Most do.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [],
-    "habit": "While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy is broken and you win the fight. After a round in which the enemy lost Health, the enemy plays The Touch.",
-    "where": [],
-    "cards": []
-   }
-  },
-  {
-   "id": "enemy/ratking",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Rat King",
-   "facts": {
-    "line": "Thirty rats grown together at the tails. It has learned to walk one way.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [
-     "fearless"
-    ],
-    "habit": "The fight gets worse the longer it lasts. Again and again the enemy plays More Come Up: the first time, the enemy plays 1 more card each round for the rest of the fight, and each later time every attack of the enemy deals 1 more damage.",
-    "where": [],
-    "cards": [
-     "A Hundred Teeth",
-     "Over Your Boots",
-     "The Squeal"
-    ]
-   }
-  },
-  {
-   "id": "enemy/lampreys",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The Lampreys",
-   "facts": {
-    "line": "Blind, and as long as your arm. The flooded levels are full of them.",
-    "role": "ordinary",
-    "several": true,
-    "natures": [],
-    "habit": "Latch On gives you 2 Bleed. Each attack card you play costs you Health equal to your Bleed, and then your Bleed is halved. Drink deals 2 more damage for each Bleed still on you.",
-    "where": [],
-    "cards": []
-   }
-  },
-  {
-   "id": "enemy/falsepilgrim",
-   "class": "figure",
-   "group": "enemies",
-   "name": "The False Pilgrim",
-   "facts": {
-    "line": "The cockle shell is real. He took it off a pilgrim.",
-    "role": "ordinary",
-    "several": false,
-    "natures": [],
-    "habit": "The enemy begs and takes a little coin, and most of the enemy’s cards are weak. One card is not on the list of the enemy’s cards until the enemy has played it: The Knife Under the Cloak deals 10 damage, and 16 if you have no Guard.",
-    "where": [],
-    "cards": [
-     "The Knife Under the Cloak",
-     "Brace",
-     "Pilgrim’s Staff",
-     "Jostle"
-    ]
    }
   },
   {
@@ -2256,7 +2129,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "What You Fear deals 2 damage, and 2 more for each Nerve you have, up to 8 more. While you have any Nerve, the enemy plays it in every round. Without Nerve it plays Go in Peace instead.",
+    "habit": "What You Fear deals 2 damage, and 2 more for each Nerve you have, up to 8 more. While you have any Nerve, the enemy plays it in nearly every round. Without Nerve it plays Go in Peace instead. From round 8 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": [
      "Strike",
@@ -2266,20 +2139,147 @@
    }
   },
   {
-   "id": "enemy/weirthing",
+   "id": "enemy/boar",
    "class": "figure",
    "group": "enemies",
-   "name": "The Thing in the Weir",
+   "name": "The Boar",
    "facts": {
-    "line": "The eel-men stopped clearing that weir the year the baskets came up full of hair.",
-    "role": "gatekeeper",
+    "line": "It was rooting for acorns. You are standing on them.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Above half Health the enemy is slow: Tusk deals 6 damage, and Hackles Up gives 5 Guard and deals 3. At half Health or less the enemy plays The Wounded Charge in every round, which deals 13 damage.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/crows",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Carrion Birds",
+   "facts": {
+    "line": "They have eaten well since Hoar Field, and are not particular about the order of things.",
+    "role": "ordinary",
+    "several": true,
+    "natures": [],
+    "habit": "Peck deals 2 damage, and 1 more for each 3 Health you are missing. While you are near full Health the enemy can hardly hurt you. After a round in which you lost Health, the enemy plays Eyes First.",
+    "where": [],
+    "cards": [
+     "Peck",
+     "Rise in a Cloud",
+     "Eyes First"
+    ]
+   }
+  },
+  {
+   "id": "enemy/icebound",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Ice-Bound",
+   "facts": {
+    "line": "He sat down to rest on the Winter Road. He has had his rest.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "dead"
+    ],
+    "habit": "The Cold Gets In takes 2 Health from you for each card still in your hand when the round ends, up to 6, and Guard does not block that loss. Frozen Grip makes you Winded, so that you can play less in the round of The Cold Gets In.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/sineater",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Sin-Eater",
+   "facts": {
+    "line": "In Hendreth no priest will bury anybody. He eats the bread off the corpse, for a penny.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "I Take It on Me deals 3 more damage for each Burden in your hand when the round ends, and heals the enemy 2 Health for each. A Wound counts. He Names Your Dead and Corpse-Bread add Dread to your deck for this fight.",
+    "where": [],
+    "cards": [
+     "Corpse-Bread",
+     "Strike",
+     "Brace",
+     "He Names Your Dead"
+    ]
+   }
+  },
+  {
+   "id": "enemy/canonsman",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Canon’s Man",
+   "facts": {
+    "line": "Canon Ulvan asks everything twice. So does the man he sends.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "serves"
+    ],
+    "habit": "The enemy asks in pairs of rounds. Asked Once is a Wind-up for Asked Again. Asked Again deals 7 damage. If you attack in 1 of those 2 rounds and not in the other, Asked Again deals 14 and adds a Doubt to your deck for this fight.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/leper",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Leper",
+   "facts": {
+    "line": "He rings the bell so that you can keep away. Most do.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "While the enemy loses no Health, the enemy only plays The Bell, which gives 6 Guard. The third time the enemy plays The Bell, the enemy is broken and you win the fight. After a round in which the enemy lost Health, the enemy plays The Touch.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/ratking",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Rat King",
+   "facts": {
+    "line": "Thirty rats grown together at the tails. It has learned to walk one way.",
+    "role": "ordinary",
     "several": false,
     "natures": [
      "fearless"
     ],
-    "habit": "It Drinks deals 14 damage. If that attack takes any Health from you, the enemy heals 6 Health. If that attack takes none, the enemy loses 4 Health. Coils gives the enemy 8 Guard and adds a Fen-Water to your deck for this fight.",
+    "habit": "The fight gets worse the longer it lasts. Again and again the enemy plays More Come Up: the first time, the enemy plays 1 more card each round for the rest of the fight, and each later time every attack of the enemy deals 1 more damage.",
     "where": [],
-    "cards": []
+    "cards": [
+     "A Hundred Teeth",
+     "Over Your Boots",
+     "The Squeal"
+    ]
+   }
+  },
+  {
+   "id": "enemy/falsepilgrim",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The False Pilgrim",
+   "facts": {
+    "line": "The cockle shell is real. He took it off a pilgrim.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy begs and takes a little coin, and most of the enemy’s cards are weak. One card is not on the list of the enemy’s cards until the enemy has played it: The Knife Under the Cloak deals 10 damage, and 16 if you have no Guard.",
+    "where": [],
+    "cards": [
+     "The Knife Under the Cloak",
+     "Brace",
+     "Pilgrim’s Staff",
+     "Jostle"
+    ]
    }
   },
   {
@@ -2295,7 +2295,7 @@
      "fearless",
      "mindless"
     ],
-    "habit": "Each time the enemy plays The Toll, you lose 5 Health at the end of the round 2 rounds later. Guard does not block that loss, and nothing takes a toll back once it is rung. The Toll also gives the enemy 7 Guard.",
+    "habit": "Each time the enemy plays The Toll, you lose 5 Health at the end of the round 2 rounds later. Guard does not block that loss, and nothing takes a toll back once it is rung. The Toll also gives the enemy 7 Guard. From round 8 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": []
    }
@@ -2312,7 +2312,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "Three of the enemy’s attacks each punish one thing. The First Man deals 14 damage, not 7, if you attack that round. The Second Man deals 14 if you gain no Guard from your cards. The Third Man deals 14 if you play fewer than 3 cards.",
+    "habit": "Three of the enemy’s attacks each punish one thing. The First Man deals 14 damage, not 7, if you attack that round. The Second Man deals 14 if you gain no Guard from your cards. The Third Man deals 14 if you play fewer than 3 cards. Later in the fight The Three of Them asks for all three at once.",
     "where": [],
     "cards": [
      "Chill Touch",
@@ -2335,7 +2335,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less than 6 coin, The Arrears deals 13 damage.",
+    "habit": "A band of 3 dead men with a shared Health bar. The Arrears asks for pay: in a round in which you do not attack, the enemy takes 6 coin from you and loses 14 Health. You do not get that coin back, even if you slay the enemy. If you attack, or have less than 6 coin, The Arrears deals 13 damage. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [],
     "cards": [
      "Chill Touch",
@@ -2355,7 +2355,7 @@
     "several": true,
     "band": 5,
     "natures": [],
-    "habit": "A band of 5 with a shared Health bar. After every round in which the enemy lost Health, the enemy plays Lay the Stone, which gives 4 Guard for each member who is down: none while all 5 stand, 16 when 1 is left. Pikes on the Wall-Walk deals 3 damage for each member still standing, and 2 more.",
+    "habit": "A band of 5 with a shared Health bar. After every round in which the enemy lost Health, the enemy as a rule plays Lay the Stone, which gives 4 Guard for each member who is down: none while all 5 stand, 16 when 1 is left. Pikes on the Wall-Walk deals 3 damage for each member still standing, and 2 more. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [],
     "cards": [
      "Strike",
@@ -2377,7 +2377,7 @@
     "natures": [
      "serves"
     ],
-    "habit": "When the enemy plays The Count Is Short, the enemy gains 7 Guard, and in the next round the first Attack card you play also costs 1 Nerve. If you have no Nerve in that round, you cannot play an Attack card.",
+    "habit": "When the enemy plays The Count Is Short, the enemy gains 7 Guard, and in the next round the first Attack card you play also costs 1 Nerve. If you have no Nerve in that round, you cannot play an Attack card. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": [
      "Strike",
@@ -2418,7 +2418,7 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "Armour 2: each of your attacks deals 2 less damage. In every round in which your attacks take Health from the enemy, Hoar Field gives the enemy 4 Fear, and Fear raises the breaking point. In every round in which they take none, 4 of that Fear goes away.",
+    "habit": "Armour 2: each of your attacks deals 2 less damage. In every round in which your attacks take Health from the enemy, Hoar Field gives the enemy 4 Fear, and Fear raises the breaking point. In every round in which they take none, 4 of that Fear goes away. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": [
      "Lunge",
@@ -2440,7 +2440,7 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and that coin comes back only if you slay the enemy.",
+    "habit": "A band of 4 with a shared Health bar. Ship-Toll deals 5 damage, and 1 more for each 5 coin you carry, up to 8 more. Snatch takes coin from you, and that coin comes back only if you slay the enemy. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [],
     "cards": [
      "Strike",
@@ -2597,7 +2597,7 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "The enemy strikes one heavy blow a round. No Sleep Till Then deals 2 more damage for each Burden in your deck. Footsore from forced marches counts as well.",
+    "habit": "The enemy strikes one heavy blow a round. No Sleep Till Then deals 2 more damage for each Burden in your deck. Footsore from forced marches counts as well. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": []
    }
@@ -2628,7 +2628,7 @@
     "role": "gatekeeper",
     "several": false,
     "natures": [],
-    "habit": "The enemy fights with a long blade and a net. While you have more than half your Health, Worth More Alive is his heaviest attack. Below that, it adds 2 Irons to your deck in its place.",
+    "habit": "The enemy fights with a long blade and a net. While you have more than half your Health, Worth More Alive is his heaviest attack. Below that, it adds 2 Irons to your deck in its place. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": []
    }
@@ -2676,7 +2676,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "A band of 5 with a shared Health bar. Most of their cards count the members still standing. At His Table makes every later attack 1 stronger.",
+    "habit": "A band of 5 with a shared Health bar. Most of their cards count the members still standing. At His Table makes every later attack 1 stronger. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": []
    }
@@ -2708,7 +2708,7 @@
     "natures": [
      "dead"
     ],
-    "habit": "The enemy fills your deck with Grave-Rot and Dread for this fight. You Left It Open deals a heavy blow and heals him if a Burden is still in your hand at the end of the round.",
+    "habit": "The enemy fills your deck with Grave-Rot and Dread for this fight. You Left It Open deals a heavy blow and heals him if a Burden is still in your hand at the end of the round. From round 7 of the fight on, the enemy plays other cards than before.",
     "where": [],
     "cards": []
    }
@@ -12809,14 +12809,14 @@
    "id": "card/t-long-point",
    "class": "card",
    "group": "cards-bound",
-   "name": "Long Point",
+   "name": "Stop Thrust",
    "facts": {
     "type": "attack",
     "cost": 1,
     "rarity": 1,
     "school": "bound",
     "does": "Deal 8. If the enemy attacks this round, deal 13 instead.",
-    "belongsTo": "the trait \"Long Point\"",
+    "belongsTo": "the trait \"Stop Thrust\"",
     "placeholderMotif": "lunge"
    }
   },
@@ -13360,7 +13360,7 @@
     "cost": 1,
     "rarity": 1,
     "school": "bound",
-    "does": "Deal 7. Stance: the enemy deals 5 less damage this round.",
+    "does": "Deal 8. Stance: the enemy deals 6 less damage this round.",
     "flavour": "A notch for every parish. Three for every argument.",
     "belongsTo": "gear/marking-staff",
     "placeholderMotif": "vein"
@@ -15613,7 +15613,7 @@
     "type": "curse",
     "school": "Enemies, signatures of the bosses",
     "does": "You lose 2 Health, and 2 more for each time the enemy has already played this card in this fight (up to 6 more). Guard does not block this loss.",
-    "flavour": "He is standing on the dry end.",
+    "flavour": "Black water comes over the boards, and he lets it.",
     "playedBy": [
      "enemy/ferryman"
     ],
@@ -16758,7 +16758,7 @@
     "type": "trick",
     "school": "Enemies, signatures of the bosses",
     "does": "The enemy heals 3 Health for each member of the band that has fallen (up to 12).",
-    "flavour": "Lying down has not helped them so far.",
+    "flavour": "The ash moves, and then it stands.",
     "playedBy": [
      "enemy/ashenhost"
     ],
@@ -18907,7 +18907,7 @@
     "type": "attack",
     "school": "Enemies, signatures of the bosses",
     "does": "Reads you. Deals 5. If you attack this round, the enemy deals 5 again. If you gain no Guard from your cards this round, the enemy deals 5 again. If you play fewer than 3 cards this round, the enemy deals 5 again.",
-    "flavour": "He kills them all at once now. It is late, and there is so much of the night left.",
+    "flavour": "They come at him together now, and he kills them together.",
     "playedBy": [
      "enemy/vigilbearer"
     ],
@@ -20599,6 +20599,34 @@
    }
   },
   {
+   "id": "figure/keeper-barrow-digger",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Barrow-Digger",
+   "facts": {
+    "line": "He is always the first to a field, once it is quiet.",
+    "trade": "A trader",
+    "is": "a man",
+    "twist": "Cheap, and tied shut: his bundles hold gear of any rarity up to Rare, and now and then what clings to it. He takes a Dread off you for coin, since he sleeps well.",
+    "wants": "Takes coin.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-packwoman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Packwoman",
+   "facts": {
+    "line": "She has nothing with her worth having. She can get it.",
+    "trade": "A trader",
+    "is": "a woman",
+    "twist": "You pay now, and it finds you later: better wares than the place could have, 2 or 3 won fights from now.",
+    "wants": "Takes coin.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
    "id": "figure/keeper-fencing-master",
    "class": "person",
    "group": "keepers",
@@ -20665,6 +20693,34 @@
     "is": "a woman",
     "twist": "She teaches for coin. Or stand a round with her: a test of Might, with coin and a lesson if you pass and Health if you fail.",
     "wants": "Takes coin.",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/keeper-juggler",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Juggler",
+   "facts": {
+    "line": "She has your purse in her hand while she explains how it is done.",
+    "trade": "A trainer",
+    "is": "a woman",
+    "twist": "She deals in tricks: a trick card of hers for any card of yours. For coin she teaches you to watch the other hand.",
+    "wants": "Takes a card for a trick.",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/keeper-headsman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Old Headsman",
+   "facts": {
+    "line": "Thirty years, and never a second stroke. He would rather have been a cooper.",
+    "trade": "A trainer",
+    "is": "a man",
+    "twist": "He teaches the one stroke. Attack cards are upgraded for Nerve or for a Dread in your deck. A cooper’s work he does for coin.",
+    "wants": "He teaches for Nerve, not for coin.",
     "standIn": "figure/bruiser"
    }
   },
@@ -20736,6 +20792,240 @@
     "twist": "No coin. He takes a card off you, or shows you how to hold one, and each costs a point of Nerve to sit through.",
     "wants": "Takes no coin. His talk costs Nerve.",
     "standIn": "figure/wildman"
+   }
+  },
+  {
+   "id": "figure/keeper-well-keeper",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Well-Keeper",
+   "facts": {
+    "line": "Throw it in. The water has never minded, and it has never promised.",
+    "trade": "A shrine",
+    "is": "a woman",
+    "twist": "Everything for a third of the price, and it works half of the time. You may try as often as you have coin.",
+    "wants": "Takes coin.",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/keeper-fossor",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fossor",
+   "facts": {
+    "line": "He digs them ahead of time now. It saves waiting.",
+    "trade": "A shrine",
+    "is": "a man",
+    "twist": "What he buries stays down: 2 cards at once for less than two graves. Or he digs yours ahead, and you live a little differently afterwards.",
+    "wants": "Takes coin.",
+    "standIn": "figure/charcoal-burner"
+   }
+  },
+  {
+   "id": "figure/keeper-stone-wife",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Stone-Wife",
+   "facts": {
+    "line": "She feeds the stone. She does not say what it eats when nobody comes.",
+    "trade": "A shrine",
+    "is": "a woman",
+    "twist": "No coin. A card goes into the ground and an older one comes out: cards of the Stone Rite, better the more you give.",
+    "wants": "The stone takes a card, never coin.",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/asker-carter",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Carter",
+   "facts": {
+    "line": "He had a brother until Tuesday. He is not asking for money back.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/levy-spearman"
+   }
+  },
+  {
+   "id": "figure/asker-steward",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Steward",
+   "facts": {
+    "line": "He writes down what you promise, and the hour you promised it.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/asker-dicer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Dicer",
+   "facts": {
+    "line": "A purse in each hand. She asks which of them you are.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/cutpurse"
+   }
+  },
+  {
+   "id": "figure/asker-lender",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Lender",
+   "facts": {
+    "line": "He is not worried about the money. He knows where you are going.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/asker-carrier",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Carrier",
+   "facts": {
+    "line": "The lid is nailed down. He would rather you did not put your ear to it.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/ferryman"
+   }
+  },
+  {
+   "id": "figure/asker-goatherd",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Goatherd",
+   "facts": {
+    "line": "Her son took the lord’s coat in the spring. She wants the boy. They can keep the coat.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/bog-witch"
+   }
+  },
+  {
+   "id": "figure/asker-friar",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Friar",
+   "facts": {
+    "line": "He does not ask what you have done. He asks how much of it you can carry.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/asker-captain",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Captain",
+   "facts": {
+    "line": "He needs the road open by morning, and has eleven men left to open it with.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "figure/asker-fencer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fencing-Mistress",
+   "facts": {
+    "line": "She watches your feet the whole time you talk.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/duelist"
+   }
+  },
+  {
+   "id": "figure/asker-anatomist",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Anatomist",
+   "facts": {
+    "line": "He pays for them whole. He is particular about the hands.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/plague-doctor"
+   }
+  },
+  {
+   "id": "figure/asker-singer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Singer",
+   "facts": {
+    "line": "She needs an ending, and she has seen how the others went.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "figure/asker-envoy",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Envoy",
+   "facts": {
+    "line": "A seal, a clean collar, and nobody with him who can fight.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/asker-snarer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Snarer",
+   "facts": {
+    "line": "She can show you where to stand. What you do there is your own affair.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "figure/asker-bannerman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bannerman",
+   "facts": {
+    "line": "He has carried one flag for thirty years, and can no longer make it out.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/man-at-arms"
+   }
+  },
+  {
+   "id": "figure/asker-hangman",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Hangman",
+   "facts": {
+    "line": "He is paid by the head as well. He would rather you did this one.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a man",
+    "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/asker-bell-ringer",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Bell-Ringer",
+   "facts": {
+    "line": "When she rings, they come. She means to ring once more and go home.",
+    "trade": "Hands out a job by the road, in the Gauntlet",
+    "is": "a woman",
+    "standIn": "figure/abbess"
    }
   },
   {
@@ -22185,6 +22475,118 @@
      "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
      "Cut the rope: He puts the pen away first. That takes him a moment."
     ]
+   }
+  },
+  {
+   "id": "figure/heir-tavrel",
+   "class": "person",
+   "group": "deaths",
+   "name": "King Tavrel",
+   "facts": {
+    "line": "He has his brother’s books burned in the yard, unread.",
+    "realm": "the Kingdom of Sevar",
+    "is": "The dead king’s brother. By law, his heir.",
+    "follows": "King Tavian II",
+    "rule": "The books are burned",
+    "standIn": "figure/reaver-chief"
+   }
+  },
+  {
+   "id": "figure/heir-tavra",
+   "class": "person",
+   "group": "deaths",
+   "name": "Queen Tavra",
+   "facts": {
+    "line": "She has her brother’s books burned, and does not ask what was in them.",
+    "realm": "the Kingdom of Sevar",
+    "is": "The dead king’s sister. She was an abbess.",
+    "follows": "King Tavian II",
+    "rule": "The books are burned",
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/heir-jorent",
+   "class": "person",
+   "group": "deaths",
+   "name": "Jorent",
+   "facts": {
+    "line": "He has twelve keys, three kings’ letters, and nobody to count in front of.",
+    "realm": "the League of Valosse",
+    "is": "The last alderman of Valosse.",
+    "follows": "The Council of Valosse",
+    "rule": "The letters go out",
+    "standIn": "figure/magistrate"
+   }
+  },
+  {
+   "id": "figure/heir-odrek",
+   "class": "person",
+   "group": "deaths",
+   "name": "Earl Odrek",
+   "facts": {
+    "line": "Their earl is twelve, and eats at another man’s table.",
+    "realm": "the Varsk March",
+    "is": "Her son. Twelve years old, a hostage at Dorvel.",
+    "follows": "Countess Kelda",
+    "rule": "Nobody sends wardens",
+    "standIn": "figure/squire"
+   }
+  },
+  {
+   "id": "figure/heir-wynflaed",
+   "class": "person",
+   "group": "deaths",
+   "name": "Queen Wynflaed",
+   "facts": {
+    "line": "She signs with her own name now, in the same hand.",
+    "realm": "the Realm of Aldricmark",
+    "is": "His mother, who signed for him.",
+    "follows": "King Sigeric the Younger",
+    "rule": "Ten quiet years",
+    "standIn": "figure/abbess"
+   }
+  },
+  {
+   "id": "figure/heir-talek",
+   "class": "person",
+   "group": "deaths",
+   "name": "Talek",
+   "facts": {
+    "line": "The king has asked for forgiveness, he says, and the king does not deny it.",
+    "realm": "the Kingdom of Hendreth",
+    "is": "The steward. He still says what the king means.",
+    "follows": "King Carveth the Silent",
+    "rule": "The ban is lifted",
+    "standIn": "figure/castellan"
+   }
+  },
+  {
+   "id": "figure/heir-ulvan",
+   "class": "person",
+   "group": "deaths",
+   "name": "Prince-Bishop Ulvan",
+   "facts": {
+    "line": "He asked the price twice, and wrote it down.",
+    "realm": "the See of Thessane",
+    "is": "A canon who bought the chair, and must pay for it.",
+    "follows": "Prince-Bishop Domran",
+    "rule": "Pardons at a fixed price",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "figure/heir-captains",
+   "class": "person",
+   "group": "deaths",
+   "name": "Tavrel’s captains",
+   "facts": {
+    "line": "They divided the ships by lot, and then again by knife.",
+    "realm": "the Reaver Coast",
+    "is": "Nine captains with a ship each, and no king.",
+    "follows": "Sea-king Tavrel",
+    "rule": "Every captain pays for himself",
+    "standIn": "figure/reaver-chief"
    }
   },
   {

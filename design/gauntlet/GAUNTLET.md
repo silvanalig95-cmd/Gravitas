@@ -49,7 +49,7 @@ Every enemy has a plan written by hand (`design/cards/foe-scripts.js`): 2 or 3 c
 - A round holds 5 cards at most. Each attack deals 1 less damage for 1 card more, and 2 less for 2 cards more.
 - The two scales do not pile up. The second step by level does not come before stretch 7, where the stretch already adds 2 cards and a round is full. There it adds nothing, so it
   takes nothing off the attacks either (`planLevel` in `play/game/fight.js`).
-- The sheet that announces a fight says how many cards the enemy plays each round ("2 to 3 cards"). It does not say how the enemy fights, unless you
+- Nothing says in advance how many cards an enemy plays each round (the designer, 30 December). The sheet that announces a fight does not say how the enemy fights, unless you
   have met this enemy before.
 
 ## What a fight pays
@@ -75,15 +75,45 @@ Health does not come back by itself.
   for each stretch: upgrade a card, remove a card or a Burden, upgrade two random cards for a fifth of your Health,
   trade a card for 1 of 3 others, sell a card, throw dice for coin, or eat well (2 more maximum Health). So
   neither an upgrade nor a removal is certain. If you do not choose a card after all, the night is still yours.
-- **The market** has 4 to 7 offers from 2 or 3 services. A trader stands there in 85% of all markets, a healer in 60%, and one who works on your deck in 70%.
-- **A keeper by the road** is one service alone, with what it has: a healer, a smith, a place to rest, and so on.
+- **Everybody you pay is a person.** The 49 keepers of the map (`design/world/living/KEEPERS.md`) stand here too, each with their own offers, temper and payment. What
+  belongs to the map (news, Favour, errands) is replaced for each of them in `data/road.js`. Where the map's keeper asks for fresh news, the
+  same person asks for Nerve here. The Mess Sergeant tells you how the lord of the stretch fights; the Chapman and the Bath-Keeper show you its hidden steps. Nobody comes again within five meetings, and who knows you asks 10% less.
+- **The market** has 2 or 3 stands side by side, each with its keeper and 2 to 4 offers. A trader stands there in 85% of all markets, a healer in 60%, and one who
+  works on your deck in 70%.
+- **A keeper by the road** is one person alone, with the whole of their menu.
+- **You can count on being healed.** Two stretches never pass without somebody who sells Health for coin (`RULES.sick`). Who it is, what it costs, and what else they
+  want differ.
 - **Prices** rise by a fifth with each stretch, to double at most. In a fifth of all places they are a quarter lower, and in a third of them a third higher; the sheet says so.
   Every upgrade and every removal you buy makes the next of its kind cost 9 coin more, for the whole run.
 - **Three doors** and **events** as on the map. An event fits the place, and none comes twice in a run.
-- **A job** is an offer of two, and you may walk on. Ten kinds: win the next fight in few rounds, or without losing much Health, or with coin at stake; slay the enemy, or let it
-  live; fight one that is 2 levels higher, or that plays 1 card more; carry a sealed box with a Doubt in it to the lord; take money now and pay back more; beat the lord in few rounds.
-  They pay coin, an upgrade, cards of a better rarity, or gear. What you have promised stands in the strip at the top and on the sheet of the fight it is about.
+- **A job** comes from a person: 16 people hand them out (table below). Each has their own three kinds of job and their own two ways to pay. They offer two jobs, and you may walk
+  on. Thirteen kinds: win the next fight in few rounds, or without losing much Health, or with coin at stake; slay the enemy, or let it live; fight one that is 2 levels
+  higher, or that plays 1 card more; win, but not before a given round; win with no more than 3 cards played a round; win while your first attack each round costs you 2 Health; carry a sealed box with a Doubt in it to the lord; take
+  money now and pay back more; beat the lord in few rounds. They pay coin, a card, gear, an upgrade, a removal, Health, or maximum Health. Whoever you let down never
+  asks again; whoever you kept your word to pays 25% more coin. What you have promised stands in the strip at the top and on the sheet of the fight it is about.
+- **A promise is a payment here too.** Some keepers take one instead of coin: it is a job for the next fight, and if it is broken, Guilt goes into your deck.
 - Gear that does something only on the map is not offered (`Run.D.mapOnly`, 8 pieces). The laws of the lands do not hold here: a stretch has conditions in their place.
+
+### Who hands out jobs (16)
+
+| Person | Line | Kinds of job | Pays with |
+|---|---|---|---|
+| **The Carter** | He had a brother until Tuesday. He is not asking for money back. | slay, lord, harder | coin, gear |
+| **The Steward** | He writes down what you promise, and the hour you promised it. | quick, lord, hold | coin, card |
+| **The Dicer** | A purse in each hand. She asks which of them you are. | stake, bound, quick | coin |
+| **The Lender** | He is not worried about the money. He knows where you are going. | loan, stake, box | coin |
+| **The Carrier** | The lid is nailed down. He would rather you did not put your ear to it. | box, quick, loan | coin, gear |
+| **The Goatherd** | Her son took the lord’s coat in the spring. She wants the boy. They can keep the coat. | spare, hold, penance | heal, remove |
+| **The Friar** | He does not ask what you have done. He asks how much of it you can carry. | penance, spare, box | remove, max |
+| **The Captain** | He needs the road open by morning, and has eleven men left to open it with. | harder, crowd, quick | gear, coin |
+| **The Fencing-Mistress** | She watches your feet the whole time you talk. | bound, whole, quick | upgrade, card |
+| **The Anatomist** | He pays for them whole. He is particular about the hands. | slay, whole, hold | max, heal |
+| **The Singer** | She needs an ending, and she has seen how the others went. | lord, crowd, bound | card, coin |
+| **The Envoy** | A seal, a clean collar, and nobody with him who can fight. | lord, spare, whole | gear, coin |
+| **The Snarer** | She can show you where to stand. What you do there is your own affair. | hold, bound, slay | card, heal |
+| **The Bannerman** | He has carried one flag for thirty years, and can no longer make it out. | crowd, harder, lord | upgrade, gear |
+| **The Hangman** | He is paid by the head as well. He would rather you did this one. | slay, lord, penance | remove, coin |
+| **The Bell-Ringer** | When she rings, they come. She means to ring once more and go home. | hold, whole, crowd | heal, remove |
 
 ## Not built yet
 

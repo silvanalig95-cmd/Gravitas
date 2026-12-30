@@ -36,17 +36,17 @@ if (events.length < EV.EVENTS.length) notes.push(`${EV.EVENTS.length - events.le
 const named = { card: new Set(), gear: new Set(), follower: new Set(), trait: new Set(), fight: new Set() };
 (function walk(fx) { for (const e of fx || []) { if (!Array.isArray(e)) continue; const [k, a, b, c, d] = e;
     if (k === 'card' || k === 'burden') named.card.add(a); else if (k === 'mend' && a !== 'any') named.card.add(a); else if (k === 'gear') named.gear.add(a); else if (k === 'follower') named.follower.add(a); else if (k === 'trait' || k === 'untrait') named.trait.add(a);
-    else if (k === 'fight') { if (a !== 'local') named.fight.add(a); if (b && b.win) walk(b.win); } else if (k === 'chance') { walk(b); walk(c); } else if (k === 'test') { walk(c); walk(d); } else if (k === 'pick') for (const o of a) walk(o.fx); } return walk; })([]);
+    else if (k === 'fight') { if (a !== 'local') named.fight.add(a); for (const f of (b && b.of) || []) named.fight.add(f); if (b && b.win) walk(b.win); } else if (k === 'chance') { walk(b); walk(c); } else if (k === 'test') { walk(c); walk(d); } else if (k === 'pick') for (const o of a) walk(o.fx); } return walk; })([]);
 const walk = fx => { for (const e of fx || []) { if (!Array.isArray(e)) continue; const [k, a, b, c, d] = e;
     if (k === 'card' || k === 'burden') named.card.add(a); else if (k === 'mend' && a !== 'any') named.card.add(a); else if (k === 'gear') named.gear.add(a); else if (k === 'follower') named.follower.add(a); else if (k === 'trait' || k === 'untrait') named.trait.add(a);
-    else if (k === 'fight') { if (a !== 'local') named.fight.add(a); if (b && b.win) walk(b.win); } else if (k === 'chance') { walk(b); walk(c); } else if (k === 'test') { walk(c); walk(d); } else if (k === 'pick') for (const o of a) walk(o.fx); } };
+    else if (k === 'fight') { if (a !== 'local') named.fight.add(a); for (const f of (b && b.of) || []) named.fight.add(f); if (b && b.win) walk(b.win); } else if (k === 'chance') { walk(b); walk(c); } else if (k === 'test') { walk(c); walk(d); } else if (k === 'pick') for (const o of a) walk(o.fx); } };
 for (const e of events) for (const o of e.options || []) walk(o.fx); for (const t of terms) walk(t.win); for (const s of Object.values(services)) for (const o of s.offers || []) walk(o.fx);
 for (const id of ['wound', 'dread', 'debt', 'guilt', 'weariness', 'broken']) named.card.add(id);   // the ones the rules themselves hand out
 // ---- KEEPERS (added block): the keepers, the days of a town and the strangers (data/keepers.js, data/days.js, data/strangers.js). What their offers name is brought in like the rest ----
-const KEEP = { keepers: require('./keepers.js'), days: require('./days.js'), strangers: require('./strangers.js') };
+const KEEP = { keepers: require('./keepers.js'), days: require('./days.js'), strangers: require('./strangers.js'), road: require('./road.js') };
 { const all = fx => { walk(fx); for (const e of fx || []) if (Array.isArray(e) && e[0] === 'law' && e[2] && e[2].fx) walk(e[2].fx); }, offer = o => { if (o && !o.ware) all(o.fx); if (o && o.risk) all(o.risk); };
   for (const t of Object.values(KEEP.keepers.TRADES)) Object.values(t.offers).forEach(offer); for (const k of KEEP.keepers.KEEPERS) (k.menu || []).concat([k.own]).forEach(offer);
-  for (const d of KEEP.days.DAYS) offer(d.offer); for (const x of KEEP.strangers.STRANGERS) offer(x.offer); }
+  for (const d of KEEP.days.DAYS) offer(d.offer); for (const x of KEEP.strangers.STRANGERS) offer(x.offer); for (const x of Object.values(KEEP.road.ROAD)) (x.menu || []).concat(x.add || [], x.own || []).forEach(offer); }
 // ---- end of KEEPERS ----
 
 // ---- THE HAND (added block): the deeds, the loads and the ties (data/deeds.js, design/cards/hand.js). Its cards are put in with the rest; what its rules name is checked here ----
@@ -56,6 +56,10 @@ const HAND = { deeds: require('./deeds.js') }, HC = require('../../../design/car
 const ROAD = { wanderers: require('./wanderers.js') };
 // THE REALMS (added line): a land at peace, the empty seat, and what realms do (data/realms.js). It names no card and no enemy: who stands at a post are the people of the realm
 const CROWNS = { realms: require('./realms.js') };
+// THE DEATHS (added line): rulers and lords who die without you, and who follows (data/deaths.js); the enemies it names are checked below
+const GRAVES = { deaths: require('./deaths.js') };
+// THE WORK (added line): followers with work, and work in camp (data/work.js); what they name is checked below
+const HANDS = { work: require('./work.js') };
 // THE WAYS (added block): how you travel, who is after you, and the leads (data/ways.js, data/leads.js). What the end of a lead gives is gear and traits like any other
 const WAYS = { ways: require('./ways.js'), leads: require('./leads.js') };
 for (const g of WAYS.leads.GEAR) gear[g.id] = g; for (const t of WAYS.leads.TRAITS) traits[t.id] = t;
@@ -152,6 +156,9 @@ const VO = require('../../../design/cards/voices.js');
   for (const [id, l] of Object.entries(TD.AGAIN.own)) { if (!foes[id]) broken.push(`data/troubles.js, met again: “${id}” is no enemy of this build.`); else if (!foes[id].breakAt) notes.push(`data/troubles.js, met again: “${id}” never breaks, so its line is never said.`); for (const t of l) line(id, t); }
   for (const sub of TD.SLOTS.folk) if (!(require('../land.js').sorts || {})[sub]) broken.push(`data/troubles.js: peaceful folk open “${sub}”, which is no sort of service (land.js).`); }
 
+// ---- KEEPERS: what the people of the Gauntlet name is there (data/road.js) ----
+{ const R = KEEP.road, ids = KEEP.keepers.KEEPERS.map(k => k.id), at = Object.keys(places); for (const [id, w] of Object.entries(R.ROAD)) { const k = KEEP.keepers.KEEPERS.find(k => k.id === id); if (!k) { broken.push(`data/road.js: “${id}” is no keeper.`); continue; } for (const o of w.menu || []) if (!(k.menu || []).some(x => x.label === o.label)) broken.push(`data/road.js, ${id}: there is no offer “${o.label}” to take the place of.`); }
+  for (const a of R.ASKERS) { if (ids.includes(a.id)) broken.push(`data/road.js: “${a.id}” is a keeper as well.`); for (const p of a.more) if (!at.includes(p)) broken.push(`data/road.js, ${a.id}: “${p}” is no kind of place.`); } }
 // ---- THE HAND (added block): what the deeds name is there ----
 { const H = HAND.deeds; for (const l of Object.values(H.LOADS)) if (!cards[l.card]) broken.push(`data/deeds.js: no card “${l.card}”.`); for (const t of Object.values(H.TIES)) for (const id of [t.card, t.broken]) if (id && !cards[id]) broken.push(`data/deeds.js: no card “${id}”.`);
   for (const [attr, l] of Object.entries(H.LENDERS)) for (const id of l) if (!followers[id] && !gear[id]) broken.push(`data/deeds.js, who lends ${attr}: “${id}” is no follower and no gear.`);
@@ -168,10 +175,16 @@ const VO = require('../../../design/cards/voices.js');
   if (!cards[W.TUNE.sore.card]) broken.push(`data/ways.js: no card “${W.TUNE.sore.card}”.`); for (const l of L.LEADS) for (const o of l.opts) { if (o.foe && !foes[o.foe]) broken.push(`data/leads.js, ${l.id}.${o.id}: “${o.foe}” is no enemy of this build.`); if (o.hunter && !W.CAUSES[o.hunter.c]) broken.push(`data/leads.js, ${l.id}.${o.id}: no deed “${o.hunter.c}”.`); for (const [e, x] of o.fx || []) if (e === 'mend' && !cards[x]) broken.push(`data/leads.js, ${l.id}.${o.id}: no card “${x}”.`); } }
 // ---- end of THE WAYS ----
 
+// ---- THE DEATHS (added block): who may sit in the seat of a dead lord is there ----
+for (const id of GRAVES.deaths.SPARE.concat(GRAVES.deaths.NOSEAT)) if (!foes[id]) broken.push(`data/deaths.js: “${id}” is no enemy of this build.`);
+// ---- end of THE DEATHS ----
 // ---- write ----
 const data = { made: null, heroes, schools, cards, foes, places, events, terms, gear, followers, traits, services, prices: SH.PRICES, keywords, glossary };
 data.voices = { pools: VO.POOLS, heroes: Object.fromEntries(HEROES.map(h => [h, VO.HEROES[h] || {}])) };   // given to the fight rules by install()
+Object.assign(data, GRAVES);   // THE DEATHS (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, CROWNS);   // THE REALMS (added line): handed to the run by the lines added after game.js is written
+Object.assign(data, HANDS);   // THE WORK (added line): handed to the run by the lines added after game.js is written
+{ const W = HANDS.work, C = Object.assign({}, ...Object.values(W.MENDS).map(l => Object.fromEntries(l.map(k => [k, 1])))); for (const k in C) if (!cards[k]) throw new Error(`work.js mends '${k}', and there is no such card`); for (const id in W.WHO) if (!data.followers[id]) throw new Error(`work.js knows '${id}', and there is no such follower`); for (const id in data.followers) if (!W.WHO[id]) throw new Error(`work.js has no work for the follower '${id}'`); }   // THE WORK (added line)
 Object.assign(data, WAYS);   // THE WAYS (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, ROAD);   // THE ROAD (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, HAND);   // THE HAND (added line): handed to the run by the lines added after game.js is written
@@ -179,12 +192,14 @@ Object.assign(data, KEEP);   // KEEPERS (added line): handed to the run by the l
 const js = `// Generated by build.js from the catalogues. Do not edit: change the catalogue or build.js and run it again.\n(function (root) { 'use strict';\nconst DATA = ${JSON.stringify(data)};\nfunction install(Fight, Run) { Fight.use({ cards: DATA.cards, foes: DATA.foes, voices: DATA.voices }); Run.use({ heroes: DATA.heroes, schools: DATA.schools, places: DATA.places, events: DATA.events, terms: DATA.terms, gear: DATA.gear, followers: DATA.followers, traits: DATA.traits, services: DATA.services, prices: DATA.prices }); return DATA; }\nconst api = { DATA, install };\nif (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameData = api;\n})(typeof self !== 'undefined' ? self : this);\n`;
 fs.writeFileSync(path.join(__dirname, 'game.js'), js);
 // ---- KEEPERS (added block): the data of the keepers is installed after the rest, so that the line above stays as it is ----
-fs.appendFileSync(path.join(__dirname, 'game.js'), `// The keepers, the days of a town and the strangers (build.js, the block KEEPERS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ keepers: DATA.keepers, days: DATA.days, strangers: DATA.strangers }); return DATA; };\n})(typeof self !== 'undefined' ? self : this);\n`);
+fs.appendFileSync(path.join(__dirname, 'game.js'), `// The keepers, the days of a town and the strangers (build.js, the block KEEPERS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ keepers: DATA.keepers, days: DATA.days, road: DATA.road, strangers: DATA.strangers }); return DATA; };\n})(typeof self !== 'undefined' ? self : this);\n`);
 // ---- end of KEEPERS ----
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// The deeds, the loads and the ties (build.js, the block THE HAND): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ deeds: DATA.deeds }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE HAND (added line)
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// The people on the road and the rivals (build.js, the block THE ROAD): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ wanderers: DATA.wanderers }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE ROAD (added line)
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// How you travel, who is after you, and the leads (build.js, the block THE WAYS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ ways: DATA.ways, leads: DATA.leads }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE ROAD (added line)
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// A land at peace, the empty seat, and what realms do (build.js, the block THE REALMS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ realms: DATA.realms }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE REALMS (added line)
+fs.appendFileSync(path.join(__dirname, 'game.js'), `// Rulers and lords who die without you (build.js, the block THE DEATHS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ deaths: DATA.deaths }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE DEATHS (added line)
+fs.appendFileSync(path.join(__dirname, 'game.js'), `// Followers with work, and work in camp (build.js, the block THE WORK): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ work: DATA.work }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE WORK (added line)
 fs.writeFileSync(path.join(__dirname, 'index.js'), `// The game's data, installed into the rules. For node: the checks and the simulator.\n'use strict';\nconst data = require('./game.js').install(require('../fight.js'), require('../run.js'));\nmodule.exports = { data, heroes: Object.keys(data.heroes) };\n`);
 const count = (f) => Object.values(cards).filter(f).length;
 console.log(`game.js (${Math.round(js.length / 1024)} KB): ${HEROES.length} starting characters, ${SCHOOLS.length} schools (${SCHOOLS.join(', ')})`);

@@ -102,6 +102,12 @@ public sealed partial class Studio
     private CancellationTokenSource? ending;
     private Task? rounds;
 
+    /// <summary>Says that something else has ComfyUI for now: the pictures then wait in the program's own line. The sounds set it.</summary>
+    public Func<bool>? HeldBack { get; set; }
+
+    /// <summary>ComfyUI has pictures of this program at the moment.</summary>
+    public bool HasPicturesInComfy { get { lock (gate) return line.Any(j => j.Handed); } }
+
     private TimeSpan Pace => TimeSpan.FromMilliseconds(Math.Max(20, tuning.PaceMs));
     private TimeSpan StallAfter => TimeSpan.FromSeconds(tuning.StallSeconds ?? own.StallMinutes * 60);
 
@@ -473,6 +479,7 @@ public sealed partial class Studio
         {
             if (c.State != ComfyNow.IsReady || c.Model == null || c.Ready == null || data.Style is not { } style) return false;
             if (line.Count(j => j.Handed) >= AtOnce) return false;
+            if (HeldBack?.Invoke() == true) return false;   // sounds are being made first
             job = line.FirstOrDefault(j => !j.Handed);
             if (job == null) return false;
             Asset? asset = data.Find(job.AssetId);
@@ -754,7 +761,7 @@ public sealed partial class Studio
         int waiting = line.Count(j => !j.Handed), active = line.Count(j => !j.Quiet);
         Job? running = c.There ? line.FirstOrDefault(j => j.Painting) : null;
         int inLine = waiting + line.Count(j => j.Handed && !j.Quiet);
-        string now = running != null ? "painting" : inLine == 0 ? "idle" : c.State != ComfyNow.IsReady ? "waiting" : busyWithOthers ? "others" : "about";
+        string now = running != null ? "painting" : inLine == 0 ? "idle" : c.State != ComfyNow.IsReady ? "waiting" : HeldBack?.Invoke() == true ? "sounds" : busyWithOthers ? "others" : "about";
         // The usual time of a picture: measured in this run without the first picture, or else as it was last measured.
         double usual = durations.Count > 0 ? Usual(durations) : own.AverageSeconds;
         return new JsonObject

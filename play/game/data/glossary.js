@@ -97,6 +97,7 @@ const GLOSSARY = {
   stays: { name: 'Stays', icon: 'hourglass', text: 'The enemy plays this card again every round, as well as the chosen card, until you play the number of cards it names, of the kind it names, in a single round. The count starts again each round. When you reach the number, the card stops at once: it does nothing more in that round, and the enemy does not play it next round. The enemy can choose the card again in a later round.' },
   falters: { name: 'Falters', text: 'Falters with a number: if the enemy has lost that much Health or more in this round when this attack is made, the attack deals half its damage, rounded down. Every Health the enemy loses in the round counts, whatever caused it. Health blocked by the enemy’s Guard does not count. The halving comes first: what your cards take off the enemy’s attacks is taken off the halved number.' },
   signature: { name: 'Signature', text: 'A card that only this enemy has. If you slay the enemy after it has shown this card, you may be offered it as a trophy for your own deck.' },
+  job: { name: 'Job', text: 'In the Gauntlet. Somebody asks that your next fight, or the fight with the lord of the stretch, goes a certain way. You are paid if it does. Whoever you fail does not ask you again.' },
   trophy: { name: 'Trophy', text: 'A card taken from an enemy you have slain. Only a slain enemy leaves a trophy, and only if it showed its Signature card during the fight. A broken enemy leaves none.' },
 
   // ---- the map: errands and favour ----

@@ -17,6 +17,8 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/spares            the shelf of spare pictures, and the moves that can be undone
 /// GET  /api/spare?key=        one spare picture in full, with what it could fit
 /// GET  /api/give?...          what a picture may be given to: a spare (key=), a picture of the game (id=, n=) or one to choose from (id=, seed=)
+/// GET  /api/sounds            the sounds, their takes, and the line of takes to make
+/// GET  /sound?id=&amp;n=           a take of a sound, or with n=0 the one the game uses
 /// POST /api/&lt;button&gt;          a button of the page, with its details as JSON
 /// GET  /picture?kind=&amp;id=     a picture file: final, original (with n= for a further picture) or candidate (with seed=);
 ///                             with key= instead of id=: spare, or spare-original
@@ -24,7 +26,7 @@ namespace Gravitas.ArtStudio.Hosting;
 /// GET  /api/ping, POST /api/quit   for a second start of the program
 /// </code>
 /// </summary>
-public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running, IHostApplicationLifetime lifetime)
+public sealed class Web(Studio studio, Sounds sounds, OwnFolder own, RunningCopyHolder running, IHostApplicationLifetime lifetime)
 {
     private static readonly Dictionary<string, string> Kinds = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -33,7 +35,7 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
         [".map"] = "application/json; charset=utf-8", [".txt"] = "text/plain; charset=utf-8", [".md"] = "text/plain; charset=utf-8",
         [".csv"] = "text/plain; charset=utf-8", [".svg"] = "image/svg+xml", [".png"] = "image/png", [".jpg"] = "image/jpeg", [".jpeg"] = "image/jpeg",
         [".webp"] = "image/webp", [".gif"] = "image/gif", [".ico"] = "image/x-icon", [".woff2"] = "font/woff2", [".woff"] = "font/woff",
-        [".ttf"] = "font/ttf", [".otf"] = "font/otf", [".mp3"] = "audio/mpeg", [".ogg"] = "audio/ogg", [".wav"] = "audio/wav", [".wasm"] = "application/wasm",
+        [".ttf"] = "font/ttf", [".otf"] = "font/otf", [".mp3"] = "audio/mpeg", [".ogg"] = "audio/ogg", [".wav"] = "audio/wav", [".flac"] = "audio/flac", [".wasm"] = "application/wasm",
     };
 
     public async Task Handle(HttpContext context)
@@ -49,6 +51,7 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
             string path = request.Path.Value ?? "/";
             if (path.StartsWith("/api/", StringComparison.Ordinal)) await Api(context, path["/api/".Length..]);
             else if (path == "/picture" && HttpMethods.IsGet(request.Method)) await Picture(context);
+            else if (path == "/sound" && HttpMethods.IsGet(request.Method)) await Sound(context);
             else if (path.StartsWith("/repo/", StringComparison.Ordinal) && HttpMethods.IsGet(request.Method)) await Repo(context, path["/repo/".Length..]);
             else if (HttpMethods.IsGet(request.Method)) await Page(context, path == "/" ? "index.html" : path[1..]);
             else await Text(context, "Not found.", 404);
@@ -71,6 +74,7 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
             {
                 case "ping": await Json(context, J.Text(new JsonObject { ["app"] = AppInfo.FileName, ["version"] = AppInfo.Version, ["build"] = AppInfo.Build })); return;
                 case "state": await Json(context, studio.StateJson()); return;
+                case "sounds": await Json(context, sounds.StateJson(studio.HasPicturesInComfy)); return;
                 case "assets": await Json(context, studio.AssetsJson()); return;
                 case "asset":
                     if (studio.AssetJson(request.Query["id"].ToString()) is { } asset) await Json(context, asset);
@@ -160,6 +164,14 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
             "comfy" => studio.NameComfy(body.Str("address") ?? ""),
             "check" => studio.CheckAgain(),
             "clear" => studio.ClearFailures(),
+            "sound-make" => sounds.Make(body.Str("group"), body.Flag("trial")),
+            "sound-more" => sounds.More(id, (int)Math.Clamp(J.AsWhole(body.At("count")) ?? 2, 1, 12)),
+            "sound-stop" => sounds.Stop(),
+            "sound-pick" => sounds.Pick(id, number),
+            "sound-unpick" => sounds.Unpick(id),
+            "sound-remove" => sounds.Remove(id, number),
+            "sound-words" => sounds.Words(id, body.Str("prompt") ?? "", J.AsNumber(body.At("seconds")), body.Flag("make")),
+            "sound-check" => sounds.CheckAgain(),
             _ => null,
         };
         if (said == null) await Text(context, "Not found.", 404);
@@ -203,6 +215,14 @@ public sealed class Web(Studio studio, OwnFolder own, RunningCopyHolder running,
         string? file = query.ContainsKey("key") ? studio.SpareFile(query["kind"].ToString(), query["key"].ToString())
             : studio.PictureFile(query["kind"].ToString(), query["id"].ToString(), seed, number);
         if (file == null || !File.Exists(file)) { await Text(context, "Not found.", 404); return; }
+        await Send(context, file, query.ContainsKey("t") ? "private, max-age=31536000, immutable" : "no-store");
+    }
+
+    private async Task Sound(HttpContext context)
+    {
+        IQueryCollection query = context.Request.Query;
+        int.TryParse(query["n"].ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out int take);
+        if (sounds.FileOf(query["id"].ToString(), take) is not { } file) { await Text(context, "Not found.", 404); return; }
         await Send(context, file, query.ContainsKey("t") ? "private, max-age=31536000, immutable" : "no-store");
     }
 

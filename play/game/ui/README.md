@@ -265,6 +265,15 @@ On the trial page the same fights are `dev-fight.html?foe=thresher&hero=boundswa
 - **Days of a way.** The map panel and the map show the days a way takes this character (`mapView.days = e => Run.daysOf(S, e)`), so a mount or a guide is seen before the way is chosen.
 - **A service with six offers** draws its rows closer (`.rv-sheet.shop:has(.offers > .offer:nth-child(6))`), so the sheet fits a 1920x1080 window; at 1600x900 it scrolls, as a service with five offers and a choice of cards already did.
 
+## One sheet after a fight (run-view.js, the sheet `result`; run-view.css, `.joined`)
+
+What a win brings stands on one sheet: coin and the rest at the top, then the cards to choose from, then the gear. Both choices are made there, in any order, and the last answer closes the sheet.
+
+- `Run.choices(S)` gives the choices that wait behind the result (at most one of cards without a price and one of gear). `Run.answer(S, q, j)` takes the j-th thing of the q-th choice, or none of it with `null`.
+  What was taken is listed at the top at once.
+- A choice with a price, more than 5 cards, or more than 3 pieces of gear keeps its own sheet.
+- It must fit without scrolling at 1366x768 (`sheets.test.js` measures it at 1534x862 and 1366x768).
+
 ## The law of the land on the map screens (map-view.js, run-view.js)
 
 - **On the map.** The symbol of its law stands before the name of every land (map-view.js, the block "the laws of the lands", which lies
@@ -370,6 +379,31 @@ The rules are in `../realms.js`; the design is `design/world/living/REALMS.md`. 
 - **On the map** the olive branch beside the name of a land says that it is at peace; a sign beside a site is an act you know of, with its coin or its last day. The whole continent shows lands only.
 - **Signs:** `r-peace` (peace), `r-crown`, `r-rival`, `r-folk`, `r-wild` (who holds a land), `r-lord` (the seat), `r-bounty`, `r-post`, `r-raid`, `r-leave`, `r-price` (the acts).
 - **Pictures:** `place/empty-seat`, `figure/wardens-<realm>`; until they are painted, the seat of that land and the soldier who stands in front.
+
+## Rulers and lords who die without you on the screens (deaths-view.js, deaths-view.css)
+
+The rules are in `../deaths.js`; the design is `design/world/living/DEATHS.md`. `run-view.js` calls into it from one marked block (THE DEATHS), `ledger-view.js` for the page of a realm (`DeathsView.leaf`). No sheet of its own.
+
+- **A line** (`.dl-line`) on the sheet of each town of a realm whose ruler died: who, on which day, who rules now, and the sign of the rule with the rule on the pointer.
+- **The pardon** is a tile among the others of a town (`pardon:buy`), left out where Favour is full.
+- **On the map** a round sign with a small plate stands at the lower left of a capital or a seat. Under the strip a chip says that the lord of the land you stand in is dead.
+- **Signs:** `d-crown` (a ruler is dead), `d-ill`, `d-lord` (a lord is dead), `d-knife` (not obeyed), and one for each of the seven rules: `d-books`, `d-letters`, `d-norope`, `d-plough`, `d-candle`, `d-seal`, `d-ships`.
+- **Pictures:** `figure/heir-<id>`; until they are painted, the figure named by `stand` in `data/deaths.js`.
+
+## Followers with work, and work in camp, on the screens (work-view.js, work-view.css)
+
+The rules are in `../work.js`; the design is `design/world/living/WORK.md`. `run-view.js` calls into it from one marked block (THE WORK). Nothing of it opens by itself: both sheets are the page's own (`ui.sheet`
+`send` and `held`), and opening them changes nothing in the run.
+
+- **Send a follower** (`.wk`, key F, the button in the panel of a chosen place, and *Send one away* on the character sheet). Above, whoever is with you, each with the six signs of work in the same order: gold for
+  what they are good at, plain for what they can do, faint for what they do not. Below, side by side, what the chosen one can do now: what it gives, what they bring of their own, the day, *Taken* and *Late* with
+  what makes them on the pointer. The place that was chosen comes first.
+- **Somebody is held** (`.wk-held`): pay, go there and fight, or leave them. It opens from the red sign in the strip and nowhere else.
+- **The strip** has one sign for whoever is away, with the day, and one for what the last camp left for the next fight.
+- **On the map** the sign of the work stands where they are by now, with the day (the name is in the strip: only one is ever away).
+- **Among the followers** (panel and character sheet) whoever is away is dimmed, with the sign of their work.
+- **In camp** (`.wk-eve`, above the nights): one row for each follower with a button for each thing they can do. What is lit is done tonight, and the numbers of the nights below follow it at once.
+- **Signs:** `k-scout`, `k-carry`, `k-word`, `k-delay`, `k-ahead`, `k-in`, `k-keep` (prepared); `c-forage`, `c-watch`, `c-mend`, `c-train`, `c-whet`, `c-strap`, `c-song`, `c-snare`, `c-pray`, `c-brew`, `c-stalk` in camp.
 
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 
