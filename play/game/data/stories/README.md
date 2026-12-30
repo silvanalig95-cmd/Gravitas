@@ -170,3 +170,5 @@ known no more clues are offered.
 `closed: { when: 'measure<3', title, name, rule, life, changes: ['…'], fx: [[…]] }`. Three of them. The conditions must leave no gap and fit no two ends at once; `when: 'named'` is an end that only a choice
 (`to: 'end:closed'`) or `zero` reaches. `changes`: up to 3 sentences on what is different from now on. `name`, `rule`: the lasting mark on the character. `life`: one line for the story of their life.
 `passage`: as in a step. `none: true`: no place of the round got anything, whatever was given. A follower, a trait, or a card that only an end gives stands in `play/game/data/x3o.js` and `design/cards/expansion-3o.js`.
+A card's `flavour` in quotation marks is a line of the story's work: the game then shows the work when the card is hovered. `said`: the original, where the line was modernised.
+**No deadline**: a story never fails because days have passed. What presses is something that is used up (strength, water, words), and there is always a way to win some of it back.

@@ -3435,7 +3435,7 @@
    "name": "The Gleeman",
    "facts": {
     "line": "He is making a song about you. You were not consulted on the tune.",
-    "does": "Adds A Verse About You to your deck\n_When you keep a promise:_ Coin [+6] more\n> Nerve [+1]\n_If you yield:_ Shame in your deck [+1!]",
+    "does": "Adds A Verse About You to your deck\n_When your Favour with a realm rises:_ Coin [+8]\n> Nerve [+1]\n_If you yield:_ Shame in your deck [+1!]",
     "card": "A Verse About You: Once in a fight. The enemy gains 6 Fear. Gain 1 Nerve."
    }
   },
@@ -4682,7 +4682,7 @@
     "slot": "pack",
     "rarity": 1,
     "line": "Oiled leather, and a seal nobody has dared to break yet.",
-    "does": "_When you keep a promise:_ Coin [+4] more\nEvery promise you make has 2 days more"
+    "does": "_When your Favour with a realm rises:_ Coin [+8]"
    }
   },
   {
@@ -17246,6 +17246,117 @@
     "flavour": "It has jumped down. Now it wants to be picked up again.",
     "belongsTo": "the trait \"Two Hundred Years\"",
     "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/tr_otherskin",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Other Skin",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 7 Guard. If you have played an attack this round, gain 13 instead.",
+    "flavour": "“There is the secret place where I hide my raiment, till I would return to my own home.”",
+    "belongsTo": "the trait \"Two Skins\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_teeth",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Teeth",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 7, and 1 more for each 2 Health you are missing (up to 14 more).",
+    "flavour": "“Such beasts as he are known in every land.”",
+    "belongsTo": "the trait \"It Pulls at the Shoulders\"",
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/tr_sohighawall",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "So High a Wall",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 9 Guard. Your Guard is not removed when the next round begins.",
+    "flavour": "“None might come thereover but fowl flying.”",
+    "belongsTo": "the trait \"Only Birds Come Over\"",
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/tr_whatheweighed",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "What He Weighed",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 17. The enemy deals 4 less damage this round.",
+    "flavour": "“Thorolf was by then so heavy, that they could bring him no further.”",
+    "belongsTo": "the trait \"Carried Him\"",
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/tr_glossy",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "Glossy",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Deal 15. You lose 2 Health.",
+    "flavour": "“Glossy shall live on till autumn, and then be slaughtered.” “Over-late will it be then.”",
+    "belongsTo": "the trait \"Ashes on the Stones\"",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/tr_oneofthree",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "One of Three",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "The enemy is Weakened this round. Draw 1 card.",
+    "flavour": "“He holds him with his glittering eye. The Wedding-Guest stood still.”",
+    "belongsTo": "the trait \"One of Three\"",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/tr_albatross",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Albatross",
+   "facts": {
+    "type": "curse",
+    "rarity": 2,
+    "school": "bound",
+    "does": "Held. Cannot be played. Unplayed: the enemy gains 2 Hex and 2 Fear.",
+    "flavour": "“Instead of the cross, the Albatross about my neck was hung.”",
+    "belongsTo": "the trait \"Around Your Neck\"",
+    "placeholderMotif": "blight"
    }
   },
   {
@@ -33226,6 +33337,16 @@
    }
   },
   {
+   "id": "event/ordeal-he-will-not-lie-still",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "He will not lie still",
+   "facts": {
+    "asks": "Your father is dead and walks at night. Bring him to a grave that holds him.",
+    "first": "Your father lies near {howe}, and nobody there goes out after sunset. Open his grave."
+   }
+  },
+  {
    "id": "event/ordeal-he-would-not-hang",
    "class": "scene",
    "group": "ordeals",
@@ -33306,6 +33427,16 @@
    }
   },
   {
+   "id": "event/ordeal-the-white-bird",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "The white bird",
+   "facts": {
+    "asks": "You shot a white bird for no reason. Now you carry it around your neck.",
+    "first": "Go back to the water near {water}, where you shot the bird."
+   }
+  },
+  {
    "id": "event/ordeal-three-nights",
    "class": "scene",
    "group": "ordeals",
@@ -33333,6 +33464,16 @@
    "facts": {
     "asks": "Take Annik, whose father you killed, to her aunt.",
     "first": "Take Annik to her aunt in {aunt}."
+   }
+  },
+  {
+   "id": "event/ordeal-your-coat-is-gone",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "Your clothes are gone",
+   "facts": {
+    "asks": "You turn into a wolf. Without your clothes you can never turn back. Find them.",
+    "first": "You hid your clothes under a hollow stone near {chapel}. Go there and look."
    }
   },
   {

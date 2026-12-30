@@ -21,7 +21,7 @@ module.exports = {
   ],
   first: 'castle',
   steps: {
-    castle: { goal: 'Go to {castle}, and sleep there before the last day.', at: 'castle',
+    castle: { goal: 'Go to {castle}, and sleep there one last night.', at: 'castle',
       passage: { text: 'The knight neither faltered nor fell. He started forward with outstretched hand, caught the head, and lifted it up. Then he turned to his horse and mounted, as if nothing ailed him. The head lifted up its eyelids, looked upon you, and spoke. “Look that you are ready to go as you have promised, and seek till you find me. Such a stroke as you have dealt, you have deserved.”',
         original: 'the knight neither faltered nor fell; he started forward with out-stretched hand, and caught the head, and lifted it up; then he turned to his steed, and took hold of the bridle, set his foot in the stirrup, and mounted. … Then he seated himself in his saddle as if naught ailed him, and he were not headless. … it lifted up the eye-lids and looked upon them, and spake … “Look, Gawain, that thou art ready to go as thou hast promised, and seek leally till thou find me … such a stroke as thou hast dealt thou hast deserved”', source: WESTON + 'part I' },
       choices: [

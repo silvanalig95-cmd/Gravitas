@@ -218,5 +218,79 @@
     "who": "one",
     "light": "clear",
     "mood": "The moment before it touches the ground. Clear early sun."
+  },
+  "event/ordeal-your-coat-is-gone": {
+    "shot": "wide",
+    "subject": "a large grey wolf standing with its head low over a hollow stone slab that has been pushed aside, the hole under the stone empty except for dead leaves, one torn linen sleeve caught on the thorn bush beside it",
+    "setting": "in front of the broken wall of a small old chapel deep in a wood, bare trees close together, a narrow path leading away between them",
+    "mood": "Something was here, and somebody has taken it. Cold blue dusk with one strip of pale yellow light behind the trees."
+  },
+  "event/ordeal-he-will-not-lie-still": {
+    "shot": "wide",
+    "subject": "a heavy wooden sledge drawn by two brown oxen with a yoke, a big body wrapped in dark cloth and tied down with rope on it, a cloth wound around the head, one bare blue-grey hand hanging over the edge",
+    "setting": "on the bare brow of a hill above a grey fjord and a low headland, wet yellow grass and flat stones, a few black birds lying in the track",
+    "mood": "The oxen do not want to go on. Heavy grey cloud, and a thin red line where the sun has gone down."
+  },
+  "event/ordeal-the-white-bird": {
+    "shot": "wide",
+    "subject": "a very large white seabird with long narrow wings hanging in a loop of tarred rope from a bare ship's mast, its head down, one crossbow bolt in its breast, a crossbow leaning against the mast below it",
+    "setting": "on the empty deck of an old wooden sailing ship lying still on flat green water, slack grey sails, warped planks",
+    "mood": "No wind, and nobody on the deck. A small red sun in a copper sky, straight above the mast."
+  },
+  "card/tr_otherskin": {
+    "shot": "deed",
+    "subject": "a kneeling traveller pulling a dark wool coat up over bare shoulders that are still covered in grey wolf fur, the head bowed, one hand human and one hand still half a paw",
+    "setting": "beside a hollow stone in front of a ruined chapel wall, dead leaves on the ground",
+    "who": "one",
+    "light": "dusk",
+    "mood": "Halfway between one thing and the other. Cold blue dusk, one warm edge of light on the coat."
+  },
+  "card/tr_teeth": {
+    "shot": "pair",
+    "subject": "a wounded traveller in a torn dark brown coat biting into the raised leather-covered forearm of a man in a red velvet tunic, both leaning hard against each other, eyes wide open",
+    "setting": "in a king's hall with a long table pushed over and spilled wine on the stone floor",
+    "who": "two",
+    "light": "fire",
+    "mood": "Nobody in the hall expected this. Firelight from one side, deep shadow on the other."
+  },
+  "card/tr_sohighawall": {
+    "shot": "place",
+    "subject": "a very high dry stone wall running straight across a narrow headland from cliff to cliff, a wooden ladder and a heap of stones left at its foot, two seabirds flying over the top",
+    "setting": "above a grey sea, wet yellow grass in front of the wall, a low mound behind it",
+    "who": "nobody",
+    "light": "overcast",
+    "mood": "Finished at last, and quiet behind it. Flat grey light with a pale break in the cloud."
+  },
+  "card/tr_whatheweighed": {
+    "shot": "pair",
+    "subject": "a broad drover in a sheepskin coat throwing a long body wrapped in dark cloth and rope from the shoulder down onto a man in a brown leather jerkin, who goes down on one knee under it",
+    "setting": "on a muddy track on the brow of a hill, an empty wooden sledge behind them",
+    "who": "two",
+    "light": "overcast",
+    "mood": "It is far heavier than it looks. Heavy grey cloud, wet ground, a thin red line of evening light."
+  },
+  "card/tr_glossy": {
+    "shot": "thing",
+    "subject": "a huge dapple-grey bull with wide horns lowering his head and charging, muscles standing out under the smooth shining coat, clods of earth flying from his hooves",
+    "setting": "in a green home meadow in front of a low turf-roofed farmhouse with a wooden fence broken behind him",
+    "who": "nobody",
+    "light": "clear",
+    "mood": "He was tame until this morning. Clear hard spring light, dark farmhouse behind."
+  },
+  "card/tr_oneofthree": {
+    "shot": "pair",
+    "subject": "an old thin sailor with a long grey beard, a faded green wool coat, and one very bright eye holding a young wedding guest in a yellow silk tunic by the sleeve, the guest standing quite still with his mouth a little open",
+    "setting": "outside the torchlit door of a feasting hall at night, two other guests walking in behind them",
+    "who": "two",
+    "light": "fire",
+    "mood": "The guest wants to go in, and cannot. Warm light from the door, blue night around them."
+  },
+  "card/tr_albatross": {
+    "shot": "close",
+    "subject": "a very large dead white seabird hanging on a tarred rope around the neck of a pale unshaven sailor in a worn black wool coat, its long wings folded down over his chest, his cracked lips closed and his eyes looking down at it",
+    "setting": "against a flat green sea and a copper sky",
+    "who": "one",
+    "light": "overcast",
+    "mood": "It has hung there for a long time. Dull copper light, white feathers against black cloth."
   }
 }

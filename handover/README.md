@@ -60,7 +60,7 @@ synced copy is played). Do not bring it up to date.
 
 ## Open, in this order
 
-0. **The Ordeals** (approved 30 December). Built: the engine, the screens, and thirteen stories, each after a real work: eleven openings, two to four for every character, most of which may come to anybody later on, and two that come only later (Six sacks, It travels with you).
+0. **The Ordeals** (approved 30 December). Built: the engine, the screens, and sixteen stories, each after a real work: fourteen openings, three or four for every character, most of which may come to anybody later on, and two that come only later (Six sacks, It travels with you).
    Next: more stories of the pool (drafts in `design/world/living/stories/`; good sources that are not used yet: Bisclavaret by Marie de France, The Ancient Mariner, the hauntings in the Eyrbyggja saga); errands have left the towns (`ERRANDS.boards` and `ERRANDS.days` in `run.js`; `MAP.md`, Errands and favour).
    After that the same small form in the Gauntlet. The other rules that are planned are in `design/world/living/stories/`.
 1. **The living map, holdings** (approved; `keep` in `data/work.js` is the prepared place for a follower who keeps one). Not to be built: a year

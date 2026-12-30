@@ -47,7 +47,7 @@
     axe: `overhand sunder followthrough breaker backswing fell putback notchedblock g-butchers-work g-hook-the-leg g-no-second-stroke e_greatblow o_chiefaxe o_jarlaxe s_hfall t_hfall s_wrench s_infront t_infront
       e_hook e_mattock s_oldtrade t_oldtrade s_nosleep t_nosleep
       brokenalready allcansee asgood x_oldscore`,
-    hammer: `weight maul ringbell bonebreaker stagger e_hammer s_raise s_mfall t_mfall s_maul t_maul o_mallet
+    hammer: `tr_whatheweighed weight maul ringbell bonebreaker stagger e_hammer s_raise s_mfall t_mfall s_maul t_maul o_mallet
       knockaside`,
     club: `tally asheruns seenbefore stepinside measure g-flat-of-the-spade g-pry tr_markstaff e_cudgel e_wildswing e_overhead2 e_harder s_flail t_flail s_warrant2 s_whatworked o_staffhowl s_pole s_soften t_soften
       s_laylow t_laylow s_bigone2 t_bigone s_fullswing o_shortswing t_fullswing o_rake s_askedagain t_askedagain e_rod s_entered t_entered e_pilgrimstaff e_candlestick s_putitdown
@@ -66,7 +66,7 @@
       elbowknee kickstool x_kickstones`,
     bash: `shieldrim dropshield giveback s_shieldrush t_shieldrush s_closegap s_shieldstorm t_shieldstorm s_namecaution
       shoulderin`,
-    charge: `bullthrough shoulderthrough rout nr_boar e_rush s_ram t_ram e_tusk s_woundedcharge t_woundedcharge e_antlers sn_charge n_hook tn_charge n_hart`,
+    charge: `tr_glossy bullthrough shoulderthrough rout nr_boar e_rush s_ram t_ram e_tusk s_woundedcharge t_woundedcharge e_antlers sn_charge n_hook tn_charge n_hart`,
     hooves: `nr_horn f-under-the-hooves s_ridedown t_ridedown e_hooves s_secondpass
       baggagetrain`,
     mob: `crowd e_jostle e_closein e_allatonce e_swarm e_hemmed s_allhands t_allhands s_march t_march s_press t_press s_trample s_trample2 t_trample o_passes s_headcount t_headcount s_bowls t_bowls
@@ -84,9 +84,9 @@
       longdrought`,
     // ---- beasts
     claws: `o_turn`,
-    bite: `f-hound f-loose-the-dogs e_bite s_worry t_worry s_scent t_scent s_gnaw t_gnaw e_hundredteeth e_latch s_itdrinks s_giventongue t_giventongue
+    bite: `tr_teeth f-hound f-loose-the-dogs e_bite s_worry t_worry s_scent t_scent s_gnaw t_gnaw e_hundredteeth e_latch s_itdrinks s_giventongue t_giventongue
       edgewolf setthemon`,
-    birds: `nr_ravens f-go-for-the-eyes e_peck e_rise s_eyes t_eyes`,
+    birds: `tr_albatross nr_ravens f-go-for-the-eyes e_peck e_rise s_eyes t_eyes`,
     swarm: `s_reliquary2 s_morecomeup t_morecomeup e_overboots e_squeal`,
     // ---- a purse, a rope, a chain
     snatch: `cuthispurse f-quick-fingers e_snatch e_lift e_rifle e_standdeliver e_fine e_breakaway2 e_plate e_lien s_cutandrun s_pardon t_pardon s_smallhands t_smallhands s_tribute s_countcoin2 s_farbank s_interest
@@ -108,7 +108,7 @@
     hex: `tr_breatheonthem murmur illwish pins sourlook layiton hex eye wither spite hollow nameit overlook saidthrice seencoming oldacquaintance hangingcurse passiton foretold badtiming illwished g-the-distaff g-through-the-hole
       e_wishill s_unname t_unname t_interest
       nothingedged namething insidestones colernverse`,
-    dread: `looktoolong stare cowhim sayname kneesgo falter wearopenly offerterms longshadow lettell nowheretorun unhurried showofforce nowayout nameprice headsenthome witnesses doubt dread shame turncoat g-faceless
+    dread: `tr_oneofthree looktoolong stare cowhim sayname kneesgo falter wearopenly offerterms longshadow lettell nowheretorun unhurried showofforce nowayout nameprice headsenthome witnesses doubt dread shame turncoat g-faceless
       t-show-the-brand tr_hood e_hardquestion s_ring t_ring s_crown t_crown o_stirs o_wakes s_yourface s_forbid s_decree t_decree s_question t_question s_takeiton t_takeiton e_nameyourdead e_askedonce
       s_whatyoufear t_whatyoufear s_nameknown
       standthere nogoodchoice`,
@@ -131,7 +131,7 @@
       fillgap shieldbearer x_secondrank`,
     hedge: `keepdistance holdthemoff meetcharge tr_drill e_bristle e_setspears f-set-spears s_count1
       openwall x_points`,
-    wall: `bulwark digin wallremembers marrowstone g-behind-the-boards g-plant-the-wall t_bury t_keptback t_laystone tn_roots s_pavise o_mantlet s_laystone
+    wall: `tr_sohighawall bulwark digin wallremembers marrowstone g-behind-the-boards g-plant-the-wall t_bury t_keptback t_laystone tn_roots s_pavise o_mantlet s_laystone
       closequarters`,
     stand: `tr_likeastatue tr_hotiron tr_openhand brace hold patience unshaken shoulderit narrowground bide setfeet clench backwall pastcaring oldscars bareteeth stillness steady keepcounsel ironwill lookdeath deadweight setjaw unblinking nottoday saynothing
       standsquare neverfirst lethimcome bloodfloor loom holdeye lethimthink diefor nostepback vigil nr_brock tr_scarred e_lastoffer e_regroup e_stiffen e_clinch e_falter s_yourwalk t_yourwalk n_paws s_countshort
@@ -144,7 +144,7 @@
       duckunder bothfeet`,
     ward: `wardsign avert psalm martyr compline sanctuary notyet nr_inside nr_circle g-fork-the-curse g-thumb-the-tooth g-a-knot-tied g-the-eleventh-finger f-her-rule e_prayer e_chant t_blessing t_forbid sn_owed n_thread
       gracebefore`,
-    armour: `tightenstraps wellwornkit givenothing weightword g-laced-tight g-visor-down e_visor s_coat t_coat g-nothing-inside`,
+    armour: `tr_otherskin tightenstraps wellwornkit givenothing weightword g-laced-tight g-visor-down e_visor s_coat t_coat g-nothing-inside`,
     bark: `scartissue nr_hide n_bark
       blackewe x_shakeoff`,
     // ---- skills and tricks
