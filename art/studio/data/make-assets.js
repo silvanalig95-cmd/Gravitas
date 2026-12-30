@@ -48,6 +48,9 @@ for (const p of (DATA.wanderers || {}).PEOPLE || []) add('figure', 'road-' + p.i
 // ---- THE WAYS (added block): the leads (play/game/data/leads.js): whoever knows more, and the place itself, which is on no chart. The pursuers are enemies and have their pictures there, in the group "pursuers".
 for (const l of (DATA.leads || {}).LEADS || []) { const s = l.steps[0]; add('figure', 'lead-' + l.id, 'person', 'leads', s.who.replace(/^./, c => c.toUpperCase()), { line: s.line, knows: l.name, says: s.says, standIn: 'figure/' + s.stand });
   add('place', 'lead-' + l.id, 'scene', 'leads', l.name, { line: l.line, choices: l.opts.map(o => o.name + ': ' + o.line), standIn: l.art }); }
+// ---- THE REALMS (added block): the seat of a beaten lord, and the wardens of each realm at their rope (play/game/data/realms.js). Until they are painted the game shows the seat itself, and one of the soldiers.
+if (DATA.realms) { const R6 = DATA.realms, RL = require('../../../play/game/data/ledger.js').REALMS; add('place', 'empty-seat', 'scene', 'realms', R6.SEAT.title, { line: R6.SEAT.line, choices: ['crown', 'rival', 'folk', 'none'].map(k => R6.SEAT[k].name.replace('{realm}', 'a realm') + ': ' + R6.SEAT[k].line[0]), standIn: 'site/lord' });
+  R6.WARDEN_PICS.forEach((p, i) => add('figure', p, 'person', 'realms', 'Wardens of ' + RL.find(r => r.id === i).name, { line: R6.POST.line[i % R6.POST.line.length], realm: RL.find(r => r.id === i).name, choices: ['pay', 'known', 'ride', 'fight'].map(k => R6.POST[k].name + ': ' + R6.POST[k].line) })); }
 // ---- the events ----
 for (const e of Object.values(DATA.events)) add('event', e.id, 'scene', 'events', e.name, { line: e.line, text: e.text, who: e.who ? 'figure/' + e.who : undefined, fits: e.fits, choices: (e.options || []).map(o => o.label) });
 // ---- the kinds of sites on the map (the signs of ui/map-view.js), and the full screens ----

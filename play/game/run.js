@@ -562,7 +562,7 @@ function travel(S, id) { const M = S && S.map; if (!M || !idleNow(S)) return fal
 // ---- camp ----
 // On a site you have dealt with you may make camp for as many nights as you choose, until you are healed. Each night may bring an attack, which ends the camp. There is no camp in a town.
 const campOff = S => !S || !S.map ? 'There is no map.' : !idleNow(S) ? 'You cannot make camp now.' : coNoCamp(S) ? coNoCamp(S) : siteAt(S).kind === 'town' && !liveGone(S) ? 'You cannot camp in a town. Here you heal at an inn or a healer.' : !S.map.done[S.map.at] ? 'You can make camp only on a site you have dealt with.' : !campNights(S) ? (S.carry.noHeal ? carryWords(S, 'noHeal') : 'Your Health and Nerve are full.') : null;
-const nightly = S => S.carry.noHeal ? 0 : Math.ceil(S.me.max / CAMP.part) + (S.me.kit.camp || 0);          // the Health a night heals
+const nightly = S => S.carry.noHeal ? 0 : Math.ceil(S.me.max / CAMP.part) + (S.me.kit.camp || 0) + (api.nightHeal ? api.nightHeal(S) : 0);          // the Health a night heals (nightHeal: THE REALMS)
 const campNights = S => { const m = S.me, a = nightly(S); return Math.max(a ? Math.ceil((m.max - m.body) / a) : 0, Math.ceil((m.nerveMax - m.nerve) / CAMP.nerve)); };   // the nights until Health and Nerve are full
 const raiders = S => { const L = law(S), ids = D.land.raiders(worldOf(S), siteAt(S), landData()); return L.foe ? [L.foe(S, { type: 'camp' }, ids[0])].filter(Boolean) : ids; };   // who may attack a camp here: nobody in a hall whose one enemy is slain
 const sleptAt = S => (S.map.slept && S.map.slept[S.map.at]) || 0;
@@ -642,6 +642,7 @@ function siteStep(S) { const M = S.map, b = M.busy; if (!b) return; const site =
   if (RETURN.kinds.includes(site.kind) && b.begun && !b.noted) { b.noted = true; if (S.ctx && S.ctx.site === id) fledWords(S, S.ctx, b.how); }   // the living land: a won fight empties the site, if the end of the fight has not said so already
   if (!M.done[id]) { M.done[id] = true; M.seen[id] = 4; M.dealt++; if (!b.won && GROWTH.others.includes(site.kind)) grow(S, GROWTH.other); if (L.went && !b.fight) { L.went(S, site); if (S.modal) return; } }
   if (b.lord && !b.parted) { b.parted = true; const land = landAt(S), P = land && D.places[land.kind], X = L.parting ? L.parting(S) : null; if (X) { push(S, Object.assign({ kind: 'event', title: (P && P.parting && P.parting.name) || 'The lord is beaten', parting: true }, X)); return; } }
+  if (b.lord && !b.seated && api.seatAsk) { b.seated = true; if (api.seatAsk(S)) return; }   // THE REALMS (added line): the seat is empty, and you say who gets the land (realms.js)
   M.busy = null; }
 // the lord of the land you stand in is beaten: the land's parting choice is owed, and no seat of this land is held any more
 function lordFalls(S) { const M = S.map, land = landAt(S), l = land && M.lands[land.id]; if (!l || l.lordDown) return; l.lordDown = true; M.lords++; if (M.busy) M.busy.lord = true; }
@@ -849,7 +850,8 @@ function favourKeptSays(S, R) { const [own, ...them] = favourKept(S, R), falls =
 function moveFavour(S, realm, n, out) { const W = worldOf(S), R = realmById(W, realm); if (!R || !n) return; const was = favourNow(S, realm), others = n > 0 ? favourKept(S, R).slice(1).filter(x => x.n) : []; favourSet(S, realm, was + n); const now = favourNow(S, realm);
   const text = now === was ? `Your favour with ${R.name} is already ${signed(now)}. It cannot ${n > 0 ? 'rise' : 'fall'} further.` : `Your favour with ${R.name} ${n > 0 ? 'rises' : 'falls'} by ${Math.abs(now - was)}. It is now ${signed(now)}.`;
   out.push(Object.assign({ k: 'favour', realm, name: R.name, n: now - was, now, text }, n < 0 ? { bad: true } : null));
-  for (const x of others) { favourSet(S, x.realm, x.now); out.push({ k: 'favour', realm: x.realm, name: x.name, n: x.n, now: x.now, rival: realm, bad: true, text: `Your favour with ${x.name} falls by ${-x.n}, because it is a rival of ${R.name}. It is now ${signed(x.now)}.` }); } }
+  for (const x of others) { favourSet(S, x.realm, x.now); out.push({ k: 'favour', realm: x.realm, name: x.name, n: x.n, now: x.now, rival: realm, bad: true, text: `Your favour with ${x.name} falls by ${-x.n}, because it is a rival of ${R.name}. It is now ${signed(x.now)}.` }); }
+  if (api.realmsFavour) api.realmsFavour(S, realm, n); }   // THE REALMS (added line): at Favour −2 there is a price on you (realms.js)
 // what a service in a town costs you, by your favour with the town's realm
 function favourPrice(S, site, price) { const R = realmAt(worldOf(S), site), n = R ? favourNow(S, R.id) : 0; if (!price) return price; return n >= FAVOUR.good ? Math.ceil(price * (100 - FAVOUR.cheaper) / 100) : n <= FAVOUR.bad ? Math.ceil(price * (100 + FAVOUR.dearer) / 100) : price; }
 const FAVOUR_WORDS = { rule: `Favour is how a realm regards you, from ${signed(FAVOUR.min)} to ${signed(FAVOUR.max)}. It begins at 0. It rises by 1 when you keep a promise made in a town of that realm, and falls by 1 when you break one.`,
@@ -1137,7 +1139,9 @@ const TROUBLES = typeof module !== 'undefined' && module.exports ? require('./tr
 let worldDealt = worldOf;   // the world as it was dealt, before what the traveller knows has changed is laid over it
 const LIVING = !TROUBLES ? null : TROUBLES.living({ Fight, D, landData, base: S => worldDealt(S), world: S => worldOf(S), know, learn, push, siteStep: S => siteStep(S),
   lawFoe: S => !!law(S).foe, oneFoe: kind => { const K = kind && D.land ? D.land.kind(landData(), kind) : null; return !!((LAND[kind] || {}).foe || (K && K.one)); },
-  hunts: S => new Set(openErrands(S).map(e => e.to).filter(x => x != null)), plain: (S, site) => { const W = worldDealt(S); return D.land.deal(W, W.sites[site.id] || site, landData()); } });
+  hunts: S => new Set(openErrands(S).map(e => e.to).filter(x => x != null)),
+  later: (S, land, day) => !!api.realmsLater && api.realmsLater(S, land, day), rule: (S, id) => api.realmsRule ? api.realmsRule(S, id) : null, due: (S, id, s) => api.realmsDue ? api.realmsDue(S, id, s) : s.d + s.w, quiet: (S, id) => api.realmsQuiet ? api.realmsQuiet(S, id) : null,   // THE REALMS (added line): what holds in a whole land (realms.js)
+  plain: (S, site) => { const W = worldDealt(S); return D.land.deal(W, W.sites[site.id] || site, landData()); } });
 function liveDeal(S, site, d) { return LIVING && S && S.map && D.world ? LIVING.deal(S, site, d) : d; }
 function liveUp(S) { return LIVING && D.world ? LIVING.up(S) : 0; }
 function liveGone(S) { return !!LIVING && !!D.world && LIVING.gone(S); }
@@ -1204,6 +1208,15 @@ if (typeof module !== 'undefined' && module.exports) module.exports = api; else 
   if (WY && LIVING) { const w = WY.attach({ D, Fight, api: Object.assign({}, api), LIVING, worldOf, realmAt, oathbound, moveFavour, levelNow, won, know, learn, reckon, errandWords, idleNow, push, nightly, campPlan, apply: (S, fx, out) => apply(S, fx, out), advance, pass: (S, n, out) => pass(S, n, out), travel, ways, daysOf, next, openFight, termsFor, fightOver, meet, breakErrand, camp }, api);
     ways = w.ways; daysOf = w.daysOf; travel = w.travel; meet = w.meet; advance = w.advance; next = w.next; openFight = w.openFight; termsFor = w.termsFor; fightOver = w.fightOver; breakErrand = w.breakErrand; camp = w.camp;
     Object.assign(api, { ways, daysOf, travel, next, advance }, w.api); } }
+// =====================================================================================================================================================
+// THE REALMS (added block). A land at peace, the empty seat of a beaten lord, and what realms do (step 6 of the living map).
+// The rules are in realms.js, the words and the numbers in data/realms.js. Here the run hands over what those rules read, and takes back the functions they wrap; the
+// few lines above that are marked THE REALMS ask those rules where nothing could be laid over. Without realms.js, or without its data, the game plays as it did.
+// =====================================================================================================================================================
+{ const RL = typeof module !== 'undefined' && module.exports ? require('./realms.js') : root.Realms;
+  if (RL && LIVING) { const r = RL.attach({ D, Fight, api: Object.assign({}, api), LIVING, TROUBLES, worldOf, realmAt, favourNow, moveFavour, growth, levelNow, won, know, learn, look, move, idleNow, push, landData, openErrands, breakErrand, dealt: (S, site) => dealt(S, site), apply: (S, fx, out) => apply(S, fx, out), advance, pass, travel, next, openFight, termsFor, fightOver, meet, nightRisk, returnOf, levelOf: api.levelOf, campPlan: api.campPlan }, api);
+    pass = r.pass; travel = r.travel; meet = r.meet; next = r.next; openFight = r.openFight; termsFor = r.termsFor; fightOver = r.fightOver; breakErrand = r.breakErrand; nightRisk = r.nightRisk; returnOf = r.returnOf;
+    Object.assign(api, { travel, next, returnOf }, r.api); } }
 // =====================================================================================================================================================
 // THE LEDGER (added block). What the traveller learned, where and when: S.map.log, and the six leaves that are read from it.
 // The rules are in ledger.js, what anybody knows at the start in data/ledger.js. Here the run hands over what those rules read, and lets them write down what

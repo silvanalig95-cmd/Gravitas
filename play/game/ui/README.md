@@ -356,6 +356,21 @@ The rules are in `../ways.js`; the design is `design/world/living/WAYS.md`. `run
 - **Pictures:** `enemy/h-<id>`, `figure/lead-<id>`, `place/lead-<id>`; until one is painted, the picture that stands in (`look`, `stand`, `art`), and then the drawn figure.
 - **Signs:** `m-march`, `m-forced`, `m-night`, `m-cart`, `m-off`; `g-narrow`, `g-holy`, `g-hold`, `g-cover`, `g-height`, `g-open` for the ground; `lead` and `hunter`.
 
+## A land at peace, the empty seat, and what realms do on the screens (realms-view.js, realms-view.css)
+
+The rules are in `../realms.js`; the design is `design/world/living/REALMS.md`. `run-view.js` calls into it from one marked block (THE REALMS), `map-view.js` for the sign of a land (`view.landMark`),
+`ledger-view.js` for the page of a realm (`RealmsView.leaf`).
+
+- **The empty seat** (`.rl-seat`) has the frame of the end of a lead: the seat lies wide across the head and passes softly into it. Three or four rectangles, each in the same three parts: *At once*,
+  *From now on* (the whole rule on the pointer), *Ahead*, and below them how the strength of the realms moves. It cannot be closed. On a low screen (860 pixels) the head gives way.
+- **Wardens** (`.rl-post`) stand at the left like a meeting on the road, with four rectangles, and *Turn back* (Escape).
+- **A band** (`.rl-band`) on the sheet of a fight or of an answer says what it did for the land: so many of five, or the rule that holds from now on. There is no sheet of its own for it.
+- **One measure** for peace, for strength, and nowhere else: lozenges, so many of so many (`marks`).
+- **The panel** has a row for Strength, for Peace, for whoever holds the land by your answer, and for each act at the place you look at. Below the strip a sign says what holds where you stand.
+- **On the map** the olive branch beside the name of a land says that it is at peace; a sign beside a site is an act you know of, with its coin or its last day. The whole continent shows lands only.
+- **Signs:** `r-peace` (peace), `r-crown`, `r-rival`, `r-folk`, `r-wild` (who holds a land), `r-lord` (the seat), `r-bounty`, `r-post`, `r-raid`, `r-leave`, `r-price` (the acts).
+- **Pictures:** `place/empty-seat`, `figure/wardens-<realm>`; until they are painted, the seat of that land and the soldier who stands in front.
+
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 
 One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.

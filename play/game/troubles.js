@@ -215,7 +215,7 @@ function living(E) {
   // One set of cells is kept for one set of changes, so that worlds which differ only in their sites share what the map has prepared (ui/map-view.js).
   const LAID = new WeakMap(), CELLS = new WeakMap();
   function cellsOf(W, lands) { const C = W.cells, ids = Object.keys(lands || {}).sort((a, b) => a - b); if (!ids.length || !C || !C.realm || !C.land) return C; const key = ids.map(l => l + ':' + lands[l]).join(',');
-    let m = CELLS.get(W); if (!m) CELLS.set(W, m = new Map()); let c = m.get(key); if (!c) { const realm = C.realm.slice(), land = C.land; for (let i = 0; i < land.length; i++) { const r = lands[land[i]]; if (r != null && realm[i] >= 0) realm[i] = r; } if (m.size > 3) m.clear(); m.set(key, c = Object.assign({}, C, { realm })); } return c; }
+    let m = CELLS.get(W); if (!m) CELLS.set(W, m = new Map()); let c = m.get(key); if (!c) { const realm = C.realm.slice(), land = C.land; for (let i = 0; i < land.length; i++) { const r = lands[land[i]]; if (r != null) realm[i] = r; } if (m.size > 3) m.clear(); m.set(key, c = Object.assign({}, C, { realm })); } return c; }
   function world(S, W) { const lay = S && S.map && S.map.lay; if (!W || !lay) return W; let c = LAID.get(lay); if (c && c.base === W) return c.W; const sites = W.sites.slice(), lands = W.lands.slice();
     for (const l in lay.lands || {}) if (lands[l]) { lands[l] = Object.assign({}, lands[l], { realm: lay.lands[l], was: lands[l].realm }); for (const id of lands[l].sites || []) sites[id] = Object.assign({}, sites[id], { realm: lay.lands[l] }); }
     for (const id in lay.sites || {}) if (sites[id]) sites[id] = Object.assign({}, sites[id], { kind: 'service', sub: lay.sites[id], settled: true });
@@ -224,7 +224,7 @@ function living(E) {
   // lands the traveller knows were taken in a war
   function landsKnown(S) { const M = S.map, C = chron(S), H = heardOf(M), now = (M.lay || {}).lands || {}; for (const id in H) { const T = C.byId.get(+id), h = H[id]; if (!T || h[0] < 2) continue;
       for (let n = 0; n <= h[1] && n < T.ev.length; n++) { const p = C.W.sites[T.ev[n].p]; if (p && p.kind === 'town') E.learn(S, p.id, 2); }   // a report names its places: a town it names is on the map from then on
-      for (const [l, d, realm] of T.held) { const n = T.ev.findIndex(e => e.what === 'taken' && e.day === d && C.W.sites[e.p].land === l); if (n >= 0 && n <= h[1] && now[l] !== realm) relay(M, lay => { lay.lands[l] = realm; }); } } }
+      for (const [l, d, realm] of T.held) { const n = T.ev.findIndex(e => e.what === 'taken' && e.day === d && C.W.sites[e.p].land === l); if (n >= 0 && n <= h[1] && now[l] !== realm && !(E.later && E.later(S, l, d))) relay(M, lay => { lay.lands[l] = realm; }); } } }
 
   // ---- what a site holds, with what the living land adds: who has taken an emptied site, an enemy that ran, the people of a trouble, a harder grade ----
   const stands = (id, grade) => { const e = FOES()[id]; return !!e && (e.lateOnly ? grade === 3 : !e.notEarly || grade > 1); };
@@ -332,9 +332,10 @@ function living(E) {
   function landFoes(S, site) { const W = E.world(S), land = W.lands[site.land], K = land && LAND().kind(E.landData(), land.kind), grade = land ? LAND().gradeOf(land) : 1; if (!K) return [];
     const own = site.kind === 'elite' ? (K.elite.length ? K.elite : K.fight) : K.fight.length ? K.fight : K.elite, all = [...new Set(own.concat(LAND().people(W, W.sites[site.id].realm, E.landData(), site.kind)))].filter(id => FOES()[id]), now = all.filter(id => stands(id, grade)); return now.length ? now : all; }
   // the wait is over: the land fills the site, or nobody comes
-  function fill(S, id, s) { const M = S.map, C = chron(S), W = C.W, site = W.sites[id], r = rng(mix(mix(M.run, 77001 + id), s.n * 2 + 1)), others = Object.keys(M.slots).filter(k => +k !== id && W.sites[k].land === site.land && !(M.slots[k].by && M.slots[k].by.f)).length;
+  function fill(S, id, s) { const M = S.map, C = chron(S), W = C.W, site = W.sites[id], set = E.rule ? E.rule(S, id) : null, r = rng(mix(mix(M.run, 77001 + id), s.n * 2 + 1)), others = Object.keys(M.slots).filter(k => +k !== id && W.sites[k].land === site.land && !(M.slots[k].by && M.slots[k].by.f)).length;
     const T = hotAt(C, site.land, M.day)[0] || hardAt(C, site.land, M.day), not = l => l.filter(f => !s.was.includes(f) && FOES()[f]); let by = 0;
-    if (T && r() * 100 < SLOTS.trouble) { const l = not(KINDS[T.kind].people[site.kind] || []); if (l.length) by = { f: one(r, l), t: T.id }; }
+    if (set) { if (set.foe) { const l = not(landFoes(S, site)); if (l.length) by = { f: one(r, l) }; } else if (r() * 100 < set.folk) { const sub = one(r, SLOTS.folk), d = LAND().deal(W, Object.assign({}, site, { kind: 'service', sub }), E.landData()); if (d && (d.shops || []).length) by = { s: sub }; } }   // THE REALMS (added line): what holds in the whole land decides who comes (realms.js)
+    else if (T && r() * 100 < SLOTS.trouble) { const l = not(KINDS[T.kind].people[site.kind] || []); if (l.length) by = { f: one(r, l), t: T.id }; }
     else { const x = r() * 100, pFoe = Math.max(5, SLOTS.odds.foe - SLOTS.calmer * others), pFolk = Math.min(60, SLOTS.odds.folk + SLOTS.calmer / 2 * others);
       if (x < pFoe) { const l = not(landFoes(S, site)); if (l.length) by = { f: one(r, l) }; }
       else if (x < pFoe + pFolk) { const sub = one(r, SLOTS.folk), d = LAND().deal(W, Object.assign({}, site, { kind: 'service', sub }), E.landData()); if (d && (d.shops || []).length) by = { s: sub }; } }
@@ -347,12 +348,12 @@ function living(E) {
   function ground(S, r, i) { const M = S.map, W = E.base(S), s = r.to != null ? W.sites[r.to] : null, sl = slotsOf(M), fine = s && r.to !== M.at && !(M.ran || []).some((x, j) => j !== i && !x.x && x.at === r.to) && (M.done[r.to] ? sl[r.to] && sl[r.to].by === undefined : !sl[r.to]);
     const to = fine ? r.to : hideout(S, r.from, i, rng(mix(mix(M.run, 99001 + r.from), r.n + 1))); if (to == null) { r.x = 1; r.to = null; return; } r.to = to; r.at = to; r.n = (r.n || 0) + 1; if (M.done[to]) { sl[to].by = { f: r.f, r: i }; sl[to].at = M.day; delete sl[to].k; } }
   // days have passed, or you have arrived: the waits that are over are settled. Nothing comes to the site you stand on.
-  function tick(S) { const M = S && S.map; if (!M || M.run == null || M.at == null) return; for (const id in M.slots || {}) { const s = M.slots[id]; if (s.by === undefined && M.day >= s.d + s.w && +id !== M.at) fill(S, +id, s); }
+  function tick(S) { const M = S && S.map; if (!M || M.run == null || M.at == null) return; for (const id in M.slots || {}) { const s = M.slots[id]; if (s.by === undefined && M.day >= (E.due ? E.due(S, +id, s) : s.d + s.w) && +id !== M.at) fill(S, +id, s); }
     (M.ran || []).forEach((r, i) => { if (!r.x && r.at == null && r.to != null && M.day >= r.d + r.w) ground(S, r, i); }); }
   // A fight at a site is won. The site is emptied: the enemy never holds it again, and after a wait somebody else may. An enemy that broke goes to ground elsewhere.
   // Returns the words for the sheet of the won fight, or null where nothing is said.
   function ended(S, c, how) { const M = S && S.map; if (!M || !c || c.site == null || (how !== 'slain' && how !== 'broke') || !isSlot(c.role)) return null; if (c.living !== undefined) return c.living;
-    const W = E.base(S), id = c.site, site = W.sites[id], land = W.lands[site.land], after = ' After some days someone else may hold this site again.'; let words;
+    const W = E.base(S), id = c.site, site = W.sites[id], land = W.lands[site.land], after = (E.quiet && E.quiet(S, id)) ? ' ' + E.quiet(S, id) : ' After some days someone else may hold this site again.'; let words;   // THE REALMS: E.quiet, what holds in the whole land (realms.js)
     if (c.errand == null && (E.lawFoe(S) || E.oneFoe(land && land.kind))) words = 'This site stays empty for the rest of the run.';
     else { const sl = slotsOf(M), old = sl[id], foe = c.foe || null, n = (old ? old.n : 0) + 1, r = rng(mix(mix(M.run, 77001 + id), n * 2)), others = Object.keys(sl).filter(k => +k !== id && W.sites[k].land === site.land).length, plain = E.plain(S, site), ran = ranOf(M);
       sl[id] = { d: M.day, n, w: SLOTS.wait[0] + Math.floor(r() * (SLOTS.wait[1] - SLOTS.wait[0] + 1)) + SLOTS.slower * others, was: [...new Set((old ? old.was : []).concat(foe || [], plain && plain.foe ? plain.foe : []))] };
@@ -381,6 +382,7 @@ function living(E) {
   function retOf(S, id) { const M = S.map, s = (M.slots || {})[id]; if (!s) return { state: 'over', text: 'Cleared for good.', rule: null, n: null }; const by = s.k ? s.by : undefined;
     if (by === 0) return { state: 'over', text: 'Nobody has taken this site. It stays empty.', rule: SLOT_RULE, n: null };
     if (by && by.f && FOES()[by.f]) return { state: 'back', text: `Held again: ${by.r != null && M.ran[by.r] ? againName(M.ran[by.r]) : FOES()[by.f].name}.`, rule: SLOT_RULE, n: 0 };
+    const own = E.quiet && E.quiet(S, id); if (own) return { state: 'quiet', text: 'Empty. ' + own, rule: null, n: null };   // THE REALMS (added line)
     return { state: 'quiet', text: 'Empty. After some days someone else may hold this site.', rule: SLOT_RULE, n: null }; }
   // A later step turns a trouble: change = { len: { stage: days }, odds: { chance: +/- }, end: { chance: true | false } }. The stages and chances are named in part 1.
   function turnOne(S, id, change) { const M = S.map, was = turnedOf(M), old = was[id] || {}, now = {}; for (const k of ['len', 'odds', 'end', 'add', 'min']) if (old[k] || (change && change[k])) now[k] = Object.assign({}, old[k], change && change[k]); for (const k of ['stop', 'over']) { const x = change && change[k] != null ? change[k] : old[k]; if (x != null) now[k] = x; }

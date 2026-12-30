@@ -21908,6 +21908,150 @@
    }
   },
   {
+   "id": "place/empty-seat",
+   "class": "scene",
+   "group": "realms",
+   "name": "The seat is empty",
+   "facts": {
+    "line": "The benches are still warm. By tomorrow somebody will sit on them.",
+    "choices": [
+     "To a realm: A clerk will come, and then the tax.",
+     "To a realm: They pay at once, and do not ask why.",
+     "To its own folk: Six farmers and a widow. They have already started to argue.",
+     "To nobody: You take what is not nailed down, and leave the gate open."
+    ],
+    "standIn": "site/lord"
+   }
+  },
+  {
+   "id": "figure/wardens-sevar",
+   "class": "person",
+   "group": "realms",
+   "name": "Wardens of the Kingdom of Sevar",
+   "facts": {
+    "line": "A rope across the road, a table, and a man who writes slowly.",
+    "realm": "the Kingdom of Sevar",
+    "choices": [
+     "Pay the toll: He writes it down. He writes everything down.",
+     "Say your name: Somebody stands up, and somebody puts the pot back on.",
+     "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
+     "Cut the rope: He puts the pen away first. That takes him a moment."
+    ]
+   }
+  },
+  {
+   "id": "figure/wardens-valosse",
+   "class": "person",
+   "group": "realms",
+   "name": "Wardens of the League of Valosse",
+   "facts": {
+    "line": "They have a fire, a dog, and a list.",
+    "realm": "the League of Valosse",
+    "choices": [
+     "Pay the toll: He writes it down. He writes everything down.",
+     "Say your name: Somebody stands up, and somebody puts the pot back on.",
+     "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
+     "Cut the rope: He puts the pen away first. That takes him a moment."
+    ]
+   }
+  },
+  {
+   "id": "figure/wardens-varsk",
+   "class": "person",
+   "group": "realms",
+   "name": "Wardens of the Varsk March",
+   "facts": {
+    "line": "Four of them, and a goose that was somebody’s.",
+    "realm": "the Varsk March",
+    "choices": [
+     "Pay the toll: He writes it down. He writes everything down.",
+     "Say your name: Somebody stands up, and somebody puts the pot back on.",
+     "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
+     "Cut the rope: He puts the pen away first. That takes him a moment."
+    ]
+   }
+  },
+  {
+   "id": "figure/wardens-aldricmark",
+   "class": "person",
+   "group": "realms",
+   "name": "Wardens of the Realm of Aldricmark",
+   "facts": {
+    "line": "The rope is new. The table is somebody’s door.",
+    "realm": "the Realm of Aldricmark",
+    "choices": [
+     "Pay the toll: He writes it down. He writes everything down.",
+     "Say your name: Somebody stands up, and somebody puts the pot back on.",
+     "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
+     "Cut the rope: He puts the pen away first. That takes him a moment."
+    ]
+   }
+  },
+  {
+   "id": "figure/wardens-hendreth",
+   "class": "person",
+   "group": "realms",
+   "name": "Wardens of the Kingdom of Hendreth",
+   "facts": {
+    "line": "A rope across the road, a table, and a man who writes slowly.",
+    "realm": "the Kingdom of Hendreth",
+    "choices": [
+     "Pay the toll: He writes it down. He writes everything down.",
+     "Say your name: Somebody stands up, and somebody puts the pot back on.",
+     "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
+     "Cut the rope: He puts the pen away first. That takes him a moment."
+    ]
+   }
+  },
+  {
+   "id": "figure/wardens-thessane",
+   "class": "person",
+   "group": "realms",
+   "name": "Wardens of the See of Thessane",
+   "facts": {
+    "line": "They have a fire, a dog, and a list.",
+    "realm": "the See of Thessane",
+    "choices": [
+     "Pay the toll: He writes it down. He writes everything down.",
+     "Say your name: Somebody stands up, and somebody puts the pot back on.",
+     "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
+     "Cut the rope: He puts the pen away first. That takes him a moment."
+    ]
+   }
+  },
+  {
+   "id": "figure/wardens-barrow",
+   "class": "person",
+   "group": "realms",
+   "name": "Wardens of the Barrow Realm",
+   "facts": {
+    "line": "Four of them, and a goose that was somebody’s.",
+    "realm": "the Barrow Realm",
+    "choices": [
+     "Pay the toll: He writes it down. He writes everything down.",
+     "Say your name: Somebody stands up, and somebody puts the pot back on.",
+     "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
+     "Cut the rope: He puts the pen away first. That takes him a moment."
+    ]
+   }
+  },
+  {
+   "id": "figure/wardens-reaver",
+   "class": "person",
+   "group": "realms",
+   "name": "Wardens of the Reaver Coast",
+   "facts": {
+    "line": "The rope is new. The table is somebody’s door.",
+    "realm": "the Reaver Coast",
+    "choices": [
+     "Pay the toll: He writes it down. He writes everything down.",
+     "Say your name: Somebody stands up, and somebody puts the pot back on.",
+     "Ride with them: They have been told to clear a nest near here. They were hoping for a fifth.",
+     "Cut the rope: He puts the pen away first. That takes him a moment."
+    ]
+   }
+  },
+  {
    "id": "event/terms-from-the-one-who-ran",
    "class": "scene",
    "group": "events",

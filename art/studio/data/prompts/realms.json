@@ -1,0 +1,48 @@
+{
+  "_thread": "Step 6 of the living map: the empty seat of a beaten lord, and the wardens of the eight realms at their rope across the road. Each wardens picture shows one captain with his table and his list, and the cloth of his realm in its own muted colour: Sevar red, Valosse blue, the Varsk March green, Aldricmark ochre, Hendreth violet, Thessane grey-green, the Barrow Realm rust brown, the Reaver Coast plum.",
+  "place/empty-seat": {
+    "subject": "an empty high-backed wooden chair on a low stone dais in a lord's hall, a dark cloak slipped half off its arm, a pewter cup lying on its side on the step below, and long benches pushed back in a hurry on both sides of the floor",
+    "setting": "in a stone hall with tall narrow windows and a cold hearth, one of its great doors standing open on a grey courtyard",
+    "mood": "The benches are still warm. A long pale beam of daylight from the open door reaches the foot of the chair and stops there."
+  },
+  "figure/wardens-sevar": {
+    "subject": "a stout toll-captain of fifty with a clipped grey beard and small careful eyes, in a dented breastplate over a patched blood-red coat, one hand flat on an open list and the other holding a quill away from the paper",
+    "setting": "behind a trestle table at the side of a paved road, with a knotted rope drawn across the way and two tired spearmen dim behind him, under a yellow afternoon haze",
+    "mood": "He has not been paid since spring, and he counts everything twice. Low amber light on worn steel and old red cloth."
+  },
+  "figure/wardens-valosse": {
+    "subject": "a lean woman of forty with a narrow brown face and short dark hair under a flat blue cap, in a good blue wool coat and a steel collar, a small pair of brass scales in one hand and a purse on a cord at her neck",
+    "setting": "at a striped barrier pole beside a causeway, with grey salt water, a moored barge, and one crossbowman dim behind her under a bright hazy sky",
+    "mood": "Polite, exact, and never wrong by a penny. Clear cool harbour light from the left."
+  },
+  "figure/wardens-varsk": {
+    "subject": "a broad weathered man of forty-five with a frost-burned face and a pale plaited beard, in a heavy dark green wool cloak pinned over old mail, leaning on a long axe and holding out one mittened hand, palm up",
+    "setting": "beside a rope strung between two pine trunks across a snowy road, with a small fire and two hooded men dim behind him under a white winter sky",
+    "mood": "Half of his post has walked home, and he has not. Flat snow light, and a little orange from the fire."
+  },
+  "figure/wardens-aldricmark": {
+    "subject": "a young sergeant of twenty-three with a round freckled face and a broken nose, in a new kettle helmet and a stiff ochre tabard too large for him, holding a halberd upright with both hands and a rolled paper tucked in his belt",
+    "setting": "in front of a rope hung with rags across a farm road, with stubble fields and a thin line of smoke dim behind him under a gold autumn evening",
+    "mood": "He was given the tabard last week, and would like somebody to try him. Low gold light from the side."
+  },
+  "figure/wardens-hendreth": {
+    "subject": "a gaunt man of sixty with deep lines beside his mouth and a cloth tied over nose and chin, in a faded violet surcoat over black leather, a spade slung on his back next to a crossbow, and a wooden tally stick in his fingers",
+    "setting": "at a chain across a cart road, with a row of fresh earth mounds and a leafless elm dim behind him under a low lead-coloured sky",
+    "mood": "He keeps the road, and he digs beside it. Cold even light, and no shadow anywhere."
+  },
+  "figure/wardens-thessane": {
+    "subject": "a heavy clean-shaven man of thirty-five with a shaved crown and a soldier's thick neck, in a grey-green tabard over mail, a wooden alms box held in the crook of one arm and a studded mace hanging from his wrist by a strap",
+    "setting": "beside a stone wayside cross with a rope tied to it and drawn across a pilgrim road, with a white chapel dim behind him under a thin morning mist",
+    "mood": "It is a toll, and he calls it an offering. Pale morning light, soft on the stone and hard on the steel."
+  },
+  "figure/wardens-barrow": {
+    "subject": "a tall stiff household guard with a sunken grey face and closed lips, in an ancient bronze-studded coat and a rust-brown cloak hung with dry roots, a long spear in one hand and a dark iron key in the other",
+    "setting": "between two leaning standing stones on a sunken road, with low grass mounds dim behind him under a red winter dusk",
+    "mood": "He has stood here for a very long time, and he asks for the old coin. Dull red light from low behind the mounds."
+  },
+  "figure/wardens-reaver": {
+    "subject": "a wiry woman of thirty-five with a sunburned face, a notched ear, and salt-stiff red hair, in a plum-coloured shirt under a sealskin vest, an axe hooked over one shoulder and a dozen different finger rings threaded on a thong round her neck",
+    "setting": "beside a ship's rope pulled tight across a shingle track, with a beached longship and two men gutting fish dim behind her under a pale blue sky with torn white cloud",
+    "mood": "Last month it was robbery, and now there is a list. Bright windy light off the sea from the right."
+  }
+}

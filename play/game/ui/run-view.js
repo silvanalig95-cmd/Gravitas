@@ -354,7 +354,7 @@ function start(el, opts) {
       if (now) out.law.html = (lawFresh() ? '<div class="rv-lawnew">A different law holds here</div>' : '') + out.law.html + tallyHtml(now); return out; };
     landState = st => st.land && st.land.lordDown ? '<p class="rvm-state">The lord of this land is beaten.</p>' : '';
     strip = () => { const h = stripped(); if (!S || !S.map) return h; const W = R.world(S), s = W.sites[S.map.at], st = R.standing(S), L = st && st.land, P = L && D.places[L.kind], law = L && L.law && L.law.name ? L.law : null, Rm = s.realm >= 0 ? W.realms[s.realm] : null, d = describe(s), T = (root.MapView && root.MapView.TINT) || [];
-      const tint = Rm ? (T[Rm.tint & 7] || [150, 150, 150]).map(v => Math.round(v + (255 - v) * .14)).join(',') : '', fav = (d.realmRows || []).map(r => `${esc(r[0])} ${r[1]}`).join(' · '), up = t => String(t || '').replace(/^./, c => c.toUpperCase());
+      const tint = Rm ? (T[Rm.tint & 7] || [150, 150, 150]).map(v => Math.round(v + (255 - v) * .14)).join(',') : '', fav = (d.realmRows || []).filter(r => r[2] !== 'panel').map(r => `${esc(r[0])} ${r[1]}`).join(' · '), up = t => String(t || '').replace(/^./, c => c.toUpperCase());
       const land = L ? `<div class="sw-land"><span class="t-label">You stand in</span><b class="sw-name">${esc(up(L.name))}</b>${law ? `<span class="sw-law term${lawFresh() ? ' new' : ''}"${K.tip({ h: law.name, k: `The law of ${L.name}`, t: [law.text].concat(P && P.twist && !L.lordDown ? [P.twist] : []) })}>${K.icon('law-' + L.kind)}${esc(law.name)}</span>` : ''}</div>` : '';
       const realm = `<div class="sw-realm"><span class="t-label">Realm</span>${Rm ? `<b class="sw-name"><i class="chip" style="background:rgb(${tint})"></i><span class="term"${d.realmTip || K.tip({ h: up(Rm.name), k: 'Realm', t: Rm.ruler ? `${up(Rm.ruler)} holds this realm.` : 'A realm.' })}>${esc(up(d.realm || Rm.name))}</span></b><span class="sw-ruler"><i>${esc(Rm.ruler || '')}</i>${fav ? `<em>${fav}</em>` : ''}</span>` : '<b class="sw-name"><i class="chip none"></i>No lord’s land</b><span class="sw-ruler"><i>No realm holds this ground.</i></span>'}</div>`;
       return h.replace(/<div class="slaw">[\s\S]*?<\/div>(?=\s*<div class="sbtn">)/, '').replace('<div class="sbtn">', () => `<div class="swhere${roomy() ? '' : ' stack'}">${land}${realm}</div><div class="sbtn">`); };
@@ -848,6 +848,25 @@ function start(el, opts) {
   }
   // ==================================================================================================================================================
   // end of THE WAYS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE REALMS (added block). A land at peace, the empty seat, and what realms do (play/game/realms.js; design/world/living/REALMS.md). What they look like is in ui/realms-view.js.
+  // Laid over townSheet(), modal(), strip(), describe(), showMap() and act(), whose own lines stay as they are. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.RealmsView && root.DeedsView && R.seatView) { const DVW = root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }), RL = root.RealmsView.make({ R, S: () => S, esc, plural, sheet, placePic, outTiles: o => outTiles(o), deeds: DVW }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? RL.town(M, town0(M)) : town0(M); }
+    { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'seat') return RL.seat(M); if (M.kind === 'post') return RL.post(M); const h = modal0(); return h && (M.peace || M.seat || M.toward) ? RL.band(M, h) : h; }; }
+    { const strip0 = strip; strip = () => here() ? RL.strip(strip0()) : strip0(); }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? RL.describe(s, out) : out; }; }
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.realmsInk) { const ink0 = mapView.ink, legend0 = mapView.legendMore; mapView.realmsInk = true; mapView.ink = env => { ink0(env); RL.ink(env); }; mapView.legendMore = () => (legend0 ? legend0() : '') + RL.legend(); mapView.landMark = id => RL.landMark(id); mapView.refresh(); } }; }
+    { const act0 = act, does = { seat: a => R.seatDo(S, a), post: a => R.postDo(S, a), fine: () => R.payFine(S) };
+      act = d => { const [k, a] = String(d).split(':'), f = does[k]; if (!f || !S || !S.map) return act0(d); K.tip.hide(); if (!f(a)) return; ui.said = null; if (!S.modal && (S.note || []).length) sayNote(''); heard(); settle(); }; }
+    // Escape turns back from wardens. From an empty seat nobody turns away: to leave it is one of the answers
+    root.addEventListener('keydown', e => { if (e.key !== 'Escape' || e.repeat || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || !S.modal || S.modal.kind !== 'post') return; e.stopImmediatePropagation(); e.preventDefault(); act('next'); }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE REALMS
   // ==================================================================================================================================================
   // ==================================================================================================================================================
   // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.

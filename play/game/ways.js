@@ -222,7 +222,7 @@ function attach(E, api) {   // api: the run's own list of functions, as it stand
   const past = S => kept(S).o.map(o => ({ id: o[0], day: o[1], how: o[2], site: o[3], c: o[4], name: (HU(o[0]) || {}).name, by: (HU(o[0]) || {}).by, icon: (HU(o[0]) || {}).icon }));
 
   return { ways, daysOf, travel, meet, advance, next, openFight, termsFor, fightOver, breakErrand, camp,
-    api: Object.assign(wrapped, { waysHook: null, manners, manner, setManner, hunter, huntOpen, huntDo, huntAnswers: answers, huntPast: past, huntEnd: (id, how) => ENDS[how] ? ENDS[how](HU(id)) : null, ground, leads, leadSheet, leadOpen, leadDo, leadsHere: S => leadsHere(S).map(l => l.i), leadSays: saysOf, waysTaken, waysOf: kept, waysCause: cause, waysAfter: after, waysPlan: (S, id) => plan(S, LD(id), rng(seedOf(S, 1))), sores }) };
+    api: Object.assign(wrapped, { waysHook: null, manners, manner, setManner, hunter, huntOpen, huntDo, huntAnswers: answers, huntPast: past, huntEnd: (id, how) => ENDS[how] ? ENDS[how](HU(id)) : null, ground, leads, leadSheet, leadOpen, leadDo, leadsHere: S => leadsHere(S).map(l => l.i), leadSays: saysOf, waysTaken, waysOf: kept, waysCause: cause, waysCalled: (S, c) => { const h = on(S) ? kept(S).h : null; if (!h || h.c !== c) return false; over(S, 'called', true); return true; }, waysAfter: after, waysPlan: (S, id) => plan(S, LD(id), rng(seedOf(S, 1))), sores }) };
 }
 
 const api = { attach };

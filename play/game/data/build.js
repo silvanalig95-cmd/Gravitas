@@ -54,6 +54,8 @@ const HAND = { deeds: require('./deeds.js') }, HC = require('../../../design/car
 // ---- end of THE HAND ----
 // THE ROAD (added line): the people on the road and the rivals (data/wanderers.js); what they name is checked below
 const ROAD = { wanderers: require('./wanderers.js') };
+// THE REALMS (added line): a land at peace, the empty seat, and what realms do (data/realms.js). It names no card and no enemy: who stands at a post are the people of the realm
+const CROWNS = { realms: require('./realms.js') };
 // THE WAYS (added block): how you travel, who is after you, and the leads (data/ways.js, data/leads.js). What the end of a lead gives is gear and traits like any other
 const WAYS = { ways: require('./ways.js'), leads: require('./leads.js') };
 for (const g of WAYS.leads.GEAR) gear[g.id] = g; for (const t of WAYS.leads.TRAITS) traits[t.id] = t;
@@ -166,6 +168,7 @@ const VO = require('../../../design/cards/voices.js');
 // ---- write ----
 const data = { made: null, heroes, schools, cards, foes, places, events, terms, gear, followers, traits, services, prices: SH.PRICES, keywords, glossary };
 data.voices = { pools: VO.POOLS, heroes: Object.fromEntries(HEROES.map(h => [h, VO.HEROES[h] || {}])) };   // given to the fight rules by install()
+Object.assign(data, CROWNS);   // THE REALMS (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, WAYS);   // THE WAYS (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, ROAD);   // THE ROAD (added line): handed to the run by the lines added after game.js is written
 Object.assign(data, HAND);   // THE HAND (added line): handed to the run by the lines added after game.js is written
@@ -178,6 +181,7 @@ fs.appendFileSync(path.join(__dirname, 'game.js'), `// The keepers, the days of 
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// The deeds, the loads and the ties (build.js, the block THE HAND): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ deeds: DATA.deeds }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE HAND (added line)
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// The people on the road and the rivals (build.js, the block THE ROAD): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ wanderers: DATA.wanderers }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE ROAD (added line)
 fs.appendFileSync(path.join(__dirname, 'game.js'), `// How you travel, who is after you, and the leads (build.js, the block THE WAYS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ ways: DATA.ways, leads: DATA.leads }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE ROAD (added line)
+fs.appendFileSync(path.join(__dirname, 'game.js'), `// A land at peace, the empty seat, and what realms do (build.js, the block THE REALMS): installed after the rest.\n(function (root) { const G = typeof module !== 'undefined' && module.exports ? module.exports : root.GameData, install = G.install;\n  G.install = function (Fight, Run) { const DATA = install(Fight, Run); Run.use({ realms: DATA.realms }); return DATA; }; })(typeof self !== 'undefined' ? self : this);\n`);   // THE REALMS (added line)
 fs.writeFileSync(path.join(__dirname, 'index.js'), `// The game's data, installed into the rules. For node: the checks and the simulator.\n'use strict';\nconst data = require('./game.js').install(require('../fight.js'), require('../run.js'));\nmodule.exports = { data, heroes: Object.keys(data.heroes) };\n`);
 const count = (f) => Object.values(cards).filter(f).length;
 console.log(`game.js (${Math.round(js.length / 1024)} KB): ${HEROES.length} starting characters, ${SCHOOLS.length} schools (${SCHOOLS.join(', ')})`);

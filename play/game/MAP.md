@@ -466,7 +466,7 @@ without one gets it in `Run.tidy(S)`. **What is new in the game and may be learn
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
 version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
-has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”. The rules own knowledge; the painter only draws what it is told.
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”; `realms` under “A land at peace”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -601,6 +601,32 @@ same place walks like any rival; whoever comes late can take it back from them. 
 
 **What the run keeps:** `S.map.ways`, made when first needed (the fields are named at the head of `ways.js`), about half a kB, at most a little over 1 kB. A save without it loads with none, and the
 save version stays 5. The Gauntlet has none of it, and no pool deals a pursuer as an enemy.
+
+## A land at peace, the empty seat, and what realms do (realms.js, data/realms.js, ui/realms-view.js)
+
+Step 6 of `design/world/living/LIVING.md` (section 11, systems A and D). Every number, the reasons, and what was measured: `design/world/living/REALMS.md`. Added by one marked block at the
+end of `run.js` (THE REALMS, between THE WAYS and THE LEDGER), which lays `realms.js` over `pass`, `travel`, `meet`, `next`, `openFight`, `termsFor`, `fightOver`, `breakErrand`, `nightRisk`,
+`returnOf`, `levelOf`, and `campPlan` (and `nightly` asks `Run.nightHeal`), and over `deal`, `up`, `price`, `priceWhy`, `tell`, `rowOf`, and `journal` of the living land.
+
+**Who holds a land.** `Run.landHolder(S, land, day)` is the truth: the realm of the map, then in the order of the days what wars (`TROUBLES.heldAt`), realms, and you have changed; −1 is nobody.
+The map, the fights, tolls, and Favour go by what you know: `known()` writes the change into `S.map.lay.lands`, as a war does, on the day you stand there or are told. The borders are drawn from that.
+
+**Peace.** `Run.landPeace(S, land)` gives what the page shows: `{ n, need, lord, camps, of, peace, broken, given, rule, ruleName, lines, peaceLines, then, acts, wild }`. It takes its lord (2) and `of` = 3 camps (1 each). A camp counts once you emptied it (not a rival, `S.map.road.m`), until
+you know that somebody holds it again. `Run.landForce(S, land)` gives what holds there: `{ peace, a, pct, safe, half, camp, pays, cut, heal, night }`. Peace is reached in `fightOver` or by an answer over the
+seat, holds for the run, and rests while a trouble makes the land harder.
+
+**The empty seat.** `siteStep` asks `Run.seatAsk(S)` when a lord has fallen. The sheet `seat` cannot be closed: `Run.seatView(S)`, `Run.seatAnswers(S, land)` (`{ id, now, from, all, then, moves, favour, coin }`),
+`Run.seatDo(S, 'crown' | 'rival' | 'folk' | 'none')`. To hold a land yourself (holdings) would be a fifth `id` in `SEAT` and `RULES`, and a branch in `force`, `rule`, and `due`.
+
+**What a realm does** is worked out from the seed, the day, and its strength on that day (`Run.realmStrength(S, realm, day)`), never from where you are: `Run.realmsNow(S, land)` for bounties and
+wardens, `Run.realmsLeaves(S)` for borders given up. Nothing of it is kept until you are told or see it (`learn`). `Run.realmActs(S)` lists what you know of. Wardens are met on the
+sheet `post`: `Run.postView(S)`, `Run.postAnswers(S)`, `Run.postDo(S, 'pay' | 'known' | 'ride' | 'fight' | 'back')`. Their site is no camp: to break them counts nothing for peace.
+
+**A price on you.** `moveFavour` tells `Run.realmsFavour` when your Favour falls. At −2 the deed is kept, and in the lands of that realm somebody comes for it through `Run.waysCause(S, 'price', …)`: one
+at a time, like every pursuer. `Run.realmFine(S)` and `Run.payFine(S)` in its towns.
+
+**What the run keeps:** `S.map.realms`, made when first needed (the fields are named at the head of `realms.js`), 0.2 kB on average, under 1 kB at most. A save without it loads with none, and the save version stays 5.
+The Gauntlet has none of it.
 
 ## Keepers, the week, a town's day, strangers (keepers.js)
 

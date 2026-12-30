@@ -88,6 +88,8 @@ const CAUSES = {
   hoard: { p: 1, icon: 'coin', text: 'You took {did}, on day {day}.' },
   sold: { p: 1, icon: 's-foul', text: 'You sold {did}, on day {day}.' },
   grave: { p: 1, icon: 'burden', text: 'You opened {did}, on day {day}.' },
+  price: { p: 1, as: 'foul', icon: 'r-price', text: 'There is a price on you in {realm}, and somebody took it up on day {day}. On the paper stands {did}.' },   // THE REALMS (added line): your Favour with a realm is −2 or less (realms.js)
+  post: { p: .5, as: 'foul', icon: 'r-post', text: 'You {did} {at}, on day {day}.' },   // THE REALMS (added line)
 };
 // enemies nobody comes for: beasts, the dead, and what never was a person
 const UNMOURNED = ['the-pack', 'hart', 'weirthing', 'icebell', 'knocker', 'stonebull', 'boar', 'crows', 'lampreys', 'ratking', 'wychelm', 'fenlights', 'famine', 'palerider', 'mirror', 'weepingsaint', 'mute', 'choirbelow', 'yearking'];
