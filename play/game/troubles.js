@@ -261,10 +261,10 @@ function living(E) {
     E.learn(S, id, 3); see(S);
     if (lost) { const T = lost.T, sack = lost.how === 'sack'; bump(S, 'lost');
       E.push(S, { kind: 'result', title: sack ? `${name} lies in ruins` : `${name} stands empty`, living: { lost: lost.how, t: T.id }, out: [],
-        text: `${sack ? `${name} fell on day ${lost.day} and was sacked` : `${T.kind === 'fever' ? 'The fever' : 'Hunger'} emptied ${name} on day ${lost.day}`}. Nobody is left: no services, no board, no tidings. It stays so for the rest of the run. You may make camp here.` }); return true; }
+        text: `${sack ? `${name} fell on day ${lost.day} and was sacked` : `${T.kind === 'fever' ? 'The fever' : 'Hunger'} emptied ${name} on day ${lost.day}`}. Nobody is left: no services, no tidings. It stays so for the rest of the run. You may make camp here.` }); return true; }
     const T = shut.T, n = T.ev.reduce((best, e, i) => e.day <= M.day && (e.p === id || T.kind === 'harvest') && ['siege', 'cordon', 'hunger'].includes(e.what) ? i : best, lastEvent(T, M.day)); bump(S, 'shut'); b.left = true;   // the door is left shut: the town is as it was, and you may come back
     E.push(S, { kind: 'result', title: small ? `${name} has shut its doors` : `The gate of ${name} is shut`, living: { shut: T.kind, t: T.id }, out: [],
-      text: `${lineOf(C, T, n)} Nobody goes in: no services, no board, no tidings. ${nextOf(C, T, n, M.day, turnedOf(M)[T.id])} You may come back when it is open.` }); return true; }
+      text: `${lineOf(C, T, n)} Nobody goes in: no services, no tidings. ${nextOf(C, T, n, M.day, turnedOf(M)[T.id])} You may come back when it is open.` }); return true; }
 
   // ---- tidings ----
   const tellerOf = s => !s ? null : s.kind === 'town' ? (TUNE.hear[s.sub] ? s.sub : 'village') : s.kind === 'service' && s.sub === 'rest' && !s.settled ? 'inn' : null;
@@ -309,7 +309,7 @@ function living(E) {
   function gateNews(S, id) { const M = S && S.map; if (!M || M.run == null) return null; const C = chron(S), W = C.W, s = W.sites[id], H = heardOf(M); if (!s || s.kind !== 'town') return null; const here = W.sites[M.at].land === s.land;
     for (const k in H) { const h = H[k], T = C.byId.get(+k); if (!T || h[0] < 2) continue; const d = here ? M.day : T.ev[h[1]].day, lost = T.lost.find(x => x[0] === id && x[1] <= d);
       if (lost) return { state: lost[2] === 'sack' ? 'ruin' : 'empty', text: lost[2] === 'sack' ? 'Sacked. It lies in ruins for the rest of the run.' : 'Empty. Nobody is left here for the rest of the run.' };
-      if (T.shut.some(x => x[0] === id && x[1] <= d && d < x[2]) && (here || M.day - d <= TUNE.stale)) return { state: 'shut', text: here ? 'Its gate is shut. No services, no board.' : `Its gate was shut when you last had word, ${plural(M.day - d, 'day')} ago.` }; }
+      if (T.shut.some(x => x[0] === id && x[1] <= d && d < x[2]) && (here || M.day - d <= TUNE.stale)) return { state: 'shut', text: here ? 'Its gate is shut. No services.' : `Its gate was shut when you last had word, ${plural(M.day - d, 'day')} ago.` }; }
     return null; }
   // The ink on the map: one mark for each trouble known by report or by sight, as it was last known.
   //   [{ id, kind, hue, icon, label, sub, at (the site the label stands at), rings: [{ site, as: 'siege' | 'shut' | 'fever' | 'dearth' | 'fair' | 'ruin' | 'taken' }], road: [sites] | null, lands: [land], faded }]

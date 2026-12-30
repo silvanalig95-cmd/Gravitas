@@ -7,6 +7,7 @@
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const { data } = require('./data/index.js'), X = require('./fight.js'), R = require('./run.js'), T = require('./troubles.js'), Sim = require('./sim.js'), H = require('./data/deeds.js'), Land = require('./land.js');
 Sim.onMap();
+R.ERRANDS.boards = R.ERRANDS.days = true;   // the board of a town and the last day of a promise are switched off in the game (run.js). Here they stand, because promises are taken from boards
 let n = 0; const ok = (c, m) => { assert(c, m); n++; }, eq = (a, b, m) => { assert.deepStrictEqual(a, b, m); n++; }, part = t => console.log('ok   ' + t);
 const L = R.Troubles, save = S => R.tidy(JSON.parse(JSON.stringify(S))), has = (S, id) => S.me.deck.filter(c => c.id === id).length, D = id => H.DEEDS.find(d => d.id === id), last = l => l[l.length - 1];
 const quiet = S => { S.fight = null; S.ctx = null; S.modal = null; S.queue = []; S.pending = null; S.map.busy = null; return S; };

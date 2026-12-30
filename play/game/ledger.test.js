@@ -6,7 +6,7 @@
 'use strict';
 const assert = require('assert'), path = require('path');
 const { data } = require('./data/index.js'), X = require('./fight.js'), R = require('./run.js'), T = require('./troubles.js'), Sim = require('./sim.js'), LD = require('./data/ledger.js'), G = require('./gauntlet.js');
-Sim.onMap(); Sim.seek(true);
+Sim.onMap(); Sim.seek(true); R.ERRANDS.boards = R.ERRANDS.days = true;   // the board of a town and the last day of a promise are switched off in the game (run.js). Here they stand, because promises are taken from boards
 let n = 0; const ok = (c, m) => { assert(c, m); n++; }, eq = (a, b, m) => { assert.deepStrictEqual(a, b, m); n++; }, part = t => console.log('ok   ' + t);
 const B = R.ledger, L = R.Troubles, save = S => R.tidy(JSON.parse(JSON.stringify(S))), old = S => { const o = JSON.parse(JSON.stringify(S)); delete o.map.log; return o; };
 const heroes = Object.keys(R.D.heroes), walk = (v, f, k) => { if (typeof v === 'string') f(v, k); else if (Array.isArray(v)) v.forEach(x => walk(x, f, k)); else if (v && typeof v === 'object') for (const q in v) walk(v[q], f, q); };

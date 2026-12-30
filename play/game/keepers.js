@@ -105,8 +105,8 @@ function attach(E) {
     const n = Math.floor(r() * ks.length), X = E.reckon(S, site); ks = ks.slice(n).concat(ks.slice(0, n));
     for (const k of ks) { const o = E.dealOffer(S, site, k, r, X, []); if (o) return Object.assign(o, { id: `${site}.${p}.k${j}`, coin: 0, tier: null }); } return null; }
   const promised = o => (o.fx || []).some(e => e[0] === 'errand' && e[1] === 'take');
-  // what is promised, in a line under the offer's text: where to, and in how many days
-  const promiseLine = (S, o) => { const e = (o.fx || []).find(e => e[0] === 'errand' && e[1] === 'take'), v = e && E.errandView ? E.errandView(S, e[2]) : null; return v ? `\n> ${v.line} You have ${v.left} ${v.left === 1 ? 'day' : 'days'}.` : ''; };
+  // what is promised, in a line under the offer's text: where to
+  const promiseLine = (S, o) => { const e = (o.fx || []).find(e => e[0] === 'errand' && e[1] === 'take'), v = e && E.errandView ? E.errandView(S, e[2]) : null; return v ? `\n> ${v.line}${v.left == null ? '' : ` You have ${v.left} ${v.left === 1 ? 'day' : 'days'}.`}` : ''; };
   const withErrand = (S, o, e) => Object.assign(o, { fx: [['errand', 'take', e]].concat(o.fx || []) });
 
   // ---- the menu of a keeper, dealt: wares and people for hire by the run's own dice, as every service deals them ----

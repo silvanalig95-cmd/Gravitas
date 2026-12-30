@@ -288,7 +288,19 @@ at a site of its own role.
 
 ## Errands and favour (run.js: ERRANDS, FAVOUR)
 
-A town has a **board** with 2, 3, or 4 errands (village, town, city), dealt anew after every 3 won fights (`ERRANDS.anew`), wherever they were won. The board says how many
+**Towns have no board** (since 30 December). What drives a run is its Ordeal (`ordeal.js`); a town is for healing, buying, and what people tell. Two switches in `ERRANDS` say so:
+`boards: false` (no board in any town, and nothing a town says speaks of one) and `days: false` (a promise has no last day: it is never late, and only you can break it). What stays:
+
+- **A promise as a price.** A few keepers, strangers, and people on the road ask one of you. It is an errand of the four kinds below, lies in the deck as A Promise, is kept at its place, and is
+  broken when you give it up, lose or yield the hunt, or keep what you found. `errandView().last` and `.left` are null, and the map's flag reads "A promise".
+- **Favour from fights.** Every `FAVOUR.wins` (4) fights won in the lands of a realm raise your Favour there by 1. Fights against its own people do not count, and neither do fights in camp or
+  ones you did not win. `S.map.cleared` holds the count per realm; the count still missing stands in the hover of Favour. It rises by a kept promise as before.
+- **`named`** (kit of followers and gear): coin when your Favour with a realm rises, by whatever cause (Courier's Satchel, The Gleeman). It took the place of `errand` and `slack`.
+- The League's new ruler (THE DEATHS) pays 4 coin more for each fight won on its land (`deathsPays`), where he paid more for errands.
+
+All that follows on boards and last days describes the machinery behind the two switches. The tests that hold it (`run`, `ledger`, `deeds`, `wanderers`, `work`, `deaths`) turn them on for themselves.
+
+A town had a **board** with 2, 3, or 4 errands (village, town, city), dealt anew after every 3 won fights (`ERRANDS.anew`), wherever they were won. The board says how many
 are still to win. It has dice of its own, so the same run, town, and period give the same board. An errand taken is a **promise**: the card A Promise (a Burden) lies in the deck until it is kept or broken. You
 hold at most 3.
 
@@ -332,7 +344,7 @@ inn after every fight gains nothing. One thing alone goes by days: who takes a s
 
 | Kind of site | What a return finds |
 | --- | --- |
-| Town, city, village | Open for good. What was taken or bought stays so. A new board and new offers in every service after 3 won fights (`ERRANDS.anew`, the board's own period). What the town knows is told once. |
+| Town, city, village | Open for good. What was taken or bought stays so. New offers in every service after 3 won fights (`ERRANDS.anew`). What the town knows is told once. |
 | Healer, place to rest | An offer that restores Health is taken once, and says "Taken. Back after you win N more fights." It is back with the new offers. |
 | Trader, smith, trainer, shrine | A ware is bought once ("Bought."). New wares or offers after 3 won fights. |
 | A service standing alone | The same as a service in a town. |
@@ -350,7 +362,7 @@ period deals them anew). `busy.news` names what is new on this visit. What becom
 `Run.returnOf(S, site)` gives `{ state, text, rule, n }` for a site dealt with, `null` otherwise. `state`: `over` (nothing more happens
 there), `open` (a town or service, as it was left), `new` (new offers or a new board wait), `quiet` (emptied: someone else may take it,
 or has and the player has not heard of it), `back` (held again, and the player knows by whom). `text` is the one line a screen shows
-("New errands and offers after you win 3 more fights.", "Empty. After some days someone else may hold this site.",
+("New offers after you win 3 more fights.", "Empty. After some days someone else may hold this site.",
 "Held again: The Starved Deserter.", "Nobody has taken this site. It stays empty."); `rule` explains it on hover. `Run.returnHere(S, key?)` is the same for the town, or the one service, the player stands in. The result of a fight
 won at a site says in one line what becomes of the site, and where the enemy ran if it got away (`ret`).
 
@@ -379,7 +391,7 @@ town, a land, or a pair of realms is left alone for 40 days after its trouble en
 - **One grade harder** is the step of the land's grade (Quiet to Dangerous: 2 levels; Dangerous to Deadly: 2 levels; a Deadly land stays
   as it is), and a fight there pays as the harder grade. A land is never more than one grade harder: where the worst stages of two
   troubles would meet in one land, the earlier trouble has it. `Run.levelOf` names the step among the parts of an enemy's level.
-- **A shut town** is met at its gate: no services, no board, no tidings, and the town is not dealt with, so the player may come back.
+- **A shut town** is met at its gate: no services, no tidings, and the town is not dealt with, so the player may come back.
   **A town in ruins or a village left empty** is dealt with for good, and a camp may be made there. Cities never fall, and an inn or a
   healer that stands alone is never touched.
 - **Rolled, not laid down whole.** The order of the stages is fixed and shown. How long a stage lasts is a span, and how the last stage

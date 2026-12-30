@@ -105,7 +105,7 @@ function attach(E, api) {
   const many = id => { const F = FOE(id) || {}; return !!(F.plural || F.band); }, name = id => (FOE(id) || { name: 'The enemy' }).name, low = t => String(t || '').replace(/^(The|A|An) /, m => m.toLowerCase()), wardens = (S, x) => `Wardens of ${short(S, x.r)}`, lower = t => t[0].toLowerCase() + t.slice(1), dies1 = r => RULER(r).dies || 'dies', may = r => RULER(r).dies ? 'may lose all but one' : 'may die', own = (r, k, t) => (RULER(r).risk || {})[k] || t;
   function howRuler(S, r) { const x = kept(S).r[r], R = RULER(r), W = base(S); return fill((R.by || {})[x.c] || H().BY[x.c], { N: R.who, c: at(S, W.realms[r].capital), p: x.c === 'war' ? at(S, x.s) : '', l: x.c === 'land' ? W.lands[x.s].name : '' }); }
   function howLord(S, l) { const x = kept(S).l[l], W = base(S), o = H().ROWS.how, X = x.c === 'war' ? chron(S).byId.get(x.b) : null, pl = many(x.w); return fill(o[x.c + (pl && o[x.c + 'Many'] ? 'Many' : '')], { F: name(x.w), f: low(name(x.w)), s: at(S, W.lands[l].seat), t: X ? low(T.titleOf(chron(S), X)) : '', V: x.c === 'rival' && api.roadName ? api.roadName(x.b) : 'Somebody' }); }
-  const nums = () => { const t = TU(), P = D.realms ? D.realms.TUNE.peace : { need: 5, lord: 2 }; return { errand: t.errand, camps: P.need - P.lord - t.camps, was: P.need - P.lord, less: t.camps, fav: t.pardon.favour, price: t.pardon.price, times: t.bounties }; };
+  const nums = () => { const t = TU(), P = D.realms ? D.realms.TUNE.peace : { need: 5, lord: 2 }; return { pays: t.pays, camps: P.need - P.lord - t.camps, was: P.need - P.lord, less: t.camps, fav: t.pardon.favour, price: t.pardon.price, times: t.bounties }; };
   // the rule that holds once somebody has followed: { key, name, icon, hue, lines, brief }
   function ruleOf(S, r) { const R = RULER(r), x = kept(S).r[r]; if (!R || !x) return null; const q = R.rule, o = Object.assign({ R: short(S, r) }, nums()); return { key: q.key, name: q.name, icon: q.icon, hue: q.hue, lines: q.lines.map(t => fill(t, o)).concat(R.also && x.n !== 'other' ? [R.also] : []), brief: fill(q.brief, o) }; }
   // what is known of the ruler of a realm: null while the one of the beginning rules, as far as you know. { realm, was, day, how, until (nobody rules before that day), gap, now: who follows, rule }
@@ -146,8 +146,8 @@ function attach(E, api) {
   const odds = (S, r, d, o) => { if (!on(S)) return o; if (r === 2 && rules(S, 2, d)) return Object.assign({}, o, { post: 0 }); if (r === 7 && rules(S, 7, d)) { const b = Math.min(95, o.bounty * TU().bounties); return Object.assign({}, o, { bounty: b, post: Math.min(o.post, 100 - b) }); } return o; };
   const camps = (S, l) => on(S) && ruled(S, 3) && world(S).lands[l].realm === 3 ? TU().camps : 0;   // realms.js: camps fewer until a land is at peace
   const lordGone = (S, l) => on(S) && knows(S, 'l' + l);   // realms.js: for the peace of a land a dead lord counts as beaten
-  // run.js: the errands on a board of the League pay more, each of them once
-  function board(S, s, B) { if (!on(S) || !B || !B.offers || s.realm !== 1 || !ruled(S, 1)) return; for (const o of B.offers) if (!o.j && o.coin) { o.coin += TU().errand; o.j = 1; } }
+  // run.js: a fight won on the League's land pays more
+  const pays = S => on(S) && S.map.at != null && (world(S).sites[S.map.at] || {}).realm === 1 && ruled(S, 1) ? TU().pays : 0;
   // a town of the See sells a pardon: { price, name, now, to, falls: [[realm, n]], off }
   function pardon(S) { const X = S && S.modal; if (!on(S) || !X || X.kind !== 'town' || X.site !== S.map.at || world(S).sites[S.map.at].realm !== 5 || !ruled(S, 5)) return null; const t = TU().pardon, P = H().PARDON, l = E.favourKept(S, world(S).realms[5]), me = l[0], twice = kept(S).b === S.map.moves; return { price: t.price, realm: 5, full: !me.n && !twice, name: full(S, 5), title: P.name, label: P.label, verb: P.verb, line: P.line[mix(S.map.run, S.map.at) % P.line.length], now: me.now - me.n, to: me.now, falls: l.slice(1).filter(x => x.n).map(x => ({ realm: x.realm, name: full(S, x.realm), n: x.n, now: x.now })), off: twice ? P.once : !me.n ? P.full : S.me.coin < t.price ? `Costs ${t.price} coin.` : null }; }
   function buyPardon(S) { const V = pardon(S); if (!V || V.off) return false; const X = S.modal, out = []; keep(S).b = S.map.moves; E.apply(S, [['coin', -V.price]], out); E.moveFavour(S, 5, TU().pardon.favour, out); tell(S, ['bought']); note('pardon'); S.note = out; S.modal = X; return true; }
@@ -202,7 +202,7 @@ function attach(E, api) {
   const taken = S => { const l = on(S) && S.map.deaths ? S.map.deaths.n : []; if (l.length) S.map.deaths.n = []; return l; };
 
   return { travel, meet, fightOver, returnOf,
-    api: { deathsHook: null, deathsReady: ready, deathsSettle: settle, deathsRival: rival, deathsParts: parts, deathsOdds: odds, deathsCamps: camps, deathsLord: lordGone, deathsNoPrice: noPrice, favourStruck: struck, deathsBoard: board, deathsMoves: moves, deathsLand: landWords, pardon, buyPardon, levelOf, lordsKnown, landPeace,
+    api: { deathsHook: null, deathsReady: ready, deathsSettle: settle, deathsRival: rival, deathsParts: parts, deathsOdds: odds, deathsCamps: camps, deathsLord: lordGone, deathsNoPrice: noPrice, favourStruck: struck, deathsPays: pays, deathsMoves: moves, deathsLand: landWords, pardon, buyPardon, levelOf, lordsKnown, landPeace,
       quarrelOver, rulerNow: rulerOf, lordDead: lordOf, deathMarks: marks, deathRule: ruleOf, deathsTaken: taken, deathsSay: sayOf, deathsAhead: ahead, deathsOf: kept, deathRisks: risks, deathsSee: see } };
 }
 

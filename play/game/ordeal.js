@@ -235,7 +235,7 @@ function attach(E, api) {
     if (how === 'yield') befalls(S, 'yield', out); else if (won) befalls(S, 'win', out); { const n = renown(S) - was; if (n > 0) befalls(S, 'renown', out, n); }
     if (q && !S.over) { const fx = how === 'yield' ? q.yield : q.win; run(S, fx, out, null, {}); if (nowOf(S) === N && N) { if (q.over && how !== 'yield') go(S, q.over); else if (q.to && N.s === q.step && (how !== 'yield' || q.yield)) go(S, q.to); } }
     if (N && nowOf(S) === N && won) N.ev = 'fight'; after(S); return ok; }
-  function sight(S, id) { const o = E.sight(S, id), m = on(S) && O(S).map[id]; if (o && m && m[0] !== 'fed') o.gate = { state: m[0] === 'gone' ? 'empty' : 'shut', text: m[0] === 'gone' ? 'Abandoned. No services, no board.' : 'Shut to you for the rest of the run.' }; return o; }
+  function sight(S, id) { const o = E.sight(S, id), m = on(S) && O(S).map[id]; if (o && m && m[0] !== 'fed') o.gate = { state: m[0] === 'gone' ? 'empty' : 'shut', text: m[0] === 'gone' ? 'Abandoned. No services.' : 'Shut to you for the rest of the run.' }; return o; }
   if (L) { const gone0 = L.gone, closed0 = L.closed; L.gone = S => gone0(S) || !!(on(S) && (O(S).map[S.map.at] || [])[0] === 'gone'); L.closed = (S, id) => closed0(S, id) || !!(on(S) && O(S).map[id] && O(S).map[id][0] !== 'fed'); }
 
   const attached = { ordealOn, ordealNow, ordealDo, ordealOff, ordealHolds, ordealHook: null, ordealFx: Object.fromEntries(Object.keys(FX).map(k => [k, 1])),

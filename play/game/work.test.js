@@ -6,6 +6,7 @@
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const { data, heroes } = require('./data/index.js'), X = require('./fight.js'), R = require('./run.js'), Sim = require('./sim.js'), Q = require('./data/work.js'), U = Q.TUNE, G = data.glossary;
 Sim.onMap();
+R.ERRANDS.boards = R.ERRANDS.days = true;   // the board of a town and the last day of a promise are switched off in the game (run.js). Here they stand, because promises are taken from boards
 let n = 0; const ok = (c, m) => { assert(c, m); n++; }, eq = (a, b, m) => { assert.deepStrictEqual(a, b, m); n++; }, part = t => console.log('ok   ' + t);
 const copy = S => JSON.parse(JSON.stringify(S)), quiet = S => { S.fight = null; S.ctx = null; S.modal = null; S.queue = []; S.pending = null; S.map.busy = null; return S; }, idle = S => !S.over && !S.modal && !S.fight && !S.pending && !S.map.busy;
 const W = S => R.world(S), site = (S, id) => W(S).sites[id], near = (S, id) => W(S).edges.filter(e => e.a === id || e.b === id).map(e => e.a === id ? e.b : e.a), card = (S, who) => S.me.deck.find(c => c.bound === 'follower:' + who), slot = k => k === 'fight' || k === 'elite';
