@@ -42,7 +42,7 @@ strike: { name: 'Strike', type: 'attack', cost: 1, tier: 0, school: 'common', te
 
 ## Growing numbers
 
-`[6, 'wounds', 4, 16]` is 6, plus 4 for each Wound, at most 16 more. Counters: `wounds`, `woundsHand`, `burdens`, `burdensHand`, `dreadHand`, `oaths`, `companionsHand`, `attacks`, `played`, `litany`, `nerve`, `missing` (Body lost), `round`, `gone` (rounds passed), `guard`, `theirGuard`, `theirHex`, `theirBleed`, `theirFear`, `reached` (Body taken this round), `held` (rounds held), `coin`, and for enemies `rage`, `men` (men left in a band).
+`[6, 'wounds', 4, 16]` is 6, plus 4 for each Wound, at most 16 more. Counters: `wounds`, `woundsHand`, `burdens`, `burdensHand`, `dreadHand`, `oaths`, `companionsHand`, `attacks`, `played`, `litany`, `nerve`, `missing` (Body lost), `round`, `gone` (rounds passed), `guard`, `theirGuard`, `theirHex`, `theirBleed`, `theirFear`, `reached` (Body taken this round), `lostBefore` (Health the enemy lost in the round before), `fallen` (members of a band who no longer stand), `held` (rounds held), `coin`, and for enemies `rage`, `men` (men left in a band).
 
 ## Questions
 
@@ -56,6 +56,8 @@ poacher: { name: 'The Poacher', stage: 0, line: '…', habit: '…', body: [40, 
 ```
 
 `body: [base, per level]`. Every attack gains `grow` a level. `pace` cards are drawn and shown each round; `paceAt: 3` adds one from level 3. `natures`: `dead`, `bodiless`, `fearless`, `mindless`, `serves`. `band: 3` makes three men with one Body. A boss may change once: `turnAt: .5, turnLine: '…', turnFx: [['pace', 1]]`. `forbids: ['foul']` names a kind of card (a trait) that cannot be played in its fight.
+
+Every enemy of the game also has a plan (`script`), which says what it plays in each round and how that grows; then `pace`, `paceAt`, `hand`, and the deck are not used. The grammar stands at the top of `design/cards/foe-scripts.js`, the built form in `fight.js` under THE PLAN OF AN ENEMY.
 
 If a card needs something that is not here, leave its `fx` out and add `wants: 'what the engine would need'`.
 
