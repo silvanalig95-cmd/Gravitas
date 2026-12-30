@@ -312,6 +312,19 @@ function pickCard(S, i) { const X = S.modal, m = S.me; if (!X || X.kind !== 'dec
 function takeCard(S, j) { const X = S.modal; if (!X || X.kind !== 'cards') return false; S.last = { sheet: 'cards', id: j != null && X.cards[j] ? X.cards[j].id : null }; if (j != null) { const c = X.cards[j]; if (!c) return false; if (X.price && S.me.coin < X.price) return false; S.me.deck.push({ id: c.id, up: c.up || undefined }); S.stats.cards++; S.note = [{ k: 'card', id: c.id, up: !!c.up }]; if (X.then) apply(S, X.then, S.note); } advance(S); return true; }
 function takeGear(S, j) { const X = S.modal; if (!X || X.kind !== 'gear') return false; S.last = { sheet: 'gear', id: j != null && X.ids[j] ? X.ids[j] : null }; if (j != null) { if (!X.ids[j]) return false; S.note = []; equip(S, X.ids[j], S.note); X.ids.splice(j, 1); X.left = (X.left || 1) - 1; if (X.left > 0 && X.ids.length) return true; } advance(S); return true; }
 
+// ---- a result, and the choices that follow it at once ----
+// Run.choices(S): the choices of cards and of gear that stand under the result shown now, on the same sheet: the next one of each kind in the
+// queue (past a card to pick or a second result, but not past a place or an event). Run.answer(S, q, j) takes the j-th thing of the q-th of them (j null: nothing of it). What you take is added to what the result
+// says, and the sheet stays until every choice on it is answered. In the rules they remain sheets of their own, so a run can be saved in between.
+const underResult = N => !!N && ((N.kind === 'cards' && !N.price && N.cards.length > 0 && N.cards.length <= 5) || (N.kind === 'gear' && N.ids.length > 0 && N.ids.length <= 3));
+function choices(S) { const M = S && S.modal, out = []; if (!M || M.kind !== 'result' || S.pending || S.over) return out; for (const N of S.queue) { if (underResult(N)) { if (!out.some(x => x.kind === N.kind)) out.push(N); } else if (N.kind !== 'deck' && N.kind !== 'result') break; } return out; }
+function answer(S, q, j) { const N = choices(S)[q], M = S && S.modal; if (!N) return false; const at = S.queue.indexOf(N);
+  S.queue.splice(at, 1); S.queue.unshift(M); S.modal = N; if (j != null) S.note = []; const ok = (N.kind === 'cards' ? takeCard : takeGear)(S, j);
+  if (S.modal === N) { S.queue.shift(); S.modal = M; S.queue.splice(at, 0, N); if (!ok) return false; }   // refused, or more may be taken from it
+  if (j != null) M.out = (M.out || []).concat(S.note || []);
+  for (const X of S.queue) if (X.kind === 'cards' && underResult(X)) X.cards = X.cards.filter(c => !fullOf(S, c.id)); S.queue = S.queue.filter(X => X.kind !== 'cards' || X.cards.length);   // the card just taken may have been offered again
+  if (S.modal === M && !choices(S).length) advance(S); return true; }
+
 // ---- fights ----
 function termsFor(S, n, extra, foe) { const T = n.term ? D.terms.find(t => t.id === n.term) : null, t = Object.assign({}, T && T.terms, extra), L = law(S); if (n.type === 'boss') t.noYield = true;
   t.chase = true;   // in a run, an enemy that would leave waits on the player: let it go, or go after it (fight.js, "the enemy would leave")
@@ -322,8 +335,10 @@ function openFight(S, n) { const L = law(S); let foe = n.foe === 'local' ? (S.ma
   const ask = L.before && L.before(S, n, foe); if (ask && !n.asked) { n.asked = true; S.pending = { n }; push(S, ask); return true; }
   S.ctx = Object.assign({ kind: n.type, term: n.term || null, win: n.win || null, deep: n.deep || 0 }, n.site != null ? { site: n.site, role: n.role || null, pays: n.pays || null } : n.pays ? { pays: n.pays } : null, n.errand != null ? { errand: n.errand } : null);   // of a site: what land.js says the fight pays
   Fight.begin(S, foe, n.lvl + (n.up || 0) + (n.type === 'boss' && L.bossUp ? L.bossUp(S) : 0), termsFor(S, n, n.terms, foe)); if (S.fight) { if (n.name) S.fight.foe.name = n.name; if (n.called) S.fight.foe.called = n.called; } return true; }
+// How full the purses are: every fight pays this part of what the tables say (land.js, gauntlet.js), and an errand that of its own.
+const PURSE = { fight: .8, errand: .85 };
 // What the fight under way pays, by how it ends: coin for a win, the ransom a broken enemy adds, and whether a trophy can be taken from it slain.
-function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : 11 + 2 * f.lvl;
+function stakes(S, F, c) { F = F || S.fight; c = c || S.ctx || {}; if (!F) return null; const f = F.foe, K = Fight.FOES[f.id], L = law(S), boss = c.kind === 'boss', coin = L.pays === false && !boss ? 0 : Math.round(PURSE.fight * (c.pays ? c.pays.coin[0] + c.pays.coin[1] * f.lvl : boss ? 22 + 4 * f.lvl : 11 + 2 * f.lvl));
   const T = K.trophy && Fight.CARDS[K.trophy]; return { breaksAt: Fight.breaksAt(f), coin, ransom: c.kind !== 'camp' && K.ransom || Math.ceil(coin / 2), yields: !!K.yields, trophy: !!(T && c.kind !== 'camp' && !S.me.deck.some(x => x.id === K.trophy) && !(T.tier === 4 && (S.trophies || {})[K.trophy])) }; }
 const FLEETING = id => /removed from your deck when (this|the) fight ends/.test((Fight.CARDS[id] || {}).text || '');
 function fightOver(S) { const F = S.fight; if (!F || !F.done) return false; const how = F.done, c = S.ctx || {}, f = F.foe, K = Fight.FOES[f.id], L = law(S), out = [], m = S.me; S.fight = null; S.ctx = null; refresh(S);
@@ -933,7 +948,7 @@ function dealOffer(S, town, kind, r, X, offers, far) { const W = worldOf(S), M =
     if (o.at == null) return null; }
   else return null;
   const t = W.sites[o.to != null ? o.to : o.at]; if (o.land == null) o.land = t.land; o.lvl = (t.level || 0) + growth(S); o.days = errandDays(S, o, town);
-  o.coin = Math.round(K.pay.base + K.pay.day * o.days + K.pay.level * o.lvl); o.tier = o.days >= ERRANDS.long ? 2 : 1; return o; }
+  o.coin = Math.round(PURSE.errand * (K.pay.base + K.pay.day * o.days + K.pay.level * o.lvl)); o.tier = o.days >= ERRANDS.long ? 2 : 1; return o; }
 function dealBoard(S, town) { const W = worldOf(S), M = S.map, s = W.sites[town], n = (ERRANDS.board[s.sub] || ERRANDS.board.village) + FAVOUR.more, p = period(S), r = dice(mix32(mix32(M.run, town), p)), X = reckon(S, town), kinds = Object.keys(ERRANDS.kinds), offers = [];
   for (let i = 0; i < n; i++) { const left = kinds.slice(), order = []; while (left.length) { let t = 0; for (const k of left) t += ERRANDS.kinds[k].weight || 1; let x = r() * t, j = 0; for (; j < left.length - 1; j++) { x -= ERRANDS.kinds[left[j]].weight || 1; if (x < 0) break; } order.push(left.splice(j, 1)[0]); }
     const had = k => offers.filter(o => o.kind === k).length; order.sort((a, b) => had(a) - had(b)); const far = r() < ERRANDS.far.chance;   // a kind the board does not hold yet comes first
@@ -1125,7 +1140,7 @@ function companyNote(S, id) { const G = D.followers[id] || D.gear[id], me = ((S.
   return l.filter(Boolean).join('\n'); }
 const company = { ROUGH, MULE, things, note: companyNote, shift: priceShift, loseGear };
 
-const api = { ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
+const api = { choices, answer, PURSE, ALSO, givenName, fullName, ATTRS, SLOTS, RARITY, D, use, refresh, fits, idle, gearPrice, room, oathbound, burdens, band, law, newRun, die, drawCards, drawGear, cardPrice, apply, needs, lack, gives, settle, dealDoor, doorOption, doorLack, doorsOf, tidy, open, fight, serviceOffers, heals, upgradable, door, choose, next, offersOf, buy, eligible, pickCard, takeCard, takeGear, stakes, fightOver, advance,
   // the run on the map
   GROWTH, CAMP, KNOW, LAND, world: worldOf, ways, travel, camp, campPlan, campOff, visit, visitOff, shop, know, sight, strength, levelOf, standing, reveal, within: (S, id, n) => within(worldOf(S), id, n), lordsKnown, dealt: (S, id) => dealt(S, worldOf(S).sites[id]), growth, lawWords, carryWords, jump,
   // errands and favour

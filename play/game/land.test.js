@@ -164,7 +164,7 @@ it('a town may hold a town event and never one of the open road', () => { const 
 
 // ---- caches and crossings ----
 it('a cache holds coin, a piece of gear, or a choice of cards, and a better prize holds more', () => { const coin = [[], [], [], [], []], what = [{}, {}, {}, {}, {}]; each((d, s, land) => { if (s.kind !== 'cache') return; const c = d.cache, at = where(d, s, land), G = Land.PRIZE[s.prize]; count(what[s.prize], c.what);
-    if (c.what === 'coin') { assert(c.coin >= G.coin + 3 * s.level && c.coin < G.coin + 3 * s.level + 5, at + ': ' + c.coin); assert.deepStrictEqual(c.fx, [['coin', c.coin]]); assert(d.holds.includes(String(c.coin))); coin[s.prize].push(c.coin - 3 * s.level); }
+    if (c.what === 'coin') { const least = Math.round(.85 * (G.coin + 3 * s.level)); assert(c.coin >= least && c.coin < least + 5, at + ': ' + c.coin); assert.deepStrictEqual(c.fx, [['coin', c.coin]]); assert(d.holds.includes(String(c.coin))); coin[s.prize].push(c.coin - .85 * 3 * s.level); }
     else if (c.what === 'gear') { assert.strictEqual(c.ids.length, 1); const g = DATA.gear[c.ids[0]]; assert(g.tier >= G.tier[0] && g.tier <= G.tier[1] && !g.wants && !g.unique, at + ': ' + g.id); assert.deepStrictEqual(c.fx[0][1].ids, c.ids); assert(d.holds.includes(g.name)); }
     else { assert.strictEqual(c.what, 'card'); assert.deepStrictEqual(c.fx, [['cards', { n: 3, tier: G.tier, title: 'A cache of cards' }]]); } });
   const mean = l => l.reduce((a, b) => a + b, 0) / l.length; for (let p = 1; p <= 4; p++) { assert(mean(coin[p]) > mean(coin[p - 1])); assert(Land.PRIZE[p].tier[0] >= Land.PRIZE[p - 1].tier[0] && Land.PRIZE[p].tier[1] >= Land.PRIZE[p - 1].tier[1]);

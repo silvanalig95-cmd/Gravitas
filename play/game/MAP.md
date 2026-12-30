@@ -129,7 +129,7 @@ Rules the generator keeps (world.test.js checks them over many seeds):
 - The player sees the number in three places: the line of the day in the panel ("All enemies are 2 levels stronger than at the start."), the tooltip
   of an enemy's level, which adds up the parts, and the journal, with the points and the rule. `Run.strength(S)` and `Run.levelOf(S, id)` give them.
 - **Harder lands pay better.** `prize` of a site rises with the grade; `pays` in land.js turns it into coin, the rarity of the cards, and the gear. A lord
-  pays by the grade alone (`LORD_PAYS`): 22, 28, or 34 coin and 4 for each level, better cards, and in a Deadly land 4 cards and 3 pieces of gear to choose
+  pays by the grade alone (`LORD_PAYS`): 22, 28, or 34 coin and 4 for each level (every fight pays eight tenths of what the tables say: `PURSE` in `run.js`), better cards, and in a Deadly land 4 cards and 3 pieces of gear to choose
   from. `GRADE_TEXT` in land.js is the one place where the grades are explained; the panel, the legend, and the journal use it.
 - What is met goes by the grade as well: `lateOnly` bosses and events of the late band only in Deadly lands, `notEarly` ones in all but the Quiet.
 
@@ -170,7 +170,7 @@ days, and the chance of an attack over all those nights. One choice, one result 
   nights of each site (`S.map.slept`), so coming back does not start anew. It is never more than 90%.
 - Who keeps watch lowers it, each night: the Stray Hound and the Hound-Keeper by 5%, the Torchbearer and the Hooded Lantern by 3% (`kit.watch` in `data/sheet.js`).
 - An attack ends the camp in the night it comes. You keep what the nights before healed, and fight an ordinary enemy of the land or its realm (`Land.raiders`) at the level of
-  the land. A win pays 4 coin and 1 for each level, no card, no gear, no trophy, and no ransom, and adds no growth. Yielding costs half your coin, as in any fight.
+  the land. A win pays 4 coin and 1 for each level (eight tenths of it: `PURSE`), no card, no gear, no trophy, and no ransom, and adds no growth. Yielding costs half your coin, as in any fight.
 - No camp in a town: the inn is there for that. No camp with full Health and Nerve, and none while a sheet or a fight is open.
 - The page warns in the row of a night if the last day of a promise would pass in it.
 - The numbers were set with bots (150 runs each) that never camp, or camp below 40, 60, 80, or 100% of their Health. Mean score, Sworn: 119, 160, 150, 125, 145. Sellsword: 98, 113, 123, 118, 125.
