@@ -44998,6 +44998,58 @@
       ],
       "saved": "png"
     },
+    "card/steppedout": {
+      "seed": 327440281,
+      "prompt": "dark_fantasy_illustration A distant view of many small figures who together make one shape: a long line of men in dark red quilted coats and wide-brimmed iron hats breaking into a run all together, their ash spears levelled before them, already ten paces out from the place where they stood, on a wide field of pale stubble, with the row of tall wooden shields that they have left behind still standing upright in the ground, under a heavy slate-grey overcast sky. The figures are small, dark and alike, and stand close; together they lie across the middle of the image, and the outline of the whole mass is sharp and clear. The land below them and the sky above them are simple. A wall that walks forward is no longer a wall. Flat grey light on pale stubble. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a long line of men in dark red quilted coats and wide-brimmed iron hats breaking into a run all together, their ash spears levelled before them, already ten paces out from the place where they stood",
+      "setting": "on a wide field of pale stubble, with the row of tall wooden shields that they have left behind still standing upright in the ground, under a heavy slate-grey overcast sky",
+      "mood": "A wall that walks forward is no longer a wall. Flat grey light on pale stubble.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "crowd",
+      "for": "card/steppedout",
+      "painted": "2026-12-30T12:46:24Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/stillhand": {
       "seed": 3691163407,
       "prompt": "dark_fantasy_illustration An extreme close-up of a weathered hand resting palm up on the knee of a seated man, perfectly still, a little heap of fresh snow gathered unmelted in the palm and along the fingers, the cuff of a moss-green wool sleeve at the wrist, with snow falling straight down past it, and the dim grey trunks of a winter wood behind. It is seen from very near and is very large: it fills the middle of the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple. It has not moved for a long time, and that is the whole of it. Soft snow light. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
