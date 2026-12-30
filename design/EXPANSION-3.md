@@ -124,7 +124,7 @@ What the Church called stories, and what now stands near the houses at night.
 | Large stories | – | 1 | 1 | 1 | **3** |
 | **Pictures to paint, about** | **0** | **95** | **95** | **95** | **285** |
 
-Today 122 of your own cards and 9 enemy cards still have no painting.
+Today every one of the 1,293 cards has its painting, so the way is free for new ones.
 
 ## How I will know that it worked
 
