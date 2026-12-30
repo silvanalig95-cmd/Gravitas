@@ -95,7 +95,7 @@ Three rules of the first playtest of `design/cards/next`. Each is told here as t
 
 - `wind: '<its own id>'` with `until: { attackCards: 3 }` or `until: { guardCards: 2 }`. The text begins `'**Stays** until you play [3] attack cards in a single round. '`. A Wind-up that names itself and has a Spoil number (`wind: '<its own id>'`, `spoil: 8`: Grip, Knot in the Hair) is not a card that Stays: it is a Wind-up, stopped by Health taken, and the screen calls it Wind-up and Spoiled. The word Stays is this keyword alone.
 - Counters `attackCards`, `guardCards` (cards of that type you played this round) and `stayed` (rounds this card has stayed, for a number that grows: `[4, 'stayed', 2, 10]`). `Fight.until(S, card)` gives `{ what, need, have, stayed }`. Stopping it is the event `'spoiled'`, as for a Wind-up.
-- On the screen every card that comes next round stands apart under "Played next round", and what ends it has one place, under that card: a meter and one sentence ("Play 3 attack cards this round and neither this round's effect nor next round's card happens. 1 of 3."). A Spoil number is shown the same way ("Deal 8 damage this round and this card is not played. 0 of 8.").
+- On the screen every card that comes next round stands apart under "Next round", and what ends it has one place, under that card: a meter and a few words, with the whole sentence under the pointer ("Play 3 attack cards this round and neither this round's effect nor next round's card happens. 1 of 3."). A Spoil number is shown the same way ("Deal 8 damage this round and this card is not played. 0 of 8.").
 
 ## Added with the third lot of enemies (design/cards/more-foes.md)
 
