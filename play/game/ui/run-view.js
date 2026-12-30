@@ -137,8 +137,10 @@ function start(el, opts) {
   // The choices of an event stand side by side: all of them in one row up to four, three to a row when there are five or six.
   // A choice that would stand taller than 420px in its column (conditions, steps of its own, cards to choose from) needs the width:
   // then two stand in a row, on the widest sheet. That is measured once the sheet is drawn.
-  const sideFit = rv => { const side = rv.querySelector('.opts.side'); if (!side || side.classList.contains('deep')) return;
-    if ([...side.children].some(o => o.offsetHeight > 420)) { side.classList.add('deep'); side.style.setProperty('--n', Math.min(2, side.children.length)); } };
+  const sideFit = rv => { const side = rv.querySelector('.opts.side'); if (side && !side.classList.contains('deep') && [...side.children].some(o => o.offsetHeight > 420)) { side.classList.add('deep'); side.style.setProperty('--n', Math.min(2, side.children.length)); } artFit(rv); };
+  // Where what an event asks and gives needs the height, its painting gives way: first to a low band, then altogether.
+  const artFit = rv => { const s = rv.querySelector('.rv-sheet.painted, .rv-sheet.doors'), v = s && s.closest('.rv-veil'); if (!s) return; const c = getComputedStyle(v), room = v.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
+    for (const k of ['low', 'none', 'none slim']) { if (Math.max(s.scrollHeight, s.offsetHeight) <= room + 1) return; s.classList.remove('low'); s.classList.add(...k.split(' ')); } };
   // what happened, as the rules report it (the `out` of a result), drawn with the same tiles
   function outTiles(out) { const worded = fx => tile(R.gives(S, { fx: [fx] })[0] || {}), l = (out || []).map(o => { const name = id => (X.CARDS[id] || { name: id }).name;
       switch (o.k) {
@@ -451,28 +453,32 @@ function start(el, opts) {
   const startCards = H => [].concat((H.gear || []).flatMap(g => cardsOf(D.gear[g] || {})), (H.traits || []).flatMap(t => cardsOf(D.traits[t] || {})), (H.followers || []).flatMap(f => cardsOf(D.followers[f] || {})));
 
   // ------------------------------------------------------------------------------------------------ what happens: the sheets over the map
+  // The painting of an event: over the door it lies behind, and at the right of its sheet, fading into the panel. It shows who you meet, so no portrait stands beside it.
+  const evArt = (id, w) => id && K.final('event/' + id) ? `<div class="evart">${K.pix('', w, Math.round(w * 832 / 1216), 1, '', '', 'event/' + id)}</div>` : '';
+  const evOf = M => M.kind === 'event' ? M.id : M.kind === 'result' && M.did && S.last && (S.last.sheet === 'event' || S.last.sheet === 'door') ? S.last.id : null;
   const whoFig = (id, foe) => foe && D.foes[foe] ? K.plate('foe', foe, 110, 142) : id && A('figure', id) ? person(id) : '';   // an enemy by its own picture, anybody else by the figure
   // A door holds one thing. What it asks, costs and gives stands on it: its kind and size while the door is closed, and the thing itself
   // where you know it already.
-  function doorCard(d, j, reveal) { const o = R.doorOption(S, d), e = o.event, no = R.lack(S, o), G = givesOf(o, !reveal);
-    return `<div class="door${no ? ' shut' : ''}${o.foul ? ' foul' : ''}"><div class="top">${e.who && A('figure', e.who) ? person(e.who, 84, 110) : '<span class="unk">?</span>'}<div><h4>${esc(e.name)}</h4><p class="fl">${esc(e.line || '')}</p></div></div>
+  function doorCard(d, j, reveal) { const o = R.doorOption(S, d), e = o.event, no = R.lack(S, o), G = givesOf(o, !reveal), art = evArt(e.id, 384);
+    return `<div class="door${art ? ' painted' : ''}${no ? ' shut' : ''}${o.foul ? ' foul' : ''}">${art}<div class="top">${art ? '' : e.who && A('figure', e.who) ? person(e.who, 84, 110) : '<span class="unk">?</span>'}<div><h4>${esc(e.name)}</h4><p class="fl">${esc(e.line || '')}</p></div></div>
       <div class="hold"><div class="t-label">Behind this door</div>${o.label ? `<div class="does">${esc(o.label)}</div>` : ''}${G.asks}${G.tiles ? `<div class="gives">${G.tiles}</div>` : told(o.hint || 'You gain nothing and lose nothing here.', { tips: false, cls: 'nil' })}</div>
       ${no ? `<p class="lack">${esc(no)}</p>` : ''}${K.btn('Open this door', { quiet: true, off: !!no, attrs: `data-do="door:${j}"` })}</div>`; }
   function modal() { const M = S.modal; if (!M) return '';
     if (M.kind === 'doors') { const ds = R.doorsOf(S), shut = !ds.some(d => !R.doorLack(S, d)), n = ds.length;
       return sheet('doors', `<div class="dhead"><div class="t-label">${esc(M.title)}</div><h3>${n === 3 ? 'Three doors' : n === 1 ? 'A door' : plural(n, 'door')}</h3><p class="text">${shut ? (n > 1 ? 'You cannot open any of these doors. You walk on.' : 'You cannot open this door. You walk on.') : n > 1 ? `You open 1 door, and what is behind it happens at once. The other ${n === 2 ? 'door stays' : `${n - 1} doors stay`} shut.` : 'If you open the door, what is behind it happens at once.'}${M.reveal ? (n > 1 ? ' You know what is behind each door.' : ' You know what is behind this door.') : ''}</p></div>
         <div class="doors">${ds.map((d, j) => doorCard(d, j, M.reveal)).join('')}</div>${shut || M.leave ? `<div class="foot">${K.btn('Walk on', { quiet: !shut, attrs: 'data-do="door:none"' })}</div>` : ''}`); }
-    if (M.kind === 'event') return sheet('event', `<div class="ehead">${whoFig(M.who, M.foe)}<div><div class="t-label">${esc(M.from || (M.parting ? 'The lord of this land is beaten' : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
+    const art = evArt(evOf(M), 500);
+    if (M.kind === 'event') return sheet('event' + (art ? ' painted' : ''), `${art}<div class="ehead">${whoFig(art ? null : M.who, M.foe)}<div><div class="t-label">${esc(M.from || (M.parting ? 'The lord of this land is beaten' : 'On the way'))}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p></div></div>
       <div class="opts side" style="--n:${M.options.length > 4 ? 3 : M.options.length}" data-n="${M.options.length}">${M.options.map((o, j) => { const no = o.off || R.lack(S, o), G = givesOf(o), hint = o.hint && (!M.id || !G.tiles);   // an event of the data says in its hint what the tiles now show
         return `<button type="button" class="opt${o.foul ? ' foul' : ''}${no ? ' off' : ''}"${no ? ' aria-disabled="true"' : ` data-do="choose:${j}"`}><span class="otext"><b>${esc(o.label)}</b>${G.asks}${hint ? `<span class="hint">${told(o.hint, { tips: false })}</span>` : ''}${no && !/class="ask unmet/.test(G.asks) ? `<em>${esc(no === true ? 'You cannot choose this.' : no)}</em>` : ''}</span>${G.tiles ? `<span class="gives">${G.tiles}</span>` : !hint && !G.asks && !no ? '<span class="gives none">You gain nothing and lose nothing.</span>' : ''}</button>`; }).join('')}</div>`);
     if (M.kind === 'result') { const how = M.broke != null || M.kept != null ? 'Your errand' : M.camp ? 'Your camp' : M.how ? ({ slain: 'The enemy is slain', broke: 'The enemy broke', yield: 'You yielded', left: 'The enemy withdrew' }[M.how] || '') : M.did ? `${M.from ? esc(M.from) + ' · ' : ''}${M.door ? 'Behind the door you opened' : 'You chose'}: ${esc(M.did)}` : 'What happened';
-      const head = `<div class="ehead">${whoFig(M.who, M.foe)}<div><div class="t-label">${how}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outTiles(M.out)}</div></div>`, L = R.choices(S);
+      const head = `<div class="ehead">${whoFig(art && !(R.choices(S).length > 1) ? null : M.who, M.foe)}<div><div class="t-label">${how}</div><h3>${esc(M.title)}</h3><p class="text">${K.rich(M.text || '')}</p>${outTiles(M.out)}</div></div>`, L = R.choices(S);
       // One sheet in place of two or three: the choices that follow at once (the spoils of a fight, what an event teaches, a piece of gear) stand under
       // what happened, cards and gear side by side. What you take joins what the result says; the sheet closes with the last answer (Run.answer).
       if (L.length) { const one = N => N.kind === 'cards' ? N.cards.length === 1 : N.ids.length === 1, part = (N, q) => `<section class="jpart of-${N.kind}"><div class="jhead"><h4>${esc(N.title)}</h4></div>${N.text ? `<p class="text">${esc(N.text)}</p>` : ''}${N.out && N.out.length ? outTiles(N.out) : ''}<div class="t-label jsub">${N.kind === 'cards' ? cardsLabel(N) : gearLabel(N)}</div>${N.kind === 'cards' ? pickRow(N, `answer:${q}`, L.length > 1) : gearRow(N, `answer:${q}`)}</section>`;
         const none = L.length > 1 ? 'Take none of it' : one(L[0]) ? 'Leave it' : L[0].kind === 'cards' ? 'Take none' : 'Leave them';
-        return sheet(`result joined${L.length > 1 ? ' two' : ''}`, `${head}<div class="jparts">${L.map(part).join('')}</div><div class="foot">${K.btn(none, { quiet: true, attrs: 'data-do="answer:none"' })}</div>`); }
-      return sheet('result', `${head}
+        const one1 = art && L.length === 1; return sheet(`result joined${L.length > 1 ? ' two' : ''}${one1 ? ' painted' : ''}`, `${one1 ? art : ''}${head}<div class="jparts">${L.map(part).join('')}</div><div class="foot">${K.btn(none, { quiet: true, attrs: 'data-do="answer:none"' })}</div>`); }
+      return sheet('result' + (art ? ' painted' : ''), `${art}${head}
         <div class="foot">${K.btn(S.pending && !S.queue.length ? 'To the fight' : 'Go on', { attrs: 'data-do="next"' })}</div>`); }
     if (M.kind === 'cards') return sheet('cards', `<div class="t-label">${cardsLabel(M)}</div><h3>${esc(M.title)}</h3>${M.text ? `<p class="text">${esc(M.text)}</p>` : ''}${M.kept != null ? outTiles(M.out) : ''}
       ${pickRow(M, 'card')}
@@ -544,7 +550,7 @@ function start(el, opts) {
     return K.sheet({ title: 'Your fight deck', sub: plural(l.length, 'card'), body: `<div class="kit-grid">${l.map(c => K.card(c, S)).join('')}</div>` }); }
   function faultSheet() { return K.sheet({ title: 'The fight would not open', sub: 'A fault in the game, not in your play', close: false, body: `<div class="menu wide"><p>Your run is saved, with this fight still to be fought. The fault, for the report: <b>${esc(ui.fault)}</b></p>${K.btn('Try again', { attrs: 'data-do="retry"' })}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
   // voice lines: what the people of a fight say, in a box beside them. The fight screen keeps the choice (FightView.voices) and leaves them out when it is off.
-  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) + K.btn(`Rounds: ${root.FightView.byCard.on ? 'card by card (trial)' : 'you, then the enemy'}`, { quiet: true, attrs: `data-do="bycard"${K.tip({ h: 'Rounds card by card', k: 'On trial', t: ['When this is on, the enemy plays its next card after each card you play. When you end the round, the enemy plays the cards it has left.', 'The enemy gains Guard only when it plays the card that gives it.', 'It holds from your next fight on.'] })}` }) : ''; };
+  const voices = () => root.FightView && root.FightView.voices, voicesBtn = () => { const v = voices(); return v ? (root.Anims ? K.btn('Animations in a fight', { quiet: true, attrs: 'data-do="anims"' }) : '') + K.btn(`Voice lines in a fight: ${v.on ? 'shown' : 'off'}`, { quiet: true, attrs: 'data-do="voices"' }) + K.btn(`Rounds: ${root.FightView.byCard.on ? 'card by card (trial)' : 'you, then the enemy'}`, { quiet: true, attrs: `data-do="bycard"${K.tip({ h: 'Rounds card by card', k: 'On trial', t: ['When this is on, the enemy plays its next card after each card you play. When you end the round, the enemy plays the cards it has left.', 'The enemy gains Guard only when it plays the card that gives it.', 'It holds from your next fight on.'] })}` }) : ''; };
   function menuSheet() { return K.sheet({ title: 'Gravitas', sub: 'The game saves itself after every step', body: `<div class="menu">${K.btn('Back to the map', { attrs: 'data-close="1"' })}${voicesBtn()}${K.btn('Give up this run', { quiet: true, attrs: 'data-do="abandon"' })}</div>` }); }
 
   // ------------------------------------------------------------------------------------------------ the full screens before their pictures
@@ -670,6 +676,7 @@ function start(el, opts) {
       case 'retry': ui.fault = null; return settle();
       case 'abandon': store.clear(); S = null; ui.sheet = null; ui.fault = null; return render();
       case 'bycard': { const b = root.FightView && root.FightView.byCard; if (b) b.set(!b.on); return render(); }
+      case 'anims': root.Anims.open(); return;   // ANIMATIONS (added line)
       case 'voices': { const v = voices(); if (v) v.set(!v.on); return render(); }
       case 'deck': case 'menu': ui.sheet = k; return render();
       case 'character': character(); return;
@@ -726,7 +733,7 @@ function start(el, opts) {
       describe = s => { const out = told(s); return S && S.map && onMap() ? LV.describe(R, S, s, out) : out; };
       showMap = () => { shown(); if (mapView && !mapView.ink) { mapView.ink = env => { if (S && S.map) LV.ink(R, S, env); }; mapView.legendMore = () => LV.legend(); mapView.landNow = s => { const v = S && S.map && R.know(S, s.id) >= 1 ? R.sight(S, s.id) : null; return v && v.land && v.land.usual ? { grade: v.land.grade, usual: v.land.usual } : null; }; mapView.refresh(); } }; } }
   // gauntlet: the mode without a map lays its own screens and steps over these functions (ui/gauntlet-view.js). A run on the map is left as it is
-  if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, offer: (o, j) => offer(o, j), whoFig: id => whoFig(id), keeperLine: kp => keeperLine(kp), act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
+  if (root.GauntletView) { const g = { get S() { return S; }, set S(s) { S = s; }, ui, store, opts, el, rv, doc, D, esc, ic, plural, tile, outTiles, backdrop, sheet, choosing, givenOf, closed, fighting: () => !!fight, offer: (o, j) => offer(o, j), whoFig: id => whoFig(id), artFit, keeperLine: kp => keeperLine(kp), act: d => act(d), render: () => render(), settle: () => settle(), was: { front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } };   // gauntlet:
     ({ front, choice, startRow, modal, render, over, menuSheet, settle, mountFight, act } = root.GauntletView.lay(g)); }   // gauntlet:
   render();
   // ==================================================================================================================================================
@@ -970,6 +977,20 @@ function start(el, opts) {
   }
   // ==================================================================================================================================================
   // end of THE LEDGER
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
+  // THE PLACE (added block). A town, a service, a market and a meeting in a town: the list on the left, and what is open beside it (ui/place-view.js, ui/signs.js).
+  // Laid over modal() and act() after every view that adds something to a town, so that it finds what they added. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.PlaceView && root.Signs) { const laid = modal, act0 = act, here = () => !!(S && S.map && onMap()), as = x => x ? x.pic && K.final('figure/' + x.pic) ? x.pic : x.stand : null;
+    const PV = root.PlaceView.make({ R, S: () => S, esc, ui, sheet, placePlate, placePic, site: siteNow, render: () => render(), act: d => d === 'settle' ? settle() : act(d), back: () => { R.next(S); heard(); },
+      laid: T => { const M = S.modal; S.modal = T; try { return laid(); } finally { S.modal = M; } }, portrait: (x, w, h) => { const id = as(x); return id && A('figure', id) ? person(id, w, h) : ''; } });
+    modal = () => { const h = laid(), M = S && S.modal; return h && M && here() ? PV.lay(M, h) : h; };
+    act = d => { if (String(d).indexOf('place:') !== 0) return act0(d); K.tip.hide(); if (here()) PV.act(d); };
+    { const plain = render; render = () => { PV.keep(rv); plain(); PV.drawn(rv); }; rv.addEventListener('scroll', () => PV.more(rv), true); }
+    render();
+  }
+  // end of THE PLACE
   // ==================================================================================================================================================
   return { get state() { return S; }, set state(s) { S = tidy(s); settle(); }, get fight() { return fight; }, get map() { return mapView; }, render, act, closeFight, open, character, journal };
 }

@@ -128,6 +128,9 @@ for (const [word, n] of [['effort', RULES.effort], ['weakened', RULES.weak], ['w
 
 // ---- one picture for one name: a card that stands in an enemy's deck and in yours under the same name (a signature and its trophy) has one picture. `pic` names the card whose picture it is ----
 { const first = {}, rank = k => !k.kind ? 0 : k.kind === 'trophy' ? 2 : 1; for (const k of Object.values(cards).sort((a, b) => rank(a) - rank(b))) { const n = k.name.toLowerCase(); if (!first[n]) first[n] = k.id; else if (k.kind) k.pic = first[n]; }
+  // A trophy shows the picture of the very card the enemy played to earn it (`signatures`: the enemy's card, the trophy), whatever the trophy is called.
+  // ownPic: a trophy with a painting of its own, which the game no longer shows; the Studio goes on listing it.
+  for (const f of Object.values(foes)) for (const [s, t] of (f.signatures || []).concat(f.signature && f.trophy ? [[f.signature, f.trophy]] : [])) { const a = cards[s], b = cards[t]; if (!a || !b || b.kind !== 'trophy') continue; if (!b.pic) b.ownPic = true; b.pic = a.pic || a.id; }
   // where in its landscape painting a card's subject stands, in hundredths of what is cut off at the sides (card-focus.json; a square painting needs none)
   const at = JSON.parse(fs.readFileSync(path.join(__dirname, 'card-focus.json'), 'utf8')); for (const k of Object.values(cards)) { const n = at[k.pic || k.id]; if (n != null && n !== 50) k.at = n; } }
 
