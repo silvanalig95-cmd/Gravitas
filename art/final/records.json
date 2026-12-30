@@ -27810,6 +27810,58 @@
       ],
       "saved": "png"
     },
+    "card/passingstep": {
+      "seed": 3975439173,
+      "prompt": "dark_fantasy_illustration A view of two figures with open ground between them: a slim fencer in a black hood and a pale padded linen coat walking lightly towards us with a grey longsword laid back over one shoulder, and eight paces behind, on the same narrow way, a broad man in a brown coat still leaning forward with his arm thrust out at nobody, on a long narrow stone bridge in white morning fog, its low walls fading away behind them. The one named first is near and large, towards one side; the other stands farther back and higher in the image, towards the other side, small and whole. There is a wide clear gap between them. Both are dark shapes with sharp outlines. The land and the sky take up the rest and are simple. One has gone by, and the other is still waiting for him. White fog, and two dark shapes that have changed places. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a slim fencer in a black hood and a pale padded linen coat walking lightly towards us with a grey longsword laid back over one shoulder, and eight paces behind, on the same narrow way, a broad man in a brown coat still leaning forward with his arm thrust out at nobody",
+      "setting": "on a long narrow stone bridge in white morning fog, its low walls fading away behind them",
+      "mood": "One has gone by, and the other is still waiting for him. White fog, and two dark shapes that have changed places.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "pair",
+      "for": "card/passingstep",
+      "painted": "2026-12-30T12:45:42Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/passiton": {
       "seed": 1810948709,
       "prompt": "dark_fantasy_illustration A close view of a bent old woman in a white linen headcloth and a patched shawl holding out a knotted grey rag bundle at arm's length towards a big man in a rust-red coat, who has already put out his open palm for it without thinking, at a crossroads on the heath, in low white mist with a dead thorn tree behind. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. It was never hers to begin with, and now it is his. Low white mist and a grey bundle. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
