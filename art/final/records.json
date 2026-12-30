@@ -7088,6 +7088,58 @@
       ],
       "saved": "png"
     },
+    "card/e_dressranks": {
+      "seed": 3145445910,
+      "prompt": "dark_fantasy_illustration A view from close behind one person, looking past that person into the scene: a broad woman in a dark green hood and a mail collar seen from behind, one arm stretched out level to the side, and before her a line of nine men in brown wool coats and iron hats stepping shoulder to shoulder into one straight row, on a wide stubble field, with bare poplars far behind the row under a high pale overcast sky. The one who is nearest is seen from behind and is a large, dark, quiet shape with a sharp outline. What lies before that person is seen beside and above the dark shape, and is lighter. They stood about as they pleased until she raised the arm. Flat silver daylight on yellow straw. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a broad woman in a dark green hood and a mail collar seen from behind, one arm stretched out level to the side, and before her a line of nine men in brown wool coats and iron hats stepping shoulder to shoulder into one straight row",
+      "setting": "on a wide stubble field, with bare poplars far behind the row under a high pale overcast sky",
+      "mood": "They stood about as they pleased until she raised the arm. Flat silver daylight on yellow straw.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "back",
+      "for": "card/e_dressranks",
+      "painted": "2026-12-30T12:03:07Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/e_drink": {
       "seed": 614687994,
       "prompt": "dark_fantasy_illustration A half-length view of one person, seen from the waist up: a heavy red-faced drunk knight drinking deep, seen from the side, his head thrown back and a fat leather wine flask tipped up to his mouth in one raised hand, red wine running down his unshaven chin, bareheaded, in a dented mail shirt and a rusted breastplate half unbuckled, on an open heath, with one wind-bent thorn tree dim behind him under a wide yellow and grey evening sky. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler. Thirsty, and lost to everything else: each swallow makes him worse, and harder to stop. Low yellow sun on wet leather. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -8076,6 +8128,58 @@
       ],
       "saved": "png"
     },
+    "card/e_hemmed": {
+      "seed": 2801000464,
+      "prompt": "dark_fantasy_illustration A top-down view from straight above, looking down onto a ring of seven men in long grey and brown coats with staves in their hands, closing in from every side on one small dark hooded figure in the middle, their footprints in the snow all leading inwards, in a walled farmyard under fresh snow, with a covered well and a cart at the edge. Everything is seen from overhead: the tops of things, and the ground, which fills the image to every edge. What is named first lies across the middle of the image and is the sharpest and brightest thing in it; the ground around it is dimmer and simpler. No hurry now: there is nowhere left to step. White snow and long blue shadows. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a ring of seven men in long grey and brown coats with staves in their hands, closing in from every side on one small dark hooded figure in the middle, their footprints in the snow all leading inwards",
+      "setting": "in a walled farmyard under fresh snow, with a covered well and a cart at the edge",
+      "mood": "No hurry now: there is nowhere left to step. White snow and long blue shadows.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "above",
+      "for": "card/e_hemmed",
+      "painted": "2026-12-30T11:41:32Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/e_hook": {
       "seed": 2805390063,
       "prompt": "dark_fantasy_illustration An extreme close-up of the hooked back-spike of a halberd head reaching towards us, dark grey steel with a long axe blade above it, on a thick ash shaft, over a trampled field, with a timber palisade small and dim far behind under an amber evening sky. It is seen from very near and is very large: it fills the middle of the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple. It is not the edge you need to mind. Low amber light on grey steel. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -8989,6 +9093,58 @@
       "shot": "person",
       "for": "card/e_order",
       "painted": "2026-12-29T10:28:37Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
+    "card/e_outlast": {
+      "seed": 1270161172,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, seen from the waist up: an old lean man in a patched ochre cloak sitting upright on a low boundary stone and looking steadily at the viewer, both hands folded on the top of a tall staff, his grey beard stiff with frost, beside an empty moorland road, with a burnt-out campfire behind him under a cold rose and yellow dawn sky. The person is large, in the middle of the image, the head a little below the upper edge, the image ending at the waist. The person is the sharpest and brightest thing in the image; what is behind is dimmer and simpler. He has waited for hours, and he can wait longer. Thin rose light on frost. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an old lean man in a patched ochre cloak sitting upright on a low boundary stone and looking steadily at the viewer, both hands folded on the top of a tall staff, his grey beard stiff with frost",
+      "setting": "beside an empty moorland road, with a burnt-out campfire behind him under a cold rose and yellow dawn sky",
+      "mood": "He has waited for hours, and he can wait longer. Thin rose light on frost.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "person",
+      "for": "card/e_outlast",
+      "painted": "2026-12-30T11:50:43Z",
       "keep": [
         768,
         960
@@ -24646,6 +24802,58 @@
       ],
       "saved": "png"
     },
+    "card/o_allthree": {
+      "seed": 3210275507,
+      "prompt": "dark_fantasy_illustration A distant view of many small figures who together make one shape: three frozen dead men coming on side by side through deep snow, the first with a long axe, the second in a torn green cloak with both arms held out, the third a small man in a white fur, and behind them, taller than all, a dead knight in rusted plate armour with a great ragged banner, on a snow-covered battlefield with broken shafts standing out of the drifts, under a black sky full of pale stars. The figures are small, dark and alike, and stand close; together they lie across the middle of the image, and the outline of the whole mass is sharp and clear. The land below them and the sky above them are simple. The same three as ever, and all at once. Cold starlight on frost and rust. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "three frozen dead men coming on side by side through deep snow, the first with a long axe, the second in a torn green cloak with both arms held out, the third a small man in a white fur, and behind them, taller than all, a dead knight in rusted plate armour with a great ragged banner",
+      "setting": "on a snow-covered battlefield with broken shafts standing out of the drifts, under a black sky full of pale stars",
+      "mood": "The same three as ever, and all at once. Cold starlight on frost and rust.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "crowd",
+      "for": "card/o_allthree",
+      "painted": "2026-12-30T11:53:02Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/o_chaff": {
       "seed": 2061478568,
       "prompt": "dark_fantasy_illustration A close view of a big raw-boned farmhand half hidden behind a great cloud of pale gold chaff and dust that he has just flung at us from a wide shallow basket, the basket still swung out before him in both arms, his faded straw-yellow linen smock dim in the haze, in the wide doorway of an empty timber barn, with low gold evening sun slanting in behind him and lighting every husk in the air. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Mean and sudden: a faceful of husks, and he is somewhere behind it. Low gold sun in drifting dust. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -24831,6 +25039,58 @@
       "shot": "close",
       "for": "card/o_flare",
       "painted": "2026-12-29T15:04:17Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
+    "card/o_givenback": {
+      "seed": 1095244004,
+      "prompt": "dark_fantasy_illustration A view of two figures with open ground between them: a man-shaped thing in a traveller's stolen brown coat, near and large, its hood up over a smooth pale face like wet clay, a sword held out level in its left hand, and ten paces before it a man in a grey cloak standing in the very same pose, his sword in his right hand, at the edge of a still black fen pool with tall dead reeds, in low green-grey fog. The one named first is near and large, towards one side; the other stands farther back and higher in the image, towards the other side, small and whole. There is a wide clear gap between them. Both are dark shapes with sharp outlines. The land and the sky take up the rest and are simple. It watched how that was done, and it does it better. Dim green light on wet clay. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a man-shaped thing in a traveller's stolen brown coat, near and large, its hood up over a smooth pale face like wet clay, a sword held out level in its left hand, and ten paces before it a man in a grey cloak standing in the very same pose, his sword in his right hand",
+      "setting": "at the edge of a still black fen pool with tall dead reeds, in low green-grey fog",
+      "mood": "It watched how that was done, and it does it better. Dim green light on wet clay.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "pair",
+      "for": "card/o_givenback",
+      "painted": "2026-12-30T11:38:55Z",
       "keep": [
         768,
         960
@@ -25322,6 +25582,110 @@
       ],
       "saved": "png"
     },
+    "card/o_riseagain": {
+      "seed": 420748265,
+      "prompt": "dark_fantasy_illustration A full-length view, from the side, of four burned townspeople in a few black rags, charred black and cracked grey like burnt logs, getting up on their knees out of deep grey ash, one behind the other, the ash pouring from their shoulders, on an ancient paved road before the black shell of a town gate, with red embers glowing under the ash and drifting smoke behind them. Every figure is seen whole, from head to foot, large, in the middle and upper part of the image, with some ground below. The figures are the sharpest and brightest thing in the image; what lies behind them is dimmer and simpler. Falling was nothing new to them. A dull red glow from below through smoke. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "four burned townspeople in a few black rags, charred black and cracked grey like burnt logs, getting up on their knees out of deep grey ash, one behind the other, the ash pouring from their shoulders",
+      "setting": "on an ancient paved road before the black shell of a town gate, with red embers glowing under the ash and drifting smoke behind them",
+      "mood": "Falling was nothing new to them. A dull red glow from below through smoke.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "deed",
+      "for": "card/o_riseagain",
+      "painted": "2026-12-30T11:51:23Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
+    "card/o_riverrises": {
+      "seed": 676879010,
+      "prompt": "dark_fantasy_illustration A close view of a gaunt stooped old ferryman standing quite still in the stern of his flat boat, in a deep hood and a long patched brown coat, a small iron lantern raised beside his face, while black river water pours in over the low side of the boat and covers the planks, on a wide river at night, with the thick guide rope dim above him under a starless dark green sky. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. He has seen it come in before, and he knows how high. One small yellow flame on black water. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a gaunt stooped old ferryman standing quite still in the stern of his flat boat, in a deep hood and a long patched brown coat, a small iron lantern raised beside his face, while black river water pours in over the low side of the boat and covers the planks",
+      "setting": "on a wide river at night, with the thick guide rope dim above him under a starless dark green sky",
+      "mood": "He has seen it come in before, and he knows how high. One small yellow flame on black water.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "close",
+      "for": "card/o_riverrises",
+      "painted": "2026-12-30T11:45:32Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/o_rope": {
       "seed": 1533613930,
       "prompt": "dark_fantasy_illustration A close view of a frayed rope noose hanging open right before us, large and near, and beyond it, small, three hanged men in grey rags coming slowly towards us on the tips of their bare feet, their necks stretched long and their heads lolling, each trailing a rope behind him, on an old road between bare black trees, in a clear cold night under a full white moon. It is large and in the middle of the image, and it is the sharpest and brightest thing in it; what lies around it is dimmer and simpler. Quiet and thorough: three nooses are taken, and this one is not. White moonlight, black rope. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -25478,6 +25842,58 @@
       ],
       "saved": "png"
     },
+    "card/o_stirs": {
+      "seed": 3164653127,
+      "prompt": "dark_fantasy_illustration An extreme close-up of the large bony hand of a dead king closing slowly round the carved arm of a stone throne, dust and small crumbs of mortar running down between the bones, the edge of a rotted purple sleeve above the wrist, in a great burial vault, with one guttering torch dim behind it. It is seen from very near and is very large: it fills the middle of the image, and parts of it pass out of sight at the sides. Only this one small part of the world is seen. Its most telling part lies in the middle of the image and is the sharpest and brightest thing in it; the little that shows behind it is near, dim and simple. He has not moved in four hundred years. Low torchlight on bone and falling dust. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "the large bony hand of a dead king closing slowly round the carved arm of a stone throne, dust and small crumbs of mortar running down between the bones, the edge of a rotted purple sleeve above the wrist",
+      "setting": "in a great burial vault, with one guttering torch dim behind it",
+      "mood": "He has not moved in four hundred years. Low torchlight on bone and falling dust.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "detail",
+      "for": "card/o_stirs",
+      "painted": "2026-12-30T11:38:18Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
     "card/o_turn": {
       "seed": 1934003581,
       "prompt": "dark_fantasy_illustration A low view from the ground, looking steeply up at a tall starved grey creature unfolding to its full height on the road, a child's torn linen nightshirt hanging from its shoulders like a rag, its arms long and thin as bare branches reaching down towards us, a small pale child's head with black eyes bent low on a long neck, on an empty moorland road at night, before a huge pale full moon in a black sky. It stands high above the eye and rises through the middle of the image. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple. It was never a child. Cold moonlight behind a shape that does not stop growing. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -25507,6 +25923,58 @@
       "shot": "below",
       "for": "card/o_turn",
       "painted": "2026-12-29T15:26:12Z",
+      "keep": [
+        768,
+        960
+      ],
+      "original": [
+        896,
+        1120
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        896,
+        1120
+      ],
+      "saved": "png"
+    },
+    "card/o_wakes": {
+      "seed": 2369351823,
+      "prompt": "dark_fantasy_illustration A low view from the ground, looking steeply up at a tall broad skeleton in a corroded scale hauberk and a rotted purple mantle standing up from a stone throne, a pale crown on the bare skull, both arms spread wide, and at both sides of him the seated skeletons of his court lifting their heads, at the head of a great burial vault, with two torches flaring up high at the pillars behind him. It stands high above the eye and rises through the middle of the image. It is the sharpest and most strongly lit thing in the image; what lies behind it is flat and simple. The court wakes because the king has. High red torchlight on pale bone. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a tall broad skeleton in a corroded scale hauberk and a rotted purple mantle standing up from a stone throne, a pale crown on the bare skull, both arms spread wide, and at both sides of him the seated skeletons of his court lifting their heads",
+      "setting": "at the head of a great burial vault, with two torches flaring up high at the pillars behind him",
+      "mood": "The court wakes because the king has. High red torchlight on pale bone.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        896,
+        1120
+      ],
+      "shot": "below",
+      "for": "card/o_wakes",
+      "painted": "2026-12-30T11:59:12Z",
       "keep": [
         768,
         960
@@ -60979,6 +61447,159 @@
       ],
       "saved": "png"
     },
+    "figure/asker-anatomist": {
+      "seed": 836247271,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: an anatomist, a delicate man of thirty-five with a long white face, bloodless lips and pale lashes, in a spotless grey coat with the cuffs folded back, holding up a jointed skeleton hand on a brass stand and comparing it with his own spread fingers, in a vaulted cellar, with shrouded tables and shelves of labelled jars dim behind him, lit by a cluster of candles. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Courteous, absorbed, and looking at your hands. Close white candlelight, cold stone behind. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an anatomist, a delicate man of thirty-five with a long white face, bloodless lips and pale lashes, in a spotless grey coat with the cuffs folded back, holding up a jointed skeleton hand on a brass stand and comparing it with his own spread fingers",
+      "setting": "in a vaulted cellar, with shrouded tables and shelves of labelled jars dim behind him, lit by a cluster of candles",
+      "mood": "Courteous, absorbed, and looking at your hands. Close white candlelight, cold stone behind.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/asker-anatomist",
+      "painted": "2026-12-30T11:57:34Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/asker-bannerman": {
+      "seed": 2490716279,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: an old standard-bearer, a big worn man of sixty with a grey plaited beard, a flattened nose and one clouded eye, in rusted mail under a colourless surcoat, both hands clenched round the pole of a tattered banner so faded that nothing on it can be made out, in the breach of a ruined wall, with rubble and leaning pikes dim behind him, under a windy orange sky. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Loyal to something nobody can name. Low orange light through torn cloth. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an old standard-bearer, a big worn man of sixty with a grey plaited beard, a flattened nose and one clouded eye, in rusted mail under a colourless surcoat, both hands clenched round the pole of a tattered banner so faded that nothing on it can be made out",
+      "setting": "in the breach of a ruined wall, with rubble and leaning pikes dim behind him, under a windy orange sky",
+      "mood": "Loyal to something nobody can name. Low orange light through torn cloth.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/asker-bannerman",
+      "painted": "2026-12-30T12:00:48Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/asker-bell-ringer": {
+      "seed": 1907009128,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a bell-ringer, a short powerful woman of fifty-five with thick rope-scarred forearms, a square stubborn face and white wax plugs in her ears, in a dull red wool dress with the sleeves torn off, one fist wrapped in the end of a heavy bell rope that runs up out of sight, in a bare stone tower room, with a great dark bell dim above and behind her and one narrow window of dusk. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Tired, stubborn, and with one thing left to do. Blue dusk from one slit window, dark bronze above. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a bell-ringer, a short powerful woman of fifty-five with thick rope-scarred forearms, a square stubborn face and white wax plugs in her ears, in a dull red wool dress with the sleeves torn off, one fist wrapped in the end of a heavy bell rope that runs up out of sight",
+      "setting": "in a bare stone tower room, with a great dark bell dim above and behind her and one narrow window of dusk",
+      "mood": "Tired, stubborn, and with one thing left to do. Blue dusk from one slit window, dark bronze above.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/asker-bell-ringer",
+      "painted": "2026-12-30T11:56:35Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
     "figure/asker-captain": {
       "seed": 2265646325,
       "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a captain of foot, a scarred weary man of forty-five with a cropped brown beard and a bandage over one ear, in a dented breastplate over a mud-stained yellow gambeson, unrolling a torn map across his forearm and pointing at it with a gloved finger, his eyes on us, at the edge of a night camp, with a handful of sitting men round one fire dim behind him, under a black sky with sparks in it. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Short of men, short of time, and honest about both. Firelight from behind and one side. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -61183,6 +61804,108 @@
       ],
       "saved": "png"
     },
+    "figure/asker-envoy": {
+      "seed": 2285937486,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: an envoy, a slim well-groomed man of forty with a neat black beard and worried brown eyes, in a deep blue travelling cloak with a clean white collar and mud up to the elbow on one sleeve, holding out a folded letter closed with a large red wax seal, at a deserted ferry landing, with a riderless tired horse dim behind him, under low rain clouds. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Manners first, and fear close behind them. Wet grey light, one red seal. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an envoy, a slim well-groomed man of forty with a neat black beard and worried brown eyes, in a deep blue travelling cloak with a clean white collar and mud up to the elbow on one sleeve, holding out a folded letter closed with a large red wax seal",
+      "setting": "at a deserted ferry landing, with a riderless tired horse dim behind him, under low rain clouds",
+      "mood": "Manners first, and fear close behind them. Wet grey light, one red seal.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/asker-envoy",
+      "painted": "2026-12-30T11:47:37Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/asker-fencer": {
+      "seed": 1497838298,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a fencing-mistress, a straight-backed woman of fifty with a hard handsome face, a white scar through one eyebrow and iron-grey hair pinned tight, in a buttoned black leather doublet, holding a thin straight sword level across her body with two fingers under the blade to test its balance, in a bare practice hall, with chalk lines on the floor and a rack of blades dim behind her, in high grey window light. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Attentive, unimpressed, and ready to be surprised. High cold daylight on steel. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a fencing-mistress, a straight-backed woman of fifty with a hard handsome face, a white scar through one eyebrow and iron-grey hair pinned tight, in a buttoned black leather doublet, holding a thin straight sword level across her body with two fingers under the blade to test its balance",
+      "setting": "in a bare practice hall, with chalk lines on the floor and a rack of blades dim behind her, in high grey window light",
+      "mood": "Attentive, unimpressed, and ready to be surprised. High cold daylight on steel.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/asker-fencer",
+      "painted": "2026-12-30T11:40:33Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
     "figure/asker-friar": {
       "seed": 2436827105,
       "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a wandering confessor, a tall bone-thin friar of sixty with a grey tonsure, sunken cheeks and heavy dark eyes, in a rope-belted habit of undyed black wool, holding a knotted cord looped over one raised hand, the other laid flat on his own breast, in the mouth of a rock-cut chapel, with rows of burnt-down candles dim behind him, in thin blue light from above. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Merciful in a way that costs something. Thin blue light, a last few candle flames. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -61333,6 +62056,159 @@
         62,
         742,
         1027
+      ],
+      "saved": "png"
+    },
+    "figure/asker-lender": {
+      "seed": 2169974573,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a moneylender, a small smiling man of fifty with a round pink face, a fringe of white hair and tiny wire-rimmed spectacles, in a good plum-coloured coat with fur cuffs, offering us a small open box of silver coins on both palms, in a panelled counting room, with iron-bound chests and a barred window dim behind him, in cold afternoon light. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Kindly, comfortable, and never in a hurry. Cool window light on silver and plum wool. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a moneylender, a small smiling man of fifty with a round pink face, a fringe of white hair and tiny wire-rimmed spectacles, in a good plum-coloured coat with fur cuffs, offering us a small open box of silver coins on both palms",
+      "setting": "in a panelled counting room, with iron-bound chests and a barred window dim behind him, in cold afternoon light",
+      "mood": "Kindly, comfortable, and never in a hurry. Cool window light on silver and plum wool.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/asker-lender",
+      "painted": "2026-12-30T11:46:11Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/asker-singer": {
+      "seed": 1780080903,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a travelling singer, a stout woman of forty-five with a flushed wide face, a chipped front tooth and dark hair piled under a green hat with a broken feather, in a travel-stained gown of green and brown stripes, holding a small round-bellied lute by the neck and biting the end of a quill, by the tail of a wagon, with a cooking pot and a slack rope of washing dim behind her, under a pink evening sky. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Hungry for an ending, and not particular whose. Soft pink evening light on green. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a travelling singer, a stout woman of forty-five with a flushed wide face, a chipped front tooth and dark hair piled under a green hat with a broken feather, in a travel-stained gown of green and brown stripes, holding a small round-bellied lute by the neck and biting the end of a quill",
+      "setting": "by the tail of a wagon, with a cooking pot and a slack rope of washing dim behind her, under a pink evening sky",
+      "mood": "Hungry for an ending, and not particular whose. Soft pink evening light on green.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/asker-singer",
+      "painted": "2026-12-30T11:55:59Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/asker-snarer": {
+      "seed": 3495209866,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a fowler, a lean silent woman of thirty with a narrow wind-burnt face, cropped black hair and very still grey eyes, in a cloak covered with brown and grey feathers, holding a folded net over one arm and a finger raised to her lips, among tall frozen reeds, with a stretch of white water and a line of geese dim behind her, under a pale yellow winter dawn. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Quiet, patient, and used to waiting for things to come. Pale winter dawn through reeds. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a fowler, a lean silent woman of thirty with a narrow wind-burnt face, cropped black hair and very still grey eyes, in a cloak covered with brown and grey feathers, holding a folded net over one arm and a finger raised to her lips",
+      "setting": "among tall frozen reeds, with a stretch of white water and a line of geese dim behind her, under a pale yellow winter dawn",
+      "mood": "Quiet, patient, and used to waiting for things to come. Pale winter dawn through reeds.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/asker-snarer",
+      "painted": "2026-12-30T11:39:53Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
       ],
       "saved": "png"
     },
@@ -62149,6 +63025,414 @@
         0,
         832,
         1152
+      ],
+      "saved": "png"
+    },
+    "figure/heir-captains": {
+      "seed": 2408859068,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: three sea captains side by side, the middle one a scarred woman of forty with a shaved head, a huge red-bearded man at her left and a lean old man with one white eye at her right, all in sealskin, each with one hand on a knife and the other on the same sea chest, on a shingle beach, with three drawn-up longships and a slate-grey sea dim behind their shoulders under a storm sky. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Suspicious, equal, and not for long. Hard silver sea light from one side on wet fur and iron. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "three sea captains side by side, the middle one a scarred woman of forty with a shaved head, a huge red-bearded man at her left and a lean old man with one white eye at her right, all in sealskin, each with one hand on a knife and the other on the same sea chest",
+      "setting": "on a shingle beach, with three drawn-up longships and a slate-grey sea dim behind their shoulders under a storm sky",
+      "mood": "Suspicious, equal, and not for long. Hard silver sea light from one side on wet fur and iron.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/heir-captains",
+      "painted": "2026-12-30T11:49:45Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/heir-jorent": {
+      "seed": 2397059125,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: the last alderman of a port, a stout clean-shaven man of sixty under a black velvet cap, in a dark blue gown with squirrel fur at the neck, a heavy ring of twelve iron keys hanging from his belt, three folded packets with broken red wax seals fanned in one hand, at the middle of a long council table with eleven empty chairs, dim behind his shoulders, lit by a single hanging lamp. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Tidy, patient, and in no hurry. Warm lamplight from above on wax and iron, cold blue dark over the empty chairs. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "the last alderman of a port, a stout clean-shaven man of sixty under a black velvet cap, in a dark blue gown with squirrel fur at the neck, a heavy ring of twelve iron keys hanging from his belt, three folded packets with broken red wax seals fanned in one hand",
+      "setting": "at the middle of a long council table with eleven empty chairs, dim behind his shoulders, lit by a single hanging lamp",
+      "mood": "Tidy, patient, and in no hurry. Warm lamplight from above on wax and iron, cold blue dark over the empty chairs.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/heir-jorent",
+      "painted": "2026-12-30T11:54:00Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/heir-odrek": {
+      "seed": 1198556636,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: an earl of twelve, a thin dark-haired boy with a pale guarded face and pale grey eyes, in a fine borrowed blood-red tunic too large for him, with a wolf-fur cloak folded over one arm, standing very straight with his hands at his sides, in a rich strange hall, with one tall guard's spear and a shut oak door dim behind his shoulders. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Polite, watchful, and a long way from home. Low amber candlelight on the boy, heavy brown shadow behind him. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "an earl of twelve, a thin dark-haired boy with a pale guarded face and pale grey eyes, in a fine borrowed blood-red tunic too large for him, with a wolf-fur cloak folded over one arm, standing very straight with his hands at his sides",
+      "setting": "in a rich strange hall, with one tall guard's spear and a shut oak door dim behind his shoulders",
+      "mood": "Polite, watchful, and a long way from home. Low amber candlelight on the boy, heavy brown shadow behind him.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/heir-odrek",
+      "painted": "2026-12-30T11:52:21Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/heir-talek": {
+      "seed": 869998530,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a steward, a narrow stooped man of fifty with a smooth grey face, thinning black hair and mild wet eyes, in a dull violet wool gown with a silver chain of office, bending forward with one hand cupped behind his ear, the other raised to ask for silence, beside a high-backed chair whose sitter is only a dark shape under a grey mantle, in a cold stone hall under thin violet dusk. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Soft-voiced, obedient, and in charge. Cold violet light on his cheek, the chair beside him left in black shadow. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a steward, a narrow stooped man of fifty with a smooth grey face, thinning black hair and mild wet eyes, in a dull violet wool gown with a silver chain of office, bending forward with one hand cupped behind his ear, the other raised to ask for silence",
+      "setting": "beside a high-backed chair whose sitter is only a dark shape under a grey mantle, in a cold stone hall under thin violet dusk",
+      "mood": "Soft-voiced, obedient, and in charge. Cold violet light on his cheek, the chair beside him left in black shadow.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/heir-talek",
+      "painted": "2026-12-30T11:44:10Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/heir-tavra": {
+      "seed": 2746332753,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a new queen, a tall spare woman of fifty with a long sallow face and heavy-lidded eyes under a white linen coif, in a plain black habit with a worn fur collar laid over it, a thin gold circlet held in both hands before her like a borrowed dish, in a high stone hall, with a tall empty chair and one narrow window of pale morning light dim behind her shoulders. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Calm, unwilling, and not to be moved. Cool morning light from one side on white linen and black wool. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a new queen, a tall spare woman of fifty with a long sallow face and heavy-lidded eyes under a white linen coif, in a plain black habit with a worn fur collar laid over it, a thin gold circlet held in both hands before her like a borrowed dish",
+      "setting": "in a high stone hall, with a tall empty chair and one narrow window of pale morning light dim behind her shoulders",
+      "mood": "Calm, unwilling, and not to be moved. Cool morning light from one side on white linen and black wool.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/heir-tavra",
+      "painted": "2026-12-30T12:01:28Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/heir-tavrel": {
+      "seed": 3989598051,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a new king, a lean weathered man of forty-five with a long sallow face, a braided grey-brown beard and salt-cracked lips, in a sealskin coat with a faded blood-red velvet mantle over one shoulder and a plain gold circlet set crooked on his wet hair, one hand resting on a stack of thick leather books, in the inner yard of a high stone castle, with a fire of burning books and drifting grey ash dim behind his shoulders under a low evening sky. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Bitter, patient, and paid at last. Orange firelight from below on one side of the face, cold blue dusk on the other. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a new king, a lean weathered man of forty-five with a long sallow face, a braided grey-brown beard and salt-cracked lips, in a sealskin coat with a faded blood-red velvet mantle over one shoulder and a plain gold circlet set crooked on his wet hair, one hand resting on a stack of thick leather books",
+      "setting": "in the inner yard of a high stone castle, with a fire of burning books and drifting grey ash dim behind his shoulders under a low evening sky",
+      "mood": "Bitter, patient, and paid at last. Orange firelight from below on one side of the face, cold blue dusk on the other.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/heir-tavrel",
+      "painted": "2026-12-30T11:58:13Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/heir-ulvan": {
+      "seed": 2373905037,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a new prince of the Church, a thin sharp-nosed man of fifty with a shaved chin, long thin fingers and small dark eyes, in a deep teal cope stiff with gold thread that was cut for a bigger man, a string of green wax seals hanging from one hand, in a vaulted chancel, with an iron money chest and tall candles burning dim behind his shoulders. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Exact, indebted, and open for business. Warm candlelight on gold thread and wax, cold stone beyond. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a new prince of the Church, a thin sharp-nosed man of fifty with a shaved chin, long thin fingers and small dark eyes, in a deep teal cope stiff with gold thread that was cut for a bigger man, a string of green wax seals hanging from one hand",
+      "setting": "in a vaulted chancel, with an iron money chest and tall candles burning dim behind his shoulders",
+      "mood": "Exact, indebted, and open for business. Warm candlelight on gold thread and wax, cold stone beyond.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/heir-ulvan",
+      "painted": "2026-12-30T11:49:08Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
+      ],
+      "saved": "png"
+    },
+    "figure/heir-wynflaed": {
+      "seed": 1816988635,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a queen in her own name, a fair broad-faced woman of forty with straw-coloured braids pinned under a white veil and tired blue eyes, in a plain ochre wool gown with a black mourning band round the sleeve, a goose quill in her right hand and a stick of red sealing wax in her left, at a table in a timbered hall hung with old shields, with an empty saddle on a wooden stand dim behind her shoulders. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Grieving, practical, and finished with war. Clear grey morning light from a high window on her face and hands. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a queen in her own name, a fair broad-faced woman of forty with straw-coloured braids pinned under a white veil and tired blue eyes, in a plain ochre wool gown with a black mourning band round the sleeve, a goose quill in her right hand and a stick of red sealing wax in her left",
+      "setting": "at a table in a timbered hall hung with old shields, with an empty saddle on a wooden stand dim behind her shoulders",
+      "mood": "Grieving, practical, and finished with war. Clear grey morning light from a high window on her face and hands.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/heir-wynflaed",
+      "painted": "2026-12-30T11:43:31Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 29,
+        "right": 29,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        29,
+        40,
+        774,
+        1072
       ],
       "saved": "png"
     },
@@ -63223,6 +64507,57 @@
       ],
       "saved": "png"
     },
+    "figure/keeper-fossor": {
+      "seed": 4277597635,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a gravedigger, a broad squat man of fifty-five with a ruddy pitted face, a grey stubble and earth in every crease, in a black felt hat with a drooping brim and a sheepskin over a brown smock, leaning on the worn handle of a spade and looking us slowly up and down as if taking a measure, in a churchyard, with a row of open graves and leaning stone markers dim behind him, under a heavy violet evening sky. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Friendly, practical, and a little ahead of time. Violet dusk, wet black earth. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a gravedigger, a broad squat man of fifty-five with a ruddy pitted face, a grey stubble and earth in every crease, in a black felt hat with a drooping brim and a sheepskin over a brown smock, leaning on the worn handle of a spade and looking us slowly up and down as if taking a measure",
+      "setting": "in a churchyard, with a row of open graves and leaning stone markers dim behind him, under a heavy violet evening sky",
+      "mood": "Friendly, practical, and a little ahead of time. Violet dusk, wet black earth.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/keeper-fossor",
+      "painted": "2026-12-30T11:36:54Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 42,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        29,
+        790,
+        1094
+      ],
+      "saved": "png"
+    },
     "figure/keeper-good-house": {
       "seed": 116331795,
       "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: an innkeeper, a tall well-fed man of fifty with a smooth pink face, thin fair hair and a careful smile, in a dark red wool doublet with pewter buttons and a white linen apron, a lit brass candlestick in one hand and a ring of iron keys in the other, in a panelled common room, with pewter plates on a dresser and a bright hearth dim behind his shoulders. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Polite, exact, and expensive. Steady warm firelight on clean linen and pewter. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
@@ -64036,6 +65371,57 @@
         18,
         806,
         1116
+      ],
+      "saved": "png"
+    },
+    "figure/keeper-packwoman": {
+      "seed": 770809832,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a pedlar woman of fifty, tall and rawboned, with a long wind-reddened face and grey hair cropped at the jaw, in a faded blue wool coat with a great wicker basket strapped to her back, counting something off on the fingers of one raised hand with a wooden tally stick in the other, on a bare hill road, with a stone waymarker and a thread of smoke from a far village dim behind her, under a white windy winter sky. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Brisk, exact, and already thinking of the next parish. Clean cold daylight on faded blue. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a pedlar woman of fifty, tall and rawboned, with a long wind-reddened face and grey hair cropped at the jaw, in a faded blue wool coat with a great wicker basket strapped to her back, counting something off on the fingers of one raised hand with a wooden tally stick in the other",
+      "setting": "on a bare hill road, with a stone waymarker and a thread of smoke from a far village dim behind her, under a white windy winter sky",
+      "mood": "Brisk, exact, and already thinking of the next parish. Clean cold daylight on faded blue.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/keeper-packwoman",
+      "painted": "2026-12-30T11:59:51Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
       ],
       "saved": "png"
     },
@@ -65005,6 +66391,57 @@
         0,
         832,
         1152
+      ],
+      "saved": "png"
+    },
+    "figure/lead-mare": {
+      "seed": 565664360,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: a ploughman of forty-five with a wide sunburnt grin and a missing tooth, in a mud-stained smock and a straw hat, holding up one bandaged hand before his face, the other hand resting on a worn leather bridle over his shoulder, at the edge of a ploughed field, with a pair of oxen dim behind him under a wide windy sky with torn white cloud. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Bitten, and proud of it. Windy daylight on brown earth and a white bandage. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a ploughman of forty-five with a wide sunburnt grin and a missing tooth, in a mud-stained smock and a straw hat, holding up one bandaged hand before his face, the other hand resting on a worn leather bridle over his shoulder",
+      "setting": "at the edge of a ploughed field, with a pair of oxen dim behind him under a wide windy sky with torn white cloud",
+      "mood": "Bitten, and proud of it. Windy daylight on brown earth and a white bandage.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/lead-mare",
+      "painted": "2026-12-30T11:48:08Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 34,
+        "bottom": 0
+      },
+      "kept": [
+        12,
+        34,
+        807,
+        1118
       ],
       "saved": "png"
     },
@@ -66688,6 +68125,57 @@
         15,
         810,
         1122
+      ],
+      "saved": "png"
+    },
+    "figure/ruler-council": {
+      "seed": 1965964452,
+      "prompt": "dark_fantasy_illustration A half-length view of one person, from the waist up: three aldermen of a port side by side, the middle one stout, sixty and clean-shaven under a black velvet cap, a gaunt grey-bearded man at his left and a pale younger one at his right, all in dark blue gowns with squirrel fur at the neck, the middle one holding a large iron key against his chest, before an iron-bound door with many locks, dim behind their shoulders, lit by a hanging lamp. The head is in the upper middle of the image and the person fills most of it, clearly lit and boldly drawn; the image ends at the waist, and what lies behind is dim and simple. Polite, patient, and exact to the penny. Warm lamplight from above on fur and iron, cold blue dark at the edges. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "three aldermen of a port side by side, the middle one stout, sixty and clean-shaven under a black velvet cap, a gaunt grey-bearded man at his left and a pale younger one at his right, all in dark blue gowns with squirrel fur at the neck, the middle one holding a large iron key against his chest",
+      "setting": "before an iron-bound door with many locks, dim behind their shoulders, lit by a hanging lamp",
+      "mood": "Polite, patient, and exact to the penny. Warm lamplight from above on fur and iron, cold blue dark at the edges.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        832,
+        1152
+      ],
+      "for": "figure/ruler-council",
+      "painted": "2026-12-30T11:42:11Z",
+      "keep": [
+        624,
+        864
+      ],
+      "original": [
+        832,
+        1152
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        832,
+        1152
       ],
       "saved": "png"
     },
@@ -71613,6 +73101,57 @@
         0,
         1024,
         1024
+      ],
+      "saved": "png"
+    },
+    "gear/drowned-clapper": {
+      "seed": 3096001934,
+      "prompt": "dark_fantasy_illustration A very close view of a single object: the iron clapper of a church bell, a straight thick bar as long as a forearm that ends in one round heavy ball, green and black from long years under water, with a worn leather thong tied through the ring at its upper end, lying on a wet flat stone among dark water weed, in the cold grey light of a misty morning from one side. The object is seen whole and large: it stands in the middle and reaches almost from side to side of the image, clearly lit and boldly drawn; what lies under and behind it is near, dark and simple, so that it reads at a glance even when the image is shown very small. It has been silent for a long time, and it is listening. Cold wet light on black iron. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "the iron clapper of a church bell, a straight thick bar as long as a forearm that ends in one round heavy ball, green and black from long years under water, with a worn leather thong tied through the ring at its upper end",
+      "setting": "lying on a wet flat stone among dark water weed, in the cold grey light of a misty morning from one side",
+      "mood": "It has been silent for a long time, and it is listening. Cold wet light on black iron.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1024,
+        1024
+      ],
+      "for": "gear/drowned-clapper",
+      "painted": "2026-12-30T12:02:28Z",
+      "keep": [
+        512,
+        512
+      ],
+      "original": [
+        1024,
+        1024
+      ],
+      "whole": false,
+      "cut": {
+        "left": 43,
+        "right": 43,
+        "top": 0,
+        "bottom": 23
+      },
+      "kept": [
+        43,
+        31,
+        938,
+        938
       ],
       "saved": "png"
     },
@@ -77134,6 +78673,57 @@
       ],
       "for": "place/lead-mare",
       "painted": "2026-12-30T08:11:57Z",
+      "keep": [
+        1216,
+        832
+      ],
+      "original": [
+        1216,
+        832
+      ],
+      "whole": false,
+      "cut": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "kept": [
+        0,
+        0,
+        1216,
+        832
+      ],
+      "saved": "png"
+    },
+    "place/lead-patrol": {
+      "seed": 120149352,
+      "prompt": "dark_fantasy_illustration A wide view, from a few steps away, of a small tidy camp in a snowy pine wood, with one low fire, three patched grey tents in a straight line, three spears stacked upright together, a row of nine wooden markers in the snow of which six lean, with blue shadows between the trunks, under a white winter evening sky. What is named first lies near the middle of the image and is the sharpest and brightest thing in it; the place around it is seen, and is dimmer and simpler. Nobody has told them that it is over. A small warm fire in a great deal of blue snow. The time is the late Middle Ages, in northern Europe. The scene continues beyond every edge of the image.",
+      "subject": "a small tidy camp in a snowy pine wood, with one low fire, three patched grey tents in a straight line, three spears stacked upright together, a row of nine wooden markers in the snow of which six lean",
+      "setting": "with blue shadows between the trunks, under a white winter evening sky",
+      "mood": "Nobody has told them that it is over. A small warm fire in a great deal of blue snow.",
+      "model": "flux1-dev",
+      "files": {
+        "unet_name": "flux1-dev.safetensors",
+        "clip_name1": "t5xxl_fp16.safetensors",
+        "clip_name2": "clip_l.safetensors",
+        "vae_name": "ae.safetensors"
+      },
+      "lora": "dark_fantasy_illustration_Flux-000031.safetensors",
+      "loraStrength": 0.9,
+      "settings": {
+        "steps": 28,
+        "cfg": 1,
+        "guidance": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple"
+      },
+      "paint": [
+        1216,
+        832
+      ],
+      "for": "place/lead-patrol",
+      "painted": "2026-12-30T11:54:39Z",
       "keep": [
         1216,
         832

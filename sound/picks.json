@@ -1,4 +1,18 @@
 {
+  "spear": [
+    {
+      "way": "b",
+      "name": "Shaft and mail",
+      "prompt": "TrackType: SFX, an ash spear thrust into chainmail, links bursting, thick stab into flesh, hard cracking attack, dense crunchy mids, heavy bass punch, saturated, cinematic film sound design, short tail",
+      "seconds": 2,
+      "seed": 60404,
+      "model": "stable_audio_3_medium.safetensors",
+      "steps": 8,
+      "cfg": 1,
+      "made": "2026-12-30T10:39:16Z",
+      "take": 4
+    }
+  ],
   "foe-dies": [
     {
       "way": "a",
@@ -61,6 +75,28 @@
       "cfg": 1,
       "made": "2026-12-30T10:30:59Z",
       "take": 5
+    }
+  ],
+  "mus-fight": [
+    {
+      "way": "d",
+      "name": "Sung: war chant",
+      "prompt": "Dark ancient war chant, one harsh male leader answered by a large group of low male voices shouting in unison. Heavy frame drums, stamping feet, low war horn, grinding low strings. Grim and menacing, growing louder to the end. Live acoustic recording, no modern drums, no synthesizer.",
+      "seconds": 120,
+      "seed": 78008,
+      "model": "ace_music_v1_flash_int8_convrot.safetensors",
+      "steps": 15,
+      "cfg": 1,
+      "made": "2026-12-30T10:35:10Z",
+      "lyrics": "[Intro - Frame Drums, Low War Horn]\n\n[Verse 1 - Male Leader, Group Answers, Frame Drums]\nFerrum surgit! (Surgit!)\nTerra tremit! (Tremit!)\nSta in linea! (Sta!)\nNemo cedit! (Nemo!)\n\n[Chorus - Low Male Group, Unison, Heavy Drums]\nOssa, cinis, ferrum, nox!\nOssa, cinis, una vox!\n\n[Interlude - Frame Drums Alone, Quiet]\n(Hoo)\n(Hoo)\n\n[Verse 2 - Male Leader, Group Answers, Louder]\nPorta cadit! (Cadit!)\nMurus ardet! (Ardet!)\nSta in sanguine! (Sta!)\nNemo cedit! (Nemo!)\n\n[Chorus - Full Male Group, Loudest, War Horn]\nOssa, cinis, ferrum, nox!\nOssa, cinis, una vox!",
+      "plan": {
+        "bpm": 92,
+        "key": "E minor",
+        "time": "4",
+        "language": "la",
+        "score": true
+      },
+      "take": 8
     }
   ]
 }
