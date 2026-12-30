@@ -4001,6 +4001,9 @@ const DOUBTS = [
 // ---- The rivals (design/cards/rivals.js): nine wanderers who live as you do, their cards and their trophies are added here, from a file of their own ----
 { const RV = typeof require === 'function' ? require('./rivals.js') : root.Rivals; if (RV) RV.foes({ cards, foes }); }
 
+// ---- The pursuers (design/cards/hunters.js): nine who come after you for something you did, their cards and their trophies are added here, from a file of their own ----
+{ const HN = typeof require === 'function' ? require('./hunters.js') : root.Hunters; if (HN) HN.foes({ cards, foes }); }
+
 const api = { MODEL, TWO_SIDES, BURDENS, BURDEN_CAP, CANNOT, cards, SHARED, STANDINS, foes, BUDGET, PROCESS, IDEAS, DOUBTS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Foes = api;
 })(typeof self !== 'undefined' ? self : this);

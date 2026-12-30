@@ -28,6 +28,7 @@ says how work is done here, what is built, what is open, and in which order it i
 | The ledger (key J): tidings and promises, realms, people, places, the chart, the chronicle; only what the player has learned | `ledger.js` (`S.map.log`) | `data/ledger.js`; the chart's pictures in `img/chart/` (`CHART_LEDGER=1 node design/world/maps/make-chart.js`, anew when the map changes) | `ui/ledger-view.js`, block THE LEDGER in `ui/run-view.js` | `MAP.md`, `design/world/living/LEDGER.md` |
 | Keepers, the week, a town's day, strangers | `keepers.js` | `data/keepers.js`, `data/days.js`, `data/strangers.js` | block KEEPERS in `ui/run-view.js` | `design/world/living/KEEPERS.md` |
 | People on the road, and rival wanderers: who is where on which day, meetings, what a rival does and does to your errands | `wanderers.js` (`S.map.road`) | `data/wanderers.js`; the rivals as enemies, with their cards, plans, and voices: `design/cards/rivals.js` | `ui/wanderers-view.js`, block THE ROAD in `ui/run-view.js` | `MAP.md`, `design/world/living/WANDERERS.md` |
+| How you travel (march, forced, by night, caravan, off the road), the leads to places on no chart, and who is after you | `ways.js` (`S.map.ways`) | `data/ways.js`, `data/leads.js`; the nine pursuers as enemies, with their cards, plans, and voices, and the Burden Footsore: `design/cards/hunters.js` | `ui/ways-view.js`, block THE WAYS in `ui/run-view.js` | `MAP.md`, `design/world/living/WAYS.md` |
 | The Gauntlet: fights and drafting without the map | `gauntlet.js` | as the run | `ui/gauntlet-view.js` | `design/gauntlet/GAUNTLET.md` |
 
 Data is built: `node play/game/data/make-places.js`, then `node play/game/data/build.js` (writes `data/game.js`). The map: `node play/game/make-world.js`.
@@ -35,7 +36,7 @@ The Studio's list of pictures: `node art/studio/data/make-assets.js`. The catalo
 A new or changed plan of an enemy: `node design/cards/tune-foes.js <its id>` sets its numbers (a minute), then `data/build.js` again.
 
 **Tests.** In `play/game/`: `fight`, `cards-exp1`, `run` (argument 4), `land`, `world` (SEEDS=1 RUNS=40), `company`, `foes3`, `plans`, `troubles`, `deeds`, `keepers`,
-`gauntlet`, `ledger`, `wanderers` (each `.test.js`; `ledger` and `wanderers` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two
+`gauntlet`, `ledger`, `wanderers`, `ways` (each `.test.js`; `ledger`, `wanderers`, and `ways` with a folder also open their sheets on the page); on a folder with the game (packed by `pack.js`, or `play/game` itself): `screens`, `sheets`, `voices`, `input`. The last two
 fail when the machine is busy: run them with little beside them. Checks: `data/check-events.js`, `data/check-wording.js`, `design/cards/check-foes.js`
 (long), `art/studio/data/check-prompts.js`, `design/world/apply-renames.js --check` (after every merge that brings names).
 
@@ -45,12 +46,12 @@ merges.
 
 ## Open, in this order
 
-1. **The living map, step 5 and later** (approved): how you travel, leads, and who is after you; a land at peace, realms
-   that act, followers with work, work in camp, holdings. Not to be built: a year of seasons, and anything kept between runs. The ledger (step 3) and the
-   people on the road with the rival wanderers (step 4) are built: `LEDGER.md`, `WANDERERS.md`.
+1. **The living map, step 6 and later** (approved): a land at peace, realms that act, followers with work, work in camp, holdings. Not to be built: a year
+   of seasons, and anything kept between runs. The ledger (step 3), the people on the road with the rival wanderers (step 4), and how you travel, the leads,
+   and who is after you (step 5) are built: `LEDGER.md`, `WANDERERS.md`, `WAYS.md`.
 2. **Waiting for the designer's verdict after play:** the enemies' plans, the Gauntlet's scarcity, the round played card by card (a switch in the menu), and the deeds,
    loads, ties, and Renown of the living map (`DEEDS.md`; its open questions: fairs and sieges are rare, *Take their coin* is offered in nearly every war town, high Renown is seldom reached),
-   and the people on the road and the rivals (`WANDERERS.md`; its open questions stand at its end).
+   the people on the road and the rivals (`WANDERERS.md`), and the manners of travel, the leads, and the pursuers (`WAYS.md`): the open questions of both stand at their ends.
 3. **The playable on the web,** and the leftovers of the lore.
 
 Set aside by the designer: the name of the world. Not wanted for now: further schools (more cards for the schools there are, and playtesting, come first).
@@ -60,7 +61,7 @@ Set aside by the designer: the name of the world. Not wanted for now: further sc
 - `ui/run-view.js`: the old `title()` body is dead code. `fight.js`: the term `ring` is unused.
 - `design/world/make-places.js`, `make-rewards.js`, `make-cards.js`, and `data/check-sheet.js` print old complaints and are not looked after.
 - The test bot can walk for hundreds of days without dying in about 1 run of 100, because a day costs nothing by itself.
-- The Stone-Keeper, the Stone Rite's cards and enemies, the keepers, the strangers, the people on the road, and the rivals with their cards have no painted pictures yet; their prompts are in the Studio.
+- The Stone-Keeper, the Stone Rite's cards and enemies, the keepers, the strangers, the people on the road, the rivals and the pursuers with their cards, and the leads (who knows more, and the places) have no painted pictures yet; their prompts are in the Studio.
 - Balance, by the bots: the Stone-Keeper is weak late in the Gauntlet, the Penitent weak early; Unstained, Throw Down the Glove, and Unblinking may be
   too strong; Let It Break is weak.
 - The Revenant Knight costs more Health than he should at level 0, where he is hardly ever met. On the map the bot dies about a fifth sooner than before the enemies had plans.

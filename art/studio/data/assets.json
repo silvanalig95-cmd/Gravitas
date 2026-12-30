@@ -2588,6 +2588,149 @@
    }
   },
   {
+   "id": "enemy/h-harka",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "Harka Dry-Eye",
+   "facts": {
+    "line": "She shut her brother’s eyes, and has not shut her own since.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy strikes one heavy blow a round. No Sleep Till Then deals 2 more damage for each Burden in your deck. Footsore from forced marches counts as well.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/h-madoss",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "Madoss and His Hounds",
+   "facts": {
+    "line": "Three dogs and a man on one rope. The dogs decide where it goes.",
+    "role": "gatekeeper",
+    "several": true,
+    "band": 4,
+    "natures": [],
+    "habit": "A band of 4 with a shared Health bar. The bites give you Bleed, and Giving Tongue strikes twice as often if you have any.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/h-bastane",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "Bastane the Reasonable",
+   "facts": {
+    "line": "He has brought in forty, and quarrelled with none of them.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy fights with a long blade and a net. While you have more than half your Health, Worth More Alive is his heaviest attack. Below that, it adds 2 Irons to your deck in its place.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/h-raedwulf",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "Marshal Raedwulf",
+   "facts": {
+    "line": "Marshal to a lord who is dead. Nobody has told him to stop.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy fights from the saddle. The Second Pass strikes twice if none of your cards gave you Guard in that round.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/h-tervesse",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "Tervesse of the Questions",
+   "facts": {
+    "line": "She buys a cup at every inn, and lets people talk. They always do.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy takes your Nerve with I Asked About You. Once you have none left, the same card deals a heavy blow.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/h-household",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "The Dead Lord’s Household",
+   "facts": {
+    "line": "A steward, two grooms, a cook, and the boy. All of them sworn.",
+    "role": "gatekeeper",
+    "several": true,
+    "band": 5,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "A band of 5 with a shared Health bar. Most of their cards count the members still standing. At His Table makes every later attack 1 stronger.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/h-ulden",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "Ulden the Exact",
+   "facts": {
+    "line": "He has your word here, in writing, with the date.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy counts what you hold back. What You Kept Back deals 3 more damage for each card left in your hand when the round ends. He also takes coin, and adds Debts to your deck for this fight.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/h-uthe",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "Uthe Cold-Hand",
+   "facts": {
+    "line": "He was at rest. He wants the thing back, or the peace. Either would do.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [
+     "dead"
+    ],
+    "habit": "The enemy fills your deck with Grave-Rot and Dread for this fight. You Left It Open deals a heavy blow and heals him if a Burden is still in your hand at the end of the round.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/h-cynewulf",
+   "class": "figure",
+   "group": "pursuers",
+   "name": "Cynewulf the Barefoot",
+   "facts": {
+    "line": "He has walked after eleven sinners. Nine came back with him.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "The enemy heals himself with Prayer, and holds out The Other Cheek. If you attack in that round, he strikes through your Guard. If you do not, he loses 6 Health.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
    "id": "follower/hired-blade",
    "class": "follower",
    "group": "followers",
@@ -4023,6 +4166,18 @@
     "rarity": 1,
     "line": "Knapped, not forged. It has been sharpened away to half its length.",
     "does": "Adds The Flint Knife to your deck"
+   }
+  },
+  {
+   "id": "gear/drowned-clapper",
+   "class": "item",
+   "group": "gear",
+   "name": "The Drowned Clapper",
+   "facts": {
+    "slot": "charm",
+    "rarity": 3,
+    "line": "It hangs from your belt and never knocks against anything. People look round all the same.",
+    "does": "_At the start of every fight:_ the enemy has 4 Fear\n_At the start of every fight:_ the enemy starts with 3 Hex"
    }
   },
   {
@@ -11979,6 +12134,20 @@
    }
   },
   {
+   "id": "card/footsore",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Footsore",
+   "facts": {
+    "type": "burden",
+    "rarity": 0,
+    "school": "burden",
+    "does": "Cannot be played. When you draw this card, you have 1 less Effort this round, and this card is set aside until the fight ends.",
+    "flavour": "It is not the last mile that does it. It is the one before breakfast.",
+    "placeholderMotif": "weariness"
+   }
+  },
+  {
    "id": "card/g-loose",
    "class": "card",
    "group": "cards-bound",
@@ -13801,7 +13970,8 @@
     "playedBy": [
      "enemy/bailiffs",
      "enemy/taxfarmer",
-     "enemy/creditor"
+     "enemy/creditor",
+     "enemy/h-ulden"
     ],
     "placeholderMotif": "torch"
    }
@@ -14240,7 +14410,8 @@
      "enemy/tollmen",
      "enemy/bailiffs",
      "enemy/taxfarmer",
-     "enemy/men-at-arms"
+     "enemy/men-at-arms",
+     "enemy/h-household"
     ],
     "placeholderMotif": "hew"
    }
@@ -18276,15 +18447,16 @@
   {
    "id": "card/e_latch",
    "class": "card",
-   "group": "cards-foe-ordinary",
+   "group": "cards-foe-common",
    "name": "Latch On",
    "facts": {
     "type": "attack",
-    "school": "Enemies, signatures of the ordinary",
+    "school": "Enemies, the common stock",
     "does": "Deals 3. You gain 2 Bleed.",
     "flavour": "A ring of teeth, and no jaw to prise open.",
     "playedBy": [
-     "enemy/lampreys"
+     "enemy/lampreys",
+     "enemy/h-madoss"
     ],
     "placeholderMotif": "hew"
    }
@@ -18358,15 +18530,16 @@
   {
    "id": "card/e_pilgrimstaff",
    "class": "card",
-   "group": "cards-foe-ordinary",
+   "group": "cards-foe-common",
    "name": "Pilgrim’s Staff",
    "facts": {
     "type": "attack",
-    "school": "Enemies, signatures of the ordinary",
+    "school": "Enemies, the common stock",
     "does": "Deals 5.",
     "flavour": "Shod with iron, for the dogs. He says.",
     "playedBy": [
-     "enemy/falsepilgrim"
+     "enemy/falsepilgrim",
+     "enemy/h-cynewulf"
     ],
     "placeholderMotif": "sunder"
    }
@@ -19317,6 +19490,159 @@
     ],
     "alsoATrophy": true,
     "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/s_nosleep",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "No Sleep Till Then",
+   "facts": {
+    "type": "attack",
+    "school": "Pursuers, their signatures",
+    "does": "Deals 8, and 2 more for each Burden in your deck (up to 8 more). A Burden that is in your deck for this fight only does not count.",
+    "flavour": "She has walked every night since. She can see who has not.",
+    "playedBy": [
+     "enemy/h-harka"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/s_giventongue",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "Giving Tongue",
+   "facts": {
+    "type": "attack",
+    "school": "Pursuers, their signatures",
+    "does": "Deals 4 2 times. If you have Bleed, the enemy deals 4 4 times instead.",
+    "flavour": "One of them finds it, and then all of them say so.",
+    "playedBy": [
+     "enemy/h-madoss"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_worthalive",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "Worth More Alive",
+   "facts": {
+    "type": "attack",
+    "school": "Pursuers, their signatures",
+    "does": "Deals 12. If you have half your Health or less, the enemy deals 5 instead, and 2 Irons are added to your discard pile for this fight.",
+    "flavour": "Dead is eighty. Breathing is a hundred and ten.",
+    "playedBy": [
+     "enemy/h-bastane"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/s_secondpass",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "The Second Pass",
+   "facts": {
+    "type": "attack",
+    "school": "Pursuers, their signatures",
+    "does": "Reads you. Deals 8. If you gain no Guard from your cards this round, the enemy deals 8 once more.",
+    "flavour": "The first is to see how you stand. Then he turns the horse.",
+    "playedBy": [
+     "enemy/h-raedwulf"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/s_nameknown",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "I Asked About You",
+   "facts": {
+    "type": "curse",
+    "school": "Pursuers, their signatures",
+    "does": "If you have 1 Nerve or more, you lose 1 Nerve and the enemy gains 6 Guard. If you have none, the enemy deals 13.",
+    "flavour": "Your mother’s name, the scar, the thing with the horse. All of it.",
+    "playedBy": [
+     "enemy/h-tervesse"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/s_ateathistable",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "At His Table",
+   "facts": {
+    "type": "trick",
+    "school": "Pursuers, their signatures",
+    "does": "The enemy gains 2 Guard for each member of the band still standing. For the rest of the fight, each of the enemy’s attacks deals 1 more damage.",
+    "flavour": "They ate his bread for eleven years. You broke the table.",
+    "playedBy": [
+     "enemy/h-household"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "poison"
+   }
+  },
+  {
+   "id": "card/s_keptback",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "What You Kept Back",
+   "facts": {
+    "type": "attack",
+    "school": "Pursuers, their signatures",
+    "does": "Deals 5, and 3 more for each card left in your hand (up to 12 more).",
+    "flavour": "He reads out what you did not declare.",
+    "playedBy": [
+     "enemy/h-ulden"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_leftitopen",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "You Left It Open",
+   "facts": {
+    "type": "curse",
+    "school": "Pursuers, their signatures",
+    "does": "A Grave-Rot is added to your discard pile for this fight. If a Burden is in your hand at the end of the round, the enemy deals 11 and heals 5 Health.",
+    "flavour": "The draught comes from where the stone was.",
+    "playedBy": [
+     "enemy/h-uthe"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/s_bothcheeks",
+   "class": "card",
+   "group": "cards-pursuers",
+   "name": "The Other Cheek",
+   "facts": {
+    "type": "attack",
+    "school": "Pursuers, their signatures",
+    "does": "Reads you. If you attack this round, the enemy deals 9. Guard does not block this attack. If you do not attack, the enemy deals nothing and loses 6 Health.",
+    "flavour": "He holds it out to you. That is the whole of the trick.",
+    "playedBy": [
+     "enemy/h-cynewulf"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bleed"
    }
   },
   {
@@ -21147,7 +21473,7 @@
     "offers": [
      "Give them bread: It goes to the children first, and it does not go further.",
      "See them to the gate: They go at the pace of the oldest.",
-     "Take one of the children: She has nobody in the forty. She has been looking at your knife.",
+     "Take in the orphan: She has nobody left among the forty. She has been looking at your knife.",
      "Take what they saved: It is all in the third cart."
     ],
     "standIn": "follower/cunning-woman"
@@ -21211,6 +21537,374 @@
      "Ask for the dry way: He knows every ford by what it has taken."
     ],
     "standIn": "figure/smith"
+   }
+  },
+  {
+   "id": "figure/lead-bell",
+   "class": "person",
+   "group": "leads",
+   "name": "The ferryman’s widow",
+   "facts": {
+    "line": "She has his boat still. She does not use it.",
+    "knows": "The Drowned Bell",
+    "says": "She draws the shore on the table with a wet finger, and puts the cup down where the tower is.",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "place/lead-bell",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Drowned Bell",
+   "facts": {
+    "line": "A church roof under two feet of water, and the bell tower standing out of it to the knees.",
+    "choices": [
+     "Take the clapper: It is as long as your arm, and warm.",
+     "Ring it: The rope is dry. It should not be."
+    ],
+    "standIn": "event/drowning-stone"
+   }
+  },
+  {
+   "id": "figure/lead-paymaster",
+   "class": "person",
+   "group": "leads",
+   "name": "An old quartermaster",
+   "facts": {
+    "line": "He has one eye, and it is on your purse.",
+    "knows": "The Paymaster’s Grave",
+    "says": "He says it quickly, looking at the wall: how far, which side of the hill, how deep.",
+    "standIn": "figure/sergeant"
+   }
+  },
+  {
+   "id": "place/lead-paymaster",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Paymaster’s Grave",
+   "facts": {
+    "line": "A cairn with no name on it, much too long for one man.",
+    "choices": [
+     "Take the whole chest: It takes the night, and the noise carries.",
+     "Take what nobody will miss: A sleeve full, and the stones back as they were.",
+     "Have the names read out: There are widows on that list. They can count."
+    ],
+    "standIn": "event/chained-chest"
+   }
+  },
+  {
+   "id": "figure/lead-hermit",
+   "class": "person",
+   "group": "leads",
+   "name": "The brother who carries the loaf",
+   "facts": {
+    "line": "He has carried it eleven years, and never seen the face.",
+    "knows": "The Man on the Rock",
+    "says": "He gives you the loaf, and with it the way.",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "place/lead-hermit",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Man on the Rock",
+   "facts": {
+    "line": "A rock, a rope, a basket, and a man who has not come down in nineteen years.",
+    "choices": [
+     "Hold the rope: He lets it down, and says: now hold.",
+     "Listen to him: He has had nineteen years to get it short.",
+     "Sit with him: It rains. He does not seem to have noticed."
+    ],
+    "standIn": "event/the-thirteenth-stone"
+   }
+  },
+  {
+   "id": "figure/lead-wreck",
+   "class": "person",
+   "group": "leads",
+   "name": "The one who swam",
+   "facts": {
+    "line": "He drinks standing, and holds on to the table.",
+    "knows": "The Ship Under the Sand",
+    "says": "He will not go himself. He tells you which rib to dig under, and then he asks you not to.",
+    "standIn": "figure/reaver-chief"
+   }
+  },
+  {
+   "id": "place/lead-wreck",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Ship Under the Sand",
+   "facts": {
+    "line": "Ribs, and a stern as high as a house, a long way from any water that could carry it.",
+    "choices": [
+     "Break into the cabin: The sand has kept the door shut. It has kept something else dry.",
+     "Empty the hold: Jars in straw, and axe heads in grease."
+    ],
+    "standIn": "event/false-beacon"
+   }
+  },
+  {
+   "id": "figure/lead-college",
+   "class": "person",
+   "group": "leads",
+   "name": "A scholar struck off the roll",
+   "facts": {
+    "line": "He begs in three languages, two of them dead.",
+    "knows": "The Burnt College",
+    "says": "He says the way like a declension, and makes you say it back.",
+    "standIn": "figure/cult-acolyte"
+   }
+  },
+  {
+   "id": "place/lead-college",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Burnt College",
+   "facts": {
+    "line": "Four walls and no roof. Ivy, soot, and a stair that goes down.",
+    "choices": [
+     "Read what is left: One shelf, and enough candle.",
+     "Take the book off the chain: Somebody has scratched the wall beside it, from the inside of the room."
+    ],
+    "standIn": "event/break-the-seal"
+   }
+  },
+  {
+   "id": "figure/lead-barrow",
+   "class": "person",
+   "group": "leads",
+   "name": "The sheepwife",
+   "facts": {
+    "line": "She counts under her breath the whole time.",
+    "knows": "The Barrow Nobody Opened",
+    "says": "She tells you, so that you can keep away from it. She looks at your hands, and sighs.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "place/lead-barrow",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Barrow Nobody Opened",
+   "facts": {
+    "line": "A long hill with a stone in its side. The sheep graze round it, in a circle.",
+    "choices": [
+     "Open it: The stone moves for one man. It should take six.",
+     "Set the stone right: It has slipped. A hand could come through there."
+    ],
+    "standIn": "event/saints-loan"
+   }
+  },
+  {
+   "id": "figure/lead-patrol",
+   "class": "person",
+   "group": "leads",
+   "name": "A soldier’s wife",
+   "facts": {
+    "line": "She says wife, and never widow.",
+    "knows": "The Patrol That Did Not Come Back",
+    "says": "He sends her a feather, every spring. She shows you which bird, and where it nests.",
+    "standIn": "figure/camp-follower"
+   }
+  },
+  {
+   "id": "place/lead-patrol",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Patrol That Did Not Come Back",
+   "facts": {
+    "line": "Three men, one fire, no banner. They stand up when they see you, and form a line.",
+    "choices": [
+     "Give them an order: It is all they are waiting for.",
+     "Send them home: It has been over for two years.",
+     "Sell them to the reeve: By the book they are deserters. The book pays."
+    ],
+    "standIn": "event/company-on-the-road"
+   }
+  },
+  {
+   "id": "figure/lead-spring",
+   "class": "person",
+   "group": "leads",
+   "name": "A woman who used to be blind",
+   "facts": {
+    "line": "She looks at everything a little too long.",
+    "knows": "Saint Samarene’s Water",
+    "says": "She takes you to the door, and points, and describes every tree on the way.",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
+   "id": "place/lead-spring",
+   "class": "scene",
+   "group": "leads",
+   "name": "Saint Samarene’s Water",
+   "facts": {
+    "line": "A basin in the rock, with a hundred little rags tied round it. The water is very still.",
+    "choices": [
+     "Drink: It is so cold that it has no taste.",
+     "Wash: To the neck, and then under."
+    ],
+    "standIn": "event/hang-it-on-the-oak"
+   }
+  },
+  {
+   "id": "figure/lead-smith",
+   "class": "person",
+   "group": "leads",
+   "name": "His old apprentice",
+   "facts": {
+    "line": "A master now, and he hides his work when you ask.",
+    "knows": "The Smith Who Went Away",
+    "says": "He tells you where the charcoal goes. Somebody still buys charcoal, up there.",
+    "standIn": "figure/smith"
+   }
+  },
+  {
+   "id": "place/lead-smith",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Smith Who Went Away",
+   "facts": {
+    "line": "A forge in a cave, and a hammer going, slowly, as if somebody were thinking.",
+    "choices": [
+     "Let him have your things: He looks at them, and shakes his head, and begins.",
+     "Ask what you do wrong: He takes the blade out of your hand, and turns it a finger’s breadth."
+    ],
+    "standIn": "event/the-journeymans-fire"
+   }
+  },
+  {
+   "id": "figure/lead-stair",
+   "class": "person",
+   "group": "leads",
+   "name": "A drover with one arm",
+   "facts": {
+    "line": "He knows every toll in four realms. He has paid none of them.",
+    "knows": "The Smugglers’ Stair",
+    "says": "He scratches it on the underside of the table. You have to lie on the floor to learn it.",
+    "standIn": "figure/deserter"
+   }
+  },
+  {
+   "id": "place/lead-stair",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Smugglers’ Stair",
+   "facts": {
+    "line": "Steps cut into a gully, worn in the middle. No road goes near them.",
+    "choices": [
+     "Learn the marks: A notch, a stone, a stone, a notch.",
+     "Sell them to the customs: A tenth of the cargo goes to whoever tells."
+    ],
+    "standIn": "event/the-dead-road"
+   }
+  },
+  {
+   "id": "figure/lead-sisters",
+   "class": "person",
+   "group": "leads",
+   "name": "A man who no longer stammers",
+   "facts": {
+    "line": "He says so himself, several times, for the pleasure of it.",
+    "knows": "The House of the Deaf Sisters",
+    "says": "He gives you the way, and asks you to leave a good word there from him. Any word.",
+    "standIn": "figure/charcoal-burner"
+   }
+  },
+  {
+   "id": "place/lead-sisters",
+   "class": "scene",
+   "group": "leads",
+   "name": "The House of the Deaf Sisters",
+   "facts": {
+    "line": "A small white house with a garden. Nobody turns round when you come in.",
+    "choices": [
+     "Say it all: They smile, and shell beans.",
+     "Stay a while: There is a bed. Nobody will wake you by talking."
+    ],
+    "standIn": "event/the-nuns-in-the-barn"
+   }
+  },
+  {
+   "id": "figure/lead-mare",
+   "class": "person",
+   "group": "leads",
+   "name": "A ploughman with a bitten hand",
+   "facts": {
+    "line": "Three fingers and a grin.",
+    "knows": "The Grey Mare",
+    "says": "He tells you where she drinks. He also tells you which side she bites on.",
+    "standIn": "figure/levy-spearman"
+   }
+  },
+  {
+   "id": "place/lead-mare",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Grey Mare",
+   "facts": {
+    "line": "She stands in the open with a dead man’s bridle on. She lets you come to forty paces.",
+    "choices": [
+     "Walk up to her: Slowly, and from the other side.",
+     "Sit down and wait: She comes a little nearer each day. Then she eats your hat."
+    ],
+    "standIn": "event/fog-on-the-moor"
+   }
+  },
+  {
+   "id": "figure/lead-stone",
+   "class": "person",
+   "group": "leads",
+   "name": "A bell-ringer",
+   "facts": {
+    "line": "Half deaf, and he shouts the secret.",
+    "knows": "The Oath Stone",
+    "says": "The whole street hears where it is. The whole street seems to have known.",
+    "standIn": "figure/hedge-priest"
+   }
+  },
+  {
+   "id": "place/lead-stone",
+   "class": "scene",
+   "group": "leads",
+   "name": "The Oath Stone",
+   "facts": {
+    "line": "A standing stone with a hole through it, as wide as a hand. The edge is worn smooth.",
+    "choices": [
+     "Swear on it: It is colder inside than out.",
+     "Ask it to let you go: You are not the first. There is a groove for the knees."
+    ],
+    "standIn": "event/sleep-inside-the-ring"
+   }
+  },
+  {
+   "id": "figure/lead-letter",
+   "class": "person",
+   "group": "leads",
+   "name": "A blind confessor",
+   "facts": {
+    "line": "He tells you what you had for breakfast, and then what you did in spring.",
+    "knows": "What the Old Lord Confessed",
+    "says": "I may not say what he told me, he says. I may say where he had it walled in.",
+    "standIn": "figure/plague-doctor"
+   }
+  },
+  {
+   "id": "place/lead-letter",
+   "class": "scene",
+   "group": "leads",
+   "name": "What the Old Lord Confessed",
+   "facts": {
+    "line": "A chapel the size of a cupboard. Behind the altar is a loose brick, and it has been loose for a long time.",
+    "choices": [
+     "Send it where it belongs: Under your own name. They will want to know whom to thank.",
+     "Sell it to the family: They are a very old family. They have paid for less.",
+     "Have the hunt called off: There is one name in it that can stop anybody."
+    ],
+    "standIn": "event/vigil-of-arms"
    }
   },
   {

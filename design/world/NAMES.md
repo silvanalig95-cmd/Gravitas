@@ -304,6 +304,27 @@ They live as the player does. Four or five of the nine are met in a run (`design
 | Hask | person, came out of a barrow | The Old Folk put him in. He came out on the third day, and not better. | new |
 | Lamidor | person, everybody’s friend | Knows a shorter way, a better inn, and what you owe him for it. | new |
 
+### Pursuers
+
+They come after you for something you did, one at a time (`design/world/living/WAYS.md`, `design/cards/hunters.js`).
+
+| Name | What | Known for | From |
+|---|---|---|---|
+| Harka | person, sworn to a blood debt | Shut her brother’s eyes, and has not shut her own since. Dry-Eye is a byname. | new |
+| Madoss | person, master of three hounds | One man and three dogs on one rope. The dogs decide where it goes. | new |
+| Bastane | person, bounty hunter | Has brought in forty and quarrelled with none of them. The Reasonable is what they call him. | new |
+| Raedwulf | person, marshal of a dead lord | Nobody has told him to stop. | new |
+| Tervesse | person, asks questions for the church and for whoever pays | Buys a cup at every inn, and lets people talk. | new |
+| Ulden | person, notary | Collects on promises. Never early and never late. The Exact is a byname. | new |
+| Uthe | person, dead, a chieftain of the Old Folk | Was at rest. Wants the thing back, or the peace. Cold-Hand is a byname. | new |
+| Cynewulf | person, friar | Has walked after eleven sinners. Nine came back with him. The Barefoot is a byname. | new |
+
+### Saints of a lead
+
+| Name | What | Where | Known for | From |
+|---|---|---|---|---|
+| Saint Samarene | saint | a basin in the rock, on no chart | Her water gives back what was lost, mostly eyes. | new |
+
 ### Small facts that a card stated first
 
 Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is struck, the fact goes with it.
@@ -330,7 +351,7 @@ Each stands in a flavour line (`lore-in-cards.md`, section 4). If the line is st
 | The old blood price for a free man: forty shillings. | everywhere |
 | The abbess in exile was of Saint Hild’s, and was away the morning it fell. | Cragseam (1384) |
 
-**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thold, Uthe, Thesk, Mosk. *The road-makers, east:* Halvel, Ulden. *The road-makers, west:* Mesane, Ultane, Bastane, Hartesse, Tervesse, Brisosse. *The book tongue:* Ilara, Beroene, Philene, Magdene, Samarene. *The north:* Yngva, Jarna, Harka. *The hills:* Carrannon, Lannack, Polrethan, Madoss. *The sea:* Hrald, Styrr, Skeggi, Skorvald, Brannulf, Kjorn, Hrodir, Lagvar, Oskvar, Thurvek, Vestulf, Halvard. *The high tongue, men:* Cynewulf, Tatwine, Heahbert, Frithuwald, Raedwulf. *The high tongue, women:* Leofrun, Wulfrun, Tette, Aelfthryth, Edburga, Hildeth. *Reavers, from over the water:* Thorgar, Sweyn, Ulf, Sigrid, Gunnhild, Asa. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
+**Free names, not yet given to anybody.** Take from here, then add the person above and a row in `renames.json`. Each was held against rule 4 of section 0. *The Old Folk:* Thold, Thesk, Mosk. *The road-makers, east:* Halvel. *The road-makers, west:* Mesane, Ultane, Hartesse, Brisosse. *The book tongue:* Ilara, Beroene, Philene, Magdene. *The north:* Yngva, Jarna. *The hills:* Carrannon, Lannack, Polrethan. *The sea:* Hrald, Styrr, Skeggi, Skorvald, Brannulf, Kjorn, Hrodir, Lagvar, Oskvar, Thurvek, Vestulf, Halvard. *The high tongue, men:* Tatwine, Heahbert, Frithuwald. *The high tongue, women:* Leofrun, Wulfrun, Tette, Aelfthryth, Edburga, Hildeth. *Reavers, from over the water:* Thorgar, Sweyn, Ulf, Sigrid, Gunnhild, Asa. *Badges in use:* stag (Sevar), raven (Varsk), eagle (Aldricmark), badger (Hendreth), boar (the Barrow-King). The eight men’s names of the first list (Eadwig, Wulfstan, Madrock, Orsen, Aethelwin, Hygelac, Cuthbert, Durace) are taken now, see above.
 
 ## 2. Bosses with a fixed seat
 

@@ -826,6 +826,30 @@ function start(el, opts) {
   // end of THE ROAD
   // ==================================================================================================================================================
   // ==================================================================================================================================================
+  // THE WAYS (added block). How you travel, the leads, and who is after you (play/game/ways.js; design/world/living/WAYS.md). What they look like is in ui/ways-view.js.
+  // Laid over townSheet(), modal(), strip(), describe(), dressPanel (through the map), campSheet(), showMap() and act(), whose own lines stay as they are. A run without a map has none of it.
+  // ==================================================================================================================================================
+  if (root.WaysView && root.DeedsView && R.manners) { const WV = root.WaysView.make({ R, S: () => S, esc, plural, sheet, outTiles: o => outTiles(o), deeds: root.DeedsView.make({ R, S: () => S, esc, plural, sheet, stat, outTiles: o => outTiles(o) }) }), here = () => !!(S && S.map && onMap());
+    { const town0 = townSheet; townSheet = M => here() ? WV.town(M, town0(M)) : town0(M); }
+    { const modal0 = modal; modal = () => { const M = S && S.modal; if (!M || !here()) return modal0(); if (M.kind === 'hunt') return WV.hunt(M); if (M.kind === 'lead') return WV.lead(M); const h = modal0(); return !h ? h : M.kind === 'result' && (M.hunt || M.lead) ? WV.sheetOf(M, WV.outcome(M, h)) : ['town', 'shop'].includes(M.kind) ? WV.sheetOf(M, h) : h; }; }
+    { const strip0 = strip; strip = () => here() ? WV.strip(strip0()) : strip0(); }
+    { const told0 = describe; describe = s => { const out = told0(s); return here() && s ? WV.describe(s, out) : out; }; }
+    { const camp0 = campSheet; campSheet = () => WV.camp(camp0()); }
+    { const shown0 = showMap; showMap = () => { shown0(); if (mapView && mapView.ink && !mapView.waysInk) { const ink0 = mapView.ink, legend0 = mapView.legendMore, dress0 = mapView.dress; mapView.waysInk = true; mapView.ink = env => { ink0(env); WV.ink(env); }; mapView.legendMore = () => (legend0 ? legend0() : '') + WV.legend(); mapView.dress = (side, s) => { dress0(side, s); if (here()) WV.dress(side, s, !!(mapView && mapView.selected && mapView.selected.id === s.id)); }; mapView.refresh(); } }; }
+    const how = (id, m) => { if (R.setManner(S, id, m)) { K.tip.hide(); store.save(S); mapView.refresh(); } };
+    { const act0 = act, does = { hunt: a => R.huntDo(S, a), hunter: () => R.huntOpen(S), lead: a => R.leadOpen(S, a), leaddo: a => R.leadDo(S, a) };
+      act = d => { const [k, a, b] = String(d).split(':'); if (!S || !S.map) return act0(d); if (k === 'how') return mapFree() ? how(+b, a === R.manner(S, +b) ? 'march' : a) : undefined; if (k === 'offroad') return R.setManner(S, +a, 'off') ? onTravel(R.world(S).sites[+a]) : undefined;
+        const f = does[k]; if (!f) return act0(d); K.tip.hide(); if (k === 'hunter') ui.sheet = null; if (!f(a)) return; ui.said = null; if (!S.modal && (S.note || []).some(o => o && o.say)) sayNote(''); heard(); settle(); }; }
+    // M takes the next manner that can be taken, for the way that is chosen. Enter leaves the road where that is the only way there. Escape leaves the two sheets
+    root.addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !rv.isConnected || fight || !here() || ui.sheet || ui.fault || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return; const done = () => { e.stopImmediatePropagation(); e.preventDefault(); }, X = S.modal;
+      if (X) { if (e.key === 'Escape' && !X.near && (X.kind === 'hunt' || X.kind === 'lead')) { done(); act('next'); } return; } const s = mapFree() && mapView && mapView.selected; if (!s) return;
+      if (e.key === 'm' || e.key === 'M') { const l = R.manners(S, s.id).filter(x => !x.off), i = l.findIndex(x => x.id === (R.manner(S, s.id) || 'off')); if (l.length > 1) { done(); how(s.id, l[(i + 1) % l.length].id); } } else if (e.key === 'Enter' && !(e.target && e.target.closest && e.target.closest('button'))) { const l = R.manners(S, s.id); if (l.length && l[0].id === 'off' && !l[0].off) { done(); act('offroad:' + s.id); } } }, true);
+    render();
+  }
+  // ==================================================================================================================================================
+  // end of THE WAYS
+  // ==================================================================================================================================================
+  // ==================================================================================================================================================
   // THE LEDGER (added block). The Journal in the frame of a book with six leaves (play/game/ledger.js; design/world/living/LEDGER.md). What they look like is in ui/ledger-view.js.
   // The first leaf is the Journal as it was: ui.sheet stays 'journal', and the promises, their keys and the way on the map are those above. The other five are ui.sheet 'ledger'.
   // Laid over planList(), planItem(), layPlan(), dropMap(), strip(), side(), over(), render() and act(), whose own lines stay as they are. A run without a map has none of it.

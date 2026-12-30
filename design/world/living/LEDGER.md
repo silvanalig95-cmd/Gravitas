@@ -11,7 +11,7 @@ the game, and it asks for no click that was not there before: J opens it where t
 
 | Leaf | What is on it |
 |---|---|
-| **Tidings** | The Journal as it was: your promises, the live map with the way drawn, *Give it up*, ties, loads, Favour. New: every trouble you have heard of as a line of its own, with how old the word is. Chosen, it shows its stages, what comes next and by which day, what it does, and each time you had word of it. The map goes to it |
+| **Tidings** | The Journal as it was: your promises, who is after you and the leads (`WAYS.md`), the live map with the way drawn, *Give it up*, ties, loads, Favour. New: every trouble you have heard of as a line of its own, with how old the word is. Chosen, it shows its stages, what comes next and by which day, what it does, and each time you had word of it. The map goes to it |
 | **Realms** | The eight realms and their six old quarrels as a drawing. A line is red at war, broken while they muster, pale in a truce, dotted when you have heard nothing. Beside it the chosen realm: ruler, seat, your Favour, its war stage by stage, its other troubles, its rivals, and how many of its lands, towns, and people you know |
 | **People** | Rulers, people of note, lords, followers, keepers, strangers, and enemies that ran from you. Each has a mark: alive, no word for 20 days, dead, gone, or not known (a keeper whose town was sacked or emptied). Beside it the picture, and what you know, line by line |
 | **Places** | Every place you know by name: how far, when you were last there, its market day, what it holds as you last saw it, what you left there (errands, wares, your price for a load), what is near it, and what happened there |
@@ -26,7 +26,7 @@ has no map and no ledger: J does nothing there.
 ## What a saved run keeps
 
 `S.map.log`, a list of small lists `[day, kind, ids]`, written as things happen: where you came, what you learned of and from where, word of
-a trouble, how a fight ended, whom you met, who joined or left, promises made, kept, and broken, which way an enemy ran. The kinds are listed
+a trouble, how a fight ended, whom you met, who joined or left, promises made, kept, and broken, which way an enemy ran, who came after you, and the leads. The kinds are listed
 at the head of `ledger.js`. After 40 to 60 days it is 2 to 3.5 KB of a save of 12 to 18 KB. All the rest is derived from it and from what
 the run kept already.
 

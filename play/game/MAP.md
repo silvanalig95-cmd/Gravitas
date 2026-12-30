@@ -466,7 +466,7 @@ without one gets it in `Run.tidy(S)`. **What is new in the game and may be learn
 (`{ [townId]: { p: period, offers, amends } }`). A saved run is `v: 5` and refers to sites and lands by id, never by name, so a change of
 names does not touch it. A change of the sites does: when the roads were laid the ids changed, the world became version 3 and the save
 version 4. With the living land the save became version 5, because the world of a run now changes with its days and a run begun before
-has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”. The rules own knowledge; the painter only draws what it is told.
+has none of it. An older save is told so on the title (index.html: `NOW`, `BEFORE`). A save without the three loads with none. `stock` is said under “Coming back”; `troubles`, `heard`, `slots`, `ran` and `lay` under “The living land”; `hand` under “Your hand in a trouble”; `log` under “The ledger”; `road` under “People on the road”; `ways` under “How you travel”. The rules own knowledge; the painter only draws what it is told.
 `Run.newRun` without a world gives a character with no map (`phase: 'bare'`): every sheet can be laid for it by name (`Run.open`), and the
 simulator and the checks use it. `sim.js` plays whole runs on the map (`node play/game/sim.js runs`), and `data/check-events.js` takes every
 option of every event at a site of a land where the event fits.
@@ -578,6 +578,29 @@ third of the coin is left. The same holds if you give it up or run out of days a
 
 **What the run keeps:** `S.map.road`, made when first needed (the fields are named at the head of `wanderers.js`), 1.5 to 2.5 kB after 40 to 60 days. A save without it loads with
 none, and the save version stays 5. The Gauntlet has none of it, and no pool deals a rival as an enemy (`rival: true`).
+
+## How you travel, the leads, and who is after you (ways.js, data/ways.js, data/leads.js, ui/ways-view.js)
+
+Step 5 of `design/world/living/LIVING.md` (section 12, ideas H, J, and I). The catalogue with every number, and what was measured: `design/world/living/WAYS.md`. The pursuers
+as enemies are in `design/cards/hunters.js`. Added by one marked block at the end of `run.js` (THE WAYS, between THE ROAD and THE LEDGER), which lays `ways.js` over `travel`, `ways`,
+`daysOf`, `meet`, `advance`, `next`, `openFight`, `termsFor`, `fightOver`, `breakErrand`, `camp`, `choose`, `deed`, and `roadDo`.
+
+**A manner** is set for one place, holds for the next way there, and is then forgotten: `Run.manners(S, site)` gives those that make sense, the march first, each with
+`{ id, days, cost: [lines], gain: [lines], price, apart, off }`; `Run.setManner(S, site, id)`; then `Run.travel` as ever. Whoever sets none marches, and nothing is different from before.
+`apart` says how many days behind you a pursuer will then be. A place that no way leads to has the one manner `off` where the open country lets you go round the site between.
+
+**Who is after you.** `cause(S, key, words)` is called where a deed ends (a fight that was won, a Foul choice, a broken promise, the end of a lead). The pursuer is kept as so many days of
+road behind you (`h.g`), on your own trail: a march leaves the distance, a day you stay is a day they gain, a day you save is a day you gain. What each of them does beside
+that is a few fields in `HUNTERS` (`gain`, `road`, `water`, `path`, `camp`, `night`, `inn`, `quiet`, `border`, `paid`, `never`, `steady`, `scent`). They are brought up to date only when your days pass. You know nothing
+of them before the word comes: `Run.hunter(S)` is null until then. The sheet is `hunt` (`Run.huntOpen`, `Run.huntAnswers(S)`, `Run.huntDo(S, id)`); once they stand before you it cannot be
+closed. Waiting for them ends in a fight on the ground of the place where you waited (`GROUNDS`, `Run.ground(S, site)`), whose terms are said before.
+
+**A lead** is told on the sheet of a place (a line, nothing to answer), names somebody who knows more, and that one marks the place. The place lies beside a site of the wild that exists
+(`spot`); standing there, you can leave the road for it, for a day. Which leads a run may tell, in which order, and how many (2 to 4) follow from the seed. A rival who is after the
+same place walks like any rival; whoever comes late can take it back from them. `Run.leads(S)`, `Run.leadOpen(S, id)`, `Run.leadSheet(S, id)`, `Run.leadDo(S, option)`.
+
+**What the run keeps:** `S.map.ways`, made when first needed (the fields are named at the head of `ways.js`), about half a kB, at most a little over 1 kB. A save without it loads with none, and the
+save version stays 5. The Gauntlet has none of it, and no pool deals a pursuer as an enemy.
 
 ## Keepers, the week, a town's day, strangers (keepers.js)
 

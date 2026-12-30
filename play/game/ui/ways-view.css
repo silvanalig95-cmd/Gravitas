@@ -1,0 +1,29 @@
+/* Gravitas: how you travel, the leads, and who is after you, on the screens (ui/ways-view.js): the row of manners in the panel of the map, the two sheets, what is told on another sheet, and the strip */
+.h-lead { --hue: #d9dc9c; } .h-hunter { --hue: #ea7a55; }
+
+/* the manners of travel: a row of signs above the button that travels, each with its days. The one that holds is lit */
+.wy-how { margin: 0 0 12px; } .wy-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 7px; } .wy-hd i { font: italic 400 15px/1.2 'Spectral', serif; color: var(--text); }
+.wy-ms { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.wy-m { display: flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0; color: var(--muted); background: #15181d; border: 1px solid var(--line); cursor: pointer; transition: color .15s, border-color .15s; } .wy-m .ic { width: 20px; height: 20px; } .wy-m b { font: 700 19px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
+.wy-m:hover, .wy-m:focus-visible { color: var(--title); border-color: #7d6a48; } .wy-m.on { color: #f1dfb6; border-color: #c9a463; background: #221d16; } .wy-m.none { color: #5d5a54; cursor: help; } .wy-m.none:hover { border-color: var(--line); color: #77736b; }
+.wy-rows { display: grid; gap: 4px; margin-top: 9px; } .wy-rows > span { display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 8px; align-items: start; font: 400 14.5px/1.35 'Spectral', serif; color: var(--text); } .wy-rows .ic { width: 15px; height: 15px; margin-top: 2px; color: var(--muted); } .wy-rows .ill .ic { color: #e58378; } .wy-rows .good .ic { color: #9fd3a4; } .wy-rows .hu .ic { color: #ea7a55; } .wy-rows .hu.ill > span, .wy-rows .hu.ill b { color: #f0a08a; }
+.mv-foot .btn.wy-go { width: 100%; margin-bottom: 8px; } .mv-foot .btn.wy-go .ic { width: 17px; height: 17px; margin: -3px 8px -3px 0; vertical-align: -.02em; color: inherit; }
+.wy-note p { margin: 3px 0 0; } .wy-note .ic.lv-sym { color: var(--hue); }
+
+/* the two sheets have the frame of a meeting on the road (wanderers-view.css) */
+.wy-hunt .wv-head, .wy-lead .wv-head { min-height: 250px; } .wy-hunt .wv-head { margin-bottom: 12px; } .rv-sheet .wy-what { margin: 3px 0 0; font: italic 400 16px/1.35 'Spectral', serif; color: var(--muted); }
+.wy-deed { display: flex; align-items: flex-start; gap: 10px; margin: 13px 0 0; font: 400 17px/1.4 'Spectral', serif; color: var(--title); } .wy-deed .ic { width: 19px; height: 19px; margin-top: 3px; flex: none; color: var(--hue); }
+.wy-facts { display: grid; gap: 6px; } .wy-facts .wv-f { align-items: start; } .wy-facts .wv-f .ic { margin-top: 1px; } .wy-facts .wv-f.bad b { font: 700 20px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
+/* the end of a lead: the place lies wide across the head of the sheet and passes softly into it on every side */
+.wy-scene { position: absolute; left: 0; top: 0; width: 620px; height: 424px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, #000 30%, rgba(0, 0, 0, .5) 66%, transparent 97%), linear-gradient(#000 38%, rgba(0, 0, 0, .45) 60%, transparent 84%); mask-image: linear-gradient(90deg, #000 30%, rgba(0, 0, 0, .5) 66%, transparent 97%), linear-gradient(#000 38%, rgba(0, 0, 0, .45) 60%, transparent 84%); -webkit-mask-composite: source-in; mask-composite: intersect; clip-path: inset(0 4px 4px 0); }
+.wy-lead.end .wv-head { min-height: 300px; padding-left: 560px; } .rv-sheet.town.kt.wv-meet.wy-lead.two { width: 1040px; } .rv-sheet.town.kt.wv-meet.wy-lead.end.two .wy-scene { width: 560px; } .rv-sheet.town.kt.wv-meet.wy-lead.end.two .wv-head { padding-left: 500px; }
+.wy-small { flex: none; width: 250px; height: 171px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent), linear-gradient(#000 78%, transparent); mask-image: linear-gradient(90deg, #000 60%, transparent), linear-gradient(#000 78%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+
+/* what you were told, and whoever knows more, on the sheet of a place */
+.wy-told { margin: 16px 0 4px; padding: 13px 18px 14px; background: linear-gradient(90deg, rgba(217, 220, 156, .07), rgba(217, 220, 156, 0) 70%); border-left: 2px solid var(--hue); } .wy-told .t-label { display: inline-flex; } .rv-sheet .wy-told p { margin: 7px 0 0; max-width: 84ch; font: italic 400 17px/1.45 'Spectral', serif; color: var(--text); } .rv-sheet .wy-told .wy-next { margin-top: 6px; font-style: normal; font-size: 15px; color: var(--muted); }
+.wy-ask { display: flex; align-items: center; gap: 20px; } .rv-sheet .wy-ask p { margin: 0; flex: 1; font-style: normal; } .wy-told .dv-k .ic.lv-sym { width: 20px; height: 20px; color: var(--hue); }
+.rv-sheet.town.kt .tshop.wy-here .thas .ic { color: var(--hue); }
+.wy-camp { display: flex; align-items: center; gap: 9px; margin: 12px 0 0; font: 400 16px/1.4 'Spectral', serif; color: var(--text); } .wy-camp .ic { width: 19px; height: 19px; color: var(--hue); } .wy-camp b { color: var(--title); font-weight: 500; }
+.wy-chip i em { font: 700 18px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; color: var(--title); } .wy-chip.near { border-color: var(--hue); } .wy-chip.near i, .wy-chip.near i em { color: #f3a288; }
+.wy-ask .btn.quiet { flex: none; width: auto; min-width: 190px; padding: 11px 22px; }
+.rv-sheet.town.kt.wy-hunt .tshop .tbody i, .rv-sheet.town.kt.wy-lead .tshop .tbody i { max-width: 46ch; }

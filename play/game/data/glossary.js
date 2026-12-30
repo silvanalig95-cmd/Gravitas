@@ -140,6 +140,15 @@ Object.assign(GLOSSARY, {
   wanderer: { name: 'A wanderer like you', icon: 'w-rival', text: 'Four or five others live as you do in a run. They empty camps, do errands, claim bounties, buy the rare thing, and get hurt. A place they have emptied is empty. If one of them does your errand, nothing is broken. If one of them dies, that is the end of them for this run.' },
 });
 // ---- end of THE ROAD ----
+// ---- THE WAYS (added block): how you travel, the leads, and who is after you (play/game/ways.js) ----
+Object.assign(GLOSSARY, {
+  footsore: { name: 'Footsore', icon: 'feet', text: 'A Burden that a forced march leaves in your deck. When you draw it, you have 1 less Effort that round, and it is set aside until the fight ends. Each night in camp removes 1, and so does each day on a cart. With 3 of them you cannot make a forced march.' },
+  'forced march': { name: 'Forced march', icon: 'm-forced', text: 'A way takes you 1 day less. A Footsore is added to your deck for it.' },
+  'off the road': { name: 'Off the road', icon: 'm-off', text: 'You go straight over open country to a place 2 ways off, round the place between. It takes 1 day more than the road, and Wits 3 or a guide. No water, ice, or mountains may lie on the line. Most who are after you lose 2 days by it.' },
+  lead: { name: 'Lead', icon: 'lead', text: 'A rumour of a place that is on no chart. You are told who knows more. That one puts the place on your map, beside a site in the wild, a day off the road. What you find there is sold in no shop. Another wanderer may be there first.' },
+  'after you': { name: 'Somebody is after you', icon: 'hunter', text: 'Somebody has set out after you because of something you did. They follow your own trail, so many days behind. If you march, the distance stays as it is. A day you stay is a day they gain. When they reach you on the way, they have the better of it. If you wait for them on ground you chose, you have. One comes at a time.' },
+});
+// ---- end of THE WAYS ----
 // ---- The Stone Rite (design/cards/stone-rite.js): what stands on the field. Two kinds of card, and the two words of a Rite ----
 Object.assign(GLOSSARY, {
   rite: { name: 'Rite', icon: 'rite', colour: 'rite', kind: 'Kind of card', text: 'A Rite card stays on the field beside you when you play it. Each time you end the round, before the enemy’s cards take effect, the Rite does what its card says after “Each round”, and it counts the round. You can have 1 Rite at a time: a Rite card cannot be played while a Rite of yours stands. If an attack of the enemy takes Health from you, your Rite is broken when the round ends: it goes to your discard pile and does nothing. Health your Ally loses, Hex, and Health you pay yourself do not break it. Your attributes add nothing to what a Rite deals, and Armour does not reduce it. What a Rite deals is no attack of yours: Counter does not answer it.',

@@ -263,10 +263,40 @@ const ROAD_TALLY = () => ROAD_SEEN; let ROADS = true, FOLLOW = false; const road
   toward = function (S, avoid) { if (FOLLOW && S.map && R.roadMarks) { const l = R.roadMarks(S).map(x => ({ id: x.id, to: x.bound != null && x.eta > S.map.day ? x.bound : x.site })).filter(x => x.to !== S.map.at && !((WENT.get(S) || {})[x.id] > S.map.day - 10)).map(x => ({ x, w: R.wayTo(S, x.to) })).filter(q => q.w && q.w.moves && q.w.moves <= 6 && !(avoid && avoid(q.w.sites[1])) && !R.Troubles.closed(S, q.x.to)).sort((a, b) => a.w.days - b.w.days);
       if (l.length) { const q = l[0]; if (q.w.moves === 1) { if (!WENT.has(S)) WENT.set(S, {}); WENT.get(S)[q.x.id] = S.map.day; } return q.w.sites[1]; } } return toward2(S, avoid); }; }
 // ---- end of THE ROAD ----
+// ---- THE WAYS (added block): the bot and how it travels, the leads, and who is after it (ways.js) ----
+// It walks to a lead it knows of within LEAD_MOVES moves, asks where it can, and takes one of the things it finds at random (a foul one one time in four, a fight only while it is not hurt).
+// A manner other than the march it takes only for a reason: a forced march to be there on an errand's last day or to stay ahead; by night past a held place while it is hurt, and to shake off somebody the
+// night shakes; a caravan while it is hurt, has coin, and nobody comes near; off the road when it is hurt and the way between is held, or to shake off somebody close.
+// Who is after it: hale, it waits for them on ground that helps, or pays where that is cheap; hurt, it pays, hides or keeps ahead. WAYS_TALLY() gives all of it.
+// `ways(false)`: a bot that passes by all of it. `leads(false)`: one that does not walk to a lead. `drift(true)`: one that never uses a manner and never does anything about a pursuer.
+const WAYS_SEEN = {}; if ('waysHook' in R) R.waysHook = (k, id, n) => { const t = WAYS_SEEN[k] = WAYS_SEEN[k] || {}, x = t[id] = t[id] || { n: 0, sum: 0, by: {} }; x.n++; if (typeof n === 'number') x.sum += n; else if (n) x.by[n] = (x.by[n] || 0) + 1; };
+const WAYS_TALLY = () => WAYS_SEEN; let WAYSON = true, LEADSON = true, DRIFT = false; const waysOn = on => { WAYSON = !!on; }, leadsOn = on => { LEADSON = !!on; }, drift = on => { DRIFT = !!on; }, LEAD_MOVES = 9;
+{ const runStep4 = runStep, toward3 = toward, hurtNow = S => S.me.body < S.me.max * .55, tellHook = (k, id, n) => { if (R.waysHook) R.waysHook(k, id, n); };
+  // the manner for the way to a place, and why: null for the march
+  const manner = (S, to) => { const l = R.manners(S, to), at = id => l.find(m => m.id === id && !m.off), m0 = at('march'), h = R.hunter(S), hurt = hurtNow(S), s = R.world(S).sites[to], f = at('forced'), n = at('night'), c = at('cart'); if (!m0) return at('off') ? ['off', 'far'] : null;
+    const E = R.errands(S), day = S.map.day, due = E && E.held.some(e => e.to === to && e.last != null && day + m0.days === e.last + 1); if (due && f) return ['forced', 'errand'];
+    const close = h && m0.apart && m0.apart.now <= 1 && !(hale(S) && h.weaker >= 10); if (close) { if (n && n.apart.now > m0.apart.now && S.me.nerve > 1) return ['night', 'hunter']; if (f) return ['forced', 'hunter']; }
+    if (hurt && n && (n.seen != null ? n.seen < 45 : R.know(S, to) < 2 && s.kind !== 'town') && S.me.nerve > 1) return ['night', n.seen != null ? 'held' : 'unknown']; if (c && S.me.body < S.me.max * .75 && S.me.coin > c.price + 15 && !(c.apart && c.apart.now <= 1)) return ['cart', 'hurt']; return null; };
+  const aim = S => { const l = LEADSON && R.leads ? R.leads(S).filter(x => x.open && !x.here && asked(S, x.id) < 2 && !(x.rival && x.rival.by < S.map.day)).map(x => ({ x, w: R.wayTo(S, x.site) })).filter(q => q.w && q.w.moves && q.w.moves <= LEAD_MOVES && !R.Troubles.closed(S, q.x.site) && !hard(S, q.x.site)).sort((a, b) => a.w.days - b.w.days) : []; return l.length ? l[0].w.sites[1] : null; };
+  toward = function (S, avoid) { if (!WAYSON || !S.map || !R.leads) return toward3(S, avoid); const a = aim(S); let to = a != null && !(avoid && avoid(a)) ? a : toward3(S, avoid); if (to == null) return to;
+    if (!DRIFT) { const k = R.world(S).sites[to], held = R.know(S, to) >= 2 && ['fight', 'elite'].includes(k.kind) && !S.map.done[to]; if (held && (hurtNow(S) || R.hunter(S))) for (const e of k.edges) { const x = R.world(S).edges[e], o = x.a === to ? x.b : x.a, r = R.manners(S, o).find(m => m.id === 'off'); if (r && !r.off && !S.map.done[o] && r.days <= 3) { tellHook('why', 'off', 'held'); R.setManner(S, o, 'off'); return o; } }
+      const m = manner(S, to); if (m && R.setManner(S, to, m[0])) tellHook('why', m[0], m[1]); } return to; };
+  const TRIED = new WeakMap(), tried = (S, k) => { let l = TRIED.get(S); if (!l || l.at !== S.map.at || l.day !== S.map.day) TRIED.set(S, l = { at: S.map.at, day: S.map.day, ids: new Set() }); const had = l.ids.has(k); l.ids.add(k); return had; };
+  const ASKED = new WeakMap(), asked = (S, id, more) => { let l = ASKED.get(S); if (!l) ASKED.set(S, l = {}); if (more) l[id] = (l[id] || 0) + 1; return l[id] || 0; };
+  const answer = (S, near, r) => { const l = R.huntAnswers(S, near).filter(o => !o.off), at = id => l.find(o => o.id === id), m = S.me, h = R.hunter(S), hurt = hurtNow(S), pay = at('pay') || at('rest'), rich = pay && m.coin >= pay.price * 1.6; if (DRIFT) return near ? 'fight' : null;
+    if (near) { if (hurt && pay) return pay.id; if (hurt && at('kneel')) return 'kneel'; return rich && r() < .3 ? pay.id : 'fight'; }
+    const w = at('wait'), g = R.ground(S, S.map.at), fit = m.body + (w ? Math.min(w.days * Math.ceil(m.max / 5), m.max - m.body) : 0) > m.max * .85; if (w && !g.none && fit && w.days <= 6) return 'wait'; if (rich && (hurt || r() < .5)) return pay.id; if (hurt && at('hide') && at('hide').price < m.coin * .8) return 'hide'; if (hurt && at('kneel')) return 'kneel'; return null; };
+  runStep = function (S, r, bot) { const M = S.modal; if (!WAYSON || S.fight || !S.map || !R.hunter) { if (M && !S.fight && (M.kind === 'hunt' || M.kind === 'lead')) return M.near ? R.huntDo(S, 'fight') : R.next(S); return runStep4(S, r, bot); }
+    if (M && M.kind === 'hunt') { const k = answer(S, M.near, r); return k ? R.huntDo(S, k) : R.next(S); }
+    if (M && M.kind === 'lead') { const V = R.leadSheet(S, M.id), hurt = hurtNow(S), ok = V.opts.filter(o => !o.off && !(o.foe && hurt) && !(o.price && o.price > S.me.coin - 3) && !(o.foul && r() < .75)); if (!ok.length) return R.next(S); return R.leadDo(S, ok[Math.floor(r() * ok.length)].id); }
+    if ((M && (M.kind === 'town' || (M.kind === 'shop' && !M.town))) || !M) { for (const id of R.leadsHere(S)) if (!tried(S, id) && asked(S, id) < 2 && !(R.leads(S).find(x => x.id === id).step === 1 && hurtNow(S))) if (asked(S, id, true), R.leadOpen(S, id)) return true; if (!M && R.hunter(S) && !tried(S, 'hunt') && answer(S, false, r)) return R.huntOpen(S); }
+    return runStep4(S, r, bot); }; }
+// ---- end of THE WAYS ----
 module.exports = { fieldWorth, riteWorth: x => { if (x != null) RITE_WORTH = x; return RITE_WORTH; }, BOTS, plan, playFight, duel, duels, onMap, toward, hale, CAMPS, nightsFor, runStep, playRun, roundKind, roundFeel, threatens, setsUp, tallyNew, tallyAdd, note, matters, grow, cycler, turns, profile, profiles, sum };
 module.exports.KEEP_TALLY = KEEP_TALLY;   // KEEPERS (added line)
 Object.assign(module.exports, { HAND_TALLY, seek, hands });   // THE HAND (added line)
 Object.assign(module.exports, { ROAD_TALLY, roads, follow });   // THE ROAD (added line)
+Object.assign(module.exports, { WAYS_TALLY, ways: waysOn, leads: leadsOn, drift });   // THE WAYS (added line)
 
 if (require.main === module) { const args = process.argv.slice(2), mode = args[0] || 'duels', n = +(args.find(a => /^\d+$/.test(a)) || 0), wi = args.indexOf('--world'), world = require(wi >= 0 && args[wi + 1] === 'test' ? './test-world.js' : './data/index.js');
   const heroes = world.heroes || Object.keys(R.D.heroes), pct = x => String(Math.round(x * 100)).padStart(3) + '%', pad = (s, k) => String(s).padEnd(k), t0 = Date.now();

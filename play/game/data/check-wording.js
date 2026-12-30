@@ -61,6 +61,10 @@ if (DATA.deeds) { each('deeds', Object.entries(DATA.deeds.LOADS), ['fight']); ea
 if (DATA.wanderers) { const W = DATA.wanderers, asks = l => o => Object.entries(l(o)).flatMap(([k, a]) => [[k + '.line', a.line], [k + '.did', a.did]]).filter(x => x[1]);
   each('road', W.PEOPLE.map(p => [p.id, p]), ['line', 'way', asks(p => p.asks)]); each('road', W.RIVALS.map(r => [r.id, r]), ['line']); each('road', [['deals', W.DEALS]], [asks(d => d)]); each('road', [['did', W.DID]], Object.keys(W.DID)); }
 // ---- end of THE ROAD ----
+// ---- THE WAYS (added block): how you travel, the pursuers and the leads (data/ways.js, data/leads.js). The lines of costs and gains are built by the rules: ways.test.js reads them as they are shown ----
+if (DATA.ways) { const W = DATA.ways, L = DATA.leads.LEADS; each('ways', W.MANNERS.concat(W.GROUNDS).map(m => [m.id, m]), ['line']); each('ways', W.HUNTERS.map(h => [h.id, h]), ['what', 'word', 'hide', 'payNo', h => h.facts.map((f, i) => ['facts[' + i + ']', f[1]])]); each('ways', Object.entries(W.CAUSES), ['text']);
+  each('leads', L.map(l => [l.id, l]), ['line', l => Object.entries(l.hear).map(([k, t]) => ['hear.' + k, t]), l => l.steps.flatMap((s, i) => [['steps[' + i + '].line', s.line], ['steps[' + i + '].says', s.says], ...s.ask.map((a, j) => ['ask[' + j + '].line', a.line])]), l => l.opts.flatMap(o => [[o.id + '.line', o.line], [o.id + '.did', o.did], [o.id + '.shows', o.shows]])]); }
+// ---- end of THE WAYS ----
 // ---- THE LEDGER (added block): what anybody knows, and the words the ledger is written in (data/ledger.js) ----
 { const L = require('./ledger.js'), know = o => (o.know || []).map((k, i) => ['know[' + i + ']', k[1]]);
   each('ledger', L.REALMS.map(r => [r.name, r]), ['say']); each('ledger', L.REALMS.flatMap(r => [r.ruler, ...r.folk]).map(p => [p.name, p]), ['what', 'line', know]); each('ledger', L.QUARRELS.map(q => [q.over, q]), ['line']);

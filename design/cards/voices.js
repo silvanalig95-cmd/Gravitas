@@ -538,4 +538,7 @@ require('./stone-rite.js').voices({ FOES, HEROES });
 // ---- The rivals (design/cards/rivals.js): what the nine say in a fight, from a file of their own ----
 require('./rivals.js').voices({ FOES });
 
+// ---- The pursuers (design/cards/hunters.js): what the nine who come after you say in a fight, from a file of their own ----
+require('./hunters.js').voices({ FOES });
+
 module.exports = { OCCASIONS, HERO_OCCASIONS, POOLS, FOES, HEROES };

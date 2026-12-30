@@ -341,6 +341,21 @@ The rules are in `../wanderers.js`; the design is `design/world/living/WANDERERS
 - **Pictures:** `figure/road-<id>`, for a rival `enemy/r-<id>`; until one is painted, the picture that stands in (`look`), and then the drawn figure (`stand`).
 - **Signs:** 18 for the kinds of people (`w-toll`, `w-relic`, …) and one for every rival (`w-rival`).
 
+## How you travel, the leads, and who is after you on the screens (ways-view.js, ways-view.css)
+
+The rules are in `../ways.js`; the design is `design/world/living/WAYS.md`. `run-view.js` calls into it from one marked block (THE WAYS).
+
+- **The row of manners** (`.wy-how`) stands above the button that travels, in the panel of the chosen way: one sign for each manner that makes sense there, with its days. The march is lit. A
+  click, or the key M, lights another; below stand its price (red) and its gain (green), one line each. Enter and a second click on the site travel as before. With somebody behind you
+  the last line says how far behind they will then be.
+- **Off the road:** a site that no way leads to, but that can be reached over the open country, has the row with this one sign, and a button of its own (Enter).
+- **Who is after you** (`.wy-hunt`) has the frame of a meeting on the road: picture, what they are, your deed with its day, how they follow, and at most four rectangles. On the map a line in
+  their colour runs along your own trail to where they are, with the days beside it; below the strip a small sign opens the sheet again.
+- **A lead** (`.wy-lead`): whoever knows more stands at the left like a meeting; the place itself lies wide across the head of the sheet and passes softly into it. What was told stands on the sheet
+  where you heard it (`.wy-told`), with nothing to answer. On the map the sign of a lead stands beside whoever knows more, and later at the place itself, tied to its site by a dotted line.
+- **Pictures:** `enemy/h-<id>`, `figure/lead-<id>`, `place/lead-<id>`; until one is painted, the picture that stands in (`look`, `stand`, `art`), and then the drawn figure.
+- **Signs:** `m-march`, `m-forced`, `m-night`, `m-cart`, `m-off`; `g-narrow`, `g-holy`, `g-hold`, `g-cover`, `g-height`, `g-open` for the ground; `lead` and `hunter`.
+
 ## Keepers, the week and a town's day on the screens (run-view.js, the block KEEPERS)
 
 One marked block at the end of `start()` in `run-view.js` and one at the end of `run-view.css` lay this over `tile()`, `offer()`, `townSheet()`, `modal()`, `status()`, `describe()` and `act()`. The rules are in `play/game/keepers.js`.

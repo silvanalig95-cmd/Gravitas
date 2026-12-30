@@ -157,6 +157,8 @@ const cards = {
 };
 // ---- The rivals (design/cards/rivals.js): the plans of the nine, and what your cards say when a rival holds them, from a file of their own ----
 require('./rivals.js').scripts({ s, cards });
+// ---- The pursuers (design/cards/hunters.js): the plans of the nine who come after you, from a file of their own ----
+require('./hunters.js').scripts({ s, cards });
 
 // a row as the game reads it: a card is its id, 'a|b' a list, 'a?q:b' an object
 const row = r => r.trim().split(/\s+/).filter(Boolean).map(x => { if (x.includes('|')) return x.split('|'); const m = /^(\w[\w-]*)\?(!?\w+)(?::([\w-]+))?$/.exec(x); return m ? Object.assign({ if: m[2], then: m[1] }, m[3] ? { else: m[3] } : {}) : x; });
