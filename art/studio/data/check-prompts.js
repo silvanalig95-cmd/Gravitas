@@ -120,6 +120,7 @@ for (const g of allGroups) {
   for (const a of have) {
     const p = P[a.id], c = ST.classes[a.class], at = a.id + ' (' + a.name + ')', shot = shotOf(c, p) ? p.shot : null, needs = frameOf(c, p).includes('{setting}');
     if (p.shot != null && !shot) fault(`${at}: the shot ${JSON.stringify(p.shot)} is not one of the class "${a.class}"` + (c.shots ? ` (${Object.keys(c.shots).join(', ')})` : ', which has no shots'));
+    if (a.facts && a.facts.type === 'ally' && shot && !['ally', 'person', 'close', 'deed', 'below'].includes(shot)) fault(`${at}: an Ally is painted near and large (shot "ally", "person", "close", "deed", or "below"): as "${shot}" it stands small, and the words of the card cover it`);
     for (const k of ['subject', 'mood'].concat(needs ? ['setting'] : [])) if (typeof p[k] !== 'string' || !p[k].trim()) fault(`${at}: no ${k}`);
     if (typeof p.subject !== 'string' || typeof p.mood !== 'string' || (needs && typeof p.setting !== 'string')) continue;
     if (!needs && p.setting) fault(`${at}: a ${a.class} has no setting (its subject is the whole place)`);
@@ -174,13 +175,13 @@ for (const g of allGroups) {
   const shots = count('shot'), who = count('who'), light = count('light'), of = (l, k) => (l.find(e => e[0] === k) || [k, 0])[1], line = l => l.map(e => `${e[0]} ${e[1]}`).join(', ');
   say(`${all.length - n} of ${all.length} are painted from the prompt they have; still to be painted: ${n}`);
   if (!n) continue;
-  const burden = r => r.a.facts && /burden|curse/.test(r.a.facts.type || ''), nobody = plan.filter(r => r.who === 'nobody' && !burden(r)).length, dark = DARK.reduce((s, k) => s + of(light, k), 0);
+  const burden = r => r.a.facts && /burden|curse/.test(r.a.facts.type || ''), nobody = plan.filter(r => r.who === 'nobody' && r.shot !== 'ally' && !burden(r)).length, dark = DARK.reduce((s, k) => s + of(light, k), 0);
   const quarter = Math.ceil(n / 4), third = Math.ceil(n / 3), half = Math.ceil(n / 2);
   say(`spread of shots:  ${line(shots)}`);
-  say(`spread of who:    ${line(who)}  (nobody on ${nobody} of the ${plan.filter(r => !burden(r)).length} that are not burdens)`);
+  say(`spread of who:    ${line(who)}  (nobody on ${nobody} of the ${plan.filter(r => !burden(r)).length} that are not burdens; a beast that is an Ally counts as somebody)`);
   say(`spread of light:  ${line(light)}  (night and dusk on ${dark} of ${n})`);
   if (n < 8) { say('too few cards for the rules of the spread'); continue; }
-  for (const [s, c] of shots) { const most = USUAL.includes(s) ? half : quarter; if (c > most) must(`the shot "${s}" is on ${c} of ${n} cards: at most ${most}`); }
+  for (const [s, c] of shots) { if (s === 'ally') continue; const most = USUAL.includes(s) ? half : quarter; if (c > most) must(`the shot "${s}" is on ${c} of ${n} cards: at most ${most}`); }
   for (let i = 1; i < rows.length; i++) { const [x, y] = [rows[i - 1], rows[i]]; if (x.due && y.due && x.shot && x.shot === y.shot && x.light === y.light) must(`${x.a.id} and ${y.a.id} are neighbours with the same shot and the same light ("${y.shot}", "${y.light}")`); }
   if (nobody > quarter) must(`nobody is seen on ${nobody} cards that are not burdens: at most ${quarter}. A card shows its deed`);
   if (dark > half) must(`night and dusk are on ${dark} of ${n} cards: at most half (${half})`);

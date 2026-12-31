@@ -105,10 +105,10 @@
   "mood": "Everything he has taken goes into this one. Red dusk, black iron."
  },
  "card/hazelhound": {
-  "shot": "sign",
+  "shot": "ally",
   "who": "nobody",
   "light": "snow",
-  "subject": "a tall lean smoke-grey hound standing over a line of dark red drops in fresh snow, head low, one forefoot lifted, looking along the line",
+  "subject": "a tall lean smoke-grey hound standing across our way, its head low and one forefoot lifted, following a line of dark red drops in fresh snow",
   "setting": "between bare hazel stems, in pale grey winter daylight with snow on every twig",
   "mood": "It has the scent, and it does not lose one. Grey dog, white snow, a thin red line."
  },
@@ -289,7 +289,7 @@
   "mood": "It kept a bear at its distance for eleven years. Yellow coat, dirty snow."
  },
  "card/f-the-bear": {
-  "shot": "sign",
+  "shot": "ally",
   "who": "nobody",
   "light": "snow",
   "subject": "an enormous brown bear standing on its hind legs, an iron collar round its neck with a short end of broken chain, both forepaws hanging before its chest, looking straight past us at something behind",
