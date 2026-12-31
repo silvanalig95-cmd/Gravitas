@@ -22,6 +22,9 @@ HEROES.push('drover'); OWN.drover = { trait: 'the-same-road', make: { name: 'The
 // ==== EXPANSION 3C end ====
 // EXPANSION 3B: the eleventh, The Relic-Carver (design/cards/expansion-3b.js)
 HEROES.push('reliccarver'); OWN.reliccarver = { gear: 'the-bone-box', make: { name: 'The Bone Box', slot: 'pack', tier: 1, price: 20, line: 'Knives, wax, and nine sheep bones.', text: 'Adds **One More Finger** to your deck' } };
+// ==== WOLFSKIN begin ====
+HEROES.push('wolfcoat'); OWN.wolfcoat = { gear: 'the-wolf-belt', make: { name: 'The Wolf Belt', slot: 'pack', tier: 1, price: 20, line: 'A hand’s breadth of grey hide. He keeps it rolled up, with a stone on top of it.', text: 'Adds **The Belt, Done Up** to your deck' } };   // The Wolfcoat, with The Wolfskin (design/cards/wolfskin.js)
+// ==== WOLFSKIN end ====
 const SCHOOLS = [...new Set(HEROES.flatMap(h => C.ORIGINS[h].schools))];
 const notes = [], broken = [];
 
@@ -98,6 +101,9 @@ for (const f of require('../../../design/cards/expansion-3b.js').IDS) wantFoes.a
 // ==== EXPANSION 4c begin ====
 for (const f of require('../../../design/cards/expansion-4c.js').IDS) wantFoes.add(f);   // The Drowned Shore: met through the pools of land.js and the seats of make-world.js
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN B begin ====
+for (const f of require('../../../design/cards/wolfskin-foes.js').IDS) wantFoes.add(f);   // the ten enemies of The Wolfskin, met through the pools of land.js
+// ==== WOLFSKIN B end ====
 const foes = {};
 // placeholder pictures: enemies that are a crowd or a thing have no figure of their own yet, and most cards no picture
 const STAND_IN = { beggars: 'camp-follower', resurrection: 'plague-doctor', weepingsaint: 'abbess', plaguecart: 'plague-doctor', ashenhost: 'fallen-paladin', mirror: 'lantern-ghost', choirbelow: 'cult-hierophant', 'the-pack': 'hound-keeper', palerider: 'hollow-king', famine: 'drowned-man', hangedmen: 'barrow-wight', 'the-host': 'castellan' };
@@ -125,6 +131,9 @@ NOT_EARLY.push('unabsolved', 'shroudweaver', 'twiceburied', 'emptychoir');   // 
 // ==== EXPANSION 4c begin ====
 holdsWayOut.add('w4_skorvald'); NOT_EARLY.push('w4_village', 'w4_crew', 'w4_whale', 'w4_thold', 'w4_reeve', 'w4_skorvald');   // The Drowned Shore: a lord with a seat of his own (make-world.js), and six that are kept out of the Quiet lands
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN B begin ====
+holdsWayOut.add('wf-jarna'); NOT_EARLY.push(...require('../../../design/cards/wolfskin-foes.js').IDS.filter(id => id !== 'wf-inside'));   // a lord without a seat of her own; and only the first of the ten stands in a Quiet land
+// ==== WOLFSKIN B end ====
 for (const [id, f] of Object.entries(foes)) { const more = {}; if (f.band || SEVERAL.includes(id)) more.plural = true; if (LATE_ONLY.includes(id)) more.lateOnly = true; if (NOT_EARLY.includes(id)) more.notEarly = true; if (f.role === 'boss' && !holdsWayOut.has(id)) more.role = 'gatekeeper'; if (Object.keys(more).length) foes[id] = Object.assign({}, f, more); }
 // the plan of every enemy, written by hand (design/cards/foe-scripts.js), and what its attacks deal more or less, set by design/cards/tune-foes.js
 const SC = require('../../../design/cards/foe-scripts.js'), HITS = require('../../../design/cards/foe-hits.json');
@@ -153,9 +162,11 @@ for (const k of Object.values(require('../../../design/cards/hunters.js').CARDS)
 for (const k of X4D.CARDS) put(k);   // EXPANSION 4D (added line): the cards of those five, and the one the Scar-Wife makes of a Wound
 for (const k of Object.values(X3O.CARDS)) put(k);   // EXPANSION 3O (added line): the cards that an end of a story gives
 for (const k of Object.values(X4A.CARDS)) put(k);   // EXPANSION 4A (added line): the same, and what Good-Deeds learns
+for (const k of require('../../../design/cards/wolfskin-foes.js').TOKENS) put(k);   // WOLFSKIN B (added line): what those fights put into your hand, and their Burden
 for (const k of Object.values(require('../../../design/cards/expansion-3b.js').CARDS)) put(k);  // EXPANSION 3B (added line): the Burden and the gift that only a fight hands out
 for (const k of Object.values(SH.CARDS)) put(k);                                             // what gear, followers and traits bring
 for (const h of HEROES) { const k = OWN[h].follower ? SH.CARDS[followers[OWN[h].follower].card] : C.CARDS[C.ORIGINS[h].own]; if (!k || k.wants) broken.push(`${h}: own card ${C.ORIGINS[h].own} does not run.`); else put(Object.assign({}, k, { school: 'bound', bound: true })); for (const id of heroes[h].deck) { const d = all(id); if (!d) broken.push(`${h}: no card "${id}".`); else put(d); } }
+for (const h of HEROES) { const k = C.CARDS[(C.CARDS[C.ORIGINS[h].own] || {}).other]; if (k) put(Object.assign({}, k, { school: 'bound', bound: true })); }   // WOLFSKIN (added line): the other side of a character's own card
 for (const k of Object.values(FO.cards || {})) if (!k.wants) put(k);                           // enemy cards, signatures and trophies
 const planCardsOf = P => { const out = [], see = x => { if (!x) return; if (typeof x === 'string') out.push(x); else if (Array.isArray(x)) x.forEach(see); else if (x.grow) x.grow.forEach(see); else { see(x.then); see(x.else); } }; see([P.open || [], P.turn, P.hurt || [], P.late ? P.late.rows : [], P.more]); return out; };   // every card a plan can lay down
 const needCards = new Set(named.card); for (const f of Object.values(foes)) { for (const [id] of f.deck.concat(f.adds ? f.adds.map(a => [a[1]]) : [], f.laterDeck || [])) needCards.add(id); for (const x of [f.plain, f.opens, f.signature, f.trophy]) if (x) needCards.add(x); if (f.script) for (const x of planCardsOf(f.script)) needCards.add(x); for (const [s, t] of f.signatures || []) { needCards.add(s); if (t) needCards.add(t); } }

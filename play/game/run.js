@@ -113,7 +113,7 @@ function apply(S, fx, out) { const m = S.me; out = out || [];
       case 'attr': m.attr[a] = Math.max(0, (m.attr[a] || 0) + b); refresh(S); out.push({ k: 'attr', id: a, n: b }); if (b < 0) coRoom(S, out); break;   // less Presence is less room for followers
       case 'card': if (Fight.CARDS[a]) { m.deck.push(Object.assign({ id: a }, b && b.up ? { up: true } : null, b && b.ed ? { ed: b.ed } : null)); S.stats.cards++; out.push(Object.assign({ k: 'card', id: a, up: !!(b && b.up) }, b && b.ed ? { ed: b.ed } : null)); } break;
       case 'cards': { const cards = a && a.ids ? Editions.dress(S, a.ids.filter(id => Fight.CARDS[id]).map(id => ({ id }))) : drawCards(S, a); if (cards.length) push(S, { kind: 'cards', title: (a && a.title) || 'Something learned', cards }); break; }
-      case 'remove': push(S, { kind: 'deck', why: 'remove', n: (a && a.n) || 1, burden: a ? a.burden || false : false, type: a && a.type, then: (a && a.then) || undefined }); break;
+      case 'remove': push(S, { kind: 'deck', why: 'remove', n: (a && a.n) || 1, burden: a ? a.burden || false : false, type: a && a.type, school: (a && a.school) || undefined, /* WOLFSKIN B */ then: (a && a.then) || undefined }); break;
       case 'upgrade': if (a && a.random) { for (const c of shuffle(S, m.deck.filter(c => upgradable(c) && (!a.type || Fight.def(c).type === a.type))).slice(0, a.n || 1)) { c.up = true; if (a.ed) c.ed = a.ed; out.push(Object.assign({ k: 'upgraded', id: c.id }, c.ed ? { ed: c.ed } : null)); } } else push(S, Object.assign({ kind: 'deck', why: 'upgrade', n: (a && a.n) || 1, type: a && a.type }, a && a.ed ? { ed: a.ed } : null)); break;   // `ed`: the upgraded card becomes this edition
       case 'edition': push(S, { kind: 'deck', why: 'edition', n: (a && a.n) || 1 }); break;   // a special edition for a card of your choice
       case 'hold': push(S, { kind: 'deck', why: 'hold', n: 1 }); break;
@@ -151,7 +151,7 @@ function needs(S, o) { const m = S.me, n = o.need || {}, l = [], ask = (what, me
   if (n.trait) ask('trait', m.traits.includes(n.trait), `Needs the trait ${tn(n.trait)}.`, { id: n.trait });
   if (n.notTrait) ask('notTrait', !m.traits.includes(n.notTrait), `Not for a character with the trait ${tn(n.notTrait)}.`, { id: n.notTrait });
   if (n.card) ask('card', m.deck.some(c => { const K = Fight.def(c); return K.type !== 'burden' && !c.bound && (!n.card.type || K.type === n.card.type) && (!n.card.school || K.school === n.card.school) && (n.card.tier == null || K.tier >= n.card.tier); }),
-    `Needs ${n.card.tier ? an(RARITY[n.card.tier]) + (n.card.type ? ' ' + n.card.type : '') + ' card or better' : n.card.type ? an(n.card.type) + ' card' : 'a card'} in your deck.`);
+    `Needs ${n.card.tier ? an(RARITY[n.card.tier]) + (n.card.type ? ' ' + n.card.type : '') + ' card or better' : n.card.type ? an(n.card.type) + ' card' : n.card.school === 'wolf' ? 'a Wolfskin card' : 'a card'} in your deck.`);
   if (n.burden) ask('burden', mendable(S, n.burden).length, n.burden === 'any' ? 'Needs a Burden in your deck.' : `Needs ${an(Fight.CARDS[n.burden] ? Fight.CARDS[n.burden].name : n.burden)} in your deck.`, { id: n.burden });
   if (n.follower) ask('follower', n.follower === true ? m.followers.length : m.followers.includes(n.follower), n.follower === true ? 'Needs a follower.' : `Needs ${(D.followers[n.follower] || { name: n.follower }).name} as a follower.`);
   if (n.room) ask('room', room(S) >= 1, 'Needs room for 1 more follower.');
@@ -252,7 +252,7 @@ function gives(S, o, opt) { const veil = !!(opt && opt.veil), m = S.me, cn = id 
           if (ids && veil) l.push(it(k, n > 1 ? `You are offered ${n} cards. You may add 1 of them to your deck.` : 'You are offered 1 card. You may add it to your deck.', { n, tiers: ids.map(id => Fight.CARDS[id].tier || 0) }));
           else if (ids) l.push(it(k, n > 1 ? `You may add 1 of these ${n} cards to your deck.` : 'You may add this card to your deck.', { n, ids }));
           else l.push(it(k, n > 1 ? `You are offered ${n} ${type}cards (${span(a && a.tier)}). You may add 1 of them to your deck.` : `You are offered 1 ${type}card (${span(a && a.tier)}). You may add it to your deck.`, { n, tier: (a && a.tier) || [0, 2], type: (a && a.type) || null })); break; }
-        case 'remove': { const n = (a && a.n) || 1, what = a && a.burden === 'only' ? plural(n, 'Burden') : `${n} ${a && a.type ? a.type + ' ' : ''}card${n === 1 ? '' : 's'}`; l.push(it(k, `Choose ${what} in your deck. ${n === 1 ? 'It is' : 'They are'} removed for the rest of the run.`, { n, burden: a ? a.burden || false : false, type: (a && a.type) || null })); break; }
+        case 'remove': { const n = (a && a.n) || 1, what = a && a.burden === 'only' ? plural(n, 'Burden') : `${n} ${a && a.school === 'wolf' ? 'Wolfskin ' : ''}${a && a.type ? a.type + ' ' : ''}card${n === 1 ? '' : 's'}`; l.push(it(k, `Choose ${what} in your deck. ${n === 1 ? 'It is' : 'They are'} removed for the rest of the run.`, { n, burden: a ? a.burden || false : false, type: (a && a.type) || null })); break; }
         case 'upgrade': { const n = (a && a.n) || 1, type = a && a.type ? a.type + ' ' : ''; l.push(it(k, a && a.random ? `${n} of your ${type}cards, chosen at random, ${n === 1 ? 'is' : 'are'} upgraded.` : `Choose ${n} of your ${type}cards. ${n === 1 ? 'It is' : 'They are'} upgraded${a && a.ed ? `, and ${n === 1 ? 'becomes a special edition' : 'become special editions'}: ${Editions.LIST[a.ed].name}. ${n === 1 ? 'It plays' : 'They play'} the same as without that look` : ''}.`, { n, type: (a && a.type) || null, random: !!(a && a.random), ed: a && a.ed })); break; }
         case 'edition': l.push(it(k, 'Choose 1 of your cards. It becomes a special edition: it looks different and plays the same.', { n: (a && a.n) || 1 })); break;
         case 'hold': l.push(it(k, 'Choose 1 of your cards. It is Held from now on.')); break;
@@ -339,7 +339,7 @@ function fits(S, c, X) { const K = Fight.def(c), burden = K.type === 'burden';
   if (X.why === 'edition') return Editions.may(c);
   if (c.bound || c.errand) return false;
   if (ALSO.fits[X.why]) return ALSO.fits[X.why](S, c, X);   // EXPANSION 4E (added line)
-  if (X.why === 'remove') return (X.burden === 'only' ? burden : X.burden ? true : !burden) && (!X.type || K.type === X.type); return !burden && (X.tier == null || K.tier >= X.tier) && (!X.type || K.type === X.type); }
+  if (X.why === 'remove') return (X.burden === 'only' ? burden : X.burden ? true : !burden) && (!X.type || K.type === X.type) && (!X.school || K.school === X.school);  /* school: WOLFSKIN B */ return !burden && (X.tier == null || K.tier >= X.tier) && (!X.type || K.type === X.type); }
 function eligible(S, c) { const X = S.modal; return !!X && X.kind === 'deck' && fits(S, c, X); }
 function pickCard(S, i) { const X = S.modal, m = S.me; if (!X || X.kind !== 'deck') return false; const out = [];
   if (i == null) { if (X.must && m.deck.some(c => eligible(S, c))) return false; S.last = { sheet: 'deck', why: X.why, id: null }; advance(S); return true; }
@@ -638,7 +638,7 @@ function pass(S, n, told) { const M = S.map; M.day += n; if (ERRANDS.days) for (
 const tally = S => { const M = S.map, l = landAt(S), kept = S.stats.kept || 0, broken = S.stats.unkept || 0; return { days: M.day, sites: M.dealt, lords: M.lords, moves: M.moves, camps: M.camps, kept, broken, land: l ? l.name : null, score: M.dealt * 3 + M.lords * 25 + kept * 10 + Math.floor(S.stats.coin / 10) }; };
 
 // ---- setting out, moving, making camp ----
-function setOut(S, start) { S.phase = 'map'; const M = S.map = { run: S.seed, tune: 2, folk: 4 /* EXPANSION 4D: was 3 */, start: start != null ? start : null, at: null, from: null, day: 0, moves: 0, seen: {}, done: {}, lands: {}, shops: {}, told: {}, busy: null, dealt: 0, won: 0, lords: 0, grown: 0, camps: 0, slept: {}, errands: [], favour: {}, boards: {} }, W = worldOf(S);
+function setOut(S, start) { S.phase = 'map'; const M = S.map = { run: S.seed, tune: 2, folk: 5 /* EXPANSION 4D: was 3. WOLFSKIN B: was 4 */, start: start != null ? start : null, at: null, from: null, day: 0, moves: 0, seen: {}, done: {}, lands: {}, shops: {}, told: {}, busy: null, dealt: 0, won: 0, lords: 0, grown: 0, camps: 0, slept: {}, errands: [], favour: {}, boards: {} }, W = worldOf(S);
   if (!W || !W.sites || !D.land) throw new Error('A run on the map needs a world and land.js: Run.use({ world, land }).');
   M.at = W.start != null && typeof W.start === 'object' ? W.start.id : W.start; if (M.start == null) { M.start = M.at; if (typeof D.world === 'function') WORLDS.set(M.run + ':' + M.start, W); } M.laws = W.second = dealLaws(M.run, W);   // EXPANSION 3R: the laws of the lands are dealt
   M.done[M.at] = true; M.seen[M.at] = 4; enterLand(S, W.sites[M.at].land); look(S); return S; }
@@ -1502,6 +1502,8 @@ ERRANDS.kinds.hunt.own.push('welldrinker', 'secondshadow', 'countedstone', 'cros
   Object.assign(api, { equipOff: shut, takeGear, needs, gives, swapOf, buy, cursedOf, nearShrine }); Object.assign(company, { FREED }); }   // offersOf is not among them: the page calls offersKept (above), which asks the function wrapped here
 // what a hunted enemy of The Unburied is called: the dead by their names, and the rest under their own
 Object.assign(ERRANDS.kinds.hunt.as, { tenant: '{m}, who pays no rent', unabsolved: '{m} the Unabsolved|church', twiceburied: 'Sir {m}, twice buried|high' }); ERRANDS.kinds.hunt.own.push('spademan', 'bier', 'shroudweaver', 'emptychoir');
+// ==== WOLFSKIN B (added line): how its enemies are called where a hunt names them ====
+Object.assign(ERRANDS.kinds.hunt.as, { 'wf-inside': '{m}, who says he is a wolf', 'wf-paw': '{m} the Wolf-Hunter', 'wf-soldier': '{m} of the Tomb Road' }); ERRANDS.kinds.hunt.own.push('wf-snakes', 'wf-raven', 'wf-skin', 'wf-nine', 'wf-evening', 'wf-bodvik');
 // ==== EXPANSION 3B end ====
 // ==== EXPANSION 4A begin: a trait does what a piece of gear with the same words does ====
 // kit.price, kit.noToll, and kit.spoils were read from gear and followers only, so a trait that promised one of them did nothing. `terms`: a rule of its own in each fight, as a follower may have one (WORLD.md).
@@ -1534,8 +1536,22 @@ ALSO.fx.w4law = (S, e, out) => { const land = turnable(S); if (!land) return; co
 { const note0 = company.note; company.note = function (S, id) { const G = D.followers[id], me = ((S.me && S.me.co) || {})[id] || {}, l = [note0(S, id)]; if (G && G.swims) l.push(`Ways over water together: ${me.swum || 0} of ${G.swims.n}.`); if (G && G.lays) l.push(`The dead slain together: ${me.laid || 0} of ${G.lays.n}.`); return l.filter(Boolean).join('\n'); }; }
 Object.assign(api, { recalled, needs, gives, turnable });
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN B begin: gear, followers and traits of The Wolfskin (data/wolfskin-b.js) ====
+// wish.nights: so many nights in camp together; betrayed by healing bought at a place to rest     shut (a trait): what `refuses` is for gear     townHeal (a trait): Health when you first come into a town
+// lets (a trait): Health for each enemy that got away or was let go                              saves.max (gear): what it costs after a fight in which it kept you alive (fight.js, wfSave)
+{ const marked = S => S.me.traits.map(t => D.traits[t]).filter(Boolean);
+  const night0 = coNight; coNight = function (S, out) { night0(S, out); for (const f of S.me.followers.slice()) { const w = wishOf(S, f); if (!w || !w.nights) continue; const me = co(S, f); me.nights = (me.nights || 0) + 1; if (me.nights >= w.nights) wishDone(S, f, out); } };
+  const joined0 = coJoined; coJoined = function (S, id, out) { delete co(S, id).nights; joined0(S, id, out); };
+  const shut0 = coShut; coShut = function (S, X) { const why = shut0(S, X); if (why) return why; const sort = sortHere(X), T = sort ? marked(S).find(T => (T.shut || []).includes(sort)) : null; return T ? `You have the trait ${T.name}. Nothing is sold to you here.` : null; };
+  const town0 = coTown; coTown = function (S, id, r, b, told) { const l = town0(S, id, r, b, told); for (const T of marked(S)) if (T.townHeal && S.me.body < S.me.max) { const was = S.me.body; apply(S, [['heal', T.townHeal]], []); if (S.me.body > was) b.co = [b.co, `${T.name}: you gain ${S.me.body - was} Health.`].filter(Boolean).join(' '); } return l; };
+  const after0 = coAfter; coAfter = function (S, F, how, c, out) { after0(S, F, how, c, out); if (how === 'broke' || how === 'spared') for (const T of marked(S)) if (T.lets) { out.push({ say: `${T.name}: the enemy got away, and you gain Health.` }); apply(S, [['heal', T.lets]], out); }
+    if (F.wfSaved) { const G = Object.values(S.me.gear).map(id => D.gear[id]).find(G => G && G.saves); if (G) { out.push({ say: `${G.name} kept you alive in this fight.` }); apply(S, [['max', -G.saves.max]], out); } } };
+  const note0 = company.note /* and not companyNote: what a cursed piece says is added to this one */; companyNote = function (S, id) { const w = (D.followers[id] || {}).wish, me = ((S.me && S.me.co) || {})[id] || {}; return w && w.nights && !me.wish ? `The wish is open. Nights in camp: ${me.nights || 0} of ${w.nights}.` : note0(S, id); }; company.note = companyNote; }
+// ==== WOLFSKIN B end ====
 
 // What was put by for a fight that a choice set off (setsOff, above) is taken up again when the fight and all it brought have been told. This stands last, outside
 // every other rule of a fight's end.
 { const over = api.fightOver; api.fightOver = S => { const ok = over(S); if (ok && S && !S.over && !S.fight && !S.pending) takeUp(S); return ok; }; }
+// ==== WOLFSKIN B (added block): a bed that is paid for ends the wish of somebody who wanted to sleep outside (wish.nights) ====
+{ const buy1 = api.buy; api.buy = function (S, j) { const X = S.modal, rest = X && X.kind === 'shop' && sortHere(X) === 'rest', was = S.me.body, ok = buy1.apply(this, arguments); if (ok && rest && S.me.body > was) for (const f of S.me.followers.slice()) { const w = wishOf(S, f); if (w && w.nights) { apply(S, [['unfollow', f]], Array.isArray(S.note) ? S.note : []); if (Array.isArray(S.note)) S.note.push({ say: `${D.followers[f].name} leaves you in the night, because you paid for a bed.` }); } } return ok; }; }
 })(typeof self !== 'undefined' ? self : this);

@@ -4018,6 +4018,9 @@ const DOUBTS = [
 // ==== EXPANSION 4c begin ====
 { const X4 = typeof require === 'function' ? require('./expansion-4c.js') : root.Expansion4c; if (X4) X4.foes({ cards, foes }); }   // The Drowned Shore (design/cards/expansion-4c.js): ten enemies, their cards and their trophies
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN B begin ====
+{ const WF = typeof require === 'function' ? require('./wolfskin-foes.js') : root.WolfskinFoes; if (WF) { WF.foes({ cards, foes }); WF.others({ cards, foes }); } }   // The Wolfskin (design/cards/wolfskin-foes.js): ten enemies, their cards and their trophies, and nine cards for enemies who were there before
+// ==== WOLFSKIN B end ====
 const api = { MODEL, TWO_SIDES, BURDENS, BURDEN_CAP, CANNOT, cards, SHARED, STANDINS, foes, BUDGET, PROCESS, IDEAS, DOUBTS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Foes = api;
 })(typeof self !== 'undefined' ? self : this);

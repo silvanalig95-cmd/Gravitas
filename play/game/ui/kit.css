@@ -52,6 +52,10 @@ h2 { font: 600 17px 'Cinzel', serif; letter-spacing: .12em; color: var(--title);
 /* The Stone Rite: the colour of a Rite (lichen on stone), and the two kinds of card that stand on the field. An Ally takes the colour of those who stand with you. */
 :root { --sym-rite: #b9c672; --k-rite: var(--sym-rite); --kd-rite: #4b5425; --k-ally: var(--sym-sage); --kd-ally: #2a513a; } .sym-rite { color: var(--sym-rite); }
 .card.t-rite { --k: var(--k-rite); --kd: var(--kd-rite); } .card.t-ally { --k: var(--k-ally); --kd: var(--kd-ally); } .mini.t-rite { --k: var(--k-rite); --kd: var(--kd-rite); } .mini.t-ally { --k: var(--k-ally); --kd: var(--kd-ally); }
+/* ==== WOLFSKIN begin: the colour of a pelt, and the mark of a card with two sides (a disc of two halves, the lit half is the side that is up) ==== */
+:root { --sym-wolf: #c4a79b; } .sym-wolf { color: var(--sym-wolf); }
+.card .c-two { display: inline-flex; align-items: center; margin-left: .5em; color: var(--sym-wolf); cursor: help; } .card .c-two .ic { font-size: 1.25em; vertical-align: 0; } .card .c-two.wolf .ic { transform: scaleX(-1); }
+/* ==== WOLFSKIN end ==== */
 
 /* ---------- pictures: small pixel pictures, shown at whole multiples ---------- */
 .kit-pix { display: block; image-rendering: auto; } .kit-pix.whole { image-rendering: pixelated; }

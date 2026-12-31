@@ -7,7 +7,7 @@ const FACE = (goal, name) => ({ goal, at: 'home', choices: [
   Object.assign({ say: 'Leave him the house' }, LEAVE),
 ] });
 module.exports = {
-  id: 'the-man-in-your-house', kind: 'opening', later: 'return', hero: ['deserter', 'sellsword'], title: 'The man in your house', asks: 'Somebody lives at home under your name. Take your name back.', art: 'ordeal-the-man-in-your-house|your-reflection-is-late',
+  id: 'the-man-in-your-house', kind: 'opening', later: 'return', hero: ['deserter', 'sellsword', 'wolfcoat' /* WOLFSKIN B */], title: 'The man in your house', asks: 'Somebody lives at home under your name. Take your name back.', art: 'ordeal-the-man-in-your-house|your-reflection-is-late',
   cast: {
     home: { place: 'town', days: [5, 7] },
     uncle: { place: 'town', days: [2, 4], from: 'home' },

@@ -58,6 +58,7 @@ const BEGIN = [
   { id: 'book', name: 'The Book of Guards', schools: ['tempo'], in: l('seenbefore anticipate takeopening') },
   { id: 'term', name: 'A Term with Umbrent', schools: ['loft'], in: l('lo_point cometoguard tapstep') },
   { id: 'stone', name: 'The Third Stone', schools: ['rite'], in: l('nr_thorn blackewe nr_hide') },
+  { id: 'wf-shirt', name: 'Bodvik’s Other Shirt', schools: ['wolf'], in: l('ws_skin ws_knife ws_fold') },   // WOLFSKIN B
 ];
 
 // ---- THOSE WHO COME BACK ----
@@ -84,6 +85,8 @@ const BARGAINS = {
   whole: { name: 'New Blood', who: 'A leech with clean hands', gives: 'You heal all your **Health**\nMaximum **Health** [+4]', now: [['max', 4], ['heal', 999]], price: 'When the next lord is beaten: [2] **Doubt** are added to your deck', due: 'after', fx: [['burden', 'doubt', 2]] },
   clean: { name: 'The Long Night Off', who: 'Somebody who buys habits', gives: 'You remove [3] cards of your choice', now: [['remove', { n: 3, burden: true }]], price: 'The next lord plays [1] more card each round', due: 'lord', pace: 1 },
   purse: { name: 'Money Without a Face', who: 'A hand under a table', gives: 'You get [60] coin', now: [['coin', 60]], price: 'The next [2] fights that would let you choose a card do not', due: 'cards', n: 2 },
+  // WOLFSKIN B: what is healed is written down in the debt (`healed`), and the next lord has it as Health
+  'wf-wounds': { name: 'Your Wounds, in Good Hands', who: 'Two sisters who do not heal each other', gives: 'After each fight before the next lord, you heal up to [7] of the **Health** which that fight cost you', now: [], price: 'The next lord has [1] more **Health** for each **Health** you healed this way', due: 'lord', mends: 7 },
 };
 
 // ---- LATE HARDSHIPS ----

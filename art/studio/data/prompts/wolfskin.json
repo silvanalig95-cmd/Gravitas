@@ -1,0 +1,809 @@
+{
+ "_thread": {
+  "school": "The Wolfskin: cards with two sides, one for a human and one for a wolf. Each card has two prompts, card/<id> and card/<id>-wolf. This file also holds The Wolfcoat in both forms and his belt",
+  "pairs": "the two sides of a card are the same place, or the same thing, before and after: the same hut floor, the same door, the same mirror, described in the same words, and seen in another shot or by another figure. Where a card changes who is on it, the place stays",
+  "wolf": "the same words wherever the wolf is whole: a big grey wolf with a dark back, or with dark fur. It is an animal and nothing else: no upright beast, no man with a wolf’s head, no howling at the moon. What is wrong with it is said by one thing beside it: a sleeve, a shoe, a shadow, a bare foot",
+  "people": "the one who changes is a different man of the land each time, in brown, grey, green or red wool, seen from the side, from behind, or bent over what he does. The Wolfcoat himself is only on his own picture and on his belt",
+  "legends": "Gundrask is a bear and a bear’s hide on a wall; Kraddik a cloak of black feathers and a raven; Beorflaed is seen by her needle only; Ulfgyth is an old woman in a dark green gown and a white she-wolf; Murth’s hide has no head, and nobody sees what wore it",
+  "light": "half of the school is indoors by a candle, a lamp or a window, half in snow, fog, dawn and dusk; the full moon stands in few of them"
+ },
+ "hero/wolfcoat": {
+  "subject": "a lean man of forty with a short grey-streaked beard and pale eyes, in a long coat sewn from grey wolf hides over dull mail, a broad belt of wolf hide with a yellowed bone buckle round his waist, a wood axe held low in his right hand",
+  "setting": "standing at the edge of a black pine wood on trodden snow, a village with a few lit windows far off behind him, under a deep blue winter dusk sky",
+  "mood": "Quiet, civil, and never quite at rest: he stands where he can see the way out. Cold blue dusk and one warm point far off."
+ },
+ "hero/wolfcoat-wolf": {
+  "subject": "a very big lean grey wolf with a dark back and pale eyes, standing square and looking straight at us, a broad belt of wolf hide with a yellowed bone buckle drawn tight round its ribs",
+  "setting": "at the edge of a black pine wood on trodden snow, a long coat of grey hides and a wood axe lying behind it, a village with a few lit windows far off under a deep blue winter dusk sky",
+  "mood": "The same eyes. It is waiting for something to run. Cold blue dusk on grey fur."
+ },
+ "gear/the-wolf-belt": {
+  "subject": "a broad belt of grey wolf hide with the fur still on it, coiled once round itself, its buckle of yellowed bone with a blunt tongue, nine holes punched along the strap and the last of them torn long",
+  "setting": "lying on a rough oak table beside a stub of candle, in low warm light",
+  "mood": "Worn every day, and let out more often than taken in. Low candle light on coarse grey fur."
+ },
+ "card/ws_skin": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "a lean man in a torn brown wool tunic kneeling upright and pulling a grey wolf skin over himself with both arms raised, the empty head of the wolf already past his brow like a hood, the pelt hanging down his back",
+  "setting": "on the earth floor of a low hut, a small fire of sticks before him and smoke under the dark roof beams",
+  "mood": "Quiet and past the point of turning back. Red firelight on grey fur."
+ },
+ "card/ws_skin-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a grey wolf skin split open along the back like a coat, a man in it rising out of the split to the waist, his bare shoulders wet and pale against the grey fur, his head bowed",
+  "setting": "on the same earth floor of a low hut, the fire of sticks burned down to embers beside him",
+  "mood": "Worn out, and a man again. Dull ember light on wet skin and grey fur."
+ },
+ "card/ws_door": {
+  "shot": "back",
+  "who": "one",
+  "light": "fire",
+  "subject": "a broad man in a rust-brown wool coat seen from behind, setting a heavy oak bar across a door of thick planks, his shoulder pressed to the wood",
+  "setting": "inside a small stone house, a hearth fire throwing his shadow up the door, two iron brackets black against the planks",
+  "mood": "Steady work, done before dark. Low red hearth light on oak."
+ },
+ "card/ws_door-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "storm",
+  "subject": "a big grey wolf with wet dark fur coming in through a door of thick planks, its head and forelegs through the split boards, a heavy oak bar in two pieces before it",
+  "setting": "inside a small stone house, black rain and a storm-grey sky in the gaps of the broken door",
+  "mood": "Sudden and loud: what was shut is open. Cold storm light behind splintered oak."
+ },
+ "card/ws_wound": {
+  "shot": "person",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a lean man in a grey wool coat with one sleeve rolled up, tying a strip of white linen round his forearm and pulling the knot tight with his teeth",
+  "setting": "before a woodpile and a hut wall of grey boards, under a flat overcast sky",
+  "mood": "Practised, and in no hurry. Flat grey daylight on white linen."
+ },
+ "card/ws_wound-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a big grey wolf with a dark back lying beside a chopping block, its head turned to lick a red cut on its own foreleg, a torn strip of white linen on the ground beside it",
+  "setting": "before a woodpile and a hut wall of grey boards, under a flat overcast sky",
+  "mood": "Patient, the way an animal is patient. Flat grey daylight on fur and linen."
+ },
+ "card/ws_watch": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a man in a dark hooded cloak sitting on a low field wall with a spear upright beside him, looking down along a white chalk road",
+  "setting": "on a bare hillside of short pale grass, the road running off below him under a deep orange dusk sky",
+  "mood": "The first watch, which is the easy one. Last orange light on a white road."
+ },
+ "card/ws_watch-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "dusk",
+  "subject": "a line of marks pressed in the dust of a white chalk road, and with its nose down to them a big grey wolf with a dark back",
+  "setting": "below a low field wall on a bare hillside, under a deep orange dusk sky",
+  "mood": "It reads the road better than any scout. Last orange light on white dust."
+ },
+ "card/ws_knife": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a man in a dark green wool coat sharpening a long plain knife on a small whetstone, his head bent over the edge",
+  "setting": "at a rough table with one oil lamp and half a loaf of bread, the wall behind him in brown shadow",
+  "mood": "A small sound, again and again. Low yellow lamp light on grey steel."
+ },
+ "card/ws_knife-wolf": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "a big grey wolf in the air at the height of a man’s head, forelegs reached out, and before it a man in brown mail and a red hood staggering back with his arms thrown up",
+  "setting": "over a rough table that has gone over, one oil lamp burning on the floor among spilled bread",
+  "mood": "One leap, and nobody has shouted yet. Yellow lamp light from below."
+ },
+ "card/ws_fire": {
+  "shot": "close",
+  "who": "many",
+  "light": "night",
+  "subject": "five travellers in brown and rust-red cloaks close round a camp fire, and behind them, a little too far back from the fire, a sixth man in a grey coat with his knees drawn up",
+  "setting": "on trodden snow at the edge of a black pine wood, under a clear night sky",
+  "mood": "He is asked to come nearer, and says he is warm. Orange firelight that does not quite reach him."
+ },
+ "card/ws_fire-wolf": {
+  "shot": "back",
+  "who": "many",
+  "light": "night",
+  "subject": "a grey wolf with a dark back seen from behind, near and black among the trunks, and before it five travellers in brown and rust-red cloaks standing up round a camp fire and staring outward",
+  "setting": "at the edge of a black pine wood in the snow, under a clear night sky",
+  "mood": "They have heard something, and they are looking the wrong way. Orange firelight beyond black trunks."
+ },
+ "card/ws_fold": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a shepherd in a long sheepskin coat pushing a hurdle of woven hazel closed across the gap of a round stone fold, grey sheep crowded behind the wall",
+  "setting": "on a high moor in the first falling snow, under a low slate-grey sky",
+  "mood": "Forty in, and the gate shut. Pale snow light on wool and stone."
+ },
+ "card/ws_fold-wolf": {
+  "shot": "above",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a big grey wolf standing in the middle of a round stone fold, grey sheep climbing over one another away from it to every side and leaving a ring of trampled ground",
+  "setting": "on a high moor white with snow, a broken hurdle of woven hazel in the gap of the wall",
+  "mood": "There is nowhere in a ring to stand furthest away. Flat white snow light."
+ },
+ "card/ws_river": {
+  "shot": "deed",
+  "who": "one",
+  "light": "clear",
+  "subject": "a man in a madder-red tunic with his boots hung round his neck by their straps, stepping from one wet stone to the next across a fast brown river, his arms held out",
+  "setting": "between low banks of yellow gorse, under a clear blue morning sky with a few white clouds",
+  "mood": "Every stone holds but one. Bright morning sun on brown water."
+ },
+ "card/ws_river-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "clear",
+  "subject": "the head and dark wet back of a grey wolf cutting straight across a fast brown river, a long wake spreading behind it, three hounds stopped at the water’s edge",
+  "setting": "below a line of stepping stones between low banks of yellow gorse, under a clear blue morning sky",
+  "mood": "The dogs lose it at the bank. Bright morning sun on brown water."
+ },
+ "card/ws_eat": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a man in a grey travelling cloak already pinned at the shoulder, eating bread and cold meat standing up, his eyes on the way out",
+  "setting": "beside a laid table in a whitewashed kitchen, a small window behind him full of late daylight",
+  "mood": "He eats as though somebody were timing it. Pale window light on white walls."
+ },
+ "card/ws_eat-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a fallen red deer and crouched over it a big grey wolf with a dark back, looking straight up from it, its fur dark at the muzzle and steam rising round its head",
+  "setting": "in trampled snow between thin birch trunks, under a pale winter sky with grey cloud",
+  "mood": "No grace said. Cold white snow light and one patch of red."
+ },
+ "card/ws_seam": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a hand feeling slowly along the inside of a grey wolf pelt, the fingertips searching the pale hide for a line of stitches that is not there",
+  "setting": "on a dark table with one candle set close to the hide",
+  "mood": "She sewed it so that nobody would find it. Yellow candle light raking across pale hide."
+ },
+ "card/ws_seam-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a grey wolf’s foreleg standing on a dark table, the torn linen sleeve of a man’s white shirt still round it above the paw, the wolf’s chest and lowered head behind it in shadow",
+  "setting": "beside a candle that has gone over and still burns on its side",
+  "mood": "It has closed. Low candle flame, white linen and grey fur."
+ },
+ "card/ws_stay": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a man in a brown wool shirt sitting on a narrow bed with his back pressed into the corner of the walls and his arms round his drawn-up knees",
+  "setting": "in a small bare room, the shutters closed and thin lines of daylight between their boards",
+  "mood": "Tell them he has a fever. Thin white bars of daylight in a dark room."
+ },
+ "card/ws_stay-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "the crest of a white hill and going away over it a big grey wolf with a dark back, a small house with closed shutters and one smoking chimney far below behind it",
+  "setting": "in deep snow, under a heavy violet-grey winter sky",
+  "mood": "Somebody is calling from the step, and it knows the voice. Blue snow light and one small thread of smoke."
+ },
+ "card/ws_tracks": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a man in a dun wool cloak walking backwards and sweeping the snow before him with a long pine branch, a smooth white band where he has been",
+  "setting": "on a wide open snowfield at dawn, a dark line of forest far off under a rose-coloured sky",
+  "mood": "Careful, and a little too tired to be careful. Rose dawn light on clean snow."
+ },
+ "card/ws_tracks-wolf": {
+  "shot": "above",
+  "who": "one",
+  "light": "snow",
+  "subject": "a man in a rust-red hood and cloak standing quite still, and round him in the snow one closed ring of a wolf’s paw marks",
+  "setting": "on a wide open snowfield with a few bent grass stems, in even white light",
+  "mood": "It has gone round him once, to see who is following. White snow light and one spot of red."
+ },
+ "card/ws_tooth": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a man in a grey linen shirt before a small cracked mirror on a wall, holding back his lip with one finger, one tooth in the glass longer than the rest",
+  "setting": "in a dim whitewashed room, daylight falling from a window at one side",
+  "mood": "He has been telling himself since autumn that it was always so. Cool window light on cracked glass."
+ },
+ "card/ws_tooth-wolf": {
+  "shot": "detail",
+  "who": "nobody",
+  "light": "window",
+  "subject": "the open jaws of a grey wolf in a small cracked mirror, very near, long yellow teeth divided by the cracks in the glass",
+  "setting": "on a whitewashed wall, in cool daylight from a window at one side",
+  "mood": "The same mirror, a week later. Cool window light on wet teeth."
+ },
+ "card/ws_wind": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a man in a dark blue hood standing with his ear and one open palm against a wall of tavern boards, thin yellow light coming out between the planks and lying across him",
+  "setting": "in a narrow yard at night, with a barrel and a heap of wet straw",
+  "mood": "Four voices, and one of them says his name. Thin yellow lines of light in the dark."
+ },
+ "card/ws_wind-wolf": {
+  "shot": "back",
+  "who": "one",
+  "light": "night",
+  "subject": "a grey wolf with dark fur seen from behind, sitting in long grass with its nose lifted, and far before it across a black field one tavern with one yellow window",
+  "setting": "on a low hill at night, under thin moonlit cloud",
+  "mood": "Iron, wet wool, and somebody afraid. Cold moonlight, and one yellow point far off."
+ },
+ "card/ws_stitch": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "an old woman in a black kerchief and brown gown sewing a standing man into a grey wolf skin, the last stitches running up the front to his chin, his arms hanging straight down inside the pelt",
+  "setting": "in a low room with an oil lamp on a hook, spools of waxed thread on the table beside them",
+  "mood": "She does not ask why, and she is nearly done. Yellow lamp light on grey fur."
+ },
+ "card/ws_stitch-wolf": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a bloody hand pushing out between the burst stitches of a grey wolf skin and tearing it open from the inside, ends of waxed thread standing up along the split",
+  "setting": "on a floor of dark boards, lit by an oil lamp standing on the floor close by",
+  "mood": "Some of what comes off is his. Low yellow lamp light on red fingers and grey fur."
+ },
+ "card/ws_cost": {
+  "shot": "deed",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a bare-chested man in brown wool hose with long half-healed claw marks down his arms, swinging a wood axe sideways with his whole weight",
+  "setting": "in the doorway of a timber house, under a flat overcast sky with rain to come",
+  "mood": "He has the marks to show for it. Flat grey daylight on pale skin."
+ },
+ "card/ws_cost-wolf": {
+  "shot": "below",
+  "who": "one",
+  "light": "overcast",
+  "subject": "an empty grey wolf skin hanging in the air with its forelegs spread wide like the sleeves of a coat, closing round a man in rusty mail and a brown hood who leans away from it",
+  "setting": "above the step of a timber house, under a flat grey overcast sky",
+  "mood": "It had to come out of somebody. Dull flat light, and the shadow of the hide."
+ },
+ "card/ws_latch": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "night",
+  "subject": "the iron latch of a cottage door lifted and held up by a forked twig, the door a finger’s breadth open, a long line of moonlight down its edge",
+  "setting": "in a dark cottage at night, a stone floor and a broom of birch twigs beside the door",
+  "mood": "So that he can get in again on four paws. One line of cold moonlight."
+ },
+ "card/ws_latch-wolf": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a cottage door standing wide open on the dark, a forked twig broken on the sill, and a line of wet paw marks crossing the floorboards towards us",
+  "setting": "in a dark cottage at night, moonlight lying in a long pale square on the boards",
+  "mood": "One push with the nose. Cold moonlight on wet boards."
+ },
+ "card/ws_floor": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "a man in a grey wool shirt on his knees lifting a loose floorboard, a folded green coat, a pair of flat leather shoes and a small purse laid ready beside the dark hole",
+  "setting": "in a bare hut, a lantern standing on the boards next to him",
+  "mood": "He will want them again, and he is not sure when. Warm lantern light on folded cloth."
+ },
+ "card/ws_floor-wolf": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "a big grey wolf with dark fur digging through torn floorboards, splinters and black earth flying out behind it, an old leather shoe in its jaws",
+  "setting": "in a bare hut, a lantern knocked over and still burning by the wall",
+  "mood": "It remembers where, and not what. Low lantern light through flying earth."
+ },
+ "card/ws_dark": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a man in a russet wool coat sitting on a bench with both his hands under his thighs, his head turned from a window, the last red light lying on the floor before his feet",
+  "setting": "in a small room with a west window, the sky in it a deep red dusk",
+  "mood": "Sit down: there is still some light. Red dusk on bare boards."
+ },
+ "card/ws_dark-wolf": {
+  "shot": "pair",
+  "who": "two",
+  "light": "dusk",
+  "subject": "a grey wolf with dark fur running low and fast across a farmyard, and far off before it a watchman in a yellow cloak holding up a small lantern",
+  "setting": "behind them a house wall with a broken window, under a dark red dusk sky",
+  "mood": "That was the last of the light. Deep red sky, black yard, one small lantern."
+ },
+ "card/ws_first": {
+  "shot": "back",
+  "who": "many",
+  "light": "low sun",
+  "subject": "a man in a long grey coat seen from behind in a doorway, one hand raised, and before him six men in brown hoods round a bench who have half risen and have stopped",
+  "setting": "in a tavern room with low evening sun coming in past him over the tables",
+  "mood": "He said it quietly, and they put the bench down again. Long gold evening light and his long shadow."
+ },
+ "card/ws_first-wolf": {
+  "shot": "deed",
+  "who": "many",
+  "light": "low sun",
+  "subject": "a big grey wolf in the middle of a leap from a doorway, and before it men in brown hoods and leather coats falling back over benches with their arms thrown wide",
+  "setting": "in a tavern room with low evening sun coming in behind it over the tables",
+  "mood": "It is over before anybody shouts. Long gold evening light full of dust."
+ },
+ "card/ws_again": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a man in an unlaced linen shirt pulling on a flat leather boot, one hand on a tall hollow stone in which the rest of his brown clothes lie folded",
+  "setting": "at the edge of a beech wood at first light, mist between the trunks under a pale yellow sky",
+  "mood": "They were where he left them. Pale yellow dawn between grey trunks."
+ },
+ "card/ws_again-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "dawn",
+  "subject": "running flat out between tall trunks, a big grey wolf with a dark back, a hollow stone behind it with brown clothes thrown into it anyhow",
+  "setting": "in a beech wood at first light, mist between the trunks under a pale yellow sky",
+  "mood": "He did not get as far as the gate. Pale yellow dawn and long shadows of trees."
+ },
+ "card/ws_give": {
+  "shot": "close",
+  "who": "one",
+  "light": "night",
+  "subject": "a man in a torn white linen shirt kneeling with his wrists roped to a thick oak bedpost, his head hanging, the rope drawn tight",
+  "setting": "in a bare room at night, a full moon in the small window behind him",
+  "mood": "He tied the knots himself, and he tied them well. Hard white moonlight on rope and linen."
+ },
+ "card/ws_give-wolf": {
+  "shot": "deed",
+  "who": "one",
+  "light": "night",
+  "subject": "a big grey wolf with bristling dark fur going out through a small open window, its hind legs still in the room, a bitten rope swinging from a thick oak bedpost behind it",
+  "setting": "in a bare room at night, a full moon in the window",
+  "mood": "The knots held. Hard white moonlight on fur and frayed rope."
+ },
+ "card/ws_home": {
+  "shot": "below",
+  "who": "one",
+  "light": "night",
+  "subject": "a man in a good dark blue coat climbing over a garden wall, one leg already across, the hand on the coping too long and grey with fur",
+  "setting": "outside a house with one lit window at night, a thin moon in a black-blue sky",
+  "mood": "He leaves the cup half full on the table. Thin moonlight, and warm light he is leaving."
+ },
+ "card/ws_home-wolf": {
+  "shot": "deed",
+  "who": "one",
+  "light": "dawn",
+  "subject": "a tired grey wolf with wet dark fur dropping down inside a garden wall, a white saucer of milk set out on the doorstep before it",
+  "setting": "in a small kitchen garden at dawn, frost on the cabbages under a green-gold sky",
+  "mood": "She has always left it there, and never said why. Soft green-gold first light."
+ },
+ "card/ws_scar": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a man in a faded red coat holding his shirt open with one hand on a long pale scar down his ribs, half smiling at somebody we do not see",
+  "setting": "in an alehouse with a brazier behind him, three dim heads leaning away in the brown dark",
+  "mood": "He tells it differently every time. Red brazier light on an old white scar."
+ },
+ "card/ws_scar-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "fire",
+  "subject": "under a table, turned round on itself, a big grey wolf with dark fur gnawing at a long pale scar on its own flank",
+  "setting": "among bench legs and straw in an alehouse, a brazier glowing red beyond the table",
+  "mood": "It cannot let it be. Low red brazier light through the legs of a table."
+ },
+ "card/ws_morning": {
+  "shot": "deed",
+  "who": "two",
+  "light": "snow",
+  "subject": "two men in long grey quilted coats standing back to back, each with a long spear lowered before him, looking out in opposite ways",
+  "setting": "in the middle of a snowy yard, a ring of torches burned out in the snow round them under a dull grey sky",
+  "mood": "They do not talk. It is an hour until it is light enough. Cold grey snow light."
+ },
+ "card/ws_morning-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "one big grey wolf with a dark back standing quite still in the middle of a yard, the snow round it trodden flat and stained red to the walls",
+  "setting": "a ring of burned-out torches and two long spears lying in the snow, under a pale grey winter sky",
+  "mood": "Then it was morning, and nobody came out to look. Cold grey light on red snow."
+ },
+ "card/ws_fits": {
+  "shot": "deed",
+  "who": "two",
+  "light": "window",
+  "subject": "a man standing with his arms held straight out in a grey wolf skin opened at the shoulders, a small tailor in a yellow cap pinning the seam behind him",
+  "setting": "in a tailor’s workroom, shears and chalk on a bench under a wide bright window",
+  "mood": "It wants a little room across the back. Clear daylight from a wide window."
+ },
+ "card/ws_fits-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "window",
+  "subject": "a very large grey wolf with thick dark fur looking at itself in a tall tarnished mirror, the wolf in the glass as tall as a man",
+  "setting": "in a tailor’s workroom, a scratched bench and spilled pins under a wide bright window",
+  "mood": "It was a loose fit once. Clear daylight on fur and dim glass."
+ },
+ "card/ws_trade": {
+  "shot": "close",
+  "who": "two",
+  "light": "fire",
+  "subject": "a man in a black wool gown and a man in a rust-red coat sitting across a table, each with one open palm laid on a grey wolf pelt that lies between them, a thin red line of blood under each palm",
+  "setting": "in a cellar with one thick candle between them",
+  "mood": "His hand first, and then the other man’s. One steady candle flame."
+ },
+ "card/ws_trade-wolf": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a hand on a dark table with grey wolf fur grown over it from the pelt beneath, only the ends of the fingers still showing",
+  "setting": "beside one thick candle burned nearly to its foot",
+  "mood": "It wants something every night. Guttering candle light on grey fur."
+ },
+ "card/ws_night": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a folded blue coat, a linen shirt and a pair of flat leather shoes laid neatly on a stone chapel step, a line of paw marks leading away from them through the frost",
+  "setting": "before a small stone chapel with a shut door, in full moonlight",
+  "mood": "He folds them every time. White moonlight on frost."
+ },
+ "card/ws_night-wolf": {
+  "shot": "through",
+  "who": "one",
+  "light": "clear",
+  "subject": "the bare soles of a sleeping man under a blue coat, lying straight on a white stone floor, a bar of sun across his ankles",
+  "setting": "inside a small stone chapel, seen through the round arch of its open door on a clear morning",
+  "mood": "He slept in a bed, he would say, and dreamed of running. Clear morning sun on white stone."
+ },
+ "card/ws_tenth": {
+  "shot": "back",
+  "who": "one",
+  "light": "window",
+  "subject": "a man in a ragged brown shirt seen from behind, scratching a ninth stroke into pale plaster with a nail, eight strokes beside it already",
+  "setting": "in a narrow stone cell, daylight coming down on the wall from a small barred window high up",
+  "mood": "One more, and then he need not count. One shaft of daylight on scratched plaster."
+ },
+ "card/ws_tenth-wolf": {
+  "shot": "deed",
+  "who": "many",
+  "light": "window",
+  "subject": "a huge grey wolf with dark fur coming out of a cell over a door that has been torn from its hinges, gaolers in rust-brown coats running from it down a passage",
+  "setting": "in a long stone passage with one tall window at the end of it, daylight on the wet flags",
+  "mood": "Nobody had come to unlock the door. Hard daylight at the end of a dark passage."
+ },
+ "card/ws_shirt": {
+  "shot": "person",
+  "who": "one",
+  "light": "fire",
+  "subject": "a well-dressed man in a white embroidered shirt holding his collar shut with one hand, coarse grey hair showing between his fingers and at his cuff",
+  "setting": "at a feast table with tall candles and red cloths, the other guests dim behind him",
+  "mood": "It is nothing: a chill. Warm candle light on white linen."
+ },
+ "card/ws_shirt-wolf": {
+  "shot": "deed",
+  "who": "many",
+  "light": "fire",
+  "subject": "a great grey back bursting out through a white embroidered shirt that hangs from it in strips, guests in red and green gowns falling back from the table on either side",
+  "setting": "in a feast hall, benches going over among tall candles",
+  "mood": "It was a good shirt, and it was not made for this. Candle flames blown flat."
+ },
+ "card/ws_both": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a man in a green wool coat holding both hands up before him to the light and looking from one to the other, one of them a man’s, one long and grey-furred with black nails",
+  "setting": "by a tall narrow window in a stone room, white daylight on his palms",
+  "mood": "He writes with the one, and holds the page with the other. Cold white daylight."
+ },
+ "card/ws_both-wolf": {
+  "shot": "above",
+  "who": "one",
+  "light": "fog",
+  "subject": "a man in a torn grey shirt running on hands and feet over soft black earth, and behind him his own marks in the mud turning from hands into paws",
+  "setting": "in a ploughed field, thin white mist lying in the furrows",
+  "mood": "It is quicker, and he has stopped pretending it is not. Dull white mist over black earth."
+ },
+ "card/ws_wake": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "a man in a clean white linen nightshirt sitting up in bed and looking at his own spread hands, dark earth under the nails",
+  "setting": "in a small upper room, low gold morning sun on white sheets",
+  "mood": "Clean sheets. He looks under his nails first. Soft gold morning light."
+ },
+ "card/ws_wake-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "low sun",
+  "subject": "a big grey wolf asleep curled close under an old oak, brown leaves blown over its back, one of its hind paws still a man’s pale bare foot",
+  "setting": "among the roots on a wood’s edge, low gold morning sun coming between the trunks",
+  "mood": "There it took its rest. Low gold light through brown leaves."
+ },
+ "card/ws_there": {
+  "shot": "below",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a man in a long dark coat standing quite still at an upper window with a lamp behind him, his outline black against the yellow light",
+  "setting": "in a steep house wall over a narrow street, under a deep blue dusk sky",
+  "mood": "They can see him. They have been looking at him for an hour. Yellow lamp light in blue dusk."
+ },
+ "card/ws_there-wolf": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a long dark coat hung on a broom at an upper window with a lamp behind it, a dozen arrows standing in the coat and in the wall beyond",
+  "setting": "in an empty loft, straw pressed flat on the boards where something large has slept",
+  "mood": "The straw is still warm. Steady yellow lamp light on grey feathers."
+ },
+ "card/ws_front": {
+  "shot": "back",
+  "who": "many",
+  "light": "fire",
+  "subject": "a man in a fine crimson cloak seen from behind, walking into a hall with a drawn sword held low at his side, and before him guests in blue and brown at long tables who have not yet looked round",
+  "setting": "under a high timber roof, torches along both walls",
+  "mood": "He knocked, and he waited until they opened. Torch light on crimson wool."
+ },
+ "card/ws_front-wolf": {
+  "shot": "deed",
+  "who": "one",
+  "light": "night",
+  "subject": "a bed of cabbages and coming down in the middle of it a big grey wolf with dark fur, a low kitchen shutter swinging open in the wall behind it, warm light in the opening",
+  "setting": "in the kitchen garden of a timber hall at night, under a black sky with a thin moon",
+  "mood": "The shutter was no higher than a table. Thin moonlight, and a square of yellow behind."
+ },
+ "card/ws_winter": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a man in a long white linen nightshirt standing barefoot in the snow with a dark-stained hatchet hanging from one hand, looking back at his own open door",
+  "setting": "in a village street of low timber houses, their shutters closed, under a yellow-grey winter sky",
+  "mood": "He was sick until noon. Dull yellow light on trodden snow."
+ },
+ "card/ws_winter-wolf": {
+  "shot": "place",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a village street of low timber houses deep in snow, every door and shutter closed, one line of paw marks going up to each doorstep in turn and away again",
+  "setting": "no smoke from any chimney, under a low slate-grey winter sky",
+  "mood": "They stopped going out after the third week. Flat blue-grey snow light."
+ },
+ "card/ws_gundrask": {
+  "shot": "below",
+  "who": "one",
+  "light": "fire",
+  "subject": "the skin of a huge brown bear hanging with spread forelegs on a timber wall, its head with the jaws still in it, and under it a small man in a grey tunic reaching up with both arms",
+  "setting": "in a high old hall, a long fire burning on the stone floor below",
+  "mood": "It took four men to lift it up there. Red firelight climbing a wall of brown fur."
+ },
+ "card/ws_gundrask-wolf": {
+  "shot": "deed",
+  "who": "one",
+  "light": "fire",
+  "subject": "a huge brown bear standing upright on its hind legs with a broken table before it, a scrap of a man’s grey tunic still round its neck, its fur red-edged from the flames",
+  "setting": "in a high old hall, a long fire scattered over the stone floor",
+  "mood": "It does not hurry. It has never had to. Red firelight from below on brown fur."
+ },
+ "card/ws_kraddik": {
+  "shot": "deed",
+  "who": "one",
+  "light": "storm",
+  "subject": "a thin man in a grey shirt putting one arm into a long cloak made of black feathers that hangs over a leaning standing stone, the cloak lifting in the wind",
+  "setting": "on a bare hilltop, under a rolling storm-black sky with one pale gap in it",
+  "mood": "It weighs nothing at all. Pale storm light on black feathers."
+ },
+ "card/ws_kraddik-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "storm",
+  "subject": "a very large raven with spread black wings on top of a leaning standing stone, one long black feather turning in the wind beside it",
+  "setting": "on a bare hilltop with nobody left on it, under a rolling storm-black sky with one pale gap in it",
+  "mood": "He was on the gate, and then on the roof, and nobody saw him between. Pale storm light behind black wings."
+ },
+ "card/ws_needle": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "fire",
+  "subject": "a long yellow bone needle held upright in an old hand before a flame, one coarse grey hair drawn through its eye",
+  "setting": "close before an oil lamp, the dark of a low room behind it",
+  "mood": "She stitched eleven of them into their skins, and herself into none. Yellow lamp light through old bone."
+ },
+ "card/ws_needle-wolf": {
+  "shot": "close",
+  "who": "two",
+  "light": "fire",
+  "subject": "a grey wolf lying at the edge of the light and a man in a rust-red coat standing with his back to it, a single grey thread running from the wolf’s side to the hem of his coat, a long bone needle hanging from it",
+  "setting": "in a low room with an oil lamp on the floor between them",
+  "mood": "It goes through both of them. Yellow lamp light along one thread."
+ },
+ "card/ws_ulfgyth": {
+  "shot": "back",
+  "who": "many",
+  "light": "snow",
+  "subject": "a tall old woman in a dark green gown with a white braid down her back, seen from behind, walking out through a hall door into the snow, and before her nothing but white fields",
+  "setting": "men and women in brown wool at the tables on either side turning to look after her, a pale winter sky in the open door",
+  "mood": "She left the door open behind her. White snow light falling into a dark hall."
+ },
+ "card/ws_ulfgyth-wolf": {
+  "shot": "through",
+  "who": "nobody",
+  "light": "snow",
+  "subject": "a white she-wolf sitting upright in the snow and looking in, a laid place with a full cup on the near end of a table before it",
+  "setting": "seen from inside a hall through its open door, white fields and a pale winter sky beyond",
+  "mood": "They set a place for her every winter. White snow light on one full cup."
+ },
+ "card/ws_murth": {
+  "shot": "below",
+  "who": "one",
+  "light": "fire",
+  "subject": "an enormous headless hide with thick black fur nailed with iron spikes to the inside of a stone vault, spread wider than the wall it hangs on, and under it a small man in a brown hood holding up a lantern",
+  "setting": "inside an old burial mound, wet stones and roots overhead",
+  "mood": "It had no head. That is why nobody knew what it was. A small lantern under a great dark thing."
+ },
+ "card/ws_murth-wolf": {
+  "shot": "trace",
+  "who": "nobody",
+  "light": "night",
+  "subject": "a bare stone vault with a ring of bent iron spikes standing out of the wall and scraps of black fur on them, a wide torn breach in the stones beside it",
+  "setting": "inside an old burial mound, cold moonlight coming in through the breach over trampled earth",
+  "mood": "What hung here has gone out. Cold moonlight on empty spikes."
+ },
+ "card/ws_drink": {
+  "shot": "close",
+  "who": "one",
+  "light": "snow",
+  "subject": "a man in a brown sheepskin jerkin with rolled sleeves on one knee beside a red deer, working a short knife along under its hide, steam rising round him",
+  "setting": "in deep snow between dark firs, under a pale winter sky with thin cloud",
+  "mood": "Nothing is thrown away. White snow light, red, and steam."
+ },
+ "card/ws_drink-wolf": {
+  "shot": "deed",
+  "who": "one",
+  "light": "snow",
+  "subject": "a small red pool in the snow and drinking from it with lowered head a big grey wolf with dark fur, a short knife lying forgotten beside its paw",
+  "setting": "between dark firs, under a pale winter sky with thin cloud",
+  "mood": "It was quiet for a while afterwards. White snow light on one red pool."
+ },
+ "card/ws_snare": {
+  "shot": "close",
+  "who": "one",
+  "light": "fog",
+  "subject": "a man in a moss-green hood winding a loop of thin wire round the trunk of a birch, the wire running across a narrow path to a second birch at the height of a rider’s neck",
+  "setting": "in a birch wood full of white morning fog",
+  "mood": "He tries it once against his own collar. Even white fog between pale trunks."
+ },
+ "card/ws_snare-wolf": {
+  "shot": "sign",
+  "who": "nobody",
+  "light": "fog",
+  "subject": "trotting without haste between two birches, a big grey wolf with a dark back, a cut wire hanging red from one of them, a line of red drops leading on before it",
+  "setting": "along a narrow path in a birch wood full of white morning fog",
+  "mood": "It ran for a mile. The wolf walked. Even white fog and a thin red line."
+ },
+ "card/ws_leg": {
+  "shot": "close",
+  "who": "one",
+  "light": "overcast",
+  "subject": "a man in a dirty white shirt bound upright to a tree by many turns of rope, sawing at the rope behind his hip with a small knife, his wrist red",
+  "setting": "at the edge of a stubble field, under a flat grey overcast sky",
+  "mood": "He keeps the rope afterwards, in case they ask. Flat grey light on rope and linen."
+ },
+ "card/ws_leg-wolf": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "overcast",
+  "subject": "a heavy iron leg-trap chained to the root of a tree, sprung shut on a wolf’s grey forepaw and on nothing else, a line of marks going off on three paws",
+  "setting": "at the edge of a stubble field, under a flat grey overcast sky",
+  "mood": "The trap still had the foot in it. Dull grey light on rusted iron."
+ },
+ "card/ws_hurts": {
+  "shot": "person",
+  "who": "one",
+  "light": "window",
+  "subject": "a lean grey-haired man stripped to the waist above brown wool hose, folding his white shirt over the back of a chair, a leather strap between his teeth, an old wound open on his ribs",
+  "setting": "in a whitewashed room with a high window, cool daylight on his shoulders",
+  "mood": "He folds it first. Cool daylight on folded linen."
+ },
+ "card/ws_hurts-wolf": {
+  "shot": "deed",
+  "who": "one",
+  "light": "window",
+  "subject": "two arrows standing in the side of a big grey wolf with dark fur that trots straight across a room, past a chair with a folded white shirt over its back",
+  "setting": "in a whitewashed room with a high window, cool daylight across the floor",
+  "mood": "He found the second one two days later. Cool daylight on white linen and grey fur."
+ },
+ "card/ws_ten": {
+  "shot": "close",
+  "who": "one",
+  "light": "storm",
+  "subject": "a man in a dark brown wool coat with his eyes shut and both hands closed on the edge of a heavy table, the wood splitting under his fingers",
+  "setting": "in a dim room, rain running down the small panes behind him and a storm-grey sky beyond",
+  "mood": "He got as far as six. Grey storm light on splitting oak."
+ },
+ "card/ws_ten-wolf": {
+  "shot": "below",
+  "who": "one",
+  "light": "storm",
+  "subject": "a grey wolf with bristling dark fur standing on a split table with its ears laid flat and its head low between its shoulders",
+  "setting": "in a dim room, rain running down the small panes behind it and a storm-grey sky beyond",
+  "mood": "The ears go back before it does. Grey storm light behind a black outline."
+ },
+ "card/ws_upright": {
+  "shot": "deed",
+  "who": "one",
+  "light": "low sun",
+  "subject": "an old fencing master in a black doublet standing very straight with a slim sword held upright before him, and on the wall behind him his long shadow, which is that of a wolf",
+  "setting": "in a wide loft with bare boards, low gold evening sun coming in along the floor",
+  "mood": "Chin up. Heels together. Long gold light and one wrong shadow."
+ },
+ "card/ws_upright-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "low sun",
+  "subject": "stepping low across bare boards, a big grey wolf with dark fur, and on the wall behind it its long shadow, which is that of a man standing upright in a hat",
+  "setting": "in a wide loft with a rack of slim swords, low gold evening sun coming in along the floor",
+  "mood": "Everybody looks at the height where a man’s eyes would be. Long gold light and one wrong shadow."
+ },
+ "card/ws_burn": {
+  "shot": "deed",
+  "who": "two",
+  "light": "fire",
+  "subject": "two men in grey wool coats throwing a wolf skin into a wide hearth between them, both with their heads turned away from it",
+  "setting": "in a stone kitchen, black smoke rolling out under the lintel and the fire burning green at its edge",
+  "mood": "They prayed that no more hurt might come of it. Fierce orange light with green in it."
+ },
+ "card/ws_burn-wolf": {
+  "shot": "thing",
+  "who": "nobody",
+  "light": "fire",
+  "subject": "a grey wolf skin lying whole on a heap of white ash, not a hair of it burnt, its empty eye holes towards us",
+  "setting": "in a wide stone hearth, a few embers still red under the ash",
+  "mood": "It lay in the embers all night, and was not even warm. Dull red ember light on grey fur."
+ },
+ "card/ws_road": {
+  "shot": "back",
+  "who": "two",
+  "light": "clear",
+  "subject": "a man in a heather-brown cloak seen from behind, lying propped on his elbows at the edge of a bank, and below him a rider in a blue cloak on a white horse crossing a shallow ford",
+  "setting": "in purple heather, under a clear blue summer sky",
+  "mood": "The same ford, the same hour, three days running. Bright clear sun on shallow water."
+ },
+ "card/ws_road-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a grey wolf with dark fur pressed flat in purple heather, only its head and eyes above the stems, and behind it a white horse with its head down to drink",
+  "setting": "at a shallow ford under a violet dusk sky",
+  "mood": "It has been lying there since it was light. Violet dusk on still water."
+ },
+ "card/wc_belt": {
+  "shot": "detail",
+  "who": "a hand",
+  "light": "window",
+  "subject": "a hand pulling the end of a broad belt of grey wolf hide through a yellowed bone buckle, a coat of dull mail beneath it",
+  "setting": "before the grey stone of a wall, in cool daylight from a window",
+  "mood": "A hand’s breadth of grey hide, and it has never been cleaned. Cool daylight on fur and mail."
+ },
+ "card/wc_belt-wolf": {
+  "shot": "close",
+  "who": "one",
+  "light": "dusk",
+  "subject": "a big grey wolf seen from the side with a broad belt of paler hide drawn tight round its ribs, the yellowed bone buckle at its very last hole, the dark fur standing up on both sides of it",
+  "setting": "on a bare ridge under a red dusk sky",
+  "mood": "The belt is the only thing about him that has not changed. Red dusk along a grey back."
+ }
+}

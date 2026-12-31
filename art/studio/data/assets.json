@@ -230,6 +230,34 @@
    }
   },
   {
+   "id": "hero/wolfcoat",
+   "class": "figure",
+   "group": "characters",
+   "name": "The Wolfcoat",
+   "facts": {
+    "line": "He has put the skin on once too often. It goes on by itself now.",
+    "schools": [
+     "The Wolfskin",
+     "The Reader"
+    ],
+    "startsWith": [
+     "Strike",
+     "Guard",
+     "Into the Skin",
+     "The Good Knife"
+    ]
+   }
+  },
+  {
+   "id": "hero/wolfcoat-wolf",
+   "class": "figure",
+   "group": "characters",
+   "name": "The Wolfcoat, as a wolf",
+   "facts": {
+    "line": "The other form of The Wolfcoat. The fight shows this picture while you are a wolf."
+   }
+  },
+  {
    "id": "enemy/revenant-knight",
    "class": "figure",
    "group": "enemies",
@@ -969,7 +997,7 @@
     "role": "boss",
     "several": false,
     "natures": [],
-    "habit": "Put to the Question adds a Dread to your deck for this fight, and a second one if you gain no Guard from your cards that round. The Brand deals 7 damage, and 4 more for each Dread in your hand (up to 12 more). You cannot yield to this enemy. From round 7 of the fight on, the enemy plays 1 more card each round.",
+    "habit": "Put to the Question adds a Dread to your deck for this fight, and a second one if you gain no Guard from your cards that round. The Brand deals 7 damage, and 4 more for each Dread in your hand (up to 12 more). You cannot yield to this enemy. Into the Fire With It gives you Hex, and if you wear the skin of a wolf, it takes that from you. From round 7 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Pilgrim road"
     ],
@@ -1016,7 +1044,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you slay the enemy.",
+    "habit": "The enemy’s main attack, Starved Flail, deals 1 less damage for each round gone by. Snatch takes coin from you, and you get that coin back only if you slay the enemy. He eats as he fights: He Does Not Wait for a Fire heals him when it takes Health from you.",
     "where": [
      "at the gate of Old road",
      "inside Old road",
@@ -1486,7 +1514,7 @@
     "natures": [
      "fearless"
     ],
-    "habit": "The enemy fights with the cards of your schools, and with stronger ones each time it has played all its rounds. Given Back deals 4 damage, and 1 more for each Health the enemy lost in the round before (up to 12 more). Take Your Measure deals 2 damage for each card you play that round.",
+    "habit": "The enemy fights with the cards of your schools, and with stronger ones each time it has played all its rounds. Given Back deals 4 damage, and 1 more for each Health the enemy lost in the round before (up to 12 more). Take Your Measure deals 2 damage for each card you play that round. Where it shows both your faces, it takes the form you have.",
     "where": [
      "holds the way out of Standing stones"
     ],
@@ -1573,7 +1601,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "The enemy’s attacks are Ranged. Nock and Aim is a Wind-up for Loose, which deals 17 damage, and 4 more for each Loose the enemy has already played.",
+    "habit": "The enemy’s attacks are Ranged. Nock and Aim is a Wind-up for Loose, which deals 17 damage, and 4 more for each Loose the enemy has already played. After A Snare in the Leaves, your second attack card next round costs you 5 Health.",
     "where": [
      "at the gate of Heath",
      "inside Heath"
@@ -1591,7 +1619,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "Green Wood Stays: the enemy plays it again every round, beside its other cards. Each round it takes Health from you that Guard does not block, 3 at first and 1 more for each round it has stayed. It stops when you play 2 attack cards in a single round.",
+    "habit": "Green Wood Stays: the enemy plays it again every round, beside its other cards. Each round it takes Health from you that Guard does not block, 3 at first and 1 more for each round it has stayed. It stops when you play 2 attack cards in a single round. In a round with Nine Nights by the Fire, a second attack card leaves you with 1 Effort less next round.",
     "where": [
      "inside Heath",
      "inside Mine"
@@ -1827,7 +1855,7 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing. From round 8 of the fight on, the enemy plays 1 more card each round.",
+    "habit": "A band of 4 with a shared Health bar. Shield-Storm gives the enemy Guard and deals damage, and both numbers count the members still standing. When the wolf-shirts get up, each attack of the enemy deals 3 more damage until they lay the skins down again. From round 8 of the fight on, the enemy plays 1 more card each round.",
     "where": [
      "holds the way out of Garrison",
      "holds the way out of Ice road"
@@ -2015,7 +2043,7 @@
     "role": "ordinary",
     "several": false,
     "natures": [],
-    "habit": "What Worked deals 12 damage. The enemy plays it when you lost Health in the round before.",
+    "habit": "What Worked deals 12 damage. The enemy plays it when you lost Health in the round before. He goes into his skin and out of it again. While he is a wolf, each of his attacks deals 3 more damage.",
     "where": [
      "at the gate of Ice road",
      "inside Ice road"
@@ -2465,6 +2493,51 @@
      "dead"
     ],
     "habit": "Their attacks eat your Guard, and Belay gives them Guard of their own. Whoever has more Guard left when the round ends pulls the rope one step.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-inside",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Man With the Hair Inside",
+   "facts": {
+    "line": "The only difference, he says, is that a true wolf’s hair grows outward, and his grows inward.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy is a human in one round and a wolf in the next. As a wolf it hits harder. Each attack card of yours that hits the wolf raises its Claim, and the man pays it.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-soldier",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Soldier of the Tomb Road",
+   "facts": {
+    "line": "We came among some tombs. I looked back, and saw him strip and lay his clothes by the side of the road.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "After the first round he is a wolf. While his clothes lie there, he heals half of what he loses each round. Cards that are not attacks take the clothes away, one by one, and make him angry for that round. When none are left, his Claim eats him.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-nine",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Nine-Year Wolf",
+   "facts": {
+    "line": "A man went into the wood nine years ago. His wife leaves meat on the step every night, and says that if she were sure, she would take him in.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "The enemy begins as a wolf with a Claim of 9, and the Claim rises by 2 a round. Feed it, and it is a human for one round and pays. It never eats in two rounds in a row. After the third time it goes home as a man, and you have won, but it leaves no trophy.",
     "where": [],
     "cards": []
    }
@@ -2995,7 +3068,7 @@
     "several": true,
     "band": 4,
     "natures": [],
-    "habit": "A band of 4 with a shared Health bar. The bites give you Bleed, and Giving Tongue strikes twice as often if you have any.",
+    "habit": "A band of 4 with a shared Health bar. The bites give you Bleed, and Giving Tongue strikes twice as often if you have any. Until You Fall gives you more Bleed the longer the fight lasts.",
     "where": [],
     "cards": []
    }
@@ -3362,6 +3435,182 @@
     "habit": "Odd rounds weaken every attack, and even rounds strengthen every attack, on both sides. The Sea Goes Out always comes at low water, and The Ninth Wave falls at high water. From round 8 of the fight on, and again from round 11 on, the enemy plays 1 more card each round.",
     "where": [],
     "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-snakes",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Two Snakes and a Leaf",
+   "facts": {
+    "line": "Two snakes out of a burial vault. When you cut one to pieces, the other comes with a green leaf in its mouth.",
+    "role": "ordinary",
+    "several": true,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "Your attack cards hit the left and the right snake in turn. At the end of each round the weaker one is healed to the Health of the other, up to a limit. A snake that lies dead does not play its card, but the leaf brings it back.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-paw",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Hunter With the Paw in His Bag",
+   "facts": {
+    "line": "He cut off a wolf’s paw this morning and is on his way home with it. He has not looked at it since.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "Until he has lost half his Health, he hunts whoever plays more attack cards than other cards. Then he looks into the bag and sees whose hand it is. From then on he spares what behaves like a wolf and goes for people.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-raven",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Raven of Sable Lea",
+   "facts": {
+    "line": "Ravens were always there first after a battle. One of them has hands, and takes the boots.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [],
+    "habit": "In the air your attacks deal half damage. After a round in which you have lost enough Health it comes down for one round. Its Claim rises by 2 for each round in the air, and it pays that when it comes down.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-skin",
+   "class": "figure",
+   "group": "enemies",
+   "name": "A Skin With Nobody in It",
+   "facts": {
+    "line": "It hung in a house whose people were gone. It is easy to put on. Everybody says so.",
+    "role": "ordinary",
+    "several": false,
+    "natures": [
+     "bodiless",
+     "mindless",
+     "fearless"
+    ],
+    "habit": "Your attacks deal half damage unless you wear the skin yourself. As a wolf each of your attacks deals 3 more damage, your cards give half as much Guard, and the Claim rises by 1 a round. When you take it off, or the fight ends, you lose as much Health as the Claim.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-evening",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Hrodir the Evening-Wolf",
+   "facts": {
+    "line": "He could give good counsel in all things. But every day, as evening drew on, he became sullen, and few could come to speak with him.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "Two rounds as a human, then the fit. In the fit its attacks grow from round to round. If you block everything, the fit is over twice as fast. After it the enemy is weak for two rounds. From round 8 of the fight on, the enemy plays 1 more card each round.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-bodvik",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Bodvik, Who Sleeps Through It",
+   "facts": {
+    "line": "He sits by the embers and sleeps, and nobody can wake him. Outside a huge bear is fighting for his lord.",
+    "role": "gatekeeper",
+    "several": false,
+    "natures": [],
+    "habit": "The bear hits hard and takes less from each hit. Go past it, and your attacks take away the sleep of the man instead. When he wakes, he pays the Claim of the bear and fights as a human for some rounds. Then he sits down again. From round 8 of the fight on, the enemy plays 1 more card each round.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-jarna",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Jarna, Who Comes at Midnight",
+   "facts": {
+    "line": "At midnight, as they sat in the stocks, a she-wolf came out of the wood. She was old, and both great and evil to look at.",
+    "role": "boss",
+    "several": false,
+    "natures": [
+     "fearless"
+    ],
+    "habit": "The brothers give you Guard, a card, damage, Health and Effort each round. In every second round she comes as a wolf and takes the one you choose, unless you hurt her enough in that round. When all are gone, she comes for you, and you can use the honey. From round 9 of the fight on, the enemy plays 1 more card each round.",
+    "where": [],
+    "cards": []
+   }
+  },
+  {
+   "id": "enemy/wf-inside-wolf",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Man With the Hair Inside, as a wolf",
+   "facts": {
+    "line": "The other form of The Man With the Hair Inside. The fight shows this picture while the enemy has it."
+   }
+  },
+  {
+   "id": "enemy/wf-soldier-wolf",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Soldier of the Tomb Road, as a wolf",
+   "facts": {
+    "line": "The other form of The Soldier of the Tomb Road. The fight shows this picture while the enemy has it."
+   }
+  },
+  {
+   "id": "enemy/wf-nine-man",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Nine-Year Wolf, as a human",
+   "facts": {
+    "line": "The other form of The Nine-Year Wolf. The fight shows this picture while the enemy has it."
+   }
+  },
+  {
+   "id": "enemy/wf-raven-man",
+   "class": "figure",
+   "group": "enemies",
+   "name": "The Raven of Sable Lea, as a human",
+   "facts": {
+    "line": "The other form of The Raven of Sable Lea. The fight shows this picture while the enemy has it."
+   }
+  },
+  {
+   "id": "enemy/wf-evening-wolf",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Hrodir the Evening-Wolf, as a wolf",
+   "facts": {
+    "line": "The other form of Hrodir the Evening-Wolf. The fight shows this picture while the enemy has it."
+   }
+  },
+  {
+   "id": "enemy/wf-bodvik-man",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Bodvik, Who Sleeps Through It, as a human",
+   "facts": {
+    "line": "The other form of Bodvik, Who Sleeps Through It. The fight shows this picture while the enemy has it."
+   }
+  },
+  {
+   "id": "enemy/wf-jarna-wolf",
+   "class": "figure",
+   "group": "enemies",
+   "name": "Jarna, Who Comes at Midnight, as a wolf",
+   "facts": {
+    "line": "The other form of Jarna, Who Comes at Midnight. The fight shows this picture while the enemy has it."
    }
   },
   {
@@ -3807,6 +4056,39 @@
     "line": "A cradle came in on the flood. This cat was in it and kept it level.",
     "does": "Adds It Keeps the Balance to your deck\nCamp risk each night [-10!]%\n_Each night in camp:_ Health [-2]\n_If you yield:_ it leaves you",
     "card": "It Keeps the Balance: If you have more Guard than the enemy, deal 6. If not, gain 6 Guard."
+   }
+  },
+  {
+   "id": "follower/wf-den-boy",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Boy From the Den",
+   "facts": {
+    "line": "He was found among the cubs. He has been washed twice, and minded it both times.",
+    "does": "Adds He Bites to your deck\nWish: 3 nights in camp with you\n_You have camped 3 nights:_ his card is upgraded, each night in camp heals 2 more Health, and the risk of an attack in camp is [-5!]% each night\n_You pay for Health at a place to rest before that:_ he leaves you in the night",
+    "card": "He Bites: Deal 3. The enemy gains 2 Bleed."
+   }
+  },
+  {
+   "id": "follower/wf-ulf",
+   "class": "follower",
+   "group": "followers",
+   "name": "Ulf, Who Is Out at Night",
+   "facts": {
+    "line": "He is the best of company until supper.",
+    "does": "Adds It Has Got Dark to your deck\nCamp risk each night [-10!]%\n_At a place to rest:_ nothing is sold to you",
+    "card": "It Has Got Dark: Gain 6 Guard. From round 4 of the fight on, deal 17 instead."
+   }
+  },
+  {
+   "id": "follower/wf-three-legs",
+   "class": "follower",
+   "group": "followers",
+   "name": "The Grey She-Wolf",
+   "facts": {
+    "line": "She has three legs, and is not slower for it. She does not look at people’s hands.",
+    "does": "Adds She Lies Across Your Feet to your deck\nCamp risk each night [-5!]%",
+    "card": "She Lies Across Your Feet: Gain 8 Guard. If you are at half Health or less, gain 14 Guard instead."
    }
   },
   {
@@ -5451,6 +5733,114 @@
    }
   },
   {
+   "id": "gear/wf-pine-torch",
+   "class": "item",
+   "group": "gear",
+   "name": "Pine Torch",
+   "facts": {
+    "slot": "off",
+    "rarity": 0,
+    "line": "Bears may be kept off with fire.",
+    "does": "You carry a light\n_At the start of every fight against a beast:_ the enemy has 6 Fear"
+   }
+  },
+  {
+   "id": "gear/wf-patched-hide",
+   "class": "item",
+   "group": "gear",
+   "name": "The Patched Hide",
+   "facts": {
+    "slot": "body",
+    "rarity": 1,
+    "line": "It has been bitten through and sewn up again. The stitches are the strongest part.",
+    "does": "Guard at the start of every round [+2]\n_The first time in a fight that your Claim would take Health:_ it takes none, and this piece gives no Guard until the fight ends"
+   }
+  },
+  {
+   "id": "gear/wf-boar-spear",
+   "class": "item",
+   "group": "gear",
+   "name": "The Cross-Barred Spear",
+   "facts": {
+    "slot": "hand",
+    "rarity": 1,
+    "line": "The bar stops what comes running up the shaft.",
+    "does": "Damage of each of your attacks [+1]\n_Against a beast, or an enemy in its other form:_ [+2] more"
+   }
+  },
+  {
+   "id": "gear/wf-paw-shoes",
+   "class": "item",
+   "group": "gear",
+   "name": "Shoes With Paws on Them",
+   "facts": {
+    "slot": "feet",
+    "rarity": 1,
+    "line": "The tracks they leave are not worth following, for anybody alone.",
+    "does": "Camp risk each night [-10!]%\nA path, a ford or a pass of 2 days or more takes 1 day fewer"
+   }
+  },
+  {
+   "id": "gear/wf-iron-jaw",
+   "class": "item",
+   "group": "gear",
+   "name": "The Iron Jaw",
+   "facts": {
+    "slot": "pack",
+    "rarity": 1,
+    "line": "It takes two to open it.",
+    "does": "Adds It Holds, for Now to your deck"
+   }
+  },
+  {
+   "id": "gear/wf-evening-cup",
+   "class": "item",
+   "group": "gear",
+   "name": "The Evening Cup",
+   "facts": {
+    "slot": "charm",
+    "rarity": 1,
+    "line": "He drinks it before supper. Nobody sits next to him after.",
+    "does": "_Rounds 1 to 3:_ damage of each of your attacks [-1]\n_From round 4 on:_ damage of each of your attacks [+3]"
+   }
+  },
+  {
+   "id": "gear/wf-dogs-collar",
+   "class": "item",
+   "group": "gear",
+   "name": "The Dog’s Collar",
+   "facts": {
+    "slot": "charm",
+    "rarity": 2,
+    "line": "Iron spikes outside, and the leather inside worn smooth.",
+    "does": "Maximum Health [+6]\nYour Claim never rises above 5"
+   }
+  },
+  {
+   "id": "gear/wf-turncoat",
+   "class": "item",
+   "group": "gear",
+   "name": "The Turncoat",
+   "facts": {
+    "slot": "body",
+    "rarity": 2,
+    "line": "Two captains paid him the same winter. Neither saw the lining.",
+    "does": "_In odd rounds:_ damage of each of your attacks [+2]\n_In even rounds:_ Guard from each of your cards that gives Guard [+2]"
+   }
+  },
+  {
+   "id": "gear/wf-thurveks-girdle",
+   "class": "item",
+   "group": "gear",
+   "name": "Thurvek’s Girdle",
+   "facts": {
+    "slot": "pack",
+    "rarity": 3,
+    "line": "It was cut off him after he was dead. It was the third time he had been dead.",
+    "does": "_Once in a fight, when your Health would fall to 0:_ your Health is 8 instead, you lose no more Health in this round, and you are a wolf until the fight ends\n_After such a fight:_ Maximum Health [-5]"
+   }
+  },
+  {
    "id": "gear/drowned-kings-ring",
    "class": "item",
    "group": "gear",
@@ -5652,6 +6042,18 @@
     "rarity": 1,
     "line": "Knives, wax, and nine sheep bones.",
     "does": "Adds One More Finger to your deck"
+   }
+  },
+  {
+   "id": "gear/the-wolf-belt",
+   "class": "item",
+   "group": "gear",
+   "name": "The Wolf Belt",
+   "facts": {
+    "slot": "pack",
+    "rarity": 1,
+    "line": "A hand’s breadth of grey hide. He keeps it rolled up, with a stone on top of it.",
+    "does": "Adds The Belt, Done Up to your deck"
    }
   },
   {
@@ -18166,6 +18568,1446 @@
    }
   },
   {
+   "id": "card/ws_skin",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Into the Skin",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Change. Draw 1 card.",
+    "flavour": "They put on the wolf skins, and then they could not come out of them.",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/ws_skin-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Out of the Skin",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Change. Gain 7 Guard.",
+    "flavour": "It comes off like a wet boot.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/ws_door",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Bar the Door",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Gain 12 Guard. You cannot change for the rest of this round.",
+    "flavour": "The bar is on the inside. He put it there himself.",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/ws_door-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Take the Door Down",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Deal 6. If this attack takes the last of the enemy’s Guard, draw 2 cards.",
+    "flavour": "They should risk the onset of seven men, but no more.",
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/ws_wound",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Tie It Off",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Gain 7 Guard. The next time the Claim takes Health from you in this fight, it takes 2 less.",
+    "flavour": "He uses his teeth for the knot.",
+    "placeholderMotif": "wound"
+   }
+  },
+  {
+   "id": "card/ws_wound-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Lick It Clean",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "The enemy deals 7 less damage this round. The Claim falls by 1.",
+    "flavour": "It works. Do not ask why.",
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/ws_watch",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "First Watch",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Gain 7 Guard. When you next become a wolf, draw 1 card.",
+    "flavour": "The first watch is the easy one.",
+    "placeholderMotif": "bide"
+   }
+  },
+  {
+   "id": "card/ws_watch-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Fresh Scent",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Draw 1 card. If it is an attack card, it costs 1 Effort less this round.",
+    "flavour": "An hour old. Two men, one of them limping.",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/ws_knife",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The Good Knife",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Deal 7. When you next become a wolf, your next attack deals 4 more damage.",
+    "flavour": "It is only for bread, he says.",
+    "placeholderMotif": "lunge"
+   }
+  },
+  {
+   "id": "card/ws_knife-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "For the Throat",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Deal 5. If this is the first card you play after you change this round, deal 11 instead.",
+    "flavour": "There is a place for it, and he knows the place.",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/ws_fire",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "By the Fire",
+   "facts": {
+    "type": "guard",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Gain 4 Guard. If you have not changed in this fight, draw 1 card.",
+    "flavour": "He sits further from it than the others do.",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/ws_fire-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Beyond the Firelight",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "The enemy deals 3 less damage this round, and 1 less again for each Claim (up to 6 less again).",
+    "flavour": "They keep putting on more wood.",
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/ws_fold",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Shut the Fold",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Gain 6 Guard. If you changed this round, gain 12 Guard instead.",
+    "flavour": "Forty in, and he counts them twice.",
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
+   "id": "card/ws_fold-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "In Among the Sheep",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Deal 2 2 times. If you changed this round, deal 2 3 times instead.",
+    "flavour": "He took one. The others died of it.",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/ws_river",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Cross by the Stones",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Gain 7 Guard. If you change later this round, draw 1 card.",
+    "flavour": "The third stone moves.",
+    "placeholderMotif": "hold"
+   }
+  },
+  {
+   "id": "card/ws_river-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Swim It",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "The enemy deals 7 less damage this round. If you change later this round, gain 5 Guard.",
+    "flavour": "The dogs lose him at the bank.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/ws_eat",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Eat Before You Go",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Gain 6 Guard. When you next become a wolf, gain 5 Guard.",
+    "flavour": "He eats as though somebody were timing it.",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/ws_eat-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Eat Where It Fell",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Deal 5. If this attack takes Health from the enemy, heal 1 Health.",
+    "flavour": "No salt, no bread, no grace said.",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/ws_seam",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Feel for the Seam",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Draw 1 card. If the Claim took Health from you this round, draw 2 cards instead.",
+    "flavour": "She sewed it so that nobody would find it. Nobody can.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/ws_seam-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "There Is No Seam",
+   "facts": {
+    "type": "attack",
+    "cost": 0,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Deal 3. The Claim rises by 1.",
+    "flavour": "It has closed.",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/ws_stay",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Stay In",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Gain 8 Guard. If this card turns over in your hand, gain 4 Guard.",
+    "flavour": "Tell them he has a fever.",
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/ws_stay-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Stay Out",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "The Wolfskin",
+    "does": "Deal 6. If the Claim is 3 or more, deal 12 instead.",
+    "flavour": "Somebody calls him in to supper. He knows the voice.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/ws_tracks",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Sweep the Snow",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Gain 7 Guard. If you change later this round, this card comes back into your hand.",
+    "flavour": "With a pine branch, walking backwards.",
+    "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/ws_tracks-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Circle Back",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 5. If you change later this round, this card comes back into your hand.",
+    "flavour": "Round once more, to see who is following.",
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/ws_tooth",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The Loose Tooth",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 11. When you next become a wolf, the Claim begins 1 higher.",
+    "flavour": "It has been loose since the autumn.",
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/ws_tooth-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The Long Tooth",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 6, and 2 more for each Claim (up to 12 more).",
+    "flavour": "It was not there last week.",
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/ws_wind",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Listen at the Wall",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Draw 2 cards. If you become a wolf later this round, draw 1 more card.",
+    "flavour": "Four voices, and one of them says his name.",
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/ws_wind-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The Wind Carries It",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Draw 1 card, and 1 more for each Claim (up to 3 more).",
+    "flavour": "Iron, wet wool, and somebody afraid.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/ws_stitch",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Sew It Shut",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Change. Draw 1 card. The next time the Claim takes Health from you in this fight, it takes half, rounded down.",
+    "flavour": "Waxed thread, and small stitches.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/ws_stitch-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Tear It Open",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Change. Gain 6 Guard, and 3 more for each Health the Claim has taken from you this round (up to 15 more).",
+    "flavour": "Some of what comes off is his.",
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/ws_cost",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "What It Cost You",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 9, and 3 more for each Health the Claim took from you this round (up to 15 more).",
+    "flavour": "He has the marks to show for it.",
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/ws_cost-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "What It Bought",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "The Claim falls by up to 3. The enemy loses 6 Health for each 1 it fell.",
+    "flavour": "It had to come out of somebody.",
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/ws_latch",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Leave It on the Latch",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Lasting. Each time you change, gain 5 Guard.",
+    "flavour": "So that he can get in again without hands.",
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/ws_latch-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "It Was on the Latch",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Lasting. Each time you change, the enemy loses 5 Health.",
+    "flavour": "One push with the nose.",
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/ws_floor",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Under the Floorboards",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Draw 1 card. Choose 1 or 2 cards in your hand. They are set aside. When you next become a wolf, they come back into your hand and cost 1 Effort less in that round.",
+    "flavour": "Near by is a great hollow stone, hidden by a bush. There I hide my clothes.",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/ws_floor-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Dig It Up",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 6, and 3 more for each card that turned over in your hand this round (up to 12 more).",
+    "flavour": "He remembers where. He does not remember what.",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/ws_dark",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Not Before Dark",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Held. Gain 9 Guard. If this card turns over in your hand, it costs 1 Effort less this round.",
+    "flavour": "Sit down. There is still some light.",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/ws_dark-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "As Soon as It Is Dark",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 14. If you changed this round, this attack ignores Guard and Armour.",
+    "flavour": "That was the last of it.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/ws_first",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The First Word",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Gain 8 Guard. If this is the first card you play this round, the enemy deals 5 less damage this round.",
+    "flavour": "He said it quietly, and they put the bench down again.",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/ws_first-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The First Bite",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "The enemy deals 3 less damage this round, and 3 less again for each attack you have already made this round (up to 6 less again). Deal 6.",
+    "flavour": "It is over before anybody shouts.",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/ws_again",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Back Again",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Can only be played if you changed this round. Gain 1 Effort and draw 1 card.",
+    "flavour": "He left his boots where he could find them.",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/ws_again-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "And Out Again",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 5, and 2 more for each time you have changed in this fight (up to 12 more).",
+    "flavour": "He did not get as far as the gate.",
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/ws_give",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Hold Out",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Gain 6 Guard, and 2 more for each round of this fight you have ended as a human (up to 8 more).",
+    "flavour": "He has tied himself to the bed.",
+    "placeholderMotif": "vow"
+   }
+  },
+  {
+   "id": "card/ws_give-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Give In",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "The Claim rises by 2. Gain 1 Effort and draw 1 card.",
+    "flavour": "The same nature went with them as before.",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/ws_home",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Out After Dark",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Change. If you have 4 or more other cards in your hand, gain 1 Effort.",
+    "flavour": "He leaves the cup half full.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/ws_home-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Home Before Light",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Change. If the Claim is 2 or less, it takes no Health from you, and you draw 2 cards.",
+    "flavour": "There is milk on the step. She has always left it there.",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/ws_scar",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Show the Scar",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Gain 8 Guard, and 2 more for each Health the Claim has taken from you in this fight (up to 12 more).",
+    "flavour": "He tells it differently every time.",
+    "placeholderMotif": "brand"
+   }
+  },
+  {
+   "id": "card/ws_scar-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Worry the Scar",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "The Claim takes its Health from you now and falls to 0. You stay a wolf. Draw 2 cards.",
+    "flavour": "He cannot leave it alone.",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/ws_morning",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Until Morning",
+   "facts": {
+    "type": "guard",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Gain 17 Guard. When you next become a wolf, the enemy loses as much Health as you have Guard (up to 15).",
+    "flavour": "They stand back to back and do not talk.",
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/ws_morning-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Before Morning",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Deal 16, and 3 more for each Claim (up to 18 more). If this kills the enemy, the Claim falls to 0.",
+    "flavour": "The snow in the yard was trodden flat, and it was not white.",
+    "placeholderMotif": "reckoning"
+   }
+  },
+  {
+   "id": "card/ws_fits",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Let It Out at the Shoulders",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. For the rest of the fight, the Guard your cards give in wolf form is not halved.",
+    "flavour": "He has let it out at the shoulders.",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/ws_fits-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "It Fits You Now",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. For the rest of the fight, each of your attacks in wolf form deals 1 more damage for each Claim (up to 4 more).",
+    "flavour": "It was a loose fit once.",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/ws_trade",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "A Fair Trade",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. For the rest of the fight, each time the Claim takes Health from you, the enemy loses 5 Health for each Health it took. When you next become a wolf, the Claim begins 2 higher.",
+    "flavour": "His hand first, and then theirs.",
+    "placeholderMotif": "debt"
+   }
+  },
+  {
+   "id": "card/ws_trade-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "A Bad Trade",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. For the rest of the fight, each time the Claim rises, the enemy loses 5 Health. The Claim rises by 1.",
+    "flavour": "It wants something every night.",
+    "placeholderMotif": "curse"
+   }
+  },
+  {
+   "id": "card/ws_night",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "One Night Out",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Change. When you end this round, you become a human again before the enemy’s cards take effect.",
+    "flavour": "For three whole days in every week her lord was absent from her side.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/ws_night-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "One Night In",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Change. The Claim takes no Health from you now. When you next become a wolf, it begins where it stood.",
+    "flavour": "He slept in a bed, and dreamed of running.",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/ws_tenth",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Until the Tenth Day",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Lasting. At the end of each round you end as a human, this card counts 1 (up to 3). When you become a wolf, gain 1 Effort and draw 1 card for each 1 it has counted. Then this card leaves play.",
+    "flavour": "Every tenth day they might come out of those skins.",
+    "placeholderMotif": "dread"
+   }
+  },
+  {
+   "id": "card/ws_tenth-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The Tenth Day",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Deal 13, and 4 more for each round of this fight you have ended as a human (up to 16 more).",
+    "flavour": "Nobody had come to unlock the door.",
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/ws_shirt",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Something Under the Shirt",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Choose a Wolfskin card in your hand. It turns over until you play it or the round ends, and it costs 1 Effort less this round.",
+    "flavour": "Do not touch the collar.",
+    "placeholderMotif": "feint"
+   }
+  },
+  {
+   "id": "card/ws_shirt-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "It Shows Through",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Each card that turned over in your hand this round costs 1 Effort less this round.",
+    "flavour": "It is a good shirt. It was not made for this.",
+    "placeholderMotif": "rally"
+   }
+  },
+  {
+   "id": "card/ws_both",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "With Both Hands",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "The next Wolfskin card you play this round also does what its other side does.",
+    "flavour": "He writes with the one and holds the page with the other.",
+    "placeholderMotif": "twin"
+   }
+  },
+  {
+   "id": "card/ws_both-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "On All Fours",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "The next Wolfskin card you play this round comes back into your hand with its human side up. It keeps that side until you play it or the round ends.",
+    "flavour": "It is quicker, and he has stopped pretending it is not.",
+    "placeholderMotif": "quick"
+   }
+  },
+  {
+   "id": "card/ws_wake",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Wake in Your Own Bed",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. Heal 1 Health for each Health the Claim has taken from you in this fight (up to 6).",
+    "flavour": "Clean sheets. He looks under his nails first.",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/ws_wake-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Wake in the Wood",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. The Claim falls to 0. Draw 1 card, and 1 more for each 2 it fell (up to 3 more).",
+    "flavour": "He crawled under an oak, and there he took his rest.",
+    "placeholderMotif": "pilgrim"
+   }
+  },
+  {
+   "id": "card/ws_there",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Somebody at the Window",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Gain 10 Guard. If the enemy attacks you this round and you lose no Health, the enemy loses 8 Health at the end of the round.",
+    "flavour": "A man at a window, with a lamp behind him.",
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/ws_there-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Nobody at the Window",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "This round, the first attack card of the enemy deals no damage to you. If the Claim is 4 or more, none of its attacks do.",
+    "flavour": "The straw is still warm.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/ws_front",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "In at the Front",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Deal 10. If you have attacked as a wolf this round, deal 18 instead.",
+    "flavour": "He knocks, and he waits until they open.",
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/ws_front-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Out at the Back",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "The enemy deals 8 less damage this round. If you have gained Guard as a human this round, draw 2 cards.",
+    "flavour": "The shutter was no higher than a table.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/ws_winter",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "One Bad Night",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Deal 18. If you end this round as a human, gain 9 Guard before the enemy’s cards take effect.",
+    "flavour": "He was sick until noon.",
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/ws_winter-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The Whole Winter",
+   "facts": {
+    "type": "attack",
+    "cost": 2,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Deal 5, and once more for each round of this fight you have ended as a wolf (up to 4 times more).",
+    "flavour": "They stopped going out after the third week.",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/ws_gundrask",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The Skin of Gundrask",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. For the rest of the fight, your skin is the bear’s. In wolf form, the Guard your cards give is not halved. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more. Change.",
+    "flavour": "It took four men to lift it off the wall.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/ws_gundrask-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Gundrask",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. The Claim falls to 0. For the rest of the fight, your skin is the bear’s. In wolf form, the Guard your cards give is not halved. Your attack cards that cost 2 Effort or more deal 9 more damage instead of 3, and your other attacks deal no more.",
+    "flavour": "He does not hurry. He has never had to.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/ws_kraddik",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "The Feathers of Kraddik",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. For the rest of the fight, your skin is the raven’s. In wolf form, your attacks deal 1 more damage instead of 3. Change beside your character costs 1 Effort. Each time you change, draw 1 card. Change.",
+    "flavour": "It weighs nothing at all.",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/ws_kraddik-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Kraddik",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. The Claim falls to 0. For the rest of the fight, your skin is the raven’s. In wolf form, your attacks deal 1 more damage instead of 3. Change beside your character costs 1 Effort. Each time you change, draw 1 card.",
+    "flavour": "He was on the gate, and then on the roof, and nobody saw him between.",
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/ws_needle",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Beorflaed’s Needle",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. The next time the Claim would take Health from you in this fight, it takes none. The enemy loses 4 Health for each Health it would have taken.",
+    "flavour": "She stitched eleven of them into their skins, and herself into none.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/ws_needle-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Beorflaed Unpicks It",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. Change. The Claim takes no Health from you. The enemy loses 3 Health for each Claim you had.",
+    "flavour": "It goes through both of you.",
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/ws_ulfgyth",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Ulfgyth Goes Out",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. Change. The Claim begins 4 higher.",
+    "flavour": "She left the door open behind her.",
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/ws_ulfgyth-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Ulfgyth Does Not Come In",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 3,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. Deal 10. The Claim doubles. When this fight ends, the Claim takes no Health from you.",
+    "flavour": "They set a place for her every winter.",
+    "placeholderMotif": "dread"
+   }
+  },
+  {
+   "id": "card/ws_murth",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "What They Took From Murth",
+   "facts": {
+    "type": "trick",
+    "cost": 2,
+    "rarity": 4,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. Change. For the rest of the fight, your skin is older than the wolf’s. In wolf form, the Guard your cards give is not halved, each Wolfskin card you play also does what its other side does, and you cannot change. At the end of each round, the Claim rises by 3 instead of 1.",
+    "flavour": "A wolf’s skin was hairy on the outside, his on the inside.",
+    "placeholderMotif": "dread"
+   }
+  },
+  {
+   "id": "card/ws_murth-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Murth",
+   "facts": {
+    "type": "trick",
+    "cost": 2,
+    "rarity": 4,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. Draw 2 cards. For the rest of the fight, your skin is older than the wolf’s. In wolf form, the Guard your cards give is not halved, each Wolfskin card you play also does what its other side does, and you cannot change. At the end of each round, the Claim rises by 3 instead of 1.",
+    "flavour": "It had no head. That is why nobody knew what it was.",
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/ws_drink",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Skin What You Kill",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 7. The enemy gains 3 Bleed. If you end this round as a human, the enemy gains 3 more Bleed.",
+    "flavour": "Nothing is thrown away.",
+    "placeholderMotif": "bleed"
+   }
+  },
+  {
+   "id": "card/ws_drink-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Drink From It",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 6. If the enemy has Bleed, the Claim falls by 2 and heal 1 Health.",
+    "flavour": "It was quiet for a while afterwards.",
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/ws_snare",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "A Snare Across the Path",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "The enemy gains 4 Bleed. When you next become a wolf, the enemy gains 5 more Bleed.",
+    "flavour": "A loop of wire, at the height of a throat.",
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/ws_snare-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Run It Until It Falls",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Deal 4. The enemy gains 2 Bleed, and 1 more for each Claim (up to 6 more).",
+    "flavour": "It ran for a mile. He walked.",
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/ws_leg",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Cut the Rope",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Blood 2. When you next become a wolf, gain 1 Effort and draw 1 card.",
+    "flavour": "He keeps the rope in case they ask.",
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/ws_leg-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Bite Through the Leg",
+   "facts": {
+    "type": "attack",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Blood 2. Deal 7. The Claim falls by 4.",
+    "flavour": "The trap still had the foot in it.",
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/ws_hurts",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "It Will Hurt Tomorrow",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. For the rest of the fight, each time you lose Health on your own turn, gain 2 Guard for each Health you lost.",
+    "flavour": "He folds his shirt before it begins.",
+    "placeholderMotif": "wound"
+   }
+  },
+  {
+   "id": "card/ws_hurts-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "It Does Not Hurt",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "Once in a fight. For the rest of the fight, Blood costs you no Health in wolf form. The Claim rises by 1 each time instead.",
+    "flavour": "He found the arrow two days later.",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/ws_ten",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Count to Ten",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Gain 8 Guard. Steel: Change.",
+    "flavour": "He got as far as six.",
+    "placeholderMotif": "vow"
+   }
+  },
+  {
+   "id": "card/ws_ten-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Ears Back",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 7. Steel: Change, and the Claim takes 3 less Health from you.",
+    "flavour": "The ears go back before he does.",
+    "placeholderMotif": "goad"
+   }
+  },
+  {
+   "id": "card/ws_upright",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Stand Up Straight",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Gain 8 Guard. Stance: Change.",
+    "flavour": "Chin up. Heels together.",
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/ws_upright-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Go Low",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 7. Stance: Change.",
+    "flavour": "Everybody looks at the height where a man’s face would be.",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/ws_burn",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Burn the Skin",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "The enemy gains 3 Hex, and 1 more for each time you have changed in this fight (up to 5 more).",
+    "flavour": "They burnt them with fire, and prayed that no more hurt might come to anyone from them.",
+    "placeholderMotif": "torch"
+   }
+  },
+  {
+   "id": "card/ws_burn-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "It Will Not Burn",
+   "facts": {
+    "type": "curse",
+    "cost": 1,
+    "rarity": 2,
+    "school": "The Wolfskin",
+    "does": "The Claim falls by up to 4. The enemy gains 1 Hex, and 1 more for each 1 it fell.",
+    "flavour": "It lay in the embers all night and was not even warm.",
+    "placeholderMotif": "hex"
+   }
+  },
+  {
+   "id": "card/ws_road",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Learn Its Road",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Draw 1 card. You see the cards the enemy will play next round, and they are Known. If you become a wolf later this round, gain 1 Effort.",
+    "flavour": "The same ford, the same hour, three nights running.",
+    "placeholderMotif": "eye"
+   }
+  },
+  {
+   "id": "card/ws_road-wolf",
+   "class": "card",
+   "group": "cards-wolf",
+   "name": "Wait Where It Drinks",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 1,
+    "school": "The Wolfskin",
+    "does": "Deal 7. Read: deal 12 instead, and the Claim does not rise at the end of this round.",
+    "flavour": "He has been lying there since it was light.",
+    "placeholderMotif": "maul"
+   }
+  },
+  {
    "id": "card/load_grain",
    "class": "card",
    "group": "cards-bound",
@@ -18566,6 +20408,36 @@
     "does": "Deal 13. If the enemy shows an attack this round, gain 6 Guard.",
     "flavour": "Eight blows to find the edge. It was there the whole time.",
     "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/wf_halfadog",
+   "class": "card",
+   "group": "cards-common",
+   "name": "A Dog, or Something Like One",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "common",
+    "does": "In rounds 1, 3, 5, and so on: deal 6. In the rounds between them: gain 6 Guard. After you have played it 7 times in this run, it becomes Rauka.",
+    "flavour": "It eats out of your hand, and looks at the hand.",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/wf_rauka",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Rauka",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 3,
+    "school": "common",
+    "does": "Deal 10. In rounds 2, 4, 6, and so on, gain 12 Guard as well.",
+    "flavour": "It is still not a dog. It has stopped pretending.",
+    "placeholderMotif": "foundling"
    }
   },
   {
@@ -19450,6 +21322,65 @@
     "does": "This round, if you would die, you stay at 1 Health instead. Gain 6 Guard.",
     "flavour": "“I will bide with thee, I will not forsake thee indeed.”",
     "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/wf_meat",
+   "class": "card",
+   "group": "cards-common",
+   "name": "A Bit of Meat",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "common",
+    "does": "Choose a card in your hand that costs Effort, 1 more for each time you have fed the enemy. The cards are set aside until the fight ends. The enemy becomes a human for this round and plays no attack card in it. This card is gone when the round ends.",
+    "flavour": "It has not forgotten how you hold it out.",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/wf_past",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Go Past the Bear",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "common",
+    "does": "This round your attacks take away the sleep of the man and not the Health of the enemy. Guard and the hide of the bear do not stop them. The bear has your back: each of its attacks deals 4 more damage this round. This card is gone when the round ends.",
+    "flavour": "By day he was a beast, and by night a man.",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/wf_honey",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Honey on Your Face",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 0,
+    "school": "common",
+    "does": "You lose all your Guard and can gain none this round. If you are alive when the round ends, the enemy loses a great part of her Health. You can do this once in the fight. This card is gone when the round ends.",
+    "flavour": "Hold still, and mind your teeth.",
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/wf_hair",
+   "class": "card",
+   "group": "cards-common",
+   "name": "Hair on Your Arm",
+   "facts": {
+    "type": "burden",
+    "rarity": 0,
+    "school": "burden",
+    "does": "Cannot be played. When you draw this card, the Claim rises by 2. This card is removed from your deck when this fight ends.",
+    "flavour": "It does not wash off.",
+    "placeholderMotif": "brand"
    }
   },
   {
@@ -20744,6 +22675,102 @@
    }
   },
   {
+   "id": "card/wf_ironjaw",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "It Holds, for Now",
+   "facts": {
+    "type": "trick",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Once in a fight. The last card the enemy shows is not played. In the next round, each of the enemy’s attacks deals 3 more.",
+    "flavour": "Nobody has ever been grateful for being let out of it.",
+    "belongsTo": "gear/wf-iron-jaw",
+    "placeholderMotif": "prayer"
+   }
+  },
+  {
+   "id": "card/wf_boybites",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "He Bites",
+   "facts": {
+    "type": "companion",
+    "cost": 0,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Deal 3. The enemy gains 2 Bleed.",
+    "flavour": "He was told to use the stick.",
+    "belongsTo": "follower/wf-den-boy",
+    "placeholderMotif": "hound"
+   }
+  },
+  {
+   "id": "card/wf_ulfcomes",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "It Has Got Dark",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 2,
+    "school": "bound",
+    "does": "Gain 6 Guard. From round 4 of the fight on, deal 17 instead.",
+    "flavour": "He asked you not to wait up.",
+    "belongsTo": "follower/wf-ulf",
+    "placeholderMotif": "hired"
+   }
+  },
+  {
+   "id": "card/wf_liesacross",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "She Lies Across Your Feet",
+   "facts": {
+    "type": "companion",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Gain 8 Guard. If you are at half Health or less, gain 14 Guard instead.",
+    "flavour": "It is hard to get up, and harder to get past.",
+    "belongsTo": "follower/wf-three-legs",
+    "placeholderMotif": "foundling"
+   }
+  },
+  {
+   "id": "card/wf_stoneontop",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Stone on Top",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Gain 8 Guard. If you have not changed your form this round, draw 1 card.",
+    "flavour": "It is an ordinary stone. He went a long way to find one that heavy.",
+    "belongsTo": "the trait \"The Stone on Top\"",
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/wf_bydaybynight",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "By Day and by Night",
+   "facts": {
+    "type": "trick",
+    "cost": 0,
+    "rarity": 1,
+    "school": "bound",
+    "does": "Once in a fight. You take your other form, and the Claim takes nothing and falls to 0. Draw 1 card.",
+    "flavour": "The boots stand where he left them.",
+    "belongsTo": "the trait \"By Day and by Night\"",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
    "id": "card/g-six-foot-down",
    "class": "card",
    "group": "cards-bound",
@@ -21013,6 +23040,37 @@
     "flavour": "Saint Velian had ten fingers. The abbeys have eleven.",
     "belongsTo": "gear/the-bone-box",
     "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/wc_belt",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Belt, Done Up",
+   "facts": {
+    "type": "guard",
+    "cost": 1,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Gain 7 Guard. Change beside your character costs 1 Effort less this round.",
+    "flavour": "A hand’s breadth of grey hide, and a buckle with the tongue filed blunt.",
+    "belongsTo": "gear/the-wolf-belt",
+    "placeholderMotif": "oath"
+   }
+  },
+  {
+   "id": "card/wc_belt-wolf",
+   "class": "card",
+   "group": "cards-bound",
+   "name": "The Belt, Let Out",
+   "facts": {
+    "type": "attack",
+    "cost": 1,
+    "rarity": 0,
+    "school": "bound",
+    "does": "Deal 6. Change beside your character costs 1 Effort less this round.",
+    "flavour": "The tongue goes in the ninth hole.",
+    "placeholderMotif": "lowblow"
    }
   },
   {
@@ -30090,6 +32148,862 @@
    }
   },
   {
+   "id": "card/s_wf_hairinside",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Hair on the Inside",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5. If the enemy is a wolf, the enemy deals 5 2 times instead.",
+    "playedBy": [
+     "enemy/wf-inside"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/wf_hairout",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Hair Comes Out",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 4 Guard. The enemy becomes a wolf.",
+    "playedBy": [],
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/wf_hairin",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Hair Goes In",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 4 Guard. The enemy becomes a human.",
+    "playedBy": [],
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/wf_warns",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Stand Further Off",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 5 Guard. Next round, your first attack deals 4 less damage.",
+    "playedBy": [],
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/s_wf_leaves",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Three Green Leaves",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5 for each snake that is alive.",
+    "playedBy": [
+     "enemy/wf-snakes"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/wf_leftsnake",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Left Snake Strikes",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Only the left snake plays this card. Deals 7.",
+    "playedBy": [
+     "enemy/wf-snakes"
+    ],
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/wf_rightsnake",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Right Snake Strikes",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Only the right snake plays this card. Deals 4 2 times.",
+    "playedBy": [],
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/wf_coils",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "They Lie Across Each Other",
+   "facts": {
+    "type": "guard",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard.",
+    "playedBy": [],
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/s_wf_pawinbag",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "What Is in the Bag",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 7. If you played 2 or more attack cards this round, the enemy deals 7 once more.",
+    "playedBy": [
+     "enemy/wf-paw"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/t_wf_pawinbag",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "Only One Paw",
+   "facts": {
+    "type": "attack",
+    "rarity": 2,
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
+    "does": "Deal 9. If this is the only attack card you have played this round, gain 8 Guard.",
+    "playedBy": [
+     "enemy/wf-paw"
+    ],
+    "of": "What The Hunter With the Paw in His Bag leaves when beaten",
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/wf_boarspear",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "The Boar Spear",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 8.",
+    "playedBy": [
+     "enemy/wf-paw"
+    ],
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/wf_snare",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "A Snare in the Leaves",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 5 Guard. Next round, you lose 5 Health when you play your second attack card.",
+    "playedBy": [],
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/s_wf_ravenquoth",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Quoth Raven to Raven",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5. If you lost Health last round, the enemy deals 9 instead.",
+    "playedBy": [
+     "enemy/wf-raven"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "bloodprice"
+   }
+  },
+  {
+   "id": "card/wf_treetop",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "From the Treetop",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Ranged. Deals 6.",
+    "playedBy": [
+     "enemy/wf-raven"
+    ],
+    "placeholderMotif": "strike"
+   }
+  },
+  {
+   "id": "card/wf_callsthem",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "It Calls the Others",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 6 Guard. Next round, your first attack deals 3 less damage.",
+    "playedBy": [],
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/wf_feathers",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Black Feathers",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 6 Guard. You are Crowded (next round you draw 1 card fewer).",
+    "playedBy": [],
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/wf_goodboots",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Those Are Good Boots",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Deals 7. The enemy takes 3 coin from you.",
+    "playedBy": [],
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/s_wf_boldasdeath",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "As Bold as Death",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 6, and 1 more for each point of the enemy’s Claim (up to 8 more).",
+    "playedBy": [
+     "enemy/wf-soldier"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/t_wf_boldasdeath",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "They Had Turned to Stone",
+   "facts": {
+    "type": "guard",
+    "rarity": 2,
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
+    "does": "Gain 8 Guard, and 2 more for each other card you have played this round that is not an attack card (up to 6 more).",
+    "playedBy": [
+     "enemy/wf-soldier"
+    ],
+    "of": "What The Soldier of the Tomb Road leaves when beaten",
+    "placeholderMotif": "last-stand"
+   }
+  },
+  {
+   "id": "card/wf_undresses",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "He Lays Down His Clothes",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard. The enemy becomes a wolf. 5 pieces of clothing lie beside the road.",
+    "playedBy": [],
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/wf_liesonthem",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "It Lies Down on the Clothes",
+   "facts": {
+    "type": "guard",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard. If any clothes are left, 1 piece is back beside the road.",
+    "playedBy": [],
+    "placeholderMotif": "brace"
+   }
+  },
+  {
+   "id": "card/wf_atthefold",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "In at the Fold",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 4 2 times.",
+    "playedBy": [
+     "enemy/wf-soldier"
+    ],
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/s_wf_closesround",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "It Closes Round You",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5. If you are a human, you become a wolf. If you are a wolf already, the Claim rises by 2.",
+    "playedBy": [
+     "enemy/wf-skin"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "sunder"
+   }
+  },
+  {
+   "id": "card/t_wf_closesround",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "It Is Easy to Put On",
+   "facts": {
+    "type": "trick",
+    "rarity": 2,
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
+    "does": "Once in a fight. If you are a human, you become a wolf. Draw 2 cards. For the rest of the fight you can also change your form at the plate beside your character.",
+    "playedBy": [
+     "enemy/wf-skin"
+    ],
+    "of": "What A Skin With Nobody in It leaves when beaten",
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/wf_straps",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Straps Pull Tight",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 7 Guard. The Claim rises by 1.",
+    "playedBy": [],
+    "placeholderMotif": "spoil"
+   }
+  },
+  {
+   "id": "card/wf_emptypaws",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Nothing in the Paws",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 3 2 times.",
+    "playedBy": [
+     "enemy/wf-skin"
+    ],
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/s_wf_ownlasse",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "If You Were My Own",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 6, and 1 more for each 2 points of the enemy’s Claim (up to 8 more).",
+    "playedBy": [
+     "enemy/wf-nine"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/t_wf_ownlasse",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "A Bit of Meat on the Step",
+   "facts": {
+    "type": "trick",
+    "rarity": 2,
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
+    "does": "Once in a fight. Choose another card in your hand. It is set aside until the fight ends. This round the enemy plays only its first card, also if it is Mindless.",
+    "playedBy": [
+     "enemy/wf-nine"
+    ],
+    "of": "What The Nine-Year Wolf leaves when beaten",
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/wf_roundthehouse",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Round and Round the House",
+   "facts": {
+    "type": "guard",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard. A Dread is added to your discard pile for this fight.",
+    "playedBy": [],
+    "placeholderMotif": "hold"
+   }
+  },
+  {
+   "id": "card/wf_ninewinters",
+   "class": "card",
+   "group": "cards-foe-ordinary",
+   "name": "Nine Winters Thin",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the ordinary",
+    "does": "Deals 5 2 times.",
+    "playedBy": [
+     "enemy/wf-nine"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/s_wf_whilethefit",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "While the Fit Lasted",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 8. Next round, your first attack deals 3 less damage.",
+    "playedBy": [
+     "enemy/wf-evening"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "judgement"
+   }
+  },
+  {
+   "id": "card/wf_grewsullen",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "He Grew Sullen",
+   "facts": {
+    "type": "guard",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard. Next round, your first attack deals 4 less damage.",
+    "playedBy": [],
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/wf_goodcounsel",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Good Counsel in the Morning",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Deals 5. The enemy gains 5 Guard.",
+    "playedBy": [],
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/wf_noughtwithstands",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Nothing Could Withstand Them",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 9.",
+    "playedBy": [
+     "enemy/wf-evening"
+    ],
+    "placeholderMotif": "hew"
+   }
+  },
+  {
+   "id": "card/s_wf_bythembers",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Drunk Beside the Embers",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 12.",
+    "playedBy": [
+     "enemy/wf-bodvik"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "drain"
+   }
+  },
+  {
+   "id": "card/t_wf_bythembers",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "His Body Lay by the Fire",
+   "facts": {
+    "type": "guard",
+    "rarity": 2,
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
+    "does": "Gain 11 Guard. If you have played no attack card this round, the enemy loses 14 Health.",
+    "playedBy": [
+     "enemy/wf-bodvik"
+    ],
+    "of": "What Bodvik, Who Sleeps Through It leaves when beaten",
+    "placeholderMotif": "bulwark"
+   }
+  },
+  {
+   "id": "card/wf_throughtheline",
+   "class": "card",
+   "group": "cards-foe-gatekeeper",
+   "name": "Through the Line",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the gatekeepers",
+    "does": "Deals 5 2 times.",
+    "playedBy": [
+     "enemy/wf-bodvik"
+    ],
+    "placeholderMotif": "vein"
+   }
+  },
+  {
+   "id": "card/wf_hide",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Neither Sword nor Spear",
+   "facts": {
+    "type": "guard",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 9 Guard. Next round, your first attack deals 4 less damage.",
+    "playedBy": [],
+    "placeholderMotif": "riposte"
+   }
+  },
+  {
+   "id": "card/wf_benchaxe",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Out of a Deep Sleep",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Deals 7.",
+    "playedBy": [],
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/wf_sitsdown",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "He Sits Down Again",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Wind-up: next round the enemy plays His Eyes Close. Spoil 12.",
+    "playedBy": [],
+    "prepares": "His Eyes Close",
+    "placeholderMotif": "wind"
+   }
+  },
+  {
+   "id": "card/wf_eyesclose",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "His Eyes Close",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 6 Guard. The enemy becomes a bear.",
+    "playedBy": [],
+    "comesAfter": "He Sits Down Again (the round before)",
+    "placeholderMotif": "held"
+   }
+  },
+  {
+   "id": "card/s_wf_midnight",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "At Midnight Out of the Wood",
+   "facts": {
+    "type": "attack",
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 11.",
+    "playedBy": [
+     "enemy/wf-jarna"
+    ],
+    "alsoATrophy": true,
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/t_wf_midnight",
+   "class": "card",
+   "group": "cards-trophies",
+   "name": "The Tongue Between Your Teeth",
+   "facts": {
+    "type": "attack",
+    "rarity": 2,
+    "school": "Trophies with a painting of their own (not shown in the game: a trophy carries the enemy’s picture)",
+    "does": "Deal 10. If you have no Guard, deal 21 instead.",
+    "playedBy": [
+     "enemy/wf-jarna"
+    ],
+    "of": "What Jarna, Who Comes at Midnight leaves when beaten",
+    "placeholderMotif": "cleave"
+   }
+  },
+  {
+   "id": "card/wf_heavierbeam",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "A Heavier Beam",
+   "facts": {
+    "type": "guard",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 9 Guard. Next round, the brothers give you nothing.",
+    "playedBy": [],
+    "placeholderMotif": "parry"
+   }
+  },
+  {
+   "id": "card/wf_sweettoeye",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Sweet to the Eye",
+   "facts": {
+    "type": "curse",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "You gain 2 Hex. The enemy gains 5 Guard.",
+    "playedBy": [],
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/wf_queensknife",
+   "class": "card",
+   "group": "cards-foe-boss",
+   "name": "She Cuts Their Bread",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, signatures of the bosses",
+    "does": "Deals 8.",
+    "playedBy": [
+     "enemy/wf-jarna"
+    ],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/wf_licksface",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "She Licks Your Face",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Deals 6. The enemy heals 5 Health.",
+    "playedBy": [],
+    "placeholderMotif": "lowblow"
+   }
+  },
+  {
+   "id": "card/wf_bothgreat",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Old, and Great, and Evil",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard. For the rest of the fight, each attack of the enemy deals 1 more damage.",
+    "playedBy": [],
+    "placeholderMotif": "grudge"
+   }
+  },
+  {
+   "id": "card/wf_skinon",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "He Has It With Him",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 4 Guard. The enemy becomes a wolf.",
+    "playedBy": [],
+    "placeholderMotif": "pact"
+   }
+  },
+  {
+   "id": "card/wf_skinoff",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "He Throws It Off",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 6 Guard. The enemy becomes a human.",
+    "playedBy": [],
+    "placeholderMotif": "snare"
+   }
+  },
+  {
+   "id": "card/wf_eatsit",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "He Does Not Wait for a Fire",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Deals 5. If this attack takes Health from you, the enemy heals 3 Health.",
+    "playedBy": [],
+    "placeholderMotif": "volley"
+   }
+  },
+  {
+   "id": "card/wf_rundown",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Until You Fall",
+   "facts": {
+    "type": "attack",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Deals 4. You gain 1 Bleed, and 1 more for each round gone by (up to 4 more).",
+    "playedBy": [],
+    "placeholderMotif": "maul"
+   }
+  },
+  {
+   "id": "card/wf_burntheskin",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Into the Fire With It",
+   "facts": {
+    "type": "curse",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "You gain 2 Hex. If you are a wolf, you become a human.",
+    "playedBy": [],
+    "placeholderMotif": "fear"
+   }
+  },
+  {
+   "id": "card/wf_bothfaces",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "It Has Both Your Faces",
+   "facts": {
+    "type": "guard",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 8 Guard. If you are a wolf, the enemy becomes a wolf. If you are a human, the enemy becomes a human.",
+    "playedBy": [],
+    "placeholderMotif": "guard"
+   }
+  },
+  {
+   "id": "card/wf_wolfshirts",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "The Wolf-Shirts Get Up",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 4 Guard. The enemy becomes a wolf.",
+    "playedBy": [],
+    "placeholderMotif": "smoke"
+   }
+  },
+  {
+   "id": "card/wf_licksclean",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "She Licks It Clean",
+   "facts": {
+    "type": "trick",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "The enemy gains 5 Guard. The enemy loses all of the enemy’s Bleed.",
+    "playedBy": [],
+    "placeholderMotif": "bones"
+   }
+  },
+  {
+   "id": "card/wf_ninenights",
+   "class": "card",
+   "group": "cards-foe-common",
+   "name": "Nine Nights by the Fire",
+   "facts": {
+    "type": "guard",
+    "rarity": null,
+    "school": "Enemies, the common stock",
+    "does": "Reads you. The enemy gains 5 Guard. If you played 2 or more attack cards this round, you are Winded (next round you have 1 less Effort).",
+    "playedBy": [],
+    "placeholderMotif": "shield-wall"
+   }
+  },
+  {
    "id": "figure/plague-doctor",
    "class": "person",
    "group": "people",
@@ -31490,6 +34404,20 @@
    }
   },
   {
+   "id": "figure/keeper-wf-fold-keeper",
+   "class": "person",
+   "group": "keepers",
+   "name": "The Fold-Keeper",
+   "facts": {
+    "line": "She counts the sheep before you come in, and she counts them again before you go.",
+    "trade": "A place to rest",
+    "is": "a woman",
+    "twist": "She bolts the front at dusk. What is said about the back depends on you.",
+    "wants": "Takes coin.",
+    "standIn": "figure/herbwife"
+   }
+  },
+  {
    "id": "figure/asker-carter",
    "class": "person",
    "group": "keepers",
@@ -32489,6 +35417,36 @@
     "is": "a man",
     "offers": "Pay him what a brother costs: Guilt in your deck [-1!], if you have one",
     "standIn": "figure/bruiser"
+   }
+  },
+  {
+   "id": "figure/stranger-wf-skin-buyer",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Skin-Buyer",
+   "facts": {
+    "line": "He strokes a skin once against the hair, and then he asks how long you have had it on.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a man",
+    "offers": "Let him choose one for you: You may add 1 of 3 Wolfskin cards to your deck / Health [-4]",
+    "standIn": "figure/relic-thief"
+   }
+  },
+  {
+   "id": "figure/stranger-wf-torn-apron",
+   "class": "person",
+   "group": "strangers",
+   "name": "The Woman With a Torn Apron",
+   "facts": {
+    "line": "“If anything comes to you, only strike at it with your apron.” Then he came back, holding the torn piece of the apron in his mouth.",
+    "met": [
+     "a stranger in a town, met by luck"
+    ],
+    "is": "a woman",
+    "offers": "Buy a strip of the apron: _Your next 3 fights:_ the enemy starts with 4 Fear",
+    "standIn": "figure/herbwife"
    }
   },
   {
@@ -36498,6 +39456,177 @@
    }
   },
   {
+   "id": "event/wf-the-last-house",
+   "class": "scene",
+   "group": "events",
+   "name": "The Last House",
+   "facts": {
+    "line": "The front of the last house is barred. The back door stands open, and there is a plate of meat on the step.",
+    "text": "The front of the last house is barred. The back door stands open, and there is a plate of meat on the step. The lamp inside has just been put out.",
+    "fits": [
+     "town",
+     "wild",
+     "outcast"
+    ],
+    "choices": [
+     "Eat what is on the plate",
+     "Go in by the back door",
+     "Wait for whoever it is for",
+     "Go on"
+    ]
+   }
+  },
+  {
+   "id": "event/wf-two-asleep",
+   "class": "scene",
+   "group": "events",
+   "name": "Two Men Asleep",
+   "facts": {
+    "line": "They find a certain house, and two men with great gold rings asleep in it. Wolf-skins were hanging up over them.",
+    "text": "Two men lie asleep in a hut in the forest, with great gold rings on them. Over them hang two wolf skins. The fire has burnt low. They do not wake when you step over them.",
+    "fits": [
+     "wild",
+     "ruin",
+     "uncanny"
+    ],
+    "choices": [
+     "Take down a skin and put it on",
+     "Take the rings",
+     "Put the skins in the fire",
+     "Leave them asleep"
+    ]
+   }
+  },
+  {
+   "id": "event/wf-stone-clothes",
+   "class": "scene",
+   "group": "events",
+   "name": "Clothes Beside the Road",
+   "facts": {
+    "line": "At last I went to take up his clothes, and found them turned into stone.",
+    "text": "A man’s clothes lie among the graves beside the road. When you try to pick them up, they have turned to stone. There are no tracks of shoes that lead away from them.",
+    "fits": [
+     "town",
+     "holy",
+     "war",
+     "wild"
+    ],
+    "choices": [
+     "Wait until he wants them back",
+     "Break them up for the purse",
+     "Buy a coat and lay it beside them",
+     "Walk on"
+    ]
+   }
+  },
+  {
+   "id": "event/wf-the-lake",
+   "class": "scene",
+   "group": "events",
+   "name": "The Far Side of the Lake",
+   "facts": {
+    "line": "He hung his clothes on a tree and plunged into the water, and was transformed into a wolf.",
+    "text": "He hung his clothes on a tree and went into the water, and he was changed into a wolf. So they tell it here. The tree stands on the shore, and there are clothes on it. Some are nine years old.",
+    "fits": [
+     "water",
+     "uncanny",
+     "wild"
+    ],
+    "choices": [
+     "Hang your clothes on the tree and swim",
+     "Swim back to your clothes",
+     "Tie a stone to the skin and sink it",
+     "Go through the pockets",
+     "Go round the lake"
+    ]
+   }
+  },
+  {
+   "id": "event/wf-the-hand",
+   "class": "scene",
+   "group": "events",
+   "name": "What Was in the Bag",
+   "facts": {
+    "line": "A hunter tells the whole inn how he cut the paw off a wolf this morning.",
+    "text": "A hunter tells the whole inn how he cut the paw off a wolf this morning. He opens his bag to show it, and it is a woman’s hand. It has a ring on it, and you have seen the ring before.",
+    "fits": [
+     "town",
+     "hold",
+     "outcast"
+    ],
+    "choices": [
+     "Get to her house before he does",
+     "Tell him whose ring it is",
+     "Buy his spear from him",
+     "Say nothing"
+    ]
+   }
+  },
+  {
+   "id": "event/wf-the-castle-wall",
+   "class": "scene",
+   "group": "events",
+   "name": "The Wall They Jump",
+   "facts": {
+    "line": "At this spot thousands gather, on a fixed occasion, and try their agility in jumping.",
+    "text": "Thousands of wolves gather here at a fixed time and try how well they can jump. They were men this morning. The wall belongs to a ruined castle, and it is as high as a rider. Whoever cannot get over it is beaten with whips by their captains.",
+    "fits": [
+     "ruin",
+     "war",
+     "uncanny",
+     "outcast"
+    ],
+    "choices": [
+     "Jump with them",
+     "Pull the smallest out from under the whips",
+     "Go for one of the captains",
+     "Stay down until it is over"
+    ]
+   }
+  },
+  {
+   "id": "event/wf-the-third-one",
+   "class": "scene",
+   "group": "events",
+   "name": "She Has Known Three",
+   "facts": {
+    "line": "An old woman from Oldby has known three who could do it. Two of them she buried, and one she did not.",
+    "text": "An old woman from Oldby has known three who could do it. Two of them she buried, and one she did not. She looks at you for a while. Then she asks whether you roll it up at night, and what you put on top.",
+    "fits": [
+     "town",
+     "holy",
+     "wild"
+    ],
+    "choices": [
+     "Give the skin to her",
+     "Let her show you how to roll it up",
+     "Ask about the third",
+     "Drink what she has poured"
+    ]
+   }
+  },
+  {
+   "id": "event/wf-lasse",
+   "class": "scene",
+   "group": "events",
+   "name": "A Bit of Meat",
+   "facts": {
+    "line": "“If I were sure that you were my own Lasse,” she says to the wolf, “I would give you a bit of meat.”",
+    "text": "“If I were sure that you were my own Lasse,” she says to the wolf, “I would give you a bit of meat.” It stands with its front paws on the pantry steps. She has the meat in her hand, and she asks you what to do.",
+    "fits": [
+     "town",
+     "wild",
+     "holy"
+    ],
+    "choices": [
+     "Tell her to give it the meat",
+     "Stand between them",
+     "Tell her what the wolf cannot",
+     "Keep out of it"
+    ]
+   }
+  },
+  {
    "id": "event/the-bier-at-the-gate",
    "class": "scene",
    "group": "events",
@@ -36777,6 +39906,16 @@
    }
   },
   {
+   "id": "event/ordeal-it-is-easy-to-put-on",
+   "class": "scene",
+   "group": "ordeals",
+   "name": "It is easy to put on",
+   "facts": {
+    "asks": "You put on a wolf skin that is not yours. Decide who you are in the end.",
+    "first": "The house where the skin hung stands in the wood near {hut}. Go back there."
+   }
+  },
+  {
    "id": "event/ordeal-it-travels-with-you",
    "class": "scene",
    "group": "ordeals",
@@ -37022,6 +40161,20 @@
      "Pay for the way home",
      "Take their purse",
      "Let them pass"
+    ]
+   }
+  },
+  {
+   "id": "event/wf-lining",
+   "class": "scene",
+   "group": "gauntlet",
+   "name": "A coat with two sides",
+   "facts": {
+    "text": "It hangs on a thorn beside the road, wet and heavy. One side is leather and the other is grey hair, and both sides have been worn.",
+    "choices": [
+     "Wear the hair outside",
+     "Wear the leather outside",
+     "Sell it"
     ]
    }
   },

@@ -1457,6 +1457,9 @@ EVENTS.push(...(typeof require === 'function' ? require('./x3a.js') : root.X3aDa
 // ==== EXPANSION 4c begin ====
 { const X4 = typeof require === 'function' ? require('./x4c.js') : root.X4cData; if (X4) EVENTS.push(...X4.EVENTS); }   // The Drowned Shore: ten events
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN B begin ====
+{ const W = typeof require === 'function' ? require('./wolfskin-b.js') : root.WolfskinB; if (W) EVENTS.push(...W.EVENTS); }   // The Wolfskin: 8 events
+// ==== WOLFSKIN B end ====
 const api = { EVENTS, TERMS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameEvents = api;
 })(typeof self !== 'undefined' ? self : this);

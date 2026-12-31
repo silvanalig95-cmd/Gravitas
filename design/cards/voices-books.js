@@ -345,6 +345,12 @@ volsungs('start f:kinsman', 'You have slain my brother.', 'Thou hast slain my br
 volsungs('beast huntsman stonekeeper; road.camp huntsman', 'Where wolf’s ears are, wolf’s teeth are near.', '\'for where wolf\'s ears are, wolf\'s teeth are near.\'');
 volsungs('beast sellsword crone', 'Why do you look so wrathful?', 'What men are anigh, why look ye so wrathful?');
 volsungs('road.first sergeant', 'Fight your foes in the field. Do not be burnt at home.', 'Fight thy foes in the field, nor be burnt in thine house.');
+// ==== WOLFSKIN begin ====
+volsungs('start wolfcoat; road.lands.garrison wolfcoat', 'Men will think the prey good, when they take you.', 'men will deem the quarry good, when they take thee.');
+volsungs('ally wolfcoat; road.lost wolfcoat', 'Why did you not call on me?', 'Why didst thou not call on me?');
+volsungs('wins wolfcoat; retort wolfcoat', 'I did not want to call for help for eleven men.', 'I was loth to call for thy help for the slaying of eleven men.');
+volsungs('fled wolfcoat', 'Each went his way.', 'each went his way;');
+// ==== WOLFSKIN end ====
 
 // ================================================================ The Poetic Edda ================================================================
 edda('road.city huntsman; road.cache sergeant huntsman', 'Little he knows where a foe may lurk.', 'For little he knows where a foe may lurk,');

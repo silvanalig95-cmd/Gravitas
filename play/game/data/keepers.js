@@ -358,6 +358,8 @@ const KEPT = { leech: 'healer', hospice: 'healer', rest: 'rest', smith: 'smith',
 const X4 = typeof module !== 'undefined' && module.exports ? require('./x4d.js') : root.X4DData, MEMORIES = X4 ? X4.MEMORIES : {}, HIRES4 = X4 ? X4.HIRES : [];
 if (X4) { Object.assign(TEMPERS, X4.TEMPERS); for (const k of KEEPERS) if (X4.MOODS[k.id]) k.moods4 = X4.MOODS[k.id]; KEEPERS.push(...X4.KEEPERS); }
 // ==== EXPANSION 4D end ====
+// ==== WOLFSKIN B (added line): more, from data/wolfskin-b.js. Runs begun before them never meet them (`since`) ====
+{ const W = typeof module !== 'undefined' && module.exports ? require('./wolfskin-b.js') : root.WolfskinB; if (W) { KEEPERS.push(...W.KEEPERS); HIRES4.push(...W.HIRES); }; }
 const api = { TEMPERS, KNOWN, TRADES, KEEPERS, KEPT, MEMORIES, HIRES4 };   // the last two: EXPANSION 4D
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.KeeperData = api;
 })(typeof self !== 'undefined' ? self : this);

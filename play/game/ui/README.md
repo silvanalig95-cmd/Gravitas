@@ -311,6 +311,15 @@ one mechanic each (`blocksOf` and `cardWords` in `kit.js`, the class `blk`). A n
 at a sentence that does not refer back to the one before ("Then ...", "If not, ...", "... instead", "This attack ..." refer back). Where a
 card's text keeps a mechanic apart from its explanation, change the order of the sentences in the card's source.
 
+<!-- WOLFSKIN begin -->
+**Your form** (The Wolfskin; the rules are the block WOLFSKIN in `fight.js`, and `Fight.formOf(S)` is what the page draws; the block WOLFSKIN in `fight-view.js` and in `fight-view.css`).
+Whoever has a two-sided card in the deck has one more plate beside the character, `.gv-form`: the form, the Claim, what coming back would cost now, and the button “Change: 2 Effort” (`data-do="change"`,
+key W). Hovering the button or a card that changes you shows on the Health bar what the Claim would take (`Fight.previewChange`). When you change, the two-sided cards in the hand turn over once
+(`turnOver`, the entry `turn` in `anims.js`), and the character shows `hero/<id>-wolf` where that picture is painted.
+A card with two sides carries a small half disc in its type line (`.c-two`); `makes()` in `kit.js` puts its other side beside it on hovering, with the numbers of the form that shows that side. A wolf
+side that is not painted yet shows the painting of its human side.
+<!-- WOLFSKIN end -->
+
 **A Rite and an Ally on your side** (The Stone Rite; the rules are the block "RITES AND ALLIES" in `fight.js`, and `Fight.field(S)` is what
 the screen reads). Each has a plate of its own in a column right of your figure, from the top line of the enemy's cards down to above the
 round's sum (`.gv-plates`; the enemy's row gives way to the right, as it does for a long row). The plate of a Rite reads without a pointer: its name, stones for the rounds it has counted with "Ripe in 2 rounds" or RIPE, what it does each round, what releasing it does now, what

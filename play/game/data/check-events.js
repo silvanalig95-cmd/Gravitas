@@ -27,6 +27,7 @@ FOLLOWERS.push('w4-man-from-the-nets', 'w4-widow-of-ravensey', 'w4-cradle-cat');
 const TRAITS = ['oathbound'], DID = new Set(EVENTS.flatMap(e => (JSON.stringify([e.options, e.recalls || []]).match(/"w4did","\w+"/g) || []).map(x => x.split('"')[3])));   // DID: EXPANSION 4c, what the events of The Drowned Shore remember
 FOLLOWERS.push('stone-counter', 'man-without-a-name', 'cattle-dog'); CARD_IDS.push('to_ring', 'elmboard', 'wendnessdam', 'thrandpurse', 'edranload');   // EXPANSION 3C: The Old Things (x3c.js)
 CARD_IDS.push('j4_loom');   // EXPANSION 4B (x4b.js)
+{ const W = require('./wolfskin-b.js'); FOLLOWERS.push(...W.FOLLOWERS.map(f => f.id)); TRAITS.push(...W.TRAITS.map(t => t.id)); }   // WOLFSKIN B (added line)
 const SLOTS = ['hand', 'off', 'body', 'feet', 'charm', 'pack'];
 const TYPES = ['attack', 'guard', 'curse', 'trick', 'companion'];
 const CARRY = ['gateIdle', 'noHeal'];           // 'noGate' would skip a fight, so it is not allowed here
@@ -95,13 +96,13 @@ function checkFx(where, fx, found) {
     if (op === 'body' && a < 0) found.bleeds = true;
     if (op === 'attr' && !(ATTR.includes(a) && isInt(b) && b !== 0)) bad('needs an attribute and a number');
     if (op === 'card' && !CARD_IDS.includes(a)) bad(`card "${a}" may not be named yet`);
-    if (op === 'cards') { if (!a || !isInt(a.n) || a.n < 1 || a.n > 4) bad('needs n of 1 to 4'); if (a && a.tier && !tierPair(a.tier)) bad('tier must be [low, high]'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'tier', 'type', 'school', 'title'])) bad('unknown key'); if (a && a.school && !['open', 'any'].includes(a.school)) bad('school ids may not be named yet'); }
-    if (op === 'remove') { if (!a || !isInt(a.n) || a.n < 1 || ![false, true, 'only'].includes(a.burden)) bad('needs { n, burden: false | true | "only" }'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'burden', 'type'])) bad('unknown key'); found.needsThing = true; }
+    if (op === 'cards') { if (!a || !isInt(a.n) || a.n < 1 || a.n > 4) bad('needs n of 1 to 4'); if (a && a.tier && !tierPair(a.tier)) bad('tier must be [low, high]'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'tier', 'type', 'school', 'title'])) bad('unknown key'); if (a && a.school && !['open', 'any', 'wolf' /* WOLFSKIN B */].includes(a.school)) bad('school ids may not be named yet'); }
+    if (op === 'remove') { if (!a || !isInt(a.n) || a.n < 1 || ![false, true, 'only'].includes(a.burden)) bad('needs { n, burden: false | true | "only" }'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'burden', 'type', 'school' /* WOLFSKIN B */])) bad('unknown key'); found.needsThing = true; }
     if (op === 'upgrade') { if (!a || !isInt(a.n) || a.n < 1) bad('needs n'); if (a && a.type && !TYPES.includes(a.type)) bad(`unknown card type "${a.type}"`); if (!onlyKeys(a, ['n', 'random', 'type', 'ed'])) bad('unknown key'); }
     if (op === 'edition' && (!a || !isInt(a.n) || a.n < 1 || !onlyKeys(a, ['n']))) bad('needs n and nothing else');
     if (op === 'burden' && !(BURDENS.includes(a) && isInt(b) && b > 0)) bad('needs a burden id and a count');
     if (op === 'mend' && !((BURDENS.includes(a) || a === 'any') && ((isInt(b) && b > 0) || b === 'all'))) bad('needs a burden id or "any", and a count or "all"');
-    if (op === 'gear' && a !== 'w4-grey-bridle' /* EXPANSION 4c */) bad('a named piece of gear: use gears');
+      if (op === 'gear' && a !== 'w4-grey-bridle' /* EXPANSION 4c */ && !/^wf-/.test(a) /* WOLFSKIN B: the man’s own spear */) bad('a named piece of gear: use gears');
     if (op === 'gears') { if (!a || !isInt(a.n) || a.n < 1 || a.n > 4) bad('needs n of 1 to 4'); if (a && a.tier && !tierPair(a.tier)) bad('tier must be [low, high]'); if (a && a.slot && !SLOTS.includes(a.slot)) bad(`unknown slot "${a.slot}"`); if (!onlyKeys(a, ['n', 'tier', 'slot', 'title', 'pair'])) bad('unknown key'); }
     if (op === 'follower' && !FOLLOWERS.includes(a)) bad(`follower "${a}" may not be named yet`);
     if (op === 'dismiss') found.needsThing = true;
@@ -229,6 +230,7 @@ function enginePass() { let R, X, sim, heroes, world, where = 'the game\u2019s o
     m.followers = n.follower ? [n.follower === true ? 'hound' : n.follower] : []; if (n.gear && gearOf(n.gear)) m.gear[n.gear] = gearOf(n.gear);
     for (const b of BURDENS) if (X.CARDS[b] && (strong || n.burden === b || n.burden === 'any')) m.deck.push({ id: b });
     for (const t of TYPES) if (cardOf(t) && (strong || (n.card && n.card.type === t))) m.deck.push({ id: cardOf(t) });
+    if (n.card && n.card.school === 'wolf') m.deck.push({ id: 'ws_knife' });   // WOLFSKIN B
     R.refresh(S); m.body = m.max; m.nerve = m.nerveMax;
     S.modal = { kind: 'event', id: e.id, title: e.name, text: e.text, options }; return S; }
   // plays on until the map is waiting again

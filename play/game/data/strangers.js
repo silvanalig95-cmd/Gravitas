@@ -86,6 +86,8 @@ const STRANGERS = [
 { const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) STRANGERS.push(...X3.STRANGERS); }
 // ==== EXPANSION 4D (added line): more, from data/x4d.js. Runs begun before them never meet them (`since`) ====
 { const X4 = typeof module !== 'undefined' && module.exports ? require('./x4d.js') : root.X4DData; if (X4) STRANGERS.push(...X4.STRANGERS); }
+// ==== WOLFSKIN B (added line): more, from data/wolfskin-b.js. Runs begun before them never meet them (`since`) ====
+{ const W = typeof module !== 'undefined' && module.exports ? require('./wolfskin-b.js') : root.WolfskinB; if (W) STRANGERS.push(...W.STRANGERS); }
 const api = { ODDS, STRANGERS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StrangerData = api;
 })(typeof self !== 'undefined' ? self : this);

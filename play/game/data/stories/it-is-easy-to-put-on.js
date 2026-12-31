@@ -1,0 +1,101 @@
+// An Ordeal: "It is easy to put on", the opening of The Wolfcoat. After the wolf skins in the forest house: The Story of the Volsungs, translated by E. Magnusson and W. Morris, 1870, Project Gutenberg 1152, chapters 5 and 8,
+// and after Björn and Bera, as Sabine Baring-Gould tells it in The Book of Were-Wolves, 1865, Project Gutenberg 5324, chapter 3.
+// What it asks is not whether you get rid of the skin, but which of the two you want to be: the house and the wood lie on two scales, towns fill the one, nights outside the other. The form is told in README.md beside this file.
+const VOLSUNG = 'The Story of the Volsungs, translated by E. Magnusson and W. Morris, 1870, Project Gutenberg 1152, chapter ', WOLVES = 'The Book of Were-Wolves, Sabine Baring-Gould, 1865, Project Gutenberg 5324, chapter 3';
+module.exports = {
+  id: 'it-is-easy-to-put-on', kind: 'opening', hero: 'wolfcoat', title: 'It is easy to put on', asks: 'You put on a wolf skin that is not yours. Decide who you are in the end.', art: 'ordeal-it-is-easy-to-put-on|ordeal-your-coat-is-gone',
+  cast: {
+    hut: { place: 'shrine', days: [2, 4] },
+    home: { place: 'village', days: [3, 6], from: 'hut' },
+  },
+  truth: { ask: 'Who hung the skin there?', of: { son: 'The king’s son. It is his, and he is still looking for it.', father: 'Your father. He wore it before you were born.', queen: 'The king’s mother. She has another one like it.' } },
+  measure: { form: 'scales', name: 'What has a hold on you', sides: ['The house', 'The wood'] },
+  facts: ['In {home}, somebody knows whose skin it is.', 'The house and the wood pull at you. What pulls harder in the end is what you become.'],
+  rules: [
+    { on: 'town', fx: [['weigh', 'a', 'you came among people']], say: 'Each time you come to a town, the house gains [1].' },
+    { on: 'town', if: 'measure>0', fx: [['heal', 5]], say: 'While the house has more, somebody lets you in: you heal [5] Health in each town you come to.' },
+    { on: 'camp', fx: [['weigh', 'b', 'you slept outside']], say: 'After each camp, the wood gains [1].' },
+    { terms: { edge: 2 }, if: 'measure<0', say: 'While the wood has more, your attacks deal [2] more damage, except in the last fight.' },
+  ],
+  first: 'hut',
+  steps: {
+    hut: { goal: 'The house where the skin hung stands in the wood near {hut}. Go back there.', at: 'hut', next: 'home',
+      choices: [
+        { say: 'Look at the nail it hung on', does: ['You lose [2] Nerve', 'One wrong answer to who hung the skin there is ruled out', 'Then go to {home}'], fx: [['nerve', -2], ['clue']], out: { son: 'father', father: 'queen', queen: 'father' }, to: 'home' },
+        { say: 'Sleep there one more night', does: ['You heal [8] Health', 'The wood gains [2]', 'Then go to {home}'], fx: [['heal', 8], ['weigh', 'b', 'you slept in the empty house'], ['weigh', 'b', 'you slept in the empty house']], to: 'home' },
+        { say: 'Set fire to the house', does: ['You lose [5] Health, because the skin will not let you near it', 'The house gains [2]', 'Then go to {home}'], fx: [['body', -5], ['weigh', 'a', 'you burned the empty house'], ['weigh', 'a', 'you burned the empty house']], to: 'home' },
+      ] },
+    home: { goal: 'Somebody in {home} knows whose skin it is. Go there by daylight, as a human.', at: 'home', tells: true, next: { son: 'son', father: 'father', queen: 'queen' } },
+    son: { goal: 'The king’s son sits in the inn at {home}. He looks at your collar and not at your face.', at: 'home',
+      choices: [
+        { say: 'Let him try to take it', does: ['You fight **The King’s Son**', '_If you win:_ the wood gains [2]'], fight: { foe: 'hedgeknight', name: 'The King’s Son', last: true, lvl: -1, win: [['weigh', 'b', 'you kept what was his'], ['weigh', 'b', 'you kept what was his']] }, to: 'end' },
+        { say: 'Give him the skin', does: ['You lose [4] Nerve', 'The house gains [2]'], fx: [['nerve', -4], ['weigh', 'a', 'you gave him his skin'], ['weigh', 'a', 'you gave him his skin']], to: 'end' },
+        { say: 'Cut it in two', does: ['You lose [7] Health, and each of you has half'], fx: [['body', -7]], to: 'end' },
+      ] },
+    father: { goal: 'Your father still lives in {home}. He asks you to come round to the back.', at: 'home',
+      choices: [
+        { say: 'Put it on in front of him', does: ['You fight **Your Father**, who has another one', '_If you win:_ the wood gains [2]'], fight: { foe: 'wf-inside', name: 'Your Father', last: true, lvl: 0, win: [['weigh', 'b', 'you were the stronger one'], ['weigh', 'b', 'you were the stronger one']] }, to: 'end' },
+        { say: 'Stay, and work on his fields', does: ['You lose [4] Nerve', 'The house gains [2]'], fx: [['nerve', -4], ['weigh', 'a', 'you worked on his fields'], ['weigh', 'a', 'you worked on his fields']], to: 'end' },
+        { say: 'Ask how he lived with it', does: ['You lose [7] Health, because he shows you'], fx: [['body', -7]], to: 'end' },
+      ] },
+    queen: { goal: 'The king’s mother stops in {home} for one night. The dogs of the village are quiet.', at: 'home',
+      passage: { text: 'At midnight there came a she-wolf out of the wood. She was old, and both great and evil to look at. But some say that this same she-wolf was the mother of the king, who had turned herself into this likeness by witchcraft.',
+        original: 'at midnight, as they sat in the stocks, there came on them a she-wolf from out the wood; old she was, and both great and evil of aspect … But some men say that this same she-wolf was the mother of King Siggeir, who had turned herself into this likeness by troll\'s lore and witchcraft.', source: VOLSUNG + '5' },
+      choices: [
+        { say: 'Wait for her at midnight', does: ['You fight **The King’s Mother**', '_If you win:_ the wood gains [2]'], fight: { foe: 'shewolf', name: 'The King’s Mother', last: true, lvl: 0, win: [['weigh', 'b', 'you met her at midnight'], ['weigh', 'b', 'you met her at midnight']] }, to: 'end' },
+        { say: 'Lay the skin on her doorstep', does: ['You lose [4] Nerve', 'The house gains [2]'], fx: [['nerve', -4], ['weigh', 'a', 'you laid the skin on her doorstep'], ['weigh', 'a', 'you laid the skin on her doorstep']], to: 'end' },
+        { say: 'Tell the village who she is', does: ['You lose [7] Health when her grooms hear of it'], fx: [['body', -7]], to: 'end' },
+      ] },
+  },
+  beats: [
+    { id: 'rings', when: 'start', always: true, goal: 'You put the skin on for one night. In the morning you could not get it off.',
+      passage: { text: 'In the wood you found a house, and two men with great gold rings asleep in it. They were under a spell, and wolf skins hung over them. You put one of the skins on, and then you could not come out of it. But the same nature went with you as before.',
+        original: 'they find a certain house, and two men with great gold rings asleep therein: now these twain were spell-bound skin-changers, (1) and wolf-skins were hanging up over them in the house … so Sigmund and Sinfjofli do the wolf-skins on them, and then might they nowise come out of them, though forsooth the same nature went with them as heretofore', source: VOLSUNG + '8' },
+      choices: [
+        { say: 'Tie the belt with a double knot', does: ['The house gains [1]', 'You lose [2] Health'], fx: [['weigh', 'a', 'you tied the belt with a double knot'], ['body', -2]] },
+        { say: 'Run until it is light', does: ['The wood gains [1]', 'You gain [2] Nerve'], fx: [['weigh', 'b', 'you ran until it was light'], ['nerve', 2]] },
+      ] },
+    { id: 'spears', when: 'half', always: true, must: true, goal: 'Men with spears stand across the road. They are looking for a wolf, and it is getting dark.',
+      passage: { text: 'There was a rule: risk the attack of seven men, but no more. “Do not depart from this. You are young and too bold, and men will think the quarry good when they take you.”',
+        original: 'that they should risk the onset of seven men, but no more … "Let us not depart from this," says Sigmund, "for thou art young and over-bold, and men will deem the quarry good, when they take thee."', source: VOLSUNG + '8' },
+      choices: [
+        { say: 'Go through them', does: ['You fight **The Men With Spears**', '_If you win:_ the wood gains [1]'], fight: { foe: 'poacher', name: 'The Men With Spears', win: [['weigh', 'b', 'you went through the men with spears']] } },
+        { say: 'Walk up to them upright', does: ['You lose [3] Nerve', 'The house gains [1]'], fx: [['nerve', -3], ['weigh', 'a', 'you walked up to them upright']] },
+        { say: 'Lie under an oak until morning', does: ['You lose [5] Health to the cold'], fx: [['body', -5]] },
+      ] },
+    { id: 'weasels', when: 'camp', any: true, goal: 'Two weasels fight beside your camp. One of them knows a leaf that closes wounds.',
+      passage: { text: 'One bit the other in the throat. Then it ran straight into the thicket, took up a leaf, and laid it on the wound, and the other sprang up quite whole. You went out and saw a raven flying with a blade of that same herb to you.',
+        original: 'one bit the other in the throat, and then ran straightway into the thicket, and took up a leaf and laid it on the wound, and thereon his fellow sprang up quite and clean whole; so Sigmund went out and saw a raven flying with a blade of that same herb to him', source: VOLSUNG + '8' },
+      choices: [
+        { say: 'Take the leaf from the raven', does: ['You heal [9] Health'], fx: [['heal', 9]] },
+        { say: 'Take the raven', does: ['You gain [3] Nerve', 'The wood gains [1]'], fx: [['nerve', 3], ['weigh', 'b', 'you ate the raven']] },
+      ] },
+    { id: 'door', when: 'town', any: true, goal: 'A woman in {here} has seen you both ways. By day she does not greet you. At night her back door is open.',
+      passage: { text: 'One evening she saw the savage beast coming towards her, looking at her tenderly, and she thought that she knew the eyes. When she came into the cave, a man stood before her and greeted her.',
+        original: '“One evening it chanced that the Carle’s daughter saw this savage bear coming towards her, looking tenderly at her, and she fancied that she recognized the eyes of Björn … Now when she entered the cave there stood before her a man, who greeted Bera', source: WOLVES },
+      choices: [
+        { say: 'Knock at the front, by day', does: ['You pay [5] coin for a shirt and a shave', 'The house gains [2]'], fx: [['coin', -5], ['weigh', 'a', 'you knocked at the front door'], ['weigh', 'a', 'you knocked at the front door']] },
+        { say: 'Go in by the back, at night', does: ['You heal [7] Health', 'The wood gains [1]'], fx: [['heal', 7], ['weigh', 'b', 'you came in by the back door']] },
+        { say: 'Ask her who else comes that way', does: ['You lose [1] Nerve', 'One wrong answer to who hung the skin there is ruled out'], fx: [['nerve', -1], ['clue']], out: { son: 'queen', father: 'son', queen: 'son' } },
+      ] },
+    { id: 'lining', when: 'road', goal: 'The lining has come open at the neck. Something is sewn into it.', choices: [
+      { say: 'Cut it out and read it', does: ['You lose [3] Health, because it bleeds', 'One wrong answer to who hung the skin there is ruled out'], fx: [['body', -3], ['clue']], out: { son: 'father', father: 'queen', queen: 'father' } },
+      { say: 'Sew it shut again', does: ['The house gains [1]'], fx: [['weigh', 'a', 'you sewed the lining shut']] },
+      { say: 'Let it hang open', does: ['Nothing changes'] },
+    ] },
+  ],
+  ends: {
+    house: { when: 'measure>=2', title: 'It hangs on its nail', name: 'The Stone on Top', rule: '**The Stone on Top** is in your deck. It protects you, and gives you a card if you have not changed this round.', life: 'Took off a wolf skin that nobody had got off before.',
+      passage: { text: 'You went home, and stayed there until the time came to put off the wolf shape. In that strange guise you had done many famous deeds in the kingdom.',
+        original: 'Thereafter they went home to their earth-house, and abode there till the time came for them to put off the wolf-shapes … in that uncouth guise they wrought many famous deeds in the kingdom', source: VOLSUNG + '8' },
+      changes: ['You are a human, and the skin is rolled up under a stone', 'You gain the trait **The Stone on Top** and its card of the same name', 'Your maximum Health rises by [3]'], fx: [['trait', 'wf-stone-on-top'], ['max', 3]] },
+    both: { when: 'measure<2, measure>-2', title: 'By day and by night', name: 'By Day and by Night', rule: '**By Day and by Night** is in your deck. Once in a fight it changes you, and the Claim takes nothing.', life: 'Is one thing by day and another by night, and has got used to it.',
+      passage: { text: 'By day he was a beast, and by night a man. “It is little pleasure to live with this charm upon me,” he said to her, “and my only comfort is that we are together.”',
+        original: 'by day he was a beast, and by night a man. … it is little pleasure to live with this charm upon me, and my only comfort is that we are together', source: WOLVES },
+      changes: ['Nobody has a hold on you, and nobody lets go', 'You gain the trait **By Day and by Night** and its card of the same name'], fx: [['trait', 'wf-by-day-and-by-night']] },
+    wood: { when: 'measure<=-2', title: 'You stayed outside', name: 'Stayed Outside', rule: 'Each of your attacks deals [1] more damage, and each night in camp heals [2] more Health. No place to rest sells you anything.', life: 'Went out one night in a borrowed skin, and stayed outside.',
+      passage: { text: 'After that he disappeared, and nobody knew what had become of him. People looked for him and did not find him, as was to be expected.',
+        original: 'After that, Björn disappeared, and none knew what had become of him; and men sought but found him not, as was to be expected.', source: WOLVES },
+      changes: ['You have stopped looking for the seam', 'You gain the trait **Stayed Outside**: your attacks deal [1] more, and each night in camp heals [2] more Health', 'No place to rest sells you anything'], fx: [['trait', 'wf-stayed-outside']] },
+  },
+};

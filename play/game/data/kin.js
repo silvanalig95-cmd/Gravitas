@@ -78,6 +78,12 @@ FINE.push(...l('fellit midwinterfire fasterthanfear shortestday stepinthesnow in
   T.foul = { name: 'Foul cards', title: 'No Clean Way', sign: 'foul', fed: 4, line: 'Foul cards, and a card that gains from each of them.', brings: K => trait(K, 'foul'), needs: l('everyblade'), more: [] };
   FINE.push('osmer', 'fifer', 'oldsoldiers', 'stillstanding'); }
 // ==== EXPANSION 3B end ====
+// ==== WOLFSKIN begin (design/cards/wolfskin.js) ====
+{ const T = THINGS; T.change = { name: 'Change', title: 'Two Coats', sign: 'change', fed: 3, line: 'A card that changes you, and a card that gains from the change.', brings: K => l('ws_skin ws_home ws_stitch ws_night ws_ten ws_upright ws_kraddik ws_gundrask ws_ulfgyth').includes(K.id),
+    needs: l('ws_again ws_latch ws_floor ws_tenth'), more: l('ws_knife ws_fold ws_river ws_tracks ws_dark ws_watch ws_eat ws_wind ws_morning ws_front ws_shirt ws_both ws_burn ws_snare ws_leg ws_road ws_seam ws_winter ws_drink') };
+  T.claim = { name: 'Claim', title: 'What the Skin Is Owed', sign: 'claim', fed: 3, line: 'A card that lives on the Claim, and a card that lets you pay less of it.', brings: K => l('ws_wound ws_seam ws_give ws_stitch ws_scar ws_wake ws_ulfgyth ws_needle').includes(K.id), needs: [], more: l('ws_cost ws_scar ws_wake ws_trade ws_needle ws_tooth ws_stay ws_there ws_hurts') };
+  FINE.push(...l('ws_door ws_fire ws_first ws_fits ws_murth ws_give ws_home')); }
+// ==== WOLFSKIN end ====
 // two of these in one deck undo each other: one Foul card played breaks every Oath card
 const CLASH = [['oath', 'foul']];
 // ---- EXPANSION 3R begin: where the repaired cards stand now (design/cards/expansion-3r.js) ----

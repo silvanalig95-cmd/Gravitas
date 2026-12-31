@@ -30,6 +30,18 @@ const path = require('path'); const { chromium } = require('playwright');
         v.destroy(); } catch (e) { msg = (e.stack || e.message).split('\n').slice(0, 3).join(' | '); }
       el.remove(); return msg; }, id);
     if (r || errs.length > before) bad.push(`${id} with a Rite and an Ally on the field: ${r || errs[errs.length - 1]}`); }
+  // ==== WOLFSKIN begin: the plate of your form stands clear of the enemy's cards and of the numbers; the plate changes you, the hand turns over, and the Claim is shown ====
+  for (const [w, h] of [[1917, 1078], [1534, 862]]) if (ids.includes('tollmen')) { const before = errs.length; await p.setViewportSize({ width: w, height: h });
+    const r = await p.evaluate(async () => { if (!Run.D.heroes.wolfcoat) return null; const S = Run.newRun(11, 'wolfcoat'), wait = ms => new Promise(r => setTimeout(r, ms)); S.me.body = S.me.max = 90; let msg = null; const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0'; document.body.appendChild(el);
+      try { Fight.begin(S, 'tollmen', 2, {}); const F = S.fight, v = FightView.mount(el, S, { art: () => null, fast: true, you: { name: 'x', fig: null }, place: null, terms: null, onEnd() {} }); for (const id of ['ws_door', 'ws_knife']) F.hand.push({ uid: F.uid++, id }); F.turn.effort = 3; F.ev = []; v.render(); await wait(150);
+        const box = s => [...el.querySelectorAll(s)].map(n => n.getBoundingClientRect()).filter(b => b.width), hit = () => box('.gv-form').some(a => ['.fc', '.gv-sum .tk', '.gv-side .bar', '.gv-fig-foe', '.gv-hand .cw'].flatMap(box).some(o => a.left < o.right - 1 && o.left < a.right - 1 && a.top < o.bottom - 1 && o.top < a.bottom - 1));
+        const b = el.querySelector('.gv-form [data-do="change"]'); if (!b) msg = 'no plate for the form'; else if (hit()) msg = 'the plate of the form lies over something else';
+        else { b.click(); await wait(900); const two = F.hand.filter(c => Fight.CARDS[c.id].other); if (!F.ws.wolf) msg = 'the plate did not change the form'; else if (two.some(c => Fight.CARDS[c.id].side !== 'wolf')) msg = 'a card did not turn over'; else if (!/Take the Door Down/i.test(el.textContent)) msg = 'the hand still shows the human side';
+          F.ws.claim = 9; F.turn.wsPlate = false; F.turn.effort = 3; F.ev = []; v.render(); await wait(150); if (!msg && !/9/.test((el.querySelector('.gv-form') || {}).textContent || '')) msg = 'the Claim is not on the plate'; if (!msg && hit()) msg = 'the plate of a wolf lies over something else'; }
+        v.destroy(); } catch (e) { msg = (e.stack || e.message).split('\n').slice(0, 3).join(' | '); }
+      el.remove(); return msg; });
+    if (r || errs.length > before) bad.push(`The Wolfcoat at ${w} by ${h}: ${r || errs[errs.length - 1]}`); }
+  // ==== WOLFSKIN end ====
   // Where you can see the enemy's next round, its cards stand small beside the row, each of them once, clear of the row and of the enemy's picture.
   await p.setViewportSize({ width: 1920, height: 1080 }); let seen = 0;
   for (const id of ids) { const before = errs.length;

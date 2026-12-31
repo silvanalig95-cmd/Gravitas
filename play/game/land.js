@@ -91,6 +91,13 @@ for (const [kind, ids] of Object.entries({ ferry: ['w4_lamps', 'w4_net', 'w4_hor
 for (const [kind, ids] of Object.entries({ ferry: ['w4_whale', 'w4_thold', 'w4_reeve'], heath: ['w4_thold'], 'standing-stones': ['w4_thold'], garrison: ['w4_reeve'], 'ice-road': ['w4_whale'] })) ALSO_ELITES[kind] = (ALSO_ELITES[kind] || []).concat(ids);
 for (const [kind, ids] of Object.entries({ ferry: ['w4_skorvald'] })) ALSO_LORDS[kind] = (ALSO_LORDS[kind] || []).concat(ids);
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN B begin: where the ten enemies of The Wolfskin are met (design/cards/wolfskin-foes.js) ====
+{ const put = (A, o) => { for (const [kind, ids] of Object.entries(o)) A[kind] = (A[kind] || []).concat(ids); };
+  put(ALSO_FIGHTS, { heath: ['wf-inside', 'wf-paw', 'wf-nine'], 'old-road': ['wf-inside', 'wf-paw', 'wf-soldier'], 'market-town': ['wf-inside', 'wf-nine'], 'pilgrim-road': ['wf-soldier', 'wf-inside'], battlefield: ['wf-raven', 'wf-soldier', 'wf-skin'], 'standing-stones': ['wf-raven', 'wf-snakes', 'wf-skin'], catacomb: ['wf-snakes', 'wf-soldier'],
+    'fallen-hall': ['wf-snakes', 'wf-skin', 'wf-raven'], 'ice-road': ['wf-nine', 'wf-raven'], garrison: ['wf-paw'], mine: ['wf-snakes'], ferry: ['wf-paw'] });
+  put(ALSO_ELITES, { heath: ['wf-evening', 'wf-bodvik'], 'old-road': ['wf-evening'], 'ice-road': ['wf-evening', 'wf-bodvik'], 'standing-stones': ['wf-bodvik'], 'fallen-hall': ['wf-evening', 'wf-bodvik'], garrison: ['wf-bodvik'] });
+  put(ALSO_LORDS, { heath: ['wf-jarna'], 'old-road': ['wf-jarna'], 'fallen-hall': ['wf-jarna'], 'standing-stones': ['wf-jarna'], 'pilgrim-road': ['wf-jarna'] }); }
+// ==== WOLFSKIN B end ====
 // The names a service goes by in a town, and at a site of its own where the kind of the land has no name for it. Which one is drawn from the site's seed.
 // No name stands in two rows, so that no two services of one town share one.
 const NAMES = {

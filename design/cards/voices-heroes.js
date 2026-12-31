@@ -611,6 +611,9 @@ const OWN = {
 };
 
 // ================================================================ Who may speak, and when ================================================================
+// ==== WOLFSKIN begin ====
+OWN.wolfcoat = require('./wolfskin-voices.js').MORE;   // The Wolfcoat, from a file of his own
+// ==== WOLFSKIN end ====
 // What a rival or a pursuer is called in short, for a line with {name}. The Dead Lord's Household has no one name.
 const NAMES = { 'r-ingeld': 'Ingeld', 'r-yrsa': 'Yrsa', 'r-faucane': 'Faucane', 'r-gwinoss': 'Gwinoss', 'r-basilene': 'Basilene', 'r-torga': 'Torga', 'r-pravel': 'Pravel', 'r-hask': 'Hask', 'r-lamidor': 'Lamidor', 'h-harka': 'Harka', 'h-madoss': 'Madoss', 'h-bastane': 'Bastane', 'h-raedwulf': 'Raedwulf', 'h-tervesse': 'Tervesse', 'h-ulden': 'Ulden', 'h-uthe': 'Uthe', 'h-cynewulf': 'Cynewulf' };
 // Enemies that are a woman, a child, a thing, or more than one: a line with {he} is not said of them.

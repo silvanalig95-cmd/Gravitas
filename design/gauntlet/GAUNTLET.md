@@ -98,7 +98,7 @@ what was dealt, and nothing else is laid over it.
 
 None of them is longer without a chance to heal than the Night March and the Siege already are.
 
-### Rules of a stretch, 10
+### Rules of a stretch, 12
 
 The rule stands under the name of the stretch, on the sheet that begins it, and on the sheet of each fight.
 
@@ -114,6 +114,8 @@ The rule stands under the name of the stretch, on the sheet that begins it, and 
 | **Nobody You Know** | Every card you are offered comes from a school that is not yours. Rare cards come more often |
 | **Few and Finished** | 1 card fewer to choose from after a win, and every one of them upgraded |
 | **Paid in Scars** | Before the lord a fight pays no coin of its own, but 1 coin for each Health it cost you, up to 20, 26, or 32 |
+| **Turn and Turn About** | In rounds 1, 3, 5 every attack of either side deals 2 more, in the rounds between them every card that gives Guard gives 2 more, on both sides |
+| **You Feel It Tomorrow** | What an attack would take from your Health or from the enemy’s is taken one round later, at the end of the round. Both sums stand at the name plates |
 
 ### Decisions, 12
 
@@ -324,12 +326,18 @@ is drawn from the seed of the run. A run saved before this part existed goes on 
 - **Things to carry.** In place of an ordinary fight, from stretch 2 on: 2 of 6 loads, of which you may take 1. It lies in the deck and pays after the next lord, or after the second.
 - **The bargain.** After about a third of the lords, 2 of 6. Its price is written beside it, and falls once. One at a time.
 - **Hardships.** From stretch 5 on 1 with each stretch, at most 3 at a time. Each names the deed that lifts it.
-- **Cards that are not finished.** 7 of them. After so many plays each becomes another card. An offer holds one now and then.
+- **Cards that are not finished.** 8 of them. After so many plays each becomes another card. An offer holds one now and then.
 - **The bet.** Before about half of the lords while the rival lives: the rival tells how the fight with the last lord went, you name what is counted.
 - **The one who came before.** The last character who died here after the first stretch, with the deck of that day, once, in place of an ordinary fight.
 
 No two of ten runs in a row have the same rival and the same Year. What takes a place inside a stretch (those who come back, the things to carry, the one who came before) is an entry of `GAUNTLET_EXTRAS`, and a stretch has at most one of those. The rival is no entry of that list: `placeRival` in `x4f.js` puts the rival beside it, in place of an ordinary fight that nothing else has taken.
 <!-- EXPANSION 4F end -->
+
+<!-- WOLFSKIN B begin -->
+**What came with The Wolfskin.** One more of nearly every kind, for every character: the rules *Turn and Turn About* and *You Feel It Tomorrow* (the terms `wfTides` and `wfLate`, in the block WOLFSKIN B of `fight.js`), on the way *A coat with two sides*
+(for the next fight: the first attack of each side in a round deals 4 more, or Guard cards give 3 more on both sides, or 5, 7, 9 coin), the beginning *Bodvik’s Other Shirt* (three two-sided cards), the bargain *Your Wounds, in Good Hands* (you heal up to 7 of what each fight
+cost you, and the next lord has as much more Health), and the unfinished card *A Dog, or Something Like One* (7 plays), which attacks in one round and guards in the next and becomes *Rauka*.
+<!-- WOLFSKIN B end -->
 
 ## Not built yet
 

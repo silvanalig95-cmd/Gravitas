@@ -26,11 +26,15 @@ const X4E = {
     'g4-breath': { w: .65, name: 'Held Breath', sign: 'hourglass', rule: 'A side that makes no attack in a round deals **3** more with each attack in the next round.', terms: { breath: 3 } },
     'g4-strangers': { w: .65, name: 'Nobody You Know', sign: 'card', rule: 'Every card you are offered comes from a school that is not yours. Rare cards come more often.', offer: 'strange' },
     'g4-few': { w: .25, name: 'Few and Finished', sign: 'upgrade', rule: 'After a win you are offered **1** card fewer. Every card you are offered then is upgraded.', offer: 'few' },
+    // ==== WOLFSKIN B begin: two more, their terms in fight.js (wfTides, wfLate) ====
+    'wf-turns': { w: .5, name: 'Turn and Turn About', sign: 'change', rule: 'In rounds 1, 3, 5, and so on, every attack of either side deals **2** more. In the rounds between them, every card that gives Guard gives **2** more, on both sides.', terms: { wfTides: 2 } },
+    'wf-late': { w: .5, name: 'You Feel It Tomorrow', sign: 'hourglass', rule: 'What an attack would take from your Health or from the enemy’s is taken one round later, at the end of the round.', terms: { wfLate: 1 } },
+    // ==== WOLFSKIN B end ====
     'g4-price-blood': { w: .65, name: 'Paid in Scars', sign: 'coin', rule: g => `Before the lord, a fight pays no coin of its own. Each win pays **1** coin for each Health the fight cost you (up to **${14 + 6 * g}**).`, pays: 'scars', most: g => 14 + 6 * g } },
 
   SHAPES: {
     'g4-wounded': { w: 1, from: 2, name: 'The Wounded Lord', part: .4, back: .13, rests: true, rule: 'The lord of this land is wounded, and starts the last fight with **40%** less Health. There is no camp. You may rest twice on the way. Each time you do, the lord gets back **13%**.', orders: ['FRFNERFNL', 'FRNFREFNL', 'RFFNRENFL', 'FRNERFNFL'] },
-    'g4-markets': { w: .7, from: 2, name: 'Two Markets', rule: 'There is no camp in this stretch. You come to **2** markets, and at the second somebody sells Health.', orders: ['FMFEFRML', 'FMFRFEML', 'FFMERFML', 'FMEFRFML'] },
+    'g4-markets': { w: .9 /* WOLFSKIN B: was .7, two more rules stand beside it */, from: 2, name: 'Two Markets', rule: 'There is no camp in this stretch. You come to **2** markets, and at the second somebody sells Health.', orders: ['FMFEFRML', 'FMFRFEML', 'FFMERFML', 'FMEFRFML'] },
     'g4-worst': { w: 1, from: 2, name: 'The Worst First', rule: 'The stronger enemy of this stretch stands at its beginning. The ordinary ones behind it have lost heart, and are **1** level lower.', down: 1, orders: ['EFRFRFCL', 'ERFFRFCL', 'EFRFFRCL', 'ERFRFFCL'] },
     'g4-gate': { w: 1, from: 2, name: 'Three at the Gate', rule: 'Three enemies hold one gate, each with **45%** less Health. You fight them one after the other. Only the last one pays, and it pays for all **3**.', part: .45, orders: ['FRGGGRECL', 'RFGGGRECL', 'FRGGGERCL', 'RGGGRFECL'] },
     'g4-fog': { w: 1, from: 2, name: 'The Fog', rule: 'You see neither the steps of this stretch nor its lord. In round 1 of every fight you draw **1** more card.', terms: { openDraw: 1 }, fog: true, orders: null },
@@ -120,6 +124,10 @@ X4E.HAPS = {
   'g4-soldier': { w: .8, two: c => !c.up && !!c.can, make: (S, M, g, name, two) => two.length < 2 ? null : ({ title: 'An old soldier', text: 'He watches you practise, and shakes his head. “Again,” he says, and picks up a stick.', options: two.map(c => ({ label: `Practise ${name(c.id)}`, fx: [['body', -(4 + 2 * g)], ['g4better', c.id]] })).concat({ label: 'Thank him, and go', fx: [] }) }) },
   'g4-barn': { w: 1, fits: (S, M, G) => G.steps.some((s, i) => i > G.at && s.k === 'camp'), make: (S, M, g) => ({ title: 'A dry barn', text: 'There is hay, and nobody to ask. If you sleep now, you will not sleep again before the lord.', options: [
     { label: 'Sleep here', fx: [['heal', Math.ceil(S.me.max * .3)], ['g4awake']], hint: 'You cannot rest at the next camp' }, { label: 'Go on', fx: [] }] }) },
+  // ==== WOLFSKIN B begin: one coat, and what each side of it does to both of you ====
+  'wf-lining': { w: 1, make: (S, M, g) => ({ title: 'A coat with two sides', text: 'It hangs on a thorn beside the road, wet and heavy. One side is leather and the other is grey hair, and both sides have been worn.', options: [
+    { label: 'Wear the hair outside', fx: [next({ firstHit: 4 }, 'You wear the hair outside. The first attack of each side in a round deals **4** more.')], hint: 'In your next fight the first attack of each side in a round deals **4** more' }, { label: 'Wear the leather outside', fx: [next({ guardMore: 3 }, 'You wear the leather outside. Every card that gives Guard gives **3** more, on both sides.')], hint: 'In your next fight every card that gives Guard gives **3** more, on both sides' }, { label: 'Sell it', fx: [['coin', 3 + 2 * g]] }] }) },
+  // ==== WOLFSKIN B end ====
   'g4-deserters': { w: 1, make: (S, M, g) => ({ title: 'Two of theirs', text: 'Two men stand up out of the ditch with their hands open. They are done with it, they say, if somebody pays for the way home.', options: [
     { label: 'Pay for the way home', fx: [['coin', -(5 + 3 * g)], next({ woundPart: .2 }, 'Two of them went home. The enemy starts with **20%** less Health.')], need: { coin: 5 + 3 * g }, hint: 'Your next enemy starts with **20%** less Health' }, { label: 'Take their purse', fx: [['coin', 4 + 2 * g], next({ foeGuard: 3 + 3 * g }, `They went back and told it. The enemy starts with **${3 + 3 * g}** Guard.`)], hint: `They run back, and your next enemy starts with **${3 + 3 * g}** Guard` }, { label: 'Let them pass', fx: [] }] }) } };
 
@@ -131,6 +139,7 @@ X4E.PICTURES = [
   ['g4-soldier', 'An old soldier', 'He watches you practise, and shakes his head. “Again,” he says, and picks up a stick.', ['Practise one of two cards', 'Thank him, and go']],
   ['g4-barn', 'A dry barn', 'There is hay, and nobody to ask. If you sleep now, you will not sleep again before the lord.', ['Sleep here', 'Go on']],
   ['g4-deserters', 'Two of theirs', 'Two men stand up out of the ditch with their hands open. They are done with it, they say, if somebody pays for the way home.', ['Pay for the way home', 'Take their purse', 'Let them pass']],
+  ['wf-lining', 'A coat with two sides', 'It hangs on a thorn beside the road, wet and heavy. One side is leather and the other is grey hair, and both sides have been worn.', ['Wear the hair outside', 'Wear the leather outside', 'Sell it']],   // WOLFSKIN B
   ['g4-divide', 'Two heaps', 'A stranger held the rope when you crossed, lays everything out in two heaps on a stone, and lets you choose first.', ['Take the left heap', 'Take the right heap']],
 ];
 

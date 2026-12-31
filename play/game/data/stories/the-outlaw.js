@@ -2,7 +2,7 @@
 // the ordeal that would have cleared him fails because he strikes a boy in the church. The form is told in README.md beside this file.
 const SAGA = 'The Saga of Grettir the Strong, translated by G. A. Hight, 1914, Project Gutenberg 347, ';
 module.exports = {
-  id: 'the-outlaw', kind: 'opening', later: 'run', hero: ['deserter', 'huntsman', 'boundswalker', 'drover'], title: 'The outlaw', asks: 'Clear your name: a house burned in the night, and everyone in it died.', art: 'ordeal-the-outlaw|a-fire-left-burning',
+  id: 'the-outlaw', kind: 'opening', later: 'run', hero: ['deserter', 'huntsman', 'boundswalker', 'drover', 'wolfcoat' /* WOLFSKIN B */], title: 'The outlaw', asks: 'Clear your name: a house burned in the night, and everyone in it died.', art: 'ordeal-the-outlaw|a-fire-left-burning',
   cast: {
     court: { place: 'town', days: [5, 7] },
     ground: { place: 'crossing', days: [2, 4], from: 'court' },

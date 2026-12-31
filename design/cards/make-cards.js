@@ -8,7 +8,7 @@ let X = null; try { X = require('../../play/game/fight.js'); } catch (e) { /* th
 const all = C.ORDER.map(id => C.CARDS[id]);
 const TIER = ['common', 'uncommon', 'rare', 'legendary', 'mythic'];
 const schoolIds = Object.keys(C.SCHOOLS);
-const inSchool = id => all.filter(k => k.school === id);
+const inSchool = id => all.filter(k => k.school === id && k.side !== 'wolf' /* WOLFSKIN: the second side of a card is not a second card */);
 const plain = t => (t || '').replace(/\*\*/g, '').replace(/\{[a-z](\d+)\}/g, '$1').replace(/\[(\d+)\]/g, '$1');
 const show = t => (t || '').replace(/\{[a-z](\d+)\}/g, '$1').replace(/\[(\d+)\]/g, '$1');
 const upOf = k => Object.assign({}, k, k.up || {});
@@ -130,10 +130,11 @@ if (X) {
   const TURN = ['cap', 'spared', 'untouched', 'hexOnHit', 'noHeal', 'noWound', 'salt', 'blessed', 'pierce', 'noCounter', 'tax', 'twice', 'firstOff', 'reflect'], POWER = ['edge', 'guard', 'keep', 'noGuard', 'bleedOnHit', 'caltrops', 'firstAttack', 'calm', 'scar', 'noYield', 'chain', 'ledger', 'litany2', 'punish', 'punishWeak', 'open', 'hexTwice', 'still', 'bleedBy', 'tell', 'firstCompanion', 'colours', 'readEffort', 'readCut', 'openBook', 'absolved', 'stance2', 'habit', 'habitDraw'];
   TURN.push('heavy', 'ordered', 'boundCheap', 'thorns', 'noEscape'); POWER.push('chase', 'hobble', 'noEscape', 'ransom', 'ransomFear', 'ransomCap', 'parole', 'wager', 'allLitany', 'bloodShare', 'oath2');   // expansion 1 (play/game/EFFECTS.md)
   TURN.push('riteFast', 'freeRite', 'releaseGuard'); POWER.push('releaseDraw', 'releaseGuard', 'brokenGives');   // The Stone Rite
+  TURN.push('wsClean'); POWER.push('wsFull', 'wsGrown', 'wsTrade', 'wsRises', 'wsFree', 'wsScab', 'wsNumb');   // WOLFSKIN (added line)
   POWER.push('quarters', 'rations');   // EXPANSION 3A
   POWER.push('stake', 'ebbflood');   // EXPANSION 4c
   const bad = [];
-  const num = (id, n) => { if (Array.isArray(n) && !X.COUNT[n[1]]) bad.push(`${id}: counter ${n[1]}`); };
+  const num = (id, n) => { if (Array.isArray(n) && !Array.isArray(n[0]) /* WOLFSKIN: a list of effects inside an effect */ && !X.COUNT[n[1]]) bad.push(`${id}: counter ${n[1]}`); };
   const ask = (id, q) => { if (Array.isArray(q)) return q.forEach(x => ask(id, x)); if (typeof q === 'string') { if (!X.ASK[q.replace(/^!/, '')]) bad.push(`${id}: question ${q}`); return; }
     const key = Object.keys(q)[0]; if (key !== 'body' && key !== 'shows' && !X.COUNT[key]) bad.push(`${id}: question ${key}`); };
   const walk = (id, fx) => { for (const e of fx || []) { if (!X.OPS[e[0]]) { bad.push(`${id}: effect ${e[0]}`); continue; }

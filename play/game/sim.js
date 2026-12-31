@@ -150,6 +150,41 @@ const ASKS3B = { on: true };
     if (D.nets) for (const b of F.net || []) x += 2 + 3 * (X.def(b.k).cost || 0) - 4 * long; if (D.folk) x -= 2.5 * (F.folk || 0) * long; if (D.rope) x -= 5 * (F.rope || 0) - (F.ashore > F.round ? 6 : 0); if (D.breath) x += 2.2 * F.breath * long; if (D.stakes) x += (4 - 1.5 * F.round / 3) * (F.stakes || 0) * long;
     if (D.wall && F.wall < 8 && S.me.body < 12) x -= 4; return v + x; }; }
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN begin (fight.js, "WOLFSKIN"): what the bots must know of a form, of the Claim, and of the plate that changes you ====
+// A step 'change' uses the plate. The bot tries the round as it stands, with the change first, and with the change after each card of the hand; it plans again after every step.
+const WOLFBOT = { form: 1, pay: 1 };   // how much the bot thinks of the form it is in, and of Health the Claim will take
+{ const long0 = S => Math.min(1, S.fight.foe.body / 40), uses = new Map(), grows = id => { if (!uses.has(id)) uses.set(id, /"claim",(?:1|2|3|\.5)/.test(JSON.stringify([X.CARDS[id].fx, X.CARDS[id].lasts])) || /"claim":[4-9]/.test(JSON.stringify(X.CARDS[id].fx))); return uses.get(id); };
+  // what a form is worth in the coming round, with the hand that lies there: a wolf's attacks deal more and its Guard cards give half
+  function formWorth(S) { const F = S.fight, W = F.ws, hand = F.hand.map(c => X.def(c)), long = long0(S); let hit = 0, grd = 0; for (const K of hand) { if (K.type === 'attack') hit++; if (K.type === 'guard') grd++; } const more = W.skin === 'raven' ? 1 : 3, comes = F.foe.shown.some(c => !c.gone && X.foeHit(S, c) > 0);
+    return Math.max(-9, Math.min(9, Math.min(3, hit) * more * 1.1 - (F.pw.wsFull || W.skin === 'bear' || W.skin === 'old' || !comes ? 0 : Math.min(2, grd) * 4))) * long; }
+  const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight, W = F.ws; if (!W || !F.turn || F.done) return v; const long = long0(S), P = F.pw; let x = 0;
+    const pays = X.brokenNow(F.foe) ? 12 : 2.2, takes = P.wsFree ? .3 * W.claim : W.wolf || W.claim ? X.wsPrice(S, true).takes : 0; x -= WOLFBOT.pay * pays * takes; if (X.brokenNow(F.foe)) return v + x;
+    if (W.claim) { let n = 0; for (const c of S.me.deck) { const o = X.CARDS[c.id].other; if (o && grows(o)) n++; } x += W.claim * Math.min(1.7, .3 * n) * long; }
+    if (W.wolf) x += WOLFBOT.form * formWorth(S); x -= W.begin * 1.2; x += Math.min(4, W.ease) * .9 + (W.half ? 4 : 0) + (W.all ? 3 * W.all : 0); for (const p of W.when) x += .55 * fxWorth(p.fx.map(e => e[0] === 'effort' ? ['draw', 2 * e[1]] : e[0] === 'once' ? ['lose', e[1]] : e[0] === 'bleed' ? ['lose', e[1]] : Array.isArray(e[1]) ? [e[0], Math.min(e[1][3] || 9, 10)] : e)) * long; x += W.aside.length * 4;
+    for (const c of F.inPlay || []) { const L = X.def(c).lasts || {}; if (L.changed) x += 8 * long; if (L.tenth) x += 5 * long + (c.count || 0) * 6 * long; }
+    if (P.wsFull) x += 6 * long; if (P.wsGrown) x += 9 * long; if (P.wsTrade) x += 11 * long; if (P.wsRises) x += 16 * long; if (P.wsScab) x += 7 * long; if (P.wsNumb) x += 3 * long; if (W.skin === 'bear') x += (S.me.deck.filter(c => { const K = X.def(c); return K.type === 'attack' && K.cost >= 2; }).length - 1) * 4 * long; if (W.skin === 'raven') x += 12 * long; if (W.skin === 'old') x += 26 * long;
+    return v + x; };
+  const step0 = step; step = (S, first) => first === 'change' ? X.change(S) : step0(S, first);
+  const plan0 = plan; plan = (S, budget) => { let best = plan0(S, budget); const F = S.fight; if (!F.ws || F.ask) return best; const was = { burdens: burdensIn(S) }, look = (N, b) => N.fight.done ? value(N, was) : plan0(N, b).v;
+    if (!X.changeWhy(S)) { const N = copy(S); X.change(N); const v = look(N, budget); if (v > best.v) best = { v, first: 'change' }; }
+    const tried = {}; for (const c of F.hand) { const k = c.id + (c.up ? '+' : ''); if (tried[k] || X.refusal(S, c)) continue; tried[k] = 1; const N = copy(S); X.play(N, c.uid); answer(N); if (N.fight.done || X.changeWhy(N)) continue; X.change(N); const v = look(N, Math.ceil(budget / 3)); if (v > best.v) best = { v, first: c.uid }; }
+    return best; };
+  // what a card asks: which cards to set aside, which one to turn over, and whether to change by Steel (the usual answer tries each option to the end of the round)
+  const answer0 = answer; answer = S => { const F = S.fight, A = F.ask; if (!A || !F.ws || A.do !== 'pick') return answer0(S); const go = f => X.choose(S, [A.opts.slice().sort((a, b) => f(b) - f(a))[0].uid]), hand = o => F.hand.find(k => k.uid === o.uid);
+    if (/to set aside/.test(A.say)) return go(o => { const k = hand(o); if (!k) return 2; const K = X.def(k), O = K.other ? X.def({ id: K.other, up: k.up }) : K; return O.type === 'attack' ? 5 + (O.cost || 0) + (O.tier || 0) : 0; });
+    if (/to turn over/.test(A.say)) { const was = { burdens: burdensIn(S) }; return go(o => { const N = copy(S); X.choose(N, [o.uid]); return N.fight.done ? value(N, was) : plan0(N, 14).v; }); } return answer0(S); };
+}
+// ==== WOLFSKIN end ====
+// ==== WOLFSKIN B begin: what the bots must know of the ten enemies (fight.js, "WOLFSKIN B") ==== WFBOT.on = false gives the bot that does not know what they ask; wolfskin-b.test.js sets the two side by side
+const WFBOT = { on: true };
+{ const value0 = value; value = (S, was) => { const v = value0(S, was), F = S.fight; if (!WFBOT.on || F.done || !F.turn) return v; const f = F.foe, W = (X.FOES[f.id] || {}).wf; let x = 0; const long = Math.min(1, f.body / 40); if (F.wfOwe) x -= 2.2 * F.wfOwe; if (F.wfLess) x -= F.wfLess * 1.6 * long;
+    if (!W || X.brokenNow(f)) return v + x; const n = k => Array.isArray(W[k]) ? W[k][0] + Math.floor(W[k][1] * f.lvl) : W[k];
+    if (f.wolf && f.claim > 0 && W.kind !== 'jarna' && W.kind !== 'nine') x += Math.min(f.claim, f.body) * .9;                                                                        // what it will pay
+    if (W.kind === 'raven' && f.down === F.round) x += 7 + 1.1 * Math.min(f.claim || 0, f.body);
+    if (W.kind === 'soldier') x -= f.wolf ? (f.clothes || 0) * 5 * long : 25 * long; if (W.kind === 'skin') { const w = F.ws && F.ws.wolf; if (w) x += 7 * long - (F.ws.claim > 8 ? 4 : 0); }
+    if (W.kind === 'nine') x += 9 * (f.gifts || 0); if (W.kind === 'evening' && f.wolf) x += 2.5 * (f.fit || 0); if (W.kind === 'bodvik' && f.wolf) x += (n('sleep') - f.sleep) * 1.0; if (W.kind === 'jarna') x += 9 * f.kin.length;
+    return v + x; }; }
+// ==== WOLFSKIN B end ====
 
 plan = withRelease(plan);
 const BOTS = {
@@ -495,3 +530,5 @@ if (require.main === module) { const args = process.argv.slice(2), mode = args[0
       console.log(`${pad('', 20)} enemy rounds: threat ${pct(T.threat / Math.max(1, T.rounds)).trim()}, set-up ${pct(T.setup / Math.max(1, T.rounds)).trim()}, dead ${pct(T.dead / Math.max(1, T.rounds)).trim()}; longest run of dead rounds ${T.run}; most dead rounds: ${Object.entries(by).filter(e => e[1].dead).sort((a, b) => b[1].dead / b[1].rounds - a[1].dead / a[1].rounds).slice(0, 5).map(([k, t]) => `${k} ${pct(t.dead / t.rounds).trim()}`).join(', ') || 'none'}`); } }
   console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`); }
 Object.assign(module.exports, { ASKS3B });   // EXPANSION 3B (added line): whether the bot knows what the enemies of The Unburied ask
+Object.assign(module.exports, { WOLFBOT });   // WOLFSKIN (added line)
+Object.assign(module.exports, { WFBOT });   // WOLFSKIN B (added line)

@@ -81,6 +81,12 @@ ripe('r4_blade', 'r4_ostrand', 8,
   { name: 'The Unground Blade', school: 'common', type: 'attack', cost: 1, text: 'Deal {a5}.', fx: [['hit', 5]], up: { text: 'Deal {a8}.', fx: [['hit', 8]] }, flavour: 'Good steel, somebody said, and sold it to you quickly.' },
   { name: 'Ostrand', school: 'common', type: 'attack', cost: 1, art: 'strike', text: 'Deal {a13}. If the enemy shows an attack this round, gain {g6} Guard.', fx: [['hit', 13], ['if', 'foeAttacks', [['guard', 6]], []]], up: { text: 'Deal {a17}. If the enemy shows an attack this round, gain {g8} Guard.', fx: [['hit', 17], ['if', 'foeAttacks', [['guard', 8]], []]] }, flavour: 'Eight blows to find the edge. It was there the whole time.' });
 
+// ==== WOLFSKIN B begin: one that changes with the rounds, and goes on changing when it is finished ====
+ripe('wf_halfadog', 'wf_rauka', 7,
+  { name: 'A Dog, or Something Like One', school: 'common', type: 'companion', cost: 1, conditional: true, text: 'In rounds 1, 3, 5, and so on: deal {c6}. In the rounds between them: gain {c6} Guard.', fx: [['if', 'oddRound', [['hit', 6]], [['guard', 6]]]], up: { text: 'In rounds 1, 3, 5, and so on: deal {c9}. In the rounds between them: gain {c9} Guard.', fx: [['if', 'oddRound', [['hit', 9]], [['guard', 9]]]] }, flavour: 'It eats out of your hand, and looks at the hand.' },
+  { name: 'Rauka', school: 'common', type: 'companion', cost: 1, art: 'wf_halfadog', conditional: true, text: 'Deal {c10}. In rounds 2, 4, 6, and so on, gain {c12} Guard as well.', fx: [['hit', 10], ['if', '!oddRound', [['guard', 12]]]], up: { text: 'Deal {c14}. In rounds 2, 4, 6, and so on, gain {c16} Guard as well.', fx: [['hit', 14], ['if', '!oddRound', [['guard', 16]]]] }, flavour: 'It is still not a dog. It has stopped pretending.' });
+// ==== WOLFSKIN B end ====
+
 const api = { scripts, VOICES, CARDS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Expansion4f = api;
 })(typeof self !== 'undefined' ? self : this);

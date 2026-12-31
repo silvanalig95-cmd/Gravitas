@@ -1492,6 +1492,9 @@ const DOUBTS = [
 // ==== EXPANSION 4B begin ====
 { const X4 = typeof require === 'function' ? require('./expansion-4b.js') : root.Expansion4b; if (X4) { X4.cards({ c, ENGINE }); if (X4.repairs) X4.repairs({ c, CARDS, ORDER }); } }   // 60 cards and the repair of fourteen older ones (design/cards/expansion-4b.js)
 // ==== EXPANSION 4B end ====
+// ==== WOLFSKIN begin ====
+{ const WS = typeof require === 'function' ? require('./wolfskin.js') : root.Wolfskin; if (WS) WS.cards({ c, school, KEYWORDS, CARDS, ORDER, ORIGINS, ENGINE }); }   // The Wolfskin (design/cards/wolfskin.js): 48 cards with two sides, and The Wolfcoat
+// ==== WOLFSKIN end ====
 const api = { KEYWORDS, WORDING, RATES, SCHOOLS, CARDS, ORDER, MYTHIC_RULES, REMOVED, ALIASES, ORIGINS, REWARDS, PROCESS, DOUBTS };
 api.EXP1 = x.all;   // expansion 1: for each new card, what it meets and what it is for
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Cards = api;

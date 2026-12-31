@@ -199,5 +199,12 @@ Object.assign(GLOSSARY, {
   cursed: { name: 'Cursed', icon: 'curse', colour: 'violet', text: 'A cursed piece of gear cannot be taken off, sold, or replaced once you wear it. No other gear goes into its slot. Every shrine frees you of it for 12 coin: you lose the piece, and the slot is empty again.' },
 });
 // ---- EXPANSION 3B end ----
+// ==== WOLFSKIN begin (design/cards/wolfskin.js): the two words of The Wolfskin ====
+Object.assign(GLOSSARY, {
+  change: { name: 'Change', icon: 'change', colour: 'wolf', text: 'You take your other form, human or wolf. Every Wolfskin card in your hand and in your piles turns to its other side. As a wolf, each of your attacks deals 3 more damage, and your cards give only half as much Guard, rounded up. You begin every fight as a human.',
+    foe: 'The enemy takes its other form. As a wolf, each of its attacks deals 3 more damage.' },
+  claim: { name: 'Claim', icon: 'claim', colour: 'wolf', text: 'The Claim of the skin on you, a number. It rises by 1 at the end of each round you end as a wolf. When you become a human again, you lose that much Health and the Claim falls to 0. When the fight ends, you lose that much Health as well, but you always keep at least 1.' },
+});
+// ==== WOLFSKIN end ====
 if (typeof module !== 'undefined' && module.exports) module.exports = { GLOSSARY }; else root.GravitasGlossary = { GLOSSARY };
 })(typeof self !== 'undefined' ? self : this);

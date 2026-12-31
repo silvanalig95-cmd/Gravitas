@@ -658,6 +658,9 @@ hires('sighting-stone', { label: 'A coin from under the hill', text: 'You get Th
 // ==== EXPANSION 4c begin ====
 { const X4 = typeof require === 'function' ? require('./x4c.js') : root.X4cData; if (X4) { add(GEAR, 'Gear', X4.GEAR); add(FOLLOWERS, 'Follower', X4.FOLLOWERS); add(CARDS, 'Card', X4.CARDS.map(card)); } }   // The Drowned Shore: ten pieces of gear and three followers
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN B begin ====
+{ const W = typeof require === 'function' ? require('./wolfskin-b.js') : root.WolfskinB; if (W) { add(GEAR, 'Gear', W.GEAR); add(FOLLOWERS, 'Follower', W.FOLLOWERS); add(TRAITS, 'Trait', W.TRAITS); add(CARDS, 'Card', W.CARDS); } }   // The Wolfskin: 9 pieces of gear, 3 followers, 6 traits, 4 cards
+// ==== WOLFSKIN B end ====
 const api = { GEAR, FOLLOWERS, TRAITS, CARDS, SERVICES, PLACE_SERVICES, PRICES };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GameSheet = api;
 })(typeof self !== 'undefined' ? self : this);

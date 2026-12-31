@@ -1,0 +1,86 @@
+[
+ {
+  "at": "foes/wf-inside/line",
+  "text": "The only difference, he says, is that a true wolf’s hair grows outward, and his grows inward.",
+  "original": "the only difference which existed between himself and a natural wolf, was that in a true wolf the hair grew outward, whilst in him it struck inward.",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "foes/wf-soldier/line",
+  "text": "We came among some tombs. I looked back, and saw him strip and lay his clothes by the side of the road.",
+  "original": "coming among some monuments. … Presently I looked back after him, and saw him strip and lay his clothes by the side of the road.",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "foes/wf-evening/line",
+  "text": "He could give good counsel in all things. But every day, as evening drew on, he became sullen, and few could come to speak with him.",
+  "original": "good counsel he could give in all things, for he was very wise. But everyday as evening drew on he became sullen, so that few could come to speak with him.",
+  "source": "saga-egil",
+  "instead": true
+ },
+ {
+  "at": "foes/wf-jarna/line",
+  "text": "At midnight, as they sat in the stocks, a she-wolf came out of the wood. She was old, and both great and evil to look at.",
+  "original": "at midnight, as they sat in the stocks, there came on them a she-wolf from out the wood; old she was, and both great and evil of aspect;",
+  "source": "1152",
+  "instead": true
+ },
+ {
+  "at": "gear/wf-pine-torch/line",
+  "text": "Bears may be kept off with fire.",
+  "original": "Bears may be kept off with fire;",
+  "source": "1150",
+  "instead": true
+ },
+ {
+  "at": "events/wf-two-asleep/line",
+  "text": "They find a certain house, and two men with great gold rings asleep in it. Wolf-skins were hanging up over them.",
+  "original": "they find a certain house, and two men with great gold rings asleep therein … wolf-skins were hanging up over them in the house;",
+  "source": "1152",
+  "instead": true
+ },
+ {
+  "at": "events/wf-stone-clothes/line",
+  "text": "At last I went to take up his clothes, and found them turned into stone.",
+  "original": "at last going to take up his clothes, I found them turned into stone.",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "events/wf-the-lake/line",
+  "text": "He hung his clothes on a tree and plunged into the water, and was transformed into a wolf.",
+  "original": "He then hung his clothes on a tree and plunged into the water, whereupon he was transformed into a wolf.",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "events/wf-the-castle-wall/line",
+  "text": "At this spot thousands gather, on a fixed occasion, and try their agility in jumping.",
+  "original": "At this spot congregate thousands, on a fixed occasion, and try their agility in jumping.",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "events/wf-lasse/line",
+  "text": "“If I were sure that you were my own Lasse,” she says to the wolf, “I would give you a bit of meat.”",
+  "original": "“If I were sure that thou wert my own Lasse, I would give thee a bit of meat.”",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "strangers/STRANGERS/wf-torn-apron/line",
+  "text": "“If anything comes to you, only strike at it with your apron.” Then he came back, holding the torn piece of the apron in his mouth.",
+  "original": "“If anything comes to thee, only strike at it with thine apron.” … holding in his mouth the rent portion of his wife’s apron,",
+  "source": "5324",
+  "instead": true
+ },
+ {
+  "at": "cards/wf_past/flavour",
+  "text": "By day he was a beast, and by night a man.",
+  "original": "for by day he was a beast, and by night a man.",
+  "source": "5324",
+  "instead": true
+ }
+]

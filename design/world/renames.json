@@ -588,6 +588,12 @@
   { "kind": "thing", "old": "Ravensey", "new": "keep", "sound": "plain", "reason": "a drowned village (expansion 4c)" },
   { "kind": "person", "old": "Arnvid", "new": "keep", "sound": "north", "reason": "a pilot (expansion 4c)" },
   { "kind": "thing", "old": "the Widow’s Dowry", "new": "keep", "sound": "plain", "reason": "a ship (expansion 4c)" },
-  { "kind": "thing", "old": "Dahoune", "new": "keep", "sound": "plain", "reason": "a key with a name of its own (expansion 4c)" }
+  { "kind": "thing", "old": "Dahoune", "new": "keep", "sound": "plain", "reason": "a key with a name of its own (expansion 4c)" },
+  { "kind": "person", "old": "Hrodir", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: a landowner of the coast" },
+  { "kind": "person", "old": "Bodvik", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: a lord’s man of the north" },
+  { "kind": "person", "old": "Jarna", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: a king’s mother, some say" },
+  { "kind": "person", "old": "Thurvek", "new": "keep", "sound": "old", "reason": "new with the Wolfskin: dead, and known for his girdle" },
+  { "kind": "person", "old": "Ulf", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: it is an ordinary name, and means wolf" },
+  { "kind": "thing", "old": "Rauka", "new": "keep", "sound": "north", "reason": "new with the Wolfskin: a wolf that eats out of your hand" }
  ]
 }

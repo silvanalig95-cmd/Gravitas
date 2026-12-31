@@ -125,6 +125,8 @@ const DAYS = [
 { const X3 = typeof module !== 'undefined' && module.exports ? require('./x3k.js') : root.X3KData; if (X3) DAYS.push(...X3.DAYS); }
 // ==== EXPANSION 4D (added line): more, from data/x4d.js. Runs begun before them never meet them (`since`) ====
 { const X4 = typeof module !== 'undefined' && module.exports ? require('./x4d.js') : root.X4DData; if (X4) DAYS.push(...X4.DAYS); }
+// ==== WOLFSKIN B (added line): more, from data/wolfskin-b.js. Runs begun before them never meet them (`since`) ====
+{ const W = typeof module !== 'undefined' && module.exports ? require('./wolfskin-b.js') : root.WolfskinB; if (W) DAYS.push(...W.DAYS); }
 const api = { WEEK, LUCK, DAYS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.DayData = api;
 })(typeof self !== 'undefined' ? self : this);

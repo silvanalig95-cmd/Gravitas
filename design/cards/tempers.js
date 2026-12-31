@@ -38,13 +38,13 @@ t('r-pravel', 'order', 'favour', ['e_closeranks hiredspear', 'guard e_allatonce'
 t('r-ingeld', 'order', 'gear', ['guard strike', 'brace s_bythehead', 'shieldarm strike']);
 t('r-faucane', 'order', 'tale', ['parry lunge', 'brace inandout', 'guard e_getinside']);                       // "The bout is yours. My compliments."
 t('r-basilene', 'order', 'rest', ['guard strike', 'brace e_rod', 'e_prayer strike']);
-t('h-madoss', 'order', 'favour', ['e_closeranks e_latch', 'brace e_bite', 'e_hackles e_cudgel']);
+t('h-madoss', 'order', 'favour', ['e_closeranks e_latch', 'brace e_bite', 'e_hackles wf_rundown']);   /* WOLFSKIN B: wf_rundown */
 // ---- they bolt ----
 t('cutpurses', 'bolts', 'lead', ['e_lift strike', 'e_snatch e_shiv']);
 t('beggars', 'bolts', 'lead', ['e_snatch e_swarm', 'e_rifle s_smallhands']);
 t('knifeman', 'bolts', 'lead', ['nick e_shiv', 'gash e_shiv']);
 t('footpad', 'bolts', 'lead', ['e_shiv e_snatch', 's_cutandrun e_shiv']);
-t('deserter', 'bolts', 'lead', ['strike e_snatch', 's_flail e_snatch']);
+t('deserter', 'bolts', 'lead', ['wf_eatsit e_snatch', 's_flail e_snatch']);   /* WOLFSKIN B: wf_eatsit */
 t('levy', 'bolts', 'favour', ['e_swarm e_cudgel']);                                                           // a field to cut
 t('poacher', 'bolts', 'lead', ['e_snapshot e_strew', 'o_quickshot e_strew']);
 t('the-pack', 'bolts', 'rest', ['e_swarm e_bite', 's_scent e_punish']);
@@ -89,4 +89,7 @@ require('./expansion-3b.js').tempers({ t });
 // ==== EXPANSION 4c begin ====
 require('./expansion-4c.js').tempers(t);   // The Drowned Shore: the two that can break
 // ==== EXPANSION 4c end ====
+// ==== WOLFSKIN B begin ====
+require('./wolfskin-foes.js').tempers({ t });   // The Wolfskin: the two that can break
+// ==== WOLFSKIN B end ====
 module.exports = { tempers: T, BREAKS, TEMPERS: ['coward', 'order', 'bolts', 'bargains', 'stand'], SPARES: ['lead', 'favour', 'gear', 'tale', 'rest'] };

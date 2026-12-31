@@ -120,6 +120,11 @@ HUE['s-loft'] = 'loft';   // the Fencing Loft
 // The Stone Rite: the school's mark (standing stones), a Rite (a trilithon), Ripe (a fruit), Released (a burst) and an Ally (a paw)
 Object.assign(ICONS, { 's-rite': F('M6.1 15L5.2 6.4C5 3.6 6.3 1.4 8 1.4S11 3.6 10.8 6.4L9.9 15Z', 'M1.2 15L1.9 10.2H4.1L4.8 15Z', 'M11.2 15L11.9 10.2H14.1L14.8 15Z'), rite: F('M1.2 2.2H14.8V5.4H1.2Z', 'M2.6 6.4H6.2L6.6 14.8H2.2Z', 'M9.8 6.4H13.4L13.8 14.8H9.4Z'), ripe: F('M8 5.2C11.3 5.2 13.6 7.3 13.6 10.1S11.3 15 8 15 2.4 12.9 2.4 10.1 4.7 5.2 8 5.2Z', 'M8.3 4.6C8.3 2.7 9.5 1.3 11.8 1 11.8 3 10.6 4.4 8.3 4.6Z'), release: F('M5.9 8a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z', 'M7.2 .8H8.8V4.4H7.2Z', 'M7.2 11.6H8.8V15.2H7.2Z', 'M.8 7.2H4.4V8.8H.8Z', 'M11.6 7.2H15.2V8.8H11.6Z', 'M2.3 3.4L3.4 2.3 5.9 4.8 4.8 5.9Z', 'M12.6 2.3L13.7 3.4 11.2 5.9 10.1 4.8Z', 'M4.8 10.1L5.9 11.2 3.4 13.7 2.3 12.6Z', 'M11.2 10.1L13.7 12.6 12.6 13.7 10.1 11.2Z'), ally: F('M8 8.3C10.3 8.3 12.2 10.4 12.2 12.5 12.2 14.1 11 14.9 9.6 14.5 8.6 14.2 7.4 14.2 6.4 14.5 5 14.9 3.8 14.1 3.8 12.5 3.8 10.4 5.7 8.3 8 8.3Z', 'M1.5 7.3a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z', 'M4.3 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z', 'M8.5 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z', 'M11.5 7.3a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z') });
 Object.assign(HUE, { 's-rite': 'rite', rite: 'rite', ripe: 'gold', release: 'rite', ally: 'sage' });
+// ==== WOLFSKIN begin: the school's mark (a hide pegged out), Change (a disc of two halves; the same mark on a card says that it has another side) and the Claim (three claw marks) ====
+Object.assign(ICONS, { 's-wolf': F('M6 .9L8 2.2 10 .9 10.9 3.5 14.7 2.7 15.1 4.9 11.8 6.9V9.9L15.2 12.2 14 14 10.6 12.4 9 13.2 8.7 15.7H7.3L7 13.2 5.4 12.4 2 14 .8 12.2 4.2 9.9V6.9L.9 4.9 1.3 2.700 5.1 3.5Z'), change: F('M8 1.1a6.9 6.9 0 1 0 0 13.8 6.9 6.9 0 0 0 0-13.8ZM8 3a5 5 0 0 1 0 10Z'),
+  claim: F('M2 1.4C4.8 5 5.4 9.700 4.100 14.500 2.300 10.700 1.500 6 2 1.400Z', 'M7 1C10 5 10.700 10 9.200 15.300 7.200 11 6.400 6 7 1Z', 'M12 1.400C14.800 5 15.400 9.700 14.100 14.500 12.300 10.700 11.500 6 12 1.400Z') });
+Object.assign(HUE, { 's-wolf': 'wolf', change: 'wolf', claim: 'wolf' });
+// ==== WOLFSKIN end ====
 // Kit.icon('guard') · Kit.icon('burden', 'sym-steel'): in another colour of the palette
 const icon = (n, cls) => `<svg class="ic k-${n}${HUE[n] && !/\bsym-/.test(cls || '') ? ' sym-' + HUE[n] : ''}${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.none}</svg>`;
 
@@ -226,19 +231,23 @@ function byName(w, foe) { const F = X(); if (!F) return null; if (NAMES_OF !== F
 // The cards a card makes or prepares, each with what becomes of it: [{ id, side, label }]. Read from what the card does, not from its words;
 // a card its words name in bold is added, so that a card named is always a card shown.
 function makes(K, id, foe) { const F = X(), out = [], seen = {}, add = (cid, side, label) => { if (!cid || cid === id || seen[cid] || !F.CARDS[cid]) return; seen[cid] = 1; out.push({ id: cid, side, label }); };
+  if (K.other) { add(K.other, null, K.side === 'wolf' ? 'Its human side' : 'Its wolf side'); if (out[0]) out[0].turned = true; }   // WOLFSKIN (added line): a card with two sides shows the other one
   if (K.wind) add(K.wind, 'foe', 'Prepared. The enemy plays this card next round.');
   (function go(l) { for (const e of l || []) { if (!Array.isArray(e)) continue;
       if (e[0] === 'burden') add(e[1], null, e[2] ? 'Added to your deck for the rest of the run.' : 'Added to your discard pile for this fight.'); else if (e[0] === 'addCard') add(e[1], 'foe', 'Added to the enemy’s deck.');
       else if (e[0] === 'if' || e[0] === 'chance') { go(e[2]); go(e[3]); } } })([].concat(K.fx || [], K.unplayed || [], K.thrown || [], K.onDraw || []));
   ((foe && K.foeText) || K.text || '').replace(/\*\*(.+?)\*\*/g, (_, w) => { if (!gloss(w)) { const cid = byName(w, foe); if (cid) add(cid, F.CARDS[cid].enemy ? 'foe' : null, 'Named on this card.'); } return ''; });
   return out; }
+// WOLFSKIN (added line): the numbers of the other side are the ones it would have in the form that shows it
+const otherForm = (S, id) => { const F = S && S.fight; if (!F || !F.ws || F.done) return S; return Object.assign({}, S, { fight: Object.assign({}, F, { ws: Object.assign({}, F.ws, { wolf: X().CARDS[id].side === 'wolf' }) }) }); };
 // what stands beside a card: its bold words explained, the cards it makes shown. spec: { id, up, side } or, for a card that is no card of the game, { words, side }.
 function helpParts(spec) { const F = X(), foe = spec.side === 'foe', S = CFG.state(); let words = spec.words || [], cards = [];
   if (spec.id && F && F.CARDS[spec.id]) { const I = info({ id: spec.id, up: !!spec.up }, S, { side: spec.side }); words = I.words.slice(); const own = words.indexOf(I.K.type); if (own > 0) words.unshift(words.splice(own, 1)[0]); for (const w of spec.more || []) { const k = side(norm(w), foe); if (gloss(k) && !words.includes(k)) words.push(k); } cards = makes(I.K, spec.id, foe);
-    for (const k of cards) for (const w of info({ id: k.id }, S, { side: k.side || undefined }).words) if (!words.includes(w)) words.push(w); }   // and the words of the cards it makes
+    for (const k of cards) for (const w of info({ id: k.id }, S, { side: k.side || undefined }).words) if (!words.includes(w)) words.push(w);   // and the words of the cards it makes
+    if (I.K.other && !words.includes('change') && !(S && S.fight && !S.fight.done)) words.unshift('change'); }   // WOLFSKIN (added line): outside a fight no plate says what a change is
   return { words, cards, foe, S, ed: spec.ed && root.EditionLook ? root.EditionLook.words(spec.ed) : null }; }
 function helpHtml(spec) { const P = helpParts(spec); if (!P.words.length && !P.cards.length && !P.ed) return null;
-  const W = (P.ed ? `<div class="w ed"><b>${esc(P.ed.name)}</b>${esc(P.ed.text)}</div>` : '') + P.words.map(w => wordHtml(w, P.foe, true)).join(''), C = P.cards.map(k => `<figure><figcaption>${esc(k.label)}</figcaption>${card({ id: k.id }, P.S, { side: k.side || undefined, tips: false })}</figure>`).join('');
+  const W = (P.ed ? `<div class="w ed"><b>${esc(P.ed.name)}</b>${esc(P.ed.text)}</div>` : '') + P.words.map(w => wordHtml(w, P.foe, true)).join(''), C = P.cards.map(k => `<figure><figcaption>${esc(k.label)}</figcaption>${card(k.turned ? { id: k.id, up: !!spec.up } : { id: k.id }, k.turned ? otherForm(P.S, k.id) : P.S, { side: k.side || undefined, tips: false }) /* WOLFSKIN: the other side of a card that turns */}</figure>`).join('');
   return `${W ? `<div class="words">${W}</div>` : ''}${C ? `<div class="cards${P.cards.length > 1 ? ' many' : ''}">${C}</div>` : ''}`; }
 // a card shown whole, with its words explained beside it: what opens from a card's name plate (Kit.mini)
 function cardTip(spec) { const F = X(); if (!F) return null; let id = spec.card, up = !!spec.up; if (/\+$/.test(id)) { id = id.slice(0, -1); up = true; }
@@ -356,7 +365,9 @@ function numberTip(x, S, who, c, whole, plain) { const F = X(), fight = S && S.f
     case 'spares': add('The enemy never breaks or dies by its own price', p.n); break;
     case 'falter': add('The attack has faltered: half, rounded down', p.n); break;
     case 'broken': add('Broken: half', p.n); break;
+    case 'wf': add(p.name, p.n); break;   // WOLFSKIN B (added line)
     case 'midwife': add('Hex on the enemy (The Midwife of Skalm)', p.n); break; case 'guardMore': add('Raised for this fight', p.n); break; case 'floor': add('No attack deals less this round', p.n); break;   // EXPANSION 3C (added line)
+    case 'wolf': add(who === 'foe' ? 'The enemy is a wolf' : fight && fight.ws && fight.ws.skin === 'bear' ? 'You are a wolf (the bear’s skin)' : fight && fight.ws && fight.ws.skin === 'raven' ? 'You are a wolf (the raven’s skin)' : 'You are a wolf', p.n); break; case 'wolfhalf': add('In wolf form: half, rounded up', p.n); break;   // WOLFSKIN (added line)
     default: add('Something else', p.n); }
   const v = whole ? x.value : Math.max(0, x.value - (x.grown || 0)), raw = rows.reduce((t, r, i) => t + (i ? +String(r[1]).replace('\u2212', '-') : +r[1]), 0); if (raw < 0) rows.push(['It is never less than 0', '']);
   if (x.grows && !whole) notes.push('This number grows. “Now” at the foot of the card shows what it comes to.');
@@ -805,6 +816,11 @@ Object.assign(COUNTED, { unspent: n => `${n} Effort you have not spent`, mirror:
   rendered: n => some(n, 'Burden') + ' the enemy has taken', sold: n => some(n, 'sale') + ' to this enemy', sworn: n => some(n, 'card') + ' counted: Oath cards in your deck and Litany cards played', tallyAll: n => some(n, 'card') + ' you played in this fight', bestAttr: n => `Your highest attribute ${n}`,
   paidThird: n => `${some(n, 'time')} 3 coin paid`, theirOdd: n => some(n, 'card') + ' of the enemy this round that is no attack and no Guard card', laidDown: n => some(n, 'Burden') + ' set aside' });
 // ==== EXPANSION 3C end ====
+// ==== WOLFSKIN begin: what the numbers of The Wolfskin count, and the mark of a card with two sides ====
+Object.assign(COUNTED, { claim: n => `The Claim stands at ${n}`, claimNow: n => `${n} Health the Claim took from you this round`, claimAll: n => `${n} Health the Claim has taken from you in this fight`, turnedNow: n => some(n, 'card') + ' turned over in your hand this round', changes: n => `You have changed ${some(n, 'time')} in this fight`,
+  changesNow: n => `You have changed ${some(n, 'time')} this round`, humanRounds: n => some(n, 'round') + ' of this fight ended as a human', wolfRounds: n => some(n, 'round') + ' of this fight ended as a wolf', foeClaim: n => `The enemy’s Claim stands at ${n}` });
+const twoMark = (K, t) => { const O = K.other && X() && X().CARDS[K.other]; return O ? `<span class="c-two${K.side === 'wolf' ? ' wolf' : ''}"${t({ h: 'A card with two sides', i: 'change', k: K.side === 'wolf' ? 'This is its wolf side' : 'This is its human side', t: `The other side is ${O.name}. This card turns over when you change form.` })}>${icon('change')}</span>` : ''; };
+// ==== WOLFSKIN end ====
 // How far the painting runs on under the words, and which part of it stands above them, by the lines of the text: a long text leaves the painting little room of its own, so there it runs further and is moved up (kit.css, .c-art)
 const reach = n => { const t = Math.max(0, Math.min(1, (n - 3.5) / 3.5)); return `--un:${Math.round(96 + 36 * t)}px;--up:${Math.round(28 + 72 * t)}%`; };
 // An Ally shows who it is: its painting is moved up until the figure stands above the words (kit.css, .fig), its head never above the edge of the card
@@ -812,7 +828,7 @@ const shown = (K, fin) => K.type === 'ally' && fin && fin.box ? `;--ft:${fin.box
 // EDITIONS (ui/editions.js): the rare look of this one card, or null. A Burden has none.
 const edOf = (c, K, S, o) => root.EditionLook && root.Editions && K.type !== 'burden' ? root.Editions.of(c, S, o.side) : null;
 function card(ref, S, o) { o = o || {}; stone(); crispSoon(); const I = info(ref, S, o), K = I.K, ed = edOf(I.c, K, S, o), EL = ed ? root.EditionLook.layers(ed, K) : null, tips = o.tips !== false, t = s => tips ? tip(s) : '', foe = o.side === 'foe', W = cardWords(I, { tips });
-  const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + (K.pic || I.c.id) : null, fin = of ? final(of) : null;
+  const rc = I.tier == null ? 'rn' : 'r' + I.tier, src = o.art !== undefined ? o.art : K.art == null ? null : CFG.art('card', K.art), name = String(K.name), nl = name.length, of = o.art === undefined && I.c.id ? 'card/' + (K.pic || (K.side === 'wolf' && K.other && !final('card/' + I.c.id) && final('card/' + K.other) ? K.other : I.c.id)) /* WOLFSKIN: until a wolf side is painted, the painting of its human side stands there */ : null, fin = of ? final(of) : null;
   const plate = (x, cls) => x ? [].concat(x).map((h, i) => `<span class="tag ${cls}${h.cls ? ' ' + h.cls : ''}"${i ? ` style="margin-top:${cls ? -i * 22 : i * 22}px"` : ''}>${h.html != null ? h.html : h}</span>`).join('') : '';
   const more = (o.traits || []).map(w => typeof w === 'string' ? w : w.word).filter(Boolean), spec = I.bare ? (I.words.length ? { words: I.words, side: o.side } : null) : Object.assign({ id: I.c.id }, I.c.up ? { up: true } : null, ed ? { ed } : null, foe ? { side: 'foe' } : null, more.length ? { more } : null);
   const nowLine = I.now.length ? `<div class="c-now"><span class="lab"${t('now')}>Now</span>${I.now.map(n => `<b class="n${!n.mark ? '' : (n.mark === '+') === !foe ? ' up' : ' dn'}"${n.tip ? t(n.tip) : ''}>${n.price ? icon('body') : I.now.length > 1 && NUMBER_IC[n.k] ? icon(NUMBER_IC[n.k]) : ''}${n.n}</b>`).join('<i>and</i>')}</div>` : '';
@@ -820,7 +836,7 @@ function card(ref, S, o) { o = o || {}; stone(); crispSoon(); const I = info(ref
     <div class="c-in"><div class="c-art"><div class="c-win${src || fin ? '' : ' noart'}"${ed ? ` data-ed="${ed}"` : ''}>${src || fin ? pix(src, 96, 96, 2.125, '', '', of) : ''}${EL ? EL.over.replace('%P', () => src || fin ? pix(src, 96, 96, 2.125, '', '', of) : '') : ''}</div></div>
     <div class="c-panel"><div class="c-bar"><div class="c-name${nl > 19 ? ' xlong' : nl > 14 ? ' long' : ''}"><span>${esc(name).replace(/\+$/, '<em>+</em>')}</span></div></div>
       <div class="c-box">${I.traits.length ? `<div class="c-traits">${I.traits.map(w => typeof w === 'string' ? `<span${gloss(w) ? t(foe ? 'foe:' + norm(w) : norm(w)) : ''}>${esc(w)}</span>` : `<span${w.tip ? t(w.tip) : ''}>${esc(w.label)}</span>`).join(' · ')}</div>` : ''}<div class="c-text">${W.html}</div>${nowLine}</div>
-      <div class="c-type">${schoolMark(K, t)}<span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span></div></div></div>
+      <div class="c-type">${schoolMark(K, t)}<span class="ty"${gloss(KIND_WORD[K.type]) ? t(KIND_WORD[K.type]) : ''}>${I.T[0]}</span>${twoMark(K, t)}</div></div></div>
     ${I.tier == null ? '' : EL ? EL.stones(I.tier) : setting(I.tier)}<i class="c-frame">${EL ? EL.frame(I.tier) : FRAME}</i>${I.tier === 4 && !EL ? CORNERS : ''}${EL ? EL.rim : ''}<div class="c-cost ${I.cost.cls}"><b${I.cost.tip ? t(I.cost.tip) : ''}>${I.cost.n == null ? '–' : I.cost.n}</b></div><div class="c-tico">${icon(I.T[1])}</div>
   </div></div>`; }
 // a card face down, at any size; with n it is a pile: empty at 0, stacked from 2

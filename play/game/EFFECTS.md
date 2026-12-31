@@ -517,3 +517,87 @@ Counts: `netted`, `folk`, `breathGone`, `tookCoin`, `guardOver` (how much more G
 
 Gear reads these keys of `kit`: `flood` and `ebb` (your attacks in even and in odd rounds), `dry` (so much Guard stays when a round begins), `tines` (each hit of an attack that hits more than once), `trap` (Guard for each card left in your hand), `leak` (Health lost for each card left in your hand), `gate` (every third round: so much Effort, and 2 cards).
 <!-- EXPANSION 4c end -->
+
+<!-- WOLFSKIN begin -->
+## The Wolfskin
+
+The cards and The Wolfcoat are in `design/cards/wolfskin.js`, what he says in `design/cards/wolfskin-voices.js`. The rules live in one block of `fight.js` headed `WOLFSKIN`. `wolfskin.test.js` plays both sides of every card in both forms; with `--forms`, `--cards` and `--decks` it repeats the playtest.
+
+**The rule.** A fight begins in human form. **Change**: you take the other form, and every Wolfskin card in your hand and piles turns to its other side. In wolf form each of your attacks deals `RULES.wolfHit` more, and the Guard your cards give is halved, rounded up. At the end of each round you end as a wolf the **Claim** rises by `RULES.wolfClaim`. When you become a human again, and when the fight ends, you lose Health equal to the Claim (at the end of a fight 1 Health always stays), and it falls to 0. Whoever has a two-sided card in the deck may change once a round for `RULES.wolfPlate` Effort. Cards of other schools do not turn.
+
+**Two entries for one card.** `<id>` is the human side and the only one a deck, a reward, or a shop ever holds; `<id>-wolf` is the wolf side (`side: 'wolf'`, `token: true`). Each names the other in `other`. In a fight the `id` of the card in your hand is the side that is up. When the fight ends every card has its human side up. `Fight.humanId(id)` gives the human side of either.
+
+| State | Is |
+|---|---|
+| `fight.ws` | `{ wolf, claim, changes, taken, humanRounds, wolfRounds, begin, ease, half, all, skin, when, aside, plate }`. `taken`: the Health the Claim took in this fight. `ease`, `half`, `all`: what the next taking is spared. `skin`: `bear`, `raven` or `old`. `when`: promises for "when you next become a wolf". `aside`: cards that come back then |
+| `fight.foe.wolf`, `fight.foe.claim` | The same for an enemy, see below |
+
+| Field of a card | Does |
+|---|---|
+| `turns: fx` | Happens each time the card turns over in your hand |
+| `lasts: { changed: fx }` | Happens each time you change |
+| `lasts: { tenth: most, from }` | Counts 1 at the end of each round you end as a human. When you become a wolf it gives 1 Effort and 1 card for each, and leaves play |
+
+| Effect | Does |
+|---|---|
+| `['change']` `['change', 'free']` `['change', 'keep']` | You change. `free`: the Claim takes nothing and falls to 0. `keep`: it takes nothing and stays |
+| `['stay']` | You cannot change for the rest of this round |
+| `['claim', n]` `['claim', 'none']` `['doubleClaim']` | The Claim rises by n (falls, below 0), falls to 0, doubles |
+| `['begins', n]` | The Claim begins n higher when you next become a wolf |
+| `['restClaim']` | It does not rise at the end of this round |
+| `['ease', n]` `['easeHalf']` `['easeAll', n]` | The next time the Claim takes Health: n less, half, none, and the enemy loses n for each |
+| `['payNow']` | The Claim takes its Health now, and you stay a wolf |
+| `['when', q, fx]` | A promise. `wolf`: when you next become a wolf. `wolfNow`: if you become one later this round. `round`: if you change later this round |
+| `['atEnd', q, fx, first]` | At the end of the round, if q holds; `first`: before the enemy's cards take effect |
+| `['homeAtEnd']` | You become a human before the enemy's cards take effect |
+| `['back']` | The card comes back into the hand if you change later this round |
+| `['layBy', n, less]` | You choose up to n cards. They come back when you become a wolf and cost `less` less in that round |
+| `['turnOne', less]` | You choose a two-sided card of the hand. It turns over until it is played or the round ends |
+| `['lessSelf', n]` `['lessTurned']` `['cheapChange', n]` | This card, each card that turned over this round, the plate: costs less this round |
+| `['bothNext']` `['backHuman']` | The next two-sided card this round also does what its other side does; comes back human side up |
+| `['sate', n, per]` `['sateHex', n, base]` `['shedClaim', base, per, most]` | The Claim falls, and the enemy loses `per` for each, gains Hex, or you draw |
+| `['skin', k]` | What you wear: `bear`, `raven`, `old` |
+| `['power', k, n]` | `wsFull` Guard is not halved. `wsGrown` 1 more damage for each Claim, n at most. `wsTrade` the enemy loses n for each Health the Claim takes. `wsRises` it loses n each time the Claim rises. `wsFree` the Claim takes nothing when the fight ends. `wsScab` Guard for Health lost on your turn. `wsNumb` Blood raises the Claim instead |
+
+**Questions:** `wolf`, `human`, `changedNow` (this round), `freshChange` (this is the first card since you changed), `neverChanged`, `claimLow` (2 or less), `wolfStruck` and `manGuarded` (this round), `stoodFast`, `tookLastGuard`, `otherSkin`, `foeWolf`.
+**Counters:** `claim`, `claimNow` and `claimAll` (Health it took this round, this fight), `turnedNow`, `changes`, `changesNow`, `humanRounds`, `wolfRounds`, `wsOthers`, `foeClaim`.
+
+**An enemy that changes.** `['change']` in the `fx` of an enemy's card turns the enemy itself: `foe.wolf` is set, each of its attacks deals `RULES.wolfHit` more (its cards show it), and its `foe.claim` rises by 1 each round. When it changes back it loses that much Health, but never its last. `['change', 'free']` lets it off. `foeWolf` and `foeClaim` let a card or a condition of its plan ask for it.
+
+**For the page:** `Fight.formOf(S)` gives everything the plate says, or `null`. `Fight.change(S)` uses the plate, `Fight.changeWhy(S)` says why it cannot be used, `Fight.changeCost(S)` what it costs. `Fight.previewChange(S, uid)` plays the change (without a uid: by the plate) on a copy and says what the Claim would take. `Fight.preview(S).claim` is what it takes at the end of this round. Events: `change` `{ who, wolf, claim }`, `claim` `{ n, claim }`, `turnover` `{ uid, both }`, and `lose` with `why: 'claim'`.
+<!-- WOLFSKIN end -->
+
+<!-- WOLFSKIN B begin -->
+## The Wolfskin, part 2
+
+What stands around the school: ten enemies (`design/cards/wolfskin-foes.js`), nine pieces of gear, three followers, traits, events, two strangers, a keeper, a town's day (`data/wolfskin-b.js`), an Ordeal (`data/stories/it-is-easy-to-put-on.js`), and a share for the Gauntlet (`data/x4e.js`, `data/x4f.js`, `design/cards/expansion-4f.js`). The rules of a fight live in one block of `fight.js` headed `WOLFSKIN B`, those of the map in one of `run.js`. `wolfskin-b.test.js` tries them.
+
+**An enemy with two forms.** `FOES[id].shape = { beast, man, hit, claim, start, from, free }`: what its forms are called, what the other form adds to each of its attacks, by how much its Claim rises each round, the Claim it begins with, `from: 'beast'` where it begins in that form, `free` where the Claim takes nothing. `foe.wolf` is true while it is in its other form, whatever that is (a raven, a bear). `Fight.foeForm(S)` gives what the plate at its name says. Every number may be `[at level 0, more a level]`. Its second painting is `enemy/<id>-wolf`, or `enemy/<id>-man` where it begins as the animal; until it is painted the first one stays (`foeArt` in `ui/fight-view.js`, the list in `art/studio/data/make-assets.js`).
+
+**What each of them asks.** `FOES[id].wf = { kind, .. }`. The law on the screen (`law`) is filled with the same numbers.
+
+| Kind | Who | Numbers |
+|---|---|---|
+| `inside` | The Man With the Hair Inside | `owes`: what each attack card of yours that hits the wolf adds to its Claim |
+| `twin` | Two Snakes and a Leaf | `heal`: what the weaker snake gets back at the end of a round. `foe.pair`: the Health of the two |
+| `paw` | The Hunter With the Paw in His Bag | `more`, `less`: for his attacks, by whether you played more attack cards than others or are a wolf. `foe.looked` turns it round |
+| `raven` | The Raven of Sable Lea | `need`: the Health you must lose in a round so that it comes down in the next |
+| `soldier` | The Soldier of the Tomb Road | `pieces` of clothes, taken by cards that are no attacks, `each`: what a piece taken this round adds to his attacks |
+| `skin` | A Skin With Nobody in It | `tight`: by how much your Claim rises while you wear it. It is `bodiless` for everybody who does not |
+| `nine` | The Nine-Year Wolf | `again`: its Claim after it was fed. The third gift ends the fight |
+| `evening` | Hrodir the Evening-Wolf | `most`, `each`: how far the fit goes and what each step adds. `tired`, `open`: less from him and more to him afterwards |
+| `bodvik` | Bodvik, Who Sleeps Through It | `sleep`: what the man by the embers has left. `hide`: less from each hit on the bear. `back`: more from the bear when you go past it |
+| `jarna` | Jarna, Who Comes at Midnight | `every`: midnight comes every so many rounds. `need`: the Health she must lose in that round, or a brother is gone. `tongue`: what the honey costs her |
+
+**Cards they put into your hand** (`wf_meat`, `wf_past`, `wf_honey`): `['meat']` gives a card away and makes the enemy a human, `['past']` lets the attacks of the round take sleep and not Health, `['honey']` leaves you without Guard until the round ends.
+
+**Effects of enemy cards.** `['skinOff']` makes you a human. `['likeYou']` gives the enemy the form you are in. `['clot']` ends its Bleed. `['snare', n]`: the second attack card you play in the next round costs you n Health. `['clothesBack', n]`, `['beam']` (the brothers give nothing in the next round), `['fitOn', n]`.
+
+**Effects of cards of yours.** `['oweNext', n]` you lose n Health at the start of the next round. `['foeMoreNext', n]` each enemy attack of the next round deals n more. `['edgeLess', n]` your attacks deal n less in the next round. `['wear']` you are a wolf now, and may change by the plate. `['raise']` a card that is set aside comes back. `['giveUpOne', fx]` you give a card, and then this happens.
+
+**Questions:** `oddRound`, `bledLately`, `hasFood`, `anySpent`. For the plan of an enemy (`card?name:card`): `wolf`, `tired`, `sits`, `looked`, `bare`, `alone`. **Counters:** `snakes`, `otherCards`, `setAside`.
+
+**Terms of a fight,** for gear, traits and stretches: `wfHide` the first Claim that would take Health takes none, and the Guard of this piece ends. `wfCap` the Claim never rises above it. `wfSpear` more damage against a beast. `wfTorch` a beast begins with Fear. `wfCoat` attacks in odd rounds, Guard in even ones. `wfEvening` 1 less until round 3, n more from round 4. `wfRage` n more at half Health or less. `wfThird` you are a wolf in every third round. `wfSave` once, n Health in place of 0, and a wolf until the end (`fight.wfSaved`). `wfTides` attacks of both sides in odd rounds, Guard of both sides in even ones. `wfLate` what a blow would take is taken a round later (`Fight.wfOwed(S)`).
+
+**On the map.** A follower's `wish.nights`: so many nights in camp, betrayed by a paid bed. A trait's `shut` (kinds of place that sell you nothing), `townHeal`, `lets` (Health for an enemy that got away or was let go). Gear with `saves.max`: what it costs after a fight in which it kept you alive. `school: 'wolf'` in an event's `need.card` and in `remove`.
+<!-- WOLFSKIN B end -->

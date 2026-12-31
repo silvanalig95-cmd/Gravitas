@@ -550,6 +550,12 @@ require('./expansion-3c.js').voices({ FOES, HEROES });   // The Old Things: the 
 // ==== EXPANSION 3C end ====
 // ---- The Unburied (design/cards/expansion-3b.js): the lines of its eight enemies and of The Relic-Carver, from a file of their own ----
 require('./expansion-3b.js').voices({ FOES, HEROES });
+// ==== WOLFSKIN begin ====
+HEROES.wolfcoat = require('./wolfskin-voices.js').FIVE;   // The Wolfcoat (design/cards/wolfskin.js)
+// ==== WOLFSKIN end ====
+// ==== WOLFSKIN B begin ====
+require('./wolfskin-foes.js').voices({ FOES });   // The Wolfskin: what its ten enemies say in a fight
+// ==== WOLFSKIN B end ====
 
 // ==== EXPANSION 4c begin ====
 require('./expansion-4c.js').voices({ FOES });   // The Drowned Shore: the lines of its ten enemies
