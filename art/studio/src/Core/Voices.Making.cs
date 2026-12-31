@@ -137,7 +137,7 @@ public sealed partial class Voices
 
     private int AddClips(Speaker s, bool first)
     {
-        int top = Math.Max(HaveOf(s.Id).Clips.Keys.LastOrDefault(), line.Where(j => j.Id == s.Id && j.Mark == null).Select(j => j.Take).DefaultIfEmpty().Max()), n = Math.Max(0, Math.Min(ClipsAtATime, MostTakes - top));
+        int top = Math.Max(Math.Max(HaveOf(s.Id).Clips.Keys.LastOrDefault(), (int)HaveOf(s.Id).Records.Num("last", 0)), line.Where(j => j.Id == s.Id && j.Mark == null).Select(j => j.Take).DefaultIfEmpty().Max()), n = Math.Max(0, Math.Min(ClipsAtATime, MostTakes - top));
         double seconds = WordsIn(WordsOf(s).Sample) * .4 + .5;
         line.InsertRange(first ? line.FindLastIndex(j => j.PromptId != null) + 1 : line.Count, Enumerable.Range(1, n).Select(i => new Job { Id = s.Id, Mark = null, Take = top + i, Seconds = seconds }));
         errors.Remove(s.Id);

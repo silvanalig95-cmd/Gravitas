@@ -304,10 +304,12 @@ voices do what the directions say, so listen to these before you make anything e
 **Then the voices.** **Make the missing voices** makes four clips for everybody who has none. The program chooses one of
 the four by measure: nothing cut off, nothing distorted, an even pace, no hiss in the pauses, and a pitch near that of the
 other three. That is no judgement of whether the voice suits the painting, so listen: open a group and press **Hear the new
-voices**. K uses the clip you hear, N goes to the next of the four. If none of them is right, change the description and
-press **Save and make four clips**. Every line of a speaker is made from the clip that is chosen, so choose before you make the
-lines. If you choose another clip later, the lines of that speaker count as missing; the game keeps the old ones until the
-new ones are made and kept.
+voices**. K sets the clip you hear as the default voice, N goes to the next of the four, D deletes the clip. On the page of a
+speaker the **Default voice** stands by itself: every line is made in it. **Confirm** settles the one the program picked,
+**Set as default** takes another clip instead, and **Delete** removes a clip you do not like for good. If none of them is
+right, change the description and press **Save and make four clips**. Set the default before you make the lines: if you set
+another one later, the lines of that speaker count as missing, and the game keeps the old ones until the new ones are made
+and kept.
 
 **Then the lines.** **Make the missing ones** makes them for one speaker or one group, and **Make the missing lines** for all.
 It can run over a night: whatever is made stays made, and if the program or the computer stops, a line at the top says how
