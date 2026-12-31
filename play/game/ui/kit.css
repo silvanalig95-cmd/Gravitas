@@ -218,8 +218,8 @@ ul.fx .fx-i .ic { width: .95em; height: .95em; vertical-align: -.13em; } ul.fx .
 .fF:is(.r3, .r4) .c-in::after { content: ''; position: absolute; inset: 2px; z-index: 2; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--r) 60%, #000); }
 .fF.r4 .c-in::after { inset: 1px; box-shadow: none; border: 2px solid; border-image: linear-gradient(160deg, var(--m1), var(--m2) 34%, var(--m3) 66%, var(--m4)) 1; }
 /* ---------- what a card can look like ---------- */
-.cw { border-radius: 2px; } .cw.playable { box-shadow: 0 0 0 1px var(--edge), 0 0 0 2.5px var(--rim, #75808e), 0 0 0 3.5px var(--edge); }
-/* A card whose condition holds right now is lit: a bright warm frame round its own, brighter than "can be played", and apart from it (a lit card
+.cw { border-radius: 2px; }   /* what can be played needs no mark: what cannot is dimmed */
+/* A card whose condition holds right now is lit: a bright warm frame round its own (a lit card
    that cannot be paid for is lit and dimmed). The frame is a firm rule with a close light, a layer of its own that only changes its opacity, so nothing is painted again while it breathes. */
 .cw.lit::before { content: ''; position: absolute; inset: -4px; z-index: 6; border-radius: 4px; border: 3px solid #f59c2f; box-shadow: 0 0 0 1px var(--edge), inset 0 0 0 1px var(--edge), 0 0 11px 2px rgba(255, 128, 24, .6); pointer-events: none; animation: kit-lit 2.6s ease-in-out infinite alternate; }
 @keyframes kit-lit { from { opacity: .74; } to { opacity: 1; } }

@@ -3,7 +3,7 @@
 const RIME = n => `The Rime of the Ancient Mariner by Samuel Taylor Coleridge, 1798, Project Gutenberg 151, part the ${n}`;
 const DRINK = { say: 'Drink the salt water', does: ['You heal [10] Health', 'Your Ordeal ends: “The bird stays”'], fx: [['heal', 10]], to: 'end:stays' };
 module.exports = {
-  id: 'the-white-bird', kind: 'opening', later: 'inner', hero: ['deserter', 'penitent', 'huntsman'], title: 'The white bird', asks: 'You shot a white bird for no reason. Now you carry it around your neck.', art: 'ordeal-the-white-bird',
+  id: 'the-white-bird', kind: 'opening', later: 'inner', hero: ['deserter', 'penitent', 'huntsman'], title: 'The white bird', asks: 'You shot a white bird for no reason. Now you carry it around your neck.', art: 'ordeal-the-white-bird|fog-on-the-moor',
   cast: {
     water: { place: 'crossing', days: [3, 5] },
     hermit: { place: 'shrine', days: [2, 5], from: 'water' },

@@ -3,7 +3,7 @@
 const LAY = 'French Mediaeval Romances from the Lays of Marie de France, translated by Eugene Mason, 1911, Project Gutenberg 11417, “The Lay of the Were-Wolf”';
 const WOLF = { does: ['Your Ordeal ends: “You stayed a wolf”'], to: 'end:wolf' };
 module.exports = {
-  id: 'your-coat-is-gone', kind: 'opening', later: 'inner', hero: ['huntsman', 'boundswalker'], title: 'Your clothes are gone', asks: 'You turn into a wolf. Without your clothes you can never turn back. Find them.', art: 'ordeal-your-coat-is-gone',
+  id: 'your-coat-is-gone', kind: 'opening', later: 'inner', hero: ['huntsman', 'boundswalker'], title: 'Your clothes are gone', asks: 'You turn into a wolf. Without your clothes you can never turn back. Find them.', art: 'ordeal-your-coat-is-gone|something-follows-the-blood',
   cast: {
     chapel: { place: 'shrine', days: [2, 4] },
     court: { place: 'city', days: [3, 6], from: 'chapel' },

@@ -478,7 +478,7 @@ function start(el, opts) {
   // sentences, the choices under one another, and then what came of the choice, in the same panel. A choice of cards or gear that follows lies on the map beside it.
   // Only a won fight with its spoils, and a lord's end, still take a sheet of their own. In the Gauntlet there is no panel: there it is a sheet as before.
   const beside = M => !!M && !!S.map && onMap() && !(S.map.busy && S.map.busy.lord && !M.gate) && (M.kind === 'event' || (M.kind === 'result' && !(M.how && R.choices(S).length) && R.choices(S).length < 2));
-  let aside = () => '';   // what else may stand in that panel while no sheet of the rules is open: the Ordeal (ui/ordeal-view.js)
+  let aside = Object.assign(() => '', { large: () => false });   // what else may stand in that panel while no sheet of the rules is open: the Ordeal (ui/ordeal-view.js)
   function modal() { const M = S.modal; if (!M) return ''; const by = beside(M);
     if (M.kind === 'doors') { const ds = R.doorsOf(S), shut = !ds.some(d => !R.doorLack(S, d)), n = ds.length;
       return sheet('doors', `<div class="dhead"><div class="t-label">${esc(M.title)}</div><h3>${n === 3 ? 'Three doors' : n === 1 ? 'A door' : plural(n, 'door')}</h3><p class="text">${shut ? (n > 1 ? 'You cannot open any of these doors. You walk on.' : 'You cannot open this door. You walk on.') : n > 1 ? `You open 1 door, and what is behind it happens at once. The other ${n === 2 ? 'door stays' : `${n - 1} doors stay`} shut.` : 'If you open the door, what is behind it happens at once.'}${M.reveal ? (n > 1 ? ' You know what is behind each door.' : ' You know what is behind this door.') : ''}</p></div>
@@ -659,7 +659,7 @@ function start(el, opts) {
     // a sheet lies over whatever screen there is: the map, or, for a character with no map under it, an empty room (.rv-board)
     const map = onMap(), top = () => ui.fault ? faultSheet() : ui.sheet === 'deck' && S ? deckSheet() : ui.sheet === 'character' && S ? characterSheet() : ui.sheet === 'camp' && onMap() ? campSheet() : workSheets[ui.sheet] && onMap() ? workSheets[ui.sheet]() : ui.sheet === 'menu' ? menuSheet() : ui.sheet === 'works' ? worksSheet() : '';
     // On the map these screens are clear: the map shows through, with the strip of the character over it, or a sheet and the whole panel.
-    if (map) { const mode = planMode(); showMap(); layPlan(mode, f.z); const M = !ui.moving && !mode ? S.modal ? modal() : aside() : ''; const by = M && (!S.modal || beside(S.modal)); rv.className = 'rv onmap' + (M ? by ? ' beside' : ' sheeted' : ''); let plan = ''; if (by) { const w = root.innerWidth <= 1280 ? 360 : 400; rv.style.setProperty('--bw', w + 'px'); rv.style.setProperty('--bz', 1 / f.z); rv.style.setProperty('--bs', w / f.z + 'px'); } if (mode) { const P = planRows(mode); plan = planList(mode, P) + planItem(P.on, mode); }
+    if (map) { const mode = planMode(); showMap(); layPlan(mode, f.z); const M = !ui.moving && !mode ? S.modal ? modal() : aside() : ''; const by = M && (S.modal ? beside(S.modal) : !aside.large()); rv.className = 'rv onmap' + (M ? by ? ' beside' : ' sheeted' : ''); let plan = ''; if (by) { const w = root.innerWidth <= 1280 ? 360 : 400; rv.style.setProperty('--bw', w + 'px'); rv.style.setProperty('--bz', 1 / f.z); rv.style.setProperty('--bs', w / f.z + 'px'); } if (mode) { const P = planRows(mode); plan = planList(mode, P) + planItem(P.on, mode); }
       rv.innerHTML = (mode ? plan : by ? `${strip()}<div class="rv-main">${M}</div>` : M ? `<div class="rv-main">${M}</div>${side()}` : strip()) + top(); K.paint(rv); sideFit(rv); return; }
     dropMap(); const main = ui.wait ? '<div class="rv-wait"><h1>GRAVITAS</h1><p>The map is being unrolled.</p></div>' : !S ? title() : S.over ? over() : '<div class="rv-board"></div>';
     rv.className = 'rv' + (!S || ui.wait ? ' bare' : ''); rv.innerHTML = `<div class="rv-main">${main}${S && !S.over && !ui.wait ? modal() : ''}</div>${S && !ui.wait ? side() : ''}${top()}`; K.paint(rv); sideFit(rv); }
@@ -1041,7 +1041,7 @@ function start(el, opts) {
   // ==== EXPANSION 3V end ====
   // ==== THE ORDEAL begin (ui/ordeal-view.js): the plate under your character on the map, the panel at the right, and the flags. Laid over strip(), marks(), act(), settle(), and the panel's own aside() ====
   if (root.OrdealView && R.ordealNow) { const OV = root.OrdealView.make({ R, S: () => S, K, esc, ui, sheet, evArt, told, pickRow }), here = () => !!(S && S.map && onMap());
-    aside = () => here() ? OV.panel() : '';
+    aside = Object.assign(() => here() ? OV.panel() : '', { large: OV.large });
     { const settle0 = settle; settle = () => { if (S && S.map && !S.over && !(S.fight && !S.fight.done)) { if (!S.map.ordeal && R.ordealOn && !S.gauntlet) R.ordealOn(S, { recent: root.OrdealView.recent(), late: true }); if (S.modal || S.pending) { OV.read(); ui.od = null; } else OV.look(); if (R.ordealIds) root.OrdealView.keep(S.seed, R.ordealIds(S)); } settle0(); }; }
     { const strip0 = strip; strip = () => { const h = strip0(), p = here() && !ui.moving ? OV.plate() : ''; return p ? h.replace('<div class="rv-strip">', () => `<div class="rv-strip">${p}`) : h; }; }
     { const marks0 = marks; marks = () => { const l = marks0(); return here() && !planMode() ? OV.marks(l) : l; }; }

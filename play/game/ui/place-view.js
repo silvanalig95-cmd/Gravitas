@@ -42,7 +42,7 @@ function make(env) { const { R, esc, ui } = env, S = () => env.S(), ic = (n, c) 
   // A picture is flavour here: it never takes a column of its own. A person's stands whole in the corner at the top right, above the first offer, and
   // nothing lies over it or under it; the place's runs out behind its name. `of`: the painting's name, `W` its width on the screen; what is seen of it is cut by the box around it.
   const soft = (cls, of, key, W, H) => of ? `<div class="pl-soft ${cls}" aria-hidden="true"><div style="width:${W}px;height:${H}px">${K.pix('', W, H, 1, '', '', of, key)}</div></div>` : '';
-  const face = html => { const c = html && parse(html).querySelector('[data-of]'), of = c && c.dataset.of; return !of || of === '-' ? '' : /^(site|place)\//.test(of) ? soft('at wide', of, c.dataset.look, 236, 161) : soft('at', of, c.dataset.look, 140, 194); };   // the whole painting, never a part of it blown up
+  const face = html => { const c = html && parse(html).querySelector('[data-of]'), of = c && c.dataset.of; return !of || of === '-' ? '' : /^(site|place)\//.test(of) ? soft('at wide', of, c.dataset.look, 222, 152) : soft('at', of, c.dataset.look, 134, 186); };   // the whole painting, never a part of it blown up
   const head = (sign, title, who, lines) => `<div class="pl-hd">${signOf(sign, 104)}<div><h3>${title}</h3>${who ? `<div class="pl-who">${who}</div>` : ''}${lines || ''}</div></div>`;
   const panel = (cls, top, body, pic) => { const f = face(pic); return `<div class="pl-open ${cls}${f ? ' pic' : ''}"><div class="pl-main">${f}${top}<div class="pl-of">${body}</div>${MORE}</div></div>`; };
   // the town itself: what is told in it (its picture stands behind its name, at the head of the list)

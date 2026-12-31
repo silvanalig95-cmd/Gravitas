@@ -23,7 +23,7 @@
     woodcut: { name: 'Woodcut', suits: either(of('tempo', 'heavy'), says(/\b(book|page|letter|law|judge|gallows|hanged|saw|axe)\b/i)) },
     oil: { name: 'Oil sheen', suits: either(of('curse', 'loft'), says(/\b(oil|mirror|glass|eye|witch|dream)/i), K => K.tier === 4) },
     full: { name: 'Full painting', suits: () => true },
-    drowned: { name: 'Drowned', suits: either(of('rite'), says(/\b(drown|water|sea\b|river|tide|marsh|bog\b|rain|ice\b|fish|salt)/i)) },
+    beryl: { name: 'Beryl', suits: either(of('rite'), says(/\b(stone|gem|jewel|crystal|ring\b|crown|eye|sea\b|water|river|ice\b|frost)/i)) },
     negative: { name: 'Negative print', suits: either(of('fear', 'curse'), says(/\b(dread|dead|death|grave|bone|skull|shadow|dark)/i)) },
     dust: { name: 'Gold dust', suits: either(of('counter', 'loft', 'company'), says(/\b(dust|sand\b|stars?\b|treasure)/i), K => K.tier >= 2) },
     shattered: { name: 'Shattered', suits: either(of('heavy', 'nerve'), says(/\b(break|breaks|broken|shatter|crack|split|glass|smash|crush)/i)) } };
@@ -39,7 +39,8 @@
   // F.blow (fight.js): the card you played when the enemy died. Bleeding and the like at the end of a round, a tool, or a companion's card leave none.
   function blow(S, F, c) { const b = F && F.done === 'slain' && F.blow, w = `${S.seed}/blow/${F && F.foe && F.foe.id}/${S.stats && S.stats.fights}`, p = c && c.ordeal && c.ordeal.last ? RULES.last : c && c.kind === 'boss' ? RULES.lord : 0; if (!b || b.ed || !p || dice(w) >= p) return null;
     const k = S.me.deck.find(x => x.id === b.id && !!x.up === !!b.up && may(x)); if (!k) return null; k.ed = choose(cards()[k.id], w); return k; }
-  function of_(c, S, side) { if (!c) return null; if (c.ed) return LIST[c.ed] ? c.ed : null; const f = side === 'foe' && S && S.fight && S.fight.foe; if (!f || !f.ed || !LIST[f.ed]) return null;
+  const WAS = { drowned: 'beryl' };   // the name an edition had in older saves
+  function of_(c, S, side) { if (!c) return null; if (c.ed) return LIST[c.ed] ? c.ed : WAS[c.ed] || null; const f = side === 'foe' && S && S.fight && S.fight.foe; if (!f || !f.ed || !LIST[f.ed]) return null;
     const D = ((root.Fight || {}).FOES || {})[f.id]; return D && D.signature === c.id ? f.ed : null; }
   root.Editions = { RULES, LIST, IDS, dress, foe, blow, own, may, of: of_, choose, dice };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.Editions;
