@@ -3,7 +3,7 @@
 > **Settled on 29 December 2026.** The designer ruled: the decline of the world is not understood, it comes in many forms, and there is no single cause and no answer. This book replaces the first draft and its three premises. Nothing in it is offered as a choice any more. What is still open stands in `lore-in-cards.md` (names) and in the last section (the world’s own name).
 
 - This is a reference for whoever writes cards, events, errands, and picture prompts. The player meets it one line at a time and never reads it as text.
-- Words in “quotation marks” stand in the game today. Words in *italics* are terms of this book that the game does not use yet. A number in brackets is a site or a land of the map.
+- Words in “quotation marks” stand in the game today. Words in *italics* are terms of this book that the game does not use yet. The great book of lore, with the history, the persons, and the hooks, is in [lore/](lore/README.md); where the two differ, that book is right. Distances stand there too.
 - **The world has no name yet.** This book says *the land*. No line, card, or errand uses a name, so the chosen one only has to be set in the first line of section 1 and on the map.
 - The map and the game are the evidence, listed in `concordance.md`. Persons and past events without quotation marks were invented for this book. They are fixed now, because cards refer to them.
 - To look something up: section 4 for a realm (who rules, what is going wrong, what they say is the cause, names to use), section 2 for a kind of land, `NAMES.md` for every name that is taken, `lore-in-cards.md` for the lines that went into the cards.
@@ -44,15 +44,15 @@ It does not stop at the coast. The crews from over the water say it is the same 
 
 | Realm | Its own trouble | Worst in (Deadly on the map today) |
 |---|---|---|
-| Sevar | Everything is for sale, and the king has no heir he can bear. | the Sedge Levels (8), where the fen gains a field a year; Dry Common (53), where the wells failed |
-| The League | Fever in the port, and three kings who cannot pay what they owe. | Marvane Hundred (19) |
-| Varsk | The winter, and a wall whose men are walking away. | the Redward March (70) |
-| Aldricmark | The burnt waste in the middle comes south, and the king is a boy who wants a war. | Salt Causeway (56), Cinder Barrows (74) |
-| Hendreth | The silver is gone, no priest may bury, and the unburied walk. | the Fallow Furlongs (28) |
-| The See | The faith has gone sour: pardons for sale, witchfinders paid by the head, a heresy, and saints who get up. | the Fallow Hills (4) |
-| The Barrow Realm | The dead keep house, and nothing new is made. | Frost Hollows (0), the Bracken Lows (2), Hild’s Ice (61) |
+| Sevar | Everything is for sale, and the king has no heir he can bear. | the Sedge Levels, where the fen gains a field a year; Dry Common, where the wells failed |
+| The League | Fever in the port, and three kings who cannot pay what they owe. | Marvane Hundred |
+| Varsk | The winter, and a wall whose men are walking away. | the Redward March |
+| Aldricmark | The burnt waste in the middle comes south, and the king is a boy who wants a war. | Salt Causeway, Cinder Barrows |
+| Hendreth | The silver is gone, no priest may bury, and the unburied walk. | the Fallow Furlongs |
+| The See | The faith has gone sour: pardons for sale, witchfinders paid by the head, a heresy, and saints who get up. | the Fallow Hills |
+| The Barrow Realm | The dead keep house, and nothing new is made. | Frost Hollows, the Bracken Lows, Hild’s Ice |
 | The Reaver Coast | The host is coming apart: each captain takes his own land. | none; it is a danger to its neighbours |
-| Nobody’s lands | Nobody mends a road, mans a tower, or buries anyone. | the three fallen halls, the ice, Cinder Causeway (67), Ironwall (71), the Widow Teeth (73) |
+| Nobody’s lands | Nobody mends a road, mans a tower, or buries anyone. | the three fallen halls, the ice, Cinder Causeway, Ironwall, the Widow Teeth |
 
 The hard lands lie in every part of the map. The far north is one hard corner among several.
 
@@ -60,18 +60,18 @@ The hard lands lie in every part of the map. The far north is one hard corner am
 
 | Kind | What goes wrong there | For instance |
 |---|---|---|
-| Market town | Prices, clipped coin, a gate shut to strangers, and a hired champion to see them off. | Dorvel (1192), Marvane (1879) |
-| Garrison | The pay stopped. The men who stayed have weapons and no reason to be civil. | Marrowall (524), Redward (287), Ironwall (1815) |
+| Market town | Prices, clipped coin, a gate shut to strangers, and a hired champion to see them off. | Dorvel, Marvane |
+| Garrison | The pay stopped. The men who stayed have weapons and no reason to be civil. | Marrowall, Redward, Ironwall |
 | Pilgrim road | More pilgrims every year, more robbers, shrines that sell, and now and then a saint who gets up. | Saint Velian’s two roads, the Way of Ashes (land 39) |
-| Heath | Farms given up. Whoever lives there now did not want to be found. | Dry Common (53), Fallow Moor (40) |
-| Old road | The mile-forts are empty. A toll is taken by whoever has a chain. | the Rust Street (35), Cinder Causeway (67) |
-| Fallen hall | The roof is in, and the watch was never stood down. | High Hall (1278), Slatehall (1238), the Briar Hall (777) |
-| Battlefield | Nobody was buried, or not enough of them. Scavengers by day. | the Fallow Furlongs (28), Sable Lea (25), Hoar Field (63) |
-| Mine | The seam ran out or the water came in, and the digging goes on. Something taps. | Cragseam (1384), the Iron Adit (1319), Stormsump (606) |
-| Catacomb | Six hundred years of the faithful on shelves, and not all of them at rest. | Stag Undercroft (266), Frostgate Vaults (59) |
-| Ferry | The fare is no longer coin, and the water gives things back. | Yew Sound (land 9), the Sedge Levels (8) |
-| Ice road | There is more ice each year, and it is the only road. Things cross it behind you. | the Arn Ice (81), the Winter Road (68) |
-| Standing stones | People have begun to go there at night, and to count them. | the Scar Stones (1580), the Slate Circle (762) |
+| Heath | Farms given up. Whoever lives there now did not want to be found. | Dry Common, Fallow Moor |
+| Old road | The mile-forts are empty. A toll is taken by whoever has a chain. | the Rust Street, Cinder Causeway |
+| Fallen hall | The roof is in, and the watch was never stood down. | High Hall, Slatehall, the Briar Hall |
+| Battlefield | Nobody was buried, or not enough of them. Scavengers by day. | the Fallow Furlongs, Sable Lea, Hoar Field |
+| Mine | The seam ran out or the water came in, and the digging goes on. Something taps. | Cragseam, the Iron Adit, Stormsump |
+| Catacomb | Six hundred years of the faithful on shelves, and not all of them at rest. | Stag Undercroft, Frostgate Vaults |
+| Ferry | The fare is no longer coin, and the water gives things back. | Yew Sound (land 9), the Sedge Levels |
+| Ice road | There is more ice each year, and it is the only road. Things cross it behind you. | the Arn Ice, the Winter Road |
+| Standing stones | People have begun to go there at night, and to count them. | the Scar Stones, the Slate Circle |
 
 The kinds of the catalogue follow the same pattern: a keep with “pay three months behind”, a toll bridge whose toll was sold, a plague village behind a cordon, a burnt land that four armies crossed.
 
@@ -109,7 +109,7 @@ None of these is true in the game, and none is false. A writer picks the one tha
 
 ## 4. The eight realms
 
-**The Kingdom of Sevar** · King Tavian II · Dorvel (1192) · the east, the largest
+**The Kingdom of Sevar** · King Tavian II · Dorvel · the east, the largest
 - *Rules:* fifty-eight and childless. Claims the high throne through King Ormund’s sister. His heir by law is his brother Tavrel, who raids his coast.
 - *Going wrong:* everything is for sale. He sold the tolls of the Rust Street to four men, and all four collect. Next year’s tolls pay last year’s soldiers. The wall at Marrowall has not been paid for three years. Courts sell warrants and pardons blank.
 - *They say the cause is:* the empty throne. In the towns they say the tax farmers. On the coast they say the king’s brother.
@@ -117,29 +117,29 @@ None of these is true in the game, and none is false. A writer picks the one tha
 - *Hates:* Varsk, then Tavrel, then Aldricmark.
 - *You meet:* pilgrim roads with a toll on each, tax farmers, bailiffs with bought warrants, and in the far north-east an unpaid wall.
 - *Pays for:* news from over the river, and money collected where his own men are not welcome.
-- *Names to use:* Abbess Tavra, his sister, at Saint Ysmere’s (1015). Hadren, the King’s Champion, at Bascor (1247). Flaven, one of the four tax farmers. Tesra the duellist and Ordgar the tourney knight, both of Ormbrook (483). Marrowall (524), the wall that takes a stone for each man it loses. Chalk Barrow (1678), where the King Under the Hill lends. Skalm (824), where nobody spins after dark. *Past:* Sable Lea, lost eleven years ago. The ford, won four years ago. The famine year, when Saint Ysmere’s sold its grain.
+- *Names to use:* Abbess Tavra, his sister, at Saint Ysmere’s. Hadren, the King’s Champion, at Bascor. Flaven, one of the four tax farmers. Tesra the duellist and Ordgar the tourney knight, both of Ormbrook. Marrowall, the wall that takes a stone for each man it loses. Chalk Barrow, where the King Under the Hill lends. Skalm, where nobody spins after dark. *Past:* Sable Lea, lost eleven years ago. The ford, won four years ago. The famine year, when Saint Ysmere’s sold its grain.
 
-**The League of Valosse** · the Council of Valosse · Valosse (1361) · the west coast
+**The League of Valosse** · the Council of Valosse · Valosse · the west coast
 - *Rules:* twelve aldermen. They lent to three kings in the war so that no one of them would win.
-- *Going wrong:* there is fever in Marvane (1879). The port is shut from the land side and open to ships, and the Council denies all of it for the sake of its credit. Three kings owe it and cannot pay, so its own paper buys less each season.
+- *Going wrong:* there is fever in Marvane. The port is shut from the land side and open to ships, and the Council denies all of it for the sake of its credit. Three kings owe it and cannot pay, so its own paper buys less each season.
 - *They say the cause is:* kings and their wars. In Marvane they say a ship from over the water.
 - *Wants:* the money, with interest, and no high king ever again. A high king can cancel debts.
 - *Hates:* the See, which claims a tithe on its trade and sends witchfinders down its roads.
 - *You meet:* old straight roads through forest, a chain across each, gates where they ask your business, and carters paid by the load.
 - *Pays for:* debts collected, letters carried fast, a look at other people’s account books.
-- *Names to use:* Jorent, first alderman, who keeps three kings’ letters. Melisent of Corsane (2128), paid in advance. Master Aubent, hired to say there is no plague. Sister Odelis of the Grey Sisters. The strong-room under the guildhall: twelve locks, an alderman to each, and Hendreth’s crown in it. “The Red Ledger”. *Past:* Sable Mead, six years ago, against the Bishop. The autumn it stopped lending.
+- *Names to use:* Jorent, first alderman, who keeps three kings’ letters. Melisent of Corsane, paid in advance. Master Aubent, hired to say there is no plague. Sister Odelis of the Grey Sisters. The strong-room under the guildhall: twelve locks, an alderman to each, and Hendreth’s crown in it. “The Red Ledger”. *Past:* Sable Mead, six years ago, against the Bishop. The autumn it stopped lending.
 
-**The Varsk March** · Countess Kelda · Ravorn (496) · the north
+**The Varsk March** · Countess Kelda · Ravorn · the north
 - *Rules:* a widow. The march was Sevar’s, and is still called after the river at Dorvel. Her husband would not strip the wall for Tavian’s war, and was killed for it.
-- *Going wrong:* the winter. Two of her three garrisons face the ice, and the snow lies a week longer each year. The men at Redward (287) are walking away. Wolves came in through Snow Gap (284) when the watch fires went out. A levy called for forty days is on “day two hundred”.
+- *Going wrong:* the winter. Two of her three garrisons face the ice, and the snow lies a week longer each year. The men at Redward are walking away. Wolves came in through Snow Gap when the watch fires went out. A levy called for forty days is on “day two hundred”.
 - *They say the cause is:* the cold, and Tavian, who weakened the wall.
 - *Wants:* her son back from Dorvel, where he is a hostage. Then bread for the wall.
 - *Hates:* Tavian. She also quarrels with the See, because an abbey of hers buries people for nothing.
 - *You meet:* garrisons short of men, sergeants, levies, deserters, and one battlefield that is still being buried.
 - *Pays for:* food taken north, deserters brought back unhurt, any word of the boy.
-- *Names to use:* Earl Hargund, her husband, sent home from Sable Lea without his head. Odrek, the boy, twelve. Abbess Thalis of Candle Abbey (683). Valgar, the Oath-Breaker. Brannok, sergeant at Stoneward (1102). Varnek, who left Stoneward with the gate money. Meldar (393), burned with its gates barred and built up again. Coldmuster (152). *Past:* Sable Lea, eleven years ago: the march stayed free and lost its earl.
+- *Names to use:* Earl Hargund, her husband, sent home from Sable Lea without his head. Odrek, the boy, twelve. Abbess Thalis of Candle Abbey. Valgar, the Oath-Breaker. Brannok, sergeant at Stoneward. Varnek, who left Stoneward with the gate money. Meldar, burned with its gates barred and built up again. Coldmuster. *Past:* Sable Lea, eleven years ago: the march stayed free and lost its earl.
 
-**The Realm of Aldricmark** · King Sigeric the Younger · Brackmouth (2228) · the south
+**The Realm of Aldricmark** · King Sigeric the Younger · Brackmouth · the south
 - *Rules:* a boy of fourteen, and his mother Wynflaed, who signs for him. The claim is by blood from Aldric, the first high king.
 - *Going wrong:* the waste. Four armies burned the middle of the land and nothing was sown again. Bands come down from it into the farmland, two hill garrisons live by robbing it, and reaver crews land on the coast and plough. The king wants his father’s war back.
 - *They say the cause is:* the empty throne, like Sevar, with the other king. Wynflaed says the war. The farmers say the ash.
@@ -147,9 +147,9 @@ None of these is true in the game, and none is false. A writer picks the one tha
 - *Hates:* Sevar, which killed the old king at the ford. Then the reavers.
 - *You meet:* good farmland and pilgrim roads. North of the capital, burnt country, lost soldiers, pit fighters, poachers.
 - *Pays for:* a watch on the coast, and anything that keeps the boy at home.
-- *Names to use:* Sigeric the Elder, killed at the ford because he would not wait for his horse. Wynflaed, who has sold the horses. Earl Waltheof, the Last Lord, at Iron Ring (2194) with nine men. Leofwine, the Drunk Knight. Edmer, verderer of Hazel Chase. Cragpale (1715), which she is giving up. Ashstow (1947). The Way of Ashes (land 39), the road to a shrine that burned. *Past:* the ford, four years ago. The four armies on Cinder Causeway. Saint Hild’s shrine in the Cinder Barrows, burned a hundred years ago.
+- *Names to use:* Sigeric the Elder, killed at the ford because he would not wait for his horse. Wynflaed, who has sold the horses. Earl Waltheof, the Last Lord, at Iron Ring with nine men. Leofwine, the Drunk Knight. Edmer, verderer of Hazel Chase. Cragpale, which she is giving up. Ashstow. The Way of Ashes (land 39), the road to a shrine that burned. *Past:* the ford, four years ago. The four armies on Cinder Causeway. Saint Hild’s shrine in the Cinder Barrows, burned a hundred years ago.
 
-**The Kingdom of Hendreth** · King Carveth the Silent · Orrangate (1660) · the middle and south-west
+**The Kingdom of Hendreth** · King Carveth the Silent · Orrangate · the middle and south-west
 - *Rules:* his silver ran out, so he marched on the Bishop’s mine, on Saint Orran’s day, when no blood may be shed. The Bishop put him and his whole realm out of the Church. He has vowed not to speak until he is forgiven. That was eight years ago.
 - *Going wrong:* the ground has given out and the Church has shut its doors. The mines are worked out or under water. No ordained priest may bury, marry, or forgive anybody here. The dead of the Fallow Furlongs lie where they fell, and they walk, a little further every month.
 - *They say the cause is:* the interdict. The miners say Saint Hild’s. The hedge-priests say the Church itself.
@@ -157,9 +157,9 @@ None of these is true in the game, and none is false. A writer picks the one tha
 - *Hates:* the See. It owes the League too much to hate it aloud.
 - *You meet:* two battlefields where nobody was buried, hedge-priests, flagellants, resurrection men, and miners digging for silver that is gone.
 - *Pays for:* priests brought in by night, coffins taken out by night, silver with no questions.
-- *Names to use:* Talek, the steward, who says what the king means. The Barefoot of Bittermill, who forgive one another with a rope’s end. Saint Orran and Saint Hild. Bittermill (1649), which keeps its dead in the tithe barn. Thornton (1463), where they stand in the mill race. Cragseam (1384). Raven Stair (2100), where priests are smuggled in. *Past:* the fall of Saint Hild’s abbey, nine years ago. The Fallow Furlongs, eight years ago.
+- *Names to use:* Talek, the steward, who says what the king means. The Barefoot of Bittermill, who forgive one another with a rope’s end. Saint Orran and Saint Hild. Bittermill, which keeps its dead in the tithe barn. Thornton, where they stand in the mill race. Cragseam. Raven Stair, where priests are smuggled in. *Past:* the fall of Saint Hild’s abbey, nine years ago. The Fallow Furlongs, eight years ago.
 
-**The See of Thessane** · Prince-Bishop Domran · Thessane (971) · west of the middle
+**The See of Thessane** · Prince-Bishop Domran · Thessane · west of the middle
 - *Rules:* the only bishop left with an army. Aldric gave the Church this land, and the Church made Aldric a saint.
 - *Going wrong:* the faith has gone sour. It sells burials and pardons to pay its soldiers. Its witchfinders are paid by the head and its prisoners dig silver. A heresy is sung in its churches to the old tunes. Three of its own saints have got up, and nobody at Thessane will discuss it.
 - *They say the cause is:* sin, and above all Hendreth’s. The heretics say there is no decline, only the rising.
@@ -167,54 +167,54 @@ None of these is true in the game, and none is false. A writer picks the one tha
 - *Hates:* the Barrow-King, then the League, then Hendreth.
 - *You meet:* pilgrims, relic-sellers, preachers, flagellants, Grey Sisters, and a mine worked by people who would not answer the Inquisition.
 - *Pays for:* relics, heretics, names.
-- *Names to use:* Oslac the Witchfinder, who hanged three at Kedrene (783) and charged for four. Canon Ulvan, who asks everything twice. Ceolwulf, the one knight of the Vigil who walked home. The Mute of the Iron Adit (1319). The Deacon, whose church at Kiteminster (943) lies over the border in Sevar. Hazel Priory (672), which counts Saint Velian’s fingers every feast. Slate Camp (1085). Flintpale (1375), paid in pardons. *Past:* Hoar Field, nineteen years ago. Cross Mead, six years ago.
+- *Names to use:* Oslac the Witchfinder, who hanged three at Kedrene and charged for four. Canon Ulvan, who asks everything twice. Ceolwulf, the one knight of the Vigil who walked home. The Mute of the Iron Adit. The Deacon, whose church at Kiteminster lies in the middle of Sevar, out of the Bishop’s reach. Hazel Priory, which counts Saint Velian’s fingers every feast. Slate Camp. Flintpale, paid in pardons. *Past:* Hoar Field, nineteen years ago. Cross Mead, six years ago.
 
-**The Barrow Realm** · the Barrow-King (on the map “the Barrow King”) · the Winter Minster (13) · the north-western peninsula
+**The Barrow Realm** · the Barrow-King (on the map “the Barrow King”) · the Winter Minster · the north-western peninsula
 - *Rules:* in life Earl Cenric, whose badge was the boar. He died in the famine winter, thirty-one years ago, and “was buried with his court”, walled in with his household. In the spring he sent out for the rent.
 - *Going wrong:* the dead keep house, and the dead make nothing new. The rent has not changed in thirty years, and neither has anything else. The living tenants leave or die, and the dead ones cannot plough.
 - *They say the cause is:* at his court, that nothing is wrong. At Hollowness, that the rest of the land is going the way theirs went.
 - *Wants:* rent, tribute, and to be called king by the other seven.
 - *Hates:* the See, which sent an army to put him down.
-- *You meet:* ice roads, two catacombs, a battlefield, and one living town, Hollowness (169), whose people pay him and are left alone.
+- *You meet:* ice roads, two catacombs, a battlefield, and one living town, Hollowness, whose people pay him and are left alone.
 - *Pays for:* living craftsmen, and runaway tenants. The silver is old and good.
-- *Names to use:* Eadgyth, the Grave-Bride, who came to marry his son. Saint Elvine, the Bone-Saint, at Stag Undercroft (266). The Ice Standard (235), the Vigil’s banner frozen upright on Hoar Field. Boarwatch (231). His son is not named: he had the door walled up, and nobody knows what became of him. *Past:* the famine winter. Hoar Field, where the Bishop’s army stayed.
+- *Names to use:* Eadgyth, the Grave-Bride, who came to marry his son. Saint Elvine, the Bone-Saint, at Stag Undercroft. The Ice Standard, the Vigil’s banner frozen upright on Hoar Field. Boarwatch. His son is not named: he had the door walled up, and nobody knows what became of him. *Past:* the famine winter. Hoar Field, where the Bishop’s army stayed.
 
-**The Reaver Coast** · Sea-king Tavrel · the Wych Chain (2084) · an island in the south-east, and one landing on the mainland
+**The Reaver Coast** · Sea-king Tavrel · the Wych Chain · an island in the south-east, and one landing on the mainland
 - *Rules:* Tavian’s younger brother. Their father left Tavian the kingdom and Tavrel a ship. He has more ships now, and crews from over the water.
 - *Going wrong:* the host is coming apart. He promised every crew land. Some captains have begun to take it without him: one ploughs in Saint Cuthred’s Mile, one has told his crew that the island is theirs, one sells people at Ormness. Eleven of his ships are frozen into the Arn.
 - *They say the cause is:* weak kings. The crews from over the water say nothing: they have seen it before.
 - *Wants:* to be named Tavian’s heir, which by law he already is.
 - *Hates:* Tavian. The rest is business.
-- *You meet:* forest, ferries, his toll at Fen Crossing (2009), reavers, and prisoners held for ransom.
+- *You meet:* forest, ferries, his toll at Fen Crossing, reavers, and prisoners held for ransom.
 - *Pays for:* ransoms carried, pilots, and news of the king’s health.
-- *Names to use:* Jarl Thrand, at the Frost Hearth (159), who expects to be paid for eleven ships. Ketil, who buys the prisoners nobody ransoms, at Ormness (2188). Ostrel (1919), the last town on Saint Edran’s road that is not his. Captains may take a name from the free list in `NAMES.md` (Thorgar, Sweyn, Sigrid). *Past:* the father’s will. The taking of Fen Crossing, where they hanged the toll-keeper and kept the toll.
+- *Names to use:* Jarl Thrand, at the Frost Hearth, who expects to be paid for eleven ships. Ketil, who buys the prisoners nobody ransoms, at Ormness. Ostrel, the last town on Saint Edran’s road that is not his. Captains may take a name from the free list in `NAMES.md` (Thorgar, Sweyn, Sigrid). *Past:* the father’s will. The taking of Fen Crossing, where they hanged the toll-keeper and kept the toll.
 
 ## 5. Lands that belong to nobody
 
-- **The middle hills.** Whoever takes them is claiming the throne, so nobody has. Four armies crossed them and burned what they passed. King Ormund had three houses: High Hall (1278), Slatehall (1238), and, off in the Briar Weald, the Briar Hall (777). At each a knight still guards the door: Hereward, Brihtnoth, Sighelm.
-- **Ironwall (1815).** Three kings hired the Free Company to hold it and none of them paid. The Company holds it until one does.
-- **The frozen north**, inside the ring of Varsk’s garrisons. It had farms once, and Frostgate Vaults (59) is where they buried their dead. Jarl Thrand’s ships are stuck in the river Arn, whose mouth has iced over.
-- **The Widow Teeth (land 73)** and the Scar Stones (1580), where a canon of Thessane keeps a ring of hooded followers.
-- **The southern islands.** Redham (2379) was founded by deserters from five armies. It has no lord.
+- **The middle hills.** Whoever takes them is claiming the throne, so nobody has. Four armies crossed them and burned what they passed. King Ormund had three houses: High Hall, Slatehall, and, off in the Briar Weald, the Briar Hall. At each a knight still guards the door: Hereward, Brihtnoth, Sighelm.
+- **Ironwall.** Three kings hired the Free Company to hold it and none of them paid. The Company holds it until one does.
+- **The frozen north**, inside the ring of Varsk’s garrisons. It had farms once, and Frostgate Vaults is where they buried their dead. Jarl Thrand’s ships are stuck in the river Arn, whose mouth has iced over.
+- **The Widow Teeth (land 73)** and the Scar Stones, where a canon of Thessane keeps a ring of hooded followers.
+- **The southern islands.** Redham was founded by deserters from five armies. It has no lord.
 
 ## 6. Faith and the dead
 
 **The Church** keeps “seven offices a day”, hears confession, sells pardons, and buries for the *soul-scot*: fourpence before the war, sixpence now. Since the war there is no head that all of it obeys.
-- *It sends out* the **Grey Sisters**, who nurse, the **witchfinders**, “paid by the head”, and the **Inquisition**, whose prisoners dig at the Iron Adit (1319). Its sworn knights, the **Vigil**, were lost at Hoar Field.
-- *It cannot stop* hedge-priests, flagellants, and the **New Words**, the heresy of the Deacon at Kiteminster (943), who sings “the old hymns, with new words”: the dead who walk are the ones who were promised to rise, so stop burying people.
+- *It sends out* the **Grey Sisters**, who nurse, the **witchfinders**, “paid by the head”, and the **Inquisition**, whose prisoners dig at the Iron Adit. Its sworn knights, the **Vigil**, were lost at Hoar Field.
+- *It cannot stop* hedge-priests, flagellants, and the **New Words**, the heresy of the Deacon at Kiteminster, who sings “the old hymns, with new words”: the dead who walk are the ones who were promised to rise, so stop burying people.
 
 | Saint | What is told | On the map |
 |---|---|---|
-| Orran | Brought the faith, on foot. No blood may be shed on his day. | Orrangate (1660) let him in. His road is the Way of Saint Orran (land 29). |
-| Hild | The miners’ saint. Went down with a lamp after a buried shift. | An altar at every adit. Her abbey stood over Cragseam (1384). Her shrine in Cinder Barrows (land 74) burned a hundred years ago. |
+| Orran | Brought the faith, on foot. No blood may be shed on his day. | Orrangate let him in. His road is the Way of Saint Orran (land 29). |
+| Hild | The miners’ saint. Went down with a lamp after a buried shift. | An altar at every adit. Her abbey stood over Cragseam. Her shrine in Cinder Barrows (land 74) burned a hundred years ago. |
 | Wend | A ferryman who never asked who was following. Sanctuary is his. | A niche at every landing. |
 | Aldric | The first high king. | No road. Oaths are sworn on his name. |
-| Velian | An abbot. Two houses say they have his body. | Hazel Priory (672) in the See and Saint Sidran’s (1393) in Sevar, 48 days apart. |
+| Velian | An abbot. Two houses say they have his body. | Hazel Priory in the See and Saint Sidran’s in Sevar, 48 days apart. |
 | Sidran | The monk who stole Velian and carried him east. | A saint only in the house that got the body. |
-| Edran | A king killed by sea-raiders. | Saint Edran’s Way (land 41). The tree is shown at Ostrel (1919). |
-| Ysmere | A king’s daughter who took land instead of a husband. | Saint Ysmere’s (1015) |
+| Edran | A king killed by sea-raiders. | Saint Edran’s Way (land 41). The tree is shown at Ostrel. |
+| Ysmere | A king’s daughter who took land instead of a husband. | Saint Ysmere’s |
 | Cuthred | A bishop who let the coast off its tithe in a hungry year. | Saint Cuthred’s Mile (land 30) |
-| Elvine | An abbess. Hollowness prayed to her for thirty years to make the earl lie down. | Stag Undercroft (266) |
+| Elvine | An abbess. Hollowness prayed to her for thirty years to make the earl lie down. | Stag Undercroft |
 
 **The dead**, as people would tell it. All of it is what is seen, and none of it is a reason:
 - Most stay down. Of those who get up, some were owed something, some owed it, some had no priest, and some had every office there is.
@@ -229,7 +229,7 @@ None of these is true in the game, and none is false. A writer picks the one tha
 
 **The Pale Rider and the Famine** are two bodies seen on roads. If the Rider asks the way, people tell him. Neither has ever been heard to say why.
 
-**The King Under the Hill**, in the mound at Chalk Barrow (1678), is older than the Church. He lends gold, and the debt does not end when the borrower does.
+**The King Under the Hill**, in the mound at Chalk Barrow, is older than the Church. He lends gold, and the debt does not end when the borrower does.
 
 ## 7. What happened
 
@@ -291,27 +291,27 @@ The rulers are in section 4. Every name that is taken stands in `NAMES.md`.
 
 ## 9. Places
 
-- **High Hall (1278).** 21 days from Ravorn, 21 from Orrangate, 39 from Brackmouth, 45 from Dorvel.
+- **High Hall.** Far from everybody: the nearest capital is nineteen days away. The distances are in [lore/trade-and-roads.md](lore/trade-and-roads.md).
 - **The ford.** No name on the map. On the Bram Burn, just above Gallow Water, between Saint Velian’s Way and Cinder Causeway, 4 days from a place where a run can begin (site 1228).
-- **Meldar (393).** Burned eleven years ago, built up again by people from over the river.
-- **Candle Abbey (683).** The nuns sleep in the barn. A choir of the New Words has taken the church.
-- **Redward (287).** Garrison on the ice side. Nearly all of it left at the first snow.
-- **Morvar (689).** Lost four hundred men across the river at Sable Lea.
-- **Marrowall (524).** The wall gets a stone for every man killed on it.
-- **Grim Priory (1918).** Where Saint Edran’s pilgrims used to sleep.
-- **Ostrel (1919).** The last town on Saint Edran’s road that is not Tavrel’s.
-- **Saint Ysmere’s (1015).** Rich and well fed. The statue in the porch began to weep in the famine winter.
-- **Cragseam (1384).** A mine under water up to the fourth level. The office is sung below that.
-- **Bittermill (1649).** Mill town on the Furlongs. Keeps its dead in the tithe barn.
-- **The Iron Adit (1319).** The See’s silver mine. The Mute works the winch.
-- **Yeld Ferry (492)** and **Emene Staithe (352).** The two landings of Yew Sound. The See says it holds both.
-- **Hollowness (169).** The living town in the Barrow Realm. The rent has not gone up in thirty years.
-- **The Ice Standard (235).** The Vigil’s banner on Hoar Field, frozen upright, and six hundred men around it.
-- **Valosse (1361).** The strong-room under the guildhall has twelve locks, an alderman to each, and a crown in it.
-- **Marvane (1879).** The port. Shut from the land side, still open to ships.
-- **Arnbridge (698).** Where a man on a pale horse asked the way.
-- **Raven Stair (2100).** The pass out of Kelvern. Smugglers bring priests in over it.
-- **Redham (2379).** Nobody there will say which side he was on.
+- **Meldar.** Burned eleven years ago, built up again by people from over the river.
+- **Candle Abbey.** The nuns sleep in the barn. A choir of the New Words has taken the church.
+- **Redward.** Garrison on the ice side. Nearly all of it left at the first snow.
+- **Morvar.** Lost four hundred men across the river at Sable Lea.
+- **Marrowall.** The wall gets a stone for every man killed on it.
+- **Grim Priory.** Where Saint Edran’s pilgrims used to sleep.
+- **Ostrel.** The last town on Saint Edran’s road that is not Tavrel’s.
+- **Saint Ysmere’s.** Rich and well fed. The statue in the porch began to weep in the famine winter.
+- **Cragseam.** A mine under water up to the fourth level. The office is sung below that.
+- **Bittermill.** Mill town on the Furlongs. Keeps its dead in the tithe barn.
+- **The Iron Adit.** The See’s silver mine. The Mute works the winch.
+- **Yeld Ferry** and **Emene Staithe.** The two landings of Yew Sound. The See says it holds both.
+- **Hollowness.** The living town in the Barrow Realm. The rent has not gone up in thirty years.
+- **The Ice Standard.** The Vigil’s banner on Hoar Field, frozen upright, and six hundred men around it.
+- **Valosse.** The strong-room under the guildhall has twelve locks, an alderman to each, and a crown in it.
+- **Marvane.** The port. Shut from the land side, still open to ships.
+- **Arnbridge.** Where a man on a pale horse asked the way.
+- **Raven Stair.** The pass out of Kelvern. Smugglers bring priests in over it.
+- **Redham.** Nobody there will say which side he was on.
 
 ## 10. The lines: how it reaches the player
 
@@ -414,128 +414,128 @@ From the baked map (seed 14), as it stood on 29 December 2026: 2,398 sites, 82 l
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| the Varsk Delfs (6) | mine, hills | Stormsump (606) | Fallowcroft (521) | · |
-| the Sedge Levels (8) | ferry, marsh | Heronhithe (475) | Elderhithe (442), Thorness (546) | · |
-| the Vale of Dorvel (14) | market town, plain | Bascor (1247) | Dorvel (1192, city), Dravar (1010), Rustel (1249) | · |
-| Morvar Hundred (16) | market town, forest | Tirel Keep (639) | Morvar (689, city), Sirmel (506), Witherden (641), Aldrictor (691), Ardel (874), Bram Crossing (470, ferry) | Varsk |
-| Ormbrook Fields (23) | market town, forest | Brevor (485) | Ormbrook (483, city), Gallham (424), Nemar (603) | · |
-| Yarth Heath (24) | heath, plain | Hostar Lodge (754) | Arnbridge (698, town), Larkham (753), Ormby (881) | · |
-| Red Abbeylands (31) | pilgrim road, plain | Saint Ysmere’s (1015) | Lucor (1017, town), Tibar (1306, town), Kettlethorpe (831), Oldhithe (1199) | · |
-| the Bleak Sisters (33) | standing stones, waste | Chalk Barrow (1678) | Keth (1821) | nobody, Aldricmark |
-| the Rust Street (35) | old road, waste | Ulmor Toll (1057) | Murel (937, town), Tolmar (1054, town) | nobody |
-| the Marrowall March (36) | garrison, plain | Marrowall (524) | Wendhaven (562, town), Hartcombe (489), Lumar (714), Hoar Crossing (137, pass), the Carrow Boat (198, ferry) | · |
-| the Nonar Straight (38) | old road, forest | the Boar Mile-fort (514) | Orranstead (477, town), Ormel (448), Tessel (649) | · |
-| Fallow Moor (40) | heath, plain | Pandrel Lodge (1402) | Weirstow (1404, town), Hartden (1189), Gallowick (1241), Dunton (1543) | nobody |
-| Saint Edran’s Way (41) | pilgrim road, plain | Grim Priory (1918) | Venard (1682, town), Ostrel (1919, town), Orranden (1824), Malvor (1914) | Aldricmark, Reaver Coast |
-| Saint Velian’s Way (51) | pilgrim road, heath | Saint Sidran’s (1393) | Larkwell (1284, town), Tallowby (1287) | Varsk, nobody |
-| Dry Common (53) | heath, heath | Narbor Steading (1012) | none | · |
-| Calsen Way (55) | pilgrim road, heath | Kiteminster (943) | Candlestow (885, town), Sableham (1006) | · |
-| the Dry Stones (76) | standing stones, heath | the Slate Circle (762) | Dunmar (765, town), Hildcote (600), Skalm (824) | · |
+| the Varsk Delfs | mine, hills | Stormsump | Fallowcroft | · |
+| the Sedge Levels | ferry, marsh | Heronhithe | Elderhithe, Thorness | · |
+| the Vale of Dorvel | market town, plain | Bascor | Dorvel (city), Dravar, Rustel | · |
+| Morvar Hundred | market town, forest | Tirel Keep | Morvar (city), Sirmel, Witherden, Aldrictor, Ardel, Bram Crossing (ferry) | Varsk |
+| Ormbrook Fields | market town, forest | Brevor | Ormbrook (city), Gallham, Nemar | · |
+| Yarth Heath | heath, plain | Hostar Lodge | Arnbridge (town), Larkham, Ormby | · |
+| Red Abbeylands | pilgrim road, plain | Saint Ysmere’s | Lucor (town), Tibar (town), Kettlethorpe, Oldhithe | · |
+| the Bleak Sisters | standing stones, waste | Chalk Barrow | Keth | nobody, Aldricmark |
+| the Rust Street | old road, waste | Ulmor Toll | Murel (town), Tolmar (town) | nobody |
+| the Marrowall March | garrison, plain | Marrowall | Wendhaven (town), Hartcombe, Lumar, Hoar Crossing (pass), the Carrow Boat (ferry) | · |
+| the Nonar Straight | old road, forest | the Boar Mile-fort | Orranstead (town), Ormel, Tessel | · |
+| Fallow Moor | heath, plain | Pandrel Lodge | Weirstow (town), Hartden, Gallowick, Dunton | nobody |
+| Saint Edran’s Way | pilgrim road, plain | Grim Priory | Venard (town), Ostrel (town), Orranden, Malvor | Aldricmark, Reaver Coast |
+| Saint Velian’s Way | pilgrim road, heath | Saint Sidran’s | Larkwell (town), Tallowby | Varsk, nobody |
+| Dry Common | heath, heath | Narbor Steading | none | · |
+| Calsen Way | pilgrim road, heath | Kiteminster | Candlestow (town), Sableham | · |
+| the Dry Stones | standing stones, heath | the Slate Circle | Dunmar (town), Hildcote, Skalm | · |
 
 *The League*: 8 lands, 231 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| Marvane Hundred (19) | market town, forest | Carvosse Castle (1831) | Marvane (1879, city), Arnthorpe (1694), Monosse (1876) | Hendreth |
-| the Valosse Shire (20) | market town, forest | Belesse Keep (1258) | Valosse (1361, city), Pontane (1255), Tesent (1364) | the See |
-| the Fern Mile (27) | old road, forest | Stavane Tower (1546) | Wolfton (1591) | · |
-| the Old Oak Road (43) | old road, forest | Pelvent (773) | Lucrane (612, town), Rosvent (565), Cambrosse (772) | nobody, the See |
-| the Old Fern Road (44) | old road, forest | Durosse Toll (1459) | Narvent (1552, town), Gildesse (1411), Quillane (1555), Limane (1691) | the See, Hendreth |
-| Sable Mead (50) | battlefield, hills | Mauresse (1081) | Loresse (1139, town), Vauclent (1020) | the See |
-| the Tertane Straight (52) | old road, forest | the Yew Mile-fort (2090) | Corsane (2128, town), Aldricwell (2291, town), Esclane (2012), Aldricport (2050), Marrow Crossing (2327, ferry) | · |
-| Isarne Fields (79) | market town, forest | Juvane Castle (1641) | Isarne (1781, town), Fontesse (1549), Embresse (1732) | · |
+| Marvane Hundred | market town, forest | Carvosse Castle | Marvane (city), Arnthorpe, Monosse | Hendreth |
+| the Valosse Shire | market town, forest | Belesse Keep | Valosse (city), Pontane, Tesent | the See |
+| the Fern Mile | old road, forest | Stavane Tower | Wolfton | · |
+| the Old Oak Road | old road, forest | Pelvent | Lucrane (town), Rosvent, Cambrosse | nobody, the See |
+| the Old Fern Road | old road, forest | Durosse Toll | Narvent (town), Gildesse, Quillane, Limane | the See, Hendreth |
+| Sable Mead | battlefield, hills | Mauresse | Loresse (town), Vauclent | the See |
+| the Tertane Straight | old road, forest | the Yew Mile-fort | Corsane (town), Aldricwell (town), Esclane, Aldricport, Marrow Crossing (ferry) | · |
+| Isarne Fields | market town, forest | Juvane Castle | Isarne (town), Fontesse, Embresse | · |
 
 *Varsk*: 9 lands, 332 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| the Ravorn Liberty (21) | market town, forest | Ysgar (407) | Ravorn (496, city), Uldar (428), Oldby (463), Rime Gate (364, pass) | nobody |
-| Sable Lea (25) | battlefield, plain | Stenorn Camp (390) | Meldar (393, town), Scarfell (413), Kestrek (504) | Sevar |
-| the Way of Saint Orran (29) | pilgrim road, plain | Candle Abbey (683) | Orranton (537, town), Torrek (801, town), Marrowthorpe (579), Wendwick (684), Fendrek (799) | · |
-| the Stoneward Pale (42) | garrison, heath | Stoneward (1102) | Nordask (981, town), Eskar (1107) | the See, nobody |
-| the Septar Street (58) | old road, forest | Volsk Toll (271) | Askorn (379, town) | · |
-| the Hawk Mile (59) | old road, forest | the Flint Mile-fort (678) | Durnask (675, town), Harrowcote (625), Skerr (859), Urgar (985) | · |
-| North Wardlands (60) | garrison, snow | Coldmuster (152) | Hildness (150, town) | nobody |
-| Whin Down (69) | heath, heath | Orask Steading (929) | Crossby (805), Aldricote (871), Sevar Ferry (807, ferry) | Sevar |
-| the Redward March (70) | garrison, snow | Redward (287) | none | nobody |
+| the Ravorn Liberty | market town, forest | Ysgar | Ravorn (city), Uldar, Oldby, Rime Gate (pass) | nobody |
+| Sable Lea | battlefield, plain | Stenorn Camp | Meldar (town), Scarfell, Kestrek | Sevar |
+| the Way of Saint Orran | pilgrim road, plain | Candle Abbey | Orranton (town), Torrek (town), Marrowthorpe, Wendwick, Fendrek | · |
+| the Stoneward Pale | garrison, heath | Stoneward | Nordask (town), Eskar | the See, nobody |
+| the Septar Street | old road, forest | Volsk Toll | Askorn (town) | · |
+| the Hawk Mile | old road, forest | the Flint Mile-fort | Durnask (town), Harrowcote, Skerr, Urgar | · |
+| North Wardlands | garrison, snow | Coldmuster | Hildness (town) | nobody |
+| Whin Down | heath, heath | Orask Steading | Crossby, Aldricote, Sevar Ferry (ferry) | Sevar |
+| the Redward March | garrison, snow | Redward | none | nobody |
 
 *Aldricmark*: 10 lands, 316 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| the Vesmar Liberty (17) | market town, plain | Hunfrith Castle (2080) | Vesmar (2042, city), Thistleden (2005), Blackwick (2151), Elderden (2154) | Sevar |
-| the Vale of Brackmouth (22) | market town, plain | Broomhold (2258) | Brackmouth (2228, city), Widowick (2202), Gorsecombe (2286), Longhaven (2304) | · |
-| Saint Cuthred’s Mile (30) | pilgrim road, plain | Sableminster (2235) | Varenth (2233, town), Harrowness (2238, town), Halecote (2148), Dunstaithe (2212), Arness (2264) | · |
-| the Way of Ashes (39) | pilgrim road, plain | Eagle Priory (2252) | Bramstead (2300, town), Elderwick (2340) | · |
-| Hazel Chase (45) | heath, forest | Gall Steading (2297) | Sableby (2352) | Hendreth |
-| the Cross Marches (48) | garrison, hills | Cragmarch (1948) | Ashstow (1947, town), Halethorpe (2031) | Hendreth, nobody |
-| Salt Causeway (56) | old road, waste | Bone Tower (1998) | Vindar (1865, town), Coldwater Bridge (1819, bridge) | Sevar, nobody |
-| Cinder Barrows (74) | standing stones, waste | Iron Ring (2194) | none | Hendreth |
-| the Old Boar Road (75) | old road, forest | Eadwulf Tower (2293) | Wendbury (2247, town), Bramton (2295), Candleton (2313) | Hendreth, nobody |
-| the Cragpale Watch (77) | garrison, hills | Cragpale (1715) | none | nobody |
+| the Vesmar Liberty | market town, plain | Hunfrith Castle | Vesmar (city), Thistleden, Blackwick, Elderden | Sevar |
+| the Vale of Brackmouth | market town, plain | Broomhold | Brackmouth (city), Widowick, Gorsecombe, Longhaven | · |
+| Saint Cuthred’s Mile | pilgrim road, plain | Sableminster | Varenth (town), Harrowness (town), Halecote, Dunstaithe, Arness | · |
+| the Way of Ashes | pilgrim road, plain | Eagle Priory | Bramstead (town), Elderwick | · |
+| Hazel Chase | heath, forest | Gall Steading | Sableby | Hendreth |
+| the Cross Marches | garrison, hills | Cragmarch | Ashstow (town), Halethorpe | Hendreth, nobody |
+| Salt Causeway | old road, waste | Bone Tower | Vindar (town), Coldwater Bridge (bridge) | Sevar, nobody |
+| Cinder Barrows | standing stones, waste | Iron Ring | none | Hendreth |
+| the Old Boar Road | old road, forest | Eadwulf Tower | Wendbury (town), Bramton, Candleton | Hendreth, nobody |
+| the Cragpale Watch | garrison, hills | Cragpale | none | nobody |
 
 *Hendreth*: 8 lands, 286 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| the Hild Seams (5) | mine, hills | Cragseam (1384) | Menock (1426) | nobody |
-| the Orrangate Shire (15) | market town, plain | Meldreck (1613) | Orrangate (1660, city), Dolreth (1566), Ruthern (1569), Rosmeth (1797), Hildstaithe (1800) | · |
-| Kelvern Hundred (26) | market town, forest | Halreck Keep (2064) | Kelvern (2022, town), Rinnock (1894), Eelden (2025), Carrowthorpe (2133), Raven Stair (2100, pass) | Aldricmark |
-| the Fallow Furlongs (28) | battlefield, plain | Porthoss (1603) | Bittermill (1649, town), Thornton (1463), Lannoss (1466), Marrowick (1559), Ormden (1744) | the See, League |
-| the Wych Hursts (34) | heath, forest | Pendrock Tower (1929) | Bennoch (1882), Nanreth (1977), Kerrock (2015), Wendness (2058) | · |
-| Hale Causeway (37) | old road, plain | Kervoss (1841) | Hildbury (1701, town), Tolgoss (1980, town), Cudreth (1839), Tegreth (1936) | the See |
-| the Lych Mile (54) | old road, hills | Ulvoss (1712) | Bosvern (1805, town), Melloss (1616), Carrowton (1709), Lych Gate (1853, pass) | Aldricmark |
-| the Field of Weir (66) | battlefield, hills | the Tarn Standard (1379) | Ludock (1423), Lostreth (1564), Lych Stair (1161, pass) | the See |
+| the Hild Seams | mine, hills | Cragseam | Menock | nobody |
+| the Orrangate Shire | market town, plain | Meldreck | Orrangate (city), Dolreth, Ruthern, Rosmeth, Hildstaithe | · |
+| Kelvern Hundred | market town, forest | Halreck Keep | Kelvern (town), Rinnock, Eelden, Carrowthorpe, Raven Stair (pass) | Aldricmark |
+| the Fallow Furlongs | battlefield, plain | Porthoss | Bittermill (town), Thornton, Lannoss, Marrowick, Ormden | the See, League |
+| the Wych Hursts | heath, forest | Pendrock Tower | Bennoch, Nanreth, Kerrock, Wendness | · |
+| Hale Causeway | old road, plain | Kervoss | Hildbury (town), Tolgoss (town), Cudreth, Tegreth | the See |
+| the Lych Mile | old road, hills | Ulvoss | Bosvern (town), Melloss, Carrowton, Lych Gate (pass) | Aldricmark |
+| the Field of Weir | battlefield, hills | the Tarn Standard | Ludock, Lostreth, Lych Stair (pass) | the See |
 
 *The See*: 7 lands, 214 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| the Fallow Hills (4) | mine, hills | the Iron Adit (1319) | none | League, Hendreth |
-| Yew Sound (9) | ferry, forest | Emene Staithe (352) | Yeld Ferry (492, ferry) | Barrow Realm |
-| Thessane Fields (18) | market town, plain | Patmene (1028) | Thessane (971, city), Laodis (906), Aurelis (1090), Averan (1154), Ourn Bridge (1032, bridge) | · |
-| the Widow Glebe (47) | pilgrim road, plain | Clemere Abbey (976) | Ephane (791, town), Zenore (850), Crowport (855), Cyprene (1034), Brisane (1036) | Varsk, Hendreth |
-| the Flintpale Watch (49) | garrison, hills | Flintpale (1375) | Galatene (1323, town), Fallowton (1214) | Hendreth |
-| Saint Velian’s Mile (57) | pilgrim road, forest | Hazel Priory (672) | Lystrene (527, town), Kedrene (783, town), Smyrane (620), Ombrine (722) | League |
-| Cross Mead (72) | battlefield, hills | Slate Camp (1085) | Carrowham (842), Gallowcombe (1026), Old Gap (1084, pass) | nobody, League |
+| the Fallow Hills | mine, hills | the Iron Adit | none | League, Hendreth |
+| Yew Sound | ferry, forest | Emene Staithe | Yeld Ferry (ferry) | Barrow Realm |
+| Thessane Fields | market town, plain | Patmene | Thessane (city), Laodis, Aurelis, Averan, Ourn Bridge (bridge) | · |
+| the Widow Glebe | pilgrim road, plain | Clemere Abbey | Ephane (town), Zenore, Crowport, Cyprene, Brisane | Varsk, Hendreth |
+| the Flintpale Watch | garrison, hills | Flintpale | Galatene (town), Fallowton | Hendreth |
+| Saint Velian’s Mile | pilgrim road, forest | Hazel Priory | Lystrene (town), Kedrene (town), Smyrane, Ombrine | League |
+| Cross Mead | battlefield, hills | Slate Camp | Carrowham, Gallowcombe, Old Gap (pass) | nobody, League |
 
 *Barrow Realm*: 6 lands, 129 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| Frost Hollows (0) | catacomb, snow | the Winter Minster (13) | the White Ice (23, pass) | · |
-| the Bracken Lows (2) | catacomb, forest | Stag Undercroft (266) | none | · |
-| Hild’s Ice (61) | ice road, snow | Hoar Holdfast (38) | none | · |
-| Hoar Field (63) | battlefield, snow | the Ice Standard (235) | none | the See |
-| the Boar Street (64) | old road, forest | Boarwatch (231) | Hollowness (169, town) | · |
-| the Winter Road (68) | ice road, snow | North Watch (115) | none | · |
+| Frost Hollows | catacomb, snow | the Winter Minster | the White Ice (pass) | · |
+| the Bracken Lows | catacomb, forest | Stag Undercroft | none | · |
+| Hild’s Ice | ice road, snow | Hoar Holdfast | none | · |
+| Hoar Field | battlefield, snow | the Ice Standard | none | the See |
+| the Boar Street | old road, forest | Boarwatch | Hollowness (town) | · |
+| the Winter Road | ice road, snow | North Watch | none | · |
 
 *Reaver Coast*: 2 lands, 39 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| the Briar Shore (10) | ferry, forest | the Wych Chain (2084) | Garvik (2123), Fen Crossing (2009, ferry) | Sevar |
-| Skeld Frith (46) | heath, forest | Brodd Lodge (2215) | Ormness (2188, town), Skarde (2243), Kolgrim (2269) | · |
+| the Briar Shore | ferry, forest | the Wych Chain | Garvik, Fen Crossing (ferry) | Sevar |
+| Skeld Frith | heath, forest | Brodd Lodge | Ormness (town), Skarde, Kolgrim | · |
 
 *Nobody*: 15 lands, 326 sites
 
 | Land | Kind, ground | Seat | Towns and crossings | Borders |
 |---|---|---|---|---|
-| the Cold Graves (1) | catacomb, snow | Frostgate Vaults (59) | none | · |
-| Cross Fell (3) | mine, hills | Scarlode (1442) | Hild Stair (1491, pass) | Sevar |
-| the Ash Reaches (7) | ferry, plain | Eel Landing (2391) | Wolfham (2366), Marrowstaithe (2383), the Mourn Boat (2381, ferry), Holl Ferry (2392, ferry) | Aldricmark |
-| the Grim Wolds (11) | fallen hall, hills | High Hall (1278) | Stag Stair (1526, pass) | Varsk, Hendreth |
-| the Briar Weald (12) | fallen hall, forest | the Briar Hall (777) | none | League, the See |
-| Thorn Edge (13) | fallen hall, hills | Slatehall (1238) | none | Sevar |
-| Hawk Forest (32) | heath, forest | Holl Steading (2362) | Redham (2379, town), Ganth (2312), Gallport (2344), Naur (2359), Alderton (2386) | · |
-| the Glass Mile (62) | ice road, snow | the Rime Hearth (107) | none | Varsk |
-| the Hoar Floes (65) | ice road, snow | Snow Watch (250) | Snow Gap (284, pass) | Varsk |
-| Cinder Causeway (67) | old road, waste | the Chalk Mile-fort (1281) | none | Varsk, Sevar, Aldricmark |
-| the Ironwall March (71) | garrison, hills | Ironwall (1815) | none | Sevar, Aldricmark |
-| the Widow Teeth (73) | standing stones, hills | the Scar Stones (1580) | none | Sevar, Aldricmark |
-| the North Sisters (78) | standing stones, snow | North Ring (246) | none | Varsk |
-| the Stonebourne Ice (80) | ice road, snow | Winter Holdfast (49) | Ice Crossing (24, pass), Rime Crossing (33, pass) | · |
-| the Arn Ice (81) | ice road, snow | the Frost Hearth (159) | none | · |
+| the Cold Graves | catacomb, snow | Frostgate Vaults | none | · |
+| Cross Fell | mine, hills | Scarlode | Hild Stair (pass) | Sevar |
+| the Ash Reaches | ferry, plain | Eel Landing | Wolfham, Marrowstaithe, the Mourn Boat (ferry), Holl Ferry (ferry) | Aldricmark |
+| the Grim Wolds | fallen hall, hills | High Hall | Stag Stair (pass) | Varsk, Hendreth |
+| the Briar Weald | fallen hall, forest | the Briar Hall | none | League, the See |
+| Thorn Edge | fallen hall, hills | Slatehall | none | Sevar |
+| Hawk Forest | heath, forest | Holl Steading | Redham (town), Ganth, Gallport, Naur, Alderton | · |
+| the Glass Mile | ice road, snow | the Rime Hearth | none | Varsk |
+| the Hoar Floes | ice road, snow | Snow Watch | Snow Gap (pass) | Varsk |
+| Cinder Causeway | old road, waste | the Chalk Mile-fort | none | Varsk, Sevar, Aldricmark |
+| the Ironwall March | garrison, hills | Ironwall | none | Sevar, Aldricmark |
+| the Widow Teeth | standing stones, hills | the Scar Stones | none | Sevar, Aldricmark |
+| the North Sisters | standing stones, snow | North Ring | none | Varsk |
+| the Stonebourne Ice | ice road, snow | Winter Holdfast | Ice Crossing (pass), Rime Crossing (pass) | · |
+| the Arn Ice | ice road, snow | the Frost Hearth | none | · |
 
 ## Appendix B. Hooks
 
@@ -562,13 +562,13 @@ Each is that realm’s own trouble (section 2) made visible. None of them needs 
 
 | Realm | On the map |
 |---|---|
-| Sevar | Saint Edran’s Way goes over to the reavers, site by site from Fen Crossing (2009). |
-| The League | Marvane (1879) closes. Then Monosse (1876), then the towns up the Old Fern Road. |
+| Sevar | Saint Edran’s Way goes over to the reavers, site by site from Fen Crossing. |
+| The League | Marvane closes. Then Monosse, then the towns up the Old Fern Road. |
 | Varsk | The Redward March (land 70) falls empty and turns into nobody’s land. |
 | Aldricmark | The Cragpale Watch (land 77) is given up. Bands from the waste appear in the Vale of Brackmouth. |
 | Hendreth | The Fallow Furlongs (land 28) take the colour of the dead, far away from the peninsula. |
-| The See | Yew Sound (land 9) is lost, and there are dead at Lystrene (527). |
-| Barrow Realm | Hollowness (169) loses its market, then its inn, then its people. |
+| The See | Yew Sound (land 9) is lost, and there are dead at Lystrene. |
+| Barrow Realm | Hollowness loses its market, then its inn, then its people. |
 | Reaver Coast | Landing by landing, Saint Cuthred’s Mile comes to belong to reaver captains who no longer answer to Tavrel. |
 
 ### B3. Errands, six a realm
@@ -576,66 +576,66 @@ Each is that realm’s own trouble (section 2) made visible. None of them needs 
 In the four kinds of the errand rules: *carry*, *word* (be quick), *hunt*, *find*. Days are the shortest way, from the map.
 
 **Sevar**
-- *Word,* Ormbrook (483) to Marrowall (524), 7 days. The pay is not coming this quarter either. Somebody has to say so to the garrison.
-- *Carry,* Morvar (689) to Ravorn (496), 18 days. A letter from the hostage to his mother. The king’s man at the ferry pays more to read it first.
-- *Carry,* Arnbridge (698) to Tolmar (1054), 13 days. Two hundred pair of army boots. Varsk would pay to know where they went.
-- *Carry,* Dorvel (1192) to Venard (1682), 12 days. A pardon for the town that hid a reaver. Two of the men named in it have been hanged already, and the reeve would rather it got lost.
+- *Word,* Ormbrook to Marrowall, 7 days. The pay is not coming this quarter either. Somebody has to say so to the garrison.
+- *Carry,* Morvar to Ravorn, 18 days. A letter from the hostage to his mother. The king’s man at the ferry pays more to read it first.
+- *Carry,* Arnbridge to Tolmar, 13 days. Two hundred pair of army boots. Varsk would pay to know where they went.
+- *Carry,* Dorvel to Venard, 12 days. A pardon for the town that hid a reaver. Two of the men named in it have been hanged already, and the reeve would rather it got lost.
 - *Hunt,* in the Rust Street (land 35). One of the four toll-farmers has stopped handing anything over. He has hired guards with the difference.
 - *Find,* in Saint Edran’s Way (land 41). A widow’s son went to Grim Priory as a novice in the spring. She wants him back, vows or no vows.
 
 **The League**
-- *Word,* Marvane (1879) to Carvosse Castle (1831), 4 days. The number of marked doors in the port, for the castellan and nobody else.
-- *Carry,* Narvent (1552) to Orrangate (1660), 20 days. A bill for King Carveth. His steward offers money to anybody who loses it.
-- *Carry,* Isarne (1781) to Marvane (1879), 12 days. Physic for the plague houses. The guard has orders to let people in. He has none about letting them out.
-- *Word,* Loresse (1139) to Slate Camp (1085), 18 days. The towns will cut hay on Sable Mead for three days and want no trouble. Make the Bishop’s men believe it.
+- *Word,* Marvane to Carvosse Castle, 4 days. The number of marked doors in the port, for the castellan and nobody else.
+- *Carry,* Narvent to Orrangate, 20 days. A bill for King Carveth. His steward offers money to anybody who loses it.
+- *Carry,* Isarne to Marvane, 12 days. Physic for the plague houses. The guard has orders to let people in. He has none about letting them out.
+- *Word,* Loresse to Slate Camp, 18 days. The towns will cut hay on Sable Mead for three days and want no trouble. Make the Bishop’s men believe it.
 - *Hunt,* in the Old Oak Road (land 43). A witchfinder has crossed over from the See. He has no licence here, and two years of fees on him.
 - *Find,* in the Old Fern Road (land 44). An alderman’s clerk lost a bag on the road. He says there is no need to look what is in it.
 
 **Varsk**
-- *Carry,* Meldar (393) to Redward (287), 8 days. Flour for the garrison. If it comes late there will be nobody to eat it.
-- *Word,* Askorn (379) to Coldmuster (152), 12 days. The levy’s forty days ran out in the autumn. The Countess asks them to stay. She has not ordered it.
-- *Carry,* Torrek (801) to Morvar (689), 18 days. A bag of rings dug up at Sable Lea. They are the enemy’s, and Abbess Thalis wants their widows to have them.
+- *Carry,* Meldar to Redward, 8 days. Flour for the garrison. If it comes late there will be nobody to eat it.
+- *Word,* Askorn to Coldmuster, 12 days. The levy’s forty days ran out in the autumn. The Countess asks them to stay. She has not ordered it.
+- *Carry,* Torrek to Morvar, 18 days. A bag of rings dug up at Sable Lea. They are the enemy’s, and Abbess Thalis wants their widows to have them.
 - *Hunt,* in the Redward March (land 70). The wolves that came in through Snow Gap when the fires at Redward went out.
 - *Find,* in the Hawk Mile (land 59). A man walked away from the wall. His brother wants him home before the sergeant finds him. The sergeant pays better.
 - *Find,* in Sable Lea (land 25). Earl Hargund’s head. The Countess has been sold four so far.
 
 **Aldricmark**
-- *Word,* Ashstow (1947) to Cragpale (1715), 10 days. The post is given up and they are to march home. There is no pay at home either.
-- *Carry,* Vindar (1865) to Brackmouth (2228), 16 days. The old king’s helmet has turned up on a stall. His widow wants it buried. His son wants to wear it.
-- *Carry,* Bramstead (2300) to Iron Ring (2194), 7 days. Bread for pilgrims walking to a shrine that burned a hundred years ago. They have been told.
+- *Word,* Ashstow to Cragpale, 10 days. The post is given up and they are to march home. There is no pay at home either.
+- *Carry,* Vindar to Brackmouth, 16 days. The old king’s helmet has turned up on a stall. His widow wants it buried. His son wants to wear it.
+- *Carry,* Bramstead to Iron Ring, 7 days. Bread for pilgrims walking to a shrine that burned a hundred years ago. They have been told.
 - *Hunt,* in the Cross Marches (land 48). Three salt carts have been robbed on the way to Cragmarch, by men in Cragmarch coats.
 - *Hunt,* in Saint Cuthred’s Mile (land 30). A crew of reavers has landed and begun to plough. The field belongs to somebody.
 - *Find,* in the Vale of Brackmouth (land 22). The king wants one of his horses back. His mother pays you not to find it.
 
 **Hendreth**
-- *Carry,* Orrangate (1660) to Fallowton (1214), 20 days. A coffin. Buried over the border it will stay shut. The guards at Flintpale count coffins.
-- *Carry,* Orrangate (1660) to Thessane (971), 20 days. The king’s eleventh letter asking to be forgiven. His steward gives you a second purse for losing it.
-- *Word,* Bosvern (1805) to Cragseam (1384), 13 days. The king has stopped paying for the pumps. Tell the shift before it goes down.
+- *Carry,* Orrangate to Fallowton, 20 days. A coffin. Buried over the border it will stay shut. The guards at Flintpale count coffins.
+- *Carry,* Orrangate to Thessane, 20 days. The king’s eleventh letter asking to be forgiven. His steward gives you a second purse for losing it.
+- *Word,* Bosvern to Cragseam, 13 days. The king has stopped paying for the pumps. Tell the shift before it goes down.
 - *Hunt,* in the Fallow Furlongs (land 28). Eight of the dead stand in the mill race at Thornton. They have to come out, and somebody has to say something over them.
 - *Find,* in the Hild Seams (land 5). The abbey’s plate went down with the choir. The miners know where it is, and do not go there.
 - *Find,* in Kelvern Hundred (land 26). A priest came over Raven Stair last week and has not arrived. Nine families are waiting with nine coffins.
 
 **The See**
-- *Carry,* Thessane (971) to Flintpale (1375), 9 days. The pay chest for the garrison. It is light, and they will ask you to open it.
-- *Carry,* Lystrene (527) to Thessane (971), 11 days. The witchfinder’s list for next year. People along the road will pay to see whether they are on it.
-- *Carry,* Emene Staithe (352) to the Winter Minster (13), 31 days. A ring, from the Bishop, to be left there. He does not say whose it was.
-- *Word,* Smyrane (620) to Emene Staithe (352), 9 days. No relief is coming this year. Do not say it while you are still on the landing.
+- *Carry,* Thessane to Flintpale, 9 days. The pay chest for the garrison. It is light, and they will ask you to open it.
+- *Carry,* Lystrene to Thessane, 11 days. The witchfinder’s list for next year. People along the road will pay to see whether they are on it.
+- *Carry,* Emene Staithe to the Winter Minster, 31 days. A ring, from the Bishop, to be left there. He does not say whose it was.
+- *Word,* Smyrane to Emene Staithe, 9 days. No relief is coming this year. Do not say it while you are still on the landing.
 - *Hunt,* in the Widow Glebe (land 47). A preacher of the New Words has talked a village into opening its graves.
 - *Find,* in Saint Velian’s Mile (land 57). A finger of Saint Velian, sold by a monk of Hazel Priory. The prior needs it back before the feast, when they are counted.
 
 **Barrow Realm** (all)
-- *Carry,* Hollowness (169) to the Winter Minster (13), 25 days. The town’s rent. He counts it in front of you, and he has all night.
-- *Carry,* Lystrene (527) to Hollowness (169), 15 days. A smith who has hired himself to the dead for a year. He wants somebody to know that it is a year.
-- *Carry,* Hollowness (169) to Stag Undercroft (266), 23 days. Candles for Saint Elvine. For thirty years the town has asked her to make him lie down. He knows, and has never stopped them.
-- *Word,* Hollowness (169) to Emene Staithe (352), 9 days. The king invites the Bishop’s men to pay rent for the landing.
+- *Carry,* Hollowness to the Winter Minster, 25 days. The town’s rent. He counts it in front of you, and he has all night.
+- *Carry,* Lystrene to Hollowness, 15 days. A smith who has hired himself to the dead for a year. He wants somebody to know that it is a year.
+- *Carry,* Hollowness to Stag Undercroft, 23 days. Candles for Saint Elvine. For thirty years the town has asked her to make him lie down. He knows, and has never stopped them.
+- *Word,* Hollowness to Emene Staithe, 9 days. The king invites the Bishop’s men to pay rent for the landing.
 - *Hunt,* in Hoar Field (land 63). One of the Vigil’s dead will not change sides. He has killed the same three men every night for nineteen years.
 - *Find,* in the Boar Street (land 64). A tenant died owing. His widow has hidden the body, so that he cannot be called to work it off.
 
 **Reaver Coast**
-- *Carry,* Ostrel (1919) to the Wych Chain (2084), 8 days. A merchant’s ransom. His wife has sent half, and a letter to say why.
-- *Carry,* Garvik (2123) to Venard (1682), 14 days. An arm of Saint Edran, offered back for a price. Venard says it has both.
-- *Word,* Fen Crossing (2009) to Dorvel (1192), 21 days. Tavrel has heard that his brother is ill. Go and look at him.
-- *Word,* Ostrel (1919) to Vesmar (2042), 7 days. Tavrel will leave Aldricmark’s coast alone for the use of one harbour. Nobody there will thank you for bringing it.
+- *Carry,* Ostrel to the Wych Chain, 8 days. A merchant’s ransom. His wife has sent half, and a letter to say why.
+- *Carry,* Garvik to Venard, 14 days. An arm of Saint Edran, offered back for a price. Venard says it has both.
+- *Word,* Fen Crossing to Dorvel, 21 days. Tavrel has heard that his brother is ill. Go and look at him.
+- *Word,* Ostrel to Vesmar, 7 days. Tavrel will leave Aldricmark’s coast alone for the use of one harbour. Nobody there will thank you for bringing it.
 - *Hunt,* in Skeld Frith (land 46). A captain has told his crew that the island is theirs.
 - *Find,* in the Briar Shore (land 10). A pilot who took eleven ships into the Arn and came home by himself. Tavrel wants to ask him about it.
 
@@ -648,24 +648,24 @@ The names were dealt by a generator. These were changed by hand, in the same sto
 | the Pale King, ruler of the Barrow Realm | The game calls him the Barrow-King. “Pale” is also the Rider, a saint, a crown, and a march. | the Barrow King |
 | the Free Towns of Marrowric (realm) | One letter away from the generator’s name for Sevar. | the League of Valosse, *the League* for short |
 | the Pale Marches (land 70) | “Pale” again, and a name the generator also gives to realms of the dead. | the Redward March |
-| Palewatch (231) | “Pale” again. It stands on the Boar Street. | Boarwatch |
-| the Hall at High (777) | A gap in a name table. | the Briar Hall |
+| Palewatch | “Pale” again. It stands on the Boar Street. | Boarwatch |
+| the Hall at High | A gap in a name table. | the Briar Hall |
 | the Snow Ice (land 81) | Two words for one thing. The river Arn runs through it. | the Arn Ice |
 | the Cold Ice (land 61) | The same. | Hild’s Ice |
 | the Winter Snows (land 68) | The same. It is the way to the Winter Minster. | the Winter Road |
 | the Snow Whites (land 62) | The same. | the Glass Mile (not *the Rime Floes*: the Hoar Floes lie close by, and rime and hoar are one thing) |
 | White Frost (land 80) | The same. | the Stonebourne Ice, after its river (not *the Silent Crossing*: a crossing is a kind of site, and this land has two) |
-| Sorrowden (2025) | Named after the generator’s name for the Sevar, which is far away. In Hendreth. | Eelden |
-| Sorrow Gate (1853) | The same. It is the pass on the Lych Mile. | Lych Gate |
-| Sorrowcombe (2286) | The same, in Aldricmark. | Gorsecombe |
+| Sorrowden | Named after the generator’s name for the Sevar, which is far away. In Hendreth. | Eelden |
+| Sorrow Gate | The same. It is the pass on the Lych Mile. | Lych Gate |
+| Sorrowcombe | The same, in Aldricmark. | Gorsecombe |
 | the Lych Glebe (land 29) | Should be Saint Orran’s road (section 6). | the Way of Saint Orran |
 | Stagcross Way (land 39) | Leads to the shrine that burned. | the Way of Ashes |
 
-Kept on purpose: Marrowall (524) in Sevar (the wall that takes a stone for each man), and the two roads of one saint (that is the quarrel).
+Kept on purpose: Marrowall in Sevar (the wall that takes a stone for each man), and the two roads of one saint (that is the quarrel).
 
 **The second layer.** The generator dealt every name out of English words, and a reader could take each of them apart: a stag and a bridge, a widow and a borough, a herb and a border. The designer ruled that a name may simply be a name. So the realms, the cities, most towns, about half of the villages and seats, the larger rivers, and the persons outside Aldricmark were named again, each in the sound of its realm or of the layer of history it belongs to. The sounds, and the rules for making a new name, stand in `NAMES.md`, section 0. Every name of the game, with what it was called and why it was kept or changed, stands in `renames.json`, and `apply-renames.js` writes that table into every file. Three things were carried over on purpose:
 - The March is still called after the river at Dorvel, which it left: the river is the Varsk, and so is the March.
-- Meldar (393) has a name of the east in the middle of the March: it was Sevar’s until eleven years ago.
+- Meldar has a name of the east in the middle of the March: it was Sevar’s until eleven years ago.
 - The kingdom and its border river are both Sevar, as they shared one word before.
 
 ## Last: a name for the world

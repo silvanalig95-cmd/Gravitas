@@ -4,6 +4,7 @@ Design material for the world of Gravitas: places, what happens in them, what ca
 
 | File | Holds | Data | Checks and page |
 |---|---|---|---|
+| [lore/](lore/README.md) | the great book of lore, for reference: history, realms, houses, 190 persons, places, factions, faith, life, 18 tensions, 258 hooks for cards, events, Ordeals, people, enemies, gear, and laws; a register of about 1,000 names | | `node design/world/lore/check.js` |
 | [places.md](places.md) | 56 kinds of place, each with a law, a gate, a boss, and a parting; 26 states; 29 new opponents in outline | `places.js` | `node design/world/make-places.js` |
 | [events.md](events.md) | 286 entries: 95 doors, 69 unknown events, 36 obstacles, 36 challenges, 27 fight terms, 23 partings; 16 chains | `events.js` | `node design/world/make-events.js` |
 | [rewards.md](rewards.md) | 316 rewards: 123 gear, 60 relics, 45 followers, 54 boons and scars, 34 services; 70 cards, each with an upgraded form | `rewards.js` | `node design/world/make-rewards.js` |
