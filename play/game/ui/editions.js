@@ -46,11 +46,23 @@
     return made[n] = `url(${c.toDataURL()})`; }
 
   const now = () => (root.performance ? root.performance.now() : 0) / 1000, num = w => root.Editions ? root.Editions.dice(String(w)) : 0;
+  // Full painting has a frame of its own: a briar in old gold that grows along the edge of the card. A stem, a thinner shoot that winds round it, thorns, and a few small leaves. Drawn once.
+  const BRIAR = (() => { const IN = 6.6, L = IN, R = W - IN, T = IN, B = H - IN, rr = 7, pts = [], n = v => +v.toFixed(2); let sd = 5; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const seg = (x0, y0, x1, y1) => { const d = Math.hypot(x1 - x0, y1 - y0), k = Math.round(d); for (let i = 0; i < k; i++) pts.push([x0 + (x1 - x0) * i / k, y0 + (y1 - y0) * i / k, -(y1 - y0) / d, (x1 - x0) / d]); };
+    const bend = (cx, cy, a) => { for (let i = 0; i < 11; i++) { const t = (a + 90 * i / 11) * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); pts.push([cx + c * rr, cy + s * rr, -c, -s]); } };
+    seg(L + rr, T, R - rr, T); bend(R - rr, T + rr, -90); seg(R, T + rr, R, B - rr); bend(R - rr, B - rr, 0); seg(R - rr, B, L + rr, B); bend(L + rr, B - rr, 90); seg(L, B - rr, L, T + rr); bend(L + rr, T + rr, 180);
+    const N = pts.length, f = i => i / N * 6.283, stem = i => .55 * Math.sin(f(i) * 19) + .35 * Math.sin(f(i) * 31 + 1), shoot = i => 2.5 * Math.sin(f(i) * 27) * (.75 + .25 * Math.sin(f(i) * 7));
+    const at = (i, d) => { const [x, y, nx, ny] = pts[(i + N) % N]; return n(x + nx * d) + ' ' + n(y + ny * d); }, line = g => 'M' + pts.map((_, i) => at(i, g(i))).join('L') + 'Z'; let th = '', lf = '';
+    for (let i = 4; i < N; i += Math.round(13 * (.75 + .5 * r()))) { const s = r() < .62 ? 1 : -1, l = s > 0 ? 3.6 + r() * 1.6 : 2.9, lean = r() < .5 ? 2 : -2, b = stem(i); th += `M${at(i - 2, b + s * .6)}L${at(i + lean, b + s * l)}L${at(i + 2, b + s * .6)}Z`; }
+    for (const q of [.06, .115, .29, .345, .43, .475, .6, .655, .74, .8, .9, .95]) { const i = Math.round(q * N); lf += `M${at(i, 1)}Q${at(i + 3, 6.6)} ${at(i + 9, 7.4)}Q${at(i + 7, 2.6)} ${at(i, 1)}Z`; }
+    const a = line(stem), b = line(shoot);
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><path class="b-u" d="${a}"/><path class="b-u2" d="${b}"/><path class="b-uf" d="${th + lf}"/><path class="b-g2" d="${b}"/><path class="b-g" d="${a}"/><path class="b-h" transform="translate(-.45 -.45)" d="${a}"/><path class="b-t" d="${th}"/><path class="b-l" d="${lf}"/></svg>`; })();
   // A card is drawn anew many times in a fight. Its light goes on where it was: every movement is begun as if it had run since the page was opened, each card at a time of its own.
-  const style = (ed, K) => { const u = num(K && K.id); return `--et:-${(now() + 11 * u).toFixed(2)}s`; };
+  // Full painting: the more words, the more of the painting is shown above them (n: the lines of the text). It ends sooner then, and fades into the foot of the card.
+  const style = (ed, K, n) => { const u = num(K && K.id), t = Math.max(0, Math.min(1, ((n || 0) - 3.5) / 3.5)); return `--et:-${(now() + 11 * u).toFixed(2)}s` + (ed === 'full' ? `;--fh:${Math.round(302 - 34 * t)}px;--fe:${Math.round(90 * Math.min(1, t * 3))}px` : ''); };
   const TWINKLE = [[14, 38], [88, 9], [205, 96], [9, 186], [203, 236], [64, 296], [150, 10]];
   function layers(ed, K) { const n = Math.floor(num((K && K.id) + '/fleck') * KINDS);
-    return { over: ed === 'full' ? '' : `<i class="ed-l ed-a"></i><i class="ed-l ed-b"></i>`, rim: ed === 'dust' && doc ? `<i class="ed-dust" style="background-image:${flecks(n)}">${TWINKLE.map(([x, y], i) => `<i style="left:${x}px;top:${y}px;--ei:${i}"></i>`).join('')}</i>` : '' }; }
+    return { frame: ed === 'full' ? BRIAR : null, over: ed === 'full' ? '' : `<i class="ed-l ed-a"></i><i class="ed-l ed-b"></i>`, rim: ed === 'dust' && doc ? `<i class="ed-dust" style="background-image:${flecks(n)}">${TWINKLE.map(([x, y], i) => `<i style="left:${x}px;top:${y}px;--ei:${i}"></i>`).join('')}</i>` : '' }; }
   const words = ed => LIST()[ed] ? { name: LIST()[ed].name, text: 'A special edition of this card. It looks different and plays the same.' } : null;
   root.EditionLook = { paint, layers, style, words, flecks };
 })(window);
